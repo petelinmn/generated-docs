@@ -52,7 +52,7 @@ SELECT calls, rows, query FROM pg_stat_statements WHERE query LIKE 'SELECT count
 ```text
  calls | rows |               query
 -------+------+-----------------------------------
-     2 |    2 | SELECT count(*) FROM t WHERE k=$1
+     2 |    2 | SELECT count(*) FROM t WHERE k = $1
 ```
 
 The two queries merged into one with `$1`. Sort by `total_exec_time` to find the most expensive in total. More in [module 09](../09-performance-explain/expert.en.md).

@@ -52,7 +52,7 @@ SELECT calls, rows, query FROM pg_stat_statements WHERE query LIKE 'SELECT count
 ```text
  calls | rows |               query
 -------+------+-----------------------------------
-     2 |    2 | SELECT count(*) FROM t WHERE k=$1
+     2 |    2 | SELECT count(*) FROM t WHERE k = $1
 ```
 
 Два запроса объединены в один с `$1`. Сортируйте по `total_exec_time`, чтобы найти самые дорогие суммарно. Подробнее — [модуль 09](../09-performance-explain/expert.ru.md).
