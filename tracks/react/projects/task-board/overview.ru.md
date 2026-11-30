@@ -8,7 +8,7 @@ slug: task-board
 part: 2
 tags: [task-board,state-management,routing,forms,testing]
 versions: "React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

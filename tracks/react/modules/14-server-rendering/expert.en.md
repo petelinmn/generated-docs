@@ -8,8 +8,8 @@ slug: 14-server-rendering
 part: 3
 tags: [react, server-side-rendering, hydration, server-components, streaming]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Server rendering: expert

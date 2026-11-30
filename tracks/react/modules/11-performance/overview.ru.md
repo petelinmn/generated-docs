@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [react, performance, memoization, react-compiler, profiling]
 versions: "React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

@@ -8,8 +8,8 @@ slug: 13-actions
 part: 3
 tags: [react, actions, forms, optimistic-updates, transitions]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Квиз: actions

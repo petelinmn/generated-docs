@@ -8,8 +8,8 @@ slug: 03-state-and-events
 part: 1
 tags: [react, state, use-state, events, hooks]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Exercises: state and events

@@ -8,7 +8,7 @@ slug: data-fetching
 part: 2
 tags: [data-fetching,abort-controller,race-condition,react]
 versions: "React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [forms,validation,zod,accessibility,react]
 versions: "React 19.3, Zod 4.6"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

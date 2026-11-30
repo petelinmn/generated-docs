@@ -8,7 +8,7 @@ slug: mobx
 part: 2
 tags: [mobx,react,state-management,observable,reactivity]
 versions: "MobX 7.1, mobx-react-lite 5.1, React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

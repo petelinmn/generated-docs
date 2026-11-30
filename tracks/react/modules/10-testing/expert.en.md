@@ -8,8 +8,8 @@ slug: 10-testing
 part: 2
 tags: [react, testing, vitest, testing-library, unit-testing]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Testing: expert

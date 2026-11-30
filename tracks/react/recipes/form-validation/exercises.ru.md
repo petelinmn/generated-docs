@@ -8,7 +8,7 @@ slug: form-validation
 part: 2
 tags: [forms,validation,zod,accessibility,react]
 versions: "React 19.3, Zod 4.6"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -46,7 +46,7 @@ console.log(z.flattenError(r.error!).fieldErrors);
 ```ts
 import { z } from 'zod';
 
-const Age = z.string().min(1, 'required').pipe(z.coerce.number().min(18, 'too young'));
+const Age = z.string().min(1, 'required').transform(Number).pipe(z.number().min(18, 'too young'));
 console.log(Age.safeParse('').error?.issues[0].message, Age.safeParse('5').error?.issues[0].message);
 ```
 

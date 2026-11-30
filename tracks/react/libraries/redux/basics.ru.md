@@ -8,7 +8,7 @@ slug: redux
 part: 2
 tags: [redux,redux-toolkit,react,state-management,rtk-query]
 versions: "Redux Toolkit 2.16, react-redux 9.3, React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

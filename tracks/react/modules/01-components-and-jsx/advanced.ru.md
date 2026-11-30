@@ -8,8 +8,8 @@ slug: 01-components-and-jsx
 part: 1
 tags: [react, jsx, components, rendering]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Компоненты и JSX: продвинутая теория

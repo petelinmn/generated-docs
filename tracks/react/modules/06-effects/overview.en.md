@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [react, effects, use-effect, hooks, cleanup]
 versions: "React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

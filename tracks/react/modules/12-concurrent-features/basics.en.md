@@ -8,8 +8,8 @@ slug: 12-concurrent-features
 part: 3
 tags: [react, suspense, transitions, concurrent-rendering, error-boundaries]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Concurrent features: basics

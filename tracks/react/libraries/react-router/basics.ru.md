@@ -8,7 +8,7 @@ slug: react-router
 part: 2
 tags: [react-router,routing,loaders,actions]
 versions: "React Router 8.5, React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

@@ -8,7 +8,7 @@ slug: tanstack-query
 part: 2
 tags: [tanstack-query,react,server-state,caching,mutations]
 versions: "TanStack Query 5.108, React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

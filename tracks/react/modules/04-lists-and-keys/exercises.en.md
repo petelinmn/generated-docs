@@ -8,8 +8,8 @@ slug: 04-lists-and-keys
 part: 1
 tags: [react, keys, lists, identity, state]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Exercises: lists, keys and identity

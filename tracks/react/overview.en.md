@@ -8,7 +8,7 @@ slug: react
 tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

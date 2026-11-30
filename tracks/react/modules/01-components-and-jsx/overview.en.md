@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [react, jsx, components, rendering]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-26
+status: verified
+updated: 2026-11-30
 ---
 
 # Components and JSX

@@ -8,7 +8,7 @@ slug: form-validation
 part: 2
 tags: [forms,validation,zod,accessibility,react]
 versions: "React 19.3, Zod 4.6"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

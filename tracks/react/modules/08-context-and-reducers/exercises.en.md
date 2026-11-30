@@ -8,8 +8,8 @@ slug: 08-context-and-reducers
 part: 2
 tags: [react, context, use-reducer, state-management, hooks]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Exercises: context and reducers

@@ -8,7 +8,7 @@ slug: zustand
 part: 2
 tags: [zustand,react,state-management,selectors]
 versions: "Zustand 5.1, React 19.3"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

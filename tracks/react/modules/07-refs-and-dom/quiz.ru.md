@@ -8,8 +8,8 @@ slug: 07-refs-and-dom
 part: 2
 tags: [react, refs, dom, portals, hooks]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Квиз: refs и DOM

@@ -8,8 +8,8 @@ slug: 09-custom-hooks
 part: 2
 tags: [react, custom-hooks, hooks, use-sync-external-store, reuse]
 versions: "React 19.3"
-status: draft
-updated: 2026-11-27
+status: verified
+updated: 2026-11-30
 ---
 
 # Custom hooks: advanced
