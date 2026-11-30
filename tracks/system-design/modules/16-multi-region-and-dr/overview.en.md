@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, disaster-recovery, multi-region, failover, rpo-rto, backups, crdt]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Multi-region and recovery
@@ -61,3 +61,4 @@ public static TimeSpan Downtime(TimeSpan detect, TimeSpan decide, TimeSpan promo
 - Prerequisites: [design process](../01-design-process/overview.en.md), [replication](../06-replication-and-partitioning/overview.en.md), [consistency](../07-consistency-and-cap/overview.en.md)
 - Next: [case studies](../17-design-case-studies/overview.en.md)
 - In other tracks: [federation and shovel in RabbitMQ](../../../rabbitmq/modules/12-federation-and-shovel/overview.en.md), [GitOps](../../../kubernetes/modules/20-gitops/overview.en.md)
+- [PostgreSQL backups](../../../postgresql/modules/12-backups-and-recovery/overview.en.md)

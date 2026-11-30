@@ -61,3 +61,4 @@ SELECT application_name, state, sync_state FROM pg_stat_replication;
 - Prerequisites: [01 · Basics](../01-postgresql-basics/overview.en.md), [06 · Transactions](../06-transactions/overview.en.md)
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - The same idea in other tracks: [system design](../../../system-design/modules/06-replication-and-partitioning/overview.en.md), [Kafka](../../../kafka/modules/07-replication-and-availability/overview.en.md), [RabbitMQ](../../../rabbitmq/modules/08-clustering/overview.en.md)
+- [PostgreSQL backups](../12-backups-and-recovery/overview.en.md)

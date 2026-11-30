@@ -74,6 +74,7 @@ INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 - Next: [02 · SQL queries](../02-sql-queries/overview.en.md).
 - Related track: [Python](../../../python/overview.en.md).
 - [PostgreSQL replication](../11-replication/overview.en.md)
+- [PostgreSQL backups](../12-backups-and-recovery/overview.en.md)
 
 ## Sources
 
