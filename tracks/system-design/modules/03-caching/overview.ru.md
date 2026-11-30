@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, caching, cache-aside, cache-invalidation, cache-stampede, lru-cache, hybrid-cache]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Кэширование
@@ -66,3 +66,4 @@ return price;
 - Оценки нагрузки: [процесс проектирования](../01-design-process/overview.ru.md)
 - [Разбор задач](../17-design-case-studies/overview.ru.md)
 - [Рецепт: сокращатель ссылок](../../recipes/url-shortener/overview.ru.md)
+- [TanStack Query](../../../react/libraries/tanstack-query/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, actions, forms, optimistic-updates, transitions]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Actions
@@ -68,3 +68,5 @@ async function save(data: FormData) {
 - Промисы: [асинхронность в JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [14 · Серверный рендеринг](../14-server-rendering/overview.ru.md)
+- [React Router](../../libraries/react-router/overview.ru.md)
+- [Рецепт: проверка форм](../../recipes/form-validation/overview.ru.md)

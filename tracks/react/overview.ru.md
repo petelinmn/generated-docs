@@ -9,7 +9,7 @@ tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
 status: draft
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # React
@@ -66,6 +66,8 @@ React — библиотека JavaScript для построения польз
 - [React Router](libraries/react-router/overview.ru.md) — маршрутизация
 - [TanStack Query](libraries/tanstack-query/overview.ru.md) — серверные данные и кэширование
 - [Zustand](libraries/zustand/overview.ru.md) — небольшое хранилище состояния
+- [Redux Toolkit](libraries/redux/overview.ru.md) — хранилище с действиями и редьюсерами, RTK Query
+- [MobX](libraries/mobx/overview.ru.md) — реактивное состояние на наблюдаемых объектах
 
 ## Рецепты
 

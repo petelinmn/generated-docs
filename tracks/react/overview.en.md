@@ -9,7 +9,7 @@ tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
 status: draft
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # React
@@ -66,6 +66,8 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [React Router](libraries/react-router/overview.en.md) — routing
 - [TanStack Query](libraries/tanstack-query/overview.en.md) — server data and caching
 - [Zustand](libraries/zustand/overview.en.md) — a small state store
+- [Redux Toolkit](libraries/redux/overview.en.md) — a store with actions and reducers, RTK Query
+- [MobX](libraries/mobx/overview.en.md) — reactive state with observable objects
 
 ## Recipes
 

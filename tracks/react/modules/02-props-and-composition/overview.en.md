@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, props, composition, children, typescript]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Props and composition
@@ -72,3 +72,4 @@ function Avatar({ name, size = 40 }: { name: string; size?: number }) {
 - [07 · Refs and the DOM](../07-refs-and-dom/overview.en.md)
 - [08 · Context and reducers](../08-context-and-reducers/overview.en.md)
 - [11 · Rendering performance](../11-performance/overview.en.md)
+- [React Router](../../libraries/react-router/overview.en.md)

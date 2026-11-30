@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, forms, controlled-components, validation, form-data]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Формы
@@ -67,3 +67,4 @@ function Upper() {
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [10 · Тестирование](../10-testing/overview.ru.md)
 - [13 · Actions](../13-actions/overview.ru.md)
+- [Рецепт: проверка форм](../../recipes/form-validation/overview.ru.md)

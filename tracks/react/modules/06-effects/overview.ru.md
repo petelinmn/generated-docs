@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, effects, use-effect, hooks, cleanup]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Эффекты
@@ -70,3 +70,5 @@ useEffect(() => {
 - [09 · Пользовательские хуки](../09-custom-hooks/overview.ru.md)
 - [12 · Конкурентные возможности](../12-concurrent-features/overview.ru.md)
 - [14 · Серверный рендеринг](../14-server-rendering/overview.ru.md)
+- [TanStack Query](../../libraries/tanstack-query/overview.ru.md)
+- [Рецепт: загрузка данных](../../recipes/data-fetching/overview.ru.md)

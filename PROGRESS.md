@@ -678,6 +678,8 @@
 - [ ] libraries/react-router
 - [ ] libraries/tanstack-query
 - [ ] libraries/zustand
+- [ ] libraries/redux
+- [ ] libraries/mobx
 
 ### Рецепты
 

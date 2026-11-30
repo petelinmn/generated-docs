@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, suspense, transitions, concurrent-rendering, error-boundaries]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Конкурентные возможности
@@ -68,3 +68,4 @@ const Chart = lazy(() => import('./Chart'));
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [13 · Actions](../13-actions/overview.ru.md)
 - [14 · Серверный рендеринг](../14-server-rendering/overview.ru.md)
+- [Рецепт: загрузка данных](../../recipes/data-fetching/overview.ru.md)

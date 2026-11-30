@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, caching, cache-aside, cache-invalidation, cache-stampede, lru-cache, hybrid-cache]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Caching
@@ -66,3 +66,4 @@ return price;
 - Load estimates: [design process](../01-design-process/overview.en.md)
 - [Case studies](../17-design-case-studies/overview.en.md)
 - [Recipe: URL shortener](../../recipes/url-shortener/overview.en.md)
+- [TanStack Query](../../../react/libraries/tanstack-query/overview.en.md)

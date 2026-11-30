@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, context, use-reducer, state-management, hooks]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Context и редьюсеры
@@ -76,3 +76,6 @@ function Counter() {
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [09 · Пользовательские хуки](../09-custom-hooks/overview.ru.md)
 - [11 · Производительность рендера](../11-performance/overview.ru.md)
+- [Redux Toolkit](../../libraries/redux/overview.ru.md)
+- [MobX](../../libraries/mobx/overview.ru.md)
+- [Zustand](../../libraries/zustand/overview.ru.md)

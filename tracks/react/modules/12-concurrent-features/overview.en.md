@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, suspense, transitions, concurrent-rendering, error-boundaries]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Concurrent features
@@ -68,3 +68,4 @@ const Chart = lazy(() => import('./Chart'));
 - Next: the following module of the [React roadmap](../../overview.en.md)
 - [13 · Actions](../13-actions/overview.en.md)
 - [14 · Server rendering](../14-server-rendering/overview.en.md)
+- [Recipe: data fetching](../../recipes/data-fetching/overview.en.md)

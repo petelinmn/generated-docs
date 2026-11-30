@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, performance, memoization, react-compiler, profiling]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Производительность рендера
@@ -73,3 +73,5 @@ function Down() { return <><Field /><Expensive /></>; }
 - Главный поток и долгие задачи: [event loop в JavaScript](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [12 · Конкурентные возможности](../12-concurrent-features/overview.ru.md)
+- [Redux Toolkit](../../libraries/redux/overview.ru.md)
+- [MobX](../../libraries/mobx/overview.ru.md)

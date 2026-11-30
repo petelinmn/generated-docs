@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, forms, controlled-components, validation, form-data]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Forms
@@ -67,3 +67,4 @@ function Upper() {
 - Next: the following module of the [React roadmap](../../overview.en.md)
 - [10 · Testing](../10-testing/overview.en.md)
 - [13 · Actions](../13-actions/overview.en.md)
+- [Recipe: form validation](../../recipes/form-validation/overview.en.md)

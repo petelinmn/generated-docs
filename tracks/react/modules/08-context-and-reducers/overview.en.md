@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, context, use-reducer, state-management, hooks]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Context and reducers
@@ -76,3 +76,6 @@ function Counter() {
 - Next: the following module of the [React roadmap](../../overview.en.md)
 - [09 · Custom hooks](../09-custom-hooks/overview.en.md)
 - [11 · Rendering performance](../11-performance/overview.en.md)
+- [Redux Toolkit](../../libraries/redux/overview.en.md)
+- [MobX](../../libraries/mobx/overview.en.md)
+- [Zustand](../../libraries/zustand/overview.en.md)

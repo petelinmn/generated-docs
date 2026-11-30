@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, testing, vitest, testing-library, unit-testing]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # Testing
@@ -79,3 +79,4 @@ test('increments on click', async () => {
 - Vitest with types: [TypeScript track](../../../typescript/overview.en.md)
 - The same ideas on the server side: [unit testing in C#](../../../csharp/modules/16-testing-unit/overview.en.md)
 - Next: the following module of the [React roadmap](../../overview.en.md)
+- [Project: task board](../../projects/task-board/overview.en.md)

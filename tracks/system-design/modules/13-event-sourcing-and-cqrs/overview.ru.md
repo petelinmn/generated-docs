@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, event-sourcing, cqrs, events, projection, snapshot, upcasting]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Event sourcing и CQRS
@@ -60,3 +60,4 @@ Account account = Account.Replay([new Deposited(100), new Withdrawn(30)]); // ba
 - Пререквизиты: [согласованность](../07-consistency-and-cap/overview.ru.md), [сообщения и события](../08-messaging-and-events/overview.ru.md), [распределённые транзакции](../10-distributed-transactions/overview.ru.md)
 - В других треках: [C#: архитектура и CQRS](../../../csharp/modules/21-architecture/overview.ru.md), [основы Kafka](../../../kafka/modules/01-kafka-basics/overview.ru.md)
 - [Редьюсеры в React](../../../react/modules/08-context-and-reducers/overview.ru.md)
+- [Redux Toolkit](../../../react/libraries/redux/overview.ru.md)

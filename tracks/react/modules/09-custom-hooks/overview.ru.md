@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, custom-hooks, hooks, use-sync-external-store, reuse]
 versions: "React 19.3"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Пользовательские хуки
@@ -66,3 +66,4 @@ export function useToggle(initial = false) {
 - Обобщённые типы для хуков: [трек TypeScript](../../../typescript/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [10 · Тестирование](../10-testing/overview.ru.md)
+- [Zustand](../../libraries/zustand/overview.ru.md)
