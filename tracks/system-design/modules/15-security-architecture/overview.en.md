@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, security, threat-modeling, authorization, password-hashing, hmac, ssrf]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Security architecture
@@ -60,3 +60,4 @@ public static bool CanRead(User user, Document document) =>
 
 - Prerequisites: [API design](../05-api-design/overview.en.md), [reliability patterns](../09-reliability-patterns/overview.en.md)
 - In other tracks: [JWT authentication](../../../csharp/recipes/jwt-auth/overview.en.md), [Kubernetes security](../../../kubernetes/modules/17-security/overview.en.md), [RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.en.md)
+- [PostgreSQL security](../../../postgresql/modules/13-security/overview.en.md)

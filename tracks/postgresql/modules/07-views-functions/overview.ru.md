@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [view, materialized-view, plpgsql, stored-procedure, trigger]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Представления и функции
@@ -80,3 +80,4 @@ SELECT price_with_tax(10), price_with_tax(10, rate => 0.1);   -- 12.00 | 11.00
 - Дальше: следующий модуль по [дорожной карте PostgreSQL](../../overview.ru.md)
 - Из .NET: [EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - Место хранимой логики в проекте: [архитектурные стили](../../../system-design/modules/11-architecture-styles/overview.ru.md)
+- [Безопасность PostgreSQL](../13-security/overview.ru.md)

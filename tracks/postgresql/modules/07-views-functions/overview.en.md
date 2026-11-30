@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [view, materialized-view, plpgsql, stored-procedure, trigger]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Views and functions
@@ -80,3 +80,4 @@ SELECT price_with_tax(10), price_with_tax(10, rate => 0.1);   -- 12.00 | 11.00
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - From .NET: [EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - Where stored logic fits in a design: [architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
+- [PostgreSQL security](../13-security/overview.en.md)
