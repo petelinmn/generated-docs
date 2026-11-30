@@ -9,7 +9,7 @@ tags: [system-design, architecture, dotnet]
 versions: ".NET 11, C# 15"
 default_level: 6
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Architecture and system design
@@ -71,6 +71,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Distributed rate limiter](recipes/distributed-rate-limiter/overview.en.md) — one limit shared by several instances
 - [News feed](recipes/news-feed/overview.en.md) — fan-out on write and on read
 - [Notification service](recipes/notification-service/overview.en.md) — queues, retries, deduplication
+- [Messenger](recipes/chat-messenger/overview.en.md) — connections, message ordering, presence
 
 ## Projects
 

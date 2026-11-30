@@ -65,3 +65,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [Разбор задач](../17-design-case-studies/overview.ru.md)
 - [Секционирование PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
 - [Репликация PostgreSQL](../../../postgresql/modules/11-replication/overview.ru.md)
+- [Рецепт: мессенджер](../../recipes/chat-messenger/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, capacity-estimation, slo, availability, latency, percentiles]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Design process and estimation
@@ -70,3 +70,4 @@ double peakQps = averageQps * 3;                // about 6944
 - [Multi-region and recovery](../16-multi-region-and-dr/overview.en.md)
 - [Case studies](../17-design-case-studies/overview.en.md)
 - [Rendering performance in React](../../../react/modules/11-performance/overview.en.md)
+- [Recipe: news feed](../../recipes/news-feed/overview.en.md)

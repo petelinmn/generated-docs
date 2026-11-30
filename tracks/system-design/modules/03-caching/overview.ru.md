@@ -67,3 +67,4 @@ return price;
 - [Разбор задач](../17-design-case-studies/overview.ru.md)
 - [Рецепт: сокращатель ссылок](../../recipes/url-shortener/overview.ru.md)
 - [TanStack Query](../../../react/libraries/tanstack-query/overview.ru.md)
+- [Рецепт: лента новостей](../../recipes/news-feed/overview.ru.md)

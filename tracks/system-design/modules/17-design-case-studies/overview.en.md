@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, case-studies, url-shortener, news-feed, notifications, id-generation]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Case studies
@@ -61,3 +61,6 @@ Console.WriteLine(Base62.Encode(62)); // "10"
 - A neighbouring module: [multi-region](../16-multi-region-and-dr/overview.en.md)
 - In other tracks: [rate limiting](../../../csharp/recipes/rate-limiting/overview.en.md), [background jobs](../../../csharp/recipes/background-jobs/overview.en.md)
 - [Recipe: URL shortener](../../recipes/url-shortener/overview.en.md)
+- [Recipe: news feed](../../recipes/news-feed/overview.en.md)
+- [Recipe: notification service](../../recipes/notification-service/overview.en.md)
+- [Recipe: messenger](../../recipes/chat-messenger/overview.en.md)

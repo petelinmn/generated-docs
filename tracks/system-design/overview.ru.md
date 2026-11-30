@@ -9,7 +9,7 @@ tags: [system-design, architecture, dotnet]
 versions: ".NET 11, C# 15"
 default_level: 6
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Архитектура и system design
@@ -71,6 +71,7 @@ System design — это умение превратить требования 
 - [Распределённый rate limiter](recipes/distributed-rate-limiter/overview.ru.md) — общий лимит на несколько экземпляров
 - [Лента новостей](recipes/news-feed/overview.ru.md) — fan-out при записи и при чтении
 - [Сервис уведомлений](recipes/notification-service/overview.ru.md) — очереди, повторы, дедупликация
+- [Мессенджер](recipes/chat-messenger/overview.ru.md) — соединения, порядок сообщений, присутствие
 
 ## Проекты
 

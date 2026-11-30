@@ -643,6 +643,7 @@
 - [ ] recipes/distributed-rate-limiter
 - [ ] recipes/news-feed
 - [ ] recipes/notification-service
+- [ ] recipes/chat-messenger
 
 ### Проекты
 

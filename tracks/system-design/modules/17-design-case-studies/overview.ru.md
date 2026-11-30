@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, case-studies, url-shortener, news-feed, notifications, id-generation]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Разбор задач
@@ -61,3 +61,6 @@ Console.WriteLine(Base62.Encode(62)); // "10"
 - Соседний модуль: [несколько регионов](../16-multi-region-and-dr/overview.ru.md)
 - В других треках: [rate limiting](../../../csharp/recipes/rate-limiting/overview.ru.md), [фоновые задачи](../../../csharp/recipes/background-jobs/overview.ru.md)
 - [Рецепт: сокращатель ссылок](../../recipes/url-shortener/overview.ru.md)
+- [Рецепт: лента новостей](../../recipes/news-feed/overview.ru.md)
+- [Рецепт: сервис уведомлений](../../recipes/notification-service/overview.ru.md)
+- [Рецепт: мессенджер](../../recipes/chat-messenger/overview.ru.md)

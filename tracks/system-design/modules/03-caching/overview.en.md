@@ -67,3 +67,4 @@ return price;
 - [Case studies](../17-design-case-studies/overview.en.md)
 - [Recipe: URL shortener](../../recipes/url-shortener/overview.en.md)
 - [TanStack Query](../../../react/libraries/tanstack-query/overview.en.md)
+- [Recipe: news feed](../../recipes/news-feed/overview.en.md)
