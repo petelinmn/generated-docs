@@ -69,6 +69,7 @@ CREATE TABLE orders (
 - [System design: выбор хранилища](../../../system-design/modules/04-data-storage/overview.ru.md)
 - [Идентичность элементов списка в React](../../../react/modules/04-lists-and-keys/overview.ru.md)
 - [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)
+- [Рецепт: миграции схемы](../../recipes/schema-migrations/overview.ru.md)
 
 ## Источники
 

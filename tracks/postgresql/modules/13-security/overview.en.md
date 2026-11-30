@@ -60,3 +60,4 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 - Prerequisites: [01 · Basics](../01-postgresql-basics/overview.en.md), [07 · Views and functions](../07-views-functions/overview.en.md)
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - The same idea in other tracks: [security in system design](../../../system-design/modules/15-security-architecture/overview.en.md)
+- [Recipe: safe configuration](../../recipes/configuration/overview.en.md)

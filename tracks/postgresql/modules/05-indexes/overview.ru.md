@@ -91,3 +91,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [08 · JSON и операторы](../08-json-and-operators/overview.ru.md)
 - [09 · Производительность и EXPLAIN](../09-performance-explain/overview.ru.md)
 - [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)
+- [Рецепт: пагинация](../../recipes/pagination/overview.ru.md)

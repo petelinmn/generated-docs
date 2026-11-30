@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, delivery-semantics, exactly-once, transactions, isolation-level, idempotence]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-11-30
 ---
 
 # Семантика доставки
@@ -71,3 +71,4 @@ tp.begin_transaction(); tp.produce("out", value=b"v"); tp.commit_transaction()
 - Аналоги в других треках: [RabbitMQ: надёжность](../../../rabbitmq/modules/05-reliability/overview.ru.md)
 - [System design: сообщения и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
 - [System design: распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md)
+- [Рецепт: transactional outbox](../../../postgresql/recipes/outbox/overview.ru.md)

@@ -78,3 +78,6 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [09 · Performance and EXPLAIN](../09-performance-explain/overview.en.md)
 - [PostgreSQL replication](../11-replication/overview.en.md)
 - [PostgreSQL operations](../14-operations/overview.en.md)
+- [psycopg: Python driver](../../libraries/psycopg/overview.en.md)
+- [Recipe: schema migrations](../../recipes/schema-migrations/overview.en.md)
+- [Recipe: transactional outbox](../../recipes/outbox/overview.en.md)

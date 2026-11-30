@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [join, subquery, cte, lateral, set-operations]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Соединения и подзапросы
@@ -75,3 +75,4 @@ SELECT c.name, o.amount FROM customers c LEFT JOIN orders o ON o.customer_id = c
 - [05 · Индексы](../05-indexes/overview.ru.md)
 - [07 · Представления и функции](../07-views-functions/overview.ru.md)
 - [08 · JSON и операторы](../08-json-and-operators/overview.ru.md)
+- [SQLAlchemy](../../libraries/sqlalchemy/overview.ru.md)

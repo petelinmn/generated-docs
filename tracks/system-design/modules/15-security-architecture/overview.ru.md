@@ -61,3 +61,4 @@ public static bool CanRead(User user, Document document) =>
 - Пререквизиты: [проектирование API](../05-api-design/overview.ru.md), [паттерны надёжности](../09-reliability-patterns/overview.ru.md)
 - В других треках: [JWT-аутентификация](../../../csharp/recipes/jwt-auth/overview.ru.md), [безопасность Kubernetes](../../../kubernetes/modules/17-security/overview.ru.md), [RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.ru.md)
 - [Безопасность PostgreSQL](../../../postgresql/modules/13-security/overview.ru.md)
+- [Рецепт: безопасная конфигурация](../../../postgresql/recipes/configuration/overview.ru.md)

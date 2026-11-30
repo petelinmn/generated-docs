@@ -60,3 +60,4 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 - Пререквизиты: [01 · Основы](../01-postgresql-basics/overview.ru.md), [07 · Представления и функции](../07-views-functions/overview.ru.md)
 - Дальше: следующий модуль [дорожной карты PostgreSQL](../../overview.ru.md)
 - То же в других треках: [безопасность в system design](../../../system-design/modules/15-security-architecture/overview.ru.md)
+- [Рецепт: безопасная конфигурация](../../recipes/configuration/overview.ru.md)

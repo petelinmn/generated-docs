@@ -69,6 +69,7 @@ CREATE TABLE orders (
 - [System design: choosing storage](../../../system-design/modules/04-data-storage/overview.en.md)
 - [List item identity in React](../../../react/modules/04-lists-and-keys/overview.en.md)
 - [PostgreSQL partitioning](../10-partitioning/overview.en.md)
+- [Recipe: schema migrations](../../recipes/schema-migrations/overview.en.md)
 
 ## Sources
 

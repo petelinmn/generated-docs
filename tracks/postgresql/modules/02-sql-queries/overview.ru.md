@@ -74,6 +74,7 @@ ORDER BY total DESC;
 - [04 · Соединения и подзапросы](../04-joins-and-subqueries/overview.ru.md)
 - [05 · Индексы](../05-indexes/overview.ru.md)
 - [06 · Транзакции](../06-transactions/overview.ru.md)
+- [psycopg: драйвер Python](../../libraries/psycopg/overview.ru.md)
 
 ## Источники
 

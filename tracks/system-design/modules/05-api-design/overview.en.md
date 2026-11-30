@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, api-design, rest, grpc, idempotency, optimistic-concurrency, keyset-pagination, problem-details]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # API design
@@ -65,3 +65,4 @@ if (string.IsNullOrEmpty(key))
 - [Reliability patterns](../09-reliability-patterns/overview.en.md)
 - [Security architecture](../15-security-architecture/overview.en.md)
 - [Client forms in React](../../../react/modules/05-forms/overview.en.md)
+- [Recipe: pagination](../../../postgresql/recipes/pagination/overview.en.md)

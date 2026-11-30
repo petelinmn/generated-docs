@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [ef-core, orm, dbcontext, linq, change-tracking, migrations, n-plus-one, optimistic-concurrency, transactions, query-filters, raw-sql, inheritance-mapping, interceptors]
 versions: "EF Core 11.0, .NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # EF Core
@@ -83,3 +83,5 @@ EF generates `SELECT "p"."Title" FROM "Posts" … WHERE … "p"."Likes" >= @minL
 - [Transactions in PostgreSQL](../../../postgresql/modules/06-transactions/overview.en.md)
 - [Views and functions in PostgreSQL](../../../postgresql/modules/07-views-functions/overview.en.md)
 - [Query plans in PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.en.md)
+- [SQLAlchemy](../../../postgresql/libraries/sqlalchemy/overview.en.md)
+- [Recipe: schema migrations](../../../postgresql/recipes/schema-migrations/overview.en.md)

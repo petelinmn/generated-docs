@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, distributed-transactions, two-phase-commit, saga, outbox, inbox, idempotency]
 versions: ".NET 11, C# 15; Microsoft.Data.Sqlite 11.0.0"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Распределённые транзакции
@@ -63,3 +63,4 @@ Execute("INSERT INTO outbox (payload) VALUES ($a)", $"OrderPlaced:{orderId}");
 - В других треках: [саги в MassTransit](../../../csharp/libraries/masstransit/overview.ru.md), [транзакции в EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - [Event sourcing и CQRS](../13-event-sourcing-and-cqrs/overview.ru.md)
 - [Транзакции в PostgreSQL](../../../postgresql/modules/06-transactions/overview.ru.md)
+- [Рецепт: transactional outbox](../../../postgresql/recipes/outbox/overview.ru.md)
