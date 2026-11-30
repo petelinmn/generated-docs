@@ -644,6 +644,9 @@
 - [ ] recipes/news-feed
 - [ ] recipes/notification-service
 - [ ] recipes/chat-messenger
+- [ ] recipes/file-storage
+- [ ] recipes/payment-system
+- [ ] recipes/ticket-booking
 
 ### Проекты
 

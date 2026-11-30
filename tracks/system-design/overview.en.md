@@ -72,6 +72,9 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [News feed](recipes/news-feed/overview.en.md) — fan-out on write and on read
 - [Notification service](recipes/notification-service/overview.en.md) — queues, retries, deduplication
 - [Messenger](recipes/chat-messenger/overview.en.md) — connections, message ordering, presence
+- [File storage](recipes/file-storage/overview.en.md) — chunks by hash, versions, sync
+- [Payment system](recipes/payment-system/overview.en.md) — idempotency, double entry, reconciliation
+- [Ticket booking](recipes/ticket-booking/overview.en.md) — holds, locking, waiting room
 
 ## Projects
 

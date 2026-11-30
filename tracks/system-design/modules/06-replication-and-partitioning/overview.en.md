@@ -66,3 +66,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [PostgreSQL partitioning](../../../postgresql/modules/10-partitioning/overview.en.md)
 - [PostgreSQL replication](../../../postgresql/modules/11-replication/overview.en.md)
 - [Recipe: messenger](../../recipes/chat-messenger/overview.en.md)
+- [Recipe: file storage](../../recipes/file-storage/overview.en.md)

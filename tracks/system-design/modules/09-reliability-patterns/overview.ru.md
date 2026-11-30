@@ -67,3 +67,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Запросы из эффектов React](../../../react/modules/06-effects/overview.ru.md)
 - [Рецепт: распределённый rate limiter](../../recipes/distributed-rate-limiter/overview.ru.md)
 - [Рецепт: сервис уведомлений](../../recipes/notification-service/overview.ru.md)
+- [Рецепт: бронирование билетов](../../recipes/ticket-booking/overview.ru.md)

@@ -64,3 +64,4 @@ Execute("INSERT INTO outbox (payload) VALUES ($a)", $"OrderPlaced:{orderId}");
 - [Event sourcing and CQRS](../13-event-sourcing-and-cqrs/overview.en.md)
 - [Transactions in PostgreSQL](../../../postgresql/modules/06-transactions/overview.en.md)
 - [Recipe: transactional outbox](../../../postgresql/recipes/outbox/overview.en.md)
+- [Recipe: payment system](../../recipes/payment-system/overview.en.md)

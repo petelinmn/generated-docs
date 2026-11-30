@@ -67,3 +67,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Requests from React effects](../../../react/modules/06-effects/overview.en.md)
 - [Recipe: distributed rate limiter](../../recipes/distributed-rate-limiter/overview.en.md)
 - [Recipe: notification service](../../recipes/notification-service/overview.en.md)
+- [Recipe: ticket booking](../../recipes/ticket-booking/overview.en.md)

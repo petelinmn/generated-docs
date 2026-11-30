@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, consistency, cap-theorem, isolation-levels, mvcc, write-skew, crdt]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # Согласованность и CAP
@@ -65,3 +65,4 @@ public static bool HasQuorum(int reachable, int n) => reachable > n / 2;
 - [Event sourcing и CQRS](../13-event-sourcing-and-cqrs/overview.ru.md)
 - [Несколько регионов и восстановление](../16-multi-region-and-dr/overview.ru.md)
 - [Транзакции в PostgreSQL](../../../postgresql/modules/06-transactions/overview.ru.md)
+- [Рецепт: бронирование билетов](../../recipes/ticket-booking/overview.ru.md)

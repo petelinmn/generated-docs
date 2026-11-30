@@ -72,6 +72,9 @@ System design — это умение превратить требования 
 - [Лента новостей](recipes/news-feed/overview.ru.md) — fan-out при записи и при чтении
 - [Сервис уведомлений](recipes/notification-service/overview.ru.md) — очереди, повторы, дедупликация
 - [Мессенджер](recipes/chat-messenger/overview.ru.md) — соединения, порядок сообщений, присутствие
+- [Файловое хранилище](recipes/file-storage/overview.ru.md) — части по хэшу, версии, синхронизация
+- [Платёжная система](recipes/payment-system/overview.ru.md) — идемпотентность, двойная запись, сверка
+- [Бронирование билетов](recipes/ticket-booking/overview.ru.md) — удержания, блокировки, очередь ожидания
 
 ## Проекты
 

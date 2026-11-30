@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, data-modeling, database-index, b-tree, lsm-tree, query-plan, nosql]
 versions: ".NET 11, C# 15; Microsoft.Data.Sqlite 11.0.0"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Data storage
@@ -65,3 +65,4 @@ SELECT body FROM messages WHERE chat_id = 1 ORDER BY sent_at DESC LIMIT 20;
 - [Indexes in PostgreSQL](../../../postgresql/modules/05-indexes/overview.en.md)
 - [JSON in PostgreSQL](../../../postgresql/modules/08-json-and-operators/overview.en.md)
 - [Query plans in PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.en.md)
+- [Recipe: file storage](../../recipes/file-storage/overview.en.md)
