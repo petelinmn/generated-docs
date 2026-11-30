@@ -8,7 +8,7 @@ slug: sqlalchemy
 part: 2
 tags: [sqlalchemy,orm,python,n-plus-one,unit-of-work]
 versions: "SQLAlchemy 2.1.9, psycopg 3.3.9, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -58,7 +58,7 @@ Base.metadata.drop_all(engine)      # lab only: deletes the tables
 Base.metadata.create_all(engine)
 ```
 
-`postgresql+psycopg` выбирает psycopg 3. `create_all` создаёт отсутствующие таблицы, но не изменяет существующие — для этого [миграции](../../recipes/schema-migrations/overview.ru.md).
+`postgresql+psycopg` явно указывает psycopg 3 (в SQLAlchemy 2.1 он же используется и для `postgresql://` без драйвера). `create_all` создаёт отсутствующие таблицы, но не изменяет существующие — для этого [миграции](../../recipes/schema-migrations/overview.ru.md).
 
 ## Сессия
 

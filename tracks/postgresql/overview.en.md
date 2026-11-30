@@ -8,7 +8,7 @@ slug: postgresql
 tags: [postgresql, sql, relational-database, transactions, indexes, ddl]
 versions: "PostgreSQL 17+"
 default_level: 4
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -100,6 +100,6 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default de
 ## Sources
 
 - [PostgreSQL 17 documentation](https://www.postgresql.org/docs/17/index.html)
-- [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial-sql.html)
-- [PostgreSQL SQL commands](https://www.postgresql.org/docs/current/sql.html)
-- [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
+- [PostgreSQL tutorial](https://www.postgresql.org/docs/17/tutorial-sql.html)
+- [PostgreSQL SQL commands](https://www.postgresql.org/docs/17/sql.html)
+- [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html)

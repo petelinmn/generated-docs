@@ -8,7 +8,7 @@ slug: pgadmin
 part: 1
 tags: [pgadmin,gui,administration]
 versions: "pgAdmin 4 9.19, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -20,13 +20,13 @@ updated: 2026-11-30
 
 ## Query plans
 
-The Query Tool has Explain and Explain Analyze: the plan is shown graphically, as a table and as statistics. Explain Analyze **runs** the query: see [EXPLAIN](../../modules/09-performance-explain/overview.en.md).
+The Query Tool has Explain and Explain Analyze: the plan is shown on the Graphical, Analysis and Statistics tabs; Explain Analyze also runs with `Shift+F7`. Explain Analyze **runs** the query: see [EXPLAIN](../../modules/09-performance-explain/overview.en.md).
 
 "Execute script" runs the whole text or the selection, "Execute query" the statement at the cursor. Confusing them can run more than intended.
 
 ## Backups
 
-The Backup dialog calls `pg_dump`: Custom, Tar, Plain and Directory formats, choice of sections and objects. The job runs in the background and shows on the Processes tab. The Restore dialog restores such copies, with Clean before restore and Single transaction options. What the options mean: [pg_dump](../pg-dump/overview.en.md).
+The Backup dialog calls `pg_dump`: Custom, Tar, Plain and Directory formats, choice of sections and objects. The job runs in the background and shows on the Processes tab. In server mode the backup file goes to the user's storage on the pgAdmin server (in the container, `/var/lib/pgadmin/storage/`). The Restore dialog restores such copies, with Clean before restore and Single transaction options. What the options mean: [pg_dump](../pg-dump/overview.en.md).
 
 ## Import and export
 

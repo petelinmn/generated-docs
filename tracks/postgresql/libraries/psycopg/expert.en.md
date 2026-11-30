@@ -8,7 +8,7 @@ slug: psycopg
 part: 1
 tags: [psycopg,python,postgresql,connection-pool,sql-injection]
 versions: "psycopg 3.3.9, psycopg-pool 3.3.3, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -56,6 +56,45 @@ asyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)   # required on Wind
 ```text
 (42,)
 ```
+
+## Notifications, pipeline and prepared statements
+
+```python
+from psycopg.rows import class_row, scalar_row
+from dataclasses import dataclass
+
+@dataclass
+class Item:
+    id: int
+    name: str
+
+with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as c:
+    c.execute("CREATE TEMP TABLE it (id int, name text)")
+    with c.pipeline():                       # statements are sent without waiting for each reply
+        for i in range(3):
+            c.execute("INSERT INTO it VALUES (%s, %s)", (i, f"n{i}"))
+    with c.cursor(row_factory=class_row(Item)) as cur:
+        print(cur.execute("SELECT * FROM it ORDER BY id LIMIT 1").fetchone())
+    with c.cursor(row_factory=scalar_row) as cur:
+        print(cur.execute("SELECT count(*) FROM it").fetchone())
+
+    c.execute("LISTEN jobs")
+    c.execute("SELECT pg_notify(%s, %s)", ("jobs", "hello"))   # NOTIFY itself takes no parameters
+    print([n.payload for n in c.notifies(timeout=1)])
+    print(c.prepare_threshold)
+```
+
+```text
+Item(id=0, name='n0')
+3
+['hello']
+5
+```
+
+- `SET` and `NOTIFY` take no server-side parameters: use `set_config()` and `pg_notify()`.
+- A notification sent before `LISTEN` is not delivered.
+- A query run more than `prepare_threshold` times (5 by default) is prepared on the server. With PgBouncer this needs PgBouncer 1.22+ with `max_prepared_statements > 0` and libpq 17+; otherwise set `prepare_threshold=None`.
+- The documentation marks pipeline mode as experimental.
 
 ## Gotchas
 

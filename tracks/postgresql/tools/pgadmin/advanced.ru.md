@@ -8,7 +8,7 @@ slug: pgadmin
 part: 1
 tags: [pgadmin,gui,administration]
 versions: "pgAdmin 4 9.19, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -20,13 +20,13 @@ updated: 2026-11-30
 
 ## Планы запросов
 
-В Query Tool есть Explain и Explain Analyze: план показывается графически, таблицей и сводной статистикой. Explain Analyze **выполняет** запрос — см. [EXPLAIN](../../modules/09-performance-explain/overview.ru.md).
+В Query Tool есть Explain и Explain Analyze: план показывается на вкладках Graphical, Analysis и Statistics; Explain Analyze запускается и клавишами `Shift+F7`. Explain Analyze **выполняет** запрос — см. [EXPLAIN](../../modules/09-performance-explain/overview.ru.md).
 
 «Execute script» выполняет весь текст или выделение, «Execute query» — оператор под курсором. Перепутав их, можно выполнить больше, чем хотели.
 
 ## Резервные копии
 
-Диалог Backup вызывает `pg_dump`: форматы Custom, Tar, Plain, Directory, выбор секций и объектов. Задача выполняется в фоне и видна на вкладке Processes. Диалог Restore восстанавливает такие копии; есть опции Clean before restore и Single transaction. Смысл опций — в [pg_dump](../pg-dump/overview.ru.md).
+Диалог Backup вызывает `pg_dump`: форматы Custom, Tar, Plain, Directory, выбор секций и объектов. Задача выполняется в фоне и видна на вкладке Processes. В серверном режиме файл копии попадает в хранилище пользователя на сервере pgAdmin (в контейнере — `/var/lib/pgadmin/storage/`). Диалог Restore восстанавливает такие копии; есть опции Clean before restore и Single transaction. Смысл опций — в [pg_dump](../pg-dump/overview.ru.md).
 
 ## Импорт и экспорт
 

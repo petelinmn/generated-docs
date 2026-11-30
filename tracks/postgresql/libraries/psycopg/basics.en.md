@@ -8,7 +8,7 @@ slug: psycopg
 part: 1
 tags: [psycopg,python,postgresql,connection-pool,sql-injection]
 versions: "psycopg 3.3.9, psycopg-pool 3.3.3, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

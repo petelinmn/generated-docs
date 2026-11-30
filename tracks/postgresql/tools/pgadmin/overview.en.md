@@ -9,7 +9,7 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [pgadmin,gui,administration]
 versions: "pgAdmin 4 9.19, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

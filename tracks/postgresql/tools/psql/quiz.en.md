@@ -8,7 +8,7 @@ slug: psql
 part: 1
 tags: [psql,cli,scripting]
 versions: "PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

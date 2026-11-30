@@ -8,7 +8,7 @@ slug: 10-partitioning
 part: 3
 tags: [partitioning, partition-pruning, retention, ddl]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -146,6 +146,31 @@ SELECT count(*) FROM ONLY parent;
 ```
 
 `PRIMARY KEY`, `UNIQUE` and foreign keys are not inherited, so the duplicate `id = 1` is accepted. `ONLY` restricts a query to the parent. `ANALYZE` of the parent does not process the children, and a parent with children can be dropped only with `CASCADE`. Use the declarative syntax for partitioning.
+
+## Sub-partitioning
+
+A partition can itself be partitioned, for example by month and then by hash. A unique key must then include the columns of every level.
+
+```sql
+CREATE TABLE m (id int, at date) PARTITION BY RANGE (at);
+CREATE TABLE m_2026_01 PARTITION OF m FOR VALUES FROM ('2026-01-01') TO ('2026-02-01') PARTITION BY HASH (id);
+CREATE TABLE m_2026_01_a PARTITION OF m_2026_01 FOR VALUES WITH (MODULUS 2, REMAINDER 0);
+CREATE TABLE m_2026_01_b PARTITION OF m_2026_01 FOR VALUES WITH (MODULUS 2, REMAINDER 1);
+SELECT relid, isleaf, level FROM pg_partition_tree('m') ORDER BY level, relid::text;
+ALTER TABLE m ADD PRIMARY KEY (at);
+```
+
+```text
+    relid    | isleaf | level
+-------------+--------+-------
+ m           | f      |     0
+ m_2026_01   | f      |     1
+ m_2026_01_a | t      |     2
+ m_2026_01_b | t      |     2
+
+ERROR:  unique constraint on partitioned table must include all partitioning columns
+DETAIL:  PRIMARY KEY constraint on table "m_2026_01" lacks column "id" which is part of the partition key.
+```
 
 ## Gotchas
 

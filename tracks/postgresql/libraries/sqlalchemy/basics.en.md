@@ -8,7 +8,7 @@ slug: sqlalchemy
 part: 2
 tags: [sqlalchemy,orm,python,n-plus-one,unit-of-work]
 versions: "SQLAlchemy 2.1.9, psycopg 3.3.9, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -58,7 +58,7 @@ Base.metadata.drop_all(engine)      # lab only: deletes the tables
 Base.metadata.create_all(engine)
 ```
 
-`postgresql+psycopg` selects psycopg 3. `create_all` creates missing tables but does not alter existing ones: use [migrations](../../recipes/schema-migrations/overview.en.md) for that.
+`postgresql+psycopg` names psycopg 3 explicitly (SQLAlchemy 2.1 also uses it for a bare `postgresql://`). `create_all` creates missing tables but does not alter existing ones: use [migrations](../../recipes/schema-migrations/overview.en.md) for that.
 
 ## Session
 

@@ -8,7 +8,7 @@ slug: 14-operations
 part: 3
 tags: [operations,configuration,monitoring,vacuum,extensions]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -78,6 +78,10 @@ SELECT datname, age(datfrozenxid) AS xid_age FROM pg_database ORDER BY 2 DESC;
 | растёт диск | мёртвые строки, неактивные слоты, архив WAL, временные файлы |
 | частые контрольные точки | `pg_stat_checkpointer.num_requested`, `max_wal_size` |
 | не хватает соединений | пул, `idle in transaction` |
+
+## Autovacuum после вставок
+
+Кроме порога по мёртвым строкам есть порог по вставленным: `autovacuum_vacuum_insert_threshold` (1000) плюс `autovacuum_vacuum_insert_scale_factor` (0,2). Поэтому таблицы, куда только пишут, тоже регулярно проходят `VACUUM`, который обновляет карту видимости и замораживает строки.
 
 ## Подвохи
 

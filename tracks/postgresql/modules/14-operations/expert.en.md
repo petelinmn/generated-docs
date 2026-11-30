@@ -8,7 +8,7 @@ slug: 14-operations
 part: 3
 tags: [operations,configuration,monitoring,vacuum,extensions]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -78,6 +78,10 @@ SELECT datname, age(datfrozenxid) AS xid_age FROM pg_database ORDER BY 2 DESC;
 | disk grows | dead rows, inactive slots, WAL archive, temporary files |
 | frequent checkpoints | `pg_stat_checkpointer.num_requested`, `max_wal_size` |
 | out of connections | a pool, `idle in transaction` |
+
+## Autovacuum after inserts
+
+Besides the dead row threshold there is one for inserted rows: `autovacuum_vacuum_insert_threshold` (1000) plus `autovacuum_vacuum_insert_scale_factor` (0.2). So insert-only tables are vacuumed regularly too, which updates the visibility map and freezes rows.
 
 ## Gotchas
 

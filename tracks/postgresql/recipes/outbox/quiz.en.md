@@ -8,7 +8,7 @@ slug: outbox
 part: 3
 tags: [transactional-outbox,messaging,idempotency,skip-locked]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

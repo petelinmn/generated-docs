@@ -8,7 +8,7 @@ slug: 13-security
 part: 3
 tags: [security,roles,privileges,row-level-security,tls,sql-injection]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -78,6 +78,27 @@ SET ROLE alice; SELECT * FROM shop.orders ORDER BY id; RESET ROLE;
 ----+--------+-------
   1 | acme   |    10
 ```
+
+## Checking pg_hba.conf and column privileges
+
+`pg_hba_file_rules` parses the file before it is applied: for a `hostssl` line with SSL off, the `error` column says `hostssl record cannot match because SSL is disabled`. Column rights are checked with `has_column_privilege`.
+
+```sql
+CREATE TABLE people (id int, ssn text);
+CREATE ROLE clerk NOLOGIN;
+GRANT SELECT (id) ON people TO clerk;
+SELECT has_table_privilege('clerk', 'people', 'SELECT')        AS whole_table,
+       has_column_privilege('clerk', 'people', 'id', 'SELECT') AS id_column,
+       has_column_privilege('clerk', 'people', 'ssn', 'SELECT') AS ssn_column;
+```
+
+```text
+ whole_table | id_column | ssn_column
+-------------+-----------+------------
+ f           | t         | f
+```
+
+`ALTER ROLE ... SET` settings come only from the role you log in as: group membership does not pass them on, and `SET ROLE` does not apply them. Changing a password does not drop open connections.
 
 ## Gotchas
 

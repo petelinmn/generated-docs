@@ -8,7 +8,7 @@ slug: 11-replication
 part: 3
 tags: [replication,wal,logical-replication,failover]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

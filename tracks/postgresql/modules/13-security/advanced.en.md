@@ -8,7 +8,7 @@ slug: 13-security
 part: 3
 tags: [security,roles,privileges,row-level-security,tls,sql-injection]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

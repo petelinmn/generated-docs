@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [pagination,keyset-pagination,indexes]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

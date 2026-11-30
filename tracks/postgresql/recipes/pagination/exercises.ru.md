@@ -8,7 +8,7 @@ slug: pagination
 part: 2
 tags: [pagination,keyset-pagination,indexes]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

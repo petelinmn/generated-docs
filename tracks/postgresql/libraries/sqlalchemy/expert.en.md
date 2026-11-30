@@ -8,7 +8,7 @@ slug: sqlalchemy
 part: 2
 tags: [sqlalchemy,orm,python,n-plus-one,unit-of-work]
 versions: "SQLAlchemy 2.1.9, psycopg 3.3.9, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -57,6 +57,71 @@ B1 ['FOR', 'UPDATE']
 ```
 
 (`queries` is the list from [advanced theory](advanced.en.md).)
+
+## Versioning, upsert, forbidding lazy loads and async
+
+```python
+from sqlalchemy.dialects.postgresql import JSONB, insert as pg_insert
+from sqlalchemy.orm import raiseload
+
+class Doc(Base):
+    __tablename__ = "docs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(unique=True)
+    meta: Mapped[dict] = mapped_column(JSONB, default=dict)
+    version: Mapped[int] = mapped_column(nullable=False)
+    __mapper_args__ = {"version_id_col": version}
+
+Doc.__table__.drop(engine, checkfirst=True)
+Doc.__table__.create(engine)
+with Session(engine) as s, s.begin():
+    s.add(Doc(slug="a"))
+
+first, second = Session(engine), Session(engine)
+d1 = first.scalars(select(Doc)).one()
+d2 = second.scalars(select(Doc)).one()
+d1.slug = "b"; first.commit()
+d2.slug = "c"
+try:
+    second.commit()
+except Exception as e:
+    print(type(e).__name__)
+first.close(); second.close()
+
+stmt = pg_insert(Doc).values(slug="b", meta={"n": 1}, version=1)
+stmt = stmt.on_conflict_do_update(index_elements=["slug"], set_={"meta": stmt.excluded.meta})
+with engine.begin() as c:
+    print(c.execute(stmt.returning(Doc.meta)).scalar())
+
+with Session(engine) as s:
+    a = s.scalars(select(Author).options(raiseload(Author.books)).limit(1)).one()
+    try:
+        a.books
+    except Exception as e:
+        print(type(e).__name__)
+
+import asyncio
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+async def main():
+    aengine = create_async_engine(os.environ["DATABASE_URL"])
+    async with async_sessionmaker(aengine)() as s:
+        print(await s.scalar(select(func.count()).select_from(Doc)))
+    await aengine.dispose()
+
+asyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)
+```
+
+```text
+StaleDataError
+{'n': 1}
+InvalidRequestError
+1
+```
+
+- In 2.1 a `postgresql://` URL without a driver uses psycopg 3; psycopg2 needs `postgresql+psycopg2://`.
+- `version_id_col` does not apply to bulk `update()` and `delete()`.
+- Async needs the `greenlet` package: `pip install "sqlalchemy[asyncio]"`.
 
 ## Gotchas
 

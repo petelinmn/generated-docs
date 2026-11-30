@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [configuration,connection-string,roles,security,secrets]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

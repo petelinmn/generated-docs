@@ -8,7 +8,7 @@ slug: 12-backups-and-recovery
 part: 3
 tags: [backup,pg-dump,pg-basebackup,point-in-time-recovery,wal]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

@@ -8,7 +8,7 @@ slug: inventory-service
 part: 2
 tags: [inventory,transactions,schema-design,backup]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

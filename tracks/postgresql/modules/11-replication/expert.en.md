@@ -8,7 +8,7 @@ slug: 11-replication
 part: 3
 tags: [replication,wal,logical-replication,failover]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -89,6 +89,22 @@ A subscriber starts receiving a table newly added to a publication after `ALTER 
 ## Conflicts on a standby
 
 A long query on a standby may need row versions that the primary has already removed with `VACUUM`. After `max_standby_streaming_delay` the query is cancelled. Options: a longer delay (lag grows) or `hot_standby_feedback` (dead rows pile up on the primary).
+
+## Publication filters
+
+A publication can send only some rows and columns. For `UPDATE` and `DELETE` the filter and column list must agree with the replica identity: if the filter uses another column, the change is rejected on the publisher.
+
+```sql
+CREATE TABLE ev (id int PRIMARY KEY, region text, secret text);
+CREATE PUBLICATION eu_only FOR TABLE ev (id, region) WHERE (region = 'eu');
+INSERT INTO ev VALUES (1, 'eu', 's');
+UPDATE ev SET region = 'us' WHERE id = 1;
+```
+
+```text
+ERROR:  cannot update table "ev"
+DETAIL:  Column used in the publication WHERE expression is not part of the replica identity.
+```
 
 ## Gotchas
 

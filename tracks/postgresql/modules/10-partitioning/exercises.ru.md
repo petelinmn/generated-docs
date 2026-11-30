@@ -8,7 +8,7 @@ slug: 10-partitioning
 part: 3
 tags: [partitioning, partition-pruning, retention, ddl]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

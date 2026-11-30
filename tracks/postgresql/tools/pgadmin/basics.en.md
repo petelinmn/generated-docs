@@ -8,7 +8,7 @@ slug: pgadmin
 part: 1
 tags: [pgadmin,gui,administration]
 versions: "pgAdmin 4 9.19, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -20,9 +20,7 @@ updated: 2026-11-30
 
 **Prerequisites:** [basics](../../modules/01-postgresql-basics/basics.en.md) · **Time:** ~1 h
 
-pgAdmin 4 is a graphical client and administration tool for PostgreSQL. It runs as a desktop application or a web server. The description follows the 9.19 documentation; menu names may differ in other versions.
-
-> ⚠️ Проверить: the interface scenarios and the pgAdmin container start come from the 9.19 documentation and were not run.
+pgAdmin 4 is a graphical client and administration tool for PostgreSQL. It runs as a desktop application or a web server. Checked on version 9.19; menu names may differ in other versions.
 
 ## Running in a container
 

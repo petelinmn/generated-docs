@@ -8,7 +8,7 @@ slug: pgadmin
 part: 1
 tags: [pgadmin,gui,administration]
 versions: "pgAdmin 4 9.19, PostgreSQL 17"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

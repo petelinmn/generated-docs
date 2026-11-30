@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [backup,pg-dump,pg-basebackup,point-in-time-recovery,wal]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

@@ -8,7 +8,7 @@ slug: 13-security
 part: 3
 tags: [security,roles,privileges,row-level-security,tls,sql-injection]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -78,6 +78,27 @@ SET ROLE alice; SELECT * FROM shop.orders ORDER BY id; RESET ROLE;
 ----+--------+-------
   1 | acme   |    10
 ```
+
+## Проверка pg_hba.conf и права на столбцы
+
+`pg_hba_file_rules` разбирает файл до применения: например, для строки `hostssl` при выключенном SSL в столбце `error` будет `hostssl record cannot match because SSL is disabled`. Права на столбцы проверяет `has_column_privilege`.
+
+```sql
+CREATE TABLE people (id int, ssn text);
+CREATE ROLE clerk NOLOGIN;
+GRANT SELECT (id) ON people TO clerk;
+SELECT has_table_privilege('clerk', 'people', 'SELECT')        AS whole_table,
+       has_column_privilege('clerk', 'people', 'id', 'SELECT') AS id_column,
+       has_column_privilege('clerk', 'people', 'ssn', 'SELECT') AS ssn_column;
+```
+
+```text
+ whole_table | id_column | ssn_column
+-------------+-----------+------------
+ f           | t         | f
+```
+
+Настройки `ALTER ROLE ... SET` берутся только у роли, под которой выполнен вход: по членству в группе они не наследуются, и `SET ROLE` их не применяет. Смена пароля не разрывает открытые соединения.
 
 ## Подвохи
 

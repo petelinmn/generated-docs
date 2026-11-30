@@ -8,7 +8,7 @@ slug: 11-replication
 part: 3
 tags: [replication,wal,logical-replication,failover]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -89,6 +89,22 @@ SELECT pg_current_wal_lsn(), pg_walfile_name(pg_current_wal_lsn());
 ## Конфликты на standby
 
 Длинный запрос на standby может требовать версии строк, которые primary уже убрал `VACUUM`. По истечении `max_standby_streaming_delay` запрос отменяется. Варианты: увеличить задержку (растёт отставание) или включить `hot_standby_feedback` (на primary копятся мёртвые строки).
+
+## Фильтры публикации
+
+Публикация может отдавать только часть строк и столбцов. Фильтр и список столбцов для `UPDATE` и `DELETE` должны согласовываться с replica identity: если фильтр использует другой столбец, изменение отклоняется уже на издателе.
+
+```sql
+CREATE TABLE ev (id int PRIMARY KEY, region text, secret text);
+CREATE PUBLICATION eu_only FOR TABLE ev (id, region) WHERE (region = 'eu');
+INSERT INTO ev VALUES (1, 'eu', 's');
+UPDATE ev SET region = 'us' WHERE id = 1;
+```
+
+```text
+ERROR:  cannot update table "ev"
+DETAIL:  Column used in the publication WHERE expression is not part of the replica identity.
+```
 
 ## Подвохи
 
