@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, observability, distributed-tracing, metrics, slo, histogram, sampling]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Telemetry 11.0.1"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Observability and SLOs
@@ -61,3 +61,4 @@ _orders.Add(1, outcome);
 - Prerequisites: [design process and SLOs](../01-design-process/overview.en.md), [reliability patterns](../09-reliability-patterns/overview.en.md)
 - In other tracks: [observability in .NET](../../../csharp/modules/22-observability/overview.en.md), [observability in Kubernetes](../../../kubernetes/modules/16-observability/overview.en.md), [Serilog](../../../csharp/libraries/serilog/overview.en.md)
 - [Query performance in PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.en.md)
+- [PostgreSQL operations](../../../postgresql/modules/14-operations/overview.en.md)

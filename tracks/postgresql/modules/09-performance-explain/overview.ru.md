@@ -93,3 +93,4 @@ Execution Time: 0.095 ms
 - Из .NET: [EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - [Планы запросов и движки хранения: хранение данных](../../../system-design/modules/04-data-storage/overview.ru.md)
 - [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)
+- [Эксплуатация PostgreSQL](../14-operations/overview.ru.md)

@@ -77,3 +77,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [07 · Представления и функции](../07-views-functions/overview.ru.md)
 - [09 · Производительность и EXPLAIN](../09-performance-explain/overview.ru.md)
 - [Репликация PostgreSQL](../11-replication/overview.ru.md)
+- [Эксплуатация PostgreSQL](../14-operations/overview.ru.md)
