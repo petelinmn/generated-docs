@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [sql, select, where, group-by, having, order-by, limit, aggregates]
 versions: "PostgreSQL 17+"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # SQL-запросы
@@ -19,16 +19,17 @@ updated: 2026-11-26
 
 ## Коротко
 
-`SELECT` читает строки и вычисляет выражения; `FROM` выбирает источники, `WHERE` фильтрует до агрегации, `GROUP BY` объединяет строки, `HAVING` фильтрует группы, а `ORDER BY` задаёт порядок вывода. PostgreSQL обрабатывает запрос логическим планом и формирует результат в виде таблицы строк.
+`SELECT` читает строки и вычисляет выражения: `FROM` выбирает источник, `WHERE` отбирает строки, `GROUP BY` объединяет их, `HAVING` фильтрует группы, `ORDER BY` задаёт порядок, `LIMIT` ограничивает вывод. Запрос описывает, какой результат нужен, а способ его получения выбирает планировщик. Большинство сюрпризов связано с тремя вещами: `NULL`, логическим порядком обработки и рамкой оконных функций.
 
 ## Ключевые идеи
 
-- SELECT может вычислять выражения, функции и агрегаты.
-- `WHERE` не принимает результаты агрегатов.
-- `HAVING` фильтрует сгруппированные группы.
-- `ORDER BY` нужен для заданного порядка результата.
-- `LIMIT` и `OFFSET` ограничивают вывод, а keyset-пагинация часто лучше offset на больших наборах.
-- Порядок таблицы не гарантируется без `ORDER BY`.
+- Без `ORDER BY` порядок строк не гарантирован.
+- `NULL` означает «неизвестно»: проверяется через `IS NULL`.
+- `WHERE` работает до агрегации, `HAVING` — после.
+- Агрегаты пропускают `NULL`; `sum` пустого набора — `NULL`.
+- Оконная функция вычисляет по группе, не сворачивая строки.
+- `UNION`, `INTERSECT`, `EXCEPT` без `ALL` убирают повторы.
+- Keyset-пагинация не пересчитывает пропущенные страницы.
 
 ## Минимальный пример
 
@@ -49,13 +50,18 @@ ORDER BY total DESC;
  Ada      |    65
 ```
 
+## Когда применять
+
+- ✅ Отбор, агрегация и ранжирование данных рядом с тем местом, где они лежат.
+- ❌ Не выгружайте таблицу целиком, чтобы фильтровать и суммировать её в коде приложения.
+
 ## Уровни материала
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая теория](basics.ru.md) | SELECT, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT |
-| [2. Продвинутая теория](advanced.ru.md) | DISTINCT, NULL, CASE, set operations, window functions |
-| [3. Экспертная теория](expert.ru.md) | логический порядок, планировщик, типы выражений, подвохи |
+| [1. Базовая теория](basics.ru.md) | SELECT, WHERE, ORDER BY, агрегаты, HAVING, пагинация |
+| [2. Продвинутая теория](advanced.ru.md) | NULL, DISTINCT ON, CASE, FILTER, наборы, окна |
+| [3. Экспертная теория](expert.ru.md) | порядок обработки, справочник, рамки окон, подвохи, вопросы |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn postgresql 02-sql-queries level 5` |
 | 6. Тесты | ещё не создан — `/learn postgresql 02-sql-queries level 6` |
@@ -71,6 +77,6 @@ ORDER BY total DESC;
 
 ## Источники
 
-- [PostgreSQL SELECT](https://www.postgresql.org/docs/current/sql-select.html)
-- [PostgreSQL queries](https://www.postgresql.org/docs/current/queries.html)
-- [PostgreSQL aggregate functions](https://www.postgresql.org/docs/current/functions-aggregate.html)
+- [PostgreSQL 17: SELECT](https://www.postgresql.org/docs/17/sql-select.html)
+- [PostgreSQL 17: queries](https://www.postgresql.org/docs/17/queries.html)
+- [PostgreSQL 17: aggregate functions](https://www.postgresql.org/docs/17/functions-aggregate.html)

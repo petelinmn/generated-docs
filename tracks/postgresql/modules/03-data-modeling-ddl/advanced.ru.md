@@ -9,45 +9,114 @@ part: 1
 tags: [normalization, enum, generated-column, migrations, on-delete]
 versions: "PostgreSQL 17+"
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # Проектирование схемы и DDL: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+Опирается на [базовую теорию](basics.ru.md) и её таблицы.
+
 ## Нормализация
 
-Нормализованная модель избегает повторяемого факта в разных таблицах. Денормализация возможна ради чтения или производительности, но требует стратегии синхронизации.
+| Форма | Требование | Нарушение |
+|---|---|---|
+| 1NF | в ячейке одно значение | `phones = '1,2,3'` |
+| 2NF | неключевой столбец зависит от всего составного ключа | название товара в `order_items` |
+| 3NF | нет зависимости через неключевой столбец | email клиента в `orders` |
 
-## ON DELETE
+Денормализуют осознанно. Цена на момент заказа в `order_items` — не дубликат, а отдельный исторический факт.
+
+## Действия внешнего ключа
+
+| `ON DELETE` / `ON UPDATE` | Что происходит с дочерними строками |
+|---|---|
+| `NO ACTION` (по умолчанию) | ошибка; проверку можно отложить |
+| `RESTRICT` | ошибка сразу |
+| `CASCADE` | удаляются или обновляются |
+| `SET NULL` | ссылка становится `NULL` |
+| `SET DEFAULT` | ссылка получает значение по умолчанию |
 
 ```sql
-CREATE TABLE order_items (
-    order_id bigint NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-    product_id bigint NOT NULL REFERENCES products(id),
-    quantity integer NOT NULL CHECK (quantity > 0),
-    PRIMARY KEY (order_id, product_id)
-);
+DELETE FROM customers WHERE id = 1;
+-- ERROR:  update or delete on table "customers" violates foreign key constraint "orders_customer_id_fkey" on table "orders"
+DELETE FROM orders WHERE id = 1;          -- позиции удалятся каскадом
+SELECT count(*) FROM order_items;         -- 0
 ```
 
-`CASCADE` удаляет зависимые строки вместе с родителем; для частых удалений это должно быть явно спроектировано.
+## Индексы не создаются для внешних ключей
 
-## Сгенерированные столбцы
+`PRIMARY KEY` и `UNIQUE` создают индекс сами, `REFERENCES` — нет. После создания четырёх таблиц у `orders` есть только `orders_pkey`, без индекса на `customer_id`. Без него соединения и удаление родителя могут читать всю дочернюю таблицу.
+
+```sql
+CREATE INDEX ON orders (customer_id);
+```
+
+## Генерируемые столбцы
 
 ```sql
 CREATE TABLE invoices (
-    net numeric(12,2),
-    tax numeric(12,2),
-    total numeric(12,2) GENERATED ALWAYS AS (net + tax) STORED
-);
+    net   numeric(12,2) NOT NULL,
+    tax   numeric(12,2) NOT NULL,
+    total numeric(12,2) GENERATED ALWAYS AS (net + tax) STORED);
+INSERT INTO invoices (net, tax) VALUES (10, 2) RETURNING *;   -- 10.00 | 2.00 | 12.00
+INSERT INTO invoices VALUES (1, 1, 5);
+-- ERROR:  cannot insert a non-DEFAULT value into column "total"
 ```
 
-## Миграции
+В PostgreSQL 17 поддерживается только `STORED`: слово `VIRTUAL` даёт синтаксическую ошибку. Выражение может ссылаться лишь на столбцы той же строки и неизменяемые (immutable) функции.
 
-Безопасные миграции добавляют, не удаляя старые зависимости за один запуск. Приложение должно поддерживать совместимость чтения и записи между версиями.
+## Enum, домен или таблица-справочник
+
+```sql
+CREATE TYPE status AS ENUM ('new','paid');
+ALTER TYPE status ADD VALUE 'canceled' AFTER 'paid';
+ALTER TYPE status RENAME VALUE 'new' TO 'created';
+ALTER TYPE status DROP VALUE 'paid';
+-- ERROR:  dropping an enum value is not implemented
+
+CREATE DOMAIN email_address AS text CHECK (VALUE LIKE '%@%');
+```
+
+| Вариант | Когда |
+|---|---|
+| enum | набор почти не меняется |
+| `CHECK (col IN (...))` | простой список в одной таблице |
+| таблица-справочник | значения добавляют и удаляют, есть атрибуты |
+| domain | одно правило для многих столбцов |
+
+## Безопасные миграции
+
+`ALTER TABLE` берёт блокировку, часто самую строгую (`ACCESS EXCLUSIVE`), и пока ждёт её, за ней выстраиваются остальные запросы. Поэтому в миграциях задают `SET lock_timeout = '2s'`.
+
+Порядок «расширить, перенести, сузить»: добавить новое, научить приложение писать в обе формы, перенести данные порциями, переключить чтение, удалить старое отдельным релизом.
+
+Ограничение на большой таблице добавляют в два шага:
+
+```sql
+ALTER TABLE products ADD CONSTRAINT price_max CHECK (price < 1000000) NOT VALID;
+ALTER TABLE products VALIDATE CONSTRAINT price_max;
+```
+
+Первый шаг не проверяет старые строки и быстр; второй проверяет их под более слабой блокировкой.
+
+## Частые ошибки
+
+- ❌ `CASCADE` везде → ✅ только там, где дочерние строки не имеют смысла без родителя.
+- ❌ Нет индекса на внешнем ключе → ✅ создать, если по нему соединяют или удаляют родителя.
+- ❌ `DROP ... CASCADE`, чтобы «убрать ошибку» → ✅ прочитать список зависимостей.
+
+## Связанные материалы
+
+- [Экспертная теория](expert.ru.md)
+- [05 · Индексы](../05-indexes/overview.ru.md)
 
 ## Источники
 
-- [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
-- [PostgreSQL generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)
+- [PostgreSQL 17: constraints](https://www.postgresql.org/docs/17/ddl-constraints.html)
+- [PostgreSQL 17: generated columns](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
+- [PostgreSQL 17: enumerated types](https://www.postgresql.org/docs/17/datatype-enum.html)
+- [PostgreSQL 17: ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)

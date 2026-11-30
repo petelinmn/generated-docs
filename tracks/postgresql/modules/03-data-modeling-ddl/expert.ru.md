@@ -9,67 +9,267 @@ part: 1
 tags: [foreign-key, constraints, dependencies, catalog, migrations]
 versions: "PostgreSQL 17+"
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # Проектирование схемы и DDL: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-## Справочник связей
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
 
-| Связь | Реализация |
+Опирается на [продвинутую теорию](advanced.ru.md).
+
+## Под капотом
+
+Таблицы, столбцы и ограничения — это строки системных каталогов (`pg_class`, `pg_attribute`, `pg_constraint`). `UNIQUE`, `PRIMARY KEY` и `EXCLUDE` реализованы индексами; внешний ключ — внутренними триггерами.
+
+```sql
+SELECT conname, contype, confdeltype FROM pg_constraint
+WHERE conrelid = 'order_items'::regclass ORDER BY 1;
+```
+
+```text
+ order_items_order_id_fkey   | f | c
+ order_items_pkey            | p |
+ order_items_product_id_fkey | f | a
+ order_items_quantity_check  | c |
+```
+
+`f` — внешний ключ, `p` — первичный, `c` — проверка; действие `c` — cascade, `a` — no action.
+
+Добавление столбца с неизменяющимся значением по умолчанию не переписывает таблицу: значение хранится в каталоге.
+
+```sql
+ALTER TABLE products ADD COLUMN active boolean NOT NULL DEFAULT true;
+SELECT atthasmissing FROM pg_attribute
+WHERE attrelid = 'products'::regclass AND attname = 'active';   -- t
+```
+
+Изменяющееся (volatile) значение, например `clock_timestamp()`, потребует перезаписи.
+
+## Справочник
+
+| Возможность | Синтаксис |
 |---|---|
-| Один к одному | UNIQUE FK на дочерней таблице |
-| Один ко многим | FK на дочерний столбец |
-| Многие ко многим | join-таблица с composite primary key |
-| Наследование сущностей | отдельные таблицы или разделение через subtype |
+| Составной ключ | `PRIMARY KEY (a, b)`, `FOREIGN KEY (a, b) REFERENCES t` |
+| `NULL` как равные в уникальности | `UNIQUE NULLS NOT DISTINCT` |
+| Запрет пересечений | `EXCLUDE USING gist (col WITH &&)` |
+| Отложенная проверка | `DEFERRABLE INITIALLY DEFERRED` |
+| Проверка позже | `NOT VALID`, затем `VALIDATE CONSTRAINT` (для `CHECK` и внешних ключей) |
+| Копия структуры | `CREATE TABLE t (LIKE s INCLUDING ALL)` |
+| Идемпотентность | `IF NOT EXISTS`, `IF EXISTS` |
+| Комментарий | `COMMENT ON TABLE t IS '...'` |
 
-## Ограничения
+Откладывать можно `UNIQUE`, `PRIMARY KEY`, `EXCLUDE` и внешние ключи; `CHECK` и `NOT NULL` проверяются сразу.
 
-PostgreSQL хранит ограничения в каталоге и проверяет их при DML. Добавление NOT VALID-ограничения имеет иные последствия проверки существующих строк и требует последующей VALIDATE.
+### Отложенный внешний ключ
+
+Дочернюю строку можно вставить раньше родительской в одной транзакции:
+
+```sql
+CREATE TABLE tree (id int PRIMARY KEY, parent int REFERENCES tree DEFERRABLE INITIALLY DEFERRED);
+BEGIN;
+INSERT INTO tree VALUES (2, 1);
+INSERT INTO tree VALUES (1, NULL);
+COMMIT;                                    -- OK
+BEGIN;
+INSERT INTO tree VALUES (3, 42);           -- проходит
+COMMIT;
+-- ERROR:  insert or update on table "tree" violates foreign key constraint "tree_parent_fkey"
+```
+
+### Exclusion constraint
+
+```sql
+CREATE TABLE room_booking (during tsrange, EXCLUDE USING gist (during WITH &&));
+INSERT INTO room_booking VALUES ('[2026-01-01 10:00,2026-01-01 11:00)');
+INSERT INTO room_booking VALUES ('[2026-01-01 10:30,2026-01-01 12:00)');
+-- ERROR:  conflicting key value violates exclusion constraint "room_booking_during_excl"
+```
+
+Чтобы добавить сравнение обычного столбца (`room WITH =`), нужно расширение `btree_gist`; без него:
+`ERROR:  data type integer has no default operator class for access method "gist"`.
 
 ## Подвохи
 
-- Composite FK должен ссылаться на UNIQUE или PRIMARY KEY соответствующего набора столбцов.
-- `numeric(p,s)` ограничивает точность и масштаб для финансовых данных.
-- `ON DELETE CASCADE` может удалить больше данных, чем ожидается.
-- Имена enum нельзя легко переупорядочивать или удалять.
-- Эксклюзивные ограничения требуют `EXCLUDE` и индексирующего оператора.
+### CHECK пропускает NULL
+
+```sql
+CREATE TABLE chk (x int CHECK (x > 0));
+INSERT INTO chk VALUES (NULL);        -- INSERT 0 1
+```
+
+### UNIQUE допускает несколько NULL
+
+```sql
+CREATE TABLE u (x int UNIQUE);
+INSERT INTO u VALUES (NULL), (NULL);  -- INSERT 0 2
+```
+
+### Составной внешний ключ с одним NULL не проверяется
+
+```sql
+CREATE TABLE pk (a int, b int, PRIMARY KEY (a, b));
+CREATE TABLE fk (a int, b int, FOREIGN KEY (a, b) REFERENCES pk);
+INSERT INTO fk VALUES (1, NULL);      -- INSERT 0 1, хотя a = 1 в pk нет
+```
+
+Это режим `MATCH SIMPLE` по умолчанию. Помогают `NOT NULL` или `MATCH FULL`.
+
+### Приведение обрезает, а вставка — отказывает
+
+```sql
+SELECT 'abcdef'::varchar(3);          -- abc
+CREATE TABLE s (v varchar(3));
+INSERT INTO s VALUES ('abcd');        -- ERROR:  value too long for type character varying(3)
+```
+
+### numeric округляет и переполняется
+
+```sql
+SELECT 10.005::numeric(12,2);         -- 10.01
+SELECT 1234.5::numeric(5,2);          -- ERROR:  numeric field overflow
+```
+
+### timestamp отбрасывает смещение
+
+```sql
+SET timezone = 'UTC';
+SELECT '2026-01-01 12:00+03'::timestamptz, '2026-01-01 12:00+03'::timestamp;
+-- 2026-01-01 09:00:00+00 | 2026-01-01 12:00:00
+```
+
+`timestamptz` хранит момент времени (не сам часовой пояс) и показывает его в поясе сеанса; `timestamp` молча игнорирует смещение.
+
+### NOT VALID действует на любое обновление старой строки
+
+```sql
+-- в products есть строка с price = 10
+ALTER TABLE products ADD CONSTRAINT price_max CHECK (price < 5) NOT VALID;
+UPDATE products SET sku = 'A2' WHERE id = 1;
+-- ERROR:  new row for relation "products" violates check constraint "price_max"
+```
+
+Цена не менялась, но новая версия строки проверяется целиком.
+
+### Представление держит столбец
+
+```sql
+CREATE VIEW vo AS SELECT id, email FROM customers;
+ALTER TABLE customers ALTER COLUMN email TYPE varchar(200);
+-- ERROR:  cannot alter type of a column used by a view or rule
+```
+
+## Компромиссы и альтернативы
+
+| Выбор | Плюс | Минус |
+|---|---|---|
+| суррогатный ключ | стабилен, компактен | нужен отдельный `UNIQUE` на бизнес-ключ |
+| естественный ключ | несёт смысл | изменение расходится по ссылкам |
+| `bigint` identity | мал и упорядочен | выдаётся сервером, угадываем |
+| `uuid` | генерируется где угодно | больше; случайные значения хуже для локальности индекса |
+| `jsonb` для атрибутов | гибкость | ограничения и ссылки выразить труднее |
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда нужен composite key?</summary>
+**1. Чем `UNIQUE` отличается от `PRIMARY KEY`?**
 
-Когда бизнес-сущность однозначно идентифицируется комбинацией столбцов.
+<details><summary>Ответ</summary>
 
-</details>
-
-<details><summary>2. Чем UNIQUE отличается от PRIMARY KEY?</summary>
-
-UNIQUE запрещает дубликаты, но столбец может допускать NULL в обычной логике. PRIMARY KEY одновременно уникален и NOT NULL.
+Первичный ключ один на таблицу и не допускает `NULL`; `UNIQUE` может быть несколько и по умолчанию допускает много `NULL`.
 
 </details>
 
-<details><summary>3. Что делает NOT VALID?</summary>
+**2. Создаётся ли индекс для внешнего ключа?**
 
-Оно ограничивает новые вставки или обновления без немедленной проверки всех существующих строк.
+<details><summary>Ответ</summary>
 
-</details>
-
-<details><summary>4. Зачем нормализация?</summary>
-
-Она устраняет повтор фактов и предотвращает несогласованные записи.
+Нет, только на стороне, на которую ссылаются (там уже есть `PRIMARY KEY` или `UNIQUE`).
 
 </details>
 
-<details><summary>5. Что опасно в CASCADE?</summary>
+**3. На что может ссылаться внешний ключ?**
 
-Удаление родителя может распространиться на много дочерних строк без отдельного SQL.
+<details><summary>Ответ</summary>
+
+На столбцы первичного ключа или уникального ограничения (или подходящего уникального индекса).
 
 </details>
+
+**4. Подвох: пройдёт ли `NULL` проверку `CHECK (x > 0)`?**
+
+<details><summary>Ответ</summary>
+
+Да: нарушением считается только ложь.
+
+</details>
+
+**5. `RESTRICT` против `NO ACTION`?**
+
+<details><summary>Ответ</summary>
+
+`NO ACTION` может быть отложен до конца транзакции, `RESTRICT` — нет.
+
+</details>
+
+**6. Как добавить ограничение на большую таблицу без долгой блокировки?**
+
+<details><summary>Ответ</summary>
+
+`ADD CONSTRAINT ... NOT VALID`, потом `VALIDATE CONSTRAINT`.
+
+</details>
+
+**7. Как удалить значение enum?**
+
+<details><summary>Ответ</summary>
+
+Напрямую нельзя: создают новый тип и переводят на него столбцы.
+
+</details>
+
+**8. Что хранит `timestamptz`?**
+
+<details><summary>Ответ</summary>
+
+Момент времени в UTC; исходный пояс не сохраняется.
+
+</details>
+
+**9. Как запретить пересекающиеся бронирования?**
+
+<details><summary>Ответ</summary>
+
+Exclusion constraint по диапазону с `&&`; с номером комнаты — плюс `btree_gist`. Проверка в коде не выдерживает конкуренции.
+
+</details>
+
+**10. Подвох: добавление столбца с `DEFAULT` всегда переписывает таблицу?**
+
+<details><summary>Ответ</summary>
+
+Нет, только при volatile-значении.
+
+</details>
+
+**11. Зачем `lock_timeout` в миграции?**
+
+<details><summary>Ответ</summary>
+
+Чтобы ожидающий блокировку `ALTER` не задерживал очередь запросов за собой.
+
+</details>
+
+## Связанные материалы
+
+- [Квиз](quiz.ru.md) и [упражнения](exercises.ru.md)
+- [06 · Транзакции](../06-transactions/overview.ru.md)
 
 ## Источники
 
-- [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
-- [PostgreSQL table constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [PostgreSQL 17: constraints](https://www.postgresql.org/docs/17/ddl-constraints.html)
+- [PostgreSQL 17: CREATE TABLE](https://www.postgresql.org/docs/17/sql-createtable.html)
+- [PostgreSQL 17: ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
+- [PostgreSQL 17: date/time types](https://www.postgresql.org/docs/17/datatype-datetime.html)
+- [PostgreSQL 17: btree_gist](https://www.postgresql.org/docs/17/btree-gist.html)

@@ -10,25 +10,26 @@ levels: [1, 2, 3, 4]
 tags: [sql, select, where, group-by, having, order-by, limit, aggregates]
 versions: "PostgreSQL 17+"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # SQL queries
 
 🌐 [Русский](overview.ru.md) · **English**
 
-## In a nutshell
+## In short
 
-`SELECT` reads rows and evaluates expressions; `FROM` chooses sources, `WHERE` filters before aggregation, `GROUP BY` combines rows, `HAVING` filters groups, and `ORDER BY` sets result order. PostgreSQL processes a query through a logical plan and returns a table of rows.
+`SELECT` reads rows and computes expressions: `FROM` picks the source, `WHERE` filters rows, `GROUP BY` combines them, `HAVING` filters groups, `ORDER BY` sets the order, `LIMIT` caps the output. A query describes the result you want; the planner chooses how to get it. Most surprises come from three things: `NULL`, the logical processing order, and window frames.
 
 ## Key ideas
 
-- SELECT evaluates expressions, functions, and aggregates.
-- `WHERE` cannot use aggregate results.
-- `HAVING` filters grouped groups.
-- `ORDER BY` is required for a specified result order.
-- `LIMIT` and `OFFSET` bound output; keyset pagination is often better for large sets.
-- Table row order is not guaranteed without `ORDER BY`.
+- Without `ORDER BY` row order is not guaranteed.
+- `NULL` means unknown: test it with `IS NULL`.
+- `WHERE` works before aggregation, `HAVING` after it.
+- Aggregates skip `NULL`; `sum` of an empty set is `NULL`.
+- A window function computes over a group without collapsing rows.
+- `UNION`, `INTERSECT`, `EXCEPT` without `ALL` remove duplicates.
+- Keyset pagination does not recompute skipped pages.
 
 ## Minimal example
 
@@ -49,28 +50,33 @@ ORDER BY total DESC;
  Ada      |    65
 ```
 
-## Levels of this material
+## When to use
 
-| Level | What's inside |
+- ✅ Filtering, aggregating and ranking data where it lives.
+- ❌ Do not pull a whole table to filter and sum it in application code.
+
+## Material levels
+
+| Level | Contents |
 |---|---|
-| [1. Basics](basics.en.md) | SELECT, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT |
-| [2. Advanced](advanced.en.md) | DISTINCT, NULL, CASE, set operations, window functions |
-| [3. Expert](expert.en.md) | logical order, planner, expression types, traps |
+| [1. Fundamentals](basics.en.md) | SELECT, WHERE, ORDER BY, aggregates, HAVING, pagination |
+| [2. Advanced theory](advanced.en.md) | NULL, DISTINCT ON, CASE, FILTER, set operations, windows |
+| [3. Expert theory](expert.en.md) | processing order, reference, window frames, gotchas, questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn postgresql 02-sql-queries level 5` |
-| 6. Tests | not generated yet — `/learn postgresql 02-sql-queries level 6` |
+| 5. Runnable examples | not created yet — `/learn postgresql 02-sql-queries level 5` |
+| 6. Tests | not created yet — `/learn postgresql 02-sql-queries level 6` |
 
 ## Related materials
 
 - Prerequisites: [01 · PostgreSQL basics](../01-postgresql-basics/overview.en.md).
-- Next: [03 · Data modeling and DDL](../03-data-modeling-ddl/overview.en.md).
-- [System design: choosing a store](../../../system-design/modules/04-data-storage/overview.en.md)
+- Next: [03 · Schema design](../03-data-modeling-ddl/overview.en.md).
+- [System design: choosing storage](../../../system-design/modules/04-data-storage/overview.en.md)
 - [04 · Joins and subqueries](../04-joins-and-subqueries/overview.en.md)
 - [05 · Indexes](../05-indexes/overview.en.md)
 - [06 · Transactions](../06-transactions/overview.en.md)
 
 ## Sources
 
-- [PostgreSQL SELECT](https://www.postgresql.org/docs/current/sql-select.html)
-- [PostgreSQL queries](https://www.postgresql.org/docs/current/queries.html)
-- [PostgreSQL aggregate functions](https://www.postgresql.org/docs/current/functions-aggregate.html)
+- [PostgreSQL 17: SELECT](https://www.postgresql.org/docs/17/sql-select.html)
+- [PostgreSQL 17: queries](https://www.postgresql.org/docs/17/queries.html)
+- [PostgreSQL 17: aggregate functions](https://www.postgresql.org/docs/17/functions-aggregate.html)

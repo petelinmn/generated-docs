@@ -8,61 +8,93 @@ slug: 01-postgresql-basics
 part: 1
 tags: [postgresql, psql, database, schema, table]
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # Exercises: PostgreSQL basics
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-## 1. 🟢 Start the server
+Use the server from the [fundamentals](basics.en.md).
 
-Start a PostgreSQL container and enter `psql`.
+## 1. 🟢 Look around
 
-**Expected result:** `SELECT current_database();` returns `learn`.
+Find the database name, role, version and the list of databases.
 
-<details><summary>Solution</summary>
+<details><summary>Hint</summary>
 
-```bash
-docker run -d --name learn-postgres \
-  -e POSTGRES_PASSWORD=learn -e POSTGRES_DB=learn \
-  -p 5432:5432 postgres:17-alpine
-docker exec -it learn-postgres psql -U postgres -d learn
-```
+The `current_*` functions and the `\l` meta-command.
 
 </details>
-
-## 2. 🟢 Create a table
-
-Create an `app` schema and an `app.users` table with an identity primary key.
 
 <details><summary>Solution</summary>
 
 ```sql
-CREATE SCHEMA app;
-CREATE TABLE app.users (
-    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name text NOT NULL
-);
+SELECT current_database(), current_user, version();
+\l
 ```
 
 </details>
 
-## 3. 🟡 DDL transaction
+## 2. 🟢 Your own schema
 
-Create a table inside a transaction, inspect metadata, and roll it back.
+Create schema `shop`, a products table with an identity key, and insert two rows, returning them.
+
+<details><summary>Solution</summary>
+
+```sql
+CREATE SCHEMA shop;
+CREATE TABLE shop.products (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title text NOT NULL
+);
+INSERT INTO shop.products (title) VALUES ('Pen'), ('Book') RETURNING *;
+```
+
+</details>
+
+## 3. 🟡 search_path
+
+Make `SELECT * FROM products` work inside one transaction only.
 
 <details><summary>Solution</summary>
 
 ```sql
 BEGIN;
-CREATE TABLE app.audit_log (
-    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    event text NOT NULL
-);
-SELECT to_regclass('app.audit_log');
-ROLLBACK;
-SELECT to_regclass('app.audit_log');
+SET LOCAL search_path TO shop;
+SELECT * FROM products;
+COMMIT;
 ```
+
+</details>
+
+## 4. 🟡 Rolling back DDL
+
+Create a table in a transaction, confirm it exists, roll back, confirm it is gone.
+
+<details><summary>Solution</summary>
+
+```sql
+BEGIN;
+CREATE TABLE shop.audit_log (event text);
+SELECT to_regclass('shop.audit_log');
+ROLLBACK;
+SELECT to_regclass('shop.audit_log');   -- NULL
+```
+
+</details>
+
+## 5. 🔴 What one command created
+
+List every object in schema `shop` and explain where the extra ones came from.
+
+<details><summary>Solution</summary>
+
+```sql
+SELECT relname, relkind FROM pg_class
+WHERE relnamespace = 'shop'::regnamespace ORDER BY 1;
+```
+
+Besides the table there is a sequence (for identity) and an index (for the primary key).
 
 </details>

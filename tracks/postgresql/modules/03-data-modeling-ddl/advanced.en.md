@@ -1,5 +1,5 @@
 ---
-title: "Data modeling and DDL: advanced"
+title: "Schema design and DDL: advanced theory"
 lang: en
 track: postgresql
 kind: module
@@ -9,45 +9,114 @@ part: 1
 tags: [normalization, enum, generated-column, migrations, on-delete]
 versions: "PostgreSQL 17+"
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
-# Data modeling and DDL: advanced
+# Schema design and DDL: advanced theory
 
 🌐 [Русский](advanced.ru.md) · **English**
 
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+Builds on the [fundamentals](basics.en.md) and its tables.
+
 ## Normalization
 
-A normalized model avoids storing the same fact in multiple places. Denormalization is possible for read performance, but synchronization becomes a responsibility.
+| Form | Requirement | Violation |
+|---|---|---|
+| 1NF | one value per cell | `phones = '1,2,3'` |
+| 2NF | a non-key column depends on the whole composite key | product title in `order_items` |
+| 3NF | no dependency through a non-key column | customer email in `orders` |
 
-## ON DELETE
+Denormalize deliberately. The price at order time in `order_items` is not a duplicate but a separate historical fact.
+
+## Foreign key actions
+
+| `ON DELETE` / `ON UPDATE` | Effect on child rows |
+|---|---|
+| `NO ACTION` (default) | error; the check can be deferred |
+| `RESTRICT` | error immediately |
+| `CASCADE` | deleted or updated |
+| `SET NULL` | the reference becomes `NULL` |
+| `SET DEFAULT` | the reference gets its default |
 
 ```sql
-CREATE TABLE order_items (
-    order_id bigint NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-    product_id bigint NOT NULL REFERENCES products(id),
-    quantity integer NOT NULL CHECK (quantity > 0),
-    PRIMARY KEY (order_id, product_id)
-);
+DELETE FROM customers WHERE id = 1;
+-- ERROR:  update or delete on table "customers" violates foreign key constraint "orders_customer_id_fkey" on table "orders"
+DELETE FROM orders WHERE id = 1;          -- items are removed by cascade
+SELECT count(*) FROM order_items;         -- 0
 ```
 
-`CASCADE` removes dependent rows with the parent; it must be explicit in deletion design.
+## No indexes are created for foreign keys
+
+`PRIMARY KEY` and `UNIQUE` create an index themselves, `REFERENCES` does not. After creating the four tables `orders` has only `orders_pkey`, nothing on `customer_id`. Without it, joins and parent deletes may scan the whole child table.
+
+```sql
+CREATE INDEX ON orders (customer_id);
+```
 
 ## Generated columns
 
 ```sql
 CREATE TABLE invoices (
-    net numeric(12,2),
-    tax numeric(12,2),
-    total numeric(12,2) GENERATED ALWAYS AS (net + tax) STORED
-);
+    net   numeric(12,2) NOT NULL,
+    tax   numeric(12,2) NOT NULL,
+    total numeric(12,2) GENERATED ALWAYS AS (net + tax) STORED);
+INSERT INTO invoices (net, tax) VALUES (10, 2) RETURNING *;   -- 10.00 | 2.00 | 12.00
+INSERT INTO invoices VALUES (1, 1, 5);
+-- ERROR:  cannot insert a non-DEFAULT value into column "total"
 ```
 
-## Migrations
+PostgreSQL 17 supports `STORED` only: `VIRTUAL` is a syntax error. The expression may reference only columns of the same row and immutable functions.
 
-Safe migrations add compatibility before removing old dependencies. Applications must support read/write compatibility across deployed versions.
+## Enum, domain or lookup table
+
+```sql
+CREATE TYPE status AS ENUM ('new','paid');
+ALTER TYPE status ADD VALUE 'canceled' AFTER 'paid';
+ALTER TYPE status RENAME VALUE 'new' TO 'created';
+ALTER TYPE status DROP VALUE 'paid';
+-- ERROR:  dropping an enum value is not implemented
+
+CREATE DOMAIN email_address AS text CHECK (VALUE LIKE '%@%');
+```
+
+| Option | When |
+|---|---|
+| enum | the set hardly changes |
+| `CHECK (col IN (...))` | a simple list in one table |
+| lookup table | values are added and removed, have attributes |
+| domain | one rule for many columns |
+
+## Safe migrations
+
+`ALTER TABLE` takes a lock, often the strictest one (`ACCESS EXCLUSIVE`), and while it waits, other queries queue behind it. So migrations set `SET lock_timeout = '2s'`.
+
+Follow "expand, migrate, contract": add the new shape, make the application write both, backfill in batches, switch reads, drop the old shape in a later release.
+
+Add a constraint to a large table in two steps:
+
+```sql
+ALTER TABLE products ADD CONSTRAINT price_max CHECK (price < 1000000) NOT VALID;
+ALTER TABLE products VALIDATE CONSTRAINT price_max;
+```
+
+The first step does not check existing rows and is quick; the second checks them under a weaker lock.
+
+## Frequent mistakes
+
+- ❌ `CASCADE` everywhere → ✅ only where child rows are meaningless without the parent.
+- ❌ No index on a foreign key → ✅ create one if you join on it or delete parents.
+- ❌ `DROP ... CASCADE` to "make the error go away" → ✅ read the dependency list.
+
+## Related materials
+
+- [Expert theory](expert.en.md)
+- [05 · Indexes](../05-indexes/overview.en.md)
 
 ## Sources
 
-- [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
-- [PostgreSQL generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)
+- [PostgreSQL 17: constraints](https://www.postgresql.org/docs/17/ddl-constraints.html)
+- [PostgreSQL 17: generated columns](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
+- [PostgreSQL 17: enumerated types](https://www.postgresql.org/docs/17/datatype-enum.html)
+- [PostgreSQL 17: ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)

@@ -8,61 +8,93 @@ slug: 01-postgresql-basics
 part: 1
 tags: [postgresql, psql, database, schema, table]
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # Упражнения: основы PostgreSQL
 
 🌐 **Русский** · [English](exercises.en.md)
 
-## 1. 🟢 Запуск сервера
+Нужен сервер из [базовой теории](basics.ru.md).
 
-Запустите контейнер PostgreSQL и войдите в `psql`.
+## 1. 🟢 Осмотр сервера
 
-**Ожидаемый результат:** команда `SELECT current_database();` возвращает `learn`.
+Выясните имя базы, роль, версию и список баз.
 
-<details><summary>Решение</summary>
+<details><summary>Подсказка</summary>
 
-```bash
-docker run -d --name learn-postgres \
-  -e POSTGRES_PASSWORD=learn -e POSTGRES_DB=learn \
-  -p 5432:5432 postgres:17-alpine
-docker exec -it learn-postgres psql -U postgres -d learn
-```
+Функции `current_*` и метакоманда `\l`.
 
 </details>
-
-## 2. 🟢 Создайте таблицу
-
-Создайте схему `app` и таблицу `app.users` с identity-первичным ключом.
 
 <details><summary>Решение</summary>
 
 ```sql
-CREATE SCHEMA app;
-CREATE TABLE app.users (
-    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name text NOT NULL
-);
+SELECT current_database(), current_user, version();
+\l
 ```
 
 </details>
 
-## 3. 🟡 Транзакция DDL
+## 2. 🟢 Своя схема
 
-Создайте таблицу в транзакции, проверьте её метаданные и откатите.
+Создайте схему `shop`, таблицу товаров с identity-ключом и вставьте две строки, вернув их.
+
+<details><summary>Решение</summary>
+
+```sql
+CREATE SCHEMA shop;
+CREATE TABLE shop.products (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title text NOT NULL
+);
+INSERT INTO shop.products (title) VALUES ('Pen'), ('Book') RETURNING *;
+```
+
+</details>
+
+## 3. 🟡 search_path
+
+Сделайте так, чтобы `SELECT * FROM products` работал только внутри одной транзакции.
 
 <details><summary>Решение</summary>
 
 ```sql
 BEGIN;
-CREATE TABLE app.audit_log (
-    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    event text NOT NULL
-);
-SELECT to_regclass('app.audit_log');
-ROLLBACK;
-SELECT to_regclass('app.audit_log');
+SET LOCAL search_path TO shop;
+SELECT * FROM products;
+COMMIT;
 ```
+
+</details>
+
+## 4. 🟡 Откат DDL
+
+Создайте таблицу в транзакции, убедитесь, что она есть, откатите и убедитесь, что её нет.
+
+<details><summary>Решение</summary>
+
+```sql
+BEGIN;
+CREATE TABLE shop.audit_log (event text);
+SELECT to_regclass('shop.audit_log');
+ROLLBACK;
+SELECT to_regclass('shop.audit_log');   -- NULL
+```
+
+</details>
+
+## 5. 🔴 Что создала одна команда
+
+Найдите все объекты схемы `shop` и объясните, откуда взялись лишние.
+
+<details><summary>Решение</summary>
+
+```sql
+SELECT relname, relkind FROM pg_class
+WHERE relnamespace = 'shop'::regnamespace ORDER BY 1;
+```
+
+Кроме таблицы есть последовательность (для identity) и индекс (для первичного ключа).
 
 </details>

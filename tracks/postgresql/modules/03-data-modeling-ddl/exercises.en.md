@@ -1,5 +1,5 @@
 ---
-title: "Exercises: data modeling and DDL"
+title: "Exercises: schema design"
 lang: en
 track: postgresql
 kind: module
@@ -8,47 +8,95 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [ddl, foreign-key, constraints]
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
-# Exercises: data modeling and DDL
+# Exercises: schema design
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-## 1. 🟢 Orders table
+## 1. 🟢 Customers and orders
 
-Create `customers` and `orders` tables with primary keys and a required foreign key.
+Create both tables with a mandatory relation and a non-negative amount.
 
 <details><summary>Solution</summary>
 
 ```sql
 CREATE TABLE customers (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    email text NOT NULL UNIQUE
-);
-
+    email text NOT NULL UNIQUE);
 CREATE TABLE orders (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     customer_id bigint NOT NULL REFERENCES customers(id),
-    amount numeric(12,2) NOT NULL CHECK (amount >= 0)
-);
+    amount numeric(12,2) NOT NULL CHECK (amount >= 0));
+CREATE INDEX ON orders (customer_id);
 ```
 
 </details>
 
-## 2. 🟡 Composite key
+## 2. 🟢 Many to many
 
-Create a join table for products and orders with a composite primary key.
+Students and courses: a student cannot enrol in a course twice.
 
 <details><summary>Solution</summary>
 
 ```sql
-CREATE TABLE order_items (
-    order_id bigint NOT NULL REFERENCES orders(id),
-    product_id bigint NOT NULL REFERENCES products(id),
-    quantity integer NOT NULL CHECK (quantity > 0),
-    PRIMARY KEY (order_id, product_id)
-);
+CREATE TABLE students (id int PRIMARY KEY);
+CREATE TABLE courses (id int PRIMARY KEY);
+CREATE TABLE enrollments (
+    student_id int NOT NULL REFERENCES students,
+    course_id  int NOT NULL REFERENCES courses,
+    PRIMARY KEY (student_id, course_id));
+```
+
+</details>
+
+## 3. 🟡 One to one
+
+A customer has at most one profile, removed together with the customer.
+
+<details><summary>Hint</summary>
+
+The foreign key can be the primary key.
+
+</details>
+
+<details><summary>Solution</summary>
+
+```sql
+CREATE TABLE profiles (
+    customer_id bigint PRIMARY KEY REFERENCES customers(id) ON DELETE CASCADE,
+    bio text);
+```
+
+</details>
+
+## 4. 🟡 Constraint in two steps
+
+Add the rule `amount < 1000000` to `orders` without a long check under a strict lock.
+
+<details><summary>Solution</summary>
+
+```sql
+SET lock_timeout = '2s';
+ALTER TABLE orders ADD CONSTRAINT amount_max CHECK (amount < 1000000) NOT VALID;
+ALTER TABLE orders VALIDATE CONSTRAINT amount_max;
+```
+
+</details>
+
+## 5. 🔴 Bookings without overlaps
+
+Forbid overlapping intervals within one room.
+
+<details><summary>Solution</summary>
+
+```sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TABLE booking (
+    room int NOT NULL,
+    during tsrange NOT NULL,
+    EXCLUDE USING gist (room WITH =, during WITH &&));
 ```
 
 </details>

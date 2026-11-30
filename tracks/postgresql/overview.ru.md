@@ -9,7 +9,7 @@ tags: [postgresql, sql, relational-database, transactions, indexes, ddl]
 versions: "PostgreSQL 17+"
 default_level: 4
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # PostgreSQL
@@ -99,7 +99,7 @@ docker exec -it learn-postgres psql -U postgres -d learn
 
 ## Источники
 
-- [PostgreSQL 19 documentation](https://www.postgresql.org/docs/19/index.html)
+- [PostgreSQL 17 documentation](https://www.postgresql.org/docs/17/index.html)
 - [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial-sql.html)
 - [PostgreSQL SQL commands](https://www.postgresql.org/docs/current/sql.html)
 - [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)

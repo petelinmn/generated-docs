@@ -9,50 +9,156 @@ part: 1
 tags: [sql, select, where, having, null, aggregates]
 versions: "PostgreSQL 17+"
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # Квиз: SQL-запросы
 
 🌐 **Русский** · [English](quiz.en.md)
 
-## 1. 🟢 Как проверить столбец на NULL?
+> Таблица `orders` — из [базовой теории](basics.ru.md). 🟢 базовая · 🟡 [продвинутая](advanced.ru.md) · 🔴 [экспертная](expert.ru.md).
 
-- A) `= NULL`
-- B) `IS NULL`
-- C) `== NULL`
-- D) `NULL`
+## 1. 🟢 Как найти строки без суммы?
 
-<details><summary>Ответ</summary>
-
-**B.** NULL проверяется предикатом `IS NULL` или `IS NOT NULL`.
-
-</details>
-
-## 2. 🟡 Почему HAVING используется после GROUP BY?
-
-- A) Для фильтра строк до группировки
-- B) Для фильтра агрегированных групп
-- C) Для сортировки
-- D) Для удаления таблиц
+- A) `amount = NULL`
+- B) `amount IS NULL`
+- C) `amount == NULL`
 
 <details><summary>Ответ</summary>
 
-**B.** HAVING работает с результатом группировки.
+**B.** Сравнение с `NULL` неизвестно и строк не даёт; `==` в SQL нет.
 
 </details>
 
-## 3. 🔴 Найдите проблему
+## 2. 🟢 Что гарантирует порядок строк?
+
+- A) Порядок вставки
+- B) Первичный ключ
+- C) `ORDER BY`
+
+<details><summary>Ответ</summary>
+
+**C.**
+
+</details>
+
+## 3. 🟢 Что даст `count(amount)` по всей таблице?
+
+- A) 6
+- B) 5
+- C) 255
+
+<details><summary>Ответ</summary>
+
+**B.** `NULL` пропускается; 6 дал бы `count(*)`, 255 — `sum`.
+
+</details>
+
+## 4. 🟢 Где фильтруют по `sum(amount)`?
+
+- A) `WHERE`
+- B) `HAVING`
+- C) `ORDER BY`
+
+<details><summary>Ответ</summary>
+
+**B.**
+
+</details>
+
+## 5. 🟡 Что вернёт запрос?
 
 ```sql
-SELECT customer, sum(amount)
-FROM orders
-WHERE sum(amount) > 100
-GROUP BY customer;
+SELECT 1 NOT IN (2, NULL);
+```
+
+- A) true
+- B) false
+- C) NULL
+
+<details><summary>Ответ</summary>
+
+**C.** Неизвестно, не равна ли единица значению `NULL`.
+
+</details>
+
+## 6. 🟡 Какая строка будет первой при `ORDER BY amount DESC, id`?
+
+- A) id 5
+- B) id 4
+- C) id 3
+
+<details><summary>Ответ</summary>
+
+**B.** `NULL` при убывании стоит в начале.
+
+</details>
+
+## 7. 🟡 Какие операции убирают повторы? (несколько)
+
+- A) `UNION`
+- B) `UNION ALL`
+- C) `EXCEPT`
+- D) `INTERSECT`
+
+<details><summary>Ответ</summary>
+
+**A, C, D.** Повторы сохраняют только варианты с `ALL`.
+
+</details>
+
+## 8. 🟡 Найдите ошибку
+
+```sql
+SELECT customer, amount*2 AS d FROM orders WHERE d > 50;
 ```
 
 <details><summary>Ответ</summary>
 
-Агрегат нельзя использовать в WHERE. Перенесите условие в HAVING.
+`WHERE` не видит псевдоним: `WHERE amount*2 > 50`.
+
+</details>
+
+## 9. 🟡 Значения 90, 90, 40: что даст `rank()` по убыванию?
+
+- A) 1, 1, 2
+- B) 1, 2, 3
+- C) 1, 1, 3
+
+<details><summary>Ответ</summary>
+
+**C.** A — это `dense_rank`, B — `row_number`.
+
+</details>
+
+## 10. 🔴 Что даст `sum(amount) OVER (ORDER BY amount)` для заказа 5?
+
+- A) 165
+- B) 255
+- C) 90
+
+<details><summary>Ответ</summary>
+
+**B.** Рамка по умолчанию включает равную строку 6.
+
+</details>
+
+## 11. 🔴 Что вернёт запрос?
+
+```sql
+SELECT sum(amount), count(*) FROM orders WHERE false;
+```
+
+<details><summary>Ответ</summary>
+
+`NULL`, `0`.
+
+</details>
+
+## 12. 🔴 Открытый вопрос: когда keyset-пагинация не подходит?
+
+<details><summary>Ответ</summary>
+
+Когда нужен прыжок на произвольный номер страницы или у сортировки нет однозначного ключа.
 
 </details>

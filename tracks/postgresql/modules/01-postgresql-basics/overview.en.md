@@ -10,62 +10,63 @@ levels: [1, 2, 3, 4]
 tags: [postgresql, architecture, client-server, database, schema, table, psql]
 versions: "PostgreSQL 17+"
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # PostgreSQL basics
 
 🌐 [Русский](overview.ru.md) · **English**
 
-## In a nutshell
+## In short
 
-PostgreSQL uses a client/server model: applications send SQL to the server, which plans queries and reads or changes data. One server cluster contains databases, while schemas group tables and objects within a database.
+PostgreSQL is a relational database with a client/server model. Programs connect to the server and send SQL; the server checks privileges, plans queries, and reads and changes data. One server instance manages a cluster of several databases; inside a database objects are arranged in schemas. This module covers the layout and the first steps: start a server, connect, create a table and understand where it ended up.
 
 ## Key ideas
 
-- A **PostgreSQL cluster** is a set of databases served by one server instance.
-- **A database isolates contents**, while a schema organizes objects inside it.
-- **`psql`** sends SQL in interactive or batch mode.
-- **A table has rows and named columns with types.**
-- SQL is divided into DDL, DML, and DQL.
-- The `postgres` system database and application database are separate.
+- **Client and server are separate.** `psql` and drivers only send SQL and receive results.
+- **Cluster, database, schema, table** are four levels. A connection is made to exactly one database.
+- **Unqualified names are looked up along `search_path`**, `"$user", public` by default.
+- **Unquoted names are folded to lower case**, so `snake_case` is convenient.
+- **Most DDL is transactional**: creating a table can be rolled back.
+- **An error aborts the whole transaction** unless a savepoint was set.
+- **Each connection is a separate process**, so applications use a pool.
 
 ## Minimal example
 
 ```sql
-CREATE TABLE users (
+CREATE SCHEMA app;
+CREATE TABLE app.users (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name text NOT NULL
 );
-
-INSERT INTO users (name) VALUES ('Ada');
-TABLE users;
+INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 ```
 
 ```text
  id | name
-----+------
+----+-------
   1 | Ada
+  2 | Linus
+(2 rows)
 ```
 
-## When to use and when not
+## When to use
 
-- ✅ Use databases for strong application or tenant isolation.
-- ✅ Use schemas to group objects and manage lookup paths.
-- ✅ Use `psql` for interactive diagnosis and scripts.
-- ❌ Do not use one table for unrelated entity structures without a reason.
-- ❌ Do not expose a production port with weak local password settings.
+- ✅ Several clients need shared access to data with transactions and constraints.
+- ✅ You need SQL queries over related tables.
+- ❌ An embedded single-user application without a server is simpler with SQLite.
+- ❌ Do not expose the server port without configured passwords, TLS and network restrictions.
 
-## Levels of this material
+## Material levels
 
-| Level | What's inside |
+| Level | Contents |
 |---|---|
-| [1. Basics](basics.en.md) | container, client/server, databases, schemas, tables, psql |
-| [2. Advanced](advanced.en.md) | identifiers, search_path, DDL transactions, metadata |
-| [3. Expert](expert.en.md) | server processes, catalogs, connection model, traps |
+| [1. Fundamentals](basics.en.md) | sandbox, cluster/database/schema, first table, psql |
+| [2. Advanced theory](advanced.en.md) | identifiers, search_path, identity, transactional DDL, metadata |
+| [3. Expert theory](expert.en.md) | processes and WAL, settings, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn postgresql 01-postgresql-basics level 5` |
-| 6. Tests | not generated yet — `/learn postgresql 01-postgresql-basics level 6` |
+| 5. Runnable examples | not created yet — `/learn postgresql 01-postgresql-basics level 5` |
+| 6. Tests | not created yet — `/learn postgresql 01-postgresql-basics level 6` |
 
 ## Related materials
 
@@ -75,6 +76,6 @@ TABLE users;
 
 ## Sources
 
-- [PostgreSQL: What is PostgreSQL](https://www.postgresql.org/docs/current/intro-whatis.html)
-- [PostgreSQL tutorial: SQL](https://www.postgresql.org/docs/current/tutorial-sql.html)
-- [PostgreSQL: Table basics](https://www.postgresql.org/docs/current/ddl-basics.html)
+- [PostgreSQL 17: what is PostgreSQL](https://www.postgresql.org/docs/17/intro-whatis.html)
+- [PostgreSQL 17: architectural fundamentals](https://www.postgresql.org/docs/17/tutorial-arch.html)
+- [PostgreSQL 17: schemas](https://www.postgresql.org/docs/17/ddl-schemas.html)
