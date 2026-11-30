@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [explain, query-plan, statistics, vacuum, performance]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Performance and EXPLAIN
@@ -92,3 +92,4 @@ Execution Time: 0.095 ms
 - Measuring the whole system: [observability and SLOs](../../../system-design/modules/14-observability-and-slo/overview.en.md)
 - From .NET: [EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - [Query plans and storage engines: data storage](../../../system-design/modules/04-data-storage/overview.en.md)
+- [PostgreSQL partitioning](../10-partitioning/overview.en.md)

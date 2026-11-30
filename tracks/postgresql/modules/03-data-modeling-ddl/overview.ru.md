@@ -68,6 +68,7 @@ CREATE TABLE orders (
 - Дальше: [04 · Соединения и подзапросы](../04-joins-and-subqueries/overview.ru.md).
 - [System design: выбор хранилища](../../../system-design/modules/04-data-storage/overview.ru.md)
 - [Идентичность элементов списка в React](../../../react/modules/04-lists-and-keys/overview.ru.md)
+- [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)
 
 ## Источники
 

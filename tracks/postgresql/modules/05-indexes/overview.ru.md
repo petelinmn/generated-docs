@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Индексы
@@ -90,3 +90,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [06 · Транзакции](../06-transactions/overview.ru.md)
 - [08 · JSON и операторы](../08-json-and-operators/overview.ru.md)
 - [09 · Производительность и EXPLAIN](../09-performance-explain/overview.ru.md)
+- [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [explain, query-plan, statistics, vacuum, performance]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Производительность и EXPLAIN
@@ -92,3 +92,4 @@ Execution Time: 0.095 ms
 - Измерение всей системы: [наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
 - Из .NET: [EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - [Планы запросов и движки хранения: хранение данных](../../../system-design/modules/04-data-storage/overview.ru.md)
+- [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)

@@ -10,7 +10,7 @@ tags: [cluster, shard, replica, shard-allocation, high-availability]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # Cluster and shards
@@ -59,3 +59,4 @@ When the cluster has more than one node or you ask "how many shards". For local 
 - [RabbitMQ clustering](../../../rabbitmq/modules/08-clustering/overview.en.md) — majority and quorum
 - [08 · Index lifecycle](../08-index-lifecycle/overview.en.md)
 - [System design: replication and sharding](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)
+- [PostgreSQL partitioning](../../../postgresql/modules/10-partitioning/overview.en.md)

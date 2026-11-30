@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, replication, partitioning, shard, quorum, replication-lag, version-vector]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Replication and partitioning
@@ -63,3 +63,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [Consensus and coordination](../12-consensus-and-coordination/overview.en.md)
 - [Multi-region and recovery](../16-multi-region-and-dr/overview.en.md)
 - [Case studies](../17-design-case-studies/overview.en.md)
+- [PostgreSQL partitioning](../../../postgresql/modules/10-partitioning/overview.en.md)

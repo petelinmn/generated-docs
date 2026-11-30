@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Indexes
@@ -90,3 +90,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [06 · Transactions](../06-transactions/overview.en.md)
 - [08 · JSON and operators](../08-json-and-operators/overview.en.md)
 - [09 · Performance and EXPLAIN](../09-performance-explain/overview.en.md)
+- [PostgreSQL partitioning](../10-partitioning/overview.en.md)
