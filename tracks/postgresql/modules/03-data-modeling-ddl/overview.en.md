@@ -70,6 +70,7 @@ CREATE TABLE orders (
 - [List item identity in React](../../../react/modules/04-lists-and-keys/overview.en.md)
 - [PostgreSQL partitioning](../10-partitioning/overview.en.md)
 - [Recipe: schema migrations](../../recipes/schema-migrations/overview.en.md)
+- [Project: inventory service](../../projects/inventory-service/overview.en.md)
 
 ## Sources
 

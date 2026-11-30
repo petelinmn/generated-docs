@@ -81,3 +81,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [psycopg: драйвер Python](../../libraries/psycopg/overview.ru.md)
 - [Рецепт: миграции схемы](../../recipes/schema-migrations/overview.ru.md)
 - [Рецепт: transactional outbox](../../recipes/outbox/overview.ru.md)
+- [Проект: сервис склада](../../projects/inventory-service/overview.ru.md)

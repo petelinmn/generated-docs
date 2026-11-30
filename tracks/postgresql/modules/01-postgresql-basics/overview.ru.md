@@ -76,6 +76,8 @@ INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 - [Репликация PostgreSQL](../11-replication/overview.ru.md)
 - [Резервные копии PostgreSQL](../12-backups-and-recovery/overview.ru.md)
 - [Безопасность PostgreSQL](../13-security/overview.ru.md)
+- [psql](../../tools/psql/overview.ru.md)
+- [pgAdmin](../../tools/pgadmin/overview.ru.md)
 
 ## Источники
 

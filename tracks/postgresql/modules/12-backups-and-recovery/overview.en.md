@@ -59,3 +59,4 @@ pg_restore -U postgres -d restored /tmp/shop.dump
 - Prerequisites: [01 · Basics](../01-postgresql-basics/overview.en.md), [11 · Replication](../11-replication/overview.en.md)
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - The same idea in other tracks: [multi-region and recovery](../../../system-design/modules/16-multi-region-and-dr/overview.en.md)
+- [pg_dump](../../tools/pg-dump/overview.en.md)

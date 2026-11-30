@@ -59,3 +59,4 @@ pg_restore -U postgres -d restored /tmp/shop.dump
 - Пререквизиты: [01 · Основы](../01-postgresql-basics/overview.ru.md), [11 · Репликация](../11-replication/overview.ru.md)
 - Дальше: следующий модуль [дорожной карты PostgreSQL](../../overview.ru.md)
 - То же в других треках: [мультирегион и восстановление](../../../system-design/modules/16-multi-region-and-dr/overview.ru.md)
+- [pg_dump](../../tools/pg-dump/overview.ru.md)
