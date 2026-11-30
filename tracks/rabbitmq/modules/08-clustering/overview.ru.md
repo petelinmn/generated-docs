@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, cluster, high-availability, quorum, maintenance-mode, node-failure]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-11-30
 ---
 
 # Кластеризация и высокая доступность
@@ -70,3 +70,4 @@ docker exec rmq2 rabbitmqctl start_app
 - Аналоги в других треках: [Kubernetes](../../../kubernetes/overview.ru.md)
 - [Кластер и шарды в OpenSearch](../../../opensearch/modules/07-cluster-and-shards/overview.ru.md)
 - [System design: репликация и шардирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
+- [Репликация PostgreSQL](../../../postgresql/modules/11-replication/overview.ru.md)

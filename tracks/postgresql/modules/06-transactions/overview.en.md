@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Transactions
@@ -76,3 +76,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - From .NET: [EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - [07 · Views and functions](../07-views-functions/overview.en.md)
 - [09 · Performance and EXPLAIN](../09-performance-explain/overview.en.md)
+- [PostgreSQL replication](../11-replication/overview.en.md)

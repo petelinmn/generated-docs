@@ -73,6 +73,7 @@ INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 - Prerequisites: none.
 - Next: [02 · SQL queries](../02-sql-queries/overview.en.md).
 - Related track: [Python](../../../python/overview.en.md).
+- [PostgreSQL replication](../11-replication/overview.en.md)
 
 ## Sources
 

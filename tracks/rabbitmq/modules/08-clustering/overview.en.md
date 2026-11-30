@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, cluster, high-availability, quorum, maintenance-mode, node-failure]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-11-30
 ---
 
 # Clustering and high availability
@@ -70,3 +70,4 @@ Everything was run on three RabbitMQ 4.4.1 containers (see the [basic theory](ba
 - Analogues in other tracks: [Kubernetes](../../../kubernetes/overview.en.md)
 - [Cluster and shards in OpenSearch](../../../opensearch/modules/07-cluster-and-shards/overview.en.md)
 - [System design: replication and sharding](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)
+- [PostgreSQL replication](../../../postgresql/modules/11-replication/overview.en.md)

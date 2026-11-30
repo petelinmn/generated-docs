@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, replication, isr, min-insync-replicas, leader-election, kraft]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-11-30
 ---
 
 # Репликация и доступность
@@ -69,3 +69,4 @@ kafka-topics.sh --bootstrap-server kafka1:19092 --create --topic rep --partition
 - [Кластер и шарды в OpenSearch](../../../opensearch/modules/07-cluster-and-shards/overview.ru.md)
 - [System design: репликация и шардирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
 - [System design: консенсус и координация](../../../system-design/modules/12-consensus-and-coordination/overview.ru.md)
+- [Репликация PostgreSQL](../../../postgresql/modules/11-replication/overview.ru.md)

@@ -73,6 +73,7 @@ INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 - Пререквизиты: нет.
 - Дальше: [02 · SQL-запросы](../02-sql-queries/overview.ru.md).
 - Связанный трек: [Python](../../../python/overview.ru.md).
+- [Репликация PostgreSQL](../11-replication/overview.ru.md)
 
 ## Источники
 
