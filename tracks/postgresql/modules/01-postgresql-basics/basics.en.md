@@ -8,7 +8,7 @@ slug: 01-postgresql-basics
 part: 1
 tags: [postgresql, architecture, client-server, database, schema, table, psql]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -44,7 +44,7 @@ docker run -d --name learn-postgres \
 docker exec -it learn-postgres psql -U postgres -d learn
 ```
 
-The port is published on `127.0.0.1` only, so the container is not reachable from the local network. The password `learn` is for a disposable sandbox only. To stop and remove it: `docker rm -f learn-postgres` (the data goes away with the container).
+Do not expose a server without passwords, TLS and network restrictions. The port is published on `127.0.0.1` only, so the container is not reachable from the local network. The password `learn` is for a disposable sandbox only. To stop and remove it: `docker rm -f learn-postgres` (the data goes away with the container).
 
 All results in this module were produced on PostgreSQL 17.11.
 

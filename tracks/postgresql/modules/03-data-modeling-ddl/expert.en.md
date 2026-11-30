@@ -8,7 +8,7 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [foreign-key, constraints, dependencies, catalog, migrations]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -79,6 +79,29 @@ COMMIT;
 -- ERROR:  insert or update on table "tree" violates foreign key constraint "tree_parent_fkey"
 ```
 
+### Other kinds of tables and columns
+
+| Syntax | Meaning |
+|---|---|
+| `CREATE TEMP TABLE` | visible to its session only and dropped with it |
+| `CREATE UNLOGGED TABLE` | no WAL: faster, but emptied after a crash |
+| `serial`, `bigserial` | the older auto-numbering; prefer identity |
+| `ALTER COLUMN c TYPE t` | change the type |
+| `ALTER COLUMN c SET DEFAULT v`, `DROP DEFAULT` | default value |
+| `ALTER COLUMN c SET NOT NULL`, `DROP NOT NULL` | mandatory flag |
+| `RENAME COLUMN a TO b`, `RENAME TO t` | renaming |
+
+`serial` does not stop a manual number, and a later automatic insert may collide with it:
+
+```sql
+CREATE TABLE old_s (id serial PRIMARY KEY);
+INSERT INTO old_s VALUES (1);
+INSERT INTO old_s DEFAULT VALUES;
+-- ERROR:  duplicate key value violates unique constraint "old_s_pkey"
+```
+
+`CHECK` sees only the row being checked: rules that depend on other rows or external services do not belong there.
+
 ### Exclusion constraint
 
 ```sql
@@ -146,9 +169,9 @@ SELECT '2026-01-01 12:00+03'::timestamptz, '2026-01-01 12:00+03'::timestamp;
 
 ```sql
 -- products holds a row with price = 10
-ALTER TABLE products ADD CONSTRAINT price_max CHECK (price < 5) NOT VALID;
+ALTER TABLE products ADD CONSTRAINT price_low CHECK (price < 5) NOT VALID;
 UPDATE products SET sku = 'A2' WHERE id = 1;
--- ERROR:  new row for relation "products" violates check constraint "price_max"
+-- ERROR:  new row for relation "products" violates check constraint "price_low"
 ```
 
 The price did not change, but the new row version is checked as a whole.

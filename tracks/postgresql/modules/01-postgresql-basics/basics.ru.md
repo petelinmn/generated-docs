@@ -8,7 +8,7 @@ slug: 01-postgresql-basics
 part: 1
 tags: [postgresql, architecture, client-server, database, schema, table, psql]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -44,7 +44,7 @@ docker run -d --name learn-postgres \
 docker exec -it learn-postgres psql -U postgres -d learn
 ```
 
-Порт опубликован только на `127.0.0.1`, поэтому из локальной сети контейнер не виден. Пароль `learn` годится лишь для одноразового стенда. Остановить и удалить его: `docker rm -f learn-postgres` (данные пропадут вместе с контейнером).
+Не открывайте сервер наружу без паролей, TLS и сетевых ограничений. Порт опубликован только на `127.0.0.1`, поэтому из локальной сети контейнер не виден. Пароль `learn` годится лишь для одноразового стенда. Остановить и удалить его: `docker rm -f learn-postgres` (данные пропадут вместе с контейнером).
 
 Результаты в модуле получены на PostgreSQL 17.11.
 

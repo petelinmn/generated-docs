@@ -8,7 +8,7 @@ slug: 02-sql-queries
 part: 1
 tags: [query-lifecycle, planner, logical-order, null, window-functions]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -74,6 +74,31 @@ SELECT id, amount FROM orders ORDER BY amount DESC NULLS LAST FETCH FIRST 1 ROWS
 SELECT customer, sum(amount) FROM orders GROUP BY ROLLUP (customer) ORDER BY customer NULLS LAST;
 -- Ada 65.00 | Grace 180.00 | Linus 10.00 | NULL 255.00
 ```
+
+### GROUPING SETS and CUBE
+
+`GROUPING SETS` lists the grouping sets explicitly, `ROLLUP (a, b)` gives `(a, b)`, `(a)`, `()`, and `CUBE (a, b)` gives every combination.
+
+```sql
+SELECT status, customer, count(*) FROM orders
+GROUP BY GROUPING SETS ((status), (customer), ());
+```
+
+### Window frame
+
+| Part | Variants |
+|---|---|
+| mode | `ROWS` (by rows), `RANGE` (by values), `GROUPS` (by peer groups) |
+| bounds | `UNBOUNDED PRECEDING`, `n PRECEDING`, `CURRENT ROW`, `n FOLLOWING`, `UNBOUNDED FOLLOWING` |
+| exclusion | `EXCLUDE CURRENT ROW`, `EXCLUDE GROUP`, `EXCLUDE TIES`, `EXCLUDE NO OTHERS` |
+
+```sql
+SELECT id, sum(amount) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM orders;
+```
+
+### WITH
+
+`WITH name AS (SELECT ...)` names a subquery; see [04](../04-joins-and-subqueries/overview.en.md).
 
 The `NULL` row is the grand total. The `GROUPING()` function tells it apart from a real `NULL` in the data.
 

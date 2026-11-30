@@ -8,7 +8,7 @@ slug: 01-postgresql-basics
 part: 1
 tags: [architecture, catalogs, processes, connections, postgres]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

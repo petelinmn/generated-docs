@@ -8,7 +8,7 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [ddl, data-types, primary-key, foreign-key, constraints]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -63,6 +63,11 @@ CREATE TABLE order_items (
     product_id bigint NOT NULL REFERENCES products(id),
     quantity   int NOT NULL CHECK (quantity > 0),
     PRIMARY KEY (order_id, product_id));
+
+INSERT INTO customers (email) VALUES ('ada@example.com');
+INSERT INTO products (sku, price) VALUES ('A', 10);
+INSERT INTO orders (customer_id) VALUES (1);
+INSERT INTO order_items VALUES (1, 1, 2);
 ```
 
 ```mermaid
@@ -95,7 +100,8 @@ INSERT INTO orders (customer_id) VALUES (99);
 ```sql
 ALTER TABLE products ADD COLUMN active boolean NOT NULL DEFAULT true;
 ALTER TABLE products DROP COLUMN active;
-DROP TABLE order_items;
+CREATE TABLE scratch (id int);
+DROP TABLE scratch;
 ```
 
 `DROP` removes the data too. First make sure there is a backup and that you are connected to the right database.

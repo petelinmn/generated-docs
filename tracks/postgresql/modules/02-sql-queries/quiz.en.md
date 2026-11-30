@@ -8,7 +8,7 @@ slug: 02-sql-queries
 part: 1
 tags: [sql, select, where, having, null, aggregates]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -131,7 +131,7 @@ SELECT customer, amount*2 AS d FROM orders WHERE d > 50;
 
 </details>
 
-## 10. 🔴 What is `sum(amount) OVER (ORDER BY amount)` for order 5 among non-NULL rows?
+## 10. 🔴 What is `sum(amount) OVER (ORDER BY amount)` for order 5?
 
 - A) 165
 - B) 255

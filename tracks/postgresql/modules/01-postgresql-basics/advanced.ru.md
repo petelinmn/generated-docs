@@ -8,7 +8,7 @@ slug: 01-postgresql-basics
 part: 1
 tags: [search-path, identifiers, ddl-transactions, information-schema, pg-catalog]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -41,6 +41,7 @@ SELECT * FROM public."Mixed";   -- работает
 SET search_path TO app, public;                      -- до конца сеанса
 BEGIN; SET LOCAL search_path TO app; COMMIT;         -- до конца транзакции
 ALTER ROLE postgres IN DATABASE learn SET search_path TO app, public;  -- для новых сеансов
+ALTER ROLE postgres IN DATABASE learn RESET search_path;               -- отменить
 ```
 
 Начиная с PostgreSQL 15 обычные роли по умолчанию не имеют права `CREATE` в схеме `public`, но подключаться к новой базе `PUBLIC` может.

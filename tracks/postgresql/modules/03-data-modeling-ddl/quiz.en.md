@@ -8,7 +8,7 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [ddl, primary-key, foreign-key, constraints]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

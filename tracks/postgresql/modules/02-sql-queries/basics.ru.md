@@ -8,7 +8,7 @@ slug: 02-sql-queries
 part: 1
 tags: [sql, select, where, group-by, having, order-by, limit]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -107,6 +107,7 @@ SELECT id FROM orders WHERE id > 2 ORDER BY id LIMIT 2;    -- 3, 4
 - ❌ `LIMIT` без `ORDER BY` → ✅ однозначная сортировка.
 - ❌ `a OR b AND c` без скобок → ✅ расставить скобки.
 - ❌ Двойные кавычки для строки → ✅ строки в одинарных.
+- ❌ Выгрузить всю таблицу и суммировать в коде приложения → ✅ фильтровать и агрегировать в запросе.
 
 ## Связанные материалы
 

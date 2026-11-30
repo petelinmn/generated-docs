@@ -8,7 +8,7 @@ slug: 02-sql-queries
 part: 1
 tags: [sql, select, where, group-by, having, order-by, limit]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -107,6 +107,7 @@ The first form computes and discards the skipped rows, so far pages get more exp
 - ❌ `LIMIT` without `ORDER BY` → ✅ an unambiguous sort.
 - ❌ `a OR b AND c` without parentheses → ✅ add parentheses.
 - ❌ Double quotes around a string → ✅ strings use single quotes.
+- ❌ Pulling a whole table to sum it in application code → ✅ filter and aggregate in the query.
 
 ## Related materials
 

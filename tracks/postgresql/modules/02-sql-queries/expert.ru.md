@@ -8,7 +8,7 @@ slug: 02-sql-queries
 part: 1
 tags: [query-lifecycle, planner, logical-order, null, window-functions]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -76,6 +76,31 @@ SELECT customer, sum(amount) FROM orders GROUP BY ROLLUP (customer) ORDER BY cus
 ```
 
 Строка с `NULL` — общий итог. Чтобы отличить его от настоящего `NULL` в данных, есть функция `GROUPING()`.
+
+### GROUPING SETS и CUBE
+
+`GROUPING SETS` перечисляет наборы группировки явно, `ROLLUP (a, b)` даёт наборы `(a, b)`, `(a)`, `()`, а `CUBE (a, b)` — все сочетания.
+
+```sql
+SELECT status, customer, count(*) FROM orders
+GROUP BY GROUPING SETS ((status), (customer), ());
+```
+
+### Рамка окна
+
+| Часть | Варианты |
+|---|---|
+| режим | `ROWS` (по строкам), `RANGE` (по значениям), `GROUPS` (по группам равных) |
+| границы | `UNBOUNDED PRECEDING`, `n PRECEDING`, `CURRENT ROW`, `n FOLLOWING`, `UNBOUNDED FOLLOWING` |
+| исключение | `EXCLUDE CURRENT ROW`, `EXCLUDE GROUP`, `EXCLUDE TIES`, `EXCLUDE NO OTHERS` |
+
+```sql
+SELECT id, sum(amount) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM orders;
+```
+
+### WITH
+
+`WITH имя AS (SELECT ...)` даёт имя подзапросу; подробно в [04](../04-joins-and-subqueries/overview.ru.md).
 
 ### Группировка по первичному ключу
 

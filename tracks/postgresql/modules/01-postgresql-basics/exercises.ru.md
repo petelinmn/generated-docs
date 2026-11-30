@@ -7,7 +7,7 @@ doc: exercises
 slug: 01-postgresql-basics
 part: 1
 tags: [postgresql, psql, database, schema, table]
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

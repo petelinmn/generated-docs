@@ -7,7 +7,7 @@ doc: exercises
 slug: 02-sql-queries
 part: 1
 tags: [sql, select, group-by, having, null]
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

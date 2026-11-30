@@ -8,7 +8,7 @@ slug: 01-postgresql-basics
 part: 1
 tags: [search-path, identifiers, ddl-transactions, information-schema, pg-catalog]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -41,6 +41,7 @@ Names longer than 63 bytes (`max_identifier_length`) are truncated with a `NOTIC
 SET search_path TO app, public;                      -- until the session ends
 BEGIN; SET LOCAL search_path TO app; COMMIT;         -- until the transaction ends
 ALTER ROLE postgres IN DATABASE learn SET search_path TO app, public;  -- for new sessions
+ALTER ROLE postgres IN DATABASE learn RESET search_path;               -- undo
 ```
 
 Since PostgreSQL 15 ordinary roles have no `CREATE` privilege on schema `public` by default, but `PUBLIC` can still connect to a new database.

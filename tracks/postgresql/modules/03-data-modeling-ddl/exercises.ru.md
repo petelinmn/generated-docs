@@ -7,7 +7,7 @@ doc: exercises
 slug: 03-data-modeling-ddl
 part: 1
 tags: [ddl, foreign-key, constraints]
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

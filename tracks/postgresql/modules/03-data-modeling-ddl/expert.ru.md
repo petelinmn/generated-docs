@@ -8,7 +8,7 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [foreign-key, constraints, dependencies, catalog, migrations]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
@@ -79,6 +79,29 @@ COMMIT;
 -- ERROR:  insert or update on table "tree" violates foreign key constraint "tree_parent_fkey"
 ```
 
+### Другие виды таблиц и столбцов
+
+| Синтаксис | Смысл |
+|---|---|
+| `CREATE TEMP TABLE` | видна только своему сеансу и удаляется с ним |
+| `CREATE UNLOGGED TABLE` | без WAL: быстрее, но очищается после сбоя |
+| `serial`, `bigserial` | старый способ автонумерации; предпочтительны identity |
+| `ALTER COLUMN c TYPE t` | сменить тип |
+| `ALTER COLUMN c SET DEFAULT v`, `DROP DEFAULT` | значение по умолчанию |
+| `ALTER COLUMN c SET NOT NULL`, `DROP NOT NULL` | обязательность |
+| `RENAME COLUMN a TO b`, `RENAME TO t` | переименование |
+
+`serial` не мешает вставить номер вручную, и следующая автоматическая вставка может столкнуться с ним:
+
+```sql
+CREATE TABLE old_s (id serial PRIMARY KEY);
+INSERT INTO old_s VALUES (1);
+INSERT INTO old_s DEFAULT VALUES;
+-- ERROR:  duplicate key value violates unique constraint "old_s_pkey"
+```
+
+`CHECK` видит только проверяемую строку: правила, зависящие от других строк или внешних сервисов, им не выражают.
+
 ### Exclusion constraint
 
 ```sql
@@ -146,9 +169,9 @@ SELECT '2026-01-01 12:00+03'::timestamptz, '2026-01-01 12:00+03'::timestamp;
 
 ```sql
 -- в products есть строка с price = 10
-ALTER TABLE products ADD CONSTRAINT price_max CHECK (price < 5) NOT VALID;
+ALTER TABLE products ADD CONSTRAINT price_low CHECK (price < 5) NOT VALID;
 UPDATE products SET sku = 'A2' WHERE id = 1;
--- ERROR:  new row for relation "products" violates check constraint "price_max"
+-- ERROR:  new row for relation "products" violates check constraint "price_low"
 ```
 
 Цена не менялась, но новая версия строки проверяется целиком.

@@ -8,7 +8,7 @@ slug: 02-sql-queries
 part: 1
 tags: [null, distinct, case, unions, window-functions]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

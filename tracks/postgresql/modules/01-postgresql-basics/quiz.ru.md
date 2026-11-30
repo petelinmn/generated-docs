@@ -8,7 +8,7 @@ slug: 01-postgresql-basics
 part: 1
 tags: [postgresql, database, schema, table, psql]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 

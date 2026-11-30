@@ -9,7 +9,7 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [postgresql, architecture, client-server, database, schema, table, psql]
 versions: "PostgreSQL 17+"
-status: draft
+status: verified
 updated: 2026-11-30
 ---
 
