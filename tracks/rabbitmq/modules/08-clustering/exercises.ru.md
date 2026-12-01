@@ -7,8 +7,8 @@ doc: exercises
 slug: 08-clustering
 part: 2
 tags: [rabbitmq, cluster, quorum, high-availability, maintenance-mode]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Упражнения: кластеризация и высокая доступность
@@ -25,7 +25,7 @@ updated: 2026-11-24
 
 <details><summary>Подсказка</summary>
 
-На присоединяемых узлах: `stop_app`, `join_cluster rabbit@rmq1`, `start_app`; у всех одинаковый `RABBITMQ_ERLANG_COOKIE`.
+На присоединяемых узлах: `rabbitmqctl join_cluster rabbit@rmq1`; у всех одинаковый `RABBITMQ_ERLANG_COOKIE`.
 
 </details>
 
@@ -79,7 +79,7 @@ Publish в `cl` с `delivery_mode=2`; после `docker start rmq1` подож�
 
 <details><summary>Подсказка</summary>
 
-Используйте помощник `Pub` из [модуля 05](../05-reliability/basics.ru.md#как-проверялся-код).
+Используйте помощник `publish` из [основ](basics.ru.md#как-проверялся-код).
 
 </details>
 

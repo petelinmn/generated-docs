@@ -8,8 +8,8 @@ slug: 08-clustering
 part: 2
 tags: [rabbitmq, cluster, quorum, raft, maintenance-mode, rabbitmq-queues, rabbitmqctl]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Кластеризация и высокая доступность: экспертный уровень
@@ -27,14 +27,17 @@ updated: 2026-11-24
 | Команда | Назначение | Проверено |
 |---|---|---|
 | `rabbitmqctl stop_app` / `start_app` | остановить/запустить приложение RabbitMQ в узле | да |
-| `rabbitmqctl join_cluster <узел>` | присоединить остановленный узел | да |
+| `rabbitmqctl join_cluster <узел>` | присоединить узел (с 4.1 без `stop_app`); данные узла теряются | да |
 | `rabbitmqctl cluster_status` | состав, версии, статус обслуживания | да |
 | `rabbitmqctl list_queues name type leader members online` | где живут очереди | да |
 | `rabbitmqctl set_cluster_name <имя>` | задать имя кластера | вызвана |
 | `rabbitmq-queues quorum_status <очередь>` | состояние реплик Raft | да |
 | `rabbitmq-upgrade drain` / `revive` | режим обслуживания | да |
 | `rabbitmq-diagnostics check_if_node_is_quorum_critical` | критичность узла для кворума | да |
-| `rabbitmqctl forget_cluster_node`, `rabbitmq-queues add_member`/`delete_member`/`grow`/`shrink`, `reset` | изменение состава кластера и реплик | не проверялись |
+| `rabbitmqctl forget_cluster_node <узел>` | удалить узел из кластера вместе с его репликами; выполняется на другом узле | по документации |
+| `rabbitmqctl reset` | стереть данные и членство узла | по документации |
+| `rabbitmq-queues grow` | добавить реплики на узел | по документации |
+| `rabbitmq-queues rebalance all` | перераспределить лидеров | по документации |
 
 ### Матрица отказов (трёхузловой стенд)
 
@@ -43,6 +46,7 @@ updated: 2026-11-24
 | остановлен 1 узел из 3 | `404 … process is stopped by supervisor` | публикация `ack`, чтение работает | да |
 | остановлено 2 узла из 3 | недоступна | публикация без подтверждения (`timeout`) | да |
 | узлы возвращены | persistent-сообщение на месте | публикация `ack` | да |
+| узел отрезан от сети | classic на нём: таймаут для остальных | на стороне большинства `ack` | да |
 
 ### Поля `quorum_status`
 
@@ -63,7 +67,8 @@ updated: 2026-11-24
 - **Режим обслуживания** выводит узел из обслуживания клиентов и передаёт лидерство.
 - **Клиентский узел-посредник пересылает** операции на узел, где живёт очередь (проверено на глубине classic-очереди).
 
-> ⚠️ Проверить: детали выборов лидера Raft, поведение при разделении сети, `cluster_partition_handling`, peer discovery и работа кластера в Kubernetes здесь не проверялись.
+- **Метаданные хранит Khepri** (с 4.3 это единственное хранилище): для их изменения нужно большинство узлов, `force_boot` не поддерживается (по документации).
+- **Обнаружение узлов** (peer discovery): список в конфигурации, DNS, плагины для AWS, Kubernetes, Consul и etcd. В Kubernetes кластер создаёт под с наименьшим номером (по документации; см. [модуль 14](../14-kubernetes/overview.ru.md)).
 
 ## Подвохи
 
@@ -83,11 +88,9 @@ updated: 2026-11-24
 
 Узлы кластера должны иметь одинаковый Erlang-cookie; он — секрет.
 
-### 5. Порядок `stop_app` → `join_cluster` → `start_app`
+### 5. `stop_app` перед `join_cluster` больше не нужен
 
-Документация требует остановить приложение (`stop_app`) на присоединяемом узле. Мы выполнили `join_cluster` и без этого на свежем узле: команда напечатала только `Clustering node …`, и итоговый результат без `stop_app` мы не выяснили. Следуйте документированному порядку.
-
-> ⚠️ Проверить: что именно делает `join_cluster` без предварительного `stop_app`, здесь не выяснено.
+С 4.1 `join_cluster` готовит узел сам (проверено: на свежем узле без `stop_app` он вошёл в кластер). Старые инструкции с `stop_app` → `join_cluster` → `start_app` продолжают встречаться. Помните, что прежние данные присоединяемого узла теряются.
 
 ### 6. Чётное число узлов
 
@@ -162,7 +165,7 @@ updated: 2026-11-24
 
 <details><summary>8. Как присоединить узел к кластеру?</summary>
 
-`stop_app`, `join_cluster rabbit@первый`, `start_app`.
+`rabbitmqctl join_cluster rabbit@первый` на присоединяемом узле; с 4.1 `stop_app` не нужен.
 
 → [Основы](basics.ru.md#что-такое-кластер)
 
@@ -203,7 +206,7 @@ updated: 2026-11-24
 ## Шпаргалка
 
 ```text
-join      : stop_app ; join_cluster rabbit@first ; start_app
+join      : rabbitmqctl join_cluster rabbit@first        (wipes the joining node)
 status    : cluster_status ; list_queues name type leader members ; rabbitmq-queues quorum_status Q
 maintain  : check_if_node_is_quorum_critical ; rabbitmq-upgrade drain ; ... ; revive
 majority  : nodes/2 + 1  (3 -> 2, 5 -> 3)

@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, cluster, high-availability, quorum, maintenance-mode, node-failure]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -24,19 +24,17 @@ updated: 2026-12-01
 ## Ключевые идеи
 
 - **Метаданные общие, данные очередей — нет.**
-- **Узел присоединяют так:** `stop_app`, `join_cluster rabbit@первый`, `start_app`.
+- **Узел присоединяют** командой `rabbitmqctl join_cluster rabbit@первый`; с 4.1 `stop_app` не нужен, данные узла теряются.
 - **Отказ узла:** classic-очередь недоступна (`404 … process is stopped by supervisor`), quorum продолжает работать.
 - **Большинство:** 3 узла переживают 1 отказ, 5 — 2; двух узлов и чётных чисел избегайте.
 - **Без большинства запись не подтверждается** (`timeout`), а не отвергается.
 - **Перед обслуживанием:** `check_if_node_is_quorum_critical`, `rabbitmq-upgrade drain`, затем `revive`.
-- **Стенд — учебный** (три контейнера на одной машине): сетевые разделения здесь не воспроизводились.
+- **Разделение сети:** quorum на стороне большинства работает; `cluster_partition_handling` с 4.3 игнорируется.
 
 ## Минимальный пример
 
 ```bash
-docker exec rmq2 rabbitmqctl stop_app
 docker exec rmq2 rabbitmqctl join_cluster rabbit@rmq1
-docker exec rmq2 rabbitmqctl start_app
 ```
 
 Всё запускалось на трёх контейнерах RabbitMQ 4.4.1 (см. [базовую теорию](basics.ru.md)).

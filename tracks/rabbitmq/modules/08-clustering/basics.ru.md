@@ -8,8 +8,8 @@ slug: 08-clustering
 part: 2
 tags: [rabbitmq, cluster, high-availability, quorum-queue, node-failure, join-cluster]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Кластеризация и высокая доступность: основы
@@ -22,7 +22,41 @@ updated: 2026-11-24
 
 ## Как проверялся код
 
-Кластер из трёх узлов собран в Docker: сеть `rmqnet`, контейнеры `rmq1`, `rmq2`, `rmq3` (образ `rabbitmq:4-management`, RabbitMQ 4.4.1, Erlang 29.1.2) с одинаковым Erlang-cookie. Порты AMQP узлов проброшены как 5681, 5682, 5683. Клиент — pika 1.5.0. Всё ниже — фактические выводы; **это учебный стенд на одной машине**: он показывает логику отказов, но не настоящие сетевые сбои между машинами. Помощник `conn(port)` открывает соединение с узлом, `Pub` — публикация с подтверждением из [модуля 05](../05-reliability/basics.ru.md#как-проверялся-код).
+Кластер из трёх узлов собран в Docker: сеть `rmqnet`, контейнеры `rmq1`, `rmq2`, `rmq3` (образ `rabbitmq:4-management`, RabbitMQ 4.4.1, Erlang 29.1.2) с одинаковым Erlang-cookie. Порты AMQP узлов проброшены как 5681, 5682, 5683. Клиент — pika 1.5.0. Всё ниже — фактические выводы; **это учебный стенд на одной машине**: он показывает логику отказов, но не настоящие сетевые сбои между машинами. Сценарии используют помощники ниже.
+
+Помощники для сценариев ниже (класс `Confirmed` — из модуля 05):
+
+```python
+import subprocess, time
+import pika
+# plus the Confirmed class from module 05
+
+def sh(*args):                                   # run a docker command
+    subprocess.run(["docker", *args], check=True, capture_output=True)
+
+def conn(port):
+    return pika.Connection(pika.ConnectionParameters("localhost", port))
+
+def publish(port, queue, body):
+    c = conn(port)
+    try:
+        return Confirmed(c.channel()).publish(
+            "", queue, body, pika.BasicProperties(delivery_mode=2), timeout=6)
+    finally:
+        c.close()
+
+def depth(port, queue):
+    c = conn(port)
+    try:
+        return c.channel().queue_declare(queue, passive=True).method.message_count
+    except Exception as e:
+        return f"{type(e).__name__} {e}"
+    finally:
+        if c.is_open:
+            c.close()
+```
+
+Узлы:
 
 ```bash
 docker network create rmqnet
@@ -39,14 +73,15 @@ docker run -d --name rmq1 --hostname rmq1 --network rmqnet \
 Кластер — несколько узлов RabbitMQ, объединённых в единую логическую систему: у них общие метаданные (пользователи, vhost-ы, обменники, очереди, привязки), и клиент может подключиться к любому узлу. Узлы присоединяются командами:
 
 ```bash
-docker exec rmq2 rabbitmqctl stop_app
 docker exec rmq2 rabbitmqctl join_cluster rabbit@rmq1
-docker exec rmq2 rabbitmqctl start_app
+docker exec rmq3 rabbitmqctl join_cluster rabbit@rmq1
 ```
 
 ```text
 Clustering node rabbit@rmq2 with rabbit@rmq1
 ```
+
+С RabbitMQ 4.1 останавливать приложение (`stop_app`) перед присоединением не нужно: команда делает подготовку сама (проверено на 4.4.1). **Присоединение уничтожает прежние данные узла.** Ручное присоединение документация относит к разработке и восстановлению; в продакшене используют автоматическое обнаружение узлов (peer discovery).
 
 `rabbitmqctl cluster_status` показывает состав:
 
@@ -84,6 +119,31 @@ via node2 depth: 1
 
 Остановим `rmq1` (`docker stop rmq1`), где живёт classic-очередь `cl`, а quorum-очередь `qu` реплицирована на все три узла.
 
+```python
+c = conn(5681)
+ch = c.channel()
+ch.queue_declare("cl", durable=True)                      # classic, lives on rmq1
+ch.queue_declare("qu", durable=True, arguments={"x-queue-type": "quorum"})
+c.close()
+publish(5681, "cl", b"c1")
+publish(5681, "qu", b"q1")
+publish(5681, "qu", b"q2")
+print("via node2 depth:", depth(5682, "cl"))
+
+sh("stop", "rmq1")
+time.sleep(5)
+print("classic while node1 down:", depth(5683, "cl"))
+print("quorum depth with node1 down:", depth(5683, "qu"))
+print("publish to quorum with node1 down:", publish(5683, "qu", b"q3"))
+c = conn(5683)
+ch = c.channel()
+got = []
+while (r := ch.basic_get("qu", auto_ack=True))[0]:
+    got.append(r[2].decode())
+print("consumed:", got)
+c.close()
+```
+
 ```text
 classic while node1 down: ChannelClosedByBroker (404, "NOT_FOUND - queue 'cl' in vhost '/' process is stopped by supervisor")
 quorum depth with node1 down: 2
@@ -99,6 +159,18 @@ consumed: ['q1', 'q2', 'q3']
 ## Большинство и кворум
 
 Quorum-очередь работает, пока доступно **большинство** реплик (2 из 3). Остановим ещё и `rmq2`, оставив 1 узел из 3:
+
+```python
+sh("stop", "rmq2")                                      # rmq1 is already stopped
+time.sleep(5)
+print("publish with 1 of 3 nodes:", publish(5683, "qu", b"q4"))
+
+sh("start", "rmq1")
+sh("start", "rmq2")
+time.sleep(30)                                          # wait for the nodes to boot
+print("publish after recovery:", publish(5683, "qu", b"q5"))
+print("classic message back:", depth(5683, "cl"))
+```
 
 ```text
 publish with 1 of 3 nodes: timeout

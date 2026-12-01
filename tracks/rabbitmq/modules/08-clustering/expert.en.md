@@ -8,8 +8,8 @@ slug: 08-clustering
 part: 2
 tags: [rabbitmq, cluster, quorum, raft, maintenance-mode, rabbitmq-queues, rabbitmqctl]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Clustering and high availability: expert
@@ -26,15 +26,18 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 
 | Command | Purpose | Verified |
 |---|---|---|
-| `rabbitmqctl stop_app` / `start_app` | stop/start the RabbitMQ application inside a node | yes |
-| `rabbitmqctl join_cluster <node>` | join a stopped node | yes |
+| `rabbitmqctl stop_app` / `start_app` | stop/start the RabbitMQ application on a node | yes |
+| `rabbitmqctl join_cluster <node>` | join a node (no `stop_app` since 4.1); the node's data is lost | yes |
 | `rabbitmqctl cluster_status` | membership, versions, maintenance status | yes |
 | `rabbitmqctl list_queues name type leader members online` | where queues live | yes |
 | `rabbitmqctl set_cluster_name <name>` | set the cluster name | invoked |
 | `rabbitmq-queues quorum_status <queue>` | Raft replica state | yes |
 | `rabbitmq-upgrade drain` / `revive` | maintenance mode | yes |
 | `rabbitmq-diagnostics check_if_node_is_quorum_critical` | a node's criticality for quorum | yes |
-| `rabbitmqctl forget_cluster_node`, `rabbitmq-queues add_member`/`delete_member`/`grow`/`shrink`, `reset` | changing cluster and replica membership | not tested |
+| `rabbitmqctl forget_cluster_node <node>` | remove a node and its replicas; run it on another node | per the documentation |
+| `rabbitmqctl reset` | wipe a node's data and membership | per the documentation |
+| `rabbitmq-queues grow` | add replicas on a node | per the documentation |
+| `rabbitmq-queues rebalance all` | redistribute leaders | per the documentation |
 
 ### Failure matrix (three-node rig)
 
@@ -43,6 +46,7 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 | 1 of 3 nodes stopped | `404 … process is stopped by supervisor` | publish `ack`, reading works | yes |
 | 2 of 3 nodes stopped | unavailable | publish with no confirm (`timeout`) | yes |
 | nodes returned | the persistent message is intact | publish `ack` | yes |
+| a node cut off the network | classic on it: a timeout for the others | `ack` on the majority side | yes |
 
 ### `quorum_status` fields
 
@@ -63,7 +67,8 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 - **Maintenance mode** takes a node out of client service and hands off leadership.
 - **The client's entry node forwards** operations to the node where the queue lives (verified with a classic queue's depth).
 
-> ⚠️ Verify: details of Raft leader election, behaviour under a network partition, `cluster_partition_handling`, peer discovery and running a cluster on Kubernetes were not verified here.
+- **Metadata lives in Khepri** (the only store since 4.3): changing it needs a majority of nodes, and `force_boot` is unsupported (per the documentation).
+- **Peer discovery**: a list in the config, DNS, and plugins for AWS, Kubernetes, Consul and etcd. In Kubernetes the pod with the lowest ordinal forms the cluster (per the documentation; see [module 14](../14-kubernetes/overview.en.md)).
 
 ## Gotchas
 
@@ -83,11 +88,9 @@ Without a majority a publish is not rejected, it is just never confirmed: the cl
 
 Cluster nodes must share an Erlang cookie; it is a secret.
 
-### 5. The order `stop_app` → `join_cluster` → `start_app`
+### 5. `stop_app` before `join_cluster` is no longer needed
 
-The documentation requires stopping the application (`stop_app`) on the joining node. We also ran `join_cluster` without it on a fresh node: the command printed only `Clustering node …`, and we did not establish the final result without `stop_app`. Follow the documented order.
-
-> ⚠️ Verify: what exactly `join_cluster` does without a prior `stop_app` was not established here.
+Since 4.1 `join_cluster` prepares the node itself (tested: a fresh node joined without `stop_app`). Old instructions with `stop_app` → `join_cluster` → `start_app` are still around. Remember that the joining node loses its previous data.
 
 ### 6. An even number of nodes
 
@@ -162,7 +165,7 @@ No: the failure of either node removes the majority.
 
 <details><summary>8. How do you join a node to a cluster?</summary>
 
-`stop_app`, `join_cluster rabbit@first`, `start_app`.
+`rabbitmqctl join_cluster rabbit@first` on the joining node; since 4.1 `stop_app` is not needed.
 
 → [Basics](basics.en.md#what-a-cluster-is)
 
@@ -203,7 +206,7 @@ No: `classic message back: 1`.
 ## Cheat sheet
 
 ```text
-join      : stop_app ; join_cluster rabbit@first ; start_app
+join      : rabbitmqctl join_cluster rabbit@first        (wipes the joining node)
 status    : cluster_status ; list_queues name type leader members ; rabbitmq-queues quorum_status Q
 maintain  : check_if_node_is_quorum_critical ; rabbitmq-upgrade drain ; ... ; revive
 majority  : nodes/2 + 1  (3 -> 2, 5 -> 3)

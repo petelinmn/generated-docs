@@ -8,8 +8,8 @@ slug: 08-clustering
 part: 2
 tags: [rabbitmq, cluster, maintenance-mode, rolling-upgrade, quorum, network-partition]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Clustering and high availability: advanced
@@ -49,9 +49,9 @@ Will put node rabbit@rmq3 back into regular operating mode. The node will again 
 Node: rabbit@rmq3, status: not under maintenance
 ```
 
-The status is visible in `cluster_status` under `Maintenance status`. A typical rolling upgrade: for each node `drain`, stop, upgrade, start, `revive`, then the next.
+The status is visible in `cluster_status` under `Maintenance status`.
 
-> ⚠️ Verify: the full procedure of a rolling upgrade between versions and the version-compatibility requirements were not verified here; only `drain`/`revive` were reproduced.
+The rolling upgrade order per the documentation (only `drain`/`revive` was reproduced here): check that the path between the versions is supported and enable all stable feature flags; on each node check criticality, `drain`, stop, upgrade RabbitMQ and Erlang, start; after all nodes enable the new feature flags and rebalance leaders (`rabbitmq-queues rebalance all`). Downgrades are not supported.
 
 ## Quorum criticality of a node
 
@@ -79,15 +79,22 @@ rabbit@rmq2   follower    voter       2               2             2           
 
 ## Clients and a node failure
 
-When a node fails, connections to it break. The client must reconnect to another node and repeat unconfirmed operations ([module 05](../05-reliability/advanced.en.md)): we did not test an automatic reconnect in `pika.Connection`. Typical schemes: a node list in the client or a load balancer in front of the cluster.
-
-> ⚠️ Verify: pika's automatic reconnect and a load balancer's behaviour on a node failure were not verified here.
+When a node stops, connections to it are closed: in the test `pika.Connection` got `is_open == False` and the next publish raised `ConnectionClosedByBroker (320, CONNECTION_FORCED … 'shutdown')`. It does not reconnect by itself. The client has to connect to another node (a list of nodes or a load balancer), reopen channels, restore `prefetch` and confirms, topology and consumers, and repeat unconfirmed operations ([module 05](../05-reliability/advanced.en.md)).
 
 ## Network partitions
 
-A network partition splits the cluster into groups of nodes that cannot see each other. Quorum queues keep working only in the group that holds a majority.
+A network partition splits a cluster into groups of nodes that cannot see each other. Since RabbitMQ 4.3 metadata lives only in Khepri (Raft based), and the old `cluster_partition_handling` strategies have no effect: the setting is accepted but ignored and should be removed.
 
-> ⚠️ Verify: a network partition was not reproduced here (stopping a container on one machine is not the same), the `cluster_partition_handling` setting and the behaviour of classic queues under a partition were not checked.
+Test: `docker network disconnect rmqnet rmq1`, then a 40 s wait.
+
+| What was checked | Result |
+|---|---|
+| publishing to a quorum queue on the majority side (its leader there) | `ack` |
+| a passive declare of the classic queue left on the cut-off node | a 10 s timeout |
+| `cluster_status` on the cut-off node | only itself in `Running Nodes` |
+| declaring a queue on the cut-off node | a request error, yet the queue appeared after the network healed |
+
+The last row matters: an error on the minority side does not prove the change will not be applied. If a quorum queue's leader ends up in the minority, the majority elects a new one; unacknowledged messages are redelivered and pending publishes may get a `nack` (per the documentation).
 
 ## Best practices
 

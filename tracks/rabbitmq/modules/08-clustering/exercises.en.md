@@ -7,8 +7,8 @@ doc: exercises
 slug: 08-clustering
 part: 2
 tags: [rabbitmq, cluster, quorum, high-availability, maintenance-mode]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Exercises: clustering and high availability
@@ -25,7 +25,7 @@ updated: 2026-11-24
 
 <details><summary>Hint</summary>
 
-On the joining nodes: `stop_app`, `join_cluster rabbit@rmq1`, `start_app`; all share the same `RABBITMQ_ERLANG_COOKIE`.
+On the joining nodes run `rabbitmqctl join_cluster rabbit@rmq1`; all nodes share the same `RABBITMQ_ERLANG_COOKIE`.
 
 </details>
 
@@ -79,7 +79,7 @@ See the [basics](basics.en.md#a-node-failure).
 
 <details><summary>Hint</summary>
 
-Use the `Pub` helper from [module 05](../05-reliability/basics.en.md#how-the-code-was-verified).
+Use the `publish` helper from the [basics](basics.en.md#how-the-code-was-verified).
 
 </details>
 

@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, cluster, high-availability, quorum, maintenance-mode, node-failure]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -24,19 +24,17 @@ A cluster is several RabbitMQ nodes sharing metadata: a client connects to any o
 ## Key ideas
 
 - **Metadata is shared, queue data is not.**
-- **A node joins like this:** `stop_app`, `join_cluster rabbit@first`, `start_app`.
+- **A node joins** with `rabbitmqctl join_cluster rabbit@first`; since 4.1 `stop_app` is not needed, and the node's data is lost.
 - **A node failure:** a classic queue is unavailable (`404 … process is stopped by supervisor`), quorum keeps working.
 - **Majority:** 3 nodes survive 1 failure, 5 survive 2; avoid two nodes and even counts.
 - **Without a majority a write is not confirmed** (`timeout`), not rejected.
 - **Before maintenance:** `check_if_node_is_quorum_critical`, `rabbitmq-upgrade drain`, then `revive`.
-- **The rig is for teaching** (three containers on one machine): network partitions were not reproduced.
+- **Network partition:** a quorum queue works on the majority side; `cluster_partition_handling` is ignored since 4.3.
 
 ## Minimal example
 
 ```bash
-docker exec rmq2 rabbitmqctl stop_app
 docker exec rmq2 rabbitmqctl join_cluster rabbit@rmq1
-docker exec rmq2 rabbitmqctl start_app
 ```
 
 Everything was run on three RabbitMQ 4.4.1 containers (see the [basic theory](basics.en.md)).

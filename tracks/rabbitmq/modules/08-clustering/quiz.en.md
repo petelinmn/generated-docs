@@ -7,8 +7,8 @@ doc: quiz
 slug: 08-clustering
 part: 2
 tags: [rabbitmq, cluster, quorum, high-availability, maintenance-mode]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Quiz: clustering and high availability
@@ -59,16 +59,16 @@ updated: 2026-11-25
 
 </details>
 
-## 4. 🟢 In what order do you join a node?
+## 4. 🟢 What happens to the data of a node that joins with `join_cluster`?
 
-- A) `join_cluster`, `start_app`
-- B) `stop_app`, `join_cluster`, `start_app`
-- C) `start_app`, `join_cluster`
-- D) `reset`, `stop_app`
+- A) It is merged with the cluster's data
+- B) It is lost: the node takes the cluster's state
+- C) It replaces the cluster's data
+- D) It is kept apart in its own vhost
 
 <details><summary>Answer</summary>
 
-**B.** Stop the node's application, join, then start it again. The join does not work in another order.
+**B.** Joining is destructive for the node's previous data. Nothing is merged, and the cluster takes nothing from the joining node.
 → [Basics](basics.en.md#what-a-cluster-is)
 
 </details>
