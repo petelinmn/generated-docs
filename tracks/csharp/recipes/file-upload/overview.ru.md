@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [file-upload, iformfile, multipart, streaming, range-requests, path-traversal]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Загрузка файлов
@@ -69,3 +69,4 @@ app.MapPost("/upload", async (IFormFile file) =>
 - Рядом: [JWT-аутентификация](../jwt-auth/overview.ru.md), [Rate limiting](../rate-limiting/overview.ru.md), [Фоновые задачи](../background-jobs/overview.ru.md)
 - В других треках: [Linux](../../../linux/overview.ru.md) — права файловой системы
 - Рецепты и библиотеки: [Real-time через SignalR](../signalr-realtime/overview.ru.md)
+- [Файлы и потоки](../../modules/12b-files-and-streams/overview.ru.md)

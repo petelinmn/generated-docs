@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [span, memory, stackalloc, ref-struct, array-pool, pipelines, zero-allocation]
 versions: ".NET 11, C# 15; System.IO.Pipelines 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Span and Memory
@@ -77,3 +77,4 @@ Console.WriteLine(sum);   // 67
 - Measuring allocations: [19 · Performance](../19-performance/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — `memoryview` and `bytes`/`bytearray`
 - Recipes and libraries: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.en.md)
+- [Files and streams](../12b-files-and-streams/overview.en.md)

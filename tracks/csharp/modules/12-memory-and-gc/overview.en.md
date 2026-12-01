@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [gc, garbage-collection, managed-heap, generations, large-object-heap, idisposable, using, finalizer, safehandle, memory-leak, weak-reference, pinning, server-gc]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 # Memory and GC
@@ -80,3 +80,4 @@ The result is `["body end", "dispose b", "dispose a", "after block"]` — the re
 - `IAsyncDisposable` and state machine allocations: [10 · Async/await](../10-async-await/overview.en.md)
 - The same in other tracks: [Python](../../../python/overview.en.md) — CPython reference counting and cycle collector, `with`
 - Recipes and libraries: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.en.md)
+- [Files and streams](../12b-files-and-streams/overview.en.md)

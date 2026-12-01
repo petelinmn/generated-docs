@@ -25,6 +25,7 @@
 - [ ] 11-modern-csharp
 - [ ] 12-memory-and-gc
 - [ ] 12a-span-and-memory
+- [ ] 12b-files-and-streams
 - [ ] 13-di-config-logging
 - [ ] 14-aspnet-core-minimal-api
 - [ ] 15-ef-core
