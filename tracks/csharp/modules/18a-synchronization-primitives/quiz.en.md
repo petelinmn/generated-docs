@@ -8,7 +8,7 @@ slug: 18a-synchronization-primitives
 part: 3
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -27,7 +27,7 @@ updated: 2026-12-01
 
 <details><summary>Answer</summary>
 
-**B.** `await` inside `lock` does not compile; a `Mutex` is thread-affine. → [Basics](basics.en.md)
+**B.** `await` inside `lock` does not compile; a `Mutex` is thread-affine. `volatile` gives no mutual exclusion. → [Basics](basics.en.md)
 
 </details>
 
@@ -57,7 +57,7 @@ If the wait is cancelled, `finally` releases a permit never obtained. `WaitAsync
 
 <details><summary>Answer</summary>
 
-**B.** → [Basics](basics.en.md)
+**B.** A timeout is not an error, so there is no exception. → [Basics](basics.en.md)
 
 </details>
 
@@ -65,7 +65,7 @@ If the wait is cancelled, `finally` releases a permit never obtained. `WaitAsync
 
 <details><summary>Answer</summary>
 
-Three, as long as nobody calls an extra `Release`. → [Basics](basics.en.md)
+Three, as long as nobody calls an extra `Release`. The argument sets the initial number of permits. → [Basics](basics.en.md)
 
 </details>
 
@@ -78,7 +78,7 @@ Three, as long as nobody calls an extra `Release`. → [Basics](basics.en.md)
 
 <details><summary>Answer</summary>
 
-**B.** → [Advanced](advanced.en.md)
+**B.** A mutex remembers its owning thread. → [Advanced](advanced.en.md)
 
 </details>
 
@@ -107,7 +107,7 @@ To remove the entry only when nobody needs it. → [Advanced](advanced.en.md)
 
 <details><summary>Answer</summary>
 
-**A, B, D.** → [Advanced](advanced.en.md)
+**A, B, D.** `SemaphoreSlim` is not thread-affine. → [Advanced](advanced.en.md)
 
 </details>
 
@@ -121,7 +121,7 @@ Console.WriteLine(s.CurrentCount);
 
 <details><summary>Answer</summary>
 
-`2`: no maximum was set. → [Expert](expert.en.md)
+`2`: no maximum was set. The extra `Release` raised the counter. → [Expert](expert.en.md)
 
 </details>
 
@@ -129,7 +129,7 @@ Console.WriteLine(s.CurrentCount);
 
 <details><summary>Answer</summary>
 
-No. → [Expert](expert.en.md)
+No. The documentation states there is no order. → [Expert](expert.en.md)
 
 </details>
 

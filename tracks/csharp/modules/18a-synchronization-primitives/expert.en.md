@@ -8,7 +8,7 @@ slug: 18a-synchronization-primitives
 part: 3
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -20,7 +20,7 @@ updated: 2026-12-01
 
 ## Under the hood
 
-There are two families. **Kernel objects** (`Mutex`, `Semaphore`, `EventWaitHandle`, the `WaitHandle` descendants) are managed by the operating system, can be named and cost more. **Lightweight** ones (`SemaphoreSlim`, `ManualResetEventSlim`, `Lock`, `ReaderWriterLockSlim`) work within a process and usually spin briefly before sleeping. Instead of blocking a thread, `SemaphoreSlim.WaitAsync` returns a task completed by `Release`.
+There are two families. **Kernel objects** (`Mutex`, `Semaphore`, `EventWaitHandle`, the `WaitHandle` descendants) are managed by the operating system, can be named and cost more. **Lightweight** ones (`SemaphoreSlim`, `ManualResetEventSlim`, `Lock`, `ReaderWriterLockSlim`) work within a process. Before blocking a thread, `SemaphoreSlim` may spin for a short while. Instead of blocking a thread, `SemaphoreSlim.WaitAsync` returns a task completed by `Release`.
 
 ## Reference
 
@@ -28,11 +28,11 @@ There are two families. **Kernel objects** (`Mutex`, `Semaphore`, `EventWaitHand
 |---|---|---|---|---|
 | `Lock` / `Monitor` | no | yes | yes | no |
 | `SemaphoreSlim` | `WaitAsync` | no | no | no |
-| `Semaphore` | no | no | no | named |
+| `Semaphore` | no | no | no | named, Windows only |
 | `Mutex` | no | yes | yes | named |
 | `ReaderWriterLockSlim` | no | by policy | yes | no |
 | `ManualResetEventSlim` | no | — | no | no |
-| `AutoResetEvent` | no | — | no | via a named `EventWaitHandle` |
+| `AutoResetEvent` | no | — | no | a named `EventWaitHandle`, Windows only |
 
 | `SemaphoreSlim` | Behaviour |
 |---|---|
@@ -40,11 +40,28 @@ There are two families. **Kernel objects** (`Mutex`, `Semaphore`, `EventWaitHand
 | `Wait`, `WaitAsync` | overloads with timeout and token; with a timeout they return `bool` |
 | `Release()`, `Release(n)` | return permits; beyond the maximum, `SemaphoreFullException` |
 | `CurrentCount` | free permits |
-| `AvailableWaitHandle` | a handle for combined waits; then `Dispose` is required |
+| `AvailableWaitHandle` | a handle for combined waits; a successful wait on it does not decrement the count |
 | thread safety | everything except `Dispose` |
 | waiter order | **not guaranteed**: neither FIFO nor LIFO |
 
 `System.Threading.Lock` is reentrant and has `EnterScope()` and `TryEnter(...)`. The `lock` statement treats it specially only when the expression type is exactly `Lock`; cast to `object`, it is used through `Monitor`, which is a different lock.
+
+| Type | Main members |
+|---|---|
+| `Monitor` | `Enter`, `TryEnter`, `Exit`, `Wait`, `Pulse`, `PulseAll` |
+| `Semaphore` | `WaitOne`, `Release(n)`; a constructor with a name |
+| `Mutex` | `WaitOne(timeout)`, `ReleaseMutex`, `TryOpenExisting` |
+| `ReaderWriterLockSlim` | `Enter/TryEnter/Exit` for `ReadLock`, `UpgradeableReadLock`, `WriteLock` |
+| `ManualResetEventSlim` | `Set`, `Reset`, `Wait(timeout, token)`, `IsSet` |
+| `CountdownEvent` | `Signal`, `AddCount`, `TryAddCount`, `Wait`, `Reset` |
+| `Barrier` | `SignalAndWait`, `AddParticipant`, `RemoveParticipant`, a post-phase action |
+| `WaitHandle` | `WaitOne`, static `WaitAny`, `WaitAll` |
+
+## Named objects and the OS
+
+- Named `Semaphore` and `EventWaitHandle` are a Windows feature.
+- A named `Mutex` works on Unix too; by default it is restricted to the user who created it.
+- On Windows the `Global\` prefix makes a mutex visible in all sessions, `Local\` (the default) only in its own.
 
 ## RateLimiter
 
@@ -100,6 +117,40 @@ The second access returns the same faulted task and the factory does not run (th
 ### Upgrading a read to a write
 
 `EnterWriteLock` while holding `EnterReadLock` throws `LockRecursionException`.
+
+### Release returns the previous count, and lock on object is another lock
+
+```csharp
+var semaphore = new SemaphoreSlim(0, 5);
+Console.WriteLine(semaphore.Release(3));     // 0
+Console.WriteLine(semaphore.CurrentCount);   // 3
+
+var gate = new Lock();
+object boxed = gate;
+lock (boxed)                                 // warning CS9216
+    Console.WriteLine(gate.IsHeldByCurrentThread);   // False
+```
+
+`Release` reports the number of permits **before** the call. A `Lock` instance cast to `object` is locked through `Monitor`, so it does not exclude those using it as a `Lock`.
+
+### Misuse throws
+
+`CountdownEvent.Signal` after reaching zero gives `InvalidOperationException`; `Monitor.Exit` without ownership gives `SynchronizationLockException`. Verified by [ReferenceFactsTests](code/Tests/Tests.cs).
+
+### Retrying after a limiter refusal
+
+After a refusal do not retry at once: increase the delay and add random jitter, otherwise clients come back all together.
+
+## Other features
+
+| API | Purpose |
+|---|---|
+| `SpinWait`, `SpinLock` | busy waiting for very short sections |
+| `Interlocked`, `Volatile` | atomic operations and memory ordering |
+| `LazyInitializer.EnsureInitialized` | lazy field initialization without a `Lazy<T>` object |
+| `ThreadLocal<T>` | a separate value per thread |
+| `BlockingCollection<T>` | a blocking queue; `CompleteAdding`, `GetConsumingEnumerable` |
+| `Parallel.ForEachAsync` | processing with bounded concurrency |
 
 ## Trade-offs and alternatives
 
@@ -221,3 +272,4 @@ No, `Dispose` is not thread-safe.
 - [Lock](https://learn.microsoft.com/dotnet/api/system.threading.lock)
 - [System.Threading.RateLimiting](https://learn.microsoft.com/dotnet/api/system.threading.ratelimiting)
 - [Semaphore](https://learn.microsoft.com/dotnet/api/system.threading.semaphore)
+- [Semaphore and SemaphoreSlim](https://learn.microsoft.com/dotnet/standard/threading/semaphore-and-semaphoreslim)

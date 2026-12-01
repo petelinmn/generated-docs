@@ -184,3 +184,51 @@ public class SolutionTests
         Assert.Equal(moment, JsonSerializer.Deserialize<DateTimeOffset>("100", options));
     }
 }
+
+// Facts quoted in the "gotchas" section of the expert level.
+public class ReferenceFactsTests
+{
+    [Fact]
+    public void Duplicate_properties_are_accepted_by_default()
+    {
+        const string json = """{"Id":1,"Id":2}""";
+        Assert.Equal(2, JsonSerializer.Deserialize<Plain>(json)!.Id);
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Plain>(json, new JsonSerializerOptions { AllowDuplicateProperties = false }));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Plain>(json, JsonSerializerOptions.Strict));
+    }
+
+    [Fact]
+    public void Comments_trailing_commas_NaN_and_deep_nesting_are_rejected()
+    {
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Plain>("""{"Id":1/*c*/}"""));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Plain>("""{"Id":1,}"""));
+        Assert.Throws<ArgumentException>(() => JsonSerializer.Serialize(double.NaN));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<JsonElement>(new string('[', 70) + new string(']', 70)));
+    }
+
+    [Fact]
+    public void How_common_types_are_written()
+    {
+        Assert.Equal("\"1.12:00:00\"", JsonSerializer.Serialize(TimeSpan.FromHours(36)));
+        Assert.Equal("\"2026-03-01\"", JsonSerializer.Serialize(new DateOnly(2026, 3, 1)));
+        Assert.Equal("\"AQID\"", JsonSerializer.Serialize(new byte[] { 1, 2, 3 }));
+        Assert.Equal("{}", JsonSerializer.Serialize((1, 2)));
+        Assert.Equal("1.50", JsonSerializer.Serialize(1.50m));
+    }
+
+    [Fact]
+    public void Undefined_enum_numbers_and_null_elements_get_through()
+    {
+        Assert.Equal((OrderStatus)42, JsonSerializer.Deserialize<OrderStatus>("42"));
+        var list = JsonSerializer.Deserialize<List<string>>("[null]", Strict.Options)!;
+        Assert.Null(list[0]);
+    }
+
+    [Fact]
+    public void Discriminator_must_come_first_unless_allowed()
+    {
+        const string json = """{"Radius":1,"kind":"circle"}""";
+        Assert.Throws<NotSupportedException>(() => JsonSerializer.Deserialize<Shape>(json));
+        Assert.IsType<Circle>(JsonSerializer.Deserialize<Shape>(json, new JsonSerializerOptions { AllowOutOfOrderMetadataProperties = true }));
+    }
+}

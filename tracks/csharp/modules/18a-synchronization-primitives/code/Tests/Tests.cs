@@ -334,3 +334,42 @@ public class SolutionTests
         Assert.Equal(1, runs);
     }
 }
+
+// Facts quoted in the "gotchas" and "reference" sections of the expert level.
+public class ReferenceFactsTests
+{
+    [Fact]
+    public void Release_returns_the_previous_count()
+    {
+        using var semaphore = new SemaphoreSlim(0, 5);
+        Assert.Equal(0, semaphore.Release(3));
+        Assert.Equal(3, semaphore.CurrentCount);
+    }
+
+    [Fact]
+    public void Lock_cast_to_object_is_a_different_lock()
+    {
+        var gate = new Lock();
+        object boxed = gate;
+#pragma warning disable CS9216
+        lock (boxed) Assert.False(gate.IsHeldByCurrentThread);
+#pragma warning restore CS9216
+    }
+
+    [Fact]
+    public void Misuse_throws()
+    {
+        using var countdown = new CountdownEvent(1);
+        countdown.Signal();
+        Assert.Throws<InvalidOperationException>(() => countdown.Signal());
+        Assert.Throws<SynchronizationLockException>(() => Monitor.Exit(new object()));
+    }
+
+    [Fact]
+    public void WaitAny_returns_the_index_of_the_signalled_handle()
+    {
+        using var first = new ManualResetEvent(false);
+        using var second = new ManualResetEvent(true);
+        Assert.Equal(1, WaitHandle.WaitAny([first, second], 0));
+    }
+}

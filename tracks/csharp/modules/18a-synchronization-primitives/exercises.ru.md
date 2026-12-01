@@ -8,7 +8,7 @@ slug: 18a-synchronization-primitives
 part: 3
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -106,6 +106,12 @@ public sealed class BoundedBuffer<T>(int capacity)
 ## 3. 🟡 Выполнить один раз
 
 **Задача:** действие выполняется один раз при любом числе вызовов.
+
+<details><summary>Подсказка</summary>
+
+`Interlocked.Exchange` атомарно ставит флаг и возвращает прежнее значение.
+
+</details>
 
 <details><summary>Решение</summary>
 

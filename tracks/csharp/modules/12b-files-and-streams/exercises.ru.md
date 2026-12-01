@@ -8,7 +8,7 @@ slug: 12b-files-and-streams
 part: 2
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -21,6 +21,12 @@ updated: 2026-12-01
 ## 1. 🟢 Хеш файла
 
 **Задача:** SHA-256 без загрузки файла в память.
+
+<details><summary>Подсказка</summary>
+
+Есть перегрузка хеширования, принимающая поток.
+
+</details>
 
 <details><summary>Решение</summary>
 
@@ -76,6 +82,12 @@ public static class Tail
 ## 3. 🟡 Копирование с лимитом
 
 **Задача:** скопируйте поток, но упадите, если он длиннее лимита.
+
+<details><summary>Подсказка</summary>
+
+Считайте байты и проверяйте лимит до записи очередной порции.
+
+</details>
 
 <details><summary>Решение</summary>
 

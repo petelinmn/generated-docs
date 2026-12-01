@@ -8,7 +8,7 @@ slug: 12b-files-and-streams
 part: 2
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -22,7 +22,7 @@ updated: 2026-12-01
 
 <details><summary>Answer</summary>
 
-Line by line: `File.ReadLinesAsync`. → [Basics](basics.en.md)
+Line by line: `File.ReadLinesAsync`. `ReadAllText` would need all the memory at once. → [Basics](basics.en.md)
 
 </details>
 
@@ -30,7 +30,7 @@ Line by line: `File.ReadLinesAsync`. → [Basics](basics.en.md)
 
 <details><summary>Answer</summary>
 
-End of stream (for a non-empty buffer). → [Basics](basics.en.md)
+End of stream (for a non-empty buffer). It is the end signal, not an error. → [Basics](basics.en.md)
 
 </details>
 
@@ -46,7 +46,7 @@ Fewer than 100 bytes may have been read. → [Basics](basics.en.md)
 
 <details><summary>Answer</summary>
 
-The position is at the end. → [Basics](basics.en.md)
+The position is at the end. Reading starts at the current position. → [Basics](basics.en.md)
 
 </details>
 
@@ -78,7 +78,7 @@ After disposing it. → [Advanced](advanced.en.md)
 
 <details><summary>Answer</summary>
 
-Throws `IOException`. → [Expert](expert.en.md)
+Throws `IOException`. It guarantees the file is new. → [Expert](expert.en.md)
 
 </details>
 
@@ -86,7 +86,7 @@ Throws `IOException`. → [Expert](expert.en.md)
 
 <details><summary>Answer</summary>
 
-No. → [Expert](expert.en.md)
+No. The data may still be in the OS cache. → [Expert](expert.en.md)
 
 </details>
 
@@ -94,6 +94,6 @@ No. → [Expert](expert.en.md)
 
 <details><summary>Answer</summary>
 
-Nothing happens. → [Expert](expert.en.md)
+Nothing happens. A missing file is not an error. → [Expert](expert.en.md)
 
 </details>

@@ -8,7 +8,7 @@ slug: 12b-files-and-streams
 part: 2
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -53,7 +53,7 @@ public static class AtomicFile
 
 [Ex03_SafeWrite.cs](code/Examples/Ex03_SafeWrite.cs)
 
-Rename guarantees depend on the file system; critical data belongs in a database.
+The `File.Move` documentation promises no atomicity. In practice a rename within one volume replaces the file as a whole, but guarantees depend on the OS and file system; a move between volumes is a copy and a delete. Critical data belongs in a database.
 
 ## Paths from users
 
@@ -117,7 +117,7 @@ Disposal order matters: `GZipStream` writes its trailer on `Dispose`, so the res
 
 ## Sharing access
 
-`FileShare` says what others may do while the file is open. A conflict raises `IOException`. Enforcement depends on the OS: on Unix locks are mostly advisory.
+`FileShare` says what others may do while the file is open. A conflict raises `IOException`. Behaviour depends on the OS: test on the target. Range locking with `FileStream.Lock` is not supported on macOS.
 
 ## Common mistakes
 

@@ -8,7 +8,7 @@ slug: 09a-date-and-time
 part: 1
 tags: [date-time,time-zone,datetimeoffset,time-provider,formatting]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -22,7 +22,7 @@ updated: 2026-12-01
 
 <details><summary>Answer</summary>
 
-`DateOnly`. → [Basics](basics.en.md)
+`DateOnly`. A birthday has no time and no zone. → [Basics](basics.en.md)
 
 </details>
 
@@ -30,7 +30,7 @@ updated: 2026-12-01
 
 <details><summary>Answer</summary>
 
-`DateTimeOffset`. → [Basics](basics.en.md)
+`DateTimeOffset`. A payment is an instant, and the offset makes it unambiguous. → [Basics](basics.en.md)
 
 </details>
 
@@ -38,7 +38,7 @@ updated: 2026-12-01
 
 <details><summary>Answer</summary>
 
-`1`. → [Basics](basics.en.md)
+`1`. It is the whole days within the duration, not all of it. → [Basics](basics.en.md)
 
 </details>
 
@@ -46,7 +46,7 @@ updated: 2026-12-01
 
 <details><summary>Answer</summary>
 
-`O` with `InvariantCulture`. → [Basics](basics.en.md)
+`O` with `InvariantCulture`. It keeps precision and does not depend on machine settings. → [Basics](basics.en.md)
 
 </details>
 
@@ -86,7 +86,7 @@ To control time in tests. → [Advanced](advanced.en.md)
 
 <details><summary>Answer</summary>
 
-`True`: instants are compared. → [Expert](expert.en.md)
+`True`: instants are compared. The offset does not affect equality. → [Expert](expert.en.md)
 
 </details>
 
@@ -94,6 +94,6 @@ To control time in tests. → [Advanced](advanced.en.md)
 
 <details><summary>Answer</summary>
 
-Yes, `Kind` is ignored. → [Expert](expert.en.md)
+Yes, `Kind` is ignored. Only ticks are compared. → [Expert](expert.en.md)
 
 </details>

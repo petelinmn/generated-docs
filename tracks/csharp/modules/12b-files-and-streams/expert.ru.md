@@ -8,7 +8,7 @@ slug: 12b-files-and-streams
 part: 2
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -20,7 +20,7 @@ updated: 2026-12-01
 
 ## Под капотом
 
-Между кодом и диском несколько буферов: `StreamWriter`, `FileStream` и кэш операционной системы. `Flush()` отдаёт данные из буферов .NET системе; `Flush(flushToDisk: true)` просит записать их и на носитель — это заметно дороже.
+Между кодом и диском несколько буферов: `StreamWriter`, `FileStream` и кэш операционной системы. `Flush()` сбрасывает буфер потока в систему, но не гарантирует, что данные на носителе. `Flush(flushToDisk: true)` записывает на диск и все промежуточные буферы — это заметно дороже.
 
 ## Справочник
 
@@ -47,6 +47,28 @@ updated: 2026-12-01
 
 `Directory.EnumerateFiles` отдаёт результаты по мере обхода, `GetFiles` — собирает массив целиком.
 
+| `FileShare` | Что разрешено другим |
+|---|---|
+| `None` | ничего |
+| `Read` | читать (по умолчанию для большинства конструкторов) |
+| `Write`, `ReadWrite` | писать; читать и писать |
+| `Delete` | удалять |
+
+| `FileStreamOptions` | Назначение |
+|---|---|
+| `Mode`, `Access`, `Share` | режим, доступ, совместное использование |
+| `Options` | `Asynchronous`, `SequentialScan`, `RandomAccess`, `DeleteOnClose`, `WriteThrough` |
+| `BufferSize` | размер буфера |
+| `PreallocationSize` | заранее выделить место |
+| `UnixCreateMode` | права нового файла на Unix |
+
+| `Path` | Назначение |
+|---|---|
+| `Combine`, `Join` | склеить части; `Join` не отбрасывает начало |
+| `GetFullPath` | абсолютный путь, раскрывает `..` |
+| `GetFileName`, `GetExtension`, `GetDirectoryName` | части пути |
+| `GetTempPath`, `GetRandomFileName` | временные файлы |
+
 ## Подвохи
 
 - Один `Read` вернул часть данных (есть тест с потоком, отдающим по байту).
@@ -55,6 +77,38 @@ updated: 2026-12-01
 - `StreamWriter` без `Flush` — длина потока 0.
 - `File.WriteAllText` по умолчанию пишет UTF-8 **без BOM**.
 - `File.Delete` отсутствующего файла не бросает исключение.
+
+### Неочевидные результаты
+
+```csharp
+// the file contains "abcdef"
+using (var s = new FileStream(path, FileMode.OpenOrCreate)) s.Write("X"u8);
+File.ReadAllText(path);                       // "Xbcdef" - the old tail stays
+
+File.Delete("missing.txt");                   // no error
+File.Delete("no-such-dir/missing.txt");       // DirectoryNotFoundException
+
+new FileStream(path, FileMode.Append, FileAccess.ReadWrite);   // ArgumentException
+File.Move(source, existingTarget);            // IOException without overwrite: true
+File.WriteAllText(path, "a", Encoding.UTF8);  // 4 bytes: a BOM is written
+Path.GetExtension("x.tar.gz");                // ".gz"
+```
+
+`OpenOrCreate` не очищает файл — для замены нужен `Create`. `Append` совместим только с доступом на запись. Проверено тестами [ReferenceFactsTests](code/Tests/Tests.cs).
+
+## Остальные возможности
+
+| API | Назначение |
+|---|---|
+| `RandomAccess` | чтение и запись по смещению без общей позиции |
+| `MemoryMappedFile.CreateFromFile` | файл, отображённый в память |
+| `ZipFile.CreateFromDirectory`, `ExtractToDirectory` | архивы целиком |
+| `File.Replace` | заменить файл другим с резервной копией |
+| `File.GetAttributes`, `CreateSymbolicLink`, `ResolveLinkTarget` | атрибуты и ссылки |
+| `EnumerationOptions` | рекурсия и фильтры обхода каталогов |
+| `Stream.ReadAtLeastAsync` | прочитать не меньше заданного числа байт |
+| `DriveInfo.AvailableFreeSpace` | свободное место |
+| `Console.OpenStandardInput` | стандартный ввод как поток |
 
 ## Компромиссы и альтернативы
 

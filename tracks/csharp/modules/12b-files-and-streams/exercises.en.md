@@ -8,7 +8,7 @@ slug: 12b-files-and-streams
 part: 2
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -21,6 +21,12 @@ updated: 2026-12-01
 ## 1. 🟢 Hash a file
 
 **Task:** SHA-256 without loading the file into memory.
+
+<details><summary>Hint</summary>
+
+There is a hashing overload that takes a stream.
+
+</details>
 
 <details><summary>Solution</summary>
 
@@ -76,6 +82,12 @@ public static class Tail
 ## 3. 🟡 Copy with a limit
 
 **Task:** copy a stream but fail if it is longer than the limit.
+
+<details><summary>Hint</summary>
+
+Count bytes and check the limit before writing each chunk.
+
+</details>
 
 <details><summary>Solution</summary>
 

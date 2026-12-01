@@ -8,7 +8,7 @@ slug: 09a-date-and-time
 part: 1
 tags: [date-time,time-zone,datetimeoffset,time-provider,formatting]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -21,6 +21,12 @@ updated: 2026-12-01
 ## 1. 🟢 Рабочие дни
 
 **Задача:** посчитайте дни с понедельника по пятницу в интервале `[from, to)`.
+
+<details><summary>Подсказка</summary>
+
+Идите по датам через `AddDays(1)` и проверяйте `DayOfWeek`.
+
+</details>
 
 <details><summary>Решение</summary>
 
@@ -83,6 +89,12 @@ public static class Schedule
 ## 3. 🟡 Значение со сроком жизни
 
 **Задача:** кэш одного значения с TTL, проверяемый без ожидания.
+
+<details><summary>Подсказка</summary>
+
+Храните момент истечения и берите «сейчас» из `TimeProvider`.
+
+</details>
 
 <details><summary>Решение</summary>
 

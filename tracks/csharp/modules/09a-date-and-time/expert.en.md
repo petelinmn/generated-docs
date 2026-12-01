@@ -8,7 +8,7 @@ slug: 09a-date-and-time
 part: 1
 tags: [date-time,time-zone,datetimeoffset,time-provider,formatting]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -20,7 +20,7 @@ updated: 2026-12-01
 
 ## Under the hood
 
-`DateTime` is a tick count (1 tick = 100 ns) plus two `Kind` bits in one 64-bit value. `DateTimeOffset` is a date-time plus an offset; comparison and equality use the UTC instant, while `EqualsExact` also checks the offset. `DateOnly` is a day number, `TimeOnly` and `TimeSpan` are ticks.
+`DateTime` is a tick count (1 tick = 100 ns) plus a `Kind` flag. `DateTimeOffset` is a date-time plus an offset; comparison and equality use the UTC instant, while `EqualsExact` also checks the offset. `DateOnly` is a day number, `TimeOnly` and `TimeSpan` are ticks.
 
 ## Reference
 
@@ -42,7 +42,23 @@ updated: 2026-12-01
 | `s` | sortable, no zone |
 | `d`, `D`, `t`, `T`, `g`, `G` | short and long culture forms |
 
-Zone ids: since .NET 6 `FindSystemTimeZoneById` understands IANA names on Windows too when running with ICU.
+Zone ids: since .NET 6 `FindSystemTimeZoneById` understands IANA names on Windows too, unless NLS mode or globalization invariant mode is enabled. `TimeZoneInfo.TryConvertIanaIdToWindowsId` translates an id.
+
+| Specifier | Meaning |
+|---|---|
+| `yyyy`, `MM`, `dd` | year, month, day |
+| `HH` / `hh` + `tt` | hours 0–23 / 1–12 with AM/PM |
+| `mm`, `ss`, `fff` | minutes, seconds, fraction |
+| `zzz`, `K` | offset; `K` follows `Kind` |
+| `ddd`, `MMMM` | culture-specific names |
+
+| More API | Purpose |
+|---|---|
+| `DateTimeStyles.AssumeUniversal` | treat text without an offset as UTC |
+| `DateOnly.DayNumber` | difference of dates in days |
+| `ISOWeek.GetWeekOfYear`, `GetYear` | ISO 8601 week number and week year |
+| `TimeZoneInfo.ConvertTimeToUtc` | local time to UTC |
+| `TimeProvider.CreateTimer`, `Task.Delay`, `Task.WaitAsync`, `CancellationTokenSource`, `PeriodicTimer` | timers and waits with controllable time |
 
 ## Gotchas
 
@@ -61,6 +77,37 @@ Zone ids: since .NET 6 `FindSystemTimeZoneById` understands IANA names on Window
 ### Separators in a format
 
 `ToString("dd/MM/yyyy")` with culture `de-DE` gives `01.03.2026`.
+
+### Exceptions, wrapping and weeks
+
+```csharp
+new DateTimeOffset(DateTime.UtcNow, TimeSpan.FromHours(1));      // ArgumentException
+new DateTimeOffset(DateTime.MinValue, TimeSpan.FromHours(1));    // ArgumentOutOfRangeException
+
+var span = TimeSpan.FromMinutes(-90);                            // Hours = -1, Minutes = -30
+new TimeOnly(23, 0).AddHours(2);                                 // 01:00, wraps silently
+var diff = new TimeOnly(1, 0) - new TimeOnly(23, 0);             // 02:00:00, never negative
+
+ISOWeek.GetWeekOfYear(new DateTime(2027, 1, 1));                 // 53 (of ISO year 2026)
+```
+
+The offset must agree with `Kind`, and the UTC instant must fit the range. `ConvertTimeToUtc` also throws `ArgumentException` for a non-existent local time. Verified by [ReferenceFactsTests](code/Tests/Tests.cs).
+
+### The R format
+
+`R` on a `DateTimeOffset` converts to UTC, while on a `DateTime` it prints the same digits labelled `GMT` even if the time is local. `DateOnly.ToString("hh")` throws `FormatException`.
+
+## Other features
+
+| API | Purpose |
+|---|---|
+| `TimeZoneInfo.Local`, `Utc`, `GetSystemTimeZones` | the machine zone, UTC, the list of zones |
+| `TimeZoneInfo.CreateCustomTimeZone` | a custom zone, handy in tests |
+| `DateTimeOffset.ParseExact` | parsing strictly by a format |
+| `DateTimeStyles.AdjustToUniversal`, `RoundtripKind` | convert to UTC while parsing; keep `Kind` |
+| `DateTime.SpecifyKind` | set `Kind` without converting the time |
+| `DateTime.DaysInMonth`, `IsLeapYear` | calendar checks |
+| `DateOnly.DayOfYear` | day number within the year |
 
 ## Trade-offs and alternatives
 
@@ -120,7 +167,7 @@ Inject `TimeProvider`.
 
 <details><summary>Answer</summary>
 
-With monotonic timestamps: `Stopwatch`.
+With timer timestamps: `Stopwatch`, not a difference of system time.
 
 </details>
 

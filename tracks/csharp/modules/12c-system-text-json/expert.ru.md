@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -39,7 +39,7 @@ public static class Generated
 
 [Ex05_SourceGen.cs](code/Examples/Ex05_SourceGen.cs)
 
-Метаданные создаются при компиляции: это нужно для обрезки (trimming) и Native AOT и сокращает время первого вызова. Настройки задаются атрибутом контекста. См. [генераторы кода](../20-reflection-and-source-generators/overview.ru.md).
+Метаданные создаются при компиляции. Сериализация через рефлексию может ломаться при обрезке (trimming) и Native AOT; генератор решает эту проблему. Настройки задаются атрибутом контекста. См. [генераторы кода](../20-reflection-and-source-generators/overview.ru.md).
 
 ## Потоки и неизвестный JSON
 
@@ -75,6 +75,34 @@ public static class Streaming
 
 Для строк и потоков есть перегрузки `Serialize`/`Deserialize`; `SerializeToUtf8Bytes` избегает промежуточной строки.
 
+## Настройки: справочник
+
+| Свойство `JsonSerializerOptions` | По умолчанию | Назначение |
+|---|---|---|
+| `PropertyNamingPolicy` | нет | `CamelCase`, `SnakeCaseLower`, `KebabCaseLower` и др. |
+| `PropertyNameCaseInsensitive` | `false` | регистр при чтении |
+| `DefaultIgnoreCondition` | `Never` | например, `WhenWritingNull` |
+| `IncludeFields` | `false` | поля |
+| `NumberHandling` | `Strict` | числа в строках |
+| `WriteIndented` | `false` | отступы |
+| `ReadCommentHandling` | `Disallow` | комментарии |
+| `AllowTrailingCommas` | `false` | висячие запятые |
+| `MaxDepth` | 0 (означает 64) | глубина вложенности |
+| `ReferenceHandler` | нет | `Preserve`, `IgnoreCycles` |
+| `UnmappedMemberHandling` | `Skip` | лишние поля |
+| `PreferredObjectCreationHandling` | `Replace` | заменять или заполнять существующие объекты |
+| `Encoder` | экранирующий | что экранировать |
+| `TypeInfoResolver` | рефлексия | источник метаданных |
+
+| Тип .NET | В JSON |
+|---|---|
+| `DateTimeOffset` | строка ISO 8601 |
+| `DateOnly` | `"2026-03-01"` |
+| `TimeSpan` | `"1.12:00:00"` |
+| `byte[]` | строка Base64 |
+| `decimal`, `long` | число без потери разрядов в .NET |
+| кортеж `(1, 2)` | `{}`: это поля |
+
 ## Подвохи
 
 - Свойства чувствительны к регистру без веб-настроек: объект тихо остаётся пустым.
@@ -82,6 +110,30 @@ public static class Streaming
 - `JsonElement` после `Dispose` документа бросает `ObjectDisposedException`; нужен `Clone()`.
 - Настройки замораживаются после первого использования.
 - Сериализация через интерфейс без членов даёт `{}`.
+
+### Что проходит молча, а что нет
+
+```csharp
+// record Plain(int Id, string Name);
+JsonSerializer.Deserialize<Plain>("""{"Id":1,"Id":2}""")!.Id;   // 2 - duplicates are accepted
+JsonSerializer.Serialize((1, 2));                              // {}
+JsonSerializer.Deserialize<OrderStatus>("42");                 // (OrderStatus)42, no error
+JsonSerializer.Serialize(double.NaN);                          // ArgumentException
+```
+
+Числовое значение перечисления не проверяется на существование: проверяйте `Enum.IsDefined`. Комментарии, висячие запятые и вложенность глубже 64 дают `JsonException`. Проверено тестами [ReferenceFactsTests](code/Tests/Tests.cs).
+
+## Остальные возможности
+
+| API | Назначение |
+|---|---|
+| `IJsonOnSerializing`, `IJsonOnDeserialized` и др. | методы типа, вызываемые до и после |
+| `DefaultJsonTypeInfoResolver.Modifiers` | менять контракт типа без атрибутов |
+| `JsonConverterFactory` | конвертеры для семейства типов |
+| `[JsonRequired]`, `[JsonNumberHandling]`, `[JsonConstructor]` | настройка отдельных членов |
+| `[JsonObjectCreationHandling]` | заполнять существующий объект |
+| `ReferenceHandler.Preserve` | сохранять ссылки метаданными `$id`/`$ref` |
+| `JsonIgnoreCondition.WhenWritingDefault` | не писать значения по умолчанию |
 
 ## Компромиссы и альтернативы
 
@@ -135,7 +187,7 @@ public static class Streaming
 
 <details><summary>Ответ</summary>
 
-Trimming, AOT, быстрый старт.
+Trimming и Native AOT.
 
 </details>
 
@@ -177,6 +229,11 @@ Trimming, AOT, быстрый старт.
 - Для входа — строгие настройки.
 - AOT — `JsonSerializerContext`.
 - `Dispose` для `JsonDocument`.
+
+## Связанные материалы
+
+- [Генераторы кода](../20-reflection-and-source-generators/overview.ru.md)
+- [gRPC](../../recipes/grpc-service/overview.ru.md)
 
 ## Источники
 

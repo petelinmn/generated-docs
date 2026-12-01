@@ -176,3 +176,49 @@ public class SolutionTests
         Assert.Equal(2, cached.Value);
     }
 }
+
+// Facts quoted in the "gotchas" section of the expert level.
+public class ReferenceFactsTests
+{
+    [Fact]
+    public void Invalid_offsets_and_local_times_throw()
+    {
+        Assert.Throws<ArgumentException>(() => new DateTimeOffset(DateTime.UtcNow, TimeSpan.FromHours(1)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new DateTimeOffset(DateTime.MinValue, TimeSpan.FromHours(1)));
+        Assert.Throws<ArgumentException>(() => TimeZoneInfo.ConvertTimeToUtc(new DateTime(2026, 3, 29, 2, 30, 0), D.Berlin));
+    }
+
+    [Fact]
+    public void R_format_converts_only_DateTimeOffset_to_utc()
+    {
+        Assert.Equal("Sun, 01 Mar 2026 12:00:00 GMT", new DateTimeOffset(2026, 3, 1, 15, 0, 0, TimeSpan.FromHours(3)).ToString("R"));
+        Assert.Equal("Sun, 01 Mar 2026 15:00:00 GMT", new DateTime(2026, 3, 1, 15, 0, 0).ToString("R"));
+    }
+
+    [Fact]
+    public void Negative_spans_and_time_of_day_wrap()
+    {
+        var span = TimeSpan.FromMinutes(-90);
+        Assert.Equal((-1, -30), (span.Hours, span.Minutes));
+        Assert.Equal(new TimeOnly(1, 0), new TimeOnly(23, 0).AddHours(2));
+        Assert.Equal(TimeSpan.FromHours(2), new TimeOnly(1, 0) - new TimeOnly(23, 0));
+    }
+
+    [Fact]
+    public void Iso_week_year_differs_from_calendar_year()
+    {
+        Assert.Equal(53, ISOWeek.GetWeekOfYear(new DateTime(2027, 1, 1)));
+        Assert.Equal(2026, ISOWeek.GetYear(new DateTime(2027, 1, 1)));
+    }
+
+    [Fact]
+    public void DateOnly_rejects_time_specifiers() =>
+        Assert.Throws<FormatException>(() => new DateOnly(2026, 3, 1).ToString("hh", CultureInfo.InvariantCulture));
+
+    [Fact]
+    public void PeriodicTimer_accepts_a_TimeProvider()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1), TimeProvider.System);
+        Assert.Equal(TimeSpan.FromSeconds(1), timer.Period);
+    }
+}

@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -53,6 +53,8 @@ public static class Strict
 - `RespectNullableAnnotations`: forbids `null` in non-nullable properties.
 - `UnmappedMemberHandling.Disallow`: rejects extra fields.
 - This checks shape, it is not [validation](../../libraries/fluentvalidation/overview.en.md) of values.
+- `RespectNullableAnnotations` does **not** check collection elements (`[null]` gets into a `List<string>`), the top-level value, generic properties or missing fields.
+- Duplicate properties are accepted by default and the last one wins. Forbid them with `AllowDuplicateProperties = false` or the `JsonSerializerOptions.Strict` preset.
 
 ## Attributes
 
@@ -101,6 +103,8 @@ public sealed record Square(double Side) : Shape;
 
 - The subtype list is explicit: a client cannot make you create an arbitrary type.
 - An unknown discriminator raises `JsonException`.
+- By default the discriminator must come first in the object, otherwise `NotSupportedException`; `AllowOutOfOrderMetadataProperties` lifts that at the cost of extra buffering.
+- Serializing an undeclared subtype is an error; `UnknownDerivedTypeHandling` changes that.
 - The declared type matters: a value declared as `object` is serialized by its runtime type, while one declared as an interface or base type without configuration only by the declared members.
 
 ## Cycles
@@ -113,9 +117,15 @@ A reference cycle raises `JsonException`. `ReferenceHandler.IgnoreCycles` writes
 - Fix names and enum format explicitly: renaming a property breaks clients.
 - Money as `decimal`; send large integers meant for JavaScript as strings.
 
+## Related materials
+
+- [Validation: FluentValidation](../../libraries/fluentvalidation/overview.en.md)
+- [EF Core](../15-ef-core/overview.en.md)
+
 ## Sources
 
 - [Required properties](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/required-properties)
 - [Handle unmapped members](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/missing-members)
 - [Polymorphic serialization](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/polymorphism)
 - [Write custom converters](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/converters-how-to)
+- [Nullable annotations](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/nullable-annotations)

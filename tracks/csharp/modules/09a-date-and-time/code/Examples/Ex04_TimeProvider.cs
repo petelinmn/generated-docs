@@ -13,7 +13,7 @@ public sealed class Subscription(TimeProvider clock, TimeSpan length)
 
 public static class Elapsed
 {
-    // Timestamps are monotonic: changing the system clock does not affect the result.
+    // Timestamps measure intervals; unlike subtracting UtcNow they do not read the wall clock.
     public static TimeSpan Measure(TimeProvider clock, Action action)
     {
         var start = clock.GetTimestamp();

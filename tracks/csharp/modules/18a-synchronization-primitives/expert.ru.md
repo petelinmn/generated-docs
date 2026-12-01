@@ -8,7 +8,7 @@ slug: 18a-synchronization-primitives
 part: 3
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -20,7 +20,7 @@ updated: 2026-12-01
 
 ## Под капотом
 
-Есть два семейства. **Объекты ядра** (`Mutex`, `Semaphore`, `EventWaitHandle`, наследники `WaitHandle`) управляются операционной системой, бывают именованными и обходятся дороже. **Лёгкие** (`SemaphoreSlim`, `ManualResetEventSlim`, `Lock`, `ReaderWriterLockSlim`) работают внутри процесса и обычно сначала недолго крутятся, а потом засыпают. `SemaphoreSlim.WaitAsync` вместо блокировки потока возвращает задачу, которая завершится при `Release`.
+Есть два семейства. **Объекты ядра** (`Mutex`, `Semaphore`, `EventWaitHandle`, наследники `WaitHandle`) управляются операционной системой, бывают именованными и обходятся дороже. **Лёгкие** (`SemaphoreSlim`, `ManualResetEventSlim`, `Lock`, `ReaderWriterLockSlim`) работают внутри процесса. `SemaphoreSlim` перед тем как заблокировать поток может недолго крутиться (spin-wait). `SemaphoreSlim.WaitAsync` вместо блокировки потока возвращает задачу, которая завершится при `Release`.
 
 ## Справочник
 
@@ -28,11 +28,11 @@ updated: 2026-12-01
 |---|---|---|---|---|
 | `Lock` / `Monitor` | нет | да | да | нет |
 | `SemaphoreSlim` | `WaitAsync` | нет | нет | нет |
-| `Semaphore` | нет | нет | нет | именованный |
+| `Semaphore` | нет | нет | нет | именованный, только Windows |
 | `Mutex` | нет | да | да | именованный |
 | `ReaderWriterLockSlim` | нет | по политике | да | нет |
 | `ManualResetEventSlim` | нет | — | нет | нет |
-| `AutoResetEvent` | нет | — | нет | через `EventWaitHandle` с именем |
+| `AutoResetEvent` | нет | — | нет | именованный `EventWaitHandle`, только Windows |
 
 | `SemaphoreSlim` | Поведение |
 |---|---|
@@ -40,11 +40,28 @@ updated: 2026-12-01
 | `Wait`, `WaitAsync` | перегрузки с таймаутом и токеном; с таймаутом возвращают `bool` |
 | `Release()`, `Release(n)` | вернуть разрешения; сверх максимума — `SemaphoreFullException` |
 | `CurrentCount` | свободные разрешения |
-| `AvailableWaitHandle` | дескриптор для совместного ожидания; после него нужен `Dispose` |
+| `AvailableWaitHandle` | дескриптор для совместного ожидания; успешное ожидание на нём не уменьшает счётчик |
 | потокобезопасность | всё, кроме `Dispose` |
 | порядок ожидающих | **не гарантирован**: ни FIFO, ни LIFO |
 
 `System.Threading.Lock` реентерабелен, у него есть `EnterScope()` и `TryEnter(...)`. Оператор `lock` использует его особым образом только когда тип выражения — именно `Lock`; приведённый к `object`, он будет использоваться через `Monitor`, и это уже другая блокировка.
+
+| Тип | Основные члены |
+|---|---|
+| `Monitor` | `Enter`, `TryEnter`, `Exit`, `Wait`, `Pulse`, `PulseAll` |
+| `Semaphore` | `WaitOne`, `Release(n)`; конструктор с именем |
+| `Mutex` | `WaitOne(timeout)`, `ReleaseMutex`, `TryOpenExisting` |
+| `ReaderWriterLockSlim` | `Enter/TryEnter/Exit` для `ReadLock`, `UpgradeableReadLock`, `WriteLock` |
+| `ManualResetEventSlim` | `Set`, `Reset`, `Wait(timeout, token)`, `IsSet` |
+| `CountdownEvent` | `Signal`, `AddCount`, `TryAddCount`, `Wait`, `Reset` |
+| `Barrier` | `SignalAndWait`, `AddParticipant`, `RemoveParticipant`, действие после фазы |
+| `WaitHandle` | `WaitOne`, статические `WaitAny`, `WaitAll` |
+
+## Именованные объекты и ОС
+
+- Именованные `Semaphore` и `EventWaitHandle` — возможность Windows.
+- Именованный `Mutex` работает и на Unix; по умолчанию он ограничен создавшим его пользователем.
+- В Windows префикс `Global\` делает мьютекс видимым во всех сеансах, `Local\` (по умолчанию) — только в своём.
 
 ## RateLimiter
 
@@ -100,6 +117,40 @@ public static class Limiters
 ### Повышение чтения до записи
 
 `EnterWriteLock` при удерживаемом `EnterReadLock` бросает `LockRecursionException`.
+
+### Release возвращает прежний счётчик, а lock по object — другая блокировка
+
+```csharp
+var semaphore = new SemaphoreSlim(0, 5);
+Console.WriteLine(semaphore.Release(3));     // 0
+Console.WriteLine(semaphore.CurrentCount);   // 3
+
+var gate = new Lock();
+object boxed = gate;
+lock (boxed)                                 // warning CS9216
+    Console.WriteLine(gate.IsHeldByCurrentThread);   // False
+```
+
+`Release` сообщает число разрешений **до** вызова. Приведённый к `object` экземпляр `Lock` блокируется через `Monitor`, поэтому не исключает тех, кто использует его как `Lock`.
+
+### Неверное использование бросает исключения
+
+`CountdownEvent.Signal` после достижения нуля — `InvalidOperationException`; `Monitor.Exit` без захвата — `SynchronizationLockException`. Проверено тестами [ReferenceFactsTests](code/Tests/Tests.cs).
+
+### Повторы при отказе лимитера
+
+Получив отказ, не повторяйте сразу: увеличивайте паузу и добавляйте случайный разброс, иначе клиенты придут снова одновременно.
+
+## Остальные возможности
+
+| API | Назначение |
+|---|---|
+| `SpinWait`, `SpinLock` | активное ожидание для очень коротких участков |
+| `Interlocked`, `Volatile` | атомарные операции и порядок обращений к памяти |
+| `LazyInitializer.EnsureInitialized` | ленивая инициализация поля без объекта `Lazy<T>` |
+| `ThreadLocal<T>` | отдельное значение на поток |
+| `BlockingCollection<T>` | блокирующая очередь; `CompleteAdding`, `GetConsumingEnumerable` |
+| `Parallel.ForEachAsync` | обработка с ограничением параллелизма |
 
 ## Компромиссы и альтернативы
 
@@ -221,3 +272,4 @@ public static class Limiters
 - [Lock](https://learn.microsoft.com/dotnet/api/system.threading.lock)
 - [System.Threading.RateLimiting](https://learn.microsoft.com/dotnet/api/system.threading.ratelimiting)
 - [Semaphore](https://learn.microsoft.com/dotnet/api/system.threading.semaphore)
+- [Semaphore and SemaphoreSlim](https://learn.microsoft.com/dotnet/standard/threading/semaphore-and-semaphoreslim)

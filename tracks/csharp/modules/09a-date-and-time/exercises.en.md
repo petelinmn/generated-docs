@@ -8,7 +8,7 @@ slug: 09a-date-and-time
 part: 1
 tags: [date-time,time-zone,datetimeoffset,time-provider,formatting]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -21,6 +21,12 @@ updated: 2026-12-01
 ## 1. 🟢 Working days
 
 **Task:** count Monday to Friday days in `[from, to)`.
+
+<details><summary>Hint</summary>
+
+Walk the dates with `AddDays(1)` and check `DayOfWeek`.
+
+</details>
 
 <details><summary>Solution</summary>
 
@@ -83,6 +89,12 @@ public static class Schedule
 ## 3. 🟡 A value with a lifetime
 
 **Task:** a single-value cache with TTL, testable without waiting.
+
+<details><summary>Hint</summary>
+
+Keep the expiry instant and take "now" from `TimeProvider`.
+
+</details>
 
 <details><summary>Solution</summary>
 

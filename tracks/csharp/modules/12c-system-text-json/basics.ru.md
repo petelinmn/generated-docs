@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 

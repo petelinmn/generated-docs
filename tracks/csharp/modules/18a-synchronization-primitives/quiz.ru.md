@@ -8,7 +8,7 @@ slug: 18a-synchronization-primitives
 part: 3
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -27,7 +27,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-**B.** `await` внутри `lock` не компилируется, `Mutex` привязан к потоку. → [Базовая теория](basics.ru.md)
+**B.** `await` внутри `lock` не компилируется, `Mutex` привязан к потоку. `volatile` не даёт взаимного исключения. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -57,7 +57,7 @@ finally { semaphore.Release(); }
 
 <details><summary>Ответ</summary>
 
-**B.** → [Базовая теория](basics.ru.md)
+**B.** Таймаут — не ошибка, поэтому исключения нет. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -65,7 +65,7 @@ finally { semaphore.Release(); }
 
 <details><summary>Ответ</summary>
 
-Три, пока никто не вызвал лишний `Release`. → [Базовая теория](basics.ru.md)
+Три, пока никто не вызвал лишний `Release`. Аргумент задаёт начальное число разрешений. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -78,7 +78,7 @@ finally { semaphore.Release(); }
 
 <details><summary>Ответ</summary>
 
-**B.** → [Продвинутая теория](advanced.ru.md)
+**B.** Мьютекс помнит поток-владельца. → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
@@ -107,7 +107,7 @@ finally { semaphore.Release(); }
 
 <details><summary>Ответ</summary>
 
-**A, B, D.** → [Продвинутая теория](advanced.ru.md)
+**A, B, D.** `SemaphoreSlim` не привязан к потоку. → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
@@ -121,7 +121,7 @@ Console.WriteLine(s.CurrentCount);
 
 <details><summary>Ответ</summary>
 
-`2`: максимум не задан. → [Экспертная теория](expert.ru.md)
+`2`: максимум не задан. Лишний `Release` увеличил счётчик. → [Экспертная теория](expert.ru.md)
 
 </details>
 
@@ -129,7 +129,7 @@ Console.WriteLine(s.CurrentCount);
 
 <details><summary>Ответ</summary>
 
-Нет. → [Экспертная теория](expert.ru.md)
+Нет. Документация прямо говорит, что порядка нет. → [Экспертная теория](expert.ru.md)
 
 </details>
 

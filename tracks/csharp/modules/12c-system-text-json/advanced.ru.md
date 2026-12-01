@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -53,6 +53,8 @@ public static class Strict
 - `RespectNullableAnnotations` — запрещает `null` в ненулевых свойствах.
 - `UnmappedMemberHandling.Disallow` — отклоняет лишние поля.
 - Это проверка формы, а не [валидация](../../libraries/fluentvalidation/overview.ru.md) значений.
+- `RespectNullableAnnotations` **не** проверяет элементы коллекций (`[null]` пройдёт в `List<string>`), значение верхнего уровня, обобщённые свойства и отсутствующие поля.
+- Повторяющиеся свойства по умолчанию принимаются, побеждает последнее. Запрет — `AllowDuplicateProperties = false` или набор `JsonSerializerOptions.Strict`.
 
 ## Атрибуты
 
@@ -101,6 +103,8 @@ public sealed record Square(double Side) : Shape;
 
 - Список подтипов задан явно: клиент не может заставить создать произвольный тип.
 - Неизвестный дискриминатор — `JsonException`.
+- Дискриминатор по умолчанию должен стоять первым в объекте, иначе `NotSupportedException`; это снимает `AllowOutOfOrderMetadataProperties` ценой дополнительной буферизации.
+- Незаявленный подтип при сериализации — ошибка; поведение меняет `UnknownDerivedTypeHandling`.
 - Тип параметра важен: объект, объявленный как `object`, сериализуется по фактическому типу, а объявленный интерфейсом или базовым типом без настройки — только по объявленным членам.
 
 ## Циклы
@@ -113,9 +117,15 @@ public sealed record Square(double Side) : Shape;
 - Имена и формат перечислений фиксируйте явно: переименование свойства ломает клиентов.
 - Деньги — `decimal`; большие целые для JavaScript передавайте строками.
 
+## Связанные материалы
+
+- [Валидация: FluentValidation](../../libraries/fluentvalidation/overview.ru.md)
+- [EF Core](../15-ef-core/overview.ru.md)
+
 ## Источники
 
 - [Required properties](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/required-properties)
 - [Handle unmapped members](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/missing-members)
 - [Polymorphic serialization](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/polymorphism)
 - [Write custom converters](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/converters-how-to)
+- [Nullable annotations](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/nullable-annotations)

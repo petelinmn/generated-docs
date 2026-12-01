@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -39,7 +39,7 @@ public static class Generated
 
 [Ex05_SourceGen.cs](code/Examples/Ex05_SourceGen.cs)
 
-Metadata is produced at compile time: needed for trimming and Native AOT, and it shortens the first call. Settings come from the context attribute. See [source generators](../20-reflection-and-source-generators/overview.en.md).
+Metadata is produced at compile time. Reflection-based serialization can break under trimming and Native AOT; the generator solves that. Settings come from the context attribute. See [source generators](../20-reflection-and-source-generators/overview.en.md).
 
 ## Streams and unknown JSON
 
@@ -75,6 +75,34 @@ public static class Streaming
 
 There are `Serialize`/`Deserialize` overloads for strings and streams; `SerializeToUtf8Bytes` avoids an intermediate string.
 
+## Options reference
+
+| `JsonSerializerOptions` property | Default | Purpose |
+|---|---|---|
+| `PropertyNamingPolicy` | none | `CamelCase`, `SnakeCaseLower`, `KebabCaseLower` etc. |
+| `PropertyNameCaseInsensitive` | `false` | case when reading |
+| `DefaultIgnoreCondition` | `Never` | e.g. `WhenWritingNull` |
+| `IncludeFields` | `false` | fields |
+| `NumberHandling` | `Strict` | numbers in strings |
+| `WriteIndented` | `false` | indentation |
+| `ReadCommentHandling` | `Disallow` | comments |
+| `AllowTrailingCommas` | `false` | trailing commas |
+| `MaxDepth` | 0 (meaning 64) | nesting depth |
+| `ReferenceHandler` | none | `Preserve`, `IgnoreCycles` |
+| `UnmappedMemberHandling` | `Skip` | extra fields |
+| `PreferredObjectCreationHandling` | `Replace` | replace or populate existing objects |
+| `Encoder` | escaping | what to escape |
+| `TypeInfoResolver` | reflection | source of metadata |
+
+| .NET type | In JSON |
+|---|---|
+| `DateTimeOffset` | an ISO 8601 string |
+| `DateOnly` | `"2026-03-01"` |
+| `TimeSpan` | `"1.12:00:00"` |
+| `byte[]` | a Base64 string |
+| `decimal`, `long` | a number with no digits lost in .NET |
+| a tuple `(1, 2)` | `{}`: these are fields |
+
 ## Gotchas
 
 - Properties are case-sensitive without web settings: the object silently stays empty.
@@ -82,6 +110,30 @@ There are `Serialize`/`Deserialize` overloads for strings and streams; `Serializ
 - A `JsonElement` after the document's `Dispose` raises `ObjectDisposedException`; use `Clone()`.
 - Options are frozen after first use.
 - Serializing through a member-less interface gives `{}`.
+
+### What passes silently and what does not
+
+```csharp
+// record Plain(int Id, string Name);
+JsonSerializer.Deserialize<Plain>("""{"Id":1,"Id":2}""")!.Id;   // 2 - duplicates are accepted
+JsonSerializer.Serialize((1, 2));                              // {}
+JsonSerializer.Deserialize<OrderStatus>("42");                 // (OrderStatus)42, no error
+JsonSerializer.Serialize(double.NaN);                          // ArgumentException
+```
+
+A numeric enum value is not checked for existence: use `Enum.IsDefined`. Comments, trailing commas and nesting deeper than 64 raise `JsonException`. Verified by [ReferenceFactsTests](code/Tests/Tests.cs).
+
+## Other features
+
+| API | Purpose |
+|---|---|
+| `IJsonOnSerializing`, `IJsonOnDeserialized` etc. | type methods called before and after |
+| `DefaultJsonTypeInfoResolver.Modifiers` | alter a type's contract without attributes |
+| `JsonConverterFactory` | converters for a family of types |
+| `[JsonRequired]`, `[JsonNumberHandling]`, `[JsonConstructor]` | per-member settings |
+| `[JsonObjectCreationHandling]` | populate an existing object |
+| `ReferenceHandler.Preserve` | keep references with `$id`/`$ref` metadata |
+| `JsonIgnoreCondition.WhenWritingDefault` | omit default values |
 
 ## Trade-offs and alternatives
 
@@ -135,7 +187,7 @@ Ignored unless `Disallow` or `[JsonExtensionData]` is set.
 
 <details><summary>Answer</summary>
 
-Trimming, AOT, quick start-up.
+Trimming and Native AOT.
 
 </details>
 
@@ -177,6 +229,11 @@ An exception, or `IgnoreCycles`; DTOs are better.
 - Strict settings for input.
 - AOT: `JsonSerializerContext`.
 - `Dispose` a `JsonDocument`.
+
+## Related materials
+
+- [Source generators](../20-reflection-and-source-generators/overview.en.md)
+- [gRPC](../../recipes/grpc-service/overview.en.md)
 
 ## Sources
 

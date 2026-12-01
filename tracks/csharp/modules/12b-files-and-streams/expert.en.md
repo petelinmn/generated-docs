@@ -8,7 +8,7 @@ slug: 12b-files-and-streams
 part: 2
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -20,7 +20,7 @@ updated: 2026-12-01
 
 ## Under the hood
 
-Several buffers sit between code and disk: `StreamWriter`, `FileStream` and the operating system cache. `Flush()` hands data from .NET buffers to the system; `Flush(flushToDisk: true)` asks for it to reach the medium too, which costs noticeably more.
+Several buffers sit between code and disk: `StreamWriter`, `FileStream` and the operating system cache. `Flush()` empties the stream buffer into the system but does not guarantee the data is on the medium. `Flush(flushToDisk: true)` writes all intermediate buffers to disk too, which costs noticeably more.
 
 ## Reference
 
@@ -47,6 +47,28 @@ The `CanRead`, `CanWrite`, `CanSeek` properties say what is possible: a network 
 
 `Directory.EnumerateFiles` yields results as it walks, `GetFiles` builds the whole array.
 
+| `FileShare` | What others may do |
+|---|---|
+| `None` | nothing |
+| `Read` | read (the default of most constructors) |
+| `Write`, `ReadWrite` | write; read and write |
+| `Delete` | delete |
+
+| `FileStreamOptions` | Purpose |
+|---|---|
+| `Mode`, `Access`, `Share` | mode, access, sharing |
+| `Options` | `Asynchronous`, `SequentialScan`, `RandomAccess`, `DeleteOnClose`, `WriteThrough` |
+| `BufferSize` | buffer size |
+| `PreallocationSize` | reserve space up front |
+| `UnixCreateMode` | permissions of a new file on Unix |
+
+| `Path` | Purpose |
+|---|---|
+| `Combine`, `Join` | glue parts; `Join` does not drop the beginning |
+| `GetFullPath` | absolute path, resolves `..` |
+| `GetFileName`, `GetExtension`, `GetDirectoryName` | parts of a path |
+| `GetTempPath`, `GetRandomFileName` | temporary files |
+
 ## Gotchas
 
 - One `Read` returned part of the data (there is a test with a stream giving one byte at a time).
@@ -55,6 +77,38 @@ The `CanRead`, `CanWrite`, `CanSeek` properties say what is possible: a network 
 - `StreamWriter` without `Flush`: stream length 0.
 - `File.WriteAllText` writes UTF-8 **without BOM** by default.
 - `File.Delete` of a missing file does not throw.
+
+### Non-obvious results
+
+```csharp
+// the file contains "abcdef"
+using (var s = new FileStream(path, FileMode.OpenOrCreate)) s.Write("X"u8);
+File.ReadAllText(path);                       // "Xbcdef" - the old tail stays
+
+File.Delete("missing.txt");                   // no error
+File.Delete("no-such-dir/missing.txt");       // DirectoryNotFoundException
+
+new FileStream(path, FileMode.Append, FileAccess.ReadWrite);   // ArgumentException
+File.Move(source, existingTarget);            // IOException without overwrite: true
+File.WriteAllText(path, "a", Encoding.UTF8);  // 4 bytes: a BOM is written
+Path.GetExtension("x.tar.gz");                // ".gz"
+```
+
+`OpenOrCreate` does not empty the file; use `Create` to replace. `Append` works only with write access. Verified by [ReferenceFactsTests](code/Tests/Tests.cs).
+
+## Other features
+
+| API | Purpose |
+|---|---|
+| `RandomAccess` | read and write at an offset without a shared position |
+| `MemoryMappedFile.CreateFromFile` | a memory-mapped file |
+| `ZipFile.CreateFromDirectory`, `ExtractToDirectory` | whole archives |
+| `File.Replace` | replace a file with another keeping a backup |
+| `File.GetAttributes`, `CreateSymbolicLink`, `ResolveLinkTarget` | attributes and links |
+| `EnumerationOptions` | recursion and filters for directory walks |
+| `Stream.ReadAtLeastAsync` | read at least the given number of bytes |
+| `DriveInfo.AvailableFreeSpace` | free space |
+| `Console.OpenStandardInput` | standard input as a stream |
 
 ## Trade-offs and alternatives
 

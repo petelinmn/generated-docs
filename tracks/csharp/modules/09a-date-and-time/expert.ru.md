@@ -8,7 +8,7 @@ slug: 09a-date-and-time
 part: 1
 tags: [date-time,time-zone,datetimeoffset,time-provider,formatting]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -20,7 +20,7 @@ updated: 2026-12-01
 
 ## Под капотом
 
-`DateTime` — это число тиков (1 тик = 100 нс) и два бита `Kind` в одном 64-битном значении. `DateTimeOffset` — дата-время плюс смещение; сравнение и равенство идут по моменту в UTC, а `EqualsExact` учитывает и смещение. `DateOnly` — номер дня, `TimeOnly` и `TimeSpan` — тики.
+`DateTime` — это число тиков (1 тик = 100 нс) и признак `Kind`. `DateTimeOffset` — дата-время плюс смещение; сравнение и равенство идут по моменту в UTC, а `EqualsExact` учитывает и смещение. `DateOnly` — номер дня, `TimeOnly` и `TimeSpan` — тики.
 
 ## Справочник
 
@@ -42,7 +42,23 @@ updated: 2026-12-01
 | `s` | сортируемый, без пояса |
 | `d`, `D`, `t`, `T`, `g`, `G` | короткие и длинные формы по культуре |
 
-Идентификаторы поясов: начиная с .NET 6 `FindSystemTimeZoneById` понимает IANA-имена и на Windows при работе с ICU.
+Идентификаторы поясов: начиная с .NET 6 `FindSystemTimeZoneById` понимает IANA-имена и на Windows, если не включён режим NLS и инвариантный режим глобализации. `TimeZoneInfo.TryConvertIanaIdToWindowsId` переводит идентификатор.
+
+| Спецификатор | Значение |
+|---|---|
+| `yyyy`, `MM`, `dd` | год, месяц, день |
+| `HH` / `hh` + `tt` | часы 0–23 / 1–12 с AM/PM |
+| `mm`, `ss`, `fff` | минуты, секунды, доли |
+| `zzz`, `K` | смещение; `K` учитывает `Kind` |
+| `ddd`, `MMMM` | названия по культуре |
+
+| Ещё API | Назначение |
+|---|---|
+| `DateTimeStyles.AssumeUniversal` | текст без смещения считать UTC |
+| `DateOnly.DayNumber` | разность дат в днях |
+| `ISOWeek.GetWeekOfYear`, `GetYear` | номер и год недели по ISO 8601 |
+| `TimeZoneInfo.ConvertTimeToUtc` | местное время в UTC |
+| `TimeProvider.CreateTimer`, `Task.Delay`, `Task.WaitAsync`, `CancellationTokenSource`, `PeriodicTimer` | таймеры и ожидания с управляемым временем |
 
 ## Подвохи
 
@@ -61,6 +77,37 @@ updated: 2026-12-01
 ### Разделители в формате
 
 `ToString("dd/MM/yyyy")` с культурой `de-DE` даёт `01.03.2026`.
+
+### Исключения, переполнения и недели
+
+```csharp
+new DateTimeOffset(DateTime.UtcNow, TimeSpan.FromHours(1));      // ArgumentException
+new DateTimeOffset(DateTime.MinValue, TimeSpan.FromHours(1));    // ArgumentOutOfRangeException
+
+var span = TimeSpan.FromMinutes(-90);                            // Hours = -1, Minutes = -30
+new TimeOnly(23, 0).AddHours(2);                                 // 01:00, wraps silently
+var diff = new TimeOnly(1, 0) - new TimeOnly(23, 0);             // 02:00:00, never negative
+
+ISOWeek.GetWeekOfYear(new DateTime(2027, 1, 1));                 // 53 (of ISO year 2026)
+```
+
+Смещение должно соответствовать `Kind`, а момент UTC — помещаться в диапазон. `ConvertTimeToUtc` для несуществующего местного времени тоже бросает `ArgumentException`. Проверено тестами [ReferenceFactsTests](code/Tests/Tests.cs).
+
+### Формат R
+
+`R` у `DateTimeOffset` переводит значение в UTC, а у `DateTime` печатает те же цифры с подписью `GMT`, даже если время местное. `DateOnly.ToString("hh")` бросает `FormatException`.
+
+## Остальные возможности
+
+| API | Назначение |
+|---|---|
+| `TimeZoneInfo.Local`, `Utc`, `GetSystemTimeZones` | пояс машины, UTC, список поясов |
+| `TimeZoneInfo.CreateCustomTimeZone` | свой пояс, удобно в тестах |
+| `DateTimeOffset.ParseExact` | разбор строго по формату |
+| `DateTimeStyles.AdjustToUniversal`, `RoundtripKind` | перевод в UTC при разборе; сохранение `Kind` |
+| `DateTime.SpecifyKind` | задать `Kind` без пересчёта времени |
+| `DateTime.DaysInMonth`, `IsLeapYear` | календарные проверки |
+| `DateOnly.DayOfYear` | номер дня в году |
 
 ## Компромиссы и альтернативы
 
@@ -120,7 +167,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Монотонными метками: `Stopwatch`.
+Метками таймера: `Stopwatch`, а не разностью системного времени.
 
 </details>
 

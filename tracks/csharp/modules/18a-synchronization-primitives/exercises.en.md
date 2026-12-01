@@ -8,7 +8,7 @@ slug: 18a-synchronization-primitives
 part: 3
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -106,6 +106,12 @@ In production a bounded `Channel<T>` does this.
 ## 3. 🟡 Run once
 
 **Task:** an action runs once however many callers there are.
+
+<details><summary>Hint</summary>
+
+`Interlocked.Exchange` sets a flag atomically and returns the previous value.
+
+</details>
 
 <details><summary>Solution</summary>
 

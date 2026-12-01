@@ -188,3 +188,60 @@ public class SolutionTests
             Limited.CopyAsync(new MemoryStream([1, 2, 3]), new MemoryStream(), 2, T.Token));
     }
 }
+
+// Facts quoted in the "gotchas" section of the expert level.
+public class ReferenceFactsTests
+{
+    [Fact]
+    public void Delete_ignores_a_missing_file_but_not_a_missing_directory()
+    {
+        using var dir = new TempDir();
+        File.Delete(dir.File("a"));
+        Assert.Throws<DirectoryNotFoundException>(() => File.Delete(System.IO.Path.Combine(dir.Path, "no", "a")));
+    }
+
+    [Fact]
+    public void OpenOrCreate_keeps_the_old_tail()
+    {
+        using var dir = new TempDir();
+        File.WriteAllText(dir.File("a"), "abcdef");
+        using (var stream = new FileStream(dir.File("a"), FileMode.OpenOrCreate)) stream.Write("X"u8);
+        Assert.Equal("Xbcdef", File.ReadAllText(dir.File("a")));
+    }
+
+    [Fact]
+    public void Mode_and_overwrite_rules()
+    {
+        using var dir = new TempDir();
+        Assert.Throws<ArgumentException>(() => new FileStream(dir.File("a"), FileMode.Append, FileAccess.ReadWrite).Dispose());
+
+        File.WriteAllText(dir.File("a"), "1");
+        File.WriteAllText(dir.File("b"), "2");
+        Assert.Throws<IOException>(() => File.Move(dir.File("a"), dir.File("b")));
+    }
+
+    [Fact]
+    public void Encoding_UTF8_writes_a_bom()
+    {
+        using var dir = new TempDir();
+        File.WriteAllText(dir.File("a"), "a", Encoding.UTF8);
+        Assert.Equal(4, File.ReadAllBytes(dir.File("a")).Length);
+    }
+
+    [Fact]
+    public void Path_helpers()
+    {
+        var rooted = System.IO.Path.DirectorySeparatorChar + "b";
+        Assert.Equal(rooted, System.IO.Path.Combine("a", rooted));
+        Assert.StartsWith("a", System.IO.Path.Join("a", rooted));
+        Assert.Equal(".gz", System.IO.Path.GetExtension("x.tar.gz"));
+    }
+
+    [Fact]
+    public void Disposing_a_writer_closes_the_stream()
+    {
+        var memory = new MemoryStream();
+        using (new StreamWriter(memory)) { }
+        Assert.False(memory.CanWrite);
+    }
+}

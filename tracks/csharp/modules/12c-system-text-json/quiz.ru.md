@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -22,7 +22,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Число. → [Базовая теория](basics.ru.md)
+Число. Строки нужны только с конвертером. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -30,7 +30,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Нет: регистр учитывается. → [Базовая теория](basics.ru.md)
+Нет: регистр учитывается. Свойство останется равным 0. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -38,7 +38,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Только с `IncludeFields` или `[JsonInclude]`. → [Базовая теория](basics.ru.md)
+Только с `IncludeFields` или `[JsonInclude]`. По умолчанию участвуют только свойства. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -70,7 +70,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-`JsonException`. → [Продвинутая теория](advanced.ru.md)
+`JsonException`. Создавать неописанный тип нельзя. → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
@@ -78,7 +78,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Чтобы пользоваться им после освобождения документа. → [Экспертная теория](expert.ru.md)
+Чтобы пользоваться им после освобождения документа. Элемент ссылается на буфер документа. → [Экспертная теория](expert.ru.md)
 
 </details>
 
@@ -94,6 +94,6 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Нет, будет `InvalidOperationException`. → [Экспертная теория](expert.ru.md)
+Нет, будет `InvalidOperationException`. Настройки замораживаются. → [Экспертная теория](expert.ru.md)
 
 </details>

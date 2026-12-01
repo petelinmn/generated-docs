@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 

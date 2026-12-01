@@ -8,7 +8,7 @@ slug: 09a-date-and-time
 part: 1
 tags: [date-time,time-zone,datetimeoffset,time-provider,formatting]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -22,7 +22,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-`DateOnly`. → [Базовая теория](basics.ru.md)
+`DateOnly`. У дня рождения нет времени и пояса. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -30,7 +30,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-`DateTimeOffset`. → [Базовая теория](basics.ru.md)
+`DateTimeOffset`. Платёж — это момент, смещение делает его однозначным. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -38,7 +38,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-`1`. → [Базовая теория](basics.ru.md)
+`1`. Это целые сутки в длительности, а не вся длительность. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -46,7 +46,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-`O` с `InvariantCulture`. → [Базовая теория](basics.ru.md)
+`O` с `InvariantCulture`. Он не теряет точность и не зависит от настроек машины. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -86,7 +86,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-`True`: сравниваются моменты. → [Экспертная теория](expert.ru.md)
+`True`: сравниваются моменты. Смещение на равенство не влияет. → [Экспертная теория](expert.ru.md)
 
 </details>
 
@@ -94,6 +94,6 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Да, `Kind` не учитывается. → [Экспертная теория](expert.ru.md)
+Да, `Kind` не учитывается. Сравниваются только тики. → [Экспертная теория](expert.ru.md)
 
 </details>

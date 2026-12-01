@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -22,7 +22,7 @@ updated: 2026-12-01
 
 <details><summary>Answer</summary>
 
-A number. → [Basics](basics.en.md)
+A number. Strings need a converter. → [Basics](basics.en.md)
 
 </details>
 
@@ -30,7 +30,7 @@ A number. → [Basics](basics.en.md)
 
 <details><summary>Answer</summary>
 
-No: case matters. → [Basics](basics.en.md)
+No: case matters. The property stays 0. → [Basics](basics.en.md)
 
 </details>
 
@@ -38,7 +38,7 @@ No: case matters. → [Basics](basics.en.md)
 
 <details><summary>Answer</summary>
 
-Only with `IncludeFields` or `[JsonInclude]`. → [Basics](basics.en.md)
+Only with `IncludeFields` or `[JsonInclude]`. Only properties take part by default. → [Basics](basics.en.md)
 
 </details>
 
@@ -70,7 +70,7 @@ The metadata cache is rebuilt. → [Basics](basics.en.md)
 
 <details><summary>Answer</summary>
 
-`JsonException`. → [Advanced](advanced.en.md)
+`JsonException`. An undeclared type cannot be created. → [Advanced](advanced.en.md)
 
 </details>
 
@@ -78,7 +78,7 @@ The metadata cache is rebuilt. → [Basics](basics.en.md)
 
 <details><summary>Answer</summary>
 
-To use it after the document is disposed. → [Expert](expert.en.md)
+To use it after the document is disposed. The element points into the document's buffer. → [Expert](expert.en.md)
 
 </details>
 
@@ -94,6 +94,6 @@ Metadata generation through `JsonSerializerContext`. → [Expert](expert.en.md)
 
 <details><summary>Answer</summary>
 
-No, you get `InvalidOperationException`. → [Expert](expert.en.md)
+No, you get `InvalidOperationException`. Options are frozen. → [Expert](expert.en.md)
 
 </details>

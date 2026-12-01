@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 

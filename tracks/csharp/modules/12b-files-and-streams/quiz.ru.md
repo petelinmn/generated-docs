@@ -8,7 +8,7 @@ slug: 12b-files-and-streams
 part: 2
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -22,7 +22,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-По строкам: `File.ReadLinesAsync`. → [Базовая теория](basics.ru.md)
+По строкам: `File.ReadLinesAsync`. `ReadAllText` потребовал бы всю память разом. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -30,7 +30,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Конец потока (при ненулевом буфере). → [Базовая теория](basics.ru.md)
+Конец потока (при ненулевом буфере). Это сигнал конца, а не ошибка. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -46,7 +46,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Позиция в конце. → [Базовая теория](basics.ru.md)
+Позиция в конце. Чтение начинается с текущей позиции. → [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -78,7 +78,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Бросает `IOException`. → [Экспертная теория](expert.ru.md)
+Бросает `IOException`. Он гарантирует, что файл новый. → [Экспертная теория](expert.ru.md)
 
 </details>
 
@@ -86,7 +86,7 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Нет. → [Экспертная теория](expert.ru.md)
+Нет. Данные могут оставаться в кэше ОС. → [Экспертная теория](expert.ru.md)
 
 </details>
 
@@ -94,6 +94,6 @@ updated: 2026-12-01
 
 <details><summary>Ответ</summary>
 
-Ничего не происходит. → [Экспертная теория](expert.ru.md)
+Ничего не происходит. Отсутствие файла не считается ошибкой. → [Экспертная теория](expert.ru.md)
 
 </details>

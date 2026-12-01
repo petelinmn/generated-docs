@@ -8,7 +8,7 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -63,6 +63,12 @@ public static class Redactor
 
 **Задача:** прочитать и записать JSON, сохранив неизвестные свойства.
 
+<details><summary>Подсказка</summary>
+
+Есть атрибут для «всех остальных» свойств.
+
+</details>
+
 <details><summary>Решение</summary>
 
 ```csharp
@@ -83,6 +89,12 @@ public sealed class Envelope
 ## 3. 🟡 Unix-время
 
 **Задача:** конвертер `DateTimeOffset` ↔ секунды Unix. Смещение и доли секунды при этом теряются.
+
+<details><summary>Подсказка</summary>
+
+`Utf8JsonReader.GetInt64` и `Utf8JsonWriter.WriteNumberValue`.
+
+</details>
 
 <details><summary>Решение</summary>
 
