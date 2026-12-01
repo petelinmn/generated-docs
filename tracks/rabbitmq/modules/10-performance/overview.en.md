@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, performance, flow-control, credit-flow, prefetch, disk-alarm, benchmark]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Flow control and performance
@@ -68,3 +68,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Prerequisites: [05 · Reliability](../05-reliability/overview.en.md), [09 · Monitoring and operations](../09-monitoring/overview.en.md)
 - Next: [11 · Security](../11-security/overview.en.md)
 - Analogues in other tracks: [Linux](../../../linux/overview.en.md)
+- [13 · Internals](../13-internals/overview.en.md)

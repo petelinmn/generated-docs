@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, at-least-once, idempotency]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Reliability
@@ -70,3 +70,6 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Prerequisites: [03 · Queues and delivery](../03-queues-and-delivery/overview.en.md), [04 · Messaging patterns](../04-messaging-patterns/overview.en.md)
 - Next: [06 · Dead-lettering and retries](../06-dead-lettering-and-retries/overview.en.md)
 - Analogues in other tracks: [C# background jobs](../../../csharp/recipes/background-jobs/overview.en.md)
+- [pika](../../libraries/pika/overview.en.md)
+- [aio-pika](../../libraries/aio-pika/overview.en.md)
+- [Recipe: outbox with RabbitMQ](../../recipes/outbox/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, monitoring, management-api, prometheus, alarms, health-check]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Мониторинг и эксплуатация
@@ -68,3 +68,4 @@ print(q["messages_ready"], q["messages_unacknowledged"], q["consumers"])   # 7 3
 - Пререквизиты: [03 · Очереди и доставка](../03-queues-and-delivery/overview.ru.md), [08 · Кластеризация](../08-clustering/overview.ru.md)
 - Дальше: [10 · Управление потоком и производительность](../10-performance/overview.ru.md)
 - Аналоги в других треках: [Linux](../../../linux/overview.ru.md)
+- [rabbitmqctl](../../tools/rabbitmqctl/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue-types, classic-queue, quorum-queue, stream, delivery-limit]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Queue types
@@ -67,3 +67,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Prerequisites: [03 · Queues and delivery](../03-queues-and-delivery/overview.en.md), [06 · Dead-lettering and retries](../06-dead-lettering-and-retries/overview.en.md)
 - Next: [08 · Clustering and high availability](../08-clustering/overview.en.md)
 - Analogues in other tracks: [C# background jobs](../../../csharp/recipes/background-jobs/overview.en.md)
+- [13 · Internals](../13-internals/overview.en.md)

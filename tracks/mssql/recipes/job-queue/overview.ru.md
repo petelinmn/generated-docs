@@ -53,3 +53,4 @@ SELECT TOP (1) * FROM jobs WITH (UPDLOCK, READPAST, ROWLOCK) WHERE status = 'new
 - Пререквизиты: [транзакции](../../modules/06-transactions/overview.ru.md)
 - Рядом: [upsert](../upsert/overview.ru.md)
 - Аналог: [очереди в RabbitMQ](../../../rabbitmq/overview.ru.md)
+- [Рецепт: очередь задач с повторами](../../../rabbitmq/recipes/task-queue-with-retries/overview.ru.md)

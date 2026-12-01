@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, dead-letter-exchange, dlx, x-death, retry, poison-message]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Dead-lettering and retries
@@ -72,3 +72,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Next: [07 · Queue types](../07-queue-types/overview.en.md)
 - Analogues in other tracks: [C# background jobs](../../../csharp/recipes/background-jobs/overview.en.md)
 - [System design: messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
+- [Recipe: task queue with retries](../../recipes/task-queue-with-retries/overview.en.md)

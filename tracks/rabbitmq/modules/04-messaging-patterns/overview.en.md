@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, work-queue, publish-subscribe, routing, rpc, direct-reply-to, correlation-id]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Messaging patterns
@@ -72,3 +72,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Prerequisites: [02 · Exchanges and routing](../02-exchanges-and-routing/overview.en.md), [03 · Queues and delivery](../03-queues-and-delivery/overview.en.md)
 - Next: [05 · Reliability](../05-reliability/overview.en.md)
 - Analogues in other tracks: [C# background jobs](../../../csharp/recipes/background-jobs/overview.en.md)
+- [Recipe: RPC over RabbitMQ](../../recipes/rpc/overview.en.md)

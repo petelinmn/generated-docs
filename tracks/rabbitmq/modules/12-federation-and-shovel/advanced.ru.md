@@ -105,7 +105,7 @@ A fed.ex received downstream publish? A has no queue bound; B fed.q: 2
 - Раньше: [основы](basics.ru.md)
 - Дальше: [экспертная теория](expert.ru.md)
 - [05 · Надёжность](../05-reliability/advanced.ru.md), [09 · Мониторинг](../09-monitoring/advanced.ru.md)
-- Следующий модуль: [13 · Внутреннее устройство](../../overview.ru.md)
+- Следующий модуль: [13 · Внутреннее устройство](../13-internals/overview.ru.md)
 
 ## Источники
 

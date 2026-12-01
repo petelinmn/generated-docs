@@ -99,7 +99,7 @@ A message published on `rmqa` ended up in a queue on `rmqb`. The link state is v
 
 - Next: [advanced theory](advanced.en.md) — link failure, policy and limits
 - Before: [11 · Security](../11-security/basics.en.md), [08 · Clustering](../08-clustering/basics.en.md)
-- Next module: [13 · Internals](../../overview.en.md)
+- Next module: [13 · Internals](../13-internals/overview.en.md)
 
 ## Sources
 

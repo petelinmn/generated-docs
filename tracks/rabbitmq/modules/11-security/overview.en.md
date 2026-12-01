@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, security, vhost, permissions, tls, user-tags, access-control]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Security
@@ -70,3 +70,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Prerequisites: [02 · Exchanges and routing](../02-exchanges-and-routing/overview.en.md), [09 · Monitoring and operations](../09-monitoring/overview.en.md)
 - Next: [12 · Federation and Shovel](../12-federation-and-shovel/overview.en.md)
 - Analogues in other tracks: [Linux](../../../linux/overview.en.md)
+- [rabbitmqctl](../../tools/rabbitmqctl/overview.en.md)

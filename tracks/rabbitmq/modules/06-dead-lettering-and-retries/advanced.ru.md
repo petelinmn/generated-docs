@@ -126,7 +126,7 @@ C consumer+reject: deliveries 4 [None, 1, 2, 3] dead 1
 - Дальше: [экспертная теория](expert.ru.md)
 - [03 · Очереди и доставка](../03-queues-and-delivery/advanced.ru.md) — TTL и лимиты длины
 - [05 · Надёжность](../05-reliability/advanced.ru.md) — идемпотентный потребитель
-- Рецепт `task-queue-with-retries`: [дорожная карта](../../overview.ru.md)
+- Рецепт `task-queue-with-retries`: [task-queue-with-retries](../../recipes/task-queue-with-retries/overview.ru.md)
 
 ## Источники
 

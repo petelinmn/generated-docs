@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, monitoring, management-api, prometheus, alarms, health-check]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Monitoring and operations
@@ -68,3 +68,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Prerequisites: [03 · Queues and delivery](../03-queues-and-delivery/overview.en.md), [08 · Clustering](../08-clustering/overview.en.md)
 - Next: [10 · Flow control and performance](../10-performance/overview.en.md)
 - Analogues in other tracks: [Linux](../../../linux/overview.en.md)
+- [rabbitmqctl](../../tools/rabbitmqctl/overview.en.md)

@@ -218,7 +218,7 @@ moves vs copies : shovel MOVES a queue's messages ; federation propagates exchan
 
 - Previous level: [advanced theory](advanced.en.md)
 - Before: [11 · Security](../11-security/expert.en.md)
-- Next: [13 · Internals](../../overview.en.md)
+- Next: [13 · Internals](../13-internals/overview.en.md)
 
 ## Sources
 

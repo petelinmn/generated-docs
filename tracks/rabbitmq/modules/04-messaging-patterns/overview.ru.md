@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, work-queue, publish-subscribe, routing, rpc, direct-reply-to, correlation-id]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Шаблоны обмена сообщениями
@@ -72,3 +72,4 @@ ch.basic_publish("logs", "", b"hello")
 - Пререквизиты: [02 · Обменники и маршрутизация](../02-exchanges-and-routing/overview.ru.md), [03 · Очереди и доставка](../03-queues-and-delivery/overview.ru.md)
 - Дальше: [05 · Надёжность](../05-reliability/overview.ru.md)
 - Аналоги в других треках: [фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md)
+- [Рецепт: RPC поверх RabbitMQ](../../recipes/rpc/overview.ru.md)

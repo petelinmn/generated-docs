@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [background-service, hosted-service, channel, periodic-timer, graceful-shutdown, outbox]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Background jobs
@@ -76,3 +76,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [System design: case studies](../../../system-design/modules/17-design-case-studies/overview.en.md)
 - [Synchronization primitives: SemaphoreSlim and more](../../modules/18a-synchronization-primitives/overview.en.md)
 - [Date and time](../../modules/09a-date-and-time/overview.en.md)
+- [Recipe: task queue with retries](../../../rabbitmq/recipes/task-queue-with-retries/overview.en.md)

@@ -99,8 +99,8 @@ Four nodes survive as many failures as three (the majority is 3 of 4).
 |---|---|---|
 | A three-node cluster | survives one node failure | three nodes, more resources |
 | One node | simple | a single point of failure |
-| Federation / Shovel | links independent brokers | not a cluster, see the [roadmap](../../overview.en.md) |
-| A Kubernetes operator | automation | an extra layer ([roadmap](../../overview.en.md)) |
+| Federation / Shovel | links independent brokers | not a cluster, see [module 12](../12-federation-and-shovel/overview.en.md) |
+| A Kubernetes operator | automation | an extra layer ([module 14](../14-kubernetes/overview.en.md)) |
 
 ## Interview questions
 

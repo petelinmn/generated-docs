@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, cluster, high-availability, quorum, maintenance-mode, node-failure]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Кластеризация и высокая доступность
@@ -47,7 +47,7 @@ docker exec rmq2 rabbitmqctl start_app
 |---|---|
 | Пережить отказ узла без потери сообщений | кластер из 3 узлов + quorum + persistent |
 | Простая одиночная установка | один узел, осознавая риск |
-| Связать независимые брокеры | Federation/Shovel ([дорожная карта](../../overview.ru.md)) |
+| Связать независимые брокеры | [Federation/Shovel](../12-federation-and-shovel/overview.ru.md) |
 
 - ❌ Не делайте кластер из двух узлов «для надёжности».
 - ❌ Не считайте classic-очередь высокодоступной.
@@ -71,3 +71,5 @@ docker exec rmq2 rabbitmqctl start_app
 - [Кластер и шарды в OpenSearch](../../../opensearch/modules/07-cluster-and-shards/overview.ru.md)
 - [System design: репликация и шардирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
 - [Репликация PostgreSQL](../../../postgresql/modules/11-replication/overview.ru.md)
+- [13 · Внутреннее устройство](../13-internals/overview.ru.md)
+- [14 · RabbitMQ в Kubernetes](../14-kubernetes/overview.ru.md)

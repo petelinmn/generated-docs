@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, dead-letter-exchange, dlx, x-death, retry, poison-message]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Dead-lettering и повторы
@@ -72,3 +72,4 @@ ch.queue_declare("work", durable=True, arguments={
 - Дальше: [07 · Типы очередей](../07-queue-types/overview.ru.md)
 - Аналоги в других треках: [фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md)
 - [System design: сообщения и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
+- [Рецепт: очередь задач с повторами](../../recipes/task-queue-with-retries/overview.ru.md)

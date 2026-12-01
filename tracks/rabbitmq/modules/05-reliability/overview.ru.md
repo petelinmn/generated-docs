@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, at-least-once, idempotency]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Надёжность
@@ -70,3 +70,6 @@ print(verdict)             # ack
 - Пререквизиты: [03 · Очереди и доставка](../03-queues-and-delivery/overview.ru.md), [04 · Шаблоны обмена сообщениями](../04-messaging-patterns/overview.ru.md)
 - Дальше: [06 · Dead-lettering и повторы](../06-dead-lettering-and-retries/overview.ru.md)
 - Аналоги в других треках: [фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md)
+- [pika](../../libraries/pika/overview.ru.md)
+- [aio-pika](../../libraries/aio-pika/overview.ru.md)
+- [Рецепт: outbox с RabbitMQ](../../recipes/outbox/overview.ru.md)

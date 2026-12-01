@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, security, vhost, permissions, tls, user-tags, access-control]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Безопасность
@@ -70,3 +70,4 @@ rabbitmqctl set_permissions -p shop alice "^app\..*" "^app\..*" "^app\..*"
 - Пререквизиты: [02 · Обменники и маршрутизация](../02-exchanges-and-routing/overview.ru.md), [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md)
 - Дальше: [12 · Federation и Shovel](../12-federation-and-shovel/overview.ru.md)
 - Аналоги в других треках: [Linux](../../../linux/overview.ru.md)
+- [rabbitmqctl](../../tools/rabbitmqctl/overview.ru.md)

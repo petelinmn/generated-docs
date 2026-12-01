@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, cluster, high-availability, quorum, maintenance-mode, node-failure]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Clustering and high availability
@@ -47,7 +47,7 @@ Everything was run on three RabbitMQ 4.4.1 containers (see the [basic theory](ba
 |---|---|
 | Survive a node failure without losing messages | a 3-node cluster + quorum + persistent |
 | A simple single installation | one node, accepting the risk |
-| Link independent brokers | Federation/Shovel ([roadmap](../../overview.en.md)) |
+| Link independent brokers | [Federation/Shovel](../12-federation-and-shovel/overview.en.md) |
 
 - ❌ Do not build a two-node cluster "for reliability".
 - ❌ Do not treat a classic queue as highly available.
@@ -71,3 +71,5 @@ Everything was run on three RabbitMQ 4.4.1 containers (see the [basic theory](ba
 - [Cluster and shards in OpenSearch](../../../opensearch/modules/07-cluster-and-shards/overview.en.md)
 - [System design: replication and sharding](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)
 - [PostgreSQL replication](../../../postgresql/modules/11-replication/overview.en.md)
+- [13 · Internals](../13-internals/overview.en.md)
+- [14 · RabbitMQ on Kubernetes](../14-kubernetes/overview.en.md)

@@ -126,7 +126,7 @@ C consumer+reject: deliveries 4 [None, 1, 2, 3] dead 1
 - Next: [expert theory](expert.en.md)
 - [03 · Queues and delivery](../03-queues-and-delivery/advanced.en.md) — TTL and length limits
 - [05 · Reliability](../05-reliability/advanced.en.md) — the idempotent consumer
-- Recipe `task-queue-with-retries`: [roadmap](../../overview.en.md)
+- Recipe `task-queue-with-retries`: [task-queue-with-retries](../../recipes/task-queue-with-retries/overview.en.md)
 
 ## Sources
 

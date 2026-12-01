@@ -105,7 +105,7 @@ By default federation is one-directional: from the upstream broker to the downst
 - Before: [basics](basics.en.md)
 - Next: [expert theory](expert.en.md)
 - [05 · Reliability](../05-reliability/advanced.en.md), [09 · Monitoring](../09-monitoring/advanced.en.md)
-- Next module: [13 · Internals](../../overview.en.md)
+- Next module: [13 · Internals](../13-internals/overview.en.md)
 
 ## Sources
 

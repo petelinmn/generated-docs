@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [transactional-outbox,messaging,idempotency,skip-locked]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Transactional outbox
@@ -57,3 +57,4 @@ COMMIT;
 
 - Prerequisites: [transactions](../../modules/06-transactions/overview.en.md)
 - The same idea in other tracks: [distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md), [Kafka delivery](../../../kafka/modules/05-delivery-semantics/overview.en.md)
+- [Recipe: outbox with RabbitMQ](../../../rabbitmq/recipes/outbox/overview.en.md)

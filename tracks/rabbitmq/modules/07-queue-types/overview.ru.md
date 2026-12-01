@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue-types, classic-queue, quorum-queue, stream, delivery-limit]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Типы очередей
@@ -67,3 +67,4 @@ ch.queue_declare("qq", durable=True, arguments={
 - Пререквизиты: [03 · Очереди и доставка](../03-queues-and-delivery/overview.ru.md), [06 · Dead-lettering и повторы](../06-dead-lettering-and-retries/overview.ru.md)
 - Дальше: [08 · Кластеризация и высокая доступность](../08-clustering/overview.ru.md)
 - Аналоги в других треках: [фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md)
+- [13 · Внутреннее устройство](../13-internals/overview.ru.md)

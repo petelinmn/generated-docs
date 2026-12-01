@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, amqp, message-broker, queue, exchange, binding, channel, acknowledgement]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Обмен сообщениями и модель AMQP
@@ -54,7 +54,7 @@ conn.close()
 | Развязать сервисы по времени, сгладить пики, распределить работу между воркерами | очередь RabbitMQ |
 | Одно событие для многих независимых подписчиков | обменники (fanout / topic), [модуль 02](../02-exchanges-and-routing/overview.ru.md) |
 | Ответ нужен прямо сейчас, один на один | прямой вызов; RPC через брокер — исключение ([модуль 04](../04-messaging-patterns/overview.ru.md)) |
-| Журнал с повторным чтением многими потребителями | stream или система-журнал вроде Kafka (см. типы очередей, модуль 07 в [дорожной карте](../../overview.ru.md)) |
+| Журнал с повторным чтением многими потребителями | stream или система-журнал вроде Kafka (см. типы очередей, [модуль 07](../07-queue-types/overview.ru.md)) |
 | Данные, которые нужно хранить и запрашивать | база данных |
 
 - ❌ Не используйте брокер как базу данных.
@@ -77,3 +77,4 @@ conn.close()
 - Дальше: [02 · Обменники и маршрутизация](../02-exchanges-and-routing/overview.ru.md)
 - Аналоги в других треках: [фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md), [Linux](../../../linux/overview.ru.md) (сокеты)
 - [System design: сообщения и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
+- [pika](../../libraries/pika/overview.ru.md)

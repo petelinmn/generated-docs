@@ -102,7 +102,7 @@ A `seen` set in memory is lost when the consumer restarts: store it in a databas
 | Pipelined confirms | fast | tag bookkeeping, retries |
 | No confirms | maximum speed | silent loss |
 | Transactions | group atomicity | costly, absent in the new pika |
-| A database outbox | consistency with the DB | an extra process; see the [roadmap](../../overview.en.md) |
+| A database outbox | consistency with the DB | an extra process; see the [outbox recipe](../../recipes/outbox/overview.en.md) |
 
 ## Interview questions
 

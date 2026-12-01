@@ -53,3 +53,4 @@ SELECT TOP (1) * FROM jobs WITH (UPDLOCK, READPAST, ROWLOCK) WHERE status = 'new
 - Prerequisites: [transactions](../../modules/06-transactions/overview.en.md)
 - Alongside: [upsert](../upsert/overview.en.md)
 - Counterpart: [RabbitMQ queues](../../../rabbitmq/overview.en.md)
+- [Recipe: task queue with retries](../../../rabbitmq/recipes/task-queue-with-retries/overview.en.md)

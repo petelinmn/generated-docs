@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, amqp, message-broker, queue, exchange, binding, channel, acknowledgement]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Messaging and the AMQP model
@@ -54,7 +54,7 @@ All code was run against a real RabbitMQ 4.4.1 broker in Docker (see "How the co
 | Decouple services in time, absorb bursts, spread work over workers | a RabbitMQ queue |
 | One event for many independent subscribers | exchanges (fanout / topic), [module 02](../02-exchanges-and-routing/overview.en.md) |
 | A reply is needed right now, one-to-one | a direct call; RPC over a broker is an exception ([module 04](../04-messaging-patterns/overview.en.md)) |
-| A replayable log read by many consumers | a stream or a log system such as Kafka (see queue types, module 07 in the [roadmap](../../overview.en.md)) |
+| A replayable log read by many consumers | a stream or a log system such as Kafka (see queue types, [module 07](../07-queue-types/overview.en.md)) |
 | Data that must be stored and queried | a database |
 
 - ❌ Do not use a broker as a database.
@@ -77,3 +77,4 @@ All code was run against a real RabbitMQ 4.4.1 broker in Docker (see "How the co
 - Next: [02 · Exchanges and routing](../02-exchanges-and-routing/overview.en.md)
 - Analogues in other tracks: [C# background jobs](../../../csharp/recipes/background-jobs/overview.en.md), [Linux](../../../linux/overview.en.md) (sockets)
 - [System design: messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
+- [pika](../../libraries/pika/overview.en.md)

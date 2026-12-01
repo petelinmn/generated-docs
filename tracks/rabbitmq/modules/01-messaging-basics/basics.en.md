@@ -184,7 +184,7 @@ Message counts right after a publish can lag: publishing is asynchronous and the
 - ❌ `auto_ack=True` for work that must not be lost → ✅ ack after processing.
 - ❌ One shared channel for everything → ✅ a connection per process, channels per task or thread.
 - ❌ Sending to a queue that does not exist and expecting an error → ✅ declare it first, or use `mandatory` ([module 02](../02-exchanges-and-routing/overview.en.md)).
-- ❌ Leaving `guest/guest` in production → ✅ own users (module 11 ([roadmap](../../overview.en.md))).
+- ❌ Leaving `guest/guest` in production → ✅ own users ([module 11](../11-security/overview.en.md)).
 
 ## Related materials
 

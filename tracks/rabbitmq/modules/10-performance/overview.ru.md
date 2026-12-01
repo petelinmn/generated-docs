@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, performance, flow-control, credit-flow, prefetch, disk-alarm, benchmark]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Управление потоком и производительность
@@ -68,3 +68,4 @@ y.basic_consume("perf", cb)   # cb acks every 100th message with multiple=True
 - Пререквизиты: [05 · Надёжность](../05-reliability/overview.ru.md), [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md)
 - Дальше: [11 · Безопасность](../11-security/overview.ru.md)
 - Аналоги в других треках: [Linux](../../../linux/overview.ru.md)
+- [13 · Внутреннее устройство](../13-internals/overview.ru.md)
