@@ -8,7 +8,7 @@ slug: 03-queues-and-delivery
 part: 1
 tags: [rabbitmq, queue, policy, acknowledgement, prefetch, consumer-timeout, redelivery, durability]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -41,7 +41,10 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Test
 | `x-overflow` | `drop-head` (default) or `reject-publish` | yes |
 | `x-expires` | delete the queue after this idle time (ms) | yes |
 | `x-dead-letter-exchange`, `x-dead-letter-routing-key` | dead-lettering | [module 06](../06-dead-lettering-and-retries/overview.en.md) |
-| `x-max-priority`, `x-queue-type`, `x-max-length-bytes` | priorities, queue type, byte limit | not tested here |
+| `x-max-length-bytes` | a limit on the total body size in bytes; with a limit of 10, of four 4-byte messages the two newest remained | yes |
+| `x-max-priority` | a priority queue (classic): messages with a higher `priority` are delivered first; `low(1), high(5), mid(3), no priority` came out as `high, mid, low, none` | yes |
+| `x-single-active-consumer` | only one consumer receives; after it leaves, the next one does | yes |
+| `x-queue-type` | `classic`, `quorum`, `stream` | [module 07](../07-queue-types/overview.en.md) |
 
 ### Message properties and delivery
 
@@ -68,6 +71,14 @@ Policies can be changed without redeclaring queues, which is why they are prefer
 
 `consumer_timeout` is 1 800 000 ms (30 minutes). Since 4.3 the acknowledgement timeout applies to quorum queues only; it can also be set with the `x-consumer-timeout` argument (a classic queue rejects that argument with 406). Verified with a 2000 ms timeout: the consumer was cancelled, the message returned to the queue and the channel stayed open. According to the documentation the channel is closed with `PRECONDITION_FAILED` only when the client does not support consumer cancel notifications.
 
+### More about consumers and overflow
+
+| Feature | Behaviour | Tested |
+|---|---|---|
+| `x-priority` in `basic_consume` arguments | a higher priority consumer gets messages first: all six went to the consumer with priority 10, none to the one with 0 (both `auto_ack`) | yes |
+| cancel notification | deleting the queue makes the broker send `Basic.Cancel`; in pika `add_on_cancel_callback`; the channel stays open | yes |
+| `x-overflow: reject-publish-dlx` | rejected publishes go to the dead letter exchange: with `x-max-length: 1`, of three one stayed and two reached the DLX queue | yes |
+
 ## Internals
 
 - **Ready vs unacked.** A queue tracks messages ready for delivery and messages delivered but unacknowledged; only the former are counted by `message_count` of a declare. Unacked messages return to ready when the channel closes.
@@ -85,7 +96,7 @@ After a restart the queue exists and the message is gone (tested: 2 before, 1 af
 
 ### 2. Unlimited prefetch
 
-The first consumer may take everything (tested: A got all six).
+The first subscriber may take the whole backlog (tested: A got all six waiting messages).
 
 ### 3. Rejecting without a DLX
 
@@ -152,7 +163,7 @@ It limits unacknowledged messages per consumer, spreading work fairly.
 
 </details>
 
-<details><summary>5. Trick: what happens without any prefetch limit and a slow consumer subscribed first?</summary>
+<details><summary>5. Trick: messages have piled up, there is no prefetch limit and a slow consumer subscribes first. What happens?</summary>
 
 It may be handed all the messages and starve the others.
 

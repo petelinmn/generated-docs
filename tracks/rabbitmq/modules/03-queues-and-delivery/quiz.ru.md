@@ -7,8 +7,8 @@ doc: quiz
 slug: 03-queues-and-delivery
 part: 1
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, message-ttl]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: очереди и доставка
@@ -129,7 +129,7 @@ updated: 2026-11-25
 
 </details>
 
-## 9. 🟡 Два потребителя, лимита prefetch нет, медленный подписался первым. Что может случиться?
+## 9. 🟡 В очереди накопились сообщения, лимита prefetch нет, первым из двух подписался медленный потребитель. Что может случиться?
 
 - A) Справедливое распределение
 - B) Медленному отдадут всё

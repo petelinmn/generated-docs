@@ -8,7 +8,7 @@ slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, delivery-tag, channel-max, frame-max, heartbeat, default-exchange]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -61,7 +61,7 @@ AMQP 0-9-1 группирует операции по классам: `connectio
 
 | Код | Имя | Что закрывает |
 |---|---|---|
-| 403 | `ACCESS_REFUSED` | соединение (вход) |
+| 403 | `ACCESS_REFUSED` | соединение (вход) или канал (запрещённая операция) |
 | 404 | `NOT_FOUND` | канал |
 | 405 | `RESOURCE_LOCKED` | канал |
 | 406 | `PRECONDITION_FAILED` | канал |
@@ -75,6 +75,8 @@ AMQP 0-9-1 группирует операции по классам: `connectio
 - **Кадры.** Всё передаётся кадрами до `frame_max`; большое тело делится на кадры тела. В тесте тело в 16 МиБ + 1 байт закрыло канал (соединение осталось открытым).
 - **Heartbeat** работают на уровне транспорта: фактический интервал согласуется между клиентом и брокером в начале соединения.
 - **Каналы мультиплексируют** одно TCP-соединение; до `channel_max` на соединение (здесь 256).
+- **Имя соединения.** `ConnectionParameters(client_properties={"connection_name": "billing-worker"})` передаёт имя; брокер показывает его в `rabbitmqctl list_connections client_properties`. По нему проще найти нужный сервис.
+- **Блокировка соединения.** При тревоге по ресурсам брокер сообщает клиенту `connection.blocked` и перестаёт читать его публикации ([модуль 10](../10-performance/overview.ru.md)).
 
 ## Подвохи
 
@@ -223,7 +225,7 @@ ch.queue_declare(q, durable=True)            # 4.4: durable or exclusive
 ch.basic_publish(exchange="", routing_key=q, body=b"...", properties=pika.BasicProperties(...))
 ch.basic_consume(q, callback)  /  ch.basic_get(q)
 callback(ch, method, props, body): ch.basic_ack(method.delivery_tag)
-errors: 403/530/541 close the connection; 404/405/406 close the channel
+errors: 530/541 and a failed login close the connection; 403 (operation)/404/405/406 close the channel
 ```
 
 - Подтверждайте после обработки.

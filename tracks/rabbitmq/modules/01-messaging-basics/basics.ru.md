@@ -8,7 +8,7 @@ slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, message-broker, queue, exchange, binding, channel, acknowledgement]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -124,8 +124,6 @@ ch.basic_cancel(tag)
 ```text
 consumed: [b'one', b'two']
 ```
-
-(`one` и `two` были опубликованы заранее.)
 
 ## Подтверждения
 

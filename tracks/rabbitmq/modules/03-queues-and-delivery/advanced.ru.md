@@ -8,7 +8,7 @@ slug: 03-queues-and-delivery
 part: 1
 tags: [rabbitmq, queue, message-ttl, queue-length-limit, overflow, exclusive-queue, auto-delete-queue, queue-expiry]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -25,10 +25,10 @@ updated: 2026-12-01
 TTL для всей очереди задаётся аргументом `x-message-ttl` (миллисекунды); у отдельного сообщения свой — свойство `expiration` (строка). Истёкшее сообщение отбрасывается (или уходит в dead-letter).
 
 ```python
-fresh("ttl", arguments={"x-message-ttl": 300})
+fresh("ttl", arguments={"x-message-ttl": 1000})
 ch.basic_publish("", "ttl", b"short-lived")
 print("ttl before:", count("ttl"), end=" ")
-time.sleep(0.7)
+time.sleep(1.5)
 print("after:", count("ttl"))
 
 fresh("perm")
@@ -68,7 +68,7 @@ print([ch.basic_get("cap2", auto_ack=True)[2] for _ in range(2)])
 [b'c0', b'c1']
 ```
 
-С `drop-head` остались два новейших; с `reject-publish` — два первых. Издатель без confirms об отказе не узнает; с confirms получит nack ([модуль 05](../05-reliability/overview.ru.md).
+С `drop-head` остались два новейших; с `reject-publish` — два первых. Издатель без confirms об отказе не узнает; с confirms получит nack ([модуль 05](../05-reliability/overview.ru.md)).
 
 ## Срок жизни очереди: `x-expires`
 

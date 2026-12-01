@@ -7,8 +7,8 @@ doc: exercises
 slug: 03-queues-and-delivery
 part: 1
 tags: [rabbitmq, queue, acknowledgement, message-ttl, queue-length-limit, policy]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Упражнения: очереди и доставка
@@ -61,7 +61,9 @@ ch.basic_publish("", "dur", b"transient")
 ch.basic_publish("", "dur", b"persistent", pika.BasicProperties(delivery_mode=pika.DeliveryMode.Persistent))
 time.sleep(0.5)
 print("before restart:", ch.queue_declare("dur", passive=True).method.message_count)
-# docker restart rabbit; reconnect, then:
+input("run `docker restart rabbit`, wait for the broker, press Enter ")
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
 print("after restart:", ch.queue_declare("dur", passive=True).method.message_count)
 print([ch.basic_get("dur", auto_ack=True)[2] for _ in range(1)])
 ```

@@ -7,8 +7,8 @@ doc: quiz
 slug: 02-exchanges-and-routing
 part: 1
 tags: [rabbitmq, exchange, routing-key, topic-exchange, alternate-exchange]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: обменники и маршрутизация

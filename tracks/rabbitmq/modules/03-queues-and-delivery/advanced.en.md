@@ -8,7 +8,7 @@ slug: 03-queues-and-delivery
 part: 1
 tags: [rabbitmq, queue, message-ttl, queue-length-limit, overflow, exclusive-queue, auto-delete-queue, queue-expiry]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -25,10 +25,10 @@ Builds on the [basic theory](basics.en.md) (same helpers). All outputs come from
 A queue-wide TTL is set with the argument `x-message-ttl` (milliseconds); a single message gets its own with the `expiration` property (a string). An expired message is dropped (or dead-lettered).
 
 ```python
-fresh("ttl", arguments={"x-message-ttl": 300})
+fresh("ttl", arguments={"x-message-ttl": 1000})
 ch.basic_publish("", "ttl", b"short-lived")
 print("ttl before:", count("ttl"), end=" ")
-time.sleep(0.7)
+time.sleep(1.5)
 print("after:", count("ttl"))
 
 fresh("perm")
@@ -68,7 +68,7 @@ print([ch.basic_get("cap2", auto_ack=True)[2] for _ in range(2)])
 [b'c0', b'c1']
 ```
 
-With `drop-head` the newest two stayed; with `reject-publish` the first two stayed. A publisher without confirms is not told about the refusal; with confirms it receives a nack ([module 05](../05-reliability/overview.en.md).
+With `drop-head` the newest two stayed; with `reject-publish` the first two stayed. A publisher without confirms is not told about the refusal; with confirms it receives a nack ([module 05](../05-reliability/overview.en.md)).
 
 ## Queue expiry: `x-expires`
 

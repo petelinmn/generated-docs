@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, message-ttl, queue-length-limit, redelivery]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Queues and delivery
@@ -23,7 +23,7 @@ A queue holds messages until consumers take them. How reliably and fairly that h
 
 ## Key ideas
 
-- **Ack after processing.** `basic_ack` removes the message; `basic_nack`/`basic_reject` with `requeue=True` returns it, with `requeue=False` drops it (or dead-letters it, [module 06](../06-dead-lettering-and-retries/overview.en.md).
+- **Ack after processing.** `basic_ack` removes the message; `basic_nack`/`basic_reject` with `requeue=True` returns it, with `requeue=False` drops it (or dead-letters it, [module 06](../06-dead-lettering-and-retries/overview.en.md)).
 - **A consumer that dies returns its unacked messages** to the queue, marked `redelivered`.
 - **Prefetch (`basic_qos`) controls fairness.** With `prefetch_count=1` a stuck consumer holds one message; with no limit it may be handed everything.
 - **Durable ≠ persistent.** A durable queue survives a restart; a message survives only if it is also persistent (`delivery_mode=2`). In a restart test the persistent message stayed and the transient one was lost.

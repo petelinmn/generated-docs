@@ -7,8 +7,8 @@ doc: quiz
 slug: 03-queues-and-delivery
 part: 1
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, message-ttl]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Quiz: queues and delivery
@@ -129,7 +129,7 @@ updated: 2026-11-25
 
 </details>
 
-## 9. 🟡 Two consumers, no prefetch limit, the slow one subscribed first. What can happen?
+## 9. 🟡 Messages have piled up, there is no prefetch limit, and of two consumers the slow one subscribed first. What can happen?
 
 - A) Fair distribution
 - B) The slow one is handed everything

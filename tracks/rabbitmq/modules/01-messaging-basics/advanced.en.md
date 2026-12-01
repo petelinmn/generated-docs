@@ -8,7 +8,7 @@ slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, message-properties, connection-parameters, heartbeat, virtual-host]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -25,6 +25,8 @@ Builds on the [basic theory](basics.en.md). All outputs come from a real RabbitM
 A message has a body (bytes the broker never looks at) and **properties**, standard metadata carried with it:
 
 ```python
+import json, time
+
 ch.queue_declare("props", durable=True)
 props = pika.BasicProperties(
     content_type="application/json", content_encoding="utf-8",
@@ -89,7 +91,7 @@ attempt("bad vhost", host="localhost", virtual_host="nope")
 - Failures to connect surface as different exceptions:
 
 ```text
-bad login: ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism P…
+bad login: ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For details see the broker logfile.' (host='localhost', port=5672)
 no broker: AMQPConnectionError
 bad vhost: ProbableAccessDeniedError ConnectionClosedByBroker: (530) 'NOT_ALLOWED - vhost nope not found' (host='localhost', port=5672)
 ```
@@ -112,7 +114,7 @@ print("ch2 closed:", ch2.is_closed)
 ch2 closed: True
 ```
 
-The call itself returned normally. Do not treat "no exception" as "accepted": watch the channel close callbacks, use **publisher confirms** ([module 05](../05-reliability/overview.en.md), and for undeliverable messages the `mandatory` flag ([module 02](../02-exchanges-and-routing/overview.en.md)).
+The call itself returned normally. Do not treat "no exception" as "accepted": watch the channel close callbacks, use **publisher confirms** ([module 05](../05-reliability/overview.en.md)), and for undeliverable messages the `mandatory` flag ([module 02](../02-exchanges-and-routing/overview.en.md)).
 
 ## Naming and server-generated queues
 

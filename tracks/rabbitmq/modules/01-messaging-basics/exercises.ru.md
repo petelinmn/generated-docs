@@ -7,7 +7,7 @@ doc: exercises
 slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, queue, message-properties, pika]
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 

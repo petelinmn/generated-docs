@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, message-ttl, queue-length-limit, redelivery]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Очереди и доставка
@@ -23,7 +23,7 @@ updated: 2026-11-24
 
 ## Ключевые идеи
 
-- **Подтверждайте после обработки.** `basic_ack` убирает сообщение; `basic_nack`/`basic_reject` с `requeue=True` возвращает его, с `requeue=False` отбрасывает (или отправляет в dead-letter, [модуль 06](../06-dead-lettering-and-retries/overview.ru.md).
+- **Подтверждайте после обработки.** `basic_ack` убирает сообщение; `basic_nack`/`basic_reject` с `requeue=True` возвращает его, с `requeue=False` отбрасывает (или отправляет в dead-letter, [модуль 06](../06-dead-lettering-and-retries/overview.ru.md)).
 - **Умерший потребитель возвращает неподтверждённые сообщения** в очередь с пометкой `redelivered`.
 - **Prefetch (`basic_qos`) управляет справедливостью.** С `prefetch_count=1` застрявший потребитель держит одно сообщение; без лимита ему могут отдать всё.
 - **Durable ≠ persistent.** Durable-очередь переживает перезапуск; сообщение — только если оно ещё и persistent (`delivery_mode=2`). В тесте с перезапуском persistent-сообщение осталось, а transient потерялось.

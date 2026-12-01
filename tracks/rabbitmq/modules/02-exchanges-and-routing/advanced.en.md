@@ -8,7 +8,7 @@ slug: 02-exchanges-and-routing
 part: 1
 tags: [rabbitmq, exchange, mandatory, alternate-exchange, unroutable-messages, exchange-binding]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -37,7 +37,7 @@ print("returned:", returns)
 returned: [(312, 'NO_ROUTE', 'nokey', b'x')]
 ```
 
-The return is asynchronous, so a publisher needs a callback, and to know that a message *was* routed it needs publisher confirms ([module 05](../05-reliability/overview.en.md).
+The return is asynchronous, so a publisher needs a callback, and to know that a message *was* routed it needs publisher confirms ([module 05](../05-reliability/overview.en.md)).
 
 ## Alternate exchange
 

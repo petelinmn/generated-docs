@@ -8,7 +8,7 @@ slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, delivery-tag, channel-max, frame-max, heartbeat, default-exchange]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -61,7 +61,7 @@ AMQP 0-9-1 groups operations into classes: `connection`, `channel`, `exchange`, 
 
 | Code | Name | Closes |
 |---|---|---|
-| 403 | `ACCESS_REFUSED` | the connection (login) |
+| 403 | `ACCESS_REFUSED` | the connection (login) or the channel (a forbidden operation) |
 | 404 | `NOT_FOUND` | the channel |
 | 405 | `RESOURCE_LOCKED` | the channel |
 | 406 | `PRECONDITION_FAILED` | the channel |
@@ -75,6 +75,8 @@ AMQP 0-9-1 groups operations into classes: `connection`, `channel`, `exchange`, 
 - **Frames.** Everything is sent in frames up to `frame_max`; a large body is split into body frames. In a test, a body of 16 MiB + 1 byte closed the channel (the connection stayed open).
 - **Heartbeats** run at the transport level: the effective interval is negotiated between client and broker at connection start.
 - **Channels multiplex** one TCP connection; up to `channel_max` per connection (256 here).
+- **Connection name.** `ConnectionParameters(client_properties={"connection_name": "billing-worker"})` passes a name; the broker shows it in `rabbitmqctl list_connections client_properties`. It makes the right service easier to find.
+- **Blocked connections.** On a resource alarm the broker tells the client `connection.blocked` and stops reading its publishes ([module 10](../10-performance/overview.en.md)).
 
 ## Gotchas
 
@@ -223,7 +225,7 @@ ch.queue_declare(q, durable=True)            # 4.4: durable or exclusive
 ch.basic_publish(exchange="", routing_key=q, body=b"...", properties=pika.BasicProperties(...))
 ch.basic_consume(q, callback)  /  ch.basic_get(q)
 callback(ch, method, props, body): ch.basic_ack(method.delivery_tag)
-errors: 403/530/541 close the connection; 404/405/406 close the channel
+errors: 530/541 and a failed login close the connection; 403 (operation)/404/405/406 close the channel
 ```
 
 - Ack after processing.

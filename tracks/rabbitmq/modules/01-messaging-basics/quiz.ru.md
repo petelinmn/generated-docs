@@ -7,8 +7,8 @@ doc: quiz
 slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, queue, exchange, channel, acknowledgement]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: обмен сообщениями и модель AMQP

@@ -8,7 +8,7 @@ slug: 02-exchanges-and-routing
 part: 1
 tags: [rabbitmq, exchange, routing-key, topic-exchange, headers-exchange, alternate-exchange, mandatory]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -31,6 +31,8 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. Behav
 | `fanout` | every bound queue | ignored | yes |
 | `topic` | dotted words; `*` one word, `#` zero or more | used | yes |
 | `headers` | headers table plus `x-match` | ignored | yes (`all`, `any`) |
+| `x-local-random` | one queue on the same node, chosen at random, gets the message; meant for RPC | not used | declaration yes, routing no |
+| `x-consistent-hash` | distribution by hash; needs the `rabbitmq_consistent_hash_exchange` plugin | used | without the plugin: 406 |
 
 Without `x-match` the mode is `all`. In `all` and `any` modes headers starting with `x-` are ignored; `all-with-x` and `any-with-x` take them into account too. Verified: with a binding of `a=1, x-b=2`, `all-with-x` let through only the message with both headers, while `all` also let through a message with just `a=1`.
 
@@ -39,7 +41,7 @@ Without `x-match` the mode is `all`. In `all` and `any` modes headers starting w
 | Option | Meaning | Tested |
 |---|---|---|
 | `exchange_type` | `direct`, `fanout`, `topic`, `headers` (others → 406 `unknown exchange type`) | yes |
-| `durable` | survives a broker restart | no |
+| `durable` | declares the exchange as durable; on a single 4.4.1 node both a durable and a non-durable exchange remained after `docker restart`, so do not count on the latter disappearing, and declare the ones you need with `durable=True` | yes |
 | `auto_delete` | deleted after the last binding is removed | yes |
 | `internal` | not publishable by clients | yes |
 | `passive` | only check it exists (404 and a closed channel if not) | yes |

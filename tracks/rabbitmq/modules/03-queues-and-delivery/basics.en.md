@@ -8,7 +8,7 @@ slug: 03-queues-and-delivery
 part: 1
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, redelivery, persistent-message]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -97,7 +97,7 @@ This is the basis of at-least-once processing: a message may be processed twice,
 
 ## Prefetch and fairness
 
-By default the broker pushes as many messages as it can. `basic_qos(prefetch_count=N)` limits the number of **unacknowledged** messages per consumer (per channel). Test: six messages, two consumers, consumer A never acknowledges, B acknowledges at once, `prefetch_count=1`:
+By default the broker pushes as many messages as it can. `basic_qos(prefetch_count=N)` limits the number of **unacknowledged** messages per consumer (per channel). Test: two consumers subscribe, then six messages are published; consumer A never acknowledges, B acknowledges at once, `prefetch_count=1`:
 
 ```text
 prefetch=1: {'A': ['t0'], 'B': ['t1', 't2', 't3', 't4', 't5']}
@@ -109,7 +109,7 @@ A took one message and was then skipped because it held its quota; B did the res
 prefetch=0 (unlimited): {'A': ['t0', 't1', 't2', 't3', 't4', 't5'], 'B': []}
 ```
 
-A subscribed first and was handed everything at once, then sat on it. Set a small prefetch (often 1 for slow tasks, higher for fast ones) so work spreads.
+Here six messages were **already waiting** in the queue when A and then B subscribed: A was handed everything at once and sat on it. If you publish without a limit after both have subscribed, the broker deals them in turn (A: `t0`, `t2`, `t4`; B: `t1`, `t3`, `t5`), but a stuck consumer still piles up its share. Set a small prefetch (often 1 for slow tasks, more for fast ones) so that work is spread out.
 
 ## Durable and persistent
 
@@ -140,14 +140,14 @@ after restart: 1
 [b'persistent']
 ```
 
-"Persistent" is not a guarantee of safety by itself: the message may still be lost between the publish and the broker writing it. Publisher confirms close that gap ([module 05](../05-reliability/overview.en.md).
+"Persistent" is not a guarantee of safety by itself: the message may still be lost between the publish and the broker writing it. Publisher confirms close that gap ([module 05](../05-reliability/overview.en.md)).
 
 ## Beginner mistakes
 
 - ❌ A durable queue with transient messages → ✅ `delivery_mode=2` as well.
 - ❌ No prefetch with slow tasks → ✅ `basic_qos(prefetch_count=1)`.
 - ❌ Forgetting to ack → ✅ unacked messages pile up and return on disconnect.
-- ❌ Requeueing a poison message forever → ✅ `requeue=False` plus a DLX ([module 06](../06-dead-lettering-and-retries/overview.en.md).
+- ❌ Requeueing a poison message forever → ✅ `requeue=False` plus a DLX ([module 06](../06-dead-lettering-and-retries/overview.en.md)).
 - ❌ Acking before the work is done → ✅ ack last.
 
 ## Related materials

@@ -8,7 +8,7 @@ slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, message-properties, connection-parameters, heartbeat, virtual-host]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -25,6 +25,8 @@ updated: 2026-12-01
 У сообщения есть тело (байты, в которые брокер не заглядывает) и **свойства** (properties) — стандартные метаданные, которые едут вместе с ним:
 
 ```python
+import json, time
+
 ch.queue_declare("props", durable=True)
 props = pika.BasicProperties(
     content_type="application/json", content_encoding="utf-8",
@@ -89,7 +91,7 @@ attempt("bad vhost", host="localhost", virtual_host="nope")
 - Сбои подключения проявляются разными исключениями:
 
 ```text
-bad login: ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism P…
+bad login: ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For details see the broker logfile.' (host='localhost', port=5672)
 no broker: AMQPConnectionError
 bad vhost: ProbableAccessDeniedError ConnectionClosedByBroker: (530) 'NOT_ALLOWED - vhost nope not found' (host='localhost', port=5672)
 ```
@@ -112,7 +114,7 @@ print("ch2 closed:", ch2.is_closed)
 ch2 closed: True
 ```
 
-Сам вызов вернулся нормально. Не считайте «нет исключения» признаком «принято»: следите за обработчиками закрытия канала, используйте **publisher confirms** ([модуль 05](../05-reliability/overview.ru.md), а для недоставляемых сообщений — флаг `mandatory` ([модуль 02](../02-exchanges-and-routing/overview.ru.md)).
+Сам вызов вернулся нормально. Не считайте «нет исключения» признаком «принято»: следите за обработчиками закрытия канала, используйте **publisher confirms** ([модуль 05](../05-reliability/overview.ru.md)), а для недоставляемых сообщений — флаг `mandatory` ([модуль 02](../02-exchanges-and-routing/overview.ru.md)).
 
 ## Имена и очереди, созданные сервером
 
