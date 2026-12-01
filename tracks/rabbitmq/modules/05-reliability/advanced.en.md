@@ -8,8 +8,8 @@ slug: 05-reliability
 part: 2
 tags: [rabbitmq, publisher-confirms, nack, transactions, idempotency, message-id, throughput]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Reliability: advanced
@@ -39,6 +39,13 @@ Without confirms the publisher would never learn about the rejection.
 
 Publishing to a nonexistent exchange closes the channel (`404 NOT_FOUND`) and no confirm arrives at all:
 
+```python
+ch3 = conn.channel()                      # a throwaway channel: it will be closed
+pub3 = Confirmed(ch3)
+verdict = pub3.publish("no-such-exchange", "k", b"x", timeout=2)
+print("missing exchange:", verdict, "channel open:", ch3.is_open)
+```
+
 ```text
 missing exchange: timeout channel open: False
 ```
@@ -49,15 +56,18 @@ So waiting for a confirm must always have a timeout, and after a channel closes 
 
 Waiting for a confirm after each message is expensive. Three ways to publish 300 messages (Docker Desktop on Windows; numbers depend on the environment, the ratios matter):
 
-```text
-300 one-by-one confirmed: 13.43s
-300 pipelined confirms: 0.048s acked=300
-300 no confirms (fire-and-forget): 0.005s
-```
-
 The pipelined variant sends everything and counts confirms in the callback (`multiple=True` confirms a batch at once):
 
 ```python
+N = 300
+ch.queue_purge("rel")
+
+t = time.perf_counter()
+for i in range(N):                                     # 1. wait after every message
+    pub.publish("", "rel", b"x")
+print(f"{N} one-by-one confirmed: {time.perf_counter() - t:.2f}s")
+
+ch2 = conn.channel()                                   # 2. pipeline
 acked, ev, lock = [0], threading.Event(), threading.Lock()
 def on_confirm(frame):
     with lock:
@@ -65,37 +75,84 @@ def on_confirm(frame):
             acked[0] += (frame.method.delivery_tag - acked[0]) if frame.method.multiple else 1
         if acked[0] >= N: ev.set()
 ch2.confirm_delivery(on_confirm)
+t = time.perf_counter()
 for i in range(N): ch2.basic_publish("", "rel", b"x")
 ev.wait(10)
+print(f"{N} pipelined confirms: {time.perf_counter() - t:.3f}s acked={acked[0]}")
+
+ch4 = conn.channel()                                   # 3. no confirms
+t = time.perf_counter()
+for i in range(N): ch4.basic_publish("", "rel", b"x")
+print(f"{N} no confirms (fire-and-forget): {time.perf_counter() - t:.3f}s")
 ```
 
-Almost 300 times faster, but this counter only handles `ack`: production code must keep a set of unconfirmed tags (from `on_publish`) and handle `nack` and connection loss, republishing the unconfirmed ones.
+```text
+300 one-by-one confirmed: 0.34s
+300 pipelined confirms: 0.015s acked=300
+300 no confirms (fire-and-forget): 0.006s
+```
+
+The pipeline is about 20 times faster (in other environments and under load the gap can be much larger), but this counter only handles `ack`: production code must keep a set of unconfirmed tags (from `on_publish`) and handle `nack` and connection loss, republishing the unconfirmed ones.
 
 ## Transactions
 
 AMQP has transactions (`tx_select`, `tx_commit`, `tx_rollback`), but the new `pika.Connection` **does not have them**: its channel has no `tx_*` methods. They exist only in the deprecated `BlockingConnection`. Verified:
 
+```python
+blocking = pika.BlockingConnection(pika.ConnectionParameters("localhost"))   # deprecated adapter
+tx = blocking.channel()
+tx.queue_declare("txq", durable=True)
+tx.queue_purge("txq")
+
+def depth():
+    return tx.queue_declare("txq", passive=True).method.message_count
+
+tx.tx_select()
+tx.basic_publish("", "txq", b"1")
+print("tx before commit:", depth())
+tx.tx_rollback()
+print("after rollback:", depth())
+tx.basic_publish("", "txq", b"2")
+tx.tx_commit()
+print("after commit:", depth())
+t = time.perf_counter()
+for i in range(100):
+    tx.basic_publish("", "txq", b"x")
+    tx.tx_commit()
+print(f"100 tx commits: {time.perf_counter() - t:.2f}s")
+blocking.close()
+```
+
 ```text
 tx before commit: 0
 after rollback: 0
 after commit: 1
-100 tx commits: 4.50s
+100 tx commits: 0.09s
 ```
 
-Messages are invisible until `tx_commit`, and `tx_rollback` discards them. But committing every publish is costly (100 commits take 4.5 s against 0.05 s of pipelined confirms for 300 messages), so use publisher confirms and keep transactions for rare all-or-nothing cases over several messages.
+Messages are invisible until `tx_commit`, and `tx_rollback` discards them. But a commit after every publish is synchronous: in the test it cost about 0.9 ms per message, nearly the same as one-by-one confirms and far more than pipelined confirms (about 0.05 ms). The documentation speaks of a slowdown of up to 250 times. So use publisher confirms and keep transactions for rare all-or-nothing cases over several messages.
 
 ## Idempotent consumer
 
 Duplicates are unavoidable. If a message has a `message_id`, the consumer remembers handled ones and skips repeats:
 
 ```python
+ch.queue_declare("idem", durable=True)
+ch.queue_purge("idem")
 for i in range(3):
     ch.basic_publish("", "idem", b"pay", pika.BasicProperties(message_id="order-42"))
+
 seen, processed = set(), []
 def cb(chn, m, p, b):
     if p.message_id not in seen:
         processed.append(p.message_id); seen.add(p.message_id)   # do the work here
     chn.basic_ack(m.delivery_tag)
+
+consumer = conn.channel()
+consumer.basic_consume("idem", cb)
+time.sleep(0.5)
+print("processed:", processed)
+consumer.close()
 ```
 
 ```text

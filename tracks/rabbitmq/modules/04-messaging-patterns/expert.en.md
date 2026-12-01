@@ -8,8 +8,8 @@ slug: 04-messaging-patterns
 part: 1
 tags: [rabbitmq, work-queue, publish-subscribe, rpc, direct-reply-to, correlation-id]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Messaging patterns: expert
@@ -51,15 +51,16 @@ The broker does **not interpret** `reply_to` and `correlation_id` (except the ps
 |---|---|
 | consume with `auto_ack=True` | `406 PRECONDITION_FAILED - reply consumer cannot acknowledge` |
 | consume before publishing with that `reply_to` | the channel closed |
+| one reply-to consumer per channel | `406 PRECONDITION_FAILED - reply consumer already set` |
 
 ## Internals
 
 - **Work-queue distribution follows readiness.** The broker picks the next consumer that has room (prefetch). That is why the fast worker got 9 of 10 tasks (verified); there is no equal split.
-- **A fanout copies at the broker level**, but to you these are independent messages in independent queues: an ack in one queue does not affect another.
+- **Fanout gives every queue its own message.** For you these are independent messages in independent queues: an acknowledgement in one queue does not affect another.
 - **Pub/sub with no queue is nothing.** An exchange stores no messages; publishing with no bindings is silently lost (verified, when not mandatory).
 - **RPC has no state on the broker.** The broker sees two independent messages; the link is on the client side (a dictionary of pending requests).
 
-> ⚠️ Verify: internal details of direct reply-to (pseudo address, channel binding) come from the documentation and were not verified here.
+- **Direct reply-to does not store replies.** The broker replaces `reply_to` with an address like `amq.rabbitmq.reply-to.<suffix>`, and that is what the server receives (tested). Such a queue is not shown by `rabbitmqctl list_queues`. While the requester is connected, a passive declare of the address answers "0 messages, 1 consumer", after it disconnects 404 (tested): this is how a long-running handler can find out whether anyone still waits. One request can get several replies: all three arrived (tested).
 
 ## Gotchas
 

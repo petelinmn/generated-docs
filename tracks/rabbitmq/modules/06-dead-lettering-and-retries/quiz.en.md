@@ -7,8 +7,8 @@ doc: quiz
 slug: 06-dead-lettering-and-retries
 part: 2
 tags: [rabbitmq, dead-letter-exchange, x-death, retry, poison-message]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Quiz: dead-lettering and retries
@@ -170,7 +170,7 @@ For an unfixable error the message loops forever. Distinguish transient from unf
 
 <details><summary>Answer</summary>
 
-**B.** In the test: 140 deliveries without the DLX; with `basic_reject(requeue=True)` it would be 4 deliveries and the DLX (we did not establish the cause, this is an observation).
+**B.** In the test: 30 deliveries without the DLX; with `basic_reject(requeue=True)` it would be 4 deliveries and the DLX (the count grows only on failures).
 → [Gotcha 6](expert.en.md#6-delivery-limit)
 
 </details>

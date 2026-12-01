@@ -7,8 +7,8 @@ doc: exercises
 slug: 06-dead-lettering-and-retries
 part: 2
 tags: [rabbitmq, dead-letter-exchange, x-death, retry]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Упражнения: dead-lettering и повторы

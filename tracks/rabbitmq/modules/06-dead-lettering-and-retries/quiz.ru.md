@@ -7,8 +7,8 @@ doc: quiz
 slug: 06-dead-lettering-and-retries
 part: 2
 tags: [rabbitmq, dead-letter-exchange, x-death, retry, poison-message]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: dead-lettering и повторы
@@ -170,7 +170,7 @@ def on_msg(ch, m, p, body):
 
 <details><summary>Ответ</summary>
 
-**B.** В тесте 140 доставок без DLX; с `basic_reject(requeue=True)` было бы 4 доставки и DLX (причина нами не выяснена, это наблюдение).
+**B.** В тесте 30 доставок без DLX; с `basic_reject(requeue=True)` было бы 4 доставки и DLX (счётчик растёт только при сбоях).
 → [Подвох 6](expert.ru.md#6-delivery-limit)
 
 </details>

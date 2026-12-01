@@ -7,8 +7,8 @@ doc: quiz
 slug: 05-reliability
 part: 2
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, idempotency]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Quiz: reliability
@@ -96,7 +96,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** 300 messages: 13.4 s one by one against 0.05 s pipelined (numbers depend on the environment).
+**B.** 300 messages: 0.34 s one by one against 0.015 s pipelined (numbers depend on the environment).
 → [Advanced theory](advanced.en.md#throughput)
 
 </details>

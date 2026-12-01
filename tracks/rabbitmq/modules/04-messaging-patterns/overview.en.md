@@ -9,7 +9,7 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, work-queue, publish-subscribe, routing, rpc, direct-reply-to, correlation-id]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 

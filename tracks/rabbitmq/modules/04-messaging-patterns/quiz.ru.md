@@ -7,8 +7,8 @@ doc: quiz
 slug: 04-messaging-patterns
 part: 1
 tags: [rabbitmq, work-queue, publish-subscribe, routing, rpc, reply-to]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: шаблоны обмена сообщениями

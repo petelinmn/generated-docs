@@ -8,8 +8,8 @@ slug: 04-messaging-patterns
 part: 1
 tags: [rabbitmq, work-queue, publish-subscribe, routing, rpc, correlation-id, reply-to]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Messaging patterns: basics
@@ -22,7 +22,26 @@ updated: 2026-11-24
 
 ## How the code was verified
 
-All snippets were run against a real RabbitMQ 4.4.1 in Docker with pika 1.5.0; outputs are copied from the runs. The helper `P()` opens a connection: `P = lambda: pika.Connection(pika.ConnectionParameters("localhost"))`; `ch` is the channel of the main connection. `basic_consume` handlers run on pika's worker thread, so no separate loop is needed: the examples just `time.sleep`.
+All snippets ran against a real RabbitMQ 4.4.1 in Docker with pika 1.5.0; the outputs are copied from the runs. `basic_consume` callbacks run on pika's worker thread, so no separate loop is needed: `time.sleep` in the examples is enough.
+
+Common setup: run it before any example of the module:
+
+```python
+import threading, time, uuid
+import pika
+
+def P():
+    return pika.Connection(pika.ConnectionParameters("localhost"))
+
+conn = P()
+ch = conn.channel()                      # main channel used by the examples
+
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+```
 
 The four classic patterns are built from the same bricks (exchange, queue, binding) and differ in **who divides the messages and who copies them**.
 
@@ -39,6 +58,7 @@ One queue, several workers: the broker deals messages round-robin, and `prefetch
 
 ```python
 ch.queue_declare("tasks", durable=True)
+done = {"w1": [], "w2": []}
 
 def worker(name, delay):
     c = P(); x = c.channel(); x.basic_qos(prefetch_count=1)
@@ -53,6 +73,10 @@ w1 = worker("w1", 0.5); w2 = worker("w2", 0.05)
 for i in range(10):
     ch.basic_publish("", "tasks", f"job{i}".encode(),
                      pika.BasicProperties(delivery_mode=pika.DeliveryMode.Persistent))
+time.sleep(2)
+counts = {name: len(v) for name, v in done.items()}
+print("work queue:", counts, "total", sum(counts.values()))
+w1.close(); w2.close()
 ```
 
 ```text
@@ -67,6 +91,7 @@ A fanout exchange copies every message to all bound queues. Each subscriber has 
 
 ```python
 ch.exchange_declare("logs", "fanout")
+got = {"A": [], "B": [], "C": []}
 
 def sub(name):
     c = P(); x = c.channel()
@@ -75,8 +100,19 @@ def sub(name):
     x.basic_consume(q, lambda chn, m, p, b: got[name].append(b.decode()), auto_ack=True)
     return c, q
 
+a, qa = sub("A")
+b, _ = sub("B")
+print("server-named queue:", qa.startswith("amq.gen-"))
 for i in range(3):
     ch.basic_publish("logs", "", f"log{i}".encode())
+time.sleep(0.5)
+print("pub/sub:", {k: got[k] for k in ("A", "B")})
+late, _ = sub("C")                                     # joins after the first three
+ch.basic_publish("logs", "", b"log3")
+time.sleep(0.5)
+print("late subscriber:", got["C"])
+for c in (a, b, late):
+    c.close()
 ```
 
 ```text
@@ -93,9 +129,23 @@ A direct exchange delivers a message to the queues whose binding key equals the 
 
 ```python
 ch.exchange_declare("sev", "direct")
-# s1 binds "error"; s2 binds "info", "warning", "error"
+got = {"errors": [], "all": []}
+
+def sub(name, keys):
+    c = P(); x = c.channel()
+    q = x.queue_declare("", exclusive=True).method.queue
+    for k in keys:
+        x.queue_bind(q, "sev", routing_key=k)          # one binding per key
+    x.basic_consume(q, lambda chn, m, p, b: got[name].append((m.routing_key, b.decode())), auto_ack=True)
+    return c
+
+s1 = sub("errors", ["error"])
+s2 = sub("all", ["info", "warning", "error"])
 for k in ("info", "warning", "error"):
     ch.basic_publish("sev", k, f"{k}-msg".encode())
+time.sleep(0.5)
+print("routing:", got)
+s1.close(); s2.close()
 ```
 
 ```text
@@ -109,16 +159,28 @@ A queue may have several bindings, and a message lands in **every** matching que
 Request-reply over queues: the client sends a request to the `rpc` queue and says in the properties **where** to reply (`reply_to`) and **how to recognise** the reply (`correlation_id`). The server replies to the queue from `reply_to` and copies `correlation_id`.
 
 ```python
+ch.queue_declare("rpc", durable=True)
+
 def on_req(chn, m, p, body):                   # server
     r = str(fib(int(body))).encode()
     chn.basic_publish("", p.reply_to, r, pika.BasicProperties(correlation_id=p.correlation_id))
     chn.basic_ack(m.delivery_tag)
 
-reply_q = cx.queue_declare("", exclusive=True).method.queue   # client
+server = P(); sx = server.channel()
+sx.basic_consume("rpc", on_req)
+
+client = P(); cx = client.channel()            # client
+replies = {}
+reply_q = cx.queue_declare("", exclusive=True).method.queue
 cx.basic_consume(reply_q, lambda chn, m, p, b: replies.__setitem__(p.correlation_id, b.decode()), auto_ack=True)
+sent = []
 for n in (10, 20, 5):
     cid = str(uuid.uuid4())
+    sent.append((n, cid))
     cx.basic_publish("", "rpc", str(n).encode(), pika.BasicProperties(reply_to=reply_q, correlation_id=cid))
+time.sleep(0.5)
+print("rpc:", [(n, replies.get(cid)) for n, cid in sent])
+server.close(); client.close()
 ```
 
 ```text
@@ -126,6 +188,21 @@ rpc: [(10, '55'), (20, '6765'), (5, '5')]
 ```
 
 One reply queue serves many requests; `correlation_id` ties a reply to its request. If the server is not running, the request waits in the queue and no reply comes:
+
+```python
+ch.queue_declare("rpc", durable=True)
+ch.queue_purge("rpc")
+client = P(); cx = client.channel()
+replies = []
+reply_q = cx.queue_declare("", exclusive=True).method.queue
+cx.basic_consume(reply_q, lambda chn, m, p, b: replies.append(b), auto_ack=True)
+cx.basic_publish("", "rpc", b"1", pika.BasicProperties(reply_to=reply_q, correlation_id="x"))
+time.sleep(0.5)
+print("no reply without server:", bool(replies), "queued:",
+      ch.queue_declare("rpc", passive=True).method.message_count)
+ch.queue_purge("rpc")
+client.close()
+```
 
 ```text
 no reply without server: False queued: 1

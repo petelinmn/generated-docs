@@ -7,8 +7,8 @@ doc: exercises
 slug: 05-reliability
 part: 2
 tags: [rabbitmq, publisher-confirms, mandatory, idempotency]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Exercises: reliability
@@ -98,7 +98,7 @@ See the code in the [advanced theory](advanced.en.md#idempotent-consumer).
 
 **Task:** publish 300 messages without waiting for a confirm after each and wait until the callback has counted 300 `ack`s. Compare the time with the one-by-one variant.
 
-**Expected output:** all 300 confirmed; the pipeline is orders of magnitude faster (numbers depend on the environment: 0.048 s against 13.4 s in the check).
+**Expected output:** all 300 confirmed; the pipeline is many times faster (numbers depend on the environment: 0.015 s against 0.34 s in the check).
 
 <details><summary>Hint</summary>
 

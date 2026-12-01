@@ -7,8 +7,8 @@ doc: exercises
 slug: 04-messaging-patterns
 part: 1
 tags: [rabbitmq, work-queue, publish-subscribe, routing, rpc]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Exercises: messaging patterns
@@ -118,15 +118,6 @@ Keep pending requests in a dictionary `correlation_id → (Event, list)`. `expir
 
 <details><summary>Solution</summary>
 
-The `RpcClient` class from the [advanced theory](advanced.en.md#an-rpc-client-with-a-timeout) with a server that replies with the reversed body:
-
-```python
-def on_req(chn, m, p, body):
-    processed.append(body.decode())
-    chn.basic_publish("", p.reply_to, body[::-1], pika.BasicProperties(correlation_id=p.correlation_id))
-    chn.basic_ack(m.delivery_tag)
-sx.basic_consume("rpc", on_req)
-print("reply:", cli.call(b"abc"))
-```
+The `RpcClient` class and the test scenario from the [advanced theory](advanced.en.md#an-rpc-client-with-a-timeout). The first two steps of the scenario give the expected output: a call without a server, then a call after the server has started.
 
 </details>

@@ -8,8 +8,8 @@ slug: 06-dead-lettering-and-retries
 part: 2
 tags: [rabbitmq, dead-letter-exchange, dlx, x-death, poison-message, message-ttl]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Dead-lettering and retries: basics
@@ -22,7 +22,27 @@ updated: 2026-11-24
 
 ## How the code was verified
 
-All snippets were run against a real RabbitMQ 4.4.1 in Docker with pika 1.5.0; outputs are copied from the runs. Helpers: `get(q)` waits up to 2 s and returns `(method, props, body)` of the first message of a queue (via `basic_get` with `auto_ack`), `show(p)` prints the `x-death` header in short form (`queue`, `reason`, `count`, `exchange`, `routing-keys`).
+All snippets ran against a real RabbitMQ 4.4.1 in Docker with pika 1.5.0; the outputs are copied from the runs. The common setup with the helpers `get(q)` and `show(p)`: run it before the module's examples:
+
+```python
+import time
+import pika
+
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
+
+def get(q, timeout=2.0):           # first message of a queue, or (None, None, None)
+    end = time.monotonic() + timeout
+    while True:
+        m, p, b = ch.basic_get(q, auto_ack=True)
+        if m is not None or time.monotonic() > end:
+            return m, p, b
+        time.sleep(0.05)
+
+def show(p):                       # the x-death header, shortened
+    keys = ("count", "reason", "queue", "exchange", "routing-keys")
+    return [{k: d[k] for k in keys} for d in (p.headers or {}).get("x-death", [])]
+```
 
 ## Why dead-lettering
 
@@ -33,7 +53,7 @@ A message becomes dead-lettered when:
 | Reason (`reason`) | When |
 |---|---|
 | `rejected` | a consumer did `reject`/`nack` with `requeue=False` |
-| `expired` | the message or queue TTL ran out |
+| `expired` | the message TTL ran out (`expiration` or the queue's `x-message-ttl`); deleting the queue itself by `x-expires` does not dead-letter |
 | `maxlen` | the message was evicted from the queue by `x-max-length` (`drop-head`) |
 
 > A fourth reason, `delivery_limit`, belongs to quorum queues ([module 07](../07-queue-types/overview.en.md)); verified in the [advanced theory](advanced.en.md#delivery-limit-of-quorum-queues).
@@ -76,6 +96,15 @@ The broker added an `x-death` header — a list of "who, why and how many times"
 
 If a queue has no DLX, a `reject` with `requeue=False` simply drops the message:
 
+```python
+ch.queue_declare("plain", durable=True)
+ch.basic_publish("", "plain", b"x")
+m, _, _ = ch.basic_get("plain")
+ch.basic_reject(m.delivery_tag, requeue=False)
+time.sleep(0.3)
+print("plain queue depth:", ch.queue_declare("plain", passive=True).method.message_count)
+```
+
 ```text
 plain queue depth: 0
 ```
@@ -85,6 +114,20 @@ So every work queue gets a DLX and a queue for inspection.
 ## Other reasons
 
 An expired (`x-message-ttl` 200 ms) and an evicted (`x-max-length: 1`) message also go to the DLX; the reason is recorded in `x-death`:
+
+```python
+to_dlx = {"x-dead-letter-exchange": "dlx", "x-dead-letter-routing-key": "dead"}
+ch.queue_declare("ttlq", durable=True, arguments={**to_dlx, "x-message-ttl": 200})
+ch.basic_publish("", "ttlq", b"old")
+m, p, b = get("dead")
+print("expired:", b, show(p))
+
+ch.queue_declare("mlq", durable=True, arguments={**to_dlx, "x-max-length": 1})
+ch.basic_publish("", "mlq", b"first")
+ch.basic_publish("", "mlq", b"second")
+m, p, b = get("dead")
+print("maxlen:", b, show(p))
+```
 
 ```text
 expired: b'old' [{'count': 1, 'reason': 'expired', 'queue': 'ttlq', 'exchange': '', 'routing-keys': ['ttlq']}]

@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, at-least-once, idempotency]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -27,7 +27,7 @@ Reliable delivery is a chain of four links: **publisher → broker** (publisher 
 - **An `ack` also arrives for a message with no route** unless `mandatory` is set; with `mandatory` a `312 NO_ROUTE` return comes first.
 - **A `nack` from the broker** — for example a full queue with `reject-publish`.
 - **A channel error** (a nonexistent exchange) closes the channel and no confirm arrives: wait with a timeout.
-- **Pipelined confirms** are hundreds of times faster than one by one (0.048 s against 13.4 s per 300 messages in the test).
+- **Pipelined confirms** are much faster than one by one (0.015 s against 0.34 s per 300 messages in the test).
 - **Transactions** exist only in `BlockingConnection` and are costly; use confirms.
 - **Idempotency by `message_id`**, stored in a database, covers duplicates.
 

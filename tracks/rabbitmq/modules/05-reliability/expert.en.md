@@ -8,8 +8,8 @@ slug: 05-reliability
 part: 2
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, at-least-once, idempotency, basic-return]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Reliability: expert
@@ -41,6 +41,7 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 | `add_on_return_callback(f)` | `f(ch, method, props, body)` for returned messages | yes |
 | `tx_select`/`tx_commit`/`tx_rollback` | the `pika.Connection` channel does not have them | yes |
 | `multiple=True` in a confirm | confirms every tag up to and including the given one | yes |
+| confirms and transactions on one channel | mutually exclusive: `406 PRECONDITION_FAILED - cannot switch from confirm to tx mode` (and the other way round) | yes, with `BlockingConnection` |
 
 ### Transactions (`BlockingConnection` only)
 
@@ -63,10 +64,11 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 
 - **Confirms number publishes per channel.** The tag grows with each publish on a channel with confirms on; `multiple=True` collapses a range. Hence the need to keep a set of unconfirmed tags.
 - **A confirm is not routing.** An `ack` arrives even for a message that went nowhere (verified).
-- **Return precedes ack.** With `mandatory` and no route, `Basic.Return` arrives first, then `Basic.Ack` (as the pika documentation says; running verified only that both arrive).
+- **Return precedes ack.** With `mandatory` and no route, `Basic.Return` arrives first, then `Basic.Ack` (per the RabbitMQ documentation; running only confirmed that both arrive).
+- **The order of confirms is not guaranteed.** They usually follow the order of publishing, but the documentation advises not to rely on it.
+- **When the `ack` arrives.** When every queue the message was routed to has accepted it. For a persistent message in a durable queue that means written to disk; for a quorum queue, accepted by a quorum of replicas. Writes are batched, so under load the latency can reach hundreds of milliseconds, and no time limit is guaranteed (per the documentation).
+- **A `nack` from the broker itself** is tied by the documentation to an internal error in the queue process; a separate case is the `reject-publish` refusal on overflow.
 - **A confirm is a broker property, not a consumer one.** It says nothing about processing.
-
-> ⚠️ Verify: the moment of the confirm relative to the disk write and to the quorum in quorum queues comes from the documentation and was not verified here.
 
 ## Gotchas
 
@@ -80,11 +82,11 @@ A channel-level error (nonexistent exchange) closes the channel, and pending pub
 
 ### 3. The IOLoop thread
 
-`on_publish` runs on the IOLoop thread and must return quickly; the confirm callback runs on the channel's worker thread. Long work in either blocks the connection.
+`on_publish` runs on the IOLoop thread: long work there blocks the whole connection. The confirm callback runs on the channel's worker thread together with deliveries: if it cannot keep up, the thread's queue fills and then the IOLoop stops too (as described in the pika source).
 
 ### 4. Transactions are costly and unavailable
 
-100 commits take 4.5 s against 0.05 s for 300 messages with pipelined confirms (verified). `pika.Connection` has none.
+A commit per message cost about 0.9 ms against 0.05 ms per message for pipelined confirms (verified). `pika.Connection` has no transactions.
 
 ### 5. Duplicates on retry
 
@@ -98,7 +100,7 @@ A `seen` set in memory is lost when the consumer restarts: store it in a databas
 
 | Choice | Pros | Cons |
 |---|---|---|
-| One-by-one confirms | simple | very slow (13 s per 300) |
+| One-by-one confirms | simple | slow: every message waits for the reply (0.34 s per 300) |
 | Pipelined confirms | fast | tag bookkeeping, retries |
 | No confirms | maximum speed | silent loss |
 | Transactions | group atomicity | costly, absent in the new pika |
@@ -140,7 +142,7 @@ When the broker cannot accept the message, for example `reject-publish` in a ful
 
 <details><summary>5. Why is "one → wait" slow?</summary>
 
-Each message pays a network round trip; a pipeline and `multiple=True` amortise it (13.4 s against 0.05 s per 300).
+Each message pays a network round trip; a pipeline and `multiple=True` amortise it (0.34 s against 0.015 s per 300).
 
 → [Advanced theory](advanced.en.md#throughput)
 
@@ -156,7 +158,7 @@ You cannot know exactly: unconfirmed publishes are "unknown". Republish them and
 
 <details><summary>7. Why are transactions worse than confirms?</summary>
 
-Orders of magnitude costlier (100 commits take 4.5 s), synchronous; unavailable in `pika.Connection`.
+A commit is synchronous and in the test cost far more than pipelined confirms (about 0.9 ms against 0.05 ms per message); transactions are unavailable in `pika.Connection`.
 
 → [Advanced theory](advanced.en.md#transactions)
 

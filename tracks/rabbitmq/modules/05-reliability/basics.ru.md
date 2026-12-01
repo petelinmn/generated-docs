@@ -8,8 +8,8 @@ slug: 05-reliability
 part: 2
 tags: [rabbitmq, publisher-confirms, mandatory, basic-return, persistence, at-least-once]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Надёжность: основы
@@ -25,6 +25,9 @@ updated: 2026-11-24
 Все фрагменты запускались на настоящем RabbitMQ 4.4.1 в Docker с pika 1.5.0; выводы скопированы из запусков. В новом `pika.Connection` `confirm_delivery` принимает **обратный вызов**, а `basic_publish` ничего не возвращает: публикация асинхронна. Поэтому ниже используется небольшой помощник, который превращает вердикт брокера в возвращаемое значение:
 
 ```python
+import threading, time
+import pika
+
 class Confirmed:
     """Publish and wait for the broker's verdict: 'ack', 'nack' or 'timeout'."""
     def __init__(self, ch):
@@ -51,9 +54,14 @@ class Confirmed:
         if not ev.wait(timeout): return "timeout"
         v = self.verdict.pop(tagbox[0]); del self.events[tagbox[0]]
         return v
+
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
+ch.queue_declare("rel", durable=True)
+pub = Confirmed(ch)
 ```
 
-`pub = Confirmed(ch)`; `ch` — канал основного соединения; очередь `rel` — durable.
+Этот фрагмент — общая заготовка модуля: выполните его перед остальными примерами.
 
 ## Где сообщение может потеряться
 
@@ -78,12 +86,10 @@ print("confirmed publish:", pub.publish("", "rel", b"a", pika.BasicProperties(de
 ```
 
 ```text
-confirmed publish: ack ms: 46.4
+confirmed publish: ack ms: 1.6
 ```
 
 Время зависит от машины и Docker; важно, что без подтверждения издатель не знает, дошло ли сообщение. Подтверждение — это «брокер взял ответственность», а не «потребитель обработал».
-
-> ⚠️ Проверить: утверждение, что для persistent-сообщения в durable-очереди `ack` приходит после записи на диск, взято из документации и здесь не проверялось.
 
 ## Mandatory и Basic.Return
 

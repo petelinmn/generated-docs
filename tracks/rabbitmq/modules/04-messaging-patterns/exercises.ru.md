@@ -7,8 +7,8 @@ doc: exercises
 slug: 04-messaging-patterns
 part: 1
 tags: [rabbitmq, work-queue, publish-subscribe, routing, rpc]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Упражнения: шаблоны обмена сообщениями
@@ -118,15 +118,6 @@ processed by server: ['abc']
 
 <details><summary>Решение</summary>
 
-Класс `RpcClient` из [продвинутой теории](advanced.ru.md#rpc-клиент-с-таймаутом) с сервером, который отвечает перевёрнутым телом:
-
-```python
-def on_req(chn, m, p, body):
-    processed.append(body.decode())
-    chn.basic_publish("", p.reply_to, body[::-1], pika.BasicProperties(correlation_id=p.correlation_id))
-    chn.basic_ack(m.delivery_tag)
-sx.basic_consume("rpc", on_req)
-print("reply:", cli.call(b"abc"))
-```
+Класс `RpcClient` и сценарий проверки из [продвинутой теории](advanced.ru.md#rpc-клиент-с-таймаутом). Первые два шага сценария и дают ожидаемый вывод: вызов без сервера, затем вызов после запуска сервера.
 
 </details>

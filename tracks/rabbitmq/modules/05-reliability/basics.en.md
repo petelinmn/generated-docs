@@ -8,8 +8,8 @@ slug: 05-reliability
 part: 2
 tags: [rabbitmq, publisher-confirms, mandatory, basic-return, persistence, at-least-once]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Reliability: basics
@@ -25,6 +25,9 @@ updated: 2026-11-24
 All snippets were run against a real RabbitMQ 4.4.1 in Docker with pika 1.5.0; outputs are copied from the runs. In the new `pika.Connection`, `confirm_delivery` takes a **callback** and `basic_publish` returns nothing: publishing is asynchronous. So the code below uses a small helper that turns the broker's verdict into a return value:
 
 ```python
+import threading, time
+import pika
+
 class Confirmed:
     """Publish and wait for the broker's verdict: 'ack', 'nack' or 'timeout'."""
     def __init__(self, ch):
@@ -51,9 +54,14 @@ class Confirmed:
         if not ev.wait(timeout): return "timeout"
         v = self.verdict.pop(tagbox[0]); del self.events[tagbox[0]]
         return v
+
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
+ch.queue_declare("rel", durable=True)
+pub = Confirmed(ch)
 ```
 
-`pub = Confirmed(ch)`; `ch` is the channel of the main connection; the queue `rel` is durable.
+This snippet is the module's common setup: run it before the other examples.
 
 ## Where a message can be lost
 
@@ -78,12 +86,10 @@ print("confirmed publish:", pub.publish("", "rel", b"a", pika.BasicProperties(de
 ```
 
 ```text
-confirmed publish: ack ms: 46.4
+confirmed publish: ack ms: 1.6
 ```
 
 The time depends on the machine and Docker; what matters is that without a confirm the publisher does not know whether the message arrived. A confirm means "the broker took responsibility", not "a consumer processed it".
-
-> ⚠️ Verify: the claim that for a persistent message in a durable queue the `ack` arrives after the disk write comes from the documentation and was not verified here.
 
 ## Mandatory and Basic.Return
 

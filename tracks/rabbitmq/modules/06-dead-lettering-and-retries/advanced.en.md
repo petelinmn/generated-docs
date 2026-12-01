@@ -8,8 +8,8 @@ slug: 06-dead-lettering-and-retries
 part: 2
 tags: [rabbitmq, retry, delayed-retry, x-death, parking-lot, poison-message, delivery-limit]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Dead-lettering and retries: advanced
@@ -42,6 +42,8 @@ ch.queue_declare("parking", durable=True)
 `retry` has no consumers: a message sits there for `x-message-ttl` ms, "dies" by expiry and returns to `main` through the default exchange. The consumer counts attempts from `x-death` and after the third sends the message to a queue for manual inspection (`parking`):
 
 ```python
+attempts = []
+
 def on_msg(chn, m, p, b):
     deaths = p.headers.get("x-death", []) if p.headers else []
     n = sum(d["count"] for d in deaths if d["queue"] == "main")   # rejections so far
@@ -51,6 +53,17 @@ def on_msg(chn, m, p, b):
         chn.basic_ack(m.delivery_tag)
     else:
         chn.basic_reject(m.delivery_tag, requeue=False)
+
+worker = conn.channel()
+worker.basic_consume("main", on_msg)
+start = time.perf_counter()
+ch.basic_publish("", "main", b"job")
+time.sleep(1.5)
+print("attempts:", [(round(t - start, 2), n) for t, n in attempts])
+print("parked:", ch.queue_declare("parking", passive=True).method.message_count)
+m, p, b = get("parking")
+print("parking headers:", p.headers)
+worker.close()
 ```
 
 ```text
@@ -65,6 +78,24 @@ Four attempts about 0.3 s apart (the TTL of `retry`): the counter `n` grows 0, 1
 
 After two cycles the message has two records, each with its own `count`:
 
+```python
+def take():                                     # next delivery from main
+    while True:
+        m, p, b = ch.basic_get("main")
+        if m: return m, p
+        time.sleep(0.05)
+
+ch.basic_publish("", "main", b"again")
+for _ in range(2):                               # two full cycles
+    m, p = take()
+    ch.basic_reject(m.delivery_tag, requeue=False)
+m, p = take()
+for d in p.headers["x-death"]:
+    print({k: d[k] for k in ("count", "reason", "queue", "routing-keys")})
+print({k: v for k, v in sorted(p.headers.items()) if k != "x-death"})
+ch.basic_ack(m.delivery_tag)
+```
+
 ```text
 {'count': 2, 'reason': 'expired', 'queue': 'retry', 'routing-keys': ['retry']}
 {'count': 2, 'reason': 'rejected', 'queue': 'main', 'routing-keys': ['main']}
@@ -76,6 +107,15 @@ A record is grouped by the pair (queue, reason) and `count` says how many times.
 ## A DLX with no route
 
 If the named DLX does not exist or has no matching binding, the message **vanishes** with no error:
+
+```python
+ch.queue_declare("orphan", durable=True, arguments={"x-dead-letter-exchange": "nowhere"})
+ch.basic_publish("", "orphan", b"lost")
+m, _, _ = ch.basic_get("orphan")
+ch.basic_reject(m.delivery_tag, requeue=False)
+time.sleep(0.3)
+print("orphan DLX depth:", ch.queue_declare("orphan", passive=True).method.message_count, "open:", ch.is_open)
+```
 
 ```text
 orphan DLX depth: 0 open: True
@@ -89,19 +129,42 @@ The TTL of `retry` is the same for everyone. For growing delays (backoff) create
 
 ## Delivery limit of quorum queues
 
-For quorum queues the documentation describes `x-delivery-limit` (and the policy key `delivery-limit`): once the number of deliveries exceeds it the message is dropped or dead-lettered. Test: a quorum queue with `x-delivery-limit: 3` and a DLX, and a consumer that loops on `nack(requeue=True)`.
+For quorum queues the documentation describes `x-delivery-limit` (and the policy key `delivery-limit`): once the number of deliveries exceeds it the message is dropped or dead-lettered. Test: a quorum queue with `x-delivery-limit: 3` and a DLX, and the message is repeatedly taken and returned to the queue, once with `nack(requeue=True)` and once with `reject(requeue=True)`.
 
-```text
-q1 deliveries: 140 dead-lettered: None None
+```python
+ch.exchange_declare("qdlx", "fanout")
+ch.queue_declare("qdead", durable=True)
+ch.queue_bind("qdead", "qdlx")
+
+for how in ("nack", "reject"):
+    q = f"q-{how}"
+    ch.queue_declare(q, durable=True, arguments={
+        "x-queue-type": "quorum", "x-delivery-limit": 3, "x-dead-letter-exchange": "qdlx"})
+    ch.basic_publish("", q, b"poison")
+    deliveries = 0
+    while deliveries < 30:                       # safety stop for the test
+        m, p, b = ch.basic_get(q)
+        if m is None:
+            time.sleep(0.2)
+            m, p, b = ch.basic_get(q)
+            if m is None:
+                break
+        deliveries += 1
+        if how == "nack":
+            ch.basic_nack(m.delivery_tag, requeue=True)
+        else:
+            ch.basic_reject(m.delivery_tag, requeue=True)
+    m, p, b = get("qdead", 1.0)
+    print(how, "deliveries:", deliveries, "dead-lettered:", p.headers["x-first-death-reason"] if m else None)
+    ch.queue_delete(q)
 ```
 
-The limit did not trigger: 140 deliveries in 2 s and nothing reached the inspection queue. The cause was found later ([module 07](../07-queue-types/advanced.en.md#delivery-limit)): **`basic_nack(requeue=True)` does not increase the delivery count, while `basic_reject(requeue=True)` and a channel crash do**. With `reject` the same test gives 4 deliveries and the message in the DLX with reason `delivery_limit`:
-
 ```text
-C consumer+reject: deliveries 4 [None, 1, 2, 3] dead 1
+nack deliveries: 30 dead-lettered: None
+reject deliveries: 4 dead-lettered: delivery_limit
 ```
 
-> ⚠️ Verify: why `nack` is not counted was not established here (an observation, not a documented guarantee). To guard against poison messages use `reject` or `requeue=False` with a DLX.
+With `nack(requeue=True)` the limit did not fire: 30 deliveries, after which the test stopped, and nothing in the parking queue. With `reject(requeue=True)`: 4 deliveries and the DLX with reason `delivery_limit`. This is by design: since RabbitMQ 4.3 the delivery count grows only on failures (`basic.reject`, a lost channel or connection), and `basic.nack` does not increase it ([module 07](../07-queue-types/advanced.en.md#delivery-limit)). Without an explicit value the limit of a quorum queue is 20 (tested: 21 deliveries, then the DLX). To protect against poison messages use `reject`, or `requeue=False` with a DLX.
 
 ## Best practices
 

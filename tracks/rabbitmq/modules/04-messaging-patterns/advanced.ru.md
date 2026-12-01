@@ -8,8 +8,8 @@ slug: 04-messaging-patterns
 part: 1
 tags: [rabbitmq, rpc, direct-reply-to, timeout, request-expiration, competing-consumers]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Шаблоны обмена сообщениями: продвинутый уровень
@@ -25,8 +25,25 @@ updated: 2026-11-24
 Вместо создания очереди ответов на каждого клиента можно использовать псевдоочередь `amq.rabbitmq.reply-to`: клиент подписывается на неё и указывает её в `reply_to`; брокер сам подставляет уникальный адрес и доставляет ответ на тот же канал, минуя настоящие очереди.
 
 ```python
-cx.basic_consume("amq.rabbitmq.reply-to", lambda chn, m, p, b: out.append((p.correlation_id, b.decode())), auto_ack=True)
+ch.queue_declare("rpc", durable=True)
+ch.queue_purge("rpc")
+
+def on_req(chn, m, p, body):
+    chn.basic_publish("", p.reply_to, str(fib(int(body))).encode(),
+                      pika.BasicProperties(correlation_id=p.correlation_id))
+    chn.basic_ack(m.delivery_tag)
+
+server = P(); sx = server.channel()
+sx.basic_consume("rpc", on_req)
+
+client = P(); cx = client.channel()
+out = []
+cx.basic_consume("amq.rabbitmq.reply-to",
+                 lambda chn, m, p, b: out.append((p.correlation_id, b.decode())), auto_ack=True)
 cx.basic_publish("", "rpc", b"12", pika.BasicProperties(reply_to="amq.rabbitmq.reply-to", correlation_id="d1"))
+time.sleep(0.5)
+print("direct reply-to:", out)
+server.close(); client.close()
 ```
 
 ```text
@@ -38,8 +55,7 @@ direct reply-to: [('d1', '144')]
 - Подписка должна быть с `auto_ack=True`: с ручным подтверждением брокер закрывает канал — `406 PRECONDITION_FAILED - reply consumer cannot acknowledge`.
 - Подписаться нужно **до** публикации запроса с таким `reply_to`: публикация без подписки закрыла канал (проверено: `is_open` стал `False`).
 - Ответ приходит только на тот же канал, который отправил запрос. Если клиент упал, ответ пропадает: у него нет очереди, где он мог бы подождать.
-
-> ⚠️ Проверить: последнее утверждение взято из документации и здесь не проверялось запуском.
+- Ответы доставляются не более одного раза (at-most-once). Если запрашивающий отключился, они пропадают (после закрытия соединения пассивное объявление его адреса дало 404).
 
 ## RPC-клиент с таймаутом
 
@@ -65,6 +81,42 @@ class RpcClient:
             self.pending.pop(cid, None)
             raise TimeoutError(f"no reply in {timeout}s")
         return box[0]
+```
+
+Сценарий проверки:
+
+```python
+ch.queue_declare("rpc", durable=True)
+ch.queue_purge("rpc")
+cli = RpcClient()
+
+def attempt(body):
+    try:
+        print("reply:", cli.call(body, timeout=0.3))
+    except TimeoutError as e:
+        print("timeout:", e)
+
+attempt(b"xyz")                                      # 1. no server
+time.sleep(0.2)
+print("stale request still queued:", ch.queue_declare("rpc", passive=True).method.message_count)
+
+processed, delay = [], [0.0]
+
+def on_req(chn, m, p, body):                         # replies with the reversed body
+    processed.append(body.decode())
+    time.sleep(delay[0])
+    chn.basic_publish("", p.reply_to, body[::-1], pika.BasicProperties(correlation_id=p.correlation_id))
+    chn.basic_ack(m.delivery_tag)
+
+server = P(); sx = server.channel()
+sx.basic_consume("rpc", on_req)
+attempt(b"abc")                                      # 2. server is up
+print("processed by server:", processed)
+delay[0] = 0.6
+attempt(b"slow")                                     # 3. server answers too late
+time.sleep(0.8)
+print("pending after late reply:", len(cli.pending))
+server.close(); cli.c.close()
 ```
 
 ```text

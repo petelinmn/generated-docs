@@ -7,8 +7,8 @@ doc: quiz
 slug: 05-reliability
 part: 2
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, idempotency]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: надёжность
@@ -96,7 +96,7 @@ updated: 2026-11-25
 
 <details><summary>Ответ</summary>
 
-**B.** 300 сообщений: 13,4 с по одному против 0,05 с конвейером (число зависит от окружения).
+**B.** 300 сообщений: 0,34 с по одному против 0,015 с конвейером (число зависит от окружения).
 → [Продвинутая теория](advanced.ru.md#пропускная-способность)
 
 </details>
