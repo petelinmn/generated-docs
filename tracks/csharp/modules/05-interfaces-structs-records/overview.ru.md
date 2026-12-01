@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [interface, abstract-class, struct, record, value-semantics, value-equality, with-expression, deconstruction, equals]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Интерфейсы, структуры, записи
@@ -71,3 +71,4 @@ Console.WriteLine(a with { Age = 31 });   // Person { Name = Ann, Age = 31 }
 - Образцы, первичные конструкторы, `required`/`init`: [11 · Современный C#](../11-modern-csharp/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — `Protocol`, `dataclass`
 - Рецепты и библиотеки: [FluentValidation](../../libraries/fluentvalidation/overview.ru.md), [NSubstitute](../../libraries/nsubstitute/overview.ru.md), [Refit](../../libraries/refit/overview.ru.md)
+- [System.Text.Json](../12c-system-text-json/overview.ru.md)

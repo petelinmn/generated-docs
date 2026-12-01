@@ -26,6 +26,7 @@
 - [ ] 12-memory-and-gc
 - [ ] 12a-span-and-memory
 - [ ] 12b-files-and-streams
+- [ ] 12c-system-text-json
 - [ ] 13-di-config-logging
 - [ ] 14-aspnet-core-minimal-api
 - [ ] 15-ef-core

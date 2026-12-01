@@ -1,0 +1,186 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Examples;
+using Solutions;
+
+namespace Tests;
+
+public sealed class Node { public Node? Next { get; set; } }
+public sealed class WithField { public int Field = 1; public int Property { get; set; } = 2; }
+public sealed record Plain(int Id, string Name);
+
+public class BasicsTests
+{
+    [Fact]
+    public void Basics_round_trip_with_web_defaults()
+    {
+        var order = new Order(1, "Ann", OrderStatus.Paid);
+        var json = Json.Write(order);
+
+        Assert.Equal("""{"id":1,"customer":"Ann","status":"paid"}""", json);
+        Assert.Equal(order, Json.Read(json));
+    }
+
+    [Fact]
+    public void Basics_general_defaults_are_case_sensitive()
+    {
+        Assert.Equal("""{"Id":1,"Name":"a"}""", JsonSerializer.Serialize(new Plain(1, "a")));
+
+        var read = JsonSerializer.Deserialize<Plain>("""{"id":5,"name":"a"}""")!;
+        Assert.Equal(0, read.Id);
+        Assert.Null(read.Name);       // a non-nullable string silently becomes null
+    }
+
+    [Fact]
+    public void Basics_enums_are_numbers_by_default() =>
+        Assert.Equal("1", JsonSerializer.Serialize(OrderStatus.Paid));
+
+    [Fact]
+    public void Basics_fields_are_ignored_by_default() =>
+        Assert.Equal("""{"Property":2}""", JsonSerializer.Serialize(new WithField()));
+
+    [Fact]
+    public void Basics_web_defaults_read_numbers_from_strings() =>
+        Assert.Equal(5, JsonSerializer.Deserialize<Plain>("""{"id":"5","name":"a"}""", JsonSerializerOptions.Web)!.Id);
+
+    [Fact]
+    public void Basics_non_ascii_is_escaped_by_default() =>
+        Assert.Equal("\"\\u044F\"", JsonSerializer.Serialize("я"));
+
+    [Fact]
+    public void Basics_the_literal_null_deserializes_to_null() =>
+        Assert.Null(JsonSerializer.Deserialize<Plain>("null"));
+
+    [Fact]
+    public void Basics_cycles_throw_unless_ignored()
+    {
+        var node = new Node();
+        node.Next = node;
+
+        Assert.Throws<JsonException>(() => JsonSerializer.Serialize(node));
+        Assert.Equal("""{"Next":null}""",
+            JsonSerializer.Serialize(node, new JsonSerializerOptions { ReferenceHandler = ReferenceHandler.IgnoreCycles }));
+    }
+
+    [Fact]
+    public void Basics_options_are_frozen_after_first_use()
+    {
+        var options = new JsonSerializerOptions();
+        JsonSerializer.Serialize(1, options);
+
+        Assert.Throws<InvalidOperationException>(() => options.WriteIndented = true);
+    }
+}
+
+public class ContractTests
+{
+    [Fact]
+    public void Contract_accepts_a_valid_body() =>
+        Assert.Equal("a@b.c", Strict.Read("""{"name":"Ann","e_mail":"a@b.c"}""").Email);
+
+    [Theory]
+    [InlineData("""{"name":"Ann"}""")]
+    [InlineData("""{"name":null,"e_mail":"a@b.c"}""")]
+    [InlineData("""{"name":"Ann","e_mail":"a@b.c","admin":true}""")]
+    [InlineData("""{"name":"Ann","e_mail":"a@b.c","age":"7"}""")]
+    [InlineData("null")]
+    public void Contract_rejects_bad_bodies(string json) =>
+        Assert.Throws<JsonException>(() => Strict.Read(json));
+}
+
+public class ConverterTests
+{
+    [Fact]
+    public void Converter_round_trips_money()
+    {
+        var json = JsonSerializer.Serialize(new Money(10.5m, "EUR"));
+
+        Assert.Equal("\"10.5 EUR\"", json);
+        Assert.Equal(new Money(10.5m, "EUR"), JsonSerializer.Deserialize<Money>(json));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Money>("\"ten\""));
+    }
+}
+
+public class ShapeTests
+{
+    [Fact]
+    public void Shape_discriminator_round_trips()
+    {
+        var json = JsonSerializer.Serialize<Shape>(new Circle(2));
+
+        Assert.Equal("""{"kind":"circle","Radius":2}""", json);
+        Assert.IsType<Circle>(JsonSerializer.Deserialize<Shape>(json));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Shape>("""{"kind":"hexagon"}"""));
+    }
+
+    [Fact]
+    public void Shape_runtime_type_is_lost_without_configuration()
+    {
+        object boxed = new Plain(1, "a");
+        Assert.Contains("Name", JsonSerializer.Serialize(boxed));   // object: runtime type is used
+        Assert.Equal("{}", JsonSerializer.Serialize<IMarker>(new Impl(1)));
+    }
+}
+
+public interface IMarker;
+public sealed record Impl(int Value) : IMarker;
+
+public class GeneratedTests
+{
+    [Fact]
+    public void Generated_context_serializes() =>
+        Assert.Equal("""{"x":1,"y":2}""", Generated.Write(new Point(1, 2)));
+}
+
+public class StreamingTests
+{
+    [Fact]
+    public async Task Streaming_sums_an_array() =>
+        Assert.Equal(6, await Streaming.SumAsync(new MemoryStream(Encoding.UTF8.GetBytes("[1,2,3]")), TestContext.Current.CancellationToken));
+
+    [Fact]
+    public void Streaming_document_finds_a_property()
+    {
+        Assert.Equal("x", Streaming.FindType("""{"type":"x"}"""));
+        Assert.Null(Streaming.FindType("{}"));
+    }
+
+    [Fact]
+    public void Streaming_element_is_unusable_after_dispose()
+    {
+        var document = JsonDocument.Parse("""{"a":1}""");
+        var element = document.RootElement;
+        var copy = element.Clone();
+        document.Dispose();
+
+        Assert.Throws<ObjectDisposedException>(() => element.GetProperty("a"));
+        Assert.Equal(1, copy.GetProperty("a").GetInt32());
+    }
+}
+
+public class SolutionTests
+{
+    [Fact]
+    public void Redaction_reaches_nested_values() =>
+        Assert.Equal("""{"user":{"Password":"***"},"list":[{"token":"***"}]}""",
+            Redactor.Redact("""{"user":{"Password":"1"},"list":[{"token":2}]}""", "password", "token"));
+
+    [Fact]
+    public void Unknown_properties_survive_a_round_trip()
+    {
+        var envelope = JsonSerializer.Deserialize<Envelope>("""{"Type":"t","more":1}""")!;
+
+        Assert.Equal("""{"Type":"t","more":1}""", JsonSerializer.Serialize(envelope));
+    }
+
+    [Fact]
+    public void Unix_seconds_round_trip()
+    {
+        var options = new JsonSerializerOptions { Converters = { new UnixSecondsConverter() } };
+        var moment = DateTimeOffset.FromUnixTimeSeconds(100);
+
+        Assert.Equal("100", JsonSerializer.Serialize(moment, options));
+        Assert.Equal(moment, JsonSerializer.Deserialize<DateTimeOffset>("100", options));
+    }
+}

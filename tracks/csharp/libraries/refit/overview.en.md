@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [refit, http-client, rest, source-generator, json-context]
 versions: ".NET 11, C# 15; Refit 17.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Refit
@@ -64,3 +64,4 @@ var api = RestService.ForGenerated<IUsersApi>(
 - Prerequisites: [10 · async/await](../../modules/10-async-await/overview.en.md), [05 · Interfaces, structs, records](../../modules/05-interfaces-structs-records/overview.en.md)
 - Nearby: [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [Polly](../polly/overview.en.md), [NSubstitute](../nsubstitute/overview.en.md)
 - In other tracks: [Python](../../../python/overview.en.md) — httpx
+- [System.Text.Json](../../modules/12c-system-text-json/overview.en.md)

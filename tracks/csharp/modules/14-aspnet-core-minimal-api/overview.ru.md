@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [aspnet-core, minimal-api, routing, middleware, typed-results, problem-details, openapi]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0; Microsoft.AspNetCore.OpenApi 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # ASP.NET Core: Minimal API
@@ -75,3 +75,4 @@ app.Run();
 - То же в других треках: [Python](../../../python/overview.ru.md) — FastAPI
 - Рецепты и библиотеки: [FluentValidation](../../libraries/fluentvalidation/overview.ru.md), [Кэширование](../../recipes/caching/overview.ru.md), [Загрузка файлов](../../recipes/file-upload/overview.ru.md), [gRPC-сервис](../../recipes/grpc-service/overview.ru.md), [JWT-аутентификация](../../recipes/jwt-auth/overview.ru.md), [Пагинация и фильтрация](../../recipes/pagination-filtering/overview.ru.md), [Rate limiting](../../recipes/rate-limiting/overview.ru.md), [Real-time через SignalR](../../recipes/signalr-realtime/overview.ru.md)
 - [System design: проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
+- [System.Text.Json](../12c-system-text-json/overview.ru.md)

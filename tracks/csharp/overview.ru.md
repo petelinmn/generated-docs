@@ -55,6 +55,7 @@ C# — статически типизированный объектно-ори
 - [12 · Память и GC](modules/12-memory-and-gc/overview.ru.md) — стек и куча, поколения GC, `IDisposable` и `using`, финализаторы и `SafeHandle`, утечки памяти, режимы и настройки GC
 - [12a · Span и Memory](modules/12a-span-and-memory/overview.ru.md) — `Span<T>`, `Memory<T>`, `stackalloc`, `ref struct`, `System.IO.Pipelines`
 - [12b · Файлы и потоки](modules/12b-files-and-streams/overview.ru.md) — `File`, `Stream`, `StreamReader`, пути, безопасная запись, сжатие
+- [12c · System.Text.Json](modules/12c-system-text-json/overview.ru.md) — настройки, строгий контракт, конвертеры, полиморфизм, генерация кода, потоковое чтение
 - [13 · DI, конфигурация, логирование](modules/13-di-config-logging/overview.ru.md) — Generic Host, DI-контейнер и lifetimes, Options pattern, `ILogger`
 - [14 · ASP.NET Core: Minimal API](modules/14-aspnet-core-minimal-api/overview.ru.md) — маршрутизация, middleware, валидация, OpenAPI, обработка ошибок
 - [15 · EF Core](modules/15-ef-core/overview.ru.md) — DbContext, LINQ → SQL, change tracking, проблема N+1, конкурентность и транзакции, наследование, миграции
