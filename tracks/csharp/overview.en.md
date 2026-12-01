@@ -9,7 +9,7 @@ tags: [csharp, dotnet]
 versions: ".NET 11"
 default_level: 6
 status: draft
-updated: 2026-11-20
+updated: 2026-12-01
 ---
 
 # C# / .NET
@@ -62,6 +62,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 ### Part 3. Expert topics
 
 - [18 · Concurrency](modules/18-concurrency/overview.en.md) — threads and ThreadPool, `lock` and `Interlocked`, concurrent collections, Channels, `Parallel`
+- [18a · Synchronization primitives](modules/18a-synchronization-primitives/overview.en.md) — `SemaphoreSlim`, `Mutex`, `ReaderWriterLockSlim`, events, `Barrier`, async locks, `RateLimiter`
 - [19 · Performance](modules/19-performance/overview.en.md) — BenchmarkDotNet, allocations, `ArrayPool<T>`, profiling, Native AOT
 - [20 · Reflection and source generators](modules/20-reflection-and-source-generators/overview.en.md) — Reflection, attributes, expression trees, Roslyn source generators
 - [21 · Application architecture](modules/21-architecture/overview.en.md) — layers, Clean Architecture, vertical slices, CQRS, DDD basics

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [async-await, task, valuetask, cancellation-token, configureawait, deadlock, async-streams]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Async/await
@@ -72,3 +72,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Контекст трассы через `await`: [22 · Наблюдаемость](../22-observability/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — `asyncio`, `gather` ↔ `Task.WhenAll`
 - Рецепты и библиотеки: [Polly](../../libraries/polly/overview.ru.md), [Refit](../../libraries/refit/overview.ru.md), [Фоновые задачи](../../recipes/background-jobs/overview.ru.md), [Кэширование](../../recipes/caching/overview.ru.md), [Загрузка файлов](../../recipes/file-upload/overview.ru.md), [gRPC-сервис](../../recipes/grpc-service/overview.ru.md), [Устойчивый HttpClient](../../recipes/http-client-resilience/overview.ru.md), [Real-time через SignalR](../../recipes/signalr-realtime/overview.ru.md)
+- [Примитивы синхронизации: SemaphoreSlim и другие](../18a-synchronization-primitives/overview.ru.md)

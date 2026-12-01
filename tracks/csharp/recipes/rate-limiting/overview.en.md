@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rate-limiting, throttling, aspnet-core, http-429, token-bucket, partitioned-limiter]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Rate limiting
@@ -72,3 +72,4 @@ app.MapGet("/fixed", () => "ok").RequireRateLimiting("fixed");
 - [System design: reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
 - [System design: case studies](../../../system-design/modules/17-design-case-studies/overview.en.md)
 - [Across instances: distributed rate limiter](../../../system-design/recipes/distributed-rate-limiter/overview.en.md)
+- [Synchronization primitives: SemaphoreSlim and more](../../modules/18a-synchronization-primitives/overview.en.md)

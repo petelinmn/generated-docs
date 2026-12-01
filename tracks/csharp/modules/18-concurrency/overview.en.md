@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [concurrency, threads, thread-pool, race-condition, lock, monitor, interlocked, semaphore, reader-writer-lock, channels, deadlock, memory-model]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 # Multithreading and synchronization
@@ -82,3 +82,4 @@ Four threads calling `Increment()` a million times each give exactly `4000000`.
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — the GIL, `threading` and `asyncio`
 - Recipes and libraries: [Background jobs](../../recipes/background-jobs/overview.en.md)
 - [System design: consistency and CAP](../../../system-design/modules/07-consistency-and-cap/overview.en.md)
+- [Synchronization primitives: SemaphoreSlim and more](../18a-synchronization-primitives/overview.en.md)

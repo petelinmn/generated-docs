@@ -33,6 +33,7 @@
 ### Часть 3. Темы для опытных
 
 - [ ] 18-concurrency
+- [ ] 18a-synchronization-primitives
 - [ ] 19-performance
 - [ ] 20-reflection-and-source-generators
 - [ ] 21-architecture

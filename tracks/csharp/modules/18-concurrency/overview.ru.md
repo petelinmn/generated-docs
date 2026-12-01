@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [concurrency, threads, thread-pool, race-condition, lock, monitor, interlocked, semaphore, reader-writer-lock, channels, deadlock, memory-model]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 # Многопоточность и синхронизация
@@ -82,3 +82,4 @@ public sealed class LockCounter : ICounter
 - То же в других треках: [Python](../../../python/overview.ru.md) — GIL, `threading` и `asyncio`
 - Рецепты и библиотеки: [Фоновые задачи](../../recipes/background-jobs/overview.ru.md)
 - [System design: согласованность и CAP](../../../system-design/modules/07-consistency-and-cap/overview.ru.md)
+- [Примитивы синхронизации: SemaphoreSlim и другие](../18a-synchronization-primitives/overview.ru.md)

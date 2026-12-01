@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [background-service, hosted-service, channel, periodic-timer, graceful-shutdown, outbox]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Background jobs
@@ -74,3 +74,4 @@ builder.Services.AddHostedService<TickWorker>();
 - Recipes and libraries: [Serilog](../../libraries/serilog/overview.en.md), [Caching](../caching/overview.en.md), [File upload](../file-upload/overview.en.md), [Resilient HttpClient](../http-client-resilience/overview.en.md), [Real-time with SignalR](../signalr-realtime/overview.en.md), [MassTransit](../../libraries/masstransit/overview.en.md) — when a queue is needed between services
 - [System design: messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
 - [System design: case studies](../../../system-design/modules/17-design-case-studies/overview.en.md)
+- [Synchronization primitives: SemaphoreSlim and more](../../modules/18a-synchronization-primitives/overview.en.md)

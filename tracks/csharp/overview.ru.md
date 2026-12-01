@@ -9,7 +9,7 @@ tags: [csharp, dotnet]
 versions: ".NET 11"
 default_level: 6
 status: draft
-updated: 2026-11-20
+updated: 2026-12-01
 ---
 
 # C# / .NET
@@ -62,6 +62,7 @@ C# — статически типизированный объектно-ори
 ### Часть 3. Темы для опытных
 
 - [18 · Многопоточность](modules/18-concurrency/overview.ru.md) — потоки и ThreadPool, `lock` и `Interlocked`, concurrent-коллекции, Channels, `Parallel`
+- [18a · Примитивы синхронизации](modules/18a-synchronization-primitives/overview.ru.md) — `SemaphoreSlim`, `Mutex`, `ReaderWriterLockSlim`, события, `Barrier`, асинхронные блокировки, `RateLimiter`
 - [19 · Производительность](modules/19-performance/overview.ru.md) — BenchmarkDotNet, аллокации, `ArrayPool<T>`, профилирование, Native AOT
 - [20 · Рефлексия и генераторы кода](modules/20-reflection-and-source-generators/overview.ru.md) — Reflection, атрибуты, Expression trees, Roslyn source generators
 - [21 · Архитектура приложений](modules/21-architecture/overview.ru.md) — слои, Clean Architecture, vertical slices, CQRS, основы DDD

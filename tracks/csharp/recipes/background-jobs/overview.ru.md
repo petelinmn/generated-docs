@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [background-service, hosted-service, channel, periodic-timer, graceful-shutdown, outbox]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Фоновые задачи
@@ -74,3 +74,4 @@ builder.Services.AddHostedService<TickWorker>();
 - Рецепты и библиотеки: [Serilog](../../libraries/serilog/overview.ru.md), [Кэширование](../caching/overview.ru.md), [Загрузка файлов](../file-upload/overview.ru.md), [Устойчивый HttpClient](../http-client-resilience/overview.ru.md), [Real-time через SignalR](../signalr-realtime/overview.ru.md), [MassTransit](../../libraries/masstransit/overview.ru.md) — когда очередь нужна между сервисами
 - [System design: сообщения и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
 - [System design: разбор задач](../../../system-design/modules/17-design-case-studies/overview.ru.md)
+- [Примитивы синхронизации: SemaphoreSlim и другие](../../modules/18a-synchronization-primitives/overview.ru.md)
