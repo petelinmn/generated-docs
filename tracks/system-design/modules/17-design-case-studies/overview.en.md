@@ -67,3 +67,6 @@ Console.WriteLine(Base62.Encode(62)); // "10"
 - [Recipe: file storage](../../recipes/file-storage/overview.en.md)
 - [Recipe: payment system](../../recipes/payment-system/overview.en.md)
 - [Recipe: ticket booking](../../recipes/ticket-booking/overview.en.md)
+- [Recipe: ride hailing](../../recipes/ride-hailing/overview.en.md)
+- [Recipe: search autocomplete](../../recipes/search-autocomplete/overview.en.md)
+- [Recipe: video platform](../../recipes/video-platform/overview.en.md)

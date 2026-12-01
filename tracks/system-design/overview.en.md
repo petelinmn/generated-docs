@@ -9,7 +9,7 @@ tags: [system-design, architecture, dotnet]
 versions: ".NET 11, C# 15"
 default_level: 6
 status: draft
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Architecture and system design
@@ -75,6 +75,9 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [File storage](recipes/file-storage/overview.en.md) — chunks by hash, versions, sync
 - [Payment system](recipes/payment-system/overview.en.md) — idempotency, double entry, reconciliation
 - [Ticket booking](recipes/ticket-booking/overview.en.md) — holds, locking, waiting room
+- [Ride hailing](recipes/ride-hailing/overview.en.md) — nearby search, ride offers
+- [Search autocomplete](recipes/search-autocomplete/overview.en.md) — trie, index refresh
+- [Video platform](recipes/video-platform/overview.en.md) — processing pipeline, adaptive bitrate, CDN
 
 ## Projects
 

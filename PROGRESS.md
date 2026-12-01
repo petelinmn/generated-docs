@@ -647,6 +647,9 @@
 - [ ] recipes/file-storage
 - [ ] recipes/payment-system
 - [ ] recipes/ticket-booking
+- [ ] recipes/ride-hailing
+- [ ] recipes/search-autocomplete
+- [ ] recipes/video-platform
 
 ### Проекты
 

@@ -57,3 +57,4 @@ if (map.TryHold("ann", "A1", "A2"))
 
 - Prerequisites: [consistency](../../modules/07-consistency-and-cap/overview.en.md)
 - Alongside: [payment system](../payment-system/overview.en.md), [file storage](../file-storage/overview.en.md)
+- [Recipe: ride hailing](../ride-hailing/overview.en.md)

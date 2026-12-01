@@ -56,3 +56,4 @@ byte[] restored = store.Assemble(manifest);
 
 - Пререквизиты: [хранение данных](../../modules/04-data-storage/overview.ru.md)
 - Рядом: [платёжная система](../payment-system/overview.ru.md), [бронирование билетов](../ticket-booking/overview.ru.md)
+- [Рецепт: видеохостинг](../video-platform/overview.ru.md)

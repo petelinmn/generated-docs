@@ -57,3 +57,4 @@ if (map.TryHold("ann", "A1", "A2"))
 
 - Пререквизиты: [согласованность](../../modules/07-consistency-and-cap/overview.ru.md)
 - Рядом: [платёжная система](../payment-system/overview.ru.md), [файловое хранилище](../file-storage/overview.ru.md)
+- [Рецепт: сервис такси](../ride-hailing/overview.ru.md)

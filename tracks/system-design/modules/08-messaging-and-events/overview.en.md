@@ -67,3 +67,4 @@ if (_processed.Add(message.Id)) Balance += message.Amount;
 - [Case studies](../17-design-case-studies/overview.en.md)
 - [Recipe: news feed](../../recipes/news-feed/overview.en.md)
 - [Recipe: notification service](../../recipes/notification-service/overview.en.md)
+- [Recipe: video platform](../../recipes/video-platform/overview.en.md)

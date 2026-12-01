@@ -56,3 +56,4 @@ byte[] restored = store.Assemble(manifest);
 
 - Prerequisites: [data storage](../../modules/04-data-storage/overview.en.md)
 - Alongside: [payment system](../payment-system/overview.en.md), [ticket booking](../ticket-booking/overview.en.md)
+- [Recipe: video platform](../video-platform/overview.en.md)

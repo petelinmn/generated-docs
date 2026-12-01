@@ -68,3 +68,4 @@ return price;
 - [Recipe: URL shortener](../../recipes/url-shortener/overview.en.md)
 - [TanStack Query](../../../react/libraries/tanstack-query/overview.en.md)
 - [Recipe: news feed](../../recipes/news-feed/overview.en.md)
+- [Recipe: search autocomplete](../../recipes/search-autocomplete/overview.en.md)

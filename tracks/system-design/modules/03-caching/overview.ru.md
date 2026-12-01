@@ -68,3 +68,4 @@ return price;
 - [Рецепт: сокращатель ссылок](../../recipes/url-shortener/overview.ru.md)
 - [TanStack Query](../../../react/libraries/tanstack-query/overview.ru.md)
 - [Рецепт: лента новостей](../../recipes/news-feed/overview.ru.md)
+- [Рецепт: подсказки в поиске](../../recipes/search-autocomplete/overview.ru.md)

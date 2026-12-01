@@ -9,7 +9,7 @@ tags: [system-design, architecture, dotnet]
 versions: ".NET 11, C# 15"
 default_level: 6
 status: draft
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Архитектура и system design
@@ -75,6 +75,9 @@ System design — это умение превратить требования 
 - [Файловое хранилище](recipes/file-storage/overview.ru.md) — части по хэшу, версии, синхронизация
 - [Платёжная система](recipes/payment-system/overview.ru.md) — идемпотентность, двойная запись, сверка
 - [Бронирование билетов](recipes/ticket-booking/overview.ru.md) — удержания, блокировки, очередь ожидания
+- [Сервис такси](recipes/ride-hailing/overview.ru.md) — поиск рядом, предложение заказа
+- [Подсказки в поиске](recipes/search-autocomplete/overview.ru.md) — префиксное дерево, обновление индекса
+- [Видеохостинг](recipes/video-platform/overview.ru.md) — конвейер обработки, адаптивный битрейт, CDN
 
 ## Проекты
 

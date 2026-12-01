@@ -67,3 +67,6 @@ Console.WriteLine(Base62.Encode(62)); // "10"
 - [Рецепт: файловое хранилище](../../recipes/file-storage/overview.ru.md)
 - [Рецепт: платёжная система](../../recipes/payment-system/overview.ru.md)
 - [Рецепт: бронирование билетов](../../recipes/ticket-booking/overview.ru.md)
+- [Рецепт: сервис такси](../../recipes/ride-hailing/overview.ru.md)
+- [Рецепт: подсказки в поиске](../../recipes/search-autocomplete/overview.ru.md)
+- [Рецепт: видеохостинг](../../recipes/video-platform/overview.ru.md)
