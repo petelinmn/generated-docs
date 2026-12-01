@@ -8,6 +8,7 @@
   - documents inside tracks/ have front matter whose `lang` matches the file suffix;
   - relative links point to existing files. Roadmaps (track overviews, root READMEs, PROGRESS.md)
     may link to materials that are not created yet; such links are reported as "planned";
+  - every <details> is closed, and headings have no tags (like `List<T>`) outside backticks;
   - the `levels` list in a material's overview matches the level files and code/ folders on disk.
 
 .EXAMPLE
@@ -108,6 +109,22 @@ foreach ($f in $files) {
 
     $isRoadmap = ($rel -match '^tracks[\\/][^\\/]+[\\/]overview\.(ru|en)\.md$') -or
                  ($rel -match '^(README(\.(ru|en))?|PROGRESS)\.md$')
+
+    # Both of these break the site build while GitHub renders the file without complaint.
+    $openDetails = 0
+    $strayClose = $false
+    foreach ($line in $doc.Prose) {
+        $text = $line -replace '(`+).+?\1', ''
+        foreach ($tag in [regex]::Matches($text, '</?details\b')) {
+            if ($tag.Value -eq '</details') { $openDetails-- } else { $openDetails++ }
+            if ($openDetails -lt 0) { $strayClose = $true; $openDetails = 0 }
+        }
+        if ($line -match '^#{1,6}\s' -and $text -match '(?<!\\)<[A-Za-z/!]') {
+            $problems.Add("$rel : tag outside backticks in heading: $line")
+        }
+    }
+    if ($openDetails -gt 0) { $problems.Add("$rel : $openDetails <details> not closed") }
+    if ($strayClose) { $problems.Add("$rel : </details> without an opening <details>") }
 
     foreach ($line in $doc.Prose) {
         $withoutInlineCode = $line -replace '`[^`]*`', ''
