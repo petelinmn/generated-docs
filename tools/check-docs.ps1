@@ -148,8 +148,17 @@ $levelFiles = @{
     2 = @('advanced.ru.md')
     3 = @('expert.ru.md')
     4 = @('quiz.ru.md', 'exercises.ru.md')
-    5 = @('code\examples')
-    6 = @('code\tests')
+    5 = @('code/examples')
+    6 = @('code/tests')
+}
+# code/ folder names follow the ecosystem (`examples` or `Examples`), and Linux paths are case-sensitive.
+function Test-LevelPath([string]$dir, [string]$name) {
+    foreach ($part in $name -split '/') {
+        $item = Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -eq $part } | Select-Object -First 1
+        if (-not $item) { return $false }
+        $dir = $item.FullName
+    }
+    return $true
 }
 $materials = 0
 foreach ($f in $files) {
@@ -165,7 +174,7 @@ foreach ($f in $files) {
     foreach ($level in 1..6) {
         $present = $true
         foreach ($name in $levelFiles[$level]) {
-            if (-not (Test-Path -LiteralPath (Join-Path $f.DirectoryName $name))) { $present = $false }
+            if (-not (Test-LevelPath $f.DirectoryName $name)) { $present = $false }
         }
         $isDeclared = $declared -contains $level
         if ($isDeclared -and -not $present) {

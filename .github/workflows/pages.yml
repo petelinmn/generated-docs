@@ -20,6 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Fails fast and names the file, unlike the site build.
+      - run: ./tools/check-docs.ps1
+        shell: pwsh
+
       - uses: actions/setup-node@v5
         with:
           node-version: 24
