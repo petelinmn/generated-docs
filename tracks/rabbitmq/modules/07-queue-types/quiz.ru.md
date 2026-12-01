@@ -7,8 +7,8 @@ doc: quiz
 slug: 07-queue-types
 part: 2
 tags: [rabbitmq, queue-types, quorum-queue, stream, delivery-limit]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: типы очередей
@@ -47,14 +47,14 @@ updated: 2026-11-25
 
 ## 3. 🟢 Что даёт quorum-очередь по сравнению с classic?
 
-- A) Приоритеты сообщений
+- A) Хранение только в памяти
 - B) Репликацию на основе консенсуса
 - C) Exclusive-режим
 - D) Меньше накладных расходов
 
 <details><summary>Ответ</summary>
 
-**B.** Приоритеты и exclusive у quorum не поддерживаются.
+**B.** Quorum реплицирует сообщения и всегда пишет их на диск; exclusive-режима у неё нет, а накладные расходы выше, чем у classic.
 → [Основы](basics.ru.md#три-типа-очередей)
 
 </details>
@@ -156,7 +156,7 @@ def on_msg(ch, m, p, body):
 
 <details><summary>Ответ</summary>
 
-В тесте `nack(requeue=True)` не увеличивал счётчик доставок: сообщение крутилось по кругу (582 доставки за 2 с) и в DLX не попадало. Используйте `reject(requeue=True)` (счётчик растёт) или `requeue=False` с DLX.
+В тесте `nack(requeue=True)` не увеличивал счётчик доставок: сообщение крутилось по кругу (30 доставок, пока тест не остановили) и в DLX не попадало. Используйте `reject(requeue=True)` (счётчик растёт) или `requeue=False` с DLX.
 → [Подвох 1](expert.ru.md#1-nackrequeuetrue-и-delivery-limit)
 
 </details>

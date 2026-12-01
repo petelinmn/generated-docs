@@ -8,8 +8,8 @@ slug: 07-queue-types
 part: 2
 tags: [rabbitmq, queue-types, quorum-queue, stream, classic-queue, delivery-limit, x-stream-offset]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Типы очередей: экспертный уровень
@@ -28,10 +28,11 @@ updated: 2026-11-24
 |---|---|---|---|---|
 | `x-queue-type` по умолчанию | да | нет | нет | да |
 | `durable=False` | отказ `541` (если не exclusive) | `541` | `541` | да |
-| `exclusive=True` | да | `406` | не проверялось | quorum — да |
-| `x-max-priority` | не проверялось | `406` | не проверялось | quorum — да |
-| `x-message-ttl` | да ([модуль 03](../03-queues-and-delivery/advanced.ru.md#ttl-сообщений)) | допустимо | не проверялось | classic, quorum — да |
-| DLX | да ([модуль 06](../06-dead-lettering-and-retries/basics.ru.md)) | да | не проверялось | classic, quorum — да |
+| `exclusive=True` | да | `406` | `406` | quorum, stream — да |
+| приоритеты сообщений | с `x-max-priority` | всегда, без аргумента (`x-max-priority` — `406`) | нет (`406`) | да |
+| `x-message-ttl` | да ([модуль 03](../03-queues-and-delivery/advanced.ru.md#ttl-сообщений)) | допустимо | `406` | да |
+| DLX | да ([модуль 06](../06-dead-lettering-and-retries/basics.ru.md)) | да | `406` | да |
+| `x-max-length` | да | да, лимит нестрогий | `406` | да |
 | `x-delivery-limit` | — | да (`reject`, обрыв) | — | да |
 | неразрушающее чтение, offset | нет | нет | да | да |
 | `auto_ack=True` | да | да | `406` | stream — да |
@@ -43,10 +44,9 @@ updated: 2026-11-24
 |---|---|---|
 | `x-queue-type` | `classic`/`quorum`/`stream` | да; неизвестное значение → `406` |
 | `x-delivery-limit` | quorum | да, см. [продвинутую теорию](advanced.ru.md#delivery-limit) |
-| `x-stream-offset` | при `basic_consume` на stream | `first`, `last`, `next`, число — да; `timestamp` — нет |
-| `x-max-length-bytes`, `x-stream-max-segment-size-bytes`, `x-max-age` (retention stream) | stream | не проверялись |
-
-> ⚠️ Проверить: аргументы хранения stream (`x-max-length-bytes`, `x-max-age`, `x-stream-max-segment-size-bytes`), лимиты длины quorum-очередей, поведение `x-overflow` и наличие у типов других `x-…` аргументов здесь не проверялись.
+| `x-stream-offset` | при `basic_consume` на stream | `first`, `last`, `next`, число, `datetime`, интервал — да |
+| `x-max-length-bytes`, `x-max-age` (единицы `Y M D h m s`), `x-stream-max-segment-size-bytes` (по умолчанию 500000000) | хранение stream | объявление — да, удаление по ним — нет |
+| `x-overflow` у quorum | `drop-head`, `reject-publish` | да, см. ниже |
 
 ### Коды ошибок объявления (проверено)
 
@@ -58,6 +58,20 @@ updated: 2026-11-24
 | смена типа | `406` | канал |
 | не-durable и не exclusive | `541` | соединение |
 
+### Переполнение quorum-очереди
+
+Лимит длины соблюдается не строго: при `x-max-length: 2` и `reject-publish` первые три публикации получили `ack`, следующие три — `nack`, в очереди осталось 3 сообщения. `reject-publish-dlx` документация для quorum не поддерживает, хотя объявление проходит: в тесте все шесть получили `ack`, в очереди осталось 2, а 4 ушли в DLX — не полагайтесь на это.
+
+### Возможности stream
+
+| Возможность | Суть | Источник |
+|---|---|---|
+| хранение (retention) | удаляются целые сегменты; один сегмент с сообщениями остаётся всегда; политика важнее аргументов | документация |
+| фильтрация | издатель ставит заголовок `x-stream-filter-value`, потребитель задаёт `x-stream-filter`; фильтр Блума даёт ложные срабатывания, поэтому фильтруйте и в клиенте | документация |
+| single active consumer | из группы активен один потребитель, порядок сохраняется | документация |
+| super stream | логический stream из нескольких партиций | документация |
+| `basic_get` | не поддерживается: `540 NOT_IMPLEMENTED` | проверено |
+
 ## Внутреннее устройство
 
 - **Classic** — очередь живёт на одном узле; при потере узла сообщения недоступны (и потеряны, если не persistent).
@@ -65,13 +79,13 @@ updated: 2026-11-24
 - **Stream** — журнал только на добавление; потребители читают по смещению, ack не удаляет сообщение (проверено), удаление идёт по политике хранения.
 - **Счётчик доставок** — свойство quorum-очереди: `x-delivery-count` в заголовках повторных доставок; `nack(requeue=True)` в тесте счётчик не увеличивал.
 
-> ⚠️ Проверить: детали Raft, репликации и формат чанков stream взяты из документации и здесь не проверялись.
+Устройство репликации (Raft) и чанков описано здесь по документации: на одном узле репликацию проверить нельзя.
 
 ## Подвохи
 
 ### 1. `nack(requeue=True)` и delivery limit
 
-Сообщение ходило по кругу 582 раза за 2 с и в DLX не попало (проверено). `reject(requeue=True)` — 4 доставки и DLX.
+Сообщение ходило по кругу 30 раз, пока тест не остановили, и в DLX не попало (проверено). `reject(requeue=True)` — 4 доставки и DLX.
 
 ### 2. Тип нельзя поменять
 
@@ -89,9 +103,9 @@ updated: 2026-11-24
 
 В тесте `last` вернул все шесть сообщений.
 
-### 6. Приоритеты и exclusive
+### 6. Приоритеты quorum без объявления
 
-У quorum не поддерживаются (`406`).
+`x-max-priority` у quorum даёт `406`, хотя приоритеты сообщений работают и без него. Возвращённое сообщение приоритет теряет (по документации).
 
 ### 7. Stream не удаляет по ack
 
@@ -102,7 +116,7 @@ updated: 2026-11-24
 | Выбор | Плюсы | Минусы |
 |---|---|---|
 | classic | быстро, просто | один узел, нет репликации |
-| quorum | сохранность при отказе узла | нет приоритетов и exclusive, больше накладных расходов |
+| quorum | сохранность при отказе узла | нет exclusive и не-durable, больше накладных расходов |
 | stream | повторное чтение, много потребителей | другая модель, нужны prefetch и политика хранения |
 | Kafka вместо stream | экосистема журналов | отдельная система |
 
@@ -166,7 +180,7 @@ Quorum реплицируется на основе консенсуса и пе
 
 <details><summary>8. Подвох: считает ли delivery limit `nack(requeue=True)`?</summary>
 
-В нашем тесте нет: 582 доставки без DLX. `reject(requeue=True)` и обрыв канала считаются.
+В нашем тесте нет: 30 доставки без DLX. `reject(requeue=True)` и обрыв канала считаются.
 
 → [Подвох 1](#1-nackrequeuetrue-и-delivery-limit)
 
@@ -208,7 +222,7 @@ Quorum — для задач, которые нельзя терять; stream �
 
 ```text
 x-queue-type  : classic (default) | quorum | stream
-quorum        : durable only; no exclusive / x-max-priority; x-delivery-limit counts reject, not nack
+quorum        : durable only; no exclusive; priorities without x-max-priority; x-delivery-limit counts reject, not nack
 stream        : durable; basic_qos required; no auto_ack; x-stream-offset first|last|next|N
 change type   : impossible (406) -> new queue + migrate
 ```

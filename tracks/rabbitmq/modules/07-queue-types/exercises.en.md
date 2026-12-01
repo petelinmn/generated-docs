@@ -7,8 +7,8 @@ doc: exercises
 slug: 07-queue-types
 part: 2
 tags: [rabbitmq, queue-types, quorum-queue, stream, delivery-limit]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Exercises: queue types
@@ -49,7 +49,25 @@ A channel-level error closes the channel, a `541` closes the whole connection.
 
 <details><summary>Solution</summary>
 
-See the table in the [basics](basics.en.md#limits-of-quorum-queues-and-streams) and the `try_declare` function: it opens a separate connection, declares the queue and prints `type(e).__name__` and the start of the error text.
+The errors are listed in the table in the [basics](basics.en.md#limits-of-quorum-queues-and-streams).
+
+```python
+def try_declare(name, durable=True, exclusive=False, **args):
+    c = pika.Connection(pika.ConnectionParameters("localhost"))   # a fresh connection per attempt
+    try:
+        c.channel().queue_declare(name, durable=durable, exclusive=exclusive, arguments=args)
+        print(name, "ok")
+    except Exception as e:
+        print(name, type(e).__name__, str(e)[:90])
+    finally:
+        if c.is_open:
+            c.close()
+
+quorum = {"x-queue-type": "quorum"}
+try_declare("a", exclusive=True, **quorum)
+try_declare("b", **quorum, **{"x-max-priority": 5})
+try_declare("c", durable=False, **quorum)
+```
 
 </details>
 
@@ -109,6 +127,6 @@ See the [advanced theory](advanced.en.md#stream-offsets).
 
 <details><summary>Solution</summary>
 
-Outputs from the check: `basic_get+reject(requeue): [(0, None, False), (1, 1, True), (2, 2, True), (3, 3, True)]`, `dead: 1`; `A get+nack: deliveries 8 dead 0`. The code is in the [advanced theory](advanced.en.md#delivery-limit).
+Outputs from the check: `basic_get+reject(requeue): [(0, None, False), (1, 1, True), (2, 2, True), (3, 3, True)]`, `dead: 1`; `get+nack: deliveries 8 dead 0`. The code is in the [advanced theory](advanced.en.md#delivery-limit).
 
 </details>

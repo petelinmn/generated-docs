@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue-types, classic-queue, quorum-queue, stream, delivery-limit]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -24,7 +24,7 @@ updated: 2026-12-01
 ## Ключевые идеи
 
 - **Тип задаётся при объявлении**; повторное объявление с другим типом — `406`.
-- **Quorum:** только durable (иначе `541`), нет `exclusive` и `x-max-priority` (`406`), есть `x-message-ttl` и DLX.
+- **Quorum:** только durable (иначе `541`), нет `exclusive`; есть приоритеты (без `x-max-priority`, с ним `406`), `x-message-ttl` и DLX.
 - **Stream:** чтение не удаляет сообщения; нужны `basic_qos` и ручной ack (`auto_ack` — `406`); `x-stream-offset`: `first`, `last`, `next`, число.
 - **`last` — это последний чанк**, а не последнее сообщение.
 - **Delivery limit (`x-delivery-limit`)** считает `reject(requeue=True)` и обрыв канала; **`nack(requeue=True)` в тесте не считался** — сообщение ходило по кругу.

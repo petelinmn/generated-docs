@@ -7,8 +7,8 @@ doc: exercises
 slug: 07-queue-types
 part: 2
 tags: [rabbitmq, queue-types, quorum-queue, stream, delivery-limit]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Упражнения: типы очередей
@@ -49,7 +49,25 @@ updated: 2026-11-24
 
 <details><summary>Решение</summary>
 
-См. таблицу в [основах](basics.ru.md#ограничения-quorum-очередей-и-stream) и функцию `try_declare`: она открывает отдельное соединение, объявляет очередь и печатает `type(e).__name__` и начало текста ошибки.
+Ошибки перечислены в таблице [основ](basics.ru.md#ограничения-quorum-очередей-и-stream).
+
+```python
+def try_declare(name, durable=True, exclusive=False, **args):
+    c = pika.Connection(pika.ConnectionParameters("localhost"))   # a fresh connection per attempt
+    try:
+        c.channel().queue_declare(name, durable=durable, exclusive=exclusive, arguments=args)
+        print(name, "ok")
+    except Exception as e:
+        print(name, type(e).__name__, str(e)[:90])
+    finally:
+        if c.is_open:
+            c.close()
+
+quorum = {"x-queue-type": "quorum"}
+try_declare("a", exclusive=True, **quorum)
+try_declare("b", **quorum, **{"x-max-priority": 5})
+try_declare("c", durable=False, **quorum)
+```
 
 </details>
 
@@ -109,6 +127,6 @@ stream re-read: ['e0', 'e1', 'e2', 'e3', 'e4', 'e5']
 
 <details><summary>Решение</summary>
 
-Выводы из проверки: `basic_get+reject(requeue): [(0, None, False), (1, 1, True), (2, 2, True), (3, 3, True)]`, `dead: 1`; `A get+nack: deliveries 8 dead 0`. Код — в [продвинутой теории](advanced.ru.md#delivery-limit).
+Выводы из проверки: `basic_get+reject(requeue): [(0, None, False), (1, 1, True), (2, 2, True), (3, 3, True)]`, `dead: 1`; `get+nack: deliveries 8 dead 0`. Код — в [продвинутой теории](advanced.ru.md#delivery-limit).
 
 </details>

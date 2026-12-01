@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue-types, classic-queue, quorum-queue, stream, delivery-limit]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
+status: verified
 updated: 2026-12-01
 ---
 
@@ -24,7 +24,7 @@ RabbitMQ 4.4 has three queue types, chosen by the `x-queue-type` argument: **cla
 ## Key ideas
 
 - **The type is set at declaration**; redeclaring with another type gives `406`.
-- **Quorum:** durable only (else `541`), no `exclusive` or `x-max-priority` (`406`), `x-message-ttl` and a DLX are allowed.
+- **Quorum:** durable only (otherwise `541`), no `exclusive`; it has priorities (without `x-max-priority`, with it `406`), `x-message-ttl` and DLX.
 - **Stream:** reading does not delete messages; it needs `basic_qos` and a manual ack (`auto_ack` — `406`); `x-stream-offset`: `first`, `last`, `next`, a number.
 - **`last` is the last chunk**, not the last message.
 - **The delivery limit (`x-delivery-limit`)** counts `reject(requeue=True)` and a channel crash; **`nack(requeue=True)` was not counted in the test** — the message went in circles.

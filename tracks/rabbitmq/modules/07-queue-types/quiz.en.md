@@ -7,8 +7,8 @@ doc: quiz
 slug: 07-queue-types
 part: 2
 tags: [rabbitmq, queue-types, quorum-queue, stream, delivery-limit]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Quiz: queue types
@@ -47,14 +47,14 @@ updated: 2026-11-25
 
 ## 3. 🟢 What does a quorum queue give over classic?
 
-- A) Message priorities
+- A) Storage in memory only
 - B) Consensus-based replication
 - C) Exclusive mode
 - D) Less overhead
 
 <details><summary>Answer</summary>
 
-**B.** Priorities and exclusive are not supported on quorum.
+**B.** A quorum queue replicates messages and always writes them to disk; it has no exclusive mode and costs more than a classic one.
 → [Basics](basics.en.md#three-queue-types)
 
 </details>
@@ -156,7 +156,7 @@ def on_msg(ch, m, p, body):
 
 <details><summary>Answer</summary>
 
-In the test `nack(requeue=True)` did not increase the delivery count: the message went round and round (582 deliveries in 2 s) and never reached the DLX. Use `reject(requeue=True)` (the count grows) or `requeue=False` with a DLX.
+In the test `nack(requeue=True)` did not increase the delivery count: the message went round and round (30 deliveries until the test was stopped) and never reached the DLX. Use `reject(requeue=True)` (the count grows) or `requeue=False` with a DLX.
 → [Gotcha 1](expert.en.md#1-nackrequeuetrue-and-the-delivery-limit)
 
 </details>

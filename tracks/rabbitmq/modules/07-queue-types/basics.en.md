@@ -8,8 +8,8 @@ slug: 07-queue-types
 part: 2
 tags: [rabbitmq, queue-types, classic-queue, quorum-queue, stream, x-queue-type]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Queue types: basics
@@ -22,7 +22,18 @@ updated: 2026-11-24
 
 ## How the code was verified
 
-All snippets were run against a real RabbitMQ 4.4.1 in Docker (one node) with pika 1.5.0; outputs are copied from the runs. `P()` opens a connection: `P = lambda: pika.Connection(pika.ConnectionParameters("localhost"))`; `ch` is the channel of the main connection. Properties that depend on several nodes (replication) were not verified here: see [module 08](../08-clustering/overview.en.md).
+All snippets ran against a real RabbitMQ 4.4.1 in Docker (one node) with pika 1.5.0; the outputs are copied from the runs. Properties that depend on several nodes (replication) were not tested here: see [module 08](../08-clustering/overview.en.md). The common setup: run it before the module's examples:
+
+```python
+import time
+import pika
+
+def P():
+    return pika.Connection(pika.ConnectionParameters("localhost"))
+
+conn = P()
+ch = conn.channel()                      # main channel used by the examples
+```
 
 ## Three queue types
 
@@ -38,6 +49,8 @@ The type is chosen at declaration by the argument `x-queue-type`; without it the
 ch.queue_declare("qc", durable=True)
 ch.queue_declare("qq", durable=True, arguments={"x-queue-type": "quorum"})
 ch.queue_declare("qs", durable=True, arguments={"x-queue-type": "stream"})
+for q in ("qc", "qq", "qs"):
+    print("declared", q, ch.queue_declare(q, passive=True).method.message_count)
 ```
 
 ```text
@@ -49,9 +62,9 @@ declared qs 0
 `rabbitmqctl list_queues name type` shows the types:
 
 ```text
-plain	classic
-qq-ttl	quorum
-s	stream
+qc	classic
+qq	quorum
+qs	stream
 ```
 
 ## Limits of quorum queues and streams
@@ -75,9 +88,34 @@ You cannot change a queue's type: create a new one and move the messages.
 In a stream messages are **not deleted** on reading: a consumer reads the log from a chosen position (offset), and an ack only moves its own position. This differs from an ordinary queue, where an ack deletes the message.
 
 ```python
-# publish e0..e4, then read from the start
-x.basic_qos(prefetch_count=10)                       # mandatory for streams
-x.basic_consume("qs", cb, arguments={"x-stream-offset": "first"})
+ch.queue_declare("qs", durable=True, arguments={"x-queue-type": "stream"})
+
+def publish(*bodies):
+    for body in bodies:
+        ch.basic_publish("", "qs", body.encode())
+    time.sleep(0.5)
+
+def reader(offset):
+    x = conn.channel()
+    x.basic_qos(prefetch_count=10)                   # mandatory for streams
+    got = []
+    def cb(c, m, p, body):
+        got.append(body.decode())
+        c.basic_ack(m.delivery_tag)
+    x.basic_consume("qs", cb, arguments={"x-stream-offset": offset})
+    time.sleep(0.7)
+    return x, got
+
+publish("e0", "e1", "e2", "e3", "e4")
+a, first = reader("first")
+print("stream first:", first)
+b, nxt = reader("next")
+publish("e5")
+print("stream next:", nxt, "| first consumer now:", first)
+c, again = reader("first")
+print("stream re-read:", again)
+for x in (a, b, c):
+    x.close()
 ```
 
 ```text
@@ -104,7 +142,7 @@ stream re-read: ['e0', 'e1', 'e2', 'e3', 'e4', 'e5']
 - ❌ Trying to change an existing queue's type → ✅ create a new one (`406`).
 - ❌ Expecting a stream read to delete the message → ✅ the log keeps them per its retention policy.
 - ❌ Reading a stream without `prefetch_count` or with `auto_ack` → ✅ set prefetch and ack.
-- ❌ `x-max-priority` on a quorum queue → ✅ not every type supports priorities.
+- ❌ Declaring a quorum queue with `x-max-priority` → ✅ it has priorities without the argument, and with it the declaration is rejected (`406`).
 
 ## Related materials
 

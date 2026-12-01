@@ -8,8 +8,8 @@ slug: 07-queue-types
 part: 2
 tags: [rabbitmq, queue-types, classic-queue, quorum-queue, stream, x-queue-type]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Типы очередей: основы
@@ -22,7 +22,18 @@ updated: 2026-11-24
 
 ## Как проверялся код
 
-Все фрагменты запускались на настоящем RabbitMQ 4.4.1 в Docker (один узел) с pika 1.5.0; выводы скопированы из запусков. `P()` открывает соединение: `P = lambda: pika.Connection(pika.ConnectionParameters("localhost"))`; `ch` — канал основного соединения. Свойства, зависящие от нескольких узлов (репликация), здесь не проверялись: см. [модуль 08](../08-clustering/overview.ru.md).
+Все фрагменты запускались на настоящем RabbitMQ 4.4.1 в Docker (один узел) с pika 1.5.0; выводы скопированы из запусков. Свойства, зависящие от нескольких узлов (репликация), здесь не проверялись: см. [модуль 08](../08-clustering/overview.ru.md). Общая заготовка — выполните её перед примерами модуля:
+
+```python
+import time
+import pika
+
+def P():
+    return pika.Connection(pika.ConnectionParameters("localhost"))
+
+conn = P()
+ch = conn.channel()                      # main channel used by the examples
+```
 
 ## Три типа очередей
 
@@ -38,6 +49,8 @@ updated: 2026-11-24
 ch.queue_declare("qc", durable=True)
 ch.queue_declare("qq", durable=True, arguments={"x-queue-type": "quorum"})
 ch.queue_declare("qs", durable=True, arguments={"x-queue-type": "stream"})
+for q in ("qc", "qq", "qs"):
+    print("declared", q, ch.queue_declare(q, passive=True).method.message_count)
 ```
 
 ```text
@@ -49,9 +62,9 @@ declared qs 0
 Список типов показывает `rabbitmqctl list_queues name type`:
 
 ```text
-plain	classic
-qq-ttl	quorum
-s	stream
+qc	classic
+qq	quorum
+qs	stream
 ```
 
 ## Ограничения quorum-очередей и stream
@@ -75,9 +88,34 @@ s	stream
 В stream сообщения **не удаляются** при чтении: потребитель читает журнал с выбранной позиции (offset), а подтверждение лишь двигает его собственную позицию. Это отличие от обычной очереди, где ack удаляет сообщение.
 
 ```python
-# publish e0..e4, then read from the start
-x.basic_qos(prefetch_count=10)                       # mandatory for streams
-x.basic_consume("qs", cb, arguments={"x-stream-offset": "first"})
+ch.queue_declare("qs", durable=True, arguments={"x-queue-type": "stream"})
+
+def publish(*bodies):
+    for body in bodies:
+        ch.basic_publish("", "qs", body.encode())
+    time.sleep(0.5)
+
+def reader(offset):
+    x = conn.channel()
+    x.basic_qos(prefetch_count=10)                   # mandatory for streams
+    got = []
+    def cb(c, m, p, body):
+        got.append(body.decode())
+        c.basic_ack(m.delivery_tag)
+    x.basic_consume("qs", cb, arguments={"x-stream-offset": offset})
+    time.sleep(0.7)
+    return x, got
+
+publish("e0", "e1", "e2", "e3", "e4")
+a, first = reader("first")
+print("stream first:", first)
+b, nxt = reader("next")
+publish("e5")
+print("stream next:", nxt, "| first consumer now:", first)
+c, again = reader("first")
+print("stream re-read:", again)
+for x in (a, b, c):
+    x.close()
 ```
 
 ```text
@@ -104,7 +142,7 @@ stream re-read: ['e0', 'e1', 'e2', 'e3', 'e4', 'e5']
 - ❌ Пытаться сменить тип существующей очереди → ✅ создать новую (`406`).
 - ❌ Ждать, что чтение из stream удалит сообщение → ✅ журнал хранит их по политике хранения.
 - ❌ Читать stream без `prefetch_count` или с `auto_ack` → ✅ задать prefetch и подтверждать.
-- ❌ `x-max-priority` у quorum → ✅ приоритеты поддерживают не все типы.
+- ❌ Объявлять quorum-очередь с `x-max-priority` → ✅ приоритеты у неё есть и без аргумента, а с ним объявление отклоняется (`406`).
 
 ## Связанные материалы
 
