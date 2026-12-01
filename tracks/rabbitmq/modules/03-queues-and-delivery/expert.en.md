@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, queue, policy, acknowledgement, prefetch, consumer-timeout, redelivery, durability]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Queues and delivery: expert
@@ -66,7 +66,7 @@ Policies can be changed without redeclaring queues, which is why they are prefer
 
 ### Observed server defaults
 
-`consumer_timeout` is 1 800 000 ms (30 minutes): a delivery not acknowledged within it closes the channel with `PRECONDITION_FAILED` (the documented behaviour; the default value was read from the broker, the closing was not tested here).
+`consumer_timeout` is 1 800 000 ms (30 minutes). Since 4.3 the acknowledgement timeout applies to quorum queues only; it can also be set with the `x-consumer-timeout` argument (a classic queue rejects that argument with 406). Verified with a 2000 ms timeout: the consumer was cancelled, the message returned to the queue and the channel stayed open. According to the documentation the channel is closed with `PRECONDITION_FAILED` only when the client does not support consumer cancel notifications.
 
 ## Internals
 
@@ -75,7 +75,7 @@ Policies can be changed without redeclaring queues, which is why they are prefer
 - **Per-message TTL is enforced at the head.** The queue checks the head message, so an expired message behind a live one stays counted until it reaches the head (tested: 2 messages after 0.8 s).
 - **Persistence is two decisions:** the queue's durability and the message's `delivery_mode`; both are needed.
 
-> ⚠️ Verify: the exact semantics of the `global` flag of `basic_qos`, the closing behaviour at `consumer_timeout`, and details of persistence in each queue type were not tested here.
+The `global` flag of `basic_qos` (a limit shared by the channel) is deprecated and disabled by default since 4.3. The client gets no error: a 4.4.1 broker logged ``Feature `global_qos` is deprecated``, the channel stayed open and `prefetch_count=1` applied to each consumer separately — two consumers got one message each.
 
 ## Gotchas
 

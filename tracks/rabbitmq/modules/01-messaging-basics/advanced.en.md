@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, amqp, message-properties, connection-parameters, heartbeat, virtual-host]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Messaging and the AMQP model: advanced
@@ -25,12 +25,19 @@ Builds on the [basic theory](basics.en.md). All outputs come from a real RabbitM
 A message has a body (bytes the broker never looks at) and **properties**, standard metadata carried with it:
 
 ```python
+ch.queue_declare("props", durable=True)
 props = pika.BasicProperties(
     content_type="application/json", content_encoding="utf-8",
     delivery_mode=pika.DeliveryMode.Persistent, message_id="m-1", correlation_id="c-1",
     reply_to="replies", type="order.created", app_id="shop", timestamp=1700000000,
     priority=3, headers={"retries": 2, "src": "web"})
 ch.basic_publish("", "props", json.dumps({"id": 7}).encode(), props)
+time.sleep(0.3)                          # publishing is asynchronous
+m, p, body = ch.basic_get("props", auto_ack=True)
+print(body)
+print({name: getattr(p, name) for name in (
+    "content_type", "content_encoding", "delivery_mode", "message_id", "correlation_id",
+    "reply_to", "type", "app_id", "timestamp", "priority", "headers", "expiration", "user_id")})
 ```
 
 What the consumer received:
@@ -63,7 +70,18 @@ The broker treats the body as opaque. Agree on a format (JSON with `content_type
 params = pika.ConnectionParameters(
     "localhost", virtual_host="/",
     credentials=pika.PlainCredentials("guest", "guest"), heartbeat=30)
-conn = pika.Connection(params)
+pika.Connection(params).close()
+
+def attempt(label, **kw):
+    try:
+        pika.Connection(pika.ConnectionParameters(**kw))
+    except pika.exceptions.AMQPConnectionError as e:
+        detail = f" {e}" if str(e) else ""
+        print(f"{label}: {type(e).__name__}{detail}")
+
+attempt("bad login", host="localhost", credentials=pika.PlainCredentials("guest", "wrong"))
+attempt("no broker", host="localhost", port=5999)
+attempt("bad vhost", host="localhost", virtual_host="nope")
 ```
 
 - **`virtual_host`** — a namespace of exchanges, queues and permissions; one broker can host many. The default is `/`.
@@ -83,6 +101,8 @@ Authentication failure (403) and a missing virtual host (530) are different prob
 `basic_publish` does not wait for the broker. A mistake is reported later, by closing the channel:
 
 ```python
+ch.queue_declare("uid", durable=True)
+ch2 = conn.channel()
 ch2.basic_publish("", "uid", b"x", pika.BasicProperties(user_id="someone"))   # connected as guest
 time.sleep(0.5)
 print("ch2 closed:", ch2.is_closed)
@@ -104,7 +124,7 @@ The call itself returned normally. Do not treat "no exception" as "accepted": wa
 
 `pika.Connection` is thread-safe: several threads may call `basic_publish` at once, and consumer callbacks run on a worker thread per channel, one message at a time, in order. A slow callback does not stall heartbeats (the old `BlockingConnection` had that problem). Still keep a channel to one purpose, because a channel-level error kills everything on it.
 
-> ⚠️ Verify: automatic reconnection and consumer recovery for `pika.Connection` were not examined; assume you must reconnect and re-declare topology yourself after a connection loss.
+`pika.Connection` does not reconnect by itself: after a `docker restart` of the broker the connection and channel stayed closed and the queue had no consumers. Reconnecting, redeclaring the topology and subscribing again is the application's job.
 
 ## Best practices
 

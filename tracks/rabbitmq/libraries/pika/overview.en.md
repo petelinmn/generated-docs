@@ -19,6 +19,8 @@ updated: 2026-12-01
 
 > An AMQP 0-9-1 client for Python. In version 1.5.0 `BlockingConnection` is deprecated: a thread-safe `Connection` has appeared next to it.
 
+> The track modules use `pika.Connection`, the new thread-safe class (the same as `pika.adapters.thread_safe_connection.Connection`). This page uses `BlockingConnection`: most existing code has it and its synchronous confirms are convenient, but it is deprecated, so install `pika<2`.
+
 ## Key ideas
 
 - `BlockingConnection` is simple but does everything on your thread: a slow handler stops heartbeats.

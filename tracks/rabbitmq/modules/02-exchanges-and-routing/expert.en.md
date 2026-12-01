@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, exchange, routing-key, topic-exchange, headers-exchange, alternate-exchange, mandatory]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Exchanges and routing: expert
@@ -32,7 +32,7 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. Behav
 | `topic` | dotted words; `*` one word, `#` zero or more | used | yes |
 | `headers` | headers table plus `x-match` | ignored | yes (`all`, `any`) |
 
-> ⚠️ Verify: the documentation also describes `x-match` values `all-with-x` and `any-with-x` (headers starting with `x-` taken into account), and a default of `all` when `x-match` is absent; these were not tested here.
+Without `x-match` the mode is `all`. In `all` and `any` modes headers starting with `x-` are ignored; `all-with-x` and `any-with-x` take them into account too. Verified: with a binding of `a=1, x-b=2`, `all-with-x` let through only the message with both headers, while `all` also let through a message with just `a=1`.
 
 ### Declare options (`exchange_declare`)
 
@@ -59,11 +59,9 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. Behav
 ## Internals
 
 - **Routing is a lookup by binding.** For `direct` and `topic` the broker evaluates the key against the exchange's binding table; a queue appears at most once in the result set, which is why several matching bindings still yield one copy.
-- **A message is not copied per queue by value on the wire.** The producer sends it once; the broker places a reference into each target queue (the effect you see is one delivery per queue).
+- **The producer sends a message once**, and each matching queue gets its own delivery. Large classic queue messages live in the vhost's shared store, which saves space when they go to several queues; small ones are written to each queue's own store.
 - **The default exchange is implicit:** the broker treats every queue as bound by name, which is why it cannot be deleted or re-bound.
 - **Alternate exchange chains** (an alternate exchange with its own alternate) are possible; the unroutable message ends at the last exchange that cannot route it.
-
-> ⚠️ Verify: the claim that messages are stored once and referenced by queues describes classic storage design and was not examined here; treat it as background.
 
 ## Gotchas
 

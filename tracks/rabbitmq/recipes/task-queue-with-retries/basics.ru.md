@@ -18,6 +18,8 @@ updated: 2026-12-01
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+> В модулях трека используется `pika.Connection` — новый потокобезопасный класс (то же самое, что `pika.adapters.thread_safe_connection.Connection`). Здесь взят `BlockingConnection`: он встречается в большинстве существующего кода и в нём удобны синхронные подтверждения, но объявлен устаревшим, поэтому ставьте `pika<2`.
+
 ```mermaid
 flowchart LR
   P[producer] --> T[tasks]

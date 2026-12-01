@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, amqp, message-properties, connection-parameters, heartbeat, virtual-host]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Обмен сообщениями и модель AMQP: продвинутый уровень
@@ -25,12 +25,19 @@ updated: 2026-11-24
 У сообщения есть тело (байты, в которые брокер не заглядывает) и **свойства** (properties) — стандартные метаданные, которые едут вместе с ним:
 
 ```python
+ch.queue_declare("props", durable=True)
 props = pika.BasicProperties(
     content_type="application/json", content_encoding="utf-8",
     delivery_mode=pika.DeliveryMode.Persistent, message_id="m-1", correlation_id="c-1",
     reply_to="replies", type="order.created", app_id="shop", timestamp=1700000000,
     priority=3, headers={"retries": 2, "src": "web"})
 ch.basic_publish("", "props", json.dumps({"id": 7}).encode(), props)
+time.sleep(0.3)                          # publishing is asynchronous
+m, p, body = ch.basic_get("props", auto_ack=True)
+print(body)
+print({name: getattr(p, name) for name in (
+    "content_type", "content_encoding", "delivery_mode", "message_id", "correlation_id",
+    "reply_to", "type", "app_id", "timestamp", "priority", "headers", "expiration", "user_id")})
 ```
 
 Что получил потребитель:
@@ -63,7 +70,18 @@ b'{"id": 7}'
 params = pika.ConnectionParameters(
     "localhost", virtual_host="/",
     credentials=pika.PlainCredentials("guest", "guest"), heartbeat=30)
-conn = pika.Connection(params)
+pika.Connection(params).close()
+
+def attempt(label, **kw):
+    try:
+        pika.Connection(pika.ConnectionParameters(**kw))
+    except pika.exceptions.AMQPConnectionError as e:
+        detail = f" {e}" if str(e) else ""
+        print(f"{label}: {type(e).__name__}{detail}")
+
+attempt("bad login", host="localhost", credentials=pika.PlainCredentials("guest", "wrong"))
+attempt("no broker", host="localhost", port=5999)
+attempt("bad vhost", host="localhost", virtual_host="nope")
 ```
 
 - **`virtual_host`** — пространство имён обменников, очередей и прав; на одном брокере их может быть много. По умолчанию `/`.
@@ -83,6 +101,8 @@ bad vhost: ProbableAccessDeniedError ConnectionClosedByBroker: (530) 'NOT_ALLOWE
 `basic_publish` не ждёт брокера. Ошибка сообщается позже закрытием канала:
 
 ```python
+ch.queue_declare("uid", durable=True)
+ch2 = conn.channel()
 ch2.basic_publish("", "uid", b"x", pika.BasicProperties(user_id="someone"))   # connected as guest
 time.sleep(0.5)
 print("ch2 closed:", ch2.is_closed)
@@ -104,7 +124,7 @@ ch2 closed: True
 
 `pika.Connection` потокобезопасно: несколько потоков могут вызывать `basic_publish` одновременно, а обработчики потребителей выполняются в рабочем потоке на канал — по одному сообщению, по порядку. Медленный обработчик не останавливает heartbeat (у старого `BlockingConnection` такая проблема была). Всё равно держите канал для одной цели: ошибка на уровне канала убивает всё, что на нём было.
 
-> ⚠️ Проверить: автоматическое переподключение и восстановление потребителей у `pika.Connection` не исследовались; считайте, что после потери соединения переподключаться и заново объявлять топологию нужно самим.
+`pika.Connection` не переподключается сам: после `docker restart` брокера соединение и канал остались закрытыми, а у очереди не было потребителей. Переподключаться, заново объявлять топологию и подписываться нужно приложению.
 
 ## Лучшие практики
 

@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, redelivery, persistent-message]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Queues and delivery: basics
@@ -23,6 +23,22 @@ updated: 2026-11-24
 ## How the code was checked
 
 All code ran against a real RabbitMQ 4.4.1 in Docker with pika 1.5.0; outputs are copied from the runs. Helpers used below: `ch` is a channel, `count(q)` waits 0.3 s and returns the number of ready messages of `q` by a passive declare, `fresh(q, **kw)` deletes and redeclares a durable queue.
+
+```python
+import time
+import pika
+
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
+
+def count(q):                      # ready messages, after a short pause
+    time.sleep(0.3)
+    return ch.queue_declare(q, passive=True).method.message_count
+
+def fresh(q, **kw):                # delete and declare again, durable
+    ch.queue_delete(q)
+    ch.queue_declare(q, durable=True, **kw)
+```
 
 ## Ack, nack, reject
 
@@ -106,10 +122,16 @@ A broker restart (tested with `docker restart`) wipes what is not persisted:
 | a message in it | only if persistent (`delivery_mode=2`) |
 
 ```python
-ch.queue_declare("dur", durable=True)
+fresh("dur")
 ch.basic_publish("", "dur", b"transient")
 ch.basic_publish("", "dur", b"persistent", pika.BasicProperties(delivery_mode=pika.DeliveryMode.Persistent))
-# docker restart rabbit
+print("before restart:", count("dur"))
+
+input("run `docker restart rabbit`, wait for the broker, press Enter ")
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
+print("after restart:", count("dur"))
+print([ch.basic_get("dur", auto_ack=True)[2]])
 ```
 
 ```text

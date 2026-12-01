@@ -18,6 +18,8 @@ updated: 2026-12-01
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
+> The track modules use `pika.Connection`, the new thread-safe class (the same as `pika.adapters.thread_safe_connection.Connection`). This page uses `BlockingConnection`: most existing code has it and its synchronous confirms are convenient, but it is deprecated, so install `pika<2`.
+
 ```mermaid
 sequenceDiagram
   Client->>rpc.square: request (reply_to, correlation_id)

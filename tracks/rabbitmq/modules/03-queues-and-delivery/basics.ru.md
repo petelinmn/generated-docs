@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, redelivery, persistent-message]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Очереди и доставка: основы
@@ -23,6 +23,22 @@ updated: 2026-11-24
 ## Как проверялся код
 
 Весь код запускался на настоящем RabbitMQ 4.4.1 в Docker с pika 1.5.0; выводы скопированы из запусков. Помощники ниже: `ch` — канал, `count(q)` ждёт 0,3 с и возвращает число готовых сообщений `q` пассивным объявлением, `fresh(q, **kw)` удаляет и заново объявляет durable-очередь.
+
+```python
+import time
+import pika
+
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
+
+def count(q):                      # ready messages, after a short pause
+    time.sleep(0.3)
+    return ch.queue_declare(q, passive=True).method.message_count
+
+def fresh(q, **kw):                # delete and declare again, durable
+    ch.queue_delete(q)
+    ch.queue_declare(q, durable=True, **kw)
+```
 
 ## Ack, nack, reject
 
@@ -106,10 +122,16 @@ A подписался первым, ему сразу отдали всё, и �
 | сообщение в ней | только если persistent (`delivery_mode=2`) |
 
 ```python
-ch.queue_declare("dur", durable=True)
+fresh("dur")
 ch.basic_publish("", "dur", b"transient")
 ch.basic_publish("", "dur", b"persistent", pika.BasicProperties(delivery_mode=pika.DeliveryMode.Persistent))
-# docker restart rabbit
+print("before restart:", count("dur"))
+
+input("run `docker restart rabbit`, wait for the broker, press Enter ")
+conn = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = conn.channel()
+print("after restart:", count("dur"))
+print([ch.basic_get("dur", auto_ack=True)[2]])
 ```
 
 ```text

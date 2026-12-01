@@ -8,7 +8,7 @@ slug: 01-messaging-basics
 part: 1
 tags: [rabbitmq, amqp, queue, message-properties, pika]
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Exercises: messaging and the AMQP model
@@ -104,7 +104,10 @@ def publish_json(ch, queue, obj, message_id):
     ch.basic_publish("", queue, json.dumps(obj).encode(), pika.BasicProperties(
         content_type="application/json", delivery_mode=pika.DeliveryMode.Persistent, message_id=message_id))
 
-# receive
+conn, ch = open_channel()
+ch.queue_declare("ex3", durable=True)
+publish_json(ch, "ex3", {"id": 7}, "m-1")
+time.sleep(0.3)
 m, p, b = ch.basic_get("ex3", auto_ack=True)
 print(json.loads(b), p.content_type, p.delivery_mode, p.message_id)
 ```
@@ -134,6 +137,11 @@ def queue_exists(conn, name):
     except pika.exceptions.ChannelClosedByBroker as e:
         assert e.reply_code == 404
         return False
+
+conn, ch = open_channel()
+ch.queue_declare("ex4", durable=True)
+print(queue_exists(conn, "ex4"), queue_exists(conn, "no-such-queue"))
+print(conn.is_open)
 ```
 
 </details>

@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, exchange, mandatory, alternate-exchange, unroutable-messages, exchange-binding]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Обменники и маршрутизация: продвинутый уровень
@@ -25,6 +25,7 @@ updated: 2026-11-24
 Сообщение, не подошедшее ни одной привязке, отбрасывается без ошибки. Если терять его нельзя, публикуйте с `mandatory=True`: тогда брокер **вернёт** сообщение издателю через `basic.return`. В pika зарегистрируйте обработчик возврата:
 
 ```python
+ch.exchange_declare("d", exchange_type="direct")
 returns = []
 ch.add_on_return_callback(lambda c, m, p, b: returns.append((m.reply_code, m.reply_text, m.routing_key, b)))
 ch.basic_publish("d", "nokey", b"x", mandatory=True)

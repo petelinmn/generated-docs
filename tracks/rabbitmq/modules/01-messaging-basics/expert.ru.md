@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, amqp, delivery-tag, channel-max, frame-max, heartbeat, default-exchange]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Обмен сообщениями и модель AMQP: экспертный уровень
@@ -30,7 +30,7 @@ updated: 2026-11-24
 | `channel_max` | 256 |
 | `frame_max` | 131 072 байта |
 | `heartbeat` | 60 с |
-| `consumer_timeout` | 1 800 000 мс (30 мин) |
+| `consumer_timeout` | 1 800 000 мс (30 мин); с 4.3 действует только для quorum-очередей |
 | `default_vhost` / `default_user` | `/` / `guest` (с тегом `administrator`) |
 
 ### Слушатели в образе

@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, queue, message-ttl, queue-length-limit, overflow, exclusive-queue, auto-delete-queue, queue-expiry]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Очереди и доставка: продвинутый уровень
@@ -77,7 +77,11 @@ print([ch.basic_get("cap2", auto_ack=True)[2] for _ in range(2)])
 ```python
 ch.queue_declare("idle", durable=True, arguments={"x-expires": 500})
 time.sleep(1.0)
-ch.queue_declare("idle", passive=True)     # ChannelClosedByBroker 404
+try:
+    ch.queue_declare("idle", passive=True)
+except pika.exceptions.ChannelClosedByBroker as e:
+    print("x-expires:", type(e).__name__, e.reply_code)
+ch = conn.channel()                      # the failed channel is gone
 ```
 
 ```text

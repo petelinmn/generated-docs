@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, amqp, message-broker, queue, exchange, binding, channel, acknowledgement]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Messaging and the AMQP model: basics
@@ -114,6 +114,8 @@ def on_message(ch_, method, props, body):
     got.put(body)
     ch_.basic_ack(method.delivery_tag)
 
+for body in (b"one", b"two"):
+    ch.basic_publish("", "hello", body)
 tag = ch.basic_consume("hello", on_message)
 print("consumed:", [got.get(timeout=5), got.get(timeout=5)])
 ch.basic_cancel(tag)

@@ -9,7 +9,7 @@ part: 1
 tags: [rabbitmq, exchange, mandatory, alternate-exchange, unroutable-messages, exchange-binding]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 
 # Exchanges and routing: advanced
@@ -25,6 +25,7 @@ Builds on the [basic theory](basics.en.md) (same helpers `drain` and `setup`). A
 A message that matches no binding is dropped without an error. If losing it is unacceptable, publish with `mandatory=True`: the broker then **returns** the message to the publisher with `basic.return`. In pika, register a return callback:
 
 ```python
+ch.exchange_declare("d", exchange_type="direct")
 returns = []
 ch.add_on_return_callback(lambda c, m, p, b: returns.append((m.reply_code, m.reply_text, m.routing_key, b)))
 ch.basic_publish("d", "nokey", b"x", mandatory=True)
