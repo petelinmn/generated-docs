@@ -106,7 +106,7 @@ A second `Wait(0)` on a held `SemaphoreSlim(1,1)` returns `false` even on the sa
 
 You cannot count on the earlier arrival passing first. For ordering use a queue ([`Channel<T>`](../18-concurrency/advanced.en.md)) or a limiter with `OldestFirst`.
 
-### Lazy<Task<T>> caches the failure
+### `Lazy<Task<T>>` caches the failure
 
 The second access returns the same faulted task and the factory does not run (there is a test).
 

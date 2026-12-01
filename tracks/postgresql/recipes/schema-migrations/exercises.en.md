@@ -93,3 +93,5 @@ UPDATE products SET price = 500 WHERE id = 1;        -- old code
 UPDATE products SET price_cents = 700 WHERE id = 2;  -- new code
 SELECT id, price, price_cents FROM products WHERE id IN (1, 2) ORDER BY id;
 ```
+
+</details>

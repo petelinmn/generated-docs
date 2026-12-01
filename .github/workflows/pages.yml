@@ -18,16 +18,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - run: npm ci
 
       - run: npm run docs:build
+        env:
+          # Headroom: the build ran out of the default heap (about 4 GB) before metaChunk was enabled.
+          NODE_OPTIONS: --max-old-space-size=6144
 
       - uses: actions/configure-pages@v5
 

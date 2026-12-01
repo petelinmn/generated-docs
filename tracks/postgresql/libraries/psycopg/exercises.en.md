@@ -96,3 +96,5 @@ def run_serializable(dsn, work, attempts=3):
 print(run_serializable(os.environ["DATABASE_URL"],
                        lambda c: c.execute("SELECT count(*) FROM items").fetchone()[0]))
 ```
+
+</details>

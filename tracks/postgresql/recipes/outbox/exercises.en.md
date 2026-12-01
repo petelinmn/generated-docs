@@ -84,3 +84,5 @@ DELETE FROM outbox WHERE id IN (
     ORDER BY id LIMIT 1000
 );
 ```
+
+</details>

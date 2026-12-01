@@ -86,3 +86,5 @@ A partial index with the same predicate.
 CREATE INDEX posts_sevens ON posts (created_at DESC, id DESC) WHERE title LIKE '%7';
 SELECT id, title FROM posts WHERE title LIKE '%7' ORDER BY created_at DESC, id DESC LIMIT 3;
 ```
+
+</details>

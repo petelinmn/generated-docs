@@ -103,6 +103,9 @@ export default withMermaid(
     title: 'Generated Docs',
     description: 'Knowledge base for learning technologies / База знаний для изучения технологий',
     base,
+    // Keep site data (all sidebars, page hashes) in one shared script instead of every HTML file:
+    // without this the site exceeds the 1 GB GitHub Pages limit.
+    metaChunk: true,
     cleanUrls: true,
     lastUpdated: false,
     // Roadmaps intentionally link to materials that are not created yet; code/ and src/ are folders.

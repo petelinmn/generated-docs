@@ -81,3 +81,5 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA s TO app_rights;
 CREATE ROLE app_blue LOGIN PASSWORD 'b' IN ROLE app_rights;
 CREATE ROLE app_green LOGIN PASSWORD 'g' IN ROLE app_rights;
 ```
+
+</details>

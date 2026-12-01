@@ -123,3 +123,5 @@ FROM pg_stat_user_tables
 WHERE n_dead_tup > 0.1 * greatest(n_live_tup, 1)
 ORDER BY n_dead_tup DESC;
 ```
+
+</details>

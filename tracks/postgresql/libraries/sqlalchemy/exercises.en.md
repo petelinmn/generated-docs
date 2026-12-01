@@ -79,3 +79,5 @@ with Session(engine) as s, s.begin():
 with Session(engine) as s:
     print(s.scalars(select(Author.name).where(~Author.books.any()).order_by(Author.name)).all())
 ```
+
+</details>
