@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import { localeSearchIndex } from './search.mts'
 import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
 
 const tracks = listTracks()
@@ -124,7 +125,7 @@ export default withMermaid(
       'tracks/**/projects/*/src/**',
     ],
     rewrites,
-    vite: { plugins: [summaryCodeSpans()] },
+    vite: { plugins: [summaryCodeSpans(), localeSearchIndex()] },
     markdown: {
       // Same heading ids as on GitHub, so `file.md#anchor` links work both there and on the site.
       anchor: {
