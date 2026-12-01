@@ -8,8 +8,8 @@ slug: 09-monitoring
 part: 2
 tags: [rabbitmq, monitoring, management-api, prometheus, alarms, rabbitmq-diagnostics, health-check]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Monitoring and operations: expert
@@ -31,9 +31,10 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 | `GET /api/connections` | connections; `client_properties`, `state` | yes |
 | `GET /api/channels` | channels; `prefetch_count`, `messages_unacknowledged` | yes |
 | `GET /api/consumers` | consumers; `queue`, `prefetch_count`, `ack_required` | yes |
-| `GET /api/nodes` | nodes: memory, disk, alarm flags | invoked |
+| `GET /api/nodes` | nodes: memory, disk, alarm flags | yes |
 | `GET /api/health/checks/alarms` | `200 ok` or `503` with the list of alarms | yes |
-| other `GET /api/health/checks/*`, `/api/definitions`, `/api/vhosts`, `/api/users` | checks, definitions export | not tested |
+| `GET /api/health/checks/` + `local-alarms`, `virtual-hosts`, `node-is-quorum-critical`, `ready-to-serve-clients` | separate health checks | answered `200` |
+| `GET /api/definitions` | export of definitions | answered `200` |
 
 The vhost name `/` is encoded as `%2F`.
 
@@ -42,11 +43,11 @@ The vhost name `/` is encoded as `%2F`.
 | Command | Purpose | Verified |
 |---|---|---|
 | `rabbitmqctl list_queues name messages_ready messages_unacknowledged consumers` | queue summary | yes |
-| `rabbitmqctl list_connections` / `list_channels` / `list_consumers` | who is connected | not tested |
+| `rabbitmqctl list_connections` / `list_channels` / `list_consumers` | who is connected | yes |
 | `rabbitmqctl set_vm_memory_high_watermark <fraction>` / `absolute <size>` | memory threshold | yes |
 | `rabbitmq-diagnostics check_running` | the node is running | yes |
 | `rabbitmq-diagnostics check_local_alarms` | **deprecated, does nothing** in 4.4.1 | yes |
-| `rabbitmq-diagnostics status`, `memory_breakdown`, `ping` | state and memory breakdown | not tested |
+| `rabbitmq-diagnostics status`, `memory_breakdown`, `ping` | state, memory by component, is the process alive | `ping`, `memory_breakdown`: yes |
 
 ### Prometheus metrics (port 15692)
 
@@ -54,16 +55,18 @@ The vhost name `/` is encoded as `%2F`.
 |---|---|
 | `/metrics` | aggregated node metrics: `rabbitmq_queue_messages_ready`, `rabbitmq_queue_messages_unacked`, `rabbitmq_queue_consumers`, `rabbitmq_connections`, `rabbitmq_channels`, `rabbitmq_process_resident_memory_bytes`, `rabbitmq_disk_space_available_bytes`, `rabbitmq_identity_info` (all verified) |
 | `/metrics/per-object` | per-queue values with labels `vhost`, `queue` (`rabbitmq_queue_messages_ready` verified) |
-| other paths (`/metrics/detailed`) | extended metrics | not tested |
+| `/metrics/detailed?family=…` | chosen metric groups with the `rabbitmq_detailed_` prefix (`queue_coarse_metrics` tested) |
 
 ## Internals
 
 - **Management statistics are collected periodically,** so numbers lag reality by seconds; in the experiment we waited 6 seconds.
-- **Memory/disk alarms stop publishers:** the broker sends `Connection.Blocked`, the connection in the API is `blocking` (verified); once the alarm clears — `Connection.Unblocked` and `running` (state verified).
+- **Memory/disk alarms stop publishers:** the broker sends `Connection.Blocked`, the connection in the API is `blocked` (verified); once the alarm clears — `Connection.Unblocked` and `running` (state verified).
 - **`messages = ready + unacked`:** unacknowledged messages stay with the queue until the consumer acks or goes away.
 - **Prometheus pulls metrics,** so the broker does not need to know the monitoring server's address.
 
-> ⚠️ Verify: the internals of statistics collection (the default update interval), the exact semantics of memory thresholds as a percentage versus an absolute value, and `unblocked` as a client-side event were not verified here.
+- **The statistics interval** is `collect_statistics_interval`, 5000 ms by default; for production the documentation advises 10000.
+- **Defaults:** `vm_memory_high_watermark` 0.6; `disk_free_limit` 50 MB.
+- **Staged health checks** (documentation): `ping`, `status`, `check_running` with `alarms`, port checks, vhost checks. `node_health_check` is deprecated and does nothing.
 
 ## Gotchas
 

@@ -8,8 +8,8 @@ slug: 09-monitoring
 part: 2
 tags: [rabbitmq, monitoring, management-api, prometheus, alarms, rabbitmq-diagnostics, health-check]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Мониторинг и эксплуатация: экспертный уровень
@@ -31,9 +31,10 @@ updated: 2026-11-24
 | `GET /api/connections` | соединения; `client_properties`, `state` | да |
 | `GET /api/channels` | каналы; `prefetch_count`, `messages_unacknowledged` | да |
 | `GET /api/consumers` | потребители; `queue`, `prefetch_count`, `ack_required` | да |
-| `GET /api/nodes` | узлы: память, диск, флаги тревог | вызван |
+| `GET /api/nodes` | узлы: память, диск, флаги тревог | да |
 | `GET /api/health/checks/alarms` | `200 ok` или `503` с перечнем тревог | да |
-| другие `GET /api/health/checks/*`, `/api/definitions`, `/api/vhosts`, `/api/users` | проверки, экспорт определений | не проверялись |
+| `GET /api/health/checks/` + `local-alarms`, `virtual-hosts`, `node-is-quorum-critical`, `ready-to-serve-clients` | отдельные проверки здоровья | ответили `200` |
+| `GET /api/definitions` | экспорт определений | ответил `200` |
 
 Имя vhost `/` кодируется как `%2F`.
 
@@ -42,11 +43,11 @@ updated: 2026-11-24
 | Команда | Назначение | Проверено |
 |---|---|---|
 | `rabbitmqctl list_queues name messages_ready messages_unacknowledged consumers` | сводка по очередям | да |
-| `rabbitmqctl list_connections` / `list_channels` / `list_consumers` | кто подключён | не проверялись |
+| `rabbitmqctl list_connections` / `list_channels` / `list_consumers` | кто подключён | да |
 | `rabbitmqctl set_vm_memory_high_watermark <доля>` / `absolute <размер>` | порог памяти | да |
 | `rabbitmq-diagnostics check_running` | узел запущен | да |
 | `rabbitmq-diagnostics check_local_alarms` | **устарела, ничего не делает** в 4.4.1 | да |
-| `rabbitmq-diagnostics status`, `memory_breakdown`, `ping` | состояние и разбор памяти | не проверялись |
+| `rabbitmq-diagnostics status`, `memory_breakdown`, `ping` | состояние, разбор памяти, жив ли процесс | `ping`, `memory_breakdown` — да |
 
 ### Метрики Prometheus (порт 15692)
 
@@ -54,16 +55,18 @@ updated: 2026-11-24
 |---|---|
 | `/metrics` | сводные метрики узла: `rabbitmq_queue_messages_ready`, `rabbitmq_queue_messages_unacked`, `rabbitmq_queue_consumers`, `rabbitmq_connections`, `rabbitmq_channels`, `rabbitmq_process_resident_memory_bytes`, `rabbitmq_disk_space_available_bytes`, `rabbitmq_identity_info` (все проверены) |
 | `/metrics/per-object` | значения по каждой очереди с метками `vhost`, `queue` (проверен `rabbitmq_queue_messages_ready`) |
-| другие пути (`/metrics/detailed`) | расширенные метрики | не проверялись |
+| `/metrics/detailed?family=…` | выбранные группы метрик с префиксом `rabbitmq_detailed_` (проверено `queue_coarse_metrics`) |
 
 ## Внутреннее устройство
 
 - **Статистика management собирается периодически,** поэтому числа отстают от реальности на секунды; в опыте пришлось ждать 6 секунд.
-- **Оповещения памяти/диска останавливают издателей:** брокер отправляет `Connection.Blocked`, соединение в API — `blocking` (проверено); после снятия оповещения — `Connection.Unblocked` и `running` (состояние проверено).
+- **Оповещения памяти/диска останавливают издателей:** брокер отправляет `Connection.Blocked`, соединение в API — `blocked` (проверено); после снятия оповещения — `Connection.Unblocked` и `running` (состояние проверено).
 - **`messages = ready + unacked`:** неподтверждённые остаются у очереди, пока потребитель не подтвердит или не отвалится.
 - **Prometheus «вытягивает» метрики** (pull), поэтому брокеру не нужно знать адрес сервера мониторинга.
 
-> ⚠️ Проверить: внутреннее устройство сбора статистики (интервал обновления по умолчанию), точная семантика порогов памяти при процентном/абсолютном значении и поведение `unblocked` как клиентского события здесь не проверялись.
+- **Интервал статистики** задаёт `collect_statistics_interval`, по умолчанию 5000 мс; для продакшена документация советует 10000.
+- **Значения по умолчанию:** `vm_memory_high_watermark` 0,6; `disk_free_limit` 50 МБ.
+- **Проверки здоровья по ступеням** (документация): `ping`, `status`, `check_running` с `alarms`, проверка портов, проверка vhost-ов. `node_health_check` устарела и ничего не делает.
 
 ## Подвохи
 

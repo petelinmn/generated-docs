@@ -7,8 +7,8 @@ doc: exercises
 slug: 09-monitoring
 part: 2
 tags: [rabbitmq, monitoring, prometheus, alarms, management-api]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Exercises: monitoring and operations
@@ -79,7 +79,7 @@ See the [advanced theory](advanced.en.md#prometheus).
 
 <details><summary>Hint</summary>
 
-In pika a connection has `add_on_connection_blocked_callback`.
+In pika a connection has `add_on_connection_blocked_callback`; the function receives `(connection, method_frame)`.
 
 </details>
 

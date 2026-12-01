@@ -8,8 +8,8 @@ slug: 09-monitoring
 part: 2
 tags: [rabbitmq, monitoring, management-api, rabbitmqctl, queue-depth, unacked-messages]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Monitoring and operations: basics
@@ -22,7 +22,42 @@ updated: 2026-11-24
 
 ## How the code was verified
 
-One RabbitMQ 4.4.1 node in Docker (`rabbitmq:4-management`, ports 5672, 15672 and 15692) and pika 1.5.0; outputs are copied from the runs. The helper `api(path)` calls the management HTTP API (`http://localhost:15672/api…`, user `guest`/`guest` of the teaching image) and returns parsed JSON, `sh(*cmd)` runs a command inside the container (`docker exec rabbit …`). For the experiment 10 messages were published to the queue `mon` and a consumer with `prefetch_count=3` took three and did not ack them.
+One RabbitMQ 4.4.1 node in Docker (`rabbitmq:4-management`, container name `rabbit`, ports 5672, 15672 and 15692) and pika 1.5.0; the outputs are copied from the runs. The `guest`/`guest` user is for the teaching image only. The common setup: helpers and an experiment where 10 messages are published to the queue `mon` and a consumer with `prefetch_count=3` took three without acknowledging:
+
+```python
+import base64, json, subprocess, time, urllib.error, urllib.request
+import pika
+
+CONTAINER = "rabbit"
+AUTH = {"Authorization": "Basic " + base64.b64encode(b"guest:guest").decode()}
+
+def get(url):                                    # (status, body) of an HTTP GET
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=AUTH), timeout=10) as r:
+            return r.status, r.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+
+def api(path):                                   # management HTTP API
+    return json.loads(get("http://localhost:15672/api" + path)[1])
+
+def sh(*cmd):                                    # run a command inside the container
+    r = subprocess.run(["docker", "exec", CONTAINER, *cmd], capture_output=True, text=True)
+    return r.stdout.strip()
+
+conn = pika.Connection(pika.ConnectionParameters(
+    "localhost", client_properties={"connection_name": "monitor-demo"}))
+ch = conn.channel()
+ch.queue_declare("mon", durable=True)
+ch.queue_purge("mon")
+for i in range(10):
+    ch.basic_publish("", "mon", f"m{i}".encode())
+
+worker = conn.channel()                          # takes 3 messages and never acks them
+worker.basic_qos(prefetch_count=3)
+worker.basic_consume("mon", lambda *a: None)
+time.sleep(7)                                    # management statistics lag behind
+```
 
 ## What to watch first
 
@@ -49,6 +84,11 @@ print({k: q.get(k) for k in ("messages", "messages_ready", "messages_unacknowled
 
 `messages = messages_ready + messages_unacknowledged`: 7 ready plus 3 held by the consumer. The same numbers at vhost level:
 
+```python
+totals = api("/vhosts/%2F")
+print("vhost totals:", {k: totals[k] for k in ("messages", "messages_ready", "messages_unacknowledged")})
+```
+
 ```text
 vhost totals: {'messages': 10, 'messages_ready': 7, 'messages_unacknowledged': 3}
 ```
@@ -59,9 +99,15 @@ A queue's `message_stats` holds counters and rates (`ack`, `deliver`, `deliver_g
 
 ## Connections, channels, consumers
 
+```python
+print("connections:", [c["client_properties"].get("connection_name") for c in api("/connections")])
+print("channels:", sorted((c["number"], c["prefetch_count"], c["messages_unacknowledged"]) for c in api("/channels")))
+print("consumers:", [(c["queue"]["name"], c["prefetch_count"], c["ack_required"]) for c in api("/consumers")])
+```
+
 ```text
-connections: [('172.17.0.1:48330 -> 17', None), ('172.17.0.1:48346 -> 17', 'monitor-demo')]
-channels: [(1, 0, 0), (1, 3, 3)]
+connections: ['monitor-demo']
+channels: [(1, 0, 0), (2, 3, 3)]
 consumers: [('mon', 3, True)]
 ```
 
@@ -84,8 +130,13 @@ RabbitMQ on node rabbit@4ff649c7c4dc is fully booted and running
 
 ## Health check
 
+```python
+status, body = get("http://localhost:15672/api/health/checks/alarms")
+print("healthcheck:", status, json.loads(body)["status"])
+```
+
 ```text
-healthcheck: {'status': 'ok'}
+healthcheck: 200 ok
 ```
 
 `GET /api/health/checks/alarms` returned `ok` with no alarms; during an alarm it answers with code 503 ([advanced theory](advanced.en.md#memory-and-disk-alarms)).

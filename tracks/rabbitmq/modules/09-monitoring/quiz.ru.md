@@ -7,8 +7,8 @@ doc: quiz
 slug: 09-monitoring
 part: 2
 tags: [rabbitmq, monitoring, prometheus, alarms, management-api]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Квиз: мониторинг и эксплуатация
@@ -110,7 +110,7 @@ updated: 2026-11-25
 
 <details><summary>Ответ</summary>
 
-**B.** Соединение в API получает состояние `blocking`.
+**B.** Соединение в API получает состояние `blocked`.
 → [Продвинутая теория](advanced.ru.md#оповещения-памяти-и-диска)
 
 </details>

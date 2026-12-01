@@ -7,8 +7,8 @@ doc: quiz
 slug: 09-monitoring
 part: 2
 tags: [rabbitmq, monitoring, prometheus, alarms, management-api]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-01
 ---
 
 # Quiz: monitoring and operations
@@ -110,7 +110,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** The connection's state in the API becomes `blocking`.
+**B.** The connection's state in the API becomes `blocked`.
 → [Advanced theory](advanced.en.md#memory-and-disk-alarms)
 
 </details>

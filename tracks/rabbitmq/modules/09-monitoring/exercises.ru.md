@@ -7,8 +7,8 @@ doc: exercises
 slug: 09-monitoring
 part: 2
 tags: [rabbitmq, monitoring, prometheus, alarms, management-api]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-01
 ---
 
 # Упражнения: мониторинг и эксплуатация
@@ -79,7 +79,7 @@ Basic-авторизация `guest:guest`, vhost `/` кодируется ка�
 
 <details><summary>Подсказка</summary>
 
-В pika у соединения есть `add_on_connection_blocked_callback`.
+В pika у соединения есть `add_on_connection_blocked_callback`; функция получает `(connection, method_frame)`.
 
 </details>
 
