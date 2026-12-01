@@ -17,6 +17,7 @@
 - [ ] 07-linq
 - [ ] 08-exceptions
 - [ ] 09-delegates-events-lambdas
+- [ ] 09a-date-and-time
 
 ### Часть 2. Продвинутые темы
 

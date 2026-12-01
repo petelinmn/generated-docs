@@ -46,6 +46,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [07 · LINQ](modules/07-linq/overview.en.md) — query and method syntax, deferred execution, `IEnumerable<T>` vs `IQueryable<T>`
 - [08 · Exceptions](modules/08-exceptions/overview.en.md) — try/catch/finally, hierarchy, custom exceptions, `when` filters, best practices
 - [09 · Delegates, events, lambdas](modules/09-delegates-events-lambdas/overview.en.md) — `Func`/`Action`, closures, events
+- [09a · Date and time](modules/09a-date-and-time/overview.en.md) — `DateTimeOffset`, `DateOnly`/`TimeOnly`, time zones, formats, `TimeProvider`
 
 ### Part 2. Advanced topics
 

@@ -75,3 +75,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [System design: messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
 - [System design: case studies](../../../system-design/modules/17-design-case-studies/overview.en.md)
 - [Synchronization primitives: SemaphoreSlim and more](../../modules/18a-synchronization-primitives/overview.en.md)
+- [Date and time](../../modules/09a-date-and-time/overview.en.md)

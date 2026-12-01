@@ -75,3 +75,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [System design: сообщения и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
 - [System design: разбор задач](../../../system-design/modules/17-design-case-studies/overview.ru.md)
 - [Примитивы синхронизации: SemaphoreSlim и другие](../../modules/18a-synchronization-primitives/overview.ru.md)
+- [Дата и время](../../modules/09a-date-and-time/overview.ru.md)
