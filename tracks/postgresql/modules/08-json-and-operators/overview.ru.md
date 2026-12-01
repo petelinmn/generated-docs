@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [jsonb, json, jsonpath, gin, operators]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # JSON и операторы
@@ -81,3 +81,4 @@ SELECT id FROM docs WHERE body -> 'tags' ? 'read';        -- 2
 - Дальше: следующий модуль по [дорожной карте PostgreSQL](../../overview.ru.md)
 - Документы или отношения: [хранение данных](../../../system-design/modules/04-data-storage/overview.ru.md)
 - Документы с поиском: [OpenSearch](../../../opensearch/modules/01-opensearch-basics/overview.ru.md)
+- [MSSQL: JSON и XML](../../../mssql/modules/08-json-xml/overview.ru.md)

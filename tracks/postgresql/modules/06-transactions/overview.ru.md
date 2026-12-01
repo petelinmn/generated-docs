@@ -82,3 +82,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [Рецепт: миграции схемы](../../recipes/schema-migrations/overview.ru.md)
 - [Рецепт: transactional outbox](../../recipes/outbox/overview.ru.md)
 - [Проект: сервис склада](../../projects/inventory-service/overview.ru.md)
+- [MSSQL: транзакции и блокировки](../../../mssql/modules/06-transactions/overview.ru.md)

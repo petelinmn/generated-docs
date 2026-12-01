@@ -69,3 +69,4 @@ SELECT tableoid::regclass AS partition, msg FROM logs;
 - Prerequisites: [03 · DDL](../03-data-modeling-ddl/overview.en.md), [05 · Indexes](../05-indexes/overview.en.md), [09 · EXPLAIN](../09-performance-explain/overview.en.md)
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - The same idea in other tracks: [replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md), [Kafka topics and retention](../../../kafka/modules/04-topics-and-retention/overview.en.md), [OpenSearch shards](../../../opensearch/modules/07-cluster-and-shards/overview.en.md)
+- [MSSQL: partitioning](../../../mssql/modules/10-partitioning/overview.en.md)

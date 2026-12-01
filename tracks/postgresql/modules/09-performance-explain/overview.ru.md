@@ -94,3 +94,4 @@ Execution Time: 0.095 ms
 - [Планы запросов и движки хранения: хранение данных](../../../system-design/modules/04-data-storage/overview.ru.md)
 - [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)
 - [Эксплуатация PostgreSQL](../14-operations/overview.ru.md)
+- [MSSQL: планы запросов](../../../mssql/modules/09-performance-plans/overview.ru.md)

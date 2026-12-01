@@ -94,3 +94,4 @@ Execution Time: 0.095 ms
 - [Query plans and storage engines: data storage](../../../system-design/modules/04-data-storage/overview.en.md)
 - [PostgreSQL partitioning](../10-partitioning/overview.en.md)
 - [PostgreSQL operations](../14-operations/overview.en.md)
+- [MSSQL: query plans](../../../mssql/modules/09-performance-plans/overview.en.md)

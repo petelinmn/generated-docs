@@ -81,3 +81,4 @@ SELECT price_with_tax(10), price_with_tax(10, rate => 0.1);   -- 12.00 | 11.00
 - Из .NET: [EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - Место хранимой логики в проекте: [архитектурные стили](../../../system-design/modules/11-architecture-styles/overview.ru.md)
 - [Безопасность PostgreSQL](../13-security/overview.ru.md)
+- [MSSQL: процедуры и триггеры](../../../mssql/modules/07-programmability/overview.ru.md)

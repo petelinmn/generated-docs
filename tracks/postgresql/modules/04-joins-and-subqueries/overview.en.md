@@ -76,3 +76,4 @@ SELECT c.name, o.amount FROM customers c LEFT JOIN orders o ON o.customer_id = c
 - [07 · Views and functions](../07-views-functions/overview.en.md)
 - [08 · JSON and operators](../08-json-and-operators/overview.en.md)
 - [SQLAlchemy](../../libraries/sqlalchemy/overview.en.md)
+- [MSSQL: joins and subqueries](../../../mssql/modules/04-joins-and-subqueries/overview.en.md)

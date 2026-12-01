@@ -60,3 +60,4 @@ pg_restore -U postgres -d restored /tmp/shop.dump
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - The same idea in other tracks: [multi-region and recovery](../../../system-design/modules/16-multi-region-and-dr/overview.en.md)
 - [pg_dump](../../tools/pg-dump/overview.en.md)
+- [MSSQL: backups](../../../mssql/modules/12-backups-and-recovery/overview.en.md)

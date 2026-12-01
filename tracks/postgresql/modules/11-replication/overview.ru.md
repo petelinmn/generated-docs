@@ -62,3 +62,4 @@ SELECT application_name, state, sync_state FROM pg_stat_replication;
 - Дальше: следующий модуль [дорожной карты PostgreSQL](../../overview.ru.md)
 - То же в других треках: [system design](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md), [Kafka](../../../kafka/modules/07-replication-and-availability/overview.ru.md), [RabbitMQ](../../../rabbitmq/modules/08-clustering/overview.ru.md)
 - [Резервные копии PostgreSQL](../12-backups-and-recovery/overview.ru.md)
+- [MSSQL: высокая доступность](../../../mssql/modules/11-high-availability/overview.ru.md)

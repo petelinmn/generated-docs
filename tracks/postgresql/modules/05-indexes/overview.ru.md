@@ -92,3 +92,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [09 · Производительность и EXPLAIN](../09-performance-explain/overview.ru.md)
 - [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)
 - [Рецепт: пагинация](../../recipes/pagination/overview.ru.md)
+- [MSSQL: индексы](../../../mssql/modules/05-indexes/overview.ru.md)

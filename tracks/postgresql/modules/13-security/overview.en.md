@@ -61,3 +61,4 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - The same idea in other tracks: [security in system design](../../../system-design/modules/15-security-architecture/overview.en.md)
 - [Recipe: safe configuration](../../recipes/configuration/overview.en.md)
+- [MSSQL: security](../../../mssql/modules/13-security/overview.en.md)

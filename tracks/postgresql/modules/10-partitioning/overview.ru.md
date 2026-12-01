@@ -69,3 +69,4 @@ SELECT tableoid::regclass AS partition, msg FROM logs;
 - Пререквизиты: [03 · DDL](../03-data-modeling-ddl/overview.ru.md), [05 · Индексы](../05-indexes/overview.ru.md), [09 · EXPLAIN](../09-performance-explain/overview.ru.md)
 - Дальше: следующий модуль [дорожной карты PostgreSQL](../../overview.ru.md)
 - То же в других треках: [репликация и шардирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md), [топики Kafka и retention](../../../kafka/modules/04-topics-and-retention/overview.ru.md), [шарды OpenSearch](../../../opensearch/modules/07-cluster-and-shards/overview.ru.md)
+- [MSSQL: секционирование](../../../mssql/modules/10-partitioning/overview.ru.md)
