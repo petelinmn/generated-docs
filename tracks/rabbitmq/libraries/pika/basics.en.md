@@ -22,7 +22,7 @@ updated: 2026-12-01
 pip install "pika<2"
 ```
 
-The warning in 1.5.0 says `BlockingConnection` will be removed in 2.0, hence the version bound.
+Creating a `BlockingConnection` in 1.5.0 warns that it will be removed in 2.0, hence the version bound.
 
 ## Connect, publish, consume
 ```python
