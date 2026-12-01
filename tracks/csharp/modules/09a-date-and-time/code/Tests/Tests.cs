@@ -222,3 +222,52 @@ public class ReferenceFactsTests
         Assert.Equal(TimeSpan.FromSeconds(1), timer.Period);
     }
 }
+
+public class OtherTests
+{
+    [Fact]
+    public void Custom_zone_has_a_fixed_offset()
+    {
+        var zone = CustomZones.Fixed("Test+5", 5);
+
+        Assert.False(zone.SupportsDaylightSavingTime);
+        Assert.Equal(17, TimeZoneInfo.ConvertTime(D.Utc(7, 1, 12), zone).Hour);
+    }
+
+    [Fact]
+    public void Local_and_utc_zones_are_available()
+    {
+        Assert.Equal(TimeSpan.Zero, TimeZoneInfo.Utc.BaseUtcOffset);
+        Assert.NotEmpty(TimeZoneInfo.Local.Id);
+        Assert.NotEmpty(CustomZones.IdsWithOffset(TimeSpan.Zero));
+    }
+
+    [Theory]
+    [InlineData("2026-03-01T15:00:00+03:00", 12)]
+    [InlineData("2026-03-01T15:00:00Z", 15)]
+    [InlineData("01.03.2026 15:00", 15)]
+    public void Parsing_normalises_to_utc(string text, int hour)
+    {
+        var value = Parsing.ParseUtc(text);
+
+        Assert.Equal((hour, TimeSpan.Zero), (value.Hour, value.Offset));
+    }
+
+    [Fact]
+    public void Kind_is_preserved_or_relabelled()
+    {
+        Assert.Equal(DateTimeKind.Utc, Parsing.RoundTrip("2026-03-01T15:00:00.0000000Z").Kind);
+
+        var plain = new DateTime(2026, 3, 1, 15, 0, 0);
+        var utc = Parsing.AsUtc(plain);
+        Assert.Equal((DateTimeKind.Utc, plain.Ticks), (utc.Kind, utc.Ticks));
+    }
+
+    [Fact]
+    public void Calendar_helpers_know_leap_years()
+    {
+        Assert.Equal(new DateOnly(2028, 2, 29), CalendarFacts.EndOfMonth(new DateOnly(2028, 2, 3)));
+        Assert.Equal(365, CalendarFacts.DaysLeftInYear(new DateOnly(2028, 1, 1)));
+        Assert.Equal(0, CalendarFacts.DaysLeftInYear(new DateOnly(2026, 12, 31)));
+    }
+}

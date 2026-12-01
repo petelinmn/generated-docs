@@ -96,19 +96,160 @@ Path.GetExtension("x.tar.gz");                // ".gz"
 
 `OpenOrCreate` does not empty the file; use `Create` to replace. `Append` works only with write access. Verified by [ReferenceFactsTests](code/Tests/Tests.cs).
 
-## Other features
+## RandomAccess
 
-| API | Purpose |
-|---|---|
-| `RandomAccess` | read and write at an offset without a shared position |
-| `MemoryMappedFile.CreateFromFile` | a memory-mapped file |
-| `ZipFile.CreateFromDirectory`, `ExtractToDirectory` | whole archives |
-| `File.Replace` | replace a file with another keeping a backup |
-| `File.GetAttributes`, `CreateSymbolicLink`, `ResolveLinkTarget` | attributes and links |
-| `EnumerationOptions` | recursion and filters for directory walks |
-| `Stream.ReadAtLeastAsync` | read at least the given number of bytes |
-| `DriveInfo.AvailableFreeSpace` | free space |
-| `Console.OpenStandardInput` | standard input as a stream |
+Reading at an offset through a handle, without a shared stream position:
+
+```csharp
+public static class Records
+{
+    // No shared Position: the offset travels with every call.
+    public static int ReadAt(SafeFileHandle handle, long index)
+    {
+        Span<byte> buffer = stackalloc byte[sizeof(int)];
+        var total = 0;
+        while (total < buffer.Length)
+        {
+            var read = RandomAccess.Read(handle, buffer[total..], index * sizeof(int) + total);
+            if (read == 0) throw new EndOfStreamException();
+            total += read;
+        }
+        return BitConverter.ToInt32(buffer);
+    }
+}
+```
+
+[Ex06_Other.cs](code/Examples/Ex06_Other.cs)
+
+Like `Stream.Read`, `RandomAccess.Read` may return less than requested, hence the loop.
+
+## Memory-mapped files
+
+The file is mapped into the address space and accessed by offset:
+
+```csharp
+public static class Mapped
+{
+    public static void WriteByte(string path, long offset, byte value)
+    {
+        using var map = MemoryMappedFile.CreateFromFile(path, FileMode.Open);
+        using var view = map.CreateViewAccessor();
+        view.Write(offset, value);
+    }
+}
+```
+
+[Ex06_Other.cs](code/Examples/Ex06_Other.cs)
+
+Useful for large files with random access. For ordinary sequential reading streams are simpler.
+
+## ZIP archives
+
+Pack and unpack a whole directory:
+
+```csharp
+public static class Archives
+{
+    public static void Pack(string sourceDirectory, string zipPath) =>
+        ZipFile.CreateFromDirectory(sourceDirectory, zipPath);
+
+    public static void Unpack(string zipPath, string targetDirectory) =>
+        ZipFile.ExtractToDirectory(zipPath, targetDirectory);
+
+    // For untrusted archives check the declared total size before extracting.
+    public static long DeclaredSize(string zipPath)
+    {
+        using var archive = ZipFile.OpenRead(zipPath);
+        return archive.Entries.Sum(entry => entry.Length);
+    }
+}
+```
+
+[Ex06_Other.cs](code/Examples/Ex06_Other.cs)
+
+Extraction throws `IOException` if an entry would land outside the target folder and, unless overwriting is allowed, if a file already exists. That does not protect against a zip bomb: check sizes. The size declared in an archive is no guarantee for hostile input either, so limit the bytes actually written too.
+
+## File.Replace
+
+Replace a file with another and keep the previous content:
+
+```csharp
+public static class Replacement
+{
+    // The previous content of the target ends up in the backup file.
+    public static void Swap(string newFile, string target, string backup) =>
+        File.Replace(newFile, target, backup);
+}
+```
+
+[Ex06_Other.cs](code/Examples/Ex06_Other.cs)
+
+Unlike an overwriting `File.Move`, a backup remains, and the target must already exist.
+
+## Directory walks, attributes and links
+
+`EnumerationOptions` controls the walk:
+
+```csharp
+public static class Walk
+{
+    public static IEnumerable<string> Logs(string root) => Directory.EnumerateFiles(root, "*.log", new EnumerationOptions
+    {
+        RecurseSubdirectories = true,
+        IgnoreInaccessible = true,
+        AttributesToSkip = FileAttributes.Hidden | FileAttributes.System,
+    });
+
+    public static bool IsDirectory(string path) => File.GetAttributes(path).HasFlag(FileAttributes.Directory);
+
+    // Returns null when the path is not a link.
+    public static string? LinkTarget(string path) =>
+        File.ResolveLinkTarget(path, returnFinalTarget: true)?.FullName;
+}
+```
+
+[Ex06_Other.cs](code/Examples/Ex06_Other.cs)
+
+By default `RecurseSubdirectories` is `false`, `IgnoreInaccessible` is `true`, `AttributesToSkip` is `Hidden | System`. `File.CreateSymbolicLink` creates a link; on Windows that may require privileges, so the example does not create one. With foreign paths remember that a link may lead outside the folder.
+
+## ReadAtLeastAsync
+
+When you need a minimum and may take the surplus at once:
+
+```csharp
+public static class Chunks
+{
+    // Waits for a minimum but may take more if the buffer has room.
+    public static async Task<int> ReadHeaderAsync(Stream stream, Memory<byte> buffer, int minimum, CancellationToken token = default) =>
+        await stream.ReadAtLeastAsync(buffer, minimum, throwOnEndOfStream: true, token);
+}
+```
+
+[Ex06_Other.cs](code/Examples/Ex06_Other.cs)
+
+Unlike `ReadExactlyAsync` it may read past the minimum: account for the extra bytes.
+
+## Free space and standard input
+
+Drive information and binary standard input:
+
+```csharp
+public static class Host
+{
+    public static long FreeBytes(string path) => new DriveInfo(Path.GetPathRoot(Path.GetFullPath(path))!).AvailableFreeSpace;
+
+    // Binary-safe copy of standard input, without text decoding.
+    public static async Task CopyStdinAsync(Stream destination, CancellationToken token = default)
+    {
+        await using var input = Console.OpenStandardInput();
+        await input.CopyToAsync(destination, token);
+    }
+}
+```
+
+[Ex06_Other.cs](code/Examples/Ex06_Other.cs)
+
+Checking free space does not guarantee a write succeeds: handle `IOException`. `CopyStdinAsync` has no test because it depends on the launch environment.
 
 ## Trade-offs and alternatives
 
@@ -217,3 +358,8 @@ Bytes do not become correct text without agreeing on one.
 - [FileMode](https://learn.microsoft.com/dotnet/api/system.io.filemode)
 - [FileStream.Flush](https://learn.microsoft.com/dotnet/api/system.io.filestream.flush)
 - [FileSystemWatcher](https://learn.microsoft.com/dotnet/api/system.io.filesystemwatcher)
+- [RandomAccess.Read](https://learn.microsoft.com/dotnet/api/system.io.randomaccess.read)
+- [ZipFile.ExtractToDirectory](https://learn.microsoft.com/dotnet/api/system.io.compression.zipfile.extracttodirectory)
+- [EnumerationOptions.AttributesToSkip](https://learn.microsoft.com/dotnet/api/system.io.enumerationoptions.attributestoskip)
+- [File.Replace](https://learn.microsoft.com/dotnet/api/system.io.file.replace)
+- [MemoryMappedFile](https://learn.microsoft.com/dotnet/api/system.io.memorymappedfiles.memorymappedfile)

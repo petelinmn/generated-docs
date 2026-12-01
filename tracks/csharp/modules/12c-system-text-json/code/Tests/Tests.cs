@@ -232,3 +232,54 @@ public class ReferenceFactsTests
         Assert.IsType<Circle>(JsonSerializer.Deserialize<Shape>(json, new JsonSerializerOptions { AllowOutOfOrderMetadataProperties = true }));
     }
 }
+
+public class OtherTests
+{
+    [Fact]
+    public void Callback_validates_after_reading()
+    {
+        Assert.Equal(2, JsonSerializer.Deserialize<Examples.Range>("""{"From":1,"To":2}""")!.To);
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Examples.Range>("""{"From":3,"To":2}"""));
+    }
+
+    [Fact]
+    public void Modifier_removes_a_property() =>
+        Assert.Equal("""{"Login":"ann"}""", JsonSerializer.Serialize(new Account("ann", "secret"), Contracts.HidePasswords));
+
+    [Fact]
+    public void Factory_serves_any_closed_type()
+    {
+        var options = new JsonSerializerOptions { Converters = { new IdConverterFactory() } };
+
+        Assert.Equal("5", JsonSerializer.Serialize(new Id<string>(5), options));
+        Assert.Equal(7, JsonSerializer.Deserialize<Id<int>>("7", options).Value);
+    }
+
+    [Fact]
+    public void Member_attributes_apply()
+    {
+        var settings = JsonSerializer.Deserialize<Settings>("""{"Name":"a","Port":"80","Tags":["x"]}""")!;
+
+        Assert.Equal(80, settings.Port);
+        Assert.Equal(["default", "x"], settings.Tags);
+        Assert.DoesNotContain("Retries", JsonSerializer.Serialize(settings));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<Settings>("{}"));
+    }
+
+    [Fact]
+    public void Chosen_constructor_is_used() =>
+        Assert.Equal(21.5, JsonSerializer.Deserialize<Temperature>("""{"Celsius":21.5}""")!.Celsius);
+
+    [Fact]
+    public void Preserved_references_keep_identity()
+    {
+        var boss = new Employee { Name = "b" };
+        boss.Manager = boss;
+
+        var json = JsonSerializer.Serialize(boss, References.Preserve);
+        var back = JsonSerializer.Deserialize<Employee>(json, References.Preserve)!;
+
+        Assert.Contains("\"$ref\"", json);
+        Assert.Same(back, back.Manager);
+    }
+}

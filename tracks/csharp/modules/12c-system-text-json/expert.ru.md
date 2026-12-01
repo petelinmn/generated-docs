@@ -123,17 +123,146 @@ JsonSerializer.Serialize(double.NaN);                          // ArgumentExcept
 
 Числовое значение перечисления не проверяется на существование: проверяйте `Enum.IsDefined`. Комментарии, висячие запятые и вложенность глубже 64 дают `JsonException`. Проверено тестами [ReferenceFactsTests](code/Tests/Tests.cs).
 
-## Остальные возможности
+## Обратные вызовы
 
-| API | Назначение |
-|---|---|
-| `IJsonOnSerializing`, `IJsonOnDeserialized` и др. | методы типа, вызываемые до и после |
-| `DefaultJsonTypeInfoResolver.Modifiers` | менять контракт типа без атрибутов |
-| `JsonConverterFactory` | конвертеры для семейства типов |
-| `[JsonRequired]`, `[JsonNumberHandling]`, `[JsonConstructor]` | настройка отдельных членов |
-| `[JsonObjectCreationHandling]` | заполнять существующий объект |
-| `ReferenceHandler.Preserve` | сохранять ссылки метаданными `$id`/`$ref` |
-| `JsonIgnoreCondition.WhenWritingDefault` | не писать значения по умолчанию |
+Тип может выполнить код до и после (де)сериализации: `IJsonOnSerializing`, `IJsonOnSerialized`, `IJsonOnDeserializing`, `IJsonOnDeserialized`.
+
+```csharp
+public sealed class Range : IJsonOnDeserialized
+{
+    public int From { get; set; }
+    public int To { get; set; }
+
+    public void OnDeserialized()
+    {
+        if (From > To) throw new JsonException("From must not exceed To");
+    }
+}
+```
+
+[Ex07_Other.cs](code/Examples/Ex07_Other.cs)
+
+Удобно для проверки инвариантов, связывающих несколько свойств.
+
+## Изменение контракта
+
+Модификатор меняет описание типа без атрибутов — полезно для чужих типов и правил на всё приложение:
+
+```csharp
+public sealed record Account(string Login, string Password);
+
+public static class Contracts
+{
+    // Removes a property from the contract without touching the type.
+    public static readonly JsonSerializerOptions HidePasswords = new()
+    {
+        TypeInfoResolver = new DefaultJsonTypeInfoResolver
+        {
+            Modifiers =
+            {
+                static info =>
+                {
+                    for (var i = info.Properties.Count - 1; i >= 0; i--)
+                        if (info.Properties[i].Name == "Password") info.Properties.RemoveAt(i);
+                },
+            },
+        },
+    };
+}
+```
+
+[Ex07_Other.cs](code/Examples/Ex07_Other.cs)
+
+Это не защита данных сама по себе: пароли лучше вообще не помещать в DTO ответа.
+
+## Фабрика конвертеров
+
+`JsonConverterFactory` создаёт конвертер для каждого закрытого обобщённого типа:
+
+```csharp
+public readonly record struct Id<T>(int Value);
+
+// One factory serves Id<User>, Id<Order> and every other closed type.
+public sealed class IdConverterFactory : JsonConverterFactory
+{
+    public override bool CanConvert(Type type) =>
+        type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Id<>);
+
+    public override JsonConverter CreateConverter(Type type, JsonSerializerOptions options) =>
+        (JsonConverter)Activator.CreateInstance(typeof(IdConverter<>).MakeGenericType(type.GenericTypeArguments))!;
+
+    private sealed class IdConverter<T> : JsonConverter<Id<T>>
+    {
+        public override Id<T> Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options) =>
+            new(reader.GetInt32());
+
+        public override void Write(Utf8JsonWriter writer, Id<T> value, JsonSerializerOptions options) =>
+            writer.WriteNumberValue(value.Value);
+    }
+}
+```
+
+[Ex07_Other.cs](code/Examples/Ex07_Other.cs)
+
+Пример использует `MakeGenericType` и рефлексию, поэтому не годится для Native AOT как есть.
+
+## Настройка отдельных членов
+
+Атрибуты действуют точечно:
+
+```csharp
+public sealed class Settings
+{
+    [JsonRequired]
+    public string Name { get; set; } = "";
+
+    [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+    public int Port { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int Retries { get; set; }
+
+    // Filled in place instead of being replaced, so a getter-only list works.
+    [JsonObjectCreationHandling(JsonObjectCreationHandling.Populate)]
+    public List<string> Tags { get; } = ["default"];
+}
+
+public sealed class Temperature
+{
+    [JsonConstructor]
+    public Temperature(double celsius) => Celsius = celsius;
+
+    public Temperature() { }
+
+    public double Celsius { get; }
+}
+```
+
+[Ex07_Other.cs](code/Examples/Ex07_Other.cs)
+
+`Populate` не работает для типов с конструктором с параметрами, а структуре в таком свойстве нужен setter. `[JsonConstructor]` выбирает конструктор; имена параметров сопоставляются со свойствами.
+
+## Сохранение ссылок
+
+`ReferenceHandler.Preserve` пишет метаданные `$id` и `$ref`:
+
+```csharp
+public sealed class Employee
+{
+    public string Name { get; set; } = "";
+    public Employee? Manager { get; set; }
+}
+
+public static class References
+{
+    // Writes $id and $ref, so identity and cycles survive a round trip.
+    public static readonly JsonSerializerOptions Preserve = new() { ReferenceHandler = ReferenceHandler.Preserve };
+}
+```
+
+[Ex07_Other.cs](code/Examples/Ex07_Other.cs)
+
+Не работает для типов-значений и неизменяемых типов. Такой JSON должен понимать и получатель, поэтому для внешнего API он обычно не подходит.
 
 ## Компромиссы и альтернативы
 
@@ -241,3 +370,6 @@ Trimming и Native AOT.
 - [JSON DOM](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/use-dom)
 - [Migrate from Newtonsoft.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/migrate-from-newtonsoft)
 - [Character encoding](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/character-encoding)
+- [Custom contracts](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/custom-contracts)
+- [Populate properties](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/populate-properties)
+- [Preserve references](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/preserve-references)

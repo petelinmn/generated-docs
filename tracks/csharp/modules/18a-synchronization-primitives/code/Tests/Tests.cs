@@ -350,8 +350,8 @@ public class ReferenceFactsTests
     public void Lock_cast_to_object_is_a_different_lock()
     {
         var gate = new Lock();
-        object boxed = gate;
 #pragma warning disable CS9216
+        object boxed = gate;
         lock (boxed) Assert.False(gate.IsHeldByCurrentThread);
 #pragma warning restore CS9216
     }
@@ -372,4 +372,78 @@ public class ReferenceFactsTests
         using var second = new ManualResetEvent(true);
         Assert.Equal(1, WaitHandle.WaitAny([first, second], 0));
     }
+}
+
+public class OtherTests
+{
+    [Fact]
+    public async Task SpinLock_protects_a_counter()
+    {
+        var counter = new SpinCounter();
+        await Task.WhenAll(Enumerable.Range(0, 4).Select(_ => Task.Run(
+            () => { for (var i = 0; i < 1000; i++) counter.Increment(); }, T.Token)));
+
+        Assert.Equal(4000, counter.Value);
+    }
+
+    [Fact]
+    public void Spin_wait_returns_once_the_flag_is_set()
+    {
+        var flag = 0;
+        var setter = new Thread(() => Volatile.Write(ref flag, 1));
+        setter.Start();
+        SpinCounter.Until(ref flag);
+        setter.Join();
+
+        Assert.Equal(1, flag);
+    }
+
+    [Fact]
+    public void SpinLock_with_owner_tracking_rejects_reentry()
+    {
+        var spin = new SpinLock(enableThreadOwnerTracking: true);
+        var first = false;
+        spin.Enter(ref first);
+
+        Assert.Throws<LockRecursionException>(() => { var second = false; spin.Enter(ref second); });
+        spin.Exit();
+    }
+
+    [Fact]
+    public void SpinLock_without_tracking_cannot_be_taken_twice()
+    {
+        var spin = new SpinLock(enableThreadOwnerTracking: false);
+        bool first = false, second = false;
+        spin.Enter(ref first);
+
+        spin.TryEnter(10, ref second);   // a plain Enter would spin for ever here
+        Assert.False(second);
+        spin.Exit();
+    }
+
+    [Fact]
+    public void Compare_and_swap_keeps_the_maximum()
+    {
+        var max = 0;
+        Parallel.For(1, 1001, i => Atomic.Max(ref max, i));
+
+        Assert.Equal(1000, max);
+    }
+
+    [Fact]
+    public void LazyInitializer_publishes_one_instance()
+    {
+        var cache = new Cache();
+        Assert.Same(cache.Map, cache.Map);
+    }
+
+    [Fact]
+    public void Per_thread_values_add_up() => Assert.Equal(5050, PerThread.Sum([.. Enumerable.Range(1, 100)]));
+
+    [Fact]
+    public void Blocking_queue_delivers_everything() => Assert.Equal(55, Pipeline.Run(10, 2));
+
+    [Fact]
+    public async Task Bounded_loop_processes_all_items() =>
+        Assert.Equal(55, await Bounded.SumAsync(Enumerable.Range(1, 10), 3, T.Token));
 }

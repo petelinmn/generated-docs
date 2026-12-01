@@ -245,3 +245,82 @@ public class ReferenceFactsTests
         Assert.False(memory.CanWrite);
     }
 }
+
+public class OtherTests
+{
+    [Fact]
+    public void Random_access_reads_by_offset()
+    {
+        using var dir = new TempDir();
+        File.WriteAllBytes(dir.File("a"), [.. BitConverter.GetBytes(10), .. BitConverter.GetBytes(20)]);
+        using var handle = File.OpenHandle(dir.File("a"));
+
+        Assert.Equal(20, Records.ReadAt(handle, 1));
+        Assert.Equal(10, Records.ReadAt(handle, 0));
+        Assert.Throws<EndOfStreamException>(() => Records.ReadAt(handle, 2));
+    }
+
+    [Fact]
+    public void Mapped_write_changes_the_file()
+    {
+        using var dir = new TempDir();
+        File.WriteAllBytes(dir.File("a"), [0, 0, 0]);
+        Mapped.WriteByte(dir.File("a"), 1, 7);
+
+        Assert.Equal(new byte[] { 0, 7, 0 }, File.ReadAllBytes(dir.File("a")));
+    }
+
+    [Fact]
+    public void Zip_round_trips_and_reports_its_size()
+    {
+        using var dir = new TempDir();
+        Directory.CreateDirectory(dir.File("src"));
+        File.WriteAllText(System.IO.Path.Combine(dir.File("src"), "x.txt"), "hello");
+
+        Archives.Pack(dir.File("src"), dir.File("a.zip"));
+        Assert.Equal(5, Archives.DeclaredSize(dir.File("a.zip")));
+        Archives.Unpack(dir.File("a.zip"), dir.File("out"));
+
+        Assert.Equal("hello", File.ReadAllText(System.IO.Path.Combine(dir.File("out"), "x.txt")));
+        Assert.Throws<IOException>(() => Archives.Unpack(dir.File("a.zip"), dir.File("out")));
+    }
+
+    [Fact]
+    public void Replace_keeps_a_backup()
+    {
+        using var dir = new TempDir();
+        File.WriteAllText(dir.File("new"), "2");
+        File.WriteAllText(dir.File("target"), "1");
+
+        Replacement.Swap(dir.File("new"), dir.File("target"), dir.File("bak"));
+
+        Assert.Equal("2", File.ReadAllText(dir.File("target")));
+        Assert.Equal("1", File.ReadAllText(dir.File("bak")));
+        Assert.False(File.Exists(dir.File("new")));
+    }
+
+    [Fact]
+    public void Walk_finds_nested_logs()
+    {
+        using var dir = new TempDir();
+        Directory.CreateDirectory(dir.File("sub"));
+        File.WriteAllText(System.IO.Path.Combine(dir.File("sub"), "a.log"), "");
+        File.WriteAllText(dir.File("b.txt"), "");
+
+        Assert.Single(Walk.Logs(dir.Path));
+        Assert.True(Walk.IsDirectory(dir.File("sub")));
+        Assert.Null(Walk.LinkTarget(dir.File("b.txt")));
+    }
+
+    [Fact]
+    public async Task Read_at_least_may_return_more_than_the_minimum()
+    {
+        var buffer = new byte[8];
+
+        Assert.Equal(5, await Chunks.ReadHeaderAsync(new MemoryStream([1, 2, 3, 4, 5]), buffer, 2, T.Token));
+        await Assert.ThrowsAsync<EndOfStreamException>(() => Chunks.ReadHeaderAsync(new MemoryStream([1]), buffer, 2, T.Token));
+    }
+
+    [Fact]
+    public void Free_space_is_reported() => Assert.True(Host.FreeBytes(System.IO.Path.GetTempPath()) > 0);
+}

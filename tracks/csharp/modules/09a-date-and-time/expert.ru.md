@@ -97,17 +97,70 @@ ISOWeek.GetWeekOfYear(new DateTime(2027, 1, 1));                 // 53 (of ISO y
 
 `R` у `DateTimeOffset` переводит значение в UTC, а у `DateTime` печатает те же цифры с подписью `GMT`, даже если время местное. `DateOnly.ToString("hh")` бросает `FormatException`.
 
-## Остальные возможности
+## Список и собственные пояса
 
-| API | Назначение |
-|---|---|
-| `TimeZoneInfo.Local`, `Utc`, `GetSystemTimeZones` | пояс машины, UTC, список поясов |
-| `TimeZoneInfo.CreateCustomTimeZone` | свой пояс, удобно в тестах |
-| `DateTimeOffset.ParseExact` | разбор строго по формату |
-| `DateTimeStyles.AdjustToUniversal`, `RoundtripKind` | перевод в UTC при разборе; сохранение `Kind` |
-| `DateTime.SpecifyKind` | задать `Kind` без пересчёта времени |
-| `DateTime.DaysInMonth`, `IsLeapYear` | календарные проверки |
-| `DateOnly.DayOfYear` | номер дня в году |
+`TimeZoneInfo.Local` — пояс машины, `Utc` — UTC, `GetSystemTimeZones` — все известные системе. `CreateCustomTimeZone` создаёт свой:
+
+```csharp
+public static class CustomZones
+{
+    // A fixed zone without daylight saving: independent of the machine's zone database.
+    public static TimeZoneInfo Fixed(string id, int hours) =>
+        TimeZoneInfo.CreateCustomTimeZone(id, TimeSpan.FromHours(hours), id, id);
+
+    public static IReadOnlyList<string> IdsWithOffset(TimeSpan baseOffset) =>
+        [.. TimeZoneInfo.GetSystemTimeZones().Where(z => z.BaseUtcOffset == baseOffset).Select(z => z.Id)];
+}
+```
+
+[Ex05_Other.cs](code/Examples/Ex05_Other.cs)
+
+Набор системных поясов зависит от машины, поэтому не рассчитывайте на конкретный список. Свой пояс из этой перегрузки не имеет перехода на летнее время и удобен в тестах. На сервере `Local` — это пояс сервера, а не пользователя.
+
+## Строгий разбор и DateTimeStyles
+
+`ParseExact` принимает список допустимых форматов:
+
+```csharp
+public static class Parsing
+{
+    // Several accepted formats; text without an offset is treated as UTC.
+    public static DateTimeOffset ParseUtc(string text) => DateTimeOffset.ParseExact(
+        text,
+        ["yyyy-MM-dd'T'HH:mm:ssK", "dd.MM.yyyy HH:mm"],
+        CultureInfo.InvariantCulture,
+        DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
+
+    public static DateTime RoundTrip(string text) =>
+        DateTime.Parse(text, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+
+    // Relabels the value; the clock reading does not change.
+    public static DateTime AsUtc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
+}
+```
+
+[Ex05_Other.cs](code/Examples/Ex05_Other.cs)
+
+`AssumeUniversal` действует на текст без смещения, `AdjustToUniversal` переводит результат в UTC, `RoundtripKind` сохраняет `Kind`. `SpecifyKind` только меняет метку и не пересчитывает время: применяйте его, когда точно знаете, в каком поясе записано значение.
+
+## Календарные вычисления
+
+Конец месяца и дни до конца года:
+
+```csharp
+public static class CalendarFacts
+{
+    public static DateOnly EndOfMonth(DateOnly date) =>
+        new(date.Year, date.Month, DateTime.DaysInMonth(date.Year, date.Month));
+
+    public static int DaysLeftInYear(DateOnly date) =>
+        (DateTime.IsLeapYear(date.Year) ? 366 : 365) - date.DayOfYear;
+}
+```
+
+[Ex05_Other.cs](code/Examples/Ex05_Other.cs)
+
+Не зашивайте 28 или 365: `DaysInMonth` и `IsLeapYear` учитывают високосные годы.
 
 ## Компромиссы и альтернативы
 
@@ -211,3 +264,5 @@ ISOWeek.GetWeekOfYear(new DateTime(2027, 1, 1));                 // 53 (of ISO y
 - [DateTimeOffset](https://learn.microsoft.com/dotnet/api/system.datetimeoffset)
 - [TimeProvider](https://learn.microsoft.com/dotnet/api/system.timeprovider)
 - [Custom date and time format strings](https://learn.microsoft.com/dotnet/standard/base-types/custom-date-and-time-format-strings)
+- [TimeZoneInfo.CreateCustomTimeZone](https://learn.microsoft.com/dotnet/api/system.timezoneinfo.createcustomtimezone)
+- [DateTimeStyles](https://learn.microsoft.com/dotnet/api/system.globalization.datetimestyles)

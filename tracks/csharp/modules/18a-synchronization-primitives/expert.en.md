@@ -141,16 +141,157 @@ lock (boxed)                                 // warning CS9216
 
 After a refusal do not retry at once: increase the delay and add random jitter, otherwise clients come back all together.
 
-## Other features
+## SpinLock and SpinWait
 
-| API | Purpose |
-|---|---|
-| `SpinWait`, `SpinLock` | busy waiting for very short sections |
-| `Interlocked`, `Volatile` | atomic operations and memory ordering |
-| `LazyInitializer.EnsureInitialized` | lazy field initialization without a `Lazy<T>` object |
-| `ThreadLocal<T>` | a separate value per thread |
-| `BlockingCollection<T>` | a blocking queue; `CompleteAdding`, `GetConsumingEnumerable` |
-| `Parallel.ForEachAsync` | processing with bounded concurrency |
+`SpinLock` waits busily and suits only very short sections where sleeping costs more than the work. It is a mutable struct: do not keep it in a `readonly` field and do not copy it.
+
+```csharp
+public sealed class SpinCounter
+{
+    // SpinLock is a mutable struct: never mark the field readonly and never copy it.
+    private SpinLock _lock = new(enableThreadOwnerTracking: false);
+    private long _value;
+
+    public long Value => Interlocked.Read(ref _value);
+
+    public void Increment()
+    {
+        var taken = false;
+        try
+        {
+            _lock.Enter(ref taken);
+            _value++;
+        }
+        finally
+        {
+            if (taken) _lock.Exit();
+        }
+    }
+
+    // SpinWait yields progressively instead of burning a core in a tight loop.
+    public static void Until(ref int flag)
+    {
+        var spinner = new SpinWait();
+        while (Volatile.Read(ref flag) == 0) spinner.SpinOnce();
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+Re-acquiring is not supported: with owner tracking on it throws `LockRecursionException`, without it the thread hangs. `SpinWait` yields progressively. Use these only after measuring: `lock` is usually better.
+
+## Interlocked and Volatile
+
+A single variable can be updated without a lock by a compare-and-swap loop:
+
+```csharp
+public static class Atomic
+{
+    // Compare-and-swap loop: retry if another thread changed the value in between.
+    public static void Max(ref int target, int candidate)
+    {
+        var seen = Volatile.Read(ref target);
+        while (candidate > seen)
+        {
+            var previous = Interlocked.CompareExchange(ref target, candidate, seen);
+            if (previous == seen) return;
+            seen = previous;
+        }
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+`CompareExchange` returns the previous value: if it is not what you saw, retry. Two related fields cannot be protected this way. More on the memory model in [module 18](../18-concurrency/expert.en.md).
+
+## LazyInitializer
+
+Lazy initialization of a field without a separate `Lazy<T>` object:
+
+```csharp
+public sealed class Cache
+{
+    private Dictionary<string, int>? _map;
+
+    // Under a race the factory may run more than once; only one result is published.
+    public Dictionary<string, int> Map => LazyInitializer.EnsureInitialized(ref _map, () => []);
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+With this overload a race may create several instances, but only one is stored. If the factory must run exactly once, use `Lazy<T>`. The dictionary in the example does not become thread-safe.
+
+## ThreadLocal
+
+Each thread accumulates its own result, so no lock is needed:
+
+```csharp
+public static class PerThread
+{
+    public static int Sum(int[] values)
+    {
+        using var partial = new ThreadLocal<int>(() => 0, trackAllValues: true);
+        Parallel.ForEach(values, value => partial.Value += value);
+        return partial.Values.Sum();
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+`Values` is available only with `trackAllValues: true`. `ThreadLocal<T>` does not follow `await` to another thread; `AsyncLocal<T>` does.
+
+## BlockingCollection
+
+A blocking producer–consumer queue:
+
+```csharp
+public static class Pipeline
+{
+    public static int Run(int items, int capacity)
+    {
+        using var queue = new BlockingCollection<int>(capacity);
+        var consumer = Task.Run(() => queue.GetConsumingEnumerable().Sum());
+
+        for (var i = 1; i <= items; i++) queue.Add(i);   // blocks while the queue is full
+        queue.CompleteAdding();                          // lets the consumer finish
+
+        return consumer.GetAwaiter().GetResult();
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+Waiting here occupies a thread. In async code use [`Channel<T>`](../18-concurrency/advanced.en.md).
+
+## Parallel.ForEachAsync
+
+An async loop with bounded concurrency and no hand-written semaphore:
+
+```csharp
+public static class Bounded
+{
+    public static async Task<int> SumAsync(IEnumerable<int> source, int degree, CancellationToken token = default)
+    {
+        var sum = 0;
+        var options = new ParallelOptions { MaxDegreeOfParallelism = degree, CancellationToken = token };
+        await Parallel.ForEachAsync(source, options, async (item, itemToken) =>
+        {
+            await Task.Yield();
+            Interlocked.Add(ref sum, item);
+        });
+        return sum;
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+Overloads without `ParallelOptions` run at most `ProcessorCount` operations at once. For I/O set the degree explicitly.
 
 ## Trade-offs and alternatives
 
@@ -273,3 +414,6 @@ No, `Dispose` is not thread-safe.
 - [System.Threading.RateLimiting](https://learn.microsoft.com/dotnet/api/system.threading.ratelimiting)
 - [Semaphore](https://learn.microsoft.com/dotnet/api/system.threading.semaphore)
 - [Semaphore and SemaphoreSlim](https://learn.microsoft.com/dotnet/standard/threading/semaphore-and-semaphoreslim)
+- [SpinLock](https://learn.microsoft.com/dotnet/api/system.threading.spinlock)
+- [LazyInitializer.EnsureInitialized](https://learn.microsoft.com/dotnet/api/system.threading.lazyinitializer.ensureinitialized)
+- [Parallel.ForEachAsync](https://learn.microsoft.com/dotnet/api/system.threading.tasks.parallel.foreachasync)

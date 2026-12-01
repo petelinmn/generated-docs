@@ -97,17 +97,70 @@ The offset must agree with `Kind`, and the UTC instant must fit the range. `Conv
 
 `R` on a `DateTimeOffset` converts to UTC, while on a `DateTime` it prints the same digits labelled `GMT` even if the time is local. `DateOnly.ToString("hh")` throws `FormatException`.
 
-## Other features
+## Zone catalogue and custom zones
 
-| API | Purpose |
-|---|---|
-| `TimeZoneInfo.Local`, `Utc`, `GetSystemTimeZones` | the machine zone, UTC, the list of zones |
-| `TimeZoneInfo.CreateCustomTimeZone` | a custom zone, handy in tests |
-| `DateTimeOffset.ParseExact` | parsing strictly by a format |
-| `DateTimeStyles.AdjustToUniversal`, `RoundtripKind` | convert to UTC while parsing; keep `Kind` |
-| `DateTime.SpecifyKind` | set `Kind` without converting the time |
-| `DateTime.DaysInMonth`, `IsLeapYear` | calendar checks |
-| `DateOnly.DayOfYear` | day number within the year |
+`TimeZoneInfo.Local` is the machine zone, `Utc` is UTC, `GetSystemTimeZones` lists those the system knows. `CreateCustomTimeZone` builds your own:
+
+```csharp
+public static class CustomZones
+{
+    // A fixed zone without daylight saving: independent of the machine's zone database.
+    public static TimeZoneInfo Fixed(string id, int hours) =>
+        TimeZoneInfo.CreateCustomTimeZone(id, TimeSpan.FromHours(hours), id, id);
+
+    public static IReadOnlyList<string> IdsWithOffset(TimeSpan baseOffset) =>
+        [.. TimeZoneInfo.GetSystemTimeZones().Where(z => z.BaseUtcOffset == baseOffset).Select(z => z.Id)];
+}
+```
+
+[Ex05_Other.cs](code/Examples/Ex05_Other.cs)
+
+The set of system zones depends on the machine, so do not rely on a particular list. A zone from this overload has no daylight saving and is handy in tests. On a server `Local` is the server's zone, not the user's.
+
+## Strict parsing and DateTimeStyles
+
+`ParseExact` accepts a list of allowed formats:
+
+```csharp
+public static class Parsing
+{
+    // Several accepted formats; text without an offset is treated as UTC.
+    public static DateTimeOffset ParseUtc(string text) => DateTimeOffset.ParseExact(
+        text,
+        ["yyyy-MM-dd'T'HH:mm:ssK", "dd.MM.yyyy HH:mm"],
+        CultureInfo.InvariantCulture,
+        DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
+
+    public static DateTime RoundTrip(string text) =>
+        DateTime.Parse(text, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+
+    // Relabels the value; the clock reading does not change.
+    public static DateTime AsUtc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
+}
+```
+
+[Ex05_Other.cs](code/Examples/Ex05_Other.cs)
+
+`AssumeUniversal` applies to text without an offset, `AdjustToUniversal` converts the result to UTC, `RoundtripKind` preserves `Kind`. `SpecifyKind` only relabels and does not convert: use it when you know which zone the value was written in.
+
+## Calendar calculations
+
+End of month and days left in the year:
+
+```csharp
+public static class CalendarFacts
+{
+    public static DateOnly EndOfMonth(DateOnly date) =>
+        new(date.Year, date.Month, DateTime.DaysInMonth(date.Year, date.Month));
+
+    public static int DaysLeftInYear(DateOnly date) =>
+        (DateTime.IsLeapYear(date.Year) ? 366 : 365) - date.DayOfYear;
+}
+```
+
+[Ex05_Other.cs](code/Examples/Ex05_Other.cs)
+
+Do not hard-code 28 or 365: `DaysInMonth` and `IsLeapYear` handle leap years.
 
 ## Trade-offs and alternatives
 
@@ -211,3 +264,5 @@ So the text does not depend on machine settings.
 - [DateTimeOffset](https://learn.microsoft.com/dotnet/api/system.datetimeoffset)
 - [TimeProvider](https://learn.microsoft.com/dotnet/api/system.timeprovider)
 - [Custom date and time format strings](https://learn.microsoft.com/dotnet/standard/base-types/custom-date-and-time-format-strings)
+- [TimeZoneInfo.CreateCustomTimeZone](https://learn.microsoft.com/dotnet/api/system.timezoneinfo.createcustomtimezone)
+- [DateTimeStyles](https://learn.microsoft.com/dotnet/api/system.globalization.datetimestyles)

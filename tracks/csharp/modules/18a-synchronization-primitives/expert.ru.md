@@ -141,16 +141,157 @@ lock (boxed)                                 // warning CS9216
 
 Получив отказ, не повторяйте сразу: увеличивайте паузу и добавляйте случайный разброс, иначе клиенты придут снова одновременно.
 
-## Остальные возможности
+## SpinLock и SpinWait
 
-| API | Назначение |
-|---|---|
-| `SpinWait`, `SpinLock` | активное ожидание для очень коротких участков |
-| `Interlocked`, `Volatile` | атомарные операции и порядок обращений к памяти |
-| `LazyInitializer.EnsureInitialized` | ленивая инициализация поля без объекта `Lazy<T>` |
-| `ThreadLocal<T>` | отдельное значение на поток |
-| `BlockingCollection<T>` | блокирующая очередь; `CompleteAdding`, `GetConsumingEnumerable` |
-| `Parallel.ForEachAsync` | обработка с ограничением параллелизма |
+`SpinLock` ждёт активно и годится только для очень коротких участков, где засыпание дороже самой работы. Это изменяемая структура: не храните её в `readonly`-поле и не копируйте.
+
+```csharp
+public sealed class SpinCounter
+{
+    // SpinLock is a mutable struct: never mark the field readonly and never copy it.
+    private SpinLock _lock = new(enableThreadOwnerTracking: false);
+    private long _value;
+
+    public long Value => Interlocked.Read(ref _value);
+
+    public void Increment()
+    {
+        var taken = false;
+        try
+        {
+            _lock.Enter(ref taken);
+            _value++;
+        }
+        finally
+        {
+            if (taken) _lock.Exit();
+        }
+    }
+
+    // SpinWait yields progressively instead of burning a core in a tight loop.
+    public static void Until(ref int flag)
+    {
+        var spinner = new SpinWait();
+        while (Volatile.Read(ref flag) == 0) spinner.SpinOnce();
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+Повторный захват не поддерживается: при включённом отслеживании владельца он бросает `LockRecursionException`, без него поток зависнет. `SpinWait` постепенно уступает процессор. Берите эти типы только после измерений: обычно `lock` лучше.
+
+## Interlocked и Volatile
+
+Одну переменную можно обновить без блокировки циклом «сравнить и заменить» (compare-and-swap):
+
+```csharp
+public static class Atomic
+{
+    // Compare-and-swap loop: retry if another thread changed the value in between.
+    public static void Max(ref int target, int candidate)
+    {
+        var seen = Volatile.Read(ref target);
+        while (candidate > seen)
+        {
+            var previous = Interlocked.CompareExchange(ref target, candidate, seen);
+            if (previous == seen) return;
+            seen = previous;
+        }
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+`CompareExchange` возвращает прежнее значение: если оно не то, что вы видели, повторяйте. Два связанных поля так не защитить. Подробнее о модели памяти — [модуль 18](../18-concurrency/expert.ru.md).
+
+## LazyInitializer
+
+Ленивая инициализация поля без отдельного объекта `Lazy<T>`:
+
+```csharp
+public sealed class Cache
+{
+    private Dictionary<string, int>? _map;
+
+    // Under a race the factory may run more than once; only one result is published.
+    public Dictionary<string, int> Map => LazyInitializer.EnsureInitialized(ref _map, () => []);
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+В этой перегрузке при гонке может быть создано несколько экземпляров, но сохранён только один. Если фабрика должна выполниться ровно раз, берите `Lazy<T>`. Сам словарь из примера не становится потокобезопасным.
+
+## ThreadLocal
+
+Каждый поток копит свой результат, и блокировка не нужна:
+
+```csharp
+public static class PerThread
+{
+    public static int Sum(int[] values)
+    {
+        using var partial = new ThreadLocal<int>(() => 0, trackAllValues: true);
+        Parallel.ForEach(values, value => partial.Value += value);
+        return partial.Values.Sum();
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+`Values` доступно только при `trackAllValues: true`. `ThreadLocal<T>` не следует за `await` на другой поток; для этого есть `AsyncLocal<T>`.
+
+## BlockingCollection
+
+Блокирующая очередь «производитель — потребитель»:
+
+```csharp
+public static class Pipeline
+{
+    public static int Run(int items, int capacity)
+    {
+        using var queue = new BlockingCollection<int>(capacity);
+        var consumer = Task.Run(() => queue.GetConsumingEnumerable().Sum());
+
+        for (var i = 1; i <= items; i++) queue.Add(i);   // blocks while the queue is full
+        queue.CompleteAdding();                          // lets the consumer finish
+
+        return consumer.GetAwaiter().GetResult();
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+Ожидание здесь занимает поток. В асинхронном коде используйте [`Channel<T>`](../18-concurrency/advanced.ru.md).
+
+## Parallel.ForEachAsync
+
+Асинхронный цикл с ограничением параллелизма без ручного семафора:
+
+```csharp
+public static class Bounded
+{
+    public static async Task<int> SumAsync(IEnumerable<int> source, int degree, CancellationToken token = default)
+    {
+        var sum = 0;
+        var options = new ParallelOptions { MaxDegreeOfParallelism = degree, CancellationToken = token };
+        await Parallel.ForEachAsync(source, options, async (item, itemToken) =>
+        {
+            await Task.Yield();
+            Interlocked.Add(ref sum, item);
+        });
+        return sum;
+    }
+}
+```
+
+[Ex08_Other.cs](code/Examples/Ex08_Other.cs)
+
+Перегрузки без `ParallelOptions` выполняют не больше `ProcessorCount` операций одновременно. Для ввода-вывода задавайте степень явно.
 
 ## Компромиссы и альтернативы
 
@@ -273,3 +414,6 @@ lock (boxed)                                 // warning CS9216
 - [System.Threading.RateLimiting](https://learn.microsoft.com/dotnet/api/system.threading.ratelimiting)
 - [Semaphore](https://learn.microsoft.com/dotnet/api/system.threading.semaphore)
 - [Semaphore and SemaphoreSlim](https://learn.microsoft.com/dotnet/standard/threading/semaphore-and-semaphoreslim)
+- [SpinLock](https://learn.microsoft.com/dotnet/api/system.threading.spinlock)
+- [LazyInitializer.EnsureInitialized](https://learn.microsoft.com/dotnet/api/system.threading.lazyinitializer.ensureinitialized)
+- [Parallel.ForEachAsync](https://learn.microsoft.com/dotnet/api/system.threading.tasks.parallel.foreachasync)
