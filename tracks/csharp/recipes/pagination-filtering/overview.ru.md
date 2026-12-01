@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [pagination, filtering, ef-core, offset-pagination, keyset-pagination, cursor]
 versions: ".NET 11, C# 15; Microsoft.EntityFrameworkCore.Sqlite 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Пагинация и фильтрация
@@ -64,3 +64,4 @@ var items = await db.Products.OrderBy(p => p.Id).Skip((page - 1) * size).Take(si
 - В других треках: [Python](../../../python/overview.ru.md) — пагинация в API на Python
 - Рецепты и библиотеки: [Dapper](../../libraries/dapper/overview.ru.md), [Mapperly](../../libraries/mapperly/overview.ru.md)
 - [System design: проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
+- [MSSQL: пагинация](../../../mssql/recipes/pagination/overview.ru.md)

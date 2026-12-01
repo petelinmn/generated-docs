@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dapper, micro-orm, sql, ado-net]
 versions: ".NET 11, C# 15; Dapper 2.1.100, Microsoft.Data.Sqlite 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 # Dapper
@@ -64,3 +64,4 @@ var users = cn.Query<User>("SELECT Id, Name FROM Users WHERE Id > @min", new { m
 - In other tracks: [Python](../../../python/overview.en.md) — working with databases in Python
 - Recipes and libraries: [Mapperly](../mapperly/overview.en.md)
 - [System design: choosing a store](../../../system-design/modules/04-data-storage/overview.en.md)
+- [Dapper with SQL Server](../../../mssql/libraries/dapper/overview.en.md)
