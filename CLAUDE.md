@@ -145,6 +145,7 @@ code/
 | opensearch | как python: `pyproject.toml` (клиент `opensearch-py`), `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; узел — контейнер `opensearchproject/opensearch:3.10.1` с отключённым плагином безопасности | pytest; тесты с живым узлом помечены `integration` и пропускаются без `localhost:9200` | `uv run pytest` |
 | rabbitmq | как python: `pyproject.toml` (клиент `pika`), `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; брокер — контейнер `rabbitmq:4-management` | pytest; тесты с живым брокером помечены `integration` и пропускаются без `localhost:5672` | `uv run pytest` |
 | postgresql | как python: `pyproject.toml`, SQL-примеры в `examples/`, решения в `solutions/`, тесты в `tests/`; сервер — Docker `postgres:17-alpine` | pytest; интеграционные тесты с живой БД помечены `integration` и пропускаются без `localhost:5432` | `uv run pytest` |
+| mssql | решение .NET `Code.slnx` как у csharp: `Examples/`, `Solutions/`, `Tests/`, `global.json`; клиент `Microsoft.Data.SqlClient`; сервер — контейнер `mcr.microsoft.com/mssql/server:2022-latest` | xUnit v3; тесты с живым сервером пропускаются без `localhost:1433` | `dotnet test` |
 
 Для новой технологии выбери её стандартный тестовый инструмент (Go — `go test`, Rust — `cargo test`, TypeScript — vitest и т. п.), опиши его в overview трека и добавь строку в эту таблицу.
 

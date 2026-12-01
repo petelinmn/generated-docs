@@ -71,6 +71,7 @@ CREATE TABLE orders (
 - [Секционирование PostgreSQL](../10-partitioning/overview.ru.md)
 - [Рецепт: миграции схемы](../../recipes/schema-migrations/overview.ru.md)
 - [Проект: сервис склада](../../projects/inventory-service/overview.ru.md)
+- [SQL Server: моделирование и DDL](../../../mssql/modules/03-data-modeling-ddl/overview.ru.md)
 
 ## Источники
 

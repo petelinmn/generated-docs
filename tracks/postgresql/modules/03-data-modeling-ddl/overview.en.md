@@ -71,6 +71,7 @@ CREATE TABLE orders (
 - [PostgreSQL partitioning](../10-partitioning/overview.en.md)
 - [Recipe: schema migrations](../../recipes/schema-migrations/overview.en.md)
 - [Project: inventory service](../../projects/inventory-service/overview.en.md)
+- [SQL Server modeling and DDL](../../../mssql/modules/03-data-modeling-ddl/overview.en.md)
 
 ## Sources
 

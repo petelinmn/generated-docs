@@ -85,3 +85,4 @@ EF generates `SELECT "p"."Title" FROM "Posts" … WHERE … "p"."Likes" >= @minL
 - [Query plans in PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.en.md)
 - [SQLAlchemy](../../../postgresql/libraries/sqlalchemy/overview.en.md)
 - [Recipe: schema migrations](../../../postgresql/recipes/schema-migrations/overview.en.md)
+- [SQL Server modeling and DDL](../../../mssql/modules/03-data-modeling-ddl/overview.en.md)

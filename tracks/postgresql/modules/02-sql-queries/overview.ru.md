@@ -75,6 +75,7 @@ ORDER BY total DESC;
 - [05 · Индексы](../05-indexes/overview.ru.md)
 - [06 · Транзакции](../06-transactions/overview.ru.md)
 - [psycopg: драйвер Python](../../libraries/psycopg/overview.ru.md)
+- [SQL Server: запросы T-SQL](../../../mssql/modules/02-tsql-queries/overview.ru.md)
 
 ## Источники
 

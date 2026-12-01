@@ -604,6 +604,49 @@
 
 - [ ] projects/inventory-service
 
+## mssql
+
+### Часть 1. Основы
+
+- [ ] 01-mssql-basics
+- [ ] 02-tsql-queries
+- [ ] 03-data-modeling-ddl
+- [ ] 04-joins-and-subqueries
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-indexes
+- [ ] 06-transactions
+- [ ] 07-programmability
+- [ ] 08-json-xml
+- [ ] 09-performance-plans
+
+### Часть 3. Темы для опытных
+
+- [ ] 10-partitioning
+- [ ] 11-high-availability
+- [ ] 12-backups-and-recovery
+- [ ] 13-security
+- [ ] 14-operations
+
+### Библиотеки и инструменты
+
+- [ ] libraries/sqlclient
+- [ ] libraries/dapper
+- [ ] tools/sqlcmd
+- [ ] tools/ssms
+
+### Рецепты
+
+- [ ] recipes/pagination
+- [ ] recipes/upsert
+- [ ] recipes/schema-migrations
+- [ ] recipes/job-queue
+
+### Проекты
+
+- [ ] projects/order-service
+
 ## system-design
 
 ### Часть 1. Основы

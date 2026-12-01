@@ -78,6 +78,7 @@ INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 - [Безопасность PostgreSQL](../13-security/overview.ru.md)
 - [psql](../../tools/psql/overview.ru.md)
 - [pgAdmin](../../tools/pgadmin/overview.ru.md)
+- [SQL Server: основы](../../../mssql/modules/01-mssql-basics/overview.ru.md)
 
 ## Источники
 
