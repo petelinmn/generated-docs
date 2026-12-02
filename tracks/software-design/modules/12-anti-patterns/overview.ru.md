@@ -97,3 +97,4 @@ rich account: insufficient funds, balance 10
 
 - Пререквизиты: [08 · Запахи кода и рефакторинг](../08-code-smells-and-refactoring/overview.ru.md), [01 · SOLID](../01-solid/overview.ru.md), [11 · DDD](../11-domain-driven-design/overview.ru.md)
 - Аналоги: [07 · Внедрение зависимостей](../07-dependency-injection/overview.ru.md) (Service Locator)
+- Дальше: [13 · Паттерны и идиомы языков](../13-patterns-and-language-idioms/overview.ru.md)

@@ -97,3 +97,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 
 - Prerequisites: [08 · Code smells and refactoring](../08-code-smells-and-refactoring/overview.en.md), [01 · SOLID](../01-solid/overview.en.md), [11 · DDD](../11-domain-driven-design/overview.en.md)
 - Analogs: [07 · Dependency injection](../07-dependency-injection/overview.en.md) (Service Locator)
+- Next: [13 · Patterns and language idioms](../13-patterns-and-language-idioms/overview.en.md)
