@@ -5,7 +5,7 @@ track: software-design
 kind: module
 doc: overview
 slug: 06-behavioral-patterns-2
-part: 1
+part: 2
 levels: [1, 2, 3, 4]
 tags: [gof,behavioral-patterns,iterator,chain-of-responsibility,mediator,memento,visitor,interpreter]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
@@ -88,6 +88,6 @@ print(",".join(str(n) for n in Countdown(5) if n % 2 == 1))
 ## Связанные материалы
 
 - Пререквизиты: [05 · Поведенческие паттерны, часть 1](../05-behavioral-patterns-1/overview.ru.md), [04 · Структурные паттерны](../04-structural-patterns/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [07 · Внедрение зависимостей](../07-dependency-injection/overview.ru.md)
 - В C#: [Основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)

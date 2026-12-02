@@ -77,3 +77,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [System design: event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md)
 - [Композиция в React](../../../react/modules/02-props-and-composition/overview.ru.md)
 - [Проектирование ПО](../../../software-design/overview.ru.md) — принципы и паттерны проектирования
+- [Проектирование ПО: паттерны доступа к данным](../../../software-design/modules/09-data-access-patterns/overview.ru.md) — Repository, Unit of Work, Service Layer, DTO

@@ -5,7 +5,7 @@ track: software-design
 kind: module
 doc: overview
 slug: 06-behavioral-patterns-2
-part: 1
+part: 2
 levels: [1, 2, 3, 4]
 tags: [gof,behavioral-patterns,iterator,chain-of-responsibility,mediator,memento,visitor,interpreter]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
@@ -88,6 +88,6 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 ## Related materials
 
 - Prerequisites: [05 · Behavioural patterns, part 1](../05-behavioral-patterns-1/overview.en.md), [04 · Structural patterns](../04-structural-patterns/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [07 · Dependency injection](../07-dependency-injection/overview.en.md)
 - In C#: [OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)

@@ -5,7 +5,7 @@ track: software-design
 kind: module
 doc: advanced
 slug: 06-behavioral-patterns-2
-part: 1
+part: 2
 tags: [gof,behavioral-patterns,iterator,chain-of-responsibility,mediator,memento,visitor,interpreter]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: draft
