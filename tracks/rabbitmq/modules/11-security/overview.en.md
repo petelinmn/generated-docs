@@ -71,3 +71,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Next: [12 · Federation and Shovel](../12-federation-and-shovel/overview.en.md)
 - Analogues in other tracks: [Linux](../../../linux/overview.en.md)
 - [rabbitmqctl](../../tools/rabbitmqctl/overview.en.md)
+- Kafka: [11 · Security](../../../kafka/modules/11-security/overview.en.md)

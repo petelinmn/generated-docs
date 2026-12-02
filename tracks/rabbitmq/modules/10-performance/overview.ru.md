@@ -69,3 +69,4 @@ y.basic_consume("perf", cb)   # cb acks every 100th message with multiple=True
 - Дальше: [11 · Безопасность](../11-security/overview.ru.md)
 - Аналоги в других треках: [Linux](../../../linux/overview.ru.md)
 - [13 · Внутреннее устройство](../13-internals/overview.ru.md)
+- Kafka: [10 · Производительность](../../../kafka/modules/10-performance/overview.ru.md)

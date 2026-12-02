@@ -68,3 +68,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - Prerequisites: [01 · Kafka basics](../01-kafka-basics/overview.en.md)
 - Next: [03 · Consumers and groups](../03-consumers-and-groups/overview.en.md)
 - Analogues in other tracks: [RabbitMQ: reliability and publisher confirms](../../../rabbitmq/modules/05-reliability/overview.en.md)
+- [10 · Performance](../10-performance/overview.en.md) — batches, `linger.ms`, compression

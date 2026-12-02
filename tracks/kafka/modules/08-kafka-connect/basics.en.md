@@ -92,7 +92,7 @@ The sink wrote the topic's contents to a file. Note: the source has the paramete
 
 - Next: [advanced theory](advanced.en.md) — lifecycle, transforms, configuration validation
 - Before: [07 · Replication and availability](../07-replication-and-availability/basics.en.md)
-- Next module: [09 · Monitoring and operations](../../overview.en.md)
+- Next module: [09 · Monitoring and operations](../09-monitoring/overview.en.md)
 
 ## Sources
 

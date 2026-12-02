@@ -100,7 +100,7 @@ Converters (`key.converter`, `value.converter`) turn Connect's data into Kafka's
 - Before: [basics](basics.en.md)
 - Next: [expert theory](expert.en.md)
 - [06 · Schemas and serialization](../06-schemas-and-serialization/advanced.en.md)
-- Next module: [09 · Monitoring and operations](../../overview.en.md)
+- Next module: [09 · Monitoring and operations](../09-monitoring/overview.en.md)
 
 ## Sources
 

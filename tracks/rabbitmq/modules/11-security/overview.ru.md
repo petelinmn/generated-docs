@@ -71,3 +71,4 @@ rabbitmqctl set_permissions -p shop alice "^app\..*" "^app\..*" "^app\..*"
 - Дальше: [12 · Federation и Shovel](../12-federation-and-shovel/overview.ru.md)
 - Аналоги в других треках: [Linux](../../../linux/overview.ru.md)
 - [rabbitmqctl](../../tools/rabbitmqctl/overview.ru.md)
+- Kafka: [11 · Безопасность](../../../kafka/modules/11-security/overview.ru.md)

@@ -70,3 +70,4 @@ Everything was run against a real three-broker Apache Kafka 4.3.1 cluster in Doc
 - [System design: replication and sharding](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)
 - [System design: consensus and coordination](../../../system-design/modules/12-consensus-and-coordination/overview.en.md)
 - [PostgreSQL replication](../../../postgresql/modules/11-replication/overview.en.md)
+- [09 · Monitoring and operations](../09-monitoring/overview.en.md) — under-replicated partitions in metrics

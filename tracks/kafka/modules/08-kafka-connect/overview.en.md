@@ -66,5 +66,5 @@ Everything was run against a real Kafka Connect 4.3.1 worker in Docker (see the 
 ## Related materials
 
 - Prerequisites: [01 · Kafka basics](../01-kafka-basics/overview.en.md), [06 · Schemas and serialization](../06-schemas-and-serialization/overview.en.md)
-- Next: [09 · Monitoring and operations](../../overview.en.md)
+- Next: [09 · Monitoring and operations](../09-monitoring/overview.en.md)
 - Analogues in other tracks: [RabbitMQ: Federation and Shovel](../../../rabbitmq/modules/12-federation-and-shovel/overview.en.md)

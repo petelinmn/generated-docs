@@ -226,7 +226,7 @@ worker: connect-distributed.sh worker.properties (internal topics RF=3, plugin.p
 
 - Previous level: [advanced theory](advanced.en.md)
 - Before: [07 · Replication and availability](../07-replication-and-availability/expert.en.md)
-- Next module: [09 · Monitoring and operations](../../overview.en.md)
+- Next module: [09 · Monitoring and operations](../09-monitoring/overview.en.md)
 
 ## Sources
 

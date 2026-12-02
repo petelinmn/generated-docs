@@ -100,7 +100,7 @@ bad config: 400 {"error_code": 400, "message": "Connector configuration is inval
 - Раньше: [основы](basics.ru.md)
 - Дальше: [экспертная теория](expert.ru.md)
 - [06 · Схемы и сериализация](../06-schemas-and-serialization/advanced.ru.md)
-- Следующий модуль: [09 · Мониторинг и эксплуатация](../../overview.ru.md)
+- Следующий модуль: [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md)
 
 ## Источники
 

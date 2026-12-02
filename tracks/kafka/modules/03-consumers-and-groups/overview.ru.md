@@ -70,3 +70,4 @@ if m and not m.error():
 - Пререквизиты: [01 · Основы Kafka](../01-kafka-basics/overview.ru.md), [02 · Производители](../02-producers/overview.ru.md)
 - Дальше: [04 · Темы, хранение и компактация](../04-topics-and-retention/overview.ru.md)
 - Аналоги в других треках: [RabbitMQ: очереди и доставка](../../../rabbitmq/modules/03-queues-and-delivery/overview.ru.md)
+- [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md) — lag и состояние групп

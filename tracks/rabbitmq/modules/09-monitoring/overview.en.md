@@ -69,3 +69,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Next: [10 · Flow control and performance](../10-performance/overview.en.md)
 - Analogues in other tracks: [Linux](../../../linux/overview.en.md)
 - [rabbitmqctl](../../tools/rabbitmqctl/overview.en.md)
+- Kafka: [09 · Monitoring and operations](../../../kafka/modules/09-monitoring/overview.en.md)

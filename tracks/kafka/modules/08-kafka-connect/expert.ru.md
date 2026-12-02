@@ -226,7 +226,7 @@ worker: connect-distributed.sh worker.properties (internal topics RF=3, plugin.p
 
 - Предыдущий уровень: [продвинутая теория](advanced.ru.md)
 - Раньше: [07 · Репликация и доступность](../07-replication-and-availability/expert.ru.md)
-- Следующий модуль: [09 · Мониторинг и эксплуатация](../../overview.ru.md)
+- Следующий модуль: [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md)
 
 ## Источники
 

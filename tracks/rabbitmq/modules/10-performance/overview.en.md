@@ -69,3 +69,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Next: [11 · Security](../11-security/overview.en.md)
 - Analogues in other tracks: [Linux](../../../linux/overview.en.md)
 - [13 · Internals](../13-internals/overview.en.md)
+- Kafka: [10 · Performance](../../../kafka/modules/10-performance/overview.en.md)

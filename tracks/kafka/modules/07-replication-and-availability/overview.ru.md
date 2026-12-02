@@ -70,3 +70,4 @@ kafka-topics.sh --bootstrap-server kafka1:19092 --create --topic rep --partition
 - [System design: репликация и шардирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
 - [System design: консенсус и координация](../../../system-design/modules/12-consensus-and-coordination/overview.ru.md)
 - [Репликация PostgreSQL](../../../postgresql/modules/11-replication/overview.ru.md)
+- [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md) — недореплицированные партиции в метриках

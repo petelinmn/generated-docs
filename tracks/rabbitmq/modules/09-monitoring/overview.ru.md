@@ -69,3 +69,4 @@ print(q["messages_ready"], q["messages_unacknowledged"], q["consumers"])   # 7 3
 - Дальше: [10 · Управление потоком и производительность](../10-performance/overview.ru.md)
 - Аналоги в других треках: [Linux](../../../linux/overview.ru.md)
 - [rabbitmqctl](../../tools/rabbitmqctl/overview.ru.md)
+- Kafka: [09 · Мониторинг и эксплуатация](../../../kafka/modules/09-monitoring/overview.ru.md)

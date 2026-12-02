@@ -68,3 +68,4 @@ p.flush()
 - Пререквизиты: [01 · Основы Kafka](../01-kafka-basics/overview.ru.md)
 - Дальше: [03 · Потребители и группы](../03-consumers-and-groups/overview.ru.md)
 - Аналоги в других треках: [RabbitMQ: надёжность и подтверждения издателя](../../../rabbitmq/modules/05-reliability/overview.ru.md)
+- [10 · Производительность](../10-performance/overview.ru.md) — пакеты, `linger.ms`, сжатие

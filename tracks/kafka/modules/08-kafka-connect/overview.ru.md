@@ -66,5 +66,5 @@ rest("POST", "/connectors", {"name": "file-src", "config": {
 ## Связанные материалы
 
 - Пререквизиты: [01 · Основы Kafka](../01-kafka-basics/overview.ru.md), [06 · Схемы и сериализация](../06-schemas-and-serialization/overview.ru.md)
-- Дальше: [09 · Мониторинг и эксплуатация](../../overview.ru.md)
+- Дальше: [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md)
 - Аналоги в других треках: [RabbitMQ: Federation и Shovel](../../../rabbitmq/modules/12-federation-and-shovel/overview.ru.md)
