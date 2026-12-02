@@ -8,7 +8,7 @@ slug: 01-solid
 part: 1
 tags: [solid,srp,ocp,lsp,isp,dip,design-principles]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 
@@ -303,7 +303,7 @@ StudentDiscount: 90.00
 SeasonalDiscount: 95.00
 ```
 
-The `SeasonalDiscount` rule was added without editing `PriceCalculator`. This is Strategy from [GoF](../03-creational-patterns/overview.en.md): polymorphism instead of conditional branches. In Python the role of a strategy is often played by a plain function.
+The `SeasonalDiscount` rule was added without editing `PriceCalculator`. This is [Strategy](../05-behavioral-patterns-1/basics.en.md): polymorphism instead of conditional branches. In Python the role of a strategy is often played by a plain function.
 
 ## L — a subclass replaces its parent
 

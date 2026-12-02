@@ -76,3 +76,4 @@ public class CalculatorTests
 - Recipes and libraries: [FluentValidation](../../libraries/fluentvalidation/overview.en.md), [NSubstitute](../../libraries/nsubstitute/overview.en.md), [Spectre.Console](../../libraries/spectre-console/overview.en.md), [Testcontainers](../../libraries/testcontainers/overview.en.md)
 - [Testing React components](../../../react/modules/10-testing/overview.en.md)
 - [Date and time](../09a-date-and-time/overview.en.md)
+- Software design: [14 · Designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md)

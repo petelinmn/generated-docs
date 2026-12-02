@@ -8,7 +8,7 @@ slug: 08-code-smells-and-refactoring
 part: 2
 tags: [code-smells,refactoring,characterization-test,extract-method,primitive-obsession,technical-debt]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

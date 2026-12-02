@@ -8,7 +8,7 @@ slug: 01-solid
 part: 1
 tags: [solid,srp,ocp,lsp,isp,dip,design-principles]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 
@@ -303,7 +303,7 @@ StudentDiscount: 90.00
 SeasonalDiscount: 95.00
 ```
 
-Правило `SeasonalDiscount` добавлено без правки `PriceCalculator`. Это Strategy из [GoF](../03-creational-patterns/overview.ru.md): полиморфизм вместо условных веток. В Python роль стратегии часто играет обычная функция.
+Правило `SeasonalDiscount` добавлено без правки `PriceCalculator`. Это [Strategy](../05-behavioral-patterns-1/basics.ru.md): полиморфизм вместо условных веток. В Python роль стратегии часто играет обычная функция.
 
 ## L — наследник заменяет предка
 

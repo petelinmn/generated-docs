@@ -78,3 +78,5 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [Composition in React](../../../react/modules/02-props-and-composition/overview.en.md)
 - [Software design](../../../software-design/overview.en.md) — design principles and patterns
 - [Software design: data access patterns](../../../software-design/modules/09-data-access-patterns/overview.en.md) — Repository, Unit of Work, Service Layer, DTO
+- Software design: [10 · Architectural patterns](../../../software-design/modules/10-architectural-patterns/overview.en.md)
+- Software design: [11 · Domain-driven design](../../../software-design/modules/11-domain-driven-design/overview.en.md)

@@ -9,7 +9,7 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [solid,srp,ocp,lsp,isp,dip,design-principles]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

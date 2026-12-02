@@ -8,7 +8,7 @@ slug: 02-core-principles
 part: 1
 tags: [dry,kiss,yagni,law-of-demeter,tell-dont-ask,composition-over-inheritance,coupling,cohesion,grasp]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

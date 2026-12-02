@@ -62,3 +62,4 @@ bus.Subscribe<OrderPlaced>(e => Invoices[e.OrderId] = e.Total);
 - Deployment: [Kubernetes: deployments](../../../kubernetes/modules/05-deployments/overview.en.md)
 - [Views, functions and triggers in PostgreSQL](../../../postgresql/modules/07-views-functions/overview.en.md)
 - [Software design](../../../software-design/overview.en.md) — principles and patterns inside an application
+- Software design: [10 · Architectural patterns](../../../software-design/modules/10-architectural-patterns/overview.en.md)

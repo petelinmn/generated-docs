@@ -77,3 +77,4 @@ c.Click();                                         // clicked
 - Делегаты и рефлексия: [20 · Рефлексия и генераторы кода](../20-reflection-and-source-generators/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — функции как объекты, замыкания
 - Рецепты и библиотеки: [FluentValidation](../../libraries/fluentvalidation/overview.ru.md)
+- Проектирование ПО: [13 · Паттерны и идиомы языков](../../../software-design/modules/13-patterns-and-language-idioms/overview.ru.md)

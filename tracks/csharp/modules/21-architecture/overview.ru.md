@@ -78,3 +78,5 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [Композиция в React](../../../react/modules/02-props-and-composition/overview.ru.md)
 - [Проектирование ПО](../../../software-design/overview.ru.md) — принципы и паттерны проектирования
 - [Проектирование ПО: паттерны доступа к данным](../../../software-design/modules/09-data-access-patterns/overview.ru.md) — Repository, Unit of Work, Service Layer, DTO
+- Проектирование ПО: [10 · Архитектурные шаблоны](../../../software-design/modules/10-architectural-patterns/overview.ru.md)
+- Проектирование ПО: [11 · Предметно-ориентированное проектирование](../../../software-design/modules/11-domain-driven-design/overview.ru.md)

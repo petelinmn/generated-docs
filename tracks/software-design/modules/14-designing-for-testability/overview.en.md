@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [testability,test-double,seam,pure-function,functional-core,dependency-injection,stub,spy,mock]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

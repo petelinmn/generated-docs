@@ -8,7 +8,7 @@ slug: 09-data-access-patterns
 part: 2
 tags: [repository,unit-of-work,data-mapper,active-record,service-layer,dto,specification,n-plus-one]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 
@@ -244,6 +244,7 @@ An in-memory Specification is handy for domain rules ("can the customer get a di
 ## Sources
 
 - [DbContext Class — EF Core](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.dbcontext)
+- [Infrastructure persistence layer with EF Core — Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-implementation-entity-framework-core)
 - [Eager Loading of Related Data — EF Core](https://learn.microsoft.com/en-us/ef/core/querying/related-data/eager)
 - [Session Basics — SQLAlchemy](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
 - [Active Record (Fowler)](https://martinfowler.com/eaaCatalog/activeRecord.html)

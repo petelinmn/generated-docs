@@ -76,3 +76,4 @@ public class CalculatorTests
 - Рецепты и библиотеки: [FluentValidation](../../libraries/fluentvalidation/overview.ru.md), [NSubstitute](../../libraries/nsubstitute/overview.ru.md), [Spectre.Console](../../libraries/spectre-console/overview.ru.md), [Testcontainers](../../libraries/testcontainers/overview.ru.md)
 - [Тестирование компонентов React](../../../react/modules/10-testing/overview.ru.md)
 - [Дата и время](../09a-date-and-time/overview.ru.md)
+- Проектирование ПО: [14 · Проектирование для тестируемости](../../../software-design/modules/14-designing-for-testability/overview.ru.md)

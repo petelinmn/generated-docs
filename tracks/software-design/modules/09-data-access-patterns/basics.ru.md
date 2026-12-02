@@ -8,7 +8,7 @@ slug: 09-data-access-patterns
 part: 2
 tags: [repository,unit-of-work,data-mapper,active-record,service-layer,dto,specification,n-plus-one]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

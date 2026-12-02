@@ -8,7 +8,7 @@ slug: 07-dependency-injection
 part: 2
 tags: [dependency-injection,inversion-of-control,ioc-container,composition-root,service-locator,lifetimes]
 versions: "C# 15 (.NET 11, Microsoft.Extensions.DependencyInjection 11.0.0); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

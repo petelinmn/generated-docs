@@ -8,7 +8,7 @@ slug: 04-structural-patterns
 part: 1
 tags: [gof,structural-patterns,adapter,bridge,composite,decorator,facade,flyweight,proxy]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

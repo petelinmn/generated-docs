@@ -61,3 +61,4 @@ Account account = Account.Replay([new Deposited(100), new Withdrawn(30)]); // ba
 - In other tracks: [C#: architecture and CQRS](../../../csharp/modules/21-architecture/overview.en.md), [Kafka basics](../../../kafka/modules/01-kafka-basics/overview.en.md)
 - [Reducers in React](../../../react/modules/08-context-and-reducers/overview.en.md)
 - [Redux Toolkit](../../../react/libraries/redux/overview.en.md)
+- Software design: [11 · Domain-driven design](../../../software-design/modules/11-domain-driven-design/overview.en.md)

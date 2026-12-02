@@ -76,6 +76,7 @@ B
 - Дальше: следующий модуль по [дорожной карте трека Python](../../overview.ru.md).
 - Аналог в JavaScript: [03 · Variables and scopes](../../../javascript/modules/03-scopes-and-hoisting/overview.ru.md).
 - Аналог в C#: [03 · Control flow and methods](../../../csharp/modules/03-control-flow-and-methods/overview.ru.md).
+- Проектирование ПО: [13 · Паттерны и идиомы языков](../../../software-design/modules/13-patterns-and-language-idioms/overview.ru.md)
 
 ## Источники
 

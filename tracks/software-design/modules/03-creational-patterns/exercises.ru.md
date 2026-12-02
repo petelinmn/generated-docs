@@ -8,7 +8,7 @@ slug: 03-creational-patterns
 part: 1
 tags: [gof,creational-patterns,singleton,factory-method,abstract-factory,builder,prototype]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 

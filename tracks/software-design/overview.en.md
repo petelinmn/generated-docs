@@ -8,7 +8,7 @@ slug: software-design
 tags: [software-design, design-patterns, solid, gof, architecture, refactoring]
 versions: "C# 15 (.NET 11); Python 3.12+"
 default_level: 4
-status: draft
+status: verified
 updated: 2026-12-02
 ---
 
