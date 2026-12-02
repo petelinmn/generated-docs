@@ -102,7 +102,7 @@ A builder is justified when you need **step-by-step** assembly and **validation 
 - Before: [basics](basics.en.md)
 - Next: [expert theory](expert.en.md)
 - [01 · SOLID](../01-solid/advanced.en.md) — DIP and dependency injection
-- Next module: [04 · Structural GoF patterns](../../overview.en.md)
+- Next module: [04 · Structural GoF patterns](../04-structural-patterns/overview.en.md)
 
 ## Sources
 

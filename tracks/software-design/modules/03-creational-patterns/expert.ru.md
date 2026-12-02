@@ -215,7 +215,7 @@ Prototype       : copy a specimen - decide deep vs shallow explicitly
 
 - Предыдущий уровень: [продвинутая теория](advanced.ru.md)
 - Раньше: [02 · Базовые принципы проектирования](../02-core-principles/expert.ru.md)
-- Следующий модуль: [04 · Структурные паттерны GoF](../../overview.ru.md)
+- Следующий модуль: [04 · Структурные паттерны GoF](../04-structural-patterns/overview.ru.md)
 
 ## Источники
 

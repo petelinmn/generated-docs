@@ -215,7 +215,7 @@ Prototype       : copy a specimen - decide deep vs shallow explicitly
 
 - Previous level: [advanced theory](advanced.en.md)
 - Before: [02 · Core design principles](../02-core-principles/expert.en.md)
-- Next module: [04 · Structural GoF patterns](../../overview.en.md)
+- Next module: [04 · Structural GoF patterns](../04-structural-patterns/overview.en.md)
 
 ## Sources
 

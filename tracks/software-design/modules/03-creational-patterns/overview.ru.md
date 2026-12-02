@@ -100,6 +100,6 @@ unknown format 'xml'
 ## Связанные материалы
 
 - Пререквизиты: [01 · SOLID](../01-solid/overview.ru.md), [02 · Базовые принципы проектирования](../02-core-principles/overview.ru.md)
-- Дальше: [04 · Структурные паттерны GoF](../../overview.ru.md)
+- Дальше: [04 · Структурные паттерны GoF](../04-structural-patterns/overview.ru.md)
 - В C#: [Внедрение зависимостей](../../../csharp/modules/13-di-config-logging/overview.ru.md), [Основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)

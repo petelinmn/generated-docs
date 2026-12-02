@@ -100,6 +100,6 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 ## Related materials
 
 - Prerequisites: [01 · SOLID](../01-solid/overview.en.md), [02 · Core design principles](../02-core-principles/overview.en.md)
-- Next: [04 · Structural GoF patterns](../../overview.en.md)
+- Next: [04 · Structural GoF patterns](../04-structural-patterns/overview.en.md)
 - In C#: [Dependency injection](../../../csharp/modules/13-di-config-logging/overview.en.md), [OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)

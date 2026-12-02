@@ -600,7 +600,7 @@ After editing the shallow copy the original was "spoiled": the tags and the addr
 
 - Next: [advanced theory](advanced.en.md) — thread safety, Singleton and DI, deep copying
 - Before: [02 · Core design principles](../02-core-principles/basics.en.md), [01 · SOLID](../01-solid/basics.en.md)
-- Next module: [04 · Structural GoF patterns](../../overview.en.md)
+- Next module: [04 · Structural GoF patterns](../04-structural-patterns/overview.en.md)
 - In C#: [Dependency injection](../../../csharp/modules/13-di-config-logging/basics.en.md)
 
 ## Sources

@@ -600,7 +600,7 @@ deep copy tags=[draft,own]
 
 - Дальше: [продвинутая теория](advanced.ru.md) — потокобезопасность, Singleton и DI, глубокое копирование
 - Раньше: [02 · Базовые принципы проектирования](../02-core-principles/basics.ru.md), [01 · SOLID](../01-solid/basics.ru.md)
-- Следующий модуль: [04 · Структурные паттерны GoF](../../overview.ru.md)
+- Следующий модуль: [04 · Структурные паттерны GoF](../04-structural-patterns/overview.ru.md)
 - В C#: [Внедрение зависимостей](../../../csharp/modules/13-di-config-logging/basics.ru.md)
 
 ## Источники
