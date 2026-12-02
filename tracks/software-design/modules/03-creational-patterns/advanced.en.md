@@ -107,5 +107,5 @@ A builder is justified when you need **step-by-step** assembly and **validation 
 ## Sources
 
 - [Singleton pattern (Wikipedia)](https://en.wikipedia.org/wiki/Singleton_pattern)
-- [Lazy<T> — .NET API](https://learn.microsoft.com/en-us/dotnet/api/system.lazy-1)
+- [`Lazy<T>` — .NET API](https://learn.microsoft.com/en-us/dotnet/api/system.lazy-1)
 - [copy — Shallow and deep copy operations](https://docs.python.org/3/library/copy.html)

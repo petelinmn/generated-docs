@@ -107,5 +107,5 @@ updated: 2026-12-02
 ## Источники
 
 - [Singleton pattern (Wikipedia)](https://en.wikipedia.org/wiki/Singleton_pattern)
-- [Lazy<T> — .NET API](https://learn.microsoft.com/en-us/dotnet/api/system.lazy-1)
+- [`Lazy<T>` — .NET API](https://learn.microsoft.com/en-us/dotnet/api/system.lazy-1)
 - [copy — Shallow and deep copy operations](https://docs.python.org/3/library/copy.html)

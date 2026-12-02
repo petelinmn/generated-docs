@@ -606,6 +606,6 @@ deep copy tags=[draft,own]
 ## Источники
 
 - [Design Patterns (Wikipedia)](https://en.wikipedia.org/wiki/Design_Patterns)
-- [Lazy<T> — .NET API](https://learn.microsoft.com/en-us/dotnet/api/system.lazy-1)
+- [`Lazy<T>` — .NET API](https://learn.microsoft.com/en-us/dotnet/api/system.lazy-1)
 - [copy — Shallow and deep copy operations](https://docs.python.org/3/library/copy.html)
 - [dataclasses — Data Classes](https://docs.python.org/3/library/dataclasses.html)
