@@ -100,3 +100,4 @@ pickup:   0
 - Дальше: [06 · Поведенческие паттерны GoF, часть 2](../06-behavioral-patterns-2/overview.ru.md)
 - В C#: [Основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)
+- Рецепт: [Undo/redo на Command и Memento](../../recipes/undo-redo/overview.ru.md)

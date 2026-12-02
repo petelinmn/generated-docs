@@ -108,3 +108,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - Next: [11 · Domain-driven design](../11-domain-driven-design/overview.en.md)
 - In C#: [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - In system design: [Architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
+- Recipe: [Plugin architecture](../../recipes/plugin-architecture/overview.en.md)

@@ -91,3 +91,5 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - Next: [07 · Dependency injection](../07-dependency-injection/overview.en.md)
 - In C#: [OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)
+- Recipe: [Undo/redo with Command and Memento](../../recipes/undo-redo/overview.en.md)
+- Recipe: [A validation pipeline](../../recipes/validation-pipeline/overview.en.md)

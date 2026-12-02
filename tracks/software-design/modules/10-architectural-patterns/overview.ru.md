@@ -108,3 +108,4 @@ for id in (1, 2, 3):
 - Дальше: [11 · Предметно-ориентированное проектирование](../11-domain-driven-design/overview.ru.md)
 - В C#: [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - В проектировании систем: [Стили архитектуры](../../../system-design/modules/11-architecture-styles/overview.ru.md)
+- Рецепт: [Архитектура плагинов](../../recipes/plugin-architecture/overview.ru.md)
