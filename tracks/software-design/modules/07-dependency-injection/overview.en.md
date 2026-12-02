@@ -110,5 +110,6 @@ All examples were run on C# (.NET 11, `Microsoft.Extensions.DependencyInjection`
 
 - Prerequisites: [01 · SOLID](../01-solid/overview.en.md), [03 · Creational patterns](../03-creational-patterns/overview.en.md)
 - Next: [08 · Code smells and refactoring](../08-code-smells-and-refactoring/overview.en.md)
+- Analogs: [12 · Anti-patterns](../12-anti-patterns/overview.en.md) (Service Locator)
 - In C#: [Dependency injection, configuration, logging](../../../csharp/modules/13-di-config-logging/overview.en.md), [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)

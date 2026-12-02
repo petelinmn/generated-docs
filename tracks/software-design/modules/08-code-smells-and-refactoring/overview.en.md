@@ -106,6 +106,7 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 
 - Prerequisites: [01 · SOLID](../01-solid/overview.en.md), [02 · Core design principles](../02-core-principles/overview.en.md)
 - Next: [09 · Data access patterns](../09-data-access-patterns/overview.en.md)
+- Analogs: [12 · Anti-patterns](../12-anti-patterns/overview.en.md)
 - Before: [07 · Dependency injection](../07-dependency-injection/overview.en.md)
 - In C#: [OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md), [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)

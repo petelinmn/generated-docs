@@ -110,5 +110,6 @@ smtp -> a@x.io
 
 - Пререквизиты: [01 · SOLID](../01-solid/overview.ru.md), [03 · Порождающие паттерны](../03-creational-patterns/overview.ru.md)
 - Дальше: [08 · Запахи кода и рефакторинг](../08-code-smells-and-refactoring/overview.ru.md)
+- Аналоги: [12 · Антипаттерны](../12-anti-patterns/overview.ru.md) (Service Locator)
 - В C#: [Внедрение зависимостей, конфигурация, логирование](../../../csharp/modules/13-di-config-logging/overview.ru.md), [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)

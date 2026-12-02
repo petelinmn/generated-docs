@@ -106,6 +106,7 @@ same as before: True
 
 - Пререквизиты: [01 · SOLID](../01-solid/overview.ru.md), [02 · Базовые принципы проектирования](../02-core-principles/overview.ru.md)
 - Дальше: [09 · Паттерны доступа к данным](../09-data-access-patterns/overview.ru.md)
+- Аналоги: [12 · Антипаттерны](../12-anti-patterns/overview.ru.md)
 - Раньше: [07 · Внедрение зависимостей](../07-dependency-injection/overview.ru.md)
 - В C#: [Основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md), [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)
