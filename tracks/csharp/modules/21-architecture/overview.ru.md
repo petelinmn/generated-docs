@@ -76,3 +76,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [System design: архитектурные стили](../../../system-design/modules/11-architecture-styles/overview.ru.md)
 - [System design: event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md)
 - [Композиция в React](../../../react/modules/02-props-and-composition/overview.ru.md)
+- [Проектирование ПО](../../../software-design/overview.ru.md) — принципы и паттерны проектирования

@@ -75,3 +75,4 @@ public class Dog : Animal
 - Освобождение объектов: [12 · Память и GC](../12-memory-and-gc/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — классы, `__init__`, `@property`
 - Рецепты и библиотеки: [Mapperly](../../libraries/mapperly/overview.ru.md)
+- [Проектирование ПО: SOLID](../../../software-design/modules/01-solid/overview.ru.md) — принципы и паттерны на C# и Python

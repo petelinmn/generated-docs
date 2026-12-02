@@ -75,3 +75,4 @@ public class Dog : Animal
 - Releasing objects: [12 · Memory and GC](../12-memory-and-gc/overview.en.md)
 - The same in other tracks: [Python](../../../python/overview.en.md) — classes, `__init__`, `@property`
 - Recipes and libraries: [Mapperly](../../libraries/mapperly/overview.en.md)
+- [Software design: SOLID](../../../software-design/modules/01-solid/overview.en.md) — principles and patterns in C# and Python

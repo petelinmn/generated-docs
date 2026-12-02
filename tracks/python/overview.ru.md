@@ -99,6 +99,7 @@ Python — интерпретируемый язык общего назначе
 - [JavaScript](../javascript/overview.ru.md) — другой динамический язык: сравните модель выполнения и асинхронность
 - [TypeScript](../typescript/overview.ru.md) — статические типы в другой экосистеме: сравните с аннотациями типов Python
 - [PostgreSQL](../postgresql/overview.ru.md) — базы данных для Python-приложений
+- [Проектирование ПО](../software-design/overview.ru.md) — принципы и паттерны на Python и C#
 
 ## Источники
 

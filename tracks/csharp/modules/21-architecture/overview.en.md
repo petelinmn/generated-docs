@@ -76,3 +76,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [System design: architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
 - [System design: event sourcing and CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md)
 - [Composition in React](../../../react/modules/02-props-and-composition/overview.en.md)
+- [Software design](../../../software-design/overview.en.md) — design principles and patterns

@@ -23,7 +23,7 @@
 - `level N` (или «уровень N») означает все уровни от 1 до N. Например, `/learn python 14 level 2` создаёт overview, базовую и продвинутую теорию.
 - Можно перечислить уровни явно: `levels 1,4` — только базовая теория и самопроверка. Уровень 6 требует уровня 5: тестам нужен код.
 - Уровень не указан → берётся `default_level` из front matter overview трека. Если его нет — уровень 4.
-- Текущие значения по умолчанию: `csharp` — 6 (основная специализация, нужна исчерпывающая информация с тестами), `system-design` — 6; остальные треки — 4.
+- Текущие значения по умолчанию: `csharp` — 6 (основная специализация, нужна исчерпывающая информация с тестами), `system-design` — 6; `software-design` — 4 (код в md, без `code/`); остальные треки — 4.
 
 **Повышение уровня**
 
@@ -146,6 +146,7 @@ code/
 | rabbitmq | как python: `pyproject.toml` (клиент `pika`), `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; брокер — контейнер `rabbitmq:4-management` | pytest; тесты с живым брокером помечены `integration` и пропускаются без `localhost:5672` | `uv run pytest` |
 | postgresql | как python: `pyproject.toml`, SQL-примеры в `examples/`, решения в `solutions/`, тесты в `tests/`; сервер — Docker `postgres:17-alpine` | pytest; интеграционные тесты с живой БД помечены `integration` и пропускаются без `localhost:5432` | `uv run pytest` |
 | mssql | решение .NET `Code.slnx` как у csharp: `Examples/`, `Solutions/`, `Tests/`, `global.json`; клиент `Microsoft.Data.SqlClient`; сервер — контейнер `mcr.microsoft.com/mssql/server:2022-latest` | xUnit v3; тесты с живым сервером пропускаются без `localhost:1433` | `dotnet test` |
+| software-design | без `code/` (`default_level` 4): примеры в md на C# и Python проверяются запуском во временных проектах (.NET 11, Python 3.12+); `code/` появляется только при уровнях 5–6 | xUnit v3 (C#) и pytest (Python) для уровня 6 | `dotnet test` / `uv run pytest` |
 
 Для новой технологии выбери её стандартный тестовый инструмент (Go — `go test`, Rust — `cargo test`, TypeScript — vitest и т. п.), опиши его в overview трека и добавь строку в эту таблицу.
 

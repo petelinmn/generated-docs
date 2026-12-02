@@ -61,3 +61,4 @@ bus.Subscribe<OrderPlaced>(e => Invoices[e.OrderId] = e.Total);
 - Внутри приложения: [C#: архитектура](../../../csharp/modules/21-architecture/overview.ru.md)
 - Развёртывание: [Kubernetes: deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
 - [Представления, функции и триггеры в PostgreSQL](../../../postgresql/modules/07-views-functions/overview.ru.md)
+- [Проектирование ПО](../../../software-design/overview.ru.md) — принципы и паттерны внутри приложения

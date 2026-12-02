@@ -743,3 +743,38 @@
 ### Проекты
 
 - [ ] projects/task-board
+
+## software-design
+
+### Часть 1. Основы
+
+- [ ] 01-solid
+- [ ] 02-core-principles
+- [ ] 03-creational-patterns
+- [ ] 04-structural-patterns
+- [ ] 05-behavioral-patterns-1
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-behavioral-patterns-2
+- [ ] 07-dependency-injection
+- [ ] 08-code-smells-and-refactoring
+- [ ] 09-data-access-patterns
+- [ ] 10-architectural-patterns
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-domain-driven-design
+- [ ] 12-anti-patterns
+- [ ] 13-patterns-and-language-idioms
+- [ ] 14-designing-for-testability
+
+### Рецепты
+
+- [ ] recipes/undo-redo
+- [ ] recipes/plugin-architecture
+- [ ] recipes/validation-pipeline
+
+### Проекты
+
+- [ ] projects/order-processing-refactoring
