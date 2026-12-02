@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, security, vhost, permissions, tls, user-tags, access-control]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-12-01
+status: verified
+updated: 2026-12-02
 ---
 
 # Безопасность

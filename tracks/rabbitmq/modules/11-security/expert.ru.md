@@ -8,8 +8,8 @@ slug: 11-security
 part: 3
 tags: [rabbitmq, security, permissions, tls, access-control, user-tags, vhost]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Безопасность: экспертный уровень
@@ -32,7 +32,59 @@ updated: 2026-11-24
 | `rabbitmqctl set_permissions -p <vhost> <user> <configure> <write> <read>` | права | да |
 | `rabbitmqctl list_permissions -p <vhost>` / `list_users` | просмотр | да |
 | `rabbitmqctl set_user_tags` | теги пользователя | да |
-| `rabbitmqctl set_topic_permissions`, `clear_permissions`, `authenticate_user` | права на топики и очистка | не проверялись |
+| `rabbitmqctl set_topic_permissions -p <vhost> <user> <exchange> <write> <read>`, `list_topic_permissions` | права на ключи маршрутизации topic-обменника | да |
+| `rabbitmqctl clear_permissions`, `authenticate_user` | снять права; проверить пароль | да |
+| `rabbitmqctl close_all_user_connections`, `set_vhost_limits`, `enable_vhost_protection_from_deletion` | закрыть соединения пользователя; лимиты vhost (`max-connections`, `max-queues`); защита vhost от удаления | по документации |
+
+### Какие права нужны для операций
+
+Проверено запуском (пользователи `alice` — всё под `^app\..*`, `bob` — только чтение `^app\.read$`):
+
+```text
+alice {'bind app.read to app.ex': 'ok', 'get from app.read': 'ok', 'purge app.read': 'ok', 'delete app.q': 'ok', 'passive declare app.read': 'ok'}
+bob {'bind app.read to app.ex': 403, 'get from app.read': 'ok', 'purge app.read': 'ok', 'delete app.q': 403, 'passive declare app.read': 'ok'}
+```
+
+| Операция | Право (документация) | Проверено |
+|---|---|---|
+| `queue_bind` | `write` на очередь, `read` на обменник | `bob` без `write`: `403`, у `alice` ok |
+| `basic_get`, `queue_purge` | `read` на очередь | `bob`: ok |
+| `queue_delete` | `configure` на очередь | `bob`: `403` |
+| пассивное `queue_declare` | с 4.3.1 любое из трёх прав | `bob` (только `read`): ok |
+| привязка ключей topic-обменника | права на топики | см. ниже |
+
+Права хранятся в кэше: изменение «может проявиться только после переподключения» (документация); в тесте после `clear_permissions` операции перестали разрешаться за секунду.
+
+### Права на топики
+
+```python
+sh("rabbitmqctl", "add_user", "erin", "pw4")
+sh("rabbitmqctl", "set_permissions", "-p", "shop", "erin", ".*", ".*", ".*")
+sh("rabbitmqctl", "set_topic_permissions", "-p", "shop", "erin", "amq.topic", "^erin\\..*", "^erin\\..*")
+print(sh("rabbitmqctl", "list_topic_permissions", "-p", "shop"))
+erin = conn("erin", "pw4")
+def topic_publish(key):
+    ch = erin.channel()
+    ch.basic_publish("amq.topic", key, b"x")
+    time.sleep(0.5)
+    return "channel open = " + str(ch.is_open)
+print("publish erin.orders:", topic_publish("erin.orders"))
+print("publish other.orders:", topic_publish("other.orders"))
+print(sh("rabbitmqctl", "authenticate_user", "erin", "pw4").splitlines()[-1])
+print(sh("rabbitmqctl", "authenticate_user", "erin", "bad").splitlines()[-1][:90])
+```
+
+```text
+Listing topic permissions for vhost "shop" ...
+user	exchange	write	read
+erin	amq.topic	^erin\..*	^erin\..*
+publish erin.orders: channel open = True
+publish other.orders: channel open = False
+Success
+user 'erin' - invalid credentials
+```
+
+На topic-обменнике после обычной проверки `write` проверяется ещё и ключ маршрутизации. Если права на топики не заданы, разрешено всё.
 
 ### Результаты отказов (проверено)
 
@@ -56,10 +108,25 @@ updated: 2026-11-24
 
 | Параметр | Значение |
 |---|---|
-| `loopback_users` | `[]` в образе (по умолчанию в самом брокере `guest` ограничен `localhost`) |
-| `max_message_size` | 16777216 (16 МиБ) |
+| `loopback_users` | `[]` в образе (`loopback_users.guest = false` в `10-defaults.conf`); у самого брокера по умолчанию `guest` ограничен `localhost` (проверено: с `true` вход с хоста отклонён) |
+| `max_message_size` | 16777216 (16 МиБ), максимум 512 МиБ (документация); сообщение 1 МБ принято, 17 МиБ — закрыт канал, соединение осталось (проверено) |
 
-> ⚠️ Проверить: ограничение `guest` по умолчанию и действие `max_message_size` (отказ при публикации больших сообщений) здесь не проверялись.
+```python
+c = conn("guest", "guest")
+ch = c.channel()
+ch.queue_declare("big", durable=True)
+ch.basic_publish("", "big", b"x" * 1_000_000)
+time.sleep(0.5)
+print("1 MB:", ch.is_open, "| queued =", ch.queue_declare("big", passive=True).method.message_count)
+ch.basic_publish("", "big", b"x" * (17 * 1024 * 1024))
+time.sleep(1.5)
+print("17 MiB: channel open =", ch.is_open, "| connection open =", c.is_open)
+```
+
+```text
+1 MB: True | queued = 1
+17 MiB: channel open = False | connection open = True
+```
 
 ## Внутреннее устройство
 
@@ -69,7 +136,8 @@ updated: 2026-11-24
 - **Одинаковый ответ на неверный пароль и неизвестного пользователя** не раскрывает, какие учётные записи существуют.
 - **TLS-слушатель — отдельный порт** (5671), AMQP-порт остаётся, если его не отключить (проверено списком слушателей).
 
-> ⚠️ Проверить: внутренние механизмы аутентификации (внешние источники: LDAP, OAuth 2), права на топики, влияние регулярных выражений на производительность и поведение при отзыве прав у уже подключённого пользователя здесь не проверялись.
+- **Источники аутентификации** (`auth_backends`): по умолчанию `internal`; есть LDAP, OAuth 2 и HTTP, их можно выстраивать цепочкой (первый положительный ответ окончателен), а аутентификацию и авторизацию — разделять. Эти варианты здесь не настраивались. Механизмы входа по умолчанию — `PLAIN`, `AMQPLAIN`, `ANONYMOUS`; чек-лист для продакшена отключает анонимный вход.
+- **Лимиты и тип очереди по умолчанию:** vhost можно ограничить по числу соединений и очередей и задать ему тип очередей по умолчанию (по документации).
 
 ## Подвохи
 
@@ -99,7 +167,7 @@ updated: 2026-11-24
 
 ### 7. Пустые права ничего не разрешают
 
-Пустое выражение `^$` не совпадает ни с одним именем, поэтому ничего не разрешает (проверено на `configure` и `write` у `bob`). Нужно ли для подключения к vhost хотя бы одно непустое право, здесь не проверялось.
+Пустое выражение `^$` не совпадает ни с одним именем (проверено на `configure` и `write` у `bob`). При этом пользователь с записью прав на vhost подключается к нему, даже если все три выражения пустые: `bob` соединялся с `shop` (проверено).
 
 ## Компромиссы и альтернативы
 
@@ -204,9 +272,9 @@ updated: 2026-11-24
 
 <details><summary>12. Что делать после смены пароля пользователя?</summary>
 
-Старый пароль перестаёт приниматься для новых соединений; открытые соединения здесь не проверялись.
+Старый пароль перестаёт приниматься для новых соединений, но открытые соединения остаются (проверено): закройте их `close_all_user_connections`; удаление пользователя закрывает их само.
 
-→ [Продвинутая теория](advanced.ru.md#смена-пароля)
+→ [Продвинутая теория](advanced.ru.md#смена-пароля-и-отзыв-доступа)
 
 </details>
 

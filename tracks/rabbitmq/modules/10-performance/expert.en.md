@@ -8,8 +8,8 @@ slug: 10-performance
 part: 3
 tags: [rabbitmq, performance, flow-control, credit-flow, prefetch, benchmark, tuning, disk-free-limit]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Flow control and performance: expert
@@ -26,25 +26,23 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 
 | Parameter | Value | Meaning |
 |---|---|---|
-| `heartbeat` | 60 | heartbeat interval, s |
+| `heartbeat` | 60 | heartbeat timeout, s; the documentation considers 5–20 s optimal |
 | `frame_max` | 131072 | maximum frame size, bytes |
-| `channel_max` | 256 | as printed by `environment` |
+| `channel_max` | 256 | maximum channels per connection: with the client asking for 5000, 256 was negotiated and the 257th channel could not be opened (`NoFreeChannels`); the documentation names `max_channels_per_connection` (alias `channel_max`) with a value of 2047, so check the value on your own broker |
 | `credit_flow_default_credit` | `{400,200}` | credit flow parameters |
 | `disk_free_limit` | 50000000 | free-space threshold, bytes |
 | `vm_memory_high_watermark` | 0.6 | memory fraction for the alarm |
-
-> ⚠️ Verify: the actual effect of `channel_max` and the meaning of the fields of `credit_flow_default_credit` come from the output and the documentation; the behaviour when they are changed was not verified here.
 
 ### Measured ratios (one machine)
 
 | Experiment | Result |
 |---|---|
-| publishing without confirms | 62–65k messages/s (client side) |
-| publishing with pipelined confirms | ≈40k messages/s |
-| message 100 B / 10 KB / 100 KB, persistent with confirms | 32.8 / 24.3 / 3.8k messages/s (3.3 / 243 / 383 MB/s) |
-| reading prefetch 1 / 10 / 100 / 1000, ack each | 1.8 / 9.9 / 24.2 / 29.4k messages/s |
-| reading prefetch 1000, `multiple` ack every 100 | 66.8k messages/s |
-| classic / quorum / stream, 5000 persistent with confirms | 31.6 / 23.3 / 36.9k messages/s |
+| publishing without confirms | 46–47k messages/s (client side) |
+| publishing with pipelined confirms | ≈26–27k messages/s |
+| message 100 B / 10 KB / 100 KB, persistent with confirms | 24.8 / 13.6 / 1.7k messages/s (2.5 / 136 / 170 MB/s) |
+| reading prefetch 1 / 10 / 100 / 1000, ack each | 1.3 / 8.6 / 21.8 / 31.5k messages/s |
+| reading prefetch 1000, `multiple` ack every 100 | 65.6k messages/s |
+| classic / quorum / stream, 5000 persistent with confirms | 24.5 / 19.6 / 26.7k messages/s |
 
 ### Alarms
 
@@ -60,15 +58,15 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 - **Prefetch hides network latency:** at prefetch 1 each message waits for a round trip "message — ack"; at larger values the pipeline is full.
 - **A multiple ack saves frames:** one frame acknowledges a range of tags.
 - **Quorum pays for replication:** the confirm comes after a majority accepts.
-- **Load shedding on a queue:** credit flow passes back-pressure to the publisher.
+- **Back pressure (credit flow):** the broker slows connections that publish faster than queues can accept (per the documentation).
 
-> ⚠️ Verify: the internals of credit flow, batched disk writes and the exact reasons for the difference between queue types are described from the documentation and were not verified here.
+- **Performance advice from the documentation:** publishers do best with streaming confirms (waiting for a confirm after each message is an anti-pattern), long-lived connections and one thread per publisher; opening a connection for a single message is bad. Since 4.1 the broker tunes TCP buffer sizes itself, so manual tuning is rarely needed. The "lazy" queue mode is no longer supported; classic queues use storage version 2. For quorum queues the documentation advises keeping queues short, not going above seven nodes in a group, and keeping large payloads in a separate store.
 
 ## Gotchas
 
 ### 1. The "no confirms" speed is the client's
 
-A client without confirms measures how fast it writes to a socket, not the broker (62k against 40k with confirms).
+A client without confirms measures how fast it writes to a socket, not the broker (47k against 26k with confirms).
 
 ### 2. Persistent is not always slower
 
@@ -76,7 +74,7 @@ On a fast disk the difference from transient is almost zero (verified); on a slo
 
 ### 3. `prefetch_count=1` is tens of times slower
 
-1.8k against 29.4k messages/s at prefetch 1000.
+1.3k against 31.5k messages/s at prefetch 1000.
 
 ### 4. A multiple ack needs idempotency
 
@@ -84,7 +82,7 @@ If a consumer crashes between acks, up to a hundred messages arrive again.
 
 ### 5. The disk limit must be above the free space
 
-The disk alarm fires when free space is below the limit; 900 GB with ≈990 GB free caused no alarm, 2000 GB did (verified).
+The disk alarm fires when free space is below the limit: with `disk_free_limit` of 2000 GB there was one, at the default (50 MB) there was none (verified).
 
 ### 6. MB/s and messages/s move in opposite directions
 
@@ -92,7 +90,7 @@ For large messages messages per second fall while MB/s rises.
 
 ### 7. The `flow` state is not always visible
 
-On a fast machine 300,000 publishes did not cause `flow` (verified).
+On this machine 300,000 publishes (and six parallel publishers) did not cause `flow` (verified); it shows only under overload.
 
 ## Trade-offs and alternatives
 
@@ -109,15 +107,15 @@ On a fast machine 300,000 publishes did not cause `flow` (verified).
 
 <details><summary>1. What affects reading speed most?</summary>
 
-`prefetch_count`: at 1 each message waits for an ack round trip; hundreds speed reading up by an order of magnitude (1.8 against 24k messages/s in the test).
+`prefetch_count`: at 1 each message waits for an ack round trip; hundreds speed reading up by an order of magnitude (1.3 against 21.8k messages/s in the test).
 
 → [Basics](basics.en.md#reading-prefetch-and-acks)
 
 </details>
 
-<details><summary>2. Trick: publishing without confirms showed 62k messages/s. Is that the broker's speed?</summary>
+<details><summary>2. Trick: publishing without confirms showed 47k messages/s. Is that the broker's speed?</summary>
 
-No: it is the client's write speed into a socket; with confirms it was ≈40k.
+No: it is the client's write speed into a socket; with confirms it was ≈26k against 47k.
 
 → [Gotcha 1](#1-the-no-confirms-speed-is-the-clients)
 
@@ -155,7 +153,7 @@ Credit flow (inside the broker and up to the publisher), memory/disk alarms, con
 
 </details>
 
-<details><summary>7. Trick: a disk limit of 900 GB with ≈990 GB free. Will there be an alarm?</summary>
+<details><summary>7. Trick: the disk limit is the default (50 MB) and tens of gigabytes are free. Will there be an alarm?</summary>
 
 No: the alarm fires when free space is below the limit.
 
@@ -173,7 +171,7 @@ No: the alarm fires when free space is below the limit.
 
 <details><summary>9. What does a quorum queue pay for durability with?</summary>
 
-Speed: the write is replicated and confirmed by a majority (23k against 32k messages/s for classic in the test).
+Speed: the write is replicated and confirmed by a majority (19.6k against 24.5k messages/s for classic in the test).
 
 → [Advanced theory](advanced.en.md#queue-type-and-speed)
 

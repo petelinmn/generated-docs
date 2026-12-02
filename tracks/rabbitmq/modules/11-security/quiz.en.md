@@ -7,8 +7,8 @@ doc: quiz
 slug: 11-security
 part: 3
 tags: [rabbitmq, security, permissions, tls, vhost]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-02
 ---
 
 # Quiz: security
@@ -181,7 +181,7 @@ Design access for three services: an order publisher, an order handler and monit
 - Publisher: `write` on the orders exchange (and the needed name), no `read`; handler: `read` on its queue and minimal `configure`; monitoring: the `monitoring` tag, no data permissions.
 - TLS with verification on all connections; secrets from a store.
 - Remember `amq.default` when publishing straight to a queue.
-- Not verified here: topic permissions, external account sources.
+- Not verified here: external account sources (LDAP, OAuth 2).
 
 </details>
 

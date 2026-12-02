@@ -7,8 +7,8 @@ doc: quiz
 slug: 10-performance
 part: 3
 tags: [rabbitmq, performance, flow-control, prefetch, publisher-confirms]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-02
 ---
 
 # Quiz: flow control and performance
@@ -26,7 +26,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**A.** In the test: 1.8k messages/s against 29.4k at 1000.
+**A.** In the test: 1.3k messages/s against 31.5k at 1000.
 → [Basics](basics.en.md#reading-prefetch-and-acks)
 
 </details>
@@ -96,7 +96,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** 23k against 31.6k (classic) and 36.9k (stream) — the write is replicated and confirmed by a majority.
+**B.** 19.6k against 24.5k (classic) and 26.7k (stream) — the write is replicated and confirmed by a majority.
 → [Advanced theory](advanced.en.md#queue-type-and-speed)
 
 </details>
@@ -129,7 +129,7 @@ updated: 2026-11-25
 
 </details>
 
-## 9. 🟡 A disk limit of 900 GB with ≈990 GB free. What happens?
+## 9. 🟡 The disk limit is still the default (50 MB) and tens of gigabytes are free. What happens?
 
 - A) An alarm
 - B) No alarm
@@ -138,18 +138,18 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** The alarm occurs when free space is below the limit.
+**B.** An alarm appears when free space is below the limit; with a `disk_free_limit` of 2000 GB there was one.
 → [Gotcha 5](expert.en.md#5-the-disk-limit-must-be-above-the-free-space)
 
 </details>
 
 ## 10. 🔴 Find the mistake
 
-> "We measured 62k messages/s without confirms and report that the broker sustains 62k messages/s."
+> "We measured 47k messages/s without confirms and report that the broker sustains 47k messages/s."
 
 <details><summary>Answer</summary>
 
-That is the client's write speed into a socket. With confirms it was ≈40k, and a measurement on one machine does not transfer to your system.
+That is the client's write speed into a socket. With confirms it was ≈26k, and a measurement on one machine does not transfer to your system.
 → [Gotcha 1](expert.en.md#1-the-no-confirms-speed-is-the-clients)
 
 </details>

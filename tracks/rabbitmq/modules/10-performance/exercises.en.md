@@ -7,8 +7,8 @@ doc: exercises
 slug: 10-performance
 part: 3
 tags: [rabbitmq, performance, prefetch, publisher-confirms, disk-alarm]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Exercises: flow control and performance
@@ -21,7 +21,7 @@ updated: 2026-11-24
 
 **Task:** publish 20,000 messages of 100 bytes (a) without confirms and (b) with pipelined confirms. Compare the speed.
 
-**Expected output:** (a) noticeably higher (in the check 62k against 40k messages/s).
+**Expected output:** (a) noticeably higher (in the check 47k against 26k messages/s).
 
 <details><summary>Hint</summary>
 
@@ -39,7 +39,7 @@ See the [basics](basics.en.md#publishing).
 
 **Task:** publish 10,000 persistent messages and read them with a consumer using `prefetch_count` 1, 10, 100, 1000, acking each. Print the speed.
 
-**Expected output:** speed rises with prefetch (in the check 1.8 → 9.9 → 24.2 → 29.4k messages/s).
+**Expected output:** speed rises with prefetch (in the check 1.3 → 8.6 → 21.8 → 31.5k messages/s).
 
 <details><summary>Hint</summary>
 
@@ -57,7 +57,7 @@ See the [basics](basics.en.md#reading-prefetch-and-acks).
 
 **Task:** repeat the reading with prefetch 1000, acking every hundredth message with `multiple=True`. Compare with acking each.
 
-**Expected output:** about twice as fast (66.8 against 29.4k messages/s in the check).
+**Expected output:** about twice as fast (65.6 against 31.5k messages/s in the check).
 
 <details><summary>Hint</summary>
 

@@ -7,8 +7,8 @@ doc: exercises
 slug: 11-security
 part: 3
 tags: [rabbitmq, security, permissions, tls, vhost]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Упражнения: безопасность

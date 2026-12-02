@@ -8,8 +8,8 @@ slug: 10-performance
 part: 3
 tags: [rabbitmq, performance, flow-control, credit-flow, disk-alarm, multiple-ack, queue-types]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Управление потоком и производительность: продвинутый уровень
@@ -24,9 +24,15 @@ updated: 2026-11-24
 
 `basic_ack(tag, multiple=True)` подтверждает все сообщения до тега включительно одним кадром. Опыт: prefetch 1000, подтверждение каждой сотни:
 
+```python
+ch.queue_purge("bench")
+publish_confirmed_pipeline(conn.channel(), "bench", N)
+print(f"consume prefetch 1000, multiple ack/100: {rate(N, consume(1000, ack_every=100))}")
+```
+
 ```text
-consume prefetch 1000, ack each: 29,406 msg/s
-consume prefetch 1000, multiple ack/100: 66,795 msg/s
+consume prefetch 1000, ack each: 31,525 msg/s
+consume prefetch 1000, multiple ack/100: 65,555 msg/s
 ```
 
 Групповые подтверждения ускорили чтение больше чем вдвое. Цена — повторная обработка до 100 сообщений при падении потребителя между подтверждениями (все неподтверждённые вернутся в очередь), поэтому обработчик должен быть идемпотентным ([модуль 05](../05-reliability/advanced.ru.md#идемпотентный-потребитель)).
@@ -35,15 +41,22 @@ consume prefetch 1000, multiple ack/100: 66,795 msg/s
 
 5000 persistent-сообщений с конвейерными подтверждениями, durable-очередь каждого типа:
 
-```text
-classic 5000 persistent pipelined confirms: 31,556 msg/s acked=5000
-quorum  5000 persistent pipelined confirms: 23,285 msg/s acked=5000
-stream  5000 persistent pipelined confirms: 36,858 msg/s acked=5000
+```python
+N = 5000
+persistent = pika.BasicProperties(delivery_mode=2)
+for kind in ("classic", "quorum", "stream"):
+    fresh("bench-" + kind, **{"x-queue-type": kind})
+    seconds = publish_confirmed_pipeline(conn.channel(), "bench-" + kind, N, persistent)
+    print(f"{kind:<7} {N} persistent pipelined confirms: {rate(N, seconds)}")
 ```
 
-Quorum-очередь медленнее classic (≈ на четверть в этом тесте): запись реплицируется и подтверждается большинством. Платите за сохранность осознанно ([модуль 07](../07-queue-types/basics.ru.md)). Выборка маленькая и на одном узле: в кластере из трёх узлов разница иная.
+```text
+classic 5000 persistent pipelined confirms: 24,506 msg/s
+quorum  5000 persistent pipelined confirms: 19,579 msg/s
+stream  5000 persistent pipelined confirms: 26,740 msg/s
+```
 
-> ⚠️ Проверить: сравнение типов в многоузловом кластере и при разных размерах сообщений здесь не проводилось.
+Quorum-очередь медленнее classic (примерно на пятую часть в этом тесте): запись реплицируется и подтверждается большинством. Платите за сохранность осознанно ([модуль 07](../07-queue-types/basics.ru.md)). Выборка маленькая и на одном узле; для кластера из трёх узлов документация указывает, что пропускная способность quorum-очередей падает с ростом числа реплик и заметно слабеет за пределами пяти узлов.
 
 ## Управление потоком
 
@@ -55,33 +68,86 @@ Quorum-очередь медленнее classic (≈ на четверть в �
 
 Параметры по умолчанию, считанные командой `rabbitmqctl environment`:
 
-```text
-{credit_flow_default_credit,{400,200}}
-{disk_free_limit,50000000}
-{vm_memory_high_watermark,0.6}
+```python
+for line in sh("rabbitmqctl", "environment").splitlines():
+    if any(k in line for k in ("credit_flow_default_credit", "disk_free_limit,", "vm_memory_high_watermark,", "heartbeat,", "frame_max", "channel_max")):
+        print(line.strip())
 ```
 
-Опыт с 300 000 быстрых persistent-публикаций (4,7 с, `published 300k in 4.69 s`) при опросе `/api/connections` каждые 0,2 с:
+```text
+{credit_flow_default_credit,{400,200}},
+{disk_free_limit,50000000},
+{vm_memory_high_watermark,0.6},
+```
+
+Опыт с 300 000 persistent-публикаций с конвейерными confirms, при опросе `/api/connections` каждые 0,2 с:
+
+```python
+import base64, json, urllib.request
+
+def states():
+    req = urllib.request.Request("http://localhost:15672/api/connections",
+                                 headers={"Authorization": "Basic " + base64.b64encode(b"guest:guest").decode()})
+    return {c["state"] for c in json.load(urllib.request.urlopen(req))}
+
+fresh("bench")
+seen, stop = set(), threading.Event()
+def watch():
+    while not stop.is_set():
+        seen.update(states())
+        time.sleep(0.2)
+threading.Thread(target=watch, daemon=True).start()
+seconds = publish_confirmed_pipeline(conn.channel(), "bench", 300_000, pika.BasicProperties(delivery_mode=2))
+stop.set()
+print(f"published 300k in {seconds:.2f} s")
+print("connection states seen:", sorted(seen))
+print("queued:", ch.queue_declare("bench", passive=True).method.message_count)
+```
 
 ```text
+published 300k in 12.42 s
 connection states seen: ['running']
-queued: 299880
+queued: 300000
 ```
 
-Состояние `flow` поймать не удалось: брокер справился без торможения. Состояние `flow` появляется при перегрузке.
+Состояние `flow` поймать не удалось: ни с одним издателем, ни с шестью параллельными (по 60 000 сообщений в quorum-очередь). Документация: перегруженное соединение показывает состояние `flow` в `rabbitmqctl`, интерфейсе управления и API; клиент разницы не видит, кроме замедления.
 
-> ⚠️ Проверить: сам механизм credit flow (смысл пары `{400,200}`, момент перехода соединения в `flow`) описан по документации и здесь не воспроизводился.
+Механизм credit flow документация описывает как обратное давление: брокер замедляет соединения, публикующие быстрее, чем очереди успевают принимать; настройка не требуется. Смысл пары `{400,200}` в параметре `credit_flow_default_credit` документация не раскрывает.
 
 ## Оповещение о диске
 
 Если свободного места меньше `disk_free_limit`, брокер блокирует издателей. Опыт: лимит задан больше доступного (`rabbitmqctl set_disk_free_limit 2000GB`).
 
-```text
-blocked reasons: ['low on disk']
-Free disk space alarm on node rabbit@cf229f34fc47
+```python
+def sh(*cmd):
+    r = subprocess.run(["docker", "exec", "learn-rmq", *cmd], capture_output=True, text=True)
+    return r.stdout.strip()
+
+reasons = []
+pub = pika.Connection(pika.ConnectionParameters("localhost"))
+pub.add_on_connection_blocked_callback(lambda c, frame: reasons.append(frame.method.reason))
+pch = pub.channel()
+sh("rabbitmqctl", "set_disk_free_limit", "2000GB")
+try:
+    time.sleep(12)                                       # the disk check runs periodically
+    pch.basic_publish("", "bench", b"x")
+    time.sleep(3)
+    print("blocked reasons:", reasons)
+    print([l for l in sh("rabbitmq-diagnostics", "alarms").splitlines() if "alarm on" in l.lower()][:1])
+finally:
+    sh("rabbitmqctl", "set_disk_free_limit", "50000000")
+time.sleep(12)
+print(sh("rabbitmq-diagnostics", "alarms").splitlines()[-1])
+pub.close()
 ```
 
-Клиент получил `Connection.Blocked` с причиной `low on disk`; `rabbitmq-diagnostics alarms` показала тревогу. После возврата лимита (`50000000`) тревога ушла: `reported no alarms, local or clusterwide`. На 900 ГБ тревоги не было, потому что на диске было больше места: лимит срабатывает только когда свободного места меньше него.
+```text
+blocked reasons: ['low on disk']
+['Free disk space alarm on node rabbit@9bbe5d6d6805']
+Node rabbit@9bbe5d6d6805 reported no alarms, local or clusterwide
+```
+
+Клиент получил `Connection.Blocked` с причиной `low on disk`; `rabbitmq-diagnostics alarms` показала тревогу. После возврата лимита (`50000000`) тревога ушла: `reported no alarms, local or clusterwide`. Лимит срабатывает только когда свободного места меньше него: при значении по умолчанию (50 МБ) тревоги нет.
 
 ## Лучшие практики
 

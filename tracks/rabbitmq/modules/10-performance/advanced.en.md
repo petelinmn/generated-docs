@@ -8,8 +8,8 @@ slug: 10-performance
 part: 3
 tags: [rabbitmq, performance, flow-control, credit-flow, disk-alarm, multiple-ack, queue-types]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Flow control and performance: advanced
@@ -24,9 +24,15 @@ Builds on the [basic theory](basics.en.md) (the same caveats about measurements)
 
 `basic_ack(tag, multiple=True)` acknowledges every message up to and including the tag in one frame. Experiment: prefetch 1000, an ack every hundred:
 
+```python
+ch.queue_purge("bench")
+publish_confirmed_pipeline(conn.channel(), "bench", N)
+print(f"consume prefetch 1000, multiple ack/100: {rate(N, consume(1000, ack_every=100))}")
+```
+
 ```text
-consume prefetch 1000, ack each: 29,406 msg/s
-consume prefetch 1000, multiple ack/100: 66,795 msg/s
+consume prefetch 1000, ack each: 31,525 msg/s
+consume prefetch 1000, multiple ack/100: 65,555 msg/s
 ```
 
 Multiple acks more than doubled the reading speed. The price is reprocessing of up to 100 messages if the consumer crashes between acks (all unacknowledged ones return to the queue), so the handler must be idempotent ([module 05](../05-reliability/advanced.en.md#idempotent-consumer)).
@@ -35,15 +41,22 @@ Multiple acks more than doubled the reading speed. The price is reprocessing of 
 
 5000 persistent messages with pipelined confirms, a durable queue of each type:
 
-```text
-classic 5000 persistent pipelined confirms: 31,556 msg/s acked=5000
-quorum  5000 persistent pipelined confirms: 23,285 msg/s acked=5000
-stream  5000 persistent pipelined confirms: 36,858 msg/s acked=5000
+```python
+N = 5000
+persistent = pika.BasicProperties(delivery_mode=2)
+for kind in ("classic", "quorum", "stream"):
+    fresh("bench-" + kind, **{"x-queue-type": kind})
+    seconds = publish_confirmed_pipeline(conn.channel(), "bench-" + kind, N, persistent)
+    print(f"{kind:<7} {N} persistent pipelined confirms: {rate(N, seconds)}")
 ```
 
-A quorum queue is slower than classic (by about a quarter in this test): the write is replicated and confirmed by a majority. Pay for durability deliberately ([module 07](../07-queue-types/basics.en.md)). The sample is small and on one node: in a three-node cluster the difference differs.
+```text
+classic 5000 persistent pipelined confirms: 24,506 msg/s
+quorum  5000 persistent pipelined confirms: 19,579 msg/s
+stream  5000 persistent pipelined confirms: 26,740 msg/s
+```
 
-> ⚠️ Verify: a comparison of the types in a multi-node cluster and at different message sizes was not done here.
+A quorum queue is slower than classic (by about a fifth in this test): the write is replicated and confirmed by a majority. Pay for durability deliberately ([module 07](../07-queue-types/basics.en.md)). The sample is small and on one node; for a three-node cluster the documentation says quorum queue throughput falls as replicas are added and tails off noticeably beyond five nodes.
 
 ## Flow control
 
@@ -55,33 +68,86 @@ The broker does not let a publisher outrun consumers indefinitely. The mechanism
 
 Defaults read with `rabbitmqctl environment`:
 
-```text
-{credit_flow_default_credit,{400,200}}
-{disk_free_limit,50000000}
-{vm_memory_high_watermark,0.6}
+```python
+for line in sh("rabbitmqctl", "environment").splitlines():
+    if any(k in line for k in ("credit_flow_default_credit", "disk_free_limit,", "vm_memory_high_watermark,", "heartbeat,", "frame_max", "channel_max")):
+        print(line.strip())
 ```
 
-An experiment with 300,000 fast persistent publishes (4.7 s, `published 300k in 4.69 s`) while polling `/api/connections` every 0.2 s:
+```text
+{credit_flow_default_credit,{400,200}},
+{disk_free_limit,50000000},
+{vm_memory_high_watermark,0.6},
+```
+
+An experiment with 300,000 persistent publishes with pipelined confirms, polling `/api/connections` every 0.2 s:
+
+```python
+import base64, json, urllib.request
+
+def states():
+    req = urllib.request.Request("http://localhost:15672/api/connections",
+                                 headers={"Authorization": "Basic " + base64.b64encode(b"guest:guest").decode()})
+    return {c["state"] for c in json.load(urllib.request.urlopen(req))}
+
+fresh("bench")
+seen, stop = set(), threading.Event()
+def watch():
+    while not stop.is_set():
+        seen.update(states())
+        time.sleep(0.2)
+threading.Thread(target=watch, daemon=True).start()
+seconds = publish_confirmed_pipeline(conn.channel(), "bench", 300_000, pika.BasicProperties(delivery_mode=2))
+stop.set()
+print(f"published 300k in {seconds:.2f} s")
+print("connection states seen:", sorted(seen))
+print("queued:", ch.queue_declare("bench", passive=True).method.message_count)
+```
 
 ```text
+published 300k in 12.42 s
 connection states seen: ['running']
-queued: 299880
+queued: 300000
 ```
 
-We could not catch the `flow` state: the broker coped without throttling. The `flow` state appears under overload.
+The `flow` state could not be caught: neither with one publisher nor with six parallel ones (60,000 messages each into a quorum queue). Per the documentation an overloaded connection shows the state `flow` in `rabbitmqctl`, the management UI and the API; the client sees nothing but a slowdown.
 
-> ⚠️ Verify: the credit flow mechanism itself (the meaning of the pair `{400,200}`, the moment a connection enters `flow`) is described from the documentation and was not reproduced here.
+The documentation describes credit flow as back pressure: the broker slows down connections that publish faster than queues can accept; no configuration is needed. The meaning of the pair `{400,200}` in `credit_flow_default_credit` is not explained there.
 
 ## The disk alarm
 
 If free space is below `disk_free_limit` the broker blocks publishers. Experiment: the limit set above the available space (`rabbitmqctl set_disk_free_limit 2000GB`).
 
-```text
-blocked reasons: ['low on disk']
-Free disk space alarm on node rabbit@cf229f34fc47
+```python
+def sh(*cmd):
+    r = subprocess.run(["docker", "exec", "learn-rmq", *cmd], capture_output=True, text=True)
+    return r.stdout.strip()
+
+reasons = []
+pub = pika.Connection(pika.ConnectionParameters("localhost"))
+pub.add_on_connection_blocked_callback(lambda c, frame: reasons.append(frame.method.reason))
+pch = pub.channel()
+sh("rabbitmqctl", "set_disk_free_limit", "2000GB")
+try:
+    time.sleep(12)                                       # the disk check runs periodically
+    pch.basic_publish("", "bench", b"x")
+    time.sleep(3)
+    print("blocked reasons:", reasons)
+    print([l for l in sh("rabbitmq-diagnostics", "alarms").splitlines() if "alarm on" in l.lower()][:1])
+finally:
+    sh("rabbitmqctl", "set_disk_free_limit", "50000000")
+time.sleep(12)
+print(sh("rabbitmq-diagnostics", "alarms").splitlines()[-1])
+pub.close()
 ```
 
-The client got `Connection.Blocked` with the reason `low on disk`; `rabbitmq-diagnostics alarms` showed the alarm. After the limit was restored (`50000000`) the alarm cleared: `reported no alarms, local or clusterwide`. At 900 GB there was no alarm because the disk had more free space: the limit fires only when free space is below it.
+```text
+blocked reasons: ['low on disk']
+['Free disk space alarm on node rabbit@9bbe5d6d6805']
+Node rabbit@9bbe5d6d6805 reported no alarms, local or clusterwide
+```
+
+The client got `Connection.Blocked` with the reason `low on disk`; `rabbitmq-diagnostics alarms` showed the alarm. After the limit was restored (`50000000`) the alarm cleared: `reported no alarms, local or clusterwide`. The limit fires only when free space is below it: at the default (50 MB) there is no alarm.
 
 ## Best practices
 

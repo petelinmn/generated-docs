@@ -8,8 +8,8 @@ slug: 11-security
 part: 3
 tags: [rabbitmq, security, vhost, users, permissions, access-refused, user-tags]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Security: basics
@@ -22,7 +22,29 @@ updated: 2026-11-24
 
 ## How the code was verified
 
-One RabbitMQ 4.4.1 node in Docker (`rabbitmq:4-management`) and pika 1.5.0; outputs are copied from the runs. The helper `sh(*cmd)` runs a command inside the container (`docker exec rabbit …`), `conn(user, pw, vhost)` opens a connection with the given credentials. **All accounts are for teaching and are deleted after the experiment.** The passwords in the examples are placeholders.
+One RabbitMQ 4.4.1 node in Docker (`rabbitmq:4-management`, container `rabbit`) and pika 1.5.0; the outputs are copied from the runs. **All accounts are for teaching and are removed after the experiment.** The passwords in the examples are placeholders. The common setup with helpers: `sh` runs a command in the container, `conn` opens a connection with the given credentials, `attempt` prints the broker's answer.
+
+```python
+import base64, json, subprocess, time, urllib.error, urllib.request
+import pika
+
+CONTAINER = "rabbit"
+
+def sh(*cmd):                                    # run a command inside the container
+    r = subprocess.run(["docker", "exec", CONTAINER, *cmd], capture_output=True, text=True)
+    return (r.stdout + r.stderr).strip()
+
+def conn(user, pw, vhost="shop", port=5672, **kw):
+    return pika.Connection(pika.ConnectionParameters(
+        "localhost", port, vhost, pika.PlainCredentials(user, pw), **kw))
+
+def attempt(label, fn):
+    """Run fn and print what the broker answered."""
+    try:
+        print(label, "->", fn())
+    except Exception as e:
+        print(label, "->", type(e).__name__, str(e)[:110])
+```
 
 ## Three levels of access
 
@@ -38,26 +60,40 @@ A regular expression is matched against the **name** of a resource (an exchange 
 |---|---|
 | `configure` | declare and delete resources |
 | `write` | publish to an exchange (verified) |
-| `read` | read from a queue (per the documentation; only `configure` and `write` were tested here) |
+| `read` | read from a queue: `basic_get`, `basic_consume`, `queue_purge` (tested with `bob`) |
 
-> ⚠️ Verify: which permissions bindings (`queue_bind`) and reading need was not verified here.
+Which permissions operations need (the documentation's table; what was tested is marked in the [expert theory](expert.en.md#which-permissions-operations-need)):
+
+| Operation | Permission needed |
+|---|---|
+| `exchange_declare`, `exchange_delete` | `configure` on the exchange |
+| `queue_declare`, `queue_delete` | `configure` on the queue |
+| `queue_bind`, `queue_unbind` | `write` on the queue and `read` on the exchange |
+| `basic_publish` | `write` on the exchange |
+| `basic_get`, `basic_consume`, `queue_purge` | `read` on the queue |
+
+The default exchange (the empty name) is called `amq.default` in permission checks.
 
 ## Setup
 
-```text
-$ rabbitmqctl add_vhost shop
-$ rabbitmqctl add_user alice pw1
-$ rabbitmqctl add_user bob pw2
-$ rabbitmqctl set_permissions -p shop alice "^app\..*" "^app\..*" "^app\..*"
-$ rabbitmqctl set_permissions -p shop bob "^$" "^$" "^app\.read$"
-$ rabbitmqctl set_user_tags alice monitoring
+```python
+sh("rabbitmqctl", "add_vhost", "shop")
+sh("rabbitmqctl", "set_permissions", "-p", "shop", "guest", ".*", ".*", ".*")   # a new vhost is empty for everyone
+sh("rabbitmqctl", "add_user", "alice", "pw1")
+sh("rabbitmqctl", "add_user", "bob", "pw2")
+sh("rabbitmqctl", "set_permissions", "-p", "shop", "alice", "^app\\..*", "^app\\..*", "^app\\..*")
+sh("rabbitmqctl", "set_permissions", "-p", "shop", "bob", "^$", "^$", "^app\\.read$")
+sh("rabbitmqctl", "set_user_tags", "alice", "monitoring")
+print(sh("rabbitmqctl", "list_permissions", "-p", "shop"))
 ```
 
+A new vhost is empty for everyone, `guest` included: it needs permissions of its own (here, so that the administrative steps below work).
 ```text
-$ rabbitmqctl list_permissions -p shop
-user    configure   write       read
-alice   ^app\..*    ^app\..*    ^app\..*
-bob     ^$          ^$          ^app\.read$
+Listing permissions for vhost "shop" ...
+user	configure	write	read
+alice	^app\..*	^app\..*	^app\..*
+bob	^$	^$	^app\.read$
+guest	.*	.*	.*
 ```
 
 `alice` works only with `app.*` resources, `bob` can only read the queue `app.read`; the empty expression `^$` allows nothing.
@@ -65,15 +101,15 @@ bob     ^$          ^$          ^app\.read$
 ## What happens on a refusal
 
 ```python
-conn("alice", "nope")              # wrong password
-conn("carol", "x")                 # unknown user
-conn("alice", "pw1", "/")          # no permissions on that vhost
+attempt("wrong password", lambda: conn("alice", "nope"))
+attempt("unknown user", lambda: conn("carol", "x"))
+attempt("alice on vhost '/' (no permissions)", lambda: conn("alice", "pw1", "/"))
 ```
 
 ```text
-wrong password -> ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For details se…
-unknown user -> ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For details se…
-alice on vhost '/' (no permissions) -> ProbableAccessDeniedError ConnectionClosedByBroker: (530) "NOT_ALLOWED - access to vhost '/' refused for user 'alice'" …
+wrong password -> ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For
+unknown user -> ProbableAuthenticationError ConnectionClosedByBroker: (403) 'ACCESS_REFUSED - Login was refused using authentication mechanism PLAIN. For
+alice on vhost '/' (no permissions) -> ProbableAccessDeniedError ConnectionClosedByBroker: (530) "NOT_ALLOWED - access to vhost '/' refused for user 'alice'" (host='localhost'
 ```
 
 - A wrong password and an unknown user give the **same** `403 ACCESS_REFUSED` error: the broker does not reveal whether a user exists.
@@ -81,11 +117,28 @@ alice on vhost '/' (no permissions) -> ProbableAccessDeniedError ConnectionClose
 
 ## Permissions on operations
 
+```python
+alice = conn("alice", "pw1")
+bob = conn("bob", "pw2")
+
+attempt("alice declares app.q", lambda: alice.channel().queue_declare("app.q", durable=True).method.queue)
+attempt("alice declares other.q (outside regex)", lambda: alice.channel().queue_declare("other.q"))
+attempt("bob declares app.read (no configure)", lambda: bob.channel().queue_declare("app.read"))
+
+def publish_and_see(connection, exchange, key):
+    ch = connection.channel()
+    ch.basic_publish(exchange, key, b"x")
+    time.sleep(0.5)
+    return "channel open = " + str(ch.is_open)
+
+attempt("bob publishes (no write)", lambda: publish_and_see(bob, "app.ex", "k"))
+```
+
 ```text
-alice declares app.q -> ok
+alice declares app.q -> app.q
 alice declares other.q (outside regex) -> ChannelClosedByBroker (403, "ACCESS_REFUSED - configure access to queue 'other.q' in vhost 'shop' refused for user 'alice'")
 bob declares app.read (no configure) -> ChannelClosedByBroker (403, "ACCESS_REFUSED - configure access to queue 'app.read' in vhost 'shop' refused for user 'bob'")
-bob publishes (no write) -> RuntimeError channel closed by broker
+bob publishes (no write) -> channel open = False
 ```
 
 A permission violation closes the **channel** with `403 ACCESS_REFUSED`; the connection stays.
@@ -94,10 +147,28 @@ A permission violation closes the **channel** with `403 ACCESS_REFUSED`; the con
 
 `basic_publish("", "app.read", …)` goes to the default exchange (`amq.default`) and needs the `write` permission on it. `alice`'s expression `^app\..*` does not cover it, so the channel closed with no error on the calling side:
 
+```python
+admin = pika.Connection(pika.ConnectionParameters("localhost", 5672, "shop", pika.PlainCredentials("guest", "guest")))
+a = admin.channel()
+a.exchange_declare("app.ex", "direct", durable=True)
+a.queue_declare("app.read", durable=True)
+a.queue_bind("app.read", "app.ex", "app.read")
+
+def depth():
+    return a.queue_declare("app.read", passive=True).method.message_count
+
+print("publish to default exchange:", publish_and_see(alice, "", "app.read"))
+print("publish to app.ex:", publish_and_see(alice, "app.ex", "app.read"), "depth =", depth())
+sh("rabbitmqctl", "set_permissions", "-p", "shop", "alice", "^app\\..*", "^(app\\..*|amq\\.default)$", "^app\\..*")
+time.sleep(1)
+alice = conn("alice", "pw1")                              # permissions are cached per connection
+print("after granting write on amq.default:", publish_and_see(alice, "", "app.read"), "depth =", depth())
+```
+
 ```text
 publish to default exchange: channel open = False
-publish to app.ex: open = True depth = 1
-after granting write on amq.default: open = True depth = 2
+publish to app.ex: channel open = True depth = 1
+after granting write on amq.default: channel open = True depth = 2
 ```
 
 Publishing through `app.ex` (which matches the expression) worked; after the `amq.default` permission was granted, publishing straight to the queue worked too. **Publishing is asynchronous, so a refusal shows only as the channel closing** ([module 05](../05-reliability/advanced.en.md#errors-that-produce-no-confirm)).
@@ -106,9 +177,22 @@ Publishing through `app.ex` (which matches the expression) worked; after the `am
 
 Tags (`monitoring`, `administrator`, …) determine access to the management plugin:
 
+```python
+def mgmt(user, pw):
+    req = urllib.request.Request("http://localhost:15672/api/overview", headers={
+        "Authorization": "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode()})
+    try:
+        return urllib.request.urlopen(req).status
+    except urllib.error.HTTPError as e:
+        return f"HTTP Error {e.code}"
+
+for user, pw in (("alice", "pw1"), ("bob", "pw2"), ("guest", "guest")):
+    print("mgmt", user, mgmt(user, pw))
+```
+
 ```text
 mgmt alice 200
-mgmt bob HTTP Error 401: Unauthorized
+mgmt bob HTTP Error 401
 mgmt guest 200
 ```
 
@@ -118,7 +202,7 @@ A user tagged `monitoring` reads the API, a user with no tags is not admitted to
 
 In the `rabbitmq:4-management` image the parameter `loopback_users` is empty (`{loopback_users,[]}`), so `guest`/`guest` is accepted from the host through the published port. **This is a teaching setup:** in a normal installation `guest` is allowed only from `localhost`, and in a production system it is removed or given another password.
 
-> ⚠️ Verify: the default behaviour of `guest` outside the Docker image (the `localhost` restriction) comes from the documentation and was not verified here.
+The image puts `loopback_users.guest = false` into `/etc/rabbitmq/conf.d/10-defaults.conf`. With `loopback_users.guest = true` (the broker's own default) and an application restart, a `guest` login from the host through the published port is refused: `403 ACCESS_REFUSED`, and the log says `PLAIN login refused: user 'guest' can only connect via localhost` (verified). The documentation advises deleting `guest` in production and creating a separate user per application.
 
 ## Common beginner mistakes
 

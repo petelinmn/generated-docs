@@ -8,8 +8,8 @@ slug: 11-security
 part: 3
 tags: [rabbitmq, security, tls, certificates, openssl, ssl-options, change-password]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Безопасность: продвинутый уровень
@@ -64,13 +64,24 @@ Interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.
 ## Клиент
 
 ```python
+import ssl
+
+def tls_conn(ctx, host="localhost", credentials=None):
+    kw = {"credentials": credentials} if credentials else {}
+    c = pika.Connection(pika.ConnectionParameters(
+        "localhost", 5671, "/", ssl_options=pika.SSLOptions(ctx, host), **kw))
+    return f"ok, open: {c.is_open}"
+
 ctx = ssl.create_default_context(cafile="tls/ca.pem")
-c = pika.Connection(pika.ConnectionParameters(
-    "localhost", 5671, ssl_options=pika.SSLOptions(ctx, "localhost")))
+attempt("TLS with CA verification", lambda: tls_conn(ctx))
+attempt("unknown CA", lambda: tls_conn(ssl.create_default_context()))            # only system CAs
+attempt("wrong hostname", lambda: tls_conn(ctx, "wrong.example"))
+attempt("plain AMQP to TLS port", lambda: pika.Connection(pika.ConnectionParameters(
+    "localhost", 5671, "/", connection_attempts=1, socket_timeout=3)))
 ```
 
 ```text
-TLS with CA verification: ok, open: True
+TLS with CA verification -> ok, open: True
 unknown CA -> AMQPConnectionWorkflowFailed
 wrong hostname -> AMQPConnectionWorkflowFailed
 plain AMQP to TLS port -> IncompatibleProtocolError StreamLostError: ('Transport indicated EOF',) (host='localhost', port=5671)
@@ -83,19 +94,128 @@ plain AMQP to TLS port -> IncompatibleProtocolError StreamLostError: ('Transport
 
 Никогда не отключайте проверку (`ssl._create_unverified_context`) в рабочей системе: шифрование без проверки не защищает от подмены сервера.
 
-> ⚠️ Проверить: взаимная аутентификация (`verify_peer`, `fail_if_no_peer_cert = true`, вход по сертификату клиента), версии и наборы шифров TLS, TLS для плагина управления (порт 15671) и для межузлового обмена здесь не проверялись.
+## Взаимная аутентификация (mutual TLS)
 
-## Смена пароля
+Чтобы брокер требовал сертификат и от клиента, выдают клиентский сертификат тем же CA:
 
-```text
-$ rabbitmqctl change_password bob newpw
-bob old password -> ProbableAuthenticationError ... (403) 'ACCESS_REFUSED ...
-bob new password -> ok
+```bash
+openssl req -newkey rsa:2048 -nodes -keyout client.key -out client.csr -subj "/CN=alice-cert"
+printf "keyUsage=critical,digitalSignature\nextendedKeyUsage=clientAuth\nauthorityKeyIdentifier=keyid\nsubjectKeyIdentifier=hash\n" > cext.cnf
+openssl x509 -req -in client.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out client.pem -days 2 -extfile cext.cnf
 ```
 
-После смены пароля старый перестаёт работать для новых соединений.
+В конфигурации брокера меняют две строки:
 
-> ⚠️ Проверить: что происходит с уже открытыми соединениями пользователя после смены пароля или удаления, здесь не проверялось.
+```ini
+ssl_options.verify     = verify_peer
+ssl_options.fail_if_no_peer_cert = true
+```
+
+```python
+ctx_client = ssl.create_default_context(cafile="tls/ca.pem")
+ctx_client.load_cert_chain("tls/client.pem", "tls/client.key")
+attempt("mutual TLS: client without certificate", lambda: tls_conn(ctx))
+attempt("mutual TLS: client with certificate", lambda: tls_conn(ctx_client))
+```
+
+```text
+mutual TLS: client without certificate -> IncompatibleProtocolError StreamLostError: ("Stream connection lost: SSLError(1, '[SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tls
+mutual TLS: client with certificate -> ok, open: True
+```
+
+Клиент без сертификата получил `TLSV13_ALERT_CERTIFICATE_REQUIRED`, с сертификатом подключился (проверено).
+
+## Вход по сертификату
+
+Плагин `rabbitmq_auth_mechanism_ssl` позволяет использовать сертификат как единственные учётные данные: механизм `EXTERNAL` игнорирует пароль, а имя пользователя берётся из сертификата (`ssl_cert_login_from`: `distinguished_name` по умолчанию, `common_name`, `subject_alternative_name`). Добавьте в конфигурацию:
+
+```ini
+ssl_cert_login_from = common_name
+auth_mechanisms.1 = EXTERNAL
+auth_mechanisms.2 = PLAIN
+```
+
+```python
+sh("rabbitmq-plugins", "enable", "rabbitmq_auth_mechanism_ssl")
+sh("rabbitmqctl", "add_user", "alice-cert", "unused")
+sh("rabbitmqctl", "clear_password", "alice-cert")                  # the certificate is the only credential
+sh("rabbitmqctl", "set_permissions", "-p", "/", "alice-cert", ".*", ".*", ".*")
+# (restart the application after changing the configuration file)
+
+external = pika.credentials.ExternalCredentials()
+attempt("certificate login (EXTERNAL)", lambda: tls_conn(ctx_client, credentials=external))
+```
+
+```text
+certificate login (EXTERNAL) -> ok, open: True
+```
+
+Брокер увидел соединение пользователя `alice-cert` (в API: `user: alice-cert`, проверено).
+
+## Версии TLS
+
+Версии ограничивают настройкой `ssl_options.versions`:
+
+```ini
+ssl_options.versions.1 = tlsv1.3
+```
+
+```python
+def limited(max_version):
+    c = ssl.create_default_context(cafile="tls/ca.pem")
+    c.load_cert_chain("tls/client.pem", "tls/client.key")
+    c.maximum_version = max_version
+    return tls_conn(c, credentials=external)
+
+attempt("server TLS 1.3 only, client up to TLS 1.2", lambda: limited(ssl.TLSVersion.TLSv1_2))
+attempt("server TLS 1.3 only, client up to TLS 1.3", lambda: limited(ssl.TLSVersion.TLSv1_3))
+```
+
+```text
+server TLS 1.3 only, client up to TLS 1.2 -> AMQPConnectionWorkflowFailed
+server TLS 1.3 only, client up to TLS 1.3 -> ok, open: True
+```
+
+Наборы шифров здесь не рассматривались; по документации, для Erlang 26 и 27 по умолчанию включены TLS 1.3 и TLS 1.2.
+
+Порт управления (15671) и межузловой обмен шифруются отдельными настройками (см. [документацию](https://www.rabbitmq.com/docs/ssl)); здесь они не настраивались.
+
+## Смена пароля и отзыв доступа
+
+Смена пароля и отзыв доступа действуют по-разному:
+
+```python
+def alive(c):
+    try:
+        c.channel().queue_declare("app.q", passive=True)
+        return True
+    except Exception:
+        return False
+
+sh("rabbitmqctl", "add_user", "dave", "pw3")
+sh("rabbitmqctl", "set_permissions", "-p", "shop", "dave", "^app\\..*", "^app\\..*", "^app\\..*")
+sessions = {name: conn("dave", "pw3") for name in ("password", "permissions", "deleted")}
+sh("rabbitmqctl", "change_password", "dave", "newpw")
+print("after change_password: still open =", sessions["password"].is_open)
+print("                       new login:", "ok" if conn("dave", "newpw").is_open else "?")
+sh("rabbitmqctl", "clear_permissions", "-p", "shop", "dave")
+time.sleep(1)
+print("after clear_permissions: still open =", sessions["permissions"].is_open, "| operation allowed =", alive(sessions["permissions"]))
+sh("rabbitmqctl", "delete_user", "dave")
+time.sleep(2)
+print("after delete_user: open =", [c.is_open for c in sessions.values()])
+```
+
+```text
+after change_password: still open = True
+                       new login: ok
+after clear_permissions: still open = True | operation allowed = False
+after delete_user: open = [False, False, False]
+```
+
+- **Смена пароля** (`change_password`): новый вход требует новый пароль, но уже открытое соединение остаётся. Документация предлагает после смены закрыть соединения командой `close_all_user_connections`.
+- **Очистка прав** (`clear_permissions`): соединение остаётся, но операции перестают разрешаться (в тесте — уже через секунду; документация предупреждает, что из-за кэша это может занять время).
+- **Удаление пользователя** (`delete_user`): все его соединения закрываются (проверено). Это рекомендуемый способ отозвать доступ.
 
 ## Лучшие практики
 

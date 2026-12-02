@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, performance, flow-control, credit-flow, prefetch, disk-alarm, benchmark]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-12-01
+status: verified
+updated: 2026-12-02
 ---
 
 # Flow control and performance
@@ -24,10 +24,10 @@ RabbitMQ's speed is set by publisher confirms, `prefetch` and consumer acks, mes
 ## Key ideas
 
 - **Pipelined confirms** instead of one by one; without confirms you measure the client, not the broker.
-- **`prefetch_count=1` is tens of times slower** (1.8 against 29.4k messages/s); for long tasks it is the price of fairness.
-- **A multiple ack** doubles reading speed (66.8k) but needs idempotency.
+- **`prefetch_count=1` is tens of times slower** (1.3 against 31.5k messages/s); for long tasks it is the price of fairness.
+- **A multiple ack** doubles reading speed (65.6k) but needs idempotency.
 - **Size:** larger messages — fewer messages/s and more MB/s.
-- **Quorum is slower than classic** (23k against 32k) — the price of replication.
+- **Quorum is slower than classic** (19.6k against 24.5k) — the price of replication.
 - **Alarms** on memory/disk block publishers: `Connection.Blocked` (`low on memory`/`low on disk`).
 - **The disk limit** fires when free space is below the limit.
 

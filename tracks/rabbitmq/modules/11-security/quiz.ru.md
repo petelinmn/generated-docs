@@ -7,8 +7,8 @@ doc: quiz
 slug: 11-security
 part: 3
 tags: [rabbitmq, security, permissions, tls, vhost]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-02
 ---
 
 # Квиз: безопасность
@@ -181,7 +181,7 @@ conn = pika.Connection(pika.ConnectionParameters("broker.example", 5671, ssl_opt
 - Издатель: `write` на обменник заказов (и нужное имя), без `read`; обработчик: `read` на свою очередь и минимальный `configure`; мониторинг: тег `monitoring`, без прав на данные.
 - TLS с проверкой на всех подключениях; секреты из хранилища.
 - Помнить про `amq.default` при публикации в очередь напрямую.
-- Что не проверялось: права на топики, внешние источники учётных записей.
+- Что не проверялось: внешние источники учётных записей (LDAP, OAuth 2).
 
 </details>
 

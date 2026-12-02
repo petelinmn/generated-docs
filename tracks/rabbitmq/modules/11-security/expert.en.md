@@ -8,8 +8,8 @@ slug: 11-security
 part: 3
 tags: [rabbitmq, security, permissions, tls, access-control, user-tags, vhost]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Security: expert
@@ -32,7 +32,59 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 | `rabbitmqctl set_permissions -p <vhost> <user> <configure> <write> <read>` | permissions | yes |
 | `rabbitmqctl list_permissions -p <vhost>` / `list_users` | inspection | yes |
 | `rabbitmqctl set_user_tags` | user tags | yes |
-| `rabbitmqctl set_topic_permissions`, `clear_permissions`, `authenticate_user` | topic permissions and clearing | not tested |
+| `rabbitmqctl set_topic_permissions -p <vhost> <user> <exchange> <write> <read>`, `list_topic_permissions` | permissions on routing keys of a topic exchange | yes |
+| `rabbitmqctl clear_permissions`, `authenticate_user` | remove permissions; check a password | yes |
+| `rabbitmqctl close_all_user_connections`, `set_vhost_limits`, `enable_vhost_protection_from_deletion` | close a user's connections; vhost limits (`max-connections`, `max-queues`); protect a vhost from deletion | per the documentation |
+
+### Which permissions operations need
+
+Tested by running (user `alice` — everything under `^app\..*`, `bob` — read only `^app\.read$`):
+
+```text
+alice {'bind app.read to app.ex': 'ok', 'get from app.read': 'ok', 'purge app.read': 'ok', 'delete app.q': 'ok', 'passive declare app.read': 'ok'}
+bob {'bind app.read to app.ex': 403, 'get from app.read': 'ok', 'purge app.read': 'ok', 'delete app.q': 403, 'passive declare app.read': 'ok'}
+```
+
+| Operation | Permission (documentation) | Tested |
+|---|---|---|
+| `queue_bind` | `write` on the queue, `read` on the exchange | `bob` without `write`: `403`, `alice` ok |
+| `basic_get`, `queue_purge` | `read` on the queue | `bob`: ok |
+| `queue_delete` | `configure` on the queue | `bob`: `403` |
+| passive `queue_declare` | since 4.3.1 any of the three | `bob` (`read` only): ok |
+| binding keys of a topic exchange | topic permissions | see below |
+
+Permissions are cached: a change "may only take effect when the user reconnects" (documentation); in the test, operations stopped being allowed within a second after `clear_permissions`.
+
+### Topic permissions
+
+```python
+sh("rabbitmqctl", "add_user", "erin", "pw4")
+sh("rabbitmqctl", "set_permissions", "-p", "shop", "erin", ".*", ".*", ".*")
+sh("rabbitmqctl", "set_topic_permissions", "-p", "shop", "erin", "amq.topic", "^erin\\..*", "^erin\\..*")
+print(sh("rabbitmqctl", "list_topic_permissions", "-p", "shop"))
+erin = conn("erin", "pw4")
+def topic_publish(key):
+    ch = erin.channel()
+    ch.basic_publish("amq.topic", key, b"x")
+    time.sleep(0.5)
+    return "channel open = " + str(ch.is_open)
+print("publish erin.orders:", topic_publish("erin.orders"))
+print("publish other.orders:", topic_publish("other.orders"))
+print(sh("rabbitmqctl", "authenticate_user", "erin", "pw4").splitlines()[-1])
+print(sh("rabbitmqctl", "authenticate_user", "erin", "bad").splitlines()[-1][:90])
+```
+
+```text
+Listing topic permissions for vhost "shop" ...
+user	exchange	write	read
+erin	amq.topic	^erin\..*	^erin\..*
+publish erin.orders: channel open = True
+publish other.orders: channel open = False
+Success
+user 'erin' - invalid credentials
+```
+
+On a topic exchange the routing key is checked after the ordinary `write` check. If no topic permissions are defined, everything is allowed.
 
 ### Results of refusals (verified)
 
@@ -56,10 +108,25 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 
 | Parameter | Value |
 |---|---|
-| `loopback_users` | `[]` in the image (by default in the broker itself `guest` is limited to `localhost`) |
-| `max_message_size` | 16777216 (16 MiB) |
+| `loopback_users` | `[]` in the image (`loopback_users.guest = false` in `10-defaults.conf`); the broker's own default restricts `guest` to `localhost` (verified: with `true` a login from the host is refused) |
+| `max_message_size` | 16777216 (16 MiB), the maximum is 512 MiB (documentation); a 1 MB message was accepted, with 17 MiB the channel was closed and the connection stayed (verified) |
 
-> ⚠️ Verify: the default `guest` restriction and the effect of `max_message_size` (a refusal when publishing large messages) were not verified here.
+```python
+c = conn("guest", "guest")
+ch = c.channel()
+ch.queue_declare("big", durable=True)
+ch.basic_publish("", "big", b"x" * 1_000_000)
+time.sleep(0.5)
+print("1 MB:", ch.is_open, "| queued =", ch.queue_declare("big", passive=True).method.message_count)
+ch.basic_publish("", "big", b"x" * (17 * 1024 * 1024))
+time.sleep(1.5)
+print("17 MiB: channel open =", ch.is_open, "| connection open =", c.is_open)
+```
+
+```text
+1 MB: True | queued = 1
+17 MiB: channel open = False | connection open = True
+```
 
 ## Internals
 
@@ -69,7 +136,8 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 - **An identical answer to a wrong password and an unknown user** does not reveal which accounts exist.
 - **A TLS listener is a separate port** (5671), the AMQP port remains unless disabled (verified by the listener list).
 
-> ⚠️ Verify: the internals of authentication (external sources: LDAP, OAuth 2), topic permissions, the performance impact of regular expressions and the behaviour when permissions are revoked from an already connected user were not verified here.
+- **Authentication sources** (`auth_backends`): `internal` by default; LDAP, OAuth 2 and HTTP exist and can be chained (the first positive answer is final), and authentication can be split from authorisation. They were not configured here. The default login mechanisms are `PLAIN`, `AMQPLAIN` and `ANONYMOUS`; the production checklist disables anonymous login.
+- **Limits and the default queue type:** a vhost can be limited by connections and queues and given a default queue type (per the documentation).
 
 ## Gotchas
 
@@ -99,7 +167,7 @@ If you disable certificate verification you get encryption without knowing who y
 
 ### 7. Empty permissions allow nothing
 
-The empty expression `^$` matches no name, so it allows nothing (verified for `bob`'s `configure` and `write`). Whether at least one non-empty permission is needed to connect to a vhost was not verified here.
+The empty expression `^$` matches no name (verified with `bob`'s `configure` and `write`). Yet a user with a permissions record on a vhost can connect to it even if all three expressions are empty: `bob` connected to `shop` (verified).
 
 ## Trade-offs and alternatives
 
@@ -204,9 +272,9 @@ It lacked the `keyUsage` extension; strict verification requires it.
 
 <details><summary>12. What to do after changing a user's password?</summary>
 
-The old password stops being accepted for new connections; open connections were not verified here.
+The old password stops being accepted for new connections, but open connections stay (verified): close them with `close_all_user_connections`; deleting the user closes them itself.
 
-→ [Advanced theory](advanced.en.md#changing-a-password)
+→ [Advanced theory](advanced.en.md#changing-a-password-and-revoking-access)
 
 </details>
 
