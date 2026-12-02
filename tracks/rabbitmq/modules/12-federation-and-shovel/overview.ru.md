@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, shovel, federation, upstream, multi-datacenter]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Federation и Shovel
@@ -26,7 +26,7 @@ updated: 2026-11-24
 - **Брокеры остаются независимыми:** у каждого свои пользователи, vhost-ы и очереди.
 - **Shovel перемещает:** из источника сообщения удаляются; порядок сохраняется (проверено).
 - **Динамический shovel — параметр:** `rabbitmqctl set_parameter shovel …`; состояние — `shovel_status`.
-- **Отказ источника:** shovel `terminated` («failed to connect to source»), после возвращения источника восстановился.
+- **Отказ источника:** shovel повторяет попытки (`terminated` с причиной «failed to connect to source» или `starting`) и после возвращения источника восстанавливается.
 - **Federation:** параметр `federation-upstream` и политика с `federation-upstream-set`; состояние — `federation_status`.
 - **Federation по умолчанию однонаправленная** (от вышестоящего к нижестоящему).
 - **Для связи — отдельный пользователь и TLS;** `guest` лишь в учебной среде.

@@ -7,8 +7,8 @@ doc: quiz
 slug: 12-federation-and-shovel
 part: 3
 tags: [rabbitmq, shovel, federation, upstream, multi-datacenter]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-02
 ---
 
 # Квиз: Federation и Shovel
@@ -76,13 +76,13 @@ updated: 2026-11-25
 ## 5. 🟡 Какое состояние и причину показал shovel при остановленном источнике?
 
 - A) `running`
-- B) `terminated`, `failed to connect to source`
+- B) `terminated` с причиной `failed to connect to source` (или `starting`: shovel повторяет попытки)
 - C) `paused`
 - D) `deleted`
 
 <details><summary>Ответ</summary>
 
-**B.** После возвращения источника shovel восстановился.
+**B.** Shovel повторяет попытки: во время простоя он `terminated` или `starting`, а после возвращения источника восстановился (около секунды при `reconnect-delay` по умолчанию).
 → [Продвинутая теория](advanced.ru.md#сбой-источника)
 
 </details>
@@ -178,7 +178,7 @@ updated: 2026-11-25
 - Очереди накапливают сообщения во время обрыва; после восстановления связь продолжает.
 - Идемпотентные потребители из-за дубликатов; TLS и отдельный пользователь.
 - Мониторинг связей и глубины очередей.
-- Что не проверялось: поведение при реальном разрыве WAN, двунаправленность.
+- Что не проверялось: поведение при реальном разрыве WAN, TLS между брокерами.
 
 </details>
 

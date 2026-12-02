@@ -8,8 +8,8 @@ slug: 12-federation-and-shovel
 part: 3
 tags: [rabbitmq, shovel, federation, upstream, policy, shovel-status, multi-datacenter]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Federation and Shovel: expert
@@ -24,27 +24,33 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 
 ### Shovel
 
-| Element | Value | Verified |
+| Element | Value | Tested |
 |---|---|---|
 | plugins | `rabbitmq_shovel`, `rabbitmq_shovel_management` | yes |
 | creation | `rabbitmqctl set_parameter shovel <name> '<json>'` | yes |
-| JSON keys | `src-protocol`, `src-uri`, `src-queue`, `dest-protocol`, `dest-uri`, `dest-queue` | yes (`amqp091`) |
-| state | `rabbitmqctl shovel_status`: `name`, `type`, `state`, `source`, `destination`, `termination_reason`, `forwarded`, … | yes |
-| states | `running`, `terminated` | yes |
-| termination reason on a source failure | `"failed to connect to source"` | yes |
-| deletion | `rabbitmqctl clear_parameter shovel <name>` | yes |
-| an exchange as the source (`src-exchange`), `ack-mode`, `reconnect-delay`, `src-delete-after`, AMQP 1.0 | other keys | not tested |
-| a static shovel (in configuration) | an alternative to the dynamic one | not tested |
+| source | `src-uri`, `src-queue` or `src-exchange` (+ `src-exchange-key`), `src-prefetch-count` (1000), `src-delete-after`, `src-predeclared` | queue, exchange, `queue-length`, predeclared: yes |
+| destination | `dest-uri`, `dest-queue` or `dest-exchange` (+ `dest-exchange-key`), `dest-publish-properties`, `dest-add-forward-headers`, `dest-add-timestamp-header` | queue, headers, properties: yes |
+| protocols | `amqp091` (default), `amqp10` (`src-address`, `dest-address`), `local` (since 4.2, within a cluster) | `amqp091`, `amqp10` as destination: yes |
+| `ack-mode` | `on-confirm` (default), `on-publish`, `no-ack` | all three move; the guarantees per the documentation |
+| `reconnect-delay` | 1 s by default | yes |
+| state | `rabbitmqctl shovel_status`: `starting`, `running`, `terminated` (with a reason) | yes |
+| reasons | `"failed to connect to source"`, `"failed to set up topology"` | yes |
+| management | `clear_parameter shovel <name>`, `restart_shovel <name>` | `clear_parameter`: yes |
+| static shovel | in `advanced.config`, needs a node restart; creation and deletion need a restart | per the documentation |
 
 ### Federation
 
-| Element | Value | Verified |
+| Element | Value | Tested |
 |---|---|---|
 | plugins | `rabbitmq_federation`, `rabbitmq_federation_management` | yes |
-| upstream | `rabbitmqctl set_parameter federation-upstream <name> '{"uri": "…"}'` | yes |
-| policy | `set_policy <name> "<pattern>" '{"federation-upstream-set":"all"}' --apply-to exchanges` | yes |
-| state | `rabbitmqctl federation_status`: `status`, `type`, `exchange`, `uri`, `vhost` | yes |
-| federated queues, `max-hops`, bidirectionality, `expires`, `message-ttl` | other features | not tested |
+| upstream | `set_parameter federation-upstream <name> '{"uri": "…"}'` | yes |
+| upstream set | `set_parameter federation-upstream-set <name> '[{"upstream": "…"}]'`, implicit `all` | accepted |
+| policy | `set_policy <name> "<pattern>" '{"federation-upstream-set":"all"}' --apply-to exchanges\|queues` | yes |
+| upstream keys | `uri`, `prefetch-count` (1000), `reconnect-delay` (1), `ack-mode`, `trust-user-id`, `max-hops` (1; exchanges only), `expires`, `message-ttl`, `queue-type` | `uri`, `max-hops`: yes |
+| state | `rabbitmqctl federation_status`: `status`, `type`, `exchange`/`queue`, `uri`, `upstream` | yes |
+| exchanges | one-directional; a pair of two is bidirectional | yes |
+| queues | a consumer on the downstream pulls messages | yes |
+| cannot be federated | the default exchange and `internal` ones | per the documentation |
 
 ### What was verified on the rig
 
@@ -52,9 +58,11 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 |---|---|
 | shovel `A.q.src → B.q.dst`, 5 messages in the source | all 5 in the destination; `forwarded` 5 |
 | 3 more messages | source 0, destination 8; order preserved |
-| the source stopped | `terminated`, `failed to connect to source` |
-| the source started and a publish | the message arrived, the shovel works again |
-| a federated exchange `fed.ex` | a message from `rmqa` in a queue on `rmqb`; link `running` |
+| source stopped | `starting` or `terminated` (`failed to connect to source`); after the source starts the shovel is `running` again (≈1 s with a 1 s delay) |
+| host broker restarted | the shovel is `running` again |
+| federated exchange | the message from `rmqa` in the queues of both brokers; from `rmqb` only in its own |
+| a pair of exchanges | one copy each, no loops |
+| federated queue | a consumer on `rmqb` received 4 messages from `rmqa` |
 
 ## Internals
 
@@ -64,7 +72,8 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. "Veri
 - **Both plugins use ordinary AMQP connections** and permissions ([module 11](../11-security/expert.en.md)).
 - **Duplication is possible:** on a failure between delivery and acknowledgement a message may arrive again.
 
-> ⚠️ Verify: the internals (acknowledgement handling, behaviour on breaks and restarts, performance limits, the internal connection pool and federation queues) are described from the documentation and were not verified here.
+- **Acknowledgements and failures:** with `on-confirm` a shovel acknowledges the source only after the destination confirms; unfinished messages return to the queue when it stops (per the documentation).
+- **Federation is links by policy:** one link per object and upstream pair; a link gives up when its source is not found or the policy no longer applies; exchanges are federated through an internal queue on the upstream broker (per the documentation).
 
 ## Gotchas
 
@@ -74,7 +83,7 @@ After the transfer the message disappears from the source (verified: `q.src` is 
 
 ### 2. Topology is needed at both ends
 
-In the experiments the queues and exchanges were created in advance on both brokers; do the same. What happens when they are missing was not verified here.
+A shovel declares missing queues at both ends by default (tested); with `src-predeclared`/`dest-predeclared` it stops with the reason `"failed to set up topology"`. Create the exchanges and bindings for federation in advance.
 
 ### 3. Credentials in a parameter
 
@@ -82,11 +91,11 @@ A URI with a password is stored in the broker's parameter; use a separate user w
 
 ### 4. The terminated state
 
-The shovel recovered after the source returned (verified), but without monitoring you will not learn about the downtime.
+The shovel recovered when the source returned (tested). The visible state during the outage is `starting` or `terminated` (it differed between runs). Without monitoring the time spent outside `running` you will not learn about downtime.
 
 ### 5. Federation is one-directional by default
 
-Upstream → downstream; the reverse direction needs separate configuration (not verified here).
+Upstream → downstream: a publish on the downstream stays there (tested). The reverse direction needs an upstream and a policy on both brokers; a pair with `max-hops` of 1 delivered each message once to both queues (tested).
 
 ### 6. Duplicates
 
@@ -141,7 +150,7 @@ A cluster is designed for a fast reliable network; for a WAN use independent bro
 
 <details><summary>5. What happens to a shovel when the source fails?</summary>
 
-The state becomes `terminated` with the reason `failed to connect to source`; after the source returned the shovel recovered.
+The state `terminated` with the reason `failed to connect to source` or `starting`; after the source returned the shovel recovered.
 
 → [Advanced theory](advanced.en.md#a-source-failure)
 
@@ -157,7 +166,7 @@ A `federation-upstream` parameter with a URI and a policy with `federation-upstr
 
 <details><summary>7. Trick: will a message published on the downstream broker reach the upstream one?</summary>
 
-By default federation goes from upstream to downstream; the reverse direction was not verified here.
+No: by default federation goes from the upstream to the downstream (tested); the reverse direction needs an upstream and a policy on the other broker.
 
 → [Gotcha 5](#5-federation-is-one-directional-by-default)
 

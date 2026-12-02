@@ -7,8 +7,8 @@ doc: quiz
 slug: 12-federation-and-shovel
 part: 3
 tags: [rabbitmq, shovel, federation, upstream, multi-datacenter]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-02
 ---
 
 # Quiz: Federation and Shovel
@@ -76,13 +76,13 @@ updated: 2026-11-25
 ## 5. 🟡 Which state and reason did the shovel show with the source stopped?
 
 - A) `running`
-- B) `terminated`, `failed to connect to source`
+- B) `terminated` with the reason `failed to connect to source` (or `starting`: the shovel keeps retrying)
 - C) `paused`
 - D) `deleted`
 
 <details><summary>Answer</summary>
 
-**B.** After the source returned the shovel recovered.
+**B.** The shovel keeps retrying: during the outage it is `terminated` or `starting`, and after the source returned it recovered (about a second with the default `reconnect-delay`).
 → [Advanced theory](advanced.en.md#a-source-failure)
 
 </details>
@@ -178,7 +178,7 @@ Two data centres must exchange order events, and losing the link for an hour mus
 - Queues accumulate messages during a break; after recovery the link continues.
 - Idempotent consumers because of duplicates; TLS and a separate user.
 - Monitoring of links and queue depth.
-- Not verified: behaviour on a real WAN break, bidirectionality.
+- Not verified: behaviour on a real WAN break, TLS between brokers.
 
 </details>
 

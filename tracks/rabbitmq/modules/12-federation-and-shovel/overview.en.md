@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [rabbitmq, shovel, federation, upstream, multi-datacenter]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Federation and Shovel
@@ -26,7 +26,7 @@ When brokers sit in different data centres or belong to different systems they a
 - **Brokers stay independent:** each has its own users, vhosts and queues.
 - **A shovel moves:** messages are removed from the source; order is preserved (verified).
 - **A dynamic shovel is a parameter:** `rabbitmqctl set_parameter shovel …`; the state is `shovel_status`.
-- **A source failure:** the shovel is `terminated` ("failed to connect to source") and recovered once the source returned.
+- **A source failure:** the shovel keeps retrying (`terminated` with the reason "failed to connect to source", or `starting`) and recovers once the source returns.
 - **Federation:** a `federation-upstream` parameter and a policy with `federation-upstream-set`; the state is `federation_status`.
 - **Federation is one-directional by default** (upstream to downstream).
 - **A separate user and TLS for the link;** `guest` only in a teaching setup.

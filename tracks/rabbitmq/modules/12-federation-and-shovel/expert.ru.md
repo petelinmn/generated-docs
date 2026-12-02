@@ -8,8 +8,8 @@ slug: 12-federation-and-shovel
 part: 3
 tags: [rabbitmq, shovel, federation, upstream, policy, shovel-status, multi-datacenter]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Federation и Shovel: экспертный уровень
@@ -28,23 +28,29 @@ updated: 2026-11-24
 |---|---|---|
 | плагины | `rabbitmq_shovel`, `rabbitmq_shovel_management` | да |
 | создание | `rabbitmqctl set_parameter shovel <имя> '<json>'` | да |
-| ключи JSON | `src-protocol`, `src-uri`, `src-queue`, `dest-protocol`, `dest-uri`, `dest-queue` | да (`amqp091`) |
-| состояние | `rabbitmqctl shovel_status`: `name`, `type`, `state`, `source`, `destination`, `termination_reason`, `forwarded`, … | да |
-| состояния | `running`, `terminated` | да |
-| причина остановки при отказе источника | `"failed to connect to source"` | да |
-| удаление | `rabbitmqctl clear_parameter shovel <имя>` | да |
-| источник — обменник (`src-exchange`), `ack-mode`, `reconnect-delay`, `src-delete-after`, AMQP 1.0 | другие ключи | не проверялись |
-| статический shovel (в конфигурации) | альтернатива динамическому | не проверялся |
+| источник | `src-uri`, `src-queue` или `src-exchange` (+ `src-exchange-key`), `src-prefetch-count` (1000), `src-delete-after`, `src-predeclared` | queue, exchange, `queue-length`, predeclared — да |
+| приёмник | `dest-uri`, `dest-queue` или `dest-exchange` (+ `dest-exchange-key`), `dest-publish-properties`, `dest-add-forward-headers`, `dest-add-timestamp-header` | queue, заголовки, свойства — да |
+| протоколы | `amqp091` (по умолчанию), `amqp10` (`src-address`, `dest-address`), `local` (с 4.2, в пределах кластера) | `amqp091`, `amqp10` на приёмнике — да |
+| `ack-mode` | `on-confirm` (по умолчанию), `on-publish`, `no-ack` | все три переносят; гарантии — по документации |
+| `reconnect-delay` | по умолчанию 1 с | да |
+| состояние | `rabbitmqctl shovel_status`: `starting`, `running`, `terminated` (с причиной) | да |
+| причины | `"failed to connect to source"`, `"failed to set up topology"` | да |
+| управление | `clear_parameter shovel <имя>`, `restart_shovel <имя>` | `clear_parameter` — да |
+| статический shovel | в `advanced.config`, нужен перезапуск узла; создание и удаление требуют перезапуска | по документации |
 
 ### Federation
 
 | Элемент | Значение | Проверено |
 |---|---|---|
 | плагины | `rabbitmq_federation`, `rabbitmq_federation_management` | да |
-| upstream | `rabbitmqctl set_parameter federation-upstream <имя> '{"uri": "…"}'` | да |
-| политика | `set_policy <имя> "<шаблон>" '{"federation-upstream-set":"all"}' --apply-to exchanges` | да |
-| состояние | `rabbitmqctl federation_status`: `status`, `type`, `exchange`, `uri`, `vhost` | да |
-| федеративные очереди, `max-hops`, двунаправленность, `expires`, `message-ttl` | другие возможности | не проверялись |
+| upstream | `set_parameter federation-upstream <имя> '{"uri": "…"}'` | да |
+| набор upstream | `set_parameter federation-upstream-set <имя> '[{"upstream": "…"}]'`, неявный `all` | принят |
+| политика | `set_policy <имя> "<шаблон>" '{"federation-upstream-set":"all"}' --apply-to exchanges\|queues` | да |
+| ключи upstream | `uri`, `prefetch-count` (1000), `reconnect-delay` (1), `ack-mode`, `trust-user-id`, `max-hops` (1; только обменники), `expires`, `message-ttl`, `queue-type` | `uri`, `max-hops` — да |
+| состояние | `rabbitmqctl federation_status`: `status`, `type`, `exchange`/`queue`, `uri`, `upstream` | да |
+| обменники | однонаправленно; пара из двух — двунаправленно | да |
+| очереди | потребитель на нижестоящей вытягивает сообщения | да |
+| нельзя федерировать | обменник по умолчанию и `internal` | по документации |
 
 ### Что проверено на стенде
 
@@ -52,9 +58,11 @@ updated: 2026-11-24
 |---|---|
 | shovel `A.q.src → B.q.dst`, 5 сообщений в источнике | все 5 в приёмнике; `forwarded` 5 |
 | ещё 3 сообщения | источник 0, приёмник 8; порядок сохранён |
-| остановка источника | `terminated`, `failed to connect to source` |
-| запуск источника и публикация | сообщение дошло, shovel снова работает |
-| федеративный обменник `fed.ex` | сообщение с `rmqa` в очереди `rmqb`; связь `running` |
+| остановка источника | `starting` или `terminated` (`failed to connect to source`); после запуска источника shovel снова `running` (≈1 с при паузе 1 с) |
+| перезапуск брокера-хозяина | shovel снова `running` |
+| федеративный обменник | сообщение с `rmqa` в очередях обоих брокеров; с `rmqb` — только в своей |
+| пара обменников | по одной копии, без петель |
+| федеративная очередь | потребитель на `rmqb` получил 4 сообщения из `rmqa` |
 
 ## Внутреннее устройство
 
@@ -64,7 +72,8 @@ updated: 2026-11-24
 - **Оба плагина используют обычные AMQP-соединения** и права ([модуль 11](../11-security/expert.ru.md)).
 - **Дублирование возможно:** при сбое между доставкой и подтверждением сообщение может прийти повторно.
 
-> ⚠️ Проверить: внутренние механизмы (обработка подтверждений, поведение при разрывах и перезапуске, лимиты производительности, внутренний пул соединений и очереди федерации) описаны по документации и здесь не проверялись.
+- **Подтверждения и сбои:** при `on-confirm` shovel подтверждает источнику только после подтверждения приёмника; незавершённые сообщения возвращаются в очередь при остановке (по документации).
+- **Федерация — связи по политике:** одна связь на пару «объект — upstream»; связь сдаётся, если источник не найден или политика больше не подходит; обменники федерируются через внутреннюю очередь на вышестоящем брокере (по документации).
 
 ## Подвохи
 
@@ -74,7 +83,7 @@ updated: 2026-11-24
 
 ### 2. Нужна топология на обоих концах
 
-В опытах очереди и обменники заранее создавались на обоих брокерах; делайте так же. Что произойдёт при их отсутствии, здесь не проверялось.
+Shovel по умолчанию сам объявляет недостающие очереди на обоих концах (проверено); с `src-predeclared`/`dest-predeclared` он останавливается с причиной `"failed to set up topology"`. Обменники и привязки для федерации создавайте заранее.
 
 ### 3. Учётные данные в параметре
 
@@ -82,11 +91,11 @@ URI с паролем хранится в параметре брокера; и�
 
 ### 4. Состояние terminated
 
-Shovel восстановился после возвращения источника (проверено), но без мониторинга вы не узнаете о простое.
+Shovel восстановился после возвращения источника (проверено). Видимое состояние во время простоя — `starting` или `terminated` (в разных прогонах по-разному). Без мониторинга времени вне `running` вы не узнаете о простое.
 
 ### 5. Федерация по умолчанию однонаправленная
 
-Вышестоящий → нижестоящий; обратное направление требует отдельной настройки (здесь не проверялось).
+Вышестоящий → нижестоящий: публикация на нижестоящем остаётся там (проверено). Для обратного направления нужны upstream и политика на обоих брокерах; пара с `max-hops` 1 доставила каждое сообщение по одному разу в обе очереди (проверено).
 
 ### 6. Дубликаты
 
@@ -141,7 +150,7 @@ Shovel перекладывает сообщения из источника в 
 
 <details><summary>5. Что происходит с shovel при отказе источника?</summary>
 
-Состояние `terminated` с причиной `failed to connect to source`; после возвращения источника shovel восстановился.
+Состояние `terminated` с причиной `failed to connect to source` или `starting`; после возвращения источника shovel восстановился.
 
 → [Продвинутая теория](advanced.ru.md#сбой-источника)
 
@@ -157,7 +166,7 @@ Shovel перекладывает сообщения из источника в 
 
 <details><summary>7. Подвох: сообщение, опубликованное на нижестоящем брокере, попадёт на вышестоящий?</summary>
 
-По умолчанию федерация идёт от вышестоящего к нижестоящему; обратное направление здесь не проверялось.
+Нет: по умолчанию федерация идёт от вышестоящего к нижестоящему (проверено); для обратного направления нужны upstream и политика на другом брокере.
 
 → [Подвох 5](#5-федерация-по-умолчанию-однонаправленная)
 

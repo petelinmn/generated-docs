@@ -7,8 +7,8 @@ doc: exercises
 slug: 12-federation-and-shovel
 part: 3
 tags: [rabbitmq, shovel, federation, upstream]
-status: draft
-updated: 2026-11-24
+status: verified
+updated: 2026-12-02
 ---
 
 # Упражнения: Federation и Shovel
@@ -75,7 +75,7 @@ updated: 2026-11-24
 
 **Задача:** остановите `rmqa`, посмотрите `shovel_status`, запустите его, опубликуйте сообщение и убедитесь, что оно дошло в `q.dst`.
 
-**Ожидаемый результат:** `terminated` с причиной `failed to connect to source`, затем сообщение в `q.dst`.
+**Ожидаемый результат:** `terminated` с причиной `failed to connect to source` (или `starting`), затем сообщение в `q.dst`.
 
 <details><summary>Подсказка</summary>
 
