@@ -8,7 +8,7 @@
   - documents inside tracks/ have front matter whose `lang` matches the file suffix;
   - relative links point to existing files. Roadmaps (track overviews, root READMEs, PROGRESS.md)
     may link to materials that are not created yet; such links are reported as "planned";
-  - every <details> is closed, and headings have no tags (like `List<T>`) outside backticks;
+  - every <details> is closed, and headings and prose have no tags (like `List<T>`) outside backticks;
   - the `levels` list in a material's overview matches the level files and code/ folders on disk.
 
 .EXAMPLE
@@ -111,6 +111,7 @@ foreach ($f in $files) {
                  ($rel -match '^(README(\.(ru|en))?|PROGRESS)\.md$')
 
     # Both of these break the site build while GitHub renders the file without complaint.
+    $htmlTags = @('details','summary','code','br','kbd','sub','sup','span','div','p','a','img','b','i','em','strong','table','thead','tbody','tr','td','th','ul','ol','li','pre','hr')
     $openDetails = 0
     $strayClose = $false
     foreach ($line in $doc.Prose) {
@@ -121,6 +122,14 @@ foreach ($f in $files) {
         }
         if ($line -match '^#{1,6}\s' -and $text -match '(?<!\\)<[A-Za-z/!]') {
             $problems.Add("$rel : tag outside backticks in heading: $line")
+        }
+        elseif ($text -notmatch '^\s*(---|[A-Za-z_]+:)') {
+            # Vue treats an unknown `<Name>` in prose (e.g. `Lazy<T>` in link text) as an unclosed element.
+            foreach ($m in [regex]::Matches($text, '(?<!\\)<([A-Za-z][\w.-]*)(?![\w.:@/-])')) {
+                if ($htmlTags -notcontains $m.Groups[1].Value.ToLower()) {
+                    $problems.Add("$rel : tag-like text outside backticks: $($m.Value) in: $line")
+                }
+            }
         }
     }
     if ($openDetails -gt 0) { $problems.Add("$rel : $openDetails <details> not closed") }
