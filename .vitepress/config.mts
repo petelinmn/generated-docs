@@ -104,6 +104,7 @@ export default withMermaid(
     title: 'Generated Docs',
     description: 'Knowledge base for learning technologies / База знаний для изучения технологий',
     base,
+    head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]],
     // Keep site data (all sidebars, page hashes) in one shared script instead of every HTML file:
     // without this the site exceeds the 1 GB GitHub Pages limit.
     metaChunk: true,
@@ -184,6 +185,7 @@ export default withMermaid(
           },
         },
       },
+      logo: '/favicon.svg',
       socialLinks: [{ icon: 'github', link: 'https://github.com/petelinmn/generated-docs' }],
     },
     mermaid: {},

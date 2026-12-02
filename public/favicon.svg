@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <!-- background tile -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- open book: a knowledge base to read -->
+  <path d="M32 21C26 17 17 17 10.5 19.5V47C17 44.5 26 44.5 32 49Z" fill="#fff"/>
+  <path d="M32 21C38 17 47 17 53.5 19.5V47C47 44.5 38 44.5 32 49Z" fill="#fff" fill-opacity=".88"/>
+  <!-- code brackets on the pages: technologies to learn -->
+  <path d="M25 27.5 18.5 33.5 25 39.5" fill="none" stroke="#4f46e5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 27.5 45.5 33.5 39 39.5" fill="none" stroke="#0e7490" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- progress spark above the spine -->
+  <path d="M32 6.5 33.7 11.3 38.5 13 33.7 14.7 32 19.5 30.3 14.7 25.5 13 30.3 11.3Z" fill="#fde68a"/>
+</svg>
