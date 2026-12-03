@@ -56,6 +56,7 @@ When a prototype becomes a service with users, a budget and data requirements. A
 
 ## Related materials
 
+- General theory in the LLM track: [LLMs in production](../../../llm/modules/15-production/overview.en.md)
 - [Claude track](../../overview.en.md)
 - [14 · Batch, evals and reliability](../14-evals/overview.en.md)
 - [15 · Observability](../15-observability/overview.en.md)

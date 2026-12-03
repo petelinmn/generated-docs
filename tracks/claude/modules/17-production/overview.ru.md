@@ -56,6 +56,7 @@ reply = client.messages.create(model=model, max_tokens=1024,
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [LLM в production](../../../llm/modules/15-production/overview.ru.md)
 - [Трек Claude](../../overview.ru.md)
 - [14 · Batch, evals и надёжность](../14-evals/overview.ru.md)
 - [15 · Observability](../15-observability/overview.ru.md)

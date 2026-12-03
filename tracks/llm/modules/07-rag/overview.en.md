@@ -90,7 +90,7 @@ The simplest lexical search returned `d1` and `d2`; for a query with no matches 
 |---|---|
 | A large or frequently changing knowledge base | RAG |
 | Everything fits in the window | it can be put into the context whole |
-| The style or skill of the model must change | [fine-tuning](../../overview.en.md) |
+| The style or skill of the model must change | [fine-tuning](../14-fine-tuning/overview.en.md) |
 
 - ❌ Do not treat RAG as a guarantee of correctness: the model may ignore the sources.
 
