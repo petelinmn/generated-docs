@@ -73,3 +73,4 @@ sha256:50b37e2178bb...
 - Раньше: [02 · Образы и реестры](../02-images-and-registries/overview.ru.md), [07 · Многоэтапная сборка и BuildKit](../07-multi-stage-and-buildkit/overview.ru.md)
 - Дальше: [12 · Внутреннее устройство](../12-internals/overview.ru.md)
 - В Kubernetes: [GitOps](../../../kubernetes/modules/20-gitops/overview.ru.md)
+- Дальше: [15](../15-multi-platform-and-supply-chain/overview.ru.md)

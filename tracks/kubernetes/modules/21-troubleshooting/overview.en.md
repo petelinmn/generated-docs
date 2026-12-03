@@ -77,3 +77,4 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 - Storage and PVC: [08 · Storage](../08-storage/overview.en.md)
 - Quotas and RBAC: [10 · Namespaces and RBAC](../10-namespaces-and-rbac/overview.en.md)
 - Previous module: [20 · GitOps](../20-gitops/overview.en.md)
+- In Docker: [Docker troubleshooting](../../../docker/modules/14-troubleshooting/overview.en.md)

@@ -77,3 +77,4 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 - Хранилище и PVC: [08 · Хранилище](../08-storage/overview.ru.md)
 - Квоты и RBAC: [10 · Namespaces и RBAC](../10-namespaces-and-rbac/overview.ru.md)
 - Предыдущий модуль: [20 · GitOps](../20-gitops/overview.ru.md)
+- В Docker: [Диагностика проблем Docker](../../../docker/modules/14-troubleshooting/overview.ru.md)

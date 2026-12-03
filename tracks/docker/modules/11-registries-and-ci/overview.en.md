@@ -73,3 +73,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [02 · Images and registries](../02-images-and-registries/overview.en.md), [07 · Multi-stage builds and BuildKit](../07-multi-stage-and-buildkit/overview.en.md)
 - Next: [12 · Internals](../12-internals/overview.en.md)
 - In Kubernetes: [GitOps](../../../kubernetes/modules/20-gitops/overview.en.md)
+- Next: [15](../15-multi-platform-and-supply-chain/overview.en.md)
