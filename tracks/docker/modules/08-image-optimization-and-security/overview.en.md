@@ -74,3 +74,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [07 · Multi-stage builds and BuildKit](../07-multi-stage-and-buildkit/overview.en.md)
 - Next: [09 · Compose in practice](../09-compose-in-practice/overview.en.md)
 - In Kubernetes: [Security](../../../kubernetes/modules/17-security/overview.en.md)
+- Foundation: [Linux: packages](../../../linux/modules/07-packages/overview.en.md)

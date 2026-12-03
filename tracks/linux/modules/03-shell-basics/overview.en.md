@@ -64,6 +64,8 @@ sort fruit | uniq -c | sort -rn | head -n 2
 - Practice environment: [01 · Environment setup](../01-setup/overview.en.md)
 - Streams and pipelines from a program: [Node.js: files, streams, processes](../../../javascript/modules/16-nodejs-files-streams-processes/overview.en.md)
 - [04 · Files and permissions](../04-files-and-permissions/overview.en.md)
+- Next: [05 · Text processing](../05-text-processing/overview.en.md)
+- Next: [06 · Processes and signals](../06-processes/overview.en.md)
 
 ## Sources
 

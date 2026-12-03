@@ -67,3 +67,5 @@ stat -c '%A %a %n' script.sh
 - Prerequisites: [02 · Filesystem](../02-filesystem/overview.en.md), [03 · Shell basics](../03-shell-basics/overview.en.md)
 - Environment: [01 · Setup](../01-setup/overview.en.md)
 - Next: the following module of the [Linux roadmap](../../overview.en.md)
+- Then: [05 · Text processing](../05-text-processing/overview.en.md)
+- Then: [07 · Packages](../07-packages/overview.en.md)

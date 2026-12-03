@@ -64,6 +64,8 @@ sort fruit | uniq -c | sort -rn | head -n 2
 - Среда для практики: [01 · Подготовка окружения](../01-setup/overview.ru.md)
 - Потоки и конвейеры из программы: [Node.js: файлы, потоки, процессы](../../../javascript/modules/16-nodejs-files-streams-processes/overview.ru.md)
 - [04 · Файлы и права](../04-files-and-permissions/overview.ru.md)
+- Дальше: [05 · Обработка текста](../05-text-processing/overview.ru.md)
+- Дальше: [06 · Процессы и сигналы](../06-processes/overview.ru.md)
 
 ## Источники
 

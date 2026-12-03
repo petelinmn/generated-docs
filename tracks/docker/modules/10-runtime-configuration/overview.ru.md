@@ -70,3 +70,4 @@ A=[fromhost]
 - Раньше: [09 · Compose на практике](../09-compose-in-practice/overview.ru.md), [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md)
 - Дальше: [11 · Реестры и CI](../11-registries-and-ci/overview.ru.md)
 - В Kubernetes: [Конфигурация и секреты](../../../kubernetes/modules/07-config-and-secrets/overview.ru.md)
+- Основа: [Linux: процессы и сигналы](../../../linux/modules/06-processes/overview.ru.md)

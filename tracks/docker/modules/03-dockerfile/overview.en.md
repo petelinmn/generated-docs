@@ -81,3 +81,4 @@ Details are in the [basic theory](basics.en.md).
 - A sample Python application: the [Python track](../../../python/overview.en.md)
 - Next: [04 · Volumes and data](../04-volumes-and-data/overview.en.md), [06 · Docker Compose](../06-compose/overview.en.md)
 - Advanced builds: [07 · Multi-stage builds and BuildKit](../07-multi-stage-and-buildkit/overview.en.md)
+- Foundation: [Linux: packages](../../../linux/modules/07-packages/overview.en.md)

@@ -70,3 +70,4 @@ Docker скачал образ (если его не было), создал к�
 - Дальше: [02 · Образы и реестры](../02-images-and-registries/overview.ru.md), [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Оркестрация: [Kubernetes · Контейнеры](../../../kubernetes/modules/01-containers/overview.ru.md)
 - Глубже: [12 · Внутреннее устройство](../12-internals/overview.ru.md)
+- Основа: [Linux: процессы и сигналы](../../../linux/modules/06-processes/overview.ru.md)

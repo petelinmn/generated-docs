@@ -67,3 +67,5 @@ stat -c '%A %a %n' script.sh
 - Пререквизиты: [02 · Файловая система](../02-filesystem/overview.ru.md), [03 · Основы shell](../03-shell-basics/overview.ru.md)
 - Среда: [01 · Подготовка окружения](../01-setup/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте Linux](../../overview.ru.md)
+- Затем: [05 · Обработка текста](../05-text-processing/overview.ru.md)
+- Затем: [07 · Пакеты](../07-packages/overview.ru.md)
