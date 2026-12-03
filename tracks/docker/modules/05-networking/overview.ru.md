@@ -75,3 +75,4 @@ $ docker run --rm --network learn-net alpine:3.20 wget -qO- http://learn-w1 | he
 - Раньше: [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md), [04 · Тома и данные](../04-volumes-and-data/overview.ru.md)
 - Дальше: [06 · Docker Compose](../06-compose/overview.ru.md)
 - В Kubernetes: [Сервисы](../../../kubernetes/modules/06-services/overview.ru.md)
+- Основа: [Linux: сеть](../../../linux/modules/10-networking/overview.ru.md)

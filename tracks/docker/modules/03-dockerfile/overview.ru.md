@@ -82,3 +82,4 @@ changed
 - Дальше: [04 · Тома и данные](../04-volumes-and-data/overview.ru.md), [06 · Docker Compose](../06-compose/overview.ru.md)
 - Продвинутая сборка: [07 · Многоэтапная сборка и BuildKit](../07-multi-stage-and-buildkit/overview.ru.md)
 - Основа: [Linux: пакеты](../../../linux/modules/07-packages/overview.ru.md)
+- Скрипты: [Linux: Bash-скрипты](../../../linux/modules/09-bash-scripting/overview.ru.md)

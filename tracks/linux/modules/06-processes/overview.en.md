@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [03 · Shell basics](../03-shell-basics/overview.en.md), [05 · Text processing](../05-text-processing/overview.en.md)
 - Next: [07 · Packages](../07-packages/overview.en.md)
 - Bridge to containers: signals and PID 1 matter for [Docker: containers](../../../docker/modules/01-containers-and-docker/overview.en.md) and [Docker: runtime configuration](../../../docker/modules/10-runtime-configuration/overview.en.md)
+- Scripts: [09 · Bash scripting](../09-bash-scripting/overview.en.md)

@@ -72,3 +72,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [14 · Troubleshooting](../14-troubleshooting/overview.en.md)
 - In Kubernetes: [Security](../../../kubernetes/modules/17-security/overview.en.md)
 - Next: [14](../14-troubleshooting/overview.en.md), [15](../15-multi-platform-and-supply-chain/overview.en.md)
+- Foundation: [Linux: users and groups](../../../linux/modules/08-users-and-groups/overview.en.md)

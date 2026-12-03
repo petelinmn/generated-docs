@@ -70,3 +70,4 @@ $ cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -1
 - Раньше: [03 · Основы shell](../03-shell-basics/overview.ru.md) (пайпы и перенаправления), [02 · Файловая система](../02-filesystem/overview.ru.md)
 - Дальше: [06 · Процессы и сигналы](../06-processes/overview.ru.md)
 - В планах: инструменты jq и ripgrep, рецепт «Анализ логов» (см. [дорожную карту](../../overview.ru.md))
+- Скрипты: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)

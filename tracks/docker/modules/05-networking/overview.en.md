@@ -75,3 +75,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [01 · Containers and Docker](../01-containers-and-docker/overview.en.md), [04 · Volumes and data](../04-volumes-and-data/overview.en.md)
 - Next: [06 · Docker Compose](../06-compose/overview.en.md)
 - In Kubernetes: [Services](../../../kubernetes/modules/06-services/overview.en.md)
+- Foundation: [Linux: networking](../../../linux/modules/10-networking/overview.en.md)

@@ -70,3 +70,4 @@ exit=143
 - Раньше: [03 · Основы shell](../03-shell-basics/overview.ru.md), [05 · Обработка текста](../05-text-processing/overview.ru.md)
 - Дальше: [07 · Пакеты](../07-packages/overview.ru.md)
 - Мост к контейнерам: сигналы и PID 1 важны для [Docker: контейнеры](../../../docker/modules/01-containers-and-docker/overview.ru.md) и [Docker: конфигурация во время выполнения](../../../docker/modules/10-runtime-configuration/overview.ru.md)
+- Скрипты: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)

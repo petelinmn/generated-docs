@@ -83,3 +83,4 @@ hello from web-8678fd4948-7xm64
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - [Алгоритмы балансировки на .NET](../../../system-design/modules/02-scalability-and-load-balancing/overview.ru.md)
 - Аналог в Docker: [Docker · 05 Сети](../../../docker/modules/05-networking/overview.ru.md)
+- Основа: [Linux: сеть](../../../linux/modules/10-networking/overview.ru.md)

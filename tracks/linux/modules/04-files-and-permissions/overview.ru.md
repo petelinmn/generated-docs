@@ -69,3 +69,4 @@ stat -c '%A %a %n' script.sh
 - Дальше: следующий модуль по [дорожной карте Linux](../../overview.ru.md)
 - Затем: [05 · Обработка текста](../05-text-processing/overview.ru.md)
 - Затем: [07 · Пакеты](../07-packages/overview.ru.md)
+- Пользователи: [08 · Пользователи и группы](../08-users-and-groups/overview.ru.md)

@@ -72,3 +72,4 @@ Seccomp:	2
 - Дальше: [14 · Диагностика проблем](../14-troubleshooting/overview.ru.md)
 - В Kubernetes: [Безопасность](../../../kubernetes/modules/17-security/overview.ru.md)
 - Дальше: [14](../14-troubleshooting/overview.ru.md), [15](../15-multi-platform-and-supply-chain/overview.ru.md)
+- Основа: [Linux: пользователи и группы](../../../linux/modules/08-users-and-groups/overview.ru.md)

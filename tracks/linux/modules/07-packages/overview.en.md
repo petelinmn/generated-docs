@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [06 · Processes](../06-processes/overview.en.md), [04 · Files and permissions](../04-files-and-permissions/overview.en.md)
 - Next: 08 · Users and groups
 - Containers: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md), [Docker: image optimization and security](../../../docker/modules/08-image-optimization-and-security/overview.en.md)
+- Then: [08 · Users and groups](../08-users-and-groups/overview.en.md)

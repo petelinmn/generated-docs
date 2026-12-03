@@ -70,3 +70,4 @@ tree: /usr/bin/tree
 - Раньше: [06 · Процессы](../06-processes/overview.ru.md), [04 · Файлы и права](../04-files-and-permissions/overview.ru.md)
 - Дальше: 08 · Пользователи и группы
 - Контейнеры: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md), [Docker: оптимизация и безопасность образов](../../../docker/modules/08-image-optimization-and-security/overview.ru.md)
+- Затем: [08 · Пользователи и группы](../08-users-and-groups/overview.ru.md)

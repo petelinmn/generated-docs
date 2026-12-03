@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [03 · Shell basics](../03-shell-basics/overview.en.md) (pipes and redirections), [02 · Filesystem](../02-filesystem/overview.en.md)
 - Next: [06 · Processes and signals](../06-processes/overview.en.md)
 - Planned: the jq and ripgrep tools, the "Log analysis" recipe (see the [roadmap](../../overview.en.md))
+- Scripts: [09 · Bash scripting](../09-bash-scripting/overview.en.md)

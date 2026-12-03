@@ -69,3 +69,4 @@ stat -c '%A %a %n' script.sh
 - Next: the following module of the [Linux roadmap](../../overview.en.md)
 - Then: [05 · Text processing](../05-text-processing/overview.en.md)
 - Then: [07 · Packages](../07-packages/overview.en.md)
+- Users: [08 · Users and groups](../08-users-and-groups/overview.en.md)
