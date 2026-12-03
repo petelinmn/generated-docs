@@ -78,6 +78,7 @@ message = client.messages.create(
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Эмбеддинги и векторный поиск](../../../llm/modules/06-embeddings/overview.ru.md)
 - Пререквизиты: [02 · Messages API](../02-messages-api/overview.ru.md), [05 · Prompt caching](../05-prompt-caching/overview.ru.md), [04 · Structured outputs](../04-structured-output/overview.ru.md) (несовместимость с цитатами)
 - Дальше: [07 · Tool use](../07-tool-use/overview.ru.md)
 - Аналоги в других треках: [LLM](../../../llm/overview.ru.md) (RAG), [Python](../../../python/overview.ru.md)

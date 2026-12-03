@@ -71,6 +71,7 @@ print(r.stop_reason)   # tool_use: run the function and send a tool_result
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Tool use](../../../llm/modules/05-tool-use/overview.ru.md)
 - Пререквизиты: [02 · Messages API](../02-messages-api/overview.ru.md), [04 · Structured outputs](../04-structured-output/overview.ru.md), [05 · Prompt caching](../05-prompt-caching/overview.ru.md)
 - Предыдущий: [06 · Документы и цитаты](../06-documents-and-citations/overview.ru.md)
 - Дальше: [08 · MCP и connectors](../08-mcp/overview.ru.md)
