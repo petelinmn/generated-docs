@@ -87,6 +87,7 @@ Docker — платформа для сборки и запуска прилож
 - [Linux](../linux/overview.ru.md) — фундамент: процессы, права, сеть, namespaces и cgroups
 - [Kubernetes](../kubernetes/overview.ru.md) — оркестрация контейнеров; образы из этого трека запускаются там
 - [Python](../python/overview.ru.md), [C# / .NET](../csharp/overview.ru.md) — приложения для контейнеризации
+- [CI/CD](../cicd/overview.ru.md) — конвейеры, которые собирают и публикуют образы
 
 ## Источники
 

@@ -74,3 +74,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [12 · Internals](../12-internals/overview.en.md)
 - In Kubernetes: [GitOps](../../../kubernetes/modules/20-gitops/overview.en.md)
 - Next: [15](../15-multi-platform-and-supply-chain/overview.en.md)
+- CI/CD in full: [CI/CD track](../../../cicd/overview.en.md)

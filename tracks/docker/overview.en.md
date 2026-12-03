@@ -87,6 +87,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Linux](../linux/overview.en.md) — the foundation: processes, permissions, networking, namespaces and cgroups
 - [Kubernetes](../kubernetes/overview.en.md) — container orchestration; images from this track run there
 - [Python](../python/overview.en.md), [C# / .NET](../csharp/overview.en.md) — applications to containerize
+- [CI/CD](../cicd/overview.en.md) — pipelines that build and publish images
 
 ## Sources
 

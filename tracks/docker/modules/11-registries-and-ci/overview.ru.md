@@ -74,3 +74,4 @@ sha256:50b37e2178bb...
 - Дальше: [12 · Внутреннее устройство](../12-internals/overview.ru.md)
 - В Kubernetes: [GitOps](../../../kubernetes/modules/20-gitops/overview.ru.md)
 - Дальше: [15](../15-multi-platform-and-supply-chain/overview.ru.md)
+- Весь CI/CD: [трек CI/CD](../../../cicd/overview.ru.md)

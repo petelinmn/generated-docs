@@ -823,3 +823,53 @@
 ### Проекты
 
 - [ ] projects/order-processing-refactoring
+
+## cicd
+
+### Часть 1. Основы
+
+- [ ] 01-what-is-cicd
+- [ ] 02-git-workflows
+- [ ] 03-github-actions-basics
+- [ ] 04-build-and-test
+- [ ] 05-workflow-syntax
+- [ ] 06-secrets-and-environments
+
+### Часть 2. Продвинутые темы
+
+- [ ] 07-reusable-workflows-and-actions
+- [ ] 08-containers-in-ci
+- [ ] 09-quality-gates
+- [ ] 10-releases-and-versioning
+- [ ] 11-deployment-strategies
+- [ ] 12-gitlab-ci
+
+### Часть 3. Темы для опытных
+
+- [ ] 13-gitops
+- [ ] 14-pipeline-security
+- [ ] 15-supply-chain
+- [ ] 16-self-hosted-runners
+- [ ] 17-performance-and-monorepos
+- [ ] 18-metrics-and-troubleshooting
+
+### Инструменты
+
+- [ ] tools/actionlint
+- [ ] tools/act
+- [ ] tools/gh
+- [ ] tools/pre-commit
+
+### Рецепты
+
+- [ ] recipes/ci-for-dotnet-app
+- [ ] recipes/ci-for-python-app
+- [ ] recipes/docker-image-to-ghcr
+- [ ] recipes/deploy-to-kubernetes
+- [ ] recipes/automated-releases
+- [ ] recipes/preview-environments
+
+### Проекты
+
+- [ ] projects/commit-to-production
+- [ ] projects/harden-a-pipeline

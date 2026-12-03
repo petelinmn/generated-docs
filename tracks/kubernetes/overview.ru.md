@@ -95,6 +95,7 @@ Kubernetes — платформа оркестрации контейнеров 
 
 - [Linux](../linux/overview.ru.md) — фундамент: процессы, сеть, namespaces и cgroups
 - [C# / .NET](../csharp/overview.ru.md), [Python](../python/overview.ru.md) и [JavaScript](../javascript/overview.ru.md) — приложения для деплоя
+- [CI/CD](../cicd/overview.ru.md) — конвейеры, которые выкатывают в кластер
 
 ## Источники
 
