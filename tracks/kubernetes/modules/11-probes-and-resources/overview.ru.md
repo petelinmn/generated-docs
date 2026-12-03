@@ -89,3 +89,4 @@ web    1/1     Running   0          20s
 - Размещение подов на нодах: [18 · Планирование подов](../18-scheduling/overview.ru.md)
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - [Доступность и SLO](../../../system-design/modules/01-design-process/overview.ru.md)
+- Аналог в Docker: [Docker · 09 Compose на практике (healthcheck)](../../../docker/modules/09-compose-in-practice/overview.ru.md)

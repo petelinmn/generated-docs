@@ -88,3 +88,4 @@ Details are in the [basic theory](basics.en.md).
 
 - Before: [04 · Volumes and data](../04-volumes-and-data/overview.en.md), [05 · Networking](../05-networking/overview.en.md), [03 · Dockerfile](../03-dockerfile/overview.en.md)
 - Orchestration: [Kubernetes · Deployments](../../../kubernetes/modules/05-deployments/overview.en.md)
+- Next: [09 · Compose in practice](../09-compose-in-practice/overview.en.md)

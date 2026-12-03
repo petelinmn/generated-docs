@@ -89,3 +89,4 @@ web    1/1     Running   0          20s
 - Pod placement on nodes: [18 · Pod scheduling](../18-scheduling/overview.en.md)
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [Availability and SLOs](../../../system-design/modules/01-design-process/overview.en.md)
+- Docker counterpart: [Docker · 09 Compose in practice (healthcheck)](../../../docker/modules/09-compose-in-practice/overview.en.md)

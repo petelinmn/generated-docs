@@ -85,3 +85,4 @@ wget: download timed out
 - GitOps и Argo CD: [20 · GitOps](../20-gitops/overview.ru.md)
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - [System design: безопасность архитектуры](../../../system-design/modules/15-security-architecture/overview.ru.md)
+- Аналог в Docker: [Docker · 08 Оптимизация и безопасность образов](../../../docker/modules/08-image-optimization-and-security/overview.ru.md)

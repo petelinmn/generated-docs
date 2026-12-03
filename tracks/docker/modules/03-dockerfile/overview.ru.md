@@ -80,3 +80,4 @@ changed
 - Контейнеры: [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md)
 - Пример приложения на Python: [трек Python](../../../python/overview.ru.md)
 - Дальше: [04 · Тома и данные](../04-volumes-and-data/overview.ru.md), [06 · Docker Compose](../06-compose/overview.ru.md)
+- Продвинутая сборка: [07 · Многоэтапная сборка и BuildKit](../07-multi-stage-and-buildkit/overview.ru.md)

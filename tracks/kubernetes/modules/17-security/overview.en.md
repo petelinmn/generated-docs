@@ -85,3 +85,4 @@ Before the policy was applied, the same request returned a response.
 - GitOps and Argo CD: [20 · GitOps](../20-gitops/overview.en.md)
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
+- Docker counterpart: [Docker · 08 Image optimization and security](../../../docker/modules/08-image-optimization-and-security/overview.en.md)

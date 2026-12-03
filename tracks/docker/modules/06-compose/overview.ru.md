@@ -88,3 +88,4 @@ hello from compose
 
 - Раньше: [04 · Тома и данные](../04-volumes-and-data/overview.ru.md), [05 · Сети](../05-networking/overview.ru.md), [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Оркестрация: [Kubernetes · Deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
+- Дальше: [09 · Compose на практике](../09-compose-in-practice/overview.ru.md)
