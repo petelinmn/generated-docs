@@ -67,6 +67,7 @@ Any application users will see. For a one-off experiment reading the output is e
 
 ## Related materials
 
+- General theory in the LLM track: [Evals](../../../llm/modules/10-evals/overview.en.md)
 - [Claude track](../../overview.en.md)
 - [03 · Prompt engineering](../03-prompt-engineering/overview.en.md)
 - [13 · Compaction and long context](../13-long-context/overview.en.md)

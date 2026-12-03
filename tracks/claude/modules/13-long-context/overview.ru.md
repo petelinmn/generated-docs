@@ -61,6 +61,7 @@ def compact(client, history, model="claude-opus-5-5", system=None):
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Контекст-инжиниринг](../../../llm/modules/12-context-engineering/overview.ru.md)
 - [Трек Claude](../../overview.ru.md)
 - [05 · Prompt caching](../05-prompt-caching/overview.ru.md)
 - [10 · CLAUDE.md и память](../10-memory/overview.ru.md)

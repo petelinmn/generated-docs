@@ -81,6 +81,7 @@ print(u.input_tokens, u.cache_creation_input_tokens, u.cache_read_input_tokens)
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Контекст-инжиниринг](../../../llm/modules/12-context-engineering/overview.ru.md)
 - Пререквизиты: [02 · Messages API](../02-messages-api/overview.ru.md), [04 · Structured outputs](../04-structured-output/overview.ru.md) (смена схемы сбрасывает кэш)
 - Дальше: [06 · Документы и цитаты](../06-documents-and-citations/overview.ru.md)
 - Аналоги в других треках: [LLM](../../../llm/overview.ru.md), [Python](../../../python/overview.ru.md)

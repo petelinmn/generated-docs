@@ -67,6 +67,7 @@ def run_eval(classify, cases=CASES):
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Оценка качества (evals)](../../../llm/modules/10-evals/overview.ru.md)
 - [Трек Claude](../../overview.ru.md)
 - [03 · Prompt engineering](../03-prompt-engineering/overview.ru.md)
 - [13 · Компактизация и длинный контекст](../13-long-context/overview.ru.md)

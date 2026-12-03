@@ -61,6 +61,7 @@ Long dialogues and agent tasks. A short request needs none of it.
 
 ## Related materials
 
+- General theory in the LLM track: [Context engineering](../../../llm/modules/12-context-engineering/overview.en.md)
 - [Claude track](../../overview.en.md)
 - [05 · Prompt caching](../05-prompt-caching/overview.en.md)
 - [10 · CLAUDE.md and memory](../10-memory/overview.en.md)
