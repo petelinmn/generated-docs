@@ -88,6 +88,7 @@ Question: How did revenue change?
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Промпт-инжиниринг (общий)](../../../llm/modules/02-prompt-engineering/overview.ru.md)
 - Пререквизиты: [02 · Messages API](../02-messages-api/overview.ru.md)
 - Дальше: [04 · Structured outputs](../04-structured-output/overview.ru.md)
 - Аналоги в других треках: [LLM](../../../llm/overview.ru.md), [Python](../../../python/overview.ru.md)

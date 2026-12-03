@@ -77,6 +77,7 @@ coding claude-opus-5-5
 
 ## Related materials
 
+- General theory in the LLM track: [How LLMs work](../../../llm/modules/01-how-llms-work/overview.en.md)
 - Prerequisites: [LLM](../../../llm/overview.en.md) and HTTP/API fundamentals.
 - Next: [02 · Messages API](../02-messages-api/overview.en.md)
 - The same idea in other tracks: model selection and evaluation principles in [LLM](../../../llm/overview.en.md).

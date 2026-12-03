@@ -88,6 +88,7 @@ The documents go first, the question last, the answer format is set with tags.
 
 ## Related materials
 
+- General theory in the LLM track: [Prompt engineering (general)](../../../llm/modules/02-prompt-engineering/overview.en.md)
 - Prerequisites: [02 · Messages API](../02-messages-api/overview.en.md)
 - Next: [04 · Structured outputs](../04-structured-output/overview.en.md)
 - Analogues in other tracks: [LLM](../../../llm/overview.en.md), [Python](../../../python/overview.en.md)

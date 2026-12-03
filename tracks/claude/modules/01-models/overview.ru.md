@@ -77,6 +77,7 @@ coding claude-opus-5-5
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Как работают LLM](../../../llm/modules/01-how-llms-work/overview.ru.md)
 - Пререквизиты: [LLM](../../../llm/overview.ru.md) и основы HTTP/API.
 - Дальше: [02 · Messages API](../02-messages-api/overview.ru.md)
 - То же в других треках: принципы выбора моделей и evaluation в [LLM](../../../llm/overview.ru.md).
