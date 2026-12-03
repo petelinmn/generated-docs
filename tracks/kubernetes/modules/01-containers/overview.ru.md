@@ -81,3 +81,4 @@ Hello from 74d74856967e
 - Дальше: [02 · Архитектура Kubernetes](../02-architecture/overview.ru.md)
 - То же в других треках: [Testcontainers для C#](../../../csharp/libraries/testcontainers/overview.ru.md) — запуск контейнеров из тестов
 - [Linux 01 · Подготовка окружения](../../../linux/modules/01-setup/overview.ru.md)
+- Практика Docker: [Docker · 01 Контейнеры и Docker](../../../docker/modules/01-containers-and-docker/overview.ru.md), [03 · Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md)

@@ -290,6 +290,51 @@
 - [ ] projects/deploy-own-app
 - [ ] projects/full-stack-cluster
 
+## docker
+
+### Часть 1. Основы
+
+- [ ] 01-containers-and-docker
+- [ ] 02-images-and-registries
+- [ ] 03-dockerfile
+- [ ] 04-volumes-and-data
+- [ ] 05-networking
+- [ ] 06-compose
+
+### Часть 2. Продвинутые темы
+
+- [ ] 07-multi-stage-and-buildkit
+- [ ] 08-image-optimization-and-security
+- [ ] 09-compose-in-practice
+- [ ] 10-runtime-configuration
+- [ ] 11-registries-and-ci
+
+### Часть 3. Темы для опытных
+
+- [ ] 12-internals
+- [ ] 13-security-deep-dive
+- [ ] 14-troubleshooting
+- [ ] 15-multi-platform-and-supply-chain
+
+### Инструменты
+
+- [ ] tools/dive
+- [ ] tools/hadolint
+- [ ] tools/lazydocker
+
+### Рецепты
+
+- [ ] recipes/containerize-python-app
+- [ ] recipes/containerize-dotnet-app
+- [ ] recipes/compose-app-with-db
+- [ ] recipes/minimal-image
+- [ ] recipes/hot-reload-dev
+
+### Проекты
+
+- [ ] projects/containerize-multi-service-app
+- [ ] projects/shrink-an-image
+
 ## linux
 
 ### Часть 1. Основы

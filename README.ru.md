@@ -14,6 +14,7 @@
 | [TypeScript](tracks/typescript/overview.ru.md) | система типов, дженерики, условные типы, конфигурация, vitest |
 | [React](tracks/react/overview.ru.md) | компоненты, JSX, состояние, хуки, производительность, тестирование |
 | [Kubernetes](tracks/kubernetes/overview.ru.md) | контейнеры, workload-ы, сеть, Helm, безопасность, GitOps |
+| [Docker](tracks/docker/overview.ru.md) | контейнеры, образы, Dockerfile, тома, сети, Compose, безопасность |
 | [Linux](tracks/linux/overview.ru.md) | shell, права, процессы, bash-скрипты, systemd, сеть, диагностика |
 | [LLM](tracks/llm/overview.ru.md) | как работают LLM, API, tool use, RAG, агенты, MCP, evals |
 | [Claude](tracks/claude/overview.ru.md) | Claude API, Claude Code, tool use, MCP, агенты и production |
@@ -61,7 +62,7 @@ generated-docs/
 └── tracks/<track>/
     ├── overview.ru.md / .en.md   кратко о технологии + дорожная карта
     ├── modules/NN-slug/          темы по порядку изучения
-    ├── libraries/<name>/         библиотеки (в kubernetes и linux — tools/)
+    ├── libraries/<name>/         библиотеки (в kubernetes, docker и linux — tools/)
     ├── recipes/<feature>/        «как реализовать фичу X»
     ├── projects/<name>/          ТЗ итоговых проектов + твоё решение в src/
     └── review.md                 ошибки из /quiz-me для повторения
