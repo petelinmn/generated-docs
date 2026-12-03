@@ -78,6 +78,7 @@ The document is the first block, the question the second. The code was checked a
 
 ## Related materials
 
+- General theory in the LLM track: [RAG](../../../llm/modules/07-rag/overview.en.md)
 - General theory in the LLM track: [Embeddings and vector search](../../../llm/modules/06-embeddings/overview.en.md)
 - Prerequisites: [02 · Messages API](../02-messages-api/overview.en.md), [05 · Prompt caching](../05-prompt-caching/overview.en.md), [04 · Structured outputs](../04-structured-output/overview.en.md) (incompatibility with citations)
 - Next: [07 · Tool use](../07-tool-use/overview.en.md)

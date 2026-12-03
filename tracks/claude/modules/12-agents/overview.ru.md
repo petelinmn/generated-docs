@@ -59,6 +59,7 @@ You are a careful reviewer. Report concrete defects with file and line.
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Агенты](../../../llm/modules/08-agents/overview.ru.md)
 - [Трек Claude](../../overview.ru.md)
 - [07 · Tool use](../07-tool-use/overview.ru.md)
 - [11 · Skills и hooks](../11-skills-and-hooks/overview.ru.md)

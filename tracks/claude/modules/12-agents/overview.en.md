@@ -59,6 +59,7 @@ Open multi-step tasks with a checkable result. Build fixed pipelines as ordinary
 
 ## Related materials
 
+- General theory in the LLM track: [Agents](../../../llm/modules/08-agents/overview.en.md)
 - [Claude track](../../overview.en.md)
 - [07 · Tool use](../07-tool-use/overview.en.md)
 - [11 · Skills and hooks](../11-skills-and-hooks/overview.en.md)

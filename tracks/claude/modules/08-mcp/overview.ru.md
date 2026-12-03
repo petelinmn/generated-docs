@@ -81,6 +81,7 @@ if __name__ == "__main__":
 
 ## Связанные материалы
 
+- Общая теория в треке LLM: [Model Context Protocol](../../../llm/modules/09-mcp/overview.ru.md)
 - [Трек Claude](../../overview.ru.md)
 - [07 · Tool use](../07-tool-use/overview.ru.md)
 - [09 · Claude Code](../09-claude-code/overview.ru.md)

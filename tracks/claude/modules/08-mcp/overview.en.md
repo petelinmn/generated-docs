@@ -81,6 +81,7 @@ When several applications need the same tools. For one function inside your own 
 
 ## Related materials
 
+- General theory in the LLM track: [Model Context Protocol](../../../llm/modules/09-mcp/overview.en.md)
 - [Claude track](../../overview.en.md)
 - [07 · Tool use](../07-tool-use/overview.en.md)
 - [09 · Claude Code](../09-claude-code/overview.en.md)
