@@ -82,3 +82,4 @@ hello from web-8678fd4948-7xm64
 - Pod and network security: [17 · Security](../17-security/overview.en.md)
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [Balancing algorithms in .NET](../../../system-design/modules/02-scalability-and-load-balancing/overview.en.md)
+- Docker counterpart: [Docker · 05 Networking](../../../docker/modules/05-networking/overview.en.md)

@@ -79,3 +79,4 @@ changed
 - Раньше: [02 · Образы и реестры](../02-images-and-registries/overview.ru.md)
 - Контейнеры: [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md)
 - Пример приложения на Python: [трек Python](../../../python/overview.ru.md)
+- Дальше: [04 · Тома и данные](../04-volumes-and-data/overview.ru.md), [06 · Docker Compose](../06-compose/overview.ru.md)

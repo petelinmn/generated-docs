@@ -93,3 +93,4 @@ deployment "web" successfully rolled out
 - Pod placement on nodes: [18 · Pod scheduling](../18-scheduling/overview.en.md)
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
+- Docker counterpart: [Docker · 06 Docker Compose](../../../docker/modules/06-compose/overview.en.md)
