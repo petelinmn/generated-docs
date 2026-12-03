@@ -82,3 +82,4 @@ In detail, with the application source code, see [basics](basics.en.md).
 - The same idea in other tracks: [Testcontainers for C#](../../../csharp/libraries/testcontainers/overview.en.md) — running containers from tests
 - [Linux 01 · Environment setup](../../../linux/modules/01-setup/overview.en.md)
 - Docker in practice: [Docker · 01 Containers and Docker](../../../docker/modules/01-containers-and-docker/overview.en.md), [03 · Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md)
+- Docker: [Docker · 12 Internals](../../../docker/modules/12-internals/overview.en.md)

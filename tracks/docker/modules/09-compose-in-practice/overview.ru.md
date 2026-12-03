@@ -94,3 +94,4 @@ GREETING=from-env-file
 
 - Раньше: [06 · Docker Compose](../06-compose/overview.ru.md), [08 · Оптимизация и безопасность образов](../08-image-optimization-and-security/overview.ru.md)
 - Дальше: модуль 10 · Конфигурация во время выполнения (в дорожной карте [трека](../../overview.ru.md))
+- Глубже: [10 · Конфигурация во время выполнения](../10-runtime-configuration/overview.ru.md)

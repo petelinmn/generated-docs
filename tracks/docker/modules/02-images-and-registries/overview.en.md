@@ -67,3 +67,4 @@ The `alpine:3.20` image has one layer. Details are in the [basic theory](basics.
 - Before: [01 · Containers and Docker](../01-containers-and-docker/overview.en.md)
 - Next: [03 · Dockerfile](../03-dockerfile/overview.en.md)
 - Orchestration: [Kubernetes · Containers](../../../kubernetes/modules/01-containers/overview.en.md)
+- Deeper: [11 · Registries and CI](../11-registries-and-ci/overview.en.md)

@@ -67,3 +67,4 @@ layers=1 os=linux arch=amd64
 - Раньше: [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md)
 - Дальше: [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Оркестрация: [Kubernetes · Контейнеры](../../../kubernetes/modules/01-containers/overview.ru.md)
+- Глубже: [11 · Реестры и CI](../11-registries-and-ci/overview.ru.md)

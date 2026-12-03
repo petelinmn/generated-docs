@@ -80,3 +80,4 @@ DB_PASSWORD=S3cr3t!
 - Безопасность подов и сети: [17 · Безопасность](../17-security/overview.ru.md)
 - GitOps и Argo CD: [20 · GitOps](../20-gitops/overview.ru.md)
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
+- Docker: [Docker · 10 Конфигурация во время выполнения](../../../docker/modules/10-runtime-configuration/overview.ru.md)

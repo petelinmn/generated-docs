@@ -94,3 +94,4 @@ Details are in the [basic theory](basics.en.md).
 
 - Before: [06 · Docker Compose](../06-compose/overview.en.md), [08 · Image optimization and security](../08-image-optimization-and-security/overview.en.md)
 - Next: module 10 · Runtime configuration (in the [track](../../overview.en.md) roadmap)
+- Deeper: [10 · Runtime configuration](../10-runtime-configuration/overview.en.md)
