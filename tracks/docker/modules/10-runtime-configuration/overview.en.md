@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [11 · Registries and CI](../11-registries-and-ci/overview.en.md)
 - In Kubernetes: [Config and secrets](../../../kubernetes/modules/07-config-and-secrets/overview.en.md)
 - Foundation: [Linux: processes and signals](../../../linux/modules/06-processes/overview.en.md)
+- Services on the host: [Linux: systemd](../../../linux/modules/11-systemd/overview.en.md)

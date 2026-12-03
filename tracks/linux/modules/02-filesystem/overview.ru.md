@@ -71,6 +71,7 @@ total 8
 - Файлы и потоки из программы: [Node.js: файлы, потоки, процессы](../../../javascript/modules/16-nodejs-files-streams-processes/overview.ru.md)
 - Хранение в кластере: [Kubernetes 08 · Хранилище](../../../kubernetes/modules/08-storage/overview.ru.md)
 - [04 · Файлы и права](../04-files-and-permissions/overview.ru.md)
+- Диски, монтирование, LVM: [13 · Диски и файловые системы](../13-storage-and-disks/overview.ru.md)
 
 ## Источники
 

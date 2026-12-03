@@ -69,3 +69,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [04 · Files and permissions](../04-files-and-permissions/overview.en.md), [07 · Packages](../07-packages/overview.en.md)
 - Next: [09 · Bash scripting](../09-bash-scripting/overview.en.md)
 - Containers: [Docker: security](../../../docker/modules/13-security-deep-dive/overview.en.md) (running as non-root)
+- Remote login: [12 · SSH](../12-ssh/overview.en.md)

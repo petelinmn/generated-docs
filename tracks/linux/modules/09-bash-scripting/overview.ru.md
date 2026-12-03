@@ -70,3 +70,4 @@ echo "hello, $name"
 - Раньше: [03 · Основы shell](../03-shell-basics/overview.ru.md), [05 · Обработка текста](../05-text-processing/overview.ru.md), [06 · Процессы и сигналы](../06-processes/overview.ru.md)
 - Дальше: [10 · Сеть](../10-networking/overview.ru.md)
 - Контейнеры: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md) (`RUN` и `ENTRYPOINT` со скриптами)
+- Скрипты как службы и по таймеру: [11 · systemd](../11-systemd/overview.ru.md)

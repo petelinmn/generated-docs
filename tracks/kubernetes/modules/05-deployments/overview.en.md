@@ -94,3 +94,4 @@ deployment "web" successfully rolled out
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
 - Docker counterpart: [Docker · 06 Docker Compose](../../../docker/modules/06-compose/overview.en.md)
+- Restarting services on one host: [Linux: systemd](../../../linux/modules/11-systemd/overview.en.md)

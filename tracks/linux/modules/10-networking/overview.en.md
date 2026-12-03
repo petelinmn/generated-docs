@@ -68,3 +68,4 @@ Details are in the [basic theory](basics.en.md).
 
 - Before: [09 · Bash scripting](../09-bash-scripting/overview.en.md), [06 · Processes and signals](../06-processes/overview.en.md)
 - Containers: [Docker: networking](../../../docker/modules/05-networking/overview.en.md), [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.en.md)
+- Next: [11 · systemd](../11-systemd/overview.en.md), [12 · SSH](../12-ssh/overview.en.md)

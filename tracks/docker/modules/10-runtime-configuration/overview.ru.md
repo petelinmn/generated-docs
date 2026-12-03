@@ -71,3 +71,4 @@ A=[fromhost]
 - Дальше: [11 · Реестры и CI](../11-registries-and-ci/overview.ru.md)
 - В Kubernetes: [Конфигурация и секреты](../../../kubernetes/modules/07-config-and-secrets/overview.ru.md)
 - Основа: [Linux: процессы и сигналы](../../../linux/modules/06-processes/overview.ru.md)
+- Службы на хосте: [Linux: systemd](../../../linux/modules/11-systemd/overview.ru.md)

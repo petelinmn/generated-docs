@@ -71,6 +71,7 @@ total 8
 - Files and streams from a program: [Node.js: files, streams, processes](../../../javascript/modules/16-nodejs-files-streams-processes/overview.en.md)
 - Storage in a cluster: [Kubernetes 08 · Storage](../../../kubernetes/modules/08-storage/overview.en.md)
 - [04 · Files and permissions](../04-files-and-permissions/overview.en.md)
+- Disks, mounting, LVM: [13 · Storage and disks](../13-storage-and-disks/overview.en.md)
 
 ## Sources
 

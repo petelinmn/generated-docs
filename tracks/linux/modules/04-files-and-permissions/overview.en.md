@@ -70,3 +70,4 @@ stat -c '%A %a %n' script.sh
 - Then: [05 · Text processing](../05-text-processing/overview.en.md)
 - Then: [07 · Packages](../07-packages/overview.en.md)
 - Users: [08 · Users and groups](../08-users-and-groups/overview.en.md)
+- Then: [13 · Storage and disks](../13-storage-and-disks/overview.en.md)

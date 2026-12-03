@@ -71,3 +71,4 @@ saved
 - Раньше: [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md), [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Дальше: [05 · Сети](../05-networking/overview.ru.md)
 - В Kubernetes: [Хранилище](../../../kubernetes/modules/08-storage/overview.ru.md)
+- Основа: [Linux: диски и файловые системы](../../../linux/modules/13-storage-and-disks/overview.ru.md)

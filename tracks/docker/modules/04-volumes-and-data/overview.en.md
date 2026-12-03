@@ -71,3 +71,4 @@ The data outlived both containers. Details are in the [basic theory](basics.en.m
 - Before: [01 · Containers and Docker](../01-containers-and-docker/overview.en.md), [03 · Dockerfile](../03-dockerfile/overview.en.md)
 - Next: [05 · Networking](../05-networking/overview.en.md)
 - In Kubernetes: [Storage](../../../kubernetes/modules/08-storage/overview.en.md)
+- Foundation: [Linux: storage and disks](../../../linux/modules/13-storage-and-disks/overview.en.md)

@@ -68,3 +68,4 @@ eth0@if443       UP             172.17.0.2/16
 
 - Раньше: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md), [06 · Процессы и сигналы](../06-processes/overview.ru.md)
 - Контейнеры: [Docker: сеть](../../../docker/modules/05-networking/overview.ru.md), [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.ru.md)
+- Дальше: [11 · systemd](../11-systemd/overview.ru.md), [12 · SSH](../12-ssh/overview.ru.md)

@@ -70,3 +70,4 @@ stat -c '%A %a %n' script.sh
 - Затем: [05 · Обработка текста](../05-text-processing/overview.ru.md)
 - Затем: [07 · Пакеты](../07-packages/overview.ru.md)
 - Пользователи: [08 · Пользователи и группы](../08-users-and-groups/overview.ru.md)
+- Затем: [13 · Диски и файловые системы](../13-storage-and-disks/overview.ru.md)

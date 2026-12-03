@@ -90,3 +90,4 @@ data   Bound    pvc-eac81e8c-2cc1-4f1c-b4ef-888b1005a130   1Gi        RWO       
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - [Linux 02 · Файловая система](../../../linux/modules/02-filesystem/overview.ru.md)
 - Аналог в Docker: [Docker · 04 Тома и данные](../../../docker/modules/04-volumes-and-data/overview.ru.md)
+- Основа: [Linux: диски и файловые системы](../../../linux/modules/13-storage-and-disks/overview.ru.md)

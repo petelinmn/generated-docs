@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [03 · Shell basics](../03-shell-basics/overview.en.md), [05 · Text processing](../05-text-processing/overview.en.md), [06 · Processes and signals](../06-processes/overview.en.md)
 - Next: [10 · Networking](../10-networking/overview.en.md)
 - Containers: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md) (`RUN` and `ENTRYPOINT` with scripts)
+- Scripts as services and on a timer: [11 · systemd](../11-systemd/overview.en.md)
