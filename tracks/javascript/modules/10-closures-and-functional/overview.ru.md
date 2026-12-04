@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [closure, higher-order-function, currying, partial-application, composition, memoization, immutability, pure-function]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Замыкания и функциональный стиль
@@ -81,3 +81,4 @@ console.log(c1.get(), c2.get());
 - [Замыкания и снимки состояния в React](../../../react/modules/03-state-and-events/overview.ru.md)
 - [Устаревшие значения в эффектах React](../../../react/modules/06-effects/overview.ru.md)
 - [Пользовательские хуки React](../../../react/modules/09-custom-hooks/overview.ru.md)
+- Аналог в Python: [Comprehensions и функциональный стиль](../../../python/modules/08-comprehensions-and-functional/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [delegates, lambdas, events, func-action, multicast, closures, event-handler, callbacks]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Delegates, events, lambdas
@@ -78,3 +78,4 @@ c.Click();                                         // clicked
 - The same in other tracks: [Python](../../../python/overview.en.md) — functions as objects, closures
 - Recipes and libraries: [FluentValidation](../../libraries/fluentvalidation/overview.en.md)
 - Software design: [13 · Patterns and language idioms](../../../software-design/modules/13-patterns-and-language-idioms/overview.en.md)
+- Python analogue: [Comprehensions and functional style](../../../python/modules/08-comprehensions-and-functional/overview.en.md)

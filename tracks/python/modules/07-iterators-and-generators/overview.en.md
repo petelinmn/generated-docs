@@ -81,5 +81,5 @@ generator
 ## Related materials
 
 - Before: [06 · Exceptions and context managers](../06-exceptions-and-context-managers/overview.en.md)
-- Next: module 08 of the roadmap (Comprehensions and functional style)
+- Next: [08 · Comprehensions and functional style](../08-comprehensions-and-functional/overview.en.md)
 - Analogues: [C#: LINQ](../../../csharp/modules/07-linq/overview.en.md), [JavaScript: iterators and generators](../../../javascript/modules/11-iterators-and-generators/overview.en.md)

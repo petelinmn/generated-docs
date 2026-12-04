@@ -77,3 +77,4 @@ record P(string Name, string Dept, int Age);
 - Рецепты и библиотеки: [Пагинация и фильтрация](../../recipes/pagination-filtering/overview.ru.md)
 - [Соединения в SQL (PostgreSQL)](../../../postgresql/modules/04-joins-and-subqueries/overview.ru.md)
 - Аналог в Python: [Итераторы и генераторы](../../../python/modules/07-iterators-and-generators/overview.ru.md)
+- Аналог в Python: [Comprehensions и функциональный стиль](../../../python/modules/08-comprehensions-and-functional/overview.ru.md)

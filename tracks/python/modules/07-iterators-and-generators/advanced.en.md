@@ -262,7 +262,7 @@ For generators that hold resources, use `contextlib.closing(gen)` or full exhaus
 ## Related materials
 
 - Basic theory · Expert theory
-- module 08 of the roadmap (Comprehensions and functional style)
+- [08 · Comprehensions and functional style](../08-comprehensions-and-functional/overview.en.md)
 - module 14 of the roadmap (Asyncio) — asynchronous generators
 
 ## Sources
