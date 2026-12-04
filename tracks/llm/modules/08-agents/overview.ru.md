@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,agent,agent-loop,planning,memory,multi-agent,guardrails]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, scripted model"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Агенты
@@ -98,3 +98,4 @@ observations: ['price=40, qty=3', '120']
 
 - Раньше: [05 · Tool use](../05-tool-use/overview.ru.md), [07 · RAG](../07-rag/overview.ru.md)
 - В треке Claude: [Агенты](../../../claude/modules/12-agents/overview.ru.md)
+- Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)

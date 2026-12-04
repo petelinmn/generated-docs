@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,tool-use,function-calling,agent-loop,error-handling,prompt-injection]
 versions: "Python 3.12+ (checked on 3.15); provider-neutral, scripted model"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Tool use
@@ -108,3 +108,4 @@ tool: add {'a': 2, 'b': 3} -> {'is_error': False, 'content': '5'}
 - Раньше: [03 · Работа с API](../03-llm-apis/overview.ru.md), [04 · Структурированный вывод](../04-structured-output/overview.ru.md)
 - Дальше: [06 · Эмбеддинги](../06-embeddings/overview.ru.md)
 - В треке Claude: [Tool use](../../../claude/modules/07-tool-use/overview.ru.md)
+- Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)

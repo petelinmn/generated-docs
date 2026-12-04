@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,mcp,json-rpc,tools,resources,client-server]
 versions: "Python 3.12+ (checked on 3.15); message shapes only, no SDK run"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Model Context Protocol
@@ -105,3 +105,4 @@ for req in [
 
 - Раньше: [05 · Tool use](../05-tool-use/overview.ru.md), [08 · Агенты](../08-agents/overview.ru.md)
 - В треке Claude: [MCP](../../../claude/modules/08-mcp/overview.ru.md)
+- Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)

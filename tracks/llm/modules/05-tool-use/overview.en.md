@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,tool-use,function-calling,agent-loop,error-handling,prompt-injection]
 versions: "Python 3.12+ (checked on 3.15); provider-neutral, scripted model"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Tool use
@@ -108,3 +108,4 @@ The stub model requested `add`, the code executed the call and returned the resu
 - Before: [03 · Working with the API](../03-llm-apis/overview.en.md), [04 · Structured output](../04-structured-output/overview.en.md)
 - Next: [06 · Embeddings](../06-embeddings/overview.en.md)
 - In the Claude track: [Tool use](../../../claude/modules/07-tool-use/overview.en.md)
+- Security: [16 · LLM security](../16-security/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,agent,agent-loop,planning,memory,multi-agent,guardrails]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, scripted model"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Agents
@@ -98,3 +98,4 @@ The stub planner picks steps by the accumulated observations; the loop ends with
 
 - Before: [05 · Tool use](../05-tool-use/overview.en.md), [07 · RAG](../07-rag/overview.en.md)
 - In the Claude track: [Agents](../../../claude/modules/12-agents/overview.en.md)
+- Security: [16 · LLM security](../16-security/overview.en.md)

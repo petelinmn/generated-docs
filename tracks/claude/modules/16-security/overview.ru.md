@@ -10,7 +10,7 @@ tags: [claude, security, prompt-injection, secrets, compliance]
 versions: "Claude 5.5 family; Claude Code 2.1.332; anthropic 2.14.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Безопасность и compliance
@@ -78,3 +78,4 @@ def authorise(tool, confirmed=False):
 - [09 · Claude Code](../09-claude-code/overview.ru.md)
 - [15 · Observability](../15-observability/overview.ru.md)
 - [17 · Развёртывание и production](../17-production/overview.ru.md)
+- Аналог в треке LLM: [16 · Безопасность LLM](../../../llm/modules/16-security/overview.ru.md)

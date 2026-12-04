@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,mcp,json-rpc,tools,resources,client-server]
 versions: "Python 3.12+ (checked on 3.15); message shapes only, no SDK run"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Model Context Protocol
@@ -105,3 +105,4 @@ The handler answers `tools/list` and `tools/call`. An error inside the tool (the
 
 - Before: [05 · Tool use](../05-tool-use/overview.en.md), [08 · Agents](../08-agents/overview.en.md)
 - In the Claude track: [MCP](../../../claude/modules/08-mcp/overview.en.md)
+- Security: [16 · LLM security](../16-security/overview.en.md)
