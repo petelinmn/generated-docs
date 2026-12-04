@@ -66,3 +66,4 @@ AnsiConsole.Write(table);
 - В других треках: [Python](../../../python/overview.ru.md) — `rich`; [Linux](../../../linux/overview.ru.md) — терминал и ANSI
 - [Python: Typer](../../../python/libraries/typer/overview.ru.md) — CLI на Python из сигнатур функций
 - [Python: Rich](../../../python/libraries/rich/overview.ru.md) — аналог для Python
+Аналог в JavaScript: [Commander](../../../javascript/libraries/commander/overview.ru.md)

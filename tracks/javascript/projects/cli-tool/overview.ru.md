@@ -18,6 +18,7 @@ updated: 2026-12-04
 > Пишем утилиту `wordstat`, которая считает слова в файлах и ставится через `npm`. Закрепляет модули, потоки и файлы, обработку ошибок и тестирование.
 
 **Закрепляет модули:** [09 · Модули](../../modules/09-modules/overview.ru.md), [14 · Ошибки и отладка](../../modules/14-errors-and-debugging/overview.ru.md), [15 · Тестирование](../../modules/15-testing/overview.ru.md), [16 · Node.js: файлы, потоки, процессы](../../modules/16-nodejs-files-streams-processes/overview.ru.md)  
+**Помогут материалы:** [Commander](../../libraries/commander/overview.ru.md)  
 **Время:** ~4–6 ч
 
 ## Требования

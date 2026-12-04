@@ -105,3 +105,4 @@ Try 'app.py --help' for help.
 - [16 · Упаковка и публикация](../../modules/16-packaging/overview.ru.md) — точки входа
 - Аналоги: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.ru.md)
 - [Rich](../rich/overview.ru.md) — вывод в терминал, используется Typer
+Аналог в JavaScript: [Commander](../../../javascript/libraries/commander/overview.ru.md)

@@ -18,6 +18,7 @@ updated: 2026-12-04
 > We write a `wordstat` utility that counts words in files and is installed through `npm`. It reinforces modules, streams and files, error handling and testing.
 
 **Uses modules:** [09 · Modules](../../modules/09-modules/overview.en.md), [14 · Errors and debugging](../../modules/14-errors-and-debugging/overview.en.md), [15 · Testing](../../modules/15-testing/overview.en.md), [16 · Node.js: files, streams, processes](../../modules/16-nodejs-files-streams-processes/overview.en.md)  
+**Helpful materials:** [Commander](../../libraries/commander/overview.en.md)  
 **Time:** ~4–6 h
 
 ## Requirements
