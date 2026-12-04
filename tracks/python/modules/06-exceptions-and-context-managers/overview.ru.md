@@ -85,5 +85,5 @@ abc -> -1
 ## Связанные материалы
 
 - Раньше: [05 · ООП](../05-oop/overview.ru.md)
-- Дальше: модуль 07 дорожной карты (Итераторы и генераторы)
+- Дальше: [07 · Итераторы и генераторы](../07-iterators-and-generators/overview.ru.md)
 - Аналоги: [C#: исключения](../../../csharp/modules/08-exceptions/overview.ru.md), [JavaScript: ошибки и отладка](../../../javascript/modules/14-errors-and-debugging/overview.ru.md)

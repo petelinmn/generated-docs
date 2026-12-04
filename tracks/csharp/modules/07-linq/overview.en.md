@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linq, query-syntax, method-syntax, deferred-execution, iterators, yield, expression-trees, iqueryable, group-join, closures]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # LINQ
@@ -76,3 +76,4 @@ record P(string Name, string Dept, int Age);
 - The same in other tracks: [Python](../../../python/overview.en.md) — list comprehensions, `itertools`
 - Recipes and libraries: [Pagination and filtering](../../recipes/pagination-filtering/overview.en.md)
 - [Joins in SQL (PostgreSQL)](../../../postgresql/modules/04-joins-and-subqueries/overview.en.md)
+- Python analogue: [Iterators and generators](../../../python/modules/07-iterators-and-generators/overview.en.md)

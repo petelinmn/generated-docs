@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [iterator, iterable, generator, iteration-protocol, async-iterator, async-generator, iterator-helpers, lazy-evaluation]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Iterators and generators
@@ -75,3 +75,4 @@ The infinite sequence is processed lazily: only what is needed for four results 
 - Prerequisites: [07 · Arrays and collections](../07-arrays-and-collections/overview.en.md), [10 · Closures and functional style](../10-closures-and-functional/overview.en.md)
 - Next: [12 · Promises and async/await](../12-promises-and-async-await/overview.en.md)
 - Analogues in other tracks: [C#: LINQ and `yield return`](../../../csharp/modules/07-linq/overview.en.md), [Python](../../../python/overview.en.md) (generators and iterators)
+- Python analogue: [Iterators and generators](../../../python/modules/07-iterators-and-generators/overview.en.md)

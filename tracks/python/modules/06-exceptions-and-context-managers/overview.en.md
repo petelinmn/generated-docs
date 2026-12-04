@@ -85,5 +85,5 @@ abc -> -1
 ## Related materials
 
 - Before: [05 · OOP](../05-oop/overview.en.md)
-- Next: module 07 of the roadmap (Iterators and generators)
+- Next: [07 · Iterators and generators](../07-iterators-and-generators/overview.en.md)
 - Analogues: [C#: exceptions](../../../csharp/modules/08-exceptions/overview.en.md), [JavaScript: errors and debugging](../../../javascript/modules/14-errors-and-debugging/overview.en.md)
