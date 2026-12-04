@@ -278,7 +278,7 @@ $ uv run pytest -q
 | `setitem`, `delitem` | a dict item |
 | `chdir`, `syspath_prepend` | the current directory, `sys.path` |
 
-Patch where the name is **used** (`weather.random`), not where it is defined. For complex mocks — `unittest.mock` (module 13 of the roadmap (Advanced testing)).
+Patch where the name is **used** (`weather.random`), not where it is defined. For complex mocks — `unittest.mock` ([13 · Advanced testing](../13-testing-advanced/overview.en.md)).
 
 ## capsys and caplog
 
@@ -411,7 +411,7 @@ Coverage (`pytest-cov`, built on `coverage.py`, installed with `uv add --dev pyt
 ## Related materials
 
 - [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
-- module 13 of the roadmap (Advanced testing)
+- [13 · Advanced testing](../13-testing-advanced/overview.en.md)
 - [C#: integration testing](../../../csharp/modules/17-testing-integration/overview.en.md)
 
 ## Sources

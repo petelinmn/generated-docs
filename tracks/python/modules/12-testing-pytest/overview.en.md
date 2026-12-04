@@ -74,7 +74,7 @@ $ uv run pytest -q
 | Pure logic, functions, classes | unit tests with pytest |
 | Code with files | `tmp_path` |
 | Code with the environment, time, randomness | `monkeypatch` or passing the dependency as a parameter |
-| External services (HTTP, DB) | mocks and integration tests (module 13 of the roadmap (Advanced testing)) |
+| External services (HTTP, DB) | mocks and integration tests ([13 · Advanced testing](../13-testing-advanced/overview.en.md)) |
 | Checking properties on many inputs | property-based tests (Hypothesis, module 13) |
 
 ## Material levels
@@ -91,5 +91,5 @@ $ uv run pytest -q
 ## Related materials
 
 - Before: [11 · Files and I/O](../11-files-and-io/overview.en.md)
-- Next: module 13 of the roadmap (Advanced testing)
+- Next: [13 · Advanced testing](../13-testing-advanced/overview.en.md)
 - Analogues: [C#: unit testing](../../../csharp/modules/16-testing-unit/overview.en.md), [JavaScript: testing](../../../javascript/modules/15-testing/overview.en.md)

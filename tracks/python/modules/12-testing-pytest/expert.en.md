@@ -328,7 +328,7 @@ Declare a fixture with the same name in the module or a nearer `conftest.py`: th
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 13 of the roadmap (Advanced testing)
+- [13 · Advanced testing](../13-testing-advanced/overview.en.md)
 - [C#: unit testing](../../../csharp/modules/16-testing-unit/overview.en.md)
 
 ## Sources

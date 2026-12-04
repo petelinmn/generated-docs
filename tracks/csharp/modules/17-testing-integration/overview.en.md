@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [integration-testing, web-application-factory, test-server, test-isolation, sqlite, testcontainers]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Integration tests
@@ -73,3 +73,4 @@ public class SmokeTests(WebApplicationFactory<Program> factory) : IClassFixture<
 - Smoke tests and health checks: [22 · Observability](../22-observability/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — FastAPI's `TestClient`
 - Recipes and libraries: [NSubstitute](../../libraries/nsubstitute/overview.en.md), [Testcontainers](../../libraries/testcontainers/overview.en.md), [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [JWT authentication](../../recipes/jwt-auth/overview.en.md)
+- Python analogue: [Advanced testing](../../../python/modules/13-testing-advanced/overview.en.md)
