@@ -124,7 +124,7 @@ Checking `curl https://example.com/health` before a blue-green switch checks the
 - **Blue-green** — instant rollback and a check before traffic; the cost is double resources and a shared DB that still needs compatible migrations.
 - **Canary** — minimal damage, but needs metrics, enough traffic and automated analysis.
 - **Feature flags** — separate release from rollout and give the fastest rollback; the cost is branches in code and debt from forgotten flags.
-- **Progressive delivery** (Argo Rollouts, Flagger) — canary and analysis as a controller in the cluster instead of CI steps; combines well with GitOps (roadmap module 13).
+- **Progressive delivery** (Argo Rollouts, Flagger) — canary and analysis as a controller in the cluster instead of CI steps; combines well with GitOps ([13 · GitOps](../13-gitops/overview.en.md)).
 
 ## Interview questions
 

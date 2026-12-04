@@ -80,5 +80,5 @@ Details are in the [basic theory](basics.en.md).
 - Before: [06 · Secrets and environments](../06-secrets-and-environments/overview.en.md) (environment protection), [10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)
 - Rolling update in Kubernetes: [Kubernetes: Deployments](../../../kubernetes/modules/05-deployments/overview.en.md)
 - Reliability: [System design: reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
-- Next: roadmap module 13 — GitOps
+- Next: [13 · GitOps](../13-gitops/overview.en.md)
 - Environments and review apps in GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [gitops, argocd, application, sync, self-heal, drift, declarative, continuous-delivery]
 versions: "Kubernetes 1.37.0 (kind v0.34), Argo CD v3.6.2, kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # GitOps and Argo CD
@@ -92,3 +92,4 @@ The example uses the public examples repository of the Argo CD project.
 - Docker: [Docker · 11 Registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
 - Pipelines and delivery: [CI/CD track](../../../cicd/overview.en.md)
 - Delivery basics: [CI/CD: what is CI/CD](../../../cicd/modules/01-what-is-cicd/overview.en.md)
+- GitOps from the pipeline side: [CI/CD: GitOps in the pipeline](../../../cicd/modules/13-gitops/overview.en.md)

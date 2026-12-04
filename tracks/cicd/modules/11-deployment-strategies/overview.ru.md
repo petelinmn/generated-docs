@@ -80,5 +80,5 @@ echo "proxy -> $target"
 - Раньше: [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md) (защита окружений), [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
 - Rolling update в Kubernetes: [Kubernetes: Deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
 - Надёжность: [System design: паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
-- Дальше: модуль 13 дорожной карты — GitOps
+- Дальше: [13 · GitOps](../13-gitops/overview.ru.md)
 - Окружения и review apps в GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.ru.md)

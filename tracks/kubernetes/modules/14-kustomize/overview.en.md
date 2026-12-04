@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kustomize, overlay, patch, configmap-generator, base, environments]
 versions: "Kustomize 5.8.1 (bundled with kubectl 1.36.1), Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Kustomize
@@ -76,3 +76,4 @@ deployment.apps/prod-web created
 - Next: [15 · Autoscaling](../15-autoscaling/overview.en.md)
 - Rollout on a configuration change: [07 · ConfigMap and Secret](../07-config-and-secrets/advanced.en.md#a-configmap-change-does-not-restart-pods)
 - GitOps and Argo CD: [20 · GitOps](../20-gitops/overview.en.md)
+- Environment overlays in GitOps: [CI/CD: GitOps in the pipeline](../../../cicd/modules/13-gitops/overview.en.md)

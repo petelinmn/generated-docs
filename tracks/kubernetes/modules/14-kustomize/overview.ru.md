@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kustomize, overlay, patch, configmap-generator, base, environments]
 versions: "Kustomize 5.8.1 (в составе kubectl 1.36.1), Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Kustomize
@@ -76,3 +76,4 @@ deployment.apps/prod-web created
 - Дальше: [15 · Автомасштабирование](../15-autoscaling/overview.ru.md)
 - Выкатка при смене конфигурации: [07 · ConfigMap и Secret](../07-config-and-secrets/advanced.ru.md)
 - GitOps и Argo CD: [20 · GitOps](../20-gitops/overview.ru.md)
+- Overlays окружений в GitOps: [CI/CD: GitOps в конвейере](../../../cicd/modules/13-gitops/overview.ru.md)

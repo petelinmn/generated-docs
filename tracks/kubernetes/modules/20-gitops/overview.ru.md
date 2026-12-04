@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [gitops, argocd, application, sync, self-heal, drift, declarative, continuous-delivery]
 versions: "Kubernetes 1.37.0 (kind v0.34), Argo CD v3.6.2, kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # GitOps и Argo CD
@@ -92,3 +92,4 @@ guestbook   Synced        Healthy
 - Docker: [Docker · 11 Реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - Конвейеры и доставка: [трек CI/CD](../../../cicd/overview.ru.md)
 - Основы доставки: [CI/CD: что такое CI/CD](../../../cicd/modules/01-what-is-cicd/overview.ru.md)
+- GitOps со стороны конвейера: [CI/CD: GitOps в конвейере](../../../cicd/modules/13-gitops/overview.ru.md)
