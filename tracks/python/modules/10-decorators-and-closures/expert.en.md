@@ -354,7 +354,7 @@ Through `__wrapped__` (added by `functools.wraps`) or `inspect.unwrap`.
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 17 of the roadmap (Data model and internals) — descriptors
+- [17 · Data model and internals](../17-data-model-internals/overview.en.md) — descriptors
 - [JavaScript: closures and functional style](../../../javascript/modules/10-closures-and-functional/overview.en.md)
 
 ## Sources

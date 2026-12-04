@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Reflection and source generators
@@ -78,3 +78,4 @@ foreach (var p in typeof(Person).GetProperties())
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — introspection
 - Recipes and libraries: [Dapper](../../libraries/dapper/overview.en.md), [FluentValidation](../../libraries/fluentvalidation/overview.en.md), [Mapperly](../../libraries/mapperly/overview.en.md), [NSubstitute](../../libraries/nsubstitute/overview.en.md), [Refit](../../libraries/refit/overview.en.md)
 - [System.Text.Json](../12c-system-text-json/overview.en.md)
+- Python analogue: [Data model and internals](../../../python/modules/17-data-model-internals/overview.en.md)

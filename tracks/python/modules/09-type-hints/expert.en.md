@@ -356,7 +356,7 @@ An exhaustiveness check: if a `match`/`if` misses a `Literal` or `Enum` variant,
 - [Advanced theory](advanced.en.md)
 - [TypeScript](../../../typescript/overview.en.md)
 - [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md) — generics are not erased at runtime
-- module 17 of the roadmap (Data model and internals)
+- [17 · Data model and internals](../17-data-model-internals/overview.en.md)
 
 ## Sources
 

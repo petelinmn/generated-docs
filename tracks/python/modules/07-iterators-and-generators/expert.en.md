@@ -393,7 +393,7 @@ Only the elements after the found one: `in` consumes the iterator up to the matc
 
 - [Advanced theory](advanced.en.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/expert.en.md)
-- module 17 of the roadmap (Data model and internals)
+- [17 · Data model and internals](../17-data-model-internals/overview.en.md)
 
 ## Sources
 

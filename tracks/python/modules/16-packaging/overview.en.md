@@ -82,5 +82,5 @@ Successfully built dist\greet-0.1.0-py3-none-any.whl
 ## Related materials
 
 - Before: [04 · Modules and packages](../04-modules-and-packages/overview.en.md), [01 · Environment](../01-environment/overview.en.md)
-- Next: module 17 of the roadmap (Data model and internals)
+- Next: [17 · Data model and internals](../17-data-model-internals/overview.en.md)
 - Analogues: [C#: NuGet and assemblies](../../../csharp/modules/01-dotnet-platform/overview.en.md), [JavaScript: modules](../../../javascript/modules/09-modules/overview.en.md)

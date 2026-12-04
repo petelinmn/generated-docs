@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Рефлексия и генераторы кода
@@ -78,3 +78,4 @@ foreach (var p in typeof(Person).GetProperties())
 - То же в других треках: [Python](../../../python/overview.ru.md) — интроспекция
 - Рецепты и библиотеки: [Dapper](../../libraries/dapper/overview.ru.md), [FluentValidation](../../libraries/fluentvalidation/overview.ru.md), [Mapperly](../../libraries/mapperly/overview.ru.md), [NSubstitute](../../libraries/nsubstitute/overview.ru.md), [Refit](../../libraries/refit/overview.ru.md)
 - [System.Text.Json](../12c-system-text-json/overview.ru.md)
+- Аналог в Python: [Модель данных и внутренности](../../../python/modules/17-data-model-internals/overview.ru.md)

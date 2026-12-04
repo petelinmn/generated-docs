@@ -356,7 +356,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 - [Продвинутая теория](advanced.ru.md)
 - [TypeScript](../../../typescript/overview.ru.md)
 - [C#: обобщения и коллекции](../../../csharp/modules/06-collections-and-generics/overview.ru.md) — обобщения во время выполнения не стираются
-- модуль 17 дорожной карты (Модель данных и внутреннее устройство)
+- [17 · Модель данных и внутренности](../17-data-model-internals/overview.ru.md)
 
 ## Источники
 

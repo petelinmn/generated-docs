@@ -102,7 +102,7 @@ print(B().who(), "__class__" in B.who.__code__.co_freevars)
 B>A True
 ```
 
-- More about descriptors, `__slots__` and metaclasses — in module 17 of the roadmap (Data model and internals).
+- More about descriptors, `__slots__` and metaclasses — in [17 · Data model and internals](../17-data-model-internals/overview.en.md).
 
 ## Gotchas
 
@@ -408,7 +408,7 @@ It is called when a subclass is created and lets you register or validate it wit
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 17 of the roadmap (Data model and internals)
+- [17 · Data model and internals](../17-data-model-internals/overview.en.md)
 - [Patterns and language idioms](../../../software-design/modules/13-patterns-and-language-idioms/overview.en.md)
 
 ## Sources

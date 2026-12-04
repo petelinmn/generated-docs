@@ -393,7 +393,7 @@ RuntimeError: dictionary changed size during iteration
 
 - [Продвинутая теория](advanced.ru.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/expert.ru.md)
-- модуль 17 дорожной карты (Модель данных и внутреннее устройство)
+- [17 · Модель данных и внутренности](../17-data-model-internals/overview.ru.md)
 
 ## Источники
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [gc, garbage-collection, managed-heap, generations, large-object-heap, idisposable, using, finalizer, safehandle, memory-leak, weak-reference, pinning, server-gc]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Память и GC
@@ -81,3 +81,4 @@ public static List<string> Declarations()
 - То же в других треках: [Python](../../../python/overview.ru.md) — подсчёт ссылок и сборщик циклов CPython, `with`
 - Рецепты и библиотеки: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.ru.md)
 - [Файлы и потоки](../12b-files-and-streams/overview.ru.md)
+- Аналог в Python: [Модель данных и внутренности](../../../python/modules/17-data-model-internals/overview.ru.md)
