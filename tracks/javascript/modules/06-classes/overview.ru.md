@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [classes, inheritance, private-fields, static, getters-setters, super, mixins, new-target, extends]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Классы
@@ -83,3 +83,4 @@ console.log(p.len, `${p}`, p.reveal(), Object.keys(p));
 - Дальше: [07 · Массивы и коллекции](../07-arrays-and-collections/overview.ru.md)
 - Аналоги в других треках: [Python: ООП](../../../python/overview.ru.md), [C#: ООП](../../../csharp/overview.ru.md)
 - Типизация классов: [TypeScript](../../../typescript/overview.ru.md)
+- Python: [05 · ООП](../../../python/modules/05-oop/overview.ru.md) — классы и наследование в Python

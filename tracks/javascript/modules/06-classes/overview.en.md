@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [classes, inheritance, private-fields, static, getters-setters, super, mixins, new-target, extends]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Classes
@@ -83,3 +83,4 @@ console.log(p.len, `${p}`, p.reveal(), Object.keys(p));
 - Next: [07 · Arrays and collections](../07-arrays-and-collections/overview.en.md)
 - Analogues in other tracks: [Python: OOP](../../../python/overview.en.md), [C#: OOP](../../../csharp/overview.en.md)
 - Typing classes: [TypeScript](../../../typescript/overview.en.md)
+- Python: [05 · OOP](../../../python/modules/05-oop/overview.en.md) — classes and inheritance in Python

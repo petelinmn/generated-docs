@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [class, object, constructor, property, encapsulation, access-modifiers, static, inheritance, polymorphism, virtual-override]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-27
+updated: 2026-12-04
 ---
 
 # ООП: классы и объекты
@@ -76,3 +76,4 @@ public class Dog : Animal
 - То же в других треках: [Python](../../../python/overview.ru.md) — классы, `__init__`, `@property`
 - Рецепты и библиотеки: [Mapperly](../../libraries/mapperly/overview.ru.md)
 - [Проектирование ПО: SOLID](../../../software-design/modules/01-solid/overview.ru.md) — принципы и паттерны на C# и Python
+- Python: [05 · ООП](../../../python/modules/05-oop/overview.ru.md) — классы, dataclasses, MRO

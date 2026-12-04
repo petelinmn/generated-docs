@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [class, object, constructor, property, encapsulation, access-modifiers, static, inheritance, polymorphism, virtual-override]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-27
+updated: 2026-12-04
 ---
 
 # OOP: classes and objects
@@ -76,3 +76,4 @@ public class Dog : Animal
 - The same in other tracks: [Python](../../../python/overview.en.md) — classes, `__init__`, `@property`
 - Recipes and libraries: [Mapperly](../../libraries/mapperly/overview.en.md)
 - [Software design: SOLID](../../../software-design/modules/01-solid/overview.en.md) — principles and patterns in C# and Python
+- Python: [05 · OOP](../../../python/modules/05-oop/overview.en.md) — classes, dataclasses, MRO

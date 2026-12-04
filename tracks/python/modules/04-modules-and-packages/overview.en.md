@@ -80,5 +80,5 @@ When `tools` is imported, the line with `slugify("Hello Python World")` does not
 ## Related materials
 
 - Before: [01 · Environment and tools](../01-environment/overview.en.md), [03 · Control flow and functions](../03-control-flow-and-functions/overview.en.md)
-- Next: module 05 of the roadmap (OOP)
+- Next: [05 · OOP](../05-oop/overview.en.md)
 - Analogues: [JavaScript: modules](../../../javascript/modules/09-modules/overview.en.md), [C#: the .NET platform](../../../csharp/modules/01-dotnet-platform/overview.en.md) — assemblies and namespaces

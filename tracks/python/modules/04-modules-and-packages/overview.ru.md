@@ -80,5 +80,5 @@ hello-python-world
 ## Связанные материалы
 
 - Раньше: [01 · Окружение и инструменты](../01-environment/overview.ru.md), [03 · Управление потоком и функции](../03-control-flow-and-functions/overview.ru.md)
-- Дальше: модуль 05 дорожной карты (ООП)
+- Дальше: [05 · ООП](../05-oop/overview.ru.md)
 - Аналоги: [JavaScript: модули](../../../javascript/modules/09-modules/overview.ru.md), [C#: платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md) — сборки и пространства имён
