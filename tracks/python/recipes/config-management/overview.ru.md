@@ -80,3 +80,4 @@ debug=True workers=8 database_url='sqlite:///app.db'
 - [19 · Веб на FastAPI](../../modules/19-web-fastapi/overview.ru.md) — настройки как зависимость
 - Аналоги: [C#: Options pattern в DI и конфигурации](../../../csharp/modules/13-di-config-logging/overview.ru.md)
 - [Рецепт: аутентификация в FastAPI](../fastapi-auth/overview.ru.md) — ключи и секреты
+Аналог в JavaScript: [Конфигурация из окружения](../../../javascript/recipes/config-from-env/overview.ru.md)
