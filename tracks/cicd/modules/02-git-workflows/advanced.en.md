@@ -101,7 +101,7 @@ feat!: drop support for API v1
 BREAKING CHANGE: clients must use /api/v2
 ```
 
-**Semantic versioning** (semver) `MAJOR.MINOR.PATCH`: `fix` → PATCH, `feat` → MINOR, `!` or `BREAKING CHANGE` → MAJOR. Release tools read the commits, compute the version and write a changelog (module 10 of the roadmap).
+**Semantic versioning** (semver) `MAJOR.MINOR.PATCH`: `fix` → PATCH, `feat` → MINOR, `!` or `BREAKING CHANGE` → MAJOR. Release tools read the commits, compute the version and write a changelog ([10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)).
 
 ## Safe force push
 

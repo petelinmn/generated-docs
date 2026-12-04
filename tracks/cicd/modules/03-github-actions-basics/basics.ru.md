@@ -78,7 +78,7 @@ $ act workflow_dispatch -W .github/workflows/hello.yml --input who=Ann
 [Hello/greet] 🏁  Job succeeded
 ```
 
-Значение `inputs.who` передано в шаг через `env`, а не подставлено прямо в скрипт: так безопаснее (подробно — в модуле 14 дорожной карты).
+Значение `inputs.who` передано в шаг через `env`, а не подставлено прямо в скрипт: так безопаснее (подробно — в [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md)).
 
 ## События
 

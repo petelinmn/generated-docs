@@ -28,7 +28,7 @@ updated: 2026-12-04
 |---|---|
 | `name`, `run-name` | имя workflow и имя конкретного запуска |
 | `on` | события и фильтры |
-| `permissions` | права `GITHUB_TOKEN` (модуль 06 дорожной карты) |
+| `permissions` | права `GITHUB_TOKEN` ([06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md)) |
 | `env` | переменные для всех jobs |
 | `defaults.run` | `shell` и `working-directory` по умолчанию |
 | `concurrency` | не запускать параллельно запуски одной группы (модуль 05) |

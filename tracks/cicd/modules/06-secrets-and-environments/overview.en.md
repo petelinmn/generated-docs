@@ -69,7 +69,7 @@ Details are in the [basic theory](basics.en.md).
 | A token, password, key | a secret (repository or environment) |
 | A region, URL, cluster name | a `vars` variable |
 | Different values for staging and production | environment secrets and variables |
-| Cloud access | OIDC without long-lived keys (module 14 of the roadmap) |
+| Cloud access | OIDC without long-lived keys ([14 · Pipeline security](../14-pipeline-security/overview.en.md)) |
 | The value is needed in `if` | a variable or a derived flag in `env`, not a secret |
 
 ## Material levels

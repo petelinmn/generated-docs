@@ -151,7 +151,7 @@ jobs:
 | Dependabot events | no (there are separate Dependabot secrets) | read-only |
 | A reusable workflow | only passed explicitly or via `secrets: inherit` | the caller's permissions, can be narrowed |
 
-`pull_request_target` runs in the context of the base branch **with secrets** — a dangerous trigger covered in module 14 of the roadmap.
+`pull_request_target` runs in the context of the base branch **with secrets** — a dangerous trigger covered in [14 · Pipeline security](../14-pipeline-security/overview.en.md).
 
 ## Related materials
 

@@ -78,7 +78,7 @@ $ act workflow_dispatch -W .github/workflows/hello.yml --input who=Ann
 [Hello/greet] 🏁  Job succeeded
 ```
 
-The value of `inputs.who` is passed to the step through `env` rather than substituted straight into the script: this is safer (details in module 14 of the roadmap).
+The value of `inputs.who` is passed to the step through `env` rather than substituted straight into the script: this is safer (details in [14 · Pipeline security](../14-pipeline-security/overview.en.md)).
 
 ## Events
 

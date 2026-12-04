@@ -101,7 +101,7 @@ feat!: drop support for API v1
 BREAKING CHANGE: clients must use /api/v2
 ```
 
-**Семантическое версионирование** (semver) `MAJOR.MINOR.PATCH`: `fix` → PATCH, `feat` → MINOR, `!` или `BREAKING CHANGE` → MAJOR. Инструменты выпусков читают коммиты, считают версию и пишут changelog (модуль 10 дорожной карты).
+**Семантическое версионирование** (semver) `MAJOR.MINOR.PATCH`: `fix` → PATCH, `feat` → MINOR, `!` или `BREAKING CHANGE` → MAJOR. Инструменты выпусков читают коммиты, считают версию и пишут changelog ([10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)).
 
 ## Безопасный force push
 

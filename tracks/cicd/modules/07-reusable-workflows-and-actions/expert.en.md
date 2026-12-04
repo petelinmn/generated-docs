@@ -101,7 +101,7 @@ The most common mistake when moving jobs into a template: `APP=''` in the exampl
 
 - A `@main` reference — every run gets new code.
 - A tag (`@v1`) is convenient, but it can be moved: the action owner (or an attacker with access) changes the code under your tag.
-- A full SHA (`@8f4b7f8…`) is immutable; readability comes back with a `# v7.0.1` comment, and updates come through Dependabot or Renovate (modules 09 and 14 of the roadmap).
+- A full SHA (`@8f4b7f8…`) is immutable; readability comes back with a `# v7.0.1` comment, and updates come through Dependabot or Renovate ([09 · Quality gates](../09-quality-gates/overview.en.md), [14 · Pipeline security](../14-pipeline-security/overview.en.md)).
 - Your own action is published with `v1.2.3` tags and a moving `v1`.
 
 ### A Docker action is Linux only

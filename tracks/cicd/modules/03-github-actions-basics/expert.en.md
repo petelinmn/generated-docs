@@ -28,7 +28,7 @@ Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The 
 |---|---|
 | `name`, `run-name` | the workflow name and the name of a particular run |
 | `on` | events and filters |
-| `permissions` | `GITHUB_TOKEN` permissions (module 06 of the roadmap) |
+| `permissions` | `GITHUB_TOKEN` permissions ([06 · Secrets and environments](../06-secrets-and-environments/overview.en.md)) |
 | `env` | variables for all jobs |
 | `defaults.run` | default `shell` and `working-directory` |
 | `concurrency` | do not run runs of one group in parallel (module 05) |

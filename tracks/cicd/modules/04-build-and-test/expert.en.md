@@ -115,7 +115,7 @@ A cache saved in a feature branch is not visible to sibling branches. If `main` 
 - **A wide or a minimal matrix:** all supported versions catch incompatibilities but multiply minutes. A common compromise is the full matrix nightly on `schedule`, and the edge versions on PRs.
 - **The `setup-*` cache or `actions/cache`:** the built-in one is simpler and builds the key correctly; `actions/cache` is more flexible (custom paths, separate restore/save).
 - **Caching downloads or an installed environment:** a download cache (`~/.cache/pip`) is portable across versions; a ready `.venv` is faster but tied to the interpreter version and OS — the key must account for that.
-- **An artifact or a package registry:** an artifact is for the run and debugging, a registry is for releases (module 10 of the roadmap).
+- **An artifact or a package registry:** an artifact is for the run and debugging, a registry is for releases ([10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)).
 
 ## Interview questions
 

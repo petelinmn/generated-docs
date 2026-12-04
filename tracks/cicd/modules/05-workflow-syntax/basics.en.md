@@ -169,7 +169,7 @@ Glob: `*` — any characters except `/`, `**` — any characters including `/`.
 - ❌ `if: ${{ inputs.x }} == 'a'` → ✅ the whole expression inside the braces or without them.
 - ❌ Double quotes in expressions → ✅ only `'single'` ones.
 - ❌ `branches` and `branches-ignore` in one event → ✅ `branches` with `!` patterns.
-- ❌ `${{ inputs.x }}` straight in `run` → ✅ through `env` (script injection is the topic of module 14 of the roadmap).
+- ❌ `${{ inputs.x }}` straight in `run` → ✅ through `env` (script injection is the topic of [14 · Pipeline security](../14-pipeline-security/overview.en.md)).
 
 ## Related materials
 
