@@ -91,7 +91,7 @@ updated: 2026-12-04
 
 Функция `(logger, method_name, event_dict) -> event_dict | str | bytes`: конвейер преобразует запись шаг за шагом; последний должен вернуть то, что принимает логгер (строку для печати).
 
-→ [basics](basics.ru.md#конвейер-процессоров)
+→ [advanced](advanced.ru.md#свои-процессоры)
 
 </details>
 

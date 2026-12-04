@@ -91,7 +91,7 @@ Returns a **new** logger with added context; the original is unchanged. The cont
 
 A function `(logger, method_name, event_dict) -> event_dict | str | bytes`: the pipeline transforms the record step by step; the last must return what the logger accepts (a string to print).
 
-→ [basics](basics.en.md#the-processor-pipeline)
+→ [advanced](advanced.en.md#custom-processors)
 
 </details>
 
