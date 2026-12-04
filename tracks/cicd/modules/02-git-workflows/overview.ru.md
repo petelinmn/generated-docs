@@ -68,3 +68,4 @@ $ git push -u origin feature/login     # then open a pull request
 - Дальше: [03 · Основы GitHub Actions](../03-github-actions-basics/overview.ru.md)
 - Теги образов: [Docker: реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - Релизы по тегам: [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
+- CI в монорепозитории: [17 · Скорость и монорепозитории](../17-performance-and-monorepos/overview.ru.md)

@@ -83,3 +83,4 @@ jobs:
 - Раньше: [04 · Сборка и тесты в CI](../04-build-and-test/overview.ru.md), [03 · Основы GitHub Actions](../03-github-actions-basics/overview.ru.md)
 - Дальше: [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md)
 - Обязательные проверки: [02 · Git для CI/CD](../02-git-workflows/overview.ru.md)
+- Итоговая проверка для монорепозитория: [17 · Скорость и монорепозитории](../17-performance-and-monorepos/advanced.ru.md#итоговая-проверка)

@@ -68,3 +68,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [03 · GitHub Actions basics](../03-github-actions-basics/overview.en.md)
 - Image tags: [Docker: registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
 - Tag releases: [10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)
+- CI in a monorepo: [17 · Performance and monorepos](../17-performance-and-monorepos/overview.en.md)

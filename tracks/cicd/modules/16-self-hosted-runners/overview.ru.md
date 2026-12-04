@@ -69,4 +69,4 @@ jobs:
 - Основы: [03 · Основы GitHub Actions](../03-github-actions-basics/overview.ru.md)
 - Раньше: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md), [15 · Цепочка поставок](../15-supply-chain/overview.ru.md)
 - Kubernetes: [Helm](../../../kubernetes/modules/13-helm/overview.ru.md), [Автомасштабирование](../../../kubernetes/modules/15-autoscaling/overview.ru.md)
-- Дальше: модуль 17 дорожной карты — скорость и монорепозитории
+- Дальше: [17 · Скорость и монорепозитории](../17-performance-and-monorepos/overview.ru.md)

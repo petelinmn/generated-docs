@@ -83,3 +83,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [04 · Build and test in CI](../04-build-and-test/overview.en.md), [03 · GitHub Actions basics](../03-github-actions-basics/overview.en.md)
 - Next: [06 · Secrets and environments](../06-secrets-and-environments/overview.en.md)
 - Required checks: [02 · Git for CI/CD](../02-git-workflows/overview.en.md)
+- An aggregate check for a monorepo: [17 · Performance and monorepos](../17-performance-and-monorepos/advanced.en.md#an-aggregate-check)

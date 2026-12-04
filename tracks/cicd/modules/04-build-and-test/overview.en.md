@@ -101,3 +101,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [03 · GitHub Actions basics](../03-github-actions-basics/overview.en.md)
 - Next: [05 · Workflow syntax](../05-workflow-syntax/overview.en.md)
 - Image layer cache: [Docker: registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
+- Next: [17 · Performance and monorepos](../17-performance-and-monorepos/overview.en.md) — the critical path, shards, flaky tests

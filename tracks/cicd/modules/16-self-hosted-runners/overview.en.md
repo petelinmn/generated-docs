@@ -69,4 +69,4 @@ The job goes only to a runner with the labels `self-hosted`, `linux` and `gpu`. 
 - Basics: [03 · GitHub Actions basics](../03-github-actions-basics/overview.en.md)
 - Before: [14 · Pipeline security](../14-pipeline-security/overview.en.md), [15 · Supply chain](../15-supply-chain/overview.en.md)
 - Kubernetes: [Helm](../../../kubernetes/modules/13-helm/overview.en.md), [Autoscaling](../../../kubernetes/modules/15-autoscaling/overview.en.md)
-- Next: roadmap module 17 — performance and monorepos
+- Next: [17 · Performance and monorepos](../17-performance-and-monorepos/overview.en.md)

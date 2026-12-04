@@ -101,3 +101,4 @@ jobs:
 - Раньше: [03 · Основы GitHub Actions](../03-github-actions-basics/overview.ru.md)
 - Дальше: [05 · Синтаксис workflow](../05-workflow-syntax/overview.ru.md)
 - Кэш слоёв образов: [Docker: реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
+- Дальше: [17 · Скорость и монорепозитории](../17-performance-and-monorepos/overview.ru.md) — критический путь, шарды, нестабильные тесты
