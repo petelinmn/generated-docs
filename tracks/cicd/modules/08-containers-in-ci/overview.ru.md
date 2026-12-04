@@ -91,3 +91,4 @@ jobs:
 - Раньше: [07 · Переиспользование](../07-reusable-workflows-and-actions/overview.ru.md), [04 · Сборка и тесты в CI](../04-build-and-test/overview.ru.md)
 - Реестры и теги: [Docker: реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - BuildKit и кэш: [Docker: многоэтапная сборка и BuildKit](../../../docker/modules/07-multi-stage-and-buildkit/overview.ru.md)
+- Версии и релизы: [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)

@@ -92,3 +92,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [04 · Build and test in CI](../04-build-and-test/overview.en.md), [08 · Containers in CI](../08-containers-in-ci/overview.en.md)
 - Required checks: [02 · Git for CI/CD](../02-git-workflows/overview.en.md)
 - Image security: [Docker: image optimization and security](../../../docker/modules/08-image-optimization-and-security/overview.en.md)
+- Next: [10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)

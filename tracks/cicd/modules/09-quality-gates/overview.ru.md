@@ -92,3 +92,4 @@ jobs:
 - Раньше: [04 · Сборка и тесты в CI](../04-build-and-test/overview.ru.md), [08 · Контейнеры в CI](../08-containers-in-ci/overview.ru.md)
 - Обязательные проверки: [02 · Git для CI/CD](../02-git-workflows/overview.ru.md)
 - Безопасность образов: [Docker: оптимизация и безопасность образа](../../../docker/modules/08-image-optimization-and-security/overview.ru.md)
+- Дальше: [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
