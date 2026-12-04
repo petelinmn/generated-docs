@@ -88,7 +88,7 @@ A failure after sending but before marking gives a repeat (`order-1` twice): at-
 
 What they give beyond your own queue: restart resilience (the task lives in the broker), several worker machines, scheduling (cron), retries with waits, priorities, monitoring, acknowledgements (ack) and visibility timeouts.
 
-> ⚠️ Проверить: the versions and exact parameters of Celery/RQ/arq/Dramatiq were not run in this material; check their documentation before use.
+> ⚠️ Check: the versions and exact parameters of Celery/RQ/arq/Dramatiq were not run in this material; check their documentation before use.
 
 ## Edges and gotchas
 
@@ -130,7 +130,7 @@ For short non-critical work: an email, a cache refresh, a log write. If losing t
 
 The event loop holds only weak references to tasks: without a strong reference the garbage collector may delete a task before it finishes.
 
-→ [basics](basics.en.md#asyncio-create-task)
+→ [basics](basics.en.md#tasks-in-asyncio)
 
 </details>
 

@@ -130,7 +130,7 @@ processed once each: ['order-1', 'order-2']
 
 Цикл событий держит на задачи только слабые ссылки: без сильной ссылки сборщик мусора может удалить задачу, не дожидаясь результата.
 
-→ [basics](basics.ru.md#asyncio-create-task)
+→ [basics](basics.ru.md#задачи-в-asyncio)
 
 </details>
 

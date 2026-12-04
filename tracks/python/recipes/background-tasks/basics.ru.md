@@ -90,7 +90,7 @@ print(response.status_code, response.json())     # the client already got a succ
 
 Клиент уже получил успех; ошибка остаётся на стороне сервера (в журнале). Поэтому задача должна сама логировать неудачу и не рассчитывать на то, что кто-то увидит исключение.
 
-## asyncio.create_task
+## Задачи в asyncio
 
 ```python
 import asyncio

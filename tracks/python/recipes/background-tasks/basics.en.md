@@ -90,7 +90,7 @@ print(response.status_code, response.json())     # the client already got a succ
 
 The client has already received success; the error stays on the server side (in the log). So the task must log its own failure and not rely on someone seeing the exception.
 
-## asyncio.create_task
+## Tasks in asyncio
 
 ```python
 import asyncio
