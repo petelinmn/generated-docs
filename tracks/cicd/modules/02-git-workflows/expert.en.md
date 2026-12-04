@@ -109,7 +109,7 @@ According to the GitHub docs, workflows on the `pull_request` event do not run i
 - **Merge commit or squash:** merge keeps detailed history, squash gives a clean `main` with one commit per PR.
 - **Rebase or merge when updating a branch:** rebase gives linear history but rewriting and force pushes; merge rewrites nothing but adds extra merge commits.
 - **Strict mode (up to date) or a merge queue:** strict mode is simple but forces constant branch updates; a queue automates this.
-- **A monorepo or many repositories:** one history and atomic changes versus independent releases (module 17 of the roadmap).
+- **A monorepo or many repositories:** one history and atomic changes versus independent releases ([17 · Performance and monorepos](../17-performance-and-monorepos/overview.en.md)).
 
 ## Interview questions
 
