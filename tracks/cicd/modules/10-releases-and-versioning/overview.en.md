@@ -105,4 +105,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [04 · Build and test in CI](../04-build-and-test/overview.en.md) (artifacts), [06 · Secrets and environments](../06-secrets-and-environments/overview.en.md)
 - Tags and branches: [02 · Git for CI/CD](../02-git-workflows/overview.en.md)
 - Image tags: [08 · Containers in CI](../08-containers-in-ci/overview.en.md)
-- Next: roadmap module 11 — deployment strategies
+- Next: [11 · Deployment strategies](../11-deployment-strategies/overview.en.md)

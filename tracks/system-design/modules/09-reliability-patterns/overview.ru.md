@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, resilience, retry, circuit-breaker, bulkhead, rate-limiting, load-shedding]
 versions: ".NET 11, C# 15; Polly.Core 8.9.1; System.Threading.RateLimiting 11.0.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Паттерны надёжности
@@ -68,3 +68,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Рецепт: распределённый rate limiter](../../recipes/distributed-rate-limiter/overview.ru.md)
 - [Рецепт: сервис уведомлений](../../recipes/notification-service/overview.ru.md)
 - [Рецепт: бронирование билетов](../../recipes/ticket-booking/overview.ru.md)
+- Безопасная выкладка: [CI/CD: стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)

@@ -189,7 +189,7 @@ changelog:
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md) — окружения и `id-token`
 - [07 · Переиспользование](../07-reusable-workflows-and-actions/overview.ru.md) — почему публикация в PyPI не работает из reusable workflow
-- Дальше: модуль 11 дорожной карты — стратегии развёртывания
+- Дальше: [11 · Стратегии развёртывания](../11-deployment-strategies/overview.ru.md)
 
 ## Источники
 

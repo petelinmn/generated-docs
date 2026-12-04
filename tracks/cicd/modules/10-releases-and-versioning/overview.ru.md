@@ -105,4 +105,4 @@ jobs:
 - Раньше: [04 · Сборка и тесты в CI](../04-build-and-test/overview.ru.md) (артефакты), [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md)
 - Теги и ветки: [02 · Git для CI/CD](../02-git-workflows/overview.ru.md)
 - Теги образов: [08 · Контейнеры в CI](../08-containers-in-ci/overview.ru.md)
-- Дальше: модуль 11 дорожной карты — стратегии развёртывания
+- Дальше: [11 · Стратегии развёртывания](../11-deployment-strategies/overview.ru.md)

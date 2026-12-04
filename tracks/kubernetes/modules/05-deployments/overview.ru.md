@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [deployment, replicaset, rolling-update, rollback, scaling, rollout, strategy, revision]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Deployment и ReplicaSet
@@ -95,3 +95,4 @@ deployment "web" successfully rolled out
 - [System design: архитектурные стили](../../../system-design/modules/11-architecture-styles/overview.ru.md)
 - Аналог в Docker: [Docker · 06 Docker Compose](../../../docker/modules/06-compose/overview.ru.md)
 - Перезапуск служб на одном хосте: [Linux: systemd](../../../linux/modules/11-systemd/overview.ru.md)
+- Стратегии выкладки в CI/CD: [CI/CD: стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)

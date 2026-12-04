@@ -189,7 +189,7 @@ The repository or organization setting "Enable release immutability": after a re
 - [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [06 · Secrets and environments](../06-secrets-and-environments/overview.en.md) — environments and `id-token`
 - [07 · Reuse](../07-reusable-workflows-and-actions/overview.en.md) — why publishing to PyPI does not work from a reusable workflow
-- Next: roadmap module 11 — deployment strategies
+- Next: [11 · Deployment strategies](../11-deployment-strategies/overview.en.md)
 
 ## Sources
 
