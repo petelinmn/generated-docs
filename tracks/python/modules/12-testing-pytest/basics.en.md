@@ -353,7 +353,7 @@ With the `src` layout the package is installed into the environment (`uv sync`),
 
 ## Related materials
 
-- Advanced theory: fixtures, markers, monkeypatch, configuration
+- [Advanced theory](advanced.en.md): fixtures, markers, monkeypatch, configuration
 - [C#: unit testing](../../../csharp/modules/16-testing-unit/basics.en.md)
 
 ## Sources

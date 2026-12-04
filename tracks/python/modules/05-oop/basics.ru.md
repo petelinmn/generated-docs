@@ -286,7 +286,7 @@ True 6.0
 
 ## Связанные материалы
 
-- Продвинутая теория: dunder-методы, MRO, ABC, dataclasses, Enum
+- [Продвинутая теория](advanced.ru.md): dunder-методы, MRO, ABC, dataclasses, Enum
 - [C#: основы ООП](../../../csharp/modules/04-oop-basics/basics.ru.md) — сравните свойства и конструкторы
 
 ## Источники

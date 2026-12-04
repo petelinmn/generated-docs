@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Builds on the basic theory. The examples were run on Python 3.15.2.
+Builds on the [basic theory](basics.en.md). The examples were run on Python 3.15.2.
 
 ## Decorators with parameters
 
@@ -164,7 +164,7 @@ print(ping(), ping.calls, ping.__name__)
 pong 3 ping
 ```
 
-A class with `__call__` is handy when the decorator has state and methods. `functools.update_wrapper` is the functional form of `wraps`. On class methods such a decorator needs `__get__` — see the expert theory.
+A class with `__call__` is handy when the decorator has state and methods. `functools.update_wrapper` is the functional form of `wraps`. On class methods such a decorator needs `__get__` — see the [expert theory](expert.en.md#a-class-decorator-on-a-method).
 
 ## Class decorators
 
@@ -383,7 +383,7 @@ def log_calls[**P, R](func: Callable[P, R]) -> Callable[P, R]:
 
 ## Related materials
 
-- Basic theory · Expert theory
+- [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [09 · Type hints](../09-type-hints/advanced.en.md)
 - [12 · Testing with pytest](../12-testing-pytest/overview.en.md) — fixtures and `parametrize` are decorators too
 

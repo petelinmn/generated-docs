@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. The examples were run on Python 3.15.2.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The examples were run on Python 3.15.2.
 
 ## Reference
 
@@ -258,7 +258,7 @@ A wrapper without `functools.wraps` gets a `__qualname__` like `deco.<locals>.wr
 
 A function that remembers the variables of the scope where it was created and uses them after leaving it. They are stored in cells (`__closure__`).
 
-→ basics
+→ [basics](basics.en.md#closures)
 
 </details>
 
@@ -266,7 +266,7 @@ A function that remembers the variables of the scope where it was created and us
 
 A name is looked up in the Local → Enclosing → Global → Built-in scopes. An assignment in a function makes the name local unless there is `global`/`nonlocal`.
 
-→ basics
+→ [basics](basics.en.md#legb-scopes)
 
 </details>
 
@@ -274,7 +274,7 @@ A name is looked up in the Local → Enclosing → Global → Built-in scopes. A
 
 To **rebind** a variable of the enclosing function. It is not needed to mutate a mutable object (`items.append`).
 
-→ basics
+→ [basics](basics.en.md#closures)
 
 </details>
 
@@ -282,7 +282,7 @@ To **rebind** a variable of the enclosing function. It is not needed to mutate a
 
 It is syntactic sugar for `f = d(f)`: the decorator receives the function and returns a replacement. It runs once — when the function is defined.
 
-→ basics
+→ [basics](basics.en.md#a-simple-decorator)
 
 </details>
 
@@ -290,7 +290,7 @@ It is syntactic sugar for `f = d(f)`: the decorator receives the function and re
 
 It copies `__name__`, `__doc__`, `__qualname__`, `__module__`, annotations and adds `__wrapped__`. Without it debugging, documentation, `inspect.signature` and pytest fixtures break.
 
-→ basics
+→ [basics](basics.en.md#functoolswraps)
 
 </details>
 
@@ -298,7 +298,7 @@ It copies `__name__`, `__doc__`, `__qualname__`, `__module__`, annotations and a
 
 A three-level factory: `repeat(times)` returns a decorator, which returns a wrapper.
 
-→ advanced
+→ [advanced](advanced.en.md#decorators-with-parameters)
 
 </details>
 
@@ -306,7 +306,7 @@ A three-level factory: `repeat(times)` returns a decorator, which returns a wrap
 
 Bottom up: the one closest to the function goes first. A call passes through the wrappers top down.
 
-→ advanced
+→ [advanced](advanced.en.md#stacking-decorators)
 
 </details>
 
@@ -314,7 +314,7 @@ Bottom up: the one closest to the function goes first. A call passes through the
 
 A class instance is not a descriptor, so `self` is not bound and not passed. A `__get__` returning a `MethodType` is needed.
 
-→ expert
+→ [expert](expert.en.md#a-class-decorator-on-a-method)
 
 </details>
 
@@ -322,7 +322,7 @@ A class instance is not a descriptor, so `self` is not bound and not passed. A `
 
 Late binding: the closure reads the variable at call time. The value is fixed with a default argument or a factory.
 
-→ expert
+→ [expert](expert.en.md#late-binding)
 
 </details>
 
@@ -330,7 +330,7 @@ Late binding: the closure reads the variable at call time. The value is fixed wi
 
 Check `inspect.iscoroutinefunction(func)` and return an `async def` wrapper with `await func(...)`.
 
-→ advanced
+→ [advanced](advanced.en.md#decorators-for-async-functions)
 
 </details>
 
@@ -338,7 +338,7 @@ Check `inspect.iscoroutinefunction(func)` and return an `async def` wrapper with
 
 `ParamSpec` and `TypeVar`: `def deco[**P, R](f: Callable[P, R]) -> Callable[P, R]`.
 
-→ advanced
+→ [advanced](advanced.en.md#typing-decorators)
 
 </details>
 
@@ -346,14 +346,14 @@ Check `inspect.iscoroutinefunction(func)` and return an `async def` wrapper with
 
 Through `__wrapped__` (added by `functools.wraps`) or `inspect.unwrap`.
 
-→ expert
+→ [expert](expert.en.md#__wrapped__-and-inspect)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - module 17 of the roadmap (Data model and internals) — descriptors
 - [JavaScript: closures and functional style](../../../javascript/modules/10-closures-and-functional/overview.en.md)
 

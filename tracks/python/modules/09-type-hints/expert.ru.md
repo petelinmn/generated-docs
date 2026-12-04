@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
 
-Опирается на основы и продвинутую теорию. Python 3.15.2, mypy 2.4.1.
+Опирается на [основы](basics.ru.md) и [продвинутую теорию](advanced.ru.md). Python 3.15.2, mypy 2.4.1.
 
 ## Справочник
 
@@ -258,7 +258,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Нет. Аннотации — метаданные; `f("a")` при `x: int` выполнится. Проверяют их внешние инструменты: mypy, pyright, IDE. Во время выполнения их читают библиотеки (pydantic, FastAPI, dataclasses).
 
-→ basics
+→ [basics](basics.ru.md#аннотации-не-проверяются-при-выполнении)
 
 </details>
 
@@ -266,7 +266,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 `Any` совместим со всем и отключает проверку; `object` — верхний тип, с которым без сужения почти ничего нельзя сделать. Для «что угодно, но безопасно» — `object`.
 
-→ basics
+→ [basics](basics.ru.md#any-и-object)
 
 </details>
 
@@ -274,7 +274,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 `str | None` (или `Optional[str]`). Перед использованием тип сужают: `if x is not None`.
 
-→ basics
+→ [basics](basics.ru.md#none-и-объединения)
 
 </details>
 
@@ -282,7 +282,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Структурная типизация (статическая утиная): класс подходит, если у него есть нужные методы, наследование не требуется.
 
-→ advanced
+→ [advanced](advanced.ru.md#protocol)
 
 </details>
 
@@ -290,7 +290,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 `list` инвариантен: функция могла бы добавить в него `Animal`. Для чтения принимайте `Sequence[Animal]` — он ковариантен.
 
-→ expert
+→ [expert](expert.ru.md#вариантность)
 
 </details>
 
@@ -298,7 +298,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Только сообщает проверяющему тип; во время выполнения ничего не проверяет и не преобразует.
 
-→ advanced
+→ [advanced](advanced.ru.md#cast)
 
 </details>
 
@@ -306,7 +306,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 `T: Sized` — любой подтип `Sized`, сохраняется точный тип; `T: (int, float)` — ровно один из перечисленных типов.
 
-→ advanced
+→ [advanced](advanced.ru.md#границы-и-ограничения)
 
 </details>
 
@@ -314,7 +314,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Чтобы декоратор сохранял сигнатуру оборачиваемой функции: проверка аргументов продолжает работать.
 
-→ expert
+→ [expert](expert.ru.md#paramspec-и-декораторы)
 
 </details>
 
@@ -322,7 +322,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Отдельный для проверяющего тип поверх существующего (`UserId` поверх `int`) без затрат во время выполнения: в рантайме это просто `int`.
 
-→ expert
+→ [expert](expert.ru.md#newtype)
 
 </details>
 
@@ -330,7 +330,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Лениво (PEP 649/749): выражения аннотаций вычисляются при первом обращении к `__annotations__`, поэтому ссылки вперёд работают без кавычек; `annotationlib` даёт форматы VALUE/FORWARDREF/STRING.
 
-→ expert
+→ [expert](expert.ru.md#ленивые-аннотации)
 
 </details>
 
@@ -338,7 +338,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Импорт только для проверяющего тип — чтобы избежать циклических импортов и затрат на импорт во время выполнения.
 
-→ expert
+→ [expert](expert.ru.md#type_checking)
 
 </details>
 
@@ -346,14 +346,14 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Проверка исчерпывающего разбора: если в `match`/`if` пропущен вариант `Literal` или `Enum`, проверяющий тип сообщит об ошибке.
 
-→ advanced
+→ [advanced](advanced.ru.md#сужение-типов)
 
 </details>
 
 
 ## Связанные материалы
 
-- Продвинутая теория
+- [Продвинутая теория](advanced.ru.md)
 - [TypeScript](../../../typescript/overview.ru.md)
 - [C#: обобщения и коллекции](../../../csharp/modules/06-collections-and-generics/overview.ru.md) — обобщения во время выполнения не стираются
 - модуль 17 дорожной карты (Модель данных и внутреннее устройство)

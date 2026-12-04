@@ -256,7 +256,7 @@ caught: boom | closed: True
 
 ## Related materials
 
-- Advanced theory: chains, groups, context managers
+- [Advanced theory](advanced.en.md): chains, groups, context managers
 - [C#: exceptions](../../../csharp/modules/08-exceptions/basics.en.md) — compare `try/catch/finally` and `using`
 
 ## Sources

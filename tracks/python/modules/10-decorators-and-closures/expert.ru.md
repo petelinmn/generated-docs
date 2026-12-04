@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
 
-Опирается на основы и продвинутую теорию. Примеры запускались на Python 3.15.2.
+Опирается на [основы](basics.ru.md) и [продвинутую теорию](advanced.ru.md). Примеры запускались на Python 3.15.2.
 
 ## Справочник
 
@@ -258,7 +258,7 @@ True
 
 Функция, которая запоминает переменные области, где была создана, и использует их после выхода из неё. Хранятся они в ячейках (`__closure__`).
 
-→ basics
+→ [basics](basics.ru.md#замыкания)
 
 </details>
 
@@ -266,7 +266,7 @@ True
 
 Имя ищется в Local → Enclosing → Global → Built-in областях. Присваивание в функции делает имя локальным, если нет `global`/`nonlocal`.
 
-→ basics
+→ [basics](basics.ru.md#области-видимости-legb)
 
 </details>
 
@@ -274,7 +274,7 @@ True
 
 Чтобы **переприсвоить** переменную объемлющей функции. Для изменения изменяемого объекта (`items.append`) он не нужен.
 
-→ basics
+→ [basics](basics.ru.md#замыкания)
 
 </details>
 
@@ -282,7 +282,7 @@ True
 
 Это синтаксический сахар для `f = d(f)`: декоратор получает функцию и возвращает замену. Выполняется один раз — при определении функции.
 
-→ basics
+→ [basics](basics.ru.md#простой-декоратор)
 
 </details>
 
@@ -290,7 +290,7 @@ True
 
 Копирует `__name__`, `__doc__`, `__qualname__`, `__module__`, аннотации и добавляет `__wrapped__`. Без него ломаются отладка, документация, `inspect.signature` и pytest-фикстуры.
 
-→ basics
+→ [basics](basics.ru.md#functoolswraps)
 
 </details>
 
@@ -298,7 +298,7 @@ True
 
 Фабрика из трёх уровней: `repeat(times)` возвращает декоратор, тот возвращает обёртку.
 
-→ advanced
+→ [advanced](advanced.ru.md#декораторы-с-параметрами)
 
 </details>
 
@@ -306,7 +306,7 @@ True
 
 Снизу вверх: ближайший к функции — первым. Вызов проходит обёртки сверху вниз.
 
-→ advanced
+→ [advanced](advanced.ru.md#стек-декораторов)
 
 </details>
 
@@ -314,7 +314,7 @@ True
 
 Экземпляр класса — не дескриптор, поэтому `self` не связывается и не передаётся. Нужен `__get__`, возвращающий `MethodType`.
 
-→ expert
+→ [expert](expert.ru.md#класс-декоратор-на-методе)
 
 </details>
 
@@ -322,7 +322,7 @@ True
 
 Позднее связывание: замыкание читает переменную при вызове. Фиксируют значение аргументом по умолчанию или фабрикой.
 
-→ expert
+→ [expert](expert.ru.md#позднее-связывание)
 
 </details>
 
@@ -330,7 +330,7 @@ True
 
 Проверить `inspect.iscoroutinefunction(func)` и вернуть `async def` обёртку с `await func(...)`.
 
-→ advanced
+→ [advanced](advanced.ru.md#декораторы-для-async-функций)
 
 </details>
 
@@ -338,7 +338,7 @@ True
 
 `ParamSpec` и `TypeVar`: `def deco[**P, R](f: Callable[P, R]) -> Callable[P, R]`.
 
-→ advanced
+→ [advanced](advanced.ru.md#типизация-декораторов)
 
 </details>
 
@@ -346,14 +346,14 @@ True
 
 Через `__wrapped__` (его добавляет `functools.wraps`) или `inspect.unwrap`.
 
-→ expert
+→ [expert](expert.ru.md#__wrapped__-и-inspect)
 
 </details>
 
 
 ## Связанные материалы
 
-- Продвинутая теория
+- [Продвинутая теория](advanced.ru.md)
 - модуль 17 дорожной карты (Модель данных и внутреннее устройство) — дескрипторы
 - [JavaScript: замыкания и функциональный стиль](../../../javascript/modules/10-closures-and-functional/overview.ru.md)
 

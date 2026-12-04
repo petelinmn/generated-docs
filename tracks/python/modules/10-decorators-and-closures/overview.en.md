@@ -76,10 +76,10 @@ greet("Ann", punctuation="?")
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | LEGB scopes, closures, nonlocal, a simple decorator, functools.wraps, built-in decorators |
-| 2. Advanced theory | decorators with parameters, class decorators, a class as a decorator, stacking, typing, async |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | LEGB scopes, closures, nonlocal, a simple decorator, functools.wraps, built-in decorators |
+| [2. Advanced theory](advanced.en.md) | decorators with parameters, class decorators, a class as a decorator, stacking, typing, async |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 10-decorators-and-closures level 5` |
 | 6. Tests | not created yet — `/learn python 10-decorators-and-closures level 6` |
 

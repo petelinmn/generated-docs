@@ -71,10 +71,10 @@ generator
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | iterables and iterators, iter/next, generator functions, yield, generator expressions, laziness |
-| 2. Advanced theory | the iterator protocol in your classes, yield from, pipelines, itertools, send/close, generators and cleanup |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | iterables and iterators, iter/next, generator functions, yield, generator expressions, laziness |
+| [2. Advanced theory](advanced.en.md) | the iterator protocol in your classes, yield from, pipelines, itertools, send/close, generators and cleanup |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 07-iterators-and-generators level 5` |
 | 6. Tests | not created yet — `/learn python 07-iterators-and-generators level 6` |
 

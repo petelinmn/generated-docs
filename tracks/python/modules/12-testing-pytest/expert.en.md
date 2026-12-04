@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. Python 3.15.2, pytest 9.2.0.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). Python 3.15.2, pytest 9.2.0.
 
 ## Reference
 
@@ -232,7 +232,7 @@ Two files `tests/a/test_utils.py` and `tests/b/test_utils.py` without `__init__.
 
 pytest rewrites the bytecode of `assert` in test modules on import and on failure shows the values of the subexpressions. Tests become shorter and more readable.
 
-→ expert
+→ [expert](expert.en.md#assert-rewriting)
 
 </details>
 
@@ -240,7 +240,7 @@ pytest rewrites the bytecode of `assert` in test modules on import and on failur
 
 Files `test_*.py` or `*_test.py`, functions `test_*` and methods `test_*` in classes `Test*` without `__init__`. Paths are set with `testpaths`.
 
-→ basics
+→ [basics](basics.en.md#a-first-test)
 
 </details>
 
@@ -248,7 +248,7 @@ Files `test_*.py` or `*_test.py`, functions `test_*` and methods `test_*` in cla
 
 A function with `@pytest.fixture` that prepares data or resources; a test receives its result by naming it in its parameters. The code after `yield` is the cleanup.
 
-→ basics
+→ [basics](basics.en.md#fixtures)
 
 </details>
 
@@ -256,7 +256,7 @@ A function with `@pytest.fixture` that prepares data or resources; a test receiv
 
 `function` (the default), `class`, `module`, `package`, `session` — how often the fixture is created anew.
 
-→ advanced
+→ [advanced](advanced.en.md#scopes-and-yield-fixtures)
 
 </details>
 
@@ -264,7 +264,7 @@ A function with `@pytest.fixture` that prepares data or resources; a test receiv
 
 Mutable state passes from test to test; tests start to depend on their order. Make it immutable or reset the state.
 
-→ expert
+→ [expert](expert.en.md#shared-state-between-tests)
 
 </details>
 
@@ -272,7 +272,7 @@ Mutable state passes from test to test; tests start to depend on their order. Ma
 
 Shared fixtures and hooks for a directory and its subdirectories; it does not need to be imported — pytest finds it itself.
 
-→ advanced
+→ [advanced](advanced.en.md#scopes-and-yield-fixtures)
 
 </details>
 
@@ -280,7 +280,7 @@ Shared fixtures and hooks for a directory and its subdirectories; it does not ne
 
 `with pytest.raises(Type, match="regex")`; for groups — `pytest.RaisesGroup`.
 
-→ basics
+→ [basics](basics.en.md#exceptions-and-approximate-comparison)
 
 </details>
 
@@ -288,7 +288,7 @@ Shared fixtures and hooks for a directory and its subdirectories; it does not ne
 
 `pytest.approx`: `0.1 + 0.2 == approx(0.3)`; it also works for lists and dicts.
 
-→ basics
+→ [basics](basics.en.md#exceptions-and-approximate-comparison)
 
 </details>
 
@@ -296,7 +296,7 @@ Shared fixtures and hooks for a directory and its subdirectories; it does not ne
 
 It temporarily replaces attributes, environment variables, dict items and `sys.path`; everything is undone after the test.
 
-→ advanced
+→ [advanced](advanced.en.md#monkeypatch)
 
 </details>
 
@@ -304,7 +304,7 @@ It temporarily replaces attributes, environment variables, dict items and `sys.p
 
 `skip` — the test does not run; `xfail` — it runs and a failure is expected. With `strict=True` an unexpected pass (XPASS) is an error.
 
-→ advanced
+→ [advanced](advanced.en.md#markers)
 
 </details>
 
@@ -312,7 +312,7 @@ It temporarily replaces attributes, environment variables, dict items and `sys.p
 
 `pytest --lf` (last failed) or `--ff` (failed first).
 
-→ expert
+→ [expert](expert.en.md#reference)
 
 </details>
 
@@ -320,14 +320,14 @@ It temporarily replaces attributes, environment variables, dict items and `sys.p
 
 Declare a fixture with the same name in the module or a nearer `conftest.py`: the closest one wins.
 
-→ expert
+→ [expert](expert.en.md#fixture-lookup-and-overriding)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - module 13 of the roadmap (Advanced testing)
 - [C#: unit testing](../../../csharp/modules/16-testing-unit/overview.en.md)
 

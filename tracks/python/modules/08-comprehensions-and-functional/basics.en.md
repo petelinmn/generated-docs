@@ -195,7 +195,7 @@ False True
 
 ## Related materials
 
-- Advanced theory: nested comprehensions, `functools`, `operator`
+- [Advanced theory](advanced.en.md): nested comprehensions, `functools`, `operator`
 - [C#: LINQ](../../../csharp/modules/07-linq/basics.en.md) — `Select`/`Where` versus comprehensions
 
 ## Sources

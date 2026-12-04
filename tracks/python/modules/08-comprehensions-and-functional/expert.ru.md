@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
 
-Опирается на основы и продвинутую теорию. Примеры запускались на Python 3.15.2.
+Опирается на [основы](basics.ru.md) и [продвинутую теорию](advanced.ru.md). Примеры запускались на Python 3.15.2.
 
 ## Справочник
 
@@ -227,7 +227,7 @@ comprehension faster than map+lambda: True
 
 Короче, выражает намерение «построить коллекцию» и обычно быстрее: нет поиска и вызова метода `append` на каждой итерации.
 
-→ expert
+→ [expert](expert.ru.md#скорость)
 
 </details>
 
@@ -235,7 +235,7 @@ comprehension faster than map+lambda: True
 
 Фильтр `if` — после `for`: `[x for x in xs if x > 0]`. Тернарное выражение для преобразования — до `for`: `[a if c else b for x in xs]`.
 
-→ basics
+→ [basics](basics.ru.md#списковые-включения)
 
 </details>
 
@@ -243,7 +243,7 @@ comprehension faster than map+lambda: True
 
 Слева направо, как вложенные циклы: `[x for row in m for x in row]` — внешний цикл первым.
 
-→ advanced
+→ [advanced](advanced.ru.md#вложенные-включения)
 
 </details>
 
@@ -251,7 +251,7 @@ comprehension faster than map+lambda: True
 
 Нет (с Python 3): у включения своя область видимости. Переменная обычного `for` остаётся после цикла.
 
-→ expert
+→ [expert](expert.ru.md#область-видимости)
 
 </details>
 
@@ -259,7 +259,7 @@ comprehension faster than map+lambda: True
 
 Позднее связывание: `lambda` читает `i` в момент вызова, когда цикл уже закончен. Решение — аргумент по умолчанию `lambda i=i: i` или `functools.partial`.
 
-→ expert
+→ [expert](expert.ru.md#lambda-в-цикле)
 
 </details>
 
@@ -267,7 +267,7 @@ comprehension faster than map+lambda: True
 
 С готовой функцией (`map(int, xs)`) `map` короток; с `lambda` включение читается лучше. Оба варианта ленивые только у `map`/`filter` и генераторного выражения.
 
-→ basics
+→ [basics](basics.ru.md#map-и-filter)
 
 </details>
 
@@ -275,7 +275,7 @@ comprehension faster than map+lambda: True
 
 Создаёт новый вызываемый объект с зафиксированной частью аргументов: `partial(int, base=16)`.
 
-→ advanced
+→ [advanced](advanced.ru.md#partial)
 
 </details>
 
@@ -283,7 +283,7 @@ comprehension faster than map+lambda: True
 
 `cache` — неограниченный кэш (то же, что `lru_cache(maxsize=None)`); `lru_cache(maxsize=n)` вытесняет давно не использованные. Аргументы должны быть хэшируемыми.
 
-→ advanced
+→ [advanced](advanced.ru.md#cache-и-lru_cache)
 
 </details>
 
@@ -291,7 +291,7 @@ comprehension faster than map+lambda: True
 
 Вычислить значение один раз и использовать его и в фильтре, и в результате: `[m[1] for s in xs if (m := re.match(...))]`.
 
-→ advanced
+→ [advanced](advanced.ru.md#моржовый-оператор)
 
 </details>
 
@@ -299,7 +299,7 @@ comprehension faster than map+lambda: True
 
 Область класса не видна во вложенных областях; во включении доступна только первая итерируемая (`values`), а `factor` — нет.
 
-→ expert
+→ [expert](expert.ru.md#включения-в-теле-класса)
 
 </details>
 
@@ -307,7 +307,7 @@ comprehension faster than map+lambda: True
 
 Побеждает последнее значение; для группировки — `defaultdict(list)`.
 
-→ expert
+→ [expert](expert.ru.md#повторяющиеся-ключи)
 
 </details>
 
@@ -315,14 +315,14 @@ comprehension faster than map+lambda: True
 
 Значение вычисляется один раз на объект и не обновляется при изменении данных — нужно сбрасывать через `del obj.attr`.
 
-→ expert
+→ [expert](expert.ru.md#cached_property-и-изменения)
 
 </details>
 
 
 ## Связанные материалы
 
-- Продвинутая теория
+- [Продвинутая теория](advanced.ru.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/expert.ru.md)
 - [JavaScript: замыкания и функциональный стиль](../../../javascript/modules/10-closures-and-functional/overview.ru.md)
 

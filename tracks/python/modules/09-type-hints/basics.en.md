@@ -246,7 +246,7 @@ The `type` statement (Python 3.12+) creates an alias; it is evaluated lazily, so
 
 ## Related materials
 
-- Advanced theory: generics, protocols, type narrowing
+- [Advanced theory](advanced.en.md): generics, protocols, type narrowing
 - [TypeScript](../../../typescript/overview.en.md) — a similar idea of static typing on top of a dynamic language
 
 ## Sources

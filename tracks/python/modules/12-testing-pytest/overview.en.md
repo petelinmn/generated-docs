@@ -81,10 +81,10 @@ $ uv run pytest -q
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | test functions, assert, running and output, pytest.raises, approx, fixtures, tmp_path, parametrize |
-| 2. Advanced theory | fixture scopes, conftest.py, yield fixtures, markers, monkeypatch, capsys, configuration, coverage |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | test functions, assert, running and output, pytest.raises, approx, fixtures, tmp_path, parametrize |
+| [2. Advanced theory](advanced.en.md) | fixture scopes, conftest.py, yield fixtures, markers, monkeypatch, capsys, configuration, coverage |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 12-testing-pytest level 5` |
 | 6. Tests | not created yet — `/learn python 12-testing-pytest level 6` |
 

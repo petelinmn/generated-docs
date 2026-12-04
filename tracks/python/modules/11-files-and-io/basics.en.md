@@ -268,7 +268,7 @@ ok
 
 ## Related materials
 
-- Advanced theory: binary data, temporary files, atomic writes
+- [Advanced theory](advanced.en.md): binary data, temporary files, atomic writes
 - [C#: files and streams](../../../csharp/modules/12b-files-and-streams/basics.en.md)
 
 ## Sources

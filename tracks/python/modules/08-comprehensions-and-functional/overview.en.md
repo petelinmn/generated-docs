@@ -66,10 +66,10 @@ print(signs)
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | list, dict and set comprehensions, conditions, lambda, map/filter/sorted with key |
-| 2. Advanced theory | nested comprehensions, the walrus operator, functools (reduce, partial, cache), operator, higher-order functions |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | list, dict and set comprehensions, conditions, lambda, map/filter/sorted with key |
+| [2. Advanced theory](advanced.en.md) | nested comprehensions, the walrus operator, functools (reduce, partial, cache), operator, higher-order functions |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 08-comprehensions-and-functional level 5` |
 | 6. Tests | not created yet — `/learn python 08-comprehensions-and-functional level 6` |
 

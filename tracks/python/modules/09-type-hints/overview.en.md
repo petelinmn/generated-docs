@@ -65,10 +65,10 @@ Found 1 error in 1 file (checked 1 source file)
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | annotating variables and functions, built-in generic types, Optional and |, checking with mypy |
-| 2. Advanced theory | TypeVar and the 3.12 generics syntax, Protocol, TypedDict, Literal, Callable, overload, cast, TypeGuard |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | annotating variables and functions, built-in generic types, Optional and |, checking with mypy |
+| [2. Advanced theory](advanced.en.md) | TypeVar and the 3.12 generics syntax, Protocol, TypedDict, Literal, Callable, overload, cast, TypeGuard |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 09-type-hints level 5` |
 | 6. Tests | not created yet — `/learn python 09-type-hints level 6` |
 

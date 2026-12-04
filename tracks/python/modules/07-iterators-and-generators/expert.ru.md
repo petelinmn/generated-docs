@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
 
-Опирается на основы и продвинутую теорию. Примеры запускались на Python 3.15.2.
+Опирается на [основы](basics.ru.md) и [продвинутую теорию](advanced.ru.md). Примеры запускались на Python 3.15.2.
 
 ## Справочник
 
@@ -296,7 +296,7 @@ RuntimeError: dictionary changed size during iteration
 
 Итерируемый объект (`list`, `str`, `dict`) умеет выдавать итератор через `__iter__`, и его можно обходить много раз. Итератор — объект с `__next__`, который помнит позицию; он исчерпывается один раз, а `iter(it) is it`.
 
-→ basics
+→ [basics](basics.ru.md#итерируемый-объект-и-итератор)
 
 </details>
 
@@ -304,7 +304,7 @@ RuntimeError: dictionary changed size during iteration
 
 Тело не выполняется: возвращается объект-генератор. Код идёт до первого `yield` только при первом `next()`.
 
-→ basics
+→ [basics](basics.ru.md#генераторные-функции)
 
 </details>
 
@@ -312,7 +312,7 @@ RuntimeError: dictionary changed size during iteration
 
 `__next__` поднимает `StopIteration`; `for` перехватывает его и выходит из цикла. В генераторе — выход из функции или `return`.
 
-→ basics
+→ [basics](basics.ru.md#как-работает-for)
 
 </details>
 
@@ -320,7 +320,7 @@ RuntimeError: dictionary changed size during iteration
 
 Значения считаются лениво, по одному: память O(1) вместо O(n), можно остановиться раньше. Минус — обходится один раз, нет `len` и индексов.
 
-→ basics
+→ [basics](basics.ru.md#генераторные-выражения)
 
 </details>
 
@@ -328,7 +328,7 @@ RuntimeError: dictionary changed size during iteration
 
 Делегирует итерацию вложенному итератору, пробрасывает `send`/`throw` и возвращает значение `return` вложенного генератора.
 
-→ advanced
+→ [advanced](advanced.ru.md#yield-from)
 
 </details>
 
@@ -336,7 +336,7 @@ RuntimeError: dictionary changed size during iteration
 
 Первый `send` должен прийти, когда генератор стоит на `yield`; до этого допустим только `send(None)`/`next()`, иначе `TypeError`.
 
-→ advanced
+→ [advanced](advanced.ru.md#send-и-close)
 
 </details>
 
@@ -344,7 +344,7 @@ RuntimeError: dictionary changed size during iteration
 
 С PEP 479 (Python 3.7) он превращается в `RuntimeError`, чтобы не обрывать внешнюю итерацию молча.
 
-→ expert
+→ [expert](expert.ru.md#stopiteration-внутри-генератора)
 
 </details>
 
@@ -352,7 +352,7 @@ RuntimeError: dictionary changed size during iteration
 
 Он группирует только соседние элементы; данные нужно сначала отсортировать по тому же ключу.
 
-→ expert
+→ [expert](expert.ru.md#groupby-без-сортировки)
 
 </details>
 
@@ -360,7 +360,7 @@ RuntimeError: dictionary changed size during iteration
 
 При исчерпании, при `close()` (в точке `yield` поднимается `GeneratorExit`) или при сборке мусора незавершённого генератора.
 
-→ advanced
+→ [advanced](advanced.ru.md#send-и-close)
 
 </details>
 
@@ -368,7 +368,7 @@ RuntimeError: dictionary changed size during iteration
 
 Он молча обрезает по самому короткому; `zip(..., strict=True)` (3.10+) поднимает `ValueError`.
 
-→ expert
+→ [expert](expert.ru.md#zip-молча-обрезает)
 
 </details>
 
@@ -376,7 +376,7 @@ RuntimeError: dictionary changed size during iteration
 
 Сделать `__iter__` генераторным методом с `yield`: каждый `for` получит новый итератор.
 
-→ advanced
+→ [advanced](advanced.ru.md#протокол-итератора-в-своём-классе)
 
 </details>
 
@@ -384,14 +384,14 @@ RuntimeError: dictionary changed size during iteration
 
 Только элементы после найденного: `in` потребляет итератор до совпадения.
 
-→ expert
+→ [expert](expert.ru.md#исчерпание-итератора)
 
 </details>
 
 
 ## Связанные материалы
 
-- Продвинутая теория
+- [Продвинутая теория](advanced.ru.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/expert.ru.md)
 - модуль 17 дорожной карты (Модель данных и внутреннее устройство)
 

@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Опирается на базовую теорию. Примеры запускались на Python 3.15.2.
+Опирается на [базовую теорию](basics.ru.md). Примеры запускались на Python 3.15.2.
 
 ## Бинарные файлы
 
@@ -300,7 +300,7 @@ print(ok, Path("events.jsonl").read_text(encoding="utf-8").count("\n"))
 
 ## Связанные материалы
 
-- Базовая теория · Экспертная теория
+- [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - Рецепт: управление конфигурацией
 - [C#: System.Text.Json](../../../csharp/modules/12c-system-text-json/overview.ru.md)
 

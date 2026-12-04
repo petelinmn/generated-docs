@@ -75,10 +75,10 @@ abc -> -1
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | try/except/else/finally, the exception hierarchy, raise, custom exceptions, reading a traceback, with |
-| 2. Advanced theory | exception chaining, add_note, ExceptionGroup and except*, custom context managers, contextlib |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | try/except/else/finally, the exception hierarchy, raise, custom exceptions, reading a traceback, with |
+| [2. Advanced theory](advanced.en.md) | exception chaining, add_note, ExceptionGroup and except*, custom context managers, contextlib |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 06-exceptions-and-context-managers level 5` |
 | 6. Tests | not created yet — `/learn python 06-exceptions-and-context-managers level 6` |
 

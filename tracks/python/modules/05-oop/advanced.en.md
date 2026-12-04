@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Builds on the basic theory. The examples were run on Python 3.15.2.
+Builds on the [basic theory](basics.en.md). The examples were run on Python 3.15.2.
 
 ## Dunder methods
 
@@ -369,7 +369,7 @@ True GREEN
 
 ## Related materials
 
-- Basic theory · Expert theory
+- [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [C#: interfaces, structs, records](../../../csharp/modules/05-interfaces-structs-records/overview.en.md) — record and dataclass
 - [Creational patterns](../../../software-design/modules/03-creational-patterns/overview.en.md)
 

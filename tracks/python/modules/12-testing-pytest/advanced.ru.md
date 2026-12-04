@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Опирается на базовую теорию. Python 3.15.2, pytest 9.2.0.
+Опирается на [базовую теорию](basics.ru.md). Python 3.15.2, pytest 9.2.0.
 
 ## Области видимости и yield-фикстуры
 
@@ -358,17 +358,47 @@ xfail_strict = true
 
 ## Покрытие
 
-```text
-$ uv run pytest --cov=shop --cov-report=term-missing
-...
-Name                Stmts   Miss  Cover   Missing
--------------------------------------------------
-src/shop/cart.py       24      2    92%   41-42
--------------------------------------------------
-TOTAL                  24      2    92%
+`shop.py`:
+
+```python
+def price(qty: int, unit: float, vip: bool = False) -> float:
+    total = qty * unit
+    if vip:
+        total *= 0.9
+    if qty >= 100:
+        return round(total * 0.95, 2)
+    return round(total, 2)
 ```
 
-Покрытие (`pytest-cov` на основе `coverage.py`) показывает невыполненные строки. Высокий процент не гарантирует качества тестов, но непокрытые ветки — повод добавить тест. Для веток — `--cov-branch`.
+`test_shop.py`:
+
+```python
+from shop import price
+
+
+def test_regular():
+    assert price(2, 10) == 20
+
+
+def test_vip():
+    assert price(1, 10, vip=True) == 9
+```
+
+```console
+$ uv run pytest -q --cov=shop --cov-branch --cov-report=term-missing
+..                                                                       [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.15.2-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+shop.py       7      1      4      1    82%   6
+-----------------------------------------------------
+TOTAL         7      1      4      1    82%
+2 passed in …s
+```
+
+Покрытие (`pytest-cov` на основе `coverage.py`, установка `uv add --dev pytest-cov`) показывает невыполненные строки (`Missing`), а с `--cov-branch` — и непройденные ветки. Здесь не протестирована скидка за объём (`qty >= 100`). Высокий процент не гарантирует качества тестов, но непокрытые ветки — повод добавить тест.
 
 ## Best practices
 
@@ -380,7 +410,7 @@ TOTAL                  24      2    92%
 
 ## Связанные материалы
 
-- Базовая теория · Экспертная теория
+- [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - модуль 13 дорожной карты (Продвинутое тестирование)
 - [C#: интеграционное тестирование](../../../csharp/modules/17-testing-integration/overview.ru.md)
 

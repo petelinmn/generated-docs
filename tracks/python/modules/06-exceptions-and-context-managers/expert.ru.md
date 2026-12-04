@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
 
-Опирается на основы и продвинутую теорию. Примеры запускались на Python 3.15.2.
+Опирается на [основы](basics.ru.md) и [продвинутую теорию](advanced.ru.md). Примеры запускались на Python 3.15.2.
 
 ## Справочник
 
@@ -295,7 +295,7 @@ except KeyError:
 
 Только если в `try` не было исключения. В нём пишут код, который не должен попасть под `except`, — так обработчик не перехватит чужие ошибки.
 
-→ basics
+→ [basics](basics.ru.md#tryexceptelsefinally)
 
 </details>
 
@@ -303,7 +303,7 @@ except KeyError:
 
 Голый `except:` ловит и `BaseException`: `KeyboardInterrupt`, `SystemExit`, `GeneratorExit` — программа перестаёт реагировать на Ctrl+C и `sys.exit`. `except Exception` их пропускает.
 
-→ expert
+→ [expert](expert.ru.md#голый-except)
 
 </details>
 
@@ -311,7 +311,7 @@ except KeyError:
 
 Чтобы вызывающий код ловил ошибки вашей предметной области по типу. Базовый класс библиотеки (`ShopError(Exception)`) и конкретные подклассы с данными в атрибутах.
 
-→ basics
+→ [basics](basics.ru.md#свои-исключения)
 
 </details>
 
@@ -319,7 +319,7 @@ except KeyError:
 
 `from e` задаёт явную причину (`__cause__`, «The above exception was the direct cause…»). Без `from` Python сохраняет неявный контекст (`__context__`, «During handling … another exception occurred»). `from None` скрывает контекст.
 
-→ advanced
+→ [advanced](advanced.ru.md#цепочки-исключений)
 
 </details>
 
@@ -327,7 +327,7 @@ except KeyError:
 
 Повторно поднимает текущее обрабатываемое исключение с исходным traceback — для логирования и проброса дальше.
 
-→ advanced
+→ [advanced](advanced.ru.md#повторный-raise-и-логирование)
 
 </details>
 
@@ -335,7 +335,7 @@ except KeyError:
 
 Группа из нескольких исключений (Python 3.11+) — например, ошибки параллельных задач. `except*` обрабатывает подходящие исключения из группы, остальные продолжают распространяться.
 
-→ advanced
+→ [advanced](advanced.ru.md#exceptiongroup-и-except)
 
 </details>
 
@@ -343,7 +343,7 @@ except KeyError:
 
 Вызывает `__enter__` (результат — в переменную после `as`), выполняет блок и в любом случае вызывает `__exit__(exc_type, exc, tb)`. Если `__exit__` возвращает истину, исключение подавляется.
 
-→ advanced
+→ [advanced](advanced.ru.md#свой-контекстный-менеджер)
 
 </details>
 
@@ -351,7 +351,7 @@ except KeyError:
 
 `@contextlib.contextmanager` и генератор с одним `yield`: код до `yield` — вход, после — выход; `try/finally` вокруг `yield`, чтобы выход выполнился и при ошибке.
 
-→ advanced
+→ [advanced](advanced.ru.md#contextmanager)
 
 </details>
 
@@ -359,7 +359,7 @@ except KeyError:
 
 Он заменяет результат `try` и молча подавляет исключение. С Python 3.14 компилятор выдаёт `SyntaxWarning` (PEP 765).
 
-→ expert
+→ [expert](expert.ru.md#return-в-finally)
 
 </details>
 
@@ -367,7 +367,7 @@ except KeyError:
 
 Python удаляет его в конце обработчика, чтобы разорвать цикл ссылок «исключение → traceback → кадр → исключение». Нужное значение сохраните в другую переменную.
 
-→ expert
+→ [expert](expert.ru.md#имя-исключения-удаляется)
 
 </details>
 
@@ -375,7 +375,7 @@ Python удаляет его в конце обработчика, чтобы р
 
 `assert` удаляется при запуске с `-O`; это инструмент отладки внутренних инвариантов, а не валидации.
 
-→ expert
+→ [expert](expert.ru.md#assert-исчезает-с--o)
 
 </details>
 
@@ -383,14 +383,14 @@ Python удаляет его в конце обработчика, чтобы р
 
 EAFP (`try/except`) идиоматичен в Python и избегает гонок «проверил — а уже изменилось»; LBYL (`if`) понятнее, когда ошибка — частый, ожидаемый случай. Исключение дороже обычной проверки, только когда оно действительно возникает.
 
-→ expert
+→ [expert](expert.ru.md#стоимость-исключений)
 
 </details>
 
 
 ## Связанные материалы
 
-- Продвинутая теория
+- [Продвинутая теория](advanced.ru.md)
 - [C#: исключения](../../../csharp/modules/08-exceptions/expert.ru.md)
 - модуль 14 дорожной карты (Asyncio)
 

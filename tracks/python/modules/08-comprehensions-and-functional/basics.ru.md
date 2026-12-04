@@ -195,7 +195,7 @@ False True
 
 ## Связанные материалы
 
-- Продвинутая теория: вложенные включения, `functools`, `operator`
+- [Продвинутая теория](advanced.ru.md): вложенные включения, `functools`, `operator`
 - [C#: LINQ](../../../csharp/modules/07-linq/basics.ru.md) — `Select`/`Where` против включений
 
 ## Источники

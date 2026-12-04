@@ -70,10 +70,10 @@ True 8081
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | open and modes, encodings, pathlib, reading and writing text, JSON, CSV, walking directories |
-| 2. Advanced theory | binary files, buffering, io.StringIO/BytesIO, tempfile, shutil, atomic writes, TOML, large files |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | open and modes, encodings, pathlib, reading and writing text, JSON, CSV, walking directories |
+| [2. Advanced theory](advanced.en.md) | binary files, buffering, io.StringIO/BytesIO, tempfile, shutil, atomic writes, TOML, large files |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 11-files-and-io level 5` |
 | 6. Tests | not created yet — `/learn python 11-files-and-io level 6` |
 

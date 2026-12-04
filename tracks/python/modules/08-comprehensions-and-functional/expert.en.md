@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. The examples were run on Python 3.15.2.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The examples were run on Python 3.15.2.
 
 ## Reference
 
@@ -227,7 +227,7 @@ A comprehension is faster than a loop with `append`; `map` with a `lambda` loses
 
 It is shorter, expresses the intent "build a collection" and is usually faster: there is no lookup and call of the `append` method on every iteration.
 
-→ expert
+→ [expert](expert.en.md#speed)
 
 </details>
 
@@ -235,7 +235,7 @@ It is shorter, expresses the intent "build a collection" and is usually faster: 
 
 An `if` filter goes after `for`: `[x for x in xs if x > 0]`. A conditional expression for transformation goes before `for`: `[a if c else b for x in xs]`.
 
-→ basics
+→ [basics](basics.en.md#list-comprehensions)
 
 </details>
 
@@ -243,7 +243,7 @@ An `if` filter goes after `for`: `[x for x in xs if x > 0]`. A conditional expre
 
 Left to right, like nested loops: `[x for row in m for x in row]` — the outer loop first.
 
-→ advanced
+→ [advanced](advanced.en.md#nested-comprehensions)
 
 </details>
 
@@ -251,7 +251,7 @@ Left to right, like nested loops: `[x for row in m for x in row]` — the outer 
 
 No (since Python 3): a comprehension has its own scope. The variable of a regular `for` remains after the loop.
 
-→ expert
+→ [expert](expert.en.md#scope)
 
 </details>
 
@@ -259,7 +259,7 @@ No (since Python 3): a comprehension has its own scope. The variable of a regula
 
 Late binding: `lambda` reads `i` at call time, when the loop has already finished. The fix is a default argument `lambda i=i: i` or `functools.partial`.
 
-→ expert
+→ [expert](expert.en.md#lambda-in-a-loop)
 
 </details>
 
@@ -267,7 +267,7 @@ Late binding: `lambda` reads `i` at call time, when the loop has already finishe
 
 With a ready-made function (`map(int, xs)`) `map` is short; with a `lambda` a comprehension reads better. Of these only `map`/`filter` and a generator expression are lazy.
 
-→ basics
+→ [basics](basics.en.md#map-and-filter)
 
 </details>
 
@@ -275,7 +275,7 @@ With a ready-made function (`map(int, xs)`) `map` is short; with a `lambda` a co
 
 It creates a new callable with part of the arguments fixed: `partial(int, base=16)`.
 
-→ advanced
+→ [advanced](advanced.en.md#partial)
 
 </details>
 
@@ -283,7 +283,7 @@ It creates a new callable with part of the arguments fixed: `partial(int, base=1
 
 `cache` is an unbounded cache (the same as `lru_cache(maxsize=None)`); `lru_cache(maxsize=n)` evicts the least recently used entries. The arguments must be hashable.
 
-→ advanced
+→ [advanced](advanced.en.md#cache-and-lru_cache)
 
 </details>
 
@@ -291,7 +291,7 @@ It creates a new callable with part of the arguments fixed: `partial(int, base=1
 
 To compute a value once and use it both in the filter and in the result: `[m[1] for s in xs if (m := re.match(...))]`.
 
-→ advanced
+→ [advanced](advanced.en.md#the-walrus-operator)
 
 </details>
 
@@ -299,7 +299,7 @@ To compute a value once and use it both in the filter and in the result: `[m[1] 
 
 The class scope is not visible in nested scopes; inside the comprehension only the first iterable (`values`) is available, `factor` is not.
 
-→ expert
+→ [expert](expert.en.md#comprehensions-in-a-class-body)
 
 </details>
 
@@ -307,7 +307,7 @@ The class scope is not visible in nested scopes; inside the comprehension only t
 
 The last value wins; for grouping — `defaultdict(list)`.
 
-→ expert
+→ [expert](expert.en.md#repeated-keys)
 
 </details>
 
@@ -315,14 +315,14 @@ The last value wins; for grouping — `defaultdict(list)`.
 
 The value is computed once per object and is not updated when the data changes — it has to be reset with `del obj.attr`.
 
-→ expert
+→ [expert](expert.en.md#cached_property-and-changes)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/expert.en.md)
 - [JavaScript: closures and functional style](../../../javascript/modules/10-closures-and-functional/overview.en.md)
 

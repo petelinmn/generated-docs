@@ -202,7 +202,7 @@ True True
 
 ## Related materials
 
-- Advanced theory: custom iterators, pipelines, `itertools`
+- [Advanced theory](advanced.en.md): custom iterators, pipelines, `itertools`
 - [C#: LINQ](../../../csharp/modules/07-linq/basics.en.md)
 
 ## Sources

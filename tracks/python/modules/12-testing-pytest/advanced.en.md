@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Builds on the basic theory. Python 3.15.2, pytest 9.2.0.
+Builds on the [basic theory](basics.en.md). Python 3.15.2, pytest 9.2.0.
 
 ## Scopes and yield fixtures
 
@@ -358,17 +358,47 @@ xfail_strict = true
 
 ## Coverage
 
-```text
-$ uv run pytest --cov=shop --cov-report=term-missing
-...
-Name                Stmts   Miss  Cover   Missing
--------------------------------------------------
-src/shop/cart.py       24      2    92%   41-42
--------------------------------------------------
-TOTAL                  24      2    92%
+`shop.py`:
+
+```python
+def price(qty: int, unit: float, vip: bool = False) -> float:
+    total = qty * unit
+    if vip:
+        total *= 0.9
+    if qty >= 100:
+        return round(total * 0.95, 2)
+    return round(total, 2)
 ```
 
-Coverage (`pytest-cov`, built on `coverage.py`) shows the lines that did not run. A high percentage does not guarantee test quality, but uncovered branches are a reason to add a test. For branches — `--cov-branch`.
+`test_shop.py`:
+
+```python
+from shop import price
+
+
+def test_regular():
+    assert price(2, 10) == 20
+
+
+def test_vip():
+    assert price(1, 10, vip=True) == 9
+```
+
+```console
+$ uv run pytest -q --cov=shop --cov-branch --cov-report=term-missing
+..                                                                       [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.15.2-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+shop.py       7      1      4      1    82%   6
+-----------------------------------------------------
+TOTAL         7      1      4      1    82%
+2 passed in …s
+```
+
+Coverage (`pytest-cov`, built on `coverage.py`, installed with `uv add --dev pytest-cov`) shows the lines that did not run (`Missing`), and with `--cov-branch` — the branches not taken too. Here the bulk discount (`qty >= 100`) is not tested. A high percentage does not guarantee test quality, but uncovered branches are a reason to add a test.
 
 ## Best practices
 
@@ -380,7 +410,7 @@ Coverage (`pytest-cov`, built on `coverage.py`) shows the lines that did not run
 
 ## Related materials
 
-- Basic theory · Expert theory
+- [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - module 13 of the roadmap (Advanced testing)
 - [C#: integration testing](../../../csharp/modules/17-testing-integration/overview.en.md)
 

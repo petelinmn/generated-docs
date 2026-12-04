@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. The examples were run on Python 3.15.2.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The examples were run on Python 3.15.2.
 
 ## Reference
 
@@ -295,7 +295,7 @@ Keep only the line whose error you handle in `try`; the rest goes to `else`.
 
 Only if there was no exception in `try`. It holds code that must not fall under `except` — so the handler does not catch errors that are not its business.
 
-→ basics
+→ [basics](basics.en.md#tryexceptelsefinally)
 
 </details>
 
@@ -303,7 +303,7 @@ Only if there was no exception in `try`. It holds code that must not fall under 
 
 A bare `except:` also catches `BaseException`: `KeyboardInterrupt`, `SystemExit`, `GeneratorExit` — the program stops responding to Ctrl+C and `sys.exit`. `except Exception` lets them through.
 
-→ expert
+→ [expert](expert.en.md#a-bare-except)
 
 </details>
 
@@ -311,7 +311,7 @@ A bare `except:` also catches `BaseException`: `KeyboardInterrupt`, `SystemExit`
 
 So that calling code catches errors of your domain by type. A library base class (`ShopError(Exception)`) and specific subclasses with data in attributes.
 
-→ basics
+→ [basics](basics.en.md#custom-exceptions)
 
 </details>
 
@@ -319,7 +319,7 @@ So that calling code catches errors of your domain by type. A library base class
 
 `from e` sets an explicit cause (`__cause__`, "The above exception was the direct cause…"). Without `from` Python keeps an implicit context (`__context__`, "During handling … another exception occurred"). `from None` hides the context.
 
-→ advanced
+→ [advanced](advanced.en.md#exception-chaining)
 
 </details>
 
@@ -327,7 +327,7 @@ So that calling code catches errors of your domain by type. A library base class
 
 It re-raises the exception currently being handled with its original traceback — for logging and passing it on.
 
-→ advanced
+→ [advanced](advanced.en.md#re-raising-and-logging)
 
 </details>
 
@@ -335,7 +335,7 @@ It re-raises the exception currently being handled with its original traceback �
 
 A group of several exceptions (Python 3.11+) — for example, errors of concurrent tasks. `except*` handles the matching exceptions from the group; the rest keep propagating.
 
-→ advanced
+→ [advanced](advanced.en.md#exceptiongroup-and-except)
 
 </details>
 
@@ -343,7 +343,7 @@ A group of several exceptions (Python 3.11+) — for example, errors of concurre
 
 It calls `__enter__` (the result goes to the variable after `as`), runs the block and in any case calls `__exit__(exc_type, exc, tb)`. If `__exit__` returns a true value, the exception is suppressed.
 
-→ advanced
+→ [advanced](advanced.en.md#a-custom-context-manager)
 
 </details>
 
@@ -351,7 +351,7 @@ It calls `__enter__` (the result goes to the variable after `as`), runs the bloc
 
 `@contextlib.contextmanager` and a generator with one `yield`: the code before `yield` is the entry, after it — the exit; `try/finally` around `yield` so that the exit runs on an error too.
 
-→ advanced
+→ [advanced](advanced.en.md#contextmanager)
 
 </details>
 
@@ -359,7 +359,7 @@ It calls `__enter__` (the result goes to the variable after `as`), runs the bloc
 
 It replaces the result of `try` and silently suppresses the exception. Since Python 3.14 the compiler emits a `SyntaxWarning` (PEP 765).
 
-→ expert
+→ [expert](expert.en.md#return-in-finally)
 
 </details>
 
@@ -367,7 +367,7 @@ It replaces the result of `try` and silently suppresses the exception. Since Pyt
 
 Python deletes it at the end of the handler to break the reference cycle "exception → traceback → frame → exception". Save the value you need into another variable.
 
-→ expert
+→ [expert](expert.en.md#the-exception-name-is-deleted)
 
 </details>
 
@@ -375,7 +375,7 @@ Python deletes it at the end of the handler to break the reference cycle "except
 
 `assert` is removed when running with `-O`; it is a debugging tool for internal invariants, not validation.
 
-→ expert
+→ [expert](expert.en.md#assert-disappears-with--o)
 
 </details>
 
@@ -383,14 +383,14 @@ Python deletes it at the end of the handler to break the reference cycle "except
 
 EAFP (`try/except`) is idiomatic in Python and avoids "checked, but it already changed" races; LBYL (`if`) is clearer when the error is a frequent, expected case. An exception is more expensive than a plain check only when it actually occurs.
 
-→ expert
+→ [expert](expert.en.md#the-cost-of-exceptions)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - [C#: exceptions](../../../csharp/modules/08-exceptions/expert.en.md)
 - module 14 of the roadmap (Asyncio)
 

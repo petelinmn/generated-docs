@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. The examples were run on Python 3.15.2.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The examples were run on Python 3.15.2.
 
 ## Reference
 
@@ -296,7 +296,7 @@ A dict forbids changing its size during iteration; a list allows it, but element
 
 An iterable (`list`, `str`, `dict`) can hand out an iterator through `__iter__` and can be traversed many times. An iterator is an object with `__next__` that remembers its position; it is exhausted once, and `iter(it) is it`.
 
-→ basics
+→ [basics](basics.en.md#an-iterable-and-an-iterator)
 
 </details>
 
@@ -304,7 +304,7 @@ An iterable (`list`, `str`, `dict`) can hand out an iterator through `__iter__` 
 
 The body does not run: a generator object is returned. The code runs up to the first `yield` only on the first `next()`.
 
-→ basics
+→ [basics](basics.en.md#generator-functions)
 
 </details>
 
@@ -312,7 +312,7 @@ The body does not run: a generator object is returned. The code runs up to the f
 
 `__next__` raises `StopIteration`; `for` catches it and leaves the loop. In a generator — leaving the function or `return`.
 
-→ basics
+→ [basics](basics.en.md#how-for-works)
 
 </details>
 
@@ -320,7 +320,7 @@ The body does not run: a generator object is returned. The code runs up to the f
 
 Values are computed lazily, one at a time: O(1) memory instead of O(n), and you can stop early. The downside — it is traversed once, there is no `len` and no indexing.
 
-→ basics
+→ [basics](basics.en.md#generator-expressions)
 
 </details>
 
@@ -328,7 +328,7 @@ Values are computed lazily, one at a time: O(1) memory instead of O(n), and you 
 
 It delegates iteration to a nested iterator, passes `send`/`throw` through and returns the value of the nested generator's `return`.
 
-→ advanced
+→ [advanced](advanced.en.md#yield-from)
 
 </details>
 
@@ -336,7 +336,7 @@ It delegates iteration to a nested iterator, passes `send`/`throw` through and r
 
 The first `send` must arrive when the generator is paused at a `yield`; before that only `send(None)`/`next()` is allowed, otherwise `TypeError`.
 
-→ advanced
+→ [advanced](advanced.en.md#send-and-close)
 
 </details>
 
@@ -344,7 +344,7 @@ The first `send` must arrive when the generator is paused at a `yield`; before t
 
 Since PEP 479 (Python 3.7) it is turned into `RuntimeError` so that it does not silently cut the outer iteration short.
 
-→ expert
+→ [expert](expert.en.md#stopiteration-inside-a-generator)
 
 </details>
 
@@ -352,7 +352,7 @@ Since PEP 479 (Python 3.7) it is turned into `RuntimeError` so that it does not 
 
 It groups only adjacent elements; the data must first be sorted by the same key.
 
-→ expert
+→ [expert](expert.en.md#groupby-without-sorting)
 
 </details>
 
@@ -360,7 +360,7 @@ It groups only adjacent elements; the data must first be sorted by the same key.
 
 On exhaustion, on `close()` (`GeneratorExit` is raised at the `yield`) or when an unfinished generator is garbage collected.
 
-→ advanced
+→ [advanced](advanced.en.md#send-and-close)
 
 </details>
 
@@ -368,7 +368,7 @@ On exhaustion, on `close()` (`GeneratorExit` is raised at the `yield`) or when a
 
 It silently truncates to the shortest; `zip(..., strict=True)` (3.10+) raises `ValueError`.
 
-→ expert
+→ [expert](expert.en.md#zip-silently-truncates)
 
 </details>
 
@@ -376,7 +376,7 @@ It silently truncates to the shortest; `zip(..., strict=True)` (3.10+) raises `V
 
 Make `__iter__` a generator method with `yield`: each `for` gets a new iterator.
 
-→ advanced
+→ [advanced](advanced.en.md#the-iterator-protocol-in-your-class)
 
 </details>
 
@@ -384,14 +384,14 @@ Make `__iter__` a generator method with `yield`: each `for` gets a new iterator.
 
 Only the elements after the found one: `in` consumes the iterator up to the match.
 
-→ expert
+→ [expert](expert.en.md#iterator-exhaustion)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/expert.en.md)
 - module 17 of the roadmap (Data model and internals)
 

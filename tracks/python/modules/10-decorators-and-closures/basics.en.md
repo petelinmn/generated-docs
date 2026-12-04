@@ -281,7 +281,7 @@ print(Point.parse("3,4").norm, Point.origin(), fib(50))
 
 ## Related materials
 
-- Advanced theory: parameters, classes, async, typing
+- [Advanced theory](advanced.en.md): parameters, classes, async, typing
 - [JavaScript: closures](../../../javascript/modules/10-closures-and-functional/basics.en.md)
 
 ## Sources

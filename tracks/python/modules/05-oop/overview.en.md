@@ -79,10 +79,10 @@ True 6.0
 
 | Level | What is inside |
 |---|---|
-| 1. Basic theory | classes and objects, `__init__`, class and instance attributes, inheritance, `super()`, `@property`, dataclasses |
-| 2. Advanced theory | dunder methods, comparison and hashing, MRO and mixins, abstract classes, dataclasses in depth, composition, Enum |
-| 3. Expert theory | reference, internals, gotchas, interview questions |
-| 4. Self-check | quiz and exercises |
+| [1. Basic theory](basics.en.md) | classes and objects, `__init__`, class and instance attributes, inheritance, `super()`, `@property`, dataclasses |
+| [2. Advanced theory](advanced.en.md) | dunder methods, comparison and hashing, MRO and mixins, abstract classes, dataclasses in depth, composition, Enum |
+| [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn python 05-oop level 5` |
 | 6. Tests | not created yet — `/learn python 05-oop level 6` |
 

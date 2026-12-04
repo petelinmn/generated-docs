@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. The examples were run on Python 3.15.2.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The examples were run on Python 3.15.2.
 
 ## Reference
 
@@ -312,7 +312,7 @@ print(Square(3).area(), Square.area.__override__)
 
 A class attribute is stored in the class `__dict__` and shared by all instances; an instance attribute is in the object's `__dict__`. The assignment `obj.x = …` creates an instance attribute that hides the class attribute.
 
-→ basics
+→ [basics](basics.en.md#class-and-instance-attributes)
 
 </details>
 
@@ -320,7 +320,7 @@ A class attribute is stored in the class `__dict__` and shared by all instances;
 
 So that the parent class initializes its part of the object. With multiple inheritance `super()` calls the next class in the MRO, not necessarily the direct parent.
 
-→ basics
+→ [basics](basics.en.md#inheritance-and-super)
 
 </details>
 
@@ -328,7 +328,7 @@ So that the parent class initializes its part of the object. With multiple inher
 
 `__repr__` is an unambiguous representation for the developer (used in containers and the debugger), `__str__` is readable for the user (`print`, `str`). Without `__str__`, `__repr__` is used.
 
-→ basics
+→ [basics](basics.en.md#__repr__-and-__str__)
 
 </details>
 
@@ -336,7 +336,7 @@ So that the parent class initializes its part of the object. With multiple inher
 
 `@classmethod` receives the class and suits alternative constructors that also work in subclasses. `@staticmethod` is a function without access to the class or instance, living in the class namespace.
 
-→ basics
+→ [basics](basics.en.md#classmethod-and-staticmethod)
 
 </details>
 
@@ -344,7 +344,7 @@ So that the parent class initializes its part of the object. With multiple inher
 
 The Method Resolution Order is the linear method lookup order (the C3 algorithm, `Class.__mro__`). `super()` looks for the method in the class that follows the current one in the object's MRO — this is how cooperative mixins work.
 
-→ advanced
+→ [advanced](advanced.en.md#the-mro-and-mixins)
 
 </details>
 
@@ -352,7 +352,7 @@ The Method Resolution Order is the linear method lookup order (the C3 algorithm,
 
 Defining `__eq__` sets `__hash__ = None`: equal objects must have equal hashes, and Python cannot guarantee that for you.
 
-→ expert
+→ [expert](expert.en.md#__eq__-without-__hash__)
 
 </details>
 
@@ -360,7 +360,7 @@ Defining `__eq__` sets `__hash__ = None`: equal objects must have equal hashes, 
 
 It signals "I cannot handle this type": Python tries the reflected method of the other operand (`__radd__`, the other's `__eq__`), and if that fails too — a `TypeError` or an identity comparison.
 
-→ expert
+→ [expert](expert.en.md#notimplemented-and-reflected-operations)
 
 </details>
 
@@ -368,7 +368,7 @@ It signals "I cannot handle this type": Python tries the reflected method of the
 
 A list or dict in a class attribute is shared by all instances: an append through one object is visible in another. Mutable state is created in `__init__` or with `field(default_factory=…)`.
 
-→ expert
+→ [expert](expert.en.md#a-mutable-class-attribute)
 
 </details>
 
@@ -376,7 +376,7 @@ A list or dict in a class attribute is shared by all instances: an append throug
 
 `frozen` forbids assigning fields and makes the object hashable; `slots` creates `__slots__` (less memory, no `__dict__`); `order` generates `<`, `<=`, `>`, `>=` over the fields.
 
-→ advanced
+→ [advanced](advanced.en.md#dataclasses-in-depth)
 
 </details>
 
@@ -384,7 +384,7 @@ A list or dict in a class attribute is shared by all instances: an append throug
 
 An attribute `self.__x` inside class `A` is stored as `_A__x`. It protects against accidental name clashes in subclasses; it is not privacy.
 
-→ expert
+→ [expert](expert.en.md#name-mangling)
 
 </details>
 
@@ -392,7 +392,7 @@ An attribute `self.__x` inside class `A` is stored as `_A__x`. It protects again
 
 When the relation is "has" rather than "is": composition is easier to change and test, it does not drag in someone else's interface and a fragile hierarchy.
 
-→ advanced
+→ [advanced](advanced.en.md#composition-over-inheritance)
 
 </details>
 
@@ -400,14 +400,14 @@ When the relation is "has" rather than "is": composition is easier to change and
 
 It is called when a subclass is created and lets you register or validate it without a metaclass — for example, a plugin registry.
 
-→ expert
+→ [expert](expert.en.md#__init_subclass__)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - module 17 of the roadmap (Data model and internals)
 - [Patterns and language idioms](../../../software-design/modules/13-patterns-and-language-idioms/overview.en.md)
 

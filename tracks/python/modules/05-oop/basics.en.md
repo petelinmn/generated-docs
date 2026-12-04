@@ -286,7 +286,7 @@ Mutable default values are set with `field(default_factory=list)`: each object g
 
 ## Related materials
 
-- Advanced theory: dunder methods, MRO, ABC, dataclasses, Enum
+- [Advanced theory](advanced.en.md): dunder methods, MRO, ABC, dataclasses, Enum
 - [C#: OOP basics](../../../csharp/modules/04-oop-basics/basics.en.md) — compare properties and constructors
 
 ## Sources

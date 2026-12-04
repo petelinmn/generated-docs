@@ -75,10 +75,10 @@ abc -> -1
 
 | Уровень | Что внутри |
 |---|---|
-| 1. Базовая теория | try/except/else/finally, иерархия исключений, raise, свои исключения, чтение traceback, with |
-| 2. Продвинутая теория | цепочки исключений, add_note, ExceptionGroup и except*, свои контекстные менеджеры, contextlib |
-| 3. Экспертная теория | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
-| 4. Самопроверка | квиз и упражнения |
+| [1. Базовая теория](basics.ru.md) | try/except/else/finally, иерархия исключений, raise, свои исключения, чтение traceback, with |
+| [2. Продвинутая теория](advanced.ru.md) | цепочки исключений, add_note, ExceptionGroup и except*, свои контекстные менеджеры, contextlib |
+| [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
+| [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn python 06-exceptions-and-context-managers level 5` |
 | 6. Тесты | пока не создан — `/learn python 06-exceptions-and-context-managers level 6` |
 

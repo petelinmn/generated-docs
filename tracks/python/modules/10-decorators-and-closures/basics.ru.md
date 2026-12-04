@@ -281,7 +281,7 @@ print(Point.parse("3,4").norm, Point.origin(), fib(50))
 
 ## Связанные материалы
 
-- Продвинутая теория: параметры, классы, async, типизация
+- [Продвинутая теория](advanced.ru.md): параметры, классы, async, типизация
 - [JavaScript: замыкания](../../../javascript/modules/10-closures-and-functional/basics.ru.md)
 
 ## Источники

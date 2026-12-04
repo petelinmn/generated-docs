@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. Python 3.15.2, mypy 2.4.1.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). Python 3.15.2, mypy 2.4.1.
 
 ## Reference
 
@@ -258,7 +258,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 No. Annotations are metadata; `f("a")` with `x: int` will run. They are checked by external tools: mypy, pyright, an IDE. At runtime they are read by libraries (pydantic, FastAPI, dataclasses).
 
-→ basics
+→ [basics](basics.en.md#annotations-are-not-checked-at-runtime)
 
 </details>
 
@@ -266,7 +266,7 @@ No. Annotations are metadata; `f("a")` with `x: int` will run. They are checked 
 
 `Any` is compatible with everything and turns checking off; `object` is the top type you can do almost nothing with without narrowing. For "anything, but safely" — `object`.
 
-→ basics
+→ [basics](basics.en.md#any-and-object)
 
 </details>
 
@@ -274,7 +274,7 @@ No. Annotations are metadata; `f("a")` with `x: int` will run. They are checked 
 
 `str | None` (or `Optional[str]`). The type is narrowed before use: `if x is not None`.
 
-→ basics
+→ [basics](basics.en.md#none-and-unions)
 
 </details>
 
@@ -282,7 +282,7 @@ No. Annotations are metadata; `f("a")` with `x: int` will run. They are checked 
 
 Structural typing (static duck typing): a class fits if it has the required methods, no inheritance needed.
 
-→ advanced
+→ [advanced](advanced.en.md#protocol)
 
 </details>
 
@@ -290,7 +290,7 @@ Structural typing (static duck typing): a class fits if it has the required meth
 
 `list` is invariant: the function could add an `Animal` to it. For reading, accept `Sequence[Animal]` — it is covariant.
 
-→ expert
+→ [expert](expert.en.md#variance)
 
 </details>
 
@@ -298,7 +298,7 @@ Structural typing (static duck typing): a class fits if it has the required meth
 
 It only informs the type checker; at runtime it checks and converts nothing.
 
-→ advanced
+→ [advanced](advanced.en.md#cast)
 
 </details>
 
@@ -306,7 +306,7 @@ It only informs the type checker; at runtime it checks and converts nothing.
 
 `T: Sized` is any subtype of `Sized`, the exact type is kept; `T: (int, float)` is exactly one of the listed types.
 
-→ advanced
+→ [advanced](advanced.en.md#bounds-and-constraints)
 
 </details>
 
@@ -314,7 +314,7 @@ It only informs the type checker; at runtime it checks and converts nothing.
 
 So that a decorator keeps the signature of the wrapped function: argument checking keeps working.
 
-→ expert
+→ [expert](expert.en.md#paramspec-and-decorators)
 
 </details>
 
@@ -322,7 +322,7 @@ So that a decorator keeps the signature of the wrapped function: argument checki
 
 A type that is distinct for the checker on top of an existing one (`UserId` on top of `int`) with no runtime cost: at runtime it is just an `int`.
 
-→ expert
+→ [expert](expert.en.md#newtype)
 
 </details>
 
@@ -330,7 +330,7 @@ A type that is distinct for the checker on top of an existing one (`UserId` on t
 
 Lazily (PEP 649/749): annotation expressions are evaluated on the first access to `__annotations__`, so forward references work without quotes; `annotationlib` provides the VALUE/FORWARDREF/STRING formats.
 
-→ expert
+→ [expert](expert.en.md#lazy-annotations)
 
 </details>
 
@@ -338,7 +338,7 @@ Lazily (PEP 649/749): annotation expressions are evaluated on the first access t
 
 An import only for the type checker — to avoid circular imports and the cost of importing at runtime.
 
-→ expert
+→ [expert](expert.en.md#type_checking)
 
 </details>
 
@@ -346,14 +346,14 @@ An import only for the type checker — to avoid circular imports and the cost o
 
 An exhaustiveness check: if a `match`/`if` misses a `Literal` or `Enum` variant, the type checker reports an error.
 
-→ advanced
+→ [advanced](advanced.en.md#type-narrowing)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - [TypeScript](../../../typescript/overview.en.md)
 - [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md) — generics are not erased at runtime
 - module 17 of the roadmap (Data model and internals)

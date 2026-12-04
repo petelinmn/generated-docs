@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
-Builds on the basics and advanced theory. The examples were run on Python 3.15.2.
+Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The examples were run on Python 3.15.2.
 
 ## Reference
 
@@ -222,7 +222,7 @@ An absolute path on the right "resets" the left part — validate user input (`r
 
 Before Python 3.15 the default encoding depended on the locale (on Windows often `cp1251`/`cp1252`), and the same code read files differently on different machines. In 3.15 UTF-8 mode is on by default (PEP 686), but an explicit `encoding="utf-8"` remains the best practice.
 
-→ basics
+→ [basics](basics.en.md#encodings)
 
 </details>
 
@@ -230,7 +230,7 @@ Before Python 3.15 the default encoding depended on the locale (on Windows often
 
 `w` creates or truncates; `a` appends at the end; `x` creates, and if the file exists — `FileExistsError`.
 
-→ basics
+→ [basics](basics.en.md#open-and-modes)
 
 </details>
 
@@ -238,7 +238,7 @@ Before Python 3.15 the default encoding depended on the locale (on Windows often
 
 Line by line (`for line in f`) for text or in blocks `f.read(n)` for binary data — memory does not depend on the file size. `read()` and `readlines()` load everything.
 
-→ advanced
+→ [advanced](advanced.en.md#large-files)
 
 </details>
 
@@ -246,7 +246,7 @@ Line by line (`for line in f`) for text or in blocks `f.read(n)` for binary data
 
 The `csv` module handles line endings itself; without `newline=""` blank lines appear on Windows, and fields with line breaks inside quotes are read incorrectly.
 
-→ basics
+→ [basics](basics.en.md#csv)
 
 </details>
 
@@ -254,7 +254,7 @@ The `csv` module handles line endings itself; without `newline=""` blank lines a
 
 It guarantees `close()` (and therefore a buffer flush) on leaving the block, including on an exception.
 
-→ basics
+→ [basics](basics.en.md#open-and-modes)
 
 </details>
 
@@ -262,7 +262,7 @@ It guarantees `close()` (and therefore a buffer flush) on leaving the block, inc
 
 Write to a temporary file in the same directory, `flush` + `os.fsync`, then `os.replace(tmp, target)` — readers see either the old or the new version.
 
-→ advanced
+→ [advanced](advanced.en.md#atomic-writes)
 
 </details>
 
@@ -270,7 +270,7 @@ Write to a temporary file in the same directory, `flush` + `os.fsync`, then `os.
 
 Text mode decodes bytes into `str` and translates line endings; binary mode (`"b"`) returns `bytes` as is.
 
-→ advanced
+→ [advanced](advanced.en.md#binary-files)
 
 </details>
 
@@ -278,7 +278,7 @@ Text mode decodes bytes into `str` and translates line endings; binary mode (`"b
 
 `pickle.loads` can run arbitrary code through `__reduce__`; data from an untrusted source must not be opened with it — use JSON.
 
-→ expert
+→ [expert](expert.en.md#pickle-runs-code)
 
 </details>
 
@@ -286,7 +286,7 @@ Text mode decodes bytes into `str` and translates line endings; binary mode (`"b
 
 `TextIOWrapper` (decoding) → `BufferedWriter/Reader` (the buffer) → `FileIO` (system calls).
 
-→ expert
+→ [expert](expert.en.md#internals)
 
 </details>
 
@@ -294,7 +294,7 @@ Text mode decodes bytes into `str` and translates line endings; binary mode (`"b
 
 An absolute part of a path resets everything before it; this is a common vulnerability when joining a path with user input.
 
-→ expert
+→ [expert](expert.en.md#pathlib-gotchas)
 
 </details>
 
@@ -302,7 +302,7 @@ An absolute part of a path resets everything before it; this is a common vulnera
 
 The byte order mark `\ufeff` at the start of a file (Excel writes it). Reading with `encoding="utf-8-sig"` removes it.
 
-→ expert
+→ [expert](expert.en.md#bom)
 
 </details>
 
@@ -310,14 +310,14 @@ The byte order mark `\ufeff` at the start of a file (Excel writes it). Reading w
 
 `json.dumps(obj, default=func)` — the function turns an unsupported object into a supported one; for a dataclass — `dataclasses.asdict`.
 
-→ advanced
+→ [advanced](advanced.en.md#json-with-custom-types)
 
 </details>
 
 
 ## Related materials
 
-- Advanced theory
+- [Advanced theory](advanced.en.md)
 - [C#: files and streams](../../../csharp/modules/12b-files-and-streams/overview.en.md)
 - [Linux: the file system](../../../linux/overview.en.md)
 

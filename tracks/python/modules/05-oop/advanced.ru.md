@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Опирается на базовую теорию. Примеры запускались на Python 3.15.2.
+Опирается на [базовую теорию](basics.ru.md). Примеры запускались на Python 3.15.2.
 
 ## Dunder-методы
 
@@ -369,7 +369,7 @@ True GREEN
 
 ## Связанные материалы
 
-- Базовая теория · Экспертная теория
+- [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [C#: интерфейсы, структуры, записи](../../../csharp/modules/05-interfaces-structs-records/overview.ru.md) — record и dataclass
 - [Порождающие паттерны](../../../software-design/modules/03-creational-patterns/overview.ru.md)
 

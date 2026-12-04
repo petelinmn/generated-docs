@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Builds on the basic theory. Python 3.15.2, mypy 2.4.1. `reveal_type(x)` is a special function: mypy prints the inferred type.
+Builds on the [basic theory](basics.en.md). Python 3.15.2, mypy 2.4.1. `reveal_type(x)` is a special function: mypy prints the inferred type.
 
 ## Generic functions
 
@@ -406,7 +406,7 @@ python_version = "3.12"
 
 ## Related materials
 
-- Basic theory · Expert theory
+- [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md) — typing decorators
 - pydantic
 

@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Builds on the basic theory. The examples were run on Python 3.15.2.
+Builds on the [basic theory](basics.en.md). The examples were run on Python 3.15.2.
 
 ## Nested comprehensions
 
@@ -242,7 +242,7 @@ int 5 | list of 2 | something: 1.5
 
 ## Related materials
 
-- Basic theory · Expert theory
+- [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
 - module 18 of the roadmap (Performance)
 
