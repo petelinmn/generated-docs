@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [control-flow, if, match, loops, functions, args, kwargs, scopes, closure]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Control flow and functions
@@ -73,7 +73,7 @@ B
 ## Related materials
 
 - Prerequisites: [02 · Types and data structures](../02-types-and-data-structures/overview.en.md).
-- Next: the next module in the [Python track roadmap](../../overview.en.md).
+- Next: [04 · Modules and packages](../04-modules-and-packages/overview.en.md)
 - JavaScript analogue: [03 · Variables and scopes](../../../javascript/modules/03-scopes-and-hoisting/overview.en.md).
 - C# analogue: [03 · Control flow and methods](../../../csharp/modules/03-control-flow-and-methods/overview.en.md).
 - Software design: [13 · Patterns and language idioms](../../../software-design/modules/13-patterns-and-language-idioms/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [control-flow, if, match, loops, functions, args, kwargs, scopes, closure]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Управление потоком и функции
@@ -73,7 +73,7 @@ B
 ## Связанные материалы
 
 - Пререквизиты: [02 · Типы и структуры данных](../02-types-and-data-structures/overview.ru.md).
-- Дальше: следующий модуль по [дорожной карте трека Python](../../overview.ru.md).
+- Дальше: [04 · Модули и пакеты](../04-modules-and-packages/overview.ru.md)
 - Аналог в JavaScript: [03 · Variables and scopes](../../../javascript/modules/03-scopes-and-hoisting/overview.ru.md).
 - Аналог в C#: [03 · Control flow and methods](../../../csharp/modules/03-control-flow-and-methods/overview.ru.md).
 - Проектирование ПО: [13 · Паттерны и идиомы языков](../../../software-design/modules/13-patterns-and-language-idioms/overview.ru.md)
