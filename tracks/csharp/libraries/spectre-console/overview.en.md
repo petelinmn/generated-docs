@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [spectre-console, console, cli, tables, markup, prompts]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Spectre.Console
@@ -64,3 +64,4 @@ AnsiConsole.Write(table);
 - Prerequisites: [01 · The .NET platform](../../modules/01-dotnet-platform/overview.en.md), [03 · Control flow and methods](../../modules/03-control-flow-and-methods/overview.en.md)
 - Nearby: [16 · Unit testing](../../modules/16-testing-unit/overview.en.md), [Serilog](../serilog/overview.en.md)
 - In other tracks: [Python](../../../python/overview.en.md) — `rich`; [Linux](../../../linux/overview.en.md) — the terminal and ANSI
+- [Python: Typer](../../../python/libraries/typer/overview.en.md) — Python CLIs from function signatures
