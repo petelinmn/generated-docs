@@ -417,7 +417,7 @@ Package code lives in `src/<package>/`, not in the root. Tests and runs go again
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 16 of the roadmap (Packaging and publishing)
+- [16 · Packaging and publishing](../16-packaging/overview.en.md)
 - module 17 of the roadmap (Data model and internals)
 
 ## Sources

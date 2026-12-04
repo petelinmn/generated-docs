@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [dotnet, dotnet-cli, sdk, runtime, clr, jit, native-aot, msbuild, nuget, file-based-apps]
 versions: ".NET 11 (SDK 11.0.100, runtime 11.0.0), C# 15"
 status: verified
-updated: 2026-11-20
+updated: 2026-12-04
 ---
 
 # Платформа .NET и dotnet CLI
@@ -75,3 +75,4 @@ Hello, Alice! Running HelloFileApp on .NET 11
 - Дальше: [02 · Типы и переменные](../02-types-and-variables/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — интерпретатор и uv вместо CLR и dotnet CLI
 - Рецепты и библиотеки: [Spectre.Console](../../libraries/spectre-console/overview.ru.md)
+- Аналог в Python: [Упаковка и публикация](../../../python/modules/16-packaging/overview.ru.md)

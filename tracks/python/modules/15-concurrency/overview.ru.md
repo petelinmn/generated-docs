@@ -77,5 +77,5 @@ print(results, f"{time.perf_counter() - start:.1f}s")     # ~0.3, not 1.5
 ## Связанные материалы
 
 - Раньше: [14 · Asyncio](../14-asyncio/overview.ru.md)
-- Дальше: модуль 16 дорожной карты (Упаковка и публикация), модуль 18 дорожной карты (Производительность)
+- Дальше: [16 · Упаковка и публикация](../16-packaging/overview.ru.md), модуль 18 дорожной карты (Производительность)
 - Аналоги: [C#: многопоточность](../../../csharp/modules/18-concurrency/overview.ru.md), [C#: примитивы синхронизации](../../../csharp/modules/18a-synchronization-primitives/overview.ru.md), [JavaScript: цикл событий и конкурентность](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)

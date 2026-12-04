@@ -90,3 +90,4 @@ default 0
 - [React: components and JSX](../../../react/modules/01-components-and-jsx/overview.en.md)
 - [Code splitting with lazy in React](../../../react/modules/12-concurrent-features/overview.en.md)
 - Python: [04 · Modules and packages](../../../python/modules/04-modules-and-packages/overview.en.md) — import, packages, `python -m`
+- Python analogue: [Packaging and publishing](../../../python/modules/16-packaging/overview.en.md)
