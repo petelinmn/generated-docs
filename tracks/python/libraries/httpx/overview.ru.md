@@ -101,3 +101,4 @@ https://api.example.com/search?q=python&page=2 {'q': 'python', 'page': '2'}
 - [19 · Веб на FastAPI](../../modules/19-web-fastapi/overview.ru.md) — тесты через `TestClient`/`ASGITransport`
 - Рецепт: асинхронный парсер
 - Аналоги: [C#: Refit — типизированный HTTP-клиент](../../../csharp/libraries/refit/overview.ru.md)
+- [tenacity](../tenacity/overview.ru.md) — повторы запросов

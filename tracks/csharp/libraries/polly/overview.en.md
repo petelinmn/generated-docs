@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [polly, resilience, retry, circuit-breaker, timeout, fallback, hedging]
 versions: ".NET 11, C# 15; Polly 8.9.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Polly
@@ -67,3 +67,4 @@ var result = await pipeline.ExecuteAsync(async ct => await CallServiceAsync(ct))
 - Nearby: [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [Rate limiting](../../recipes/rate-limiting/overview.en.md), [Refit](../refit/overview.en.md), [MassTransit](../masstransit/overview.en.md) — retries at a broker endpoint's level
 - In other tracks: [Python](../../../python/overview.en.md) — tenacity
 - [System design: reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
+- [Python: tenacity](../../../python/libraries/tenacity/overview.en.md) — retries in Python
