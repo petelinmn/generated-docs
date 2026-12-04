@@ -81,3 +81,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - [Software design: SOLID](../../../software-design/modules/01-solid/overview.en.md) — the dependency inversion principle
 - [Software design: dependency injection and inversion of control](../../../software-design/modules/07-dependency-injection/overview.en.md) — the composition root, lifetimes, the service locator
 - [Python: configuration management](../../../python/recipes/config-management/overview.en.md) — settings from the environment
+- [Python: logging setup](../../../python/recipes/logging-setup/overview.en.md)

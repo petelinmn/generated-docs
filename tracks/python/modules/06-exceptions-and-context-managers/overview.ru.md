@@ -87,3 +87,4 @@ abc -> -1
 - Раньше: [05 · ООП](../05-oop/overview.ru.md)
 - Дальше: [07 · Итераторы и генераторы](../07-iterators-and-generators/overview.ru.md)
 - Аналоги: [C#: исключения](../../../csharp/modules/08-exceptions/overview.ru.md), [JavaScript: ошибки и отладка](../../../javascript/modules/14-errors-and-debugging/overview.ru.md)
+- [Рецепт: настройка логирования](../../recipes/logging-setup/overview.ru.md) — исключения в логах

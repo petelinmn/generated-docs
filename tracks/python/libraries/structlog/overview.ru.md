@@ -84,3 +84,4 @@ request_log.warning("slow_request", ms=1200)
 - [Rich](../rich/overview.ru.md) — оформление вывода
 - Рецепт: настройка логирования
 - Аналоги: [C#: Serilog](../../../csharp/libraries/serilog/overview.ru.md)
+- [Рецепт: настройка логирования](../../recipes/logging-setup/overview.ru.md)

@@ -84,3 +84,4 @@ request_log.warning("slow_request", ms=1200)
 - [Rich](../rich/overview.en.md) — output formatting
 - Recipe: logging setup
 - Analogues: [C#: Serilog](../../../csharp/libraries/serilog/overview.en.md)
+- [Recipe: logging setup](../../recipes/logging-setup/overview.en.md)
