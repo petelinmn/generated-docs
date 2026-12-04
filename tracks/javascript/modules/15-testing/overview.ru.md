@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [testing, node-test, assert, mock, fake-timers, coverage, snapshot, test-runner]
 versions: "Node.js 24.15 LTS (node:test, node:assert)"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Тестирование
@@ -81,3 +81,4 @@ $ node --test
 - Дальше: [16 · Node.js: файлы, потоки, процессы](../16-nodejs-files-streams-processes/overview.ru.md)
 - Аналоги в других треках: [C#: модульное тестирование](../../../csharp/modules/16-testing-unit/overview.ru.md), [Python](../../../python/overview.ru.md) (pytest), [TypeScript](../../../typescript/overview.ru.md) (vitest)
 - [Тестирование компонентов React](../../../react/modules/10-testing/overview.ru.md)
+- Аналог в Python: [Тестирование с pytest](../../../python/modules/12-testing-pytest/overview.ru.md)

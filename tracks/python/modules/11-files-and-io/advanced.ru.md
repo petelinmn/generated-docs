@@ -131,7 +131,7 @@ False
 True a,b
 ```
 
-`TemporaryDirectory` и `NamedTemporaryFile` удаляются автоматически. В тестах pytest для этого есть фикстура `tmp_path` (модуль 12 дорожной карты (Тестирование с pytest)).
+`TemporaryDirectory` и `NamedTemporaryFile` удаляются автоматически. В тестах pytest для этого есть фикстура `tmp_path` ([12 · Тестирование с pytest](../12-testing-pytest/overview.ru.md)).
 
 ## shutil
 

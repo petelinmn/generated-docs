@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [unit-testing, xunit, arrange-act-assert, theory, fixtures, mocking, code-coverage]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; NSubstitute 5.3.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Unit tests
@@ -77,3 +77,4 @@ public class CalculatorTests
 - [Testing React components](../../../react/modules/10-testing/overview.en.md)
 - [Date and time](../09a-date-and-time/overview.en.md)
 - Software design: [14 · Designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md)
+- Python analogue: [Testing with pytest](../../../python/modules/12-testing-pytest/overview.en.md)

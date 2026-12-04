@@ -131,7 +131,7 @@ False
 True a,b
 ```
 
-`TemporaryDirectory` and `NamedTemporaryFile` are removed automatically. In pytest tests there is the `tmp_path` fixture for this (module 12 of the roadmap (Testing with pytest)).
+`TemporaryDirectory` and `NamedTemporaryFile` are removed automatically. In pytest tests there is the `tmp_path` fixture for this ([12 · Testing with pytest](../12-testing-pytest/overview.en.md)).
 
 ## shutil
 

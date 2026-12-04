@@ -385,7 +385,7 @@ def log_calls[**P, R](func: Callable[P, R]) -> Callable[P, R]:
 
 - Базовая теория · Экспертная теория
 - [09 · Аннотации типов](../09-type-hints/advanced.ru.md)
-- модуль 12 дорожной карты (Тестирование с pytest) — фикстуры и `parametrize` тоже декораторы
+- [12 · Тестирование с pytest](../12-testing-pytest/overview.ru.md) — фикстуры и `parametrize` тоже декораторы
 
 ## Источники
 

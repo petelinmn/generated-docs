@@ -385,7 +385,7 @@ def log_calls[**P, R](func: Callable[P, R]) -> Callable[P, R]:
 
 - Basic theory · Expert theory
 - [09 · Type hints](../09-type-hints/advanced.en.md)
-- module 12 of the roadmap (Testing with pytest) — fixtures and `parametrize` are decorators too
+- [12 · Testing with pytest](../12-testing-pytest/overview.en.md) — fixtures and `parametrize` are decorators too
 
 ## Sources
 

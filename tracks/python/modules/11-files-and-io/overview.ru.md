@@ -80,5 +80,5 @@ True 8081
 ## Связанные материалы
 
 - Раньше: [10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md)
-- Дальше: модуль 12 дорожной карты (Тестирование с pytest)
+- Дальше: [12 · Тестирование с pytest](../12-testing-pytest/overview.ru.md)
 - Аналоги: [C#: файлы и потоки](../../../csharp/modules/12b-files-and-streams/overview.ru.md), [JavaScript: файлы, потоки и процессы в Node.js](../../../javascript/modules/16-nodejs-files-streams-processes/overview.ru.md)
