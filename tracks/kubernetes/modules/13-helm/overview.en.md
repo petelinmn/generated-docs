@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [helm, chart, values, release, templates, hooks, package-manager]
 versions: "Helm 4.3, Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Helm
@@ -78,3 +78,4 @@ Rollback was a success! Happy Helming!
 - Logs, events and metrics: [16 · Observability](../16-observability/overview.en.md)
 - CRDs and operators: [19 · CRDs and operators](../19-crd-and-operators/overview.en.md)
 - GitOps and Argo CD: [20 · GitOps](../20-gitops/overview.en.md)
+- CI/CD: [16 · Self-hosted runners](../../../cicd/modules/16-self-hosted-runners/overview.en.md) — Actions Runner Controller is installed with Helm charts

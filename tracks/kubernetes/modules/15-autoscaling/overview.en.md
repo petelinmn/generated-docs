@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [hpa, autoscaling, metrics-server, vpa, cluster-autoscaler, requests, kubectl-top]
 versions: "Kubernetes 1.37.0 (kind v0.34), metrics-server v0.9.1, kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Autoscaling
@@ -87,3 +87,4 @@ php-apache   Deployment/php-apache   cpu: 250%/50%   1       5         5
 - Manual scaling: [05 · Deployment](../05-deployments/advanced.en.md)
 - Pod placement on nodes: [18 · Pod scheduling](../18-scheduling/overview.en.md)
 - [Limits of horizontal scaling](../../../system-design/modules/02-scalability-and-load-balancing/overview.en.md)
+- CI/CD: [16 · Self-hosted runners](../../../cicd/modules/16-self-hosted-runners/overview.en.md) — autoscaling GitHub Actions runners with ARC

@@ -66,4 +66,4 @@ updated: 2026-12-04
 
 - Образы: [Docker: мультиплатформенность и цепочка поставок](../../../docker/modules/15-multi-platform-and-supply-chain/overview.ru.md)
 - Раньше: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md), [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
-- Дальше: модуль 16 дорожной карты — self-hosted раннеры
+- Дальше: [16 · Self-hosted раннеры](../16-self-hosted-runners/overview.ru.md)

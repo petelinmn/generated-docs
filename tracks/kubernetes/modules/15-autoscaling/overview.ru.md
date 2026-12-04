@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [hpa, autoscaling, metrics-server, vpa, cluster-autoscaler, requests, kubectl-top]
 versions: "Kubernetes 1.37.0 (kind v0.34), metrics-server v0.9.1, kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Автомасштабирование
@@ -87,3 +87,4 @@ php-apache   Deployment/php-apache   cpu: 250%/50%   1       5         5
 - Масштабирование вручную: [05 · Deployment](../05-deployments/advanced.ru.md)
 - Размещение подов на нодах: [18 · Планирование подов](../18-scheduling/overview.ru.md)
 - [Пределы горизонтального масштабирования](../../../system-design/modules/02-scalability-and-load-balancing/overview.ru.md)
+- CI/CD: [16 · Self-hosted раннеры](../../../cicd/modules/16-self-hosted-runners/overview.ru.md) — автоскейлинг раннеров GitHub Actions в ARC

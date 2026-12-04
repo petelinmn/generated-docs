@@ -105,7 +105,7 @@ If the deploy job does not set `environment`, `sub` is `…:ref:refs/heads/main`
 
 - **SHA pins** — protection from swaps, but more noise in update PRs; the alternative is your own fork or mirror of actions.
 - **OIDC** — no long-lived keys; trust has to be set up in each cloud.
-- **Self-hosted runners** are dangerous for public repositories: PR code runs on your machine (roadmap module 16 — self-hosted runners).
+- **Self-hosted runners** are dangerous for public repositories: PR code runs on your machine ([16 · Self-hosted runners](../16-self-hosted-runners/basics.en.md)).
 - **Harden-Runner** and similar agents — control of outgoing traffic from a job; one more layer, not a replacement for the above.
 
 ## Interview questions
