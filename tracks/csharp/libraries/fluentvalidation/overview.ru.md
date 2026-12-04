@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [fluentvalidation, validation, validators, aspnet-core]
 versions: ".NET 11, C# 15; FluentValidation 12.2.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # FluentValidation
@@ -70,3 +70,4 @@ var result = new UserValidator().Validate(user);
 - Пререквизиты: [05 · Интерфейсы, структуры, records](../../modules/05-interfaces-structs-records/overview.ru.md), [09 · Делегаты, события, лямбды](../../modules/09-delegates-events-lambdas/overview.ru.md)
 - Рядом: [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.ru.md), [16 · Юнит-тестирование](../../modules/16-testing-unit/overview.ru.md), [Mapperly](../mapperly/overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) — Pydantic
+- Аналог в Python: [Pydantic](../../../python/libraries/pydantic/overview.ru.md)
