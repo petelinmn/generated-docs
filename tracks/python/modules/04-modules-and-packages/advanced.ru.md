@@ -172,7 +172,7 @@ def main() -> None:
 
 ```console
 $ uv run shop-cli
-Using CPython 3.15.2 interpreter at: C:\Users\petel\AppData\Local\Python\pythoncore-3.15-64\python.exe
+Using CPython 3.15.2 interpreter at: ~\AppData\Local\Python\pythoncore-3.15-64\python.exe
 Creating virtual environment at: .venv
    Building shop-cli @ file:///…/shop-cli
       Built shop-cli @ file:///…/shop-cli
