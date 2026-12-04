@@ -75,3 +75,4 @@ sha256:50b37e2178bb...
 - В Kubernetes: [GitOps](../../../kubernetes/modules/20-gitops/overview.ru.md)
 - Дальше: [15](../15-multi-platform-and-supply-chain/overview.ru.md)
 - Весь CI/CD: [трек CI/CD](../../../cicd/overview.ru.md)
+- Синтаксис workflow: [CI/CD: основы GitHub Actions](../../../cicd/modules/03-github-actions-basics/overview.ru.md)

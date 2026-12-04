@@ -71,3 +71,4 @@ echo "hello, $name"
 - Дальше: [10 · Сеть](../10-networking/overview.ru.md)
 - Контейнеры: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md) (`RUN` и `ENTRYPOINT` со скриптами)
 - Скрипты как службы и по таймеру: [11 · systemd](../11-systemd/overview.ru.md)
+- Скрипты в конвейерах: [CI/CD: что такое CI/CD](../../../cicd/modules/01-what-is-cicd/overview.ru.md), [основы GitHub Actions](../../../cicd/modules/03-github-actions-basics/overview.ru.md)

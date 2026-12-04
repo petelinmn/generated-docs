@@ -91,3 +91,4 @@ guestbook   Synced        Healthy
 - [System design: несколько регионов и восстановление](../../../system-design/modules/16-multi-region-and-dr/overview.ru.md)
 - Docker: [Docker · 11 Реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - Конвейеры и доставка: [трек CI/CD](../../../cicd/overview.ru.md)
+- Основы доставки: [CI/CD: что такое CI/CD](../../../cicd/modules/01-what-is-cicd/overview.ru.md)

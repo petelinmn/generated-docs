@@ -91,3 +91,4 @@ The example uses the public examples repository of the Argo CD project.
 - [System design: multi-region and recovery](../../../system-design/modules/16-multi-region-and-dr/overview.en.md)
 - Docker: [Docker · 11 Registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
 - Pipelines and delivery: [CI/CD track](../../../cicd/overview.en.md)
+- Delivery basics: [CI/CD: what is CI/CD](../../../cicd/modules/01-what-is-cicd/overview.en.md)

@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [10 · Networking](../10-networking/overview.en.md)
 - Containers: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md) (`RUN` and `ENTRYPOINT` with scripts)
 - Scripts as services and on a timer: [11 · systemd](../11-systemd/overview.en.md)
+- Scripts in pipelines: [CI/CD: what is CI/CD](../../../cicd/modules/01-what-is-cicd/overview.en.md), [GitHub Actions basics](../../../cicd/modules/03-github-actions-basics/overview.en.md)

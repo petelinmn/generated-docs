@@ -75,3 +75,4 @@ Details are in the [basic theory](basics.en.md).
 - In Kubernetes: [GitOps](../../../kubernetes/modules/20-gitops/overview.en.md)
 - Next: [15](../15-multi-platform-and-supply-chain/overview.en.md)
 - CI/CD in full: [CI/CD track](../../../cicd/overview.en.md)
+- Workflow syntax: [CI/CD: GitHub Actions basics](../../../cicd/modules/03-github-actions-basics/overview.en.md)
