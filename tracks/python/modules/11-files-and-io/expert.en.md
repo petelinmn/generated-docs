@@ -214,7 +214,7 @@ An absolute path on the right "resets" the left part — validate user input (`r
 - **JSON or pickle**: JSON is safe and portable between languages; pickle keeps any Python objects but is unsafe and tied to class versions.
 - **CSV or Parquet**: CSV is readable by humans and Excel; Parquet is typed, compressed and many times faster for analytics (pandas/polars).
 - **`pathlib` or `os.path`**: `pathlib` is more convenient; `os.path`/`os.scandir` are a bit faster for walking huge trees.
-- **Synchronous or asynchronous I/O**: file operations in asyncio block the event loop — use `asyncio.to_thread` or `aiofiles` (module 14 of the roadmap (Asyncio)).
+- **Synchronous or asynchronous I/O**: file operations in asyncio block the event loop — use `asyncio.to_thread` or `aiofiles` ([14 · Asyncio](../14-asyncio/overview.en.md)).
 
 ## Interview questions
 

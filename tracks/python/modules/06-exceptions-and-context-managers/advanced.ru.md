@@ -205,7 +205,7 @@ while parsing row 3: 'x,eve'
 
 ## ExceptionGroup и except*
 
-Иногда ошибок несколько сразу: проверка всех полей формы, параллельные задачи (модуль 14 дорожной карты (Asyncio) — `TaskGroup`):
+Иногда ошибок несколько сразу: проверка всех полей формы, параллельные задачи ([14 · Asyncio](../14-asyncio/overview.ru.md) — `TaskGroup`):
 
 ```python
 def validate(user: dict) -> None:
@@ -410,7 +410,7 @@ nullcontext: processed
 ## Связанные материалы
 
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
-- модуль 14 дорожной карты (Asyncio) — `TaskGroup` и группы исключений
+- [14 · Asyncio](../14-asyncio/overview.ru.md) — `TaskGroup` и группы исключений
 - Рецепт: настройка логирования
 
 ## Источники

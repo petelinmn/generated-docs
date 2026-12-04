@@ -1,0 +1,88 @@
+---
+title: "Asyncio"
+lang: ru
+track: python
+kind: module
+doc: overview
+slug: 14-asyncio
+part: 2
+levels: [1, 2, 3, 4]
+tags: [asyncio,async-await,event-loop,coroutine,concurrency,structured-concurrency]
+versions: "Python 3.12+ (examples: 3.15)"
+status: draft
+updated: 2026-12-04
+---
+
+# Asyncio
+
+🌐 **Русский** · [English](overview.en.md)
+
+> asyncio — встроенная библиотека асинхронного программирования: корутины `async def`, `await`, цикл событий и задачи для конкурентного ввода-вывода в одном потоке.
+
+## Коротко
+
+Когда программа ждёт сеть или диск, процессор простаивает. asyncio позволяет за это время выполнять другие задачи: корутина доходит до `await` медленной операции, отдаёт управление **циклу событий**, а тот переключается на готовую задачу. Сотни сетевых запросов выполняются конкурентно в одном потоке. Для вычислений asyncio не ускоряет — для них нужны процессы (модуль 15 дорожной карты (Потоки и процессы)).
+
+## Ключевые идеи
+
+- `async def` создаёт корутину, `await` ждёт её, `asyncio.run` запускает цикл событий.
+- `gather` и `TaskGroup` выполняют корутины конкурентно.
+- Блокирующие вызовы (`time.sleep`, `requests`) останавливают всё — используйте асинхронные библиотеки или `to_thread`.
+- Тайм-ауты — `asyncio.timeout`, ограничение конкурентности — `Semaphore`, конвейеры — `Queue`.
+- Отмена приходит как `CancelledError` в точке `await`; её нужно пробрасывать.
+- Переключения бывают только на `await` — но гонки между `await` всё равно возможны.
+
+## Минимальный пример
+
+```python
+import asyncio
+import time
+
+
+async def fetch(name: str, delay: float) -> str:
+    await asyncio.sleep(delay)          # a non-blocking wait: the loop runs others
+    return f"{name} done"
+
+
+async def main() -> None:
+    start = time.perf_counter()
+    results = await asyncio.gather(fetch("a", 0.3), fetch("b", 0.3), fetch("c", 0.3))
+    print(results)
+    print(f"elapsed ≈ {time.perf_counter() - start:.1f}s")   # ~0.3, not 0.9
+
+
+asyncio.run(main())
+```
+
+```text
+['a done', 'b done', 'c done']
+elapsed ≈ 0.3s
+```
+
+## Когда применять и когда нет
+
+| Задача | Подход |
+|---|---|
+| Много сетевых запросов, веб-сервер, боты, WebSocket | asyncio |
+| Вычисления на CPU | `ProcessPoolExecutor`, NumPy |
+| Пара блокирующих вызовов в асинхронном коде | `asyncio.to_thread` |
+| Простой скрипт с одним запросом | синхронный код |
+| Библиотека есть только синхронная | потоки или `to_thread` |
+
+## Уровни материала
+
+| Уровень | Что внутри |
+|---|---|
+| [1. Базовая теория](basics.ru.md) | корутины, async/await, asyncio.run, конкурентность против параллелизма, gather, create_task, блокирующие вызовы |
+| [2. Продвинутая теория](advanced.ru.md) | TaskGroup, тайм-ауты, отмена, Semaphore, Queue, to_thread, асинхронные итераторы и контекстные менеджеры, as_completed |
+| [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
+| [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| 5. Запускаемые примеры | пока не создан — `/learn python 14-asyncio level 5` |
+| 6. Тесты | пока не создан — `/learn python 14-asyncio level 6` |
+
+## Связанные материалы
+
+- Раньше: [13 · Продвинутое тестирование](../13-testing-advanced/overview.ru.md), [07 · Итераторы и генераторы](../07-iterators-and-generators/overview.ru.md)
+- Дальше: модуль 15 дорожной карты (Потоки и процессы), модуль 19 дорожной карты (FastAPI)
+- Рецепт: асинхронный скрапер
+- Аналоги: [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/overview.ru.md), [JavaScript: цикл событий](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)

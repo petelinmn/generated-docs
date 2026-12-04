@@ -318,7 +318,7 @@ compute: sync done
 42 7
 ```
 
-A synchronous wrapper around a coroutine returns the coroutine without awaiting it: timing or `try/except` will not work. For `async def` the wrapper must also be `async def` and `await` (module 14 of the roadmap (Asyncio)).
+A synchronous wrapper around a coroutine returns the coroutine without awaiting it: timing or `try/except` will not work. For `async def` the wrapper must also be `async def` and `await` ([14 · Asyncio](../14-asyncio/overview.en.md)).
 
 ## ContextDecorator
 

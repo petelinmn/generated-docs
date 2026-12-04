@@ -263,7 +263,7 @@ closed
 
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [08 · Comprehensions и функциональный стиль](../08-comprehensions-and-functional/overview.ru.md)
-- модуль 14 дорожной карты (Asyncio) — асинхронные генераторы
+- [14 · Asyncio](../14-asyncio/overview.ru.md) — асинхронные генераторы
 
 ## Источники
 

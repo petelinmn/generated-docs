@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [async-await, task, valuetask, cancellation-token, configureawait, deadlock, async-streams]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Async/await
@@ -73,3 +73,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — `asyncio`, `gather` ↔ `Task.WhenAll`
 - Recipes and libraries: [Polly](../../libraries/polly/overview.en.md), [Refit](../../libraries/refit/overview.en.md), [Background jobs](../../recipes/background-jobs/overview.en.md), [Caching](../../recipes/caching/overview.en.md), [File upload](../../recipes/file-upload/overview.en.md), [gRPC service](../../recipes/grpc-service/overview.en.md), [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [Real-time with SignalR](../../recipes/signalr-realtime/overview.en.md)
 - [Synchronization primitives: SemaphoreSlim and more](../18a-synchronization-primitives/overview.en.md)
+- Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)

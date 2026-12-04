@@ -392,7 +392,7 @@ EAFP (`try/except`) идиоматичен в Python и избегает гон�
 
 - [Продвинутая теория](advanced.ru.md)
 - [C#: исключения](../../../csharp/modules/08-exceptions/expert.ru.md)
-- модуль 14 дорожной карты (Asyncio)
+- [14 · Asyncio](../14-asyncio/overview.ru.md)
 
 ## Источники
 
