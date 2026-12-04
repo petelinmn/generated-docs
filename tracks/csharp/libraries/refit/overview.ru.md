@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [refit, http-client, rest, source-generator, json-context]
 versions: ".NET 11, C# 15; Refit 17.0.0"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Refit
@@ -65,3 +65,4 @@ var api = RestService.ForGenerated<IUsersApi>(
 - Рядом: [Устойчивый HttpClient](../../recipes/http-client-resilience/overview.ru.md), [Polly](../polly/overview.ru.md), [NSubstitute](../nsubstitute/overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) — httpx
 - [System.Text.Json](../../modules/12c-system-text-json/overview.ru.md)
+- Аналог в Python: [httpx](../../../python/libraries/httpx/overview.ru.md)
