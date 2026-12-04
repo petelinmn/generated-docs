@@ -78,3 +78,4 @@ jobs:
 - Раньше: [01 · Что такое CI/CD](../01-what-is-cicd/overview.ru.md), [02 · Git для CI/CD](../02-git-workflows/overview.ru.md)
 - Публикация образов: [Docker: реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - Оболочка шагов: [Linux: Bash-скрипты](../../../linux/modules/09-bash-scripting/overview.ru.md)
+- Дальше: [04 · Сборка и тесты в CI](../04-build-and-test/overview.ru.md), [05 · Синтаксис workflow](../05-workflow-syntax/overview.ru.md), [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md)

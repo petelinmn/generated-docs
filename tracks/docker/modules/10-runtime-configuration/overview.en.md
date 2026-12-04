@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,env-file,healthcheck,logging,ulimit,docker-update,labels]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Runtime configuration
@@ -72,3 +72,4 @@ Details are in the [basic theory](basics.en.md).
 - In Kubernetes: [Config and secrets](../../../kubernetes/modules/07-config-and-secrets/overview.en.md)
 - Foundation: [Linux: processes and signals](../../../linux/modules/06-processes/overview.en.md)
 - Services on the host: [Linux: systemd](../../../linux/modules/11-systemd/overview.en.md)
+- Secrets in CI: [CI/CD · 06 Secrets and environments](../../../cicd/modules/06-secrets-and-environments/overview.en.md)

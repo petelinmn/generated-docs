@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,registry,image-tags,semver,build-cache,ci,github-actions,ghcr]
 versions: "Docker Engine 29.6, Buildx, Distribution registry 2"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Реестры и CI
@@ -76,3 +76,4 @@ sha256:50b37e2178bb...
 - Дальше: [15](../15-multi-platform-and-supply-chain/overview.ru.md)
 - Весь CI/CD: [трек CI/CD](../../../cicd/overview.ru.md)
 - Синтаксис workflow: [CI/CD: основы GitHub Actions](../../../cicd/modules/03-github-actions-basics/overview.ru.md)
+- Кэш и артефакты в CI: [CI/CD · 04 Сборка и тесты в CI](../../../cicd/modules/04-build-and-test/overview.ru.md)

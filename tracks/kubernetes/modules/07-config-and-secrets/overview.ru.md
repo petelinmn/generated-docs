@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [configmap, secret, environment-variables, volume, base64, immutable, configuration, encryption-at-rest]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # ConfigMap и Secret
@@ -81,3 +81,4 @@ DB_PASSWORD=S3cr3t!
 - GitOps и Argo CD: [20 · GitOps](../20-gitops/overview.ru.md)
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - Docker: [Docker · 10 Конфигурация во время выполнения](../../../docker/modules/10-runtime-configuration/overview.ru.md)
+- Секреты в конвейере: [CI/CD · 06 Секреты и окружения](../../../cicd/modules/06-secrets-and-environments/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,env-file,healthcheck,logging,ulimit,docker-update,labels]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Конфигурация во время выполнения
@@ -72,3 +72,4 @@ A=[fromhost]
 - В Kubernetes: [Конфигурация и секреты](../../../kubernetes/modules/07-config-and-secrets/overview.ru.md)
 - Основа: [Linux: процессы и сигналы](../../../linux/modules/06-processes/overview.ru.md)
 - Службы на хосте: [Linux: systemd](../../../linux/modules/11-systemd/overview.ru.md)
+- Секреты в CI: [CI/CD · 06 Секреты и окружения](../../../cicd/modules/06-secrets-and-environments/overview.ru.md)
