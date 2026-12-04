@@ -82,3 +82,4 @@ print(client.get("/hello/Ann?excited=true").json())
 - Дальше: [20 · Работа с БД](../20-databases/overview.ru.md), рецепт: аутентификация в FastAPI
 - Библиотеки: pydantic, httpx
 - Аналоги: [C#: ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)
+- [Рецепт: фоновые задачи](../../recipes/background-tasks/overview.ru.md)

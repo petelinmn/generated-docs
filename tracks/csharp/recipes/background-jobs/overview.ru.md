@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [background-service, hosted-service, channel, periodic-timer, graceful-shutdown, outbox]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
 status: draft
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Фоновые задачи
@@ -77,3 +77,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [Примитивы синхронизации: SemaphoreSlim и другие](../../modules/18a-synchronization-primitives/overview.ru.md)
 - [Дата и время](../../modules/09a-date-and-time/overview.ru.md)
 - [Рецепт: очередь задач с повторами](../../../rabbitmq/recipes/task-queue-with-retries/overview.ru.md)
+- [Python: фоновые задачи](../../../python/recipes/background-tasks/overview.ru.md)
