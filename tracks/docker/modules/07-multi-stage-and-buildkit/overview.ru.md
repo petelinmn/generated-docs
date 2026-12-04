@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,multi-stage,buildkit,build-secrets,cache-mount,scratch]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Многоэтапная сборка и BuildKit
@@ -77,3 +77,4 @@ hello from a static binary
 
 - Раньше: [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Дальше: [08 · Оптимизация и безопасность образов](../08-image-optimization-and-security/overview.ru.md)
+- Сборка образов в CI: [CI/CD · 08 Контейнеры в CI](../../../cicd/modules/08-containers-in-ci/overview.ru.md)

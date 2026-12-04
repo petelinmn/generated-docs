@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,multi-stage,buildkit,build-secrets,cache-mount,scratch]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Multi-stage builds and BuildKit
@@ -77,3 +77,4 @@ The two-stage image weighs a fraction of a megabyte against 62.6 MB for the sing
 
 - Before: [03 · Dockerfile](../03-dockerfile/overview.en.md)
 - Next: [08 · Image optimization and security](../08-image-optimization-and-security/overview.en.md)
+- Building images in CI: [CI/CD · 08 Containers in CI](../../../cicd/modules/08-containers-in-ci/overview.en.md)

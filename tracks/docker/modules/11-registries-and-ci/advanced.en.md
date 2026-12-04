@@ -9,7 +9,7 @@ part: 2
 tags: [docker,registry,image-tags,semver,build-cache,ci,github-actions,ghcr]
 versions: "Docker Engine 29.6, Buildx, Distribution registry 2"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Registries and CI: advanced
@@ -47,14 +47,14 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
         with:
           context: .
           push: true
@@ -63,7 +63,7 @@ jobs:
           cache-to: type=gha,mode=max
 ```
 
-> ⚠️ Проверить: the action versions (`actions/checkout@v4`, `docker/login-action@v3`, `docker/setup-buildx-action@v3`, `docker/build-push-action@v6`) and the `packages: write` permission against the GitHub Actions documentation — this file was not run in this environment.
+The action versions were checked against their release pages, and the workflow was checked with actionlint 1.7.12. More on building images in CI — [CI/CD · 08 Containers in CI](../../../cicd/modules/08-containers-in-ci/overview.en.md).
 
 Steps: get the code, log in to the registry (`GITHUB_TOKEN` instead of a personal password), set up Buildx, build and push the image with the commit-hash tag and a `gha` cache.
 
