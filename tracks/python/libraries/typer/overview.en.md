@@ -104,3 +104,4 @@ Try 'app.py --help' for help.
 - Recipe: a CLI application
 - [16 · Packaging and publishing](../../modules/16-packaging/overview.en.md) — entry points
 - Analogues: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.en.md)
+- [Rich](../rich/overview.en.md) — terminal output, used by Typer

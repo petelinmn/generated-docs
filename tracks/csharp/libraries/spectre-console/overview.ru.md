@@ -65,3 +65,4 @@ AnsiConsole.Write(table);
 - Рядом: [16 · Юнит-тестирование](../../modules/16-testing-unit/overview.ru.md), [Serilog](../serilog/overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) — `rich`; [Linux](../../../linux/overview.ru.md) — терминал и ANSI
 - [Python: Typer](../../../python/libraries/typer/overview.ru.md) — CLI на Python из сигнатур функций
+- [Python: Rich](../../../python/libraries/rich/overview.ru.md) — аналог для Python

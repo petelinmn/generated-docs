@@ -65,3 +65,4 @@ AnsiConsole.Write(table);
 - Nearby: [16 · Unit testing](../../modules/16-testing-unit/overview.en.md), [Serilog](../serilog/overview.en.md)
 - In other tracks: [Python](../../../python/overview.en.md) — `rich`; [Linux](../../../linux/overview.en.md) — the terminal and ANSI
 - [Python: Typer](../../../python/libraries/typer/overview.en.md) — Python CLIs from function signatures
+- [Python: Rich](../../../python/libraries/rich/overview.en.md) — the Python counterpart
