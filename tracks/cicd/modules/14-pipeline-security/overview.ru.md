@@ -77,4 +77,4 @@ Job `vulnerable` выполнит команды из заголовка PR, `sa
 - Публикация без токенов: [10 · Релизы и версии](../10-releases-and-versioning/advanced.ru.md#публикация-в-pypi-без-токена)
 - Безопасность образов: [Docker: углублённая безопасность](../../../docker/modules/13-security-deep-dive/overview.ru.md)
 - Архитектура: [System design: архитектура безопасности](../../../system-design/modules/15-security-architecture/overview.ru.md)
-- Дальше: модуль 15 дорожной карты — цепочка поставок
+- Дальше: [15 · Цепочка поставок](../15-supply-chain/overview.ru.md)

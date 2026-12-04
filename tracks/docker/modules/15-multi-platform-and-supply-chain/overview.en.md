@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,multi-platform,buildx,qemu,sbom,provenance,attestation,supply-chain,manifest-list]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2), buildx"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Multi-platform and supply chain
@@ -69,3 +69,4 @@ Details are in the [basic theory](basics.en.md).
 
 - Before: [02 · Images and registries](../02-images-and-registries/overview.en.md), [07 · Multi-stage and BuildKit](../07-multi-stage-and-buildkit/overview.en.md), [11 · Registries and CI](../11-registries-and-ci/overview.en.md), [13 · Security](../13-security-deep-dive/overview.en.md)
 - Alongside: [14 · Troubleshooting](../14-troubleshooting/overview.en.md)
+- CI/CD: [15 · Supply chain](../../../cicd/modules/15-supply-chain/overview.en.md) — attestations, cosign signing, SLSA

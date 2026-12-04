@@ -85,7 +85,7 @@ Trusted publishing: in the project settings on PyPI you specify the owner, the r
 
 - `id-token: write` is mandatory; the PyPI documentation recommends setting it at the job level, not the workflow level;
 - the `pypi` environment is optional but strongly recommended: required reviewers are attached to it ([06 · Secrets and environments](../06-secrets-and-environments/advanced.en.md));
-- `pypa/gh-action-pypi-publish@release/v1` also publishes attestations by default — signed information about the package's origin (roadmap module 15 — supply chain);
+- `pypa/gh-action-pypi-publish@release/v1` also publishes attestations by default — signed information about the package's origin ([15 · Supply chain](../15-supply-chain/basics.en.md));
 - the action is Docker-based, works only on Linux and is not supported in a job with `container:` or from a reusable workflow;
 - keep the build in a separate job without `id-token: write` and publish the downloaded artifact.
 

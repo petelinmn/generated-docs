@@ -44,7 +44,7 @@ updated: 2026-12-04
 | `build-args`, `target` | аргументы сборки, целевая стадия |
 | `secrets`, `secret-files`, `ssh` | секреты сборки BuildKit (не попадают в слои) |
 | `cache-from`, `cache-to` | кэш (`type=gha`, `type=registry`, `type=local`) |
-| `provenance`, `sbom` | аттестации происхождения и состава (модуль 15 дорожной карты) |
+| `provenance`, `sbom` | аттестации происхождения и состава ([15 · Цепочка поставок](../15-supply-chain/advanced.ru.md)) |
 | выходы `imageid`, `digest`, `metadata` | результат сборки |
 
 ### `services` и `container`

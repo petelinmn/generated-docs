@@ -77,4 +77,4 @@ It is always needed when the pipeline has anything valuable: secrets, write acce
 - Publishing without tokens: [10 · Releases and versioning](../10-releases-and-versioning/advanced.en.md#publishing-to-pypi-without-a-token)
 - Image security: [Docker: security deep dive](../../../docker/modules/13-security-deep-dive/overview.en.md)
 - Architecture: [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
-- Next: roadmap module 15 — supply chain
+- Next: [15 · Supply chain](../15-supply-chain/overview.en.md)

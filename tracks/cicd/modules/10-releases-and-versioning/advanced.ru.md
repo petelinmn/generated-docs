@@ -85,7 +85,7 @@ Trusted publishing: в настройках проекта на PyPI указы�
 
 - `id-token: write` обязателен; документация PyPI рекомендует задавать его на уровне job, а не workflow;
 - окружение `pypi` не обязательно, но настоятельно рекомендуется: на него вешают обязательных проверяющих ([06 · Секреты и окружения](../06-secrets-and-environments/advanced.ru.md));
-- `pypa/gh-action-pypi-publish@release/v1` по умолчанию публикует и attestations — подписанные сведения о происхождении пакета (модуль 15 дорожной карты — цепочка поставок);
+- `pypa/gh-action-pypi-publish@release/v1` по умолчанию публикует и attestations — подписанные сведения о происхождении пакета ([15 · Цепочка поставок](../15-supply-chain/basics.ru.md));
 - action — Docker-based, работает только на Linux и не поддерживается в job с `container:` и из reusable workflow;
 - сборку лучше держать в отдельном job без `id-token: write`, а публиковать скачанный артефакт.
 

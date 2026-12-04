@@ -44,7 +44,7 @@ Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The 
 | `build-args`, `target` | build arguments, the target stage |
 | `secrets`, `secret-files`, `ssh` | BuildKit build secrets (they do not end up in layers) |
 | `cache-from`, `cache-to` | the cache (`type=gha`, `type=registry`, `type=local`) |
-| `provenance`, `sbom` | provenance and composition attestations (module 15 of the roadmap) |
+| `provenance`, `sbom` | provenance and composition attestations ([15 · Supply chain](../15-supply-chain/advanced.en.md)) |
 | outputs `imageid`, `digest`, `metadata` | the build result |
 
 ### `services` and `container`
