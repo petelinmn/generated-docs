@@ -157,7 +157,7 @@ True
 NumPy at least 10x faster: True
 ```
 
-Vectorization replaces a Python loop with one operation over an array, which runs in C over a contiguous block of memory. More in module 21 of the roadmap (Data analysis).
+Vectorization replaces a Python loop with one operation over an array, which runs in C over a contiguous block of memory. More in [21 · Data analysis](../21-data-analysis/overview.en.md).
 
 ## Local names and built-ins
 

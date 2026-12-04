@@ -89,6 +89,6 @@ Bob
 ## Связанные материалы
 
 - Раньше: [19 · Веб на FastAPI](../19-web-fastapi/overview.ru.md)
-- Дальше: модуль 21 дорожной карты (Анализ данных)
+- Дальше: [21 · Анализ данных](../21-data-analysis/overview.ru.md)
 - Связанные треки: [PostgreSQL](../../../postgresql/overview.ru.md), [MS SQL Server](../../../mssql/overview.ru.md)
 - Аналоги: [C#: EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)

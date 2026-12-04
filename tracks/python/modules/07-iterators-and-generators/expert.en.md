@@ -288,7 +288,7 @@ A dict forbids changing its size during iteration; a list allows it, but element
 - **A generator or a list**: a generator saves memory and time to the first result; a list gives repeated traversal, `len` and indexing, and for small data it is often faster.
 - **A generator or an iterator class**: a generator is shorter; a class is needed when the iterator has extra state or methods (`reset`, `peek`).
 - **`send()` coroutines** are rarely written by hand today: for concurrency there is `async`/`await` ([14 · Asyncio](../14-asyncio/overview.en.md)).
-- **`itertools` or pandas/polars**: for tabular data and vector operations — analysis libraries (module 21 of the roadmap (Data analysis)).
+- **`itertools` or pandas/polars**: for tabular data and vector operations — analysis libraries ([21 · Data analysis](../21-data-analysis/overview.en.md)).
 
 ## Interview questions
 

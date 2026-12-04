@@ -62,7 +62,7 @@ True 8081
 |---|---|
 | Configuration | TOML (`tomllib`) or environment variables |
 | Data exchange, APIs | JSON |
-| Tables for Excel and analytics | CSV or Parquet (module 21 of the roadmap (Data analysis)) |
+| Tables for Excel and analytics | CSV or Parquet ([21 · Data analysis](../21-data-analysis/overview.en.md)) |
 | Many records with queries | a database ([20 · Databases](../20-databases/overview.en.md)) |
 | Python objects between your own processes | `pickle` — only for trusted data |
 

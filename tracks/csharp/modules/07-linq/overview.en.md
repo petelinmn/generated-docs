@@ -78,3 +78,4 @@ record P(string Name, string Dept, int Age);
 - [Joins in SQL (PostgreSQL)](../../../postgresql/modules/04-joins-and-subqueries/overview.en.md)
 - Python analogue: [Iterators and generators](../../../python/modules/07-iterators-and-generators/overview.en.md)
 - Python analogue: [Comprehensions and functional style](../../../python/modules/08-comprehensions-and-functional/overview.en.md)
+- Python analogue: [Data analysis (pandas, Polars)](../../../python/modules/21-data-analysis/overview.en.md)

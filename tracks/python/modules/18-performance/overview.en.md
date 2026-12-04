@@ -72,5 +72,5 @@ set lookup faster than list: True
 ## Related materials
 
 - Before: [15 · Threads and processes](../15-concurrency/overview.en.md), [17 · Data model and internals](../17-data-model-internals/overview.en.md)
-- Next: module 21 of the roadmap (Data analysis)
+- Next: [21 · Data analysis](../21-data-analysis/overview.en.md)
 - Analogues: [C#: performance](../../../csharp/modules/19-performance/overview.en.md)

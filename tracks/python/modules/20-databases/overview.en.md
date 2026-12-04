@@ -89,6 +89,6 @@ Bob
 ## Related materials
 
 - Before: [19 · Web with FastAPI](../19-web-fastapi/overview.en.md)
-- Next: module 21 of the roadmap (Data analysis)
+- Next: [21 · Data analysis](../21-data-analysis/overview.en.md)
 - Related tracks: [PostgreSQL](../../../postgresql/overview.en.md), [MS SQL Server](../../../mssql/overview.en.md)
 - Analogues: [C#: EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
