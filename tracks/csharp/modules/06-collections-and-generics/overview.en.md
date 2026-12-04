@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [collections, generics, list, dictionary, hashset, queue, stack, array, ienumerable, collection-expressions, type-parameters]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Collections and generics
@@ -75,3 +75,4 @@ Console.WriteLine(Max(3, 7));            // 7
 - Collection expressions `[..]`: [11 · Modern C#](../11-modern-csharp/overview.en.md)
 - Zero-copy views of memory: [12a · Span and Memory](../12a-span-and-memory/overview.en.md)
 - The same in other tracks: [Python](../../../python/overview.en.md) — `list`, `dict`, `set`, `heapq`
+- Python analogue: [Type hints](../../../python/modules/09-type-hints/overview.en.md)

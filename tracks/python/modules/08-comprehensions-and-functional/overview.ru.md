@@ -76,5 +76,5 @@ print(signs)
 ## Связанные материалы
 
 - Раньше: [07 · Итераторы и генераторы](../07-iterators-and-generators/overview.ru.md)
-- Дальше: модуль 09 дорожной карты (Аннотации типов), модуль 10 дорожной карты (Декораторы и замыкания)
+- Дальше: [09 · Аннотации типов](../09-type-hints/overview.ru.md), модуль 10 дорожной карты (Декораторы и замыкания)
 - Аналоги: [C#: LINQ](../../../csharp/modules/07-linq/overview.ru.md), [C#: делегаты и лямбды](../../../csharp/modules/09-delegates-events-lambdas/overview.ru.md), [JavaScript: замыкания и функциональный стиль](../../../javascript/modules/10-closures-and-functional/overview.ru.md)

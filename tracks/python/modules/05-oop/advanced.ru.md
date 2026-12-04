@@ -207,7 +207,7 @@ except TypeError as e:
 TypeError: Can't instantiate abstract class Broken without an implementation for abstract method 'write'
 ```
 
-ABC задаёт интерфейс: экземпляр нельзя создать, пока не реализованы все `@abstractmethod`. Ошибка появляется при создании объекта, а не при вызове метода. Для структурной типизации без наследования есть `typing.Protocol` (модуль 09 дорожной карты (Аннотации типов)).
+ABC задаёт интерфейс: экземпляр нельзя создать, пока не реализованы все `@abstractmethod`. Ошибка появляется при создании объекта, а не при вызове метода. Для структурной типизации без наследования есть `typing.Protocol` ([09 · Аннотации типов](../09-type-hints/overview.ru.md)).
 
 ## Dataclasses в деталях
 

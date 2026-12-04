@@ -207,7 +207,7 @@ except TypeError as e:
 TypeError: Can't instantiate abstract class Broken without an implementation for abstract method 'write'
 ```
 
-An ABC defines an interface: an instance cannot be created until all `@abstractmethod`s are implemented. The error appears when the object is created, not when the method is called. For structural typing without inheritance there is `typing.Protocol` (module 09 of the roadmap (Type hints)).
+An ABC defines an interface: an instance cannot be created until all `@abstractmethod`s are implemented. The error appears when the object is created, not when the method is called. For structural typing without inheritance there is `typing.Protocol` ([09 · Type hints](../09-type-hints/overview.en.md)).
 
 ## Dataclasses in depth
 

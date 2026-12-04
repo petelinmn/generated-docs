@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [collections, generics, list, dictionary, hashset, queue, stack, array, ienumerable, collection-expressions, type-parameters]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Коллекции и обобщения
@@ -75,3 +75,4 @@ Console.WriteLine(Max(3, 7));            // 7
 - Выражения коллекций `[..]`: [11 · Современный C#](../11-modern-csharp/overview.ru.md)
 - Представления на память без копирования: [12a · Span и Memory](../12a-span-and-memory/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — `list`, `dict`, `set`, `heapq`
+- Аналог в Python: [Аннотации типов](../../../python/modules/09-type-hints/overview.ru.md)

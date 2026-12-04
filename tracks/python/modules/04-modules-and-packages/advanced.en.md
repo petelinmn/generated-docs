@@ -295,7 +295,7 @@ A namespace package has no `__file__`, and `__path__` lists all its directories.
 
 - [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - module 16 of the roadmap (Packaging and publishing) — building a wheel and publishing
-- module 09 of the roadmap (Type hints) — `TYPE_CHECKING` and deferred annotations
+- [09 · Type hints](../09-type-hints/overview.en.md) — `TYPE_CHECKING` and deferred annotations
 
 ## Sources
 
