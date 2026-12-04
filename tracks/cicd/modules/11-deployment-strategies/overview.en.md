@@ -81,3 +81,4 @@ Details are in the [basic theory](basics.en.md).
 - Rolling update in Kubernetes: [Kubernetes: Deployments](../../../kubernetes/modules/05-deployments/overview.en.md)
 - Reliability: [System design: reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
 - Next: roadmap module 13 — GitOps
+- Environments and review apps in GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)

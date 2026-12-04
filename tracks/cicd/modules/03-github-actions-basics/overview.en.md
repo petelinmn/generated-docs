@@ -79,3 +79,4 @@ Details are in the [basic theory](basics.en.md).
 - Publishing images: [Docker: registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
 - Step shell: [Linux: Bash scripting](../../../linux/modules/09-bash-scripting/overview.en.md)
 - Next: [04 · Build and test in CI](../04-build-and-test/overview.en.md), [05 · Workflow syntax](../05-workflow-syntax/overview.en.md), [06 · Secrets and environments](../06-secrets-and-environments/overview.en.md)
+- The GitLab counterpart: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)

@@ -181,7 +181,7 @@ Four rollouts; between migrate and contract you need a version that does not tou
 
 <details><summary>Solution</summary>
 
-1. Rollout A (expand): `ALTER TABLE users ADD COLUMN full_name TEXT` и `UPDATE users SET full_name = name WHERE full_name IS NULL`; the v1 code does not change.
+1. Rollout A (expand): `ALTER TABLE users ADD COLUMN full_name TEXT` and `UPDATE users SET full_name = name WHERE full_name IS NULL`; the v1 code does not change.
 2. Rollout B: v2 writes both columns and reads `full_name`; after v1 is gone — a repeated backfill.
 3. Rollout C: v3 writes and reads only `full_name`.
 4. Rollout D (contract): `ALTER TABLE users DROP COLUMN name`.

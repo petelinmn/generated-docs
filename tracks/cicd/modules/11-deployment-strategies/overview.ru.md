@@ -81,3 +81,4 @@ echo "proxy -> $target"
 - Rolling update в Kubernetes: [Kubernetes: Deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
 - Надёжность: [System design: паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - Дальше: модуль 13 дорожной карты — GitOps
+- Окружения и review apps в GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.ru.md)
