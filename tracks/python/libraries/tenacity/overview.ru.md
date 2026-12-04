@@ -80,3 +80,4 @@ ok {'n': 3}
 - [14 · Asyncio](../../modules/14-asyncio/overview.ru.md)
 - Рецепт: async-скрейпер
 - Аналоги: [C#: Polly](../../../csharp/libraries/polly/overview.ru.md)
+- [Рецепт: асинхронный скрейпер](../../recipes/async-scraper/overview.ru.md)

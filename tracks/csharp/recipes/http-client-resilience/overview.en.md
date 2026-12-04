@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [httpclient, ihttpclientfactory, retry, circuit-breaker, polly, resilience, timeout]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Http.Resilience 11.0.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Resilient HttpClient
@@ -67,3 +67,4 @@ builder.Services.AddHttpClient("api", c => c.BaseAddress = new Uri("https://api.
 - [Scaling and load balancing](../../../system-design/modules/02-scalability-and-load-balancing/overview.en.md)
 - [System design: API design](../../../system-design/modules/05-api-design/overview.en.md)
 - [System design: reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
+- [Python: an async scraper](../../../python/recipes/async-scraper/overview.en.md)

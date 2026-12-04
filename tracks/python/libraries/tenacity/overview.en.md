@@ -80,3 +80,4 @@ ok {'n': 3}
 - [14 · Asyncio](../../modules/14-asyncio/overview.en.md)
 - Recipe: an async scraper
 - Analogues: [C#: Polly](../../../csharp/libraries/polly/overview.en.md)
+- [Recipe: an async scraper](../../recipes/async-scraper/overview.en.md)

@@ -86,3 +86,4 @@ elapsed ≈ 0.3s
 - Next: [15 · Threads and processes](../15-concurrency/overview.en.md), [19 · Web with FastAPI](../19-web-fastapi/overview.en.md)
 - Recipe: an async scraper
 - Analogues: [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md), [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/overview.en.md), [JavaScript: the event loop](../../../javascript/modules/13-event-loop-and-concurrency/overview.en.md)
+- [Recipe: an async scraper](../../recipes/async-scraper/overview.en.md)

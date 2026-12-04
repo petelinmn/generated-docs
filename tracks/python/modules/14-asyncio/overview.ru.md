@@ -86,3 +86,4 @@ elapsed ≈ 0.3s
 - Дальше: [15 · Потоки и процессы](../15-concurrency/overview.ru.md), [19 · Веб на FastAPI](../19-web-fastapi/overview.ru.md)
 - Рецепт: асинхронный скрапер
 - Аналоги: [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/overview.ru.md), [JavaScript: цикл событий](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)
+- [Рецепт: асинхронный скрейпер](../../recipes/async-scraper/overview.ru.md)
