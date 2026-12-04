@@ -131,7 +131,7 @@ jobs:
           gh release create "v$VERSION" "${flags[@]}"
 ```
 
-The format check happens before anything is created. Inputs are passed through `env` rather than substituted into the script (`${{ inputs.version }}` right in `run` is an injection, see roadmap module 14 — pipeline security). The check in act on five values:
+The format check happens before anything is created. Inputs are passed through `env` rather than substituted into the script (`${{ inputs.version }}` right in `run` is an injection, see [14 · Pipeline security](../14-pipeline-security/basics.en.md#injection-in-run)). The check in act on five values:
 
 ```console
 $ for v in 1.6.0 01.6.0 1.6 1.6.0-rc.1 v1.6.0; do …act workflow_dispatch -e in.json…; done

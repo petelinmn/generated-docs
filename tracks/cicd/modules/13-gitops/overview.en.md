@@ -72,4 +72,4 @@ After the build CI changes `newTag` and commits — Argo CD or Flux rolls it out
 
 - Argo CD in detail: [Kubernetes: GitOps](../../../kubernetes/modules/20-gitops/overview.en.md), overlays: [Kubernetes: Kustomize](../../../kubernetes/modules/14-kustomize/overview.en.md)
 - Before: [11 · Deployment strategies](../11-deployment-strategies/overview.en.md), [08 · Containers in CI](../08-containers-in-ci/overview.en.md)
-- Next: roadmap module 14 — pipeline security
+- Next: [14 · Pipeline security](../14-pipeline-security/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, security, threat-modeling, authorization, password-hashing, hmac, ssrf]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Безопасность архитектуры
@@ -62,3 +62,4 @@ public static bool CanRead(User user, Document document) =>
 - В других треках: [JWT-аутентификация](../../../csharp/recipes/jwt-auth/overview.ru.md), [безопасность Kubernetes](../../../kubernetes/modules/17-security/overview.ru.md), [RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.ru.md)
 - [Безопасность PostgreSQL](../../../postgresql/modules/13-security/overview.ru.md)
 - [Рецепт: безопасная конфигурация](../../../postgresql/recipes/configuration/overview.ru.md)
+- Безопасность CI/CD: [CI/CD: безопасность конвейера](../../../cicd/modules/14-pipeline-security/overview.ru.md)

@@ -89,3 +89,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [07 · Reuse](../07-reusable-workflows-and-actions/overview.en.md)
 - Secrets in a cluster: [Kubernetes: ConfigMap and Secret](../../../kubernetes/modules/07-config-and-secrets/overview.en.md)
 - Container configuration: [Docker: runtime configuration](../../../docker/modules/10-runtime-configuration/overview.en.md)
+- Pipeline attacks and OIDC: [14 · Pipeline security](../14-pipeline-security/overview.en.md)

@@ -89,3 +89,4 @@ jobs:
 - Дальше: [07 · Переиспользование](../07-reusable-workflows-and-actions/overview.ru.md)
 - Секреты в кластере: [Kubernetes: ConfigMap и Secret](../../../kubernetes/modules/07-config-and-secrets/overview.ru.md)
 - Конфигурация контейнеров: [Docker: конфигурация во время запуска](../../../docker/modules/10-runtime-configuration/overview.ru.md)
+- Атаки на конвейер и OIDC: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md)

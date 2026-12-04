@@ -187,7 +187,7 @@ test:
 
 ## OIDC
 
-Как `id-token: write` в GitHub (подробно — в модуле 14 дорожной карты, безопасность конвейера), GitLab выдаёт job подписанный JWT:
+Как `id-token: write` в GitHub (подробно — в [14 · Безопасность конвейера](../14-pipeline-security/advanced.ru.md#oidc-вместо-ключей)), GitLab выдаёт job подписанный JWT:
 
 ```yaml
 deploy:

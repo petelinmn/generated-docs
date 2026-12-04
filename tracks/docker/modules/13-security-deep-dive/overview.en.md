@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,security,seccomp,no-new-privileges,pids-limit,least-privilege,docker-socket,threat-model]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Docker security: deep dive
@@ -73,3 +73,4 @@ Details are in the [basic theory](basics.en.md).
 - In Kubernetes: [Security](../../../kubernetes/modules/17-security/overview.en.md)
 - Next: [14](../14-troubleshooting/overview.en.md), [15](../15-multi-platform-and-supply-chain/overview.en.md)
 - Foundation: [Linux: users and groups](../../../linux/modules/08-users-and-groups/overview.en.md)
+- CI security: [CI/CD: pipeline security](../../../cicd/modules/14-pipeline-security/overview.en.md)

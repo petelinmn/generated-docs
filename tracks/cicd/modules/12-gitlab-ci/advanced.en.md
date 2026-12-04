@@ -187,7 +187,7 @@ test:
 
 ## OIDC
 
-Like `id-token: write` in GitHub (details are in roadmap module 14, pipeline security), GitLab gives a job a signed JWT:
+Like `id-token: write` in GitHub (details are in [14 · Pipeline security](../14-pipeline-security/advanced.en.md#oidc-instead-of-keys)), GitLab gives a job a signed JWT:
 
 ```yaml
 deploy:
