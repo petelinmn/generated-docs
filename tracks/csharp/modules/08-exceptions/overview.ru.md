@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [exceptions, try-catch-finally, throw, custom-exceptions, exception-hierarchy, argument-validation, exception-filters, rethrow, inner-exception]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Исключения
@@ -78,3 +78,4 @@ finally
 - Исключения в асинхронном коде, `AggregateException`: [10 · Async/await](../10-async-await/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — `try`/`except`, `raise from`
 - Рецепты и библиотеки: [Polly](../../libraries/polly/overview.ru.md)
+- Аналог в Python: [Исключения и контекстные менеджеры](../../../python/modules/06-exceptions-and-context-managers/overview.ru.md)

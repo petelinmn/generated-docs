@@ -89,7 +89,7 @@ True 6.0
 ## Связанные материалы
 
 - Раньше: [04 · Модули и пакеты](../04-modules-and-packages/overview.ru.md)
-- Дальше: модуль 06 дорожной карты (Исключения и контекстные менеджеры)
+- Дальше: [06 · Исключения и контекстные менеджеры](../06-exceptions-and-context-managers/overview.ru.md)
 - Глубже: модуль 17 дорожной карты (Модель данных и внутренности) — дескрипторы, `__slots__`, метаклассы
 - Аналоги: [C#: основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md), [JavaScript: классы](../../../javascript/modules/06-classes/overview.ru.md)
 - Принципы: [SOLID](../../../software-design/modules/01-solid/overview.ru.md)

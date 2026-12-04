@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [error, try-catch, error-cause, aggregate-error, custom-error, stack-trace, debugging, unhandled-rejection, explicit-resource-management]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Ошибки и отладка
@@ -80,3 +80,4 @@ config failed <- SyntaxError
 - Пререквизиты: [12 · Промисы и async/await](../12-promises-and-async-await/overview.ru.md), [13 · Цикл событий и параллелизм](../13-event-loop-and-concurrency/overview.ru.md)
 - Дальше: [15 · Тестирование](../15-testing/overview.ru.md)
 - Аналоги в других треках: [C#: исключения](../../../csharp/modules/08-exceptions/overview.ru.md), [Python](../../../python/overview.ru.md) (исключения)
+- Аналог в Python: [Исключения и контекстные менеджеры](../../../python/modules/06-exceptions-and-context-managers/overview.ru.md)

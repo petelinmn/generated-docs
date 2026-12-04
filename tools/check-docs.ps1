@@ -38,9 +38,16 @@ function Read-Doc([string]$file) {
     $lines = @(Get-Content -LiteralPath $file -Encoding UTF8)
     $prose = New-Object System.Collections.Generic.List[string]
     $inFence = $false
+    $fenceChar = ''
     $fences = 0
     foreach ($line in $lines) {
-        if ($line -match '^\s*(```|~~~)') { $inFence = -not $inFence; $fences++; continue }
+        # CommonMark: a fence is indented by at most 3 spaces and is closed only by the same character,
+        # so traceback lines like "    ~~~~^^^^" inside a ``` block are not fences.
+        if ($line -match '^ {0,3}(```|~~~)') {
+            $ch = $Matches[1].Substring(0, 1)
+            if (-not $inFence) { $inFence = $true; $fenceChar = $ch; $fences++; continue }
+            if ($ch -eq $fenceChar) { $inFence = $false; $fences++; continue }
+        }
         if (-not $inFence) { $prose.Add($line) }
     }
     return @{ Lines = $lines; Prose = $prose; CodeBlocks = [int][math]::Floor($fences / 2) }

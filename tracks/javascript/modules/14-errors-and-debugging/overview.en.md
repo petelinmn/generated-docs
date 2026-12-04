@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [error, try-catch, error-cause, aggregate-error, custom-error, stack-trace, debugging, unhandled-rejection, explicit-resource-management]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Errors and debugging
@@ -80,3 +80,4 @@ The original error is not lost: it is in `cause`.
 - Prerequisites: [12 · Promises and async/await](../12-promises-and-async-await/overview.en.md), [13 · The event loop and concurrency](../13-event-loop-and-concurrency/overview.en.md)
 - Next: [15 · Testing](../15-testing/overview.en.md)
 - Analogues in other tracks: [C#: exceptions](../../../csharp/modules/08-exceptions/overview.en.md), [Python](../../../python/overview.en.md) (exceptions)
+- Python analogue: [Exceptions and context managers](../../../python/modules/06-exceptions-and-context-managers/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [exceptions, try-catch-finally, throw, custom-exceptions, exception-hierarchy, argument-validation, exception-filters, rethrow, inner-exception]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Exceptions
@@ -78,3 +78,4 @@ finally
 - Exceptions in asynchronous code, `AggregateException`: [10 · Async/await](../10-async-await/overview.en.md)
 - The same in other tracks: [Python](../../../python/overview.en.md) — `try`/`except`, `raise from`
 - Recipes and libraries: [Polly](../../libraries/polly/overview.en.md)
+- Python analogue: [Exceptions and context managers](../../../python/modules/06-exceptions-and-context-managers/overview.en.md)

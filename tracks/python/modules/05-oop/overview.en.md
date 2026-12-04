@@ -89,7 +89,7 @@ True 6.0
 ## Related materials
 
 - Before: [04 · Modules and packages](../04-modules-and-packages/overview.en.md)
-- Next: module 06 of the roadmap (Exceptions and context managers)
+- Next: [06 · Exceptions and context managers](../06-exceptions-and-context-managers/overview.en.md)
 - Deeper: module 17 of the roadmap (Data model and internals) — descriptors, `__slots__`, metaclasses
 - Analogues: [C#: OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md), [JavaScript: classes](../../../javascript/modules/06-classes/overview.en.md)
 - Principles: [SOLID](../../../software-design/modules/01-solid/overview.en.md)
