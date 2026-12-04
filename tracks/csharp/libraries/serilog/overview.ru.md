@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [serilog, logging, structured-logging, sinks, enrichers]
 versions: ".NET 11, C# 15; Serilog 4.4.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Serilog
@@ -68,3 +68,4 @@ Log.CloseAndFlush();
 - В других треках: [Python](../../../python/overview.ru.md) — `logging`, structlog
 - Рецепты и библиотеки: [Spectre.Console](../spectre-console/overview.ru.md)
 - [System design: наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
+- [Python: structlog](../../../python/libraries/structlog/overview.ru.md) — структурные логи в Python

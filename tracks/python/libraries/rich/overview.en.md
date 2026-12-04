@@ -85,3 +85,4 @@ Error: file a.txt not found
 - Recipe: a CLI application
 - Recipe: logging setup
 - Analogues: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.en.md)
+- [structlog](../structlog/overview.en.md) — structured logging

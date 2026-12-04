@@ -85,3 +85,4 @@ Error: file a.txt not found
 - Рецепт: CLI-приложение
 - Рецепт: настройка логирования
 - Аналоги: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.ru.md)
+- [structlog](../structlog/overview.ru.md) — структурное логирование
