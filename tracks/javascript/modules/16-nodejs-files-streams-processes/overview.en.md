@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [nodejs, fs, path, streams, backpressure, pipeline, child-process, process-env, buffer, parse-args]
 versions: "Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Node.js: files, streams, processes
@@ -81,3 +81,4 @@ console.log(JSON.stringify(await fsp.readFile(file, 'utf8')));
 - Analogues in other tracks: [Linux: files, processes and pipes](../../../linux/overview.en.md), [Python](../../../python/overview.en.md) (`pathlib`, `subprocess`), [C#: I/O](../../../csharp/overview.en.md)
 - [Linux 02 · Filesystem](../../../linux/modules/02-filesystem/overview.en.md)
 - [Linux 03 · Shell basics](../../../linux/modules/03-shell-basics/overview.en.md)
+- Python analogue: [Files and I/O](../../../python/modules/11-files-and-io/overview.en.md)

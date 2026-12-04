@@ -86,6 +86,6 @@ greet("Ann", punctuation="?")
 ## Связанные материалы
 
 - Раньше: [09 · Аннотации типов](../09-type-hints/overview.ru.md), [08 · Comprehensions и функциональный стиль](../08-comprehensions-and-functional/overview.ru.md)
-- Дальше: модуль 11 дорожной карты (Файлы и ввод-вывод)
+- Дальше: [11 · Файлы и ввод-вывод](../11-files-and-io/overview.ru.md)
 - Библиотека: tenacity — готовые декораторы повторов
 - Аналоги: [JavaScript: замыкания и функциональный стиль](../../../javascript/modules/10-closures-and-functional/overview.ru.md), [C#: делегаты, события, лямбды](../../../csharp/modules/09-delegates-events-lambdas/overview.ru.md)

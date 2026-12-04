@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Files and streams
@@ -56,3 +56,4 @@ string text = await File.ReadAllTextAsync("note.txt");
 
 - Prerequisites: [memory and GC](../12-memory-and-gc/overview.en.md), [async/await](../10-async-await/overview.en.md)
 - Alongside: [Span and Memory](../12a-span-and-memory/overview.en.md), [file upload](../../recipes/file-upload/overview.en.md)
+- Python analogue: [Files and I/O](../../../python/modules/11-files-and-io/overview.en.md)

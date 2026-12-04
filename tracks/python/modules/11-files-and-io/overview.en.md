@@ -1,0 +1,84 @@
+---
+title: "Files and I/O"
+lang: en
+track: python
+kind: module
+doc: overview
+slug: 11-files-and-io
+part: 2
+levels: [1, 2, 3, 4]
+tags: [files,io,pathlib,json,csv,encoding,serialization]
+versions: "Python 3.12+ (examples: 3.15)"
+status: draft
+updated: 2026-12-04
+---
+
+# Files and I/O
+
+🌐 [Русский](overview.ru.md) · **English**
+
+> Working with files and I/O in Python: `open` and modes, encodings, `pathlib`, the JSON, CSV and TOML formats, binary data, temporary files and reliable writes.
+
+## In short
+
+`open(path, mode, encoding=...)` returns a file object; inside `with` it is guaranteed to be closed. Text mode works with `str` and decodes bytes, binary mode (`"b"`) — with `bytes`. Paths are best built with `pathlib.Path`. For formats there are the standard modules `json`, `csv`, `tomllib`.
+
+## Key ideas
+
+- Always `with open(...)` and an explicit `encoding="utf-8"`.
+- Large files are read line by line or in blocks, not as a whole.
+- `pathlib.Path`: `/` for joining, `read_text`, `glob`, `mkdir(parents=True)`.
+- `json` for data, `csv` (with `newline=""`) for tables, `tomllib` for configs.
+- `io.StringIO`/`BytesIO` are in-memory files, handy for tests.
+- A reliable write goes through a temporary file and `os.replace`.
+
+## Minimal example
+
+```python
+import json
+from pathlib import Path
+
+config = {"name": "app", "port": 8080, "debug": True, "tags": ["api", "v2"], "owner": None}
+Path("config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")
+
+loaded = json.loads(Path("config.json").read_text(encoding="utf-8"))
+print(loaded == config, loaded["port"] + 1)
+print(Path("config.json").read_text(encoding="utf-8")[:40])
+print(json.dumps({"city": "Москва"}), json.dumps({"city": "Москва"}, ensure_ascii=False))
+```
+
+```text
+True 8081
+{
+  "name": "app",
+  "port": 8080,
+  "de
+{"city": "\u041c\u043e\u0441\u043a\u0432\u0430"} {"city": "Москва"}
+```
+
+## When to use and when not
+
+| Task | Tool |
+|---|---|
+| Configuration | TOML (`tomllib`) or environment variables |
+| Data exchange, APIs | JSON |
+| Tables for Excel and analytics | CSV or Parquet (module 21 of the roadmap (Data analysis)) |
+| Many records with queries | a database (module 20 of the roadmap (Databases)) |
+| Python objects between your own processes | `pickle` — only for trusted data |
+
+## Material levels
+
+| Level | What is inside |
+|---|---|
+| 1. Basic theory | open and modes, encodings, pathlib, reading and writing text, JSON, CSV, walking directories |
+| 2. Advanced theory | binary files, buffering, io.StringIO/BytesIO, tempfile, shutil, atomic writes, TOML, large files |
+| 3. Expert theory | reference, internals, gotchas, interview questions |
+| 4. Self-check | quiz and exercises |
+| 5. Runnable examples | not created yet — `/learn python 11-files-and-io level 5` |
+| 6. Tests | not created yet — `/learn python 11-files-and-io level 6` |
+
+## Related materials
+
+- Before: [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
+- Next: module 12 of the roadmap (Testing with pytest)
+- Analogues: [C#: files and streams](../../../csharp/modules/12b-files-and-streams/overview.en.md), [JavaScript: files, streams and processes in Node.js](../../../javascript/modules/16-nodejs-files-streams-processes/overview.en.md)

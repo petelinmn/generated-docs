@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Файлы и потоки
@@ -56,3 +56,4 @@ string text = await File.ReadAllTextAsync("note.txt");
 
 - Пререквизиты: [память и GC](../12-memory-and-gc/overview.ru.md), [async/await](../10-async-await/overview.ru.md)
 - Рядом: [Span и Memory](../12a-span-and-memory/overview.ru.md), [загрузка файлов](../../recipes/file-upload/overview.ru.md)
+- Аналог в Python: [Файлы и ввод-вывод](../../../python/modules/11-files-and-io/overview.ru.md)

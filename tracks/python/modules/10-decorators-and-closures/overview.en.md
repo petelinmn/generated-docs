@@ -86,6 +86,6 @@ greet("Ann", punctuation="?")
 ## Related materials
 
 - Before: [09 · Type hints](../09-type-hints/overview.en.md), [08 · Comprehensions and functional style](../08-comprehensions-and-functional/overview.en.md)
-- Next: module 11 of the roadmap (Files and I/O)
+- Next: [11 · Files and I/O](../11-files-and-io/overview.en.md)
 - Library: tenacity — ready-made retry decorators
 - Analogues: [JavaScript: closures and functional style](../../../javascript/modules/10-closures-and-functional/overview.en.md), [C#: delegates, events, lambdas](../../../csharp/modules/09-delegates-events-lambdas/overview.en.md)
