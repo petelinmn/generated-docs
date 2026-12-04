@@ -69,3 +69,4 @@ Log.CloseAndFlush();
 - Recipes and libraries: [Spectre.Console](../spectre-console/overview.en.md)
 - [System design: observability and SLOs](../../../system-design/modules/14-observability-and-slo/overview.en.md)
 - [Python: structlog](../../../python/libraries/structlog/overview.en.md) — structured logs in Python
+Analogue in JavaScript: [Pino](../../../javascript/libraries/pino/overview.en.md)

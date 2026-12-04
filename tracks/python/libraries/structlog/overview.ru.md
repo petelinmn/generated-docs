@@ -85,3 +85,4 @@ request_log.warning("slow_request", ms=1200)
 - Рецепт: настройка логирования
 - Аналоги: [C#: Serilog](../../../csharp/libraries/serilog/overview.ru.md)
 - [Рецепт: настройка логирования](../../recipes/logging-setup/overview.ru.md)
+Аналог в JavaScript: [Pino](../../../javascript/libraries/pino/overview.ru.md)

@@ -69,3 +69,4 @@ Log.CloseAndFlush();
 - Рецепты и библиотеки: [Spectre.Console](../spectre-console/overview.ru.md)
 - [System design: наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
 - [Python: structlog](../../../python/libraries/structlog/overview.ru.md) — структурные логи в Python
+Аналог в JavaScript: [Pino](../../../javascript/libraries/pino/overview.ru.md)
