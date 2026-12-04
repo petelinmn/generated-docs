@@ -82,3 +82,4 @@ console.log(JSON.stringify(await fsp.readFile(file, 'utf8')));
 - [Linux 02 · Filesystem](../../../linux/modules/02-filesystem/overview.en.md)
 - [Linux 03 · Shell basics](../../../linux/modules/03-shell-basics/overview.en.md)
 - Python analogue: [Files and I/O](../../../python/modules/11-files-and-io/overview.en.md)
+- Next: [19 · Performance and memory](../19-performance-and-memory/overview.en.md)

@@ -74,3 +74,4 @@ set lookup faster than list: True
 - Раньше: [15 · Потоки и процессы](../15-concurrency/overview.ru.md), [17 · Модель данных и внутренности](../17-data-model-internals/overview.ru.md)
 - Дальше: [21 · Анализ данных](../21-data-analysis/overview.ru.md)
 - Аналоги: [C#: производительность](../../../csharp/modules/19-performance/overview.ru.md)
+- Аналог в JavaScript: [Производительность и память](../../../javascript/modules/19-performance-and-memory/overview.ru.md)

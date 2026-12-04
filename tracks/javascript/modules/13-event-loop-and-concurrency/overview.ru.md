@@ -84,3 +84,4 @@ console.log('2 sync');
 - [Производительность рендера в React](../../../react/modules/11-performance/overview.ru.md)
 - Аналог в Python: [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 - Аналог в Python: [Потоки и процессы](../../../python/modules/15-concurrency/overview.ru.md)
+- Дальше: [19 · Производительность и память](../19-performance-and-memory/overview.ru.md)

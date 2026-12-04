@@ -81,3 +81,4 @@ show();
 - [14 · Ошибки и отладка](../../modules/14-errors-and-debugging/overview.ru.md)
 - [13 · Event loop и конкурентность](../../modules/13-event-loop-and-concurrency/overview.ru.md)
 - Аналоги: [Python: structlog](../../../python/libraries/structlog/overview.ru.md), [C#: Serilog](../../../csharp/libraries/serilog/overview.ru.md)
+- [19 · Производительность и память](../../modules/19-performance-and-memory/overview.ru.md)

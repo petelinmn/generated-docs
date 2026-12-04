@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [proxy, reflect, symbol, well-known-symbols, tagged-template, weak-ref, property-descriptor, metaprogramming]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Метапрограммирование
@@ -80,3 +80,4 @@ get a
 - Пререквизиты: [05 · Объекты и прототипы](../05-objects-and-prototypes/overview.ru.md), [06 · Классы](../06-classes/overview.ru.md), [11 · Итераторы и генераторы](../11-iterators-and-generators/overview.ru.md)
 - Дальше: модуль 19 · Производительность и память (в [дорожной карте](../../overview.ru.md))
 - Аналоги в других треках: [C#: отражение и генераторы кода](../../../csharp/modules/20-reflection-and-source-generators/overview.ru.md), [Python](../../../python/overview.ru.md) (магические методы, метаклассы)
+- Дальше: [19 · Производительность и память](../19-performance-and-memory/overview.ru.md)

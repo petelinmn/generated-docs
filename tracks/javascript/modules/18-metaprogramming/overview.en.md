@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [proxy, reflect, symbol, well-known-symbols, tagged-template, weak-ref, property-descriptor, metaprogramming]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Metaprogramming
@@ -80,3 +80,4 @@ Reading the property went through the `get` trap.
 - Prerequisites: [05 · Objects and prototypes](../05-objects-and-prototypes/overview.en.md), [06 · Classes](../06-classes/overview.en.md), [11 · Iterators and generators](../11-iterators-and-generators/overview.en.md)
 - Next: module 19 · Performance and memory (in the [roadmap](../../overview.en.md))
 - Analogues in other tracks: [C#: reflection and source generators](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md), [Python](../../../python/overview.en.md) (magic methods, metaclasses)
+- Next: [19 · Performance and memory](../19-performance-and-memory/overview.en.md)

@@ -74,3 +74,4 @@ set lookup faster than list: True
 - Before: [15 · Threads and processes](../15-concurrency/overview.en.md), [17 · Data model and internals](../17-data-model-internals/overview.en.md)
 - Next: [21 · Data analysis](../21-data-analysis/overview.en.md)
 - Analogues: [C#: performance](../../../csharp/modules/19-performance/overview.en.md)
+- JavaScript analogue: [Performance and memory](../../../javascript/modules/19-performance-and-memory/overview.en.md)

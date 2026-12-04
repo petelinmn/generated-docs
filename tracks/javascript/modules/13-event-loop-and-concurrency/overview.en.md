@@ -84,3 +84,4 @@ First all the synchronous code, then microtasks, then the timer.
 - [Rendering performance in React](../../../react/modules/11-performance/overview.en.md)
 - Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)
 - Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)
+- Next: [19 · Performance and memory](../19-performance-and-memory/overview.en.md)
