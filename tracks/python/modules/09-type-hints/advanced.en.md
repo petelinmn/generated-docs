@@ -407,7 +407,7 @@ python_version = "3.12"
 ## Related materials
 
 - Basic theory · Expert theory
-- module 10 of the roadmap (Decorators and closures) — typing decorators
+- [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md) — typing decorators
 - pydantic
 
 ## Sources

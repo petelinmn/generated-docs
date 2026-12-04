@@ -38,7 +38,7 @@ updated: 2026-12-04
 | `partial`, `partialmethod` | зафиксировать аргументы |
 | `reduce` | свёртка |
 | `cache`, `lru_cache`, `cached_property` | мемоизация |
-| `wraps`, `update_wrapper` | метаданные обёрток (модуль 10 дорожной карты (Декораторы и замыкания)) |
+| `wraps`, `update_wrapper` | метаданные обёрток ([10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md)) |
 | `singledispatch`, `singledispatchmethod` | диспетчеризация по типу |
 | `total_ordering` | достроить операторы сравнения |
 | `cmp_to_key` | старый компаратор → `key` |

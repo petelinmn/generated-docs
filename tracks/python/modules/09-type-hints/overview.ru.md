@@ -75,6 +75,6 @@ Found 1 error in 1 file (checked 1 source file)
 ## Связанные материалы
 
 - Раньше: [08 · Comprehensions и функциональный стиль](../08-comprehensions-and-functional/overview.ru.md)
-- Дальше: модуль 10 дорожной карты (Декораторы и замыкания)
+- Дальше: [10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md)
 - Библиотека: pydantic — проверка типов во время выполнения
 - Аналоги: [TypeScript](../../../typescript/overview.ru.md), [C#: обобщения и коллекции](../../../csharp/modules/06-collections-and-generics/overview.ru.md)

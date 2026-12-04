@@ -38,7 +38,7 @@ Builds on the basics and advanced theory. The examples were run on Python 3.15.2
 | `partial`, `partialmethod` | fix arguments |
 | `reduce` | a fold |
 | `cache`, `lru_cache`, `cached_property` | memoization |
-| `wraps`, `update_wrapper` | wrapper metadata (module 10 of the roadmap (Decorators and closures)) |
+| `wraps`, `update_wrapper` | wrapper metadata ([10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)) |
 | `singledispatch`, `singledispatchmethod` | dispatch by type |
 | `total_ordering` | complete the comparison operators |
 | `cmp_to_key` | an old comparator → `key` |

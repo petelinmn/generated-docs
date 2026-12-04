@@ -82,3 +82,4 @@ Every call of `makeCounter` has its own variable `n`.
 - [Stale values in React effects](../../../react/modules/06-effects/overview.en.md)
 - [Custom hooks in React](../../../react/modules/09-custom-hooks/overview.en.md)
 - Python analogue: [Comprehensions and functional style](../../../python/modules/08-comprehensions-and-functional/overview.en.md)
+- Python analogue: [Decorators and closures](../../../python/modules/10-decorators-and-closures/overview.en.md)

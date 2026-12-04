@@ -76,5 +76,5 @@ print(signs)
 ## Related materials
 
 - Before: [07 · Iterators and generators](../07-iterators-and-generators/overview.en.md)
-- Next: [09 · Type hints](../09-type-hints/overview.en.md), module 10 of the roadmap (Decorators and closures)
+- Next: [09 · Type hints](../09-type-hints/overview.en.md), [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
 - Analogues: [C#: LINQ](../../../csharp/modules/07-linq/overview.en.md), [C#: delegates and lambdas](../../../csharp/modules/09-delegates-events-lambdas/overview.en.md), [JavaScript: closures and functional style](../../../javascript/modules/10-closures-and-functional/overview.en.md)

@@ -204,7 +204,7 @@ hello-big-world
 21
 ```
 
-Composition and function factories are built on **closures** — a function remembers the variables of the environment where it was created. In detail — in module 10 of the roadmap (Decorators and closures).
+Composition and function factories are built on **closures** — a function remembers the variables of the environment where it was created. In detail — in [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md).
 
 ## singledispatch
 
@@ -243,7 +243,7 @@ int 5 | list of 2 | something: 1.5
 ## Related materials
 
 - Basic theory · Expert theory
-- module 10 of the roadmap (Decorators and closures)
+- [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
 - module 18 of the roadmap (Performance)
 
 ## Sources

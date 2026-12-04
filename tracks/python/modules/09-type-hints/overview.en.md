@@ -75,6 +75,6 @@ Found 1 error in 1 file (checked 1 source file)
 ## Related materials
 
 - Before: [08 · Comprehensions and functional style](../08-comprehensions-and-functional/overview.en.md)
-- Next: module 10 of the roadmap (Decorators and closures)
+- Next: [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
 - Library: pydantic — type validation at runtime
 - Analogues: [TypeScript](../../../typescript/overview.en.md), [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
