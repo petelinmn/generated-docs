@@ -79,3 +79,4 @@ jobs:
 - Образы в CI: [Docker: реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - Доставка в кластер: [Kubernetes: GitOps и Argo CD](../../../kubernetes/modules/20-gitops/overview.ru.md)
 - Скрипты шагов: [Linux: Bash-скрипты](../../../linux/modules/09-bash-scripting/overview.ru.md)
+- Метрики DORA и диагностика конвейера: [18 · Метрики и диагностика](../18-metrics-and-troubleshooting/overview.ru.md)

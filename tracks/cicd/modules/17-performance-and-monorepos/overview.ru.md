@@ -72,4 +72,4 @@ ci-ok:
 
 - Раньше: [04 · Сборка и тесты](../04-build-and-test/overview.ru.md), [05 · Синтаксис workflow](../05-workflow-syntax/overview.ru.md), [16 · Self-hosted раннеры](../16-self-hosted-runners/overview.ru.md)
 - Git: [02 · Git-процессы](../02-git-workflows/overview.ru.md) — монорепозиторий или много репозиториев
-- Дальше: модуль 18 дорожной карты — метрики и диагностика
+- Дальше: [18 · Метрики и диагностика](../18-metrics-and-troubleshooting/overview.ru.md)

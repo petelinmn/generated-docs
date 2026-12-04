@@ -79,3 +79,4 @@ Details are in the [basic theory](basics.en.md).
 - Images in CI: [Docker: registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
 - Delivery to a cluster: [Kubernetes: GitOps and Argo CD](../../../kubernetes/modules/20-gitops/overview.en.md)
 - Step scripts: [Linux: Bash scripting](../../../linux/modules/09-bash-scripting/overview.en.md)
+- DORA metrics and pipeline troubleshooting: [18 · Metrics and troubleshooting](../18-metrics-and-troubleshooting/overview.en.md)

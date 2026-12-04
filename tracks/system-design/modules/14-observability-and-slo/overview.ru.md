@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, observability, distributed-tracing, metrics, slo, histogram, sampling]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Telemetry 11.0.1"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Наблюдаемость и SLO
@@ -62,3 +62,4 @@ _orders.Add(1, outcome);
 - В других треках: [наблюдаемость в .NET](../../../csharp/modules/22-observability/overview.ru.md), [наблюдаемость в Kubernetes](../../../kubernetes/modules/16-observability/overview.ru.md), [Serilog](../../../csharp/libraries/serilog/overview.ru.md)
 - [Производительность запросов в PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.ru.md)
 - [Эксплуатация PostgreSQL](../../../postgresql/modules/14-operations/overview.ru.md)
+- CI/CD: [18 · Метрики и диагностика](../../../cicd/modules/18-metrics-and-troubleshooting/overview.ru.md) — метрики DORA и наблюдаемость конвейера

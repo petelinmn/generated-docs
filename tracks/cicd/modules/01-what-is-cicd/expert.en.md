@@ -52,7 +52,7 @@ Builds on the [basics](basics.en.md) and [advanced theory](advanced.en.md). The 
 | Change failure rate | share of releases that caused a failure |
 | Time to restore | time to recover from a failure |
 
-Details are in module 18 of the roadmap.
+These are the classic "four keys"; since 2024 DORA uses five metrics — the deployment rework rate was added. Details are in [18 · Metrics and troubleshooting](../18-metrics-and-troubleshooting/basics.en.md#dora-metrics).
 
 ## Internals
 
