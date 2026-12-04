@@ -83,6 +83,6 @@ elapsed ≈ 0.3s
 ## Связанные материалы
 
 - Раньше: [13 · Продвинутое тестирование](../13-testing-advanced/overview.ru.md), [07 · Итераторы и генераторы](../07-iterators-and-generators/overview.ru.md)
-- Дальше: [15 · Потоки и процессы](../15-concurrency/overview.ru.md), модуль 19 дорожной карты (FastAPI)
+- Дальше: [15 · Потоки и процессы](../15-concurrency/overview.ru.md), [19 · Веб на FastAPI](../19-web-fastapi/overview.ru.md)
 - Рецепт: асинхронный скрапер
 - Аналоги: [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/overview.ru.md), [JavaScript: цикл событий](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)

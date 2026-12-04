@@ -345,7 +345,7 @@ async def main(urls: list[str]) -> None:
 
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - Рецепт: асинхронный скрапер
-- модуль 19 дорожной карты (FastAPI)
+- [19 · Веб на FastAPI](../19-web-fastapi/overview.ru.md)
 
 ## Источники
 
