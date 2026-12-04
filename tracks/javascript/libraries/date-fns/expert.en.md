@@ -120,7 +120,7 @@ A date-only string is parsed by `new Date` as UTC midnight and by `parseISO` as 
 
 The first counts full 24-hour spans, the second — changes of calendar day: 23:00 and 01:00 of the next day — 0 versus 1.
 
-→ [basics](basics.en.md#comparing-and-differences)
+→ [basics](basics.en.md#adding-and-subtracting)
 
 </details>
 
@@ -136,7 +136,7 @@ The last day of February (28 or 29): the day of month is clamped to the month's 
 
 `YYYY` and `DD` are the week-year and day-of-year tokens; date-fns forbids using them by mistake: use `yyyy` and `dd`.
 
-→ [advanced](advanced.en.md#format-tokens)
+→ [advanced](basics.en.md#format-tokens)
 
 </details>
 
