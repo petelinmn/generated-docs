@@ -231,7 +231,7 @@ asyncio.run(main())
 ['6e340b9c', '4bf5122f', 'dbc1b4c9'] 0.2s
 ```
 
-`asyncio.to_thread(func, *args)` runs a blocking function in a thread pool without stopping the event loop. For CPU-heavy code — `loop.run_in_executor(ProcessPoolExecutor(), ...)` (module 15 of the roadmap (Threads and processes)).
+`asyncio.to_thread(func, *args)` runs a blocking function in a thread pool without stopping the event loop. For CPU-heavy code — `loop.run_in_executor(ProcessPoolExecutor(), ...)` ([15 · Threads and processes](../15-concurrency/overview.en.md)).
 
 ## Async iterators and context managers
 

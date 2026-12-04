@@ -47,7 +47,7 @@ asyncio.run(main())
 elapsed ≈ 0.3s
 ```
 
-Three "requests" of 0.3 s each took about 0.3 s: while one waits, the others run. This is **concurrency** — tasks interleave in one thread. **Parallelism** — simultaneous execution on different cores — is provided by module 15 of the roadmap (Threads and processes).
+Three "requests" of 0.3 s each took about 0.3 s: while one waits, the others run. This is **concurrency** — tasks interleave in one thread. **Parallelism** — simultaneous execution on different cores — is provided by [15 · Threads and processes](../15-concurrency/overview.en.md).
 
 | | asyncio | Threads | Processes |
 |---|---|---|---|

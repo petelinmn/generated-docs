@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-When a program waits for the network or disk, the CPU sits idle. asyncio lets other tasks run meanwhile: a coroutine reaches the `await` of a slow operation, hands control to the **event loop**, and the loop switches to a ready task. Hundreds of network requests run concurrently in one thread. asyncio does not speed up computation — that needs processes (module 15 of the roadmap (Threads and processes)).
+When a program waits for the network or disk, the CPU sits idle. asyncio lets other tasks run meanwhile: a coroutine reaches the `await` of a slow operation, hands control to the **event loop**, and the loop switches to a ready task. Hundreds of network requests run concurrently in one thread. asyncio does not speed up computation — that needs processes ([15 · Threads and processes](../15-concurrency/overview.en.md)).
 
 ## Key ideas
 
@@ -83,6 +83,6 @@ elapsed ≈ 0.3s
 ## Related materials
 
 - Before: [13 · Advanced testing](../13-testing-advanced/overview.en.md), [07 · Iterators and generators](../07-iterators-and-generators/overview.en.md)
-- Next: module 15 of the roadmap (Threads and processes), module 19 of the roadmap (FastAPI)
+- Next: [15 · Threads and processes](../15-concurrency/overview.en.md), module 19 of the roadmap (FastAPI)
 - Recipe: an async scraper
 - Analogues: [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md), [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/overview.en.md), [JavaScript: the event loop](../../../javascript/modules/13-event-loop-and-concurrency/overview.en.md)

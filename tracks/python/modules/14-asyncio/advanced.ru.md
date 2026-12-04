@@ -231,7 +231,7 @@ asyncio.run(main())
 ['6e340b9c', '4bf5122f', 'dbc1b4c9'] 0.2s
 ```
 
-`asyncio.to_thread(func, *args)` выполняет блокирующую функцию в пуле потоков, не останавливая цикл событий. Для CPU-тяжёлого кода — `loop.run_in_executor(ProcessPoolExecutor(), ...)` (модуль 15 дорожной карты (Потоки и процессы)).
+`asyncio.to_thread(func, *args)` выполняет блокирующую функцию в пуле потоков, не останавливая цикл событий. Для CPU-тяжёлого кода — `loop.run_in_executor(ProcessPoolExecutor(), ...)` ([15 · Потоки и процессы](../15-concurrency/overview.ru.md)).
 
 ## Асинхронные итераторы и контекстные менеджеры
 

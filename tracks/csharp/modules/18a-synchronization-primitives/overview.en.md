@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Synchronization primitives
@@ -60,3 +60,4 @@ finally { semaphore.Release(); }
 - Prerequisites: [async/await](../10-async-await/overview.en.md), [concurrency](../18-concurrency/overview.en.md)
 - Next: [performance](../19-performance/overview.en.md)
 - Alongside: [background jobs](../../recipes/background-jobs/overview.en.md), [rate limiting](../../recipes/rate-limiting/overview.en.md)
+- Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)

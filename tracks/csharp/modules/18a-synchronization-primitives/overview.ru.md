@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Примитивы синхронизации
@@ -60,3 +60,4 @@ finally { semaphore.Release(); }
 - Пререквизиты: [async/await](../10-async-await/overview.ru.md), [многопоточность](../18-concurrency/overview.ru.md)
 - Дальше: [производительность](../19-performance/overview.ru.md)
 - Рядом: [фоновые задачи](../../recipes/background-jobs/overview.ru.md), [ограничение запросов](../../recipes/rate-limiting/overview.ru.md)
+- Аналог в Python: [Потоки и процессы](../../../python/modules/15-concurrency/overview.ru.md)
