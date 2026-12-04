@@ -71,3 +71,4 @@ var result = new UserValidator().Validate(user);
 - Рядом: [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.ru.md), [16 · Юнит-тестирование](../../modules/16-testing-unit/overview.ru.md), [Mapperly](../mapperly/overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) — Pydantic
 - Аналог в Python: [Pydantic](../../../python/libraries/pydantic/overview.ru.md)
+Аналог в JavaScript: [Zod](../../../javascript/libraries/zod/overview.ru.md)
