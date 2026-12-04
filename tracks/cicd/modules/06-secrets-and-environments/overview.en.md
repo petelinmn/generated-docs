@@ -86,5 +86,6 @@ Details are in the [basic theory](basics.en.md).
 ## Related materials
 
 - Before: [05 · Workflow syntax](../05-workflow-syntax/overview.en.md)
+- Next: [07 · Reuse](../07-reusable-workflows-and-actions/overview.en.md)
 - Secrets in a cluster: [Kubernetes: ConfigMap and Secret](../../../kubernetes/modules/07-config-and-secrets/overview.en.md)
 - Container configuration: [Docker: runtime configuration](../../../docker/modules/10-runtime-configuration/overview.en.md)

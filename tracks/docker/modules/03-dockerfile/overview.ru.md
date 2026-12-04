@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,dockerfile,build-cache,entrypoint,cmd,dockerignore,pid1]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Dockerfile
@@ -83,3 +83,4 @@ changed
 - Продвинутая сборка: [07 · Многоэтапная сборка и BuildKit](../07-multi-stage-and-buildkit/overview.ru.md)
 - Основа: [Linux: пакеты](../../../linux/modules/07-packages/overview.ru.md)
 - Скрипты: [Linux: Bash-скрипты](../../../linux/modules/09-bash-scripting/overview.ru.md)
+- Docker action в CI: [CI/CD · 07 Переиспользование](../../../cicd/modules/07-reusable-workflows-and-actions/overview.ru.md)
