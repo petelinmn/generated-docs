@@ -102,3 +102,4 @@ https://api.example.com/search?q=python&page=2 {'q': 'python', 'page': '2'}
 - Recipe: an async scraper
 - Analogues: [C#: Refit — a typed HTTP client](../../../csharp/libraries/refit/overview.en.md)
 - [tenacity](../tenacity/overview.en.md) — retrying requests
+- [Beautiful Soup](../beautifulsoup/overview.en.md) — parsing the fetched HTML

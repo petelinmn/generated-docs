@@ -102,3 +102,4 @@ https://api.example.com/search?q=python&page=2 {'q': 'python', 'page': '2'}
 - Рецепт: асинхронный парсер
 - Аналоги: [C#: Refit — типизированный HTTP-клиент](../../../csharp/libraries/refit/overview.ru.md)
 - [tenacity](../tenacity/overview.ru.md) — повторы запросов
+- [Beautiful Soup](../beautifulsoup/overview.ru.md) — разбор загруженного HTML
