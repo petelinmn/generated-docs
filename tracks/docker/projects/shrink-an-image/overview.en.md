@@ -51,112 +51,21 @@ Each step is a separate Dockerfile version with a tag, so sizes are compared on 
 
 ## Stages
 
-1. Д
-2. о
-3. б
-4. а
-5. в
-6. ь
-7. т
-8. е
-9.  
-10. `
-11. .
-12. d
-13. o
-14. c
-15. k
-16. e
-17. r
-18. i
-19. g
-20. n
-21. o
-22. r
-23. e
-24. `
-25.  
-26. и
-27.  
-28. п
-29. о
-30. м
-31. е
-32. н
-33. я
-34. й
-35. т
-36. е
-37.  
-38. п
-39. о
-40. р
-41. я
-42. д
-43. о
-44. к
-45.  
-46. с
-47. л
-48. о
-49. ё
-50. в
-51. .
+1. Build the original image and record the size.
+2. Add `.dockerignore` and change the layer order.
+3. Clean the cache in the same layer.
+4. Switch to multi-stage.
+5. Change the base image and check that it works.
+6. Run as non-root.
+7. Extra: scanner, layer analysis.
+8. A final table and a conclusion.
 
 ## Definition of done
 
-- П
-- р
-- и
-- л
-- о
-- ж
-- е
-- н
-- и
-- е
--  
-- з
-- а
-- п
-- у
-- с
-- к
-- а
-- е
-- т
-- с
-- я
--  
-- и
--  
-- о
-- т
-- в
-- е
-- ч
-- а
-- е
-- т
--  
-- в
--  
-- и
-- т
-- о
-- г
-- о
-- в
-- о
-- м
--  
-- о
-- б
-- р
-- а
-- з
-- е
-- .
+- The final image is noticeably smaller than the original; the numbers in the table were measured.
+- The application starts and responds in the final image.
+- The container process is not root.
+- All images use the `learn/` prefix, extras are removed.
 
 ## Hints
 

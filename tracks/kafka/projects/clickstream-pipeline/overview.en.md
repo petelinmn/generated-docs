@@ -50,83 +50,21 @@ The aggregate by the key "page + minute" is updated idempotently: replaying the 
 
 ## Stages
 
-1. Г
-2. е
-3. н
-4. е
-5. р
-6. а
-7. т
-8. о
-9. р
-10.  
-11. с
-12.  
-13. к
-14. л
-15. ю
-16. ч
-17. о
-18. м
-19. .
+1. Bring up the broker and create the topics.
+2. A generator with a key.
+3. A simple consumer that prints events.
+4. A filter and a per-minute aggregate.
+5. Publishing the result to the second topic.
+6. Two instances and rebalancing.
+7. Extra: late events, dead-letter.
+8. Measure lag and write conclusions in the README.
 
 ## Definition of done
 
-- П
-- е
-- р
-- е
-- з
-- а
-- п
-- у
-- с
-- к
--  
-- о
-- б
-- р
-- а
-- б
-- о
-- т
-- ч
-- и
-- к
-- а
--  
-- н
-- е
--  
-- т
-- е
-- р
-- я
-- е
-- т
--  
-- и
--  
-- н
-- е
--  
-- у
-- д
-- в
-- а
-- и
-- в
-- а
-- е
-- т
--  
-- д
-- а
-- н
-- н
-- ы
-- е
-- .
+- The sum of aggregates equals the number of accepted events.
+- Restarting the processor neither loses nor doubles data.
+- Stopping one of two instances does not stop processing.
+- `learn-*` containers and topics are removed after the work.
 
 ## Hints
 

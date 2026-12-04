@@ -53,111 +53,20 @@ The Claude client is created in one place and passed to handlers so it is easy t
 
 ## Stages
 
-1. `
-2. /
-3. s
-4. u
-5. m
-6. m
-7. a
-8. r
-9. i
-10. z
-11. e
-12. `
-13.  
-14. б
-15. е
-16. з
-17.  
-18. п
-19. о
-20. т
-21. о
-22. к
-23. а
-24. ,
-25.  
-26. з
-27. а
-28. т
-29. е
-30. м
-31.  
-32. —
-33.  
-34. с
-35.  
-36. п
-37. о
-38. т
-39. о
-40. к
-41. о
-42. м
-43. .
+1. The service skeleton and settings from the environment.
+2. `/summarize` without streaming, then with streaming.
+3. `/extract` with a schema and result validation.
+4. Error handling and retries.
+5. Tests with a client stub.
+6. Extra: caching, token accounting, limits.
+7. A README with request examples.
 
 ## Definition of done
 
-- Н
-- е
-- в
-- а
-- л
-- и
-- д
-- н
-- ы
-- й
--  
-- о
-- т
-- в
-- е
-- т
--  
-- м
-- о
-- д
-- е
-- л
-- и
--  
-- н
-- е
--  
-- д
-- о
-- х
-- о
-- д
-- и
-- т
--  
-- д
-- о
--  
-- к
-- л
-- и
-- е
-- н
-- т
-- а
--  
-- к
-- а
-- к
--  
-- у
-- с
-- п
-- е
-- ш
-- н
-- ы
-- й
-- .
+- Tests pass without a key and without the network.
+- An invalid model response does not reach the client as a success.
+- The key does not get into the code or the logs.
+- A streamed response closes correctly when the client disconnects.
 
 ## Hints
 

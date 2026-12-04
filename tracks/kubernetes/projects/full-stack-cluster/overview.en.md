@@ -53,124 +53,21 @@ Everything except the cluster itself is installed from Git, so recreating the cl
 
 ## Stages
 
-1. Н
-2. а
-3. с
-4. т
-5. р
-6. о
-7. й
-8. т
-9. е
-10.  
-11. G
-12. a
-13. t
-14. e
-15. w
-16. a
-17. y
-18.  
-19. A
-20. P
-21. I
-22.  
-23. и
-24.  
-25. м
-26. а
-27. р
-28. ш
-29. р
-30. у
-31. т
-32. ы
-33. .
+1. Create the cluster and the application.
+2. Set up Gateway API and routes.
+3. Connect monitoring, a dashboard and an alert.
+4. Describe the state in Git and connect a GitOps controller.
+5. Add RBAC, NetworkPolicy and Pod Security.
+6. Check each protection with a negative test.
+7. Extra: TLS, autoscaling.
+8. Delete the `learn-*` cluster.
 
 ## Definition of done
 
-- З
-- а
-- п
-- р
-- е
-- щ
-- ё
-- н
-- н
-- ы
-- й
--  
-- т
-- р
-- а
-- ф
-- и
-- к
--  
-- м
-- е
-- ж
-- д
-- у
--  
-- с
-- е
-- р
-- в
-- и
-- с
-- а
-- м
-- и
--  
-- д
-- е
-- й
-- с
-- т
-- в
-- и
-- т
-- е
-- л
-- ь
-- н
-- о
--  
-- б
-- л
-- о
-- к
-- и
-- р
-- у
-- е
-- т
-- с
-- я
--  
-- (
-- п
-- р
-- о
-- в
-- е
-- р
-- е
-- н
-- о
--  
-- з
-- а
-- п
-- р
-- о
-- с
-- о
-- м
-- )
-- .
+- A manifest change in Git appears in the cluster without manual apply.
+- Forbidden traffic between services is really blocked (verified by a request).
+- The alert fires in the test scenario.
+- Only the `learn-*` cluster is affected.
 
 ## Hints
 

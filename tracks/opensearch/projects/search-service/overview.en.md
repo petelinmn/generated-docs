@@ -52,103 +52,21 @@ The index is created under a new name and switched by an alias so the schema can
 
 ## Stages
 
-1. И
-2. н
-3. д
-4. е
-5. к
-6. с
-7. а
-8. т
-9. о
-10. р
-11.  
-12. с
-13.  
-14. b
-15. u
-16. l
-17. k
-18.  
-19. и
-20.  
-21. и
-22. д
-23. е
-24. м
-25. п
-26. о
-27. т
-28. е
-29. н
-30. т
-31. н
-32. о
-33. с
-34. т
-35. ь
-36. ю
-37. .
+1. Bring up the node and create the mapping.
+2. An indexer with bulk and idempotency.
+3. Basic search.
+4. Filters, pagination, facets.
+5. A check query set and a measurement.
+6. Tune the weights and measure again.
+7. Extra: suggestions, an alias.
+8. Stop the `learn-*` container.
 
 ## Definition of done
 
-- П
-- о
-- и
-- с
-- к
--  
-- у
-- с
-- т
-- о
-- й
-- ч
-- и
-- в
--  
-- к
--  
-- о
-- п
-- е
-- ч
-- а
-- т
-- к
-- а
-- м
--  
-- в
--  
-- п
-- р
-- е
-- д
-- е
-- л
-- а
-- х
--  
-- в
-- ы
-- б
-- р
-- а
-- н
-- н
-- ы
-- х
--  
-- н
-- а
-- с
-- т
-- р
-- о
-- е
-- к
-- .
+- Reindexing does not change the number of documents.
+- Search tolerates typos within the chosen settings.
+- For the check query set the hit rate grew after tuning (measurements in the README).
+- Tests that need the node are skipped without `localhost:9200`.
 
 ## Hints
 

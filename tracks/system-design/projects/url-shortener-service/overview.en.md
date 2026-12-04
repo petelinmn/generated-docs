@@ -54,116 +54,21 @@ The learning measurement compares options on a single machine, so relative numbe
 
 ## Stages
 
-1. О
-2. д
-3. и
-4. н
-5.  
-6. э
-7. к
-8. з
-9. е
-10. м
-11. п
-12. л
-13. я
-14. р
-15.  
-16. с
-17.  
-18. х
-19. р
-20. а
-21. н
-22. и
-23. л
-24. и
-25. щ
-26. е
-27. м
-28.  
-29. б
-30. е
-31. з
-32.  
-33. к
-34. э
-35. ш
-36. а
-37. .
+1. Go back to the design from the learning walkthrough and write down the load assumptions.
+2. One instance with storage and no cache.
+3. Code generation and collision tests.
+4. A cache and measuring its effect.
+5. Several instances and a balancer.
+6. A load test and a table of measurements.
+7. Extra: limits, lifetime, asynchronous counters.
+8. Conclusions: what became the bottleneck.
 
 ## Definition of done
 
-- К
-- э
-- ш
--  
-- у
-- м
-- е
-- н
-- ь
-- ш
-- а
-- е
-- т
--  
-- з
-- а
-- д
-- е
-- р
-- ж
-- к
-- у
--  
-- ч
-- т
-- е
-- н
-- и
-- я
-- ,
--  
-- а
--  
-- т
-- а
-- б
-- л
-- и
-- ц
-- а
--  
-- з
-- а
-- м
-- е
-- р
-- о
-- в
--  
-- п
-- о
-- к
-- а
-- з
-- ы
-- в
-- а
-- е
-- т
--  
-- н
-- а
-- с
-- к
-- о
-- л
-- ь
-- к
-- о
-- .
+- Two simultaneous create requests do not get the same code.
+- The cache reduces read latency and the measurement table shows by how much.
+- Stopping one instance does not stop service.
+- Tests are deterministic; the network is loopback only.
 
 ## Hints
 

@@ -52,68 +52,21 @@ Verify each security change from a second window: do not close the current SSH s
 
 ## Stages
 
-1. П
-2. о
-3. л
-4. ь
-5. з
-6. о
-7. в
-8. а
-9. т
-10. е
-11. л
-12. ь
-13.  
-14. и
-15.  
-16. S
-17. S
-18. H
-19. -
-20. к
-21. л
-22. ю
-23. ч
-24. .
+1. Create a clean environment.
+2. A user and an SSH key.
+3. Harden SSH and check login.
+4. The firewall.
+5. The service and its unit file.
+6. A backup and a timer, a restore check.
+7. The health script.
+8. Extra: fail2ban, updates.
 
 ## Definition of done
 
-- И
-- з
-- в
-- н
-- е
--  
-- д
-- о
-- с
-- т
-- у
-- п
-- н
-- ы
--  
-- т
-- о
-- л
-- ь
-- к
-- о
--  
-- н
-- у
-- ж
-- н
-- ы
-- е
--  
-- п
-- о
-- р
-- т
-- ы
-- .
+- Password and root login are impossible.
+- Only the needed ports are reachable from outside.
+- The service comes up after a reboot and after a crash.
+- Data was restored from a backup.
 
 ## Hints
 

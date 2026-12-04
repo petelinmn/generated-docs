@@ -51,106 +51,21 @@ The target directory is a parameter (default `$HOME`) so the script can be teste
 
 ## Stages
 
-1. К
-2. а
-3. р
-4. к
-5. а
-6. с
-7.  
-8. `
-9. i
-10. n
-11. s
-12. t
-13. a
-14. l
-15. l
-16. .
-17. s
-18. h
-19. `
-20.  
-21. и
-22.  
-23. п
-24. а
-25. р
-26. а
-27. м
-28. е
-29. т
-30. р
-31.  
-32. ц
-33. е
-34. л
-35. е
-36. в
-37. о
-38. г
-39. о
-40.  
-41. к
-42. а
-43. т
-44. а
-45. л
-46. о
-47. г
-48. а
-49. .
+1. Choose what to include and remove secrets.
+2. The `install.sh` skeleton and a target directory parameter.
+3. Creating links and `.bak` copies.
+4. Idempotency.
+5. `--dry-run`.
+6. shellcheck and bats tests.
+7. Extra: profiles, uninstall.
+8. A README.
 
 ## Definition of done
 
-- `
-- s
-- h
-- e
-- l
-- l
-- c
-- h
-- e
-- c
-- k
-- `
--  
-- б
-- е
-- з
--  
-- з
-- а
-- м
-- е
-- ч
-- а
-- н
-- и
-- й
-- ,
--  
-- т
-- е
-- с
-- т
-- ы
--  
-- b
-- a
-- t
-- s
--  
-- п
-- р
-- о
-- х
-- о
-- д
-- я
-- т
-- .
+- A rerun does not change the result.
+- `shellcheck` has no warnings, bats tests pass.
+- The repository contains no passwords, keys or private paths.
+- The tests do not touch the real `$HOME`.
 
 ## Hints
 

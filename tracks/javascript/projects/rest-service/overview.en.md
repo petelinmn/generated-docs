@@ -52,90 +52,20 @@ The application is created by `createApp(storage)` so a test can supply an in-me
 
 ## Stages
 
-1. Х
-2. р
-3. а
-4. н
-5. и
-6. л
-7. и
-8. щ
-9. е
-10.  
-11. з
-12. а
-13.  
-14. и
-15. н
-16. т
-17. е
-18. р
-19. ф
-20. е
-21. й
-22. с
-23. о
-24. м
-25. .
+1. The skeleton and `/health`.
+2. Storage behind an interface.
+3. CRUD and validation.
+4. Error handling and shutdown on a signal.
+5. Tests over HTTP.
+6. A Dockerfile.
+7. Extra: logs, limits.
 
 ## Definition of done
 
-- Н
-- е
-- в
-- а
-- л
-- и
-- д
-- н
-- ы
-- й
--  
-- в
-- в
-- о
-- д
--  
-- д
-- а
-- ё
-- т
--  
-- 4
-- 0
-- 0
--  
-- с
--  
-- п
-- о
-- н
-- я
-- т
-- н
-- ы
-- м
--  
-- т
-- е
-- л
-- о
-- м
-- ,
--  
-- а
--  
-- н
-- е
--  
-- п
-- а
-- д
-- е
-- н
-- и
-- е
-- .
+- `npm test` passes without external services.
+- Invalid input gives 400 with a clear body rather than a crash.
+- The container stops correctly on `docker stop`.
+- `node_modules/` and data files are not in the repository.
 
 ## Hints
 

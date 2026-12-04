@@ -52,107 +52,21 @@ The chart contains no secrets: the key value is passed at install time and is no
 
 ## Stages
 
-1. Н
-2. а
-3. п
-4. и
-5. ш
-6. и
-7. т
-8. е
-9.  
-10. м
-11. а
-12. н
-13. и
-14. ф
-15. е
-16. с
-17. т
-18. ы
-19.  
-20. D
-21. e
-22. p
-23. l
-24. o
-25. y
-26. m
-27. e
-28. n
-29. t
-30.  
-31. и
-32.  
-33. S
-34. e
-35. r
-36. v
-37. i
-38. c
-39. e
-40. .
+1. Build the image and load it into kind.
+2. Write the Deployment and Service manifests.
+3. Move settings to a ConfigMap and a Secret.
+4. Add probes and resources.
+5. Package the chart and check it with the linter.
+6. Install the chart and reach the application.
+7. Extra: zero-downtime update, Ingress.
+8. Remove the `learn-*` resources.
 
 ## Definition of done
 
-- С
-- м
-- е
-- н
-- а
--  
-- ч
-- и
-- с
-- л
-- а
--  
-- р
-- е
-- п
-- л
-- и
-- к
--  
-- д
-- е
-- л
-- а
-- е
-- т
-- с
-- я
--  
-- о
-- д
-- н
-- и
-- м
--  
-- з
-- н
-- а
-- ч
-- е
-- н
-- и
-- е
-- м
--  
-- `
-- v
-- a
-- l
-- u
-- e
-- s
-- .
-- y
-- a
-- m
-- l
-- `
-- .
+- A pod is ready only after the readiness probe passes.
+- Changing the replica count takes a single `values.yaml` value.
+- `helm lint` and `kubeconform` report no errors.
+- The `learn-*` namespace and images are removed after the work; other clusters are untouched.
 
 ## Hints
 

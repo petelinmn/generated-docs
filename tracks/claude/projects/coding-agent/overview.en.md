@@ -53,79 +53,20 @@ Project settings live in the repository, personal ones separately, so a team get
 
 ## Stages
 
-1. Н
-2. а
-3. с
-4. т
-5. р
-6. о
-7. й
-8. т
-9. е
-10.  
-11. п
-12. р
-13. а
-14. в
-15. а
-16. .
+1. Pick a small project and describe it in `CLAUDE.md`.
+2. Configure permissions.
+3. Add a hook and test it on an error case.
+4. Write a skill.
+5. Connect an MCP server and check the tool.
+6. Solve a real task with the agent and record the result.
+7. Extra: a subagent, running from a script.
 
 ## Definition of done
 
-- О
-- п
-- а
-- с
-- н
-- а
-- я
--  
-- к
-- о
-- м
-- а
-- н
-- д
-- а
--  
-- б
-- л
-- о
-- к
-- и
-- р
-- у
-- е
-- т
-- с
-- я
--  
-- и
-- л
-- и
--  
-- т
-- р
-- е
-- б
-- у
-- е
-- т
--  
-- п
-- о
-- д
-- т
-- в
-- е
-- р
-- ж
-- д
-- е
-- н
-- и
-- я
-- .
+- The agent performs the task without extra confirmations for safe commands.
+- A dangerous command is blocked or requires confirmation.
+- The hook fires in both the success and the error case.
+- No personal settings or secrets got into the repository.
 
 ## Hints
 

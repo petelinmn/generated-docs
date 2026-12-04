@@ -54,78 +54,21 @@ Retrieval quality and answer quality are measured separately, so it is clear wha
 
 ## Stages
 
-1. П
-2. о
-3. с
-4. т
-5. р
-6. о
-7. й
-8. т
-9. е
-10.  
-11. и
-12. н
-13. д
-14. е
-15. к
-16. с
-17. .
+1. Split the documents into chunks.
+2. Build the index.
+3. Top-k retrieval and checking on examples.
+4. Generating an answer with citations.
+5. A question set and a retrieval measurement.
+6. Improve the chunking or retrieval and compare measurements.
+7. Extra: re-ranking, a quiz.
+8. A README with results.
 
 ## Definition of done
 
-- Д
-- л
-- я
--  
-- в
-- о
-- п
-- р
-- о
-- с
-- о
-- в
--  
-- в
-- н
-- е
--  
-- б
-- а
-- з
-- ы
--  
-- а
-- с
-- с
-- и
-- с
-- т
-- е
-- н
-- т
--  
-- н
-- е
--  
-- в
-- ы
-- д
-- у
-- м
-- ы
-- в
-- а
-- е
-- т
--  
-- о
-- т
-- в
-- е
-- т
-- .
+- Every answer contains links to real files and sections.
+- For questions outside the base the assistant does not invent an answer.
+- Retrieval measurements are recorded for at least two chunking variants.
+- Indexing and retrieval tests pass without the network.
 
 ## Hints
 

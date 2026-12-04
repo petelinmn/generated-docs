@@ -50,101 +50,21 @@ The `backend` network holds the API and the database and `frontend` holds the we
 
 ## Stages
 
-1. Б
-2. а
-3. з
-4. о
-5. в
-6. ы
-7. й
-8.  
-9. `
-10. c
-11. o
-12. m
-13. p
-14. o
-15. s
-16. e
-17. .
-18. y
-19. a
-20. m
-21. l
-22. `
-23.  
-24. и
-25. з
-26.  
-27. т
-28. р
-29. ё
-30. х
-31.  
-32. с
-33. е
-34. р
-35. в
-36. и
-37. с
-38. о
-39. в
-40. .
+1. A Dockerfile for the API and the web server configuration.
+2. A basic `compose.yaml` of three services.
+3. A healthcheck and waiting for readiness.
+4. A volume for the database and a data persistence check.
+5. Separate networks.
+6. Environment variables and `.env`.
+7. Extra: override, non-root, limits.
+8. A README with start and stop commands.
 
 ## Definition of done
 
-- П
-- о
-- с
-- л
-- е
--  
-- `
-- d
-- o
-- w
-- n
-- `
--  
-- и
--  
-- п
-- о
-- в
-- т
-- о
-- р
-- н
-- о
-- г
-- о
--  
-- `
-- u
-- p
-- `
--  
-- д
-- а
-- н
-- н
-- ы
-- е
--  
-- б
-- а
-- з
-- ы
--  
-- н
-- а
--  
-- м
-- е
-- с
-- т
-- е
-- .
+- `docker compose up` brings everything up with one command on a clean machine.
+- After `down` and another `up` the database data is in place.
+- The database is unreachable from the web container.
+- There are no secrets in images; `.env` is not in the repository.
 
 ## Hints
 

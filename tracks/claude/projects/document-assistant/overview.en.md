@@ -53,79 +53,20 @@ Evaluation is a separate script over the same function that answers the user, so
 
 ## Stages
 
-1. О
-2. т
-3. в
-4. е
-5. т
-6.  
-7. б
-8. е
-9. з
-10.  
-11. ц
-12. и
-13. т
-14. а
-15. т
-16. .
+1. Choose a document and write questions with reference answers.
+2. An answer without citations.
+3. Citations in the answer.
+4. The "no answer in the document" behavior.
+5. The evaluation script and the first measurement.
+6. Improve the prompt and compare measurements.
+7. Extra: caching, a judge, several documents.
 
 ## Definition of done
 
-- Н
-- а
--  
-- в
-- о
-- п
-- р
-- о
-- с
--  
-- в
-- н
-- е
--  
-- д
-- о
-- к
-- у
-- м
-- е
-- н
-- т
-- а
--  
-- а
-- с
-- с
-- и
-- с
-- т
-- е
-- н
-- т
--  
-- н
-- е
--  
-- в
-- ы
-- д
-- у
-- м
-- ы
-- в
-- а
-- е
-- т
--  
-- о
-- т
-- в
-- е
-- т
-- .
+- Every answer contains citations that can be found in the document.
+- For a question outside the document the assistant does not invent an answer.
+- There are saved measurements for at least two prompt versions.
+- Tests and the stub evaluation pass without the network.
 
 ## Hints
 

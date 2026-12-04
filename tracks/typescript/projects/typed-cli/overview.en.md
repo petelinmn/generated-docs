@@ -51,101 +51,21 @@ Types are inferred from the schema rather than written a second time by hand, so
 
 ## Stages
 
-1. С
-2. х
-3. е
-4. м
-5. а
-6.  
-7. д
-8. а
-9. н
-10. н
-11. ы
-12. х
-13.  
-14. и
-15.  
-16. т
-17. и
-18. п
-19.  
-20. и
-21. з
-22.  
-23. н
-24. е
-25. ё
-26. .
+1. The project skeleton and a strict `tsconfig`.
+2. A data schema and a type derived from it.
+3. Parsing arguments into a command union.
+4. A service with `Result` and an exhaustive `switch`.
+5. Reading and writing the file with validation.
+6. vitest tests, `tsc --noEmit`.
+7. Extra: completion, export.
+8. A README.
 
 ## Definition of done
 
-- Д
-- о
-- б
-- а
-- в
-- л
-- е
-- н
-- и
-- е
--  
-- н
-- о
-- в
-- о
-- й
--  
-- к
-- о
-- м
-- а
-- н
-- д
-- ы
--  
-- б
-- е
-- з
--  
-- о
-- б
-- р
-- а
-- б
-- о
-- т
-- к
-- и
--  
-- в
-- ы
-- з
-- ы
-- в
-- а
-- е
-- т
--  
-- о
-- ш
-- и
-- б
-- к
-- у
--  
-- к
-- о
-- м
-- п
-- и
-- л
-- я
-- ц
-- и
-- и
-- .
+- `npx tsc --noEmit` and `npm test` pass.
+- Adding a new command without handling it causes a compile error.
+- A corrupt file gives a clear error rather than a crash.
+- `node_modules/` and `dist/` are not in the repository.
 
 ## Hints
 

@@ -52,109 +52,21 @@ flowchart LR
 
 ## Stages
 
-1. Р
-2. а
-3. з
-4. б
-5. о
-6. р
-7.  
-8. а
-9. р
-10. г
-11. у
-12. м
-13. е
-14. н
-15. т
-16. о
-17. в
-18.  
-19. (
-20. в
-21. с
-22. т
-23. р
-24. о
-25. е
-26. н
-27. н
-28. ы
-29. й
-30.  
-31. `
-32. u
-33. t
-34. i
-35. l
-36. .
-37. p
-38. a
-39. r
-40. s
-41. e
-42. A
-43. r
-44. g
-45. s
-46. `
-47. )
-48. .
+1. The package skeleton and entry point.
+2. Argument parsing (built-in `util.parseArgs`).
+3. Reading files and stdin as a stream.
+4. Counting and the output format.
+5. Errors and exit codes.
+6. Tests.
+7. Extra: parallelism, stop words.
+8. A README and `npm link`.
 
 ## Definition of done
 
-- П
-- у
-- с
-- т
-- о
-- й
--  
-- ф
-- а
-- й
-- л
-- ,
--  
-- н
-- е
-- с
-- у
-- щ
-- е
-- с
-- т
-- в
-- у
-- ю
-- щ
-- и
-- й
--  
-- ф
-- а
-- й
-- л
--  
-- и
--  
-- s
-- t
-- d
-- i
-- n
--  
-- о
-- б
-- р
-- а
-- б
-- о
-- т
-- а
-- н
-- ы
-- .
+- `npm test` passes.
+- An empty file, a missing file and stdin are handled.
+- `wordstat --json f.txt | node -e "JSON.parse(require('fs').readFileSync(0))"` works (a clean stdout).
+- `node_modules/` is not in the repository.
 
 ## Hints
 

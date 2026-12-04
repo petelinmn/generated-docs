@@ -56,67 +56,21 @@ Security and speed are fixed in separate commits so it is clear what gives what.
 
 ## Stages
 
-1. С
-2. о
-3. с
-4. т
-5. а
-6. в
-7. ь
-8. т
-9. е
-10.  
-11. м
-12. о
-13. д
-14. е
-15. л
-16. ь
-17.  
-18. у
-19. г
-20. р
-21. о
-22. з
-23. .
+1. Write the "victim" workflow in a test repository.
+2. Build the threat model.
+3. Fix permissions and secrets.
+4. Pin actions by SHA.
+5. Remove dangerous substitutions.
+6. Measure and speed up.
+7. Extra: analyzer, Dependabot.
+8. A final "was → became" table.
 
 ## Definition of done
 
-- П
-- р
-- а
-- в
-- а
--  
-- к
-- а
-- ж
-- д
-- о
-- г
-- о
--  
-- j
-- o
-- b
--  
-- п
-- е
-- р
-- е
-- ч
-- и
-- с
-- л
-- е
-- н
-- ы
--  
-- я
-- в
-- н
-- о
-- .
+- Every original flaw has a record and a fix.
+- Each job's permissions are listed explicitly.
+- Build time is measured before and after, the result is recorded.
+- The weak workflow lives only in a test repository.
 
 ## Hints
 

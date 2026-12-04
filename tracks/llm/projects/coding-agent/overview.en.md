@@ -51,119 +51,20 @@ Path protection and limits live in a wrapper around the tools rather than in the
 
 ## Stages
 
-1. Д
-2. о
-3. б
-4. а
-5. в
-6. ь
-7. т
-8. е
-9.  
-10. о
-11. с
-12. т
-13. а
-14. л
-15. ь
-16. н
-17. ы
-18. е
-19.  
-20. и
-21. н
-22. с
-23. т
-24. р
-25. у
-26. м
-27. е
-28. н
-29. т
-30. ы
-31.  
-32. и
-33.  
-34. з
-35. а
-36. щ
-37. и
-38. т
-39. у
-40.  
-41. п
-42. у
-43. т
-44. е
-45. й
-46. .
+1. An agent loop with a single `read_file` tool.
+2. Add the other tools and path protection.
+3. Write confirmation or a disposable directory.
+4. Step and output limits.
+5. A set of sample tasks and a measurement.
+6. Analyze failures from the log.
+7. Extra: MCP, prompt comparison.
 
 ## Definition of done
 
-- А
-- г
-- е
-- н
-- т
--  
-- о
-- с
-- т
-- а
-- н
-- а
-- в
-- л
-- и
-- в
-- а
-- е
-- т
-- с
-- я
--  
-- п
-- о
--  
-- л
-- и
-- м
-- и
-- т
-- у
--  
-- ш
-- а
-- г
-- о
-- в
-- ,
--  
-- а
--  
-- н
-- е
--  
-- р
-- а
-- б
-- о
-- т
-- а
-- е
-- т
--  
-- б
-- е
-- с
-- к
-- о
-- н
-- е
-- ч
-- н
-- о
-- .
+- An attempt to read `../../secret` is rejected.
+- The agent stops at the step limit rather than running forever.
+- The results table is based on real runs.
+- The agent does not run in working directories without a disposable copy.
 
 ## Hints
 

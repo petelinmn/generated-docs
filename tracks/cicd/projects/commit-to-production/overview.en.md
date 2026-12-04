@@ -53,98 +53,21 @@ The image is built once and the same image reaches production that was checked i
 
 ## Stages
 
-1. `
-2. c
-3. i
-4. .
-5. y
-6. m
-7. l
-8. `
-9.  
-10. и
-11.  
-12. о
-13. б
-14. я
-15. з
-16. а
-17. т
-18. е
-19. л
-20. ь
-21. н
-22. ы
-23. е
-24.  
-25. п
-26. р
-27. о
-28. в
-29. е
-30. р
-31. к
-32. и
-33.  
-34. в
-35. е
-36. т
-37. к
-38. и
-39. .
+1. A test application (any of your projects will do) and a Dockerfile.
+2. `ci.yml` and required branch checks.
+3. Publishing the image with a commit-based tag.
+4. Environments and manual approval.
+5. A deployment step (for learning — to a local cluster or a test VM).
+6. The rollback workflow.
+7. Extra: scanner, smoke test, cache.
+8. A description of the pipeline in the README.
 
 ## Definition of done
 
-- P
-- r
-- o
-- d
-- u
-- c
-- t
-- i
-- o
-- n
-- -
-- в
-- ы
-- к
-- л
-- а
-- д
-- к
-- а
--  
-- н
-- е
--  
-- с
-- т
-- а
-- р
-- т
-- у
-- е
-- т
--  
-- б
-- е
-- з
--  
-- п
-- о
-- д
-- т
-- в
-- е
-- р
-- ж
-- д
-- е
-- н
-- и
-- я
-- .
+- `main` cannot be changed without passing checks.
+- A production deployment does not start without approval.
+- A rollback returns the previous image tag in one operation.
+- Workflow logs contain no secret values; `permissions:` are set explicitly.
 
 ## Hints
 
