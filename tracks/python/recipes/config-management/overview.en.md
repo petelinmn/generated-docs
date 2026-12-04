@@ -79,3 +79,4 @@ debug=True workers=8 database_url='sqlite:///app.db'
 - [Recipe: a CLI application](../cli-app/overview.en.md)
 - [19 · Web with FastAPI](../../modules/19-web-fastapi/overview.en.md) — settings as a dependency
 - Analogues: [C#: the Options pattern in DI and configuration](../../../csharp/modules/13-di-config-logging/overview.en.md)
+- [Recipe: authentication in FastAPI](../fastapi-auth/overview.en.md) — keys and secrets

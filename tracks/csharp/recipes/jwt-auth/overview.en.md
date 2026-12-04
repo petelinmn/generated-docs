@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [jwt, authentication, authorization, bearer-token, refresh-token, aspnet-core]
 versions: ".NET 11, C# 15; Microsoft.AspNetCore.Authentication.JwtBearer 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # JWT authentication
@@ -73,3 +73,4 @@ app.MapGet("/me", (ClaimsPrincipal u) => u.Identity?.Name).RequireAuthorization(
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — JWT and OAuth2 in FastAPI
 - Recipes and libraries: [File upload](../file-upload/overview.en.md), [gRPC service](../grpc-service/overview.en.md), [Real-time with SignalR](../signalr-realtime/overview.en.md)
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
+- [Python: authentication in FastAPI](../../../python/recipes/fastapi-auth/overview.en.md)

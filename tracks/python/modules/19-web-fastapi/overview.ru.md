@@ -83,3 +83,4 @@ print(client.get("/hello/Ann?excited=true").json())
 - Библиотеки: pydantic, httpx
 - Аналоги: [C#: ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)
 - [Рецепт: фоновые задачи](../../recipes/background-tasks/overview.ru.md)
+- [Рецепт: аутентификация в FastAPI](../../recipes/fastapi-auth/overview.ru.md)
