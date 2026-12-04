@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # DI, configuration, logging
@@ -80,3 +80,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - Recipes and libraries: [FluentValidation](../../libraries/fluentvalidation/overview.en.md), [Polly](../../libraries/polly/overview.en.md), [Refit](../../libraries/refit/overview.en.md), [Serilog](../../libraries/serilog/overview.en.md), [Spectre.Console](../../libraries/spectre-console/overview.en.md), [Background jobs](../../recipes/background-jobs/overview.en.md), [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [JWT authentication](../../recipes/jwt-auth/overview.en.md)
 - [Software design: SOLID](../../../software-design/modules/01-solid/overview.en.md) — the dependency inversion principle
 - [Software design: dependency injection and inversion of control](../../../software-design/modules/07-dependency-injection/overview.en.md) — the composition root, lifetimes, the service locator
+- [Python: configuration management](../../../python/recipes/config-management/overview.en.md) — settings from the environment

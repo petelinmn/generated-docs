@@ -81,3 +81,4 @@ id=42 name='Ann' birthday=datetime.date(2000, 5, 17) tags=[]
 - [19 · Веб на FastAPI](../../modules/19-web-fastapi/overview.ru.md)
 - Рецепт: конфигурация приложения
 - Аналоги: [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md)
+- [Рецепт: управление конфигурацией](../../recipes/config-management/overview.ru.md) — pydantic-settings на практике

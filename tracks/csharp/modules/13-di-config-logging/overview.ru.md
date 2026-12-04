@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # DI, конфигурация, логирование
@@ -80,3 +80,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - Рецепты и библиотеки: [FluentValidation](../../libraries/fluentvalidation/overview.ru.md), [Polly](../../libraries/polly/overview.ru.md), [Refit](../../libraries/refit/overview.ru.md), [Serilog](../../libraries/serilog/overview.ru.md), [Spectre.Console](../../libraries/spectre-console/overview.ru.md), [Фоновые задачи](../../recipes/background-jobs/overview.ru.md), [Устойчивый HttpClient](../../recipes/http-client-resilience/overview.ru.md), [JWT-аутентификация](../../recipes/jwt-auth/overview.ru.md)
 - [Проектирование ПО: SOLID](../../../software-design/modules/01-solid/overview.ru.md) — принцип инверсии зависимостей
 - [Проектирование ПО: внедрение зависимостей и инверсия управления](../../../software-design/modules/07-dependency-injection/overview.ru.md) — корень композиции, время жизни, локатор служб
+- [Python: управление конфигурацией](../../../python/recipes/config-management/overview.ru.md) — настройки из окружения

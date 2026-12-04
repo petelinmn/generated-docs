@@ -132,3 +132,4 @@ $ python notes.py
 - [16 · Packaging and publishing](../../modules/16-packaging/overview.en.md)
 - Recipe: configuration management
 - Analogues: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.en.md)
+- [Recipe: configuration management](../config-management/overview.en.md)

@@ -81,3 +81,4 @@ id=42 name='Ann' birthday=datetime.date(2000, 5, 17) tags=[]
 - [19 · Web with FastAPI](../../modules/19-web-fastapi/overview.en.md)
 - Recipe: application configuration
 - Analogues: [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.en.md)
+- [Recipe: configuration management](../../recipes/config-management/overview.en.md) — pydantic-settings in practice

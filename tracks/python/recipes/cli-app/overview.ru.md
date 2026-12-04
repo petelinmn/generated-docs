@@ -132,3 +132,4 @@ $ python notes.py
 - [16 · Упаковка и публикация](../../modules/16-packaging/overview.ru.md)
 - Рецепт: управление конфигурацией
 - Аналоги: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.ru.md)
+- [Рецепт: управление конфигурацией](../config-management/overview.ru.md)
