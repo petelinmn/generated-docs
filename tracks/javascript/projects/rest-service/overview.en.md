@@ -18,6 +18,7 @@ updated: 2026-12-04
 > We build a "bookmarks" service with a REST API on Node.js: validation, storage, tests and Docker. It reinforces promises and async/await, errors, testing and working with processes.
 
 **Uses modules:** [12 · Promises and async/await](../../modules/12-promises-and-async-await/overview.en.md), [13 · Event loop and concurrency](../../modules/13-event-loop-and-concurrency/overview.en.md), [14 · Errors and debugging](../../modules/14-errors-and-debugging/overview.en.md), [15 · Testing](../../modules/15-testing/overview.en.md)  
+**Helpful materials:** [Fastify](../../libraries/fastify/overview.en.md), [Zod](../../libraries/zod/overview.en.md), [Pino](../../libraries/pino/overview.en.md)  
 **Time:** ~6–8 h
 
 ## Requirements

@@ -77,3 +77,4 @@ app.Run();
 - [System design: API design](../../../system-design/modules/05-api-design/overview.en.md)
 - [System.Text.Json](../12c-system-text-json/overview.en.md)
 - Python analogue: [Web with FastAPI](../../../python/modules/19-web-fastapi/overview.en.md)
+Analogue in JavaScript: [Fastify](../../../javascript/libraries/fastify/overview.en.md)

@@ -18,6 +18,7 @@ updated: 2026-12-04
 > Строим сервис «закладки» с REST API на Node.js: валидация, хранение, тесты и Docker. Закрепляет промисы и async/await, ошибки, тестирование и работу с процессами.
 
 **Закрепляет модули:** [12 · Промисы и async/await](../../modules/12-promises-and-async-await/overview.ru.md), [13 · Event loop и конкурентность](../../modules/13-event-loop-and-concurrency/overview.ru.md), [14 · Ошибки и отладка](../../modules/14-errors-and-debugging/overview.ru.md), [15 · Тестирование](../../modules/15-testing/overview.ru.md)  
+**Помогут материалы:** [Fastify](../../libraries/fastify/overview.ru.md), [Zod](../../libraries/zod/overview.ru.md), [Pino](../../libraries/pino/overview.ru.md)  
 **Время:** ~6–8 ч
 
 ## Требования
