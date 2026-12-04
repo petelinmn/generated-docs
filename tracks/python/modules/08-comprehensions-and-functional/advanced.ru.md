@@ -244,7 +244,7 @@ int 5 | list of 2 | something: 1.5
 
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md)
-- модуль 18 дорожной карты (Производительность)
+- [18 · Производительность](../18-performance/overview.ru.md)
 
 ## Источники
 

@@ -291,7 +291,7 @@ print(sys.getsizeof(nested) < sys.getsizeof(nested[0]))   # getsizeof is shallow
 True
 ```
 
-`sys.getsizeof` counts only the object itself. The size of a whole structure needs a traversal of references or `tracemalloc` (module 18 of the roadmap (Performance)).
+`sys.getsizeof` counts only the object itself. The size of a whole structure needs a traversal of references or `tracemalloc` ([18 · Performance](../18-performance/overview.en.md)).
 
 ### __slots__ and inheritance
 

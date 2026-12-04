@@ -212,7 +212,7 @@ comprehension faster than loop: True
 comprehension faster than map+lambda: True
 ```
 
-A comprehension is faster than a loop with `append`; `map` with a `lambda` loses to a comprehension because of a function call per element. `map` with a built-in function (`map(int, xs)`) can be faster than a comprehension. For large amounts of numbers — NumPy (module 18 of the roadmap (Performance)).
+A comprehension is faster than a loop with `append`; `map` with a `lambda` loses to a comprehension because of a function call per element. `map` with a built-in function (`map(int, xs)`) can be faster than a comprehension. For large amounts of numbers — NumPy ([18 · Performance](../18-performance/overview.en.md)).
 
 ## Trade-offs and alternatives
 

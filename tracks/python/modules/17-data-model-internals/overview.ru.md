@@ -99,5 +99,5 @@ Positive
 ## Связанные материалы
 
 - Раньше: [05 · ООП](../05-oop/overview.ru.md), [10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md)
-- Дальше: модуль 18 дорожной карты (Производительность)
+- Дальше: [18 · Производительность](../18-performance/overview.ru.md)
 - Аналоги: [C#: память и GC](../../../csharp/modules/12-memory-and-gc/overview.ru.md), [C#: рефлексия и генераторы кода](../../../csharp/modules/20-reflection-and-source-generators/overview.ru.md)

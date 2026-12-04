@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance, allocations, benchmarkdotnet, array-pool, native-aot, gc-pressure, simd]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Performance
@@ -75,3 +75,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Performance regressions: [16 · Unit tests](../16-testing-unit/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — profiling
 - Recipes and libraries: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.en.md), [Dapper](../../libraries/dapper/overview.en.md), [Mapperly](../../libraries/mapperly/overview.en.md), [Serilog](../../libraries/serilog/overview.en.md), [Spectre.Console](../../libraries/spectre-console/overview.en.md), [Caching](../../recipes/caching/overview.en.md), [File upload](../../recipes/file-upload/overview.en.md), [Pagination and filtering](../../recipes/pagination-filtering/overview.en.md)
+- Python analogue: [Performance](../../../python/modules/18-performance/overview.en.md)

@@ -244,7 +244,7 @@ int 5 | list of 2 | something: 1.5
 
 - [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
-- module 18 of the roadmap (Performance)
+- [18 · Performance](../18-performance/overview.en.md)
 
 ## Sources
 

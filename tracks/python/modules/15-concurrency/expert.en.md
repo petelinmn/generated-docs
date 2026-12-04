@@ -226,7 +226,7 @@ The `fork` method copies the process together with the state of the locks, but w
 
 - **Threads, processes or asyncio** — see the [table](basics.en.md#what-to-choose); they are often combined: asyncio + `to_thread` for blocking calls + a process pool for computation.
 - **Your own threads or ready-made infrastructure**: for background jobs of web applications — task queues (Celery, RQ, Dramatiq, arq); for distributed computation — Dask, Ray.
-- **NumPy/Numba/Cython**: it is often better to speed up computation with vectorization or compilation than to parallelize slow Python (module 18 of the roadmap (Performance)).
+- **NumPy/Numba/Cython**: it is often better to speed up computation with vectorization or compilation than to parallelize slow Python ([18 · Performance](../18-performance/overview.en.md)).
 - **Free threading** is promising for CPU tasks with shared data, but the C-extension ecosystem is still adapting.
 
 ## Interview questions

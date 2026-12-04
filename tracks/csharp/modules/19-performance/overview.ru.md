@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance, allocations, benchmarkdotnet, array-pool, native-aot, gc-pressure, simd]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Производительность
@@ -75,3 +75,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Регрессии производительности: [16 · Unit-тесты](../16-testing-unit/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — профилирование
 - Рецепты и библиотеки: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.ru.md), [Dapper](../../libraries/dapper/overview.ru.md), [Mapperly](../../libraries/mapperly/overview.ru.md), [Serilog](../../libraries/serilog/overview.ru.md), [Spectre.Console](../../libraries/spectre-console/overview.ru.md), [Кэширование](../../recipes/caching/overview.ru.md), [Загрузка файлов](../../recipes/file-upload/overview.ru.md), [Пагинация и фильтрация](../../recipes/pagination-filtering/overview.ru.md)
+- Аналог в Python: [Производительность](../../../python/modules/18-performance/overview.ru.md)

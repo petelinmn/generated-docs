@@ -99,5 +99,5 @@ Positive
 ## Related materials
 
 - Before: [05 · OOP](../05-oop/overview.en.md), [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
-- Next: module 18 of the roadmap (Performance)
+- Next: [18 · Performance](../18-performance/overview.en.md)
 - Analogues: [C#: memory and GC](../../../csharp/modules/12-memory-and-gc/overview.en.md), [C#: reflection and source generators](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md)

@@ -77,5 +77,5 @@ print(results, f"{time.perf_counter() - start:.1f}s")     # ~0.3, not 1.5
 ## Related materials
 
 - Before: [14 · Asyncio](../14-asyncio/overview.en.md)
-- Next: [16 · Packaging and publishing](../16-packaging/overview.en.md), module 18 of the roadmap (Performance)
+- Next: [16 · Packaging and publishing](../16-packaging/overview.en.md), [18 · Performance](../18-performance/overview.en.md)
 - Analogues: [C#: concurrency](../../../csharp/modules/18-concurrency/overview.en.md), [C#: synchronization primitives](../../../csharp/modules/18a-synchronization-primitives/overview.en.md), [JavaScript: the event loop and concurrency](../../../javascript/modules/13-event-loop-and-concurrency/overview.en.md)

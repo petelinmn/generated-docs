@@ -291,7 +291,7 @@ print(sys.getsizeof(nested) < sys.getsizeof(nested[0]))   # getsizeof is shallow
 True
 ```
 
-`sys.getsizeof` считает только сам объект. Размер структуры целиком — обход ссылок или `tracemalloc` (модуль 18 дорожной карты (Производительность)).
+`sys.getsizeof` считает только сам объект. Размер структуры целиком — обход ссылок или `tracemalloc` ([18 · Производительность](../18-performance/overview.ru.md)).
 
 ### __slots__ и наследование
 
