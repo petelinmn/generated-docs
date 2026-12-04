@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,image-size,non-root,read-only,capabilities,hardening,least-privilege]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Image optimization and security
@@ -75,3 +75,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [09 · Compose in practice](../09-compose-in-practice/overview.en.md)
 - In Kubernetes: [Security](../../../kubernetes/modules/17-security/overview.en.md)
 - Foundation: [Linux: packages](../../../linux/modules/07-packages/overview.en.md)
+- Security checks in CI: [CI/CD · 09 Quality gates](../../../cicd/modules/09-quality-gates/overview.en.md)

@@ -211,7 +211,7 @@ $ act workflow_dispatch -W .github/workflows/pass.yml --artifact-server-path ../
 ```
 
 - **Annotations:** `::error file=…,line=…::text` highlights a line in the PR diff ([03 · GitHub Actions basics](../03-github-actions-basics/advanced.en.md#workflow-commands)).
-- **Coverage:** compute it in one matrix combination, publish it as an artifact or in the summary; a coverage threshold is the topic of module 09 of the roadmap (quality gates).
+- **Coverage:** compute it in one matrix combination, publish it as an artifact or in the summary; a coverage threshold is the topic of [09 · Quality gates](../09-quality-gates/overview.en.md).
 
 ## Related materials
 

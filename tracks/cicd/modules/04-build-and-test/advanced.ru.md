@@ -211,7 +211,7 @@ $ act workflow_dispatch -W .github/workflows/pass.yml --artifact-server-path ../
 ```
 
 - **Аннотации:** `::error file=…,line=…::текст` подсвечивает строку в diff PR ([03 · Основы GitHub Actions](../03-github-actions-basics/advanced.ru.md#команды-workflow)).
-- **Покрытие:** считать в одной комбинации матрицы, публиковать как артефакт или в сводку; порог покрытия — тема модуля 09 дорожной карты (quality gates).
+- **Покрытие:** считать в одной комбинации матрицы, публиковать как артефакт или в сводку; порог покрытия — тема [09 · Quality gates](../09-quality-gates/overview.ru.md).
 
 ## Связанные материалы
 

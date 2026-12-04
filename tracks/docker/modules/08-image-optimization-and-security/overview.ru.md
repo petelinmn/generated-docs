@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,image-size,non-root,read-only,capabilities,hardening,least-privilege]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Оптимизация и безопасность образов
@@ -75,3 +75,4 @@ uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
 - Дальше: [09 · Compose на практике](../09-compose-in-practice/overview.ru.md)
 - В Kubernetes: [Безопасность](../../../kubernetes/modules/17-security/overview.ru.md)
 - Основа: [Linux: пакеты](../../../linux/modules/07-packages/overview.ru.md)
+- Проверки безопасности в CI: [CI/CD · 09 Quality gates](../../../cicd/modules/09-quality-gates/overview.ru.md)
