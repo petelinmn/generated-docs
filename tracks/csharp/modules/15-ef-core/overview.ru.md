@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [ef-core, orm, dbcontext, linq, change-tracking, migrations, n-plus-one, optimistic-concurrency, transactions, query-filters, raw-sql, inheritance-mapping, interceptors]
 versions: "EF Core 11.0, .NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # EF Core
@@ -86,3 +86,4 @@ EF генерирует `SELECT "p"."Title" FROM "Posts" … WHERE … "p"."Like
 - [SQLAlchemy](../../../postgresql/libraries/sqlalchemy/overview.ru.md)
 - [Рецепт: миграции схемы](../../../postgresql/recipes/schema-migrations/overview.ru.md)
 - [SQL Server: моделирование и DDL](../../../mssql/modules/03-data-modeling-ddl/overview.ru.md)
+- Python: [Работа с БД (sqlite3, SQLAlchemy, Alembic)](../../../python/modules/20-databases/overview.ru.md)

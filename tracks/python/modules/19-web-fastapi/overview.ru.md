@@ -79,6 +79,6 @@ print(client.get("/hello/Ann?excited=true").json())
 ## Связанные материалы
 
 - Раньше: [14 · Asyncio](../14-asyncio/overview.ru.md), [09 · Аннотации типов](../09-type-hints/overview.ru.md)
-- Дальше: модуль 20 дорожной карты (Работа с БД), рецепт: аутентификация в FastAPI
+- Дальше: [20 · Работа с БД](../20-databases/overview.ru.md), рецепт: аутентификация в FastAPI
 - Библиотеки: pydantic, httpx
 - Аналоги: [C#: ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)

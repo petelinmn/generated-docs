@@ -101,7 +101,7 @@ print(TestClient(app).get("/numbers").json(), log)
 [1, 2, 3] ['open', 'handler', 'close']
 ```
 
-The code before `yield` is setup, after it — cleanup. This is how a DB session per request is opened and closed (module 20 of the roadmap (Databases)).
+The code before `yield` is setup, after it — cleanup. This is how a DB session per request is opened and closed ([20 · Databases](../20-databases/overview.en.md)).
 
 ## async def and def
 
