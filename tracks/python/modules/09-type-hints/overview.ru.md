@@ -78,3 +78,4 @@ Found 1 error in 1 file (checked 1 source file)
 - Дальше: [10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md)
 - Библиотека: pydantic — проверка типов во время выполнения
 - Аналоги: [TypeScript](../../../typescript/overview.ru.md), [C#: обобщения и коллекции](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
+[TypeScript: базовые типы](../../../typescript/modules/02-basic-types/overview.ru.md)

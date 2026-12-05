@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [types, typeof, coercion, equality, nan, bigint, symbol, null, undefined, truthy-falsy, nullish-coalescing]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Types and values
@@ -75,3 +75,4 @@ number string object undefined
 - Next: [03 · Variables and scopes](../03-scopes-and-hoisting/overview.en.md)
 - Analogues in other tracks: [Python: types and data structures](../../../python/modules/02-types-and-data-structures/overview.en.md), [C#: types and variables](../../../csharp/overview.en.md)
 - Static types on top of JavaScript: [TypeScript](../../../typescript/overview.en.md)
+[TypeScript: basic types](../../../typescript/modules/02-basic-types/overview.en.md)

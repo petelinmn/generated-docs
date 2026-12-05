@@ -80,3 +80,4 @@ Hello, 42
 - Пререквизит: [01 · Окружение JavaScript](../../../javascript/modules/01-environment/overview.ru.md)
 - Дальше: модуль 02 дорожной карты (Базовые типы)
 - Аналоги: [Python: окружение](../../../python/modules/01-environment/overview.ru.md)
+[02 · Базовые типы](../02-basic-types/overview.ru.md)

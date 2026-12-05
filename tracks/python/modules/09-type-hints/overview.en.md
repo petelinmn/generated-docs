@@ -78,3 +78,4 @@ Found 1 error in 1 file (checked 1 source file)
 - Next: [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
 - Library: pydantic — type validation at runtime
 - Analogues: [TypeScript](../../../typescript/overview.en.md), [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
+[TypeScript: basic types](../../../typescript/modules/02-basic-types/overview.en.md)
