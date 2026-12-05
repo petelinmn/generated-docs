@@ -67,7 +67,7 @@ The size dropped roughly twofold (97 MB against 200 MB), but the price is a diff
 
 - [Overview](overview.en.md)
 - [Advanced level](advanced.en.md)
-- module 07 of the roadmap (Multi-stage builds and BuildKit)
+- [07 · Multi-stage builds and BuildKit](../../modules/07-multi-stage-and-buildkit/overview.en.md)
 
 ## Sources
 

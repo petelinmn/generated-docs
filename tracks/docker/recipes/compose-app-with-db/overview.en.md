@@ -156,7 +156,7 @@ $ curl -s localhost:18111/
 
 ## Related materials
 
-- module 06 of the roadmap (Docker Compose)
-- module 09 of the roadmap (Compose in practice)
-- module 04 of the roadmap (Volumes and data)
+- [06 · Docker Compose](../../modules/06-compose/overview.en.md)
+- [09 · Compose in practice](../../modules/09-compose-in-practice/overview.en.md)
+- [04 · Volumes and data](../../modules/04-volumes-and-data/overview.en.md)
 - [Containerizing a Python application](../containerize-python-app/overview.en.md)

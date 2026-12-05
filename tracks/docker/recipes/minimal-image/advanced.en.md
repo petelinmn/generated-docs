@@ -112,7 +112,7 @@ The image has no `ls` (the command failed to start) and the history consists of 
 
 - [Basic level](basics.en.md)
 - [Expert level](expert.en.md)
-- module 08 of the roadmap (Image optimization and security)
+- [08 · Image optimization and security](../../modules/08-image-optimization-and-security/overview.en.md)
 
 ## Sources
 

@@ -109,7 +109,7 @@ $ for i in $(seq 1 30); do curl -sf localhost:18101/health >/dev/null && break; 
 
 ## Связанные материалы
 
-- модуль 03 дорожной карты (Dockerfile)
-- модуль 08 дорожной карты (Оптимизация и безопасность образов)
+- [03 · Dockerfile](../../modules/03-dockerfile/overview.ru.md)
+- [08 · Оптимизация и безопасность образов](../../modules/08-image-optimization-and-security/overview.ru.md)
 - [Минимальный образ](../minimal-image/overview.ru.md)
 - [Приложение с базой данных в Compose](../compose-app-with-db/overview.ru.md) — следующий шаг

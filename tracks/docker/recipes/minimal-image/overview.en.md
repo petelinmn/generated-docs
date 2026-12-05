@@ -85,6 +85,6 @@ learn/min:venv  205MB
 
 ## Related materials
 
-- module 07 of the roadmap (Multi-stage builds and BuildKit)
-- module 08 of the roadmap (Image optimization and security)
+- [07 · Multi-stage builds and BuildKit](../../modules/07-multi-stage-and-buildkit/overview.en.md)
+- [08 · Image optimization and security](../../modules/08-image-optimization-and-security/overview.en.md)
 - [Containerizing a Python application](../containerize-python-app/overview.en.md)

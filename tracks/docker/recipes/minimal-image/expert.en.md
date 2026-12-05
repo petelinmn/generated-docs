@@ -141,8 +141,8 @@ Fewer packages mean a smaller surface but no guarantee; the image must be scanne
 ## Related materials
 
 - [Advanced level](advanced.en.md)
-- module 07 of the roadmap (Multi-stage builds and BuildKit)
-- module 15 of the roadmap (Multi-platform and supply chain)
+- [07 · Multi-stage builds and BuildKit](../../modules/07-multi-stage-and-buildkit/overview.en.md)
+- [15 · Multi-platform and supply chain](../../modules/15-multi-platform-and-supply-chain/overview.en.md)
 
 ## Sources
 

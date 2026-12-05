@@ -85,6 +85,6 @@ learn/min:venv  205MB
 
 ## Связанные материалы
 
-- модуль 07 дорожной карты (Многоэтапные сборки и BuildKit)
-- модуль 08 дорожной карты (Оптимизация и безопасность образов)
+- [07 · Многоэтапная сборка и BuildKit](../../modules/07-multi-stage-and-buildkit/overview.ru.md)
+- [08 · Оптимизация и безопасность образов](../../modules/08-image-optimization-and-security/overview.ru.md)
 - [Контейнеризация Python-приложения](../containerize-python-app/overview.ru.md)

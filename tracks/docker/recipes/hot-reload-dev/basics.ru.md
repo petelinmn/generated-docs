@@ -62,7 +62,7 @@ $ sleep 4; curl -s localhost:18131/
 
 - [Обзор](overview.ru.md)
 - [Продвинутый уровень](advanced.ru.md)
-- модуль 04 дорожной карты (Тома и данные)
+- [04 · Тома и данные](../../modules/04-volumes-and-data/overview.ru.md)
 
 ## Источники
 

@@ -112,7 +112,7 @@ COPY /hello /hello # buildkit  81.9kB
 
 - [Базовый уровень](basics.ru.md)
 - [Экспертный уровень](expert.ru.md)
-- модуль 08 дорожной карты (Оптимизация и безопасность образов)
+- [08 · Оптимизация и безопасность образов](../../modules/08-image-optimization-and-security/overview.ru.md)
 
 ## Источники
 

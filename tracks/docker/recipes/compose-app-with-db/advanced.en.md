@@ -58,7 +58,7 @@ $ docker compose -p learn-rdb exec -T db psql -U postgres -d app -c 'SELECT * FR
 
 - [Basic level](basics.en.md)
 - [Expert level](expert.en.md)
-- module 09 of the roadmap (Compose in practice)
+- [09 · Compose in practice](../../modules/09-compose-in-practice/overview.en.md)
 
 ## Sources
 

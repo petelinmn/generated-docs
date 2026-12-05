@@ -142,7 +142,7 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 
 - [Обзор](overview.ru.md)
 - [Продвинутый уровень](advanced.ru.md)
-- модуль 03 дорожной карты (Dockerfile)
+- [03 · Dockerfile](../../modules/03-dockerfile/overview.ru.md)
 
 ## Источники
 

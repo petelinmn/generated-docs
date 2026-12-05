@@ -142,7 +142,7 @@ uid=10001(app) gid=10001(app) groups=10001(app)
 
 - [Overview](overview.en.md)
 - [Advanced level](advanced.en.md)
-- module 03 of the roadmap (Dockerfile)
+- [03 · Dockerfile](../../modules/03-dockerfile/overview.en.md)
 
 ## Sources
 

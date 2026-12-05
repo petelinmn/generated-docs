@@ -156,7 +156,7 @@ $ curl -s localhost:18111/
 
 ## Связанные материалы
 
-- модуль 06 дорожной карты (Docker Compose)
-- модуль 09 дорожной карты (Compose на практике)
-- модуль 04 дорожной карты (Тома и данные)
+- [06 · Docker Compose](../../modules/06-compose/overview.ru.md)
+- [09 · Compose на практике](../../modules/09-compose-in-practice/overview.ru.md)
+- [04 · Тома и данные](../../modules/04-volumes-and-data/overview.ru.md)
 - [Контейнеризация Python-приложения](../containerize-python-app/overview.ru.md)

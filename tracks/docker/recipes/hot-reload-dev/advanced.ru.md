@@ -86,7 +86,7 @@ $ docker compose -p learn-rhr2 exec -T web grep version app.py
 
 - [Базовый уровень](basics.ru.md)
 - [Экспертный уровень](expert.ru.md)
-- модуль 06 дорожной карты (Docker Compose)
+- [06 · Docker Compose](../../modules/06-compose/overview.ru.md)
 
 ## Источники
 

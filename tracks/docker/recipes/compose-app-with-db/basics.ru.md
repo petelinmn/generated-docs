@@ -148,7 +148,7 @@ $ curl -s localhost:18111/
 
 - [Обзор](overview.ru.md)
 - [Продвинутый уровень](advanced.ru.md)
-- модуль 06 дорожной карты (Docker Compose)
+- [06 · Docker Compose](../../modules/06-compose/overview.ru.md)
 
 ## Источники
 

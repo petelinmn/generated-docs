@@ -86,7 +86,7 @@ $ docker compose -p learn-rhr2 exec -T web grep version app.py
 
 - [Basic level](basics.en.md)
 - [Expert level](expert.en.md)
-- module 06 of the roadmap (Docker Compose)
+- [06 · Docker Compose](../../modules/06-compose/overview.en.md)
 
 ## Sources
 

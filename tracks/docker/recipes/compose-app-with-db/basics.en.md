@@ -148,7 +148,7 @@ $ curl -s localhost:18111/
 
 - [Overview](overview.en.md)
 - [Advanced level](advanced.en.md)
-- module 06 of the roadmap (Docker Compose)
+- [06 · Docker Compose](../../modules/06-compose/overview.en.md)
 
 ## Sources
 

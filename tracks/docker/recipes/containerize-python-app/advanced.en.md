@@ -55,7 +55,7 @@ The sizes are almost the same: the improved variant is for safety and fast rebui
 
 - [Basic level](basics.en.md)
 - [Expert level](expert.en.md)
-- module 03 of the roadmap (Dockerfile)
+- [03 · Dockerfile](../../modules/03-dockerfile/overview.en.md)
 
 ## Sources
 

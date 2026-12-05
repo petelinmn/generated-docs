@@ -67,7 +67,7 @@ $ for i in $(seq 1 30); do curl -sf localhost:18121/ >/dev/null && break; sleep 
 
 - [Обзор](overview.ru.md)
 - [Продвинутый уровень](advanced.ru.md)
-- модуль 07 дорожной карты (Многоэтапные сборки и BuildKit)
+- [07 · Многоэтапная сборка и BuildKit](../../modules/07-multi-stage-and-buildkit/overview.ru.md)
 
 ## Источники
 

@@ -55,7 +55,7 @@ learn/rpy:2  200MB
 
 - [Базовый уровень](basics.ru.md)
 - [Экспертный уровень](expert.ru.md)
-- модуль 03 дорожной карты (Dockerfile)
+- [03 · Dockerfile](../../modules/03-dockerfile/overview.ru.md)
 
 ## Источники
 

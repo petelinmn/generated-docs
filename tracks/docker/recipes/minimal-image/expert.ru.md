@@ -141,8 +141,8 @@ distroless включает libc и сертификаты; scratch — толь
 ## Связанные материалы
 
 - [Продвинутый уровень](advanced.ru.md)
-- модуль 07 дорожной карты (Многоэтапные сборки и BuildKit)
-- модуль 15 дорожной карты (Мультиплатформенность и цепочка поставок)
+- [07 · Многоэтапная сборка и BuildKit](../../modules/07-multi-stage-and-buildkit/overview.ru.md)
+- [15 · Мультиплатформенность и цепочка поставки](../../modules/15-multi-platform-and-supply-chain/overview.ru.md)
 
 ## Источники
 

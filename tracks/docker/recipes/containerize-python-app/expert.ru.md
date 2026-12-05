@@ -142,7 +142,7 @@ alpine меньше, но musl и недоступные колёса; slim на
 
 - [Продвинутый уровень](advanced.ru.md)
 - [Минимальный образ](../minimal-image/overview.ru.md)
-- модуль 08 дорожной карты (Оптимизация и безопасность образов)
+- [08 · Оптимизация и безопасность образов](../../modules/08-image-optimization-and-security/overview.ru.md)
 
 ## Источники
 

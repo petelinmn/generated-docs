@@ -58,7 +58,7 @@ $ docker compose -p learn-rdb exec -T db psql -U postgres -d app -c 'SELECT * FR
 
 - [Базовый уровень](basics.ru.md)
 - [Экспертный уровень](expert.ru.md)
-- модуль 09 дорожной карты (Compose на практике)
+- [09 · Compose на практике](../../modules/09-compose-in-practice/overview.ru.md)
 
 ## Источники
 
