@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [functions, arrow-functions, this, call-apply-bind, default-parameters, rest-parameters, arguments, new-target, recursion]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Functions
@@ -78,3 +78,4 @@ console.log(add(1), add(1, 2, 3, 4), [1, 2, 3].map(double));
 - Analogues in other tracks: [Python: functions](../../../python/overview.en.md), [C#: methods and delegates](../../../csharp/overview.en.md)
 - Typing functions: [TypeScript](../../../typescript/overview.en.md)
 - [Components and JSX in React](../../../react/modules/01-components-and-jsx/overview.en.md)
+[TypeScript: functions](../../../typescript/modules/04-functions/overview.en.md)
