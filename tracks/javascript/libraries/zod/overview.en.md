@@ -80,3 +80,4 @@ false
 - [14 · Errors and debugging](../../modules/14-errors-and-debugging/overview.en.md)
 - Analogues: [Python: Pydantic](../../../python/libraries/pydantic/overview.en.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.en.md)
 Recipe: [configuration from the environment](../../recipes/config-from-env/overview.en.md)
+Security: [20 · Security](../../modules/20-security/overview.en.md)

@@ -81,3 +81,4 @@ config failed <- SyntaxError
 - Дальше: [15 · Тестирование](../15-testing/overview.ru.md)
 - Аналоги в других треках: [C#: исключения](../../../csharp/modules/08-exceptions/overview.ru.md), [Python](../../../python/overview.ru.md) (исключения)
 - Аналог в Python: [Исключения и контекстные менеджеры](../../../python/modules/06-exceptions-and-context-managers/overview.ru.md)
+Безопасность: [20 · Безопасность](../../modules/20-security/overview.ru.md)
