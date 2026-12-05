@@ -86,6 +86,5 @@ if (!r.success) {
 - [13 · Ошибки и валидация данных](../../modules/13-errors-and-validation/overview.ru.md)
 - [06 · Дженерики](../../modules/06-generics/overview.ru.md)
 - Аналоги: [Python: Pydantic](../../../python/libraries/pydantic/overview.ru.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md)
-- Следующие шаги: Проверенная конфигурация, Типизированный API-клиент
-- [13 · Ошибки и валидация данных](../../modules/13-errors-and-validation/overview.ru.md)
 - [Проверенная конфигурация](../../recipes/validated-config/overview.ru.md) — переменные окружения и схема
+- [Типизированный API-клиент](../../recipes/typed-api-client/overview.ru.md) — ответы API и схемы

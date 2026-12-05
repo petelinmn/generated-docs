@@ -94,4 +94,4 @@ console.log(loadConfig({ DATABASE_URL: "postgres://db.example/app", PORT: "8080"
 
 - [zod](../../libraries/zod/overview.en.md)
 - [13 · Errors and validation](../../modules/13-errors-and-validation/overview.en.md)
-- Typed API client
+- [Typed API client](../typed-api-client/overview.en.md) — the next recipe

@@ -81,3 +81,4 @@ user1
 - Next: [13 · Errors and data validation](../13-errors-and-validation/overview.en.md), [09 · Utility types](../09-utility-types/overview.en.md) (`Awaited`, `ReturnType`)
 - Analogues: [Python: asyncio](../../../python/modules/14-asyncio/overview.en.md), [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md)
 - [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)
+- [Typed API client](../../recipes/typed-api-client/overview.en.md) — `fetch`, timeout and a response schema

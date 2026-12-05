@@ -86,6 +86,5 @@ if (!r.success) {
 - [13 · Errors and data validation](../../modules/13-errors-and-validation/overview.en.md)
 - [06 · Generics](../../modules/06-generics/overview.en.md)
 - Analogues: [Python: Pydantic](../../../python/libraries/pydantic/overview.en.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.en.md)
-- Next steps: Validated config, Typed API client
-- [13 · Errors and data validation](../../modules/13-errors-and-validation/overview.en.md)
 - [Validated configuration](../../recipes/validated-config/overview.en.md) — environment variables and a schema
+- [Typed API client](../../recipes/typed-api-client/overview.en.md) — API responses and schemas

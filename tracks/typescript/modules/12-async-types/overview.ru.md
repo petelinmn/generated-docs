@@ -81,3 +81,4 @@ user1
 - Дальше: [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md), [09 · Служебные типы](../09-utility-types/overview.ru.md) (`Awaited`, `ReturnType`)
 - Аналоги: [Python: asyncio](../../../python/modules/14-asyncio/overview.ru.md), [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md)
 - [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md)
+- [Типизированный API-клиент](../../recipes/typed-api-client/overview.ru.md) — `fetch`, таймаут и схема ответа
