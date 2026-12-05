@@ -84,3 +84,4 @@ changed
 - Основа: [Linux: пакеты](../../../linux/modules/07-packages/overview.ru.md)
 - Скрипты: [Linux: Bash-скрипты](../../../linux/modules/09-bash-scripting/overview.ru.md)
 - Docker action в CI: [CI/CD · 07 Переиспользование](../../../cicd/modules/07-reusable-workflows-and-actions/overview.ru.md)
+- [Контейнеризация Python-приложения](../../recipes/containerize-python-app/overview.ru.md) — рецепт: кэш слоёв, не root, healthcheck

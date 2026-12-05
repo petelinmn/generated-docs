@@ -76,3 +76,4 @@ Details are in the [basic theory](basics.en.md).
 - In Kubernetes: [Security](../../../kubernetes/modules/17-security/overview.en.md)
 - Foundation: [Linux: packages](../../../linux/modules/07-packages/overview.en.md)
 - Security checks in CI: [CI/CD · 09 Quality gates](../../../cicd/modules/09-quality-gates/overview.en.md)
+- [Containerizing a Python application](../../recipes/containerize-python-app/overview.en.md) — recipe: layer cache, non-root, healthcheck
