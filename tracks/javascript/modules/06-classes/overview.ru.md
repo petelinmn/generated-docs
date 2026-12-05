@@ -84,3 +84,4 @@ console.log(p.len, `${p}`, p.reveal(), Object.keys(p));
 - Аналоги в других треках: [Python: ООП](../../../python/overview.ru.md), [C#: ООП](../../../csharp/overview.ru.md)
 - Типизация классов: [TypeScript](../../../typescript/overview.ru.md)
 - Python: [05 · ООП](../../../python/modules/05-oop/overview.ru.md) — классы и наследование в Python
+[TypeScript: классы](../../../typescript/modules/07-classes/overview.ru.md)

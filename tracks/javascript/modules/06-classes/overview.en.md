@@ -84,3 +84,4 @@ console.log(p.len, `${p}`, p.reveal(), Object.keys(p));
 - Analogues in other tracks: [Python: OOP](../../../python/overview.en.md), [C#: OOP](../../../csharp/overview.en.md)
 - Typing classes: [TypeScript](../../../typescript/overview.en.md)
 - Python: [05 · OOP](../../../python/modules/05-oop/overview.en.md) — classes and inheritance in Python
+[TypeScript: classes](../../../typescript/modules/07-classes/overview.en.md)

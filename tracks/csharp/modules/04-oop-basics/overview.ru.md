@@ -77,3 +77,4 @@ public class Dog : Animal
 - Рецепты и библиотеки: [Mapperly](../../libraries/mapperly/overview.ru.md)
 - [Проектирование ПО: SOLID](../../../software-design/modules/01-solid/overview.ru.md) — принципы и паттерны на C# и Python
 - Python: [05 · ООП](../../../python/modules/05-oop/overview.ru.md) — классы, dataclasses, MRO
+[TypeScript: классы](../../../typescript/modules/07-classes/overview.ru.md)
