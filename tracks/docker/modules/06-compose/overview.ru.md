@@ -90,3 +90,4 @@ hello from compose
 - Оркестрация: [Kubernetes · Deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
 - Дальше: [09 · Compose на практике](../09-compose-in-practice/overview.ru.md)
 - [Приложение с базой данных в Compose](../../recipes/compose-app-with-db/overview.ru.md) — рецепт: том, healthcheck, порядок запуска
+- [Разработка с горячей перезагрузкой](../../recipes/hot-reload-dev/overview.ru.md)

@@ -73,3 +73,4 @@ The data outlived both containers. Details are in the [basic theory](basics.en.m
 - In Kubernetes: [Storage](../../../kubernetes/modules/08-storage/overview.en.md)
 - Foundation: [Linux: storage and disks](../../../linux/modules/13-storage-and-disks/overview.en.md)
 - [An application with a database in Compose](../../recipes/compose-app-with-db/overview.en.md) — recipe: volume, healthcheck, start order
+- [Development with hot reload](../../recipes/hot-reload-dev/overview.en.md)

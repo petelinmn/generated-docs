@@ -73,3 +73,4 @@ saved
 - В Kubernetes: [Хранилище](../../../kubernetes/modules/08-storage/overview.ru.md)
 - Основа: [Linux: диски и файловые системы](../../../linux/modules/13-storage-and-disks/overview.ru.md)
 - [Приложение с базой данных в Compose](../../recipes/compose-app-with-db/overview.ru.md) — рецепт: том, healthcheck, порядок запуска
+- [Разработка с горячей перезагрузкой](../../recipes/hot-reload-dev/overview.ru.md)
