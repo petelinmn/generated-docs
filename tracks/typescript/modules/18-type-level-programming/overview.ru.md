@@ -96,3 +96,4 @@ console.log(port);
 - модуль 20 дорожной карты (Производительность компилятора)
 - type-fest
 - [19 · Декораторы](../19-decorators/overview.ru.md)
+- [Производительность компилятора](../20-compiler-performance/overview.ru.md) — замеры, incremental, isolatedDeclarations

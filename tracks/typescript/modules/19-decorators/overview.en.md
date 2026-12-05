@@ -94,3 +94,4 @@ result 3
 - [06 · Generics](../06-generics/overview.en.md)
 - [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 - module 20 of the roadmap (Compiler performance)
+- [Compiler performance](../20-compiler-performance/overview.en.md) — measurements, incremental, isolatedDeclarations

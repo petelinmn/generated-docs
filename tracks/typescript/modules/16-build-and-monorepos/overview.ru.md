@@ -84,3 +84,4 @@ $ node dist/main.js
 - Монорепозиторий
 - Публикация библиотеки
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
+- [Производительность компилятора](../20-compiler-performance/overview.ru.md) — замеры, incremental, isolatedDeclarations

@@ -84,3 +84,4 @@ $ node dist/main.js
 - Monorepo
 - Library publishing
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
+- [Compiler performance](../20-compiler-performance/overview.en.md) — measurements, incremental, isolatedDeclarations

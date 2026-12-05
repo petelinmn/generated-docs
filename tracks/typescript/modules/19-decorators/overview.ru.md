@@ -94,3 +94,4 @@ result 3
 - [06 · Дженерики](../06-generics/overview.ru.md)
 - [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
 - модуль 20 дорожной карты (Производительность компилятора)
+- [Производительность компилятора](../20-compiler-performance/overview.ru.md) — замеры, incremental, isolatedDeclarations

@@ -96,3 +96,4 @@ console.log(port);
 - module 20 of the roadmap (Compiler performance)
 - type-fest
 - [19 · Decorators](../19-decorators/overview.en.md)
+- [Compiler performance](../20-compiler-performance/overview.en.md) — measurements, incremental, isolatedDeclarations
