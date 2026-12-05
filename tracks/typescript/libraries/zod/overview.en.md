@@ -88,3 +88,4 @@ if (!r.success) {
 - Analogues: [Python: Pydantic](../../../python/libraries/pydantic/overview.en.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.en.md)
 - Next steps: Validated config, Typed API client
 - [13 · Errors and data validation](../../modules/13-errors-and-validation/overview.en.md)
+- [Validated configuration](../../recipes/validated-config/overview.en.md) — environment variables and a schema
