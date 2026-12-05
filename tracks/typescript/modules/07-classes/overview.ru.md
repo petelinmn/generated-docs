@@ -88,3 +88,4 @@ Account { owner: 'Ann', balance: 50 }
 - модуль 19 дорожной карты (Декораторы)
 - [06 · Классы (JavaScript)](../../../javascript/modules/06-classes/overview.ru.md)
 - Аналог: [C#: основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md)
+- [08 · Модули и конфигурация](../08-modules-and-tsconfig/overview.ru.md)

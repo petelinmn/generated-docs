@@ -88,3 +88,4 @@ Account { owner: 'Ann', balance: 50 }
 - module 19 of the roadmap (Decorators)
 - [06 · Classes (JavaScript)](../../../javascript/modules/06-classes/overview.en.md)
 - Analogue: [C#: OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md)
+- [08 · Modules and configuration](../08-modules-and-tsconfig/overview.en.md)

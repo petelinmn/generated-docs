@@ -81,3 +81,4 @@ Hello, 42
 - Дальше: модуль 02 дорожной карты (Базовые типы)
 - Аналоги: [Python: окружение](../../../python/modules/01-environment/overview.ru.md)
 [02 · Базовые типы](../02-basic-types/overview.ru.md)
+- [08 · Модули и конфигурация](../08-modules-and-tsconfig/overview.ru.md)
