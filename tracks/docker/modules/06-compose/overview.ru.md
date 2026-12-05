@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,compose-file,services,multi-container]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Docker Compose
@@ -89,3 +89,4 @@ hello from compose
 - Раньше: [04 · Тома и данные](../04-volumes-and-data/overview.ru.md), [05 · Сети](../05-networking/overview.ru.md), [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Оркестрация: [Kubernetes · Deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
 - Дальше: [09 · Compose на практике](../09-compose-in-practice/overview.ru.md)
+- [Приложение с базой данных в Compose](../../recipes/compose-app-with-db/overview.ru.md) — рецепт: том, healthcheck, порядок запуска

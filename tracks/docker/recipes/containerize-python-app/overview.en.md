@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,dockerfile,python,flask,gunicorn,non-root,healthcheck,layer-cache]
 versions: "Docker 29.6, python:3.12-slim, Flask 3, gunicorn 23"
 status: draft
-updated: 2026-12-05
+updated: 2026-12-04
 ---
 
 # Containerizing a Python application
@@ -112,4 +112,4 @@ The application answers, but `uid` is 0: the process runs as root.
 - module 03 of the roadmap (Dockerfile)
 - module 08 of the roadmap (Image optimization and security)
 - A minimal image
-- An application with a database in Compose
+- [An application with a database in Compose](../compose-app-with-db/overview.en.md) — the next step

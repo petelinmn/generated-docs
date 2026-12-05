@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,healthcheck,profiles,env-file,override]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Compose на практике
@@ -95,3 +95,4 @@ GREETING=from-env-file
 - Раньше: [06 · Docker Compose](../06-compose/overview.ru.md), [08 · Оптимизация и безопасность образов](../08-image-optimization-and-security/overview.ru.md)
 - Дальше: модуль 10 · Конфигурация во время выполнения (в дорожной карте [трека](../../overview.ru.md))
 - Глубже: [10 · Конфигурация во время выполнения](../10-runtime-configuration/overview.ru.md)
+- [Приложение с базой данных в Compose](../../recipes/compose-app-with-db/overview.ru.md) — рецепт: том, healthcheck, порядок запуска

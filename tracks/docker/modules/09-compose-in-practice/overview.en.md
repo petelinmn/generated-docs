@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,healthcheck,profiles,env-file,override]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Compose in practice
@@ -95,3 +95,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [06 · Docker Compose](../06-compose/overview.en.md), [08 · Image optimization and security](../08-image-optimization-and-security/overview.en.md)
 - Next: module 10 · Runtime configuration (in the [track](../../overview.en.md) roadmap)
 - Deeper: [10 · Runtime configuration](../10-runtime-configuration/overview.en.md)
+- [An application with a database in Compose](../../recipes/compose-app-with-db/overview.en.md) — recipe: volume, healthcheck, start order

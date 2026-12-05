@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,dockerfile,python,flask,gunicorn,non-root,healthcheck,layer-cache]
 versions: "Docker 29.6, python:3.12-slim, Flask 3, gunicorn 23"
 status: draft
-updated: 2026-12-05
+updated: 2026-12-04
 ---
 
 # Контейнеризация Python-приложения
@@ -112,4 +112,4 @@ $ for i in $(seq 1 30); do curl -sf localhost:18101/health >/dev/null && break; 
 - модуль 03 дорожной карты (Dockerfile)
 - модуль 08 дорожной карты (Оптимизация и безопасность образов)
 - Минимальный образ
-- Приложение с базой данных в Compose
+- [Приложение с базой данных в Compose](../compose-app-with-db/overview.ru.md) — следующий шаг

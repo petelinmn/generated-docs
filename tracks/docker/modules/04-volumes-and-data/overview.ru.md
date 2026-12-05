@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,volumes,bind-mount,tmpfs,persistence,storage]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Тома и данные
@@ -72,3 +72,4 @@ saved
 - Дальше: [05 · Сети](../05-networking/overview.ru.md)
 - В Kubernetes: [Хранилище](../../../kubernetes/modules/08-storage/overview.ru.md)
 - Основа: [Linux: диски и файловые системы](../../../linux/modules/13-storage-and-disks/overview.ru.md)
+- [Приложение с базой данных в Compose](../../recipes/compose-app-with-db/overview.ru.md) — рецепт: том, healthcheck, порядок запуска

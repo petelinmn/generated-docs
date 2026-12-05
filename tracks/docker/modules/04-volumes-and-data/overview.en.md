@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,volumes,bind-mount,tmpfs,persistence,storage]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Volumes and data
@@ -72,3 +72,4 @@ The data outlived both containers. Details are in the [basic theory](basics.en.m
 - Next: [05 · Networking](../05-networking/overview.en.md)
 - In Kubernetes: [Storage](../../../kubernetes/modules/08-storage/overview.en.md)
 - Foundation: [Linux: storage and disks](../../../linux/modules/13-storage-and-disks/overview.en.md)
+- [An application with a database in Compose](../../recipes/compose-app-with-db/overview.en.md) — recipe: volume, healthcheck, start order
