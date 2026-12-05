@@ -112,3 +112,4 @@ $ npx vitest run --reporter=verbose
 - vitest
 - [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
 - [15 · Declaration files](../15-declaration-files/overview.en.md)
+- [vitest (library)](../../libraries/vitest/overview.en.md) — reference for running, configuration and projects
