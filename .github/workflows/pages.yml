@@ -34,7 +34,7 @@ jobs:
       - run: npm run docs:build
         env:
           # Headroom: the build ran out of the default heap (about 4 GB) before metaChunk was enabled.
-          NODE_OPTIONS: --max-old-space-size=6144
+          NODE_OPTIONS: --max-old-space-size=8192
 
       - uses: actions/configure-pages@v5
 
