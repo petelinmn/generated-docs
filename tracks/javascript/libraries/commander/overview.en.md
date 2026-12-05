@@ -79,3 +79,4 @@ program.parse(["a.txt", "b.txt", "-n", "3", "--json"], { from: "user" });
 - [15 · Testing](../../modules/15-testing/overview.en.md)
 - [Project: a Node.js CLI utility](../../projects/cli-tool/overview.en.md)
 - Analogues: [Python: Typer](../../../python/libraries/typer/overview.en.md), [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.en.md)
+[Recipe: a console tool](../../recipes/cli-app/overview.en.md)

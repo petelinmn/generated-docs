@@ -84,3 +84,4 @@ console.log(JSON.stringify(await fsp.readFile(file, 'utf8')));
 - Аналог в Python: [Файлы и ввод-вывод](../../../python/modules/11-files-and-io/overview.ru.md)
 - Дальше: [19 · Производительность и память](../19-performance-and-memory/overview.ru.md)
 [21 · HTTP-сервис на Node.js](../../modules/21-http-service/overview.ru.md)
+[Рецепт: консольная утилита](../../recipes/cli-app/overview.ru.md)
