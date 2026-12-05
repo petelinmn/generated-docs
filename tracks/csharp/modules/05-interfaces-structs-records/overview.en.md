@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [interface, abstract-class, struct, record, value-semantics, value-equality, with-expression, deconstruction, equals]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Interfaces, structs, records
@@ -72,3 +72,4 @@ Console.WriteLine(a with { Age = 31 });   // Person { Name = Ann, Age = 31 }
 - The same in other tracks: [Python](../../../python/overview.en.md) — `Protocol`, `dataclass`
 - Recipes and libraries: [FluentValidation](../../libraries/fluentvalidation/overview.en.md), [NSubstitute](../../libraries/nsubstitute/overview.en.md), [Refit](../../libraries/refit/overview.en.md)
 - [System.Text.Json](../12c-system-text-json/overview.en.md)
+[TypeScript: objects and interfaces](../../../typescript/modules/03-objects-and-interfaces/overview.en.md)
