@@ -92,3 +92,4 @@ await withServer(
 - [Fastify](../../libraries/fastify/overview.en.md)
 - [Project: a Node.js REST service](../../projects/rest-service/overview.en.md)
 - Analogues: [Python: FastAPI](../../../python/modules/19-web-fastapi/overview.en.md), [C#: ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md)
+[Recipe: a REST API](../../recipes/rest-api/overview.en.md)

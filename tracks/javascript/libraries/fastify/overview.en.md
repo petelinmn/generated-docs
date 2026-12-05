@@ -87,3 +87,4 @@ await show(app, { method: "GET", url: "/nope" });
 - [Project: a Node.js REST service](../../projects/rest-service/overview.en.md)
 - Analogues: [Python: FastAPI](../../../python/modules/19-web-fastapi/overview.en.md), [C#: ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md)
 [21 · An HTTP service on Node.js](../../modules/21-http-service/overview.en.md)
+[Recipe: a REST API](../../recipes/rest-api/overview.en.md)
