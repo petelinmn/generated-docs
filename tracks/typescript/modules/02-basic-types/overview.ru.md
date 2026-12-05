@@ -83,3 +83,4 @@ string number bigint boolean symbol undefined 42
 - модуль 03 дорожной карты (Объекты и интерфейсы)
 - модуль 05 дорожной карты (Объединения и сужение типов)
 - Аналог: [Python: аннотации типов](../../../python/modules/09-type-hints/overview.ru.md)
+[05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
