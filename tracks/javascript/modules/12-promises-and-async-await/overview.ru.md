@@ -84,3 +84,4 @@ a b
 - [Suspense и transitions в React](../../../react/modules/12-concurrent-features/overview.ru.md)
 - Аналог в Python: [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 [Рецепт: fetch с повторами](../../recipes/fetch-with-retry/overview.ru.md)
+[TypeScript: типы для асинхронного кода](../../../typescript/modules/12-async-types/overview.ru.md)

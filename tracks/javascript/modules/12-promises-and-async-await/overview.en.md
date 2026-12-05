@@ -84,3 +84,4 @@ Two operations run simultaneously, and `await` waits for both.
 - [Suspense and transitions in React](../../../react/modules/12-concurrent-features/overview.en.md)
 - Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)
 [Recipe: fetch with retries](../../recipes/fetch-with-retry/overview.en.md)
+[TypeScript: types for asynchronous code](../../../typescript/modules/12-async-types/overview.en.md)

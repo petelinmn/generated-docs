@@ -81,3 +81,4 @@ false
 - Аналоги: [Python: Pydantic](../../../python/libraries/pydantic/overview.ru.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md)
 Рецепт: [конфигурация из окружения](../../recipes/config-from-env/overview.ru.md)
 Безопасность: [20 · Безопасность](../../modules/20-security/overview.ru.md)
+[TypeScript: Zod](../../../typescript/libraries/zod/overview.ru.md)
