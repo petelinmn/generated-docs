@@ -84,3 +84,4 @@ Ann
 - модуль 14 дорожной карты (Тестирование: vitest)
 - [Zod](../../libraries/zod/overview.ru.md)
 - Проверенная конфигурация
+- [14 · Тестирование: vitest](../14-testing-vitest/overview.ru.md)

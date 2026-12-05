@@ -84,3 +84,4 @@ Ann
 - module 14 of the roadmap (Testing: vitest)
 - [Zod](../../libraries/zod/overview.en.md)
 - Validated configuration
+- [14 · Testing: vitest](../14-testing-vitest/overview.en.md)

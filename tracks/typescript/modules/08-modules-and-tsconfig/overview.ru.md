@@ -83,3 +83,4 @@ console.log(add(...p));
 - модуль 15 дорожной карты (Файлы объявлений)
 - модуль 16 дорожной карты (Сборка и монорепозитории)
 - [01 · Окружение TypeScript](../01-environment/overview.ru.md)
+- [14 · Тестирование: vitest](../14-testing-vitest/overview.ru.md)
