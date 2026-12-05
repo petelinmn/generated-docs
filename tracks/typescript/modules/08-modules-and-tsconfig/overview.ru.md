@@ -85,3 +85,4 @@ console.log(add(...p));
 - [01 · Окружение TypeScript](../01-environment/overview.ru.md)
 - [14 · Тестирование: vitest](../14-testing-vitest/overview.ru.md)
 - [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
+- [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
