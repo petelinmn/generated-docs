@@ -85,3 +85,4 @@ $ node dist/main.js
 - Публикация библиотеки
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 - [Производительность компилятора](../20-compiler-performance/overview.ru.md) — замеры, incremental, isolatedDeclarations
+- [Публикация библиотеки](../../recipes/library-publishing/overview.ru.md) — `exports`, типы, ESM и CommonJS

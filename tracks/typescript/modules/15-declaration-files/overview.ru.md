@@ -90,3 +90,4 @@ hi Ann 1.0
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - Публикация библиотеки
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
+- [Публикация библиотеки](../../recipes/library-publishing/overview.ru.md) — `exports`, типы, ESM и CommonJS

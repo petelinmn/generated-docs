@@ -90,3 +90,4 @@ hi Ann 1.0
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
 - Library publishing
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
+- [Library publishing](../../recipes/library-publishing/overview.en.md) — `exports`, types, ESM and CommonJS
