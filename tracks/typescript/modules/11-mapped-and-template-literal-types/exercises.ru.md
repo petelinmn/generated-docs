@@ -79,7 +79,7 @@ Ann 30
 
 <details><summary>Подсказка</summary>
 
-`as `on${Capitalize<string & K>}``.
+``as `on${Capitalize<string & K>}` ``.
 
 </details>
 
