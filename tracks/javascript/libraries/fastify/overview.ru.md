@@ -86,3 +86,4 @@ await show(app, { method: "GET", url: "/nope" });
 - [15 · Тестирование](../../modules/15-testing/overview.ru.md)
 - [Проект: REST-сервис на Node.js](../../projects/rest-service/overview.ru.md)
 - Аналоги: [Python: FastAPI](../../../python/modules/19-web-fastapi/overview.ru.md), [C#: ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)
+[21 · HTTP-сервис на Node.js](../../modules/21-http-service/overview.ru.md)
