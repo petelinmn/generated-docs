@@ -81,3 +81,4 @@ ok {'n': 3}
 - Recipe: an async scraper
 - Analogues: [C#: Polly](../../../csharp/libraries/polly/overview.en.md)
 - [Recipe: an async scraper](../../recipes/async-scraper/overview.en.md)
+[JavaScript: fetch with retries](../../../javascript/recipes/fetch-with-retry/overview.en.md)

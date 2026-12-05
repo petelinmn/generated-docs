@@ -83,3 +83,4 @@ Two operations run simultaneously, and `await` waits for both.
 - [Effects and cancellation in React](../../../react/modules/06-effects/overview.en.md)
 - [Suspense and transitions in React](../../../react/modules/12-concurrent-features/overview.en.md)
 - Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)
+[Recipe: fetch with retries](../../recipes/fetch-with-retry/overview.en.md)

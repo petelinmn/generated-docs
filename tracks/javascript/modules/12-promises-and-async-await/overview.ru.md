@@ -83,3 +83,4 @@ a b
 - [Эффекты и отмена в React](../../../react/modules/06-effects/overview.ru.md)
 - [Suspense и transitions в React](../../../react/modules/12-concurrent-features/overview.ru.md)
 - Аналог в Python: [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
+[Рецепт: fetch с повторами](../../recipes/fetch-with-retry/overview.ru.md)

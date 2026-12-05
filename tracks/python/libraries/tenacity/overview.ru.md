@@ -81,3 +81,4 @@ ok {'n': 3}
 - Рецепт: async-скрейпер
 - Аналоги: [C#: Polly](../../../csharp/libraries/polly/overview.ru.md)
 - [Рецепт: асинхронный скрейпер](../../recipes/async-scraper/overview.ru.md)
+[JavaScript: fetch с повторами](../../../javascript/recipes/fetch-with-retry/overview.ru.md)
