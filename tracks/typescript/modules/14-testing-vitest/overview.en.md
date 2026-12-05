@@ -111,3 +111,4 @@ $ npx vitest run --reporter=verbose
 - module 15 of the roadmap (Declaration files)
 - vitest
 - [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
+- [15 · Declaration files](../15-declaration-files/overview.en.md)

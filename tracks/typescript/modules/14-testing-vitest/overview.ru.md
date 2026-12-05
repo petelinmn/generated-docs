@@ -111,3 +111,4 @@ $ npx vitest run --reporter=verbose
 - модуль 15 дорожной карты (Файлы деклараций)
 - vitest
 - [08 · Модули и tsconfig](../08-modules-and-tsconfig/overview.ru.md)
+- [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)

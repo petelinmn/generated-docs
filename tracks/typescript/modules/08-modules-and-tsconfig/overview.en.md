@@ -84,3 +84,4 @@ console.log(add(...p));
 - module 16 of the roadmap (Build and monorepos)
 - [01 · TypeScript environment](../01-environment/overview.en.md)
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
+- [15 · Declaration files](../15-declaration-files/overview.en.md)
