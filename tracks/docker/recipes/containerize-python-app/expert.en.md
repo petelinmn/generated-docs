@@ -141,7 +141,7 @@ alpine is smaller but has musl and unavailable wheels; slim is more reliable for
 ## Related materials
 
 - [Advanced level](advanced.en.md)
-- A minimal image
+- [A minimal image](../minimal-image/overview.en.md)
 - module 08 of the roadmap (Image optimization and security)
 
 ## Sources

@@ -111,5 +111,5 @@ The application answers, but `uid` is 0: the process runs as root.
 
 - module 03 of the roadmap (Dockerfile)
 - module 08 of the roadmap (Image optimization and security)
-- A minimal image
+- [A minimal image](../minimal-image/overview.en.md)
 - [An application with a database in Compose](../compose-app-with-db/overview.en.md) — the next step

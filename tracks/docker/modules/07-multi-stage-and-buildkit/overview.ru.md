@@ -78,3 +78,4 @@ hello from a static binary
 - Раньше: [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Дальше: [08 · Оптимизация и безопасность образов](../08-image-optimization-and-security/overview.ru.md)
 - Сборка образов в CI: [CI/CD · 08 Контейнеры в CI](../../../cicd/modules/08-containers-in-ci/overview.ru.md)
+- [Минимальный образ](../../recipes/minimal-image/overview.ru.md) — рецепт: slim, alpine, scratch

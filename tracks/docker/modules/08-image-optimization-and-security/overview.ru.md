@@ -77,3 +77,4 @@ uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
 - Основа: [Linux: пакеты](../../../linux/modules/07-packages/overview.ru.md)
 - Проверки безопасности в CI: [CI/CD · 09 Quality gates](../../../cicd/modules/09-quality-gates/overview.ru.md)
 - [Контейнеризация Python-приложения](../../recipes/containerize-python-app/overview.ru.md) — рецепт: кэш слоёв, не root, healthcheck
+- [Минимальный образ](../../recipes/minimal-image/overview.ru.md) — рецепт: slim, alpine, scratch
