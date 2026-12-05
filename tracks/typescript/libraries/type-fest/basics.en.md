@@ -145,7 +145,7 @@ false true
 
 - [Overview](overview.en.md)
 - [Advanced theory](advanced.en.md)
-- module 05 of the roadmap (Generics)
+- [06 · Generics](../../modules/06-generics/overview.en.md)
 
 ## Sources
 

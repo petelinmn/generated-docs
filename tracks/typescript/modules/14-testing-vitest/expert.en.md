@@ -171,7 +171,7 @@ It expects the test to fail: while it fails it counts as passed (marked as an ex
 
 - [Advanced theory](advanced.en.md)
 - vitest
-- module 17 of the roadmap (Type system internals)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources
 

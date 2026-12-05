@@ -204,8 +204,8 @@ snippet.ts(3,3): error TS2411: Property 'name' of type 'string' is not assignabl
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- модуль 09 дорожной карты (Служебные типы)
-- модуль 17 дорожной карты (Устройство системы типов)
+- [09 · Служебные типы](../09-utility-types/overview.ru.md)
+- [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 
 ## Источники
 

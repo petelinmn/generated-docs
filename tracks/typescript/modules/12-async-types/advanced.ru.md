@@ -181,7 +181,7 @@ snippet.ts(9,7): error TS2322: Type '"text" | 42' is not assignable to type 'nev
   Type '"text"' is not assignable to type 'never'.
 ```
 
-`Awaited<ReturnType<typeof f>>` — идиома «тип значения, которое вернёт `f` после `await`». Подробнее о служебных типах — в модуле модуль 09 дорожной карты (Служебные типы).
+`Awaited<ReturnType<typeof f>>` — идиома «тип значения, которое вернёт `f` после `await`». Подробнее о служебных типах — в модуле [09 · Служебные типы](../09-utility-types/overview.ru.md).
 
 ## Плавающие промисы
 
@@ -204,7 +204,7 @@ n=1
 n=2
 ```
 
-Колбэк `async (n) => ...` возвращает `Promise<void>`, а `forEach` ждёт колбэк, возвращающий `void`; такая подстановка разрешена, поэтому `"after forEach"` печатается раньше `n=1`. Для поиска таких ошибок используют правила линтера `no-floating-promises` и `no-misused-promises` ([typescript-eslint](https://typescript-eslint.io/rules/no-floating-promises/)); см. модуль 21 дорожной карты (TypeScript в продакшене).
+Колбэк `async (n) => ...` возвращает `Promise<void>`, а `forEach` ждёт колбэк, возвращающий `void`; такая подстановка разрешена, поэтому `"after forEach"` печатается раньше `n=1`. Для поиска таких ошибок используют правила линтера `no-floating-promises` и `no-misused-promises` ([typescript-eslint](https://typescript-eslint.io/rules/no-floating-promises/)); см. [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md).
 
 ## Асинхронные итераторы и генераторы
 
@@ -346,7 +346,7 @@ true TimeoutError
 ## Связанные материалы
 
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
-- модуль 09 дорожной карты (Служебные типы), модуль 10 дорожной карты (Условные типы и infer)
+- [09 · Служебные типы](../09-utility-types/overview.ru.md), [10 · Условные типы и infer](../10-conditional-types/overview.ru.md)
 - [JavaScript: промисы и async/await, продвинутый уровень](../../../javascript/modules/12-promises-and-async-await/advanced.ru.md)
 
 ## Источники

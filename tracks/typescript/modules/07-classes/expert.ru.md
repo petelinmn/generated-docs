@@ -210,7 +210,7 @@ Definite assignment: компилятор не проверяет инициал
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- модуль 19 дорожной карты (Декораторы)
+- [19 · Декораторы](../19-decorators/overview.ru.md)
 - [06 · Классы (JavaScript)](../../../javascript/modules/06-classes/overview.ru.md)
 
 ## Источники

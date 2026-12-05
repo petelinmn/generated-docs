@@ -187,8 +187,8 @@ ok
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 10 of the roadmap (Conditional types and `infer`)
-- module 11 of the roadmap (Mapped and template literal types)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
+- [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
 - type-fest
 
 ## Sources

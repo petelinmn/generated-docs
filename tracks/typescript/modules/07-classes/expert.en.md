@@ -210,7 +210,7 @@ A function that takes a constructor and returns an extended class; a way to comb
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 19 of the roadmap (Decorators)
+- [19 · Decorators](../19-decorators/overview.en.md)
 - [06 · Classes (JavaScript)](../../../javascript/modules/06-classes/overview.en.md)
 
 ## Sources

@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## Коротко
 
-Проверка типов — самая дорогая часть работы с TypeScript. Начинайте с измерения: `tsc --extendedDiagnostics` показывает число файлов, строк, типов и инстанцирований. Типичные причины медленной проверки: лишние файлы (по умолчанию `lib` включает DOM и другие библиотеки), глубокие рекурсивные и обобщённые типы, шаблонные типы с большим декартовым произведением, отсутствие `incremental`. Ускоряют: сужение `lib` и `types`, `skipLibCheck`, инкрементальная сборка и [project references](../16-build-and-monorepos/overview.ru.md), явные аннотации на границах модулей (`isolatedDeclarations`) и упрощение типов. Предыдущий модуль — [19 · Декораторы](../19-decorators/overview.ru.md), следующий — модуль 21 дорожной карты (TypeScript в продакшене).
+Проверка типов — самая дорогая часть работы с TypeScript. Начинайте с измерения: `tsc --extendedDiagnostics` показывает число файлов, строк, типов и инстанцирований. Типичные причины медленной проверки: лишние файлы (по умолчанию `lib` включает DOM и другие библиотеки), глубокие рекурсивные и обобщённые типы, шаблонные типы с большим декартовым произведением, отсутствие `incremental`. Ускоряют: сужение `lib` и `types`, `skipLibCheck`, инкрементальная сборка и [project references](../16-build-and-monorepos/overview.ru.md), явные аннотации на границах модулей (`isolatedDeclarations`) и упрощение типов. Предыдущий модуль — [19 · Декораторы](../19-decorators/overview.ru.md), следующий — [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md).
 
 ## Ключевые идеи
 
@@ -72,5 +72,5 @@ Instantiations:      0
 - [08 · Модули и tsconfig](../08-modules-and-tsconfig/overview.ru.md)
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
-- модуль 21 дорожной карты (TypeScript в продакшене)
+- [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md)
 - [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md) — миграция с JavaScript, строгость, проектирование API

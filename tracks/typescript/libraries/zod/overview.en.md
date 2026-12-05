@@ -83,8 +83,8 @@ if (!r.success) {
 ## Related materials
 
 - The same tool without types: [Zod in the JavaScript track](../../../javascript/libraries/zod/overview.en.md)
-- module 13 of the roadmap (Errors and data validation)
-- module 06 of the roadmap (Generics)
+- [13 · Errors and data validation](../../modules/13-errors-and-validation/overview.en.md)
+- [06 · Generics](../../modules/06-generics/overview.en.md)
 - Analogues: [Python: Pydantic](../../../python/libraries/pydantic/overview.en.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.en.md)
 - Next steps: Validated config, Typed API client
 - [13 · Errors and data validation](../../modules/13-errors-and-validation/overview.en.md)

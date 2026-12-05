@@ -188,7 +188,7 @@ a.ts(1,30): error TS2591: Cannot find name 'node:fs'. Do you need to install typ
 
 - [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [01 · JavaScript environment](../../../javascript/modules/01-environment/overview.en.md)
-- module 08 of the roadmap (Modules and configuration)
+- [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
 
 ## Sources
 

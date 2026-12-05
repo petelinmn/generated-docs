@@ -215,7 +215,7 @@ console.log(t[sym], typeof k);
 
 - [Основы](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [10 · Условные типы и `infer`](../10-conditional-types/overview.ru.md)
-- модуль 18 дорожной карты (Программирование на уровне типов)
+- [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
 
 ## Источники
 

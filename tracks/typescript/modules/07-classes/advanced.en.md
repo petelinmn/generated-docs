@@ -202,8 +202,8 @@ The `!` operator ("definite assignment") tells the compiler the field will be se
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 19 of the roadmap (Decorators)
-- module 17 of the roadmap (Type system internals)
+- [19 · Decorators](../19-decorators/overview.en.md)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources
 

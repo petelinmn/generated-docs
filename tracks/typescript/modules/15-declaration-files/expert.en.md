@@ -201,8 +201,8 @@ No: a mismatch shows only at run time.
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 16 of the roadmap (Build and monorepos)
-- module 17 of the roadmap (Type system internals)
+- [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources
 

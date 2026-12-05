@@ -219,9 +219,9 @@ Without parentheses `{ ok: true }` is a block with a label, so the function retu
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 05 of the roadmap (Unions and narrowing)
-- module 06 of the roadmap (Generics)
-- module 09 of the roadmap (Utility types)
+- [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
+- [06 · Generics](../06-generics/overview.en.md)
+- [09 · Utility types](../09-utility-types/overview.en.md)
 
 ## Sources
 

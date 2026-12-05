@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-Utility types are ready-made generics of the TypeScript standard library that build a new type from an existing one: make fields optional, choose a subset of keys, compute a function's result type. They avoid duplication: instead of separate `UserPatch` and `UserPublic` you write `Partial<User>` and `Omit<User, "password">`. Inside they are mapped and conditional types (modules 10 and 11). The previous module is module 08 of the roadmap (Modules and configuration).
+Utility types are ready-made generics of the TypeScript standard library that build a new type from an existing one: make fields optional, choose a subset of keys, compute a function's result type. They avoid duplication: instead of separate `UserPatch` and `UserPublic` you write `Partial<User>` and `Omit<User, "password">`. Inside they are mapped and conditional types (modules 10 and 11). The previous module is [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md).
 
 ## Key ideas
 
@@ -83,6 +83,6 @@ console.log(f, ro);
 
 - [03 · Objects and interfaces](../03-objects-and-interfaces/overview.en.md)
 - [06 · Generics](../06-generics/overview.en.md)
-- module 10 of the roadmap (Conditional types and `infer`)
-- module 11 of the roadmap (Mapped and template literal types)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
+- [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
 - [type-fest (library)](../../libraries/type-fest/overview.en.md) — ready-made utility types

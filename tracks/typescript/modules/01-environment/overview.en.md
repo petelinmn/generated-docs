@@ -78,7 +78,7 @@ The error is found before running, but the program still executed: types were er
 ## Related materials
 
 - Prerequisite: [01 · JavaScript environment](../../../javascript/modules/01-environment/overview.en.md)
-- Next: module 02 of the roadmap (Basic types)
+- Next: [02 · Basic types](../02-basic-types/overview.en.md)
 - Analogues: [Python: environment](../../../python/modules/01-environment/overview.en.md)
 [02 · Basic types](../02-basic-types/overview.en.md)
 - [08 · Modules and configuration](../08-modules-and-tsconfig/overview.en.md)

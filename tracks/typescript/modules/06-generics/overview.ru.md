@@ -77,7 +77,7 @@ console.log(a, b, c);
 
 - [04 · Функции](../04-functions/overview.ru.md)
 - [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
-- модуль 09 дорожной карты (Служебные типы)
-- модуль 10 дорожной карты (Условные типы и `infer`)
+- [09 · Служебные типы](../09-utility-types/overview.ru.md)
+- [10 · Условные типы и infer](../10-conditional-types/overview.ru.md)
 - Аналог: [C#: коллекции и дженерики](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)

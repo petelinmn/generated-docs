@@ -263,7 +263,7 @@ snippet.ts(15,15): error TS18046: 'e' is of type 'unknown'.
 
 - **Explicit annotations versus inference.** For public functions an explicit `Promise<T>` protects the contract; for local ones inference is enough.
 - **`Promise.all` versus `allSettled`.** `all` fails fast at the first error; `allSettled` gives the full picture at the cost of manual narrowing.
-- **A result as a value (`Result<T, E>`).** Instead of exceptions some code returns `{ ok: true, value } | { ok: false, error }`: errors become part of the type (see module 13 of the roadmap (Errors and data validation)). The price is that signatures become "infected".
+- **A result as a value (`Result<T, E>`).** Instead of exceptions some code returns `{ ok: true, value } | { ok: false, error }`: errors become part of the type (see [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)). The price is that signatures become "infected".
 - **Libraries.** For cancellation and concurrency people use `AbortSignal`, `p-limit`, Effect; their types are their own.
 - **A linter instead of the compiler.** Floating promises are caught only by `typescript-eslint`.
 
@@ -385,7 +385,7 @@ No, `TS2488`: you need `for await...of`. The reverse is allowed: `for await` acc
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 10 of the roadmap (Conditional types and infer) (how `Awaited` works)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md) (how `Awaited` works)
 - [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/expert.en.md)
 - Analogues: [Python: asyncio](../../../python/modules/14-asyncio/expert.en.md), [C#: async/await](../../../csharp/modules/10-async-await/expert.en.md)
 

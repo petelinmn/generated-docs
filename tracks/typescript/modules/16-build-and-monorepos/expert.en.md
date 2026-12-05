@@ -161,8 +161,8 @@ When a bundler builds the code, `tsc` produces only the `.d.ts`.
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 17 of the roadmap (Type system internals)
-- module 20 of the roadmap (Compiler performance)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
+- [20 · Compiler performance](../20-compiler-performance/overview.en.md)
 - Monorepo
 
 ## Sources

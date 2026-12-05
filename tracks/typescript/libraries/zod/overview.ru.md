@@ -83,8 +83,8 @@ if (!r.success) {
 ## Связанные материалы
 
 - Тот же инструмент без типов: [Zod в треке JavaScript](../../../javascript/libraries/zod/overview.ru.md)
-- модуль 13 дорожной карты (Ошибки и валидация данных)
-- модуль 06 дорожной карты (Дженерики)
+- [13 · Ошибки и валидация данных](../../modules/13-errors-and-validation/overview.ru.md)
+- [06 · Дженерики](../../modules/06-generics/overview.ru.md)
 - Аналоги: [Python: Pydantic](../../../python/libraries/pydantic/overview.ru.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md)
 - Следующие шаги: Проверенная конфигурация, Типизированный API-клиент
 - [13 · Ошибки и валидация данных](../../modules/13-errors-and-validation/overview.ru.md)

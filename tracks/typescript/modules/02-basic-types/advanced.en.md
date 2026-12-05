@@ -187,8 +187,8 @@ If a new variant is added to `Shape`, the assignment to `never` stops compiling 
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 05 of the roadmap (Unions and narrowing)
-- module 09 of the roadmap (Utility types)
+- [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
+- [09 · Utility types](../09-utility-types/overview.en.md)
 
 ## Sources
 

@@ -181,7 +181,7 @@ Node.js does not see type errors: the value of `n` was printed as is. So a proje
 
 - [Advanced theory](advanced.en.md)
 - [01 · JavaScript environment](../../../javascript/modules/01-environment/overview.en.md)
-- Next: module 02 of the roadmap (Basic types)
+- Next: [02 · Basic types](../02-basic-types/overview.en.md)
 
 ## Sources
 

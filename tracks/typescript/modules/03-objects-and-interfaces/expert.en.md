@@ -204,8 +204,8 @@ Usually `interface extends`: interfaces are named types, cached and compared by 
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 09 of the roadmap (Utility types)
-- module 17 of the roadmap (Type system internals)
+- [09 · Utility types](../09-utility-types/overview.en.md)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources
 

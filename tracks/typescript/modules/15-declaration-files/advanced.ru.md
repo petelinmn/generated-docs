@@ -223,7 +223,7 @@ console.log(typeof x);
 
 - [Базовая теория](basics.ru.md)
 - [Экспертная теория](expert.ru.md)
-- модуль 16 дорожной карты (Сборка и монорепозитории)
+- [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - [11 · Отображаемые и шаблонные литеральные типы](../11-mapped-and-template-literal-types/overview.ru.md)
 
 ## Источники

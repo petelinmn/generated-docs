@@ -215,7 +215,7 @@ console.log(t[sym], typeof k);
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
 - [10 · Conditional types and `infer`](../10-conditional-types/overview.en.md)
-- module 18 of the roadmap (Type-level programming)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 
 ## Sources
 

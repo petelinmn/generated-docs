@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-**Prerequisites:** module 06 of the roadmap (Generics), [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/basics.en.md) · All examples were checked with TypeScript 7.0.2 (`strict`, `module: nodenext`) and Node.js 24.15, run through `tsx`.
+**Prerequisites:** [06 · Generics](../06-generics/overview.en.md), [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/basics.en.md) · All examples were checked with TypeScript 7.0.2 (`strict`, `module: nodenext`) and Node.js 24.15, run through `tsx`.
 
 A trick used below: the assignment `const x: never = value` deliberately fails, and the compiler's message shows the inferred type of the value.
 
@@ -160,7 +160,7 @@ try {
 Error: boom
 ```
 
-More about checks at boundaries is in the module module 13 of the roadmap (Errors and data validation).
+More about checks at boundaries is in [13 · Errors and data validation](../13-errors-and-validation/overview.en.md).
 
 ## Several promises: Promise.all
 
@@ -203,7 +203,7 @@ console.log(n + 1, s.toUpperCase(), flag);
 ## Related materials
 
 - Next: [advanced theory](advanced.en.md)
-- module 06 of the roadmap (Generics), module 05 of the roadmap (Unions and narrowing)
+- [06 · Generics](../06-generics/overview.en.md), [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
 - [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/basics.en.md)
 
 ## Sources

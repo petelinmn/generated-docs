@@ -181,7 +181,7 @@ Ann not a number
 
 - [Продвинутая теория](advanced.ru.md)
 - [01 · Окружение JavaScript](../../../javascript/modules/01-environment/overview.ru.md)
-- Дальше: модуль 02 дорожной карты (Базовые типы)
+- Дальше: [02 · Базовые типы](../02-basic-types/overview.ru.md)
 
 ## Источники
 

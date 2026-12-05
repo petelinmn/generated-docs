@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-A union `A | B` says: the value is of one of the types. Until the type is refined only what is common to all variants is available. **Narrowing** refines the type inside a code branch by a check: `typeof`, `instanceof`, `in`, equality, truthiness or your own predicate function. **Discriminated unions** are especially handy — variants with a common literal field (`kind`) on which `switch` narrows the type, and a `default` branch of type `never` guarantees all cases are covered. An intersection `A & B` is a value fitting both types at once. The previous module is [04 · Functions](../04-functions/overview.en.md); the next on the topic is module 06 of the roadmap (Generics).
+A union `A | B` says: the value is of one of the types. Until the type is refined only what is common to all variants is available. **Narrowing** refines the type inside a code branch by a check: `typeof`, `instanceof`, `in`, equality, truthiness or your own predicate function. **Discriminated unions** are especially handy — variants with a common literal field (`kind`) on which `switch` narrows the type, and a `default` branch of type `never` guarantees all cases are covered. An intersection `A & B` is a value fitting both types at once. The previous module is [04 · Functions](../04-functions/overview.en.md); the next on the topic is [06 · Generics](../06-generics/overview.en.md).
 
 ## Key ideas
 
@@ -77,8 +77,9 @@ console.log(JSON.stringify([pad(3), pad("ab")]));
 
 - [02 · Basic types](../02-basic-types/overview.en.md)
 - [04 · Functions](../04-functions/overview.en.md)
-- module 06 of the roadmap (Generics)
-- module 10 of the roadmap (Conditional types and `infer`)
+- [06 · Generics](../06-generics/overview.en.md)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
 - Analogue: [C#: modern C# — pattern matching](../../../csharp/modules/11-modern-csharp/overview.en.md)
 - [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
+- [ts-pattern (library)](../../libraries/ts-pattern/overview.en.md) — pattern matching and exhaustiveness

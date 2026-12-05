@@ -247,7 +247,7 @@ snippet.ts(4,24): error TS2353: Object literal may only specify known properties
 
 - [Advanced theory](advanced.en.md)
 - [Zod in the JavaScript track](../../../javascript/libraries/zod/overview.en.md) — the runtime: coercion, errors, async checks
-- module 13 of the roadmap (Errors and data validation)
+- [13 · Errors and data validation](../../modules/13-errors-and-validation/overview.en.md)
 
 ## Sources
 

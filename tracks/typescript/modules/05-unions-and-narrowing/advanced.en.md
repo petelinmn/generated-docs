@@ -216,9 +216,9 @@ A conditional type `T extends U ? X : Y` is applied to each member of a union se
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 06 of the roadmap (Generics)
-- module 10 of the roadmap (Conditional types and `infer`)
-- module 18 of the roadmap (Type-level programming)
+- [06 · Generics](../06-generics/overview.en.md)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 
 ## Sources
 

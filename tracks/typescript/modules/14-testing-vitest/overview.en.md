@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-vitest is a Vite-based test framework: it runs `.ts` files without a separate build and supports ESM, mocks, timers, snapshots and type tests. A test is a call `it("description", () => { ... })` with assertions `expect(value).toBe(expected)`; `vitest run` executes all `*.test.ts` files once and exits with code 1 on failure. The types of the test files are checked by `tsc`, while vitest only executes the code. The previous module is [13 · Errors and data validation](../13-errors-and-validation/overview.en.md), the next is module 15 of the roadmap (Declaration files).
+vitest is a Vite-based test framework: it runs `.ts` files without a separate build and supports ESM, mocks, timers, snapshots and type tests. A test is a call `it("description", () => { ... })` with assertions `expect(value).toBe(expected)`; `vitest run` executes all `*.test.ts` files once and exits with code 1 on failure. The types of the test files are checked by `tsc`, while vitest only executes the code. The previous module is [13 · Errors and data validation](../13-errors-and-validation/overview.en.md), the next is [15 · Declaration files](../15-declaration-files/overview.en.md).
 
 ## Key ideas
 
@@ -108,7 +108,7 @@ $ npx vitest run --reporter=verbose
 ## Related materials
 
 - [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)
-- module 15 of the roadmap (Declaration files)
+- [15 · Declaration files](../15-declaration-files/overview.en.md)
 - vitest
 - [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
 - [15 · Declaration files](../15-declaration-files/overview.en.md)

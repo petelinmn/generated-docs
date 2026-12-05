@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-TypeScript has to be turned into JavaScript and also type-checked. These are two different jobs: `tsc` does both, while fast bundlers (for example esbuild) only strip types and bundle files, so type checking is run separately (`tsc --noEmit`). For several packages in one repository use **npm workspaces** (packages see each other by name) and **project references** (`composite`, `references`, `tsc -b`): they build projects in dependency order and skip unchanged ones. The previous module is [15 · Declaration files](../15-declaration-files/overview.en.md), the next is module 17 of the roadmap (Type system internals).
+TypeScript has to be turned into JavaScript and also type-checked. These are two different jobs: `tsc` does both, while fast bundlers (for example esbuild) only strip types and bundle files, so type checking is run separately (`tsc --noEmit`). For several packages in one repository use **npm workspaces** (packages see each other by name) and **project references** (`composite`, `references`, `tsc -b`): they build projects in dependency order and skip unchanged ones. The previous module is [15 · Declaration files](../15-declaration-files/overview.en.md), the next is [17 · Type system internals](../17-type-system-internals/overview.en.md).
 
 ## Key ideas
 
@@ -80,7 +80,7 @@ $ node dist/main.js
 
 - [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
 - [15 · Declaration files](../15-declaration-files/overview.en.md)
-- module 17 of the roadmap (Type system internals)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 - Monorepo
 - Library publishing
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)

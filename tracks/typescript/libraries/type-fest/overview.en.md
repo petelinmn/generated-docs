@@ -93,4 +93,4 @@ console.log(bad, bad2);
 - [10 · Conditional types](../../modules/10-conditional-types/overview.en.md)
 - [18 · Type-level programming](../../modules/18-type-level-programming/overview.en.md)
 - [21 · TypeScript in production](../../modules/21-typescript-in-production/overview.en.md)
-- ts-pattern
+- [ts-pattern](../ts-pattern/overview.en.md) — pattern matching

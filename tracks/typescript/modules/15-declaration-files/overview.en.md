@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-A `.d.ts` file contains only types, no code: it describes the shape of a JavaScript module so the compiler can check its use. Types live in the package itself (`types` or `exports` in `package.json`), in a separate `@types/…` package from DefinitelyTyped, in the project's own `.d.ts` file, or are produced by the compiler with `declaration: true`. If an import has no declarations, `tsc` reports TS7016. Other people's types can be extended: by interface merging and `declare module`. The previous module is [14 · Testing: vitest](../14-testing-vitest/overview.en.md), the next is module 16 of the roadmap (Build and monorepos).
+A `.d.ts` file contains only types, no code: it describes the shape of a JavaScript module so the compiler can check its use. Types live in the package itself (`types` or `exports` in `package.json`), in a separate `@types/…` package from DefinitelyTyped, in the project's own `.d.ts` file, or are produced by the compiler with `declaration: true`. If an import has no declarations, `tsc` reports TS7016. Other people's types can be extended: by interface merging and `declare module`. The previous module is [14 · Testing: vitest](../14-testing-vitest/overview.en.md), the next is [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md).
 
 ## Key ideas
 
@@ -87,6 +87,6 @@ hi Ann 1.0
 
 - [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
-- module 16 of the roadmap (Build and monorepos)
+- [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
 - Library publishing
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)

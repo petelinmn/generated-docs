@@ -401,8 +401,8 @@ low
 
 - [Основы](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [Zod в треке JavaScript](../../../javascript/libraries/zod/advanced.ru.md)
-- модуль 06 дорожной карты (Дженерики)
-- модуль 18 дорожной карты (Программирование на уровне типов)
+- [06 · Дженерики](../../modules/06-generics/overview.ru.md)
+- [18 · Программирование на уровне типов](../../modules/18-type-level-programming/overview.ru.md)
 
 ## Источники
 

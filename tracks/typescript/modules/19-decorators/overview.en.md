@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-A decorator is a function that receives a class element (a class, method, field, accessor) and a context and can replace it or add behaviour: logging, `this` binding, default values, route registration. Since TypeScript 5.0 **standard ECMAScript decorators** (stage 3) are supported — without flags: write `@dec` before the element. The old "experimental" decorators (`experimentalDecorators`) are a different, incompatible mechanism. Parameters are not supported by standard decorators. The previous module is [18 · Type-level programming](../18-type-level-programming/overview.en.md), the next is module 20 of the roadmap (Compiler performance).
+A decorator is a function that receives a class element (a class, method, field, accessor) and a context and can replace it or add behaviour: logging, `this` binding, default values, route registration. Since TypeScript 5.0 **standard ECMAScript decorators** (stage 3) are supported — without flags: write `@dec` before the element. The old "experimental" decorators (`experimentalDecorators`) are a different, incompatible mechanism. Parameters are not supported by standard decorators. The previous module is [18 · Type-level programming](../18-type-level-programming/overview.en.md), the next is [20 · Compiler performance](../20-compiler-performance/overview.en.md).
 
 ## Key ideas
 
@@ -93,5 +93,5 @@ result 3
 - [07 · Classes](../07-classes/overview.en.md)
 - [06 · Generics](../06-generics/overview.en.md)
 - [18 · Type-level programming](../18-type-level-programming/overview.en.md)
-- module 20 of the roadmap (Compiler performance)
+- [20 · Compiler performance](../20-compiler-performance/overview.en.md)
 - [Compiler performance](../20-compiler-performance/overview.en.md) — measurements, incremental, isolatedDeclarations

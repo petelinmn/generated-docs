@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-TypeScript checks types **structurally**: a value fits if it has the required members, and the name of the type does not matter. The "assignable" relation is built on subtypes: the literal `"x"` is a subtype of `string`, `never` is a subtype of everything, everything is a subtype of `unknown`. For generic types **variance** matters: a parameter can be covariant (`out`), contravariant (`in`) or invariant. The system is deliberately not fully sound: arrays are covariant, method parameters are bivariant, `any` and `!` switch checking off. The `satisfies` operator checks that a value matches a type without widening its own type. The previous module is [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md), the next is module 18 of the roadmap (Type-level programming).
+TypeScript checks types **structurally**: a value fits if it has the required members, and the name of the type does not matter. The "assignable" relation is built on subtypes: the literal `"x"` is a subtype of `string`, `never` is a subtype of everything, everything is a subtype of `unknown`. For generic types **variance** matters: a parameter can be covariant (`out`), contravariant (`in`) or invariant. The system is deliberately not fully sound: arrays are covariant, method parameters are bivariant, `any` and `!` switch checking off. The `satisfies` operator checks that a value matches a type without widening its own type. The previous module is [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md), the next is [18 · Type-level programming](../18-type-level-programming/overview.en.md).
 
 ## Key ideas
 
@@ -80,5 +80,5 @@ snippet.ts(7,25): error TS2339: Property 'map' does not exist on type 'string | 
 - [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
 - [06 · Generics](../06-generics/overview.en.md)
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
-- module 18 of the roadmap (Type-level programming)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 - [18 · Type-level programming](../18-type-level-programming/overview.en.md)

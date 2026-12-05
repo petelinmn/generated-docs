@@ -201,8 +201,8 @@ snippet.ts(2,13): error TS2748: Cannot access ambient const enums when 'verbatim
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- модуль 16 дорожной карты (Сборка и монорепозитории)
-- модуль 17 дорожной карты (Устройство системы типов)
+- [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
+- [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 
 ## Источники
 

@@ -197,8 +197,8 @@ A mapping over `keyof T`: it keeps the `?` and `readonly` modifiers of the sourc
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 11 of the roadmap (Mapped and template literal types)
-- module 18 of the roadmap (Type-level programming)
+- [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 
 ## Sources
 

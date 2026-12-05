@@ -271,7 +271,7 @@ snippet.ts(1,11): error TS2352: Conversion of type 'number' to type 'string' may
 - [Advanced theory](advanced.en.md)
 - [Overview](overview.en.md)
 - [02 · Types and values (JavaScript)](../../../javascript/modules/02-types-and-values/overview.en.md)
-- module 03 of the roadmap (Objects and interfaces)
+- [03 · Objects and interfaces](../03-objects-and-interfaces/overview.en.md)
 
 ## Sources
 

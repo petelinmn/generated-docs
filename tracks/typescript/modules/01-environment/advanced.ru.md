@@ -188,7 +188,7 @@ a.ts(1,30): error TS2591: Cannot find name 'node:fs'. Do you need to install typ
 
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [01 · Окружение JavaScript](../../../javascript/modules/01-environment/overview.ru.md)
-- модуль 08 дорожной карты (Модули и конфигурация)
+- [08 · Модули и tsconfig](../08-modules-and-tsconfig/overview.ru.md)
 
 ## Источники
 

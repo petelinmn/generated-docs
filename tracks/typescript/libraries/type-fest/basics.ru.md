@@ -145,7 +145,7 @@ false true
 
 - [Обзор](overview.ru.md)
 - [Продвинутая теория](advanced.ru.md)
-- модуль 05 дорожной карты (Обобщения)
+- [06 · Дженерики](../../modules/06-generics/overview.ru.md)
 
 ## Источники
 

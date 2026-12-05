@@ -80,8 +80,8 @@ Anna no email 0
 ## Связанные материалы
 
 - [02 · Базовые типы](../02-basic-types/overview.ru.md)
-- модуль 04 дорожной карты (Функции)
-- модуль 07 дорожной карты (Классы)
-- модуль 09 дорожной карты (Служебные типы)
+- [04 · Функции](../04-functions/overview.ru.md)
+- [07 · Классы](../07-classes/overview.ru.md)
+- [09 · Служебные типы](../09-utility-types/overview.ru.md)
 - [05 · Объекты и прототипы (JavaScript)](../../../javascript/modules/05-objects-and-prototypes/overview.ru.md)
 - Аналог: [C#: интерфейсы, структуры и записи](../../../csharp/modules/05-interfaces-structs-records/overview.ru.md)

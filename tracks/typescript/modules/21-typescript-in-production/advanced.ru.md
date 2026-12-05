@@ -245,7 +245,7 @@ console.log(routes.user, n);
 
 - [Базовая теория](basics.ru.md)
 - [Экспертная теория](expert.ru.md)
-- модуль 05 дорожной карты (Обобщения)
+- [06 · Дженерики](../06-generics/overview.ru.md)
 - [13 · Ошибки и валидация](../13-errors-and-validation/overview.ru.md)
 - [20 · Производительность компилятора](../20-compiler-performance/overview.ru.md)
 

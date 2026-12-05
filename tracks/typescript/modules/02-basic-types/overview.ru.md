@@ -80,7 +80,7 @@ string number bigint boolean symbol undefined 42
 
 - [01 · Окружение и инструменты](../01-environment/overview.ru.md)
 - [02 · Типы и значения (JavaScript)](../../../javascript/modules/02-types-and-values/overview.ru.md)
-- модуль 03 дорожной карты (Объекты и интерфейсы)
-- модуль 05 дорожной карты (Объединения и сужение типов)
+- [03 · Объекты и интерфейсы](../03-objects-and-interfaces/overview.ru.md)
+- [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
 - Аналог: [Python: аннотации типов](../../../python/modules/09-type-hints/overview.ru.md)
 [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)

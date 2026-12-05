@@ -247,7 +247,7 @@ snippet.ts(4,24): error TS2353: Object literal may only specify known properties
 
 - [Продвинутая теория](advanced.ru.md)
 - [Zod в треке JavaScript](../../../javascript/libraries/zod/overview.ru.md) — рантайм: коэрсия, ошибки, асинхронные проверки
-- модуль 13 дорожной карты (Ошибки и валидация данных)
+- [13 · Ошибки и валидация данных](../../modules/13-errors-and-validation/overview.ru.md)
 
 ## Источники
 

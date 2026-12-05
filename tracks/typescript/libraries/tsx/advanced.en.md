@@ -111,7 +111,7 @@ $ node --import tsx enum.ts
 ## Common mistakes
 
 - **Treating tsx as a type check:** code with errors runs.
-- **Relying on `enum` and `namespace`:** they will not run in plain Node.js; prefer `as const` objects (see module 03).
+- **Relying on `enum` and `namespace`:** they will not run in plain Node.js; prefer `as const` objects (see [module 02](../../modules/02-basic-types/overview.en.md)).
 - **Using `baseUrl`:** it is removed in TypeScript 7; write relative `paths`.
 - **Running in production without a build** without weighing the start-up time and the dependency on the loader.
 

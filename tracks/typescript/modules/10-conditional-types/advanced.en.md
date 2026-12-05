@@ -188,8 +188,8 @@ ok
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 11 of the roadmap (Mapped and template literal types)
-- module 18 of the roadmap (Type-level programming)
+- [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 
 ## Sources
 

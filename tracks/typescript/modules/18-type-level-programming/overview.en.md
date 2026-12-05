@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-The TypeScript type system is a small functional language: conditional types (`extends ? :`) are `if`, `infer` is pattern matching, recursion is a loop, tuples are lists, unions are sets. They are used to build types that parse strings (`Split`, `CamelCase`), compute object paths (`Paths<T>`), set function arguments from data (`emit("open", payload)`) or accumulate knowledge step by step (a builder). The power has a price: complex types slow compilation, read badly in error messages and hit the recursion limit (about 1000 steps for tail recursion). The foundation is modules [10](../10-conditional-types/overview.en.md) and [11](../11-mapped-and-template-literal-types/overview.en.md). The previous module is [17 · Type system internals](../17-type-system-internals/overview.en.md), the next is module 19 of the roadmap (Decorators).
+The TypeScript type system is a small functional language: conditional types (`extends ? :`) are `if`, `infer` is pattern matching, recursion is a loop, tuples are lists, unions are sets. They are used to build types that parse strings (`Split`, `CamelCase`), compute object paths (`Paths<T>`), set function arguments from data (`emit("open", payload)`) or accumulate knowledge step by step (a builder). The power has a price: complex types slow compilation, read badly in error messages and hit the recursion limit (about 1000 steps for tail recursion). The foundation is modules [10](../10-conditional-types/overview.en.md) and [11](../11-mapped-and-template-literal-types/overview.en.md). The previous module is [17 · Type system internals](../17-type-system-internals/overview.en.md), the next is [19 · Decorators](../19-decorators/overview.en.md).
 
 ## Key ideas
 
@@ -93,7 +93,7 @@ console.log(port);
 - [10 · Conditional types and `infer`](../10-conditional-types/overview.en.md)
 - [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
-- module 20 of the roadmap (Compiler performance)
+- [20 · Compiler performance](../20-compiler-performance/overview.en.md)
 - [19 · Decorators](../19-decorators/overview.en.md)
 - [Compiler performance](../20-compiler-performance/overview.en.md) — measurements, incremental, isolatedDeclarations
 - [type-fest (library)](../../libraries/type-fest/overview.en.md) — ready-made utility types

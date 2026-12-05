@@ -77,7 +77,7 @@ user1
 
 ## Связанные материалы
 
-- Пререквизиты: модуль 05 дорожной карты (Объединения и сужение типов), модуль 06 дорожной карты (Дженерики), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
-- Дальше: модуль 13 дорожной карты (Ошибки и валидация данных), модуль 09 дорожной карты (Служебные типы) (`Awaited`, `ReturnType`)
+- Пререквизиты: [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md), [06 · Дженерики](../06-generics/overview.ru.md), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
+- Дальше: [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md), [09 · Служебные типы](../09-utility-types/overview.ru.md) (`Awaited`, `ReturnType`)
 - Аналоги: [Python: asyncio](../../../python/modules/14-asyncio/overview.ru.md), [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md)
 - [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md)

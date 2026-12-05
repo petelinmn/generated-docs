@@ -230,8 +230,8 @@ For functions that do not return (throw, an infinite loop); the compiler treats 
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 05 of the roadmap (Unions and narrowing)
-- module 17 of the roadmap (Type system internals)
+- [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources
 

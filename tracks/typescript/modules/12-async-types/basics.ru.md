@@ -18,7 +18,7 @@ updated: 2026-12-04
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-**Пререквизиты:** модуль 06 дорожной карты (Дженерики), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/basics.ru.md) · Все примеры проверены: TypeScript 7.0.2 (`strict`, `module: nodenext`), Node.js 24.15, запуск через `tsx`.
+**Пререквизиты:** [06 · Дженерики](../06-generics/overview.ru.md), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/basics.ru.md) · Все примеры проверены: TypeScript 7.0.2 (`strict`, `module: nodenext`), Node.js 24.15, запуск через `tsx`.
 
 Приём, который встретится ниже: присваивание `const x: never = значение` намеренно вызывает ошибку, и в её тексте компилятор показывает выведенный тип значения.
 
@@ -160,7 +160,7 @@ try {
 Error: boom
 ```
 
-Подробнее о проверках на границах — в модуле модуль 13 дорожной карты (Ошибки и валидация данных).
+Подробнее о проверках на границах — в модуле [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md).
 
 ## Несколько промисов: Promise.all
 
@@ -203,7 +203,7 @@ console.log(n + 1, s.toUpperCase(), flag);
 ## Связанные материалы
 
 - Дальше: [продвинутая теория](advanced.ru.md)
-- модуль 06 дорожной карты (Дженерики), модуль 05 дорожной карты (Объединения и сужение типов)
+- [06 · Дженерики](../06-generics/overview.ru.md), [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
 - [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/basics.ru.md)
 
 ## Источники

@@ -191,9 +191,9 @@ console.log(empty, m.size, typed);
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 09 of the roadmap (Utility types)
-- module 10 of the roadmap (Conditional types and `infer`)
-- module 18 of the roadmap (Type-level programming)
+- [09 · Utility types](../09-utility-types/overview.en.md)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 
 ## Sources
 

@@ -257,8 +257,8 @@ Among others: `target: es5`, `downlevelIteration`, `moduleResolution: node10`/`c
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 08 of the roadmap (Modules and configuration)
-- module 20 of the roadmap (Compiler performance)
+- [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
+- [20 · Compiler performance](../20-compiler-performance/overview.en.md)
 
 ## Sources
 

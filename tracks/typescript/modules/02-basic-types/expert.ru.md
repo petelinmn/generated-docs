@@ -190,7 +190,7 @@ console.log(0.1 + 0.2, typeof NaN, Number.isNaN(NaN));   // NaN === NaN is rejec
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- модуль 05 дорожной карты (Объединения и сужение типов)
+- [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
 - [02 · Типы и значения (JavaScript)](../../../javascript/modules/02-types-and-values/overview.ru.md)
 
 ## Источники

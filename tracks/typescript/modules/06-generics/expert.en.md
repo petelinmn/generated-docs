@@ -173,8 +173,8 @@ There is nothing to infer from; give the arguments explicitly (`new Map<string, 
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 10 of the roadmap (Conditional types and `infer`)
-- module 17 of the roadmap (Type system internals)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources
 

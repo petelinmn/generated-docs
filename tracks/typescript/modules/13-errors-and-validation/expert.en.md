@@ -197,7 +197,7 @@ It describes the structure once, validates at run time and infers the type (`z.i
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 17 of the roadmap (Type system internals)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 - [Zod](../../libraries/zod/overview.en.md)
 
 ## Sources

@@ -170,7 +170,7 @@ Any checking along the whole usage chain; the error shows only at run time.
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 18 of the roadmap (Type-level programming)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 - [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)
 
 ## Sources

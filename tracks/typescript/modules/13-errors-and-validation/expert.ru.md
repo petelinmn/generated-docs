@@ -197,7 +197,7 @@ console.log(f());
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- модуль 17 дорожной карты (Устройство системы типов)
+- [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 - [Zod](../../libraries/zod/overview.ru.md)
 
 ## Источники

@@ -315,8 +315,8 @@ console.log(add(1, 2));
 
 - [Basic theory](basics.en.md)
 - [Expert theory](expert.en.md)
-- module 16 of the roadmap (Build and monorepos)
-- module 15 of the roadmap (Declaration files)
+- [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
+- [15 · Declaration files](../15-declaration-files/overview.en.md)
 
 ## Sources
 

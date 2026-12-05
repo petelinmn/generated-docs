@@ -84,6 +84,6 @@ yes
 - [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
 - [06 · Generics](../06-generics/overview.en.md)
 - [09 · Utility types](../09-utility-types/overview.en.md)
-- module 11 of the roadmap (Mapped and template literal types)
-- module 18 of the roadmap (Type-level programming)
+- [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 - [18 · Type-level programming](../18-type-level-programming/overview.en.md)

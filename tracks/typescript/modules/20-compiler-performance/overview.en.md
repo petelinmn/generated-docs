@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-Type checking is the most expensive part of working with TypeScript. Start by measuring: `tsc --extendedDiagnostics` shows the number of files, lines, types and instantiations. Typical causes of slow checking: extra files (by default `lib` includes the DOM and other libraries), deep recursive and generic types, template types with a large Cartesian product, no `incremental`. Things that speed it up: narrowing `lib` and `types`, `skipLibCheck`, incremental builds and [project references](../16-build-and-monorepos/overview.en.md), explicit annotations at module boundaries (`isolatedDeclarations`) and simplifying types. The previous module is [19 · Decorators](../19-decorators/overview.en.md), the next is module 21 of the roadmap (TypeScript in production).
+Type checking is the most expensive part of working with TypeScript. Start by measuring: `tsc --extendedDiagnostics` shows the number of files, lines, types and instantiations. Typical causes of slow checking: extra files (by default `lib` includes the DOM and other libraries), deep recursive and generic types, template types with a large Cartesian product, no `incremental`. Things that speed it up: narrowing `lib` and `types`, `skipLibCheck`, incremental builds and [project references](../16-build-and-monorepos/overview.en.md), explicit annotations at module boundaries (`isolatedDeclarations`) and simplifying types. The previous module is [19 · Decorators](../19-decorators/overview.en.md), the next is [21 · TypeScript in production](../21-typescript-in-production/overview.en.md).
 
 ## Key ideas
 
@@ -72,5 +72,5 @@ Instantiations:      0
 - [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
 - [18 · Type-level programming](../18-type-level-programming/overview.en.md)
-- module 21 of the roadmap (TypeScript in production)
+- [21 · TypeScript in production](../21-typescript-in-production/overview.en.md)
 - [21 · TypeScript in production](../21-typescript-in-production/overview.en.md) — migrating from JavaScript, strictness, API design

@@ -209,9 +209,9 @@ main.ts(1,20): error TS1343: The 'import.meta' meta-property is only allowed whe
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- модуль 15 дорожной карты (Файлы объявлений)
-- модуль 16 дорожной карты (Сборка и монорепозитории)
-- модуль 17 дорожной карты (Устройство системы типов)
+- [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
+- [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
+- [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 
 ## Источники
 

@@ -93,4 +93,4 @@ console.log(bad, bad2);
 - [10 · Условные типы](../../modules/10-conditional-types/overview.ru.md)
 - [18 · Программирование на уровне типов](../../modules/18-type-level-programming/overview.ru.md)
 - [21 · TypeScript в продакшене](../../modules/21-typescript-in-production/overview.ru.md)
-- ts-pattern
+- [ts-pattern](../ts-pattern/overview.ru.md) — сопоставление с образцом

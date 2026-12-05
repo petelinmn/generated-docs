@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-In JavaScript you can throw anything, so in strict mode the variable in `catch` has type `unknown`: check it first (`instanceof Error`), then use it. TypeScript types exist only at compile time, so data from the outside world (JSON, environment variables, API responses) must be **validated at run time** at the system boundary: by hand (a type guard `v is T`, an assertion function `asserts v is T`) or with a schema (see [Zod](../../libraries/zod/overview.en.md)). Expected errors can be returned as values — a `Result<T, E>` type — and unexpected ones thrown. The previous module is [12 · Async types](../12-async-types/overview.en.md), the next is module 14 of the roadmap (Testing: vitest).
+In JavaScript you can throw anything, so in strict mode the variable in `catch` has type `unknown`: check it first (`instanceof Error`), then use it. TypeScript types exist only at compile time, so data from the outside world (JSON, environment variables, API responses) must be **validated at run time** at the system boundary: by hand (a type guard `v is T`, an assertion function `asserts v is T`) or with a schema (see [Zod](../../libraries/zod/overview.en.md)). Expected errors can be returned as values — a `Result<T, E>` type — and unexpected ones thrown. The previous module is [12 · Async types](../12-async-types/overview.en.md), the next is [14 · Testing: vitest](../14-testing-vitest/overview.en.md).
 
 ## Key ideas
 
@@ -81,7 +81,7 @@ Ann
 
 - [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
 - [12 · Async types](../12-async-types/overview.en.md)
-- module 14 of the roadmap (Testing: vitest)
+- [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
 - [Zod](../../libraries/zod/overview.en.md)
 - Validated configuration
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)

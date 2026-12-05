@@ -401,8 +401,8 @@ low
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
 - [Zod in the JavaScript track](../../../javascript/libraries/zod/advanced.en.md)
-- module 06 of the roadmap (Generics)
-- module 18 of the roadmap (Type-level programming)
+- [06 · Generics](../../modules/06-generics/overview.en.md)
+- [18 · Type-level programming](../../modules/18-type-level-programming/overview.en.md)
 
 ## Sources
 

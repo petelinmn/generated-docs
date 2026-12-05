@@ -162,7 +162,7 @@ For typical tasks (`Paths`, `Get`, `Simplify`): type-fest is proven and tested.
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 20 of the roadmap (Compiler performance)
+- [20 · Compiler performance](../20-compiler-performance/overview.en.md)
 - type-fest
 
 ## Sources

@@ -80,7 +80,7 @@ string number bigint boolean symbol undefined 42
 
 - [01 · Environment and tools](../01-environment/overview.en.md)
 - [02 · Types and values (JavaScript)](../../../javascript/modules/02-types-and-values/overview.en.md)
-- module 03 of the roadmap (Objects and interfaces)
-- module 05 of the roadmap (Unions and narrowing)
+- [03 · Objects and interfaces](../03-objects-and-interfaces/overview.en.md)
+- [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
 - Analogue: [Python: type hints](../../../python/modules/09-type-hints/overview.en.md)
 [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)

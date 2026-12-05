@@ -263,7 +263,7 @@ snippet.ts(15,15): error TS18046: 'e' is of type 'unknown'.
 
 - **Явные аннотации против вывода.** Для публичных функций явный `Promise<T>` защищает контракт; для локальных достаточно вывода.
 - **`Promise.all` против `allSettled`.** `all` быстро падает при первой ошибке; `allSettled` даёт полную картину ценой ручного сужения.
-- **Результат как значение (`Result<T, E>`).** Вместо исключений часть кода возвращает `{ ok: true, value } | { ok: false, error }`: ошибки становятся частью типа (см. модуль 13 дорожной карты (Ошибки и валидация данных)). Цена — «заражение» сигнатур.
+- **Результат как значение (`Result<T, E>`).** Вместо исключений часть кода возвращает `{ ok: true, value } | { ok: false, error }`: ошибки становятся частью типа (см. [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md)). Цена — «заражение» сигнатур.
 - **Библиотеки.** Для отмены и конкурентности применяют `AbortSignal`, `p-limit`, Effect; типы у них свои.
 - **Линтер вместо компилятора.** Плавающие промисы ловит только `typescript-eslint`.
 
@@ -385,7 +385,7 @@ snippet.ts(15,15): error TS18046: 'e' is of type 'unknown'.
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- модуль 10 дорожной карты (Условные типы и infer) (устройство `Awaited`)
+- [10 · Условные типы и infer](../10-conditional-types/overview.ru.md) (устройство `Awaited`)
 - [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/expert.ru.md)
 - Аналоги: [Python: asyncio](../../../python/modules/14-asyncio/expert.ru.md), [C#: async/await](../../../csharp/modules/10-async-await/expert.ru.md)
 

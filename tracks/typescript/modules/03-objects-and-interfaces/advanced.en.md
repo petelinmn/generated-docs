@@ -200,8 +200,8 @@ console.log(new Square(3).area());
 ## Related materials
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
-- module 07 of the roadmap (Classes)
-- module 15 of the roadmap (Declaration files)
+- [07 · Classes](../07-classes/overview.en.md)
+- [15 · Declaration files](../15-declaration-files/overview.en.md)
 
 ## Sources
 

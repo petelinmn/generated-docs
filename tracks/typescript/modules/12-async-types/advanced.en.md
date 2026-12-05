@@ -181,7 +181,7 @@ snippet.ts(9,7): error TS2322: Type '"text" | 42' is not assignable to type 'nev
   Type '"text"' is not assignable to type 'never'.
 ```
 
-`Awaited<ReturnType<typeof f>>` is the idiom for "the type of the value `f` yields after `await`". Utility types are covered in module 09 of the roadmap (Utility types).
+`Awaited<ReturnType<typeof f>>` is the idiom for "the type of the value `f` yields after `await`". Utility types are covered in [09 · Utility types](../09-utility-types/overview.en.md).
 
 ## Floating promises
 
@@ -204,7 +204,7 @@ n=1
 n=2
 ```
 
-The callback `async (n) => ...` returns `Promise<void>`, and `forEach` expects a callback returning `void`; that substitution is allowed, so `"after forEach"` prints before `n=1`. To find such mistakes use the linter rules `no-floating-promises` and `no-misused-promises` ([typescript-eslint](https://typescript-eslint.io/rules/no-floating-promises/)); see module 21 of the roadmap (TypeScript in production).
+The callback `async (n) => ...` returns `Promise<void>`, and `forEach` expects a callback returning `void`; that substitution is allowed, so `"after forEach"` prints before `n=1`. To find such mistakes use the linter rules `no-floating-promises` and `no-misused-promises` ([typescript-eslint](https://typescript-eslint.io/rules/no-floating-promises/)); see [21 · TypeScript in production](../21-typescript-in-production/overview.en.md).
 
 ## Asynchronous iterators and generators
 
@@ -346,7 +346,7 @@ true TimeoutError
 ## Related materials
 
 - [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
-- module 09 of the roadmap (Utility types), module 10 of the roadmap (Conditional types and infer)
+- [09 · Utility types](../09-utility-types/overview.en.md), [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
 - [JavaScript: promises and async/await, advanced](../../../javascript/modules/12-promises-and-async-await/advanced.en.md)
 
 ## Sources

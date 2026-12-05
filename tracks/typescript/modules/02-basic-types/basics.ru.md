@@ -271,7 +271,7 @@ snippet.ts(1,11): error TS2352: Conversion of type 'number' to type 'string' may
 - [Продвинутая теория](advanced.ru.md)
 - [Обзор](overview.ru.md)
 - [02 · Типы и значения (JavaScript)](../../../javascript/modules/02-types-and-values/overview.ru.md)
-- модуль 03 дорожной карты (Объекты и интерфейсы)
+- [03 · Объекты и интерфейсы](../03-objects-and-interfaces/overview.ru.md)
 
 ## Источники
 

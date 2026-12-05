@@ -245,7 +245,7 @@ console.log(routes.user, n);
 
 - [Basic theory](basics.en.md)
 - [Expert theory](expert.en.md)
-- module 05 of the roadmap (Generics)
+- [06 · Generics](../06-generics/overview.en.md)
 - [13 · Errors and validation](../13-errors-and-validation/overview.en.md)
 - [20 · Compiler performance](../20-compiler-performance/overview.en.md)
 

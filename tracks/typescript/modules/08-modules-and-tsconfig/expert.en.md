@@ -209,9 +209,9 @@ They let you build projects by `references` in dependency order and skip unchang
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 15 of the roadmap (Declaration files)
-- module 16 of the roadmap (Build and monorepos)
-- module 17 of the roadmap (Type system internals)
+- [15 · Declaration files](../15-declaration-files/overview.en.md)
+- [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources
 

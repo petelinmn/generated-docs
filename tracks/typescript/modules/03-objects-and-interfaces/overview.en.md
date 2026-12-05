@@ -80,8 +80,8 @@ Anna no email 0
 ## Related materials
 
 - [02 · Basic types](../02-basic-types/overview.en.md)
-- module 04 of the roadmap (Functions)
-- module 07 of the roadmap (Classes)
-- module 09 of the roadmap (Utility types)
+- [04 · Functions](../04-functions/overview.en.md)
+- [07 · Classes](../07-classes/overview.en.md)
+- [09 · Utility types](../09-utility-types/overview.en.md)
 - [05 · Objects and prototypes (JavaScript)](../../../javascript/modules/05-objects-and-prototypes/overview.en.md)
 - Analogue: [C#: interfaces, structs and records](../../../csharp/modules/05-interfaces-structs-records/overview.en.md)

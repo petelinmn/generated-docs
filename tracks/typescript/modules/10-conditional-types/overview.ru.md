@@ -84,6 +84,6 @@ yes
 - [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
 - [06 · Дженерики](../06-generics/overview.ru.md)
 - [09 · Служебные типы](../09-utility-types/overview.ru.md)
-- модуль 11 дорожной карты (Отображаемые и шаблонные литеральные типы)
-- модуль 18 дорожной карты (Программирование на уровне типов)
+- [11 · Отображаемые и шаблонные литеральные типы](../11-mapped-and-template-literal-types/overview.ru.md)
+- [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
 - [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)

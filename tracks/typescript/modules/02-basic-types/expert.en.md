@@ -190,7 +190,7 @@ It forbids syntax that produces runtime code (`enum`, `namespace`, parameter pro
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 05 of the roadmap (Unions and narrowing)
+- [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
 - [02 · Types and values (JavaScript)](../../../javascript/modules/02-types-and-values/overview.en.md)
 
 ## Sources

@@ -76,7 +76,7 @@ console.log(add(2, 3), mul(2, 3));
 ## Related materials
 
 - [03 · Objects and interfaces](../03-objects-and-interfaces/overview.en.md)
-- module 05 of the roadmap (Unions and narrowing)
-- module 06 of the roadmap (Generics)
+- [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
+- [06 · Generics](../06-generics/overview.en.md)
 - [04 · Functions (JavaScript)](../../../javascript/modules/04-functions/overview.en.md)
 - Analogue: [C#: delegates, events and lambdas](../../../csharp/modules/09-delegates-events-lambdas/overview.en.md)

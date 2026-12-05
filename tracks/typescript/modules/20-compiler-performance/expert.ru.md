@@ -163,7 +163,7 @@ updated: 2026-12-04
 
 - [Продвинутая теория](advanced.ru.md)
 - [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
-- модуль 21 дорожной карты (TypeScript в продакшене)
+- [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md)
 
 ## Источники
 

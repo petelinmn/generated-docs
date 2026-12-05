@@ -223,7 +223,7 @@ console.log(typeof x);
 
 - [Basic theory](basics.en.md)
 - [Expert theory](expert.en.md)
-- module 16 of the roadmap (Build and monorepos)
+- [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
 - [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
 
 ## Sources

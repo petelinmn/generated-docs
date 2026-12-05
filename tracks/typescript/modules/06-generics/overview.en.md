@@ -77,7 +77,7 @@ console.log(a, b, c);
 
 - [04 · Functions](../04-functions/overview.en.md)
 - [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
-- module 09 of the roadmap (Utility types)
-- module 10 of the roadmap (Conditional types and `infer`)
+- [09 · Utility types](../09-utility-types/overview.en.md)
+- [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
 - Analogue: [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)

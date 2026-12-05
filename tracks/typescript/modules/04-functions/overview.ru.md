@@ -76,7 +76,7 @@ console.log(add(2, 3), mul(2, 3));
 ## Связанные материалы
 
 - [03 · Объекты и интерфейсы](../03-objects-and-interfaces/overview.ru.md)
-- модуль 05 дорожной карты (Объединения и сужение типов)
-- модуль 06 дорожной карты (Дженерики)
+- [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
+- [06 · Дженерики](../06-generics/overview.ru.md)
 - [04 · Функции (JavaScript)](../../../javascript/modules/04-functions/overview.ru.md)
 - Аналог: [C#: делегаты, события и лямбды](../../../csharp/modules/09-delegates-events-lambdas/overview.ru.md)

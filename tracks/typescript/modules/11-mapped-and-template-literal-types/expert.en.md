@@ -177,8 +177,8 @@ An object may have extra properties at runtime; a safe key type is given by a ma
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 17 of the roadmap (Type system internals)
-- module 18 of the roadmap (Type-level programming)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 
 ## Sources
 

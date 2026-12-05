@@ -85,7 +85,7 @@ Account { owner: 'Ann', balance: 50 }
 
 - [03 · Objects and interfaces](../03-objects-and-interfaces/overview.en.md)
 - [06 · Generics](../06-generics/overview.en.md)
-- module 19 of the roadmap (Decorators)
+- [19 · Decorators](../19-decorators/overview.en.md)
 - [06 · Classes (JavaScript)](../../../javascript/modules/06-classes/overview.en.md)
 - Analogue: [C#: OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md)
 - [08 · Modules and configuration](../08-modules-and-tsconfig/overview.en.md)

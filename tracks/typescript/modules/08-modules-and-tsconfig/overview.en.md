@@ -80,8 +80,8 @@ console.log(add(...p));
 
 - [07 · Classes](../07-classes/overview.en.md)
 - [09 · Utility types](../09-utility-types/overview.en.md)
-- module 15 of the roadmap (Declaration files)
-- module 16 of the roadmap (Build and monorepos)
+- [15 · Declaration files](../15-declaration-files/overview.en.md)
+- [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
 - [01 · TypeScript environment](../01-environment/overview.en.md)
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
 - [15 · Declaration files](../15-declaration-files/overview.en.md)

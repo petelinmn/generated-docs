@@ -80,8 +80,8 @@ console.log(add(...p));
 
 - [07 · Классы](../07-classes/overview.ru.md)
 - [09 · Служебные типы](../09-utility-types/overview.ru.md)
-- модуль 15 дорожной карты (Файлы объявлений)
-- модуль 16 дорожной карты (Сборка и монорепозитории)
+- [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
+- [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - [01 · Окружение TypeScript](../01-environment/overview.ru.md)
 - [14 · Тестирование: vitest](../14-testing-vitest/overview.ru.md)
 - [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)

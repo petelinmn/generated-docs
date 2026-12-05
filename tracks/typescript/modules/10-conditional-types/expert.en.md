@@ -220,8 +220,8 @@ The evaluation depth limit; tail recursion (since TS 4.5) allows about 1000 step
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 18 of the roadmap (Type-level programming)
-- module 20 of the roadmap (Compiler performance)
+- [18 · Type-level programming](../18-type-level-programming/overview.en.md)
+- [20 · Compiler performance](../20-compiler-performance/overview.en.md)
 
 ## Sources
 
