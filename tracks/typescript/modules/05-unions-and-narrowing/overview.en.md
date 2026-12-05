@@ -80,3 +80,4 @@ console.log(JSON.stringify([pad(3), pad("ab")]));
 - module 06 of the roadmap (Generics)
 - module 10 of the roadmap (Conditional types and `infer`)
 - Analogue: [C#: modern C# — pattern matching](../../../csharp/modules/11-modern-csharp/overview.en.md)
+- [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)

@@ -87,3 +87,4 @@ if (!r.success) {
 - модуль 06 дорожной карты (Дженерики)
 - Аналоги: [Python: Pydantic](../../../python/libraries/pydantic/overview.ru.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md)
 - Следующие шаги: Проверенная конфигурация, Типизированный API-клиент
+- [13 · Ошибки и валидация данных](../../modules/13-errors-and-validation/overview.ru.md)

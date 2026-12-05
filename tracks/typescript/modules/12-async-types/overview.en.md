@@ -80,3 +80,4 @@ user1
 - Prerequisites: module 05 of the roadmap (Unions and narrowing), module 06 of the roadmap (Generics), [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/overview.en.md)
 - Next: module 13 of the roadmap (Errors and data validation), module 09 of the roadmap (Utility types) (`Awaited`, `ReturnType`)
 - Analogues: [Python: asyncio](../../../python/modules/14-asyncio/overview.en.md), [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md)
+- [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)
