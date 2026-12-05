@@ -94,6 +94,6 @@ console.log(port);
 - [11 · Отображаемые и шаблонные литеральные типы](../11-mapped-and-template-literal-types/overview.ru.md)
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 - модуль 20 дорожной карты (Производительность компилятора)
-- type-fest
 - [19 · Декораторы](../19-decorators/overview.ru.md)
 - [Производительность компилятора](../20-compiler-performance/overview.ru.md) — замеры, incremental, isolatedDeclarations
+- [type-fest (библиотека)](../../libraries/type-fest/overview.ru.md) — готовые служебные типы

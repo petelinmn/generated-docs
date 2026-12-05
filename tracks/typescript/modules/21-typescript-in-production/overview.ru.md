@@ -81,3 +81,4 @@ src/total.js(2,27): error TS7006: Parameter 'i' implicitly has an 'any' type.
 - [13 · Ошибки и валидация](../13-errors-and-validation/overview.ru.md)
 - [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
 - [20 · Производительность компилятора](../20-compiler-performance/overview.ru.md)
+- [type-fest (библиотека)](../../libraries/type-fest/overview.ru.md) — служебные типы и `Tagged`

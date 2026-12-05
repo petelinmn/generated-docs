@@ -85,4 +85,4 @@ console.log(f, ro);
 - [06 · Generics](../06-generics/overview.en.md)
 - module 10 of the roadmap (Conditional types and `infer`)
 - module 11 of the roadmap (Mapped and template literal types)
-- type-fest
+- [type-fest (library)](../../libraries/type-fest/overview.en.md) — ready-made utility types

@@ -81,3 +81,4 @@ src/total.js(2,27): error TS7006: Parameter 'i' implicitly has an 'any' type.
 - [13 · Errors and validation](../13-errors-and-validation/overview.en.md)
 - [15 · Declaration files](../15-declaration-files/overview.en.md)
 - [20 · Compiler performance](../20-compiler-performance/overview.en.md)
+- [type-fest (library)](../../libraries/type-fest/overview.en.md) — utility types and `Tagged`

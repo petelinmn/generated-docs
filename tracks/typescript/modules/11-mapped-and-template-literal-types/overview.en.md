@@ -86,5 +86,5 @@ console.log(g.beta());
 - [09 · Utility types](../09-utility-types/overview.en.md)
 - [10 · Conditional types and `infer`](../10-conditional-types/overview.en.md)
 - module 18 of the roadmap (Type-level programming)
-- type-fest
+- [type-fest (library)](../../libraries/type-fest/overview.en.md) — ready-made utility types
 - [18 · Type-level programming](../18-type-level-programming/overview.en.md)

@@ -94,6 +94,6 @@ console.log(port);
 - [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
 - module 20 of the roadmap (Compiler performance)
-- type-fest
 - [19 · Decorators](../19-decorators/overview.en.md)
 - [Compiler performance](../20-compiler-performance/overview.en.md) — measurements, incremental, isolatedDeclarations
+- [type-fest (library)](../../libraries/type-fest/overview.en.md) — ready-made utility types

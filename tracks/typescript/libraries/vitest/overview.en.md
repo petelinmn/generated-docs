@@ -102,5 +102,4 @@ $ npx vitest run --reporter=verbose
 
 - [14 · Testing: vitest](../../modules/14-testing-vitest/overview.en.md)
 - [13 · Errors and validation](../../modules/13-errors-and-validation/overview.en.md)
-- tsx
 - [tsx](../tsx/overview.en.md) — running TypeScript without a build
