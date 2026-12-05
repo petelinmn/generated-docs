@@ -86,3 +86,4 @@ console.log(add(...p));
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
 - [15 · Declaration files](../15-declaration-files/overview.en.md)
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
+- [21 · TypeScript in production](../21-typescript-in-production/overview.en.md) — migrating from JavaScript, strictness, API design

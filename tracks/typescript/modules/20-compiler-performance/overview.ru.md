@@ -73,3 +73,4 @@ Instantiations:      0
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
 - модуль 21 дорожной карты (TypeScript в продакшене)
+- [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md) — миграция с JavaScript, строгость, проектирование API

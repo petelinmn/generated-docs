@@ -85,3 +85,4 @@ Ann
 - [Zod](../../libraries/zod/overview.ru.md)
 - Проверенная конфигурация
 - [14 · Тестирование: vitest](../14-testing-vitest/overview.ru.md)
+- [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md) — миграция с JavaScript, строгость, проектирование API
