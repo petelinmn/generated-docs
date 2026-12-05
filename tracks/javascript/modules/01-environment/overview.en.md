@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [nodejs, npm, package-json, esm, commonjs, repl, node-test, env-file]
 versions: "Node.js 24.15 LTS, npm 11.12"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Environment and tools
@@ -76,3 +76,4 @@ $ node -p "1 + 1"
 - Testing in depth: module 15 · Testing (in the [track](../../overview.en.md) roadmap)
 - Analogues in other tracks: [Python: environment](../../../python/modules/01-environment/overview.en.md) — uv and venv; [C#: the .NET platform](../../../csharp/overview.en.md)
 - TypeScript on top of this environment: [TypeScript](../../../typescript/overview.en.md)
+- Next: [TypeScript 01 · Environment and tools](../../../typescript/modules/01-environment/overview.en.md)

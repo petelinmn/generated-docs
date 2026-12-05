@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [nodejs, npm, package-json, esm, commonjs, repl, node-test, env-file]
 versions: "Node.js 24.15 LTS, npm 11.12"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Окружение и инструменты
@@ -76,3 +76,4 @@ $ node -p "1 + 1"
 - Тестирование подробно: модуль 15 · Тестирование (в дорожной карте [трека](../../overview.ru.md))
 - Аналоги в других треках: [Python: окружение](../../../python/modules/01-environment/overview.ru.md) — uv и venv; [C#: платформа .NET](../../../csharp/overview.ru.md)
 - TypeScript поверх этого окружения: [TypeScript](../../../typescript/overview.ru.md)
+- Дальше: [TypeScript 01 · Окружение и инструменты](../../../typescript/modules/01-environment/overview.ru.md)
