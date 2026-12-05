@@ -95,3 +95,4 @@ console.log(port);
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 - модуль 20 дорожной карты (Производительность компилятора)
 - type-fest
+- [19 · Декораторы](../19-decorators/overview.ru.md)

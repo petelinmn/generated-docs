@@ -95,3 +95,4 @@ console.log(port);
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
 - module 20 of the roadmap (Compiler performance)
 - type-fest
+- [19 · Decorators](../19-decorators/overview.en.md)
