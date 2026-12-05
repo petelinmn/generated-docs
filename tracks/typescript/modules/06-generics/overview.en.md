@@ -80,3 +80,4 @@ console.log(a, b, c);
 - module 09 of the roadmap (Utility types)
 - module 10 of the roadmap (Conditional types and `infer`)
 - Analogue: [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)

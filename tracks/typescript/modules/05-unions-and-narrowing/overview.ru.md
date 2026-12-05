@@ -81,3 +81,4 @@ console.log(JSON.stringify([pad(3), pad("ab")]));
 - модуль 10 дорожной карты (Условные типы и `infer`)
 - Аналог: [C#: современный C# — сопоставление с образцом](../../../csharp/modules/11-modern-csharp/overview.ru.md)
 - [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md)
+- [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)

@@ -83,3 +83,4 @@ $ node dist/main.js
 - module 17 of the roadmap (Type system internals)
 - Monorepo
 - Library publishing
+- [17 · Type system internals](../17-type-system-internals/overview.en.md)

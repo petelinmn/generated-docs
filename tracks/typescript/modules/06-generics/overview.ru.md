@@ -80,3 +80,4 @@ console.log(a, b, c);
 - модуль 09 дорожной карты (Служебные типы)
 - модуль 10 дорожной карты (Условные типы и `infer`)
 - Аналог: [C#: коллекции и дженерики](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
+- [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
