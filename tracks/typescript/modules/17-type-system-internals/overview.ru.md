@@ -81,3 +81,4 @@ snippet.ts(7,25): error TS2339: Property 'map' does not exist on type 'string | 
 - [06 · Дженерики](../06-generics/overview.ru.md)
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - модуль 18 дорожной карты (Программирование на уровне типов)
+- [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)

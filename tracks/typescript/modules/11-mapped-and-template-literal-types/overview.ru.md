@@ -87,3 +87,4 @@ console.log(g.beta());
 - [10 · Условные типы и `infer`](../10-conditional-types/overview.ru.md)
 - модуль 18 дорожной карты (Программирование на уровне типов)
 - type-fest
+- [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
