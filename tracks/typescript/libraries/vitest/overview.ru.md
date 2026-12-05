@@ -103,3 +103,4 @@ $ npx vitest run --reporter=verbose
 - [14 · Тестирование: vitest](../../modules/14-testing-vitest/overview.ru.md)
 - [13 · Ошибки и валидация](../../modules/13-errors-and-validation/overview.ru.md)
 - tsx
+- [tsx](../tsx/overview.ru.md) — запуск TypeScript без сборки

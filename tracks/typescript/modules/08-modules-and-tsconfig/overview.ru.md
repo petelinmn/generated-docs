@@ -87,3 +87,4 @@ console.log(add(...p));
 - [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md) — миграция с JavaScript, строгость, проектирование API
+- [tsx (библиотека)](../../libraries/tsx/overview.ru.md) — запуск TypeScript без сборки
