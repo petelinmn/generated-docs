@@ -170,7 +170,7 @@ It expects the test to fail: while it fails it counts as passed (marked as an ex
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- vitest
+- [vitest](../../libraries/vitest/overview.en.md)
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
 
 ## Sources

@@ -189,7 +189,7 @@ ok
 - [Основы](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [10 · Условные типы и infer](../10-conditional-types/overview.ru.md)
 - [11 · Отображаемые и шаблонные литеральные типы](../11-mapped-and-template-literal-types/overview.ru.md)
-- type-fest
+- [type-fest](../../libraries/type-fest/overview.ru.md)
 
 ## Источники
 

@@ -163,7 +163,7 @@ updated: 2026-12-04
 - [Продвинутая теория](advanced.ru.md)
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 - [20 · Производительность компилятора](../20-compiler-performance/overview.ru.md)
-- Монорепозиторий
+- [Монорепозиторий](../../recipes/monorepo-setup/overview.ru.md)
 
 ## Источники
 

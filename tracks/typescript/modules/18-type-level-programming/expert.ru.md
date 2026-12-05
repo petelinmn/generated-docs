@@ -163,7 +163,7 @@ updated: 2026-12-04
 
 - [Продвинутая теория](advanced.ru.md)
 - [20 · Производительность компилятора](../20-compiler-performance/overview.ru.md)
-- type-fest
+- [type-fest](../../libraries/type-fest/overview.ru.md)
 
 ## Источники
 

@@ -74,3 +74,4 @@ Instantiations:      0
 - [18 · Программирование на уровне типов](../18-type-level-programming/overview.ru.md)
 - [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md)
 - [21 · TypeScript в продакшене](../21-typescript-in-production/overview.ru.md) — миграция с JavaScript, строгость, проектирование API
+- [Монорепозиторий (рецепт)](../../recipes/monorepo-setup/overview.ru.md) — project references на практике

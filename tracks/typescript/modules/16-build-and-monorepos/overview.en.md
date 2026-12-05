@@ -82,7 +82,7 @@ $ node dist/main.js
 - [15 · Declaration files](../15-declaration-files/overview.en.md)
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
 - Monorepo
-- Library publishing
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
 - [Compiler performance](../20-compiler-performance/overview.en.md) — measurements, incremental, isolatedDeclarations
 - [Library publishing](../../recipes/library-publishing/overview.en.md) — `exports`, types, ESM and CommonJS
+- [Monorepo setup (recipe)](../../recipes/monorepo-setup/overview.en.md) — workspaces, project references, `tsc -b`

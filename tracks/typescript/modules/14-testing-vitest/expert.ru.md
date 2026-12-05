@@ -170,7 +170,7 @@ vitest использует Vite для преобразования TypeScript 
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- vitest
+- [vitest](../../libraries/vitest/overview.ru.md)
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 
 ## Источники

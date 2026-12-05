@@ -109,7 +109,6 @@ $ npx vitest run --reporter=verbose
 
 - [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md)
 - [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
-- vitest
 - [08 · Модули и tsconfig](../08-modules-and-tsconfig/overview.ru.md)
 - [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
 - [vitest (библиотека)](../../libraries/vitest/overview.ru.md) — справка по запуску, конфигурации и проектам

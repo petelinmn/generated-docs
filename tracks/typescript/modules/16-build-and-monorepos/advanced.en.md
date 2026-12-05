@@ -127,7 +127,7 @@ A typical project with a bundler: the compiler is responsible for checking and `
 - [Basic theory](basics.en.md)
 - [Expert theory](expert.en.md)
 - Monorepo
-- Library publishing
+- [Library publishing](../../recipes/library-publishing/overview.en.md)
 
 ## Sources
 

@@ -189,7 +189,7 @@ ok
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
 - [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
 - [11 · Mapped and template literal types](../11-mapped-and-template-literal-types/overview.en.md)
-- type-fest
+- [type-fest](../../libraries/type-fest/overview.en.md)
 
 ## Sources
 

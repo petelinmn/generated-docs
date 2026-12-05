@@ -90,7 +90,7 @@ Node.js and TypeScript resolve `import "mylib"` through `exports`: the first mat
 
 - **ESM only:** simpler; CommonJS consumers use dynamic `import()` (or `require` of ESM in newer Node.js versions).
 - **A bundler (`tsup`, `unbuild`) or `tsc` + esbuild:** bundlers combine the steps but add a dependency.
-- **A monorepo and publishing several packages:** see the recipe.
+- **A monorepo and publishing several packages:** see the [recipe](../monorepo-setup/overview.en.md).
 
 > ⚠️ Check: the ability to `require` ESM modules in Node.js 24 and the comparison with `tsup`/`unbuild` — see the documentation; not run.
 
@@ -181,7 +181,7 @@ Publishing is irreversible; a dry run shows the package contents.
 
 - [Advanced level](advanced.en.md)
 - [16 · Build and monorepos](../../modules/16-build-and-monorepos/overview.en.md)
-- Monorepo
+- [Monorepo](../monorepo-setup/overview.en.md)
 
 ## Sources
 

@@ -83,7 +83,6 @@ Ann
 - [12 · Async types](../12-async-types/overview.en.md)
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
 - [Zod](../../libraries/zod/overview.en.md)
-- Validated configuration
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
 - [21 · TypeScript in production](../21-typescript-in-production/overview.en.md) — migrating from JavaScript, strictness, API design
 - [Validated configuration](../../recipes/validated-config/overview.en.md) — environment variables and a schema

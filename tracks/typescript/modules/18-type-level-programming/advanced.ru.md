@@ -270,7 +270,7 @@ snippet.ts(4,12): error TS2589: Type instantiation is excessively deep and possi
 - [Базовая теория](basics.ru.md)
 - [Экспертная теория](expert.ru.md)
 - [20 · Производительность компилятора](../20-compiler-performance/overview.ru.md)
-- type-fest
+- [type-fest](../../libraries/type-fest/overview.ru.md)
 
 ## Источники
 

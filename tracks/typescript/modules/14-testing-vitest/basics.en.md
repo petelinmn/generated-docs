@@ -234,7 +234,7 @@ $ npx vitest run --reporter=verbose -t adds
 - [Overview](overview.en.md)
 - [Advanced theory](advanced.en.md)
 - [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)
-- vitest
+- [vitest](../../libraries/vitest/overview.en.md)
 
 ## Sources
 

@@ -88,6 +88,5 @@ hi Ann 1.0
 - [08 · Модули и tsconfig](../08-modules-and-tsconfig/overview.ru.md)
 - [14 · Тестирование: vitest](../14-testing-vitest/overview.ru.md)
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
-- Публикация библиотеки
 - [16 · Сборка и монорепозитории](../16-build-and-monorepos/overview.ru.md)
 - [Публикация библиотеки](../../recipes/library-publishing/overview.ru.md) — `exports`, типы, ESM и CommonJS

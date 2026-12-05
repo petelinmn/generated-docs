@@ -457,7 +457,7 @@ Lines        : 100% ( 4/4 )
 
 - [Базовая теория](basics.ru.md)
 - [Экспертная теория](expert.ru.md)
-- vitest
+- [vitest](../../libraries/vitest/overview.ru.md)
 - [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md)
 
 ## Источники

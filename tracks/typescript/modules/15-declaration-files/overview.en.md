@@ -88,6 +88,5 @@ hi Ann 1.0
 - [08 · Modules and tsconfig](../08-modules-and-tsconfig/overview.en.md)
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
-- Library publishing
 - [16 · Build and monorepos](../16-build-and-monorepos/overview.en.md)
 - [Library publishing](../../recipes/library-publishing/overview.en.md) — `exports`, types, ESM and CommonJS

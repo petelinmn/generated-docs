@@ -457,7 +457,7 @@ Lines        : 100% ( 4/4 )
 
 - [Basic theory](basics.en.md)
 - [Expert theory](expert.en.md)
-- vitest
+- [vitest](../../libraries/vitest/overview.en.md)
 - [13 · Errors and data validation](../13-errors-and-validation/overview.en.md)
 
 ## Sources

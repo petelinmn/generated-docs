@@ -267,7 +267,7 @@ Node.js только стирает типы и не умеет генериро
 
 - [Продвинутая теория](advanced.ru.md)
 - [Zod в треке JavaScript](../../../javascript/libraries/zod/expert.ru.md)
-- Проверенная конфигурация
+- [Проверенная конфигурация](../../recipes/validated-config/overview.ru.md)
 - Аналоги: [Python: Pydantic](../../../python/libraries/pydantic/overview.ru.md), [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md)
 
 ## Источники

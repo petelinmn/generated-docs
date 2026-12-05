@@ -70,7 +70,7 @@ $ node check.mjs   # imports the package by its own name
 |---|---|
 | A library for external consumers | a built package with `exports` and `.d.ts` |
 | ESM consumers only | ESM without CommonJS |
-| An internal monorepo package | you can ship sources (recipe) |
+| An internal monorepo package | you can ship sources ([recipe](../monorepo-setup/overview.en.md)) |
 | CommonJS is needed | dual delivery |
 
 - ❌ Do not publish source `.ts` instead of built code without a reason.
@@ -92,4 +92,4 @@ $ node check.mjs   # imports the package by its own name
 - [08 · Modules and tsconfig](../../modules/08-modules-and-tsconfig/overview.en.md)
 - [15 · Declaration files](../../modules/15-declaration-files/overview.en.md)
 - [16 · Build and monorepos](../../modules/16-build-and-monorepos/overview.en.md)
-- Monorepo
+- [Monorepo](../monorepo-setup/overview.en.md)

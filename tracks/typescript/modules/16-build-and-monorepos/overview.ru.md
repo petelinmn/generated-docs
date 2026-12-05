@@ -81,8 +81,7 @@ $ node dist/main.js
 - [08 · Модули и tsconfig](../08-modules-and-tsconfig/overview.ru.md)
 - [15 · Файлы деклараций](../15-declaration-files/overview.ru.md)
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
-- Монорепозиторий
-- Публикация библиотеки
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
 - [Производительность компилятора](../20-compiler-performance/overview.ru.md) — замеры, incremental, isolatedDeclarations
 - [Публикация библиотеки](../../recipes/library-publishing/overview.ru.md) — `exports`, типы, ESM и CommonJS
+- [Монорепозиторий (рецепт)](../../recipes/monorepo-setup/overview.ru.md) — workspaces, ссылки между проектами, `tsc -b`

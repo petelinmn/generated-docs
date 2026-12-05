@@ -126,8 +126,8 @@ app/tsconfig.json(1,168): error TS6306: Referenced project 'core' must have sett
 
 - [Базовая теория](basics.ru.md)
 - [Экспертная теория](expert.ru.md)
-- Монорепозиторий
-- Публикация библиотеки
+- [Монорепозиторий](../../recipes/monorepo-setup/overview.ru.md)
+- [Публикация библиотеки](../../recipes/library-publishing/overview.ru.md)
 
 ## Источники
 

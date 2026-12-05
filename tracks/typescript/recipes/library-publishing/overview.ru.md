@@ -70,7 +70,7 @@ $ node check.mjs   # imports the package by its own name
 |---|---|
 | Библиотека для внешних потребителей | собранный пакет с `exports` и `.d.ts` |
 | Только ESM-потребители | ESM без CommonJS |
-| Внутренний пакет монорепозитория | можно отдавать исходники (рецепт) |
+| Внутренний пакет монорепозитория | можно отдавать исходники ([рецепт](../monorepo-setup/overview.ru.md)) |
 | Нужен CommonJS | двойная поставка |
 
 - ❌ Не публикуйте исходные `.ts` вместо собранного кода без причины.
@@ -92,4 +92,4 @@ $ node check.mjs   # imports the package by its own name
 - [08 · Модули и tsconfig](../../modules/08-modules-and-tsconfig/overview.ru.md)
 - [15 · Файлы деклараций](../../modules/15-declaration-files/overview.ru.md)
 - [16 · Сборка и монорепозитории](../../modules/16-build-and-monorepos/overview.ru.md)
-- Монорепозиторий
+- [Монорепозиторий](../monorepo-setup/overview.ru.md)

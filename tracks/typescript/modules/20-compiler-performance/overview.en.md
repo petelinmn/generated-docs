@@ -74,3 +74,4 @@ Instantiations:      0
 - [18 · Type-level programming](../18-type-level-programming/overview.en.md)
 - [21 · TypeScript in production](../21-typescript-in-production/overview.en.md)
 - [21 · TypeScript in production](../21-typescript-in-production/overview.en.md) — migrating from JavaScript, strictness, API design
+- [Monorepo setup (recipe)](../../recipes/monorepo-setup/overview.en.md) — project references in practice

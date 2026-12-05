@@ -234,7 +234,7 @@ $ npx vitest run --reporter=verbose -t adds
 - [Обзор](overview.ru.md)
 - [Продвинутая теория](advanced.ru.md)
 - [13 · Ошибки и валидация данных](../13-errors-and-validation/overview.ru.md)
-- vitest
+- [vitest](../../libraries/vitest/overview.ru.md)
 
 ## Источники
 

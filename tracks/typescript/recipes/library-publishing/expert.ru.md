@@ -90,7 +90,7 @@ Node.js и TypeScript разрешают `import "mylib"` через `exports`: 
 
 - **Только ESM:** проще; CommonJS-потребители используют динамический `import()` (или `require` ESM в новых версиях Node.js).
 - **Сборщик (`tsup`, `unbuild`) или `tsc` + esbuild:** сборщики объединяют шаги, но добавляют зависимость.
-- **Монорепозиторий и публикация нескольких пакетов:** см. рецепт.
+- **Монорепозиторий и публикация нескольких пакетов:** см. [рецепт](../monorepo-setup/overview.ru.md).
 
 > ⚠️ Проверить: возможность `require` ESM-модулей в Node.js 24 и сравнение с `tsup`/`unbuild` — по документации; не запускалось.
 
@@ -181,7 +181,7 @@ Node.js и TypeScript разрешают `import "mylib"` через `exports`: 
 
 - [Продвинутый уровень](advanced.ru.md)
 - [16 · Сборка и монорепозитории](../../modules/16-build-and-monorepos/overview.ru.md)
-- Монорепозиторий
+- [Монорепозиторий](../monorepo-setup/overview.ru.md)
 
 ## Источники
 
