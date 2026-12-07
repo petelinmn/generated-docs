@@ -74,3 +74,4 @@ Details are in the [basic theory](basics.en.md).
 - [Tool: Vim](../../tools/vim/overview.en.md)
 - [Tool: fzf](../../tools/fzf/overview.en.md)
 - [Tool: ripgrep](../../tools/ripgrep/overview.en.md)
+- [Tool: jq](../../tools/jq/overview.en.md)

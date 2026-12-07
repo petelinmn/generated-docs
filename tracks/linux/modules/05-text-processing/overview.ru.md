@@ -74,3 +74,4 @@ $ cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -1
 - [Инструмент: Vim](../../tools/vim/overview.ru.md)
 - [Инструмент: fzf](../../tools/fzf/overview.ru.md)
 - [Инструмент: ripgrep](../../tools/ripgrep/overview.ru.md)
+- [Инструмент: jq](../../tools/jq/overview.ru.md)

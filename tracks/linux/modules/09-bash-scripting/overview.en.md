@@ -73,3 +73,4 @@ Details are in the [basic theory](basics.en.md).
 - Scripts as services and on a timer: [11 · systemd](../11-systemd/overview.en.md)
 - Scripts in pipelines: [CI/CD: what is CI/CD](../../../cicd/modules/01-what-is-cicd/overview.en.md), [GitHub Actions basics](../../../cicd/modules/03-github-actions-basics/overview.en.md)
 - [14 · Scheduling tasks](../../modules/14-scheduling-tasks/overview.en.md)
+- [Tool: jq](../../tools/jq/overview.en.md)

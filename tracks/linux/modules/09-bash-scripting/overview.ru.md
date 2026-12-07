@@ -73,3 +73,4 @@ echo "hello, $name"
 - Скрипты как службы и по таймеру: [11 · systemd](../11-systemd/overview.ru.md)
 - Скрипты в конвейерах: [CI/CD: что такое CI/CD](../../../cicd/modules/01-what-is-cicd/overview.ru.md), [основы GitHub Actions](../../../cicd/modules/03-github-actions-basics/overview.ru.md)
 - [14 · Планирование задач](../../modules/14-scheduling-tasks/overview.ru.md)
+- [Инструмент: jq](../../tools/jq/overview.ru.md)
