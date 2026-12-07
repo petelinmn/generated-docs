@@ -88,3 +88,4 @@ elapsed ≈ 0.3s
 - Аналоги: [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md), [JavaScript: промисы и async/await](../../../javascript/modules/12-promises-and-async-await/overview.ru.md), [JavaScript: цикл событий](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)
 - [Рецепт: асинхронный скрейпер](../../recipes/async-scraper/overview.ru.md)
 - [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
+- [Async и Tokio в Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md)

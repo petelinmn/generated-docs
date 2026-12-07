@@ -75,3 +75,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - [Примитивы синхронизации: SemaphoreSlim и другие](../18a-synchronization-primitives/overview.ru.md)
 - Аналог в Python: [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 - [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
+- [Async и Tokio в Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md)

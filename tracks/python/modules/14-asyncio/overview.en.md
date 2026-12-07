@@ -88,3 +88,4 @@ elapsed ≈ 0.3s
 - Analogues: [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md), [JavaScript: promises and async/await](../../../javascript/modules/12-promises-and-async-await/overview.en.md), [JavaScript: the event loop](../../../javascript/modules/13-event-loop-and-concurrency/overview.en.md)
 - [Recipe: an async scraper](../../recipes/async-scraper/overview.en.md)
 - [Go goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
+- [Rust async and Tokio](../../../rust/modules/13-async-and-tokio/overview.en.md)

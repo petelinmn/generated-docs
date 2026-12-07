@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, concurrency, threads, synchronization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 12 · Concurrency
@@ -81,3 +81,4 @@ fn main() {
 - [C# concurrency](../../../csharp/modules/18-concurrency/overview.en.md)
 - [Go goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
 - [Python concurrency](../../../python/modules/15-concurrency/overview.en.md)
+- [Rust async and Tokio](../13-async-and-tokio/overview.en.md)

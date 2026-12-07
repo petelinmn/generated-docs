@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, concurrency, threads, synchronization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 12 · Многопоточность
@@ -81,3 +81,4 @@ fn main() {
 - [Многопоточность в C#](../../../csharp/modules/18-concurrency/overview.ru.md)
 - [Горутины и каналы в Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
 - [Конкурентность в Python](../../../python/modules/15-concurrency/overview.ru.md)
+- [Async и Tokio в Rust](../13-async-and-tokio/overview.ru.md)
