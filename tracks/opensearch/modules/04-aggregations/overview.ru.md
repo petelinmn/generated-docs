@@ -10,7 +10,7 @@ tags: [aggregations, buckets, metrics, cardinality, composite-aggregation]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Агрегации
@@ -58,3 +58,4 @@ print(r["aggregations"]["by_city"]["buckets"])
 - [03 · Поисковые запросы](../03-search-queries/overview.ru.md)
 - [02 · Отображения и анализ текста](../02-mappings-and-analysis/overview.ru.md)
 - [06 · Релевантность](../06-relevance-tuning/overview.ru.md)
+- [Инструмент OpenSearch Dashboards](../../tools/opensearch-dashboards/overview.ru.md)

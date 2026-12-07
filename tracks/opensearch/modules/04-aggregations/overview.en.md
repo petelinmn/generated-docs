@@ -10,7 +10,7 @@ tags: [aggregations, buckets, metrics, cardinality, composite-aggregation]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Aggregations
@@ -58,3 +58,4 @@ Catalog facets, dashboards, log statistics. For exact financial reports keep in 
 - [03 · Search queries](../03-search-queries/overview.en.md)
 - [02 · Mappings and text analysis](../02-mappings-and-analysis/overview.en.md)
 - [06 · Relevance](../06-relevance-tuning/overview.en.md)
+- [Tool: OpenSearch Dashboards](../../tools/opensearch-dashboards/overview.en.md)
