@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - Counterparts: [Docker: volumes and data](../../../docker/modules/04-volumes-and-data/overview.en.md), [Kubernetes: storage](../../../kubernetes/modules/08-storage/overview.en.md)
 - [18 · Boot and kernel](../../modules/18-boot-and-kernel/overview.en.md)
 - [Recipe: a backup script](../../recipes/backup-script/overview.en.md)
+- [Recipe: the disk is full](../../recipes/disk-full-troubleshooting/overview.en.md)

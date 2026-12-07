@@ -75,3 +75,4 @@ stopped
 - module 17 of the roadmap (Namespaces and cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.en.md)
 - [Recipe: log analysis](../../recipes/log-analysis/overview.en.md)
+- [Recipe: the disk is full](../../recipes/disk-full-troubleshooting/overview.en.md)

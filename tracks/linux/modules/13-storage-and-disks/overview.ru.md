@@ -71,3 +71,4 @@ $ df -h /mnt/data | tail -1 | awk '{print $2, $3, $4, $5, $6}'
 - Аналоги: [Docker: тома и данные](../../../docker/modules/04-volumes-and-data/overview.ru.md), [Kubernetes: хранилище](../../../kubernetes/modules/08-storage/overview.ru.md)
 - [18 · Загрузка и ядро](../../modules/18-boot-and-kernel/overview.ru.md)
 - [Рецепт: скрипт бэкапа](../../recipes/backup-script/overview.ru.md)
+- [Рецепт: закончилось место на диске](../../recipes/disk-full-troubleshooting/overview.ru.md)

@@ -75,3 +75,4 @@ stopped
 - модуль 17 дорожной карты (Namespaces и cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.ru.md)
 - [Рецепт: анализ логов](../../recipes/log-analysis/overview.ru.md)
+- [Рецепт: закончилось место на диске](../../recipes/disk-full-troubleshooting/overview.ru.md)
