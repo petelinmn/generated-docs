@@ -107,3 +107,4 @@ The handler answers `tools/list` and `tools/call`. An error inside the tool (the
 - In the Claude track: [MCP](../../../claude/modules/08-mcp/overview.en.md)
 - Security: [16 · LLM security](../16-security/overview.en.md)
 - [MCP SDK](../../libraries/mcp-sdk/overview.en.md)
+- [Recipe: your own MCP server](../../recipes/mcp-server/overview.en.md)

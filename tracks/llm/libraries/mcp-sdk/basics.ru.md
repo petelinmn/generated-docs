@@ -110,7 +110,7 @@ True Error executing tool convert: 1 validation error for convertArguments
 - [Продвинутая теория](advanced.ru.md)
 - [09 · Model Context Protocol](../../modules/09-mcp/overview.ru.md)
 - [05 · Tool use](../../modules/05-tool-use/overview.ru.md)
-- Свой MCP-сервер
+- [Свой MCP-сервер](../../recipes/mcp-server/overview.ru.md)
 - [MCP SDK для Claude](../../../claude/libraries/mcp-sdk/overview.ru.md)
 - [16 · Безопасность](../../modules/16-security/overview.ru.md)
 

@@ -131,7 +131,7 @@ The client started the server as a child process. In this mode stdout carries th
 - [Expert theory](expert.en.md)
 - [09 · Model Context Protocol](../../modules/09-mcp/overview.en.md)
 - [05 · Tool use](../../modules/05-tool-use/overview.en.md)
-- Your own MCP server
+- [Your own MCP server](../../recipes/mcp-server/overview.en.md)
 - [MCP SDK for Claude](../../../claude/libraries/mcp-sdk/overview.en.md)
 - [16 · Security](../../modules/16-security/overview.en.md)
 

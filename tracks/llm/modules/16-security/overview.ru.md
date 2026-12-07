@@ -87,3 +87,4 @@ LEAK: sk-demo-123
 - [15 · LLM в production](../15-production/overview.ru.md) — guardrails и наблюдаемость
 - Аналог: [Claude: безопасность](../../../claude/modules/16-security/overview.ru.md)
 - [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
+- [Рецепт: свой MCP-сервер](../../recipes/mcp-server/overview.ru.md)

@@ -107,3 +107,4 @@ for req in [
 - В треке Claude: [MCP](../../../claude/modules/08-mcp/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [MCP SDK](../../libraries/mcp-sdk/overview.ru.md)
+- [Рецепт: свой MCP-сервер](../../recipes/mcp-server/overview.ru.md)
