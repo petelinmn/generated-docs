@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance, load-average, strace, lsof, troubleshooting]
 versions: "Ubuntu 26.04, procps, sysstat"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Performance and troubleshooting
@@ -74,3 +74,4 @@ stopped
 - [06 · Processes](../../modules/06-processes/overview.en.md)
 - module 17 of the roadmap (Namespaces and cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.en.md)
+- [Recipe: log analysis](../../recipes/log-analysis/overview.en.md)

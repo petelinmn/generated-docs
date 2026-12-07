@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance, load-average, strace, lsof, troubleshooting]
 versions: "Ubuntu 26.04, procps, sysstat"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Производительность и диагностика
@@ -74,3 +74,4 @@ stopped
 - [06 · Процессы](../../modules/06-processes/overview.ru.md)
 - модуль 17 дорожной карты (Namespaces и cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.ru.md)
+- [Рецепт: анализ логов](../../recipes/log-analysis/overview.ru.md)
