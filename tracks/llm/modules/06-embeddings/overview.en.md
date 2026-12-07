@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,embeddings,vector-search,cosine-similarity,chunking,semantic-search]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy vectors"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Embeddings and vector search
@@ -91,3 +91,4 @@ The vectors here are made up and three-dimensional: real ones have hundreds or t
 
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [05 · Tool use](../05-tool-use/overview.en.md)
 - In the Claude track: [Documents and citations](../../../claude/modules/06-documents-and-citations/overview.en.md)
+- [Ollama](../../libraries/ollama/overview.en.md)

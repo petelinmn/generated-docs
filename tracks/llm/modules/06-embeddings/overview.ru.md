@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,embeddings,vector-search,cosine-similarity,chunking,semantic-search]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy vectors"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Эмбеддинги и векторный поиск
@@ -91,3 +91,4 @@ scaled vector same score: 1.0
 
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [05 · Tool use](../05-tool-use/overview.ru.md)
 - В треке Claude: [Документы и цитаты](../../../claude/modules/06-documents-and-citations/overview.ru.md)
+- [Ollama](../../libraries/ollama/overview.ru.md)

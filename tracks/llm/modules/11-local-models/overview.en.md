@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,local-models,ollama,llama-cpp,quantization,open-weight,gguf]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, no model runtime"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Local models
@@ -78,3 +78,4 @@ For a model of 7 billion parameters the weights take 14 GB at 16 bits and 3.5 GB
 
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [03 · Working with the API](../03-llm-apis/overview.en.md), [10 · Evals](../10-evals/overview.en.md)
 - In the Claude track: [The Claude family and model selection](../../../claude/modules/01-models/overview.en.md)
+- [Ollama](../../libraries/ollama/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,local-models,ollama,llama-cpp,quantization,open-weight,gguf]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, no model runtime"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Локальные модели
@@ -78,3 +78,4 @@ for bits in (16, 8, 4):
 
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [03 · Работа с API](../03-llm-apis/overview.ru.md), [10 · Evals](../10-evals/overview.ru.md)
 - В треке Claude: [Семейство Claude и выбор модели](../../../claude/modules/01-models/overview.ru.md)
+- [Ollama](../../libraries/ollama/overview.ru.md)
