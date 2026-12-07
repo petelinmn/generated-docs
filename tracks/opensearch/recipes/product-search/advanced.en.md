@@ -41,7 +41,7 @@ Stemming reduces `Notebooks` to a stem, synonyms widen the query. A synonym list
 ## Typos
 
 ```python
-for text in ("wirelss mose", "wireles mose"):
+for text in ("wirelss mouse", "wireles mouse"):
     query = {"multi_match": {"query": text, "fields": ["name^3", "description"]}}
     print(text, "-> exact:", client.count(index="products", body={"query": query})["count"])
     query["multi_match"].update({"fuzziness": "AUTO", "operator": "and"})
@@ -51,9 +51,9 @@ print([t["token"] for t in client.indices.analyze(
 ```
 
 ```text
-wirelss mose -> exact: 0
-fuzzy: 0
-wireles mose -> exact: 0
+wirelss mouse -> exact: 1
+fuzzy: 1
+wireles mouse -> exact: 1
 fuzzy: 0
 ['wirel']
 ```
