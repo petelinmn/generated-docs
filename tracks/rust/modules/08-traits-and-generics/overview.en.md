@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, traits, generics, polymorphism, monomorphization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 08 · Traits and generics
@@ -102,3 +102,4 @@ circle of area 3.1
 - [Interfaces in Go](../../../golang/modules/04-interfaces/overview.en.md)
 - [Generics in Go](../../../golang/modules/08-generics-and-iterators/overview.en.md)
 - [C# interfaces and records](../../../csharp/modules/05-interfaces-structs-records/overview.en.md)
+- [Rust lifetimes](../09-lifetimes/overview.en.md)

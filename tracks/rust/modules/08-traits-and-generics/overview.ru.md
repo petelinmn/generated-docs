@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, traits, generics, polymorphism, monomorphization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 08 · Трейты и дженерики
@@ -102,3 +102,4 @@ circle of area 3.1
 - [Интерфейсы в Go](../../../golang/modules/04-interfaces/overview.ru.md)
 - [Дженерики в Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)
 - [Интерфейсы и записи в C#](../../../csharp/modules/05-interfaces-structs-records/overview.ru.md)
+- [Времена жизни в Rust](../09-lifetimes/overview.ru.md)

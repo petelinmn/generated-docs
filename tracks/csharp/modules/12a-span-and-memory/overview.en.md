@@ -79,3 +79,4 @@ Console.WriteLine(sum);   // 67
 - Recipes and libraries: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.en.md)
 - [Files and streams](../12b-files-and-streams/overview.en.md)
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
+- [Rust lifetimes](../../../rust/modules/09-lifetimes/overview.en.md)
