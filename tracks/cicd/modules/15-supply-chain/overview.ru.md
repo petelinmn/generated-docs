@@ -68,3 +68,4 @@ updated: 2026-12-04
 - Раньше: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md), [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
 - Дальше: [16 · Self-hosted раннеры](../16-self-hosted-runners/overview.ru.md)
 - [pre-commit](../../tools/pre-commit/overview.ru.md)
+- [Образ Docker в GHCR](../../recipes/docker-image-to-ghcr/overview.ru.md)

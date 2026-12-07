@@ -92,3 +92,4 @@ jobs:
 - Реестры и теги: [Docker: реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - BuildKit и кэш: [Docker: многоэтапная сборка и BuildKit](../../../docker/modules/07-multi-stage-and-buildkit/overview.ru.md)
 - Версии и релизы: [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
+- [Образ Docker в GHCR](../../recipes/docker-image-to-ghcr/overview.ru.md)

@@ -68,3 +68,4 @@ With `id-token: write` and `attestations: write` permissions this creates signed
 - Before: [14 · Pipeline security](../14-pipeline-security/overview.en.md), [10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)
 - Next: [16 · Self-hosted runners](../16-self-hosted-runners/overview.en.md)
 - [pre-commit](../../tools/pre-commit/overview.en.md)
+- [Docker image to GHCR](../../recipes/docker-image-to-ghcr/overview.en.md)
