@@ -95,3 +95,4 @@ $ go build "-gcflags=-m -l" .
 - [Memory and GC in .NET](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [Kubernetes probes and resources](../../../kubernetes/modules/11-probes-and-resources/overview.en.md)
 - [Go scheduler and memory model](../16-scheduler-and-memory-model/overview.en.md)
+- [Go performance and profiling](../17-performance-and-profiling/overview.en.md)

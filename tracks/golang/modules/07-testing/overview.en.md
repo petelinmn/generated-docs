@@ -89,3 +89,4 @@ ok      learn    0.453s
 - [Designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md)
 - [Go goroutines and channels](../09-goroutines-and-channels/overview.en.md)
 - [Go synchronization and context](../10-synchronization-and-context/overview.en.md)
+- [Go performance and profiling](../17-performance-and-profiling/overview.en.md)

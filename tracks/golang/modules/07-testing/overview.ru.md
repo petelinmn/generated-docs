@@ -89,3 +89,4 @@ ok      learn    0.453s
 - [Проектирование для тестируемости](../../../software-design/modules/14-designing-for-testability/overview.ru.md)
 - [Горутины и каналы Go](../09-goroutines-and-channels/overview.ru.md)
 - [Синхронизация и context в Go](../10-synchronization-and-context/overview.ru.md)
+- [Производительность и профилирование Go](../17-performance-and-profiling/overview.ru.md)

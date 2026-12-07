@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, scheduler, memory-model, concurrency, data-race]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 16 · Планировщик и модель памяти
@@ -93,3 +93,4 @@ fast
 - [10 · Синхронизация и context](../../modules/10-synchronization-and-context/overview.ru.md)
 - [15 · Память и сборщик мусора](../../modules/15-memory-and-gc/overview.ru.md)
 - [Конкурентность в C#](../../../csharp/modules/18-concurrency/overview.ru.md)
+- [Производительность и профилирование Go](../17-performance-and-profiling/overview.ru.md)

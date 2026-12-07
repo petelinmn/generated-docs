@@ -75,3 +75,4 @@ set lookup faster than list: True
 - Next: [21 · Data analysis](../21-data-analysis/overview.en.md)
 - Analogues: [C#: performance](../../../csharp/modules/19-performance/overview.en.md)
 - JavaScript analogue: [Performance and memory](../../../javascript/modules/19-performance-and-memory/overview.en.md)
+- [Go performance and profiling](../../../golang/modules/17-performance-and-profiling/overview.en.md)
