@@ -97,3 +97,4 @@ deployment "web" successfully rolled out
 - Restarting services on one host: [Linux: systemd](../../../linux/modules/11-systemd/overview.en.md)
 - Rollout strategies in CI/CD: [CI/CD: deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
 - [Zero-downtime deployment](../../recipes/zero-downtime-deploy/overview.en.md)
+- [A fast development loop](../../recipes/local-dev-loop/overview.en.md)

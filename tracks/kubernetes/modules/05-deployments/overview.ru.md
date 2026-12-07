@@ -97,3 +97,4 @@ deployment "web" successfully rolled out
 - Перезапуск служб на одном хосте: [Linux: systemd](../../../linux/modules/11-systemd/overview.ru.md)
 - Стратегии выкладки в CI/CD: [CI/CD: стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
 - [Деплой без простоя](../../recipes/zero-downtime-deploy/overview.ru.md)
+- [Быстрый цикл разработки](../../recipes/local-dev-loop/overview.ru.md)

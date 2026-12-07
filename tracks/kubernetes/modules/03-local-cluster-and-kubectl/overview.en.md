@@ -74,3 +74,4 @@ The `pod.yaml` manifest and the output of the other commands are in [basics](bas
 - Next: [04 · Pod](../04-pods/overview.en.md)
 - Foundation: the [Linux track](../../../linux/overview.en.md) — the shell and working with WSL2
 - [kubectx and kubens](../../tools/kubectx-kubens/overview.en.md)
+- [A fast development loop](../../recipes/local-dev-loop/overview.en.md)

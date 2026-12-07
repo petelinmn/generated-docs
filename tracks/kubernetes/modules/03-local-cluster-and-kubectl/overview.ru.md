@@ -74,3 +74,4 @@ learn-control-plane   Ready    control-plane   22s   v1.37.0
 - Дальше: [04 · Pod](../04-pods/overview.ru.md)
 - Фундамент: [трек Linux](../../../linux/overview.ru.md) — shell и работа с WSL2
 - [kubectx и kubens](../../tools/kubectx-kubens/overview.ru.md)
+- [Быстрый цикл разработки](../../recipes/local-dev-loop/overview.ru.md)
