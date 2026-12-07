@@ -74,3 +74,4 @@ hello-app started, GREETING=hi
 - Аналоги: [Docker: политики перезапуска](../../../docker/modules/10-runtime-configuration/overview.ru.md), [Kubernetes: Deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
 - [14 · Планирование задач](../../modules/14-scheduling-tasks/overview.ru.md)
 - [17 · Namespaces и cgroups](../../modules/17-namespaces-and-cgroups/overview.ru.md)
+- [18 · Загрузка и ядро](../../modules/18-boot-and-kernel/overview.ru.md)

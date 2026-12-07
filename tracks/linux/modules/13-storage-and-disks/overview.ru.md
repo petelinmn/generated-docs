@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Диски и файловые системы
@@ -69,3 +69,4 @@ $ df -h /mnt/data | tail -1 | awk '{print $2, $3, $4, $5, $6}'
 
 - Раньше: [02 · Файловая система](../02-filesystem/overview.ru.md), [04 · Файлы и права](../04-files-and-permissions/overview.ru.md), [12 · SSH](../12-ssh/overview.ru.md)
 - Аналоги: [Docker: тома и данные](../../../docker/modules/04-volumes-and-data/overview.ru.md), [Kubernetes: хранилище](../../../kubernetes/modules/08-storage/overview.ru.md)
+- [18 · Загрузка и ядро](../../modules/18-boot-and-kernel/overview.ru.md)

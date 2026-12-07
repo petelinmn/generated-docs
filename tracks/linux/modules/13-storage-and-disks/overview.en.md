@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Storage and disks
@@ -69,3 +69,4 @@ Details are in the [basic theory](basics.en.md).
 
 - Before: [02 · Filesystem](../02-filesystem/overview.en.md), [04 · Files and permissions](../04-files-and-permissions/overview.en.md), [12 · SSH](../12-ssh/overview.en.md)
 - Counterparts: [Docker: volumes and data](../../../docker/modules/04-volumes-and-data/overview.en.md), [Kubernetes: storage](../../../kubernetes/modules/08-storage/overview.en.md)
+- [18 · Boot and kernel](../../modules/18-boot-and-kernel/overview.en.md)
