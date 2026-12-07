@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, message-ttl, queue-length-limit, redelivery]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Queues and delivery
@@ -79,3 +79,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - Prerequisites: [01 · Messaging and the AMQP model](../01-messaging-basics/overview.en.md), [02 · Exchanges and routing](../02-exchanges-and-routing/overview.en.md)
 - Next: [04 · Messaging patterns](../04-messaging-patterns/overview.en.md)
 - Analogues in other tracks: [C# background jobs](../../../csharp/recipes/background-jobs/overview.en.md)
+- [Cloud: storage](../../../cloud/modules/04-storage/overview.en.md)

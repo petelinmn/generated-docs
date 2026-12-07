@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, queue, acknowledgement, prefetch, durability, message-ttl, queue-length-limit, redelivery]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Очереди и доставка
@@ -79,3 +79,4 @@ ch.basic_consume("jobs", on_job)
 - Пререквизиты: [01 · Обмен сообщениями и модель AMQP](../01-messaging-basics/overview.ru.md), [02 · Обменники и маршрутизация](../02-exchanges-and-routing/overview.ru.md)
 - Дальше: [04 · Шаблоны обмена сообщениями](../04-messaging-patterns/overview.ru.md)
 - Аналоги в других треках: [фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md)
+- [Облака: хранилище](../../../cloud/modules/04-storage/overview.ru.md)

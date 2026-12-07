@@ -69,3 +69,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [Recipe: file storage](../../recipes/file-storage/overview.en.md)
 - [Recipe: ride hailing](../../recipes/ride-hailing/overview.en.md)
 - [Orleans](../../libraries/orleans/overview.en.md)
+- [Cloud: storage](../../../cloud/modules/04-storage/overview.en.md)

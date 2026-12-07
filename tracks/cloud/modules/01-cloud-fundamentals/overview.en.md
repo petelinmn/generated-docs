@@ -66,3 +66,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
 - [Cloud: identity and access](../02-identity-and-access/overview.en.md)
 - [Cloud: compute](../03-compute/overview.en.md)
+- [Cloud: storage](../04-storage/overview.en.md)

@@ -65,3 +65,4 @@ var blobs = new BlobServiceClient(new Uri("https://account.blob.core.windows.net
 - [Секреты и environments в CI](../../../cicd/modules/06-secrets-and-environments/overview.ru.md)
 - [Namespaces и RBAC в Kubernetes](../../../kubernetes/modules/10-namespaces-and-rbac/overview.ru.md)
 - [Облака: вычисления](../03-compute/overview.ru.md)
+- [Облака: хранилище](../04-storage/overview.ru.md)

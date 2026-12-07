@@ -66,3 +66,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
 - [Облака: идентичность и доступ](../02-identity-and-access/overview.ru.md)
 - [Облака: вычисления](../03-compute/overview.ru.md)
+- [Облака: хранилище](../04-storage/overview.ru.md)
