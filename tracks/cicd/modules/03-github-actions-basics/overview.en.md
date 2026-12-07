@@ -81,3 +81,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [04 · Build and test in CI](../04-build-and-test/overview.en.md), [05 · Workflow syntax](../05-workflow-syntax/overview.en.md), [06 · Secrets and environments](../06-secrets-and-environments/overview.en.md)
 - The GitLab counterpart: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)
 - Your own machines for jobs: [16 · Self-hosted runners](../16-self-hosted-runners/overview.en.md)
+- [act](../../tools/act/overview.en.md)

@@ -67,3 +67,4 @@ The latest failed runs and the logs of only the failed steps. Details are in the
 - Before: [01 · What is CI/CD](../01-what-is-cicd/overview.en.md), [17 · Performance and monorepos](../17-performance-and-monorepos/overview.en.md)
 - Observability: [System design: observability and SLO](../../../system-design/modules/14-observability-and-slo/overview.en.md)
 - Troubleshooting: [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.en.md), [Docker: troubleshooting](../../../docker/modules/14-troubleshooting/overview.en.md)
+- [act](../../tools/act/overview.en.md)

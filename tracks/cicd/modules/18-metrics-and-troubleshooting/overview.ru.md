@@ -67,3 +67,4 @@ gh run view <run-id> --log-failed
 - Раньше: [01 · Что такое CI/CD](../01-what-is-cicd/overview.ru.md), [17 · Скорость и монорепозитории](../17-performance-and-monorepos/overview.ru.md)
 - Наблюдаемость: [System design: наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
 - Диагностика: [Kubernetes: диагностика](../../../kubernetes/modules/21-troubleshooting/overview.ru.md), [Docker: диагностика](../../../docker/modules/14-troubleshooting/overview.ru.md)
+- [act](../../tools/act/overview.ru.md)

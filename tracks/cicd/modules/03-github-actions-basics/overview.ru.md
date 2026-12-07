@@ -81,3 +81,4 @@ jobs:
 - Дальше: [04 · Сборка и тесты в CI](../04-build-and-test/overview.ru.md), [05 · Синтаксис workflow](../05-workflow-syntax/overview.ru.md), [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md)
 - Аналог в GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.ru.md)
 - Свои машины для заданий: [16 · Self-hosted раннеры](../16-self-hosted-runners/overview.ru.md)
+- [act](../../tools/act/overview.ru.md)
