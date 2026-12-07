@@ -83,3 +83,4 @@ generator
 - Раньше: [06 · Исключения и контекстные менеджеры](../06-exceptions-and-context-managers/overview.ru.md)
 - Дальше: [08 · Comprehensions и функциональный стиль](../08-comprehensions-and-functional/overview.ru.md)
 - Аналоги: [C#: LINQ](../../../csharp/modules/07-linq/overview.ru.md), [JavaScript: итераторы и генераторы](../../../javascript/modules/11-iterators-and-generators/overview.ru.md)
+- [Дженерики и итераторы Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)

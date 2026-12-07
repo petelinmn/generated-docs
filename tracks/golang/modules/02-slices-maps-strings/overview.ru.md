@@ -89,3 +89,4 @@ kiwi: 0, present: false
 - [Структуры данных в Python](../../../python/modules/02-types-and-data-structures/overview.ru.md)
 - [Span и Memory в C#](../../../csharp/modules/12a-span-and-memory/overview.ru.md)
 - [Функции, структуры, методы в Go](../03-functions-structs-methods/overview.ru.md)
+- [Дженерики и итераторы Go](../08-generics-and-iterators/overview.ru.md)

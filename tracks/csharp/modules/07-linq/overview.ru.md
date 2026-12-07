@@ -79,3 +79,4 @@ record P(string Name, string Dept, int Age);
 - Аналог в Python: [Итераторы и генераторы](../../../python/modules/07-iterators-and-generators/overview.ru.md)
 - Аналог в Python: [Comprehensions и функциональный стиль](../../../python/modules/08-comprehensions-and-functional/overview.ru.md)
 - Аналог в Python: [Анализ данных (pandas, Polars)](../../../python/modules/21-data-analysis/overview.ru.md)
+- [Дженерики и итераторы Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)

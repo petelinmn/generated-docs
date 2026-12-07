@@ -78,3 +78,4 @@ Console.WriteLine(Max(3, 7));            // 7
 - Аналог в Python: [Аннотации типов](../../../python/modules/09-type-hints/overview.ru.md)
 [TypeScript: дженерики](../../../typescript/modules/06-generics/overview.ru.md)
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
+- [Дженерики и итераторы Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)

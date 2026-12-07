@@ -89,3 +89,4 @@ kiwi: 0, present: false
 - [Python data structures](../../../python/modules/02-types-and-data-structures/overview.en.md)
 - [Span and Memory in C#](../../../csharp/modules/12a-span-and-memory/overview.en.md)
 - [Go functions, structs and methods](../03-functions-structs-methods/overview.en.md)
+- [Go generics and iterators](../08-generics-and-iterators/overview.en.md)

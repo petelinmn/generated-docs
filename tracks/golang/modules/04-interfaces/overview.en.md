@@ -97,3 +97,4 @@ func main() {
 - [SOLID](../../../software-design/modules/01-solid/overview.en.md)
 - [Go errors](../05-errors/overview.en.md)
 - [Testing in Go](../07-testing/overview.en.md)
+- [Go generics and iterators](../08-generics-and-iterators/overview.en.md)
