@@ -78,3 +78,4 @@ It is always needed when the pipeline has anything valuable: secrets, write acce
 - Image security: [Docker: security deep dive](../../../docker/modules/13-security-deep-dive/overview.en.md)
 - Architecture: [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - Next: [15 · Supply chain](../15-supply-chain/overview.en.md)
+- [actionlint](../../tools/actionlint/overview.en.md)

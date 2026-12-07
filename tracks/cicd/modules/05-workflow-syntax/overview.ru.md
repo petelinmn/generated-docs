@@ -84,3 +84,4 @@ jobs:
 - Дальше: [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md)
 - Обязательные проверки: [02 · Git для CI/CD](../02-git-workflows/overview.ru.md)
 - Итоговая проверка для монорепозитория: [17 · Скорость и монорепозитории](../17-performance-and-monorepos/advanced.ru.md#итоговая-проверка)
+- [actionlint](../../tools/actionlint/overview.ru.md)

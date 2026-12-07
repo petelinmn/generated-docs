@@ -78,3 +78,4 @@ Job `vulnerable` выполнит команды из заголовка PR, `sa
 - Безопасность образов: [Docker: углублённая безопасность](../../../docker/modules/13-security-deep-dive/overview.ru.md)
 - Архитектура: [System design: архитектура безопасности](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - Дальше: [15 · Цепочка поставок](../15-supply-chain/overview.ru.md)
+- [actionlint](../../tools/actionlint/overview.ru.md)

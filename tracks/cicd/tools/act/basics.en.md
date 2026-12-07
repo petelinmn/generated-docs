@@ -1,0 +1,162 @@
+---
+title: "act: basics"
+lang: en
+track: cicd
+kind: library
+doc: basics
+slug: act
+part: 2
+tags: [cicd, act, github-actions, local-testing, docker]
+versions: "act 0.2.99"
+status: draft
+updated: 2026-12-07
+---
+
+# act: basics
+
+🌐 [Русский](basics.ru.md) · **English**
+
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+You need Docker and act itself (package managers, releases or a source build). The first run needs an image for `ubuntu-latest`; set it with `-P` or in `.actrc`.
+
+## See what is there
+
+`.github/workflows/ci.yml`:
+
+```yaml
+name: ci
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        part: [unit, integration]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run tests
+        run: echo "tests ${{ matrix.part }} on $(cat version.txt)"
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "package"
+```
+
+```console
+$ act -l
+Stage  Job ID   Job name  Workflow name  Workflow file  Events
+0      test     test      ci             ci.yml         push,workflow_dispatch
+1      package  package   ci             ci.yml         push,workflow_dispatch
+```
+
+```console
+$ act -g
+  ╭──────╮
+  │ test │
+  ╰──────╯
+     ⬇
+ ╭─────────╮
+ │ package │
+ ╰─────────╯
+```
+
+`Stage` is the wave number: jobs in one wave are independent. `act -l` and `act -g` execute nothing.
+
+## Dry run and real run
+
+```console
+$ act push -n -j package
+*DRYRUN* [ci/test-1] ⭐ Run Set up job
+*DRYRUN* [ci/test-2] ⭐ Run Set up job
+*DRYRUN* [ci/test-1]   ✅  Success - Set up job
+*DRYRUN* [ci/test-2]   ✅  Success - Set up job
+*DRYRUN* [ci/test-1] ⭐ Run Main actions/checkout@v5
+*DRYRUN* [ci/test-2] ⭐ Run Main actions/checkout@v5
+*DRYRUN* [ci/test-1]   ✅  Success - Main actions/checkout@v5 [15.6692ms]
+*DRYRUN* [ci/test-2]   ✅  Success - Main actions/checkout@v5 [15.0757ms]
+*DRYRUN* [ci/test-1] ⭐ Run Main Run tests
+*DRYRUN* [ci/test-2] ⭐ Run Main Run tests
+*DRYRUN* [ci/test-1]   ✅  Success - Main Run tests [38.6114ms]
+*DRYRUN* [ci/test-1] ⭐ Run Complete job
+*DRYRUN* [ci/test-2]   ✅  Success - Main Run tests [43.2129ms]
+*DRYRUN* [ci/test-2] ⭐ Run Complete job
+*DRYRUN* [ci/test-1]   ✅  Success - Complete job
+*DRYRUN* [ci/test-1] 🏁  Job succeeded
+*DRYRUN* [ci/test-2]   ✅  Success - Complete job
+*DRYRUN* [ci/test-2] 🏁  Job succeeded
+*DRYRUN* [ci/package] ⭐ Run Set up job
+*DRYRUN* [ci/package]   ✅  Success - Set up job
+*DRYRUN* [ci/package] ⭐ Run Main echo "package"
+*DRYRUN* [ci/package]   ✅  Success - Main echo "package" [43.1774ms]
+*DRYRUN* [ci/package] ⭐ Run Complete job
+*DRYRUN* [ci/package]   ✅  Success - Complete job
+*DRYRUN* [ci/package] 🏁  Job succeeded
+```
+
+`-n` walks the steps without executing them. A real run of the `package` job first runs what it depends on:
+
+```console
+$ act push -j package
+[ci/test-1] ⭐ Run Set up job
+[ci/test-2] ⭐ Run Set up job
+[ci/test-2]   ✅  Success - Set up job
+[ci/test-1]   ✅  Success - Set up job
+[ci/test-2] ⭐ Run Main actions/checkout@v5
+[ci/test-1] ⭐ Run Main actions/checkout@v5
+[ci/test-2]   ✅  Success - Main actions/checkout@v5 [43.7922ms]
+[ci/test-1]   ✅  Success - Main actions/checkout@v5 [37.6256ms]
+[ci/test-2] ⭐ Run Main Run tests
+[ci/test-1] ⭐ Run Main Run tests
+[ci/test-1]   | tests unit on v1.0
+[ci/test-1]   ✅  Success - Main Run tests [109.7886ms]
+[ci/test-2]   | tests integration on v1.0
+[ci/test-2]   ✅  Success - Main Run tests [126.7296ms]
+[ci/test-1] ⭐ Run Complete job
+[ci/test-2] ⭐ Run Complete job
+[ci/test-1]   ✅  Success - Complete job
+[ci/test-1] 🏁  Job succeeded
+[ci/test-2]   ✅  Success - Complete job
+[ci/test-2] 🏁  Job succeeded
+[ci/package] ⭐ Run Set up job
+[ci/package]   ✅  Success - Set up job
+[ci/package] ⭐ Run Main echo "package"
+[ci/package]   | package
+[ci/package]   ✅  Success - Main echo "package" [119.9965ms]
+[ci/package] ⭐ Run Complete job
+[ci/package]   ✅  Success - Complete job
+[ci/package] 🏁  Job succeeded
+```
+
+## One matrix variant
+
+```console
+$ act push -j test --matrix part:unit
+[ci/test] ⭐ Run Set up job
+[ci/test]   ✅  Success - Set up job
+[ci/test] ⭐ Run Main actions/checkout@v5
+[ci/test]   ✅  Success - Main actions/checkout@v5 [32.1832ms]
+[ci/test] ⭐ Run Main Run tests
+[ci/test]   | tests unit on v1.0
+[ci/test]   ✅  Success - Main Run tests [137.377ms]
+[ci/test] ⭐ Run Complete job
+[ci/test]   ✅  Success - Complete job
+[ci/test] 🏁  Job succeeded
+```
+
+The working directory is copied into the container, so `actions/checkout` takes your local files, uncommitted ones included.
+
+## Related materials
+
+- [Advanced theory](advanced.en.md)
+- [03 · GitHub Actions basics](../../modules/03-github-actions-basics/overview.en.md)
+- [06 · Secrets and environments](../../modules/06-secrets-and-environments/overview.en.md)
+- [18 · Metrics and troubleshooting](../../modules/18-metrics-and-troubleshooting/overview.en.md)
+- [actionlint](../../tools/actionlint/overview.en.md)
+- Docker containers
+
+## Sources
+
+- [act runners](https://nektosact.com/usage/runners.html)
+- [act repository](https://github.com/nektos/act)
