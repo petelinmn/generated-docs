@@ -109,7 +109,7 @@ No.
 - [05 · Delivery semantics](../../modules/05-delivery-semantics/overview.en.md)
 - [12 · Stream processing](../../modules/12-stream-processing/overview.en.md)
 - [Consumer with retries and DLT](../../recipes/consumer-with-retries/overview.en.md)
-- Transactional outbox
+- [Transactional outbox](../outbox/overview.en.md)
 - [System design: distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 
 ## Sources

@@ -99,7 +99,7 @@ after seek: ['p1', 'p2']
 - [05 · Семантика доставки](../../modules/05-delivery-semantics/overview.ru.md)
 - [12 · Потоковая обработка](../../modules/12-stream-processing/overview.ru.md)
 - [Потребитель с повторами и DLT](../../recipes/consumer-with-retries/overview.ru.md)
-- Transactional outbox
+- [Transactional outbox](../outbox/overview.ru.md)
 - [System design: распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md)
 
 ## Источники

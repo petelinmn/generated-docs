@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka-connect, connector, source-connector, sink-connector, smt, rest-api]
 versions: "Apache Kafka 4.3.1 (Kafka Connect, режим distributed)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Kafka Connect
@@ -68,3 +68,4 @@ rest("POST", "/connectors", {"name": "file-src", "config": {
 - Пререквизиты: [01 · Основы Kafka](../01-kafka-basics/overview.ru.md), [06 · Схемы и сериализация](../06-schemas-and-serialization/overview.ru.md)
 - Дальше: [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md)
 - Аналоги в других треках: [RabbitMQ: Federation и Shovel](../../../rabbitmq/modules/12-federation-and-shovel/overview.ru.md)
+- [Рецепт: transactional outbox](../../recipes/outbox/overview.ru.md)

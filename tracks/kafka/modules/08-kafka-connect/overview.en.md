@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka-connect, connector, source-connector, sink-connector, smt, rest-api]
 versions: "Apache Kafka 4.3.1 (Kafka Connect, distributed mode)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Kafka Connect
@@ -68,3 +68,4 @@ Everything was run against a real Kafka Connect 4.3.1 worker in Docker (see the 
 - Prerequisites: [01 · Kafka basics](../01-kafka-basics/overview.en.md), [06 · Schemas and serialization](../06-schemas-and-serialization/overview.en.md)
 - Next: [09 · Monitoring and operations](../09-monitoring/overview.en.md)
 - Analogues in other tracks: [RabbitMQ: Federation and Shovel](../../../rabbitmq/modules/12-federation-and-shovel/overview.en.md)
+- [Recipe: transactional outbox](../../recipes/outbox/overview.en.md)
