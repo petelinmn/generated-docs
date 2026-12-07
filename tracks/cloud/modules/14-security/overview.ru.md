@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [security, zero-trust, private-link, encryption, defender-for-cloud]
 versions: "Azure security services; Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 14 · Безопасность
@@ -71,3 +71,4 @@ internet ── DDoS protection ──► WAF ──► application (managed ide
 - [11 · Секреты и конфигурация](../../modules/11-secrets-and-configuration/overview.ru.md)
 - [Безопасность Kubernetes](../../../kubernetes/modules/17-security/overview.ru.md)
 - [Безопасность пайплайна](../../../cicd/modules/14-pipeline-security/overview.ru.md)
+- [Облака: управление и стандарты](../16-governance/overview.ru.md)

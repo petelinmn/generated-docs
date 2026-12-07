@@ -77,3 +77,4 @@ no
 - [System design: безопасность архитектуры](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - [kubectx и kubens](../../tools/kubectx-kubens/overview.ru.md)
 - [Облака: идентичность и доступ](../../../cloud/modules/02-identity-and-access/overview.ru.md)
+- [Облака: управление и стандарты](../../../cloud/modules/16-governance/overview.ru.md)

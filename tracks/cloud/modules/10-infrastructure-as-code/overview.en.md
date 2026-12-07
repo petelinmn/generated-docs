@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [infrastructure-as-code, bicep, arm-templates, terraform, idempotency]
 versions: "Bicep; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 10 · Infrastructure as code
@@ -63,3 +63,4 @@ $ az deployment group create  --resource-group learn --template-file main.bicep
 - [01 · Cloud and Azure fundamentals](../../modules/01-cloud-fundamentals/overview.en.md)
 - [GitOps](../../../cicd/modules/13-gitops/overview.en.md)
 - [Helm in Kubernetes](../../../kubernetes/modules/13-helm/overview.en.md)
+- [Cloud: governance](../16-governance/overview.en.md)

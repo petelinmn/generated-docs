@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cost, finops, reservations, spot-vm, budget]
 versions: "Microsoft Cost Management; Azure Retail Prices API 2023-01-01-preview; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 15 · Стоимость
@@ -66,3 +66,4 @@ az vm deallocate --resource-group shop-dev --name build-agent
 - [04 · Хранилище](../../modules/04-storage/overview.ru.md)
 - [12 · Наблюдаемость](../../modules/12-observability/overview.ru.md)
 - [Requests и limits в Kubernetes](../../../kubernetes/modules/11-probes-and-resources/overview.ru.md)
+- [Облака: управление и стандарты](../16-governance/overview.ru.md)

@@ -71,3 +71,4 @@ var blobs = new BlobServiceClient(new Uri("https://account.blob.core.windows.net
 - [Cloud: infrastructure as code](../10-infrastructure-as-code/overview.en.md)
 - [Cloud: secrets and configuration](../11-secrets-and-configuration/overview.en.md)
 - [Cloud: security](../14-security/overview.en.md)
+- [Cloud: governance](../16-governance/overview.en.md)
