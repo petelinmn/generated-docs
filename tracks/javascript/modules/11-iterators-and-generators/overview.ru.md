@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [iterator, iterable, generator, iteration-protocol, async-iterator, async-generator, iterator-helpers, lazy-evaluation]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Итераторы и генераторы
@@ -76,3 +76,4 @@ console.log(nat().filter(x => x % 2).map(x => x * x).take(4).toArray());
 - Дальше: [12 · Промисы и async/await](../12-promises-and-async-await/overview.ru.md)
 - Аналоги в других треках: [C#: LINQ и `yield return`](../../../csharp/modules/07-linq/overview.ru.md), [Python](../../../python/overview.ru.md) (генераторы и итераторы)
 - Аналог в Python: [Итераторы и генераторы](../../../python/modules/07-iterators-and-generators/overview.ru.md)
+- [RxJS: создание потоков](../../../rxjs/modules/02-creation/overview.ru.md)

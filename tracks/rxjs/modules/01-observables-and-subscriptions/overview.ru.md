@@ -80,3 +80,4 @@ complete
 
 - [Замыкания в JavaScript](../../../javascript/modules/10-closures-and-functional/overview.ru.md)
 - [Асинхронность в JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
+- [RxJS: создание потоков](../02-creation/overview.ru.md)

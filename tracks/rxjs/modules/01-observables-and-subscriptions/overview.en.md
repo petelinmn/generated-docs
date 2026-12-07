@@ -80,3 +80,4 @@ complete
 
 - [JavaScript functions and closures](../../../javascript/modules/10-closures-and-functional/overview.en.md)
 - [Asynchronous JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.en.md)
+- [RxJS creating streams](../02-creation/overview.en.md)

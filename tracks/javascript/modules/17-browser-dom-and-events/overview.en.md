@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dom, events, event-bubbling, event-delegation, fetch, web-storage, shadow-dom, custom-elements, cors, web-workers]
 versions: "WHATWG DOM and HTML Living Standard; checked in Chrome 157 (headless)"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-07
 ---
 
 # Browser: the DOM and events
@@ -90,3 +90,4 @@ One handler on `<ul>` serves all the `<li>`s, including those added later.
 - [Events in React](../../../react/modules/03-state-and-events/overview.en.md)
 - [Forms in React](../../../react/modules/05-forms/overview.en.md)
 - [Refs and the DOM in React](../../../react/modules/07-refs-and-dom/overview.en.md)
+- [RxJS creating streams](../../../rxjs/modules/02-creation/overview.en.md)
