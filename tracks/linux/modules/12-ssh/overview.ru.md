@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,ssh,ssh-keys,ssh-config,ssh-tunnel,scp,rsync,sshd]
 versions: "Ubuntu 26.04 LTS, OpenSSH 10.2p1, rsync"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # SSH
@@ -70,3 +70,4 @@ server
 
 - Раньше: [08 · Пользователи и группы](../08-users-and-groups/overview.ru.md), [10 · Сеть](../10-networking/overview.ru.md), [11 · systemd](../11-systemd/overview.ru.md)
 - Дальше: [13 · Диски и файловые системы](../13-storage-and-disks/overview.ru.md)
+- [16 · Безопасность](../../modules/16-security/overview.ru.md)

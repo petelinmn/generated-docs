@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,users,groups,sudo,sudoers,passwd,shadow,useradd,uid]
 versions: "Ubuntu 26.04 LTS, shadow (useradd), sudo-rs 0.2.13"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Users and groups
@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [09 · Bash scripting](../09-bash-scripting/overview.en.md)
 - Containers: [Docker: security](../../../docker/modules/13-security-deep-dive/overview.en.md) (running as non-root)
 - Remote login: [12 · SSH](../12-ssh/overview.en.md)
+- [16 · Security](../../modules/16-security/overview.en.md)

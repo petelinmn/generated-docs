@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,ssh,ssh-keys,ssh-config,ssh-tunnel,scp,rsync,sshd]
 versions: "Ubuntu 26.04 LTS, OpenSSH 10.2p1, rsync"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # SSH
@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 
 - Before: [08 · Users and groups](../08-users-and-groups/overview.en.md), [10 · Networking](../10-networking/overview.en.md), [11 · systemd](../11-systemd/overview.en.md)
 - Next: [13 · Storage and disks](../13-storage-and-disks/overview.en.md)
+- [16 · Security](../../modules/16-security/overview.en.md)

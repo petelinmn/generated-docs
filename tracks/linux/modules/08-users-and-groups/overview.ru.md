@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,users,groups,sudo,sudoers,passwd,shadow,useradd,uid]
 versions: "Ubuntu 26.04 LTS, shadow (useradd), sudo-rs 0.2.13"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Пользователи и группы
@@ -70,3 +70,4 @@ uid=1001(ann) gid=1001(ann) groups=1001(ann)
 - Дальше: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)
 - Контейнеры: [Docker: безопасность](../../../docker/modules/13-security-deep-dive/overview.ru.md) (запуск не от root)
 - Удалённый вход: [12 · SSH](../12-ssh/overview.ru.md)
+- [16 · Безопасность](../../modules/16-security/overview.ru.md)

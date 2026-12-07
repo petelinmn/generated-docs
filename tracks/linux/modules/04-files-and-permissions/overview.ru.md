@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux, file-permissions, chmod, umask, acl, setuid]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, uutils coreutils 0.10"
 status: draft
-updated: 2026-11-27
+updated: 2026-12-04
 ---
 
 # Файлы и права
@@ -71,3 +71,4 @@ stat -c '%A %a %n' script.sh
 - Затем: [07 · Пакеты](../07-packages/overview.ru.md)
 - Пользователи: [08 · Пользователи и группы](../08-users-and-groups/overview.ru.md)
 - Затем: [13 · Диски и файловые системы](../13-storage-and-disks/overview.ru.md)
+- [16 · Безопасность](../../modules/16-security/overview.ru.md)

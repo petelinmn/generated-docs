@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux, file-permissions, chmod, umask, acl, setuid]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, uutils coreutils 0.10"
 status: draft
-updated: 2026-11-27
+updated: 2026-12-04
 ---
 
 # Files and permissions
@@ -71,3 +71,4 @@ stat -c '%A %a %n' script.sh
 - Then: [07 · Packages](../07-packages/overview.en.md)
 - Users: [08 · Users and groups](../08-users-and-groups/overview.en.md)
 - Then: [13 · Storage and disks](../13-storage-and-disks/overview.en.md)
+- [16 · Security](../../modules/16-security/overview.en.md)
