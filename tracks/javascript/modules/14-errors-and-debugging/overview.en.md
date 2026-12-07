@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [error, try-catch, error-cause, aggregate-error, custom-error, stack-trace, debugging, unhandled-rejection, explicit-resource-management]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Errors and debugging
@@ -82,3 +82,4 @@ The original error is not lost: it is in `cause`.
 - Analogues in other tracks: [C#: exceptions](../../../csharp/modules/08-exceptions/overview.en.md), [Python](../../../python/overview.en.md) (exceptions)
 - Python analogue: [Exceptions and context managers](../../../python/modules/06-exceptions-and-context-managers/overview.en.md)
 Security: [20 · Security](../../modules/20-security/overview.en.md)
+- [RxJS error handling](../../../rxjs/modules/08-error-handling/overview.en.md)

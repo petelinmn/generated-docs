@@ -77,3 +77,4 @@ value: dark
 - [06 · Операторы высшего порядка](../../modules/06-higher-order-mapping/overview.ru.md)
 - [01 · Observable и подписки](../../modules/01-observables-and-subscriptions/overview.ru.md)
 - [Замыкания](../../../javascript/modules/10-closures-and-functional/overview.ru.md)
+- [RxJS: обработка ошибок](../08-error-handling/overview.ru.md)

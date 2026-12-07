@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [error, try-catch, error-cause, aggregate-error, custom-error, stack-trace, debugging, unhandled-rejection, explicit-resource-management]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Ошибки и отладка
@@ -82,3 +82,4 @@ config failed <- SyntaxError
 - Аналоги в других треках: [C#: исключения](../../../csharp/modules/08-exceptions/overview.ru.md), [Python](../../../python/overview.ru.md) (исключения)
 - Аналог в Python: [Исключения и контекстные менеджеры](../../../python/modules/06-exceptions-and-context-managers/overview.ru.md)
 Безопасность: [20 · Безопасность](../../modules/20-security/overview.ru.md)
+- [RxJS: обработка ошибок](../../../rxjs/modules/08-error-handling/overview.ru.md)
