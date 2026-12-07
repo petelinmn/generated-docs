@@ -73,3 +73,4 @@ exit=143
 - Скрипты: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)
 - Службы: [11 · systemd](../11-systemd/overview.ru.md)
 - [15 · Производительность и диагностика](../../modules/15-performance-troubleshooting/overview.ru.md)
+- [17 · Namespaces и cgroups](../../modules/17-namespaces-and-cgroups/overview.ru.md)

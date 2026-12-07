@@ -73,3 +73,4 @@ Details are in the [basic theory](basics.en.md).
 - Scripts: [09 · Bash scripting](../09-bash-scripting/overview.en.md)
 - Services: [11 · systemd](../11-systemd/overview.en.md)
 - [15 · Performance and troubleshooting](../../modules/15-performance-troubleshooting/overview.en.md)
+- [17 · Namespaces and cgroups](../../modules/17-namespaces-and-cgroups/overview.en.md)
