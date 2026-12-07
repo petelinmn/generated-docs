@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, ownership, borrowing, references, memory-safety]
 versions: "Rust 1.97; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 02 · Владение и заимствование
@@ -79,3 +79,4 @@ error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immuta
 - [01 · Основы и Cargo](../../modules/01-basics-and-cargo/overview.ru.md)
 - [Срезы и общая память в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 - [Память и GC в .NET](../../../csharp/modules/12-memory-and-gc/overview.ru.md)
+- [Структуры, перечисления и шаблоны в Rust](../03-structs-enums-and-patterns/overview.ru.md)

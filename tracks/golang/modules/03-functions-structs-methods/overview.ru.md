@@ -98,3 +98,4 @@ func main() {
 - [Декораторы и замыкания в Python](../../../python/modules/10-decorators-and-closures/overview.ru.md)
 - [Интерфейсы в Go](../04-interfaces/overview.ru.md)
 - [Ошибки в Go](../05-errors/overview.ru.md)
+- [Структуры, перечисления и шаблоны в Rust](../../../rust/modules/03-structs-enums-and-patterns/overview.ru.md)
