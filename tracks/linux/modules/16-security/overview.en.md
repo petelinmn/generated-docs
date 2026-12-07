@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [security, hardening, sudo, apparmor, selinux, fail2ban]
 versions: "Ubuntu 26.04, sudo, fail2ban"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Security
@@ -74,3 +74,4 @@ User deploy may run the following commands on c6761c18b661:
 - [08 · Users and groups](../../modules/08-users-and-groups/overview.en.md)
 - [12 · SSH](../../modules/12-ssh/overview.en.md)
 - [10 · Networking](../../modules/10-networking/overview.en.md)
+- [Recipe: a systemd service for an application](../../recipes/systemd-service-for-app/overview.en.md)

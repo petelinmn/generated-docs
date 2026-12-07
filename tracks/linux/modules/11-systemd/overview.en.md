@@ -75,3 +75,4 @@ Details are in the [basic theory](basics.en.md).
 - [14 · Scheduling tasks](../../modules/14-scheduling-tasks/overview.en.md)
 - [17 · Namespaces and cgroups](../../modules/17-namespaces-and-cgroups/overview.en.md)
 - [18 · Boot and kernel](../../modules/18-boot-and-kernel/overview.en.md)
+- [Recipe: a systemd service for an application](../../recipes/systemd-service-for-app/overview.en.md)

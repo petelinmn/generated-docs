@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - Containers: [Docker: security](../../../docker/modules/13-security-deep-dive/overview.en.md) (running as non-root)
 - Remote login: [12 · SSH](../12-ssh/overview.en.md)
 - [16 · Security](../../modules/16-security/overview.en.md)
+- [Recipe: a systemd service for an application](../../recipes/systemd-service-for-app/overview.en.md)
