@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [storage, blob-storage, queues, sas, optimistic-concurrency]
 versions: "Azure Storage; Azurite 3.38.0; Azure.Storage.Blobs 12.30.2; Azure.Storage.Queues 12.28.2; Azure.Data.Tables 12.13.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 04 · Storage
@@ -68,3 +68,4 @@ await container.GetBlobClient("a.txt").UploadAsync(BinaryData.FromString("hello"
 - [Replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)
 - [Caching and CDN](../../../system-design/modules/03-caching/overview.en.md)
 - [RabbitMQ queues and delivery](../../../rabbitmq/modules/03-queues-and-delivery/overview.en.md)
+- [Cloud: databases](../06-databases/overview.en.md)

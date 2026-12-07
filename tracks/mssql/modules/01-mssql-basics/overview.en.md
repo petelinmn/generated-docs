@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,sql-server,sqlcmd,schema,batch]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # SQL Server basics
@@ -56,3 +56,4 @@ SELECT name FROM sys.databases ORDER BY name;
 
 - Next: [T-SQL queries](../02-tsql-queries/overview.en.md)
 - The same idea in other tracks: [PostgreSQL](../../../postgresql/modules/01-postgresql-basics/overview.en.md)
+- [Cloud: databases](../../../cloud/modules/06-databases/overview.en.md)

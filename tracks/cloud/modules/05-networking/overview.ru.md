@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [networking, vnet, network-security-group, private-endpoint, load-balancing]
 versions: "Azure Virtual Network; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 05 · Сети
@@ -66,3 +66,4 @@ $ az network vnet create -g learn -n main --address-prefix 10.10.0.0/16 --subnet
 - [Сеть в Linux](../../../linux/modules/10-networking/overview.ru.md)
 - [Services в Kubernetes](../../../kubernetes/modules/06-services/overview.ru.md)
 - [YARP](../../../system-design/libraries/yarp/overview.ru.md)
+- [Облака: базы данных](../06-databases/overview.ru.md)

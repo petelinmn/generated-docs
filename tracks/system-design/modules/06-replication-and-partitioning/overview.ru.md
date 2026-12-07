@@ -70,3 +70,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [Рецепт: сервис такси](../../recipes/ride-hailing/overview.ru.md)
 - [Orleans](../../libraries/orleans/overview.ru.md)
 - [Облака: хранилище](../../../cloud/modules/04-storage/overview.ru.md)
+- [Облака: базы данных](../../../cloud/modules/06-databases/overview.ru.md)

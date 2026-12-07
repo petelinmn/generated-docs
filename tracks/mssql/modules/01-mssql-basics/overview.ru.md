@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,sql-server,sqlcmd,schema,batch]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Основы SQL Server
@@ -56,3 +56,4 @@ SELECT name FROM sys.databases ORDER BY name;
 
 - Дальше: [запросы T-SQL](../02-tsql-queries/overview.ru.md)
 - То же в других треках: [PostgreSQL](../../../postgresql/modules/01-postgresql-basics/overview.ru.md)
+- [Облака: базы данных](../../../cloud/modules/06-databases/overview.ru.md)

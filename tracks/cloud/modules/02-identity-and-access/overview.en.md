@@ -66,3 +66,4 @@ var blobs = new BlobServiceClient(new Uri("https://account.blob.core.windows.net
 - [Kubernetes namespaces and RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.en.md)
 - [Cloud: compute](../03-compute/overview.en.md)
 - [Cloud: storage](../04-storage/overview.en.md)
+- [Cloud: databases](../06-databases/overview.en.md)
