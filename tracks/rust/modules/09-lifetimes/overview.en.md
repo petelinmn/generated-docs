@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, lifetimes, borrowing, references]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 09 · Lifetimes
@@ -75,3 +75,4 @@ borrowing
 - [02 · Ownership and borrowing](../../modules/02-ownership-and-borrowing/overview.en.md)
 - [08 · Traits and generics](../../modules/08-traits-and-generics/overview.en.md)
 - [Span and Memory in C#](../../../csharp/modules/12a-span-and-memory/overview.en.md)
+- [Rust closures and iterators](../10-closures-and-iterators/overview.en.md)

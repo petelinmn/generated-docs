@@ -80,3 +80,4 @@ record P(string Name, string Dept, int Age);
 - Python analogue: [Comprehensions and functional style](../../../python/modules/08-comprehensions-and-functional/overview.en.md)
 - Python analogue: [Data analysis (pandas, Polars)](../../../python/modules/21-data-analysis/overview.en.md)
 - [Go generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)
+- [Rust closures and iterators](../../../rust/modules/10-closures-and-iterators/overview.en.md)

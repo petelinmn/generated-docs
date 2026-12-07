@@ -84,3 +84,4 @@ generator
 - Next: [08 · Comprehensions and functional style](../08-comprehensions-and-functional/overview.en.md)
 - Analogues: [C#: LINQ](../../../csharp/modules/07-linq/overview.en.md), [JavaScript: iterators and generators](../../../javascript/modules/11-iterators-and-generators/overview.en.md)
 - [Go generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)
+- [Rust closures and iterators](../../../rust/modules/10-closures-and-iterators/overview.en.md)

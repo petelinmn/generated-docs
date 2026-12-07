@@ -103,3 +103,4 @@ circle of area 3.1
 - [Generics in Go](../../../golang/modules/08-generics-and-iterators/overview.en.md)
 - [C# interfaces and records](../../../csharp/modules/05-interfaces-structs-records/overview.en.md)
 - [Rust lifetimes](../09-lifetimes/overview.en.md)
+- [Rust closures and iterators](../10-closures-and-iterators/overview.en.md)

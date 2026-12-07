@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, lifetimes, borrowing, references]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 09 · Времена жизни
@@ -75,3 +75,4 @@ borrowing
 - [02 · Владение и заимствование](../../modules/02-ownership-and-borrowing/overview.ru.md)
 - [08 · Трейты и дженерики](../../modules/08-traits-and-generics/overview.ru.md)
 - [Span и Memory в C#](../../../csharp/modules/12a-span-and-memory/overview.ru.md)
+- [Замыкания и итераторы в Rust](../10-closures-and-iterators/overview.ru.md)
