@@ -64,4 +64,4 @@ docker run -d --name learn-os-dash --network learn-os-net -p 127.0.0.1:5601:5601
 - [01 · Основы OpenSearch](../../modules/01-opensearch-basics/overview.ru.md)
 - [04 · Агрегации](../../modules/04-aggregations/overview.ru.md)
 - [11 · Безопасность](../../modules/11-security/overview.ru.md)
-- Аналитика логов
+- [Аналитика логов](../../recipes/log-analytics/overview.ru.md)

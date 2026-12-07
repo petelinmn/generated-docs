@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [opensearch, ingest-pipeline, data-prepper, etl]
 versions: "OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Ingest pipelines
@@ -63,4 +63,4 @@ PUT /_ingest/pipeline/env
 - [05 · Indexing at scale](../../modules/05-indexing-at-scale/overview.en.md)
 - [08 · Index lifecycle](../../modules/08-index-lifecycle/overview.en.md)
 - [02 · Mappings and analysis](../../modules/02-mappings-and-analysis/overview.en.md)
-- Log analytics
+- [Recipe: log analytics](../../recipes/log-analytics/overview.en.md)

@@ -109,7 +109,7 @@ A dashboard gathers visualisations and saved searches and applies a shared filte
 - [01 · OpenSearch basics](../../modules/01-opensearch-basics/overview.en.md)
 - [04 · Aggregations](../../modules/04-aggregations/overview.en.md)
 - [11 · Security](../../modules/11-security/overview.en.md)
-- Log analytics
+- [Log analytics](../../recipes/log-analytics/overview.en.md)
 
 ## Sources
 

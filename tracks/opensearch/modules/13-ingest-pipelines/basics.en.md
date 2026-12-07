@@ -124,7 +124,7 @@ print(sorted(doc.items()))
 - [05 · Indexing at scale](../../modules/05-indexing-at-scale/overview.en.md)
 - [08 · Index lifecycle](../../modules/08-index-lifecycle/overview.en.md)
 - [02 · Mappings and analysis](../../modules/02-mappings-and-analysis/overview.en.md)
-- Log analytics
+- [Log analytics](../../recipes/log-analytics/overview.en.md)
 
 ## Sources
 

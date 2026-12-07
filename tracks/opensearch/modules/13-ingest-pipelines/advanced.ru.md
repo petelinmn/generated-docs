@@ -154,7 +154,7 @@ print(client.count(index="app")["count"])
 - [05 · Индексация в большом объёме](../../modules/05-indexing-at-scale/overview.ru.md)
 - [08 · Жизненный цикл индексов](../../modules/08-index-lifecycle/overview.ru.md)
 - [02 · Отображения и анализ](../../modules/02-mappings-and-analysis/overview.ru.md)
-- Аналитика логов
+- [Аналитика логов](../../recipes/log-analytics/overview.ru.md)
 
 ## Источники
 

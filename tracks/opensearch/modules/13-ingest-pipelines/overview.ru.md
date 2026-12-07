@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [opensearch, ingest-pipeline, data-prepper, etl]
 versions: "OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Приём данных
@@ -63,4 +63,4 @@ PUT /_ingest/pipeline/env
 - [05 · Индексация в большом объёме](../../modules/05-indexing-at-scale/overview.ru.md)
 - [08 · Жизненный цикл индексов](../../modules/08-index-lifecycle/overview.ru.md)
 - [02 · Отображения и анализ](../../modules/02-mappings-and-analysis/overview.ru.md)
-- Аналитика логов
+- [Рецепт: аналитика логов](../../recipes/log-analytics/overview.ru.md)

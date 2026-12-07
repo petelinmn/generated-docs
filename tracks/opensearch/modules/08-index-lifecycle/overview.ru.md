@@ -59,3 +59,4 @@ api("GET", "/_plugins/_ism/explain/logs-app")
 - [Топики и хранение в Kafka](../../../kafka/modules/04-topics-and-retention/overview.ru.md) — аналог retention
 - [Модуль 12: мониторинг и снимки](../../modules/12-monitoring-and-snapshots/overview.ru.md)
 - [Модуль 13: приём данных](../../modules/13-ingest-pipelines/overview.ru.md)
+- [Рецепт: аналитика логов](../../recipes/log-analytics/overview.ru.md)

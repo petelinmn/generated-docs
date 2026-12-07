@@ -59,3 +59,4 @@ Catalog facets, dashboards, log statistics. For exact financial reports keep in 
 - [02 · Mappings and text analysis](../02-mappings-and-analysis/overview.en.md)
 - [06 · Relevance](../06-relevance-tuning/overview.en.md)
 - [Tool: OpenSearch Dashboards](../../tools/opensearch-dashboards/overview.en.md)
+- [Recipe: log analytics](../../recipes/log-analytics/overview.en.md)

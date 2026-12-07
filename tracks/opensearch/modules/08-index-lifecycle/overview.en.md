@@ -59,3 +59,4 @@ Logs, metrics, events. Not for a product catalogue or other mutable data.
 - [Topics and retention in Kafka](../../../kafka/modules/04-topics-and-retention/overview.en.md) — retention counterpart
 - [Module 12: monitoring and snapshots](../../modules/12-monitoring-and-snapshots/overview.en.md)
 - [Module 13: ingest pipelines](../../modules/13-ingest-pipelines/overview.en.md)
+- [Recipe: log analytics](../../recipes/log-analytics/overview.en.md)
