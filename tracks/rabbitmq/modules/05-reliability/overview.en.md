@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, at-least-once, idempotency]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Reliability
@@ -73,3 +73,4 @@ Everything was run against a real RabbitMQ 4.4.1 in Docker (see the [basic theor
 - [pika](../../libraries/pika/overview.en.md)
 - [aio-pika](../../libraries/aio-pika/overview.en.md)
 - [Recipe: outbox with RabbitMQ](../../recipes/outbox/overview.en.md)
+- [Cloud: messaging](../../../cloud/modules/07-messaging/overview.en.md)

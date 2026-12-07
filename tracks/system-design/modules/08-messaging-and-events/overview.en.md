@@ -69,3 +69,4 @@ if (_processed.Add(message.Id)) Balance += message.Amount;
 - [Recipe: notification service](../../recipes/notification-service/overview.en.md)
 - [Recipe: video platform](../../recipes/video-platform/overview.en.md)
 - [Orleans](../../libraries/orleans/overview.en.md)
+- [Cloud: messaging](../../../cloud/modules/07-messaging/overview.en.md)

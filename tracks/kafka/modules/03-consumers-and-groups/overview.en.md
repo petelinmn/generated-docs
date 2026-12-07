@@ -75,3 +75,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - [Library: confluent-kafka](../../libraries/confluent-kafka/overview.en.md)
 - [Tool: Kafka CLI](../../tools/kafka-cli/overview.en.md)
 - [Recipe: consumer with retries and DLT](../../recipes/consumer-with-retries/overview.en.md)
+- [Cloud: messaging](../../../cloud/modules/07-messaging/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [databases, azure-sql, cosmos-db, partitioning, transient-errors]
 versions: "Azure SQL Database; Azure Cosmos DB for NoSQL; Azure Database for PostgreSQL; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 06 · Базы данных
@@ -65,3 +65,4 @@ $ az cosmosdb sql container create -g learn -a learn-cosmos -d shop -n orders --
 - [Репликация и партиционирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
 - [Согласованность](../../../system-design/modules/07-consistency-and-cap/overview.ru.md)
 - [Microsoft SQL Server](../../../mssql/modules/01-mssql-basics/overview.ru.md)
+- [Облака: обмен сообщениями](../07-messaging/overview.ru.md)

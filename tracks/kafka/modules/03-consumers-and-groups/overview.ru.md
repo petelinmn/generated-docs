@@ -75,3 +75,4 @@ if m and not m.error():
 - [Библиотека confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
 - [Инструмент Kafka CLI](../../tools/kafka-cli/overview.ru.md)
 - [Рецепт: потребитель с повторами и DLT](../../recipes/consumer-with-retries/overview.ru.md)
+- [Облака: обмен сообщениями](../../../cloud/modules/07-messaging/overview.ru.md)

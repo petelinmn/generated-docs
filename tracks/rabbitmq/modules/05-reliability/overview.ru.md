@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, publisher-confirms, mandatory, transactions, at-least-once, idempotency]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Надёжность
@@ -73,3 +73,4 @@ print(verdict)             # ack
 - [pika](../../libraries/pika/overview.ru.md)
 - [aio-pika](../../libraries/aio-pika/overview.ru.md)
 - [Рецепт: outbox с RabbitMQ](../../recipes/outbox/overview.ru.md)
+- [Облака: обмен сообщениями](../../../cloud/modules/07-messaging/overview.ru.md)
