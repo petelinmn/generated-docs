@@ -82,3 +82,4 @@ error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immuta
 - [Структуры, перечисления и шаблоны в Rust](../03-structs-enums-and-patterns/overview.ru.md)
 - [Коллекции и строки в Rust](../04-collections-and-strings/overview.ru.md)
 - [Времена жизни в Rust](../09-lifetimes/overview.ru.md)
+- [Умные указатели в Rust](../11-smart-pointers/overview.ru.md)

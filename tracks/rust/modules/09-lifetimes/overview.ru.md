@@ -76,3 +76,4 @@ borrowing
 - [08 · Трейты и дженерики](../../modules/08-traits-and-generics/overview.ru.md)
 - [Span и Memory в C#](../../../csharp/modules/12a-span-and-memory/overview.ru.md)
 - [Замыкания и итераторы в Rust](../10-closures-and-iterators/overview.ru.md)
+- [Умные указатели в Rust](../11-smart-pointers/overview.ru.md)

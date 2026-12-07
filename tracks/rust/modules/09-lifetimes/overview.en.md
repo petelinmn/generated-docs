@@ -76,3 +76,4 @@ borrowing
 - [08 · Traits and generics](../../modules/08-traits-and-generics/overview.en.md)
 - [Span and Memory in C#](../../../csharp/modules/12a-span-and-memory/overview.en.md)
 - [Rust closures and iterators](../10-closures-and-iterators/overview.en.md)
+- [Rust smart pointers](../11-smart-pointers/overview.en.md)

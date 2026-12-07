@@ -96,3 +96,4 @@ $ go build "-gcflags=-m -l" .
 - [Kubernetes probes and resources](../../../kubernetes/modules/11-probes-and-resources/overview.en.md)
 - [Go scheduler and memory model](../16-scheduler-and-memory-model/overview.en.md)
 - [Go performance and profiling](../17-performance-and-profiling/overview.en.md)
+- [Rust smart pointers](../../../rust/modules/11-smart-pointers/overview.en.md)
