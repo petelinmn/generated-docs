@@ -83,3 +83,4 @@ DB_PASSWORD=S3cr3t!
 - Docker: [Docker · 10 Runtime configuration](../../../docker/modules/10-runtime-configuration/overview.en.md)
 - Secrets in a pipeline: [CI/CD · 06 Secrets and environments](../../../cicd/modules/06-secrets-and-environments/overview.en.md)
 - [A web application with a database](../../recipes/deploy-web-app-with-db/overview.en.md)
+- [HTTPS with cert-manager](../../recipes/tls-with-cert-manager/overview.en.md)

@@ -83,3 +83,4 @@ DB_PASSWORD=S3cr3t!
 - Docker: [Docker · 10 Конфигурация во время выполнения](../../../docker/modules/10-runtime-configuration/overview.ru.md)
 - Секреты в конвейере: [CI/CD · 06 Секреты и окружения](../../../cicd/modules/06-secrets-and-environments/overview.ru.md)
 - [Веб-приложение с БД](../../recipes/deploy-web-app-with-db/overview.ru.md)
+- [HTTPS через cert-manager](../../recipes/tls-with-cert-manager/overview.ru.md)

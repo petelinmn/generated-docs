@@ -78,3 +78,4 @@ v1 api from web-v1-584794c796-qxvt5
 - Выкатка и canary: [05 · Deployment и ReplicaSet](../05-deployments/overview.ru.md)
 - Фундамент: [трек Linux](../../../linux/overview.ru.md) — сеть, TLS, прокси
 - [Canary и blue-green](../../recipes/canary-deployment/overview.ru.md)
+- [HTTPS через cert-manager](../../recipes/tls-with-cert-manager/overview.ru.md)

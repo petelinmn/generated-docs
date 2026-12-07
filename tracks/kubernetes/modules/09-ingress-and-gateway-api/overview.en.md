@@ -78,3 +78,4 @@ v1 api from web-v1-584794c796-qxvt5
 - Rollouts and canary: [05 · Deployment and ReplicaSet](../05-deployments/overview.en.md)
 - Foundation: the [Linux track](../../../linux/overview.en.md) — networking, TLS, proxies
 - [Canary and blue-green](../../recipes/canary-deployment/overview.en.md)
+- [HTTPS with cert-manager](../../recipes/tls-with-cert-manager/overview.en.md)
