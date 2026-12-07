@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, interfaces, embedding, type-switch, polymorphism]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 04 · Interfaces
@@ -95,3 +95,4 @@ func main() {
 - [C# interfaces](../../../csharp/modules/05-interfaces-structs-records/overview.en.md)
 - [Python OOP](../../../python/modules/05-oop/overview.en.md)
 - [SOLID](../../../software-design/modules/01-solid/overview.en.md)
+- [Go errors](../05-errors/overview.en.md)

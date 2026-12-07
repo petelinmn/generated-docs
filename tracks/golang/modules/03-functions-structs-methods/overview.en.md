@@ -97,3 +97,4 @@ func main() {
 - [C# interfaces, structs, records](../../../csharp/modules/05-interfaces-structs-records/overview.en.md)
 - [Python decorators and closures](../../../python/modules/10-decorators-and-closures/overview.en.md)
 - [Go interfaces](../04-interfaces/overview.en.md)
+- [Go errors](../05-errors/overview.en.md)

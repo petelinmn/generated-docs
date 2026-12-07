@@ -88,3 +88,4 @@ abc -> -1
 - Next: [07 · Iterators and generators](../07-iterators-and-generators/overview.en.md)
 - Analogues: [C#: exceptions](../../../csharp/modules/08-exceptions/overview.en.md), [JavaScript: errors and debugging](../../../javascript/modules/14-errors-and-debugging/overview.en.md)
 - [Recipe: logging setup](../../recipes/logging-setup/overview.en.md) — exceptions in logs
+- [Go errors](../../../golang/modules/05-errors/overview.en.md)
