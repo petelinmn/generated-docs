@@ -82,3 +82,4 @@ passed
 - [04 · Time operators](../../modules/04-time-operators/overview.en.md)
 - [08 · Error handling](../../modules/08-error-handling/overview.en.md)
 - [Testing in JavaScript](../../../javascript/modules/15-testing/overview.en.md)
+- [RxJS schedulers](../10-schedulers/overview.en.md)

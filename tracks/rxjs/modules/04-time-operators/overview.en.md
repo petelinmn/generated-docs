@@ -88,3 +88,4 @@ scheduler.run(() => {
 - [RxJS combining streams](../05-combination/overview.en.md)
 - [RxJS higher-order mapping](../06-higher-order-mapping/overview.en.md)
 - [RxJS testing streams](../09-testing/overview.en.md)
+- [RxJS schedulers](../10-schedulers/overview.en.md)

@@ -86,3 +86,4 @@ First all the synchronous code, then microtasks, then the timer.
 - Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)
 - Next: [19 · Performance and memory](../19-performance-and-memory/overview.en.md)
 - [RxJS time operators](../../../rxjs/modules/04-time-operators/overview.en.md)
+- [RxJS schedulers](../../../rxjs/modules/10-schedulers/overview.en.md)

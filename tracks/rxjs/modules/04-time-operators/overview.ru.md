@@ -88,3 +88,4 @@ scheduler.run(() => {
 - [RxJS: комбинирование потоков](../05-combination/overview.ru.md)
 - [RxJS: операторы высшего порядка](../06-higher-order-mapping/overview.ru.md)
 - [RxJS: тестирование потоков](../09-testing/overview.ru.md)
+- [RxJS: планировщики](../10-schedulers/overview.ru.md)

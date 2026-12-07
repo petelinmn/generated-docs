@@ -82,3 +82,4 @@ passed
 - [04 · Операторы времени](../../modules/04-time-operators/overview.ru.md)
 - [08 · Обработка ошибок](../../modules/08-error-handling/overview.ru.md)
 - [Тестирование в JavaScript](../../../javascript/modules/15-testing/overview.ru.md)
+- [RxJS: планировщики](../10-schedulers/overview.ru.md)
