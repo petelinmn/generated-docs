@@ -94,3 +94,4 @@ Details are in the [basic theory](basics.en.md).
 - Image security: [Docker: image optimization and security](../../../docker/modules/08-image-optimization-and-security/overview.en.md)
 - Next: [10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)
 - [actionlint](../../tools/actionlint/overview.en.md)
+- [pre-commit](../../tools/pre-commit/overview.en.md)
