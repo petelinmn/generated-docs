@@ -158,7 +158,7 @@ OOM killer ядра, сигналом `SIGKILL`.
 ## Связанные материалы
 
 - [Квиз](quiz.ru.md)
-- модуль 07 дорожной карты (Процессы и сигналы)
+- [06 · Процессы](../../modules/06-processes/overview.ru.md)
 - модуль 17 дорожной карты (Namespaces и cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.ru.md)
 

@@ -26,9 +26,9 @@ updated: 2026-12-07
 $ vmstat 1 3
 procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
  r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
- 2  0    268 22736620 508616 6009884    0    0  2062  1232 21120   31  3  4 93  0  0  0
- 0  0    268 22728252 508636 6009980    0    0     0   328 19246 34089  3  3 94  0  0  0
- 0  0    268 22730288 508660 6009984    0    0     0   196 21909 39247  3  4 93  0  0  0
+ 2  0    268 22767812 517136 6014708    0    0  2090  1277 21165   31  3  4 93  0  0  0
+ 0  0    268 22766060 517164 6015092    0    0     0   152 19423 34473  3  3 94  0  0  0
+ 3  0    268 22761452 517188 6015084    0    0     0   268 23289 41846  3  3 93  0  0  0
 ```
 
 Первая строка — средние с момента загрузки, её пропускают. `r` — задачи в очереди на CPU, `b` — в непрерываемом ожидании, `si`/`so` — подкачка, `us`/`sy`/`id`/`wa` — доли времени CPU.
@@ -38,10 +38,10 @@ procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu----
 ```console
 $ iostat -c | sed -n '/avg-cpu/,+1p'
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
-           3.09    0.00    3.52    0.47    0.00   92.92
+           3.10    0.00    3.56    0.48    0.00   92.87
 $ mpstat 1 1 | tail -2
-06:35:37     all    2.34    0.00    1.92    0.08    0.00    0.75    0.00    0.00    0.00   94.90
-Average:     all    2.34    0.00    1.92    0.08    0.00    0.75    0.00    0.00    0.00   94.90
+06:36:27     all    2.63    0.00    2.04    0.00    0.00    0.93    0.00    0.00    0.00   94.40
+Average:     all    2.63    0.00    2.04    0.00    0.00    0.93    0.00    0.00    0.00   94.40
 ```
 
 `iostat -x 1` добавляет по каждому диску задержки (`r_await`, `w_await`), длину очереди (`aqu-sz`) и `%util`. `pidstat` разбивает по процессам:
@@ -50,7 +50,7 @@ Average:     all    2.34    0.00    1.92    0.08    0.00    0.75    0.00    0.00
 $ yes > /dev/null &
 $ pidstat -u 1 2 | grep -E 'UID|yes' | tail -2
 Average:      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
-Average:        0       721    2.00   97.50    0.00    0.00   99.50     -  yes
+Average:        0       721    3.50   96.00    0.00    0.00   99.50     -  yes
 $ pkill yes; echo stopped
 stopped
 ```
@@ -76,7 +76,7 @@ $ printf '%s\n' '#!/bin/sh' 'exec cat /etc/myapp/config.yaml > /dev/null 2>&1' >
 $ /lab/app.sh; echo "exit=$?"
 exit=1
 $ strace -f -e trace=%file /lab/app.sh 2>&1 | grep config.yaml | grep -v execve | sed 's/^\[pid *[0-9]*\] //'
-statx(AT_FDCWD, "/etc/myapp/config.yaml", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff4da8caf0) = -1 ENOENT (No such file or directory)
+statx(AT_FDCWD, "/etc/myapp/config.yaml", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7ffcf6dd6f90) = -1 ENOENT (No such file or directory)
 ```
 
 `ENOENT` называет отсутствующий файл. `-f` следит за дочерними процессами, `-p <pid>` подключается к работающему. Сводка по вызовам:
@@ -84,11 +84,11 @@ statx(AT_FDCWD, "/etc/myapp/config.yaml", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7f
 ```console
 $ strace -c -f dd if=/dev/zero of=/dev/null bs=1 count=2000 2>&1 | grep -E 'calls|read|write|total' | head -6
 % time     seconds  usecs/call     calls    errors syscall
- 16.43    0.022992          11      2019           read
- 16.38    0.022921          11      2006           write
+ 16.60    0.023786          11      2006           write
+ 16.41    0.023515          11      2019           read
   0.00    0.000000           0         2           pread64
   0.00    0.000000           0         1           readlink
-100.00    0.139911          33      4213        10 total
+100.00    0.143330          34      4213        10 total
 ```
 
 > ⚠️ Проверить: `strace` сильно замедляет процесс, а в контейнерах и на защищённых системах ptrace может быть запрещён. На production используйте осторожно; альтернативы — `perf` и инструменты на eBPF.
@@ -126,7 +126,7 @@ stopped
 ## Связанные материалы
 
 - [Экспертная теория](expert.ru.md)
-- модуль 07 дорожной карты (Процессы и сигналы)
+- [06 · Процессы](../../modules/06-processes/overview.ru.md)
 - модуль 17 дорожной карты (Namespaces и cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.ru.md)
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,processes,signals,kill,ps,jobs,nice,proc,trap]
 versions: "Ubuntu 26.04 LTS, bash 5.3, procps-ng 4.0.4, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Процессы и сигналы
@@ -72,3 +72,4 @@ exit=143
 - Мост к контейнерам: сигналы и PID 1 важны для [Docker: контейнеры](../../../docker/modules/01-containers-and-docker/overview.ru.md) и [Docker: конфигурация во время выполнения](../../../docker/modules/10-runtime-configuration/overview.ru.md)
 - Скрипты: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)
 - Службы: [11 · systemd](../11-systemd/overview.ru.md)
+- [15 · Производительность и диагностика](../../modules/15-performance-troubleshooting/overview.ru.md)

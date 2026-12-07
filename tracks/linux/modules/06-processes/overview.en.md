@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,processes,signals,kill,ps,jobs,nice,proc,trap]
 versions: "Ubuntu 26.04 LTS, bash 5.3, procps-ng 4.0.4, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Processes and signals
@@ -72,3 +72,4 @@ Details are in the [basic theory](basics.en.md).
 - Bridge to containers: signals and PID 1 matter for [Docker: containers](../../../docker/modules/01-containers-and-docker/overview.en.md) and [Docker: runtime configuration](../../../docker/modules/10-runtime-configuration/overview.en.md)
 - Scripts: [09 · Bash scripting](../09-bash-scripting/overview.en.md)
 - Services: [11 · systemd](../11-systemd/overview.en.md)
+- [15 · Performance and troubleshooting](../../modules/15-performance-troubleshooting/overview.en.md)

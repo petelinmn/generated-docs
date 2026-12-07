@@ -158,7 +158,7 @@ Far lower overhead.
 ## Related materials
 
 - [Quiz](quiz.en.md)
-- module 07 of the roadmap (Processes and signals)
+- [06 · Processes](../../modules/06-processes/overview.en.md)
 - module 17 of the roadmap (Namespaces and cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.en.md)
 

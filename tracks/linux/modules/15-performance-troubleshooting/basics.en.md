@@ -26,9 +26,9 @@ The output was obtained in an Ubuntu 26.04 container. Inside a container `nproc`
 $ nproc
 12
 $ cat /proc/loadavg | awk '{print "load:", $1, $2, $3}'
-load: 1.02 0.92 0.86
+load: 1.69 1.10 0.92
 $ uptime | sed 's/.*load average/load average/'
-load average: 1.02, 0.92, 0.86
+load average: 1.69, 1.10, 0.92
 ```
 
 Compare load average with the number of cores: a value above the core count means a queue. On Linux it also includes tasks in uninterruptible sleep (usually disk), so high load with an idle CPU is a reason to look at I/O. Who eats the CPU:
@@ -39,11 +39,11 @@ $ sleep 3
 $ ps -eo pid,stat,%cpu,comm --sort=-%cpu | head -3
     PID STAT %CPU COMMAND
     650 R    99.3 yes
-    651 R    99.3 yes
+    651 R    99.0 yes
 $ top -b -n 1 | sed -n '/PID USER/,+2p' | awk '{print $1, $8, $9, $12}'
 PID S %CPU COMMAND
-651 R 100.0 yes
 650 R 100.0 yes
+651 R 100.0 yes
 $ pkill yes; echo stopped
 stopped
 ```
@@ -53,12 +53,12 @@ stopped
 ```console
 $ free -h
                total        used        free      shared  buff/cache   available
-Mem:            31Gi       3.8Gi        21Gi        85Mi       6.2Gi        27Gi
+Mem:            31Gi       3.7Gi        21Gi        85Mi       6.2Gi        27Gi
 Swap:          8.0Gi       268Ki       8.0Gi
 $ grep -E '^(MemTotal|MemAvailable|Cached|SwapTotal):' /proc/meminfo
 MemTotal:       32736452 kB
-MemAvailable:   28801184 kB
-Cached:          5452572 kB
+MemAvailable:   28835988 kB
+Cached:          5455832 kB
 SwapTotal:       8388608 kB
 ```
 
@@ -72,7 +72,7 @@ Size Used Avail Use% Mounted
 1007G 48G 909G 5% /
 $ df -i / | awk '{print $2, $3, $4, $5, $6}'
 Inodes IUsed IFree IUse% Mounted
-67108864 582416 66526448 1% /
+67108864 582446 66526418 1% /
 $ mkdir -p /lab/data && head -c 30M /dev/zero > /lab/data/big.bin
 $ du -sh /lab/data
 31M	/lab/data
@@ -87,7 +87,7 @@ $ du -ah /lab | sort -rh | head -3
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- module 07 of the roadmap (Processes and signals)
+- [06 · Processes](../../modules/06-processes/overview.en.md)
 - module 17 of the roadmap (Namespaces and cgroups)
 - [Kubernetes: troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.en.md)
 
