@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, architecture, modular-monolith, microservices, fitness-function, adr]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Архитектурные стили
@@ -63,3 +63,4 @@ bus.Subscribe<OrderPlaced>(e => Invoices[e.OrderId] = e.Total);
 - [Представления, функции и триггеры в PostgreSQL](../../../postgresql/modules/07-views-functions/overview.ru.md)
 - [Проектирование ПО](../../../software-design/overview.ru.md) — принципы и паттерны внутри приложения
 - Проектирование ПО: [10 · Архитектурные шаблоны](../../../software-design/modules/10-architectural-patterns/overview.ru.md)
+- [Облака: мультиоблако и миграция](../../../cloud/modules/17-multicloud-and-migration/overview.ru.md)

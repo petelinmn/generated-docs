@@ -71,3 +71,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Cloud: infrastructure as code](../10-infrastructure-as-code/overview.en.md)
 - [Cloud: reliability and disaster recovery](../13-reliability-and-disaster-recovery/overview.en.md)
 - [Cloud: cost management](../15-cost-management/overview.en.md)
+- [Cloud: multicloud and migration](../17-multicloud-and-migration/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [containers, container-registry, container-apps, aks, health-checks]
 versions: "Azure Container Registry; Azure Container Apps; AKS; Docker; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 09 · Контейнеры в Azure
@@ -66,3 +66,4 @@ $ az containerapp update --name api --resource-group learn --image learnacr.azur
 - [Образы и registry в Docker](../../../docker/modules/02-images-and-registries/overview.ru.md)
 - [Пробы и ресурсы в Kubernetes](../../../kubernetes/modules/11-probes-and-resources/overview.ru.md)
 - [Публикация образа в CI](../../../cicd/recipes/docker-image-to-ghcr/overview.ru.md)
+- [Облака: мультиоблако и миграция](../17-multicloud-and-migration/overview.ru.md)

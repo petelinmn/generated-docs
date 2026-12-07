@@ -64,3 +64,4 @@ $ az deployment group create  --resource-group learn --template-file main.bicep
 - [GitOps](../../../cicd/modules/13-gitops/overview.en.md)
 - [Helm in Kubernetes](../../../kubernetes/modules/13-helm/overview.en.md)
 - [Cloud: governance](../16-governance/overview.en.md)
+- [Cloud: multicloud and migration](../17-multicloud-and-migration/overview.en.md)
