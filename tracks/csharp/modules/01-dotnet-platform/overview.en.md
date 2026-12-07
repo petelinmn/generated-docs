@@ -77,3 +77,4 @@ Hello, Alice! Running HelloFileApp on .NET 11
 - Recipes and libraries: [Spectre.Console](../../libraries/spectre-console/overview.en.md)
 - Python analogue: [Packaging and publishing](../../../python/modules/16-packaging/overview.en.md)
 - [Go packages and modules](../../../golang/modules/06-packages-and-modules/overview.en.md)
+- [Rust basics and Cargo](../../../rust/modules/01-basics-and-cargo/overview.en.md)

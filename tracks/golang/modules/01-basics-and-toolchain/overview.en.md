@@ -75,3 +75,4 @@ hello, gopher
 - [Python environment](../../../python/modules/01-environment/overview.en.md)
 - [Go slices, maps and strings](../02-slices-maps-strings/overview.en.md)
 - [Go packages and modules](../06-packages-and-modules/overview.en.md)
+- [Rust basics and Cargo](../../../rust/modules/01-basics-and-cargo/overview.en.md)

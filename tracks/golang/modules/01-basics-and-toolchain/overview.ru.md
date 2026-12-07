@@ -75,3 +75,4 @@ hello, gopher
 - [Окружение Python](../../../python/modules/01-environment/overview.ru.md)
 - [Срезы, словари, строки в Go](../02-slices-maps-strings/overview.ru.md)
 - [Пакеты и модули Go](../06-packages-and-modules/overview.ru.md)
+- [Основы Rust и Cargo](../../../rust/modules/01-basics-and-cargo/overview.ru.md)
