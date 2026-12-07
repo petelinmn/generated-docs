@@ -50,9 +50,9 @@ hello from 1.0.0
 ```console
 $ docker push localhost:15055/learn/hello:1.0.0
 The push refers to repository [localhost:15055/learn/hello]
-1.0.0: digest: sha256:38e1e90002d2cc97578451a09fa70b6942762a77326702299b821d29c44a0e86 size: 856
+1.0.0: digest: sha256:2170ccc44aac2c83abf9adbabd989d45a6d6824185efda8de8479c2630c1f964 size: 856
 $ docker inspect --format '{{index .RepoDigests 0}}' localhost:15055/learn/hello:1.0.0
-localhost:15055/learn/hello@sha256:38e1e90002d2cc97578451a09fa70b6942762a77326702299b821d29c44a0e86
+localhost:15055/learn/hello@sha256:2170ccc44aac2c83abf9adbabd989d45a6d6824185efda8de8479c2630c1f964
 ```
 
 Registry возвращает дайджест — хэш манифеста. Ниже `localhost:15055` играет роль `ghcr.io`.

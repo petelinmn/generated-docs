@@ -28,16 +28,16 @@ $ docker buildx build --builder learn-ghcr-builder --platform linux/amd64,linux/
 $ docker buildx imagetools inspect localhost:15055/learn/hello:2.0.0
 Name:      localhost:15055/learn/hello:2.0.0
 MediaType: application/vnd.oci.image.index.v1+json
-  Name:        localhost:15055/learn/hello:2.0.0@sha256:27b0a4e50c9aa58c9259c4c43602c0ddb8ea4e287652f1ac8556d9a5d4513c72
+  Name:        localhost:15055/learn/hello:2.0.0@sha256:7dd34216c06c18919496558eee2afbc3fc8c11297fe1a2984d8a91abcfa53329
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    linux/amd64
-  Name:        localhost:15055/learn/hello:2.0.0@sha256:453c25e7307fec24a8e16763bd262f3949d4d618dddfd1f0641eaf7e123a446a
+  Name:        localhost:15055/learn/hello:2.0.0@sha256:9bc210d119c38d97416aa13dc21bbd74555e1ceb4e5e9a19e9c754c5ae79ae35
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    linux/arm64
-  Name:        localhost:15055/learn/hello:2.0.0@sha256:be5c616325fca3d694e6a52bc842e545d8743b7000874875fccba80b8c180cc0
+  Name:        localhost:15055/learn/hello:2.0.0@sha256:f75b31b0880b4050805ade66209b5a53c18da048f6b6594e4f0cb86b51b37fb9
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    unknown/unknown
-  Name:        localhost:15055/learn/hello:2.0.0@sha256:f7dd54ed67841f86a130ac4c800581881beb743aaf3a763af6bd620a71e9e3de
+  Name:        localhost:15055/learn/hello:2.0.0@sha256:a874a3c49ca08c60d6f14a5a27051069e189e9268c6798dbcaf17b56549aacdc
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    unknown/unknown
 ```
@@ -61,14 +61,6 @@ After changing `app.py`:
 
 ```console
 $ docker buildx build --builder learn-ghcr-builder --platform linux/amd64 --build-arg VERSION=2.0.0 --cache-from type=registry,ref=localhost:15055/le…
-#1 DONE 0.0s
-#2 DONE 0.3s
-#3 CACHED
-#4 DONE 0.3s
-#5 DONE 0.0s
-#6 DONE 0.0s
-#7 DONE 0.0s
-#8 DONE 0.0s
 #9 [2/3] WORKDIR /app
 #9 CACHED
 #10 [3/3] COPY app.py .

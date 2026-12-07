@@ -27,7 +27,7 @@ $ docker build -q -t localhost:15055/learn/hello:1.0.0 --build-arg VERSION=1.0.0
 $ docker push -q localhost:15055/learn/hello:1.0.0
 $ docker run --rm --pull=always -q localhost:15055/learn/hello:1.0.0
 hello from 1.0.0-rebuilt
-$ docker run --rm localhost:15055/learn/hello@sha256:38e1e90002d2…
+$ docker run --rm localhost:15055/learn/hello@sha256:2170ccc44aac…
 hello from 1.0.0
 ```
 
