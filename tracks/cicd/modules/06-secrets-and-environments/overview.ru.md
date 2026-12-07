@@ -91,3 +91,4 @@ jobs:
 - Конфигурация контейнеров: [Docker: конфигурация во время запуска](../../../docker/modules/10-runtime-configuration/overview.ru.md)
 - Атаки на конвейер и OIDC: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md)
 - [act](../../tools/act/overview.ru.md)
+- [GitHub CLI (gh)](../../tools/gh/overview.ru.md)

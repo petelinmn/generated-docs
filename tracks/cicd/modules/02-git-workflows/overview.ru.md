@@ -70,3 +70,4 @@ $ git push -u origin feature/login     # then open a pull request
 - Релизы по тегам: [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
 - CI в монорепозитории: [17 · Скорость и монорепозитории](../17-performance-and-monorepos/overview.ru.md)
 - [pre-commit](../../tools/pre-commit/overview.ru.md)
+- [GitHub CLI (gh)](../../tools/gh/overview.ru.md)

@@ -107,3 +107,4 @@ jobs:
 - Теги образов: [08 · Контейнеры в CI](../08-containers-in-ci/overview.ru.md)
 - Дальше: [11 · Стратегии развёртывания](../11-deployment-strategies/overview.ru.md)
 - Дальше: [15 · Цепочка поставок](../15-supply-chain/overview.ru.md) — подписанные релизы
+- [GitHub CLI (gh)](../../tools/gh/overview.ru.md)

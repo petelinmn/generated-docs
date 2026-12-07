@@ -107,3 +107,4 @@ Details are in the [basic theory](basics.en.md).
 - Image tags: [08 · Containers in CI](../08-containers-in-ci/overview.en.md)
 - Next: [11 · Deployment strategies](../11-deployment-strategies/overview.en.md)
 - Next: [15 · Supply chain](../15-supply-chain/overview.en.md) — signed releases
+- [GitHub CLI (gh)](../../tools/gh/overview.en.md)
