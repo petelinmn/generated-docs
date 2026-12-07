@@ -80,3 +80,4 @@ error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immuta
 - [Go slices and shared memory](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 - [Memory and GC in .NET](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [Rust structs, enums and patterns](../03-structs-enums-and-patterns/overview.en.md)
+- [Rust collections and strings](../04-collections-and-strings/overview.en.md)

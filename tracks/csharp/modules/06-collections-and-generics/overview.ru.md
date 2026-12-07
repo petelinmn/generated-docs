@@ -79,3 +79,4 @@ Console.WriteLine(Max(3, 7));            // 7
 [TypeScript: дженерики](../../../typescript/modules/06-generics/overview.ru.md)
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 - [Дженерики и итераторы Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)
+- [Коллекции и строки в Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md)

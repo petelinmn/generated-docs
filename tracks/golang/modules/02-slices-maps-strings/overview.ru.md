@@ -93,3 +93,4 @@ kiwi: 0, present: false
 - [Горутины и каналы Go](../09-goroutines-and-channels/overview.ru.md)
 - [Память и сборщик мусора в Go](../15-memory-and-gc/overview.ru.md)
 - [Владение и заимствование в Rust](../../../rust/modules/02-ownership-and-borrowing/overview.ru.md)
+- [Коллекции и строки в Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md)

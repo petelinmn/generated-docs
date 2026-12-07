@@ -79,3 +79,4 @@ Console.WriteLine(Max(3, 7));            // 7
 [TypeScript: generics](../../../typescript/modules/06-generics/overview.en.md)
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 - [Go generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)
+- [Rust collections and strings](../../../rust/modules/04-collections-and-strings/overview.en.md)
