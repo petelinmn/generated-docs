@@ -10,7 +10,7 @@ tags: [claude, agents, subagents, agent-sdk, managed-agents]
 versions: "Claude Code 2.1.332; claude-agent-sdk 0.2.189; anthropic 2.14.0; managed-agents-2026-04-01"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Agents and subagents
@@ -65,3 +65,4 @@ Open multi-step tasks with a checkable result. Build fixed pipelines as ordinary
 - [11 · Skills and hooks](../11-skills-and-hooks/overview.en.md)
 - [LLM](../../../llm/overview.en.md)
 - [Claude Agent SDK](../../libraries/agent-sdk/overview.en.md)
+- [Recipe: an agent with tools](../../recipes/tool-agent/overview.en.md)

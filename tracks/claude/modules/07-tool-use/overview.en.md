@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, tool-use, function-calling, tool-choice, parallel-tool-calls, agent-loop]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Tool use
@@ -79,3 +79,4 @@ The full loop and its output are in the [basic theory](basics.en.md). The code w
 - [12 · Agents and subagents](../12-agents/overview.en.md)
 - [16 · Security and compliance](../16-security/overview.en.md)
 - [Anthropic SDK](../../libraries/anthropic-sdk/overview.en.md)
+- [Recipe: an agent with tools](../../recipes/tool-agent/overview.en.md)

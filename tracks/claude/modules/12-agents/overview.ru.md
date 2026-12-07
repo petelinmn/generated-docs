@@ -10,7 +10,7 @@ tags: [claude, agents, subagents, agent-sdk, managed-agents]
 versions: "Claude Code 2.1.332; claude-agent-sdk 0.2.189; anthropic 2.14.0; managed-agents-2026-04-01"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Агенты и subagents
@@ -65,3 +65,4 @@ You are a careful reviewer. Report concrete defects with file and line.
 - [11 · Skills и hooks](../11-skills-and-hooks/overview.ru.md)
 - [LLM](../../../llm/overview.ru.md)
 - [Claude Agent SDK](../../libraries/agent-sdk/overview.ru.md)
+- [Рецепт: агент с инструментами](../../recipes/tool-agent/overview.ru.md)

@@ -79,3 +79,4 @@ def authorise(tool, confirmed=False):
 - [15 · Observability](../15-observability/overview.ru.md)
 - [17 · Развёртывание и production](../17-production/overview.ru.md)
 - Аналог в треке LLM: [16 · Безопасность LLM](../../../llm/modules/16-security/overview.ru.md)
+- [Рецепт: агент с инструментами](../../recipes/tool-agent/overview.ru.md)
