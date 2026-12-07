@@ -63,3 +63,4 @@ When the cluster has more than one node or you ask "how many shards". For local 
 - [Module 10: performance](../../modules/10-performance/overview.en.md)
 - [Module 11: security](../../modules/11-security/overview.en.md)
 - [Module 12: monitoring and snapshots](../../modules/12-monitoring-and-snapshots/overview.en.md)
+- [Module 14: OpenSearch on Kubernetes](../../modules/14-kubernetes/overview.en.md)

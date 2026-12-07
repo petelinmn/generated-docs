@@ -63,3 +63,4 @@ client.cluster.allocation_explain(body={"index": "orders", "shard": 0, "primary"
 - [Модуль 10: производительность](../../modules/10-performance/overview.ru.md)
 - [Модуль 11: безопасность](../../modules/11-security/overview.ru.md)
 - [Модуль 12: мониторинг и снимки](../../modules/12-monitoring-and-snapshots/overview.ru.md)
+- [Модуль 14: OpenSearch в Kubernetes](../../modules/14-kubernetes/overview.ru.md)

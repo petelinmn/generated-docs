@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [opensearch, monitoring, snapshots, backup, slow-log]
 versions: "OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Monitoring and snapshots
@@ -66,3 +66,4 @@ PUT /_snapshot/local/snap-1?wait_for_completion=true
 - [10 · Performance](../../modules/10-performance/overview.en.md)
 - [08 · Index lifecycle](../../modules/08-index-lifecycle/overview.en.md)
 - [PostgreSQL: backups](../../../postgresql/modules/12-backups-and-recovery/overview.en.md)
+- [Module 14: OpenSearch on Kubernetes](../../modules/14-kubernetes/overview.en.md)
