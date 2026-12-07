@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, struct, enum, pattern-matching, option]
 versions: "Rust 1.97; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 03 · Structs, enums and patterns
@@ -93,3 +93,4 @@ Empty -> 0.00
 
 - [02 · Ownership and borrowing](../../modules/02-ownership-and-borrowing/overview.en.md)
 - [Go structs and methods](../../../golang/modules/03-functions-structs-methods/overview.en.md)
+- [Rust error handling](../05-error-handling/overview.en.md)

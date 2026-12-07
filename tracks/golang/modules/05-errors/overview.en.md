@@ -100,3 +100,4 @@ error: port 70000 out of range
 - [Testing in Go](../07-testing/overview.en.md)
 - [Go I/O and encoding](../11-io-and-encoding/overview.en.md)
 - [Go design and idioms](../19-design-and-idioms/overview.en.md)
+- [Rust error handling](../../../rust/modules/05-error-handling/overview.en.md)

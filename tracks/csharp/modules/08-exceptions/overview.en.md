@@ -80,3 +80,4 @@ finally
 - Recipes and libraries: [Polly](../../libraries/polly/overview.en.md)
 - Python analogue: [Exceptions and context managers](../../../python/modules/06-exceptions-and-context-managers/overview.en.md)
 - [Go errors](../../../golang/modules/05-errors/overview.en.md)
+- [Rust error handling](../../../rust/modules/05-error-handling/overview.en.md)

@@ -80,3 +80,4 @@ finally
 - Рецепты и библиотеки: [Polly](../../libraries/polly/overview.ru.md)
 - Аналог в Python: [Исключения и контекстные менеджеры](../../../python/modules/06-exceptions-and-context-managers/overview.ru.md)
 - [Ошибки в Go](../../../golang/modules/05-errors/overview.ru.md)
+- [Обработка ошибок в Rust](../../../rust/modules/05-error-handling/overview.ru.md)

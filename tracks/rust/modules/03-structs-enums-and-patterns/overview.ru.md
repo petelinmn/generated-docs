@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, struct, enum, pattern-matching, option]
 versions: "Rust 1.97; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 03 · Структуры, перечисления, шаблоны
@@ -93,3 +93,4 @@ Empty -> 0.00
 
 - [02 · Владение и заимствование](../../modules/02-ownership-and-borrowing/overview.ru.md)
 - [Структуры и методы в Go](../../../golang/modules/03-functions-structs-methods/overview.ru.md)
+- [Обработка ошибок в Rust](../05-error-handling/overview.ru.md)

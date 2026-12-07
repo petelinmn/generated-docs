@@ -100,3 +100,4 @@ error: port 70000 out of range
 - [Тестирование в Go](../07-testing/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../11-io-and-encoding/overview.ru.md)
 - [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)
+- [Обработка ошибок в Rust](../../../rust/modules/05-error-handling/overview.ru.md)
