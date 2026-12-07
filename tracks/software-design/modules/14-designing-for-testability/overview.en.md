@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [testability,test-double,seam,pure-function,functional-core,dependency-injection,stub,spy,mock]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Designing for testability
@@ -88,3 +88,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 
 - Prerequisites: [07 · Dependency injection](../07-dependency-injection/overview.en.md), [10 · Architectural patterns](../10-architectural-patterns/overview.en.md), [13 · Patterns and language idioms](../13-patterns-and-language-idioms/overview.en.md)
 - In C#: [Unit testing](../../../csharp/modules/16-testing-unit/overview.en.md)
+- [Testing in Go](../../../golang/modules/07-testing/overview.en.md)

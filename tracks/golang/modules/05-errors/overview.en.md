@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, error-handling, wrapping, panic, recover]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 05 · Errors
@@ -97,3 +97,4 @@ error: port 70000 out of range
 - [03 · Functions, structs and methods](../../modules/03-functions-structs-methods/overview.en.md)
 - [C# exceptions](../../../csharp/modules/08-exceptions/overview.en.md)
 - [Python exceptions](../../../python/modules/06-exceptions-and-context-managers/overview.en.md)
+- [Testing in Go](../07-testing/overview.en.md)

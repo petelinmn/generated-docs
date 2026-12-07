@@ -96,3 +96,4 @@ func main() {
 - [ООП в Python](../../../python/modules/05-oop/overview.ru.md)
 - [SOLID](../../../software-design/modules/01-solid/overview.ru.md)
 - [Ошибки в Go](../05-errors/overview.ru.md)
+- [Тестирование в Go](../07-testing/overview.ru.md)

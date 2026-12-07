@@ -78,3 +78,4 @@ public class CalculatorTests
 - [Date and time](../09a-date-and-time/overview.en.md)
 - Software design: [14 · Designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md)
 - Python analogue: [Testing with pytest](../../../python/modules/12-testing-pytest/overview.en.md)
+- [Testing in Go](../../../golang/modules/07-testing/overview.en.md)

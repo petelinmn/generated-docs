@@ -78,3 +78,4 @@ public class CalculatorTests
 - [Дата и время](../09a-date-and-time/overview.ru.md)
 - Проектирование ПО: [14 · Проектирование для тестируемости](../../../software-design/modules/14-designing-for-testability/overview.ru.md)
 - Аналог в Python: [Тестирование с pytest](../../../python/modules/12-testing-pytest/overview.ru.md)
+- [Тестирование в Go](../../../golang/modules/07-testing/overview.ru.md)

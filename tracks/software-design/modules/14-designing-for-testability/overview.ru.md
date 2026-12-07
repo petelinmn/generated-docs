@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [testability,test-double,seam,pure-function,functional-core,dependency-injection,stub,spy,mock]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Проектирование для тестируемости
@@ -88,3 +88,4 @@ good afternoon
 
 - Пререквизиты: [07 · Внедрение зависимостей](../07-dependency-injection/overview.ru.md), [10 · Архитектурные шаблоны](../10-architectural-patterns/overview.ru.md), [13 · Паттерны и идиомы языков](../13-patterns-and-language-idioms/overview.ru.md)
 - В C#: [Модульное тестирование](../../../csharp/modules/16-testing-unit/overview.ru.md)
+- [Тестирование в Go](../../../golang/modules/07-testing/overview.ru.md)

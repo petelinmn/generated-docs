@@ -93,3 +93,4 @@ $ uv run pytest -q
 - Before: [11 · Files and I/O](../11-files-and-io/overview.en.md)
 - Next: [13 · Advanced testing](../13-testing-advanced/overview.en.md)
 - Analogues: [C#: unit testing](../../../csharp/modules/16-testing-unit/overview.en.md), [JavaScript: testing](../../../javascript/modules/15-testing/overview.en.md)
+- [Testing in Go](../../../golang/modules/07-testing/overview.en.md)

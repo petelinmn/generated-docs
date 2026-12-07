@@ -93,3 +93,4 @@ $ uv run pytest -q
 - Раньше: [11 · Файлы и ввод-вывод](../11-files-and-io/overview.ru.md)
 - Дальше: [13 · Продвинутое тестирование](../13-testing-advanced/overview.ru.md)
 - Аналоги: [C#: модульное тестирование](../../../csharp/modules/16-testing-unit/overview.ru.md), [JavaScript: тестирование](../../../javascript/modules/15-testing/overview.ru.md)
+- [Тестирование в Go](../../../golang/modules/07-testing/overview.ru.md)
