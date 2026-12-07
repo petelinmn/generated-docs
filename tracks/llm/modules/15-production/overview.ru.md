@@ -92,3 +92,4 @@ blocked: 1.20 > 1.00
 - Раньше: [03 · Работа с API](../03-llm-apis/overview.ru.md), [05 · Tool use](../05-tool-use/overview.ru.md), [10 · Evals](../10-evals/overview.ru.md), [12 · Контекст-инжиниринг](../12-context-engineering/overview.ru.md)
 - В треке Claude: [Развёртывание и production](../../../claude/modules/17-production/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
+- [SDK провайдеров](../../libraries/provider-sdks/overview.ru.md)

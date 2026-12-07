@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,api,rest,streaming,sse,rate-limit,retry,backoff,token-cost]
 versions: "Python 3.12+ (checked on 3.15); provider-neutral, no network calls"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Working with LLM APIs
@@ -90,3 +90,4 @@ These requests are only data; no network is called. Details are in the [basic th
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [02 · Prompt engineering](../02-prompt-engineering/overview.en.md)
 - In the Claude track: [Messages API](../../../claude/modules/02-messages-api/overview.en.md)
 - In Python: [Control flow and functions](../../../python/modules/03-control-flow-and-functions/overview.en.md)
+- [Provider SDKs](../../libraries/provider-sdks/overview.en.md)

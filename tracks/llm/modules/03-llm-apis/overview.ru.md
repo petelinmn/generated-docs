@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,api,rest,streaming,sse,rate-limit,retry,backoff,token-cost]
 versions: "Python 3.12+ (checked on 3.15); provider-neutral, no network calls"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Работа с API LLM
@@ -90,3 +90,4 @@ same messages count: 1 2
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [02 · Промпт-инжиниринг](../02-prompt-engineering/overview.ru.md)
 - В треке Claude: [Messages API](../../../claude/modules/02-messages-api/overview.ru.md)
 - В Python: [Управление потоком и функции](../../../python/modules/03-control-flow-and-functions/overview.ru.md)
+- [SDK провайдеров](../../libraries/provider-sdks/overview.ru.md)
