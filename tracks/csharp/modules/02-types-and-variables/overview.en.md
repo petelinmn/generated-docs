@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [types, value-types, reference-types, type-conversion, strings, nullable-reference-types, boxing, floating-point]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Types and variables
@@ -82,3 +82,4 @@ public static (int Original, int Copy) MutateClassCopy()
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — dynamic typing, where every value is an object
 - [System design: design process and estimation](../../../system-design/modules/01-design-process/overview.en.md)
 - [Date and time](../09a-date-and-time/overview.en.md)
+- [Go basics](../../../golang/modules/01-basics-and-toolchain/overview.en.md)

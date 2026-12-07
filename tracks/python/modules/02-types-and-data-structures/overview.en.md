@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [types, numbers, strings, list, tuple, dict, set, mutability, references]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Types and data structures
@@ -77,6 +77,7 @@ list
 - Next: [03 · Control flow and functions](../03-control-flow-and-functions/overview.en.md).
 - JavaScript analogue: [02 · Types and values](../../../javascript/modules/02-types-and-values/overview.en.md).
 - C# analogue: types and variables in the [.NET track](../../../csharp/overview.en.md).
+- [Go basics](../../../golang/modules/01-basics-and-toolchain/overview.en.md)
 
 ## Sources
 

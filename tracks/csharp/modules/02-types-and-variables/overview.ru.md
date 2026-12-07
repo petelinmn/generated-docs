@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [types, value-types, reference-types, type-conversion, strings, nullable-reference-types, boxing, floating-point]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Типы и переменные
@@ -82,3 +82,4 @@ public static (int Original, int Copy) MutateClassCopy()
 - То же в других треках: [Python](../../../python/overview.ru.md) — динамическая типизация, где все значения — объекты
 - [System design: процесс проектирования и оценки](../../../system-design/modules/01-design-process/overview.ru.md)
 - [Дата и время](../09a-date-and-time/overview.ru.md)
+- [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)

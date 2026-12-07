@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [types, numbers, strings, list, tuple, dict, set, mutability, references]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Типы и структуры данных
@@ -77,6 +77,7 @@ list
 - Дальше: [03 · Управление потоком и функции](../03-control-flow-and-functions/overview.ru.md).
 - Аналог в JavaScript: [02 · Типы и значения](../../../javascript/modules/02-types-and-values/overview.ru.md).
 - Аналог в C#: типы и переменные в треке [.NET](../../../csharp/overview.ru.md).
+- [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
 
 ## Источники
 
