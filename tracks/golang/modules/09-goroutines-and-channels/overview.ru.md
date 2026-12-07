@@ -89,3 +89,4 @@ func main() {
 - [Asyncio в Python](../../../python/modules/14-asyncio/overview.ru.md)
 - [Синхронизация и context в Go](../10-synchronization-and-context/overview.ru.md)
 - [Память и сборщик мусора в Go](../15-memory-and-gc/overview.ru.md)
+- [Планировщик и модель памяти Go](../16-scheduler-and-memory-model/overview.ru.md)

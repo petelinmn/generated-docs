@@ -85,3 +85,4 @@ public sealed class LockCounter : ICounter
 - [Примитивы синхронизации: SemaphoreSlim и другие](../18a-synchronization-primitives/overview.ru.md)
 - Аналог в Python: [Потоки и процессы](../../../python/modules/15-concurrency/overview.ru.md)
 - [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
+- [Планировщик и модель памяти Go](../../../golang/modules/16-scheduler-and-memory-model/overview.ru.md)

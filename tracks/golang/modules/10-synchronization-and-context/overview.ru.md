@@ -101,3 +101,4 @@ context deadline exceeded true
 - [Паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - [HTTP-сервисы на Go](../12-http-services/overview.ru.md)
 - [Базы данных в Go](../13-databases/overview.ru.md)
+- [Планировщик и модель памяти Go](../16-scheduler-and-memory-model/overview.ru.md)

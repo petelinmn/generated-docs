@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, memory, garbage-collector, escape-analysis, allocation]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 15 · Memory and the garbage collector
@@ -94,3 +94,4 @@ $ go build "-gcflags=-m -l" .
 - [09 · Goroutines and channels](../../modules/09-goroutines-and-channels/overview.en.md)
 - [Memory and GC in .NET](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [Kubernetes probes and resources](../../../kubernetes/modules/11-probes-and-resources/overview.en.md)
+- [Go scheduler and memory model](../16-scheduler-and-memory-model/overview.en.md)
