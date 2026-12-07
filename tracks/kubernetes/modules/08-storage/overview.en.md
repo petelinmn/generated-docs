@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [volume, persistentvolume, persistentvolumeclaim, storageclass, emptydir, hostpath, dynamic-provisioning, reclaim-policy, csi]
 versions: "Kubernetes 1.37.0 (kind v0.34, local-path-provisioner), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Storage
@@ -91,3 +91,4 @@ data   Bound    pvc-eac81e8c-2cc1-4f1c-b4ef-888b1005a130   1Gi        RWO       
 - [Linux 02 · Filesystem](../../../linux/modules/02-filesystem/overview.en.md)
 - Docker counterpart: [Docker · 04 Volumes and data](../../../docker/modules/04-volumes-and-data/overview.en.md)
 - Foundation: [Linux: storage and disks](../../../linux/modules/13-storage-and-disks/overview.en.md)
+- [A web application with a database](../../recipes/deploy-web-app-with-db/overview.en.md)

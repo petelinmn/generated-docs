@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [statefulset, daemonset, job, cronjob, workload, headless-service, volumeclaimtemplates, batch, backofflimit, concurrency-policy]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Другие workload-ы: StatefulSet, DaemonSet, Job, CronJob
@@ -84,3 +84,4 @@ job-done
 - В других треках: [фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md) — то же «периодическое и разовое» вне Kubernetes
 - Логи, события и метрики: [16 · Наблюдаемость](../16-observability/overview.ru.md)
 - Размещение подов на нодах: [18 · Планирование подов](../18-scheduling/overview.ru.md)
+- [Веб-приложение с БД](../../recipes/deploy-web-app-with-db/overview.ru.md)

@@ -82,3 +82,4 @@ DB_PASSWORD=S3cr3t!
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - Docker: [Docker · 10 Runtime configuration](../../../docker/modules/10-runtime-configuration/overview.en.md)
 - Secrets in a pipeline: [CI/CD · 06 Secrets and environments](../../../cicd/modules/06-secrets-and-environments/overview.en.md)
+- [A web application with a database](../../recipes/deploy-web-app-with-db/overview.en.md)
