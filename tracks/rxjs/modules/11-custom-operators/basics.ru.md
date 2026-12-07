@@ -1,0 +1,108 @@
+---
+title: "11 · Свои операторы и устройство: базовая теория"
+lang: ru
+track: rxjs
+kind: module
+doc: basics
+slug: 11-custom-operators
+part: 3
+tags: [rxjs, operators, internals, backpressure]
+versions: "RxJS 7.8; TypeScript 6.0"
+status: draft
+updated: 2026-12-07
+---
+
+# 11 · Свои операторы и устройство: базовая теория
+
+🌐 **Русский** · [English](basics.en.md)
+
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## Оператор — функция
+
+```ts
+import { map, Observable, of } from 'rxjs';
+
+// An operator is a function from Observable to Observable.
+const double = (source$: Observable<number>) => source$.pipe(map((x) => x * 2));
+
+of(1, 2).pipe(double, double).subscribe((v) => console.log(v));
+```
+
+```text
+4
+8
+```
+
+## Композиция через pipe
+
+```ts
+import { filter, from, map, type OperatorFunction, pipe, toArray } from 'rxjs';
+
+// A custom operator is usually just a named pipe().
+const lengthsAbove = (min: number): OperatorFunction<string, number> =>
+  pipe(
+    map((s: string) => s.length),
+    filter((n) => n > min),
+  );
+
+from(['a', 'abc', 'abcde'])
+  .pipe(lengthsAbove(2), toArray())
+  .subscribe((v) => console.log(v.join(' ')));
+```
+
+```text
+3 5
+```
+
+## Типы
+
+```ts
+import { filter, from, type MonoTypeOperatorFunction, type OperatorFunction, tap, toArray } from 'rxjs';
+
+const debug = <T>(label: string): MonoTypeOperatorFunction<T> => tap((v) => console.log(label, v));
+
+const compact = <T>(): OperatorFunction<T | null | undefined, T> =>
+  filter((v): v is T => v !== null && v !== undefined);
+
+from([1, null, 0, undefined])
+  .pipe(compact(), debug('seen'), toArray())
+  .subscribe((v: number[]) => console.log(v.join(' ')));
+```
+
+```text
+seen 1
+seen 0
+1 0
+```
+
+`MonoTypeOperatorFunction<T>` не меняет тип, `OperatorFunction<T, R>` меняет.
+
+## pipe создаёт новый поток
+
+```ts
+import { map, Observable, of } from 'rxjs';
+
+const source$ = of(1);
+const mapped$ = source$.pipe(map((x) => x));
+
+console.log(mapped$ === source$, mapped$ instanceof Observable);
+console.log(source$.pipe() === source$);
+```
+
+```text
+false true
+true
+```
+
+## Связанные материалы
+
+- [Продвинутая теория](advanced.ru.md)
+- [01 · Observable и подписки](../../modules/01-observables-and-subscriptions/overview.ru.md)
+- [10 · Планировщики](../../modules/10-schedulers/overview.ru.md)
+- [Итераторы и генераторы](../../../javascript/modules/11-iterators-and-generators/overview.ru.md)
+
+## Источники
+
+- [Observable](https://rxjs.dev/guide/observable)
+- [config](https://rxjs.dev/api/index/const/config)

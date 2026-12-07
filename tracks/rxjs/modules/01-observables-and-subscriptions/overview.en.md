@@ -83,3 +83,4 @@ complete
 - [RxJS creating streams](../02-creation/overview.en.md)
 - [RxJS basic operators](../03-basic-operators/overview.en.md)
 - [RxJS subjects and sharing](../07-subjects-and-sharing/overview.en.md)
+- [RxJS custom operators and internals](../11-custom-operators/overview.en.md)

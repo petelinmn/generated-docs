@@ -77,3 +77,4 @@ The infinite sequence is processed lazily: only what is needed for four results 
 - Analogues in other tracks: [C#: LINQ and `yield return`](../../../csharp/modules/07-linq/overview.en.md), [Python](../../../python/overview.en.md) (generators and iterators)
 - Python analogue: [Iterators and generators](../../../python/modules/07-iterators-and-generators/overview.en.md)
 - [RxJS creating streams](../../../rxjs/modules/02-creation/overview.en.md)
+- [RxJS custom operators and internals](../../../rxjs/modules/11-custom-operators/overview.en.md)
