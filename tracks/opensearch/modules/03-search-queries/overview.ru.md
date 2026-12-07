@@ -56,3 +56,4 @@ client.search(index="shop", body={"query": {"bool": {
 - [06 · Релевантность](../06-relevance-tuning/overview.ru.md)
 - [09 · Векторный и гибридный поиск](../09-vector-search/overview.ru.md)
 - [Библиотека OpenSearch.Client для .NET](../../libraries/opensearch-net/overview.ru.md)
+- [Рецепт: поиск по каталогу товаров](../../recipes/product-search/overview.ru.md)

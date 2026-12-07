@@ -10,7 +10,7 @@ tags: [relevance, bm25, boosting, function-score, synonyms]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Relevance
@@ -59,3 +59,4 @@ When results are "technically right but unhelpful". Do not turn knobs without a 
 - [03 · Search queries](../03-search-queries/overview.en.md)
 - [02 · Mappings and text analysis](../02-mappings-and-analysis/overview.en.md)
 - [09 · Vector and hybrid search](../09-vector-search/overview.en.md)
+- [Recipe: product catalogue search](../../recipes/product-search/overview.en.md)

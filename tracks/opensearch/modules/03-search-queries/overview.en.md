@@ -56,3 +56,4 @@ client.search(index="shop", body={"query": {"bool": {
 - [06 · Relevance](../06-relevance-tuning/overview.en.md)
 - [09 · Vector and hybrid search](../09-vector-search/overview.en.md)
 - [Library: OpenSearch.Client for .NET](../../libraries/opensearch-net/overview.en.md)
+- [Recipe: product catalogue search](../../recipes/product-search/overview.en.md)
