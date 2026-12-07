@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [repository,unit-of-work,data-mapper,active-record,service-layer,dto,specification,n-plus-one]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Data access and enterprise patterns
@@ -130,3 +130,4 @@ All examples were run on C# (.NET 11) and Python 3.15; the storage everywhere is
 - Next: [the track roadmap](../../overview.en.md)
 - In C#: [Application architecture](../../../csharp/modules/21-architecture/overview.en.md), [Dependency injection](../../../csharp/modules/13-di-config-logging/overview.en.md)
 - In databases: [PostgreSQL](../../../postgresql/overview.en.md)
+- [Go databases](../../../golang/modules/13-databases/overview.en.md)

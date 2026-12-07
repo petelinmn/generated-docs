@@ -100,3 +100,4 @@ context deadline exceeded true
 - [Python concurrency](../../../python/modules/15-concurrency/overview.en.md)
 - [Reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
 - [Go HTTP services](../12-http-services/overview.en.md)
+- [Go databases](../13-databases/overview.en.md)

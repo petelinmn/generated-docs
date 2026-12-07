@@ -87,3 +87,4 @@ EF генерирует `SELECT "p"."Title" FROM "Posts" … WHERE … "p"."Like
 - [Рецепт: миграции схемы](../../../postgresql/recipes/schema-migrations/overview.ru.md)
 - [SQL Server: моделирование и DDL](../../../mssql/modules/03-data-modeling-ddl/overview.ru.md)
 - Python: [Работа с БД (sqlite3, SQLAlchemy, Alembic)](../../../python/modules/20-databases/overview.ru.md)
+- [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)

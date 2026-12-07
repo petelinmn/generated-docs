@@ -92,3 +92,4 @@ Bob
 - Дальше: [21 · Анализ данных](../21-data-analysis/overview.ru.md)
 - Связанные треки: [PostgreSQL](../../../postgresql/overview.ru.md), [MS SQL Server](../../../mssql/overview.ru.md)
 - Аналоги: [C#: EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
+- [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)

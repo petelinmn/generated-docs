@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [repository,unit-of-work,data-mapper,active-record,service-layer,dto,specification,n-plus-one]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Паттерны доступа к данным и корпоративные паттерны
@@ -130,3 +130,4 @@ no product 9
 - Дальше: [дорожная карта трека](../../overview.ru.md)
 - В C#: [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md), [Внедрение зависимостей](../../../csharp/modules/13-di-config-logging/overview.ru.md)
 - В базах данных: [PostgreSQL](../../../postgresql/overview.ru.md)
+- [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)

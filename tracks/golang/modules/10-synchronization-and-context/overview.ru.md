@@ -100,3 +100,4 @@ context deadline exceeded true
 - [Конкурентность в Python](../../../python/modules/15-concurrency/overview.ru.md)
 - [Паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - [HTTP-сервисы на Go](../12-http-services/overview.ru.md)
+- [Базы данных в Go](../13-databases/overview.ru.md)

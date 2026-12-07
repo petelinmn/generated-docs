@@ -87,3 +87,4 @@ EF generates `SELECT "p"."Title" FROM "Posts" … WHERE … "p"."Likes" >= @minL
 - [Recipe: schema migrations](../../../postgresql/recipes/schema-migrations/overview.en.md)
 - [SQL Server modeling and DDL](../../../mssql/modules/03-data-modeling-ddl/overview.en.md)
 - Python: [Databases (sqlite3, SQLAlchemy, Alembic)](../../../python/modules/20-databases/overview.en.md)
+- [Go databases](../../../golang/modules/13-databases/overview.en.md)

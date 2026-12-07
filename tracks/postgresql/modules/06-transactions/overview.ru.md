@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Транзакции
@@ -83,3 +83,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [Рецепт: transactional outbox](../../recipes/outbox/overview.ru.md)
 - [Проект: сервис склада](../../projects/inventory-service/overview.ru.md)
 - [MSSQL: транзакции и блокировки](../../../mssql/modules/06-transactions/overview.ru.md)
+- [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)

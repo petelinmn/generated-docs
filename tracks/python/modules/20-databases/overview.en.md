@@ -92,3 +92,4 @@ Bob
 - Next: [21 · Data analysis](../21-data-analysis/overview.en.md)
 - Related tracks: [PostgreSQL](../../../postgresql/overview.en.md), [MS SQL Server](../../../mssql/overview.en.md)
 - Analogues: [C#: EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
+- [Go databases](../../../golang/modules/13-databases/overview.en.md)

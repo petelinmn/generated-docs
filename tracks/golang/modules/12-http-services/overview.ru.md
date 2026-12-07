@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 12 · HTTP-сервисы
@@ -105,3 +105,4 @@ GET /nothing -> 404 404 page not found
 - [Проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
 - [Minimal API в ASP.NET Core](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)
 - [FastAPI](../../../python/modules/19-web-fastapi/overview.ru.md)
+- [Базы данных в Go](../13-databases/overview.ru.md)
