@@ -72,3 +72,4 @@ Everything was run against a real three-broker Apache Kafka 4.3.1 cluster in Doc
 - [PostgreSQL replication](../../../postgresql/modules/11-replication/overview.en.md)
 - [09 · Monitoring and operations](../09-monitoring/overview.en.md) — under-replicated partitions in metrics
 - [Module 13: internals](../../modules/13-internals/overview.en.md)
+- [Module 14: Kafka on Kubernetes](../../modules/14-kubernetes/overview.en.md)

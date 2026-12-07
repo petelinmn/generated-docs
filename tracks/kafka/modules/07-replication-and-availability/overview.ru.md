@@ -72,3 +72,4 @@ kafka-topics.sh --bootstrap-server kafka1:19092 --create --topic rep --partition
 - [Репликация PostgreSQL](../../../postgresql/modules/11-replication/overview.ru.md)
 - [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md) — недореплицированные партиции в метриках
 - [Модуль 13: внутреннее устройство](../../modules/13-internals/overview.ru.md)
+- [Модуль 14: Kafka в Kubernetes](../../modules/14-kubernetes/overview.ru.md)

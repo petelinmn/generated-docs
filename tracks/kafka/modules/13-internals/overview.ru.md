@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, log-segment, kraft, page-cache, log-compaction]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Внутреннее устройство
@@ -65,3 +65,4 @@ $ ls /tmp/kafka-logs/events-0
 - [10 · Производительность](../../modules/10-performance/overview.ru.md)
 - [Linux: память и производительность](../../../linux/modules/15-performance-troubleshooting/overview.ru.md)
 - PostgreSQL: WAL
+- [Модуль 14: Kafka в Kubernetes](../../modules/14-kubernetes/overview.ru.md)

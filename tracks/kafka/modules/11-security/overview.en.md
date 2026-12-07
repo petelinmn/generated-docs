@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,security,tls,sasl,acl,authorization,quotas]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Kafka security
@@ -74,3 +74,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - Next: [Track roadmap](../../overview.en.md)
 - RabbitMQ analogue: [11 · Security](../../../rabbitmq/modules/11-security/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md) — cluster secrets and certificates
+- [Module 14: Kafka on Kubernetes](../../modules/14-kubernetes/overview.en.md)

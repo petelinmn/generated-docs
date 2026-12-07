@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,security,tls,sasl,acl,authorization,quotas]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Безопасность Kafka
@@ -74,3 +74,4 @@ settings = {"bootstrap.servers": "localhost:9094", "security.protocol": "SASL_SS
 - Дальше: [Дорожная карта трека](../../overview.ru.md)
 - Аналог в RabbitMQ: [11 · Безопасность](../../../rabbitmq/modules/11-security/overview.ru.md)
 - [Kubernetes](../../../kubernetes/overview.ru.md) — секреты и сертификаты кластера
+- [Модуль 14: Kafka в Kubernetes](../../modules/14-kubernetes/overview.ru.md)
