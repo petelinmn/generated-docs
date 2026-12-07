@@ -92,3 +92,4 @@ kiwi: 0, present: false
 - [Дженерики и итераторы Go](../08-generics-and-iterators/overview.ru.md)
 - [Горутины и каналы Go](../09-goroutines-and-channels/overview.ru.md)
 - [Память и сборщик мусора в Go](../15-memory-and-gc/overview.ru.md)
+- [Владение и заимствование в Rust](../../../rust/modules/02-ownership-and-borrowing/overview.ru.md)

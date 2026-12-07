@@ -92,3 +92,4 @@ kiwi: 0, present: false
 - [Go generics and iterators](../08-generics-and-iterators/overview.en.md)
 - [Go goroutines and channels](../09-goroutines-and-channels/overview.en.md)
 - [Go memory and garbage collector](../15-memory-and-gc/overview.en.md)
+- [Rust ownership and borrowing](../../../rust/modules/02-ownership-and-borrowing/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, cargo, types, control-flow]
 versions: "Rust 1.97; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 01 · Основы и Cargo
@@ -80,3 +80,4 @@ zero small medium negative large
 
 - [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
 - [Платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md)
+- [Владение и заимствование в Rust](../02-ownership-and-borrowing/overview.ru.md)
