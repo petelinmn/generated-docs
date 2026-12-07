@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [namespace, rbac, role, rolebinding, clusterrole, serviceaccount, resourcequota, limitrange, authorization]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Namespaces and RBAC
@@ -75,3 +75,4 @@ no
 - CRDs and operators: [19 · CRDs and operators](../19-crd-and-operators/overview.en.md)
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
+- [kubectx and kubens](../../tools/kubectx-kubens/overview.en.md)

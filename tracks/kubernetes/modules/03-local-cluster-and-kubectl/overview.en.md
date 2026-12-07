@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, declarative]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Local cluster and kubectl
@@ -73,3 +73,4 @@ The `pod.yaml` manifest and the output of the other commands are in [basics](bas
 - Prerequisites: [01 · Containers and Docker](../01-containers/overview.en.md), [02 · Kubernetes architecture](../02-architecture/overview.en.md)
 - Next: [04 · Pod](../04-pods/overview.en.md)
 - Foundation: the [Linux track](../../../linux/overview.en.md) — the shell and working with WSL2
+- [kubectx and kubens](../../tools/kubectx-kubens/overview.en.md)

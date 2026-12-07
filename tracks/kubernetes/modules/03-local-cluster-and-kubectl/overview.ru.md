@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, declarative]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Локальный кластер и kubectl
@@ -73,3 +73,4 @@ learn-control-plane   Ready    control-plane   22s   v1.37.0
 - Пререквизиты: [01 · Контейнеры и Docker](../01-containers/overview.ru.md), [02 · Архитектура Kubernetes](../02-architecture/overview.ru.md)
 - Дальше: [04 · Pod](../04-pods/overview.ru.md)
 - Фундамент: [трек Linux](../../../linux/overview.ru.md) — shell и работа с WSL2
+- [kubectx и kubens](../../tools/kubectx-kubens/overview.ru.md)
