@@ -79,3 +79,4 @@ The two-stage image weighs a fraction of a megabyte against 62.6 MB for the sing
 - Next: [08 · Image optimization and security](../08-image-optimization-and-security/overview.en.md)
 - Building images in CI: [CI/CD · 08 Containers in CI](../../../cicd/modules/08-containers-in-ci/overview.en.md)
 - [A minimal image](../../recipes/minimal-image/overview.en.md) — recipe: slim, alpine, scratch
+- [dive](../../tools/dive/overview.en.md)

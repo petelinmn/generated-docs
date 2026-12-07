@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,internals,namespaces,cgroups,overlayfs,runc,containerd,oci]
 versions: "Docker Engine 29.6 (containerd image store, runc, cgroup v2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Внутреннее устройство Docker
@@ -73,3 +73,4 @@ overlay
 - Раньше: [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md), [08 · Оптимизация и безопасность образов](../08-image-optimization-and-security/overview.ru.md)
 - Фундамент: [трек Linux](../../../linux/overview.ru.md)
 - В Kubernetes: [Контейнеры](../../../kubernetes/modules/01-containers/overview.ru.md)
+- [dive](../../tools/dive/overview.ru.md)

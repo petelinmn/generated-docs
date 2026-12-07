@@ -79,3 +79,4 @@ uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
 - [Контейнеризация Python-приложения](../../recipes/containerize-python-app/overview.ru.md) — рецепт: кэш слоёв, не root, healthcheck
 - [Минимальный образ](../../recipes/minimal-image/overview.ru.md) — рецепт: slim, alpine, scratch
 - [hadolint](../../tools/hadolint/overview.ru.md)
+- [dive](../../tools/dive/overview.ru.md)
