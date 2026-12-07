@@ -10,7 +10,7 @@ tags: [cluster, shard, replica, shard-allocation, high-availability]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Кластер и шарды
@@ -60,3 +60,4 @@ client.cluster.allocation_explain(body={"index": "orders", "shard": 0, "primary"
 - [08 · Жизненный цикл индексов](../08-index-lifecycle/overview.ru.md)
 - [System design: репликация и шардирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
 - [Секционирование PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
+- [Модуль 10: производительность](../../modules/10-performance/overview.ru.md)

@@ -10,7 +10,7 @@ tags: [bulk, index-template, alias, reindex, rollover]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Индексация в большом объёме
@@ -62,3 +62,4 @@ client.indices.update_aliases(body={"actions": [
 - [Производители Kafka](../../../kafka/modules/02-producers/overview.ru.md) — тоже пакетная отправка
 - [07 · Кластер и шарды](../07-cluster-and-shards/overview.ru.md)
 - [08 · Жизненный цикл индексов](../08-index-lifecycle/overview.ru.md)
+- [Модуль 10: производительность](../../modules/10-performance/overview.ru.md)
