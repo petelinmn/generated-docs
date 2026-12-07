@@ -93,7 +93,7 @@ print([m.get("name", m["role"]) for m in messages])
 - [Advanced theory](advanced.en.md)
 - [08 · Agents](../../modules/08-agents/overview.en.md)
 - [05 · Tool use](../../modules/05-tool-use/overview.en.md)
-- An agent with tools
+- [An agent with tools](../../recipes/agent-with-tools/overview.en.md)
 - [Claude Agent SDK](../../../claude/libraries/agent-sdk/overview.en.md)
 
 ## Sources

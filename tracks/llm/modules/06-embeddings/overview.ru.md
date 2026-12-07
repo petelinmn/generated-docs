@@ -95,3 +95,4 @@ scaled vector same score: 1.0
 - [sentence-transformers](../../libraries/sentence-transformers/overview.ru.md)
 - [Qdrant](../../libraries/qdrant/overview.ru.md)
 - [pgvector](../../libraries/pgvector/overview.ru.md)
+- [Рецепт: RAG по документации](../../recipes/rag-over-docs/overview.ru.md)

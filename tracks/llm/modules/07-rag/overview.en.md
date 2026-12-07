@@ -112,3 +112,4 @@ The simplest lexical search returned `d1` and `d2`; for a query with no matches 
 - [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
 - [pgvector](../../libraries/pgvector/overview.en.md)
+- [Recipe: RAG over documentation](../../recipes/rag-over-docs/overview.en.md)

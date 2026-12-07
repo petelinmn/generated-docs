@@ -95,3 +95,4 @@ The vectors here are made up and three-dimensional: real ones have hundreds or t
 - [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
 - [pgvector](../../libraries/pgvector/overview.en.md)
+- [Recipe: RAG over documentation](../../recipes/rag-over-docs/overview.en.md)

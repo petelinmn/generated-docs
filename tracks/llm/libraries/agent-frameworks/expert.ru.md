@@ -139,7 +139,7 @@ updated: 2026-12-07
 - [Квиз](quiz.ru.md)
 - [08 · Агенты](../../modules/08-agents/overview.ru.md)
 - [05 · Tool use](../../modules/05-tool-use/overview.ru.md)
-- Агент с инструментами
+- [Агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
 - [Claude Agent SDK](../../../claude/libraries/agent-sdk/overview.ru.md)
 
 ## Источники
