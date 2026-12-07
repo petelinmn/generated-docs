@@ -106,3 +106,4 @@ for req in [
 - Раньше: [05 · Tool use](../05-tool-use/overview.ru.md), [08 · Агенты](../08-agents/overview.ru.md)
 - В треке Claude: [MCP](../../../claude/modules/08-mcp/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
+- [MCP SDK](../../libraries/mcp-sdk/overview.ru.md)

@@ -109,3 +109,4 @@ tool: add {'a': 2, 'b': 3} -> {'is_error': False, 'content': '5'}
 - Дальше: [06 · Эмбеддинги](../06-embeddings/overview.ru.md)
 - В треке Claude: [Tool use](../../../claude/modules/07-tool-use/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
+- [MCP SDK](../../libraries/mcp-sdk/overview.ru.md)

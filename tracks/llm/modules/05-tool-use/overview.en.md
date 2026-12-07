@@ -109,3 +109,4 @@ The stub model requested `add`, the code executed the call and returned the resu
 - Next: [06 · Embeddings](../06-embeddings/overview.en.md)
 - In the Claude track: [Tool use](../../../claude/modules/07-tool-use/overview.en.md)
 - Security: [16 · LLM security](../16-security/overview.en.md)
+- [MCP SDK](../../libraries/mcp-sdk/overview.en.md)

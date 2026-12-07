@@ -106,3 +106,4 @@ The handler answers `tools/list` and `tools/call`. An error inside the tool (the
 - Before: [05 · Tool use](../05-tool-use/overview.en.md), [08 · Agents](../08-agents/overview.en.md)
 - In the Claude track: [MCP](../../../claude/modules/08-mcp/overview.en.md)
 - Security: [16 · LLM security](../16-security/overview.en.md)
+- [MCP SDK](../../libraries/mcp-sdk/overview.en.md)
