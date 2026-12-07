@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [typescript,classes,access-modifiers,abstract,implements,private-fields,mixin]
 versions: "TypeScript 7.0.2, Node.js 24.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Classes
@@ -90,3 +90,4 @@ Account { owner: 'Ann', balance: 50 }
 - Analogue: [C#: OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md)
 - [08 · Modules and configuration](../08-modules-and-tsconfig/overview.en.md)
 - [19 · Decorators](../19-decorators/overview.en.md)
+- [Angular basics and the CLI](../../../angular/modules/01-basics-and-cli/overview.en.md)

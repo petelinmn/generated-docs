@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, jsx, components, rendering]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-07
 ---
 
 # Компоненты и JSX
@@ -70,3 +70,4 @@ console.log(renderToStaticMarkup(<Greeting />));
 - DOM, которым управляет React: [DOM и события в браузере](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [02 · Props и композиция](../02-props-and-composition/overview.ru.md)
+- [Angular: основы и CLI](../../../angular/modules/01-basics-and-cli/overview.ru.md)

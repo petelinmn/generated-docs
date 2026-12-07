@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, jsx, components, rendering]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-07
 ---
 
 # Components and JSX
@@ -70,3 +70,4 @@ console.log(renderToStaticMarkup(<Greeting />));
 - The DOM that React manages: [browser DOM and events](../../../javascript/modules/17-browser-dom-and-events/overview.en.md)
 - Next: the following module of the [React roadmap](../../overview.en.md)
 - [02 · Props and composition](../02-props-and-composition/overview.en.md)
+- [Angular basics and the CLI](../../../angular/modules/01-basics-and-cli/overview.en.md)
