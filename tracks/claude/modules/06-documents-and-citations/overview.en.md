@@ -84,3 +84,4 @@ The document is the first block, the question the second. The code was checked a
 - Next: [07 · Tool use](../07-tool-use/overview.en.md)
 - Analogues in other tracks: [LLM](../../../llm/overview.en.md) (RAG), [Python](../../../python/overview.en.md)
 - [Recipe: structured extraction](../../recipes/structured-extraction/overview.en.md)
+- [Recipe: RAG with Claude](../../recipes/rag-with-claude/overview.en.md)

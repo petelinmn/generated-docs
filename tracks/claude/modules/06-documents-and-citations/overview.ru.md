@@ -84,3 +84,4 @@ message = client.messages.create(
 - Дальше: [07 · Tool use](../07-tool-use/overview.ru.md)
 - Аналоги в других треках: [LLM](../../../llm/overview.ru.md) (RAG), [Python](../../../python/overview.ru.md)
 - [Рецепт: структурированное извлечение](../../recipes/structured-extraction/overview.ru.md)
+- [Рецепт: RAG с Claude](../../recipes/rag-with-claude/overview.ru.md)

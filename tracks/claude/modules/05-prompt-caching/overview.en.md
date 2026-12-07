@@ -91,3 +91,4 @@ The output came from a local mock server (see "How the code was checked" in the 
 - [17 · Deployment and production](../17-production/overview.en.md)
 - [Caching in system design](../../../system-design/modules/03-caching/overview.en.md)
 - [Recipe: chat with history](../../recipes/chat-with-history/overview.en.md)
+- [Recipe: RAG with Claude](../../recipes/rag-with-claude/overview.en.md)
