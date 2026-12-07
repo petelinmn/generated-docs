@@ -82,3 +82,4 @@ hello-python-world
 - Раньше: [01 · Окружение и инструменты](../01-environment/overview.ru.md), [03 · Управление потоком и функции](../03-control-flow-and-functions/overview.ru.md)
 - Дальше: [05 · ООП](../05-oop/overview.ru.md)
 - Аналоги: [JavaScript: модули](../../../javascript/modules/09-modules/overview.ru.md), [C#: платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md) — сборки и пространства имён
+- [Пакеты и модули Go](../../../golang/modules/06-packages-and-modules/overview.ru.md)

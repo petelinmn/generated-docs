@@ -84,3 +84,4 @@ Successfully built dist\greet-0.1.0-py3-none-any.whl
 - Раньше: [04 · Модули и пакеты](../04-modules-and-packages/overview.ru.md), [01 · Окружение](../01-environment/overview.ru.md)
 - Дальше: [17 · Модель данных и внутренности](../17-data-model-internals/overview.ru.md)
 - Аналоги: [C#: NuGet и сборки](../../../csharp/modules/01-dotnet-platform/overview.ru.md), [JavaScript: модули](../../../javascript/modules/09-modules/overview.ru.md)
+- [Пакеты и модули Go](../../../golang/modules/06-packages-and-modules/overview.ru.md)

@@ -74,3 +74,4 @@ hello, gopher
 - [Python types and data structures](../../../python/modules/02-types-and-data-structures/overview.en.md)
 - [Python environment](../../../python/modules/01-environment/overview.en.md)
 - [Go slices, maps and strings](../02-slices-maps-strings/overview.en.md)
+- [Go packages and modules](../06-packages-and-modules/overview.en.md)

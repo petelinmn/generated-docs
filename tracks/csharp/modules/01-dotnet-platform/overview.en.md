@@ -76,3 +76,4 @@ Hello, Alice! Running HelloFileApp on .NET 11
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — an interpreter and uv instead of the CLR and the dotnet CLI
 - Recipes and libraries: [Spectre.Console](../../libraries/spectre-console/overview.en.md)
 - Python analogue: [Packaging and publishing](../../../python/modules/16-packaging/overview.en.md)
+- [Go packages and modules](../../../golang/modules/06-packages-and-modules/overview.en.md)

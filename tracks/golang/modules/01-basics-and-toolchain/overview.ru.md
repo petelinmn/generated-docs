@@ -74,3 +74,4 @@ hello, gopher
 - [Типы и структуры данных в Python](../../../python/modules/02-types-and-data-structures/overview.ru.md)
 - [Окружение Python](../../../python/modules/01-environment/overview.ru.md)
 - [Срезы, словари, строки в Go](../02-slices-maps-strings/overview.ru.md)
+- [Пакеты и модули Go](../06-packages-and-modules/overview.ru.md)

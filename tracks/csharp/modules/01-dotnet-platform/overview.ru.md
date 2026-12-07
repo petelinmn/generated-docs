@@ -76,3 +76,4 @@ Hello, Alice! Running HelloFileApp on .NET 11
 - То же в других треках: [Python](../../../python/overview.ru.md) — интерпретатор и uv вместо CLR и dotnet CLI
 - Рецепты и библиотеки: [Spectre.Console](../../libraries/spectre-console/overview.ru.md)
 - Аналог в Python: [Упаковка и публикация](../../../python/modules/16-packaging/overview.ru.md)
+- [Пакеты и модули Go](../../../golang/modules/06-packages-and-modules/overview.ru.md)
