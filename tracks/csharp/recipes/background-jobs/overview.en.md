@@ -78,3 +78,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [Date and time](../../modules/09a-date-and-time/overview.en.md)
 - [Recipe: task queue with retries](../../../rabbitmq/recipes/task-queue-with-retries/overview.en.md)
 - [Python: background tasks](../../../python/recipes/background-tasks/overview.en.md)
+- [Cloud: serverless](../../../cloud/modules/08-serverless/overview.en.md)

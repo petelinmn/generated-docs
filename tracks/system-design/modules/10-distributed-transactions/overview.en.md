@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, distributed-transactions, two-phase-commit, saga, outbox, inbox, idempotency]
 versions: ".NET 11, C# 15; Microsoft.Data.Sqlite 11.0.0"
 status: draft
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Distributed transactions
@@ -66,3 +66,4 @@ Execute("INSERT INTO outbox (payload) VALUES ($a)", $"OrderPlaced:{orderId}");
 - [Recipe: transactional outbox](../../../postgresql/recipes/outbox/overview.en.md)
 - [Recipe: payment system](../../recipes/payment-system/overview.en.md)
 - [Recipe: outbox with RabbitMQ](../../../rabbitmq/recipes/outbox/overview.en.md)
+- [Cloud: serverless](../../../cloud/modules/08-serverless/overview.en.md)

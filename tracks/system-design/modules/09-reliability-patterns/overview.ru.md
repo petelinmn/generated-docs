@@ -71,3 +71,4 @@ if (!lease.IsAcquired) return (false, default);
 - Безопасная выкладка: [CI/CD: стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
 - [YARP](../../libraries/yarp/overview.ru.md)
 - [Облака: основы Azure](../../../cloud/modules/01-cloud-fundamentals/overview.ru.md)
+- [Облака: serverless](../../../cloud/modules/08-serverless/overview.ru.md)

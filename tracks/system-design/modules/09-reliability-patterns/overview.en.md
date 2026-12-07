@@ -71,3 +71,4 @@ if (!lease.IsAcquired) return (false, default);
 - Safe rollouts: [CI/CD: deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
 - [YARP](../../libraries/yarp/overview.en.md)
 - [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)
+- [Cloud: serverless](../../../cloud/modules/08-serverless/overview.en.md)

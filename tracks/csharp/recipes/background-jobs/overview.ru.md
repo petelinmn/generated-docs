@@ -78,3 +78,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [Дата и время](../../modules/09a-date-and-time/overview.ru.md)
 - [Рецепт: очередь задач с повторами](../../../rabbitmq/recipes/task-queue-with-retries/overview.ru.md)
 - [Python: фоновые задачи](../../../python/recipes/background-tasks/overview.ru.md)
+- [Облака: serverless](../../../cloud/modules/08-serverless/overview.ru.md)

@@ -75,7 +75,7 @@ Spot VMs use spare capacity at a lower price, with no SLA and eviction with 30 s
 | Dedicated (App Service) | 30 min / unbounded | unbounded needs Always On |
 | Consumption | 5 / 10 min | legacy |
 
-An HTTP function must respond within 230 seconds whatever the settings: long operations are made asynchronous (accept, return a status). More in module 08 on serverless.
+An HTTP function must respond within 230 seconds whatever the settings: long operations are made asynchronous (accept, return a status). More in the [serverless module](../08-serverless/overview.en.md).
 
 ## AWS and Google Cloud equivalents
 

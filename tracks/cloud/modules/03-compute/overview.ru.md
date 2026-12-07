@@ -67,3 +67,4 @@ $ az webapp deployment slot swap --resource-group learn --name shop --slot stagi
 - [Стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
 - [Пробы и ресурсы в Kubernetes](../../../kubernetes/modules/11-probes-and-resources/overview.ru.md)
 - [Облака: сети](../05-networking/overview.ru.md)
+- [Облака: serverless](../08-serverless/overview.ru.md)

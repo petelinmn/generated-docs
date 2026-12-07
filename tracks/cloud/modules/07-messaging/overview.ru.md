@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [messaging, service-bus, event-grid, event-hubs, idempotency]
 versions: "Azure Service Bus; Azure Event Grid; Azure Event Hubs; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 07 · Обмен сообщениями
@@ -64,3 +64,4 @@ await client.CreateSender("orders").SendMessageAsync(new ServiceBusMessage("orde
 - [Сообщения и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
 - [RabbitMQ: надёжность](../../../rabbitmq/modules/05-reliability/overview.ru.md)
 - [Kafka: потребители и группы](../../../kafka/modules/03-consumers-and-groups/overview.ru.md)
+- [Облака: serverless](../08-serverless/overview.ru.md)
