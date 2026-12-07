@@ -94,3 +94,4 @@ Details are in the [basic theory](basics.en.md).
 - [GitHub CLI (gh)](../../tools/gh/overview.en.md)
 - [CI for a Python project](../../recipes/ci-for-python-app/overview.en.md)
 - [Deploying to Kubernetes](../../recipes/deploy-to-kubernetes/overview.en.md)
+- [Cloud: identity and access](../../../cloud/modules/02-identity-and-access/overview.en.md)

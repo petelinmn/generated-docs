@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cloud, azure, resource-manager, shared-responsibility, availability-zones]
 versions: "Azure Resource Manager; Azure CLI 2.90.0; Azure.ResourceManager 1.14.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 01 · Основы облаков и Azure
@@ -64,3 +64,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - [Контейнеры и Docker](../../../docker/modules/01-containers-and-docker/overview.ru.md)
 - [Стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
+- [Облака: идентичность и доступ](../02-identity-and-access/overview.ru.md)

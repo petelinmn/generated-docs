@@ -76,3 +76,4 @@ no
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - [kubectx and kubens](../../tools/kubectx-kubens/overview.en.md)
+- [Cloud: identity and access](../../../cloud/modules/02-identity-and-access/overview.en.md)

@@ -76,3 +76,4 @@ no
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - [System design: безопасность архитектуры](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - [kubectx и kubens](../../tools/kubectx-kubens/overview.ru.md)
+- [Облака: идентичность и доступ](../../../cloud/modules/02-identity-and-access/overview.ru.md)
