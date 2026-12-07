@@ -72,3 +72,4 @@ Details are in the [basic theory](basics.en.md).
 - Planned: the jq and ripgrep tools, the "Log analysis" recipe (see the [roadmap](../../overview.en.md))
 - Scripts: [09 · Bash scripting](../09-bash-scripting/overview.en.md)
 - [Tool: Vim](../../tools/vim/overview.en.md)
+- [Tool: fzf](../../tools/fzf/overview.en.md)

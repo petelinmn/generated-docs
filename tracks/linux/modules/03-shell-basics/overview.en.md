@@ -10,7 +10,7 @@ tags: [linux, bash, shell, redirection, pipeline, quoting, exit-status]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Shell basics
@@ -66,6 +66,7 @@ sort fruit | uniq -c | sort -rn | head -n 2
 - [04 · Files and permissions](../04-files-and-permissions/overview.en.md)
 - Next: [05 · Text processing](../05-text-processing/overview.en.md)
 - Next: [06 · Processes and signals](../06-processes/overview.en.md)
+- [Tool: fzf](../../tools/fzf/overview.en.md)
 
 ## Sources
 

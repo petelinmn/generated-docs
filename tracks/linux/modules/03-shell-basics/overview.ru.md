@@ -10,7 +10,7 @@ tags: [linux, bash, shell, redirection, pipeline, quoting, exit-status]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Основы shell
@@ -66,6 +66,7 @@ sort fruit | uniq -c | sort -rn | head -n 2
 - [04 · Файлы и права](../04-files-and-permissions/overview.ru.md)
 - Дальше: [05 · Обработка текста](../05-text-processing/overview.ru.md)
 - Дальше: [06 · Процессы и сигналы](../06-processes/overview.ru.md)
+- [Инструмент: fzf](../../tools/fzf/overview.ru.md)
 
 ## Источники
 

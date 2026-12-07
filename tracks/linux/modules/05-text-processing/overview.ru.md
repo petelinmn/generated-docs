@@ -72,3 +72,4 @@ $ cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -1
 - В планах: инструменты jq и ripgrep, рецепт «Анализ логов» (см. [дорожную карту](../../overview.ru.md))
 - Скрипты: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)
 - [Инструмент: Vim](../../tools/vim/overview.ru.md)
+- [Инструмент: fzf](../../tools/fzf/overview.ru.md)
