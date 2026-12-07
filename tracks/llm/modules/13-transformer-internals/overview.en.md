@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,transformer,attention,self-attention,positional-encoding,kv-cache,causal-mask]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy sizes"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # The transformer from the inside
@@ -90,3 +90,4 @@ The query `[1, 0]` matched the first and third keys more strongly than the secon
 
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [06 · Embeddings](../06-embeddings/overview.en.md), [12 · Context engineering](../12-context-engineering/overview.en.md)
 - In Python: [Types and data structures](../../../python/modules/02-types-and-data-structures/overview.en.md)
+- [Hugging Face Transformers](../../libraries/hf-transformers/overview.en.md)

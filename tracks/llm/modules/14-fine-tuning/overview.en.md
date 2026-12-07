@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,fine-tuning,lora,qlora,training-data,peft,data-leakage]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, no training run"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Fine-tuning
@@ -82,3 +82,4 @@ For a 4096×4096 matrix at rank 8, 65,536 parameters are trained against 16,777,
 
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [07 · RAG](../07-rag/overview.en.md), [10 · Evals](../10-evals/overview.en.md), [11 · Local models](../11-local-models/overview.en.md), [13 · The transformer from the inside](../13-transformer-internals/overview.en.md)
 - In the Claude track: [The Claude family and model selection](../../../claude/modules/01-models/overview.en.md)
+- [Hugging Face Transformers](../../libraries/hf-transformers/overview.en.md)

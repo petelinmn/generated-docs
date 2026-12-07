@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,fine-tuning,lora,qlora,training-data,peft,data-leakage]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, no training run"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Дообучение
@@ -82,3 +82,4 @@ rank 16: 131,072 vs 16,777,216 (0.78%)
 
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [07 · RAG](../07-rag/overview.ru.md), [10 · Evals](../10-evals/overview.ru.md), [11 · Локальные модели](../11-local-models/overview.ru.md), [13 · Трансформер изнутри](../13-transformer-internals/overview.ru.md)
 - В треке Claude: [Семейство Claude и выбор модели](../../../claude/modules/01-models/overview.ru.md)
+- [Hugging Face Transformers](../../libraries/hf-transformers/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,token,tokenization,bpe,next-token-prediction,temperature,sampling,context-window,hallucination]
 versions: "Python 3.12+ (checked on 3.15); no model or provider specifics"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # How LLMs work
@@ -98,3 +98,4 @@ With one token of context the model chose `paris` (the first of equal options), 
 - Internals: 13 · The transformer from the inside
 - In the Claude track: [The Claude family and model selection](../../../claude/modules/01-models/overview.en.md), [Long context](../../../claude/modules/13-long-context/overview.en.md)
 - In Python: [Types and data structures](../../../python/modules/02-types-and-data-structures/overview.en.md)
+- [Hugging Face Transformers](../../libraries/hf-transformers/overview.en.md)

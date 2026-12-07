@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,token,tokenization,bpe,next-token-prediction,temperature,sampling,context-window,hallucination]
 versions: "Python 3.12+ (checked on 3.15); no model or provider specifics"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Как работают LLM
@@ -98,3 +98,4 @@ context of 4 token(s): ...['capital', 'of', 'spain', 'is'] -> madrid
 - Внутреннее устройство: 13 · Трансформер изнутри
 - В треке Claude: [Семейство Claude и выбор модели](../../../claude/modules/01-models/overview.ru.md), [Длинный контекст](../../../claude/modules/13-long-context/overview.ru.md)
 - В Python: [Типы и структуры данных](../../../python/modules/02-types-and-data-structures/overview.ru.md)
+- [Hugging Face Transformers](../../libraries/hf-transformers/overview.ru.md)

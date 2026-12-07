@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,transformer,attention,self-attention,positional-encoding,kv-cache,causal-mask]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy sizes"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Трансформер изнутри
@@ -90,3 +90,4 @@ print([round(x, 3) for x in out])
 
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [06 · Эмбеддинги](../06-embeddings/overview.ru.md), [12 · Контекст-инжиниринг](../12-context-engineering/overview.ru.md)
 - В Python: [Типы и структуры данных](../../../python/modules/02-types-and-data-structures/overview.ru.md)
+- [Hugging Face Transformers](../../libraries/hf-transformers/overview.ru.md)
