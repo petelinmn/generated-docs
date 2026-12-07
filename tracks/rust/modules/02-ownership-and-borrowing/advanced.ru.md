@@ -148,28 +148,21 @@ fn main() {
     };
     let name = user.name; // moves one field out
     println!("{name} {}", user.age); // other fields stay usable
-    let copy = user; // but the struct as a whole does not
+    let _copy = user; // but the struct as a whole does not
 }
 ```
 
 ```text
 error[E0382]: use of partially moved value: `user`
-  --> main.rs:13:16
+  --> main.rs:13:17
    |
 11 |     let name = user.name; // moves one field out
    |                --------- value partially moved here
 12 |     println!("{name} {}", user.age); // other fields stay usable
-13 |     let copy = user; // but the struct as a whole does not
-   |                ^^^^ value used here after partial move
+13 |     let _copy = user; // but the struct as a whole does not
+   |                 ^^^^ value used here after partial move
    |
    = note: partial move occurs because `user.name` has type `String`, which does not implement the `Copy` trait
-
-  --> main.rs:13:9
-   |
-13 |     let copy = user; // but the struct as a whole does not
-   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_copy`
-   |
-   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 ```
 
 ## Замыкания
