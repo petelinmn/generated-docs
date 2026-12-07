@@ -63,4 +63,4 @@ ollama run llama3.2 "Why is the sky blue?"
 - [11 · Локальные модели](../../modules/11-local-models/overview.ru.md)
 - [06 · Эмбеддинги](../../modules/06-embeddings/overview.ru.md)
 - [SDK провайдеров](../../libraries/provider-sdks/overview.ru.md)
-- Hugging Face Transformers
+- [Hugging Face Transformers](../hf-transformers/overview.ru.md)

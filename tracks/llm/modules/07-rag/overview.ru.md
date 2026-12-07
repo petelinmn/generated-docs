@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,rag,retrieval,chunking,reranking,citations,evals]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy lexical retrieval"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # RAG
@@ -109,3 +109,4 @@ Question: How many days for refunds?
 
 - Раньше: [06 · Эмбеддинги](../06-embeddings/overview.ru.md), [01 · Как работают LLM](../01-how-llms-work/overview.ru.md)
 - В треке Claude: [Документы и цитаты](../../../claude/modules/06-documents-and-citations/overview.ru.md)
+- [sentence-transformers](../../libraries/sentence-transformers/overview.ru.md)

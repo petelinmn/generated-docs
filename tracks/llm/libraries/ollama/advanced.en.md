@@ -132,7 +132,7 @@ Use the same embedding model for indexing and searching.
 - [11 · Local models](../../modules/11-local-models/overview.en.md)
 - [06 · Embeddings](../../modules/06-embeddings/overview.en.md)
 - [Provider SDKs](../../libraries/provider-sdks/overview.en.md)
-- Hugging Face Transformers
+- [Hugging Face Transformers](../hf-transformers/overview.en.md)
 
 ## Sources
 

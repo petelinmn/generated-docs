@@ -92,3 +92,4 @@ The vectors here are made up and three-dimensional: real ones have hundreds or t
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [05 · Tool use](../05-tool-use/overview.en.md)
 - In the Claude track: [Documents and citations](../../../claude/modules/06-documents-and-citations/overview.en.md)
 - [Ollama](../../libraries/ollama/overview.en.md)
+- [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)

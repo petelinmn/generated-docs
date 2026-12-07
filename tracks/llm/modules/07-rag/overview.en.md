@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,rag,retrieval,chunking,reranking,citations,evals]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy lexical retrieval"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # RAG
@@ -109,3 +109,4 @@ The simplest lexical search returned `d1` and `d2`; for a query with no matches 
 
 - Before: [06 · Embeddings](../06-embeddings/overview.en.md), [01 · How LLMs work](../01-how-llms-work/overview.en.md)
 - In the Claude track: [Documents and citations](../../../claude/modules/06-documents-and-citations/overview.en.md)
+- [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)

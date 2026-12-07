@@ -92,3 +92,4 @@ scaled vector same score: 1.0
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [05 · Tool use](../05-tool-use/overview.ru.md)
 - В треке Claude: [Документы и цитаты](../../../claude/modules/06-documents-and-citations/overview.ru.md)
 - [Ollama](../../libraries/ollama/overview.ru.md)
+- [sentence-transformers](../../libraries/sentence-transformers/overview.ru.md)
