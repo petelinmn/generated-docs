@@ -100,3 +100,4 @@ starsChange 4
 - [03 · Сигналы](../../modules/03-signals/overview.ru.md)
 - [02 · Шаблоны](../../modules/02-templates/overview.ru.md)
 - [Пропсы и композиция в React](../../../react/modules/02-props-and-composition/overview.ru.md)
+- [Angular: внедрение зависимостей](../05-dependency-injection/overview.ru.md)

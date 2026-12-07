@@ -115,3 +115,4 @@ All examples were run on C# (.NET 11, `Microsoft.Extensions.DependencyInjection`
 - In Python: [the Python track](../../../python/overview.en.md)
 - [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)
 - [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)
+- [Angular dependency injection](../../../angular/modules/05-dependency-injection/overview.en.md)

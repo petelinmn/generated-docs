@@ -115,3 +115,4 @@ smtp -> a@x.io
 - В Python: [трек Python](../../../python/overview.ru.md)
 - [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)
 - [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)
+- [Angular: внедрение зависимостей](../../../angular/modules/05-dependency-injection/overview.ru.md)

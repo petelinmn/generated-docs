@@ -100,3 +100,4 @@ starsChange 4
 - [03 · Signals](../../modules/03-signals/overview.en.md)
 - [02 · Templates](../../modules/02-templates/overview.en.md)
 - [Props and composition in React](../../../react/modules/02-props-and-composition/overview.en.md)
+- [Angular dependency injection](../05-dependency-injection/overview.en.md)

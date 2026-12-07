@@ -78,3 +78,4 @@ console.log(total());
 - [RxJS: Subject и разделение потока](../../../rxjs/modules/07-subjects-and-sharing/overview.ru.md)
 - [Состояние и события в React](../../../react/modules/03-state-and-events/overview.ru.md)
 - [Angular: взаимодействие компонентов](../04-component-interaction/overview.ru.md)
+- [Angular: внедрение зависимостей](../05-dependency-injection/overview.ru.md)

@@ -78,3 +78,4 @@ console.log(total());
 - [RxJS: Subjects and sharing](../../../rxjs/modules/07-subjects-and-sharing/overview.en.md)
 - [State and events in React](../../../react/modules/03-state-and-events/overview.en.md)
 - [Angular component interaction](../04-component-interaction/overview.en.md)
+- [Angular dependency injection](../05-dependency-injection/overview.en.md)
