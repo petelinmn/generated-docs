@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, smart-pointers, reference-counting, interior-mutability]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 11 · Умные указатели
@@ -78,3 +78,4 @@ fn main() {
 - [09 · Времена жизни](../../modules/09-lifetimes/overview.ru.md)
 - [Память и GC в C#](../../../csharp/modules/12-memory-and-gc/overview.ru.md)
 - [Память и GC в Go](../../../golang/modules/15-memory-and-gc/overview.ru.md)
+- [Многопоточность в Rust](../12-concurrency/overview.ru.md)

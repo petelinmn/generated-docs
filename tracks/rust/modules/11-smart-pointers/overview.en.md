@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, smart-pointers, reference-counting, interior-mutability]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 11 · Smart pointers
@@ -78,3 +78,4 @@ fn main() {
 - [09 · Lifetimes](../../modules/09-lifetimes/overview.en.md)
 - [C# memory and GC](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [Go memory and GC](../../../golang/modules/15-memory-and-gc/overview.en.md)
+- [Rust concurrency](../12-concurrency/overview.en.md)

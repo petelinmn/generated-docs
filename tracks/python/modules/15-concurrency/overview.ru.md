@@ -80,3 +80,4 @@ print(results, f"{time.perf_counter() - start:.1f}s")     # ~0.3, not 1.5
 - Дальше: [16 · Упаковка и публикация](../16-packaging/overview.ru.md), [18 · Производительность](../18-performance/overview.ru.md)
 - Аналоги: [C#: многопоточность](../../../csharp/modules/18-concurrency/overview.ru.md), [C#: примитивы синхронизации](../../../csharp/modules/18a-synchronization-primitives/overview.ru.md), [JavaScript: цикл событий и конкурентность](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
+- [Многопоточность в Rust](../../../rust/modules/12-concurrency/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, closures, iterators, functional]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 10 · Замыкания и итераторы
@@ -87,3 +87,4 @@ Some("banana")
 - [09 · Времена жизни](../../modules/09-lifetimes/overview.ru.md)
 - [LINQ](../../../csharp/modules/07-linq/overview.ru.md)
 - [Итераторы и генераторы в Python](../../../python/modules/07-iterators-and-generators/overview.ru.md)
+- [Многопоточность в Rust](../12-concurrency/overview.ru.md)
