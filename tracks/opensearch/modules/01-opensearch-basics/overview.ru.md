@@ -10,7 +10,7 @@ tags: [opensearch, index, document, shard, replica, refresh, bulk, optimistic-co
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Основы OpenSearch
@@ -67,3 +67,4 @@ print(client.search(index="products", body={"query": {"match": {"name": "mug"}}}
 - [07 · Кластер и шарды](../07-cluster-and-shards/overview.ru.md)
 - [System design: выбор хранилища](../../../system-design/modules/04-data-storage/overview.ru.md)
 - [JSON в PostgreSQL](../../../postgresql/modules/08-json-and-operators/overview.ru.md)
+- [Библиотека opensearch-py](../../libraries/opensearch-py/overview.ru.md)

@@ -64,3 +64,4 @@ Initial loads, mapping changes, time-based indexes (logs, events).
 - [08 · Index lifecycle](../08-index-lifecycle/overview.en.md)
 - [Module 10: performance](../../modules/10-performance/overview.en.md)
 - [Module 13: ingest pipelines](../../modules/13-ingest-pipelines/overview.en.md)
+- [Library: opensearch-py](../../libraries/opensearch-py/overview.en.md)

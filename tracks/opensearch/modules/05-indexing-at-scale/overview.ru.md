@@ -64,3 +64,4 @@ client.indices.update_aliases(body={"actions": [
 - [08 · Жизненный цикл индексов](../08-index-lifecycle/overview.ru.md)
 - [Модуль 10: производительность](../../modules/10-performance/overview.ru.md)
 - [Модуль 13: приём данных](../../modules/13-ingest-pipelines/overview.ru.md)
+- [Библиотека opensearch-py](../../libraries/opensearch-py/overview.ru.md)
