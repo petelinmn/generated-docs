@@ -89,3 +89,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - Prerequisites: [07 · Dependency injection](../07-dependency-injection/overview.en.md), [10 · Architectural patterns](../10-architectural-patterns/overview.en.md), [13 · Patterns and language idioms](../13-patterns-and-language-idioms/overview.en.md)
 - In C#: [Unit testing](../../../csharp/modules/16-testing-unit/overview.en.md)
 - [Testing in Go](../../../golang/modules/07-testing/overview.en.md)
+- [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)

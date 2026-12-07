@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [architecture, clean-architecture, ddd, cqrs, vertical-slices, hexagonal-architecture, architecture-tests]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Application architecture
@@ -80,3 +80,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [Software design: data access patterns](../../../software-design/modules/09-data-access-patterns/overview.en.md) — Repository, Unit of Work, Service Layer, DTO
 - Software design: [10 · Architectural patterns](../../../software-design/modules/10-architectural-patterns/overview.en.md)
 - Software design: [11 · Domain-driven design](../../../software-design/modules/11-domain-driven-design/overview.en.md)
+- [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)

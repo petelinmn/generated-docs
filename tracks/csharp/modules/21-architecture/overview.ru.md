@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [architecture, clean-architecture, ddd, cqrs, vertical-slices, hexagonal-architecture, architecture-tests]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Архитектура приложений
@@ -80,3 +80,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [Проектирование ПО: паттерны доступа к данным](../../../software-design/modules/09-data-access-patterns/overview.ru.md) — Repository, Unit of Work, Service Layer, DTO
 - Проектирование ПО: [10 · Архитектурные шаблоны](../../../software-design/modules/10-architectural-patterns/overview.ru.md)
 - Проектирование ПО: [11 · Предметно-ориентированное проектирование](../../../software-design/modules/11-domain-driven-design/overview.ru.md)
+- [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)

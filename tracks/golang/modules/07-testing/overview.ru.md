@@ -90,3 +90,4 @@ ok      learn    0.453s
 - [Горутины и каналы Go](../09-goroutines-and-channels/overview.ru.md)
 - [Синхронизация и context в Go](../10-synchronization-and-context/overview.ru.md)
 - [Производительность и профилирование Go](../17-performance-and-profiling/overview.ru.md)
+- [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)

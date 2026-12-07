@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dependency-injection,inversion-of-control,ioc-container,composition-root,service-locator,lifetimes]
 versions: "C# 15 (.NET 11, Microsoft.Extensions.DependencyInjection 11.0.0); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Dependency injection and inversion of control
@@ -113,3 +113,4 @@ All examples were run on C# (.NET 11, `Microsoft.Extensions.DependencyInjection`
 - Analogs: [12 · Anti-patterns](../12-anti-patterns/overview.en.md) (Service Locator)
 - In C#: [Dependency injection, configuration, logging](../../../csharp/modules/13-di-config-logging/overview.en.md), [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)
+- [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)

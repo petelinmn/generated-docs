@@ -90,3 +90,4 @@ ok      learn    0.453s
 - [Go goroutines and channels](../09-goroutines-and-channels/overview.en.md)
 - [Go synchronization and context](../10-synchronization-and-context/overview.en.md)
 - [Go performance and profiling](../17-performance-and-profiling/overview.en.md)
+- [Go design and idioms](../19-design-and-idioms/overview.en.md)

@@ -95,3 +95,4 @@ second task failed
 - [The .NET platform](../../../csharp/modules/01-dotnet-platform/overview.en.md)
 - [Python packaging](../../../python/modules/16-packaging/overview.en.md)
 - [Go logging and configuration](../14-logging-and-configuration/overview.en.md)
+- [Go design and idioms](../19-design-and-idioms/overview.en.md)

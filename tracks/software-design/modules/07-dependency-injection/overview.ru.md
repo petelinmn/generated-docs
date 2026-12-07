@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dependency-injection,inversion-of-control,ioc-container,composition-root,service-locator,lifetimes]
 versions: "C# 15 (.NET 11, Microsoft.Extensions.DependencyInjection 11.0.0); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Внедрение зависимостей и инверсия управления
@@ -113,3 +113,4 @@ smtp -> a@x.io
 - Аналоги: [12 · Антипаттерны](../12-anti-patterns/overview.ru.md) (Service Locator)
 - В C#: [Внедрение зависимостей, конфигурация, логирование](../../../csharp/modules/13-di-config-logging/overview.ru.md), [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)
+- [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)

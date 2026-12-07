@@ -100,3 +100,4 @@ func main() {
 - [Go generics and iterators](../08-generics-and-iterators/overview.en.md)
 - [Go I/O and encoding](../11-io-and-encoding/overview.en.md)
 - [Go reflection, unsafe and code generation](../18-reflection-unsafe-and-codegen/overview.en.md)
+- [Go design and idioms](../19-design-and-idioms/overview.en.md)

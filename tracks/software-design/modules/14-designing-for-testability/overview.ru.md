@@ -89,3 +89,4 @@ good afternoon
 - Пререквизиты: [07 · Внедрение зависимостей](../07-dependency-injection/overview.ru.md), [10 · Архитектурные шаблоны](../10-architectural-patterns/overview.ru.md), [13 · Паттерны и идиомы языков](../13-patterns-and-language-idioms/overview.ru.md)
 - В C#: [Модульное тестирование](../../../csharp/modules/16-testing-unit/overview.ru.md)
 - [Тестирование в Go](../../../golang/modules/07-testing/overview.ru.md)
+- [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)

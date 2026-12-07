@@ -99,3 +99,4 @@ error: port 70000 out of range
 - [Исключения в Python](../../../python/modules/06-exceptions-and-context-managers/overview.ru.md)
 - [Тестирование в Go](../07-testing/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../11-io-and-encoding/overview.ru.md)
+- [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)
