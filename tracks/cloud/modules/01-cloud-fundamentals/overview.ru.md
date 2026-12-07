@@ -70,3 +70,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Облака: сети](../05-networking/overview.ru.md)
 - [Облака: инфраструктура как код](../10-infrastructure-as-code/overview.ru.md)
 - [Облака: надёжность и восстановление](../13-reliability-and-disaster-recovery/overview.ru.md)
+- [Облака: стоимость](../15-cost-management/overview.ru.md)

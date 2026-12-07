@@ -93,3 +93,4 @@ web    1/1     Running   0          20s
 - [Zero-downtime deployment](../../recipes/zero-downtime-deploy/overview.en.md)
 - [Cloud: compute](../../../cloud/modules/03-compute/overview.en.md)
 - [Cloud: containers in Azure](../../../cloud/modules/09-containers/overview.en.md)
+- [Cloud: cost management](../../../cloud/modules/15-cost-management/overview.en.md)

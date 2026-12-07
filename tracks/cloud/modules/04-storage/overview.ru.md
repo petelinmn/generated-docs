@@ -71,3 +71,4 @@ await container.GetBlobClient("a.txt").UploadAsync(BinaryData.FromString("hello"
 - [Облака: базы данных](../06-databases/overview.ru.md)
 - [Облака: обмен сообщениями](../07-messaging/overview.ru.md)
 - [Облака: надёжность и восстановление](../13-reliability-and-disaster-recovery/overview.ru.md)
+- [Облака: стоимость](../15-cost-management/overview.ru.md)

@@ -68,3 +68,4 @@ AppRequests
 - [Наблюдаемость в Kubernetes](../../../kubernetes/modules/16-observability/overview.ru.md)
 - [08 · Serverless](../../modules/08-serverless/overview.ru.md)
 - [Облака: надёжность и восстановление](../13-reliability-and-disaster-recovery/overview.ru.md)
+- [Облака: стоимость](../15-cost-management/overview.ru.md)

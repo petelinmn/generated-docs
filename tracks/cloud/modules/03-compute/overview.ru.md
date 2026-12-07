@@ -69,3 +69,4 @@ $ az webapp deployment slot swap --resource-group learn --name shop --slot stagi
 - [Облака: сети](../05-networking/overview.ru.md)
 - [Облака: serverless](../08-serverless/overview.ru.md)
 - [Облака: контейнеры в Azure](../09-containers/overview.ru.md)
+- [Облака: стоимость](../15-cost-management/overview.ru.md)

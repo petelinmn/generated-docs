@@ -71,3 +71,4 @@ await container.GetBlobClient("a.txt").UploadAsync(BinaryData.FromString("hello"
 - [Cloud: databases](../06-databases/overview.en.md)
 - [Cloud: messaging](../07-messaging/overview.en.md)
 - [Cloud: reliability and disaster recovery](../13-reliability-and-disaster-recovery/overview.en.md)
+- [Cloud: cost management](../15-cost-management/overview.en.md)

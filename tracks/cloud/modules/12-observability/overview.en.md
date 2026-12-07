@@ -68,3 +68,4 @@ AppRequests
 - [Kubernetes observability](../../../kubernetes/modules/16-observability/overview.en.md)
 - [08 · Serverless](../../modules/08-serverless/overview.en.md)
 - [Cloud: reliability and disaster recovery](../13-reliability-and-disaster-recovery/overview.en.md)
+- [Cloud: cost management](../15-cost-management/overview.en.md)

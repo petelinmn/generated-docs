@@ -69,3 +69,4 @@ $ az webapp deployment slot swap --resource-group learn --name shop --slot stagi
 - [Cloud: networking](../05-networking/overview.en.md)
 - [Cloud: serverless](../08-serverless/overview.en.md)
 - [Cloud: containers in Azure](../09-containers/overview.en.md)
+- [Cloud: cost management](../15-cost-management/overview.en.md)
