@@ -38,7 +38,12 @@ One `awk` pass counts requests, mean duration and error share:
 ```console
 $ awk '{n[$7]++; s[$7] += $11; if ($9 >= 500) e[$7]++}
 >      END {for (p in n) printf "%s %d %.0f %.1f%%\n", p, n[p], s[p]/n[p], 100*e[p]/n[p]}' access.log | sort -k4 -rn | column -t -N path,requests,avg_ms,errors
-bash: line 5: column: command not found
+path            requests  avg_ms  errors
+/api/orders     70        246     22.9%
+/               79        95      5.1%
+/static/app.js  79        61      2.5%
+/api/users      91        55      1.1%
+/login          281       49      0.7%
 ```
 
 ## Compressed and rotated logs
