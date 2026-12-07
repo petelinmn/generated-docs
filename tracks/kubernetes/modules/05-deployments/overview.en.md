@@ -96,3 +96,4 @@ deployment "web" successfully rolled out
 - Docker counterpart: [Docker · 06 Docker Compose](../../../docker/modules/06-compose/overview.en.md)
 - Restarting services on one host: [Linux: systemd](../../../linux/modules/11-systemd/overview.en.md)
 - Rollout strategies in CI/CD: [CI/CD: deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
+- [Zero-downtime deployment](../../recipes/zero-downtime-deploy/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [probes, liveness-probe, readiness-probe, startup-probe, resources, requests, limits, qos, cgroups, cpu-throttling, oomkilled]
 versions: "Kubernetes 1.37.0 (kind v0.34, cgroup v2), kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Probes и ресурсы
@@ -90,3 +90,4 @@ web    1/1     Running   0          20s
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - [Доступность и SLO](../../../system-design/modules/01-design-process/overview.ru.md)
 - Аналог в Docker: [Docker · 09 Compose на практике (healthcheck)](../../../docker/modules/09-compose-in-practice/overview.ru.md)
+- [Деплой без простоя](../../recipes/zero-downtime-deploy/overview.ru.md)

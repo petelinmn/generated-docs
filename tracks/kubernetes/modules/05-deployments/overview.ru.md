@@ -96,3 +96,4 @@ deployment "web" successfully rolled out
 - Аналог в Docker: [Docker · 06 Docker Compose](../../../docker/modules/06-compose/overview.ru.md)
 - Перезапуск служб на одном хосте: [Linux: systemd](../../../linux/modules/11-systemd/overview.ru.md)
 - Стратегии выкладки в CI/CD: [CI/CD: стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
+- [Деплой без простоя](../../recipes/zero-downtime-deploy/overview.ru.md)
