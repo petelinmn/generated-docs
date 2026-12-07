@@ -94,3 +94,4 @@ web    1/1     Running   0          20s
 - [Cloud: compute](../../../cloud/modules/03-compute/overview.en.md)
 - [Cloud: containers in Azure](../../../cloud/modules/09-containers/overview.en.md)
 - [Cloud: cost management](../../../cloud/modules/15-cost-management/overview.en.md)
+- [Go memory and garbage collector](../../../golang/modules/15-memory-and-gc/overview.en.md)

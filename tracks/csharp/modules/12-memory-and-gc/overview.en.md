@@ -82,3 +82,4 @@ The result is `["body end", "dispose b", "dispose a", "after block"]` — the re
 - Recipes and libraries: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.en.md)
 - [Files and streams](../12b-files-and-streams/overview.en.md)
 - Python analogue: [Data model and internals](../../../python/modules/17-data-model-internals/overview.en.md)
+- [Go memory and garbage collector](../../../golang/modules/15-memory-and-gc/overview.en.md)

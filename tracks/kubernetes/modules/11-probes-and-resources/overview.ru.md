@@ -94,3 +94,4 @@ web    1/1     Running   0          20s
 - [Облака: вычисления](../../../cloud/modules/03-compute/overview.ru.md)
 - [Облака: контейнеры в Azure](../../../cloud/modules/09-containers/overview.ru.md)
 - [Облака: стоимость](../../../cloud/modules/15-cost-management/overview.ru.md)
+- [Память и сборщик мусора в Go](../../../golang/modules/15-memory-and-gc/overview.ru.md)

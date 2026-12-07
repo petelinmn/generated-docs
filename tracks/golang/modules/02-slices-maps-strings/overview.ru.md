@@ -91,3 +91,4 @@ kiwi: 0, present: false
 - [Функции, структуры, методы в Go](../03-functions-structs-methods/overview.ru.md)
 - [Дженерики и итераторы Go](../08-generics-and-iterators/overview.ru.md)
 - [Горутины и каналы Go](../09-goroutines-and-channels/overview.ru.md)
+- [Память и сборщик мусора в Go](../15-memory-and-gc/overview.ru.md)
