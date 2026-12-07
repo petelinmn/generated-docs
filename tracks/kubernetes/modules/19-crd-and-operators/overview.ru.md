@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [crd, custom-resource, operator, controller, reconcile, cel, status-subresource, owner-reference, cert-manager]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1, cert-manager v1.21.3, Helm 4.3"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # CRD и операторы
@@ -98,3 +98,4 @@ $ kubectl -n learn-19 get widget w1 -o jsonpath='{.spec}'
 - Проверка объектов: [17 · Безопасность](../17-security/overview.ru.md)
 - Дальше: [20 · GitOps](../20-gitops/overview.ru.md) (Argo CD сам является оператором со своими CRD)
 - Аналоги в других треках: [C# фоновые задачи](../../../csharp/recipes/background-jobs/overview.ru.md) — цикл «наблюдать и сверять» в обычном приложении
+- [cert-manager](../../tools/cert-manager/overview.ru.md)

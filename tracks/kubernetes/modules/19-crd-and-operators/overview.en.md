@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [crd, custom-resource, operator, controller, reconcile, cel, status-subresource, owner-reference, cert-manager]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1, cert-manager v1.21.3, Helm 4.3"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # CRDs and operators
@@ -98,3 +98,4 @@ The `replicas` field was not set and got the default value from the schema.
 - Object validation: [17 · Security](../17-security/overview.en.md)
 - Next: [20 · GitOps](../20-gitops/overview.en.md) (Argo CD is itself an operator with its own CRDs)
 - In other tracks: [C# background jobs](../../../csharp/recipes/background-jobs/overview.en.md) — the "watch and reconcile" loop in an ordinary application
+- [cert-manager](../../tools/cert-manager/overview.en.md)
