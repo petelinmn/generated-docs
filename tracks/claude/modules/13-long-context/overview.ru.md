@@ -10,7 +10,7 @@ tags: [claude, context-window, compaction, context-editing, token-counting]
 versions: "Claude 5.5 family; anthropic 2.14.0; beta compact-2026-09-04, compact-2026-01-12, context-management-2025-06-27; Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Компактизация и длинный контекст
@@ -67,3 +67,4 @@ def compact(client, history, model="claude-opus-5-5", system=None):
 - [10 · CLAUDE.md и память](../10-memory/overview.ru.md)
 - [12 · Агенты](../12-agents/overview.ru.md)
 - [14 · Batch, evals и надёжность](../14-evals/overview.ru.md)
+- [Рецепт: чат с историей](../../recipes/chat-with-history/overview.ru.md)

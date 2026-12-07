@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, prompt-caching, cache-control, cost-optimization, latency, cache-diagnostics]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Prompt caching
@@ -90,3 +90,4 @@ print(u.input_tokens, u.cache_creation_input_tokens, u.cache_read_input_tokens)
 - [15 · Observability](../15-observability/overview.ru.md)
 - [17 · Развёртывание и production](../17-production/overview.ru.md)
 - [Кэширование в system design](../../../system-design/modules/03-caching/overview.ru.md)
+- [Рецепт: чат с историей](../../recipes/chat-with-history/overview.ru.md)

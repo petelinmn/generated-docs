@@ -10,7 +10,7 @@ tags: [claude, context-window, compaction, context-editing, token-counting]
 versions: "Claude 5.5 family; anthropic 2.14.0; beta compact-2026-09-04, compact-2026-01-12, context-management-2025-06-27; Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Compaction and long context
@@ -67,3 +67,4 @@ Long dialogues and agent tasks. A short request needs none of it.
 - [10 · CLAUDE.md and memory](../10-memory/overview.en.md)
 - [12 · Agents](../12-agents/overview.en.md)
 - [14 · Batch, evals and reliability](../14-evals/overview.en.md)
+- [Recipe: chat with history](../../recipes/chat-with-history/overview.en.md)

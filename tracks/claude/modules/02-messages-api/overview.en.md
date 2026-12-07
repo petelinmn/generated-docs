@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, messages-api, streaming, stop-reason, anthropic-sdk, api-errors]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Messages API
@@ -91,3 +91,4 @@ The output came from a local mock server (see the "How the code was checked" sec
 - Analogues in other tracks: [LLM](../../../llm/overview.en.md), [Python](../../../python/overview.en.md) (SDK examples), [JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.en.md) (asynchronous clients and `fetch`)
 - [17 · Deployment and production](../17-production/overview.en.md)
 - [Anthropic SDK](../../libraries/anthropic-sdk/overview.en.md)
+- [Recipe: chat with history](../../recipes/chat-with-history/overview.en.md)

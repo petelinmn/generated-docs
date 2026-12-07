@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, prompt-caching, cache-control, cost-optimization, latency, cache-diagnostics]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Prompt caching
@@ -90,3 +90,4 @@ The output came from a local mock server (see "How the code was checked" in the 
 - [15 · Observability](../15-observability/overview.en.md)
 - [17 · Deployment and production](../17-production/overview.en.md)
 - [Caching in system design](../../../system-design/modules/03-caching/overview.en.md)
+- [Recipe: chat with history](../../recipes/chat-with-history/overview.en.md)
