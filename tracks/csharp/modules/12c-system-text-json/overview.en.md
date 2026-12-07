@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # System.Text.Json
@@ -55,3 +55,4 @@ string json = JsonSerializer.Serialize(new { Id = 1 }, JsonSerializerOptions.Web
 
 - Prerequisites: [records](../05-interfaces-structs-records/overview.en.md)
 - Alongside: [Minimal API](../14-aspnet-core-minimal-api/overview.en.md), [source generators](../20-reflection-and-source-generators/overview.en.md), [Refit](../../libraries/refit/overview.en.md)
+- [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)

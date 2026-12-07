@@ -57,3 +57,4 @@ string text = await File.ReadAllTextAsync("note.txt");
 - Prerequisites: [memory and GC](../12-memory-and-gc/overview.en.md), [async/await](../10-async-await/overview.en.md)
 - Alongside: [Span and Memory](../12a-span-and-memory/overview.en.md), [file upload](../../recipes/file-upload/overview.en.md)
 - Python analogue: [Files and I/O](../../../python/modules/11-files-and-io/overview.en.md)
+- [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)

@@ -82,3 +82,4 @@ True 8081
 - Раньше: [10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md)
 - Дальше: [12 · Тестирование с pytest](../12-testing-pytest/overview.ru.md)
 - Аналоги: [C#: файлы и потоки](../../../csharp/modules/12b-files-and-streams/overview.ru.md), [JavaScript: файлы, потоки и процессы в Node.js](../../../javascript/modules/16-nodejs-files-streams-processes/overview.ru.md)
+- [Ввод-вывод и кодирование в Go](../../../golang/modules/11-io-and-encoding/overview.ru.md)

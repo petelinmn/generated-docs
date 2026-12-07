@@ -98,3 +98,4 @@ error: port 70000 out of range
 - [C# exceptions](../../../csharp/modules/08-exceptions/overview.en.md)
 - [Python exceptions](../../../python/modules/06-exceptions-and-context-managers/overview.en.md)
 - [Testing in Go](../07-testing/overview.en.md)
+- [Go I/O and encoding](../11-io-and-encoding/overview.en.md)

@@ -98,3 +98,4 @@ func main() {
 - [Ошибки в Go](../05-errors/overview.ru.md)
 - [Тестирование в Go](../07-testing/overview.ru.md)
 - [Дженерики и итераторы Go](../08-generics-and-iterators/overview.ru.md)
+- [Ввод-вывод и кодирование в Go](../11-io-and-encoding/overview.ru.md)

@@ -98,3 +98,4 @@ func main() {
 - [Go errors](../05-errors/overview.en.md)
 - [Testing in Go](../07-testing/overview.en.md)
 - [Go generics and iterators](../08-generics-and-iterators/overview.en.md)
+- [Go I/O and encoding](../11-io-and-encoding/overview.en.md)
