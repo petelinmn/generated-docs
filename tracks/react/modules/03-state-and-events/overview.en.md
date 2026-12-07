@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, state, use-state, events, hooks]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-07
 ---
 
 # State and events
@@ -69,3 +69,4 @@ function Counter() {
 - [06 · Effects](../06-effects/overview.en.md)
 - [08 · Context and reducers](../08-context-and-reducers/overview.en.md)
 - [MobX](../../libraries/mobx/overview.en.md)
+- [Angular signals](../../../angular/modules/03-signals/overview.en.md)

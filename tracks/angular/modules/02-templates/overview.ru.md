@@ -96,3 +96,4 @@ console.log(html(fixture));
 - [01 · Основы и CLI](../../modules/01-basics-and-cli/overview.ru.md)
 - [DOM и события](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - [JSX и компоненты в React](../../../react/modules/01-components-and-jsx/overview.ru.md)
+- [Angular: сигналы](../03-signals/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, state, use-state, events, hooks]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-07
 ---
 
 # Состояние и события
@@ -69,3 +69,4 @@ function Counter() {
 - [06 · Эффекты](../06-effects/overview.ru.md)
 - [08 · Context и редьюсеры](../08-context-and-reducers/overview.ru.md)
 - [MobX](../../libraries/mobx/overview.ru.md)
+- [Angular: сигналы](../../../angular/modules/03-signals/overview.ru.md)

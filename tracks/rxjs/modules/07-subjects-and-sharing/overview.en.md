@@ -79,3 +79,4 @@ value: dark
 - [Closures](../../../javascript/modules/10-closures-and-functional/overview.en.md)
 - [RxJS error handling](../08-error-handling/overview.en.md)
 - [RxJS patterns and pitfalls](../12-patterns-and-pitfalls/overview.en.md)
+- [Angular signals](../../../angular/modules/03-signals/overview.en.md)
