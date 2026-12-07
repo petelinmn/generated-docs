@@ -901,3 +901,33 @@
 - [ ] 15-cost-management
 - [ ] 16-governance
 - [ ] 17-multicloud-and-migration
+
+## golang
+
+### Часть 1. Основы
+
+- [ ] 01-basics-and-toolchain
+- [ ] 02-slices-maps-strings
+- [ ] 03-functions-structs-methods
+- [ ] 04-interfaces
+- [ ] 05-errors
+- [ ] 06-packages-and-modules
+- [ ] 07-testing
+
+### Часть 2. Продвинутые темы
+
+- [ ] 08-generics-and-iterators
+- [ ] 09-goroutines-and-channels
+- [ ] 10-synchronization-and-context
+- [ ] 11-io-and-encoding
+- [ ] 12-http-services
+- [ ] 13-databases
+- [ ] 14-logging-and-configuration
+
+### Часть 3. Темы для опытных
+
+- [ ] 15-memory-and-gc
+- [ ] 16-scheduler-and-memory-model
+- [ ] 17-performance-and-profiling
+- [ ] 18-reflection-unsafe-and-codegen
+- [ ] 19-design-and-idioms

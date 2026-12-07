@@ -10,6 +10,7 @@
 |---|---|
 | [C# / .NET](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность |
 | [Python](tracks/python/overview.ru.md) | язык, типизация, asyncio, pytest, FastAPI, работа с данными |
+| [Go](tracks/golang/overview.ru.md) | типы и интерфейсы, ошибки, горутины и каналы, HTTP-сервисы, память и профилирование |
 | [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер |
 | [TypeScript](tracks/typescript/overview.ru.md) | система типов, дженерики, условные типы, конфигурация, vitest |
 | [React](tracks/react/overview.ru.md) | компоненты, JSX, состояние, хуки, производительность, тестирование |
