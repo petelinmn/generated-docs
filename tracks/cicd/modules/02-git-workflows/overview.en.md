@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - CI in a monorepo: [17 · Performance and monorepos](../17-performance-and-monorepos/overview.en.md)
 - [pre-commit](../../tools/pre-commit/overview.en.md)
 - [GitHub CLI (gh)](../../tools/gh/overview.en.md)
+- [Automated releases](../../recipes/automated-releases/overview.en.md)

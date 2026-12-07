@@ -109,3 +109,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [15 · Supply chain](../15-supply-chain/overview.en.md) — signed releases
 - [GitHub CLI (gh)](../../tools/gh/overview.en.md)
 - [Docker image to GHCR](../../recipes/docker-image-to-ghcr/overview.en.md)
+- [Automated releases](../../recipes/automated-releases/overview.en.md)

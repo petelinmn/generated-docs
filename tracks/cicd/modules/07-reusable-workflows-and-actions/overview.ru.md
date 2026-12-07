@@ -87,3 +87,4 @@ jobs:
 - Docker-образы для Docker actions: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md)
 - Переиспользование в GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.ru.md)
 - [CI для .NET-приложения](../../recipes/ci-for-dotnet-app/overview.ru.md)
+- [Автоматические релизы](../../recipes/automated-releases/overview.ru.md)

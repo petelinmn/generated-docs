@@ -87,3 +87,4 @@ Details are in the [basic theory](basics.en.md).
 - Docker images for Docker actions: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md)
 - Reuse in GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)
 - [CI for a .NET application](../../recipes/ci-for-dotnet-app/overview.en.md)
+- [Automated releases](../../recipes/automated-releases/overview.en.md)

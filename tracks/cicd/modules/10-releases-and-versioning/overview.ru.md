@@ -109,3 +109,4 @@ jobs:
 - Дальше: [15 · Цепочка поставок](../15-supply-chain/overview.ru.md) — подписанные релизы
 - [GitHub CLI (gh)](../../tools/gh/overview.ru.md)
 - [Образ Docker в GHCR](../../recipes/docker-image-to-ghcr/overview.ru.md)
+- [Автоматические релизы](../../recipes/automated-releases/overview.ru.md)
