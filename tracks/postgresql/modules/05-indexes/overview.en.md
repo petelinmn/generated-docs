@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Indexes
@@ -93,3 +93,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [PostgreSQL partitioning](../10-partitioning/overview.en.md)
 - [Recipe: pagination](../../recipes/pagination/overview.en.md)
 - [MSSQL: indexes](../../../mssql/modules/05-indexes/overview.en.md)
+- [pgvector](../../../llm/libraries/pgvector/overview.en.md) — indexes for vector search
