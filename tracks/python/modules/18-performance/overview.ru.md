@@ -76,3 +76,4 @@ set lookup faster than list: True
 - Аналоги: [C#: производительность](../../../csharp/modules/19-performance/overview.ru.md)
 - Аналог в JavaScript: [Производительность и память](../../../javascript/modules/19-performance-and-memory/overview.ru.md)
 - [Производительность и профилирование Go](../../../golang/modules/17-performance-and-profiling/overview.ru.md)
+- [Производительность и память в Rust](../../../rust/modules/19-performance-and-memory/overview.ru.md)

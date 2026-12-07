@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, unsafe, ffi, raw-pointers, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 18 · Unsafe and FFI
@@ -90,3 +90,4 @@ fn main() {
 - [12 · Concurrency](../../modules/12-concurrency/overview.en.md)
 - [Span and Memory](../../../csharp/modules/12a-span-and-memory/overview.en.md)
 - [Go reflection, unsafe and codegen](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.en.md)
+- [Rust performance and memory](../19-performance-and-memory/overview.en.md)

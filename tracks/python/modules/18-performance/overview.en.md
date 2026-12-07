@@ -76,3 +76,4 @@ set lookup faster than list: True
 - Analogues: [C#: performance](../../../csharp/modules/19-performance/overview.en.md)
 - JavaScript analogue: [Performance and memory](../../../javascript/modules/19-performance-and-memory/overview.en.md)
 - [Go performance and profiling](../../../golang/modules/17-performance-and-profiling/overview.en.md)
+- [Rust performance and memory](../../../rust/modules/19-performance-and-memory/overview.en.md)

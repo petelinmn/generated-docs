@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 17 · Performance and profiling
@@ -114,3 +114,4 @@ BenchmarkJoin/builder/1000-12             56019         20700 ns/op       11328 
 - [16 · Scheduler and memory model](../../modules/16-scheduler-and-memory-model/overview.en.md)
 - [Performance in .NET](../../../csharp/modules/19-performance/overview.en.md)
 - [Python performance](../../../python/modules/18-performance/overview.en.md)
+- [Rust performance and memory](../../../rust/modules/19-performance-and-memory/overview.en.md)

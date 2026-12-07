@@ -77,3 +77,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Recipes and libraries: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.en.md), [Dapper](../../libraries/dapper/overview.en.md), [Mapperly](../../libraries/mapperly/overview.en.md), [Serilog](../../libraries/serilog/overview.en.md), [Spectre.Console](../../libraries/spectre-console/overview.en.md), [Caching](../../recipes/caching/overview.en.md), [File upload](../../recipes/file-upload/overview.en.md), [Pagination and filtering](../../recipes/pagination-filtering/overview.en.md)
 - Python analogue: [Performance](../../../python/modules/18-performance/overview.en.md)
 - [Go performance and profiling](../../../golang/modules/17-performance-and-profiling/overview.en.md)
+- [Rust performance and memory](../../../rust/modules/19-performance-and-memory/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, collections, vector, hashmap, strings, utf-8]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 04 · Collections and strings
@@ -84,3 +84,4 @@ fn main() {
 - [02 · Ownership and borrowing](../../modules/02-ownership-and-borrowing/overview.en.md)
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 - [C# collections](../../../csharp/modules/06-collections-and-generics/overview.en.md)
+- [Rust performance and memory](../19-performance-and-memory/overview.en.md)
