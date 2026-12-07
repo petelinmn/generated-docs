@@ -83,3 +83,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - [Python: управление конфигурацией](../../../python/recipes/config-management/overview.ru.md) — настройки из окружения
 - [Python: настройка логирования](../../../python/recipes/logging-setup/overview.ru.md)
 - [Облака: секреты и конфигурация](../../../cloud/modules/11-secrets-and-configuration/overview.ru.md)
+- [Логи и конфигурация в Go](../../../golang/modules/14-logging-and-configuration/overview.ru.md)

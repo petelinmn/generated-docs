@@ -106,3 +106,4 @@ GET /nothing -> 404 404 page not found
 - [ASP.NET Core minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md)
 - [FastAPI](../../../python/modules/19-web-fastapi/overview.en.md)
 - [Go databases](../13-databases/overview.en.md)
+- [Go logging and configuration](../14-logging-and-configuration/overview.en.md)

@@ -80,3 +80,4 @@ hello from a static binary
 - Сборка образов в CI: [CI/CD · 08 Контейнеры в CI](../../../cicd/modules/08-containers-in-ci/overview.ru.md)
 - [Минимальный образ](../../recipes/minimal-image/overview.ru.md) — рецепт: slim, alpine, scratch
 - [dive](../../tools/dive/overview.ru.md)
+- [Логи и конфигурация в Go](../../../golang/modules/14-logging-and-configuration/overview.ru.md)

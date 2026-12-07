@@ -75,3 +75,4 @@ using (var span = source.StartActivity("PlaceOrder"))     // null when nobody li
 - [SLI, SLO и оценки нагрузки](../../../system-design/modules/01-design-process/overview.ru.md)
 - [System design: наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
 - [Облака: наблюдаемость](../../../cloud/modules/12-observability/overview.ru.md)
+- [Логи и конфигурация в Go](../../../golang/modules/14-logging-and-configuration/overview.ru.md)

@@ -64,3 +64,4 @@ _orders.Add(1, outcome);
 - [Эксплуатация PostgreSQL](../../../postgresql/modules/14-operations/overview.ru.md)
 - CI/CD: [18 · Метрики и диагностика](../../../cicd/modules/18-metrics-and-troubleshooting/overview.ru.md) — метрики DORA и наблюдаемость конвейера
 - [Облака: наблюдаемость](../../../cloud/modules/12-observability/overview.ru.md)
+- [Логи и конфигурация в Go](../../../golang/modules/14-logging-and-configuration/overview.ru.md)

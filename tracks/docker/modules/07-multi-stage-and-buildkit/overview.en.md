@@ -80,3 +80,4 @@ The two-stage image weighs a fraction of a megabyte against 62.6 MB for the sing
 - Building images in CI: [CI/CD · 08 Containers in CI](../../../cicd/modules/08-containers-in-ci/overview.en.md)
 - [A minimal image](../../recipes/minimal-image/overview.en.md) — recipe: slim, alpine, scratch
 - [dive](../../tools/dive/overview.en.md)
+- [Go logging and configuration](../../../golang/modules/14-logging-and-configuration/overview.en.md)

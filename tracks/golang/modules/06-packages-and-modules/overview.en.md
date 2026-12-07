@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, packages, modules, versioning, workspaces]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 06 · Packages and modules
@@ -94,3 +94,4 @@ second task failed
 - [Python modules and packages](../../../python/modules/04-modules-and-packages/overview.en.md)
 - [The .NET platform](../../../csharp/modules/01-dotnet-platform/overview.en.md)
 - [Python packaging](../../../python/modules/16-packaging/overview.en.md)
+- [Go logging and configuration](../14-logging-and-configuration/overview.en.md)

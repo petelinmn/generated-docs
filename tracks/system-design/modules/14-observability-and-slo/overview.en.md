@@ -64,3 +64,4 @@ _orders.Add(1, outcome);
 - [PostgreSQL operations](../../../postgresql/modules/14-operations/overview.en.md)
 - CI/CD: [18 · Metrics and troubleshooting](../../../cicd/modules/18-metrics-and-troubleshooting/overview.en.md) — DORA metrics and pipeline observability
 - [Cloud: observability](../../../cloud/modules/12-observability/overview.en.md)
+- [Go logging and configuration](../../../golang/modules/14-logging-and-configuration/overview.en.md)
