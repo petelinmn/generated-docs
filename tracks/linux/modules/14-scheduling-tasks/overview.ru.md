@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cron, systemd-timers, at, scheduling]
 versions: "Ubuntu 26.04, systemd"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Планирование задач
@@ -68,3 +68,4 @@ $ wc -l < /lab/tick.log
 - [11 · systemd](../../modules/11-systemd/overview.ru.md)
 - [09 · Скрипты Bash](../../modules/09-bash-scripting/overview.ru.md)
 - [Kubernetes: бэкапы через CronJob](../../../kubernetes/recipes/cronjob-backup/overview.ru.md)
+- [Рецепт: скрипт бэкапа](../../recipes/backup-script/overview.ru.md)

@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [02 · Filesystem](../02-filesystem/overview.en.md), [04 · Files and permissions](../04-files-and-permissions/overview.en.md), [12 · SSH](../12-ssh/overview.en.md)
 - Counterparts: [Docker: volumes and data](../../../docker/modules/04-volumes-and-data/overview.en.md), [Kubernetes: storage](../../../kubernetes/modules/08-storage/overview.en.md)
 - [18 · Boot and kernel](../../modules/18-boot-and-kernel/overview.en.md)
+- [Recipe: a backup script](../../recipes/backup-script/overview.en.md)

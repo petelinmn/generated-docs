@@ -70,3 +70,4 @@ $ df -h /mnt/data | tail -1 | awk '{print $2, $3, $4, $5, $6}'
 - Раньше: [02 · Файловая система](../02-filesystem/overview.ru.md), [04 · Файлы и права](../04-files-and-permissions/overview.ru.md), [12 · SSH](../12-ssh/overview.ru.md)
 - Аналоги: [Docker: тома и данные](../../../docker/modules/04-volumes-and-data/overview.ru.md), [Kubernetes: хранилище](../../../kubernetes/modules/08-storage/overview.ru.md)
 - [18 · Загрузка и ядро](../../modules/18-boot-and-kernel/overview.ru.md)
+- [Рецепт: скрипт бэкапа](../../recipes/backup-script/overview.ru.md)
