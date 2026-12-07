@@ -68,3 +68,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Облака: вычисления](../03-compute/overview.ru.md)
 - [Облака: хранилище](../04-storage/overview.ru.md)
 - [Облака: сети](../05-networking/overview.ru.md)
+- [Облака: инфраструктура как код](../10-infrastructure-as-code/overview.ru.md)

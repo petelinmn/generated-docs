@@ -74,3 +74,4 @@ CI после сборки меняет `newTag` и коммитит — Argo CD
 - Раньше: [11 · Стратегии развёртывания](../11-deployment-strategies/overview.ru.md), [08 · Контейнеры в CI](../08-containers-in-ci/overview.ru.md)
 - Дальше: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md)
 - [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)
+- [Облака: инфраструктура как код](../../../cloud/modules/10-infrastructure-as-code/overview.ru.md)

@@ -74,3 +74,4 @@ After the build CI changes `newTag` and commits — Argo CD or Flux rolls it out
 - Before: [11 · Deployment strategies](../11-deployment-strategies/overview.en.md), [08 · Containers in CI](../08-containers-in-ci/overview.en.md)
 - Next: [14 · Pipeline security](../14-pipeline-security/overview.en.md)
 - [Deploying to Kubernetes](../../recipes/deploy-to-kubernetes/overview.en.md)
+- [Cloud: infrastructure as code](../../../cloud/modules/10-infrastructure-as-code/overview.en.md)

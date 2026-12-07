@@ -79,3 +79,4 @@ Rollback was a success! Happy Helming!
 - CRDs and operators: [19 · CRDs and operators](../19-crd-and-operators/overview.en.md)
 - GitOps and Argo CD: [20 · GitOps](../20-gitops/overview.en.md)
 - CI/CD: [16 · Self-hosted runners](../../../cicd/modules/16-self-hosted-runners/overview.en.md) — Actions Runner Controller is installed with Helm charts
+- [Cloud: infrastructure as code](../../../cloud/modules/10-infrastructure-as-code/overview.en.md)
