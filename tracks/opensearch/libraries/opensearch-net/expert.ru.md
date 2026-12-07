@@ -173,7 +173,7 @@ camelCase.
 - [03 · Поисковые запросы](../../modules/03-search-queries/overview.ru.md)
 - [05 · Индексация в большом объёме](../../modules/05-indexing-at-scale/overview.ru.md)
 - [opensearch-py](../../libraries/opensearch-py/overview.ru.md)
-- C#: внедрение зависимостей
+- [C#: DI, конфигурация и логирование](../../../csharp/modules/13-di-config-logging/overview.ru.md)
 
 ## Источники
 

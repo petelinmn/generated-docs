@@ -119,8 +119,8 @@ Replay selectively and only after the cause is fixed. Ordering relative to newer
 - [03 · Consumers and groups](../../modules/03-consumers-and-groups/overview.en.md)
 - [05 · Delivery semantics](../../modules/05-delivery-semantics/overview.en.md)
 - [confluent-kafka](../../libraries/confluent-kafka/overview.en.md)
-- RabbitMQ: delayed retries
-- System design: retries and timeouts
+- [RabbitMQ: task queue with retries](../../../rabbitmq/recipes/task-queue-with-retries/overview.en.md)
+- [System design: retries and timeouts](../../../system-design/modules/09-reliability-patterns/overview.en.md)
 
 ## Sources
 

@@ -118,8 +118,8 @@ updated: 2026-12-07
 - [03 · Потребители и группы](../../modules/03-consumers-and-groups/overview.ru.md)
 - [05 · Семантика доставки](../../modules/05-delivery-semantics/overview.ru.md)
 - [confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
-- RabbitMQ: отложенные повторы
-- System design: ретраи и таймауты
+- [RabbitMQ: очередь задач с повторами](../../../rabbitmq/recipes/task-queue-with-retries/overview.ru.md)
+- [System design: ретраи и таймауты](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 
 ## Источники
 

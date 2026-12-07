@@ -106,7 +106,6 @@ print("sent")
 
 ```text
 sent
-%4|1796638360.764|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker localhost:9092/1: Broker: Coordinator load in progress: retrying
 ```
 
 ```python
@@ -157,8 +156,8 @@ consumer.close()
 - [03 · Потребители и группы](../../modules/03-consumers-and-groups/overview.ru.md)
 - [05 · Семантика доставки](../../modules/05-delivery-semantics/overview.ru.md)
 - [confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
-- RabbitMQ: отложенные повторы
-- System design: ретраи и таймауты
+- [RabbitMQ: очередь задач с повторами](../../../rabbitmq/recipes/task-queue-with-retries/overview.ru.md)
+- [System design: ретраи и таймауты](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 
 ## Источники
 

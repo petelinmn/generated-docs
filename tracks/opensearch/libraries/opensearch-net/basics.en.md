@@ -113,7 +113,7 @@ The expression `f => f.Title` becomes the field name `title`: renaming the prope
 - [03 · Search queries](../../modules/03-search-queries/overview.en.md)
 - [05 · Indexing at scale](../../modules/05-indexing-at-scale/overview.en.md)
 - [opensearch-py](../../libraries/opensearch-py/overview.en.md)
-- C#: dependency injection
+- [C#: DI, configuration and logging](../../../csharp/modules/13-di-config-logging/overview.en.md)
 
 ## Sources
 
