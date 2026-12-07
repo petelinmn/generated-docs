@@ -35,9 +35,10 @@ offset: 59 position: 26055
 ```console
 $ kafka-dump-log.sh --files /tmp/kafka-logs/events-0/00000000000000000000.timeindex
 Dumping /tmp/kafka-logs/events-0/00000000000000000000.timeindex
-timestamp: 1796637355718 offset: 9
-timestamp: 1796637355719 offset: 469
-timestamp: 1796637355720 offset: 1169
+timestamp: 1796637440477 offset: 9
+timestamp: 1796637440484 offset: 329
+timestamp: 1796637440485 offset: 969
+timestamp: 1796637440486 offset: 1669
 ```
 
 Индекс хранит точку примерно каждые `index.interval.bytes` (по умолчанию 4096): смещение → позиция в файле. Брокер двоичным поиском находит ближайшую точку и читает вперёд. Индекс по времени позволяет начать чтение с заданного момента.
@@ -119,7 +120,7 @@ consumer.close()
 
 ```console
 $ kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic __consumer_offsets --from-beginning --timeout-ms 6000 --formatter org.apache.kafka.tools.consumer.OffsetsMessageFormatter
-{"key":{"type":1,"data":{"group":"billing","topic":"events","partition":0}},"value":{"version":4,"data":{"offset":3000,"leaderEpoch":-1,"metadata":"","commitTimestamp":1796637387886,"topicId":"X628jLuYRU-NxRqsdRrOHg"}}}The consumer rebalance protocol (KIP-848) is production-ready! Set group.protocol=consumer to try it out. See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+{"key":{"type":1,"data":{"group":"billing","topic":"events","partition":0}},"value":{"version":4,"data":{"offset":3000,"leaderEpoch":-1,"metadata":"","commitTimestamp":1796637464056,"topicId":"syet78A1TjCtAYnEGalzUg"}}}
 ```
 
 Партиция этой темы выбирается по хешу `group.id`, а лидер партиции служит координатором группы.

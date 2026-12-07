@@ -119,9 +119,9 @@ updated: 2026-12-07
 ## 8. 🔴 Where does a broker learn of a new topic?
 
 - A) From the metadata log
-- B) Из ZooKeeper
+- B) From ZooKeeper
 - C) From a producer
-- D) Из `__consumer_offsets`
+- D) From `__consumer_offsets`
 
 <details><summary>Answer</summary>
 

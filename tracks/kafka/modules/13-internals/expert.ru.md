@@ -30,14 +30,14 @@ CurrentVoters:          [{"id": 1, "endpoints": ["CONTROLLER://localhost:9093"]}
 CurrentObservers:       []
 ```
 
-Контроллеры образуют Raft-кворум; активный контроллер — его лидер. Брокеры — наблюдатели, которые читают журнал метаданных и держат его состояние в памяти. Для отказоустойчивости нужно 3 или 5 контроллеров.
+Контроллеры образуют Raft-кворум; активный контроллер — его лидер. Отдельные брокеры — наблюдатели (observers), которые читают журнал метаданных и держат его состояние в памяти; здесь узел совмещает обе роли, поэтому список наблюдателей пуст. Для отказоустойчивости нужно 3 или 5 контроллеров.
 
 ## Журнал метаданных
 
 ```console
 $ kafka-dump-log.sh --cluster-metadata-decoder --files /tmp/kafka-logs/__cluster_metadata-0/00000000000000000000.log
-payload: {"type":"TOPIC_RECORD","version":0,"data":{"name":"events","topicId":"X628jLuYRU-NxRqsdRrOHg"}}
-payload: {"type":"PARTITION_RECORD","version":2,"data":{"partitionId":49,"topicId":"_p8oxh6OSPey0ZCoHGoTqg","replicas":[1],"isr":[1],"removingReplicas ...
+payload: {"type":"TOPIC_RECORD","version":0,"data":{"name":"events","topicId":"syet78A1TjCtAYnEGalzUg"}}
+payload: {"type":"PARTITION_RECORD","version":2,"data":{"partitionId":0,"topicId":"syet78A1TjCtAYnEGalzUg","replicas":[1],"isr":[1],"removingReplicas":[],"addingReplicas":[],"leader":1,"lead ...
 ```
 
 Создание темы, смена лидера, изменение настройки — это записи в `__cluster_metadata`. Новый контроллер не перечитывает всё из внешнего хранилища, а уже имеет журнал; снимки (snapshots) ограничивают его размер.
@@ -51,7 +51,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 0 2500
 ```
 
-Файл хранит номер эпохи лидера и смещение, с которого она началась. По эпохам реплика после сбоя понимает, где её журнал разошёлся с лидером, и обрезает хвост. Потребители видят записи только до high watermark — смещения, до которого данные есть на всех репликах из ISR.
+Строки файла: версия формата, число записей, затем пары «эпоха лидера — смещение, с которого она начинается» (здесь 2500, потому что начало журнала подняли через `delete_records`). По эпохам реплика после сбоя понимает, где её журнал разошёлся с лидером, и обрезает хвост. Потребители видят записи только до high watermark — смещения, до которого данные есть на всех репликах из ISR.
 
 ## Почему это быстро
 

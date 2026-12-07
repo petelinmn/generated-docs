@@ -30,14 +30,14 @@ CurrentVoters:          [{"id": 1, "endpoints": ["CONTROLLER://localhost:9093"]}
 CurrentObservers:       []
 ```
 
-Controllers form a Raft quorum; the active controller is its leader. Brokers are observers that read the metadata log and keep its state in memory. Fault tolerance needs 3 or 5 controllers.
+Controllers form a Raft quorum; the active controller is its leader. Dedicated brokers are observers that read the metadata log and keep its state in memory; here the node combines both roles, so the observer list is empty. Fault tolerance needs 3 or 5 controllers.
 
 ## The metadata log
 
 ```console
 $ kafka-dump-log.sh --cluster-metadata-decoder --files /tmp/kafka-logs/__cluster_metadata-0/00000000000000000000.log
-payload: {"type":"TOPIC_RECORD","version":0,"data":{"name":"events","topicId":"X628jLuYRU-NxRqsdRrOHg"}}
-payload: {"type":"PARTITION_RECORD","version":2,"data":{"partitionId":49,"topicId":"_p8oxh6OSPey0ZCoHGoTqg","replicas":[1],"isr":[1],"removingReplicas ...
+payload: {"type":"TOPIC_RECORD","version":0,"data":{"name":"events","topicId":"syet78A1TjCtAYnEGalzUg"}}
+payload: {"type":"PARTITION_RECORD","version":2,"data":{"partitionId":0,"topicId":"syet78A1TjCtAYnEGalzUg","replicas":[1],"isr":[1],"removingReplicas":[],"addingReplicas":[],"leader":1,"lead ...
 ```
 
 Creating a topic, changing a leader or a setting are records in `__cluster_metadata`. A new controller does not reload everything from an external store, it already has the log; snapshots bound its size.
@@ -51,7 +51,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 0 2500
 ```
 
-The file keeps the leader epoch number and the offset where it began. With epochs a replica recovering from a failure learns where its log diverged from the leader and truncates the tail. Consumers see records only up to the high watermark — the offset replicated to every in-sync replica.
+The lines are: a format version, the number of entries, then pairs of leader epoch and the offset where it starts (2500 here, because `delete_records` raised the log start). With epochs a replica recovering from a failure learns where its log diverged from the leader and truncates the tail. Consumers see records only up to the high watermark — the offset replicated to every in-sync replica.
 
 ## Why it is fast
 
