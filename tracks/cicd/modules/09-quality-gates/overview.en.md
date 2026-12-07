@@ -96,3 +96,4 @@ Details are in the [basic theory](basics.en.md).
 - [actionlint](../../tools/actionlint/overview.en.md)
 - [pre-commit](../../tools/pre-commit/overview.en.md)
 - [CI for a .NET application](../../recipes/ci-for-dotnet-app/overview.en.md)
+- [CI for a Python project](../../recipes/ci-for-python-app/overview.en.md)

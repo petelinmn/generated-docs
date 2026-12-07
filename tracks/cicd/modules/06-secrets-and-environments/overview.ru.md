@@ -92,3 +92,4 @@ jobs:
 - Атаки на конвейер и OIDC: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md)
 - [act](../../tools/act/overview.ru.md)
 - [GitHub CLI (gh)](../../tools/gh/overview.ru.md)
+- [CI для Python-проекта](../../recipes/ci-for-python-app/overview.ru.md)

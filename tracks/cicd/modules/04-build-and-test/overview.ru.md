@@ -103,3 +103,4 @@ jobs:
 - Кэш слоёв образов: [Docker: реестры и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)
 - Дальше: [17 · Скорость и монорепозитории](../17-performance-and-monorepos/overview.ru.md) — критический путь, шарды, нестабильные тесты
 - [CI для .NET-приложения](../../recipes/ci-for-dotnet-app/overview.ru.md)
+- [CI для Python-проекта](../../recipes/ci-for-python-app/overview.ru.md)

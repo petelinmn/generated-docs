@@ -96,3 +96,4 @@ jobs:
 - [actionlint](../../tools/actionlint/overview.ru.md)
 - [pre-commit](../../tools/pre-commit/overview.ru.md)
 - [CI для .NET-приложения](../../recipes/ci-for-dotnet-app/overview.ru.md)
+- [CI для Python-проекта](../../recipes/ci-for-python-app/overview.ru.md)

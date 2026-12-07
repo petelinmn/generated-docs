@@ -103,3 +103,4 @@ Details are in the [basic theory](basics.en.md).
 - Image layer cache: [Docker: registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
 - Next: [17 · Performance and monorepos](../17-performance-and-monorepos/overview.en.md) — the critical path, shards, flaky tests
 - [CI for a .NET application](../../recipes/ci-for-dotnet-app/overview.en.md)
+- [CI for a Python project](../../recipes/ci-for-python-app/overview.en.md)

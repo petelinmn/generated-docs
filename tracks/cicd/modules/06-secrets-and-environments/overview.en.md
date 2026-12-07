@@ -92,3 +92,4 @@ Details are in the [basic theory](basics.en.md).
 - Pipeline attacks and OIDC: [14 · Pipeline security](../14-pipeline-security/overview.en.md)
 - [act](../../tools/act/overview.en.md)
 - [GitHub CLI (gh)](../../tools/gh/overview.en.md)
+- [CI for a Python project](../../recipes/ci-for-python-app/overview.en.md)
