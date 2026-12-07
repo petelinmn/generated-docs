@@ -84,3 +84,4 @@ source is unchanged: 5
 - [01 · Observable и подписки](../../modules/01-observables-and-subscriptions/overview.ru.md)
 - [02 · Создание потоков](../../modules/02-creation/overview.ru.md)
 - [Массивы и коллекции в JavaScript](../../../javascript/modules/07-arrays-and-collections/overview.ru.md)
+- [RxJS: операторы времени](../04-time-operators/overview.ru.md)

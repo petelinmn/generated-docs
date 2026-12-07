@@ -87,3 +87,4 @@ from(map) [ 'a', 1 ]
 - [DOM и события в браузере](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - [Итераторы и генераторы в JavaScript](../../../javascript/modules/11-iterators-and-generators/overview.ru.md)
 - [RxJS: базовые операторы](../03-basic-operators/overview.ru.md)
+- [RxJS: операторы времени](../04-time-operators/overview.ru.md)

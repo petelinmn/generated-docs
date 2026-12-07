@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [event-loop, macrotask, microtask, timers, set-immediate, next-tick, worker-threads, atomics, shared-array-buffer]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # The event loop and concurrency
@@ -85,3 +85,4 @@ First all the synchronous code, then microtasks, then the timer.
 - Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)
 - Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)
 - Next: [19 · Performance and memory](../19-performance-and-memory/overview.en.md)
+- [RxJS time operators](../../../rxjs/modules/04-time-operators/overview.en.md)

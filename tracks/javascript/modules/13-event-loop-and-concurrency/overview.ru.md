@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [event-loop, macrotask, microtask, timers, set-immediate, next-tick, worker-threads, atomics, shared-array-buffer]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Цикл событий и параллелизм
@@ -85,3 +85,4 @@ console.log('2 sync');
 - Аналог в Python: [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 - Аналог в Python: [Потоки и процессы](../../../python/modules/15-concurrency/overview.ru.md)
 - Дальше: [19 · Производительность и память](../19-performance-and-memory/overview.ru.md)
+- [RxJS: операторы времени](../../../rxjs/modules/04-time-operators/overview.ru.md)

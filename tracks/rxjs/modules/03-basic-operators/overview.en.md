@@ -84,3 +84,4 @@ source is unchanged: 5
 - [01 · Observables and subscriptions](../../modules/01-observables-and-subscriptions/overview.en.md)
 - [02 · Creating streams](../../modules/02-creation/overview.en.md)
 - [JavaScript arrays and collections](../../../javascript/modules/07-arrays-and-collections/overview.en.md)
+- [RxJS time operators](../04-time-operators/overview.en.md)
