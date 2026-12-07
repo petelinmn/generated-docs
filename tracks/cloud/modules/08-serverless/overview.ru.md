@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [serverless, azure-functions, durable-functions, triggers, idempotency]
 versions: "Azure Functions 4.x, isolated worker 2.52.0; .NET 10 for functions; .NET 11 for models"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 08 · Serverless
@@ -63,3 +63,4 @@ public void Process([QueueTrigger("orders")] string orderId) => Handle(orderId);
 - [07 · Обмен сообщениями](../../modules/07-messaging/overview.ru.md)
 - [Фоновые задачи в C#](../../../csharp/recipes/background-jobs/overview.ru.md)
 - [Паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
+- [Облака: наблюдаемость](../12-observability/overview.ru.md)

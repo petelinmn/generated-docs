@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, logging, metrics, tracing, opentelemetry, health-checks, sampling]
 versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Observability
@@ -74,3 +74,4 @@ using (var span = source.StartActivity("PlaceOrder"))     // null when nobody li
 - Recipes and libraries: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.en.md), [Polly](../../libraries/polly/overview.en.md), [Serilog](../../libraries/serilog/overview.en.md), [Background jobs](../../recipes/background-jobs/overview.en.md), [Caching](../../recipes/caching/overview.en.md), [gRPC service](../../recipes/grpc-service/overview.en.md), [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [JWT authentication](../../recipes/jwt-auth/overview.en.md), [Rate limiting](../../recipes/rate-limiting/overview.en.md), [Real-time with SignalR](../../recipes/signalr-realtime/overview.en.md)
 - [SLIs, SLOs and load estimates](../../../system-design/modules/01-design-process/overview.en.md)
 - [System design: observability and SLOs](../../../system-design/modules/14-observability-and-slo/overview.en.md)
+- [Cloud: observability](../../../cloud/modules/12-observability/overview.en.md)

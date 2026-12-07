@@ -63,3 +63,4 @@ _orders.Add(1, outcome);
 - [Производительность запросов в PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.ru.md)
 - [Эксплуатация PostgreSQL](../../../postgresql/modules/14-operations/overview.ru.md)
 - CI/CD: [18 · Метрики и диагностика](../../../cicd/modules/18-metrics-and-troubleshooting/overview.ru.md) — метрики DORA и наблюдаемость конвейера
+- [Облака: наблюдаемость](../../../cloud/modules/12-observability/overview.ru.md)

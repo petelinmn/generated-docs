@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, logging, metrics, tracing, opentelemetry, health-checks, sampling]
 versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Наблюдаемость
@@ -74,3 +74,4 @@ using (var span = source.StartActivity("PlaceOrder"))     // null when nobody li
 - Рецепты и библиотеки: [BenchmarkDotNet](../../libraries/benchmarkdotnet/overview.ru.md), [Polly](../../libraries/polly/overview.ru.md), [Serilog](../../libraries/serilog/overview.ru.md), [Фоновые задачи](../../recipes/background-jobs/overview.ru.md), [Кэширование](../../recipes/caching/overview.ru.md), [gRPC-сервис](../../recipes/grpc-service/overview.ru.md), [Устойчивый HttpClient](../../recipes/http-client-resilience/overview.ru.md), [JWT-аутентификация](../../recipes/jwt-auth/overview.ru.md), [Rate limiting](../../recipes/rate-limiting/overview.ru.md), [Real-time через SignalR](../../recipes/signalr-realtime/overview.ru.md)
 - [SLI, SLO и оценки нагрузки](../../../system-design/modules/01-design-process/overview.ru.md)
 - [System design: наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
+- [Облака: наблюдаемость](../../../cloud/modules/12-observability/overview.ru.md)

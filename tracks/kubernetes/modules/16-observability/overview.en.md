@@ -79,3 +79,4 @@ LAST SEEN           TYPE      REASON    OBJECT      MESSAGE
 - Diagnosis by events and logs: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: observability and SLOs](../../../system-design/modules/14-observability-and-slo/overview.en.md)
 - [stern](../../tools/stern/overview.en.md) — logs of several pods
+- [Cloud: observability](../../../cloud/modules/12-observability/overview.en.md)
