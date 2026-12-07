@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, mutex, atomic, context, synchronization]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 10 · Синхронизация и context
@@ -99,3 +99,4 @@ context deadline exceeded true
 - [Примитивы синхронизации в C#](../../../csharp/modules/18a-synchronization-primitives/overview.ru.md)
 - [Конкурентность в Python](../../../python/modules/15-concurrency/overview.ru.md)
 - [Паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
+- [HTTP-сервисы на Go](../12-http-services/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, io, files, json, time]
 versions: "Go 1.27; encoding/json, encoding/json/v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 11 · Ввод-вывод и кодирование
@@ -96,3 +96,4 @@ json: cannot unmarshal string into Go struct field Order.id of type int
 - [Файлы и потоки в C#](../../../csharp/modules/12b-files-and-streams/overview.ru.md)
 - [System.Text.Json](../../../csharp/modules/12c-system-text-json/overview.ru.md)
 - [Файлы и ввод-вывод в Python](../../../python/modules/11-files-and-io/overview.ru.md)
+- [HTTP-сервисы на Go](../12-http-services/overview.ru.md)
