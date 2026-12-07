@@ -107,3 +107,4 @@ GET /nothing -> 404 404 page not found
 - [FastAPI](../../../python/modules/19-web-fastapi/overview.en.md)
 - [Go databases](../13-databases/overview.en.md)
 - [Go logging and configuration](../14-logging-and-configuration/overview.en.md)
+- [Rust web services](../../../rust/modules/15-web-services/overview.en.md)

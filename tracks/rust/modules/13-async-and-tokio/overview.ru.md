@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, async-await, tokio, cancellation]
 versions: "Rust 1.100; edition 2024; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 13 · Async и Tokio
@@ -110,3 +110,4 @@ together: true
 - [async/await в C#](../../../csharp/modules/10-async-await/overview.ru.md)
 - [asyncio в Python](../../../python/modules/14-asyncio/overview.ru.md)
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
+- [Веб-сервисы на Rust](../15-web-services/overview.ru.md)

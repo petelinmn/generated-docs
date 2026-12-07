@@ -79,3 +79,4 @@ app.Run();
 - Аналог в Python: [Веб на FastAPI](../../../python/modules/19-web-fastapi/overview.ru.md)
 Аналог в JavaScript: [Fastify](../../../javascript/libraries/fastify/overview.ru.md)
 - [HTTP-сервисы на Go](../../../golang/modules/12-http-services/overview.ru.md)
+- [Веб-сервисы на Rust](../../../rust/modules/15-web-services/overview.ru.md)

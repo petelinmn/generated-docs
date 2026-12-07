@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, io, files, json, serialization]
 versions: "Rust 1.100; edition 2024; serde 1.0; serde_json 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 14 · Ввод-вывод и serde
@@ -100,3 +100,4 @@ User { id: 1, name: "Ann", email: None }
 - [System.Text.Json](../../../csharp/modules/12c-system-text-json/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../../../golang/modules/11-io-and-encoding/overview.ru.md)
 - [Файлы в Python](../../../python/modules/11-files-and-io/overview.ru.md)
+- [Веб-сервисы на Rust](../15-web-services/overview.ru.md)
