@@ -111,3 +111,4 @@ tool: add {'a': 2, 'b': 3} -> {'is_error': False, 'content': '5'}
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [MCP SDK](../../libraries/mcp-sdk/overview.ru.md)
 - [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)
+- [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)

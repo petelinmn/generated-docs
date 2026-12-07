@@ -86,3 +86,4 @@ The stub obediently follows the last instruction, so the secret leaked. Real mod
 - [09 · MCP](../09-mcp/overview.en.md) — security of servers and clients
 - [15 · LLM in production](../15-production/overview.en.md) — guardrails and observability
 - Analogue: [Claude: security](../../../claude/modules/16-security/overview.en.md)
+- [Recipe: an agent with tools](../../recipes/agent-with-tools/overview.en.md)

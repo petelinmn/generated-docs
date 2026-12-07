@@ -86,3 +86,4 @@ LEAK: sk-demo-123
 - [09 · MCP](../09-mcp/overview.ru.md) — безопасность серверов и клиентов
 - [15 · LLM в production](../15-production/overview.ru.md) — guardrails и наблюдаемость
 - Аналог: [Claude: безопасность](../../../claude/modules/16-security/overview.ru.md)
+- [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)

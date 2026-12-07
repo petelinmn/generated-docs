@@ -111,3 +111,4 @@ The stub model requested `add`, the code executed the call and returned the resu
 - Security: [16 · LLM security](../16-security/overview.en.md)
 - [MCP SDK](../../libraries/mcp-sdk/overview.en.md)
 - [Agent frameworks](../../libraries/agent-frameworks/overview.en.md)
+- [Recipe: an agent with tools](../../recipes/agent-with-tools/overview.en.md)

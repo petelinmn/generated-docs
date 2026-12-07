@@ -100,3 +100,4 @@ observations: ['price=40, qty=3', '120']
 - В треке Claude: [Агенты](../../../claude/modules/12-agents/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)
+- [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
