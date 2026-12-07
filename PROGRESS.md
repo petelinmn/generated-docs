@@ -931,3 +931,34 @@
 - [ ] 17-performance-and-profiling
 - [ ] 18-reflection-unsafe-and-codegen
 - [ ] 19-design-and-idioms
+
+## rust
+
+### Часть 1. Основы
+
+- [ ] 01-basics-and-cargo
+- [ ] 02-ownership-and-borrowing
+- [ ] 03-structs-enums-and-patterns
+- [ ] 04-collections-and-strings
+- [ ] 05-error-handling
+- [ ] 06-modules-and-crates
+- [ ] 07-testing
+
+### Часть 2. Продвинутые темы
+
+- [ ] 08-traits-and-generics
+- [ ] 09-lifetimes
+- [ ] 10-closures-and-iterators
+- [ ] 11-smart-pointers
+- [ ] 12-concurrency
+- [ ] 13-async-and-tokio
+- [ ] 14-io-and-serde
+- [ ] 15-web-services
+
+### Часть 3. Темы для опытных
+
+- [ ] 16-advanced-types
+- [ ] 17-macros
+- [ ] 18-unsafe-and-ffi
+- [ ] 19-performance-and-memory
+- [ ] 20-design-and-idioms

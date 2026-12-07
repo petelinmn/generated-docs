@@ -150,6 +150,7 @@ code/
 | mssql | решение .NET `Code.slnx` как у csharp: `Examples/`, `Solutions/`, `Tests/`, `global.json`; клиент `Microsoft.Data.SqlClient`; сервер — контейнер `mcr.microsoft.com/mssql/server:2022-latest` | xUnit v3; тесты с живым сервером пропускаются без `localhost:1433` | `dotnet test` |
 | cloud | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; пакеты `Azure.*`, эмулятор Azurite; уровни 1–4 без `code/` | xUnit v3; тесты с эмулятором пропускаются, если он не запущен | `dotnet test` |
 | golang | модуль `go.mod` в `code/`, `examples/exNN_name/main.go`, `solutions/`; тесты `*_test.go` рядом с проверяемым пакетом; уровни 1–4 без `code/` | стандартный `testing` | `go test ./...` |
+| rust | пакет Cargo в `code/`: `examples/exNN_name.rs`, решения в `src/` (библиотека), `tests/*.rs`; уровни 1–4 без `code/` | встроенные `#[test]` | `cargo test` |
 | software-design | без `code/` (`default_level` 4): примеры в md на C# и Python проверяются запуском во временных проектах (.NET 11, Python 3.12+); `code/` появляется только при уровнях 5–6 | xUnit v3 (C#) и pytest (Python) для уровня 6 | `dotnet test` / `uv run pytest` |
 
 Для новой технологии выбери её стандартный тестовый инструмент (Go — `go test`, Rust — `cargo test`, TypeScript — vitest и т. п.), опиши его в overview трека и добавь строку в эту таблицу.
