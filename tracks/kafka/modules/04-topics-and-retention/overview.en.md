@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, retention, log-compaction, tombstone, segment, topic-config]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Topics, retention and compaction
@@ -69,3 +69,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker with accelerated 
 - [Index lifecycle in OpenSearch](../../../opensearch/modules/08-index-lifecycle/overview.en.md)
 - [System design: event sourcing and CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md)
 - [PostgreSQL partitioning](../../../postgresql/modules/10-partitioning/overview.en.md)
+- [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)

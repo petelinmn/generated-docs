@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, retention, log-compaction, tombstone, segment, topic-config]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Темы, хранение и компактация
@@ -69,3 +69,4 @@ fresh("ret", retention_ms=4000, segment_ms=1500)   # topic with a 4 s retention
 - [Жизненный цикл индексов в OpenSearch](../../../opensearch/modules/08-index-lifecycle/overview.ru.md)
 - [System design: event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md)
 - [Секционирование PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
+- [Модуль 12: потоковая обработка](../../modules/12-stream-processing/overview.ru.md)

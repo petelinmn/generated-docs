@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, consumer, consumer-group, rebalance, offset-commit, at-least-once]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Consumers and groups
@@ -71,3 +71,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - Next: [04 · Topics, retention and compaction](../04-topics-and-retention/overview.en.md)
 - Analogues in other tracks: [RabbitMQ: queues and delivery](../../../rabbitmq/modules/03-queues-and-delivery/overview.en.md)
 - [09 · Monitoring and operations](../09-monitoring/overview.en.md) — lag and group state
+- [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)

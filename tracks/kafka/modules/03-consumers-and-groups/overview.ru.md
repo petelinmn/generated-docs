@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, consumer, consumer-group, rebalance, offset-commit, at-least-once]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Потребители и группы
@@ -71,3 +71,4 @@ if m and not m.error():
 - Дальше: [04 · Темы, хранение и компактация](../04-topics-and-retention/overview.ru.md)
 - Аналоги в других треках: [RabbitMQ: очереди и доставка](../../../rabbitmq/modules/03-queues-and-delivery/overview.ru.md)
 - [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md) — lag и состояние групп
+- [Модуль 12: потоковая обработка](../../modules/12-stream-processing/overview.ru.md)

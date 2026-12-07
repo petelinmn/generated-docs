@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, delivery-semantics, exactly-once, transactions, isolation-level, idempotence]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Delivery semantics
@@ -72,3 +72,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - [System design: messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
 - [System design: distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Recipe: transactional outbox](../../../postgresql/recipes/outbox/overview.en.md)
+- [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)
