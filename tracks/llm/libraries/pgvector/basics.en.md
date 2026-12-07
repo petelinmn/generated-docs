@@ -117,7 +117,7 @@ different vector dimensions 2 and 3
 - [06 · Embeddings and vector search](../../modules/06-embeddings/overview.en.md)
 - [07 · RAG](../../modules/07-rag/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
-- PostgreSQL track
+- [PostgreSQL: indexes](../../../postgresql/modules/05-indexes/overview.en.md)
 
 ## Sources
 

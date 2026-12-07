@@ -50,7 +50,7 @@ print(q("SHOW maintenance_work_mem")[0][0], q("SHOW hnsw.ef_search")[0][0])
 ```
 
 ```text
-('3488 kB', '8496 kB')
+('3488 kB', '8504 kB')
 0.8.7
 64MB 40
 ```
@@ -158,7 +158,7 @@ A sequential scan is cheaper.
 - [06 · Embeddings and vector search](../../modules/06-embeddings/overview.en.md)
 - [07 · RAG](../../modules/07-rag/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
-- PostgreSQL track
+- [PostgreSQL: indexes](../../../postgresql/modules/05-indexes/overview.en.md)
 
 ## Sources
 

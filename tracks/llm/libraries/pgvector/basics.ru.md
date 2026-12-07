@@ -115,7 +115,7 @@ different vector dimensions 2 and 3
 - [06 · Эмбеддинги и векторный поиск](../../modules/06-embeddings/overview.ru.md)
 - [07 · RAG](../../modules/07-rag/overview.ru.md)
 - [Qdrant](../../libraries/qdrant/overview.ru.md)
-- Трек PostgreSQL
+- [PostgreSQL: индексы](../../../postgresql/modules/05-indexes/overview.ru.md)
 
 ## Источники
 

@@ -50,7 +50,7 @@ print(q("SHOW maintenance_work_mem")[0][0], q("SHOW hnsw.ef_search")[0][0])
 ```
 
 ```text
-('3488 kB', '8496 kB')
+('3488 kB', '8504 kB')
 0.8.7
 64MB 40
 ```
@@ -158,7 +158,7 @@ print(q("SHOW maintenance_work_mem")[0][0], q("SHOW hnsw.ef_search")[0][0])
 - [06 · Эмбеддинги и векторный поиск](../../modules/06-embeddings/overview.ru.md)
 - [07 · RAG](../../modules/07-rag/overview.ru.md)
 - [Qdrant](../../libraries/qdrant/overview.ru.md)
-- Трек PostgreSQL
+- [PostgreSQL: индексы](../../../postgresql/modules/05-indexes/overview.ru.md)
 
 ## Источники
 

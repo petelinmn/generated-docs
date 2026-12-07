@@ -60,7 +60,7 @@ for ef in (10, 200):
 Limit
   ->  Index Scan using items_embedding_idx on items
         Order By: (embedding <=> '[0.09837836,0.41203502,0.1
-ef_search=10: 6/10 of the exact neighbours
+ef_search=10: 7/10 of the exact neighbours
 ef_search=200: 10/10 of the exact neighbours
 ```
 
@@ -80,7 +80,7 @@ print("rows that match the filter:", q("SELECT count(*) FROM items WHERE tenant 
 ```
 
 ```text
-default: 1 rows
+default: 2 rows
 iterative scan: 10 rows
 rows that match the filter: 200
 ```
@@ -124,7 +124,7 @@ Vector and full-text search are merged with reciprocal rank fusion: "shipping" r
 - [06 · Embeddings and vector search](../../modules/06-embeddings/overview.en.md)
 - [07 · RAG](../../modules/07-rag/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
-- PostgreSQL track
+- [PostgreSQL: indexes](../../../postgresql/modules/05-indexes/overview.en.md)
 
 ## Sources
 
