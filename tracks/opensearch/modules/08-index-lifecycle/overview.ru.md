@@ -10,7 +10,7 @@ tags: [index-lifecycle, data-stream, ism, retention, rollover]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Жизненный цикл индексов
@@ -57,3 +57,4 @@ api("GET", "/_plugins/_ism/explain/logs-app")
 - [05 · Индексация в большом объёме](../05-indexing-at-scale/overview.ru.md)
 - [07 · Кластер и шарды](../07-cluster-and-shards/overview.ru.md)
 - [Топики и хранение в Kafka](../../../kafka/modules/04-topics-and-retention/overview.ru.md) — аналог retention
+- [Модуль 12: мониторинг и снимки](../../modules/12-monitoring-and-snapshots/overview.ru.md)

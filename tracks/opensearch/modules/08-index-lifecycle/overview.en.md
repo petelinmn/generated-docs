@@ -10,7 +10,7 @@ tags: [index-lifecycle, data-stream, ism, retention, rollover]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Index lifecycle
@@ -57,3 +57,4 @@ Logs, metrics, events. Not for a product catalogue or other mutable data.
 - [05 · Indexing at scale](../05-indexing-at-scale/overview.en.md)
 - [07 · Cluster and shards](../07-cluster-and-shards/overview.en.md)
 - [Topics and retention in Kafka](../../../kafka/modules/04-topics-and-retention/overview.en.md) — retention counterpart
+- [Module 12: monitoring and snapshots](../../modules/12-monitoring-and-snapshots/overview.en.md)
