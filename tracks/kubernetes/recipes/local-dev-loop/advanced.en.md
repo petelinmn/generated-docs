@@ -34,16 +34,16 @@ v3
 `kubectl cp` puts a file into a running container, but the process does not reread the code by itself:
 
 ```console
+$ sleep 40
 $ POD=$(kubectl -n learn-rdev get pod -l app=web -o jsonpath='{.items[0].metadata.name}'); sed 's/"v3"/"v4"/' app.py > patched.py; kubectl -n learn-rdev cp patched.py $POD:/tmp/app.py && echo copied
 copied
 $ kubectl -n learn-rdev exec deploy/web -- grep VERSION /tmp/app.py | head -1
-grep: /tmp/app.py: No such file or directory
-command terminated with exit code 2
+VERSION = "v4"
 $ kubectl -n learn-rdev exec deploy/web -- python -c "import urllib.request as u; print(u.urlopen('http://web/').read().decode().strip())"
 v3
 ```
 
-The file is in the container but the answer did not change. For syncing to make sense the application needs code reload (as in the [Docker recipe](../../../docker/recipes/hot-reload-dev/overview.en.md)), and the changes vanish when the pod is recreated. `kubectl cp` needs `tar` in the image.
+The `sleep 40` pause lets the pod of the previous version finish so both commands hit the same pod. The file is in the container but the answer did not change. For syncing to make sense the application needs code reload (as in the [Docker recipe](../../../docker/recipes/hot-reload-dev/overview.en.md)), and the changes vanish when the pod is recreated. `kubectl cp` needs `tar` in the image.
 
 ## Skaffold and Tilt
 

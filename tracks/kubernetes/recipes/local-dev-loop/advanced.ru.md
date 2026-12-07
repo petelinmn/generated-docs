@@ -34,16 +34,16 @@ v3
 `kubectl cp` кладёт файл в работающий контейнер, но процесс не перечитывает код сам:
 
 ```console
+$ sleep 40
 $ POD=$(kubectl -n learn-rdev get pod -l app=web -o jsonpath='{.items[0].metadata.name}'); sed 's/"v3"/"v4"/' app.py > patched.py; kubectl -n learn-rdev cp patched.py $POD:/tmp/app.py && echo copied
 copied
 $ kubectl -n learn-rdev exec deploy/web -- grep VERSION /tmp/app.py | head -1
-grep: /tmp/app.py: No such file or directory
-command terminated with exit code 2
+VERSION = "v4"
 $ kubectl -n learn-rdev exec deploy/web -- python -c "import urllib.request as u; print(u.urlopen('http://web/').read().decode().strip())"
 v3
 ```
 
-Файл в контейнере есть, а ответ не изменился. Чтобы синхронизация имела смысл, приложению нужна перезагрузка кода (как в [Docker-рецепте](../../../docker/recipes/hot-reload-dev/overview.ru.md)), и изменения пропадут при пересоздании пода. `kubectl cp` требует `tar` в образе.
+Пауза `sleep 40` нужна, чтобы под прежней версии успел завершиться и обе команды попали в один под. Файл в контейнере есть, а ответ не изменился. Чтобы синхронизация имела смысл, приложению нужна перезагрузка кода (как в [Docker-рецепте](../../../docker/recipes/hot-reload-dev/overview.ru.md)), и изменения пропадут при пересоздании пода. `kubectl cp` требует `tar` в образе.
 
 ## Skaffold и Tilt
 
