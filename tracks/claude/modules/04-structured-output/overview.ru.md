@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, structured-outputs, json-schema, pydantic, strict-tool-use, output-config]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Structured outputs
@@ -92,3 +92,4 @@ name='John Smith' email='john@example.com' plan_interest='Enterprise' demo_reque
 - Пререквизиты: [02 · Messages API](../02-messages-api/overview.ru.md), [03 · Prompt engineering](../03-prompt-engineering/overview.ru.md)
 - Дальше: [05 · Prompt caching](../05-prompt-caching/overview.ru.md)
 - Аналоги в других треках: [LLM](../../../llm/overview.ru.md), [Python](../../../python/overview.ru.md) (Pydantic), [TypeScript](../../../typescript/overview.ru.md) (схемы и типы)
+- [Рецепт: структурированное извлечение](../../recipes/structured-extraction/overview.ru.md)

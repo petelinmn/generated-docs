@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, pdf, vision, images, citations, files-api, document-block]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Working with documents and citations
@@ -83,3 +83,4 @@ The document is the first block, the question the second. The code was checked a
 - Prerequisites: [02 · Messages API](../02-messages-api/overview.en.md), [05 · Prompt caching](../05-prompt-caching/overview.en.md), [04 · Structured outputs](../04-structured-output/overview.en.md) (incompatibility with citations)
 - Next: [07 · Tool use](../07-tool-use/overview.en.md)
 - Analogues in other tracks: [LLM](../../../llm/overview.en.md) (RAG), [Python](../../../python/overview.en.md)
+- [Recipe: structured extraction](../../recipes/structured-extraction/overview.en.md)

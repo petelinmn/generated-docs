@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, structured-outputs, json-schema, pydantic, strict-tool-use, output-config]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Structured outputs
@@ -92,3 +92,4 @@ The output came from a local mock server (see "How the code was checked" in the 
 - Prerequisites: [02 · Messages API](../02-messages-api/overview.en.md), [03 · Prompt engineering](../03-prompt-engineering/overview.en.md)
 - Next: [05 · Prompt caching](../05-prompt-caching/overview.en.md)
 - Analogues in other tracks: [LLM](../../../llm/overview.en.md), [Python](../../../python/overview.en.md) (Pydantic), [TypeScript](../../../typescript/overview.en.md) (schemas and types)
+- [Recipe: structured extraction](../../recipes/structured-extraction/overview.en.md)

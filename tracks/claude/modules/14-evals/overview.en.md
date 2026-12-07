@@ -10,7 +10,7 @@ tags: [claude, evals, batch-api, retries, reliability]
 versions: "Claude 5.5 family; anthropic 2.14.0; Message Batches API"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Batch, evals and reliability
@@ -73,3 +73,4 @@ Any application users will see. For a one-off experiment reading the output is e
 - [13 · Compaction and long context](../13-long-context/overview.en.md)
 - [15 · Observability](../15-observability/overview.en.md)
 - [17 · Deployment and production](../17-production/overview.en.md)
+- [Recipe: structured extraction](../../recipes/structured-extraction/overview.en.md)

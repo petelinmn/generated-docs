@@ -10,7 +10,7 @@ tags: [claude, evals, batch-api, retries, reliability]
 versions: "Claude 5.5 family; anthropic 2.14.0; Message Batches API"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Batch, evals и надёжность
@@ -73,3 +73,4 @@ def run_eval(classify, cases=CASES):
 - [13 · Компактизация и длинный контекст](../13-long-context/overview.ru.md)
 - [15 · Observability](../15-observability/overview.ru.md)
 - [17 · Развёртывание и production](../17-production/overview.ru.md)
+- [Рецепт: структурированное извлечение](../../recipes/structured-extraction/overview.ru.md)
