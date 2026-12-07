@@ -85,3 +85,4 @@ hello from web-8678fd4948-7xm64
 - Docker counterpart: [Docker · 05 Networking](../../../docker/modules/05-networking/overview.en.md)
 - Foundation: [Linux: networking](../../../linux/modules/10-networking/overview.en.md)
 - [Canary and blue-green](../../recipes/canary-deployment/overview.en.md)
+- [Cloud: networking](../../../cloud/modules/05-networking/overview.en.md)

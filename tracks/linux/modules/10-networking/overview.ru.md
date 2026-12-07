@@ -70,3 +70,4 @@ eth0@if443       UP             172.17.0.2/16
 - Контейнеры: [Docker: сеть](../../../docker/modules/05-networking/overview.ru.md), [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.ru.md)
 - Дальше: [11 · systemd](../11-systemd/overview.ru.md), [12 · SSH](../12-ssh/overview.ru.md)
 - [Рецепт: Nginx как reverse proxy](../../recipes/nginx-reverse-proxy/overview.ru.md)
+- [Облака: сети](../../../cloud/modules/05-networking/overview.ru.md)

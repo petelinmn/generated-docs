@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [yarp, reverse-proxy, api-gateway, load-balancing, aspnet-core]
 versions: "YARP 2.3.0, .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # YARP
@@ -69,3 +69,4 @@ app.Run();
 - [ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)
 - [Ingress и Gateway API](../../../kubernetes/modules/09-ingress-and-gateway-api/overview.ru.md)
 - [Orleans](../../libraries/orleans/overview.ru.md)
+- [Облака: сети](../../../cloud/modules/05-networking/overview.ru.md)

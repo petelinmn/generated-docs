@@ -70,3 +70,4 @@ Details are in the [basic theory](basics.en.md).
 - Containers: [Docker: networking](../../../docker/modules/05-networking/overview.en.md), [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.en.md)
 - Next: [11 · systemd](../11-systemd/overview.en.md), [12 · SSH](../12-ssh/overview.en.md)
 - [Recipe: Nginx as a reverse proxy](../../recipes/nginx-reverse-proxy/overview.en.md)
+- [Cloud: networking](../../../cloud/modules/05-networking/overview.en.md)

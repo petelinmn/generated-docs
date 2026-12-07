@@ -66,3 +66,4 @@ return nodes[(int)(i % (uint)nodes.Count)];
 - [YARP](../../libraries/yarp/overview.en.md)
 - [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)
 - [Cloud: compute](../../../cloud/modules/03-compute/overview.en.md)
+- [Cloud: networking](../../../cloud/modules/05-networking/overview.en.md)

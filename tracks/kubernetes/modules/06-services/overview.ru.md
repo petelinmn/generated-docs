@@ -85,3 +85,4 @@ hello from web-8678fd4948-7xm64
 - Аналог в Docker: [Docker · 05 Сети](../../../docker/modules/05-networking/overview.ru.md)
 - Основа: [Linux: сеть](../../../linux/modules/10-networking/overview.ru.md)
 - [Canary и blue-green](../../recipes/canary-deployment/overview.ru.md)
+- [Облака: сети](../../../cloud/modules/05-networking/overview.ru.md)

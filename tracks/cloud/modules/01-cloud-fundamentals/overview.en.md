@@ -67,3 +67,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Cloud: identity and access](../02-identity-and-access/overview.en.md)
 - [Cloud: compute](../03-compute/overview.en.md)
 - [Cloud: storage](../04-storage/overview.en.md)
+- [Cloud: networking](../05-networking/overview.en.md)

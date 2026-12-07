@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [compute, virtual-machines, app-service, container-apps, autoscaling]
 versions: "Azure VMs, App Service, Container Apps, Functions; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 03 · Compute
@@ -66,3 +66,4 @@ $ az webapp deployment slot swap --resource-group learn --name shop --slot stagi
 - [Scalability and load balancing](../../../system-design/modules/02-scalability-and-load-balancing/overview.en.md)
 - [Deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
 - [Kubernetes probes and resources](../../../kubernetes/modules/11-probes-and-resources/overview.en.md)
+- [Cloud: networking](../05-networking/overview.en.md)
