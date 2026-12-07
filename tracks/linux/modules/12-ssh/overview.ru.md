@@ -72,3 +72,4 @@ server
 - Дальше: [13 · Диски и файловые системы](../13-storage-and-disks/overview.ru.md)
 - [16 · Безопасность](../../modules/16-security/overview.ru.md)
 - [Инструмент: tmux](../../tools/tmux/overview.ru.md)
+- [Рецепт: hardening SSH](../../recipes/ssh-hardening/overview.ru.md)

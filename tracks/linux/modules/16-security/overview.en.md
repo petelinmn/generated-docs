@@ -75,3 +75,4 @@ User deploy may run the following commands on c6761c18b661:
 - [12 · SSH](../../modules/12-ssh/overview.en.md)
 - [10 · Networking](../../modules/10-networking/overview.en.md)
 - [Recipe: a systemd service for an application](../../recipes/systemd-service-for-app/overview.en.md)
+- [Recipe: SSH hardening](../../recipes/ssh-hardening/overview.en.md)

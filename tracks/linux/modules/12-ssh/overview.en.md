@@ -72,3 +72,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [13 · Storage and disks](../13-storage-and-disks/overview.en.md)
 - [16 · Security](../../modules/16-security/overview.en.md)
 - [Tool: tmux](../../tools/tmux/overview.en.md)
+- [Recipe: SSH hardening](../../recipes/ssh-hardening/overview.en.md)
