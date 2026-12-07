@@ -86,3 +86,4 @@ changed
 - Docker action в CI: [CI/CD · 07 Переиспользование](../../../cicd/modules/07-reusable-workflows-and-actions/overview.ru.md)
 - [Контейнеризация Python-приложения](../../recipes/containerize-python-app/overview.ru.md) — рецепт: кэш слоёв, не root, healthcheck
 - [Контейнеризация ASP.NET Core](../../recipes/containerize-dotnet-app/overview.ru.md)
+- [hadolint](../../tools/hadolint/overview.ru.md)

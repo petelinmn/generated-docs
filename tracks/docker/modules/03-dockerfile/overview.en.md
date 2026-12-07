@@ -86,3 +86,4 @@ Details are in the [basic theory](basics.en.md).
 - A Docker action in CI: [CI/CD · 07 Reuse](../../../cicd/modules/07-reusable-workflows-and-actions/overview.en.md)
 - [Containerizing a Python application](../../recipes/containerize-python-app/overview.en.md) — recipe: layer cache, non-root, healthcheck
 - [Containerizing ASP.NET Core](../../recipes/containerize-dotnet-app/overview.en.md)
+- [hadolint](../../tools/hadolint/overview.en.md)
