@@ -94,3 +94,4 @@ user 2, tab orders
 - [05 · Внедрение зависимостей](../../modules/05-dependency-injection/overview.ru.md)
 - [04 · Взаимодействие компонентов](../../modules/04-component-interaction/overview.ru.md)
 - [RxJS: операторы высшего порядка](../../../rxjs/modules/06-higher-order-mapping/overview.ru.md)
+- [Angular: HTTP](../08-http/overview.ru.md)

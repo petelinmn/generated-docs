@@ -93,3 +93,4 @@ error load failed: 404
 - [Ошибки и отладка](../../../javascript/modules/14-errors-and-debugging/overview.ru.md)
 - [RxJS: тестирование потоков](../09-testing/overview.ru.md)
 - [RxJS: паттерны и подвохи](../12-patterns-and-pitfalls/overview.ru.md)
+- [Angular: HTTP](../../../angular/modules/08-http/overview.ru.md)

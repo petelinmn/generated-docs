@@ -94,3 +94,4 @@ user 2, tab orders
 - [05 · Dependency injection](../../modules/05-dependency-injection/overview.en.md)
 - [04 · Component interaction](../../modules/04-component-interaction/overview.en.md)
 - [RxJS: higher-order mapping](../../../rxjs/modules/06-higher-order-mapping/overview.en.md)
+- [Angular HTTP](../08-http/overview.en.md)

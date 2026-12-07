@@ -93,3 +93,4 @@ error load failed: 404
 - [Errors and debugging](../../../javascript/modules/14-errors-and-debugging/overview.en.md)
 - [RxJS testing streams](../09-testing/overview.en.md)
 - [RxJS patterns and pitfalls](../12-patterns-and-pitfalls/overview.en.md)
+- [Angular HTTP](../../../angular/modules/08-http/overview.en.md)
