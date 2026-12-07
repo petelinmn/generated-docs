@@ -97,3 +97,4 @@ console.log(html(fixture));
 - [DOM и события](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - [JSX и компоненты в React](../../../react/modules/01-components-and-jsx/overview.ru.md)
 - [Angular: сигналы](../03-signals/overview.ru.md)
+- [Angular: взаимодействие компонентов](../04-component-interaction/overview.ru.md)

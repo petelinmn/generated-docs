@@ -77,3 +77,4 @@ console.log(total());
 - [02 · Шаблоны](../../modules/02-templates/overview.ru.md)
 - [RxJS: Subject и разделение потока](../../../rxjs/modules/07-subjects-and-sharing/overview.ru.md)
 - [Состояние и события в React](../../../react/modules/03-state-and-events/overview.ru.md)
+- [Angular: взаимодействие компонентов](../04-component-interaction/overview.ru.md)

@@ -77,3 +77,4 @@ console.log(total());
 - [02 · Templates](../../modules/02-templates/overview.en.md)
 - [RxJS: Subjects and sharing](../../../rxjs/modules/07-subjects-and-sharing/overview.en.md)
 - [State and events in React](../../../react/modules/03-state-and-events/overview.en.md)
+- [Angular component interaction](../04-component-interaction/overview.en.md)
