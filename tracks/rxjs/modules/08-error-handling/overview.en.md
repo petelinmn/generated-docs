@@ -91,3 +91,4 @@ error load failed: 404
 - [06 · Higher-order mapping](../../modules/06-higher-order-mapping/overview.en.md)
 - [07 · Subjects and sharing](../../modules/07-subjects-and-sharing/overview.en.md)
 - [Errors and debugging](../../../javascript/modules/14-errors-and-debugging/overview.en.md)
+- [RxJS testing streams](../09-testing/overview.en.md)

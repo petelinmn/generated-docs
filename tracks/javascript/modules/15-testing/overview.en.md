@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [testing, node-test, assert, mock, fake-timers, coverage, snapshot, test-runner]
 versions: "Node.js 24.15 LTS (node:test, node:assert)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Testing
@@ -82,3 +82,4 @@ $ node --test
 - Analogues in other tracks: [C#: unit testing](../../../csharp/modules/16-testing-unit/overview.en.md), [Python](../../../python/overview.en.md) (pytest), [TypeScript](../../../typescript/overview.en.md) (vitest)
 - [Testing React components](../../../react/modules/10-testing/overview.en.md)
 - Python analogue: [Testing with pytest](../../../python/modules/12-testing-pytest/overview.en.md)
+- [RxJS testing streams](../../../rxjs/modules/09-testing/overview.en.md)

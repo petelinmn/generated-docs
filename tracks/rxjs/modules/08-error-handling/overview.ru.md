@@ -91,3 +91,4 @@ error load failed: 404
 - [06 · Операторы высшего порядка](../../modules/06-higher-order-mapping/overview.ru.md)
 - [07 · Subject и разделение потока](../../modules/07-subjects-and-sharing/overview.ru.md)
 - [Ошибки и отладка](../../../javascript/modules/14-errors-and-debugging/overview.ru.md)
+- [RxJS: тестирование потоков](../09-testing/overview.ru.md)
