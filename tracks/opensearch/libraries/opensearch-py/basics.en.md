@@ -116,7 +116,7 @@ All of them derive from `TransportError`. The `ignore` parameter turns an expect
 - [01 · OpenSearch basics](../../modules/01-opensearch-basics/overview.en.md)
 - [05 · Indexing at scale](../../modules/05-indexing-at-scale/overview.en.md)
 - [11 · Security](../../modules/11-security/overview.en.md)
-- OpenSearch.Client for .NET
+- [OpenSearch.Client for .NET](../opensearch-net/overview.en.md)
 - [Python: asyncio](../../../python/modules/14-asyncio/overview.en.md)
 
 ## Sources

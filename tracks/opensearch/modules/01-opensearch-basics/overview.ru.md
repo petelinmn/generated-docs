@@ -68,3 +68,4 @@ print(client.search(index="products", body={"query": {"match": {"name": "mug"}}}
 - [System design: выбор хранилища](../../../system-design/modules/04-data-storage/overview.ru.md)
 - [JSON в PostgreSQL](../../../postgresql/modules/08-json-and-operators/overview.ru.md)
 - [Библиотека opensearch-py](../../libraries/opensearch-py/overview.ru.md)
+- [Библиотека OpenSearch.Client для .NET](../../libraries/opensearch-net/overview.ru.md)

@@ -10,7 +10,7 @@ tags: [query-dsl, full-text-search, bool-query, relevance, bm25, pagination]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Поисковые запросы
@@ -55,3 +55,4 @@ client.search(index="shop", body={"query": {"bool": {
 - [04 · Агрегации](../04-aggregations/overview.ru.md)
 - [06 · Релевантность](../06-relevance-tuning/overview.ru.md)
 - [09 · Векторный и гибридный поиск](../09-vector-search/overview.ru.md)
+- [Библиотека OpenSearch.Client для .NET](../../libraries/opensearch-net/overview.ru.md)

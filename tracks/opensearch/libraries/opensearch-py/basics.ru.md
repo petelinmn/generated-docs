@@ -114,7 +114,7 @@ False
 - [01 · Основы OpenSearch](../../modules/01-opensearch-basics/overview.ru.md)
 - [05 · Индексация в большом объёме](../../modules/05-indexing-at-scale/overview.ru.md)
 - [11 · Безопасность](../../modules/11-security/overview.ru.md)
-- OpenSearch.Client для .NET
+- [OpenSearch.Client для .NET](../opensearch-net/overview.ru.md)
 - [Python: asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 
 ## Источники
