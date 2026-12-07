@@ -34,7 +34,7 @@ jobs:
       matrix:
         part: [unit, integration]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Run tests
         run: echo "tests ${{ matrix.part }} on $(cat version.txt)"
   package:
@@ -68,28 +68,28 @@ $ act -g
 
 ```console
 $ act push -n -j package
-*DRYRUN* [ci/test-1] ⭐ Run Set up job
 *DRYRUN* [ci/test-2] ⭐ Run Set up job
-*DRYRUN* [ci/test-1]   ✅  Success - Set up job
+*DRYRUN* [ci/test-1] ⭐ Run Set up job
 *DRYRUN* [ci/test-2]   ✅  Success - Set up job
-*DRYRUN* [ci/test-1] ⭐ Run Main actions/checkout@v5
-*DRYRUN* [ci/test-2] ⭐ Run Main actions/checkout@v5
-*DRYRUN* [ci/test-1]   ✅  Success - Main actions/checkout@v5 [15.6692ms]
-*DRYRUN* [ci/test-2]   ✅  Success - Main actions/checkout@v5 [15.0757ms]
-*DRYRUN* [ci/test-1] ⭐ Run Main Run tests
+*DRYRUN* [ci/test-1]   ✅  Success - Set up job
+*DRYRUN* [ci/test-2] ⭐ Run Main actions/checkout@v7
+*DRYRUN* [ci/test-1] ⭐ Run Main actions/checkout@v7
+*DRYRUN* [ci/test-2]   ✅  Success - Main actions/checkout@v7 [24.1611ms]
+*DRYRUN* [ci/test-1]   ✅  Success - Main actions/checkout@v7 [22.9216ms]
 *DRYRUN* [ci/test-2] ⭐ Run Main Run tests
-*DRYRUN* [ci/test-1]   ✅  Success - Main Run tests [38.6114ms]
-*DRYRUN* [ci/test-1] ⭐ Run Complete job
-*DRYRUN* [ci/test-2]   ✅  Success - Main Run tests [43.2129ms]
+*DRYRUN* [ci/test-1] ⭐ Run Main Run tests
+*DRYRUN* [ci/test-2]   ✅  Success - Main Run tests [54.0008ms]
 *DRYRUN* [ci/test-2] ⭐ Run Complete job
-*DRYRUN* [ci/test-1]   ✅  Success - Complete job
-*DRYRUN* [ci/test-1] 🏁  Job succeeded
+*DRYRUN* [ci/test-1]   ✅  Success - Main Run tests [68.5939ms]
+*DRYRUN* [ci/test-1] ⭐ Run Complete job
 *DRYRUN* [ci/test-2]   ✅  Success - Complete job
 *DRYRUN* [ci/test-2] 🏁  Job succeeded
+*DRYRUN* [ci/test-1]   ✅  Success - Complete job
+*DRYRUN* [ci/test-1] 🏁  Job succeeded
 *DRYRUN* [ci/package] ⭐ Run Set up job
 *DRYRUN* [ci/package]   ✅  Success - Set up job
 *DRYRUN* [ci/package] ⭐ Run Main echo "package"
-*DRYRUN* [ci/package]   ✅  Success - Main echo "package" [43.1774ms]
+*DRYRUN* [ci/package]   ✅  Success - Main echo "package" [56.2986ms]
 *DRYRUN* [ci/package] ⭐ Run Complete job
 *DRYRUN* [ci/package]   ✅  Success - Complete job
 *DRYRUN* [ci/package] 🏁  Job succeeded
@@ -99,22 +99,22 @@ $ act push -n -j package
 
 ```console
 $ act push -j package
-[ci/test-1] ⭐ Run Set up job
 [ci/test-2] ⭐ Run Set up job
+[ci/test-1] ⭐ Run Set up job
 [ci/test-2]   ✅  Success - Set up job
 [ci/test-1]   ✅  Success - Set up job
-[ci/test-2] ⭐ Run Main actions/checkout@v5
-[ci/test-1] ⭐ Run Main actions/checkout@v5
-[ci/test-2]   ✅  Success - Main actions/checkout@v5 [43.7922ms]
-[ci/test-1]   ✅  Success - Main actions/checkout@v5 [37.6256ms]
-[ci/test-2] ⭐ Run Main Run tests
+[ci/test-1] ⭐ Run Main actions/checkout@v7
+[ci/test-2] ⭐ Run Main actions/checkout@v7
+[ci/test-1]   ✅  Success - Main actions/checkout@v7 [242.9537ms]
+[ci/test-2]   ✅  Success - Main actions/checkout@v7 [244.5512ms]
 [ci/test-1] ⭐ Run Main Run tests
-[ci/test-1]   | tests unit on v1.0
-[ci/test-1]   ✅  Success - Main Run tests [109.7886ms]
+[ci/test-2] ⭐ Run Main Run tests
 [ci/test-2]   | tests integration on v1.0
-[ci/test-2]   ✅  Success - Main Run tests [126.7296ms]
-[ci/test-1] ⭐ Run Complete job
+[ci/test-2]   ✅  Success - Main Run tests [155.6407ms]
+[ci/test-1]   | tests unit on v1.0
+[ci/test-1]   ✅  Success - Main Run tests [166.3159ms]
 [ci/test-2] ⭐ Run Complete job
+[ci/test-1] ⭐ Run Complete job
 [ci/test-1]   ✅  Success - Complete job
 [ci/test-1] 🏁  Job succeeded
 [ci/test-2]   ✅  Success - Complete job
@@ -123,7 +123,7 @@ $ act push -j package
 [ci/package]   ✅  Success - Set up job
 [ci/package] ⭐ Run Main echo "package"
 [ci/package]   | package
-[ci/package]   ✅  Success - Main echo "package" [119.9965ms]
+[ci/package]   ✅  Success - Main echo "package" [135.5508ms]
 [ci/package] ⭐ Run Complete job
 [ci/package]   ✅  Success - Complete job
 [ci/package] 🏁  Job succeeded
@@ -135,11 +135,11 @@ $ act push -j package
 $ act push -j test --matrix part:unit
 [ci/test] ⭐ Run Set up job
 [ci/test]   ✅  Success - Set up job
-[ci/test] ⭐ Run Main actions/checkout@v5
-[ci/test]   ✅  Success - Main actions/checkout@v5 [32.1832ms]
+[ci/test] ⭐ Run Main actions/checkout@v7
+[ci/test]   ✅  Success - Main actions/checkout@v7 [96.9676ms]
 [ci/test] ⭐ Run Main Run tests
 [ci/test]   | tests unit on v1.0
-[ci/test]   ✅  Success - Main Run tests [137.377ms]
+[ci/test]   ✅  Success - Main Run tests [158.129ms]
 [ci/test] ⭐ Run Complete job
 [ci/test]   ✅  Success - Complete job
 [ci/test] 🏁  Job succeeded

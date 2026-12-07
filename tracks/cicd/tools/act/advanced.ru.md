@@ -47,10 +47,10 @@ $ act push -s API_TOKEN=demo-not-a-secret --env REGION=eu --var STAGE=dev
 [deploy.yml/deploy]   ✅  Success - Set up job
 [deploy.yml/deploy] ⭐ Run Main echo "token=$TOKEN region=$REGION var=dev"
 [deploy.yml/deploy]   | token=*** region=eu var=dev
-[deploy.yml/deploy]   ✅  Success - Main echo "token=$TOKEN region=$REGION var=dev" [121.5881ms]
+[deploy.yml/deploy]   ✅  Success - Main echo "token=$TOKEN region=$REGION var=dev" [133.6067ms]
 [deploy.yml/deploy] ⭐ Run Main Local only
 [deploy.yml/deploy]   | ACT=true, publishing skipped
-[deploy.yml/deploy]   ✅  Success - Main Local only [122.7398ms]
+[deploy.yml/deploy]   ✅  Success - Main Local only [144.2693ms]
 [deploy.yml/deploy] ⭐ Run Complete job
 [deploy.yml/deploy]   ✅  Success - Complete job
 [deploy.yml/deploy] 🏁  Job succeeded
@@ -100,7 +100,7 @@ $ act pull_request -e event.json
 [event.yml/pr   ]   ✅  Success - Set up job
 [event.yml/pr   ] ⭐ Run Main echo "PR $NUMBER from $HEAD"
 [event.yml/pr   ]   | PR 7 from feature/x
-[event.yml/pr   ]   ✅  Success - Main echo "PR $NUMBER from $HEAD" [104.8731ms]
+[event.yml/pr   ]   ✅  Success - Main echo "PR $NUMBER from $HEAD" [110.6347ms]
 [event.yml/pr   ] ⭐ Run Complete job
 [event.yml/pr   ]   ✅  Success - Complete job
 [event.yml/pr   ] 🏁  Job succeeded
@@ -114,7 +114,7 @@ $ act workflow_dispatch --input name=act
 [event.yml/hello]   ✅  Success - Set up job
 [event.yml/hello] ⭐ Run Main echo "hello $WHO"
 [event.yml/hello]   | hello act
-[event.yml/hello]   ✅  Success - Main echo "hello $WHO" [126.7217ms]
+[event.yml/hello]   ✅  Success - Main echo "hello $WHO" [138.1177ms]
 [event.yml/hello] ⭐ Run Complete job
 [event.yml/hello]   ✅  Success - Complete job
 [event.yml/hello] 🏁  Job succeeded
@@ -143,12 +143,12 @@ $ act push
 [fail.yml/t]   ✅  Success - Set up job
 [fail.yml/t] ⭐ Run Main echo "before"
 [fail.yml/t]   | before
-[fail.yml/t]   ✅  Success - Main echo "before" [108.6003ms]
+[fail.yml/t]   ✅  Success - Main echo "before" [123.1699ms]
 [fail.yml/t] ⭐ Run Main exit 3
-[fail.yml/t]   ❌  Failure - Main exit 3 [120.2727ms]
+[fail.yml/t]   ❌  Failure - Main exit 3 [125.2293ms]
 [fail.yml/t] ⭐ Run Main echo "collect logs"
 [fail.yml/t]   | collect logs
-[fail.yml/t]   ✅  Success - Main echo "collect logs" [113.3546ms]
+[fail.yml/t]   ✅  Success - Main echo "collect logs" [135.4307ms]
 [fail.yml/t] ⭐ Run Complete job
 [fail.yml/t]   ✅  Success - Complete job
 [fail.yml/t] 🏁  Job failed

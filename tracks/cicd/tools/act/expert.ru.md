@@ -46,7 +46,7 @@ $ act push
 [ctx.yml/info] ⭐ Run Main echo "actor=nektos/act"
 [ctx.yml/info]   | actor=nektos/act
 [ctx.yml/info]   | repository=nektos/act
-[ctx.yml/info]   | ref=refs/heads/master
+[ctx.yml/info]   | ref=refs/heads/main
 [ctx.yml/info]   | token length=0
 [ctx.yml/info]   ✅  Success - Main echo "actor=nektos/act"
 [ctx.yml/info] ⭐ Run Complete job

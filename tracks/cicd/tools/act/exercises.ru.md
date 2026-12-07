@@ -51,7 +51,7 @@ $ act push
 [ex.yml/d]   ✅  Success - Set up job
 [ex.yml/d] ⭐ Run Main echo "build"
 [ex.yml/d]   | build
-[ex.yml/d]   ✅  Success - Main echo "build" [115.6935ms]
+[ex.yml/d]   ✅  Success - Main echo "build" [134.0726ms]
 [ex.yml/d] ⭐ Run Complete job
 [ex.yml/d]   ✅  Success - Complete job
 [ex.yml/d] 🏁  Job succeeded
@@ -97,7 +97,7 @@ $ act workflow_dispatch --input env=staging
 [ex.yml/d]   ✅  Success - Set up job
 [ex.yml/d] ⭐ Run Main echo "deploy to $TARGET"
 [ex.yml/d]   | deploy to staging
-[ex.yml/d]   ✅  Success - Main echo "deploy to $TARGET" [131.2699ms]
+[ex.yml/d]   ✅  Success - Main echo "deploy to $TARGET" [131.3506ms]
 [ex.yml/d] ⭐ Run Complete job
 [ex.yml/d]   ✅  Success - Complete job
 [ex.yml/d] 🏁  Job succeeded
@@ -145,7 +145,7 @@ $ act push
 [ex.yml/a] ⭐ Run Set up job
 [ex.yml/a]   ✅  Success - Set up job
 [ex.yml/a] ⭐ Run Main echo "v=42" >> "$GITHUB_OUTPUT"
-[ex.yml/a]   ✅  Success - Main echo "v=42" >> "$GITHUB_OUTPUT" [119.5282ms]
+[ex.yml/a]   ✅  Success - Main echo "v=42" >> "$GITHUB_OUTPUT" [135.0169ms]
 [ex.yml/a] ⭐ Run Complete job
 [ex.yml/a]   ✅  Success - Complete job
 [ex.yml/a] 🏁  Job succeeded
@@ -153,7 +153,7 @@ $ act push
 [ex.yml/b]   ✅  Success - Set up job
 [ex.yml/b] ⭐ Run Main echo "got $V"
 [ex.yml/b]   | got 42
-[ex.yml/b]   ✅  Success - Main echo "got $V" [108.1851ms]
+[ex.yml/b]   ✅  Success - Main echo "got $V" [126.2857ms]
 [ex.yml/b] ⭐ Run Complete job
 [ex.yml/b]   ✅  Success - Complete job
 [ex.yml/b] 🏁  Job succeeded

@@ -87,7 +87,7 @@ $ pre-commit validate-config .pre-commit-config.yaml
 ## CI и безопасность
 
 ```yaml
-- uses: actions/setup-python@v6
+- uses: actions/setup-python@v7
   with:
     python-version: '3.13'
 - run: pip install pre-commit==4.7.0
