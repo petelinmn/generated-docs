@@ -71,3 +71,4 @@ server
 - Раньше: [08 · Пользователи и группы](../08-users-and-groups/overview.ru.md), [10 · Сеть](../10-networking/overview.ru.md), [11 · systemd](../11-systemd/overview.ru.md)
 - Дальше: [13 · Диски и файловые системы](../13-storage-and-disks/overview.ru.md)
 - [16 · Безопасность](../../modules/16-security/overview.ru.md)
+- [Инструмент: tmux](../../tools/tmux/overview.ru.md)

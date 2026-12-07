@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [08 · Users and groups](../08-users-and-groups/overview.en.md), [10 · Networking](../10-networking/overview.en.md), [11 · systemd](../11-systemd/overview.en.md)
 - Next: [13 · Storage and disks](../13-storage-and-disks/overview.en.md)
 - [16 · Security](../../modules/16-security/overview.en.md)
+- [Tool: tmux](../../tools/tmux/overview.en.md)

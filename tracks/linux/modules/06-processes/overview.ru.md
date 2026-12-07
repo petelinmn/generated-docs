@@ -74,3 +74,4 @@ exit=143
 - Службы: [11 · systemd](../11-systemd/overview.ru.md)
 - [15 · Производительность и диагностика](../../modules/15-performance-troubleshooting/overview.ru.md)
 - [17 · Namespaces и cgroups](../../modules/17-namespaces-and-cgroups/overview.ru.md)
+- [Инструмент: tmux](../../tools/tmux/overview.ru.md)
