@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,text-processing,grep,sed,awk,jq,pipes,xargs]
 versions: "Ubuntu 26.04 LTS, GNU grep 3.12, GNU sed 4.9, mawk 1.3.4, uutils coreutils 0.10, jq 1.8.1"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Text processing
@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [06 · Processes and signals](../06-processes/overview.en.md)
 - Planned: the jq and ripgrep tools, the "Log analysis" recipe (see the [roadmap](../../overview.en.md))
 - Scripts: [09 · Bash scripting](../09-bash-scripting/overview.en.md)
+- [Tool: Vim](../../tools/vim/overview.en.md)

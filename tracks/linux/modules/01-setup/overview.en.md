@@ -10,7 +10,7 @@ tags: [linux, wsl, distribution, terminal, shell, setup]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Environment setup
@@ -58,6 +58,7 @@ wsl -l -v
 
 - Next: [02 · Filesystem](../02-filesystem/overview.en.md), [03 · Shell basics](../03-shell-basics/overview.en.md)
 - Containers as a disposable environment: [Kubernetes 01 · Containers](../../../kubernetes/modules/01-containers/overview.en.md)
+- [Tool: Vim](../../tools/vim/overview.en.md)
 
 ## Sources
 

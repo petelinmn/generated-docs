@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,text-processing,grep,sed,awk,jq,pipes,xargs]
 versions: "Ubuntu 26.04 LTS, GNU grep 3.12, GNU sed 4.9, mawk 1.3.4, uutils coreutils 0.10, jq 1.8.1"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Обработка текста
@@ -71,3 +71,4 @@ $ cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -1
 - Дальше: [06 · Процессы и сигналы](../06-processes/overview.ru.md)
 - В планах: инструменты jq и ripgrep, рецепт «Анализ логов» (см. [дорожную карту](../../overview.ru.md))
 - Скрипты: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)
+- [Инструмент: Vim](../../tools/vim/overview.ru.md)

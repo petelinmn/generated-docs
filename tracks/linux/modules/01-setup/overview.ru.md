@@ -10,7 +10,7 @@ tags: [linux, wsl, distribution, terminal, shell, setup]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Подготовка окружения
@@ -58,6 +58,7 @@ wsl -l -v
 
 - Дальше: [02 · Файловая система](../02-filesystem/overview.ru.md), [03 · Основы shell](../03-shell-basics/overview.ru.md)
 - Контейнеры как одноразовая среда: [Kubernetes 01 · Контейнеры](../../../kubernetes/modules/01-containers/overview.ru.md)
+- [Инструмент: Vim](../../tools/vim/overview.ru.md)
 
 ## Источники
 
