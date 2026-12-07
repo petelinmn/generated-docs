@@ -83,3 +83,4 @@ hello-python-world
 - Дальше: [05 · ООП](../05-oop/overview.ru.md)
 - Аналоги: [JavaScript: модули](../../../javascript/modules/09-modules/overview.ru.md), [C#: платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md) — сборки и пространства имён
 - [Пакеты и модули Go](../../../golang/modules/06-packages-and-modules/overview.ru.md)
+- [Модули и крейты в Rust](../../../rust/modules/06-modules-and-crates/overview.ru.md)

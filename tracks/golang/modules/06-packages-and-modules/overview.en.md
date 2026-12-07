@@ -96,3 +96,4 @@ second task failed
 - [Python packaging](../../../python/modules/16-packaging/overview.en.md)
 - [Go logging and configuration](../14-logging-and-configuration/overview.en.md)
 - [Go design and idioms](../19-design-and-idioms/overview.en.md)
+- [Rust modules and crates](../../../rust/modules/06-modules-and-crates/overview.en.md)

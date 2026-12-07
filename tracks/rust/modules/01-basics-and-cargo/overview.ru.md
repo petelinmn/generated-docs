@@ -81,3 +81,4 @@ zero small medium negative large
 - [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
 - [Платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md)
 - [Владение и заимствование в Rust](../02-ownership-and-borrowing/overview.ru.md)
+- [Модули и крейты в Rust](../06-modules-and-crates/overview.ru.md)

@@ -96,3 +96,4 @@ second task failed
 - [Упаковка Python](../../../python/modules/16-packaging/overview.ru.md)
 - [Логи и конфигурация в Go](../14-logging-and-configuration/overview.ru.md)
 - [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)
+- [Модули и крейты в Rust](../../../rust/modules/06-modules-and-crates/overview.ru.md)

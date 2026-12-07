@@ -81,3 +81,4 @@ zero small medium negative large
 - [Go basics](../../../golang/modules/01-basics-and-toolchain/overview.en.md)
 - [The .NET platform](../../../csharp/modules/01-dotnet-platform/overview.en.md)
 - [Rust ownership and borrowing](../02-ownership-and-borrowing/overview.en.md)
+- [Rust modules and crates](../06-modules-and-crates/overview.en.md)

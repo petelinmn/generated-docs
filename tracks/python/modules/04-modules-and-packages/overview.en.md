@@ -83,3 +83,4 @@ When `tools` is imported, the line with `slugify("Hello Python World")` does not
 - Next: [05 · OOP](../05-oop/overview.en.md)
 - Analogues: [JavaScript: modules](../../../javascript/modules/09-modules/overview.en.md), [C#: the .NET platform](../../../csharp/modules/01-dotnet-platform/overview.en.md) — assemblies and namespaces
 - [Go packages and modules](../../../golang/modules/06-packages-and-modules/overview.en.md)
+- [Rust modules and crates](../../../rust/modules/06-modules-and-crates/overview.en.md)
