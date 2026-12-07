@@ -73,3 +73,4 @@ if m and not m.error():
 - [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md) — lag и состояние групп
 - [Модуль 12: потоковая обработка](../../modules/12-stream-processing/overview.ru.md)
 - [Библиотека confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
+- [Инструмент Kafka CLI](../../tools/kafka-cli/overview.ru.md)

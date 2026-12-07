@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,monitoring,consumer-lag,jmx,metrics,operations]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Kafka monitoring and operations
@@ -70,3 +70,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - Next: [10 · Performance](../10-performance/overview.en.md)
 - RabbitMQ analogue: [09 · Monitoring and operations](../../../rabbitmq/modules/09-monitoring/overview.en.md)
 - [Linux](../../../linux/overview.en.md) — node diagnostics
+- [Tool: Kafka CLI](../../tools/kafka-cli/overview.en.md)

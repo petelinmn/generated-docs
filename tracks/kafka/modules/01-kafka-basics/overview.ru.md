@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, topic, partition, offset, consumer-group, kraft, log]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Основы Kafka
@@ -71,3 +71,4 @@ p.flush()
 - [Масштабирование и consistent hashing](../../../system-design/modules/02-scalability-and-load-balancing/overview.ru.md)
 - [System design: сообщения и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
 - [System design: event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md)
+- [Инструмент Kafka CLI](../../tools/kafka-cli/overview.ru.md)

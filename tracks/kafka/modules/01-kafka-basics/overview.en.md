@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, topic, partition, offset, consumer-group, kraft, log]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Kafka basics
@@ -71,3 +71,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - [Scaling and consistent hashing](../../../system-design/modules/02-scalability-and-load-balancing/overview.en.md)
 - [System design: messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
 - [System design: event sourcing and CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md)
+- [Tool: Kafka CLI](../../tools/kafka-cli/overview.en.md)

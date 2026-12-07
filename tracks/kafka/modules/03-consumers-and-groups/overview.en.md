@@ -73,3 +73,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - [09 · Monitoring and operations](../09-monitoring/overview.en.md) — lag and group state
 - [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)
 - [Library: confluent-kafka](../../libraries/confluent-kafka/overview.en.md)
+- [Tool: Kafka CLI](../../tools/kafka-cli/overview.en.md)

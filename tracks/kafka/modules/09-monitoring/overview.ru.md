@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,monitoring,consumer-lag,jmx,metrics,operations]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Мониторинг и эксплуатация Kafka
@@ -70,3 +70,4 @@ print(kafka("kafka-consumer-groups.sh", "--describe", "--group", "mon-group"))
 - Дальше: [10 · Производительность](../10-performance/overview.ru.md)
 - Аналог в RabbitMQ: [09 · Мониторинг и эксплуатация](../../../rabbitmq/modules/09-monitoring/overview.ru.md)
 - [Linux](../../../linux/overview.ru.md) — диагностика узла
+- [Инструмент Kafka CLI](../../tools/kafka-cli/overview.ru.md)

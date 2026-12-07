@@ -133,7 +133,7 @@ With `cooperative-sticky` only the moving partitions are revoked and the rest ke
 - [02 · Producers](../../modules/02-producers/overview.en.md)
 - [03 · Consumers and groups](../../modules/03-consumers-and-groups/overview.en.md)
 - [05 · Delivery semantics](../../modules/05-delivery-semantics/overview.en.md)
-- Kafka CLI
+- [Kafka CLI](../../tools/kafka-cli/overview.en.md)
 - [Python: asyncio](../../../python/modules/14-asyncio/overview.en.md)
 
 ## Sources

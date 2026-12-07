@@ -133,7 +133,7 @@ A revoked [1, 2]
 - [02 · Продюсеры](../../modules/02-producers/overview.ru.md)
 - [03 · Потребители и группы](../../modules/03-consumers-and-groups/overview.ru.md)
 - [05 · Семантика доставки](../../modules/05-delivery-semantics/overview.ru.md)
-- Kafka CLI
+- [Kafka CLI](../../tools/kafka-cli/overview.ru.md)
 - [Python: asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 
 ## Источники
