@@ -79,3 +79,4 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 - Предыдущий модуль: [20 · GitOps](../20-gitops/overview.ru.md)
 - В Docker: [Диагностика проблем Docker](../../../docker/modules/14-troubleshooting/overview.ru.md)
 - [stern](../../tools/stern/overview.ru.md) — логи нескольких подов
+- [k9s](../../tools/k9s/overview.ru.md) — терминальный интерфейс кластера

@@ -79,3 +79,4 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 - Previous module: [20 · GitOps](../20-gitops/overview.en.md)
 - In Docker: [Docker troubleshooting](../../../docker/modules/14-troubleshooting/overview.en.md)
 - [stern](../../tools/stern/overview.en.md) — logs of several pods
+- [k9s](../../tools/k9s/overview.en.md) — a terminal UI for the cluster
