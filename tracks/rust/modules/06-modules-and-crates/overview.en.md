@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, modules, crates, cargo, semver, workspaces]
 versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 06 · Modules and crates
@@ -98,3 +98,4 @@ pen 1 Item { name: "pen", price: 1 }
 - [01 · Basics and Cargo](../../modules/01-basics-and-cargo/overview.en.md)
 - [Go packages and modules](../../../golang/modules/06-packages-and-modules/overview.en.md)
 - [Python modules and packages](../../../python/modules/04-modules-and-packages/overview.en.md)
+- [Testing in Rust](../07-testing/overview.en.md)

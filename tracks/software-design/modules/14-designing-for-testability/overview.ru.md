@@ -90,3 +90,4 @@ good afternoon
 - В C#: [Модульное тестирование](../../../csharp/modules/16-testing-unit/overview.ru.md)
 - [Тестирование в Go](../../../golang/modules/07-testing/overview.ru.md)
 - [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)
+- [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)

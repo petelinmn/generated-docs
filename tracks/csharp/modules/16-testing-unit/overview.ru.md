@@ -79,3 +79,4 @@ public class CalculatorTests
 - Проектирование ПО: [14 · Проектирование для тестируемости](../../../software-design/modules/14-designing-for-testability/overview.ru.md)
 - Аналог в Python: [Тестирование с pytest](../../../python/modules/12-testing-pytest/overview.ru.md)
 - [Тестирование в Go](../../../golang/modules/07-testing/overview.ru.md)
+- [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)

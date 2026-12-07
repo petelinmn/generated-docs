@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, error-handling, result, thiserror, anyhow, panic]
 versions: "Rust 1.100; edition 2024; thiserror 2.0.21; anyhow 1.0.105"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 05 · Обработка ошибок
@@ -79,3 +79,4 @@ Err(ParseIntError { kind: InvalidDigit })
 - [03 · Структуры, перечисления, шаблоны](../../modules/03-structs-enums-and-patterns/overview.ru.md)
 - [Ошибки в Go](../../../golang/modules/05-errors/overview.ru.md)
 - [Исключения в C#](../../../csharp/modules/08-exceptions/overview.ru.md)
+- [Тестирование в Rust](../07-testing/overview.ru.md)

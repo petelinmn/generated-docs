@@ -91,3 +91,4 @@ ok      learn    0.453s
 - [Go synchronization and context](../10-synchronization-and-context/overview.en.md)
 - [Go performance and profiling](../17-performance-and-profiling/overview.en.md)
 - [Go design and idioms](../19-design-and-idioms/overview.en.md)
+- [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
