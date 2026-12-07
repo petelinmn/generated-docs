@@ -69,3 +69,4 @@ var blobs = new BlobServiceClient(new Uri("https://account.blob.core.windows.net
 - [Облака: базы данных](../06-databases/overview.ru.md)
 - [Облака: контейнеры в Azure](../09-containers/overview.ru.md)
 - [Облака: инфраструктура как код](../10-infrastructure-as-code/overview.ru.md)
+- [Облака: секреты и конфигурация](../11-secrets-and-configuration/overview.ru.md)

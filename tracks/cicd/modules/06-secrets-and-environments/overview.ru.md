@@ -95,3 +95,4 @@ jobs:
 - [CI для Python-проекта](../../recipes/ci-for-python-app/overview.ru.md)
 - [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)
 - [Облака: идентичность и доступ](../../../cloud/modules/02-identity-and-access/overview.ru.md)
+- [Облака: секреты и конфигурация](../../../cloud/modules/11-secrets-and-configuration/overview.ru.md)

@@ -84,3 +84,4 @@ DB_PASSWORD=S3cr3t!
 - Secrets in a pipeline: [CI/CD · 06 Secrets and environments](../../../cicd/modules/06-secrets-and-environments/overview.en.md)
 - [A web application with a database](../../recipes/deploy-web-app-with-db/overview.en.md)
 - [HTTPS with cert-manager](../../recipes/tls-with-cert-manager/overview.en.md)
+- [Cloud: secrets and configuration](../../../cloud/modules/11-secrets-and-configuration/overview.en.md)

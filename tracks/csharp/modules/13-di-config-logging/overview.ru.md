@@ -82,3 +82,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - [Проектирование ПО: внедрение зависимостей и инверсия управления](../../../software-design/modules/07-dependency-injection/overview.ru.md) — корень композиции, время жизни, локатор служб
 - [Python: управление конфигурацией](../../../python/recipes/config-management/overview.ru.md) — настройки из окружения
 - [Python: настройка логирования](../../../python/recipes/logging-setup/overview.ru.md)
+- [Облака: секреты и конфигурация](../../../cloud/modules/11-secrets-and-configuration/overview.ru.md)

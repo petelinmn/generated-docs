@@ -84,3 +84,4 @@ DB_PASSWORD=S3cr3t!
 - Секреты в конвейере: [CI/CD · 06 Секреты и окружения](../../../cicd/modules/06-secrets-and-environments/overview.ru.md)
 - [Веб-приложение с БД](../../recipes/deploy-web-app-with-db/overview.ru.md)
 - [HTTPS через cert-manager](../../recipes/tls-with-cert-manager/overview.ru.md)
+- [Облака: секреты и конфигурация](../../../cloud/modules/11-secrets-and-configuration/overview.ru.md)
