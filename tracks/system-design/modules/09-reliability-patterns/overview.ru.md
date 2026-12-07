@@ -73,3 +73,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Облака: основы Azure](../../../cloud/modules/01-cloud-fundamentals/overview.ru.md)
 - [Облака: serverless](../../../cloud/modules/08-serverless/overview.ru.md)
 - [Облака: надёжность и восстановление](../../../cloud/modules/13-reliability-and-disaster-recovery/overview.ru.md)
+- [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)

@@ -61,3 +61,4 @@ finally { semaphore.Release(); }
 - Next: [performance](../19-performance/overview.en.md)
 - Alongside: [background jobs](../../recipes/background-jobs/overview.en.md), [rate limiting](../../recipes/rate-limiting/overview.en.md)
 - Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)
+- [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)

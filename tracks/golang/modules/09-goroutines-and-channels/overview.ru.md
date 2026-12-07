@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, goroutines, channels, select, concurrency]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 09 · Горутины и каналы
@@ -87,3 +87,4 @@ func main() {
 - [Async/await в C#](../../../csharp/modules/10-async-await/overview.ru.md)
 - [Конкурентность в C#](../../../csharp/modules/18-concurrency/overview.ru.md)
 - [Asyncio в Python](../../../python/modules/14-asyncio/overview.ru.md)
+- [Синхронизация и context в Go](../10-synchronization-and-context/overview.ru.md)
