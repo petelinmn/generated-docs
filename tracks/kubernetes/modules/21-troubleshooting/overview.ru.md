@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [troubleshooting, debugging, crashloopbackoff, imagepullbackoff, oomkilled, pending, endpoints, dns, kubectl-debug, events, finalizer]
 versions: "Kubernetes 1.37.0 (kind v0.34, 3 ноды), kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Диагностика: Pending, CrashLoopBackOff, сеть, ноды
@@ -78,3 +78,4 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 - Квоты и RBAC: [10 · Namespaces и RBAC](../10-namespaces-and-rbac/overview.ru.md)
 - Предыдущий модуль: [20 · GitOps](../20-gitops/overview.ru.md)
 - В Docker: [Диагностика проблем Docker](../../../docker/modules/14-troubleshooting/overview.ru.md)
+- [stern](../../tools/stern/overview.ru.md) — логи нескольких подов

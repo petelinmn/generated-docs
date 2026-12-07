@@ -175,7 +175,7 @@ When should you write an operator and when is a Helm chart enough?
 <details><summary>Key points of a good answer</summary>
 
 - An operator — when you need continuous reconcile and operational logic (backups, upgrades, recovery), and the state is described by your own API.
-- Helm — for one-off installation and parameterization without "day 2" logic.
+- [Helm](../13-helm/overview.en.md) — for one-off installation and parameterization without "day 2" logic.
 - First look for a ready-made operator; write your own only for your domain.
 - The price of an operator: code, CRD versions, RBAC, operations.
 

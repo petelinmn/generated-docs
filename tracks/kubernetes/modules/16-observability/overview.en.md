@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, logs, events, metrics, prometheus, grafana, kube-state-metrics, cadvisor, fluent-bit, promql]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1, Prometheus v3.16.0 (chart 30.0.0), Grafana 13.3.1 (chart 14.5.0), fluent-bit 4.1, Helm 4.3"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Observability: logs, events, metrics
@@ -78,3 +78,4 @@ LAST SEEN           TYPE      REASON    OBJECT      MESSAGE
 - Next: [17 · Security](../17-security/overview.en.md)
 - Diagnosis by events and logs: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: observability and SLOs](../../../system-design/modules/14-observability-and-slo/overview.en.md)
+- [stern](../../tools/stern/overview.en.md) — logs of several pods
