@@ -74,3 +74,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Recipes and libraries: [Polly](../../libraries/polly/overview.en.md), [Refit](../../libraries/refit/overview.en.md), [Background jobs](../../recipes/background-jobs/overview.en.md), [Caching](../../recipes/caching/overview.en.md), [File upload](../../recipes/file-upload/overview.en.md), [gRPC service](../../recipes/grpc-service/overview.en.md), [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [Real-time with SignalR](../../recipes/signalr-realtime/overview.en.md)
 - [Synchronization primitives: SemaphoreSlim and more](../18a-synchronization-primitives/overview.en.md)
 - Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)
+- [Go goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)

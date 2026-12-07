@@ -90,3 +90,4 @@ kiwi: 0, present: false
 - [Span and Memory in C#](../../../csharp/modules/12a-span-and-memory/overview.en.md)
 - [Go functions, structs and methods](../03-functions-structs-methods/overview.en.md)
 - [Go generics and iterators](../08-generics-and-iterators/overview.en.md)
+- [Go goroutines and channels](../09-goroutines-and-channels/overview.en.md)

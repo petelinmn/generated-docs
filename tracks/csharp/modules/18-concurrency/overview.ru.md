@@ -84,3 +84,4 @@ public sealed class LockCounter : ICounter
 - [System design: согласованность и CAP](../../../system-design/modules/07-consistency-and-cap/overview.ru.md)
 - [Примитивы синхронизации: SemaphoreSlim и другие](../18a-synchronization-primitives/overview.ru.md)
 - Аналог в Python: [Потоки и процессы](../../../python/modules/15-concurrency/overview.ru.md)
+- [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)

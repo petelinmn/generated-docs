@@ -74,3 +74,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Рецепты и библиотеки: [Polly](../../libraries/polly/overview.ru.md), [Refit](../../libraries/refit/overview.ru.md), [Фоновые задачи](../../recipes/background-jobs/overview.ru.md), [Кэширование](../../recipes/caching/overview.ru.md), [Загрузка файлов](../../recipes/file-upload/overview.ru.md), [gRPC-сервис](../../recipes/grpc-service/overview.ru.md), [Устойчивый HttpClient](../../recipes/http-client-resilience/overview.ru.md), [Real-time через SignalR](../../recipes/signalr-realtime/overview.ru.md)
 - [Примитивы синхронизации: SemaphoreSlim и другие](../18a-synchronization-primitives/overview.ru.md)
 - Аналог в Python: [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
+- [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)

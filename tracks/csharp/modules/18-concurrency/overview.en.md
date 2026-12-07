@@ -84,3 +84,4 @@ Four threads calling `Increment()` a million times each give exactly `4000000`.
 - [System design: consistency and CAP](../../../system-design/modules/07-consistency-and-cap/overview.en.md)
 - [Synchronization primitives: SemaphoreSlim and more](../18a-synchronization-primitives/overview.en.md)
 - Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)
+- [Go goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)

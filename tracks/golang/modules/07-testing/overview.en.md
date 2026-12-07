@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, testing, table-driven-tests, fuzzing, benchmarks]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 07 · Testing
@@ -87,3 +87,4 @@ ok      learn    0.453s
 - [C# unit testing](../../../csharp/modules/16-testing-unit/overview.en.md)
 - [Testing with pytest](../../../python/modules/12-testing-pytest/overview.en.md)
 - [Designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md)
+- [Go goroutines and channels](../09-goroutines-and-channels/overview.en.md)
