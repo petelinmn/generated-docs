@@ -185,6 +185,38 @@ Affinity, балансировку и пассивные проверки.
 
 </details>
 
+<details><summary>8. Что нужно, чтобы читать маршруты из базы?</summary>
+
+Свой `IProxyConfigProvider`.
+
+→ [эксперт](expert.ru.md#обновление-конфигурации-на-лету)
+
+</details>
+
+<details><summary>9. Где действует ограничение частоты в памяти?</summary>
+
+Только на одном экземпляре прокси.
+
+→ [эксперт](expert.ru.md#политики-aspnet-core-на-маршрутах)
+
+</details>
+
+<details><summary>10. На что нельзя полагаться при session affinity?</summary>
+
+Что узел и его состояние никуда не денутся.
+
+→ [продвинутая](advanced.ru.md#привязка-сессии)
+
+</details>
+
+<details><summary>11. Что задаёт route?</summary>
+
+Условия совпадения и кластер.
+
+→ [основы](basics.ru.md#конфигурация-из-файла)
+
+</details>
+
 
 ## Связанные материалы
 
@@ -194,7 +226,7 @@ Affinity, балансировку и пассивные проверки.
 - [09 · Паттерны надёжности](../../modules/09-reliability-patterns/overview.ru.md)
 - [ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)
 - [Ingress и Gateway API](../../../kubernetes/modules/09-ingress-and-gateway-api/overview.ru.md)
-- [Orleans](../orleans/overview.ru.md)
+- [Orleans](../../libraries/orleans/overview.ru.md)
 
 ## Источники
 

@@ -198,6 +198,38 @@ It processes everything sequentially.
 
 </details>
 
+<details><summary>8. What happens to an activation when a method throws?</summary>
+
+It stays, including the changed state.
+
+→ [basics](basics.en.md#the-first-grain)
+
+</details>
+
+<details><summary>9. What does `[StatelessWorker]` do?</summary>
+
+Allows several activations per key.
+
+→ [advanced](advanced.en.md#stateless-workers-and-filters)
+
+</details>
+
+<details><summary>10. Does a call timeout cancel the grain's work?</summary>
+
+No.
+
+→ [expert](expert.en.md#defaults)
+
+</details>
+
+<details><summary>11. Why no `.Result` in a grain?</summary>
+
+It blocks a silo thread.
+
+→ [expert](expert.en.md#the-grain-scheduler)
+
+</details>
+
 
 ## Related materials
 

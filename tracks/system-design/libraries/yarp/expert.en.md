@@ -185,6 +185,38 @@ No.
 
 </details>
 
+<details><summary>8. What is needed to read routes from a database?</summary>
+
+A custom `IProxyConfigProvider`.
+
+→ [expert](expert.en.md#updating-configuration-at-run-time)
+
+</details>
+
+<details><summary>9. What does in-memory rate limiting cover?</summary>
+
+A single proxy instance only.
+
+→ [expert](expert.en.md#aspnet-core-policies-on-routes)
+
+</details>
+
+<details><summary>10. What must you not rely on with session affinity?</summary>
+
+That the node and its state stay.
+
+→ [advanced](advanced.en.md#session-affinity)
+
+</details>
+
+<details><summary>11. What does a route define?</summary>
+
+Match conditions and a cluster.
+
+→ [basics](basics.en.md#configuration-from-a-file)
+
+</details>
+
 
 ## Related materials
 
@@ -194,7 +226,7 @@ No.
 - [09 · Reliability patterns](../../modules/09-reliability-patterns/overview.en.md)
 - [ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md)
 - [Ingress and Gateway API](../../../kubernetes/modules/09-ingress-and-gateway-api/overview.en.md)
-- [Orleans](../orleans/overview.en.md)
+- [Orleans](../../libraries/orleans/overview.en.md)
 
 ## Sources
 

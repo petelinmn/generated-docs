@@ -198,6 +198,38 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
+<details><summary>8. Что происходит с активацией при исключении в методе?</summary>
+
+Она остаётся, вместе с изменённым состоянием.
+
+→ [основы](basics.ru.md#первый-grain)
+
+</details>
+
+<details><summary>9. Что делает `[StatelessWorker]`?</summary>
+
+Разрешает несколько активаций на ключ.
+
+→ [продвинутая](advanced.ru.md#stateless-workerы-и-фильтры)
+
+</details>
+
+<details><summary>10. Отменяет ли таймаут вызова работу grain'а?</summary>
+
+Нет.
+
+→ [эксперт](expert.ru.md#значения-по-умолчанию)
+
+</details>
+
+<details><summary>11. Почему нельзя `.Result` в grain?</summary>
+
+Блокируется поток silo.
+
+→ [эксперт](expert.ru.md#планировщик-grainа)
+
+</details>
+
 
 ## Связанные материалы
 

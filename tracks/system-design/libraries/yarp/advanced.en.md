@@ -217,7 +217,7 @@ foreach (var path in new[] { "/dead", "/slow", "/none", "/missing" })
 - [09 · Reliability patterns](../../modules/09-reliability-patterns/overview.en.md)
 - [ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md)
 - [Ingress and Gateway API](../../../kubernetes/modules/09-ingress-and-gateway-api/overview.en.md)
-- [Orleans](../orleans/overview.en.md)
+- [Orleans](../../libraries/orleans/overview.en.md)
 
 ## Sources
 
