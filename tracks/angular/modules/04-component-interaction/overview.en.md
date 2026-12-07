@@ -102,3 +102,4 @@ starsChange 4
 - [Props and composition in React](../../../react/modules/02-props-and-composition/overview.en.md)
 - [Angular dependency injection](../05-dependency-injection/overview.en.md)
 - [Angular directives and pipes](../06-directives-and-pipes/overview.en.md)
+- [Angular routing](../07-routing/overview.en.md)

@@ -100,3 +100,4 @@ console.log(html(fixture));
 - [Dependency injection as a principle](../../../software-design/modules/07-dependency-injection/overview.en.md)
 - [DI in .NET](../../../csharp/modules/13-di-config-logging/overview.en.md)
 - [Angular directives and pipes](../06-directives-and-pipes/overview.en.md)
+- [Angular routing](../07-routing/overview.en.md)

@@ -102,3 +102,4 @@ starsChange 4
 - [Пропсы и композиция в React](../../../react/modules/02-props-and-composition/overview.ru.md)
 - [Angular: внедрение зависимостей](../05-dependency-injection/overview.ru.md)
 - [Angular: директивы и пайпы](../06-directives-and-pipes/overview.ru.md)
+- [Angular: маршрутизация](../07-routing/overview.ru.md)

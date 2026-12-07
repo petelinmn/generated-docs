@@ -92,3 +92,4 @@ scheduler.run(() => {
 - [Асинхронность в JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
 - [RxJS: Subject и разделение потока](../07-subjects-and-sharing/overview.ru.md)
 - [RxJS: обработка ошибок](../08-error-handling/overview.ru.md)
+- [Angular: маршрутизация](../../../angular/modules/07-routing/overview.ru.md)
