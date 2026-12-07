@@ -58,3 +58,4 @@ string text = await File.ReadAllTextAsync("note.txt");
 - Рядом: [Span и Memory](../12a-span-and-memory/overview.ru.md), [загрузка файлов](../../recipes/file-upload/overview.ru.md)
 - Аналог в Python: [Файлы и ввод-вывод](../../../python/modules/11-files-and-io/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../../../golang/modules/11-io-and-encoding/overview.ru.md)
+- [Ввод-вывод и serde в Rust](../../../rust/modules/14-io-and-serde/overview.ru.md)

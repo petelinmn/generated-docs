@@ -98,3 +98,4 @@ json: cannot unmarshal string into Go struct field Order.id of type int
 - [Файлы и ввод-вывод в Python](../../../python/modules/11-files-and-io/overview.ru.md)
 - [HTTP-сервисы на Go](../12-http-services/overview.ru.md)
 - [Reflect, unsafe и генерация кода в Go](../18-reflection-unsafe-and-codegen/overview.ru.md)
+- [Ввод-вывод и serde в Rust](../../../rust/modules/14-io-and-serde/overview.ru.md)

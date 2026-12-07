@@ -58,3 +58,4 @@ string text = await File.ReadAllTextAsync("note.txt");
 - Alongside: [Span and Memory](../12a-span-and-memory/overview.en.md), [file upload](../../recipes/file-upload/overview.en.md)
 - Python analogue: [Files and I/O](../../../python/modules/11-files-and-io/overview.en.md)
 - [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)
+- [Rust I/O and serde](../../../rust/modules/14-io-and-serde/overview.en.md)

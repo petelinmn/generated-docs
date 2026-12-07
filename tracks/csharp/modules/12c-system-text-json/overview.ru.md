@@ -56,3 +56,4 @@ string json = JsonSerializer.Serialize(new { Id = 1 }, JsonSerializerOptions.Web
 - Пререквизиты: [записи](../05-interfaces-structs-records/overview.ru.md)
 - Рядом: [Minimal API](../14-aspnet-core-minimal-api/overview.ru.md), [генераторы кода](../20-reflection-and-source-generators/overview.ru.md), [Refit](../../libraries/refit/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../../../golang/modules/11-io-and-encoding/overview.ru.md)
+- [Ввод-вывод и serde в Rust](../../../rust/modules/14-io-and-serde/overview.ru.md)

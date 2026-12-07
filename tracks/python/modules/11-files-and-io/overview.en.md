@@ -83,3 +83,4 @@ True 8081
 - Next: [12 · Testing with pytest](../12-testing-pytest/overview.en.md)
 - Analogues: [C#: files and streams](../../../csharp/modules/12b-files-and-streams/overview.en.md), [JavaScript: files, streams and processes in Node.js](../../../javascript/modules/16-nodejs-files-streams-processes/overview.en.md)
 - [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)
+- [Rust I/O and serde](../../../rust/modules/14-io-and-serde/overview.en.md)

@@ -79,3 +79,4 @@ fn main() {
 - [C# memory and GC](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [Go memory and GC](../../../golang/modules/15-memory-and-gc/overview.en.md)
 - [Rust concurrency](../12-concurrency/overview.en.md)
+- [Rust I/O and serde](../14-io-and-serde/overview.en.md)
