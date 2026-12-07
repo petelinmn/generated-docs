@@ -92,3 +92,4 @@ contains [True, True, False] 0.67
 - Раньше: [02 · Промпт-инжиниринг](../02-prompt-engineering/overview.ru.md), [07 · RAG](../07-rag/overview.ru.md), [08 · Агенты](../08-agents/overview.ru.md)
 - В треке Claude: [Оценка качества](../../../claude/modules/14-evals/overview.ru.md)
 - [Рецепт: пайплайн оценки](../../recipes/llm-eval-pipeline/overview.ru.md)
+- [Рецепт: извлечение данных](../../recipes/data-extraction/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,structured-output,json,schema,validation,retry]
 versions: "Python 3.12+ (checked on 3.15); stdlib only"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Structured output
@@ -97,3 +97,4 @@ The check does not just parse JSON but compares fields and types; `bool` is reje
 - Before: [02 · Prompt engineering](../02-prompt-engineering/overview.en.md), [03 · Working with the API](../03-llm-apis/overview.en.md)
 - Next: [05 · Tool use](../05-tool-use/overview.en.md)
 - In the Claude track: [Structured output](../../../claude/modules/04-structured-output/overview.en.md)
+- [Recipe: data extraction](../../recipes/data-extraction/overview.en.md)

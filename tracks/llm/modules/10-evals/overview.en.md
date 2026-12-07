@@ -92,3 +92,4 @@ Strict matching gives 0.33, a containment check gives 0.67: the choice of metric
 - Before: [02 · Prompt engineering](../02-prompt-engineering/overview.en.md), [07 · RAG](../07-rag/overview.en.md), [08 · Agents](../08-agents/overview.en.md)
 - In the Claude track: [Evals](../../../claude/modules/14-evals/overview.en.md)
 - [Recipe: an evaluation pipeline](../../recipes/llm-eval-pipeline/overview.en.md)
+- [Recipe: data extraction](../../recipes/data-extraction/overview.en.md)

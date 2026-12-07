@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,structured-output,json,schema,validation,retry]
 versions: "Python 3.12+ (checked on 3.15); stdlib only"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Структурированный вывод
@@ -97,3 +97,4 @@ for raw in ['{"name": "Ann", "age": 30, "tags": ["a"]}',
 - Раньше: [02 · Промпт-инжиниринг](../02-prompt-engineering/overview.ru.md), [03 · Работа с API](../03-llm-apis/overview.ru.md)
 - Дальше: [05 · Tool use](../05-tool-use/overview.ru.md)
 - В треке Claude: [Структурированный вывод](../../../claude/modules/04-structured-output/overview.ru.md)
+- [Рецепт: извлечение данных](../../recipes/data-extraction/overview.ru.md)
