@@ -86,3 +86,4 @@ Two operations run simultaneously, and `await` waits for both.
 [Recipe: fetch with retries](../../recipes/fetch-with-retry/overview.en.md)
 [TypeScript: types for asynchronous code](../../../typescript/modules/12-async-types/overview.en.md)
 - [RxJS observables and subscriptions](../../../rxjs/modules/01-observables-and-subscriptions/overview.en.md)
+- [RxJS combining streams](../../../rxjs/modules/05-combination/overview.en.md)

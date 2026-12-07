@@ -85,3 +85,4 @@ scheduler.run(() => {
 - [03 · Базовые операторы](../../modules/03-basic-operators/overview.ru.md)
 - [02 · Создание потоков](../../modules/02-creation/overview.ru.md)
 - [Цикл событий в JavaScript](../../../javascript/modules/13-event-loop-and-concurrency/overview.ru.md)
+- [RxJS: комбинирование потоков](../05-combination/overview.ru.md)

@@ -85,3 +85,4 @@ source is unchanged: 5
 - [02 · Создание потоков](../../modules/02-creation/overview.ru.md)
 - [Массивы и коллекции в JavaScript](../../../javascript/modules/07-arrays-and-collections/overview.ru.md)
 - [RxJS: операторы времени](../04-time-operators/overview.ru.md)
+- [RxJS: комбинирование потоков](../05-combination/overview.ru.md)

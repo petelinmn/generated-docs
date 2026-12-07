@@ -85,3 +85,4 @@ source is unchanged: 5
 - [02 · Creating streams](../../modules/02-creation/overview.en.md)
 - [JavaScript arrays and collections](../../../javascript/modules/07-arrays-and-collections/overview.en.md)
 - [RxJS time operators](../04-time-operators/overview.en.md)
+- [RxJS combining streams](../05-combination/overview.en.md)

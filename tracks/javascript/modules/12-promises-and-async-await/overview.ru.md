@@ -86,3 +86,4 @@ a b
 [Рецепт: fetch с повторами](../../recipes/fetch-with-retry/overview.ru.md)
 [TypeScript: типы для асинхронного кода](../../../typescript/modules/12-async-types/overview.ru.md)
 - [RxJS: Observable и подписки](../../../rxjs/modules/01-observables-and-subscriptions/overview.ru.md)
+- [RxJS: комбинирование потоков](../../../rxjs/modules/05-combination/overview.ru.md)
