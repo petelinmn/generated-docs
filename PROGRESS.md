@@ -962,3 +962,57 @@
 - [ ] 18-unsafe-and-ffi
 - [ ] 19-performance-and-memory
 - [ ] 20-design-and-idioms
+
+## rxjs
+
+### Часть 1. Основы
+
+- [ ] 01-observables-and-subscriptions
+- [ ] 02-creation
+- [ ] 03-basic-operators
+- [ ] 04-time-operators
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-combination
+- [ ] 06-higher-order-mapping
+- [ ] 07-subjects-and-sharing
+- [ ] 08-error-handling
+- [ ] 09-testing
+
+### Часть 3. Темы для опытных
+
+- [ ] 10-schedulers
+- [ ] 11-custom-operators
+- [ ] 12-patterns-and-pitfalls
+
+## angular
+
+### Часть 1. Основы
+
+- [ ] 01-basics-and-cli
+- [ ] 02-templates
+- [ ] 03-signals
+- [ ] 04-component-interaction
+- [ ] 05-dependency-injection
+- [ ] 06-directives-and-pipes
+- [ ] 07-routing
+
+### Часть 2. Продвинутые темы
+
+- [ ] 08-http
+- [ ] 09-forms
+- [ ] 10-rxjs-in-angular
+- [ ] 11-state-management
+- [ ] 12-change-detection
+- [ ] 13-testing
+- [ ] 14-styling-and-animations
+
+### Часть 3. Темы для опытных
+
+- [ ] 15-performance
+- [ ] 16-ssr-and-hydration
+- [ ] 17-dynamic-components-and-advanced-di
+- [ ] 18-security
+- [ ] 19-architecture
+- [ ] 20-internals-and-migration

@@ -15,6 +15,8 @@
 | [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер |
 | [TypeScript](tracks/typescript/overview.ru.md) | система типов, дженерики, условные типы, конфигурация, vitest |
 | [React](tracks/react/overview.ru.md) | компоненты, JSX, состояние, хуки, производительность, тестирование |
+| [RxJS](tracks/rxjs/overview.ru.md) | потоки и подписки, операторы, комбинирование, Subject, ошибки, тестирование |
+| [Angular](tracks/angular/overview.ru.md) | компоненты, сигналы, DI, маршрутизация, формы, HTTP, SSR, производительность |
 | [Kubernetes](tracks/kubernetes/overview.ru.md) | контейнеры, workload-ы, сеть, Helm, безопасность, GitOps |
 | [Docker](tracks/docker/overview.ru.md) | контейнеры, образы, Dockerfile, тома, сети, Compose, безопасность |
 | [Linux](tracks/linux/overview.ru.md) | shell, права, процессы, bash-скрипты, systemd, сеть, диагностика |

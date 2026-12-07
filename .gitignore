@@ -80,3 +80,7 @@ coverage.out
 target/
 *.pdb
 **/*.rs.bk
+
+# Angular
+.angular/
+tracks/**/dist/

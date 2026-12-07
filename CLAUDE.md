@@ -138,6 +138,8 @@ code/
 | javascript | `package.json` (`"type": "module"`), `examples/exNN-name.js`, `solutions/`, `tests/*.test.js` | встроенный раннер `node:test` | `npm test` (`node --test`) |
 | typescript | `package.json`, `tsconfig.json`, `examples/exNN-name.ts`, `solutions/`, `tests/*.test.ts` | vitest | `npm test` (`vitest run`); типы — `npx tsc --noEmit` |
 | react | `package.json` (`"type": "module"`), `tsconfig.json`, `examples/exNN-name.tsx`, `solutions/`, `tests/*.test.tsx` | vitest + Testing Library | `npm test` (`vitest run`); типы — `npx tsc --noEmit` |
+| rxjs | `package.json` (`"type": "module"`), `tsconfig.json`, `examples/exNN-name.ts`, `solutions/`, `tests/*.test.ts`; уровни 1–4 без `code/` | vitest; операторы со временем — `TestScheduler` | `npm test` (`vitest run`); типы — `npx tsc --noEmit` |
+| angular | проект Angular CLI в `code/`: примеры в `src/app/examples/`, решения в `src/app/solutions/`, тесты `*.spec.ts` рядом; уровни 1–4 без `code/` | Vitest через `ng test` | `npm test` |
 | kubernetes | `examples/NN-name.yaml`, ресурсы в namespace `learn-NN` | bats: kubeconform + проверка в kind | `bats tests` |
 | docker | `examples/NN-name/` (Dockerfile, `compose.yaml`, исходники); контейнеры и образы с префиксом `learn-`/`learn/`, свободные порты | bats: сборка образа и проверка запуска; hadolint для Dockerfile; тесты с живым Docker пропускаются без доступного демона | `bats tests` |
 | linux | `examples/NN-name.sh` (`#!/usr/bin/env bash`, `set -euo pipefail`, без замечаний shellcheck) | bats | `bats tests` |
