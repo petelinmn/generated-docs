@@ -100,3 +100,4 @@ pen 1 Item { name: "pen", price: 1 }
 - [Python modules and packages](../../../python/modules/04-modules-and-packages/overview.en.md)
 - [Testing in Rust](../07-testing/overview.en.md)
 - [Rust macros](../17-macros/overview.en.md)
+- [Rust design and idioms](../20-design-and-idioms/overview.en.md)

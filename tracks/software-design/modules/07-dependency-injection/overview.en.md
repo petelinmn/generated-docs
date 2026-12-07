@@ -114,3 +114,4 @@ All examples were run on C# (.NET 11, `Microsoft.Extensions.DependencyInjection`
 - In C#: [Dependency injection, configuration, logging](../../../csharp/modules/13-di-config-logging/overview.en.md), [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)
 - [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)
+- [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)

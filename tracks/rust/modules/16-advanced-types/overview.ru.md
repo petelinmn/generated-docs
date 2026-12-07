@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, type-system, traits, generics, typestate]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 16 · Продвинутая система типов
@@ -115,3 +115,4 @@ fn main() {
 - [11 · Умные указатели](../../modules/11-smart-pointers/overview.ru.md)
 - [Интерфейсы, структуры и records в C#](../../../csharp/modules/05-interfaces-structs-records/overview.ru.md)
 - [Коллекции и обобщения в C#](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
+- [Проектирование и идиомы Rust](../20-design-and-idioms/overview.ru.md)

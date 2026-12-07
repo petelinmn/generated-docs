@@ -91,3 +91,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - [Testing in Go](../../../golang/modules/07-testing/overview.en.md)
 - [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
+- [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, type-system, traits, generics, typestate]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 16 · Advanced type system
@@ -115,3 +115,4 @@ fn main() {
 - [11 · Smart pointers](../../modules/11-smart-pointers/overview.en.md)
 - [C# interfaces, structs and records](../../../csharp/modules/05-interfaces-structs-records/overview.en.md)
 - [C# collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
+- [Rust design and idioms](../20-design-and-idioms/overview.en.md)

@@ -114,3 +114,4 @@ smtp -> a@x.io
 - В C#: [Внедрение зависимостей, конфигурация, логирование](../../../csharp/modules/13-di-config-logging/overview.ru.md), [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)
 - [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)
+- [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)

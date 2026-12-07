@@ -91,3 +91,4 @@ good afternoon
 - [Тестирование в Go](../../../golang/modules/07-testing/overview.ru.md)
 - [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)
 - [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)
+- [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)

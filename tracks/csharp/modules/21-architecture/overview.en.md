@@ -81,3 +81,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - Software design: [10 · Architectural patterns](../../../software-design/modules/10-architectural-patterns/overview.en.md)
 - Software design: [11 · Domain-driven design](../../../software-design/modules/11-domain-driven-design/overview.en.md)
 - [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)
+- [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, project-layout, api-design, dependency-injection, idioms]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 19 · Design and idioms
@@ -143,3 +143,4 @@ orders: empty order
 - [Dependency injection](../../../software-design/modules/07-dependency-injection/overview.en.md)
 - [Designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md)
 - [Architecture in C#](../../../csharp/modules/21-architecture/overview.en.md)
+- [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)
