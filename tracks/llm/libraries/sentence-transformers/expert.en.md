@@ -167,8 +167,8 @@ Your data and language may differ.
 - [Quiz](quiz.en.md)
 - [06 · Embeddings and vector search](../../modules/06-embeddings/overview.en.md)
 - [07 · RAG](../../modules/07-rag/overview.en.md)
-- Qdrant
-- pgvector
+- [Qdrant](../qdrant/overview.en.md)
+- [pgvector](../pgvector/overview.en.md)
 
 ## Sources
 

@@ -93,3 +93,4 @@ The vectors here are made up and three-dimensional: real ones have hundreds or t
 - In the Claude track: [Documents and citations](../../../claude/modules/06-documents-and-citations/overview.en.md)
 - [Ollama](../../libraries/ollama/overview.en.md)
 - [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)
+- [Qdrant](../../libraries/qdrant/overview.en.md)

@@ -110,3 +110,4 @@ Question: How many days for refunds?
 - Раньше: [06 · Эмбеддинги](../06-embeddings/overview.ru.md), [01 · Как работают LLM](../01-how-llms-work/overview.ru.md)
 - В треке Claude: [Документы и цитаты](../../../claude/modules/06-documents-and-citations/overview.ru.md)
 - [sentence-transformers](../../libraries/sentence-transformers/overview.ru.md)
+- [Qdrant](../../libraries/qdrant/overview.ru.md)

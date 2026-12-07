@@ -110,3 +110,4 @@ The simplest lexical search returned `d1` and `d2`; for a query with no matches 
 - Before: [06 · Embeddings](../06-embeddings/overview.en.md), [01 · How LLMs work](../01-how-llms-work/overview.en.md)
 - In the Claude track: [Documents and citations](../../../claude/modules/06-documents-and-citations/overview.en.md)
 - [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)
+- [Qdrant](../../libraries/qdrant/overview.en.md)

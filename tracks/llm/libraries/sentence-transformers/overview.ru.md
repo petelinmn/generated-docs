@@ -64,5 +64,5 @@ vectors = model.encode(["first text", "second text"])
 
 - [06 · Эмбеддинги и векторный поиск](../../modules/06-embeddings/overview.ru.md)
 - [07 · RAG](../../modules/07-rag/overview.ru.md)
-- Qdrant
-- pgvector
+- [Qdrant](../qdrant/overview.ru.md)
+- [pgvector](../pgvector/overview.ru.md)

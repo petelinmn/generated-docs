@@ -78,8 +78,8 @@ There are hardly any shared words, yet the right documents come first.
 - [Advanced theory](advanced.en.md)
 - [06 · Embeddings and vector search](../../modules/06-embeddings/overview.en.md)
 - [07 · RAG](../../modules/07-rag/overview.en.md)
-- Qdrant
-- pgvector
+- [Qdrant](../qdrant/overview.en.md)
+- [pgvector](../pgvector/overview.en.md)
 
 ## Sources
 
