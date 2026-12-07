@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [service, clusterip, nodeport, loadbalancer, dns, coredns, endpointslice, kube-proxy, headless-service]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Service and networking
@@ -84,3 +84,4 @@ hello from web-8678fd4948-7xm64
 - [Balancing algorithms in .NET](../../../system-design/modules/02-scalability-and-load-balancing/overview.en.md)
 - Docker counterpart: [Docker · 05 Networking](../../../docker/modules/05-networking/overview.en.md)
 - Foundation: [Linux: networking](../../../linux/modules/10-networking/overview.en.md)
+- [Canary and blue-green](../../recipes/canary-deployment/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ingress, gateway-api, httproute, gateway, ingress-controller, envoy-gateway, ingress-nginx, tls, routing]
 versions: "Kubernetes 1.37.0 (kind v0.34), Gateway API CRDs v1.4.1, Envoy Gateway v1.7.4, ingress-nginx 1.15.1 (проект выведен из поддержки)"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-04
 ---
 
 # Ingress и Gateway API
@@ -77,3 +77,4 @@ v1 api from web-v1-584794c796-qxvt5
 - Дальше: [10 · Namespace и RBAC](../10-namespaces-and-rbac/overview.ru.md)
 - Выкатка и canary: [05 · Deployment и ReplicaSet](../05-deployments/overview.ru.md)
 - Фундамент: [трек Linux](../../../linux/overview.ru.md) — сеть, TLS, прокси
+- [Canary и blue-green](../../recipes/canary-deployment/overview.ru.md)

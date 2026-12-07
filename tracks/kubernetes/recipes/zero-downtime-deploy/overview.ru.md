@@ -105,4 +105,4 @@ $ kubectl -n learn-rzd delete pod load --wait=true > /dev/null; kubectl -n learn
 - [05 · Deployment и ReplicaSet](../../modules/05-deployments/overview.ru.md)
 - [11 · Probes и ресурсы](../../modules/11-probes-and-resources/overview.ru.md)
 - [06 · Services](../../modules/06-services/overview.ru.md)
-- Canary и blue-green
+- [Canary и blue-green](../canary-deployment/overview.ru.md)
