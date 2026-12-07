@@ -101,3 +101,4 @@ func main() {
 - [Go I/O and encoding](../11-io-and-encoding/overview.en.md)
 - [Go reflection, unsafe and code generation](../18-reflection-unsafe-and-codegen/overview.en.md)
 - [Go design and idioms](../19-design-and-idioms/overview.en.md)
+- [Rust traits and generics](../../../rust/modules/08-traits-and-generics/overview.en.md)

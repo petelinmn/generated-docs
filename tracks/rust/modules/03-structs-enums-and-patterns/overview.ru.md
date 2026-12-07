@@ -94,3 +94,4 @@ Empty -> 0.00
 - [02 · Владение и заимствование](../../modules/02-ownership-and-borrowing/overview.ru.md)
 - [Структуры и методы в Go](../../../golang/modules/03-functions-structs-methods/overview.ru.md)
 - [Обработка ошибок в Rust](../05-error-handling/overview.ru.md)
+- [Трейты и дженерики в Rust](../08-traits-and-generics/overview.ru.md)

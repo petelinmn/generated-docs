@@ -94,3 +94,4 @@ Empty -> 0.00
 - [02 · Ownership and borrowing](../../modules/02-ownership-and-borrowing/overview.en.md)
 - [Go structs and methods](../../../golang/modules/03-functions-structs-methods/overview.en.md)
 - [Rust error handling](../05-error-handling/overview.en.md)
+- [Rust traits and generics](../08-traits-and-generics/overview.en.md)

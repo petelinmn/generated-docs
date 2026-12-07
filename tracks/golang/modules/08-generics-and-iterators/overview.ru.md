@@ -102,3 +102,4 @@ func main() {
 - [Итераторы и генераторы в Python](../../../python/modules/07-iterators-and-generators/overview.ru.md)
 - [LINQ](../../../csharp/modules/07-linq/overview.ru.md)
 - [Reflect, unsafe и генерация кода в Go](../18-reflection-unsafe-and-codegen/overview.ru.md)
+- [Трейты и дженерики в Rust](../../../rust/modules/08-traits-and-generics/overview.ru.md)

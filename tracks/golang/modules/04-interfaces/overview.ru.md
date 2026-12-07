@@ -101,3 +101,4 @@ func main() {
 - [Ввод-вывод и кодирование в Go](../11-io-and-encoding/overview.ru.md)
 - [Reflect, unsafe и генерация кода в Go](../18-reflection-unsafe-and-codegen/overview.ru.md)
 - [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)
+- [Трейты и дженерики в Rust](../../../rust/modules/08-traits-and-generics/overview.ru.md)
