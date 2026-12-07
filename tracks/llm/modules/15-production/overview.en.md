@@ -93,3 +93,4 @@ The third request was blocked before spending: 0.4 + 0.4 is already 0.8, adding 
 - In the Claude track: [Deployment and production](../../../claude/modules/17-production/overview.en.md)
 - Security: [16 · LLM security](../16-security/overview.en.md)
 - [Provider SDKs](../../libraries/provider-sdks/overview.en.md)
+- [Recipe: an evaluation pipeline](../../recipes/llm-eval-pipeline/overview.en.md)

@@ -93,3 +93,4 @@ blocked: 1.20 > 1.00
 - В треке Claude: [Развёртывание и production](../../../claude/modules/17-production/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [SDK провайдеров](../../libraries/provider-sdks/overview.ru.md)
+- [Рецепт: пайплайн оценки](../../recipes/llm-eval-pipeline/overview.ru.md)

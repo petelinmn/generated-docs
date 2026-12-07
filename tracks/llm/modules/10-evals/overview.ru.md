@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,evals,metrics,llm-as-judge,regression-testing,dataset]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, stub judge"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Оценка качества (evals)
@@ -91,3 +91,4 @@ contains [True, True, False] 0.67
 
 - Раньше: [02 · Промпт-инжиниринг](../02-prompt-engineering/overview.ru.md), [07 · RAG](../07-rag/overview.ru.md), [08 · Агенты](../08-agents/overview.ru.md)
 - В треке Claude: [Оценка качества](../../../claude/modules/14-evals/overview.ru.md)
+- [Рецепт: пайплайн оценки](../../recipes/llm-eval-pipeline/overview.ru.md)
