@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, security, threat-modeling, authorization, password-hashing, hmac, ssrf]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Безопасность архитектуры

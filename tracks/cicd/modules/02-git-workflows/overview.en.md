@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git,branching-strategy,pull-request,trunk-based-development,git-tags,semver,conventional-commits,branch-protection]
 versions: "Git 2.53, GitHub (rulesets, branch protection)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Git for CI/CD

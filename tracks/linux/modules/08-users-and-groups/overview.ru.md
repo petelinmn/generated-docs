@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,users,groups,sudo,sudoers,passwd,shadow,useradd,uid]
 versions: "Ubuntu 26.04 LTS, shadow (useradd), sudo-rs 0.2.13"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Пользователи и группы

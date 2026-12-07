@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,systemd,systemctl,journalctl,unit-file,systemd-timer,service]
 versions: "Ubuntu 26.04 LTS, systemd 259"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # systemd и журнал

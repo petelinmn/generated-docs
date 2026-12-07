@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, closures, iterators, functional]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 10 · Closures and iterators

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,production,cost,latency,observability,guardrails,fallback,reliability]
 versions: "Python 3.12+ (checked on 3.15); stdlib only"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # LLM в production

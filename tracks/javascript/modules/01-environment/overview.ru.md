@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [nodejs, npm, package-json, esm, commonjs, repl, node-test, env-file]
 versions: "Node.js 24.15 LTS, npm 11.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Окружение и инструменты

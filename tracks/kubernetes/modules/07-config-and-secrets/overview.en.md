@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [configmap, secret, environment-variables, volume, base64, immutable, configuration, encryption-at-rest]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # ConfigMap and Secret

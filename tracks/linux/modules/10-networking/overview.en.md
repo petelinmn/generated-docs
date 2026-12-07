@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,networking,ip,ss,dns,curl,nftables,firewall,routing]
 versions: "Ubuntu 26.04 LTS, iproute2 6.19, curl 8.18, nftables 1.1.6"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Networking

@@ -10,7 +10,7 @@ tags: [claude, evals, batch-api, retries, reliability]
 versions: "Claude 5.5 family; anthropic 2.14.0; Message Batches API"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Batch, evals and reliability

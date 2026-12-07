@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Примитивы синхронизации

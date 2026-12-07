@@ -9,7 +9,7 @@ part: 2
 tags: [typer,cli,command-line]
 versions: "Typer 0.29, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Typer: экспертная теория

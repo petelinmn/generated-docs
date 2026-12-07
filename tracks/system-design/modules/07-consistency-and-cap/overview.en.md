@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, consistency, cap-theorem, isolation-levels, mvcc, write-skew, crdt]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Consistency and CAP

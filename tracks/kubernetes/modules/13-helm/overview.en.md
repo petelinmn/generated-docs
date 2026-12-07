@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [helm, chart, values, release, templates, hooks, package-manager]
 versions: "Helm 4.3, Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Helm

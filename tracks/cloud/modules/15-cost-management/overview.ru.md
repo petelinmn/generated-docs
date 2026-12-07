@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cost, finops, reservations, spot-vm, budget]
 versions: "Microsoft Cost Management; Azure Retail Prices API 2023-01-01-preview; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 15 · Стоимость

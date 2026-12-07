@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, goroutines, channels, select, concurrency]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 09 · Goroutines and channels

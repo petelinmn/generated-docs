@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cicd, docker, ghcr, container-registry, supply-chain, buildkit]
 versions: "Docker 29.6.1 (BuildKit 0.31), docker/metadata-action 6, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Docker image to GHCR

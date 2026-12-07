@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,text-processing,grep,sed,awk,jq,pipes,xargs]
 versions: "Ubuntu 26.04 LTS, GNU grep 3.12, GNU sed 4.9, mawk 1.3.4, uutils coreutils 0.10, jq 1.8.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Обработка текста

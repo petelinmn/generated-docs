@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,github-actions,dora-metrics,ci-observability,troubleshooting,logging,flaky-tests]
 versions: "GitHub Actions, GitHub CLI, act 0.2, Python 3.13, DORA (5 metrics)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Метрики и диагностика

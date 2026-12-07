@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [iterators,generators,yield,lazy-evaluation,itertools,generator-expressions]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Iterators and generators

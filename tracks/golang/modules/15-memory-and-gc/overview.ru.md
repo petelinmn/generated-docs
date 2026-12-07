@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, memory, garbage-collector, escape-analysis, allocation]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 15 · Память и сборщик мусора

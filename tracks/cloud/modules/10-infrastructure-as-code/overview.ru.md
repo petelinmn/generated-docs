@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [infrastructure-as-code, bicep, arm-templates, terraform, idempotency]
 versions: "Bicep; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 10 · Инфраструктура как код

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,security,tls,sasl,acl,authorization,quotas]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Kafka security

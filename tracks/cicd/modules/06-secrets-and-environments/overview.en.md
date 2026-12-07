@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,secrets,environments,github-token,permissions,deployment]
 versions: "GitHub Actions, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Secrets and environments

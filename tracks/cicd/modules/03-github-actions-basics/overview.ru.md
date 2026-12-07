@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,workflow,runner,ci,yaml,github-token]
 versions: "GitHub Actions (actions/checkout@v7, setup-python@v7), act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Основы GitHub Actions

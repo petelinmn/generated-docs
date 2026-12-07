@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Транзакции

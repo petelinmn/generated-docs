@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [identity, rbac, entra-id, managed-identity, workload-identity]
 versions: "Azure RBAC; Azure.Identity 1.21.0; Azure.Storage.Blobs 12.30.2; Azure.Security.KeyVault.Secrets 4.12.0; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 02 · Identity and access

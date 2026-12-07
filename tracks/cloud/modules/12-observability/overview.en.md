@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, azure-monitor, application-insights, kql, opentelemetry]
 versions: "Azure Monitor; Application Insights; Azure.Monitor.OpenTelemetry.Exporter 1.10.0; OpenTelemetry 1.21.0; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 12 · Observability

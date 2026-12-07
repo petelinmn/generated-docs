@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [ef-core, orm, dbcontext, linq, change-tracking, migrations, n-plus-one, optimistic-concurrency, transactions, query-filters, raw-sql, inheritance-mapping, interceptors]
 versions: "EF Core 11.0, .NET 11, C# 15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # EF Core

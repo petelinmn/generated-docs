@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [types, typeof, coercion, equality, nan, bigint, symbol, null, undefined, truthy-falsy, nullish-coalescing]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Types and values

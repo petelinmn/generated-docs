@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [modules,packages,import-system,python-m,src-layout,uv,circular-imports,lazy-imports]
 versions: "Python 3.12+ (examples: 3.15), uv 0.13"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Modules and packages

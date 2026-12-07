@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, resilience, retry, circuit-breaker, bulkhead, rate-limiting, load-shedding]
 versions: ".NET 11, C# 15; Polly.Core 8.9.1; System.Threading.RateLimiting 11.0.0"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Reliability patterns

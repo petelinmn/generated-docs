@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,internals,namespaces,cgroups,overlayfs,runc,containerd,oci]
 versions: "Docker Engine 29.6 (containerd image store, runc, cgroup v2)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Docker internals

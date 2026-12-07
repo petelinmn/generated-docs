@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 12 · HTTP-сервисы

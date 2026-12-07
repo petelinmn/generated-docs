@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [serverless, azure-functions, durable-functions, triggers, idempotency]
 versions: "Azure Functions 4.x, isolated worker 2.52.0; .NET 10 for functions; .NET 11 for models"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 08 · Serverless

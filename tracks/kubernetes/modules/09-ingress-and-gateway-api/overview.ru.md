@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ingress, gateway-api, httproute, gateway, ingress-controller, envoy-gateway, ingress-nginx, tls, routing]
 versions: "Kubernetes 1.37.0 (kind v0.34), Gateway API CRDs v1.4.1, Envoy Gateway v1.7.4, ingress-nginx 1.15.1 (проект выведен из поддержки)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Ingress и Gateway API

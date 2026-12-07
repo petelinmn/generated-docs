@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, reflection, unsafe, code-generation, build-tags, cgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 18 · Reflection, unsafe and code generation

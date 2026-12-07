@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,sql-server,sqlcmd,schema,batch]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Основы SQL Server

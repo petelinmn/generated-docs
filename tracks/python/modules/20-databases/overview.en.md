@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [databases,sql,sqlite,sqlalchemy,orm,alembic,migrations,transactions]
 versions: "SQLAlchemy 2.1, Alembic 1.20, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Databases

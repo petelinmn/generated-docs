@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [packaging,pyproject,wheel,uv,dependencies,pypi,semver]
 versions: "Python 3.12+, uv 0.13 (examples: Python 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Упаковка и публикация

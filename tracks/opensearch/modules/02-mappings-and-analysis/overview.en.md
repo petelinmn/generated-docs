@@ -10,7 +10,7 @@ tags: [mapping, analyzer, inverted-index, text-keyword, nested, dynamic-mapping]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Mappings and text analysis

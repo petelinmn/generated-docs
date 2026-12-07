@@ -9,7 +9,7 @@ part: 2
 tags: [type-hints,static-typing,mypy,generics,protocols,typing]
 versions: "Python 3.12+ (examples: 3.15), mypy 2.4"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Аннотации типов: продвинутая теория

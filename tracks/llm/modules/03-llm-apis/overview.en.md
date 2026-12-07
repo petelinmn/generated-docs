@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,api,rest,streaming,sse,rate-limit,retry,backoff,token-cost]
 versions: "Python 3.12+ (checked on 3.15); provider-neutral, no network calls"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Working with LLM APIs

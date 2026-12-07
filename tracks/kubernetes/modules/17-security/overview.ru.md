@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [networkpolicy, pod-security-admission, pod-security-standards, securitycontext, capabilities, serviceaccount, validatingadmissionpolicy, seccomp]
 versions: "Kubernetes 1.37.0 (kind v0.34, kindnet), kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Безопасность подов и сети

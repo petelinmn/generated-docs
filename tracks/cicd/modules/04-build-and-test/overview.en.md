@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,github-actions,matrix,caching,artifacts,test-reports,pytest]
 versions: "GitHub Actions (setup-python@v7, cache@v6, upload-artifact@v7, download-artifact@v8), Python 3.12–3.14, pytest 9.2, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Build and test in CI

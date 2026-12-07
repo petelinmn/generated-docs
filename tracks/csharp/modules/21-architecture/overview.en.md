@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [architecture, clean-architecture, ddd, cqrs, vertical-slices, hexagonal-architecture, architecture-tests]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Application architecture

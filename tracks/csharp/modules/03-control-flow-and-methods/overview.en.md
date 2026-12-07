@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [control-flow, switch-expression, pattern-matching, loops, methods, ref-out-in, overloading, local-functions, closures]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Control flow and methods

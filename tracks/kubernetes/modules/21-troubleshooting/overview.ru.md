@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [troubleshooting, debugging, crashloopbackoff, imagepullbackoff, oomkilled, pending, endpoints, dns, kubectl-debug, events, finalizer]
 versions: "Kubernetes 1.37.0 (kind v0.34, 3 ноды), kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Диагностика: Pending, CrashLoopBackOff, сеть, ноды

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux, file-permissions, chmod, umask, acl, setuid]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Files and permissions

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [files,streams,file-io,encoding,compression]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Files and streams

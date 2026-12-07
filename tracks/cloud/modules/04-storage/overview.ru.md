@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [storage, blob-storage, queues, sas, optimistic-concurrency]
 versions: "Azure Storage; Azurite 3.38.0; Azure.Storage.Blobs 12.30.2; Azure.Storage.Queues 12.28.2; Azure.Data.Tables 12.13.0; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 04 · Хранилище

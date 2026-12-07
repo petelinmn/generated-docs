@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cd,deployment-strategies,blue-green,canary,rolling-update,feature-flags,database-migrations,rollback]
 versions: "GitHub Actions, nginx 1.27, Kubernetes Deployment, Argo Rollouts 1.10, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Стратегии развёртывания

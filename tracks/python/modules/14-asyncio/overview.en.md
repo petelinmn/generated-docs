@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [asyncio,async-await,event-loop,coroutine,concurrency,structured-concurrency]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Asyncio

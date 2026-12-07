@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,docker,github-actions,buildx,ghcr,service-containers,container-registry]
 versions: "GitHub Actions, docker/build-push-action@v7, setup-buildx-action@v4, login-action@v4, metadata-action@v6, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Containers in CI

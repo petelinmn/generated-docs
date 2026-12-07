@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,image-size,non-root,read-only,capabilities,hardening,least-privilege]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Оптимизация и безопасность образов

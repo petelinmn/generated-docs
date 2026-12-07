@@ -10,7 +10,7 @@ tags: [claude, context-window, compaction, context-editing, token-counting]
 versions: "Claude 5.5 family; anthropic 2.14.0; beta compact-2026-09-04, compact-2026-01-12, context-management-2025-06-27; Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Compaction and long context

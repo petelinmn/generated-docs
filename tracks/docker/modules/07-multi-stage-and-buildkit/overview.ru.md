@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,multi-stage,buildkit,build-secrets,cache-mount,scratch]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Многоэтапная сборка и BuildKit

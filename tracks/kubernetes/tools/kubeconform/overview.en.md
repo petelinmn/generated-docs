@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubeconform,validation,json-schema,manifests,ci]
 versions: "kubeconform 0.8.0, Kubernetes 1.37"
 status: draft
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 # kubeconform: manifest validation

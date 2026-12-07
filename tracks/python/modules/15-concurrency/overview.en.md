@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [threads,multiprocessing,gil,concurrency,parallelism,thread-safety]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Threads and processes

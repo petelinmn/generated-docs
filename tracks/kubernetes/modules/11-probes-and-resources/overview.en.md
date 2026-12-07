@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [probes, liveness-probe, readiness-probe, startup-probe, resources, requests, limits, qos, cgroups, cpu-throttling, oomkilled]
 versions: "Kubernetes 1.37.0 (kind v0.34, cgroup v2), kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Probes and resources

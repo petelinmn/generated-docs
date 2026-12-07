@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [messaging, service-bus, event-grid, event-hubs, idempotency]
 versions: "Azure Service Bus; Azure Event Grid; Azure Event Hubs; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 07 · Обмен сообщениями

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,containers,namespaces,cgroups,docker-run,container-lifecycle]
 versions: "Docker Engine 29.6 (checked on Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Контейнеры и Docker

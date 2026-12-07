@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [dotnet, dotnet-cli, sdk, runtime, clr, jit, native-aot, msbuild, nuget, file-based-apps]
 versions: ".NET 11 (SDK 11.0.100, runtime 11.0.0), C# 15"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Платформа .NET и dotnet CLI

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [types, numbers, strings, list, tuple, dict, set, mutability, references]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Типы и структуры данных

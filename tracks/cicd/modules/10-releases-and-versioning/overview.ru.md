@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,cd,releases,semver,conventional-commits,changelog,release-please,trusted-publishing]
 versions: "GitHub Actions, SemVer 2.0.0, Conventional Commits 1.0.0, release-please-action@v5, gh CLI, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Релизы и версии

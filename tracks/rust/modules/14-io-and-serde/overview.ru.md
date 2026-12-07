@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, io, files, json, serialization]
 versions: "Rust 1.100; edition 2024; serde 1.0; serde_json 1.0"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 14 · Ввод-вывод и serde

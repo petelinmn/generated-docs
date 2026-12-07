@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [yarp, reverse-proxy, api-gateway, load-balancing, aspnet-core]
 versions: "YARP 2.3.0, .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # YARP

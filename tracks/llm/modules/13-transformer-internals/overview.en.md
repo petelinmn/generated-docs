@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,transformer,attention,self-attention,positional-encoding,kv-cache,causal-mask]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy sizes"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # The transformer from the inside

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 17 · Производительность и профилирование

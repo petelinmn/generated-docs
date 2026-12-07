@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,token,tokenization,bpe,next-token-prediction,temperature,sampling,context-window,hallucination]
 versions: "Python 3.12+ (checked on 3.15); no model or provider specifics"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # How LLMs work

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [volume, persistentvolume, persistentvolumeclaim, storageclass, emptydir, hostpath, dynamic-provisioning, reclaim-policy, csi]
 versions: "Kubernetes 1.37.0 (kind v0.34, local-path-provisioner), kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Хранилище

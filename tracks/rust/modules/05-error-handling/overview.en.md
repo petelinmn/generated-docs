@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, error-handling, result, thiserror, anyhow, panic]
 versions: "Rust 1.100; edition 2024; thiserror 2.0.21; anyhow 1.0.105"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 05 · Error handling

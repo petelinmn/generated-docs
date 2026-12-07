@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [testing,pytest,fixtures,parametrize,mocking,unit-testing]
 versions: "Python 3.12+ (examples: 3.15), pytest 9.2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Тестирование с pytest

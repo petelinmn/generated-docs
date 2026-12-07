@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [opensearch, ingest-pipeline, data-prepper, etl]
 versions: "OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Ingest pipelines

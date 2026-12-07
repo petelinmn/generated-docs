@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, replication, partitioning, shard, quorum, replication-lag, version-vector]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Репликация и партиционирование

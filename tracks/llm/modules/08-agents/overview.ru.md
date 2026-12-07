@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,agent,agent-loop,planning,memory,multi-agent,guardrails]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, scripted model"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Агенты

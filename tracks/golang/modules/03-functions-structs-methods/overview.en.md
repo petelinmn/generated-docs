@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, functions, structs, methods, pointers, defer, closures]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 03 · Functions, structs and methods

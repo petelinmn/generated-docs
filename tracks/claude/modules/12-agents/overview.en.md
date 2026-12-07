@@ -10,7 +10,7 @@ tags: [claude, agents, subagents, agent-sdk, managed-agents]
 versions: "Claude Code 2.1.332; claude-agent-sdk 0.2.189; anthropic 2.14.0; managed-agents-2026-04-01"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Agents and subagents

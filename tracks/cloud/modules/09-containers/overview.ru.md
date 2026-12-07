@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [containers, container-registry, container-apps, aks, health-checks]
 versions: "Azure Container Registry; Azure Container Apps; AKS; Docker; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 09 · Контейнеры в Azure

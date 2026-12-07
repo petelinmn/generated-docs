@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rust, async-await, tokio, cancellation]
 versions: "Rust 1.100; edition 2024; tokio 1.54"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 13 · Async и Tokio

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance,profiling,benchmarking,tracemalloc,numpy,jit]
 versions: "Python 3.15 (sampling profiler, JIT); most of it 3.11+"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Производительность

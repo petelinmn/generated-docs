@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cron, systemd-timers, at, scheduling]
 versions: "Ubuntu 26.04, systemd"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Scheduling tasks

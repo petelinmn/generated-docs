@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Рефлексия и генераторы кода

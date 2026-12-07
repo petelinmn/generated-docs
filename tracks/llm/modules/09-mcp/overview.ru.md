@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,mcp,json-rpc,tools,resources,client-server]
 versions: "Python 3.12+ (checked on 3.15); message shapes only, no SDK run"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Model Context Protocol

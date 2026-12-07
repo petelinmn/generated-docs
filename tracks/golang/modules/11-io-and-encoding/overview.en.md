@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, io, files, json, time]
 versions: "Go 1.27; encoding/json, encoding/json/v2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 11 · I/O and encoding

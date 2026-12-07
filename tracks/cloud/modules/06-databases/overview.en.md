@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [databases, azure-sql, cosmos-db, partitioning, transient-errors]
 versions: "Azure SQL Database; Azure Cosmos DB for NoSQL; Azure Database for PostgreSQL; .NET 11"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 06 · Databases

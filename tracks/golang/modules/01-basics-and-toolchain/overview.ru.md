@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, go-toolchain, variables, constants, control-flow]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 01 · Основы и инструменты

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [span, memory, stackalloc, ref-struct, array-pool, pipelines, zero-allocation]
 versions: ".NET 11, C# 15; System.IO.Pipelines 11.0.0"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Span и Memory

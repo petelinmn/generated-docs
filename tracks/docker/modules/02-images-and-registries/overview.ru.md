@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,images,layers,tags,digest,registry,docker-pull,docker-push]
 versions: "Docker Engine 29.6 (containerd image store), Docker Registry 2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Образы и реестры

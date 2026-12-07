@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [gc, garbage-collection, managed-heap, generations, large-object-heap, idisposable, using, finalizer, safehandle, memory-leak, weak-reference, pinning, server-gc]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Память и GC

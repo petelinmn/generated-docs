@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, event-sourcing, cqrs, events, projection, snapshot, upcasting]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Event sourcing и CQRS

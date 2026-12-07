@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Storage and disks

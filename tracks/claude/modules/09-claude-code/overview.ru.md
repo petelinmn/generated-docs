@@ -10,7 +10,7 @@ tags: [claude, claude-code, permissions, headless, ci]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Claude Code

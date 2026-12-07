@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Supply chain

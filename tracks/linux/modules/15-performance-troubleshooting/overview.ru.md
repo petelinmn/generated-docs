@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance, load-average, strace, lsof, troubleshooting]
 versions: "Ubuntu 26.04, procps, sysstat"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Производительность и диагностика

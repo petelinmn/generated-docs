@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [exceptions,error-handling,exception-chaining,exception-groups,context-managers,contextlib]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Исключения и контекстные менеджеры

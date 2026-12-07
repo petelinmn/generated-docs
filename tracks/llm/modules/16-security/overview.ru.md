@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,security,prompt-injection,owasp,guardrails,excessive-agency]
 versions: "Python 3.15; provider-neutral, stubbed model; OWASP Top 10 for LLM Applications 2025"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Безопасность LLM

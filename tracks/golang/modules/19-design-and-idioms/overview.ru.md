@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, project-layout, api-design, dependency-injection, idioms]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 19 · Проектирование и идиомы

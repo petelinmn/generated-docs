@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,reusable-workflows,composite-actions,javascript-actions,docker-actions,workflow]
 versions: "GitHub Actions (workflow_call, node24 actions), act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Reuse: reusable workflows and custom actions

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,fine-tuning,lora,qlora,training-data,peft,data-leakage]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, no training run"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Fine-tuning

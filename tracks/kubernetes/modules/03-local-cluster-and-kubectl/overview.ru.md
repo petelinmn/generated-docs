@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, declarative]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Локальный кластер и kubectl

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, scaling, scale-out, load-balancing, consistent-hashing, yarp]
 versions: ".NET 11, C# 15; Yarp.ReverseProxy 2.3.0"
 status: verified
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Scaling and load balancing

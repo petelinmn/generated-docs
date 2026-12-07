@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka-connect, connector, source-connector, sink-connector, smt, rest-api]
 versions: "Apache Kafka 4.3.1 (Kafka Connect, режим distributed)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Kafka Connect

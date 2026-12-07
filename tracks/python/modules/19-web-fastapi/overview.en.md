@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [fastapi,web-api,pydantic,dependency-injection,openapi,asgi]
 versions: "FastAPI 0.165, Pydantic 2.14, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Web with FastAPI

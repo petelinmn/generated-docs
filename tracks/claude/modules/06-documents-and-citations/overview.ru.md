@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [claude, pdf, vision, images, citations, files-api, document-block]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Работа с документами и цитаты
