@@ -76,3 +76,4 @@ hello-app started, GREETING=hi
 - [17 · Namespaces и cgroups](../../modules/17-namespaces-and-cgroups/overview.ru.md)
 - [18 · Загрузка и ядро](../../modules/18-boot-and-kernel/overview.ru.md)
 - [Рецепт: systemd-сервис для приложения](../../recipes/systemd-service-for-app/overview.ru.md)
+- [Рецепт: Nginx как reverse proxy](../../recipes/nginx-reverse-proxy/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,networking,ip,ss,dns,curl,nftables,firewall,routing]
 versions: "Ubuntu 26.04 LTS, iproute2 6.19, curl 8.18, nftables 1.1.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Сеть
@@ -69,3 +69,4 @@ eth0@if443       UP             172.17.0.2/16
 - Раньше: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md), [06 · Процессы и сигналы](../06-processes/overview.ru.md)
 - Контейнеры: [Docker: сеть](../../../docker/modules/05-networking/overview.ru.md), [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.ru.md)
 - Дальше: [11 · systemd](../11-systemd/overview.ru.md), [12 · SSH](../12-ssh/overview.ru.md)
+- [Рецепт: Nginx как reverse proxy](../../recipes/nginx-reverse-proxy/overview.ru.md)

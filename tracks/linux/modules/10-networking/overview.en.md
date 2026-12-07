@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,networking,ip,ss,dns,curl,nftables,firewall,routing]
 versions: "Ubuntu 26.04 LTS, iproute2 6.19, curl 8.18, nftables 1.1.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Networking
@@ -69,3 +69,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [09 · Bash scripting](../09-bash-scripting/overview.en.md), [06 · Processes and signals](../06-processes/overview.en.md)
 - Containers: [Docker: networking](../../../docker/modules/05-networking/overview.en.md), [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.en.md)
 - Next: [11 · systemd](../11-systemd/overview.en.md), [12 · SSH](../12-ssh/overview.en.md)
+- [Recipe: Nginx as a reverse proxy](../../recipes/nginx-reverse-proxy/overview.en.md)
