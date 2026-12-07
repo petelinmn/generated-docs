@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [promise, async-await, promise-all, promise-allsettled, promise-any, microtask, unhandled-rejection, abort-signal]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Promises and async/await
@@ -85,3 +85,4 @@ Two operations run simultaneously, and `await` waits for both.
 - Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)
 [Recipe: fetch with retries](../../recipes/fetch-with-retry/overview.en.md)
 [TypeScript: types for asynchronous code](../../../typescript/modules/12-async-types/overview.en.md)
+- [RxJS observables and subscriptions](../../../rxjs/modules/01-observables-and-subscriptions/overview.en.md)

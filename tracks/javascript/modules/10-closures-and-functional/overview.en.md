@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [closure, higher-order-function, currying, partial-application, composition, memoization, immutability, pure-function]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Closures and functional style
@@ -83,3 +83,4 @@ Every call of `makeCounter` has its own variable `n`.
 - [Custom hooks in React](../../../react/modules/09-custom-hooks/overview.en.md)
 - Python analogue: [Comprehensions and functional style](../../../python/modules/08-comprehensions-and-functional/overview.en.md)
 - Python analogue: [Decorators and closures](../../../python/modules/10-decorators-and-closures/overview.en.md)
+- [RxJS observables and subscriptions](../../../rxjs/modules/01-observables-and-subscriptions/overview.en.md)

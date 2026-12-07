@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [promise, async-await, promise-all, promise-allsettled, promise-any, microtask, unhandled-rejection, abort-signal]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Промисы и async/await
@@ -85,3 +85,4 @@ a b
 - Аналог в Python: [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 [Рецепт: fetch с повторами](../../recipes/fetch-with-retry/overview.ru.md)
 [TypeScript: типы для асинхронного кода](../../../typescript/modules/12-async-types/overview.ru.md)
+- [RxJS: Observable и подписки](../../../rxjs/modules/01-observables-and-subscriptions/overview.ru.md)
