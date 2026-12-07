@@ -10,7 +10,7 @@ tags: [claude, claude-code, permissions, headless, ci]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Claude Code
@@ -62,3 +62,4 @@ claude -p "Explain what this repository does"      # one answer, then exit
 - [16 · Безопасность и compliance](../16-security/overview.ru.md)
 - [17 · Развёртывание и production](../17-production/overview.ru.md)
 - [Claude Agent SDK](../../libraries/agent-sdk/overview.ru.md)
+- [Claude Code как инструмент](../../libraries/claude-code/overview.ru.md)

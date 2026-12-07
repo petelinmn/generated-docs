@@ -10,7 +10,7 @@ tags: [claude, claude-code, skills, hooks, automation]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Skills и hooks
@@ -60,3 +60,4 @@ Skill — для повторяемой процедуры; hook — для то
 - [09 · Claude Code](../09-claude-code/overview.ru.md)
 - [10 · CLAUDE.md и память](../10-memory/overview.ru.md)
 - [12 · Агенты](../12-agents/overview.ru.md)
+- [Claude Code как инструмент](../../libraries/claude-code/overview.ru.md)

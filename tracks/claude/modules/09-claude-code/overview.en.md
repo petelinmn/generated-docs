@@ -10,7 +10,7 @@ tags: [claude, claude-code, permissions, headless, ci]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Claude Code
@@ -62,3 +62,4 @@ Repository tasks with a checkable result. Do not grant broad rights where a mist
 - [16 · Security and compliance](../16-security/overview.en.md)
 - [17 · Deployment and production](../17-production/overview.en.md)
 - [Claude Agent SDK](../../libraries/agent-sdk/overview.en.md)
+- [Claude Code as a tool](../../libraries/claude-code/overview.en.md)

@@ -10,7 +10,7 @@ tags: [claude, claude-code, skills, hooks, automation]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Skills and hooks
@@ -60,3 +60,4 @@ A skill for a repeatable procedure; a hook for what must always happen. A one-of
 - [09 · Claude Code](../09-claude-code/overview.en.md)
 - [10 · CLAUDE.md and memory](../10-memory/overview.en.md)
 - [12 · Agents](../12-agents/overview.en.md)
+- [Claude Code as a tool](../../libraries/claude-code/overview.en.md)
