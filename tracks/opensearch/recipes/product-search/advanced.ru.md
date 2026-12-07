@@ -43,18 +43,18 @@ print(tokens("tv", "product_search"))
 ```python
 for text in ("wirelss mouse", "wireles mouse"):
     query = {"multi_match": {"query": text, "fields": ["name^3", "description"]}}
-    print(text, "-> exact:", client.count(index="products", body={"query": query})["count"])
+    print(text, "-> plain, any word:", client.count(index="products", body={"query": query})["count"])
     query["multi_match"].update({"fuzziness": "AUTO", "operator": "and"})
-    print("fuzzy:", client.count(index="products", body={"query": query})["count"])
+    print("fuzzy, all words:", client.count(index="products", body={"query": query})["count"])
 print([t["token"] for t in client.indices.analyze(
     index="products", body={"analyzer": "product_search", "text": "wireles"})["tokens"]])
 ```
 
 ```text
-wirelss mouse -> exact: 1
-fuzzy: 1
-wireles mouse -> exact: 1
-fuzzy: 0
+wirelss mouse -> plain, any word: 1
+fuzzy, all words: 1
+wireles mouse -> plain, any word: 1
+fuzzy, all words: 0
 ['wirel']
 ```
 
