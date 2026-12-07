@@ -102,7 +102,7 @@ updated: 2026-12-07
 
 </details>
 
-## 7. 🟡 `Some(4).filter(\|n\| *n > 10)`:
+## 7. 🟡 `Some(4).filter(|n| *n > 10)`:
 
 - A) `Some(4)`
 - B) `false`
