@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,bash,shell-scripting,set-e,pipefail,trap,shellcheck,getopts,quoting]
 versions: "Ubuntu 26.04 LTS, GNU bash 5.3.9, ShellCheck 0.11.0"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Bash-скрипты
@@ -72,3 +72,4 @@ echo "hello, $name"
 - Контейнеры: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md) (`RUN` и `ENTRYPOINT` со скриптами)
 - Скрипты как службы и по таймеру: [11 · systemd](../11-systemd/overview.ru.md)
 - Скрипты в конвейерах: [CI/CD: что такое CI/CD](../../../cicd/modules/01-what-is-cicd/overview.ru.md), [основы GitHub Actions](../../../cicd/modules/03-github-actions-basics/overview.ru.md)
+- [14 · Планирование задач](../../modules/14-scheduling-tasks/overview.ru.md)

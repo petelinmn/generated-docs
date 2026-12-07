@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,systemd,systemctl,journalctl,unit-file,systemd-timer,service]
 versions: "Ubuntu 26.04 LTS, systemd 259"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # systemd и журнал
@@ -72,3 +72,4 @@ hello-app started, GREETING=hi
 - Раньше: [06 · Процессы и сигналы](../06-processes/overview.ru.md), [08 · Пользователи и группы](../08-users-and-groups/overview.ru.md), [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)
 - Дальше: [12 · SSH](../12-ssh/overview.ru.md)
 - Аналоги: [Docker: политики перезапуска](../../../docker/modules/10-runtime-configuration/overview.ru.md), [Kubernetes: Deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)
+- [14 · Планирование задач](../../modules/14-scheduling-tasks/overview.ru.md)

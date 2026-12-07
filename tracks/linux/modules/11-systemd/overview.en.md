@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,systemd,systemctl,journalctl,unit-file,systemd-timer,service]
 versions: "Ubuntu 26.04 LTS, systemd 259"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # systemd and the journal
@@ -72,3 +72,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [06 · Processes and signals](../06-processes/overview.en.md), [08 · Users and groups](../08-users-and-groups/overview.en.md), [09 · Bash scripting](../09-bash-scripting/overview.en.md)
 - Next: [12 · SSH](../12-ssh/overview.en.md)
 - Analogues: [Docker: restart policies](../../../docker/modules/10-runtime-configuration/overview.en.md), [Kubernetes: Deployments](../../../kubernetes/modules/05-deployments/overview.en.md)
+- [14 · Scheduling tasks](../../modules/14-scheduling-tasks/overview.en.md)
