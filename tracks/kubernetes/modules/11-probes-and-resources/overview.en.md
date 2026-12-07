@@ -91,3 +91,4 @@ web    1/1     Running   0          20s
 - [Availability and SLOs](../../../system-design/modules/01-design-process/overview.en.md)
 - Docker counterpart: [Docker · 09 Compose in practice (healthcheck)](../../../docker/modules/09-compose-in-practice/overview.en.md)
 - [Zero-downtime deployment](../../recipes/zero-downtime-deploy/overview.en.md)
+- [Cloud: compute](../../../cloud/modules/03-compute/overview.en.md)

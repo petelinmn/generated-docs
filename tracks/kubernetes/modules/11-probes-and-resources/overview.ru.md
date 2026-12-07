@@ -91,3 +91,4 @@ web    1/1     Running   0          20s
 - [Доступность и SLO](../../../system-design/modules/01-design-process/overview.ru.md)
 - Аналог в Docker: [Docker · 09 Compose на практике (healthcheck)](../../../docker/modules/09-compose-in-practice/overview.ru.md)
 - [Деплой без простоя](../../recipes/zero-downtime-deploy/overview.ru.md)
+- [Облака: вычисления](../../../cloud/modules/03-compute/overview.ru.md)

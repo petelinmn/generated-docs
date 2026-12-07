@@ -65,3 +65,4 @@ $ az group delete --name learn-demo   # deletes everything inside
 - [Containers and Docker](../../../docker/modules/01-containers-and-docker/overview.en.md)
 - [Deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
 - [Cloud: identity and access](../02-identity-and-access/overview.en.md)
+- [Cloud: compute](../03-compute/overview.en.md)

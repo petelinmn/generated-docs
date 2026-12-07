@@ -85,3 +85,4 @@ echo "proxy -> $target"
 - [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)
 - [Preview-окружение для pull request](../../recipes/preview-environments/overview.ru.md)
 - [Облака: основы Azure](../../../cloud/modules/01-cloud-fundamentals/overview.ru.md)
+- [Облака: вычисления](../../../cloud/modules/03-compute/overview.ru.md)

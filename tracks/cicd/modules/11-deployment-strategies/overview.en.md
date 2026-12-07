@@ -85,3 +85,4 @@ Details are in the [basic theory](basics.en.md).
 - [Deploying to Kubernetes](../../recipes/deploy-to-kubernetes/overview.en.md)
 - [Preview environments for pull requests](../../recipes/preview-environments/overview.en.md)
 - [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)
+- [Cloud: compute](../../../cloud/modules/03-compute/overview.en.md)

@@ -65,3 +65,4 @@ return nodes[(int)(i % (uint)nodes.Count)];
 - [Репликация и партиционирование](../06-replication-and-partitioning/overview.ru.md)
 - [YARP](../../libraries/yarp/overview.ru.md)
 - [Облака: основы Azure](../../../cloud/modules/01-cloud-fundamentals/overview.ru.md)
+- [Облака: вычисления](../../../cloud/modules/03-compute/overview.ru.md)

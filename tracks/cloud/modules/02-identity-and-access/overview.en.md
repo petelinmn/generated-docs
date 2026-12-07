@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [identity, rbac, entra-id, managed-identity, workload-identity]
 versions: "Azure RBAC; Azure.Identity 1.21.0; Azure.Storage.Blobs 12.30.2; Azure.Security.KeyVault.Secrets 4.12.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 02 · Identity and access
@@ -64,3 +64,4 @@ var blobs = new BlobServiceClient(new Uri("https://account.blob.core.windows.net
 - [01 · Cloud and Azure fundamentals](../../modules/01-cloud-fundamentals/overview.en.md)
 - [Secrets and environments in CI](../../../cicd/modules/06-secrets-and-environments/overview.en.md)
 - [Kubernetes namespaces and RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.en.md)
+- [Cloud: compute](../03-compute/overview.en.md)
