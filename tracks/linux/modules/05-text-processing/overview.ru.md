@@ -73,3 +73,4 @@ $ cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -1
 - Скрипты: [09 · Bash-скрипты](../09-bash-scripting/overview.ru.md)
 - [Инструмент: Vim](../../tools/vim/overview.ru.md)
 - [Инструмент: fzf](../../tools/fzf/overview.ru.md)
+- [Инструмент: ripgrep](../../tools/ripgrep/overview.ru.md)

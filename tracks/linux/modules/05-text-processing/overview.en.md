@@ -73,3 +73,4 @@ Details are in the [basic theory](basics.en.md).
 - Scripts: [09 · Bash scripting](../09-bash-scripting/overview.en.md)
 - [Tool: Vim](../../tools/vim/overview.en.md)
 - [Tool: fzf](../../tools/fzf/overview.en.md)
+- [Tool: ripgrep](../../tools/ripgrep/overview.en.md)
