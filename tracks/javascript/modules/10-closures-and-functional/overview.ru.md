@@ -84,3 +84,4 @@ console.log(c1.get(), c2.get());
 - Аналог в Python: [Comprehensions и функциональный стиль](../../../python/modules/08-comprehensions-and-functional/overview.ru.md)
 - Аналог в Python: [Декораторы и замыкания](../../../python/modules/10-decorators-and-closures/overview.ru.md)
 - [RxJS: Observable и подписки](../../../rxjs/modules/01-observables-and-subscriptions/overview.ru.md)
+- [RxJS: Subject и разделение потока](../../../rxjs/modules/07-subjects-and-sharing/overview.ru.md)

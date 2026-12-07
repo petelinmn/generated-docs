@@ -82,3 +82,4 @@ complete
 - [Asynchronous JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.en.md)
 - [RxJS creating streams](../02-creation/overview.en.md)
 - [RxJS basic operators](../03-basic-operators/overview.en.md)
+- [RxJS subjects and sharing](../07-subjects-and-sharing/overview.en.md)

@@ -84,3 +84,4 @@ Every call of `makeCounter` has its own variable `n`.
 - Python analogue: [Comprehensions and functional style](../../../python/modules/08-comprehensions-and-functional/overview.en.md)
 - Python analogue: [Decorators and closures](../../../python/modules/10-decorators-and-closures/overview.en.md)
 - [RxJS observables and subscriptions](../../../rxjs/modules/01-observables-and-subscriptions/overview.en.md)
+- [RxJS subjects and sharing](../../../rxjs/modules/07-subjects-and-sharing/overview.en.md)

@@ -82,3 +82,4 @@ complete
 - [Асинхронность в JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
 - [RxJS: создание потоков](../02-creation/overview.ru.md)
 - [RxJS: базовые операторы](../03-basic-operators/overview.ru.md)
+- [RxJS: Subject и разделение потока](../07-subjects-and-sharing/overview.ru.md)

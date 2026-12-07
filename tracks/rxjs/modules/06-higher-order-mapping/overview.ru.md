@@ -90,3 +90,4 @@ scheduler.run(() => {
 - [05 · Комбинирование потоков](../../modules/05-combination/overview.ru.md)
 - [04 · Операторы времени](../../modules/04-time-operators/overview.ru.md)
 - [Асинхронность в JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
+- [RxJS: Subject и разделение потока](../07-subjects-and-sharing/overview.ru.md)
