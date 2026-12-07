@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, slices, maps, strings, runes]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 02 · Срезы, словари, строки
@@ -88,3 +88,4 @@ kiwi: 0, present: false
 - [Коллекции и дженерики в C#](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
 - [Структуры данных в Python](../../../python/modules/02-types-and-data-structures/overview.ru.md)
 - [Span и Memory в C#](../../../csharp/modules/12a-span-and-memory/overview.ru.md)
+- [Функции, структуры, методы в Go](../03-functions-structs-methods/overview.ru.md)

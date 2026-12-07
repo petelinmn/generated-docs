@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [control-flow, switch-expression, pattern-matching, loops, methods, ref-out-in, overloading, local-functions, closures]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-20
+updated: 2026-12-04
 ---
 
 # Control flow and methods
@@ -75,3 +75,4 @@ public static string FizzBuzz(int n) => (n % 3, n % 5) switch
 - Patterns and `switch` expressions: [11 · Modern C#](../11-modern-csharp/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — `if`/`match`, `for … in`, `*args`/`**kwargs`
 - Recipes and libraries: [Spectre.Console](../../libraries/spectre-console/overview.en.md)
+- [Go functions, structs and methods](../../../golang/modules/03-functions-structs-methods/overview.en.md)

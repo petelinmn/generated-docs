@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, slices, maps, strings, runes]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 02 · Slices, maps and strings
@@ -88,3 +88,4 @@ kiwi: 0, present: false
 - [C# collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
 - [Python data structures](../../../python/modules/02-types-and-data-structures/overview.en.md)
 - [Span and Memory in C#](../../../csharp/modules/12a-span-and-memory/overview.en.md)
+- [Go functions, structs and methods](../03-functions-structs-methods/overview.en.md)

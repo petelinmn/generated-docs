@@ -73,3 +73,4 @@ Console.WriteLine(a with { Age = 31 });   // Person { Name = Ann, Age = 31 }
 - Recipes and libraries: [FluentValidation](../../libraries/fluentvalidation/overview.en.md), [NSubstitute](../../libraries/nsubstitute/overview.en.md), [Refit](../../libraries/refit/overview.en.md)
 - [System.Text.Json](../12c-system-text-json/overview.en.md)
 [TypeScript: objects and interfaces](../../../typescript/modules/03-objects-and-interfaces/overview.en.md)
+- [Go functions, structs and methods](../../../golang/modules/03-functions-structs-methods/overview.en.md)
