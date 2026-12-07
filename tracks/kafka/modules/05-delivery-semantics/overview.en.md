@@ -73,3 +73,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - [System design: distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Recipe: transactional outbox](../../../postgresql/recipes/outbox/overview.en.md)
 - [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)
+- [Library: confluent-kafka](../../libraries/confluent-kafka/overview.en.md)

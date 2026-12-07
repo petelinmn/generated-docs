@@ -72,3 +72,4 @@ if m and not m.error():
 - Аналоги в других треках: [RabbitMQ: очереди и доставка](../../../rabbitmq/modules/03-queues-and-delivery/overview.ru.md)
 - [09 · Мониторинг и эксплуатация](../09-monitoring/overview.ru.md) — lag и состояние групп
 - [Модуль 12: потоковая обработка](../../modules/12-stream-processing/overview.ru.md)
+- [Библиотека confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)

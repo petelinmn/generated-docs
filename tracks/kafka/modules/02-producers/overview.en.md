@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, producer, partitioning, acks, idempotence, batching, compression]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Producers
@@ -69,3 +69,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - Next: [03 · Consumers and groups](../03-consumers-and-groups/overview.en.md)
 - Analogues in other tracks: [RabbitMQ: reliability and publisher confirms](../../../rabbitmq/modules/05-reliability/overview.en.md)
 - [10 · Performance](../10-performance/overview.en.md) — batches, `linger.ms`, compression
+- [Library: confluent-kafka](../../libraries/confluent-kafka/overview.en.md)

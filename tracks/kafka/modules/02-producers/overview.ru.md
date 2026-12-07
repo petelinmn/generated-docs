@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, producer, partitioning, acks, idempotence, batching, compression]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Производители
@@ -69,3 +69,4 @@ p.flush()
 - Дальше: [03 · Потребители и группы](../03-consumers-and-groups/overview.ru.md)
 - Аналоги в других треках: [RabbitMQ: надёжность и подтверждения издателя](../../../rabbitmq/modules/05-reliability/overview.ru.md)
 - [10 · Производительность](../10-performance/overview.ru.md) — пакеты, `linger.ms`, сжатие
+- [Библиотека confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
