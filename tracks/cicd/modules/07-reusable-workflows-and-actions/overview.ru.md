@@ -86,3 +86,4 @@ jobs:
 - Раньше: [06 · Секреты и окружения](../06-secrets-and-environments/overview.ru.md), [05 · Синтаксис workflow](../05-workflow-syntax/overview.ru.md)
 - Docker-образы для Docker actions: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md)
 - Переиспользование в GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.ru.md)
+- [CI для .NET-приложения](../../recipes/ci-for-dotnet-app/overview.ru.md)

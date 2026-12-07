@@ -86,3 +86,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [06 · Secrets and environments](../06-secrets-and-environments/overview.en.md), [05 · Workflow syntax](../05-workflow-syntax/overview.en.md)
 - Docker images for Docker actions: [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md)
 - Reuse in GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)
+- [CI for a .NET application](../../recipes/ci-for-dotnet-app/overview.en.md)

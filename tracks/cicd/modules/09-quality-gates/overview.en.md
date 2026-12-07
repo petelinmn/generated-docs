@@ -95,3 +95,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)
 - [actionlint](../../tools/actionlint/overview.en.md)
 - [pre-commit](../../tools/pre-commit/overview.en.md)
+- [CI for a .NET application](../../recipes/ci-for-dotnet-app/overview.en.md)
