@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [array, map, set, weakmap, typed-array, sort, iteration, immutability, array-methods, array-holes]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-07
 ---
 
 # Arrays and collections
@@ -84,3 +84,4 @@ console.log([...new Set([1, 2, 2, 3])], new Map([['a', 1]]).get('a'));
 - Typing arrays and collections: [TypeScript](../../../typescript/overview.en.md)
 - [Rendering lists in React](../../../react/modules/01-components-and-jsx/overview.en.md)
 - [Keys and lists in React](../../../react/modules/04-lists-and-keys/overview.en.md)
+- [RxJS basic operators](../../../rxjs/modules/03-basic-operators/overview.en.md)

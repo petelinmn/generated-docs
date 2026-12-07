@@ -86,3 +86,4 @@ from(map) [ 'a', 1 ]
 - [01 · Observable и подписки](../../modules/01-observables-and-subscriptions/overview.ru.md)
 - [DOM и события в браузере](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - [Итераторы и генераторы в JavaScript](../../../javascript/modules/11-iterators-and-generators/overview.ru.md)
+- [RxJS: базовые операторы](../03-basic-operators/overview.ru.md)

@@ -86,3 +86,4 @@ from(map) [ 'a', 1 ]
 - [01 · Observables and subscriptions](../../modules/01-observables-and-subscriptions/overview.en.md)
 - [Browser DOM and events](../../../javascript/modules/17-browser-dom-and-events/overview.en.md)
 - [JavaScript iterators and generators](../../../javascript/modules/11-iterators-and-generators/overview.en.md)
+- [RxJS basic operators](../03-basic-operators/overview.en.md)

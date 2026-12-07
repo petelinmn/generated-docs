@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [array, map, set, weakmap, typed-array, sort, iteration, immutability, array-methods, array-holes]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-07
 ---
 
 # Массивы и коллекции
@@ -84,3 +84,4 @@ console.log([...new Set([1, 2, 2, 3])], new Map([['a', 1]]).get('a'));
 - Типизация массивов и коллекций: [TypeScript](../../../typescript/overview.ru.md)
 - [Вывод списков в React](../../../react/modules/01-components-and-jsx/overview.ru.md)
 - [Ключи и списки в React](../../../react/modules/04-lists-and-keys/overview.ru.md)
+- [RxJS: базовые операторы](../../../rxjs/modules/03-basic-operators/overview.ru.md)
