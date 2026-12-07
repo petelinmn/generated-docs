@@ -91,3 +91,4 @@ same messages count: 1 2
 - В треке Claude: [Messages API](../../../claude/modules/02-messages-api/overview.ru.md)
 - В Python: [Управление потоком и функции](../../../python/modules/03-control-flow-and-functions/overview.ru.md)
 - [SDK провайдеров](../../libraries/provider-sdks/overview.ru.md)
+- [Рецепт: чат-бот с историей](../../recipes/chat-with-history/overview.ru.md)

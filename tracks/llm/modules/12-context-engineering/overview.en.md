@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,context-engineering,context-window,prompt-caching,summarization,token-budget]
 versions: "Python 3.12+ (checked on 3.15); stdlib only"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Context engineering
@@ -85,3 +85,4 @@ With a window of 2000 and 500 reserved for the answer the history did not fit; w
 
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [07 · RAG](../07-rag/overview.en.md), [08 · Agents](../08-agents/overview.en.md)
 - In the Claude track: [Prompt caching](../../../claude/modules/05-prompt-caching/overview.en.md), [Long context](../../../claude/modules/13-long-context/overview.en.md)
+- [Recipe: a chatbot with history](../../recipes/chat-with-history/overview.en.md)

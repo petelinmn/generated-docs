@@ -91,3 +91,4 @@ These requests are only data; no network is called. Details are in the [basic th
 - In the Claude track: [Messages API](../../../claude/modules/02-messages-api/overview.en.md)
 - In Python: [Control flow and functions](../../../python/modules/03-control-flow-and-functions/overview.en.md)
 - [Provider SDKs](../../libraries/provider-sdks/overview.en.md)
+- [Recipe: a chatbot with history](../../recipes/chat-with-history/overview.en.md)
