@@ -148,6 +148,7 @@ code/
 | rabbitmq | как python: `pyproject.toml` (клиент `pika`), `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; брокер — контейнер `rabbitmq:4-management` | pytest; тесты с живым брокером помечены `integration` и пропускаются без `localhost:5672` | `uv run pytest` |
 | postgresql | как python: `pyproject.toml`, SQL-примеры в `examples/`, решения в `solutions/`, тесты в `tests/`; сервер — Docker `postgres:17-alpine` | pytest; интеграционные тесты с живой БД помечены `integration` и пропускаются без `localhost:5432` | `uv run pytest` |
 | mssql | решение .NET `Code.slnx` как у csharp: `Examples/`, `Solutions/`, `Tests/`, `global.json`; клиент `Microsoft.Data.SqlClient`; сервер — контейнер `mcr.microsoft.com/mssql/server:2022-latest` | xUnit v3; тесты с живым сервером пропускаются без `localhost:1433` | `dotnet test` |
+| cloud | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; пакеты `Azure.*`, эмулятор Azurite; уровни 1–4 без `code/` | xUnit v3; тесты с эмулятором пропускаются, если он не запущен | `dotnet test` |
 | software-design | без `code/` (`default_level` 4): примеры в md на C# и Python проверяются запуском во временных проектах (.NET 11, Python 3.12+); `code/` появляется только при уровнях 5–6 | xUnit v3 (C#) и pytest (Python) для уровня 6 | `dotnet test` / `uv run pytest` |
 
 Для новой технологии выбери её стандартный тестовый инструмент (Go — `go test`, Rust — `cargo test`, TypeScript — vitest и т. п.), опиши его в overview трека и добавь строку в эту таблицу.

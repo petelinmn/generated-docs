@@ -873,3 +873,31 @@
 
 - [ ] projects/commit-to-production
 - [ ] projects/harden-a-pipeline
+
+## cloud
+
+### Часть 1. Основы
+
+- [ ] 01-cloud-fundamentals
+- [ ] 02-identity-and-access
+- [ ] 03-compute
+- [ ] 04-storage
+- [ ] 05-networking
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-databases
+- [ ] 07-messaging
+- [ ] 08-serverless
+- [ ] 09-containers
+- [ ] 10-infrastructure-as-code
+- [ ] 11-secrets-and-configuration
+- [ ] 12-observability
+
+### Часть 3. Темы для опытных
+
+- [ ] 13-reliability-and-disaster-recovery
+- [ ] 14-security
+- [ ] 15-cost-management
+- [ ] 16-governance
+- [ ] 17-multicloud-and-migration

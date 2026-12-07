@@ -33,6 +33,13 @@ htmlcov/
 !.env.example
 *.kubeconfig
 .claude/settings.local.json
+local.settings.json
+
+# Azurite и Bicep (трек cloud)
+__azurite_db*
+__blobstorage__/
+__queuestorage__/
+*.bicep.json
 
 # Модели и данные (LLM)
 *.gguf
