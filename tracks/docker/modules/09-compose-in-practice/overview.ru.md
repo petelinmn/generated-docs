@@ -96,3 +96,4 @@ GREETING=from-env-file
 - Дальше: модуль 10 · Конфигурация во время выполнения (в дорожной карте [трека](../../overview.ru.md))
 - Глубже: [10 · Конфигурация во время выполнения](../10-runtime-configuration/overview.ru.md)
 - [Приложение с базой данных в Compose](../../recipes/compose-app-with-db/overview.ru.md) — рецепт: том, healthcheck, порядок запуска
+- [lazydocker](../../tools/lazydocker/overview.ru.md)

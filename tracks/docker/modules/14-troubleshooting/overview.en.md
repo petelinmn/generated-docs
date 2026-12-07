@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,troubleshooting,debugging,docker-logs,docker-inspect,oom,exit-codes,docker-events]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Docker troubleshooting
@@ -71,3 +71,4 @@ Details are in the [basic theory](basics.en.md).
 - Before: [01 · Containers and Docker](../01-containers-and-docker/overview.en.md), [10 · Runtime configuration](../10-runtime-configuration/overview.en.md)
 - Next: [15 · Multi-platform and supply chain](../15-multi-platform-and-supply-chain/overview.en.md)
 - In Kubernetes: [Troubleshooting](../../../kubernetes/modules/21-troubleshooting/overview.en.md)
+- [lazydocker](../../tools/lazydocker/overview.en.md)

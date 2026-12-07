@@ -96,3 +96,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: module 10 · Runtime configuration (in the [track](../../overview.en.md) roadmap)
 - Deeper: [10 · Runtime configuration](../10-runtime-configuration/overview.en.md)
 - [An application with a database in Compose](../../recipes/compose-app-with-db/overview.en.md) — recipe: volume, healthcheck, start order
+- [lazydocker](../../tools/lazydocker/overview.en.md)

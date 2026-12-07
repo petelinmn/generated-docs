@@ -91,3 +91,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [09 · Compose in practice](../09-compose-in-practice/overview.en.md)
 - [An application with a database in Compose](../../recipes/compose-app-with-db/overview.en.md) — recipe: volume, healthcheck, start order
 - [Development with hot reload](../../recipes/hot-reload-dev/overview.en.md)
+- [lazydocker](../../tools/lazydocker/overview.en.md)

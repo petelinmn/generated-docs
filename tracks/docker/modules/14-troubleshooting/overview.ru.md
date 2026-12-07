@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,troubleshooting,debugging,docker-logs,docker-inspect,oom,exit-codes,docker-events]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Диагностика проблем Docker
@@ -71,3 +71,4 @@ status=exited exit=137 oom=true
 - Раньше: [01 · Контейнеры и Docker](../01-containers-and-docker/overview.ru.md), [10 · Конфигурация во время выполнения](../10-runtime-configuration/overview.ru.md)
 - Дальше: [15 · Мультиплатформенность и цепочка поставки](../15-multi-platform-and-supply-chain/overview.ru.md)
 - В Kubernetes: [Диагностика](../../../kubernetes/modules/21-troubleshooting/overview.ru.md)
+- [lazydocker](../../tools/lazydocker/overview.ru.md)
