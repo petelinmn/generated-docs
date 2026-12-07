@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, api-design, rest, grpc, idempotency, optimistic-concurrency, keyset-pagination, problem-details]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # API design
@@ -68,3 +68,4 @@ if (string.IsNullOrEmpty(key))
 - [Recipe: pagination](../../../postgresql/recipes/pagination/overview.en.md)
 - [Recipe: payment system](../../recipes/payment-system/overview.en.md)
 - [Recipe: RPC over RabbitMQ](../../../rabbitmq/recipes/rpc/overview.en.md)
+- [YARP](../../libraries/yarp/overview.en.md)

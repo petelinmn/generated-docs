@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, scaling, scale-out, load-balancing, consistent-hashing, yarp]
 versions: ".NET 11, C# 15; Yarp.ReverseProxy 2.3.0"
 status: verified
-updated: 2026-11-26
+updated: 2026-12-04
 ---
 
 # Scaling and load balancing
@@ -63,3 +63,4 @@ return nodes[(int)(i % (uint)nodes.Count)];
 - Next: [caching](../03-caching/overview.en.md)
 - The same idea in other tracks: [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.en.md), [Kubernetes: autoscaling](../../../kubernetes/modules/15-autoscaling/overview.en.md)
 - [Replication and partitioning](../06-replication-and-partitioning/overview.en.md)
+- [YARP](../../libraries/yarp/overview.en.md)

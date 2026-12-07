@@ -69,3 +69,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Рецепт: сервис уведомлений](../../recipes/notification-service/overview.ru.md)
 - [Рецепт: бронирование билетов](../../recipes/ticket-booking/overview.ru.md)
 - Безопасная выкладка: [CI/CD: стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
+- [YARP](../../libraries/yarp/overview.ru.md)
