@@ -132,7 +132,7 @@ Patterns: a router, an orchestrator with workers, a chain, a handoff. Every agen
 - [08 · Agents](../../modules/08-agents/overview.en.md)
 - [05 · Tool use](../../modules/05-tool-use/overview.en.md)
 - An agent with tools
-- Claude Agent SDK
+- [Claude Agent SDK](../../../claude/libraries/agent-sdk/overview.en.md)
 
 ## Sources
 

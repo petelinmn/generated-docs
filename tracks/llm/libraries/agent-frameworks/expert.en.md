@@ -140,7 +140,7 @@ For long durable processes where a model is one step.
 - [08 · Agents](../../modules/08-agents/overview.en.md)
 - [05 · Tool use](../../modules/05-tool-use/overview.en.md)
 - An agent with tools
-- Claude Agent SDK
+- [Claude Agent SDK](../../../claude/libraries/agent-sdk/overview.en.md)
 
 ## Sources
 
