@@ -99,3 +99,4 @@ console.log(html(fixture));
 - [04 · Взаимодействие компонентов](../../modules/04-component-interaction/overview.ru.md)
 - [Внедрение зависимостей как принцип](../../../software-design/modules/07-dependency-injection/overview.ru.md)
 - [DI в .NET](../../../csharp/modules/13-di-config-logging/overview.ru.md)
+- [Angular: директивы и пайпы](../06-directives-and-pipes/overview.ru.md)

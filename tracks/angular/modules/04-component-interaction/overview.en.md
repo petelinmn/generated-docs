@@ -101,3 +101,4 @@ starsChange 4
 - [02 · Templates](../../modules/02-templates/overview.en.md)
 - [Props and composition in React](../../../react/modules/02-props-and-composition/overview.en.md)
 - [Angular dependency injection](../05-dependency-injection/overview.en.md)
+- [Angular directives and pipes](../06-directives-and-pipes/overview.en.md)

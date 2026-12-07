@@ -99,3 +99,4 @@ console.log(html(fixture));
 - [04 · Component interaction](../../modules/04-component-interaction/overview.en.md)
 - [Dependency injection as a principle](../../../software-design/modules/07-dependency-injection/overview.en.md)
 - [DI in .NET](../../../csharp/modules/13-di-config-logging/overview.en.md)
+- [Angular directives and pipes](../06-directives-and-pipes/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [strings, unicode, intl, number-formatting, math, date, timezone, regexp, named-groups, lookahead, redos, template-literals]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-07
 ---
 
 # Strings, numbers, dates, regular expressions
@@ -77,3 +77,4 @@ console.log(new Date(Date.UTC(2024, 0, 31)).toISOString(), '2024-05-17'.match(/(
 - Next: [09 · Modules](../09-modules/overview.en.md)
 - Regular expression security: module 20 of the [track](../../overview.en.md) roadmap
 - Analogues in other tracks: [Python: strings and regular expressions](../../../python/overview.en.md), [C#: strings, dates](../../../csharp/overview.en.md)
+- [Angular directives and pipes](../../../angular/modules/06-directives-and-pipes/overview.en.md)

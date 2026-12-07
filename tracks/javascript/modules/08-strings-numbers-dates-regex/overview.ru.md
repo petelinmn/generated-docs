@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [strings, unicode, intl, number-formatting, math, date, timezone, regexp, named-groups, lookahead, redos, template-literals]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-07
 ---
 
 # Строки, числа, даты, регулярные выражения
@@ -77,3 +77,4 @@ console.log(new Date(Date.UTC(2024, 0, 31)).toISOString(), '2024-05-17'.match(/(
 - Дальше: [09 · Модули](../09-modules/overview.ru.md)
 - Безопасность регулярных выражений: [модуль 20 дорожной карты](../20-security/overview.ru.md) [трека](../../overview.ru.md)
 - Аналоги в других треках: [Python: строки и регулярные выражения](../../../python/overview.ru.md), [C#: строки, даты](../../../csharp/overview.ru.md)
+- [Angular: директивы и пайпы](../../../angular/modules/06-directives-and-pipes/overview.ru.md)
