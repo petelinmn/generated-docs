@@ -111,3 +111,4 @@ Question: How many days for refunds?
 - В треке Claude: [Документы и цитаты](../../../claude/modules/06-documents-and-citations/overview.ru.md)
 - [sentence-transformers](../../libraries/sentence-transformers/overview.ru.md)
 - [Qdrant](../../libraries/qdrant/overview.ru.md)
+- [pgvector](../../libraries/pgvector/overview.ru.md)

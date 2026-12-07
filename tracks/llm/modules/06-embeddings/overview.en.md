@@ -94,3 +94,4 @@ The vectors here are made up and three-dimensional: real ones have hundreds or t
 - [Ollama](../../libraries/ollama/overview.en.md)
 - [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
+- [pgvector](../../libraries/pgvector/overview.en.md)

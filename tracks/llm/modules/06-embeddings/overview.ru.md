@@ -94,3 +94,4 @@ scaled vector same score: 1.0
 - [Ollama](../../libraries/ollama/overview.ru.md)
 - [sentence-transformers](../../libraries/sentence-transformers/overview.ru.md)
 - [Qdrant](../../libraries/qdrant/overview.ru.md)
+- [pgvector](../../libraries/pgvector/overview.ru.md)

@@ -111,3 +111,4 @@ The simplest lexical search returned `d1` and `d2`; for a query with no matches 
 - In the Claude track: [Documents and citations](../../../claude/modules/06-documents-and-citations/overview.en.md)
 - [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
+- [pgvector](../../libraries/pgvector/overview.en.md)
