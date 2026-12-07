@@ -87,3 +87,4 @@ Two operations run simultaneously, and `await` waits for both.
 [TypeScript: types for asynchronous code](../../../typescript/modules/12-async-types/overview.en.md)
 - [RxJS observables and subscriptions](../../../rxjs/modules/01-observables-and-subscriptions/overview.en.md)
 - [RxJS combining streams](../../../rxjs/modules/05-combination/overview.en.md)
+- [RxJS higher-order mapping](../../../rxjs/modules/06-higher-order-mapping/overview.en.md)

@@ -77,3 +77,4 @@ complete
 - [03 · Basic operators](../../modules/03-basic-operators/overview.en.md)
 - [04 · Time operators](../../modules/04-time-operators/overview.en.md)
 - [Asynchronous JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.en.md)
+- [RxJS higher-order mapping](../06-higher-order-mapping/overview.en.md)

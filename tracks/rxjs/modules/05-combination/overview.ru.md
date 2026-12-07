@@ -77,3 +77,4 @@ complete
 - [03 · Базовые операторы](../../modules/03-basic-operators/overview.ru.md)
 - [04 · Операторы времени](../../modules/04-time-operators/overview.ru.md)
 - [Асинхронность в JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md)
+- [RxJS: операторы высшего порядка](../06-higher-order-mapping/overview.ru.md)

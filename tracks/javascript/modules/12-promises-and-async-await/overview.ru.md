@@ -87,3 +87,4 @@ a b
 [TypeScript: типы для асинхронного кода](../../../typescript/modules/12-async-types/overview.ru.md)
 - [RxJS: Observable и подписки](../../../rxjs/modules/01-observables-and-subscriptions/overview.ru.md)
 - [RxJS: комбинирование потоков](../../../rxjs/modules/05-combination/overview.ru.md)
+- [RxJS: операторы высшего порядка](../../../rxjs/modules/06-higher-order-mapping/overview.ru.md)

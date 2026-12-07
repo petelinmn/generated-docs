@@ -86,3 +86,4 @@ scheduler.run(() => {
 - [02 · Creating streams](../../modules/02-creation/overview.en.md)
 - [JavaScript event loop](../../../javascript/modules/13-event-loop-and-concurrency/overview.en.md)
 - [RxJS combining streams](../05-combination/overview.en.md)
+- [RxJS higher-order mapping](../06-higher-order-mapping/overview.en.md)
