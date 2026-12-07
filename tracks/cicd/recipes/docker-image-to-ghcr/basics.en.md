@@ -96,9 +96,9 @@ jobs:
 - [Advanced theory](advanced.en.md)
 - [08 · Containers in CI](../../modules/08-containers-in-ci/overview.en.md)
 - [15 · Supply chain](../../modules/15-supply-chain/overview.en.md)
-- Docker images
-- BuildKit
-- Registries
+- [Images and registries](../../../docker/modules/02-images-and-registries/overview.en.md)
+- [Multi-stage builds and BuildKit](../../../docker/modules/07-multi-stage-and-buildkit/overview.en.md)
+- [Registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
 
 ## Sources
 

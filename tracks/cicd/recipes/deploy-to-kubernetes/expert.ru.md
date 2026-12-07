@@ -254,8 +254,8 @@ jobs:
 - [11 · Стратегии развёртывания](../../modules/11-deployment-strategies/overview.ru.md)
 - [13 · GitOps](../../modules/13-gitops/overview.ru.md)
 - [06 · Секреты и окружения](../../modules/06-secrets-and-environments/overview.ru.md)
-- Deployment в Kubernetes
-- RBAC в Kubernetes
+- [Deployment в Kubernetes](../../../kubernetes/modules/05-deployments/overview.ru.md)
+- [Namespaces и RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.ru.md)
 - [Образ в GHCR](../../recipes/docker-image-to-ghcr/overview.ru.md)
 
 ## Источники

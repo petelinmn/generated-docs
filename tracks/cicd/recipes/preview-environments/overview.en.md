@@ -66,4 +66,4 @@ bash preview-down.sh 7
 - [Deploying to Kubernetes](../../recipes/deploy-to-kubernetes/overview.en.md)
 - [Image to GHCR](../../recipes/docker-image-to-ghcr/overview.en.md)
 - [GitHub CLI](../../tools/gh/overview.en.md)
-- Kubernetes resources and quotas
+- [Probes and resources](../../../kubernetes/modules/11-probes-and-resources/overview.en.md)

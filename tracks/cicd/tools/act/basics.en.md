@@ -154,7 +154,7 @@ The working directory is copied into the container, so `actions/checkout` takes 
 - [06 · Secrets and environments](../../modules/06-secrets-and-environments/overview.en.md)
 - [18 · Metrics and troubleshooting](../../modules/18-metrics-and-troubleshooting/overview.en.md)
 - [actionlint](../../tools/actionlint/overview.en.md)
-- Docker containers
+- [Containers and Docker](../../../docker/modules/01-containers-and-docker/overview.en.md)
 
 ## Sources
 

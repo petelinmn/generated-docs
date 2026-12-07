@@ -167,7 +167,7 @@ No.
 - [09 · Quality gates](../../modules/09-quality-gates/overview.en.md)
 - [15 · Supply chain](../../modules/15-supply-chain/overview.en.md)
 - [actionlint](../../tools/actionlint/overview.en.md)
-- Git on Linux
+- [Linux shell basics](../../../linux/modules/03-shell-basics/overview.en.md)
 
 ## Sources
 

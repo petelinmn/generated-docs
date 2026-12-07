@@ -116,8 +116,8 @@ jobs:
 - [Продвинутая теория](advanced.ru.md)
 - [04 · Сборка и тесты](../../modules/04-build-and-test/overview.ru.md)
 - [09 · Проверки качества](../../modules/09-quality-gates/overview.ru.md)
-- uv
-- pytest
+- [Упаковка и uv в Python](../../../python/modules/16-packaging/overview.ru.md)
+- [pytest](../../../python/modules/12-testing-pytest/overview.ru.md)
 - [pre-commit](../../tools/pre-commit/overview.ru.md)
 
 ## Источники

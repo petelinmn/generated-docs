@@ -63,6 +63,6 @@ docker push ghcr.io/owner/app:1.0.0
 
 - [08 · Контейнеры в CI](../../modules/08-containers-in-ci/overview.ru.md)
 - [15 · Цепочка поставок](../../modules/15-supply-chain/overview.ru.md)
-- Образы Docker
-- BuildKit
-- Registry
+- [Образы и registry](../../../docker/modules/02-images-and-registries/overview.ru.md)
+- [Multi-stage и BuildKit](../../../docker/modules/07-multi-stage-and-buildkit/overview.ru.md)
+- [Registry и CI](../../../docker/modules/11-registries-and-ci/overview.ru.md)

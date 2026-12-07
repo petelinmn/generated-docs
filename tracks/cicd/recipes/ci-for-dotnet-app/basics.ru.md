@@ -178,7 +178,7 @@ $ echo $?
 - [04 · Сборка и тесты](../../modules/04-build-and-test/overview.ru.md)
 - [07 · Переиспользование](../../modules/07-reusable-workflows-and-actions/overview.ru.md)
 - [09 · Проверки качества](../../modules/09-quality-gates/overview.ru.md)
-- Тестирование в C#
+- [Юнит-тестирование в C#](../../../csharp/modules/16-testing-unit/overview.ru.md)
 - [actionlint](../../tools/actionlint/overview.ru.md)
 
 ## Источники

@@ -176,7 +176,7 @@ jobs:
 - [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)
 - [Образ в GHCR](../../recipes/docker-image-to-ghcr/overview.ru.md)
 - [GitHub CLI](../../tools/gh/overview.ru.md)
-- Ресурсы и квоты в Kubernetes
+- [Пробы и ресурсы](../../../kubernetes/modules/11-probes-and-resources/overview.ru.md)
 
 ## Источники
 

@@ -158,7 +158,7 @@ conventional commit message..............................................Passed
 - [09 · Проверки качества](../../modules/09-quality-gates/overview.ru.md)
 - [15 · Цепочка поставок](../../modules/15-supply-chain/overview.ru.md)
 - [actionlint](../../tools/actionlint/overview.ru.md)
-- Git в Linux
+- [Основы shell в Linux](../../../linux/modules/03-shell-basics/overview.ru.md)
 
 ## Источники
 

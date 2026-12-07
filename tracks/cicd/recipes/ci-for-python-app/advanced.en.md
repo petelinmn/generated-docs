@@ -165,8 +165,8 @@ jobs:
 - [Expert theory](expert.en.md)
 - [04 · Build and test](../../modules/04-build-and-test/overview.en.md)
 - [09 · Quality gates](../../modules/09-quality-gates/overview.en.md)
-- uv
-- pytest
+- [Python packaging and uv](../../../python/modules/16-packaging/overview.en.md)
+- [pytest](../../../python/modules/12-testing-pytest/overview.en.md)
 - [pre-commit](../../tools/pre-commit/overview.en.md)
 
 ## Sources

@@ -166,7 +166,7 @@ JSON и `-e`.
 - [06 · Секреты и окружения](../../modules/06-secrets-and-environments/overview.ru.md)
 - [18 · Метрики и отладка](../../modules/18-metrics-and-troubleshooting/overview.ru.md)
 - [actionlint](../../tools/actionlint/overview.ru.md)
-- Контейнеры Docker
+- [Контейнеры и Docker](../../../docker/modules/01-containers-and-docker/overview.ru.md)
 
 ## Источники
 

@@ -63,6 +63,6 @@ kubectl -n staging rollout status deployment/web --timeout=120s
 - [11 · Deployment strategies](../../modules/11-deployment-strategies/overview.en.md)
 - [13 · GitOps](../../modules/13-gitops/overview.en.md)
 - [06 · Secrets and environments](../../modules/06-secrets-and-environments/overview.en.md)
-- Kubernetes Deployments
-- Kubernetes RBAC
+- [Kubernetes Deployments](../../../kubernetes/modules/05-deployments/overview.en.md)
+- [Namespaces and RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.en.md)
 - [Image to GHCR](../../recipes/docker-image-to-ghcr/overview.en.md)
