@@ -72,3 +72,4 @@ if (!lease.IsAcquired) return (false, default);
 - [YARP](../../libraries/yarp/overview.en.md)
 - [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)
 - [Cloud: serverless](../../../cloud/modules/08-serverless/overview.en.md)
+- [Cloud: reliability and disaster recovery](../../../cloud/modules/13-reliability-and-disaster-recovery/overview.en.md)

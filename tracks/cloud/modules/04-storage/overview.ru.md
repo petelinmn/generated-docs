@@ -70,3 +70,4 @@ await container.GetBlobClient("a.txt").UploadAsync(BinaryData.FromString("hello"
 - [Очереди и доставка в RabbitMQ](../../../rabbitmq/modules/03-queues-and-delivery/overview.ru.md)
 - [Облака: базы данных](../06-databases/overview.ru.md)
 - [Облака: обмен сообщениями](../07-messaging/overview.ru.md)
+- [Облака: надёжность и восстановление](../13-reliability-and-disaster-recovery/overview.ru.md)

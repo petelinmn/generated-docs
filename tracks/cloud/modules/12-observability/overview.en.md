@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, azure-monitor, application-insights, kql, opentelemetry]
 versions: "Azure Monitor; Application Insights; Azure.Monitor.OpenTelemetry.Exporter 1.10.0; OpenTelemetry 1.21.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 12 · Observability
@@ -67,3 +67,4 @@ AppRequests
 - [.NET observability](../../../csharp/modules/22-observability/overview.en.md)
 - [Kubernetes observability](../../../kubernetes/modules/16-observability/overview.en.md)
 - [08 · Serverless](../../modules/08-serverless/overview.en.md)
+- [Cloud: reliability and disaster recovery](../13-reliability-and-disaster-recovery/overview.en.md)
