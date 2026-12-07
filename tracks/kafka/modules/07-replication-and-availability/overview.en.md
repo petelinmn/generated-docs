@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, replication, isr, min-insync-replicas, leader-election, kraft]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Replication and availability
@@ -71,3 +71,4 @@ Everything was run against a real three-broker Apache Kafka 4.3.1 cluster in Doc
 - [System design: consensus and coordination](../../../system-design/modules/12-consensus-and-coordination/overview.en.md)
 - [PostgreSQL replication](../../../postgresql/modules/11-replication/overview.en.md)
 - [09 · Monitoring and operations](../09-monitoring/overview.en.md) — under-replicated partitions in metrics
+- [Module 13: internals](../../modules/13-internals/overview.en.md)

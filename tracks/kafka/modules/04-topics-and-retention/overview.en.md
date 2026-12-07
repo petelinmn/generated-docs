@@ -70,3 +70,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker with accelerated 
 - [System design: event sourcing and CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md)
 - [PostgreSQL partitioning](../../../postgresql/modules/10-partitioning/overview.en.md)
 - [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)
+- [Module 13: internals](../../modules/13-internals/overview.en.md)

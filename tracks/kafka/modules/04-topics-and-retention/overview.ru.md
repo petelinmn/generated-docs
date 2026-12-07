@@ -70,3 +70,4 @@ fresh("ret", retention_ms=4000, segment_ms=1500)   # topic with a 4 s retention
 - [System design: event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md)
 - [Секционирование PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
 - [Модуль 12: потоковая обработка](../../modules/12-stream-processing/overview.ru.md)
+- [Модуль 13: внутреннее устройство](../../modules/13-internals/overview.ru.md)
