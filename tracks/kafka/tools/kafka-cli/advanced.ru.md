@@ -116,7 +116,7 @@ partition: orders-0	low_watermark: 1
 - [03 · Потребители и группы](../../modules/03-consumers-and-groups/overview.ru.md)
 - [09 · Мониторинг](../../modules/09-monitoring/overview.ru.md)
 - [confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
-- Linux: перенаправления и конвейеры
+- [Linux: обработка текста и конвейеры](../../../linux/modules/05-text-processing/overview.ru.md)
 
 ## Источники
 

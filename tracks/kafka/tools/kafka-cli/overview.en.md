@@ -64,4 +64,4 @@ docker exec -it learn-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server lo
 - [03 · Consumers and groups](../../modules/03-consumers-and-groups/overview.en.md)
 - [09 · Monitoring](../../modules/09-monitoring/overview.en.md)
 - [confluent-kafka](../../libraries/confluent-kafka/overview.en.md)
-- Linux: redirection and pipes
+- [Linux: text processing and pipes](../../../linux/modules/05-text-processing/overview.en.md)

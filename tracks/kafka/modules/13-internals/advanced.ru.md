@@ -132,7 +132,7 @@ $ kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic __consumer
 - [07 · Репликация и доступность](../../modules/07-replication-and-availability/overview.ru.md)
 - [10 · Производительность](../../modules/10-performance/overview.ru.md)
 - [Linux: память и производительность](../../../linux/modules/15-performance-troubleshooting/overview.ru.md)
-- PostgreSQL: WAL
+- [PostgreSQL: резервные копии и WAL](../../../postgresql/modules/12-backups-and-recovery/overview.ru.md)
 
 ## Источники
 

@@ -132,7 +132,7 @@ The partition of that topic is chosen by a hash of `group.id`, and its leader ac
 - [07 · Replication and availability](../../modules/07-replication-and-availability/overview.en.md)
 - [10 · Performance](../../modules/10-performance/overview.en.md)
 - [Linux: performance troubleshooting](../../../linux/modules/15-performance-troubleshooting/overview.en.md)
-- PostgreSQL: WAL
+- [PostgreSQL: backups and WAL](../../../postgresql/modules/12-backups-and-recovery/overview.en.md)
 
 ## Sources
 

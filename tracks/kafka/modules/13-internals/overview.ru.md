@@ -64,5 +64,5 @@ $ ls /tmp/kafka-logs/events-0
 - [07 · Репликация и доступность](../../modules/07-replication-and-availability/overview.ru.md)
 - [10 · Производительность](../../modules/10-performance/overview.ru.md)
 - [Linux: память и производительность](../../../linux/modules/15-performance-troubleshooting/overview.ru.md)
-- PostgreSQL: WAL
+- [PostgreSQL: резервные копии и WAL](../../../postgresql/modules/12-backups-and-recovery/overview.ru.md)
 - [Модуль 14: Kafka в Kubernetes](../../modules/14-kubernetes/overview.ru.md)

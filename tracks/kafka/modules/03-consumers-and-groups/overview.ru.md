@@ -74,3 +74,4 @@ if m and not m.error():
 - [Модуль 12: потоковая обработка](../../modules/12-stream-processing/overview.ru.md)
 - [Библиотека confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
 - [Инструмент Kafka CLI](../../tools/kafka-cli/overview.ru.md)
+- [Рецепт: потребитель с повторами и DLT](../../recipes/consumer-with-retries/overview.ru.md)
