@@ -240,8 +240,6 @@ error[E0369]: cannot add `{integer}` to `Option<u32>`
     |                    |
     |                    Option<u32>
     |
-598 | pub enum Option<T> {
-    | ^^^^^^^^^^^^^^^^^^ `Option<u32>` is defined in another crate
 ```
 
 Значение сначала нужно достать — забыть проверку на отсутствие невозможно.

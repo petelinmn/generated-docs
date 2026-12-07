@@ -242,8 +242,6 @@ error[E0369]: cannot add `{integer}` to `Option<u32>`
     |                    |
     |                    Option<u32>
     |
-598 | pub enum Option<T> {
-    | ^^^^^^^^^^^^^^^^^^ `Option<u32>` is defined in another crate
 ```
 
 The value has to be extracted first — forgetting to check for absence is impossible.
