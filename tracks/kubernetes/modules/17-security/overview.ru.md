@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [networkpolicy, pod-security-admission, pod-security-standards, securitycontext, capabilities, serviceaccount, validatingadmissionpolicy, seccomp]
 versions: "Kubernetes 1.37.0 (kind v0.34, kindnet), kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Безопасность подов и сети
@@ -86,3 +86,4 @@ wget: download timed out
 - Диагностика: [21 · Диагностика](../21-troubleshooting/overview.ru.md)
 - [System design: безопасность архитектуры](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - Аналог в Docker: [Docker · 08 Оптимизация и безопасность образов](../../../docker/modules/08-image-optimization-and-security/overview.ru.md)
+- [Trivy](../../tools/trivy/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [networkpolicy, pod-security-admission, pod-security-standards, securitycontext, capabilities, serviceaccount, validatingadmissionpolicy, seccomp]
 versions: "Kubernetes 1.37.0 (kind v0.34, kindnet), kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-04
 ---
 
 # Pod and network security
@@ -86,3 +86,4 @@ Before the policy was applied, the same request returned a response.
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - Docker counterpart: [Docker · 08 Image optimization and security](../../../docker/modules/08-image-optimization-and-security/overview.en.md)
+- [Trivy](../../tools/trivy/overview.en.md)
