@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, event-sourcing, cqrs, events, projection, snapshot, upcasting]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Event sourcing and CQRS
@@ -62,3 +62,4 @@ Account account = Account.Replay([new Deposited(100), new Withdrawn(30)]); // ba
 - [Reducers in React](../../../react/modules/08-context-and-reducers/overview.en.md)
 - [Redux Toolkit](../../../react/libraries/redux/overview.en.md)
 - Software design: [11 · Domain-driven design](../../../software-design/modules/11-domain-driven-design/overview.en.md)
+- [Orleans](../../libraries/orleans/overview.en.md)

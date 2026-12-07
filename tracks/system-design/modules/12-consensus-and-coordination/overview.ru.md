@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, consensus, raft, leader-election, distributed-lock, fencing-token, logical-clocks]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Консенсус и координация
@@ -60,3 +60,4 @@ if (token < _highestToken) return false; // a holder from the past
 - Пререквизиты: [репликация](../06-replication-and-partitioning/overview.ru.md), [согласованность и CAP](../07-consistency-and-cap/overview.ru.md)
 - В других треках: [репликация Kafka](../../../kafka/modules/07-replication-and-availability/overview.ru.md), [архитектура Kubernetes](../../../kubernetes/modules/02-architecture/overview.ru.md)
 - [Рецепт: мессенджер](../../recipes/chat-messenger/overview.ru.md)
+- [Orleans](../../libraries/orleans/overview.ru.md)

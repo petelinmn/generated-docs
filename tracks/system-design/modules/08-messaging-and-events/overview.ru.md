@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, message-broker, events, delivery-semantics, idempotency, backpressure, poison-message]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Сообщения и события
@@ -68,3 +68,4 @@ if (_processed.Add(message.Id)) Balance += message.Amount;
 - [Рецепт: лента новостей](../../recipes/news-feed/overview.ru.md)
 - [Рецепт: сервис уведомлений](../../recipes/notification-service/overview.ru.md)
 - [Рецепт: видеохостинг](../../recipes/video-platform/overview.ru.md)
+- [Orleans](../../libraries/orleans/overview.ru.md)

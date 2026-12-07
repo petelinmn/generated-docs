@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [system-design, replication, partitioning, shard, quorum, replication-lag, version-vector]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-04
 ---
 
 # Репликация и партиционирование
@@ -68,3 +68,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [Рецепт: мессенджер](../../recipes/chat-messenger/overview.ru.md)
 - [Рецепт: файловое хранилище](../../recipes/file-storage/overview.ru.md)
 - [Рецепт: сервис такси](../../recipes/ride-hailing/overview.ru.md)
+- [Orleans](../../libraries/orleans/overview.ru.md)
