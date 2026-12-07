@@ -100,3 +100,4 @@ backend.expectOne('https://other.example/data').flush({});
 - [07 · Маршрутизация](../../modules/07-routing/overview.ru.md)
 - [RxJS: обработка ошибок](../../../rxjs/modules/08-error-handling/overview.ru.md)
 - [Проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
+- [Angular: формы](../09-forms/overview.ru.md)

@@ -79,3 +79,4 @@ console.log(total());
 - [State and events in React](../../../react/modules/03-state-and-events/overview.en.md)
 - [Angular component interaction](../04-component-interaction/overview.en.md)
 - [Angular dependency injection](../05-dependency-injection/overview.en.md)
+- [Angular forms](../09-forms/overview.en.md)

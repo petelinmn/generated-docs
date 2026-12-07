@@ -79,3 +79,4 @@ console.log(total());
 - [Состояние и события в React](../../../react/modules/03-state-and-events/overview.ru.md)
 - [Angular: взаимодействие компонентов](../04-component-interaction/overview.ru.md)
 - [Angular: внедрение зависимостей](../05-dependency-injection/overview.ru.md)
+- [Angular: формы](../09-forms/overview.ru.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, forms, controlled-components, validation, form-data]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-07
 ---
 
 # Forms
@@ -68,3 +68,4 @@ function Upper() {
 - [10 · Testing](../10-testing/overview.en.md)
 - [13 · Actions](../13-actions/overview.en.md)
 - [Recipe: form validation](../../recipes/form-validation/overview.en.md)
+- [Angular forms](../../../angular/modules/09-forms/overview.en.md)
