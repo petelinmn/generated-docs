@@ -99,3 +99,4 @@ func main() {
 - [Тестирование в Go](../07-testing/overview.ru.md)
 - [Дженерики и итераторы Go](../08-generics-and-iterators/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../11-io-and-encoding/overview.ru.md)
+- [Reflect, unsafe и генерация кода в Go](../18-reflection-unsafe-and-codegen/overview.ru.md)

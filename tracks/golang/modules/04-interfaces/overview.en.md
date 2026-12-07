@@ -99,3 +99,4 @@ func main() {
 - [Testing in Go](../07-testing/overview.en.md)
 - [Go generics and iterators](../08-generics-and-iterators/overview.en.md)
 - [Go I/O and encoding](../11-io-and-encoding/overview.en.md)
+- [Go reflection, unsafe and code generation](../18-reflection-unsafe-and-codegen/overview.en.md)

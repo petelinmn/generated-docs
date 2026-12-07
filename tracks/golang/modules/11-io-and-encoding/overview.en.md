@@ -97,3 +97,4 @@ json: cannot unmarshal string into Go struct field Order.id of type int
 - [System.Text.Json](../../../csharp/modules/12c-system-text-json/overview.en.md)
 - [Python files and I/O](../../../python/modules/11-files-and-io/overview.en.md)
 - [Go HTTP services](../12-http-services/overview.en.md)
+- [Go reflection, unsafe and code generation](../18-reflection-unsafe-and-codegen/overview.en.md)

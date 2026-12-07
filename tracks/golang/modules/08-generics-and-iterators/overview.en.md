@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, generics, type-parameters, iterators, constraints]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 08 · Generics and iterators
@@ -101,3 +101,4 @@ func main() {
 - [C# collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
 - [Python iterators and generators](../../../python/modules/07-iterators-and-generators/overview.en.md)
 - [LINQ](../../../csharp/modules/07-linq/overview.en.md)
+- [Go reflection, unsafe and code generation](../18-reflection-unsafe-and-codegen/overview.en.md)
