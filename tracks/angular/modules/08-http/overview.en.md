@@ -101,3 +101,4 @@ backend.expectOne('https://other.example/data').flush({});
 - [RxJS: error handling](../../../rxjs/modules/08-error-handling/overview.en.md)
 - [API design](../../../system-design/modules/05-api-design/overview.en.md)
 - [Angular forms](../09-forms/overview.en.md)
+- [RxJS in Angular](../10-rxjs-in-angular/overview.en.md)

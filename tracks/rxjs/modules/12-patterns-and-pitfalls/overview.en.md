@@ -97,3 +97,4 @@ scheduler.run(() => {
 - [07 · Subjects and sharing](../../modules/07-subjects-and-sharing/overview.en.md)
 - [08 · Error handling](../../modules/08-error-handling/overview.en.md)
 - [Performance and memory](../../../javascript/modules/19-performance-and-memory/overview.en.md)
+- [RxJS in Angular](../../../angular/modules/10-rxjs-in-angular/overview.en.md)

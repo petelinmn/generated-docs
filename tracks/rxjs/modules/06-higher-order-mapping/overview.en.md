@@ -93,3 +93,4 @@ scheduler.run(() => {
 - [RxJS subjects and sharing](../07-subjects-and-sharing/overview.en.md)
 - [RxJS error handling](../08-error-handling/overview.en.md)
 - [Angular routing](../../../angular/modules/07-routing/overview.en.md)
+- [RxJS in Angular](../../../angular/modules/10-rxjs-in-angular/overview.en.md)

@@ -80,3 +80,4 @@ console.log(total());
 - [Angular component interaction](../04-component-interaction/overview.en.md)
 - [Angular dependency injection](../05-dependency-injection/overview.en.md)
 - [Angular forms](../09-forms/overview.en.md)
+- [RxJS in Angular](../10-rxjs-in-angular/overview.en.md)
