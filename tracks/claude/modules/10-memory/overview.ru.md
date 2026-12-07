@@ -10,7 +10,7 @@ tags: [claude, claude-code, claude-md, memory, context]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # CLAUDE.md и память
@@ -63,3 +63,4 @@ See @docs/conventions.md
 - [05 · Prompt caching](../05-prompt-caching/overview.ru.md)
 - [11 · Skills и hooks](../11-skills-and-hooks/overview.ru.md)
 - [13 · Компактизация и длинный контекст](../13-long-context/overview.ru.md)
+- [Рецепт: автоматизация репозитория](../../recipes/claude-code-workflow/overview.ru.md)

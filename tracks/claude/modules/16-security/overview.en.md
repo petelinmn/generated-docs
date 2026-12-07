@@ -80,3 +80,4 @@ Whenever the model can act or sees other people's data.
 - [17 · Deployment and production](../17-production/overview.en.md)
 - Analogue in the LLM track: [16 · LLM security](../../../llm/modules/16-security/overview.en.md)
 - [Recipe: an agent with tools](../../recipes/tool-agent/overview.en.md)
+- [Recipe: repository automation](../../recipes/claude-code-workflow/overview.en.md)

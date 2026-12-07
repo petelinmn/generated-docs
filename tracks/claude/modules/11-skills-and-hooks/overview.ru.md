@@ -61,3 +61,4 @@ Skill — для повторяемой процедуры; hook — для то
 - [10 · CLAUDE.md и память](../10-memory/overview.ru.md)
 - [12 · Агенты](../12-agents/overview.ru.md)
 - [Claude Code как инструмент](../../libraries/claude-code/overview.ru.md)
+- [Рецепт: автоматизация репозитория](../../recipes/claude-code-workflow/overview.ru.md)

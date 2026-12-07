@@ -61,3 +61,4 @@ A skill for a repeatable procedure; a hook for what must always happen. A one-of
 - [10 · CLAUDE.md and memory](../10-memory/overview.en.md)
 - [12 · Agents](../12-agents/overview.en.md)
 - [Claude Code as a tool](../../libraries/claude-code/overview.en.md)
+- [Recipe: repository automation](../../recipes/claude-code-workflow/overview.en.md)
