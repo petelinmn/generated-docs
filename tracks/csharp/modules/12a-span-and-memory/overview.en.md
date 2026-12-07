@@ -80,3 +80,4 @@ Console.WriteLine(sum);   // 67
 - [Files and streams](../12b-files-and-streams/overview.en.md)
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 - [Rust lifetimes](../../../rust/modules/09-lifetimes/overview.en.md)
+- [Rust unsafe and FFI](../../../rust/modules/18-unsafe-and-ffi/overview.en.md)

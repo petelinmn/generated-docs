@@ -125,3 +125,4 @@ want a pointer to a struct, got main.Config
 - [11 · Ввод-вывод и кодирование](../../modules/11-io-and-encoding/overview.ru.md)
 - [Рефлексия и генераторы кода в C#](../../../csharp/modules/20-reflection-and-source-generators/overview.ru.md)
 - [Макросы в Rust](../../../rust/modules/17-macros/overview.ru.md)
+- [Unsafe и FFI в Rust](../../../rust/modules/18-unsafe-and-ffi/overview.ru.md)

@@ -80,3 +80,4 @@ Console.WriteLine(sum);   // 67
 - [Файлы и потоки](../12b-files-and-streams/overview.ru.md)
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 - [Времена жизни в Rust](../../../rust/modules/09-lifetimes/overview.ru.md)
+- [Unsafe и FFI в Rust](../../../rust/modules/18-unsafe-and-ffi/overview.ru.md)

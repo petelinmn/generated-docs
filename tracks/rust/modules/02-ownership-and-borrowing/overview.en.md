@@ -83,3 +83,4 @@ error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immuta
 - [Rust collections and strings](../04-collections-and-strings/overview.en.md)
 - [Rust lifetimes](../09-lifetimes/overview.en.md)
 - [Rust smart pointers](../11-smart-pointers/overview.en.md)
+- [Rust unsafe and FFI](../18-unsafe-and-ffi/overview.en.md)

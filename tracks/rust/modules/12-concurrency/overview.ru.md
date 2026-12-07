@@ -82,3 +82,4 @@ fn main() {
 - [Горутины и каналы в Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
 - [Конкурентность в Python](../../../python/modules/15-concurrency/overview.ru.md)
 - [Async и Tokio в Rust](../13-async-and-tokio/overview.ru.md)
+- [Unsafe и FFI в Rust](../18-unsafe-and-ffi/overview.ru.md)

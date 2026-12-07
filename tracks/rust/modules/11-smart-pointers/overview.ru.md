@@ -81,3 +81,4 @@ fn main() {
 - [Многопоточность в Rust](../12-concurrency/overview.ru.md)
 - [Ввод-вывод и serde в Rust](../14-io-and-serde/overview.ru.md)
 - [Продвинутая система типов Rust](../16-advanced-types/overview.ru.md)
+- [Unsafe и FFI в Rust](../18-unsafe-and-ffi/overview.ru.md)
