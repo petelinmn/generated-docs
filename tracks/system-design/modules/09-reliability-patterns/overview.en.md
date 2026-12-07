@@ -70,3 +70,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Recipe: ticket booking](../../recipes/ticket-booking/overview.en.md)
 - Safe rollouts: [CI/CD: deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
 - [YARP](../../libraries/yarp/overview.en.md)
+- [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)

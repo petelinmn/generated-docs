@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,containers,namespaces,cgroups,docker-run,container-lifecycle]
 versions: "Docker Engine 29.6 (checked on Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Containers and Docker
@@ -71,3 +71,4 @@ Docker pulled the image (if it was missing), created a container, ran the comman
 - Orchestration: [Kubernetes · Containers](../../../kubernetes/modules/01-containers/overview.en.md)
 - Deeper: [12 · Internals](../12-internals/overview.en.md)
 - Foundation: [Linux: processes and signals](../../../linux/modules/06-processes/overview.en.md)
+- [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)

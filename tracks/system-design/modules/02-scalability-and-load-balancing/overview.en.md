@@ -64,3 +64,4 @@ return nodes[(int)(i % (uint)nodes.Count)];
 - The same idea in other tracks: [Kubernetes: Services](../../../kubernetes/modules/06-services/overview.en.md), [Kubernetes: autoscaling](../../../kubernetes/modules/15-autoscaling/overview.en.md)
 - [Replication and partitioning](../06-replication-and-partitioning/overview.en.md)
 - [YARP](../../libraries/yarp/overview.en.md)
+- [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)

@@ -70,3 +70,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Рецепт: бронирование билетов](../../recipes/ticket-booking/overview.ru.md)
 - Безопасная выкладка: [CI/CD: стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
 - [YARP](../../libraries/yarp/overview.ru.md)
+- [Облака: основы Azure](../../../cloud/modules/01-cloud-fundamentals/overview.ru.md)

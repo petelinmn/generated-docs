@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,containers,namespaces,cgroups,docker-run,container-lifecycle]
 versions: "Docker Engine 29.6 (checked on Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Контейнеры и Docker
@@ -71,3 +71,4 @@ Docker скачал образ (если его не было), создал к�
 - Оркестрация: [Kubernetes · Контейнеры](../../../kubernetes/modules/01-containers/overview.ru.md)
 - Глубже: [12 · Внутреннее устройство](../12-internals/overview.ru.md)
 - Основа: [Linux: процессы и сигналы](../../../linux/modules/06-processes/overview.ru.md)
+- [Облака: основы Azure](../../../cloud/modules/01-cloud-fundamentals/overview.ru.md)
