@@ -61,3 +61,4 @@ When the cluster has more than one node or you ask "how many shards". For local 
 - [System design: replication and sharding](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)
 - [PostgreSQL partitioning](../../../postgresql/modules/10-partitioning/overview.en.md)
 - [Module 10: performance](../../modules/10-performance/overview.en.md)
+- [Module 11: security](../../modules/11-security/overview.en.md)

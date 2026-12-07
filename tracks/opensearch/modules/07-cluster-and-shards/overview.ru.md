@@ -61,3 +61,4 @@ client.cluster.allocation_explain(body={"index": "orders", "shard": 0, "primary"
 - [System design: репликация и шардирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
 - [Секционирование PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
 - [Модуль 10: производительность](../../modules/10-performance/overview.ru.md)
+- [Модуль 11: безопасность](../../modules/11-security/overview.ru.md)
