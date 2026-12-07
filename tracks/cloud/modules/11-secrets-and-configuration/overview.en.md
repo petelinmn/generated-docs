@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [secrets, key-vault, app-configuration, rotation, configuration]
 versions: "Azure Key Vault; Azure App Configuration; Azure.Security.KeyVault.Secrets 4.12.0; Azure.Extensions.AspNetCore.Configuration.Secrets 1.5.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 11 · Secrets and configuration
@@ -66,3 +66,4 @@ builder.Configuration.AddAzureKeyVault(
 - [C# configuration and DI](../../../csharp/modules/13-di-config-logging/overview.en.md)
 - [Secrets and environments in CI](../../../cicd/modules/06-secrets-and-environments/overview.en.md)
 - [Kubernetes config and secrets](../../../kubernetes/modules/07-config-and-secrets/overview.en.md)
+- [Cloud: security](../14-security/overview.en.md)

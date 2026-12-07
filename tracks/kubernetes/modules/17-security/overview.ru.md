@@ -87,3 +87,4 @@ wget: download timed out
 - [System design: безопасность архитектуры](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - Аналог в Docker: [Docker · 08 Оптимизация и безопасность образов](../../../docker/modules/08-image-optimization-and-security/overview.ru.md)
 - [Trivy](../../tools/trivy/overview.ru.md)
+- [Облака: безопасность](../../../cloud/modules/14-security/overview.ru.md)

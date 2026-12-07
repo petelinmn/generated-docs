@@ -67,3 +67,4 @@ $ az network vnet create -g learn -n main --address-prefix 10.10.0.0/16 --subnet
 - [Services в Kubernetes](../../../kubernetes/modules/06-services/overview.ru.md)
 - [YARP](../../../system-design/libraries/yarp/overview.ru.md)
 - [Облака: базы данных](../06-databases/overview.ru.md)
+- [Облака: безопасность](../14-security/overview.ru.md)

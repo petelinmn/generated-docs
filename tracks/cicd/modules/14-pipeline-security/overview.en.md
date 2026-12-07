@@ -80,3 +80,4 @@ It is always needed when the pipeline has anything valuable: secrets, write acce
 - Next: [15 · Supply chain](../15-supply-chain/overview.en.md)
 - [actionlint](../../tools/actionlint/overview.en.md)
 - [Preview environments for pull requests](../../recipes/preview-environments/overview.en.md)
+- [Cloud: security](../../../cloud/modules/14-security/overview.en.md)

@@ -80,3 +80,4 @@ Job `vulnerable` выполнит команды из заголовка PR, `sa
 - Дальше: [15 · Цепочка поставок](../15-supply-chain/overview.ru.md)
 - [actionlint](../../tools/actionlint/overview.ru.md)
 - [Preview-окружение для pull request](../../recipes/preview-environments/overview.ru.md)
+- [Облака: безопасность](../../../cloud/modules/14-security/overview.ru.md)

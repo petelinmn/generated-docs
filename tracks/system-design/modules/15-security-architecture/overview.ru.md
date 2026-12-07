@@ -63,3 +63,4 @@ public static bool CanRead(User user, Document document) =>
 - [Безопасность PostgreSQL](../../../postgresql/modules/13-security/overview.ru.md)
 - [Рецепт: безопасная конфигурация](../../../postgresql/recipes/configuration/overview.ru.md)
 - Безопасность CI/CD: [CI/CD: безопасность конвейера](../../../cicd/modules/14-pipeline-security/overview.ru.md)
+- [Облака: безопасность](../../../cloud/modules/14-security/overview.ru.md)

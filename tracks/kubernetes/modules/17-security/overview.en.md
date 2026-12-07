@@ -87,3 +87,4 @@ Before the policy was applied, the same request returned a response.
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - Docker counterpart: [Docker · 08 Image optimization and security](../../../docker/modules/08-image-optimization-and-security/overview.en.md)
 - [Trivy](../../tools/trivy/overview.en.md)
+- [Cloud: security](../../../cloud/modules/14-security/overview.en.md)
