@@ -63,3 +63,4 @@ Initial loads, mapping changes, time-based indexes (logs, events).
 - [07 · Cluster and shards](../07-cluster-and-shards/overview.en.md)
 - [08 · Index lifecycle](../08-index-lifecycle/overview.en.md)
 - [Module 10: performance](../../modules/10-performance/overview.en.md)
+- [Module 13: ingest pipelines](../../modules/13-ingest-pipelines/overview.en.md)

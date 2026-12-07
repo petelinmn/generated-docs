@@ -58,3 +58,4 @@ Logs, metrics, events. Not for a product catalogue or other mutable data.
 - [07 · Cluster and shards](../07-cluster-and-shards/overview.en.md)
 - [Topics and retention in Kafka](../../../kafka/modules/04-topics-and-retention/overview.en.md) — retention counterpart
 - [Module 12: monitoring and snapshots](../../modules/12-monitoring-and-snapshots/overview.en.md)
+- [Module 13: ingest pipelines](../../modules/13-ingest-pipelines/overview.en.md)
