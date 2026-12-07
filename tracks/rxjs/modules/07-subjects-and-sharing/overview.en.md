@@ -78,3 +78,4 @@ value: dark
 - [01 · Observables and subscriptions](../../modules/01-observables-and-subscriptions/overview.en.md)
 - [Closures](../../../javascript/modules/10-closures-and-functional/overview.en.md)
 - [RxJS error handling](../08-error-handling/overview.en.md)
+- [RxJS patterns and pitfalls](../12-patterns-and-pitfalls/overview.en.md)

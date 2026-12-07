@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance,memory,garbage-collection,v8,profiling,memory-leak,perf-hooks]
 versions: "Node.js 24, V8 13.6"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # Производительность и память
@@ -89,3 +89,4 @@ work measure true
 - [14 · Ошибки и отладка](../14-errors-and-debugging/overview.ru.md)
 - [Pino](../../libraries/pino/overview.ru.md)
 - Аналоги: [Python: производительность](../../../python/modules/18-performance/overview.ru.md)
+- [RxJS: паттерны и подвохи](../../../rxjs/modules/12-patterns-and-pitfalls/overview.ru.md)

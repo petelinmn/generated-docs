@@ -92,3 +92,4 @@ error load failed: 404
 - [07 · Subjects and sharing](../../modules/07-subjects-and-sharing/overview.en.md)
 - [Errors and debugging](../../../javascript/modules/14-errors-and-debugging/overview.en.md)
 - [RxJS testing streams](../09-testing/overview.en.md)
+- [RxJS patterns and pitfalls](../12-patterns-and-pitfalls/overview.en.md)
