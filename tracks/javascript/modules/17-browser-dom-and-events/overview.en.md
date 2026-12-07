@@ -91,3 +91,4 @@ One handler on `<ul>` serves all the `<li>`s, including those added later.
 - [Forms in React](../../../react/modules/05-forms/overview.en.md)
 - [Refs and the DOM in React](../../../react/modules/07-refs-and-dom/overview.en.md)
 - [RxJS creating streams](../../../rxjs/modules/02-creation/overview.en.md)
+- [Angular templates](../../../angular/modules/02-templates/overview.en.md)

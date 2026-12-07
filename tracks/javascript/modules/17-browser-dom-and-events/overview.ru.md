@@ -91,3 +91,4 @@ clicked One
 - [Формы в React](../../../react/modules/05-forms/overview.ru.md)
 - [Refs и DOM в React](../../../react/modules/07-refs-and-dom/overview.ru.md)
 - [RxJS: создание потоков](../../../rxjs/modules/02-creation/overview.ru.md)
+- [Angular: шаблоны](../../../angular/modules/02-templates/overview.ru.md)

@@ -71,3 +71,4 @@ console.log(renderToStaticMarkup(<Greeting />));
 - Next: the following module of the [React roadmap](../../overview.en.md)
 - [02 · Props and composition](../02-props-and-composition/overview.en.md)
 - [Angular basics and the CLI](../../../angular/modules/01-basics-and-cli/overview.en.md)
+- [Angular templates](../../../angular/modules/02-templates/overview.en.md)

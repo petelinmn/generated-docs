@@ -89,3 +89,4 @@ console.log(html(fixture));
 
 - [Трек TypeScript](../../../typescript/modules/07-classes/overview.ru.md)
 - [Трек React](../../../react/modules/01-components-and-jsx/overview.ru.md)
+- [Angular: шаблоны](../02-templates/overview.ru.md)
