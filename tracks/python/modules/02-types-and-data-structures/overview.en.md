@@ -78,6 +78,7 @@ list
 - JavaScript analogue: [02 · Types and values](../../../javascript/modules/02-types-and-values/overview.en.md).
 - C# analogue: types and variables in the [.NET track](../../../csharp/overview.en.md).
 - [Go basics](../../../golang/modules/01-basics-and-toolchain/overview.en.md)
+- [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 
 ## Sources
 

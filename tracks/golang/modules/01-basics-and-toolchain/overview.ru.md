@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, go-toolchain, variables, constants, control-flow]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 01 · Основы и инструменты
@@ -73,3 +73,4 @@ hello, gopher
 - [Типы и переменные в C#](../../../csharp/modules/02-types-and-variables/overview.ru.md)
 - [Типы и структуры данных в Python](../../../python/modules/02-types-and-data-structures/overview.ru.md)
 - [Окружение Python](../../../python/modules/01-environment/overview.ru.md)
+- [Срезы, словари, строки в Go](../02-slices-maps-strings/overview.ru.md)

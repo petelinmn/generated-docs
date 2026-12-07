@@ -78,6 +78,7 @@ list
 - Аналог в JavaScript: [02 · Типы и значения](../../../javascript/modules/02-types-and-values/overview.ru.md).
 - Аналог в C#: типы и переменные в треке [.NET](../../../csharp/overview.ru.md).
 - [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
+- [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 
 ## Источники
 
