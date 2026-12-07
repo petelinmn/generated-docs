@@ -60,3 +60,4 @@ When results are "technically right but unhelpful". Do not turn knobs without a 
 - [02 · Mappings and text analysis](../02-mappings-and-analysis/overview.en.md)
 - [09 · Vector and hybrid search](../09-vector-search/overview.en.md)
 - [Recipe: product catalogue search](../../recipes/product-search/overview.en.md)
+- [Recipe: hybrid search](../../recipes/hybrid-search/overview.en.md)

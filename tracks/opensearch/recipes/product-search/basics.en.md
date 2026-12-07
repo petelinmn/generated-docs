@@ -132,7 +132,7 @@ Highlighting inserts `<em>` tags into the original text. Escape the description 
 - [02 · Mappings and analysis](../../modules/02-mappings-and-analysis/overview.en.md)
 - [03 · Search queries](../../modules/03-search-queries/overview.en.md)
 - [06 · Relevance tuning](../../modules/06-relevance-tuning/overview.en.md)
-- Hybrid search
+- [Hybrid search](../hybrid-search/overview.en.md)
 - [PostgreSQL: indexes](../../../postgresql/modules/05-indexes/overview.en.md)
 
 ## Sources

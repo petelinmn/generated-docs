@@ -10,7 +10,7 @@ tags: [vector-search, knn, embeddings, hybrid-search, hnsw]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Векторный и гибридный поиск
@@ -56,3 +56,4 @@ client.search(index="items", body={"query": {"knn": {"v": {
 - [Трек OpenSearch](../../overview.ru.md)
 - [03 · Поисковые запросы](../03-search-queries/overview.ru.md)
 - [06 · Релевантность](../06-relevance-tuning/overview.ru.md)
+- [Рецепт: гибридный поиск](../../recipes/hybrid-search/overview.ru.md)

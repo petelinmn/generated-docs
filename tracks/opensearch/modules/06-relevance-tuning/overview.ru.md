@@ -60,3 +60,4 @@ client.search(index="art", body={"query": {"function_score": {
 - [02 · Отображения и анализ текста](../02-mappings-and-analysis/overview.ru.md)
 - [09 · Векторный и гибридный поиск](../09-vector-search/overview.ru.md)
 - [Рецепт: поиск по каталогу товаров](../../recipes/product-search/overview.ru.md)
+- [Рецепт: гибридный поиск](../../recipes/hybrid-search/overview.ru.md)

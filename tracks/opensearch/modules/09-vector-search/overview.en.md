@@ -10,7 +10,7 @@ tags: [vector-search, knn, embeddings, hybrid-search, hnsw]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Vector and hybrid search
@@ -56,3 +56,4 @@ Search by meaning, similar items, RAG. If users look up part numbers and exact n
 - [OpenSearch track](../../overview.en.md)
 - [03 · Search queries](../03-search-queries/overview.en.md)
 - [06 · Relevance](../06-relevance-tuning/overview.en.md)
+- [Recipe: hybrid search](../../recipes/hybrid-search/overview.en.md)

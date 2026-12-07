@@ -65,5 +65,5 @@ hits = client.search(index="products", body=body)["hits"]["hits"]
 - [02 · Отображения и анализ](../../modules/02-mappings-and-analysis/overview.ru.md)
 - [03 · Поисковые запросы](../../modules/03-search-queries/overview.ru.md)
 - [06 · Настройка релевантности](../../modules/06-relevance-tuning/overview.ru.md)
-- Гибридный поиск
+- [Гибридный поиск](../hybrid-search/overview.ru.md)
 - [PostgreSQL: индексы](../../../postgresql/modules/05-indexes/overview.ru.md)
