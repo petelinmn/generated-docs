@@ -93,3 +93,4 @@ Details are in the [basic theory](basics.en.md).
 - BuildKit and the cache: [Docker: multi-stage builds and BuildKit](../../../docker/modules/07-multi-stage-and-buildkit/overview.en.md)
 - Versions and releases: [10 · Releases and versioning](../10-releases-and-versioning/overview.en.md)
 - [Docker image to GHCR](../../recipes/docker-image-to-ghcr/overview.en.md)
+- [Preview environments for pull requests](../../recipes/preview-environments/overview.en.md)

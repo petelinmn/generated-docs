@@ -93,3 +93,4 @@ jobs:
 - BuildKit и кэш: [Docker: многоэтапная сборка и BuildKit](../../../docker/modules/07-multi-stage-and-buildkit/overview.ru.md)
 - Версии и релизы: [10 · Релизы и версии](../10-releases-and-versioning/overview.ru.md)
 - [Образ Docker в GHCR](../../recipes/docker-image-to-ghcr/overview.ru.md)
+- [Preview-окружение для pull request](../../recipes/preview-environments/overview.ru.md)

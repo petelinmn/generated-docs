@@ -83,3 +83,4 @@ echo "proxy -> $target"
 - Дальше: [13 · GitOps](../13-gitops/overview.ru.md)
 - Окружения и review apps в GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.ru.md)
 - [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)
+- [Preview-окружение для pull request](../../recipes/preview-environments/overview.ru.md)

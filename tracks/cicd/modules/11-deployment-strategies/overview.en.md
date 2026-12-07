@@ -83,3 +83,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [13 · GitOps](../13-gitops/overview.en.md)
 - Environments and review apps in GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)
 - [Deploying to Kubernetes](../../recipes/deploy-to-kubernetes/overview.en.md)
+- [Preview environments for pull requests](../../recipes/preview-environments/overview.en.md)

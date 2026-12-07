@@ -79,3 +79,4 @@ It is always needed when the pipeline has anything valuable: secrets, write acce
 - Architecture: [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - Next: [15 · Supply chain](../15-supply-chain/overview.en.md)
 - [actionlint](../../tools/actionlint/overview.en.md)
+- [Preview environments for pull requests](../../recipes/preview-environments/overview.en.md)
