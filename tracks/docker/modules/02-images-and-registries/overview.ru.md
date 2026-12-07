@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,images,layers,tags,digest,registry,docker-pull,docker-push]
 versions: "Docker Engine 29.6 (containerd image store), Docker Registry 2"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Образы и реестры
@@ -68,3 +68,4 @@ layers=1 os=linux arch=amd64
 - Дальше: [03 · Dockerfile](../03-dockerfile/overview.ru.md)
 - Оркестрация: [Kubernetes · Контейнеры](../../../kubernetes/modules/01-containers/overview.ru.md)
 - Глубже: [11 · Реестры и CI](../11-registries-and-ci/overview.ru.md)
+- [Облака: контейнеры в Azure](../../../cloud/modules/09-containers/overview.ru.md)

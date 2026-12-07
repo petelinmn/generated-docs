@@ -92,3 +92,4 @@ web    1/1     Running   0          20s
 - Docker counterpart: [Docker · 09 Compose in practice (healthcheck)](../../../docker/modules/09-compose-in-practice/overview.en.md)
 - [Zero-downtime deployment](../../recipes/zero-downtime-deploy/overview.en.md)
 - [Cloud: compute](../../../cloud/modules/03-compute/overview.en.md)
+- [Cloud: containers in Azure](../../../cloud/modules/09-containers/overview.en.md)

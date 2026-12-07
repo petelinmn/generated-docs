@@ -92,3 +92,4 @@ web    1/1     Running   0          20s
 - Аналог в Docker: [Docker · 09 Compose на практике (healthcheck)](../../../docker/modules/09-compose-in-practice/overview.ru.md)
 - [Деплой без простоя](../../recipes/zero-downtime-deploy/overview.ru.md)
 - [Облака: вычисления](../../../cloud/modules/03-compute/overview.ru.md)
+- [Облака: контейнеры в Azure](../../../cloud/modules/09-containers/overview.ru.md)

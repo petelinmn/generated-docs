@@ -68,3 +68,4 @@ $ az webapp deployment slot swap --resource-group learn --name shop --slot stagi
 - [Пробы и ресурсы в Kubernetes](../../../kubernetes/modules/11-probes-and-resources/overview.ru.md)
 - [Облака: сети](../05-networking/overview.ru.md)
 - [Облака: serverless](../08-serverless/overview.ru.md)
+- [Облака: контейнеры в Azure](../09-containers/overview.ru.md)

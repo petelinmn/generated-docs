@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,images,layers,tags,digest,registry,docker-pull,docker-push]
 versions: "Docker Engine 29.6 (containerd image store), Docker Registry 2"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Images and registries
@@ -68,3 +68,4 @@ The `alpine:3.20` image has one layer. Details are in the [basic theory](basics.
 - Next: [03 · Dockerfile](../03-dockerfile/overview.en.md)
 - Orchestration: [Kubernetes · Containers](../../../kubernetes/modules/01-containers/overview.en.md)
 - Deeper: [11 · Registries and CI](../11-registries-and-ci/overview.en.md)
+- [Cloud: containers in Azure](../../../cloud/modules/09-containers/overview.en.md)

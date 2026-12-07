@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cicd, docker, ghcr, container-registry, supply-chain, buildkit]
 versions: "Docker 29.6.1 (BuildKit 0.31), docker/metadata-action 6, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Docker image to GHCR
@@ -66,3 +66,4 @@ docker push ghcr.io/owner/app:1.0.0
 - [Images and registries](../../../docker/modules/02-images-and-registries/overview.en.md)
 - [Multi-stage builds and BuildKit](../../../docker/modules/07-multi-stage-and-buildkit/overview.en.md)
 - [Registries and CI](../../../docker/modules/11-registries-and-ci/overview.en.md)
+- [Cloud: containers in Azure](../../../cloud/modules/09-containers/overview.en.md)

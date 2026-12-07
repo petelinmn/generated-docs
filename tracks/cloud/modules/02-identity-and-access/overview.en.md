@@ -67,3 +67,4 @@ var blobs = new BlobServiceClient(new Uri("https://account.blob.core.windows.net
 - [Cloud: compute](../03-compute/overview.en.md)
 - [Cloud: storage](../04-storage/overview.en.md)
 - [Cloud: databases](../06-databases/overview.en.md)
+- [Cloud: containers in Azure](../09-containers/overview.en.md)
