@@ -116,7 +116,7 @@ streams-wordcount-output
 
 ```console
 $ kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name streams-wordcount-KSTREAM-AGGREGATE-STATE-STORE-0000000003-changelog
-cleanup.policy=compact sensitive=false synonyms={DYNAMIC_TOP
+cleanup.policy=compact
 ```
 
 `changelog` — журнал локального хранилища состояния: после сбоя другой экземпляр восстанавливает счётчики из него. Она сжимается, чтобы не расти бесконечно. `repartition` появилась из-за `groupBy`, меняющего ключ. Имя группы совпадает с `application.id`:

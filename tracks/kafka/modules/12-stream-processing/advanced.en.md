@@ -116,7 +116,7 @@ streams-wordcount-output
 
 ```console
 $ kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topics --entity-name streams-wordcount-KSTREAM-AGGREGATE-STATE-STORE-0000000003-changelog
-cleanup.policy=compact sensitive=false synonyms={DYNAMIC_TOP
+cleanup.policy=compact
 ```
 
 The `changelog` is the log of the local state store: after a failure another instance restores the counts from it. It is compacted so it does not grow forever. The `repartition` topic exists because `groupBy` changes the key. The group is named after `application.id`:
