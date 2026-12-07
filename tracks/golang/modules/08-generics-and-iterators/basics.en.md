@@ -147,16 +147,11 @@ func (s *Set[T]) Len() int          { return len(s.items) }
 func main() {
 	s := NewSet("a", "b", "a")
 	fmt.Println(s.Len(), s.Contains("a"), s.Contains("z"))
-	var zero T0[int]
-	fmt.Printf("%+v\n", zero)
 }
-
-type T0[V any] struct{ Value V }
 ```
 
 ```text
 2 true false
-{Value:0}
 ```
 
 ## Related materials
