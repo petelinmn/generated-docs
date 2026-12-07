@@ -76,3 +76,4 @@ Console.WriteLine(a with { Age = 31 });   // Person { Name = Ann, Age = 31 }
 - [Go functions, structs and methods](../../../golang/modules/03-functions-structs-methods/overview.en.md)
 - [Go interfaces](../../../golang/modules/04-interfaces/overview.en.md)
 - [Rust traits and generics](../../../rust/modules/08-traits-and-generics/overview.en.md)
+- [Rust advanced type system](../../../rust/modules/16-advanced-types/overview.en.md)

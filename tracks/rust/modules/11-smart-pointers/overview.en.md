@@ -80,3 +80,4 @@ fn main() {
 - [Go memory and GC](../../../golang/modules/15-memory-and-gc/overview.en.md)
 - [Rust concurrency](../12-concurrency/overview.en.md)
 - [Rust I/O and serde](../14-io-and-serde/overview.en.md)
+- [Rust advanced type system](../16-advanced-types/overview.en.md)

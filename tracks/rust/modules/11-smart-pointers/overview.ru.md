@@ -80,3 +80,4 @@ fn main() {
 - [Память и GC в Go](../../../golang/modules/15-memory-and-gc/overview.ru.md)
 - [Многопоточность в Rust](../12-concurrency/overview.ru.md)
 - [Ввод-вывод и serde в Rust](../14-io-and-serde/overview.ru.md)
+- [Продвинутая система типов Rust](../16-advanced-types/overview.ru.md)

@@ -104,3 +104,4 @@ circle of area 3.1
 - [Интерфейсы и записи в C#](../../../csharp/modules/05-interfaces-structs-records/overview.ru.md)
 - [Времена жизни в Rust](../09-lifetimes/overview.ru.md)
 - [Замыкания и итераторы в Rust](../10-closures-and-iterators/overview.ru.md)
+- [Продвинутая система типов Rust](../16-advanced-types/overview.ru.md)
