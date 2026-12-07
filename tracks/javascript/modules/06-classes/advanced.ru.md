@@ -157,7 +157,7 @@ true false
 [object T]
 ```
 
-`Symbol.hasInstance` переопределяет `instanceof`, а `Symbol.toStringTag` — результат `Object.prototype.toString` и `String(obj)`. Это «известные символы» (метапрограммирование, модуль 18 дорожной карты).
+`Symbol.hasInstance` переопределяет `instanceof`, а `Symbol.toStringTag` — результат `Object.prototype.toString` и `String(obj)`. Это «известные символы» (метапрограммирование, [модуль 18 дорожной карты](../18-metaprogramming/overview.ru.md)).
 
 ## Статическое наследование и выражения классов
 

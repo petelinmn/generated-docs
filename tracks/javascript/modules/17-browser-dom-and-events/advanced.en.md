@@ -239,7 +239,7 @@ Other Web APIs (presence checked): `matchMedia`, `requestIdleCallback`, `navigat
 
 - Next: [expert theory](expert.en.md)
 - Worker threads and the task queue: [13 · The event loop and concurrency](../13-event-loop-and-concurrency/advanced.en.md)
-- Browser security (XSS, CSP): module 20 of the roadmap ([track](../../overview.en.md))
+- Browser security (XSS, CSP): [module 20 of the roadmap](../20-security/overview.en.md) ([track](../../overview.en.md))
 
 ## Sources
 

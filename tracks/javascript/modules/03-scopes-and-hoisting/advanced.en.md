@@ -34,7 +34,7 @@ console.log(c(), typeof count);
 2 undefined
 ```
 
-The inner function sees `count` and changes it between calls, while from outside `count` is unreachable (`typeof count` is `'undefined'`). This is how private data is created; more in module 10 of the roadmap.
+The inner function sees `count` and changes it between calls, while from outside `count` is unreachable (`typeof count` is `'undefined'`). This is how private data is created; more in [module 10 of the roadmap](../10-closures-and-functional/overview.en.md).
 
 ## Module scope and global scope
 

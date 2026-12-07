@@ -78,5 +78,5 @@ learn-dev
 
 - [03 · Local cluster and kubectl](../../modules/03-local-cluster-and-kubectl/overview.en.md)
 - [10 · Namespaces and RBAC](../../modules/10-namespaces-and-rbac/overview.en.md)
-- k9s
+- [k9s](../k9s/overview.en.md)
 - [stern](../stern/overview.en.md)

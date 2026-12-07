@@ -79,7 +79,7 @@ In the experiment the SDK sent `"thinking": {"type": "adaptive", "display": "sum
 - **`display`** — how to show the reasoning: `"summarized"` returns a short summary, `"omitted"` (the default on these models) leaves the `thinking` field empty. Thinking is billed the same under any `display`.
 - **`output_config.effort`** — depth and token spend: `low`, `medium`, `high`, `xhigh`, `max`. For Claude Opus 5.5 the default is `medium`, so set it explicitly.
 - `thinking` blocks come back in `content`; when continuing a conversation they are passed back unchanged (otherwise a 400 saying the blocks cannot be modified).
-- More on choosing effort — [module 01](../01-models/advanced.en.md); on thinking as a prompting tool — module 03 of the roadmap.
+- More on choosing effort — [module 01](../01-models/advanced.en.md); on thinking as a prompting tool — [module 03 of the roadmap](../03-prompt-engineering/overview.en.md).
 
 > ⚠️ Verify: the rules for specific models (which `thinking` values each accepts) come from the documentation at the time of writing; they change often when new models ship — check the models page.
 
@@ -87,7 +87,7 @@ In the experiment the SDK sent `"thinking": {"type": "adaptive", "display": "sum
 
 Under version `2026-10-21` the parameters `temperature`, `top_p` and `top_k` are **removed**: a request containing any of them returns a 400 on every model. The behavior of the reply is set by the prompt, `effort` and `max_tokens`, not by a "temperature". SDK 2.13.0 sends exactly this version by default (in the experiment `anthropic-version: 2026-10-21`). If you migrate old code, remove these parameters.
 
-What else changed on the new models: **prefill** (starting the reply with an assistant message) returns a 400, and forced `tool_choice` `any`/`tool` is not supported on a number of models — ask for the format in the prompt or use structured outputs (module 04 of the roadmap) instead.
+What else changed on the new models: **prefill** (starting the reply with an assistant message) returns a 400, and forced `tool_choice` `any`/`tool` is not supported on a number of models — ask for the format in the prompt or use structured outputs ([module 04 of the roadmap](../04-structured-output/overview.en.md)) instead.
 
 ## Retries, timeouts and client parameters
 

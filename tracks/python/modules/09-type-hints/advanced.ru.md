@@ -408,7 +408,7 @@ python_version = "3.12"
 
 - [Базовая теория](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [10 · Декораторы и замыкания](../10-decorators-and-closures/overview.ru.md) — типизация декораторов
-- pydantic
+- [pydantic](../../libraries/pydantic/overview.ru.md)
 
 ## Источники
 

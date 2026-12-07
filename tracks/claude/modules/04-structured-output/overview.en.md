@@ -67,7 +67,7 @@ The output came from a local mock server (see "How the code was checked" in the 
 |---|---|
 | Extracting data into a known structure | `messages.parse` + a Pydantic model |
 | Classification with a fixed set of values | an `enum` in the schema |
-| The model calls functions | tools (module 07 of the roadmap), `strict: true` |
+| The model calls functions | tools ([module 07 of the roadmap](../07-tool-use/overview.en.md)), `strict: true` |
 | Free text | no schema |
 | A schema with recursion or `oneOf` | simplify or validate yourself |
 | Strict numeric ranges | validation on your side (Pydantic `Field(ge, le)`) |

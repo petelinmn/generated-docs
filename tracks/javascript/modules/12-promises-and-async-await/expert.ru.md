@@ -241,7 +241,7 @@ process.on('unhandledRejection', (reason, promise) => …)
 - Предыдущий уровень: [продвинутая теория](advanced.ru.md)
 - Итераторы и генераторы: [11 · Итераторы и генераторы](../11-iterators-and-generators/expert.ru.md)
 - Функции: [04 · Функции](../04-functions/expert.ru.md)
-- Цикл событий: модуль 13 дорожной карты ([трек](../../overview.ru.md))
+- Цикл событий: [модуль 13 дорожной карты](../13-event-loop-and-concurrency/overview.ru.md) ([трек](../../overview.ru.md))
 - Аналог в C#: [10 · async/await](../../../csharp/modules/10-async-await/expert.ru.md)
 
 ## Источники

@@ -133,9 +133,9 @@ Without `--keep-history` the history is deleted; with it the revision gets the s
 | Helm | parameters, history, rollbacks, hooks, ready-made charts | Go templates are hard to read, a Secret with the release |
 | [Kustomize](../14-kustomize/overview.en.md) | plain YAML, overlays, built into kubectl | no release history or packages |
 | Plain manifests | maximum simplicity | copy-paste between environments |
-| Operators (module 19 of the roadmap) | domain knowledge | complexity |
+| Operators ([module 19 of the roadmap](../19-crd-and-operators/overview.en.md)) | domain knowledge | complexity |
 
-A common combination: Helm for third-party components, Kustomize or GitOps (module 20 of the roadmap) for your own.
+A common combination: Helm for third-party components, Kustomize or GitOps ([module 20 of the roadmap](../20-gitops/overview.en.md)) for your own.
 
 ## Interview questions
 

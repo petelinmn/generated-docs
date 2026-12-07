@@ -173,7 +173,7 @@ From the yannh/kubernetes-json-schema repository by a template that depends on t
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- Trivy
+- [Trivy](../trivy/overview.en.md)
 - [CI/CD · Quality gates](../../../cicd/modules/09-quality-gates/overview.en.md)
 
 ## Sources

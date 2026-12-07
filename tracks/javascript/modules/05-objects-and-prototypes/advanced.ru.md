@@ -191,7 +191,7 @@ console.log(Object.keys(so), JSON.stringify(so), Object.getOwnPropertySymbols(so
 - Словари: `Map` или `Object.create(null)`; никогда не записывайте ключи из пользовательского ввода в обычный объект без проверки.
 - Изменяемое состояние — в экземпляре, не в прототипе.
 
-> ⚠️ Проверить: prototype pollution (запись в `Object.prototype` через вредоносные ключи) подробно разбирается в модуле 20 дорожной карты и в опытах не запускалась.
+> ⚠️ Проверить: prototype pollution (запись в `Object.prototype` через вредоносные ключи) подробно разбирается в [модуле 20 дорожной карты](../20-security/overview.ru.md) и в опытах не запускалась.
 
 ## Частые ошибки
 
@@ -205,7 +205,7 @@ console.log(Object.keys(so), JSON.stringify(so), Object.getOwnPropertySymbols(so
 
 - Дальше: [экспертная теория](expert.ru.md)
 - Конструкторы, `new` и `prototype`: [04 · Функции](../04-functions/advanced.ru.md#функции-конструкторы-и-new)
-- Классы: модуль 06 дорожной карты [трека](../../overview.ru.md)
+- Классы: [модуль 06 дорожной карты](../06-classes/overview.ru.md) [трека](../../overview.ru.md)
 
 ## Источники
 

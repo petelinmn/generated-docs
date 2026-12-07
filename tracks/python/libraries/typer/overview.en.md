@@ -100,7 +100,6 @@ Try 'app.py --help' for help.
 
 ## Related materials
 
-- Rich — terminal output
 - Recipe: a CLI application
 - [16 · Packaging and publishing](../../modules/16-packaging/overview.en.md) — entry points
 - Analogues: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.en.md)

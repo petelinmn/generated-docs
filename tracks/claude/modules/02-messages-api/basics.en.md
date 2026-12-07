@@ -100,7 +100,7 @@ client.messages.create(
 )
 ```
 
-`system` can be a string or a list of text blocks (`[{"type": "text", "text": "Answer in French."}]`): the list is needed when `cache_control` is added to the blocks ([module 05](../../overview.en.md) of the roadmap). What to write in `system` is covered in module 03 of the roadmap.
+`system` can be a string or a list of text blocks (`[{"type": "text", "text": "Answer in French."}]`): the list is needed when `cache_control` is added to the blocks ([module 05](../../overview.en.md) of the roadmap). What to write in `system` is covered in [module 03 of the roadmap](../03-prompt-engineering/overview.en.md).
 
 ## A conversation: the API does not remember the history
 
@@ -119,8 +119,8 @@ All three messages went out in one request body (in the experiment: `"messages":
 
 - the cost of a request grows with the history: past messages are also part of `input_tokens`;
 - the first message in the list is a `user` message;
-- append the **whole** `message.content` of the reply to the history, not only the text: the `thinking` and `tool_use` blocks are needed by the model when it continues (more in module 07 of the roadmap);
-- long conversations run into the context window: they need compaction (module 13 of the roadmap).
+- append the **whole** `message.content` of the reply to the history, not only the text: the `thinking` and `tool_use` blocks are needed by the model when it continues (more in [module 07 of the roadmap](../07-tool-use/overview.en.md));
+- long conversations run into the context window: they need compaction ([module 13 of the roadmap](../13-long-context/overview.en.md)).
 
 > ⚠️ Verify: the rule for merging consecutive messages of the same role and the exact restrictions on their order come from the documentation and the SDK guide, and were not run against the real API.
 

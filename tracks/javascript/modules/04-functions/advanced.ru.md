@@ -93,7 +93,7 @@ hi Ann true true
 TypeError: Cannot set properties of undefined (setting 'name')
 ```
 
-`new Person('Ann')` создаёт пустой объект, связывает его с `Person.prototype`, вызывает функцию с `this` равным этому объекту и возвращает его. Без `new` в строгом режиме `this` равен `undefined`, и присваивание падает. Прототипы разобраны в [модуле 05](../05-objects-and-prototypes/overview.ru.md), а синтаксис `class` — в модуле 06 дорожной карты.
+`new Person('Ann')` создаёт пустой объект, связывает его с `Person.prototype`, вызывает функцию с `this` равным этому объекту и возвращает его. Без `new` в строгом режиме `this` равен `undefined`, и присваивание падает. Прототипы разобраны в [модуле 05](../05-objects-and-prototypes/overview.ru.md), а синтаксис `class` — в [модуле 06 дорожной карты](../06-classes/overview.ru.md).
 
 ### new.target
 

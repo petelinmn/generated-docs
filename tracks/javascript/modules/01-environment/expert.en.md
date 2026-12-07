@@ -49,7 +49,7 @@ Builds on [basic](basics.en.md) and [advanced](advanced.en.md) theory. What was 
 | `scripts` | named commands for `npm run` (in the experiment `test`, `hello`, `hi`) |
 | `dependencies`, `devDependencies` | dependencies |
 
-> ⚠️ Verify: `exports`, `imports`, `bin`, `engines`, `workspaces`, `files` are described in the npm and Node.js documentation but were not used in the experiments (`exports` is covered in module 09 of the roadmap).
+> ⚠️ Verify: `exports`, `imports`, `bin`, `engines`, `workspaces`, `files` are described in the npm and Node.js documentation but were not used in the experiments (`exports` is covered in [module 09 of the roadmap](../09-modules/overview.en.md)).
 
 ### Globals and modules
 
@@ -63,7 +63,7 @@ Builds on [basic](basics.en.md) and [advanced](advanced.en.md) theory. What was 
 
 ## Internals
 
-- **V8 and libuv.** Node.js is the V8 engine (it runs JavaScript; in the experiment `process.versions.v8` = `13.6.233.17-node.48`) plus its own I/O library and APIs (`fs`, `net`, `http`). The program's single-threaded code runs in V8, while I/O is serviced in the background (the [event loop](../../overview.en.md), module 13 of the roadmap).
+- **V8 and libuv.** Node.js is the V8 engine (it runs JavaScript; in the experiment `process.versions.v8` = `13.6.233.17-node.48`) plus its own I/O library and APIs (`fs`, `net`, `http`). The program's single-threaded code runs in V8, while I/O is serviced in the background (the [event loop](../../overview.en.md), [module 13 of the roadmap](../13-event-loop-and-concurrency/overview.en.md)).
 - **The CommonJS wrapper.** A `.cjs` file is run as the body of a function with the parameters `exports`, `require`, `module`, `__filename`, `__dirname` — in the experiment `arguments.length` is 5. That is why `var` does not reach the global object (in the experiment `typeof globalThis.gv` is `undefined`).
 - **The ESM loader.** ES modules are loaded asynchronously: the dependency graph is built first, then the code runs. That is why top-level `await` is allowed and paths must be complete (with an extension): the loader does not guess extensions (in the experiment `ERR_MODULE_NOT_FOUND` with the hint `Did you mean to import "./lib.js"?`).
 - **Format detection.** The file format is set by the extension (`.mjs`, `.cjs`) or, for `.js`, by the `type` field of the nearest `package.json`. If there is no `package.json` at all, Node.js's default rules apply.

@@ -239,7 +239,7 @@ await new Promise(r => setTimeout(r, 100)); console.log(t0);
 
 - Дальше: [экспертная теория](expert.ru.md)
 - Рабочие потоки и очередь задач: [13 · Цикл событий и параллелизм](../13-event-loop-and-concurrency/advanced.ru.md)
-- Безопасность браузера (XSS, CSP): модуль 20 дорожной карты ([трек](../../overview.ru.md))
+- Безопасность браузера (XSS, CSP): [модуль 20 дорожной карты](../20-security/overview.ru.md) ([трек](../../overview.ru.md))
 
 ## Источники
 

@@ -93,7 +93,7 @@ hi Ann true true
 TypeError: Cannot set properties of undefined (setting 'name')
 ```
 
-`new Person('Ann')` creates an empty object, links it to `Person.prototype`, calls the function with `this` equal to that object and returns it. Without `new` in strict mode `this` is `undefined`, and the assignment fails. Prototypes are covered in [module 05](../05-objects-and-prototypes/overview.en.md), and the `class` syntax in module 06 of the roadmap.
+`new Person('Ann')` creates an empty object, links it to `Person.prototype`, calls the function with `this` equal to that object and returns it. Without `new` in strict mode `this` is `undefined`, and the assignment fails. Prototypes are covered in [module 05](../05-objects-and-prototypes/overview.en.md), and the `class` syntax in [module 06 of the roadmap](../06-classes/overview.en.md).
 
 ### new.target
 

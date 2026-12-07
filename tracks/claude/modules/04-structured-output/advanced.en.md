@@ -96,7 +96,7 @@ In the experiment the request body contained `strict: true` on the tool (`['name
 | Parameter | `output_config.format` | `strict: true` on the tool |
 | Read from | a `text` block | a `tool_use` block (`input`) |
 
-They can be combined in one request. Tools are covered in detail in module 07 of the roadmap.
+They can be combined in one request. Tools are covered in detail in [module 07 of the roadmap](../07-tool-use/overview.en.md).
 
 ## The schema cache and latency
 

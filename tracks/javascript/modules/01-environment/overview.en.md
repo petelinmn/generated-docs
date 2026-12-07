@@ -53,7 +53,7 @@ $ node -p "1 + 1"
 | Run a script | `node file.js` |
 | Run tests | `node --test` / `npm test` |
 | Add a third-party library | `npm install <package>` |
-| Work with the DOM, `window` | a browser (module 17 of the roadmap) |
+| Work with the DOM, `window` | a browser ([module 17 of the roadmap](../17-browser-dom-and-events/overview.en.md)) |
 
 - ❌ Do not install globally the packages a project needs: pin them in `package.json`.
 - ❌ Do not write new code in CommonJS without a reason: the standard is ES modules.

@@ -59,7 +59,7 @@ Flags of `kubectl kustomize` (from help): `--enable-helm` (default `false`), `--
 - **References between objects (name reference).** After `namePrefix` and generator hashing Kustomize updates references: the ConfigMap name in `envFrom` became `prod-app-config-dfk4bdbtkk` (in the experiment).
 - **Content hash.** The suffix is computed from the ConfigMap data: `LOG_LEVEL=warn` → `dfk4bdbtkk`, `debug` → `47668c6k28`. A data change — a new name — a new pod template — a rolling update.
 - **Output order.** In the experiment objects came in the order ConfigMap, Secret, Service, Deployment (not in the file order of `resources`): Kustomize sorts by kind.
-- **`apply -k` is an ordinary `apply`.** It creates and updates objects but does not delete those that are no longer in the result (the old ConfigMap stayed). Deleting obsolete objects is done by prune or GitOps ([module 20 of the roadmap](../../overview.en.md)).
+- **`apply -k` is an ordinary `apply`.** It creates and updates objects but does not delete those that are no longer in the result (the old ConfigMap stayed). Deleting obsolete objects is done by prune or GitOps ([module 20 of the roadmap](../20-gitops/overview.en.md)).
 - **Patch by `target`.** The target is chosen by `kind`, `name` and other `target` fields; with a `target` present, the name in the body of a strategic-merge patch does not determine the target (in the experiment `ignored`).
 
 ## Pitfalls

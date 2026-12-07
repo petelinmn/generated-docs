@@ -100,7 +100,6 @@ Try 'app.py --help' for help.
 
 ## Связанные материалы
 
-- Rich — вывод в терминал
 - Рецепт: CLI-приложение
 - [16 · Упаковка и публикация](../../modules/16-packaging/overview.ru.md) — точки входа
 - Аналоги: [C#: Spectre.Console](../../../csharp/libraries/spectre-console/overview.ru.md)

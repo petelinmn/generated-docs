@@ -136,7 +136,7 @@ print(tag(reply, "quotes"), "|", tag(reply, "answer"), "|", tag("no tags here", 
 Revenue grew 12%. | Revenue rose by 12%. | None
 ```
 
-Если тега нет (`None`), ответ не соответствует формату: обработайте этот случай. Для строгого JSON надёжнее [structured outputs](../../overview.ru.md) (модуль 04 дорожной карты), чем просьбы в промпте.
+Если тега нет (`None`), ответ не соответствует формату: обработайте этот случай. Для строгого JSON надёжнее [structured outputs](../../overview.ru.md) ([модуль 04 дорожной карты](../04-structured-output/overview.ru.md)), чем просьбы в промпте.
 
 ## Длинные документы
 

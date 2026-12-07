@@ -71,8 +71,8 @@ Summary: 1 resource found in 1 file - Valid: 1, Invalid: 0, Errors: 0, Skipped: 
 
 - [13 · Helm](../../modules/13-helm/overview.ru.md) и [14 · Kustomize](../../modules/14-kustomize/overview.ru.md) — источники манифестов для проверки
 - [05 · Deployment и ReplicaSet](../../modules/05-deployments/overview.ru.md)
-- Trivy — сканирование манифестов на мисконфигурации
-- cert-manager — его CRD нужны отдельные схемы
+- [Trivy](../trivy/overview.ru.md) — сканирование манифестов на мисконфигурации
+- [cert-manager](../cert-manager/overview.ru.md) — его CRD нужны отдельные схемы
 - [CI/CD · Контроль качества](../../../cicd/modules/09-quality-gates/overview.ru.md)
 
 ## Источники

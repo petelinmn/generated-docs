@@ -145,6 +145,6 @@ console.log(dog.speak(), Object.getPrototypeOf(dog) === animal, Object.hasOwn(Ob
 Rex makes a sound (woof) true false
 ```
 
-В классах для этого есть `extends` и `super` (модуль 06 дорожной карты).
+В классах для этого есть `extends` и `super` ([модуль 06 дорожной карты](../06-classes/overview.ru.md)).
 
 </details>

@@ -99,4 +99,4 @@ verification failed: Hostname mismatch, certificate is not valid for 'other.lear
 
 - [09 · Ingress and Gateway API](../../modules/09-ingress-and-gateway-api/overview.en.md)
 - [07 · Configuration and secrets](../../modules/07-config-and-secrets/overview.en.md)
-- cert-manager
+- [cert-manager](../../tools/cert-manager/overview.en.md)

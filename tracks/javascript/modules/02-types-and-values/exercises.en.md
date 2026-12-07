@@ -131,7 +131,7 @@ console.log([10, 9, 1].sort(), [] + {}, '5' - 3, null >= 0, JSON.stringify({ a: 
 
 <details><summary>Hint</summary>
 
-Create a new object with the literal `{ ...o, n: o.n + 1 }` (object spread is studied in module 05 of the roadmap).
+Create a new object with the literal `{ ...o, n: o.n + 1 }` (object spread is studied in [module 05 of the roadmap](../05-objects-and-prototypes/overview.en.md)).
 
 </details>
 

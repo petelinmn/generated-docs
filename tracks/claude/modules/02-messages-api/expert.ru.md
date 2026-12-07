@@ -34,7 +34,7 @@ updated: 2026-11-24
 | `stream` | boolean | потоковая выдача (SSE) |
 | `tools`, `tool_choice` | массив / объект | `auto`, `any`, `tool`, `none` + `disable_parallel_tool_use`; `any`/`tool` не поддерживаются на ряде моделей |
 | `thinking` | `adaptive`, `enabled` (+`budget_tokens` ≥ 1024), `disabled`, `between_tools`; `display`: `summarized`/`omitted` | допустимые значения зависят от модели |
-| `output_config` | `effort`: `low`…`max`; `format`: JSON-схема | структурированный вывод — модуль 04 дорожной карты |
+| `output_config` | `effort`: `low`…`max`; `format`: JSON-схема | структурированный вывод — [модуль 04 дорожной карты](../04-structured-output/overview.ru.md) |
 | `metadata` | `user_id` до 512 символов | идентификатор пользователя для учёта |
 | `service_tier` | `auto` или `standard_only` | уровень обслуживания |
 | `cache_control`, `container`, `diagnostics`, `inference_geo`, `speed` | см. документацию | кэширование, регион вывода (`inference_geo`), быстрый режим (`speed`: `standard`/`fast`) |
@@ -180,7 +180,7 @@ updated: 2026-11-24
 |---|---|---|
 | Обычный запрос | проще код | таймауты при больших ответах |
 | Стриминг | ранний вывод, нет таймаутов | сложнее код и обработка ошибок |
-| Message Batches | дешевле, без сети на ожидании | отложенный результат (модуль 14 дорожной карты) |
+| Message Batches | дешевле, без сети на ожидании | отложенный результат ([модуль 14 дорожной карты](../14-evals/overview.ru.md)) |
 | `count_tokens` перед запросом | точная оценка | дополнительный вызов |
 | Сырой HTTP | без зависимостей | вручную версии, повторы, разбор SSE |
 | SDK | типы, повторы, стриминг | зависимость; версии SDK и API нужно согласовывать |

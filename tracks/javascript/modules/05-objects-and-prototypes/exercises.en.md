@@ -145,6 +145,6 @@ console.log(dog.speak(), Object.getPrototypeOf(dog) === animal, Object.hasOwn(Ob
 Rex makes a sound (woof) true false
 ```
 
-In classes there are `extends` and `super` for this (module 06 of the roadmap).
+In classes there are `extends` and `super` for this ([module 06 of the roadmap](../06-classes/overview.en.md)).
 
 </details>

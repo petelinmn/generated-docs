@@ -408,7 +408,7 @@ python_version = "3.12"
 
 - [Basic theory](basics.en.md) · [Expert theory](expert.en.md)
 - [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md) — typing decorators
-- pydantic
+- [pydantic](../../libraries/pydantic/overview.en.md)
 
 ## Sources
 

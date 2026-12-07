@@ -176,7 +176,7 @@ The schema does not know that `selector` must match the template labels: kubecon
 
 - [Basics](basics.en.md) · [Expert theory](expert.en.md)
 - [14 · Kustomize](../../modules/14-kustomize/overview.en.md), [13 · Helm](../../modules/13-helm/overview.en.md)
-- cert-manager
+- [cert-manager](../cert-manager/overview.en.md)
 
 ## Sources
 

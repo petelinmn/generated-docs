@@ -216,7 +216,7 @@ unhandled: nobody catches true
 
 - Дальше: [экспертная теория](expert.ru.md)
 - Асинхронные итераторы: [11 · Итераторы и генераторы](../11-iterators-and-generators/advanced.ru.md#асинхронные-итераторы-и-генераторы)
-- Ошибки и отладка: модуль 14 дорожной карты ([трек](../../overview.ru.md))
+- Ошибки и отладка: [модуль 14 дорожной карты](../14-errors-and-debugging/overview.ru.md) ([трек](../../overview.ru.md))
 
 ## Источники
 

@@ -75,7 +75,7 @@ r = client.indices.rollover(alias="app-log", body={"conditions": {"max_docs": 1}
 print(r["rolled_over"], r["new_index"])          # True app-log-000002
 ```
 
-Conditions are checked only at the moment of the call; automation comes from ISM (module 08 of the roadmap).
+Conditions are checked only at the moment of the call; automation comes from ISM ([module 08 of the roadmap](../08-index-lifecycle/overview.en.md)).
 
 ## A long reindex
 

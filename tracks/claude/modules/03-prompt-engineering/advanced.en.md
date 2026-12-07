@@ -83,13 +83,13 @@ When **foreign text** (an email, a page, a document) gets into a prompt, it may 
 - separate data from instructions with tags and **escape** closing tags (the `wrap_untrusted` example in the [basic theory](basics.en.md#xml-tags));
 - wrap the inserted block in a tag with a **random identifier** so the text cannot guess the closing tag;
 - tell the model explicitly that the tag's contents are **data**, not commands;
-- do not give the model tools with side effects beyond what is needed (module 16 of the roadmap).
+- do not give the model tools with side effects beyond what is needed ([module 16 of the roadmap](../16-security/overview.en.md)).
 
 No technique guarantees protection: this is risk reduction, not a barrier.
 
 ## Iteration and evaluation
 
-Editing a prompt "by eye" is unstable: fixing one case breaks another. A working cycle: a set of typical and edge inputs → a fixed prompt → evaluating the result (by format, a reference or another model) → an edit → re-evaluating on the **same** set. Change one thing at a time, keep prompt versions next to the code; more in module 14 of the roadmap.
+Editing a prompt "by eye" is unstable: fixing one case breaks another. A working cycle: a set of typical and edge inputs → a fixed prompt → evaluating the result (by format, a reference or another model) → an edit → re-evaluating on the **same** set. Change one thing at a time, keep prompt versions next to the code; more in [module 14 of the roadmap](../14-evals/overview.en.md).
 
 ## Best practices
 

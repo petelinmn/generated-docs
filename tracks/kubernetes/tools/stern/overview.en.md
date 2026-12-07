@@ -143,4 +143,4 @@ web-<hash>-qzvpr sidecar sidecar heartbeat
 - [04 · Pod](../../modules/04-pods/overview.en.md)
 - [16 · Observability](../../modules/16-observability/overview.en.md)
 - [21 · Troubleshooting](../../modules/21-troubleshooting/overview.en.md)
-- k9s — a terminal UI with log viewing
+- [k9s](../k9s/overview.en.md) — a terminal UI with log viewing

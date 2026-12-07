@@ -53,7 +53,7 @@ number string object undefined
 | A default only for `null`/`undefined` | `x ?? value` |
 | Exact arithmetic with large integers | `BigInt` |
 | Money and exact decimal fractions | integer minimal units (cents) |
-| A copy of an object rather than a reference | module 05 of the roadmap ([objects and prototypes](../../overview.en.md)) |
+| A copy of an object rather than a reference | [module 05 of the roadmap](../05-objects-and-prototypes/overview.en.md) ([objects and prototypes](../../overview.en.md)) |
 
 - ❌ Do not use `==` except for the check `x == null`.
 - ❌ Do not treat `typeof x === 'object'` as a check for "this is an object": `null` (and arrays) get in.

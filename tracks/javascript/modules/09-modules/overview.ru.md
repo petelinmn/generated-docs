@@ -84,7 +84,7 @@ default 0
 
 - Пререквизиты: [01 · Окружение и инструменты](../01-environment/overview.ru.md) (ESM и CommonJS, `package.json`), [03 · Переменные и области видимости](../03-scopes-and-hoisting/overview.ru.md) (TDZ)
 - Дальше: [10 · Замыкания и функциональный стиль](../10-closures-and-functional/overview.ru.md)
-- Асинхронность подробно: модуль 12 дорожной карты
+- Асинхронность подробно: [модуль 12 дорожной карты](../12-promises-and-async-await/overview.ru.md)
 - Аналоги в других треках: [Python: модули и пакеты](../../../python/overview.ru.md), [C#: сборки и пространства имён](../../../csharp/overview.ru.md)
 - Модули и `tsconfig` в TypeScript: [TypeScript](../../../typescript/overview.ru.md)
 - [React: компоненты и JSX](../../../react/modules/01-components-and-jsx/overview.ru.md)

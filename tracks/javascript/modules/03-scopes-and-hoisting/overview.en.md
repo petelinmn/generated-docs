@@ -55,7 +55,7 @@ With `var` there is one variable for the whole loop, with `let` a new one on eve
 | The value does not change | `const` |
 | A counter, an accumulator | `let` |
 | A variable in old code without blocks | `var` — only to maintain old code |
-| Hide internal data | a function and a closure (module 10 of the roadmap) |
+| Hide internal data | a function and a closure ([module 10 of the roadmap](../10-closures-and-functional/overview.en.md)) |
 
 - ❌ Do not rely on `var` hoisting: declare and read a variable before using it.
 - ❌ Do not treat `const` as an "immutable value": that needs `Object.freeze` (and it is shallow).

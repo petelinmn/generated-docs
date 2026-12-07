@@ -173,7 +173,7 @@ The Deployment "web" is invalid: spec.template.metadata.labels: Invalid value: {
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
-- Trivy
+- [Trivy](../trivy/overview.ru.md)
 - [CI/CD · Контроль качества](../../../cicd/modules/09-quality-gates/overview.ru.md)
 
 ## Источники

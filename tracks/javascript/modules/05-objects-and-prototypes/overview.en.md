@@ -51,7 +51,7 @@ hi c [ 'name' ] x { a: 1, b: 2 }
 | Task | Tool |
 |---|---|
 | Record data as a set of fields | a literal `{ ... }` |
-| A dictionary with arbitrary keys | `Map` (module 07 of the roadmap) or a prototype-less object `Object.create(null)` |
+| A dictionary with arbitrary keys | `Map` ([module 07 of the roadmap](../07-arrays-and-collections/overview.en.md)) or a prototype-less object `Object.create(null)` |
 | A shallow copy | `{ ...o }` |
 | A deep copy | `structuredClone(o)` |
 | Forbid changes | `Object.freeze` (shallow) |

@@ -85,7 +85,7 @@ sudo apt upgrade         # install newer versions
 sudo apt install man-db manpages tree shellcheck bats
 ```
 
-Подробно о пакетах — модуль 07 дорожной карты.
+Подробно о пакетах — [модуль 07 дорожной карты](../07-packages/overview.ru.md).
 
 ## Где экспериментировать
 

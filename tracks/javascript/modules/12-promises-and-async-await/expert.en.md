@@ -241,7 +241,7 @@ process.on('unhandledRejection', (reason, promise) => …)
 - Previous level: [advanced theory](advanced.en.md)
 - Iterators and generators: [11 · Iterators and generators](../11-iterators-and-generators/expert.en.md)
 - Functions: [04 · Functions](../04-functions/expert.en.md)
-- The event loop: module 13 of the roadmap ([track](../../overview.en.md))
+- The event loop: [module 13 of the roadmap](../13-event-loop-and-concurrency/overview.en.md) ([track](../../overview.en.md))
 - The C# analogue: [10 · async/await](../../../csharp/modules/10-async-await/expert.en.md)
 
 ## Sources

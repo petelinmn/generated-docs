@@ -74,7 +74,7 @@ In the experiment: `[NaN].indexOf(NaN)` is `-1`, `[NaN].includes(NaN)` is `true`
 - **Typed arrays are views on an `ArrayBuffer`.** Several views can share one buffer; `subarray` does not copy (in the experiment `u8.subarray(1, 3).buffer === u8.buffer`), `slice` copies. Reading and writing convert a number to the element type (`ToUint8`: modulo 256; `Uint8Clamped`: clamping with rounding to the nearest even).
 - **`DataView`** reads and writes with an explicit byte order; without the flag — big-endian, with `true` — little-endian (in the experiment `258` and `513`).
 
-> ⚠️ Verify: V8's internal element kinds (`PACKED_SMI`, `HOLEY_DOUBLE` and so on), the effect of holes on speed and the exact sort algorithm (TimSort in V8) come from general knowledge and were not checked in the experiments; details are in module 19 of the roadmap.
+> ⚠️ Verify: V8's internal element kinds (`PACKED_SMI`, `HOLEY_DOUBLE` and so on), the effect of holes on speed and the exact sort algorithm (TimSort in V8) come from general knowledge and were not checked in the experiments; details are in [module 19 of the roadmap](../19-performance-and-memory/overview.en.md).
 
 ## Gotchas
 

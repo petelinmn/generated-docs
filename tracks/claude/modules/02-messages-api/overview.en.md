@@ -64,9 +64,9 @@ The output came from a local mock server (see the "How the code was checked" sec
 |---|---|
 | Q&A, summarization, extraction, classification | one Messages API request |
 | A long answer, a chat that shows output as it is generated | streaming |
-| Thousands of independent requests with no urgency | Message Batches (module 14 of the roadmap) |
+| Thousands of independent requests with no urgency | Message Batches ([module 14 of the roadmap](../14-evals/overview.en.md)) |
 | The model must call your functions | tool use ([module 07](../../overview.en.md) of the roadmap) |
-| The answer strictly in JSON | structured outputs (module 04 of the roadmap) |
+| The answer strictly in JSON | structured outputs ([module 04 of the roadmap](../04-structured-output/overview.en.md)) |
 | An autonomous agent with a sandbox | Managed Agents or Claude Code (modules 09 and 12 of the roadmap) |
 
 - ❌ Do not keep the conversation "on the model's side": without history in `messages` it remembers nothing.

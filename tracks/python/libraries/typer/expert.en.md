@@ -200,7 +200,7 @@ argparse is in the standard library with no dependencies but verbose; Typer is d
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
-- Rich
+- [Rich](../rich/overview.en.md)
 
 ## Sources
 

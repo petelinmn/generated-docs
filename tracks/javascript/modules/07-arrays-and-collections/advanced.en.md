@@ -125,7 +125,7 @@ TypeError: wm is not iterable
 - There is no `size`, iteration or `clear`: the content depends on garbage collection and must not be observable.
 - Use: private data and caches attached to an object without memory leaks.
 
-> ⚠️ Verify: the actual freeing of memory (garbage collector behavior, `FinalizationRegistry`, `WeakRef`) was not observed in the experiments; more in module 19 of the roadmap.
+> ⚠️ Verify: the actual freeing of memory (garbage collector behavior, `FinalizationRegistry`, `WeakRef`) was not observed in the experiments; more in [module 19 of the roadmap](../19-performance-and-memory/overview.en.md).
 
 ## Typed arrays
 

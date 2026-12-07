@@ -176,7 +176,7 @@ The Deployment "web" is invalid: spec.template.metadata.labels: Invalid value: {
 
 - [Основы](basics.ru.md) · [Экспертная теория](expert.ru.md)
 - [14 · Kustomize](../../modules/14-kustomize/overview.ru.md), [13 · Helm](../../modules/13-helm/overview.ru.md)
-- cert-manager
+- [cert-manager](../cert-manager/overview.ru.md)
 
 ## Источники
 

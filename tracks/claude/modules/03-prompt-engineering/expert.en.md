@@ -112,7 +112,7 @@ Fixing one case breaks another: you need reference inputs.
 | A long detailed prompt | controllability | cost, risk of contradictions |
 | A short prompt + examples | compact, conveys the format | depends on the choice of examples |
 | A chain of calls | verifiability | latency and cost |
-| Structured outputs | a guaranteed schema | restrictions on the schema (module 04 of the roadmap) |
+| Structured outputs | a guaranteed schema | restrictions on the schema ([module 04 of the roadmap](../04-structured-output/overview.en.md)) |
 | Fine-tuning | stable behavior | not covered in this module; its availability for Claude models was not checked here |
 | Prompt libraries and templating | reuse | a dependency; not run |
 

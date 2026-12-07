@@ -75,7 +75,7 @@ r = client.indices.rollover(alias="app-log", body={"conditions": {"max_docs": 1}
 print(r["rolled_over"], r["new_index"])          # True app-log-000002
 ```
 
-Условия проверяются только в момент вызова; автоматизацию даёт ISM (модуль 08 дорожной карты).
+Условия проверяются только в момент вызова; автоматизацию даёт ISM ([модуль 08 дорожной карты](../08-index-lifecycle/overview.ru.md)).
 
 ## Долгий reindex
 

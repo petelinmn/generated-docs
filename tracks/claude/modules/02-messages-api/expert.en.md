@@ -34,7 +34,7 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) theory. The r
 | `stream` | boolean | streaming (SSE) |
 | `tools`, `tool_choice` | an array / an object | `auto`, `any`, `tool`, `none` + `disable_parallel_tool_use`; `any`/`tool` are not supported on a number of models |
 | `thinking` | `adaptive`, `enabled` (+`budget_tokens` ≥ 1024), `disabled`, `between_tools`; `display`: `summarized`/`omitted` | the accepted values depend on the model |
-| `output_config` | `effort`: `low`…`max`; `format`: a JSON schema | structured output — module 04 of the roadmap |
+| `output_config` | `effort`: `low`…`max`; `format`: a JSON schema | structured output — [module 04 of the roadmap](../04-structured-output/overview.en.md) |
 | `metadata` | `user_id` up to 512 characters | a user identifier for accounting |
 | `service_tier` | `auto` or `standard_only` | the service tier |
 | `cache_control`, `container`, `diagnostics`, `inference_geo`, `speed` | see the documentation | caching, the inference region (`inference_geo`), fast mode (`speed`: `standard`/`fast`) |
@@ -180,7 +180,7 @@ A failure in the middle of a stream arrives as an `error` event, not an HTTP cod
 |---|---|---|
 | An ordinary request | simpler code | timeouts on big replies |
 | Streaming | early output, no timeouts | more complex code and error handling |
-| Message Batches | cheaper, no network while waiting | a deferred result (module 14 of the roadmap) |
+| Message Batches | cheaper, no network while waiting | a deferred result ([module 14 of the roadmap](../14-evals/overview.en.md)) |
 | `count_tokens` before a request | an exact estimate | an extra call |
 | Raw HTTP | no dependencies | versions, retries, SSE parsing by hand |
 | An SDK | types, retries, streaming | a dependency; SDK and API versions must be aligned |

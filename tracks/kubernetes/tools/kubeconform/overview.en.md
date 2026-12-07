@@ -71,8 +71,8 @@ Above, `good.yaml` is an ordinary Deployment. Exit code `0` and empty output mea
 
 - [13 · Helm](../../modules/13-helm/overview.en.md) and [14 · Kustomize](../../modules/14-kustomize/overview.en.md) — sources of manifests to validate
 - [05 · Deployment and ReplicaSet](../../modules/05-deployments/overview.en.md)
-- Trivy — scanning manifests for misconfigurations
-- cert-manager — its CRDs need separate schemas
+- [Trivy](../trivy/overview.en.md) — scanning manifests for misconfigurations
+- [cert-manager](../cert-manager/overview.en.md) — its CRDs need separate schemas
 - [CI/CD · Quality gates](../../../cicd/modules/09-quality-gates/overview.en.md)
 
 ## Sources

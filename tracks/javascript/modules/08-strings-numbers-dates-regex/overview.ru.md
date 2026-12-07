@@ -75,5 +75,5 @@ console.log(new Date(Date.UTC(2024, 0, 31)).toISOString(), '2024-05-17'.match(/(
 
 - Пререквизиты: [02 · Типы и значения](../02-types-and-values/overview.ru.md) (числа, строки, `NaN`), [07 · Массивы и коллекции](../07-arrays-and-collections/overview.ru.md)
 - Дальше: [09 · Модули](../09-modules/overview.ru.md)
-- Безопасность регулярных выражений: модуль 20 дорожной карты [трека](../../overview.ru.md)
+- Безопасность регулярных выражений: [модуль 20 дорожной карты](../20-security/overview.ru.md) [трека](../../overview.ru.md)
 - Аналоги в других треках: [Python: строки и регулярные выражения](../../../python/overview.ru.md), [C#: строки, даты](../../../csharp/overview.ru.md)

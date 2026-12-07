@@ -157,7 +157,7 @@ true false
 [object T]
 ```
 
-`Symbol.hasInstance` overrides `instanceof`, and `Symbol.toStringTag` the result of `Object.prototype.toString` and `String(obj)`. These are "well-known symbols" (metaprogramming, module 18 of the roadmap).
+`Symbol.hasInstance` overrides `instanceof`, and `Symbol.toStringTag` the result of `Object.prototype.toString` and `String(obj)`. These are "well-known symbols" (metaprogramming, [module 18 of the roadmap](../18-metaprogramming/overview.en.md)).
 
 ## Static inheritance and class expressions
 

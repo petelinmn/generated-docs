@@ -85,7 +85,7 @@ sudo apt upgrade         # install newer versions
 sudo apt install man-db manpages tree shellcheck bats
 ```
 
-Packages are covered in module 07 of the roadmap.
+Packages are covered in [module 07 of the roadmap](../07-packages/overview.en.md).
 
 ## Where to experiment
 

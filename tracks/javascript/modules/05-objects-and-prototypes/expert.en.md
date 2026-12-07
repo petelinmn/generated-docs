@@ -69,7 +69,7 @@ In the experiment `Object.keys({ b: 1, 2: 1, a: 1, 1: 1, [Symbol('s')]: 1 })` re
 - **Enumerability.** `Object.keys`, `entries`, `JSON.stringify`, `Object.assign` and spread take only own enumerable properties into account; `for...in` adds inherited enumerable ones.
 - **Methods of built-in objects are not enumerable:** `Object.keys(class.prototype)` is an empty list, the descriptor of `toString` has `enumerable: false` (in the experiment).
 - **An object and keys.** Non-string keys are converted by `ToPropertyKey` (in the experiment an object and an array became strings), symbols stay symbols.
-- **Further.** Engines store an object's "shape" (hidden class) and cache lookups, so the order in which properties are added affects speed; details are in module 19 of the roadmap.
+- **Further.** Engines store an object's "shape" (hidden class) and cache lookups, so the order in which properties are added affects speed; details are in [module 19 of the roadmap](../19-performance-and-memory/overview.en.md).
 
 > ⚠️ Verify: writing to an accessor without `set` and calling `set` when writing through a prototype (per the specification), the details of internal slots (`[[Extensible]]`), proxy objects (`Proxy` changes `[[Get]]`/`[[Set]]`) and the structure of hidden classes in V8 were not checked in the experiments.
 

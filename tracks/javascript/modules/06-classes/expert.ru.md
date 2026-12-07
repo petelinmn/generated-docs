@@ -230,7 +230,7 @@ new A() обязателен ; this после super() ; #p in o ; new.target
 - Предыдущий уровень: [продвинутая теория](advanced.ru.md)
 - Функции и `this`: [04 · Функции](../04-functions/overview.ru.md)
 - Объекты и прототипы: [05 · Объекты и прототипы](../05-objects-and-prototypes/overview.ru.md)
-- Метапрограммирование и декораторы — модули 18 дорожной карты [трека](../../overview.ru.md) и TypeScript ([декораторы](../../../typescript/overview.ru.md))
+- Метапрограммирование и декораторы — [модули 18 дорожной карты](../18-metaprogramming/overview.ru.md) [трека](../../overview.ru.md) и TypeScript ([декораторы](../../../typescript/overview.ru.md))
 
 ## Источники
 

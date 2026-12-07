@@ -69,8 +69,8 @@ The documents go first, the question last, the answer format is set with tags.
 | Data, documents, examples | XML tags |
 | A non-standard format or style | 3–5 examples |
 | A multi-step process with checks | a chain of calls |
-| Strictly JSON | structured outputs (module 04 of the roadmap), not persuasion in the prompt |
-| Different behavior with the same words | evaluation (evals, module 14 of the roadmap), not guessing |
+| Strictly JSON | structured outputs ([module 04 of the roadmap](../04-structured-output/overview.en.md)), not persuasion in the prompt |
+| Different behavior with the same words | evaluation (evals, [module 14 of the roadmap](../14-evals/overview.en.md)), not guessing |
 
 - ❌ Do not pile on "CRITICALLY IMPORTANT" and prohibitions: on new models this causes skews.
 - ❌ Do not tweak a prompt "by eye" without a set of test cases.

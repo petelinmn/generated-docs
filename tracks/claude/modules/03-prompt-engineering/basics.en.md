@@ -136,7 +136,7 @@ print(tag(reply, "quotes"), "|", tag(reply, "answer"), "|", tag("no tags here", 
 Revenue grew 12%. | Revenue rose by 12%. | None
 ```
 
-If the tag is missing (`None`), the reply does not match the format: handle this case. For strict JSON, [structured outputs](../../overview.en.md) (module 04 of the roadmap) are more reliable than requests in the prompt.
+If the tag is missing (`None`), the reply does not match the format: handle this case. For strict JSON, [structured outputs](../../overview.en.md) ([module 04 of the roadmap](../04-structured-output/overview.en.md)) are more reliable than requests in the prompt.
 
 ## Long documents
 

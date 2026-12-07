@@ -216,7 +216,7 @@ An `unhandledRejection` handler is a safety net for logging, not a replacement f
 
 - Next: [expert theory](expert.en.md)
 - Async iterators: [11 · Iterators and generators](../11-iterators-and-generators/advanced.en.md#async-iterators-and-generators)
-- Errors and debugging: module 14 of the roadmap ([track](../../overview.en.md))
+- Errors and debugging: [module 14 of the roadmap](../14-errors-and-debugging/overview.en.md) ([track](../../overview.en.md))
 
 ## Sources
 

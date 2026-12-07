@@ -190,7 +190,7 @@ Symbol keys do not appear in `keys` and `JSON` — they are used for service pro
 - Dictionaries: `Map` or `Object.create(null)`; never write keys from user input into a plain object without a check.
 - Mutable state — in the instance, not in the prototype.
 
-> ⚠️ Verify: prototype pollution (writing to `Object.prototype` through malicious keys) is covered in module 20 of the roadmap and was not run in the experiments.
+> ⚠️ Verify: prototype pollution (writing to `Object.prototype` through malicious keys) is covered in [module 20 of the roadmap](../20-security/overview.en.md) and was not run in the experiments.
 
 ## Common mistakes
 
