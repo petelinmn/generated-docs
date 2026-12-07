@@ -156,7 +156,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 - [05 · Семантика доставки](../../modules/05-delivery-semantics/overview.ru.md)
 - [04 · Темы и хранение](../../modules/04-topics-and-retention/overview.ru.md)
 - модуль 13 дорожной карты (Внутреннее устройство)
-- Конвейер exactly-once
+- [Конвейер exactly-once](../../recipes/exactly-once-pipeline/overview.ru.md)
 
 ## Источники
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Потоковая обработка
@@ -69,4 +69,4 @@ builder.<String, String>stream("streams-plaintext-input")
 - [05 · Семантика доставки](../../modules/05-delivery-semantics/overview.ru.md)
 - [04 · Темы и хранение](../../modules/04-topics-and-retention/overview.ru.md)
 - модуль 13 дорожной карты (Внутреннее устройство)
-- Конвейер exactly-once
+- [Рецепт: конвейер exactly-once](../../recipes/exactly-once-pipeline/overview.ru.md)

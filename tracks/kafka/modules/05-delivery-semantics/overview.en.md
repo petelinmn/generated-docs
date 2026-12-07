@@ -75,3 +75,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)
 - [Library: confluent-kafka](../../libraries/confluent-kafka/overview.en.md)
 - [Recipe: consumer with retries and DLT](../../recipes/consumer-with-retries/overview.en.md)
+- [Recipe: exactly-once pipeline](../../recipes/exactly-once-pipeline/overview.en.md)

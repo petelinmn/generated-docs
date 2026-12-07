@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # Stream processing
@@ -69,4 +69,4 @@ builder.<String, String>stream("streams-plaintext-input")
 - [05 · Delivery semantics](../../modules/05-delivery-semantics/overview.en.md)
 - [04 · Topics and retention](../../modules/04-topics-and-retention/overview.en.md)
 - module 13 of the roadmap (Internals)
-- Exactly-once pipeline
+- [Recipe: exactly-once pipeline](../../recipes/exactly-once-pipeline/overview.en.md)

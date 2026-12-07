@@ -156,7 +156,7 @@ Stream time does not advance without events.
 - [05 · Delivery semantics](../../modules/05-delivery-semantics/overview.en.md)
 - [04 · Topics and retention](../../modules/04-topics-and-retention/overview.en.md)
 - module 13 of the roadmap (Internals)
-- Exactly-once pipeline
+- [Exactly-once pipeline](../../recipes/exactly-once-pipeline/overview.en.md)
 
 ## Sources
 
