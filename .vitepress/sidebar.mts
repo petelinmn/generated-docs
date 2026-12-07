@@ -60,7 +60,8 @@ function frontMatter(file: string): Record<string, string> {
   const out: Record<string, string> = {}
   if (!m) return out
   for (const line of m[1].split(/\r?\n/)) {
-    const kv = line.match(/^([A-Za-z_]+):\s*(.*?)\s*(#.*)?$/)
+    // A `#` starts a comment only after whitespace and outside quotes ("C#" is a title).
+    const kv = line.match(/^([A-Za-z_]+):\s*("[^"]*"|.*?)(?:\s+#.*)?\s*$/)
     if (kv) out[kv[1]] = kv[2].replace(/^"(.*)"$/, '$1')
   }
   return out
