@@ -92,3 +92,4 @@ data   Bound    pvc-eac81e8c-2cc1-4f1c-b4ef-888b1005a130   1Gi        RWO       
 - Docker counterpart: [Docker · 04 Volumes and data](../../../docker/modules/04-volumes-and-data/overview.en.md)
 - Foundation: [Linux: storage and disks](../../../linux/modules/13-storage-and-disks/overview.en.md)
 - [A web application with a database](../../recipes/deploy-web-app-with-db/overview.en.md)
+- [Backups with a CronJob](../../recipes/cronjob-backup/overview.en.md)

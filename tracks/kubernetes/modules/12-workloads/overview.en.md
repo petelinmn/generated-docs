@@ -85,3 +85,4 @@ job-done
 - Logs, events and metrics: [16 · Observability](../16-observability/overview.en.md)
 - Pod placement on nodes: [18 · Pod scheduling](../18-scheduling/overview.en.md)
 - [A web application with a database](../../recipes/deploy-web-app-with-db/overview.en.md)
+- [Backups with a CronJob](../../recipes/cronjob-backup/overview.en.md)

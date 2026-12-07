@@ -85,3 +85,4 @@ job-done
 - Логи, события и метрики: [16 · Наблюдаемость](../16-observability/overview.ru.md)
 - Размещение подов на нодах: [18 · Планирование подов](../18-scheduling/overview.ru.md)
 - [Веб-приложение с БД](../../recipes/deploy-web-app-with-db/overview.ru.md)
+- [Бэкапы через CronJob](../../recipes/cronjob-backup/overview.ru.md)

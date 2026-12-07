@@ -92,3 +92,4 @@ data   Bound    pvc-eac81e8c-2cc1-4f1c-b4ef-888b1005a130   1Gi        RWO       
 - Аналог в Docker: [Docker · 04 Тома и данные](../../../docker/modules/04-volumes-and-data/overview.ru.md)
 - Основа: [Linux: диски и файловые системы](../../../linux/modules/13-storage-and-disks/overview.ru.md)
 - [Веб-приложение с БД](../../recipes/deploy-web-app-with-db/overview.ru.md)
+- [Бэкапы через CronJob](../../recipes/cronjob-backup/overview.ru.md)
