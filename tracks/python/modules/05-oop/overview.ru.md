@@ -94,3 +94,4 @@ True 6.0
 - Аналоги: [C#: основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md), [JavaScript: классы](../../../javascript/modules/06-classes/overview.ru.md)
 - Принципы: [SOLID](../../../software-design/modules/01-solid/overview.ru.md)
 - Аналог в Python: [Модель данных и внутренности](../../../python/modules/17-data-model-internals/overview.ru.md)
+- [Интерфейсы в Go](../../../golang/modules/04-interfaces/overview.ru.md)

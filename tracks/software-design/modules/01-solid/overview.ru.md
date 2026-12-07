@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [solid,srp,ocp,lsp,isp,dip,design-principles]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Принципы SOLID
@@ -89,3 +89,4 @@ OrderService(PrintSender()).place("ann@example.com")
 - Паттерны, реализующие принципы: [03 · Порождающие паттерны GoF](../03-creational-patterns/overview.ru.md)
 - В C#: [Основы ООП](../../../csharp/modules/04-oop-basics/overview.ru.md), [Внедрение зависимостей](../../../csharp/modules/13-di-config-logging/overview.ru.md), [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - В Python: [трек Python](../../../python/overview.ru.md)
+- [Интерфейсы в Go](../../../golang/modules/04-interfaces/overview.ru.md)

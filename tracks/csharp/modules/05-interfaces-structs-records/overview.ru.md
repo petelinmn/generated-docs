@@ -74,3 +74,4 @@ Console.WriteLine(a with { Age = 31 });   // Person { Name = Ann, Age = 31 }
 - [System.Text.Json](../12c-system-text-json/overview.ru.md)
 [TypeScript: объекты и интерфейсы](../../../typescript/modules/03-objects-and-interfaces/overview.ru.md)
 - [Функции, структуры, методы в Go](../../../golang/modules/03-functions-structs-methods/overview.ru.md)
+- [Интерфейсы в Go](../../../golang/modules/04-interfaces/overview.ru.md)

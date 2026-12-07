@@ -94,3 +94,4 @@ True 6.0
 - Analogues: [C#: OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md), [JavaScript: classes](../../../javascript/modules/06-classes/overview.en.md)
 - Principles: [SOLID](../../../software-design/modules/01-solid/overview.en.md)
 - Python analogue: [Data model and internals](../../../python/modules/17-data-model-internals/overview.en.md)
+- [Go interfaces](../../../golang/modules/04-interfaces/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [solid,srp,ocp,lsp,isp,dip,design-principles]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # SOLID principles
@@ -89,3 +89,4 @@ All examples of the module were run: C# on .NET 11, Python on 3.15 (the code tar
 - Patterns that implement the principles: [03 · Creational GoF patterns](../03-creational-patterns/overview.en.md)
 - In C#: [OOP basics](../../../csharp/modules/04-oop-basics/overview.en.md), [Dependency injection](../../../csharp/modules/13-di-config-logging/overview.en.md), [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - In Python: [the Python track](../../../python/overview.en.md)
+- [Go interfaces](../../../golang/modules/04-interfaces/overview.en.md)

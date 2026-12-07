@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, functions, structs, methods, pointers, defer, closures]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 03 · Functions, structs and methods
@@ -96,3 +96,4 @@ func main() {
 - [C# control flow and methods](../../../csharp/modules/03-control-flow-and-methods/overview.en.md)
 - [C# interfaces, structs, records](../../../csharp/modules/05-interfaces-structs-records/overview.en.md)
 - [Python decorators and closures](../../../python/modules/10-decorators-and-closures/overview.en.md)
+- [Go interfaces](../04-interfaces/overview.en.md)
