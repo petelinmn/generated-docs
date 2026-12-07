@@ -8,7 +8,7 @@ slug: 02-ownership-and-borrowing
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rust, ownership, borrowing, references, memory-safety]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-04
 ---
@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-Moves, references, drop order and borrow checker errors are shown with real Rust 1.97.0 compiler output.
+Moves, references, drop order and borrow checker errors are shown with real Rust 1.100.1 compiler output.
 
 ## Key ideas
 

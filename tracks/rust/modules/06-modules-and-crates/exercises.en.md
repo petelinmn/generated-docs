@@ -7,7 +7,7 @@ doc: exercises
 slug: 06-modules-and-crates
 part: 1
 tags: [rust, modules, crates, cargo, semver, workspaces]
-versions: "Rust 1.97; Cargo 1.97; edition 2024"
+versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
 updated: 2026-12-07
 ---

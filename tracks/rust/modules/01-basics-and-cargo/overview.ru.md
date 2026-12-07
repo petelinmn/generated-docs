@@ -8,7 +8,7 @@ slug: 01-basics-and-cargo
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rust, cargo, types, control-flow]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-04
 ---
@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## Коротко
 
-Примеры, сообщения компилятора и поведение при переполнении получены на Rust 1.97.0, edition 2024.
+Примеры, сообщения компилятора и поведение при переполнении получены на Rust 1.100.1, edition 2024.
 
 ## Ключевые идеи
 

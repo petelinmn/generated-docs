@@ -7,7 +7,7 @@ doc: quiz
 slug: 03-structs-enums-and-patterns
 part: 1
 tags: [rust, struct, enum, pattern-matching, option]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-07
 ---

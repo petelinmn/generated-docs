@@ -7,7 +7,7 @@ doc: advanced
 slug: 05-error-handling
 part: 1
 tags: [rust, error-handling, result, thiserror, anyhow, panic]
-versions: "Rust 1.97; edition 2024; thiserror 2.0.21; anyhow 1.0.105"
+versions: "Rust 1.100; edition 2024; thiserror 2.0.21; anyhow 1.0.105"
 status: draft
 updated: 2026-12-07
 ---

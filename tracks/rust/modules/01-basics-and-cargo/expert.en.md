@@ -7,7 +7,7 @@ doc: expert
 slug: 01-basics-and-cargo
 part: 1
 tags: [rust, cargo, types, control-flow]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-07
 ---
@@ -32,7 +32,7 @@ Builds on the [basic](basics.en.md) and [advanced theory](advanced.en.md). Refer
 | `()` | 0 | the "empty" value |
 | `!` | — | "never returns" |
 
-In Rust 1.97 the `!` type can be written only as a function's return type.
+Since Rust 1.100 the never type `!` is a full type: you can write `Option<!>`, for instance; before that it was allowed only as a function's return type.
 
 ## Expressions and diverging arms
 

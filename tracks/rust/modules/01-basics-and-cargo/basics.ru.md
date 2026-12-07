@@ -7,7 +7,7 @@ doc: basics
 slug: 01-basics-and-cargo
 part: 1
 tags: [rust, cargo, types, control-flow]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-07
 ---

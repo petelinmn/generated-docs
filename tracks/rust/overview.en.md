@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: rust
 tags: [rust, ownership, systems-programming, memory-safety]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 default_level: 4
 status: draft
 updated: 2026-12-07
@@ -26,7 +26,7 @@ Rust is a statically typed, compiled language without a garbage collector. Memor
 
 | What | Tool |
 |---|---|
-| Toolchain | `rustup`; the materials were checked on Rust 1.97.0, edition 2024 |
+| Toolchain | `rustup`; the materials were checked on Rust 1.100.1, edition 2024 |
 | Editor | VS Code with the rust-analyzer extension |
 | Formatting and checks | `cargo fmt`, `cargo clippy` |
 | Module code | levels 1–4 without `code/`: examples inside the documents |
@@ -34,8 +34,6 @@ Rust is a statically typed, compiled language without a garbage collector. Memor
 | Run an example | `cargo new learn`, paste into `src/main.rs`, `cargo run` |
 
 > Examples without external crates are complete programs, and the output was produced by running under Windows (`x86_64-pc-windows-msvc`). Crate versions are stated in the modules that use them.
->
-> At the time of writing the latest stable release is 1.100.1. Changes in 1.98–1.100 (such as the stabilization of the never type `!` in 1.100) were not checked here.
 
 ## Roadmap
 

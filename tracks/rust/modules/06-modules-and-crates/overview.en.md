@@ -8,7 +8,7 @@ slug: 06-modules-and-crates
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rust, modules, crates, cargo, semver, workspaces]
-versions: "Rust 1.97; Cargo 1.97; edition 2024"
+versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
 updated: 2026-12-07
 ---
@@ -21,7 +21,7 @@ updated: 2026-12-07
 
 ## In short
 
-Visibility, file layout, features, workspaces and the dependency tree were checked by running Cargo 1.97.0.
+Visibility, file layout, features, workspaces and the dependency tree were checked by running Cargo 1.100.1.
 
 ## Key ideas
 

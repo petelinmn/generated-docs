@@ -8,7 +8,7 @@ slug: 03-structs-enums-and-patterns
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rust, struct, enum, pattern-matching, option]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-04
 ---
@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## In short
 
-Methods, data-carrying enums, patterns, `Option` and type sizes were checked by running Rust 1.97.0.
+Methods, data-carrying enums, patterns, `Option` and type sizes were checked by running Rust 1.100.1.
 
 ## Key ideas
 

@@ -8,7 +8,7 @@ slug: 02-ownership-and-borrowing
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rust, ownership, borrowing, references, memory-safety]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-04
 ---
@@ -21,7 +21,7 @@ updated: 2026-12-04
 
 ## Коротко
 
-Перемещения, ссылки, порядок освобождения и ошибки проверки заимствований показаны настоящим выводом компилятора Rust 1.97.0.
+Перемещения, ссылки, порядок освобождения и ошибки проверки заимствований показаны настоящим выводом компилятора Rust 1.100.1.
 
 ## Ключевые идеи
 

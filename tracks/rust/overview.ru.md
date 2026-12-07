@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: rust
 tags: [rust, ownership, systems-programming, memory-safety]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 default_level: 4
 status: draft
 updated: 2026-12-07
@@ -26,7 +26,7 @@ Rust — статически типизированный компилируе�
 
 | Что | Инструмент |
 |---|---|
-| Toolchain | `rustup`; материалы проверены на Rust 1.97.0, edition 2024 |
+| Toolchain | `rustup`; материалы проверены на Rust 1.100.1, edition 2024 |
 | Редактор | VS Code с расширением rust-analyzer |
 | Форматирование и проверки | `cargo fmt`, `cargo clippy` |
 | Код модуля | уровни 1–4 без `code/`: примеры внутри документов |
@@ -34,8 +34,6 @@ Rust — статически типизированный компилируе�
 | Запустить пример | `cargo new learn`, вставить код в `src/main.rs`, `cargo run` |
 
 > Примеры без внешних крейтов — законченные программы, вывод получен запуском под Windows (`x86_64-pc-windows-msvc`). Версии крейтов указаны в модулях, где они используются.
->
-> На момент написания последняя стабильная версия — 1.100.1. Изменения 1.98–1.100 (например, стабилизация never type `!` в 1.100) здесь не проверялись.
 
 ## Дорожная карта
 

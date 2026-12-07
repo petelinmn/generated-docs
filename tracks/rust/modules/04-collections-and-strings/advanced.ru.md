@@ -7,7 +7,7 @@ doc: advanced
 slug: 04-collections-and-strings
 part: 1
 tags: [rust, collections, vector, hashmap, strings, utf-8]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-07
 ---

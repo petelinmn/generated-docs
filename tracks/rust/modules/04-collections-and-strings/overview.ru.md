@@ -8,7 +8,7 @@ slug: 04-collections-and-strings
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rust, collections, vector, hashmap, strings, utf-8]
-versions: "Rust 1.97; edition 2024"
+versions: "Rust 1.100; edition 2024"
 status: draft
 updated: 2026-12-07
 ---
@@ -21,7 +21,7 @@ updated: 2026-12-07
 
 ## Коротко
 
-Операции с коллекциями, поведение строк в UTF-8 и рост ёмкости проверены запуском на Rust 1.97.0.
+Операции с коллекциями, поведение строк в UTF-8 и рост ёмкости проверены запуском на Rust 1.100.1.
 
 ## Ключевые идеи
 
