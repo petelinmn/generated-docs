@@ -99,3 +99,4 @@ The stub planner picks steps by the accumulated observations; the loop ends with
 - Before: [05 · Tool use](../05-tool-use/overview.en.md), [07 · RAG](../07-rag/overview.en.md)
 - In the Claude track: [Agents](../../../claude/modules/12-agents/overview.en.md)
 - Security: [16 · LLM security](../16-security/overview.en.md)
+- [Agent frameworks](../../libraries/agent-frameworks/overview.en.md)

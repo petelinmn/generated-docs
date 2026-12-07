@@ -110,3 +110,4 @@ tool: add {'a': 2, 'b': 3} -> {'is_error': False, 'content': '5'}
 - В треке Claude: [Tool use](../../../claude/modules/07-tool-use/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [MCP SDK](../../libraries/mcp-sdk/overview.ru.md)
+- [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)

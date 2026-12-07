@@ -99,3 +99,4 @@ observations: ['price=40, qty=3', '120']
 - Раньше: [05 · Tool use](../05-tool-use/overview.ru.md), [07 · RAG](../07-rag/overview.ru.md)
 - В треке Claude: [Агенты](../../../claude/modules/12-agents/overview.ru.md)
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
+- [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)
