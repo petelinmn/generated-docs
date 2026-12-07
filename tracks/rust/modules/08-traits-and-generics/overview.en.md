@@ -105,3 +105,4 @@ circle of area 3.1
 - [Rust lifetimes](../09-lifetimes/overview.en.md)
 - [Rust closures and iterators](../10-closures-and-iterators/overview.en.md)
 - [Rust advanced type system](../16-advanced-types/overview.en.md)
+- [Rust macros](../17-macros/overview.en.md)

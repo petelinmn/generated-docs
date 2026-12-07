@@ -90,3 +90,4 @@ greet("Ann", punctuation="?")
 - Библиотека: tenacity — готовые декораторы повторов
 - Аналоги: [JavaScript: замыкания и функциональный стиль](../../../javascript/modules/10-closures-and-functional/overview.ru.md), [C#: делегаты, события, лямбды](../../../csharp/modules/09-delegates-events-lambdas/overview.ru.md)
 - [Функции, структуры, методы в Go](../../../golang/modules/03-functions-structs-methods/overview.ru.md)
+- [Макросы в Rust](../../../rust/modules/17-macros/overview.ru.md)

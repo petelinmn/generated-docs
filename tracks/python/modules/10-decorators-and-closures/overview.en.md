@@ -90,3 +90,4 @@ greet("Ann", punctuation="?")
 - Library: tenacity — ready-made retry decorators
 - Analogues: [JavaScript: closures and functional style](../../../javascript/modules/10-closures-and-functional/overview.en.md), [C#: delegates, events, lambdas](../../../csharp/modules/09-delegates-events-lambdas/overview.en.md)
 - [Go functions, structs and methods](../../../golang/modules/03-functions-structs-methods/overview.en.md)
+- [Rust macros](../../../rust/modules/17-macros/overview.en.md)

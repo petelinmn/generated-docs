@@ -105,3 +105,4 @@ circle of area 3.1
 - [Времена жизни в Rust](../09-lifetimes/overview.ru.md)
 - [Замыкания и итераторы в Rust](../10-closures-and-iterators/overview.ru.md)
 - [Продвинутая система типов Rust](../16-advanced-types/overview.ru.md)
+- [Макросы в Rust](../17-macros/overview.ru.md)

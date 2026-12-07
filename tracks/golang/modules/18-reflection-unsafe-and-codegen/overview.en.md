@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [golang, reflection, unsafe, code-generation, build-tags, cgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-04
 ---
 
 # 18 · Reflection, unsafe and code generation
@@ -124,3 +124,4 @@ want a pointer to a struct, got main.Config
 - [08 · Generics and iterators](../../modules/08-generics-and-iterators/overview.en.md)
 - [11 · I/O and encoding](../../modules/11-io-and-encoding/overview.en.md)
 - [Reflection and source generators in C#](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md)
+- [Rust macros](../../../rust/modules/17-macros/overview.en.md)
