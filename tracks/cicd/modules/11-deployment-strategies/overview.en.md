@@ -82,3 +82,4 @@ Details are in the [basic theory](basics.en.md).
 - Reliability: [System design: reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
 - Next: [13 · GitOps](../13-gitops/overview.en.md)
 - Environments and review apps in GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.en.md)
+- [Deploying to Kubernetes](../../recipes/deploy-to-kubernetes/overview.en.md)

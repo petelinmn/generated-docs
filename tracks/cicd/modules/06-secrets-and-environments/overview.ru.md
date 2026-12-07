@@ -93,3 +93,4 @@ jobs:
 - [act](../../tools/act/overview.ru.md)
 - [GitHub CLI (gh)](../../tools/gh/overview.ru.md)
 - [CI для Python-проекта](../../recipes/ci-for-python-app/overview.ru.md)
+- [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)

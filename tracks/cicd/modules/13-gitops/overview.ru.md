@@ -73,3 +73,4 @@ CI после сборки меняет `newTag` и коммитит — Argo CD
 - Argo CD подробно: [Kubernetes: GitOps](../../../kubernetes/modules/20-gitops/overview.ru.md), overlays: [Kubernetes: Kustomize](../../../kubernetes/modules/14-kustomize/overview.ru.md)
 - Раньше: [11 · Стратегии развёртывания](../11-deployment-strategies/overview.ru.md), [08 · Контейнеры в CI](../08-containers-in-ci/overview.ru.md)
 - Дальше: [14 · Безопасность конвейера](../14-pipeline-security/overview.ru.md)
+- [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)

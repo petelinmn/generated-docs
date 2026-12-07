@@ -93,3 +93,4 @@ Details are in the [basic theory](basics.en.md).
 - [act](../../tools/act/overview.en.md)
 - [GitHub CLI (gh)](../../tools/gh/overview.en.md)
 - [CI for a Python project](../../recipes/ci-for-python-app/overview.en.md)
+- [Deploying to Kubernetes](../../recipes/deploy-to-kubernetes/overview.en.md)

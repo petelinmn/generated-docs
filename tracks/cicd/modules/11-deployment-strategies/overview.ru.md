@@ -82,3 +82,4 @@ echo "proxy -> $target"
 - Надёжность: [System design: паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - Дальше: [13 · GitOps](../13-gitops/overview.ru.md)
 - Окружения и review apps в GitLab: [12 · GitLab CI/CD](../12-gitlab-ci/overview.ru.md)
+- [Развёртывание в Kubernetes](../../recipes/deploy-to-kubernetes/overview.ru.md)
