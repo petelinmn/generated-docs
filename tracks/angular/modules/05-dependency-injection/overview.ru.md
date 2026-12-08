@@ -103,3 +103,4 @@ console.log(html(fixture));
 - [Angular: маршрутизация](../07-routing/overview.ru.md)
 - [Angular: управление состоянием](../11-state-management/overview.ru.md)
 - [Angular: тестирование](../13-testing/overview.ru.md)
+- [Angular: динамические компоненты и DI](../17-dynamic-components-and-advanced-di/overview.ru.md)

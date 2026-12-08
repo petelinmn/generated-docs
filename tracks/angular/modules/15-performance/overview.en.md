@@ -71,3 +71,4 @@ chunk-2QK3E2BY.js   | report        |  42.37 kB |                 6.39 kB
 - [React performance](../../../react/modules/11-performance/overview.en.md)
 - [JavaScript performance and memory](../../../javascript/modules/19-performance-and-memory/overview.en.md)
 - [Angular SSR and hydration](../16-ssr-and-hydration/overview.en.md)
+- [Angular dynamic components and DI](../17-dynamic-components-and-advanced-di/overview.en.md)

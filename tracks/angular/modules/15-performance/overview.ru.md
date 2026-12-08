@@ -71,3 +71,4 @@ chunk-2QK3E2BY.js   | report        |  42.37 kB |                 6.39 kB
 - [Производительность React](../../../react/modules/11-performance/overview.ru.md)
 - [Производительность и память в JavaScript](../../../javascript/modules/19-performance-and-memory/overview.ru.md)
 - [Angular: SSR и гидратация](../16-ssr-and-hydration/overview.ru.md)
+- [Angular: динамические компоненты и DI](../17-dynamic-components-and-advanced-di/overview.ru.md)

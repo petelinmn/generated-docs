@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dependency-injection,inversion-of-control,ioc-container,composition-root,service-locator,lifetimes]
 versions: "C# 15 (.NET 11, Microsoft.Extensions.DependencyInjection 11.0.0); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Dependency injection and inversion of control
@@ -116,3 +116,4 @@ All examples were run on C# (.NET 11, `Microsoft.Extensions.DependencyInjection`
 - [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)
 - [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)
 - [Angular dependency injection](../../../angular/modules/05-dependency-injection/overview.en.md)
+- [Angular dynamic components and DI](../../../angular/modules/17-dynamic-components-and-advanced-di/overview.en.md)

@@ -87,3 +87,4 @@ console.log(html(await render(App)));
 - [05 · Внедрение зависимостей](../../modules/05-dependency-injection/overview.ru.md)
 - [Строки, числа и даты в JavaScript](../../../javascript/modules/08-strings-numbers-dates-regex/overview.ru.md)
 - [Angular: стили и анимации](../14-styling-and-animations/overview.ru.md)
+- [Angular: динамические компоненты и DI](../17-dynamic-components-and-advanced-di/overview.ru.md)
