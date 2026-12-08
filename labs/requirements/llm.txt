@@ -1,0 +1,12 @@
+anthropic
+mcp
+numpy
+ollama
+openai
+pgvector
+psycopg[binary]
+pydantic
+qdrant-client
+sentence-transformers
+torch
+transformers

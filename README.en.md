@@ -139,6 +139,10 @@ generated-docs/
 | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-docs.ps1 [path]` | automatic checks: ru/en pairs, structure, front matter, broken links |
 | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-epub.ps1 -Track csharp -Lang en` | an EPUB book from a track for an e-reader (needs pandoc); answers and solutions are at the end of the book; `-Levels 1,2` limits the levels; output in `dist/epub/` |
 
+## Running the examples
+
+Servers, scripts and system requirements are in [the lab](labs/README.en.md).
+
 ## Service files
 
 These files are kept in Russian only: [PLAN.md](PLAN.md) (plan and learning order), [PROGRESS.md](PROGRESS.md) (progress), [CLAUDE.md](CLAUDE.md) (generation rules).

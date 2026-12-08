@@ -1,0 +1,115 @@
+01-postgresql-basics/1-basics.sql: relation "users" does not exist
+01-postgresql-basics/2-advanced.sql: cannot drop schema app because other objects depend on it
+01-postgresql-basics/2-advanced.sql: cannot insert a non-DEFAULT value into column "id"
+01-postgresql-basics/2-advanced.sql: division by zero
+01-postgresql-basics/2-advanced.sql: relation "public.mixed" does not exist
+01-postgresql-basics/2-advanced.sql: relation "users" does not exist
+01-postgresql-basics/3-expert.sql: cross-database references are not implemented: "postgres.public.t"
+01-postgresql-basics/3-expert.sql: relation "users" does not exist
+01-postgresql-basics/4-exercises.sql: relation "users" does not exist
+02-sql-queries/3-expert.sql: column "d" does not exist
+02-sql-queries/3-expert.sql: column "orders.amount" must appear in the GROUP BY clause or be used in an aggregate function
+02-sql-queries/3-expert.sql: window functions are not allowed in WHERE
+03-data-modeling-ddl/1-basics.sql: insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+03-data-modeling-ddl/1-basics.sql: new row for relation "products" violates check constraint "products_price_check"
+03-data-modeling-ddl/2-advanced.sql: cannot insert a non-DEFAULT value into column "total"
+03-data-modeling-ddl/2-advanced.sql: dropping an enum value is not implemented
+03-data-modeling-ddl/2-advanced.sql: insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+03-data-modeling-ddl/2-advanced.sql: new row for relation "products" violates check constraint "products_price_check"
+03-data-modeling-ddl/2-advanced.sql: update or delete on table "customers" violates foreign key constraint "orders_customer_id_fkey" on table "orders"
+03-data-modeling-ddl/3-expert.sql: cannot alter type of a column used by a view or rule
+03-data-modeling-ddl/3-expert.sql: conflicting key value violates exclusion constraint "room_booking_during_excl"
+03-data-modeling-ddl/3-expert.sql: duplicate key value violates unique constraint "old_s_pkey"
+03-data-modeling-ddl/3-expert.sql: insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+03-data-modeling-ddl/3-expert.sql: insert or update on table "tree" violates foreign key constraint "tree_parent_fkey"
+03-data-modeling-ddl/3-expert.sql: new row for relation "products" violates check constraint "price_low"
+03-data-modeling-ddl/3-expert.sql: new row for relation "products" violates check constraint "products_price_check"
+03-data-modeling-ddl/3-expert.sql: numeric field overflow
+03-data-modeling-ddl/3-expert.sql: value too long for type character varying(3)
+04-joins-and-subqueries/3-expert.sql: more than one row returned by a subquery used as an expression
+05-indexes/2-advanced.sql: CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+05-indexes/2-advanced.sql: could not create unique index "dup_a"
+05-indexes/3-expert.sql: duplicate key value violates unique constraint "u2_a_key"
+06-transactions/0-overview.sql: current transaction is aborted, commands ignored until end of transaction block
+06-transactions/0-overview.sql: new row for relation "accounts" violates check constraint "accounts_balance_check"
+06-transactions/1-basics.sql: current transaction is aborted, commands ignored until end of transaction block
+06-transactions/1-basics.sql: new row for relation "accounts" violates check constraint "accounts_balance_check"
+06-transactions/2-advanced.sql: current transaction is aborted, commands ignored until end of transaction block
+06-transactions/2-advanced.sql: new row for relation "accounts" violates check constraint "accounts_balance_check"
+06-transactions/3-expert.sql: current transaction is aborted, commands ignored until end of transaction block
+06-transactions/3-expert.sql: new row for relation "accounts" violates check constraint "accounts_balance_check"
+06-transactions/4-exercises.sql: current transaction is aborted, commands ignored until end of transaction block
+06-transactions/4-exercises.sql: new row for relation "accounts" violates check constraint "accounts_balance_check"
+07-views-functions/2-advanced.sql: cannot refresh materialized view "public.totals" concurrently
+07-views-functions/2-advanced.sql: fill(integer) is a procedure
+07-views-functions/2-advanced.sql: invalid transaction termination
+07-views-functions/2-advanced.sql: new row violates check option for view "active_products"
+07-views-functions/2-advanced.sql: product 99 not found
+07-views-functions/2-advanced.sql: relation "products; DROP TABLE products" does not exist
+07-views-functions/3-expert.sql: cannot drop column name of table products because other objects depend on it
+07-views-functions/3-expert.sql: functions in index expression must be marked IMMUTABLE
+07-views-functions/3-expert.sql: permission denied for table secret
+08-json-and-operators/2-advanced.sql: new row for relation "docs" violates check constraint "has_name"
+08-json-and-operators/3-expert.sql: JSON object does not contain key "b"
+10-partitioning/1-basics.sql: no partition of relation "events" found for row
+10-partitioning/1-basics.sql: unique constraint on partitioned table must include all partitioning columns
+10-partitioning/2-advanced.sql: cannot create index on partitioned table "events" concurrently
+10-partitioning/2-advanced.sql: no partition of relation "events" found for row
+10-partitioning/2-advanced.sql: unique constraint on partitioned table must include all partitioning columns
+10-partitioning/2-advanced.sql: updated partition constraint for default partition "users_default" would be violated by some row
+10-partitioning/3-expert.sql: new row for relation "t1" violates partition constraint
+10-partitioning/3-expert.sql: no partition of relation "events" found for row
+10-partitioning/3-expert.sql: no partition of relation "r" found for row
+10-partitioning/3-expert.sql: removing partition "events_2026_02" violates foreign key constraint "notes_event_id_event_at_fkey1"
+10-partitioning/3-expert.sql: table "copy_all" being attached contains an identity column "id"
+10-partitioning/3-expert.sql: there is no unique or exclusion constraint matching the ON CONFLICT specification
+10-partitioning/3-expert.sql: unique constraint on partitioned table must include all partitioning columns
+10-partitioning/4-exercises.sql: no partition of relation "events" found for row
+10-partitioning/4-exercises.sql: unique constraint on partitioned table must include all partitioning columns
+11-replication/2-advanced.sql: cannot update table "nopk" because it does not have a replica identity and publishes updates
+11-replication/2-advanced.sql: could not connect to the publisher: could not translate host name "pri" to address: Try again
+11-replication/2-advanced.sql: duplicate key value violates unique constraint "t_pkey"
+11-replication/2-advanced.sql: recovery is not in progress
+11-replication/2-advanced.sql: relation "t" already exists
+11-replication/3-expert.sql: cannot update table "ev"
+11-replication/4-exercises.sql: recovery is not in progress
+13-security/1-basics.sql: permission denied for schema shop
+13-security/1-basics.sql: permission denied for table later
+13-security/1-basics.sql: permission denied for table orders
+13-security/2-advanced.sql: new row violates row-level security policy for table "orders"
+13-security/2-advanced.sql: permission denied for function peek
+13-security/2-advanced.sql: permission denied for schema shop
+13-security/2-advanced.sql: permission denied for table later
+13-security/2-advanced.sql: permission denied for table orders
+13-security/3-expert.sql: new row violates row-level security policy for table "orders"
+13-security/3-expert.sql: permission denied for function peek
+13-security/3-expert.sql: permission denied for schema shop
+13-security/3-expert.sql: permission denied for table later
+13-security/3-expert.sql: permission denied for table orders
+13-security/3-expert.sql: query would be affected by row-level security policy for table "orders"
+13-security/3-expert.sql: role "app_read" cannot be dropped because some objects depend on it
+13-security/4-exercises.sql: permission denied for schema shop
+13-security/4-exercises.sql: permission denied for table items
+13-security/4-exercises.sql: permission denied for table later
+13-security/4-exercises.sql: permission denied for table orders
+configuration/2-advanced.sql: must be owner of table t
+configuration/2-advanced.sql: permission denied for schema s
+configuration/4-exercises.sql: must be owner of table t
+configuration/4-exercises.sql: permission denied for schema s
+pagination/0-overview.sql: there is no parameter $1
+psycopg/0-overview.py: ERROR cell 4: ProgrammingError: incomplete placeholder: '%'; if you want to use '%' as an operator you can double it up, i.e. use '%%'
+psycopg/0-overview.py: ERROR cell 4: TypeError: query parameters should be a sequence or a mapping, got str
+psycopg/1-basics.py: ERROR cell 4: ProgrammingError: incomplete placeholder: '%'; if you want to use '%' as an operator you can double it up, i.e. use '%%'
+psycopg/1-basics.py: ERROR cell 4: TypeError: query parameters should be a sequence or a mapping, got str
+psycopg/2-advanced.py: ERROR cell 11: ProgrammingError: cannot adapt type 'dict' using placeholder '%s' (format: AUTO)
+psycopg/2-advanced.py: ERROR cell 12: PoolTimeout: couldn't get a connection after 1.00 sec
+psycopg/2-advanced.py: ERROR cell 4: ProgrammingError: incomplete placeholder: '%'; if you want to use '%' as an operator you can double it up, i.e. use '%%'
+psycopg/2-advanced.py: ERROR cell 4: TypeError: query parameters should be a sequence or a mapping, got str
+psycopg/2-advanced.py: ERROR cell 7: SyntaxError: syntax error at or near "$1"
+psycopg/3-expert.py: ERROR cell 4: ProgrammingError: incomplete placeholder: '%'; if you want to use '%' as an operator you can double it up, i.e. use '%%'
+psycopg/3-expert.py: ERROR cell 4: TypeError: query parameters should be a sequence or a mapping, got str
+psycopg/4-exercises.py: ERROR cell 4: ProgrammingError: incomplete placeholder: '%'; if you want to use '%' as an operator you can double it up, i.e. use '%%'
+psycopg/4-exercises.py: ERROR cell 4: TypeError: query parameters should be a sequence or a mapping, got str
+schema-migrations/3-expert.sql: could not create unique index "d_v"
+sqlalchemy/2-advanced.py: ERROR cell 6: DetachedInstanceError: Instance <Author at > is not bound to a Session; attribute refresh operation cannot proceed (Background on this error at: h
+sqlalchemy/3-expert.py: ERROR cell 6: DetachedInstanceError: Instance <Author at > is not bound to a Session; attribute refresh operation cannot proceed (Background on this error at: h

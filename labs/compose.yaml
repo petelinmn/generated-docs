@@ -1,0 +1,204 @@
+# Local servers for the examples. Throwaway data, passwords for learning only.
+# Start one stack: python labs/lab.py up postgresql
+name: learn-lab
+
+services:
+  postgres:
+    profiles: [postgresql]
+    image: postgres:17-alpine
+    container_name: learn-postgres
+    environment:
+      POSTGRES_PASSWORD: learn
+      POSTGRES_DB: learn
+    command: >
+      postgres -c shared_preload_libraries=pg_stat_statements -c learn.lab=on
+    ports: ["127.0.0.1:${LAB_PG_PORT:-5432}:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 60
+
+  clickhouse:
+    profiles: [clickhouse]
+    image: clickhouse:26.8
+    container_name: learn-ch
+    hostname: learn-ch
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    ulimits:
+      nofile: 262144
+    volumes:
+      - ./config/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml:ro
+      - ./config/clickhouse/keeper.xml:/etc/clickhouse-server/config.d/keeper.xml:ro
+      - ./config/clickhouse/storage.xml:/etc/clickhouse-server/config.d/storage.xml:ro
+      - ./config/clickhouse/macros1.xml:/etc/clickhouse-server/config.d/macros.xml:ro
+    ports:
+      - "127.0.0.1:${LAB_CH_HTTP_PORT:-8123}:8123"
+      - "127.0.0.1:${LAB_CH_PORT:-9000}:9000"
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "-q", "SELECT count() FROM system.zookeeper WHERE path = '/'"]
+      interval: 2s
+      retries: 60
+
+  clickhouse2:
+    profiles: [clickhouse]
+    image: clickhouse:26.8
+    container_name: learn-ch2
+    hostname: learn-ch2
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    ulimits:
+      nofile: 262144
+    volumes:
+      - ./config/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml:ro
+      - ./config/clickhouse/storage.xml:/etc/clickhouse-server/config.d/storage.xml:ro
+      - ./config/clickhouse/macros2.xml:/etc/clickhouse-server/config.d/macros.xml:ro
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "-q", "SELECT 1"]
+      interval: 2s
+      retries: 60
+
+  opensearch:
+    profiles: [opensearch, os-dashboards]
+    image: opensearchproject/opensearch:3.10.1
+    container_name: learn-opensearch
+    hostname: learn-opensearch
+    environment:
+      cluster.name: learn-lab
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+      path.repo: /tmp/snapshots
+    ports: ["127.0.0.1:9200:9200"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9200/_cluster/health"]
+      interval: 3s
+      retries: 80
+
+  dashboards:
+    profiles: [os-dashboards]
+    image: opensearchproject/opensearch-dashboards:3.10.0
+    container_name: learn-dashboards
+    environment:
+      OPENSEARCH_HOSTS: '["http://learn-opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+    ports: ["127.0.0.1:5601:5601"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:5601/api/status"]
+      interval: 3s
+      retries: 80
+
+  # three nodes for 07-cluster-and-shards
+  os-node1: &node
+    profiles: [os-cluster]
+    image: opensearchproject/opensearch:3.10.1
+    container_name: os-node1
+    environment: &node-env
+      cluster.name: learn-lab
+      node.name: os-node1
+      node.attr.zone: a
+      discovery.seed_hosts: os-node1,os-node2,os-node3
+      cluster.initial_cluster_manager_nodes: os-node1,os-node2,os-node3
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["127.0.0.1:9200:9200"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9200/_cluster/health?wait_for_nodes=3&timeout=1s"]
+      interval: 3s
+      retries: 80
+  os-node2:
+    <<: *node
+    container_name: os-node2
+    environment: {<<: *node-env, node.name: os-node2, node.attr.zone: b}
+    ports: []
+  os-node3:
+    <<: *node
+    container_name: os-node3
+    environment: {<<: *node-env, node.name: os-node3, node.attr.zone: c}
+    ports: []
+
+  # the security plugin on, demo certificates: for 11-security
+  os-secure:
+    profiles: [os-security]
+    image: opensearchproject/opensearch:3.10.1
+    container_name: learn-os-secure
+    environment:
+      cluster.name: learn-lab
+      discovery.type: single-node
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: "Violet-Kettle-7q!Zx9"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["127.0.0.1:9200:9200"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsk", "-u", "admin:Violet-Kettle-7q!Zx9", "https://localhost:9200/_cluster/health"]
+      interval: 3s
+      retries: 80
+
+  elasticsearch:
+    profiles: [elasticsearch]
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
+    container_name: learn-es
+    environment:
+      cluster.name: learn-lab
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["127.0.0.1:9200:9200"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9200/_cluster/health"]
+      interval: 3s
+      retries: 80
+
+  # 15-elasticsearch compares both engines: OpenSearch next to it on port 9202
+  opensearch-beside:
+    profiles: [elasticsearch]
+    image: opensearchproject/opensearch:3.10.1
+    container_name: learn-os-beside
+    environment:
+      cluster.name: learn-lab
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["127.0.0.1:9202:9200"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9200/_cluster/health"]
+      interval: 3s
+      retries: 80
+
+  kafka:
+    profiles: [kafka]
+    image: apache/kafka:4.3.1
+    container_name: learn-kafka
+    ports: ["127.0.0.1:9092:9092"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null"]
+      interval: 5s
+      retries: 40
+
+  rabbitmq:
+    profiles: [rabbitmq]
+    image: rabbitmq:4-management
+    container_name: learn-rabbit
+    hostname: learn-rabbit
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      retries: 40
+
+  mssql:
+    profiles: [mssql]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: learn-mssql
+    hostname: learn-mssql
+    environment:
+      ACCEPT_EULA: "Y"          # you accept Microsoft's licence; Developer edition, not for production
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "Learn_Passw0rd!"
+    ports: ["127.0.0.1:${LAB_MSSQL_PORT:-1433}:1433"]
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "localhost", "-U", "sa", "-P", "Learn_Passw0rd!", "-Q", "SELECT 1"]
+      interval: 5s
+      retries: 40

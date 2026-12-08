@@ -139,6 +139,10 @@ generated-docs/
 | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-docs.ps1 [путь]` | автопроверка: пары ru/en, структура, front matter, битые ссылки |
 | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-epub.ps1 -Track csharp -Lang ru` | книга EPUB из трека для читалки (нужен pandoc); ответы и решения — в конце книги; `-Levels 1,2` ограничивает уровни; результат в `dist/epub/` |
 
+## Запуск примеров
+
+Серверы, скрипты и системные требования — в [лаборатории](labs/README.ru.md).
+
 ## Служебные файлы
 
 Эти файлы ведутся только на русском: [PLAN.md](PLAN.md) (план и порядок изучения), [PROGRESS.md](PROGRESS.md) (прогресс), [CLAUDE.md](CLAUDE.md) (правила генерации).

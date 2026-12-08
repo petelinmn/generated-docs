@@ -123,6 +123,8 @@ export default withMermaid(
       '_templates/**',
       'tools/**',
       'node_modules/**',
+      'labs/work/**',
+      'labs/.venv/**',
       'CLAUDE.md',
       'PLAN.md',
       '**/notes.md',

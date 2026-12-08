@@ -1,0 +1,4 @@
+aiohttp==3.*
+elasticsearch==9.*
+opensearch-py==3.*
+requests==2.*

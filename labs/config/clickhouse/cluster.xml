@@ -1,0 +1,20 @@
+<clickhouse>
+  <listen_host>0.0.0.0</listen_host>
+  <zookeeper>
+    <node><host>learn-ch</host><port>9181</port></node>
+  </zookeeper>
+  <distributed_ddl><path>/clickhouse/task_queue/ddl</path></distributed_ddl>
+  <remote_servers>
+    <learn_shards>
+      <shard><replica><host>learn-ch</host><port>9000</port></replica></shard>
+      <shard><replica><host>learn-ch2</host><port>9000</port></replica></shard>
+    </learn_shards>
+    <learn_replicas>
+      <shard>
+        <internal_replication>true</internal_replication>
+        <replica><host>learn-ch</host><port>9000</port></replica>
+        <replica><host>learn-ch2</host><port>9000</port></replica>
+      </shard>
+    </learn_replicas>
+  </remote_servers>
+</clickhouse>

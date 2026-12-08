@@ -84,3 +84,8 @@ target/
 # Angular
 .angular/
 tracks/**/dist/
+
+# Local example environment (labs/)
+labs/work/
+labs/.venv/
+labs/.env

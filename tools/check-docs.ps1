@@ -80,6 +80,7 @@ function Get-Shape($doc) {
 $files = @(Get-ChildItem -LiteralPath $scope -Recurse -File -Filter *.md | Where-Object {
     $rel = Get-RelPath $_.FullName
     $rel -notmatch '^(\.claude|_templates|\.git)[\\/]' -and
+    $rel -notmatch '^labs[\\/]work[\\/]' -and
     $_.FullName -notmatch '[\\/](node_modules|bin|obj|\.venv)[\\/]'
 })
 

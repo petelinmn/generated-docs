@@ -1,0 +1,42 @@
+01-mssql-basics/0-overview.sql: Msg 208: Invalid object name 'users'.
+01-mssql-basics/1-basics.sql: Msg 208: Invalid object name 'users'.
+01-mssql-basics/2-advanced.sql: Msg 137: Must declare the scalar variable "@x".
+01-mssql-basics/2-advanced.sql: Msg 208: Invalid object name 'users'.
+01-mssql-basics/3-expert.sql: Msg 208: Invalid object name 'users'.
+01-mssql-basics/4-exercises.sql: Msg 208: Invalid object name 'users'.
+02-tsql-queries/3-expert.sql: Msg 207: Invalid column name 'dbl'.
+03-data-modeling-ddl/0-overview.sql: Msg 2627: Violation of UNIQUE KEY constraint 'uq_customers_email'. Cannot insert duplicate key in object 'dbo.customers'. The duplicate key value is (ada@exampl
+03-data-modeling-ddl/0-overview.sql: Msg 547: The DELETE statement conflicted with the REFERENCE constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.orders", column
+03-data-modeling-ddl/0-overview.sql: Msg 547: The INSERT statement conflicted with the CHECK constraint "ck_products_price". The conflict occurred in database "lab", table "dbo.products", column 'p
+03-data-modeling-ddl/0-overview.sql: Msg 547: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.customers", c
+03-data-modeling-ddl/1-basics.sql: Msg 2627: Violation of UNIQUE KEY constraint 'uq_customers_email'. Cannot insert duplicate key in object 'dbo.customers'. The duplicate key value is (ada@exampl
+03-data-modeling-ddl/1-basics.sql: Msg 547: The DELETE statement conflicted with the REFERENCE constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.orders", column
+03-data-modeling-ddl/1-basics.sql: Msg 547: The INSERT statement conflicted with the CHECK constraint "ck_products_price". The conflict occurred in database "lab", table "dbo.products", column 'p
+03-data-modeling-ddl/1-basics.sql: Msg 547: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.customers", c
+03-data-modeling-ddl/2-advanced.sql: Msg 2627: Violation of UNIQUE KEY constraint 'uq_customers_email'. Cannot insert duplicate key in object 'dbo.customers'. The duplicate key value is (ada@exampl
+03-data-modeling-ddl/2-advanced.sql: Msg 547: The ALTER TABLE statement conflicted with the CHECK constraint "ck_low". The conflict occurred in database "lab", table "dbo.products", column 'price'.
+03-data-modeling-ddl/2-advanced.sql: Msg 547: The DELETE statement conflicted with the REFERENCE constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.orders", column
+03-data-modeling-ddl/2-advanced.sql: Msg 547: The INSERT statement conflicted with the CHECK constraint "ck_products_price". The conflict occurred in database "lab", table "dbo.products", column 'p
+03-data-modeling-ddl/2-advanced.sql: Msg 547: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.customers", c
+03-data-modeling-ddl/3-expert.sql: Msg 1750: Could not create constraint or index. See previous errors.
+03-data-modeling-ddl/3-expert.sql: Msg 1785: Introducing FOREIGN KEY constraint 'FK__m2__b__4D94879B' on table 'm2' may cause cycles or multiple cascade paths. Specify ON DELETE NO ACTION or ON U
+03-data-modeling-ddl/3-expert.sql: Msg 2627: Violation of UNIQUE KEY constraint 'uq_customers_email'. Cannot insert duplicate key in object 'dbo.customers'. The duplicate key value is (ada@exampl
+03-data-modeling-ddl/3-expert.sql: Msg 547: The DELETE statement conflicted with the REFERENCE constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.orders", column
+03-data-modeling-ddl/3-expert.sql: Msg 547: The INSERT statement conflicted with the CHECK constraint "ck_products_price". The conflict occurred in database "lab", table "dbo.products", column 'p
+03-data-modeling-ddl/3-expert.sql: Msg 547: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.customers", c
+03-data-modeling-ddl/4-exercises.sql: Msg 2601: Cannot insert duplicate key row in object 'dbo.addresses' with unique index 'ux_one_active'. The duplicate key value is (1).
+03-data-modeling-ddl/4-exercises.sql: Msg 2627: Violation of UNIQUE KEY constraint 'uq_customers_email'. Cannot insert duplicate key in object 'dbo.customers'. The duplicate key value is (ada@exampl
+03-data-modeling-ddl/4-exercises.sql: Msg 547: The DELETE statement conflicted with the REFERENCE constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.orders", column
+03-data-modeling-ddl/4-exercises.sql: Msg 547: The INSERT statement conflicted with the CHECK constraint "ck_products_price". The conflict occurred in database "lab", table "dbo.products", column 'p
+03-data-modeling-ddl/4-exercises.sql: Msg 547: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_orders_customer". The conflict occurred in database "lab", table "dbo.customers", c
+06-transactions/0-overview.sql: Msg 547: The UPDATE statement conflicted with the CHECK constraint "ck_bal". The conflict occurred in database "lab", table "dbo.acc", column 'bal'.
+06-transactions/1-basics.sql: Msg 547: The UPDATE statement conflicted with the CHECK constraint "ck_bal". The conflict occurred in database "lab", table "dbo.acc", column 'bal'.
+06-transactions/2-advanced.sql: Msg 547: The UPDATE statement conflicted with the CHECK constraint "ck_bal". The conflict occurred in database "lab", table "dbo.acc", column 'bal'.
+06-transactions/3-expert.sql: Msg 547: The UPDATE statement conflicted with the CHECK constraint "ck_bal". The conflict occurred in database "lab", table "dbo.acc", column 'bal'.
+06-transactions/4-exercises.sql: Msg 547: The UPDATE statement conflicted with the CHECK constraint "ck_bal". The conflict occurred in database "lab", table "dbo.acc", column 'bal'.
+08-json-xml/2-advanced.sql: Msg 137: Must declare the scalar variable "@j".
+08-json-xml/3-expert.sql: Msg 13608: Property cannot be found on the specified JSON path.
+10-partitioning/3-expert.sql: Msg 1908: Column 'day' is partitioning column of the index 'ux_id'. Partition columns for a unique index must be a subset of the index key.
+13-security/3-expert.sql: Msg 33268: Cannot find the object "sec.orders_policy" because it does not exist or you do not have permissions.
+sqlcmd/2-advanced.sql: Msg 102: Incorrect syntax near 'n'.
+sqlcmd/2-advanced.sql: Msg 208: Invalid object name 'missing'.
