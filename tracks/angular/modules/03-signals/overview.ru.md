@@ -83,3 +83,4 @@ console.log(total());
 - [Angular: RxJS в Angular](../10-rxjs-in-angular/overview.ru.md)
 - [Angular: управление состоянием](../11-state-management/overview.ru.md)
 - [Angular: обнаружение изменений](../12-change-detection/overview.ru.md)
+- [Angular: внутреннее устройство и миграции](../20-internals-and-migration/overview.ru.md)

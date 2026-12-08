@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, components, cli, bootstrapping]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Основы и CLI
@@ -90,3 +90,4 @@ console.log(html(fixture));
 - [Трек TypeScript](../../../typescript/modules/07-classes/overview.ru.md)
 - [Трек React](../../../react/modules/01-components-and-jsx/overview.ru.md)
 - [Angular: шаблоны](../02-templates/overview.ru.md)
+- [Angular: внутреннее устройство и миграции](../20-internals-and-migration/overview.ru.md)

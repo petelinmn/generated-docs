@@ -88,3 +88,4 @@ new / new
 - [10 · RxJS в Angular](../../modules/10-rxjs-in-angular/overview.ru.md)
 - [Производительность React](../../../react/modules/11-performance/overview.ru.md)
 - [Angular: производительность](../15-performance/overview.ru.md)
+- [Angular: внутреннее устройство и миграции](../20-internals-and-migration/overview.ru.md)
