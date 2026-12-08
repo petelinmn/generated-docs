@@ -94,3 +94,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [Recipe: pagination](../../recipes/pagination/overview.en.md)
 - [MSSQL: indexes](../../../mssql/modules/05-indexes/overview.en.md)
 - [pgvector](../../../llm/libraries/pgvector/overview.en.md) — indexes for vector search
+- How a B-tree works: [search trees](../../../algorithms/modules/06-trees/overview.en.md)

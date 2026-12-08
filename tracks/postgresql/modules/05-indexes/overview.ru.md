@@ -94,3 +94,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [Рецепт: пагинация](../../recipes/pagination/overview.ru.md)
 - [MSSQL: индексы](../../../mssql/modules/05-indexes/overview.ru.md)
 - [pgvector](../../../llm/libraries/pgvector/overview.ru.md) — индексы для векторного поиска
+- Как устроено B-дерево: [деревья поиска](../../../algorithms/modules/06-trees/overview.ru.md)

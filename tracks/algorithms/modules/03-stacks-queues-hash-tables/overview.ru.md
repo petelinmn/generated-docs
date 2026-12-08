@@ -67,6 +67,6 @@ print(stack.pop(), queue.popleft(), ages.get("bob", "unknown"))
 ## Связанные материалы
 
 - Пререквизиты: [02 · Массивы и связные списки](../02-arrays-and-linked-lists/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [04 · Рекурсия и бинарный поиск](../04-recursion-and-binary-search/overview.ru.md)
 - То же в других треках: [коллекции C#](../../../csharp/modules/06-collections-and-generics/overview.ru.md), [структуры данных Python](../../../python/modules/02-types-and-data-structures/overview.ru.md)
 - Применение: [кеширование в system design](../../../system-design/modules/03-caching/overview.ru.md)

@@ -148,7 +148,7 @@ print(list(d))
 | index access | `list` |
 | both ends | `deque` |
 | compact numbers | `array`, NumPy |
-| order + fast insertion and search | [a balanced tree](../../overview.en.md) |
+| order + fast insertion and search | [a balanced tree](../06-trees/overview.en.md) |
 | removal by key from the middle of an order | hash table + doubly linked list (`OrderedDict`) |
 
 ## Interview questions

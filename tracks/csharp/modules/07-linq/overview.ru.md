@@ -81,3 +81,4 @@ record P(string Name, string Dept, int Age);
 - Аналог в Python: [Анализ данных (pandas, Polars)](../../../python/modules/21-data-analysis/overview.ru.md)
 - [Дженерики и итераторы Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)
 - [Замыкания и итераторы в Rust](../../../rust/modules/10-closures-and-iterators/overview.ru.md)
+- Что стоит за `OrderBy`: [сортировки](../../../algorithms/modules/05-sorting/overview.ru.md)

@@ -77,6 +77,7 @@ B
 - JavaScript analogue: [03 · Variables and scopes](../../../javascript/modules/03-scopes-and-hoisting/overview.en.md).
 - C# analogue: [03 · Control flow and methods](../../../csharp/modules/03-control-flow-and-methods/overview.en.md).
 - Software design: [13 · Patterns and language idioms](../../../software-design/modules/13-patterns-and-language-idioms/overview.en.md)
+- Functions that call themselves: [recursion and binary search](../../../algorithms/modules/04-recursion-and-binary-search/overview.en.md)
 
 ## Sources
 

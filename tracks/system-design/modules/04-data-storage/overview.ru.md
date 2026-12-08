@@ -66,3 +66,4 @@ SELECT body FROM messages WHERE chat_id = 1 ORDER BY sent_at DESC LIMIT 20;
 - [JSON в PostgreSQL](../../../postgresql/modules/08-json-and-operators/overview.ru.md)
 - [Планы запросов в PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.ru.md)
 - [Рецепт: файловое хранилище](../../recipes/file-storage/overview.ru.md)
+- Основа индексов: [деревья поиска](../../../algorithms/modules/06-trees/overview.ru.md)

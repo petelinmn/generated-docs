@@ -67,6 +67,6 @@ print(stack.pop(), queue.popleft(), ages.get("bob", "unknown"))
 ## Related materials
 
 - Prerequisites: [02 · Arrays and linked lists](../02-arrays-and-linked-lists/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [04 · Recursion and binary search](../04-recursion-and-binary-search/overview.en.md)
 - The same idea in other tracks: [C# collections](../../../csharp/modules/06-collections-and-generics/overview.en.md), [Python data structures](../../../python/modules/02-types-and-data-structures/overview.en.md)
 - Applications: [caching in system design](../../../system-design/modules/03-caching/overview.en.md)
