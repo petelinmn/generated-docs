@@ -95,6 +95,7 @@ System design — это умение превратить требования 
 - [Kafka](../kafka/overview.ru.md) и [RabbitMQ](../rabbitmq/overview.ru.md) — брокеры сообщений
 - [OpenSearch](../opensearch/overview.ru.md) — поиск
 - [Компьютерные сети](../networks/overview.ru.md) — протоколы, на которых строится система
+- [Криптография](../cryptography/overview.ru.md) — примитивы, на которых строится защита системы
 
 ## Источники
 

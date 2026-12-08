@@ -55,7 +55,7 @@
 - Дорожная карта трека делится на три **части** по сложности тем: `Часть 1. Основы`, `Часть 2. Продвинутые темы`, `Часть 3. Темы для опытных` (en: `Part 1. Fundamentals`, `Part 2. Advanced topics`, `Part 3. Expert topics`). Часть — это место модуля в порядке изучения, а уровень детализации — глубина материала по теме. Это разные вещи.
 - Для рецептов уровни 1–3 означают: минимальное рабочее решение → production-ready → масштаб, edge cases, альтернативы.
 
-**Группы треков.** Треки сгруппированы по областям: Computer Science, языки, фронтенд, данные и сообщения, инфраструктура и DevOps, архитектура, ИИ. Новый трек добавляется в подходящую группу в таблицах `README.ru.md` и `README.en.md` и в `.vitepress/groups.mts`. Папки `tracks/<track>/` остаются плоскими.
+**Группы треков.** Треки сгруппированы по областям: Computer Science, языки, фронтенд, данные и сообщения, инфраструктура и DevOps, архитектура, безопасность, ИИ. Новый трек добавляется в подходящую группу в таблицах `README.ru.md` и `README.en.md` и в `.vitepress/groups.mts`. Папки `tracks/<track>/` остаются плоскими.
 
 ## 3. Два языка
 
@@ -157,6 +157,7 @@ code/
 | rust | пакет Cargo в `code/`: `examples/exNN_name.rs`, решения в `src/` (библиотека), `tests/*.rs`; уровни 1–4 без `code/` | встроенные `#[test]` | `cargo test` |
 | software-design | без `code/` (`default_level` 4): примеры в md на C# и Python проверяются запуском во временных проектах (.NET 11, Python 3.12+); `code/` появляется только при уровнях 5–6 | xUnit v3 (C#) и pytest (Python) для уровня 6 | `dotnet test` / `uv run pytest` |
 | algorithms, computer-architecture, operating-systems, networks, theory-of-computation, compilers | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
+| cryptography | как python: `pyproject.toml` (библиотека `cryptography`), `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
 
 Для новой технологии выбери её стандартный тестовый инструмент (Go — `go test`, Rust — `cargo test`, TypeScript — vitest и т. п.), опиши его в overview трека и добавь строку в эту таблицу.
 

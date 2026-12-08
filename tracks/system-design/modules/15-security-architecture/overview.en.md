@@ -64,3 +64,4 @@ public static bool CanRead(User user, Document document) =>
 - [Recipe: safe configuration](../../../postgresql/recipes/configuration/overview.en.md)
 - CI/CD security: [CI/CD: pipeline security](../../../cicd/modules/14-pipeline-security/overview.en.md)
 - [Cloud: security](../../../cloud/modules/14-security/overview.en.md)
+- The basics under these decisions: [cryptography and threat model](../../../cryptography/modules/01-crypto-basics/overview.en.md)

@@ -1151,3 +1151,27 @@
 - [ ] 08-code-generation
 - [ ] 09-runtime-and-gc
 - [ ] 10-jit
+
+## cryptography
+
+### Часть 1. Основы
+
+- [ ] 01-crypto-basics
+- [ ] 02-hashes-and-mac
+- [ ] 03-symmetric-encryption
+- [ ] 04-password-storage
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-asymmetric-encryption
+- [ ] 06-digital-signatures
+- [ ] 07-key-exchange
+- [ ] 08-pki-and-certificates
+- [ ] 09-tls
+
+### Часть 3. Темы для опытных
+
+- [ ] 10-key-management
+- [ ] 11-attacks-and-pitfalls
+- [ ] 12-post-quantum
+- [ ] 13-protocols

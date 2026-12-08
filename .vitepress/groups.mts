@@ -8,6 +8,7 @@ export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = 
   { title: { ru: 'Данные и сообщения', en: 'Data and messaging' }, tracks: ['postgresql', 'mssql', 'opensearch', 'rabbitmq', 'kafka'] },
   { title: { ru: 'Инфраструктура и DevOps', en: 'Infrastructure and DevOps' }, tracks: ['linux', 'docker', 'kubernetes', 'cicd', 'cloud'] },
   { title: { ru: 'Архитектура', en: 'Architecture' }, tracks: ['software-design', 'system-design'] },
+  { title: { ru: 'Безопасность', en: 'Security' }, tracks: ['cryptography', 'application-security', 'infrastructure-security'] },
   { title: { ru: 'ИИ', en: 'AI' }, tracks: ['llm', 'claude'] },
 ]
 

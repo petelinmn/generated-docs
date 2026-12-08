@@ -76,3 +76,4 @@ User deploy may run the following commands on c6761c18b661:
 - [10 · Сеть](../../modules/10-networking/overview.ru.md)
 - [Рецепт: systemd-сервис для приложения](../../recipes/systemd-service-for-app/overview.ru.md)
 - [Рецепт: hardening SSH](../../recipes/ssh-hardening/overview.ru.md)
+- Теория: [основы криптографии](../../../cryptography/modules/01-crypto-basics/overview.ru.md)

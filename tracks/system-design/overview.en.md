@@ -95,6 +95,7 @@ The expert files of all 17 modules have been expanded according to the original 
 - [Kafka](../kafka/overview.en.md) and [RabbitMQ](../rabbitmq/overview.en.md) — message brokers
 - [OpenSearch](../opensearch/overview.en.md) — search
 - [Computer networks](../networks/overview.en.md) — the protocols a system is built on
+- [Cryptography](../cryptography/overview.en.md) — the primitives system protection is built on
 
 ## Sources
 

@@ -62,3 +62,4 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 - То же в других треках: [безопасность в system design](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - [Рецепт: безопасная конфигурация](../../recipes/configuration/overview.ru.md)
 - [MSSQL: безопасность](../../../mssql/modules/13-security/overview.ru.md)
+- Теория шифрования: [симметричное шифрование](../../../cryptography/modules/03-symmetric-encryption/overview.ru.md)

@@ -72,3 +72,4 @@ internet ── DDoS protection ──► WAF ──► application (managed ide
 - [Безопасность Kubernetes](../../../kubernetes/modules/17-security/overview.ru.md)
 - [Безопасность пайплайна](../../../cicd/modules/14-pipeline-security/overview.ru.md)
 - [Облака: управление и стандарты](../16-governance/overview.ru.md)
+- Как работает шифрование данных: [симметричное шифрование](../../../cryptography/modules/03-symmetric-encryption/overview.ru.md)
