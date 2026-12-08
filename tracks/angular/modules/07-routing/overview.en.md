@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, routing, lazy-loading, route-guards]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Routing
@@ -95,3 +95,4 @@ user 2, tab orders
 - [04 · Component interaction](../../modules/04-component-interaction/overview.en.md)
 - [RxJS: higher-order mapping](../../../rxjs/modules/06-higher-order-mapping/overview.en.md)
 - [Angular HTTP](../08-http/overview.en.md)
+- [Angular state management](../11-state-management/overview.en.md)

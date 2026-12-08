@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, context, use-reducer, state-management, hooks]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 # Context и редьюсеры
@@ -79,3 +79,4 @@ function Counter() {
 - [Redux Toolkit](../../libraries/redux/overview.ru.md)
 - [MobX](../../libraries/mobx/overview.ru.md)
 - [Zustand](../../libraries/zustand/overview.ru.md)
+- [Angular: управление состоянием](../../../angular/modules/11-state-management/overview.ru.md)

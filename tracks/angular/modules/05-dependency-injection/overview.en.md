@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, dependency-injection, services]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Dependency injection
@@ -101,3 +101,4 @@ console.log(html(fixture));
 - [DI in .NET](../../../csharp/modules/13-di-config-logging/overview.en.md)
 - [Angular directives and pipes](../06-directives-and-pipes/overview.en.md)
 - [Angular routing](../07-routing/overview.en.md)
+- [Angular state management](../11-state-management/overview.en.md)

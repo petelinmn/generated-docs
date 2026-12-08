@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, signals, reactivity]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Signals
@@ -81,3 +81,4 @@ console.log(total());
 - [Angular dependency injection](../05-dependency-injection/overview.en.md)
 - [Angular forms](../09-forms/overview.en.md)
 - [RxJS in Angular](../10-rxjs-in-angular/overview.en.md)
+- [Angular state management](../11-state-management/overview.en.md)
