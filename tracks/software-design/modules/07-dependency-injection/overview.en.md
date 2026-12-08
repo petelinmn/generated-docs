@@ -117,3 +117,4 @@ All examples were run on C# (.NET 11, `Microsoft.Extensions.DependencyInjection`
 - [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)
 - [Angular dependency injection](../../../angular/modules/05-dependency-injection/overview.en.md)
 - [Angular dynamic components and DI](../../../angular/modules/17-dynamic-components-and-advanced-di/overview.en.md)
+- [Angular architecture](../../../angular/modules/19-architecture/overview.en.md)

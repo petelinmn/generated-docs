@@ -104,3 +104,4 @@ console.log(html(fixture));
 - [Angular state management](../11-state-management/overview.en.md)
 - [Angular testing](../13-testing/overview.en.md)
 - [Angular dynamic components and DI](../17-dynamic-components-and-advanced-di/overview.en.md)
+- [Angular architecture](../19-architecture/overview.en.md)

@@ -95,3 +95,4 @@ jam 4
 - [05 · Внедрение зависимостей](../../modules/05-dependency-injection/overview.ru.md)
 - [07 · Маршрутизация](../../modules/07-routing/overview.ru.md)
 - [Контекст и редьюсеры в React](../../../react/modules/08-context-and-reducers/overview.ru.md)
+- [Angular: архитектура](../19-architecture/overview.ru.md)

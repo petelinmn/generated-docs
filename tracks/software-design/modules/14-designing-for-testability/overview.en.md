@@ -93,3 +93,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
 - [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)
 - [Angular testing](../../../angular/modules/13-testing/overview.en.md)
+- [Angular architecture](../../../angular/modules/19-architecture/overview.en.md)

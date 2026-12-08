@@ -93,3 +93,4 @@ good afternoon
 - [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)
 - [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)
 - [Angular: тестирование](../../../angular/modules/13-testing/overview.ru.md)
+- [Angular: архитектура](../../../angular/modules/19-architecture/overview.ru.md)

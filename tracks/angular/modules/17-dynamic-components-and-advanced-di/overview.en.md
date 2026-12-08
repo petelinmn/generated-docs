@@ -97,3 +97,4 @@ console.log(html(fixture));
 - [15 · Performance](../../modules/15-performance/overview.en.md)
 - [Composition in React](../../../react/modules/02-props-and-composition/overview.en.md)
 - [Dependency injection in design](../../../software-design/modules/07-dependency-injection/overview.en.md)
+- [Angular architecture](../19-architecture/overview.en.md)

@@ -117,3 +117,4 @@ smtp -> a@x.io
 - [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)
 - [Angular: внедрение зависимостей](../../../angular/modules/05-dependency-injection/overview.ru.md)
 - [Angular: динамические компоненты и DI](../../../angular/modules/17-dynamic-components-and-advanced-di/overview.ru.md)
+- [Angular: архитектура](../../../angular/modules/19-architecture/overview.ru.md)

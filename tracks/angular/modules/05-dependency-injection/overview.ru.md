@@ -104,3 +104,4 @@ console.log(html(fixture));
 - [Angular: управление состоянием](../11-state-management/overview.ru.md)
 - [Angular: тестирование](../13-testing/overview.ru.md)
 - [Angular: динамические компоненты и DI](../17-dynamic-components-and-advanced-di/overview.ru.md)
+- [Angular: архитектура](../19-architecture/overview.ru.md)

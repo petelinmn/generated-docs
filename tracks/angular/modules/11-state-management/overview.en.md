@@ -95,3 +95,4 @@ jam 4
 - [05 · Dependency injection](../../modules/05-dependency-injection/overview.en.md)
 - [07 · Routing](../../modules/07-routing/overview.en.md)
 - [Context and reducers in React](../../../react/modules/08-context-and-reducers/overview.en.md)
+- [Angular architecture](../19-architecture/overview.en.md)

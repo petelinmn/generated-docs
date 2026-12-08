@@ -97,3 +97,4 @@ console.log(html(fixture));
 - [15 · Производительность](../../modules/15-performance/overview.ru.md)
 - [Композиция в React](../../../react/modules/02-props-and-composition/overview.ru.md)
 - [Внедрение зависимостей в проектировании](../../../software-design/modules/07-dependency-injection/overview.ru.md)
+- [Angular: архитектура](../19-architecture/overview.ru.md)
