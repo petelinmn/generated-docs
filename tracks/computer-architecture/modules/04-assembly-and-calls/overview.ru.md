@@ -73,5 +73,5 @@ factorial(n=3) -> factorial(n=2) -> factorial(n=1)
 ## Связанные материалы
 
 - Пререквизиты: [03 · Процессор и команды](../03-cpu-and-instructions/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [05 · Иерархия памяти и кеши](../05-memory-hierarchy/overview.ru.md)
 - Рекурсия: [алгоритмы](../../../algorithms/modules/04-recursion-and-binary-search/overview.ru.md)
