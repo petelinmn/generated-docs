@@ -71,5 +71,5 @@ print(number, inodes[number]["data"])
 ## Связанные материалы
 
 - Пререквизиты: [01 · Что делает ОС](../01-os-structure/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [09 · Ввод-вывод и асинхронность](../09-io-and-async/overview.ru.md)
 - Практика: [Linux](../../../linux/overview.ru.md)

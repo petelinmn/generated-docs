@@ -71,5 +71,5 @@ print(number, inodes[number]["data"])
 ## Related materials
 
 - Prerequisites: [01 · What an OS does](../01-os-structure/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [09 · I/O and asynchrony](../09-io-and-async/overview.en.md)
 - Practice: [Linux](../../../linux/overview.en.md)

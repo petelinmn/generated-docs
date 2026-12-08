@@ -89,3 +89,4 @@ elapsed ≈ 0.3s
 - [Recipe: an async scraper](../../recipes/async-scraper/overview.en.md)
 - [Go goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
 - [Rust async and Tokio](../../../rust/modules/13-async-and-tokio/overview.en.md)
+- what the event loop does at OS level: [I/O and asynchrony](../../../operating-systems/modules/09-io-and-async/overview.en.md)

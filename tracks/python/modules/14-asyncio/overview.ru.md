@@ -89,3 +89,4 @@ elapsed ≈ 0.3s
 - [Рецепт: асинхронный скрейпер](../../recipes/async-scraper/overview.ru.md)
 - [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
 - [Async и Tokio в Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md)
+- что делает цикл событий на уровне ОС: [Ввод-вывод и асинхронность](../../../operating-systems/modules/09-io-and-async/overview.ru.md)

@@ -67,3 +67,4 @@ True
 - Пререквизиты: [05 · Кеши](../05-memory-hierarchy/overview.ru.md), [06 · Конвейер](../06-pipelining/overview.ru.md)
 - Дальше: [дорожная карта трека](../../overview.ru.md)
 - Практика: [производительность в Python](../../../python/modules/18-performance/overview.ru.md), [побочные каналы в криптографии](../../../cryptography/modules/11-attacks-and-pitfalls/overview.ru.md)
+- защита на уровне ОС: права и изоляция: [Защита и безопасность ОС](../../../operating-systems/modules/11-security/overview.ru.md)

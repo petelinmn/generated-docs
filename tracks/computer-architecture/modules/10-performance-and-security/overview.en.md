@@ -67,3 +67,4 @@ True
 - Prerequisites: [05 · Caches](../05-memory-hierarchy/overview.en.md), [06 · Pipelining](../06-pipelining/overview.en.md)
 - Next: [the track roadmap](../../overview.en.md)
 - Practice: [Python performance](../../../python/modules/18-performance/overview.en.md), [side channels in cryptography](../../../cryptography/modules/11-attacks-and-pitfalls/overview.en.md)
+- OS-level protection: permissions and isolation: [OS protection and security](../../../operating-systems/modules/11-security/overview.en.md)
