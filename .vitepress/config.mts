@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { localeSearchIndex } from './search.mts'
@@ -126,7 +127,18 @@ export default withMermaid(
       'tracks/**/projects/*/src/**',
     ],
     rewrites,
-    vite: { plugins: [summaryCodeSpans(), localeSearchIndex()] },
+    vite: {
+      plugins: [summaryCodeSpans(), localeSearchIndex()],
+      resolve: {
+        // Render sidebar items in the browser only, see theme/SidebarGroup.vue.
+        alias: [
+          {
+            find: /^.*\/VPSidebarGroup\.vue$/,
+            replacement: fileURLToPath(new URL('./theme/SidebarGroup.vue', import.meta.url)),
+          },
+        ],
+      },
+    },
     markdown: {
       // Same heading ids as on GitHub, so `file.md#anchor` links work both there and on the site.
       anchor: {
