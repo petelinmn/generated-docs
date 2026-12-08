@@ -6,31 +6,58 @@
 
 ## Треки
 
+### Языки
+
 | Трек | О чём |
 |---|---|
 | [C# / .NET](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность |
 | [Python](tracks/python/overview.ru.md) | язык, типизация, asyncio, pytest, FastAPI, работа с данными |
-| [Go](tracks/golang/overview.ru.md) | типы и интерфейсы, ошибки, горутины и каналы, HTTP-сервисы, память и профилирование |
-| [Rust](tracks/rust/overview.ru.md) | владение и заимствование, трейты, ошибки, многопоточность и async, unsafe, производительность |
 | [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер |
 | [TypeScript](tracks/typescript/overview.ru.md) | система типов, дженерики, условные типы, конфигурация, vitest |
+| [Go](tracks/golang/overview.ru.md) | типы и интерфейсы, ошибки, горутины и каналы, HTTP-сервисы, память и профилирование |
+| [Rust](tracks/rust/overview.ru.md) | владение и заимствование, трейты, ошибки, многопоточность и async, unsafe, производительность |
+
+### Фронтенд
+
+| Трек | О чём |
+|---|---|
 | [React](tracks/react/overview.ru.md) | компоненты, JSX, состояние, хуки, производительность, тестирование |
 | [RxJS](tracks/rxjs/overview.ru.md) | потоки и подписки, операторы, комбинирование, Subject, ошибки, тестирование |
 | [Angular](tracks/angular/overview.ru.md) | компоненты, сигналы, DI, маршрутизация, формы, HTTP, SSR, производительность |
-| [Kubernetes](tracks/kubernetes/overview.ru.md) | контейнеры, workload-ы, сеть, Helm, безопасность, GitOps |
-| [Docker](tracks/docker/overview.ru.md) | контейнеры, образы, Dockerfile, тома, сети, Compose, безопасность |
-| [Linux](tracks/linux/overview.ru.md) | shell, права, процессы, bash-скрипты, systemd, сеть, диагностика |
-| [Облака](tracks/cloud/overview.ru.md) | Azure (с соответствиями AWS и GCP): идентичность, вычисления, хранилище, сети, базы, сообщения, IaC, надёжность и стоимость |
-| [CI/CD](tracks/cicd/overview.ru.md) | конвейеры, GitHub Actions, тесты и артефакты, секреты, релизы, стратегии развёртывания, GitOps, безопасность цепочки поставок |
-| [LLM](tracks/llm/overview.ru.md) | как работают LLM, API, tool use, RAG, агенты, MCP, evals |
-| [Claude](tracks/claude/overview.ru.md) | Claude API, Claude Code, tool use, MCP, агенты и production |
-| [RabbitMQ](tracks/rabbitmq/overview.ru.md) | модель AMQP, обменники и очереди, надёжность, кворумные очереди, кластер, безопасность |
-| [Kafka](tracks/kafka/overview.ru.md) | журнал, темы и партиции, группы потребителей, семантика доставки, репликация, Kafka Connect |
-| [OpenSearch](tracks/opensearch/overview.ru.md) | индексы и отображения, анализ текста, поисковые запросы, агрегации, шарды, векторный поиск |
+
+### Данные и сообщения
+
+| Трек | О чём |
+|---|---|
 | [PostgreSQL](tracks/postgresql/overview.ru.md) | реляционная модель, SQL, схема и DDL, индексы, транзакции, репликация, резервное копирование |
 | [Microsoft SQL Server](tracks/mssql/overview.ru.md) | T-SQL, схема и DDL, индексы, транзакции и блокировки, планы запросов, эксплуатация |
-| [Архитектура и system design](tracks/system-design/overview.ru.md) | требования и оценки, масштабирование, кэширование, согласованность, надёжность; примеры на .NET |
+| [OpenSearch](tracks/opensearch/overview.ru.md) | индексы и отображения, анализ текста, поисковые запросы, агрегации, шарды, векторный поиск |
+| [RabbitMQ](tracks/rabbitmq/overview.ru.md) | модель AMQP, обменники и очереди, надёжность, кворумные очереди, кластер, безопасность |
+| [Kafka](tracks/kafka/overview.ru.md) | журнал, темы и партиции, группы потребителей, семантика доставки, репликация, Kafka Connect |
+
+### Инфраструктура и DevOps
+
+| Трек | О чём |
+|---|---|
+| [Linux](tracks/linux/overview.ru.md) | shell, права, процессы, bash-скрипты, systemd, сеть, диагностика |
+| [Docker](tracks/docker/overview.ru.md) | контейнеры, образы, Dockerfile, тома, сети, Compose, безопасность |
+| [Kubernetes](tracks/kubernetes/overview.ru.md) | контейнеры, workload-ы, сеть, Helm, безопасность, GitOps |
+| [CI/CD](tracks/cicd/overview.ru.md) | конвейеры, GitHub Actions, тесты и артефакты, секреты, релизы, стратегии развёртывания, GitOps, безопасность цепочки поставок |
+| [Облака](tracks/cloud/overview.ru.md) | Azure (с соответствиями AWS и GCP): идентичность, вычисления, хранилище, сети, базы, сообщения, IaC, надёжность и стоимость |
+
+### Архитектура
+
+| Трек | О чём |
+|---|---|
 | [Проектирование ПО](tracks/software-design/overview.ru.md) | SOLID, базовые принципы, паттерны GoF, внедрение зависимостей, рефакторинг, архитектурные шаблоны; примеры на C# и Python |
+| [Архитектура и system design](tracks/system-design/overview.ru.md) | требования и оценки, масштабирование, кэширование, согласованность, надёжность; примеры на .NET |
+
+### ИИ
+
+| Трек | О чём |
+|---|---|
+| [LLM](tracks/llm/overview.ru.md) | как работают LLM, API, tool use, RAG, агенты, MCP, evals |
+| [Claude](tracks/claude/overview.ru.md) | Claude API, Claude Code, tool use, MCP, агенты и production |
 
 Новую технологию можно добавить в любой момент: `/learn <технология>` создаст трек по тем же правилам.
 

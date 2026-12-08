@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import { groupTracks } from './groups.mts'
 import { localeSearchIndex } from './search.mts'
 import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
 
@@ -77,7 +78,10 @@ function localeThemeConfig(lang: Lang) {
   for (const t of tracks) sidebar[`/${lang}/tracks/${t}/`] = trackSidebar(t, lang)
   return {
     nav: [
-      { text: lang === 'ru' ? 'Треки' : 'Tracks', items: tracks.map((t) => ({ text: trackTitle(t, lang), link: `/${lang}/tracks/${t}/overview` })) },
+      { text: lang === 'ru' ? 'Треки' : 'Tracks', items: groupTracks(tracks, lang).map((g) => ({
+        text: g.title,
+        items: g.tracks.map((t) => ({ text: trackTitle(t, lang), link: `/${lang}/tracks/${t}/overview` })),
+      })) },
       { text: lang === 'ru' ? 'Прогресс' : 'Progress', link: '/progress' },
     ],
     sidebar,
