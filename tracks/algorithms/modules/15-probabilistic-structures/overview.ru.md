@@ -87,3 +87,4 @@ True
 - Пререквизиты: [03 · Хеш-таблицы](../03-stacks-queues-hash-tables/overview.ru.md)
 - Дальше: [16 · Потоки и паросочетания](../16-flows-and-matching/overview.ru.md)
 - Хеш-функции: [криптографические хеши](../../../cryptography/modules/02-hashes-and-mac/overview.ru.md)
+- Фильтр Блума в индексах пропуска ClickHouse: [Производительность запросов](../../../clickhouse/modules/10-query-performance/overview.ru.md)

@@ -87,3 +87,4 @@ True
 - Prerequisites: [03 · Hash tables](../03-stacks-queues-hash-tables/overview.en.md)
 - Next: [16 · Flows and matching](../16-flows-and-matching/overview.en.md)
 - Hash functions: [cryptographic hashes](../../../cryptography/modules/02-hashes-and-mac/overview.en.md)
+- The Bloom filter in ClickHouse skipping indexes: [Query performance](../../../clickhouse/modules/10-query-performance/overview.en.md)

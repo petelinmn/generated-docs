@@ -84,6 +84,6 @@ SELECT count() AS rows FROM logs;
 ## Связанные материалы
 
 - Пререквизиты: [MergeTree](../03-mergetree-and-primary-key/overview.ru.md), [изменения и удаления](../08-updates-deletes-and-engines/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [10 · Производительность запросов](../10-query-performance/overview.ru.md)
 - [Партиционирование в PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
 - [Жизненный цикл индексов в OpenSearch](../../../opensearch/modules/08-index-lifecycle/overview.ru.md) — ротация индексов решает ту же задачу

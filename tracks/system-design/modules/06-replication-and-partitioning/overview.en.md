@@ -71,3 +71,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [Orleans](../../libraries/orleans/overview.en.md)
 - [Cloud: storage](../../../cloud/modules/04-storage/overview.en.md)
 - [Cloud: databases](../../../cloud/modules/06-databases/overview.en.md)
+- Replication and shards in ClickHouse: [Replication and sharding](../../../clickhouse/modules/11-replication-and-sharding/overview.en.md)

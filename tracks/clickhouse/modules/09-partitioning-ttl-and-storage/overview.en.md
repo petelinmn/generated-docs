@@ -84,6 +84,6 @@ SELECT count() AS rows FROM logs;
 ## Related materials
 
 - Prerequisites: [MergeTree](../03-mergetree-and-primary-key/overview.en.md), [updates and deletes](../08-updates-deletes-and-engines/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [10 · Query performance](../10-query-performance/overview.en.md)
 - [Partitioning in PostgreSQL](../../../postgresql/modules/10-partitioning/overview.en.md)
 - [Index lifecycle in OpenSearch](../../../opensearch/modules/08-index-lifecycle/overview.en.md): index rotation solves the same problem

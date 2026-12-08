@@ -95,3 +95,4 @@ Execution Time: 0.095 ms
 - [PostgreSQL partitioning](../10-partitioning/overview.en.md)
 - [PostgreSQL operations](../14-operations/overview.en.md)
 - [MSSQL: query plans](../../../mssql/modules/09-performance-plans/overview.en.md)
+- Query performance in ClickHouse: [Query performance](../../../clickhouse/modules/10-query-performance/overview.en.md)

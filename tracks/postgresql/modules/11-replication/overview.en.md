@@ -63,3 +63,4 @@ SELECT application_name, state, sync_state FROM pg_stat_replication;
 - The same idea in other tracks: [system design](../../../system-design/modules/06-replication-and-partitioning/overview.en.md), [Kafka](../../../kafka/modules/07-replication-and-availability/overview.en.md), [RabbitMQ](../../../rabbitmq/modules/08-clustering/overview.en.md)
 - [PostgreSQL backups](../12-backups-and-recovery/overview.en.md)
 - [MSSQL: high availability](../../../mssql/modules/11-high-availability/overview.en.md)
+- Replication and sharding in ClickHouse: [Replication and sharding](../../../clickhouse/modules/11-replication-and-sharding/overview.en.md)
