@@ -95,8 +95,10 @@ function listMaterials(track: string, lang: Lang): Material[] {
 
 function materialItem(m: Material, lang: Lang, prefix: string) {
   const number = m.slug.match(/^(\d+[a-z]?)-/)?.[1]
+  // Some tracks already start the title with the module number.
+  const title = number ? m.title.replace(/^\d+[a-z]? · /, '') : m.title
   return {
-    text: number ? `${number} · ${m.title}` : m.title,
+    text: number ? `${number} · ${title}` : title,
     collapsed: true,
     items: m.files.map((f) => ({
       text: f.title,
