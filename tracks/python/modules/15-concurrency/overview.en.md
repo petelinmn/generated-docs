@@ -81,3 +81,4 @@ print(results, f"{time.perf_counter() - start:.1f}s")     # ~0.3, not 1.5
 - Analogues: [C#: concurrency](../../../csharp/modules/18-concurrency/overview.en.md), [C#: synchronization primitives](../../../csharp/modules/18a-synchronization-primitives/overview.en.md), [JavaScript: the event loop and concurrency](../../../javascript/modules/13-event-loop-and-concurrency/overview.en.md)
 - [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [Rust concurrency](../../../rust/modules/12-concurrency/overview.en.md)
+- what is under threads: coherence and memory models: [Multicore and memory models](../../../computer-architecture/modules/08-multicore-and-memory-models/overview.en.md)

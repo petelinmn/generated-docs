@@ -74,5 +74,5 @@ page fault on page 2
 ## Связанные материалы
 
 - Пререквизиты: [05 · Кеши](../05-memory-hierarchy/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [08 · Многоядерность и модели памяти](../08-multicore-and-memory-models/overview.ru.md)
 - Со стороны ОС: [операционные системы](../../../operating-systems/overview.ru.md)
