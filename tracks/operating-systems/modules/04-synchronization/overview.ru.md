@@ -79,5 +79,5 @@ print(results.count(True), account.balance)
 ## Связанные материалы
 
 - Пререквизиты: [02 · Процессы и потоки](../02-processes-and-threads/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [05 · Взаимные блокировки](../05-deadlocks/overview.ru.md)
 - Аппаратная основа: [модели памяти](../../../computer-architecture/modules/08-multicore-and-memory-models/overview.ru.md)

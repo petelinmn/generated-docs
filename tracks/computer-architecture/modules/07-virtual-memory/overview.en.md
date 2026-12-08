@@ -76,3 +76,4 @@ page fault on page 2
 - Prerequisites: [05 · Caches](../05-memory-hierarchy/overview.en.md)
 - Next: [08 · Multicore and memory models](../08-multicore-and-memory-models/overview.en.md)
 - The OS side: [operating systems](../../../operating-systems/overview.en.md)
+- OS policies: replacement, thrashing, mmap: [Virtual memory](../../../operating-systems/modules/07-virtual-memory/overview.en.md)

@@ -76,3 +76,4 @@ page fault on page 2
 - Пререквизиты: [05 · Кеши](../05-memory-hierarchy/overview.ru.md)
 - Дальше: [08 · Многоядерность и модели памяти](../08-multicore-and-memory-models/overview.ru.md)
 - Со стороны ОС: [операционные системы](../../../operating-systems/overview.ru.md)
+- политики ОС: замещение, thrashing, mmap: [Виртуальная память](../../../operating-systems/modules/07-virtual-memory/overview.ru.md)
