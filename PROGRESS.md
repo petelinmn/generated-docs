@@ -592,6 +592,7 @@
 - [ ] 12-monitoring-and-snapshots
 - [ ] 13-ingest-pipelines
 - [ ] 14-kubernetes
+- [ ] 15-elasticsearch
 
 ### Библиотеки и инструменты
 
@@ -608,6 +609,45 @@
 ### Проекты
 
 - [ ] projects/search-service
+
+## clickhouse
+
+### Часть 1. Основы
+
+- [ ] 01-clickhouse-basics
+- [ ] 02-data-types-and-schema
+- [ ] 03-mergetree-and-primary-key
+- [ ] 04-queries-and-aggregations
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-inserting-data
+- [ ] 06-materialized-views-and-projections
+- [ ] 07-joins-and-dictionaries
+- [ ] 08-updates-deletes-and-engines
+- [ ] 09-partitioning-ttl-and-storage
+
+### Часть 3. Темы для опытных
+
+- [ ] 10-query-performance
+- [ ] 11-replication-and-sharding
+- [ ] 12-operations-and-security
+- [ ] 13-integrations
+
+### Библиотеки и инструменты
+
+- [ ] libraries/clickhouse-connect
+- [ ] libraries/clickhouse-driver-dotnet
+- [ ] tools/clickhouse-client
+
+### Рецепты
+
+- [ ] recipes/log-analytics
+- [ ] recipes/product-analytics
+
+### Проекты
+
+- [ ] projects/analytics-service
 
 ## postgresql
 

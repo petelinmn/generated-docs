@@ -60,3 +60,4 @@ Logs, metrics, events. Not for a product catalogue or other mutable data.
 - [Module 12: monitoring and snapshots](../../modules/12-monitoring-and-snapshots/overview.en.md)
 - [Module 13: ingest pipelines](../../modules/13-ingest-pipelines/overview.en.md)
 - [Recipe: log analytics](../../recipes/log-analytics/overview.en.md)
+- ILM and lifecycle in Elasticsearch: [Elasticsearch and how it differs from OpenSearch](../15-elasticsearch/overview.en.md)

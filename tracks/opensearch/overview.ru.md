@@ -5,11 +5,11 @@ track: opensearch
 kind: track
 doc: overview
 slug: opensearch
-tags: [opensearch, search-engine, full-text-search, inverted-index, lucene, aggregations]
+tags: [opensearch, search-engine, full-text-search, inverted-index, lucene, aggregations, elasticsearch]
 versions: "OpenSearch 3.10; Python opensearch-py 3.2"
 default_level: 4
 status: draft
-updated: 2026-11-25
+updated: 2026-12-08
 ---
 
 # OpenSearch
@@ -20,7 +20,7 @@ updated: 2026-11-25
 
 OpenSearch — распределённый поисковый и аналитический движок с открытым кодом на основе библиотеки Apache Lucene. Данные хранятся как JSON-**документы** в **индексах**; текст разбирается **анализаторами** на термы и складывается в **обратный индекс** (inverted index), поэтому полнотекстовый поиск с оценкой релевантности выполняется быстро. Поверх поиска есть **агрегации** для аналитики, векторный поиск и работа с логами. Взаимодействуют с OpenSearch через REST API.
 
-Проект произошёл от Elasticsearch и Kibana (ответвление версии 7.10.2); интерфейс похож, но продукты развиваются независимо, и не всё из документации Elasticsearch применимо. Для аналитики и визуализации есть OpenSearch Dashboards.
+Проект произошёл от Elasticsearch и Kibana (ответвление версии 7.10.2); интерфейс похож, но продукты развиваются независимо, и не всё из документации Elasticsearch применимо (различия разобраны в [модуле 15](modules/15-elasticsearch/overview.ru.md)). Для аналитики и визуализации есть OpenSearch Dashboards.
 
 Это поисковый движок, а не основная база данных: транзакций между документами нет, а данные становятся видны поиску не мгновенно.
 
@@ -74,6 +74,7 @@ docker run -d --name opensearch -p 9200:9200 \
 - [12 · Мониторинг и резервные копии](modules/12-monitoring-and-snapshots/overview.ru.md) — метрики, медленные запросы, снимки (snapshots)
 - [13 · Приём данных](modules/13-ingest-pipelines/overview.ru.md) — ingest-конвейеры, Data Prepper
 - [14 · OpenSearch в Kubernetes](modules/14-kubernetes/overview.ru.md) — оператор, хранилище, обновления
+- [15 · Elasticsearch и отличия от OpenSearch](modules/15-elasticsearch/overview.ru.md) — ES|QL, data streams, векторы, лицензии, перенос
 
 ## Библиотеки и инструменты
 

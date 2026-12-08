@@ -57,3 +57,4 @@ client.search(index="items", body={"query": {"knn": {"v": {
 - [03 · Поисковые запросы](../03-search-queries/overview.ru.md)
 - [06 · Релевантность](../06-relevance-tuning/overview.ru.md)
 - [Рецепт: гибридный поиск](../../recipes/hybrid-search/overview.ru.md)
+- То же в Elasticsearch: [Elasticsearch и отличия от OpenSearch](../15-elasticsearch/overview.ru.md)

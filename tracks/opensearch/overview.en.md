@@ -5,11 +5,11 @@ track: opensearch
 kind: track
 doc: overview
 slug: opensearch
-tags: [opensearch, search-engine, full-text-search, inverted-index, lucene, aggregations]
+tags: [opensearch, search-engine, full-text-search, inverted-index, lucene, aggregations, elasticsearch]
 versions: "OpenSearch 3.10; Python opensearch-py 3.2"
 default_level: 4
 status: draft
-updated: 2026-11-25
+updated: 2026-12-08
 ---
 
 # OpenSearch
@@ -20,7 +20,7 @@ updated: 2026-11-25
 
 OpenSearch is an open-source distributed search and analytics engine built on the Apache Lucene library. Data is stored as JSON **documents** in **indexes**; text is broken into terms by **analyzers** and put into an **inverted index**, so full-text search with relevance scoring is fast. On top of search there are **aggregations** for analytics, vector search and log handling. You talk to OpenSearch through a REST API.
 
-The project descends from Elasticsearch and Kibana (a fork of version 7.10.2); the interface is similar, but the products evolve independently and not everything in Elasticsearch documentation applies. OpenSearch Dashboards provides analytics and visualisation.
+The project descends from Elasticsearch and Kibana (a fork of version 7.10.2); the interface is similar, but the products evolve independently and not everything in Elasticsearch documentation applies (the differences are covered in [module 15](modules/15-elasticsearch/overview.en.md)). OpenSearch Dashboards provides analytics and visualisation.
 
 It is a search engine, not a primary database: there are no transactions across documents and data does not become searchable instantly.
 
@@ -74,6 +74,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [12 · Monitoring and snapshots](modules/12-monitoring-and-snapshots/overview.en.md) — metrics, slow queries, snapshots
 - [13 · Ingestion](modules/13-ingest-pipelines/overview.en.md) — ingest pipelines, Data Prepper
 - [14 · OpenSearch on Kubernetes](modules/14-kubernetes/overview.en.md) — the operator, storage, upgrades
+- [15 · Elasticsearch and how it differs from OpenSearch](modules/15-elasticsearch/overview.en.md) — ES|QL, data streams, vectors, licensing, migration
 
 ## Libraries and tools
 

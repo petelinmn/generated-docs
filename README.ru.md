@@ -45,6 +45,7 @@
 | [OpenSearch](tracks/opensearch/overview.ru.md) | индексы и отображения, анализ текста, поисковые запросы, агрегации, шарды, векторный поиск |
 | [RabbitMQ](tracks/rabbitmq/overview.ru.md) | модель AMQP, обменники и очереди, надёжность, кворумные очереди, кластер, безопасность |
 | [Kafka](tracks/kafka/overview.ru.md) | журнал, темы и партиции, группы потребителей, семантика доставки, репликация, Kafka Connect |
+| [ClickHouse](tracks/clickhouse/overview.ru.md) | колоночная аналитика, типы, MergeTree и первичный ключ, материализованные представления, репликация |
 
 ### Инфраструктура и DevOps
 

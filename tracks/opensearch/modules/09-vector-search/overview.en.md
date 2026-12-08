@@ -57,3 +57,4 @@ Search by meaning, similar items, RAG. If users look up part numbers and exact n
 - [03 · Search queries](../03-search-queries/overview.en.md)
 - [06 · Relevance](../06-relevance-tuning/overview.en.md)
 - [Recipe: hybrid search](../../recipes/hybrid-search/overview.en.md)
+- The same in Elasticsearch: [Elasticsearch and how it differs from OpenSearch](../15-elasticsearch/overview.en.md)

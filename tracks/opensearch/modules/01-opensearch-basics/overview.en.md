@@ -70,3 +70,4 @@ print(client.search(index="products", body={"query": {"match": {"name": "mug"}}}
 - [Library: opensearch-py](../../libraries/opensearch-py/overview.en.md)
 - [Library: OpenSearch.Client for .NET](../../libraries/opensearch-net/overview.en.md)
 - [Tool: OpenSearch Dashboards](../../tools/opensearch-dashboards/overview.en.md)
+- The sibling engine and the differences: [Elasticsearch and how it differs from OpenSearch](../15-elasticsearch/overview.en.md)
