@@ -82,6 +82,7 @@ list
 - Как устроены эти структуры: [стеки, очереди и хеш-таблицы](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md)
 - Очередь с приоритетом поверх списка: [Кучи и очереди с приоритетом](../../../algorithms/modules/07-heaps-and-priority-queues/overview.ru.md)
 - как устроены алгоритмы поиска в строках: [Строковые алгоритмы](../../../algorithms/modules/13-string-algorithms/overview.ru.md)
+- как числа и текст хранятся в битах: [Представление данных](../../../computer-architecture/modules/01-data-representation/overview.ru.md)
 
 ## Источники
 
