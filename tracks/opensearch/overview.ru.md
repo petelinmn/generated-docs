@@ -99,6 +99,7 @@ docker run -d --name opensearch -p 9200:9200 \
 - [Python](../python/overview.ru.md) — язык примеров
 - [Kubernetes](../kubernetes/overview.ru.md) — запуск оператором
 - [Linux](../linux/overview.ru.md) — файловая система, память и диагностика
+- [ClickHouse](../clickhouse/overview.ru.md) — когда нужны агрегации, а не полнотекстовый поиск
 
 ## Источники
 

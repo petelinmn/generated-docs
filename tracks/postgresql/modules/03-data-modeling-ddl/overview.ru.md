@@ -72,6 +72,7 @@ CREATE TABLE orders (
 - [Рецепт: миграции схемы](../../recipes/schema-migrations/overview.ru.md)
 - [Проект: сервис склада](../../projects/inventory-service/overview.ru.md)
 - [SQL Server: моделирование и DDL](../../../mssql/modules/03-data-modeling-ddl/overview.ru.md)
+- Типы и схема в колоночной СУБД: [Типы данных и схема](../../../clickhouse/modules/02-data-types-and-schema/overview.ru.md)
 
 ## Источники
 

@@ -88,6 +88,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Kubernetes](../kubernetes/overview.en.md) — running Kafka with an operator
 - [Linux](../linux/overview.en.md) — the file system, the page cache and diagnostics
 - [C# background jobs](../csharp/recipes/background-jobs/overview.en.md) — consuming work in a .NET service
+- [ClickHouse](../clickhouse/overview.en.md) — columnar analytics over the event stream
 
 ## Sources
 

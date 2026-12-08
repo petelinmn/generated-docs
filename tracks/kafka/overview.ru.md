@@ -88,6 +88,7 @@ Apache Kafka — распределённая платформа потоков�
 - [Kubernetes](../kubernetes/overview.ru.md) — запуск Kafka оператором
 - [Linux](../linux/overview.ru.md) — файловая система, страничный кэш и диагностика
 - [Фоновые задачи в C#](../csharp/recipes/background-jobs/overview.ru.md) — обработка очереди работ в .NET-сервисе
+- [ClickHouse](../clickhouse/overview.ru.md) — колоночная аналитика по потоку событий
 
 ## Источники
 

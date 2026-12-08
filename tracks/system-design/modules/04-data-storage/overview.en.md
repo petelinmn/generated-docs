@@ -67,3 +67,4 @@ SELECT body FROM messages WHERE chat_id = 1 ORDER BY sent_at DESC LIMIT 20;
 - [Query plans in PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.en.md)
 - [Recipe: file storage](../../recipes/file-storage/overview.en.md)
 - The basis of indexes: [search trees](../../../algorithms/modules/06-trees/overview.en.md)
+- A columnar DBMS in practice: [ClickHouse basics](../../../clickhouse/modules/01-clickhouse-basics/overview.en.md)

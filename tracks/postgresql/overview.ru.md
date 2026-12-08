@@ -96,6 +96,7 @@ docker exec -it learn-postgres psql -U postgres -d learn
 - [C# / .NET](../csharp/overview.ru.md) — EF Core и базы данных
 - [Kubernetes](../kubernetes/overview.ru.md) — запуск StatefulSet и операторов
 - [Linux](../linux/overview.ru.md) — процессы, сеть и диагностика
+- [ClickHouse](../clickhouse/overview.ru.md) — колоночная СУБД для отчётов по большим объёмам
 
 ## Источники
 

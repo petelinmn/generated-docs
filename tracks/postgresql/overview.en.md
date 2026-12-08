@@ -96,6 +96,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default de
 - [C# / .NET](../csharp/overview.en.md) — EF Core and databases
 - [Kubernetes](../kubernetes/overview.en.md) — StatefulSets and operators
 - [Linux](../linux/overview.en.md) — processes, networking, and diagnostics
+- [ClickHouse](../clickhouse/overview.en.md) — a columnar DBMS for reports over large volumes
 
 ## Sources
 

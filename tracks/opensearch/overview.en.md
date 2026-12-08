@@ -99,6 +99,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Python](../python/overview.en.md) — the language of the examples
 - [Kubernetes](../kubernetes/overview.en.md) — running with an operator
 - [Linux](../linux/overview.en.md) — the file system, memory and diagnostics
+- [ClickHouse](../clickhouse/overview.en.md) — when you need aggregations rather than full-text search
 
 ## Sources
 

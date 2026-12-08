@@ -95,3 +95,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [MSSQL: indexes](../../../mssql/modules/05-indexes/overview.en.md)
 - [pgvector](../../../llm/libraries/pgvector/overview.en.md) — indexes for vector search
 - How a B-tree works: [search trees](../../../algorithms/modules/06-trees/overview.en.md)
+- A sparse index in a columnar DBMS: [MergeTree and the primary key](../../../clickhouse/modules/03-mergetree-and-primary-key/overview.en.md)

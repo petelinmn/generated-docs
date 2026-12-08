@@ -79,6 +79,7 @@ INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 - [psql](../../tools/psql/overview.en.md)
 - [pgAdmin](../../tools/pgadmin/overview.en.md)
 - [SQL Server basics](../../../mssql/modules/01-mssql-basics/overview.en.md)
+- A columnar alternative for analytics: [ClickHouse basics](../../../clickhouse/modules/01-clickhouse-basics/overview.en.md)
 
 ## Sources
 

@@ -67,3 +67,4 @@ SELECT body FROM messages WHERE chat_id = 1 ORDER BY sent_at DESC LIMIT 20;
 - [Планы запросов в PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.ru.md)
 - [Рецепт: файловое хранилище](../../recipes/file-storage/overview.ru.md)
 - Основа индексов: [деревья поиска](../../../algorithms/modules/06-trees/overview.ru.md)
+- Колоночная СУБД на практике: [Основы ClickHouse](../../../clickhouse/modules/01-clickhouse-basics/overview.ru.md)

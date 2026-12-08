@@ -72,6 +72,7 @@ CREATE TABLE orders (
 - [Recipe: schema migrations](../../recipes/schema-migrations/overview.en.md)
 - [Project: inventory service](../../projects/inventory-service/overview.en.md)
 - [SQL Server modeling and DDL](../../../mssql/modules/03-data-modeling-ddl/overview.en.md)
+- Types and schema in a columnar DBMS: [Data types and schema](../../../clickhouse/modules/02-data-types-and-schema/overview.en.md)
 
 ## Sources
 
