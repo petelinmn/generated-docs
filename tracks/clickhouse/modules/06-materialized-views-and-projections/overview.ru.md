@@ -88,6 +88,6 @@ ORDER BY site;
 ## Связанные материалы
 
 - Пререквизиты: [запросы и агрегации](../04-queries-and-aggregations/overview.ru.md), [загрузка данных](../05-inserting-data/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [07 · Соединения и словари](../07-joins-and-dictionaries/overview.ru.md)
 - [Представления в PostgreSQL](../../../postgresql/modules/07-views-functions/overview.ru.md) — обновление по команде
 - [Event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md) — модели чтения из потока событий

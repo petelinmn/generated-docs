@@ -71,3 +71,4 @@ fresh("ret", retention_ms=4000, segment_ms=1500)   # topic with a 4 s retention
 - [Секционирование PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
 - [Модуль 12: потоковая обработка](../../modules/12-stream-processing/overview.ru.md)
 - [Модуль 13: внутреннее устройство](../../modules/13-internals/overview.ru.md)
+- ReplacingMergeTree в ClickHouse — аналог compaction: [Изменение данных и движки семейства MergeTree](../../../clickhouse/modules/08-updates-deletes-and-engines/overview.ru.md)

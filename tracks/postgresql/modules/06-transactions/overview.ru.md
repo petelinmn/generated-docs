@@ -84,3 +84,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [Проект: сервис склада](../../projects/inventory-service/overview.ru.md)
 - [MSSQL: транзакции и блокировки](../../../mssql/modules/06-transactions/overview.ru.md)
 - [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)
+- Изменение данных в ClickHouse: [Изменение данных и движки семейства MergeTree](../../../clickhouse/modules/08-updates-deletes-and-engines/overview.ru.md)

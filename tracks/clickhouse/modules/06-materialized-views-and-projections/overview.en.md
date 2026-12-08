@@ -88,6 +88,6 @@ ORDER BY site;
 ## Related materials
 
 - Prerequisites: [queries and aggregations](../04-queries-and-aggregations/overview.en.md), [loading data](../05-inserting-data/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [07 · Joins and dictionaries](../07-joins-and-dictionaries/overview.en.md)
 - [Views in PostgreSQL](../../../postgresql/modules/07-views-functions/overview.en.md), refreshed on command
 - [Event sourcing and CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md): read models built from an event stream

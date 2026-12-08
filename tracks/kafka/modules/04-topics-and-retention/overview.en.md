@@ -71,3 +71,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker with accelerated 
 - [PostgreSQL partitioning](../../../postgresql/modules/10-partitioning/overview.en.md)
 - [Module 12: stream processing](../../modules/12-stream-processing/overview.en.md)
 - [Module 13: internals](../../modules/13-internals/overview.en.md)
+- ReplacingMergeTree in ClickHouse, an analogue of compaction: [Changing data and MergeTree engines](../../../clickhouse/modules/08-updates-deletes-and-engines/overview.en.md)

@@ -84,3 +84,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [Project: inventory service](../../projects/inventory-service/overview.en.md)
 - [MSSQL: transactions and locking](../../../mssql/modules/06-transactions/overview.en.md)
 - [Go databases](../../../golang/modules/13-databases/overview.en.md)
+- Changing data in ClickHouse: [Changing data and MergeTree engines](../../../clickhouse/modules/08-updates-deletes-and-engines/overview.en.md)
