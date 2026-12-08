@@ -62,6 +62,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Architecture and system design](../system-design/overview.en.md) — load balancing, caching and reliability at system level
 - [Linux](../linux/overview.en.md) — networking tools and configuration
 - [Kubernetes](../kubernetes/overview.en.md) — cluster networking uses the same protocols
+- [TLS in practice](../cryptography/modules/09-tls/overview.en.md)
 
 ## Sources
 

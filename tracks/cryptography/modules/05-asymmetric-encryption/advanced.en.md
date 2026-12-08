@@ -41,7 +41,7 @@ P-256:    91
 X25519:   44
 ```
 
-All three give roughly 128 bits of strength. Curve keys have no "encrypt" method: they are used to agree on a [shared secret](../../overview.en.md) (ECDH) or to sign.
+All three give roughly 128 bits of strength. Curve keys have no "encrypt" method: they are used to agree on a [shared secret](../07-key-exchange/overview.en.md) (ECDH) or to sign.
 
 ## Hybrid encryption
 

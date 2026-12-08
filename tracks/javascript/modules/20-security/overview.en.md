@@ -92,3 +92,4 @@ console.log(good.map((r) => r.name));
 - [Angular security](../../../angular/modules/18-security/overview.en.md)
 - Signatures and integrity: [hash functions and HMAC](../../../cryptography/modules/02-hashes-and-mac/overview.en.md)
 - How signed tokens are verified: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)
+- Mistakes around cryptography: [attacks and common mistakes](../../../cryptography/modules/11-attacks-and-pitfalls/overview.en.md)

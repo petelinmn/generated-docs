@@ -78,3 +78,4 @@ User deploy may run the following commands on c6761c18b661:
 - [Рецепт: hardening SSH](../../recipes/ssh-hardening/overview.ru.md)
 - Теория: [основы криптографии](../../../cryptography/modules/01-crypto-basics/overview.ru.md)
 - Что стоит за SSH-ключами: [асимметричная криптография](../../../cryptography/modules/05-asymmetric-encryption/overview.ru.md)
+- Сертификаты: [PKI и сертификаты](../../../cryptography/modules/08-pki-and-certificates/overview.ru.md)

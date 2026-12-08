@@ -56,7 +56,7 @@ b'session key'
 - ✅ Sending a secret to someone you share no key with.
 - ✅ Encryption towards a recipient: backups, files, messages (through HPKE).
 - ❌ Encrypting large data directly.
-- ❌ Your own scheme where [TLS](../../overview.en.md) fits.
+- ❌ Your own scheme where [TLS](../09-tls/overview.en.md) fits.
 
 ## Levels of this material
 

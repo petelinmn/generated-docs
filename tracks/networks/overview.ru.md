@@ -62,6 +62,7 @@ updated: 2026-12-08
 - [Архитектура и system design](../system-design/overview.ru.md) — балансировка, кеширование и надёжность на уровне системы
 - [Linux](../linux/overview.ru.md) — сетевые инструменты и настройка
 - [Kubernetes](../kubernetes/overview.ru.md) — сеть кластера строится на тех же протоколах
+- [TLS на практике](../cryptography/modules/09-tls/overview.ru.md)
 
 ## Источники
 

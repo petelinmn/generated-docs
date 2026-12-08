@@ -59,6 +59,7 @@ updated: 2026-12-08
 
 - [Алгоритмы и структуры данных](../algorithms/overview.ru.md) — применение: оценки сложности и графовые алгоритмы
 - [Компиляторы](../compilers/overview.ru.md) — автоматы и грамматики на практике
+- [Постквантовая криптография](../cryptography/modules/12-post-quantum/overview.ru.md)
 
 ## Источники
 

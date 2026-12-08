@@ -66,3 +66,4 @@ public static bool CanRead(User user, Document document) =>
 - [Cloud: security](../../../cloud/modules/14-security/overview.en.md)
 - The basics under these decisions: [cryptography and threat model](../../../cryptography/modules/01-crypto-basics/overview.en.md)
 - How to store passwords: [Argon2id and salt](../../../cryptography/modules/04-password-storage/overview.en.md)
+- Protecting connections: [TLS in practice](../../../cryptography/modules/09-tls/overview.en.md)

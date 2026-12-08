@@ -73,3 +73,4 @@ internet ── DDoS protection ──► WAF ──► application (managed ide
 - [Pipeline security](../../../cicd/modules/14-pipeline-security/overview.en.md)
 - [Cloud: governance](../16-governance/overview.en.md)
 - How data encryption works: [symmetric encryption](../../../cryptography/modules/03-symmetric-encryption/overview.en.md)
+- How key management works: [key management](../../../cryptography/modules/10-key-management/overview.en.md)

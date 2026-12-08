@@ -92,3 +92,4 @@ console.log(good.map((r) => r.name));
 - [Angular: безопасность](../../../angular/modules/18-security/overview.ru.md)
 - Подписи и целостность: [хеш-функции и HMAC](../../../cryptography/modules/02-hashes-and-mac/overview.ru.md)
 - Как проверяются подписанные токены: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)
+- Ошибки вокруг криптографии: [атаки и типичные ошибки](../../../cryptography/modules/11-attacks-and-pitfalls/overview.ru.md)

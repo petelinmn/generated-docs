@@ -44,7 +44,7 @@ Points of a curve over a finite field can be added. The private key is a number 
 
 ### The quantum threat
 
-Shor's algorithm on a large enough quantum computer solves both problems. The replacement is post-quantum schemes, for example ML-KEM (FIPS 203); a topic of the [roadmap](../../overview.en.md).
+Shor's algorithm on a large enough quantum computer solves both problems. The replacement is post-quantum schemes, for example ML-KEM (FIPS 203); see [post-quantum cryptography](../12-post-quantum/overview.en.md).
 
 ## Reference
 

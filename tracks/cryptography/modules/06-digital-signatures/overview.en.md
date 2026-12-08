@@ -75,5 +75,5 @@ tampered
 ## Related materials
 
 - Prerequisites: [02 · Hash functions and MAC](../02-hashes-and-mac/overview.en.md), [05 · Public-key cryptography](../05-asymmetric-encryption/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [07 · Key exchange](../07-key-exchange/overview.en.md)
 - Signing artifacts: [pipeline security](../../../cicd/modules/14-pipeline-security/overview.en.md), [Docker security](../../../docker/modules/13-security-deep-dive/overview.en.md)

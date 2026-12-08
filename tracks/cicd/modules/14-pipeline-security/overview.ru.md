@@ -82,3 +82,4 @@ Job `vulnerable` выполнит команды из заголовка PR, `sa
 - [Preview-окружение для pull request](../../recipes/preview-environments/overview.ru.md)
 - [Облака: безопасность](../../../cloud/modules/14-security/overview.ru.md)
 - Как работает подпись артефактов: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)
+- Секреты и ключи: [управление ключами](../../../cryptography/modules/10-key-management/overview.ru.md)
