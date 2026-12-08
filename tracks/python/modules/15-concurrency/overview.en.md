@@ -82,3 +82,5 @@ print(results, f"{time.perf_counter() - start:.1f}s")     # ~0.3, not 1.5
 - [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [Rust concurrency](../../../rust/modules/12-concurrency/overview.en.md)
 - what is under threads: coherence and memory models: [Multicore and memory models](../../../computer-architecture/modules/08-multicore-and-memory-models/overview.en.md)
+- how the OS implements processes and threads: [Processes and threads](../../../operating-systems/modules/02-processes-and-threads/overview.en.md)
+- mutexes, semaphores and condition variables: [Synchronization](../../../operating-systems/modules/04-synchronization/overview.en.md)

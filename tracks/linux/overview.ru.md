@@ -90,6 +90,7 @@ Linux — ядро операционной системы с открытым �
 - [Kubernetes](../kubernetes/overview.ru.md) — следующий шаг: модули 01–06 этого трека нужны для Kubernetes
 - [CI/CD](../cicd/overview.ru.md) — shell и bash-скрипты в шагах конвейера
 - [Операционные системы](../operating-systems/overview.ru.md) — принципы, стоящие за инструментами Linux
+- как устроено то, чем вы пользуетесь в командной строке: [Что делает операционная система](../operating-systems/modules/01-os-structure/overview.ru.md)
 
 ## Источники
 

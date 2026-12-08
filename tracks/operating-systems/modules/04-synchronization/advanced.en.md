@@ -1,0 +1,148 @@
+---
+title: "Synchronization: advanced"
+lang: en
+track: operating-systems
+kind: module
+doc: advanced
+slug: 04-synchronization
+part: 1
+tags: [computer-science, operating-systems, mutex, semaphore, condition-variable, producer-consumer]
+versions: "Python 3.15"
+status: draft
+updated: 2026-12-08
+---
+
+# Synchronization: advanced
+
+🌐 [Русский](advanced.ru.md) · **English**
+
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## Condition variables
+
+`wait` atomically releases the lock and sleeps. After waking the condition is rechecked: it may already have changed.
+
+```python
+import threading
+from collections import deque
+
+class BoundedBuffer:
+    def __init__(self, size):
+        self.items, self.size = deque(), size
+        lock = threading.Lock()
+        self.not_full = threading.Condition(lock)
+        self.not_empty = threading.Condition(lock)
+
+    def put(self, item):
+        with self.not_full:
+            while len(self.items) == self.size:      # while, not if
+                self.not_full.wait()
+            self.items.append(item)
+            self.not_empty.notify()
+
+    def get(self):
+        with self.not_empty:
+            while not self.items:
+                self.not_empty.wait()
+            item = self.items.popleft()
+            self.not_full.notify()
+            return item
+
+buffer, consumed = BoundedBuffer(2), []
+producer = threading.Thread(target=lambda: [buffer.put(i) for i in range(6)])
+consumer = threading.Thread(target=lambda: [consumed.append(buffer.get()) for _ in range(6)])
+producer.start(); consumer.start(); producer.join(); consumer.join()
+print(consumed)
+```
+
+```text
+[0, 1, 2, 3, 4, 5]
+```
+
+## Barrier
+
+```python
+import threading
+
+barrier = threading.Barrier(3)
+log, guard = [], threading.Lock()
+
+def phase(name):
+    with guard:
+        log.append("load")
+    barrier.wait()                    # nobody starts phase 2 until all finished phase 1
+    with guard:
+        log.append("merge")
+
+threads = [threading.Thread(target=phase, args=(n,)) for n in "abc"]
+for t in threads: t.start()
+for t in threads: t.join()
+print(log)
+```
+
+```text
+['load', 'load', 'load', 'merge', 'merge', 'merge']
+```
+
+## Readers and writers
+
+Readers may enter together, a writer only alone. The simplest version prefers readers.
+
+```python
+import threading
+
+class ReadWriteLock:
+    def __init__(self):
+        self.readers = 0
+        self.guard = threading.Lock()
+        self.resource = threading.Lock()
+
+    def acquire_read(self):
+        with self.guard:
+            self.readers += 1
+            if self.readers == 1:
+                self.resource.acquire()          # the first reader blocks writers
+
+    def release_read(self):
+        with self.guard:
+            self.readers -= 1
+            if self.readers == 0:
+                self.resource.release()
+
+rw = ReadWriteLock()
+rw.acquire_read(); rw.acquire_read()
+print(rw.resource.locked(), rw.readers)
+rw.release_read(); rw.release_read()
+print(rw.resource.locked(), rw.readers)
+```
+
+```text
+True 2
+False 0
+```
+
+## Best practices
+
+- Document which lock protects which data.
+- Prefer queues and futures over hand-written conditions.
+- Use timeouts where hanging is possible.
+
+## Common mistakes
+
+- ❌ `if` instead of `while` around `wait` → ✅ `while` or `wait_for`.
+- ❌ `notify` one while waiters have different conditions → ✅ separate conditions or `notify_all`.
+
+## Comparison with other tracks
+
+C# counterparts: `lock`, `SemaphoreSlim`, `Monitor.Wait/Pulse`, `Channel<T>`.
+
+## Related materials
+
+- Next: [expert theory](expert.en.md)
+- [Message queues](../../../rabbitmq/overview.en.md)
+
+## Sources
+
+- [Python: threading — Condition objects](https://docs.python.org/3/library/threading.html#condition-objects)
+- [OSTEP: Condition Variables](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf)
+- [OSTEP: Semaphores](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf)

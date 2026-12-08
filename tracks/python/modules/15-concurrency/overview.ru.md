@@ -82,3 +82,5 @@ print(results, f"{time.perf_counter() - start:.1f}s")     # ~0.3, not 1.5
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
 - [Многопоточность в Rust](../../../rust/modules/12-concurrency/overview.ru.md)
 - что под потоками: когерентность и модели памяти: [Многоядерность и модели памяти](../../../computer-architecture/modules/08-multicore-and-memory-models/overview.ru.md)
+- как ОС устроила процессы и потоки: [Процессы и потоки](../../../operating-systems/modules/02-processes-and-threads/overview.ru.md)
+- мьютексы, семафоры и условные переменные: [Синхронизация](../../../operating-systems/modules/04-synchronization/overview.ru.md)
