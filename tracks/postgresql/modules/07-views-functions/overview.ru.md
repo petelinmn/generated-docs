@@ -82,3 +82,4 @@ SELECT price_with_tax(10), price_with_tax(10, rate => 0.1);   -- 12.00 | 11.00
 - Место хранимой логики в проекте: [архитектурные стили](../../../system-design/modules/11-architecture-styles/overview.ru.md)
 - [Безопасность PostgreSQL](../13-security/overview.ru.md)
 - [MSSQL: процедуры и триггеры](../../../mssql/modules/07-programmability/overview.ru.md)
+- Инкрементальные представления в ClickHouse: [Материализованные представления и проекции](../../../clickhouse/modules/06-materialized-views-and-projections/overview.ru.md)

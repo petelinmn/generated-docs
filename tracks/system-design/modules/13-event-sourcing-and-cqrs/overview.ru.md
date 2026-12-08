@@ -63,3 +63,4 @@ Account account = Account.Replay([new Deposited(100), new Withdrawn(30)]); // ba
 - [Redux Toolkit](../../../react/libraries/redux/overview.ru.md)
 - Проектирование ПО: [11 · Предметно-ориентированное проектирование](../../../software-design/modules/11-domain-driven-design/overview.ru.md)
 - [Orleans](../../libraries/orleans/overview.ru.md)
+- Модели чтения на материализованных представлениях: [Материализованные представления и проекции](../../../clickhouse/modules/06-materialized-views-and-projections/overview.ru.md)

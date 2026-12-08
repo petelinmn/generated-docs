@@ -82,3 +82,4 @@ SELECT price_with_tax(10), price_with_tax(10, rate => 0.1);   -- 12.00 | 11.00
 - Where stored logic fits in a design: [architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
 - [PostgreSQL security](../13-security/overview.en.md)
 - [MSSQL: procedures and triggers](../../../mssql/modules/07-programmability/overview.en.md)
+- Incremental views in ClickHouse: [Materialized views and projections](../../../clickhouse/modules/06-materialized-views-and-projections/overview.en.md)

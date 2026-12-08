@@ -77,6 +77,6 @@ FROM (EXPLAIN ESTIMATE SELECT sum(v) FROM by_site WHERE site = 'shop' AND user_i
 ## Related materials
 
 - Prerequisites: [ClickHouse basics](../01-clickhouse-basics/overview.en.md), [data types](../02-data-types-and-schema/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [04 · Queries and aggregations](../04-queries-and-aggregations/overview.en.md)
 - [PostgreSQL indexes](../../../postgresql/modules/05-indexes/overview.en.md): a dense B-tree versus a sparse index
 - [Binary search](../../../algorithms/modules/04-recursion-and-binary-search/overview.en.md), which is how marks are searched

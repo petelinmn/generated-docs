@@ -76,6 +76,7 @@ ORDER BY total DESC;
 - [06 · Transactions](../06-transactions/overview.en.md)
 - [psycopg: Python driver](../../libraries/psycopg/overview.en.md)
 - [SQL Server T-SQL queries](../../../mssql/modules/02-tsql-queries/overview.en.md)
+- Analytical SQL extensions in ClickHouse: [Queries and aggregations](../../../clickhouse/modules/04-queries-and-aggregations/overview.en.md)
 
 ## Sources
 

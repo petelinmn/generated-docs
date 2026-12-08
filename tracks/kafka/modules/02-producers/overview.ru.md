@@ -70,3 +70,4 @@ p.flush()
 - Аналоги в других треках: [RabbitMQ: надёжность и подтверждения издателя](../../../rabbitmq/modules/05-reliability/overview.ru.md)
 - [10 · Производительность](../10-performance/overview.ru.md) — пакеты, `linger.ms`, сжатие
 - [Библиотека confluent-kafka](../../libraries/confluent-kafka/overview.ru.md)
+- Пакетирование на стороне приёмника: ClickHouse: [Загрузка данных](../../../clickhouse/modules/05-inserting-data/overview.ru.md)

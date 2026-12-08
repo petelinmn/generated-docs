@@ -70,3 +70,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - Analogues in other tracks: [RabbitMQ: reliability and publisher confirms](../../../rabbitmq/modules/05-reliability/overview.en.md)
 - [10 · Performance](../10-performance/overview.en.md) — batches, `linger.ms`, compression
 - [Library: confluent-kafka](../../libraries/confluent-kafka/overview.en.md)
+- Batching on the receiving side: ClickHouse: [Loading data](../../../clickhouse/modules/05-inserting-data/overview.en.md)

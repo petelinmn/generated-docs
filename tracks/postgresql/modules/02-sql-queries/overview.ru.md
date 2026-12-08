@@ -76,6 +76,7 @@ ORDER BY total DESC;
 - [06 · Транзакции](../06-transactions/overview.ru.md)
 - [psycopg: драйвер Python](../../libraries/psycopg/overview.ru.md)
 - [SQL Server: запросы T-SQL](../../../mssql/modules/02-tsql-queries/overview.ru.md)
+- Аналитические расширения SQL в ClickHouse: [Запросы и агрегации](../../../clickhouse/modules/04-queries-and-aggregations/overview.ru.md)
 
 ## Источники
 

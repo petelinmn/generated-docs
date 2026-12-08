@@ -77,6 +77,6 @@ FROM (EXPLAIN ESTIMATE SELECT sum(v) FROM by_site WHERE site = 'shop' AND user_i
 ## Связанные материалы
 
 - Пререквизиты: [основы ClickHouse](../01-clickhouse-basics/overview.ru.md), [типы данных](../02-data-types-and-schema/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [04 · Запросы и агрегации](../04-queries-and-aggregations/overview.ru.md)
 - [Индексы PostgreSQL](../../../postgresql/modules/05-indexes/overview.ru.md) — плотный B-дерево против разреженного индекса
 - [Двоичный поиск](../../../algorithms/modules/04-recursion-and-binary-search/overview.ru.md) — так ищут по меткам

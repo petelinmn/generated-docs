@@ -60,3 +60,4 @@ Catalog facets, dashboards, log statistics. For exact financial reports keep in 
 - [06 · Relevance](../06-relevance-tuning/overview.en.md)
 - [Tool: OpenSearch Dashboards](../../tools/opensearch-dashboards/overview.en.md)
 - [Recipe: log analytics](../../recipes/log-analytics/overview.en.md)
+- Aggregations in a columnar DBMS: [Queries and aggregations](../../../clickhouse/modules/04-queries-and-aggregations/overview.en.md)

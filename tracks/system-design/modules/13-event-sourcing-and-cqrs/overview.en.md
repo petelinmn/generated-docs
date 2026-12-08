@@ -63,3 +63,4 @@ Account account = Account.Replay([new Deposited(100), new Withdrawn(30)]); // ba
 - [Redux Toolkit](../../../react/libraries/redux/overview.en.md)
 - Software design: [11 · Domain-driven design](../../../software-design/modules/11-domain-driven-design/overview.en.md)
 - [Orleans](../../libraries/orleans/overview.en.md)
+- Read models on materialized views: [Materialized views and projections](../../../clickhouse/modules/06-materialized-views-and-projections/overview.en.md)
