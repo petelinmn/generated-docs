@@ -91,3 +91,4 @@ console.log(good.map((r) => r.name));
 - [17 · Browser: DOM and events](../17-browser-dom-and-events/overview.en.md)
 - [Angular security](../../../angular/modules/18-security/overview.en.md)
 - Signatures and integrity: [hash functions and HMAC](../../../cryptography/modules/02-hashes-and-mac/overview.en.md)
+- How signed tokens are verified: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)

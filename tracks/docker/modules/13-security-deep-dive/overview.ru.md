@@ -74,3 +74,4 @@ Seccomp:	2
 - Дальше: [14](../14-troubleshooting/overview.ru.md), [15](../15-multi-platform-and-supply-chain/overview.ru.md)
 - Основа: [Linux: пользователи и группы](../../../linux/modules/08-users-and-groups/overview.ru.md)
 - Безопасность CI: [CI/CD: безопасность конвейера](../../../cicd/modules/14-pipeline-security/overview.ru.md)
+- Как работает подпись образов: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)

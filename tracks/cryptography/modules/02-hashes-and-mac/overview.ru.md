@@ -56,7 +56,7 @@ False
 
 - ✅ SHA-256 — проверка целостности файла по отпечатку из доверенного источника.
 - ✅ HMAC — подпись вебхуков, cookie, ссылок.
-- ❌ Быстрый хеш для паролей: нужны Argon2id, scrypt или PBKDF2.
+- ❌ Быстрый хеш для паролей: нужны [Argon2id, scrypt или PBKDF2](../04-password-storage/overview.ru.md).
 - ❌ `hash(key + message)` вместо HMAC.
 
 ## Уровни материала

@@ -72,5 +72,5 @@ print(len(sealed), box.decrypt(nonce, sealed, b"user=42"))
 ## Связанные материалы
 
 - Пререквизиты: [01 · Основы криптографии](../01-crypto-basics/overview.ru.md), [02 · Хеш-функции и MAC](../02-hashes-and-mac/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [04 · Хранение паролей и вывод ключей](../04-password-storage/overview.ru.md)
 - Шифрование в инфраструктуре: [безопасность в облаке](../../../cloud/modules/14-security/overview.ru.md), [безопасность PostgreSQL](../../../postgresql/modules/13-security/overview.ru.md)

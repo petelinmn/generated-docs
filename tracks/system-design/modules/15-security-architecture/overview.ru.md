@@ -65,3 +65,4 @@ public static bool CanRead(User user, Document document) =>
 - Безопасность CI/CD: [CI/CD: безопасность конвейера](../../../cicd/modules/14-pipeline-security/overview.ru.md)
 - [Облака: безопасность](../../../cloud/modules/14-security/overview.ru.md)
 - Основы под этими решениями: [криптография и модель угроз](../../../cryptography/modules/01-crypto-basics/overview.ru.md)
+- Как хранить пароли: [Argon2id и соль](../../../cryptography/modules/04-password-storage/overview.ru.md)

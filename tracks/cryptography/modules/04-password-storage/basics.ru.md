@@ -1,0 +1,117 @@
+---
+title: "Хранение паролей: базовая теория"
+lang: ru
+track: cryptography
+kind: module
+doc: basics
+slug: 04-password-storage
+part: 1
+tags: [security, cryptography, password-hashing, argon2, scrypt, pbkdf2, hkdf]
+versions: "Python 3.15, cryptography 51"
+status: draft
+updated: 2026-12-08
+---
+
+# Хранение паролей: базовая теория
+
+🌐 **Русский** · [English](basics.en.md)
+
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Пререквизиты:** [хеш-функции](../02-hashes-and-mac/basics.ru.md) · **Время:** ~1 ч
+
+## Зачем это нужно
+
+Базы данных утекают. Если пароли лежат открыто, расшифровываются ключом с того же сервера или хешированы быстрой функцией, атакующий получит их почти сразу.
+
+## Соль
+
+Без соли одинаковые пароли дают одинаковые хеши, и один перебор вскрывает всех.
+
+```python
+import hashlib
+import os
+
+print(hashlib.sha256(b"qwerty").digest() == hashlib.sha256(b"qwerty").digest())
+print(hashlib.sha256(os.urandom(16) + b"qwerty").digest() == hashlib.sha256(os.urandom(16) + b"qwerty").digest())
+```
+
+```text
+True
+False
+```
+
+Соль решает проблему повторов, но не скорости: поэтому нужна медленная функция.
+
+## scrypt и PBKDF2 из стандартной библиотеки
+
+```python
+import hashlib
+import hmac
+import os
+
+def hash_password(password):
+    salt = os.urandom(16)
+    digest = hashlib.scrypt(password.encode(), salt=salt, n=2**17, r=8, p=1, maxmem=2**28, dklen=32)
+    return salt, digest
+
+def check(password, salt, digest):
+    candidate = hashlib.scrypt(password.encode(), salt=salt, n=2**17, r=8, p=1, maxmem=2**28, dklen=32)
+    return hmac.compare_digest(candidate, digest)
+
+salt, digest = hash_password("correct horse")
+print(check("correct horse", salt, digest), check("wrong", salt, digest))
+```
+
+```text
+True False
+```
+
+```python
+import hashlib
+import os
+
+salt = os.urandom(16)
+key = hashlib.pbkdf2_hmac("sha256", b"correct horse", salt, 600_000)
+print(len(key))
+```
+
+```text
+32
+```
+
+## Argon2id
+
+Победитель конкурса Password Hashing Competition и первый выбор сегодня. В `cryptography` результат кодируется строкой, в которой уже есть алгоритм, параметры и соль:
+
+```python
+import os
+from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
+
+record = Argon2id(salt=os.urandom(16), length=32, iterations=2,
+                  lanes=1, memory_cost=19456).derive_phc_encoded(b"pw")
+print(record.startswith("$argon2id$v=19$m=19456,t=2,p=1$"), record.count("$"))
+```
+
+```text
+True 5
+```
+
+`memory_cost` задаётся в КиБ.
+
+## Ошибки новичка
+
+- ❌ Хранить пароли шифрованными → ✅ их не нужно восстанавливать, только проверять.
+- ❌ Одна соль на всех → ✅ новая на каждый пароль.
+- ❌ Присылать пользователю его старый пароль → ✅ только ссылку сброса.
+
+## Связанные материалы
+
+- [Безопасность в system design](../../../system-design/modules/15-security-architecture/overview.ru.md)
+- Дальше: [продвинутая теория](advanced.ru.md)
+
+## Источники
+
+- [OWASP: Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [Python: hashlib.scrypt](https://docs.python.org/3/library/hashlib.html#hashlib.scrypt)
+- [cryptography: Key derivation functions](https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/)

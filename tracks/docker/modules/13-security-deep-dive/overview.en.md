@@ -74,3 +74,4 @@ Details are in the [basic theory](basics.en.md).
 - Next: [14](../14-troubleshooting/overview.en.md), [15](../15-multi-platform-and-supply-chain/overview.en.md)
 - Foundation: [Linux: users and groups](../../../linux/modules/08-users-and-groups/overview.en.md)
 - CI security: [CI/CD: pipeline security](../../../cicd/modules/14-pipeline-security/overview.en.md)
+- How image signing works: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)

@@ -81,3 +81,4 @@ It is always needed when the pipeline has anything valuable: secrets, write acce
 - [actionlint](../../tools/actionlint/overview.en.md)
 - [Preview environments for pull requests](../../recipes/preview-environments/overview.en.md)
 - [Cloud: security](../../../cloud/modules/14-security/overview.en.md)
+- How artifact signing works: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)

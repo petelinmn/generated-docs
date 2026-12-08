@@ -81,3 +81,4 @@ Job `vulnerable` выполнит команды из заголовка PR, `sa
 - [actionlint](../../tools/actionlint/overview.ru.md)
 - [Preview-окружение для pull request](../../recipes/preview-environments/overview.ru.md)
 - [Облака: безопасность](../../../cloud/modules/14-security/overview.ru.md)
+- Как работает подпись артефактов: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)

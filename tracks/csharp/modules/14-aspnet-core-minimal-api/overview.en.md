@@ -80,3 +80,4 @@ app.Run();
 Analogue in JavaScript: [Fastify](../../../javascript/libraries/fastify/overview.en.md)
 - [Go HTTP services](../../../golang/modules/12-http-services/overview.en.md)
 - [Rust web services](../../../rust/modules/15-web-services/overview.en.md)
+- If the API stores passwords: [password storage](../../../cryptography/modules/04-password-storage/overview.en.md)

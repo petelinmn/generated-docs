@@ -88,3 +88,4 @@ wget: download timed out
 - Аналог в Docker: [Docker · 08 Оптимизация и безопасность образов](../../../docker/modules/08-image-optimization-and-security/overview.ru.md)
 - [Trivy](../../tools/trivy/overview.ru.md)
 - [Облака: безопасность](../../../cloud/modules/14-security/overview.ru.md)
+- Что стоит за токенами и подписями образов: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)

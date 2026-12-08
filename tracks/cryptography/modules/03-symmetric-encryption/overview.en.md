@@ -72,5 +72,5 @@ print(len(sealed), box.decrypt(nonce, sealed, b"user=42"))
 ## Related materials
 
 - Prerequisites: [01 · Cryptography basics](../01-crypto-basics/overview.en.md), [02 · Hash functions and MAC](../02-hashes-and-mac/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [04 · Password storage and key derivation](../04-password-storage/overview.en.md)
 - Encryption in infrastructure: [cloud security](../../../cloud/modules/14-security/overview.en.md), [PostgreSQL security](../../../postgresql/modules/13-security/overview.en.md)

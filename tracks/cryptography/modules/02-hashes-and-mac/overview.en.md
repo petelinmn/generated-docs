@@ -56,7 +56,7 @@ False
 
 - ✅ SHA-256 — checking file integrity against a fingerprint from a trusted source.
 - ✅ HMAC — signing webhooks, cookies, links.
-- ❌ A fast hash for passwords: you need Argon2id, scrypt or PBKDF2.
+- ❌ A fast hash for passwords: you need [Argon2id, scrypt or PBKDF2](../04-password-storage/overview.en.md).
 - ❌ `hash(key + message)` instead of HMAC.
 
 ## Levels of this material

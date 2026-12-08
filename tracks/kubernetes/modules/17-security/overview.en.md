@@ -88,3 +88,4 @@ Before the policy was applied, the same request returned a response.
 - Docker counterpart: [Docker · 08 Image optimization and security](../../../docker/modules/08-image-optimization-and-security/overview.en.md)
 - [Trivy](../../tools/trivy/overview.en.md)
 - [Cloud: security](../../../cloud/modules/14-security/overview.en.md)
+- What is behind tokens and image signatures: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)
