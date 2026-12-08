@@ -35,7 +35,7 @@ c) `String`
 
 a) `NULL`
 b) `0`
-c) ошибку / an error
+c) an error
 
 <details><summary>Answer</summary>
 
@@ -46,9 +46,9 @@ c) ошибку / an error
 
 ## 3. 🟢 What is true of `MATERIALIZED`? Choose all.
 
-a) хранится на диске / stored on disk
-b) нельзя вставить явно / cannot be inserted explicitly
-c) входит в `SELECT *` / included in `SELECT *`
+a) stored on disk
+b) cannot be inserted explicitly
+c) included in `SELECT *`
 
 <details><summary>Answer</summary>
 
@@ -75,9 +75,9 @@ SELECT n, s = '', isNull(n) FROM a;
 
 ## 5. 🟡 Which column benefits from `LowCardinality`?
 
-a) идентификатор запроса / request id
-b) код страны / country code
-c) время с миллисекундами / time with milliseconds
+a) request id
+b) country code
+c) time with milliseconds
 
 <details><summary>Answer</summary>
 
@@ -112,7 +112,7 @@ SELECT toUInt8(260) AS a, accurateCastOrNull(260, 'UInt8') AS b;
 
 ## 8. 🟡 `SELECT data.user.id FROM t` for a row without that path returns…
 
-a) ошибку / an error
+a) an error
 b) `NULL`
 c) `0`
 

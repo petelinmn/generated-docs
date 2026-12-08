@@ -33,9 +33,9 @@ c) 65 536
 
 ## 2. 🟢 What happens to a part after it is written?
 
-a) в неё дописываются строки / rows are appended to it
-b) она не меняется, но может быть слита в новую / it never changes but may be merged into a new one
-c) она пересортировывается по запросам / it is re-sorted by queries
+a) rows are appended to it
+b) it never changes but may be merged into a new one
+c) it is re-sorted by queries
 
 <details><summary>Answer</summary>
 
@@ -78,7 +78,7 @@ SELECT count() FROM system.parts WHERE database = currentDatabase() AND table = 
 
 a) `(user_id, site)`
 b) `(site, user_id)`
-c) без разницы / no difference
+c) no difference
 
 <details><summary>Answer</summary>
 
@@ -89,9 +89,9 @@ c) без разницы / no difference
 
 ## 6. 🟡 What is true of partitions? Choose all.
 
-a) их можно быстро удалить целиком / a whole one can be dropped quickly
-b) чем их больше, тем быстрее запросы / the more of them, the faster the queries
-c) части разных партиций не сливаются / parts of different partitions are not merged
+a) a whole one can be dropped quickly
+b) the more of them, the faster the queries
+c) parts of different partitions are not merged
 
 <details><summary>Answer</summary>
 
@@ -120,9 +120,9 @@ No: summing happens during a merge that has not happened yet. Query with `sum` a
 
 ## 9. 🔴 What key changes does `ALTER TABLE … MODIFY ORDER BY` allow?
 
-a) любые / any
-b) переставить колонки / reordering columns
-c) дописать в конец колонки, добавленные тем же `ALTER` / appending columns added in the same `ALTER`
+a) any
+b) reordering columns
+c) appending columns added in the same `ALTER`
 
 <details><summary>Answer</summary>
 

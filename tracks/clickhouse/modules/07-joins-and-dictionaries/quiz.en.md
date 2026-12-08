@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Which table is the hash table built from in a plain hash join?
 
-a) из левой / the left
-b) из правой / the right
-c) из обеих / both
+a) the left
+b) the right
+c) both
 
 <details><summary>Answer</summary>
 
@@ -49,9 +49,9 @@ LEFT JOIN (SELECT 2 AS id, 'x' AS name) AS r ON r.id = l.id;
 
 ## 3. 🟢 What does `LEFT ANTI JOIN` keep?
 
-a) левые строки без пары / left rows without a match
-b) левые строки с парой / left rows with a match
-c) правые строки без пары / right rows without a match
+a) left rows without a match
+b) left rows with a match
+c) right rows without a match
 
 <details><summary>Answer</summary>
 
@@ -88,9 +88,9 @@ c) `ON a.k = b.k`
 
 ## 6. 🟡 A dictionary with `LIFETIME(0)`. A key was added to the source. What does `dictGet` return?
 
-a) новое значение / the new value
-b) значение по умолчанию до перезагрузки / the default until reloaded
-c) ошибку / an error
+a) the new value
+b) the default until reloaded
+c) an error
 
 <details><summary>Answer</summary>
 
@@ -111,7 +111,7 @@ With `join_use_nulls = 0` a missing match has `o.id = 0`, not `NULL`, so the res
 ## 8. 🟡 The right side does not fit in memory. What helps? (several)
 
 a) `join_algorithm = 'grace_hash'`
-b) фильтр в подзапросе / a filter in a subquery
+b) a filter in a subquery
 c) `join_use_nulls = 1`
 d) `full_sorting_merge`
 

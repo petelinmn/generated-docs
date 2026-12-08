@@ -50,9 +50,9 @@ SELECT sum(rows) AS rows_to_read FROM (EXPLAIN ESTIMATE SELECT sum(id) FROM q WH
 
 ## 3. 🟢 Что делает `PREWHERE`?
 
-a) фильтрует после агрегации / filters after aggregation
-b) читает колонки условия первыми / reads condition columns first
-c) строит индекс / builds an index
+a) фильтрует после агрегации
+b) читает колонки условия первыми
+c) строит индекс
 
 <details><summary>Ответ</summary>
 
@@ -78,7 +78,7 @@ c) `bloom_filter`
 
 a) `OPTIMIZE`
 b) `MATERIALIZE INDEX`
-c) ничего / nothing
+c) ничего
 
 <details><summary>Ответ</summary>
 
@@ -89,10 +89,10 @@ c) ничего / nothing
 
 ## 6. 🟡 Какие меры уменьшают память `GROUP BY`? (несколько)
 
-a) меньше ключей группировки / fewer grouping keys
-b) сброс на диск / spilling to disk
-c) `uniq` вместо `uniqExact` / `uniq` instead of `uniqExact`
-d) больше потоков / more threads
+a) меньше ключей группировки
+b) сброс на диск
+c) `uniq` вместо `uniqExact`
+d) больше потоков
 
 <details><summary>Ответ</summary>
 

@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 When does the query of an incremental view run?
 
-a) при каждом `SELECT` / on every `SELECT`
-b) при вставке в источник / on insert into the source
-c) раз в минуту / once a minute
+a) on every `SELECT`
+b) on insert into the source
+c) once a minute
 
 <details><summary>Answer</summary>
 
@@ -53,7 +53,7 @@ SELECT count() FROM t;
 ## 3. 🟢 How should a `SummingMergeTree` target be read?
 
 a) `SELECT *`
-b) `sum(...)` с `GROUP BY` / with `GROUP BY`
+b) with `GROUP BY`
 c) `count()`
 
 <details><summary>Answer</summary>
@@ -78,9 +78,9 @@ c) `uniqMerge`
 
 ## 5. 🟡 What triggers a view with `FROM orders LEFT JOIN customers`?
 
-a) вставка в любую из двух / an insert into either
-b) только вставка в `orders` / only an insert into `orders`
-c) только вставка в `customers` / only an insert into `customers`
+a) an insert into either
+b) only an insert into `orders`
+c) only an insert into `customers`
 
 <details><summary>Answer</summary>
 
@@ -91,9 +91,9 @@ c) только вставка в `customers` / only an insert into `customers`
 
 ## 6. 🟡 What is needed after `ADD PROJECTION` for it to work on old data?
 
-a) ничего / nothing
+a) nothing
 b) `MATERIALIZE PROJECTION`
-c) перезапуск сервера / a server restart
+c) a server restart
 
 <details><summary>Answer</summary>
 
@@ -113,9 +113,9 @@ A merge will add rows of one date and different cities together and keep an arbi
 
 ## 8. 🟡 An insert failed because of a view. Is the source empty?
 
-a) да, всё отменено / yes, all rolled back
-b) не обязательно / not necessarily
-c) да, если таблица `MergeTree` / yes for `MergeTree`
+a) yes, all rolled back
+b) not necessarily
+c) yes for `MergeTree`
 
 <details><summary>Answer</summary>
 

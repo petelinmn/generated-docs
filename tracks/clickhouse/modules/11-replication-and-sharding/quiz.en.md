@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 What is the difference between shards and replicas?
 
-a) это синонимы / they are synonyms
-b) шарды — разные данные, реплики — копии / shards hold different data, replicas copies
-c) реплики — разные данные / replicas hold different data
+a) they are synonyms
+b) shards hold different data, replicas copies
+c) replicas hold different data
 
 <details><summary>Answer</summary>
 
@@ -54,9 +54,9 @@ SELECT (SELECT count() FROM shop.q) AS local, count() AS total FROM shop.q_all;
 
 ## 3. 🟢 What does ClickHouse Keeper store?
 
-a) копии всех данных / copies of all data
-b) метаданные и журнал репликации / metadata and the replication log
-c) результаты запросов / query results
+a) copies of all data
+b) metadata and the replication log
+c) query results
 
 <details><summary>Answer</summary>
 
@@ -67,9 +67,9 @@ c) результаты запросов / query results
 
 ## 4. 🟢 What does `ON CLUSTER` do?
 
-a) реплицирует строки / replicates rows
-b) выполняет DDL на всех узлах кластера / runs DDL on every node of the cluster
-c) создаёт `Distributed` / creates a `Distributed` table
+a) replicates rows
+b) runs DDL on every node of the cluster
+c) creates a `Distributed` table
 
 <details><summary>Answer</summary>
 
@@ -80,9 +80,9 @@ c) создаёт `Distributed` / creates a `Distributed` table
 
 ## 5. 🟡 What does a successful insert into `Distributed` mean with default settings?
 
-a) строки на всех шардах / the rows are on all shards
-b) часть строк может ждать отправки в локальной очереди / some rows may be waiting in a local queue
-c) строки на двух репликах / the rows are on two replicas
+a) the rows are on all shards
+b) some rows may be waiting in a local queue
+c) the rows are on two replicas
 
 <details><summary>Answer</summary>
 
@@ -93,10 +93,10 @@ c) строки на двух репликах / the rows are on two replicas
 
 ## 6. 🟡 Which statements about replication are true? (several)
 
-a) вставлять можно на любую реплику / you can insert on any replica
-b) она асинхронна / it is asynchronous
-c) `DROP PARTITION` реплицируется / `DROP PARTITION` is replicated
-d) она заменяет резервные копии / it replaces backups
+a) you can insert on any replica
+b) it is asynchronous
+c) `DROP PARTITION` is replicated
+d) it replaces backups
 
 <details><summary>Answer</summary>
 
@@ -116,9 +116,9 @@ All current inserts go to one shard while the others idle, and queries over fres
 
 ## 8. 🟡 An insert with `insert_quorum = 2` timed out. What about the data?
 
-a) точно отменены / certainly rolled back
-b) статус неизвестен, на первой реплике могут быть / status unknown, they may be on the first replica
-c) точно записаны на две / certainly written to two
+a) certainly rolled back
+b) status unknown, they may be on the first replica
+c) certainly written to two
 
 <details><summary>Answer</summary>
 

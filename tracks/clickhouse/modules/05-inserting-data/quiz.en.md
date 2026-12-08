@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 What is best for 100,000 rows?
 
-a) 100 000 запросов по строке / 100,000 single-row requests
-b) один или несколько крупных пакетов / one or a few large batches
-c) 1000 запросов по 100 строк параллельно / 1000 parallel requests of 100 rows
+a) 100,000 single-row requests
+b) one or a few large batches
+c) 1000 parallel requests of 100 rows
 
 <details><summary>Answer</summary>
 
@@ -49,9 +49,9 @@ SELECT a, b FROM q;
 
 ## 3. 🟢 What does the client get from an insert of invalid data with `wait_for_async_insert = 0`?
 
-a) ошибку разбора / a parsing error
-b) успех / success
-c) таймаут / a timeout
+a) a parsing error
+b) success
+c) a timeout
 
 <details><summary>Answer</summary>
 
@@ -62,9 +62,9 @@ c) таймаут / a timeout
 
 ## 4. 🟢 What happens by default to an extra field in `JSONEachRow`?
 
-a) ошибка / an error
-b) пропускается / it is skipped
-c) создаётся колонка / a column is created
+a) an error
+b) it is skipped
+c) a column is created
 
 <details><summary>Answer</summary>
 
@@ -75,9 +75,9 @@ c) создаётся колонка / a column is created
 
 ## 5. 🟡 An `INSERT SELECT` of a billion rows failed midway. What is in the table?
 
-a) ничего / nothing
-b) уже записанные блоки / the blocks already written
-c) все строки / all rows
+a) nothing
+b) the blocks already written
+c) all rows
 
 <details><summary>Answer</summary>
 
@@ -88,8 +88,8 @@ c) все строки / all rows
 
 ## 6. 🟡 What is needed for deduplication in a plain `MergeTree`?
 
-a) ничего, включена / nothing, it is on
-b) первичный ключ / a primary key
+a) nothing, it is on
+b) a primary key
 c) `non_replicated_deduplication_window`
 
 <details><summary>Answer</summary>
@@ -110,9 +110,9 @@ The block content changes, the hash differs, and the retry is written as a dupli
 
 ## 8. 🟡 Two different batches are sent with the same `insert_deduplication_token`. What is written?
 
-a) оба / both
-b) только первый / only the first
-c) только второй / only the second
+a) both
+b) only the first
+c) only the second
 
 <details><summary>Answer</summary>
 

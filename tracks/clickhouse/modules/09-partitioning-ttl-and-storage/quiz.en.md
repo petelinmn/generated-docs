@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 The main purpose of partitions in MergeTree?
 
-a) ускорять любой запрос / speeding up any query
-b) управлять данными крупными кусками / managing data in large chunks
-c) обеспечивать уникальность / ensuring uniqueness
+a) speeding up any query
+b) managing data in large chunks
+c) ensuring uniqueness
 
 <details><summary>Answer</summary>
 
@@ -63,9 +63,9 @@ c) `PARTITION BY ts`
 
 ## 4. 🟢 What does `DETACH PARTITION` do?
 
-a) удаляет безвозвратно / deletes for good
-b) убирает из таблицы, оставляя на диске / removes from the table, keeping it on disk
-c) переносит на другой сервер / moves to another server
+a) deletes for good
+b) removes from the table, keeping it on disk
+c) moves to another server
 
 <details><summary>Answer</summary>
 
@@ -76,9 +76,9 @@ c) переносит на другой сервер / moves to another server
 
 ## 5. 🟡 What does a rollup TTL require?
 
-a) `GROUP BY` — префикс первичного ключа / `GROUP BY` is a prefix of the primary key
-b) движок `SummingMergeTree` / the `SummingMergeTree` engine
-c) материализованное представление / a materialized view
+a) `GROUP BY` is a prefix of the primary key
+b) the `SummingMergeTree` engine
+c) a materialized view
 
 <details><summary>Answer</summary>
 
@@ -89,9 +89,9 @@ c) материализованное представление / a materialize
 
 ## 6. 🟡 What does `REPLACE PARTITION … FROM` require? (several)
 
-a) одинаковые колонки / the same columns
-b) одинаковые ключи партиционирования и сортировки / the same partition and sorting keys
-c) одинаковое число строк / the same number of rows
+a) the same columns
+b) the same partition and sorting keys
+c) the same number of rows
 
 <details><summary>Answer</summary>
 
@@ -121,9 +121,9 @@ TTL is applied during merges, and TTL merges start no more often than once per `
 ## 9. 🔴 The disk is filling up while `system.parts` shows little data. Where do you look? (several)
 
 a) `system.detached_parts`
-b) снимки `FREEZE` в `shadow` / `FREEZE` snapshots in `shadow`
-c) неактивные части / inactive parts
-d) словари / dictionaries
+b) `FREEZE` snapshots in `shadow`
+c) inactive parts
+d) dictionaries
 
 <details><summary>Answer</summary>
 

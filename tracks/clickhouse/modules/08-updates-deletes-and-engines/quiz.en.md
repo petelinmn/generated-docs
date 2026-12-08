@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 What does `ALTER TABLE t UPDATE` do by default?
 
-a) меняет строку на месте / changes the row in place
-b) запускает фоновое переписывание частей / starts a background rewrite of parts
-c) блокирует таблицу до конца / locks the table until done
+a) changes the row in place
+b) starts a background rewrite of parts
+c) locks the table until done
 
 <details><summary>Answer</summary>
 
@@ -50,9 +50,9 @@ SELECT count() AS rows, uniqExact(id) AS ids FROM q FINAL;
 
 ## 3. 🟢 Which rows does `ReplacingMergeTree` treat as versions of one?
 
-a) с одинаковым `PRIMARY KEY` / with the same `PRIMARY KEY`
-b) с одинаковым `ORDER BY` / with the same `ORDER BY`
-c) полностью одинаковые / fully identical
+a) with the same `PRIMARY KEY`
+b) with the same `ORDER BY`
+c) fully identical
 
 <details><summary>Answer</summary>
 
@@ -76,9 +76,9 @@ c) `DROP PARTITION`
 
 ## 5. 🟡 What is visible right after `DELETE FROM`?
 
-a) строк нет в запросах, но место занято / rows are gone from queries but still take space
-b) строки видны до слияния / rows stay visible until a merge
-c) место освобождено / the space is freed
+a) rows are gone from queries but still take space
+b) rows stay visible until a merge
+c) the space is freed
 
 <details><summary>Answer</summary>
 
@@ -89,9 +89,9 @@ c) место освобождено / the space is freed
 
 ## 6. 🟡 What does a table need for lightweight `UPDATE`?
 
-a) колонка версии / a version column
-b) настройки `enable_block_number_column` и `enable_block_offset_column` / the `enable_block_number_column` and `enable_block_offset_column` settings
-c) движок `ReplacingMergeTree` / the `ReplacingMergeTree` engine
+a) a version column
+b) the `enable_block_number_column` and `enable_block_offset_column` settings
+c) the `ReplacingMergeTree` engine
 
 <details><summary>Answer</summary>
 
@@ -111,9 +111,9 @@ A new version lands in another day partition and will never merge with the old o
 
 ## 8. 🟡 An asynchronous mutation has an expression failing on one row. What does the client see?
 
-a) ошибку / an error
-b) успех, а мутация застрянет / success, while the mutation gets stuck
-c) успех, строка пропущена / success with the row skipped
+a) an error
+b) success, while the mutation gets stuck
+c) success with the row skipped
 
 <details><summary>Answer</summary>
 

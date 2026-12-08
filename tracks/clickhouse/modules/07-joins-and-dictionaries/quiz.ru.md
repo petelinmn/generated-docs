@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Из какой таблицы строится хеш-таблица при обычном хеш-соединении?
 
-a) из левой / the left
-b) из правой / the right
-c) из обеих / both
+a) из левой
+b) из правой
+c) из обеих
 
 <details><summary>Ответ</summary>
 
@@ -49,9 +49,9 @@ LEFT JOIN (SELECT 2 AS id, 'x' AS name) AS r ON r.id = l.id;
 
 ## 3. 🟢 Что оставляет `LEFT ANTI JOIN`?
 
-a) левые строки без пары / left rows without a match
-b) левые строки с парой / left rows with a match
-c) правые строки без пары / right rows without a match
+a) левые строки без пары
+b) левые строки с парой
+c) правые строки без пары
 
 <details><summary>Ответ</summary>
 
@@ -88,9 +88,9 @@ c) `ON a.k = b.k`
 
 ## 6. 🟡 Словарь с `LIFETIME(0)`. В источник добавили ключ. Что вернёт `dictGet`?
 
-a) новое значение / the new value
-b) значение по умолчанию до перезагрузки / the default until reloaded
-c) ошибку / an error
+a) новое значение
+b) значение по умолчанию до перезагрузки
+c) ошибку
 
 <details><summary>Ответ</summary>
 
@@ -111,7 +111,7 @@ c) ошибку / an error
 ## 8. 🟡 Правая сторона не помещается в память. Что поможет? (несколько)
 
 a) `join_algorithm = 'grace_hash'`
-b) фильтр в подзапросе / a filter in a subquery
+b) фильтр в подзапросе
 c) `join_use_nulls = 1`
 d) `full_sorting_merge`
 

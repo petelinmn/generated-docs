@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Что лучше для 100 000 строк?
 
-a) 100 000 запросов по строке / 100,000 single-row requests
-b) один или несколько крупных пакетов / one or a few large batches
-c) 1000 запросов по 100 строк параллельно / 1000 parallel requests of 100 rows
+a) 100 000 запросов по строке
+b) один или несколько крупных пакетов
+c) 1000 запросов по 100 строк параллельно
 
 <details><summary>Ответ</summary>
 
@@ -49,9 +49,9 @@ SELECT a, b FROM q;
 
 ## 3. 🟢 Что вернёт клиенту вставка с неверными данными при `wait_for_async_insert = 0`?
 
-a) ошибку разбора / a parsing error
-b) успех / success
-c) таймаут / a timeout
+a) ошибку разбора
+b) успех
+c) таймаут
 
 <details><summary>Ответ</summary>
 
@@ -62,9 +62,9 @@ c) таймаут / a timeout
 
 ## 4. 🟢 Что по умолчанию происходит с лишним полем в `JSONEachRow`?
 
-a) ошибка / an error
-b) пропускается / it is skipped
-c) создаётся колонка / a column is created
+a) ошибка
+b) пропускается
+c) создаётся колонка
 
 <details><summary>Ответ</summary>
 
@@ -75,9 +75,9 @@ c) создаётся колонка / a column is created
 
 ## 5. 🟡 `INSERT SELECT` на миллиард строк упал на середине. Что в таблице?
 
-a) ничего / nothing
-b) уже записанные блоки / the blocks already written
-c) все строки / all rows
+a) ничего
+b) уже записанные блоки
+c) все строки
 
 <details><summary>Ответ</summary>
 
@@ -88,8 +88,8 @@ c) все строки / all rows
 
 ## 6. 🟡 Что нужно для дедупликации в обычном `MergeTree`?
 
-a) ничего, включена / nothing, it is on
-b) первичный ключ / a primary key
+a) ничего, включена
+b) первичный ключ
 c) `non_replicated_deduplication_window`
 
 <details><summary>Ответ</summary>
@@ -110,9 +110,9 @@ c) `non_replicated_deduplication_window`
 
 ## 8. 🟡 Два разных пакета отправлены с одним `insert_deduplication_token`. Что запишется?
 
-a) оба / both
-b) только первый / only the first
-c) только второй / only the second
+a) оба
+b) только первый
+c) только второй
 
 <details><summary>Ответ</summary>
 

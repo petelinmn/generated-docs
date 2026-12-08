@@ -58,3 +58,4 @@ COMMIT;
 - Prerequisites: [transactions](../../modules/06-transactions/overview.en.md)
 - The same idea in other tracks: [distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md), [Kafka delivery](../../../kafka/modules/05-delivery-semantics/overview.en.md)
 - [Recipe: outbox with RabbitMQ](../../../rabbitmq/recipes/outbox/overview.en.md)
+- Receiving events and PostgreSQL data in ClickHouse: [Integrations](../../../clickhouse/modules/13-integrations/overview.en.md)

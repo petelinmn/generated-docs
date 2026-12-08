@@ -78,3 +78,4 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 - [Recipe: exactly-once pipeline](../../recipes/exactly-once-pipeline/overview.en.md)
 - [Recipe: transactional outbox](../../recipes/outbox/overview.en.md)
 - Idempotent loading into ClickHouse: [Loading data](../../../clickhouse/modules/05-inserting-data/overview.en.md)
+- Loading from Kafka into ClickHouse: [Integrations](../../../clickhouse/modules/13-integrations/overview.en.md)

@@ -58,3 +58,4 @@ COMMIT;
 - Пререквизиты: [транзакции](../../modules/06-transactions/overview.ru.md)
 - То же в других треках: [распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md), [доставка в Kafka](../../../kafka/modules/05-delivery-semantics/overview.ru.md)
 - [Рецепт: outbox с RabbitMQ](../../../rabbitmq/recipes/outbox/overview.ru.md)
+- Приём событий и данных PostgreSQL в ClickHouse: [Интеграции](../../../clickhouse/modules/13-integrations/overview.ru.md)

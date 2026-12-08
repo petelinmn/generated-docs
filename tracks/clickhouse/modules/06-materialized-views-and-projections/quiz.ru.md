@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Когда выполняется запрос инкрементального представления?
 
-a) при каждом `SELECT` / on every `SELECT`
-b) при вставке в источник / on insert into the source
-c) раз в минуту / once a minute
+a) при каждом `SELECT`
+b) при вставке в источник
+c) раз в минуту
 
 <details><summary>Ответ</summary>
 
@@ -53,7 +53,7 @@ SELECT count() FROM t;
 ## 3. 🟢 Как читать приёмник `SummingMergeTree`?
 
 a) `SELECT *`
-b) `sum(...)` с `GROUP BY` / with `GROUP BY`
+b) `sum(...)` с `GROUP BY`
 c) `count()`
 
 <details><summary>Ответ</summary>
@@ -78,9 +78,9 @@ c) `uniqMerge`
 
 ## 5. 🟡 Что запускает представление `FROM orders LEFT JOIN customers`? 
 
-a) вставка в любую из двух / an insert into either
-b) только вставка в `orders` / only an insert into `orders`
-c) только вставка в `customers` / only an insert into `customers`
+a) вставка в любую из двух
+b) только вставка в `orders`
+c) только вставка в `customers`
 
 <details><summary>Ответ</summary>
 
@@ -91,9 +91,9 @@ c) только вставка в `customers` / only an insert into `customers`
 
 ## 6. 🟡 Что нужно после `ADD PROJECTION`, чтобы она работала на старых данных?
 
-a) ничего / nothing
+a) ничего
 b) `MATERIALIZE PROJECTION`
-c) перезапуск сервера / a server restart
+c) перезапуск сервера
 
 <details><summary>Ответ</summary>
 
@@ -113,9 +113,9 @@ c) перезапуск сервера / a server restart
 
 ## 8. 🟡 Вставка вернула ошибку из-за представления. Пусто ли в источнике?
 
-a) да, всё отменено / yes, all rolled back
-b) не обязательно / not necessarily
-c) да, если таблица `MergeTree` / yes for `MergeTree`
+a) да, всё отменено
+b) не обязательно
+c) да, если таблица `MergeTree`
 
 <details><summary>Ответ</summary>
 

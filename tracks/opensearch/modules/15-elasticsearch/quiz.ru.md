@@ -33,9 +33,9 @@ c) 8.0
 
 ## 2. 🟢 Что произойдёт, если вызвать `info()` клиентом `elasticsearch` на узле OpenSearch?
 
-a) вернётся версия 3.10.1 / returns version 3.10.1
+a) вернётся версия 3.10.1
 b) `UnsupportedProductError`
-c) таймаут / timeout
+c) таймаут
 
 <details><summary>Ответ</summary>
 
@@ -59,10 +59,10 @@ c) `flat_object`
 
 ## 4. 🟢 Что из перечисленного совпадает в обоих движках? Выбери все.
 
-a) `bool`-запрос / the `bool` query
+a) `bool`-запрос
 b) `_bulk`
 c) `/_ilm/policy`
-d) агрегация `terms` / the `terms` aggregation
+d) агрегация `terms`
 
 <details><summary>Ответ</summary>
 
@@ -73,9 +73,9 @@ d) агрегация `terms` / the `terms` aggregation
 
 ## 5. 🟡 Что сделает ES|QL-запрос без `LIMIT`?
 
-a) вернёт все строки / returns all rows
-b) добавит лимит 1000 и предупредит / adds a limit of 1000 and warns
-c) вернёт ошибку / fails
+a) вернёт все строки
+b) добавит лимит 1000 и предупредит
+c) вернёт ошибку
 
 <details><summary>Ответ</summary>
 
@@ -95,9 +95,9 @@ c) вернёт ошибку / fails
 
 ## 7. 🟡 Что вернётся в `_source` после индексации `{"title": "x", "v": [1, 0, 0]}` в поле `v` типа `dense_vector`?
 
-a) оба поля / both fields
-b) только `title` / only `title`
-c) пусто / nothing
+a) оба поля
+b) только `title`
+c) пусто
 
 <details><summary>Ответ</summary>
 
@@ -108,10 +108,10 @@ c) пусто / nothing
 
 ## 8. 🟡 Какие возможности на лицензии basic вернут 403? Выбери все.
 
-a) `retriever` с `rrf` / with `rrf`
-b) `knn` вместе с `query` / together with `query`
-c) роль с ограничением по документам / a role with document level security
-d) ключ API / an API key
+a) `retriever` с `rrf`
+b) `knn` вместе с `query`
+c) роль с ограничением по документам
+d) ключ API
 
 <details><summary>Ответ</summary>
 

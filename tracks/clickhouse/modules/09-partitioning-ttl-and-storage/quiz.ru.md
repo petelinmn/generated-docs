@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Главное назначение партиций в MergeTree?
 
-a) ускорять любой запрос / speeding up any query
-b) управлять данными крупными кусками / managing data in large chunks
-c) обеспечивать уникальность / ensuring uniqueness
+a) ускорять любой запрос
+b) управлять данными крупными кусками
+c) обеспечивать уникальность
 
 <details><summary>Ответ</summary>
 
@@ -63,9 +63,9 @@ c) `PARTITION BY ts`
 
 ## 4. 🟢 Что делает `DETACH PARTITION`?
 
-a) удаляет безвозвратно / deletes for good
-b) убирает из таблицы, оставляя на диске / removes from the table, keeping it on disk
-c) переносит на другой сервер / moves to another server
+a) удаляет безвозвратно
+b) убирает из таблицы, оставляя на диске
+c) переносит на другой сервер
 
 <details><summary>Ответ</summary>
 
@@ -76,9 +76,9 @@ c) переносит на другой сервер / moves to another server
 
 ## 5. 🟡 Что нужно для TTL с прореживанием?
 
-a) `GROUP BY` — префикс первичного ключа / `GROUP BY` is a prefix of the primary key
-b) движок `SummingMergeTree` / the `SummingMergeTree` engine
-c) материализованное представление / a materialized view
+a) `GROUP BY` — префикс первичного ключа
+b) движок `SummingMergeTree`
+c) материализованное представление
 
 <details><summary>Ответ</summary>
 
@@ -89,9 +89,9 @@ c) материализованное представление / a materialize
 
 ## 6. 🟡 Какие условия для `REPLACE PARTITION … FROM`? (несколько)
 
-a) одинаковые колонки / the same columns
-b) одинаковые ключи партиционирования и сортировки / the same partition and sorting keys
-c) одинаковое число строк / the same number of rows
+a) одинаковые колонки
+b) одинаковые ключи партиционирования и сортировки
+c) одинаковое число строк
 
 <details><summary>Ответ</summary>
 
@@ -121,9 +121,9 @@ TTL применяется при слияниях, а слияния по TTL �
 ## 9. 🔴 Диск заканчивается, а `system.parts` показывает мало данных. Где искать? (несколько)
 
 a) `system.detached_parts`
-b) снимки `FREEZE` в `shadow` / `FREEZE` snapshots in `shadow`
-c) неактивные части / inactive parts
-d) словари / dictionaries
+b) снимки `FREEZE` в `shadow`
+c) неактивные части
+d) словари
 
 <details><summary>Ответ</summary>
 

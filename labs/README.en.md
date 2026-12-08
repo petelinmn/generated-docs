@@ -30,6 +30,8 @@ You do not need to install `psql`, `clickhouse-client` or `sqlcmd`: the ones ins
 | `kafka` | `apache/kafka:4.3.1`, 0.7 GB | 0.35 GB | 9092 |
 | `rabbitmq` | `rabbitmq:4-management`, 0.45 GB | 0.2 GB | 5672, 15672 |
 
+The ClickHouse module `13-integrations` needs neighbours: `python labs/lab.py up clickhouse 13` starts, along with the two nodes, PostgreSQL, Kafka and the S3-compatible storage SeaweedFS (`chrislusf/seaweedfs:4.57`, a 1.1 GB image, port 8333, keys `learn` / `learn-secret`). The whole stand needs about 2.5 GB of memory.
+
 Separate OpenSearch stands (they all use port 9200, so only one runs at a time):
 
 | Material | What starts | In addition |
@@ -121,7 +123,7 @@ Every file was run on 8 December 2026. "Without errors" means the file ran, and 
 
 | Track | Result |
 |---|---|
-| `postgresql` (97), `clickhouse` (76), `mssql` (85) | every file; PostgreSQL replication needs a second server |
+| `postgresql` (97), `clickhouse` (76 and module 13), `mssql` (85) | every file; PostgreSQL replication needs a second server |
 | `opensearch` | modules and stands pass; `hybrid-search` needs `sentence-transformers` and was not checked |
 | `algorithms` (80), `computer-architecture` (50), `operating-systems` (55), `cryptography` (65), `software-design` (65, Python), `rxjs` (204) | every file without errors |
 | `csharp`, `system-design` | `dotnet test` passed in all 39 `code/` projects |
@@ -129,7 +131,7 @@ Every file was run on 8 December 2026. "Without errors" means the file ran, and 
 | `javascript`, `typescript`, `golang` | 488 of 579, 521 of 651, 190 of 262; the rest are intended errors and fragments, not reviewed one by one |
 | `rust` | only module 01 was checked |
 | `rabbitmq` | 34 of 48 files |
-| `kafka` | **only 9 of 55**: most examples rely on helper functions that the text does not show |
+| `kafka` | **only about a quarter** (at least 14 of 55): most examples rely on helper functions that the text does not show |
 | `claude` | without `ANTHROPIC_API_KEY`, mostly the examples with the `FakeAPI` stub work |
 | `llm` | not checked |
 
@@ -143,4 +145,4 @@ What one command cannot run:
 - PostgreSQL replication (module 11) needs a second server;
 - fragments that are not a complete program in the text.
 
-> ⚠️ Every file starts from a clean state. The setup for PostgreSQL, SQL Server, OpenSearch and Elasticsearch deletes databases, roles or indexes, so it first checks that it is connected to the lab stand and stops on any other server. Do not remove this check. ClickHouse files recreate only the database `lab`.
+> ⚠️ Every file starts from a clean state. The setup for PostgreSQL, SQL Server, OpenSearch and Elasticsearch deletes databases, roles or indexes, so it first checks that it is connected to the lab stand and stops on any other server. Do not remove this check. ClickHouse files recreate only the database `lab`; before a file of module 13 the tables `ch_customers` and `ch_city_totals` in PostgreSQL, the `ch_*` topics in Kafka and the `lab` bucket in the storage are cleared as well, all inside the lab containers.

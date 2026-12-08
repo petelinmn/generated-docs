@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Что читает запрос `SELECT sum(price) FROM orders` в колоночной таблице из 50 колонок?
 
-a) все строки целиком / whole rows
-b) только колонку `price` / only the `price` column
-c) только первичный ключ / only the primary key
+a) все строки целиком
+b) только колонку `price`
+c) только первичный ключ
 
 <details><summary>Ответ</summary>
 
@@ -46,9 +46,9 @@ c) 5432
 
 ## 3. 🟢 Гарантирует ли `ORDER BY` в `CREATE TABLE` порядок результата `SELECT`?
 
-a) да / yes
-b) нет / no
-c) только на одном сервере / only on a single server
+a) да
+b) нет
+c) только на одном сервере
 
 <details><summary>Ответ</summary>
 
@@ -92,10 +92,10 @@ SELECT x FROM q;
 
 ## 6. 🟡 Что верно про асинхронные вставки в 26.8? Выбери все.
 
-a) включены по умолчанию / on by default
-b) клиент по умолчанию ждёт записи / by default the client waits for the write
-c) делают дубликаты невозможными / make duplicates impossible
-d) отменяют пользу крупных пакетов / remove the benefit of large batches
+a) включены по умолчанию
+b) клиент по умолчанию ждёт записи
+c) делают дубликаты невозможными
+d) отменяют пользу крупных пакетов
 
 <details><summary>Ответ</summary>
 
@@ -117,7 +117,7 @@ d) отменяют пользу крупных пакетов / remove the bene
 
 a) `NULL`
 b) `0`
-c) пустой результат / an empty result
+c) пустой результат
 
 <details><summary>Ответ</summary>
 

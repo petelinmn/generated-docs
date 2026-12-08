@@ -33,9 +33,9 @@ c) 65 536
 
 ## 2. 🟢 Что происходит с частью после записи?
 
-a) в неё дописываются строки / rows are appended to it
-b) она не меняется, но может быть слита в новую / it never changes but may be merged into a new one
-c) она пересортировывается по запросам / it is re-sorted by queries
+a) в неё дописываются строки
+b) она не меняется, но может быть слита в новую
+c) она пересортировывается по запросам
 
 <details><summary>Ответ</summary>
 
@@ -78,7 +78,7 @@ SELECT count() FROM system.parts WHERE database = currentDatabase() AND table = 
 
 a) `(user_id, site)`
 b) `(site, user_id)`
-c) без разницы / no difference
+c) без разницы
 
 <details><summary>Ответ</summary>
 
@@ -89,9 +89,9 @@ c) без разницы / no difference
 
 ## 6. 🟡 Что верно про партиции? Выбери все.
 
-a) их можно быстро удалить целиком / a whole one can be dropped quickly
-b) чем их больше, тем быстрее запросы / the more of them, the faster the queries
-c) части разных партиций не сливаются / parts of different partitions are not merged
+a) их можно быстро удалить целиком
+b) чем их больше, тем быстрее запросы
+c) части разных партиций не сливаются
 
 <details><summary>Ответ</summary>
 
@@ -120,9 +120,9 @@ c) части разных партиций не сливаются / parts of d
 
 ## 9. 🔴 Какие изменения ключа разрешает `ALTER TABLE … MODIFY ORDER BY`?
 
-a) любые / any
-b) переставить колонки / reordering columns
-c) дописать в конец колонки, добавленные тем же `ALTER` / appending columns added in the same `ALTER`
+a) любые
+b) переставить колонки
+c) дописать в конец колонки, добавленные тем же `ALTER`
 
 <details><summary>Ответ</summary>
 

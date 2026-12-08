@@ -21,7 +21,7 @@ updated: 2026-12-08
 ## 1. 🟢 How do you count purchases and all events in one query?
 
 a) `countIf(event = 'buy'), count()`
-b) двумя запросами с `WHERE` / two queries with `WHERE`
+b) two queries with `WHERE`
 c) `count(event = 'buy'), count()`
 
 <details><summary>Answer</summary>
@@ -47,9 +47,9 @@ SELECT sumIf(number, number % 2 = 0) AS a, countIf(number > 2) AS b FROM numbers
 
 ## 3. 🟢 What does `argMax(name, score)` return?
 
-a) наибольшее имя / the largest name
-b) имя из строки с наибольшим `score` / the name from the row with the largest `score`
-c) наибольший `score` / the largest `score`
+a) the largest name
+b) the name from the row with the largest `score`
+c) the largest `score`
 
 <details><summary>Answer</summary>
 
@@ -97,9 +97,9 @@ Users who came on several days are counted several times. Count over the raw row
 
 ## 7. 🟡 What does `ORDER BY day WITH FILL` add?
 
-a) пропущенные даты со значениями по умолчанию / missing dates with default values
-b) значения `NULL` вместо нулей / `NULL` instead of zeros
-c) итоговую строку / a totals row
+a) missing dates with default values
+b) `NULL` instead of zeros
+c) a totals row
 
 <details><summary>Answer</summary>
 
@@ -112,7 +112,7 @@ c) итоговую строку / a totals row
 
 a) `NULL`
 b) `0`
-c) ошибку / an error
+c) an error
 
 <details><summary>Answer</summary>
 

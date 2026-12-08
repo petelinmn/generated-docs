@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Whom should rights be granted to?
 
-a) напрямую каждому пользователю / to every user directly
-b) ролям / to roles
-c) пользователю `default` / to the `default` user
+a) to every user directly
+b) to roles
+c) to the `default` user
 
 <details><summary>Answer</summary>
 
@@ -33,9 +33,9 @@ c) пользователю `default` / to the `default` user
 
 ## 2. 🟢 A role has `SELECT(id, region)`. What does `SELECT *` do?
 
-a) вернёт две колонки / returns two columns
-b) вернёт ошибку доступа / fails with an access error
-c) вернёт все колонки / returns all columns
+a) returns two columns
+b) fails with an access error
+c) returns all columns
 
 <details><summary>Answer</summary>
 
@@ -46,9 +46,9 @@ c) вернёт все колонки / returns all columns
 
 ## 3. 🟢 What does a quota limit?
 
-a) один запрос / a single query
-b) суммарное потребление за интервал / total consumption over an interval
-c) размер таблицы / the table size
+a) a single query
+b) total consumption over an interval
+c) the table size
 
 <details><summary>Answer</summary>
 
@@ -59,8 +59,8 @@ c) размер таблицы / the table size
 
 ## 4. 🟢 What protects against an accidental `DROP TABLE` on all replicas?
 
-a) вторая реплика / a second replica
-b) резервная копия / a backup
+a) a second replica
+b) a backup
 c) Keeper
 
 <details><summary>Answer</summary>
@@ -72,9 +72,9 @@ c) Keeper
 
 ## 5. 🟡 What is needed to restore an incremental backup?
 
-a) только она / only itself
-b) она и вся цепочка до полной / it and the whole chain down to the full one
-c) только полная / only the full one
+a) only itself
+b) it and the whole chain down to the full one
+c) only the full one
 
 <details><summary>Answer</summary>
 
@@ -85,9 +85,9 @@ c) только полная / only the full one
 
 ## 6. 🟡 A BI tool using a `readonly = 1` user fails. Why?
 
-a) ему нужно право `INSERT` / it needs `INSERT`
-b) он меняет настройки сессии / it changes session settings
-c) `readonly` запрещает `SELECT` / `readonly` forbids `SELECT`
+a) it needs `INSERT`
+b) it changes session settings
+c) `readonly` forbids `SELECT`
 
 <details><summary>Answer</summary>
 
@@ -108,9 +108,9 @@ The backup dies with the server and nobody knows whether it restores. Use extern
 ## 8. 🟡 Which signs deserve an alert? (several)
 
 a) `ReadonlyReplica > 0`
-b) растущее число частей / a growing part count
-c) мало свободного места / low free space
-d) идёт слияние / a merge is running
+b) a growing part count
+c) low free space
+d) a merge is running
 
 <details><summary>Answer</summary>
 

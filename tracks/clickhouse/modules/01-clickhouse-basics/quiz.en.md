@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 What does `SELECT sum(price) FROM orders` read in a columnar table with 50 columns?
 
-a) все строки целиком / whole rows
-b) только колонку `price` / only the `price` column
-c) только первичный ключ / only the primary key
+a) whole rows
+b) only the `price` column
+c) only the primary key
 
 <details><summary>Answer</summary>
 
@@ -46,9 +46,9 @@ c) 5432
 
 ## 3. 🟢 Does `ORDER BY` in `CREATE TABLE` guarantee the order of a `SELECT` result?
 
-a) да / yes
-b) нет / no
-c) только на одном сервере / only on a single server
+a) yes
+b) no
+c) only on a single server
 
 <details><summary>Answer</summary>
 
@@ -92,10 +92,10 @@ SELECT x FROM q;
 
 ## 6. 🟡 What is true about asynchronous inserts in 26.8? Choose all.
 
-a) включены по умолчанию / on by default
-b) клиент по умолчанию ждёт записи / by default the client waits for the write
-c) делают дубликаты невозможными / make duplicates impossible
-d) отменяют пользу крупных пакетов / remove the benefit of large batches
+a) on by default
+b) by default the client waits for the write
+c) make duplicates impossible
+d) remove the benefit of large batches
 
 <details><summary>Answer</summary>
 
@@ -117,7 +117,7 @@ SQL injection and breakage on a quote in the name. Use the `{name:String}` param
 
 a) `NULL`
 b) `0`
-c) пустой результат / an empty result
+c) an empty result
 
 <details><summary>Answer</summary>
 

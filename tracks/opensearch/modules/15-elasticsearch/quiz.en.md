@@ -33,9 +33,9 @@ c) 8.0
 
 ## 2. 🟢 What happens when the `elasticsearch` client calls `info()` on an OpenSearch node?
 
-a) вернётся версия 3.10.1 / returns version 3.10.1
+a) returns version 3.10.1
 b) `UnsupportedProductError`
-c) таймаут / timeout
+c) timeout
 
 <details><summary>Answer</summary>
 
@@ -59,10 +59,10 @@ c) `flat_object`
 
 ## 4. 🟢 Which of these is the same in both engines? Choose all.
 
-a) `bool`-запрос / the `bool` query
+a) the `bool` query
 b) `_bulk`
 c) `/_ilm/policy`
-d) агрегация `terms` / the `terms` aggregation
+d) the `terms` aggregation
 
 <details><summary>Answer</summary>
 
@@ -73,9 +73,9 @@ d) агрегация `terms` / the `terms` aggregation
 
 ## 5. 🟡 What does an ES|QL query without `LIMIT` do?
 
-a) вернёт все строки / returns all rows
-b) добавит лимит 1000 и предупредит / adds a limit of 1000 and warns
-c) вернёт ошибку / fails
+a) returns all rows
+b) adds a limit of 1000 and warns
+c) fails
 
 <details><summary>Answer</summary>
 
@@ -95,9 +95,9 @@ The built-in `logs` policy only rolls over (30 days or 50 GB), it has no delete 
 
 ## 7. 🟡 What comes back in `_source` after indexing `{"title": "x", "v": [1, 0, 0]}` where `v` is `dense_vector`?
 
-a) оба поля / both fields
-b) только `title` / only `title`
-c) пусто / nothing
+a) both fields
+b) only `title`
+c) nothing
 
 <details><summary>Answer</summary>
 
@@ -108,10 +108,10 @@ c) пусто / nothing
 
 ## 8. 🟡 Which features return 403 on the basic license? Choose all.
 
-a) `retriever` с `rrf` / with `rrf`
-b) `knn` вместе с `query` / together with `query`
-c) роль с ограничением по документам / a role with document level security
-d) ключ API / an API key
+a) with `rrf`
+b) together with `query`
+c) a role with document level security
+d) an API key
 
 <details><summary>Answer</summary>
 

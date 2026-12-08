@@ -21,7 +21,7 @@ updated: 2026-12-08
 ## 1. 🟢 Как посчитать число покупок и всех событий одним запросом?
 
 a) `countIf(event = 'buy'), count()`
-b) двумя запросами с `WHERE` / two queries with `WHERE`
+b) двумя запросами с `WHERE`
 c) `count(event = 'buy'), count()`
 
 <details><summary>Ответ</summary>
@@ -47,9 +47,9 @@ SELECT sumIf(number, number % 2 = 0) AS a, countIf(number > 2) AS b FROM numbers
 
 ## 3. 🟢 Что вернёт `argMax(name, score)`?
 
-a) наибольшее имя / the largest name
-b) имя из строки с наибольшим `score` / the name from the row with the largest `score`
-c) наибольший `score` / the largest `score`
+a) наибольшее имя
+b) имя из строки с наибольшим `score`
+c) наибольший `score`
 
 <details><summary>Ответ</summary>
 
@@ -97,9 +97,9 @@ d) `quantileExact`
 
 ## 7. 🟡 Что добавит `ORDER BY day WITH FILL`?
 
-a) пропущенные даты со значениями по умолчанию / missing dates with default values
-b) значения `NULL` вместо нулей / `NULL` instead of zeros
-c) итоговую строку / a totals row
+a) пропущенные даты со значениями по умолчанию
+b) значения `NULL` вместо нулей
+c) итоговую строку
 
 <details><summary>Ответ</summary>
 
@@ -112,7 +112,7 @@ c) итоговую строку / a totals row
 
 a) `NULL`
 b) `0`
-c) ошибку / an error
+c) ошибку
 
 <details><summary>Ответ</summary>
 

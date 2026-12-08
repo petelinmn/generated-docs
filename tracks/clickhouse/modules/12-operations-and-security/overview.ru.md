@@ -96,6 +96,6 @@ ACCESS_DENIED
 ## Связанные материалы
 
 - Пререквизиты: [основы ClickHouse](../01-clickhouse-basics/overview.ru.md), [репликация](../11-replication-and-sharding/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [13 · Интеграции](../13-integrations/overview.ru.md)
 - [Безопасность PostgreSQL](../../../postgresql/modules/13-security/overview.ru.md)
 - [Резервные копии PostgreSQL](../../../postgresql/modules/12-backups-and-recovery/overview.ru.md)

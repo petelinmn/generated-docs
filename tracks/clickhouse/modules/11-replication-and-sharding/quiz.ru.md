@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Чем отличаются шарды и реплики?
 
-a) это синонимы / they are synonyms
-b) шарды — разные данные, реплики — копии / shards hold different data, replicas copies
-c) реплики — разные данные / replicas hold different data
+a) это синонимы
+b) шарды — разные данные, реплики — копии
+c) реплики — разные данные
 
 <details><summary>Ответ</summary>
 
@@ -54,9 +54,9 @@ SELECT (SELECT count() FROM shop.q) AS local, count() AS total FROM shop.q_all;
 
 ## 3. 🟢 Что хранит ClickHouse Keeper?
 
-a) копии всех данных / copies of all data
-b) метаданные и журнал репликации / metadata and the replication log
-c) результаты запросов / query results
+a) копии всех данных
+b) метаданные и журнал репликации
+c) результаты запросов
 
 <details><summary>Ответ</summary>
 
@@ -67,9 +67,9 @@ c) результаты запросов / query results
 
 ## 4. 🟢 Что делает `ON CLUSTER`?
 
-a) реплицирует строки / replicates rows
-b) выполняет DDL на всех узлах кластера / runs DDL on every node of the cluster
-c) создаёт `Distributed` / creates a `Distributed` table
+a) реплицирует строки
+b) выполняет DDL на всех узлах кластера
+c) создаёт `Distributed`
 
 <details><summary>Ответ</summary>
 
@@ -80,9 +80,9 @@ c) создаёт `Distributed` / creates a `Distributed` table
 
 ## 5. 🟡 Что означает успех вставки в `Distributed` при настройках по умолчанию?
 
-a) строки на всех шардах / the rows are on all shards
-b) часть строк может ждать отправки в локальной очереди / some rows may be waiting in a local queue
-c) строки на двух репликах / the rows are on two replicas
+a) строки на всех шардах
+b) часть строк может ждать отправки в локальной очереди
+c) строки на двух репликах
 
 <details><summary>Ответ</summary>
 
@@ -93,10 +93,10 @@ c) строки на двух репликах / the rows are on two replicas
 
 ## 6. 🟡 Какие утверждения о репликации верны? (несколько)
 
-a) вставлять можно на любую реплику / you can insert on any replica
-b) она асинхронна / it is asynchronous
-c) `DROP PARTITION` реплицируется / `DROP PARTITION` is replicated
-d) она заменяет резервные копии / it replaces backups
+a) вставлять можно на любую реплику
+b) она асинхронна
+c) `DROP PARTITION` реплицируется
+d) она заменяет резервные копии
 
 <details><summary>Ответ</summary>
 
@@ -116,9 +116,9 @@ d) она заменяет резервные копии / it replaces backups
 
 ## 8. 🟡 Вставка с `insert_quorum = 2` вернула таймаут. Что с данными?
 
-a) точно отменены / certainly rolled back
-b) статус неизвестен, на первой реплике могут быть / status unknown, they may be on the first replica
-c) точно записаны на две / certainly written to two
+a) точно отменены
+b) статус неизвестен, на первой реплике могут быть
+c) точно записаны на две
 
 <details><summary>Ответ</summary>
 

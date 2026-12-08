@@ -66,6 +66,7 @@ for _name in PROGRAMS:
     TRACKS[_name] = dict(profile=None, preload=set(), sql=None)
 # materials that need another stand than the rest of their track: (profile, its first container)
 VARIANTS = {
+    ('clickhouse', '13-integrations'): ('ch-integrations', 'learn-s3'),
     ('opensearch', '07-cluster-and-shards'): ('os-cluster', 'os-node1'),
     ('opensearch', '11-security'): ('os-security', 'learn-os-secure'),
     ('opensearch', '15-elasticsearch'): ('elasticsearch', 'learn-es'),
@@ -480,6 +481,19 @@ def run_limited(cmd, input=None, timeout=900, **options):
         return subprocess.CompletedProcess(cmd, process.returncode, out, err)
 
 
+def reset_integrations(pg_script):
+    """Empty the neighbours of ClickHouse so that a file can be run again: PostgreSQL tables, topics, S3 objects.
+
+    The container names are fixed, so only the lab stand is ever touched.
+    """
+    quiet = dict(stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, text=True, encoding='utf-8')
+    run_limited(['docker', 'exec', '-i', 'learn-postgres', 'psql', '-U', 'postgres', '-d', 'learn', '-X', '-q'],
+                input=read(pg_script), **quiet)
+    run_limited(['docker', 'exec', 'learn-kafka', '/opt/kafka/bin/kafka-topics.sh', '--bootstrap-server',
+                 'localhost:9092', '--delete', '--topic', 'ch_.*'], **quiet)
+    run_limited(['docker', 'exec', '-i', 'learn-s3', 'weed', 'shell'], input='fs.rm -rf /buckets/lab\n', **quiet)
+
+
 def execute(path, track, capture=False):
     cmd, stdin = command_for(path, track)
     where = path.parent if track in PROGRAMS else None
@@ -489,6 +503,9 @@ def execute(path, track, capture=False):
         if stdin is None:
             options['stdin'] = subprocess.DEVNULL
     limit = 180 if capture else 900
+    beside = SETUP / track / f'{path.parent.name}.pg.sql'
+    if path.suffix in ('.sql', '.py') and beside.exists():
+        reset_integrations(beside)
     if track == 'rust':      # compile, then run
         binary = path.with_suffix('.exe' if os.name == 'nt' else '.out')
         built = run_limited([*cmd, '-o', binary.name], timeout=300, **options)
@@ -653,7 +670,14 @@ def main():
             compose('--profile', '*', 'rm', '-sf', *SEARCH_NODES)
         else:
             choose_ports(args.track)
-        sys.exit(compose('--profile', profile, 'up', '-d', '--wait'))
+        profiles = ['--profile', profile]
+        if variant and args.track == 'clickhouse':     # added to the cluster, not instead of it
+            choose_ports('postgresql')
+            profiles = ['--profile', 'clickhouse', '--profile', variant[0]]
+        code = compose(*profiles, 'up', '-d', '--wait')
+        if code == 0 and 'ch-integrations' in profiles:     # tables to query from a fresh stand
+            reset_integrations(SETUP / 'clickhouse' / '13-integrations.pg.sql')
+        sys.exit(code)
     if args.command == 'export':
         for track in [args.track] if args.track else TRACKS:
             files = export(track, args.material)

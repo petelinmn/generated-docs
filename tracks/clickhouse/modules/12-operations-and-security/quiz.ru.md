@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Кому рекомендуется выдавать права?
 
-a) напрямую каждому пользователю / to every user directly
-b) ролям / to roles
-c) пользователю `default` / to the `default` user
+a) напрямую каждому пользователю
+b) ролям
+c) пользователю `default`
 
 <details><summary>Ответ</summary>
 
@@ -33,9 +33,9 @@ c) пользователю `default` / to the `default` user
 
 ## 2. 🟢 Роли выдано `SELECT(id, region)`. Что сделает `SELECT *`?
 
-a) вернёт две колонки / returns two columns
-b) вернёт ошибку доступа / fails with an access error
-c) вернёт все колонки / returns all columns
+a) вернёт две колонки
+b) вернёт ошибку доступа
+c) вернёт все колонки
 
 <details><summary>Ответ</summary>
 
@@ -46,9 +46,9 @@ c) вернёт все колонки / returns all columns
 
 ## 3. 🟢 Что ограничивает квота?
 
-a) один запрос / a single query
-b) суммарное потребление за интервал / total consumption over an interval
-c) размер таблицы / the table size
+a) один запрос
+b) суммарное потребление за интервал
+c) размер таблицы
 
 <details><summary>Ответ</summary>
 
@@ -59,8 +59,8 @@ c) размер таблицы / the table size
 
 ## 4. 🟢 Что защищает от случайного `DROP TABLE` на всех репликах?
 
-a) вторая реплика / a second replica
-b) резервная копия / a backup
+a) вторая реплика
+b) резервная копия
 c) Keeper
 
 <details><summary>Ответ</summary>
@@ -72,9 +72,9 @@ c) Keeper
 
 ## 5. 🟡 Что нужно, чтобы восстановить инкрементальную копию?
 
-a) только она / only itself
-b) она и вся цепочка до полной / it and the whole chain down to the full one
-c) только полная / only the full one
+a) только она
+b) она и вся цепочка до полной
+c) только полная
 
 <details><summary>Ответ</summary>
 
@@ -85,9 +85,9 @@ c) только полная / only the full one
 
 ## 6. 🟡 BI-инструмент под пользователем с `readonly = 1` падает. Почему?
 
-a) ему нужно право `INSERT` / it needs `INSERT`
-b) он меняет настройки сессии / it changes session settings
-c) `readonly` запрещает `SELECT` / `readonly` forbids `SELECT`
+a) ему нужно право `INSERT`
+b) он меняет настройки сессии
+c) `readonly` запрещает `SELECT`
 
 <details><summary>Ответ</summary>
 
@@ -108,9 +108,9 @@ c) `readonly` запрещает `SELECT` / `readonly` forbids `SELECT`
 ## 8. 🟡 Какие признаки требуют тревоги? (несколько)
 
 a) `ReadonlyReplica > 0`
-b) растущее число частей / a growing part count
-c) мало свободного места / low free space
-d) идёт слияние / a merge is running
+b) растущее число частей
+c) мало свободного места
+d) идёт слияние
 
 <details><summary>Ответ</summary>
 

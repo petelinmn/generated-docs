@@ -20,9 +20,9 @@ updated: 2026-12-08
 
 ## 1. 🟢 Что делает `ALTER TABLE t UPDATE` по умолчанию?
 
-a) меняет строку на месте / changes the row in place
-b) запускает фоновое переписывание частей / starts a background rewrite of parts
-c) блокирует таблицу до конца / locks the table until done
+a) меняет строку на месте
+b) запускает фоновое переписывание частей
+c) блокирует таблицу до конца
 
 <details><summary>Ответ</summary>
 
@@ -50,9 +50,9 @@ SELECT count() AS rows, uniqExact(id) AS ids FROM q FINAL;
 
 ## 3. 🟢 Какие строки `ReplacingMergeTree` считает версиями одной?
 
-a) с одинаковым `PRIMARY KEY` / with the same `PRIMARY KEY`
-b) с одинаковым `ORDER BY` / with the same `ORDER BY`
-c) полностью одинаковые / fully identical
+a) с одинаковым `PRIMARY KEY`
+b) с одинаковым `ORDER BY`
+c) полностью одинаковые
 
 <details><summary>Ответ</summary>
 
@@ -76,9 +76,9 @@ c) `DROP PARTITION`
 
 ## 5. 🟡 Что видно сразу после `DELETE FROM`?
 
-a) строк нет в запросах, но место занято / rows are gone from queries but still take space
-b) строки видны до слияния / rows stay visible until a merge
-c) место освобождено / the space is freed
+a) строк нет в запросах, но место занято
+b) строки видны до слияния
+c) место освобождено
 
 <details><summary>Ответ</summary>
 
@@ -89,9 +89,9 @@ c) место освобождено / the space is freed
 
 ## 6. 🟡 Что нужно таблице для легковесного `UPDATE`?
 
-a) колонка версии / a version column
-b) настройки `enable_block_number_column` и `enable_block_offset_column` / the `enable_block_number_column` and `enable_block_offset_column` settings
-c) движок `ReplacingMergeTree` / the `ReplacingMergeTree` engine
+a) колонка версии
+b) настройки `enable_block_number_column` и `enable_block_offset_column`
+c) движок `ReplacingMergeTree`
 
 <details><summary>Ответ</summary>
 
@@ -111,9 +111,9 @@ c) движок `ReplacingMergeTree` / the `ReplacingMergeTree` engine
 
 ## 8. 🟡 Асинхронная мутация содержит выражение, падающее на одной строке. Что увидит клиент?
 
-a) ошибку / an error
-b) успех, а мутация застрянет / success, while the mutation gets stuck
-c) успех, строка пропущена / success with the row skipped
+a) ошибку
+b) успех, а мутация застрянет
+c) успех, строка пропущена
 
 <details><summary>Ответ</summary>
 
