@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [security,injection,xss,csrf,prototype-pollution,ssrf,npm-audit,owasp]
 versions: "Node.js 24, OWASP Top 10"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-08
 ---
 
 # Безопасность
@@ -89,3 +89,4 @@ console.log(good.map((r) => r.name));
 - [08 · Строки, числа, даты, регулярные выражения](../08-strings-numbers-dates-regex/overview.ru.md)
 - [16 · Node.js: файлы, потоки, процессы](../16-nodejs-files-streams-processes/overview.ru.md)
 - [17 · Браузер: DOM и события](../17-browser-dom-and-events/overview.ru.md)
+- [Angular: безопасность](../../../angular/modules/18-security/overview.ru.md)

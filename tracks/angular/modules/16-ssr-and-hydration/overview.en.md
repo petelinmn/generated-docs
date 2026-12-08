@@ -93,3 +93,4 @@ Angular is running in development mode.
 - [08 · HTTP](../../modules/08-http/overview.en.md)
 - [15 · Performance](../../modules/15-performance/overview.en.md)
 - [Server rendering in React](../../../react/modules/14-server-rendering/overview.en.md)
+- [Angular security](../18-security/overview.en.md)

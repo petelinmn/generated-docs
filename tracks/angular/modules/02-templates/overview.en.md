@@ -99,3 +99,4 @@ console.log(html(fixture));
 - [Angular signals](../03-signals/overview.en.md)
 - [Angular component interaction](../04-component-interaction/overview.en.md)
 - [Angular styling and animations](../14-styling-and-animations/overview.en.md)
+- [Angular security](../18-security/overview.en.md)

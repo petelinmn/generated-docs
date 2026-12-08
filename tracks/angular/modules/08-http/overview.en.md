@@ -104,3 +104,4 @@ backend.expectOne('https://other.example/data').flush({});
 - [RxJS in Angular](../10-rxjs-in-angular/overview.en.md)
 - [Angular testing](../13-testing/overview.en.md)
 - [Angular SSR and hydration](../16-ssr-and-hydration/overview.en.md)
+- [Angular security](../18-security/overview.en.md)
