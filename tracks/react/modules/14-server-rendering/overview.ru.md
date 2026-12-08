@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, server-side-rendering, hydration, server-components, streaming]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 # Серверный рендеринг
@@ -71,3 +71,4 @@ hydrateRoot(document.getElementById('root')!, <Counter />);
 
 - Пререквизиты: [06 · Эффекты](../06-effects/overview.ru.md), [12 · Конкурентные возможности](../12-concurrent-features/overview.ru.md), [13 · Actions](../13-actions/overview.ru.md)
 - Дальнейшие темы: [дорожная карта React](../../overview.ru.md)
+- [Angular: SSR и гидратация](../../../angular/modules/16-ssr-and-hydration/overview.ru.md)

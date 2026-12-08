@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, server-side-rendering, hydration, server-components, streaming]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 # Server rendering
@@ -71,3 +71,4 @@ hydrateRoot(document.getElementById('root')!, <Counter />);
 
 - Prerequisites: [06 · Effects](../06-effects/overview.en.md), [12 · Concurrent features](../12-concurrent-features/overview.en.md), [13 · Actions](../13-actions/overview.en.md)
 - Further topics: the [React roadmap](../../overview.en.md)
+- [Angular SSR and hydration](../../../angular/modules/16-ssr-and-hydration/overview.en.md)

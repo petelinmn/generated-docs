@@ -70,3 +70,4 @@ chunk-2QK3E2BY.js   | report        |  42.37 kB |                 6.39 kB
 - [12 · Обнаружение изменений](../../modules/12-change-detection/overview.ru.md)
 - [Производительность React](../../../react/modules/11-performance/overview.ru.md)
 - [Производительность и память в JavaScript](../../../javascript/modules/19-performance-and-memory/overview.ru.md)
+- [Angular: SSR и гидратация](../16-ssr-and-hydration/overview.ru.md)

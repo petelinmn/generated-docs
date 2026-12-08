@@ -70,3 +70,4 @@ chunk-2QK3E2BY.js   | report        |  42.37 kB |                 6.39 kB
 - [12 · Change detection](../../modules/12-change-detection/overview.en.md)
 - [React performance](../../../react/modules/11-performance/overview.en.md)
 - [JavaScript performance and memory](../../../javascript/modules/19-performance-and-memory/overview.en.md)
+- [Angular SSR and hydration](../16-ssr-and-hydration/overview.en.md)

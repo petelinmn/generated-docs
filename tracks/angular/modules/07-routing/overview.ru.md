@@ -97,3 +97,4 @@ user 2, tab orders
 - [Angular: HTTP](../08-http/overview.ru.md)
 - [Angular: управление состоянием](../11-state-management/overview.ru.md)
 - [Angular: производительность](../15-performance/overview.ru.md)
+- [Angular: SSR и гидратация](../16-ssr-and-hydration/overview.ru.md)

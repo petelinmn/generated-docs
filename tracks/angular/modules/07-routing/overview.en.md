@@ -97,3 +97,4 @@ user 2, tab orders
 - [Angular HTTP](../08-http/overview.en.md)
 - [Angular state management](../11-state-management/overview.en.md)
 - [Angular performance](../15-performance/overview.en.md)
+- [Angular SSR and hydration](../16-ssr-and-hydration/overview.en.md)
