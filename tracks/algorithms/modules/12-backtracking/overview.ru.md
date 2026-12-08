@@ -73,5 +73,5 @@ print(subsets("abc"))
 ## Связанные материалы
 
 - Пререквизиты: [04 · Рекурсия](../04-recursion-and-binary-search/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [13 · Строковые алгоритмы](../13-string-algorithms/overview.ru.md)
 - Трудные задачи: [теория вычислений](../../../theory-of-computation/overview.ru.md)
