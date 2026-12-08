@@ -1016,3 +1016,138 @@
 - [ ] 18-security
 - [ ] 19-architecture
 - [ ] 20-internals-and-migration
+
+## algorithms
+
+### Часть 1. Основы
+
+- [ ] 01-complexity-analysis
+- [ ] 02-arrays-and-linked-lists
+- [ ] 03-stacks-queues-hash-tables
+- [ ] 04-recursion-and-binary-search
+- [ ] 05-sorting
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-trees
+- [ ] 07-heaps-and-priority-queues
+- [ ] 08-graphs
+- [ ] 09-shortest-paths-and-mst
+- [ ] 10-greedy
+- [ ] 11-dynamic-programming
+- [ ] 12-backtracking
+
+### Часть 3. Темы для опытных
+
+- [ ] 13-string-algorithms
+- [ ] 14-range-queries
+- [ ] 15-probabilistic-structures
+- [ ] 16-flows-and-matching
+
+## computer-architecture
+
+### Часть 1. Основы
+
+- [ ] 01-data-representation
+- [ ] 02-digital-logic
+- [ ] 03-cpu-and-instructions
+- [ ] 04-assembly-and-calls
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-memory-hierarchy
+- [ ] 06-pipelining
+- [ ] 07-virtual-memory
+
+### Часть 3. Темы для опытных
+
+- [ ] 08-multicore-and-memory-models
+- [ ] 09-simd-and-gpu
+- [ ] 10-performance-and-security
+
+## operating-systems
+
+### Часть 1. Основы
+
+- [ ] 01-os-structure
+- [ ] 02-processes-and-threads
+- [ ] 03-cpu-scheduling
+- [ ] 04-synchronization
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-deadlocks
+- [ ] 06-memory-management
+- [ ] 07-virtual-memory
+- [ ] 08-file-systems
+
+### Часть 3. Темы для опытных
+
+- [ ] 09-io-and-async
+- [ ] 10-virtualization
+- [ ] 11-security
+
+## networks
+
+### Часть 1. Основы
+
+- [ ] 01-layers-and-model
+- [ ] 02-ip-and-routing
+- [ ] 03-tcp-and-udp
+- [ ] 04-dns
+- [ ] 05-http
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-tls
+- [ ] 07-http2-http3
+- [ ] 08-sockets
+- [ ] 09-realtime-and-rpc
+
+### Часть 3. Темы для опытных
+
+- [ ] 10-congestion-control
+- [ ] 11-load-balancing-and-cdn
+- [ ] 12-troubleshooting-and-security
+
+## theory-of-computation
+
+### Часть 1. Основы
+
+- [ ] 01-logic-and-proofs
+- [ ] 02-sets-relations-functions
+- [ ] 03-combinatorics-and-probability
+- [ ] 04-graph-theory
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-number-theory
+- [ ] 06-finite-automata
+- [ ] 07-context-free-languages
+
+### Часть 3. Темы для опытных
+
+- [ ] 08-turing-machines
+- [ ] 09-complexity-classes
+- [ ] 10-coping-with-hardness
+
+## compilers
+
+### Часть 1. Основы
+
+- [ ] 01-pipeline-and-interpreters
+- [ ] 02-lexing
+- [ ] 03-parsing
+- [ ] 04-tree-walking-interpreter
+
+### Часть 2. Продвинутые темы
+
+- [ ] 05-semantic-analysis-and-types
+- [ ] 06-bytecode-and-vm
+- [ ] 07-intermediate-representation
+
+### Часть 3. Темы для опытных
+
+- [ ] 08-code-generation
+- [ ] 09-runtime-and-gc
+- [ ] 10-jit

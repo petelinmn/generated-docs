@@ -70,3 +70,4 @@ return price;
 - [Рецепт: лента новостей](../../recipes/news-feed/overview.ru.md)
 - [Рецепт: подсказки в поиске](../../recipes/search-autocomplete/overview.ru.md)
 - [Облака: хранилище](../../../cloud/modules/04-storage/overview.ru.md)
+- Структуры под кеш: [хеш-таблицы и LRU](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md)

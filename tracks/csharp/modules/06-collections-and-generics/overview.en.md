@@ -81,3 +81,4 @@ Console.WriteLine(Max(3, 7));            // 7
 - [Go generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)
 - [Rust collections and strings](../../../rust/modules/04-collections-and-strings/overview.en.md)
 - [Rust advanced type system](../../../rust/modules/16-advanced-types/overview.en.md)
+- Data structure theory: [arrays and linked lists](../../../algorithms/modules/02-arrays-and-linked-lists/overview.en.md)

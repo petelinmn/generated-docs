@@ -78,3 +78,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Аналог в Python: [Производительность](../../../python/modules/18-performance/overview.ru.md)
 - [Производительность и профилирование Go](../../../golang/modules/17-performance-and-profiling/overview.ru.md)
 - [Производительность и память в Rust](../../../rust/modules/19-performance-and-memory/overview.ru.md)
+- Оценка до измерения: [анализ сложности](../../../algorithms/modules/01-complexity-analysis/overview.ru.md)

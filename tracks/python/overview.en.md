@@ -100,6 +100,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [TypeScript](../typescript/overview.en.md) — static types in another ecosystem: compare with Python type annotations
 - [PostgreSQL](../postgresql/overview.en.md) — databases for Python applications
 - [Software design](../software-design/overview.en.md) — principles and patterns in Python and C#
+- [Algorithms and data structures](../algorithms/overview.en.md) — examples in Python
 
 ## Sources
 

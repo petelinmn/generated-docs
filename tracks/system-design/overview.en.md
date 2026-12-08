@@ -94,6 +94,7 @@ The expert files of all 17 modules have been expanded according to the original 
 - [PostgreSQL](../postgresql/overview.en.md) — relational storage
 - [Kafka](../kafka/overview.en.md) and [RabbitMQ](../rabbitmq/overview.en.md) — message brokers
 - [OpenSearch](../opensearch/overview.en.md) — search
+- [Computer networks](../networks/overview.en.md) — the protocols a system is built on
 
 ## Sources
 

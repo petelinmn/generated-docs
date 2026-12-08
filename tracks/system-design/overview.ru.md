@@ -94,6 +94,7 @@ System design — это умение превратить требования 
 - [PostgreSQL](../postgresql/overview.ru.md) — реляционное хранилище
 - [Kafka](../kafka/overview.ru.md) и [RabbitMQ](../rabbitmq/overview.ru.md) — брокеры сообщений
 - [OpenSearch](../opensearch/overview.ru.md) — поиск
+- [Компьютерные сети](../networks/overview.ru.md) — протоколы, на которых строится система
 
 ## Источники
 

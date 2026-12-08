@@ -2,6 +2,7 @@ import type { Lang } from './sidebar.mts'
 
 // Track groups for the navigation menu. Keep in sync with the tables in README.ru.md / README.en.md.
 export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = [
+  { title: { ru: 'Computer Science', en: 'Computer Science' }, tracks: ['algorithms', 'computer-architecture', 'operating-systems', 'networks', 'theory-of-computation', 'compilers'] },
   { title: { ru: 'Языки', en: 'Languages' }, tracks: ['csharp', 'python', 'javascript', 'typescript', 'golang', 'rust'] },
   { title: { ru: 'Фронтенд', en: 'Frontend' }, tracks: ['react', 'rxjs', 'angular'] },
   { title: { ru: 'Данные и сообщения', en: 'Data and messaging' }, tracks: ['postgresql', 'mssql', 'opensearch', 'rabbitmq', 'kafka'] },

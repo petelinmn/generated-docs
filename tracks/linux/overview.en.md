@@ -89,6 +89,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 - [Kubernetes](../kubernetes/overview.en.md) — the next step: modules 01–06 of this track are required for Kubernetes
 - [CI/CD](../cicd/overview.en.md) — shell and bash scripts in pipeline steps
+- [Operating systems](../operating-systems/overview.en.md) — the principles behind the Linux tools
 
 ## Sources
 

@@ -81,3 +81,4 @@ Console.WriteLine(Max(3, 7));            // 7
 - [Дженерики и итераторы Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)
 - [Коллекции и строки в Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md)
 - [Продвинутая система типов Rust](../../../rust/modules/16-advanced-types/overview.ru.md)
+- Теория структур: [массивы и связные списки](../../../algorithms/modules/02-arrays-and-linked-lists/overview.ru.md)

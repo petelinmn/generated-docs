@@ -79,6 +79,7 @@ list
 - C# analogue: types and variables in the [.NET track](../../../csharp/overview.en.md).
 - [Go basics](../../../golang/modules/01-basics-and-toolchain/overview.en.md)
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
+- How these structures work: [stacks, queues and hash tables](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md)
 
 ## Sources
 

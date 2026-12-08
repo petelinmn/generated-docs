@@ -77,3 +77,4 @@ set lookup faster than list: True
 - JavaScript analogue: [Performance and memory](../../../javascript/modules/19-performance-and-memory/overview.en.md)
 - [Go performance and profiling](../../../golang/modules/17-performance-and-profiling/overview.en.md)
 - [Rust performance and memory](../../../rust/modules/19-performance-and-memory/overview.en.md)
+- Estimating before measuring: [complexity analysis](../../../algorithms/modules/01-complexity-analysis/overview.en.md)

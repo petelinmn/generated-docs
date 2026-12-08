@@ -70,3 +70,4 @@ return price;
 - [Recipe: news feed](../../recipes/news-feed/overview.en.md)
 - [Recipe: search autocomplete](../../recipes/search-autocomplete/overview.en.md)
 - [Cloud: storage](../../../cloud/modules/04-storage/overview.en.md)
+- Structures behind a cache: [hash tables and LRU](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md)

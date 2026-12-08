@@ -78,3 +78,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Python analogue: [Performance](../../../python/modules/18-performance/overview.en.md)
 - [Go performance and profiling](../../../golang/modules/17-performance-and-profiling/overview.en.md)
 - [Rust performance and memory](../../../rust/modules/19-performance-and-memory/overview.en.md)
+- Estimating before measuring: [complexity analysis](../../../algorithms/modules/01-complexity-analysis/overview.en.md)

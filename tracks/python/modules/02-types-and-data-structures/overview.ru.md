@@ -79,6 +79,7 @@ list
 - Аналог в C#: типы и переменные в треке [.NET](../../../csharp/overview.ru.md).
 - [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
+- Как устроены эти структуры: [стеки, очереди и хеш-таблицы](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md)
 
 ## Источники
 
