@@ -61,3 +61,4 @@ pg_restore -U postgres -d restored /tmp/shop.dump
 - То же в других треках: [мультирегион и восстановление](../../../system-design/modules/16-multi-region-and-dr/overview.ru.md)
 - [pg_dump](../../tools/pg-dump/overview.ru.md)
 - [MSSQL: резервные копии](../../../mssql/modules/12-backups-and-recovery/overview.ru.md)
+- Резервные копии в ClickHouse: [Эксплуатация и безопасность](../../../clickhouse/modules/12-operations-and-security/overview.ru.md)

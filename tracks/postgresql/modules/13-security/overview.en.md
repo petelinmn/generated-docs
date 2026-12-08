@@ -63,3 +63,4 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 - [Recipe: safe configuration](../../recipes/configuration/overview.en.md)
 - [MSSQL: security](../../../mssql/modules/13-security/overview.en.md)
 - Encryption theory: [symmetric encryption](../../../cryptography/modules/03-symmetric-encryption/overview.en.md)
+- Access and operations in ClickHouse: [Operations and security](../../../clickhouse/modules/12-operations-and-security/overview.en.md)

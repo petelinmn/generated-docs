@@ -73,6 +73,6 @@ SELECT * FROM remote('learn-ch2', shop.events);
 ## Связанные материалы
 
 - Пререквизиты: [MergeTree](../03-mergetree-and-primary-key/overview.ru.md), [загрузка данных](../05-inserting-data/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [12 · Эксплуатация и безопасность](../12-operations-and-security/overview.ru.md)
 - [Репликация в PostgreSQL](../../../postgresql/modules/11-replication/overview.ru.md)
 - [Репликация и доступность в Kafka](../../../kafka/modules/07-replication-and-availability/overview.ru.md)

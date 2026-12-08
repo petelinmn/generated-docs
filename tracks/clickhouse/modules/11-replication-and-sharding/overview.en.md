@@ -73,6 +73,6 @@ SELECT * FROM remote('learn-ch2', shop.events);
 ## Related materials
 
 - Prerequisites: [MergeTree](../03-mergetree-and-primary-key/overview.en.md), [loading data](../05-inserting-data/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [12 · Operations and security](../12-operations-and-security/overview.en.md)
 - [Replication in PostgreSQL](../../../postgresql/modules/11-replication/overview.en.md)
 - [Replication and availability in Kafka](../../../kafka/modules/07-replication-and-availability/overview.en.md)
