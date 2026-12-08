@@ -84,5 +84,5 @@ print(list(in_order(root)))
 ## Связанные материалы
 
 - Пререквизиты: [04 · Рекурсия и бинарный поиск](../04-recursion-and-binary-search/overview.ru.md)
-- Дальше: [дорожная карта трека](../../overview.ru.md)
+- Дальше: [07 · Кучи и очереди с приоритетом](../07-heaps-and-priority-queues/overview.ru.md)
 - Применение: [индексы PostgreSQL](../../../postgresql/modules/05-indexes/overview.ru.md), [хранение данных в system design](../../../system-design/modules/04-data-storage/overview.ru.md)

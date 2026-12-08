@@ -84,5 +84,5 @@ print(list(in_order(root)))
 ## Related materials
 
 - Prerequisites: [04 · Recursion and binary search](../04-recursion-and-binary-search/overview.en.md)
-- Next: [the track roadmap](../../overview.en.md)
+- Next: [07 · Heaps and priority queues](../07-heaps-and-priority-queues/overview.en.md)
 - Applications: [PostgreSQL indexes](../../../postgresql/modules/05-indexes/overview.en.md), [data storage in system design](../../../system-design/modules/04-data-storage/overview.en.md)

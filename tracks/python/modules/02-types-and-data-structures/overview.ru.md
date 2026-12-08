@@ -80,6 +80,7 @@ list
 - [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 - Как устроены эти структуры: [стеки, очереди и хеш-таблицы](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md)
+- Очередь с приоритетом поверх списка: [Кучи и очереди с приоритетом](../../../algorithms/modules/07-heaps-and-priority-queues/overview.ru.md)
 
 ## Источники
 
