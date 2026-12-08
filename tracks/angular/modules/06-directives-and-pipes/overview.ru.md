@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, directives, pipes]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Директивы и пайпы
@@ -86,3 +86,4 @@ console.log(html(await render(App)));
 - [04 · Взаимодействие компонентов](../../modules/04-component-interaction/overview.ru.md)
 - [05 · Внедрение зависимостей](../../modules/05-dependency-injection/overview.ru.md)
 - [Строки, числа и даты в JavaScript](../../../javascript/modules/08-strings-numbers-dates-regex/overview.ru.md)
+- [Angular: стили и анимации](../14-styling-and-animations/overview.ru.md)

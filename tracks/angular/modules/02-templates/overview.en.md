@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, templates, control-flow, data-binding]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Templates
@@ -98,3 +98,4 @@ console.log(html(fixture));
 - [JSX and components in React](../../../react/modules/01-components-and-jsx/overview.en.md)
 - [Angular signals](../03-signals/overview.en.md)
 - [Angular component interaction](../04-component-interaction/overview.en.md)
+- [Angular styling and animations](../14-styling-and-animations/overview.en.md)

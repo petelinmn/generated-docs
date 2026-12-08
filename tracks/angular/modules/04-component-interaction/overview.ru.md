@@ -104,3 +104,4 @@ starsChange 4
 - [Angular: директивы и пайпы](../06-directives-and-pipes/overview.ru.md)
 - [Angular: маршрутизация](../07-routing/overview.ru.md)
 - [Angular: обнаружение изменений](../12-change-detection/overview.ru.md)
+- [Angular: стили и анимации](../14-styling-and-animations/overview.ru.md)

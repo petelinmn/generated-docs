@@ -104,3 +104,4 @@ starsChange 4
 - [Angular directives and pipes](../06-directives-and-pipes/overview.en.md)
 - [Angular routing](../07-routing/overview.en.md)
 - [Angular change detection](../12-change-detection/overview.en.md)
+- [Angular styling and animations](../14-styling-and-animations/overview.en.md)

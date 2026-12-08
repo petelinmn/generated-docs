@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [dom, events, event-bubbling, event-delegation, fetch, web-storage, shadow-dom, custom-elements, cors, web-workers]
 versions: "WHATWG DOM и HTML Living Standard; проверено в Chrome 157 (headless)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Браузер: DOM и события
@@ -92,3 +92,4 @@ clicked One
 - [Refs и DOM в React](../../../react/modules/07-refs-and-dom/overview.ru.md)
 - [RxJS: создание потоков](../../../rxjs/modules/02-creation/overview.ru.md)
 - [Angular: шаблоны](../../../angular/modules/02-templates/overview.ru.md)
+- [Angular: стили и анимации](../../../angular/modules/14-styling-and-animations/overview.ru.md)
