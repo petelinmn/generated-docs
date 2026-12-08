@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, components, inputs-outputs, content-projection]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Взаимодействие компонентов
@@ -103,3 +103,4 @@ starsChange 4
 - [Angular: внедрение зависимостей](../05-dependency-injection/overview.ru.md)
 - [Angular: директивы и пайпы](../06-directives-and-pipes/overview.ru.md)
 - [Angular: маршрутизация](../07-routing/overview.ru.md)
+- [Angular: обнаружение изменений](../12-change-detection/overview.ru.md)

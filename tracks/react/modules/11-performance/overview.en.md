@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, performance, memoization, react-compiler, profiling]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 # Rendering performance
@@ -75,3 +75,4 @@ function Down() { return <><Field /><Expensive /></>; }
 - [12 · Concurrent features](../12-concurrent-features/overview.en.md)
 - [Redux Toolkit](../../libraries/redux/overview.en.md)
 - [MobX](../../libraries/mobx/overview.en.md)
+- [Angular change detection](../../../angular/modules/12-change-detection/overview.en.md)

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, rxjs, signals, interop]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · RxJS в Angular
@@ -113,3 +113,4 @@ console.log(html(fixture));
 - [08 · HTTP](../../modules/08-http/overview.ru.md)
 - [RxJS: операторы высшего порядка](../../../rxjs/modules/06-higher-order-mapping/overview.ru.md)
 - [RxJS: паттерны и подвохи](../../../rxjs/modules/12-patterns-and-pitfalls/overview.ru.md)
+- [Angular: обнаружение изменений](../12-change-detection/overview.ru.md)

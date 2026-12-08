@@ -82,3 +82,4 @@ console.log(total());
 - [Angular forms](../09-forms/overview.en.md)
 - [RxJS in Angular](../10-rxjs-in-angular/overview.en.md)
 - [Angular state management](../11-state-management/overview.en.md)
+- [Angular change detection](../12-change-detection/overview.en.md)

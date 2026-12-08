@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, performance, memoization, react-compiler, profiling]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 # Производительность рендера
@@ -75,3 +75,4 @@ function Down() { return <><Field /><Expensive /></>; }
 - [12 · Конкурентные возможности](../12-concurrent-features/overview.ru.md)
 - [Redux Toolkit](../../libraries/redux/overview.ru.md)
 - [MobX](../../libraries/mobx/overview.ru.md)
+- [Angular: обнаружение изменений](../../../angular/modules/12-change-detection/overview.ru.md)
