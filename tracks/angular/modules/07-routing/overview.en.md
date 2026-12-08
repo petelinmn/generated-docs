@@ -96,3 +96,4 @@ user 2, tab orders
 - [RxJS: higher-order mapping](../../../rxjs/modules/06-higher-order-mapping/overview.en.md)
 - [Angular HTTP](../08-http/overview.en.md)
 - [Angular state management](../11-state-management/overview.en.md)
+- [Angular performance](../15-performance/overview.en.md)

@@ -87,4 +87,4 @@ new / new
 - [04 · Component interaction](../../modules/04-component-interaction/overview.en.md)
 - [10 · RxJS in Angular](../../modules/10-rxjs-in-angular/overview.en.md)
 - [React performance](../../../react/modules/11-performance/overview.en.md)
-- [Angular testing](../13-testing/overview.en.md)
+- [Angular performance](../15-performance/overview.en.md)

@@ -96,3 +96,4 @@ user 2, tab orders
 - [RxJS: операторы высшего порядка](../../../rxjs/modules/06-higher-order-mapping/overview.ru.md)
 - [Angular: HTTP](../08-http/overview.ru.md)
 - [Angular: управление состоянием](../11-state-management/overview.ru.md)
+- [Angular: производительность](../15-performance/overview.ru.md)

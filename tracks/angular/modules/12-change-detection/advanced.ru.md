@@ -26,7 +26,7 @@ updated: 2026-12-08
 import { Component, signal } from '@angular/core';
 import { render } from './harness';
 
-const seen = new Set<string>(); // a Set: dev mode evaluates templates twice
+const seen = new Set<string>(); // dev mode may evaluate a template more than once
 const mark = (name: string) => (seen.add(name), '');
 const counter = signal(0);
 

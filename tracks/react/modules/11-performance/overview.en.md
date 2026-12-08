@@ -76,3 +76,4 @@ function Down() { return <><Field /><Expensive /></>; }
 - [Redux Toolkit](../../libraries/redux/overview.en.md)
 - [MobX](../../libraries/mobx/overview.en.md)
 - [Angular change detection](../../../angular/modules/12-change-detection/overview.en.md)
+- [Angular performance](../../../angular/modules/15-performance/overview.en.md)
