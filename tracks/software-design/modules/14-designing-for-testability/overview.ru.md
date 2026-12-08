@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [testability,test-double,seam,pure-function,functional-core,dependency-injection,stub,spy,mock]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Проектирование для тестируемости
@@ -92,3 +92,4 @@ good afternoon
 - [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)
 - [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)
 - [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)
+- [Angular: тестирование](../../../angular/modules/13-testing/overview.ru.md)

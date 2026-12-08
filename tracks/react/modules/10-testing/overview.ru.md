@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [react, testing, vitest, testing-library, unit-testing]
 versions: "React 19.3"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 # Тестирование
@@ -80,3 +80,4 @@ test('increments on click', async () => {
 - Те же идеи на стороне сервера: [unit-тесты в C#](../../../csharp/modules/16-testing-unit/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [Проект: доска задач](../../projects/task-board/overview.ru.md)
+- [Angular: тестирование](../../../angular/modules/13-testing/overview.ru.md)

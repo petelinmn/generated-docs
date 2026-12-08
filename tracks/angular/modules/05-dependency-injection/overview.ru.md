@@ -102,3 +102,4 @@ console.log(html(fixture));
 - [Angular: директивы и пайпы](../06-directives-and-pipes/overview.ru.md)
 - [Angular: маршрутизация](../07-routing/overview.ru.md)
 - [Angular: управление состоянием](../11-state-management/overview.ru.md)
+- [Angular: тестирование](../13-testing/overview.ru.md)

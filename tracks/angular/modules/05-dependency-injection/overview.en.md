@@ -102,3 +102,4 @@ console.log(html(fixture));
 - [Angular directives and pipes](../06-directives-and-pipes/overview.en.md)
 - [Angular routing](../07-routing/overview.en.md)
 - [Angular state management](../11-state-management/overview.en.md)
+- [Angular testing](../13-testing/overview.en.md)

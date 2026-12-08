@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [testability,test-double,seam,pure-function,functional-core,dependency-injection,stub,spy,mock]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
 status: verified
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Designing for testability
@@ -92,3 +92,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - [Go design and idioms](../../../golang/modules/19-design-and-idioms/overview.en.md)
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
 - [Rust design and idioms](../../../rust/modules/20-design-and-idioms/overview.en.md)
+- [Angular testing](../../../angular/modules/13-testing/overview.en.md)

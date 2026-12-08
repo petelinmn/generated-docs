@@ -87,3 +87,4 @@ new / new
 - [04 · Взаимодействие компонентов](../../modules/04-component-interaction/overview.ru.md)
 - [10 · RxJS в Angular](../../modules/10-rxjs-in-angular/overview.ru.md)
 - [Производительность React](../../../react/modules/11-performance/overview.ru.md)
+- [Angular: тестирование](../13-testing/overview.ru.md)

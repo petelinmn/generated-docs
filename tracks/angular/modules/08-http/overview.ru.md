@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [angular, http, interceptors]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · HTTP
@@ -102,3 +102,4 @@ backend.expectOne('https://other.example/data').flush({});
 - [Проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
 - [Angular: формы](../09-forms/overview.ru.md)
 - [Angular: RxJS в Angular](../10-rxjs-in-angular/overview.ru.md)
+- [Angular: тестирование](../13-testing/overview.ru.md)
