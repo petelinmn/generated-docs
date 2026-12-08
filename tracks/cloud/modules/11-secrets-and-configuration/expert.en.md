@@ -9,7 +9,7 @@ part: 2
 tags: [secrets, key-vault, app-configuration, rotation, configuration]
 versions: "Azure Key Vault; Azure App Configuration; Azure.Security.KeyVault.Secrets 4.12.0; Azure.Extensions.AspNetCore.Configuration.Secrets 1.5.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Secrets and configuration: expert
@@ -52,7 +52,15 @@ If configuration is read from Key Vault at startup, an unreachable vault or a pe
 
 ## Interview questions
 
-<details><summary>1. How is `Db:Host` named as a secret?</summary>
+<details><summary>1. What does Key Vault hold?</summary>
+
+Secrets, keys, certificates.
+
+→ [basics](basics.en.md#key-vault)
+
+</details>
+
+<details><summary>2. How is `Db:Host` named as a secret?</summary>
 
 `Db--Host`.
 
@@ -60,7 +68,7 @@ If configuration is read from Key Vault at startup, an unreachable vault or a pe
 
 </details>
 
-<details><summary>2. What does purge protection give?</summary>
+<details><summary>3. What does purge protection give?</summary>
 
 No permanent deletion before the interval ends.
 
@@ -68,7 +76,7 @@ No permanent deletion before the interval ends.
 
 </details>
 
-<details><summary>3. Will the app see a rotation by itself?</summary>
+<details><summary>4. Will the app see a rotation by itself?</summary>
 
 Not without a reload.
 
@@ -76,7 +84,7 @@ Not without a reload.
 
 </details>
 
-<details><summary>4. Why two keys?</summary>
+<details><summary>5. Why two keys?</summary>
 
 So rotation does not break current clients.
 
@@ -84,7 +92,7 @@ So rotation does not break current clients.
 
 </details>
 
-<details><summary>5. App Configuration versus Key Vault?</summary>
+<details><summary>6. App Configuration versus Key Vault?</summary>
 
 Settings and flags versus secrets.
 
@@ -92,7 +100,7 @@ Settings and flags versus secrets.
 
 </details>
 
-<details><summary>6. When does App Configuration refresh?</summary>
+<details><summary>7. When does App Configuration refresh?</summary>
 
 On incoming requests after the interval.
 
@@ -100,7 +108,7 @@ On incoming requests after the interval.
 
 </details>
 
-<details><summary>7. Why not read a secret per request?</summary>
+<details><summary>8. Why not read a secret per request?</summary>
 
 Throttling and latency.
 
@@ -108,7 +116,7 @@ Throttling and latency.
 
 </details>
 
-<details><summary>8. What can stop an app using Key Vault from starting?</summary>
+<details><summary>9. What can stop an app using Key Vault from starting?</summary>
 
 Permissions, networking, a missing identity.
 
@@ -116,7 +124,7 @@ Permissions, networking, a missing identity.
 
 </details>
 
-<details><summary>9. How best to protect a secret for Azure access?</summary>
+<details><summary>10. How best to protect a secret for Azure access?</summary>
 
 Have none: use a managed identity.
 
@@ -135,6 +143,7 @@ Have none: use a managed identity.
 
 ## Sources
 
+- [Key Vault basic concepts](https://learn.microsoft.com/en-us/azure/key-vault/general/basic-concepts)
 - [Soft delete](https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview)
 - [Key Vault RBAC](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide)
 - [Service limits](https://learn.microsoft.com/en-us/azure/key-vault/general/service-limits)

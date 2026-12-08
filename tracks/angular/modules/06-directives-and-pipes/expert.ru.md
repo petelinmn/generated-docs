@@ -9,7 +9,7 @@ part: 1
 tags: [angular, directives, pipes]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Директивы и пайпы: экспертная теория
@@ -209,7 +209,15 @@ console.log(html(await render(App)));
 
 ## Вопросы с собеседований
 
-<details><summary>1. Чем разделяются параметры пайпа?</summary>
+<details><summary>1. Что задаёт `host`?</summary>
+
+Привязки и обработчики элемента.
+
+→ [основы](basics.ru.md#атрибутная-директива)
+
+</details>
+
+<details><summary>2. Чем разделяются параметры пайпа?</summary>
 
 Двоеточиями.
 
@@ -217,7 +225,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>2. Нужно ли импортировать `uppercase`?</summary>
+<details><summary>3. Нужно ли импортировать `uppercase`?</summary>
 
 Да.
 
@@ -225,7 +233,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>3. Когда вызывается чистый пайп?</summary>
+<details><summary>4. Когда вызывается чистый пайп?</summary>
 
 При новом значении или ссылке.
 
@@ -233,7 +241,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>4. Что сильнее: пайп или `?:`?</summary>
+<details><summary>5. Что сильнее: пайп или `?:`?</summary>
 
 Пайп.
 
@@ -241,7 +249,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>5. Кто отписывается у `async`?</summary>
+<details><summary>6. Кто отписывается у `async`?</summary>
 
 Сам пайп.
 
@@ -249,7 +257,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>6. Что внедряет структурная директива?</summary>
+<details><summary>7. Что внедряет структурная директива?</summary>
 
 `TemplateRef` и `ViewContainerRef`.
 
@@ -257,7 +265,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>7. Зачем `ngTemplateContextGuard`?</summary>
+<details><summary>8. Зачем `ngTemplateContextGuard`?</summary>
 
 Типизировать переменные `let`.
 
@@ -265,7 +273,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>8. Видны ли входы host-директивы по умолчанию?</summary>
+<details><summary>9. Видны ли входы host-директивы по умолчанию?</summary>
 
 Нет.
 
@@ -273,7 +281,7 @@ console.log(html(await render(App)));
 
 </details>
 
-<details><summary>9. Кто побеждает в споре за стиль?</summary>
+<details><summary>10. Кто побеждает в споре за стиль?</summary>
 
 Привязка шаблона.
 
@@ -291,6 +299,7 @@ console.log(html(await render(App)));
 
 ## Источники
 
+- [Directives](https://angular.dev/guide/directives)
 - [Attribute directives](https://angular.dev/guide/directives/attribute-directives)
 - [Structural directives](https://angular.dev/guide/directives/structural-directives)
 - [Directive composition](https://angular.dev/guide/directives/directive-composition-api)

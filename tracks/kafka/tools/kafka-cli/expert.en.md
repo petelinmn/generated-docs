@@ -9,7 +9,7 @@ part: 1
 tags: [kafka, kafka-cli, kafka-topics, consumer-groups, administration]
 versions: "Apache Kafka 4.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Kafka CLI: expert
@@ -89,7 +89,15 @@ The file is passed as `--command-config client.properties`; keep it out of git.
 
 ## Interview questions
 
-<details><summary>1. How to send a keyed message?</summary>
+<details><summary>1. What does `Isr` show?</summary>
+
+The in-sync replicas.
+
+→ [basics](basics.en.md#topics)
+
+</details>
+
+<details><summary>2. How to send a keyed message?</summary>
 
 `parse.key` and `key.separator`.
 
@@ -97,7 +105,7 @@ The file is passed as `--command-config client.properties`; keep it out of git.
 
 </details>
 
-<details><summary>2. When does `--from-beginning` apply?</summary>
+<details><summary>3. When does `--from-beginning` apply?</summary>
 
 When the group has no position.
 
@@ -105,7 +113,7 @@ When the group has no position.
 
 </details>
 
-<details><summary>3. What is LAG?</summary>
+<details><summary>4. What is LAG?</summary>
 
 Records the group has not read.
 
@@ -113,7 +121,7 @@ Records the group has not read.
 
 </details>
 
-<details><summary>4. Can an active group's offsets be reset?</summary>
+<details><summary>5. Can an active group's offsets be reset?</summary>
 
 No.
 
@@ -121,7 +129,7 @@ No.
 
 </details>
 
-<details><summary>5. Can the partition count be reduced?</summary>
+<details><summary>6. Can the partition count be reduced?</summary>
 
 No.
 
@@ -129,7 +137,7 @@ No.
 
 </details>
 
-<details><summary>6. What does `--delete-config` do?</summary>
+<details><summary>7. What does `--delete-config` do?</summary>
 
 Restores the default.
 
@@ -137,7 +145,7 @@ Restores the default.
 
 </details>
 
-<details><summary>7. What does `--generate` do?</summary>
+<details><summary>8. What does `--generate` do?</summary>
 
 Only proposes a plan.
 
@@ -145,7 +153,7 @@ Only proposes a plan.
 
 </details>
 
-<details><summary>8. How to pass SASL settings?</summary>
+<details><summary>9. How to pass SASL settings?</summary>
 
 `--command-config`.
 
@@ -165,5 +173,6 @@ Only proposes a plan.
 
 ## Sources
 
+- [Basic Kafka operations](https://kafka.apache.org/43/documentation/#basic_ops)
 - [Kafka quickstart](https://kafka.apache.org/43/documentation/#quickstart)
 - [Security: client configuration](https://kafka.apache.org/43/documentation/#security_configclients)

@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, dotnet, csharp, opensearch-client, client-library]
 versions: "OpenSearch 3.10.1; OpenSearch.Client 2.4.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: OpenSearch.Client for .NET
@@ -18,156 +18,170 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Which field does the `PublishedAt` property become?
+## 1. 🟢 What to check after a request when exceptions are off?
 
-- A) `publishedat`
-- B) `publishedAt`
-- C) `PublishedAt`
-- D) `published_at`
+- A) Only `Documents`
+- B) `IsValid`
+- C) Nothing
+- D) `GC.Collect`
 
 <details><summary>Answer</summary>
 
-**B.** camelCase by default.
+**B.** Errors are not thrown.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 How many documents does a search without `Size` return?
+## 2. 🟢 Which field does the `PublishedAt` property become?
 
-- A) 100
-- B) 0
-- C) Up to 10
-- D) All
+- A) `published_at`
+- B) `publishedat`
+- C) `publishedAt`
+- D) `PublishedAt`
 
 <details><summary>Answer</summary>
 
-**C.** The server default.
+**C.** camelCase by default.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Which field type suits aggregating by author?
+## 3. 🟢 How many documents does a search without `Size` return?
 
-- A) `text`
-- B) `date`
-- C) `binary`
-- D) `keyword`
+- A) All
+- B) 100
+- C) 0
+- D) Up to 10
 
 <details><summary>Answer</summary>
 
-**D.** Whole values are needed.
+**D.** The server default.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 `IsValid=false`, `Documents.Count=0`. What does it mean?
+## 4. 🟢 Which field type suits aggregating by author?
 
-- A) The request failed
-- B) Nothing matched
-- C) The index is empty
-- D) This is normal
+- A) `keyword`
+- B) `text`
+- C) `date`
+- D) `binary`
 
 <details><summary>Answer</summary>
 
-**A.** Look at `ServerError`.
+**A.** Whole values are needed.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 `IsValid=false`, `Documents.Count=0`. What does it mean?
+
+- A) This is normal
+- B) The request failed
+- C) Nothing matched
+- D) The index is empty
+
+<details><summary>Answer</summary>
+
+**B.** Look at `ServerError`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 One bulk document is invalid. What about the rest?
+## 6. 🟡 One bulk document is invalid. What about the rest?
 
-- A) Awaiting retry
-- B) Written
-- C) Cancelled
-- D) Written after a rollback
+- A) Written after a rollback
+- B) Awaiting retry
+- C) Written
+- D) Cancelled
 
 <details><summary>Answer</summary>
 
-**B.** Bulk is not a transaction.
+**C.** Bulk is not a transaction.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What does `BulkAll` retry with `BackOffRetries`?
+## 7. 🟡 What does `BulkAll` retry with `BackOffRetries`?
 
-- A) All documents
-- B) Nothing
-- C) Items rejected for overload
-- D) Mapping errors
+- A) Mapping errors
+- B) All documents
+- C) Nothing
+- D) Items rejected for overload
 
 <details><summary>Answer</summary>
 
-**C.** A 429 is temporary.
+**D.** A 429 is temporary.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What continues a paged read?
+## 8. 🟡 What continues a paged read?
 
-- A) An unlimited page number
-- B) The client's id
-- C) A new index
-- D) The last hit's `Sorts` values
+- A) The last hit's `Sorts` values
+- B) An unlimited page number
+- C) The client's id
+- D) A new index
 
 <details><summary>Answer</summary>
 
-**D.** `search_after`.
+**A.** `search_after`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 `ThrowExceptions` is on and you search a missing index. What happens?
+## 9. 🔴 `ThrowExceptions` is on and you search a missing index. What happens?
 
-- A) A reply with `IsValid=false`, no exception
-- B) `OpenSearchClientException`
-- C) `NullReferenceException`
-- D) The index gets created
+- A) The index gets created
+- B) A reply with `IsValid=false`, no exception
+- C) `OpenSearchClientException`
+- D) `NullReferenceException`
 
 <details><summary>Answer</summary>
 
-**A.** A 404 counts as a successful call.
+**B.** A 404 counts as a successful call.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What does `DisableDirectStreaming` cost?
+## 10. 🔴 What does `DisableDirectStreaming` cost?
 
-- A) No retries
-- B) Memory for buffers
-- C) Data loss
-- D) TLS is off
+- A) TLS is off
+- B) No retries
+- C) Memory for buffers
+- D) Data loss
 
 <details><summary>Answer</summary>
 
-**B.** Bodies are buffered.
+**C.** Bodies are buffered.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Why is a callback always returning `true` dangerous?
+## 11. 🔴 Why is a callback always returning `true` dangerous?
 
-- A) It breaks bulk
-- B) It changes the mapping
-- C) It disables certificate validation
-- D) It slows requests
+- A) It slows requests
+- B) It breaks bulk
+- C) It changes the mapping
+- D) It disables certificate validation
 
 <details><summary>Answer</summary>
 
-**C.** The server can be impersonated.
+**D.** The server can be impersonated.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 11. 🔴 When is `SniffingConnectionPool` wrong?
+## 12. 🔴 When is `SniffingConnectionPool` wrong?
 
-- A) In threaded code
-- B) With bulk
-- C) With async
-- D) Behind a load balancer
+- A) Behind a load balancer
+- B) In threaded code
+- C) With bulk
+- D) With async
 
 <details><summary>Answer</summary>
 
-**D.** Node addresses are unreachable.
+**A.** Node addresses are unreachable.
 → [Expert theory](expert.en.md)
 
 </details>

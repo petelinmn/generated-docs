@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, subject, multicasting, sharereplay]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Subjects and sharing: expert
@@ -142,7 +142,15 @@ The `multicast`, `publish`, `publishReplay` and `refCount` operators are depreca
 
 ## Interview questions
 
-<details><summary>1. Does a new `Subject` subscriber get past values?</summary>
+<details><summary>1. How many times does a cold producer run for two subscriptions?</summary>
+
+Twice.
+
+→ [basics](basics.en.md#a-cold-source)
+
+</details>
+
+<details><summary>2. Does a new `Subject` subscriber get past values?</summary>
 
 No.
 
@@ -150,7 +158,7 @@ No.
 
 </details>
 
-<details><summary>2. What does the `BehaviorSubject` constructor require?</summary>
+<details><summary>3. What does the `BehaviorSubject` constructor require?</summary>
 
 An initial value.
 
@@ -158,7 +166,7 @@ An initial value.
 
 </details>
 
-<details><summary>3. Why `asObservable`?</summary>
+<details><summary>4. Why `asObservable`?</summary>
 
 To hide `next`.
 
@@ -166,7 +174,7 @@ To hide `next`.
 
 </details>
 
-<details><summary>4. What does a late `share` subscriber get?</summary>
+<details><summary>5. What does a late `share` subscriber get?</summary>
 
 New values only.
 
@@ -174,7 +182,7 @@ New values only.
 
 </details>
 
-<details><summary>5. What does `share` do with no subscribers?</summary>
+<details><summary>6. What does `share` do with no subscribers?</summary>
 
 Unsubscribes from the source.
 
@@ -182,7 +190,7 @@ Unsubscribes from the source.
 
 </details>
 
-<details><summary>6. What is the risk of `refCount: false` on an endless source?</summary>
+<details><summary>7. What is the risk of `refCount: false` on an endless source?</summary>
 
 A leak.
 
@@ -190,7 +198,7 @@ A leak.
 
 </details>
 
-<details><summary>7. When does `connectable` start?</summary>
+<details><summary>8. When does `connectable` start?</summary>
 
 On `connect()`.
 
@@ -198,7 +206,7 @@ On `connect()`.
 
 </details>
 
-<details><summary>8. Why is `of(...).pipe(share())` not shared?</summary>
+<details><summary>9. Why is `of(...).pipe(share())` not shared?</summary>
 
 It completes before the second subscription.
 
@@ -206,7 +214,7 @@ It completes before the second subscription.
 
 </details>
 
-<details><summary>9. Does `shareReplay` cache an error?</summary>
+<details><summary>10. Does `shareReplay` cache an error?</summary>
 
 No, the next subscriber retries.
 
@@ -224,6 +232,7 @@ No, the next subscriber retries.
 
 ## Sources
 
+- [Руководство по Subject](https://rxjs.dev/guide/subject)
 - [share](https://rxjs.dev/api/operators/share)
 - [shareReplay](https://rxjs.dev/api/operators/shareReplay)
 - [connectable](https://rxjs.dev/api/index/function/connectable)

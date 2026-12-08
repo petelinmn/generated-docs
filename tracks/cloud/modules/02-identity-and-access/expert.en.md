@@ -9,7 +9,7 @@ part: 1
 tags: [identity, rbac, entra-id, managed-identity, workload-identity]
 versions: "Azure RBAC; Azure.Identity 1.21.0; Azure.Storage.Blobs 12.30.2; Azure.Security.KeyVault.Secrets 4.12.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Identity and access: expert
@@ -56,7 +56,15 @@ The trust condition (issuer, subject, audience) must be precise: a broad one let
 
 ## Interview questions
 
-<details><summary>1. What makes a role assignment?</summary>
+<details><summary>1. Authentication versus authorization?</summary>
+
+Who it is and what it may do.
+
+→ [basics](basics.en.md#principals)
+
+</details>
+
+<details><summary>2. What makes a role assignment?</summary>
 
 Principal, role definition, scope.
 
@@ -64,7 +72,7 @@ Principal, role definition, scope.
 
 </details>
 
-<details><summary>2. `Contributor` versus `Owner`?</summary>
+<details><summary>3. `Contributor` versus `Owner`?</summary>
 
 It cannot assign roles.
 
@@ -72,7 +80,7 @@ It cannot assign roles.
 
 </details>
 
-<details><summary>3. When is a user-assigned identity needed?</summary>
+<details><summary>4. When is a user-assigned identity needed?</summary>
 
 When it is shared or must outlive the resource.
 
@@ -80,7 +88,7 @@ When it is shared or must outlive the resource.
 
 </details>
 
-<details><summary>4. Why not `DefaultAzureCredential` in production?</summary>
+<details><summary>5. Why not `DefaultAzureCredential` in production?</summary>
 
 Unpredictability and extra attempts.
 
@@ -88,7 +96,7 @@ Unpredictability and extra attempts.
 
 </details>
 
-<details><summary>5. Why a `401` when Key Vault is first used?</summary>
+<details><summary>6. Why a `401` when Key Vault is first used?</summary>
 
 It is a challenge telling the client which token to get.
 
@@ -96,7 +104,7 @@ It is a challenge telling the client which token to get.
 
 </details>
 
-<details><summary>6. Is `NotActions` a deny?</summary>
+<details><summary>7. Is `NotActions` a deny?</summary>
 
 No, another role may grant it.
 
@@ -104,7 +112,7 @@ No, another role may grant it.
 
 </details>
 
-<details><summary>7. Can `Contributor` read blobs through Entra ID?</summary>
+<details><summary>8. Can `Contributor` read blobs through Entra ID?</summary>
 
 No, a role with `DataActions` is needed.
 
@@ -112,7 +120,7 @@ No, a role with `DataActions` is needed.
 
 </details>
 
-<details><summary>8. What does workload identity federation replace?</summary>
+<details><summary>9. What does workload identity federation replace?</summary>
 
 Secrets and certificates of external workloads.
 
@@ -120,7 +128,7 @@ Secrets and certificates of external workloads.
 
 </details>
 
-<details><summary>9. Why assign roles to groups?</summary>
+<details><summary>10. Why assign roles to groups?</summary>
 
 Convenience and the assignment limit.
 
@@ -128,7 +136,7 @@ Convenience and the assignment limit.
 
 </details>
 
-<details><summary>10. Why is a storage account key bad?</summary>
+<details><summary>11. Why is a storage account key bad?</summary>
 
 Full access not tied to an identity.
 
@@ -146,6 +154,7 @@ Full access not tied to an identity.
 
 ## Sources
 
+- [Azure RBAC overview](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview)
 - [Role definitions](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions)
 - [Privileged built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged)
 - [RBAC limits](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshoot-limits)

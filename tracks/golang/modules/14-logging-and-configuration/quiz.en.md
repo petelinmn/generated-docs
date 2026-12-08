@@ -9,7 +9,7 @@ part: 2
 tags: [golang, logging, configuration, structured-logging, build]
 versions: "Go 1.27; log/slog; flag"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 14 · Logging and configuration
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `logger.Info("x", "id")` prints:
+## 1. 🟢 The default `slog` level:
 
-- A) A panic
-- B) A `!BADKEY=id` attribute
-- C) `id=""`
-- D) A compile error
+- A) Error
+- B) Info
+- C) Debug
+- D) Warn
 
 <details><summary>Answer</summary>
 
-**B.** The value is missing.
+**B.** Debug is not printed.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 In `app file.txt -v` the `-v` flag:
+## 2. 🟢 `logger.Info("x", "id")` prints:
 
-- A) Causes an error
-- B) Replaces `file.txt`
-- C) Is not parsed
-- D) Is parsed
-
-<details><summary>Answer</summary>
-
-**C.** Parsing already stopped.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟢 `os.Getenv` for a missing variable:
-
-- A) An error
+- A) A compile error
 - B) A panic
-- C) `nil`
-- D) An empty string
+- C) A `!BADKEY=id` attribute
+- D) `id=""`
 
 <details><summary>Answer</summary>
 
-**D.** `LookupEnv` distinguishes.
+**C.** The value is missing.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 To change the log level without a restart:
+## 3. 🟢 In `app file.txt -v` the `-v` flag:
 
-- A) `slog.LevelVar`
-- B) `slog.LevelInfo = 1`
-- C) A new `os.Stdout`
-- D) `flag.Parse` again
+- A) Is parsed
+- B) Causes an error
+- C) Replaces `file.txt`
+- D) Is not parsed
 
 <details><summary>Answer</summary>
 
-**A.** The handler reads it per record.
+**D.** Parsing already stopped.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟢 `os.Getenv` for a missing variable:
+
+- A) An empty string
+- B) An error
+- C) A panic
+- D) `nil`
+
+<details><summary>Answer</summary>
+
+**A.** `LookupEnv` distinguishes.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 To change the log level without a restart:
+
+- A) `flag.Parse` again
+- B) `slog.LevelVar`
+- C) `slog.LevelInfo = 1`
+- D) A new `os.Stdout`
+
+<details><summary>Answer</summary>
+
+**B.** The handler reads it per record.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A handler wrapper without `WithAttrs`, after `With`:
+## 6. 🟡 A handler wrapper without `WithAttrs`, after `With`:
 
-- A) Does not compile
-- B) Loses its behaviour
-- C) Panics
-- D) Works as before
+- A) Works as before
+- B) Does not compile
+- C) Loses its behaviour
+- D) Panics
 
 <details><summary>Answer</summary>
 
-**B.** The inner handler is returned.
+**C.** The inner handler is returned.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 `-X main.version=1.2` sets:
+## 7. 🟡 `-X main.version=1.2` sets:
 
-- A) An environment variable
-- B) The module version
-- C) A string variable at link time
-- D) A constant
+- A) A constant
+- B) An environment variable
+- C) The module version
+- D) A string variable at link time
 
 <details><summary>Answer</summary>
 
-**C.** Constants cannot be set this way.
+**D.** Constants cannot be set this way.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Why pass `getenv` as a parameter?
+## 8. 🟡 Why pass `getenv` as a parameter?
 
-- A) It is faster
-- B) `os.Getenv` is not goroutine-safe
-- C) `flag` requires it
-- D) To test without touching the environment
+- A) To test without touching the environment
+- B) It is faster
+- C) `os.Getenv` is not goroutine-safe
+- D) `flag` requires it
 
 <details><summary>Answer</summary>
 
-**D.** The environment is global state.
+**A.** The environment is global state.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Where should a containerized service log?
+## 9. 🔴 Where should a containerized service log?
 
-- A) To stdout
-- B) To a file in the image
-- C) To an environment variable
-- D) To `/tmp` with its own rotation
+- A) To `/tmp` with its own rotation
+- B) To stdout
+- C) To a file in the image
+- D) To an environment variable
 
 <details><summary>Answer</summary>
 
-**A.** The platform collects them.
+**B.** The platform collects them.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 `CGO_ENABLED=0` is used to:
+## 10. 🔴 `CGO_ENABLED=0` is used to:
 
-- A) Enable `-race`
-- B) Get a static file without C
-- C) Disable the GC
-- D) Speed up goroutines
+- A) Speed up goroutines
+- B) Enable `-race`
+- C) Get a static file without C
+- D) Disable the GC
 
 <details><summary>Answer</summary>
 
-**B.** The race detector does need cgo.
+**C.** The race detector does need cgo.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 A secret in configuration should:
+## 11. 🔴 A secret in configuration should:
 
-- A) Be baked in with `-ldflags`
-- B) Be stored in the image
-- C) Come from outside and never be logged
-- D) Live in the code
+- A) Live in the code
+- B) Be baked in with `-ldflags`
+- C) Be stored in the image
+- D) Come from outside and never be logged
 
 <details><summary>Answer</summary>
 
-**C.** Anything baked in can be extracted.
+**D.** Anything baked in can be extracted.
 → [Expert theory](expert.en.md)
 
 </details>

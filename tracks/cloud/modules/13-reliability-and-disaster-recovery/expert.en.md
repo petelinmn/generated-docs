@@ -9,7 +9,7 @@ part: 3
 tags: [reliability, disaster-recovery, availability-zones, rpo-rto, backup]
 versions: "Azure reliability; Azure.Storage.Blobs 12.30.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Reliability and disaster recovery: expert
@@ -47,7 +47,15 @@ Plans fail on details: images only in one region's registry, Key Vault and confi
 
 ## Interview questions
 
-<details><summary>1. What happens to availability of serial dependencies?</summary>
+<details><summary>1. SLA versus SLO?</summary>
+
+A contract versus an internal target.
+
+→ [basics](basics.en.md#sla-slo-and-arithmetic)
+
+</details>
+
+<details><summary>2. What happens to availability of serial dependencies?</summary>
 
 It multiplies and drops.
 
@@ -55,7 +63,7 @@ It multiplies and drops.
 
 </details>
 
-<details><summary>2. Zonal versus zone-redundant?</summary>
+<details><summary>3. Zonal versus zone-redundant?</summary>
 
 One chosen zone versus spread by the service.
 
@@ -63,7 +71,7 @@ One chosen zone versus spread by the service.
 
 </details>
 
-<details><summary>3. What is RPO?</summary>
+<details><summary>4. What is RPO?</summary>
 
 Tolerable data loss measured in time.
 
@@ -71,7 +79,7 @@ Tolerable data loss measured in time.
 
 </details>
 
-<details><summary>4. When is the secondary readable?</summary>
+<details><summary>5. When is the secondary readable?</summary>
 
 With RA-GRS and RA-GZRS.
 
@@ -79,7 +87,7 @@ With RA-GRS and RA-GZRS.
 
 </details>
 
-<details><summary>5. Why does an async replica lose data?</summary>
+<details><summary>6. Why does an async replica lose data?</summary>
 
 The latest acknowledged writes had not arrived.
 
@@ -87,7 +95,7 @@ The latest acknowledged writes had not arrived.
 
 </details>
 
-<details><summary>6. Why is replication no backup?</summary>
+<details><summary>7. Why is replication no backup?</summary>
 
 Mistakes replicate.
 
@@ -95,7 +103,7 @@ Mistakes replicate.
 
 </details>
 
-<details><summary>7. What is warm standby?</summary>
+<details><summary>8. What is warm standby?</summary>
 
 A scaled-down running copy.
 
@@ -103,7 +111,7 @@ A scaled-down running copy.
 
 </details>
 
-<details><summary>8. Why is failback separate?</summary>
+<details><summary>9. Why is failback separate?</summary>
 
 The data diverged.
 
@@ -111,7 +119,7 @@ The data diverged.
 
 </details>
 
-<details><summary>9. An example of a hidden regional dependency?</summary>
+<details><summary>10. An example of a hidden regional dependency?</summary>
 
 A registry or Key Vault only there.
 
@@ -131,6 +139,7 @@ A registry or Key Vault only there.
 
 ## Sources
 
+- [Availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)
 - [Region pairs](https://learn.microsoft.com/en-us/azure/reliability/regions-paired)
 - [Reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics)
 - [Disaster recovery](https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery)

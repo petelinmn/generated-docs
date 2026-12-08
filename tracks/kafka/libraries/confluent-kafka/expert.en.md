@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, python, confluent-kafka, librdkafka, client-library]
 versions: "Apache Kafka 4.3.1; confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # confluent-kafka: expert
@@ -147,7 +147,15 @@ sent: 100 in queue: 0
 
 ## Interview questions
 
-<details><summary>1. What does `poll() is None` mean?</summary>
+<details><summary>1. What does `produce` return?</summary>
+
+Nothing; the outcome comes in a callback.
+
+→ [basics](basics.en.md#the-producer)
+
+</details>
+
+<details><summary>2. What does `poll() is None` mean?</summary>
 
 No messages yet.
 
@@ -155,7 +163,7 @@ No messages yet.
 
 </details>
 
-<details><summary>2. When is `BufferError` raised?</summary>
+<details><summary>3. When is `BufferError` raised?</summary>
 
 The local queue is full.
 
@@ -163,7 +171,7 @@ The local queue is full.
 
 </details>
 
-<details><summary>3. When does the callback report an unreachable broker?</summary>
+<details><summary>4. When does the callback report an unreachable broker?</summary>
 
 After `message.timeout.ms`.
 
@@ -171,7 +179,7 @@ After `message.timeout.ms`.
 
 </details>
 
-<details><summary>4. Which offset does `commit(message=m)` store?</summary>
+<details><summary>5. Which offset does `commit(message=m)` store?</summary>
 
 `m.offset() + 1`.
 
@@ -179,7 +187,7 @@ After `message.timeout.ms`.
 
 </details>
 
-<details><summary>5. Where does `on_assign` run?</summary>
+<details><summary>6. Where does `on_assign` run?</summary>
 
 Inside `poll`.
 
@@ -187,7 +195,7 @@ Inside `poll`.
 
 </details>
 
-<details><summary>6. Why are different partitioners dangerous?</summary>
+<details><summary>7. Why are different partitioners dangerous?</summary>
 
 One key in different partitions.
 
@@ -195,7 +203,7 @@ One key in different partitions.
 
 </details>
 
-<details><summary>7. What does `txn_requires_abort()` tell?</summary>
+<details><summary>8. What does `txn_requires_abort()` tell?</summary>
 
 The transaction must be aborted.
 
@@ -203,7 +211,7 @@ The transaction must be aborted.
 
 </details>
 
-<details><summary>8. Why was a consumer removed from the group?</summary>
+<details><summary>9. Why was a consumer removed from the group?</summary>
 
 It did not call `poll` in time.
 
@@ -223,5 +231,6 @@ It did not call `poll` in time.
 
 ## Sources
 
+- [confluent-kafka-python API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html)
 - [librdkafka configuration 2.16.0](https://github.com/confluentinc/librdkafka/blob/v2.16.0/CONFIGURATION.md)
 - [confluent-kafka-python repository](https://github.com/confluentinc/confluent-kafka-python)

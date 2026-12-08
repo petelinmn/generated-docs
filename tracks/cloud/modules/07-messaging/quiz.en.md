@@ -9,7 +9,7 @@ part: 2
 tags: [messaging, service-bus, event-grid, event-hubs, idempotency]
 versions: "Azure Service Bus; Azure Event Grid; Azure Event Hubs; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 07 · Messaging
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Millions of sensor readings per second:
+## 1. 🟢 A payment instruction with guarantees goes to:
 
-- A) Table Storage
-- B) Event Hubs
-- C) Service Bus queue
-- D) Event Grid
+- A) CDN
+- B) Service Bus
+- C) Event Grid
+- D) Event Hubs
 
 <details><summary>Answer</summary>
 
-**B.** This is a stream.
+**B.** It needs settlement and a DLQ.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 An event read from Event Hubs:
+## 2. 🟢 Millions of sensor readings per second:
 
-- A) Moves to a DLQ
-- B) Is copied to Service Bus
-- C) Stays until retention ends
-- D) Is removed
+- A) Event Grid
+- B) Table Storage
+- C) Event Hubs
+- D) Service Bus queue
 
 <details><summary>Answer</summary>
 
-**C.** It is a log.
+**C.** This is a stream.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Which Service Bus tier lacks sessions?
+## 3. 🟢 An event read from Event Hubs:
 
-- A) Standard
-- B) Premium
-- C) All support them
-- D) Basic
+- A) Is removed
+- B) Moves to a DLQ
+- C) Is copied to Service Bus
+- D) Stays until retention ends
 
 <details><summary>Answer</summary>
 
-**D.** Duplicate detection too.
+**D.** It is a log.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 The maximum lock duration:
+## 4. 🟢 Which Service Bus tier lacks sessions?
 
-- A) 5 minutes
-- B) 1 minute
-- C) 1 hour
-- D) Unlimited
+- A) Basic
+- B) Standard
+- C) Premium
+- D) All support them
 
 <details><summary>Answer</summary>
 
-**A.** Beyond that, renew.
+**A.** Duplicate detection too.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 The maximum lock duration:
+
+- A) Unlimited
+- B) 5 minutes
+- C) 1 minute
+- D) 1 hour
+
+<details><summary>Answer</summary>
+
+**B.** Beyond that, renew.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A handler did the work and crashed before Complete:
+## 6. 🟡 A handler did the work and crashed before Complete:
 
-- A) It counts as done
-- B) The message comes again
-- C) The message is lost
-- D) It goes straight to the DLQ
+- A) It goes straight to the DLQ
+- B) It counts as done
+- C) The message comes again
+- D) The message is lost
 
 <details><summary>Answer</summary>
 
-**B.** Idempotency is needed.
+**C.** Idempotency is needed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 The default duplicate detection window:
+## 7. 🟡 The default duplicate detection window:
 
-- A) 7 days
-- B) One day
-- C) 10 minutes
-- D) 20 seconds
+- A) 20 seconds
+- B) 7 days
+- C) One day
+- D) 10 minutes
 
 <details><summary>Answer</summary>
 
-**C.** It is configurable.
+**D.** It is configurable.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 A webhook answers `400` to an Event Grid event:
+## 8. 🟡 A webhook answers `400` to an Event Grid event:
 
-- A) Retries for 24 hours
-- B) The event returns to the sender
-- C) The subscription is deleted
-- D) No retries
+- A) No retries
+- B) Retries for 24 hours
+- C) The event returns to the sender
+- D) The subscription is deleted
 
 <details><summary>Answer</summary>
 
-**D.** Such errors are treated as permanent.
+**A.** Such errors are treated as permanent.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 8 partitions and 12 instances in one consumer group:
+## 9. 🔴 8 partitions and 12 instances in one consumer group:
 
-- A) Four instances idle
-- B) Partitions split
-- C) Everyone reads each event
-- D) A startup error
+- A) A startup error
+- B) Four instances idle
+- C) Partitions split
+- D) Everyone reads each event
 
 <details><summary>Answer</summary>
 
-**A.** One active reader per partition.
+**B.** One active reader per partition.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Increasing partitions in Standard Event Hubs:
+## 10. 🔴 Increasing partitions in Standard Event Hubs:
 
-- A) Happens automatically
-- B) Is impossible
-- C) Is possible any time
-- D) Is possible at night
+- A) Is possible at night
+- B) Happens automatically
+- C) Is impossible
+- D) Is possible any time
 
 <details><summary>Answer</summary>
 
-**B.** Choose in advance.
+**C.** Choose in advance.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 The outbox sent a message twice. This is:
+## 11. 🔴 The outbox sent a message twice. This is:
 
-- A) Impossible
-- B) A reason to disable retries
-- C) Expected: the receiver is idempotent
-- D) A flaw in the pattern
+- A) A flaw in the pattern
+- B) Impossible
+- C) A reason to disable retries
+- D) Expected: the receiver is idempotent
 
 <details><summary>Answer</summary>
 
-**C.** The guarantee is at least once.
+**D.** The guarantee is at least once.
 → [Expert theory](expert.en.md)
 
 </details>

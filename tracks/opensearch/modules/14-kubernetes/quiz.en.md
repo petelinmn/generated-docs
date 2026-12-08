@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, kubernetes, statefulset, operator, persistent-volume]
 versions: "OpenSearch 3.10.1; opensearch-k8s-operator 3.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: OpenSearch on Kubernetes
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 How many cluster managers survive the loss of one?
+## 1. 🟢 What keeps a node's data when its pod is recreated?
 
-- A) At least 4
-- B) 3
-- C) 2
-- D) 1
+- A) A Service
+- B) A PersistentVolumeClaim
+- C) The container layer
+- D) A ConfigMap
 
 <details><summary>Answer</summary>
 
-**B.** A majority of three is two.
+**B.** The volume outlives the pod.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 What share of container memory usually goes to the heap?
+## 2. 🟢 How many cluster managers survive the loss of one?
 
-- A) 10%
-- B) 90%
-- C) About half
-- D) All of it
+- A) 1
+- B) At least 4
+- C) 3
+- D) 2
 
 <details><summary>Answer</summary>
 
-**C.** The rest is the file cache.
+**C.** A majority of three is two.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What happens with no TLS settings in the operator manifest?
+## 3. 🟢 What share of container memory usually goes to the heap?
 
-- A) The cluster is not created
-- B) Trusted certificates are issued
-- C) TLS is off forever
-- D) Demo certificates are used
+- A) All of it
+- B) 10%
+- C) 90%
+- D) About half
 
 <details><summary>Answer</summary>
 
-**D.** Demo certificates are not for production.
+**D.** The rest is the file cache.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 What does `cluster.routing.allocation.enable: primaries` do?
+## 4. 🟢 What happens with no TLS settings in the operator manifest?
 
-- A) Allows allocating primaries only
-- B) Deletes replicas
-- C) Stops writes
-- D) Moves primaries
+- A) Demo certificates are used
+- B) The cluster is not created
+- C) Trusted certificates are issued
+- D) TLS is off forever
 
 <details><summary>Answer</summary>
 
-**A.** Replicas are not copied needlessly.
+**A.** Demo certificates are not for production.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 What does `cluster.routing.allocation.enable: primaries` do?
+
+- A) Moves primaries
+- B) Allows allocating primaries only
+- C) Deletes replicas
+- D) Stops writes
+
+<details><summary>Answer</summary>
+
+**B.** Replicas are not copied needlessly.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A node is excluded with `exclude._name` but its shards stay. Why?
+## 6. 🟡 A node is excluded with `exclude._name` but its shards stay. Why?
 
-- A) The data is already gone
-- B) They have nowhere to go
-- C) The setting does not apply to nodes
-- D) A restart is needed
+- A) A restart is needed
+- B) The data is already gone
+- C) They have nowhere to go
+- D) The setting does not apply to nodes
 
 <details><summary>Answer</summary>
 
-**B.** Allocation obeys constraints.
+**C.** Allocation obeys constraints.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What is needed to grow a node's disk?
+## 7. 🟡 What is needed to grow a node's disk?
 
-- A) Deleting the cluster
-- B) Only changing the heap
-- C) `allowVolumeExpansion` on the StorageClass
-- D) A new namespace
+- A) A new namespace
+- B) Deleting the cluster
+- C) Only changing the heap
+- D) `allowVolumeExpansion` on the StorageClass
 
 <details><summary>Answer</summary>
 
-**C.** Otherwise the PVC cannot grow.
+**D.** Otherwise the PVC cannot grow.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Which liveness approach is dangerous?
+## 8. 🟡 Which liveness approach is dangerous?
 
-- A) Checking the TCP port
-- B) Setting a startup probe
-- C) Raising the timeout
-- D) Requiring `green` status
+- A) Requiring `green` status
+- B) Checking the TCP port
+- C) Setting a startup probe
+- D) Raising the timeout
 
 <details><summary>Answer</summary>
 
-**D.** Cluster degradation would restart every pod.
+**A.** Cluster degradation would restart every pod.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 What, besides anti-affinity, protects against losing a zone?
+## 9. 🔴 What, besides anti-affinity, protects against losing a zone?
 
-- A) Allocation awareness on a zone attribute
-- B) A PDB
-- C) A CPU limit
-- D) A bigger disk
+- A) A bigger disk
+- B) Allocation awareness on a zone attribute
+- C) A PDB
+- D) A CPU limit
 
 <details><summary>Answer</summary>
 
-**A.** Shard copies must be in different zones.
+**B.** Shard copies must be in different zones.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Why not disable `legacyAPI` while old resources exist?
+## 10. 🔴 Why not disable `legacyAPI` while old resources exist?
 
-- A) Nothing happens
-- B) The CRDs and objects get removed
-- C) The operator slows down
-- D) The password changes
+- A) The password changes
+- B) Nothing happens
+- C) The CRDs and objects get removed
+- D) The operator slows down
 
 <details><summary>Answer</summary>
 
-**B.** Removing a CRD removes its objects.
+**C.** Removing a CRD removes its objects.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 How to undo a bad major upgrade?
+## 11. 🔴 How to undo a bad major upgrade?
 
-- A) Delete the pods
-- B) Turn SmartScaler off
-- C) Restore a snapshot into an old-version cluster
-- D) Set `general.version` back
+- A) Set `general.version` back
+- B) Delete the pods
+- C) Turn SmartScaler off
+- D) Restore a snapshot into an old-version cluster
 
 <details><summary>Answer</summary>
 
-**C.** Downgrade is unsupported.
+**D.** Downgrade is unsupported.
 → [Expert theory](expert.en.md)
 
 </details>

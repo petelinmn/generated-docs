@@ -9,7 +9,7 @@ part: 2
 tags: [databases, azure-sql, cosmos-db, partitioning, transient-errors]
 versions: "Azure SQL Database; Azure Cosmos DB for NoSQL; Azure Database for PostgreSQL; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Databases: advanced
@@ -146,6 +146,7 @@ Retry the whole transaction, not one command of it. If the outcome of a commit i
 
 ## Sources
 
+- [Cosmos DB consistency levels](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)
 - [Request units](https://learn.microsoft.com/en-us/azure/cosmos-db/request-units)
 - [Partitioning](https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview)
 - [Cosmos DB limits](https://learn.microsoft.com/en-us/azure/cosmos-db/concepts-limits)

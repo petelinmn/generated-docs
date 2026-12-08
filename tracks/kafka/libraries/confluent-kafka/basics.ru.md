@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, python, confluent-kafka, librdkafka, client-library]
 versions: "Apache Kafka 4.3.1; confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # confluent-kafka: базовая теория
@@ -120,5 +120,6 @@ KafkaException KafkaError{code=_INVALID_ARG,val=-186,str="No such configuration 
 
 ## Источники
 
+- [confluent-kafka-python API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html)
 - [librdkafka configuration 2.16.0](https://github.com/confluentinc/librdkafka/blob/v2.16.0/CONFIGURATION.md)
 - [confluent-kafka-python repository](https://github.com/confluentinc/confluent-kafka-python)

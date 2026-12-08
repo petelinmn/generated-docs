@@ -9,7 +9,7 @@ part: 1
 tags: [golang, go-toolchain, variables, constants, control-flow]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Основы и инструменты: продвинутая теория
@@ -180,6 +180,7 @@ $ go run .
 
 ## Источники
 
+- [Specification](https://go.dev/ref/spec)
 - [Constants](https://go.dev/blog/constants)
 - [Modules reference](https://go.dev/ref/mod)
 - [Compile and install](https://pkg.go.dev/cmd/go)

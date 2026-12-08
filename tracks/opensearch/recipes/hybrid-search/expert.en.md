@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, hybrid-search, vector-search, embeddings, rrf]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0; sentence-transformers 6.3.0; all-MiniLM-L6-v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Hybrid search: expert
@@ -72,7 +72,15 @@ Everything past the length limit is silently dropped: the added sentence did not
 
 ## Interview questions
 
-<details><summary>1. Where is vector search worse than text?</summary>
+<details><summary>1. Why is the field dimension fixed?</summary>
+
+The model sets it.
+
+→ [basics](basics.en.md#indexing)
+
+</details>
+
+<details><summary>2. Where is vector search worse than text?</summary>
 
 On exact codes and part numbers.
 
@@ -80,7 +88,7 @@ On exact codes and part numbers.
 
 </details>
 
-<details><summary>2. Why not add BM25 and k-NN scores?</summary>
+<details><summary>3. Why not add BM25 and k-NN scores?</summary>
 
 Different scales.
 
@@ -88,7 +96,7 @@ Different scales.
 
 </details>
 
-<details><summary>3. What does RRF use?</summary>
+<details><summary>4. What does RRF use?</summary>
 
 Positions only.
 
@@ -96,7 +104,7 @@ Positions only.
 
 </details>
 
-<details><summary>4. Why is `post_filter` bad for vectors?</summary>
+<details><summary>5. Why is `post_filter` bad for vectors?</summary>
 
 It filters after neighbours are picked.
 
@@ -104,7 +112,7 @@ It filters after neighbours are picked.
 
 </details>
 
-<details><summary>5. What is MRR?</summary>
+<details><summary>6. What is MRR?</summary>
 
 The mean reciprocal rank of the right answer.
 
@@ -112,7 +120,7 @@ The mean reciprocal rank of the right answer.
 
 </details>
 
-<details><summary>6. What happens to long text?</summary>
+<details><summary>7. What happens to long text?</summary>
 
 It is silently truncated.
 
@@ -120,7 +128,7 @@ It is silently truncated.
 
 </details>
 
-<details><summary>7. Can vectors of two models be mixed?</summary>
+<details><summary>8. Can vectors of two models be mixed?</summary>
 
 No.
 
@@ -128,7 +136,7 @@ No.
 
 </details>
 
-<details><summary>8. What does a cross-encoder do?</summary>
+<details><summary>9. What does a cross-encoder do?</summary>
 
 Rescores query-document pairs.
 
@@ -148,6 +156,7 @@ Rescores query-document pairs.
 
 ## Sources
 
+- [Hybrid search](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/)
 - [Score ranker processor](https://docs.opensearch.org/latest/search-plugins/search-pipelines/score-ranker-processor/)
 - [Normalization processor](https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/)
 - [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)

@@ -9,7 +9,7 @@ part: 2
 tags: [databases, azure-sql, cosmos-db, partitioning, transient-errors]
 versions: "Azure SQL Database; Azure Cosmos DB for NoSQL; Azure Database for PostgreSQL; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Databases: expert
@@ -51,7 +51,15 @@ The mappings are approximate: consistency, key and billing models differ.
 
 ## Interview questions
 
-<details><summary>1. What is a point read?</summary>
+<details><summary>1. Managed Instance versus SQL Database?</summary>
+
+It is a near-complete SQL Server instance.
+
+→ [basics](basics.en.md#relational-services)
+
+</details>
+
+<details><summary>2. What is a point read?</summary>
 
 A read by `id` and partition key.
 
@@ -59,7 +67,7 @@ A read by `id` and partition key.
 
 </details>
 
-<details><summary>2. Where does Azure SQL restore to?</summary>
+<details><summary>3. Where does Azure SQL restore to?</summary>
 
 A new database.
 
@@ -67,7 +75,7 @@ A new database.
 
 </details>
 
-<details><summary>3. Signs of a good partition key?</summary>
+<details><summary>4. Signs of a good partition key?</summary>
 
 Many values and even load.
 
@@ -75,7 +83,7 @@ Many values and even load.
 
 </details>
 
-<details><summary>4. Can the partition key be changed?</summary>
+<details><summary>5. Can the partition key be changed?</summary>
 
 Only by moving to a new container.
 
@@ -83,7 +91,7 @@ Only by moving to a new container.
 
 </details>
 
-<details><summary>5. Why is a query without the key expensive?</summary>
+<details><summary>6. Why is a query without the key expensive?</summary>
 
 It visits every partition.
 
@@ -91,7 +99,7 @@ It visits every partition.
 
 </details>
 
-<details><summary>6. What does Session guarantee?</summary>
+<details><summary>7. What does Session guarantee?</summary>
 
 A client sees its own writes.
 
@@ -99,7 +107,7 @@ A client sees its own writes.
 
 </details>
 
-<details><summary>7. What does `40613` mean?</summary>
+<details><summary>8. What does `40613` mean?</summary>
 
 The database is temporarily unavailable; retry.
 
@@ -107,7 +115,7 @@ The database is temporarily unavailable; retry.
 
 </details>
 
-<details><summary>8. What is the scope of Cosmos DB transactions?</summary>
+<details><summary>9. What is the scope of Cosmos DB transactions?</summary>
 
 One logical partition.
 
@@ -115,7 +123,7 @@ One logical partition.
 
 </details>
 
-<details><summary>9. How to connect without a password?</summary>
+<details><summary>10. How to connect without a password?</summary>
 
 Managed identity with Entra ID.
 
@@ -134,6 +142,7 @@ Managed identity with Entra ID.
 
 ## Sources
 
+- [Cosmos DB consistency levels](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)
 - [Request units](https://learn.microsoft.com/en-us/azure/cosmos-db/request-units)
 - [Partitioning](https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview)
 - [Cosmos DB limits](https://learn.microsoft.com/en-us/azure/cosmos-db/concepts-limits)

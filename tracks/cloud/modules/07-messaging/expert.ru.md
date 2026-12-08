@@ -9,7 +9,7 @@ part: 2
 tags: [messaging, service-bus, event-grid, event-hubs, idempotency]
 versions: "Azure Service Bus; Azure Event Grid; Azure Event Hubs; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Обмен сообщениями: экспертная теория
@@ -76,7 +76,15 @@ alerts  p0: a3
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что получает каждая подписка топика?</summary>
+<details><summary>1. Чем команда отличается от события?</summary>
+
+Команду выполняет один получатель, о событии узнают все желающие.
+
+→ [основы](basics.ru.md#три-вида-сообщений)
+
+</details>
+
+<details><summary>2. Что получает каждая подписка топика?</summary>
 
 Свою копию сообщения.
 
@@ -84,7 +92,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>2. Что будет с сообщением, если получатель упал в peek-lock?</summary>
+<details><summary>3. Что будет с сообщением, если получатель упал в peek-lock?</summary>
 
 Блокировка истечёт, и оно вернётся.
 
@@ -92,7 +100,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>3. Когда сообщение уходит в DLQ?</summary>
+<details><summary>4. Когда сообщение уходит в DLQ?</summary>
 
 Превышено число доставок, истёк TTL или явно.
 
@@ -100,7 +108,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>4. Заменяет ли обнаружение дубликатов идемпотентность?</summary>
+<details><summary>5. Заменяет ли обнаружение дубликатов идемпотентность?</summary>
 
 Нет.
 
@@ -108,7 +116,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>5. Как сохранить порядок по заказу?</summary>
+<details><summary>6. Как сохранить порядок по заказу?</summary>
 
 Сессия с идентификатором заказа.
 
@@ -116,7 +124,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>6. Что теряется без dead-letter в Event Grid?</summary>
+<details><summary>7. Что теряется без dead-letter в Event Grid?</summary>
 
 Недоставленные события.
 
@@ -124,7 +132,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>7. Чем ограничен параллелизм consumer group?</summary>
+<details><summary>8. Чем ограничен параллелизм consumer group?</summary>
 
 Числом партиций.
 
@@ -132,7 +140,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>8. Кто хранит позицию чтения?</summary>
+<details><summary>9. Кто хранит позицию чтения?</summary>
 
 Потребитель, через checkpoint.
 
@@ -140,7 +148,7 @@ alerts  p0: a3
 
 </details>
 
-<details><summary>9. Зачем outbox?</summary>
+<details><summary>10. Зачем outbox?</summary>
 
 Чтобы не потерять сообщение между записью в базу и отправкой.
 
@@ -159,6 +167,7 @@ alerts  p0: a3
 
 ## Источники
 
+- [Compare messaging services](https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services)
 - [Locks and settlement](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement)
 - [Dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues)
 - [Duplicate detection](https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection)

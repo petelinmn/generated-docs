@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, filtering, transformation]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Базовые операторы: экспертная теория
@@ -76,7 +76,15 @@ isolated 1
 
 ## Вопросы с собеседований
 
-<details><summary>1. Идут ли значения пачками по этапам?</summary>
+<details><summary>1. Меняет ли оператор исходный поток?</summary>
+
+Нет.
+
+→ [основы](basics.ru.md#pipe-map-filter)
+
+</details>
+
+<details><summary>2. Идут ли значения пачками по этапам?</summary>
 
 Нет, по одному через весь конвейер.
 
@@ -84,7 +92,7 @@ isolated 1
 
 </details>
 
-<details><summary>2. Чем `scan` отличается от `reduce`?</summary>
+<details><summary>3. Чем `scan` отличается от `reduce`?</summary>
 
 Выдаёт каждое промежуточное значение.
 
@@ -92,7 +100,7 @@ isolated 1
 
 </details>
 
-<details><summary>3. Что с исключением в `map`?</summary>
+<details><summary>4. Что с исключением в `map`?</summary>
 
 Станет `error`.
 
@@ -100,7 +108,7 @@ isolated 1
 
 </details>
 
-<details><summary>4. Куда ставить `takeUntil`?</summary>
+<details><summary>5. Куда ставить `takeUntil`?</summary>
 
 В конец конвейера.
 
@@ -108,7 +116,7 @@ isolated 1
 
 </details>
 
-<details><summary>5. `first()` против `take(1)` на пустом?</summary>
+<details><summary>6. `first()` против `take(1)` на пустом?</summary>
 
 Ошибка против завершения.
 
@@ -116,7 +124,7 @@ isolated 1
 
 </details>
 
-<details><summary>6. Что опасно в `distinct`?</summary>
+<details><summary>7. Что опасно в `distinct`?</summary>
 
 Растущая память.
 
@@ -124,7 +132,7 @@ isolated 1
 
 </details>
 
-<details><summary>7. Что отдаёт `pairwise`?</summary>
+<details><summary>8. Что отдаёт `pairwise`?</summary>
 
 Пары соседних значений.
 
@@ -132,7 +140,7 @@ isolated 1
 
 </details>
 
-<details><summary>8. Как сузить тип в `filter`?</summary>
+<details><summary>9. Как сузить тип в `filter`?</summary>
 
 Предикатом типа.
 
@@ -140,7 +148,7 @@ isolated 1
 
 </details>
 
-<details><summary>9. Где хранить состояние конвейера?</summary>
+<details><summary>10. Где хранить состояние конвейера?</summary>
 
 Внутри оператора, например `scan`.
 
@@ -158,6 +166,7 @@ isolated 1
 
 ## Источники
 
+- [Operators guide](https://rxjs.dev/guide/operators)
 - [scan](https://rxjs.dev/api/operators/scan)
 - [takeUntil](https://rxjs.dev/api/operators/takeUntil)
 - [distinctUntilChanged](https://rxjs.dev/api/operators/distinctUntilChanged)

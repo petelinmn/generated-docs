@@ -9,7 +9,7 @@ part: 2
 tags: [rust, web, http, rest-api, axum]
 versions: "Rust 1.100; edition 2024; axum 0.8; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Web services: expert
@@ -180,7 +180,15 @@ By default the extractors that buffer the body (`String`, `Bytes`, `Json`, `Form
 
 ## Interview questions
 
-<details><summary>1. What does a client get for a bad path parameter?</summary>
+<details><summary>1. What is an extractor?</summary>
+
+An argument type built from the request.
+
+→ [basics](basics.en.md#routes-and-extractors)
+
+</details>
+
+<details><summary>2. What does a client get for a bad path parameter?</summary>
 
 400.
 
@@ -188,7 +196,7 @@ By default the extractors that buffer the body (`String`, `Bytes`, `Json`, `Form
 
 </details>
 
-<details><summary>2. When does `Json` answer 422?</summary>
+<details><summary>3. When does `Json` answer 422?</summary>
 
 The body is JSON of the wrong shape.
 
@@ -196,7 +204,7 @@ The body is JSON of the wrong shape.
 
 </details>
 
-<details><summary>3. Why keep state in an `Arc`?</summary>
+<details><summary>4. Why keep state in an `Arc`?</summary>
 
 It is cloned per request.
 
@@ -204,7 +212,7 @@ It is cloned per request.
 
 </details>
 
-<details><summary>4. What is needed to return your own error?</summary>
+<details><summary>5. What is needed to return your own error?</summary>
 
 `IntoResponse`.
 
@@ -212,7 +220,7 @@ It is cloned per request.
 
 </details>
 
-<details><summary>5. Which layer runs first?</summary>
+<details><summary>6. Which layer runs first?</summary>
 
 The one added last.
 
@@ -220,7 +228,7 @@ The one added last.
 
 </details>
 
-<details><summary>6. What does graceful shutdown do?</summary>
+<details><summary>7. What does graceful shutdown do?</summary>
 
 Refuses new work and finishes what runs.
 
@@ -228,7 +236,7 @@ Refuses new work and finishes what runs.
 
 </details>
 
-<details><summary>7. Why extract the body last?</summary>
+<details><summary>8. Why extract the body last?</summary>
 
 It is consumed.
 
@@ -236,7 +244,7 @@ It is consumed.
 
 </details>
 
-<details><summary>8. How is a path parameter written in 0.8?</summary>
+<details><summary>9. How is a path parameter written in 0.8?</summary>
 
 `{id}`.
 
@@ -244,7 +252,7 @@ It is consumed.
 
 </details>
 
-<details><summary>9. Why is `State` safer than `Extension`?</summary>
+<details><summary>10. Why is `State` safer than `Extension`?</summary>
 
 It is checked at compile time.
 
@@ -265,6 +273,7 @@ It is checked at compile time.
 
 ## Sources
 
+- [axum](https://docs.rs/axum/0.8.9/axum/)
 - [axum: extractors](https://docs.rs/axum/0.8.9/axum/extract/index.html)
 - [axum: middleware](https://docs.rs/axum/0.8.9/axum/middleware/index.html)
 - [axum: error handling](https://docs.rs/axum/0.8.9/axum/error_handling/index.html)

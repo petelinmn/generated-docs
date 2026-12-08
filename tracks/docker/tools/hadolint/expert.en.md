@@ -9,7 +9,7 @@ part: 2
 tags: [docker, hadolint, dockerfile, linting, best-practices]
 versions: "hadolint 2.16.0 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # hadolint: expert
@@ -107,7 +107,15 @@ Pinning exact system package versions improves reproducibility but means updatin
 
 ## Interview questions
 
-<details><summary>1. Does `--check` replace hadolint?</summary>
+<details><summary>1. What do the `DL` and `SC` prefixes mean?</summary>
+
+hadolint and ShellCheck rules.
+
+→ [basics](basics.en.md#what-is-wrong-with-this-file)
+
+</details>
+
+<details><summary>2. Does `--check` replace hadolint?</summary>
 
 No, the rules differ.
 
@@ -115,7 +123,7 @@ No, the rules differ.
 
 </details>
 
-<details><summary>2. What is the default threshold?</summary>
+<details><summary>3. What is the default threshold?</summary>
 
 `info`.
 
@@ -123,7 +131,7 @@ No, the rules differ.
 
 </details>
 
-<details><summary>3. Are config files merged?</summary>
+<details><summary>4. Are config files merged?</summary>
 
 No, the first one wins.
 
@@ -131,7 +139,7 @@ No, the first one wins.
 
 </details>
 
-<details><summary>4. How to disable a rule for one instruction?</summary>
+<details><summary>5. How to disable a rule for one instruction?</summary>
 
 With `# hadolint ignore=`.
 
@@ -139,7 +147,7 @@ With `# hadolint ignore=`.
 
 </details>
 
-<details><summary>5. How to make BuildKit findings errors?</summary>
+<details><summary>6. How to make BuildKit findings errors?</summary>
 
 `# check=error=true`.
 
@@ -147,7 +155,7 @@ With `# hadolint ignore=`.
 
 </details>
 
-<details><summary>6. Why does `false | echo` not fail the build?</summary>
+<details><summary>7. Why does `false | echo` not fail the build?</summary>
 
 The last command's status counts.
 
@@ -167,6 +175,7 @@ The last command's status counts.
 
 ## Sources
 
+- [hadolint README](https://github.com/hadolint/hadolint/blob/v2.16.0/README.md)
 - [hadolint-action](https://github.com/hadolint/hadolint-action)
 - [Docker build checks](https://docs.docker.com/build/checks/)
 - [Dockerfile check directive](https://docs.docker.com/reference/dockerfile/#check)

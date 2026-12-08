@@ -9,7 +9,7 @@ part: 2
 tags: [observability, azure-monitor, application-insights, kql, opentelemetry]
 versions: "Azure Monitor; Application Insights; Azure.Monitor.OpenTelemetry.Exporter 1.10.0; OpenTelemetry 1.21.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · Observability: expert
@@ -56,7 +56,15 @@ The example above turns sampling off explicitly so the output is repeatable.
 
 ## Interview questions
 
-<details><summary>1. Are resource logs collected by themselves?</summary>
+<details><summary>1. What are the three kinds of data?</summary>
+
+Metrics, logs, traces.
+
+→ [basics](basics.en.md#three-kinds-of-data)
+
+</details>
+
+<details><summary>2. Are resource logs collected by themselves?</summary>
 
 No, a diagnostic setting is needed.
 
@@ -64,7 +72,7 @@ No, a diagnostic setting is needed.
 
 </details>
 
-<details><summary>2. What does a server span turn into?</summary>
+<details><summary>3. What does a server span turn into?</summary>
 
 A request record.
 
@@ -72,7 +80,7 @@ A request record.
 
 </details>
 
-<details><summary>3. What links spans of different services?</summary>
+<details><summary>4. What links spans of different services?</summary>
 
 Context in the `traceparent` header.
 
@@ -80,7 +88,7 @@ Context in the `traceparent` header.
 
 </details>
 
-<details><summary>4. Why not the average?</summary>
+<details><summary>5. Why not the average?</summary>
 
 It hides the slow tail.
 
@@ -88,7 +96,7 @@ It hides the slow tail.
 
 </details>
 
-<details><summary>5. How to find everything about one operation?</summary>
+<details><summary>6. How to find everything about one operation?</summary>
 
 By `OperationId`.
 
@@ -96,7 +104,7 @@ By `OperationId`.
 
 </details>
 
-<details><summary>6. What is an action group?</summary>
+<details><summary>7. What is an action group?</summary>
 
 Whom and how to notify on an alert.
 
@@ -104,7 +112,7 @@ Whom and how to notify on an alert.
 
 </details>
 
-<details><summary>7. Are metrics sampled?</summary>
+<details><summary>8. Are metrics sampled?</summary>
 
 No.
 
@@ -112,7 +120,7 @@ No.
 
 </details>
 
-<details><summary>8. What do you risk moving a table to Auxiliary?</summary>
+<details><summary>9. What do you risk moving a table to Auxiliary?</summary>
 
 Alerts on it stop working.
 
@@ -120,7 +128,7 @@ Alerts on it stop working.
 
 </details>
 
-<details><summary>9. Why not a user id as a metric dimension?</summary>
+<details><summary>10. Why not a user id as a metric dimension?</summary>
 
 Cardinality and cost.
 
@@ -139,6 +147,7 @@ Cardinality and cost.
 
 ## Sources
 
+- [Azure Monitor data platform](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/data-platform)
 - [Application Insights](https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview)
 - [Enable OpenTelemetry](https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-enable)
 - [Sampling](https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-sampling)

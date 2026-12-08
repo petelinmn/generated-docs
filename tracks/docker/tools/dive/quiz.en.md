@@ -9,7 +9,7 @@ part: 2
 tags: [docker, dive, image-layers, image-size, optimization]
 versions: "dive 0.13.1 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: dive
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A file is removed by a later `RUN`. The image size:
+## 1. 🟢 What does dive show?
 
-- A) Becomes zero
-- B) Does not shrink
-- C) Shrinks by the file size
-- D) Doubles
+- A) CVE vulnerabilities
+- B) Image layers and their files
+- C) Container logs
+- D) Network traffic
 
 <details><summary>Answer</summary>
 
-**B.** The lower layer stays.
+**B.** It analyses content.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 How to keep build tools out of the image?
+## 2. 🟢 A file is removed by a later `RUN`. The image size:
 
-- A) `.gitignore`
-- B) A `slim` tag on your image
-- C) Multi-stage
-- D) `RUN rm -rf /`
+- A) Doubles
+- B) Becomes zero
+- C) Does not shrink
+- D) Shrinks by the file size
 
 <details><summary>Answer</summary>
 
-**C.** Only the result is copied.
+**C.** The lower layer stays.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 A built-in way to see layer sizes:
+## 3. 🟢 How to keep build tools out of the image?
 
-- A) `docker ps`
-- B) `docker logs`
-- C) `docker top`
-- D) `docker history`
+- A) `RUN rm -rf /`
+- B) `.gitignore`
+- C) A `slim` tag on your image
+- D) Multi-stage
 
 <details><summary>Answer</summary>
 
-**D.** It shows no files.
+**D.** Only the result is copied.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 `highestWastedBytes: 20MB` means:
+## 4. 🟢 A built-in way to see layer sizes:
 
-- A) Fail when waste exceeds it
-- B) Maximum image size
-- C) Minimum waste
-- D) Cache layer size
+- A) `docker history`
+- B) `docker ps`
+- C) `docker logs`
+- D) `docker top`
 
 <details><summary>Answer</summary>
 
-**A.** It is a waste limit.
+**A.** It shows no files.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 `highestWastedBytes: 20MB` means:
+
+- A) Cache layer size
+- B) Fail when waste exceeds it
+- C) Maximum image size
+- D) Minimum waste
+
+<details><summary>Answer</summary>
+
+**B.** It is a waste limit.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `chmod` of a large file as a separate instruction:
+## 6. 🟡 `chmod` of a large file as a separate instruction:
 
-- A) Deletes the file
-- B) Duplicates the file in a new layer
-- C) Takes no space
-- D) Edits the old layer
+- A) Edits the old layer
+- B) Deletes the file
+- C) Duplicates the file in a new layer
+- D) Takes no space
 
 <details><summary>Answer</summary>
 
-**B.** Use `COPY --chmod`.
+**C.** Use `COPY --chmod`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Which source reads `docker save` output?
+## 7. 🟡 Which source reads `docker save` output?
 
-- A) `containerd`
-- B) `podman`
-- C) `docker-archive`
-- D) `registry`
+- A) `registry`
+- B) `containerd`
+- C) `podman`
+- D) `docker-archive`
 
 <details><summary>Answer</summary>
 
-**C.** It is an archive.
+**D.** It is an archive.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 99% efficiency, a 1 GB image:
+## 8. 🔴 99% efficiency, a 1 GB image:
 
-- A) Impossible
-- B) A dive bug
-- C) The image is optimal
-- D) Possible: the base may be heavy
+- A) Possible: the base may be heavy
+- B) Impossible
+- C) A dive bug
+- D) The image is optimal
 
 <details><summary>Answer</summary>
 
-**D.** The score is about duplication, not size.
+**A.** The score is about duplication, not size.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 A secret was copied and deleted. What now?
+## 9. 🔴 A secret was copied and deleted. What now?
 
-- A) Revoke it and rebuild without it
-- B) Nothing, it is deleted
-- C) Retag
-- D) Restart the container
+- A) Restart the container
+- B) Revoke it and rebuild without it
+- C) Nothing, it is deleted
+- D) Retag
 
 <details><summary>Answer</summary>
 
-**A.** It stays in a layer.
+**B.** It stays in a layer.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What is described as experimental?
+## 10. 🔴 What is described as experimental?
 
-- A) Reading the image
-- B) The efficiency estimate
-- C) Layer browsing
-- D) The exit key
+- A) The exit key
+- B) Reading the image
+- C) The efficiency estimate
+- D) Layer browsing
 
 <details><summary>Answer</summary>
 
-**B.** It is a heuristic.
+**C.** It is a heuristic.
 → [Expert theory](expert.en.md)
 
 </details>

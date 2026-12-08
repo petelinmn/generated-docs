@@ -9,7 +9,7 @@ part: 2
 tags: [rust, traits, generics, polymorphism, monomorphization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Трейты и дженерики: экспертная теория
@@ -135,7 +135,15 @@ u8
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем ограничения?</summary>
+<details><summary>1. Что такое реализация по умолчанию?</summary>
+
+Тело метода в самом трейте.
+
+→ [основы](basics.ru.md#трейты)
+
+</details>
+
+<details><summary>2. Зачем ограничения?</summary>
 
 Они разрешают операции над `T`.
 
@@ -143,7 +151,7 @@ u8
 
 </details>
 
-<details><summary>2. Что значит `impl Trait` в результате?</summary>
+<details><summary>3. Что значит `impl Trait` в результате?</summary>
 
 Скрытый конкретный тип.
 
@@ -151,7 +159,7 @@ u8
 
 </details>
 
-<details><summary>3. Из чего состоит `&dyn Trait`?</summary>
+<details><summary>4. Из чего состоит `&dyn Trait`?</summary>
 
 Из указателей на данные и vtable.
 
@@ -159,7 +167,7 @@ u8
 
 </details>
 
-<details><summary>4. Почему трейт с `-> Self` не годится для `dyn`?</summary>
+<details><summary>5. Почему трейт с `-> Self` не годится для `dyn`?</summary>
 
 Конкретный тип неизвестен.
 
@@ -167,7 +175,7 @@ u8
 
 </details>
 
-<details><summary>5. Что реализовать, чтобы получить `into`?</summary>
+<details><summary>6. Что реализовать, чтобы получить `into`?</summary>
 
 `From`.
 
@@ -175,7 +183,7 @@ u8
 
 </details>
 
-<details><summary>6. Ассоциированный тип или параметр?</summary>
+<details><summary>7. Ассоциированный тип или параметр?</summary>
 
 Тип — один выбор на реализацию.
 
@@ -183,7 +191,7 @@ u8
 
 </details>
 
-<details><summary>7. Что запрещает правило сирот?</summary>
+<details><summary>8. Что запрещает правило сирот?</summary>
 
 Чужой трейт для чужого типа.
 
@@ -191,7 +199,7 @@ u8
 
 </details>
 
-<details><summary>8. Что такое мономорфизация?</summary>
+<details><summary>9. Что такое мономорфизация?</summary>
 
 Копия кода на каждый набор типов.
 
@@ -199,7 +207,7 @@ u8
 
 </details>
 
-<details><summary>9. Чем `Eq` отличается от `PartialEq`?</summary>
+<details><summary>10. Чем `Eq` отличается от `PartialEq`?</summary>
 
 Гарантирует `x == x`.
 
@@ -218,6 +226,7 @@ u8
 
 ## Источники
 
+- [The Book: generics and traits](https://doc.rust-lang.org/book/ch10-00-generics.html)
 - [The Book: trait objects](https://doc.rust-lang.org/book/ch18-02-trait-objects.html)
 - [Reference: traits](https://doc.rust-lang.org/reference/items/traits.html)
 - [Reference: orphan rules](https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules)

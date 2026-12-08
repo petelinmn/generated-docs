@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `[innerHTML]` with `<img onerror=...>`:
+## 1. 🟢 `{{ comment }}` where `comment` contains `<script>`:
 
-- A) The app crashes
-- B) The `onerror` attribute is removed
-- C) Everything is inserted as is
-- D) It is inserted as text
+- A) A compile error
+- B) It is shown as text
+- C) It runs
+- D) It is silently removed with all the text
 
 <details><summary>Answer</summary>
 
-**B.** HTML sanitization.
+**B.** Interpolation escapes.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Where must the admin role be checked?
+## 2. 🟢 `[innerHTML]` with `<img onerror=...>`:
 
-- A) In a template `@if`
-- B) In an interceptor
-- C) On the server
-- D) In a route guard
+- A) It is inserted as text
+- B) The app crashes
+- C) The `onerror` attribute is removed
+- D) Everything is inserted as is
 
 <details><summary>Answer</summary>
 
-**C.** The user controls the client.
+**C.** HTML sanitization.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `iframe [src]="url"` with a string:
+## 3. 🟢 Where must the admin role be checked?
 
-- A) `unsafe:` is added
-- B) It loads
-- C) An empty frame without an error
-- D) Error NG0904
+- A) In a route guard
+- B) In a template `@if`
+- C) In an interceptor
+- D) On the server
 
 <details><summary>Answer</summary>
 
-**D.** A trusted value is needed.
+**D.** The user controls the client.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `iframe [src]="url"` with a string:
+
+- A) Error NG0904
+- B) `unsafe:` is added
+- C) It loads
+- D) An empty frame without an error
+
+<details><summary>Answer</summary>
+
+**A.** A trusted value is needed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 A `safe` pipe calling `bypassSecurityTrustHtml` on any input:
+## 5. 🟡 A `safe` pipe calling `bypassSecurityTrustHtml` on any input:
 
-- A) Opens XSS wherever used
-- B) Sanitizes the HTML
-- C) Is safe because it is a pipe
-- D) Is required for `{{ }}`
+- A) Is required for `{{ }}`
+- B) Opens XSS wherever used
+- C) Sanitizes the HTML
+- D) Is safe because it is a pipe
 
 <details><summary>Answer</summary>
 
-**A.** The method disables the check.
+**B.** The method disables the check.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Which request gets `X-XSRF-TOKEN`?
+## 6. 🟡 Which request gets `X-XSRF-TOKEN`?
 
-- A) All of them
-- B) `POST /api/orders`
-- C) `GET /api/orders`
-- D) `POST https://other.test/orders`
+- A) `POST https://other.test/orders`
+- B) All of them
+- C) `POST /api/orders`
+- D) `GET /api/orders`
 
 <details><summary>Answer</summary>
 
-**B.** Mutating and same-origin.
+**C.** Mutating and same-origin.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 `this.host.nativeElement.innerHTML = userHtml`:
+## 7. 🟡 `this.host.nativeElement.innerHTML = userHtml`:
 
-- A) Does not compile
-- B) Shows as text
-- C) Inserts without sanitizing
-- D) Is sanitized by Angular
+- A) Is sanitized by Angular
+- B) Does not compile
+- C) Shows as text
+- D) Inserts without sanitizing
 
 <details><summary>Answer</summary>
 
-**C.** Angular is not involved.
+**D.** Angular is not involved.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A Trusted Types app uses `bypassSecurityTrustUrl`. What is needed?
+## 8. 🔴 A Trusted Types app uses `bypassSecurityTrustUrl`. What is needed?
 
-- A) `unsafe-eval`
-- B) Disabling CSP
-- C) Nothing
-- D) The `angular#unsafe-bypass` policy
+- A) The `angular#unsafe-bypass` policy
+- B) `unsafe-eval`
+- C) Disabling CSP
+- D) Nothing
 
 <details><summary>Answer</summary>
 
-**D.** Bypass needs its own policy.
+**A.** Bypass needs its own policy.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 A constant nonce baked into the build:
+## 9. 🔴 A constant nonce baked into the build:
 
-- A) Defeats CSP
-- B) Is enough
-- C) Is faster and safe
-- D) Is required by Angular
+- A) Is required by Angular
+- B) Defeats CSP
+- C) Is enough
+- D) Is faster and safe
 
 <details><summary>Answer</summary>
 
-**A.** An attacker learns it.
+**B.** An attacker learns it.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A paid API key in `environment.ts`:
+## 10. 🔴 A paid API key in `environment.ts`:
 
-- A) Encrypted by Angular
-- B) Available to any user
-- C) Hidden by minification
-- D) Visible only in development
+- A) Visible only in development
+- B) Encrypted by Angular
+- C) Available to any user
+- D) Hidden by minification
 
 <details><summary>Answer</summary>
 
-**B.** Everything in the bundle is public.
+**C.** Everything in the bundle is public.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -160,6 +160,7 @@ Whoever uses the component overrides its defaults.
 
 ## Sources
 
+- [Component styling](https://angular.dev/guide/components/styling)
 - [Class and style bindings](https://angular.dev/guide/templates/binding)
 - [Enter and leave animations](https://angular.dev/guide/animations)
 - [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)

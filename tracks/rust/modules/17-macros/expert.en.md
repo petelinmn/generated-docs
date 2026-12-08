@@ -9,7 +9,7 @@ part: 3
 tags: [rust, macros, metaprogramming, code-generation]
 versions: "Rust 1.100; edition 2024; syn 3.0; quote 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Macros: expert
@@ -333,7 +333,15 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 ## Interview questions
 
-<details><summary>1. What does `$(,)?` mean?</summary>
+<details><summary>1. How is a macro arm chosen?</summary>
+
+The first match from the top.
+
+→ [basics](basics.en.md#rules-and-arms)
+
+</details>
+
+<details><summary>2. What does `$(,)?` mean?</summary>
 
 An optional comma.
 
@@ -341,7 +349,7 @@ An optional comma.
 
 </details>
 
-<details><summary>2. What is a fragment specifier?</summary>
+<details><summary>3. What is a fragment specifier?</summary>
 
 The kind of syntax the pattern expects.
 
@@ -349,7 +357,7 @@ The kind of syntax the pattern expects.
 
 </details>
 
-<details><summary>3. Why may an argument run twice?</summary>
+<details><summary>4. Why may an argument run twice?</summary>
 
 It is substituted twice.
 
@@ -357,7 +365,7 @@ It is substituted twice.
 
 </details>
 
-<details><summary>4. What is hygiene?</summary>
+<details><summary>5. What is hygiene?</summary>
 
 Macro and caller names do not mix.
 
@@ -365,7 +373,7 @@ Macro and caller names do not mix.
 
 </details>
 
-<details><summary>5. Why internal `@` rules?</summary>
+<details><summary>6. Why internal `@` rules?</summary>
 
 To hide helper steps.
 
@@ -373,7 +381,7 @@ To hide helper steps.
 
 </details>
 
-<details><summary>6. Why `$crate`?</summary>
+<details><summary>7. Why `$crate`?</summary>
 
 So the path works from another crate.
 
@@ -381,7 +389,7 @@ So the path works from another crate.
 
 </details>
 
-<details><summary>7. Where is a procedural macro declared?</summary>
+<details><summary>8. Where is a procedural macro declared?</summary>
 
 In a crate with `proc-macro = true`.
 
@@ -389,7 +397,7 @@ In a crate with `proc-macro = true`.
 
 </details>
 
-<details><summary>8. What kinds of procedural macros exist?</summary>
+<details><summary>9. What kinds of procedural macros exist?</summary>
 
 derive, attribute, function-like.
 
@@ -397,7 +405,7 @@ derive, attribute, function-like.
 
 </details>
 
-<details><summary>9. How should a macro report an error?</summary>
+<details><summary>10. How should a macro report an error?</summary>
 
 A spanned `compile_error!`.
 
@@ -417,6 +425,7 @@ A spanned `compile_error!`.
 
 ## Sources
 
+- [Reference: macros by example](https://doc.rust-lang.org/reference/macros-by-example.html)
 - [Reference: procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html)
 - [The Book: macros](https://doc.rust-lang.org/book/ch20-05-macros.html)
 - [syn](https://docs.rs/syn/3.0.10/syn/)

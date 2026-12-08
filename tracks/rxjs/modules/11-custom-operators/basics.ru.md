@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, operators, internals, backpressure]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Свои операторы и устройство: базовая теория
@@ -104,5 +104,6 @@ true
 
 ## Источники
 
+- [Операторы](https://rxjs.dev/guide/operators)
 - [Observable](https://rxjs.dev/guide/observable)
 - [config](https://rxjs.dev/api/index/const/config)

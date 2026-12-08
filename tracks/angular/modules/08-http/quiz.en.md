@@ -9,7 +9,7 @@ part: 2
 tags: [angular, http, interceptors]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 08 · HTTP
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Two subscribers to one `http.get`:
+## 1. 🟢 `http.post(url, body);` without `subscribe`:
 
-- A) The second gets a cache
-- B) Two requests
-- C) One request
-- D) An error
+- A) An error
+- B) No request is sent
+- C) It is sent
+- D) It is sent later
 
 <details><summary>Answer</summary>
 
-**B.** No sharing.
+**B.** A cold `Observable`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The server answers 404. The subscriber gets:
+## 2. 🟢 Two subscribers to one `http.get`:
 
-- A) `complete` with no value
-- B) `next` with `null`
-- C) `error` with `HttpErrorResponse`
-- D) `next` with the body
+- A) An error
+- B) The second gets a cache
+- C) Two requests
+- D) One request
 
 <details><summary>Answer</summary>
 
-**C.** Non-2xx is an error.
+**C.** No sharing.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 How to get the status and headers?
+## 3. 🟢 The server answers 404. The subscriber gets:
 
-- A) `responseType: 'text'`
-- B) `observe: 'body'`
-- C) `withXhr()`
-- D) `observe: 'response'`
+- A) `next` with the body
+- B) `complete` with no value
+- C) `next` with `null`
+- D) `error` with `HttpErrorResponse`
 
 <details><summary>Answer</summary>
 
-**D.** The full response.
+**D.** Non-2xx is an error.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Interceptors `[A, B]`: the response passes:
+## 4. 🟢 How to get the status and headers?
 
-- A) B then A
-- B) A then B
-- C) A only
-- D) In parallel
+- A) `observe: 'response'`
+- B) `responseType: 'text'`
+- C) `observe: 'body'`
+- D) `withXhr()`
 
 <details><summary>Answer</summary>
 
-**A.** The chain unwinds.
+**A.** The full response.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Interceptors `[A, B]`: the response passes:
+
+- A) In parallel
+- B) B then A
+- C) A then B
+- D) A only
+
+<details><summary>Answer</summary>
+
+**B.** The chain unwinds.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A token is added to every URL. The problem:
+## 6. 🟡 A token is added to every URL. The problem:
 
-- A) None
-- B) It leaks to third-party servers
-- C) The request is not sent
-- D) A type error
+- A) A type error
+- B) None
+- C) It leaks to third-party servers
+- D) The request is not sent
 
 <details><summary>Answer</summary>
 
-**B.** Check the address.
+**C.** Check the address.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Which request is safe to retry?
+## 7. 🟡 Which request is safe to retry?
 
-- A) Charging money
-- B) Any
-- C) `GET`
-- D) A `POST` creating an order
+- A) A `POST` creating an order
+- B) Charging money
+- C) Any
+- D) `GET`
 
 <details><summary>Answer</summary>
 
-**C.** The idempotent one.
+**D.** The idempotent one.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A resource parameter changed mid-request:
+## 8. 🔴 A resource parameter changed mid-request:
 
-- A) Both complete
-- B) The new one queues
-- C) The new one is ignored
-- D) The old one is cancelled
+- A) The old one is cancelled
+- B) Both complete
+- C) The new one queues
+- D) The new one is ignored
 
 <details><summary>Answer</summary>
 
-**D.** Like `switchMap`.
+**A.** Like `switchMap`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 What is `httpResource` wrong for?
+## 9. 🔴 What is `httpResource` wrong for?
 
-- A) Creating an order
-- B) A filtered list
-- C) A card by `id`
-- D) Search
+- A) Search
+- B) Creating an order
+- C) A filtered list
+- D) A card by `id`
 
 <details><summary>Answer</summary>
 
-**A.** It is for reading.
+**B.** It is for reading.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What does `backend.verify()` check?
+## 10. 🔴 What does `backend.verify()` check?
 
-- A) Order
-- B) That no requests are outstanding
-- C) Response types
-- D) Headers
+- A) Headers
+- B) Order
+- C) That no requests are outstanding
+- D) Response types
 
 <details><summary>Answer</summary>
 
-**B.** It catches extra requests.
+**C.** It catches extra requests.
 → [Expert theory](expert.en.md)
 
 </details>

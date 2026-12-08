@@ -9,7 +9,7 @@ part: 2
 tags: [golang, mutex, atomic, context, synchronization]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Synchronization and context: expert
@@ -100,7 +100,15 @@ The same applies to `WaitGroup`, `Once`, `Cond` and atomics: do not copy them af
 
 ## Interview questions
 
-<details><summary>1. Is `sync.Mutex` reentrant?</summary>
+<details><summary>1. What is a data race?</summary>
+
+Unordered access involving a write.
+
+→ [basics](basics.en.md#a-data-race)
+
+</details>
+
+<details><summary>2. Is `sync.Mutex` reentrant?</summary>
 
 No.
 
@@ -108,7 +116,7 @@ No.
 
 </details>
 
-<details><summary>2. Why `defer cancel()`?</summary>
+<details><summary>3. Why `defer cancel()`?</summary>
 
 It releases the context's resources.
 
@@ -116,7 +124,7 @@ It releases the context's resources.
 
 </details>
 
-<details><summary>3. Does cancelling a child cancel the parent?</summary>
+<details><summary>4. Does cancelling a child cancel the parent?</summary>
 
 No.
 
@@ -124,7 +132,7 @@ No.
 
 </details>
 
-<details><summary>4. What belongs in context values?</summary>
+<details><summary>5. What belongs in context values?</summary>
 
 Request-scoped data.
 
@@ -132,7 +140,7 @@ Request-scoped data.
 
 </details>
 
-<details><summary>5. When is an atomic not enough?</summary>
+<details><summary>6. When is an atomic not enough?</summary>
 
 When an invariant spans several values.
 
@@ -140,7 +148,7 @@ When an invariant spans several values.
 
 </details>
 
-<details><summary>6. What does `errgroup.WithContext` do?</summary>
+<details><summary>7. What does `errgroup.WithContext` do?</summary>
 
 Cancels the context on the first error.
 
@@ -148,7 +156,7 @@ Cancels the context on the first error.
 
 </details>
 
-<details><summary>7. Can `RLock` be upgraded to `Lock`?</summary>
+<details><summary>8. Can `RLock` be upgraded to `Lock`?</summary>
 
 No.
 
@@ -156,7 +164,7 @@ No.
 
 </details>
 
-<details><summary>8. Why not copy a struct with a mutex?</summary>
+<details><summary>9. Why not copy a struct with a mutex?</summary>
 
 The copy has its own mutex state.
 
@@ -164,7 +172,7 @@ The copy has its own mutex state.
 
 </details>
 
-<details><summary>9. What is `sync.Pool` for?</summary>
+<details><summary>10. What is `sync.Pool` for?</summary>
 
 Reusing temporary objects.
 
@@ -184,6 +192,7 @@ Reusing temporary objects.
 
 ## Sources
 
+- [sync package](https://pkg.go.dev/sync)
 - [sync/atomic](https://pkg.go.dev/sync/atomic)
 - [context package](https://pkg.go.dev/context)
 - [Context blog](https://go.dev/blog/context)

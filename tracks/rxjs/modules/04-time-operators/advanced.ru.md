@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, debounce, throttling, timeouts]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Операторы времени: продвинутая теория
@@ -201,6 +201,7 @@ scheduler.run(() => {
 
 ## Источники
 
+- [debounceTime](https://rxjs.dev/api/operators/debounceTime)
 - [throttleTime](https://rxjs.dev/api/operators/throttleTime)
 - [auditTime](https://rxjs.dev/api/operators/auditTime)
 - [sampleTime](https://rxjs.dev/api/operators/sampleTime)

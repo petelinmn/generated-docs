@@ -9,7 +9,7 @@ part: 3
 tags: [orleans, actor-model, virtual-actors, distributed-systems, concurrency]
 versions: "Orleans 10.4.2, .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Orleans: базовая теория
@@ -208,6 +208,7 @@ deactivate: ShuttingDown
 
 ## Источники
 
+- [Orleans overview](https://learn.microsoft.com/en-us/dotnet/orleans/overview)
 - [Request scheduling](https://learn.microsoft.com/en-us/dotnet/orleans/grains/request-scheduling)
 - [Grain persistence](https://learn.microsoft.com/en-us/dotnet/orleans/grains/grain-persistence)
 - [Timers and reminders](https://learn.microsoft.com/en-us/dotnet/orleans/grains/timers-and-reminders)

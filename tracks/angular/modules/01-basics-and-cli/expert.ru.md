@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, cli, bootstrapping]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Основы и CLI: экспертная теория
@@ -102,7 +102,15 @@ destroyed
 
 ## Вопросы с собеседований
 
-<details><summary>1. Где точка входа приложения?</summary>
+<details><summary>1. Какой порт у `ng serve` по умолчанию?</summary>
+
+4200.
+
+→ [основы](basics.ru.md#создание-проекта)
+
+</details>
+
+<details><summary>2. Где точка входа приложения?</summary>
 
 `src/main.ts`.
 
@@ -110,7 +118,7 @@ destroyed
 
 </details>
 
-<details><summary>2. Что задаёт `selector`?</summary>
+<details><summary>3. Что задаёт `selector`?</summary>
 
 Имя тега компонента.
 
@@ -118,7 +126,7 @@ destroyed
 
 </details>
 
-<details><summary>3. Что нужно, чтобы использовать компонент в шаблоне?</summary>
+<details><summary>4. Что нужно, чтобы использовать компонент в шаблоне?</summary>
 
 Добавить в `imports`.
 
@@ -126,7 +134,7 @@ destroyed
 
 </details>
 
-<details><summary>4. Когда обнаружится опечатка в шаблоне?</summary>
+<details><summary>5. Когда обнаружится опечатка в шаблоне?</summary>
 
 При компиляции.
 
@@ -134,7 +142,7 @@ destroyed
 
 </details>
 
-<details><summary>5. Что принимает `bootstrapApplication`?</summary>
+<details><summary>6. Что принимает `bootstrapApplication`?</summary>
 
 Корневой компонент и конфигурацию.
 
@@ -142,7 +150,7 @@ destroyed
 
 </details>
 
-<details><summary>6. Как посмотреть, что создаст генератор?</summary>
+<details><summary>7. Как посмотреть, что создаст генератор?</summary>
 
 `--dry-run`.
 
@@ -150,7 +158,7 @@ destroyed
 
 </details>
 
-<details><summary>7. Чем запускаются тесты?</summary>
+<details><summary>8. Чем запускаются тесты?</summary>
 
 Vitest через `ng test`.
 
@@ -158,7 +166,7 @@ Vitest через `ng test`.
 
 </details>
 
-<details><summary>8. Какую конфигурацию собирает `ng build`?</summary>
+<details><summary>9. Какую конфигурацию собирает `ng build`?</summary>
 
 `production`.
 
@@ -166,7 +174,7 @@ Vitest через `ng test`.
 
 </details>
 
-<details><summary>9. С какой версии standalone по умолчанию?</summary>
+<details><summary>10. С какой версии standalone по умолчанию?</summary>
 
 С 19.
 
@@ -183,6 +191,7 @@ Vitest через `ng test`.
 
 ## Источники
 
+- [Installation](https://angular.dev/installation)
 - [ng new](https://angular.dev/cli/new)
 - [File structure](https://angular.dev/reference/configs/file-structure)
 - [Components](https://angular.dev/guide/components)

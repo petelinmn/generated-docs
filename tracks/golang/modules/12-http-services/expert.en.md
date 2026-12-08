@@ -9,7 +9,7 @@ part: 2
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · HTTP services: expert
@@ -58,7 +58,15 @@ A small `MaxIdleConnsPerHost` under heavy load towards one service keeps opening
 
 ## Interview questions
 
-<details><summary>1. When to set the status?</summary>
+<details><summary>1. What is `http.Handler`?</summary>
+
+An interface with `ServeHTTP`.
+
+→ [basics](basics.en.md#routing)
+
+</details>
+
+<details><summary>2. When to set the status?</summary>
 
 Before writing the body.
 
@@ -66,7 +74,7 @@ Before writing the body.
 
 </details>
 
-<details><summary>2. Is a 404 a client error value?</summary>
+<details><summary>3. Is a 404 a client error value?</summary>
 
 No, `err == nil`.
 
@@ -74,7 +82,7 @@ No, `err == nil`.
 
 </details>
 
-<details><summary>3. Why close `Body`?</summary>
+<details><summary>4. Why close `Body`?</summary>
 
 To release and reuse the connection.
 
@@ -82,7 +90,7 @@ To release and reuse the connection.
 
 </details>
 
-<details><summary>4. What is middleware?</summary>
+<details><summary>5. What is middleware?</summary>
 
 A function from `Handler` to `Handler`.
 
@@ -90,7 +98,7 @@ A function from `Handler` to `Handler`.
 
 </details>
 
-<details><summary>5. What does `Shutdown` do?</summary>
+<details><summary>6. What does `Shutdown` do?</summary>
 
 Waits for active requests, accepting no new ones.
 
@@ -98,7 +106,7 @@ Waits for active requests, accepting no new ones.
 
 </details>
 
-<details><summary>6. When is `r.Context()` cancelled?</summary>
+<details><summary>7. When is `r.Context()` cancelled?</summary>
 
 When the client leaves or the handler returns.
 
@@ -106,7 +114,7 @@ When the client leaves or the handler returns.
 
 </details>
 
-<details><summary>7. What does `CrossOriginProtection` guard?</summary>
+<details><summary>8. What does `CrossOriginProtection` guard?</summary>
 
 State-changing cross-site requests.
 
@@ -114,7 +122,7 @@ State-changing cross-site requests.
 
 </details>
 
-<details><summary>8. Why `ReadHeaderTimeout`?</summary>
+<details><summary>9. Why `ReadHeaderTimeout`?</summary>
 
 Against slow clients.
 
@@ -122,7 +130,7 @@ Against slow clients.
 
 </details>
 
-<details><summary>9. What is wrong with `DefaultServeMux`?</summary>
+<details><summary>10. What is wrong with `DefaultServeMux`?</summary>
 
 It is global and other packages add to it.
 
@@ -142,6 +150,7 @@ It is global and other packages add to it.
 
 ## Sources
 
+- [net/http](https://pkg.go.dev/net/http)
 - [Routing enhancements](https://go.dev/blog/routing-enhancements)
 - [httptest](https://pkg.go.dev/net/http/httptest)
 - [Server.Shutdown](https://pkg.go.dev/net/http#Server.Shutdown)

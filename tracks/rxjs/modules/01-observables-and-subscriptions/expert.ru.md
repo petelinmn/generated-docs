@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, subscriptions, reactive-programming]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Observable и подписки: экспертная теория
@@ -73,7 +73,15 @@ error first
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что значит холодный поток?</summary>
+<details><summary>1. Какие уведомления получает наблюдатель?</summary>
+
+`next`, `error`, `complete`.
+
+→ [основы](basics.ru.md#observable-и-observer)
+
+</details>
+
+<details><summary>2. Что значит холодный поток?</summary>
 
 Каждая подписка запускает свой производитель.
 
@@ -81,7 +89,7 @@ error first
 
 </details>
 
-<details><summary>2. Всегда ли `Observable` асинхронен?</summary>
+<details><summary>3. Всегда ли `Observable` асинхронен?</summary>
 
 Нет.
 
@@ -89,7 +97,7 @@ error first
 
 </details>
 
-<details><summary>3. Как освободить ресурс?</summary>
+<details><summary>4. Как освободить ресурс?</summary>
 
 Вернуть функцию очистки.
 
@@ -97,7 +105,7 @@ error first
 
 </details>
 
-<details><summary>4. Когда выполняется teardown?</summary>
+<details><summary>5. Когда выполняется teardown?</summary>
 
 После завершения, ошибки или отписки.
 
@@ -105,7 +113,7 @@ error first
 
 </details>
 
-<details><summary>5. Прерывает ли отписка синхронный цикл?</summary>
+<details><summary>6. Прерывает ли отписка синхронный цикл?</summary>
 
 Нет, нужна проверка `closed`.
 
@@ -113,7 +121,7 @@ error first
 
 </details>
 
-<details><summary>6. Главное отличие от `Promise`?</summary>
+<details><summary>7. Главное отличие от `Promise`?</summary>
 
 Ленивость, много значений, отмена.
 
@@ -121,7 +129,7 @@ error first
 
 </details>
 
-<details><summary>7. Что будет с `firstValueFrom(EMPTY)`?</summary>
+<details><summary>8. Что будет с `firstValueFrom(EMPTY)`?</summary>
 
 Отклонение `EmptyError`.
 
@@ -129,7 +137,7 @@ error first
 
 </details>
 
-<details><summary>8. Куда попадает ошибка без обработчика?</summary>
+<details><summary>9. Куда попадает ошибка без обработчика?</summary>
 
 Выбрасывается асинхронно.
 
@@ -137,7 +145,7 @@ error first
 
 </details>
 
-<details><summary>9. Может ли быть `next` после `error`?</summary>
+<details><summary>10. Может ли быть `next` после `error`?</summary>
 
 Нет.
 
@@ -154,6 +162,7 @@ error first
 
 ## Источники
 
+- [RxJS: Observable](https://rxjs.dev/guide/observable)
 - [RxJS: Observer](https://rxjs.dev/guide/observer)
 - [RxJS: Subscription](https://rxjs.dev/guide/subscription)
 - [firstValueFrom](https://rxjs.dev/api/index/function/firstValueFrom)

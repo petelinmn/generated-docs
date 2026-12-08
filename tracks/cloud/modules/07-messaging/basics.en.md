@@ -9,7 +9,7 @@ part: 2
 tags: [messaging, service-bus, event-grid, event-hubs, idempotency]
 versions: "Azure Service Bus; Azure Event Grid; Azure Event Hubs; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Messaging: basics
@@ -63,6 +63,7 @@ For continuous processing there is `ServiceBusProcessor`, which receives, calls 
 
 ## Sources
 
+- [Compare messaging services](https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services)
 - [Locks and settlement](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement)
 - [Dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues)
 - [Duplicate detection](https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection)

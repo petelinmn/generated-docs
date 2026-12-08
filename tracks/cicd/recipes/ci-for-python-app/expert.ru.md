@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, python, uv, pytest, ruff]
 versions: "uv 0.13.13, Python 3.15 and 3.14, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # CI для Python-проекта: экспертная теория
@@ -128,7 +128,15 @@ Job публикации получает только `id-token: write`, не �
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему не `setup-uv@v10`?</summary>
+<details><summary>1. Зачем коммитить `uv.lock`?</summary>
+
+Для одинаковых версий везде.
+
+→ [основы](basics.ru.md#сначала-локально)
+
+</details>
+
+<details><summary>2. Почему не `setup-uv@v10`?</summary>
 
 Такого тега нет.
 
@@ -136,7 +144,7 @@ Job публикации получает только `id-token: write`, не �
 
 </details>
 
-<details><summary>2. Чем `--locked` отличается от `--frozen`?</summary>
+<details><summary>3. Чем `--locked` отличается от `--frozen`?</summary>
 
 `--locked` проверяет актуальность.
 
@@ -144,7 +152,7 @@ Job публикации получает только `id-token: write`, не �
 
 </details>
 
-<details><summary>3. Что делает `--cov-fail-under`?</summary>
+<details><summary>4. Что делает `--cov-fail-under`?</summary>
 
 Роняет запуск при низком покрытии.
 
@@ -152,7 +160,7 @@ Job публикации получает только `id-token: write`, не �
 
 </details>
 
-<details><summary>4. Что значит код 5 у pytest?</summary>
+<details><summary>5. Что значит код 5 у pytest?</summary>
 
 Тесты не найдены.
 
@@ -160,7 +168,7 @@ Job публикации получает только `id-token: write`, не �
 
 </details>
 
-<details><summary>5. Зачем `--health-cmd`?</summary>
+<details><summary>6. Зачем `--health-cmd`?</summary>
 
 Дождаться готовности службы.
 
@@ -168,7 +176,7 @@ Job публикации получает только `id-token: write`, не �
 
 </details>
 
-<details><summary>6. Почему job публикации не делает checkout?</summary>
+<details><summary>7. Почему job публикации не делает checkout?</summary>
 
 Он загружает готовые артефакты.
 
@@ -188,6 +196,7 @@ Job публикации получает только `id-token: write`, не �
 
 ## Источники
 
+- [uv in GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/)
 - [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
 - [setup-uv](https://github.com/astral-sh/setup-uv/blob/v10.4.2/README.md)
 - [pytest exit codes](https://docs.pytest.org/en/stable/reference/exit-codes.html)

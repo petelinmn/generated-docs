@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, subscriptions, reactive-programming]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Observables and subscriptions: expert
@@ -73,7 +73,15 @@ The `subscribe(next, error, complete)` form with three functions is deprecated i
 
 ## Interview questions
 
-<details><summary>1. What is a cold stream?</summary>
+<details><summary>1. What notifications does an observer get?</summary>
+
+`next`, `error`, `complete`.
+
+→ [basics](basics.en.md#observable-and-observer)
+
+</details>
+
+<details><summary>2. What is a cold stream?</summary>
 
 Each subscription runs its own producer.
 
@@ -81,7 +89,7 @@ Each subscription runs its own producer.
 
 </details>
 
-<details><summary>2. Is an `Observable` always asynchronous?</summary>
+<details><summary>3. Is an `Observable` always asynchronous?</summary>
 
 No.
 
@@ -89,7 +97,7 @@ No.
 
 </details>
 
-<details><summary>3. How is a resource released?</summary>
+<details><summary>4. How is a resource released?</summary>
 
 Return a teardown function.
 
@@ -97,7 +105,7 @@ Return a teardown function.
 
 </details>
 
-<details><summary>4. When does teardown run?</summary>
+<details><summary>5. When does teardown run?</summary>
 
 After completion, error or unsubscribe.
 
@@ -105,7 +113,7 @@ After completion, error or unsubscribe.
 
 </details>
 
-<details><summary>5. Does unsubscribing break a synchronous loop?</summary>
+<details><summary>6. Does unsubscribing break a synchronous loop?</summary>
 
 No, check `closed`.
 
@@ -113,7 +121,7 @@ No, check `closed`.
 
 </details>
 
-<details><summary>6. The main differences from a `Promise`?</summary>
+<details><summary>7. The main differences from a `Promise`?</summary>
 
 Laziness, many values, cancellation.
 
@@ -121,7 +129,7 @@ Laziness, many values, cancellation.
 
 </details>
 
-<details><summary>7. What does `firstValueFrom(EMPTY)` do?</summary>
+<details><summary>8. What does `firstValueFrom(EMPTY)` do?</summary>
 
 Rejects with `EmptyError`.
 
@@ -129,7 +137,7 @@ Rejects with `EmptyError`.
 
 </details>
 
-<details><summary>8. Where does an error with no handler go?</summary>
+<details><summary>9. Where does an error with no handler go?</summary>
 
 It is thrown asynchronously.
 
@@ -137,7 +145,7 @@ It is thrown asynchronously.
 
 </details>
 
-<details><summary>9. Can `next` follow `error`?</summary>
+<details><summary>10. Can `next` follow `error`?</summary>
 
 No.
 
@@ -154,6 +162,7 @@ No.
 
 ## Sources
 
+- [RxJS: Observable](https://rxjs.dev/guide/observable)
 - [RxJS: Observer](https://rxjs.dev/guide/observer)
 - [RxJS: Subscription](https://rxjs.dev/guide/subscription)
 - [firstValueFrom](https://rxjs.dev/api/index/function/firstValueFrom)

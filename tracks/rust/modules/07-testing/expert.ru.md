@@ -9,7 +9,7 @@ part: 1
 tags: [rust, testing, cargo-test, doctest, clippy]
 versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Тестирование: экспертная теория
@@ -64,7 +64,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что печатает `assert_eq!`?</summary>
+<details><summary>1. Зачем `#[cfg(test)]`?</summary>
+
+Не включать тесты в обычную сборку.
+
+→ [основы](basics.ru.md#unit-тесты)
+
+</details>
+
+<details><summary>2. Что печатает `assert_eq!`?</summary>
 
 Левое и правое значения.
 
@@ -72,7 +80,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Зачем `expected` у `should_panic`?</summary>
+<details><summary>3. Зачем `expected` у `should_panic`?</summary>
 
 Чтобы не принять постороннюю панику.
 
@@ -80,7 +88,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Что видит интеграционный тест?</summary>
+<details><summary>4. Что видит интеграционный тест?</summary>
 
 Только публичный API.
 
@@ -88,7 +96,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Как подменить зависимость?</summary>
+<details><summary>5. Как подменить зависимость?</summary>
 
 Реализовать трейт в тесте.
 
@@ -96,7 +104,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Что делает `-D warnings`?</summary>
+<details><summary>6. Что делает `-D warnings`?</summary>
 
 Превращает замечания в ошибки.
 
@@ -104,7 +112,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Выполняются ли тесты параллельно?</summary>
+<details><summary>7. Выполняются ли тесты параллельно?</summary>
 
 Да, в потоках.
 
@@ -112,7 +120,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Как увидеть вывод успешного теста?</summary>
+<details><summary>8. Как увидеть вывод успешного теста?</summary>
 
 `-- --nocapture`.
 
@@ -120,7 +128,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Что значит `compile_fail`?</summary>
+<details><summary>9. Что значит `compile_fail`?</summary>
 
 Пример обязан не компилироваться.
 
@@ -128,7 +136,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Чем ищут неопределённое поведение?</summary>
+<details><summary>10. Чем ищут неопределённое поведение?</summary>
 
 Miri.
 
@@ -148,6 +156,7 @@ Miri.
 
 ## Источники
 
+- [The Book: testing](https://doc.rust-lang.org/book/ch11-00-testing.html)
 - [cargo test](https://doc.rust-lang.org/cargo/commands/cargo-test.html)
 - [rustc: tests](https://doc.rust-lang.org/rustc/tests/index.html)
 - [rustdoc: documentation tests](https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html)

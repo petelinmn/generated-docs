@@ -9,7 +9,7 @@ part: 1
 tags: [angular, routing, lazy-loading, route-guards]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Маршрутизация: продвинутая теория
@@ -298,6 +298,7 @@ for (const url of ['/users/1', '/users/2']) {
 
 ## Источники
 
+- [Define routes](https://angular.dev/guide/routing/define-routes)
 - [Read route state](https://angular.dev/guide/routing/read-route-state)
 - [Route guards](https://angular.dev/guide/routing/route-guards)
 - [Data resolvers](https://angular.dev/guide/routing/data-resolvers)

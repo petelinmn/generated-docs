@@ -9,7 +9,7 @@ part: 1
 tags: [cloud, azure, resource-manager, shared-responsibility, availability-zones]
 versions: "Azure Resource Manager; Azure CLI 2.90.0; Azure.ResourceManager 1.14.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Cloud and Azure fundamentals: basics
@@ -98,6 +98,7 @@ There are several isolated clouds, each with its own endpoints. To work with a s
 
 ## Sources
 
+- [Azure Resource Manager overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)
 - [Management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview)
 - [Control plane and data plane](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane)
 - [Lock resources](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources)

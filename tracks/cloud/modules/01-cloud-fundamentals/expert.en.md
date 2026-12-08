@@ -9,7 +9,7 @@ part: 1
 tags: [cloud, azure, resource-manager, shared-responsibility, availability-zones]
 versions: "Azure Resource Manager; Azure CLI 2.90.0; Azure.ResourceManager 1.14.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Cloud and Azure fundamentals: expert
@@ -84,7 +84,15 @@ The main difference: an Azure resource group is a container with a lifecycle who
 
 ## Interview questions
 
-<details><summary>1. What happens when a resource group is deleted?</summary>
+<details><summary>1. What stays yours even in SaaS?</summary>
+
+Data, accounts, endpoints and access management.
+
+→ [basics](basics.en.md#service-models-and-responsibility)
+
+</details>
+
+<details><summary>2. What happens when a resource group is deleted?</summary>
 
 All its resources are deleted.
 
@@ -92,7 +100,7 @@ All its resources are deleted.
 
 </details>
 
-<details><summary>2. Can a resource be in a different region than its group?</summary>
+<details><summary>3. Can a resource be in a different region than its group?</summary>
 
 Yes.
 
@@ -100,7 +108,7 @@ Yes.
 
 </details>
 
-<details><summary>3. Zonal versus zone-redundant?</summary>
+<details><summary>4. Zonal versus zone-redundant?</summary>
 
 One zone versus spread across zones by the service.
 
@@ -108,7 +116,7 @@ One zone versus spread across zones by the service.
 
 </details>
 
-<details><summary>4. Does a region pair replicate your data?</summary>
+<details><summary>5. Does a region pair replicate your data?</summary>
 
 No, only specific service features do.
 
@@ -116,7 +124,7 @@ No, only specific service features do.
 
 </details>
 
-<details><summary>5. Why does repeating a create not duplicate resources?</summary>
+<details><summary>6. Why does repeating a create not duplicate resources?</summary>
 
 It is a `PUT` to an identifier describing the state.
 
@@ -124,7 +132,7 @@ It is a `PUT` to an identifier describing the state.
 
 </details>
 
-<details><summary>6. Does `ReadOnly` forbid writing blobs?</summary>
+<details><summary>7. Does `ReadOnly` forbid writing blobs?</summary>
 
 No, that is the data plane.
 
@@ -132,7 +140,7 @@ No, that is the data plane.
 
 </details>
 
-<details><summary>7. Are tags inherited from the group?</summary>
+<details><summary>8. Are tags inherited from the group?</summary>
 
 No.
 
@@ -140,7 +148,7 @@ No.
 
 </details>
 
-<details><summary>8. Why is complete mode dangerous?</summary>
+<details><summary>9. Why is complete mode dangerous?</summary>
 
 It deletes whatever is not in the template.
 
@@ -148,7 +156,7 @@ It deletes whatever is not in the template.
 
 </details>
 
-<details><summary>9. What to do about `429`?</summary>
+<details><summary>10. What to do about `429`?</summary>
 
 Rely on SDK retries and `Retry-After`, lower the rate.
 
@@ -156,7 +164,7 @@ Rely on SDK retries and `Retry-After`, lower the rate.
 
 </details>
 
-<details><summary>10. The AWS equivalent of a subscription?</summary>
+<details><summary>11. The AWS equivalent of a subscription?</summary>
 
 An account.
 
@@ -175,6 +183,7 @@ An account.
 
 ## Sources
 
+- [Azure Resource Manager overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)
 - [Management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview)
 - [Control plane and data plane](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane)
 - [Lock resources](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources)

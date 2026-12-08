@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, actionlint, github-actions, static-analysis, linting]
 versions: "actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: actionlint
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Is GitHub access needed?
+## 1. 🟢 What does actionlint check without arguments?
 
-- A) Yes, always online
-- B) No
-- C) Yes, a token
-- D) Only for private repositories
+- A) Nothing
+- B) All workflows of the repository
+- C) Only `ci.yml`
+- D) Every YAML on disk
 
 <details><summary>Answer</summary>
 
-**B.** The analysis is static.
+**B.** It looks for `.github/workflows`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 What exit code means findings?
+## 2. 🟢 Is GitHub access needed?
 
-- A) 100
-- B) Always 0
-- C) 1
-- D) 0
+- A) Only for private repositories
+- B) Yes, always online
+- C) No
+- D) Yes, a token
 
 <details><summary>Answer</summary>
 
-**C.** CI fails.
+**C.** The analysis is static.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What will actionlint catch?
+## 3. 🟢 What exit code means findings?
 
-- A) A wrong password in a secret
-- B) A failing unit test
-- C) A full runner disk
-- D) `branch` instead of `branches`
+- A) 0
+- B) 100
+- C) Always 0
+- D) 1
 
 <details><summary>Answer</summary>
 
-**D.** It is a schema error.
+**D.** CI fails.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Why is `run: echo "${{ github.event.issue.title }}"` dangerous?
+## 4. 🟢 What will actionlint catch?
 
-- A) The text becomes part of the script
-- B) It floods the log
-- C) It leaks a secret by itself
-- D) Quotes make it safe
+- A) `branch` instead of `branches`
+- B) A wrong password in a secret
+- C) A failing unit test
+- D) A full runner disk
 
 <details><summary>Answer</summary>
 
-**A.** Substitution happens before the shell.
+**A.** It is a schema error.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Why is `run: echo "${{ github.event.issue.title }}"` dangerous?
+
+- A) Quotes make it safe
+- B) The text becomes part of the script
+- C) It floods the log
+- D) It leaks a secret by itself
+
+<details><summary>Answer</summary>
+
+**B.** Substitution happens before the shell.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A job reads `needs.build.outputs.x` without `needs`:
+## 6. 🟡 A job reads `needs.build.outputs.x` without `needs`:
 
-- A) The value comes from a cache
-- B) actionlint reports it
-- C) It works
-- D) GitHub adds the dependency
+- A) GitHub adds the dependency
+- B) The value comes from a cache
+- C) actionlint reports it
+- D) It works
 
 <details><summary>Answer</summary>
 
-**B.** The `needs` context is empty.
+**C.** The `needs` context is empty.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 How to declare the `gpu-large` label?
+## 7. 🟡 How to declare the `gpu-large` label?
 
-- A) With a workflow comment
-- B) Impossible
-- C) In `self-hosted-runner.labels` of the config
-- D) In secrets
+- A) In secrets
+- B) With a workflow comment
+- C) Impossible
+- D) In `self-hosted-runner.labels` of the config
 
 <details><summary>Answer</summary>
 
-**C.** Otherwise the label is unknown.
+**D.** Otherwise the label is unknown.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What does `-oneline` do?
+## 8. 🟡 What does `-oneline` do?
 
-- A) Checks the first line
-- B) Merges files
-- C) Only the first error
-- D) One line per error
+- A) One line per error
+- B) Checks the first line
+- C) Merges files
+- D) Only the first error
 
 <details><summary>Answer</summary>
 
-**D.** Handy for programs.
+**A.** Handy for programs.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 A clean actionlint report means:
+## 9. 🔴 A clean actionlint report means:
 
-- A) No static errors were found
-- B) The workflow will surely work
-- C) Secrets are configured
-- D) Tests will pass
+- A) Tests will pass
+- B) No static errors were found
+- C) The workflow will surely work
+- D) Secrets are configured
 
 <details><summary>Answer</summary>
 
-**A.** Nothing is executed.
+**B.** Nothing is executed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Why pin the version in CI?
+## 10. 🔴 Why pin the version in CI?
 
-- A) To disable expressions
-- B) New checks will not break builds unexpectedly
-- C) Old ones are faster
-- D) GitHub requires it
+- A) GitHub requires it
+- B) To disable expressions
+- C) New checks will not break builds unexpectedly
+- D) Old ones are faster
 
 <details><summary>Answer</summary>
 
-**B.** Reproducibility.
+**C.** Reproducibility.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 How to disable the shellcheck integration?
+## 11. 🔴 How to disable the shellcheck integration?
 
-- A) Delete `run`
-- B) It cannot be
-- C) `-shellcheck=`
-- D) `-no-shell`
+- A) `-no-shell`
+- B) Delete `run`
+- C) It cannot be
+- D) `-shellcheck=`
 
 <details><summary>Answer</summary>
 
-**C.** An empty command name.
+**D.** An empty command name.
 → [Expert theory](expert.en.md)
 
 </details>

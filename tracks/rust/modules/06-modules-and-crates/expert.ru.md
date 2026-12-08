@@ -9,7 +9,7 @@ part: 1
 tags: [rust, modules, crates, cargo, semver, workspaces]
 versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Модули и крейты: экспертная теория
@@ -56,7 +56,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает `pub use`?</summary>
+<details><summary>1. Какая видимость по умолчанию?</summary>
+
+Приватная.
+
+→ [основы](basics.ru.md#модули-и-видимость)
+
+</details>
+
+<details><summary>2. Что делает `pub use`?</summary>
 
 Переэкспортирует имя.
 
@@ -64,7 +72,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Отличие `mod` от `use`?</summary>
+<details><summary>3. Отличие `mod` от `use`?</summary>
 
 `mod` включает код, `use` сокращает путь.
 
@@ -72,7 +80,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Что значит `pub(crate)`?</summary>
+<details><summary>4. Что значит `pub(crate)`?</summary>
 
 Видно во всём крейте, но не снаружи.
 
@@ -80,7 +88,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Что допускает `"1.2.3"`?</summary>
+<details><summary>5. Что допускает `"1.2.3"`?</summary>
 
 Любую совместимую 1.x не ниже.
 
@@ -88,7 +96,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Почему features только добавляют?</summary>
+<details><summary>6. Почему features только добавляют?</summary>
 
 Они объединяются по всему графу.
 
@@ -96,7 +104,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Что общее в workspace?</summary>
+<details><summary>7. Что общее в workspace?</summary>
 
 `Cargo.lock` и `target`.
 
@@ -104,7 +112,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Могут ли две мажорные версии крейта жить вместе?</summary>
+<details><summary>8. Могут ли две мажорные версии крейта жить вместе?</summary>
 
 Да.
 
@@ -112,7 +120,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Когда выполняется `build.rs`?</summary>
+<details><summary>9. Когда выполняется `build.rs`?</summary>
 
 Во время сборки на вашей машине.
 
@@ -120,7 +128,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Можно ли удалить опубликованную версию?</summary>
+<details><summary>10. Можно ли удалить опубликованную версию?</summary>
 
 Нет, только `yank`.
 
@@ -138,6 +146,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [The Book: packages, crates and modules](https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html)
 - [Reference: visibility and privacy](https://doc.rust-lang.org/reference/visibility-and-privacy.html)
 - [Cargo: specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)
 - [Cargo: features](https://doc.rust-lang.org/cargo/reference/features.html)

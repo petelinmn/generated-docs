@@ -9,7 +9,7 @@ part: 1
 tags: [golang, slices, maps, strings, runes]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Срезы, словари, строки: базовая теория
@@ -138,6 +138,7 @@ key value=x true
 
 ## Источники
 
+- [Go slices: usage and internals](https://go.dev/blog/slices-intro)
 - [Slice types](https://go.dev/ref/spec#Slice_types)
 - [Map types](https://go.dev/ref/spec#Map_types)
 - [Strings, bytes, runes](https://go.dev/blog/strings)

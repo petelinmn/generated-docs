@@ -165,7 +165,15 @@ console.log(html(await render(Page)));
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как подписаться на выход созданного компонента?</summary>
+<details><summary>1. Как показать компонент, класс которого лежит в переменной?</summary>
+
+`NgComponentOutlet`.
+
+→ [основы](basics.ru.md#ngcomponentoutlet)
+
+</details>
+
+<details><summary>2. Как подписаться на выход созданного компонента?</summary>
 
 `outputBinding`.
 
@@ -173,7 +181,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>2. Что такое `$implicit`?</summary>
+<details><summary>3. Что такое `$implicit`?</summary>
 
 Значение для `let-x` без имени.
 
@@ -181,7 +189,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>3. Зачем `attachView`?</summary>
+<details><summary>4. Зачем `attachView`?</summary>
 
 Чтобы компонент проверялся.
 
@@ -189,7 +197,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>4. Как добавить директиву при создании?</summary>
+<details><summary>5. Как добавить директиву при создании?</summary>
 
 Опцией `directives`.
 
@@ -197,7 +205,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>5. Как дать каждому экземпляру своё значение?</summary>
+<details><summary>6. Как дать каждому экземпляру своё значение?</summary>
 
 Своим `Injector`.
 
@@ -205,7 +213,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>6. Что даёт `multi: true`?</summary>
+<details><summary>7. Что даёт `multi: true`?</summary>
 
 Массив всех значений.
 
@@ -213,7 +221,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>7. Что происходит при `destroy` инжектора?</summary>
+<details><summary>8. Что происходит при `destroy` инжектора?</summary>
 
 Уничтожаются его сервисы.
 
@@ -221,7 +229,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>8. Где действуют `providers` маршрута?</summary>
+<details><summary>9. Где действуют `providers` маршрута?</summary>
 
 В этом маршруте и его детях.
 
@@ -229,7 +237,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>9. Как не падать, если предка нет?</summary>
+<details><summary>10. Как не падать, если предка нет?</summary>
 
 `{ optional: true }`.
 
@@ -249,6 +257,7 @@ console.log(html(await render(Page)));
 
 ## Источники
 
+- [Programmatic rendering](https://angular.dev/guide/components/programmatic-rendering)
 - [ng-template](https://angular.dev/guide/templates/ng-template)
 - [Hierarchical injectors](https://angular.dev/guide/di/hierarchical-dependency-injection)
 - [createComponent](https://angular.dev/api/core/createComponent)

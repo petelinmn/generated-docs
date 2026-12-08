@@ -9,7 +9,7 @@ part: 3
 tags: [rust, type-system, traits, generics, typestate]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 16 · Advanced type system
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 How many implementations of a trait with an associated type can one type have?
+## 1. 🟢 A vector of different types sharing a trait:
 
-- A) None
-- B) One
-- C) One per `Item`
-- D) Unlimited
+- A) `Vec<Trait>`
+- B) `Vec<Box<dyn Trait>>`
+- C) `Vec<impl Trait>`
+- D) `Vec<T>`
 
 <details><summary>Answer</summary>
 
-**B.** Several need a trait parameter.
+**B.** An object behind a pointer.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `type UserId = u64; type OrderId = u64;` with swapped arguments:
+## 2. 🟢 How many implementations of a trait with an associated type can one type have?
 
-- A) A warning
-- B) A panic
-- C) Compile
-- D) A type error
+- A) Unlimited
+- B) None
+- C) One
+- D) One per `Item`
 
 <details><summary>Answer</summary>
 
-**C.** An alias creates no type.
+**C.** Several need a trait parameter.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `fn dup(&self) -> Self` in a trait used as `dyn`:
+## 3. 🟢 `type UserId = u64; type OrderId = u64;` with swapped arguments:
 
-- A) Is allowed
-- B) Panics
-- C) Allocates a `Box`
-- D) Makes it incompatible
+- A) A type error
+- B) A warning
+- C) A panic
+- D) Compile
 
 <details><summary>Answer</summary>
 
-**D.** The size of `Self` is unknown.
+**D.** An alias creates no type.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `fn dup(&self) -> Self` in a trait used as `dyn`:
+
+- A) Makes it incompatible
+- B) Is allowed
+- C) Panics
+- D) Allocates a `Box`
+
+<details><summary>Answer</summary>
+
+**A.** The size of `Self` is unknown.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 Calling `send` on `Connection<Closed>` in typestate:
+## 5. 🟡 Calling `send` on `Connection<Closed>` in typestate:
 
-- A) A compile error
-- B) A panic
-- C) `Err`
-- D) Does nothing
+- A) Does nothing
+- B) A compile error
+- C) A panic
+- D) `Err`
 
 <details><summary>Answer</summary>
 
-**A.** That type has no such method.
+**B.** That type has no such method.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `size_of::<&str>()` on a 64-bit target:
+## 6. 🟡 `size_of::<&str>()` on a 64-bit target:
 
-- A) 24
-- B) 16
-- C) 8
-- D) 1
+- A) 1
+- B) 24
+- C) 16
+- D) 8
 
 <details><summary>Answer</summary>
 
-**B.** Address and length.
+**C.** Address and length.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 With `impl<T: Debug> Tr for T`, adding `impl Tr for u32`:
+## 7. 🟡 With `impl<T: Debug> Tr for T`, adding `impl Tr for u32`:
 
-- A) The blanket one wins
-- B) Chosen at run time
-- C) Conflicting implementations
-- D) The specific one wins
+- A) The specific one wins
+- B) The blanket one wins
+- C) Chosen at run time
+- D) Conflicting implementations
 
 <details><summary>Answer</summary>
 
-**C.** There is no stable specialization.
+**D.** There is no stable specialization.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 Why can `Iterator` not hand out `&mut` into its own buffer?
+## 8. 🔴 Why can `Iterator` not hand out `&mut` into its own buffer?
 
-- A) `next` takes `self`
-- B) `unsafe` is always needed
-- C) It can
-- D) `Item` does not depend on the `next` borrow
+- A) `Item` does not depend on the `next` borrow
+- B) `next` takes `self`
+- C) `unsafe` is always needed
+- D) It can
 
 <details><summary>Answer</summary>
 
-**D.** GATs solve it.
+**A.** GATs solve it.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Which expression has type `!`?
+## 9. 🔴 Which expression has type `!`?
 
-- A) `panic!()`
-- B) `()`
-- C) `None`
-- D) `Ok(())`
+- A) `Ok(())`
+- B) `panic!()`
+- C) `()`
+- D) `None`
 
 <details><summary>Answer</summary>
 
-**A.** Control never returns.
+**B.** Control never returns.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A `Box<dyn Trait>` struct field with no lifetime means:
+## 10. 🔴 A `Box<dyn Trait>` struct field with no lifetime means:
 
-- A) An error
-- B) `+ 'static`
-- C) `+ '_`
-- D) Any lifetime
+- A) Any lifetime
+- B) An error
+- C) `+ 'static`
+- D) `+ '_`
 
 <details><summary>Answer</summary>
 
-**B.** The default object lifetime.
+**C.** The default object lifetime.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -9,7 +9,7 @@ part: 2
 tags: [golang, io, files, json, time]
 versions: "Go 1.27; encoding/json, encoding/json/v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · I/O and encoding: expert
@@ -166,7 +166,15 @@ The `Read` contract: it may return `n > 0` together with an error, and may read 
 
 ## Interview questions
 
-<details><summary>1. Why `scanner.Err()`?</summary>
+<details><summary>1. What does `io.EOF` mean?</summary>
+
+The data ended; it is not a failure.
+
+→ [basics](basics.en.md#reader)
+
+</details>
+
+<details><summary>2. Why `scanner.Err()`?</summary>
 
 `Scan` only returns `false`.
 
@@ -174,7 +182,7 @@ The `Read` contract: it may return `n > 0` together with an error, and may read 
 
 </details>
 
-<details><summary>2. What happens without `Flush`?</summary>
+<details><summary>3. What happens without `Flush`?</summary>
 
 Buffered data is lost.
 
@@ -182,7 +190,7 @@ Buffered data is lost.
 
 </details>
 
-<details><summary>3. Which fields reach JSON?</summary>
+<details><summary>4. Which fields reach JSON?</summary>
 
 Exported ones.
 
@@ -190,7 +198,7 @@ Exported ones.
 
 </details>
 
-<details><summary>4. How to avoid loading all JSON?</summary>
+<details><summary>5. How to avoid loading all JSON?</summary>
 
 `json.Decoder`.
 
@@ -198,7 +206,7 @@ Exported ones.
 
 </details>
 
-<details><summary>5. What is risky about numbers in `any`?</summary>
+<details><summary>6. What is risky about numbers in `any`?</summary>
 
 Precision is lost as `float64`.
 
@@ -206,7 +214,7 @@ Precision is lost as `float64`.
 
 </details>
 
-<details><summary>6. How to compare two `time.Time`?</summary>
+<details><summary>7. How to compare two `time.Time`?</summary>
 
 `Equal`.
 
@@ -214,7 +222,7 @@ Precision is lost as `float64`.
 
 </details>
 
-<details><summary>7. How is `json/v2` stricter?</summary>
+<details><summary>8. How is `json/v2` stricter?</summary>
 
 Name case, duplicates, UTF-8.
 
@@ -222,7 +230,7 @@ Name case, duplicates, UTF-8.
 
 </details>
 
-<details><summary>8. Does `filepath.Join` protect against `..`?</summary>
+<details><summary>9. Does `filepath.Join` protect against `..`?</summary>
 
 No.
 
@@ -230,7 +238,7 @@ No.
 
 </details>
 
-<details><summary>9. What does `//go:embed` give?</summary>
+<details><summary>10. What does `//go:embed` give?</summary>
 
 Files inside the binary.
 
@@ -250,6 +258,7 @@ Files inside the binary.
 
 ## Sources
 
+- [io package](https://pkg.go.dev/io)
 - [bufio package](https://pkg.go.dev/bufio)
 - [os package](https://pkg.go.dev/os)
 - [encoding/json](https://pkg.go.dev/encoding/json)

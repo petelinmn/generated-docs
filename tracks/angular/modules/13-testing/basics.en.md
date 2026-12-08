@@ -200,6 +200,7 @@ Tests  2 passed (2)
 
 ## Sources
 
+- [Testing overview](https://angular.dev/guide/testing)
 - [Component testing scenarios](https://angular.dev/guide/testing/components-scenarios)
 - [Component harnesses](https://angular.dev/guide/testing/component-harnesses-overview)
 - [HTTP testing](https://angular.dev/guide/http/testing)

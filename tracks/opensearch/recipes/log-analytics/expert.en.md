@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, log-analytics, data-stream, index-state-management, observability]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Log analytics: expert
@@ -93,7 +93,15 @@ The coefficients (indexing overhead, headroom for watermarks and merges) are ass
 
 ## Interview questions
 
-<details><summary>1. Which write operation does a data stream need?</summary>
+<details><summary>1. What does `dynamic: false` do?</summary>
+
+Leaves unknown fields unindexed.
+
+→ [basics](basics.en.md#the-template-and-data-stream)
+
+</details>
+
+<details><summary>2. Which write operation does a data stream need?</summary>
 
 `create`.
 
@@ -101,7 +109,7 @@ The coefficients (indexing overhead, headroom for watermarks and merges) are ass
 
 </details>
 
-<details><summary>2. Why always filter by time?</summary>
+<details><summary>3. Why always filter by time?</summary>
 
 It cuts data and shards.
 
@@ -109,7 +117,7 @@ It cuts data and shards.
 
 </details>
 
-<details><summary>3. Why p99 rather than the average?</summary>
+<details><summary>4. Why p99 rather than the average?</summary>
 
 The average hides the tail.
 
@@ -117,7 +125,7 @@ The average hides the tail.
 
 </details>
 
-<details><summary>4. What to do with unparsed lines?</summary>
+<details><summary>5. What to do with unparsed lines?</summary>
 
 Keep them marked and watch.
 
@@ -125,7 +133,7 @@ Keep them marked and watch.
 
 </details>
 
-<details><summary>5. Where does a stream write after rollover?</summary>
+<details><summary>6. Where does a stream write after rollover?</summary>
 
 Into the new backing index.
 
@@ -133,7 +141,7 @@ Into the new backing index.
 
 </details>
 
-<details><summary>6. Why did parsing vanish after a rollover?</summary>
+<details><summary>7. Why did parsing vanish after a rollover?</summary>
 
 The setting was not in the template.
 
@@ -141,7 +149,7 @@ The setting was not in the template.
 
 </details>
 
-<details><summary>7. How to remove old logs?</summary>
+<details><summary>8. How to remove old logs?</summary>
 
 Dropping indices with ISM.
 
@@ -149,7 +157,7 @@ Dropping indices with ISM.
 
 </details>
 
-<details><summary>8. Can the write index be deleted?</summary>
+<details><summary>9. Can the write index be deleted?</summary>
 
 No.
 
@@ -157,7 +165,7 @@ No.
 
 </details>
 
-<details><summary>9. What can `flat_object` not do?</summary>
+<details><summary>10. What can `flat_object` not do?</summary>
 
 Text analysis and numeric ranges.
 
@@ -165,7 +173,7 @@ Text analysis and numeric ranges.
 
 </details>
 
-<details><summary>10. Why an agent between app and cluster?</summary>
+<details><summary>11. Why an agent between app and cluster?</summary>
 
 Buffering and retries.
 
@@ -185,6 +193,7 @@ Buffering and retries.
 
 ## Sources
 
+- [Data streams](https://docs.opensearch.org/latest/im-plugin/data-streams/)
 - [ISM policies](https://docs.opensearch.org/latest/im-plugin/ism/policies/)
 - [Date histogram aggregation](https://docs.opensearch.org/latest/aggregations/bucket/date-histogram/)
 - [Flat object field type](https://docs.opensearch.org/latest/mappings/supported-field-types/flat-object/)

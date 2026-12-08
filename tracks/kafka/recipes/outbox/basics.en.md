@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, outbox, dual-write, change-data-capture, idempotency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2; SQLite"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Transactional outbox: basics
@@ -165,5 +165,6 @@ A row is marked sent only after delivery is confirmed.
 
 ## Sources
 
+- [Debezium outbox event router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
 - [PostgreSQL SELECT: the locking clause](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)
 - [Message delivery semantics](https://kafka.apache.org/43/documentation/#semantics)

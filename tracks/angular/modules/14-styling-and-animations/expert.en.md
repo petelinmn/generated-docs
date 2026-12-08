@@ -171,7 +171,15 @@ console.log(text());
 
 ## Interview questions
 
-<details><summary>1. How to set a width in pixels from code?</summary>
+<details><summary>1. Where do component `styles` apply?</summary>
+
+In its template.
+
+→ [basics](basics.en.md#where-styles-go)
+
+</details>
+
+<details><summary>2. How to set a width in pixels from code?</summary>
 
 `[style.width.px]`.
 
@@ -179,7 +187,7 @@ console.log(text());
 
 </details>
 
-<details><summary>2. What is `:host`?</summary>
+<details><summary>3. What is `:host`?</summary>
 
 The component's own element.
 
@@ -187,7 +195,7 @@ The component's own element.
 
 </details>
 
-<details><summary>3. How is scoping done?</summary>
+<details><summary>4. How is scoping done?</summary>
 
 With attributes in markup and selectors.
 
@@ -195,7 +203,7 @@ With attributes in markup and selectors.
 
 </details>
 
-<details><summary>4. What does `None` do?</summary>
+<details><summary>5. What does `None` do?</summary>
 
 Styles become global.
 
@@ -203,7 +211,7 @@ Styles become global.
 
 </details>
 
-<details><summary>5. `[style.color]="null"` with a static `color`?</summary>
+<details><summary>6. `[style.color]="null"` with a static `color`?</summary>
 
 There is no color.
 
@@ -211,7 +219,7 @@ There is no color.
 
 </details>
 
-<details><summary>6. Which wins: `host` or a static style in the parent template?</summary>
+<details><summary>7. Which wins: `host` or a static style in the parent template?</summary>
 
 The parent template.
 
@@ -219,7 +227,7 @@ The parent template.
 
 </details>
 
-<details><summary>7. When is an element with `animate.leave` removed?</summary>
+<details><summary>8. When is an element with `animate.leave` removed?</summary>
 
 After the animation.
 
@@ -227,7 +235,7 @@ After the animation.
 
 </details>
 
-<details><summary>8. What is mandatory in a leave handler?</summary>
+<details><summary>9. What is mandatory in a leave handler?</summary>
 
 Calling `animationComplete`.
 
@@ -235,7 +243,7 @@ Calling `animationComplete`.
 
 </details>
 
-<details><summary>9. The default timeout?</summary>
+<details><summary>10. The default timeout?</summary>
 
 4 seconds.
 
@@ -254,6 +262,7 @@ Calling `animationComplete`.
 
 ## Sources
 
+- [Component styling](https://angular.dev/guide/components/styling)
 - [Class and style bindings](https://angular.dev/guide/templates/binding)
 - [Enter and leave animations](https://angular.dev/guide/animations)
 - [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)

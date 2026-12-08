@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, dotnet, csharp, opensearch-client, client-library]
 versions: "OpenSearch 3.10.1; OpenSearch.Client 2.4.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch.Client for .NET: expert
@@ -93,7 +93,15 @@ builder.Services.AddSingleton<IOpenSearchClient>(_ =>
 
 ## Interview questions
 
-<details><summary>1. Why an explicit mapping?</summary>
+<details><summary>1. What lifetime should the client have?</summary>
+
+Singleton.
+
+→ [basics](basics.en.md#connecting)
+
+</details>
+
+<details><summary>2. Why an explicit mapping?</summary>
 
 To choose `text` or `keyword`.
 
@@ -101,7 +109,7 @@ To choose `text` or `keyword`.
 
 </details>
 
-<details><summary>2. How does a property become a field name?</summary>
+<details><summary>3. How does a property become a field name?</summary>
 
 camelCase.
 
@@ -109,7 +117,7 @@ camelCase.
 
 </details>
 
-<details><summary>3. Does the client throw for a missing index?</summary>
+<details><summary>4. Does the client throw for a missing index?</summary>
 
 Not by default.
 
@@ -117,7 +125,7 @@ Not by default.
 
 </details>
 
-<details><summary>4. Where are bulk errors?</summary>
+<details><summary>5. Where are bulk errors?</summary>
 
 `ItemsWithErrors`.
 
@@ -125,7 +133,7 @@ Not by default.
 
 </details>
 
-<details><summary>5. What does `BulkAll` do?</summary>
+<details><summary>6. What does `BulkAll` do?</summary>
 
 Batches, parallelism, retries.
 
@@ -133,7 +141,7 @@ Batches, parallelism, retries.
 
 </details>
 
-<details><summary>6. How to read past 10,000?</summary>
+<details><summary>7. How to read past 10,000?</summary>
 
 `search_after` with a PIT.
 
@@ -141,7 +149,7 @@ Batches, parallelism, retries.
 
 </details>
 
-<details><summary>7. What does `DisableDirectStreaming` give?</summary>
+<details><summary>8. What does `DisableDirectStreaming` give?</summary>
 
 Request bodies on the response.
 
@@ -149,7 +157,7 @@ Request bodies on the response.
 
 </details>
 
-<details><summary>8. When is `LowLevel` needed?</summary>
+<details><summary>9. When is `LowLevel` needed?</summary>
 
 For arbitrary JSON.
 
@@ -157,7 +165,7 @@ For arbitrary JSON.
 
 </details>
 
-<details><summary>9. Why does `Term` miss on `text`?</summary>
+<details><summary>10. Why does `Term` miss on `text`?</summary>
 
 The field is tokenised.
 
@@ -177,5 +185,6 @@ The field is tokenised.
 
 ## Sources
 
+- [.NET clients](https://docs.opensearch.org/latest/clients/dot-net/)
 - [opensearch-net repository](https://github.com/opensearch-project/opensearch-net)
 - [OpenSearch.Client user guide](https://github.com/opensearch-project/opensearch-net/blob/main/USER_GUIDE.md)

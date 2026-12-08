@@ -9,7 +9,7 @@ part: 1
 tags: [golang, testing, table-driven-tests, fuzzing, benchmarks]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Тестирование: экспертная теория
@@ -95,7 +95,15 @@ ok      learn    1.419s
 
 ## Вопросы с собеседований
 
-<details><summary>1. `Errorf` против `Fatalf`?</summary>
+<details><summary>1. Как называется файл с тестами?</summary>
+
+`*_test.go`.
+
+→ [основы](basics.ru.md#табличный-тест)
+
+</details>
+
+<details><summary>2. `Errorf` против `Fatalf`?</summary>
 
 Продолжить или остановить тест.
 
@@ -103,7 +111,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>2. Зачем `t.Helper`?</summary>
+<details><summary>3. Зачем `t.Helper`?</summary>
 
 Ошибка укажет на строку вызывающего.
 
@@ -111,7 +119,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>3. Зачем `b.Loop`?</summary>
+<details><summary>4. Зачем `b.Loop`?</summary>
 
 Подбирает итерации и не даёт выбросить код.
 
@@ -119,7 +127,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>4. Что делает fuzzer с найденной ошибкой?</summary>
+<details><summary>5. Что делает fuzzer с найденной ошибкой?</summary>
 
 Сохраняет вход в `testdata`.
 
@@ -127,7 +135,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>5. Значит ли 100% покрытия отсутствие ошибок?</summary>
+<details><summary>6. Значит ли 100% покрытия отсутствие ошибок?</summary>
 
 Нет.
 
@@ -135,7 +143,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>6. Что даёт `synctest`?</summary>
+<details><summary>7. Что даёт `synctest`?</summary>
 
 Виртуальное время и детерминизм.
 
@@ -143,7 +151,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>7. Когда выполняются параллельные подтесты?</summary>
+<details><summary>8. Когда выполняются параллельные подтесты?</summary>
 
 После тела родителя.
 
@@ -151,7 +159,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>8. Как отключить кэш тестов?</summary>
+<details><summary>9. Как отключить кэш тестов?</summary>
 
 `-count=1`.
 
@@ -159,7 +167,7 @@ ok      learn    1.419s
 
 </details>
 
-<details><summary>9. Как подменить зависимость?</summary>
+<details><summary>10. Как подменить зависимость?</summary>
 
 Маленьким интерфейсом и подделкой.
 
@@ -179,6 +187,7 @@ ok      learn    1.419s
 
 ## Источники
 
+- [testing package](https://pkg.go.dev/testing)
 - [testing/synctest](https://pkg.go.dev/testing/synctest)
 - [Fuzzing](https://go.dev/doc/security/fuzz/)
 - [Table-driven tests](https://go.dev/wiki/TableDrivenTests)

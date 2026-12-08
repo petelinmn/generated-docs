@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, subject, multicasting, sharereplay]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Subject и разделение потока: экспертная теория
@@ -142,7 +142,15 @@ ObjectUnsubscribedError
 
 ## Вопросы с собеседований
 
-<details><summary>1. Получит ли новый подписчик `Subject` прошлые значения?</summary>
+<details><summary>1. Сколько раз запустится холодный производитель при двух подписках?</summary>
+
+Два.
+
+→ [основы](basics.ru.md#холодный-источник)
+
+</details>
+
+<details><summary>2. Получит ли новый подписчик `Subject` прошлые значения?</summary>
 
 Нет.
 
@@ -150,7 +158,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>2. Что требует конструктор `BehaviorSubject`?</summary>
+<details><summary>3. Что требует конструктор `BehaviorSubject`?</summary>
 
 Начальное значение.
 
@@ -158,7 +166,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>3. Зачем `asObservable`?</summary>
+<details><summary>4. Зачем `asObservable`?</summary>
 
 Скрыть `next`.
 
@@ -166,7 +174,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>4. Что получит опоздавший подписчик `share`?</summary>
+<details><summary>5. Что получит опоздавший подписчик `share`?</summary>
 
 Только новые значения.
 
@@ -174,7 +182,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>5. Что делает `share`, когда подписчиков нет?</summary>
+<details><summary>6. Что делает `share`, когда подписчиков нет?</summary>
 
 Отписывается от источника.
 
@@ -182,7 +190,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>6. Чем опасен `refCount: false` над бесконечным источником?</summary>
+<details><summary>7. Чем опасен `refCount: false` над бесконечным источником?</summary>
 
 Утечкой.
 
@@ -190,7 +198,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>7. Когда `connectable` начинает работу?</summary>
+<details><summary>8. Когда `connectable` начинает работу?</summary>
 
 При `connect()`.
 
@@ -198,7 +206,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>8. Почему `of(...).pipe(share())` не разделяется?</summary>
+<details><summary>9. Почему `of(...).pipe(share())` не разделяется?</summary>
 
 Завершается до второй подписки.
 
@@ -206,7 +214,7 @@ ObjectUnsubscribedError
 
 </details>
 
-<details><summary>9. Кэширует ли `shareReplay` ошибку?</summary>
+<details><summary>10. Кэширует ли `shareReplay` ошибку?</summary>
 
 Нет, следующий подписчик повторит запрос.
 
@@ -224,6 +232,7 @@ ObjectUnsubscribedError
 
 ## Источники
 
+- [Руководство по Subject](https://rxjs.dev/guide/subject)
 - [share](https://rxjs.dev/api/operators/share)
 - [shareReplay](https://rxjs.dev/api/operators/shareReplay)
 - [connectable](https://rxjs.dev/api/index/function/connectable)

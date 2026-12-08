@@ -9,7 +9,7 @@ part: 2
 tags: [golang, generics, type-parameters, iterators, constraints]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Дженерики и итераторы: экспертная теория
@@ -141,7 +141,15 @@ func main() {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему `a + b` не компилируется при `T any`?</summary>
+<details><summary>1. Что означает `~int`?</summary>
+
+Любой тип с базовым `int`.
+
+→ [основы](basics.ru.md#параметры-типа)
+
+</details>
+
+<details><summary>2. Почему `a + b` не компилируется при `T any`?</summary>
 
 `any` не даёт операции.
 
@@ -149,7 +157,7 @@ func main() {
 
 </details>
 
-<details><summary>2. Что даёт `comparable`?</summary>
+<details><summary>3. Что даёт `comparable`?</summary>
 
 `==` и `!=`, использование ключом.
 
@@ -157,7 +165,7 @@ func main() {
 
 </details>
 
-<details><summary>3. Может ли метод интерфейса быть обобщённым?</summary>
+<details><summary>4. Может ли метод интерфейса быть обобщённым?</summary>
 
 Нет.
 
@@ -165,7 +173,7 @@ func main() {
 
 </details>
 
-<details><summary>4. Что такое `iter.Seq`?</summary>
+<details><summary>5. Что такое `iter.Seq`?</summary>
 
 Функция, принимающая `yield`.
 
@@ -173,7 +181,7 @@ func main() {
 
 </details>
 
-<details><summary>5. Что происходит с итератором при `break`?</summary>
+<details><summary>6. Что происходит с итератором при `break`?</summary>
 
 `yield` возвращает `false`.
 
@@ -181,7 +189,7 @@ func main() {
 
 </details>
 
-<details><summary>6. Зачем `iter.Pull`?</summary>
+<details><summary>7. Зачем `iter.Pull`?</summary>
 
 Читать значения по запросу.
 
@@ -189,7 +197,7 @@ func main() {
 
 </details>
 
-<details><summary>7. Что будет при вызове `yield` после `false`?</summary>
+<details><summary>8. Что будет при вызове `yield` после `false`?</summary>
 
 Паника.
 
@@ -197,7 +205,7 @@ func main() {
 
 </details>
 
-<details><summary>8. Как получить нулевое значение `T`?</summary>
+<details><summary>9. Как получить нулевое значение `T`?</summary>
 
 `var zero T`.
 
@@ -205,7 +213,7 @@ func main() {
 
 </details>
 
-<details><summary>9. Всегда ли дженерик быстрее интерфейса?</summary>
+<details><summary>10. Всегда ли дженерик быстрее интерфейса?</summary>
 
 Нет.
 
@@ -225,6 +233,7 @@ func main() {
 
 ## Источники
 
+- [Type parameters](https://go.dev/ref/spec#Type_parameter_declarations)
 - [Generics tutorial](https://go.dev/doc/tutorial/generics)
 - [When to use generics](https://go.dev/blog/when-generics)
 - [iter package](https://pkg.go.dev/iter)

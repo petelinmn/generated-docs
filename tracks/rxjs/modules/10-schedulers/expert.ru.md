@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, schedulers, event-loop]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Планировщики: экспертная теория
@@ -138,7 +138,15 @@ nothing yet
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает `observeOn`?</summary>
+<details><summary>1. Асинхронен ли `of`?</summary>
+
+Нет.
+
+→ [основы](basics.ru.md#синхронно-по-умолчанию)
+
+</details>
+
+<details><summary>2. Что делает `observeOn`?</summary>
 
 Доставляет уведомления через планировщик.
 
@@ -146,7 +154,7 @@ nothing yet
 
 </details>
 
-<details><summary>2. Что выполнится раньше: `asap` или `async`?</summary>
+<details><summary>3. Что выполнится раньше: `asap` или `async`?</summary>
 
 `asap`.
 
@@ -154,7 +162,7 @@ nothing yet
 
 </details>
 
-<details><summary>3. Что переносит `subscribeOn`?</summary>
+<details><summary>4. Что переносит `subscribeOn`?</summary>
 
 Подписку на источник.
 
@@ -162,7 +170,7 @@ nothing yet
 
 </details>
 
-<details><summary>4. Влияет ли `observeOn` на операторы выше?</summary>
+<details><summary>5. Влияет ли `observeOn` на операторы выше?</summary>
 
 Нет.
 
@@ -170,7 +178,7 @@ nothing yet
 
 </details>
 
-<details><summary>5. Как отменить запланированное?</summary>
+<details><summary>6. Как отменить запланированное?</summary>
 
 `unsubscribe`.
 
@@ -178,7 +186,7 @@ nothing yet
 
 </details>
 
-<details><summary>6. Как задача повторяет себя?</summary>
+<details><summary>7. Как задача повторяет себя?</summary>
 
 `this.schedule`.
 
@@ -186,7 +194,7 @@ nothing yet
 
 </details>
 
-<details><summary>7. Зачем принимать планировщик параметром?</summary>
+<details><summary>8. Зачем принимать планировщик параметром?</summary>
 
 Управлять временем в тестах.
 
@@ -194,7 +202,7 @@ nothing yet
 
 </details>
 
-<details><summary>8. Что делает `queueScheduler` при вложенном планировании?</summary>
+<details><summary>9. Что делает `queueScheduler` при вложенном планировании?</summary>
 
 Ставит в очередь.
 
@@ -202,7 +210,7 @@ nothing yet
 
 </details>
 
-<details><summary>9. Когда выполняет `VirtualTimeScheduler`?</summary>
+<details><summary>10. Когда выполняет `VirtualTimeScheduler`?</summary>
 
 При `flush`.
 
@@ -220,6 +228,7 @@ nothing yet
 
 ## Источники
 
+- [Планировщики](https://rxjs.dev/guide/scheduler)
 - [observeOn](https://rxjs.dev/api/operators/observeOn)
 - [subscribeOn](https://rxjs.dev/api/operators/subscribeOn)
 - [animationFrames](https://rxjs.dev/api/index/function/animationFrames)

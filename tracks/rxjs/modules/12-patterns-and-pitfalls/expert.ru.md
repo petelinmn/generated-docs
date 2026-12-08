@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, patterns, state-management, memory-leaks]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · Паттерны и подвохи: экспертная теория
@@ -79,7 +79,15 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем `catchError` внутри `switchMap`?</summary>
+<details><summary>1. Чем накапливают состояние из действий?</summary>
+
+`scan`.
+
+→ [основы](basics.ru.md#состояние)
+
+</details>
+
+<details><summary>2. Зачем `catchError` внутри `switchMap`?</summary>
 
 Чтобы поиск пережил ошибку.
 
@@ -87,7 +95,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>2. Куда ставить `takeUntil`?</summary>
+<details><summary>3. Куда ставить `takeUntil`?</summary>
 
 В конец конвейера.
 
@@ -95,7 +103,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>3. Что вернёт `lastValueFrom(from([1,2,3]))`?</summary>
+<details><summary>4. Что вернёт `lastValueFrom(from([1,2,3]))`?</summary>
 
 3.
 
@@ -103,7 +111,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>4. Зачем `exhaustMap` в опросе?</summary>
+<details><summary>5. Зачем `exhaustMap` в опросе?</summary>
 
 Чтобы запросы не накладывались.
 
@@ -111,7 +119,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>5. Чего не хватает простому кэшу?</summary>
+<details><summary>6. Чего не хватает простому кэшу?</summary>
 
 Вытеснения и срока жизни.
 
@@ -119,7 +127,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>6. Когда выполнится `from(request())`?</summary>
+<details><summary>7. Когда выполнится `from(request())`?</summary>
 
 Запрос уходит сразу.
 
@@ -127,7 +135,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>7. Что даст `forkJoin` с пустым входом?</summary>
+<details><summary>8. Что даст `forkJoin` с пустым входом?</summary>
 
 Только завершение.
 
@@ -135,7 +143,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>8. Почему второй подписчик получил другое?</summary>
+<details><summary>9. Почему второй подписчик получил другое?</summary>
 
 `map` менял внешнее состояние.
 
@@ -143,7 +151,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 </details>
 
-<details><summary>9. Чем заменить `toPromise`?</summary>
+<details><summary>10. Чем заменить `toPromise`?</summary>
 
 `firstValueFrom` или `lastValueFrom`.
 
@@ -161,6 +169,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 ## Источники
 
+- [Устаревшее API и переход](https://rxjs.dev/deprecations)
 - [takeUntil](https://rxjs.dev/api/operators/takeUntil)
 - [shareReplay](https://rxjs.dev/api/operators/shareReplay)
 - [firstValueFrom](https://rxjs.dev/api/index/function/firstValueFrom)

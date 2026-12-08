@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, pre-commit, git-hooks, linting, quality-gates]
 versions: "pre-commit 4.7.0, pre-commit-hooks 6.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # pre-commit: экспертная теория
@@ -103,7 +103,15 @@ $ pre-commit validate-config .pre-commit-config.yaml
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему коммит отменяется после исправления?</summary>
+<details><summary>1. Что делает `install`?</summary>
+
+Пишет скрипт в `.git/hooks`.
+
+→ [основы](basics.ru.md#первая-конфигурация)
+
+</details>
+
+<details><summary>2. Почему коммит отменяется после исправления?</summary>
 
 Файл изменён, но изменения не в индексе.
 
@@ -111,7 +119,7 @@ $ pre-commit validate-config .pre-commit-config.yaml
 
 </details>
 
-<details><summary>2. Зачем `--all-files`?</summary>
+<details><summary>3. Зачем `--all-files`?</summary>
 
 Проверить уже существующие файлы.
 
@@ -119,7 +127,7 @@ $ pre-commit validate-config .pre-commit-config.yaml
 
 </details>
 
-<details><summary>3. Можно ли обойти hook?</summary>
+<details><summary>4. Можно ли обойти hook?</summary>
 
 Да, `--no-verify` и `SKIP`.
 
@@ -127,7 +135,7 @@ $ pre-commit validate-config .pre-commit-config.yaml
 
 </details>
 
-<details><summary>4. Как проверить сообщение коммита?</summary>
+<details><summary>5. Как проверить сообщение коммита?</summary>
 
 Hook стадии `commit-msg`.
 
@@ -135,7 +143,7 @@ Hook стадии `commit-msg`.
 
 </details>
 
-<details><summary>5. Что проверит `run` без изменений?</summary>
+<details><summary>6. Что проверит `run` без изменений?</summary>
 
 Ничего.
 
@@ -143,7 +151,7 @@ Hook стадии `commit-msg`.
 
 </details>
 
-<details><summary>6. Почему хэш надёжнее тега?</summary>
+<details><summary>7. Почему хэш надёжнее тега?</summary>
 
 Тег можно переместить.
 
@@ -151,7 +159,7 @@ Hook стадии `commit-msg`.
 
 </details>
 
-<details><summary>7. Клонируются ли hooks?</summary>
+<details><summary>8. Клонируются ли hooks?</summary>
 
 Нет.
 
@@ -171,5 +179,6 @@ Hook стадии `commit-msg`.
 
 ## Источники
 
+- [pre-commit documentation](https://pre-commit.com/)
 - [pre-commit-hooks](https://github.com/pre-commit/pre-commit-hooks/blob/v6.0.0/README.md)
 - [Git hooks](https://git-scm.com/docs/githooks)

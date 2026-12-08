@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, subject, multicasting, sharereplay]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Subject и разделение потока: продвинутая теория
@@ -227,6 +227,7 @@ scheduler.run(() => {
 
 ## Источники
 
+- [Руководство по Subject](https://rxjs.dev/guide/subject)
 - [share](https://rxjs.dev/api/operators/share)
 - [shareReplay](https://rxjs.dev/api/operators/shareReplay)
 - [connectable](https://rxjs.dev/api/index/function/connectable)

@@ -9,7 +9,7 @@ part: 2
 tags: [serverless, azure-functions, durable-functions, triggers, idempotency]
 versions: "Azure Functions 4.x, isolated worker 2.52.0; .NET 10 for functions; .NET 11 for models"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Serverless: expert
@@ -114,7 +114,15 @@ Changing orchestrator code while instances are unfinished breaks their replay (a
 
 ## Interview questions
 
-<details><summary>1. Why queue work from an HTTP function?</summary>
+<details><summary>1. How many triggers does a function have?</summary>
+
+Exactly one.
+
+→ [basics](basics.en.md#triggers-and-bindings)
+
+</details>
+
+<details><summary>2. Why queue work from an HTTP function?</summary>
 
 A fast response and retries.
 
@@ -122,7 +130,7 @@ A fast response and retries.
 
 </details>
 
-<details><summary>2. What is the isolated worker?</summary>
+<details><summary>3. What is the isolated worker?</summary>
 
 A .NET process separate from the host.
 
@@ -130,7 +138,7 @@ A .NET process separate from the host.
 
 </details>
 
-<details><summary>3. What after five failures?</summary>
+<details><summary>4. What after five failures?</summary>
 
 It goes to the poison queue.
 
@@ -138,7 +146,7 @@ It goes to the poison queue.
 
 </details>
 
-<details><summary>4. What is cold start?</summary>
+<details><summary>5. What is cold start?</summary>
 
 Instance startup latency after idle time.
 
@@ -146,7 +154,7 @@ Instance startup latency after idle time.
 
 </details>
 
-<details><summary>5. Why create clients once?</summary>
+<details><summary>6. Why create clients once?</summary>
 
 To avoid exhausting connections.
 
@@ -154,7 +162,7 @@ To avoid exhausting connections.
 
 </details>
 
-<details><summary>6. Why must an orchestrator be deterministic?</summary>
+<details><summary>7. Why must an orchestrator be deterministic?</summary>
 
 It is replayed from history.
 
@@ -162,7 +170,7 @@ It is replayed from history.
 
 </details>
 
-<details><summary>7. Where to query a database?</summary>
+<details><summary>8. Where to query a database?</summary>
 
 In an activity.
 
@@ -170,7 +178,7 @@ In an activity.
 
 </details>
 
-<details><summary>8. Why is deploying during running orchestrations risky?</summary>
+<details><summary>9. Why is deploying during running orchestrations risky?</summary>
 
 New code may not match history.
 
@@ -178,7 +186,7 @@ New code may not match history.
 
 </details>
 
-<details><summary>9. When is serverless wrong?</summary>
+<details><summary>10. When is serverless wrong?</summary>
 
 Steady high load or long computation.
 
@@ -197,6 +205,7 @@ Steady high load or long computation.
 
 ## Sources
 
+- [Triggers and bindings](https://learn.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings)
 - [.NET isolated worker](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide)
 - [Queue Storage trigger](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-storage-queue-trigger)
 - [Durable Functions overview](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview)

@@ -9,7 +9,7 @@ part: 2
 tags: [docker, lazydocker, tui, docker-compose, troubleshooting]
 versions: "lazydocker 0.25.2 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # lazydocker: basics
@@ -105,6 +105,7 @@ nginx version: nginx/1.27.5
 
 ## Sources
 
+- [lazydocker README](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/README.md)
 - [Configuration](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/docs/Config.md)
 - [Keybindings](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/docs/keybindings/Keybindings_en.md)
 - [docker volume prune](https://docs.docker.com/reference/cli/docker/volume/prune/)

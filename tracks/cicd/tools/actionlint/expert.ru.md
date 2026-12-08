@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, actionlint, github-actions, static-analysis, linting]
 versions: "actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # actionlint: экспертная теория
@@ -124,7 +124,15 @@ $ actionlint
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что подставит GitHub вместо несуществующего свойства?</summary>
+<details><summary>1. Что значит пустой вывод?</summary>
+
+Замечаний нет, код 0.
+
+→ [основы](basics.ru.md#чистый-запуск)
+
+</details>
+
+<details><summary>2. Что подставит GitHub вместо несуществующего свойства?</summary>
 
 Пустую строку.
 
@@ -132,7 +140,7 @@ $ actionlint
 
 </details>
 
-<details><summary>2. Что нужно, чтобы видеть outputs другого job?</summary>
+<details><summary>3. Что нужно, чтобы видеть outputs другого job?</summary>
 
 `needs`.
 
@@ -140,7 +148,7 @@ $ actionlint
 
 </details>
 
-<details><summary>3. Как безопасно использовать заголовок issue в скрипте?</summary>
+<details><summary>4. Как безопасно использовать заголовок issue в скрипте?</summary>
 
 Через `env`.
 
@@ -148,7 +156,7 @@ $ actionlint
 
 </details>
 
-<details><summary>4. Как подавить одно сообщение?</summary>
+<details><summary>5. Как подавить одно сообщение?</summary>
 
 `-ignore` с регулярным выражением.
 
@@ -156,7 +164,7 @@ $ actionlint
 
 </details>
 
-<details><summary>5. Где объявить метку своего runner?</summary>
+<details><summary>6. Где объявить метку своего runner?</summary>
 
 В `.github/actionlint.yaml`.
 
@@ -164,7 +172,7 @@ $ actionlint
 
 </details>
 
-<details><summary>6. Проверяются ли чужие reusable workflow?</summary>
+<details><summary>7. Проверяются ли чужие reusable workflow?</summary>
 
 Их файлы не скачиваются.
 
@@ -172,7 +180,7 @@ $ actionlint
 
 </details>
 
-<details><summary>7. Почему `${{ a }} && b` в `if` всегда истинно?</summary>
+<details><summary>8. Почему `${{ a }} && b` в `if` всегда истинно?</summary>
 
 Получается непустая строка.
 
@@ -192,5 +200,6 @@ $ actionlint
 
 ## Источники
 
+- [actionlint checks](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/checks.md)
 - [actionlint usage](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/usage.md)
 - [actionlint configuration](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/config.md)

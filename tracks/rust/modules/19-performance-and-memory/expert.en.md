@@ -9,7 +9,7 @@ part: 3
 tags: [rust, performance, memory-layout, profiling, allocations]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 19 · Performance and memory: expert
@@ -69,7 +69,15 @@ Builds on the [basic](basics.en.md) and [advanced theory](advanced.en.md). Setti
 
 ## Interview questions
 
-<details><summary>1. Why `with_capacity`?</summary>
+<details><summary>1. What does `u8` overflow do in release by default?</summary>
+
+It wraps.
+
+→ [basics](basics.en.md#dev-and-release)
+
+</details>
+
+<details><summary>2. Why `with_capacity`?</summary>
 
 To avoid repeated allocations.
 
@@ -77,7 +85,7 @@ To avoid repeated allocations.
 
 </details>
 
-<details><summary>2. Does `clear` free memory?</summary>
+<details><summary>3. Does `clear` free memory?</summary>
 
 No.
 
@@ -85,7 +93,7 @@ No.
 
 </details>
 
-<details><summary>3. What does `mem::take` do?</summary>
+<details><summary>4. What does `mem::take` do?</summary>
 
 Takes the value, leaving an empty one.
 
@@ -93,7 +101,7 @@ Takes the value, leaving an empty one.
 
 </details>
 
-<details><summary>4. What is a niche?</summary>
+<details><summary>5. What is a niche?</summary>
 
 An invalid value usable for `None`.
 
@@ -101,7 +109,7 @@ An invalid value usable for `None`.
 
 </details>
 
-<details><summary>5. How big is an `enum`?</summary>
+<details><summary>6. How big is an `enum`?</summary>
 
 At least its largest variant.
 
@@ -109,7 +117,7 @@ At least its largest variant.
 
 </details>
 
-<details><summary>6. Why `black_box`?</summary>
+<details><summary>7. Why `black_box`?</summary>
 
 So the work is not optimized away.
 
@@ -117,7 +125,7 @@ So the work is not optimized away.
 
 </details>
 
-<details><summary>7. Where are profiles configured?</summary>
+<details><summary>8. Where are profiles configured?</summary>
 
 In the root `Cargo.toml`.
 
@@ -125,7 +133,7 @@ In the root `Cargo.toml`.
 
 </details>
 
-<details><summary>8. What does `bench` inherit?</summary>
+<details><summary>9. What does `bench` inherit?</summary>
 
 `release`.
 
@@ -133,7 +141,7 @@ In the root `Cargo.toml`.
 
 </details>
 
-<details><summary>9. What do generics cost?</summary>
+<details><summary>10. What do generics cost?</summary>
 
 Build time and size.
 
@@ -141,7 +149,7 @@ Build time and size.
 
 </details>
 
-<details><summary>10. What does `panic = "abort"` remove?</summary>
+<details><summary>11. What does `panic = "abort"` remove?</summary>
 
 Stack unwinding.
 
@@ -162,6 +170,7 @@ Stack unwinding.
 
 ## Sources
 
+- [Cargo: profiles](https://doc.rust-lang.org/cargo/reference/profiles.html)
 - [Reference: type layout](https://doc.rust-lang.org/reference/type-layout.html)
 - [std::hint::black_box](https://doc.rust-lang.org/std/hint/fn.black_box.html)
 - [std::alloc::GlobalAlloc](https://doc.rust-lang.org/std/alloc/trait.GlobalAlloc.html)

@@ -9,7 +9,7 @@ part: 2
 tags: [rust, smart-pointers, reference-counting, interior-mutability]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Умные указатели: базовая теория
@@ -199,6 +199,7 @@ true
 
 ## Источники
 
+- [The Book: smart pointers](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)
 - [std::rc](https://doc.rust-lang.org/std/rc/)
 - [std::cell](https://doc.rust-lang.org/std/cell/)
 - [std::sync::Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html)

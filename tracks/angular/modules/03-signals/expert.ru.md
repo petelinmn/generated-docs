@@ -9,7 +9,7 @@ part: 1
 tags: [angular, signals, reactivity]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Сигналы: экспертная теория
@@ -217,7 +217,15 @@ true true false
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда вычисляется `computed`?</summary>
+<details><summary>1. Как прочитать сигнал?</summary>
+
+Вызвать его.
+
+→ [основы](basics.ru.md#signal-и-computed)
+
+</details>
+
+<details><summary>2. Когда вычисляется `computed`?</summary>
 
 При первом чтении и после изменения зависимостей — тоже при чтении.
 
@@ -225,7 +233,7 @@ true true false
 
 </details>
 
-<details><summary>2. Почему `push` не обновил?</summary>
+<details><summary>3. Почему `push` не обновил?</summary>
 
 Ссылка не изменилась.
 
@@ -233,7 +241,7 @@ true true false
 
 </details>
 
-<details><summary>3. Выполняется ли эффект синхронно с `set`?</summary>
+<details><summary>4. Выполняется ли эффект синхронно с `set`?</summary>
 
 Нет.
 
@@ -241,7 +249,7 @@ true true false
 
 </details>
 
-<details><summary>4. Какие сигналы отслеживаются?</summary>
+<details><summary>5. Какие сигналы отслеживаются?</summary>
 
 Прочитанные в последнем запуске.
 
@@ -249,7 +257,7 @@ true true false
 
 </details>
 
-<details><summary>5. Когда вызывается `onCleanup`?</summary>
+<details><summary>6. Когда вызывается `onCleanup`?</summary>
 
 Перед следующим запуском и при уничтожении.
 
@@ -257,7 +265,7 @@ true true false
 
 </details>
 
-<details><summary>6. Что делает `untracked`?</summary>
+<details><summary>7. Что делает `untracked`?</summary>
 
 Читает без подписки.
 
@@ -265,7 +273,7 @@ true true false
 
 </details>
 
-<details><summary>7. Чем `linkedSignal` отличается от `computed`?</summary>
+<details><summary>8. Чем `linkedSignal` отличается от `computed`?</summary>
 
 В него можно писать.
 
@@ -273,7 +281,7 @@ true true false
 
 </details>
 
-<details><summary>8. Отслеживается ли чтение после `await`?</summary>
+<details><summary>9. Отслеживается ли чтение после `await`?</summary>
 
 Нет.
 
@@ -281,7 +289,7 @@ true true false
 
 </details>
 
-<details><summary>9. Можно ли писать сигнал в `computed`?</summary>
+<details><summary>10. Можно ли писать сигнал в `computed`?</summary>
 
 Нет, ошибка NG0600.
 
@@ -299,6 +307,7 @@ true true false
 
 ## Источники
 
+- [Signals](https://angular.dev/guide/signals)
 - [linkedSignal](https://angular.dev/guide/signals/linked-signal)
 - [Effects](https://angular.dev/guide/signals/effect)
 - [effect API](https://angular.dev/api/core/effect)

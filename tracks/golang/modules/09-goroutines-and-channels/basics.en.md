@@ -9,7 +9,7 @@ part: 2
 tags: [golang, goroutines, channels, select, concurrency]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Goroutines and channels: basics
@@ -153,6 +153,7 @@ The runtime notices only when **all** goroutines are blocked. If even one is ali
 
 ## Sources
 
+- [Go statements](https://go.dev/ref/spec#Go_statements)
 - [Channel types](https://go.dev/ref/spec#Channel_types)
 - [Select statements](https://go.dev/ref/spec#Select_statements)
 - [Pipelines and cancellation](https://go.dev/blog/pipelines)

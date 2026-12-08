@@ -9,7 +9,7 @@ part: 2
 tags: [databases, azure-sql, cosmos-db, partitioning, transient-errors]
 versions: "Azure SQL Database; Azure Cosmos DB for NoSQL; Azure Database for PostgreSQL; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Базы данных: экспертная теория
@@ -51,7 +51,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что такое point read?</summary>
+<details><summary>1. Чем Managed Instance отличается от SQL Database?</summary>
+
+Это почти полный экземпляр SQL Server.
+
+→ [основы](basics.ru.md#реляционные-сервисы)
+
+</details>
+
+<details><summary>2. Что такое point read?</summary>
 
 Чтение по `id` и ключу партиции.
 
@@ -59,7 +67,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Куда восстанавливается Azure SQL?</summary>
+<details><summary>3. Куда восстанавливается Azure SQL?</summary>
 
 В новую базу.
 
@@ -67,7 +75,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Признаки хорошего ключа партиции?</summary>
+<details><summary>4. Признаки хорошего ключа партиции?</summary>
 
 Много значений и ровная нагрузка.
 
@@ -75,7 +83,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Можно ли сменить ключ партиции?</summary>
+<details><summary>5. Можно ли сменить ключ партиции?</summary>
 
 Только переносом в новый контейнер.
 
@@ -83,7 +91,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Чем дорог запрос без ключа партиции?</summary>
+<details><summary>6. Чем дорог запрос без ключа партиции?</summary>
 
 Обходит все партиции.
 
@@ -91,7 +99,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Что гарантирует Session?</summary>
+<details><summary>7. Что гарантирует Session?</summary>
 
 Клиент видит свои записи.
 
@@ -99,7 +107,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Что означает `40613`?</summary>
+<details><summary>8. Что означает `40613`?</summary>
 
 База временно недоступна, повторите.
 
@@ -107,7 +115,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Где действуют транзакции Cosmos DB?</summary>
+<details><summary>9. Где действуют транзакции Cosmos DB?</summary>
 
 В одной логической партиции.
 
@@ -115,7 +123,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Как подключаться без пароля?</summary>
+<details><summary>10. Как подключаться без пароля?</summary>
 
 Managed identity и Entra ID.
 
@@ -134,6 +142,7 @@ Managed identity и Entra ID.
 
 ## Источники
 
+- [Cosmos DB consistency levels](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)
 - [Request units](https://learn.microsoft.com/en-us/azure/cosmos-db/request-units)
 - [Partitioning](https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview)
 - [Cosmos DB limits](https://learn.microsoft.com/en-us/azure/cosmos-db/concepts-limits)

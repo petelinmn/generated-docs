@@ -9,7 +9,7 @@ part: 3
 tags: [multicloud, migration, portability, aws, gcp]
 versions: "Azure Catalyst (formerly Azure Migrate); Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Мультиоблако и миграция: базовая теория
@@ -66,6 +66,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Select a migration strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy)
 - [Azure Catalyst](https://azure.microsoft.com/en-us/products/catalyst)
 - [Azure Migrate documentation](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview)
 - [Database Migration Service](https://learn.microsoft.com/en-us/azure/dms/dms-overview)

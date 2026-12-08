@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, product-search, faceted-search, autocomplete, relevance]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: Product catalogue search
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Where does the "in stock" condition go?
+## 1. 🟢 What does `name^3` do?
 
-- A) `highlight`
-- B) `filter`
-- C) `must`
-- D) `should`
+- A) Searches three fields
+- B) Boosts matches in `name`
+- C) Requires three matches
+- D) Limits to three hits
 
 <details><summary>Answer</summary>
 
-**B.** It excludes without scoring.
+**B.** A field boost.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Why is `Notebook Air` found by `laptop`?
+## 2. 🟢 Where does the "in stock" condition go?
 
-- A) Fuzziness
-- B) Chance
-- C) Search analyzer synonyms
-- D) Stemming
+- A) `should`
+- B) `highlight`
+- C) `filter`
+- D) `must`
 
 <details><summary>Answer</summary>
 
-**C.** `laptop, notebook`.
+**C.** It excludes without scoring.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What protects against unexpected fields?
+## 3. 🟢 Why is `Notebook Air` found by `laptop`?
 
-- A) `number_of_replicas`
-- B) `scaling_factor`
-- C) An alias
-- D) `dynamic: strict`
+- A) Stemming
+- B) Fuzziness
+- C) Chance
+- D) Search analyzer synonyms
 
 <details><summary>Answer</summary>
 
-**D.** The document is rejected.
+**D.** `laptop, notebook`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Brand counts must not change when a brand is picked. How?
+## 4. 🟢 What protects against unexpected fields?
 
-- A) `post_filter`
-- B) A `bool` filter
-- C) `min_score`
-- D) `collapse`
+- A) `dynamic: strict`
+- B) `number_of_replicas`
+- C) `scaling_factor`
+- D) An alias
 
 <details><summary>Answer</summary>
 
-**A.** Aggregations run before it.
+**A.** The document is rejected.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Brand counts must not change when a brand is picked. How?
+
+- A) `collapse`
+- B) `post_filter`
+- C) A `bool` filter
+- D) `min_score`
+
+<details><summary>Answer</summary>
+
+**B.** Aggregations run before it.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 What breaks if `edge_ngram` also applies to the query?
+## 6. 🟡 What breaks if `edge_ngram` also applies to the query?
 
-- A) Highlighting vanishes
-- B) Far too much matches
-- C) Nothing matches
-- D) A mapping error
+- A) A mapping error
+- B) Highlighting vanishes
+- C) Far too much matches
+- D) Nothing matches
 
 <details><summary>Answer</summary>
 
-**B.** The query breaks into short prefixes.
+**C.** The query breaks into short prefixes.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 How to move search to a new index with no downtime?
+## 7. 🟡 How to move search to a new index with no downtime?
 
-- A) Rename the index
-- B) Restart the node
-- C) Switch the alias atomically
-- D) Delete and recreate
+- A) Delete and recreate
+- B) Rename the index
+- C) Restart the node
+- D) Switch the alias atomically
 
 <details><summary>Answer</summary>
 
-**C.** `_aliases` applies actions together.
+**D.** `_aliases` applies actions together.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 `fuzziness: AUTO` for a two-letter word:
+## 8. 🟡 `fuzziness: AUTO` for a two-letter word:
 
-- A) One
-- B) Two
-- C) Any number
-- D) No edits
+- A) No edits
+- B) One
+- C) Two
+- D) Any number
 
 <details><summary>Answer</summary>
 
-**D.** Short words must match exactly.
+**A.** Short words must match exactly.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 What does `hits.total` count with `collapse`?
+## 9. 🔴 What does `hits.total` count with `collapse`?
 
-- A) All matching documents
-- B) The number of groups
-- C) The page size
-- D) Zero
+- A) Zero
+- B) All matching documents
+- C) The number of groups
+- D) The page size
 
 <details><summary>Answer</summary>
 
-**A.** Grouping does not affect it.
+**B.** Grouping does not affect it.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 How to check a new boost did not worsen search?
+## 10. 🔴 How to check a new boost did not worsen search?
 
-- A) Check `green`
-- B) Run rated queries
-- C) Look at `took`
-- D) Add shards
+- A) Add shards
+- B) Check `green`
+- C) Run rated queries
+- D) Look at `took`
 
 <details><summary>Answer</summary>
 
-**B.** A quality metric is needed.
+**C.** A quality metric is needed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Why not take `query_string` from users?
+## 11. 🔴 Why not take `query_string` from users?
 
-- A) It was removed
-- B) Numbers only
-- C) Syntax errors and costly queries
-- D) It cannot search
+- A) It cannot search
+- B) It was removed
+- C) Numbers only
+- D) Syntax errors and costly queries
 
 <details><summary>Answer</summary>
 
-**C.** The query must be controlled.
+**D.** The query must be controlled.
 → [Expert theory](expert.en.md)
 
 </details>

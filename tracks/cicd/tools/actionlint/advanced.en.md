@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, actionlint, github-actions, static-analysis, linting]
 versions: "actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # actionlint: advanced
@@ -166,5 +166,6 @@ $ actionlint -format '{{range $e := .}}{{$e.Filepath}}:{{$e.Line}} [{{$e.Kind}}]
 
 ## Sources
 
+- [actionlint checks](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/checks.md)
 - [actionlint usage](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/usage.md)
 - [actionlint configuration](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/config.md)

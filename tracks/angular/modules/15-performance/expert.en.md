@@ -118,7 +118,15 @@ An image with `priority` (usually the largest on screen) loads eagerly with high
 
 ## Interview questions
 
-<details><summary>1. When does `@defer (on interaction)` code load?</summary>
+<details><summary>1. What makes a route lazy?</summary>
+
+`loadComponent` or `loadChildren`.
+
+→ [basics](basics.en.md#a-lazy-route)
+
+</details>
+
+<details><summary>2. When does `@defer (on interaction)` code load?</summary>
 
 After interaction with the placeholder.
 
@@ -126,7 +134,7 @@ After interaction with the placeholder.
 
 </details>
 
-<details><summary>2. What does exceeding `maximumError` do?</summary>
+<details><summary>3. What does exceeding `maximumError` do?</summary>
 
 The build fails.
 
@@ -134,7 +142,7 @@ The build fails.
 
 </details>
 
-<details><summary>3. The default trigger?</summary>
+<details><summary>4. The default trigger?</summary>
 
 `on idle`.
 
@@ -142,7 +150,7 @@ The build fails.
 
 </details>
 
-<details><summary>4. What does `track` preserve?</summary>
+<details><summary>5. What does `track` preserve?</summary>
 
 The DOM nodes of the same items.
 
@@ -150,7 +158,7 @@ The DOM nodes of the same items.
 
 </details>
 
-<details><summary>5. When does `computed` recompute?</summary>
+<details><summary>6. When does `computed` recompute?</summary>
 
 When dependencies change.
 
@@ -158,7 +166,7 @@ When dependencies change.
 
 </details>
 
-<details><summary>6. How to listen to a frequent event more cheaply?</summary>
+<details><summary>7. How to listen to a frequent event more cheaply?</summary>
 
 Manually, changing a signal at a threshold.
 
@@ -166,7 +174,7 @@ Manually, changing a signal at a threshold.
 
 </details>
 
-<details><summary>7. What does `PreloadAllModules` do?</summary>
+<details><summary>8. What does `PreloadAllModules` do?</summary>
 
 Loads lazy routes in advance.
 
@@ -174,7 +182,7 @@ Loads lazy routes in advance.
 
 </details>
 
-<details><summary>8. What does `priority` give?</summary>
+<details><summary>9. What does `priority` give?</summary>
 
 Eager loading with high priority.
 
@@ -182,7 +190,7 @@ Eager loading with high priority.
 
 </details>
 
-<details><summary>9. In which mode does the Angular track work?</summary>
+<details><summary>10. In which mode does the Angular track work?</summary>
 
 Development only.
 
@@ -201,6 +209,7 @@ Development only.
 
 ## Sources
 
+- [Deferred loading](https://angular.dev/guide/templates/defer)
 - [Image optimization](https://angular.dev/guide/image-optimization)
 - [Chrome DevTools profiling](https://angular.dev/best-practices/profiling-with-chrome-devtools)
 - [Preloading strategies](https://angular.dev/api/router/PreloadAllModules)

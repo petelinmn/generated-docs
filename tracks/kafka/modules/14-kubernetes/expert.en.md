@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, kubernetes, strimzi, operator, statefulset]
 versions: "Apache Kafka 4.3.1; Strimzi 1.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Kafka on Kubernetes: expert
@@ -61,7 +61,15 @@ A new broker is empty: existing partitions do not move to it on their own. Strim
 
 ## Interview questions
 
-<details><summary>1. What does a `KafkaNodePool` describe?</summary>
+<details><summary>1. Why does bootstrap work while sending hangs?</summary>
+
+The advertised addresses are unreachable.
+
+→ [basics](basics.en.md#broker-addresses)
+
+</details>
+
+<details><summary>2. What does a `KafkaNodePool` describe?</summary>
 
 A group of nodes with roles and volumes.
 
@@ -69,7 +77,7 @@ A group of nodes with roles and volumes.
 
 </details>
 
-<details><summary>2. What happens to a manual change of a managed topic?</summary>
+<details><summary>3. What happens to a manual change of a managed topic?</summary>
 
 The manifest value comes back.
 
@@ -77,7 +85,7 @@ The manifest value comes back.
 
 </details>
 
-<details><summary>3. The downside of a `loadbalancer` listener?</summary>
+<details><summary>4. The downside of a `loadbalancer` listener?</summary>
 
 A paid balancer per broker.
 
@@ -85,7 +93,7 @@ A paid balancer per broker.
 
 </details>
 
-<details><summary>4. What does `rack` give?</summary>
+<details><summary>5. What does `rack` give?</summary>
 
 Replicas in different zones.
 
@@ -93,7 +101,7 @@ Replicas in different zones.
 
 </details>
 
-<details><summary>5. When may a broker restart with RF=3 and min.isr=2?</summary>
+<details><summary>6. When may a broker restart with RF=3 and min.isr=2?</summary>
 
 When the other replicas are in sync.
 
@@ -101,7 +109,7 @@ When the other replicas are in sync.
 
 </details>
 
-<details><summary>6. Why raise `metadataVersion` last?</summary>
+<details><summary>7. Why raise `metadataVersion` last?</summary>
 
 Downgrade becomes impossible.
 
@@ -109,7 +117,7 @@ Downgrade becomes impossible.
 
 </details>
 
-<details><summary>7. Do partitions move to a new broker by themselves?</summary>
+<details><summary>8. Do partitions move to a new broker by themselves?</summary>
 
 No.
 
@@ -117,7 +125,7 @@ No.
 
 </details>
 
-<details><summary>8. What happens when a `KafkaTopic` is deleted?</summary>
+<details><summary>9. What happens when a `KafkaTopic` is deleted?</summary>
 
 The topic is deleted.
 
@@ -138,6 +146,7 @@ The topic is deleted.
 
 ## Sources
 
+- [Strimzi supported versions](https://strimzi.io/downloads/)
 - [Strimzi quickstart](https://strimzi.io/quickstarts/)
 - [Persistent cluster example 1.3.1](https://github.com/strimzi/strimzi-kafka-operator/blob/1.3.1/examples/kafka/kafka-persistent.yaml)
 - [Deploying and managing Strimzi](https://strimzi.io/docs/operators/latest/deploying)

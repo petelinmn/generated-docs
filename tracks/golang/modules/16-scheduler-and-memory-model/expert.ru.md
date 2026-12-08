@@ -9,7 +9,7 @@ part: 3
 tags: [golang, scheduler, memory-model, concurrency, data-race]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Планировщик и модель памяти: экспертная теория
@@ -136,7 +136,15 @@ BenchmarkFar-12         20000000             5.013 ns/op
 
 ## Вопросы с собеседований
 
-<details><summary>1. Гарантирован ли порядок запуска горутин?</summary>
+<details><summary>1. Что ограничивает `GOMAXPROCS`?</summary>
+
+Число P: сколько горутин одновременно выполняют Go-код.
+
+→ [основы](basics.ru.md#горутины-и-процессоры)
+
+</details>
+
+<details><summary>2. Гарантирован ли порядок запуска горутин?</summary>
 
 Нет.
 
@@ -144,7 +152,7 @@ BenchmarkFar-12         20000000             5.013 ns/op
 
 </details>
 
-<details><summary>2. Может ли пустой цикл заблокировать остальные навсегда?</summary>
+<details><summary>3. Может ли пустой цикл заблокировать остальные навсегда?</summary>
 
 Нет, рантайм вытесняет асинхронно.
 
@@ -152,7 +160,7 @@ BenchmarkFar-12         20000000             5.013 ns/op
 
 </details>
 
-<details><summary>3. Что синхронизирует `wg.Wait`?</summary>
+<details><summary>4. Что синхронизирует `wg.Wait`?</summary>
 
 Всё сделанное до `Done` видно после `Wait`.
 
@@ -160,7 +168,7 @@ BenchmarkFar-12         20000000             5.013 ns/op
 
 </details>
 
-<details><summary>4. Почему флаг должен быть atomic?</summary>
+<details><summary>5. Почему флаг должен быть atomic?</summary>
 
 Обычный флаг даёт гонку без гарантий видимости.
 
@@ -168,7 +176,7 @@ BenchmarkFar-12         20000000             5.013 ns/op
 
 </details>
 
-<details><summary>5. Что такое гонка данных?</summary>
+<details><summary>6. Что такое гонка данных?</summary>
 
 Несинхронизированный доступ с хотя бы одной записью.
 
@@ -176,7 +184,7 @@ BenchmarkFar-12         20000000             5.013 ns/op
 
 </details>
 
-<details><summary>6. Что такое P?</summary>
+<details><summary>7. Что такое P?</summary>
 
 Ресурс планировщика с локальной очередью.
 
@@ -184,7 +192,7 @@ BenchmarkFar-12         20000000             5.013 ns/op
 
 </details>
 
-<details><summary>7. Что происходит при блокирующем системном вызове?</summary>
+<details><summary>8. Что происходит при блокирующем системном вызове?</summary>
 
 P передаётся другому потоку.
 
@@ -192,7 +200,7 @@ P передаётся другому потоку.
 
 </details>
 
-<details><summary>8. Что такое ложное разделение?</summary>
+<details><summary>9. Что такое ложное разделение?</summary>
 
 Разные переменные на одной кэш-линии.
 
@@ -200,7 +208,7 @@ P передаётся другому потоку.
 
 </details>
 
-<details><summary>9. Находит ли `-race` все гонки?</summary>
+<details><summary>10. Находит ли `-race` все гонки?</summary>
 
 Нет, только случившиеся при запуске.
 
@@ -219,6 +227,7 @@ P передаётся другому потоку.
 
 ## Источники
 
+- [The Go Memory Model](https://go.dev/ref/mem)
 - [Data Race Detector](https://go.dev/doc/articles/race_detector)
 - [runtime scheduler source](https://go.dev/src/runtime/proc.go)
 - [runtime: environment variables](https://pkg.go.dev/runtime#hdr-Environment_Variables)

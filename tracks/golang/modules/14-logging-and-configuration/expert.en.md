@@ -9,7 +9,7 @@ part: 2
 tags: [golang, logging, configuration, structured-logging, build]
 versions: "Go 1.27; log/slog; flag"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · Logging and configuration: expert
@@ -63,7 +63,15 @@ Levels: `Debug` (-4), `Info` (0), `Warn` (4), `Error` (8).
 
 ## Interview questions
 
-<details><summary>1. What catches a key without a value?</summary>
+<details><summary>1. What does `slog` add over `log`?</summary>
+
+Levels and structured fields.
+
+→ [basics](basics.en.md#structured-logging)
+
+</details>
+
+<details><summary>2. What catches a key without a value?</summary>
 
 `go vet`.
 
@@ -71,7 +79,7 @@ Levels: `Debug` (-4), `Info` (0), `Warn` (4), `Error` (8).
 
 </details>
 
-<details><summary>2. Where does flag parsing stop?</summary>
+<details><summary>3. Where does flag parsing stop?</summary>
 
 At the first non-flag argument or `--`.
 
@@ -79,7 +87,7 @@ At the first non-flag argument or `--`.
 
 </details>
 
-<details><summary>3. How is `LookupEnv` different?</summary>
+<details><summary>4. How is `LookupEnv` different?</summary>
 
 It tells empty from missing.
 
@@ -87,7 +95,7 @@ It tells empty from missing.
 
 </details>
 
-<details><summary>4. When to validate configuration?</summary>
+<details><summary>5. When to validate configuration?</summary>
 
 At startup, all errors at once.
 
@@ -95,7 +103,7 @@ At startup, all errors at once.
 
 </details>
 
-<details><summary>5. How to hide a secret?</summary>
+<details><summary>6. How to hide a secret?</summary>
 
 A type with `LogValue`.
 
@@ -103,7 +111,7 @@ A type with `LogValue`.
 
 </details>
 
-<details><summary>6. What must a handler wrapper override?</summary>
+<details><summary>7. What must a handler wrapper override?</summary>
 
 `Handle`, `WithAttrs`, `WithGroup`.
 
@@ -111,7 +119,7 @@ A type with `LogValue`.
 
 </details>
 
-<details><summary>7. How to build for Linux arm64?</summary>
+<details><summary>8. How to build for Linux arm64?</summary>
 
 `GOOS=linux GOARCH=arm64 go build`.
 
@@ -119,7 +127,7 @@ A type with `LogValue`.
 
 </details>
 
-<details><summary>8. Where to log an error?</summary>
+<details><summary>9. Where to log an error?</summary>
 
 Where it is handled, once.
 
@@ -127,7 +135,7 @@ Where it is handled, once.
 
 </details>
 
-<details><summary>9. Why `-trimpath`?</summary>
+<details><summary>10. Why `-trimpath`?</summary>
 
 To remove local paths.
 
@@ -148,6 +156,7 @@ To remove local paths.
 
 ## Sources
 
+- [log/slog](https://pkg.go.dev/log/slog)
 - [Structured logging with slog](https://go.dev/blog/slog)
 - [flag](https://pkg.go.dev/flag)
 - [os](https://pkg.go.dev/os#LookupEnv)

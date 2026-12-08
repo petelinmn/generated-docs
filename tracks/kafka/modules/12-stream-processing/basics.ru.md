@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Потоковая обработка: базовая теория
@@ -133,6 +133,7 @@ state	2
 
 ## Источники
 
+- [Kafka Streams core concepts](https://kafka.apache.org/43/documentation/streams/core-concepts)
 - [Kafka Streams DSL](https://kafka.apache.org/43/documentation/streams/developer-guide/dsl-api.html)
 - [Kafka Streams quickstart](https://kafka.apache.org/43/documentation/streams/quickstart)
 - [ksqlDB documentation](https://docs.confluent.io/platform/current/ksqldb/overview.html)

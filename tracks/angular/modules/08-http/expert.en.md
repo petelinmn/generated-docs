@@ -9,7 +9,7 @@ part: 2
 tags: [angular, http, interceptors]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · HTTP: expert
@@ -163,7 +163,15 @@ XSRF protection is on by default: the client reads the `XSRF-TOKEN` cookie and a
 
 ## Interview questions
 
-<details><summary>1. What does unsubscribing do?</summary>
+<details><summary>1. When is an `HttpClient` request sent?</summary>
+
+On subscription.
+
+→ [basics](basics.en.md#a-first-request)
+
+</details>
+
+<details><summary>2. What does unsubscribing do?</summary>
 
 Aborts the request.
 
@@ -171,7 +179,7 @@ Aborts the request.
 
 </details>
 
-<details><summary>2. What status does a network failure have?</summary>
+<details><summary>3. What status does a network failure have?</summary>
 
 0.
 
@@ -179,7 +187,7 @@ Aborts the request.
 
 </details>
 
-<details><summary>3. Does `get<T>` validate the shape?</summary>
+<details><summary>4. Does `get<T>` validate the shape?</summary>
 
 No.
 
@@ -187,7 +195,7 @@ No.
 
 </details>
 
-<details><summary>4. How to change a request in an interceptor?</summary>
+<details><summary>5. How to change a request in an interceptor?</summary>
 
 `clone`.
 
@@ -195,7 +203,7 @@ No.
 
 </details>
 
-<details><summary>5. In what order does the response travel?</summary>
+<details><summary>6. In what order does the response travel?</summary>
 
 Reversed.
 
@@ -203,7 +211,7 @@ Reversed.
 
 </details>
 
-<details><summary>6. How to pass a flag to an interceptor?</summary>
+<details><summary>7. How to pass a flag to an interceptor?</summary>
 
 `HttpContextToken`.
 
@@ -211,7 +219,7 @@ Reversed.
 
 </details>
 
-<details><summary>7. Does `httpResource` need a subscription?</summary>
+<details><summary>8. Does `httpResource` need a subscription?</summary>
 
 No.
 
@@ -219,7 +227,7 @@ No.
 
 </details>
 
-<details><summary>8. How to send nothing?</summary>
+<details><summary>9. How to send nothing?</summary>
 
 Return `undefined`.
 
@@ -227,7 +235,7 @@ Return `undefined`.
 
 </details>
 
-<details><summary>9. Is the client enough against XSRF?</summary>
+<details><summary>10. Is the client enough against XSRF?</summary>
 
 No, the server is needed.
 
@@ -245,6 +253,7 @@ No, the server is needed.
 
 ## Sources
 
+- [Setup](https://angular.dev/guide/http/setup)
 - [Making requests](https://angular.dev/guide/http/making-requests)
 - [Interceptors](https://angular.dev/guide/http/interceptors)
 - [httpResource](https://angular.dev/guide/http/http-resource)

@@ -9,7 +9,7 @@ part: 1
 tags: [golang, packages, modules, versioning, workspaces]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Packages and modules: basics
@@ -128,6 +128,7 @@ Also useful: `go list -m all` (every module in the build), `go mod graph`, and `
 
 ## Sources
 
+- [Modules reference](https://go.dev/ref/mod)
 - [go.mod reference](https://go.dev/doc/modules/gomod-ref)
 - [Managing dependencies](https://go.dev/doc/modules/managing-dependencies)
 - [Workspaces tutorial](https://go.dev/doc/tutorial/workspaces)

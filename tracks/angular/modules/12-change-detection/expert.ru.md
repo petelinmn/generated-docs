@@ -159,7 +159,15 @@ Eager NG0100
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему поле, изменённое в обработчике, видно?</summary>
+<details><summary>1. Обновит ли экран присваивание обычного поля?</summary>
+
+Само по себе нет.
+
+→ [основы](basics.ru.md#уведомление-а-не-наблюдение)
+
+</details>
+
+<details><summary>2. Почему поле, изменённое в обработчике, видно?</summary>
 
 Обработчик помечает представление.
 
@@ -167,7 +175,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>2. Увидит ли дочерний компонент мутацию объекта-входа?</summary>
+<details><summary>3. Увидит ли дочерний компонент мутацию объекта-входа?</summary>
 
 Нет.
 
@@ -175,7 +183,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>3. Что делает `async` при новом значении?</summary>
+<details><summary>4. Что делает `async` при новом значении?</summary>
 
 `markForCheck`.
 
@@ -183,7 +191,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>4. Что обновится при изменении сигнала?</summary>
+<details><summary>5. Что обновится при изменении сигнала?</summary>
 
 Читающие его представления.
 
@@ -191,7 +199,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>5. Как называется прежняя стратегия `Default`?</summary>
+<details><summary>6. Как называется прежняя стратегия `Default`?</summary>
 
 `Eager`.
 
@@ -199,7 +207,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>6. Сколько проверок после двух `set` подряд?</summary>
+<details><summary>7. Сколько проверок после двух `set` подряд?</summary>
 
 Одна.
 
@@ -207,7 +215,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>7. Где читать обновлённый DOM?</summary>
+<details><summary>8. Где читать обновлённый DOM?</summary>
 
 В `afterNextRender`.
 
@@ -215,7 +223,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>8. Зачем `PendingTasks`?</summary>
+<details><summary>9. Зачем `PendingTasks`?</summary>
 
 Чтобы стабильность учитывала асинхронную работу.
 
@@ -223,7 +231,7 @@ Eager NG0100
 
 </details>
 
-<details><summary>9. Что значит NG0100?</summary>
+<details><summary>10. Что значит NG0100?</summary>
 
 Значение изменилось между проверками.
 
@@ -242,6 +250,7 @@ Eager NG0100
 
 ## Источники
 
+- [Zoneless](https://angular.dev/guide/zoneless)
 - [Skipping component subtrees](https://angular.dev/best-practices/skipping-subtrees)
 - [afterNextRender](https://angular.dev/api/core/afterNextRender)
 - [PendingTasks](https://angular.dev/api/core/PendingTasks)

@@ -9,7 +9,7 @@ part: 1
 tags: [rust, struct, enum, pattern-matching, option]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Структуры, перечисления, шаблоны: базовая теория
@@ -252,6 +252,7 @@ error[E0369]: cannot add `{integer}` to `Option<u32>`
 
 ## Источники
 
+- [The Book: structs](https://doc.rust-lang.org/book/ch05-00-structs.html)
 - [The Book: enums and pattern matching](https://doc.rust-lang.org/book/ch06-00-enums.html)
 - [Reference: patterns](https://doc.rust-lang.org/reference/patterns.html)
 - [std::option](https://doc.rust-lang.org/std/option/)

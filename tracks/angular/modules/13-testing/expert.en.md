@@ -175,7 +175,15 @@ In a new project without zone.js use Vitest timers.
 
 ## Interview questions
 
-<details><summary>1. Do tests share a service?</summary>
+<details><summary>1. What does `fixture.whenStable()` wait for?</summary>
+
+Change detection and pending work.
+
+→ [basics](basics.en.md#a-first-component-test)
+
+</details>
+
+<details><summary>2. Do tests share a service?</summary>
 
 No, the injector is new.
 
@@ -183,7 +191,7 @@ No, the injector is new.
 
 </details>
 
-<details><summary>2. How to set an input at creation?</summary>
+<details><summary>3. How to set an input at creation?</summary>
 
 `inputBinding`.
 
@@ -191,7 +199,7 @@ No, the injector is new.
 
 </details>
 
-<details><summary>3. Does a pure pipe need `TestBed`?</summary>
+<details><summary>4. Does a pure pipe need `TestBed`?</summary>
 
 No.
 
@@ -199,7 +207,7 @@ No.
 
 </details>
 
-<details><summary>4. How to replace a service?</summary>
+<details><summary>5. How to replace a service?</summary>
 
 `{ provide, useValue }`.
 
@@ -207,7 +215,7 @@ No.
 
 </details>
 
-<details><summary>5. How to replace a component provider?</summary>
+<details><summary>6. How to replace a component provider?</summary>
 
 `overrideComponent`.
 
@@ -215,7 +223,7 @@ No.
 
 </details>
 
-<details><summary>6. Why `verify()`?</summary>
+<details><summary>7. Why `verify()`?</summary>
 
 To find unhandled requests.
 
@@ -223,7 +231,7 @@ To find unhandled requests.
 
 </details>
 
-<details><summary>7. How to control time without zone.js?</summary>
+<details><summary>8. How to control time without zone.js?</summary>
 
 With Vitest timers.
 
@@ -231,7 +239,7 @@ With Vitest timers.
 
 </details>
 
-<details><summary>8. What does a harness give?</summary>
+<details><summary>9. What does a harness give?</summary>
 
 Tests do not depend on markup.
 
@@ -239,7 +247,7 @@ Tests do not depend on markup.
 
 </details>
 
-<details><summary>9. How to check `@loading`?</summary>
+<details><summary>10. How to check `@loading`?</summary>
 
 `DeferBlockBehavior.Manual` and `render`.
 
@@ -260,6 +268,7 @@ Tests do not depend on markup.
 
 ## Sources
 
+- [Testing overview](https://angular.dev/guide/testing)
 - [Component testing scenarios](https://angular.dev/guide/testing/components-scenarios)
 - [Component harnesses](https://angular.dev/guide/testing/component-harnesses-overview)
 - [HTTP testing](https://angular.dev/guide/http/testing)

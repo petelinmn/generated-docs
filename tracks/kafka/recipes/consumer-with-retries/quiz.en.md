@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, retry, dead-letter-queue, error-handling, idempotency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: Consumer with retries and a dead-letter topic
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What to do on a payment gateway timeout?
+## 1. 🟢 A message is not valid JSON. What to do?
 
-- A) Delete the topic
-- B) Retry with backoff and a limit
-- C) Straight to the DLT
-- D) Commit and forget
+- A) Stop the cluster
+- B) Send it to the DLT at once
+- C) Retry forever
+- D) Silently skip
 
 <details><summary>Answer</summary>
 
-**B.** The error is transient.
+**B.** Retrying cannot fix data.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The order of actions on failure:
+## 2. 🟢 What to do on a payment gateway timeout?
 
-- A) Commit only
-- B) DLT only, never commit
-- C) Write to the DLT, then commit
-- D) Commit, then DLT
+- A) Commit and forget
+- B) Delete the topic
+- C) Retry with backoff and a limit
+- D) Straight to the DLT
 
 <details><summary>Answer</summary>
 
-**C.** Otherwise it can be lost.
+**C.** The error is transient.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Why growing delays between attempts?
+## 3. 🟢 The order of actions on failure:
 
-- A) To speed up processing
-- B) To save disk
-- C) To change partitions
-- D) To let the dependency recover
+- A) Commit, then DLT
+- B) Commit only
+- C) DLT only, never commit
+- D) Write to the DLT, then commit
 
 <details><summary>Answer</summary>
 
-**D.** Rapid retries finish a struggling service off.
+**D.** Otherwise it can be lost.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A crash after the DLT write but before the commit:
+## 4. 🟢 Why growing delays between attempts?
 
-- A) The message returns and the DLT gets a duplicate
-- B) The message is lost
-- C) Nothing repeats
-- D) The broker rolls the DLT back
+- A) To let the dependency recover
+- B) To speed up processing
+- C) To save disk
+- D) To change partitions
 
 <details><summary>Answer</summary>
 
-**A.** This is at-least-once.
+**A.** Rapid retries finish a struggling service off.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A crash after the DLT write but before the commit:
+
+- A) The broker rolls the DLT back
+- B) The message returns and the DLT gets a duplicate
+- C) The message is lost
+- D) Nothing repeats
+
+<details><summary>Answer</summary>
+
+**B.** This is at-least-once.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Why is a long `sleep` in the handler dangerous?
+## 6. 🟡 Why is a long `sleep` in the handler dangerous?
 
-- A) It is not
-- B) Eviction by `max.poll.interval.ms`
-- C) Topic deletion
-- D) Offsets decrease
+- A) Offsets decrease
+- B) It is not
+- C) Eviction by `max.poll.interval.ms`
+- D) Topic deletion
 
 <details><summary>Answer</summary>
 
-**B.** The consumer stops calling `poll`.
+**C.** The consumer stops calling `poll`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What makes the handler idempotent here?
+## 7. 🟡 What makes the handler idempotent here?
 
-- A) A single partition
-- B) `acks=all` ;;
-- C) A unique id in one transaction with the effect
-- D) Auto-commit
+- A) Auto-commit
+- B) A single partition
+- C) `acks=all` ;;
+- D) A unique id in one transaction with the effect
 
 <details><summary>Answer</summary>
 
-**C.** A repeat changes nothing.
+**D.** A repeat changes nothing.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 With a retry topic, can the next event overtake the failed one?
+## 8. 🟡 With a retry topic, can the next event overtake the failed one?
 
-- A) No, order is guaranteed
-- B) Only in another group
-- C) Only with compaction
-- D) Yes
+- A) Yes
+- B) No, order is guaranteed
+- C) Only in another group
+- D) Only with compaction
 
 <details><summary>Answer</summary>
 
-**D.** The main topic keeps flowing.
+**A.** The main topic keeps flowing.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Offsets 5, 7, 8 are done in parallel; 6 is in progress. What to commit?
+## 9. 🔴 Offsets 5, 7, 8 are done in parallel; 6 is in progress. What to commit?
 
-- A) 6
-- B) 9
-- C) 8
-- D) 7
+- A) 7
+- B) 6
+- C) 9
+- D) 8
 
 <details><summary>Answer</summary>
 
-**A.** The next after the contiguous prefix.
+**B.** The next after the contiguous prefix.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A dependency is down for an hour. What is better?
+## 10. 🔴 A dependency is down for an hour. What is better?
 
-- A) Reduce retention
-- B) Pause consumption
-- C) Send everything to the DLT
-- D) Commit without processing
+- A) Commit without processing
+- B) Reduce retention
+- C) Pause consumption
+- D) Send everything to the DLT
 
 <details><summary>Answer</summary>
 
-**B.** Order and data are preserved.
+**C.** Order and data are preserved.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Why an attempt counter header?
+## 11. 🔴 Why an attempt counter header?
 
-- A) For encryption
-- B) For partitioning
-- C) So a message does not circle forever
-- D) For sorting
+- A) For sorting
+- B) For encryption
+- C) For partitioning
+- D) So a message does not circle forever
 
 <details><summary>Answer</summary>
 
-**C.** A limit is required.
+**D.** A limit is required.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -9,7 +9,7 @@ part: 1
 tags: [golang, go-toolchain, variables, constants, control-flow]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 01 · Basics and tooling
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `x := 7; fmt.Println(x / 2)` prints:
+## 1. 🟢 The value of `var s string`:
 
-- A) A compile error
+- A) `"0"`
+- B) An empty string
+- C) `nil`
+- D) Undefined
+
+<details><summary>Answer</summary>
+
+**B.** A string's zero value is `""`.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 2. 🟢 `x := 7; fmt.Println(x / 2)` prints:
+
+- A) `4`
+- B) A compile error
+- C) `3`
+- D) `3.5`
+
+<details><summary>Answer</summary>
+
+**C.** Integer division.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 `var f float64 = 1.5; var n int = 2; f * n`:
+
+- A) `3.0`
 - B) `3`
-- C) `3.5`
-- D) `4`
+- C) `2.0`
+- D) Does not compile
 
 <details><summary>Answer</summary>
 
-**B.** Integer division.
+**D.** An explicit conversion is required.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `var f float64 = 1.5; var n int = 2; f * n`:
+## 4. 🟢 `for i := range 3` iterates over:
 
-- A) `3`
-- B) `2.0`
-- C) Does not compile
-- D) `3.0`
+- A) `0, 1, 2`
+- B) `1, 2, 3`
+- C) `0, 1, 2, 3`
+- D) `3`
 
 <details><summary>Answer</summary>
 
-**C.** An explicit conversion is required.
+**A.** Ranging over an integer starts at 0.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 `for i := range 3` iterates over:
+## 5. 🟡 `const ( a = iota; b; c )` — the value of `c`:
 
-- A) `1, 2, 3`
-- B) `0, 1, 2, 3`
-- C) `3`
-- D) `0, 1, 2`
-
-<details><summary>Answer</summary>
-
-**D.** Ranging over an integer starts at 0.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 4. 🟡 `const ( a = iota; b; c )` — the value of `c`:
-
-- A) `2`
-- B) `0`
-- C) `3`
-- D) `1`
+- A) `1`
+- B) `2`
+- C) `0`
+- D) `3`
 
 <details><summary>Answer</summary>
 
-**A.** `iota` grows line by line.
+**B.** `iota` grows line by line.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `var x int8 = 127; x++` yields:
+## 6. 🟡 `var x int8 = 127; x++` yields:
 
-- A) `127`
-- B) `-128`
-- C) `128`
-- D) A panic
+- A) A panic
+- B) `127`
+- C) `-128`
+- D) `128`
 
 <details><summary>Answer</summary>
 
-**B.** Overflow wraps.
+**C.** Overflow wraps.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Inside an `if` you write `v, err := f()` while `v` exists outside. The outer `v`:
+## 7. 🟡 Inside an `if` you write `v, err := f()` while `v` exists outside. The outer `v`:
 
-- A) Becomes `nil`
-- B) Causes a compile error
-- C) Is unchanged
-- D) Gets the new value
+- A) Gets the new value
+- B) Becomes `nil`
+- C) Causes a compile error
+- D) Is unchanged
 
 <details><summary>Answer</summary>
 
-**C.** It is a new variable.
+**D.** It is a new variable.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 The name `price.withTax` from another package is:
+## 8. 🟡 The name `price.withTax` from another package is:
 
-- A) Accessible
-- B) Accessible only to other packages' tests
-- C) Accessible after `import _`
-- D) Inaccessible
+- A) Inaccessible
+- B) Accessible
+- C) Accessible only to other packages' tests
+- D) Accessible after `import _`
 
 <details><summary>Answer</summary>
 
-**D.** Lower case is not exported.
+**A.** Lower case is not exported.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 `x := 1` outside a function:
+## 9. 🔴 `x := 1` outside a function:
 
-- A) A syntax error
-- B) A global variable
-- C) A constant
-- D) File-local
+- A) File-local
+- B) A syntax error
+- C) A global variable
+- D) A constant
 
 <details><summary>Answer</summary>
 
-**A.** The short form works only inside functions.
+**B.** The short form works only inside functions.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 `new(42)` in Go 1.27:
+## 10. 🔴 `new(42)` in Go 1.27:
 
-- A) A channel
-- B) A pointer to an `int` holding 42
-- C) A slice of 42 elements
-- D) An error
+- A) An error
+- B) A channel
+- C) A pointer to an `int` holding 42
+- D) A slice of 42 elements
 
 <details><summary>Answer</summary>
 
-**B.** Since 1.26 `new` takes an expression.
+**C.** Since 1.26 `new` takes an expression.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 `CGO_ENABLED=0 go build` produces:
+## 11. 🔴 `CGO_ENABLED=0 go build` produces:
 
-- A) An interpreted program
-- B) A debug build
-- C) A build without C code
-- D) A disabled garbage collector
+- A) A disabled garbage collector
+- B) An interpreted program
+- C) A debug build
+- D) A build without C code
 
 <details><summary>Answer</summary>
 
-**C.** cgo is off.
+**D.** cgo is off.
 → [Expert theory](expert.en.md)
 
 </details>

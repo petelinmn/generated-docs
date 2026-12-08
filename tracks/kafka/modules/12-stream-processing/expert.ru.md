@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Потоковая обработка: экспертная теория
@@ -76,7 +76,15 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему счётчик сбросился после перезапуска?</summary>
+<details><summary>1. До скольких экземпляров масштабируется группа?</summary>
+
+По числу партиций.
+
+→ [основы](basics.ru.md#обработка-без-состояния)
+
+</details>
+
+<details><summary>2. Почему счётчик сбросился после перезапуска?</summary>
 
 Состояние было в памяти, смещения зафиксированы.
 
@@ -84,7 +92,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>2. Нужен ли кластер для Kafka Streams?</summary>
+<details><summary>3. Нужен ли кластер для Kafka Streams?</summary>
 
 Нет, это библиотека.
 
@@ -92,7 +100,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>3. Что такое grace-период?</summary>
+<details><summary>4. Что такое grace-период?</summary>
 
 Сколько ждать опоздавших после конца окна.
 
@@ -100,7 +108,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>4. Чем hopping отличается от tumbling?</summary>
+<details><summary>5. Чем hopping отличается от tumbling?</summary>
 
 Окна пересекаются.
 
@@ -108,7 +116,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>5. Что требуется для соединения потоков?</summary>
+<details><summary>6. Что требуется для соединения потоков?</summary>
 
 Согласованное партиционирование.
 
@@ -116,7 +124,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>6. Зачем changelog-тема?</summary>
+<details><summary>7. Зачем changelog-тема?</summary>
 
 Восстановить состояние.
 
@@ -124,7 +132,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>7. Что делают standby-реплики?</summary>
+<details><summary>8. Что делают standby-реплики?</summary>
 
 Держат копию состояния наготове.
 
@@ -132,7 +140,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>8. Покрывает ли `exactly_once_v2` HTTP-вызовы?</summary>
+<details><summary>9. Покрывает ли `exactly_once_v2` HTTP-вызовы?</summary>
 
 Нет.
 
@@ -140,7 +148,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 </details>
 
-<details><summary>9. Почему последнее окно не закрывается?</summary>
+<details><summary>10. Почему последнее окно не закрывается?</summary>
 
 Время потока не двигается без событий.
 
@@ -160,6 +168,7 @@ ksqlDB выполняет SQL поверх Kafka Streams на отдельных
 
 ## Источники
 
+- [Kafka Streams core concepts](https://kafka.apache.org/43/documentation/streams/core-concepts)
 - [Kafka Streams DSL](https://kafka.apache.org/43/documentation/streams/developer-guide/dsl-api.html)
 - [Kafka Streams quickstart](https://kafka.apache.org/43/documentation/streams/quickstart)
 - [ksqlDB documentation](https://docs.confluent.io/platform/current/ksqldb/overview.html)

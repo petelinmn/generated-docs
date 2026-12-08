@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, retry, dead-letter-queue, error-handling, idempotency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Consumer with retries and a dead-letter topic: expert
@@ -47,7 +47,15 @@ Builds on the [basic](basics.en.md) and [advanced theory](advanced.en.md). Order
 
 ## Interview questions
 
-<details><summary>1. When to commit the offset?</summary>
+<details><summary>1. Which errors are not retried?</summary>
+
+Permanent ones: bad data.
+
+→ [basics](basics.en.md#the-handler-and-retry-policy)
+
+</details>
+
+<details><summary>2. When to commit the offset?</summary>
 
 After processing or the DLT write.
 
@@ -55,7 +63,7 @@ After processing or the DLT write.
 
 </details>
 
-<details><summary>2. Why headers in the DLT?</summary>
+<details><summary>3. Why headers in the DLT?</summary>
 
 Reason and origin without touching the value.
 
@@ -63,7 +71,7 @@ Reason and origin without touching the value.
 
 </details>
 
-<details><summary>3. Why `pause` instead of `sleep`?</summary>
+<details><summary>4. Why `pause` instead of `sleep`?</summary>
 
 `poll` must continue.
 
@@ -71,7 +79,7 @@ Reason and origin without touching the value.
 
 </details>
 
-<details><summary>4. Why not use the offset as an event id?</summary>
+<details><summary>5. Why not use the offset as an event id?</summary>
 
 A copy has another one.
 
@@ -79,7 +87,7 @@ A copy has another one.
 
 </details>
 
-<details><summary>5. What to mind when replaying?</summary>
+<details><summary>6. What to mind when replaying?</summary>
 
 Ordering is lost.
 
@@ -87,7 +95,7 @@ Ordering is lost.
 
 </details>
 
-<details><summary>6. How to keep order with retries?</summary>
+<details><summary>7. How to keep order with retries?</summary>
 
 Blocking retries or blocking the key.
 
@@ -95,7 +103,7 @@ Blocking retries or blocking the key.
 
 </details>
 
-<details><summary>7. What may be committed with parallel processing?</summary>
+<details><summary>8. What may be committed with parallel processing?</summary>
 
 Only a contiguous prefix.
 
@@ -103,7 +111,7 @@ Only a contiguous prefix.
 
 </details>
 
-<details><summary>8. What ordering do share groups guarantee?</summary>
+<details><summary>9. What ordering do share groups guarantee?</summary>
 
 None.
 
@@ -123,5 +131,6 @@ None.
 
 ## Sources
 
+- [Consumer configuration](https://kafka.apache.org/43/documentation/#consumerconfigs)
 - [confluent-kafka Consumer API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html#pythonclient-consumer)
 - [Kafka Connect error handling](https://kafka.apache.org/43/documentation/#sinkconnectorconfigs_errors.deadletterqueue.topic.name)

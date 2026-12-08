@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, dotnet, csharp, opensearch-client, client-library]
 versions: "OpenSearch 3.10.1; OpenSearch.Client 2.4.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch.Client для .NET: экспертная теория
@@ -93,7 +93,15 @@ builder.Services.AddSingleton<IOpenSearchClient>(_ =>
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем явное отображение?</summary>
+<details><summary>1. Какое время жизни у клиента?</summary>
+
+Singleton.
+
+→ [основы](basics.ru.md#подключение)
+
+</details>
+
+<details><summary>2. Зачем явное отображение?</summary>
 
 Чтобы выбрать `text` или `keyword`.
 
@@ -101,7 +109,7 @@ builder.Services.AddSingleton<IOpenSearchClient>(_ =>
 
 </details>
 
-<details><summary>2. Как свойство становится именем поля?</summary>
+<details><summary>3. Как свойство становится именем поля?</summary>
 
 camelCase.
 
@@ -109,7 +117,7 @@ camelCase.
 
 </details>
 
-<details><summary>3. Бросает ли клиент исключение на 404 индекса?</summary>
+<details><summary>4. Бросает ли клиент исключение на 404 индекса?</summary>
 
 Нет, по умолчанию.
 
@@ -117,7 +125,7 @@ camelCase.
 
 </details>
 
-<details><summary>4. Где искать ошибки bulk?</summary>
+<details><summary>5. Где искать ошибки bulk?</summary>
 
 `ItemsWithErrors`.
 
@@ -125,7 +133,7 @@ camelCase.
 
 </details>
 
-<details><summary>5. Что делает `BulkAll`?</summary>
+<details><summary>6. Что делает `BulkAll`?</summary>
 
 Пачки, параллельность, повторы.
 
@@ -133,7 +141,7 @@ camelCase.
 
 </details>
 
-<details><summary>6. Как читать дальше 10 000?</summary>
+<details><summary>7. Как читать дальше 10 000?</summary>
 
 `search_after` и PIT.
 
@@ -141,7 +149,7 @@ camelCase.
 
 </details>
 
-<details><summary>7. Что даёт `DisableDirectStreaming`?</summary>
+<details><summary>8. Что даёт `DisableDirectStreaming`?</summary>
 
 Тела запросов в ответе.
 
@@ -149,7 +157,7 @@ camelCase.
 
 </details>
 
-<details><summary>8. Когда нужен `LowLevel`?</summary>
+<details><summary>9. Когда нужен `LowLevel`?</summary>
 
 Для произвольного JSON.
 
@@ -157,7 +165,7 @@ camelCase.
 
 </details>
 
-<details><summary>9. Почему `Term` не находит по `text`?</summary>
+<details><summary>10. Почему `Term` не находит по `text`?</summary>
 
 Поле разобрано на токены.
 
@@ -177,5 +185,6 @@ camelCase.
 
 ## Источники
 
+- [.NET clients](https://docs.opensearch.org/latest/clients/dot-net/)
 - [opensearch-net repository](https://github.com/opensearch-project/opensearch-net)
 - [OpenSearch.Client user guide](https://github.com/opensearch-project/opensearch-net/blob/main/USER_GUIDE.md)

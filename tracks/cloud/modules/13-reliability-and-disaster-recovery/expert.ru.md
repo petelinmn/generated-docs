@@ -9,7 +9,7 @@ part: 3
 tags: [reliability, disaster-recovery, availability-zones, rpo-rto, backup]
 versions: "Azure reliability; Azure.Storage.Blobs 12.30.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Надёжность и аварийное восстановление: экспертная теория
@@ -47,7 +47,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что происходит с доступностью зависимостей подряд?</summary>
+<details><summary>1. Чем SLA отличается от SLO?</summary>
+
+SLA — договор, SLO — внутренняя цель.
+
+→ [основы](basics.ru.md#sla-slo-и-арифметика)
+
+</details>
+
+<details><summary>2. Что происходит с доступностью зависимостей подряд?</summary>
 
 Перемножается и падает.
 
@@ -55,7 +63,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Zonal против zone-redundant?</summary>
+<details><summary>3. Zonal против zone-redundant?</summary>
 
 Одна выбранная зона против распределения сервисом.
 
@@ -63,7 +71,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Что такое RPO?</summary>
+<details><summary>4. Что такое RPO?</summary>
 
 Допустимая потеря данных во времени.
 
@@ -71,7 +79,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Когда вторичный регион читается?</summary>
+<details><summary>5. Когда вторичный регион читается?</summary>
 
 В RA-GRS и RA-GZRS.
 
@@ -79,7 +87,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Почему асинхронная копия теряет данные?</summary>
+<details><summary>6. Почему асинхронная копия теряет данные?</summary>
 
 Последние подтверждённые записи не успели дойти.
 
@@ -87,7 +95,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Почему репликация не заменяет копии?</summary>
+<details><summary>7. Почему репликация не заменяет копии?</summary>
 
 Ошибки реплицируются.
 
@@ -95,7 +103,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Что такое тёплый резерв?</summary>
+<details><summary>8. Что такое тёплый резерв?</summary>
 
 Уменьшенная работающая копия.
 
@@ -103,7 +111,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Почему failback отдельно?</summary>
+<details><summary>9. Почему failback отдельно?</summary>
 
 Данные разошлись.
 
@@ -111,7 +119,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Пример скрытой зависимости от региона?</summary>
+<details><summary>10. Пример скрытой зависимости от региона?</summary>
 
 Registry или Key Vault только там.
 
@@ -131,6 +139,7 @@ Registry или Key Vault только там.
 
 ## Источники
 
+- [Availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)
 - [Region pairs](https://learn.microsoft.com/en-us/azure/reliability/regions-paired)
 - [Reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics)
 - [Disaster recovery](https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery)

@@ -9,7 +9,7 @@ part: 3
 tags: [rust, api-design, idioms, semver, builder]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 20 · Проектирование и идиомы: базовая теория
@@ -251,6 +251,7 @@ help: consider making the field publicly accessible
 
 ## Источники
 
+- [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/checklist.html)
 - [Cargo: SemVer compatibility](https://doc.rust-lang.org/cargo/reference/semver.html)
 - [Cargo: features](https://doc.rust-lang.org/cargo/reference/features.html)
 - [std::convert](https://doc.rust-lang.org/std/convert/)

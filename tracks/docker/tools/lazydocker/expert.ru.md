@@ -9,7 +9,7 @@ part: 2
 tags: [docker, lazydocker, tui, docker-compose, troubleshooting]
 versions: "lazydocker 0.25.2 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # lazydocker: экспертная теория
@@ -86,7 +86,15 @@ web
 
 ## Вопросы с собеседований
 
-<details><summary>1. Какой клавишей открыть shell?</summary>
+<details><summary>1. Какая клавиша открывает панель контейнеров?</summary>
+
+`3`.
+
+→ [основы](basics.ru.md#панели)
+
+</details>
+
+<details><summary>2. Какой клавишей открыть shell?</summary>
 
 `E`.
 
@@ -94,7 +102,7 @@ web
 
 </details>
 
-<details><summary>2. Чем `s` отличается от `D`?</summary>
+<details><summary>3. Чем `s` отличается от `D`?</summary>
 
 `s` останавливает сервис, `D` снимает проект.
 
@@ -102,7 +110,7 @@ web
 
 </details>
 
-<details><summary>3. Когда применяются настройки?</summary>
+<details><summary>4. Когда применяются настройки?</summary>
 
 После перезапуска.
 
@@ -110,7 +118,7 @@ web
 
 </details>
 
-<details><summary>4. Удаляет ли обычный `volume prune` именованный том?</summary>
+<details><summary>5. Удаляет ли обычный `volume prune` именованный том?</summary>
 
 Нет.
 
@@ -118,7 +126,7 @@ web
 
 </details>
 
-<details><summary>5. Что равносильно доступу к сокету Docker?</summary>
+<details><summary>6. Что равносильно доступу к сокету Docker?</summary>
 
 Права root на хосте.
 
@@ -138,6 +146,7 @@ web
 
 ## Источники
 
+- [lazydocker README](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/README.md)
 - [Configuration](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/docs/Config.md)
 - [Keybindings](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/docs/keybindings/Keybindings_en.md)
 - [docker volume prune](https://docs.docker.com/reference/cli/docker/volume/prune/)

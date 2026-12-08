@@ -9,7 +9,7 @@ part: 3
 tags: [security, zero-trust, private-link, encryption, defender-for-cloud]
 versions: "Azure security services; Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · Security: expert
@@ -57,7 +57,15 @@ Against each, no single tool helps as much as limiting the blast radius: narrow 
 
 ## Interview questions
 
-<details><summary>1. The three Zero Trust principles?</summary>
+<details><summary>1. What always stays with the customer?</summary>
+
+Data, accounts, access, configuration.
+
+→ [basics](basics.en.md#shared-responsibility)
+
+</details>
+
+<details><summary>2. The three Zero Trust principles?</summary>
 
 Verify explicitly, least privilege, assume breach.
 
@@ -65,7 +73,7 @@ Verify explicitly, least privilege, assume breach.
 
 </details>
 
-<details><summary>2. Does a private endpoint close public access?</summary>
+<details><summary>3. Does a private endpoint close public access?</summary>
 
 No, that is a separate setting.
 
@@ -73,7 +81,7 @@ No, that is a separate setting.
 
 </details>
 
-<details><summary>3. DDoS Protection or WAF for L7?</summary>
+<details><summary>4. DDoS Protection or WAF for L7?</summary>
 
 The WAF.
 
@@ -81,7 +89,7 @@ The WAF.
 
 </details>
 
-<details><summary>4. Who can use a SAS link?</summary>
+<details><summary>5. Who can use a SAS link?</summary>
 
 Anyone who holds it.
 
@@ -89,7 +97,7 @@ Anyone who holds it.
 
 </details>
 
-<details><summary>5. What does a KEK do?</summary>
+<details><summary>6. What does a KEK do?</summary>
 
 Encrypts data keys.
 
@@ -97,7 +105,7 @@ Encrypts data keys.
 
 </details>
 
-<details><summary>6. Must data be re-encrypted when the KEK rotates?</summary>
+<details><summary>7. Must data be re-encrypted when the KEK rotates?</summary>
 
 No, only the DEK is re-wrapped.
 
@@ -105,7 +113,7 @@ No, only the DEK is re-wrapped.
 
 </details>
 
-<details><summary>7. What does free CSPM give?</summary>
+<details><summary>8. What does free CSPM give?</summary>
 
 Recommendations, secure score, inventory.
 
@@ -113,7 +121,7 @@ Recommendations, secure score, inventory.
 
 </details>
 
-<details><summary>8. Why is SSRF dangerous in the cloud?</summary>
+<details><summary>9. Why is SSRF dangerous in the cloud?</summary>
 
 It can yield an identity token.
 
@@ -121,7 +129,7 @@ It can yield an identity token.
 
 </details>
 
-<details><summary>9. What before deleting a compromised resource?</summary>
+<details><summary>10. What before deleting a compromised resource?</summary>
 
 Preserve logs and snapshots.
 
@@ -142,6 +150,7 @@ Preserve logs and snapshots.
 
 ## Sources
 
+- [Shared responsibility](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility)
 - [Security design principles](https://learn.microsoft.com/en-us/azure/well-architected/security/principles)
 - [Private endpoint](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)
 - [Service endpoints](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview)

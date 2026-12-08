@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-cli, github-actions, automation, rest-api]
 versions: "GitHub CLI 2.106.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # GitHub CLI (gh): базовая теория
@@ -73,6 +73,7 @@ gh run rerun 123456 --failed --debug
 
 ## Источники
 
+- [GitHub CLI manual](https://cli.github.com/manual/)
 - [gh api](https://cli.github.com/manual/gh_api)
 - [Using GitHub CLI in workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli)
 - [Automatic token authentication](https://docs.github.com/en/actions/concepts/security/github_token)

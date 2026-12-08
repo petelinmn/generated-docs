@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, cli, bootstrapping]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Basics and the CLI: basics
@@ -241,6 +241,7 @@ main.ts:5:27 - error TS2339: Property 'nmae' does not exist on type '{ name: str
 
 ## Sources
 
+- [Installation](https://angular.dev/installation)
 - [ng new](https://angular.dev/cli/new)
 - [File structure](https://angular.dev/reference/configs/file-structure)
 - [Components](https://angular.dev/guide/components)

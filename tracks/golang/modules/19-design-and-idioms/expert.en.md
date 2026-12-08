@@ -9,7 +9,7 @@ part: 3
 tags: [golang, project-layout, api-design, dependency-injection, idioms]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 19 · Design and idioms: expert
@@ -59,7 +59,15 @@ Style references are Effective Go and Go Code Review Comments. The popular "stan
 
 ## Interview questions
 
-<details><summary>1. How to split into packages?</summary>
+<details><summary>1. Why `internal`?</summary>
+
+To hide packages from outside imports.
+
+→ [basics](basics.en.md#a-service-layout)
+
+</details>
+
+<details><summary>2. How to split into packages?</summary>
 
 By domain.
 
@@ -67,7 +75,7 @@ By domain.
 
 </details>
 
-<details><summary>2. Is a DI container needed?</summary>
+<details><summary>3. Is a DI container needed?</summary>
 
 Usually not.
 
@@ -75,7 +83,7 @@ Usually not.
 
 </details>
 
-<details><summary>3. Are import cycles allowed?</summary>
+<details><summary>4. Are import cycles allowed?</summary>
 
 No.
 
@@ -83,7 +91,7 @@ No.
 
 </details>
 
-<details><summary>4. What is a useful zero value?</summary>
+<details><summary>5. What is a useful zero value?</summary>
 
 The type works without a constructor.
 
@@ -91,7 +99,7 @@ The type works without a constructor.
 
 </details>
 
-<details><summary>5. When are functional options useful?</summary>
+<details><summary>6. When are functional options useful?</summary>
 
 With many optional settings.
 
@@ -99,7 +107,7 @@ With many optional settings.
 
 </details>
 
-<details><summary>6. Why is `err != nil` with a nil pointer?</summary>
+<details><summary>7. Why is `err != nil` with a nil pointer?</summary>
 
 The interface holds a type.
 
@@ -107,7 +115,7 @@ The interface holds a type.
 
 </details>
 
-<details><summary>7. When does `defer` run?</summary>
+<details><summary>8. When does `defer` run?</summary>
 
 When the function returns.
 
@@ -115,7 +123,7 @@ When the function returns.
 
 </details>
 
-<details><summary>8. Where does `context` go?</summary>
+<details><summary>9. Where does `context` go?</summary>
 
 As the first parameter.
 
@@ -123,7 +131,7 @@ As the first parameter.
 
 </details>
 
-<details><summary>9. May a library call `log.Fatal`?</summary>
+<details><summary>10. May a library call `log.Fatal`?</summary>
 
 It should not.
 
@@ -145,6 +153,7 @@ It should not.
 
 ## Sources
 
+- [Organizing a Go module](https://go.dev/doc/modules/layout)
 - [Effective Go](https://go.dev/doc/effective_go)
 - [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments)
 - [Package names](https://go.dev/blog/package-names)

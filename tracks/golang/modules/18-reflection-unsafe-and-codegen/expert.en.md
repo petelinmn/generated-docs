@@ -9,7 +9,7 @@ part: 3
 tags: [golang, reflection, unsafe, code-generation, build-tags, cgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 18 · Reflection, unsafe and code generation: expert
@@ -67,7 +67,15 @@ Generators that read source code use `go/parser`, `go/ast`, `go/types` and `gola
 
 ## Interview questions
 
-<details><summary>1. What reads struct tags?</summary>
+<details><summary>1. How does `Kind` differ from `Type`?</summary>
+
+`Kind` is the underlying category, `Type` the concrete type.
+
+→ [basics](basics.en.md#type-and-kind)
+
+</details>
+
+<details><summary>2. What reads struct tags?</summary>
 
 Code using `reflect`.
 
@@ -75,7 +83,7 @@ Code using `reflect`.
 
 </details>
 
-<details><summary>2. When can a value be set?</summary>
+<details><summary>3. When can a value be set?</summary>
 
 Exported and reached through a pointer.
 
@@ -83,7 +91,7 @@ Exported and reached through a pointer.
 
 </details>
 
-<details><summary>3. Why is reflection costly?</summary>
+<details><summary>4. Why is reflection costly?</summary>
 
 Run-time checks and lookups.
 
@@ -91,7 +99,7 @@ Run-time checks and lookups.
 
 </details>
 
-<details><summary>4. Does `go build` run generators?</summary>
+<details><summary>5. Does `go build` run generators?</summary>
 
 No.
 
@@ -99,7 +107,7 @@ No.
 
 </details>
 
-<details><summary>5. What is risky about `unsafe.String`?</summary>
+<details><summary>6. What is risky about `unsafe.String`?</summary>
 
 Changing the bytes changes an "immutable" string.
 
@@ -107,7 +115,7 @@ Changing the bytes changes an "immutable" string.
 
 </details>
 
-<details><summary>6. How to include a file only with a tag?</summary>
+<details><summary>7. How to include a file only with a tag?</summary>
 
 `//go:build tag`.
 
@@ -115,7 +123,7 @@ Changing the bytes changes an "immutable" string.
 
 </details>
 
-<details><summary>7. What does cgo require?</summary>
+<details><summary>8. What does cgo require?</summary>
 
 A C compiler and `CGO_ENABLED=1`.
 
@@ -123,7 +131,7 @@ A C compiler and `CGO_ENABLED=1`.
 
 </details>
 
-<details><summary>8. The third law of reflection?</summary>
+<details><summary>9. The third law of reflection?</summary>
 
 Only a settable value can be modified.
 
@@ -131,7 +139,7 @@ Only a settable value can be modified.
 
 </details>
 
-<details><summary>9. Why is `uintptr` not a pointer?</summary>
+<details><summary>10. Why is `uintptr` not a pointer?</summary>
 
 The GC does not see it.
 
@@ -150,6 +158,7 @@ The GC does not see it.
 
 ## Sources
 
+- [reflect](https://pkg.go.dev/reflect)
 - [The Laws of Reflection](https://go.dev/blog/laws-of-reflection)
 - [unsafe](https://pkg.go.dev/unsafe)
 - [Generating code](https://go.dev/blog/generate)

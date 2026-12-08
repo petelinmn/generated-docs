@@ -9,7 +9,7 @@ part: 1
 tags: [identity, rbac, entra-id, managed-identity, workload-identity]
 versions: "Azure RBAC; Azure.Identity 1.21.0; Azure.Storage.Blobs 12.30.2; Azure.Security.KeyVault.Secrets 4.12.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Identity and access: basics
@@ -63,6 +63,7 @@ User-assigned is convenient when access must be granted in advance or shared bet
 
 ## Sources
 
+- [Azure RBAC overview](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview)
 - [Role definitions](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions)
 - [Privileged built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged)
 - [RBAC limits](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshoot-limits)

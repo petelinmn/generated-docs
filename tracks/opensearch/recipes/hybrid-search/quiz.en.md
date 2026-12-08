@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, hybrid-search, vector-search, embeddings, rrf]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0; sentence-transformers 6.3.0; all-MiniLM-L6-v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: Hybrid search
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 For the query `E1042` the more reliable choice is:
+## 1. 🟢 What does a `knn_vector` field hold?
 
-- A) Fuzziness 2
-- B) Text search
-- C) Vector only
-- D) An aggregation
+- A) An inverted index
+- B) A fixed-dimension vector
+- C) A word list
+- D) Any JSON
 
 <details><summary>Answer</summary>
 
-**B.** An exact string is needed.
+**B.** The mapping sets the dimension.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Which model encodes the query?
+## 2. 🟢 For the query `E1042` the more reliable choice is:
 
-- A) A newer one
-- B) None
-- C) The same as for documents
-- D) Any with the same dimension
+- A) An aggregation
+- B) Fuzziness 2
+- C) Text search
+- D) Vector only
 
 <details><summary>Answer</summary>
 
-**C.** The spaces must match.
+**C.** An exact string is needed.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Does k-NN return anything for gibberish?
+## 3. 🟢 Which model encodes the query?
 
-- A) No
-- B) An error
-- C) Only with BM25
-- D) Yes, the nearest neighbours
+- A) Any with the same dimension
+- B) A newer one
+- C) None
+- D) The same as for documents
 
 <details><summary>Answer</summary>
 
-**D.** There are always neighbours.
+**D.** The spaces must match.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 The order of weights in `normalization-processor`:
+## 4. 🟢 Does k-NN return anything for gibberish?
 
-- A) The subquery order
-- B) Alphabetical
-- C) Text always second
-- D) Random
+- A) Yes, the nearest neighbours
+- B) No
+- C) An error
+- D) Only with BM25
 
 <details><summary>Answer</summary>
 
-**A.** Weights are positional.
+**A.** There are always neighbours.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 The order of weights in `normalization-processor`:
+
+- A) Random
+- B) The subquery order
+- C) Alphabetical
+- D) Text always second
+
+<details><summary>Answer</summary>
+
+**B.** Weights are positional.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 What happens to `hybrid` without a normalisation pipeline?
+## 6. 🟡 What happens to `hybrid` without a normalisation pipeline?
 
-- A) Quality is unaffected
-- B) Scores are not brought to one scale
-- C) RRF turns on
-- D) Vectors are deleted
+- A) Vectors are deleted
+- B) Quality is unaffected
+- C) Scores are not brought to one scale
+- D) RRF turns on
 
 <details><summary>Answer</summary>
 
-**B.** The pipeline does the fusion.
+**C.** The pipeline does the fusion.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 How to choose between RRF and weights?
+## 7. 🟡 How to choose between RRF and weights?
 
-- A) By cluster speed
-- B) By shard count
-- C) Measure on judged queries
-- D) RRF is always better
+- A) RRF is always better
+- B) By cluster speed
+- C) By shard count
+- D) Measure on judged queries
 
 <details><summary>Answer</summary>
 
-**C.** It depends on the corpus.
+**D.** It depends on the corpus.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Why filter inside the query rather than after?
+## 8. 🟡 Why filter inside the query rather than after?
 
-- A) Otherwise a syntax error
-- B) Scores double
-- C) It does not matter
-- D) Otherwise all neighbours may be filtered out
+- A) Otherwise all neighbours may be filtered out
+- B) Otherwise a syntax error
+- C) Scores double
+- D) It does not matter
 
 <details><summary>Answer</summary>
 
-**D.** `k` is chosen before `post_filter`.
+**A.** `k` is chosen before `post_filter`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 A 3000-word article, the answer at the end. What does a single vector capture?
+## 9. 🔴 A 3000-word article, the answer at the end. What does a single vector capture?
 
-- A) The end is not in the vector
-- B) Everything counts equally
-- C) An indexing error
-- D) The vector gets longer
+- A) The vector gets longer
+- B) The end is not in the vector
+- C) Everything counts equally
+- D) An indexing error
 
 <details><summary>Answer</summary>
 
-**A.** The model truncates input.
+**B.** The model truncates input.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A new model version with the same dimension appears. What to do?
+## 10. 🔴 A new model version with the same dimension appears. What to do?
 
-- A) Nothing
-- B) Recompute all vectors into a new index
-- C) Encode only queries with it
-- D) Append new vectors to old
+- A) Append new vectors to old
+- B) Nothing
+- C) Recompute all vectors into a new index
+- D) Encode only queries with it
 
 <details><summary>Answer</summary>
 
-**B.** The spaces differ.
+**C.** The spaces differ.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Why can an RRF score not serve as a confidence threshold?
+## 11. 🔴 Why can an RRF score not serve as a confidence threshold?
 
-- A) It is negative
-- B) It is random
-- C) It depends on positions only
-- D) It is always 1
+- A) It is always 1
+- B) It is negative
+- C) It is random
+- D) It depends on positions only
 
 <details><summary>Answer</summary>
 
-**C.** The best of bad results is still first.
+**D.** The best of bad results is still first.
 → [Expert theory](expert.en.md)
 
 </details>

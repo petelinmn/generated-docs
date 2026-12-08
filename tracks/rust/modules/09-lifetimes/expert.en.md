@@ -9,7 +9,7 @@ part: 2
 tags: [rust, lifetimes, borrowing, references]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Lifetimes: expert
@@ -136,7 +136,15 @@ fn main() {
 
 ## Interview questions
 
-<details><summary>1. One `'a` on two arguments means?</summary>
+<details><summary>1. Does an annotation extend a lifetime?</summary>
+
+No, it only describes relations.
+
+→ [basics](basics.en.md#where-the-question-comes-from)
+
+</details>
+
+<details><summary>2. One `'a` on two arguments means?</summary>
 
 The result is bounded by the shorter.
 
@@ -144,7 +152,7 @@ The result is bounded by the shorter.
 
 </details>
 
-<details><summary>2. When does the output get `self`'s lifetime?</summary>
+<details><summary>3. When does the output get `self`'s lifetime?</summary>
 
 With `&self` and elision.
 
@@ -152,7 +160,7 @@ With `&self` and elision.
 
 </details>
 
-<details><summary>3. Why write `&'a str` in a parser method?</summary>
+<details><summary>4. Why write `&'a str` in a parser method?</summary>
 
 To not keep the parser borrowed.
 
@@ -160,7 +168,7 @@ To not keep the parser borrowed.
 
 </details>
 
-<details><summary>4. Does `T: 'static` mean eternal?</summary>
+<details><summary>5. Does `T: 'static` mean eternal?</summary>
 
 No, no short-lived references inside.
 
@@ -168,7 +176,7 @@ No, no short-lived references inside.
 
 </details>
 
-<details><summary>5. Why does `thread::spawn` need `'static`?</summary>
+<details><summary>6. Why does `thread::spawn` need `'static`?</summary>
 
 The thread may outlive the function.
 
@@ -176,7 +184,7 @@ The thread may outlive the function.
 
 </details>
 
-<details><summary>6. What is `'s: 'c`?</summary>
+<details><summary>7. What is `'s: 'c`?</summary>
 
 `'s` outlives `'c`.
 
@@ -184,7 +192,7 @@ The thread may outlive the function.
 
 </details>
 
-<details><summary>7. Why is `&mut T` invariant?</summary>
+<details><summary>8. Why is `&mut T` invariant?</summary>
 
 Otherwise a shorter reference could be written.
 
@@ -192,7 +200,7 @@ Otherwise a shorter reference could be written.
 
 </details>
 
-<details><summary>8. What is `for<'x>`?</summary>
+<details><summary>9. What is `for<'x>`?</summary>
 
 For any lifetime.
 
@@ -200,7 +208,7 @@ For any lifetime.
 
 </details>
 
-<details><summary>9. How are graphs built?</summary>
+<details><summary>10. How are graphs built?</summary>
 
 With indices or `Rc`/`Weak`.
 
@@ -218,6 +226,7 @@ With indices or `Rc`/`Weak`.
 
 ## Sources
 
+- [The Book: lifetimes](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
 - [Reference: lifetime elision](https://doc.rust-lang.org/reference/lifetime-elision.html)
 - [Reference: subtyping and variance](https://doc.rust-lang.org/reference/subtyping.html)
 - [Reference: higher-ranked trait bounds](https://doc.rust-lang.org/reference/trait-bounds.html#higher-ranked-trait-bounds)

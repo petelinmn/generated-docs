@@ -9,7 +9,7 @@ part: 3
 tags: [golang, memory, garbage-collector, escape-analysis, allocation]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Memory and the garbage collector: expert
@@ -103,7 +103,15 @@ image released
 
 ## Interview questions
 
-<details><summary>1. Does `new` always mean the heap?</summary>
+<details><summary>1. What decides where a value lives?</summary>
+
+The compiler's escape analysis.
+
+→ [basics](basics.en.md#stack-and-heap)
+
+</details>
+
+<details><summary>2. Does `new` always mean the heap?</summary>
 
 No.
 
@@ -111,7 +119,7 @@ No.
 
 </details>
 
-<details><summary>2. How to cut allocations with `append`?</summary>
+<details><summary>3. How to cut allocations with `append`?</summary>
 
 Give a capacity with `make`.
 
@@ -119,7 +127,7 @@ Give a capacity with `make`.
 
 </details>
 
-<details><summary>3. What does a higher `GOGC` give?</summary>
+<details><summary>4. What does a higher `GOGC` give?</summary>
 
 Rarer collections, more memory.
 
@@ -127,7 +135,7 @@ Rarer collections, more memory.
 
 </details>
 
-<details><summary>4. Is `GOMEMLIMIT` hard?</summary>
+<details><summary>5. Is `GOMEMLIMIT` hard?</summary>
 
 No, soft.
 
@@ -135,7 +143,7 @@ No, soft.
 
 </details>
 
-<details><summary>5. Why does a small subslice hold a lot?</summary>
+<details><summary>6. Why does a small subslice hold a lot?</summary>
 
 It references the whole array.
 
@@ -143,7 +151,7 @@ It references the whole array.
 
 </details>
 
-<details><summary>6. Is `sync.Pool` a cache?</summary>
+<details><summary>7. Is `sync.Pool` a cache?</summary>
 
 No, the GC empties it.
 
@@ -151,7 +159,7 @@ No, the GC empties it.
 
 </details>
 
-<details><summary>7. Does the GC move heap objects?</summary>
+<details><summary>8. Does the GC move heap objects?</summary>
 
 No.
 
@@ -159,7 +167,7 @@ No.
 
 </details>
 
-<details><summary>8. How does a goroutine stack grow?</summary>
+<details><summary>9. How does a goroutine stack grow?</summary>
 
 By copying into a larger block.
 
@@ -167,7 +175,7 @@ By copying into a larger block.
 
 </details>
 
-<details><summary>9. When does an `AddCleanup` function run?</summary>
+<details><summary>10. When does an `AddCleanup` function run?</summary>
 
 At an unspecified time after the object is unreachable, if at all.
 
@@ -186,6 +194,7 @@ At an unspecified time after the object is unreachable, if at all.
 
 ## Sources
 
+- [A Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide)
 - [Green Tea GC](https://go.dev/blog/greenteagc)
 - [runtime: environment variables](https://pkg.go.dev/runtime#hdr-Environment_Variables)
 - [runtime/debug](https://pkg.go.dev/runtime/debug#SetMemoryLimit)

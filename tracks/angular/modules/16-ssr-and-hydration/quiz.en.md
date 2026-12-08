@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `RenderMode.Prerender` produces HTML:
+## 1. 🟢 What does SSR give the user?
 
-- A) On the first visit
-- B) At build time
-- C) On every request
-- D) In the browser
+- A) Automatic browser caching
+- B) Ready HTML before the app loads
+- C) Less JavaScript
+- D) No server needed
 
 <details><summary>Answer</summary>
 
-**B.** That is static generation.
+**B.** The code still loads.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 How to enable hydration?
+## 2. 🟢 `RenderMode.Prerender` produces HTML:
 
-- A) `hydrate: true` on a component
-- B) `ngSkipHydration`
-- C) `provideClientHydration()`
-- D) `provideRouter()`
+- A) In the browser
+- B) On the first visit
+- C) At build time
+- D) On every request
 
 <details><summary>Answer</summary>
 
-**C.** An application provider.
+**C.** That is static generation.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `width = window.innerWidth` in a component field under SSR:
+## 3. 🟢 How to enable hydration?
 
-- A) The value 0
-- B) The client's value
-- C) The field is skipped
-- D) The error `window is not defined`
+- A) `provideRouter()`
+- B) `hydrate: true` on a component
+- C) `ngSkipHydration`
+- D) `provideClientHydration()`
 
 <details><summary>Answer</summary>
 
-**D.** No `window` on the server.
+**D.** An application provider.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `width = window.innerWidth` in a component field under SSR:
+
+- A) The error `window is not defined`
+- B) The value 0
+- C) The client's value
+- D) The field is skipped
+
+<details><summary>Answer</summary>
+
+**A.** No `window` on the server.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 Without `provideClientHydration` the client:
+## 5. 🟡 Without `provideClientHydration` the client:
 
-- A) Rebuilds the DOM
-- B) Reuses nodes
-- C) Does not start
-- D) Shows a blank page forever
+- A) Shows a blank page forever
+- B) Rebuilds the DOM
+- C) Reuses nodes
+- D) Does not start
 
 <details><summary>Answer</summary>
 
-**A.** Server nodes are replaced.
+**B.** Server nodes are replaced.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 The client template differs from the server one. Result:
+## 6. 🟡 The client template differs from the server one. Result:
 
-- A) The page is requested again
-- B) A hydration error
-- C) A silent fix
-- D) A compiler warning
+- A) A compiler warning
+- B) The page is requested again
+- C) A hydration error
+- D) A silent fix
 
 <details><summary>Answer</summary>
 
-**B.** The trees must match.
+**C.** The trees must match.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Why is the HTTP cache embedded in HTML?
+## 7. 🟡 Why is the HTTP cache embedded in HTML?
 
-- A) For search engines
-- B) To hide the API
-- C) So the client does not repeat the request
-- D) To work offline
+- A) To work offline
+- B) For search engines
+- C) To hide the API
+- D) So the client does not repeat the request
 
 <details><summary>Answer</summary>
 
-**C.** The server already has the response.
+**D.** The server already has the response.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 The server says `Header "host" ... is not allowed`. What to do?
+## 8. 🔴 The server says `Header "host" ... is not allowed`. What to do?
 
-- A) Disable SSR
-- B) Add `ngSkipHydration`
-- C) Switch to `Prerender`
-- D) Allow the host name
+- A) Allow the host name
+- B) Disable SSR
+- C) Add `ngSkipHydration`
+- D) Switch to `Prerender`
 
 <details><summary>Answer</summary>
 
-**D.** SSRF protection.
+**A.** SSRF protection.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `@defer (on idle; hydrate never)` means:
+## 9. 🔴 `@defer (on idle; hydrate never)` means:
 
-- A) Server HTML stays static on the first load
-- B) The block is never shown
-- C) The block loads at once
-- D) The block renders only in the browser
+- A) The block renders only in the browser
+- B) Server HTML stays static on the first load
+- C) The block is never shown
+- D) The block loads at once
 
 <details><summary>Answer</summary>
 
-**A.** No interactivity is attached.
+**B.** No interactivity is attached.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Why is a mutable module-level variable dangerous on the server?
+## 10. 🔴 Why is a mutable module-level variable dangerous on the server?
 
-- A) It lands in the bundle twice
-- B) It is shared by all requests
-- C) It does not compile
-- D) It resets on every render
+- A) It resets on every render
+- B) It lands in the bundle twice
+- C) It is shared by all requests
+- D) It does not compile
 
 <details><summary>Answer</summary>
 
-**B.** One process serves everyone.
+**C.** One process serves everyone.
 → [Expert theory](expert.en.md)
 
 </details>

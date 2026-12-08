@@ -9,7 +9,7 @@ part: 1
 tags: [golang, testing, table-driven-tests, fuzzing, benchmarks]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Тестирование: базовая теория
@@ -182,6 +182,7 @@ ok      learn    0.457s
 
 ## Источники
 
+- [testing package](https://pkg.go.dev/testing)
 - [testing/synctest](https://pkg.go.dev/testing/synctest)
 - [Fuzzing](https://go.dev/doc/security/fuzz/)
 - [Table-driven tests](https://go.dev/wiki/TableDrivenTests)

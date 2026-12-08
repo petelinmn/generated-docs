@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, product-search, faceted-search, autocomplete, relevance]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Product catalogue search: expert
@@ -109,7 +109,15 @@ Two-step search: strict first, then relaxed. Tell the user the results are appro
 
 ## Interview questions
 
-<details><summary>1. Why is price in `filter`?</summary>
+<details><summary>1. Why an alias from the start?</summary>
+
+To swap indices without changing the app.
+
+→ [basics](basics.en.md#the-index)
+
+</details>
+
+<details><summary>2. Why is price in `filter`?</summary>
 
 It must not affect the score.
 
@@ -117,7 +125,7 @@ It must not affect the score.
 
 </details>
 
-<details><summary>2. What to mind when rendering highlights?</summary>
+<details><summary>3. What to mind when rendering highlights?</summary>
 
 HTML escaping.
 
@@ -125,7 +133,7 @@ HTML escaping.
 
 </details>
 
-<details><summary>3. Where to apply synonyms?</summary>
+<details><summary>4. Where to apply synonyms?</summary>
 
 In the search analyzer.
 
@@ -133,7 +141,7 @@ In the search analyzer.
 
 </details>
 
-<details><summary>4. Why different analyzers on `name.prefix`?</summary>
+<details><summary>5. Why different analyzers on `name.prefix`?</summary>
 
 The query must not be split into prefixes.
 
@@ -141,7 +149,7 @@ The query must not be split into prefixes.
 
 </details>
 
-<details><summary>5. How does `post_filter` differ from `filter`?</summary>
+<details><summary>6. How does `post_filter` differ from `filter`?</summary>
 
 It applies after aggregations.
 
@@ -149,7 +157,7 @@ It applies after aggregations.
 
 </details>
 
-<details><summary>6. What can `_reindex` miss?</summary>
+<details><summary>7. What can `_reindex` miss?</summary>
 
 Writes arriving during the copy.
 
@@ -157,7 +165,7 @@ Writes arriving during the copy.
 
 </details>
 
-<details><summary>7. Why is a popularity boost risky?</summary>
+<details><summary>8. Why is a popularity boost risky?</summary>
 
 It outweighs relevance.
 
@@ -165,7 +173,7 @@ It outweighs relevance.
 
 </details>
 
-<details><summary>8. What does `_rank_eval` need?</summary>
+<details><summary>9. What does `_rank_eval` need?</summary>
 
 Queries and document ratings.
 
@@ -173,7 +181,7 @@ Queries and document ratings.
 
 </details>
 
-<details><summary>9. How to keep the index in step with the database?</summary>
+<details><summary>10. How to keep the index in step with the database?</summary>
 
 An outbox or change stream.
 
@@ -193,6 +201,7 @@ An outbox or change stream.
 
 ## Sources
 
+- [Multi-match query](https://docs.opensearch.org/latest/query-dsl/full-text/multi-match/)
 - [Post filter](https://docs.opensearch.org/latest/search-plugins/searching-data/post-filter/)
 - [Synonym graph token filter](https://docs.opensearch.org/latest/analyzers/token-filters/synonym-graph/)
 - [Ranking evaluation](https://docs.opensearch.org/latest/api-reference/search-apis/rank-eval/)

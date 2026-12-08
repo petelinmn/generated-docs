@@ -9,7 +9,7 @@ part: 1
 tags: [angular, templates, control-flow, data-binding]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Templates: expert
@@ -173,7 +173,15 @@ Arrays and objects bound to `[class]` and `[style]` are compared by reference: m
 
 ## Interview questions
 
-<details><summary>1. What does `[attr.title]="null"` do?</summary>
+<details><summary>1. Is HTML from `{{ }}` executed?</summary>
+
+No.
+
+→ [basics](basics.en.md#interpolation)
+
+</details>
+
+<details><summary>2. What does `[attr.title]="null"` do?</summary>
 
 Removes the attribute.
 
@@ -181,7 +189,7 @@ Removes the attribute.
 
 </details>
 
-<details><summary>2. How to catch only Enter?</summary>
+<details><summary>3. How to catch only Enter?</summary>
 
 `(keyup.enter)`.
 
@@ -189,7 +197,7 @@ Removes the attribute.
 
 </details>
 
-<details><summary>3. What does `as` do in `@if`?</summary>
+<details><summary>4. What does `as` do in `@if`?</summary>
 
 Names the result.
 
@@ -197,7 +205,7 @@ Names the result.
 
 </details>
 
-<details><summary>4. When is `@empty` shown?</summary>
+<details><summary>5. When is `@empty` shown?</summary>
 
 When the list is empty.
 
@@ -205,7 +213,7 @@ When the list is empty.
 
 </details>
 
-<details><summary>5. Why `track`?</summary>
+<details><summary>6. Why `track`?</summary>
 
 To match items to DOM nodes.
 
@@ -213,7 +221,7 @@ To match items to DOM nodes.
 
 </details>
 
-<details><summary>6. Does `@switch` fall through?</summary>
+<details><summary>7. Does `@switch` fall through?</summary>
 
 No.
 
@@ -221,7 +229,7 @@ No.
 
 </details>
 
-<details><summary>7. What does `@default never;` check?</summary>
+<details><summary>8. What does `@default never;` check?</summary>
 
 That every variant is handled.
 
@@ -229,7 +237,7 @@ That every variant is handled.
 
 </details>
 
-<details><summary>8. Is `Math` available in a template?</summary>
+<details><summary>9. Is `Math` available in a template?</summary>
 
 No.
 
@@ -237,7 +245,7 @@ No.
 
 </details>
 
-<details><summary>9. Forgetting a signal's parentheses in `[disabled]`?</summary>
+<details><summary>10. Forgetting a signal's parentheses in `[disabled]`?</summary>
 
 Only a warning, and the button is always disabled.
 
@@ -255,6 +263,7 @@ Only a warning, and the button is always disabled.
 
 ## Sources
 
+- [Binding](https://angular.dev/guide/templates/binding)
 - [Event listeners](https://angular.dev/guide/templates/event-listeners)
 - [Control flow](https://angular.dev/guide/templates/control-flow)
 - [Variables](https://angular.dev/guide/templates/variables)

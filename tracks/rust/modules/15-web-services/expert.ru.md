@@ -9,7 +9,7 @@ part: 2
 tags: [rust, web, http, rest-api, axum]
 versions: "Rust 1.100; edition 2024; axum 0.8; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Веб-сервисы: экспертная теория
@@ -180,7 +180,15 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что получит клиент при неверном параметре пути?</summary>
+<details><summary>1. Что такое извлекатель?</summary>
+
+Тип аргумента, получаемый из запроса.
+
+→ [основы](basics.ru.md#маршруты-и-извлекатели)
+
+</details>
+
+<details><summary>2. Что получит клиент при неверном параметре пути?</summary>
 
 400.
 
@@ -188,7 +196,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>2. Когда `Json` отвечает 422?</summary>
+<details><summary>3. Когда `Json` отвечает 422?</summary>
 
 Тело — JSON, но не того вида.
 
@@ -196,7 +204,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>3. Почему состояние в `Arc`?</summary>
+<details><summary>4. Почему состояние в `Arc`?</summary>
 
 Клонируется на каждый запрос.
 
@@ -204,7 +212,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>4. Что нужно, чтобы возвращать свою ошибку?</summary>
+<details><summary>5. Что нужно, чтобы возвращать свою ошибку?</summary>
 
 `IntoResponse`.
 
@@ -212,7 +220,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>5. Какой слой выполняется первым?</summary>
+<details><summary>6. Какой слой выполняется первым?</summary>
 
 Добавленный последним.
 
@@ -220,7 +228,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>6. Что делает мягкая остановка?</summary>
+<details><summary>7. Что делает мягкая остановка?</summary>
 
 Не принимает новое и доводит начатое.
 
@@ -228,7 +236,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>7. Почему тело извлекают последним?</summary>
+<details><summary>8. Почему тело извлекают последним?</summary>
 
 Оно потребляется.
 
@@ -236,7 +244,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>8. Как записать параметр пути в 0.8?</summary>
+<details><summary>9. Как записать параметр пути в 0.8?</summary>
 
 `{id}`.
 
@@ -244,7 +252,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 </details>
 
-<details><summary>9. Чем `State` надёжнее `Extension`?</summary>
+<details><summary>10. Чем `State` надёжнее `Extension`?</summary>
 
 Проверяется при компиляции.
 
@@ -265,6 +273,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 ## Источники
 
+- [axum](https://docs.rs/axum/0.8.9/axum/)
 - [axum: extractors](https://docs.rs/axum/0.8.9/axum/extract/index.html)
 - [axum: middleware](https://docs.rs/axum/0.8.9/axum/middleware/index.html)
 - [axum: error handling](https://docs.rs/axum/0.8.9/axum/error_handling/index.html)

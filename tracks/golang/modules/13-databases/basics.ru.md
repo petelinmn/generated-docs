@@ -9,7 +9,7 @@ part: 2
 tags: [golang, database, sql, transaction, connection-pool, sql-injection]
 versions: "Go 1.27; database/sql; modernc.org/sqlite 1.64.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Базы данных: базовая теория
@@ -234,6 +234,7 @@ $ go run .
 
 ## Источники
 
+- [database/sql](https://pkg.go.dev/database/sql)
 - [Accessing a relational database](https://go.dev/doc/tutorial/database-access)
 - [Managing connections](https://go.dev/doc/database/manage-connections)
 - [Executing transactions](https://go.dev/doc/database/execute-transactions)

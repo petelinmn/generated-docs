@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, inputs-outputs, content-projection]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Квиз: 04 · Взаимодействие компонентов
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 Чем читают вход, объявленный через `input()`?
+## 1. 🟢 Как передать число 5 во вход `amount`?
 
-- A) `value.value`
-- B) Вызовом `value()`
-- C) Как поле `value`
-- D) `value.get()`
+- A) `{{amount=5}}`
+- B) `[amount]="5"`
+- C) `amount="5"`
+- D) `(amount)="5"`
 
 <details><summary>Ответ</summary>
 
-**B.** Это сигнал.
+**B.** Скобки дают выражение.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 Как дочерний компонент сообщает родителю?
+## 2. 🟢 Чем читают вход, объявленный через `input()`?
 
-- A) `viewChild`
-- B) `ng-content`
-- C) `output().emit()`
-- D) Меняет вход
+- A) `value.get()`
+- B) `value.value`
+- C) Вызовом `value()`
+- D) Как поле `value`
 
 <details><summary>Ответ</summary>
 
-**C.** Выход.
+**C.** Это сигнал.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟢 Что делает `<ng-content select="[title]">`?
+## 3. 🟢 Как дочерний компонент сообщает родителю?
 
-- A) Ищет тег `title`
-- B) Задаёт заголовок
-- C) Скрывает атрибут
-- D) Принимает элементы с атрибутом `title`
+- A) Меняет вход
+- B) `viewChild`
+- C) `ng-content`
+- D) `output().emit()`
 
 <details><summary>Ответ</summary>
 
-**D.** CSS-подобный селектор.
+**D.** Выход.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 4. 🟡 `<app-x disabled />` и `input(false, {transform: booleanAttribute})` даст:
+## 4. 🟢 Что делает `<ng-content select="[title]">`?
 
-- A) `true`
-- B) `false`
-- C) `''`
-- D) Ошибку
+- A) Принимает элементы с атрибутом `title`
+- B) Ищет тег `title`
+- C) Задаёт заголовок
+- D) Скрывает атрибут
 
 <details><summary>Ответ</summary>
 
-**A.** Присутствие атрибута.
+**A.** CSS-подобный селектор.
+→ [Базовая теория](basics.ru.md)
+
+</details>
+
+## 5. 🟡 `<app-x disabled />` и `input(false, {transform: booleanAttribute})` даст:
+
+- A) Ошибку
+- B) `true`
+- C) `false`
+- D) `''`
+
+<details><summary>Ответ</summary>
+
+**B.** Присутствие атрибута.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 5. 🟡 `[(stars)]="value"` работает, если в дочернем:
+## 6. 🟡 `[(stars)]="value"` работает, если в дочернем:
 
-- A) `stars = signal(0)`
-- B) `stars = model(0)`
-- C) `stars = input(0)`
-- D) `stars = output()`
+- A) `stars = output()`
+- B) `stars = signal(0)`
+- C) `stars = model(0)`
+- D) `stars = input(0)`
 
 <details><summary>Ответ</summary>
 
-**B.** `model` даёт пару.
+**C.** `model` даёт пару.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 6. 🟡 Тип `viewChild('x')` без `required`:
+## 7. 🟡 Тип `viewChild('x')` без `required`:
 
-- A) Массив
-- B) Промис
-- C) Сигнал, который может быть `undefined`
-- D) Всегда элемент
+- A) Всегда элемент
+- B) Массив
+- C) Промис
+- D) Сигнал, который может быть `undefined`
 
 <details><summary>Ответ</summary>
 
-**C.** Элемента может не быть.
+**D.** Элемента может не быть.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 7. 🔴 Панель с `@if` вокруг `ng-content` закрыта. Тяжёлый ребёнок:
+## 8. 🔴 Панель с `@if` вокруг `ng-content` закрыта. Тяжёлый ребёнок:
 
-- A) Не создаётся
-- B) Создаётся при открытии
-- C) Вызывает ошибку
-- D) Всё равно создаётся
+- A) Всё равно создаётся
+- B) Не создаётся
+- C) Создаётся при открытии
+- D) Вызывает ошибку
 
 <details><summary>Ответ</summary>
 
-**D.** Принадлежит родителю.
+**A.** Принадлежит родителю.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 `(saved)` на `div`, обёртывающем дочерний компонент:
+## 9. 🔴 `(saved)` на `div`, обёртывающем дочерний компонент:
 
-- A) Не сработает
-- B) Сработает через всплытие
-- C) Сработает дважды
-- D) Ошибка компиляции
+- A) Ошибка компиляции
+- B) Не сработает
+- C) Сработает через всплытие
+- D) Сработает дважды
 
 <details><summary>Ответ</summary>
 
-**A.** Выходы не всплывают.
+**B.** Выходы не всплывают.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 Где читать `input.required` не рано?
+## 10. 🔴 Где читать `input.required` не рано?
 
-- A) В декораторе
-- B) В `ngOnInit`, `computed`, шаблоне
-- C) В конструкторе
-- D) В инициализаторе поля
+- A) В инициализаторе поля
+- B) В декораторе
+- C) В `ngOnInit`, `computed`, шаблоне
+- D) В конструкторе
 
 <details><summary>Ответ</summary>
 
-**B.** Значение ещё не задано.
+**C.** Значение ещё не задано.
 → [Экспертная теория](expert.ru.md)
 
 </details>

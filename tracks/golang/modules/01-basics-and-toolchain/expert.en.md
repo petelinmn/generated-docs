@@ -9,7 +9,7 @@ part: 1
 tags: [golang, go-toolchain, variables, constants, control-flow]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Basics and tooling: expert
@@ -55,7 +55,15 @@ Cross-compiling pure Go needs no extra tools. `CGO_ENABLED=0` gives a static fil
 
 ## Interview questions
 
-<details><summary>1. What happens with an unused import?</summary>
+<details><summary>1. What is a zero value?</summary>
+
+The value of a variable without an initializer: `0`, `false`, `""`, `nil`.
+
+→ [basics](basics.en.md#variables-and-types)
+
+</details>
+
+<details><summary>2. What happens with an unused import?</summary>
 
 A compile error.
 
@@ -63,7 +71,7 @@ A compile error.
 
 </details>
 
-<details><summary>2. Which loops does Go have?</summary>
+<details><summary>3. Which loops does Go have?</summary>
 
 Only `for`, in several forms.
 
@@ -71,7 +79,7 @@ Only `for`, in several forms.
 
 </details>
 
-<details><summary>3. Is `break` needed in `switch`?</summary>
+<details><summary>4. Is `break` needed in `switch`?</summary>
 
 No, there is no fall-through without `fallthrough`.
 
@@ -79,7 +87,7 @@ No, there is no fall-through without `fallthrough`.
 
 </details>
 
-<details><summary>4. How does an untyped constant differ from a variable?</summary>
+<details><summary>5. How does an untyped constant differ from a variable?</summary>
 
 Arbitrary precision, typed where used.
 
@@ -87,7 +95,7 @@ Arbitrary precision, typed where used.
 
 </details>
 
-<details><summary>5. What happens when an `int8` overflows at run time?</summary>
+<details><summary>6. What happens when an `int8` overflows at run time?</summary>
 
 It wraps without a panic.
 
@@ -95,7 +103,7 @@ It wraps without a panic.
 
 </details>
 
-<details><summary>6. Why is `:=` inside a block risky?</summary>
+<details><summary>7. Why is `:=` inside a block risky?</summary>
 
 It can shadow an outer variable.
 
@@ -103,7 +111,7 @@ It can shadow an outer variable.
 
 </details>
 
-<details><summary>7. How is a name exported?</summary>
+<details><summary>8. How is a name exported?</summary>
 
 By starting it with an upper-case letter.
 
@@ -111,7 +119,7 @@ By starting it with an upper-case letter.
 
 </details>
 
-<details><summary>8. `type N T` versus `type A = T`?</summary>
+<details><summary>9. `type N T` versus `type A = T`?</summary>
 
 A new type versus an alias.
 
@@ -119,7 +127,7 @@ A new type versus an alias.
 
 </details>
 
-<details><summary>9. What does the `go` line set?</summary>
+<details><summary>10. What does the `go` line set?</summary>
 
 The language version and minimum toolchain.
 
@@ -127,7 +135,7 @@ The language version and minimum toolchain.
 
 </details>
 
-<details><summary>10. How to build for Linux on Windows?</summary>
+<details><summary>11. How to build for Linux on Windows?</summary>
 
 Set `GOOS` and `GOARCH`.
 
@@ -145,6 +153,7 @@ Set `GOOS` and `GOARCH`.
 
 ## Sources
 
+- [Specification](https://go.dev/ref/spec)
 - [Constants](https://go.dev/blog/constants)
 - [Modules reference](https://go.dev/ref/mod)
 - [Compile and install](https://pkg.go.dev/cmd/go)

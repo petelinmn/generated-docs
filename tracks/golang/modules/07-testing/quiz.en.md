@@ -9,7 +9,7 @@ part: 1
 tags: [golang, testing, table-driven-tests, fuzzing, benchmarks]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 07 · Testing
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 After `t.Errorf` the test:
+## 1. 🟢 Which function is a test?
 
-- A) Is skipped
-- B) Continues
-- C) Stops
-- D) Panics
+- A) `func Testsum(t *testing.T)`
+- B) `func TestSum(t *testing.T)`
+- C) `func testSum(t *testing.T)`
+- D) `func SumTest()`
 
 <details><summary>Answer</summary>
 
-**B.** `Fatalf` stops it.
+**B.** No lower-case letter may follow `Test`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `t.TempDir()`:
-
-- A) Changes the process directory
-- B) Needs manual removal
-- C) Gives a directory removed after the test
-- D) Gives a permanent directory
-
-<details><summary>Answer</summary>
-
-**C.** Cleanup is automatic.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟢 To run only subtest `half`:
-
-- A) `go test half`
-- B) `go test -sub half`
-- C) `go run half`
-- D) `go test -run TestDiscount/half`
-
-<details><summary>Answer</summary>
-
-**D.** Names are joined with `/`.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 4. 🟡 A benchmark is written as:
-
-- A) `for b.Loop() { … }`
-- B) `for { … }`
-- C) `b.Run(1000000)`
-- D) `time.Since` in a test
-
-<details><summary>Answer</summary>
-
-**A.** The package chooses the count.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 An input found by fuzzing:
-
-- A) Is fixed automatically
-- B) Becomes a permanent regression case
-- C) Is lost
-- D) Is sent to a server
-
-<details><summary>Answer</summary>
-
-**B.** A file in `testdata/fuzz`.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 Inside `synctest.Test`, `time.Sleep(time.Hour)`:
+## 2. 🟢 After `t.Errorf` the test:
 
 - A) Panics
-- B) Is ignored
-- C) Passes instantly on the fake clock
-- D) Waits an hour
+- B) Is skipped
+- C) Continues
+- D) Stops
 
 <details><summary>Answer</summary>
 
-**C.** Time is virtual.
+**C.** `Fatalf` stops it.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 `t.TempDir()`:
+
+- A) Gives a permanent directory
+- B) Changes the process directory
+- C) Needs manual removal
+- D) Gives a directory removed after the test
+
+<details><summary>Answer</summary>
+
+**D.** Cleanup is automatic.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟢 To run only subtest `half`:
+
+- A) `go test -run TestDiscount/half`
+- B) `go test half`
+- C) `go test -sub half`
+- D) `go run half`
+
+<details><summary>Answer</summary>
+
+**A.** Names are joined with `/`.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A benchmark is written as:
+
+- A) `time.Since` in a test
+- B) `for b.Loop() { … }`
+- C) `for { … }`
+- D) `b.Run(1000000)`
+
+<details><summary>Answer</summary>
+
+**B.** The package chooses the count.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 To test a handler without the network:
+## 6. 🟡 An input found by fuzzing:
 
-- A) `http.ListenAndServe`
-- B) `net.Dial`
-- C) `curl`
-- D) `httptest.NewRecorder`
+- A) Is sent to a server
+- B) Is fixed automatically
+- C) Becomes a permanent regression case
+- D) Is lost
 
 <details><summary>Answer</summary>
 
-**D.** A handler is an ordinary function.
+**C.** A file in `testdata/fuzz`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 `t.Parallel` in a subtest and `defer db.Close()` in the parent:
+## 7. 🟡 Inside `synctest.Test`, `time.Sleep(time.Hour)`:
 
-- A) The database closes before the subtests run
-- B) All is well
-- C) A compile error
-- D) Subtests never run
+- A) Waits an hour
+- B) Panics
+- C) Is ignored
+- D) Passes instantly on the fake clock
 
 <details><summary>Answer</summary>
 
-**A.** Use `t.Cleanup`.
+**D.** Time is virtual.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 To test a handler without the network:
+
+- A) `httptest.NewRecorder`
+- B) `http.ListenAndServe`
+- C) `net.Dial`
+- D) `curl`
+
+<details><summary>Answer</summary>
+
+**A.** A handler is an ordinary function.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 `t.Parallel` in a subtest and `defer db.Close()` in the parent:
+
+- A) Subtests never run
+- B) The database closes before the subtests run
+- C) All is well
+- D) A compile error
+
+<details><summary>Answer</summary>
+
+**B.** Use `t.Cleanup`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Tests in package `foo_test`:
+## 10. 🔴 Tests in package `foo_test`:
 
-- A) Need a separate folder
-- B) See only exported names
-- C) See everything
-- D) Do not run
+- A) Do not run
+- B) Need a separate folder
+- C) See only exported names
+- D) See everything
 
 <details><summary>Answer</summary>
 
-**B.** It is an external test package.
+**C.** It is an external test package.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 A repeated `go test` shows `(cached)`. To force a run:
+## 11. 🔴 A repeated `go test` shows `(cached)`. To force a run:
 
-- A) `-short`
-- B) `-json`
-- C) `-count=1`
-- D) `-v`
+- A) `-v`
+- B) `-short`
+- C) `-json`
+- D) `-count=1`
 
 <details><summary>Answer</summary>
 
-**C.** The count flag bypasses the cache.
+**D.** The count flag bypasses the cache.
 → [Expert theory](expert.en.md)
 
 </details>

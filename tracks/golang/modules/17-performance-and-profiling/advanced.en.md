@@ -9,7 +9,7 @@ part: 3
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Performance and profiling: advanced
@@ -152,6 +152,7 @@ In code use `runtime/trace.Start` and `Stop`; `trace.FlightRecorder` (Go 1.25) k
 
 ## Sources
 
+- [Profiling Go programs](https://go.dev/blog/pprof)
 - [Diagnostics](https://go.dev/doc/diagnostics)
 - [testing: benchmarks](https://pkg.go.dev/testing#hdr-Benchmarks)
 - [net/http/pprof](https://pkg.go.dev/net/http/pprof)

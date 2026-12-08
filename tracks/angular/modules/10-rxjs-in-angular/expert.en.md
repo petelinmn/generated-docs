@@ -9,7 +9,7 @@ part: 2
 tags: [angular, rxjs, signals, interop]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · RxJS in Angular: expert
@@ -131,7 +131,15 @@ Besides `loader`, `resource` has `stream` for sources with several values. For c
 
 ## Interview questions
 
-<details><summary>1. What is the signal before the first value?</summary>
+<details><summary>1. When does `toSignal` subscribe?</summary>
+
+Immediately.
+
+→ [basics](basics.en.md#tosignal)
+
+</details>
+
+<details><summary>2. What is the signal before the first value?</summary>
 
 `undefined` or `initialValue`.
 
@@ -139,7 +147,7 @@ Besides `loader`, `resource` has `stream` for sources with several values. For c
 
 </details>
 
-<details><summary>2. How many subscriptions do two `async` make?</summary>
+<details><summary>3. How many subscriptions do two `async` make?</summary>
 
 Two.
 
@@ -147,7 +155,7 @@ Two.
 
 </details>
 
-<details><summary>3. When does `takeUntilDestroyed` unsubscribe?</summary>
+<details><summary>4. When does `takeUntilDestroyed` unsubscribe?</summary>
 
 On destroy.
 
@@ -155,7 +163,7 @@ On destroy.
 
 </details>
 
-<details><summary>4. Does a `toObservable` subscriber see every value?</summary>
+<details><summary>5. Does a `toObservable` subscriber see every value?</summary>
 
 No.
 
@@ -163,7 +171,7 @@ No.
 
 </details>
 
-<details><summary>5. Where does a stream error surface?</summary>
+<details><summary>6. Where does a stream error surface?</summary>
 
 On reading the signal.
 
@@ -171,7 +179,7 @@ On reading the signal.
 
 </details>
 
-<details><summary>6. What does `requireSync` demand?</summary>
+<details><summary>7. What does `requireSync` demand?</summary>
 
 A synchronous emission.
 
@@ -179,7 +187,7 @@ A synchronous emission.
 
 </details>
 
-<details><summary>7. What does `abortSignal` do?</summary>
+<details><summary>8. What does `abortSignal` do?</summary>
 
 Signals that the load was cancelled.
 
@@ -187,7 +195,7 @@ Signals that the load was cancelled.
 
 </details>
 
-<details><summary>8. How does `rxResource` differ?</summary>
+<details><summary>9. How does `rxResource` differ?</summary>
 
 Its `stream` returns an `Observable`.
 
@@ -195,7 +203,7 @@ Its `stream` returns an `Observable`.
 
 </details>
 
-<details><summary>9. Where to create a shared signal from a stream?</summary>
+<details><summary>10. Where to create a shared signal from a stream?</summary>
 
 In a service.
 
@@ -214,6 +222,7 @@ In a service.
 
 ## Sources
 
+- [RxJS interop](https://angular.dev/ecosystem/rxjs-interop)
 - [Output interop](https://angular.dev/ecosystem/rxjs-interop/output-interop)
 - [takeUntilDestroyed](https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed)
 - [Resource](https://angular.dev/guide/signals/resource)

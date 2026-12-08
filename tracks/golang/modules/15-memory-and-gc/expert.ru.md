@@ -9,7 +9,7 @@ part: 3
 tags: [golang, memory, garbage-collector, escape-analysis, allocation]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Память и сборщик мусора: экспертная теория
@@ -103,7 +103,15 @@ image released
 
 ## Вопросы с собеседований
 
-<details><summary>1. Всегда ли `new` — это куча?</summary>
+<details><summary>1. Что решает, где живёт значение?</summary>
+
+Escape analysis компилятора.
+
+→ [основы](basics.ru.md#стек-и-куча)
+
+</details>
+
+<details><summary>2. Всегда ли `new` — это куча?</summary>
 
 Нет.
 
@@ -111,7 +119,7 @@ image released
 
 </details>
 
-<details><summary>2. Как уменьшить аллокации при `append`?</summary>
+<details><summary>3. Как уменьшить аллокации при `append`?</summary>
 
 Задать ёмкость через `make`.
 
@@ -119,7 +127,7 @@ image released
 
 </details>
 
-<details><summary>3. Что даёт больший `GOGC`?</summary>
+<details><summary>4. Что даёт больший `GOGC`?</summary>
 
 Реже сборка, больше память.
 
@@ -127,7 +135,7 @@ image released
 
 </details>
 
-<details><summary>4. Жёсткий ли `GOMEMLIMIT`?</summary>
+<details><summary>5. Жёсткий ли `GOMEMLIMIT`?</summary>
 
 Нет, мягкий.
 
@@ -135,7 +143,7 @@ image released
 
 </details>
 
-<details><summary>5. Почему мал подсрез держит много памяти?</summary>
+<details><summary>6. Почему мал подсрез держит много памяти?</summary>
 
 Он ссылается на весь массив.
 
@@ -143,7 +151,7 @@ image released
 
 </details>
 
-<details><summary>6. Можно ли считать `sync.Pool` кэшем?</summary>
+<details><summary>7. Можно ли считать `sync.Pool` кэшем?</summary>
 
 Нет, его опустошает GC.
 
@@ -151,7 +159,7 @@ image released
 
 </details>
 
-<details><summary>7. Перемещает ли GC объекты в куче?</summary>
+<details><summary>8. Перемещает ли GC объекты в куче?</summary>
 
 Нет.
 
@@ -159,7 +167,7 @@ image released
 
 </details>
 
-<details><summary>8. Как растёт стек горутины?</summary>
+<details><summary>9. Как растёт стек горутины?</summary>
 
 Копированием в больший участок.
 
@@ -167,7 +175,7 @@ image released
 
 </details>
 
-<details><summary>9. Когда выполнится очистка `AddCleanup`?</summary>
+<details><summary>10. Когда выполнится очистка `AddCleanup`?</summary>
 
 Неизвестно; после того как объект станет недостижим, если выполнится вовсе.
 
@@ -186,6 +194,7 @@ image released
 
 ## Источники
 
+- [A Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide)
 - [Green Tea GC](https://go.dev/blog/greenteagc)
 - [runtime: environment variables](https://pkg.go.dev/runtime#hdr-Environment_Variables)
 - [runtime/debug](https://pkg.go.dev/runtime/debug#SetMemoryLimit)

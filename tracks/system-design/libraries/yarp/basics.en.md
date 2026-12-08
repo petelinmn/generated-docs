@@ -9,7 +9,7 @@ part: 2
 tags: [yarp, reverse-proxy, api-gateway, load-balancing, aspnet-core]
 versions: "YARP 2.3.0, .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # YARP: basics
@@ -173,6 +173,7 @@ catalog: GET /items/5
 
 ## Sources
 
+- [YARP overview](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/yarp-overview)
 - [YARP configuration files](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/config-files)
 - [Transforms](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/transforms)
 - [Destination health checks](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/dests-health-checks)

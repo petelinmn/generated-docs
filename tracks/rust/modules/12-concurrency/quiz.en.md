@@ -9,7 +9,7 @@ part: 2
 tags: [rust, concurrency, threads, synchronization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 12 · Concurrency
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What happens to `v` after `tx.send(v)`?
+## 1. 🟢 Why does `thread::spawn(|| println!("{v:?}"))` fail for a local `v`?
 
-- A) It is borrowed
-- B) It is moved into the channel
-- C) It is copied
-- D) It stays usable
+- A) `async` is needed
+- B) The thread may outlive `v`
+- C) `Vec` is not `Send`
+- D) `println!` is forbidden in threads
 
 <details><summary>Answer</summary>
 
-**B.** Ownership is transferred.
+**B.** Use `move` or `scope`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A shared counter across `spawn` threads needs:
+## 2. 🟢 What happens to `v` after `tx.send(v)`?
 
-- A) `Box<T>`
-- B) `&mut T`
-- C) `Arc<Mutex<T>>`
-- D) `Rc<RefCell<T>>`
+- A) It stays usable
+- B) It is borrowed
+- C) It is moved into the channel
+- D) It is copied
 
 <details><summary>Answer</summary>
 
-**C.** Ownership plus locking.
+**C.** Ownership is transferred.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `rx.iter()` never ends. A likely cause:
+## 3. 🟢 A shared counter across `spawn` threads needs:
 
-- A) The channel is bounded
-- B) There is no `Mutex`
-- C) `join` was not called
-- D) A `tx` is still alive
+- A) `Rc<RefCell<T>>`
+- B) `Box<T>`
+- C) `&mut T`
+- D) `Arc<Mutex<T>>`
 
 <details><summary>Answer</summary>
 
-**D.** The receiver waits for more.
+**D.** Ownership plus locking.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `rx.iter()` never ends. A likely cause:
+
+- A) A `tx` is still alive
+- B) The channel is bounded
+- C) There is no `Mutex`
+- D) `join` was not called
+
+<details><summary>Answer</summary>
+
+**A.** The receiver waits for more.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 What does `lock()` do after a holder panicked?
+## 5. 🟡 What does `lock()` do after a holder panicked?
 
-- A) Returns `Err` carrying the guard
-- B) Waits forever
-- C) Panics itself
-- D) Resets the data
+- A) Resets the data
+- B) Returns `Err` carrying the guard
+- C) Waits forever
+- D) Panics itself
 
 <details><summary>Answer</summary>
 
-**A.** Poisoning can be bypassed.
+**B.** Poisoning can be bypassed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 In edition 2024 a guard in an `if let` scrutinee is released:
+## 6. 🟡 In edition 2024 a guard in an `if let` scrutinee is released:
 
-- A) Only by hand
-- B) Before the `else` block
-- C) Right after matching
-- D) At the end of the function
+- A) At the end of the function
+- B) Only by hand
+- C) Before the `else` block
+- D) Right after matching
 
 <details><summary>Answer</summary>
 
-**B.** It is still alive in the `then` block.
+**C.** It is still alive in the `then` block.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 A `Cell` shared by reference with scoped threads:
+## 7. 🟡 A `Cell` shared by reference with scoped threads:
 
-- A) A panic
-- B) Works
-- C) Does not compile
-- D) A race
+- A) A race
+- B) A panic
+- C) Works
+- D) Does not compile
 
 <details><summary>Answer</summary>
 
-**C.** `Cell` is not `Sync`.
+**D.** `Cell` is not `Sync`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 Publishing data through a flag needs:
+## 8. 🔴 Publishing data through a flag needs:
 
-- A) Two `Relaxed`
-- B) `Acquire` only
-- C) Nothing
-- D) `Release` and `Acquire`
+- A) `Release` and `Acquire`
+- B) Two `Relaxed`
+- C) `Acquire` only
+- D) Nothing
 
 <details><summary>Answer</summary>
 
-**D.** They create happens-before.
+**A.** They create happens-before.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Can a `MutexGuard` be moved to another thread?
+## 9. 🔴 Can a `MutexGuard` be moved to another thread?
 
-- A) No
-- B) Yes
-- C) Only via `Arc`
-- D) Only in a `scope`
+- A) Only in a `scope`
+- B) No
+- C) Yes
+- D) Only via `Arc`
 
 <details><summary>Answer</summary>
 
-**A.** It is not `Send`.
+**B.** It is not `Send`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 On a mismatch `compare_exchange` returns:
+## 10. 🔴 On a mismatch `compare_exchange` returns:
 
-- A) It panics
-- B) `Err` with the current value
-- C) `Ok` with the old one
-- D) `None`
+- A) `None`
+- B) It panics
+- C) `Err` with the current value
+- D) `Ok` with the old one
 
 <details><summary>Answer</summary>
 
-**B.** The value is unchanged.
+**C.** The value is unchanged.
 → [Expert theory](expert.en.md)
 
 </details>

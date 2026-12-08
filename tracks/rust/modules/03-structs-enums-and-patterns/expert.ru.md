@@ -9,7 +9,7 @@ part: 1
 tags: [rust, struct, enum, pattern-matching, option]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Структуры, перечисления, шаблоны: экспертная теория
@@ -138,7 +138,15 @@ fn main() {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем newtype?</summary>
+<details><summary>1. Чем `self` отличается от `&self`?</summary>
+
+Метод забирает значение.
+
+→ [основы](basics.ru.md#структуры-и-методы)
+
+</details>
+
+<details><summary>2. Зачем newtype?</summary>
 
 Отдельный тип без накладных расходов.
 
@@ -146,7 +154,7 @@ fn main() {
 
 </details>
 
-<details><summary>2. Что значит исчерпывающий `match`?</summary>
+<details><summary>3. Что значит исчерпывающий `match`?</summary>
 
 Все варианты обработаны.
 
@@ -154,7 +162,7 @@ fn main() {
 
 </details>
 
-<details><summary>3. Чем `Option` лучше `null`?</summary>
+<details><summary>4. Чем `Option` лучше `null`?</summary>
 
 Отсутствие видно в типе и требует обработки.
 
@@ -162,7 +170,7 @@ fn main() {
 
 </details>
 
-<details><summary>4. Что делает `@`?</summary>
+<details><summary>5. Что делает `@`?</summary>
 
 Привязывает значение, прошедшее шаблон.
 
@@ -170,7 +178,7 @@ fn main() {
 
 </details>
 
-<details><summary>5. `map` против `and_then`?</summary>
+<details><summary>6. `map` против `and_then`?</summary>
 
 `and_then` для функций, возвращающих `Option`.
 
@@ -178,7 +186,7 @@ fn main() {
 
 </details>
 
-<details><summary>6. Когда `expect` уместен?</summary>
+<details><summary>7. Когда `expect` уместен?</summary>
 
 Когда отсутствие — ошибка программы.
 
@@ -186,7 +194,7 @@ fn main() {
 
 </details>
 
-<details><summary>7. Почему `Option<&T>` не больше `&T`?</summary>
+<details><summary>8. Почему `Option<&T>` не больше `&T`?</summary>
 
 `None` кодируется нулевым адресом.
 
@@ -194,7 +202,7 @@ fn main() {
 
 </details>
 
-<details><summary>8. Можно ли `500 as Status`?</summary>
+<details><summary>9. Можно ли `500 as Status`?</summary>
 
 Нет, нужно своё преобразование.
 
@@ -202,7 +210,7 @@ fn main() {
 
 </details>
 
-<details><summary>9. Зачем `Box` в рекурсивном типе?</summary>
+<details><summary>10. Зачем `Box` в рекурсивном типе?</summary>
 
 Чтобы размер был конечным.
 
@@ -219,6 +227,7 @@ fn main() {
 
 ## Источники
 
+- [The Book: structs](https://doc.rust-lang.org/book/ch05-00-structs.html)
 - [The Book: enums and pattern matching](https://doc.rust-lang.org/book/ch06-00-enums.html)
 - [Reference: patterns](https://doc.rust-lang.org/reference/patterns.html)
 - [std::option](https://doc.rust-lang.org/std/option/)

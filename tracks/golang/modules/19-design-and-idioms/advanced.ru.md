@@ -9,7 +9,7 @@ part: 3
 tags: [golang, project-layout, api-design, dependency-injection, idioms]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 19 · Проектирование и идиомы: продвинутая теория
@@ -253,6 +253,7 @@ close b
 
 ## Источники
 
+- [Organizing a Go module](https://go.dev/doc/modules/layout)
 - [Effective Go](https://go.dev/doc/effective_go)
 - [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments)
 - [Package names](https://go.dev/blog/package-names)

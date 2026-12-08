@@ -9,7 +9,7 @@ part: 1
 tags: [rust, error-handling, result, thiserror, anyhow, panic]
 versions: "Rust 1.100; edition 2024; thiserror 2.0.21; anyhow 1.0.105"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Обработка ошибок: базовая теория
@@ -148,6 +148,7 @@ Error: ParseIntError { kind: InvalidDigit }
 
 ## Источники
 
+- [The Book: error handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
 - [std::result](https://doc.rust-lang.org/std/result/)
 - [std::error::Error](https://doc.rust-lang.org/std/error/trait.Error.html)
 - [std::panic](https://doc.rust-lang.org/std/panic/)

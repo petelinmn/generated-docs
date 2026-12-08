@@ -9,7 +9,7 @@ part: 2
 tags: [docker, dive, image-layers, image-size, optimization]
 versions: "dive 0.13.1 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # dive: expert
@@ -61,7 +61,15 @@ Other flags: `--platform linux/arm64` for a multi-platform image, `--json file` 
 
 ## Interview questions
 
-<details><summary>1. How to keep intermediate files out?</summary>
+<details><summary>1. Does `RUN rm` free space?</summary>
+
+Not for a file from an earlier layer.
+
+→ [basics](basics.en.md#a-wasteful-image)
+
+</details>
+
+<details><summary>2. How to keep intermediate files out?</summary>
 
 Multi-stage or a single instruction.
 
@@ -69,7 +77,7 @@ Multi-stage or a single instruction.
 
 </details>
 
-<details><summary>2. What enables CI mode?</summary>
+<details><summary>3. What enables CI mode?</summary>
 
 `CI=true`.
 
@@ -77,7 +85,7 @@ Multi-stage or a single instruction.
 
 </details>
 
-<details><summary>3. How is a deletion stored in a layer?</summary>
+<details><summary>4. How is a deletion stored in a layer?</summary>
 
 As a `.wh.` marker.
 
@@ -85,7 +93,7 @@ As a `.wh.` marker.
 
 </details>
 
-<details><summary>4. Is deleting a secret in the next instruction safe?</summary>
+<details><summary>5. Is deleting a secret in the next instruction safe?</summary>
 
 No.
 
@@ -93,7 +101,7 @@ No.
 
 </details>
 
-<details><summary>5. What is risky about mounting the socket?</summary>
+<details><summary>6. What is risky about mounting the socket?</summary>
 
 It is nearly root on the host.
 
@@ -113,5 +121,6 @@ It is nearly root on the host.
 
 ## Sources
 
+- [dive README](https://github.com/wagoodman/dive/blob/v0.13.1/README.md)
 - [Image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
 - [OCI image layer changesets](https://github.com/opencontainers/image-spec/blob/main/layer.md)

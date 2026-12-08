@@ -103,7 +103,15 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что станет с `javascript:` в `[href]`?</summary>
+<details><summary>1. Что делает `{{ }}` с тегами?</summary>
+
+Показывает текстом.
+
+→ [основы](basics.ru.md#экранирование-и-очистка)
+
+</details>
+
+<details><summary>2. Что станет с `javascript:` в `[href]`?</summary>
 
 Получит префикс `unsafe:`.
 
@@ -111,7 +119,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>2. Почему строка не годится для `iframe [src]`?</summary>
+<details><summary>3. Почему строка не годится для `iframe [src]`?</summary>
 
 Это адрес ресурса.
 
@@ -119,7 +127,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>3. Защищает ли guard данные?</summary>
+<details><summary>4. Защищает ли guard данные?</summary>
 
 Нет.
 
@@ -127,7 +135,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>4. Когда допустим `bypassSecurityTrust…`?</summary>
+<details><summary>5. Когда допустим `bypassSecurityTrust…`?</summary>
 
 После проверки значения.
 
@@ -135,7 +143,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>5. Очищает ли Angular прямую запись в `innerHTML`?</summary>
+<details><summary>6. Очищает ли Angular прямую запись в `innerHTML`?</summary>
 
 Нет.
 
@@ -143,7 +151,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>6. Какой заголовок отправляет защита CSRF?</summary>
+<details><summary>7. Какой заголовок отправляет защита CSRF?</summary>
 
 `X-XSRF-TOKEN`.
 
@@ -151,7 +159,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>7. Зачем префикс `)]}',`?</summary>
+<details><summary>8. Зачем префикс `)]}',`?</summary>
 
 Против XSSI.
 
@@ -159,7 +167,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>8. Каким должен быть nonce?</summary>
+<details><summary>9. Каким должен быть nonce?</summary>
 
 Новым и непредсказуемым в каждом ответе.
 
@@ -167,7 +175,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 </details>
 
-<details><summary>9. Какая политика Trusted Types нужна всегда?</summary>
+<details><summary>10. Какая политика Trusted Types нужна всегда?</summary>
 
 `angular`.
 
@@ -186,6 +194,7 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 ## Источники
 
+- [Security](https://angular.dev/best-practices/security)
 - [DomSanitizer](https://angular.dev/api/platform-browser/DomSanitizer)
 - [CSP_NONCE](https://angular.dev/api/core/CSP_NONCE)
 - [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)

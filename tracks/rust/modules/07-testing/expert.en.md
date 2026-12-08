@@ -9,7 +9,7 @@ part: 1
 tags: [rust, testing, cargo-test, doctest, clippy]
 versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Testing: expert
@@ -64,7 +64,15 @@ Each integration test file is a separate crate, so many files slow linking; put 
 
 ## Interview questions
 
-<details><summary>1. What does `assert_eq!` print?</summary>
+<details><summary>1. Why `#[cfg(test)]`?</summary>
+
+To keep tests out of normal builds.
+
+→ [basics](basics.en.md#unit-tests)
+
+</details>
+
+<details><summary>2. What does `assert_eq!` print?</summary>
 
 The left and right values.
 
@@ -72,7 +80,7 @@ The left and right values.
 
 </details>
 
-<details><summary>2. Why `expected` on `should_panic`?</summary>
+<details><summary>3. Why `expected` on `should_panic`?</summary>
 
 So an unrelated panic does not pass.
 
@@ -80,7 +88,7 @@ So an unrelated panic does not pass.
 
 </details>
 
-<details><summary>3. What can an integration test see?</summary>
+<details><summary>4. What can an integration test see?</summary>
 
 Only the public API.
 
@@ -88,7 +96,7 @@ Only the public API.
 
 </details>
 
-<details><summary>4. How to fake a dependency?</summary>
+<details><summary>5. How to fake a dependency?</summary>
 
 Implement its trait in the test.
 
@@ -96,7 +104,7 @@ Implement its trait in the test.
 
 </details>
 
-<details><summary>5. What does `-D warnings` do?</summary>
+<details><summary>6. What does `-D warnings` do?</summary>
 
 Turns warnings into errors.
 
@@ -104,7 +112,7 @@ Turns warnings into errors.
 
 </details>
 
-<details><summary>6. Do tests run in parallel?</summary>
+<details><summary>7. Do tests run in parallel?</summary>
 
 Yes, on threads.
 
@@ -112,7 +120,7 @@ Yes, on threads.
 
 </details>
 
-<details><summary>7. How to see a passing test's output?</summary>
+<details><summary>8. How to see a passing test's output?</summary>
 
 `-- --nocapture`.
 
@@ -120,7 +128,7 @@ Yes, on threads.
 
 </details>
 
-<details><summary>8. What is `compile_fail`?</summary>
+<details><summary>9. What is `compile_fail`?</summary>
 
 The example must not compile.
 
@@ -128,7 +136,7 @@ The example must not compile.
 
 </details>
 
-<details><summary>9. What finds undefined behaviour?</summary>
+<details><summary>10. What finds undefined behaviour?</summary>
 
 Miri.
 
@@ -148,6 +156,7 @@ Miri.
 
 ## Sources
 
+- [The Book: testing](https://doc.rust-lang.org/book/ch11-00-testing.html)
 - [cargo test](https://doc.rust-lang.org/cargo/commands/cargo-test.html)
 - [rustc: tests](https://doc.rust-lang.org/rustc/tests/index.html)
 - [rustdoc: documentation tests](https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html)

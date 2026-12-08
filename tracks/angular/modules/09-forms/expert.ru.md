@@ -9,7 +9,7 @@ part: 2
 tags: [angular, forms, validation, signals]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Формы: экспертная теория
@@ -126,7 +126,15 @@ Bob
 
 ## Вопросы с собеседований
 
-<details><summary>1. Где хранятся данные Signal Forms?</summary>
+<details><summary>1. Какая директива связывает поле в Signal Forms?</summary>
+
+`[formField]`.
+
+→ [основы](basics.ru.md#signal-forms)
+
+</details>
+
+<details><summary>2. Где хранятся данные Signal Forms?</summary>
 
 В вашем сигнале.
 
@@ -134,7 +142,7 @@ Bob
 
 </details>
 
-<details><summary>2. Что импортировать для `formGroup`?</summary>
+<details><summary>3. Что импортировать для `formGroup`?</summary>
 
 `ReactiveFormsModule`.
 
@@ -142,7 +150,7 @@ Bob
 
 </details>
 
-<details><summary>3. Какой модуль даёт `ngModel`?</summary>
+<details><summary>4. Какой модуль даёт `ngModel`?</summary>
 
 `FormsModule`.
 
@@ -150,7 +158,7 @@ Bob
 
 </details>
 
-<details><summary>4. Как повесить ошибку на другое поле?</summary>
+<details><summary>5. Как повесить ошибку на другое поле?</summary>
 
 `validateTree` с `fieldTree`.
 
@@ -158,7 +166,7 @@ Bob
 
 </details>
 
-<details><summary>5. Когда уходит асинхронный запрос?</summary>
+<details><summary>6. Когда уходит асинхронный запрос?</summary>
 
 После синхронных правил.
 
@@ -166,7 +174,7 @@ Bob
 
 </details>
 
-<details><summary>6. Что вернёт `submit` невалидной формы?</summary>
+<details><summary>7. Что вернёт `submit` невалидной формы?</summary>
 
 `false`.
 
@@ -174,7 +182,7 @@ Bob
 
 </details>
 
-<details><summary>7. Что даёт `nonNullable`?</summary>
+<details><summary>8. Что даёт `nonNullable`?</summary>
 
 `reset` к начальному значению.
 
@@ -182,7 +190,7 @@ Bob
 
 </details>
 
-<details><summary>8. Где проверять совпадение паролей в реактивной форме?</summary>
+<details><summary>9. Где проверять совпадение паролей в реактивной форме?</summary>
 
 Валидатором группы.
 
@@ -190,7 +198,7 @@ Bob
 
 </details>
 
-<details><summary>9. Что делает `emitEvent: false`?</summary>
+<details><summary>10. Что делает `emitEvent: false`?</summary>
 
 Не уведомляет подписчиков.
 
@@ -208,6 +216,7 @@ Bob
 
 ## Источники
 
+- [Forms overview](https://angular.dev/guide/forms)
 - [Signal Forms](https://angular.dev/guide/forms/signals/overview)
 - [Signal Forms validation](https://angular.dev/guide/forms/signals/validation)
 - [Reactive forms](https://angular.dev/guide/forms/reactive-forms)

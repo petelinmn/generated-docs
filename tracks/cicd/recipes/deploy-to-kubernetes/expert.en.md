@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, deployment, kubernetes, kustomize, rollback, github-actions]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Deploying to Kubernetes: expert
@@ -199,7 +199,15 @@ jobs:
 
 ## Interview questions
 
-<details><summary>1. What does `kubectl diff` exit code 1 mean?</summary>
+<details><summary>1. What is wrong with `apply` alone?</summary>
+
+You do not learn whether the version came up.
+
+→ [basics](basics.en.md#the-first-rollout)
+
+</details>
+
+<details><summary>2. What does `kubectl diff` exit code 1 mean?</summary>
 
 There are differences.
 
@@ -207,7 +215,7 @@ There are differences.
 
 </details>
 
-<details><summary>2. What happens to old pods on failure?</summary>
+<details><summary>3. What happens to old pods on failure?</summary>
 
 They keep serving with `maxUnavailable: 0`.
 
@@ -215,7 +223,7 @@ They keep serving with `maxUnavailable: 0`.
 
 </details>
 
-<details><summary>3. Is `rollout undo` enough?</summary>
+<details><summary>4. Is `rollout undo` enough?</summary>
 
 No, revert git as well.
 
@@ -223,7 +231,7 @@ No, revert git as well.
 
 </details>
 
-<details><summary>4. Why is the right to change Deployments powerful?</summary>
+<details><summary>5. Why is the right to change Deployments powerful?</summary>
 
 Any secret of the namespace can be mounted.
 
@@ -231,7 +239,7 @@ Any secret of the namespace can be mounted.
 
 </details>
 
-<details><summary>5. What is not rolled back with a Deployment?</summary>
+<details><summary>6. What is not rolled back with a Deployment?</summary>
 
 Database migrations.
 
@@ -239,7 +247,7 @@ Database migrations.
 
 </details>
 
-<details><summary>6. Same tag, new content — is there a rollout?</summary>
+<details><summary>7. Same tag, new content — is there a rollout?</summary>
 
 No.
 
@@ -260,6 +268,7 @@ No.
 
 ## Sources
 
+- [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 - [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
 - [kubectl diff](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/)
 - [Using RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)

@@ -9,7 +9,7 @@ part: 2
 tags: [containers, container-registry, container-apps, aks, health-checks]
 versions: "Azure Container Registry; Azure Container Apps; AKS; Docker; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Контейнеры в Azure: продвинутая теория
@@ -105,6 +105,7 @@ started: live 200, ready 200
 
 ## Источники
 
+- [Registry SKUs](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-skus)
 - [ACR Tasks](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview)
 - [Container Apps revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions)
 - [Container options comparison](https://learn.microsoft.com/en-us/azure/container-apps/compare-options)

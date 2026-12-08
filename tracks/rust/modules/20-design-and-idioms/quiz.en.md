@@ -9,7 +9,7 @@ part: 3
 tags: [rust, api-design, idioms, semver, builder]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 20 · Design and idioms
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 For a conversion that may fail:
+## 1. 🟢 The best parameter type for reading a list of numbers:
 
-- A) `AsRef`
-- B) `TryFrom`
-- C) `From`
-- D) `Into`
+- A) `&mut Vec<u32>`
+- B) `&[u32]`
+- C) `&Vec<u32>`
+- D) `Vec<u32>`
 
 <details><summary>Answer</summary>
 
-**B.** `From` must not fail.
+**B.** Accepts any slice.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The field is private. Writing `Percent(200)` outside the module:
+## 2. 🟢 For a conversion that may fail:
 
-- A) Returns `None`
-- B) Works
-- C) Does not compile
-- D) Panics
+- A) `Into`
+- B) `AsRef`
+- C) `TryFrom`
+- D) `From`
 
 <details><summary>Answer</summary>
 
-**C.** The tuple constructor is private.
+**C.** `From` must not fail.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 A variant is added to a public `enum` without `non_exhaustive`:
+## 3. 🟢 The field is private. Writing `Percent(200)` outside the module:
 
-- A) A minor change
-- B) A patch change
-- C) Invisible to users
-- D) It is a major change
+- A) Panics
+- B) Returns `None`
+- C) Works
+- D) Does not compile
 
 <details><summary>Answer</summary>
 
-**D.** Exhaustive matches break.
+**D.** The tuple constructor is private.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 A variant is added to a public `enum` without `non_exhaustive`:
+
+- A) It is a major change
+- B) A minor change
+- C) A patch change
+- D) Invisible to users
+
+<details><summary>Answer</summary>
+
+**A.** Exhaustive matches break.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `non_exhaustive` affects `match`:
+## 5. 🟡 `non_exhaustive` affects `match`:
 
-- A) Only in other crates
-- B) Everywhere
-- C) Only in tests
-- D) Nowhere
+- A) Nowhere
+- B) Only in other crates
+- C) Everywhere
+- D) Only in tests
 
 <details><summary>Answer</summary>
 
-**A.** Inside the crate all variants are known.
+**B.** Inside the crate all variants are known.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `let _ = Guard::new();`:
+## 6. 🟡 `let _ = Guard::new();`:
 
-- A) It leaks
-- B) The guard is dropped at once
-- C) It lives to the end of the block
-- D) It is never created
+- A) It is never created
+- B) It leaks
+- C) The guard is dropped at once
+- D) It lives to the end of the block
 
 <details><summary>Answer</summary>
 
-**B.** Name it `_guard`.
+**C.** Name it `_guard`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Crate versions `0.2.0` and `0.3.0` for Cargo are:
+## 7. 🟡 Crate versions `0.2.0` and `0.3.0` for Cargo are:
 
-- A) The same
-- B) The higher one always wins
-- C) Incompatible
-- D) Compatible
+- A) Compatible
+- B) The same
+- C) The higher one always wins
+- D) Incompatible
 
 <details><summary>Answer</summary>
 
-**C.** The leftmost non-zero part differs.
+**D.** The leftmost non-zero part differs.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 Adding a defaulted trait item is:
+## 8. 🔴 Adding a defaulted trait item is:
 
-- A) Always safe
-- B) Always major
-- C) Impossible
-- D) Possibly breaking
+- A) Possibly breaking
+- B) Always safe
+- C) Always major
+- D) Impossible
 
 <details><summary>Answer</summary>
 
-**D.** A name may become ambiguous.
+**A.** A name may become ambiguous.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 A third-party type in your public signature:
+## 9. 🔴 A third-party type in your public signature:
 
-- A) Ties your compatibility to its major
-- B) Changes nothing
-- C) Is forbidden
-- D) Is copied into your crate
+- A) Is copied into your crate
+- B) Ties your compatibility to its major
+- C) Changes nothing
+- D) Is forbidden
 
 <details><summary>Answer</summary>
 
-**A.** It is part of your API.
+**B.** It is part of your API.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Why is `store.record()` rejected inside a loop over `store.items()`?
+## 10. 🔴 Why is `store.record()` rejected inside a loop over `store.items()`?
 
-- A) It is a thread race
-- B) `items()` borrows the whole struct
-- C) A `Vec` cannot be read
-- D) `record` consumes `store`
+- A) `record` consumes `store`
+- B) It is a thread race
+- C) `items()` borrows the whole struct
+- D) A `Vec` cannot be read
 
 <details><summary>Answer</summary>
 
-**B.** A `&self` signature says nothing about fields.
+**C.** A `&self` signature says nothing about fields.
 → [Expert theory](expert.en.md)
 
 </details>

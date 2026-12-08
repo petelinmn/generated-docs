@@ -9,7 +9,7 @@ part: 1
 tags: [golang, slices, maps, strings, runes]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Slices, maps and strings: expert
@@ -78,7 +78,15 @@ When removing from a slice of pointers, `slices.Delete` zeroes the freed tail, w
 
 ## Interview questions
 
-<details><summary>1. How to tell a missing key from a zero value?</summary>
+<details><summary>1. Array versus slice?</summary>
+
+An array's length is part of its type and it is copied whole; a slice refers to an array.
+
+→ [basics](basics.en.md#arrays-and-slices)
+
+</details>
+
+<details><summary>2. How to tell a missing key from a zero value?</summary>
 
 `v, ok := m[k]`.
 
@@ -86,7 +94,7 @@ When removing from a slice of pointers, `slices.Delete` zeroes the freed tail, w
 
 </details>
 
-<details><summary>2. What does `len` return for a string?</summary>
+<details><summary>3. What does `len` return for a string?</summary>
 
 The number of bytes.
 
@@ -94,7 +102,7 @@ The number of bytes.
 
 </details>
 
-<details><summary>3. Why can `append` change another slice?</summary>
+<details><summary>4. Why can `append` change another slice?</summary>
 
 They share an array while capacity lasts.
 
@@ -102,7 +110,7 @@ They share an array while capacity lasts.
 
 </details>
 
-<details><summary>4. Why must a function that appends return the slice?</summary>
+<details><summary>5. Why must a function that appends return the slice?</summary>
 
 The header is passed by value.
 
@@ -110,7 +118,7 @@ The header is passed by value.
 
 </details>
 
-<details><summary>5. What happens on a write to a `nil` map?</summary>
+<details><summary>6. What happens on a write to a `nil` map?</summary>
 
 A panic.
 
@@ -118,7 +126,7 @@ A panic.
 
 </details>
 
-<details><summary>6. Is map iteration order defined?</summary>
+<details><summary>7. Is map iteration order defined?</summary>
 
 No.
 
@@ -126,7 +134,7 @@ No.
 
 </details>
 
-<details><summary>7. Why pass a capacity to `make`?</summary>
+<details><summary>8. Why pass a capacity to `make`?</summary>
 
 Fewer allocations and copies.
 
@@ -134,7 +142,7 @@ Fewer allocations and copies.
 
 </details>
 
-<details><summary>8. Does a substring copy bytes?</summary>
+<details><summary>9. Does a substring copy bytes?</summary>
 
 No, it refers to the same ones.
 
@@ -142,7 +150,7 @@ No, it refers to the same ones.
 
 </details>
 
-<details><summary>9. How does a subslice leak memory?</summary>
+<details><summary>10. How does a subslice leak memory?</summary>
 
 It keeps the whole array alive.
 
@@ -161,6 +169,7 @@ It keeps the whole array alive.
 
 ## Sources
 
+- [Go slices: usage and internals](https://go.dev/blog/slices-intro)
 - [Slice types](https://go.dev/ref/spec#Slice_types)
 - [Map types](https://go.dev/ref/spec#Map_types)
 - [Strings, bytes, runes](https://go.dev/blog/strings)

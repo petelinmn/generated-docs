@@ -9,7 +9,7 @@ part: 3
 tags: [orleans, actor-model, virtual-actors, distributed-systems, concurrency]
 versions: "Orleans 10.4.2, .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Orleans: expert
@@ -142,7 +142,15 @@ The grain directory remembers where an activation lives. The default directory i
 
 ## Interview questions
 
-<details><summary>1. Why `[Id(n)]`?</summary>
+<details><summary>1. When is a grain activated?</summary>
+
+On the first call, not at `GetGrain`.
+
+→ [basics](basics.en.md#the-first-grain)
+
+</details>
+
+<details><summary>2. Why `[Id(n)]`?</summary>
 
 A stable member number for serialization and type evolution.
 
@@ -150,7 +158,7 @@ A stable member number for serialization and type evolution.
 
 </details>
 
-<details><summary>2. What survives deactivation?</summary>
+<details><summary>3. What survives deactivation?</summary>
 
 Only what was written to storage.
 
@@ -158,7 +166,7 @@ Only what was written to storage.
 
 </details>
 
-<details><summary>3. Is `lock` needed in a normal grain?</summary>
+<details><summary>4. Is `lock` needed in a normal grain?</summary>
 
 No: requests run one at a time.
 
@@ -166,7 +174,7 @@ No: requests run one at a time.
 
 </details>
 
-<details><summary>4. Why does `a → b → a` hang?</summary>
+<details><summary>5. Why does `a → b → a` hang?</summary>
 
 `a` is busy waiting for `b`.
 
@@ -174,7 +182,7 @@ No: requests run one at a time.
 
 </details>
 
-<details><summary>5. How does a reminder differ from a timer?</summary>
+<details><summary>6. How does a reminder differ from a timer?</summary>
 
 It is durable and reactivates the grain.
 
@@ -182,7 +190,7 @@ It is durable and reactivates the grain.
 
 </details>
 
-<details><summary>6. Is a single activation guaranteed?</summary>
+<details><summary>7. Is a single activation guaranteed?</summary>
 
 No, duplicates are possible during instability.
 
@@ -190,7 +198,7 @@ No, duplicates are possible during instability.
 
 </details>
 
-<details><summary>7. Why is one global grain bad?</summary>
+<details><summary>8. Why is one global grain bad?</summary>
 
 It processes everything sequentially.
 
@@ -198,7 +206,7 @@ It processes everything sequentially.
 
 </details>
 
-<details><summary>8. What happens to an activation when a method throws?</summary>
+<details><summary>9. What happens to an activation when a method throws?</summary>
 
 It stays, including the changed state.
 
@@ -206,7 +214,7 @@ It stays, including the changed state.
 
 </details>
 
-<details><summary>9. What does `[StatelessWorker]` do?</summary>
+<details><summary>10. What does `[StatelessWorker]` do?</summary>
 
 Allows several activations per key.
 
@@ -214,7 +222,7 @@ Allows several activations per key.
 
 </details>
 
-<details><summary>10. Does a call timeout cancel the grain's work?</summary>
+<details><summary>11. Does a call timeout cancel the grain's work?</summary>
 
 No.
 
@@ -222,7 +230,7 @@ No.
 
 </details>
 
-<details><summary>11. Why no `.Result` in a grain?</summary>
+<details><summary>12. Why no `.Result` in a grain?</summary>
 
 It blocks a silo thread.
 
@@ -244,6 +252,7 @@ It blocks a silo thread.
 
 ## Sources
 
+- [Orleans overview](https://learn.microsoft.com/en-us/dotnet/orleans/overview)
 - [Request scheduling](https://learn.microsoft.com/en-us/dotnet/orleans/grains/request-scheduling)
 - [Grain persistence](https://learn.microsoft.com/en-us/dotnet/orleans/grains/grain-persistence)
 - [Timers and reminders](https://learn.microsoft.com/en-us/dotnet/orleans/grains/timers-and-reminders)

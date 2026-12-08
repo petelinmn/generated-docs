@@ -9,7 +9,7 @@ part: 1
 tags: [angular, routing, lazy-loading, route-guards]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 07 · Routing
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Where is the route component shown?
+## 1. 🟢 Routes `:id` then `new`. `/products/new` shows:
 
-- A) `<ng-template>`
-- B) `<router-outlet>`
-- C) `<ng-content>`
-- D) Directly in `<body>`
+- A) Both
+- B) The `:id` page
+- C) The `new` page
+- D) An error
 
 <details><summary>Answer</summary>
 
-**B.** The outlet.
+**B.** First match wins.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The type of an `:id` input:
+## 2. 🟢 Where is the route component shown?
 
-- A) Whatever `input<number>` declares
-- B) An object
-- C) A string
-- D) A number
+- A) Directly in `<body>`
+- B) `<ng-template>`
+- C) `<router-outlet>`
+- D) `<ng-content>`
 
 <details><summary>Answer</summary>
 
-**C.** A URL is text; convert with `numberAttribute`.
+**C.** The outlet.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 An in-app link without reload:
+## 3. 🟢 The type of an `:id` input:
 
-- A) `href`
-- B) `window.location`
-- C) `src`
-- D) `routerLink`
+- A) A number
+- B) Whatever `input<number>` declares
+- C) An object
+- D) A string
 
 <details><summary>Answer</summary>
 
-**D.** Handled by the router.
+**D.** A URL is text; convert with `numberAttribute`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 `canMatch` returned `false` and a second route has the same path:
+## 4. 🟢 An in-app link without reload:
 
-- A) The second one opens
-- B) Navigation is cancelled
-- C) An error
-- D) The first one opens
+- A) `routerLink`
+- B) `href`
+- C) `window.location`
+- D) `src`
 
 <details><summary>Answer</summary>
 
-**A.** The route is skipped.
+**A.** Handled by the router.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 `canMatch` returned `false` and a second route has the same path:
+
+- A) The first one opens
+- B) The second one opens
+- C) Navigation is cancelled
+- D) An error
+
+<details><summary>Answer</summary>
+
+**B.** The route is skipped.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Does `canActivate` protect data?
+## 6. 🟡 Does `canActivate` protect data?
 
-- A) Only with lazy loading
-- B) No, it is UI only
-- C) Yes
-- D) Only in production
+- A) Only in production
+- B) Only with lazy loading
+- C) No, it is UI only
+- D) Yes
 
 <details><summary>Answer</summary>
 
-**B.** The client can be modified.
+**C.** The client can be modified.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 A resolver throws without handling:
+## 7. 🟡 A resolver throws without handling:
 
-- A) It is retried
-- B) `**` opens
-- C) Navigation fails
-- D) The component gets `undefined`
+- A) The component gets `undefined`
+- B) It is retried
+- C) `**` opens
+- D) Navigation fails
 
 <details><summary>Answer</summary>
 
-**C.** `NavigationError`.
+**D.** `NavigationError`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 Going `/users/1` → `/users/2`, the component is:
+## 8. 🔴 Going `/users/1` → `/users/2`, the component is:
 
-- A) Recreated
-- B) Duplicated
-- C) Destroyed
-- D) Reused
+- A) Reused
+- B) Recreated
+- C) Duplicated
+- D) Destroyed
 
 <details><summary>Answer</summary>
 
-**D.** The same route.
+**A.** The same route.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 What does `loadChildren` do?
+## 9. 🔴 What does `loadChildren` do?
 
-- A) Lazily loads a set of routes
-- B) Loads data
-- C) Creates child components
-- D) Checks permissions
+- A) Checks permissions
+- B) Lazily loads a set of routes
+- C) Loads data
+- D) Creates child components
 
 <details><summary>Answer</summary>
 
-**A.** A separate chunk.
+**B.** A separate chunk.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Route `providers` are visible to:
+## 10. 🔴 Route `providers` are visible to:
 
-- A) Guards only
-- B) This route and its children
-- C) The whole application
-- D) Sibling routes
+- A) Sibling routes
+- B) Guards only
+- C) This route and its children
+- D) The whole application
 
 <details><summary>Answer</summary>
 
-**B.** Its own environment injector.
+**C.** Its own environment injector.
 → [Expert theory](expert.en.md)
 
 </details>

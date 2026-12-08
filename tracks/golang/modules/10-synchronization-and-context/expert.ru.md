@@ -9,7 +9,7 @@ part: 2
 tags: [golang, mutex, atomic, context, synchronization]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Синхронизация и context: экспертная теория
@@ -100,7 +100,15 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 ## Вопросы с собеседований
 
-<details><summary>1. Реентерабелен ли `sync.Mutex`?</summary>
+<details><summary>1. Что такое гонка данных?</summary>
+
+Неупорядоченный доступ, где есть запись.
+
+→ [основы](basics.ru.md#гонка-данных)
+
+</details>
+
+<details><summary>2. Реентерабелен ли `sync.Mutex`?</summary>
 
 Нет.
 
@@ -108,7 +116,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>2. Зачем `defer cancel()`?</summary>
+<details><summary>3. Зачем `defer cancel()`?</summary>
 
 Освобождает ресурсы контекста.
 
@@ -116,7 +124,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>3. Отменяет ли отмена дочернего родительский?</summary>
+<details><summary>4. Отменяет ли отмена дочернего родительский?</summary>
 
 Нет.
 
@@ -124,7 +132,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>4. Что класть в значения контекста?</summary>
+<details><summary>5. Что класть в значения контекста?</summary>
 
 Данные запроса.
 
@@ -132,7 +140,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>5. Когда мало атомика?</summary>
+<details><summary>6. Когда мало атомика?</summary>
 
 Когда инвариант связывает несколько значений.
 
@@ -140,7 +148,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>6. Что делает `errgroup.WithContext`?</summary>
+<details><summary>7. Что делает `errgroup.WithContext`?</summary>
 
 Отменяет контекст при первой ошибке.
 
@@ -148,7 +156,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>7. Можно ли повысить `RLock` до `Lock`?</summary>
+<details><summary>8. Можно ли повысить `RLock` до `Lock`?</summary>
 
 Нет.
 
@@ -156,7 +164,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>8. Почему структуру с мьютексом не копируют?</summary>
+<details><summary>9. Почему структуру с мьютексом не копируют?</summary>
 
 Копия имеет отдельный мьютекс и состояние.
 
@@ -164,7 +172,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 </details>
 
-<details><summary>9. Для чего `sync.Pool`?</summary>
+<details><summary>10. Для чего `sync.Pool`?</summary>
 
 Переиспользование временных объектов.
 
@@ -184,6 +192,7 @@ main.go:10:9: Value passes lock by value: learn.Counter contains sync.Mutex
 
 ## Источники
 
+- [sync package](https://pkg.go.dev/sync)
 - [sync/atomic](https://pkg.go.dev/sync/atomic)
 - [context package](https://pkg.go.dev/context)
 - [Context blog](https://go.dev/blog/context)

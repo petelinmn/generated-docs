@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, kubernetes, strimzi, operator, statefulset]
 versions: "Apache Kafka 4.3.1; Strimzi 1.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Kafka в Kubernetes: продвинутая теория
@@ -98,6 +98,7 @@ $ kafka-topics.sh --bootstrap-server localhost:9092 --describe --under-min-isr-p
 
 ## Источники
 
+- [Strimzi supported versions](https://strimzi.io/downloads/)
 - [Strimzi quickstart](https://strimzi.io/quickstarts/)
 - [Persistent cluster example 1.3.1](https://github.com/strimzi/strimzi-kafka-operator/blob/1.3.1/examples/kafka/kafka-persistent.yaml)
 - [Deploying and managing Strimzi](https://strimzi.io/docs/operators/latest/deploying)

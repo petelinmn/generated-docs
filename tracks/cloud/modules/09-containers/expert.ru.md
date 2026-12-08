@@ -9,7 +9,7 @@ part: 2
 tags: [containers, container-registry, container-apps, aks, health-checks]
 versions: "Azure Container Registry; Azure Container Apps; AKS; Docker; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Контейнеры в Azure: экспертная теория
@@ -72,7 +72,15 @@ spec:
 
 ## Вопросы с собеседований
 
-<details><summary>1. Можно ли собрать образ без локального Docker?</summary>
+<details><summary>1. Чем тег отличается от digest?</summary>
+
+Тег можно переназначить, digest определяется содержимым.
+
+→ [основы](basics.ru.md#теги-и-digest)
+
+</details>
+
+<details><summary>2. Можно ли собрать образ без локального Docker?</summary>
 
 Да, `az acr build`.
 
@@ -80,7 +88,7 @@ spec:
 
 </details>
 
-<details><summary>2. Когда AKS, а не Container Apps?</summary>
+<details><summary>3. Когда AKS, а не Container Apps?</summary>
 
 Когда нужен Kubernetes API.
 
@@ -88,7 +96,7 @@ spec:
 
 </details>
 
-<details><summary>3. Что создаёт новую ревизию?</summary>
+<details><summary>4. Что создаёт новую ревизию?</summary>
 
 Изменение шаблона приложения.
 
@@ -96,7 +104,7 @@ spec:
 
 </details>
 
-<details><summary>4. Что происходит при неудачном обновлении в Single?</summary>
+<details><summary>5. Что происходит при неудачном обновлении в Single?</summary>
 
 Трафик остаётся на старой ревизии.
 
@@ -104,7 +112,7 @@ spec:
 
 </details>
 
-<details><summary>5. Почему не проверять базу в liveness?</summary>
+<details><summary>6. Почему не проверять базу в liveness?</summary>
 
 Сбой базы перезапустит всё.
 
@@ -112,7 +120,7 @@ spec:
 
 </details>
 
-<details><summary>6. Что делает неудачная readiness?</summary>
+<details><summary>7. Что делает неудачная readiness?</summary>
 
 Убирает из балансировки.
 
@@ -120,7 +128,7 @@ spec:
 
 </details>
 
-<details><summary>7. Кто управляет control plane AKS?</summary>
+<details><summary>8. Кто управляет control plane AKS?</summary>
 
 Azure.
 
@@ -128,7 +136,7 @@ Azure.
 
 </details>
 
-<details><summary>8. Как под получает доступ к Azure без секрета?</summary>
+<details><summary>9. Как под получает доступ к Azure без секрета?</summary>
 
 Workload identity с федерацией.
 
@@ -136,7 +144,7 @@ Workload identity с федерацией.
 
 </details>
 
-<details><summary>9. Что значит «собрать один раз»?</summary>
+<details><summary>10. Что значит «собрать один раз»?</summary>
 
 Продвигать тот же digest по средам.
 
@@ -156,6 +164,7 @@ Workload identity с федерацией.
 
 ## Источники
 
+- [Registry SKUs](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-skus)
 - [ACR Tasks](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview)
 - [Container Apps revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions)
 - [Container options comparison](https://learn.microsoft.com/en-us/azure/container-apps/compare-options)

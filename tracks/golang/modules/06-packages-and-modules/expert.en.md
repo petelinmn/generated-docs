@@ -9,7 +9,7 @@ part: 1
 tags: [golang, packages, modules, versioning, workspaces]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Packages and modules: expert
@@ -80,7 +80,15 @@ module: learn built with go1.27.0
 
 ## Interview questions
 
-<details><summary>1. What is the initialization order?</summary>
+<details><summary>1. Package versus module?</summary>
+
+A folder of code versus a versioned tree of packages.
+
+→ [basics](basics.en.md#packages)
+
+</details>
+
+<details><summary>2. What is the initialization order?</summary>
 
 Imports, variables, `init`, then `main`.
 
@@ -88,7 +96,7 @@ Imports, variables, `init`, then `main`.
 
 </details>
 
-<details><summary>2. What is in `go.sum`?</summary>
+<details><summary>3. What is in `go.sum`?</summary>
 
 Module checksums.
 
@@ -96,7 +104,7 @@ Module checksums.
 
 </details>
 
-<details><summary>3. Who can import `a/internal/x`?</summary>
+<details><summary>4. Who can import `a/internal/x`?</summary>
 
 Packages under `a/`.
 
@@ -104,7 +112,7 @@ Packages under `a/`.
 
 </details>
 
-<details><summary>4. How to break an import cycle?</summary>
+<details><summary>5. How to break an import cycle?</summary>
 
 A third package or a consumer-side interface.
 
@@ -112,7 +120,7 @@ A third package or a consumer-side interface.
 
 </details>
 
-<details><summary>5. What is minimal version selection?</summary>
+<details><summary>6. What is minimal version selection?</summary>
 
 The highest required version is taken.
 
@@ -120,7 +128,7 @@ The highest required version is taken.
 
 </details>
 
-<details><summary>6. What changes in the path for v2?</summary>
+<details><summary>7. What changes in the path for v2?</summary>
 
 `/v2` is appended.
 
@@ -128,7 +136,7 @@ The highest required version is taken.
 
 </details>
 
-<details><summary>7. Do dependents see your `replace`?</summary>
+<details><summary>8. Do dependents see your `replace`?</summary>
 
 No.
 
@@ -136,7 +144,7 @@ No.
 
 </details>
 
-<details><summary>8. What is `GOPRIVATE` for?</summary>
+<details><summary>9. What is `GOPRIVATE` for?</summary>
 
 Private modules bypassing proxy and sumdb.
 
@@ -144,7 +152,7 @@ Private modules bypassing proxy and sumdb.
 
 </details>
 
-<details><summary>9. How to set a version at build time?</summary>
+<details><summary>10. How to set a version at build time?</summary>
 
 `-ldflags "-X main.version=..."`.
 
@@ -163,6 +171,7 @@ Private modules bypassing proxy and sumdb.
 
 ## Sources
 
+- [Modules reference](https://go.dev/ref/mod)
 - [go.mod reference](https://go.dev/doc/modules/gomod-ref)
 - [Managing dependencies](https://go.dev/doc/modules/managing-dependencies)
 - [Workspaces tutorial](https://go.dev/doc/tutorial/workspaces)

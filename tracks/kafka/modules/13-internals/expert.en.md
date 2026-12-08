@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, log-segment, kraft, page-cache, log-compaction]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Internals: expert
@@ -71,7 +71,15 @@ Network threads (`num.network.threads`) put requests into a queue, I/O threads (
 
 ## Interview questions
 
-<details><summary>1. What is on disk: messages or batches?</summary>
+<details><summary>1. What does a segment file name mean?</summary>
+
+Its first offset.
+
+→ [basics](basics.en.md#a-partition-on-disk)
+
+</details>
+
+<details><summary>2. What is on disk: messages or batches?</summary>
 
 Batches.
 
@@ -79,7 +87,7 @@ Batches.
 
 </details>
 
-<details><summary>2. Why is the index sparse?</summary>
+<details><summary>3. Why is the index sparse?</summary>
 
 Less memory, and a short scan is cheap.
 
@@ -87,7 +95,7 @@ Less memory, and a short scan is cheap.
 
 </details>
 
-<details><summary>3. Why does data outlive retention?</summary>
+<details><summary>4. Why does data outlive retention?</summary>
 
 Only whole closed segments are deleted.
 
@@ -95,7 +103,7 @@ Only whole closed segments are deleted.
 
 </details>
 
-<details><summary>4. Are offsets consecutive after compaction?</summary>
+<details><summary>5. Are offsets consecutive after compaction?</summary>
 
 No.
 
@@ -103,7 +111,7 @@ No.
 
 </details>
 
-<details><summary>5. Where are group positions stored?</summary>
+<details><summary>6. Where are group positions stored?</summary>
 
 In `__consumer_offsets`.
 
@@ -111,7 +119,7 @@ In `__consumer_offsets`.
 
 </details>
 
-<details><summary>6. How many controllers survive losing one?</summary>
+<details><summary>7. How many controllers survive losing one?</summary>
 
 Three.
 
@@ -119,7 +127,7 @@ Three.
 
 </details>
 
-<details><summary>7. Why leader epochs?</summary>
+<details><summary>8. Why leader epochs?</summary>
 
 To truncate a diverged log correctly.
 
@@ -127,7 +135,7 @@ To truncate a diverged log correctly.
 
 </details>
 
-<details><summary>8. Why does a big heap not help?</summary>
+<details><summary>9. Why does a big heap not help?</summary>
 
 Data lives in the page cache.
 
@@ -135,7 +143,7 @@ Data lives in the page cache.
 
 </details>
 
-<details><summary>9. What disables zero-copy?</summary>
+<details><summary>10. What disables zero-copy?</summary>
 
 TLS.
 
@@ -155,6 +163,7 @@ TLS.
 
 ## Sources
 
+- [Log implementation](https://kafka.apache.org/43/documentation/#log)
 - [Design: persistence and efficiency](https://kafka.apache.org/43/documentation/#design)
 - [KRaft operations](https://kafka.apache.org/43/documentation/#kraft)
 - [Topic configs](https://kafka.apache.org/43/documentation/#topicconfigs)

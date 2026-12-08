@@ -165,7 +165,15 @@ console.log(html(await render(Page)));
 
 ## Interview questions
 
-<details><summary>1. How to listen to an output of a created component?</summary>
+<details><summary>1. How to show a component whose class is in a variable?</summary>
+
+`NgComponentOutlet`.
+
+→ [basics](basics.en.md#ngcomponentoutlet)
+
+</details>
+
+<details><summary>2. How to listen to an output of a created component?</summary>
 
 `outputBinding`.
 
@@ -173,7 +181,7 @@ console.log(html(await render(Page)));
 
 </details>
 
-<details><summary>2. What is `$implicit`?</summary>
+<details><summary>3. What is `$implicit`?</summary>
 
 The value for a bare `let-x`.
 
@@ -181,7 +189,7 @@ The value for a bare `let-x`.
 
 </details>
 
-<details><summary>3. Why `attachView`?</summary>
+<details><summary>4. Why `attachView`?</summary>
 
 So the component is checked.
 
@@ -189,7 +197,7 @@ So the component is checked.
 
 </details>
 
-<details><summary>4. How to add a directive at creation?</summary>
+<details><summary>5. How to add a directive at creation?</summary>
 
 With the `directives` option.
 
@@ -197,7 +205,7 @@ With the `directives` option.
 
 </details>
 
-<details><summary>5. How to give each instance its own value?</summary>
+<details><summary>6. How to give each instance its own value?</summary>
 
 With its own `Injector`.
 
@@ -205,7 +213,7 @@ With its own `Injector`.
 
 </details>
 
-<details><summary>6. What does `multi: true` give?</summary>
+<details><summary>7. What does `multi: true` give?</summary>
 
 An array of all values.
 
@@ -213,7 +221,7 @@ An array of all values.
 
 </details>
 
-<details><summary>7. What happens on injector `destroy`?</summary>
+<details><summary>8. What happens on injector `destroy`?</summary>
 
 Its services are destroyed.
 
@@ -221,7 +229,7 @@ Its services are destroyed.
 
 </details>
 
-<details><summary>8. Where do route `providers` apply?</summary>
+<details><summary>9. Where do route `providers` apply?</summary>
 
 In that route and its children.
 
@@ -229,7 +237,7 @@ In that route and its children.
 
 </details>
 
-<details><summary>9. How not to fail without the ancestor?</summary>
+<details><summary>10. How not to fail without the ancestor?</summary>
 
 `{ optional: true }`.
 
@@ -249,6 +257,7 @@ In that route and its children.
 
 ## Sources
 
+- [Programmatic rendering](https://angular.dev/guide/components/programmatic-rendering)
 - [ng-template](https://angular.dev/guide/templates/ng-template)
 - [Hierarchical injectors](https://angular.dev/guide/di/hierarchical-dependency-injection)
 - [createComponent](https://angular.dev/api/core/createComponent)

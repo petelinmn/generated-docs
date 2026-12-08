@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, operators, combination, forkjoin]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Комбинирование потоков: экспертная теория
@@ -95,7 +95,15 @@ odd 3
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда `combineLatest` выдаст первый результат?</summary>
+<details><summary>1. Чем `merge` отличается от `concat`?</summary>
+
+Одновременно против по очереди.
+
+→ [основы](basics.ru.md#merge-и-concat)
+
+</details>
+
+<details><summary>2. Когда `combineLatest` выдаст первый результат?</summary>
 
 Когда есть значение от каждого.
 
@@ -103,7 +111,7 @@ odd 3
 
 </details>
 
-<details><summary>2. Аналог `forkJoin` в мире промисов?</summary>
+<details><summary>3. Аналог `forkJoin` в мире промисов?</summary>
 
 `Promise.all`.
 
@@ -111,7 +119,7 @@ odd 3
 
 </details>
 
-<details><summary>3. Кто управляет выдачей в `withLatestFrom`?</summary>
+<details><summary>4. Кто управляет выдачей в `withLatestFrom`?</summary>
 
 Главный поток.
 
@@ -119,7 +127,7 @@ odd 3
 
 </details>
 
-<details><summary>4. Как ограничить параллельность `merge`?</summary>
+<details><summary>5. Как ограничить параллельность `merge`?</summary>
 
 Последним числовым аргументом.
 
@@ -127,7 +135,7 @@ odd 3
 
 </details>
 
-<details><summary>5. Что если один вход `forkJoin` пуст?</summary>
+<details><summary>6. Что если один вход `forkJoin` пуст?</summary>
 
 Результата не будет.
 
@@ -135,7 +143,7 @@ odd 3
 
 </details>
 
-<details><summary>6. Что с остальными при ошибке?</summary>
+<details><summary>7. Что с остальными при ошибке?</summary>
 
 Отписываются.
 
@@ -143,7 +151,7 @@ odd 3
 
 </details>
 
-<details><summary>7. Как сделать часть необязательной?</summary>
+<details><summary>8. Как сделать часть необязательной?</summary>
 
 `catchError` на внутреннем потоке.
 
@@ -151,7 +159,7 @@ odd 3
 
 </details>
 
-<details><summary>8. Почему `combineLatest` пропускает значения синхронного источника?</summary>
+<details><summary>9. Почему `combineLatest` пропускает значения синхронного источника?</summary>
 
 Подписывается по порядку.
 
@@ -159,7 +167,7 @@ odd 3
 
 </details>
 
-<details><summary>9. Что такое ромбовидная зависимость?</summary>
+<details><summary>10. Что такое ромбовидная зависимость?</summary>
 
 Один источник через две ветки даёт промежуточное несогласованное значение.
 
@@ -177,6 +185,7 @@ odd 3
 
 ## Источники
 
+- [combineLatest](https://rxjs.dev/api/index/function/combineLatest)
 - [forkJoin](https://rxjs.dev/api/index/function/forkJoin)
 - [merge](https://rxjs.dev/api/index/function/merge)
 - [concat](https://rxjs.dev/api/index/function/concat)

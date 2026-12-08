@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, log-analytics, data-stream, index-state-management, observability]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Log analytics: advanced
@@ -144,6 +144,7 @@ For rollover the age counts from index creation, and the transitions to `warm` a
 
 ## Sources
 
+- [Data streams](https://docs.opensearch.org/latest/im-plugin/data-streams/)
 - [ISM policies](https://docs.opensearch.org/latest/im-plugin/ism/policies/)
 - [Date histogram aggregation](https://docs.opensearch.org/latest/aggregations/bucket/date-histogram/)
 - [Flat object field type](https://docs.opensearch.org/latest/mappings/supported-field-types/flat-object/)

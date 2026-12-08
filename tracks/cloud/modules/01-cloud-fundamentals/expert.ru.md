@@ -9,7 +9,7 @@ part: 1
 tags: [cloud, azure, resource-manager, shared-responsibility, availability-zones]
 versions: "Azure Resource Manager; Azure CLI 2.90.0; Azure.ResourceManager 1.14.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Основы облаков и Azure: экспертная теория
@@ -84,7 +84,15 @@ status 429, code TooManyRequests, attempts 4
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что произойдёт при удалении группы ресурсов?</summary>
+<details><summary>1. Что остаётся на вас даже в SaaS?</summary>
+
+Данные, учётные записи, устройства и управление доступом.
+
+→ [основы](basics.ru.md#модели-услуг-и-ответственность)
+
+</details>
+
+<details><summary>2. Что произойдёт при удалении группы ресурсов?</summary>
 
 Удалятся все ресурсы в ней.
 
@@ -92,7 +100,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>2. Может ли ресурс быть в другом регионе, чем его группа?</summary>
+<details><summary>3. Может ли ресурс быть в другом регионе, чем его группа?</summary>
 
 Да.
 
@@ -100,7 +108,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>3. Чем zonal отличается от zone-redundant?</summary>
+<details><summary>4. Чем zonal отличается от zone-redundant?</summary>
 
 Первый в одной зоне, второй распределён сервисом по зонам.
 
@@ -108,7 +116,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>4. Реплицирует ли region pair ваши данные?</summary>
+<details><summary>5. Реплицирует ли region pair ваши данные?</summary>
 
 Нет, только отдельные функции сервисов.
 
@@ -116,7 +124,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>5. Почему повторное создание не плодит ресурсы?</summary>
+<details><summary>6. Почему повторное создание не плодит ресурсы?</summary>
 
 Это `PUT` по идентификатору с описанием состояния.
 
@@ -124,7 +132,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>6. Запрещает ли `ReadOnly` писать блобы?</summary>
+<details><summary>7. Запрещает ли `ReadOnly` писать блобы?</summary>
 
 Нет, это плоскость данных.
 
@@ -132,7 +140,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>7. Наследуются ли теги от группы?</summary>
+<details><summary>8. Наследуются ли теги от группы?</summary>
 
 Нет.
 
@@ -140,7 +148,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>8. Чем опасен complete mode?</summary>
+<details><summary>9. Чем опасен complete mode?</summary>
 
 Удаляет всё, чего нет в шаблоне.
 
@@ -148,7 +156,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>9. Что делать с `429`?</summary>
+<details><summary>10. Что делать с `429`?</summary>
 
 Полагаться на повторы SDK и `Retry-After`, снижать частоту.
 
@@ -156,7 +164,7 @@ status 429, code TooManyRequests, attempts 4
 
 </details>
 
-<details><summary>10. Аналог подписки в AWS?</summary>
+<details><summary>11. Аналог подписки в AWS?</summary>
 
 Account.
 
@@ -175,6 +183,7 @@ Account.
 
 ## Источники
 
+- [Azure Resource Manager overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)
 - [Management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview)
 - [Control plane and data plane](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane)
 - [Lock resources](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources)

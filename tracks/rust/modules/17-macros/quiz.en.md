@@ -9,7 +9,7 @@ part: 3
 tags: [rust, macros, metaprogramming, code-generation]
 versions: "Rust 1.100; edition 2024; syn 3.0; quote 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 17 · Macros
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `$($x:expr),+` on empty input:
+## 1. 🟢 How does a macro call look different?
 
-- A) Substitutes `()`
-- B) Does not match
-- C) Gives an empty list
-- D) Panics
+- A) It does not
+- B) An exclamation mark
+- C) An `@` prefix
+- D) Square brackets are required
 
 <details><summary>Answer</summary>
 
-**B.** `+` needs at least one.
+**B.** `name!(…)`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A `($x:literal)` arm called with a variable:
+## 2. 🟢 `$($x:expr),+` on empty input:
 
-- A) A panic
-- B) Evaluates at build time
-- C) A compile error
-- D) Substitutes the value
+- A) Panics
+- B) Substitutes `()`
+- C) Does not match
+- D) Gives an empty list
 
 <details><summary>Answer</summary>
 
-**C.** A variable is not a literal.
+**C.** `+` needs at least one.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `square!(1 + 2)` with body `$x * $x`:
+## 3. 🟢 A `($x:literal)` arm called with a variable:
 
-- A) 5
-- B) 7
-- C) An error
-- D) 9
+- A) Substitutes the value
+- B) A panic
+- C) Evaluates at build time
+- D) A compile error
 
 <details><summary>Answer</summary>
 
-**D.** The `expr` fragment stays grouped.
+**D.** A variable is not a literal.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `square!(1 + 2)` with body `$x * $x`:
+
+- A) 9
+- B) 5
+- C) 7
+- D) An error
+
+<details><summary>Answer</summary>
+
+**A.** The `expr` fragment stays grouped.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 A `let` whose name comes from the macro body:
+## 5. 🟡 A `let` whose name comes from the macro body:
 
-- A) Is invisible to the caller
-- B) Is visible
-- C) Replaces the caller's variable
-- D) Is a declaration error
+- A) Is a declaration error
+- B) Is invisible to the caller
+- C) Is visible
+- D) Replaces the caller's variable
 
 <details><summary>Answer</summary>
 
-**A.** Hygiene.
+**B.** Hygiene.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A macro defined below its use in the same file:
+## 6. 🟡 A macro defined below its use in the same file:
 
-- A) A panic
-- B) Is not found
-- C) Works, like a function
-- D) A warning
+- A) A warning
+- B) A panic
+- C) Is not found
+- D) Works, like a function
 
 <details><summary>Answer</summary>
 
-**B.** Textual scoping.
+**C.** Textual scoping.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 The argument `next()` in `if $a > $b { $a }`:
+## 7. 🟡 The argument `next()` in `if $a > $b { $a }`:
 
-- A) Is never called
-- B) Is cached
-- C) May be called twice
-- D) Is always called once
+- A) Is always called once
+- B) Is never called
+- C) Is cached
+- D) May be called twice
 
 <details><summary>Answer</summary>
 
-**C.** Each use substitutes the fragment again.
+**D.** Each use substitutes the fragment again.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 What does an attribute macro receive?
+## 8. 🔴 What does an attribute macro receive?
 
-- A) The item only
-- B) The name only
-- C) Type-checked types
-- D) The attribute arguments and the item
+- A) The attribute arguments and the item
+- B) The item only
+- C) The name only
+- D) Type-checked types
 
 <details><summary>Answer</summary>
 
-**D.** Two `TokenStream`s.
+**A.** Two `TokenStream`s.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Does a macro know inferred types?
+## 9. 🔴 Does a macro know inferred types?
 
-- A) No, only tokens
-- B) Yes
-- C) Only in derive
-- D) Only with `syn`
+- A) Only with `syn`
+- B) No, only tokens
+- C) Yes
+- D) Only in derive
 
 <details><summary>Answer</summary>
 
-**A.** Expansion precedes type checking.
+**B.** Expansion precedes type checking.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Which fragment stays transparent when forwarded?
+## 10. 🔴 Which fragment stays transparent when forwarded?
 
-- A) `pat`
-- B) `tt`
-- C) `expr`
-- D) `ty`
+- A) `ty`
+- B) `pat`
+- C) `tt`
+- D) `expr`
 
 <details><summary>Answer</summary>
 
-**B.** The others become opaque.
+**C.** The others become opaque.
 → [Expert theory](expert.en.md)
 
 </details>

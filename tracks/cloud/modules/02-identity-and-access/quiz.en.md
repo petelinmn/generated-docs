@@ -9,7 +9,7 @@ part: 1
 tags: [identity, rbac, entra-id, managed-identity, workload-identity]
 versions: "Azure RBAC; Azure.Identity 1.21.0; Azure.Storage.Blobs 12.30.2; Azure.Security.KeyVault.Secrets 4.12.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 02 · Identity and access
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A role on a resource group applies to:
+## 1. 🟢 What is a scope in RBAC?
 
-- A) Only new resources
-- B) The group and all resources in it
-- C) Only the group
-- D) The whole subscription
+- A) The user type
+- B) Where the assignment applies
+- C) A list of actions
+- D) The validity period
 
 <details><summary>Answer</summary>
 
-**B.** Permissions inherit downwards.
+**B.** What is the role, where is the scope.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Who manages a managed identity's secret?
+## 2. 🟢 A role on a resource group applies to:
 
-- A) An administrator by hand
-- B) Your Key Vault
-- C) The Azure platform
-- D) The developer
+- A) The whole subscription
+- B) Only new resources
+- C) The group and all resources in it
+- D) Only the group
 
 <details><summary>Answer</summary>
 
-**C.** You never see it.
+**C.** Permissions inherit downwards.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 A system-assigned identity after its resource is deleted:
+## 3. 🟢 Who manages a managed identity's secret?
 
-- A) Remains
-- B) Moves to the group
-- C) Is disabled for 90 days
-- D) Is deleted
+- A) The developer
+- B) An administrator by hand
+- C) Your Key Vault
+- D) The Azure platform
 
 <details><summary>Answer</summary>
 
-**D.** They share a lifecycle.
+**D.** You never see it.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Role A excludes an action via `NotActions`, role B grants it. Result:
+## 4. 🟢 A system-assigned identity after its resource is deleted:
 
-- A) Allowed
-- B) Denied
-- C) Depends on order
-- D) An assignment error
+- A) Is deleted
+- B) Remains
+- C) Moves to the group
+- D) Is disabled for 90 days
 
 <details><summary>Answer</summary>
 
-**A.** The model is additive.
+**A.** They share a lifecycle.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Role A excludes an action via `NotActions`, role B grants it. Result:
+
+- A) An assignment error
+- B) Allowed
+- C) Denied
+- D) Depends on order
+
+<details><summary>Answer</summary>
+
+**B.** The model is additive.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Which variable limits the credential chain?
+## 6. 🟡 Which variable limits the credential chain?
 
-- A) `DOTNET_ENVIRONMENT`
-- B) `AZURE_TOKEN_CREDENTIALS`
-- C) `AZURE_AUTH_MODE`
-- D) `AZURE_CLI_ONLY`
+- A) `AZURE_CLI_ONLY`
+- B) `DOTNET_ENVIRONMENT`
+- C) `AZURE_TOKEN_CREDENTIALS`
+- D) `AZURE_AUTH_MODE`
 
 <details><summary>Answer</summary>
 
-**B.** Values `prod`, `dev` or a class name.
+**C.** Values `prod`, `dev` or a class name.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Does a Resource Manager token work for storage?
+## 7. 🟡 Does a Resource Manager token work for storage?
 
-- A) Yes if you are Owner
-- B) Only for reads
-- C) No, the scope differs
-- D) Yes
+- A) Yes
+- B) Yes if you are Owner
+- C) Only for reads
+- D) No, the scope differs
 
 <details><summary>Answer</summary>
 
-**C.** A token is issued for a resource.
+**D.** A token is issued for a resource.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 The best way to give an Azure app access to blobs:
+## 8. 🟡 The best way to give an Azure app access to blobs:
 
-- A) An account key in `appsettings`
-- B) `Owner` on the subscription
-- C) An admin password
-- D) Managed identity plus a data role
+- A) Managed identity plus a data role
+- B) An account key in `appsettings`
+- C) `Owner` on the subscription
+- D) An admin password
 
 <details><summary>Answer</summary>
 
-**D.** No secrets and least privilege.
+**A.** No secrets and least privilege.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 What does Entra ID check in federation?
+## 9. 🔴 What does Entra ID check in federation?
 
-- A) Issuer, subject and audience of the external token
-- B) The repository password
-- C) The developer's IP
-- D) Only the expiry
+- A) Only the expiry
+- B) Issuer, subject and audience of the external token
+- C) The repository password
+- D) The developer's IP
 
 <details><summary>Answer</summary>
 
-**A.** Trust is built on them.
+**B.** Trust is built on them.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A deny assignment against `Owner`:
+## 10. 🔴 A deny assignment against `Owner`:
 
-- A) Only warns
-- B) Blocks the action
-- C) Is ignored
-- D) Is removed
+- A) Is removed
+- B) Only warns
+- C) Blocks the action
+- D) Is ignored
 
 <details><summary>Answer</summary>
 
-**B.** A deny beats assignments.
+**C.** A deny beats assignments.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 A subscription approaches 5000 assignments. What to do?
+## 11. 🔴 A subscription approaches 5000 assignments. What to do?
 
-- A) Give everyone `Owner`
-- B) Disable RBAC
-- C) Consolidate with groups and higher scopes
-- D) Request an increase
+- A) Request an increase
+- B) Give everyone `Owner`
+- C) Disable RBAC
+- D) Consolidate with groups and higher scopes
 
 <details><summary>Answer</summary>
 
-**C.** The limit is fixed.
+**D.** The limit is fixed.
 → [Expert theory](expert.en.md)
 
 </details>

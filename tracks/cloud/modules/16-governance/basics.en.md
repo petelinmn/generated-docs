@@ -9,7 +9,7 @@ part: 3
 tags: [governance, azure-policy, management-groups, tags, landing-zone]
 versions: "Azure Policy; Azure Resource Manager; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Governance: basics
@@ -109,6 +109,7 @@ Locks act only on the **control plane**: a lock on a storage account does not st
 
 ## Sources
 
+- [Management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview)
 - [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview)
 - [Policy effects](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics)
 - [Definition structure](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics)

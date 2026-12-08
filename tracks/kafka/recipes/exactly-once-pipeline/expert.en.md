@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, exactly-once, transactions, consume-process-produce, zombie-fencing]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Exactly-once pipeline: expert
@@ -46,7 +46,15 @@ Builds on the [basic](basics.en.md) and [advanced theory](advanced.en.md). Scali
 
 ## Interview questions
 
-<details><summary>1. Who commits offsets in a transaction?</summary>
+<details><summary>1. Where do at-least-once duplicates come from?</summary>
+
+A crash between write and commit.
+
+→ [basics](basics.en.md#why-at-least-once-is-not-enough)
+
+</details>
+
+<details><summary>2. Who commits offsets in a transaction?</summary>
 
 The producer.
 
@@ -54,7 +62,7 @@ The producer.
 
 </details>
 
-<details><summary>2. What does `read_committed` see?</summary>
+<details><summary>3. What does `read_committed` see?</summary>
 
 Committed data only.
 
@@ -62,7 +70,7 @@ Committed data only.
 
 </details>
 
-<details><summary>3. What does `init_transactions` do to an old instance?</summary>
+<details><summary>4. What does `init_transactions` do to an old instance?</summary>
 
 Fences it by epoch.
 
@@ -70,7 +78,7 @@ Fences it by epoch.
 
 </details>
 
-<details><summary>4. Why `seek` after an abort?</summary>
+<details><summary>5. Why `seek` after an abort?</summary>
 
 The position has already advanced.
 
@@ -78,7 +86,7 @@ The position has already advanced.
 
 </details>
 
-<details><summary>5. What is the last stable offset?</summary>
+<details><summary>6. What is the last stable offset?</summary>
 
 The bound before the first open transaction.
 
@@ -86,7 +94,7 @@ The bound before the first open transaction.
 
 </details>
 
-<details><summary>6. Why not commit per record?</summary>
+<details><summary>7. Why not commit per record?</summary>
 
 Overhead.
 
@@ -94,7 +102,7 @@ Overhead.
 
 </details>
 
-<details><summary>7. Does the transaction cover a database write?</summary>
+<details><summary>8. Does the transaction cover a database write?</summary>
 
 No.
 
@@ -114,5 +122,6 @@ No.
 
 ## Sources
 
+- [Message delivery semantics](https://kafka.apache.org/43/documentation/#semantics)
 - [KIP-447: producer scalability for exactly once](https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics)
 - [confluent-kafka transactional API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html#pythonclient-producer)

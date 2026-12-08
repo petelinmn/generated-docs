@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, log-segment, kraft, page-cache, log-compaction]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Внутреннее устройство: экспертная теория
@@ -71,7 +71,15 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что хранится на диске: сообщения или пакеты?</summary>
+<details><summary>1. Что означает имя файла сегмента?</summary>
+
+Первое смещение в нём.
+
+→ [основы](basics.ru.md#партиция-на-диске)
+
+</details>
+
+<details><summary>2. Что хранится на диске: сообщения или пакеты?</summary>
 
 Пакеты.
 
@@ -79,7 +87,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>2. Почему индекс разреженный?</summary>
+<details><summary>3. Почему индекс разреженный?</summary>
 
 Меньше памяти, а короткое сканирование дёшево.
 
@@ -87,7 +95,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>3. Почему данные живут дольше retention?</summary>
+<details><summary>4. Почему данные живут дольше retention?</summary>
 
 Удаляются только целые закрытые сегменты.
 
@@ -95,7 +103,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>4. Идут ли смещения подряд после compaction?</summary>
+<details><summary>5. Идут ли смещения подряд после compaction?</summary>
 
 Нет.
 
@@ -103,7 +111,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>5. Где хранятся позиции групп?</summary>
+<details><summary>6. Где хранятся позиции групп?</summary>
 
 В `__consumer_offsets`.
 
@@ -111,7 +119,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>6. Сколько контроллеров переживут потерю одного?</summary>
+<details><summary>7. Сколько контроллеров переживут потерю одного?</summary>
 
 Три.
 
@@ -119,7 +127,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>7. Зачем leader epoch?</summary>
+<details><summary>8. Зачем leader epoch?</summary>
 
 Правильно обрезать разошедшийся журнал.
 
@@ -127,7 +135,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>8. Почему большая куча брокеру не помогает?</summary>
+<details><summary>9. Почему большая куча брокеру не помогает?</summary>
 
 Данные в страничном кэше.
 
@@ -135,7 +143,7 @@ $ cat /tmp/kafka-logs/events-0/leader-epoch-checkpoint
 
 </details>
 
-<details><summary>9. Что отключает zero-copy?</summary>
+<details><summary>10. Что отключает zero-copy?</summary>
 
 TLS.
 
@@ -155,6 +163,7 @@ TLS.
 
 ## Источники
 
+- [Log implementation](https://kafka.apache.org/43/documentation/#log)
 - [Design: persistence and efficiency](https://kafka.apache.org/43/documentation/#design)
 - [KRaft operations](https://kafka.apache.org/43/documentation/#kraft)
 - [Topic configs](https://kafka.apache.org/43/documentation/#topicconfigs)

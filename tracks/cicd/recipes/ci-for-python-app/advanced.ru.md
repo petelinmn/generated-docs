@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, python, uv, pytest, ruff]
 versions: "uv 0.13.13, Python 3.15 and 3.14, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # CI для Python-проекта: продвинутая теория
@@ -171,6 +171,7 @@ jobs:
 
 ## Источники
 
+- [uv in GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/)
 - [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
 - [setup-uv](https://github.com/astral-sh/setup-uv/blob/v10.4.2/README.md)
 - [pytest exit codes](https://docs.pytest.org/en/stable/reference/exit-codes.html)

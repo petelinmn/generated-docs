@@ -9,7 +9,7 @@ part: 3
 tags: [security, zero-trust, private-link, encryption, defender-for-cloud]
 versions: "Azure security services; Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · Безопасность: экспертная теория
@@ -57,7 +57,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Три принципа Zero Trust?</summary>
+<details><summary>1. Что всегда остаётся на клиенте?</summary>
+
+Данные, учётные записи, доступ, настройки.
+
+→ [основы](basics.ru.md#разделение-ответственности)
+
+</details>
+
+<details><summary>2. Три принципа Zero Trust?</summary>
 
 Проверять явно, минимум прав, считать взлом случившимся.
 
@@ -65,7 +73,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Закрывает ли private endpoint публичный доступ?</summary>
+<details><summary>3. Закрывает ли private endpoint публичный доступ?</summary>
 
 Нет, это отдельная настройка.
 
@@ -73,7 +81,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. DDoS Protection или WAF для L7?</summary>
+<details><summary>4. DDoS Protection или WAF для L7?</summary>
 
 WAF.
 
@@ -81,7 +89,7 @@ WAF.
 
 </details>
 
-<details><summary>4. Кто может использовать SAS-ссылку?</summary>
+<details><summary>5. Кто может использовать SAS-ссылку?</summary>
 
 Любой, у кого она есть.
 
@@ -89,7 +97,7 @@ WAF.
 
 </details>
 
-<details><summary>5. Что делает KEK?</summary>
+<details><summary>6. Что делает KEK?</summary>
 
 Шифрует ключи данных.
 
@@ -97,7 +105,7 @@ WAF.
 
 </details>
 
-<details><summary>6. Нужно ли перешифровывать данные при смене KEK?</summary>
+<details><summary>7. Нужно ли перешифровывать данные при смене KEK?</summary>
 
 Нет, только перезавернуть DEK.
 
@@ -105,7 +113,7 @@ WAF.
 
 </details>
 
-<details><summary>7. Что даёт бесплатный CSPM?</summary>
+<details><summary>8. Что даёт бесплатный CSPM?</summary>
 
 Рекомендации, secure score, инвентаризацию.
 
@@ -113,7 +121,7 @@ WAF.
 
 </details>
 
-<details><summary>8. Чем опасен SSRF в облаке?</summary>
+<details><summary>9. Чем опасен SSRF в облаке?</summary>
 
 Можно получить токен identity.
 
@@ -121,7 +129,7 @@ WAF.
 
 </details>
 
-<details><summary>9. Что сделать до удаления скомпрометированного ресурса?</summary>
+<details><summary>10. Что сделать до удаления скомпрометированного ресурса?</summary>
 
 Сохранить логи и снимки.
 
@@ -142,6 +150,7 @@ WAF.
 
 ## Источники
 
+- [Shared responsibility](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility)
 - [Security design principles](https://learn.microsoft.com/en-us/azure/well-architected/security/principles)
 - [Private endpoint](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)
 - [Service endpoints](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview)

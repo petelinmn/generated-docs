@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, product-search, faceted-search, autocomplete, relevance]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Поиск по каталогу товаров: экспертная теория
@@ -109,7 +109,15 @@ print(search("zzz"))
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему цена в `filter`?</summary>
+<details><summary>1. Зачем алиас с самого начала?</summary>
+
+Чтобы переключать индексы без изменения приложения.
+
+→ [основы](basics.ru.md#индекс)
+
+</details>
+
+<details><summary>2. Почему цена в `filter`?</summary>
 
 Не должна влиять на оценку.
 
@@ -117,7 +125,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>2. Что учесть при выводе подсветки?</summary>
+<details><summary>3. Что учесть при выводе подсветки?</summary>
 
 Экранирование HTML.
 
@@ -125,7 +133,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>3. Где применять синонимы?</summary>
+<details><summary>4. Где применять синонимы?</summary>
 
 В поисковом анализаторе.
 
@@ -133,7 +141,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>4. Почему у `name.prefix` разные анализаторы?</summary>
+<details><summary>5. Почему у `name.prefix` разные анализаторы?</summary>
 
 Запрос не должен дробиться на префиксы.
 
@@ -141,7 +149,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>5. Чем `post_filter` отличается от `filter`?</summary>
+<details><summary>6. Чем `post_filter` отличается от `filter`?</summary>
 
 Применяется после агрегаций.
 
@@ -149,7 +157,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>6. Что теряется при `_reindex`?</summary>
+<details><summary>7. Что теряется при `_reindex`?</summary>
 
 Записи, пришедшие во время копирования.
 
@@ -157,7 +165,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>7. Чем опасен буст популярности?</summary>
+<details><summary>8. Чем опасен буст популярности?</summary>
 
 Перевешивает релевантность.
 
@@ -165,7 +173,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>8. Что нужно для `_rank_eval`?</summary>
+<details><summary>9. Что нужно для `_rank_eval`?</summary>
 
 Запросы и оценки документов.
 
@@ -173,7 +181,7 @@ print(search("zzz"))
 
 </details>
 
-<details><summary>9. Как держать индекс в согласии с базой?</summary>
+<details><summary>10. Как держать индекс в согласии с базой?</summary>
 
 Outbox или поток изменений.
 
@@ -193,6 +201,7 @@ Outbox или поток изменений.
 
 ## Источники
 
+- [Multi-match query](https://docs.opensearch.org/latest/query-dsl/full-text/multi-match/)
 - [Post filter](https://docs.opensearch.org/latest/search-plugins/searching-data/post-filter/)
 - [Synonym graph token filter](https://docs.opensearch.org/latest/analyzers/token-filters/synonym-graph/)
 - [Ranking evaluation](https://docs.opensearch.org/latest/api-reference/search-apis/rank-eval/)

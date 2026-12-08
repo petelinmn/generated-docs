@@ -9,7 +9,7 @@ part: 1
 tags: [golang, packages, modules, versioning, workspaces]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Пакеты и модули: базовая теория
@@ -126,6 +126,7 @@ golang.org/x/sync/errgroup
 
 ## Источники
 
+- [Modules reference](https://go.dev/ref/mod)
 - [go.mod reference](https://go.dev/doc/modules/gomod-ref)
 - [Managing dependencies](https://go.dev/doc/modules/managing-dependencies)
 - [Workspaces tutorial](https://go.dev/doc/tutorial/workspaces)

@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A cart `total` should be:
+## 1. 🟢 One component needs the open tab number. Where to keep it?
 
-- A) Requested from the server every time
-- B) Derived with `computed`
-- C) Stored and updated by hand
-- D) Computed in an `effect`
+- A) A root service
+- B) A signal in the component
+- C) A global store
+- D) `localStorage`
 
 <details><summary>Answer</summary>
 
-**B.** A derivation cannot drift.
+**B.** Close to its use.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `patchState(store, { filter: 'a' })` changes:
+## 2. 🟢 A cart `total` should be:
 
-- A) Nothing without a subscription
-- B) Only computed values
-- C) Only `filter`
-- D) The whole state
+- A) Computed in an `effect`
+- B) Requested from the server every time
+- C) Derived with `computed`
+- D) Stored and updated by hand
 
 <details><summary>Answer</summary>
 
-**C.** A partial update.
+**C.** A derivation cannot drift.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `patchState` in a component on a protected store:
+## 3. 🟢 `patchState(store, { filter: 'a' })` changes:
 
-- A) Works
-- B) Is silently ignored
-- C) An error in tests only
-- D) A compile error
+- A) The whole state
+- B) Nothing without a subscription
+- C) Only computed values
+- D) Only `filter`
 
 <details><summary>Answer</summary>
 
-**D.** `protectedState` by default.
+**D.** A partial update.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `patchState` in a component on a protected store:
+
+- A) A compile error
+- B) Works
+- C) Is silently ignored
+- D) An error in tests only
+
+<details><summary>Answer</summary>
+
+**A.** `protectedState` by default.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 A store in component `providers`: two component copies get:
+## 5. 🟡 A store in component `providers`: two component copies get:
 
-- A) Two stores
-- B) One shared
-- C) An error
-- D) The root one
+- A) The root one
+- B) Two stores
+- C) One shared
+- D) An error
 
 <details><summary>Answer</summary>
 
-**A.** An instance per element.
+**B.** An instance per element.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `addEntities` with an existing `id`:
+## 6. 🟡 `addEntities` with an existing `id`:
 
-- A) An error
-- B) The old record stays
-- C) It is replaced
-- D) It is duplicated
+- A) It is duplicated
+- B) An error
+- C) The old record stays
+- D) It is replaced
 
 <details><summary>Answer</summary>
 
-**B.** Use `setEntity` to replace.
+**C.** Use `setEntity` to replace.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 `const x = s(); await f(); s.set(x - 1)` with two parallel calls:
+## 7. 🟡 `const x = s(); await f(); s.set(x - 1)` with two parallel calls:
 
-- A) An error
-- B) The second call waits
-- C) One subtraction is lost
-- D) Both apply
+- A) Both apply
+- B) An error
+- C) The second call waits
+- D) One subtraction is lost
 
 <details><summary>Answer</summary>
 
-**C.** Use `update`.
+**D.** Use `update`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A request error without `catchError` inside `switchMap` in `rxMethod`:
+## 8. 🔴 A request error without `catchError` inside `switchMap` in `rxMethod`:
 
-- A) Later calls work
-- B) The request is retried
-- C) State rolls back
-- D) The method's stream ends
+- A) The method's stream ends
+- B) Later calls work
+- C) The request is retried
+- D) State rolls back
 
 <details><summary>Answer</summary>
 
-**D.** An error is terminal.
+**A.** An error is terminal.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 What does `unprotected` give?
+## 9. 🔴 What does `unprotected` give?
 
-- A) Writing state from a test
-- B) Turns off types
-- C) A copy of the store
-- D) Access to private methods
+- A) Access to private methods
+- B) Writing state from a test
+- C) Turns off types
+- D) A copy of the store
 
 <details><summary>Answer</summary>
 
-**A.** From the `testing` package.
+**B.** From the `testing` package.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A list filter must survive in a link. Where?
+## 10. 🔴 A list filter must survive in a link. Where?
 
-- A) In a cookie
-- B) In query parameters
-- C) In a component signal
-- D) In a root store
+- A) In a root store
+- B) In a cookie
+- C) In query parameters
+- D) In a component signal
 
 <details><summary>Answer</summary>
 
-**B.** The URL is state too.
+**C.** The URL is state too.
 → [Expert theory](expert.en.md)
 
 </details>

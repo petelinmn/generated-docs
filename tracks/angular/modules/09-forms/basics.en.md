@@ -9,7 +9,7 @@ part: 2
 tags: [angular, forms, validation, signals]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Forms: basics
@@ -230,6 +230,7 @@ main.ts:7:17 - error TS2322: Type 'string' is not assignable to type 'number'.
 
 ## Sources
 
+- [Forms overview](https://angular.dev/guide/forms)
 - [Signal Forms](https://angular.dev/guide/forms/signals/overview)
 - [Signal Forms validation](https://angular.dev/guide/forms/signals/validation)
 - [Reactive forms](https://angular.dev/guide/forms/reactive-forms)

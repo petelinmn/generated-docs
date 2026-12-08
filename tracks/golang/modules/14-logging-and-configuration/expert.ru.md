@@ -9,7 +9,7 @@ part: 2
 tags: [golang, logging, configuration, structured-logging, build]
 versions: "Go 1.27; log/slog; flag"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · Логи и конфигурация: экспертная теория
@@ -63,7 +63,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Кто ловит ключ без значения?</summary>
+<details><summary>1. Чем `slog` лучше `log`?</summary>
+
+Уровни и структурные поля.
+
+→ [основы](basics.ru.md#структурные-логи)
+
+</details>
+
+<details><summary>2. Кто ловит ключ без значения?</summary>
 
 `go vet`.
 
@@ -71,7 +79,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Где кончается разбор флагов?</summary>
+<details><summary>3. Где кончается разбор флагов?</summary>
 
 На первом обычном аргументе или `--`.
 
@@ -79,7 +87,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Чем `LookupEnv` отличается?</summary>
+<details><summary>4. Чем `LookupEnv` отличается?</summary>
 
 Различает пустую и отсутствующую.
 
@@ -87,7 +95,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Когда проверять конфигурацию?</summary>
+<details><summary>5. Когда проверять конфигурацию?</summary>
 
 При старте, все ошибки сразу.
 
@@ -95,7 +103,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Как скрыть секрет?</summary>
+<details><summary>6. Как скрыть секрет?</summary>
 
 Тип с `LogValue`.
 
@@ -103,7 +111,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Что переопределить в обёртке обработчика?</summary>
+<details><summary>7. Что переопределить в обёртке обработчика?</summary>
 
 `Handle`, `WithAttrs`, `WithGroup`.
 
@@ -111,7 +119,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Как собрать под Linux arm64?</summary>
+<details><summary>8. Как собрать под Linux arm64?</summary>
 
 `GOOS=linux GOARCH=arm64 go build`.
 
@@ -119,7 +127,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Где логировать ошибку?</summary>
+<details><summary>9. Где логировать ошибку?</summary>
 
 Там, где её обрабатывают, один раз.
 
@@ -127,7 +135,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Зачем `-trimpath`?</summary>
+<details><summary>10. Зачем `-trimpath`?</summary>
 
 Убрать локальные пути.
 
@@ -148,6 +156,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [log/slog](https://pkg.go.dev/log/slog)
 - [Structured logging with slog](https://go.dev/blog/slog)
 - [flag](https://pkg.go.dev/flag)
 - [os](https://pkg.go.dev/os#LookupEnv)

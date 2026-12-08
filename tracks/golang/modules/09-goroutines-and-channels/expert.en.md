@@ -9,7 +9,7 @@ part: 2
 tags: [golang, goroutines, channels, select, concurrency]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Goroutines and channels: expert
@@ -126,7 +126,15 @@ This is not a panic: `recover` does not help and the process ends. Protect a `ma
 
 ## Interview questions
 
-<details><summary>1. What does receiving from a closed channel give?</summary>
+<details><summary>1. What happens to goroutines when `main` returns?</summary>
+
+The program ends with them.
+
+→ [basics](basics.en.md#goroutines-and-waiting)
+
+</details>
+
+<details><summary>2. What does receiving from a closed channel give?</summary>
 
 The zero value and `ok == false`.
 
@@ -134,7 +142,7 @@ The zero value and `ok == false`.
 
 </details>
 
-<details><summary>2. When does a send to a buffered channel block?</summary>
+<details><summary>3. When does a send to a buffered channel block?</summary>
 
 When the buffer is full.
 
@@ -142,7 +150,7 @@ When the buffer is full.
 
 </details>
 
-<details><summary>3. What does a `nil` channel do in `select`?</summary>
+<details><summary>4. What does a `nil` channel do in `select`?</summary>
 
 Its branch is never chosen.
 
@@ -150,7 +158,7 @@ Its branch is never chosen.
 
 </details>
 
-<details><summary>4. Who closes a channel?</summary>
+<details><summary>5. Who closes a channel?</summary>
 
 The sender.
 
@@ -158,7 +166,7 @@ The sender.
 
 </details>
 
-<details><summary>5. What is a goroutine leak?</summary>
+<details><summary>6. What is a goroutine leak?</summary>
 
 A goroutine that will never finish.
 
@@ -166,7 +174,7 @@ A goroutine that will never finish.
 
 </details>
 
-<details><summary>6. Sending on a closed channel?</summary>
+<details><summary>7. Sending on a closed channel?</summary>
 
 A panic.
 
@@ -174,7 +182,7 @@ A panic.
 
 </details>
 
-<details><summary>7. Which ready `select` branch is chosen?</summary>
+<details><summary>8. Which ready `select` branch is chosen?</summary>
 
 A random one.
 
@@ -182,7 +190,7 @@ A random one.
 
 </details>
 
-<details><summary>8. Does `recover` help with concurrent map writes?</summary>
+<details><summary>9. Does `recover` help with concurrent map writes?</summary>
 
 No.
 
@@ -190,7 +198,7 @@ No.
 
 </details>
 
-<details><summary>9. When is a mutex better than a channel?</summary>
+<details><summary>10. When is a mutex better than a channel?</summary>
 
 For guarding state.
 
@@ -210,6 +218,7 @@ For guarding state.
 
 ## Sources
 
+- [Go statements](https://go.dev/ref/spec#Go_statements)
 - [Channel types](https://go.dev/ref/spec#Channel_types)
 - [Select statements](https://go.dev/ref/spec#Select_statements)
 - [Pipelines and cancellation](https://go.dev/blog/pipelines)

@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, python, opensearch-py, bulk, client-library]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: opensearch-py
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What does `client.create` do with an existing `_id`?
+## 1. 🟢 What does `client.get` do for a missing document?
 
-- A) Silently skips
-- B) Raises `ConflictError`
-- C) Overwrites
-- D) Creates a copy
+- A) `False`
+- B) Raises `NotFoundError`
+- C) Returns `None`
+- D) An empty dict
 
 <details><summary>Answer</summary>
 
-**B.** `create` only creates.
+**B.** Status 404 becomes an exception.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 How many documents does a search without `size` return?
+## 2. 🟢 What does `client.create` do with an existing `_id`?
 
-- A) 100
-- B) 10000
-- C) Up to 10
-- D) All
+- A) Creates a copy
+- B) Silently skips
+- C) Raises `ConflictError`
+- D) Overwrites
 
 <details><summary>Answer</summary>
 
-**C.** The default is 10.
+**C.** `create` only creates.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 How are request bodies given?
+## 3. 🟢 How many documents does a search without `size` return?
 
-- A) SQL
-- B) XML
-- C) Only DSL classes
-- D) As dictionaries
+- A) All
+- B) 100
+- C) 10000
+- D) Up to 10
 
 <details><summary>Answer</summary>
 
-**D.** It is the same JSON.
+**D.** The default is 10.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 What does `helpers.bulk` do when one document fails, by default?
+## 4. 🟢 How are request bodies given?
 
-- A) Raises `BulkIndexError`
-- B) Returns `False`
-- C) Rolls the batch back
-- D) Ignores it
+- A) As dictionaries
+- B) SQL
+- C) XML
+- D) Only DSL classes
 
 <details><summary>Answer</summary>
 
-**A.** `raise_on_error=True`.
+**A.** It is the same JSON.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 What does `helpers.bulk` do when one document fails, by default?
+
+- A) Ignores it
+- B) Raises `BulkIndexError`
+- C) Returns `False`
+- D) Rolls the batch back
+
+<details><summary>Answer</summary>
+
+**B.** `raise_on_error=True`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 What happens if the `parallel_bulk` result is never read?
+## 6. 🟡 What happens if the `parallel_bulk` result is never read?
 
-- A) Half is written
-- B) Nothing is written
-- C) It writes in the background
-- D) An error
+- A) An error
+- B) Half is written
+- C) Nothing is written
+- D) It writes in the background
 
 <details><summary>Answer</summary>
 
-**B.** The generator is lazy.
+**C.** The generator is lazy.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Why set `_id` when loading?
+## 7. 🟡 Why set `_id` when loading?
 
-- A) Search gets twice as fast
-- B) It enables compression
-- C) A retry creates no duplicates
-- D) Otherwise it fails
+- A) Otherwise it fails
+- B) Search gets twice as fast
+- C) It enables compression
+- D) A retry creates no duplicates
 
 <details><summary>Answer</summary>
 
-**C.** Idempotency.
+**D.** Idempotency.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What to change for a threaded application?
+## 8. 🟡 What to change for a threaded application?
 
-- A) `chunk_size`
-- B) `scroll`
-- C) `ignore`
-- D) `pool_maxsize`
+- A) `pool_maxsize`
+- B) `chunk_size`
+- C) `scroll`
+- D) `ignore`
 
 <details><summary>Answer</summary>
 
-**D.** Otherwise connections are re-created.
+**A.** Otherwise connections are re-created.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Why is `retry_on_timeout=True` risky?
+## 9. 🔴 Why is `retry_on_timeout=True` risky?
 
-- A) A write may apply twice
-- B) It disables TLS
-- C) It shrinks the pool
-- D) It is not
+- A) It is not
+- B) A write may apply twice
+- C) It disables TLS
+- D) It shrinks the pool
 
 <details><summary>Answer</summary>
 
-**A.** The server may have done it already.
+**B.** The server may have done it already.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Can `Document.init` change a field's type?
+## 10. 🔴 Can `Document.init` change a field's type?
 
-- A) Yes, with `refresh`
-- B) No, a new index is needed
-- C) Yes
-- D) Only for numbers
+- A) Only for numbers
+- B) Yes, with `refresh`
+- C) No, a new index is needed
+- D) Yes
 
 <details><summary>Answer</summary>
 
-**B.** An existing field mapping is fixed.
+**C.** An existing field mapping is fixed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Why is the sync client bad in asyncio?
+## 11. 🔴 Why is the sync client bad in asyncio?
 
-- A) It has no bulk
-- B) It needs Linux
-- C) It blocks the event loop
-- D) It cannot do JSON
+- A) It cannot do JSON
+- B) It has no bulk
+- C) It needs Linux
+- D) It blocks the event loop
 
 <details><summary>Answer</summary>
 
-**C.** Its calls are not awaitable.
+**D.** Its calls are not awaitable.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -9,7 +9,7 @@ part: 3
 tags: [rust, type-system, traits, generics, typestate]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Продвинутая система типов: экспертная теория
@@ -230,7 +230,15 @@ fn main() {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Ассоциированный тип или параметр трейта?</summary>
+<details><summary>1. Из чего состоит `&dyn Trait`?</summary>
+
+Адрес данных и адрес vtable.
+
+→ [основы](basics.ru.md#статическая-и-динамическая-диспетчеризация)
+
+</details>
+
+<details><summary>2. Ассоциированный тип или параметр трейта?</summary>
 
 Тип — если выбор один на реализацию.
 
@@ -238,7 +246,7 @@ fn main() {
 
 </details>
 
-<details><summary>2. Сколько памяти стоит newtype здесь?</summary>
+<details><summary>3. Сколько памяти стоит newtype здесь?</summary>
 
 Столько же, сколько поле.
 
@@ -246,7 +254,7 @@ fn main() {
 
 </details>
 
-<details><summary>3. Что запрещает правило сироты?</summary>
+<details><summary>4. Что запрещает правило сироты?</summary>
 
 Чужой трейт для чужого типа.
 
@@ -254,7 +262,7 @@ fn main() {
 
 </details>
 
-<details><summary>4. Почему обобщённый метод мешает `dyn`?</summary>
+<details><summary>5. Почему обобщённый метод мешает `dyn`?</summary>
 
 Для него нельзя заполнить таблицу.
 
@@ -262,7 +270,7 @@ fn main() {
 
 </details>
 
-<details><summary>5. Зачем typestate берёт `self` по значению?</summary>
+<details><summary>6. Зачем typestate берёт `self` по значению?</summary>
 
 Чтобы старое состояние исчезло.
 
@@ -270,7 +278,7 @@ fn main() {
 
 </details>
 
-<details><summary>6. Что означает `?Sized`?</summary>
+<details><summary>7. Что означает `?Sized`?</summary>
 
 Размер может быть неизвестен.
 
@@ -278,7 +286,7 @@ fn main() {
 
 </details>
 
-<details><summary>7. Что такое sealed trait?</summary>
+<details><summary>8. Что такое sealed trait?</summary>
 
 Трейт, который нельзя реализовать снаружи.
 
@@ -286,7 +294,7 @@ fn main() {
 
 </details>
 
-<details><summary>8. Что дают GAT?</summary>
+<details><summary>9. Что дают GAT?</summary>
 
 Ассоциированный тип с параметрами.
 
@@ -294,7 +302,7 @@ fn main() {
 
 </details>
 
-<details><summary>9. Что значит `for<'a>`?</summary>
+<details><summary>10. Что значит `for<'a>`?</summary>
 
 Для любого времени жизни.
 
@@ -302,7 +310,7 @@ fn main() {
 
 </details>
 
-<details><summary>10. Что значит `use<>`?</summary>
+<details><summary>11. Что значит `use<>`?</summary>
 
 Скрытый тип ничего не захватывает.
 
@@ -322,6 +330,7 @@ fn main() {
 
 ## Источники
 
+- [The Book: advanced features](https://doc.rust-lang.org/book/ch20-00-advanced-features.html)
 - [Reference: traits and dyn compatibility](https://doc.rust-lang.org/reference/items/traits.html)
 - [Reference: dynamically sized types](https://doc.rust-lang.org/reference/dynamically-sized-types.html)
 - [Reference: impl Trait](https://doc.rust-lang.org/reference/types/impl-trait.html)

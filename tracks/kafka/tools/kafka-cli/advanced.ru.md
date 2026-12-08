@@ -9,7 +9,7 @@ part: 1
 tags: [kafka, kafka-cli, kafka-topics, consumer-groups, administration]
 versions: "Apache Kafka 4.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Kafka CLI: продвинутая теория
@@ -120,5 +120,6 @@ partition: orders-0	low_watermark: 1
 
 ## Источники
 
+- [Basic Kafka operations](https://kafka.apache.org/43/documentation/#basic_ops)
 - [Kafka quickstart](https://kafka.apache.org/43/documentation/#quickstart)
 - [Security: client configuration](https://kafka.apache.org/43/documentation/#security_configclients)

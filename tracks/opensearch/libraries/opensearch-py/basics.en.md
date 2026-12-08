@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, python, opensearch-py, bulk, client-library]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # opensearch-py: basics
@@ -121,5 +121,6 @@ All of them derive from `TransportError`. The `ignore` parameter turns an expect
 
 ## Sources
 
+- [opensearch-py user guide](https://github.com/opensearch-project/opensearch-py/blob/main/USER_GUIDE.md)
 - [Python client](https://docs.opensearch.org/latest/clients/python-low-level/)
 - [Point in Time](https://docs.opensearch.org/latest/search-plugins/searching-data/point-in-time/)

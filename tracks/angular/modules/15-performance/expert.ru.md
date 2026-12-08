@@ -118,7 +118,15 @@ console.log(html(await render(Images)).replaceAll('><', '>\n<').trim());
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда загрузится код `@defer (on interaction)`?</summary>
+<details><summary>1. Чем маршрут делают ленивым?</summary>
+
+`loadComponent` или `loadChildren`.
+
+→ [основы](basics.ru.md#ленивый-маршрут)
+
+</details>
+
+<details><summary>2. Когда загрузится код `@defer (on interaction)`?</summary>
 
 После взаимодействия с заглушкой.
 
@@ -126,7 +134,7 @@ console.log(html(await render(Images)).replaceAll('><', '>\n<').trim());
 
 </details>
 
-<details><summary>2. Что делает превышение `maximumError`?</summary>
+<details><summary>3. Что делает превышение `maximumError`?</summary>
 
 Сборка падает.
 
@@ -134,7 +142,7 @@ console.log(html(await render(Images)).replaceAll('><', '>\n<').trim());
 
 </details>
 
-<details><summary>3. Триггер по умолчанию?</summary>
+<details><summary>4. Триггер по умолчанию?</summary>
 
 `on idle`.
 
@@ -142,7 +150,7 @@ console.log(html(await render(Images)).replaceAll('><', '>\n<').trim());
 
 </details>
 
-<details><summary>4. Что `track` сохраняет?</summary>
+<details><summary>5. Что `track` сохраняет?</summary>
 
 DOM-узлы тех же элементов.
 
@@ -150,7 +158,7 @@ DOM-узлы тех же элементов.
 
 </details>
 
-<details><summary>5. Когда пересчитывается `computed`?</summary>
+<details><summary>6. Когда пересчитывается `computed`?</summary>
 
 При изменении зависимостей.
 
@@ -158,7 +166,7 @@ DOM-узлы тех же элементов.
 
 </details>
 
-<details><summary>6. Как слушать частое событие дешевле?</summary>
+<details><summary>7. Как слушать частое событие дешевле?</summary>
 
 Вручную и менять сигнал по порогу.
 
@@ -166,7 +174,7 @@ DOM-узлы тех же элементов.
 
 </details>
 
-<details><summary>7. Что делает `PreloadAllModules`?</summary>
+<details><summary>8. Что делает `PreloadAllModules`?</summary>
 
 Загружает ленивые маршруты заранее.
 
@@ -174,7 +182,7 @@ DOM-узлы тех же элементов.
 
 </details>
 
-<details><summary>8. Что даёт `priority`?</summary>
+<details><summary>9. Что даёт `priority`?</summary>
 
 Немедленную загрузку с высоким приоритетом.
 
@@ -182,7 +190,7 @@ DOM-узлы тех же элементов.
 
 </details>
 
-<details><summary>9. В каком режиме работает дорожка Angular?</summary>
+<details><summary>10. В каком режиме работает дорожка Angular?</summary>
 
 Только в режиме разработки.
 
@@ -201,6 +209,7 @@ DOM-узлы тех же элементов.
 
 ## Источники
 
+- [Deferred loading](https://angular.dev/guide/templates/defer)
 - [Image optimization](https://angular.dev/guide/image-optimization)
 - [Chrome DevTools profiling](https://angular.dev/best-practices/profiling-with-chrome-devtools)
 - [Preloading strategies](https://angular.dev/api/router/PreloadAllModules)

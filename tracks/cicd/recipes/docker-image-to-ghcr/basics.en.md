@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, docker, ghcr, container-registry, supply-chain, buildkit]
 versions: "Docker 29.6.1 (BuildKit 0.31), docker/metadata-action 6, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Docker image to GHCR: basics
@@ -102,6 +102,7 @@ jobs:
 
 ## Sources
 
+- [Publishing Docker images](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
 - [Working with the Container registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 - [metadata-action](https://github.com/docker/metadata-action/blob/v6/README.md)
 - [BuildKit cache backends](https://docs.docker.com/build/cache/backends/)

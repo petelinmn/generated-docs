@@ -9,7 +9,7 @@ part: 1
 tags: [golang, error-handling, wrapping, panic, recover]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 05 · Errors
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `fmt.Errorf("read: %w", err)`:
+## 1. 🟢 The usual place of an error in results:
 
-- A) Logs the error
-- B) Adds context and keeps the cause
-- C) Replaces the cause
-- D) Panics
+- A) A pointer parameter
+- B) The last value
+- C) The first
+- D) A global
 
 <details><summary>Answer</summary>
 
-**B.** That is wrapping.
+**B.** A convention.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 To check that a file does not exist:
-
-- A) `err.Error() == "no file"`
-- B) `err == nil`
-- C) `errors.Is(err, fs.ErrNotExist)`
-- D) `err == "not found"`
-
-<details><summary>Answer</summary>
-
-**C.** Matching text is brittle.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟢 To get a `*ValidationError` out of a chain:
-
-- A) `err.(*ValidationError)`
-- B) `errors.Is(err, ValidationError)`
-- C) `errors.Unwrap(err, ValidationError)`
-- D) `errors.AsType[*ValidationError](err)`
-
-<details><summary>Answer</summary>
-
-**D.** A type assertion does not look past the wrapper.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 4. 🟡 `errors.Join(nil, nil)`:
-
-- A) `nil`
-- B) An empty non-nil error
-- C) A panic
-- D) Two errors
-
-<details><summary>Answer</summary>
-
-**A.** `nil` values are discarded.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 Where does `recover` work?
-
-- A) In `init`
-- B) In a deferred function of the panicking goroutine
-- C) Anywhere
-- D) In `main` for all goroutines
-
-<details><summary>Answer</summary>
-
-**B.** A panic unwinds its own stack.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 A panic in a goroutine without `recover`:
-
-- A) Becomes an error
-- B) Is ignored
-- C) Ends the whole process
-- D) Ends only that goroutine
-
-<details><summary>Answer</summary>
-
-**C.** It is fatal to the program.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🟡 A user typed a wrong date. Correct:
-
-- A) `panic`
-- B) `os.Exit`
-- C) Ignore
-- D) Return an error
-
-<details><summary>Answer</summary>
-
-**D.** It is an expected situation.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 `%v` instead of `%w` results in:
-
-- A) `errors.Is` not finding the cause
-- B) A panic
-- C) A lost message
-- D) Double wrapping
-
-<details><summary>Answer</summary>
-
-**A.** The cause becomes text only.
-→ [Expert theory](expert.en.md)
-
-</details>
-
-## 9. 🔴 `log.Fatal` with pending `defer`s:
+## 2. 🟢 `fmt.Errorf("read: %w", err)`:
 
 - A) Panics
-- B) Does not run them
-- C) Runs all
-- D) Runs the last
+- B) Logs the error
+- C) Adds context and keeps the cause
+- D) Replaces the cause
 
 <details><summary>Answer</summary>
 
-**B.** It calls `os.Exit`.
+**C.** That is wrapping.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 To check that a file does not exist:
+
+- A) `err == "not found"`
+- B) `err.Error() == "no file"`
+- C) `err == nil`
+- D) `errors.Is(err, fs.ErrNotExist)`
+
+<details><summary>Answer</summary>
+
+**D.** Matching text is brittle.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟢 To get a `*ValidationError` out of a chain:
+
+- A) `errors.AsType[*ValidationError](err)`
+- B) `err.(*ValidationError)`
+- C) `errors.Is(err, ValidationError)`
+- D) `errors.Unwrap(err, ValidationError)`
+
+<details><summary>Answer</summary>
+
+**A.** A type assertion does not look past the wrapper.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 `errors.Join(nil, nil)`:
+
+- A) Two errors
+- B) `nil`
+- C) An empty non-nil error
+- D) A panic
+
+<details><summary>Answer</summary>
+
+**B.** `nil` values are discarded.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 Where does `recover` work?
+
+- A) In `main` for all goroutines
+- B) In `init`
+- C) In a deferred function of the panicking goroutine
+- D) Anywhere
+
+<details><summary>Answer</summary>
+
+**C.** A panic unwinds its own stack.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 A panic in a goroutine without `recover`:
+
+- A) Ends only that goroutine
+- B) Becomes an error
+- C) Is ignored
+- D) Ends the whole process
+
+<details><summary>Answer</summary>
+
+**D.** It is fatal to the program.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 A user typed a wrong date. Correct:
+
+- A) Return an error
+- B) `panic`
+- C) `os.Exit`
+- D) Ignore
+
+<details><summary>Answer</summary>
+
+**A.** It is an expected situation.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 `%v` instead of `%w` results in:
+
+- A) Double wrapping
+- B) `errors.Is` not finding the cause
+- C) A panic
+- D) A lost message
+
+<details><summary>Answer</summary>
+
+**B.** The cause becomes text only.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 What does an `Is(target error) bool` method on an error type do?
+## 10. 🔴 `log.Fatal` with pending `defer`s:
 
-- A) Wraps the error
-- B) Is needed by `recover`
-- C) Customizes matching in `errors.Is`
-- D) Replaces `Error()`
+- A) Runs the last
+- B) Panics
+- C) Does not run them
+- D) Runs all
 
 <details><summary>Answer</summary>
 
-**C.** That puts the type in a category.
+**C.** It calls `os.Exit`.
+→ [Expert theory](expert.en.md)
+
+</details>
+
+## 11. 🔴 What does an `Is(target error) bool` method on an error type do?
+
+- A) Replaces `Error()`
+- B) Wraps the error
+- C) Is needed by `recover`
+- D) Customizes matching in `errors.Is`
+
+<details><summary>Answer</summary>
+
+**D.** That puts the type in a category.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -9,7 +9,7 @@ part: 3
 tags: [reliability, disaster-recovery, availability-zones, rpo-rto, backup]
 versions: "Azure reliability; Azure.Storage.Blobs 12.30.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Надёжность и аварийное восстановление: базовая теория
@@ -75,6 +75,7 @@ behind a 99.99% router       99.9897%  downtime per 30 days: 4.4 min
 
 ## Источники
 
+- [Availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)
 - [Region pairs](https://learn.microsoft.com/en-us/azure/reliability/regions-paired)
 - [Reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics)
 - [Disaster recovery](https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery)

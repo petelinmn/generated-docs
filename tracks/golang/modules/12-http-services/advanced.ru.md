@@ -9,7 +9,7 @@ part: 2
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · HTTP-сервисы: продвинутая теория
@@ -263,6 +263,7 @@ cross-site POST 403
 
 ## Источники
 
+- [net/http](https://pkg.go.dev/net/http)
 - [Routing enhancements](https://go.dev/blog/routing-enhancements)
 - [httptest](https://pkg.go.dev/net/http/httptest)
 - [Server.Shutdown](https://pkg.go.dev/net/http#Server.Shutdown)

@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, operators, switchmap, concurrency]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Higher-order mapping: expert
@@ -109,7 +109,15 @@ The result completes once the source and all relevant inner streams have complet
 
 ## Interview questions
 
-<details><summary>1. What does `switchMap` do with the previous inner?</summary>
+<details><summary>1. What does `map` returning an `Observable` give?</summary>
+
+A stream of streams.
+
+→ [basics](basics.en.md#why-flatten)
+
+</details>
+
+<details><summary>2. What does `switchMap` do with the previous inner?</summary>
 
 Unsubscribes.
 
@@ -117,7 +125,7 @@ Unsubscribes.
 
 </details>
 
-<details><summary>2. Which keeps order and loses nothing?</summary>
+<details><summary>3. Which keeps order and loses nothing?</summary>
 
 `concatMap`.
 
@@ -125,7 +133,7 @@ Unsubscribes.
 
 </details>
 
-<details><summary>3. When does `exhaustMap` drop a value?</summary>
+<details><summary>4. When does `exhaustMap` drop a value?</summary>
 
 While an inner stream is active.
 
@@ -133,7 +141,7 @@ While an inner stream is active.
 
 </details>
 
-<details><summary>4. Express `concatMap` through `mergeMap`.</summary>
+<details><summary>5. Express `concatMap` through `mergeMap`.</summary>
 
 `mergeMap` with concurrency 1.
 
@@ -141,7 +149,7 @@ While an inner stream is active.
 
 </details>
 
-<details><summary>5. Does cancellation roll back a server write?</summary>
+<details><summary>6. Does cancellation roll back a server write?</summary>
 
 No.
 
@@ -149,7 +157,7 @@ No.
 
 </details>
 
-<details><summary>6. Where to catch a request error?</summary>
+<details><summary>7. Where to catch a request error?</summary>
 
 Inside the inner stream.
 
@@ -157,7 +165,7 @@ Inside the inner stream.
 
 </details>
 
-<details><summary>7. What is `expand` for?</summary>
+<details><summary>8. What is `expand` for?</summary>
 
 Recursive loading.
 
@@ -165,7 +173,7 @@ Recursive loading.
 
 </details>
 
-<details><summary>8. `switchMap` via `switchAll`?</summary>
+<details><summary>9. `switchMap` via `switchAll`?</summary>
 
 `map` followed by `switchAll`.
 
@@ -173,7 +181,7 @@ Recursive loading.
 
 </details>
 
-<details><summary>9. What grows in `concatMap` with a fast source?</summary>
+<details><summary>10. What grows in `concatMap` with a fast source?</summary>
 
 The queue.
 
@@ -191,6 +199,7 @@ The queue.
 
 ## Sources
 
+- [switchMap](https://rxjs.dev/api/operators/switchMap)
 - [mergeMap](https://rxjs.dev/api/operators/mergeMap)
 - [concatMap](https://rxjs.dev/api/operators/concatMap)
 - [exhaustMap](https://rxjs.dev/api/operators/exhaustMap)

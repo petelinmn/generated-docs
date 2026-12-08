@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 После `button.click()` проверка DOM падает: старое значение. Чего не хватает?
+## 1. 🟢 Раннер тестов в новом проекте Angular 22:
 
-- A) Второго клика
-- B) `await fixture.whenStable()`
-- C) `TestBed.resetTestingModule()`
-- D) `vi.restoreAllMocks()`
+- A) Mocha
+- B) Vitest
+- C) Karma
+- D) Jest
 
 <details><summary>Ответ</summary>
 
-**B.** Экран обновляется позже.
+**B.** По умолчанию в `ng test`.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 Как подменить сервис в тесте?
+## 2. 🟢 После `button.click()` проверка DOM падает: старое значение. Чего не хватает?
 
-- A) Изменить исходный класс
-- B) Никак
-- C) Провайдером в `configureTestingModule`
-- D) Переписать импорт в файле
+- A) `vi.restoreAllMocks()`
+- B) Второго клика
+- C) `await fixture.whenStable()`
+- D) `TestBed.resetTestingModule()`
 
 <details><summary>Ответ</summary>
 
-**C.** Это и даёт DI.
+**C.** Экран обновляется позже.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟡 Компонент сам объявляет `providers: [Clock]`, тест подменяет `Clock` на уровне модуля. Что получит компонент?
+## 3. 🟢 Как подменить сервис в тесте?
 
-- A) Подмену
-- B) Ошибку
-- C) `null`
-- D) Настоящий `Clock`
+- A) Переписать импорт в файле
+- B) Изменить исходный класс
+- C) Никак
+- D) Провайдером в `configureTestingModule`
 
 <details><summary>Ответ</summary>
 
-**D.** Ближайший провайдер важнее.
+**D.** Это и даёт DI.
+→ [Базовая теория](basics.ru.md)
+
+</details>
+
+## 4. 🟡 Компонент сам объявляет `providers: [Clock]`, тест подменяет `Clock` на уровне модуля. Что получит компонент?
+
+- A) Настоящий `Clock`
+- B) Подмену
+- C) Ошибку
+- D) `null`
+
+<details><summary>Ответ</summary>
+
+**A.** Ближайший провайдер важнее.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 4. 🟡 Какой порядок провайдеров верен?
+## 5. 🟡 Какой порядок провайдеров верен?
 
-- A) `provideHttpClient()`, `provideHttpClientTesting()`
-- B) `provideHttpClientTesting()`, `provideHttpClient()`
-- C) Только `provideHttpClient()`
-- D) Порядок не важен
+- A) Порядок не важен
+- B) `provideHttpClient()`, `provideHttpClientTesting()`
+- C) `provideHttpClientTesting()`, `provideHttpClient()`
+- D) Только `provideHttpClient()`
 
 <details><summary>Ответ</summary>
 
-**A.** Тестовый заменяет backend.
+**B.** Тестовый заменяет backend.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 5. 🟡 Сервис с `effect`: когда эффект выполнится в тесте без компонента?
+## 6. 🟡 Сервис с `effect`: когда эффект выполнится в тесте без компонента?
 
-- A) После `expect`
-- B) После `TestBed.tick()`
-- C) Сразу в конструкторе
-- D) Никогда
+- A) Никогда
+- B) После `expect`
+- C) После `TestBed.tick()`
+- D) Сразу в конструкторе
 
 <details><summary>Ответ</summary>
 
-**B.** Эффекты асинхронны.
+**C.** Эффекты асинхронны.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 6. 🟡 Чем проверять `setTimeout` на 3 секунды?
+## 7. 🟡 Чем проверять `setTimeout` на 3 секунды?
 
-- A) `fakeAsync` без zone.js
-- B) `TestBed.tick(3000)`
-- C) `vi.useFakeTimers` и `advanceTimersByTime`
-- D) Реальным ожиданием
+- A) Реальным ожиданием
+- B) `fakeAsync` без zone.js
+- C) `TestBed.tick(3000)`
+- D) `vi.useFakeTimers` и `advanceTimersByTime`
 
 <details><summary>Ответ</summary>
 
-**C.** Быстро и детерминированно.
+**D.** Быстро и детерминированно.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 7. 🔴 Главная польза component harness:
+## 8. 🔴 Главная польза component harness:
 
-- A) Тесты идут в браузере
-- B) Не нужен `TestBed`
-- C) Автогенерация проверок
-- D) Разметку знает только harness
+- A) Разметку знает только harness
+- B) Тесты идут в браузере
+- C) Не нужен `TestBed`
+- D) Автогенерация проверок
 
 <details><summary>Ответ</summary>
 
-**D.** Меняется разметка — меняется один класс.
+**A.** Меняется разметка — меняется один класс.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 Что нельзя надёжно проверить в jsdom?
+## 9. 🔴 Что нельзя надёжно проверить в jsdom?
 
-- A) Размеры и расположение элементов
-- B) Текст в DOM
-- C) Атрибуты
-- D) Вызовы выходов
+- A) Вызовы выходов
+- B) Размеры и расположение элементов
+- C) Текст в DOM
+- D) Атрибуты
 
 <details><summary>Ответ</summary>
 
-**A.** Нет движка вёрстки.
+**B.** Нет движка вёрстки.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 Как увидеть состояние `@loading` блока `defer`?
+## 10. 🔴 Как увидеть состояние `@loading` блока `defer`?
 
-- A) Вызвать `detectChanges` дважды
-- B) Отрендерить вручную через `getDeferBlocks`
-- C) Прокрутить окно jsdom
-- D) Подождать секунду
+- A) Подождать секунду
+- B) Вызвать `detectChanges` дважды
+- C) Отрендерить вручную через `getDeferBlocks`
+- D) Прокрутить окно jsdom
 
 <details><summary>Ответ</summary>
 
-**B.** Поведение `Manual`.
+**C.** Поведение `Manual`.
 → [Экспертная теория](expert.ru.md)
 
 </details>

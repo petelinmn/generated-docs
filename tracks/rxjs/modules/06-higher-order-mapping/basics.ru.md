@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, operators, switchmap, concurrency]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Операторы высшего порядка: базовая теория
@@ -207,6 +207,7 @@ of(1, 2)
 
 ## Источники
 
+- [switchMap](https://rxjs.dev/api/operators/switchMap)
 - [mergeMap](https://rxjs.dev/api/operators/mergeMap)
 - [concatMap](https://rxjs.dev/api/operators/concatMap)
 - [exhaustMap](https://rxjs.dev/api/operators/exhaustMap)

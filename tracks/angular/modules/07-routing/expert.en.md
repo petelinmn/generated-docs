@@ -9,7 +9,7 @@ part: 1
 tags: [angular, routing, lazy-loading, route-guards]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Routing: expert
@@ -224,7 +224,15 @@ Guards in one array start concurrently and the first non-`true` in array order d
 
 ## Interview questions
 
-<details><summary>1. What is needed for parameters as inputs?</summary>
+<details><summary>1. Which route wins?</summary>
+
+The first match.
+
+→ [basics](basics.en.md#routes)
+
+</details>
+
+<details><summary>2. What is needed for parameters as inputs?</summary>
 
 `withComponentInputBinding()`.
 
@@ -232,7 +240,7 @@ Guards in one array start concurrently and the first non-`true` in array order d
 
 </details>
 
-<details><summary>2. Where does `**` go?</summary>
+<details><summary>3. Where does `**` go?</summary>
 
 Last.
 
@@ -240,7 +248,7 @@ Last.
 
 </details>
 
-<details><summary>3. How is `navigateByUrl` different?</summary>
+<details><summary>4. How is `navigateByUrl` different?</summary>
 
 It takes a whole URL string.
 
@@ -248,7 +256,7 @@ It takes a whole URL string.
 
 </details>
 
-<details><summary>4. Why `pathMatch: 'full'`?</summary>
+<details><summary>5. Why `pathMatch: 'full'`?</summary>
 
 So the empty path does not match everything.
 
@@ -256,7 +264,7 @@ So the empty path does not match everything.
 
 </details>
 
-<details><summary>5. How to redirect from a guard?</summary>
+<details><summary>6. How to redirect from a guard?</summary>
 
 Return a `UrlTree`.
 
@@ -264,7 +272,7 @@ Return a `UrlTree`.
 
 </details>
 
-<details><summary>6. What happens on `false` from `canMatch`?</summary>
+<details><summary>7. What happens on `false` from `canMatch`?</summary>
 
 The next route is tried.
 
@@ -272,7 +280,7 @@ The next route is tried.
 
 </details>
 
-<details><summary>7. Does a resolver block navigation?</summary>
+<details><summary>8. Does a resolver block navigation?</summary>
 
 Yes.
 
@@ -280,7 +288,7 @@ Yes.
 
 </details>
 
-<details><summary>8. When does a lazy component load?</summary>
+<details><summary>9. When does a lazy component load?</summary>
 
 On first navigation.
 
@@ -288,7 +296,7 @@ On first navigation.
 
 </details>
 
-<details><summary>9. Why is the `snapshot` stale?</summary>
+<details><summary>10. Why is the `snapshot` stale?</summary>
 
 The component was reused.
 
@@ -306,6 +314,7 @@ The component was reused.
 
 ## Sources
 
+- [Define routes](https://angular.dev/guide/routing/define-routes)
 - [Read route state](https://angular.dev/guide/routing/read-route-state)
 - [Route guards](https://angular.dev/guide/routing/route-guards)
 - [Data resolvers](https://angular.dev/guide/routing/data-resolvers)

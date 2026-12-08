@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, opensearch-dashboards, visualization, dev-tools, saved-objects]
 versions: "OpenSearch Dashboards 3.10.0; OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch Dashboards: expert
@@ -67,7 +67,15 @@ print(r["hits"]["total"]["value"])
 
 ## Interview questions
 
-<details><summary>1. With whose rights does a Dev Tools request run?</summary>
+<details><summary>1. What is Dashboards relative to OpenSearch?</summary>
+
+A separate client server.
+
+→ [basics](basics.en.md#running-and-checking)
+
+</details>
+
+<details><summary>2. With whose rights does a Dev Tools request run?</summary>
 
 The user's.
 
@@ -75,7 +83,7 @@ The user's.
 
 </details>
 
-<details><summary>2. Why is Discover empty?</summary>
+<details><summary>3. Why is Discover empty?</summary>
 
 Often the time range.
 
@@ -83,7 +91,7 @@ Often the time range.
 
 </details>
 
-<details><summary>3. What is behind a time histogram?</summary>
+<details><summary>4. What is behind a time histogram?</summary>
 
 `date_histogram`.
 
@@ -91,7 +99,7 @@ Often the time range.
 
 </details>
 
-<details><summary>4. Why `osd-xsrf`?</summary>
+<details><summary>5. Why `osd-xsrf`?</summary>
 
 CSRF protection.
 
@@ -99,7 +107,7 @@ CSRF protection.
 
 </details>
 
-<details><summary>5. Where are dashboards stored?</summary>
+<details><summary>6. Where are dashboards stored?</summary>
 
 In the `.kibana*` index.
 
@@ -107,7 +115,7 @@ In the `.kibana*` index.
 
 </details>
 
-<details><summary>6. What does `includeReferencesDeep` do?</summary>
+<details><summary>7. What does `includeReferencesDeep` do?</summary>
 
 Adds dependencies.
 
@@ -115,7 +123,7 @@ Adds dependencies.
 
 </details>
 
-<details><summary>7. Do tenants protect data?</summary>
+<details><summary>8. Do tenants protect data?</summary>
 
 No.
 
@@ -123,7 +131,7 @@ No.
 
 </details>
 
-<details><summary>8. What does Lucene mode map to?</summary>
+<details><summary>9. What does Lucene mode map to?</summary>
 
 `query_string`.
 
@@ -142,6 +150,7 @@ No.
 
 ## Sources
 
+- [OpenSearch Dashboards quickstart](https://docs.opensearch.org/latest/dashboards/quickstart/)
 - [Docker installation of Dashboards](https://docs.opensearch.org/latest/install-and-configure/install-dashboards/docker/)
 - [Saved objects API](https://docs.opensearch.org/latest/dashboards/management/saved-objects-api/)
 - [Discover and DQL](https://docs.opensearch.org/latest/dashboards/dql/)

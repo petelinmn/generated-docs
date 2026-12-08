@@ -100,6 +100,7 @@ Guard маршрута и скрытая кнопка управляют тол�
 
 ## Источники
 
+- [Security](https://angular.dev/best-practices/security)
 - [DomSanitizer](https://angular.dev/api/platform-browser/DomSanitizer)
 - [CSP_NONCE](https://angular.dev/api/core/CSP_NONCE)
 - [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)

@@ -9,7 +9,7 @@ part: 2
 tags: [rust, smart-pointers, reference-counting, interior-mutability]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Smart pointers: expert
@@ -113,7 +113,15 @@ RefCell<u64>    16
 
 ## Interview questions
 
-<details><summary>1. What does `Rc::clone` do?</summary>
+<details><summary>1. Why `Box` in a recursive type?</summary>
+
+It gives the field a known size.
+
+→ [basics](basics.en.md#box)
+
+</details>
+
+<details><summary>2. What does `Rc::clone` do?</summary>
 
 Increments the counter without copying the value.
 
@@ -121,7 +129,7 @@ Increments the counter without copying the value.
 
 </details>
 
-<details><summary>2. What is interior mutability?</summary>
+<details><summary>3. What is interior mutability?</summary>
 
 Mutation through a shared reference.
 
@@ -129,7 +137,7 @@ Mutation through a shared reference.
 
 </details>
 
-<details><summary>3. What do two `borrow_mut` calls cause?</summary>
+<details><summary>4. What do two `borrow_mut` calls cause?</summary>
 
 A panic.
 
@@ -137,7 +145,7 @@ A panic.
 
 </details>
 
-<details><summary>4. In what order are variables dropped?</summary>
+<details><summary>5. In what order are variables dropped?</summary>
 
 Reverse of declaration.
 
@@ -145,7 +153,7 @@ Reverse of declaration.
 
 </details>
 
-<details><summary>5. What does `Weak::upgrade` return?</summary>
+<details><summary>6. What does `Weak::upgrade` return?</summary>
 
 `Option<Rc<T>>`.
 
@@ -153,7 +161,7 @@ Reverse of declaration.
 
 </details>
 
-<details><summary>6. How does `Arc` differ from `Rc`?</summary>
+<details><summary>7. How does `Arc` differ from `Rc`?</summary>
 
 Its counter is atomic.
 
@@ -161,7 +169,7 @@ Its counter is atomic.
 
 </details>
 
-<details><summary>7. When does `Cow` clone?</summary>
+<details><summary>8. When does `Cow` clone?</summary>
 
 On the first modification of borrowed data.
 
@@ -169,7 +177,7 @@ On the first modification of borrowed data.
 
 </details>
 
-<details><summary>8. How does `Cell` differ from `RefCell`?</summary>
+<details><summary>9. How does `Cell` differ from `RefCell`?</summary>
 
 It hands out no references to the inside.
 
@@ -177,7 +185,7 @@ It hands out no references to the inside.
 
 </details>
 
-<details><summary>9. Why is `Option<Box<T>>` no bigger than `Box<T>`?</summary>
+<details><summary>10. Why is `Option<Box<T>>` no bigger than `Box<T>`?</summary>
 
 `None` is encoded as null.
 
@@ -185,7 +193,7 @@ It hands out no references to the inside.
 
 </details>
 
-<details><summary>10. Is `Drop` guaranteed to run?</summary>
+<details><summary>11. Is `Drop` guaranteed to run?</summary>
 
 No.
 
@@ -204,6 +212,7 @@ No.
 
 ## Sources
 
+- [The Book: smart pointers](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)
 - [std::rc](https://doc.rust-lang.org/std/rc/)
 - [std::cell](https://doc.rust-lang.org/std/cell/)
 - [std::sync::Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html)

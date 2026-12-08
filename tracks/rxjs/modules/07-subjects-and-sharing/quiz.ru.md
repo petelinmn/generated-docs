@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, subject, multicasting, sharereplay]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Квиз: 07 · Subject и разделение потока
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 `new BehaviorSubject('a')`, затем подписка даст:
+## 1. 🟢 Подписчик `Subject` пришёл после `next(1)`. Он получит:
 
-- A) `a` после `complete`
-- B) `a` сразу
-- C) Ничего
-- D) `undefined`
+- A) Все прошлые
+- B) Только будущие значения
+- C) Значение 1
+- D) Ошибку
 
 <details><summary>Ответ</summary>
 
-**B.** Отдаёт текущее.
+**B.** `Subject` не хранит.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 `AsyncSubject` выдаёт:
+## 2. 🟢 `new BehaviorSubject('a')`, затем подписка даст:
 
-- A) Первое значение
-- B) Два последних
-- C) Последнее значение при завершении
-- D) Каждое значение с задержкой
+- A) `undefined`
+- B) `a` после `complete`
+- C) `a` сразу
+- D) Ничего
 
 <details><summary>Ответ</summary>
 
-**C.** Только на `complete`.
+**C.** Отдаёт текущее.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟡 Два подписчика `http$` без разделения:
+## 3. 🟢 `AsyncSubject` выдаёт:
 
-- A) Один запрос
-- B) Ошибка
-- C) Второй получит кэш
-- D) Два запроса
-
-<details><summary>Ответ</summary>
-
-**D.** Холодный источник.
-→ [Продвинутая теория](advanced.ru.md)
-
-</details>
-
-## 4. 🟡 `shareReplay(1)` над `interval`, все отписались:
-
-- A) Интервал продолжает работать
-- B) Остановится
-- C) Завершится
-- D) Выдаст ошибку
+- A) Каждое значение с задержкой
+- B) Первое значение
+- C) Два последних
+- D) Последнее значение при завершении
 
 <details><summary>Ответ</summary>
 
-**A.** `refCount` по умолчанию `false`.
-→ [Продвинутая теория](advanced.ru.md)
+**D.** Только на `complete`.
+→ [Базовая теория](basics.ru.md)
 
 </details>
 
-## 5. 🟡 Как дать короткую паузу перед отключением источника?
+## 4. 🟡 Два подписчика `http$` без разделения:
 
-- A) `bufferSize: ms`
-- B) `resetOnRefCountZero: () => timer(ms)`
-- C) `delay(ms)`
-- D) `debounceTime(ms)`
-
-<details><summary>Ответ</summary>
-
-**B.** Отложенный сброс.
-→ [Продвинутая теория](advanced.ru.md)
-
-</details>
-
-## 6. 🟡 После `share` источник упал, и подписались снова:
-
-- A) Ничего не придёт
-- B) Исключение
-- C) Источник запустится заново
-- D) Та же ошибка из кэша
-
-<details><summary>Ответ</summary>
-
-**C.** `resetOnError: true`.
-→ [Продвинутая теория](advanced.ru.md)
-
-</details>
-
-## 7. 🔴 `of(1,2).pipe(share())` и две подписки подряд:
-
-- A) Второй не получит ничего
-- B) Второй получит 2
+- A) Два запроса
+- B) Один запрос
 - C) Ошибка
-- D) Источник выполнится дважды
+- D) Второй получит кэш
 
 <details><summary>Ответ</summary>
 
-**D.** Сброс после `complete`.
+**A.** Холодный источник.
+→ [Продвинутая теория](advanced.ru.md)
+
+</details>
+
+## 5. 🟡 `shareReplay(1)` над `interval`, все отписались:
+
+- A) Выдаст ошибку
+- B) Интервал продолжает работать
+- C) Остановится
+- D) Завершится
+
+<details><summary>Ответ</summary>
+
+**B.** `refCount` по умолчанию `false`.
+→ [Продвинутая теория](advanced.ru.md)
+
+</details>
+
+## 6. 🟡 Как дать короткую паузу перед отключением источника?
+
+- A) `debounceTime(ms)`
+- B) `bufferSize: ms`
+- C) `resetOnRefCountZero: () => timer(ms)`
+- D) `delay(ms)`
+
+<details><summary>Ответ</summary>
+
+**C.** Отложенный сброс.
+→ [Продвинутая теория](advanced.ru.md)
+
+</details>
+
+## 7. 🟡 После `share` источник упал, и подписались снова:
+
+- A) Та же ошибка из кэша
+- B) Ничего не придёт
+- C) Исключение
+- D) Источник запустится заново
+
+<details><summary>Ответ</summary>
+
+**D.** `resetOnError: true`.
+→ [Продвинутая теория](advanced.ru.md)
+
+</details>
+
+## 8. 🔴 `of(1,2).pipe(share())` и две подписки подряд:
+
+- A) Источник выполнится дважды
+- B) Второй не получит ничего
+- C) Второй получит 2
+- D) Ошибка
+
+<details><summary>Ответ</summary>
+
+**A.** Сброс после `complete`.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 Вызов `next` после `unsubscribe()` самого `Subject`:
+## 9. 🔴 Вызов `next` после `unsubscribe()` самого `Subject`:
 
-- A) Бросает `ObjectUnsubscribedError`
-- B) Игнорируется
-- C) Открывает заново
-- D) Выдаёт `complete`
+- A) Выдаёт `complete`
+- B) Бросает `ObjectUnsubscribedError`
+- C) Игнорируется
+- D) Открывает заново
 
 <details><summary>Ответ</summary>
 
-**A.** Объект закрыт.
+**B.** Объект закрыт.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 Что заменяет `publishReplay` и `refCount`?
+## 10. 🔴 Что заменяет `publishReplay` и `refCount`?
 
-- A) `toArray`
-- B) `share` с `ReplaySubject`
-- C) `defer`
-- D) `scan`
+- A) `scan`
+- B) `toArray`
+- C) `share` с `ReplaySubject`
+- D) `defer`
 
 <details><summary>Ответ</summary>
 
-**B.** Единый оператор.
+**C.** Единый оператор.
 → [Экспертная теория](expert.ru.md)
 
 </details>

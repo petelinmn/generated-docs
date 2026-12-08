@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, patterns, state-management, memory-leaks]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 12 · Patterns and pitfalls
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Where does `takeUntil(destroy$)` go?
+## 1. 🟢 Which set suits search as you type?
 
-- A) Anywhere
-- B) At the end of `pipe`
-- C) At the start
-- D) Inside `map`
+- A) `toArray`, `exhaustMap`
+- B) `debounceTime`, `distinctUntilChanged`, `switchMap`
+- C) `throttleTime`, `scan`, `mergeMap`
+- D) `delay`, `concatMap`
 
 <details><summary>Answer</summary>
 
-**B.** Otherwise inner streams survive.
+**B.** Pause, duplicates, cancellation.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Where do side effects belong?
+## 2. 🟢 Where does `takeUntil(destroy$)` go?
 
-- A) In `filter`
-- B) In `distinctUntilChanged`
-- C) In `tap` or `subscribe`
-- D) In `map`
+- A) Inside `map`
+- B) Anywhere
+- C) At the end of `pipe`
+- D) At the start
 
 <details><summary>Answer</summary>
 
-**C.** Transformations should be pure.
+**C.** Otherwise inner streams survive.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `combineLatest` with a source that has emitted nothing:
+## 3. 🟢 Where do side effects belong?
 
-- A) Uses `undefined`
-- B) Errors
-- C) Completes
-- D) Emits nothing
+- A) In `map`
+- B) In `filter`
+- C) In `distinctUntilChanged`
+- D) In `tap` or `subscribe`
 
 <details><summary>Answer</summary>
 
-**D.** `startWith` is needed.
+**D.** Transformations should be pure.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `combineLatest` with a source that has emitted nothing:
+
+- A) Emits nothing
+- B) Uses `undefined`
+- C) Errors
+- D) Completes
+
+<details><summary>Answer</summary>
+
+**A.** `startWith` is needed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `takeUntil(a$)` before `switchMap(() => interval(10))`, then `a$` fires:
+## 5. 🟡 `takeUntil(a$)` before `switchMap(() => interval(10))`, then `a$` fires:
 
-- A) The interval keeps ticking
-- B) Everything stops
-- C) An error
-- D) The interval restarts
-
-<details><summary>Answer</summary>
-
-**A.** Only the outer one completed.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 `from(fetchData())` without subscribing:
-
-- A) Sent on subscription
-- B) The request is already sent
-- C) No request is sent
+- A) The interval restarts
+- B) The interval keeps ticking
+- C) Everything stops
 - D) An error
 
 <details><summary>Answer</summary>
 
-**B.** The function was called.
+**B.** Only the outer one completed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 `EMPTY.pipe(first())`:
+## 6. 🟡 `from(fetchData())` without subscribing:
 
-- A) `undefined`
-- B) It hangs
-- C) An `EmptyError`
-- D) Completion
+- A) An error
+- B) Sent on subscription
+- C) The request is already sent
+- D) No request is sent
 
 <details><summary>Answer</summary>
 
-**C.** `first` requires a value.
+**C.** The function was called.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 `actions$.pipe(scan(...))` without `shareReplay`, two subscribers:
+## 7. 🟡 `EMPTY.pipe(first())`:
 
-- A) The state is shared
-- B) The second errors
-- C) Only the first gets values
-- D) Each accumulates separately
+- A) Completion
+- B) `undefined`
+- C) It hangs
+- D) An `EmptyError`
 
 <details><summary>Answer</summary>
 
-**D.** `scan` runs per subscription.
+**D.** `first` requires a value.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🔴 `actions$.pipe(scan(...))` without `shareReplay`, two subscribers:
+
+- A) Each accumulates separately
+- B) The state is shared
+- C) The second errors
+- D) Only the first gets values
+
+<details><summary>Answer</summary>
+
+**A.** `scan` runs per subscription.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `takeWhile(p, true)` differs in that:
+## 9. 🔴 `takeWhile(p, true)` differs in that:
 
-- A) It passes the value that failed the test
-- B) It inverts the test
-- C) It does not complete
-- D) It takes only the first
+- A) It takes only the first
+- B) It passes the value that failed the test
+- C) It inverts the test
+- D) It does not complete
 
 <details><summary>Answer</summary>
 
-**A.** `inclusive`.
+**B.** `inclusive`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 `subscribe(async (v) => await save(v))`:
+## 10. 🔴 `subscribe(async (v) => await save(v))`:
 
-- A) It does not compile
-- B) Saves do not wait for each other
-- C) They run one by one
-- D) Errors reach `error`
+- A) Errors reach `error`
+- B) It does not compile
+- C) Saves do not wait for each other
+- D) They run one by one
 
 <details><summary>Answer</summary>
 
-**B.** The promise is ignored; use `concatMap`.
+**C.** The promise is ignored; use `concatMap`.
 → [Expert theory](expert.en.md)
 
 </details>

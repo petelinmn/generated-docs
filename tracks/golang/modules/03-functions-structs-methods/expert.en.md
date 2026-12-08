@@ -9,7 +9,7 @@ part: 1
 tags: [golang, functions, structs, methods, pointers, defer, closures]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Functions, structs and methods: expert
@@ -70,7 +70,15 @@ With a value receiver `g.hello` copies the struct when the expression is evaluat
 
 ## Interview questions
 
-<details><summary>1. When is a pointer receiver needed?</summary>
+<details><summary>1. Is there function overloading?</summary>
+
+No.
+
+→ [basics](basics.en.md#functions)
+
+</details>
+
+<details><summary>2. When is a pointer receiver needed?</summary>
 
 To modify the object or avoid copying it.
 
@@ -78,7 +86,7 @@ To modify the object or avoid copying it.
 
 </details>
 
-<details><summary>2. Is returning the address of a local safe?</summary>
+<details><summary>3. Is returning the address of a local safe?</summary>
 
 Yes.
 
@@ -86,7 +94,7 @@ Yes.
 
 </details>
 
-<details><summary>3. When are `defer` arguments evaluated?</summary>
+<details><summary>4. When are `defer` arguments evaluated?</summary>
 
 When the `defer` statement runs.
 
@@ -94,7 +102,7 @@ When the `defer` statement runs.
 
 </details>
 
-<details><summary>4. In what order do deferred calls run?</summary>
+<details><summary>5. In what order do deferred calls run?</summary>
 
 Reverse.
 
@@ -102,7 +110,7 @@ Reverse.
 
 </details>
 
-<details><summary>5. What does a closure capture?</summary>
+<details><summary>6. What does a closure capture?</summary>
 
 The variable.
 
@@ -110,7 +118,7 @@ The variable.
 
 </details>
 
-<details><summary>6. Why does changing `v` in `range` not change the slice?</summary>
+<details><summary>7. Why does changing `v` in `range` not change the slice?</summary>
 
 It is a copy.
 
@@ -118,7 +126,7 @@ It is a copy.
 
 </details>
 
-<details><summary>7. Embedding versus inheritance?</summary>
+<details><summary>8. Embedding versus inheritance?</summary>
 
 No subtyping and no virtual calls.
 
@@ -126,7 +134,7 @@ No subtyping and no virtual calls.
 
 </details>
 
-<details><summary>8. Which methods are in the set of a `T` value?</summary>
+<details><summary>9. Which methods are in the set of a `T` value?</summary>
 
 Only those with receiver `T`.
 
@@ -134,7 +142,7 @@ Only those with receiver `T`.
 
 </details>
 
-<details><summary>9. Is a pointer always faster than a value?</summary>
+<details><summary>10. Is a pointer always faster than a value?</summary>
 
 No, it can add GC load.
 
@@ -153,6 +161,7 @@ No, it can add GC load.
 
 ## Sources
 
+- [Function types](https://go.dev/ref/spec#Function_types)
 - [Method sets](https://go.dev/ref/spec#Method_sets)
 - [Defer statements](https://go.dev/ref/spec#Defer_statements)
 - [Defer, panic and recover](https://go.dev/blog/defer-panic-and-recover)

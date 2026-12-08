@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, operators, combination, forkjoin]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Комбинирование потоков: продвинутая теория
@@ -153,6 +153,7 @@ forkJoin({
 
 ## Источники
 
+- [combineLatest](https://rxjs.dev/api/index/function/combineLatest)
 - [forkJoin](https://rxjs.dev/api/index/function/forkJoin)
 - [merge](https://rxjs.dev/api/index/function/merge)
 - [concat](https://rxjs.dev/api/index/function/concat)

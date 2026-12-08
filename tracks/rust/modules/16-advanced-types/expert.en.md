@@ -9,7 +9,7 @@ part: 3
 tags: [rust, type-system, traits, generics, typestate]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Advanced type system: expert
@@ -230,7 +230,15 @@ Offending methods can be excluded with `where Self: Sized`.
 
 ## Interview questions
 
-<details><summary>1. Associated type or trait parameter?</summary>
+<details><summary>1. What does `&dyn Trait` consist of?</summary>
+
+Data address and vtable address.
+
+→ [basics](basics.en.md#static-and-dynamic-dispatch)
+
+</details>
+
+<details><summary>2. Associated type or trait parameter?</summary>
 
 A type when there is one choice per implementation.
 
@@ -238,7 +246,7 @@ A type when there is one choice per implementation.
 
 </details>
 
-<details><summary>2. What does the newtype cost here?</summary>
+<details><summary>3. What does the newtype cost here?</summary>
 
 The same as its field.
 
@@ -246,7 +254,7 @@ The same as its field.
 
 </details>
 
-<details><summary>3. What does the orphan rule forbid?</summary>
+<details><summary>4. What does the orphan rule forbid?</summary>
 
 A foreign trait for a foreign type.
 
@@ -254,7 +262,7 @@ A foreign trait for a foreign type.
 
 </details>
 
-<details><summary>4. Why does a generic method block `dyn`?</summary>
+<details><summary>5. Why does a generic method block `dyn`?</summary>
 
 The table cannot be filled for it.
 
@@ -262,7 +270,7 @@ The table cannot be filled for it.
 
 </details>
 
-<details><summary>5. Why does typestate take `self` by value?</summary>
+<details><summary>6. Why does typestate take `self` by value?</summary>
 
 So the old state disappears.
 
@@ -270,7 +278,7 @@ So the old state disappears.
 
 </details>
 
-<details><summary>6. What does `?Sized` mean?</summary>
+<details><summary>7. What does `?Sized` mean?</summary>
 
 The size may be unknown.
 
@@ -278,7 +286,7 @@ The size may be unknown.
 
 </details>
 
-<details><summary>7. What is a sealed trait?</summary>
+<details><summary>8. What is a sealed trait?</summary>
 
 One that cannot be implemented outside.
 
@@ -286,7 +294,7 @@ One that cannot be implemented outside.
 
 </details>
 
-<details><summary>8. What do GATs give?</summary>
+<details><summary>9. What do GATs give?</summary>
 
 An associated type with parameters.
 
@@ -294,7 +302,7 @@ An associated type with parameters.
 
 </details>
 
-<details><summary>9. What does `for<'a>` mean?</summary>
+<details><summary>10. What does `for<'a>` mean?</summary>
 
 For every lifetime.
 
@@ -302,7 +310,7 @@ For every lifetime.
 
 </details>
 
-<details><summary>10. What does `use<>` mean?</summary>
+<details><summary>11. What does `use<>` mean?</summary>
 
 The hidden type captures nothing.
 
@@ -322,6 +330,7 @@ The hidden type captures nothing.
 
 ## Sources
 
+- [The Book: advanced features](https://doc.rust-lang.org/book/ch20-00-advanced-features.html)
 - [Reference: traits and dyn compatibility](https://doc.rust-lang.org/reference/items/traits.html)
 - [Reference: dynamically sized types](https://doc.rust-lang.org/reference/dynamically-sized-types.html)
 - [Reference: impl Trait](https://doc.rust-lang.org/reference/types/impl-trait.html)

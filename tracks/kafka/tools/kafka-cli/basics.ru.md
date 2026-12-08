@@ -9,7 +9,7 @@ part: 1
 tags: [kafka, kafka-cli, kafka-topics, consumer-groups, administration]
 versions: "Apache Kafka 4.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Kafka CLI: базовая теория
@@ -101,5 +101,6 @@ Consumer group 'billing' has no active members.
 
 ## Источники
 
+- [Basic Kafka operations](https://kafka.apache.org/43/documentation/#basic_ops)
 - [Kafka quickstart](https://kafka.apache.org/43/documentation/#quickstart)
 - [Security: client configuration](https://kafka.apache.org/43/documentation/#security_configclients)

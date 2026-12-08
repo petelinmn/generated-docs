@@ -9,7 +9,7 @@ part: 1
 tags: [golang, interfaces, embedding, type-switch, polymorphism]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Interfaces: expert
@@ -93,7 +93,15 @@ Comparing interfaces always compiles but panics if the dynamic type is not compa
 
 ## Interview questions
 
-<details><summary>1. What method does `io.Writer` have?</summary>
+<details><summary>1. How does a type declare it implements an interface?</summary>
+
+It does not: having the methods suffices.
+
+→ [basics](basics.en.md#implicit-satisfaction)
+
+</details>
+
+<details><summary>2. What method does `io.Writer` have?</summary>
 
 `Write([]byte) (int, error)`.
 
@@ -101,7 +109,7 @@ Comparing interfaces always compiles but panics if the dynamic type is not compa
 
 </details>
 
-<details><summary>2. What does `v.(int)` without `ok` do on a mismatch?</summary>
+<details><summary>3. What does `v.(int)` without `ok` do on a mismatch?</summary>
 
 Panics.
 
@@ -109,7 +117,7 @@ Panics.
 
 </details>
 
-<details><summary>3. When is an interface `nil`?</summary>
+<details><summary>4. When is an interface `nil`?</summary>
 
 When it has neither type nor value.
 
@@ -117,7 +125,7 @@ When it has neither type nor value.
 
 </details>
 
-<details><summary>4. Why does `Doc{}` not satisfy it when the method is on `*Doc`?</summary>
+<details><summary>5. Why does `Doc{}` not satisfy it when the method is on `*Doc`?</summary>
 
 The method is not in the value's set.
 
@@ -125,7 +133,7 @@ The method is not in the value's set.
 
 </details>
 
-<details><summary>5. Where to declare an interface?</summary>
+<details><summary>6. Where to declare an interface?</summary>
 
 At the consumer.
 
@@ -133,7 +141,7 @@ At the consumer.
 
 </details>
 
-<details><summary>6. What is an interface value made of?</summary>
+<details><summary>7. What is an interface value made of?</summary>
 
 Type information and data.
 
@@ -141,7 +149,7 @@ Type information and data.
 
 </details>
 
-<details><summary>7. Can `==` on interfaces panic?</summary>
+<details><summary>8. Can `==` on interfaces panic?</summary>
 
 Yes, for a non-comparable dynamic type.
 
@@ -149,7 +157,7 @@ Yes, for a non-comparable dynamic type.
 
 </details>
 
-<details><summary>8. Why not just add a method to a public interface?</summary>
+<details><summary>9. Why not just add a method to a public interface?</summary>
 
 It breaks implementations.
 
@@ -157,7 +165,7 @@ It breaks implementations.
 
 </details>
 
-<details><summary>9. What does "accept interfaces, return structs" mean?</summary>
+<details><summary>10. What does "accept interfaces, return structs" mean?</summary>
 
 Flexible input, concrete output.
 
@@ -176,6 +184,7 @@ Flexible input, concrete output.
 
 ## Sources
 
+- [Interface types](https://go.dev/ref/spec#Interface_types)
 - [Effective Go: interfaces](https://go.dev/doc/effective_go#interfaces)
 - [Why is my nil error value not equal to nil](https://go.dev/doc/faq#nil_error)
 - [Type assertions](https://go.dev/ref/spec#Type_assertions)

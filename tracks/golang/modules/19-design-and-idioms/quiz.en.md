@@ -9,7 +9,7 @@ part: 3
 tags: [golang, project-layout, api-design, dependency-injection, idioms]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 19 · Design and idioms
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A good package name:
+## 1. 🟢 Where is an interface usually declared?
 
-- A) `models_v2`
-- B) `billing`
-- C) `utils`
-- D) `common`
+- A) Always in `main`
+- B) In the consuming package
+- C) In the implementing package
+- D) In a shared `interfaces` package
 
 <details><summary>Answer</summary>
 
-**B.** The name says what it provides.
+**B.** It then holds only what is needed.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Who can import `internal/x`:
+## 2. 🟢 A good package name:
 
-- A) Only `main`
-- B) Only tests
-- C) Code within the parent of `internal`
-- D) Any module
+- A) `common`
+- B) `models_v2`
+- C) `billing`
+- D) `utils`
 
 <details><summary>Answer</summary>
 
-**C.** The compiler enforces it.
+**C.** The name says what it provides.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `var e *MyErr; return e` from a function returning `error`:
+## 3. 🟢 Who can import `internal/x`:
 
-- A) Is `nil`
-- B) Panics at once
-- C) A compile error
-- D) Is not `nil`
+- A) Any module
+- B) Only `main`
+- C) Only tests
+- D) Code within the parent of `internal`
 
 <details><summary>Answer</summary>
 
-**D.** The interface has a type set.
+**D.** The compiler enforces it.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `var e *MyErr; return e` from a function returning `error`:
+
+- A) Is not `nil`
+- B) Is `nil`
+- C) Panics at once
+- D) A compile error
+
+<details><summary>Answer</summary>
+
+**A.** The interface has a type set.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `x, err := f()` inside an `if` with outer `x`, `err`:
+## 5. 🟡 `x, err := f()` inside an `if` with outer `x`, `err`:
 
-- A) Declares new variables
-- B) Assigns the outer ones
-- C) A compile error
-- D) A panic
+- A) A panic
+- B) Declares new variables
+- C) Assigns the outer ones
+- D) A compile error
 
 <details><summary>Answer</summary>
 
-**A.** This is shadowing.
+**B.** This is shadowing.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `defer f.Close()` in a loop over a thousand files:
+## 6. 🟡 `defer f.Close()` in a loop over a thousand files:
 
-- A) A compile error
-- B) Files stay open until the function ends
-- C) Close each iteration
-- D) Never close
+- A) Never close
+- B) A compile error
+- C) Files stay open until the function ends
+- D) Close each iteration
 
 <details><summary>Answer</summary>
 
-**B.** Move the body into a function.
+**C.** Move the body into a function.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 The zero value of `sync.Mutex`:
+## 7. 🟡 The zero value of `sync.Mutex`:
 
-- A) Is locked
-- B) Panics on `Lock`
-- C) A ready, unlocked mutex
-- D) Needs `New`
+- A) Needs `New`
+- B) Is locked
+- C) Panics on `Lock`
+- D) A ready, unlocked mutex
 
 <details><summary>Answer</summary>
 
-**C.** A useful zero value.
+**D.** A useful zero value.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A library function got invalid input:
+## 8. 🔴 A library function got invalid input:
 
-- A) Call `os.Exit`
-- B) Call `log.Fatal`
-- C) Silently fix it
-- D) Return an error
+- A) Return an error
+- B) Call `os.Exit`
+- C) Call `log.Fatal`
+- D) Silently fix it
 
 <details><summary>Answer</summary>
 
-**D.** The caller decides.
+**A.** The caller decides.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Adding a method to an exported interface:
+## 9. 🔴 Adding a method to an exported interface:
 
-- A) Breaks others' implementations
-- B) Is always safe
-- C) Breaks only tests
-- D) Is impossible
+- A) Is impossible
+- B) Breaks others' implementations
+- C) Is always safe
+- D) Breaks only tests
 
 <details><summary>Answer</summary>
 
-**A.** They lack the method.
+**B.** They lack the method.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The official module layout guide:
+## 10. 🔴 The official module layout guide:
 
-- A) There is none
-- B) go.dev/doc/modules/layout
-- C) The popular project-layout repository
-- D) A mandatory `pkg` directory
+- A) A mandatory `pkg` directory
+- B) There is none
+- C) go.dev/doc/modules/layout
+- D) The popular project-layout repository
 
 <details><summary>Answer</summary>
 
-**B.** Third-party templates are not a standard.
+**C.** Third-party templates are not a standard.
 → [Expert theory](expert.en.md)
 
 </details>

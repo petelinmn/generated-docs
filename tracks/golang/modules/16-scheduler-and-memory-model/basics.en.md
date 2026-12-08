@@ -9,7 +9,7 @@ part: 3
 tags: [golang, scheduler, memory-model, concurrency, data-race]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Scheduler and memory model: basics
@@ -127,6 +127,7 @@ Since Go 1.14 the runtime preempts a goroutine asynchronously even when its loop
 
 ## Sources
 
+- [The Go Memory Model](https://go.dev/ref/mem)
 - [Data Race Detector](https://go.dev/doc/articles/race_detector)
 - [runtime scheduler source](https://go.dev/src/runtime/proc.go)
 - [runtime: environment variables](https://pkg.go.dev/runtime#hdr-Environment_Variables)

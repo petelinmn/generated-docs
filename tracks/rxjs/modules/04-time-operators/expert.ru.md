@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, debounce, throttling, timeouts]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Операторы времени: экспертная теория
@@ -114,7 +114,15 @@ scheduler.run(() => {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что отдаёт `throttleTime` по умолчанию?</summary>
+<details><summary>1. Что отдаёт `debounceTime`?</summary>
+
+Последнее значение после паузы.
+
+→ [основы](basics.ru.md#debouncetime)
+
+</details>
+
+<details><summary>2. Что отдаёт `throttleTime` по умолчанию?</summary>
 
 Первое значение интервала.
 
@@ -122,7 +130,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>2. Меняет ли `delay` интервалы между значениями?</summary>
+<details><summary>3. Меняет ли `delay` интервалы между значениями?</summary>
 
 Нет.
 
@@ -130,7 +138,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>3. Чем `bufferCount` отличается от `bufferTime`?</summary>
+<details><summary>4. Чем `bufferCount` отличается от `bufferTime`?</summary>
 
 Закрывает буфер по числу элементов.
 
@@ -138,7 +146,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>4. Чем `auditTime` отличается от `sampleTime`?</summary>
+<details><summary>5. Чем `auditTime` отличается от `sampleTime`?</summary>
 
 Началом отсчёта интервала.
 
@@ -146,7 +154,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>5. Что делает `timeout` с `with`?</summary>
+<details><summary>6. Что делает `timeout` с `with`?</summary>
 
 Переключается на запасной поток.
 
@@ -154,7 +162,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>6. Чем `first` отличается от `each`?</summary>
+<details><summary>7. Чем `first` отличается от `each`?</summary>
 
 Ограничивает только ожидание первого значения.
 
@@ -162,7 +170,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>7. Зачем `filter` после `bufferTime`?</summary>
+<details><summary>8. Зачем `filter` после `bufferTime`?</summary>
 
 Убрать пустые пачки.
 
@@ -170,7 +178,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>8. Чем `windowTime` отличается от `bufferTime`?</summary>
+<details><summary>9. Чем `windowTime` отличается от `bufferTime`?</summary>
 
 Отдаёт потоки, а не массивы.
 
@@ -178,7 +186,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>9. Как тестировать операторы времени?</summary>
+<details><summary>10. Как тестировать операторы времени?</summary>
 
 Виртуальными часами планировщика.
 
@@ -196,6 +204,7 @@ scheduler.run(() => {
 
 ## Источники
 
+- [debounceTime](https://rxjs.dev/api/operators/debounceTime)
 - [throttleTime](https://rxjs.dev/api/operators/throttleTime)
 - [auditTime](https://rxjs.dev/api/operators/auditTime)
 - [sampleTime](https://rxjs.dev/api/operators/sampleTime)

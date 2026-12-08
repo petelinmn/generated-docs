@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `inputBinding('text', this.message)` with a `message` signal:
+## 1. 🟢 Three known card variants. What is simplest?
 
-- A) The link is two-way
-- B) The input follows the signal
-- C) The value is copied once
+- A) A custom injector
+- B) `@switch`
+- C) `createComponent`
+- D) `NgComponentOutlet` with a registry
+
+<details><summary>Answer</summary>
+
+**B.** Nothing dynamic is needed.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 2. 🟢 `inputBinding('text', this.message)` with a `message` signal:
+
+- A) An error
+- B) The link is two-way
+- C) The input follows the signal
+- D) The value is copied once
+
+<details><summary>Answer</summary>
+
+**C.** The binding is reactive.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 Which context property feeds `let-name`?
+
+- A) `name`
+- B) `$value`
+- C) `item`
+- D) `$implicit`
+
+<details><summary>Answer</summary>
+
+**D.** A bare `let-x`.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 A component made with `createComponent` does not update. Why:
+
+- A) The view is not attached to `ApplicationRef`
+- B) There is no `NgModule`
+- C) zone.js is required
+- D) The component is not standalone
+
+<details><summary>Answer</summary>
+
+**A.** Use `attachView`.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 5. 🟡 Two providers of one token without `multi`:
+
+- A) The first one wins
+- B) The last one wins
+- C) An array of two
 - D) An error
 
 <details><summary>Answer</summary>
 
-**B.** The binding is reactive.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 2. 🟢 Which context property feeds `let-name`?
-
-- A) `$value`
-- B) `item`
-- C) `$implicit`
-- D) `name`
-
-<details><summary>Answer</summary>
-
-**C.** A bare `let-x`.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟡 A component made with `createComponent` does not update. Why:
-
-- A) There is no `NgModule`
-- B) zone.js is required
-- C) The component is not standalone
-- D) The view is not attached to `ApplicationRef`
-
-<details><summary>Answer</summary>
-
-**D.** Use `attachView`.
+**B.** Replacement, not merging.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 Two providers of one token without `multi`:
+## 6. 🟡 `ref.destroy()` on a component from a `ViewContainerRef`:
 
-- A) The last one wins
-- B) An array of two
-- C) An error
-- D) The first one wins
+- A) Hides it with a style
+- B) Nothing without `detectChanges`
+- C) Removes it from the DOM
+- D) Only unsubscribes outputs
 
 <details><summary>Answer</summary>
 
-**A.** Replacement, not merging.
+**C.** Destroying removes the view.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `ref.destroy()` on a component from a `ViewContainerRef`:
+## 7. 🟡 A dashboard must not know concrete widgets. What to use?
 
-- A) Nothing without `detectChanges`
-- B) Removes it from the DOM
-- C) Only unsubscribes outputs
-- D) Hides it with a style
+- A) A `@switch` over names
+- B) A global array mutated by widgets
+- C) Inheritance
+- D) A multi provider with a token
 
 <details><summary>Answer</summary>
 
-**B.** Destroying removes the view.
+**D.** Extension without editing the dashboard.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 A dashboard must not know concrete widgets. What to use?
+## 8. 🔴 Are `providers` of the `admin` route visible to `home`?
 
-- A) A global array mutated by widgets
-- B) Inheritance
-- C) A multi provider with a token
-- D) A `@switch` over names
-
-<details><summary>Answer</summary>
-
-**C.** Extension without editing the dashboard.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🔴 Are `providers` of the `admin` route visible to `home`?
-
-- A) Yes
-- B) Only after visiting admin
-- C) Only in development
-- D) No
+- A) No
+- B) Yes
+- C) Only after visiting admin
+- D) Only in development
 
 <details><summary>Answer</summary>
 
-**D.** The subtree has its own injector.
+**A.** The subtree has its own injector.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `inject(Tabs)` in a `Tab` outside `appTabs` without options:
+## 9. 🔴 `inject(Tabs)` in a `Tab` outside `appTabs` without options:
 
-- A) An injection error
-- B) `null`
-- C) A new instance
-- D) `undefined`
+- A) `undefined`
+- B) An injection error
+- C) `null`
+- D) A new instance
 
 <details><summary>Answer</summary>
 
-**A.** `optional` is needed.
+**B.** `optional` is needed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What does `child.destroy()` of an environment injector release?
+## 10. 🔴 What does `child.destroy()` of an environment injector release?
 
-- A) Nothing
-- B) The services it created
-- C) The whole root injector
-- D) Tokens only
+- A) Tokens only
+- B) Nothing
+- C) The services it created
+- D) The whole root injector
 
 <details><summary>Answer</summary>
 
-**B.** `DestroyRef` callbacks fire.
+**C.** `DestroyRef` callbacks fire.
 → [Expert theory](expert.en.md)
 
 </details>

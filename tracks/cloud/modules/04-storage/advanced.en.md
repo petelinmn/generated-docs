@@ -9,7 +9,7 @@ part: 1
 tags: [storage, blob-storage, queues, sas, optimistic-concurrency]
 versions: "Azure Storage; Azurite 3.38.0; Azure.Storage.Blobs 12.30.2; Azure.Storage.Queues 12.28.2; Azure.Data.Tables 12.13.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Storage: advanced
@@ -156,6 +156,7 @@ Deleting, overwriting or moving earlier than the minimum is charged for the rema
 
 ## Sources
 
+- [Storage redundancy](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)
 - [Access tiers](https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview)
 - [Shared access signatures](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview)
 - [Queue Storage](https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction)

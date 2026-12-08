@@ -9,7 +9,7 @@ part: 2
 tags: [golang, io, files, json, time]
 versions: "Go 1.27; encoding/json, encoding/json/v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Ввод-вывод и кодирование: экспертная теория
@@ -166,7 +166,15 @@ templates/mail.txt: Hello from inside the binary
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем `scanner.Err()`?</summary>
+<details><summary>1. Что значит `io.EOF`?</summary>
+
+Данные закончились, это не сбой.
+
+→ [основы](basics.ru.md#reader)
+
+</details>
+
+<details><summary>2. Зачем `scanner.Err()`?</summary>
 
 `Scan` возвращает только `false`.
 
@@ -174,7 +182,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>2. Что будет без `Flush`?</summary>
+<details><summary>3. Что будет без `Flush`?</summary>
 
 Часть данных останется в буфере и потеряется.
 
@@ -182,7 +190,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>3. Какие поля попадают в JSON?</summary>
+<details><summary>4. Какие поля попадают в JSON?</summary>
 
 Экспортируемые.
 
@@ -190,7 +198,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>4. Как не загрузить весь JSON в память?</summary>
+<details><summary>5. Как не загрузить весь JSON в память?</summary>
 
 `json.Decoder`.
 
@@ -198,7 +206,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>5. Чем опасны числа в `any`?</summary>
+<details><summary>6. Чем опасны числа в `any`?</summary>
 
 Теряют точность как `float64`.
 
@@ -206,7 +214,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>6. Как сравнить два `time.Time`?</summary>
+<details><summary>7. Как сравнить два `time.Time`?</summary>
 
 `Equal`.
 
@@ -214,7 +222,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>7. Чем `json/v2` строже?</summary>
+<details><summary>8. Чем `json/v2` строже?</summary>
 
 Регистр имён, дубликаты, UTF-8.
 
@@ -222,7 +230,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>8. Защищает ли `filepath.Join` от `..`?</summary>
+<details><summary>9. Защищает ли `filepath.Join` от `..`?</summary>
 
 Нет.
 
@@ -230,7 +238,7 @@ templates/mail.txt: Hello from inside the binary
 
 </details>
 
-<details><summary>9. Что даёт `//go:embed`?</summary>
+<details><summary>10. Что даёт `//go:embed`?</summary>
 
 Файлы внутри бинарника.
 
@@ -250,6 +258,7 @@ templates/mail.txt: Hello from inside the binary
 
 ## Источники
 
+- [io package](https://pkg.go.dev/io)
 - [bufio package](https://pkg.go.dev/bufio)
 - [os package](https://pkg.go.dev/os)
 - [encoding/json](https://pkg.go.dev/encoding/json)

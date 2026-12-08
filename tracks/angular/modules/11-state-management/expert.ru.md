@@ -140,7 +140,15 @@ console.log(store.double());
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем приватный записываемый сигнал?</summary>
+<details><summary>1. Где держать состояние, нужное одному компоненту?</summary>
+
+В нём самом.
+
+→ [основы](basics.ru.md#в-компоненте)
+
+</details>
+
+<details><summary>2. Зачем приватный записываемый сигнал?</summary>
 
 Чтобы менять только методами.
 
@@ -148,7 +156,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>2. Что хранить: объект или его `id`?</summary>
+<details><summary>3. Что хранить: объект или его `id`?</summary>
 
 `id`, а объект вычислять.
 
@@ -156,7 +164,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>3. Чем меняют состояние SignalStore?</summary>
+<details><summary>4. Чем меняют состояние SignalStore?</summary>
 
 `patchState`.
 
@@ -164,7 +172,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>4. Можно ли вызвать `patchState` снаружи?</summary>
+<details><summary>5. Можно ли вызвать `patchState` снаружи?</summary>
 
 По умолчанию нет.
 
@@ -172,7 +180,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>5. Как прочитать вложенное поле?</summary>
+<details><summary>6. Как прочитать вложенное поле?</summary>
 
 `store.user.theme()`.
 
@@ -180,7 +188,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>6. Заменит ли `addEntities` существующую запись?</summary>
+<details><summary>7. Заменит ли `addEntities` существующую запись?</summary>
 
 Нет.
 
@@ -188,7 +196,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>7. Где `catchError` в `rxMethod`?</summary>
+<details><summary>8. Где `catchError` в `rxMethod`?</summary>
 
 Внутри `switchMap`.
 
@@ -196,7 +204,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>8. Как переиспользовать часть стора?</summary>
+<details><summary>9. Как переиспользовать часть стора?</summary>
 
 `signalStoreFeature`.
 
@@ -204,7 +212,7 @@ console.log(store.double());
 
 </details>
 
-<details><summary>9. Как записать состояние в тесте?</summary>
+<details><summary>10. Как записать состояние в тесте?</summary>
 
 `unprotected`.
 
@@ -223,5 +231,6 @@ console.log(store.double());
 
 ## Источники
 
+- [SignalStore](https://ngrx.io/guide/signals/signal-store)
 - [NgRx source](https://github.com/ngrx/platform/tree/main/modules/signals)
 - [Signals](https://angular.dev/guide/signals)

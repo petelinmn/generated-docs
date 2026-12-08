@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, python, confluent-kafka, librdkafka, client-library]
 versions: "Apache Kafka 4.3.1; confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # confluent-kafka: экспертная теория
@@ -147,7 +147,15 @@ sent: 100 in queue: 0
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что значит `poll() is None`?</summary>
+<details><summary>1. Что возвращает `produce`?</summary>
+
+Ничего; результат придёт в callback.
+
+→ [основы](basics.ru.md#продюсер)
+
+</details>
+
+<details><summary>2. Что значит `poll() is None`?</summary>
 
 Пока нет сообщений.
 
@@ -155,7 +163,7 @@ sent: 100 in queue: 0
 
 </details>
 
-<details><summary>2. Когда возникает `BufferError`?</summary>
+<details><summary>3. Когда возникает `BufferError`?</summary>
 
 Локальная очередь полна.
 
@@ -163,7 +171,7 @@ sent: 100 in queue: 0
 
 </details>
 
-<details><summary>3. Когда callback получит ошибку недоступного брокера?</summary>
+<details><summary>4. Когда callback получит ошибку недоступного брокера?</summary>
 
 После `message.timeout.ms`.
 
@@ -171,7 +179,7 @@ sent: 100 in queue: 0
 
 </details>
 
-<details><summary>4. Какое смещение фиксирует `commit(message=m)`?</summary>
+<details><summary>5. Какое смещение фиксирует `commit(message=m)`?</summary>
 
 `m.offset() + 1`.
 
@@ -179,7 +187,7 @@ sent: 100 in queue: 0
 
 </details>
 
-<details><summary>5. Где выполняются `on_assign`?</summary>
+<details><summary>6. Где выполняются `on_assign`?</summary>
 
 Внутри `poll`.
 
@@ -187,7 +195,7 @@ sent: 100 in queue: 0
 
 </details>
 
-<details><summary>6. Чем опасен разный партиционер у писателей?</summary>
+<details><summary>7. Чем опасен разный партиционер у писателей?</summary>
 
 Один ключ в разных партициях.
 
@@ -195,7 +203,7 @@ sent: 100 in queue: 0
 
 </details>
 
-<details><summary>7. Что делает `txn_requires_abort()`?</summary>
+<details><summary>8. Что делает `txn_requires_abort()`?</summary>
 
 Говорит, что транзакцию надо отменить.
 
@@ -203,7 +211,7 @@ sent: 100 in queue: 0
 
 </details>
 
-<details><summary>8. Почему потребителя исключили из группы?</summary>
+<details><summary>9. Почему потребителя исключили из группы?</summary>
 
 Долго не вызывал `poll`.
 
@@ -223,5 +231,6 @@ sent: 100 in queue: 0
 
 ## Источники
 
+- [confluent-kafka-python API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html)
 - [librdkafka configuration 2.16.0](https://github.com/confluentinc/librdkafka/blob/v2.16.0/CONFIGURATION.md)
 - [confluent-kafka-python repository](https://github.com/confluentinc/confluent-kafka-python)

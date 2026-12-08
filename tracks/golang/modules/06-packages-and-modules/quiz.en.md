@@ -9,7 +9,7 @@ part: 1
 tags: [golang, packages, modules, versioning, workspaces]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 06 · Packages and modules
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `go mod tidy`:
+## 1. 🟢 What is exported from a package?
 
-- A) Deletes the cache
-- B) Matches `go.mod` to the imports
-- C) Upgrades everything to the newest
-- D) Formats code
+- A) Only types
+- B) Names starting upper case
+- C) Everything
+- D) Names marked `public`
 
 <details><summary>Answer</summary>
 
-**B.** Versions are not raised needlessly.
+**B.** The case of the first letter.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `import _ "driver"`:
+## 2. 🟢 `go mod tidy`:
 
-- A) Ignores the package entirely
-- B) Makes the package private
-- C) Only runs the package's initialization
-- D) Imports all names
+- A) Formats code
+- B) Deletes the cache
+- C) Matches `go.mod` to the imports
+- D) Upgrades everything to the newest
 
 <details><summary>Answer</summary>
 
-**C.** Used for the side effect.
+**C.** Versions are not raised needlessly.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Which dependency files are committed?
+## 3. 🟢 `import _ "driver"`:
 
-- A) Only `go.mod`
-- B) The module cache
-- C) Neither
-- D) `go.mod` and `go.sum`
+- A) Imports all names
+- B) Ignores the package entirely
+- C) Makes the package private
+- D) Only runs the package's initialization
 
 <details><summary>Answer</summary>
 
-**D.** Checksums guard against tampering.
+**D.** Used for the side effect.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A requires x v1.2, B requires x v1.4, v1.9 is published. Selected:
+## 4. 🟢 Which dependency files are committed?
 
-- A) v1.4
-- B) v1.9
-- C) v1.2
-- D) Both v1.2 and v1.4
+- A) `go.mod` and `go.sum`
+- B) Only `go.mod`
+- C) The module cache
+- D) Neither
 
 <details><summary>Answer</summary>
 
-**A.** The highest required.
+**A.** Checksums guard against tampering.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A requires x v1.2, B requires x v1.4, v1.9 is published. Selected:
+
+- A) Both v1.2 and v1.4
+- B) v1.4
+- C) v1.9
+- D) v1.2
+
+<details><summary>Answer</summary>
+
+**B.** The highest required.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Packages `a` and `b` import each other:
+## 6. 🟡 Packages `a` and `b` import each other:
 
-- A) A start-up panic
-- B) A build error
-- C) It works
-- D) A warning
+- A) A warning
+- B) A start-up panic
+- C) A build error
+- D) It works
 
 <details><summary>Answer</summary>
 
-**B.** Cycles are forbidden.
+**C.** Cycles are forbidden.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Where is `x/internal/y` visible?
+## 7. 🟡 Where is `x/internal/y` visible?
 
-- A) Anywhere in the repository
-- B) To any module
-- C) Within the `x` tree
-- D) Only in `x/internal`
+- A) Only in `x/internal`
+- B) Anywhere in the repository
+- C) To any module
+- D) Within the `x` tree
 
 <details><summary>Answer</summary>
 
-**C.** The root is the parent of `internal`.
+**D.** The root is the parent of `internal`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 For local work on two modules prefer:
+## 8. 🟡 For local work on two modules prefer:
 
-- A) Copying code
-- B) A shared `go.sum`
-- C) `vendor`
-- D) `go.work`
+- A) `go.work`
+- B) Copying code
+- C) A shared `go.sum`
+- D) `vendor`
 
 <details><summary>Answer</summary>
 
-**D.** It leaves `go.mod` alone.
+**A.** It leaves `go.mod` alone.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 A published version's tag was rewritten:
+## 9. 🔴 A published version's tag was rewritten:
 
-- A) Checksum verification detects the mismatch
-- B) Everyone silently gets the new one
-- C) The proxy deletes the module
-- D) Nothing is checked
+- A) Nothing is checked
+- B) Checksum verification detects the mismatch
+- C) Everyone silently gets the new one
+- D) The proxy deletes the module
 
 <details><summary>Answer</summary>
 
-**A.** Release a new version and `retract`.
+**B.** Release a new version and `retract`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A company's private repository needs:
+## 10. 🔴 A company's private repository needs:
 
-- A) `retract`
-- B) `GOPRIVATE`
-- C) `GOFLAGS=-private`
-- D) `internal/`
+- A) `internal/`
+- B) `retract`
+- C) `GOPRIVATE`
+- D) `GOFLAGS=-private`
 
 <details><summary>Answer</summary>
 
-**B.** Otherwise the proxy and sumdb are queried.
+**C.** Otherwise the proxy and sumdb are queried.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Major version 3 of a module:
+## 11. 🔴 Major version 3 of a module:
 
-- A) Is unsupported
-- B) Requires a new repository
-- C) Has a path with `/v3`
-- D) Replaces v1 at the same path
+- A) Replaces v1 at the same path
+- B) Is unsupported
+- C) Requires a new repository
+- D) Has a path with `/v3`
 
 <details><summary>Answer</summary>
 
-**C.** Import compatibility.
+**D.** Import compatibility.
 → [Expert theory](expert.en.md)
 
 </details>

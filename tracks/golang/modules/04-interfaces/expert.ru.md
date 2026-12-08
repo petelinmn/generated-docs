@@ -9,7 +9,7 @@ part: 1
 tags: [golang, interfaces, embedding, type-switch, polymorphism]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Интерфейсы: экспертная теория
@@ -93,7 +93,15 @@ recovered: runtime error: comparing uncomparable type []int
 
 ## Вопросы с собеседований
 
-<details><summary>1. Какой метод у `io.Writer`?</summary>
+<details><summary>1. Как тип объявляет, что реализует интерфейс?</summary>
+
+Никак: достаточно иметь методы.
+
+→ [основы](basics.ru.md#неявная-реализация)
+
+</details>
+
+<details><summary>2. Какой метод у `io.Writer`?</summary>
 
 `Write([]byte) (int, error)`.
 
@@ -101,7 +109,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>2. Что делает `v.(int)` без `ok` при другом типе?</summary>
+<details><summary>3. Что делает `v.(int)` без `ok` при другом типе?</summary>
 
 Паникует.
 
@@ -109,7 +117,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>3. Когда интерфейс равен `nil`?</summary>
+<details><summary>4. Когда интерфейс равен `nil`?</summary>
 
 Когда нет ни типа, ни значения.
 
@@ -117,7 +125,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>4. Почему `Doc{}` не реализует интерфейс с методом на `*Doc`?</summary>
+<details><summary>5. Почему `Doc{}` не реализует интерфейс с методом на `*Doc`?</summary>
 
 Метода нет в наборе значения.
 
@@ -125,7 +133,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>5. Где объявлять интерфейс?</summary>
+<details><summary>6. Где объявлять интерфейс?</summary>
 
 У потребителя.
 
@@ -133,7 +141,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>6. Из чего состоит значение интерфейса?</summary>
+<details><summary>7. Из чего состоит значение интерфейса?</summary>
 
 Из сведений о типе и данных.
 
@@ -141,7 +149,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>7. Может ли `==` интерфейсов паниковать?</summary>
+<details><summary>8. Может ли `==` интерфейсов паниковать?</summary>
 
 Да, при несравнимом динамическом типе.
 
@@ -149,7 +157,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>8. Почему нельзя просто добавить метод в публичный интерфейс?</summary>
+<details><summary>9. Почему нельзя просто добавить метод в публичный интерфейс?</summary>
 
 Сломает реализации.
 
@@ -157,7 +165,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 </details>
 
-<details><summary>9. Что означает «accept interfaces, return structs»?</summary>
+<details><summary>10. Что означает «accept interfaces, return structs»?</summary>
 
 Гибкий вход и конкретный выход.
 
@@ -176,6 +184,7 @@ recovered: runtime error: comparing uncomparable type []int
 
 ## Источники
 
+- [Interface types](https://go.dev/ref/spec#Interface_types)
 - [Effective Go: interfaces](https://go.dev/doc/effective_go#interfaces)
 - [Why is my nil error value not equal to nil](https://go.dev/doc/faq#nil_error)
 - [Type assertions](https://go.dev/ref/spec#Type_assertions)

@@ -9,7 +9,7 @@ part: 2
 tags: [rust, async-await, tokio, cancellation]
 versions: "Rust 1.100; edition 2024; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Async и Tokio: экспертная теория
@@ -220,7 +220,15 @@ item 5
 
 ## Вопросы с собеседований
 
-<details><summary>1. Чем `join!` отличается от двух `.await` подряд?</summary>
+<details><summary>1. Что делает вызов `async fn` без `.await`?</summary>
+
+Только создаёт future.
+
+→ [основы](basics.ru.md#future-ленив)
+
+</details>
+
+<details><summary>2. Чем `join!` отличается от двух `.await` подряд?</summary>
 
 Выполняет одновременно.
 
@@ -228,7 +236,7 @@ item 5
 
 </details>
 
-<details><summary>2. Чем `spawn` отличается от `join!`?</summary>
+<details><summary>3. Чем `spawn` отличается от `join!`?</summary>
 
 Создаёт отдельную задачу.
 
@@ -236,7 +244,7 @@ item 5
 
 </details>
 
-<details><summary>3. Как происходит отмена?</summary>
+<details><summary>4. Как происходит отмена?</summary>
 
 Future уничтожают.
 
@@ -244,7 +252,7 @@ Future уничтожают.
 
 </details>
 
-<details><summary>4. Что такое cancel safety?</summary>
+<details><summary>5. Что такое cancel safety?</summary>
 
 Отмена не теряет данных.
 
@@ -252,7 +260,7 @@ Future уничтожают.
 
 </details>
 
-<details><summary>5. Что делает уничтожение `JoinHandle`?</summary>
+<details><summary>6. Что делает уничтожение `JoinHandle`?</summary>
 
 Отсоединяет задачу.
 
@@ -260,7 +268,7 @@ Future уничтожают.
 
 </details>
 
-<details><summary>6. Почему `thread::sleep` вреден?</summary>
+<details><summary>7. Почему `thread::sleep` вреден?</summary>
 
 Занимает поток исполнителя.
 
@@ -268,7 +276,7 @@ Future уничтожают.
 
 </details>
 
-<details><summary>7. Что возвращает `poll`?</summary>
+<details><summary>8. Что возвращает `poll`?</summary>
 
 `Ready` или `Pending`.
 
@@ -276,7 +284,7 @@ Future уничтожают.
 
 </details>
 
-<details><summary>8. Зачем `Pin`?</summary>
+<details><summary>9. Зачем `Pin`?</summary>
 
 Автомат может ссылаться на себя.
 
@@ -284,7 +292,7 @@ Future уничтожают.
 
 </details>
 
-<details><summary>9. Когда future не `Send`?</summary>
+<details><summary>10. Когда future не `Send`?</summary>
 
 Через `.await` живёт не-`Send` значение.
 
@@ -304,6 +312,7 @@ Future уничтожают.
 
 ## Источники
 
+- [The Book: async and await](https://doc.rust-lang.org/book/ch17-00-async-await.html)
 - [Async Book](https://rust-lang.github.io/async-book/)
 - [std::future::Future](https://doc.rust-lang.org/std/future/trait.Future.html)
 - [Tokio tutorial](https://tokio.rs/tokio/tutorial)

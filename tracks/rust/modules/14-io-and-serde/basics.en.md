@@ -9,7 +9,7 @@ part: 2
 tags: [rust, io, files, json, serialization]
 versions: "Rust 1.100; edition 2024; serde 1.0; serde_json 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · I/O and serde: basics
@@ -190,6 +190,7 @@ Some("b")
 
 ## Sources
 
+- [std::io](https://doc.rust-lang.org/std/io/)
 - [std::fs](https://doc.rust-lang.org/std/fs/)
 - [std::process::Command](https://doc.rust-lang.org/std/process/struct.Command.html)
 - [Serde: attributes](https://serde.rs/attributes.html)

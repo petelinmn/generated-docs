@@ -9,7 +9,7 @@ part: 2
 tags: [golang, goroutines, channels, select, concurrency]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 09 · Goroutines and channels
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 An unbuffered send completes when:
+## 1. 🟢 `go f()` followed immediately by the end of `main`:
 
-- A) A scheduler tick passes
-- B) A receiver takes the value
-- C) Immediately
-- D) The channel is closed
+- A) A panic
+- B) `f` may never run
+- C) `main` waits for `f`
+- D) A compile error
 
 <details><summary>Answer</summary>
 
-**B.** It is a synchronization point.
+**B.** Waiting must be explicit.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `for v := range ch` ends:
+## 2. 🟢 An unbuffered send completes when:
 
-- A) After a second
-- B) Never
-- C) After the channel is closed and drained
-- D) When the channel is empty
+- A) The channel is closed
+- B) A scheduler tick passes
+- C) A receiver takes the value
+- D) Immediately
 
 <details><summary>Answer</summary>
 
-**C.** An empty open channel blocks.
+**C.** It is a synchronization point.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 `ch := make(chan int); ch <- 1` in `main` with no receiver:
+## 3. 🟢 `for v := range ch` ends:
 
-- A) The value is lost
-- B) The program continues
-- C) A recoverable panic
-- D) A fatal deadlock error
+- A) When the channel is empty
+- B) After a second
+- C) Never
+- D) After the channel is closed and drained
 
 <details><summary>Answer</summary>
 
-**D.** All goroutines are blocked.
+**D.** An empty open channel blocks.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Sending on a `nil` channel:
+## 4. 🟢 `ch := make(chan int); ch <- 1` in `main` with no receiver:
 
-- A) Blocks forever
-- B) Panics
-- C) Drops the value
-- D) Creates the channel
-
-<details><summary>Answer</summary>
-
-**A.** Used to disable branches.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 `close` on an already closed channel:
-
-- A) Blocks
-- B) A panic
-- C) Nothing
-- D) `false`
-
-<details><summary>Answer</summary>
-
-**B.** One owner closes.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 A consumer stops reading a pipeline. For the goroutines to end:
-
-- A) They finish by themselves
-- B) The receiver must `close`
-- C) Cancellation in a `select` is needed
-- D) The GC closes channels
-
-<details><summary>Answer</summary>
-
-**C.** Otherwise they hang on send.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🟡 `chan<- int` allows:
-
-- A) Receiving only
-- B) Both
-- C) Only `len`
-- D) Sending only
-
-<details><summary>Answer</summary>
-
-**D.** The arrow points into the channel.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 Two `select` branches are ready:
-
-- A) A random one is chosen
-- B) The first in order
-- C) Both in turn
-- D) A panic
-
-<details><summary>Answer</summary>
-
-**A.** So order causes no starvation.
-→ [Expert theory](expert.en.md)
-
-</details>
-
-## 9. 🔴 Four goroutines write to a plain `map`:
-
-- A) Only some lost writes
-- B) A fatal process error
-- C) It is safe
+- A) A fatal deadlock error
+- B) The value is lost
+- C) The program continues
 - D) A recoverable panic
 
 <details><summary>Answer</summary>
 
-**B.** The runtime detects it and exits.
+**A.** All goroutines are blocked.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Sending on a `nil` channel:
+
+- A) Creates the channel
+- B) Blocks forever
+- C) Panics
+- D) Drops the value
+
+<details><summary>Answer</summary>
+
+**B.** Used to disable branches.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 `close` on an already closed channel:
+
+- A) `false`
+- B) Blocks
+- C) A panic
+- D) Nothing
+
+<details><summary>Answer</summary>
+
+**C.** One owner closes.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 A consumer stops reading a pipeline. For the goroutines to end:
+
+- A) The GC closes channels
+- B) They finish by themselves
+- C) The receiver must `close`
+- D) Cancellation in a `select` is needed
+
+<details><summary>Answer</summary>
+
+**D.** Otherwise they hang on send.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 `chan<- int` allows:
+
+- A) Sending only
+- B) Receiving only
+- C) Both
+- D) Only `len`
+
+<details><summary>Answer</summary>
+
+**A.** The arrow points into the channel.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 Two `select` branches are ready:
+
+- A) A panic
+- B) A random one is chosen
+- C) The first in order
+- D) Both in turn
+
+<details><summary>Answer</summary>
+
+**B.** So order causes no starvation.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 An unclosed channel with no references:
+## 10. 🔴 Four goroutines write to a plain `map`:
 
-- A) Causes a deadlock
-- B) Requires `close`
-- C) Is garbage collected
-- D) Leaks forever
+- A) A recoverable panic
+- B) Only some lost writes
+- C) A fatal process error
+- D) It is safe
 
 <details><summary>Answer</summary>
 
-**C.** `close` is a signal, not a release.
+**C.** The runtime detects it and exits.
+→ [Expert theory](expert.en.md)
+
+</details>
+
+## 11. 🔴 An unclosed channel with no references:
+
+- A) Leaks forever
+- B) Causes a deadlock
+- C) Requires `close`
+- D) Is garbage collected
+
+<details><summary>Answer</summary>
+
+**D.** `close` is a signal, not a release.
 → [Expert theory](expert.en.md)
 
 </details>

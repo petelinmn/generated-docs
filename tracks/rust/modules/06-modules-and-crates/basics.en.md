@@ -9,7 +9,7 @@ part: 1
 tags: [rust, modules, crates, cargo, semver, workspaces]
 versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Modules and crates: basics
@@ -196,6 +196,7 @@ visible in this crate
 
 ## Sources
 
+- [The Book: packages, crates and modules](https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html)
 - [Reference: visibility and privacy](https://doc.rust-lang.org/reference/visibility-and-privacy.html)
 - [Cargo: specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)
 - [Cargo: features](https://doc.rust-lang.org/cargo/reference/features.html)

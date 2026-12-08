@@ -9,7 +9,7 @@ part: 3
 tags: [security, zero-trust, private-link, encryption, defender-for-cloud]
 versions: "Azure security services; Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · Security: basics
@@ -63,6 +63,7 @@ Microsoft recommends private endpoints. One **does not disable** public access b
 
 ## Sources
 
+- [Shared responsibility](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility)
 - [Security design principles](https://learn.microsoft.com/en-us/azure/well-architected/security/principles)
 - [Private endpoint](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)
 - [Service endpoints](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview)

@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, subscriptions, reactive-programming]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Observables and subscriptions: basics
@@ -160,6 +160,7 @@ The function returned by the producer is called on unsubscribe.
 
 ## Sources
 
+- [RxJS: Observable](https://rxjs.dev/guide/observable)
 - [RxJS: Observer](https://rxjs.dev/guide/observer)
 - [RxJS: Subscription](https://rxjs.dev/guide/subscription)
 - [firstValueFrom](https://rxjs.dev/api/index/function/firstValueFrom)

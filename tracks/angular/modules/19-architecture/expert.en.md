@@ -92,7 +92,15 @@ A library pays off when several applications need the code.
 
 ## Interview questions
 
-<details><summary>1. What does a presentational component do?</summary>
+<details><summary>1. How to group files?</summary>
+
+By feature.
+
+→ [basics](basics.en.md#feature-folders)
+
+</details>
+
+<details><summary>2. What does a presentational component do?</summary>
 
 Shows inputs and reports events.
 
@@ -100,7 +108,7 @@ Shows inputs and reports events.
 
 </details>
 
-<details><summary>2. Which modifier for a template-only member?</summary>
+<details><summary>3. Which modifier for a template-only member?</summary>
 
 `protected`.
 
@@ -108,7 +116,7 @@ Shows inputs and reports events.
 
 </details>
 
-<details><summary>3. Why is an abstract class handier than an interface?</summary>
+<details><summary>4. Why is an abstract class handier than an interface?</summary>
 
 It exists at run time and serves as a token.
 
@@ -116,7 +124,7 @@ It exists at run time and serves as a token.
 
 </details>
 
-<details><summary>4. What does `makeEnvironmentProviders` give?</summary>
+<details><summary>5. What does `makeEnvironmentProviders` give?</summary>
 
 It forbids use in a component.
 
@@ -124,7 +132,7 @@ It forbids use in a component.
 
 </details>
 
-<details><summary>5. How to catch unhandled errors?</summary>
+<details><summary>6. How to catch unhandled errors?</summary>
 
 With your own `ErrorHandler`.
 
@@ -132,7 +140,7 @@ With your own `ErrorHandler`.
 
 </details>
 
-<details><summary>6. Where to check import rules?</summary>
+<details><summary>7. Where to check import rules?</summary>
 
 In CI.
 
@@ -140,7 +148,7 @@ In CI.
 
 </details>
 
-<details><summary>7. Where does `@angular/core` go in a library?</summary>
+<details><summary>8. Where does `@angular/core` go in a library?</summary>
 
 In `peerDependencies`.
 
@@ -148,7 +156,7 @@ In `peerDependencies`.
 
 </details>
 
-<details><summary>8. The price of an abstraction without a second implementation?</summary>
+<details><summary>9. The price of an abstraction without a second implementation?</summary>
 
 Extra code without benefit.
 
@@ -156,7 +164,7 @@ Extra code without benefit.
 
 </details>
 
-<details><summary>9. Is a root service released on leaving a section?</summary>
+<details><summary>10. Is a root service released on leaving a section?</summary>
 
 No.
 
@@ -176,6 +184,7 @@ No.
 
 ## Sources
 
+- [Style guide](https://angular.dev/style-guide)
 - [Creating libraries](https://angular.dev/tools/libraries/creating-libraries)
 - [makeEnvironmentProviders](https://angular.dev/api/core/makeEnvironmentProviders)
 - [provideAppInitializer](https://angular.dev/api/core/provideAppInitializer)

@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, creation-functions, events]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 02 · Creating streams
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `from('hi')` emits:
+## 1. 🟢 `of([1, 2, 3])` calls `next`:
 
-- A) Nothing
-- B) `h`, then `i`
-- C) `hi`
-- D) An error
-
-<details><summary>Answer</summary>
-
-**B.** A string is iterable.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 2. 🟢 A click before subscribing to `fromEvent`:
-
-- A) Arrives on subscribe
-- B) Causes an error
-- C) Is lost
-- D) Is buffered
-
-<details><summary>Answer</summary>
-
-**C.** There is no listener yet.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟡 `of(config)` after the variable changes emits:
-
-- A) The new one
-- B) `undefined`
-- C) Both
-- D) The old value
-
-<details><summary>Answer</summary>
-
-**D.** The argument was evaluated at creation.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 4. 🟡 Two subscriptions to `defer(() => request())`:
-
-- A) Two requests
-- B) One request
-- C) None
-- D) An error
-
-<details><summary>Answer</summary>
-
-**A.** The factory runs for each.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 Unsubscribing from `fromFetch` before the response:
-
-- A) Completes with a value
-- B) Aborts the request
-- C) Does nothing
-- D) Retries
-
-<details><summary>Answer</summary>
-
-**B.** It uses an `AbortController`.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 `timer(0, 150).pipe(take(2))` emits at:
-
-- A) 0 and 0 ms
-- B) 150 and 150 ms
-- C) 0 and 150 ms
-- D) 150 and 300 ms
-
-<details><summary>Answer</summary>
-
-**C.** The initial delay is 0.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🔴 `range(5, 3)` emits:
-
-- A) 5 4 3
-- B) Nothing
-- C) 3 4 5
-- D) 5 6 7
-
-<details><summary>Answer</summary>
-
-**D.** Start and count.
-→ [Expert theory](expert.en.md)
-
-</details>
-
-## 8. 🔴 `iif(c, from(request()), of(1))`: when does `request()` run?
-
-- A) At creation, always
-- B) Only if `c` is true
-- C) On subscribe
+- A) Six times
+- B) Once
+- C) Three times
 - D) Never
 
 <details><summary>Answer</summary>
 
-**A.** Arguments are evaluated up front.
+**B.** The array is one value.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 2. 🟢 `from('hi')` emits:
+
+- A) An error
+- B) Nothing
+- C) `h`, then `i`
+- D) `hi`
+
+<details><summary>Answer</summary>
+
+**C.** A string is iterable.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 A click before subscribing to `fromEvent`:
+
+- A) Is buffered
+- B) Arrives on subscribe
+- C) Causes an error
+- D) Is lost
+
+<details><summary>Answer</summary>
+
+**D.** There is no listener yet.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `of(config)` after the variable changes emits:
+
+- A) The old value
+- B) The new one
+- C) `undefined`
+- D) Both
+
+<details><summary>Answer</summary>
+
+**A.** The argument was evaluated at creation.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 5. 🟡 Two subscriptions to `defer(() => request())`:
+
+- A) An error
+- B) Two requests
+- C) One request
+- D) None
+
+<details><summary>Answer</summary>
+
+**B.** The factory runs for each.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 Unsubscribing from `fromFetch` before the response:
+
+- A) Retries
+- B) Completes with a value
+- C) Aborts the request
+- D) Does nothing
+
+<details><summary>Answer</summary>
+
+**C.** It uses an `AbortController`.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 `timer(0, 150).pipe(take(2))` emits at:
+
+- A) 150 and 300 ms
+- B) 0 and 0 ms
+- C) 150 and 150 ms
+- D) 0 and 150 ms
+
+<details><summary>Answer</summary>
+
+**D.** The initial delay is 0.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🔴 `range(5, 3)` emits:
+
+- A) 5 6 7
+- B) 5 4 3
+- C) Nothing
+- D) 3 4 5
+
+<details><summary>Answer</summary>
+
+**A.** Start and count.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Subscribing again to `from(generator())`:
+## 9. 🔴 `iif(c, from(request()), of(1))`: when does `request()` run?
 
-- A) Receives the last
-- B) Receives no values
-- C) Receives all again
-- D) Throws
+- A) Never
+- B) At creation, always
+- C) Only if `c` is true
+- D) On subscribe
 
 <details><summary>Answer</summary>
 
-**B.** The iterator is exhausted.
+**B.** Arguments are evaluated up front.
+→ [Expert theory](expert.en.md)
+
+</details>
+
+## 10. 🔴 Subscribing again to `from(generator())`:
+
+- A) Throws
+- B) Receives the last
+- C) Receives no values
+- D) Receives all again
+
+<details><summary>Answer</summary>
+
+**C.** The iterator is exhausted.
 → [Expert theory](expert.en.md)
 
 </details>

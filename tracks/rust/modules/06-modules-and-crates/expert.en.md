@@ -9,7 +9,7 @@ part: 1
 tags: [rust, modules, crates, cargo, semver, workspaces]
 versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Modules and crates: expert
@@ -56,7 +56,15 @@ Before publishing (`cargo publish`) fill in `license`, `description` and `reposi
 
 ## Interview questions
 
-<details><summary>1. What does `pub use` do?</summary>
+<details><summary>1. What is the default visibility?</summary>
+
+Private.
+
+→ [basics](basics.en.md#modules-and-visibility)
+
+</details>
+
+<details><summary>2. What does `pub use` do?</summary>
 
 Re-exports a name.
 
@@ -64,7 +72,7 @@ Re-exports a name.
 
 </details>
 
-<details><summary>2. `mod` versus `use`?</summary>
+<details><summary>3. `mod` versus `use`?</summary>
 
 `mod` includes code, `use` shortens a path.
 
@@ -72,7 +80,7 @@ Re-exports a name.
 
 </details>
 
-<details><summary>3. What is `pub(crate)`?</summary>
+<details><summary>4. What is `pub(crate)`?</summary>
 
 Visible in the crate, not outside.
 
@@ -80,7 +88,7 @@ Visible in the crate, not outside.
 
 </details>
 
-<details><summary>4. What does `"1.2.3"` allow?</summary>
+<details><summary>5. What does `"1.2.3"` allow?</summary>
 
 Any compatible 1.x at or above.
 
@@ -88,7 +96,7 @@ Any compatible 1.x at or above.
 
 </details>
 
-<details><summary>5. Why must features be additive?</summary>
+<details><summary>6. Why must features be additive?</summary>
 
 They are unified across the graph.
 
@@ -96,7 +104,7 @@ They are unified across the graph.
 
 </details>
 
-<details><summary>6. What does a workspace share?</summary>
+<details><summary>7. What does a workspace share?</summary>
 
 `Cargo.lock` and `target`.
 
@@ -104,7 +112,7 @@ They are unified across the graph.
 
 </details>
 
-<details><summary>7. Can two major versions coexist?</summary>
+<details><summary>8. Can two major versions coexist?</summary>
 
 Yes.
 
@@ -112,7 +120,7 @@ Yes.
 
 </details>
 
-<details><summary>8. When does `build.rs` run?</summary>
+<details><summary>9. When does `build.rs` run?</summary>
 
 During the build, on your machine.
 
@@ -120,7 +128,7 @@ During the build, on your machine.
 
 </details>
 
-<details><summary>9. Can a published version be deleted?</summary>
+<details><summary>10. Can a published version be deleted?</summary>
 
 No, only yanked.
 
@@ -138,6 +146,7 @@ No, only yanked.
 
 ## Sources
 
+- [The Book: packages, crates and modules](https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html)
 - [Reference: visibility and privacy](https://doc.rust-lang.org/reference/visibility-and-privacy.html)
 - [Cargo: specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)
 - [Cargo: features](https://doc.rust-lang.org/cargo/reference/features.html)

@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, python, uv, pytest, ruff]
 versions: "uv 0.13.13, Python 3.15 and 3.14, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # CI for a Python project: expert
@@ -128,7 +128,15 @@ The publishing job gets only `id-token: write`, does not check out the repositor
 
 ## Interview questions
 
-<details><summary>1. Why not `setup-uv@v10`?</summary>
+<details><summary>1. Why commit `uv.lock`?</summary>
+
+To get the same versions everywhere.
+
+→ [basics](basics.en.md#locally-first)
+
+</details>
+
+<details><summary>2. Why not `setup-uv@v10`?</summary>
 
 There is no such tag.
 
@@ -136,7 +144,7 @@ There is no such tag.
 
 </details>
 
-<details><summary>2. How do `--locked` and `--frozen` differ?</summary>
+<details><summary>3. How do `--locked` and `--frozen` differ?</summary>
 
 `--locked` checks freshness.
 
@@ -144,7 +152,7 @@ There is no such tag.
 
 </details>
 
-<details><summary>3. What does `--cov-fail-under` do?</summary>
+<details><summary>4. What does `--cov-fail-under` do?</summary>
 
 Fails the run on low coverage.
 
@@ -152,7 +160,7 @@ Fails the run on low coverage.
 
 </details>
 
-<details><summary>4. What does pytest exit code 5 mean?</summary>
+<details><summary>5. What does pytest exit code 5 mean?</summary>
 
 No tests were collected.
 
@@ -160,7 +168,7 @@ No tests were collected.
 
 </details>
 
-<details><summary>5. Why `--health-cmd`?</summary>
+<details><summary>6. Why `--health-cmd`?</summary>
 
 To wait for the service.
 
@@ -168,7 +176,7 @@ To wait for the service.
 
 </details>
 
-<details><summary>6. Why does the publish job skip checkout?</summary>
+<details><summary>7. Why does the publish job skip checkout?</summary>
 
 It uploads prepared artifacts.
 
@@ -188,6 +196,7 @@ It uploads prepared artifacts.
 
 ## Sources
 
+- [uv in GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/)
 - [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
 - [setup-uv](https://github.com/astral-sh/setup-uv/blob/v10.4.2/README.md)
 - [pytest exit codes](https://docs.pytest.org/en/stable/reference/exit-codes.html)

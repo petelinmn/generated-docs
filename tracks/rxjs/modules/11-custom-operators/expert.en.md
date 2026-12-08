@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, operators, internals, backpressure]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Custom operators and internals: expert
@@ -195,7 +195,15 @@ The function given to `new Observable` may return a function, a `Subscription` o
 
 ## Interview questions
 
-<details><summary>1. The easiest way to make one?</summary>
+<details><summary>1. What is an operator?</summary>
+
+A function from `Observable` to `Observable`.
+
+→ [basics](basics.en.md#an-operator-is-a-function)
+
+</details>
+
+<details><summary>2. The easiest way to make one?</summary>
 
 Compose with `pipe`.
 
@@ -203,7 +211,7 @@ Compose with `pipe`.
 
 </details>
 
-<details><summary>2. Does `pipe` change the source?</summary>
+<details><summary>3. Does `pipe` change the source?</summary>
 
 No.
 
@@ -211,7 +219,7 @@ No.
 
 </details>
 
-<details><summary>3. What must be forwarded from the source?</summary>
+<details><summary>4. What must be forwarded from the source?</summary>
 
 `next`, `error`, `complete`.
 
@@ -219,7 +227,7 @@ No.
 
 </details>
 
-<details><summary>4. Where to keep state?</summary>
+<details><summary>5. Where to keep state?</summary>
 
 Inside the subscribe function or `defer`.
 
@@ -227,7 +235,7 @@ Inside the subscribe function or `defer`.
 
 </details>
 
-<details><summary>5. When does teardown run?</summary>
+<details><summary>6. When does teardown run?</summary>
 
 On unsubscribe, error and completion.
 
@@ -235,7 +243,7 @@ On unsubscribe, error and completion.
 
 </details>
 
-<details><summary>6. What follows `complete`?</summary>
+<details><summary>7. What follows `complete`?</summary>
 
 Nothing.
 
@@ -243,7 +251,7 @@ Nothing.
 
 </details>
 
-<details><summary>7. In what order do operators subscribe?</summary>
+<details><summary>8. In what order do operators subscribe?</summary>
 
 Bottom-up.
 
@@ -251,7 +259,7 @@ Bottom-up.
 
 </details>
 
-<details><summary>8. Does RxJS have backpressure?</summary>
+<details><summary>9. Does RxJS have backpressure?</summary>
 
 Not built in; operators regulate it.
 
@@ -259,7 +267,7 @@ Not built in; operators regulate it.
 
 </details>
 
-<details><summary>9. Where does an unhandled error go?</summary>
+<details><summary>10. Where does an unhandled error go?</summary>
 
 To `config.onUnhandledError`, or it is rethrown.
 
@@ -277,5 +285,6 @@ To `config.onUnhandledError`, or it is rethrown.
 
 ## Sources
 
+- [Операторы](https://rxjs.dev/guide/operators)
 - [Observable](https://rxjs.dev/guide/observable)
 - [config](https://rxjs.dev/api/index/const/config)

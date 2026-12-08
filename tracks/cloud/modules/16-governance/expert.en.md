@@ -9,7 +9,7 @@ part: 3
 tags: [governance, azure-policy, management-groups, tags, landing-zone]
 versions: "Azure Policy; Azure Resource Manager; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Governance: expert
@@ -50,7 +50,15 @@ Builds on the [basic](basics.en.md) and [advanced theory](advanced.en.md). Limit
 
 ## Interview questions
 
-<details><summary>1. RBAC versus Policy?</summary>
+<details><summary>1. What inherits down the hierarchy?</summary>
+
+Role and policy assignments, locks.
+
+→ [basics](basics.en.md#hierarchy)
+
+</details>
+
+<details><summary>2. RBAC versus Policy?</summary>
 
 Who may act versus what may be created.
 
@@ -58,7 +66,7 @@ Who may act versus what may be created.
 
 </details>
 
-<details><summary>2. Does `deny` apply to the subscription owner?</summary>
+<details><summary>3. Does `deny` apply to the subscription owner?</summary>
 
 Yes.
 
@@ -66,7 +74,7 @@ Yes.
 
 </details>
 
-<details><summary>3. Does a lock protect data in storage?</summary>
+<details><summary>4. Does a lock protect data in storage?</summary>
 
 No, only the control plane.
 
@@ -74,7 +82,7 @@ No, only the control plane.
 
 </details>
 
-<details><summary>4. What does `deployIfNotExists` act with?</summary>
+<details><summary>5. What does `deployIfNotExists` act with?</summary>
 
 The assignment's managed identity with roles.
 
@@ -82,7 +90,7 @@ The assignment's managed identity with roles.
 
 </details>
 
-<details><summary>5. What happens to existing resources under `deny`?</summary>
+<details><summary>6. What happens to existing resources under `deny`?</summary>
 
 They remain, marked non-compliant.
 
@@ -90,7 +98,7 @@ They remain, marked non-compliant.
 
 </details>
 
-<details><summary>6. Are tags case-sensitive?</summary>
+<details><summary>7. Are tags case-sensitive?</summary>
 
 Names no, values yes.
 
@@ -98,7 +106,7 @@ Names no, values yes.
 
 </details>
 
-<details><summary>7. What is a landing zone?</summary>
+<details><summary>8. What is a landing zone?</summary>
 
 A preconfigured foundation for workloads.
 
@@ -106,7 +114,7 @@ A preconfigured foundation for workloads.
 
 </details>
 
-<details><summary>8. `all` versus `indexed`?</summary>
+<details><summary>9. `all` versus `indexed`?</summary>
 
 All types versus types with tags and location.
 
@@ -114,7 +122,7 @@ All types versus types with tags and location.
 
 </details>
 
-<details><summary>9. Why can `modify` clash with IaC?</summary>
+<details><summary>10. Why can `modify` clash with IaC?</summary>
 
 IaC reverts to its description.
 
@@ -134,6 +142,7 @@ IaC reverts to its description.
 
 ## Sources
 
+- [Management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview)
 - [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview)
 - [Policy effects](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics)
 - [Definition structure](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics)

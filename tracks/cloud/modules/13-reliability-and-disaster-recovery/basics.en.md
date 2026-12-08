@@ -9,7 +9,7 @@ part: 3
 tags: [reliability, disaster-recovery, availability-zones, rpo-rto, backup]
 versions: "Azure reliability; Azure.Storage.Blobs 12.30.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Reliability and disaster recovery: basics
@@ -77,6 +77,7 @@ An **availability zone** is one or more physically separate datacentres with ind
 
 ## Sources
 
+- [Availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)
 - [Region pairs](https://learn.microsoft.com/en-us/azure/reliability/regions-paired)
 - [Reliability metrics](https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics)
 - [Disaster recovery](https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery)

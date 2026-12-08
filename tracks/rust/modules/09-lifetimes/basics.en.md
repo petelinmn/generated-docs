@@ -9,7 +9,7 @@ part: 2
 tags: [rust, lifetimes, borrowing, references]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Lifetimes: basics
@@ -168,6 +168,7 @@ If the rules do not determine the output, annotate explicitly.
 
 ## Sources
 
+- [The Book: lifetimes](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
 - [Reference: lifetime elision](https://doc.rust-lang.org/reference/lifetime-elision.html)
 - [Reference: subtyping and variance](https://doc.rust-lang.org/reference/subtyping.html)
 - [Reference: higher-ranked trait bounds](https://doc.rust-lang.org/reference/trait-bounds.html#higher-ranked-trait-bounds)

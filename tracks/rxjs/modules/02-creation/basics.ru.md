@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, creation-functions, events]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Создание потоков: базовая теория
@@ -173,6 +173,7 @@ range complete
 
 ## Источники
 
+- [from](https://rxjs.dev/api/index/function/from)
 - [fromEvent](https://rxjs.dev/api/index/function/fromEvent)
 - [defer](https://rxjs.dev/api/index/function/defer)
 - [timer](https://rxjs.dev/api/index/function/timer)

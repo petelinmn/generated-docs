@@ -9,7 +9,7 @@ part: 3
 tags: [cicd, preview-environments, kubernetes, github-actions, ephemeral-environments, cleanup]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Preview-окружение для pull request: экспертная теория
@@ -120,7 +120,15 @@ jobs:
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему исключены форки?</summary>
+<details><summary>1. Зачем проверять номер PR?</summary>
+
+Он попадает в имя и команды.
+
+→ [основы](basics.ru.md#поднять-и-убрать)
+
+</details>
+
+<details><summary>2. Почему исключены форки?</summary>
 
 Нет секретов и нет доверия к коду.
 
@@ -128,7 +136,7 @@ jobs:
 
 </details>
 
-<details><summary>2. Что делает квота при превышении?</summary>
+<details><summary>3. Что делает квота при превышении?</summary>
 
 Отклоняет создание pod'ов.
 
@@ -136,7 +144,7 @@ jobs:
 
 </details>
 
-<details><summary>3. Зачем уборка по расписанию?</summary>
+<details><summary>4. Зачем уборка по расписанию?</summary>
 
 Событие закрытия может не сработать.
 
@@ -144,7 +152,7 @@ jobs:
 
 </details>
 
-<details><summary>4. Зачем SHA в теге?</summary>
+<details><summary>5. Зачем SHA в теге?</summary>
 
 Чтобы вызвать выкатку.
 
@@ -152,7 +160,7 @@ jobs:
 
 </details>
 
-<details><summary>5. Может ли RBAC разрешить создавать только `pr-*`?</summary>
+<details><summary>6. Может ли RBAC разрешить создавать только `pr-*`?</summary>
 
 Нет.
 
@@ -160,7 +168,7 @@ jobs:
 
 </details>
 
-<details><summary>6. Когда приходит `closed`?</summary>
+<details><summary>7. Когда приходит `closed`?</summary>
 
 При слиянии и при закрытии.
 
@@ -181,6 +189,7 @@ jobs:
 
 ## Источники
 
+- [Resource quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/)
 - [Events that trigger workflows: pull_request](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
 - [Secure use of pull_request_target](https://docs.github.com/en/actions/reference/security/secure-use)
 - [Deployment environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)

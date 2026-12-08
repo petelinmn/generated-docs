@@ -9,7 +9,7 @@ part: 2
 tags: [serverless, azure-functions, durable-functions, triggers, idempotency]
 versions: "Azure Functions 4.x, isolated worker 2.52.0; .NET 10 for functions; .NET 11 for models"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Serverless: экспертная теория
@@ -114,7 +114,15 @@ replay with a decision that changed:
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем класть работу в очередь из HTTP-функции?</summary>
+<details><summary>1. Сколько триггеров у функции?</summary>
+
+Ровно один.
+
+→ [основы](basics.ru.md#триггеры-и-привязки)
+
+</details>
+
+<details><summary>2. Зачем класть работу в очередь из HTTP-функции?</summary>
 
 Быстрый ответ и повторы.
 
@@ -122,7 +130,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>2. Что такое isolated worker?</summary>
+<details><summary>3. Что такое isolated worker?</summary>
 
 Отдельный процесс .NET от хоста.
 
@@ -130,7 +138,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>3. Что будет с сообщением после пяти неудач?</summary>
+<details><summary>4. Что будет с сообщением после пяти неудач?</summary>
 
 Уйдёт в poison-очередь.
 
@@ -138,7 +146,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>4. Что такое холодный старт?</summary>
+<details><summary>5. Что такое холодный старт?</summary>
 
 Задержка запуска экземпляра после простоя.
 
@@ -146,7 +154,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>5. Почему клиенты создают один раз?</summary>
+<details><summary>6. Почему клиенты создают один раз?</summary>
 
 Чтобы не исчерпать соединения.
 
@@ -154,7 +162,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>6. Почему оркестратор детерминирован?</summary>
+<details><summary>7. Почему оркестратор детерминирован?</summary>
 
 Он переигрывается по истории.
 
@@ -162,7 +170,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>7. Где делать запрос в базу?</summary>
+<details><summary>8. Где делать запрос в базу?</summary>
 
 В activity.
 
@@ -170,7 +178,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>8. Чем опасен деплой во время работы оркестраций?</summary>
+<details><summary>9. Чем опасен деплой во время работы оркестраций?</summary>
 
 Новый код не совпадёт с историей.
 
@@ -178,7 +186,7 @@ replay with a decision that changed:
 
 </details>
 
-<details><summary>9. Когда не нужен serverless?</summary>
+<details><summary>10. Когда не нужен serverless?</summary>
 
 Равномерная высокая нагрузка или долгие вычисления.
 
@@ -197,6 +205,7 @@ replay with a decision that changed:
 
 ## Источники
 
+- [Triggers and bindings](https://learn.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings)
 - [.NET isolated worker](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide)
 - [Queue Storage trigger](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-storage-queue-trigger)
 - [Durable Functions overview](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview)

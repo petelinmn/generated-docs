@@ -9,7 +9,7 @@ part: 2
 tags: [golang, mutex, atomic, context, synchronization]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Синхронизация и context: продвинутая теория
@@ -219,6 +219,7 @@ first error: orders failed
 
 ## Источники
 
+- [sync package](https://pkg.go.dev/sync)
 - [sync/atomic](https://pkg.go.dev/sync/atomic)
 - [context package](https://pkg.go.dev/context)
 - [Context blog](https://go.dev/blog/context)

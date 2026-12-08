@@ -9,7 +9,7 @@ part: 3
 tags: [rust, unsafe, ffi, raw-pointers, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 18 · Unsafe and FFI: expert
@@ -271,7 +271,15 @@ Tests that passed once do not prove there is no UB. Miri (`cargo +nightly miri t
 
 ## Interview questions
 
-<details><summary>1. Does `unsafe` disable the borrow checker?</summary>
+<details><summary>1. Which is safe: creating or dereferencing a raw pointer?</summary>
+
+Creating.
+
+→ [basics](basics.en.md#raw-pointers)
+
+</details>
+
+<details><summary>2. Does `unsafe` disable the borrow checker?</summary>
 
 No.
 
@@ -279,7 +287,7 @@ No.
 
 </details>
 
-<details><summary>2. What is a sound wrapper?</summary>
+<details><summary>3. What is a sound wrapper?</summary>
 
 No safe call can cause UB.
 
@@ -287,7 +295,7 @@ No safe call can cause UB.
 
 </details>
 
-<details><summary>3. Who upholds the conditions of an `unsafe fn`?</summary>
+<details><summary>4. Who upholds the conditions of an `unsafe fn`?</summary>
 
 The caller.
 
@@ -295,7 +303,7 @@ The caller.
 
 </details>
 
-<details><summary>4. How do `CString` and `CStr` differ?</summary>
+<details><summary>5. How do `CString` and `CStr` differ?</summary>
 
 Owned versus borrowed.
 
@@ -303,7 +311,7 @@ Owned versus borrowed.
 
 </details>
 
-<details><summary>5. Who frees Rust memory?</summary>
+<details><summary>6. Who frees Rust memory?</summary>
 
 Rust, through its own function.
 
@@ -311,7 +319,7 @@ Rust, through its own function.
 
 </details>
 
-<details><summary>6. What does a panic at an `extern "C"` boundary do?</summary>
+<details><summary>7. What does a panic at an `extern "C"` boundary do?</summary>
 
 Aborts the process.
 
@@ -319,7 +327,7 @@ Aborts the process.
 
 </details>
 
-<details><summary>7. Why does `Stack` implement `Drop`?</summary>
+<details><summary>8. Why does `Stack` implement `Drop`?</summary>
 
 `MaybeUninit` never drops its contents.
 
@@ -327,7 +335,7 @@ Aborts the process.
 
 </details>
 
-<details><summary>8. Why `repr(C)`?</summary>
+<details><summary>9. Why `repr(C)`?</summary>
 
 It fixes a C-compatible layout.
 
@@ -335,7 +343,7 @@ It fixes a C-compatible layout.
 
 </details>
 
-<details><summary>9. Do tests prove there is no UB?</summary>
+<details><summary>10. Do tests prove there is no UB?</summary>
 
 No.
 
@@ -355,6 +363,7 @@ No.
 
 ## Sources
 
+- [Reference: unsafety](https://doc.rust-lang.org/reference/unsafety.html)
 - [Reference: behaviour considered undefined](https://doc.rust-lang.org/reference/behavior-considered-undefined.html)
 - [The Rustonomicon: FFI](https://doc.rust-lang.org/nomicon/ffi.html)
 - [std::ffi](https://doc.rust-lang.org/std/ffi/)

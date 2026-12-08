@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, dotnet, testing, code-coverage, nuget]
 versions: ".NET SDK 11.0.100, xunit.v3 4.0.3, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # CI для .NET-приложения: экспертная теория
@@ -144,7 +144,15 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что означает код 2 у `dotnet test`?</summary>
+<details><summary>1. Зачем `--no-restore` и `--no-build`?</summary>
+
+Не повторять уже сделанное.
+
+→ [основы](basics.ru.md#сначала-локально)
+
+</details>
+
+<details><summary>2. Что означает код 2 у `dotnet test`?</summary>
 
 Есть проваленные тесты.
 
@@ -152,7 +160,7 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 </details>
 
-<details><summary>2. Что делает `--locked-mode`?</summary>
+<details><summary>3. Что делает `--locked-mode`?</summary>
 
 Падает, если lock-файл не соответствует проектам.
 
@@ -160,7 +168,7 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 </details>
 
-<details><summary>3. Почему локально предупреждение, а в CI ошибка?</summary>
+<details><summary>4. Почему локально предупреждение, а в CI ошибка?</summary>
 
 Условие по `CI=true`.
 
@@ -168,7 +176,7 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 </details>
 
-<details><summary>4. Зачем `!cancelled()`?</summary>
+<details><summary>5. Зачем `!cancelled()`?</summary>
 
 Сохранить отчёты после провала.
 
@@ -176,7 +184,7 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 </details>
 
-<details><summary>5. Зачем job `required`?</summary>
+<details><summary>6. Зачем job `required`?</summary>
 
 Одно стабильное имя проверки.
 
@@ -184,7 +192,7 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 </details>
 
-<details><summary>6. Чем опасен `--no-build`?</summary>
+<details><summary>7. Чем опасен `--no-build`?</summary>
 
 Тестирует старые сборки.
 
@@ -192,7 +200,7 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 </details>
 
-<details><summary>7. Что даёт Trusted Publishing?</summary>
+<details><summary>8. Что даёт Trusted Publishing?</summary>
 
 Нет долгоживущего ключа.
 
@@ -212,6 +220,7 @@ Trusted Publishing обменивает OIDC-токен на короткожи�
 
 ## Источники
 
+- [Building and testing .NET](https://docs.github.com/en/actions/tutorials/build-and-test-code/net)
 - [actions/setup-dotnet](https://github.com/actions/setup-dotnet/blob/v6/README.md)
 - [dotnet test with Microsoft.Testing.Platform](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test)
 - [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies)

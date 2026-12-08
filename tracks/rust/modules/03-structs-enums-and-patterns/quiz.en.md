@@ -9,7 +9,7 @@ part: 1
 tags: [rust, struct, enum, pattern-matching, option]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 03 · Structs, enums and patterns
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `Some(5) + 1`:
+## 1. 🟢 A method that modifies a struct takes:
 
-- A) A panic
-- B) A compile error
-- C) `Some(6)`
-- D) 6
+- A) Nothing
+- B) `&mut self`
+- C) `&self`
+- D) `self: &str`
 
 <details><summary>Answer</summary>
 
-**B.** An `Option` is not a number.
+**B.** It needs an exclusive reference.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A variant is added to an `enum` matched without `_`:
+## 2. 🟢 `Some(5) + 1`:
 
-- A) The variant is ignored
-- B) A warning
-- C) A compile error
-- D) A run-time panic
-
-<details><summary>Answer</summary>
-
-**C.** The compiler lists every such place.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟢 In `let Some(x) = value else { … };` the `else` block:
-
-- A) Provides a value for `x`
-- B) Is optional
-- C) Always runs
-- D) Must diverge
-
-<details><summary>Answer</summary>
-
-**D.** `return`, `break`, `panic!`.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 4. 🟡 `None::<i32>.unwrap_or_default()`:
-
-- A) 0
+- A) 6
 - B) A panic
-- C) `None`
-- D) -1
+- C) A compile error
+- D) `Some(6)`
 
 <details><summary>Answer</summary>
 
-**A.** The `i32` default.
-→ [Advanced theory](advanced.en.md)
+**C.** An `Option` is not a number.
+→ [Basic theory](basics.en.md)
 
 </details>
 
-## 5. 🟡 Does `[first, .., last]` match `[1]`:
+## 3. 🟢 A variant is added to an `enum` matched without `_`:
 
-- A) A panic
-- B) No, at least two are needed
-- C) Yes, `first == last`
-- D) Yes, `last` is empty
+- A) A run-time panic
+- B) The variant is ignored
+- C) A warning
+- D) A compile error
 
 <details><summary>Answer</summary>
 
-**B.** They are two separate elements.
-→ [Advanced theory](advanced.en.md)
+**D.** The compiler lists every such place.
+→ [Basic theory](basics.en.md)
 
 </details>
 
-## 6. 🟡 In `if let Some(s) = &user.name`, `name`:
+## 4. 🟢 In `let Some(x) = value else { … };` the `else` block:
 
-- A) Is copied
-- B) Is cleared
-- C) Stays in place
-- D) Is moved
+- A) Must diverge
+- B) Provides a value for `x`
+- C) Is optional
+- D) Always runs
 
 <details><summary>Answer</summary>
 
-**C.** `s` is a reference.
-→ [Advanced theory](advanced.en.md)
+**A.** `return`, `break`, `panic!`.
+→ [Basic theory](basics.en.md)
 
 </details>
 
-## 7. 🟡 `Some(4).filter(|n| *n > 10)`:
+## 5. 🟡 `None::<i32>.unwrap_or_default()`:
 
-- A) `Some(4)`
-- B) `false`
+- A) -1
+- B) 0
 - C) A panic
 - D) `None`
 
 <details><summary>Answer</summary>
 
-**D.** The predicate fails.
+**B.** The `i32` default.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 `size_of::<Option<&u8>>()` on a 64-bit machine:
+## 6. 🟡 Does `[first, .., last]` match `[1]`:
 
-- A) 8
-- B) 9
-- C) 16
-- D) 4
+- A) Yes, `last` is empty
+- B) A panic
+- C) No, at least two are needed
+- D) Yes, `first == last`
 
 <details><summary>Answer</summary>
 
-**A.** No tag is needed.
+**C.** They are two separate elements.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 In `if let Some(s) = &user.name`, `name`:
+
+- A) Is moved
+- B) Is copied
+- C) Is cleared
+- D) Stays in place
+
+<details><summary>Answer</summary>
+
+**D.** `s` is a reference.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 `Some(4).filter(|n| *n > 10)`:
+
+- A) `None`
+- B) `Some(4)`
+- C) `false`
+- D) A panic
+
+<details><summary>Answer</summary>
+
+**A.** The predicate fails.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 `size_of::<Option<&u8>>()` on a 64-bit machine:
+
+- A) 4
+- B) 8
+- C) 9
+- D) 16
+
+<details><summary>Answer</summary>
+
+**B.** No tag is needed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A guarded arm in exhaustiveness checking:
+## 10. 🔴 A guarded arm in exhaustiveness checking:
 
-- A) Always makes `match` non-exhaustive
-- B) Does not count
-- C) Counts fully
-- D) Forbids `_`
+- A) Forbids `_`
+- B) Always makes `match` non-exhaustive
+- C) Does not count
+- D) Counts fully
 
 <details><summary>Answer</summary>
 
-**B.** The condition may be false.
+**C.** The condition may be false.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 `#[non_exhaustive]` on a public `enum`:
+## 11. 🔴 `#[non_exhaustive]` on a public `enum`:
 
-- A) Hides the variants
-- B) Applies only inside the crate
-- C) Other crates must have a `_` arm
-- D) Forbids `match`
+- A) Forbids `match`
+- B) Hides the variants
+- C) Applies only inside the crate
+- D) Other crates must have a `_` arm
 
 <details><summary>Answer</summary>
 
-**C.** New variants stop being breaking.
+**D.** New variants stop being breaking.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -9,7 +9,7 @@ part: 2
 tags: [serverless, azure-functions, durable-functions, triggers, idempotency]
 versions: "Azure Functions 4.x, isolated worker 2.52.0; .NET 10 for functions; .NET 11 for models"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Serverless: advanced
@@ -73,6 +73,7 @@ The platform adds instances according to the event stream. The first request aft
 
 ## Sources
 
+- [Triggers and bindings](https://learn.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings)
 - [.NET isolated worker](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide)
 - [Queue Storage trigger](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-storage-queue-trigger)
 - [Durable Functions overview](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview)

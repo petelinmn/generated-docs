@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, product-search, faceted-search, autocomplete, relevance]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Product catalogue search: advanced
@@ -129,6 +129,7 @@ The alias switch is atomic. Writes arriving during `_reindex` do not reach the n
 
 ## Sources
 
+- [Multi-match query](https://docs.opensearch.org/latest/query-dsl/full-text/multi-match/)
 - [Post filter](https://docs.opensearch.org/latest/search-plugins/searching-data/post-filter/)
 - [Synonym graph token filter](https://docs.opensearch.org/latest/analyzers/token-filters/synonym-graph/)
 - [Ranking evaluation](https://docs.opensearch.org/latest/api-reference/search-apis/rank-eval/)

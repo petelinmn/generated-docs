@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, retry, dead-letter-queue, error-handling, idempotency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Consumer with retries and a dead-letter topic: basics
@@ -163,5 +163,6 @@ The original value is kept untouched while the reason and coordinates sit in hea
 
 ## Sources
 
+- [Consumer configuration](https://kafka.apache.org/43/documentation/#consumerconfigs)
 - [confluent-kafka Consumer API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html#pythonclient-consumer)
 - [Kafka Connect error handling](https://kafka.apache.org/43/documentation/#sinkconnectorconfigs_errors.deadletterqueue.topic.name)

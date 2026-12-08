@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, operators, combination, forkjoin]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Combining streams: expert
@@ -95,7 +95,15 @@ odd 3
 
 ## Interview questions
 
-<details><summary>1. When does `combineLatest` first emit?</summary>
+<details><summary>1. How does `merge` differ from `concat`?</summary>
+
+Simultaneous versus sequential.
+
+→ [basics](basics.en.md#merge-and-concat)
+
+</details>
+
+<details><summary>2. When does `combineLatest` first emit?</summary>
 
 Once every source has a value.
 
@@ -103,7 +111,7 @@ Once every source has a value.
 
 </details>
 
-<details><summary>2. The promise analogue of `forkJoin`?</summary>
+<details><summary>3. The promise analogue of `forkJoin`?</summary>
 
 `Promise.all`.
 
@@ -111,7 +119,7 @@ Once every source has a value.
 
 </details>
 
-<details><summary>3. Who drives `withLatestFrom`?</summary>
+<details><summary>4. Who drives `withLatestFrom`?</summary>
 
 The main stream.
 
@@ -119,7 +127,7 @@ The main stream.
 
 </details>
 
-<details><summary>4. How to limit `merge` concurrency?</summary>
+<details><summary>5. How to limit `merge` concurrency?</summary>
 
 With a trailing number argument.
 
@@ -127,7 +135,7 @@ With a trailing number argument.
 
 </details>
 
-<details><summary>5. What if one `forkJoin` input is empty?</summary>
+<details><summary>6. What if one `forkJoin` input is empty?</summary>
 
 There is no result.
 
@@ -135,7 +143,7 @@ There is no result.
 
 </details>
 
-<details><summary>6. What happens to the others on an error?</summary>
+<details><summary>7. What happens to the others on an error?</summary>
 
 They are unsubscribed.
 
@@ -143,7 +151,7 @@ They are unsubscribed.
 
 </details>
 
-<details><summary>7. How to make a part optional?</summary>
+<details><summary>8. How to make a part optional?</summary>
 
 `catchError` on the inner stream.
 
@@ -151,7 +159,7 @@ They are unsubscribed.
 
 </details>
 
-<details><summary>8. Why does `combineLatest` miss values of a synchronous source?</summary>
+<details><summary>9. Why does `combineLatest` miss values of a synchronous source?</summary>
 
 It subscribes in order.
 
@@ -159,7 +167,7 @@ It subscribes in order.
 
 </details>
 
-<details><summary>9. What is the diamond problem?</summary>
+<details><summary>10. What is the diamond problem?</summary>
 
 One source via two branches yields an inconsistent intermediate value.
 
@@ -177,6 +185,7 @@ One source via two branches yields an inconsistent intermediate value.
 
 ## Sources
 
+- [combineLatest](https://rxjs.dev/api/index/function/combineLatest)
 - [forkJoin](https://rxjs.dev/api/index/function/forkJoin)
 - [merge](https://rxjs.dev/api/index/function/merge)
 - [concat](https://rxjs.dev/api/index/function/concat)

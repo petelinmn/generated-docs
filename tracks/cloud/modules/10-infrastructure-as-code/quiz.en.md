@@ -9,7 +9,7 @@ part: 2
 tags: [infrastructure-as-code, bicep, arm-templates, terraform, idempotency]
 versions: "Bicep; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 10 · Infrastructure as code
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What does `param` declare?
+## 1. 🟢 IaC describes:
 
-- A) A module
-- B) An input value
-- C) A resource
-- D) An output
+- A) Application source code
+- B) The desired state
+- C) A sequence of clicks
+- D) Only networking
 
 <details><summary>Answer</summary>
 
-**B.** `resource` declares resources.
+**B.** The tool works out the actions.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `@allowed` is for:
+## 2. 🟢 What does `param` declare?
 
-- A) Opening a port
-- B) Allowing deletion
-- C) Restricting permitted values
-- D) Granting permissions
+- A) An output
+- B) A module
+- C) An input value
+- D) A resource
 
 <details><summary>Answer</summary>
 
-**C.** It validates a parameter.
+**C.** `resource` declares resources.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 A resource was removed from the file and deployed incrementally:
+## 3. 🟢 `@allowed` is for:
 
-- A) It is deleted
-- B) It stops
-- C) The deployment fails
-- D) It stays
+- A) Granting permissions
+- B) Opening a port
+- C) Allowing deletion
+- D) Restricting permitted values
 
 <details><summary>Answer</summary>
 
-**D.** Stacks handle deletion.
+**D.** It validates a parameter.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Two independent resources deploy:
+## 4. 🟢 A resource was removed from the file and deployed incrementally:
 
-- A) In parallel
-- B) Strictly in file order
-- C) Only one at random
-- D) Only with `dependsOn`
+- A) It stays
+- B) It is deleted
+- C) It stops
+- D) The deployment fails
 
 <details><summary>Answer</summary>
 
-**A.** File order does not matter.
+**A.** Stacks handle deletion.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Two independent resources deploy:
+
+- A) Only with `dependsOn`
+- B) In parallel
+- C) Strictly in file order
+- D) Only one at random
+
+<details><summary>Answer</summary>
+
+**B.** File order does not matter.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 What does what-if not evaluate?
+## 6. 🟡 What does what-if not evaluate?
 
-- A) The resource type
-- B) `utcNow()`
-- C) A literal resource name
-- D) A literal SKU
+- A) A literal SKU
+- B) The resource type
+- C) `utcNow()`
+- D) A literal resource name
 
 <details><summary>Answer</summary>
 
-**B.** Nondeterministic functions.
+**C.** Nondeterministic functions.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 A `@secure()` secret is sent to an `output`:
+## 7. 🟡 A `@secure()` secret is sent to an `output`:
 
-- A) It is encrypted
-- B) Bicep always forbids it
-- C) It lands in deployment history
-- D) It stays hidden
+- A) It stays hidden
+- B) It is encrypted
+- C) Bicep always forbids it
+- D) It lands in deployment history
 
 <details><summary>Answer</summary>
 
-**C.** Only the parameter itself is protected.
+**D.** Only the parameter itself is protected.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Loops in Bicep are written with:
+## 8. 🟡 Loops in Bicep are written with:
 
-- A) `foreach`
-- B) `while`
-- C) `repeat`
-- D) `for`
+- A) `for`
+- B) `foreach`
+- C) `while`
+- D) `repeat`
 
 <details><summary>Answer</summary>
 
-**D.** `[for i in range(…): {…}]`.
+**A.** `[for i in range(…): {…}]`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 The default `actionOnUnmanage`:
+## 9. 🔴 The default `actionOnUnmanage`:
 
-- A) Detach without deleting
-- B) Delete everything
-- C) Ask
-- D) Block
+- A) Block
+- B) Detach without deleting
+- C) Delete everything
+- D) Ask
 
 <details><summary>Answer</summary>
 
-**A.** The safe behaviour.
+**B.** The safe behaviour.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The Terraform state file is lost. The infrastructure:
+## 10. 🔴 The Terraform state file is lost. The infrastructure:
 
-- A) Is stopped
-- B) Exists but Terraform no longer knows it
-- C) Is deleted
-- D) Restores itself
+- A) Restores itself
+- B) Is stopped
+- C) Exists but Terraform no longer knows it
+- D) Is deleted
 
 <details><summary>Answer</summary>
 
-**B.** Importing is needed.
+**C.** Importing is needed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 `denyWriteAndDelete` forbids:
+## 11. 🔴 `denyWriteAndDelete` forbids:
 
-- A) Writing blobs
-- B) User sign-ins
-- C) Changing and deleting through the control plane
-- D) Reading data
+- A) Reading data
+- B) Writing blobs
+- C) User sign-ins
+- D) Changing and deleting through the control plane
 
 <details><summary>Answer</summary>
 
-**C.** The data plane is unaffected.
+**D.** The data plane is unaffected.
 → [Expert theory](expert.en.md)
 
 </details>

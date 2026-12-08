@@ -9,7 +9,7 @@ part: 3
 tags: [cicd, preview-environments, kubernetes, github-actions, ephemeral-environments, cleanup]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: Preview environments for pull requests
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 On which event should the environment be removed?
+## 1. 🟢 What removes a whole environment at once?
 
-- A) `fork`
-- B) `pull_request` of type `closed`
-- C) `push`
-- D) `release`
+- A) Deleting the image
+- B) Deleting the namespace
+- C) Deleting a pod
+- D) `rollout undo`
 
 <details><summary>Answer</summary>
 
-**B.** Close or merge.
+**B.** Everything inside goes.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Why `--ignore-not-found`?
+## 2. 🟢 On which event should the environment be removed?
 
-- A) Skips permissions
-- B) Finds similar ones
-- C) A rerun does not fail
-- D) Deletes faster
+- A) `release`
+- B) `fork`
+- C) `pull_request` of type `closed`
+- D) `push`
 
 <details><summary>Answer</summary>
 
-**C.** Idempotence.
+**C.** Close or merge.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What does a `ResourceQuota` limit?
+## 3. 🟢 Why `--ignore-not-found`?
 
-- A) One container
-- B) The whole cluster
-- C) The number of pull requests
-- D) Total resources and objects of a namespace
+- A) Deletes faster
+- B) Skips permissions
+- C) Finds similar ones
+- D) A rerun does not fail
 
 <details><summary>Answer</summary>
 
-**D.** It applies per namespace.
+**D.** Idempotence.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Scaling beyond the quota:
+## 4. 🟢 What does a `ResourceQuota` limit?
 
-- A) The command succeeds, extra pods are not created
-- B) The command fails
-- C) The quota grows
-- D) The namespace is deleted
+- A) Total resources and objects of a namespace
+- B) One container
+- C) The whole cluster
+- D) The number of pull requests
 
 <details><summary>Answer</summary>
 
-**A.** The refusal shows in events.
+**A.** It applies per namespace.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Scaling beyond the quota:
+
+- A) The namespace is deleted
+- B) The command succeeds, extra pods are not created
+- C) The command fails
+- D) The quota grows
+
+<details><summary>Answer</summary>
+
+**B.** The refusal shows in events.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A quota on `requests`, a pod without them:
+## 6. 🟡 A quota on `requests`, a pod without them:
 
-- A) Moves elsewhere
-- B) Is not created
-- C) Is created unrestricted
-- D) Takes the whole quota
+- A) Takes the whole quota
+- B) Moves elsewhere
+- C) Is not created
+- D) Is created unrestricted
 
 <details><summary>Answer</summary>
 
-**B.** The values are mandatory.
+**C.** The values are mandatory.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Why is a bare `pr-7` tag bad for updates?
+## 7. 🟡 Why is a bare `pr-7` tag bad for updates?
 
-- A) Forbidden in GHCR
-- B) Deleted at once
-- C) The manifest is unchanged, no rollout
-- D) Too short
+- A) Too short
+- B) Forbidden in GHCR
+- C) Deleted at once
+- D) The manifest is unchanged, no rollout
 
 <details><summary>Answer</summary>
 
-**C.** The pod template is the same.
+**D.** The pod template is the same.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What does the sweep do?
+## 8. 🟡 What does the sweep do?
 
-- A) Restarts pods
-- B) Closes pull requests
-- C) Cleans logs
-- D) Removes environments without an open PR
+- A) Removes environments without an open PR
+- B) Restarts pods
+- C) Closes pull requests
+- D) Cleans logs
 
 <details><summary>Answer</summary>
 
-**D.** A safety net for missed events.
+**A.** A safety net for missed events.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Why is `pull_request_target` with a PR checkout dangerous?
+## 9. 🔴 Why is `pull_request_target` with a PR checkout dangerous?
 
-- A) Foreign code gets the base repository's secrets
-- B) It is slower
-- C) It cannot see the PR
-- D) It is not
+- A) It is not
+- B) Foreign code gets the base repository's secrets
+- C) It is slower
+- D) It cannot see the PR
 
 <details><summary>Answer</summary>
 
-**A.** It runs in a trusted context.
+**B.** It runs in a trusted context.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A merge conflict in a PR. The `pull_request` workflow:
+## 10. 🔴 A merge conflict in a PR. The `pull_request` workflow:
 
-- A) Deletes the branch
-- B) Does not run
-- C) Runs twice
-- D) Resolves the conflict
+- A) Resolves the conflict
+- B) Deletes the branch
+- C) Does not run
+- D) Runs twice
 
 <details><summary>Answer</summary>
 
-**B.** There is no merge commit to check.
+**C.** There is no merge commit to check.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 How to keep the preview pipeline from harming production?
+## 11. 🔴 How to keep the preview pipeline from harming production?
 
-- A) A pod label
-- B) A timeout
-- C) A separate cluster and credentials
-- D) A different namespace name
+- A) A different namespace name
+- B) A pod label
+- C) A timeout
+- D) A separate cluster and credentials
 
 <details><summary>Answer</summary>
 
-**C.** Isolation must be real.
+**D.** Isolation must be real.
 → [Expert theory](expert.en.md)
 
 </details>

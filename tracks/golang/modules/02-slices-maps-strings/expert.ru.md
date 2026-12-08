@@ -9,7 +9,7 @@ part: 1
 tags: [golang, slices, maps, strings, runes]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Срезы, словари, строки: экспертная теория
@@ -78,7 +78,15 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как отличить отсутствие ключа от нулевого значения?</summary>
+<details><summary>1. Чем массив отличается от среза?</summary>
+
+Длина массива — часть типа, он копируется целиком; срез ссылается на массив.
+
+→ [основы](basics.ru.md#массивы-и-срезы)
+
+</details>
+
+<details><summary>2. Как отличить отсутствие ключа от нулевого значения?</summary>
 
 `v, ok := m[k]`.
 
@@ -86,7 +94,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>2. Что возвращает `len` для строки?</summary>
+<details><summary>3. Что возвращает `len` для строки?</summary>
 
 Число байтов.
 
@@ -94,7 +102,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>3. Почему `append` может изменить другой срез?</summary>
+<details><summary>4. Почему `append` может изменить другой срез?</summary>
 
 Они делят массив, пока хватает ёмкости.
 
@@ -102,7 +110,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>4. Почему функция с `append` должна вернуть срез?</summary>
+<details><summary>5. Почему функция с `append` должна вернуть срез?</summary>
 
 Заголовок передан копией.
 
@@ -110,7 +118,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>5. Что будет при записи в `nil` map?</summary>
+<details><summary>6. Что будет при записи в `nil` map?</summary>
 
 Паника.
 
@@ -118,7 +126,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>6. Определён ли порядок обхода map?</summary>
+<details><summary>7. Определён ли порядок обхода map?</summary>
 
 Нет.
 
@@ -126,7 +134,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>7. Зачем задавать ёмкость в `make`?</summary>
+<details><summary>8. Зачем задавать ёмкость в `make`?</summary>
 
 Меньше выделений и копий.
 
@@ -134,7 +142,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>8. Копирует ли подстрока байты?</summary>
+<details><summary>9. Копирует ли подстрока байты?</summary>
 
 Нет, ссылается на те же.
 
@@ -142,7 +150,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 </details>
 
-<details><summary>9. Как подсрез вызывает утечку памяти?</summary>
+<details><summary>10. Как подсрез вызывает утечку памяти?</summary>
 
 Удерживает весь массив.
 
@@ -161,6 +169,7 @@ name := strings.Clone(hugeLine[10:20]) // the same for strings
 
 ## Источники
 
+- [Go slices: usage and internals](https://go.dev/blog/slices-intro)
 - [Slice types](https://go.dev/ref/spec#Slice_types)
 - [Map types](https://go.dev/ref/spec#Map_types)
 - [Strings, bytes, runes](https://go.dev/blog/strings)

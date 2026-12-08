@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, schedulers, event-loop]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Schedulers: advanced
@@ -135,6 +135,7 @@ Node has no `requestAnimationFrame`, so frames here come from the `TestScheduler
 
 ## Sources
 
+- [Планировщики](https://rxjs.dev/guide/scheduler)
 - [observeOn](https://rxjs.dev/api/operators/observeOn)
 - [subscribeOn](https://rxjs.dev/api/operators/subscribeOn)
 - [animationFrames](https://rxjs.dev/api/index/function/animationFrames)

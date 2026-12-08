@@ -9,7 +9,7 @@ part: 1
 tags: [angular, routing, lazy-loading, route-guards]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Маршрутизация: экспертная теория
@@ -224,7 +224,15 @@ Guards в одном массиве запускаются одновремен�
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что нужно для параметров во входах?</summary>
+<details><summary>1. Какой маршрут побеждает?</summary>
+
+Первый подходящий.
+
+→ [основы](basics.ru.md#маршруты)
+
+</details>
+
+<details><summary>2. Что нужно для параметров во входах?</summary>
 
 `withComponentInputBinding()`.
 
@@ -232,7 +240,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>2. Куда ставить `**`?</summary>
+<details><summary>3. Куда ставить `**`?</summary>
 
 Последним.
 
@@ -240,7 +248,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>3. Чем отличается `navigateByUrl`?</summary>
+<details><summary>4. Чем отличается `navigateByUrl`?</summary>
 
 Принимает строку целиком.
 
@@ -248,7 +256,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>4. Зачем `pathMatch: 'full'`?</summary>
+<details><summary>5. Зачем `pathMatch: 'full'`?</summary>
 
 Чтобы пустой путь не совпадал со всем.
 
@@ -256,7 +264,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>5. Как перенаправить из guard?</summary>
+<details><summary>6. Как перенаправить из guard?</summary>
 
 Вернуть `UrlTree`.
 
@@ -264,7 +272,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>6. Что будет при `false` из `canMatch`?</summary>
+<details><summary>7. Что будет при `false` из `canMatch`?</summary>
 
 Проверится следующий маршрут.
 
@@ -272,7 +280,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>7. Блокирует ли resolver переход?</summary>
+<details><summary>8. Блокирует ли resolver переход?</summary>
 
 Да.
 
@@ -280,7 +288,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>8. Когда загружается ленивый компонент?</summary>
+<details><summary>9. Когда загружается ленивый компонент?</summary>
 
 При первом переходе.
 
@@ -288,7 +296,7 @@ Guards в одном массиве запускаются одновремен�
 
 </details>
 
-<details><summary>9. Почему `snapshot` устарел?</summary>
+<details><summary>10. Почему `snapshot` устарел?</summary>
 
 Компонент переиспользован.
 
@@ -306,6 +314,7 @@ Guards в одном массиве запускаются одновремен�
 
 ## Источники
 
+- [Define routes](https://angular.dev/guide/routing/define-routes)
 - [Read route state](https://angular.dev/guide/routing/read-route-state)
 - [Route guards](https://angular.dev/guide/routing/route-guards)
 - [Data resolvers](https://angular.dev/guide/routing/data-resolvers)

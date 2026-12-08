@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, dotnet, csharp, opensearch-client, client-library]
 versions: "OpenSearch 3.10.1; OpenSearch.Client 2.4.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch.Client for .NET: basics
@@ -117,5 +117,6 @@ The expression `f => f.Title` becomes the field name `title`: renaming the prope
 
 ## Sources
 
+- [.NET clients](https://docs.opensearch.org/latest/clients/dot-net/)
 - [opensearch-net repository](https://github.com/opensearch-project/opensearch-net)
 - [OpenSearch.Client user guide](https://github.com/opensearch-project/opensearch-net/blob/main/USER_GUIDE.md)

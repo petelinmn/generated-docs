@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, deployment, kubernetes, kustomize, rollback, github-actions]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Развёртывание в Kubernetes: базовая теория
@@ -149,6 +149,7 @@ jobs:
 
 ## Источники
 
+- [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 - [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
 - [kubectl diff](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/)
 - [Using RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)

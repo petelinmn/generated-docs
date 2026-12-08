@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, operators, internals, backpressure]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 11 · Custom operators and internals
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Does `source$.pipe(map(f))` change `source$`?
+## 1. 🟢 The simplest custom operator from `map` and `filter`:
 
-- A) Only for a `Subject`
-- B) No, it returns a new one
-- C) Yes
-- D) Only after subscribing
+- A) `Observable.prototype`
+- B) `pipe(map(...), filter(...))`
+- C) `new Subject()`
+- D) An `Observable` subclass
 
 <details><summary>Answer</summary>
 
-**B.** Immutability.
+**B.** Composition.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The type of an operator keeping the value type:
+## 2. 🟢 Does `source$.pipe(map(f))` change `source$`?
 
-- A) `Subject<T>`
-- B) `Subscription`
-- C) `MonoTypeOperatorFunction<T>`
-- D) `Observer<T>`
+- A) Only after subscribing
+- B) Only for a `Subject`
+- C) No, it returns a new one
+- D) Yes
 
 <details><summary>Answer</summary>
 
-**C.** As named.
+**C.** Immutability.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `let i = 0` outside `map` in an operator factory, two subscriptions:
+## 3. 🟢 The type of an operator keeping the value type:
 
-- A) Each has its own
-- B) A type error
-- C) It resets itself
-- D) The counter is shared
+- A) `Observer<T>`
+- B) `Subject<T>`
+- C) `Subscription`
+- D) `MonoTypeOperatorFunction<T>`
 
 <details><summary>Answer</summary>
 
-**D.** Created once.
+**D.** As named.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `let i = 0` outside `map` in an operator factory, two subscriptions:
+
+- A) The counter is shared
+- B) Each has its own
+- C) A type error
+- D) It resets itself
+
+<details><summary>Answer</summary>
+
+**A.** Created once.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 What to return from `new Observable` with `setInterval`?
+## 5. 🟡 What to return from `new Observable` with `setInterval`?
 
-- A) A function calling `clearInterval`
-- B) The timer id
-- C) `true`
-- D) Nothing
+- A) Nothing
+- B) A function calling `clearInterval`
+- C) The timer id
+- D) `true`
 
 <details><summary>Answer</summary>
 
-**A.** Teardown.
+**B.** Teardown.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A synchronous loop in `new Observable` with `take(2)`:
+## 6. 🟡 A synchronous loop in `new Observable` with `take(2)`:
 
-- A) It returns 2 values and aborts
-- B) The loop goes on unless `closed` is checked
-- C) It stops by itself
-- D) It throws
+- A) It throws
+- B) It returns 2 values and aborts
+- C) The loop goes on unless `closed` is checked
+- D) It stops by itself
 
 <details><summary>Answer</summary>
 
-**B.** JavaScript does not interrupt a function.
+**C.** JavaScript does not interrupt a function.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🔴 `a$.pipe(A, B).subscribe()`: who subscribes first?
+## 7. 🔴 `a$.pipe(A, B).subscribe()`: who subscribes first?
 
-- A) The source
-- B) All at once
-- C) B
-- D) A
+- A) A
+- B) The source
+- C) All at once
+- D) B
 
 <details><summary>Answer</summary>
 
-**C.** Bottom-up.
+**D.** Bottom-up.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 7. 🔴 The source is 10 times faster than a `concatMap` consumer:
+## 8. 🔴 The source is 10 times faster than a `concatMap` consumer:
 
-- A) The source slows down
-- B) Values are lost
-- C) An error
-- D) A queue grows
+- A) A queue grows
+- B) The source slows down
+- C) Values are lost
+- D) An error
 
 <details><summary>Answer</summary>
 
-**D.** There is no backpressure.
+**A.** There is no backpressure.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 What pulls values on the consumer's request?
+## 9. 🔴 What pulls values on the consumer's request?
 
-- A) An async generator with `for await`
-- B) `interval`
-- C) `Subject`
-- D) `fromEvent`
+- A) `fromEvent`
+- B) An async generator with `for await`
+- C) `interval`
+- D) `Subject`
 
 <details><summary>Answer</summary>
 
-**A.** The pull model.
+**B.** The pull model.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 An exception in a subscriber's `next` goes:
+## 10. 🔴 An exception in a subscriber's `next` goes:
 
-- A) Nowhere
-- B) To the global handler
-- C) To its own `error`
-- D) To `complete`
+- A) To `complete`
+- B) Nowhere
+- C) To the global handler
+- D) To its own `error`
 
 <details><summary>Answer</summary>
 
-**B.** It is not part of the stream.
+**C.** It is not part of the stream.
 → [Expert theory](expert.en.md)
 
 </details>

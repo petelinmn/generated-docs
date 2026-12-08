@@ -9,7 +9,7 @@ part: 1
 tags: [angular, templates, control-flow, data-binding]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Шаблоны: экспертная теория
@@ -173,7 +173,15 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает `[attr.title]="null"`?</summary>
+<details><summary>1. Исполнится ли HTML из `{{ }}`?</summary>
+
+Нет.
+
+→ [основы](basics.ru.md#интерполяция)
+
+</details>
+
+<details><summary>2. Что делает `[attr.title]="null"`?</summary>
 
 Удаляет атрибут.
 
@@ -181,7 +189,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>2. Как поймать только Enter?</summary>
+<details><summary>3. Как поймать только Enter?</summary>
 
 `(keyup.enter)`.
 
@@ -189,7 +197,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>3. Что делает `as` в `@if`?</summary>
+<details><summary>4. Что делает `as` в `@if`?</summary>
 
 Даёт имя результату.
 
@@ -197,7 +205,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>4. Когда показывается `@empty`?</summary>
+<details><summary>5. Когда показывается `@empty`?</summary>
 
 Когда список пуст.
 
@@ -205,7 +213,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>5. Зачем `track`?</summary>
+<details><summary>6. Зачем `track`?</summary>
 
 Сопоставлять элементы с узлами DOM.
 
@@ -213,7 +221,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>6. Есть ли проваливание в `@switch`?</summary>
+<details><summary>7. Есть ли проваливание в `@switch`?</summary>
 
 Нет.
 
@@ -221,7 +229,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>7. Что проверяет `@default never;`?</summary>
+<details><summary>8. Что проверяет `@default never;`?</summary>
 
 Что разобраны все варианты.
 
@@ -229,7 +237,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>8. Доступен ли `Math` в шаблоне?</summary>
+<details><summary>9. Доступен ли `Math` в шаблоне?</summary>
 
 Нет.
 
@@ -237,7 +245,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 </details>
 
-<details><summary>9. Что будет, если забыть скобки у сигнала в `[disabled]`?</summary>
+<details><summary>10. Что будет, если забыть скобки у сигнала в `[disabled]`?</summary>
 
 Только предупреждение, а кнопка всегда выключена.
 
@@ -255,6 +263,7 @@ main.ts:5:19 - warning NG8109: busy is a function and should be invoked: busy()}
 
 ## Источники
 
+- [Binding](https://angular.dev/guide/templates/binding)
 - [Event listeners](https://angular.dev/guide/templates/event-listeners)
 - [Control flow](https://angular.dev/guide/templates/control-flow)
 - [Variables](https://angular.dev/guide/templates/variables)

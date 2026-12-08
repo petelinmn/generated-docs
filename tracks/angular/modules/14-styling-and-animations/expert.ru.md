@@ -171,7 +171,15 @@ console.log(text());
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как задать ширину в пикселях из кода?</summary>
+<details><summary>1. Где действуют `styles` компонента?</summary>
+
+В его шаблоне.
+
+→ [основы](basics.ru.md#где-писать-стили)
+
+</details>
+
+<details><summary>2. Как задать ширину в пикселях из кода?</summary>
 
 `[style.width.px]`.
 
@@ -179,7 +187,7 @@ console.log(text());
 
 </details>
 
-<details><summary>2. Что такое `:host`?</summary>
+<details><summary>3. Что такое `:host`?</summary>
 
 Элемент самого компонента.
 
@@ -187,7 +195,7 @@ console.log(text());
 
 </details>
 
-<details><summary>3. Как достигается изоляция?</summary>
+<details><summary>4. Как достигается изоляция?</summary>
 
 Атрибутами в разметке и селекторах.
 
@@ -195,7 +203,7 @@ console.log(text());
 
 </details>
 
-<details><summary>4. Что делает `None`?</summary>
+<details><summary>5. Что делает `None`?</summary>
 
 Стили становятся глобальными.
 
@@ -203,7 +211,7 @@ console.log(text());
 
 </details>
 
-<details><summary>5. `[style.color]="null"` при статическом `color`?</summary>
+<details><summary>6. `[style.color]="null"` при статическом `color`?</summary>
 
 Цвета не будет.
 
@@ -211,7 +219,7 @@ console.log(text());
 
 </details>
 
-<details><summary>6. Кто сильнее: `host` или статический стиль в шаблоне родителя?</summary>
+<details><summary>7. Кто сильнее: `host` или статический стиль в шаблоне родителя?</summary>
 
 Шаблон родителя.
 
@@ -219,7 +227,7 @@ console.log(text());
 
 </details>
 
-<details><summary>7. Когда удаляется элемент с `animate.leave`?</summary>
+<details><summary>8. Когда удаляется элемент с `animate.leave`?</summary>
 
 После анимации.
 
@@ -227,7 +235,7 @@ console.log(text());
 
 </details>
 
-<details><summary>8. Что обязательно в обработчике ухода?</summary>
+<details><summary>9. Что обязательно в обработчике ухода?</summary>
 
 Вызвать `animationComplete`.
 
@@ -235,7 +243,7 @@ console.log(text());
 
 </details>
 
-<details><summary>9. Таймаут по умолчанию?</summary>
+<details><summary>10. Таймаут по умолчанию?</summary>
 
 4 секунды.
 
@@ -254,6 +262,7 @@ console.log(text());
 
 ## Источники
 
+- [Component styling](https://angular.dev/guide/components/styling)
 - [Class and style bindings](https://angular.dev/guide/templates/binding)
 - [Enter and leave animations](https://angular.dev/guide/animations)
 - [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)

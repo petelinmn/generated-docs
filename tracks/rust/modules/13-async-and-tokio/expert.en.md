@@ -9,7 +9,7 @@ part: 2
 tags: [rust, async-await, tokio, cancellation]
 versions: "Rust 1.100; edition 2024; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Async and Tokio: expert
@@ -220,7 +220,15 @@ item 5
 
 ## Interview questions
 
-<details><summary>1. How does `join!` differ from two `.await`s in a row?</summary>
+<details><summary>1. What does calling an `async fn` without `.await` do?</summary>
+
+It only creates a future.
+
+→ [basics](basics.en.md#a-future-is-lazy)
+
+</details>
+
+<details><summary>2. How does `join!` differ from two `.await`s in a row?</summary>
 
 It runs them concurrently.
 
@@ -228,7 +236,7 @@ It runs them concurrently.
 
 </details>
 
-<details><summary>2. How does `spawn` differ from `join!`?</summary>
+<details><summary>3. How does `spawn` differ from `join!`?</summary>
 
 It creates a separate task.
 
@@ -236,7 +244,7 @@ It creates a separate task.
 
 </details>
 
-<details><summary>3. How does cancellation happen?</summary>
+<details><summary>4. How does cancellation happen?</summary>
 
 The future is dropped.
 
@@ -244,7 +252,7 @@ The future is dropped.
 
 </details>
 
-<details><summary>4. What is cancel safety?</summary>
+<details><summary>5. What is cancel safety?</summary>
 
 Dropping loses no data.
 
@@ -252,7 +260,7 @@ Dropping loses no data.
 
 </details>
 
-<details><summary>5. What does dropping a `JoinHandle` do?</summary>
+<details><summary>6. What does dropping a `JoinHandle` do?</summary>
 
 Detaches the task.
 
@@ -260,7 +268,7 @@ Detaches the task.
 
 </details>
 
-<details><summary>6. Why is `thread::sleep` harmful?</summary>
+<details><summary>7. Why is `thread::sleep` harmful?</summary>
 
 It occupies the executor thread.
 
@@ -268,7 +276,7 @@ It occupies the executor thread.
 
 </details>
 
-<details><summary>7. What does `poll` return?</summary>
+<details><summary>8. What does `poll` return?</summary>
 
 `Ready` or `Pending`.
 
@@ -276,7 +284,7 @@ It occupies the executor thread.
 
 </details>
 
-<details><summary>8. Why `Pin`?</summary>
+<details><summary>9. Why `Pin`?</summary>
 
 The state machine may reference itself.
 
@@ -284,7 +292,7 @@ The state machine may reference itself.
 
 </details>
 
-<details><summary>9. When is a future not `Send`?</summary>
+<details><summary>10. When is a future not `Send`?</summary>
 
 A non-`Send` value lives across `.await`.
 
@@ -304,6 +312,7 @@ A non-`Send` value lives across `.await`.
 
 ## Sources
 
+- [The Book: async and await](https://doc.rust-lang.org/book/ch17-00-async-await.html)
 - [Async Book](https://rust-lang.github.io/async-book/)
 - [std::future::Future](https://doc.rust-lang.org/std/future/trait.Future.html)
 - [Tokio tutorial](https://tokio.rs/tokio/tutorial)

@@ -9,7 +9,7 @@ part: 1
 tags: [golang, error-handling, wrapping, panic, recover]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Ошибки: продвинутая теория
@@ -194,6 +194,7 @@ flush failed
 
 ## Источники
 
+- [errors package](https://pkg.go.dev/errors)
 - [Working with errors in Go 1.13](https://go.dev/blog/go1.13-errors)
 - [Error handling and Go](https://go.dev/blog/error-handling-and-go)
 - [Handling panics](https://go.dev/ref/spec#Handling_panics)

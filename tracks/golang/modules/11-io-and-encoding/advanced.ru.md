@@ -9,7 +9,7 @@ part: 2
 tags: [golang, io, files, json, time]
 versions: "Go 1.27; encoding/json, encoding/json/v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Ввод-вывод и кодирование: продвинутая теория
@@ -173,6 +173,7 @@ false true
 
 ## Источники
 
+- [io package](https://pkg.go.dev/io)
 - [bufio package](https://pkg.go.dev/bufio)
 - [os package](https://pkg.go.dev/os)
 - [encoding/json](https://pkg.go.dev/encoding/json)

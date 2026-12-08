@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, testing, marble-testing, virtual-time]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Testing streams: expert
@@ -139,7 +139,15 @@ A parenthesised group advances time by as many frames as it has characters, pare
 
 ## Interview questions
 
-<details><summary>1. Does the test wait a real hour?</summary>
+<details><summary>1. Is `TestScheduler` needed for `from([1,2]).pipe(map(f))`?</summary>
+
+No.
+
+→ [basics](basics.en.md#a-synchronous-stream)
+
+</details>
+
+<details><summary>2. Does the test wait a real hour?</summary>
 
 No, time is virtual.
 
@@ -147,7 +155,7 @@ No, time is virtual.
 
 </details>
 
-<details><summary>2. What does `|` mean?</summary>
+<details><summary>3. What does `|` mean?</summary>
 
 Completion.
 
@@ -155,7 +163,7 @@ Completion.
 
 </details>
 
-<details><summary>3. How long is `-` inside `run`?</summary>
+<details><summary>4. How long is `-` inside `run`?</summary>
 
 One millisecond.
 
@@ -163,7 +171,7 @@ One millisecond.
 
 </details>
 
-<details><summary>4. How is an error written?</summary>
+<details><summary>5. How is an error written?</summary>
 
 `#`.
 
@@ -171,7 +179,7 @@ One millisecond.
 
 </details>
 
-<details><summary>5. What does `expectSubscriptions` check?</summary>
+<details><summary>6. What does `expectSubscriptions` check?</summary>
 
 When subscribing and unsubscribing happened.
 
@@ -179,7 +187,7 @@ When subscribing and unsubscribing happened.
 
 </details>
 
-<details><summary>6. What does `^` mean in `hot`?</summary>
+<details><summary>7. What does `^` mean in `hot`?</summary>
 
 The test's subscription moment.
 
@@ -187,7 +195,7 @@ The test's subscription moment.
 
 </details>
 
-<details><summary>7. How to test an endless stream?</summary>
+<details><summary>8. How to test an endless stream?</summary>
 
 Give an unsubscription diagram.
 
@@ -195,7 +203,7 @@ Give an unsubscription diagram.
 
 </details>
 
-<details><summary>8. Why did the promise not resolve inside `run`?</summary>
+<details><summary>9. Why did the promise not resolve inside `run`?</summary>
 
 Microtasks are not virtualised.
 
@@ -203,7 +211,7 @@ Microtasks are not virtualised.
 
 </details>
 
-<details><summary>9. What do spaces in a diagram mean?</summary>
+<details><summary>10. What do spaces in a diagram mean?</summary>
 
 Nothing.
 
@@ -221,5 +229,6 @@ Nothing.
 
 ## Sources
 
+- [Marble-тестирование](https://rxjs.dev/guide/testing/marble-testing)
 - [TestScheduler](https://rxjs.dev/api/testing/TestScheduler)
 - [lastValueFrom](https://rxjs.dev/api/index/function/lastValueFrom)

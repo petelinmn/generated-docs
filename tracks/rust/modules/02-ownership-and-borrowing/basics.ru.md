@@ -9,7 +9,7 @@ part: 1
 tags: [rust, ownership, borrowing, references, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Владение и заимствование: базовая теория
@@ -272,6 +272,7 @@ literal
 
 ## Источники
 
+- [The Book: ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
 - [Reference: destructors](https://doc.rust-lang.org/reference/destructors.html)
 - [std::marker::Copy](https://doc.rust-lang.org/std/marker/trait.Copy.html)
 - [std::mem](https://doc.rust-lang.org/std/mem/index.html)

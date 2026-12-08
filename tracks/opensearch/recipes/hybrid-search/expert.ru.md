@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, hybrid-search, vector-search, embeddings, rrf]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0; sentence-transformers 6.3.0; all-MiniLM-L6-v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Гибридный поиск: экспертная теория
@@ -72,7 +72,15 @@ True
 
 ## Вопросы с собеседований
 
-<details><summary>1. Где векторный поиск хуже текстового?</summary>
+<details><summary>1. Почему размерность поля фиксирована?</summary>
+
+Она задана моделью.
+
+→ [основы](basics.ru.md#индексация)
+
+</details>
+
+<details><summary>2. Где векторный поиск хуже текстового?</summary>
 
 На точных кодах и артикулах.
 
@@ -80,7 +88,7 @@ True
 
 </details>
 
-<details><summary>2. Почему не сложить оценки BM25 и k-NN?</summary>
+<details><summary>3. Почему не сложить оценки BM25 и k-NN?</summary>
 
 Разные шкалы.
 
@@ -88,7 +96,7 @@ True
 
 </details>
 
-<details><summary>3. Что учитывает RRF?</summary>
+<details><summary>4. Что учитывает RRF?</summary>
 
 Только позиции.
 
@@ -96,7 +104,7 @@ True
 
 </details>
 
-<details><summary>4. Чем плох `post_filter` для векторов?</summary>
+<details><summary>5. Чем плох `post_filter` для векторов?</summary>
 
 Фильтрует после отбора соседей.
 
@@ -104,7 +112,7 @@ True
 
 </details>
 
-<details><summary>5. Что такое MRR?</summary>
+<details><summary>6. Что такое MRR?</summary>
 
 Средняя обратная позиция верного ответа.
 
@@ -112,7 +120,7 @@ True
 
 </details>
 
-<details><summary>6. Что происходит с длинным текстом?</summary>
+<details><summary>7. Что происходит с длинным текстом?</summary>
 
 Обрезается молча.
 
@@ -120,7 +128,7 @@ True
 
 </details>
 
-<details><summary>7. Можно ли смешать векторы двух моделей?</summary>
+<details><summary>8. Можно ли смешать векторы двух моделей?</summary>
 
 Нет.
 
@@ -128,7 +136,7 @@ True
 
 </details>
 
-<details><summary>8. Что делает cross-encoder?</summary>
+<details><summary>9. Что делает cross-encoder?</summary>
 
 Переоценивает пары запрос-документ.
 
@@ -148,6 +156,7 @@ True
 
 ## Источники
 
+- [Hybrid search](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/)
 - [Score ranker processor](https://docs.opensearch.org/latest/search-plugins/search-pipelines/score-ranker-processor/)
 - [Normalization processor](https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/)
 - [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)

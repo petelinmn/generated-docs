@@ -9,7 +9,7 @@ part: 3
 tags: [cicd, preview-environments, kubernetes, github-actions, ephemeral-environments, cleanup]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Preview environments for pull requests: advanced
@@ -152,6 +152,7 @@ $ bash preview-down.sh 8
 
 ## Sources
 
+- [Resource quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/)
 - [Events that trigger workflows: pull_request](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
 - [Secure use of pull_request_target](https://docs.github.com/en/actions/reference/security/secure-use)
 - [Deployment environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)

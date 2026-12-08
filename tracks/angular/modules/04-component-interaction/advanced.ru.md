@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, inputs-outputs, content-projection]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Взаимодействие компонентов: продвинутая теория
@@ -238,6 +238,7 @@ load 7
 
 ## Источники
 
+- [Inputs](https://angular.dev/guide/components/inputs)
 - [Outputs](https://angular.dev/guide/components/outputs)
 - [Content projection](https://angular.dev/guide/components/content-projection)
 - [Queries](https://angular.dev/guide/components/queries)

@@ -9,7 +9,7 @@ part: 1
 tags: [angular, directives, pipes]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Directives and pipes: expert
@@ -209,7 +209,15 @@ Outside templates use the `formatDate`, `formatNumber`, `formatCurrency`, `forma
 
 ## Interview questions
 
-<details><summary>1. What separates pipe parameters?</summary>
+<details><summary>1. What does `host` define?</summary>
+
+The element's bindings and handlers.
+
+→ [basics](basics.en.md#an-attribute-directive)
+
+</details>
+
+<details><summary>2. What separates pipe parameters?</summary>
 
 Colons.
 
@@ -217,7 +225,7 @@ Colons.
 
 </details>
 
-<details><summary>2. Must `uppercase` be imported?</summary>
+<details><summary>3. Must `uppercase` be imported?</summary>
 
 Yes.
 
@@ -225,7 +233,7 @@ Yes.
 
 </details>
 
-<details><summary>3. When is a pure pipe called?</summary>
+<details><summary>4. When is a pure pipe called?</summary>
 
 On a new value or reference.
 
@@ -233,7 +241,7 @@ On a new value or reference.
 
 </details>
 
-<details><summary>4. Which binds tighter, a pipe or `?:`?</summary>
+<details><summary>5. Which binds tighter, a pipe or `?:`?</summary>
 
 The pipe.
 
@@ -241,7 +249,7 @@ The pipe.
 
 </details>
 
-<details><summary>5. Who unsubscribes with `async`?</summary>
+<details><summary>6. Who unsubscribes with `async`?</summary>
 
 The pipe itself.
 
@@ -249,7 +257,7 @@ The pipe itself.
 
 </details>
 
-<details><summary>6. What does a structural directive inject?</summary>
+<details><summary>7. What does a structural directive inject?</summary>
 
 `TemplateRef` and `ViewContainerRef`.
 
@@ -257,7 +265,7 @@ The pipe itself.
 
 </details>
 
-<details><summary>7. Why `ngTemplateContextGuard`?</summary>
+<details><summary>8. Why `ngTemplateContextGuard`?</summary>
 
 To type `let` variables.
 
@@ -265,7 +273,7 @@ To type `let` variables.
 
 </details>
 
-<details><summary>8. Are host directive inputs exposed by default?</summary>
+<details><summary>9. Are host directive inputs exposed by default?</summary>
 
 No.
 
@@ -273,7 +281,7 @@ No.
 
 </details>
 
-<details><summary>9. Which wins a style conflict?</summary>
+<details><summary>10. Which wins a style conflict?</summary>
 
 The template binding.
 
@@ -291,6 +299,7 @@ The template binding.
 
 ## Sources
 
+- [Directives](https://angular.dev/guide/directives)
 - [Attribute directives](https://angular.dev/guide/directives/attribute-directives)
 - [Structural directives](https://angular.dev/guide/directives/structural-directives)
 - [Directive composition](https://angular.dev/guide/directives/directive-composition-api)

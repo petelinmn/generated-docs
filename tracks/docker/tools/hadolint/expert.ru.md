@@ -9,7 +9,7 @@ part: 2
 tags: [docker, hadolint, dockerfile, linting, best-practices]
 versions: "hadolint 2.16.0 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # hadolint: экспертная теория
@@ -107,7 +107,15 @@ exit=1
 
 ## Вопросы с собеседований
 
-<details><summary>1. Заменяет ли `--check` hadolint?</summary>
+<details><summary>1. Что означают префиксы `DL` и `SC`?</summary>
+
+Правила hadolint и ShellCheck.
+
+→ [основы](basics.ru.md#что-не-так-в-этом-файле)
+
+</details>
+
+<details><summary>2. Заменяет ли `--check` hadolint?</summary>
 
 Нет, правила разные.
 
@@ -115,7 +123,7 @@ exit=1
 
 </details>
 
-<details><summary>2. Порог по умолчанию?</summary>
+<details><summary>3. Порог по умолчанию?</summary>
 
 `info`.
 
@@ -123,7 +131,7 @@ exit=1
 
 </details>
 
-<details><summary>3. Объединяются ли файлы конфигурации?</summary>
+<details><summary>4. Объединяются ли файлы конфигурации?</summary>
 
 Нет, берётся первый.
 
@@ -131,7 +139,7 @@ exit=1
 
 </details>
 
-<details><summary>4. Как отключить правило для одной инструкции?</summary>
+<details><summary>5. Как отключить правило для одной инструкции?</summary>
 
 Комментарием `# hadolint ignore=`.
 
@@ -139,7 +147,7 @@ exit=1
 
 </details>
 
-<details><summary>5. Как сделать замечания BuildKit ошибками?</summary>
+<details><summary>6. Как сделать замечания BuildKit ошибками?</summary>
 
 `# check=error=true`.
 
@@ -147,7 +155,7 @@ exit=1
 
 </details>
 
-<details><summary>6. Почему `false | echo` не роняет сборку?</summary>
+<details><summary>7. Почему `false | echo` не роняет сборку?</summary>
 
 Статус берётся от последней команды.
 
@@ -167,6 +175,7 @@ exit=1
 
 ## Источники
 
+- [hadolint README](https://github.com/hadolint/hadolint/blob/v2.16.0/README.md)
 - [hadolint-action](https://github.com/hadolint/hadolint-action)
 - [Docker build checks](https://docs.docker.com/build/checks/)
 - [Dockerfile check directive](https://docs.docker.com/reference/dockerfile/#check)

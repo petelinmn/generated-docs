@@ -9,7 +9,7 @@ part: 3
 tags: [golang, reflection, unsafe, code-generation, build-tags, cgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 18 · Reflect, unsafe и генерация кода: базовая теория
@@ -246,6 +246,7 @@ BenchmarkReflect-12        26503932            43.15 ns/op           0 B/op     
 
 ## Источники
 
+- [reflect](https://pkg.go.dev/reflect)
 - [The Laws of Reflection](https://go.dev/blog/laws-of-reflection)
 - [unsafe](https://pkg.go.dev/unsafe)
 - [Generating code](https://go.dev/blog/generate)

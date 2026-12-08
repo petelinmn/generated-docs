@@ -9,7 +9,7 @@ part: 1
 tags: [rust, error-handling, result, thiserror, anyhow, panic]
 versions: "Rust 1.100; edition 2024; thiserror 2.0.21; anyhow 1.0.105"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Обработка ошибок: экспертная теория
@@ -105,7 +105,15 @@ hook runs, then the process aborts
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает `?`?</summary>
+<details><summary>1. Что такое `Result`?</summary>
+
+`enum` с вариантами `Ok` и `Err`.
+
+→ [основы](basics.ru.md#result)
+
+</details>
+
+<details><summary>2. Что делает `?`?</summary>
 
 Распаковывает успех или возвращает ошибку.
 
@@ -113,7 +121,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>2. Когда паниковать?</summary>
+<details><summary>3. Когда паниковать?</summary>
 
 При нарушении предположений программы.
 
@@ -121,7 +129,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>3. Зачем `From` для ошибки?</summary>
+<details><summary>4. Зачем `From` для ошибки?</summary>
 
 Чтобы `?` преобразовывал её.
 
@@ -129,7 +137,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>4. Как узнать конкретный тип за `Box<dyn Error>`?</summary>
+<details><summary>5. Как узнать конкретный тип за `Box<dyn Error>`?</summary>
 
 `downcast_ref`.
 
@@ -137,7 +145,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>5. Когда `thiserror`?</summary>
+<details><summary>6. Когда `thiserror`?</summary>
 
 Когда вызывающий разбирает варианты.
 
@@ -145,7 +153,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>6. Что даёт `context`?</summary>
+<details><summary>7. Что даёт `context`?</summary>
 
 Объяснение, что делали при ошибке.
 
@@ -153,7 +161,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>7. Что соберёт `collect` в `Result<Vec<_>, _>`?</summary>
+<details><summary>8. Что соберёт `collect` в `Result<Vec<_>, _>`?</summary>
 
 Все значения или первую ошибку.
 
@@ -161,7 +169,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>8. Для чего `catch_unwind`?</summary>
+<details><summary>9. Для чего `catch_unwind`?</summary>
 
 Не пустить панику через границу.
 
@@ -169,7 +177,7 @@ hook runs, then the process aborts
 
 </details>
 
-<details><summary>9. Что меняет `panic = "abort"`?</summary>
+<details><summary>10. Что меняет `panic = "abort"`?</summary>
 
 Нет раскрутки и деструкторов.
 
@@ -187,6 +195,7 @@ hook runs, then the process aborts
 
 ## Источники
 
+- [The Book: error handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
 - [std::result](https://doc.rust-lang.org/std/result/)
 - [std::error::Error](https://doc.rust-lang.org/std/error/trait.Error.html)
 - [std::panic](https://doc.rust-lang.org/std/panic/)

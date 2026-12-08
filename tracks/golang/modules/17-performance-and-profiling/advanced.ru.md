@@ -9,7 +9,7 @@ part: 3
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Производительность и профилирование: продвинутая теория
@@ -152,6 +152,7 @@ go tool trace trace.out
 
 ## Источники
 
+- [Profiling Go programs](https://go.dev/blog/pprof)
 - [Diagnostics](https://go.dev/doc/diagnostics)
 - [testing: benchmarks](https://pkg.go.dev/testing#hdr-Benchmarks)
 - [net/http/pprof](https://pkg.go.dev/net/http/pprof)

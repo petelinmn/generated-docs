@@ -191,6 +191,7 @@ console.log(html(fixture));
 
 ## Sources
 
+- [Programmatic rendering](https://angular.dev/guide/components/programmatic-rendering)
 - [ng-template](https://angular.dev/guide/templates/ng-template)
 - [Hierarchical injectors](https://angular.dev/guide/di/hierarchical-dependency-injection)
 - [createComponent](https://angular.dev/api/core/createComponent)

@@ -9,7 +9,7 @@ part: 3
 tags: [rust, api-design, idioms, semver, builder]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 20 · Проектирование и идиомы: экспертная теория
@@ -227,7 +227,15 @@ fn main() {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что даёт реализация `From`?</summary>
+<details><summary>1. Почему `&str`, а не `&String`?</summary>
+
+Принимает больше вариантов.
+
+→ [основы](basics.ru.md#параметры-функций)
+
+</details>
+
+<details><summary>2. Что даёт реализация `From`?</summary>
 
 `Into` бесплатно.
 
@@ -235,7 +243,7 @@ fn main() {
 
 </details>
 
-<details><summary>2. Когда нужен builder?</summary>
+<details><summary>3. Когда нужен builder?</summary>
 
 Много необязательных настроек или проверка при сборке.
 
@@ -243,7 +251,7 @@ fn main() {
 
 </details>
 
-<details><summary>3. Как защитить инвариант?</summary>
+<details><summary>4. Как защитить инвариант?</summary>
 
 Приватные поля и конструктор.
 
@@ -251,7 +259,7 @@ fn main() {
 
 </details>
 
-<details><summary>4. Чем `_` отличается от `_span`?</summary>
+<details><summary>5. Чем `_` отличается от `_span`?</summary>
 
 `_` не удерживает значение.
 
@@ -259,7 +267,7 @@ fn main() {
 
 </details>
 
-<details><summary>5. Зачем `mem::take`?</summary>
+<details><summary>6. Зачем `mem::take`?</summary>
 
 Переместить из `&mut` без клонирования.
 
@@ -267,7 +275,7 @@ fn main() {
 
 </details>
 
-<details><summary>6. Зачем `source`?</summary>
+<details><summary>7. Зачем `source`?</summary>
 
 Сохранить цепочку причин.
 
@@ -275,7 +283,7 @@ fn main() {
 
 </details>
 
-<details><summary>7. Что делает `non_exhaustive`?</summary>
+<details><summary>8. Что делает `non_exhaustive`?</summary>
 
 Требует `_` снаружи крейта.
 
@@ -283,7 +291,7 @@ fn main() {
 
 </details>
 
-<details><summary>8. Совместимы ли `0.2` и `0.3`?</summary>
+<details><summary>9. Совместимы ли `0.2` и `0.3`?</summary>
 
 Нет.
 
@@ -291,7 +299,7 @@ fn main() {
 
 </details>
 
-<details><summary>9. Почему features должны быть аддитивными?</summary>
+<details><summary>10. Почему features должны быть аддитивными?</summary>
 
 Cargo объединяет их.
 
@@ -299,7 +307,7 @@ Cargo объединяет их.
 
 </details>
 
-<details><summary>10. Что значит префикс `into_`?</summary>
+<details><summary>11. Что значит префикс `into_`?</summary>
 
 Метод поглощает значение.
 
@@ -321,6 +329,7 @@ Cargo объединяет их.
 
 ## Источники
 
+- [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/checklist.html)
 - [Cargo: SemVer compatibility](https://doc.rust-lang.org/cargo/reference/semver.html)
 - [Cargo: features](https://doc.rust-lang.org/cargo/reference/features.html)
 - [std::convert](https://doc.rust-lang.org/std/convert/)

@@ -9,7 +9,7 @@ part: 2
 tags: [rust, closures, iterators, functional]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Замыкания и итераторы: экспертная теория
@@ -104,7 +104,15 @@ build
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что значит ленивость?</summary>
+<details><summary>1. Чем замыкание отличается от функции?</summary>
+
+Захватывает переменные окружения.
+
+→ [основы](basics.ru.md#замыкания)
+
+</details>
+
+<details><summary>2. Что значит ленивость?</summary>
 
 Работа идёт только при потреблении.
 
@@ -112,7 +120,7 @@ build
 
 </details>
 
-<details><summary>2. Кто выбирает тип результата `collect`?</summary>
+<details><summary>3. Кто выбирает тип результата `collect`?</summary>
 
 Вызывающий через аннотацию.
 
@@ -120,7 +128,7 @@ build
 
 </details>
 
-<details><summary>3. Что требует `FnMut`?</summary>
+<details><summary>4. Что требует `FnMut`?</summary>
 
 Изменяемого доступа к замыканию.
 
@@ -128,7 +136,7 @@ build
 
 </details>
 
-<details><summary>4. Делает ли `move` замыкание `FnOnce`?</summary>
+<details><summary>5. Делает ли `move` замыкание `FnOnce`?</summary>
 
 Нет.
 
@@ -136,7 +144,7 @@ build
 
 </details>
 
-<details><summary>5. Почему `Box<dyn Fn>` для разных замыканий?</summary>
+<details><summary>6. Почему `Box<dyn Fn>` для разных замыканий?</summary>
 
 У них разные типы.
 
@@ -144,7 +152,7 @@ build
 
 </details>
 
-<details><summary>6. Что реализовать для своего итератора?</summary>
+<details><summary>7. Что реализовать для своего итератора?</summary>
 
 `next` и тип `Item`.
 
@@ -152,7 +160,7 @@ build
 
 </details>
 
-<details><summary>7. Какого размера замыкание без захвата?</summary>
+<details><summary>8. Какого размера замыкание без захвата?</summary>
 
 Нулевого.
 
@@ -160,7 +168,7 @@ build
 
 </details>
 
-<details><summary>8. Что захватывается при обращении к полю?</summary>
+<details><summary>9. Что захватывается при обращении к полю?</summary>
 
 Только поле.
 
@@ -168,7 +176,7 @@ build
 
 </details>
 
-<details><summary>9. Где останавливается `zip`?</summary>
+<details><summary>10. Где останавливается `zip`?</summary>
 
 На более коротком.
 
@@ -187,6 +195,7 @@ build
 
 ## Источники
 
+- [The Book: closures and iterators](https://doc.rust-lang.org/book/ch13-00-functional-features.html)
 - [Reference: closure types](https://doc.rust-lang.org/reference/types/closure.html)
 - [std::iter](https://doc.rust-lang.org/std/iter/)
 - [Iterator trait](https://doc.rust-lang.org/std/iter/trait.Iterator.html)

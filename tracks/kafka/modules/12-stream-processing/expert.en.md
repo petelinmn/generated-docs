@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Stream processing: expert
@@ -76,7 +76,15 @@ ksqlDB runs SQL over Kafka Streams on its own servers; it is distributed under t
 
 ## Interview questions
 
-<details><summary>1. Why did the counter reset?</summary>
+<details><summary>1. How far does a group scale?</summary>
+
+To the partition count.
+
+→ [basics](basics.en.md#stateless-processing)
+
+</details>
+
+<details><summary>2. Why did the counter reset?</summary>
 
 State was in memory, offsets committed.
 
@@ -84,7 +92,7 @@ State was in memory, offsets committed.
 
 </details>
 
-<details><summary>2. Does Kafka Streams need its own cluster?</summary>
+<details><summary>3. Does Kafka Streams need its own cluster?</summary>
 
 No, it is a library.
 
@@ -92,7 +100,7 @@ No, it is a library.
 
 </details>
 
-<details><summary>3. What is a grace period?</summary>
+<details><summary>4. What is a grace period?</summary>
 
 How long to wait for late events after a window ends.
 
@@ -100,7 +108,7 @@ How long to wait for late events after a window ends.
 
 </details>
 
-<details><summary>4. How does hopping differ from tumbling?</summary>
+<details><summary>5. How does hopping differ from tumbling?</summary>
 
 Windows overlap.
 
@@ -108,7 +116,7 @@ Windows overlap.
 
 </details>
 
-<details><summary>5. What does joining streams require?</summary>
+<details><summary>6. What does joining streams require?</summary>
 
 Co-partitioning.
 
@@ -116,7 +124,7 @@ Co-partitioning.
 
 </details>
 
-<details><summary>6. Why a changelog topic?</summary>
+<details><summary>7. Why a changelog topic?</summary>
 
 To restore state.
 
@@ -124,7 +132,7 @@ To restore state.
 
 </details>
 
-<details><summary>7. What do standby replicas do?</summary>
+<details><summary>8. What do standby replicas do?</summary>
 
 Keep a warm copy of state.
 
@@ -132,7 +140,7 @@ Keep a warm copy of state.
 
 </details>
 
-<details><summary>8. Does `exactly_once_v2` cover HTTP calls?</summary>
+<details><summary>9. Does `exactly_once_v2` cover HTTP calls?</summary>
 
 No.
 
@@ -140,7 +148,7 @@ No.
 
 </details>
 
-<details><summary>9. Why does the last window never close?</summary>
+<details><summary>10. Why does the last window never close?</summary>
 
 Stream time does not advance without events.
 
@@ -160,6 +168,7 @@ Stream time does not advance without events.
 
 ## Sources
 
+- [Kafka Streams core concepts](https://kafka.apache.org/43/documentation/streams/core-concepts)
 - [Kafka Streams DSL](https://kafka.apache.org/43/documentation/streams/developer-guide/dsl-api.html)
 - [Kafka Streams quickstart](https://kafka.apache.org/43/documentation/streams/quickstart)
 - [ksqlDB documentation](https://docs.confluent.io/platform/current/ksqldb/overview.html)

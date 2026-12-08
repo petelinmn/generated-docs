@@ -9,7 +9,7 @@ part: 2
 tags: [golang, generics, type-parameters, iterators, constraints]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 08 · Generics and iterators
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 To use `<` you need the constraint:
+## 1. 🟢 A generic function declaration:
 
-- A) `fmt.Stringer`
-- B) `cmp.Ordered`
-- C) `any`
-- D) `comparable`
+- A) `generic func F(v T)`
+- B) `func F[T any](v T)`
+- C) `func F<T>(v T)`
+- D) `func F(v any T)`
 
 <details><summary>Answer</summary>
 
-**B.** `comparable` gives equality only.
+**B.** Square brackets.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Does `type MyInt int` satisfy `interface{ int }`?
+## 2. 🟢 To use `<` you need the constraint:
 
-- A) Only a pointer
-- B) Only in tests
-- C) No, `~int` is needed
+- A) `comparable`
+- B) `fmt.Stringer`
+- C) `cmp.Ordered`
+- D) `any`
+
+<details><summary>Answer</summary>
+
+**C.** `comparable` gives equality only.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 Does `type MyInt int` satisfy `interface{ int }`?
+
+- A) Yes
+- B) Only a pointer
+- C) Only in tests
+- D) No, `~int` is needed
+
+<details><summary>Answer</summary>
+
+**D.** Without the tilde it is exactly `int`.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 The method `func (l List[T]) Map[U any](…)` in Go 1.27:
+
+- A) Is allowed
+- B) Is a compile error
+- C) Is allowed only in an interface
+- D) Needs an experiment flag
+
+<details><summary>Answer</summary>
+
+**A.** Generic methods arrived in 1.27.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 5. 🟡 An iterator ignores `yield`'s result and the loop breaks:
+
+- A) A compile error
+- B) A panic
+- C) Values are silently dropped
+- D) The loop continues
+
+<details><summary>Answer</summary>
+
+**B.** The runtime checks the contract.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 `slices.Collect(maps.Keys(m))` returns:
+
+- A) A channel
+- B) A copy of the map
+- C) A slice of keys in random order
+- D) A sorted slice
+
+<details><summary>Answer</summary>
+
+**C.** Use `slices.Sorted` for order.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 After `next, stop := iter.Pull(seq)` you must:
+
+- A) Close a channel
+- B) Call `yield`
+- C) Do nothing
+- D) Call `stop`
+
+<details><summary>Answer</summary>
+
+**D.** Otherwise a coroutine is left hanging.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 An infinite iterator in `for range` with `break`:
+
+- A) Terminates normally
+- B) Hangs
+- C) Exhausts memory
+- D) Does not compile
+
+<details><summary>Answer</summary>
+
+**A.** Values are computed on demand.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 A type switch on a type parameter value `v T`:
+
+- A) Works only for numbers
+- B) Requires `any(v)`
+- C) Is written `v.(type)` directly
+- D) Is impossible
+
+<details><summary>Answer</summary>
+
+**B.** Convert to an interface first.
+→ [Expert theory](expert.en.md)
+
+</details>
+
+## 10. 🔴 Can a generic method implement an interface method?
+
+- A) Yes if inferred
+- B) Only with `comparable`
+- C) No
 - D) Yes
 
 <details><summary>Answer</summary>
 
-**C.** Without the tilde it is exactly `int`.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟡 The method `func (l List[T]) Map[U any](…)` in Go 1.27:
-
-- A) Is a compile error
-- B) Is allowed only in an interface
-- C) Needs an experiment flag
-- D) Is allowed
-
-<details><summary>Answer</summary>
-
-**D.** Generic methods arrived in 1.27.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 4. 🟡 An iterator ignores `yield`'s result and the loop breaks:
-
-- A) A panic
-- B) Values are silently dropped
-- C) The loop continues
-- D) A compile error
-
-<details><summary>Answer</summary>
-
-**A.** The runtime checks the contract.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 `slices.Collect(maps.Keys(m))` returns:
-
-- A) A copy of the map
-- B) A slice of keys in random order
-- C) A sorted slice
-- D) A channel
-
-<details><summary>Answer</summary>
-
-**B.** Use `slices.Sorted` for order.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 After `next, stop := iter.Pull(seq)` you must:
-
-- A) Call `yield`
-- B) Do nothing
-- C) Call `stop`
-- D) Close a channel
-
-<details><summary>Answer</summary>
-
-**C.** Otherwise a coroutine is left hanging.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🟡 An infinite iterator in `for range` with `break`:
-
-- A) Hangs
-- B) Exhausts memory
-- C) Does not compile
-- D) Terminates normally
-
-<details><summary>Answer</summary>
-
-**D.** Values are computed on demand.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 A type switch on a type parameter value `v T`:
-
-- A) Requires `any(v)`
-- B) Is written `v.(type)` directly
-- C) Is impossible
-- D) Works only for numbers
-
-<details><summary>Answer</summary>
-
-**A.** Convert to an interface first.
+**C.** It is explicitly excluded.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Can a generic method implement an interface method?
+## 11. 🔴 When is a generic unnecessary?
 
-- A) Only with `comparable`
-- B) No
-- C) Yes
-- D) Yes if inferred
-
-<details><summary>Answer</summary>
-
-**B.** It is explicitly excluded.
-→ [Expert theory](expert.en.md)
-
-</details>
-
-## 10. 🔴 When is a generic unnecessary?
-
-- A) For slice algorithms
-- B) For a type-safe cache
-- C) When it only calls interface methods
-- D) For containers
+- A) For containers
+- B) For slice algorithms
+- C) For a type-safe cache
+- D) When it only calls interface methods
 
 <details><summary>Answer</summary>
 
-**C.** An interface suffices.
+**D.** An interface suffices.
 → [Expert theory](expert.en.md)
 
 </details>

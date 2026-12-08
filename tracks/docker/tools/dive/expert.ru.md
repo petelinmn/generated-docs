@@ -9,7 +9,7 @@ part: 2
 tags: [docker, dive, image-layers, image-size, optimization]
 versions: "dive 0.13.1 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # dive: экспертная теория
@@ -61,7 +61,15 @@ demo-not-a-secret
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как убрать промежуточные файлы из образа?</summary>
+<details><summary>1. Освобождает ли `RUN rm` место?</summary>
+
+Нет, если файл из предыдущего слоя.
+
+→ [основы](basics.ru.md#образ-с-потерями)
+
+</details>
+
+<details><summary>2. Как убрать промежуточные файлы из образа?</summary>
 
 Multi-stage или одна инструкция.
 
@@ -69,7 +77,7 @@ Multi-stage или одна инструкция.
 
 </details>
 
-<details><summary>2. Что включает режим CI?</summary>
+<details><summary>3. Что включает режим CI?</summary>
 
 Переменная `CI=true`.
 
@@ -77,7 +85,7 @@ Multi-stage или одна инструкция.
 
 </details>
 
-<details><summary>3. Как записано удаление в слое?</summary>
+<details><summary>4. Как записано удаление в слое?</summary>
 
 Маркером `.wh.`.
 
@@ -85,7 +93,7 @@ Multi-stage или одна инструкция.
 
 </details>
 
-<details><summary>4. Безопасно ли удалить секрет следующей инструкцией?</summary>
+<details><summary>5. Безопасно ли удалить секрет следующей инструкцией?</summary>
 
 Нет.
 
@@ -93,7 +101,7 @@ Multi-stage или одна инструкция.
 
 </details>
 
-<details><summary>5. Чем опасен запуск dive с сокетом?</summary>
+<details><summary>6. Чем опасен запуск dive с сокетом?</summary>
 
 Это почти root на хосте.
 
@@ -113,5 +121,6 @@ Multi-stage или одна инструкция.
 
 ## Источники
 
+- [dive README](https://github.com/wagoodman/dive/blob/v0.13.1/README.md)
 - [Image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
 - [OCI image layer changesets](https://github.com/opencontainers/image-spec/blob/main/layer.md)

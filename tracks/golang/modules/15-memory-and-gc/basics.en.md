@@ -9,7 +9,7 @@ part: 3
 tags: [golang, memory, garbage-collector, escape-analysis, allocation]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Memory and the garbage collector: basics
@@ -136,6 +136,7 @@ The main techniques: give a capacity up front, build strings with `strings.Build
 
 ## Sources
 
+- [A Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide)
 - [Green Tea GC](https://go.dev/blog/greenteagc)
 - [runtime: environment variables](https://pkg.go.dev/runtime#hdr-Environment_Variables)
 - [runtime/debug](https://pkg.go.dev/runtime/debug#SetMemoryLimit)

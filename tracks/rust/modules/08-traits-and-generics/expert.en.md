@@ -9,7 +9,7 @@ part: 2
 tags: [rust, traits, generics, polymorphism, monomorphization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Traits and generics: expert
@@ -135,7 +135,15 @@ u8
 
 ## Interview questions
 
-<details><summary>1. Why bounds?</summary>
+<details><summary>1. What is a default implementation?</summary>
+
+A method body in the trait.
+
+→ [basics](basics.en.md#traits)
+
+</details>
+
+<details><summary>2. Why bounds?</summary>
 
 They permit operations on `T`.
 
@@ -143,7 +151,7 @@ They permit operations on `T`.
 
 </details>
 
-<details><summary>2. `impl Trait` as a return type?</summary>
+<details><summary>3. `impl Trait` as a return type?</summary>
 
 A hidden concrete type.
 
@@ -151,7 +159,7 @@ A hidden concrete type.
 
 </details>
 
-<details><summary>3. What makes up `&dyn Trait`?</summary>
+<details><summary>4. What makes up `&dyn Trait`?</summary>
 
 Data and vtable pointers.
 
@@ -159,7 +167,7 @@ Data and vtable pointers.
 
 </details>
 
-<details><summary>4. Why can a `-> Self` trait not be `dyn`?</summary>
+<details><summary>5. Why can a `-> Self` trait not be `dyn`?</summary>
 
 The concrete type is unknown.
 
@@ -167,7 +175,7 @@ The concrete type is unknown.
 
 </details>
 
-<details><summary>5. What to implement to get `into`?</summary>
+<details><summary>6. What to implement to get `into`?</summary>
 
 `From`.
 
@@ -175,7 +183,7 @@ The concrete type is unknown.
 
 </details>
 
-<details><summary>6. Associated type or parameter?</summary>
+<details><summary>7. Associated type or parameter?</summary>
 
 A type means one choice per implementation.
 
@@ -183,7 +191,7 @@ A type means one choice per implementation.
 
 </details>
 
-<details><summary>7. What does the orphan rule forbid?</summary>
+<details><summary>8. What does the orphan rule forbid?</summary>
 
 A foreign trait on a foreign type.
 
@@ -191,7 +199,7 @@ A foreign trait on a foreign type.
 
 </details>
 
-<details><summary>8. What is monomorphization?</summary>
+<details><summary>9. What is monomorphization?</summary>
 
 A code copy per set of types.
 
@@ -199,7 +207,7 @@ A code copy per set of types.
 
 </details>
 
-<details><summary>9. `Eq` versus `PartialEq`?</summary>
+<details><summary>10. `Eq` versus `PartialEq`?</summary>
 
 It guarantees `x == x`.
 
@@ -218,6 +226,7 @@ It guarantees `x == x`.
 
 ## Sources
 
+- [The Book: generics and traits](https://doc.rust-lang.org/book/ch10-00-generics.html)
 - [The Book: trait objects](https://doc.rust-lang.org/book/ch18-02-trait-objects.html)
 - [Reference: traits](https://doc.rust-lang.org/reference/items/traits.html)
 - [Reference: orphan rules](https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules)

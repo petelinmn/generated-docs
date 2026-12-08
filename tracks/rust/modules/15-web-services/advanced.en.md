@@ -9,7 +9,7 @@ part: 2
 tags: [rust, web, http, rest-api, axum]
 versions: "Rust 1.100; edition 2024; axum 0.8; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Web services: advanced
@@ -391,6 +391,7 @@ Inside a nested router the `Uri` arrives without the prefix; a trailing slash ma
 
 ## Sources
 
+- [axum](https://docs.rs/axum/0.8.9/axum/)
 - [axum: extractors](https://docs.rs/axum/0.8.9/axum/extract/index.html)
 - [axum: middleware](https://docs.rs/axum/0.8.9/axum/middleware/index.html)
 - [axum: error handling](https://docs.rs/axum/0.8.9/axum/error_handling/index.html)

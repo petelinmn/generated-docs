@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, opensearch-dashboards, visualization, dev-tools, saved-objects]
 versions: "OpenSearch Dashboards 3.10.0; OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: OpenSearch Dashboards
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What links Discover to indices?
+## 1. 🟢 What is the default Dashboards port?
 
-- A) An index template
-- B) An index pattern
-- C) An ISM policy
-- D) A role alias
+- A) 3000
+- B) 5601
+- C) 9200
+- D) 9300
 
 <details><summary>Answer</summary>
 
-**B.** It sets names and the time field.
+**B.** 9200 is the OpenSearch REST API.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Where do you write arbitrary REST requests?
+## 2. 🟢 What links Discover to indices?
 
-- A) Visualize
-- B) Management
-- C) Dev Tools
-- D) Discover
+- A) A role alias
+- B) An index template
+- C) An index pattern
+- D) An ISM policy
 
 <details><summary>Answer</summary>
 
-**C.** It is the console.
+**C.** It sets names and the time field.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Which aggregation gives the top paths?
+## 3. 🟢 Where do you write arbitrary REST requests?
 
-- A) `date_histogram`
-- B) `avg`
-- C) `cardinality`
-- D) `terms`
+- A) Discover
+- B) Visualize
+- C) Management
+- D) Dev Tools
 
 <details><summary>Answer</summary>
 
-**D.** `cardinality` only counts distinct values.
+**D.** It is the console.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A POST to the API without `osd-xsrf` returns:
+## 4. 🟢 Which aggregation gives the top paths?
 
-- A) 400
-- B) 200
-- C) 500
-- D) A redirect
+- A) `terms`
+- B) `date_histogram`
+- C) `avg`
+- D) `cardinality`
 
 <details><summary>Answer</summary>
 
-**A.** The header is required.
+**A.** `cardinality` only counts distinct values.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A POST to the API without `osd-xsrf` returns:
+
+- A) A redirect
+- B) 400
+- C) 200
+- D) 500
+
+<details><summary>Answer</summary>
+
+**B.** The header is required.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 How to move dashboards between environments?
+## 6. 🟡 How to move dashboards between environments?
 
-- A) With screenshots
-- B) NDJSON export and import
-- C) Copy the container
-- D) `_reindex` the data
+- A) `_reindex` the data
+- B) With screenshots
+- C) NDJSON export and import
+- D) Copy the container
 
 <details><summary>Answer</summary>
 
-**B.** They are saved objects.
+**C.** They are saved objects.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What does `overwrite=true` do on import?
+## 7. 🟡 What does `overwrite=true` do on import?
 
-- A) Creates copies
-- B) Overwrites index data
-- C) Replaces objects with the same ids
-- D) Deletes all others
+- A) Deletes all others
+- B) Creates copies
+- C) Overwrites index data
+- D) Replaces objects with the same ids
 
 <details><summary>Answer</summary>
 
-**C.** Interface objects only.
+**D.** Interface objects only.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What are a saved search's `references` for?
+## 8. 🟡 What are a saved search's `references` for?
 
-- A) Access rights
-- B) Change history
-- C) Caching
-- D) Linking to the index pattern
+- A) Linking to the index pattern
+- B) Access rights
+- C) Change history
+- D) Caching
 
 <details><summary>Answer</summary>
 
-**D.** Export follows them.
+**A.** Export follows them.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Team A and team B tenants. Can B see A's data?
+## 9. 🔴 Team A and team B tenants. Can B see A's data?
 
-- A) Yes, if the roles allow it
-- B) Never
-- C) Not in Dev Tools only
-- D) Only after export
+- A) Only after export
+- B) Yes, if the roles allow it
+- C) Never
+- D) Not in Dev Tools only
 
 <details><summary>Answer</summary>
 
-**A.** Tenants split objects, not data.
+**B.** Tenants split objects, not data.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What happens if `.kibana` is deleted?
+## 10. 🔴 What happens if `.kibana` is deleted?
 
-- A) The cluster turns red
-- B) Dashboards are lost
-- C) Application documents are lost
-- D) Nothing
+- A) Nothing
+- B) The cluster turns red
+- C) Dashboards are lost
+- D) Application documents are lost
 
 <details><summary>Answer</summary>
 
-**B.** It holds interface objects.
+**C.** It holds interface objects.
 → [Expert theory](expert.en.md)
 
 </details>

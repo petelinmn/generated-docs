@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, releases, semantic-versioning, conventional-commits, changelog, github-actions]
 versions: "semantic-release 25.0.9, Node.js 24, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Автоматические релизы: экспертная теория
@@ -138,7 +138,15 @@ release-please не выпускает сразу: он держит откры�
 
 ## Вопросы с собеседований
 
-<details><summary>1. `fix` и `feat` вместе — что выйдет?</summary>
+<details><summary>1. Какой будет первая версия?</summary>
+
+`1.0.0`.
+
+→ [основы](basics.ru.md#первый-релиз)
+
+</details>
+
+<details><summary>2. `fix` и `feat` вместе — что выйдет?</summary>
 
 Minor.
 
@@ -146,7 +154,7 @@ Minor.
 
 </details>
 
-<details><summary>2. Даёт ли `feat!:` major по умолчанию?</summary>
+<details><summary>3. Даёт ли `feat!:` major по умолчанию?</summary>
 
 Нет.
 
@@ -154,7 +162,7 @@ Minor.
 
 </details>
 
-<details><summary>3. Что выпускает ветка вне `branches`?</summary>
+<details><summary>4. Что выпускает ветка вне `branches`?</summary>
 
 Ничего.
 
@@ -162,7 +170,7 @@ Minor.
 
 </details>
 
-<details><summary>4. Почему проверяют название PR?</summary>
+<details><summary>5. Почему проверяют название PR?</summary>
 
 Оно станет сообщением при squash.
 
@@ -170,7 +178,7 @@ Minor.
 
 </details>
 
-<details><summary>5. Зачем `fetch-depth: 0`?</summary>
+<details><summary>6. Зачем `fetch-depth: 0`?</summary>
 
 Нужны история и теги.
 
@@ -178,7 +186,7 @@ Minor.
 
 </details>
 
-<details><summary>6. Запустит ли созданный тег другой workflow?</summary>
+<details><summary>7. Запустит ли созданный тег другой workflow?</summary>
 
 Нет, при `GITHUB_TOKEN`.
 
@@ -186,7 +194,7 @@ Minor.
 
 </details>
 
-<details><summary>7. Чем отличается release-please?</summary>
+<details><summary>8. Чем отличается release-please?</summary>
 
 Релиз после слияния release PR.
 
@@ -206,6 +214,7 @@ Minor.
 
 ## Источники
 
+- [semantic-release documentation](https://semantic-release.org/)
 - [commit-analyzer](https://github.com/semantic-release/commit-analyzer/blob/master/README.md)
 - [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - [release-please-action](https://github.com/googleapis/release-please-action/blob/v5/README.md)

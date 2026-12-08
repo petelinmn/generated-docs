@@ -9,7 +9,7 @@ part: 3
 tags: [multicloud, migration, portability, aws, gcp]
 versions: "Azure Catalyst (formerly Azure Migrate); Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Multicloud and migration: expert
@@ -47,7 +47,15 @@ Lock-in comes first from **data** (volume and the cost of moving it out), then t
 
 ## Interview questions
 
-<details><summary>1. Is a name mapping enough?</summary>
+<details><summary>1. The Azure equivalent of S3?</summary>
+
+Blob Storage.
+
+→ [basics](basics.en.md#service-mappings)
+
+</details>
+
+<details><summary>2. Is a name mapping enough?</summary>
 
 No, behaviour differs.
 
@@ -55,7 +63,7 @@ No, behaviour differs.
 
 </details>
 
-<details><summary>2. Rehost versus replatform?</summary>
+<details><summary>3. Rehost versus replatform?</summary>
 
 Location only versus a platform change with edits.
 
@@ -63,7 +71,7 @@ Location only versus a platform change with edits.
 
 </details>
 
-<details><summary>3. What is Azure Migrate called now?</summary>
+<details><summary>4. What is Azure Migrate called now?</summary>
 
 Azure Catalyst.
 
@@ -71,7 +79,7 @@ Azure Catalyst.
 
 </details>
 
-<details><summary>4. What proves portability?</summary>
+<details><summary>5. What proves portability?</summary>
 
 One test suite against every implementation.
 
@@ -79,7 +87,7 @@ One test suite against every implementation.
 
 </details>
 
-<details><summary>5. Why is one bulk copy not enough?</summary>
+<details><summary>6. Why is one bulk copy not enough?</summary>
 
 The source changes while copying.
 
@@ -87,7 +95,7 @@ The source changes while copying.
 
 </details>
 
-<details><summary>6. What is the point of no return?</summary>
+<details><summary>7. What is the point of no return?</summary>
 
 After it, rollback needs reverse sync.
 
@@ -95,7 +103,7 @@ After it, rollback needs reverse sync.
 
 </details>
 
-<details><summary>7. What is usually cheaper than a second cloud for availability?</summary>
+<details><summary>8. What is usually cheaper than a second cloud for availability?</summary>
 
 Zones and a second region.
 
@@ -103,7 +111,7 @@ Zones and a second region.
 
 </details>
 
-<details><summary>8. What locks you in most?</summary>
+<details><summary>9. What locks you in most?</summary>
 
 Data.
 
@@ -111,7 +119,7 @@ Data.
 
 </details>
 
-<details><summary>9. Why are row counts not enough?</summary>
+<details><summary>10. Why are row counts not enough?</summary>
 
 Contents may differ.
 
@@ -131,6 +139,7 @@ Contents may differ.
 
 ## Sources
 
+- [Select a migration strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy)
 - [Azure Catalyst](https://azure.microsoft.com/en-us/products/catalyst)
 - [Azure Migrate documentation](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview)
 - [Database Migration Service](https://learn.microsoft.com/en-us/azure/dms/dms-overview)

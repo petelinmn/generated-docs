@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, creation-functions, events]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Создание потоков: экспертная теория
@@ -72,7 +72,15 @@ async 2
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда `fromEvent` добавляет слушателя?</summary>
+<details><summary>1. Чем `of([1,2])` отличается от `from([1,2])`?</summary>
+
+Одно значение против двух.
+
+→ [основы](basics.ru.md#of-и-from)
+
+</details>
+
+<details><summary>2. Когда `fromEvent` добавляет слушателя?</summary>
 
 При подписке.
 
@@ -80,7 +88,7 @@ async 2
 
 </details>
 
-<details><summary>2. Когда `interval(100)` отдаст первое значение?</summary>
+<details><summary>3. Когда `interval(100)` отдаст первое значение?</summary>
 
 Через 100 мс.
 
@@ -88,7 +96,7 @@ async 2
 
 </details>
 
-<details><summary>3. Чем `EMPTY` отличается от `NEVER`?</summary>
+<details><summary>4. Чем `EMPTY` отличается от `NEVER`?</summary>
 
 `EMPTY` завершается.
 
@@ -96,7 +104,7 @@ async 2
 
 </details>
 
-<details><summary>4. Зачем `defer`?</summary>
+<details><summary>5. Зачем `defer`?</summary>
 
 Создавать источник при каждой подписке.
 
@@ -104,7 +112,7 @@ async 2
 
 </details>
 
-<details><summary>5. Что делает `bindNodeCallback` с первым аргументом колбэка?</summary>
+<details><summary>6. Что делает `bindNodeCallback` с первым аргументом колбэка?</summary>
 
 Считает его ошибкой.
 
@@ -112,7 +120,7 @@ async 2
 
 </details>
 
-<details><summary>6. Ошибка ли для `fromFetch` ответ 500?</summary>
+<details><summary>7. Ошибка ли для `fromFetch` ответ 500?</summary>
 
 Нет.
 
@@ -120,7 +128,7 @@ async 2
 
 </details>
 
-<details><summary>7. Что значит второй аргумент `range`?</summary>
+<details><summary>8. Что значит второй аргумент `range`?</summary>
 
 Количество.
 
@@ -128,7 +136,7 @@ async 2
 
 </details>
 
-<details><summary>8. Как сделать доставку асинхронной при создании?</summary>
+<details><summary>9. Как сделать доставку асинхронной при создании?</summary>
 
 `scheduled` с планировщиком.
 
@@ -136,7 +144,7 @@ async 2
 
 </details>
 
-<details><summary>9. Что отдаст `of(promise)`?</summary>
+<details><summary>10. Что отдаст `of(promise)`?</summary>
 
 Сам промис.
 
@@ -154,6 +162,7 @@ async 2
 
 ## Источники
 
+- [from](https://rxjs.dev/api/index/function/from)
 - [fromEvent](https://rxjs.dev/api/index/function/fromEvent)
 - [defer](https://rxjs.dev/api/index/function/defer)
 - [timer](https://rxjs.dev/api/index/function/timer)

@@ -110,6 +110,7 @@ left: 0write ✓
 
 ## Sources
 
+- [Style guide](https://angular.dev/style-guide)
 - [Creating libraries](https://angular.dev/tools/libraries/creating-libraries)
 - [makeEnvironmentProviders](https://angular.dev/api/core/makeEnvironmentProviders)
 - [provideAppInitializer](https://angular.dev/api/core/provideAppInitializer)

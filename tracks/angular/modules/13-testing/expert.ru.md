@@ -175,7 +175,15 @@ Tests  1 passed (1)
 
 ## Вопросы с собеседований
 
-<details><summary>1. Делят ли тесты один сервис?</summary>
+<details><summary>1. Что ждёт `fixture.whenStable()`?</summary>
+
+Проверку изменений и незавершённую работу.
+
+→ [основы](basics.ru.md#первый-тест-компонента)
+
+</details>
+
+<details><summary>2. Делят ли тесты один сервис?</summary>
 
 Нет, инжектор новый.
 
@@ -183,7 +191,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>2. Как задать вход при создании?</summary>
+<details><summary>3. Как задать вход при создании?</summary>
 
 `inputBinding`.
 
@@ -191,7 +199,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>3. Нужен ли `TestBed` для чистого pipe?</summary>
+<details><summary>4. Нужен ли `TestBed` для чистого pipe?</summary>
 
 Нет.
 
@@ -199,7 +207,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>4. Как заменить сервис?</summary>
+<details><summary>5. Как заменить сервис?</summary>
 
 `{ provide, useValue }`.
 
@@ -207,7 +215,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>5. Как заменить провайдер компонента?</summary>
+<details><summary>6. Как заменить провайдер компонента?</summary>
 
 `overrideComponent`.
 
@@ -215,7 +223,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>6. Зачем `verify()`?</summary>
+<details><summary>7. Зачем `verify()`?</summary>
 
 Найти необработанные запросы.
 
@@ -223,7 +231,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>7. Чем управлять временем без zone.js?</summary>
+<details><summary>8. Чем управлять временем без zone.js?</summary>
 
 Таймерами Vitest.
 
@@ -231,7 +239,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>8. Что даёт harness?</summary>
+<details><summary>9. Что даёт harness?</summary>
 
 Тесты не зависят от разметки.
 
@@ -239,7 +247,7 @@ Tests  1 passed (1)
 
 </details>
 
-<details><summary>9. Как проверить `@loading`?</summary>
+<details><summary>10. Как проверить `@loading`?</summary>
 
 `DeferBlockBehavior.Manual` и `render`.
 
@@ -260,6 +268,7 @@ Tests  1 passed (1)
 
 ## Источники
 
+- [Testing overview](https://angular.dev/guide/testing)
 - [Component testing scenarios](https://angular.dev/guide/testing/components-scenarios)
 - [Component harnesses](https://angular.dev/guide/testing/component-harnesses-overview)
 - [HTTP testing](https://angular.dev/guide/http/testing)

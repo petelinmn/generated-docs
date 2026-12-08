@@ -9,7 +9,7 @@ part: 1
 tags: [networking, vnet, network-security-group, private-endpoint, load-balancing]
 versions: "Azure Virtual Network; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Networking: expert
@@ -58,7 +58,15 @@ An important difference: a Google Cloud VPC is global, while a VNet and an AWS V
 
 ## Interview questions
 
-<details><summary>1. Can a VNet span two regions?</summary>
+<details><summary>1. How many usable addresses in a `/24`?</summary>
+
+251.
+
+→ [basics](basics.en.md#vnets-and-the-address-plan)
+
+</details>
+
+<details><summary>2. Can a VNet span two regions?</summary>
 
 No.
 
@@ -66,7 +74,7 @@ No.
 
 </details>
 
-<details><summary>2. Which wins: 100 allow or 200 deny?</summary>
+<details><summary>3. Which wins: 100 allow or 200 deny?</summary>
 
 100.
 
@@ -74,7 +82,7 @@ No.
 
 </details>
 
-<details><summary>3. What does stateful mean?</summary>
+<details><summary>4. What does stateful mean?</summary>
 
 Reply traffic is allowed automatically.
 
@@ -82,7 +90,7 @@ Reply traffic is allowed automatically.
 
 </details>
 
-<details><summary>4. Is peering transitive?</summary>
+<details><summary>5. Is peering transitive?</summary>
 
 No.
 
@@ -90,7 +98,7 @@ No.
 
 </details>
 
-<details><summary>5. Private versus service endpoint?</summary>
+<details><summary>6. Private versus service endpoint?</summary>
 
 It gives a private IP in your network.
 
@@ -98,7 +106,7 @@ It gives a private IP in your network.
 
 </details>
 
-<details><summary>6. Why does the app still use the public address after creating a private endpoint?</summary>
+<details><summary>7. Why does the app still use the public address after creating a private endpoint?</summary>
 
 DNS is not configured.
 
@@ -106,7 +114,7 @@ DNS is not configured.
 
 </details>
 
-<details><summary>7. Front Door or Application Gateway?</summary>
+<details><summary>8. Front Door or Application Gateway?</summary>
 
 Global or regional entry.
 
@@ -114,7 +122,7 @@ Global or regional entry.
 
 </details>
 
-<details><summary>8. Why a NAT gateway?</summary>
+<details><summary>9. Why a NAT gateway?</summary>
 
 An explicit outbound path with stable addresses.
 
@@ -122,7 +130,7 @@ An explicit outbound path with stable addresses.
 
 </details>
 
-<details><summary>9. Where to start troubleshooting?</summary>
+<details><summary>10. Where to start troubleshooting?</summary>
 
 Name resolution.
 
@@ -142,6 +150,7 @@ Name resolution.
 
 ## Sources
 
+- [Virtual network FAQ](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq)
 - [Network security groups](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview)
 - [Virtual network peering](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview)
 - [Private endpoints](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)

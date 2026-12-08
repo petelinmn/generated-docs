@@ -9,7 +9,7 @@ part: 3
 tags: [rust, type-system, traits, generics, typestate]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Продвинутая система типов: базовая теория
@@ -215,6 +215,7 @@ error[E0117]: only traits defined in the current crate can be implemented for ty
 
 ## Источники
 
+- [The Book: advanced features](https://doc.rust-lang.org/book/ch20-00-advanced-features.html)
 - [Reference: traits and dyn compatibility](https://doc.rust-lang.org/reference/items/traits.html)
 - [Reference: dynamically sized types](https://doc.rust-lang.org/reference/dynamically-sized-types.html)
 - [Reference: impl Trait](https://doc.rust-lang.org/reference/types/impl-trait.html)

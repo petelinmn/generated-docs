@@ -103,7 +103,15 @@ Content-Security-Policy: trusted-types angular; require-trusted-types-for 'scrip
 
 ## Interview questions
 
-<details><summary>1. What happens to `javascript:` in `[href]`?</summary>
+<details><summary>1. What does `{{ }}` do with tags?</summary>
+
+Shows them as text.
+
+→ [basics](basics.en.md#escaping-and-sanitizing)
+
+</details>
+
+<details><summary>2. What happens to `javascript:` in `[href]`?</summary>
 
 It gets an `unsafe:` prefix.
 
@@ -111,7 +119,7 @@ It gets an `unsafe:` prefix.
 
 </details>
 
-<details><summary>2. Why is a string not enough for `iframe [src]`?</summary>
+<details><summary>3. Why is a string not enough for `iframe [src]`?</summary>
 
 It is a resource URL.
 
@@ -119,7 +127,7 @@ It is a resource URL.
 
 </details>
 
-<details><summary>3. Does a guard protect data?</summary>
+<details><summary>4. Does a guard protect data?</summary>
 
 No.
 
@@ -127,7 +135,7 @@ No.
 
 </details>
 
-<details><summary>4. When is `bypassSecurityTrust…` acceptable?</summary>
+<details><summary>5. When is `bypassSecurityTrust…` acceptable?</summary>
 
 After validating the value.
 
@@ -135,7 +143,7 @@ After validating the value.
 
 </details>
 
-<details><summary>5. Does Angular sanitize a direct `innerHTML` write?</summary>
+<details><summary>6. Does Angular sanitize a direct `innerHTML` write?</summary>
 
 No.
 
@@ -143,7 +151,7 @@ No.
 
 </details>
 
-<details><summary>6. Which header does CSRF protection send?</summary>
+<details><summary>7. Which header does CSRF protection send?</summary>
 
 `X-XSRF-TOKEN`.
 
@@ -151,7 +159,7 @@ No.
 
 </details>
 
-<details><summary>7. Why the `)]}',` prefix?</summary>
+<details><summary>8. Why the `)]}',` prefix?</summary>
 
 Against XSSI.
 
@@ -159,7 +167,7 @@ Against XSSI.
 
 </details>
 
-<details><summary>8. What must a nonce be?</summary>
+<details><summary>9. What must a nonce be?</summary>
 
 New and unpredictable per response.
 
@@ -167,7 +175,7 @@ New and unpredictable per response.
 
 </details>
 
-<details><summary>9. Which Trusted Types policy is always needed?</summary>
+<details><summary>10. Which Trusted Types policy is always needed?</summary>
 
 `angular`.
 
@@ -186,6 +194,7 @@ New and unpredictable per response.
 
 ## Sources
 
+- [Security](https://angular.dev/best-practices/security)
 - [DomSanitizer](https://angular.dev/api/platform-browser/DomSanitizer)
 - [CSP_NONCE](https://angular.dev/api/core/CSP_NONCE)
 - [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)

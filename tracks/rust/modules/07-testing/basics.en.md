@@ -9,7 +9,7 @@ part: 1
 tags: [rust, testing, cargo-test, doctest, clippy]
 versions: "Rust 1.100; Cargo 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Testing: basics
@@ -147,6 +147,7 @@ Always give `should_panic` an `expected`: otherwise any panic passes the test. I
 
 ## Sources
 
+- [The Book: testing](https://doc.rust-lang.org/book/ch11-00-testing.html)
 - [cargo test](https://doc.rust-lang.org/cargo/commands/cargo-test.html)
 - [rustc: tests](https://doc.rust-lang.org/rustc/tests/index.html)
 - [rustdoc: documentation tests](https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html)

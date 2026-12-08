@@ -9,7 +9,7 @@ part: 3
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Performance and profiling: expert
@@ -59,7 +59,15 @@ Common finds: compiling a regular expression in a loop, `fmt.Sprintf` on a hot p
 
 ## Interview questions
 
-<details><summary>1. Why several input sizes?</summary>
+<details><summary>1. What does `b.Loop` do?</summary>
+
+Drives iterations and keeps the call from being discarded.
+
+→ [basics](basics.en.md#benchmarks)
+
+</details>
+
+<details><summary>2. Why several input sizes?</summary>
 
 Behaviour depends on size.
 
@@ -67,7 +75,7 @@ Behaviour depends on size.
 
 </details>
 
-<details><summary>2. How do `flat` and `cum` differ?</summary>
+<details><summary>3. How do `flat` and `cum` differ?</summary>
 
 `cum` includes callees.
 
@@ -75,7 +83,7 @@ Behaviour depends on size.
 
 </details>
 
-<details><summary>3. Which index to find a leak?</summary>
+<details><summary>4. Which index to find a leak?</summary>
 
 `inuse_space`.
 
@@ -83,7 +91,7 @@ Behaviour depends on size.
 
 </details>
 
-<details><summary>4. May pprof be public?</summary>
+<details><summary>5. May pprof be public?</summary>
 
 No.
 
@@ -91,7 +99,7 @@ No.
 
 </details>
 
-<details><summary>5. What does a trace show that a CPU profile does not?</summary>
+<details><summary>6. What does a trace show that a CPU profile does not?</summary>
 
 Waiting and scheduling over time.
 
@@ -99,7 +107,7 @@ Waiting and scheduling over time.
 
 </details>
 
-<details><summary>6. What does PGO need?</summary>
+<details><summary>7. What does PGO need?</summary>
 
 A CPU profile in `default.pgo`.
 
@@ -107,7 +115,7 @@ A CPU profile in `default.pgo`.
 
 </details>
 
-<details><summary>7. Which profile shows mutex contention?</summary>
+<details><summary>8. Which profile shows mutex contention?</summary>
 
 `mutex`.
 
@@ -115,7 +123,7 @@ A CPU profile in `default.pgo`.
 
 </details>
 
-<details><summary>8. What to optimize first?</summary>
+<details><summary>9. What to optimize first?</summary>
 
 Unneeded work and the algorithm.
 
@@ -123,7 +131,7 @@ Unneeded work and the algorithm.
 
 </details>
 
-<details><summary>9. Measure afterwards?</summary>
+<details><summary>10. Measure afterwards?</summary>
 
 Yes, otherwise you do not know it helped.
 
@@ -143,6 +151,7 @@ Yes, otherwise you do not know it helped.
 
 ## Sources
 
+- [Profiling Go programs](https://go.dev/blog/pprof)
 - [Diagnostics](https://go.dev/doc/diagnostics)
 - [testing: benchmarks](https://pkg.go.dev/testing#hdr-Benchmarks)
 - [net/http/pprof](https://pkg.go.dev/net/http/pprof)

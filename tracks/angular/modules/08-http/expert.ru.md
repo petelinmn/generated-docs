@@ -9,7 +9,7 @@ part: 2
 tags: [angular, http, interceptors]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · HTTP: экспертная теория
@@ -163,7 +163,15 @@ first cancelled: true
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает отписка?</summary>
+<details><summary>1. Когда уходит запрос `HttpClient`?</summary>
+
+При подписке.
+
+→ [основы](basics.ru.md#первый-запрос)
+
+</details>
+
+<details><summary>2. Что делает отписка?</summary>
 
 Отменяет запрос.
 
@@ -171,7 +179,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>2. Какой статус при сбое сети?</summary>
+<details><summary>3. Какой статус при сбое сети?</summary>
 
 0.
 
@@ -179,7 +187,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>3. Проверяет ли `get<T>` форму ответа?</summary>
+<details><summary>4. Проверяет ли `get<T>` форму ответа?</summary>
 
 Нет.
 
@@ -187,7 +195,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>4. Как изменить запрос в interceptor?</summary>
+<details><summary>5. Как изменить запрос в interceptor?</summary>
 
 `clone`.
 
@@ -195,7 +203,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>5. В каком порядке идёт ответ?</summary>
+<details><summary>6. В каком порядке идёт ответ?</summary>
 
 В обратном.
 
@@ -203,7 +211,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>6. Как передать флаг interceptor-у?</summary>
+<details><summary>7. Как передать флаг interceptor-у?</summary>
 
 `HttpContextToken`.
 
@@ -211,7 +219,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>7. Нужна ли подписка `httpResource`?</summary>
+<details><summary>8. Нужна ли подписка `httpResource`?</summary>
 
 Нет.
 
@@ -219,7 +227,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>8. Как не отправлять запрос?</summary>
+<details><summary>9. Как не отправлять запрос?</summary>
 
 Вернуть `undefined`.
 
@@ -227,7 +235,7 @@ first cancelled: true
 
 </details>
 
-<details><summary>9. Достаточно ли клиента для защиты от XSRF?</summary>
+<details><summary>10. Достаточно ли клиента для защиты от XSRF?</summary>
 
 Нет, нужен сервер.
 
@@ -245,6 +253,7 @@ first cancelled: true
 
 ## Источники
 
+- [Setup](https://angular.dev/guide/http/setup)
 - [Making requests](https://angular.dev/guide/http/making-requests)
 - [Interceptors](https://angular.dev/guide/http/interceptors)
 - [httpResource](https://angular.dev/guide/http/http-resource)

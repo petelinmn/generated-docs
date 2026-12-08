@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, python, opensearch-py, bulk, client-library]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # opensearch-py: экспертная теория
@@ -114,7 +114,15 @@ asyncio.run(main())
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему только что записанный документ не находится?</summary>
+<details><summary>1. Сколько клиентов создавать?</summary>
+
+Один на приложение.
+
+→ [основы](basics.ru.md#подключение)
+
+</details>
+
+<details><summary>2. Почему только что записанный документ не находится?</summary>
 
 Ещё не было refresh.
 
@@ -122,7 +130,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>2. Базовый класс ошибок HTTP?</summary>
+<details><summary>3. Базовый класс ошибок HTTP?</summary>
 
 `TransportError`.
 
@@ -130,7 +138,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>3. Размер пачки `helpers.bulk` по умолчанию?</summary>
+<details><summary>4. Размер пачки `helpers.bulk` по умолчанию?</summary>
 
 500 документов.
 
@@ -138,7 +146,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>4. Откатываются ли успешные документы при `BulkIndexError`?</summary>
+<details><summary>5. Откатываются ли успешные документы при `BulkIndexError`?</summary>
 
 Нет.
 
@@ -146,7 +154,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>5. Почему `parallel_bulk` «ничего не делает»?</summary>
+<details><summary>6. Почему `parallel_bulk` «ничего не делает»?</summary>
 
 Результат не прочитан.
 
@@ -154,7 +162,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>6. Чем PIT лучше scroll для страниц?</summary>
+<details><summary>7. Чем PIT лучше scroll для страниц?</summary>
 
 Согласованный снимок без привязки к одному запросу.
 
@@ -162,7 +170,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>7. Повторяется ли таймаут по умолчанию?</summary>
+<details><summary>8. Повторяется ли таймаут по умолчанию?</summary>
 
 Нет.
 
@@ -170,7 +178,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>8. Как увидеть JSON запроса DSL?</summary>
+<details><summary>9. Как увидеть JSON запроса DSL?</summary>
 
 `to_dict()`.
 
@@ -178,7 +186,7 @@ asyncio.run(main())
 
 </details>
 
-<details><summary>9. Что нужно для `AsyncOpenSearch`?</summary>
+<details><summary>10. Что нужно для `AsyncOpenSearch`?</summary>
 
 Extra `async` с aiohttp.
 
@@ -186,7 +194,7 @@ Extra `async` с aiohttp.
 
 </details>
 
-<details><summary>10. Когда не включать sniffing?</summary>
+<details><summary>11. Когда не включать sniffing?</summary>
 
 За балансировщиком или прокси.
 
@@ -206,5 +214,6 @@ Extra `async` с aiohttp.
 
 ## Источники
 
+- [opensearch-py user guide](https://github.com/opensearch-project/opensearch-py/blob/main/USER_GUIDE.md)
 - [Python client](https://docs.opensearch.org/latest/clients/python-low-level/)
 - [Point in Time](https://docs.opensearch.org/latest/search-plugins/searching-data/point-in-time/)

@@ -9,7 +9,7 @@ part: 2
 tags: [secrets, key-vault, app-configuration, rotation, configuration]
 versions: "Azure Key Vault; Azure App Configuration; Azure.Security.KeyVault.Secrets 4.12.0; Azure.Extensions.AspNetCore.Configuration.Secrets 1.5.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Secrets and configuration: advanced
@@ -86,6 +86,7 @@ Refresh is triggered by incoming requests (the `UseAzureAppConfiguration` middle
 
 ## Sources
 
+- [Key Vault basic concepts](https://learn.microsoft.com/en-us/azure/key-vault/general/basic-concepts)
 - [Soft delete](https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview)
 - [Key Vault RBAC](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide)
 - [Service limits](https://learn.microsoft.com/en-us/azure/key-vault/general/service-limits)

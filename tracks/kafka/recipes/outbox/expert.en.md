@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, outbox, dual-write, change-data-capture, idempotency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2; SQLite"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Transactional outbox: expert
@@ -54,7 +54,15 @@ Debezium reads the database transaction log (logical replication in PostgreSQL) 
 
 ## Interview questions
 
-<details><summary>1. What is atomic in an outbox?</summary>
+<details><summary>1. Why not send an event inside the database transaction?</summary>
+
+A rollback does not recall the message.
+
+→ [basics](basics.en.md#the-dual-write)
+
+</details>
+
+<details><summary>2. What is atomic in an outbox?</summary>
 
 The change and the event row.
 
@@ -62,7 +70,7 @@ The change and the event row.
 
 </details>
 
-<details><summary>2. When to mark a row sent?</summary>
+<details><summary>3. When to mark a row sent?</summary>
 
 After the broker acknowledges.
 
@@ -70,7 +78,7 @@ After the broker acknowledges.
 
 </details>
 
-<details><summary>3. What delivery guarantee does an outbox give?</summary>
+<details><summary>4. What delivery guarantee does an outbox give?</summary>
 
 At-least-once.
 
@@ -78,7 +86,7 @@ At-least-once.
 
 </details>
 
-<details><summary>4. How to filter duplicates?</summary>
+<details><summary>5. How to filter duplicates?</summary>
 
 By event id.
 
@@ -86,7 +94,7 @@ By event id.
 
 </details>
 
-<details><summary>5. Why not "seq greater than the last"?</summary>
+<details><summary>6. Why not "seq greater than the last"?</summary>
 
 A lower number may commit later.
 
@@ -94,7 +102,7 @@ A lower number may commit later.
 
 </details>
 
-<details><summary>6. What do several relays break?</summary>
+<details><summary>7. What do several relays break?</summary>
 
 Ordering.
 
@@ -102,7 +110,7 @@ Ordering.
 
 </details>
 
-<details><summary>7. Why is a lagging replication slot dangerous?</summary>
+<details><summary>8. Why is a lagging replication slot dangerous?</summary>
 
 WAL piles up.
 
@@ -110,7 +118,7 @@ WAL piles up.
 
 </details>
 
-<details><summary>8. What to monitor?</summary>
+<details><summary>9. What to monitor?</summary>
 
 The age of the oldest unsent row.
 
@@ -130,5 +138,6 @@ The age of the oldest unsent row.
 
 ## Sources
 
+- [Debezium outbox event router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
 - [PostgreSQL SELECT: the locking clause](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)
 - [Message delivery semantics](https://kafka.apache.org/43/documentation/#semantics)

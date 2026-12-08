@@ -9,7 +9,7 @@ part: 3
 tags: [security, zero-trust, private-link, encryption, defender-for-cloud]
 versions: "Azure security services; Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 14 · Security
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 In SaaS, who is responsible for data access settings?
+## 1. 🟢 In PaaS the operating system is maintained by:
 
-- A) The regulator
-- B) The customer
-- C) Microsoft
-- D) The ISP
+- A) Nobody
+- B) Microsoft
+- C) The customer
+- D) Both equally
 
 <details><summary>Answer</summary>
 
-**B.** Data and access are always yours.
+**B.** In IaaS it is the customer.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 "Assume breach" means:
+## 2. 🟢 In SaaS, who is responsible for data access settings?
 
-- A) Trust the internal network
-- B) Turn off logs
-- C) Limit damage as if a breach already happened
-- D) Do not defend
+- A) The ISP
+- B) The regulator
+- C) The customer
+- D) Microsoft
 
 <details><summary>Answer</summary>
 
-**C.** Hence segmentation and audit.
+**C.** Data and access are always yours.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 After creating a private endpoint the public address:
+## 3. 🟢 "Assume breach" means:
 
-- A) Is removed
-- B) Becomes private
-- C) Gets encrypted
-- D) May still accept requests
+- A) Do not defend
+- B) Trust the internal network
+- C) Turn off logs
+- D) Limit damage as if a breach already happened
 
 <details><summary>Answer</summary>
 
-**D.** Disable access separately.
+**D.** Hence segmentation and audit.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A Read-only SAS allows:
+## 4. 🟢 After creating a private endpoint the public address:
 
-- A) Only reading that object until expiry
-- B) Deleting the container
-- C) Reading the whole account
-- D) Unlimited access
+- A) May still accept requests
+- B) Is removed
+- C) Becomes private
+- D) Gets encrypted
 
 <details><summary>Answer</summary>
 
-**A.** Permissions and scope are signed.
+**A.** Disable access separately.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A Read-only SAS allows:
+
+- A) Unlimited access
+- B) Only reading that object until expiry
+- C) Deleting the container
+- D) Reading the whole account
+
+<details><summary>Answer</summary>
+
+**B.** Permissions and scope are signed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Microsoft recommends for SAS:
+## 6. 🟡 Microsoft recommends for SAS:
 
-- A) A SAS with no expiry
-- B) User delegation SAS
-- C) A year-long account SAS
-- D) Sharing the account key
+- A) Sharing the account key
+- B) A SAS with no expiry
+- C) User delegation SAS
+- D) A year-long account SAS
 
 <details><summary>Answer</summary>
 
-**B.** Signed through Entra ID, no account key.
+**C.** Signed through Entra ID, no account key.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Encryption at rest protects against:
+## 7. 🟡 Encryption at rest protects against:
 
-- A) SQL injection
-- B) A leaked SAS
-- C) Access to media bypassing the service
-- D) A user with a read role
+- A) A user with a read role
+- B) SQL injection
+- C) A leaked SAS
+- D) Access to media bypassing the service
 
 <details><summary>Answer</summary>
 
-**C.** Authorised callers get plaintext.
+**D.** Authorised callers get plaintext.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Secure score shows:
+## 8. 🟡 Secure score shows:
 
-- A) The number of attacks
-- B) Cost
-- C) SLA
-- D) Posture based on recommendations
+- A) Posture based on recommendations
+- B) The number of attacks
+- C) Cost
+- D) SLA
 
 <details><summary>Answer</summary>
 
-**D.** It is a work list.
+**A.** It is a work list.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 A customer-managed key was disabled. After a while:
+## 9. 🔴 A customer-managed key was disabled. After a while:
 
-- A) Data is inaccessible
-- B) Nothing changes
-- C) Data gets decrypted
-- D) A new key appears
+- A) A new key appears
+- B) Data is inaccessible
+- C) Nothing changes
+- D) Data gets decrypted
 
 <details><summary>Answer</summary>
 
-**A.** Without the KEK the DEK cannot be unwrapped.
+**B.** Without the KEK the DEK cannot be unwrapped.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The best limit on damage from a leaked CI secret:
+## 10. 🔴 The best limit on damage from a leaked CI secret:
 
-- A) The Owner role
-- B) A narrow role and no long-lived secrets
-- C) A long password
-- D) The secret in two places
+- A) The secret in two places
+- B) The Owner role
+- C) A narrow role and no long-lived secrets
+- D) A long password
 
 <details><summary>Answer</summary>
 
-**B.** Fewer rights, less damage.
+**C.** Fewer rights, less damage.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Rotating a storage account key during an incident also:
+## 11. 🔴 Rotating a storage account key during an incident also:
 
-- A) Revokes Entra ID tokens
-- B) Enables a WAF
-- C) Revokes SAS signed with it
-- D) Deletes blobs
+- A) Deletes blobs
+- B) Revokes Entra ID tokens
+- C) Enables a WAF
+- D) Revokes SAS signed with it
 
 <details><summary>Answer</summary>
 
-**C.** Mind legitimate clients.
+**D.** Mind legitimate clients.
 → [Expert theory](expert.en.md)
 
 </details>

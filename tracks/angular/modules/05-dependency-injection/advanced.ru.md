@@ -9,7 +9,7 @@ part: 1
 tags: [angular, dependency-injection, services]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Внедрение зависимостей: продвинутая теория
@@ -216,6 +216,7 @@ draft 2 destroyed
 
 ## Источники
 
+- [Dependency injection](https://angular.dev/guide/di)
 - [Defining providers](https://angular.dev/guide/di/defining-dependency-providers)
 - [Hierarchical injection](https://angular.dev/guide/di/hierarchical-dependency-injection)
 - [Injection context](https://angular.dev/guide/di/dependency-injection-context)

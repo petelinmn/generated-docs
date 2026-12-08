@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, dotnet, testing, code-coverage, nuget]
 versions: ".NET SDK 11.0.100, xunit.v3 4.0.3, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # CI for a .NET application: basics
@@ -185,6 +185,7 @@ A non-zero code stops the job. Code 2 means tests failed.
 
 ## Sources
 
+- [Building and testing .NET](https://docs.github.com/en/actions/tutorials/build-and-test-code/net)
 - [actions/setup-dotnet](https://github.com/actions/setup-dotnet/blob/v6/README.md)
 - [dotnet test with Microsoft.Testing.Platform](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test)
 - [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies)

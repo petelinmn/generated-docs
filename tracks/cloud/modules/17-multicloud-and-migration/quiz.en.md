@@ -9,7 +9,7 @@ part: 3
 tags: [multicloud, migration, portability, aws, gcp]
 versions: "Azure Catalyst (formerly Azure Migrate); Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 17 · Multicloud and migration
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Moving a VM as it is, is:
+## 1. 🟢 The Azure equivalent of AWS Lambda:
 
-- A) Replace
-- B) Rehost
-- C) Refactor
-- D) Rebuild
+- A) Batch
+- B) Azure Functions
+- C) Logic Apps
+- D) AKS
 
 <details><summary>Answer</summary>
 
-**B.** Only the location changes.
+**B.** Event-driven functions.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Nobody uses the application. Best:
+## 2. 🟢 Moving a VM as it is, is:
 
-- A) Rearchitect
-- B) Retain forever
-- C) Retire
-- D) Rehost
+- A) Rebuild
+- B) Replace
+- C) Rehost
+- D) Refactor
 
 <details><summary>Answer</summary>
 
-**C.** Do not move what is not needed.
+**C.** Only the location changes.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 A matching API across two providers:
+## 3. 🟢 Nobody uses the application. Best:
 
-- A) Guarantees identical behaviour
-- B) Guarantees one price
-- C) Carries permissions over
-- D) Does not guarantee feature parity
+- A) Rehost
+- B) Rearchitect
+- C) Retain forever
+- D) Retire
 
 <details><summary>Answer</summary>
 
-**D.** Behaviour must be tested.
+**D.** Do not move what is not needed.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A portability interface should reflect:
+## 4. 🟢 A matching API across two providers:
 
-- A) The application's needs
-- B) One cloud's whole SDK
-- C) Every feature of every cloud
-- D) The provider's REST API
+- A) Does not guarantee feature parity
+- B) Guarantees identical behaviour
+- C) Guarantees one price
+- D) Carries permissions over
 
 <details><summary>Answer</summary>
 
-**A.** A narrow contract is easier to satisfy.
+**A.** Behaviour must be tested.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A portability interface should reflect:
+
+- A) The provider's REST API
+- B) The application's needs
+- C) One cloud's whole SDK
+- D) Every feature of every cloud
+
+<details><summary>Answer</summary>
+
+**B.** A narrow contract is easier to satisfy.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 The source changed after the bulk copy. You need:
+## 6. 🟡 The source changed after the bulk copy. You need:
 
-- A) Raise the TTL
-- B) A sync and another verification
-- C) Nothing
-- D) Delete the source
+- A) Delete the source
+- B) Raise the TTL
+- C) A sync and another verification
+- D) Nothing
 
 <details><summary>Answer</summary>
 
-**B.** The copy is behind.
+**C.** The copy is behind.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Before cutover the DNS TTL should be:
+## 7. 🟡 Before cutover the DNS TTL should be:
 
-- A) Irrelevant
-- B) Set to a year
-- C) Lowered in advance
-- D) Raised
+- A) Raised
+- B) Irrelevant
+- C) Set to a year
+- D) Lowered in advance
 
 <details><summary>Answer</summary>
 
-**C.** So switching and reverting are quicker.
+**D.** So switching and reverting are quicker.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 The app moved but its database stayed in another cloud:
+## 8. 🟡 The app moved but its database stayed in another cloud:
 
-- A) It is free
-- B) The SLA improves
-- C) Nothing changes
-- D) Latency and traffic grow
+- A) Latency and traffic grow
+- B) It is free
+- C) The SLA improves
+- D) Nothing changes
 
 <details><summary>Answer</summary>
 
-**D.** Move dependencies together.
+**A.** Move dependencies together.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Active-active across two clouds is justified:
+## 9. 🔴 Active-active across two clouds is justified:
 
-- A) By an explicit requirement worth the complexity
-- B) Always
-- C) To save money
-- D) To avoid writing tests
+- A) To avoid writing tests
+- B) By an explicit requirement worth the complexity
+- C) Always
+- D) To save money
 
 <details><summary>Answer</summary>
 
-**A.** It is very expensive.
+**B.** It is very expensive.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The main source of lock-in is usually:
+## 10. 🔴 The main source of lock-in is usually:
 
-- A) The portal
-- B) Data
-- C) The programming language
-- D) Resource names
+- A) Resource names
+- B) The portal
+- C) Data
+- D) The programming language
 
 <details><summary>Answer</summary>
 
-**B.** Moving them is hard and costly.
+**C.** Moving them is hard and costly.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Verifying migrated data:
+## 11. 🔴 Verifying migrated data:
 
-- A) The size of the bill
-- B) No copy errors
-- C) Checksums or content comparison
-- D) Object counts only
+- A) Object counts only
+- B) The size of the bill
+- C) No copy errors
+- D) Checksums or content comparison
 
 <details><summary>Answer</summary>
 
-**C.** Anything less is not enough.
+**D.** Anything less is not enough.
 → [Expert theory](expert.en.md)
 
 </details>

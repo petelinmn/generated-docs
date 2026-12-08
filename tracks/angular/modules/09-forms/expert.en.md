@@ -9,7 +9,7 @@ part: 2
 tags: [angular, forms, validation, signals]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Forms: expert
@@ -126,7 +126,15 @@ An error is an object `{ kind, message? }`. Async rules run only after the sync 
 
 ## Interview questions
 
-<details><summary>1. Where does Signal Forms keep data?</summary>
+<details><summary>1. Which directive binds a field in Signal Forms?</summary>
+
+`[formField]`.
+
+→ [basics](basics.en.md#signal-forms)
+
+</details>
+
+<details><summary>2. Where does Signal Forms keep data?</summary>
 
 In your signal.
 
@@ -134,7 +142,7 @@ In your signal.
 
 </details>
 
-<details><summary>2. What to import for `formGroup`?</summary>
+<details><summary>3. What to import for `formGroup`?</summary>
 
 `ReactiveFormsModule`.
 
@@ -142,7 +150,7 @@ In your signal.
 
 </details>
 
-<details><summary>3. Which module provides `ngModel`?</summary>
+<details><summary>4. Which module provides `ngModel`?</summary>
 
 `FormsModule`.
 
@@ -150,7 +158,7 @@ In your signal.
 
 </details>
 
-<details><summary>4. How to attach an error to another field?</summary>
+<details><summary>5. How to attach an error to another field?</summary>
 
 `validateTree` with `fieldTree`.
 
@@ -158,7 +166,7 @@ In your signal.
 
 </details>
 
-<details><summary>5. When is the async request sent?</summary>
+<details><summary>6. When is the async request sent?</summary>
 
 After the sync rules pass.
 
@@ -166,7 +174,7 @@ After the sync rules pass.
 
 </details>
 
-<details><summary>6. What does `submit` return for an invalid form?</summary>
+<details><summary>7. What does `submit` return for an invalid form?</summary>
 
 `false`.
 
@@ -174,7 +182,7 @@ After the sync rules pass.
 
 </details>
 
-<details><summary>7. What does `nonNullable` give?</summary>
+<details><summary>8. What does `nonNullable` give?</summary>
 
 `reset` to the initial value.
 
@@ -182,7 +190,7 @@ After the sync rules pass.
 
 </details>
 
-<details><summary>8. Where to check matching passwords in a reactive form?</summary>
+<details><summary>9. Where to check matching passwords in a reactive form?</summary>
 
 A group validator.
 
@@ -190,7 +198,7 @@ A group validator.
 
 </details>
 
-<details><summary>9. What does `emitEvent: false` do?</summary>
+<details><summary>10. What does `emitEvent: false` do?</summary>
 
 Skips notifications.
 
@@ -208,6 +216,7 @@ Skips notifications.
 
 ## Sources
 
+- [Forms overview](https://angular.dev/guide/forms)
 - [Signal Forms](https://angular.dev/guide/forms/signals/overview)
 - [Signal Forms validation](https://angular.dev/guide/forms/signals/validation)
 - [Reactive forms](https://angular.dev/guide/forms/reactive-forms)

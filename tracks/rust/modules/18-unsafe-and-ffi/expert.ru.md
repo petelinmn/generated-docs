@@ -9,7 +9,7 @@ part: 3
 tags: [rust, unsafe, ffi, raw-pointers, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 18 · Unsafe и FFI: экспертная теория
@@ -271,7 +271,15 @@ For more information about this error, try `rustc --explain E0133`.
 
 ## Вопросы с собеседований
 
-<details><summary>1. Отключает ли `unsafe` borrow checker?</summary>
+<details><summary>1. Что безопасно: создать или разыменовать сырой указатель?</summary>
+
+Создать.
+
+→ [основы](basics.ru.md#сырые-указатели)
+
+</details>
+
+<details><summary>2. Отключает ли `unsafe` borrow checker?</summary>
 
 Нет.
 
@@ -279,7 +287,7 @@ For more information about this error, try `rustc --explain E0133`.
 
 </details>
 
-<details><summary>2. Что такое здоровая (sound) обёртка?</summary>
+<details><summary>3. Что такое здоровая (sound) обёртка?</summary>
 
 Никаким безопасным вызовом нельзя получить UB.
 
@@ -287,7 +295,7 @@ For more information about this error, try `rustc --explain E0133`.
 
 </details>
 
-<details><summary>3. Кто отвечает за условия `unsafe fn`?</summary>
+<details><summary>4. Кто отвечает за условия `unsafe fn`?</summary>
 
 Вызывающий.
 
@@ -295,7 +303,7 @@ For more information about this error, try `rustc --explain E0133`.
 
 </details>
 
-<details><summary>4. Чем `CString` отличается от `CStr`?</summary>
+<details><summary>5. Чем `CString` отличается от `CStr`?</summary>
 
 Владеет против заимствует.
 
@@ -303,7 +311,7 @@ For more information about this error, try `rustc --explain E0133`.
 
 </details>
 
-<details><summary>5. Кто освобождает память Rust?</summary>
+<details><summary>6. Кто освобождает память Rust?</summary>
 
 Rust, через свою функцию.
 
@@ -311,7 +319,7 @@ Rust, через свою функцию.
 
 </details>
 
-<details><summary>6. Что делает паника на границе `extern "C"`?</summary>
+<details><summary>7. Что делает паника на границе `extern "C"`?</summary>
 
 Завершает процесс.
 
@@ -319,7 +327,7 @@ Rust, через свою функцию.
 
 </details>
 
-<details><summary>7. Зачем `Drop` у `Stack`?</summary>
+<details><summary>8. Зачем `Drop` у `Stack`?</summary>
 
 `MaybeUninit` не уничтожает содержимое.
 
@@ -327,7 +335,7 @@ Rust, через свою функцию.
 
 </details>
 
-<details><summary>8. Зачем `repr(C)`?</summary>
+<details><summary>9. Зачем `repr(C)`?</summary>
 
 Фиксирует раскладку как в C.
 
@@ -335,7 +343,7 @@ Rust, через свою функцию.
 
 </details>
 
-<details><summary>9. Доказывают ли тесты отсутствие UB?</summary>
+<details><summary>10. Доказывают ли тесты отсутствие UB?</summary>
 
 Нет.
 
@@ -355,6 +363,7 @@ Rust, через свою функцию.
 
 ## Источники
 
+- [Reference: unsafety](https://doc.rust-lang.org/reference/unsafety.html)
 - [Reference: behaviour considered undefined](https://doc.rust-lang.org/reference/behavior-considered-undefined.html)
 - [The Rustonomicon: FFI](https://doc.rust-lang.org/nomicon/ffi.html)
 - [std::ffi](https://doc.rust-lang.org/std/ffi/)

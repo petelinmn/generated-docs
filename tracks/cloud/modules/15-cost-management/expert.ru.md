@@ -9,7 +9,7 @@ part: 3
 tags: [cost, finops, reservations, spot-vm, budget]
 versions: "Microsoft Cost Management; Azure Retail Prices API 2023-01-01-preview; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Стоимость: экспертная теория
@@ -52,7 +52,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Бесплатен ли входящий трафик?</summary>
+<details><summary>1. Платите ли за выключенную из ОС ВМ?</summary>
+
+Да, пока она не deallocated.
+
+→ [основы](basics.ru.md#из-чего-складывается-счёт)
+
+</details>
+
+<details><summary>2. Бесплатен ли входящий трафик?</summary>
 
 Да.
 
@@ -60,7 +68,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Где взять цены программно без входа?</summary>
+<details><summary>3. Где взять цены программно без входа?</summary>
 
 Azure Retail Prices API.
 
@@ -68,7 +76,7 @@ Azure Retail Prices API.
 
 </details>
 
-<details><summary>3. Останавливает ли бюджет ресурсы?</summary>
+<details><summary>4. Останавливает ли бюджет ресурсы?</summary>
 
 Нет.
 
@@ -76,7 +84,7 @@ Azure Retail Prices API.
 
 </details>
 
-<details><summary>4. Когда резерв невыгоден?</summary>
+<details><summary>5. Когда резерв невыгоден?</summary>
 
 Когда ресурс работает меньше точки окупаемости.
 
@@ -84,7 +92,7 @@ Azure Retail Prices API.
 
 </details>
 
-<details><summary>5. Чем savings plan отличается от резерва?</summary>
+<details><summary>6. Чем savings plan отличается от резерва?</summary>
 
 Сумма в час, гибче, обычно меньше скидка.
 
@@ -92,7 +100,7 @@ Azure Retail Prices API.
 
 </details>
 
-<details><summary>6. Что подходит для spot?</summary>
+<details><summary>7. Что подходит для spot?</summary>
 
 Прерываемая повторяемая работа.
 
@@ -100,7 +108,7 @@ Azure Retail Prices API.
 
 </details>
 
-<details><summary>7. Наследуют ли ресурсы теги группы?</summary>
+<details><summary>8. Наследуют ли ресурсы теги группы?</summary>
 
 Нет.
 
@@ -108,7 +116,7 @@ Azure Retail Prices API.
 
 </details>
 
-<details><summary>8. Что делать до покупки резервов?</summary>
+<details><summary>9. Что делать до покупки резервов?</summary>
 
 Убрать лишнее и подобрать размер.
 
@@ -116,7 +124,7 @@ Azure Retail Prices API.
 
 </details>
 
-<details><summary>9. Что такое unit cost?</summary>
+<details><summary>10. Что такое unit cost?</summary>
 
 Стоимость единицы бизнес-результата.
 
@@ -136,6 +144,7 @@ Azure Retail Prices API.
 
 ## Источники
 
+- [Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
 - [Reservations](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations)
 - [Savings plan for compute](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-compute-overview)
 - [Spot VMs](https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms)

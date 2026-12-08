@@ -9,7 +9,7 @@ part: 1
 tags: [angular, directives, pipes]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Directives and pipes: advanced
@@ -267,6 +267,7 @@ console.log(html(await render(App)));
 
 ## Sources
 
+- [Directives](https://angular.dev/guide/directives)
 - [Attribute directives](https://angular.dev/guide/directives/attribute-directives)
 - [Structural directives](https://angular.dev/guide/directives/structural-directives)
 - [Directive composition](https://angular.dev/guide/directives/directive-composition-api)

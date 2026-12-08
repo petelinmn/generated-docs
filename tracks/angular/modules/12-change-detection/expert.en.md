@@ -159,7 +159,15 @@ Development mode checks the view a second time and compares the values. In this 
 
 ## Interview questions
 
-<details><summary>1. Why does a field changed in a listener show up?</summary>
+<details><summary>1. Does assigning a plain field update the screen?</summary>
+
+Not by itself.
+
+→ [basics](basics.en.md#notification-not-observation)
+
+</details>
+
+<details><summary>2. Why does a field changed in a listener show up?</summary>
 
 The listener marks the view.
 
@@ -167,7 +175,7 @@ The listener marks the view.
 
 </details>
 
-<details><summary>2. Does a child see a mutation of an input object?</summary>
+<details><summary>3. Does a child see a mutation of an input object?</summary>
 
 No.
 
@@ -175,7 +183,7 @@ No.
 
 </details>
 
-<details><summary>3. What does `async` do on a new value?</summary>
+<details><summary>4. What does `async` do on a new value?</summary>
 
 `markForCheck`.
 
@@ -183,7 +191,7 @@ No.
 
 </details>
 
-<details><summary>4. What is refreshed when a signal changes?</summary>
+<details><summary>5. What is refreshed when a signal changes?</summary>
 
 The views that read it.
 
@@ -191,7 +199,7 @@ The views that read it.
 
 </details>
 
-<details><summary>5. What is the former `Default` strategy called?</summary>
+<details><summary>6. What is the former `Default` strategy called?</summary>
 
 `Eager`.
 
@@ -199,7 +207,7 @@ The views that read it.
 
 </details>
 
-<details><summary>6. How many checks after two `set` calls in a row?</summary>
+<details><summary>7. How many checks after two `set` calls in a row?</summary>
 
 One.
 
@@ -207,7 +215,7 @@ One.
 
 </details>
 
-<details><summary>7. Where to read the updated DOM?</summary>
+<details><summary>8. Where to read the updated DOM?</summary>
 
 In `afterNextRender`.
 
@@ -215,7 +223,7 @@ In `afterNextRender`.
 
 </details>
 
-<details><summary>8. Why `PendingTasks`?</summary>
+<details><summary>9. Why `PendingTasks`?</summary>
 
 So stability accounts for async work.
 
@@ -223,7 +231,7 @@ So stability accounts for async work.
 
 </details>
 
-<details><summary>9. What does NG0100 mean?</summary>
+<details><summary>10. What does NG0100 mean?</summary>
 
 A value changed between checks.
 
@@ -242,6 +250,7 @@ A value changed between checks.
 
 ## Sources
 
+- [Zoneless](https://angular.dev/guide/zoneless)
 - [Skipping component subtrees](https://angular.dev/best-practices/skipping-subtrees)
 - [afterNextRender](https://angular.dev/api/core/afterNextRender)
 - [PendingTasks](https://angular.dev/api/core/PendingTasks)

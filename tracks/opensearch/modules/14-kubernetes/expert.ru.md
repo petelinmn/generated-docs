@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, kubernetes, statefulset, operator, persistent-volume]
 versions: "OpenSearch 3.10.1; opensearch-k8s-operator 3.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch в Kubernetes: экспертная теория
@@ -66,7 +66,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем `vm.max_map_count`?</summary>
+<details><summary>1. Почему StatefulSet, а не Deployment?</summary>
+
+Нужны постоянные имена и свои тома.
+
+→ [основы](basics.ru.md#что-нужно-кластеру-от-kubernetes)
+
+</details>
+
+<details><summary>2. Зачем `vm.max_map_count`?</summary>
 
 Lucene отображает много файлов в память.
 
@@ -74,7 +82,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>2. Зачем оператору cert-manager?</summary>
+<details><summary>3. Зачем оператору cert-manager?</summary>
 
 Для сертификата webhook.
 
@@ -82,7 +90,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>3. Поддерживает ли оператор один узел?</summary>
+<details><summary>4. Поддерживает ли оператор один узел?</summary>
 
 Нет.
 
@@ -90,7 +98,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>4. Зачем выделенные cluster manager?</summary>
+<details><summary>5. Зачем выделенные cluster manager?</summary>
 
 Управление не зависит от нагрузки на данные.
 
@@ -98,7 +106,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>5. Сколько памяти отдать куче?</summary>
+<details><summary>6. Сколько памяти отдать куче?</summary>
 
 Около половины, но меньше ~32 ГБ.
 
@@ -106,7 +114,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>6. Почему не 2 и не 4 управляющих узла?</summary>
+<details><summary>7. Почему не 2 и не 4 управляющих узла?</summary>
 
 Не выдерживают больше отказов, чем 1 и 3.
 
@@ -114,7 +122,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>7. Что сделать перед плановым перезапуском?</summary>
+<details><summary>8. Что сделать перед плановым перезапуском?</summary>
 
 `allocation.enable: primaries` и flush.
 
@@ -122,7 +130,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>8. Почему drain может не закончиться?</summary>
+<details><summary>9. Почему drain может не закончиться?</summary>
 
 Шардам некуда переехать.
 
@@ -130,7 +138,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>9. Как откатить версию?</summary>
+<details><summary>10. Как откатить версию?</summary>
 
 Восстановить снимок в новый кластер.
 
@@ -138,7 +146,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>10. Что изменилось в API оператора 3.0?</summary>
+<details><summary>11. Что изменилось в API оператора 3.0?</summary>
 
 Группа стала `opensearch.org`.
 
@@ -146,7 +154,7 @@ Lucene отображает много файлов в память.
 
 </details>
 
-<details><summary>11. Достаточно ли разнести поды по зонам?</summary>
+<details><summary>12. Достаточно ли разнести поды по зонам?</summary>
 
 Нет, нужна allocation awareness.
 
@@ -167,6 +175,7 @@ Lucene отображает много файлов в память.
 
 ## Источники
 
+- [OpenSearch operator user guide 3.0.0](https://github.com/opensearch-project/opensearch-k8s-operator/blob/v3.0.0/docs/userguide/main.md)
 - [OpenSearch Kubernetes Operator 3.0 GA](https://opensearch.org/blog/opensearch-kubernetes-operator-3-0-is-now-generally-available/)
 - [Cluster formation: voting and quorums](https://docs.opensearch.org/latest/tuning-your-cluster/index/)
 - [Rolling upgrade](https://docs.opensearch.org/latest/install-and-configure/upgrade-opensearch/rolling-upgrade/)

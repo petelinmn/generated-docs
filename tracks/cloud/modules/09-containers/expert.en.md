@@ -9,7 +9,7 @@ part: 2
 tags: [containers, container-registry, container-apps, aks, health-checks]
 versions: "Azure Container Registry; Azure Container Apps; AKS; Docker; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Containers in Azure: expert
@@ -72,7 +72,15 @@ The pod label is required: the webhook uses it to inject the token and environme
 
 ## Interview questions
 
-<details><summary>1. Can an image be built without local Docker?</summary>
+<details><summary>1. Tag versus digest?</summary>
+
+A tag can move; a digest is determined by content.
+
+→ [basics](basics.en.md#tags-and-digests)
+
+</details>
+
+<details><summary>2. Can an image be built without local Docker?</summary>
 
 Yes, `az acr build`.
 
@@ -80,7 +88,7 @@ Yes, `az acr build`.
 
 </details>
 
-<details><summary>2. AKS rather than Container Apps when?</summary>
+<details><summary>3. AKS rather than Container Apps when?</summary>
 
 When you need the Kubernetes API.
 
@@ -88,7 +96,7 @@ When you need the Kubernetes API.
 
 </details>
 
-<details><summary>3. What creates a new revision?</summary>
+<details><summary>4. What creates a new revision?</summary>
 
 A change to the app template.
 
@@ -96,7 +104,7 @@ A change to the app template.
 
 </details>
 
-<details><summary>4. A failed update in Single mode?</summary>
+<details><summary>5. A failed update in Single mode?</summary>
 
 Traffic stays on the old revision.
 
@@ -104,7 +112,7 @@ Traffic stays on the old revision.
 
 </details>
 
-<details><summary>5. Why not check the database in liveness?</summary>
+<details><summary>6. Why not check the database in liveness?</summary>
 
 A database outage would restart everything.
 
@@ -112,7 +120,7 @@ A database outage would restart everything.
 
 </details>
 
-<details><summary>6. What does failed readiness do?</summary>
+<details><summary>7. What does failed readiness do?</summary>
 
 Removes it from balancing.
 
@@ -120,7 +128,7 @@ Removes it from balancing.
 
 </details>
 
-<details><summary>7. Who manages the AKS control plane?</summary>
+<details><summary>8. Who manages the AKS control plane?</summary>
 
 Azure.
 
@@ -128,7 +136,7 @@ Azure.
 
 </details>
 
-<details><summary>8. How does a pod access Azure without a secret?</summary>
+<details><summary>9. How does a pod access Azure without a secret?</summary>
 
 Workload identity federation.
 
@@ -136,7 +144,7 @@ Workload identity federation.
 
 </details>
 
-<details><summary>9. What does "build once" mean?</summary>
+<details><summary>10. What does "build once" mean?</summary>
 
 Promote the same digest across environments.
 
@@ -156,6 +164,7 @@ Promote the same digest across environments.
 
 ## Sources
 
+- [Registry SKUs](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-skus)
 - [ACR Tasks](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview)
 - [Container Apps revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions)
 - [Container options comparison](https://learn.microsoft.com/en-us/azure/container-apps/compare-options)

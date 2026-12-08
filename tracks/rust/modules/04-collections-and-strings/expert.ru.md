@@ -9,7 +9,7 @@ part: 1
 tags: [rust, collections, vector, hashmap, strings, utf-8]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Коллекции и строки: экспертная теория
@@ -97,7 +97,15 @@ needs_work false
 
 ## Вопросы с собеседований
 
-<details><summary>1. `String` против `&str`?</summary>
+<details><summary>1. Чем `v[i]` отличается от `v.get(i)`?</summary>
+
+Паника против `Option`.
+
+→ [основы](basics.ru.md#vec)
+
+</details>
+
+<details><summary>2. `String` против `&str`?</summary>
 
 Владеющий буфер против ссылки.
 
@@ -105,7 +113,7 @@ needs_work false
 
 </details>
 
-<details><summary>2. Что возвращает `len` строки?</summary>
+<details><summary>3. Что возвращает `len` строки?</summary>
 
 Число байт.
 
@@ -113,7 +121,7 @@ needs_work false
 
 </details>
 
-<details><summary>3. Что возвращает `insert` у существующего ключа?</summary>
+<details><summary>4. Что возвращает `insert` у существующего ключа?</summary>
 
 Старое значение.
 
@@ -121,7 +129,7 @@ needs_work false
 
 </details>
 
-<details><summary>4. Зачем `entry`?</summary>
+<details><summary>5. Зачем `entry`?</summary>
 
 Один поиск вместо двух.
 
@@ -129,7 +137,7 @@ needs_work false
 
 </details>
 
-<details><summary>5. Как отсортировать `f64`?</summary>
+<details><summary>6. Как отсортировать `f64`?</summary>
 
 `sort_by(f64::total_cmp)`.
 
@@ -137,7 +145,7 @@ needs_work false
 
 </details>
 
-<details><summary>6. Освобождает ли `clear` память?</summary>
+<details><summary>7. Освобождает ли `clear` память?</summary>
 
 Нет, ёмкость остаётся.
 
@@ -145,7 +153,7 @@ needs_work false
 
 </details>
 
-<details><summary>7. Когда `BTreeMap` вместо `HashMap`?</summary>
+<details><summary>8. Когда `BTreeMap` вместо `HashMap`?</summary>
 
 Нужен порядок или диапазоны.
 
@@ -153,7 +161,7 @@ needs_work false
 
 </details>
 
-<details><summary>8. Почему порядок `HashMap` меняется?</summary>
+<details><summary>9. Почему порядок `HashMap` меняется?</summary>
 
 Случайное состояние хешера.
 
@@ -161,7 +169,7 @@ needs_work false
 
 </details>
 
-<details><summary>9. Что даёт `Cow`?</summary>
+<details><summary>10. Что даёт `Cow`?</summary>
 
 Копирует только при изменении.
 
@@ -179,6 +187,7 @@ needs_work false
 
 ## Источники
 
+- [std::collections](https://doc.rust-lang.org/std/collections/)
 - [std::vec::Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [std::string::String](https://doc.rust-lang.org/std/string/struct.String.html)
 - [std::collections::HashMap](https://doc.rust-lang.org/std/collections/struct.HashMap.html)

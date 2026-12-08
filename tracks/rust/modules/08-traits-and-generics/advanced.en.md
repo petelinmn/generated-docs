@@ -9,7 +9,7 @@ part: 2
 tags: [rust, traits, generics, polymorphism, monomorphization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Traits and generics: advanced
@@ -228,6 +228,7 @@ Use an associated type when an implementation has one natural choice (`Iterator:
 
 ## Sources
 
+- [The Book: generics and traits](https://doc.rust-lang.org/book/ch10-00-generics.html)
 - [The Book: trait objects](https://doc.rust-lang.org/book/ch18-02-trait-objects.html)
 - [Reference: traits](https://doc.rust-lang.org/reference/items/traits.html)
 - [Reference: orphan rules](https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules)

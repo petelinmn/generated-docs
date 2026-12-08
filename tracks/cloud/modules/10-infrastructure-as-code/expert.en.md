@@ -9,7 +9,7 @@ part: 2
 tags: [infrastructure-as-code, bicep, arm-templates, terraform, idempotency]
 versions: "Bicep; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Infrastructure as code: expert
@@ -64,7 +64,15 @@ A state file may contain secrets: keep it in protected remote storage with locki
 
 ## Interview questions
 
-<details><summary>1. What does Bicep compile to?</summary>
+<details><summary>1. What does IaC give?</summary>
+
+Reproducibility, review, recovery.
+
+→ [basics](basics.en.md#why-iac)
+
+</details>
+
+<details><summary>2. What does Bicep compile to?</summary>
 
 An ARM JSON template.
 
@@ -72,7 +80,7 @@ An ARM JSON template.
 
 </details>
 
-<details><summary>2. What does `existing` do?</summary>
+<details><summary>3. What does `existing` do?</summary>
 
 References a resource without deploying it.
 
@@ -80,7 +88,7 @@ References a resource without deploying it.
 
 </details>
 
-<details><summary>3. Is `dependsOn` needed with a symbolic reference?</summary>
+<details><summary>4. Is `dependsOn` needed with a symbolic reference?</summary>
 
 No.
 
@@ -88,7 +96,7 @@ No.
 
 </details>
 
-<details><summary>4. What does `Ignore` mean?</summary>
+<details><summary>5. What does `Ignore` mean?</summary>
 
 The resource exists but is not in the file.
 
@@ -96,7 +104,7 @@ The resource exists but is not in the file.
 
 </details>
 
-<details><summary>5. Does what-if guarantee the outcome?</summary>
+<details><summary>6. Does what-if guarantee the outcome?</summary>
 
 No.
 
@@ -104,7 +112,7 @@ No.
 
 </details>
 
-<details><summary>6. Does `@secure()` protect derived values?</summary>
+<details><summary>7. Does `@secure()` protect derived values?</summary>
 
 No.
 
@@ -112,7 +120,7 @@ No.
 
 </details>
 
-<details><summary>7. What does `detachAll` do?</summary>
+<details><summary>8. What does `detachAll` do?</summary>
 
 Stops managing without deleting.
 
@@ -120,7 +128,7 @@ Stops managing without deleting.
 
 </details>
 
-<details><summary>8. Where is Bicep's state?</summary>
+<details><summary>9. Where is Bicep's state?</summary>
 
 In Azure itself; there is no file.
 
@@ -128,7 +136,7 @@ In Azure itself; there is no file.
 
 </details>
 
-<details><summary>9. Why is Terraform state risky?</summary>
+<details><summary>10. Why is Terraform state risky?</summary>
 
 It may hold secrets and losing it hurts.
 
@@ -146,6 +154,7 @@ It may hold secrets and losing it hurts.
 
 ## Sources
 
+- [Bicep overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview)
 - [Bicep file structure](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/file)
 - [Parameters](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameters)
 - [Modules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules)

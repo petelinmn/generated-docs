@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, error-handling, retry]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 08 · Error handling
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `catchError(() => EMPTY)` gives:
+## 1. 🟢 `of(1,2,3)` throwing on 2 emits:
 
-- A) A hanging stream
-- B) Only `complete`
-- C) `error`
-- D) `undefined` and `complete`
+- A) Only an error
+- B) 1 and an error
+- C) 1, 3 and an error
+- D) 1, an error and `complete`
 
 <details><summary>Answer</summary>
 
-**B.** `EMPTY` completes immediately.
+**B.** An error is terminal.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `try/catch` around `subscribe` with no `error` handler:
+## 2. 🟢 `catchError(() => EMPTY)` gives:
 
-- A) Catches synchronous ones only
-- B) Calls `complete`
-- C) Does not catch the error
-- D) Catches it
+- A) `undefined` and `complete`
+- B) A hanging stream
+- C) Only `complete`
+- D) `error`
 
 <details><summary>Answer</summary>
 
-**C.** It is rethrown later.
+**C.** `EMPTY` completes immediately.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `catchError(...)` followed by `retry(2)`:
+## 3. 🟢 `try/catch` around `subscribe` with no `error` handler:
 
-- A) Two retries
-- B) Three retries
-- C) A compile error
-- D) No retries happen
+- A) Catches it
+- B) Catches synchronous ones only
+- C) Calls `complete`
+- D) Does not catch the error
 
 <details><summary>Answer</summary>
 
-**D.** The error is already replaced.
+**D.** It is rethrown later.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `catchError(...)` followed by `retry(2)`:
+
+- A) No retries happen
+- B) Two retries
+- C) Three retries
+- D) A compile error
+
+<details><summary>Answer</summary>
+
+**A.** The error is already replaced.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `retry({count: 3, delay: (e, n) => timer(100 * 2 ** (n - 1))})`, the pauses:
+## 5. 🟡 `retry({count: 3, delay: (e, n) => timer(100 * 2 ** (n - 1))})`, the pauses:
 
-- A) 100, 200, 400
-- B) 100, 100, 100
-- C) 200, 400, 800
-- D) 0, 100, 200
+- A) 0, 100, 200
+- B) 100, 200, 400
+- C) 100, 100, 100
+- D) 200, 400, 800
 
 <details><summary>Answer</summary>
 
-**A.** `retryCount` starts at 1.
+**B.** `retryCount` starts at 1.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `timeout({ first: 200 })` with an answer after 500 ms:
+## 6. 🟡 `timeout({ first: 200 })` with an answer after 500 ms:
 
-- A) The request is retried
-- B) A `TimeoutError` after 200 ms
-- C) The value arrives later
-- D) `complete` with no value
+- A) `complete` with no value
+- B) The request is retried
+- C) A `TimeoutError` after 200 ms
+- D) The value arrives later
 
 <details><summary>Answer</summary>
 
-**B.** The limit is exceeded.
+**C.** The limit is exceeded.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Retry a `POST` that creates an order?
+## 7. 🟡 Retry a `POST` that creates an order?
 
-- A) `finalize` is enough
-- B) `timeout` is enough
-- C) Only with idempotency
-- D) Always
+- A) Always
+- B) `finalize` is enough
+- C) `timeout` is enough
+- D) Only with idempotency
 
 <details><summary>Answer</summary>
 
-**C.** Otherwise duplicates.
+**D.** Otherwise duplicates.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 `repeat(3)` over `of(1)` emits:
+## 8. 🔴 `repeat(3)` over `of(1)` emits:
 
-- A) 1 four times
-- B) 1 once
-- C) Forever
-- D) 1 three times
+- A) 1 three times
+- B) 1 four times
+- C) 1 once
+- D) Forever
 
 <details><summary>Answer</summary>
 
-**D.** `count` is the total number of subscriptions.
+**A.** `count` is the total number of subscriptions.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `catchError((e, caught) => caught)` with a persistent error:
+## 9. 🔴 `catchError((e, caught) => caught)` with a persistent error:
 
-- A) Endless retries
-- B) One retry
-- C) The error propagates
-- D) Completion
+- A) Completion
+- B) Endless retries
+- C) One retry
+- D) The error propagates
 
 <details><summary>Answer</summary>
 
-**A.** `caught` is the same stream.
+**B.** `caught` is the same stream.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Where is the error after `materialize`?
+## 10. 🔴 Where is the error after `materialize`?
 
-- A) In `finalize`
-- B) In `next` as a notification
-- C) In `error`
-- D) It is lost
+- A) It is lost
+- B) In `finalize`
+- C) In `next` as a notification
+- D) In `error`
 
 <details><summary>Answer</summary>
 
-**B.** A notification value.
+**C.** A notification value.
 → [Expert theory](expert.en.md)
 
 </details>

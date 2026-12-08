@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, error-handling, retry]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Обработка ошибок: экспертная теория
@@ -148,7 +148,15 @@ done
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что должна вернуть функция `catchError`?</summary>
+<details><summary>1. Придёт ли `complete` после `error`?</summary>
+
+Нет.
+
+→ [основы](basics.ru.md#ошибка-завершает-поток)
+
+</details>
+
+<details><summary>2. Что должна вернуть функция `catchError`?</summary>
 
 Поток-замену.
 
@@ -156,7 +164,7 @@ done
 
 </details>
 
-<details><summary>2. Когда срабатывает `finalize`?</summary>
+<details><summary>3. Когда срабатывает `finalize`?</summary>
 
 При завершении, ошибке и отписке.
 
@@ -164,7 +172,7 @@ done
 
 </details>
 
-<details><summary>3. Сколько попыток даёт `retry(2)`?</summary>
+<details><summary>4. Сколько попыток даёт `retry(2)`?</summary>
 
 До трёх.
 
@@ -172,7 +180,7 @@ done
 
 </details>
 
-<details><summary>4. Что возвращает `delay`-функция?</summary>
+<details><summary>5. Что возвращает `delay`-функция?</summary>
 
 Поток, чьё первое значение запускает повтор.
 
@@ -180,7 +188,7 @@ done
 
 </details>
 
-<details><summary>5. Как прекратить повторы для 4xx?</summary>
+<details><summary>6. Как прекратить повторы для 4xx?</summary>
 
 Вернуть из `delay` `throwError`.
 
@@ -188,7 +196,7 @@ done
 
 </details>
 
-<details><summary>6. Почему значения повторились?</summary>
+<details><summary>7. Почему значения повторились?</summary>
 
 Переподписка начинает источник сначала.
 
@@ -196,7 +204,7 @@ done
 
 </details>
 
-<details><summary>7. Чем `repeat` отличается от `retry`?</summary>
+<details><summary>8. Чем `repeat` отличается от `retry`?</summary>
 
 Реагирует на `complete`.
 
@@ -204,7 +212,7 @@ done
 
 </details>
 
-<details><summary>8. Что такое `caught`?</summary>
+<details><summary>9. Что такое `caught`?</summary>
 
 Сам упавший поток.
 
@@ -212,7 +220,7 @@ done
 
 </details>
 
-<details><summary>9. Что делает `materialize`?</summary>
+<details><summary>10. Что делает `materialize`?</summary>
 
 Превращает уведомления в значения.
 
@@ -230,6 +238,7 @@ done
 
 ## Источники
 
+- [catchError](https://rxjs.dev/api/operators/catchError)
 - [retry](https://rxjs.dev/api/operators/retry)
 - [repeat](https://rxjs.dev/api/operators/repeat)
 - [finalize](https://rxjs.dev/api/operators/finalize)

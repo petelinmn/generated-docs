@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, kubernetes, statefulset, operator, persistent-volume]
 versions: "OpenSearch 3.10.1; opensearch-k8s-operator 3.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch on Kubernetes: advanced
@@ -171,6 +171,7 @@ The node is excluded from allocation, yet the shards stayed on it: there is nowh
 
 ## Sources
 
+- [OpenSearch operator user guide 3.0.0](https://github.com/opensearch-project/opensearch-k8s-operator/blob/v3.0.0/docs/userguide/main.md)
 - [OpenSearch Kubernetes Operator 3.0 GA](https://opensearch.org/blog/opensearch-kubernetes-operator-3-0-is-now-generally-available/)
 - [Cluster formation: voting and quorums](https://docs.opensearch.org/latest/tuning-your-cluster/index/)
 - [Rolling upgrade](https://docs.opensearch.org/latest/install-and-configure/upgrade-opensearch/rolling-upgrade/)

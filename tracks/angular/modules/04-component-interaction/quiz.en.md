@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, inputs-outputs, content-projection]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 04 · Component interaction
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 How is an `input()` read?
+## 1. 🟢 How to pass the number 5 to `amount`?
 
-- A) `value.value`
-- B) By calling `value()`
-- C) As a field `value`
-- D) `value.get()`
+- A) `{{amount=5}}`
+- B) `[amount]="5"`
+- C) `amount="5"`
+- D) `(amount)="5"`
 
 <details><summary>Answer</summary>
 
-**B.** It is a signal.
+**B.** Brackets give an expression.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 How does a child notify the parent?
+## 2. 🟢 How is an `input()` read?
 
-- A) `viewChild`
-- B) `ng-content`
-- C) `output().emit()`
-- D) By changing an input
+- A) `value.get()`
+- B) `value.value`
+- C) By calling `value()`
+- D) As a field `value`
 
 <details><summary>Answer</summary>
 
-**C.** An output.
+**C.** It is a signal.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What does `<ng-content select="[title]">` do?
+## 3. 🟢 How does a child notify the parent?
 
-- A) Looks for a `title` tag
-- B) Sets the title
-- C) Hides the attribute
-- D) Takes elements with a `title` attribute
+- A) By changing an input
+- B) `viewChild`
+- C) `ng-content`
+- D) `output().emit()`
 
 <details><summary>Answer</summary>
 
-**D.** A CSS-like selector.
+**D.** An output.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 `<app-x disabled />` with `input(false, {transform: booleanAttribute})` gives:
+## 4. 🟢 What does `<ng-content select="[title]">` do?
 
-- A) `true`
-- B) `false`
-- C) `''`
-- D) An error
+- A) Takes elements with a `title` attribute
+- B) Looks for a `title` tag
+- C) Sets the title
+- D) Hides the attribute
 
 <details><summary>Answer</summary>
 
-**A.** Attribute presence.
+**A.** A CSS-like selector.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 `<app-x disabled />` with `input(false, {transform: booleanAttribute})` gives:
+
+- A) An error
+- B) `true`
+- C) `false`
+- D) `''`
+
+<details><summary>Answer</summary>
+
+**B.** Attribute presence.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `[(stars)]="value"` works if the child has:
+## 6. 🟡 `[(stars)]="value"` works if the child has:
 
-- A) `stars = signal(0)`
-- B) `stars = model(0)`
-- C) `stars = input(0)`
-- D) `stars = output()`
+- A) `stars = output()`
+- B) `stars = signal(0)`
+- C) `stars = model(0)`
+- D) `stars = input(0)`
 
 <details><summary>Answer</summary>
 
-**B.** `model` provides both halves.
+**C.** `model` provides both halves.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 The type of `viewChild('x')` without `required`:
+## 7. 🟡 The type of `viewChild('x')` without `required`:
 
-- A) An array
-- B) A promise
-- C) A signal that may be `undefined`
-- D) Always an element
+- A) Always an element
+- B) An array
+- C) A promise
+- D) A signal that may be `undefined`
 
 <details><summary>Answer</summary>
 
-**C.** The element may be absent.
+**D.** The element may be absent.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A panel with `@if` around `ng-content` is closed. The heavy child:
+## 8. 🔴 A panel with `@if` around `ng-content` is closed. The heavy child:
 
-- A) Is not created
-- B) Is created on open
-- C) Causes an error
-- D) Is still created
+- A) Is still created
+- B) Is not created
+- C) Is created on open
+- D) Causes an error
 
 <details><summary>Answer</summary>
 
-**D.** It belongs to the parent.
+**A.** It belongs to the parent.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `(saved)` on a `div` wrapping the child:
+## 9. 🔴 `(saved)` on a `div` wrapping the child:
 
-- A) Never fires
-- B) Fires by bubbling
-- C) Fires twice
-- D) A compile error
+- A) A compile error
+- B) Never fires
+- C) Fires by bubbling
+- D) Fires twice
 
 <details><summary>Answer</summary>
 
-**A.** Outputs do not bubble.
+**B.** Outputs do not bubble.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Where is it safe to read `input.required`?
+## 10. 🔴 Where is it safe to read `input.required`?
 
-- A) In the decorator
-- B) In `ngOnInit`, `computed`, the template
-- C) In the constructor
-- D) In a field initialiser
+- A) In a field initialiser
+- B) In the decorator
+- C) In `ngOnInit`, `computed`, the template
+- D) In the constructor
 
 <details><summary>Answer</summary>
 
-**B.** It is not set earlier.
+**C.** It is not set earlier.
 → [Expert theory](expert.en.md)
 
 </details>

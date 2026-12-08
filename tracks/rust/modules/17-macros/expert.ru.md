@@ -9,7 +9,7 @@ part: 3
 tags: [rust, macros, metaprogramming, code-generation]
 versions: "Rust 1.100; edition 2024; syn 3.0; quote 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Макросы: экспертная теория
@@ -333,7 +333,15 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что значит `$(,)?`?</summary>
+<details><summary>1. Как выбирается ветвь макроса?</summary>
+
+Первая подошедшая сверху.
+
+→ [основы](basics.ru.md#правила-и-ветви)
+
+</details>
+
+<details><summary>2. Что значит `$(,)?`?</summary>
 
 Необязательная запятая.
 
@@ -341,7 +349,7 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 </details>
 
-<details><summary>2. Что такое спецификатор фрагмента?</summary>
+<details><summary>3. Что такое спецификатор фрагмента?</summary>
 
 Вид синтаксиса, который ждёт шаблон.
 
@@ -349,7 +357,7 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 </details>
 
-<details><summary>3. Почему аргумент может выполниться дважды?</summary>
+<details><summary>4. Почему аргумент может выполниться дважды?</summary>
 
 Он подставлен дважды.
 
@@ -357,7 +365,7 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 </details>
 
-<details><summary>4. Что такое гигиена?</summary>
+<details><summary>5. Что такое гигиена?</summary>
 
 Имена макроса и вызывающего не смешиваются.
 
@@ -365,7 +373,7 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 </details>
 
-<details><summary>5. Зачем внутренние правила с `@`?</summary>
+<details><summary>6. Зачем внутренние правила с `@`?</summary>
 
 Скрыть вспомогательные шаги.
 
@@ -373,7 +381,7 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 </details>
 
-<details><summary>6. Зачем `$crate`?</summary>
+<details><summary>7. Зачем `$crate`?</summary>
 
 Чтобы путь работал из другого крейта.
 
@@ -381,7 +389,7 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 </details>
 
-<details><summary>7. Где объявляют процедурный макрос?</summary>
+<details><summary>8. Где объявляют процедурный макрос?</summary>
 
 В крейте с `proc-macro = true`.
 
@@ -389,7 +397,7 @@ error: could not compile `learn` (bin "learn") due to 1 previous error
 
 </details>
 
-<details><summary>8. Какие бывают процедурные макросы?</summary>
+<details><summary>9. Какие бывают процедурные макросы?</summary>
 
 derive, атрибутные, функциональные.
 
@@ -397,7 +405,7 @@ derive, атрибутные, функциональные.
 
 </details>
 
-<details><summary>9. Как сообщить об ошибке из макроса?</summary>
+<details><summary>10. Как сообщить об ошибке из макроса?</summary>
 
 `compile_error!` с позицией.
 
@@ -417,6 +425,7 @@ derive, атрибутные, функциональные.
 
 ## Источники
 
+- [Reference: macros by example](https://doc.rust-lang.org/reference/macros-by-example.html)
 - [Reference: procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html)
 - [The Book: macros](https://doc.rust-lang.org/book/ch20-05-macros.html)
 - [syn](https://docs.rs/syn/3.0.10/syn/)

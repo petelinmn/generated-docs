@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, kubernetes, statefulset, operator, persistent-volume]
 versions: "OpenSearch 3.10.1; opensearch-k8s-operator 3.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch on Kubernetes: expert
@@ -66,7 +66,15 @@ The admin password and the security configuration are passed through Secrets. Fo
 
 ## Interview questions
 
-<details><summary>1. Why `vm.max_map_count`?</summary>
+<details><summary>1. Why a StatefulSet and not a Deployment?</summary>
+
+Stable names and per-node volumes are needed.
+
+→ [basics](basics.en.md#what-the-cluster-needs-from-kubernetes)
+
+</details>
+
+<details><summary>2. Why `vm.max_map_count`?</summary>
 
 Lucene memory-maps many files.
 
@@ -74,7 +82,7 @@ Lucene memory-maps many files.
 
 </details>
 
-<details><summary>2. Why does the operator need cert-manager?</summary>
+<details><summary>3. Why does the operator need cert-manager?</summary>
 
 For the webhook certificate.
 
@@ -82,7 +90,7 @@ For the webhook certificate.
 
 </details>
 
-<details><summary>3. Does the operator support one node?</summary>
+<details><summary>4. Does the operator support one node?</summary>
 
 No.
 
@@ -90,7 +98,7 @@ No.
 
 </details>
 
-<details><summary>4. Why dedicated cluster managers?</summary>
+<details><summary>5. Why dedicated cluster managers?</summary>
 
 Management is isolated from data load.
 
@@ -98,7 +106,7 @@ Management is isolated from data load.
 
 </details>
 
-<details><summary>5. How much memory for the heap?</summary>
+<details><summary>6. How much memory for the heap?</summary>
 
 About half, below ~32 GB.
 
@@ -106,7 +114,7 @@ About half, below ~32 GB.
 
 </details>
 
-<details><summary>6. Why not 2 or 4 managers?</summary>
+<details><summary>7. Why not 2 or 4 managers?</summary>
 
 They tolerate no more failures than 1 and 3.
 
@@ -114,7 +122,7 @@ They tolerate no more failures than 1 and 3.
 
 </details>
 
-<details><summary>7. What to do before a planned restart?</summary>
+<details><summary>8. What to do before a planned restart?</summary>
 
 `allocation.enable: primaries` and a flush.
 
@@ -122,7 +130,7 @@ They tolerate no more failures than 1 and 3.
 
 </details>
 
-<details><summary>8. Why may a drain never finish?</summary>
+<details><summary>9. Why may a drain never finish?</summary>
 
 The shards have nowhere to go.
 
@@ -130,7 +138,7 @@ The shards have nowhere to go.
 
 </details>
 
-<details><summary>9. How to roll a version back?</summary>
+<details><summary>10. How to roll a version back?</summary>
 
 Restore a snapshot into a new cluster.
 
@@ -138,7 +146,7 @@ Restore a snapshot into a new cluster.
 
 </details>
 
-<details><summary>10. What changed in the operator 3.0 API?</summary>
+<details><summary>11. What changed in the operator 3.0 API?</summary>
 
 The group became `opensearch.org`.
 
@@ -146,7 +154,7 @@ The group became `opensearch.org`.
 
 </details>
 
-<details><summary>11. Is spreading pods across zones enough?</summary>
+<details><summary>12. Is spreading pods across zones enough?</summary>
 
 No, allocation awareness is needed.
 
@@ -167,6 +175,7 @@ No, allocation awareness is needed.
 
 ## Sources
 
+- [OpenSearch operator user guide 3.0.0](https://github.com/opensearch-project/opensearch-k8s-operator/blob/v3.0.0/docs/userguide/main.md)
 - [OpenSearch Kubernetes Operator 3.0 GA](https://opensearch.org/blog/opensearch-kubernetes-operator-3-0-is-now-generally-available/)
 - [Cluster formation: voting and quorums](https://docs.opensearch.org/latest/tuning-your-cluster/index/)
 - [Rolling upgrade](https://docs.opensearch.org/latest/install-and-configure/upgrade-opensearch/rolling-upgrade/)

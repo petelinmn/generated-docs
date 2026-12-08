@@ -9,7 +9,7 @@ part: 2
 tags: [angular, rxjs, signals, interop]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · RxJS в Angular: экспертная теория
@@ -131,7 +131,15 @@ dark dark subscriptions: 1
 
 ## Вопросы с собеседований
 
-<details><summary>1. Чему равен сигнал до первой эмиссии?</summary>
+<details><summary>1. Когда `toSignal` подписывается?</summary>
+
+Сразу.
+
+→ [основы](basics.ru.md#tosignal)
+
+</details>
+
+<details><summary>2. Чему равен сигнал до первой эмиссии?</summary>
 
 `undefined` или `initialValue`.
 
@@ -139,7 +147,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>2. Сколько подписок у двух `async`?</summary>
+<details><summary>3. Сколько подписок у двух `async`?</summary>
 
 Две.
 
@@ -147,7 +155,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>3. Когда отписывает `takeUntilDestroyed`?</summary>
+<details><summary>4. Когда отписывает `takeUntilDestroyed`?</summary>
 
 При уничтожении.
 
@@ -155,7 +163,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>4. Увидит ли подписчик `toObservable` все значения?</summary>
+<details><summary>5. Увидит ли подписчик `toObservable` все значения?</summary>
 
 Нет.
 
@@ -163,7 +171,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>5. Где проявится ошибка потока?</summary>
+<details><summary>6. Где проявится ошибка потока?</summary>
 
 При чтении сигнала.
 
@@ -171,7 +179,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>6. Что требует `requireSync`?</summary>
+<details><summary>7. Что требует `requireSync`?</summary>
 
 Синхронной эмиссии.
 
@@ -179,7 +187,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>7. Что делает `abortSignal`?</summary>
+<details><summary>8. Что делает `abortSignal`?</summary>
 
 Сообщает об отмене загрузки.
 
@@ -187,7 +195,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>8. Чем `rxResource` отличается от `resource`?</summary>
+<details><summary>9. Чем `rxResource` отличается от `resource`?</summary>
 
 `stream` возвращает `Observable`.
 
@@ -195,7 +203,7 @@ dark dark subscriptions: 1
 
 </details>
 
-<details><summary>9. Где создавать общий сигнал из потока?</summary>
+<details><summary>10. Где создавать общий сигнал из потока?</summary>
 
 В сервисе.
 
@@ -214,6 +222,7 @@ dark dark subscriptions: 1
 
 ## Источники
 
+- [RxJS interop](https://angular.dev/ecosystem/rxjs-interop)
 - [Output interop](https://angular.dev/ecosystem/rxjs-interop/output-interop)
 - [takeUntilDestroyed](https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed)
 - [Resource](https://angular.dev/guide/signals/resource)

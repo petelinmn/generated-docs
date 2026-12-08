@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, operators, internals, backpressure]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Свои операторы и устройство: экспертная теория
@@ -195,7 +195,15 @@ global handler: bug in next
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как проще всего сделать свой оператор?</summary>
+<details><summary>1. Что такое оператор?</summary>
+
+Функция из `Observable` в `Observable`.
+
+→ [основы](basics.ru.md#оператор--функция)
+
+</details>
+
+<details><summary>2. Как проще всего сделать свой оператор?</summary>
 
 Собрать через `pipe`.
 
@@ -203,7 +211,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>2. Меняет ли `pipe` исходный поток?</summary>
+<details><summary>3. Меняет ли `pipe` исходный поток?</summary>
 
 Нет.
 
@@ -211,7 +219,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>3. Что нужно передать из источника?</summary>
+<details><summary>4. Что нужно передать из источника?</summary>
 
 `next`, `error`, `complete`.
 
@@ -219,7 +227,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>4. Где хранить состояние?</summary>
+<details><summary>5. Где хранить состояние?</summary>
 
 Внутри функции подписки или `defer`.
 
@@ -227,7 +235,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>5. Когда вызывается teardown?</summary>
+<details><summary>6. Когда вызывается teardown?</summary>
 
 При отписке, ошибке и завершении.
 
@@ -235,7 +243,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>6. Что после `complete`?</summary>
+<details><summary>7. Что после `complete`?</summary>
 
 Ничего.
 
@@ -243,7 +251,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>7. В каком порядке подписываются операторы?</summary>
+<details><summary>8. В каком порядке подписываются операторы?</summary>
 
 Снизу вверх.
 
@@ -251,7 +259,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>8. Есть ли в RxJS backpressure?</summary>
+<details><summary>9. Есть ли в RxJS backpressure?</summary>
 
 Встроенного нет; регулируют операторами.
 
@@ -259,7 +267,7 @@ global handler: bug in next
 
 </details>
 
-<details><summary>9. Куда уходит ошибка без обработчика?</summary>
+<details><summary>10. Куда уходит ошибка без обработчика?</summary>
 
 В `config.onUnhandledError` или перевыбрасывается.
 
@@ -277,5 +285,6 @@ global handler: bug in next
 
 ## Источники
 
+- [Операторы](https://rxjs.dev/guide/operators)
 - [Observable](https://rxjs.dev/guide/observable)
 - [config](https://rxjs.dev/api/index/const/config)

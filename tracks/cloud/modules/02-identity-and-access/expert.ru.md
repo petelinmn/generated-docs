@@ -9,7 +9,7 @@ part: 1
 tags: [identity, rbac, entra-id, managed-identity, workload-identity]
 versions: "Azure RBAC; Azure.Identity 1.21.0; Azure.Storage.Blobs 12.30.2; Azure.Security.KeyVault.Secrets 4.12.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Идентичность и доступ: экспертная теория
@@ -56,7 +56,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Из чего состоит назначение роли?</summary>
+<details><summary>1. Чем аутентификация отличается от авторизации?</summary>
+
+Кто это и что ему можно.
+
+→ [основы](basics.ru.md#субъекты)
+
+</details>
+
+<details><summary>2. Из чего состоит назначение роли?</summary>
 
 Субъект, определение роли, область.
 
@@ -64,7 +72,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Чем `Contributor` отличается от `Owner`?</summary>
+<details><summary>3. Чем `Contributor` отличается от `Owner`?</summary>
 
 Не может назначать роли.
 
@@ -72,7 +80,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Когда нужна user-assigned identity?</summary>
+<details><summary>4. Когда нужна user-assigned identity?</summary>
 
 Когда идентичность разделяется или должна пережить ресурс.
 
@@ -80,7 +88,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Почему не `DefaultAzureCredential` в production?</summary>
+<details><summary>5. Почему не `DefaultAzureCredential` в production?</summary>
 
 Непредсказуемость и лишние попытки.
 
@@ -88,7 +96,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Откуда `401` в начале работы с Key Vault?</summary>
+<details><summary>6. Откуда `401` в начале работы с Key Vault?</summary>
 
 Это challenge: клиент узнаёт, какой токен нужен.
 
@@ -96,7 +104,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Является ли `NotActions` запретом?</summary>
+<details><summary>7. Является ли `NotActions` запретом?</summary>
 
 Нет, другая роль может разрешить.
 
@@ -104,7 +112,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Может ли `Contributor` читать блобы через Entra ID?</summary>
+<details><summary>8. Может ли `Contributor` читать блобы через Entra ID?</summary>
 
 Нет, нужна роль с `DataActions`.
 
@@ -112,7 +120,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Что заменяет workload identity federation?</summary>
+<details><summary>9. Что заменяет workload identity federation?</summary>
 
 Секреты и сертификаты внешней нагрузки.
 
@@ -120,7 +128,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Почему роли назначают группам?</summary>
+<details><summary>10. Почему роли назначают группам?</summary>
 
 Удобство и предел числа назначений.
 
@@ -128,7 +136,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>10. Чем плох ключ учётной записи хранения?</summary>
+<details><summary>11. Чем плох ключ учётной записи хранения?</summary>
 
 Полный доступ без привязки к идентичности.
 
@@ -146,6 +154,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Azure RBAC overview](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview)
 - [Role definitions](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions)
 - [Privileged built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged)
 - [RBAC limits](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshoot-limits)

@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, filtering, transformation]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Базовые операторы: базовая теория
@@ -163,6 +163,7 @@ error: cannot handle 2
 
 ## Источники
 
+- [Operators guide](https://rxjs.dev/guide/operators)
 - [scan](https://rxjs.dev/api/operators/scan)
 - [takeUntil](https://rxjs.dev/api/operators/takeUntil)
 - [distinctUntilChanged](https://rxjs.dev/api/operators/distinctUntilChanged)

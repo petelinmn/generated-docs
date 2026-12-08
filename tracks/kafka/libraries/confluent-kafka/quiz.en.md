@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, python, confluent-kafka, librdkafka, client-library]
 versions: "Apache Kafka 4.3.1; confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: confluent-kafka
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What happens to a script with no final `flush`?
+## 1. 🟢 When do delivery callbacks run?
 
-- A) The broker drains the queue
-- B) Queued messages may be lost
-- C) Everything is surely sent
-- D) An exception is raised
+- A) At garbage collection
+- B) During `poll` or `flush`
+- C) On their own thread
+- D) Immediately inside `produce`
 
 <details><summary>Answer</summary>
 
-**B.** The queue lives in the process.
+**B.** The client does not call Python code by itself.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Which key is mandatory for a subscribing consumer?
+## 2. 🟢 What happens to a script with no final `flush`?
 
-- A) `transactional.id`
-- B) `linger.ms`
-- C) `group.id`
-- D) `client.id`
+- A) An exception is raised
+- B) The broker drains the queue
+- C) Queued messages may be lost
+- D) Everything is surely sent
 
 <details><summary>Answer</summary>
 
-**C.** Subscription works through a group.
+**C.** The queue lives in the process.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Is idempotence on by default in librdkafka?
+## 3. 🟢 Which key is mandatory for a subscribing consumer?
 
-- A) Yes
-- B) Only with `acks=0`
-- C) Only with `subscribe`
-- D) No
-
-<details><summary>Answer</summary>
-
-**D.** Enable `enable.idempotence`.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 4. 🟡 What to do on `BufferError`?
-
-- A) Call `poll` and retry
-- B) Recreate the producer
-- C) Ignore it
-- D) Add partitions
-
-<details><summary>Answer</summary>
-
-**A.** Serving callbacks frees space.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 After `commit(message=msg)` with `msg.offset()==9` the group holds:
-
-- A) 0
-- B) 10
-- C) 9
-- D) 8
-
-<details><summary>Answer</summary>
-
-**B.** The next offset is stored.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 Where to commit processed work on rebalance?
-
-- A) After `close`
-- B) It is impossible
-- C) In `on_revoke`
-- D) In `on_assign`
-
-<details><summary>Answer</summary>
-
-**C.** The partition is still yours.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🟡 Why is auto-commit bad for at-least-once?
-
-- A) It always duplicates
-- B) It disables the group
-- C) It halves `poll` speed
-- D) It may commit unprocessed work
-
-<details><summary>Answer</summary>
-
-**D.** The position is stored on delivery to the app.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 Java and Python write keyed records to one topic. What to set?
-
-- A) `partitioner=murmur2_random`
-- B) `acks=1`
-- C) `linger.ms=0`
+- A) `client.id`
+- B) `transactional.id`
+- C) `linger.ms`
 - D) `group.id`
 
 <details><summary>Answer</summary>
 
-**A.** Otherwise keys diverge.
+**D.** Subscription works through a group.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟢 Is idempotence on by default in librdkafka?
+
+- A) No
+- B) Yes
+- C) Only with `acks=0`
+- D) Only with `subscribe`
+
+<details><summary>Answer</summary>
+
+**A.** Enable `enable.idempotence`.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 What to do on `BufferError`?
+
+- A) Add partitions
+- B) Call `poll` and retry
+- C) Recreate the producer
+- D) Ignore it
+
+<details><summary>Answer</summary>
+
+**B.** Serving callbacks frees space.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 After `commit(message=msg)` with `msg.offset()==9` the group holds:
+
+- A) 8
+- B) 0
+- C) 10
+- D) 9
+
+<details><summary>Answer</summary>
+
+**C.** The next offset is stored.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 Where to commit processed work on rebalance?
+
+- A) In `on_assign`
+- B) After `close`
+- C) It is impossible
+- D) In `on_revoke`
+
+<details><summary>Answer</summary>
+
+**D.** The partition is still yours.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 Why is auto-commit bad for at-least-once?
+
+- A) It may commit unprocessed work
+- B) It always duplicates
+- C) It disables the group
+- D) It halves `poll` speed
+
+<details><summary>Answer</summary>
+
+**A.** The position is stored on delivery to the app.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 Java and Python write keyed records to one topic. What to set?
+
+- A) `group.id`
+- B) `partitioner=murmur2_random`
+- C) `acks=1`
+- D) `linger.ms=0`
+
+<details><summary>Answer</summary>
+
+**B.** Otherwise keys diverge.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What does `read_committed` see after an abort?
+## 10. 🔴 What does `read_committed` see after an abort?
 
-- A) An error
-- B) Not the aborted records
-- C) All records
-- D) An empty topic forever
+- A) An empty topic forever
+- B) An error
+- C) Not the aborted records
+- D) All records
 
 <details><summary>Answer</summary>
 
-**B.** Aborted data is filtered.
+**C.** Aborted data is filtered.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Processing one message takes 10 minutes. The risk?
+## 11. 🔴 Processing one message takes 10 minutes. The risk?
 
-- A) The broker loses offsets
-- B) None
-- C) Removal from the group by `max.poll.interval.ms`
-- D) Topic deletion
+- A) Topic deletion
+- B) The broker loses offsets
+- C) None
+- D) Removal from the group by `max.poll.interval.ms`
 
 <details><summary>Answer</summary>
 
-**C.** Raise the interval or offload processing.
+**D.** Raise the interval or offload processing.
 → [Expert theory](expert.en.md)
 
 </details>

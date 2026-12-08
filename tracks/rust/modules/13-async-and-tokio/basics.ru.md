@@ -9,7 +9,7 @@ part: 2
 tags: [rust, async-await, tokio, cancellation]
 versions: "Rust 1.100; edition 2024; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Async и Tokio: базовая теория
@@ -170,6 +170,7 @@ $ cargo run -q
 
 ## Источники
 
+- [The Book: async and await](https://doc.rust-lang.org/book/ch17-00-async-await.html)
 - [Async Book](https://rust-lang.github.io/async-book/)
 - [std::future::Future](https://doc.rust-lang.org/std/future/trait.Future.html)
 - [Tokio tutorial](https://tokio.rs/tokio/tutorial)

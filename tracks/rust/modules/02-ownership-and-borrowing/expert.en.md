@@ -9,7 +9,7 @@ part: 1
 tags: [rust, ownership, borrowing, references, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Ownership and borrowing: expert
@@ -71,7 +71,15 @@ When you pass a `&mut` to a function the compiler reborrows it, so the original 
 
 ## Interview questions
 
-<details><summary>1. When is a value freed?</summary>
+<details><summary>1. What does assigning a `String` do?</summary>
+
+Moves ownership.
+
+→ [basics](basics.en.md#moves-and-copies)
+
+</details>
+
+<details><summary>2. When is a value freed?</summary>
 
 When its owner goes out of scope.
 
@@ -79,7 +87,7 @@ When its owner goes out of scope.
 
 </details>
 
-<details><summary>2. How many `&mut` at once?</summary>
+<details><summary>3. How many `&mut` at once?</summary>
 
 One, with no `&` alongside.
 
@@ -87,7 +95,7 @@ One, with no `&` alongside.
 
 </details>
 
-<details><summary>3. Why not `push` while holding an element reference?</summary>
+<details><summary>4. Why not `push` while holding an element reference?</summary>
 
 The vector may reallocate.
 
@@ -95,7 +103,7 @@ The vector may reallocate.
 
 </details>
 
-<details><summary>4. What does a slice hold?</summary>
+<details><summary>5. What does a slice hold?</summary>
 
 An address and a length.
 
@@ -103,7 +111,7 @@ An address and a length.
 
 </details>
 
-<details><summary>5. How to get two `&mut` into an array?</summary>
+<details><summary>6. How to get two `&mut` into an array?</summary>
 
 `split_at_mut`.
 
@@ -111,7 +119,7 @@ An address and a length.
 
 </details>
 
-<details><summary>6. What does `Option::take` do?</summary>
+<details><summary>7. What does `Option::take` do?</summary>
 
 Takes the value, leaving `None`.
 
@@ -119,7 +127,7 @@ Takes the value, leaving `None`.
 
 </details>
 
-<details><summary>7. Can a struct be used after moving a field out?</summary>
+<details><summary>8. Can a struct be used after moving a field out?</summary>
 
 Other fields yes, the whole no.
 
@@ -127,7 +135,7 @@ Other fields yes, the whole no.
 
 </details>
 
-<details><summary>8. Is `&mut T` `Copy`?</summary>
+<details><summary>9. Is `&mut T` `Copy`?</summary>
 
 No.
 
@@ -135,7 +143,7 @@ No.
 
 </details>
 
-<details><summary>9. Does Rust guarantee no leaks?</summary>
+<details><summary>10. Does Rust guarantee no leaks?</summary>
 
 No.
 
@@ -153,6 +161,7 @@ No.
 
 ## Sources
 
+- [The Book: ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
 - [Reference: destructors](https://doc.rust-lang.org/reference/destructors.html)
 - [std::marker::Copy](https://doc.rust-lang.org/std/marker/trait.Copy.html)
 - [std::mem](https://doc.rust-lang.org/std/mem/index.html)

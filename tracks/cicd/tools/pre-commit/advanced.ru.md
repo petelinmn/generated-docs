@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, pre-commit, git-hooks, linting, quality-gates]
 versions: "pre-commit 4.7.0, pre-commit-hooks 6.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # pre-commit: продвинутая теория
@@ -162,5 +162,6 @@ conventional commit message..............................................Passed
 
 ## Источники
 
+- [pre-commit documentation](https://pre-commit.com/)
 - [pre-commit-hooks](https://github.com/pre-commit/pre-commit-hooks/blob/v6.0.0/README.md)
 - [Git hooks](https://git-scm.com/docs/githooks)

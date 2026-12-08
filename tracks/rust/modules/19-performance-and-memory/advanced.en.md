@@ -9,7 +9,7 @@ part: 3
 tags: [rust, performance, memory-layout, profiling, allocations]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 19 · Performance and memory: advanced
@@ -197,6 +197,7 @@ The output goes to `target/dist`. Profile settings are read only from the worksp
 
 ## Sources
 
+- [Cargo: profiles](https://doc.rust-lang.org/cargo/reference/profiles.html)
 - [Reference: type layout](https://doc.rust-lang.org/reference/type-layout.html)
 - [std::hint::black_box](https://doc.rust-lang.org/std/hint/fn.black_box.html)
 - [std::alloc::GlobalAlloc](https://doc.rust-lang.org/std/alloc/trait.GlobalAlloc.html)

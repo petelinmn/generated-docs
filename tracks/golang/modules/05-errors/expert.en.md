@@ -9,7 +9,7 @@ part: 1
 tags: [golang, error-handling, wrapping, panic, recover]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Errors: expert
@@ -83,7 +83,15 @@ At a system boundary (HTTP, gRPC) translate internal errors into response codes 
 
 ## Interview questions
 
-<details><summary>1. Why `%w`?</summary>
+<details><summary>1. What is `error`?</summary>
+
+An interface with `Error() string`.
+
+→ [basics](basics.en.md#errors-as-values)
+
+</details>
+
+<details><summary>2. Why `%w`?</summary>
 
 So the cause can be found.
 
@@ -91,7 +99,7 @@ So the cause can be found.
 
 </details>
 
-<details><summary>2. Why not `err == ErrNotFound`?</summary>
+<details><summary>3. Why not `err == ErrNotFound`?</summary>
 
 A wrapped error is a different value.
 
@@ -99,7 +107,7 @@ A wrapped error is a different value.
 
 </details>
 
-<details><summary>3. Why is `AsType` handier than `As`?</summary>
+<details><summary>4. Why is `AsType` handier than `As`?</summary>
 
 It returns the value and is type-checked.
 
@@ -107,7 +115,7 @@ It returns the value and is type-checked.
 
 </details>
 
-<details><summary>4. What does `errors.Join()` with no errors return?</summary>
+<details><summary>5. What does `errors.Join()` with no errors return?</summary>
 
 `nil`.
 
@@ -115,7 +123,7 @@ It returns the value and is type-checked.
 
 </details>
 
-<details><summary>5. When is a panic appropriate?</summary>
+<details><summary>6. When is a panic appropriate?</summary>
 
 A programming error or an impossible start-up.
 
@@ -123,7 +131,7 @@ A programming error or an impossible start-up.
 
 </details>
 
-<details><summary>6. Will `recover` in `main` catch a goroutine's panic?</summary>
+<details><summary>7. Will `recover` in `main` catch a goroutine's panic?</summary>
 
 No.
 
@@ -131,7 +139,7 @@ No.
 
 </details>
 
-<details><summary>7. When `%v` instead of `%w`?</summary>
+<details><summary>8. When `%v` instead of `%w`?</summary>
 
 To keep the cause out of your API.
 
@@ -139,7 +147,7 @@ To keep the cause out of your API.
 
 </details>
 
-<details><summary>8. What to send an HTTP client?</summary>
+<details><summary>9. What to send an HTTP client?</summary>
 
 A code and a safe message.
 
@@ -147,7 +155,7 @@ A code and a safe message.
 
 </details>
 
-<details><summary>9. Do deferred calls run on `os.Exit`?</summary>
+<details><summary>10. Do deferred calls run on `os.Exit`?</summary>
 
 No.
 
@@ -166,6 +174,7 @@ No.
 
 ## Sources
 
+- [errors package](https://pkg.go.dev/errors)
 - [Working with errors in Go 1.13](https://go.dev/blog/go1.13-errors)
 - [Error handling and Go](https://go.dev/blog/error-handling-and-go)
 - [Handling panics](https://go.dev/ref/spec#Handling_panics)

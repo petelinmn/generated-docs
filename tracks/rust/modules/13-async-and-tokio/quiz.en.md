@@ -9,7 +9,7 @@ part: 2
 tags: [rust, async-await, tokio, cancellation]
 versions: "Rust 1.100; edition 2024; tokio 1.54"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 13 · Async and Tokio
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Two 100 ms sleeps in `join!` take about:
+## 1. 🟢 A future is created but never awaited. What happens to its body?
 
-- A) 0 ms
-- B) 100 ms
-- C) 200 ms
-- D) 50 ms
+- A) Runs on another thread
+- B) Never runs
+- C) Runs at once
+- D) Runs at the end of `main`
 
 <details><summary>Answer</summary>
 
-**B.** The waits overlap.
+**B.** Futures are lazy.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 What does `handle.await` of `tokio::spawn` return?
+## 2. 🟢 Two 100 ms sleeps in `join!` take about:
 
-- A) `Option<T>`
-- B) `()`
-- C) `Result<T, JoinError>`
-- D) `T`
+- A) 50 ms
+- B) 0 ms
+- C) 100 ms
+- D) 200 ms
 
 <details><summary>Answer</summary>
 
-**C.** The task may have panicked or been cancelled.
+**C.** The waits overlap.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 A `timeout` fired. What happens to the inner future?
+## 3. 🟢 What does `handle.await` of `tokio::spawn` return?
 
-- A) It continues in the background
-- B) It is paused until the next `.await`
-- C) It panics
-- D) It is dropped
+- A) `T`
+- B) `Option<T>`
+- C) `()`
+- D) `Result<T, JoinError>`
 
 <details><summary>Answer</summary>
 
-**D.** Cancellation is a drop.
+**D.** The task may have panicked or been cancelled.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 A `timeout` fired. What happens to the inner future?
+
+- A) It is dropped
+- B) It continues in the background
+- C) It is paused until the next `.await`
+- D) It panics
+
+<details><summary>Answer</summary>
+
+**A.** Cancellation is a drop.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `drop(handle)` on a task:
+## 5. 🟡 `drop(handle)` on a task:
 
-- A) The task keeps running
-- B) The task is cancelled
-- C) A panic
-- D) `main` waits for it
+- A) `main` waits for it
+- B) The task keeps running
+- C) The task is cancelled
+- D) A panic
 
 <details><summary>Answer</summary>
 
-**A.** Cancelling needs `abort`.
+**B.** Cancelling needs `abort`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A long computation inside an async task should:
+## 6. 🟡 A long computation inside an async task should:
 
-- A) Get an `.await`
-- B) Move to `spawn_blocking` or a thread pool
-- C) Be wrapped in `async`
-- D) Run as it is
+- A) Run as it is
+- B) Get an `.await`
+- C) Move to `spawn_blocking` or a thread pool
+- D) Be wrapped in `async`
 
 <details><summary>Answer</summary>
 
-**B.** Otherwise other tasks wait.
+**C.** Otherwise other tasks wait.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What does a `watch` channel keep?
+## 7. 🟡 What does a `watch` channel keep?
 
-- A) The first value
-- B) Nothing
-- C) Only the latest value
-- D) All values
+- A) All values
+- B) The first value
+- C) Nothing
+- D) Only the latest value
 
 <details><summary>Answer</summary>
 
-**C.** It is for state, not events.
+**D.** It is for state, not events.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A future returns `Pending` without arranging a wake-up:
+## 8. 🔴 A future returns `Pending` without arranging a wake-up:
 
-- A) Is polled on a timer
-- B) Panics
-- C) Does not compile
-- D) May never be polled again
+- A) May never be polled again
+- B) Is polled on a timer
+- C) Panics
+- D) Does not compile
 
 <details><summary>Answer</summary>
 
-**D.** Waking is its duty.
+**A.** Waking is its duty.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 An `Rc` alive across `.await` inside `tokio::spawn`:
+## 9. 🔴 An `Rc` alive across `.await` inside `tokio::spawn`:
 
-- A) A compile error
-- B) A data race
-- C) A panic
-- D) Works
+- A) Works
+- B) A compile error
+- C) A data race
+- D) A panic
 
 <details><summary>Answer</summary>
 
-**A.** The future is not `Send`.
+**B.** The future is not `Send`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A `[u8; 1024]` buffer used after `.await`:
+## 10. 🔴 A `[u8; 1024]` buffer used after `.await`:
 
-- A) Is freed
-- B) Is stored inside the future
-- C) Stays on the thread stack
-- D) Is copied into a `static`
+- A) Is copied into a `static`
+- B) Is freed
+- C) Is stored inside the future
+- D) Stays on the thread stack
 
 <details><summary>Answer</summary>
 
-**B.** It is part of the machine state.
+**C.** It is part of the machine state.
 → [Expert theory](expert.en.md)
 
 </details>

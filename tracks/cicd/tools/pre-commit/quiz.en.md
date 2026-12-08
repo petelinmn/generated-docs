@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, pre-commit, git-hooks, linting, quality-gates]
 versions: "pre-commit 4.7.0, pre-commit-hooks 6.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: pre-commit
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Which files does a commit check?
+## 1. 🟢 Where is the configuration?
 
-- A) Ignored files
-- B) The staged ones
-- C) All files
-- D) Only new ones
+- A) `setup.cfg`
+- B) `.pre-commit-config.yaml`
+- C) `.git/config`
+- D) `.github/hooks.yml`
 
 <details><summary>Answer</summary>
 
-**B.** It is fast.
+**B.** A file in the repository root.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 What does `rev` set?
+## 2. 🟢 Which files does a commit check?
 
-- A) The project branch
-- B) The run number
-- C) The hook repository version
-- D) The Python version
+- A) Only new ones
+- B) Ignored files
+- C) The staged ones
+- D) All files
 
 <details><summary>Answer</summary>
 
-**C.** A tag or a hash.
+**C.** It is fast.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What to do after `files were modified by this hook`?
+## 3. 🟢 What does `rev` set?
 
-- A) Delete the hook
-- B) Reinstall
-- C) `git reset --hard`
-- D) Review, `git add`, retry
+- A) The Python version
+- B) The project branch
+- C) The run number
+- D) The hook repository version
 
 <details><summary>Answer</summary>
 
-**D.** The fixes are in the files.
+**D.** A tag or a hash.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 What does `language: fail` do?
+## 4. 🟢 What to do after `files were modified by this hook`?
 
-- A) Fails when files match
-- B) Always fails, even with no files
-- C) Runs tests
-- D) Disables the hook
+- A) Review, `git add`, retry
+- B) Delete the hook
+- C) Reinstall
+- D) `git reset --hard`
 
 <details><summary>Answer</summary>
 
-**A.** Handy for banning files.
+**A.** The fixes are in the files.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 What does `language: fail` do?
+
+- A) Disables the hook
+- B) Fails when files match
+- C) Always fails, even with no files
+- D) Runs tests
+
+<details><summary>Answer</summary>
+
+**B.** Handy for banning files.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 How to skip one hook?
+## 6. 🟡 How to skip one hook?
 
-- A) Only by removing it
-- B) `SKIP=id`
-- C) `--skip id`
-- D) `NOHOOK=id`
+- A) `NOHOOK=id`
+- B) Only by removing it
+- C) `SKIP=id`
+- D) `--skip id`
 
 <details><summary>Answer</summary>
 
-**B.** An environment variable.
+**C.** An environment variable.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What does a custom script receive?
+## 7. 🟡 What does a custom script receive?
 
-- A) Nothing
-- B) JSON
-- C) File names as arguments
-- D) A diff on stdin
+- A) A diff on stdin
+- B) Nothing
+- C) JSON
+- D) File names as arguments
 
 <details><summary>Answer</summary>
 
-**C.** Unless `pass_filenames` is off.
+**D.** Unless `pass_filenames` is off.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What does a commit message hook need?
+## 8. 🟡 What does a commit message hook need?
 
-- A) A plain `pre-commit install` only
-- B) A git server
-- C) `always_run`
-- D) `stages: [commit-msg]` and installing that type
+- A) `stages: [commit-msg]` and installing that type
+- B) A plain `pre-commit install` only
+- C) A git server
+- D) `always_run`
 
 <details><summary>Answer</summary>
 
-**D.** `default_install_hook_types` helps.
+**A.** `default_install_hook_types` helps.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Why repeat the checks in CI?
+## 9. 🔴 Why repeat the checks in CI?
 
-- A) A local hook can be skipped or not installed
-- B) CI is faster
-- C) Hooks fail on Linux
-- D) It is not needed
+- A) It is not needed
+- B) A local hook can be skipped or not installed
+- C) CI is faster
+- D) Hooks fail on Linux
 
 <details><summary>Answer</summary>
 
-**A.** Enforcement is server-side.
+**B.** Enforcement is server-side.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A secret was committed with `--no-verify`. What now?
+## 10. 🔴 A secret was committed with `--no-verify`. What now?
 
-- A) Nothing
-- B) Revoke the secret
-- C) Deleting the file is enough
-- D) Enable the hook
+- A) Enable the hook
+- B) Nothing
+- C) Revoke the secret
+- D) Deleting the file is enough
 
 <details><summary>Answer</summary>
 
-**B.** It stays in history.
+**C.** It stays in history.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 A new hook is added; old violations:
+## 11. 🔴 A new hook is added; old violations:
 
-- A) Break every commit
-- B) Are ignored forever
-- C) Show up only with `--all-files` or when a file changes
-- D) Fix themselves
+- A) Fix themselves
+- B) Break every commit
+- C) Are ignored forever
+- D) Show up only with `--all-files` or when a file changes
 
 <details><summary>Answer</summary>
 
-**C.** Changed files are checked.
+**D.** Changed files are checked.
 → [Expert theory](expert.en.md)
 
 </details>

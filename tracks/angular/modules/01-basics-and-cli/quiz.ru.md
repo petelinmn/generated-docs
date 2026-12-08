@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, cli, bootstrapping]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Квиз: 01 · Основы и CLI
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 Компонент `Badge` нужен в шаблоне `Card`. Что сделать?
+## 1. 🟢 Что запускает приложение?
 
-- A) Ничего
-- B) Добавить `Badge` в `imports` у `Card`
-- C) Только импортировать файл
-- D) Добавить в `providers`
+- A) `TestBed`
+- B) `bootstrapApplication`
+- C) `new App()`
+- D) `ng generate`
 
 <details><summary>Ответ</summary>
 
-**B.** Standalone-зависимости.
+**B.** Вызывается в `main.ts`.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 `{{ name() }}` — зачем скобки?
+## 2. 🟢 Компонент `Badge` нужен в шаблоне `Card`. Что сделать?
 
-- A) Синтаксис всех выражений
-- B) Для экранирования
-- C) Это чтение сигнала
-- D) Это вызов пайпа
+- A) Добавить в `providers`
+- B) Ничего
+- C) Добавить `Badge` в `imports` у `Card`
+- D) Только импортировать файл
 
 <details><summary>Ответ</summary>
 
-**C.** Сигнал — функция.
+**C.** Standalone-зависимости.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟢 Где лежат статические файлы, копируемые как есть?
+## 3. 🟢 `{{ name() }}` — зачем скобки?
 
-- A) `src/app/`
-- B) `dist/`
-- C) `node_modules/`
-- D) `public/`
+- A) Это вызов пайпа
+- B) Синтаксис всех выражений
+- C) Для экранирования
+- D) Это чтение сигнала
 
 <details><summary>Ответ</summary>
 
-**D.** Так настроено в `assets`.
+**D.** Сигнал — функция.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 4. 🟡 `ng generate pipe money` в версии 22 создаст:
+## 4. 🟢 Где лежат статические файлы, копируемые как есть?
 
-- A) `money-pipe.ts`
-- B) `money.pipe.ts`
-- C) `pipes/money.ts`
-- D) `money.component.ts`
+- A) `public/`
+- B) `src/app/`
+- C) `dist/`
+- D) `node_modules/`
 
 <details><summary>Ответ</summary>
 
-**A.** Стиль 2025.
+**A.** Так настроено в `assets`.
+→ [Базовая теория](basics.ru.md)
+
+</details>
+
+## 5. 🟡 `ng generate pipe money` в версии 22 создаст:
+
+- A) `money.component.ts`
+- B) `money-pipe.ts`
+- C) `money.pipe.ts`
+- D) `pipes/money.ts`
+
+<details><summary>Ответ</summary>
+
+**B.** Стиль 2025.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 5. 🟡 Что делает `--dry-run`?
+## 6. 🟡 Что делает `--dry-run`?
 
-- A) Откатывает
-- B) Показывает изменения без записи
-- C) Запускает тесты
-- D) Создаёт без тестов
+- A) Создаёт без тестов
+- B) Откатывает
+- C) Показывает изменения без записи
+- D) Запускает тесты
 
 <details><summary>Ответ</summary>
 
-**B.** Предпросмотр.
+**C.** Предпросмотр.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 6. 🟡 Тег незнакомого компонента в шаблоне:
+## 7. 🟡 Тег незнакомого компонента в шаблоне:
 
-- A) Ошибка только в production
-- B) Автоимпорт
-- C) Ошибка компиляции
-- D) Пустой элемент без сообщений
+- A) Пустой элемент без сообщений
+- B) Ошибка только в production
+- C) Автоимпорт
+- D) Ошибка компиляции
 
 <details><summary>Ответ</summary>
 
-**C.** Строгая проверка.
+**D.** Строгая проверка.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 7. 🔴 Какую конфигурацию по умолчанию использует `serve`?
+## 8. 🔴 Какую конфигурацию по умолчанию использует `serve`?
 
-- A) `production`
-- B) `test`
-- C) Никакую
-- D) `development`
+- A) `development`
+- B) `production`
+- C) `test`
+- D) Никакую
 
 <details><summary>Ответ</summary>
 
-**D.** Так в `angular.json`.
+**A.** Так в `angular.json`.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 Бюджет начального бандла в новом проекте (ошибка):
+## 9. 🔴 Бюджет начального бандла в новом проекте (ошибка):
 
-- A) 1 МБ
-- B) 500 кБ
-- C) 5 МБ
-- D) 100 кБ
+- A) 100 кБ
+- B) 1 МБ
+- C) 500 кБ
+- D) 5 МБ
 
 <details><summary>Ответ</summary>
 
-**A.** 500 кБ — предупреждение.
+**B.** 500 кБ — предупреждение.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 Где объявляли компоненты в старых проектах?
+## 10. 🔴 Где объявляли компоненты в старых проектах?
 
-- A) В `index.html`
-- B) В `NgModule`
-- C) В `main.ts`
-- D) В `angular.json`
+- A) В `angular.json`
+- B) В `index.html`
+- C) В `NgModule`
+- D) В `main.ts`
 
 <details><summary>Ответ</summary>
 
-**B.** До standalone.
+**C.** До standalone.
 → [Экспертная теория](expert.ru.md)
 
 </details>

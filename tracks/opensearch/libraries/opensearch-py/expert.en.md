@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, python, opensearch-py, bulk, client-library]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # opensearch-py: expert
@@ -114,7 +114,15 @@ asyncio.run(main())
 
 ## Interview questions
 
-<details><summary>1. Why is a just-written document not found?</summary>
+<details><summary>1. How many clients to create?</summary>
+
+One per application.
+
+→ [basics](basics.en.md#connecting)
+
+</details>
+
+<details><summary>2. Why is a just-written document not found?</summary>
 
 No refresh has happened yet.
 
@@ -122,7 +130,7 @@ No refresh has happened yet.
 
 </details>
 
-<details><summary>2. Base class of HTTP errors?</summary>
+<details><summary>3. Base class of HTTP errors?</summary>
 
 `TransportError`.
 
@@ -130,7 +138,7 @@ No refresh has happened yet.
 
 </details>
 
-<details><summary>3. Default `helpers.bulk` batch size?</summary>
+<details><summary>4. Default `helpers.bulk` batch size?</summary>
 
 500 documents.
 
@@ -138,7 +146,7 @@ No refresh has happened yet.
 
 </details>
 
-<details><summary>4. Are successful documents rolled back on `BulkIndexError`?</summary>
+<details><summary>5. Are successful documents rolled back on `BulkIndexError`?</summary>
 
 No.
 
@@ -146,7 +154,7 @@ No.
 
 </details>
 
-<details><summary>5. Why does `parallel_bulk` "do nothing"?</summary>
+<details><summary>6. Why does `parallel_bulk` "do nothing"?</summary>
 
 The result is not consumed.
 
@@ -154,7 +162,7 @@ The result is not consumed.
 
 </details>
 
-<details><summary>6. Why a PIT over scroll for paging?</summary>
+<details><summary>7. Why a PIT over scroll for paging?</summary>
 
 A consistent view not tied to one query.
 
@@ -162,7 +170,7 @@ A consistent view not tied to one query.
 
 </details>
 
-<details><summary>7. Is a timeout retried by default?</summary>
+<details><summary>8. Is a timeout retried by default?</summary>
 
 No.
 
@@ -170,7 +178,7 @@ No.
 
 </details>
 
-<details><summary>8. How to see the DSL's JSON?</summary>
+<details><summary>9. How to see the DSL's JSON?</summary>
 
 `to_dict()`.
 
@@ -178,7 +186,7 @@ No.
 
 </details>
 
-<details><summary>9. What does `AsyncOpenSearch` need?</summary>
+<details><summary>10. What does `AsyncOpenSearch` need?</summary>
 
 The `async` extra with aiohttp.
 
@@ -186,7 +194,7 @@ The `async` extra with aiohttp.
 
 </details>
 
-<details><summary>10. When not to enable sniffing?</summary>
+<details><summary>11. When not to enable sniffing?</summary>
 
 Behind a load balancer or proxy.
 
@@ -206,5 +214,6 @@ Behind a load balancer or proxy.
 
 ## Sources
 
+- [opensearch-py user guide](https://github.com/opensearch-project/opensearch-py/blob/main/USER_GUIDE.md)
 - [Python client](https://docs.opensearch.org/latest/clients/python-low-level/)
 - [Point in Time](https://docs.opensearch.org/latest/search-plugins/searching-data/point-in-time/)

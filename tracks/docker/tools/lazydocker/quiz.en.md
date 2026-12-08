@@ -9,7 +9,7 @@ part: 2
 tags: [docker, lazydocker, tui, docker-compose, troubleshooting]
 versions: "lazydocker 0.25.2 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: lazydocker
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Which panel is on key `4`?
+## 1. 🟢 What is lazydocker?
 
-- A) Services
-- B) Images
-- C) Volumes
-- D) Networks
+- A) A linter
+- B) A terminal UI over Docker
+- C) A Docker Engine replacement
+- D) Registry
 
 <details><summary>Answer</summary>
 
-**B.** Project, services, containers, images.
+**B.** It talks to the same daemon.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The `m` key on a container:
+## 2. 🟢 Which panel is on key `4`?
 
-- A) Move
-- B) Removal menu
-- C) Logs
-- D) Memory
+- A) Networks
+- B) Services
+- C) Images
+- D) Volumes
 
 <details><summary>Answer</summary>
 
-**C.** It shows logs.
+**C.** Project, services, containers, images.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 How to filter a list?
+## 3. 🟢 The `m` key on a container:
 
-- A) `?`
-- B) `f`
-- C) `Tab`
-- D) `/`
+- A) Memory
+- B) Move
+- C) Removal menu
+- D) Logs
 
 <details><summary>Answer</summary>
 
-**D.** Like a search.
+**D.** It shows logs.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 Where do custom commands live?
+## 4. 🟢 How to filter a list?
 
-- A) `customCommands` in `config.yml`
-- B) In `compose.yaml`
-- C) In the `Dockerfile`
-- D) In `PATH`
+- A) `/`
+- B) `?`
+- C) `f`
+- D) `Tab`
 
 <details><summary>Answer</summary>
 
-**A.** Run with `c`.
+**A.** Like a search.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Where do custom commands live?
+
+- A) In `PATH`
+- B) `customCommands` in `config.yml`
+- C) In `compose.yaml`
+- D) In the `Dockerfile`
+
+<details><summary>Answer</summary>
+
+**B.** Run with `c`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `docker compose down` without `-v`:
+## 6. 🟡 `docker compose down` without `-v`:
 
-- A) Only stops
-- B) Keeps volumes
-- C) Removes volumes
-- D) Removes images
+- A) Removes images
+- B) Only stops
+- C) Keeps volumes
+- D) Removes volumes
 
 <details><summary>Answer</summary>
 
-**B.** Data survives.
+**C.** Data survives.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 A stopped container after `stop`:
+## 7. 🟡 A stopped container after `stop`:
 
-- A) Keeps running
-- B) Became an image
-- C) Exists, shown with `-a`
-- D) Is removed
+- A) Is removed
+- B) Keeps running
+- C) Became an image
+- D) Exists, shown with `-a`
 
 <details><summary>Answer</summary>
 
-**C.** Removal is separate.
+**D.** Removal is separate.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 What is risky about prune from the UI?
+## 8. 🔴 What is risky about prune from the UI?
 
-- A) It removes Docker
-- B) Nothing
-- C) Only the current project
-- D) It affects all unused objects
+- A) It affects all unused objects
+- B) It removes Docker
+- C) Nothing
+- D) Only the current project
 
 <details><summary>Answer</summary>
 
-**D.** It is not scoped to the project.
+**A.** It is not scoped to the project.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 What does `volume prune` without `-a` remove?
+## 9. 🔴 What does `volume prune` without `-a` remove?
 
-- A) Only unused anonymous volumes
-- B) All volumes
-- C) Only named ones
-- D) Volumes in use
+- A) Volumes in use
+- B) Only unused anonymous volumes
+- C) All volumes
+- D) Only named ones
 
 <details><summary>Answer</summary>
 
-**A.** Named ones need `-a`.
+**B.** Named ones need `-a`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Running lazydocker in a container requires:
+## 10. 🔴 Running lazydocker in a container requires:
 
-- A) A separate daemon
-- B) The Docker socket
-- C) Only host networking
-- D) Nothing
+- A) Nothing
+- B) A separate daemon
+- C) The Docker socket
+- D) Only host networking
 
 <details><summary>Answer</summary>
 
-**B.** That grants broad power.
+**C.** That grants broad power.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Which of these notifies Angular?
+## 1. 🟢 `this.title = 'x'` inside `setTimeout` in a zoneless app:
 
-- A) A manual `addEventListener`
-- B) `count.set(1)` on a signal in the template
-- C) `this.n++` in a promise
-- D) `list.push(x)`
+- A) It updates after a second
+- B) The screen does not update
+- C) It updates at once
+- D) There is an error
 
 <details><summary>Answer</summary>
 
-**B.** Signals are tracked.
+**B.** No notification.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The default component strategy in Angular 22:
+## 2. 🟢 Which of these notifies Angular?
 
-- A) Manual
-- B) Always
-- C) OnPush
-- D) Eager
+- A) `list.push(x)`
+- B) A manual `addEventListener`
+- C) `count.set(1)` on a signal in the template
+- D) `this.n++` in a promise
 
 <details><summary>Answer</summary>
 
-**C.** Changed in this version.
+**C.** Signals are tracked.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `user().name = 'B'` where `user` feeds a child input. Result:
+## 3. 🟢 The default component strategy in Angular 22:
 
-- A) It updates
-- B) A compile error
-- C) It is recreated
-- D) The child is not updated
+- A) Eager
+- B) Manual
+- C) Always
+- D) OnPush
 
 <details><summary>Answer</summary>
 
-**D.** Same reference.
+**D.** Changed in this version.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `user().name = 'B'` where `user` feeds a child input. Result:
+
+- A) The child is not updated
+- B) It updates
+- C) A compile error
+- D) It is recreated
+
+<details><summary>Answer</summary>
+
+**A.** Same reference.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 Only one of two siblings reads a signal. After `set` the template that runs:
+## 5. 🟡 Only one of two siblings reads a signal. After `set` the template that runs:
 
-- A) Only the reader's
-- B) Both
-- C) The whole tree's
-- D) None
+- A) None
+- B) Only the reader's
+- C) Both
+- D) The whole tree's
 
 <details><summary>Answer</summary>
 
-**A.** Readers are refreshed.
+**B.** Readers are refreshed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Right after `items.set(...)` the number of `li` in the DOM:
+## 6. 🟡 Right after `items.set(...)` the number of `li` in the DOM:
 
-- A) Undefined
-- B) The old one
-- C) The new one
-- D) Zero
+- A) Zero
+- B) Undefined
+- C) The old one
+- D) The new one
 
 <details><summary>Answer</summary>
 
-**B.** The DOM changes at the check.
+**C.** The DOM changes at the check.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Why `markForCheck`?
+## 7. 🟡 Why `markForCheck`?
 
-- A) To reset a cache
-- B) To enable zone.js
-- C) To report a plain field change
-- D) To redraw immediately
+- A) To redraw immediately
+- B) To reset a cache
+- C) To enable zone.js
+- D) To report a plain field change
 
 <details><summary>Answer</summary>
 
-**C.** It marks; the check comes later.
+**D.** It marks; the check comes later.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A signal changes in a component after `cdr.detach()`:
+## 8. 🔴 A signal changes in a component after `cdr.detach()`:
 
-- A) It updates as usual
-- B) An error
-- C) The component is destroyed
-- D) No update until a manual check
+- A) No update until a manual check
+- B) It updates as usual
+- C) An error
+- D) The component is destroyed
 
 <details><summary>Answer</summary>
 
-**D.** The view is out of the tree.
+**A.** The view is out of the tree.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 A getter returns a new number each time in an `Eager` component. In dev mode:
+## 9. 🔴 A getter returns a new number each time in an `Eager` component. In dev mode:
 
-- A) NG0100
-- B) Endless rendering without an error
-- C) Nothing
-- D) NG0950
+- A) NG0950
+- B) NG0100
+- C) Endless rendering without an error
+- D) Nothing
 
 <details><summary>Answer</summary>
 
-**A.** The second pass found a difference.
+**B.** The second pass found a difference.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What happens to `NgZone.onStable` without zone.js?
+## 10. 🔴 What happens to `NgZone.onStable` without zone.js?
 
-- A) Works as before
-- B) It never emits
-- C) Emits after each check
-- D) Throws
+- A) Throws
+- B) Works as before
+- C) It never emits
+- D) Emits after each check
 
 <details><summary>Answer</summary>
 
-**B.** Use `afterNextRender`.
+**C.** Use `afterNextRender`.
 → [Expert theory](expert.en.md)
 
 </details>

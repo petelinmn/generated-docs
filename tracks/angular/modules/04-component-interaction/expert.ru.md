@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, inputs-outputs, content-projection]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Взаимодействие компонентов: экспертная теория
@@ -184,7 +184,15 @@ Hello, Ann
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда обнаружится пропущенный обязательный вход?</summary>
+<details><summary>1. Можно ли записать в `input`?</summary>
+
+Нет.
+
+→ [основы](basics.ru.md#входы)
+
+</details>
+
+<details><summary>2. Когда обнаружится пропущенный обязательный вход?</summary>
 
 При компиляции.
 
@@ -192,7 +200,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>2. Что приходит в `$event` выхода?</summary>
+<details><summary>3. Что приходит в `$event` выхода?</summary>
 
 Аргумент `emit`.
 
@@ -200,7 +208,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>3. Когда виден запасной контент `ng-content`?</summary>
+<details><summary>4. Когда виден запасной контент `ng-content`?</summary>
 
 Когда слот пуст.
 
@@ -208,7 +216,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>4. Что раньше: `ngOnChanges` или `ngOnInit`?</summary>
+<details><summary>5. Что раньше: `ngOnChanges` или `ngOnInit`?</summary>
 
 `ngOnChanges`.
 
@@ -216,7 +224,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>5. Какой выход создаёт `model` с именем `x`?</summary>
+<details><summary>6. Какой выход создаёт `model` с именем `x`?</summary>
 
 `xChange`.
 
@@ -224,7 +232,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>6. Видит ли `contentChildren` вложенных по умолчанию?</summary>
+<details><summary>7. Видит ли `contentChildren` вложенных по умолчанию?</summary>
 
 Нет.
 
@@ -232,7 +240,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>7. Где впервые доступны входы?</summary>
+<details><summary>8. Где впервые доступны входы?</summary>
 
 В `ngOnInit`.
 
@@ -240,7 +248,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>8. Создаётся ли скрытый спроецированный компонент?</summary>
+<details><summary>9. Создаётся ли скрытый спроецированный компонент?</summary>
 
 Да.
 
@@ -248,7 +256,7 @@ Hello, Ann
 
 </details>
 
-<details><summary>9. Всплывает ли `output`?</summary>
+<details><summary>10. Всплывает ли `output`?</summary>
 
 Нет.
 
@@ -266,6 +274,7 @@ Hello, Ann
 
 ## Источники
 
+- [Inputs](https://angular.dev/guide/components/inputs)
 - [Outputs](https://angular.dev/guide/components/outputs)
 - [Content projection](https://angular.dev/guide/components/content-projection)
 - [Queries](https://angular.dev/guide/components/queries)

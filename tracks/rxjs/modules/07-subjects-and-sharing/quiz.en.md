@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, subject, multicasting, sharereplay]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 07 · Subjects and sharing
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `new BehaviorSubject('a')`, then subscribing gives:
+## 1. 🟢 A subscriber joins a `Subject` after `next(1)`. It gets:
 
-- A) `a` after `complete`
-- B) `a` immediately
-- C) Nothing
-- D) `undefined`
+- A) All past values
+- B) Only future values
+- C) Value 1
+- D) An error
 
 <details><summary>Answer</summary>
 
-**B.** It emits the current value.
+**B.** A `Subject` stores nothing.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `AsyncSubject` emits:
+## 2. 🟢 `new BehaviorSubject('a')`, then subscribing gives:
 
-- A) The first value
-- B) The last two
-- C) The last value on completion
-- D) Each value with a delay
+- A) `undefined`
+- B) `a` after `complete`
+- C) `a` immediately
+- D) Nothing
 
 <details><summary>Answer</summary>
 
-**C.** Only on `complete`.
+**C.** It emits the current value.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 Two subscribers of an unshared `http$`:
+## 3. 🟢 `AsyncSubject` emits:
 
-- A) One request
-- B) An error
-- C) The second gets a cache
-- D) Two requests
-
-<details><summary>Answer</summary>
-
-**D.** A cold source.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 4. 🟡 `shareReplay(1)` over `interval`, everyone unsubscribed:
-
-- A) The interval keeps running
-- B) It stops
-- C) It completes
-- D) It errors
+- A) Each value with a delay
+- B) The first value
+- C) The last two
+- D) The last value on completion
 
 <details><summary>Answer</summary>
 
-**A.** `refCount` defaults to `false`.
-→ [Advanced theory](advanced.en.md)
+**D.** Only on `complete`.
+→ [Basic theory](basics.en.md)
 
 </details>
 
-## 5. 🟡 How to wait briefly before disconnecting the source?
+## 4. 🟡 Two subscribers of an unshared `http$`:
 
-- A) `bufferSize: ms`
-- B) `resetOnRefCountZero: () => timer(ms)`
-- C) `delay(ms)`
-- D) `debounceTime(ms)`
-
-<details><summary>Answer</summary>
-
-**B.** A delayed reset.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 The shared source errored and someone subscribes again:
-
-- A) Nothing arrives
-- B) It throws
-- C) The source restarts
-- D) The same cached error
-
-<details><summary>Answer</summary>
-
-**C.** `resetOnError: true`.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🔴 `of(1,2).pipe(share())` with two subscriptions in a row:
-
-- A) The second gets nothing
-- B) The second gets 2
+- A) Two requests
+- B) One request
 - C) An error
-- D) The source runs twice
+- D) The second gets a cache
 
 <details><summary>Answer</summary>
 
-**D.** Reset on `complete`.
+**A.** A cold source.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 5. 🟡 `shareReplay(1)` over `interval`, everyone unsubscribed:
+
+- A) It errors
+- B) The interval keeps running
+- C) It stops
+- D) It completes
+
+<details><summary>Answer</summary>
+
+**B.** `refCount` defaults to `false`.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 How to wait briefly before disconnecting the source?
+
+- A) `debounceTime(ms)`
+- B) `bufferSize: ms`
+- C) `resetOnRefCountZero: () => timer(ms)`
+- D) `delay(ms)`
+
+<details><summary>Answer</summary>
+
+**C.** A delayed reset.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 The shared source errored and someone subscribes again:
+
+- A) The same cached error
+- B) Nothing arrives
+- C) It throws
+- D) The source restarts
+
+<details><summary>Answer</summary>
+
+**D.** `resetOnError: true`.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🔴 `of(1,2).pipe(share())` with two subscriptions in a row:
+
+- A) The source runs twice
+- B) The second gets nothing
+- C) The second gets 2
+- D) An error
+
+<details><summary>Answer</summary>
+
+**A.** Reset on `complete`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `next` after calling `unsubscribe()` on the `Subject` itself:
+## 9. 🔴 `next` after calling `unsubscribe()` on the `Subject` itself:
 
-- A) Throws `ObjectUnsubscribedError`
-- B) Is ignored
-- C) Reopens it
-- D) Emits `complete`
+- A) Emits `complete`
+- B) Throws `ObjectUnsubscribedError`
+- C) Is ignored
+- D) Reopens it
 
 <details><summary>Answer</summary>
 
-**A.** The object is closed.
+**B.** The object is closed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What replaces `publishReplay` and `refCount`?
+## 10. 🔴 What replaces `publishReplay` and `refCount`?
 
-- A) `toArray`
-- B) `share` with a `ReplaySubject`
-- C) `defer`
-- D) `scan`
+- A) `scan`
+- B) `toArray`
+- C) `share` with a `ReplaySubject`
+- D) `defer`
 
 <details><summary>Answer</summary>
 
-**B.** One operator.
+**C.** One operator.
 → [Expert theory](expert.en.md)
 
 </details>

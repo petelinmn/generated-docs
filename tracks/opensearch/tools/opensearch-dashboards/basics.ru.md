@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, opensearch-dashboards, visualization, dev-tools, saved-objects]
 versions: "OpenSearch Dashboards 3.10.0; OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch Dashboards: базовая теория
@@ -111,6 +111,7 @@ index-pattern web web-*
 
 ## Источники
 
+- [OpenSearch Dashboards quickstart](https://docs.opensearch.org/latest/dashboards/quickstart/)
 - [Docker installation of Dashboards](https://docs.opensearch.org/latest/install-and-configure/install-dashboards/docker/)
 - [Saved objects API](https://docs.opensearch.org/latest/dashboards/management/saved-objects-api/)
 - [Discover and DQL](https://docs.opensearch.org/latest/dashboards/dql/)

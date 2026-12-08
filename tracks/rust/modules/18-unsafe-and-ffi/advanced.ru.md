@@ -9,7 +9,7 @@ part: 3
 tags: [rust, unsafe, ffi, raw-pointers, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 18 · Unsafe и FFI: продвинутая теория
@@ -204,6 +204,7 @@ dropped after 2 hits
 
 ## Источники
 
+- [Reference: unsafety](https://doc.rust-lang.org/reference/unsafety.html)
 - [Reference: behaviour considered undefined](https://doc.rust-lang.org/reference/behavior-considered-undefined.html)
 - [The Rustonomicon: FFI](https://doc.rust-lang.org/nomicon/ffi.html)
 - [std::ffi](https://doc.rust-lang.org/std/ffi/)

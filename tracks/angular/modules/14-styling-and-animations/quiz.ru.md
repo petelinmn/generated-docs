@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 `[class.active]="false"`:
+## 1. 🟢 Стиль `p { color: red }` в компоненте покрасит:
 
-- A) Элемент скроется
-- B) Класса не будет
-- C) Будет класс `false`
-- D) Ошибка
+- A) Ничего
+- B) Только `p` его шаблона
+- C) Все `p` на странице
+- D) `p` его и дочерних компонентов
 
 <details><summary>Ответ</summary>
 
-**B.** Привязка включает и выключает.
+**B.** `Emulated` по умолчанию.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 Как стилизовать сам элемент компонента из его стилей?
+## 2. 🟢 `[class.active]="false"`:
 
-- A) `:self`
-- B) `::part`
-- C) `:host`
-- D) `:root`
+- A) Ошибка
+- B) Элемент скроется
+- C) Класса не будет
+- D) Будет класс `false`
 
 <details><summary>Ответ</summary>
 
-**C.** Селектор Angular и Shadow DOM.
+**C.** Привязка включает и выключает.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟡 `::ng-deep em { color: blue }`:
+## 3. 🟢 Как стилизовать сам элемент компонента из его стилей?
 
-- A) Только на свои
-- B) Только на дочерние
-- C) Игнорируется
-- D) Действует на все `em` страницы
+- A) `:root`
+- B) `:self`
+- C) `::part`
+- D) `:host`
 
 <details><summary>Ответ</summary>
 
-**D.** Атрибут не добавляется.
+**D.** Селектор Angular и Shadow DOM.
+→ [Базовая теория](basics.ru.md)
+
+</details>
+
+## 4. 🟡 `::ng-deep em { color: blue }`:
+
+- A) Действует на все `em` страницы
+- B) Только на свои
+- C) Только на дочерние
+- D) Игнорируется
+
+<details><summary>Ответ</summary>
+
+**A.** Атрибут не добавляется.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 4. 🟡 `style="color: red" [style.color]="undefined"` даёт:
+## 5. 🟡 `style="color: red" [style.color]="undefined"` даёт:
 
-- A) Красный
-- B) Без цвета
-- C) Чёрный
-- D) Ошибку
+- A) Ошибку
+- B) Красный
+- C) Без цвета
+- D) Чёрный
 
 <details><summary>Ответ</summary>
 
-**A.** `undefined` уступает.
+**B.** `undefined` уступает.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 5. 🟡 `[style]="{color:'green'}" [style.color]="'blue'"`:
+## 6. 🟡 `[style]="{color:'green'}" [style.color]="'blue'"`:
 
-- A) Зависит от порядка атрибутов
-- B) blue
-- C) green
-- D) black
+- A) black
+- B) Зависит от порядка атрибутов
+- C) blue
+- D) green
 
 <details><summary>Ответ</summary>
 
-**B.** Конкретная привязка сильнее.
+**C.** Конкретная привязка сильнее.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 6. 🟡 Чего не даёт `ShadowDom` по сравнению с `Emulated`?
+## 7. 🟡 Чего не даёт `ShadowDom` по сравнению с `Emulated`?
 
-- A) Изолирует свои стили
-- B) Кладёт разметку внутрь корня
-- C) Не меняет поведение событий и `slot`
-- D) Создаёт shadow root
+- A) Создаёт shadow root
+- B) Изолирует свои стили
+- C) Кладёт разметку внутрь корня
+- D) Не меняет поведение событий и `slot`
 
 <details><summary>Ответ</summary>
 
-**C.** Поведение как раз меняется.
+**D.** Поведение как раз меняется.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 7. 🔴 Обработчик `animate.leave` не вызвал `animationComplete`. Что будет?
+## 8. 🔴 Обработчик `animate.leave` не вызвал `animationComplete`. Что будет?
 
-- A) Останется навсегда
-- B) Ошибка
-- C) Удалится сразу
-- D) Элемент удалится по таймауту
+- A) Элемент удалится по таймауту
+- B) Останется навсегда
+- C) Ошибка
+- D) Удалится сразу
 
 <details><summary>Ответ</summary>
 
-**D.** `MAX_ANIMATION_TIMEOUT`.
+**A.** `MAX_ANIMATION_TIMEOUT`.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 В тесте классы `animate.enter` не появляются. Первая причина:
+## 9. 🔴 В тесте классы `animate.enter` не появляются. Первая причина:
 
-- A) Анимации выключены в `TestBed`
-- B) Нужен `@angular/animations`
-- C) Нужен zone.js
-- D) Нужен `ShadowDom`
+- A) Нужен `ShadowDom`
+- B) Анимации выключены в `TestBed`
+- C) Нужен `@angular/animations`
+- D) Нужен zone.js
 
 <details><summary>Ответ</summary>
 
-**A.** Задайте `animationsEnabled`.
+**B.** Задайте `animationsEnabled`.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 `@angular/animations` в Angular 22:
+## 10. 🔴 `@angular/animations` в Angular 22:
 
-- A) Обязателен для CSS-переходов
-- B) Устаревший пакет
-- C) Единственный способ анимировать
-- D) Часть ядра
+- A) Часть ядра
+- B) Обязателен для CSS-переходов
+- C) Устаревший пакет
+- D) Единственный способ анимировать
 
 <details><summary>Ответ</summary>
 
-**B.** Замена — `animate.enter` и `animate.leave`.
+**C.** Замена — `animate.enter` и `animate.leave`.
 → [Экспертная теория](expert.ru.md)
 
 </details>

@@ -9,7 +9,7 @@ part: 1
 tags: [golang, go-toolchain, variables, constants, control-flow]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Основы и инструменты: экспертная теория
@@ -55,7 +55,15 @@ go tool dist list        # all supported platform pairs
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что будет с неиспользованным импортом?</summary>
+<details><summary>1. Что такое нулевое значение?</summary>
+
+Значение переменной без инициализатора: `0`, `false`, `""`, `nil`.
+
+→ [основы](basics.ru.md#переменные-и-типы)
+
+</details>
+
+<details><summary>2. Что будет с неиспользованным импортом?</summary>
 
 Ошибка компиляции.
 
@@ -63,7 +71,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>2. Какие циклы есть в Go?</summary>
+<details><summary>3. Какие циклы есть в Go?</summary>
 
 Только `for` в нескольких формах.
 
@@ -71,7 +79,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>3. Нужен ли `break` в `switch`?</summary>
+<details><summary>4. Нужен ли `break` в `switch`?</summary>
 
 Нет, проваливания нет без `fallthrough`.
 
@@ -79,7 +87,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>4. Чем нетипизированная константа отличается от переменной?</summary>
+<details><summary>5. Чем нетипизированная константа отличается от переменной?</summary>
 
 Имеет произвольную точность и получает тип по месту использования.
 
@@ -87,7 +95,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>5. Что происходит при переполнении `int8` во время выполнения?</summary>
+<details><summary>6. Что происходит при переполнении `int8` во время выполнения?</summary>
 
 Значение заворачивается без паники.
 
@@ -95,7 +103,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>6. Чем опасен `:=` внутри блока?</summary>
+<details><summary>7. Чем опасен `:=` внутри блока?</summary>
 
 Может затенить внешнюю переменную.
 
@@ -103,7 +111,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>7. Как экспортировать имя из пакета?</summary>
+<details><summary>8. Как экспортировать имя из пакета?</summary>
 
 Начать с заглавной буквы.
 
@@ -111,7 +119,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>8. `type N T` против `type A = T`?</summary>
+<details><summary>9. `type N T` против `type A = T`?</summary>
 
 Новый тип против псевдонима.
 
@@ -119,7 +127,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>9. Что задаёт строка `go` в `go.mod`?</summary>
+<details><summary>10. Что задаёт строка `go` в `go.mod`?</summary>
 
 Версию языка и минимальный toolchain.
 
@@ -127,7 +135,7 @@ go tool dist list        # all supported platform pairs
 
 </details>
 
-<details><summary>10. Как собрать программу для Linux на Windows?</summary>
+<details><summary>11. Как собрать программу для Linux на Windows?</summary>
 
 Задать `GOOS` и `GOARCH`.
 
@@ -145,6 +153,7 @@ go tool dist list        # all supported platform pairs
 
 ## Источники
 
+- [Specification](https://go.dev/ref/spec)
 - [Constants](https://go.dev/blog/constants)
 - [Modules reference](https://go.dev/ref/mod)
 - [Compile and install](https://pkg.go.dev/cmd/go)

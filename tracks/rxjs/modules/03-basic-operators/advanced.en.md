@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, filtering, transformation]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Basic operators: advanced
@@ -218,6 +218,7 @@ main.ts(4,3): error TS2345: Argument of type 'OperatorFunction<string | null, st
 
 ## Sources
 
+- [Operators guide](https://rxjs.dev/guide/operators)
 - [scan](https://rxjs.dev/api/operators/scan)
 - [takeUntil](https://rxjs.dev/api/operators/takeUntil)
 - [distinctUntilChanged](https://rxjs.dev/api/operators/distinctUntilChanged)

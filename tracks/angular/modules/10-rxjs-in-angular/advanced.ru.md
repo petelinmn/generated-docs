@@ -9,7 +9,7 @@ part: 2
 tags: [angular, rxjs, signals, interop]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · RxJS в Angular: продвинутая теория
@@ -209,6 +209,7 @@ local edited locally
 
 ## Источники
 
+- [RxJS interop](https://angular.dev/ecosystem/rxjs-interop)
 - [Output interop](https://angular.dev/ecosystem/rxjs-interop/output-interop)
 - [takeUntilDestroyed](https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed)
 - [Resource](https://angular.dev/guide/signals/resource)

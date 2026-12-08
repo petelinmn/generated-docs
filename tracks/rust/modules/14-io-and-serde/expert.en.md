@@ -9,7 +9,7 @@ part: 2
 tags: [rust, io, files, json, serialization]
 versions: "Rust 1.100; edition 2024; serde 1.0; serde_json 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · I/O and serde: expert
@@ -185,7 +185,15 @@ Other formats come from separate crates: `toml`, `csv`, `bincode` and others wor
 
 ## Interview questions
 
-<details><summary>1. Why accept `impl BufRead`?</summary>
+<details><summary>1. Why compare `kind()` rather than error text?</summary>
+
+The text depends on the system.
+
+→ [basics](basics.en.md#files)
+
+</details>
+
+<details><summary>2. Why accept `impl BufRead`?</summary>
 
 The source can be swapped, including in tests.
 
@@ -193,7 +201,7 @@ The source can be swapped, including in tests.
 
 </details>
 
-<details><summary>2. What happens to an unknown field by default?</summary>
+<details><summary>3. What happens to an unknown field by default?</summary>
 
 It is ignored.
 
@@ -201,7 +209,7 @@ It is ignored.
 
 </details>
 
-<details><summary>3. How does `read` differ from `read_exact`?</summary>
+<details><summary>4. How does `read` differ from `read_exact`?</summary>
 
 `read` may return less.
 
@@ -209,7 +217,7 @@ It is ignored.
 
 </details>
 
-<details><summary>4. Why `BufWriter`?</summary>
+<details><summary>5. Why `BufWriter`?</summary>
 
 Fewer system calls.
 
@@ -217,7 +225,7 @@ Fewer system calls.
 
 </details>
 
-<details><summary>5. What does `push` with an absolute path do?</summary>
+<details><summary>6. What does `push` with an absolute path do?</summary>
 
 Replaces the path.
 
@@ -225,7 +233,7 @@ Replaces the path.
 
 </details>
 
-<details><summary>6. Is exit code 3 an `Err`?</summary>
+<details><summary>7. Is exit code 3 an `Err`?</summary>
 
 No.
 
@@ -233,7 +241,7 @@ No.
 
 </details>
 
-<details><summary>7. What is the default `enum` representation?</summary>
+<details><summary>8. What is the default `enum` representation?</summary>
 
 Externally tagged.
 
@@ -241,7 +249,7 @@ Externally tagged.
 
 </details>
 
-<details><summary>8. How to validate during parsing?</summary>
+<details><summary>9. How to validate during parsing?</summary>
 
 `try_from`.
 
@@ -249,7 +257,7 @@ Externally tagged.
 
 </details>
 
-<details><summary>9. When does a `&str` field fail?</summary>
+<details><summary>10. When does a `&str` field fail?</summary>
 
 When the string has escapes.
 
@@ -257,7 +265,7 @@ When the string has escapes.
 
 </details>
 
-<details><summary>10. What does `NaN` serialize to?</summary>
+<details><summary>11. What does `NaN` serialize to?</summary>
 
 `null`.
 
@@ -278,6 +286,7 @@ When the string has escapes.
 
 ## Sources
 
+- [std::io](https://doc.rust-lang.org/std/io/)
 - [std::fs](https://doc.rust-lang.org/std/fs/)
 - [std::process::Command](https://doc.rust-lang.org/std/process/struct.Command.html)
 - [Serde: attributes](https://serde.rs/attributes.html)

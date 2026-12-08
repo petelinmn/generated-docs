@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, patterns, state-management, memory-leaks]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · Паттерны и подвохи: продвинутая теория
@@ -192,6 +192,7 @@ fallback
 
 ## Источники
 
+- [Устаревшее API и переход](https://rxjs.dev/deprecations)
 - [takeUntil](https://rxjs.dev/api/operators/takeUntil)
 - [shareReplay](https://rxjs.dev/api/operators/shareReplay)
 - [firstValueFrom](https://rxjs.dev/api/index/function/firstValueFrom)

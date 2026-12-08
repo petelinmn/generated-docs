@@ -9,7 +9,7 @@ part: 1
 tags: [storage, blob-storage, queues, sas, optimistic-concurrency]
 versions: "Azure Storage; Azurite 3.38.0; Azure.Storage.Blobs 12.30.2; Azure.Storage.Queues 12.28.2; Azure.Data.Tables 12.13.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Storage: expert
@@ -74,7 +74,15 @@ The real Table service requires all entities of a transaction to belong to one p
 
 ## Interview questions
 
-<details><summary>1. What if a message is not deleted?</summary>
+<details><summary>1. Are there folders in Blob Storage?</summary>
+
+No, they are name prefixes.
+
+→ [basics](basics.en.md#blobs)
+
+</details>
+
+<details><summary>2. What if a message is not deleted?</summary>
 
 It becomes visible again.
 
@@ -82,7 +90,7 @@ It becomes visible again.
 
 </details>
 
-<details><summary>2. What is a poison message?</summary>
+<details><summary>3. What is a poison message?</summary>
 
 One that fails every time; it is set aside.
 
@@ -90,7 +98,7 @@ One that fails every time; it is set aside.
 
 </details>
 
-<details><summary>3. What determines table query speed?</summary>
+<details><summary>4. What determines table query speed?</summary>
 
 Whether partition and row keys are given.
 
@@ -98,7 +106,7 @@ Whether partition and row keys are given.
 
 </details>
 
-<details><summary>4. How to avoid a lost concurrent write?</summary>
+<details><summary>5. How to avoid a lost concurrent write?</summary>
 
 `IfMatch` with the ETag and a retry.
 
@@ -106,7 +114,7 @@ Whether partition and row keys are given.
 
 </details>
 
-<details><summary>5. How to revoke a SAS?</summary>
+<details><summary>6. How to revoke a SAS?</summary>
 
 A stored access policy, rotating the key, or waiting for expiry.
 
@@ -114,7 +122,7 @@ A stored access policy, rotating the key, or waiting for expiry.
 
 </details>
 
-<details><summary>6. Which SAS is recommended?</summary>
+<details><summary>7. Which SAS is recommended?</summary>
 
 User delegation.
 
@@ -122,7 +130,7 @@ User delegation.
 
 </details>
 
-<details><summary>7. Can an archived blob be read?</summary>
+<details><summary>8. Can an archived blob be read?</summary>
 
 Only after rehydration.
 
@@ -130,7 +138,7 @@ Only after rehydration.
 
 </details>
 
-<details><summary>8. Does GRS protect against accidental deletion?</summary>
+<details><summary>9. Does GRS protect against accidental deletion?</summary>
 
 No, the deletion replicates.
 
@@ -138,7 +146,7 @@ No, the deletion replicates.
 
 </details>
 
-<details><summary>9. Is cross-region replication synchronous?</summary>
+<details><summary>10. Is cross-region replication synchronous?</summary>
 
 No.
 
@@ -146,7 +154,7 @@ No.
 
 </details>
 
-<details><summary>10. Are emulator tests enough?</summary>
+<details><summary>11. Are emulator tests enough?</summary>
 
 No, the service's limits may differ.
 
@@ -165,6 +173,7 @@ No, the service's limits may differ.
 
 ## Sources
 
+- [Storage redundancy](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)
 - [Access tiers](https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview)
 - [Shared access signatures](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview)
 - [Queue Storage](https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction)

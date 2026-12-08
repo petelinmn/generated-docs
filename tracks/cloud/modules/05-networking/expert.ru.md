@@ -9,7 +9,7 @@ part: 1
 tags: [networking, vnet, network-security-group, private-endpoint, load-balancing]
 versions: "Azure Virtual Network; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Сети: экспертная теория
@@ -58,7 +58,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Может ли VNet охватывать два региона?</summary>
+<details><summary>1. Сколько свободных адресов в `/24`?</summary>
+
+251.
+
+→ [основы](basics.ru.md#vnet-и-адресный-план)
+
+</details>
+
+<details><summary>2. Может ли VNet охватывать два региона?</summary>
 
 Нет.
 
@@ -66,7 +74,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Какое правило победит: 100 allow или 200 deny?</summary>
+<details><summary>3. Какое правило победит: 100 allow или 200 deny?</summary>
 
 100.
 
@@ -74,7 +82,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Что значит stateful?</summary>
+<details><summary>4. Что значит stateful?</summary>
 
 Ответный трафик разрешён автоматически.
 
@@ -82,7 +90,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Транзитивен ли пиринг?</summary>
+<details><summary>5. Транзитивен ли пиринг?</summary>
 
 Нет.
 
@@ -90,7 +98,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Чем private endpoint отличается от service endpoint?</summary>
+<details><summary>6. Чем private endpoint отличается от service endpoint?</summary>
 
 Даёт приватный IP в вашей сети.
 
@@ -98,7 +106,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Почему приложение ходит по публичному адресу после создания private endpoint?</summary>
+<details><summary>7. Почему приложение ходит по публичному адресу после создания private endpoint?</summary>
 
 Не настроен DNS.
 
@@ -106,7 +114,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Когда Front Door, а когда Application Gateway?</summary>
+<details><summary>8. Когда Front Door, а когда Application Gateway?</summary>
 
 Глобальный вход или региональный.
 
@@ -114,7 +122,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Зачем NAT gateway?</summary>
+<details><summary>9. Зачем NAT gateway?</summary>
 
 Явный исходящий путь с постоянными адресами.
 
@@ -122,7 +130,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. С чего начать диагностику?</summary>
+<details><summary>10. С чего начать диагностику?</summary>
 
 С разрешения имени.
 
@@ -142,6 +150,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Virtual network FAQ](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq)
 - [Network security groups](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview)
 - [Virtual network peering](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview)
 - [Private endpoints](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)

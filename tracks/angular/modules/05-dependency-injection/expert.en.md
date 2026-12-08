@@ -9,7 +9,7 @@ part: 1
 tags: [angular, dependency-injection, services]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Dependency injection: expert
@@ -176,7 +176,15 @@ Lookup order: element injectors from the requester upwards, then environment inj
 
 ## Interview questions
 
-<details><summary>1. Is constructor injection allowed in `@Service`?</summary>
+<details><summary>1. How many instances does `@Service()` have?</summary>
+
+One per application.
+
+→ [basics](basics.en.md#a-service)
+
+</details>
+
+<details><summary>2. Is constructor injection allowed in `@Service`?</summary>
 
 No.
 
@@ -184,7 +192,7 @@ No.
 
 </details>
 
-<details><summary>2. Where to call `inject`?</summary>
+<details><summary>3. Where to call `inject`?</summary>
 
 In an injection context.
 
@@ -192,7 +200,7 @@ In an injection context.
 
 </details>
 
-<details><summary>3. How to replace a service in a test?</summary>
+<details><summary>4. How to replace a service in a test?</summary>
 
 With a provider in `TestBed`.
 
@@ -200,7 +208,7 @@ With a provider in `TestBed`.
 
 </details>
 
-<details><summary>4. How does `useExisting` differ from `useClass`?</summary>
+<details><summary>5. How does `useExisting` differ from `useClass`?</summary>
 
 It gives the same instance.
 
@@ -208,7 +216,7 @@ It gives the same instance.
 
 </details>
 
-<details><summary>5. What does a `multi` token return?</summary>
+<details><summary>6. What does a `multi` token return?</summary>
 
 An array.
 
@@ -216,7 +224,7 @@ An array.
 
 </details>
 
-<details><summary>6. Which provider wins?</summary>
+<details><summary>7. Which provider wins?</summary>
 
 The nearest one up the tree.
 
@@ -224,7 +232,7 @@ The nearest one up the tree.
 
 </details>
 
-<details><summary>7. When is a component service destroyed?</summary>
+<details><summary>8. When is a component service destroyed?</summary>
 
 With the component.
 
@@ -232,7 +240,7 @@ With the component.
 
 </details>
 
-<details><summary>8. What does `optional` give?</summary>
+<details><summary>9. What does `optional` give?</summary>
 
 `null` instead of an error.
 
@@ -240,7 +248,7 @@ With the component.
 
 </details>
 
-<details><summary>9. Does projected content see `viewProviders`?</summary>
+<details><summary>10. Does projected content see `viewProviders`?</summary>
 
 No.
 
@@ -259,6 +267,7 @@ No.
 
 ## Sources
 
+- [Dependency injection](https://angular.dev/guide/di)
 - [Defining providers](https://angular.dev/guide/di/defining-dependency-providers)
 - [Hierarchical injection](https://angular.dev/guide/di/hierarchical-dependency-injection)
 - [Injection context](https://angular.dev/guide/di/dependency-injection-context)

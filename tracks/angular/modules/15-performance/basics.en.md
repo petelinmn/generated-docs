@@ -113,6 +113,7 @@ X [ERROR] bundle initial exceeded maximum budget. Budget 220.00 kB was not met b
 
 ## Sources
 
+- [Deferred loading](https://angular.dev/guide/templates/defer)
 - [Image optimization](https://angular.dev/guide/image-optimization)
 - [Chrome DevTools profiling](https://angular.dev/best-practices/profiling-with-chrome-devtools)
 - [Preloading strategies](https://angular.dev/api/router/PreloadAllModules)

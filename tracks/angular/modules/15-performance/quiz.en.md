@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `maximumError` in budgets:
+## 1. 🟢 How to move a page out of the initial bundle?
 
-- A) Enables lazy loading
-- B) Stops the build
-- C) Only logs
-- D) Compresses the bundle
+- A) `track $index`
+- B) `loadComponent` in the route
+- C) `component` in the route
+- D) `ChangeDetectionStrategy.Eager`
 
 <details><summary>Answer</summary>
 
-**B.** The warning is another field.
+**B.** A dynamic import creates a chunk.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The `@defer` trigger when none is given:
+## 2. 🟢 `maximumError` in budgets:
 
-- A) `on immediate`
-- B) `on interaction`
-- C) `on idle`
-- D) `on viewport`
+- A) Compresses the bundle
+- B) Enables lazy loading
+- C) Stops the build
+- D) Only logs
 
 <details><summary>Answer</summary>
 
-**C.** When the browser is idle.
+**C.** The warning is another field.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 `when ready()` turns `false` after showing. What happens?
+## 3. 🟢 The `@defer` trigger when none is given:
 
-- A) The placeholder returns
-- B) The block disappears
-- C) An error
-- D) The content stays
+- A) `on viewport`
+- B) `on immediate`
+- C) `on interaction`
+- D) `on idle`
 
 <details><summary>Answer</summary>
 
-**D.** The trigger is one-way.
+**D.** When the browser is idle.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 `when ready()` turns `false` after showing. What happens?
+
+- A) The content stays
+- B) The placeholder returns
+- C) The block disappears
+- D) An error
+
+<details><summary>Answer</summary>
+
+**A.** The trigger is one-way.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 A list is reloaded with new objects and the same ids. Which `track` keeps the DOM?
+## 5. 🟡 A list is reloaded with new objects and the same ids. Which `track` keeps the DOM?
 
-- A) `track u.id`
-- B) `track u`
-- C) `track Math.random()`
-- D) None
+- A) None
+- B) `track u.id`
+- C) `track u`
+- D) `track Math.random()`
 
 <details><summary>Answer</summary>
 
-**A.** The key did not change.
+**B.** The key did not change.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A method with heavy work in a template:
+## 6. 🟡 A method with heavy work in a template:
 
-- A) Does not compile
-- B) Runs on every check
-- C) Runs once
-- D) Is cached by Angular
+- A) Is cached by Angular
+- B) Does not compile
+- C) Runs on every check
+- D) Runs once
 
 <details><summary>Answer</summary>
 
-**B.** Use `computed`.
+**C.** Use `computed`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Why is a component still in the bundle although it is inside `@defer`?
+## 7. 🟡 Why is a component still in the bundle although it is inside `@defer`?
 
-- A) The block has a placeholder
-- B) OnPush is on
-- C) It is also used outside `@defer` in the same file
-- D) It is standalone
+- A) It is standalone
+- B) The block has a placeholder
+- C) OnPush is on
+- D) It is also used outside `@defer` in the same file
 
 <details><summary>Answer</summary>
 
-**C.** A direct reference makes the import static.
+**D.** A direct reference makes the import static.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 `priority` of `NgOptimizedImage` belongs on:
+## 8. 🔴 `priority` of `NgOptimizedImage` belongs on:
 
-- A) Every image
-- B) Images at the very bottom
-- C) Icons only
-- D) The main large image on screen
+- A) The main large image on screen
+- B) Every image
+- C) Images at the very bottom
+- D) Icons only
 
 <details><summary>Answer</summary>
 
-**D.** That is the LCP element.
+**A.** That is the LCP element.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `ng.enableProfiling()` is for:
+## 9. 🔴 `ng.enableProfiling()` is for:
 
-- A) Seeing an Angular track in the Performance panel
-- B) Speeding up the app
-- C) Shrinking the bundle
-- D) Disabling change detection
+- A) Disabling change detection
+- B) Seeing an Angular track in the Performance panel
+- C) Speeding up the app
+- D) Shrinking the bundle
 
 <details><summary>Answer</summary>
 
-**A.** A measuring tool.
+**B.** A measuring tool.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The cost of `PreloadAllModules`:
+## 10. 🔴 The cost of `PreloadAllModules`:
 
-- A) Nothing
-- B) Traffic for code that may never be needed
-- C) A bigger initial bundle
-- D) A slower first paint due to synchronous loading
+- A) A slower first paint due to synchronous loading
+- B) Nothing
+- C) Traffic for code that may never be needed
+- D) A bigger initial bundle
 
 <details><summary>Answer</summary>
 
-**B.** Loading happens after navigation.
+**C.** Loading happens after navigation.
 → [Expert theory](expert.en.md)
 
 </details>

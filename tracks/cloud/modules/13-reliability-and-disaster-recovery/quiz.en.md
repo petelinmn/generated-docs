@@ -9,7 +9,7 @@ part: 3
 tags: [reliability, disaster-recovery, availability-zones, rpo-rto, backup]
 versions: "Azure reliability; Azure.Storage.Blobs 12.30.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 13 · Reliability and disaster recovery
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A VM is deployed in zone 1. It is:
+## 1. 🟢 Two 99.9% services are both required. Availability is about:
 
-- A) Zone-redundant
-- B) Not able to survive that zone failing
-- C) Automatically copied to zone 2
-- D) Protected against region loss
+- A) 100%
+- B) 99.8%
+- C) 99.9%
+- D) 99.999%
 
 <details><summary>Answer</summary>
 
-**B.** Zonal does not mean resilient.
+**B.** Availabilities multiply.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A region pair guarantees:
+## 2. 🟢 A VM is deployed in zone 1. It is:
 
-- A) Zero RPO
-- B) A free copy of every service
-- C) No automatic failover of your resources
-- D) Automatic failover of everything
+- A) Protected against region loss
+- B) Zone-redundant
+- C) Not able to survive that zone failing
+- D) Automatically copied to zone 2
 
 <details><summary>Answer</summary>
 
-**C.** Pairing is about recovery and update order.
+**C.** Zonal does not mean resilient.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 RTO is:
+## 3. 🟢 A region pair guarantees:
 
-- A) Tolerable data loss
-- B) Average latency
-- C) Backup retention
-- D) Tolerable downtime
+- A) Automatic failover of everything
+- B) Zero RPO
+- C) A free copy of every service
+- D) No automatic failover of your resources
 
 <details><summary>Answer</summary>
 
-**D.** Data loss is RPO.
+**D.** Pairing is about recovery and update order.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 The application deleted a table by mistake. What helps:
+## 4. 🟢 RTO is:
 
-- A) Point-in-time restore
-- B) GRS
-- C) A second zone
-- D) More instances
+- A) Tolerable downtime
+- B) Tolerable data loss
+- C) Average latency
+- D) Backup retention
 
 <details><summary>Answer</summary>
 
-**A.** Replication repeats the deletion.
+**A.** Data loss is RPO.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 The application deleted a table by mistake. What helps:
+
+- A) More instances
+- B) Point-in-time restore
+- C) GRS
+- D) A second zone
+
+<details><summary>Answer</summary>
+
+**B.** Replication repeats the deletion.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Azure SQL Database PITR default:
+## 6. 🟡 Azure SQL Database PITR default:
 
-- A) 10 years
-- B) 7 days
-- C) 1 hour
-- D) 35 days
+- A) 35 days
+- B) 10 years
+- C) 7 days
+- D) 1 hour
 
 <details><summary>Answer</summary>
 
-**B.** Configurable from 1 to 35.
+**C.** Configurable from 1 to 35.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 With GRS, an acknowledged write had not reached the secondary:
+## 7. 🟡 With GRS, an acknowledged write had not reached the secondary:
 
-- A) The client gets a late error
-- B) The write replays itself
-- C) It is possible, replication is asynchronous
-- D) Impossible
+- A) Impossible
+- B) The client gets a late error
+- C) The write replays itself
+- D) It is possible, replication is asynchronous
 
 <details><summary>Answer</summary>
 
-**C.** Hence a non-zero RPO.
+**D.** Hence a non-zero RPO.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 A read from the secondary address may:
+## 8. 🟡 A read from the secondary address may:
 
-- A) Change data
-- B) Always match the primary
-- C) Trigger a failover
-- D) Return stale data
+- A) Return stale data
+- B) Change data
+- C) Always match the primary
+- D) Trigger a failover
 
 <details><summary>Answer</summary>
 
-**D.** The replica lags.
+**A.** The replica lags.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 The weakest point of many DR plans:
+## 9. 🔴 The weakest point of many DR plans:
 
-- A) They were never drilled
-- B) Too many backups
-- C) Infrastructure code
-- D) A low DNS SLA
+- A) A low DNS SLA
+- B) They were never drilled
+- C) Too many backups
+- D) Infrastructure code
 
 <details><summary>Answer</summary>
 
-**A.** Drills expose hidden dependencies.
+**B.** Drills expose hidden dependencies.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 After the primary region returns:
+## 10. 🔴 After the primary region returns:
 
-- A) RPO resets
-- B) A separate failback procedure is needed
-- C) Everything returns by itself
-- D) The replica can be deleted at once
+- A) The replica can be deleted at once
+- B) RPO resets
+- C) A separate failback procedure is needed
+- D) Everything returns by itself
 
 <details><summary>Answer</summary>
 
-**B.** The data diverged.
+**C.** The data diverged.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Protecting backups from a malicious administrator:
+## 11. 🔴 Protecting backups from a malicious administrator:
 
-- A) More replicas
-- B) Short retention
-- C) Immutability and isolation
-- D) Tags
+- A) Tags
+- B) More replicas
+- C) Short retention
+- D) Immutability and isolation
 
 <details><summary>Answer</summary>
 
-**C.** Replicas go with the original.
+**D.** Replicas go with the original.
 → [Expert theory](expert.en.md)
 
 </details>

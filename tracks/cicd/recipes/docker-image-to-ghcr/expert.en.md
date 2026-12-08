@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, docker, ghcr, container-registry, supply-chain, buildkit]
 versions: "Docker 29.6.1 (BuildKit 0.31), docker/metadata-action 6, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Docker image to GHCR: expert
@@ -149,7 +149,15 @@ jobs:
 
 ## Interview questions
 
-<details><summary>1. Which permission allows publishing?</summary>
+<details><summary>1. What is a digest?</summary>
+
+The manifest hash, an immutable address.
+
+→ [basics](basics.en.md#what-a-push-does)
+
+</details>
+
+<details><summary>2. Which permission allows publishing?</summary>
 
 `packages: write`.
 
@@ -157,7 +165,7 @@ jobs:
 
 </details>
 
-<details><summary>2. Can a tag change?</summary>
+<details><summary>3. Can a tag change?</summary>
 
 Yes, it is reassigned.
 
@@ -165,7 +173,7 @@ Yes, it is reassigned.
 
 </details>
 
-<details><summary>3. Does a pre-release get `latest`?</summary>
+<details><summary>4. Does a pre-release get `latest`?</summary>
 
 No.
 
@@ -173,7 +181,7 @@ No.
 
 </details>
 
-<details><summary>4. What is `unknown/unknown`?</summary>
+<details><summary>5. What is `unknown/unknown`?</summary>
 
 BuildKit attestations.
 
@@ -181,7 +189,7 @@ BuildKit attestations.
 
 </details>
 
-<details><summary>5. Why not pass a secret via `ARG`?</summary>
+<details><summary>6. Why not pass a secret via `ARG`?</summary>
 
 It is visible in the image history.
 
@@ -189,7 +197,7 @@ It is visible in the image history.
 
 </details>
 
-<details><summary>6. How to promote without rebuilding?</summary>
+<details><summary>7. How to promote without rebuilding?</summary>
 
 `imagetools create` by digest.
 
@@ -209,6 +217,7 @@ It is visible in the image history.
 
 ## Sources
 
+- [Publishing Docker images](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
 - [Working with the Container registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 - [metadata-action](https://github.com/docker/metadata-action/blob/v6/README.md)
 - [BuildKit cache backends](https://docs.docker.com/build/cache/backends/)

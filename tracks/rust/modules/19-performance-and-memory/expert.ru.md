@@ -9,7 +9,7 @@ part: 3
 tags: [rust, performance, memory-layout, profiling, allocations]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 19 · Производительность и память: экспертная теория
@@ -69,7 +69,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем `with_capacity`?</summary>
+<details><summary>1. Что происходит при переполнении `u8` в release по умолчанию?</summary>
+
+Значение заворачивается.
+
+→ [основы](basics.ru.md#dev-и-release)
+
+</details>
+
+<details><summary>2. Зачем `with_capacity`?</summary>
 
 Избежать повторных выделений.
 
@@ -77,7 +85,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Освобождает ли `clear` память?</summary>
+<details><summary>3. Освобождает ли `clear` память?</summary>
 
 Нет.
 
@@ -85,7 +93,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Что делает `mem::take`?</summary>
+<details><summary>4. Что делает `mem::take`?</summary>
 
 Забирает значение, оставляя пустое.
 
@@ -93,7 +101,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Что такое ниша?</summary>
+<details><summary>5. Что такое ниша?</summary>
 
 Недопустимое значение, пригодное для `None`.
 
@@ -101,7 +109,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Сколько занимает `enum`?</summary>
+<details><summary>6. Сколько занимает `enum`?</summary>
 
 Не меньше самого большого варианта.
 
@@ -109,7 +117,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Зачем `black_box`?</summary>
+<details><summary>7. Зачем `black_box`?</summary>
 
 Чтобы работу не выбросили.
 
@@ -117,7 +125,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Где настраивают профили?</summary>
+<details><summary>8. Где настраивают профили?</summary>
 
 В корневом `Cargo.toml`.
 
@@ -125,7 +133,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Что наследует `bench`?</summary>
+<details><summary>9. Что наследует `bench`?</summary>
 
 `release`.
 
@@ -133,7 +141,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Чем платят за дженерики?</summary>
+<details><summary>10. Чем платят за дженерики?</summary>
 
 Временем сборки и размером.
 
@@ -141,7 +149,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>10. Что отключает `panic = "abort"`?</summary>
+<details><summary>11. Что отключает `panic = "abort"`?</summary>
 
 Раскрутку стека.
 
@@ -162,6 +170,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Cargo: profiles](https://doc.rust-lang.org/cargo/reference/profiles.html)
 - [Reference: type layout](https://doc.rust-lang.org/reference/type-layout.html)
 - [std::hint::black_box](https://doc.rust-lang.org/std/hint/fn.black_box.html)
 - [std::alloc::GlobalAlloc](https://doc.rust-lang.org/std/alloc/trait.GlobalAlloc.html)

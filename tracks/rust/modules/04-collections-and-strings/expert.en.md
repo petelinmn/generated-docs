@@ -9,7 +9,7 @@ part: 1
 tags: [rust, collections, vector, hashmap, strings, utf-8]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Collections and strings: expert
@@ -97,7 +97,15 @@ needs_work false
 
 ## Interview questions
 
-<details><summary>1. `String` versus `&str`?</summary>
+<details><summary>1. `v[i]` versus `v.get(i)`?</summary>
+
+A panic versus an `Option`.
+
+→ [basics](basics.en.md#vec)
+
+</details>
+
+<details><summary>2. `String` versus `&str`?</summary>
 
 An owning buffer versus a reference.
 
@@ -105,7 +113,7 @@ An owning buffer versus a reference.
 
 </details>
 
-<details><summary>2. What does a string's `len` return?</summary>
+<details><summary>3. What does a string's `len` return?</summary>
 
 The number of bytes.
 
@@ -113,7 +121,7 @@ The number of bytes.
 
 </details>
 
-<details><summary>3. What does `insert` return for an existing key?</summary>
+<details><summary>4. What does `insert` return for an existing key?</summary>
 
 The old value.
 
@@ -121,7 +129,7 @@ The old value.
 
 </details>
 
-<details><summary>4. Why `entry`?</summary>
+<details><summary>5. Why `entry`?</summary>
 
 One lookup instead of two.
 
@@ -129,7 +137,7 @@ One lookup instead of two.
 
 </details>
 
-<details><summary>5. How to sort `f64`?</summary>
+<details><summary>6. How to sort `f64`?</summary>
 
 `sort_by(f64::total_cmp)`.
 
@@ -137,7 +145,7 @@ One lookup instead of two.
 
 </details>
 
-<details><summary>6. Does `clear` free memory?</summary>
+<details><summary>7. Does `clear` free memory?</summary>
 
 No, capacity stays.
 
@@ -145,7 +153,7 @@ No, capacity stays.
 
 </details>
 
-<details><summary>7. When `BTreeMap` over `HashMap`?</summary>
+<details><summary>8. When `BTreeMap` over `HashMap`?</summary>
 
 For order or ranges.
 
@@ -153,7 +161,7 @@ For order or ranges.
 
 </details>
 
-<details><summary>8. Why does `HashMap` order change?</summary>
+<details><summary>9. Why does `HashMap` order change?</summary>
 
 Random hasher state.
 
@@ -161,7 +169,7 @@ Random hasher state.
 
 </details>
 
-<details><summary>9. What does `Cow` give?</summary>
+<details><summary>10. What does `Cow` give?</summary>
 
 It copies only when modifying.
 
@@ -179,6 +187,7 @@ It copies only when modifying.
 
 ## Sources
 
+- [std::collections](https://doc.rust-lang.org/std/collections/)
 - [std::vec::Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [std::string::String](https://doc.rust-lang.org/std/string/struct.String.html)
 - [std::collections::HashMap](https://doc.rust-lang.org/std/collections/struct.HashMap.html)

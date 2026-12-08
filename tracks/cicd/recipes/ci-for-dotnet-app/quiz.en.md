@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, dotnet, testing, code-coverage, nuget]
 versions: ".NET SDK 11.0.100, xunit.v3 4.0.3, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: CI for a .NET application
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What does `actions/setup-dotnet` do?
+## 1. 🟢 In what order do the commands run?
 
-- A) Clones the repository
-- B) Installs the requested SDK
-- C) Builds the project
-- D) Runs tests
+- A) test, restore, build
+- B) restore, build, test
+- C) test, build, restore
+- D) build, restore, test
 
 <details><summary>Answer</summary>
 
-**B.** `checkout` fetches the code.
+**B.** Each step relies on the previous one.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Which configuration does CI usually verify?
+## 2. 🟢 What does `actions/setup-dotnet` do?
 
-- A) Both are always mandatory
-- B) None
-- C) Release
-- D) Debug
+- A) Runs tests
+- B) Clones the repository
+- C) Installs the requested SDK
+- D) Builds the project
 
 <details><summary>Answer</summary>
 
-**C.** That is what gets shipped.
+**C.** `checkout` fetches the code.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What happens on a failing test?
+## 3. 🟢 Which configuration does CI usually verify?
 
-- A) The test retries itself
-- B) Only a warning
-- C) The release is published
-- D) The job fails
+- A) Debug
+- B) Both are always mandatory
+- C) None
+- D) Release
 
 <details><summary>Answer</summary>
 
-**D.** A non-zero exit code.
+**D.** That is what gets shipped.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A package version changed, the lock file did not, `--locked-mode`:
+## 4. 🟢 What happens on a failing test?
 
-- A) Error NU1004
-- B) The lock file updates itself
-- C) The old version, silently
-- D) A warning
+- A) The job fails
+- B) The test retries itself
+- C) Only a warning
+- D) The release is published
 
 <details><summary>Answer</summary>
 
-**A.** That is the point of the mode.
+**A.** A non-zero exit code.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A package version changed, the lock file did not, `--locked-mode`:
+
+- A) A warning
+- B) Error NU1004
+- C) The lock file updates itself
+- D) The old version, silently
+
+<details><summary>Answer</summary>
+
+**B.** That is the point of the mode.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Where to make warnings errors in CI only?
+## 6. 🟡 Where to make warnings errors in CI only?
 
-- A) Impossible
-- B) A `CI` condition in `Directory.Build.props`
-- C) In `.gitignore`
-- D) In `README`
+- A) In `README`
+- B) Impossible
+- C) A `CI` condition in `Directory.Build.props`
+- D) In `.gitignore`
 
 <details><summary>Answer</summary>
 
-**B.** MSBuild reads environment variables.
+**C.** MSBuild reads environment variables.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Reports are needed even when tests fail. The step condition:
+## 7. 🟡 Reports are needed even when tests fail. The step condition:
 
-- A) No condition
-- B) `failure()` only
-- C) `!cancelled()`
-- D) `success()`
+- A) `success()`
+- B) No condition
+- C) `failure()` only
+- D) `!cancelled()`
 
 <details><summary>Answer</summary>
 
-**C.** The default is `success()`.
+**D.** The default is `success()`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What does `cache: true` cache?
+## 8. 🟡 What does `cache: true` cache?
 
-- A) The `bin` folder
-- B) Test results
-- C) SDK
-- D) NuGet packages
+- A) NuGet packages
+- B) The `bin` folder
+- C) Test results
+- D) SDK
 
 <details><summary>Answer</summary>
 
-**D.** The key comes from lock files.
+**A.** The key comes from lock files.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 A test filter matched nothing. The result:
+## 9. 🔴 A test filter matched nothing. The result:
 
-- A) Exit code 8
-- B) Success
-- C) Exit code 2
-- D) All tests run
+- A) All tests run
+- B) Exit code 8
+- C) Success
+- D) Exit code 2
 
 <details><summary>Answer</summary>
 
-**A.** The platform treats it as an error.
+**B.** The platform treats it as an error.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Why did unchanged code suddenly fail to build?
+## 10. 🔴 Why did unchanged code suddenly fail to build?
 
-- A) It cannot happen
-- B) NuGet Audit found a new vulnerability
-- C) The cache expired
-- D) The date changed
+- A) The date changed
+- B) It cannot happen
+- C) NuGet Audit found a new vulnerability
+- D) The cache expired
 
 <details><summary>Answer</summary>
 
-**B.** The warning became an error.
+**C.** The warning became an error.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Which permission does Trusted Publishing need?
+## 11. 🔴 Which permission does Trusted Publishing need?
 
-- A) `packages: delete`
-- B) None
-- C) `id-token: write`
-- D) `contents: write`
+- A) `contents: write`
+- B) `packages: delete`
+- C) None
+- D) `id-token: write`
 
 <details><summary>Answer</summary>
 
-**C.** An OIDC token is issued.
+**D.** An OIDC token is issued.
 → [Expert theory](expert.en.md)
 
 </details>

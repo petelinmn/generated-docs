@@ -258,5 +258,6 @@ update: 70
 
 ## Источники
 
+- [SignalStore](https://ngrx.io/guide/signals/signal-store)
 - [NgRx source](https://github.com/ngrx/platform/tree/main/modules/signals)
 - [Signals](https://angular.dev/guide/signals)

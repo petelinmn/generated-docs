@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, filtering, transformation]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Basic operators: expert
@@ -76,7 +76,15 @@ isolated 1
 
 ## Interview questions
 
-<details><summary>1. Do values move stage by stage in batches?</summary>
+<details><summary>1. Does an operator change the source stream?</summary>
+
+No.
+
+→ [basics](basics.en.md#pipe-map-filter)
+
+</details>
+
+<details><summary>2. Do values move stage by stage in batches?</summary>
 
 No, one at a time through the pipeline.
 
@@ -84,7 +92,7 @@ No, one at a time through the pipeline.
 
 </details>
 
-<details><summary>2. How does `scan` differ from `reduce`?</summary>
+<details><summary>3. How does `scan` differ from `reduce`?</summary>
 
 It emits every intermediate value.
 
@@ -92,7 +100,7 @@ It emits every intermediate value.
 
 </details>
 
-<details><summary>3. What happens to an exception in `map`?</summary>
+<details><summary>4. What happens to an exception in `map`?</summary>
 
 It becomes `error`.
 
@@ -100,7 +108,7 @@ It becomes `error`.
 
 </details>
 
-<details><summary>4. Where should `takeUntil` go?</summary>
+<details><summary>5. Where should `takeUntil` go?</summary>
 
 At the end of the pipeline.
 
@@ -108,7 +116,7 @@ At the end of the pipeline.
 
 </details>
 
-<details><summary>5. `first()` versus `take(1)` on empty?</summary>
+<details><summary>6. `first()` versus `take(1)` on empty?</summary>
 
 An error versus completion.
 
@@ -116,7 +124,7 @@ An error versus completion.
 
 </details>
 
-<details><summary>6. What is risky about `distinct`?</summary>
+<details><summary>7. What is risky about `distinct`?</summary>
 
 Growing memory.
 
@@ -124,7 +132,7 @@ Growing memory.
 
 </details>
 
-<details><summary>7. What does `pairwise` emit?</summary>
+<details><summary>8. What does `pairwise` emit?</summary>
 
 Pairs of adjacent values.
 
@@ -132,7 +140,7 @@ Pairs of adjacent values.
 
 </details>
 
-<details><summary>8. How to narrow a type in `filter`?</summary>
+<details><summary>9. How to narrow a type in `filter`?</summary>
 
 With a type predicate.
 
@@ -140,7 +148,7 @@ With a type predicate.
 
 </details>
 
-<details><summary>9. Where to keep pipeline state?</summary>
+<details><summary>10. Where to keep pipeline state?</summary>
 
 Inside an operator such as `scan`.
 
@@ -158,6 +166,7 @@ Inside an operator such as `scan`.
 
 ## Sources
 
+- [Operators guide](https://rxjs.dev/guide/operators)
 - [scan](https://rxjs.dev/api/operators/scan)
 - [takeUntil](https://rxjs.dev/api/operators/takeUntil)
 - [distinctUntilChanged](https://rxjs.dev/api/operators/distinctUntilChanged)

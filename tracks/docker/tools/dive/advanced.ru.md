@@ -9,7 +9,7 @@ part: 2
 tags: [docker, dive, image-layers, image-size, optimization]
 versions: "dive 0.13.1 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # dive: продвинутая теория
@@ -118,5 +118,6 @@ hidden bytes in total: 0.0 MB
 
 ## Источники
 
+- [dive README](https://github.com/wagoodman/dive/blob/v0.13.1/README.md)
 - [Image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
 - [OCI image layer changesets](https://github.com/opencontainers/image-spec/blob/main/layer.md)

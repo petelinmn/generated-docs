@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-cli, github-actions, automation, rest-api]
 versions: "GitHub CLI 2.106.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # GitHub CLI (gh): expert
@@ -78,7 +78,15 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 ## Interview questions
 
-<details><summary>1. Why `--exit-status`?</summary>
+<details><summary>1. What does exit code 4 mean?</summary>
+
+Authentication is required.
+
+→ [basics](basics.en.md#signing-in)
+
+</details>
+
+<details><summary>2. Why `--exit-status`?</summary>
 
 So a failed run yields a non-zero code.
 
@@ -86,7 +94,7 @@ So a failed run yields a non-zero code.
 
 </details>
 
-<details><summary>2. What does a request without `--paginate` return?</summary>
+<details><summary>3. What does a request without `--paginate` return?</summary>
 
 Only the first page.
 
@@ -94,7 +102,7 @@ Only the first page.
 
 </details>
 
-<details><summary>3. How do `-f` and `-F` differ?</summary>
+<details><summary>4. How do `-f` and `-F` differ?</summary>
 
 `-F` converts types and reads files.
 
@@ -102,7 +110,7 @@ Only the first page.
 
 </details>
 
-<details><summary>4. What does `gh` need in Actions?</summary>
+<details><summary>5. What does `gh` need in Actions?</summary>
 
 `GH_TOKEN` and suitable `permissions`.
 
@@ -110,7 +118,7 @@ Only the first page.
 
 </details>
 
-<details><summary>5. Does a tag created with `GITHUB_TOKEN` start another workflow?</summary>
+<details><summary>6. Does a tag created with `GITHUB_TOKEN` start another workflow?</summary>
 
 No.
 
@@ -118,7 +126,7 @@ No.
 
 </details>
 
-<details><summary>6. Can a secret be read back?</summary>
+<details><summary>7. Can a secret be read back?</summary>
 
 No.
 
@@ -139,6 +147,7 @@ No.
 
 ## Sources
 
+- [GitHub CLI manual](https://cli.github.com/manual/)
 - [gh api](https://cli.github.com/manual/gh_api)
 - [Using GitHub CLI in workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli)
 - [Automatic token authentication](https://docs.github.com/en/actions/concepts/security/github_token)

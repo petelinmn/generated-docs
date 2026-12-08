@@ -9,7 +9,7 @@ part: 1
 tags: [rust, ownership, borrowing, references, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Владение и заимствование: экспертная теория
@@ -71,7 +71,15 @@ fn main() {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда значение освобождается?</summary>
+<details><summary>1. Что делает присваивание `String`?</summary>
+
+Перемещает владение.
+
+→ [основы](basics.ru.md#перемещение-и-копирование)
+
+</details>
+
+<details><summary>2. Когда значение освобождается?</summary>
 
 Когда владелец выходит из области видимости.
 
@@ -79,7 +87,7 @@ fn main() {
 
 </details>
 
-<details><summary>2. Сколько может быть `&mut`?</summary>
+<details><summary>3. Сколько может быть `&mut`?</summary>
 
 Одна, и без `&` одновременно.
 
@@ -87,7 +95,7 @@ fn main() {
 
 </details>
 
-<details><summary>3. Почему нельзя `push`, держа ссылку на элемент?</summary>
+<details><summary>4. Почему нельзя `push`, держа ссылку на элемент?</summary>
 
 Вектор может переехать.
 
@@ -95,7 +103,7 @@ fn main() {
 
 </details>
 
-<details><summary>4. Что хранит срез?</summary>
+<details><summary>5. Что хранит срез?</summary>
 
 Адрес и длину.
 
@@ -103,7 +111,7 @@ fn main() {
 
 </details>
 
-<details><summary>5. Как получить две `&mut` на части массива?</summary>
+<details><summary>6. Как получить две `&mut` на части массива?</summary>
 
 `split_at_mut`.
 
@@ -111,7 +119,7 @@ fn main() {
 
 </details>
 
-<details><summary>6. Что делает `Option::take`?</summary>
+<details><summary>7. Что делает `Option::take`?</summary>
 
 Забирает значение, оставляя `None`.
 
@@ -119,7 +127,7 @@ fn main() {
 
 </details>
 
-<details><summary>7. Можно ли использовать структуру после перемещения поля?</summary>
+<details><summary>8. Можно ли использовать структуру после перемещения поля?</summary>
 
 Остальные поля — да, целиком — нет.
 
@@ -127,7 +135,7 @@ fn main() {
 
 </details>
 
-<details><summary>8. Является ли `&mut T` `Copy`?</summary>
+<details><summary>9. Является ли `&mut T` `Copy`?</summary>
 
 Нет.
 
@@ -135,7 +143,7 @@ fn main() {
 
 </details>
 
-<details><summary>9. Гарантирует ли Rust отсутствие утечек?</summary>
+<details><summary>10. Гарантирует ли Rust отсутствие утечек?</summary>
 
 Нет.
 
@@ -153,6 +161,7 @@ fn main() {
 
 ## Источники
 
+- [The Book: ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
 - [Reference: destructors](https://doc.rust-lang.org/reference/destructors.html)
 - [std::marker::Copy](https://doc.rust-lang.org/std/marker/trait.Copy.html)
 - [std::mem](https://doc.rust-lang.org/std/mem/index.html)

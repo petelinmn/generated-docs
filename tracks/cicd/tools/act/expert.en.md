@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, act, github-actions, local-testing, docker]
 versions: "act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # act: expert
@@ -102,7 +102,15 @@ The project's own `.actrc` is not fully trusted: flags that reach host resources
 
 ## Interview questions
 
-<details><summary>1. What runs with `-j package`?</summary>
+<details><summary>1. What does `act -l` do?</summary>
+
+Lists jobs without running them.
+
+→ [basics](basics.en.md#see-what-is-there)
+
+</details>
+
+<details><summary>2. What runs with `-j package`?</summary>
 
 Its dependencies first.
 
@@ -110,7 +118,7 @@ Its dependencies first.
 
 </details>
 
-<details><summary>2. Where does checkout take files from?</summary>
+<details><summary>3. Where does checkout take files from?</summary>
 
 From the local folder.
 
@@ -118,7 +126,7 @@ From the local folder.
 
 </details>
 
-<details><summary>3. How to skip a step locally?</summary>
+<details><summary>4. How to skip a step locally?</summary>
 
 `if: ${{ !env.ACT }}`.
 
@@ -126,7 +134,7 @@ From the local folder.
 
 </details>
 
-<details><summary>4. How to supply pull request data?</summary>
+<details><summary>5. How to supply pull request data?</summary>
 
 JSON and `-e`.
 
@@ -134,7 +142,7 @@ JSON and `-e`.
 
 </details>
 
-<details><summary>5. Is there a `GITHUB_TOKEN`?</summary>
+<details><summary>6. Is there a `GITHUB_TOKEN`?</summary>
 
 Only if you pass it.
 
@@ -142,7 +150,7 @@ Only if you pass it.
 
 </details>
 
-<details><summary>6. What does `-b` do?</summary>
+<details><summary>7. What does `-b` do?</summary>
 
 Mounts the folder, steps can write to it.
 
@@ -150,7 +158,7 @@ Mounts the folder, steps can write to it.
 
 </details>
 
-<details><summary>7. Are `permissions` enforced?</summary>
+<details><summary>8. Are `permissions` enforced?</summary>
 
 No.
 
@@ -170,5 +178,6 @@ No.
 
 ## Sources
 
+- [act user guide](https://nektosact.com/usage/index.html)
 - [act runners](https://nektosact.com/usage/runners.html)
 - [act repository](https://github.com/nektos/act)

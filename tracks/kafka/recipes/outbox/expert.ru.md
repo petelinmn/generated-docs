@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, outbox, dual-write, change-data-capture, idempotency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2; SQLite"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Transactional outbox: экспертная теория
@@ -54,7 +54,15 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что атомарно в outbox?</summary>
+<details><summary>1. Почему нельзя отправить событие внутри транзакции базы?</summary>
+
+Откат не отзовёт сообщение.
+
+→ [основы](basics.ru.md#двойная-запись)
+
+</details>
+
+<details><summary>2. Что атомарно в outbox?</summary>
 
 Изменение и строка события.
 
@@ -62,7 +70,7 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 </details>
 
-<details><summary>2. Когда помечать строку отправленной?</summary>
+<details><summary>3. Когда помечать строку отправленной?</summary>
 
 После подтверждения брокера.
 
@@ -70,7 +78,7 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 </details>
 
-<details><summary>3. Какая гарантия доставки у outbox?</summary>
+<details><summary>4. Какая гарантия доставки у outbox?</summary>
 
 Не менее раза.
 
@@ -78,7 +86,7 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 </details>
 
-<details><summary>4. Чем отсеивать дубликаты?</summary>
+<details><summary>5. Чем отсеивать дубликаты?</summary>
 
 Идентификатором события.
 
@@ -86,7 +94,7 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 </details>
 
-<details><summary>5. Почему не «seq больше последнего»?</summary>
+<details><summary>6. Почему не «seq больше последнего»?</summary>
 
 Меньший номер может закоммититься позже.
 
@@ -94,7 +102,7 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 </details>
 
-<details><summary>6. Что нарушают несколько отправителей?</summary>
+<details><summary>7. Что нарушают несколько отправителей?</summary>
 
 Порядок.
 
@@ -102,7 +110,7 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 </details>
 
-<details><summary>7. Чем опасен отставший слот репликации?</summary>
+<details><summary>8. Чем опасен отставший слот репликации?</summary>
 
 Накапливает WAL.
 
@@ -110,7 +118,7 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 </details>
 
-<details><summary>8. Что мониторить?</summary>
+<details><summary>9. Что мониторить?</summary>
 
 Возраст старейшей неотправленной строки.
 
@@ -130,5 +138,6 @@ Debezium читает журнал транзакций базы (в PostgreSQL 
 
 ## Источники
 
+- [Debezium outbox event router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
 - [PostgreSQL SELECT: the locking clause](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)
 - [Message delivery semantics](https://kafka.apache.org/43/documentation/#semantics)

@@ -9,7 +9,7 @@ part: 2
 tags: [angular, forms, validation, signals]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 09 · Forms
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What does `formControlName` need?
+## 1. 🟢 The user typed into a `[formField]`. What changed?
 
-- A) Nothing
-- B) `ReactiveFormsModule` and `[formGroup]`
-- C) `FormsModule`
-- D) `FormField`
+- A) Nothing until submit
+- B) The model signal
+- C) Only the DOM
+- D) `FormControl`
 
 <details><summary>Answer</summary>
 
-**B.** Reactive form directives.
+**B.** Two-way sync.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A disabled field in `form.value`:
+## 2. 🟢 What does `formControlName` need?
 
-- A) Is `null`
-- B) Causes an error
-- C) Is absent
-- D) Is present
+- A) `FormField`
+- B) Nothing
+- C) `ReactiveFormsModule` and `[formGroup]`
+- D) `FormsModule`
 
 <details><summary>Answer</summary>
 
-**C.** It is in `getRawValue`.
+**C.** Reactive form directives.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 Async validation is running. `valid()` and `invalid()`:
+## 3. 🟢 A disabled field in `form.value`:
 
-- A) `true` and `false`
-- B) `false` and `true`
-- C) Both `true`
-- D) Both `false`
+- A) Is present
+- B) Is `null`
+- C) Causes an error
+- D) Is absent
 
 <details><summary>Answer</summary>
 
-**D.** A pending state.
+**D.** It is in `getRawValue`.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 Async validation is running. `valid()` and `invalid()`:
+
+- A) Both `false`
+- B) `true` and `false`
+- C) `false` and `true`
+- D) Both `true`
+
+<details><summary>Answer</summary>
+
+**A.** A pending state.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `reset()` on `new FormControl('a')` gives:
+## 5. 🟡 `reset()` on `new FormControl('a')` gives:
 
-- A) `null`
-- B) `'a'`
-- C) `''`
-- D) `undefined`
+- A) `undefined`
+- B) `null`
+- C) `'a'`
+- D) `''`
 
 <details><summary>Answer</summary>
 
-**A.** Without `nonNullable`.
+**B.** Without `nonNullable`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A required field hidden via `hidden`:
+## 6. 🟡 A required field hidden via `hidden`:
 
-- A) Gets a default
-- B) Does not make the form invalid
-- C) Blocks submission
-- D) Is removed from the model
+- A) Is removed from the model
+- B) Gets a default
+- C) Does not make the form invalid
+- D) Blocks submission
 
 <details><summary>Answer</summary>
 
-**B.** It is not validated.
+**C.** It is not validated.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 `submit` on an invalid form:
+## 7. 🟡 `submit` on an invalid form:
 
-- A) Throws
-- B) Clears the form
-- C) Does not call the action
-- D) Calls the action
+- A) Calls the action
+- B) Throws
+- C) Clears the form
+- D) Does not call the action
 
 <details><summary>Answer</summary>
 
-**C.** It returns `false`.
+**D.** It returns `false`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 `patchValue` with an extra key:
+## 8. 🔴 `patchValue` with an extra key:
 
-- A) Throws
-- B) Adds a control
-- C) Resets the form
-- D) Silently ignores it
+- A) Silently ignores it
+- B) Throws
+- C) Adds a control
+- D) Resets the form
 
 <details><summary>Answer</summary>
 
-**D.** A partial update.
+**A.** A partial update.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Signal Forms `required` for the value `0`:
+## 9. 🔴 Signal Forms `required` for the value `0`:
 
-- A) Treats it as present
-- B) Treats it as empty
-- C) Throws
-- D) Depends on the field type
+- A) Depends on the field type
+- B) Treats it as present
+- C) Treats it as empty
+- D) Throws
 
 <details><summary>Answer</summary>
 
-**A.** Zero is a value.
+**B.** Zero is a value.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Is form validation enough?
+## 10. 🔴 Is form validation enough?
 
-- A) Yes with `validateHttp`
-- B) No, the server checks too
-- C) Yes
-- D) Yes if typed
+- A) Yes if typed
+- B) Yes with `validateHttp`
+- C) No, the server checks too
+- D) Yes
 
 <details><summary>Answer</summary>
 
-**B.** The client can be bypassed.
+**C.** The client can be bypassed.
 → [Expert theory](expert.en.md)
 
 </details>

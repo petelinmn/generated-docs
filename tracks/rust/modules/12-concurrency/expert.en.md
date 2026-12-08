@@ -9,7 +9,7 @@ part: 2
 tags: [rust, concurrency, threads, synchronization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · Concurrency: expert
@@ -175,7 +175,15 @@ note: required because `guard` is used within this closure
 
 ## Interview questions
 
-<details><summary>1. Why may `scope` borrow?</summary>
+<details><summary>1. What does `join` return?</summary>
+
+A `Result` with the closure's value or the panic.
+
+→ [basics](basics.en.md#starting-a-thread)
+
+</details>
+
+<details><summary>2. Why may `scope` borrow?</summary>
 
 All threads finish before it returns.
 
@@ -183,7 +191,7 @@ All threads finish before it returns.
 
 </details>
 
-<details><summary>2. When does iterating a receiver end?</summary>
+<details><summary>3. When does iterating a receiver end?</summary>
 
 When all senders are dropped.
 
@@ -191,7 +199,7 @@ When all senders are dropped.
 
 </details>
 
-<details><summary>3. How is a `Mutex` unlocked?</summary>
+<details><summary>4. How is a `Mutex` unlocked?</summary>
 
 By dropping the guard.
 
@@ -199,7 +207,7 @@ By dropping the guard.
 
 </details>
 
-<details><summary>4. What does `sync_channel` give?</summary>
+<details><summary>5. What does `sync_channel` give?</summary>
 
 A bounded queue.
 
@@ -207,7 +215,7 @@ A bounded queue.
 
 </details>
 
-<details><summary>5. What is a poisoned `Mutex`?</summary>
+<details><summary>6. What is a poisoned `Mutex`?</summary>
 
 A holder panicked.
 
@@ -215,7 +223,7 @@ A holder panicked.
 
 </details>
 
-<details><summary>6. How long does a guard in a `match` scrutinee live?</summary>
+<details><summary>7. How long does a guard in a `match` scrutinee live?</summary>
 
 Until the `match` ends.
 
@@ -223,7 +231,7 @@ Until the `match` ends.
 
 </details>
 
-<details><summary>7. How do `Send` and `Sync` differ?</summary>
+<details><summary>8. How do `Send` and `Sync` differ?</summary>
 
 Moving the value versus sharing a reference.
 
@@ -231,7 +239,7 @@ Moving the value versus sharing a reference.
 
 </details>
 
-<details><summary>8. When is `Relaxed` enough?</summary>
+<details><summary>9. When is `Relaxed` enough?</summary>
 
 For an independent counter.
 
@@ -239,7 +247,7 @@ For an independent counter.
 
 </details>
 
-<details><summary>9. Why `wait_while`?</summary>
+<details><summary>10. Why `wait_while`?</summary>
 
 It guards against spurious wake-ups.
 
@@ -247,7 +255,7 @@ It guards against spurious wake-ups.
 
 </details>
 
-<details><summary>10. Does the compiler catch deadlocks?</summary>
+<details><summary>11. Does the compiler catch deadlocks?</summary>
 
 No.
 
@@ -267,6 +275,7 @@ No.
 
 ## Sources
 
+- [The Book: fearless concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html)
 - [std::thread](https://doc.rust-lang.org/std/thread/)
 - [std::sync](https://doc.rust-lang.org/std/sync/)
 - [std::sync::atomic](https://doc.rust-lang.org/std/sync/atomic/)

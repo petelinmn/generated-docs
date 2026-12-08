@@ -9,7 +9,7 @@ part: 1
 tags: [rust, collections, vector, hashmap, strings, utf-8]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Коллекции и строки: базовая теория
@@ -197,6 +197,7 @@ Some(30)
 
 ## Источники
 
+- [std::collections](https://doc.rust-lang.org/std/collections/)
 - [std::vec::Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [std::string::String](https://doc.rust-lang.org/std/string/struct.String.html)
 - [std::collections::HashMap](https://doc.rust-lang.org/std/collections/struct.HashMap.html)

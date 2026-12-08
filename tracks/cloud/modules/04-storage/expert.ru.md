@@ -9,7 +9,7 @@ part: 1
 tags: [storage, blob-storage, queues, sas, optimistic-concurrency]
 versions: "Azure Storage; Azurite 3.38.0; Azure.Storage.Blobs 12.30.2; Azure.Storage.Queues 12.28.2; Azure.Data.Tables 12.13.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Хранилище: экспертная теория
@@ -74,7 +74,15 @@ Azurite accepted 2 entities from two partitions
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что будет, если не удалить сообщение?</summary>
+<details><summary>1. Есть ли в Blob Storage папки?</summary>
+
+Нет, это префиксы имён.
+
+→ [основы](basics.ru.md#блобы)
+
+</details>
+
+<details><summary>2. Что будет, если не удалить сообщение?</summary>
 
 Оно снова станет видимым.
 
@@ -82,7 +90,7 @@ Azurite accepted 2 entities from two partitions
 
 </details>
 
-<details><summary>2. Что такое ядовитое сообщение?</summary>
+<details><summary>3. Что такое ядовитое сообщение?</summary>
 
 То, что падает при каждой обработке; его откладывают отдельно.
 
@@ -90,7 +98,7 @@ Azurite accepted 2 entities from two partitions
 
 </details>
 
-<details><summary>3. От чего зависит скорость запроса к таблице?</summary>
+<details><summary>4. От чего зависит скорость запроса к таблице?</summary>
 
 От того, заданы ли ключи партиции и строки.
 
@@ -98,7 +106,7 @@ Azurite accepted 2 entities from two partitions
 
 </details>
 
-<details><summary>4. Как не потерять параллельную запись?</summary>
+<details><summary>5. Как не потерять параллельную запись?</summary>
 
 Условие `IfMatch` с ETag и повтор.
 
@@ -106,7 +114,7 @@ Azurite accepted 2 entities from two partitions
 
 </details>
 
-<details><summary>5. Как отозвать SAS?</summary>
+<details><summary>6. Как отозвать SAS?</summary>
 
 Stored access policy, смена ключа или дождаться срока.
 
@@ -114,7 +122,7 @@ Stored access policy, смена ключа или дождаться срока
 
 </details>
 
-<details><summary>6. Какую SAS рекомендуют?</summary>
+<details><summary>7. Какую SAS рекомендуют?</summary>
 
 User delegation.
 
@@ -122,7 +130,7 @@ User delegation.
 
 </details>
 
-<details><summary>7. Можно ли читать архивный блоб?</summary>
+<details><summary>8. Можно ли читать архивный блоб?</summary>
 
 Только после регидратации.
 
@@ -130,7 +138,7 @@ User delegation.
 
 </details>
 
-<details><summary>8. Защищает ли GRS от случайного удаления?</summary>
+<details><summary>9. Защищает ли GRS от случайного удаления?</summary>
 
 Нет, удаление реплицируется.
 
@@ -138,7 +146,7 @@ User delegation.
 
 </details>
 
-<details><summary>9. Синхронна ли репликация между регионами?</summary>
+<details><summary>10. Синхронна ли репликация между регионами?</summary>
 
 Нет.
 
@@ -146,7 +154,7 @@ User delegation.
 
 </details>
 
-<details><summary>10. Достаточно ли тестов на эмуляторе?</summary>
+<details><summary>11. Достаточно ли тестов на эмуляторе?</summary>
 
 Нет, ограничения сервиса могут отличаться.
 
@@ -165,6 +173,7 @@ User delegation.
 
 ## Источники
 
+- [Storage redundancy](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)
 - [Access tiers](https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview)
 - [Shared access signatures](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview)
 - [Queue Storage](https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction)

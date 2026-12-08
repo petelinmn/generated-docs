@@ -9,7 +9,7 @@ part: 1
 tags: [golang, packages, modules, versioning, workspaces]
 versions: "Go 1.27; golang.org/x/sync 0.25.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Пакеты и модули: экспертная теория
@@ -80,7 +80,15 @@ module: learn built with go1.27.0
 
 ## Вопросы с собеседований
 
-<details><summary>1. В каком порядке инициализация?</summary>
+<details><summary>1. Чем пакет отличается от модуля?</summary>
+
+Пакет — папка кода, модуль — версионируемое дерево пакетов.
+
+→ [основы](basics.ru.md#пакеты)
+
+</details>
+
+<details><summary>2. В каком порядке инициализация?</summary>
 
 Импорты, переменные, `init`, затем `main`.
 
@@ -88,7 +96,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>2. Что в `go.sum`?</summary>
+<details><summary>3. Что в `go.sum`?</summary>
 
 Контрольные суммы модулей.
 
@@ -96,7 +104,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>3. Кто может импортировать `a/internal/x`?</summary>
+<details><summary>4. Кто может импортировать `a/internal/x`?</summary>
 
 Пакеты под `a/`.
 
@@ -104,7 +112,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>4. Как разорвать цикл импортов?</summary>
+<details><summary>5. Как разорвать цикл импортов?</summary>
 
 Третий пакет или интерфейс у потребителя.
 
@@ -112,7 +120,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>5. Что такое minimal version selection?</summary>
+<details><summary>6. Что такое minimal version selection?</summary>
 
 Берётся наибольшая из требуемых версий.
 
@@ -120,7 +128,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>6. Что меняется в пути у v2?</summary>
+<details><summary>7. Что меняется в пути у v2?</summary>
 
 Добавляется `/v2`.
 
@@ -128,7 +136,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>7. Видят ли ваш `replace` зависящие модули?</summary>
+<details><summary>8. Видят ли ваш `replace` зависящие модули?</summary>
 
 Нет.
 
@@ -136,7 +144,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>8. Для чего `GOPRIVATE`?</summary>
+<details><summary>9. Для чего `GOPRIVATE`?</summary>
 
 Приватные модули без прокси и sumdb.
 
@@ -144,7 +152,7 @@ module: learn built with go1.27.0
 
 </details>
 
-<details><summary>9. Как задать версию при сборке?</summary>
+<details><summary>10. Как задать версию при сборке?</summary>
 
 `-ldflags "-X main.version=..."`.
 
@@ -163,6 +171,7 @@ module: learn built with go1.27.0
 
 ## Источники
 
+- [Modules reference](https://go.dev/ref/mod)
 - [go.mod reference](https://go.dev/doc/modules/gomod-ref)
 - [Managing dependencies](https://go.dev/doc/modules/managing-dependencies)
 - [Workspaces tutorial](https://go.dev/doc/tutorial/workspaces)

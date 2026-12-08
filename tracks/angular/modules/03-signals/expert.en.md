@@ -9,7 +9,7 @@ part: 1
 tags: [angular, signals, reactivity]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Signals: expert
@@ -217,7 +217,15 @@ Reactive contexts are `computed` and `linkedSignal` evaluation, effects, templat
 
 ## Interview questions
 
-<details><summary>1. When is `computed` evaluated?</summary>
+<details><summary>1. How to read a signal?</summary>
+
+Call it.
+
+→ [basics](basics.en.md#signal-and-computed)
+
+</details>
+
+<details><summary>2. When is `computed` evaluated?</summary>
 
 On first read, and on a read after dependencies change.
 
@@ -225,7 +233,7 @@ On first read, and on a read after dependencies change.
 
 </details>
 
-<details><summary>2. Why did `push` not update?</summary>
+<details><summary>3. Why did `push` not update?</summary>
 
 The reference did not change.
 
@@ -233,7 +241,7 @@ The reference did not change.
 
 </details>
 
-<details><summary>3. Does an effect run synchronously with `set`?</summary>
+<details><summary>4. Does an effect run synchronously with `set`?</summary>
 
 No.
 
@@ -241,7 +249,7 @@ No.
 
 </details>
 
-<details><summary>4. Which signals are tracked?</summary>
+<details><summary>5. Which signals are tracked?</summary>
 
 Those read in the latest run.
 
@@ -249,7 +257,7 @@ Those read in the latest run.
 
 </details>
 
-<details><summary>5. When is `onCleanup` called?</summary>
+<details><summary>6. When is `onCleanup` called?</summary>
 
 Before the next run and on destroy.
 
@@ -257,7 +265,7 @@ Before the next run and on destroy.
 
 </details>
 
-<details><summary>6. What does `untracked` do?</summary>
+<details><summary>7. What does `untracked` do?</summary>
 
 Reads without subscribing.
 
@@ -265,7 +273,7 @@ Reads without subscribing.
 
 </details>
 
-<details><summary>7. How does `linkedSignal` differ from `computed`?</summary>
+<details><summary>8. How does `linkedSignal` differ from `computed`?</summary>
 
 It is writable.
 
@@ -273,7 +281,7 @@ It is writable.
 
 </details>
 
-<details><summary>8. Is a read after `await` tracked?</summary>
+<details><summary>9. Is a read after `await` tracked?</summary>
 
 No.
 
@@ -281,7 +289,7 @@ No.
 
 </details>
 
-<details><summary>9. May `computed` write a signal?</summary>
+<details><summary>10. May `computed` write a signal?</summary>
 
 No, error NG0600.
 
@@ -299,6 +307,7 @@ No, error NG0600.
 
 ## Sources
 
+- [Signals](https://angular.dev/guide/signals)
 - [linkedSignal](https://angular.dev/guide/signals/linked-signal)
 - [Effects](https://angular.dev/guide/signals/effect)
 - [effect API](https://angular.dev/api/core/effect)

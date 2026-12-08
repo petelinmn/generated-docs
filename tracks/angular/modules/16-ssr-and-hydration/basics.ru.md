@@ -144,6 +144,7 @@ product/2/index.html
 
 ## Источники
 
+- [Server-side rendering](https://angular.dev/guide/ssr)
 - [Hydration](https://angular.dev/guide/hydration)
 - [Incremental hydration](https://angular.dev/guide/incremental-hydration)
 - [Preventing SSRF](https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf)

@@ -92,7 +92,15 @@ ng build ui-kit
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает презентационный компонент?</summary>
+<details><summary>1. Как группировать файлы?</summary>
+
+По функциональности.
+
+→ [основы](basics.ru.md#папки-по-функциональности)
+
+</details>
+
+<details><summary>2. Что делает презентационный компонент?</summary>
 
 Показывает входы и сообщает о событиях.
 
@@ -100,7 +108,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>2. Какой модификатор для члена, читаемого только шаблоном?</summary>
+<details><summary>3. Какой модификатор для члена, читаемого только шаблоном?</summary>
 
 `protected`.
 
@@ -108,7 +116,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>3. Почему абстрактный класс удобнее интерфейса?</summary>
+<details><summary>4. Почему абстрактный класс удобнее интерфейса?</summary>
 
 Он существует во время работы и служит токеном.
 
@@ -116,7 +124,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>4. Что даёт `makeEnvironmentProviders`?</summary>
+<details><summary>5. Что даёт `makeEnvironmentProviders`?</summary>
 
 Запрещает подключать в компоненте.
 
@@ -124,7 +132,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>5. Как перехватить необработанные ошибки?</summary>
+<details><summary>6. Как перехватить необработанные ошибки?</summary>
 
 Своим `ErrorHandler`.
 
@@ -132,7 +140,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>6. Где проверять правила импортов?</summary>
+<details><summary>7. Где проверять правила импортов?</summary>
 
 В CI.
 
@@ -140,7 +148,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>7. Куда класть `@angular/core` в библиотеке?</summary>
+<details><summary>8. Куда класть `@angular/core` в библиотеке?</summary>
 
 В `peerDependencies`.
 
@@ -148,7 +156,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>8. Цена абстракции без второй реализации?</summary>
+<details><summary>9. Цена абстракции без второй реализации?</summary>
 
 Лишний код без пользы.
 
@@ -156,7 +164,7 @@ ng build ui-kit
 
 </details>
 
-<details><summary>9. Освобождается ли корневой сервис при уходе из раздела?</summary>
+<details><summary>10. Освобождается ли корневой сервис при уходе из раздела?</summary>
 
 Нет.
 
@@ -176,6 +184,7 @@ ng build ui-kit
 
 ## Источники
 
+- [Style guide](https://angular.dev/style-guide)
 - [Creating libraries](https://angular.dev/tools/libraries/creating-libraries)
 - [makeEnvironmentProviders](https://angular.dev/api/core/makeEnvironmentProviders)
 - [provideAppInitializer](https://angular.dev/api/core/provideAppInitializer)

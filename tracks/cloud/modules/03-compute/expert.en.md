@@ -9,7 +9,7 @@ part: 1
 tags: [compute, virtual-machines, app-service, container-apps, autoscaling]
 versions: "Azure VMs, App Service, Container Apps, Functions; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Compute: expert
@@ -92,7 +92,15 @@ The mappings are approximate: scaling and billing models differ.
 
 ## Interview questions
 
-<details><summary>1. What do apps in one plan share?</summary>
+<details><summary>1. You shut a VM down from the OS. Do you stop paying?</summary>
+
+No, it must be deallocated.
+
+→ [basics](basics.en.md#vm-power-states-and-billing)
+
+</details>
+
+<details><summary>2. What do apps in one plan share?</summary>
 
 Machines and their scaling.
 
@@ -100,7 +108,7 @@ Machines and their scaling.
 
 </details>
 
-<details><summary>2. App Service or Container Apps?</summary>
+<details><summary>3. App Service or Container Apps?</summary>
 
 A web app without container specifics, or containers with event-driven scaling.
 
@@ -108,7 +116,7 @@ A web app without container specifics, or containers with event-driven scaling.
 
 </details>
 
-<details><summary>3. How to set `Db:Host` by environment variable?</summary>
+<details><summary>4. How to set `Db:Host` by environment variable?</summary>
 
 `Db__Host`.
 
@@ -116,7 +124,7 @@ A web app without container specifics, or containers with event-driven scaling.
 
 </details>
 
-<details><summary>4. What does a swap not move?</summary>
+<details><summary>5. What does a swap not move?</summary>
 
 Domains, scale settings, managed identity, slot settings.
 
@@ -124,7 +132,7 @@ Domains, scale settings, managed identity, slot settings.
 
 </details>
 
-<details><summary>5. The price of scaling to zero?</summary>
+<details><summary>6. The price of scaling to zero?</summary>
 
 Latency of the first request.
 
@@ -132,7 +140,7 @@ Latency of the first request.
 
 </details>
 
-<details><summary>6. How to avoid flapping?</summary>
+<details><summary>7. How to avoid flapping?</summary>
 
 One metric and a gap between thresholds.
 
@@ -140,7 +148,7 @@ One metric and a gap between thresholds.
 
 </details>
 
-<details><summary>7. What about a task longer than the shutdown time?</summary>
+<details><summary>8. What about a task longer than the shutdown time?</summary>
 
 Make it repeatable and requeue it.
 
@@ -148,7 +156,7 @@ Make it repeatable and requeue it.
 
 </details>
 
-<details><summary>8. What suits Spot?</summary>
+<details><summary>9. What suits Spot?</summary>
 
 Interruptible work with checkpoints.
 
@@ -156,7 +164,7 @@ Interruptible work with checkpoints.
 
 </details>
 
-<details><summary>9. Why not keep a long operation in an HTTP function?</summary>
+<details><summary>10. Why not keep a long operation in an HTTP function?</summary>
 
 The response is limited to 230 seconds.
 
@@ -175,6 +183,7 @@ The response is limited to 230 seconds.
 
 ## Sources
 
+- [Compute decision tree](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree)
 - [VM states and billing](https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing)
 - [Virtual Machine Scale Sets](https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview)
 - [App Service plans](https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans)

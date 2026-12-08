@@ -9,7 +9,7 @@ part: 2
 tags: [serverless, azure-functions, durable-functions, triggers, idempotency]
 versions: "Azure Functions 4.x, isolated worker 2.52.0; .NET 10 for functions; .NET 11 for models"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 08 · Serverless
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A binding is for:
+## 1. 🟢 What starts a function?
 
-- A) Choosing a plan
-- B) Connecting an input or output declaratively
-- C) Always running on a timer
-- D) Encrypting code
+- A) DNS
+- B) A trigger
+- C) An output binding
+- D) A developer, always manually
 
 <details><summary>Answer</summary>
 
-**B.** Less client code.
+**B.** There is exactly one trigger.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A new .NET Functions app uses:
+## 2. 🟢 A binding is for:
 
-- A) WebForms
-- B) Either, no difference
-- C) Isolated worker
-- D) In-process
+- A) Encrypting code
+- B) Choosing a plan
+- C) Connecting an input or output declaratively
+- D) Always running on a timer
 
 <details><summary>Answer</summary>
 
-**C.** In-process is out of support.
+**C.** Less client code.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Long work started by an HTTP request:
+## 3. 🟢 A new .NET Functions app uses:
 
-- A) Hold the connection for an hour
-- B) Raise the client timeout
-- C) Skip the response
-- D) Accept, queue, return `202`
+- A) In-process
+- B) WebForms
+- C) Either, no difference
+- D) Isolated worker
 
 <details><summary>Answer</summary>
 
-**D.** HTTP responses are time-limited.
+**D.** In-process is out of support.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A queue message always fails. The outcome:
+## 4. 🟢 Long work started by an HTTP request:
 
-- A) Five tries, then the poison queue
-- B) Endless retries
-- C) Deleted after one
-- D) Stops the app
+- A) Accept, queue, return `202`
+- B) Hold the connection for an hour
+- C) Raise the client timeout
+- D) Skip the response
 
 <details><summary>Answer</summary>
 
-**A.** The queue is not blocked.
+**A.** HTTP responses are time-limited.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A queue message always fails. The outcome:
+
+- A) Stops the app
+- B) Five tries, then the poison queue
+- C) Endless retries
+- D) Deleted after one
+
+<details><summary>Answer</summary>
+
+**B.** The queue is not blocked.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 The main way to cut cold start under strict requirements:
+## 6. 🟡 The main way to cut cold start under strict requirements:
 
-- A) Less memory
-- B) Pre-warmed instances
-- C) More functions
-- D) A longer timeout
+- A) A longer timeout
+- B) Less memory
+- C) Pre-warmed instances
+- D) More functions
 
 <details><summary>Answer</summary>
 
-**B.** The instance is already running.
+**C.** The instance is already running.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Functions scaled out and took the database down. What to do?
+## 7. 🟡 Functions scaled out and took the database down. What to do?
 
-- A) Increase retries
-- B) Disable logs
-- C) Limit concurrency and instance count
-- D) Remove the trigger
+- A) Remove the trigger
+- B) Increase retries
+- C) Disable logs
+- D) Limit concurrency and instance count
 
 <details><summary>Answer</summary>
 
-**C.** Scaling must respect dependencies.
+**D.** Scaling must respect dependencies.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Where is the `HttpClient` declared?
+## 8. 🟡 Where is the `HttpClient` declared?
 
-- A) A new one per call
-- B) In the queue
-- C) In `host.json`
-- D) One per application
+- A) One per application
+- B) A new one per call
+- C) In the queue
+- D) In `host.json`
 
 <details><summary>Answer</summary>
 
-**D.** Connections are reused.
+**A.** Connections are reused.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 `DateTime.UtcNow` in an orchestrator:
+## 9. 🔴 `DateTime.UtcNow` in an orchestrator:
 
-- A) Breaks determinism
-- B) Is always fine
-- C) Speeds up replay
-- D) Does not compile
+- A) Does not compile
+- B) Breaks determinism
+- C) Is always fine
+- D) Speeds up replay
 
 <details><summary>Answer</summary>
 
-**A.** Use the context's time.
+**B.** Use the context's time.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 On replay, what does the orchestrator do with a finished activity?
+## 10. 🔴 On replay, what does the orchestrator do with a finished activity?
 
-- A) Asks the user
-- B) Takes the result from history
-- C) Runs it again
-- D) Skips it with no result
+- A) Skips it with no result
+- B) Asks the user
+- C) Takes the result from history
+- D) Runs it again
 
 <details><summary>Answer</summary>
 
-**B.** So the code must take the same path.
+**C.** So the code must take the same path.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Steps were reordered and deployed while instances were running:
+## 11. 🔴 Steps were reordered and deployed while instances were running:
 
-- A) Instances restart cleanly
-- B) History is rewritten
-- C) Replay may not match history
-- D) Everything continues
+- A) Everything continues
+- B) Instances restart cleanly
+- C) History is rewritten
+- D) Replay may not match history
 
 <details><summary>Answer</summary>
 
-**C.** Version orchestrations.
+**D.** Version orchestrations.
 → [Expert theory](expert.en.md)
 
 </details>

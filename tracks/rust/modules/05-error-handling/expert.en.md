@@ -9,7 +9,7 @@ part: 1
 tags: [rust, error-handling, result, thiserror, anyhow, panic]
 versions: "Rust 1.100; edition 2024; thiserror 2.0.21; anyhow 1.0.105"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Error handling: expert
@@ -105,7 +105,15 @@ A panic while already unwinding from another one also aborts the process.
 
 ## Interview questions
 
-<details><summary>1. What does `?` do?</summary>
+<details><summary>1. What is `Result`?</summary>
+
+An `enum` with `Ok` and `Err`.
+
+→ [basics](basics.en.md#result)
+
+</details>
+
+<details><summary>2. What does `?` do?</summary>
 
 Unwraps success or returns the error.
 
@@ -113,7 +121,7 @@ Unwraps success or returns the error.
 
 </details>
 
-<details><summary>2. When to panic?</summary>
+<details><summary>3. When to panic?</summary>
 
 When the program's assumptions are broken.
 
@@ -121,7 +129,7 @@ When the program's assumptions are broken.
 
 </details>
 
-<details><summary>3. Why implement `From` for an error?</summary>
+<details><summary>4. Why implement `From` for an error?</summary>
 
 So `?` converts it.
 
@@ -129,7 +137,7 @@ So `?` converts it.
 
 </details>
 
-<details><summary>4. How to get the concrete type behind `Box<dyn Error>`?</summary>
+<details><summary>5. How to get the concrete type behind `Box<dyn Error>`?</summary>
 
 `downcast_ref`.
 
@@ -137,7 +145,7 @@ So `?` converts it.
 
 </details>
 
-<details><summary>5. When `thiserror`?</summary>
+<details><summary>6. When `thiserror`?</summary>
 
 When callers match on variants.
 
@@ -145,7 +153,7 @@ When callers match on variants.
 
 </details>
 
-<details><summary>6. What does `context` add?</summary>
+<details><summary>7. What does `context` add?</summary>
 
 What was being done when it failed.
 
@@ -153,7 +161,7 @@ What was being done when it failed.
 
 </details>
 
-<details><summary>7. What does `collect` into `Result<Vec<_>, _>` give?</summary>
+<details><summary>8. What does `collect` into `Result<Vec<_>, _>` give?</summary>
 
 All values or the first error.
 
@@ -161,7 +169,7 @@ All values or the first error.
 
 </details>
 
-<details><summary>8. What is `catch_unwind` for?</summary>
+<details><summary>9. What is `catch_unwind` for?</summary>
 
 To stop a panic at a boundary.
 
@@ -169,7 +177,7 @@ To stop a panic at a boundary.
 
 </details>
 
-<details><summary>9. What does `panic = "abort"` change?</summary>
+<details><summary>10. What does `panic = "abort"` change?</summary>
 
 No unwinding, no destructors.
 
@@ -187,6 +195,7 @@ No unwinding, no destructors.
 
 ## Sources
 
+- [The Book: error handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
 - [std::result](https://doc.rust-lang.org/std/result/)
 - [std::error::Error](https://doc.rust-lang.org/std/error/trait.Error.html)
 - [std::panic](https://doc.rust-lang.org/std/panic/)

@@ -9,7 +9,7 @@ part: 1
 tags: [networking, vnet, network-security-group, private-endpoint, load-balancing]
 versions: "Azure Virtual Network; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Сети: продвинутая теория
@@ -60,6 +60,7 @@ Traffic Manager не пропускает трафик через себя: он
 
 ## Источники
 
+- [Virtual network FAQ](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq)
 - [Network security groups](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview)
 - [Virtual network peering](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview)
 - [Private endpoints](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)

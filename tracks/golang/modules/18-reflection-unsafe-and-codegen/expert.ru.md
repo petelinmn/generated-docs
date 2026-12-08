@@ -9,7 +9,7 @@ part: 3
 tags: [golang, reflection, unsafe, code-generation, build-tags, cgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 18 · Reflect, unsafe и генерация кода: экспертная теория
@@ -67,7 +67,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Кто читает теги структур?</summary>
+<details><summary>1. Чем `Kind` отличается от `Type`?</summary>
+
+`Kind` — устройство, `Type` — конкретный тип.
+
+→ [основы](basics.ru.md#тип-и-вид)
+
+</details>
+
+<details><summary>2. Кто читает теги структур?</summary>
 
 Код через `reflect`.
 
@@ -75,7 +83,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Когда значение можно изменить?</summary>
+<details><summary>3. Когда значение можно изменить?</summary>
 
 Экспортированное и достигнутое через указатель.
 
@@ -83,7 +91,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Почему рефлексия дорога?</summary>
+<details><summary>4. Почему рефлексия дорога?</summary>
 
 Проверки и поиск во время выполнения.
 
@@ -91,7 +99,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Вызывает ли `go build` генераторы?</summary>
+<details><summary>5. Вызывает ли `go build` генераторы?</summary>
 
 Нет.
 
@@ -99,7 +107,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Чем опасен `unsafe.String`?</summary>
+<details><summary>6. Чем опасен `unsafe.String`?</summary>
 
 Изменение байтов меняет «неизменяемую» строку.
 
@@ -107,7 +115,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Как включить файл только с тегом?</summary>
+<details><summary>7. Как включить файл только с тегом?</summary>
 
 `//go:build tag`.
 
@@ -115,7 +123,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Что требуется для cgo?</summary>
+<details><summary>8. Что требуется для cgo?</summary>
 
 Компилятор C и `CGO_ENABLED=1`.
 
@@ -123,7 +131,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Третий закон рефлексии?</summary>
+<details><summary>9. Третий закон рефлексии?</summary>
 
 Изменять можно только изменяемое значение.
 
@@ -131,7 +139,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Почему `uintptr` не указатель?</summary>
+<details><summary>10. Почему `uintptr` не указатель?</summary>
 
 GC его не видит.
 
@@ -150,6 +158,7 @@ GC его не видит.
 
 ## Источники
 
+- [reflect](https://pkg.go.dev/reflect)
 - [The Laws of Reflection](https://go.dev/blog/laws-of-reflection)
 - [unsafe](https://pkg.go.dev/unsafe)
 - [Generating code](https://go.dev/blog/generate)

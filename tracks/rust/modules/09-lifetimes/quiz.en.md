@@ -9,7 +9,7 @@ part: 2
 tags: [rust, lifetimes, borrowing, references]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 09 · Lifetimes
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `fn f(s: &str) -> &str`:
+## 1. 🟢 `fn f(a: &str, b: &str) -> &str` without annotations:
 
-- A) The result owns its data
-- B) The result is tied to `s`
-- C) The result is `'static`
-- D) An error
+- A) Compiles by copying
+- B) Does not compile
+- C) Takes `a`'s lifetime
+- D) Takes `'static`
 
 <details><summary>Answer</summary>
 
-**B.** Elision rule two.
+**B.** The rules cannot pick a source.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 The type of a string literal:
+## 2. 🟢 `fn f(s: &str) -> &str`:
 
-- A) `&str` bounded by the function
-- B) `char[]`
-- C) `&'static str`
-- D) `String`
+- A) An error
+- B) The result owns its data
+- C) The result is tied to `s`
+- D) The result is `'static`
 
 <details><summary>Answer</summary>
 
-**C.** It lives in the binary.
+**C.** Elision rule two.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 Does `String` satisfy `T: 'static`?
+## 3. 🟢 The type of a string literal:
 
-- A) No
-- B) Only constants
-- C) Only in a `Box`
-- D) Yes
+- A) `String`
+- B) `&str` bounded by the function
+- C) `char[]`
+- D) `&'static str`
 
 <details><summary>Answer</summary>
 
-**D.** It borrows nothing.
+**D.** It lives in the binary.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 Does `String` satisfy `T: 'static`?
+
+- A) Yes
+- B) No
+- C) Only constants
+- D) Only in a `Box`
+
+<details><summary>Answer</summary>
+
+**A.** It borrows nothing.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `fn peek(&mut self) -> &str` on `Parser<'a>`:
+## 5. 🟡 `fn peek(&mut self) -> &str` on `Parser<'a>`:
 
-- A) The result keeps `self` borrowed
-- B) The result lives `'a`
-- C) The result is `'static`
-- D) The declaration fails
+- A) The declaration fails
+- B) The result keeps `self` borrowed
+- C) The result lives `'a`
+- D) The result is `'static`
 
 <details><summary>Answer</summary>
 
-**A.** Elision picks `self`.
+**B.** Elision picks `self`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 A thread must read a local `Vec` without copying:
+## 6. 🟡 A thread must read a local `Vec` without copying:
 
-- A) `unsafe` is required
-- B) `thread::scope`
-- C) `thread::spawn` with `&`
-- D) `'static` on the variable
+- A) `'static` on the variable
+- B) `unsafe` is required
+- C) `thread::scope`
+- D) `thread::spawn` with `&`
 
 <details><summary>Answer</summary>
 
-**B.** The scope guarantees completion.
+**C.** The scope guarantees completion.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 A struct with a `&'a str` field:
+## 7. 🟡 A struct with a `&'a str` field:
 
-- A) Extends the string's life
-- B) Requires `Rc`
-- C) Cannot outlive the string
-- D) Copies the string
+- A) Copies the string
+- B) Extends the string's life
+- C) Requires `Rc`
+- D) Cannot outlive the string
 
 <details><summary>Answer</summary>
 
-**C.** It is a borrow.
+**D.** It is a borrow.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 Pushing a temporary reference into a `Vec<&'static str>` via `&mut`:
+## 8. 🔴 Pushing a temporary reference into a `Vec<&'static str>` via `&mut`:
 
-- A) Allowed
-- B) Copied to static memory
-- C) Panics on read
-- D) Forbidden by invariance
+- A) Forbidden by invariance
+- B) Allowed
+- C) Copied to static memory
+- D) Panics on read
 
 <details><summary>Answer</summary>
 
-**D.** Otherwise a dangling reference appears.
+**A.** Otherwise a dangling reference appears.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 `'long: 'short` means:
+## 9. 🔴 `'long: 'short` means:
 
-- A) `'long` outlives `'short`
-- B) `'short` outlives `'long`
-- C) They are equal
-- D) It is type inheritance
+- A) It is type inheritance
+- B) `'long` outlives `'short`
+- C) `'short` outlives `'long`
+- D) They are equal
 
 <details><summary>Answer</summary>
 
-**A.** Read left to right.
+**B.** Read left to right.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A struct referring to its own field:
+## 10. 🔴 A struct referring to its own field:
 
-- A) Done with `derive`
-- B) Cannot be expressed with plain references
-- C) Just needs `'a`
-- D) Just needs `'static`
+- A) Just needs `'static`
+- B) Done with `derive`
+- C) Cannot be expressed with plain references
+- D) Just needs `'a`
 
 <details><summary>Answer</summary>
 
-**B.** A move would invalidate it.
+**C.** A move would invalidate it.
 → [Expert theory](expert.en.md)
 
 </details>

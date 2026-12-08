@@ -140,7 +140,15 @@ console.log(store.double());
 
 ## Interview questions
 
-<details><summary>1. Why a private writable signal?</summary>
+<details><summary>1. Where to keep state one component needs?</summary>
+
+In that component.
+
+→ [basics](basics.en.md#in-a-component)
+
+</details>
+
+<details><summary>2. Why a private writable signal?</summary>
 
 So changes go through methods.
 
@@ -148,7 +156,7 @@ So changes go through methods.
 
 </details>
 
-<details><summary>2. Store the object or its `id`?</summary>
+<details><summary>3. Store the object or its `id`?</summary>
 
 The `id`, and derive the object.
 
@@ -156,7 +164,7 @@ The `id`, and derive the object.
 
 </details>
 
-<details><summary>3. What changes SignalStore state?</summary>
+<details><summary>4. What changes SignalStore state?</summary>
 
 `patchState`.
 
@@ -164,7 +172,7 @@ The `id`, and derive the object.
 
 </details>
 
-<details><summary>4. May `patchState` be called from outside?</summary>
+<details><summary>5. May `patchState` be called from outside?</summary>
 
 Not by default.
 
@@ -172,7 +180,7 @@ Not by default.
 
 </details>
 
-<details><summary>5. How to read a nested field?</summary>
+<details><summary>6. How to read a nested field?</summary>
 
 `store.user.theme()`.
 
@@ -180,7 +188,7 @@ Not by default.
 
 </details>
 
-<details><summary>6. Does `addEntities` replace an existing record?</summary>
+<details><summary>7. Does `addEntities` replace an existing record?</summary>
 
 No.
 
@@ -188,7 +196,7 @@ No.
 
 </details>
 
-<details><summary>7. Where does `catchError` go in `rxMethod`?</summary>
+<details><summary>8. Where does `catchError` go in `rxMethod`?</summary>
 
 Inside `switchMap`.
 
@@ -196,7 +204,7 @@ Inside `switchMap`.
 
 </details>
 
-<details><summary>8. How to reuse part of a store?</summary>
+<details><summary>9. How to reuse part of a store?</summary>
 
 `signalStoreFeature`.
 
@@ -204,7 +212,7 @@ Inside `switchMap`.
 
 </details>
 
-<details><summary>9. How to write state in a test?</summary>
+<details><summary>10. How to write state in a test?</summary>
 
 `unprotected`.
 
@@ -223,5 +231,6 @@ Inside `switchMap`.
 
 ## Sources
 
+- [SignalStore](https://ngrx.io/guide/signals/signal-store)
 - [NgRx source](https://github.com/ngrx/platform/tree/main/modules/signals)
 - [Signals](https://angular.dev/guide/signals)

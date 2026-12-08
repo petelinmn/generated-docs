@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, python, uv, pytest, ruff]
 versions: "uv 0.13.13, Python 3.15 and 3.14, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: CI for a Python project
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Where does pytest belong?
+## 1. 🟢 What does `uv sync` do?
 
-- A) Nowhere
-- B) In the `dev` dependency group
-- C) In `dependencies`
-- D) In `build-system`
+- A) Publishes the package
+- B) Brings the environment in line with the project
+- C) Pushes to git
+- D) Runs tests
 
 <details><summary>Answer</summary>
 
-**B.** Package users do not need it.
+**B.** Installation from the lock file.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 What does `ruff format --check` check?
+## 2. 🟢 Where does pytest belong?
 
-- A) Tests
-- B) Vulnerabilities
-- C) Formatting without changing files
-- D) Types
+- A) In `build-system`
+- B) Nowhere
+- C) In the `dev` dependency group
+- D) In `dependencies`
 
 <details><summary>Answer</summary>
 
-**C.** Meant for CI.
+**C.** Package users do not need it.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Why a Python matrix?
+## 3. 🟢 What does `ruff format --check` check?
 
-- A) To speed up one test
-- B) To replace the lock
-- C) For publishing
-- D) To check every supported version
+- A) Types
+- B) Tests
+- C) Vulnerabilities
+- D) Formatting without changing files
 
 <details><summary>Answer</summary>
 
-**D.** Behaviour differs.
+**D.** Meant for CI.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A dependency was added without `uv lock`; `--locked`:
+## 4. 🟢 Why a Python matrix?
 
-- A) Fails
-- B) Installs silently
-- C) Updates the lock
-- D) Skips tests
+- A) To check every supported version
+- B) To speed up one test
+- C) To replace the lock
+- D) For publishing
 
 <details><summary>Answer</summary>
 
-**A.** The lock must be current.
+**A.** Behaviour differs.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A dependency was added without `uv lock`; `--locked`:
+
+- A) Skips tests
+- B) Fails
+- C) Installs silently
+- D) Updates the lock
+
+<details><summary>Answer</summary>
+
+**B.** The lock must be current.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 And `--frozen`?
+## 6. 🟡 And `--frozen`?
 
-- A) Deletes the lock
-- B) Installs the old lock, without the new dependency
-- C) Also fails
-- D) Installs the new dependency
+- A) Installs the new dependency
+- B) Deletes the lock
+- C) Installs the old lock, without the new dependency
+- D) Also fails
 
 <details><summary>Answer</summary>
 
-**B.** Freshness is not checked.
+**C.** Freshness is not checked.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What does ruff's `--output-format github` give?
+## 7. 🟡 What does ruff's `--output-format github` give?
 
-- A) A report on PyPI
-- B) Nothing
-- C) Annotations on the pull request
-- D) Auto fixes
+- A) Auto fixes
+- B) A report on PyPI
+- C) Nothing
+- D) Annotations on the pull request
 
 <details><summary>Answer</summary>
 
-**C.** These are workflow commands.
+**D.** These are workflow commands.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Why upload reports with `!cancelled()`?
+## 8. 🟡 Why upload reports with `!cancelled()`?
+
+- A) They matter most on failure
+- B) It is faster
+- C) Otherwise access is denied
+- D) It is mandatory
+
+<details><summary>Answer</summary>
+
+**A.** The default condition is success.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 pytest collected no tests. The code:
+
+- A) 2
+- B) 5
+- C) 0
+- D) 1
+
+<details><summary>Answer</summary>
+
+**B.** A dedicated code.
+→ [Expert theory](expert.en.md)
+
+</details>
+
+## 10. 🔴 What does the PyPI publishing job need?
+
+- A) `contents: write`
+- B) A personal computer
+- C) `id-token: write` and a Trusted Publisher
+- D) A password in the repository
+
+<details><summary>Answer</summary>
+
+**C.** The token comes through OIDC.
+→ [Expert theory](expert.en.md)
+
+</details>
+
+## 11. 🔴 Why are building and publishing separate?
 
 - A) It is faster
-- B) Otherwise access is denied
-- C) It is mandatory
-- D) They matter most on failure
+- B) PyPI requires two workflows
+- C) No reason
+- D) Build code gets no publishing rights
 
 <details><summary>Answer</summary>
 
-**D.** The default condition is success.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 pytest collected no tests. The code:
-
-- A) 5
-- B) 0
-- C) 1
-- D) 2
-
-<details><summary>Answer</summary>
-
-**A.** A dedicated code.
-→ [Expert theory](expert.en.md)
-
-</details>
-
-## 9. 🔴 What does the PyPI publishing job need?
-
-- A) A personal computer
-- B) `id-token: write` and a Trusted Publisher
-- C) A password in the repository
-- D) `contents: write`
-
-<details><summary>Answer</summary>
-
-**B.** The token comes through OIDC.
-→ [Expert theory](expert.en.md)
-
-</details>
-
-## 10. 🔴 Why are building and publishing separate?
-
-- A) PyPI requires two workflows
-- B) No reason
-- C) Build code gets no publishing rights
-- D) It is faster
-
-<details><summary>Answer</summary>
-
-**C.** Least privilege.
+**D.** Least privilege.
 → [Expert theory](expert.en.md)
 
 </details>

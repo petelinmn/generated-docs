@@ -9,7 +9,7 @@ part: 3
 tags: [cost, finops, reservations, spot-vm, budget]
 versions: "Microsoft Cost Management; Azure Retail Prices API 2023-01-01-preview; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 15 · Cost management
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 After `az vm deallocate` you still pay for:
+## 1. 🟢 A VM was powered off with `shutdown` inside the OS:
 
-- A) Nothing
-- B) Disks
-- C) Compute
-- D) Inbound traffic
+- A) The VM is deleted
+- B) Compute is still billed
+- C) Nothing is billed
+- D) Only disks are billed
 
 <details><summary>Answer</summary>
 
-**B.** The storage is still there.
+**B.** That is Stopped (allocated).
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A budget of 1000 is exceeded. Azure:
+## 2. 🟢 After `az vm deallocate` you still pay for:
 
-- A) Deletes resources
-- B) Forbids new ones
-- C) Sends alerts
-- D) Stops all VMs
+- A) Inbound traffic
+- B) Nothing
+- C) Disks
+- D) Compute
 
 <details><summary>Answer</summary>
 
-**C.** A budget only notifies.
+**C.** The storage is still there.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 Cost data appears:
+## 3. 🟢 A budget of 1000 is exceeded. Azure:
 
-- A) Instantly
-- B) Once a year
-- C) Only on the invoice
-- D) Usually after 8–24 hours
+- A) Stops all VMs
+- B) Deletes resources
+- C) Forbids new ones
+- D) Sends alerts
 
 <details><summary>Answer</summary>
 
-**D.** Allow for the delay.
+**D.** A budget only notifies.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A VM runs 30% of the time. Cheaper:
+## 4. 🟢 Cost data appears:
 
-- A) Pay-as-you-go with deallocation
-- B) A one-year reservation
-- C) A three-year reservation
-- D) Two VMs
+- A) Usually after 8–24 hours
+- B) Instantly
+- C) Once a year
+- D) Only on the invoice
 
 <details><summary>Answer</summary>
 
-**A.** Below break-even.
+**A.** Allow for the delay.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A VM runs 30% of the time. Cheaper:
+
+- A) Two VMs
+- B) Pay-as-you-go with deallocation
+- C) A one-year reservation
+- D) A three-year reservation
+
+<details><summary>Answer</summary>
+
+**B.** Below break-even.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Savings plan commitment unused in an hour:
+## 6. 🟡 Savings plan commitment unused in an hour:
 
-- A) Extends the term
-- B) Is lost
-- C) Carries over
-- D) Is refunded
+- A) Is refunded
+- B) Extends the term
+- C) Is lost
+- D) Carries over
 
 <details><summary>Answer</summary>
 
-**B.** The commitment is hourly.
+**C.** The commitment is hourly.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 A VM reservation covers:
+## 7. 🟡 A VM reservation covers:
 
-- A) The whole subscription bill
-- B) Logs
-- C) Compute only
-- D) Windows, disks and network
+- A) Windows, disks and network
+- B) The whole subscription bill
+- C) Logs
+- D) Compute only
 
 <details><summary>Answer</summary>
 
-**C.** The rest is billed separately.
+**D.** The rest is billed separately.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Before eviction a Spot VM gives:
+## 8. 🟡 Before eviction a Spot VM gives:
 
-- A) A day
-- B) An hour
-- C) A 99.9% SLA
-- D) About 30 seconds
+- A) About 30 seconds
+- B) A day
+- C) An hour
+- D) A 99.9% SLA
 
 <details><summary>Answer</summary>
 
-**D.** There is no SLA.
+**A.** There is no SLA.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 The first optimization step:
+## 9. 🔴 The first optimization step:
 
-- A) See who spends on what
-- B) Buy a 3-year reservation
-- C) Rewrite as serverless
-- D) Change clouds
+- A) Change clouds
+- B) See who spends on what
+- C) Buy a 3-year reservation
+- D) Rewrite as serverless
 
 <details><summary>Answer</summary>
 
-**A.** Without visibility you cannot tell what to optimize.
+**B.** Without visibility you cannot tell what to optimize.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The bill rose 30% while orders rose 60%. Cost per order:
+## 10. 🔴 The bill rose 30% while orders rose 60%. Cost per order:
 
-- A) Rose 90%
-- B) Fell
-- C) Rose 30%
-- D) Is unchanged
+- A) Is unchanged
+- B) Rose 90%
+- C) Fell
+- D) Rose 30%
 
 <details><summary>Answer</summary>
 
-**B.** 1.3 / 1.6 is below one.
+**C.** 1.3 / 1.6 is below one.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Cost Management tag inheritance:
+## 11. 🔴 Cost Management tag inheritance:
 
-- A) Deletes untagged resources
-- B) Forbids creation without tags
-- C) Adds tags to usage records
-- D) Changes tags on resources
+- A) Changes tags on resources
+- B) Deletes untagged resources
+- C) Forbids creation without tags
+- D) Adds tags to usage records
 
 <details><summary>Answer</summary>
 
-**C.** Resources are not modified.
+**D.** Resources are not modified.
 → [Expert theory](expert.en.md)
 
 </details>

@@ -9,7 +9,7 @@ part: 3
 tags: [golang, scheduler, memory-model, concurrency, data-race]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Scheduler and memory model: expert
@@ -136,7 +136,15 @@ The Go memory model gives race-free programs sequentially consistent behaviour. 
 
 ## Interview questions
 
-<details><summary>1. Is goroutine start order guaranteed?</summary>
+<details><summary>1. What does `GOMAXPROCS` limit?</summary>
+
+The number of Ps: goroutines running Go code at once.
+
+→ [basics](basics.en.md#goroutines-and-processors)
+
+</details>
+
+<details><summary>2. Is goroutine start order guaranteed?</summary>
 
 No.
 
@@ -144,7 +152,7 @@ No.
 
 </details>
 
-<details><summary>2. Can an empty loop starve the others forever?</summary>
+<details><summary>3. Can an empty loop starve the others forever?</summary>
 
 No, the runtime preempts asynchronously.
 
@@ -152,7 +160,7 @@ No, the runtime preempts asynchronously.
 
 </details>
 
-<details><summary>3. What does `wg.Wait` synchronize?</summary>
+<details><summary>4. What does `wg.Wait` synchronize?</summary>
 
 Everything before `Done` is visible after `Wait`.
 
@@ -160,7 +168,7 @@ Everything before `Done` is visible after `Wait`.
 
 </details>
 
-<details><summary>4. Why must the flag be atomic?</summary>
+<details><summary>5. Why must the flag be atomic?</summary>
 
 A plain flag is a race with no visibility guarantee.
 
@@ -168,7 +176,7 @@ A plain flag is a race with no visibility guarantee.
 
 </details>
 
-<details><summary>5. What is a data race?</summary>
+<details><summary>6. What is a data race?</summary>
 
 Unsynchronized access with at least one write.
 
@@ -176,7 +184,7 @@ Unsynchronized access with at least one write.
 
 </details>
 
-<details><summary>6. What is a P?</summary>
+<details><summary>7. What is a P?</summary>
 
 A scheduler resource with a local queue.
 
@@ -184,7 +192,7 @@ A scheduler resource with a local queue.
 
 </details>
 
-<details><summary>7. What happens on a blocking system call?</summary>
+<details><summary>8. What happens on a blocking system call?</summary>
 
 The P is handed to another thread.
 
@@ -192,7 +200,7 @@ The P is handed to another thread.
 
 </details>
 
-<details><summary>8. What is false sharing?</summary>
+<details><summary>9. What is false sharing?</summary>
 
 Different variables on one cache line.
 
@@ -200,7 +208,7 @@ Different variables on one cache line.
 
 </details>
 
-<details><summary>9. Does `-race` find every race?</summary>
+<details><summary>10. Does `-race` find every race?</summary>
 
 No, only those that happen during the run.
 
@@ -219,6 +227,7 @@ No, only those that happen during the run.
 
 ## Sources
 
+- [The Go Memory Model](https://go.dev/ref/mem)
 - [Data Race Detector](https://go.dev/doc/articles/race_detector)
 - [runtime scheduler source](https://go.dev/src/runtime/proc.go)
 - [runtime: environment variables](https://pkg.go.dev/runtime#hdr-Environment_Variables)

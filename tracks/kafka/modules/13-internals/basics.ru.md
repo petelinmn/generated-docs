@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, log-segment, kraft, page-cache, log-compaction]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Внутреннее устройство: базовая теория
@@ -77,6 +77,7 @@ baseOffset: 10 lastOffset: 19 count: 10 baseSequence: -1 lastSequence: -1 produc
 
 ## Источники
 
+- [Log implementation](https://kafka.apache.org/43/documentation/#log)
 - [Design: persistence and efficiency](https://kafka.apache.org/43/documentation/#design)
 - [KRaft operations](https://kafka.apache.org/43/documentation/#kraft)
 - [Topic configs](https://kafka.apache.org/43/documentation/#topicconfigs)

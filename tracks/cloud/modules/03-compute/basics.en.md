@@ -9,7 +9,7 @@ part: 1
 tags: [compute, virtual-machines, app-service, container-apps, autoscaling]
 versions: "Azure VMs, App Service, Container Apps, Functions; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Compute: basics
@@ -66,6 +66,7 @@ A plan is a set of machines you pay for (except the free tier). All apps and slo
 
 ## Sources
 
+- [Compute decision tree](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree)
 - [VM states and billing](https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing)
 - [Virtual Machine Scale Sets](https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview)
 - [App Service plans](https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans)

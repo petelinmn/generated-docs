@@ -9,7 +9,7 @@ part: 1
 tags: [golang, functions, structs, methods, pointers, defer, closures]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Functions, structs and methods: advanced
@@ -202,6 +202,7 @@ The pattern suits public APIs with many optional settings. For internal code a `
 
 ## Sources
 
+- [Function types](https://go.dev/ref/spec#Function_types)
 - [Method sets](https://go.dev/ref/spec#Method_sets)
 - [Defer statements](https://go.dev/ref/spec#Defer_statements)
 - [Defer, panic and recover](https://go.dev/blog/defer-panic-and-recover)

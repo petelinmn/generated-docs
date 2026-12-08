@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, testing, marble-testing, virtual-time]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Тестирование потоков: экспертная теория
@@ -139,7 +139,15 @@ scheduler.run(() => {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Ждёт ли тест реальный час?</summary>
+<details><summary>1. Нужен ли `TestScheduler` для `from([1,2]).pipe(map(f))`?</summary>
+
+Нет.
+
+→ [основы](basics.ru.md#синхронный-поток)
+
+</details>
+
+<details><summary>2. Ждёт ли тест реальный час?</summary>
 
 Нет, время виртуальное.
 
@@ -147,7 +155,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>2. Что значит `|`?</summary>
+<details><summary>3. Что значит `|`?</summary>
 
 Завершение.
 
@@ -155,7 +163,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>3. Сколько длится `-` внутри `run`?</summary>
+<details><summary>4. Сколько длится `-` внутри `run`?</summary>
 
 Одну миллисекунду.
 
@@ -163,7 +171,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>4. Как обозначается ошибка?</summary>
+<details><summary>5. Как обозначается ошибка?</summary>
 
 `#`.
 
@@ -171,7 +179,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>5. Что проверяет `expectSubscriptions`?</summary>
+<details><summary>6. Что проверяет `expectSubscriptions`?</summary>
 
 Моменты подписки и отписки.
 
@@ -179,7 +187,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>6. Что значит `^` в `hot`?</summary>
+<details><summary>7. Что значит `^` в `hot`?</summary>
 
 Момент подписки теста.
 
@@ -187,7 +195,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>7. Как проверить бесконечный поток?</summary>
+<details><summary>8. Как проверить бесконечный поток?</summary>
 
 Задать диаграмму отписки.
 
@@ -195,7 +203,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>8. Почему промис не сработал внутри `run`?</summary>
+<details><summary>9. Почему промис не сработал внутри `run`?</summary>
 
 Микрозадачи не виртуализируются.
 
@@ -203,7 +211,7 @@ scheduler.run(() => {
 
 </details>
 
-<details><summary>9. Что значат пробелы в диаграмме?</summary>
+<details><summary>10. Что значат пробелы в диаграмме?</summary>
 
 Ничего.
 
@@ -221,5 +229,6 @@ scheduler.run(() => {
 
 ## Источники
 
+- [Marble-тестирование](https://rxjs.dev/guide/testing/marble-testing)
 - [TestScheduler](https://rxjs.dev/api/testing/TestScheduler)
 - [lastValueFrom](https://rxjs.dev/api/index/function/lastValueFrom)

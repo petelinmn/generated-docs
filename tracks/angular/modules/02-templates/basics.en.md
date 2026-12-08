@@ -9,7 +9,7 @@ part: 1
 tags: [angular, templates, control-flow, data-binding]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Templates: basics
@@ -230,6 +230,7 @@ console.log(html(fixture));
 
 ## Sources
 
+- [Binding](https://angular.dev/guide/templates/binding)
 - [Event listeners](https://angular.dev/guide/templates/event-listeners)
 - [Control flow](https://angular.dev/guide/templates/control-flow)
 - [Variables](https://angular.dev/guide/templates/variables)

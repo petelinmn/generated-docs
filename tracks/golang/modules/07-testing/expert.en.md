@@ -9,7 +9,7 @@ part: 1
 tags: [golang, testing, table-driven-tests, fuzzing, benchmarks]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Testing: expert
@@ -95,7 +95,15 @@ Thanks to implicit interfaces a test double is a small type in the test. Prefer 
 
 ## Interview questions
 
-<details><summary>1. `Errorf` versus `Fatalf`?</summary>
+<details><summary>1. What is a test file called?</summary>
+
+`*_test.go`.
+
+→ [basics](basics.en.md#a-table-test)
+
+</details>
+
+<details><summary>2. `Errorf` versus `Fatalf`?</summary>
 
 Continue or stop the test.
 
@@ -103,7 +111,7 @@ Continue or stop the test.
 
 </details>
 
-<details><summary>2. Why `t.Helper`?</summary>
+<details><summary>3. Why `t.Helper`?</summary>
 
 The failure points at the caller's line.
 
@@ -111,7 +119,7 @@ The failure points at the caller's line.
 
 </details>
 
-<details><summary>3. Why `b.Loop`?</summary>
+<details><summary>4. Why `b.Loop`?</summary>
 
 It sizes iterations and keeps code from being optimized away.
 
@@ -119,7 +127,7 @@ It sizes iterations and keeps code from being optimized away.
 
 </details>
 
-<details><summary>4. What does the fuzzer do with a failure?</summary>
+<details><summary>5. What does the fuzzer do with a failure?</summary>
 
 Saves the input in `testdata`.
 
@@ -127,7 +135,7 @@ Saves the input in `testdata`.
 
 </details>
 
-<details><summary>5. Does 100% coverage mean no bugs?</summary>
+<details><summary>6. Does 100% coverage mean no bugs?</summary>
 
 No.
 
@@ -135,7 +143,7 @@ No.
 
 </details>
 
-<details><summary>6. What does `synctest` give?</summary>
+<details><summary>7. What does `synctest` give?</summary>
 
 Virtual time and determinism.
 
@@ -143,7 +151,7 @@ Virtual time and determinism.
 
 </details>
 
-<details><summary>7. When do parallel subtests run?</summary>
+<details><summary>8. When do parallel subtests run?</summary>
 
 After the parent body.
 
@@ -151,7 +159,7 @@ After the parent body.
 
 </details>
 
-<details><summary>8. How to disable test caching?</summary>
+<details><summary>9. How to disable test caching?</summary>
 
 `-count=1`.
 
@@ -159,7 +167,7 @@ After the parent body.
 
 </details>
 
-<details><summary>9. How to replace a dependency?</summary>
+<details><summary>10. How to replace a dependency?</summary>
 
 With a small interface and a fake.
 
@@ -179,6 +187,7 @@ With a small interface and a fake.
 
 ## Sources
 
+- [testing package](https://pkg.go.dev/testing)
 - [testing/synctest](https://pkg.go.dev/testing/synctest)
 - [Fuzzing](https://go.dev/doc/security/fuzz/)
 - [Table-driven tests](https://go.dev/wiki/TableDrivenTests)

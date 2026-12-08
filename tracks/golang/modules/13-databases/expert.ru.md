@@ -9,7 +9,7 @@ part: 2
 tags: [golang, database, sql, transaction, connection-pool, sql-injection]
 versions: "Go 1.27; database/sql; modernc.org/sqlite 1.64.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Базы данных: экспертная теория
@@ -51,7 +51,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как узнать, что строки нет?</summary>
+<details><summary>1. Что такое `*sql.DB`?</summary>
+
+Пул соединений, безопасный для горутин.
+
+→ [основы](basics.ru.md#подключение-и-запросы)
+
+</details>
+
+<details><summary>2. Как узнать, что строки нет?</summary>
 
 `errors.Is(err, sql.ErrNoRows)`.
 
@@ -59,7 +67,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Чем читать `NULL`?</summary>
+<details><summary>3. Чем читать `NULL`?</summary>
 
 `sql.Null[T]`, указателем или `COALESCE`.
 
@@ -67,7 +75,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Как избежать инъекции?</summary>
+<details><summary>4. Как избежать инъекции?</summary>
 
 Параметры вместо склейки.
 
@@ -75,7 +83,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Зачем `defer tx.Rollback()`?</summary>
+<details><summary>5. Зачем `defer tx.Rollback()`?</summary>
 
 Откат на любом пути выхода.
 
@@ -83,7 +91,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Что держит соединение?</summary>
+<details><summary>6. Что держит соединение?</summary>
 
 Незакрытые `rows`, транзакция, `Conn`.
 
@@ -91,7 +99,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Почему `db` внутри транзакции опасен?</summary>
+<details><summary>7. Почему `db` внутри транзакции опасен?</summary>
 
 Нужно второе соединение, возможен тупик.
 
@@ -99,7 +107,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Где гарантировать одно соединение?</summary>
+<details><summary>8. Где гарантировать одно соединение?</summary>
 
 `db.Conn` или `tx`.
 
@@ -107,7 +115,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Сколько простаивающих соединений по умолчанию?</summary>
+<details><summary>9. Сколько простаивающих соединений по умолчанию?</summary>
 
 Два.
 
@@ -115,7 +123,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Где ошибка `QueryRow`?</summary>
+<details><summary>10. Где ошибка `QueryRow`?</summary>
 
 В `Scan`.
 
@@ -136,6 +144,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [database/sql](https://pkg.go.dev/database/sql)
 - [Accessing a relational database](https://go.dev/doc/tutorial/database-access)
 - [Managing connections](https://go.dev/doc/database/manage-connections)
 - [Executing transactions](https://go.dev/doc/database/execute-transactions)

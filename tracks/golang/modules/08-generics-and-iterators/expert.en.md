@@ -9,7 +9,7 @@ part: 2
 tags: [golang, generics, type-parameters, iterators, constraints]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Generics and iterators: expert
@@ -141,7 +141,15 @@ Since Go 1.26 a generic type may refer to itself in its type parameter list.
 
 ## Interview questions
 
-<details><summary>1. Why does `a + b` not compile with `T any`?</summary>
+<details><summary>1. What does `~int` mean?</summary>
+
+Any type with underlying `int`.
+
+→ [basics](basics.en.md#type-parameters)
+
+</details>
+
+<details><summary>2. Why does `a + b` not compile with `T any`?</summary>
 
 `any` grants no operation.
 
@@ -149,7 +157,7 @@ Since Go 1.26 a generic type may refer to itself in its type parameter list.
 
 </details>
 
-<details><summary>2. What does `comparable` give?</summary>
+<details><summary>3. What does `comparable` give?</summary>
 
 `==`, `!=`, use as a key.
 
@@ -157,7 +165,7 @@ Since Go 1.26 a generic type may refer to itself in its type parameter list.
 
 </details>
 
-<details><summary>3. Can an interface method be generic?</summary>
+<details><summary>4. Can an interface method be generic?</summary>
 
 No.
 
@@ -165,7 +173,7 @@ No.
 
 </details>
 
-<details><summary>4. What is `iter.Seq`?</summary>
+<details><summary>5. What is `iter.Seq`?</summary>
 
 A function taking `yield`.
 
@@ -173,7 +181,7 @@ A function taking `yield`.
 
 </details>
 
-<details><summary>5. What happens to an iterator on `break`?</summary>
+<details><summary>6. What happens to an iterator on `break`?</summary>
 
 `yield` returns `false`.
 
@@ -181,7 +189,7 @@ A function taking `yield`.
 
 </details>
 
-<details><summary>6. Why `iter.Pull`?</summary>
+<details><summary>7. Why `iter.Pull`?</summary>
 
 To read values on demand.
 
@@ -189,7 +197,7 @@ To read values on demand.
 
 </details>
 
-<details><summary>7. What if `yield` is called after returning `false`?</summary>
+<details><summary>8. What if `yield` is called after returning `false`?</summary>
 
 A panic.
 
@@ -197,7 +205,7 @@ A panic.
 
 </details>
 
-<details><summary>8. How to get the zero value of `T`?</summary>
+<details><summary>9. How to get the zero value of `T`?</summary>
 
 `var zero T`.
 
@@ -205,7 +213,7 @@ A panic.
 
 </details>
 
-<details><summary>9. Is a generic always faster than an interface?</summary>
+<details><summary>10. Is a generic always faster than an interface?</summary>
 
 No.
 
@@ -225,6 +233,7 @@ No.
 
 ## Sources
 
+- [Type parameters](https://go.dev/ref/spec#Type_parameter_declarations)
 - [Generics tutorial](https://go.dev/doc/tutorial/generics)
 - [When to use generics](https://go.dev/blog/when-generics)
 - [iter package](https://pkg.go.dev/iter)

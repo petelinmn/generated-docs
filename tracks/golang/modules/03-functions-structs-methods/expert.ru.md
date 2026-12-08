@@ -9,7 +9,7 @@ part: 1
 tags: [golang, functions, structs, methods, pointers, defer, closures]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Функции, структуры, методы: экспертная теория
@@ -70,7 +70,15 @@ pointer: second
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда нужен получатель-указатель?</summary>
+<details><summary>1. Есть ли перегрузка функций?</summary>
+
+Нет.
+
+→ [основы](basics.ru.md#функции)
+
+</details>
+
+<details><summary>2. Когда нужен получатель-указатель?</summary>
 
 Чтобы менять объект или не копировать его.
 
@@ -78,7 +86,7 @@ pointer: second
 
 </details>
 
-<details><summary>2. Безопасно ли вернуть адрес локальной переменной?</summary>
+<details><summary>3. Безопасно ли вернуть адрес локальной переменной?</summary>
 
 Да.
 
@@ -86,7 +94,7 @@ pointer: second
 
 </details>
 
-<details><summary>3. Когда вычисляются аргументы `defer`?</summary>
+<details><summary>4. Когда вычисляются аргументы `defer`?</summary>
 
 В момент выполнения `defer`.
 
@@ -94,7 +102,7 @@ pointer: second
 
 </details>
 
-<details><summary>4. В каком порядке выполняются отложенные вызовы?</summary>
+<details><summary>5. В каком порядке выполняются отложенные вызовы?</summary>
 
 Обратном.
 
@@ -102,7 +110,7 @@ pointer: second
 
 </details>
 
-<details><summary>5. Что захватывает замыкание?</summary>
+<details><summary>6. Что захватывает замыкание?</summary>
 
 Переменную.
 
@@ -110,7 +118,7 @@ pointer: second
 
 </details>
 
-<details><summary>6. Почему изменение `v` в `range` не меняет срез?</summary>
+<details><summary>7. Почему изменение `v` в `range` не меняет срез?</summary>
 
 Это копия.
 
@@ -118,7 +126,7 @@ pointer: second
 
 </details>
 
-<details><summary>7. Чем встраивание отличается от наследования?</summary>
+<details><summary>8. Чем встраивание отличается от наследования?</summary>
 
 Нет подтипов и виртуальных вызовов.
 
@@ -126,7 +134,7 @@ pointer: second
 
 </details>
 
-<details><summary>8. Какие методы в наборе значения `T`?</summary>
+<details><summary>9. Какие методы в наборе значения `T`?</summary>
 
 Только с получателем `T`.
 
@@ -134,7 +142,7 @@ pointer: second
 
 </details>
 
-<details><summary>9. Всегда ли указатель быстрее значения?</summary>
+<details><summary>10. Всегда ли указатель быстрее значения?</summary>
 
 Нет, может увеличить нагрузку на GC.
 
@@ -153,6 +161,7 @@ pointer: second
 
 ## Источники
 
+- [Function types](https://go.dev/ref/spec#Function_types)
 - [Method sets](https://go.dev/ref/spec#Method_sets)
 - [Defer statements](https://go.dev/ref/spec#Defer_statements)
 - [Defer, panic and recover](https://go.dev/blog/defer-panic-and-recover)

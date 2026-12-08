@@ -9,7 +9,7 @@ part: 2
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · HTTP-сервисы: экспертная теория
@@ -58,7 +58,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда задавать статус?</summary>
+<details><summary>1. Что такое `http.Handler`?</summary>
+
+Интерфейс с `ServeHTTP`.
+
+→ [основы](basics.ru.md#маршруты)
+
+</details>
+
+<details><summary>2. Когда задавать статус?</summary>
 
 До записи тела.
 
@@ -66,7 +74,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Ошибка ли статус 404 для клиента?</summary>
+<details><summary>3. Ошибка ли статус 404 для клиента?</summary>
 
 Нет, `err == nil`.
 
@@ -74,7 +82,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Зачем закрывать `Body`?</summary>
+<details><summary>4. Зачем закрывать `Body`?</summary>
 
 Освободить и переиспользовать соединение.
 
@@ -82,7 +90,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Как устроено middleware?</summary>
+<details><summary>5. Как устроено middleware?</summary>
 
 Функция из `Handler` в `Handler`.
 
@@ -90,7 +98,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Что делает `Shutdown`?</summary>
+<details><summary>6. Что делает `Shutdown`?</summary>
 
 Ждёт активные запросы, не принимая новые.
 
@@ -98,7 +106,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Когда отменяется `r.Context()`?</summary>
+<details><summary>7. Когда отменяется `r.Context()`?</summary>
 
 При уходе клиента или завершении обработчика.
 
@@ -106,7 +114,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Что защищает `CrossOriginProtection`?</summary>
+<details><summary>8. Что защищает `CrossOriginProtection`?</summary>
 
 Изменяющие запросы с чужих сайтов.
 
@@ -114,7 +122,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Зачем `ReadHeaderTimeout`?</summary>
+<details><summary>9. Зачем `ReadHeaderTimeout`?</summary>
 
 Против медленных клиентов.
 
@@ -122,7 +130,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Чем плох `DefaultServeMux`?</summary>
+<details><summary>10. Чем плох `DefaultServeMux`?</summary>
 
 Глобальный, его меняют чужие пакеты.
 
@@ -142,6 +150,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [net/http](https://pkg.go.dev/net/http)
 - [Routing enhancements](https://go.dev/blog/routing-enhancements)
 - [httptest](https://pkg.go.dev/net/http/httptest)
 - [Server.Shutdown](https://pkg.go.dev/net/http#Server.Shutdown)

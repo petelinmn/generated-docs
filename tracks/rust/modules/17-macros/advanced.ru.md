@@ -9,7 +9,7 @@ part: 3
 tags: [rust, macros, metaprogramming, code-generation]
 versions: "Rust 1.100; edition 2024; syn 3.0; quote 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Макросы: продвинутая теория
@@ -290,6 +290,7 @@ None
 
 ## Источники
 
+- [Reference: macros by example](https://doc.rust-lang.org/reference/macros-by-example.html)
 - [Reference: procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html)
 - [The Book: macros](https://doc.rust-lang.org/book/ch20-05-macros.html)
 - [syn](https://docs.rs/syn/3.0.10/syn/)

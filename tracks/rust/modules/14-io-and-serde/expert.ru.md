@@ -9,7 +9,7 @@ part: 2
 tags: [rust, io, files, json, serialization]
 versions: "Rust 1.100; edition 2024; serde 1.0; serde_json 1.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · Ввод-вывод и serde: экспертная теория
@@ -185,7 +185,15 @@ null
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем функция принимает `impl BufRead`?</summary>
+<details><summary>1. Почему сравнивать `kind()`, а не текст ошибки?</summary>
+
+Текст зависит от системы.
+
+→ [основы](basics.ru.md#файлы)
+
+</details>
+
+<details><summary>2. Зачем функция принимает `impl BufRead`?</summary>
 
 Источник можно подменить, в том числе в тесте.
 
@@ -193,7 +201,7 @@ null
 
 </details>
 
-<details><summary>2. Что с неизвестным полем по умолчанию?</summary>
+<details><summary>3. Что с неизвестным полем по умолчанию?</summary>
 
 Пропускается.
 
@@ -201,7 +209,7 @@ null
 
 </details>
 
-<details><summary>3. Чем `read` отличается от `read_exact`?</summary>
+<details><summary>4. Чем `read` отличается от `read_exact`?</summary>
 
 `read` может прочитать меньше.
 
@@ -209,7 +217,7 @@ null
 
 </details>
 
-<details><summary>4. Зачем `BufWriter`?</summary>
+<details><summary>5. Зачем `BufWriter`?</summary>
 
 Меньше системных вызовов.
 
@@ -217,7 +225,7 @@ null
 
 </details>
 
-<details><summary>5. Что делает `push` с абсолютным путём?</summary>
+<details><summary>6. Что делает `push` с абсолютным путём?</summary>
 
 Заменяет путь.
 
@@ -225,7 +233,7 @@ null
 
 </details>
 
-<details><summary>6. Является ли код возврата 3 ошибкой `Err`?</summary>
+<details><summary>7. Является ли код возврата 3 ошибкой `Err`?</summary>
 
 Нет.
 
@@ -233,7 +241,7 @@ null
 
 </details>
 
-<details><summary>7. Какое представление `enum` по умолчанию?</summary>
+<details><summary>8. Какое представление `enum` по умолчанию?</summary>
 
 Внешне помеченное.
 
@@ -241,7 +249,7 @@ null
 
 </details>
 
-<details><summary>8. Как проверить значение при разборе?</summary>
+<details><summary>9. Как проверить значение при разборе?</summary>
 
 `try_from`.
 
@@ -249,7 +257,7 @@ null
 
 </details>
 
-<details><summary>9. Когда `&str` не разберётся?</summary>
+<details><summary>10. Когда `&str` не разберётся?</summary>
 
 Когда в строке есть экранирование.
 
@@ -257,7 +265,7 @@ null
 
 </details>
 
-<details><summary>10. Во что сериализуется `NaN`?</summary>
+<details><summary>11. Во что сериализуется `NaN`?</summary>
 
 В `null`.
 
@@ -278,6 +286,7 @@ null
 
 ## Источники
 
+- [std::io](https://doc.rust-lang.org/std/io/)
 - [std::fs](https://doc.rust-lang.org/std/fs/)
 - [std::process::Command](https://doc.rust-lang.org/std/process/struct.Command.html)
 - [Serde: attributes](https://serde.rs/attributes.html)

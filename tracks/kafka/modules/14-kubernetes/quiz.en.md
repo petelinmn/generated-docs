@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, kubernetes, strimzi, operator, statefulset]
 versions: "Apache Kafka 4.3.1; Strimzi 1.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: Kafka on Kubernetes
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Why can brokers not just sit behind one shared Service?
+## 1. 🟢 What does a client get from the bootstrap server?
 
-- A) The licence forbids it
-- B) A client needs a specific partition leader
-- C) Services lack TCP
-- D) Kafka uses UDP
+- A) The CA certificate
+- B) Metadata with broker addresses
+- C) All topic data
+- D) Only its offset
 
 <details><summary>Answer</summary>
 
-**B.** Requests are not interchangeable.
+**B.** It then talks to leaders directly.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Which Strimzi resource declares a topic?
+## 2. 🟢 Why can brokers not just sit behind one shared Service?
 
-- A) `ConfigMap`
-- B) `KafkaConnect`
-- C) `KafkaTopic`
-- D) `KafkaNodePool`
+- A) Kafka uses UDP
+- B) The licence forbids it
+- C) A client needs a specific partition leader
+- D) Services lack TCP
 
 <details><summary>Answer</summary>
 
-**C.** The Topic Operator reconciles it.
+**C.** Requests are not interchangeable.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 How many controllers survive one failure?
+## 3. 🟢 Which Strimzi resource declares a topic?
 
-- A) 1
-- B) 2
-- C) Any even number
-- D) 3
+- A) `KafkaNodePool`
+- B) `ConfigMap`
+- C) `KafkaConnect`
+- D) `KafkaTopic`
 
 <details><summary>Answer</summary>
 
-**D.** A majority is needed.
+**D.** The Topic Operator reconciles it.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 RF=3, min.isr=2, one replica already lags. Restarting another broker holding a replica:
+## 4. 🟢 How many controllers survive one failure?
 
-- A) Stops `acks=all` writes
-- B) Goes unnoticed
-- C) Deletes the topic
-- D) Grows the ISR
+- A) 3
+- B) 1
+- C) 2
+- D) Any even number
 
 <details><summary>Answer</summary>
 
-**A.** One in-sync replica remains.
+**A.** A majority is needed.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 RF=3, min.isr=2, one replica already lags. Restarting another broker holding a replica:
+
+- A) Grows the ISR
+- B) Stops `acks=all` writes
+- C) Goes unnoticed
+- D) Deletes the topic
+
+<details><summary>Answer</summary>
+
+**B.** One in-sync replica remains.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 What does `rack.topologyKey` do?
+## 6. 🟡 What does `rack.topologyKey` do?
 
-- A) Adds partitions
-- B) Spreads replicas over zones
-- C) Creates zones
-- D) Encrypts cross-zone traffic
+- A) Encrypts cross-zone traffic
+- B) Adds partitions
+- C) Spreads replicas over zones
+- D) Creates zones
 
 <details><summary>Answer</summary>
 
-**B.** Through `broker.rack`.
+**C.** Through `broker.rack`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Why `deleteClaim: false`?
+## 7. 🟡 Why `deleteClaim: false`?
 
-- A) Disables expansion
-- B) Speeds up the disk
-- C) Volumes survive cluster deletion
-- D) Forbids deleting topics
+- A) Forbids deleting topics
+- B) Disables expansion
+- C) Speeds up the disk
+- D) Volumes survive cluster deletion
 
 <details><summary>Answer</summary>
 
-**C.** Data protection.
+**D.** Data protection.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 What does empty `--under-replicated-partitions` output mean?
+## 8. 🟡 What does empty `--under-replicated-partitions` output mean?
 
-- A) There are no topics
-- B) The cluster is down
-- C) Replication is off
-- D) All replicas are in sync
+- A) All replicas are in sync
+- B) There are no topics
+- C) The cluster is down
+- D) Replication is off
 
 <details><summary>Answer</summary>
 
-**D.** Only problem partitions are listed.
+**A.** Only problem partitions are listed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 A fourth broker was added and load did not change. Why?
+## 9. 🔴 A fourth broker was added and load did not change. Why?
 
-- A) Partitions were not reassigned
-- B) Clients need a restart
-- C) The broker is a standby
-- D) The controller prevents it
+- A) The controller prevents it
+- B) Partitions were not reassigned
+- C) Clients need a restart
+- D) The broker is a standby
 
 <details><summary>Answer</summary>
 
-**A.** A rebalance is needed.
+**B.** A rebalance is needed.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The Kafka upgrade order:
+## 10. 🔴 The Kafka upgrade order:
 
-- A) metadataVersion only
-- B) Operator, Kafka version, then metadataVersion
-- C) metadataVersion first
-- D) Everything at once
+- A) Everything at once
+- B) metadataVersion only
+- C) Operator, Kafka version, then metadataVersion
+- D) metadataVersion first
 
 <details><summary>Answer</summary>
 
-**B.** It keeps rollback possible.
+**C.** It keeps rollback possible.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Why is deleting the Strimzi CRDs dangerous?
+## 11. 🔴 Why is deleting the Strimzi CRDs dangerous?
 
-- A) The operator upgrades
-- B) It is harmless
-- C) All related resources and clusters are removed
-- D) Only completion is lost
+- A) Only completion is lost
+- B) The operator upgrades
+- C) It is harmless
+- D) All related resources and clusters are removed
 
 <details><summary>Answer</summary>
 
-**C.** Cascading deletion.
+**D.** Cascading deletion.
 → [Expert theory](expert.en.md)
 
 </details>

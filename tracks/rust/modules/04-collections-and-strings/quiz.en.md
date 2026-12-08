@@ -9,7 +9,7 @@ part: 1
 tags: [rust, collections, vector, hashmap, strings, utf-8]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 04 · Collections and strings
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `let c = s[0];` for `s: String`:
+## 1. 🟢 `"héllo".len()`:
 
-- A) A panic
-- B) A compile error
-- C) The first character
-- D) The first byte
+- A) 10
+- B) 6
+- C) 5
+- D) 4
 
 <details><summary>Answer</summary>
 
-**B.** Strings are not integer-indexable.
+**B.** `é` takes 2 bytes.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `vec![1].get(5)`:
+## 2. 🟢 `let c = s[0];` for `s: String`:
 
-- A) 0
-- B) `Some(0)`
-- C) `None`
+- A) The first byte
+- B) A panic
+- C) A compile error
+- D) The first character
+
+<details><summary>Answer</summary>
+
+**C.** Strings are not integer-indexable.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 `vec![1].get(5)`:
+
+- A) A panic
+- B) 0
+- C) `Some(0)`
+- D) `None`
+
+<details><summary>Answer</summary>
+
+**D.** `get` does not panic.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟢 `a + &b` for two `String` values:
+
+- A) `a` is moved
+- B) Both are copied
+- C) `b` is moved
+- D) A compile error
+
+<details><summary>Answer</summary>
+
+**A.** `+` takes the left side by value.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 `[1,2,1].dedup()` gives:
+
+- A) `[1]`
+- B) `[1,2,1]`
+- C) `[1,2]`
+- D) `[2]`
+
+<details><summary>Answer</summary>
+
+**B.** Only adjacent ones are removed.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 `counts.entry(k).or_insert(0)` returns:
+
+- A) `Option`
+- B) `bool`
+- C) A `&mut` to the value
+- D) A copy of the value
+
+<details><summary>Answer</summary>
+
+**C.** Hence `*… += 1`.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 `BinaryHeap::pop` returns:
+
+- A) The smallest
+- B) The first inserted
+- C) The last inserted
+- D) The greatest element
+
+<details><summary>Answer</summary>
+
+**D.** Use `Reverse` for a minimum.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 `binary_search` did not find the value:
+
+- A) `Err(insertion position)`
+- B) `None`
+- C) `Ok(0)`
 - D) A panic
 
 <details><summary>Answer</summary>
 
-**C.** `get` does not panic.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟢 `a + &b` for two `String` values:
-
-- A) Both are copied
-- B) `b` is moved
-- C) A compile error
-- D) `a` is moved
-
-<details><summary>Answer</summary>
-
-**D.** `+` takes the left side by value.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 4. 🟡 `[1,2,1].dedup()` gives:
-
-- A) `[1,2,1]`
-- B) `[1,2]`
-- C) `[2]`
-- D) `[1]`
-
-<details><summary>Answer</summary>
-
-**A.** Only adjacent ones are removed.
+**A.** It is a `Result`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `counts.entry(k).or_insert(0)` returns:
+## 9. 🔴 To print a `HashMap` in a stable order:
 
-- A) `bool`
-- B) A `&mut` to the value
-- C) A copy of the value
-- D) `Option`
-
-<details><summary>Answer</summary>
-
-**B.** Hence `*… += 1`.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 `BinaryHeap::pop` returns:
-
-- A) The first inserted
-- B) The last inserted
-- C) The greatest element
-- D) The smallest
+- A) Insertion order is kept
+- B) Sort, or use a `BTreeMap`
+- C) It is already stable
+- D) `shrink_to_fit`
 
 <details><summary>Answer</summary>
 
-**C.** Use `Reverse` for a minimum.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🟡 `binary_search` did not find the value:
-
-- A) `None`
-- B) `Ok(0)`
-- C) A panic
-- D) `Err(insertion position)`
-
-<details><summary>Answer</summary>
-
-**D.** It is a `Result`.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 To print a `HashMap` in a stable order:
-
-- A) Sort, or use a `BTreeMap`
-- B) It is already stable
-- C) `shrink_to_fit`
-- D) Insertion order is kept
-
-<details><summary>Answer</summary>
-
-**A.** `HashMap` order is unspecified.
+**B.** `HashMap` order is unspecified.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 `HashMap<f64, i32>`:
+## 10. 🔴 `HashMap<f64, i32>`:
 
-- A) Panics on `NaN`
-- B) Cannot insert: no `Eq` or `Hash`
-- C) Works normally
-- D) Works without `NaN`
+- A) Works without `NaN`
+- B) Panics on `NaN`
+- C) Cannot insert: no `Eq` or `Hash`
+- D) Works normally
 
 <details><summary>Answer</summary>
 
-**B.** `NaN != NaN`.
+**C.** `NaN != NaN`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Slicing a string inside a multi-byte character:
+## 11. 🔴 Slicing a string inside a multi-byte character:
 
-- A) An empty string
-- B) Rounding to a boundary
-- C) A panic
-- D) A corrupted character
+- A) A corrupted character
+- B) An empty string
+- C) Rounding to a boundary
+- D) A panic
 
 <details><summary>Answer</summary>
 
-**C.** The UTF-8 invariant holds.
+**D.** The UTF-8 invariant holds.
 → [Expert theory](expert.en.md)
 
 </details>

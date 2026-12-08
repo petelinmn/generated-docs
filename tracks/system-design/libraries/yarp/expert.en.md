@@ -9,7 +9,7 @@ part: 2
 tags: [yarp, reverse-proxy, api-gateway, load-balancing, aspnet-core]
 versions: "YARP 2.3.0, .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # YARP: expert
@@ -129,7 +129,15 @@ A route's `AuthorizationPolicy`, `CorsPolicy`, `OutputCachePolicy` and `TimeoutP
 
 ## Interview questions
 
-<details><summary>1. What does the proxy return when no route matches?</summary>
+<details><summary>1. What is a cluster?</summary>
+
+A set of destinations with their policies.
+
+→ [basics](basics.en.md#configuration-from-a-file)
+
+</details>
+
+<details><summary>2. What does the proxy return when no route matches?</summary>
 
 404.
 
@@ -137,7 +145,7 @@ A route's `AuthorizationPolicy`, `CorsPolicy`, `OutputCachePolicy` and `TimeoutP
 
 </details>
 
-<details><summary>2. Which `Host` does the backend see?</summary>
+<details><summary>3. Which `Host` does the backend see?</summary>
 
 Its own, not the client's.
 
@@ -145,7 +153,7 @@ Its own, not the client's.
 
 </details>
 
-<details><summary>3. The default balancing policy?</summary>
+<details><summary>4. The default balancing policy?</summary>
 
 `PowerOfTwoChoices`.
 
@@ -153,7 +161,7 @@ Its own, not the client's.
 
 </details>
 
-<details><summary>4. Why do passive checks let errors reach the client?</summary>
+<details><summary>5. Why do passive checks let errors reach the client?</summary>
 
 They learn from real requests.
 
@@ -161,7 +169,7 @@ They learn from real requests.
 
 </details>
 
-<details><summary>5. What do 502, 503 and 504 mean?</summary>
+<details><summary>6. What do 502, 503 and 504 mean?</summary>
 
 No connection, no destination, timeout.
 
@@ -169,7 +177,7 @@ No connection, no destination, timeout.
 
 </details>
 
-<details><summary>6. What must a custom pipeline add?</summary>
+<details><summary>7. What must a custom pipeline add?</summary>
 
 Affinity, load balancing and passive checks.
 
@@ -177,7 +185,7 @@ Affinity, load balancing and passive checks.
 
 </details>
 
-<details><summary>7. Does YARP retry?</summary>
+<details><summary>8. Does YARP retry?</summary>
 
 No.
 
@@ -185,7 +193,7 @@ No.
 
 </details>
 
-<details><summary>8. What is needed to read routes from a database?</summary>
+<details><summary>9. What is needed to read routes from a database?</summary>
 
 A custom `IProxyConfigProvider`.
 
@@ -193,7 +201,7 @@ A custom `IProxyConfigProvider`.
 
 </details>
 
-<details><summary>9. What does in-memory rate limiting cover?</summary>
+<details><summary>10. What does in-memory rate limiting cover?</summary>
 
 A single proxy instance only.
 
@@ -201,7 +209,7 @@ A single proxy instance only.
 
 </details>
 
-<details><summary>10. What must you not rely on with session affinity?</summary>
+<details><summary>11. What must you not rely on with session affinity?</summary>
 
 That the node and its state stay.
 
@@ -209,7 +217,7 @@ That the node and its state stay.
 
 </details>
 
-<details><summary>11. What does a route define?</summary>
+<details><summary>12. What does a route define?</summary>
 
 Match conditions and a cluster.
 
@@ -230,6 +238,7 @@ Match conditions and a cluster.
 
 ## Sources
 
+- [YARP overview](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/yarp-overview)
 - [YARP configuration files](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/config-files)
 - [Transforms](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/transforms)
 - [Destination health checks](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/dests-health-checks)

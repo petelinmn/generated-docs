@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, act, github-actions, local-testing, docker]
 versions: "act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # act: экспертная теория
@@ -102,7 +102,15 @@ $ act push
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что выполнится при `-j package`?</summary>
+<details><summary>1. Что делает `act -l`?</summary>
+
+Показывает job без выполнения.
+
+→ [основы](basics.ru.md#посмотреть-что-есть)
+
+</details>
+
+<details><summary>2. Что выполнится при `-j package`?</summary>
 
 Сначала зависимости.
 
@@ -110,7 +118,7 @@ $ act push
 
 </details>
 
-<details><summary>2. Откуда берёт файлы checkout?</summary>
+<details><summary>3. Откуда берёт файлы checkout?</summary>
 
 Из локальной папки.
 
@@ -118,7 +126,7 @@ $ act push
 
 </details>
 
-<details><summary>3. Как пропустить шаг локально?</summary>
+<details><summary>4. Как пропустить шаг локально?</summary>
 
 `if: ${{ !env.ACT }}`.
 
@@ -126,7 +134,7 @@ $ act push
 
 </details>
 
-<details><summary>4. Как задать данные pull request?</summary>
+<details><summary>5. Как задать данные pull request?</summary>
 
 JSON и `-e`.
 
@@ -134,7 +142,7 @@ JSON и `-e`.
 
 </details>
 
-<details><summary>5. Есть ли `GITHUB_TOKEN`?</summary>
+<details><summary>6. Есть ли `GITHUB_TOKEN`?</summary>
 
 Только если передать.
 
@@ -142,7 +150,7 @@ JSON и `-e`.
 
 </details>
 
-<details><summary>6. Что делает `-b`?</summary>
+<details><summary>7. Что делает `-b`?</summary>
 
 Монтирует папку, шаги могут в неё писать.
 
@@ -150,7 +158,7 @@ JSON и `-e`.
 
 </details>
 
-<details><summary>7. Проверяются ли `permissions`?</summary>
+<details><summary>8. Проверяются ли `permissions`?</summary>
 
 Нет.
 
@@ -170,5 +178,6 @@ JSON и `-e`.
 
 ## Источники
 
+- [act user guide](https://nektosact.com/usage/index.html)
 - [act runners](https://nektosact.com/usage/runners.html)
 - [act repository](https://github.com/nektos/act)

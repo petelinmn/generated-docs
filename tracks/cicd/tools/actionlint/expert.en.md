@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, actionlint, github-actions, static-analysis, linting]
 versions: "actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # actionlint: expert
@@ -124,7 +124,15 @@ Text outside `${{ }}` turns the whole condition into a non-empty string, which i
 
 ## Interview questions
 
-<details><summary>1. What does GitHub substitute for a missing property?</summary>
+<details><summary>1. What does empty output mean?</summary>
+
+No findings, exit code 0.
+
+→ [basics](basics.en.md#a-clean-run)
+
+</details>
+
+<details><summary>2. What does GitHub substitute for a missing property?</summary>
 
 An empty string.
 
@@ -132,7 +140,7 @@ An empty string.
 
 </details>
 
-<details><summary>2. What is needed to see another job's outputs?</summary>
+<details><summary>3. What is needed to see another job's outputs?</summary>
 
 `needs`.
 
@@ -140,7 +148,7 @@ An empty string.
 
 </details>
 
-<details><summary>3. How to use an issue title in a script safely?</summary>
+<details><summary>4. How to use an issue title in a script safely?</summary>
 
 Through `env`.
 
@@ -148,7 +156,7 @@ Through `env`.
 
 </details>
 
-<details><summary>4. How to suppress one message?</summary>
+<details><summary>5. How to suppress one message?</summary>
 
 `-ignore` with a regex.
 
@@ -156,7 +164,7 @@ Through `env`.
 
 </details>
 
-<details><summary>5. Where to declare a custom runner label?</summary>
+<details><summary>6. Where to declare a custom runner label?</summary>
 
 In `.github/actionlint.yaml`.
 
@@ -164,7 +172,7 @@ In `.github/actionlint.yaml`.
 
 </details>
 
-<details><summary>6. Are other repositories' reusable workflows checked?</summary>
+<details><summary>7. Are other repositories' reusable workflows checked?</summary>
 
 Their files are not downloaded.
 
@@ -172,7 +180,7 @@ Their files are not downloaded.
 
 </details>
 
-<details><summary>7. Why is `${{ a }} && b` in `if` always true?</summary>
+<details><summary>8. Why is `${{ a }} && b` in `if` always true?</summary>
 
 It is a non-empty string.
 
@@ -192,5 +200,6 @@ It is a non-empty string.
 
 ## Sources
 
+- [actionlint checks](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/checks.md)
 - [actionlint usage](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/usage.md)
 - [actionlint configuration](https://github.com/rhysd/actionlint/blob/v1.7.12/docs/config.md)

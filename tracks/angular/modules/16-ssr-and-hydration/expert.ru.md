@@ -108,7 +108,15 @@ Header "host" with value "localhost:4000" is not allowed.
 
 ## Вопросы с собеседований
 
-<details><summary>1. Какой режим для личного кабинета?</summary>
+<details><summary>1. Что нужно клиенту помимо HTML?</summary>
+
+Разметка гидратации и `ng-state`.
+
+→ [основы](basics.ru.md#что-возвращает-сервер)
+
+</details>
+
+<details><summary>2. Какой режим для личного кабинета?</summary>
 
 `Client`.
 
@@ -116,7 +124,7 @@ Header "host" with value "localhost:4000" is not allowed.
 
 </details>
 
-<details><summary>2. Что будет с непререндеренным параметром?</summary>
+<details><summary>3. Что будет с непререндеренным параметром?</summary>
 
 По умолчанию отрисуется на сервере.
 
@@ -124,7 +132,7 @@ Header "host" with value "localhost:4000" is not allowed.
 
 </details>
 
-<details><summary>3. Что делает гидратация с DOM?</summary>
+<details><summary>4. Что делает гидратация с DOM?</summary>
 
 Переиспользует.
 
@@ -132,7 +140,7 @@ Header "host" with value "localhost:4000" is not allowed.
 
 </details>
 
-<details><summary>4. Какая ошибка при расхождении?</summary>
+<details><summary>5. Какая ошибка при расхождении?</summary>
 
 NG0500 и родственные.
 
@@ -140,7 +148,7 @@ NG0500 и родственные.
 
 </details>
 
-<details><summary>5. Где обращаться к `window`?</summary>
+<details><summary>6. Где обращаться к `window`?</summary>
 
 В `afterNextRender`.
 
@@ -148,7 +156,7 @@ NG0500 и родственные.
 
 </details>
 
-<details><summary>6. Кешируется ли запрос с `Authorization`?</summary>
+<details><summary>7. Кешируется ли запрос с `Authorization`?</summary>
 
 Нет по умолчанию.
 
@@ -156,7 +164,7 @@ NG0500 и родственные.
 
 </details>
 
-<details><summary>7. Что отдаёт сервер для блока с `hydrate`?</summary>
+<details><summary>8. Что отдаёт сервер для блока с `hydrate`?</summary>
 
 Содержимое.
 
@@ -164,7 +172,7 @@ NG0500 и родственные.
 
 </details>
 
-<details><summary>8. Почему сервер отвечает 400?</summary>
+<details><summary>9. Почему сервер отвечает 400?</summary>
 
 Хост не разрешён.
 
@@ -172,7 +180,7 @@ NG0500 и родственные.
 
 </details>
 
-<details><summary>9. Чему равен `REQUEST` в браузере?</summary>
+<details><summary>10. Чему равен `REQUEST` в браузере?</summary>
 
 `null`.
 
@@ -191,6 +199,7 @@ NG0500 и родственные.
 
 ## Источники
 
+- [Server-side rendering](https://angular.dev/guide/ssr)
 - [Hydration](https://angular.dev/guide/hydration)
 - [Incremental hydration](https://angular.dev/guide/incremental-hydration)
 - [Preventing SSRF](https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf)

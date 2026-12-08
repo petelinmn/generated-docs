@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, error-handling, retry]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Error handling: advanced
@@ -185,6 +185,7 @@ catch first: 1
 
 ## Sources
 
+- [catchError](https://rxjs.dev/api/operators/catchError)
 - [retry](https://rxjs.dev/api/operators/retry)
 - [repeat](https://rxjs.dev/api/operators/repeat)
 - [finalize](https://rxjs.dev/api/operators/finalize)

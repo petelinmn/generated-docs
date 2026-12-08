@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, inputs-outputs, content-projection]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Component interaction: expert
@@ -184,7 +184,15 @@ The `afterNextRender` and `afterEveryRender` callbacks do not run during server 
 
 ## Interview questions
 
-<details><summary>1. When is a missing required input found?</summary>
+<details><summary>1. Can an `input` be written?</summary>
+
+No.
+
+→ [basics](basics.en.md#inputs)
+
+</details>
+
+<details><summary>2. When is a missing required input found?</summary>
 
 At compile time.
 
@@ -192,7 +200,7 @@ At compile time.
 
 </details>
 
-<details><summary>2. What is `$event` for an output?</summary>
+<details><summary>3. What is `$event` for an output?</summary>
 
 The `emit` argument.
 
@@ -200,7 +208,7 @@ The `emit` argument.
 
 </details>
 
-<details><summary>3. When is `ng-content` fallback shown?</summary>
+<details><summary>4. When is `ng-content` fallback shown?</summary>
 
 When the slot is empty.
 
@@ -208,7 +216,7 @@ When the slot is empty.
 
 </details>
 
-<details><summary>4. Which comes first, `ngOnChanges` or `ngOnInit`?</summary>
+<details><summary>5. Which comes first, `ngOnChanges` or `ngOnInit`?</summary>
 
 `ngOnChanges`.
 
@@ -216,7 +224,7 @@ When the slot is empty.
 
 </details>
 
-<details><summary>5. Which output does a `model` named `x` create?</summary>
+<details><summary>6. Which output does a `model` named `x` create?</summary>
 
 `xChange`.
 
@@ -224,7 +232,7 @@ When the slot is empty.
 
 </details>
 
-<details><summary>6. Does `contentChildren` see nested ones by default?</summary>
+<details><summary>7. Does `contentChildren` see nested ones by default?</summary>
 
 No.
 
@@ -232,7 +240,7 @@ No.
 
 </details>
 
-<details><summary>7. Where are inputs first available?</summary>
+<details><summary>8. Where are inputs first available?</summary>
 
 In `ngOnInit`.
 
@@ -240,7 +248,7 @@ In `ngOnInit`.
 
 </details>
 
-<details><summary>8. Is a hidden projected component created?</summary>
+<details><summary>9. Is a hidden projected component created?</summary>
 
 Yes.
 
@@ -248,7 +256,7 @@ Yes.
 
 </details>
 
-<details><summary>9. Does an `output` bubble?</summary>
+<details><summary>10. Does an `output` bubble?</summary>
 
 No.
 
@@ -266,6 +274,7 @@ No.
 
 ## Sources
 
+- [Inputs](https://angular.dev/guide/components/inputs)
 - [Outputs](https://angular.dev/guide/components/outputs)
 - [Content projection](https://angular.dev/guide/components/content-projection)
 - [Queries](https://angular.dev/guide/components/queries)

@@ -9,7 +9,7 @@ part: 2
 tags: [messaging, service-bus, event-grid, event-hubs, idempotency]
 versions: "Azure Service Bus; Azure Event Grid; Azure Event Hubs; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 07 · Messaging: expert
@@ -76,7 +76,15 @@ Writing to a database and sending a message cannot be atomic: a failure may stri
 
 ## Interview questions
 
-<details><summary>1. What does each topic subscription get?</summary>
+<details><summary>1. A command versus an event?</summary>
+
+One receiver executes a command; anyone may learn of an event.
+
+→ [basics](basics.en.md#three-kinds-of-messaging)
+
+</details>
+
+<details><summary>2. What does each topic subscription get?</summary>
 
 Its own copy of the message.
 
@@ -84,7 +92,7 @@ Its own copy of the message.
 
 </details>
 
-<details><summary>2. What if a receiver crashes in peek-lock?</summary>
+<details><summary>3. What if a receiver crashes in peek-lock?</summary>
 
 The lock expires and the message returns.
 
@@ -92,7 +100,7 @@ The lock expires and the message returns.
 
 </details>
 
-<details><summary>3. When does a message go to the DLQ?</summary>
+<details><summary>4. When does a message go to the DLQ?</summary>
 
 Delivery count exceeded, TTL expired, or explicitly.
 
@@ -100,7 +108,7 @@ Delivery count exceeded, TTL expired, or explicitly.
 
 </details>
 
-<details><summary>4. Does duplicate detection replace idempotency?</summary>
+<details><summary>5. Does duplicate detection replace idempotency?</summary>
 
 No.
 
@@ -108,7 +116,7 @@ No.
 
 </details>
 
-<details><summary>5. How to keep order per order?</summary>
+<details><summary>6. How to keep order per order?</summary>
 
 A session keyed by the order id.
 
@@ -116,7 +124,7 @@ A session keyed by the order id.
 
 </details>
 
-<details><summary>6. What is lost without Event Grid dead-lettering?</summary>
+<details><summary>7. What is lost without Event Grid dead-lettering?</summary>
 
 Undelivered events.
 
@@ -124,7 +132,7 @@ Undelivered events.
 
 </details>
 
-<details><summary>7. What limits a consumer group's parallelism?</summary>
+<details><summary>8. What limits a consumer group's parallelism?</summary>
 
 The partition count.
 
@@ -132,7 +140,7 @@ The partition count.
 
 </details>
 
-<details><summary>8. Who stores the read position?</summary>
+<details><summary>9. Who stores the read position?</summary>
 
 The consumer, via checkpoints.
 
@@ -140,7 +148,7 @@ The consumer, via checkpoints.
 
 </details>
 
-<details><summary>9. Why an outbox?</summary>
+<details><summary>10. Why an outbox?</summary>
 
 To not lose a message between the database write and the send.
 
@@ -159,6 +167,7 @@ To not lose a message between the database write and the send.
 
 ## Sources
 
+- [Compare messaging services](https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services)
 - [Locks and settlement](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement)
 - [Dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues)
 - [Duplicate detection](https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection)

@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, testing, marble-testing, virtual-time]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Testing streams: advanced
@@ -159,5 +159,6 @@ Code that receives its sources as parameters is tested without network mocks: `c
 
 ## Sources
 
+- [Marble-тестирование](https://rxjs.dev/guide/testing/marble-testing)
 - [TestScheduler](https://rxjs.dev/api/testing/TestScheduler)
 - [lastValueFrom](https://rxjs.dev/api/index/function/lastValueFrom)

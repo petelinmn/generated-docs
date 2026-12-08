@@ -9,7 +9,7 @@ part: 3
 tags: [governance, azure-policy, management-groups, tags, landing-zone]
 versions: "Azure Policy; Azure Resource Manager; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 16 · Управление и стандарты: экспертная теория
@@ -50,7 +50,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. RBAC против Policy?</summary>
+<details><summary>1. Что наследуется вниз по иерархии?</summary>
+
+Назначения ролей и политик, блокировки.
+
+→ [основы](basics.ru.md#иерархия)
+
+</details>
+
+<details><summary>2. RBAC против Policy?</summary>
 
 Кто может действовать против того, что можно создать.
 
@@ -58,7 +66,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Действует ли `deny` на владельца подписки?</summary>
+<details><summary>3. Действует ли `deny` на владельца подписки?</summary>
 
 Да.
 
@@ -66,7 +74,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Защищает ли блокировка данные в хранилище?</summary>
+<details><summary>4. Защищает ли блокировка данные в хранилище?</summary>
 
 Нет, только control plane.
 
@@ -74,7 +82,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Чем действует `deployIfNotExists`?</summary>
+<details><summary>5. Чем действует `deployIfNotExists`?</summary>
 
 Managed identity назначения с ролями.
 
@@ -82,7 +90,7 @@ Managed identity назначения с ролями.
 
 </details>
 
-<details><summary>5. Что с существующими ресурсами при `deny`?</summary>
+<details><summary>6. Что с существующими ресурсами при `deny`?</summary>
 
 Остаются, помечены несоответствующими.
 
@@ -90,7 +98,7 @@ Managed identity назначения с ролями.
 
 </details>
 
-<details><summary>6. Чувствительны ли теги к регистру?</summary>
+<details><summary>7. Чувствительны ли теги к регистру?</summary>
 
 Имена нет, значения да.
 
@@ -98,7 +106,7 @@ Managed identity назначения с ролями.
 
 </details>
 
-<details><summary>7. Что такое landing zone?</summary>
+<details><summary>8. Что такое landing zone?</summary>
 
 Заранее настроенное основание для нагрузок.
 
@@ -106,7 +114,7 @@ Managed identity назначения с ролями.
 
 </details>
 
-<details><summary>8. `all` против `indexed`?</summary>
+<details><summary>9. `all` против `indexed`?</summary>
 
 Все типы против типов с тегами и расположением.
 
@@ -114,7 +122,7 @@ Managed identity назначения с ролями.
 
 </details>
 
-<details><summary>9. Почему `modify` конфликтует с IaC?</summary>
+<details><summary>10. Почему `modify` конфликтует с IaC?</summary>
 
 IaC возвращает своё описание.
 
@@ -134,6 +142,7 @@ IaC возвращает своё описание.
 
 ## Источники
 
+- [Management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview)
 - [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview)
 - [Policy effects](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics)
 - [Definition structure](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics)

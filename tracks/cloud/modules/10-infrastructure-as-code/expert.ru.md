@@ -9,7 +9,7 @@ part: 2
 tags: [infrastructure-as-code, bicep, arm-templates, terraform, idempotency]
 versions: "Bicep; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Инфраструктура как код: экспертная теория
@@ -64,7 +64,15 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 ## Вопросы с собеседований
 
-<details><summary>1. Во что компилируется Bicep?</summary>
+<details><summary>1. Что даёт IaC?</summary>
+
+Воспроизводимость, ревью, восстановление.
+
+→ [основы](basics.ru.md#зачем-iac)
+
+</details>
+
+<details><summary>2. Во что компилируется Bicep?</summary>
 
 В ARM-шаблон JSON.
 
@@ -72,7 +80,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>2. Что делает `existing`?</summary>
+<details><summary>3. Что делает `existing`?</summary>
 
 Ссылается на ресурс, не развёртывая.
 
@@ -80,7 +88,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>3. Нужен ли `dependsOn` при ссылке по имени?</summary>
+<details><summary>4. Нужен ли `dependsOn` при ссылке по имени?</summary>
 
 Нет.
 
@@ -88,7 +96,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>4. Что показывает `Ignore`?</summary>
+<details><summary>5. Что показывает `Ignore`?</summary>
 
 Ресурс есть в Azure, но не в файле.
 
@@ -96,7 +104,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>5. Гарантирует ли what-if результат?</summary>
+<details><summary>6. Гарантирует ли what-if результат?</summary>
 
 Нет.
 
@@ -104,7 +112,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>6. Защищает ли `@secure()` производные значения?</summary>
+<details><summary>7. Защищает ли `@secure()` производные значения?</summary>
 
 Нет.
 
@@ -112,7 +120,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>7. Что делает `detachAll`?</summary>
+<details><summary>8. Что делает `detachAll`?</summary>
 
 Перестаёт управлять, не удаляя.
 
@@ -120,7 +128,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>8. Где состояние у Bicep?</summary>
+<details><summary>9. Где состояние у Bicep?</summary>
 
 В самом Azure, отдельного файла нет.
 
@@ -128,7 +136,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 </details>
 
-<details><summary>9. Чем рискован state Terraform?</summary>
+<details><summary>10. Чем рискован state Terraform?</summary>
 
 В нём могут быть секреты, и его потеря болезненна.
 
@@ -146,6 +154,7 @@ Incremental-развёртывание не удаляет то, что вы у�
 
 ## Источники
 
+- [Bicep overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview)
 - [Bicep file structure](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/file)
 - [Parameters](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameters)
 - [Modules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules)

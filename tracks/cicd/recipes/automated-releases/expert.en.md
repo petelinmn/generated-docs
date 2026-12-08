@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, releases, semantic-versioning, conventional-commits, changelog, github-actions]
 versions: "semantic-release 25.0.9, Node.js 24, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Automated releases: expert
@@ -138,7 +138,15 @@ release-please does not release immediately: it keeps a release pull request ope
 
 ## Interview questions
 
-<details><summary>1. `fix` and `feat` together give?</summary>
+<details><summary>1. What is the first version?</summary>
+
+`1.0.0`.
+
+→ [basics](basics.en.md#the-first-release)
+
+</details>
+
+<details><summary>2. `fix` and `feat` together give?</summary>
 
 A minor release.
 
@@ -146,7 +154,7 @@ A minor release.
 
 </details>
 
-<details><summary>2. Does `feat!:` give a major by default?</summary>
+<details><summary>3. Does `feat!:` give a major by default?</summary>
 
 No.
 
@@ -154,7 +162,7 @@ No.
 
 </details>
 
-<details><summary>3. What does a branch outside `branches` release?</summary>
+<details><summary>4. What does a branch outside `branches` release?</summary>
 
 Nothing.
 
@@ -162,7 +170,7 @@ Nothing.
 
 </details>
 
-<details><summary>4. Why check the PR title?</summary>
+<details><summary>5. Why check the PR title?</summary>
 
 It becomes the squash message.
 
@@ -170,7 +178,7 @@ It becomes the squash message.
 
 </details>
 
-<details><summary>5. Why `fetch-depth: 0`?</summary>
+<details><summary>6. Why `fetch-depth: 0`?</summary>
 
 History and tags are needed.
 
@@ -178,7 +186,7 @@ History and tags are needed.
 
 </details>
 
-<details><summary>6. Will the created tag start another workflow?</summary>
+<details><summary>7. Will the created tag start another workflow?</summary>
 
 Not with `GITHUB_TOKEN`.
 
@@ -186,7 +194,7 @@ Not with `GITHUB_TOKEN`.
 
 </details>
 
-<details><summary>7. How does release-please differ?</summary>
+<details><summary>8. How does release-please differ?</summary>
 
 It releases when the release PR is merged.
 
@@ -206,6 +214,7 @@ It releases when the release PR is merged.
 
 ## Sources
 
+- [semantic-release documentation](https://semantic-release.org/)
 - [commit-analyzer](https://github.com/semantic-release/commit-analyzer/blob/master/README.md)
 - [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - [release-please-action](https://github.com/googleapis/release-please-action/blob/v5/README.md)

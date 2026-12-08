@@ -9,7 +9,7 @@ part: 2
 tags: [docker, hadolint, dockerfile, linting, best-practices]
 versions: "hadolint 2.16.0 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # hadolint: advanced
@@ -88,6 +88,7 @@ Pin the action version or hash. Without a third-party action, run the hadolint i
 
 ## Sources
 
+- [hadolint README](https://github.com/hadolint/hadolint/blob/v2.16.0/README.md)
 - [hadolint-action](https://github.com/hadolint/hadolint-action)
 - [Docker build checks](https://docs.docker.com/build/checks/)
 - [Dockerfile check directive](https://docs.docker.com/reference/dockerfile/#check)

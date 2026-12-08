@@ -9,7 +9,7 @@ part: 1
 tags: [networking, vnet, network-security-group, private-endpoint, load-balancing]
 versions: "Azure Virtual Network; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 05 · Networking
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A VNet is limited to:
+## 1. 🟢 How many addresses does Azure reserve per subnet?
 
-- A) Nothing
-- B) One region
-- C) One zone
-- D) One subnet
+- A) 0
+- B) 5
+- C) 2
+- D) 3
 
 <details><summary>Answer</summary>
 
-**B.** It spans the region's zones.
+**B.** The first four and the last.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A lower NSG priority number means:
+## 2. 🟢 A VNet is limited to:
 
-- A) It is just a label
-- B) The rule is disabled
-- C) The rule is evaluated first
-- D) Later
+- A) One subnet
+- B) Nothing
+- C) One region
+- D) One zone
 
 <details><summary>Answer</summary>
 
-**C.** The first match decides.
+**C.** It spans the region's zones.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What is denied by default?
+## 3. 🟢 A lower NSG priority number means:
 
-- A) Outbound within the VNet
-- B) Traffic between VNet subnets
-- C) Load balancer probes
-- D) Inbound traffic from the internet
+- A) Later
+- B) It is just a label
+- C) The rule is disabled
+- D) The rule is evaluated first
 
 <details><summary>Answer</summary>
 
-**D.** `DenyAllInbound` applies.
+**D.** The first match decides.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A↔B and B↔C are peered. Does A see C?
+## 4. 🟢 What is denied by default?
 
-- A) No
-- B) Yes
-- C) Only by DNS
-- D) Only in one region
+- A) Inbound traffic from the internet
+- B) Outbound within the VNet
+- C) Traffic between VNet subnets
+- D) Load balancer probes
 
 <details><summary>Answer</summary>
 
-**A.** Peering is not transitive.
+**A.** `DenyAllInbound` applies.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A↔B and B↔C are peered. Does A see C?
+
+- A) Only in one region
+- B) No
+- C) Yes
+- D) Only by DNS
+
+<details><summary>Answer</summary>
+
+**B.** Peering is not transitive.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 After creating a private endpoint, public access:
+## 6. 🟡 After creating a private endpoint, public access:
 
-- A) Requires a SAS
-- B) Remains until disabled
-- C) Is disabled automatically
-- D) Moves to another port
+- A) Moves to another port
+- B) Requires a SAS
+- C) Remains until disabled
+- D) Is disabled automatically
 
 <details><summary>Answer</summary>
 
-**B.** It is a separate setting.
+**C.** It is a separate setting.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Path-based HTTP routing and WAF in one region:
+## 7. 🟡 Path-based HTTP routing and WAF in one region:
+
+- A) Load Balancer
+- B) Traffic Manager
+- C) NAT gateway
+- D) Application Gateway
+
+<details><summary>Answer</summary>
+
+**D.** It is regional layer 7.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 Which balancer works through DNS?
 
 - A) Traffic Manager
-- B) NAT gateway
-- C) Application Gateway
-- D) Load Balancer
+- B) Front Door
+- C) Load Balancer
+- D) Application Gateway
 
 <details><summary>Answer</summary>
 
-**C.** It is regional layer 7.
+**A.** Traffic does not pass through it.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Which balancer works through DNS?
+## 9. 🔴 A new 2026 network: a VM without a public IP cannot reach the internet. Why?
 
-- A) Front Door
-- B) Load Balancer
-- C) Application Gateway
-- D) Traffic Manager
-
-<details><summary>Answer</summary>
-
-**D.** Traffic does not pass through it.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 A new 2026 network: a VM without a public IP cannot reach the internet. Why?
-
-- A) The subnet is private by default
-- B) The NSG denies all outbound
-- C) Peering is needed
-- D) DNS is disabled
+- A) DNS is disabled
+- B) The subnet is private by default
+- C) The NSG denies all outbound
+- D) Peering is needed
 
 <details><summary>Answer</summary>
 
-**A.** Define the outbound path explicitly.
+**B.** Define the outbound path explicitly.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The subnet NSG allows, the NIC NSG denies. Inbound traffic:
+## 10. 🔴 The subnet NSG allows, the NIC NSG denies. Inbound traffic:
 
-- A) Depends on creation order
-- B) Is blocked
-- C) Passes
-- D) Depends on priority across NSGs
+- A) Depends on priority across NSGs
+- B) Depends on creation order
+- C) Is blocked
+- D) Passes
 
 <details><summary>Answer</summary>
 
-**B.** Both must allow.
+**C.** Both must allow.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Two VNets with `10.0.0.0/16`. Peering:
+## 11. 🔴 Two VNets with `10.0.0.0/16`. Peering:
 
-- A) Works one way
-- B) Reassigns addresses
-- C) Is impossible
-- D) Works with automatic NAT
+- A) Works with automatic NAT
+- B) Works one way
+- C) Reassigns addresses
+- D) Is impossible
 
 <details><summary>Answer</summary>
 
-**C.** Address spaces must not overlap.
+**D.** Address spaces must not overlap.
 → [Expert theory](expert.en.md)
 
 </details>

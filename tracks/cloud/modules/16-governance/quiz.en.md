@@ -9,7 +9,7 @@ part: 3
 tags: [governance, azure-policy, management-groups, tags, landing-zone]
 versions: "Azure Policy; Azure Resource Manager; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 16 · Governance
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 To forbid resources in other regions:
+## 1. 🟢 A policy is assigned to a management group. It applies:
 
-- A) Resource lock
-- B) Azure Policy
-- C) RBAC
-- D) A tag
+- A) To the whole directory
+- B) To everything below it
+- C) Only to the group itself
+- D) Only to new subscriptions
 
 <details><summary>Answer</summary>
 
-**B.** It is a resource property.
+**B.** Assignments inherit.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A CanNotDelete lock allows:
+## 2. 🟢 To forbid resources in other regions:
 
-- A) Reading only
-- B) Nothing
-- C) Reading and modifying
-- D) Deletion by the owner
+- A) A tag
+- B) Resource lock
+- C) Azure Policy
+- D) RBAC
 
 <details><summary>Answer</summary>
 
-**C.** Only deletion is blocked.
+**C.** It is a resource property.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 A lock on a storage account and deleting a blob:
+## 3. 🟢 A CanNotDelete lock allows:
 
-- A) It is rejected
-- B) It needs two admins
-- C) It removes the lock
-- D) The deletion succeeds
+- A) Deletion by the owner
+- B) Reading only
+- C) Nothing
+- D) Reading and modifying
 
 <details><summary>Answer</summary>
 
-**D.** Locks do not act on the data plane.
+**D.** Only deletion is blocked.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 How to start a new restrictive policy:
+## 4. 🟢 A lock on a storage account and deleting a blob:
 
-- A) `audit`
-- B) `deny` at the root
-- C) `deployIfNotExists`
-- D) A ReadOnly lock
+- A) The deletion succeeds
+- B) It is rejected
+- C) It needs two admins
+- D) It removes the lock
 
 <details><summary>Answer</summary>
 
-**A.** See the impact first.
+**A.** Locks do not act on the data plane.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 How to start a new restrictive policy:
+
+- A) A ReadOnly lock
+- B) `audit`
+- C) `deny` at the root
+- D) `deployIfNotExists`
+
+<details><summary>Answer</summary>
+
+**B.** See the impact first.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 To add a tag to every new resource:
+## 6. 🟡 To add a tag to every new resource:
 
-- A) RBAC
-- B) The `modify` effect
-- C) The `audit` effect
-- D) A group tag flows by itself
+- A) A group tag flows by itself
+- B) RBAC
+- C) The `modify` effect
+- D) The `audit` effect
 
 <details><summary>Answer</summary>
 
-**B.** Resources do not inherit tags.
+**C.** Resources do not inherit tags.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 After assigning `deny`, old offending resources:
+## 7. 🟡 After assigning `deny`, old offending resources:
 
-- A) Are stopped
-- B) Fix themselves
-- C) Remain, reported non-compliant
-- D) Are deleted
+- A) Are deleted
+- B) Are stopped
+- C) Fix themselves
+- D) Remain, reported non-compliant
 
 <details><summary>Answer</summary>
 
-**C.** `deny` acts on requests.
+**D.** `deny` acts on requests.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Tag values `Prod` and `prod`:
+## 8. 🟡 Tag values `Prod` and `prod`:
 
-- A) Are the same
-- B) Are forbidden
-- C) Get merged
-- D) Differ
+- A) Differ
+- B) Are the same
+- C) Are forbidden
+- D) Get merged
 
 <details><summary>Answer</summary>
 
-**D.** Values are case-sensitive.
+**A.** Values are case-sensitive.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Effect order on creation:
+## 9. 🔴 Effect order on creation:
 
-- A) `modify` before `deny`
-- B) `deny` before `modify`
-- C) `audit` first
-- D) Random
+- A) Random
+- B) `modify` before `deny`
+- C) `deny` before `modify`
+- D) `audit` first
 
 <details><summary>Answer</summary>
 
-**A.** A fix can precede the check.
+**B.** A fix can precede the check.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 A ReadOnly lock on a group can:
+## 10. 🔴 A ReadOnly lock on a group can:
 
-- A) Encrypt data
-- B) Break scaling and POST operations
-- C) Only forbid deletion
-- D) Speed up deployment
+- A) Speed up deployment
+- B) Encrypt data
+- C) Break scaling and POST operations
+- D) Only forbid deletion
 
 <details><summary>Answer</summary>
 
-**B.** It is broader than it looks.
+**C.** It is broader than it looks.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Azure Blueprints:
+## 11. 🔴 Azure Blueprints:
 
-- A) Replaced Policy
-- B) Is the new name of ARM
-- C) Is being retired
-- D) Is recommended for new projects
+- A) Is recommended for new projects
+- B) Replaced Policy
+- C) Is the new name of ARM
+- D) Is being retired
 
 <details><summary>Answer</summary>
 
-**C.** Use deployment stacks and template specs.
+**D.** Use deployment stacks and template specs.
 → [Expert theory](expert.en.md)
 
 </details>

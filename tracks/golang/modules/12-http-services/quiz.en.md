@@ -9,7 +9,7 @@ part: 2
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 12 · HTTP services
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 To read the `{id}` parameter:
+## 1. 🟢 Pattern `"GET /users/{id}"`, request `DELETE /users/1`:
 
-- A) `mux.Vars(r)`
-- B) `r.PathValue("id")`
-- C) `r.Query("id")`
-- D) `r.Param["id"]`
+- A) 500
+- B) 405
+- C) 404
+- D) 200
 
 <details><summary>Answer</summary>
 
-**B.** A standard method.
+**B.** The path exists, the method does not.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `w.WriteHeader(201)` after `w.Write(...)`:
+## 2. 🟢 To read the `{id}` parameter:
 
-- A) Panics
-- B) Sends a second response
-- C) Does not change the status
-- D) Changes it to 201
+- A) `r.Param["id"]`
+- B) `mux.Vars(r)`
+- C) `r.PathValue("id")`
+- D) `r.Query("id")`
 
 <details><summary>Answer</summary>
 
-**C.** Status 200 was already sent.
+**C.** A standard method.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 `http.DefaultClient` and timeouts:
+## 3. 🟢 `w.WriteHeader(201)` after `w.Write(...)`:
 
-- A) 30 seconds
-- B) 1 minute
-- C) Depends on the OS and is always short
-- D) None is set
+- A) Changes it to 201
+- B) Panics
+- C) Sends a second response
+- D) Does not change the status
 
 <details><summary>Answer</summary>
 
-**D.** Set your own.
+**D.** Status 200 was already sent.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 With `chain(mux, A, B)` a request passes:
+## 4. 🟢 `http.DefaultClient` and timeouts:
 
-- A) A, then B, then mux
-- B) B, A, mux
-- C) mux, A, B
-- D) Only A
+- A) None is set
+- B) 30 seconds
+- C) 1 minute
+- D) Depends on the OS and is always short
 
 <details><summary>Answer</summary>
 
-**A.** The first is outermost.
+**A.** Set your own.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 With `chain(mux, A, B)` a request passes:
+
+- A) Only A
+- B) A, then B, then mux
+- C) B, A, mux
+- D) mux, A, B
+
+<details><summary>Answer</summary>
+
+**B.** The first is outermost.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 During `Shutdown` an active request:
+## 6. 🟡 During `Shutdown` an active request:
 
-- A) Is restarted
-- B) Is allowed to finish
-- C) Is cut off
-- D) Gets 503
+- A) Gets 503
+- B) Is restarted
+- C) Is allowed to finish
+- D) Is cut off
 
 <details><summary>Answer</summary>
 
-**B.** The wait is bounded by the context.
+**C.** The wait is bounded by the context.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 After `Shutdown`, `Serve` returns:
+## 7. 🟡 After `Shutdown`, `Serve` returns:
 
-- A) `io.EOF`
-- B) `context.Canceled`
-- C) `http.ErrServerClosed`
-- D) `nil`
+- A) `nil`
+- B) `io.EOF`
+- C) `context.Canceled`
+- D) `http.ErrServerClosed`
 
 <details><summary>Answer</summary>
 
-**C.** This "error" is expected.
+**D.** This "error" is expected.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 The client disconnected. The handler:
+## 8. 🟡 The client disconnected. The handler:
 
-- A) Is killed
-- B) Gets a panic
-- C) Cannot know
-- D) Learns via `r.Context().Done()`
+- A) Learns via `r.Context().Done()`
+- B) Is killed
+- C) Gets a panic
+- D) Cannot know
 
 <details><summary>Answer</summary>
 
-**D.** Cancellation is cooperative.
+**A.** Cancellation is cooperative.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 To limit the request body size:
+## 9. 🔴 To limit the request body size:
 
-- A) `http.MaxBytesReader`
-- B) `Server.WriteTimeout`
-- C) `r.ContentLength = 100`
-- D) `io.ReadAll`
+- A) `io.ReadAll`
+- B) `http.MaxBytesReader`
+- C) `Server.WriteTimeout`
+- D) `r.ContentLength = 100`
 
 <details><summary>Answer</summary>
 
-**A.** The length header cannot be trusted.
+**B.** The length header cannot be trusted.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Two handlers access a shared `map`:
+## 10. 🔴 Two handlers access a shared `map`:
 
-- A) `ServeMux` protects it
-- B) Synchronization is needed
-- C) The server serializes requests
-- D) Safe for `GET` and `POST`
+- A) Safe for `GET` and `POST`
+- B) `ServeMux` protects it
+- C) Synchronization is needed
+- D) The server serializes requests
 
 <details><summary>Answer</summary>
 
-**B.** Requests run in parallel.
+**C.** Requests run in parallel.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 Importing `net/http/pprof` with `DefaultServeMux` on a public server:
+## 11. 🔴 Importing `net/http/pprof` with `DefaultServeMux` on a public server:
 
-- A) Speeds the server up
-- B) Does not compile
-- C) Exposes debug endpoints
-- D) Does nothing
+- A) Does nothing
+- B) Speeds the server up
+- C) Does not compile
+- D) Exposes debug endpoints
 
 <details><summary>Answer</summary>
 
-**C.** The package registers routes itself.
+**D.** The package registers routes itself.
 → [Expert theory](expert.en.md)
 
 </details>

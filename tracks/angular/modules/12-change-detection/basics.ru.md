@@ -157,6 +157,7 @@ console.log(html(fixture));
 
 ## Источники
 
+- [Zoneless](https://angular.dev/guide/zoneless)
 - [Skipping component subtrees](https://angular.dev/best-practices/skipping-subtrees)
 - [afterNextRender](https://angular.dev/api/core/afterNextRender)
 - [PendingTasks](https://angular.dev/api/core/PendingTasks)

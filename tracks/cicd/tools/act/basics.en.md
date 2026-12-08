@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, act, github-actions, local-testing, docker]
 versions: "act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # act: basics
@@ -158,5 +158,6 @@ The working directory is copied into the container, so `actions/checkout` takes 
 
 ## Sources
 
+- [act user guide](https://nektosact.com/usage/index.html)
 - [act runners](https://nektosact.com/usage/runners.html)
 - [act repository](https://github.com/nektos/act)

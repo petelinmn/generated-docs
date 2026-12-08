@@ -9,7 +9,7 @@ part: 1
 tags: [rust, cargo, types, control-flow]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Basics and Cargo: expert
@@ -68,7 +68,15 @@ An edition (2015, 2018, 2021, 2024) is set per crate and lets syntax and default
 
 ## Interview questions
 
-<details><summary>1. Are there implicit numeric conversions?</summary>
+<details><summary>1. How does shadowing differ from `mut`?</summary>
+
+Shadowing creates a new variable.
+
+→ [basics](basics.en.md#variables)
+
+</details>
+
+<details><summary>2. Are there implicit numeric conversions?</summary>
 
 No.
 
@@ -76,7 +84,7 @@ No.
 
 </details>
 
-<details><summary>2. What does a final `;` do?</summary>
+<details><summary>3. What does a final `;` do?</summary>
 
 The block's value becomes `()`.
 
@@ -84,7 +92,7 @@ The block's value becomes `()`.
 
 </details>
 
-<details><summary>3. How to get a value out of `loop`?</summary>
+<details><summary>4. How to get a value out of `loop`?</summary>
 
 `break value`.
 
@@ -92,7 +100,7 @@ The block's value becomes `()`.
 
 </details>
 
-<details><summary>4. What if a `match` is not exhaustive?</summary>
+<details><summary>5. What if a `match` is not exhaustive?</summary>
 
 A compile error.
 
@@ -100,7 +108,7 @@ A compile error.
 
 </details>
 
-<details><summary>5. Overflow in debug and release?</summary>
+<details><summary>6. Overflow in debug and release?</summary>
 
 A panic and wrapping respectively.
 
@@ -108,7 +116,7 @@ A panic and wrapping respectively.
 
 </details>
 
-<details><summary>6. How does integer division round?</summary>
+<details><summary>7. How does integer division round?</summary>
 
 Toward zero.
 
@@ -116,7 +124,7 @@ Toward zero.
 
 </details>
 
-<details><summary>7. `const` versus `static`?</summary>
+<details><summary>8. `const` versus `static`?</summary>
 
 A `const` is inlined, a `static` has an address.
 
@@ -124,7 +132,7 @@ A `const` is inlined, a `static` has an address.
 
 </details>
 
-<details><summary>8. Why can `return` be a `match` arm?</summary>
+<details><summary>9. Why can `return` be a `match` arm?</summary>
 
 Its type is `!`.
 
@@ -132,7 +140,7 @@ Its type is `!`.
 
 </details>
 
-<details><summary>9. Why editions?</summary>
+<details><summary>10. Why editions?</summary>
 
 To evolve without breaking old code.
 
@@ -149,6 +157,7 @@ To evolve without breaking old code.
 
 ## Sources
 
+- [The Book: common programming concepts](https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html)
 - [Reference: numeric types](https://doc.rust-lang.org/reference/types/numeric.html)
 - [Reference: type cast expressions](https://doc.rust-lang.org/reference/expressions/operator-expr.html#type-cast-expressions)
 - [std::fmt](https://doc.rust-lang.org/std/fmt/)

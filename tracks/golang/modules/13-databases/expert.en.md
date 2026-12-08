@@ -9,7 +9,7 @@ part: 2
 tags: [golang, database, sql, transaction, connection-pool, sql-injection]
 versions: "Go 1.27; database/sql; modernc.org/sqlite 1.64.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 13 · Databases: expert
@@ -51,7 +51,15 @@ Change the schema with versioned migrations (`golang-migrate`, `goose`, `atlas`)
 
 ## Interview questions
 
-<details><summary>1. How to detect a missing row?</summary>
+<details><summary>1. What is `*sql.DB`?</summary>
+
+A goroutine-safe connection pool.
+
+→ [basics](basics.en.md#connecting-and-querying)
+
+</details>
+
+<details><summary>2. How to detect a missing row?</summary>
 
 `errors.Is(err, sql.ErrNoRows)`.
 
@@ -59,7 +67,7 @@ Change the schema with versioned migrations (`golang-migrate`, `goose`, `atlas`)
 
 </details>
 
-<details><summary>2. How to read `NULL`?</summary>
+<details><summary>3. How to read `NULL`?</summary>
 
 `sql.Null[T]`, a pointer or `COALESCE`.
 
@@ -67,7 +75,7 @@ Change the schema with versioned migrations (`golang-migrate`, `goose`, `atlas`)
 
 </details>
 
-<details><summary>3. How to avoid injection?</summary>
+<details><summary>4. How to avoid injection?</summary>
 
 Parameters instead of concatenation.
 
@@ -75,7 +83,7 @@ Parameters instead of concatenation.
 
 </details>
 
-<details><summary>4. Why `defer tx.Rollback()`?</summary>
+<details><summary>5. Why `defer tx.Rollback()`?</summary>
 
 Rollback on every exit path.
 
@@ -83,7 +91,7 @@ Rollback on every exit path.
 
 </details>
 
-<details><summary>5. What holds a connection?</summary>
+<details><summary>6. What holds a connection?</summary>
 
 Unclosed `rows`, a transaction, a `Conn`.
 
@@ -91,7 +99,7 @@ Unclosed `rows`, a transaction, a `Conn`.
 
 </details>
 
-<details><summary>6. Why is `db` inside a transaction risky?</summary>
+<details><summary>7. Why is `db` inside a transaction risky?</summary>
 
 It needs a second connection and can deadlock.
 
@@ -99,7 +107,7 @@ It needs a second connection and can deadlock.
 
 </details>
 
-<details><summary>7. How to guarantee one connection?</summary>
+<details><summary>8. How to guarantee one connection?</summary>
 
 `db.Conn` or `tx`.
 
@@ -107,7 +115,7 @@ It needs a second connection and can deadlock.
 
 </details>
 
-<details><summary>8. Default idle connections?</summary>
+<details><summary>9. Default idle connections?</summary>
 
 Two.
 
@@ -115,7 +123,7 @@ Two.
 
 </details>
 
-<details><summary>9. Where does `QueryRow` report errors?</summary>
+<details><summary>10. Where does `QueryRow` report errors?</summary>
 
 In `Scan`.
 
@@ -136,6 +144,7 @@ In `Scan`.
 
 ## Sources
 
+- [database/sql](https://pkg.go.dev/database/sql)
 - [Accessing a relational database](https://go.dev/doc/tutorial/database-access)
 - [Managing connections](https://go.dev/doc/database/manage-connections)
 - [Executing transactions](https://go.dev/doc/database/execute-transactions)

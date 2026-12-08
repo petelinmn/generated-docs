@@ -9,7 +9,7 @@ part: 1
 tags: [cloud, azure, resource-manager, shared-responsibility, availability-zones]
 versions: "Azure Resource Manager; Azure CLI 2.90.0; Azure.ResourceManager 1.14.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 01 · Cloud and Azure fundamentals
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 What is the customer responsible for in PaaS?
+## 1. 🟢 What is the boundary of billing and quotas?
 
-- A) Disk replacement
-- B) Data and access
-- C) Hypervisor patching
-- D) Physical security
+- A) Tag
+- B) Subscription
+- C) Resource group
+- D) Region
 
 <details><summary>Answer</summary>
 
-**B.** These always stay yours.
+**B.** A subscription separates bills and limits.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Group in `westeurope`, resource in `eastus`:
+## 2. 🟢 What is the customer responsible for in PaaS?
 
-- A) The resource moves
-- B) Only in test subscriptions
-- C) Allowed
-- D) An error
+- A) Physical security
+- B) Disk replacement
+- C) Data and access
+- D) Hypervisor patching
 
 <details><summary>Answer</summary>
 
-**C.** The group's region is for metadata.
+**C.** These always stay yours.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 A zonal VM when its zone fails:
+## 3. 🟢 Group in `westeurope`, resource in `eastus`:
 
-- A) It moves to another zone itself
-- B) It notices nothing
-- C) It moves to the paired region
-- D) The VM is unavailable
+- A) An error
+- B) The resource moves
+- C) Only in test subscriptions
+- D) Allowed
 
 <details><summary>Answer</summary>
 
-**D.** You need instances in other zones.
+**D.** The group's region is for metadata.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 What do portal and CLI create requests go through?
+## 4. 🟢 A zonal VM when its zone fails:
 
-- A) Azure Resource Manager
-- B) Straight to the datacenter
-- C) Microsoft Graph
-- D) An agent on your machine
+- A) The VM is unavailable
+- B) It moves to another zone itself
+- C) It notices nothing
+- D) It moves to the paired region
 
 <details><summary>Answer</summary>
 
-**A.** It is the single control plane.
+**A.** You need instances in other zones.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 What do portal and CLI create requests go through?
+
+- A) An agent on your machine
+- B) Azure Resource Manager
+- C) Straight to the datacenter
+- D) Microsoft Graph
+
+<details><summary>Answer</summary>
+
+**B.** It is the single control plane.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 Which lock allows changes but not deletion?
+## 6. 🟡 Which lock allows changes but not deletion?
 
-- A) `Protect`
-- B) `CanNotDelete`
-- C) `ReadOnly`
-- D) `NoWrite`
+- A) `NoWrite`
+- B) `Protect`
+- C) `CanNotDelete`
+- D) `ReadOnly`
 
 <details><summary>Answer</summary>
 
-**B.** `ReadOnly` forbids updates too.
+**C.** `ReadOnly` forbids updates too.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Tag `env=prod` on a group. On the resources inside:
+## 7. 🟡 Tag `env=prod` on a group. On the resources inside:
 
-- A) Only on new ones
-- B) Only on the bill
-- C) It is absent
-- D) It is there automatically
+- A) It is there automatically
+- B) Only on new ones
+- C) Only on the bill
+- D) It is absent
 
 <details><summary>Answer</summary>
 
-**C.** Tags are not inherited; policy can copy them.
+**D.** Tags are not inherited; policy can copy them.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Incremental deployment and a resource missing from the template:
+## 8. 🟡 Incremental deployment and a resource missing from the template:
 
-- A) Is deleted
-- B) Is stopped
-- C) Causes an error
-- D) Stays
+- A) Stays
+- B) Is deleted
+- C) Is stopped
+- D) Causes an error
 
 <details><summary>Answer</summary>
 
-**D.** Only complete mode deletes.
+**A.** Only complete mode deletes.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Every attempt gets `429` with default settings. Total attempts:
+## 9. 🔴 Every attempt gets `429` with default settings. Total attempts:
 
-- A) 4
-- B) 1
-- C) 3
-- D) Unlimited
+- A) Unlimited
+- B) 4
+- C) 1
+- D) 3
 
 <details><summary>Answer</summary>
 
-**A.** One attempt and three retries.
+**B.** One attempt and three retries.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 What does an availability zone give against a whole region failure?
+## 10. 🔴 What does an availability zone give against a whole region failure?
 
-- A) A copy abroad
-- B) Nothing: a second region is needed
-- C) Full protection
-- D) Automatic move to the pair
+- A) Automatic move to the pair
+- B) A copy abroad
+- C) Nothing: a second region is needed
+- D) Full protection
 
 <details><summary>Answer</summary>
 
-**B.** Zones are inside a region.
+**C.** Zones are inside a region.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 You may modify a storage account but have no data roles. The risk:
+## 11. 🔴 You may modify a storage account but have no data roles. The risk:
 
-- A) Deleting the region
-- B) Changing the hypervisor
-- C) Retrieving access keys and thus the data
-- D) None
+- A) None
+- B) Deleting the region
+- C) Changing the hypervisor
+- D) Retrieving access keys and thus the data
 
 <details><summary>Answer</summary>
 
-**C.** Management rights can open a path to data.
+**D.** Management rights can open a path to data.
 → [Expert theory](expert.en.md)
 
 </details>

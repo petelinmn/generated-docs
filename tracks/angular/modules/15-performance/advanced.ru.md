@@ -215,6 +215,7 @@ Manual renders: 0
 
 ## Источники
 
+- [Deferred loading](https://angular.dev/guide/templates/defer)
 - [Image optimization](https://angular.dev/guide/image-optimization)
 - [Chrome DevTools profiling](https://angular.dev/best-practices/profiling-with-chrome-devtools)
 - [Preloading strategies](https://angular.dev/api/router/PreloadAllModules)

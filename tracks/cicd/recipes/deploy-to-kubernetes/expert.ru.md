@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, deployment, kubernetes, kustomize, rollback, github-actions]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Развёртывание в Kubernetes: экспертная теория
@@ -199,7 +199,15 @@ jobs:
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что значит код 1 у `kubectl diff`?</summary>
+<details><summary>1. Чем плох `apply` без `rollout status`?</summary>
+
+Не видно, поднялась ли версия.
+
+→ [основы](basics.ru.md#первая-выкатка)
+
+</details>
+
+<details><summary>2. Что значит код 1 у `kubectl diff`?</summary>
 
 Есть различия.
 
@@ -207,7 +215,7 @@ jobs:
 
 </details>
 
-<details><summary>2. Что происходит со старыми pod'ами при неудаче?</summary>
+<details><summary>3. Что происходит со старыми pod'ами при неудаче?</summary>
 
 Продолжают работать при `maxUnavailable: 0`.
 
@@ -215,7 +223,7 @@ jobs:
 
 </details>
 
-<details><summary>3. Достаточно ли `rollout undo`?</summary>
+<details><summary>4. Достаточно ли `rollout undo`?</summary>
 
 Нет, нужно откатить git.
 
@@ -223,7 +231,7 @@ jobs:
 
 </details>
 
-<details><summary>4. Чем опасно право менять Deployment?</summary>
+<details><summary>5. Чем опасно право менять Deployment?</summary>
 
 Можно смонтировать любой секрет namespace.
 
@@ -231,7 +239,7 @@ jobs:
 
 </details>
 
-<details><summary>5. Что не откатится вместе с Deployment?</summary>
+<details><summary>6. Что не откатится вместе с Deployment?</summary>
 
 Миграции базы.
 
@@ -239,7 +247,7 @@ jobs:
 
 </details>
 
-<details><summary>6. Тот же тег, новое содержимое — будет выкатка?</summary>
+<details><summary>7. Тот же тег, новое содержимое — будет выкатка?</summary>
 
 Нет.
 
@@ -260,6 +268,7 @@ jobs:
 
 ## Источники
 
+- [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 - [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
 - [kubectl diff](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/)
 - [Using RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)

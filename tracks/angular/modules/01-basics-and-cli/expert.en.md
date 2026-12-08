@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, cli, bootstrapping]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Basics and the CLI: expert
@@ -102,7 +102,15 @@ Before version 19 `standalone` defaulted to `false` and components were declared
 
 ## Interview questions
 
-<details><summary>1. Where is the entry point?</summary>
+<details><summary>1. What is the default `ng serve` port?</summary>
+
+4200.
+
+→ [basics](basics.en.md#creating-a-project)
+
+</details>
+
+<details><summary>2. Where is the entry point?</summary>
 
 `src/main.ts`.
 
@@ -110,7 +118,7 @@ Before version 19 `standalone` defaulted to `false` and components were declared
 
 </details>
 
-<details><summary>2. What does `selector` define?</summary>
+<details><summary>3. What does `selector` define?</summary>
 
 The component's tag name.
 
@@ -118,7 +126,7 @@ The component's tag name.
 
 </details>
 
-<details><summary>3. What is needed to use a component in a template?</summary>
+<details><summary>4. What is needed to use a component in a template?</summary>
 
 Add it to `imports`.
 
@@ -126,7 +134,7 @@ Add it to `imports`.
 
 </details>
 
-<details><summary>4. When is a template typo found?</summary>
+<details><summary>5. When is a template typo found?</summary>
 
 At compile time.
 
@@ -134,7 +142,7 @@ At compile time.
 
 </details>
 
-<details><summary>5. What does `bootstrapApplication` take?</summary>
+<details><summary>6. What does `bootstrapApplication` take?</summary>
 
 The root component and a config.
 
@@ -142,7 +150,7 @@ The root component and a config.
 
 </details>
 
-<details><summary>6. How to preview a generator?</summary>
+<details><summary>7. How to preview a generator?</summary>
 
 `--dry-run`.
 
@@ -150,7 +158,7 @@ The root component and a config.
 
 </details>
 
-<details><summary>7. What runs the tests?</summary>
+<details><summary>8. What runs the tests?</summary>
 
 Vitest through `ng test`.
 
@@ -158,7 +166,7 @@ Vitest through `ng test`.
 
 </details>
 
-<details><summary>8. Which configuration does `ng build` use?</summary>
+<details><summary>9. Which configuration does `ng build` use?</summary>
 
 `production`.
 
@@ -166,7 +174,7 @@ Vitest through `ng test`.
 
 </details>
 
-<details><summary>9. Since which version is standalone the default?</summary>
+<details><summary>10. Since which version is standalone the default?</summary>
 
 19.
 
@@ -183,6 +191,7 @@ Vitest through `ng test`.
 
 ## Sources
 
+- [Installation](https://angular.dev/installation)
 - [ng new](https://angular.dev/cli/new)
 - [File structure](https://angular.dev/reference/configs/file-structure)
 - [Components](https://angular.dev/guide/components)

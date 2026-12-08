@@ -9,7 +9,7 @@ part: 1
 tags: [angular, signals, reactivity]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Сигналы: базовая теория
@@ -167,6 +167,7 @@ effect sees dark
 
 ## Источники
 
+- [Signals](https://angular.dev/guide/signals)
 - [linkedSignal](https://angular.dev/guide/signals/linked-signal)
 - [Effects](https://angular.dev/guide/signals/effect)
 - [effect API](https://angular.dev/api/core/effect)

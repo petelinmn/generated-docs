@@ -9,7 +9,7 @@ part: 2
 tags: [rust, concurrency, threads, synchronization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · Многопоточность: продвинутая теория
@@ -316,6 +316,7 @@ note: required because `hits` is used within this closure
 
 ## Источники
 
+- [The Book: fearless concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html)
 - [std::thread](https://doc.rust-lang.org/std/thread/)
 - [std::sync](https://doc.rust-lang.org/std/sync/)
 - [std::sync::atomic](https://doc.rust-lang.org/std/sync/atomic/)

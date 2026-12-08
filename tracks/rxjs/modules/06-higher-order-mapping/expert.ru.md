@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, operators, switchmap, concurrency]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 06 · Операторы высшего порядка: экспертная теория
@@ -109,7 +109,15 @@ from(['a', 'b'])
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает `switchMap` с предыдущим?</summary>
+<details><summary>1. Что даст `map`, возвращающий `Observable`?</summary>
+
+Поток потоков.
+
+→ [основы](basics.ru.md#зачем-разворачивать)
+
+</details>
+
+<details><summary>2. Что делает `switchMap` с предыдущим?</summary>
 
 Отписывается.
 
@@ -117,7 +125,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>2. Какой оператор сохраняет порядок и не теряет значений?</summary>
+<details><summary>3. Какой оператор сохраняет порядок и не теряет значений?</summary>
 
 `concatMap`.
 
@@ -125,7 +133,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>3. Когда `exhaustMap` отбрасывает значение?</summary>
+<details><summary>4. Когда `exhaustMap` отбрасывает значение?</summary>
 
 Пока внутренний поток активен.
 
@@ -133,7 +141,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>4. Чем является `concatMap` через `mergeMap`?</summary>
+<details><summary>5. Чем является `concatMap` через `mergeMap`?</summary>
 
 `mergeMap` с пределом 1.
 
@@ -141,7 +149,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>5. Откатывает ли отмена запись на сервере?</summary>
+<details><summary>6. Откатывает ли отмена запись на сервере?</summary>
 
 Нет.
 
@@ -149,7 +157,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>6. Где перехватывать ошибку запроса?</summary>
+<details><summary>7. Где перехватывать ошибку запроса?</summary>
 
 Внутри внутреннего потока.
 
@@ -157,7 +165,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>7. Для чего `expand`?</summary>
+<details><summary>8. Для чего `expand`?</summary>
 
 Рекурсивной загрузки.
 
@@ -165,7 +173,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>8. Что такое `switchMap` через `switchAll`?</summary>
+<details><summary>9. Что такое `switchMap` через `switchAll`?</summary>
 
 `map` и затем `switchAll`.
 
@@ -173,7 +181,7 @@ from(['a', 'b'])
 
 </details>
 
-<details><summary>9. Что растёт у `concatMap` при быстром источнике?</summary>
+<details><summary>10. Что растёт у `concatMap` при быстром источнике?</summary>
 
 Очередь.
 
@@ -191,6 +199,7 @@ from(['a', 'b'])
 
 ## Источники
 
+- [switchMap](https://rxjs.dev/api/operators/switchMap)
 - [mergeMap](https://rxjs.dev/api/operators/mergeMap)
 - [concatMap](https://rxjs.dev/api/operators/concatMap)
 - [exhaustMap](https://rxjs.dev/api/operators/exhaustMap)

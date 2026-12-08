@@ -9,7 +9,7 @@ part: 3
 tags: [opensearch, hybrid-search, vector-search, embeddings, rrf]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0; sentence-transformers 6.3.0; all-MiniLM-L6-v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Hybrid search: basics
@@ -115,6 +115,7 @@ Compare the results: on an error code text search is precise and returns nothing
 
 ## Sources
 
+- [Hybrid search](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/)
 - [Score ranker processor](https://docs.opensearch.org/latest/search-plugins/search-pipelines/score-ranker-processor/)
 - [Normalization processor](https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/)
 - [all-MiniLM-L6-v2 model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)

@@ -9,7 +9,7 @@ part: 2
 tags: [infrastructure-as-code, bicep, arm-templates, terraform, idempotency]
 versions: "Bicep; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Инфраструктура как код: базовая теория
@@ -105,6 +105,7 @@ output blobEndpoint string = stg.properties.primaryEndpoints.blob
 
 ## Источники
 
+- [Bicep overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview)
 - [Bicep file structure](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/file)
 - [Parameters](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameters)
 - [Modules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules)

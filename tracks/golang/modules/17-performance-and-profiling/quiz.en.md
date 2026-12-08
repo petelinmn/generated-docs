@@ -9,7 +9,7 @@ part: 3
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 17 · Performance and profiling
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 `allocs/op` shows:
+## 1. 🟢 To run benchmarks:
 
-- A) Iteration count
-- B) Heap allocations per iteration
-- C) Bytes per iteration
-- D) Goroutine count
+- A) `go vet -bench`
+- B) `go test -bench=.`
+- C) `go bench`
+- D) `go run -bench`
 
 <details><summary>Answer</summary>
 
-**B.** Bytes are `B/op`.
+**B.** Without `-bench` they are skipped.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 A function with large `cum` and zero `flat`:
+## 2. 🟢 `allocs/op` shows:
 
-- A) Is itself the slowest
-- B) Idles on I/O
-- C) Spends time in what it calls
-- D) Never runs
+- A) Goroutine count
+- B) Iteration count
+- C) Heap allocations per iteration
+- D) Bytes per iteration
 
 <details><summary>Answer</summary>
 
-**C.** It has almost no work of its own.
+**C.** Bytes are `B/op`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 Frequent collections. Look at:
+## 3. 🟢 A function with large `cum` and zero `flat`:
 
-- A) `inuse_space`
-- B) `threadcreate`
-- C) `mutex`
-- D) `alloc_space`
+- A) Never runs
+- B) Is itself the slowest
+- C) Idles on I/O
+- D) Spends time in what it calls
 
 <details><summary>Answer</summary>
 
-**D.** Allocation rate drives frequency.
+**D.** It has almost no work of its own.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 Frequent collections. Look at:
+
+- A) `alloc_space`
+- B) `inuse_space`
+- C) `threadcreate`
+- D) `mutex`
+
+<details><summary>Answer</summary>
+
+**A.** Allocation rate drives frequency.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 Requests are slow while the CPU is idle:
+## 5. 🟡 Requests are slow while the CPU is idle:
 
-- A) The tracer and `block`, `mutex` profiles
-- B) Only a CPU profile
-- C) PGO
-- D) `-gcflags=-m`
+- A) `-gcflags=-m`
+- B) The tracer and `block`, `mutex` profiles
+- C) Only a CPU profile
+- D) PGO
 
 <details><summary>Answer</summary>
 
-**A.** A CPU profile does not see waiting.
+**B.** A CPU profile does not see waiting.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `import _ "net/http/pprof"` in a server using `DefaultServeMux`:
+## 6. 🟡 `import _ "net/http/pprof"` in a server using `DefaultServeMux`:
 
-- A) Speeds the server up
-- B) Publishes debug endpoints
-- C) Does nothing
-- D) Writes a profile to a file
+- A) Writes a profile to a file
+- B) Speeds the server up
+- C) Publishes debug endpoints
+- D) Does nothing
 
 <details><summary>Answer</summary>
 
-**B.** The package registers handlers on import.
+**C.** The package registers handlers on import.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 One run showed +3%:
+## 7. 🟡 One run showed +3%:
 
-- A) It is a compiler bug
-- B) `-race` is needed
-- C) It may be noise
-- D) It is a proven speed-up
+- A) It is a proven speed-up
+- B) It is a compiler bug
+- C) `-race` is needed
+- D) It may be noise
 
 <details><summary>Answer</summary>
 
-**C.** Repeat with `-count` and `benchstat`.
+**D.** Repeat with `-count` and `benchstat`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 The default PGO file:
+## 8. 🔴 The default PGO file:
 
-- A) `go.pgo` at the filesystem root
-- B) `pgo.yaml`
-- C) `go.sum`
-- D) `default.pgo` in package `main`
+- A) `default.pgo` in package `main`
+- B) `go.pgo` at the filesystem root
+- C) `pgo.yaml`
+- D) `go.sum`
 
 <details><summary>Answer</summary>
 
-**D.** `-pgo=auto` looks there.
+**A.** `-pgo=auto` looks there.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 A PGO profile is best taken:
+## 9. 🔴 A PGO profile is best taken:
 
-- A) From production or a close load
-- B) From unit tests
-- C) From an idle run
-- D) From a heap profile
+- A) From a heap profile
+- B) From production or a close load
+- C) From unit tests
+- D) From an idle run
 
 <details><summary>Answer</summary>
 
-**A.** The real hot paths matter.
+**B.** The real hot paths matter.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 The default heap profile is:
+## 10. 🔴 The default heap profile is:
 
-- A) Includes C memory
-- B) Sampled
-- C) Records every allocation
-- D) Goroutine stacks
+- A) Goroutine stacks
+- B) Includes C memory
+- C) Sampled
+- D) Records every allocation
 
 <details><summary>Answer</summary>
 
-**B.** The rate is `MemProfileRate`.
+**C.** The rate is `MemProfileRate`.
 → [Expert theory](expert.en.md)
 
 </details>

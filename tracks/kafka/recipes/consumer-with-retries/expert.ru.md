@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, retry, dead-letter-queue, error-handling, idempotency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Потребитель с повторами и dead-letter-темой: экспертная теория
@@ -47,7 +47,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Когда фиксировать смещение?</summary>
+<details><summary>1. Какие ошибки не повторяют?</summary>
+
+Постоянные: плохие данные.
+
+→ [основы](basics.ru.md#обработчик-и-политика-повторов)
+
+</details>
+
+<details><summary>2. Когда фиксировать смещение?</summary>
 
 После обработки или записи в DLT.
 
@@ -55,7 +63,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Зачем заголовки в DLT?</summary>
+<details><summary>3. Зачем заголовки в DLT?</summary>
 
 Причина и источник без изменения значения.
 
@@ -63,7 +71,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Почему `pause`, а не `sleep`?</summary>
+<details><summary>4. Почему `pause`, а не `sleep`?</summary>
 
 Нужно продолжать `poll`.
 
@@ -71,7 +79,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Почему смещение не годится как идентификатор события?</summary>
+<details><summary>5. Почему смещение не годится как идентификатор события?</summary>
 
 У копии оно другое.
 
@@ -79,7 +87,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Что учесть при возврате из DLT?</summary>
+<details><summary>6. Что учесть при возврате из DLT?</summary>
 
 Порядок потерян.
 
@@ -87,7 +95,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Как сохранить порядок при повторах?</summary>
+<details><summary>7. Как сохранить порядок при повторах?</summary>
 
 Блокирующие повторы или блокировка ключа.
 
@@ -95,7 +103,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Что можно фиксировать при параллельной обработке?</summary>
+<details><summary>8. Что можно фиксировать при параллельной обработке?</summary>
 
 Только непрерывный префикс.
 
@@ -103,7 +111,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Что гарантируют share groups о порядке?</summary>
+<details><summary>9. Что гарантируют share groups о порядке?</summary>
 
 Ничего.
 
@@ -123,5 +131,6 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Consumer configuration](https://kafka.apache.org/43/documentation/#consumerconfigs)
 - [confluent-kafka Consumer API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html#pythonclient-consumer)
 - [Kafka Connect error handling](https://kafka.apache.org/43/documentation/#sinkconnectorconfigs_errors.deadletterqueue.topic.name)

@@ -9,7 +9,7 @@ part: 1
 tags: [compute, virtual-machines, app-service, container-apps, autoscaling]
 versions: "Azure VMs, App Service, Container Apps, Functions; Azure CLI 2.90.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 03 · Вычисления: экспертная теория
@@ -92,7 +92,15 @@ Spot VM используют свободную ёмкость дешевле, �
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делят приложения одного плана?</summary>
+<details><summary>1. Выключили VM из ОС. Перестанете платить?</summary>
+
+Нет, нужна deallocation.
+
+→ [основы](basics.ru.md#состояния-виртуальной-машины-и-оплата)
+
+</details>
+
+<details><summary>2. Что делят приложения одного плана?</summary>
 
 Машины и их масштабирование.
 
@@ -100,7 +108,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>2. Когда App Service, а когда Container Apps?</summary>
+<details><summary>3. Когда App Service, а когда Container Apps?</summary>
 
 Веб-приложение без контейнерной специфики или контейнеры с событийным масштабированием.
 
@@ -108,7 +116,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>3. Как задать `Db:Host` переменной окружения?</summary>
+<details><summary>4. Как задать `Db:Host` переменной окружения?</summary>
 
 `Db__Host`.
 
@@ -116,7 +124,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>4. Что не переезжает при swap?</summary>
+<details><summary>5. Что не переезжает при swap?</summary>
 
 Домены, масштабирование, managed identity, slot-настройки.
 
@@ -124,7 +132,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>5. Цена масштабирования до нуля?</summary>
+<details><summary>6. Цена масштабирования до нуля?</summary>
 
 Задержка первого запроса.
 
@@ -132,7 +140,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>6. Как избежать колебаний?</summary>
+<details><summary>7. Как избежать колебаний?</summary>
 
 Одна метрика и зазор между порогами.
 
@@ -140,7 +148,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>7. Что делать с задачей длиннее времени остановки?</summary>
+<details><summary>8. Что делать с задачей длиннее времени остановки?</summary>
 
 Сделать повторяемой и вернуть в очередь.
 
@@ -148,7 +156,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>8. Что подходит для Spot?</summary>
+<details><summary>9. Что подходит для Spot?</summary>
 
 Прерываемые задачи с контрольными точками.
 
@@ -156,7 +164,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 </details>
 
-<details><summary>9. Почему долгую операцию нельзя держать в HTTP-функции?</summary>
+<details><summary>10. Почему долгую операцию нельзя держать в HTTP-функции?</summary>
 
 Ответ ограничен 230 секундами.
 
@@ -175,6 +183,7 @@ Spot VM используют свободную ёмкость дешевле, �
 
 ## Источники
 
+- [Compute decision tree](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree)
 - [VM states and billing](https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing)
 - [Virtual Machine Scale Sets](https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview)
 - [App Service plans](https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans)

@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, kubernetes, strimzi, operator, statefulset]
 versions: "Apache Kafka 4.3.1; Strimzi 1.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Kafka в Kubernetes: экспертная теория
@@ -61,7 +61,15 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что описывает `KafkaNodePool`?</summary>
+<details><summary>1. Почему bootstrap работает, а отправка зависает?</summary>
+
+Объявленные адреса недоступны.
+
+→ [основы](basics.ru.md#адреса-брокеров)
+
+</details>
+
+<details><summary>2. Что описывает `KafkaNodePool`?</summary>
 
 Группу узлов с ролями и томами.
 
@@ -69,7 +77,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 </details>
 
-<details><summary>2. Что случится при ручном изменении темы, управляемой оператором?</summary>
+<details><summary>3. Что случится при ручном изменении темы, управляемой оператором?</summary>
 
 Вернётся значение манифеста.
 
@@ -77,7 +85,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 </details>
 
-<details><summary>3. Минусы listener `loadbalancer`?</summary>
+<details><summary>4. Минусы listener `loadbalancer`?</summary>
 
 Балансировщик на каждый брокер стоит денег.
 
@@ -85,7 +93,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 </details>
 
-<details><summary>4. Что даёт `rack`?</summary>
+<details><summary>5. Что даёт `rack`?</summary>
 
 Реплики в разных зонах.
 
@@ -93,7 +101,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 </details>
 
-<details><summary>5. Когда можно перезапустить брокер при RF=3 и min.isr=2?</summary>
+<details><summary>6. Когда можно перезапустить брокер при RF=3 и min.isr=2?</summary>
 
 Когда остальные реплики синхронны.
 
@@ -101,7 +109,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 </details>
 
-<details><summary>6. Почему `metadataVersion` поднимают последней?</summary>
+<details><summary>7. Почему `metadataVersion` поднимают последней?</summary>
 
 После этого откат затруднён.
 
@@ -109,7 +117,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 </details>
 
-<details><summary>7. Переедут ли партиции на новый брокер сами?</summary>
+<details><summary>8. Переедут ли партиции на новый брокер сами?</summary>
 
 Нет.
 
@@ -117,7 +125,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 </details>
 
-<details><summary>8. Что происходит при удалении `KafkaTopic`?</summary>
+<details><summary>9. Что происходит при удалении `KafkaTopic`?</summary>
 
 Тема удаляется.
 
@@ -138,6 +146,7 @@ Feature: metadata.version SupportedMinVersion: 3.3-IV3 SupportedMaxVersion: 4.3-
 
 ## Источники
 
+- [Strimzi supported versions](https://strimzi.io/downloads/)
 - [Strimzi quickstart](https://strimzi.io/quickstarts/)
 - [Persistent cluster example 1.3.1](https://github.com/strimzi/strimzi-kafka-operator/blob/1.3.1/examples/kafka/kafka-persistent.yaml)
 - [Deploying and managing Strimzi](https://strimzi.io/docs/operators/latest/deploying)

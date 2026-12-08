@@ -9,7 +9,7 @@ part: 3
 tags: [cost, finops, reservations, spot-vm, budget]
 versions: "Microsoft Cost Management; Azure Retail Prices API 2023-01-01-preview; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Стоимость: базовая теория
@@ -96,6 +96,7 @@ reserved, 3 Years      33.17 USD/month   60% off
 
 ## Источники
 
+- [Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
 - [Reservations](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations)
 - [Savings plan for compute](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-compute-overview)
 - [Spot VMs](https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms)

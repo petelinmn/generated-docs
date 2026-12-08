@@ -9,7 +9,7 @@ part: 2
 tags: [rust, concurrency, threads, synchronization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · Многопоточность: экспертная теория
@@ -175,7 +175,15 @@ note: required because `guard` is used within this closure
 
 ## Вопросы с собеседований
 
-<details><summary>1. Почему `scope` позволяет заимствовать?</summary>
+<details><summary>1. Что возвращает `join`?</summary>
+
+`Result` со значением замыкания или паникой.
+
+→ [основы](basics.ru.md#запуск-потока)
+
+</details>
+
+<details><summary>2. Почему `scope` позволяет заимствовать?</summary>
 
 Все потоки завершаются до выхода из него.
 
@@ -183,7 +191,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>2. Когда заканчивается обход приёмника?</summary>
+<details><summary>3. Когда заканчивается обход приёмника?</summary>
 
 Когда уничтожены все отправители.
 
@@ -191,7 +199,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>3. Как снимается блокировка `Mutex`?</summary>
+<details><summary>4. Как снимается блокировка `Mutex`?</summary>
 
 При уничтожении охранника.
 
@@ -199,7 +207,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>4. Что даёт `sync_channel`?</summary>
+<details><summary>5. Что даёт `sync_channel`?</summary>
 
 Ограниченную очередь.
 
@@ -207,7 +215,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>5. Что значит отравленный `Mutex`?</summary>
+<details><summary>6. Что значит отравленный `Mutex`?</summary>
 
 Держатель запаниковал.
 
@@ -215,7 +223,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>6. Где живёт охранник из условия `match`?</summary>
+<details><summary>7. Где живёт охранник из условия `match`?</summary>
 
 До конца `match`.
 
@@ -223,7 +231,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>7. Чем `Send` отличается от `Sync`?</summary>
+<details><summary>8. Чем `Send` отличается от `Sync`?</summary>
 
 Передача значения против передачи ссылки.
 
@@ -231,7 +239,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>8. Когда достаточно `Relaxed`?</summary>
+<details><summary>9. Когда достаточно `Relaxed`?</summary>
 
 Для независимого счётчика.
 
@@ -239,7 +247,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>9. Зачем `wait_while`?</summary>
+<details><summary>10. Зачем `wait_while`?</summary>
 
 Защищает от ложных пробуждений.
 
@@ -247,7 +255,7 @@ note: required because `guard` is used within this closure
 
 </details>
 
-<details><summary>10. Ловит ли компилятор взаимные блокировки?</summary>
+<details><summary>11. Ловит ли компилятор взаимные блокировки?</summary>
 
 Нет.
 
@@ -267,6 +275,7 @@ note: required because `guard` is used within this closure
 
 ## Источники
 
+- [The Book: fearless concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html)
 - [std::thread](https://doc.rust-lang.org/std/thread/)
 - [std::sync](https://doc.rust-lang.org/std/sync/)
 - [std::sync::atomic](https://doc.rust-lang.org/std/sync/atomic/)

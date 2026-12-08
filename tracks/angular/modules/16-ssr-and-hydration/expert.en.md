@@ -108,7 +108,15 @@ This protects against request address forgery (SSRF). Names are set with `NG_ALL
 
 ## Interview questions
 
-<details><summary>1. Which mode for an account area?</summary>
+<details><summary>1. What does the client need besides HTML?</summary>
+
+Hydration markup and `ng-state`.
+
+→ [basics](basics.en.md#what-the-server-returns)
+
+</details>
+
+<details><summary>2. Which mode for an account area?</summary>
 
 `Client`.
 
@@ -116,7 +124,7 @@ This protects against request address forgery (SSRF). Names are set with `NG_ALL
 
 </details>
 
-<details><summary>2. What about a parameter that was not prerendered?</summary>
+<details><summary>3. What about a parameter that was not prerendered?</summary>
 
 By default it is rendered on the server.
 
@@ -124,7 +132,7 @@ By default it is rendered on the server.
 
 </details>
 
-<details><summary>3. What does hydration do with the DOM?</summary>
+<details><summary>4. What does hydration do with the DOM?</summary>
 
 Reuses it.
 
@@ -132,7 +140,7 @@ Reuses it.
 
 </details>
 
-<details><summary>4. Which error on a mismatch?</summary>
+<details><summary>5. Which error on a mismatch?</summary>
 
 NG0500 and its relatives.
 
@@ -140,7 +148,7 @@ NG0500 and its relatives.
 
 </details>
 
-<details><summary>5. Where to touch `window`?</summary>
+<details><summary>6. Where to touch `window`?</summary>
 
 In `afterNextRender`.
 
@@ -148,7 +156,7 @@ In `afterNextRender`.
 
 </details>
 
-<details><summary>6. Is a request with `Authorization` cached?</summary>
+<details><summary>7. Is a request with `Authorization` cached?</summary>
 
 Not by default.
 
@@ -156,7 +164,7 @@ Not by default.
 
 </details>
 
-<details><summary>7. What does the server send for a `hydrate` block?</summary>
+<details><summary>8. What does the server send for a `hydrate` block?</summary>
 
 The content.
 
@@ -164,7 +172,7 @@ The content.
 
 </details>
 
-<details><summary>8. Why does the server answer 400?</summary>
+<details><summary>9. Why does the server answer 400?</summary>
 
 The host is not allowed.
 
@@ -172,7 +180,7 @@ The host is not allowed.
 
 </details>
 
-<details><summary>9. What is `REQUEST` in the browser?</summary>
+<details><summary>10. What is `REQUEST` in the browser?</summary>
 
 `null`.
 
@@ -191,6 +199,7 @@ The host is not allowed.
 
 ## Sources
 
+- [Server-side rendering](https://angular.dev/guide/ssr)
 - [Hydration](https://angular.dev/guide/hydration)
 - [Incremental hydration](https://angular.dev/guide/incremental-hydration)
 - [Preventing SSRF](https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf)

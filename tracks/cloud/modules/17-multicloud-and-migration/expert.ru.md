@@ -9,7 +9,7 @@ part: 3
 tags: [multicloud, migration, portability, aws, gcp]
 versions: "Azure Catalyst (formerly Azure Migrate); Azure.Storage.Blobs 12.30.2; Azurite 3.38.0; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Мультиоблако и миграция: экспертная теория
@@ -47,7 +47,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Достаточно ли соответствия по названию?</summary>
+<details><summary>1. Аналог S3 в Azure?</summary>
+
+Blob Storage.
+
+→ [основы](basics.ru.md#соответствия-сервисов)
+
+</details>
+
+<details><summary>2. Достаточно ли соответствия по названию?</summary>
 
 Нет, различается поведение.
 
@@ -55,7 +63,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Rehost против replatform?</summary>
+<details><summary>3. Rehost против replatform?</summary>
 
 Только место против смены платформы с правками.
 
@@ -63,7 +71,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Как теперь называется Azure Migrate?</summary>
+<details><summary>4. Как теперь называется Azure Migrate?</summary>
 
 Azure Catalyst.
 
@@ -71,7 +79,7 @@ Azure Catalyst.
 
 </details>
 
-<details><summary>4. Что доказывает переносимость?</summary>
+<details><summary>5. Что доказывает переносимость?</summary>
 
 Один набор тестов на всех реализациях.
 
@@ -79,7 +87,7 @@ Azure Catalyst.
 
 </details>
 
-<details><summary>5. Почему мало одной массовой копии?</summary>
+<details><summary>6. Почему мало одной массовой копии?</summary>
 
 Источник меняется во время копирования.
 
@@ -87,7 +95,7 @@ Azure Catalyst.
 
 </details>
 
-<details><summary>6. Что такое точка невозврата?</summary>
+<details><summary>7. Что такое точка невозврата?</summary>
 
 Момент, после которого откат требует обратной синхронизации.
 
@@ -95,7 +103,7 @@ Azure Catalyst.
 
 </details>
 
-<details><summary>7. Что обычно дешевле второго облака для доступности?</summary>
+<details><summary>8. Что обычно дешевле второго облака для доступности?</summary>
 
 Зоны и второй регион.
 
@@ -103,7 +111,7 @@ Azure Catalyst.
 
 </details>
 
-<details><summary>8. Что сильнее всего привязывает?</summary>
+<details><summary>9. Что сильнее всего привязывает?</summary>
 
 Данные.
 
@@ -111,7 +119,7 @@ Azure Catalyst.
 
 </details>
 
-<details><summary>9. Почему сверка числа строк мала?</summary>
+<details><summary>10. Почему сверка числа строк мала?</summary>
 
 Содержимое может различаться.
 
@@ -131,6 +139,7 @@ Azure Catalyst.
 
 ## Источники
 
+- [Select a migration strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy)
 - [Azure Catalyst](https://azure.microsoft.com/en-us/products/catalyst)
 - [Azure Migrate documentation](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview)
 - [Database Migration Service](https://learn.microsoft.com/en-us/azure/dms/dms-overview)

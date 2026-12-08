@@ -9,7 +9,7 @@ part: 2
 tags: [angular, rxjs, signals, interop]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Квиз: 10 · RxJS в Angular
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 Кто отписывается у `toSignal`?
+## 1. 🟢 `toSignal(subject)` без параметров сразу вернёт:
 
-- A) Сам поток
-- B) Angular при уничтожении владельца
-- C) Вы вручную
-- D) Никто
+- A) Первое будущее значение
+- B) `undefined`
+- C) `null`
+- D) Ошибку
 
 <details><summary>Ответ</summary>
 
-**B.** Привязано к `DestroyRef`.
+**B.** Поток ещё молчит.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 `takeUntilDestroyed()` в обычном методе:
+## 2. 🟢 Кто отписывается у `toSignal`?
 
-- A) Ничего не делает
-- B) Отписывает сразу
-- C) Бросает ошибку
-- D) Работает
+- A) Никто
+- B) Сам поток
+- C) Angular при уничтожении владельца
+- D) Вы вручную
 
 <details><summary>Ответ</summary>
 
-**C.** Нужен `DestroyRef`.
+**C.** Привязано к `DestroyRef`.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟡 `set('b'); set('c')` до тика, `toObservable` выдаст:
+## 3. 🟢 `takeUntilDestroyed()` в обычном методе:
 
-- A) `b` и `c`
-- B) Только `b`
-- C) Ничего
-- D) Только `c`
+- A) Работает
+- B) Ничего не делает
+- C) Отписывает сразу
+- D) Бросает ошибку
 
 <details><summary>Ответ</summary>
 
-**D.** Асинхронно, последнее.
+**D.** Нужен `DestroyRef`.
+→ [Базовая теория](basics.ru.md)
+
+</details>
+
+## 4. 🟡 `set('b'); set('c')` до тика, `toObservable` выдаст:
+
+- A) Только `c`
+- B) `b` и `c`
+- C) Только `b`
+- D) Ничего
+
+<details><summary>Ответ</summary>
+
+**A.** Асинхронно, последнее.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 4. 🟡 Поиск с задержкой и отменой удобнее всего:
+## 5. 🟡 Поиск с задержкой и отменой удобнее всего:
 
-- A) `toObservable` + `debounceTime` + `switchMap`
-- B) `computed`
-- C) `effect` с `setTimeout` без очистки
-- D) `async`
+- A) `async`
+- B) `toObservable` + `debounceTime` + `switchMap`
+- C) `computed`
+- D) `effect` с `setTimeout` без очистки
 
 <details><summary>Ответ</summary>
 
-**A.** RxJS управляет временем.
+**B.** RxJS управляет временем.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 5. 🟡 `params` ресурса вернул `undefined`:
+## 6. 🟡 `params` ресурса вернул `undefined`:
 
-- A) Прежнее значение и `loading`
-- B) Загрузки нет, статус `idle`
-- C) Загрузка с `undefined`
-- D) Ошибка
+- A) Ошибка
+- B) Прежнее значение и `loading`
+- C) Загрузки нет, статус `idle`
+- D) Загрузка с `undefined`
 
 <details><summary>Ответ</summary>
 
-**B.** Способ ничего не запрашивать.
+**C.** Способ ничего не запрашивать.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 6. 🟡 Параметр ресурса сменился во время загрузки:
+## 7. 🟡 Параметр ресурса сменился во время загрузки:
 
-- A) Новая ждёт
-- B) Ошибка
-- C) Срабатывает `abortSignal`
-- D) Обе загрузки применяются
+- A) Обе загрузки применяются
+- B) Новая ждёт
+- C) Ошибка
+- D) Срабатывает `abortSignal`
 
 <details><summary>Ответ</summary>
 
-**C.** Устаревшее отменяется.
+**D.** Устаревшее отменяется.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 7. 🔴 Статус после `user.set(x)`:
+## 8. 🔴 Статус после `user.set(x)`:
 
-- A) `resolved`
-- B) `reloading`
-- C) `idle`
-- D) `local`
+- A) `local`
+- B) `resolved`
+- C) `reloading`
+- D) `idle`
 
 <details><summary>Ответ</summary>
 
-**D.** Локальная правка.
+**A.** Локальная правка.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 При `reload()` значение:
+## 9. 🔴 При `reload()` значение:
 
-- A) Сохраняется
-- B) Становится `undefined`
-- C) Становится `defaultValue`
-- D) Бросает при чтении
+- A) Бросает при чтении
+- B) Сохраняется
+- C) Становится `undefined`
+- D) Становится `defaultValue`
 
 <details><summary>Ответ</summary>
 
-**A.** Статус `reloading`.
+**B.** Статус `reloading`.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 `toSignal` внутри метода, вызываемого из шаблона:
+## 10. 🔴 `toSignal` внутри метода, вызываемого из шаблона:
 
-- A) Эквивалентно `async`
-- B) Ошибка и лишние подписки: так нельзя
-- C) Нормальная практика
-- D) Кэшируется сам
+- A) Кэшируется сам
+- B) Эквивалентно `async`
+- C) Ошибка и лишние подписки: так нельзя
+- D) Нормальная практика
 
 <details><summary>Ответ</summary>
 
-**B.** Создавайте один раз в поле.
+**C.** Создавайте один раз в поле.
 → [Экспертная теория](expert.ru.md)
 
 </details>

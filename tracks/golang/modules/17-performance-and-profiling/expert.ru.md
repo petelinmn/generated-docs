@@ -9,7 +9,7 @@ part: 3
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 17 · Производительность и профилирование: экспертная теория
@@ -59,7 +59,15 @@ PGO использует CPU-профиль из production, чтобы акти
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем несколько размеров входа?</summary>
+<details><summary>1. Что делает `b.Loop`?</summary>
+
+Управляет итерациями и не даёт выбросить вызов.
+
+→ [основы](basics.ru.md#бенчмарки)
+
+</details>
+
+<details><summary>2. Зачем несколько размеров входа?</summary>
 
 Поведение зависит от размера.
 
@@ -67,7 +75,7 @@ PGO использует CPU-профиль из production, чтобы акти
 
 </details>
 
-<details><summary>2. Чем `flat` отличается от `cum`?</summary>
+<details><summary>3. Чем `flat` отличается от `cum`?</summary>
 
 `cum` включает вызванные функции.
 
@@ -75,7 +83,7 @@ PGO использует CPU-профиль из production, чтобы акти
 
 </details>
 
-<details><summary>3. Какой индекс для поиска утечки?</summary>
+<details><summary>4. Какой индекс для поиска утечки?</summary>
 
 `inuse_space`.
 
@@ -83,7 +91,7 @@ PGO использует CPU-профиль из production, чтобы акти
 
 </details>
 
-<details><summary>4. Можно ли открыть pprof наружу?</summary>
+<details><summary>5. Можно ли открыть pprof наружу?</summary>
 
 Нет.
 
@@ -91,7 +99,7 @@ PGO использует CPU-профиль из production, чтобы акти
 
 </details>
 
-<details><summary>5. Что показывает трассировка, чего нет в CPU-профиле?</summary>
+<details><summary>6. Что показывает трассировка, чего нет в CPU-профиле?</summary>
 
 Ожидание и расписание во времени.
 
@@ -99,7 +107,7 @@ PGO использует CPU-профиль из production, чтобы акти
 
 </details>
 
-<details><summary>6. Что нужно для PGO?</summary>
+<details><summary>7. Что нужно для PGO?</summary>
 
 CPU-профиль в `default.pgo`.
 
@@ -107,7 +115,7 @@ CPU-профиль в `default.pgo`.
 
 </details>
 
-<details><summary>7. Какой профиль покажет конкуренцию за мьютекс?</summary>
+<details><summary>8. Какой профиль покажет конкуренцию за мьютекс?</summary>
 
 `mutex`.
 
@@ -115,7 +123,7 @@ CPU-профиль в `default.pgo`.
 
 </details>
 
-<details><summary>8. Что оптимизировать первым?</summary>
+<details><summary>9. Что оптимизировать первым?</summary>
 
 Лишнюю работу и алгоритм.
 
@@ -123,7 +131,7 @@ CPU-профиль в `default.pgo`.
 
 </details>
 
-<details><summary>9. Нужно ли измерять после?</summary>
+<details><summary>10. Нужно ли измерять после?</summary>
 
 Да, иначе неизвестно, помогло ли.
 
@@ -143,6 +151,7 @@ CPU-профиль в `default.pgo`.
 
 ## Источники
 
+- [Profiling Go programs](https://go.dev/blog/pprof)
 - [Diagnostics](https://go.dev/doc/diagnostics)
 - [testing: benchmarks](https://pkg.go.dev/testing#hdr-Benchmarks)
 - [net/http/pprof](https://pkg.go.dev/net/http/pprof)

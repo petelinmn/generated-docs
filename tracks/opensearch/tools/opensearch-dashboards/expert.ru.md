@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, opensearch-dashboards, visualization, dev-tools, saved-objects]
 versions: "OpenSearch Dashboards 3.10.0; OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # OpenSearch Dashboards: экспертная теория
@@ -67,7 +67,15 @@ print(r["hits"]["total"]["value"])
 
 ## Вопросы с собеседований
 
-<details><summary>1. С какими правами выполняется запрос из Dev Tools?</summary>
+<details><summary>1. Что такое Dashboards относительно OpenSearch?</summary>
+
+Отдельный сервер-клиент.
+
+→ [основы](basics.ru.md#запуск-и-проверка)
+
+</details>
+
+<details><summary>2. С какими правами выполняется запрос из Dev Tools?</summary>
 
 Пользователя.
 
@@ -75,7 +83,7 @@ print(r["hits"]["total"]["value"])
 
 </details>
 
-<details><summary>2. Почему Discover пуст?</summary>
+<details><summary>3. Почему Discover пуст?</summary>
 
 Часто из-за интервала времени.
 
@@ -83,7 +91,7 @@ print(r["hits"]["total"]["value"])
 
 </details>
 
-<details><summary>3. Что под гистограммой по времени?</summary>
+<details><summary>4. Что под гистограммой по времени?</summary>
 
 `date_histogram`.
 
@@ -91,7 +99,7 @@ print(r["hits"]["total"]["value"])
 
 </details>
 
-<details><summary>4. Зачем `osd-xsrf`?</summary>
+<details><summary>5. Зачем `osd-xsrf`?</summary>
 
 Защита от CSRF.
 
@@ -99,7 +107,7 @@ print(r["hits"]["total"]["value"])
 
 </details>
 
-<details><summary>5. Где хранятся дашборды?</summary>
+<details><summary>6. Где хранятся дашборды?</summary>
 
 В индексе `.kibana*`.
 
@@ -107,7 +115,7 @@ print(r["hits"]["total"]["value"])
 
 </details>
 
-<details><summary>6. Что делает `includeReferencesDeep`?</summary>
+<details><summary>7. Что делает `includeReferencesDeep`?</summary>
 
 Добавляет зависимости.
 
@@ -115,7 +123,7 @@ print(r["hits"]["total"]["value"])
 
 </details>
 
-<details><summary>7. Защищают ли тенанты данные?</summary>
+<details><summary>8. Защищают ли тенанты данные?</summary>
 
 Нет.
 
@@ -123,7 +131,7 @@ print(r["hits"]["total"]["value"])
 
 </details>
 
-<details><summary>8. Чему соответствует Lucene-режим?</summary>
+<details><summary>9. Чему соответствует Lucene-режим?</summary>
 
 `query_string`.
 
@@ -142,6 +150,7 @@ print(r["hits"]["total"]["value"])
 
 ## Источники
 
+- [OpenSearch Dashboards quickstart](https://docs.opensearch.org/latest/dashboards/quickstart/)
 - [Docker installation of Dashboards](https://docs.opensearch.org/latest/install-and-configure/install-dashboards/docker/)
 - [Saved objects API](https://docs.opensearch.org/latest/dashboards/management/saved-objects-api/)
 - [Discover and DQL](https://docs.opensearch.org/latest/dashboards/dql/)

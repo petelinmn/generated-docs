@@ -9,7 +9,7 @@ part: 2
 tags: [rust, closures, iterators, functional]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Замыкания и итераторы: продвинутая теория
@@ -283,6 +283,7 @@ Some(16)
 
 ## Источники
 
+- [The Book: closures and iterators](https://doc.rust-lang.org/book/ch13-00-functional-features.html)
 - [Reference: closure types](https://doc.rust-lang.org/reference/types/closure.html)
 - [std::iter](https://doc.rust-lang.org/std/iter/)
 - [Iterator trait](https://doc.rust-lang.org/std/iter/trait.Iterator.html)

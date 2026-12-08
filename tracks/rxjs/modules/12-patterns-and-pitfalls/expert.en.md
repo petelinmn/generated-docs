@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, patterns, state-management, memory-leaks]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 12 · Patterns and pitfalls: expert
@@ -79,7 +79,15 @@ Some old forms still work in 7 and are marked deprecated; their removal was plan
 
 ## Interview questions
 
-<details><summary>1. Why `catchError` inside `switchMap`?</summary>
+<details><summary>1. What accumulates state from actions?</summary>
+
+`scan`.
+
+→ [basics](basics.en.md#state)
+
+</details>
+
+<details><summary>2. Why `catchError` inside `switchMap`?</summary>
 
 So search survives an error.
 
@@ -87,7 +95,7 @@ So search survives an error.
 
 </details>
 
-<details><summary>2. Where to put `takeUntil`?</summary>
+<details><summary>3. Where to put `takeUntil`?</summary>
 
 At the end of the pipeline.
 
@@ -95,7 +103,7 @@ At the end of the pipeline.
 
 </details>
 
-<details><summary>3. What does `lastValueFrom(from([1,2,3]))` give?</summary>
+<details><summary>4. What does `lastValueFrom(from([1,2,3]))` give?</summary>
 
 3.
 
@@ -103,7 +111,7 @@ At the end of the pipeline.
 
 </details>
 
-<details><summary>4. Why `exhaustMap` in polling?</summary>
+<details><summary>5. Why `exhaustMap` in polling?</summary>
 
 So requests do not overlap.
 
@@ -111,7 +119,7 @@ So requests do not overlap.
 
 </details>
 
-<details><summary>5. What does a simple cache lack?</summary>
+<details><summary>6. What does a simple cache lack?</summary>
 
 Eviction and expiry.
 
@@ -119,7 +127,7 @@ Eviction and expiry.
 
 </details>
 
-<details><summary>6. When does `from(request())` run?</summary>
+<details><summary>7. When does `from(request())` run?</summary>
 
 The request is sent at once.
 
@@ -127,7 +135,7 @@ The request is sent at once.
 
 </details>
 
-<details><summary>7. What does `forkJoin` give with an empty input?</summary>
+<details><summary>8. What does `forkJoin` give with an empty input?</summary>
 
 Only completion.
 
@@ -135,7 +143,7 @@ Only completion.
 
 </details>
 
-<details><summary>8. Why did the second subscriber get a different value?</summary>
+<details><summary>9. Why did the second subscriber get a different value?</summary>
 
 `map` mutated outer state.
 
@@ -143,7 +151,7 @@ Only completion.
 
 </details>
 
-<details><summary>9. What replaces `toPromise`?</summary>
+<details><summary>10. What replaces `toPromise`?</summary>
 
 `firstValueFrom` or `lastValueFrom`.
 
@@ -161,6 +169,7 @@ Only completion.
 
 ## Sources
 
+- [Устаревшее API и переход](https://rxjs.dev/deprecations)
 - [takeUntil](https://rxjs.dev/api/operators/takeUntil)
 - [shareReplay](https://rxjs.dev/api/operators/shareReplay)
 - [firstValueFrom](https://rxjs.dev/api/index/function/firstValueFrom)

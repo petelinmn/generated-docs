@@ -9,7 +9,7 @@ part: 3
 tags: [rust, api-design, idioms, semver, builder]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 20 · Design and idioms: expert
@@ -227,7 +227,15 @@ fn main() {
 
 ## Interview questions
 
-<details><summary>1. What does implementing `From` give?</summary>
+<details><summary>1. Why `&str` rather than `&String`?</summary>
+
+It accepts more.
+
+→ [basics](basics.en.md#function-parameters)
+
+</details>
+
+<details><summary>2. What does implementing `From` give?</summary>
 
 `Into` for free.
 
@@ -235,7 +243,7 @@ fn main() {
 
 </details>
 
-<details><summary>2. When is a builder needed?</summary>
+<details><summary>3. When is a builder needed?</summary>
 
 Many optional settings or validation at build.
 
@@ -243,7 +251,7 @@ Many optional settings or validation at build.
 
 </details>
 
-<details><summary>3. How to protect an invariant?</summary>
+<details><summary>4. How to protect an invariant?</summary>
 
 Private fields and a constructor.
 
@@ -251,7 +259,7 @@ Private fields and a constructor.
 
 </details>
 
-<details><summary>4. How does `_` differ from `_span`?</summary>
+<details><summary>5. How does `_` differ from `_span`?</summary>
 
 `_` does not keep the value.
 
@@ -259,7 +267,7 @@ Private fields and a constructor.
 
 </details>
 
-<details><summary>5. Why `mem::take`?</summary>
+<details><summary>6. Why `mem::take`?</summary>
 
 To move out of `&mut` without cloning.
 
@@ -267,7 +275,7 @@ To move out of `&mut` without cloning.
 
 </details>
 
-<details><summary>6. What is `source` for?</summary>
+<details><summary>7. What is `source` for?</summary>
 
 Keeping the chain of causes.
 
@@ -275,7 +283,7 @@ Keeping the chain of causes.
 
 </details>
 
-<details><summary>7. What does `non_exhaustive` do?</summary>
+<details><summary>8. What does `non_exhaustive` do?</summary>
 
 Requires `_` outside the crate.
 
@@ -283,7 +291,7 @@ Requires `_` outside the crate.
 
 </details>
 
-<details><summary>8. Are `0.2` and `0.3` compatible?</summary>
+<details><summary>9. Are `0.2` and `0.3` compatible?</summary>
 
 No.
 
@@ -291,7 +299,7 @@ No.
 
 </details>
 
-<details><summary>9. Why must features be additive?</summary>
+<details><summary>10. Why must features be additive?</summary>
 
 Cargo unifies them.
 
@@ -299,7 +307,7 @@ Cargo unifies them.
 
 </details>
 
-<details><summary>10. What does the `into_` prefix mean?</summary>
+<details><summary>11. What does the `into_` prefix mean?</summary>
 
 The method consumes the value.
 
@@ -321,6 +329,7 @@ The method consumes the value.
 
 ## Sources
 
+- [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/checklist.html)
 - [Cargo: SemVer compatibility](https://doc.rust-lang.org/cargo/reference/semver.html)
 - [Cargo: features](https://doc.rust-lang.org/cargo/reference/features.html)
 - [std::convert](https://doc.rust-lang.org/std/convert/)

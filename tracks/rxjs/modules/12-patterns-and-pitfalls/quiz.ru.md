@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, patterns, state-management, memory-leaks]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Квиз: 12 · Паттерны и подвохи
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 Где `takeUntil(destroy$)`?
+## 1. 🟢 Какой набор для поиска по вводу?
 
-- A) Не важно
-- B) В конце `pipe`
-- C) В начале
-- D) Внутри `map`
+- A) `toArray`, `exhaustMap`
+- B) `debounceTime`, `distinctUntilChanged`, `switchMap`
+- C) `throttleTime`, `scan`, `mergeMap`
+- D) `delay`, `concatMap`
 
 <details><summary>Ответ</summary>
 
-**B.** Иначе внутренние потоки переживут.
+**B.** Пауза, повторы, отмена.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 Где выполнять побочные эффекты?
+## 2. 🟢 Где `takeUntil(destroy$)`?
 
-- A) В `filter`
-- B) В `distinctUntilChanged`
-- C) В `tap` или `subscribe`
-- D) В `map`
+- A) Внутри `map`
+- B) Не важно
+- C) В конце `pipe`
+- D) В начале
 
 <details><summary>Ответ</summary>
 
-**C.** Преобразования должны быть чистыми.
+**C.** Иначе внутренние потоки переживут.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟡 `combineLatest` с источником, ещё ничего не выдавшим:
+## 3. 🟢 Где выполнять побочные эффекты?
 
-- A) Подставит `undefined`
-- B) Ошибка
-- C) Завершится
-- D) Ничего не выдаст
+- A) В `map`
+- B) В `filter`
+- C) В `distinctUntilChanged`
+- D) В `tap` или `subscribe`
 
 <details><summary>Ответ</summary>
 
-**D.** Нужен `startWith`.
-→ [Продвинутая теория](advanced.ru.md)
+**D.** Преобразования должны быть чистыми.
+→ [Базовая теория](basics.ru.md)
 
 </details>
 
-## 4. 🟡 `takeUntil(a$)` до `switchMap(() => interval(10))`, сработал `a$`:
+## 4. 🟡 `combineLatest` с источником, ещё ничего не выдавшим:
 
-- A) Интервал продолжит тикать
-- B) Всё остановится
+- A) Ничего не выдаст
+- B) Подставит `undefined`
 - C) Ошибка
-- D) Интервал перезапустится
+- D) Завершится
 
 <details><summary>Ответ</summary>
 
-**A.** Завершён только внешний.
+**A.** Нужен `startWith`.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 5. 🟡 `from(fetchData())` без подписки:
+## 5. 🟡 `takeUntil(a$)` до `switchMap(() => interval(10))`, сработал `a$`:
 
-- A) Отправится при подписке
-- B) Запрос уже отправлен
-- C) Запрос не отправлен
+- A) Интервал перезапустится
+- B) Интервал продолжит тикать
+- C) Всё остановится
 - D) Ошибка
 
 <details><summary>Ответ</summary>
 
-**B.** Функция вызвана сразу.
+**B.** Завершён только внешний.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 6. 🟡 `EMPTY.pipe(first())`:
+## 6. 🟡 `from(fetchData())` без подписки:
 
-- A) `undefined`
-- B) Зависание
-- C) Ошибка `EmptyError`
-- D) Завершение
+- A) Ошибка
+- B) Отправится при подписке
+- C) Запрос уже отправлен
+- D) Запрос не отправлен
 
 <details><summary>Ответ</summary>
 
-**C.** `first` требует значение.
+**C.** Функция вызвана сразу.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 7. 🔴 `actions$.pipe(scan(...))` без `shareReplay` и два подписчика:
+## 7. 🟡 `EMPTY.pipe(first())`:
 
-- A) Состояние общее
-- B) Второй получит ошибку
-- C) Только первый получит значения
-- D) У каждого своё накопление
+- A) Завершение
+- B) `undefined`
+- C) Зависание
+- D) Ошибка `EmptyError`
 
 <details><summary>Ответ</summary>
 
-**D.** `scan` выполняется на подписку.
+**D.** `first` требует значение.
+→ [Продвинутая теория](advanced.ru.md)
+
+</details>
+
+## 8. 🔴 `actions$.pipe(scan(...))` без `shareReplay` и два подписчика:
+
+- A) У каждого своё накопление
+- B) Состояние общее
+- C) Второй получит ошибку
+- D) Только первый получит значения
+
+<details><summary>Ответ</summary>
+
+**A.** `scan` выполняется на подписку.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 `takeWhile(p, true)` отличается тем, что:
+## 9. 🔴 `takeWhile(p, true)` отличается тем, что:
 
-- A) Пропускает значение, на котором условие ложно
-- B) Инвертирует условие
-- C) Не завершает поток
-- D) Берёт только первое
+- A) Берёт только первое
+- B) Пропускает значение, на котором условие ложно
+- C) Инвертирует условие
+- D) Не завершает поток
 
 <details><summary>Ответ</summary>
 
-**A.** `inclusive`.
+**B.** `inclusive`.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 `subscribe(async (v) => await save(v))`:
+## 10. 🔴 `subscribe(async (v) => await save(v))`:
 
-- A) Не компилируется
-- B) Сохранения не ждут друг друга
-- C) Идут по очереди
-- D) Ошибки попадают в `error`
+- A) Ошибки попадают в `error`
+- B) Не компилируется
+- C) Сохранения не ждут друг друга
+- D) Идут по очереди
 
 <details><summary>Ответ</summary>
 
-**B.** Промис игнорируется; нужен `concatMap`.
+**C.** Промис игнорируется; нужен `concatMap`.
 → [Экспертная теория](expert.ru.md)
 
 </details>

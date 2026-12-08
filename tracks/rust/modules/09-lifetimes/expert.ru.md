@@ -9,7 +9,7 @@ part: 2
 tags: [rust, lifetimes, borrowing, references]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Времена жизни: экспертная теория
@@ -136,7 +136,15 @@ fn main() {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что значит один `'a` у двух аргументов?</summary>
+<details><summary>1. Продлевает ли аннотация жизнь значения?</summary>
+
+Нет, только описывает связи.
+
+→ [основы](basics.ru.md#откуда-берётся-вопрос)
+
+</details>
+
+<details><summary>2. Что значит один `'a` у двух аргументов?</summary>
 
 Результат ограничен более коротким.
 
@@ -144,7 +152,7 @@ fn main() {
 
 </details>
 
-<details><summary>2. Когда результату достаётся время жизни `self`?</summary>
+<details><summary>3. Когда результату достаётся время жизни `self`?</summary>
 
 Когда есть `&self` и аннотация опущена.
 
@@ -152,7 +160,7 @@ fn main() {
 
 </details>
 
-<details><summary>3. Зачем писать `&'a str` в методе парсера?</summary>
+<details><summary>4. Зачем писать `&'a str` в методе парсера?</summary>
 
 Не держать заимствование самого парсера.
 
@@ -160,7 +168,7 @@ fn main() {
 
 </details>
 
-<details><summary>4. `T: 'static` значит, что значение вечно?</summary>
+<details><summary>5. `T: 'static` значит, что значение вечно?</summary>
 
 Нет, что в нём нет коротких ссылок.
 
@@ -168,7 +176,7 @@ fn main() {
 
 </details>
 
-<details><summary>5. Почему `thread::spawn` требует `'static`?</summary>
+<details><summary>6. Почему `thread::spawn` требует `'static`?</summary>
 
 Поток может пережить функцию.
 
@@ -176,7 +184,7 @@ fn main() {
 
 </details>
 
-<details><summary>6. Что значит `'s: 'c`?</summary>
+<details><summary>7. Что значит `'s: 'c`?</summary>
 
 `'s` переживает `'c`.
 
@@ -184,7 +192,7 @@ fn main() {
 
 </details>
 
-<details><summary>7. Почему `&mut T` инвариантна?</summary>
+<details><summary>8. Почему `&mut T` инвариантна?</summary>
 
 Иначе можно записать более короткую ссылку.
 
@@ -192,7 +200,7 @@ fn main() {
 
 </details>
 
-<details><summary>8. Что такое `for<'x>`?</summary>
+<details><summary>9. Что такое `for<'x>`?</summary>
 
 Для любого времени жизни.
 
@@ -200,7 +208,7 @@ fn main() {
 
 </details>
 
-<details><summary>9. Как делают графы?</summary>
+<details><summary>10. Как делают графы?</summary>
 
 Индексами или `Rc`/`Weak`.
 
@@ -218,6 +226,7 @@ fn main() {
 
 ## Источники
 
+- [The Book: lifetimes](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
 - [Reference: lifetime elision](https://doc.rust-lang.org/reference/lifetime-elision.html)
 - [Reference: subtyping and variance](https://doc.rust-lang.org/reference/subtyping.html)
 - [Reference: higher-ranked trait bounds](https://doc.rust-lang.org/reference/trait-bounds.html#higher-ranked-trait-bounds)

@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, deployment, kubernetes, kustomize, rollback, github-actions]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: Deploying to Kubernetes
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 How does the pipeline learn of success?
+## 1. 🟢 What does `kubectl apply -k` do?
 
-- A) It cannot
-- B) `rollout status`
-- C) The `apply` code is enough
-- D) `kubectl version`
+- A) Only validates
+- B) Applies a Kustomize build
+- C) Deletes a namespace
+- D) Builds an image
 
 <details><summary>Answer</summary>
 
-**B.** `apply` does not wait.
+**B.** `-k` takes a kustomization directory.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Where to set 3 replicas for production only?
+## 2. 🟢 How does the pipeline learn of success?
 
-- A) In the Service
-- B) In the Dockerfile
-- C) In the overlay
-- D) In the base
+- A) `kubectl version`
+- B) It cannot
+- C) `rollout status`
+- D) The `apply` code is enough
 
 <details><summary>Answer</summary>
 
-**C.** Differences live in overlays.
+**C.** `apply` does not wait.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 What does `rollout undo` do?
+## 3. 🟢 Where to set 3 replicas for production only?
 
-- A) Reverts git
-- B) Deletes the Deployment
-- C) Rolls back the database
-- D) Restores the previous pod template
+- A) In the base
+- B) In the Service
+- C) In the Dockerfile
+- D) In the overlay
 
 <details><summary>Answer</summary>
 
-**D.** Only the cluster object.
+**D.** Differences live in overlays.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 The image cannot be pulled, `maxUnavailable: 0`:
+## 4. 🟢 What does `rollout undo` do?
 
-- A) The old version keeps serving
-- B) All pods are removed
-- C) Automatic rollback
-- D) The cluster crashes
+- A) Restores the previous pod template
+- B) Reverts git
+- C) Deletes the Deployment
+- D) Rolls back the database
 
 <details><summary>Answer</summary>
 
-**A.** The new pods never become ready.
+**A.** Only the cluster object.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 The image cannot be pulled, `maxUnavailable: 0`:
+
+- A) The cluster crashes
+- B) The old version keeps serving
+- C) All pods are removed
+- D) Automatic rollback
+
+<details><summary>Answer</summary>
+
+**B.** The new pods never become ready.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `kubectl diff` under `set -e`:
+## 6. 🟡 `kubectl diff` under `set -e`:
 
-- A) Needs root
-- B) Aborts the script when there are differences
-- C) Always 0
-- D) Changes the cluster
+- A) Changes the cluster
+- B) Needs root
+- C) Aborts the script when there are differences
+- D) Always 0
 
 <details><summary>Answer</summary>
 
-**B.** Code 1 is not an error in meaning.
+**C.** Code 1 is not an error in meaning.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What does `--dry-run=server` check?
+## 7. 🟡 What does `--dry-run=server` check?
 
-- A) That the image exists
-- B) Dockerfile syntax
-- C) Validation and admission on the server
-- D) That the app starts
+- A) That the app starts
+- B) That the image exists
+- C) Dockerfile syntax
+- D) Validation and admission on the server
 
 <details><summary>Answer</summary>
 
-**C.** Nothing is stored or started.
+**D.** Nothing is stored or started.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 Why `cancel-in-progress: false`?
+## 8. 🟡 Why `cancel-in-progress: false`?
 
-- A) To speed up the queue
-- B) To allow parallelism
-- C) To cancel old ones
-- D) Not to interrupt a running rollout
+- A) Not to interrupt a running rollout
+- B) To speed up the queue
+- C) To allow parallelism
+- D) To cancel old ones
 
 <details><summary>Answer</summary>
 
-**D.** A half rollout is worse than a delay.
+**A.** A half rollout is worse than a delay.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 Who can obtain a namespace secret?
+## 9. 🔴 Who can obtain a namespace secret?
 
-- A) Also anyone who can change Deployments
-- B) Only with `get secrets`
-- C) Nobody
-- D) Only a cluster admin
+- A) Only a cluster admin
+- B) Also anyone who can change Deployments
+- C) Only with `get secrets`
+- D) Nobody
 
 <details><summary>Answer</summary>
 
-**A.** The secret can be mounted into a pod.
+**B.** The secret can be mounted into a pod.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Tag `main` was overwritten, the manifest is unchanged:
+## 10. 🔴 Tag `main` was overwritten, the manifest is unchanged:
 
-- A) Pods are deleted
-- B) No rollout
-- C) A rollout starts by itself
-- D) An error
+- A) An error
+- B) Pods are deleted
+- C) No rollout
+- D) A rollout starts by itself
 
 <details><summary>Answer</summary>
 
-**B.** The pod template is the same.
+**C.** The pod template is the same.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 How does GitOps differ in access?
+## 11. 🔴 How does GitOps differ in access?
 
-- A) Nobody needs access
-- B) Not at all
-- C) An in-cluster agent pulls changes
-- D) The pipeline gets more rights
+- A) The pipeline gets more rights
+- B) Nobody needs access
+- C) Not at all
+- D) An in-cluster agent pulls changes
 
 <details><summary>Answer</summary>
 
-**C.** Cluster credentials stay inside.
+**D.** Cluster credentials stay inside.
 → [Expert theory](expert.en.md)
 
 </details>

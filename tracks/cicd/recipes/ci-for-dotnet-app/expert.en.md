@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-actions, dotnet, testing, code-coverage, nuget]
 versions: ".NET SDK 11.0.100, xunit.v3 4.0.3, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # CI for a .NET application: expert
@@ -144,7 +144,15 @@ Trusted Publishing exchanges an OIDC token for a short-lived key, so no long-liv
 
 ## Interview questions
 
-<details><summary>1. What does exit code 2 of `dotnet test` mean?</summary>
+<details><summary>1. Why `--no-restore` and `--no-build`?</summary>
+
+To avoid repeating work.
+
+→ [basics](basics.en.md#locally-first)
+
+</details>
+
+<details><summary>2. What does exit code 2 of `dotnet test` mean?</summary>
 
 Tests failed.
 
@@ -152,7 +160,7 @@ Tests failed.
 
 </details>
 
-<details><summary>2. What does `--locked-mode` do?</summary>
+<details><summary>3. What does `--locked-mode` do?</summary>
 
 Fails when the lock file does not match the projects.
 
@@ -160,7 +168,7 @@ Fails when the lock file does not match the projects.
 
 </details>
 
-<details><summary>3. Why a warning locally and an error in CI?</summary>
+<details><summary>4. Why a warning locally and an error in CI?</summary>
 
 The `CI=true` condition.
 
@@ -168,7 +176,7 @@ The `CI=true` condition.
 
 </details>
 
-<details><summary>4. Why `!cancelled()`?</summary>
+<details><summary>5. Why `!cancelled()`?</summary>
 
 To keep reports after a failure.
 
@@ -176,7 +184,7 @@ To keep reports after a failure.
 
 </details>
 
-<details><summary>5. Why a `required` job?</summary>
+<details><summary>6. Why a `required` job?</summary>
 
 One stable check name.
 
@@ -184,7 +192,7 @@ One stable check name.
 
 </details>
 
-<details><summary>6. What is risky about `--no-build`?</summary>
+<details><summary>7. What is risky about `--no-build`?</summary>
 
 It tests old binaries.
 
@@ -192,7 +200,7 @@ It tests old binaries.
 
 </details>
 
-<details><summary>7. What does Trusted Publishing give?</summary>
+<details><summary>8. What does Trusted Publishing give?</summary>
 
 No long-lived key.
 
@@ -212,6 +220,7 @@ No long-lived key.
 
 ## Sources
 
+- [Building and testing .NET](https://docs.github.com/en/actions/tutorials/build-and-test-code/net)
 - [actions/setup-dotnet](https://github.com/actions/setup-dotnet/blob/v6/README.md)
 - [dotnet test with Microsoft.Testing.Platform](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test)
 - [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies)

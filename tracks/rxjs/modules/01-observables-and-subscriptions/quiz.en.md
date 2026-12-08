@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, subscriptions, reactive-programming]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 01 · Observables and subscriptions
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Two `subscribe` calls on a cold stream:
+## 1. 🟢 What does `new Observable(fn)` do without a subscription?
 
-- A) An error
-- B) Two executions
-- C) One shared
-- D) The second gets a cache
+- A) Throws
+- B) Nothing
+- C) Calls `fn` once
+- D) Calls `fn` asynchronously
 
 <details><summary>Answer</summary>
 
-**B.** Each subscription is independent.
+**B.** Subscribing runs the producer.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `next(3)` after `complete()`:
+## 2. 🟢 Two `subscribe` calls on a cold stream:
 
-- A) Triggers `error`
-- B) Restarts the stream
-- C) Is ignored
-- D) Is delivered
+- A) The second gets a cache
+- B) An error
+- C) Two executions
+- D) One shared
 
 <details><summary>Answer</summary>
 
-**C.** The stream is closed.
+**C.** Each subscription is independent.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 Output order of `log('a'); of('b').subscribe(log); log('c')`:
+## 3. 🟢 `next(3)` after `complete()`:
 
-- A) a c b
-- B) b a c
-- C) c a b
-- D) a b c
+- A) Is delivered
+- B) Triggers `error`
+- C) Restarts the stream
+- D) Is ignored
 
 <details><summary>Answer</summary>
 
-**D.** `of` emits synchronously.
+**D.** The stream is closed.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 Output order of `log('a'); of('b').subscribe(log); log('c')`:
+
+- A) a b c
+- B) a c b
+- C) b a c
+- D) c a b
+
+<details><summary>Answer</summary>
+
+**A.** `of` emits synchronously.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `throwError(...).subscribe()` inside `try`:
+## 5. 🟡 `throwError(...).subscribe()` inside `try`:
 
-- A) `catch` does not run
-- B) `catch` catches it
-- C) The error is lost
-- D) Nothing else happens
+- A) Nothing else happens
+- B) `catch` does not run
+- C) `catch` catches it
+- D) The error is lost
 
 <details><summary>Answer</summary>
 
-**A.** The throw is deferred.
+**B.** The throw is deferred.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `lastValueFrom` of an endless stream:
+## 6. 🟡 `lastValueFrom` of an endless stream:
 
-- A) Returns `undefined`
-- B) Never settles
-- C) Returns the first
-- D) Rejects at once
+- A) Rejects at once
+- B) Returns `undefined`
+- C) Never settles
+- D) Returns the first
 
 <details><summary>Answer</summary>
 
-**B.** It waits for `complete`.
+**C.** It waits for `complete`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Calling `unsubscribe()` twice:
+## 7. 🟡 Calling `unsubscribe()` twice:
 
-- A) Runs teardown again
-- B) Resubscribes
-- C) Does nothing
-- D) Throws
+- A) Throws
+- B) Runs teardown again
+- C) Resubscribes
+- D) Does nothing
 
 <details><summary>Answer</summary>
 
-**C.** It is already closed.
+**D.** It is already closed.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 A looping producer ignoring `closed`, with `take(1)`:
+## 8. 🔴 A looping producer ignoring `closed`, with `take(1)`:
 
-- A) It stops after the first
-- B) It throws
-- C) It always hangs
-- D) The loop runs to the end
+- A) The loop runs to the end
+- B) It stops after the first
+- C) It throws
+- D) It always hangs
 
 <details><summary>Answer</summary>
 
-**D.** JavaScript does not interrupt a function.
+**A.** JavaScript does not interrupt a function.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Unsubscribing from `from(fetchPromise)`:
+## 9. 🔴 Unsubscribing from `from(fetchPromise)`:
 
-- A) Does not cancel the request
-- B) Cancels the request
-- C) Rejects the promise
-- D) Repeats the request
+- A) Repeats the request
+- B) Does not cancel the request
+- C) Cancels the request
+- D) Rejects the promise
 
 <details><summary>Answer</summary>
 
-**A.** A promise cannot be cancelled.
+**B.** A promise cannot be cancelled.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 `source$.subscribe(() => sub.unsubscribe())` on a synchronous source:
+## 10. 🔴 `source$.subscribe(() => sub.unsubscribe())` on a synchronous source:
 
-- A) It unsubscribes before the first value
-- B) `sub` is not initialized yet, so it fails
-- C) It works
-- D) It receives nothing
+- A) It receives nothing
+- B) It unsubscribes before the first value
+- C) `sub` is not initialized yet, so it fails
+- D) It works
 
 <details><summary>Answer</summary>
 
-**B.** Assignment happens after `subscribe` returns.
+**C.** Assignment happens after `subscribe` returns.
 → [Expert theory](expert.en.md)
 
 </details>

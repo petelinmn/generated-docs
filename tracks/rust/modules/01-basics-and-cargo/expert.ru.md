@@ -9,7 +9,7 @@ part: 1
 tags: [rust, cargo, types, control-flow]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Основы и Cargo: экспертная теория
@@ -68,7 +68,15 @@ let Ok(n) = text.parse::<i32>() else {
 
 ## Вопросы с собеседований
 
-<details><summary>1. Есть ли неявные числовые преобразования?</summary>
+<details><summary>1. Чем затенение отличается от `mut`?</summary>
+
+Затенение создаёт новую переменную.
+
+→ [основы](basics.ru.md#переменные)
+
+</details>
+
+<details><summary>2. Есть ли неявные числовые преобразования?</summary>
 
 Нет.
 
@@ -76,7 +84,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>2. Что делает `;` в конце функции?</summary>
+<details><summary>3. Что делает `;` в конце функции?</summary>
 
 Значением блока становится `()`.
 
@@ -84,7 +92,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>3. Как вернуть значение из `loop`?</summary>
+<details><summary>4. Как вернуть значение из `loop`?</summary>
 
 `break значение`.
 
@@ -92,7 +100,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>4. Что будет без полного покрытия в `match`?</summary>
+<details><summary>5. Что будет без полного покрытия в `match`?</summary>
 
 Ошибка компиляции.
 
@@ -100,7 +108,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>5. Что делает переполнение в debug и release?</summary>
+<details><summary>6. Что делает переполнение в debug и release?</summary>
 
 Паника и перенос по модулю соответственно.
 
@@ -108,7 +116,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>6. Как округляет целое деление?</summary>
+<details><summary>7. Как округляет целое деление?</summary>
 
 К нулю.
 
@@ -116,7 +124,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>7. Чем `const` отличается от `static`?</summary>
+<details><summary>8. Чем `const` отличается от `static`?</summary>
 
 `const` подставляется, `static` имеет адрес.
 
@@ -124,7 +132,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>8. Почему `return` можно писать в ветви `match`?</summary>
+<details><summary>9. Почему `return` можно писать в ветви `match`?</summary>
 
 У него тип `!`.
 
@@ -132,7 +140,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 </details>
 
-<details><summary>9. Зачем редакции?</summary>
+<details><summary>10. Зачем редакции?</summary>
 
 Менять язык без поломки старого кода.
 
@@ -149,6 +157,7 @@ let Ok(n) = text.parse::<i32>() else {
 
 ## Источники
 
+- [The Book: common programming concepts](https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html)
 - [Reference: numeric types](https://doc.rust-lang.org/reference/types/numeric.html)
 - [Reference: type cast expressions](https://doc.rust-lang.org/reference/expressions/operator-expr.html#type-cast-expressions)
 - [std::fmt](https://doc.rust-lang.org/std/fmt/)

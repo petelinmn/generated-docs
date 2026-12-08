@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, schedulers, event-loop]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Квиз: 10 · Планировщики
@@ -18,128 +18,142 @@ updated: 2026-12-07
 
 > Сначала ответьте сами, потом откройте ответ. 🟢 базовая · 🟡 продвинутая · 🔴 экспертная.
 
-## 1. 🟢 Какой планировщик использует микрозадачи?
+## 1. 🟢 `of(1).subscribe(console.log); console.log('x')` выведет:
 
-- A) `animationFrameScheduler`
-- B) `asapScheduler`
-- C) `asyncScheduler`
-- D) `queueScheduler`
+- A) Порядок случаен
+- B) 1, затем x
+- C) x, затем 1
+- D) Только x
 
 <details><summary>Ответ</summary>
 
-**B.** Как промисы.
+**B.** Синхронно.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 2. 🟢 Какой планировщик у `interval` по умолчанию?
+## 2. 🟢 Какой планировщик использует микрозадачи?
 
 - A) `queueScheduler`
-- B) Никакого
-- C) `asyncScheduler`
-- D) `asapScheduler`
+- B) `animationFrameScheduler`
+- C) `asapScheduler`
+- D) `asyncScheduler`
 
 <details><summary>Ответ</summary>
 
-**C.** Таймеры.
+**C.** Как промисы.
 → [Базовая теория](basics.ru.md)
 
 </details>
 
-## 3. 🟡 `tap` стоит выше `observeOn(asyncScheduler)`:
+## 3. 🟢 Какой планировщик у `interval` по умолчанию?
 
-- A) Выполнится по таймеру
-- B) Не выполнится
-- C) Выполнится дважды
-- D) Выполнится синхронно
+- A) `asapScheduler`
+- B) `queueScheduler`
+- C) Никакого
+- D) `asyncScheduler`
 
 <details><summary>Ответ</summary>
 
-**D.** Действует вниз.
+**D.** Таймеры.
+→ [Базовая теория](basics.ru.md)
+
+</details>
+
+## 4. 🟡 `tap` стоит выше `observeOn(asyncScheduler)`:
+
+- A) Выполнится синхронно
+- B) Выполнится по таймеру
+- C) Не выполнится
+- D) Выполнится дважды
+
+<details><summary>Ответ</summary>
+
+**A.** Действует вниз.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 4. 🟡 `subscribeOn(asyncScheduler)` стоит в конце `pipe`:
+## 5. 🟡 `subscribeOn(asyncScheduler)` стоит в конце `pipe`:
 
-- A) Источник всё равно стартует позже
-- B) Влияет только на следующие операторы
-- C) Не действует
-- D) Ошибка
+- A) Ошибка
+- B) Источник всё равно стартует позже
+- C) Влияет только на следующие операторы
+- D) Не действует
 
 <details><summary>Ответ</summary>
 
-**A.** Откладывает подписку.
+**B.** Откладывает подписку.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 5. 🟡 Переносит ли `observeOn` вычисления в другой поток?
+## 6. 🟡 Переносит ли `observeOn` вычисления в другой поток?
 
-- A) Только в Node
-- B) Нет
-- C) Да
-- D) Только `asap`
+- A) Только `asap`
+- B) Только в Node
+- C) Нет
+- D) Да
 
 <details><summary>Ответ</summary>
 
-**B.** Один поток.
+**C.** Один поток.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 6. 🟡 Что заменяет `of(1, 2, asyncScheduler)`?
+## 7. 🟡 Что заменяет `of(1, 2, asyncScheduler)`?
 
-- A) `timer(2)`
-- B) `observeOn` внутри `of`
-- C) `scheduled([1, 2], asyncScheduler)`
-- D) `defer`
+- A) `defer`
+- B) `timer(2)`
+- C) `observeOn` внутри `of`
+- D) `scheduled([1, 2], asyncScheduler)`
 
 <details><summary>Ответ</summary>
 
-**C.** Аргумент устарел.
+**D.** Аргумент устарел.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
 
-## 7. 🔴 Порядок: `async`, `asap`, `queue`, запланированные подряд:
+## 8. 🔴 Порядок: `async`, `asap`, `queue`, запланированные подряд:
 
-- A) async, asap, queue
-- B) asap, queue, async
-- C) queue, async, asap
-- D) queue, asap, async
+- A) queue, asap, async
+- B) async, asap, queue
+- C) asap, queue, async
+- D) queue, async, asap
 
 <details><summary>Ответ</summary>
 
-**D.** Стек, микрозадачи, таймеры.
+**A.** Стек, микрозадачи, таймеры.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 8. 🔴 `VirtualTimeScheduler` без `flush`:
+## 9. 🔴 `VirtualTimeScheduler` без `flush`:
 
-- A) Ничего не выполнится
-- B) Выполнит сразу
-- C) Выполнит по реальным часам
-- D) Ошибка
+- A) Ошибка
+- B) Ничего не выполнится
+- C) Выполнит сразу
+- D) Выполнит по реальным часам
 
 <details><summary>Ответ</summary>
 
-**A.** Время двигается вручную.
+**B.** Время двигается вручную.
 → [Экспертная теория](expert.ru.md)
 
 </details>
 
-## 9. 🔴 Чем рекурсия через `queueScheduler` отличается от прямой?
+## 10. 🔴 Чем рекурсия через `queueScheduler` отличается от прямой?
 
-- A) Отменить нельзя
-- B) Стек не растёт
-- C) Работает параллельно
-- D) Использует таймеры
+- A) Использует таймеры
+- B) Отменить нельзя
+- C) Стек не растёт
+- D) Работает параллельно
 
 <details><summary>Ответ</summary>
 
-**B.** Очередь.
+**C.** Очередь.
 → [Экспертная теория](expert.ru.md)
 
 </details>

@@ -146,6 +146,7 @@ Requests to the built server (`node dist/ssr-app/server/server.mjs`, with `NG_AL
 
 ## Sources
 
+- [Server-side rendering](https://angular.dev/guide/ssr)
 - [Hydration](https://angular.dev/guide/hydration)
 - [Incremental hydration](https://angular.dev/guide/incremental-hydration)
 - [Preventing SSRF](https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf)

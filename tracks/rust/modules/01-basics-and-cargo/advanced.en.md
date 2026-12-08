@@ -9,7 +9,7 @@ part: 1
 tags: [rust, cargo, types, control-flow]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 01 · Basics and Cargo: advanced
@@ -136,6 +136,7 @@ A `const` is a value inlined at every use; its type is mandatory and it is evalu
 
 ## Sources
 
+- [The Book: common programming concepts](https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html)
 - [Reference: numeric types](https://doc.rust-lang.org/reference/types/numeric.html)
 - [Reference: type cast expressions](https://doc.rust-lang.org/reference/expressions/operator-expr.html#type-cast-expressions)
 - [std::fmt](https://doc.rust-lang.org/std/fmt/)

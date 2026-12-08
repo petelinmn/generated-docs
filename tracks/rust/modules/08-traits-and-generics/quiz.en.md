@@ -9,7 +9,7 @@ part: 2
 tags: [rust, traits, generics, polymorphism, monomorphization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 08 · Traits and generics
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A method with a body in a trait:
+## 1. 🟢 `fn f<T>(a: T, b: T) -> bool { a == b }`:
 
-- A) Is invalid
-- B) Can be overridden
-- C) Cannot be overridden
-- D) Requires `dyn`
+- A) Compares addresses
+- B) Needs `T: PartialEq` to compile
+- C) Always compiles
+- D) Fails at the call
 
 <details><summary>Answer</summary>
 
-**B.** It is a default.
+**B.** The operation needs a trait.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 `derive(Ord)` on a struct compares:
+## 2. 🟢 A method with a body in a trait:
 
-- A) Addresses
-- B) Only the first field
-- C) Fields in declaration order
-- D) Fields alphabetically
+- A) Requires `dyn`
+- B) Is invalid
+- C) Can be overridden
+- D) Cannot be overridden
 
 <details><summary>Answer</summary>
 
-**C.** Lexicographically.
+**C.** It is a default.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 Different types in one `Vec`:
+## 3. 🟢 `derive(Ord)` on a struct compares:
 
-- A) `Vec<impl Trait>`
-- B) `Vec<T>` with `T: Trait`
-- C) `Vec<Trait>`
-- D) `Vec<Box<dyn Trait>>`
+- A) Fields alphabetically
+- B) Addresses
+- C) Only the first field
+- D) Fields in declaration order
 
 <details><summary>Answer</summary>
 
-**D.** `T` is always a single type.
+**D.** Lexicographically.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 Different types in one `Vec`:
+
+- A) `Vec<Box<dyn Trait>>`
+- B) `Vec<impl Trait>`
+- C) `Vec<T>` with `T: Trait`
+- D) `Vec<Trait>`
+
+<details><summary>Answer</summary>
+
+**A.** `T` is always a single type.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 `impl<T: Display> Shout for T` gives `shout` to:
+## 5. 🟡 `impl<T: Display> Shout for T` gives `shout` to:
 
-- A) Every `Display` type
-- B) Only your own types
-- C) Only `String`
-- D) Nobody
+- A) Nobody
+- B) Every `Display` type
+- C) Only your own types
+- D) Only `String`
 
 <details><summary>Answer</summary>
 
-**A.** It is a blanket implementation.
+**B.** It is a blanket implementation.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 With `Display` implemented, `to_string`:
+## 6. 🟡 With `Display` implemented, `to_string`:
 
-- A) Uses `Debug`
-- B) Is available automatically
-- C) Must be written
-- D) Requires `derive`
+- A) Requires `derive`
+- B) Uses `Debug`
+- C) Is available automatically
+- D) Must be written
 
 <details><summary>Answer</summary>
 
-**B.** Via a blanket implementation.
+**C.** Via a blanket implementation.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 Can `-> impl Iterator` return different iterator types in different branches?
+## 7. 🟡 Can `-> impl Iterator` return different iterator types in different branches?
 
-- A) Only in release
-- B) Only for `Vec`
-- C) No
-- D) Yes
+- A) Yes
+- B) Only in release
+- C) Only for `Vec`
+- D) No
 
 <details><summary>Answer</summary>
 
-**C.** One type only; otherwise `Box<dyn …>`.
+**D.** One type only; otherwise `Box<dyn …>`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 `impl Display for Vec<u8>` in your crate:
+## 8. 🔴 `impl Display for Vec<u8>` in your crate:
 
-- A) Allowed
-- B) Allowed in tests
-- C) Overrides the standard one
-- D) Forbidden
+- A) Forbidden
+- B) Allowed
+- C) Allowed in tests
+- D) Overrides the standard one
 
 <details><summary>Answer</summary>
 
-**D.** Both are foreign.
+**A.** Both are foreign.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Monomorphization gives:
+## 9. 🔴 Monomorphization gives:
 
-- A) Direct calls at the cost of code size
-- B) A smaller binary
-- C) Vtable calls
-- D) Run-time type checks
+- A) Run-time type checks
+- B) Direct calls at the cost of code size
+- C) A smaller binary
+- D) Vtable calls
 
 <details><summary>Answer</summary>
 
-**A.** A copy per type.
+**B.** A copy per type.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 `f64` implements:
+## 10. 🔴 `f64` implements:
 
-- A) `Hash`
-- B) `PartialOrd` but not `Ord`
-- C) `Ord`
-- D) `Eq`
+- A) `Eq`
+- B) `Hash`
+- C) `PartialOrd` but not `Ord`
+- D) `Ord`
 
 <details><summary>Answer</summary>
 
-**B.** Because of `NaN`.
+**C.** Because of `NaN`.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 A generic method in a trait used as `dyn`:
+## 11. 🔴 A generic method in a trait used as `dyn`:
 
-- A) Is monomorphized at run time
-- B) Is ignored
-- C) Makes the trait not dyn-compatible
-- D) Works normally
+- A) Works normally
+- B) Is monomorphized at run time
+- C) Is ignored
+- D) Makes the trait not dyn-compatible
 
 <details><summary>Answer</summary>
 
-**C.** No vtable can be built.
+**D.** No vtable can be built.
 → [Expert theory](expert.en.md)
 
 </details>

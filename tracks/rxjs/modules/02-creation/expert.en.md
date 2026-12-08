@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, creation-functions, events]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02 · Creating streams: expert
@@ -72,7 +72,15 @@ async 2
 
 ## Interview questions
 
-<details><summary>1. When does `fromEvent` add its listener?</summary>
+<details><summary>1. How does `of([1,2])` differ from `from([1,2])`?</summary>
+
+One value versus two.
+
+→ [basics](basics.en.md#of-and-from)
+
+</details>
+
+<details><summary>2. When does `fromEvent` add its listener?</summary>
 
 On subscribe.
 
@@ -80,7 +88,7 @@ On subscribe.
 
 </details>
 
-<details><summary>2. When does `interval(100)` first emit?</summary>
+<details><summary>3. When does `interval(100)` first emit?</summary>
 
 After 100 ms.
 
@@ -88,7 +96,7 @@ After 100 ms.
 
 </details>
 
-<details><summary>3. How do `EMPTY` and `NEVER` differ?</summary>
+<details><summary>4. How do `EMPTY` and `NEVER` differ?</summary>
 
 `EMPTY` completes.
 
@@ -96,7 +104,7 @@ After 100 ms.
 
 </details>
 
-<details><summary>4. What is `defer` for?</summary>
+<details><summary>5. What is `defer` for?</summary>
 
 Creating the source per subscription.
 
@@ -104,7 +112,7 @@ Creating the source per subscription.
 
 </details>
 
-<details><summary>5. What does `bindNodeCallback` do with the first callback argument?</summary>
+<details><summary>6. What does `bindNodeCallback` do with the first callback argument?</summary>
 
 Treats it as the error.
 
@@ -112,7 +120,7 @@ Treats it as the error.
 
 </details>
 
-<details><summary>6. Is a 500 response an error for `fromFetch`?</summary>
+<details><summary>7. Is a 500 response an error for `fromFetch`?</summary>
 
 No.
 
@@ -120,7 +128,7 @@ No.
 
 </details>
 
-<details><summary>7. What is the second argument of `range`?</summary>
+<details><summary>8. What is the second argument of `range`?</summary>
 
 The count.
 
@@ -128,7 +136,7 @@ The count.
 
 </details>
 
-<details><summary>8. How to make delivery asynchronous at creation?</summary>
+<details><summary>9. How to make delivery asynchronous at creation?</summary>
 
 `scheduled` with a scheduler.
 
@@ -136,7 +144,7 @@ The count.
 
 </details>
 
-<details><summary>9. What does `of(promise)` emit?</summary>
+<details><summary>10. What does `of(promise)` emit?</summary>
 
 The promise itself.
 
@@ -154,6 +162,7 @@ The promise itself.
 
 ## Sources
 
+- [from](https://rxjs.dev/api/index/function/from)
 - [fromEvent](https://rxjs.dev/api/index/function/fromEvent)
 - [defer](https://rxjs.dev/api/index/function/defer)
 - [timer](https://rxjs.dev/api/index/function/timer)

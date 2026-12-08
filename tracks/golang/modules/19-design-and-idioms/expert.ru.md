@@ -9,7 +9,7 @@ part: 3
 tags: [golang, project-layout, api-design, dependency-injection, idioms]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 19 · Проектирование и идиомы: экспертная теория
@@ -59,7 +59,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как делить на пакеты?</summary>
+<details><summary>1. Зачем `internal`?</summary>
+
+Скрыть пакеты от внешнего импорта.
+
+→ [основы](basics.ru.md#структура-сервиса)
+
+</details>
+
+<details><summary>2. Как делить на пакеты?</summary>
 
 По предметным областям.
 
@@ -67,7 +75,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Нужен ли DI-контейнер?</summary>
+<details><summary>3. Нужен ли DI-контейнер?</summary>
 
 Обычно нет.
 
@@ -75,7 +83,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Разрешены ли циклы импорта?</summary>
+<details><summary>4. Разрешены ли циклы импорта?</summary>
 
 Нет.
 
@@ -83,7 +91,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Что значит полезное нулевое значение?</summary>
+<details><summary>5. Что значит полезное нулевое значение?</summary>
 
 Тип работает без конструктора.
 
@@ -91,7 +99,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Когда нужны функциональные опции?</summary>
+<details><summary>6. Когда нужны функциональные опции?</summary>
 
 При многих необязательных настройках.
 
@@ -99,7 +107,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Почему `err != nil` при нулевом указателе?</summary>
+<details><summary>7. Почему `err != nil` при нулевом указателе?</summary>
 
 Интерфейс хранит тип.
 
@@ -107,7 +115,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Когда выполняется `defer`?</summary>
+<details><summary>8. Когда выполняется `defer`?</summary>
 
 При возврате из функции.
 
@@ -115,7 +123,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Где передавать `context`?</summary>
+<details><summary>9. Где передавать `context`?</summary>
 
 Первым параметром.
 
@@ -123,7 +131,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Может ли библиотека вызывать `log.Fatal`?</summary>
+<details><summary>10. Может ли библиотека вызывать `log.Fatal`?</summary>
 
 Не должна.
 
@@ -145,6 +153,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Organizing a Go module](https://go.dev/doc/modules/layout)
 - [Effective Go](https://go.dev/doc/effective_go)
 - [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments)
 - [Package names](https://go.dev/blog/package-names)

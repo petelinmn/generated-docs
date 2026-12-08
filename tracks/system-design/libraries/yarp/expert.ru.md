@@ -9,7 +9,7 @@ part: 2
 tags: [yarp, reverse-proxy, api-gateway, load-balancing, aspnet-core]
 versions: "YARP 2.3.0, .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # YARP: экспертная теория
@@ -129,7 +129,15 @@ foreach (var path in new[] { "/limited", "/limited", "/limited", "/open" })
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что вернёт прокси, если маршрут не совпал?</summary>
+<details><summary>1. Что такое cluster?</summary>
+
+Набор destinations и политики для них.
+
+→ [основы](basics.ru.md#конфигурация-из-файла)
+
+</details>
+
+<details><summary>2. Что вернёт прокси, если маршрут не совпал?</summary>
 
 404.
 
@@ -137,7 +145,7 @@ foreach (var path in new[] { "/limited", "/limited", "/limited", "/open" })
 
 </details>
 
-<details><summary>2. Какой `Host` видит backend?</summary>
+<details><summary>3. Какой `Host` видит backend?</summary>
 
 Свой, не клиентский.
 
@@ -145,7 +153,7 @@ foreach (var path in new[] { "/limited", "/limited", "/limited", "/open" })
 
 </details>
 
-<details><summary>3. Политика балансировки по умолчанию?</summary>
+<details><summary>4. Политика балансировки по умолчанию?</summary>
 
 `PowerOfTwoChoices`.
 
@@ -153,7 +161,7 @@ foreach (var path in new[] { "/limited", "/limited", "/limited", "/open" })
 
 </details>
 
-<details><summary>4. Почему пассивная проверка пропускает ошибки клиенту?</summary>
+<details><summary>5. Почему пассивная проверка пропускает ошибки клиенту?</summary>
 
 Она учится на настоящих запросах.
 
@@ -161,7 +169,7 @@ foreach (var path in new[] { "/limited", "/limited", "/limited", "/open" })
 
 </details>
 
-<details><summary>5. Что означают 502, 503 и 504?</summary>
+<details><summary>6. Что означают 502, 503 и 504?</summary>
 
 Нет соединения, нет destination, таймаут.
 
@@ -169,7 +177,7 @@ foreach (var path in new[] { "/limited", "/limited", "/limited", "/open" })
 
 </details>
 
-<details><summary>6. Что нужно добавить в свой конвейер?</summary>
+<details><summary>7. Что нужно добавить в свой конвейер?</summary>
 
 Affinity, балансировку и пассивные проверки.
 
@@ -177,7 +185,7 @@ Affinity, балансировку и пассивные проверки.
 
 </details>
 
-<details><summary>7. Делает ли YARP повторы?</summary>
+<details><summary>8. Делает ли YARP повторы?</summary>
 
 Нет.
 
@@ -185,7 +193,7 @@ Affinity, балансировку и пассивные проверки.
 
 </details>
 
-<details><summary>8. Что нужно, чтобы читать маршруты из базы?</summary>
+<details><summary>9. Что нужно, чтобы читать маршруты из базы?</summary>
 
 Свой `IProxyConfigProvider`.
 
@@ -193,7 +201,7 @@ Affinity, балансировку и пассивные проверки.
 
 </details>
 
-<details><summary>9. Где действует ограничение частоты в памяти?</summary>
+<details><summary>10. Где действует ограничение частоты в памяти?</summary>
 
 Только на одном экземпляре прокси.
 
@@ -201,7 +209,7 @@ Affinity, балансировку и пассивные проверки.
 
 </details>
 
-<details><summary>10. На что нельзя полагаться при session affinity?</summary>
+<details><summary>11. На что нельзя полагаться при session affinity?</summary>
 
 Что узел и его состояние никуда не денутся.
 
@@ -209,7 +217,7 @@ Affinity, балансировку и пассивные проверки.
 
 </details>
 
-<details><summary>11. Что задаёт route?</summary>
+<details><summary>12. Что задаёт route?</summary>
 
 Условия совпадения и кластер.
 
@@ -230,6 +238,7 @@ Affinity, балансировку и пассивные проверки.
 
 ## Источники
 
+- [YARP overview](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/yarp-overview)
 - [YARP configuration files](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/config-files)
 - [Transforms](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/transforms)
 - [Destination health checks](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/dests-health-checks)

@@ -9,7 +9,7 @@ part: 3
 tags: [cost, finops, reservations, spot-vm, budget]
 versions: "Microsoft Cost Management; Azure Retail Prices API 2023-01-01-preview; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 15 · Cost management: expert
@@ -52,7 +52,15 @@ A practice in which engineering, finance and the business share responsibility f
 
 ## Interview questions
 
-<details><summary>1. Is inbound traffic free?</summary>
+<details><summary>1. Do you pay for a VM shut down from the OS?</summary>
+
+Yes, until deallocated.
+
+→ [basics](basics.en.md#what-the-bill-consists-of)
+
+</details>
+
+<details><summary>2. Is inbound traffic free?</summary>
 
 Yes.
 
@@ -60,7 +68,7 @@ Yes.
 
 </details>
 
-<details><summary>2. Where to get prices programmatically without signing in?</summary>
+<details><summary>3. Where to get prices programmatically without signing in?</summary>
 
 The Azure Retail Prices API.
 
@@ -68,7 +76,7 @@ The Azure Retail Prices API.
 
 </details>
 
-<details><summary>3. Does a budget stop resources?</summary>
+<details><summary>4. Does a budget stop resources?</summary>
 
 No.
 
@@ -76,7 +84,7 @@ No.
 
 </details>
 
-<details><summary>4. When is a reservation a loss?</summary>
+<details><summary>5. When is a reservation a loss?</summary>
 
 When the resource runs less than break-even.
 
@@ -84,7 +92,7 @@ When the resource runs less than break-even.
 
 </details>
 
-<details><summary>5. Savings plan versus reservation?</summary>
+<details><summary>6. Savings plan versus reservation?</summary>
 
 An hourly amount, more flexible, usually a smaller discount.
 
@@ -92,7 +100,7 @@ An hourly amount, more flexible, usually a smaller discount.
 
 </details>
 
-<details><summary>6. What suits spot?</summary>
+<details><summary>7. What suits spot?</summary>
 
 Interruptible, repeatable work.
 
@@ -100,7 +108,7 @@ Interruptible, repeatable work.
 
 </details>
 
-<details><summary>7. Do resources inherit group tags?</summary>
+<details><summary>8. Do resources inherit group tags?</summary>
 
 No.
 
@@ -108,7 +116,7 @@ No.
 
 </details>
 
-<details><summary>8. What before buying reservations?</summary>
+<details><summary>9. What before buying reservations?</summary>
 
 Remove waste and right-size.
 
@@ -116,7 +124,7 @@ Remove waste and right-size.
 
 </details>
 
-<details><summary>9. What is unit cost?</summary>
+<details><summary>10. What is unit cost?</summary>
 
 Cost per unit of business output.
 
@@ -136,6 +144,7 @@ Cost per unit of business output.
 
 ## Sources
 
+- [Budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
 - [Reservations](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations)
 - [Savings plan for compute](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-compute-overview)
 - [Spot VMs](https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms)

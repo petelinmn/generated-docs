@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, schedulers, event-loop]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Schedulers: expert
@@ -138,7 +138,15 @@ With a non-zero delay `asapScheduler`, `asyncScheduler` and `animationFrameSched
 
 ## Interview questions
 
-<details><summary>1. What does `observeOn` do?</summary>
+<details><summary>1. Is `of` asynchronous?</summary>
+
+No.
+
+→ [basics](basics.en.md#synchronous-by-default)
+
+</details>
+
+<details><summary>2. What does `observeOn` do?</summary>
 
 Delivers notifications through a scheduler.
 
@@ -146,7 +154,7 @@ Delivers notifications through a scheduler.
 
 </details>
 
-<details><summary>2. Which runs first, `asap` or `async`?</summary>
+<details><summary>3. Which runs first, `asap` or `async`?</summary>
 
 `asap`.
 
@@ -154,7 +162,7 @@ Delivers notifications through a scheduler.
 
 </details>
 
-<details><summary>3. What does `subscribeOn` move?</summary>
+<details><summary>4. What does `subscribeOn` move?</summary>
 
 The subscription to the source.
 
@@ -162,7 +170,7 @@ The subscription to the source.
 
 </details>
 
-<details><summary>4. Does `observeOn` affect operators above it?</summary>
+<details><summary>5. Does `observeOn` affect operators above it?</summary>
 
 No.
 
@@ -170,7 +178,7 @@ No.
 
 </details>
 
-<details><summary>5. How to cancel a scheduled task?</summary>
+<details><summary>6. How to cancel a scheduled task?</summary>
 
 `unsubscribe`.
 
@@ -178,7 +186,7 @@ No.
 
 </details>
 
-<details><summary>6. How does an action repeat itself?</summary>
+<details><summary>7. How does an action repeat itself?</summary>
 
 `this.schedule`.
 
@@ -186,7 +194,7 @@ No.
 
 </details>
 
-<details><summary>7. Why accept a scheduler parameter?</summary>
+<details><summary>8. Why accept a scheduler parameter?</summary>
 
 To control time in tests.
 
@@ -194,7 +202,7 @@ To control time in tests.
 
 </details>
 
-<details><summary>8. What does `queueScheduler` do on nested scheduling?</summary>
+<details><summary>9. What does `queueScheduler` do on nested scheduling?</summary>
 
 Queues it.
 
@@ -202,7 +210,7 @@ Queues it.
 
 </details>
 
-<details><summary>9. When does `VirtualTimeScheduler` run?</summary>
+<details><summary>10. When does `VirtualTimeScheduler` run?</summary>
 
 On `flush`.
 
@@ -220,6 +228,7 @@ On `flush`.
 
 ## Sources
 
+- [Планировщики](https://rxjs.dev/guide/scheduler)
 - [observeOn](https://rxjs.dev/api/operators/observeOn)
 - [subscribeOn](https://rxjs.dev/api/operators/subscribeOn)
 - [animationFrames](https://rxjs.dev/api/index/function/animationFrames)

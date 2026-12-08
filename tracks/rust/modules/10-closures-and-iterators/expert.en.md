@@ -9,7 +9,7 @@ part: 2
 tags: [rust, closures, iterators, functional]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 10 · Closures and iterators: expert
@@ -104,7 +104,15 @@ Since edition 2021 a closure captures individual fields rather than the whole st
 
 ## Interview questions
 
-<details><summary>1. What is laziness?</summary>
+<details><summary>1. How does a closure differ from a function?</summary>
+
+It captures its environment.
+
+→ [basics](basics.en.md#closures)
+
+</details>
+
+<details><summary>2. What is laziness?</summary>
 
 Work happens only on consumption.
 
@@ -112,7 +120,7 @@ Work happens only on consumption.
 
 </details>
 
-<details><summary>2. Who picks `collect`'s result type?</summary>
+<details><summary>3. Who picks `collect`'s result type?</summary>
 
 The caller, by annotation.
 
@@ -120,7 +128,7 @@ The caller, by annotation.
 
 </details>
 
-<details><summary>3. What does `FnMut` require?</summary>
+<details><summary>4. What does `FnMut` require?</summary>
 
 Mutable access to the closure.
 
@@ -128,7 +136,7 @@ Mutable access to the closure.
 
 </details>
 
-<details><summary>4. Does `move` make a closure `FnOnce`?</summary>
+<details><summary>5. Does `move` make a closure `FnOnce`?</summary>
 
 No.
 
@@ -136,7 +144,7 @@ No.
 
 </details>
 
-<details><summary>5. Why `Box<dyn Fn>` for different closures?</summary>
+<details><summary>6. Why `Box<dyn Fn>` for different closures?</summary>
 
 Their types differ.
 
@@ -144,7 +152,7 @@ Their types differ.
 
 </details>
 
-<details><summary>6. What to implement for an iterator?</summary>
+<details><summary>7. What to implement for an iterator?</summary>
 
 `next` and `Item`.
 
@@ -152,7 +160,7 @@ Their types differ.
 
 </details>
 
-<details><summary>7. What size is a non-capturing closure?</summary>
+<details><summary>8. What size is a non-capturing closure?</summary>
 
 Zero.
 
@@ -160,7 +168,7 @@ Zero.
 
 </details>
 
-<details><summary>8. What is captured when a field is used?</summary>
+<details><summary>9. What is captured when a field is used?</summary>
 
 Only the field.
 
@@ -168,7 +176,7 @@ Only the field.
 
 </details>
 
-<details><summary>9. Where does `zip` stop?</summary>
+<details><summary>10. Where does `zip` stop?</summary>
 
 At the shorter input.
 
@@ -187,6 +195,7 @@ At the shorter input.
 
 ## Sources
 
+- [The Book: closures and iterators](https://doc.rust-lang.org/book/ch13-00-functional-features.html)
 - [Reference: closure types](https://doc.rust-lang.org/reference/types/closure.html)
 - [std::iter](https://doc.rust-lang.org/std/iter/)
 - [Iterator trait](https://doc.rust-lang.org/std/iter/trait.Iterator.html)

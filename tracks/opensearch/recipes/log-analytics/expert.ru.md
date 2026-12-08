@@ -9,7 +9,7 @@ part: 2
 tags: [opensearch, log-analytics, data-stream, index-state-management, observability]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Аналитика логов: экспертная теория
@@ -93,7 +93,15 @@ primary shards per day at 30 GB each: 4
 
 ## Вопросы с собеседований
 
-<details><summary>1. Какая операция записи нужна в data stream?</summary>
+<details><summary>1. Что делает `dynamic: false`?</summary>
+
+Не индексирует неизвестные поля.
+
+→ [основы](basics.ru.md#шаблон-и-data-stream)
+
+</details>
+
+<details><summary>2. Какая операция записи нужна в data stream?</summary>
 
 `create`.
 
@@ -101,7 +109,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>2. Почему всегда фильтр по времени?</summary>
+<details><summary>3. Почему всегда фильтр по времени?</summary>
 
 Отсекает лишние данные и шарды.
 
@@ -109,7 +117,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>3. Почему p99, а не среднее?</summary>
+<details><summary>4. Почему p99, а не среднее?</summary>
 
 Среднее скрывает хвост.
 
@@ -117,7 +125,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>4. Что делать с неразобранными строками?</summary>
+<details><summary>5. Что делать с неразобранными строками?</summary>
 
 Сохранять с пометкой и следить.
 
@@ -125,7 +133,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>5. Куда пишет data stream после rollover?</summary>
+<details><summary>6. Куда пишет data stream после rollover?</summary>
 
 В новый backing index.
 
@@ -133,7 +141,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>6. Почему после rollover пропал разбор строк?</summary>
+<details><summary>7. Почему после rollover пропал разбор строк?</summary>
 
 Настройка не была в шаблоне.
 
@@ -141,7 +149,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>7. Чем удалять старые логи?</summary>
+<details><summary>8. Чем удалять старые логи?</summary>
 
 Удалением индексов через ISM.
 
@@ -149,7 +157,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>8. Можно ли удалить write index?</summary>
+<details><summary>9. Можно ли удалить write index?</summary>
 
 Нет.
 
@@ -157,7 +165,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>9. Чего не умеет `flat_object`?</summary>
+<details><summary>10. Чего не умеет `flat_object`?</summary>
 
 Анализ текста и числовые диапазоны.
 
@@ -165,7 +173,7 @@ primary shards per day at 30 GB each: 4
 
 </details>
 
-<details><summary>10. Зачем агент между приложением и кластером?</summary>
+<details><summary>11. Зачем агент между приложением и кластером?</summary>
 
 Буфер и повторы.
 
@@ -185,6 +193,7 @@ primary shards per day at 30 GB each: 4
 
 ## Источники
 
+- [Data streams](https://docs.opensearch.org/latest/im-plugin/data-streams/)
 - [ISM policies](https://docs.opensearch.org/latest/im-plugin/ism/policies/)
 - [Date histogram aggregation](https://docs.opensearch.org/latest/aggregations/bucket/date-histogram/)
 - [Flat object field type](https://docs.opensearch.org/latest/mappings/supported-field-types/flat-object/)

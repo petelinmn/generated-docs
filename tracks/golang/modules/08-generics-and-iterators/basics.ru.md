@@ -9,7 +9,7 @@ part: 2
 tags: [golang, generics, type-parameters, iterators, constraints]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Дженерики и итераторы: базовая теория
@@ -163,6 +163,7 @@ func main() {
 
 ## Источники
 
+- [Type parameters](https://go.dev/ref/spec#Type_parameter_declarations)
 - [Generics tutorial](https://go.dev/doc/tutorial/generics)
 - [When to use generics](https://go.dev/blog/when-generics)
 - [iter package](https://pkg.go.dev/iter)

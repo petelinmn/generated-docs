@@ -9,7 +9,7 @@ part: 2
 tags: [golang, logging, configuration, structured-logging, build]
 versions: "Go 1.27; log/slog; flag"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 14 · Logging and configuration: advanced
@@ -288,6 +288,7 @@ ENTRYPOINT ["/app"]
 
 ## Sources
 
+- [log/slog](https://pkg.go.dev/log/slog)
 - [Structured logging with slog](https://go.dev/blog/slog)
 - [flag](https://pkg.go.dev/flag)
 - [os](https://pkg.go.dev/os#LookupEnv)

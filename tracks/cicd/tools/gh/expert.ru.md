@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, github-cli, github-actions, automation, rest-api]
 versions: "GitHub CLI 2.106.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # GitHub CLI (gh): экспертная теория
@@ -78,7 +78,15 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем `--exit-status`?</summary>
+<details><summary>1. Что означает код 4?</summary>
+
+Нужна аутентификация.
+
+→ [основы](basics.ru.md#вход)
+
+</details>
+
+<details><summary>2. Зачем `--exit-status`?</summary>
 
 Чтобы провал запуска дал ненулевой код.
 
@@ -86,7 +94,7 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 </details>
 
-<details><summary>2. Что вернёт запрос без `--paginate`?</summary>
+<details><summary>3. Что вернёт запрос без `--paginate`?</summary>
 
 Только первую страницу.
 
@@ -94,7 +102,7 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 </details>
 
-<details><summary>3. Чем `-f` отличается от `-F`?</summary>
+<details><summary>4. Чем `-f` отличается от `-F`?</summary>
 
 `-F` преобразует типы и читает файлы.
 
@@ -102,7 +110,7 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 </details>
 
-<details><summary>4. Что нужно `gh` в Actions?</summary>
+<details><summary>5. Что нужно `gh` в Actions?</summary>
 
 `GH_TOKEN` и подходящие `permissions`.
 
@@ -110,7 +118,7 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 </details>
 
-<details><summary>5. Запустит ли тег, созданный с `GITHUB_TOKEN`, другой workflow?</summary>
+<details><summary>6. Запустит ли тег, созданный с `GITHUB_TOKEN`, другой workflow?</summary>
 
 Нет.
 
@@ -118,7 +126,7 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 </details>
 
-<details><summary>6. Можно ли прочитать секрет?</summary>
+<details><summary>7. Можно ли прочитать секрет?</summary>
 
 Нет.
 
@@ -139,6 +147,7 @@ gh attestation verify app.tar.gz --repo OWNER/REPO
 
 ## Источники
 
+- [GitHub CLI manual](https://cli.github.com/manual/)
 - [gh api](https://cli.github.com/manual/gh_api)
 - [Using GitHub CLI in workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli)
 - [Automatic token authentication](https://docs.github.com/en/actions/concepts/security/github_token)

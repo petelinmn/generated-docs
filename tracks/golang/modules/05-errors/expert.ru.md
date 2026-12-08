@@ -9,7 +9,7 @@ part: 1
 tags: [golang, error-handling, wrapping, panic, recover]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Ошибки: экспертная теория
@@ -83,7 +83,15 @@ storage failed: secret detail false
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем `%w`?</summary>
+<details><summary>1. Что такое `error`?</summary>
+
+Интерфейс с методом `Error() string`.
+
+→ [основы](basics.ru.md#ошибка-как-значение)
+
+</details>
+
+<details><summary>2. Зачем `%w`?</summary>
 
 Чтобы причину можно было найти.
 
@@ -91,7 +99,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>2. Почему не `err == ErrNotFound`?</summary>
+<details><summary>3. Почему не `err == ErrNotFound`?</summary>
 
 Обёрнутая ошибка — другое значение.
 
@@ -99,7 +107,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>3. Чем `AsType` удобнее `As`?</summary>
+<details><summary>4. Чем `AsType` удобнее `As`?</summary>
 
 Возвращает значение и проверяется компилятором.
 
@@ -107,7 +115,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>4. Что вернёт `errors.Join()` без ошибок?</summary>
+<details><summary>5. Что вернёт `errors.Join()` без ошибок?</summary>
 
 `nil`.
 
@@ -115,7 +123,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>5. Когда уместна паника?</summary>
+<details><summary>6. Когда уместна паника?</summary>
 
 Программная ошибка или невозможный старт.
 
@@ -123,7 +131,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>6. Поймает ли `recover` в `main` панику горутины?</summary>
+<details><summary>7. Поймает ли `recover` в `main` панику горутины?</summary>
 
 Нет.
 
@@ -131,7 +139,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>7. Когда использовать `%v` вместо `%w`?</summary>
+<details><summary>8. Когда использовать `%v` вместо `%w`?</summary>
 
 Чтобы не делать причину частью API.
 
@@ -139,7 +147,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>8. Что отдавать клиенту HTTP?</summary>
+<details><summary>9. Что отдавать клиенту HTTP?</summary>
 
 Код и безопасное сообщение.
 
@@ -147,7 +155,7 @@ storage failed: secret detail false
 
 </details>
 
-<details><summary>9. Выполнятся ли `defer` при `os.Exit`?</summary>
+<details><summary>10. Выполнятся ли `defer` при `os.Exit`?</summary>
 
 Нет.
 
@@ -166,6 +174,7 @@ storage failed: secret detail false
 
 ## Источники
 
+- [errors package](https://pkg.go.dev/errors)
 - [Working with errors in Go 1.13](https://go.dev/blog/go1.13-errors)
 - [Error handling and Go](https://go.dev/blog/error-handling-and-go)
 - [Handling panics](https://go.dev/ref/spec#Handling_panics)

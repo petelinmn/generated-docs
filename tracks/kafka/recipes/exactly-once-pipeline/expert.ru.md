@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, exactly-once, transactions, consume-process-produce, zombie-fencing]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Конвейер exactly-once: экспертная теория
@@ -46,7 +46,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Кто фиксирует смещения в транзакции?</summary>
+<details><summary>1. Откуда дубликаты при at-least-once?</summary>
+
+Сбой между записью и фиксацией.
+
+→ [основы](basics.ru.md#почему-не-хватает-at-least-once)
+
+</details>
+
+<details><summary>2. Кто фиксирует смещения в транзакции?</summary>
 
 Продюсер.
 
@@ -54,7 +62,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Что видит `read_committed`?</summary>
+<details><summary>3. Что видит `read_committed`?</summary>
 
 Только подтверждённое.
 
@@ -62,7 +70,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Что делает `init_transactions` со старым экземпляром?</summary>
+<details><summary>4. Что делает `init_transactions` со старым экземпляром?</summary>
 
 Отсекает его по эпохе.
 
@@ -70,7 +78,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Почему после abort нужен `seek`?</summary>
+<details><summary>5. Почему после abort нужен `seek`?</summary>
 
 Позиция потребителя уже ушла вперёд.
 
@@ -78,7 +86,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Что такое last stable offset?</summary>
+<details><summary>6. Что такое last stable offset?</summary>
 
 Граница до первой открытой транзакции.
 
@@ -86,7 +94,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Почему не фиксировать по одной записи?</summary>
+<details><summary>7. Почему не фиксировать по одной записи?</summary>
 
 Накладные расходы.
 
@@ -94,7 +102,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Покрывает ли транзакция запись в базу?</summary>
+<details><summary>8. Покрывает ли транзакция запись в базу?</summary>
 
 Нет.
 
@@ -114,5 +122,6 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Message delivery semantics](https://kafka.apache.org/43/documentation/#semantics)
 - [KIP-447: producer scalability for exactly once](https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics)
 - [confluent-kafka transactional API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html#pythonclient-producer)

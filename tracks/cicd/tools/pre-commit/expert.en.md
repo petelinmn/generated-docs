@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, pre-commit, git-hooks, linting, quality-gates]
 versions: "pre-commit 4.7.0, pre-commit-hooks 6.0.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # pre-commit: expert
@@ -103,7 +103,15 @@ $ pre-commit validate-config .pre-commit-config.yaml
 
 ## Interview questions
 
-<details><summary>1. Why is the commit aborted after a fix?</summary>
+<details><summary>1. What does `install` do?</summary>
+
+Writes a script into `.git/hooks`.
+
+→ [basics](basics.en.md#first-configuration)
+
+</details>
+
+<details><summary>2. Why is the commit aborted after a fix?</summary>
 
 The file changed but the change is not staged.
 
@@ -111,7 +119,7 @@ The file changed but the change is not staged.
 
 </details>
 
-<details><summary>2. Why `--all-files`?</summary>
+<details><summary>3. Why `--all-files`?</summary>
 
 To check existing files.
 
@@ -119,7 +127,7 @@ To check existing files.
 
 </details>
 
-<details><summary>3. Can a hook be bypassed?</summary>
+<details><summary>4. Can a hook be bypassed?</summary>
 
 Yes, `--no-verify` and `SKIP`.
 
@@ -127,7 +135,7 @@ Yes, `--no-verify` and `SKIP`.
 
 </details>
 
-<details><summary>4. How to check a commit message?</summary>
+<details><summary>5. How to check a commit message?</summary>
 
 A `commit-msg` stage hook.
 
@@ -135,7 +143,7 @@ A `commit-msg` stage hook.
 
 </details>
 
-<details><summary>5. What does `run` check with nothing staged?</summary>
+<details><summary>6. What does `run` check with nothing staged?</summary>
 
 Nothing.
 
@@ -143,7 +151,7 @@ Nothing.
 
 </details>
 
-<details><summary>6. Why is a hash safer than a tag?</summary>
+<details><summary>7. Why is a hash safer than a tag?</summary>
 
 A tag can be moved.
 
@@ -151,7 +159,7 @@ A tag can be moved.
 
 </details>
 
-<details><summary>7. Are hooks cloned?</summary>
+<details><summary>8. Are hooks cloned?</summary>
 
 No.
 
@@ -171,5 +179,6 @@ No.
 
 ## Sources
 
+- [pre-commit documentation](https://pre-commit.com/)
 - [pre-commit-hooks](https://github.com/pre-commit/pre-commit-hooks/blob/v6.0.0/README.md)
 - [Git hooks](https://git-scm.com/docs/githooks)

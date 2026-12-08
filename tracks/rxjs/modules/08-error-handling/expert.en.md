@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, error-handling, retry]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · Error handling: expert
@@ -148,7 +148,15 @@ done
 
 ## Interview questions
 
-<details><summary>1. What must the `catchError` function return?</summary>
+<details><summary>1. Does `complete` follow `error`?</summary>
+
+No.
+
+→ [basics](basics.en.md#an-error-ends-the-stream)
+
+</details>
+
+<details><summary>2. What must the `catchError` function return?</summary>
 
 A replacement stream.
 
@@ -156,7 +164,7 @@ A replacement stream.
 
 </details>
 
-<details><summary>2. When does `finalize` run?</summary>
+<details><summary>3. When does `finalize` run?</summary>
 
 On completion, error and unsubscribe.
 
@@ -164,7 +172,7 @@ On completion, error and unsubscribe.
 
 </details>
 
-<details><summary>3. How many attempts does `retry(2)` give?</summary>
+<details><summary>4. How many attempts does `retry(2)` give?</summary>
 
 Up to three.
 
@@ -172,7 +180,7 @@ Up to three.
 
 </details>
 
-<details><summary>4. What does the `delay` function return?</summary>
+<details><summary>5. What does the `delay` function return?</summary>
 
 A stream whose first value triggers the retry.
 
@@ -180,7 +188,7 @@ A stream whose first value triggers the retry.
 
 </details>
 
-<details><summary>5. How to stop retrying on 4xx?</summary>
+<details><summary>6. How to stop retrying on 4xx?</summary>
 
 Return `throwError` from `delay`.
 
@@ -188,7 +196,7 @@ Return `throwError` from `delay`.
 
 </details>
 
-<details><summary>6. Why did values repeat?</summary>
+<details><summary>7. Why did values repeat?</summary>
 
 Resubscribing restarts the source.
 
@@ -196,7 +204,7 @@ Resubscribing restarts the source.
 
 </details>
 
-<details><summary>7. How does `repeat` differ from `retry`?</summary>
+<details><summary>8. How does `repeat` differ from `retry`?</summary>
 
 It reacts to `complete`.
 
@@ -204,7 +212,7 @@ It reacts to `complete`.
 
 </details>
 
-<details><summary>8. What is `caught`?</summary>
+<details><summary>9. What is `caught`?</summary>
 
 The failed stream itself.
 
@@ -212,7 +220,7 @@ The failed stream itself.
 
 </details>
 
-<details><summary>9. What does `materialize` do?</summary>
+<details><summary>10. What does `materialize` do?</summary>
 
 Turns notifications into values.
 
@@ -230,6 +238,7 @@ Turns notifications into values.
 
 ## Sources
 
+- [catchError](https://rxjs.dev/api/operators/catchError)
 - [retry](https://rxjs.dev/api/operators/retry)
 - [repeat](https://rxjs.dev/api/operators/repeat)
 - [finalize](https://rxjs.dev/api/operators/finalize)

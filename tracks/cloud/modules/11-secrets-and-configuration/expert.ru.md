@@ -9,7 +9,7 @@ part: 2
 tags: [secrets, key-vault, app-configuration, rotation, configuration]
 versions: "Azure Key Vault; Azure App Configuration; Azure.Security.KeyVault.Secrets 4.12.0; Azure.Extensions.AspNetCore.Configuration.Secrets 1.5.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Секреты и конфигурация: экспертная теория
@@ -52,7 +52,15 @@ updated: 2026-12-07
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как записать `Db:Host` в имени секрета?</summary>
+<details><summary>1. Какие объекты хранит Key Vault?</summary>
+
+Секреты, ключи, сертификаты.
+
+→ [основы](basics.ru.md#key-vault)
+
+</details>
+
+<details><summary>2. Как записать `Db:Host` в имени секрета?</summary>
 
 `Db--Host`.
 
@@ -60,7 +68,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>2. Что даёт purge protection?</summary>
+<details><summary>3. Что даёт purge protection?</summary>
 
 Нельзя удалить окончательно до конца срока.
 
@@ -68,7 +76,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>3. Увидит ли приложение ротацию само?</summary>
+<details><summary>4. Увидит ли приложение ротацию само?</summary>
 
 Нет без перезагрузки.
 
@@ -76,7 +84,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>4. Зачем два ключа?</summary>
+<details><summary>5. Зачем два ключа?</summary>
 
 Чтобы ротация не ломала действующих клиентов.
 
@@ -84,7 +92,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>5. Чем App Configuration отличается от Key Vault?</summary>
+<details><summary>6. Чем App Configuration отличается от Key Vault?</summary>
 
 Настройки и флаги против секретов.
 
@@ -92,7 +100,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>6. Когда обновляется конфигурация App Configuration?</summary>
+<details><summary>7. Когда обновляется конфигурация App Configuration?</summary>
 
 По входящим запросам после интервала.
 
@@ -100,7 +108,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>7. Почему не читать секрет на каждый запрос?</summary>
+<details><summary>8. Почему не читать секрет на каждый запрос?</summary>
 
 Ограничения частоты и задержка.
 
@@ -108,7 +116,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>8. Что может помешать запуску приложения с Key Vault?</summary>
+<details><summary>9. Что может помешать запуску приложения с Key Vault?</summary>
 
 Права, сеть, неподключённая identity.
 
@@ -116,7 +124,7 @@ updated: 2026-12-07
 
 </details>
 
-<details><summary>9. Как лучше всего защитить секрет доступа к Azure?</summary>
+<details><summary>10. Как лучше всего защитить секрет доступа к Azure?</summary>
 
 Не иметь его: managed identity.
 
@@ -135,6 +143,7 @@ updated: 2026-12-07
 
 ## Источники
 
+- [Key Vault basic concepts](https://learn.microsoft.com/en-us/azure/key-vault/general/basic-concepts)
 - [Soft delete](https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview)
 - [Key Vault RBAC](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide)
 - [Service limits](https://learn.microsoft.com/en-us/azure/key-vault/general/service-limits)

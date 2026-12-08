@@ -9,7 +9,7 @@ part: 2
 tags: [docker, lazydocker, tui, docker-compose, troubleshooting]
 versions: "lazydocker 0.25.2 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # lazydocker: expert
@@ -86,7 +86,15 @@ web
 
 ## Interview questions
 
-<details><summary>1. Which key opens a shell?</summary>
+<details><summary>1. Which key opens the containers panel?</summary>
+
+`3`.
+
+→ [basics](basics.en.md#panels)
+
+</details>
+
+<details><summary>2. Which key opens a shell?</summary>
 
 `E`.
 
@@ -94,7 +102,7 @@ web
 
 </details>
 
-<details><summary>2. How do `s` and `D` differ?</summary>
+<details><summary>3. How do `s` and `D` differ?</summary>
 
 `s` stops a service, `D` takes the project down.
 
@@ -102,7 +110,7 @@ web
 
 </details>
 
-<details><summary>3. When do settings apply?</summary>
+<details><summary>4. When do settings apply?</summary>
 
 After a restart.
 
@@ -110,7 +118,7 @@ After a restart.
 
 </details>
 
-<details><summary>4. Does a plain `volume prune` remove a named volume?</summary>
+<details><summary>5. Does a plain `volume prune` remove a named volume?</summary>
 
 No.
 
@@ -118,7 +126,7 @@ No.
 
 </details>
 
-<details><summary>5. What is socket access equivalent to?</summary>
+<details><summary>6. What is socket access equivalent to?</summary>
 
 Root on the host.
 
@@ -138,6 +146,7 @@ Root on the host.
 
 ## Sources
 
+- [lazydocker README](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/README.md)
 - [Configuration](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/docs/Config.md)
 - [Keybindings](https://github.com/jesseduffield/lazydocker/blob/v0.25.2/docs/keybindings/Keybindings_en.md)
 - [docker volume prune](https://docs.docker.com/reference/cli/docker/volume/prune/)

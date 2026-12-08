@@ -18,128 +18,142 @@ updated: 2026-12-08
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 A presentational component:
+## 1. 🟢 Which structure follows the style guide?
 
-- A) Reads the route
-- B) Takes inputs and emits outputs
-- C) Makes HTTP requests itself
-- D) Changes the global store
+- A) `utils/`, `helpers/`
+- B) `cart/`, `orders/`, `shared/`
+- C) `components/`, `services/`, `pipes/`
+- D) Everything in `app/`
 
 <details><summary>Answer</summary>
 
-**B.** That makes it reusable.
+**B.** By feature.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Where is the test for `cart-store.ts`?
+## 2. 🟢 A presentational component:
 
-- A) Inside the file
-- B) In `e2e/`
-- C) Next to it, `cart-store.spec.ts`
-- D) In a shared `tests` folder
+- A) Changes the global store
+- B) Reads the route
+- C) Takes inputs and emits outputs
+- D) Makes HTTP requests itself
 
 <details><summary>Answer</summary>
 
-**C.** As the style guide advises.
+**C.** That makes it reusable.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟡 What can an abstract class serve as in DI?
+## 3. 🟢 Where is the test for `cart-store.ts`?
 
-- A) Type only
-- B) Token only
-- C) Nothing
-- D) Token and type
+- A) In a shared `tests` folder
+- B) Inside the file
+- C) In `e2e/`
+- D) Next to it, `cart-store.spec.ts`
 
 <details><summary>Answer</summary>
 
-**D.** An interface disappears at compile time.
+**D.** As the style guide advises.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟡 What can an abstract class serve as in DI?
+
+- A) Token and type
+- B) Type only
+- C) Token only
+- D) Nothing
+
+<details><summary>Answer</summary>
+
+**A.** An interface disappears at compile time.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 4. 🟡 A `provideRouter(...)`-like function in component `providers`:
+## 5. 🟡 A `provideRouter(...)`-like function in component `providers`:
 
-- A) A compile error
-- B) Works
-- C) Is ignored
-- D) Works in development only
+- A) Works in development only
+- B) A compile error
+- C) Works
+- D) Is ignored
 
 <details><summary>Answer</summary>
 
-**A.** `EnvironmentProviders`.
+**B.** `EnvironmentProviders`.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 `provideAppInitializer` runs its function:
+## 6. 🟡 `provideAppInitializer` runs its function:
 
-- A) Only in tests
-- B) At application startup
-- C) On every navigation
-- D) On destroy
+- A) On destroy
+- B) Only in tests
+- C) At application startup
+- D) On every navigation
 
 <details><summary>Answer</summary>
 
-**B.** Initialization.
+**C.** Initialization.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 What does a custom `ErrorHandler` do with an error in a click handler?
+## 7. 🟡 What does a custom `ErrorHandler` do with an error in a click handler?
 
-- A) Stops the app
-- B) Repeats the click
-- C) Receives it
-- D) Never sees it
+- A) Never sees it
+- B) Stops the app
+- C) Repeats the click
+- D) Receives it
 
 <details><summary>Answer</summary>
 
-**C.** A single point.
+**D.** A single point.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🔴 Section `orders` imports from `cart`. What is better?
+## 8. 🔴 Section `orders` imports from `cart`. What is better?
 
-- A) Copy the code
-- B) Import both ways
-- C) Merge everything into one section
-- D) Move the common part to `shared`
+- A) Move the common part to `shared`
+- B) Copy the code
+- C) Import both ways
+- D) Merge everything into one section
 
 <details><summary>Answer</summary>
 
-**D.** One-way dependencies.
+**A.** One-way dependencies.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 8. 🔴 Why is `@angular/core` a peer dependency of a library?
+## 9. 🔴 Why is `@angular/core` a peer dependency of a library?
 
-- A) To avoid a second copy
-- B) To speed up the build
-- C) To hide the version
-- D) It is optional and affects nothing
+- A) It is optional and affects nothing
+- B) To avoid a second copy
+- C) To speed up the build
+- D) To hide the version
 
 <details><summary>Answer</summary>
 
-**A.** Two copies break the app.
+**B.** Two copies break the app.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 When is a library justified?
+## 10. 🔴 When is a library justified?
 
-- A) For tests
-- B) Several apps need the code
-- C) In every new project
-- D) When there are more than three components
+- A) When there are more than three components
+- B) For tests
+- C) Several apps need the code
+- D) In every new project
 
 <details><summary>Answer</summary>
 
-**B.** Otherwise only cost.
+**C.** Otherwise only cost.
 → [Expert theory](expert.en.md)
 
 </details>

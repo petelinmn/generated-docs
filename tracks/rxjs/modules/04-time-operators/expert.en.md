@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, debounce, throttling, timeouts]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Time operators: expert
@@ -114,7 +114,15 @@ scheduler.run(() => {
 
 ## Interview questions
 
-<details><summary>1. What does `throttleTime` emit by default?</summary>
+<details><summary>1. What does `debounceTime` emit?</summary>
+
+The latest value after a pause.
+
+→ [basics](basics.en.md#debouncetime)
+
+</details>
+
+<details><summary>2. What does `throttleTime` emit by default?</summary>
 
 The first value of the interval.
 
@@ -122,7 +130,7 @@ The first value of the interval.
 
 </details>
 
-<details><summary>2. Does `delay` change the gaps between values?</summary>
+<details><summary>3. Does `delay` change the gaps between values?</summary>
 
 No.
 
@@ -130,7 +138,7 @@ No.
 
 </details>
 
-<details><summary>3. How does `bufferCount` differ from `bufferTime`?</summary>
+<details><summary>4. How does `bufferCount` differ from `bufferTime`?</summary>
 
 It closes the buffer by item count.
 
@@ -138,7 +146,7 @@ It closes the buffer by item count.
 
 </details>
 
-<details><summary>4. How does `auditTime` differ from `sampleTime`?</summary>
+<details><summary>5. How does `auditTime` differ from `sampleTime`?</summary>
 
 Where the interval starts.
 
@@ -146,7 +154,7 @@ Where the interval starts.
 
 </details>
 
-<details><summary>5. What does `timeout` with `with` do?</summary>
+<details><summary>6. What does `timeout` with `with` do?</summary>
 
 Switches to a fallback stream.
 
@@ -154,7 +162,7 @@ Switches to a fallback stream.
 
 </details>
 
-<details><summary>6. How does `first` differ from `each`?</summary>
+<details><summary>7. How does `first` differ from `each`?</summary>
 
 It limits only the wait for the first value.
 
@@ -162,7 +170,7 @@ It limits only the wait for the first value.
 
 </details>
 
-<details><summary>7. Why `filter` after `bufferTime`?</summary>
+<details><summary>8. Why `filter` after `bufferTime`?</summary>
 
 To drop empty batches.
 
@@ -170,7 +178,7 @@ To drop empty batches.
 
 </details>
 
-<details><summary>8. How does `windowTime` differ from `bufferTime`?</summary>
+<details><summary>9. How does `windowTime` differ from `bufferTime`?</summary>
 
 It emits streams, not arrays.
 
@@ -178,7 +186,7 @@ It emits streams, not arrays.
 
 </details>
 
-<details><summary>9. How are time operators tested?</summary>
+<details><summary>10. How are time operators tested?</summary>
 
 With a virtual scheduler clock.
 
@@ -196,6 +204,7 @@ With a virtual scheduler clock.
 
 ## Sources
 
+- [debounceTime](https://rxjs.dev/api/operators/debounceTime)
 - [throttleTime](https://rxjs.dev/api/operators/throttleTime)
 - [auditTime](https://rxjs.dev/api/operators/auditTime)
 - [sampleTime](https://rxjs.dev/api/operators/sampleTime)

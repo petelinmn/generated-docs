@@ -9,7 +9,7 @@ part: 2
 tags: [angular, http, interceptors]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 08 · HTTP: базовая теория
@@ -186,6 +186,7 @@ HttpClient
 
 ## Источники
 
+- [Setup](https://angular.dev/guide/http/setup)
 - [Making requests](https://angular.dev/guide/http/making-requests)
 - [Interceptors](https://angular.dev/guide/http/interceptors)
 - [httpResource](https://angular.dev/guide/http/http-resource)

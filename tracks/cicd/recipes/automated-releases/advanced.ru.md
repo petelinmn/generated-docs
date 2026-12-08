@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, releases, semantic-versioning, conventional-commits, changelog, github-actions]
 versions: "semantic-release 25.0.9, Node.js 24, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Автоматические релизы: продвинутая теория
@@ -159,6 +159,7 @@ bad   update readme
 
 ## Источники
 
+- [semantic-release documentation](https://semantic-release.org/)
 - [commit-analyzer](https://github.com/semantic-release/commit-analyzer/blob/master/README.md)
 - [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 - [release-please-action](https://github.com/googleapis/release-please-action/blob/v5/README.md)

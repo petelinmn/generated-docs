@@ -9,7 +9,7 @@ part: 1
 tags: [golang, interfaces, embedding, type-switch, polymorphism]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 04 · Interfaces: basics
@@ -164,6 +164,7 @@ A type assertion without `ok` — `v.(int)` — panics on mismatch. Branch order
 
 ## Sources
 
+- [Interface types](https://go.dev/ref/spec#Interface_types)
 - [Effective Go: interfaces](https://go.dev/doc/effective_go#interfaces)
 - [Why is my nil error value not equal to nil](https://go.dev/doc/faq#nil_error)
 - [Type assertions](https://go.dev/ref/spec#Type_assertions)

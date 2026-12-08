@@ -9,7 +9,7 @@ part: 3
 tags: [cicd, preview-environments, kubernetes, github-actions, ephemeral-environments, cleanup]
 versions: "Kubernetes 1.37 (kind 0.33.0), kubectl 1.36.1, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Preview environments for pull requests: expert
@@ -120,7 +120,15 @@ The right to create namespaces is cluster-wide: RBAC cannot restrict it to a nam
 
 ## Interview questions
 
-<details><summary>1. Why are forks excluded?</summary>
+<details><summary>1. Why validate the PR number?</summary>
+
+It goes into names and commands.
+
+→ [basics](basics.en.md#up-and-down)
+
+</details>
+
+<details><summary>2. Why are forks excluded?</summary>
 
 No secrets and untrusted code.
 
@@ -128,7 +136,7 @@ No secrets and untrusted code.
 
 </details>
 
-<details><summary>2. What does a quota do when exceeded?</summary>
+<details><summary>3. What does a quota do when exceeded?</summary>
 
 Rejects pod creation.
 
@@ -136,7 +144,7 @@ Rejects pod creation.
 
 </details>
 
-<details><summary>3. Why a scheduled sweep?</summary>
+<details><summary>4. Why a scheduled sweep?</summary>
 
 The close event may fail.
 
@@ -144,7 +152,7 @@ The close event may fail.
 
 </details>
 
-<details><summary>4. Why the SHA in the tag?</summary>
+<details><summary>5. Why the SHA in the tag?</summary>
 
 To trigger a rollout.
 
@@ -152,7 +160,7 @@ To trigger a rollout.
 
 </details>
 
-<details><summary>5. Can RBAC allow creating only `pr-*`?</summary>
+<details><summary>6. Can RBAC allow creating only `pr-*`?</summary>
 
 No.
 
@@ -160,7 +168,7 @@ No.
 
 </details>
 
-<details><summary>6. When does `closed` fire?</summary>
+<details><summary>7. When does `closed` fire?</summary>
 
 On merge and on close.
 
@@ -181,6 +189,7 @@ On merge and on close.
 
 ## Sources
 
+- [Resource quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/)
 - [Events that trigger workflows: pull_request](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
 - [Secure use of pull_request_target](https://docs.github.com/en/actions/reference/security/secure-use)
 - [Deployment environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)

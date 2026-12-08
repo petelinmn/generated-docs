@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, docker, ghcr, container-registry, supply-chain, buildkit]
 versions: "Docker 29.6.1 (BuildKit 0.31), docker/metadata-action 6, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: Docker image to GHCR
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 Which image name is valid?
-
-- A) `github.com/octo/demo`
-- B) `ghcr.io/octo/demo`
-- C) `ghcr.io/Octo/Demo`
-- D) `ghcr.io/demo`
-
-<details><summary>Answer</summary>
-
-**B.** Lowercase only.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 2. 🟢 The most reliable image reference is:
-
-- A) A version tag
-- B) The bare name
-- C) The digest
-- D) The `latest` tag
-
-<details><summary>Answer</summary>
-
-**C.** It is immutable.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 3. 🟢 What does `push: false` achieve in a pull request?
-
-- A) Disables the build
-- B) Publishes privately
-- C) Nothing
-- D) Checks the build without publishing
-
-<details><summary>Answer</summary>
-
-**D.** Unreviewed code stays out of the registry.
-→ [Basic theory](basics.en.md)
-
-</details>
-
-## 4. 🟡 Which tags does `v1.3.0-rc.1` give?
-
-- A) The full version and `sha-…`
-- B) `latest` and `1.3`
-- C) Only `latest`
-- D) None
-
-<details><summary>Answer</summary>
-
-**A.** A pre-release is not stable.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 5. 🟡 Why the `image.source` label?
-
-- A) To set the platform
-- B) To link the package to the repository
-- C) To speed up builds
-- D) To sign the image
-
-<details><summary>Answer</summary>
-
-**B.** GHCR reads the label.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 6. 🟡 What does cache `mode=max` do?
-
-- A) Builds all platforms
-- B) Disables caching
-- C) Stores layers of all stages
-- D) Compresses harder
-
-<details><summary>Answer</summary>
-
-**C.** `min` stores only the final ones.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 7. 🟡 What does attestation need?
-
-- A) `contents: write`
-- B) A personal GPG key
-- C) Nothing
-- D) `id-token: write` and `attestations: write`
-
-<details><summary>Answer</summary>
-
-**D.** Signing is based on OIDC.
-→ [Advanced theory](advanced.en.md)
-
-</details>
-
-## 8. 🔴 `ARG TOKEN` with `--build-arg`:
-
-- A) The value shows in `docker history`
-- B) The value is encrypted
-- C) It is removed after the build
-- D) Only CI sees it
-
-<details><summary>Answer</summary>
-
-**A.** Image history keeps arguments.
-→ [Expert theory](expert.en.md)
-
-</details>
-
-## 9. 🔴 `app.py` changed. What rebuilds?
+## 1. 🟢 What signs a workflow in to GHCR?
 
 - A) Nothing
-- B) `COPY` and everything after
-- C) All layers
-- D) Only `FROM`
+- B) `GITHUB_TOKEN`
+- C) The account password
+- D) An SSH key
 
 <details><summary>Answer</summary>
 
-**B.** The cache is invalidated from the changed layer.
+**B.** The token is issued per run.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 2. 🟢 Which image name is valid?
+
+- A) `ghcr.io/demo`
+- B) `github.com/octo/demo`
+- C) `ghcr.io/octo/demo`
+- D) `ghcr.io/Octo/Demo`
+
+<details><summary>Answer</summary>
+
+**C.** Lowercase only.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 3. 🟢 The most reliable image reference is:
+
+- A) The `latest` tag
+- B) A version tag
+- C) The bare name
+- D) The digest
+
+<details><summary>Answer</summary>
+
+**D.** It is immutable.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 4. 🟢 What does `push: false` achieve in a pull request?
+
+- A) Checks the build without publishing
+- B) Disables the build
+- C) Publishes privately
+- D) Nothing
+
+<details><summary>Answer</summary>
+
+**A.** Unreviewed code stays out of the registry.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 Which tags does `v1.3.0-rc.1` give?
+
+- A) None
+- B) The full version and `sha-…`
+- C) `latest` and `1.3`
+- D) Only `latest`
+
+<details><summary>Answer</summary>
+
+**B.** A pre-release is not stable.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 6. 🟡 Why the `image.source` label?
+
+- A) To sign the image
+- B) To set the platform
+- C) To link the package to the repository
+- D) To speed up builds
+
+<details><summary>Answer</summary>
+
+**C.** GHCR reads the label.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 7. 🟡 What does cache `mode=max` do?
+
+- A) Compresses harder
+- B) Builds all platforms
+- C) Disables caching
+- D) Stores layers of all stages
+
+<details><summary>Answer</summary>
+
+**D.** `min` stores only the final ones.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 8. 🟡 What does attestation need?
+
+- A) `id-token: write` and `attestations: write`
+- B) `contents: write`
+- C) A personal GPG key
+- D) Nothing
+
+<details><summary>Answer</summary>
+
+**A.** Signing is based on OIDC.
+→ [Advanced theory](advanced.en.md)
+
+</details>
+
+## 9. 🔴 `ARG TOKEN` with `--build-arg`:
+
+- A) Only CI sees it
+- B) The value shows in `docker history`
+- C) The value is encrypted
+- D) It is removed after the build
+
+<details><summary>Answer</summary>
+
+**B.** Image history keeps arguments.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 How to ship the tested image to production?
+## 10. 🔴 `app.py` changed. What rebuilds?
 
-- A) Take `latest`
-- B) Copy the Dockerfile
-- C) Tag its digest
-- D) Rebuild from the same commit
+- A) Only `FROM`
+- B) Nothing
+- C) `COPY` and everything after
+- D) All layers
 
 <details><summary>Answer</summary>
 
-**C.** A rebuild may differ.
+**C.** The cache is invalidated from the changed layer.
+→ [Expert theory](expert.en.md)
+
+</details>
+
+## 11. 🔴 How to ship the tested image to production?
+
+- A) Rebuild from the same commit
+- B) Take `latest`
+- C) Copy the Dockerfile
+- D) Tag its digest
+
+<details><summary>Answer</summary>
+
+**D.** A rebuild may differ.
 → [Expert theory](expert.en.md)
 
 </details>

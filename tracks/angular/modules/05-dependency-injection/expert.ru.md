@@ -9,7 +9,7 @@ part: 1
 tags: [angular, dependency-injection, services]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 05 · Внедрение зависимостей: экспертная теория
@@ -176,7 +176,15 @@ NG0200: Circular dependency detected for `A`
 
 ## Вопросы с собеседований
 
-<details><summary>1. Можно ли внедрять через конструктор в `@Service`?</summary>
+<details><summary>1. Сколько экземпляров у `@Service()`?</summary>
+
+Один на приложение.
+
+→ [основы](basics.ru.md#сервис)
+
+</details>
+
+<details><summary>2. Можно ли внедрять через конструктор в `@Service`?</summary>
 
 Нет.
 
@@ -184,7 +192,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>2. Где вызывать `inject`?</summary>
+<details><summary>3. Где вызывать `inject`?</summary>
 
 В контексте внедрения.
 
@@ -192,7 +200,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>3. Как подменить сервис в тесте?</summary>
+<details><summary>4. Как подменить сервис в тесте?</summary>
 
 Провайдером в `TestBed`.
 
@@ -200,7 +208,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>4. Чем `useExisting` отличается от `useClass`?</summary>
+<details><summary>5. Чем `useExisting` отличается от `useClass`?</summary>
 
 Даёт тот же экземпляр.
 
@@ -208,7 +216,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>5. Что вернёт токен с `multi`?</summary>
+<details><summary>6. Что вернёт токен с `multi`?</summary>
 
 Массив.
 
@@ -216,7 +224,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>6. Какой провайдер выигрывает?</summary>
+<details><summary>7. Какой провайдер выигрывает?</summary>
 
 Ближайший вверх по дереву.
 
@@ -224,7 +232,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>7. Когда уничтожается сервис компонента?</summary>
+<details><summary>8. Когда уничтожается сервис компонента?</summary>
 
 Вместе с компонентом.
 
@@ -232,7 +240,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>8. Что даёт `optional`?</summary>
+<details><summary>9. Что даёт `optional`?</summary>
 
 `null` вместо ошибки.
 
@@ -240,7 +248,7 @@ NG0200: Circular dependency detected for `A`
 
 </details>
 
-<details><summary>9. Видит ли спроецированный контент `viewProviders`?</summary>
+<details><summary>10. Видит ли спроецированный контент `viewProviders`?</summary>
 
 Нет.
 
@@ -259,6 +267,7 @@ NG0200: Circular dependency detected for `A`
 
 ## Источники
 
+- [Dependency injection](https://angular.dev/guide/di)
 - [Defining providers](https://angular.dev/guide/di/defining-dependency-providers)
 - [Hierarchical injection](https://angular.dev/guide/di/hierarchical-dependency-injection)
 - [Injection context](https://angular.dev/guide/di/dependency-injection-context)

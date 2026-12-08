@@ -9,7 +9,7 @@ part: 1
 tags: [kafka, kafka-cli, kafka-topics, consumer-groups, administration]
 versions: "Apache Kafka 4.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Kafka CLI: экспертная теория
@@ -89,7 +89,15 @@ ssl.truststore.password=<secret>
 
 ## Вопросы с собеседований
 
-<details><summary>1. Как отправить сообщение с ключом?</summary>
+<details><summary>1. Что показывает `Isr`?</summary>
+
+Синхронные реплики.
+
+→ [основы](basics.ru.md#темы)
+
+</details>
+
+<details><summary>2. Как отправить сообщение с ключом?</summary>
 
 `parse.key` и `key.separator`.
 
@@ -97,7 +105,7 @@ ssl.truststore.password=<secret>
 
 </details>
 
-<details><summary>2. Когда действует `--from-beginning`?</summary>
+<details><summary>3. Когда действует `--from-beginning`?</summary>
 
 Если у группы нет позиции.
 
@@ -105,7 +113,7 @@ ssl.truststore.password=<secret>
 
 </details>
 
-<details><summary>3. Что такое LAG?</summary>
+<details><summary>4. Что такое LAG?</summary>
 
 Непрочитанные записи группы.
 
@@ -113,7 +121,7 @@ ssl.truststore.password=<secret>
 
 </details>
 
-<details><summary>4. Можно ли сбросить смещения активной группы?</summary>
+<details><summary>5. Можно ли сбросить смещения активной группы?</summary>
 
 Нет.
 
@@ -121,7 +129,7 @@ ssl.truststore.password=<secret>
 
 </details>
 
-<details><summary>5. Можно ли уменьшить число партиций?</summary>
+<details><summary>6. Можно ли уменьшить число партиций?</summary>
 
 Нет.
 
@@ -129,7 +137,7 @@ ssl.truststore.password=<secret>
 
 </details>
 
-<details><summary>6. Что делает `--delete-config`?</summary>
+<details><summary>7. Что делает `--delete-config`?</summary>
 
 Возвращает значение по умолчанию.
 
@@ -137,7 +145,7 @@ ssl.truststore.password=<secret>
 
 </details>
 
-<details><summary>7. Что делает `--generate`?</summary>
+<details><summary>8. Что делает `--generate`?</summary>
 
 Только предлагает план.
 
@@ -145,7 +153,7 @@ ssl.truststore.password=<secret>
 
 </details>
 
-<details><summary>8. Как передать параметры SASL?</summary>
+<details><summary>9. Как передать параметры SASL?</summary>
 
 `--command-config`.
 
@@ -165,5 +173,6 @@ ssl.truststore.password=<secret>
 
 ## Источники
 
+- [Basic Kafka operations](https://kafka.apache.org/43/documentation/#basic_ops)
 - [Kafka quickstart](https://kafka.apache.org/43/documentation/#quickstart)
 - [Security: client configuration](https://kafka.apache.org/43/documentation/#security_configclients)

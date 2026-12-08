@@ -9,7 +9,7 @@ part: 3
 tags: [orleans, actor-model, virtual-actors, distributed-systems, concurrency]
 versions: "Orleans 10.4.2, .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Orleans: экспертная теория
@@ -142,7 +142,15 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 ## Вопросы с собеседований
 
-<details><summary>1. Зачем `[Id(n)]`?</summary>
+<details><summary>1. Когда активируется grain?</summary>
+
+При первом вызове, а не при `GetGrain`.
+
+→ [основы](basics.ru.md#первый-grain)
+
+</details>
+
+<details><summary>2. Зачем `[Id(n)]`?</summary>
 
 Устойчивый номер члена для сериализации и эволюции типа.
 
@@ -150,7 +158,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>2. Что переживает деактивацию?</summary>
+<details><summary>3. Что переживает деактивацию?</summary>
 
 Только записанное в хранилище.
 
@@ -158,7 +166,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>3. Нужен ли `lock` в обычном grain?</summary>
+<details><summary>4. Нужен ли `lock` в обычном grain?</summary>
 
 Нет: запросы идут по одному.
 
@@ -166,7 +174,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>4. Почему `a → b → a` зависает?</summary>
+<details><summary>5. Почему `a → b → a` зависает?</summary>
 
 `a` занят ожиданием `b`.
 
@@ -174,7 +182,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>5. Чем напоминание отличается от таймера?</summary>
+<details><summary>6. Чем напоминание отличается от таймера?</summary>
 
 Оно долговечно и активирует grain.
 
@@ -182,7 +190,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>6. Гарантирована ли единственная активация?</summary>
+<details><summary>7. Гарантирована ли единственная активация?</summary>
 
 Нет, при нестабильности возможны дубликаты.
 
@@ -190,7 +198,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>7. Почему один общий grain плох?</summary>
+<details><summary>8. Почему один общий grain плох?</summary>
 
 Он обрабатывает всё последовательно.
 
@@ -198,7 +206,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>8. Что происходит с активацией при исключении в методе?</summary>
+<details><summary>9. Что происходит с активацией при исключении в методе?</summary>
 
 Она остаётся, вместе с изменённым состоянием.
 
@@ -206,7 +214,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>9. Что делает `[StatelessWorker]`?</summary>
+<details><summary>10. Что делает `[StatelessWorker]`?</summary>
 
 Разрешает несколько активаций на ключ.
 
@@ -214,7 +222,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>10. Отменяет ли таймаут вызова работу grain'а?</summary>
+<details><summary>11. Отменяет ли таймаут вызова работу grain'а?</summary>
 
 Нет.
 
@@ -222,7 +230,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
-<details><summary>11. Почему нельзя `.Result` в grain?</summary>
+<details><summary>12. Почему нельзя `.Result` в grain?</summary>
 
 Блокируется поток silo.
 
@@ -244,6 +252,7 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 ## Источники
 
+- [Orleans overview](https://learn.microsoft.com/en-us/dotnet/orleans/overview)
 - [Request scheduling](https://learn.microsoft.com/en-us/dotnet/orleans/grains/request-scheduling)
 - [Grain persistence](https://learn.microsoft.com/en-us/dotnet/orleans/grains/grain-persistence)
 - [Timers and reminders](https://learn.microsoft.com/en-us/dotnet/orleans/grains/timers-and-reminders)

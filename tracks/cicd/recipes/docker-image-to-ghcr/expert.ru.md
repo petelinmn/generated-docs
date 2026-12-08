@@ -9,7 +9,7 @@ part: 2
 tags: [cicd, docker, ghcr, container-registry, supply-chain, buildkit]
 versions: "Docker 29.6.1 (BuildKit 0.31), docker/metadata-action 6, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Образ Docker в GHCR: экспертная теория
@@ -149,7 +149,15 @@ jobs:
 
 ## Вопросы с собеседований
 
-<details><summary>1. Какое право нужно для публикации?</summary>
+<details><summary>1. Что такое дайджест?</summary>
+
+Хэш манифеста, неизменяемый адрес.
+
+→ [основы](basics.ru.md#что-происходит-при-push)
+
+</details>
+
+<details><summary>2. Какое право нужно для публикации?</summary>
 
 `packages: write`.
 
@@ -157,7 +165,7 @@ jobs:
 
 </details>
 
-<details><summary>2. Может ли тег измениться?</summary>
+<details><summary>3. Может ли тег измениться?</summary>
 
 Да, он переназначается.
 
@@ -165,7 +173,7 @@ jobs:
 
 </details>
 
-<details><summary>3. Получит ли предрелиз `latest`?</summary>
+<details><summary>4. Получит ли предрелиз `latest`?</summary>
 
 Нет.
 
@@ -173,7 +181,7 @@ jobs:
 
 </details>
 
-<details><summary>4. Что такое `unknown/unknown`?</summary>
+<details><summary>5. Что такое `unknown/unknown`?</summary>
 
 Аттестации BuildKit.
 
@@ -181,7 +189,7 @@ jobs:
 
 </details>
 
-<details><summary>5. Почему нельзя передавать секрет через `ARG`?</summary>
+<details><summary>6. Почему нельзя передавать секрет через `ARG`?</summary>
 
 Он виден в истории образа.
 
@@ -189,7 +197,7 @@ jobs:
 
 </details>
 
-<details><summary>6. Как продвинуть образ без пересборки?</summary>
+<details><summary>7. Как продвинуть образ без пересборки?</summary>
 
 `imagetools create` по дайджесту.
 
@@ -209,6 +217,7 @@ jobs:
 
 ## Источники
 
+- [Publishing Docker images](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
 - [Working with the Container registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 - [metadata-action](https://github.com/docker/metadata-action/blob/v6/README.md)
 - [BuildKit cache backends](https://docs.docker.com/build/cache/backends/)

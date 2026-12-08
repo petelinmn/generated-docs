@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, exactly-once, transactions, consume-process-produce, zombie-fencing]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Конвейер exactly-once: базовая теория
@@ -164,5 +164,6 @@ read_uncommitted: ['booked:p1', 'booked:p2', 'booked:p3', 'booked:p4', 'booked:p
 
 ## Источники
 
+- [Message delivery semantics](https://kafka.apache.org/43/documentation/#semantics)
 - [KIP-447: producer scalability for exactly once](https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics)
 - [confluent-kafka transactional API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html#pythonclient-producer)

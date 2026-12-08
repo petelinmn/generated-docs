@@ -9,7 +9,7 @@ part: 2
 tags: [golang, goroutines, channels, select, concurrency]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 09 · Горутины и каналы: экспертная теория
@@ -126,7 +126,15 @@ fatal error: concurrent map writes
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что даёт чтение из закрытого канала?</summary>
+<details><summary>1. Что происходит с горутинами при выходе из `main`?</summary>
+
+Программа завершается вместе с ними.
+
+→ [основы](basics.ru.md#горутины-и-ожидание)
+
+</details>
+
+<details><summary>2. Что даёт чтение из закрытого канала?</summary>
 
 Нулевое значение и `ok == false`.
 
@@ -134,7 +142,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>2. Когда блокируется отправка в буферизованный канал?</summary>
+<details><summary>3. Когда блокируется отправка в буферизованный канал?</summary>
 
 Когда буфер полон.
 
@@ -142,7 +150,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>3. Что делает `nil`-канал в `select`?</summary>
+<details><summary>4. Что делает `nil`-канал в `select`?</summary>
 
 Ветка никогда не выбирается.
 
@@ -150,7 +158,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>4. Кто закрывает канал?</summary>
+<details><summary>5. Кто закрывает канал?</summary>
 
 Отправитель.
 
@@ -158,7 +166,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>5. Что такое утечка горутины?</summary>
+<details><summary>6. Что такое утечка горутины?</summary>
 
 Горутина, которая никогда не завершится.
 
@@ -166,7 +174,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>6. Отправка в закрытый канал?</summary>
+<details><summary>7. Отправка в закрытый канал?</summary>
 
 Паника.
 
@@ -174,7 +182,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>7. Какая ветка `select` выбирается из готовых?</summary>
+<details><summary>8. Какая ветка `select` выбирается из готовых?</summary>
 
 Случайная.
 
@@ -182,7 +190,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>8. Поможет ли `recover` при конкурентной записи в `map`?</summary>
+<details><summary>9. Поможет ли `recover` при конкурентной записи в `map`?</summary>
 
 Нет.
 
@@ -190,7 +198,7 @@ fatal error: concurrent map writes
 
 </details>
 
-<details><summary>9. Когда мьютекс лучше канала?</summary>
+<details><summary>10. Когда мьютекс лучше канала?</summary>
 
 Для защиты состояния.
 
@@ -210,6 +218,7 @@ fatal error: concurrent map writes
 
 ## Источники
 
+- [Go statements](https://go.dev/ref/spec#Go_statements)
 - [Channel types](https://go.dev/ref/spec#Channel_types)
 - [Select statements](https://go.dev/ref/spec#Select_statements)
 - [Pipelines and cancellation](https://go.dev/blog/pipelines)

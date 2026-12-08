@@ -9,7 +9,7 @@ part: 2
 tags: [secrets, key-vault, app-configuration, rotation, configuration]
 versions: "Azure Key Vault; Azure App Configuration; Azure.Security.KeyVault.Secrets 4.12.0; Azure.Extensions.AspNetCore.Configuration.Secrets 1.5.2; .NET 11"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Quiz: 11 · Secrets and configuration
@@ -18,142 +18,156 @@ updated: 2026-12-07
 
 > Answer first, then open the answer. 🟢 basic · 🟡 advanced · 🔴 expert.
 
-## 1. 🟢 The secret `Logging--Level` in .NET configuration:
+## 1. 🟢 Where to keep a third-party system's password?
 
-- A) `Level`
-- B) `Logging:Level`
-- C) `Logging--Level`
-- D) `Logging.Level`
+- A) A resource tag
+- B) Key Vault
+- C) App Configuration
+- D) The repository
 
 <details><summary>Answer</summary>
 
-**B.** `--` is replaced by `:`.
+**B.** It is a secret.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 2. 🟢 Soft delete in a new vault:
+## 2. 🟢 The secret `Logging--Level` in .NET configuration:
 
-- A) Premium only
-- B) Disabled by a tag
-- C) On and cannot be disabled
-- D) Off
+- A) `Logging.Level`
+- B) `Level`
+- C) `Logging:Level`
+- D) `Logging--Level`
 
 <details><summary>Answer</summary>
 
-**C.** Protection against mistakes.
+**C.** `--` is replaced by `:`.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 3. 🟢 The default access model for new vaults:
+## 3. 🟢 Soft delete in a new vault:
 
-- A) Access policies
-- B) A shared key
-- C) SAS
-- D) Azure RBAC
+- A) Off
+- B) Premium only
+- C) Disabled by a tag
+- D) On and cannot be disabled
 
 <details><summary>Answer</summary>
 
-**D.** Access policies are legacy.
+**D.** Protection against mistakes.
 → [Basic theory](basics.en.md)
 
 </details>
 
-## 4. 🟡 A secret changed in the vault and `ReloadInterval` is unset:
+## 4. 🟢 The default access model for new vaults:
 
-- A) The app sees the old value
-- B) It sees the new one at once
-- C) It crashes
-- D) It deletes the secret
+- A) Azure RBAC
+- B) Access policies
+- C) A shared key
+- D) SAS
 
 <details><summary>Answer</summary>
 
-**A.** Values were read at startup.
+**A.** Access policies are legacy.
+→ [Basic theory](basics.en.md)
+
+</details>
+
+## 5. 🟡 A secret changed in the vault and `ReloadInterval` is unset:
+
+- A) It deletes the secret
+- B) The app sees the old value
+- C) It sees the new one at once
+- D) It crashes
+
+<details><summary>Answer</summary>
+
+**B.** Values were read at startup.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 5. 🟡 With two keys, rotation regenerates:
+## 6. 🟡 With two keys, rotation regenerates:
 
-- A) Neither
-- B) The one not in use
-- C) The one in use
-- D) Both at once
+- A) Both at once
+- B) Neither
+- C) The one not in use
+- D) The one in use
 
 <details><summary>Answer</summary>
 
-**B.** Otherwise clients break.
+**C.** Otherwise clients break.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 6. 🟡 App Configuration and an idle application:
+## 7. 🟡 App Configuration and an idle application:
 
-- A) It restarts
-- B) It loses settings
-- C) No refresh happens
-- D) Refreshes every 30 seconds
+- A) Refreshes every 30 seconds
+- B) It restarts
+- C) It loses settings
+- D) No refresh happens
 
 <details><summary>Answer</summary>
 
-**C.** Requests trigger refresh.
+**D.** Requests trigger refresh.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 7. 🟡 For code to see a new setting value:
+## 8. 🟡 For code to see a new setting value:
 
-- A) `IOptions<T>`
-- B) A `static readonly` field
-- C) A constant
-- D) `IOptionsSnapshot<T>` or `IOptionsMonitor<T>`
+- A) `IOptionsSnapshot<T>` or `IOptionsMonitor<T>`
+- B) `IOptions<T>`
+- C) A `static readonly` field
+- D) A constant
 
 <details><summary>Answer</summary>
 
-**D.** `IOptions<T>` does not update.
+**A.** `IOptions<T>` does not update.
 → [Advanced theory](advanced.en.md)
 
 </details>
 
-## 8. 🔴 A thousand instances read a secret on every request:
+## 9. 🔴 A thousand instances read a secret on every request:
 
-- A) Hits throttling limits
-- B) Gets faster
-- C) Changes nothing
-- D) The vault scales itself
+- A) The vault scales itself
+- B) Hits throttling limits
+- C) Gets faster
+- D) Changes nothing
 
 <details><summary>Answer</summary>
 
-**A.** Cache it.
+**B.** Cache it.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 9. 🔴 Regenerating a storage account key also:
+## 10. 🔴 Regenerating a storage account key also:
 
-- A) Disables managed identities
-- B) Revokes account SAS signed with it
-- C) Deletes data
-- D) Renames the account
+- A) Renames the account
+- B) Disables managed identities
+- C) Revokes account SAS signed with it
+- D) Deletes data
 
 <details><summary>Answer</summary>
 
-**B.** The SAS was signed with the key.
+**C.** The SAS was signed with the key.
 → [Expert theory](expert.en.md)
 
 </details>
 
-## 10. 🔴 A vault's soft-delete interval:
+## 11. 🔴 A vault's soft-delete interval:
 
-- A) Is always 7 days
-- B) Is unlimited
-- C) Is set only at creation
-- D) Changes any time
+- A) Changes any time
+- B) Is always 7 days
+- C) Is unlimited
+- D) Is set only at creation
 
 <details><summary>Answer</summary>
 
-**C.** Between 7 and 90 days.
+**D.** Between 7 and 90 days.
 → [Expert theory](expert.en.md)
 
 </details>

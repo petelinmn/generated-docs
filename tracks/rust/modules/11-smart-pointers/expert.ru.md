@@ -9,7 +9,7 @@ part: 2
 tags: [rust, smart-pointers, reference-counting, interior-mutability]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 11 · Умные указатели: экспертная теория
@@ -113,7 +113,15 @@ RefCell<u64>    16
 
 ## Вопросы с собеседований
 
-<details><summary>1. Что делает `Rc::clone`?</summary>
+<details><summary>1. Зачем `Box` в рекурсивном типе?</summary>
+
+Даёт известный размер поля.
+
+→ [основы](basics.ru.md#box)
+
+</details>
+
+<details><summary>2. Что делает `Rc::clone`?</summary>
 
 Увеличивает счётчик, не копируя значение.
 
@@ -121,7 +129,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>2. Что такое внутренняя изменяемость?</summary>
+<details><summary>3. Что такое внутренняя изменяемость?</summary>
 
 Изменение через разделяемую ссылку.
 
@@ -129,7 +137,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>3. Что будет при двух `borrow_mut`?</summary>
+<details><summary>4. Что будет при двух `borrow_mut`?</summary>
 
 Паника.
 
@@ -137,7 +145,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>4. В каком порядке освобождаются переменные?</summary>
+<details><summary>5. В каком порядке освобождаются переменные?</summary>
 
 В обратном объявлению.
 
@@ -145,7 +153,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>5. Что возвращает `Weak::upgrade`?</summary>
+<details><summary>6. Что возвращает `Weak::upgrade`?</summary>
 
 `Option<Rc<T>>`.
 
@@ -153,7 +161,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>6. Чем `Arc` отличается от `Rc`?</summary>
+<details><summary>7. Чем `Arc` отличается от `Rc`?</summary>
 
 Атомарным счётчиком.
 
@@ -161,7 +169,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>7. Когда `Cow` копирует?</summary>
+<details><summary>8. Когда `Cow` копирует?</summary>
 
 При первом изменении заимствованного.
 
@@ -169,7 +177,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>8. Чем `Cell` отличается от `RefCell`?</summary>
+<details><summary>9. Чем `Cell` отличается от `RefCell`?</summary>
 
 Не выдаёт ссылок внутрь.
 
@@ -177,7 +185,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>9. Почему `Option<Box<T>>` не больше `Box<T>`?</summary>
+<details><summary>10. Почему `Option<Box<T>>` не больше `Box<T>`?</summary>
 
 `None` кодируется нулём.
 
@@ -185,7 +193,7 @@ RefCell<u64>    16
 
 </details>
 
-<details><summary>10. Гарантирован ли вызов `Drop`?</summary>
+<details><summary>11. Гарантирован ли вызов `Drop`?</summary>
 
 Нет.
 
@@ -204,6 +212,7 @@ RefCell<u64>    16
 
 ## Источники
 
+- [The Book: smart pointers](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)
 - [std::rc](https://doc.rust-lang.org/std/rc/)
 - [std::cell](https://doc.rust-lang.org/std/cell/)
 - [std::sync::Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html)
