@@ -181,7 +181,7 @@ updated: 2026-12-09
 
 ## Send и Sync
 
-<!-- match: `Send`, `Sync` -->
+<!-- match: `=Send`, `Sync` -->
 
 Маркеры: тип можно передать в другой поток (`Send`) или разделять по ссылке (`Sync`). [Подробнее](modules/12-concurrency/basics.ru.md)
 

@@ -139,7 +139,7 @@ The union of a type's key names. [More](modules/06-generics/basics.en.md)
 
 ## Utility types
 
-<!-- match: utility type, utility types, служебные типы, `Partial`, `Pick`, `Omit`, `Record`, `ReturnType` -->
+<!-- match: utility type, utility types, служебные типы, `=Partial`, `=Pick`, `=Omit`, `=Record`, `=ReturnType` -->
 
 Built-in type transformations: `Partial`, `Pick`, `Omit`, `Record` and others. [More](modules/09-utility-types/basics.en.md)
 

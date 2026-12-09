@@ -205,7 +205,7 @@ A type for which the compiler generates value equality, `ToString` and copying w
 
 ## with expression
 
-<!-- match: `with`, with expression -->
+<!-- match: `=with`, with expression -->
 
 Creates a copy of an object with the listed properties changed; the copy is shallow. [More](modules/05-interfaces-structs-records/basics.en.md)
 
@@ -229,7 +229,7 @@ Types and methods with a type parameter (`List<T>`): one code for many types wit
 
 ## Constraints
 
-<!-- match: type constraint, type constraints, `where` -->
+<!-- match: type constraint, type constraints -->
 
 Requirements on a type parameter: a base class, an interface, `class`, `struct`, `new()` and others. [More](modules/06-collections-and-generics/basics.en.md)
 
@@ -313,7 +313,7 @@ A short anonymous function, `x => x + 1`. [More](modules/09-delegates-events-lam
 
 ## Event
 
-<!-- match: `event` -->
+<!-- match: `=event` -->
 
 A delegate-based member to which outside code can only subscribe and unsubscribe. [More](modules/09-delegates-events-lambdas/basics.en.md)
 
@@ -403,7 +403,7 @@ Methods and properties declared outside a type but called as if they belonged to
 
 ## Union types
 
-<!-- match: union types, union type, `union` -->
+<!-- match: union types, union type, `=union` -->
 
 A C# 15 type whose value is one of the listed types; the compiler checks that all cases are handled. [More](modules/11-modern-csharp/basics.en.md)
 
@@ -685,7 +685,7 @@ The result depends on the order in which threads access shared data. [More](modu
 
 ## lock
 
-<!-- match: `lock`, `=Monitor` -->
+<!-- match: `=lock`, `=Monitor` -->
 
 Mutual exclusion: only one thread at a time runs the body of the block. [More](modules/18-concurrency/basics.en.md)
 
@@ -751,7 +751,7 @@ Design around a model of the domain and a language shared with its experts. [Mor
 
 ## Aggregate
 
-<!-- match: aggregate, aggregates -->
+<!-- match: ~aggregate, ~aggregates -->
 <!-- in: modules/21-architecture -->
 
 A group of related objects changed only through its root, which enforces the rules. [More](modules/21-architecture/basics.en.md)

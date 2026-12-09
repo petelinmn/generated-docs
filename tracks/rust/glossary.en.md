@@ -181,7 +181,7 @@ A lock that owns the data it protects: access only through locking. [More](modul
 
 ## Send and Sync
 
-<!-- match: `Send`, `Sync` -->
+<!-- match: `=Send`, `Sync` -->
 
 Markers: a type may be moved to another thread (`Send`) or shared by reference (`Sync`). [More](modules/12-concurrency/basics.en.md)
 

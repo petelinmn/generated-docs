@@ -139,7 +139,7 @@ updated: 2026-12-09
 
 ## Utility types
 
-<!-- match: utility type, utility types, служебные типы, `Partial`, `Pick`, `Omit`, `Record`, `ReturnType` -->
+<!-- match: utility type, utility types, служебные типы, `=Partial`, `=Pick`, `=Omit`, `=Record`, `=ReturnType` -->
 
 Встроенные преобразования типов: `Partial`, `Pick`, `Omit`, `Record` и другие. [Подробнее](modules/09-utility-types/basics.ru.md)
 
