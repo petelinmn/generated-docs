@@ -148,3 +148,75 @@ The state of the side that closed a connection: waiting twice the segment lifeti
 <!-- match: Nagle's algorithm, Nagle -->
 
 Accumulates small writes into one TCP segment until the previous one is acknowledged; disabled by `TCP_NODELAY`. [More](modules/03-tcp-and-udp/basics.en.md)
+
+## DNS
+
+<!-- match: DNS -->
+
+A distributed hierarchical name database: translates names into addresses and stores other data about domains. [More](modules/04-dns/basics.en.md)
+
+## Recursive resolver
+
+<!-- match: recursive resolver, recursive resolvers, resolver, resolvers -->
+
+A server that walks the DNS hierarchy on behalf of a client and caches the answers. [More](modules/04-dns/basics.en.md)
+
+## Authoritative server
+
+<!-- match: authoritative server, authoritative servers -->
+
+A server that stores a zone's records and is responsible for it. [More](modules/04-dns/basics.en.md)
+
+## NXDOMAIN
+
+<!-- match: NXDOMAIN -->
+
+DNS response code 3: the name does not exist. Different from NODATA (the name exists, the record type does not). [More](modules/04-dns/expert.en.md)
+
+## Glue record
+
+<!-- match: glue record, glue records, glue -->
+
+The address of a name server inside the zone it serves; stored at the parent to avoid a circular dependency. [More](modules/04-dns/expert.en.md)
+
+## DNSSEC
+
+<!-- match: DNSSEC -->
+
+Signatures on DNS records: verifies authenticity and integrity of an answer without encrypting queries. [More](modules/04-dns/expert.en.md)
+
+## HTTP
+
+<!-- match: HTTP, HTTP/1.1 -->
+
+An application-layer request–response protocol for the web and APIs; it keeps no state between requests by itself. [More](modules/05-http/basics.en.md)
+
+## Idempotency
+
+<!-- match: idempotent, idempotency -->
+
+A property of an operation: repeating it leaves the same state as the first call (`PUT`, `DELETE`; not `POST`). [More](modules/05-http/basics.en.md)
+
+## Cookie
+
+<!-- match: cookie, cookies -->
+
+A small value the server issues through `Set-Cookie` and the client returns in the `Cookie` header; carries state between requests. [More](modules/05-http/basics.en.md)
+
+## Keep-alive
+
+<!-- match: keep-alive -->
+
+Reusing one TCP connection for many HTTP requests; on by default in HTTP/1.1. [More](modules/05-http/advanced.en.md)
+
+## ETag
+
+<!-- match: ETag -->
+
+A "fingerprint" of a resource version; together with `If-None-Match` it lets the server answer `304` with no body. [More](modules/05-http/advanced.en.md)
+
+## CORS
+
+<!-- match: CORS, preflight -->
+
+The mechanism by which a server lets a browser read a response for a page from another origin; complex requests are preceded by an `OPTIONS` request (preflight). [More](modules/05-http/advanced.en.md)

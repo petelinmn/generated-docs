@@ -82,5 +82,5 @@ b'HELLO TCP'
 ## Related materials
 
 - Prerequisites: [Layers and models](../01-layers-and-model/overview.en.md), [IP, subnets and routing](../02-ip-and-routing/overview.en.md)
-- Next: the modules on DNS and HTTP, socket programming and congestion control (in the [track](../../overview.en.md) roadmap)
+- Next: [DNS](../04-dns/overview.en.md); [HTTP](../05-http/overview.en.md), socket programming and congestion control (in the [track](../../overview.en.md) roadmap)
 - In other tracks: [operating systems](../../../operating-systems/overview.en.md), [Linux](../../../linux/overview.en.md), [Python](../../../python/overview.en.md)
