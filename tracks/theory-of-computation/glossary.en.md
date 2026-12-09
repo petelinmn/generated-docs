@@ -268,3 +268,75 @@ Four nested classes of languages: regular, context-free, context-sensitive and u
 <!-- match: левая рекурсия, левой рекурсии, левую рекурсию, left recursion, left-recursive -->
 
 A rule in which a nonterminal begins its own right-hand side (`E → E + n`); makes top-down parsers loop forever. [More](modules/07-context-free-languages/basics.en.md)
+
+## Turing machine
+
+<!-- match: машина тьюринга, машины тьюринга, машину тьюринга, машиной тьюринга, turing machine, turing machines -->
+
+A model of an algorithm: an infinite tape, a head and a finite set of states with a transition table. [More](modules/08-turing-machines/basics.en.md)
+
+## Halting problem
+
+<!-- match: проблема остановки, проблемы остановки, проблему остановки, halting problem -->
+
+Whether a program halts on a given input; undecidable (Turing, 1936). [More](modules/08-turing-machines/basics.en.md)
+
+## Decidable language
+
+<!-- match: разрешимый язык, разрешимого языка, разрешимые языки, разрешимая задача, неразрешимая задача, неразрешима, decidable, undecidable -->
+
+A language (or problem) for which an algorithm always halts with the correct answer. [More](modules/08-turing-machines/basics.en.md)
+
+## Church–Turing thesis
+
+<!-- match: тезис чёрча — тьюринга, тезиса чёрча — тьюринга, тезис чёрча-тьюринга, church-turing thesis, church–turing thesis -->
+
+Everything computable by an algorithm is computable by a Turing machine; a thesis, not a theorem. [More](modules/08-turing-machines/basics.en.md)
+
+## Rice's theorem
+
+<!-- match: теорема райса, теоремы райса, теорему райса, rice's theorem -->
+
+Any nontrivial property of a program's behavior is undecidable. [More](modules/08-turing-machines/basics.en.md)
+
+## Reduction
+
+<!-- match: редукция, редукции, редукцию, сведение задачи, сводимость, reduction, reductions -->
+
+An algorithmic transformation of one problem into another preserving the answer; carries over undecidability or hardness. [More](modules/08-turing-machines/basics.en.md)
+
+## Universal Turing machine
+
+<!-- match: универсальная машина тьюринга, универсальной машины тьюринга, универсальная мт, universal turing machine -->
+
+A machine that takes the description of another machine and an input and simulates it. [More](modules/08-turing-machines/basics.en.md)
+
+## Class P
+
+<!-- match: class p, the class p, p ≠ np, p = np, p versus np -->
+
+Decision problems solvable in polynomial time; in theory, "efficiently solvable". [More](modules/09-complexity-classes/basics.en.md)
+
+## Class NP
+
+<!-- match: class np, the class np, np-complete, np-completeness, np-hard, np-hardness -->
+
+Problems whose "yes" answers have a short certificate verifiable in polynomial time. It does not mean "non-polynomial". [More](modules/09-complexity-classes/basics.en.md)
+
+## Certificate
+
+<!-- match: certificate, certificates -->
+
+A short proof of a "yes" answer (for example, the subset itself for subset sum) that is verified quickly. [More](modules/09-complexity-classes/basics.en.md)
+
+## Cook–Levin theorem
+
+<!-- match: cook–levin theorem, cook-levin theorem, cook–levin, cook-levin, cook's theorem -->
+
+SAT is NP-complete: the first problem proved NP-complete; the others are proved by reduction. [More](modules/09-complexity-classes/advanced.en.md)
+
+## Pseudo-polynomial time
+
+<!-- match: pseudo-polynomial, pseudo-polynomially -->
+
+Time polynomial in the magnitude of the numbers but exponential in the length of their encoding (dynamic programming for subset sum). [More](modules/09-complexity-classes/advanced.en.md)

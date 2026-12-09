@@ -5,7 +5,7 @@ track: theory-of-computation
 kind: module
 doc: quiz
 slug: 05-number-theory
-part: 1
+part: 2
 tags: [number-theory, gcd, modular-arithmetic, chinese-remainder-theorem, rsa, miller-rabin]
 status: draft
 updated: 2026-12-09

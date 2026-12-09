@@ -74,4 +74,4 @@ print(subsets("abc"))
 
 - Prerequisites: [04 · Recursion](../04-recursion-and-binary-search/overview.en.md)
 - Next: [13 · String algorithms](../13-string-algorithms/overview.en.md)
-- Hard problems: [theory of computation](../../../theory-of-computation/overview.en.md)
+- Hard problems: [theory of computation](../../../theory-of-computation/overview.en.md), [09 · complexity classes](../../../theory-of-computation/modules/09-complexity-classes/overview.en.md)

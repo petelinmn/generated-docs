@@ -74,4 +74,4 @@ print(subsets("abc"))
 
 - Пререквизиты: [04 · Рекурсия](../04-recursion-and-binary-search/overview.ru.md)
 - Дальше: [13 · Строковые алгоритмы](../13-string-algorithms/overview.ru.md)
-- Трудные задачи: [теория вычислений](../../../theory-of-computation/overview.ru.md)
+- Трудные задачи: [теория вычислений](../../../theory-of-computation/overview.ru.md), [09 · классы сложности](../../../theory-of-computation/modules/09-complexity-classes/overview.ru.md)

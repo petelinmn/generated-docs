@@ -5,7 +5,7 @@ track: theory-of-computation
 kind: module
 doc: advanced
 slug: 05-number-theory
-part: 1
+part: 2
 tags: [extended-euclid, modular-inverse, chinese-remainder-theorem, euler-totient, fermat-little-theorem, rsa]
 versions: "Python 3.12+"
 status: draft

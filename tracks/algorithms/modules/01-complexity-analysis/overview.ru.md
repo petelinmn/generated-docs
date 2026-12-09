@@ -75,3 +75,4 @@ True
 - Дальше: [02 · Массивы и связные списки](../02-arrays-and-linked-lists/overview.ru.md)
 - Измерения на практике: [производительность Python](../../../python/modules/18-performance/overview.ru.md), [производительность C#](../../../csharp/modules/19-performance/overview.ru.md)
 - Коллекции в C#: [06 · Коллекции и дженерики](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
+- Классы сложности и NP-полнота: [теория вычислений · 09](../../../theory-of-computation/modules/09-complexity-classes/overview.ru.md)

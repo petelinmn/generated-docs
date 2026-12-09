@@ -5,7 +5,7 @@ track: theory-of-computation
 kind: module
 doc: overview
 slug: 05-number-theory
-part: 1
+part: 2
 levels: [1, 2, 3, 4]
 tags: [number-theory, gcd, euclidean-algorithm, modular-arithmetic, prime-numbers, chinese-remainder-theorem, rsa, fermat-little-theorem]
 versions: "Python 3.12+"

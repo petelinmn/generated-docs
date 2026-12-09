@@ -5,7 +5,7 @@ track: theory-of-computation
 kind: module
 doc: exercises
 slug: 05-number-theory
-part: 1
+part: 2
 tags: [number-theory, gcd, sieve, modular-inverse, chinese-remainder-theorem, rsa]
 status: draft
 updated: 2026-12-09

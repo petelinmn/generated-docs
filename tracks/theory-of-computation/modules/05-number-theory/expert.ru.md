@@ -5,7 +5,7 @@ track: theory-of-computation
 kind: module
 doc: expert
 slug: 05-number-theory
-part: 1
+part: 2
 tags: [miller-rabin, carmichael-numbers, primitive-root, discrete-logarithm, rsa, modular-arithmetic, interview]
 versions: "Python 3.12+"
 status: draft

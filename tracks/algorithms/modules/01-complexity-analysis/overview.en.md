@@ -75,3 +75,4 @@ Time is `O(n)` on average, extra memory `O(n)`. A solution with two nested loops
 - Next: [02 · Arrays and linked lists](../02-arrays-and-linked-lists/overview.en.md)
 - Measuring in practice: [Python performance](../../../python/modules/18-performance/overview.en.md), [C# performance](../../../csharp/modules/19-performance/overview.en.md)
 - Collections in C#: [06 · Collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
+- Complexity classes and NP-completeness: [theory of computation · 09](../../../theory-of-computation/modules/09-complexity-classes/overview.en.md)

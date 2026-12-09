@@ -5,7 +5,7 @@ track: theory-of-computation
 kind: module
 doc: basics
 slug: 05-number-theory
-part: 1
+part: 2
 tags: [divisibility, division-with-remainder, gcd, euclidean-algorithm, prime-numbers, sieve-of-eratosthenes, modular-arithmetic]
 versions: "Python 3.12+"
 status: draft
