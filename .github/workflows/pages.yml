@@ -29,12 +29,22 @@ jobs:
           node-version: 24
           cache: npm
 
-      - run: npm ci
+      # The build peaks at about 15 GB of memory (it grows with the number of pages); the runner has 16 GB.
+      # Swap on the temporary disk keeps it from being killed.
+      - name: Add swap
+        run: |
+          sudo swapoff -a
+          sudo fallocate -l 12G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
 
+      - run: npm ci
       - run: npm run docs:build
         env:
-          # The build runs out of 8 GB at about 570 materials; the public ubuntu-latest runner has 16 GB.
-          NODE_OPTIONS: --max-old-space-size=12288
+          # 12 GB was not enough at about 8000 pages: the heap limit is raised above RAM + swap.
+          NODE_OPTIONS: --max-old-space-size=26624
 
       - uses: actions/configure-pages@v5
 
