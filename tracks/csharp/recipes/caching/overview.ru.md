@@ -60,6 +60,7 @@ var value = await hc.GetOrCreateAsync("key", async ct => await Load(ct));
 
 ## Связанные материалы
 
+- Redis как кеш: [модуль «Кеширование»](../../../redis/modules/05-caching/overview.ru.md)
 - Пререквизиты: [10 · async/await](../../modules/10-async-await/overview.ru.md), [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.ru.md)
 - Рядом: [15 · EF Core](../../modules/15-ef-core/overview.ru.md), [19 · Производительность](../../modules/19-performance/overview.ru.md), [Устойчивый HttpClient](../http-client-resilience/overview.ru.md), [Rate limiting](../rate-limiting/overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) — `functools.cache`

@@ -87,6 +87,7 @@ RabbitMQ — брокер сообщений (message broker) с открыты�
 
 ## Связанные треки
 
+- [Redis](../redis/overview.ru.md) — списки, потоки и Pub/Sub как лёгкие очереди
 - [Kafka](../kafka/overview.ru.md) — журнал событий вместо очереди: сравнение моделей
 - [Python](../python/overview.ru.md) — язык примеров
 - [Kubernetes](../kubernetes/overview.ru.md) — запуск брокера через оператор

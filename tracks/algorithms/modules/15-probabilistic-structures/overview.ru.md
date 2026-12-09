@@ -84,6 +84,7 @@ True
 
 ## Связанные материалы
 
+- Готовые реализации в Redis: [вероятностные и специальные типы](../../../redis/modules/11-probabilistic-and-special-types/overview.ru.md)
 - Пререквизиты: [03 · Хеш-таблицы](../03-stacks-queues-hash-tables/overview.ru.md)
 - Дальше: [16 · Потоки и паросочетания](../16-flows-and-matching/overview.ru.md)
 - Хеш-функции: [криптографические хеши](../../../cryptography/modules/02-hashes-and-mac/overview.ru.md)

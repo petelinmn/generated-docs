@@ -487,6 +487,42 @@
 - [ ] projects/coding-agent
 - [ ] projects/document-assistant
 
+## redis
+
+### Часть 1. Основы
+
+- [ ] 01-redis-basics
+- [ ] 02-strings-and-keys
+- [ ] 03-hashes-lists-and-sets
+- [ ] 04-sorted-sets
+- [ ] 05-caching
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-persistence
+- [ ] 07-transactions-and-scripting
+- [ ] 08-pubsub-and-streams
+- [ ] 09-replication-and-sentinel
+- [ ] 10-cluster
+- [ ] 11-probabilistic-and-special-types
+
+### Часть 3. Темы для опытных
+
+- [ ] 12-json-search-and-vectors
+- [ ] 13-performance-and-memory
+- [ ] 14-security-and-operations
+- [ ] 15-internals
+
+### Библиотеки и инструменты
+
+- [ ] libraries/redis-py
+- [ ] tools/redis-cli
+
+### Рецепты
+
+- [ ] recipes/rate-limiter
+- [ ] recipes/distributed-lock
+
 ## rabbitmq
 
 ### Часть 1. Основы

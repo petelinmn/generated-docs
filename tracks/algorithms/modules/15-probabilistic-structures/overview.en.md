@@ -84,6 +84,7 @@ True
 
 ## Related materials
 
+- Ready-made implementations in Redis: [probabilistic and special types](../../../redis/modules/11-probabilistic-and-special-types/overview.en.md)
 - Prerequisites: [03 · Hash tables](../03-stacks-queues-hash-tables/overview.en.md)
 - Next: [16 · Flows and matching](../16-flows-and-matching/overview.en.md)
 - Hash functions: [cryptographic hashes](../../../cryptography/modules/02-hashes-and-mac/overview.en.md)

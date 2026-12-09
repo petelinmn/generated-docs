@@ -94,6 +94,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default de
 
 ## Related tracks
 
+- [Redis](../redis/overview.en.md) — a cache and fast structures in front of PostgreSQL
 - [Python](../python/overview.en.md) — examples and clients
 - [C# / .NET](../csharp/overview.en.md) — EF Core and databases
 - [Kubernetes](../kubernetes/overview.en.md) — StatefulSets and operators

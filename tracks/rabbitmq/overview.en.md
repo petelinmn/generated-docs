@@ -87,6 +87,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 ## Related tracks
 
+- [Redis](../redis/overview.en.md) — lists, streams and Pub/Sub as lightweight queues
 - [Kafka](../kafka/overview.en.md) — an event log instead of a queue: comparing the models
 - [Python](../python/overview.en.md) — language of the examples
 - [Kubernetes](../kubernetes/overview.en.md) — running the broker with the operator

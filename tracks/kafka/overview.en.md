@@ -84,6 +84,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 ## Related tracks
 
+- [Redis](../redis/overview.en.md) — in-memory streams and Pub/Sub: a comparison with the Kafka log
 - [RabbitMQ](../rabbitmq/overview.en.md) — a classic queue broker: comparing the models
 - [OpenSearch](../opensearch/overview.en.md) — indexing an event stream for search
 - [Python](../python/overview.en.md) — the language of the examples

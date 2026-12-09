@@ -65,6 +65,7 @@ app.MapGet("/fixed", () => "ok").RequireRateLimiting("fixed");
 
 ## Related materials
 
+- A shared limit across instances: [a rate limiter on Redis](../../../redis/recipes/rate-limiter/overview.en.md)
 - Prerequisites: [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.en.md)
 - Nearby: [JWT authentication](../jwt-auth/overview.en.md), [Resilient HttpClient](../http-client-resilience/overview.en.md), [Caching](../caching/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — rate limiting in FastAPI

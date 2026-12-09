@@ -84,6 +84,7 @@ Apache Kafka — распределённая платформа потоков�
 
 ## Связанные треки
 
+- [Redis](../redis/overview.ru.md) — потоки и Pub/Sub в памяти: сравнение с журналом Kafka
 - [RabbitMQ](../rabbitmq/overview.ru.md) — классический брокер очередей: сравнение моделей
 - [OpenSearch](../opensearch/overview.ru.md) — индексация потока событий для поиска
 - [Python](../python/overview.ru.md) — язык примеров

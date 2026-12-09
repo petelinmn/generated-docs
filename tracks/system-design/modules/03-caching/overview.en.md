@@ -61,6 +61,7 @@ return price;
 
 ## Related materials
 
+- Practice on Redis: [caching](../../../redis/modules/05-caching/overview.en.md)
 - Prerequisites: [scaling and load balancing](../02-scalability-and-load-balancing/overview.en.md)
 - Practice in .NET: [caching recipe](../../../csharp/recipes/caching/overview.en.md)
 - Load estimates: [design process](../01-design-process/overview.en.md)

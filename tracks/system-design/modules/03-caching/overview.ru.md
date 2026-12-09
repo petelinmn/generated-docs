@@ -61,6 +61,7 @@ return price;
 
 ## Связанные материалы
 
+- Практика на Redis: [кеширование](../../../redis/modules/05-caching/overview.ru.md)
 - Пререквизиты: [масштабирование и балансировка](../02-scalability-and-load-balancing/overview.ru.md)
 - Практика в .NET: [рецепт кэширования](../../../csharp/recipes/caching/overview.ru.md)
 - Оценки нагрузки: [процесс проектирования](../01-design-process/overview.ru.md)

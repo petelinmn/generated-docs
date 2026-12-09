@@ -94,6 +94,7 @@ docker exec -it learn-postgres psql -U postgres -d learn
 
 ## Связанные треки
 
+- [Redis](../redis/overview.ru.md) — кеш и быстрые структуры перед PostgreSQL
 - [Python](../python/overview.ru.md) — примеры и клиенты
 - [C# / .NET](../csharp/overview.ru.md) — EF Core и базы данных
 - [Kubernetes](../kubernetes/overview.ru.md) — запуск StatefulSet и операторов

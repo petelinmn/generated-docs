@@ -65,6 +65,7 @@ app.MapGet("/fixed", () => "ok").RequireRateLimiting("fixed");
 
 ## Связанные материалы
 
+- Общий лимит на несколько экземпляров: [ограничитель частоты на Redis](../../../redis/recipes/rate-limiter/overview.ru.md)
 - Пререквизиты: [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.ru.md)
 - Рядом: [JWT-аутентификация](../jwt-auth/overview.ru.md), [Устойчивый HttpClient](../http-client-resilience/overview.ru.md), [Кэширование](../caching/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — ограничение частоты в FastAPI
