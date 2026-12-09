@@ -70,5 +70,5 @@ print([(m.lastgroup, m.group()) for m in pattern.finditer("total = price * 3 + x
 ## Связанные материалы
 
 - Пререквизиты: [конвейер компилятора и интерпретаторы](../01-pipeline-and-interpreters/overview.ru.md)
-- Дальше: синтаксический анализ (модуль `03-parsing`)
+- Дальше: [синтаксический анализ](../03-parsing/overview.ru.md)
 - В других треках: [конечные автоматы и регулярные языки](../../../theory-of-computation/modules/06-finite-automata/overview.ru.md), [обработка текста в Linux](../../../linux/modules/05-text-processing/overview.ru.md)

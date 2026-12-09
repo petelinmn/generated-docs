@@ -70,5 +70,5 @@ Whitespace is dropped and each piece of text got a type. A full lexer with posit
 ## Related materials
 
 - Prerequisites: [the compiler pipeline and interpreters](../01-pipeline-and-interpreters/overview.en.md)
-- Next: syntactic analysis (module `03-parsing`)
+- Next: [parsing](../03-parsing/overview.en.md)
 - In other tracks: [finite automata and regular languages](../../../theory-of-computation/modules/06-finite-automata/overview.en.md), [text processing in Linux](../../../linux/modules/05-text-processing/overview.en.md)

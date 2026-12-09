@@ -82,3 +82,4 @@ print(sorted(generate(g1, "S", 6), key=lambda s: (len(s), s)))
 - Пререквизиты: [06 · Конечные автоматы и регулярные языки](../06-finite-automata/overview.ru.md). Дальше: [08 · Машины Тьюринга](../08-turing-machines/overview.ru.md).
 - Применение: [компиляторы](../../../compilers/overview.ru.md) (синтаксический анализ), [алгоритмы: стеки и очереди](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md) (стек), [алгоритмы: рекурсия](../../../algorithms/modules/04-recursion-and-binary-search/overview.ru.md).
 - Применение: [конвейер компилятора и интерпретаторы](../../../compilers/modules/01-pipeline-and-interpreters/overview.ru.md) — грамматики в разборе программ
+- Применение: [синтаксический анализ в компиляторах](../../../compilers/modules/03-parsing/overview.ru.md) — парсеры по грамматике

@@ -82,3 +82,4 @@ print(sorted(generate(g1, "S", 6), key=lambda s: (len(s), s)))
 - Prerequisites: [06 · Finite automata and regular languages](../06-finite-automata/overview.en.md). Next: [08 · Turing machines](../08-turing-machines/overview.en.md).
 - Applications: [compilers](../../../compilers/overview.en.md) (syntax analysis), [algorithms: stacks and queues](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md) (the stack), [algorithms: recursion](../../../algorithms/modules/04-recursion-and-binary-search/overview.en.md).
 - Application: [the compiler pipeline and interpreters](../../../compilers/modules/01-pipeline-and-interpreters/overview.en.md) — grammars in parsing programs
+- Application: [parsing in compilers](../../../compilers/modules/03-parsing/overview.en.md) — parsers driven by a grammar
