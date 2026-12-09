@@ -8,8 +8,8 @@ slug: 01-crypto-basics
 part: 1
 tags: [security, cryptography, threat-model, randomness, encoding]
 versions: "Python 3.15"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Cryptography basics: expert
@@ -210,7 +210,7 @@ A description of assets, adversaries, their capabilities and what counts as fail
 ## Related materials
 
 - [Threat modeling in system design](../../../system-design/modules/15-security-architecture/overview.en.md)
-- [Number theory and RSA](../../../theory-of-computation/overview.en.md)
+- [Number theory and RSA](../../../theory-of-computation/modules/05-number-theory/overview.en.md)
 - [Quiz](quiz.en.md) and [exercises](exercises.en.md)
 
 ## Sources

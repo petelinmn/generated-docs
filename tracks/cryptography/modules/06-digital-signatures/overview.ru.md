@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [security, cryptography, digital-signature, ed25519, ecdsa, rsa, jwt]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Цифровые подписи

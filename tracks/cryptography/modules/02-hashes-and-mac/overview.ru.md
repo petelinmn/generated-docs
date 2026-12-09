@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [security, cryptography, hashing, sha-256, hmac, merkle-tree]
 versions: "Python 3.15"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Хеш-функции и коды аутентичности

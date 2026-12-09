@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [security, cryptography, post-quantum, ml-kem, ml-dsa, crypto-agility]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Постквантовая криптография
@@ -69,4 +69,4 @@ True
 
 - Пререквизиты: [05 · Асимметричная криптография](../05-asymmetric-encryption/overview.ru.md), [06 · Цифровые подписи](../06-digital-signatures/overview.ru.md)
 - Дальше: [13 · Прикладные протоколы](../13-protocols/overview.ru.md)
-- Теория трудных задач: [теория вычислений](../../../theory-of-computation/overview.ru.md)
+- Теория трудных задач: [теория вычислений](../../../theory-of-computation/overview.ru.md), [09 · классы сложности](../../../theory-of-computation/modules/09-complexity-classes/overview.ru.md)

@@ -8,8 +8,8 @@ slug: 13-protocols
 part: 3
 tags: [security, cryptography, end-to-end-encryption, secret-sharing, zero-knowledge]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Квиз: прикладные протоколы

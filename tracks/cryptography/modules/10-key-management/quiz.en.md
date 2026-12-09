@@ -8,8 +8,8 @@ slug: 10-key-management
 part: 3
 tags: [security, cryptography, key-management, kms, hsm, envelope-encryption, key-rotation]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Quiz: key management

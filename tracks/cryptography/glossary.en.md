@@ -7,7 +7,7 @@ doc: glossary
 slug: cryptography
 tags: [cryptography, glossary]
 versions: "Python 3.15, cryptography 51"
-status: draft
+status: verified
 updated: 2026-12-09
 ---
 

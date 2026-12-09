@@ -8,8 +8,8 @@ slug: 07-key-exchange
 part: 2
 tags: [security, cryptography, key-exchange, diffie-hellman, x25519, forward-secrecy]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Key exchange: advanced

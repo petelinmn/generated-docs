@@ -8,8 +8,8 @@ slug: 04-password-storage
 part: 1
 tags: [security, cryptography, password-hashing, argon2, scrypt, pbkdf2, hkdf]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Password storage: basics

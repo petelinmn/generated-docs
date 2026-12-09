@@ -8,8 +8,8 @@ slug: 05-asymmetric-encryption
 part: 2
 tags: [security, cryptography, asymmetric-encryption, rsa, elliptic-curve, hpke, hybrid-encryption]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Public-key cryptography: basics

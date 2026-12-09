@@ -8,8 +8,8 @@ slug: 09-tls
 part: 2
 tags: [security, cryptography, tls, mtls, https]
 versions: "Python 3.15, OpenSSL 3.5, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Квиз: TLS

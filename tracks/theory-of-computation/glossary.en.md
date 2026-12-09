@@ -340,3 +340,33 @@ SAT is NP-complete: the first problem proved NP-complete; the others are proved 
 <!-- match: pseudo-polynomial, pseudo-polynomially -->
 
 Time polynomial in the magnitude of the numbers but exponential in the length of their encoding (dynamic programming for subset sum). [More](modules/09-complexity-classes/advanced.en.md)
+
+## Approximation algorithm
+
+<!-- match: approximation algorithm, approximation algorithms, approximation ratio -->
+
+A fast algorithm with a proved guarantee: the answer is no worse than `ρ·OPT` on every input. [More](modules/10-coping-with-hardness/basics.en.md)
+
+## Parameterized algorithm (FPT)
+
+<!-- match: fpt, parameterized algorithm, parameterized algorithms, fixed-parameter tractable -->
+
+Time `f(k)·nᶜ`: the exponential depends only on a small parameter `k`, not on the input size. [More](modules/10-coping-with-hardness/advanced.en.md)
+
+## Kernel
+
+<!-- match: kernelization, kernel of a problem, problem kernel -->
+
+A polynomial transformation that shrinks the input to a size depending only on the parameter `k`, with the same answer. [More](modules/10-coping-with-hardness/advanced.en.md)
+
+## Approximation scheme (PTAS, FPTAS)
+
+<!-- match: ptas, fptas, approximation scheme, approximation schemes -->
+
+A `(1 + ε)` approximation for any `ε`; for an FPTAS the time is polynomial in both `n` and `1/ε`. [More](modules/10-coping-with-hardness/advanced.en.md)
+
+## DPLL and CDCL
+
+<!-- match: dpll, cdcl, sat solver, sat solvers -->
+
+The algorithms of SAT solvers: backtracking with unit propagation (DPLL), extended with conflict-driven learning (CDCL). [More](modules/10-coping-with-hardness/advanced.en.md)

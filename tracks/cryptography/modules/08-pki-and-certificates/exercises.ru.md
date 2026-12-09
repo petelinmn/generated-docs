@@ -8,8 +8,8 @@ slug: 08-pki-and-certificates
 part: 2
 tags: [security, cryptography, pki, x509, certificate, acme]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Упражнения: PKI и сертификаты

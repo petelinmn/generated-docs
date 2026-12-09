@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [security, cryptography, post-quantum, ml-kem, ml-dsa, crypto-agility]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Post-quantum cryptography
@@ -69,4 +69,4 @@ True
 
 - Prerequisites: [05 · Public-key cryptography](../05-asymmetric-encryption/overview.en.md), [06 · Digital signatures](../06-digital-signatures/overview.en.md)
 - Next: [13 · Applied protocols](../13-protocols/overview.en.md)
-- Theory of hard problems: [theory of computation](../../../theory-of-computation/overview.en.md)
+- Theory of hard problems: [theory of computation](../../../theory-of-computation/overview.en.md), [09 · complexity classes](../../../theory-of-computation/modules/09-complexity-classes/overview.en.md)

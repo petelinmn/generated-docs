@@ -8,8 +8,8 @@ slug: 01-crypto-basics
 part: 1
 tags: [security, cryptography, threat-model, randomness, encoding]
 versions: "Python 3.15"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Основы криптографии: экспертная теория
@@ -210,7 +210,7 @@ True
 ## Связанные материалы
 
 - [Модель угроз в system design](../../../system-design/modules/15-security-architecture/overview.ru.md)
-- [Теория чисел и RSA](../../../theory-of-computation/overview.ru.md)
+- [Теория чисел и RSA](../../../theory-of-computation/modules/05-number-theory/overview.ru.md)
 - [Квиз](quiz.ru.md) и [упражнения](exercises.ru.md)
 
 ## Источники

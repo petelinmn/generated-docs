@@ -8,8 +8,8 @@ slug: 12-post-quantum
 part: 3
 tags: [security, cryptography, post-quantum, ml-kem, ml-dsa, crypto-agility]
 versions: "Python 3.15, cryptography 51"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Post-quantum cryptography: expert

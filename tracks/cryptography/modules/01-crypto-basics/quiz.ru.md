@@ -8,8 +8,8 @@ slug: 01-crypto-basics
 part: 1
 tags: [security, cryptography, threat-model, randomness, encoding]
 versions: "Python 3.15"
-status: draft
-updated: 2026-12-08
+status: verified
+updated: 2026-12-09
 ---
 
 # Квиз: основы криптографии
