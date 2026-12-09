@@ -100,3 +100,45 @@ The average of a random variable weighted by probabilities. [More](modules/03-co
 <!-- match: парадокс дней рождения, парадокса дней рождения, birthday paradox, birthday problem -->
 
 A collision among n random values from d is likely already near n ≈ √d. [More](modules/03-combinatorics-and-probability/basics.en.md)
+
+## Handshake lemma
+
+<!-- match: лемма о рукопожатиях, леммы о рукопожатиях, handshake lemma, handshaking lemma -->
+
+The sum of vertex degrees equals twice the number of edges, so the number of odd vertices is even. [More](modules/04-graph-theory/basics.en.md)
+
+## Euler path
+
+<!-- match: эйлеров путь, эйлерова пути, эйлеров цикл, эйлерова цикла, euler path, euler circuit, eulerian path -->
+
+A path through every edge exactly once; it exists by a degree-parity criterion. [More](modules/04-graph-theory/basics.en.md)
+
+## Hamiltonian cycle
+
+<!-- match: гамильтонов цикл, гамильтонова цикла, гамильтоновы циклы, hamiltonian cycle, hamiltonian path -->
+
+A cycle visiting every vertex exactly once; finding one is NP-complete. [More](modules/04-graph-theory/basics.en.md)
+
+## Bipartite graph
+
+<!-- match: двудольный граф, двудольного графа, двудольные графы, bipartite graph, bipartite -->
+
+A graph whose vertices split into two parts with edges only between parts; no odd cycles. [More](modules/04-graph-theory/basics.en.md)
+
+## Chromatic number
+
+<!-- match: хроматическое число, хроматического числа, chromatic number, раскраска графа, graph coloring -->
+
+The smallest number of colors in a proper vertex coloring of a graph. [More](modules/04-graph-theory/basics.en.md)
+
+## Planar graph
+
+<!-- match: планарный граф, планарного графа, планарные графы, planar graph -->
+
+A graph that can be drawn in the plane without crossing edges. [More](modules/04-graph-theory/basics.en.md)
+
+## Cayley's formula
+
+<!-- match: формула Кэли, формулы Кэли, cayley's formula, cayley formula -->
+
+The number of labeled trees on n vertices is n^(n−2). [More](modules/04-graph-theory/basics.en.md)

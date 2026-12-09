@@ -76,4 +76,4 @@ print(distances("A"))
 
 - Prerequisites: [03 · Stacks, queues and hash tables](../03-stacks-queues-hash-tables/overview.en.md), [04 · Recursion](../04-recursion-and-binary-search/overview.en.md)
 - Next: [09 · Shortest paths and spanning trees](../09-shortest-paths-and-mst/overview.en.md)
-- Graph mathematics: [theory of computation](../../../theory-of-computation/overview.en.md)
+- Graph mathematics: [graph theory](../../../theory-of-computation/modules/04-graph-theory/overview.en.md)

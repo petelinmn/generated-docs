@@ -76,4 +76,4 @@ print(distances("A"))
 
 - Пререквизиты: [03 · Стеки, очереди и хеш-таблицы](../03-stacks-queues-hash-tables/overview.ru.md), [04 · Рекурсия](../04-recursion-and-binary-search/overview.ru.md)
 - Дальше: [09 · Кратчайшие пути и остовные деревья](../09-shortest-paths-and-mst/overview.ru.md)
-- Математика графов: [теория вычислений](../../../theory-of-computation/overview.ru.md)
+- Математика графов: [теория графов](../../../theory-of-computation/modules/04-graph-theory/overview.ru.md)
