@@ -176,7 +176,7 @@ The most common codes:
 | 500 | Internal Server Error | server error |
 | 503 | Service Unavailable | the server is temporarily unavailable |
 
-The `Basic` scheme in the example merely encodes the `login:password` pair in base64 — it is not encryption, so without TLS such a header can be read by any observer on the path.
+The `Basic` scheme in the example merely encodes the `login:password` pair in base64 — it is not encryption, so without [TLS](../06-tls/overview.en.md) such a header can be read by any observer on the path.
 
 ## Headers
 

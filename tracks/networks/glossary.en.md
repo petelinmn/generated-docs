@@ -220,3 +220,39 @@ A "fingerprint" of a resource version; together with `If-None-Match` it lets the
 <!-- match: CORS, preflight -->
 
 The mechanism by which a server lets a browser read a response for a page from another origin; complex requests are preceded by an `OPTIONS` request (preflight). [More](modules/05-http/advanced.en.md)
+
+## TLS
+
+<!-- match: TLS, HTTPS -->
+
+A secure-channel protocol over TCP: encryption, integrity and server authentication by certificate. [More](modules/06-tls/basics.en.md)
+
+## Certificate authority
+
+<!-- match: certificate authority, certificate authorities, ~CA, certificate, certificates -->
+
+An organization that signs certificates; clients trust a chain leading to a root in their store. [More](modules/06-tls/basics.en.md)
+
+## SNI
+
+<!-- match: SNI -->
+
+A TLS extension: the client announces the host name in the clear so a server at one address picks the right certificate. [More](modules/06-tls/advanced.en.md)
+
+## ALPN
+
+<!-- match: ALPN -->
+
+A TLS extension in which client and server agree on the application protocol (`h2`, `http/1.1`). [More](modules/06-tls/advanced.en.md)
+
+## mTLS
+
+<!-- match: mTLS -->
+
+Mutual TLS: a certificate is required from the client as well as from the server. [More](modules/06-tls/advanced.en.md)
+
+## Forward secrecy
+
+<!-- match: forward secrecy -->
+
+The property that stealing the server's long-term key does not reveal previously recorded sessions, because session keys are ephemeral. [More](modules/06-tls/expert.en.md)

@@ -67,5 +67,5 @@ gaierror
 ## Связанные материалы
 
 - Пререквизиты: [IP и маршрутизация](../02-ip-and-routing/overview.ru.md), [TCP и UDP](../03-tcp-and-udp/overview.ru.md)
-- Дальше: [HTTP](../05-http/overview.ru.md) и TLS (см. дорожную карту [трека](../../overview.ru.md))
+- Дальше: [HTTP](../05-http/overview.ru.md) и [TLS](../06-tls/overview.ru.md) (см. дорожную карту [трека](../../overview.ru.md))
 - В других треках: [Linux](../../../linux/overview.ru.md), [Kubernetes](../../../kubernetes/overview.ru.md) (DNS кластера), [system design](../../../system-design/overview.ru.md)
