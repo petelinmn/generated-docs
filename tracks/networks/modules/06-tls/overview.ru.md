@@ -61,6 +61,6 @@ Application Data (зашифровано)                                  ↔
 ## Связанные материалы
 
 - Пререквизиты: [TCP и UDP](../03-tcp-and-udp/overview.ru.md), [HTTP](../05-http/overview.ru.md)
-- Дальше: [HTTP/2, HTTP/3 и QUIC](../07-http2-http3/overview.ru.md)
+- Дальше: [HTTP/2, HTTP/3 и QUIC](../07-http2-http3/overview.ru.md); [балансировка, прокси и CDN](../11-load-balancing-and-cdn/overview.ru.md)
 - Теория TLS и PKI глубже: [криптография, модуль 09 · TLS](../../../cryptography/modules/09-tls/overview.ru.md)
 - В других треках: [криптография](../../../cryptography/overview.ru.md) (симметричное и асимметричное шифрование, подписи), [Linux](../../../linux/overview.ru.md), [Kubernetes](../../../kubernetes/overview.ru.md)

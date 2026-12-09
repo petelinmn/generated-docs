@@ -75,5 +75,5 @@ window 625000 B ->  100.0 Mbit/s
 ## Связанные материалы
 
 - Пререквизиты: [TCP и UDP](../03-tcp-and-udp/overview.ru.md), [HTTP/2 и HTTP/3](../07-http2-http3/overview.ru.md), [программирование сокетов](../08-sockets/overview.ru.md)
-- Дальше: остальные модули [дорожной карты](../../overview.ru.md)
+- Дальше: [балансировка, прокси и CDN](../11-load-balancing-and-cdn/overview.ru.md) и остальные модули [дорожной карты](../../overview.ru.md)
 - В других треках: [операционные системы](../../../operating-systems/overview.ru.md), [Linux](../../../linux/overview.ru.md)

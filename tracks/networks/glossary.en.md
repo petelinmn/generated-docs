@@ -364,3 +364,39 @@ Delay growth caused by network buffers that are too large: no losses, but packet
 <!-- match: BBR, CUBIC -->
 
 Congestion control algorithms: CUBIC grows with a cubic function after a loss, BBR estimates bandwidth and RTT and does not wait for losses. [More](modules/10-congestion-control/advanced.en.md)
+
+## Load balancer
+
+<!-- match: load balancer, load balancing, balancer, balancers -->
+
+A server or service that accepts connections and distributes them across a group of servers while checking their health. It can be L4 (per connection) or L7 (per HTTP request). [More](modules/11-load-balancing-and-cdn/basics.en.md)
+
+## Reverse proxy
+
+<!-- match: reverse proxy, reverse proxies -->
+
+A proxy in front of application servers: the client talks to it and the backends are hidden. It terminates TLS, caches, compresses and balances. [More](modules/11-load-balancing-and-cdn/advanced.en.md)
+
+## Consistent hashing
+
+<!-- match: consistent hashing, consistent hash -->
+
+Placing servers and keys on a ring: when the pool changes only about `1/N` of the keys move, unlike `hash mod N`. [More](modules/11-load-balancing-and-cdn/advanced.en.md)
+
+## CDN
+
+<!-- match: CDN, hit ratio, edge -->
+
+A network of edge nodes caching responses close to users. The main metric is the cache hit ratio. [More](modules/11-load-balancing-and-cdn/advanced.en.md)
+
+## Anycast
+
+<!-- match: anycast -->
+
+One IP address is announced from many places, and routing sends the client to the nearest one by path. [More](modules/11-load-balancing-and-cdn/advanced.en.md)
+
+## X-Forwarded-For
+
+<!-- match: X-Forwarded-For, Forwarded -->
+
+A header with the chain of client and proxy addresses. The client can forge the left entries, so only those added by your own proxies can be trusted. [More](modules/11-load-balancing-and-cdn/expert.en.md)

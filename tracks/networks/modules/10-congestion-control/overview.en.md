@@ -75,5 +75,5 @@ window 625000 B ->  100.0 Mbit/s
 ## Related materials
 
 - Prerequisites: [TCP and UDP](../03-tcp-and-udp/overview.en.md), [HTTP/2 and HTTP/3](../07-http2-http3/overview.en.md), [socket programming](../08-sockets/overview.en.md)
-- Next: the other modules of the [track](../../overview.en.md) roadmap
+- Next: [load balancing, proxies and CDN](../11-load-balancing-and-cdn/overview.en.md) and the other modules of the [track](../../overview.en.md) roadmap
 - In other tracks: [operating systems](../../../operating-systems/overview.en.md), [Linux](../../../linux/overview.en.md)
