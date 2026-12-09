@@ -22,6 +22,8 @@ Discrete mathematics gives the language for stating and proving properties of pr
 
 **Prerequisites:** school mathematics.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
