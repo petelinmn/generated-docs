@@ -20,6 +20,8 @@ updated: 2026-12-01
 
 System design is the skill of turning requirements ("a messenger for 10 million users") into the structure of a system: which components are needed, how they talk, where data lives, what happens on failure and what it costs. There is no single right answer: there are trade-offs, and you need to name them and back them with numbers. Every idea in this track is shown in C#/.NET code that you can run and check with tests. The structure of code *inside* one application is covered separately: [C#: application architecture](../csharp/modules/21-architecture/overview.en.md).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

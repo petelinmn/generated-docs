@@ -22,6 +22,8 @@ Software design is the skill of arranging code so that it is cheap to change: pr
 
 **Prerequisites:** OOP at the level of classes, interfaces and inheritance; see [OOP basics in C#](../csharp/modules/04-oop-basics/overview.en.md) or the [Python track](../python/overview.en.md).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

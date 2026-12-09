@@ -22,6 +22,8 @@ A cloud platform provides compute, storage, networking and ready-made services o
 
 **Prerequisites:** basic networking, a Linux command line and one programming language; the [Docker](../docker/overview.en.md) and [C#](../csharp/overview.en.md) tracks help.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

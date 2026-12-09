@@ -22,6 +22,8 @@ An operating system shares the processor, memory and devices between programs an
 
 **Prerequisites:** basic programming; the first modules of [computer architecture](../computer-architecture/overview.en.md) help.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
