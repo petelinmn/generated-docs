@@ -24,6 +24,8 @@ The track's main interfaces are the Messages API, tool use, structured outputs a
 
 **Prerequisites:** basic programming and HTTP fundamentals; the [Python track](../python/overview.en.md) is sufficient for SDK examples.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

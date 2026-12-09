@@ -22,6 +22,8 @@ Large language models (LLMs) are neural networks based on the transformer archit
 
 **Prerequisites:** modules 01–08 of the [Python track](../python/overview.en.md).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
