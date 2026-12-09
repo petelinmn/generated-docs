@@ -60,5 +60,5 @@ HTTP/2:    stream 1: GET /a ─┐
 ## Связанные материалы
 
 - Пререквизиты: [HTTP](../05-http/overview.ru.md), [TLS и сертификаты](../06-tls/overview.ru.md), [TCP и UDP](../03-tcp-and-udp/overview.ru.md)
-- Дальше: [программирование сокетов](../../overview.ru.md) и остальные модули дорожной карты
+- Дальше: [программирование сокетов](../08-sockets/overview.ru.md), [обмен в реальном времени и RPC](../09-realtime-and-rpc/overview.ru.md) и остальные модули дорожной карты
 - В других треках: [system design](../../../system-design/overview.ru.md)

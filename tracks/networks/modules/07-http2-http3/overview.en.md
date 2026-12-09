@@ -60,5 +60,5 @@ Working examples with frames, header compression and a blocking model are in the
 ## Related materials
 
 - Prerequisites: [HTTP](../05-http/overview.en.md), [TLS and certificates](../06-tls/overview.en.md), [TCP and UDP](../03-tcp-and-udp/overview.en.md)
-- Next: [socket programming](../../overview.en.md) and the other modules of the roadmap
+- Next: [socket programming](../08-sockets/overview.en.md), [real-time communication and RPC](../09-realtime-and-rpc/overview.en.md) and the other modules of the roadmap
 - In other tracks: [system design](../../../system-design/overview.en.md)

@@ -280,3 +280,87 @@ A UDP-based transport with built-in TLS 1.3, independent streams and connection 
 <!-- match: head-of-line blocking, head-of-line -->
 
 A delay of all data because of one lost or slow item ahead. In TCP it affects all HTTP/2 streams. [More](modules/07-http2-http3/advanced.en.md)
+
+## Framing
+
+<!-- match: framing, framed -->
+
+A way to mark message boundaries in a byte stream: a length prefix, a delimiter or a fixed size. [More](modules/08-sockets/advanced.en.md)
+
+## Half-close
+
+<!-- match: half-close, half-closed, half close, `shutdown` -->
+
+`shutdown(SHUT_WR)`: the peer receives the end of the stream, while the side that closed can still read. [More](modules/08-sockets/basics.en.md)
+
+## epoll
+
+<!-- match: epoll, kqueue, IOCP -->
+
+A kernel mechanism for waiting on events across many descriptors: the set lives in the kernel, so the cost of waiting does not grow linearly with the number of connections. [More](modules/08-sockets/expert.en.md)
+
+## WebSocket
+
+<!-- match: WebSocket, WebSockets, `wss` -->
+
+A two-way channel over one TCP connection: it starts with an HTTP `Upgrade` request, then the exchange goes in frames. [More](modules/09-realtime-and-rpc/basics.en.md)
+
+## SSE
+
+<!-- match: SSE, Server-Sent Events, EventSource, `text/event-stream` -->
+
+A one-way text event stream from server to client over plain HTTP with automatic reconnection and `Last-Event-ID`. [More](modules/09-realtime-and-rpc/basics.en.md)
+
+## RPC
+
+<!-- match: RPC, gRPC -->
+
+Calling a function on another machine as if it were local; gRPC is RPC over HTTP/2 with Protocol Buffers messages, deadlines and status codes. [More](modules/09-realtime-and-rpc/advanced.en.md)
+
+## Varint
+
+<!-- match: varint, Protocol Buffers, protobuf -->
+
+A variable-length integer: 7 bits of data per byte, the high bit marks continuation. The basis of Protocol Buffers encoding. [More](modules/09-realtime-and-rpc/advanced.en.md)
+
+## Long polling
+
+<!-- match: long polling, long-polling -->
+
+A request the server holds open until data appears; after the reply the client immediately sends the next one. [More](modules/09-realtime-and-rpc/basics.en.md)
+
+## Congestion window
+
+<!-- match: congestion window, cwnd -->
+
+The sender's estimate of how many bytes may be in flight without acknowledgment; not transmitted over the network. [More](modules/10-congestion-control/basics.en.md)
+
+## BDP
+
+<!-- match: BDP, bandwidth-delay product -->
+
+Bandwidth times RTT: how many bytes must be in flight to fill a link. [More](modules/10-congestion-control/basics.en.md)
+
+## Slow start
+
+<!-- match: slow start -->
+
+The initial phase: the window doubles every RTT until a loss or the threshold `ssthresh`. [More](modules/10-congestion-control/basics.en.md)
+
+## AIMD
+
+<!-- match: AIMD -->
+
+Additive increase, multiplicative decrease: +1 segment per RTT, halved on a loss; gives a fair split of a link. [More](modules/10-congestion-control/basics.en.md)
+
+## Bufferbloat
+
+<!-- match: bufferbloat -->
+
+Delay growth caused by network buffers that are too large: no losses, but packets wait long in the queue. [More](modules/10-congestion-control/advanced.en.md)
+
+## BBR
+
+<!-- match: BBR, CUBIC -->
+
+Congestion control algorithms: CUBIC grows with a cubic function after a loss, BBR estimates bandwidth and RTT and does not wait for losses. [More](modules/10-congestion-control/advanced.en.md)
