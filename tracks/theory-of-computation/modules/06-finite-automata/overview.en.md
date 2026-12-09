@@ -75,3 +75,4 @@ print([w for w in ("", "0", "11", "110", "111", "1001") if d3.accepts(w)])
 
 - Prerequisites: [01 · Logic and proofs](../01-logic-and-proofs/overview.en.md), [02 · Sets, relations, functions](../02-sets-relations-functions/overview.en.md). Next: [07 · Context-free languages](../07-context-free-languages/overview.en.md).
 - Applications: [algorithms: strings](../../../algorithms/modules/13-string-algorithms/overview.en.md) (substring search — the Aho–Corasick automaton), [JavaScript: regular expressions](../../../javascript/modules/08-strings-numbers-dates-regex/overview.en.md), [compilers](../../../compilers/overview.en.md) (the lexer).
+- Application: [lexical analysis](../../../compilers/modules/02-lexing/overview.en.md) — automata and regular expressions in a lexer

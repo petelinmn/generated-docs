@@ -22,6 +22,8 @@ A compiler translates a program from one language into another, an interpreter r
 
 **Prerequisites:** confident programming and recursion; [algorithms](../algorithms/overview.en.md) help.
 
+Unfamiliar terms are explained in the [glossary](glossary.en.md): on the site they are highlighted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

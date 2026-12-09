@@ -67,5 +67,5 @@ True False
 ## Связанные материалы
 
 - Пререквизит: [Уровни и модели](../01-layers-and-model/overview.ru.md)
-- Дальше: [TCP и UDP](../03-tcp-and-udp/overview.ru.md)
+- Дальше: [TCP и UDP](../03-tcp-and-udp/overview.ru.md); [диагностика и сетевая безопасность](../12-troubleshooting-and-security/overview.ru.md)
 - В других треках: [Linux](../../../linux/overview.ru.md), [Kubernetes](../../../kubernetes/overview.ru.md) (сеть кластера), [system design](../../../system-design/overview.ru.md)

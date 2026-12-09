@@ -75,3 +75,4 @@ print([w for w in ("", "0", "11", "110", "111", "1001") if d3.accepts(w)])
 
 - Пререквизиты: [01 · Логика и доказательства](../01-logic-and-proofs/overview.ru.md), [02 · Множества, отношения, функции](../02-sets-relations-functions/overview.ru.md). Дальше: [07 · Контекстно-свободные языки](../07-context-free-languages/overview.ru.md).
 - Применение: [алгоритмы: строки](../../../algorithms/modules/13-string-algorithms/overview.ru.md) (поиск подстроки — автомат Ахо — Корасик), [JavaScript: регулярные выражения](../../../javascript/modules/08-strings-numbers-dates-regex/overview.ru.md), [компиляторы](../../../compilers/overview.ru.md) (лексер).
+- Применение: [лексический анализ](../../../compilers/modules/02-lexing/overview.ru.md) — автоматы и регулярные выражения в лексере

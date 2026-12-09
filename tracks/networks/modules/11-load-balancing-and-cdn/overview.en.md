@@ -90,5 +90,5 @@ True True
 ## Related materials
 
 - Prerequisites: [HTTP](../05-http/overview.en.md), [TLS](../06-tls/overview.en.md), [DNS](../04-dns/overview.en.md), [socket programming](../08-sockets/overview.en.md)
-- Next: troubleshooting and network security (see the [track roadmap](../../overview.en.md))
+- Next: [troubleshooting and network security](../12-troubleshooting-and-security/overview.en.md) (see the [track roadmap](../../overview.en.md))
 - In other tracks: [scalability and load balancing](../../../system-design/modules/02-scalability-and-load-balancing/overview.en.md), [caching](../../../system-design/modules/03-caching/overview.en.md), [Kubernetes: Service](../../../kubernetes/modules/06-services/overview.en.md) and [Ingress](../../../kubernetes/modules/09-ingress-and-gateway-api/overview.en.md)

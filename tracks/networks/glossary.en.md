@@ -400,3 +400,33 @@ One IP address is announced from many places, and routing sends the client to th
 <!-- match: X-Forwarded-For, Forwarded -->
 
 A header with the chain of client and proxy addresses. The client can forge the left entries, so only those added by your own proxies can be trusted. [More](modules/11-load-balancing-and-cdn/expert.en.md)
+
+## Traceroute
+
+<!-- match: traceroute, tracert, mtr -->
+
+A utility that sends packets with a growing TTL and finds the routers on the path from ICMP "time exceeded" messages. [More](modules/12-troubleshooting-and-security/basics.en.md)
+
+## Firewall
+
+<!-- match: firewall, firewalls, stateful -->
+
+A packet filter driven by rules: the first matching rule fires, and denying by default is preferable. A stateful firewall lets in replies to outgoing requests. [More](modules/12-troubleshooting-and-security/basics.en.md)
+
+## VPN
+
+<!-- match: VPN -->
+
+A protected tunnel across an untrusted network: packets are encrypted and encapsulated in other packets, which lowers the effective MTU. [More](modules/12-troubleshooting-and-security/advanced.en.md)
+
+## SYN cookies
+
+<!-- match: SYN cookies, SYN flood -->
+
+A defence against SYN flood: the server's initial number is computed from addresses, ports and a secret, and no half-open connection state is stored. [More](modules/12-troubleshooting-and-security/advanced.en.md)
+
+## Token bucket
+
+<!-- match: token bucket, rate limiting -->
+
+A rate-limiting algorithm: tokens accumulate at a constant rate up to a limit and a request takes a token. It allows bursts and limits the average rate. [More](modules/12-troubleshooting-and-security/advanced.en.md)

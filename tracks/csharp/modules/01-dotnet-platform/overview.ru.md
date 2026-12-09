@@ -78,3 +78,4 @@ Hello, Alice! Running HelloFileApp on .NET 11
 - Аналог в Python: [Упаковка и публикация](../../../python/modules/16-packaging/overview.ru.md)
 - [Пакеты и модули Go](../../../golang/modules/06-packages-and-modules/overview.ru.md)
 - [Основы Rust и Cargo](../../../rust/modules/01-basics-and-cargo/overview.ru.md)
+- В других треках: [конвейер компилятора и интерпретаторы](../../../compilers/modules/01-pipeline-and-interpreters/overview.ru.md) — IL, JIT и AOT на общем фоне

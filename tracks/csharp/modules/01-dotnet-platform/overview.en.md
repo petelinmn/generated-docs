@@ -78,3 +78,4 @@ Hello, Alice! Running HelloFileApp on .NET 11
 - Python analogue: [Packaging and publishing](../../../python/modules/16-packaging/overview.en.md)
 - [Go packages and modules](../../../golang/modules/06-packages-and-modules/overview.en.md)
 - [Rust basics and Cargo](../../../rust/modules/01-basics-and-cargo/overview.en.md)
+- In other tracks: [the compiler pipeline and interpreters](../../../compilers/modules/01-pipeline-and-interpreters/overview.en.md) — IL, JIT and AOT in a broader context

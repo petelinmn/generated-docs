@@ -90,5 +90,5 @@ True True
 ## Связанные материалы
 
 - Пререквизиты: [HTTP](../05-http/overview.ru.md), [TLS](../06-tls/overview.ru.md), [DNS](../04-dns/overview.ru.md), [программирование сокетов](../08-sockets/overview.ru.md)
-- Дальше: диагностика и сетевая безопасность (см. [дорожную карту трека](../../overview.ru.md))
+- Дальше: [диагностика и сетевая безопасность](../12-troubleshooting-and-security/overview.ru.md) (см. [дорожную карту трека](../../overview.ru.md))
 - В других треках: [масштабируемость и балансировка](../../../system-design/modules/02-scalability-and-load-balancing/overview.ru.md), [кэширование](../../../system-design/modules/03-caching/overview.ru.md), [Kubernetes: Service](../../../kubernetes/modules/06-services/overview.ru.md) и [Ingress](../../../kubernetes/modules/09-ingress-and-gateway-api/overview.ru.md)

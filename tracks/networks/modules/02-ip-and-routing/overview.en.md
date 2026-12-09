@@ -67,5 +67,5 @@ True False
 ## Related materials
 
 - Prerequisite: [Layers and models](../01-layers-and-model/overview.en.md)
-- Next: [TCP and UDP](../03-tcp-and-udp/overview.en.md)
+- Next: [TCP and UDP](../03-tcp-and-udp/overview.en.md); [troubleshooting and network security](../12-troubleshooting-and-security/overview.en.md)
 - In other tracks: [Linux](../../../linux/overview.en.md), [Kubernetes](../../../kubernetes/overview.en.md) (cluster networking), [system design](../../../system-design/overview.en.md)

@@ -82,5 +82,5 @@ b'HELLO TCP'
 ## Связанные материалы
 
 - Пререквизиты: [Уровни и модели](../01-layers-and-model/overview.ru.md), [IP и маршрутизация](../02-ip-and-routing/overview.ru.md)
-- Дальше: [DNS](../04-dns/overview.ru.md); [HTTP](../05-http/overview.ru.md), [программирование сокетов](../08-sockets/overview.ru.md) и [управление перегрузкой](../10-congestion-control/overview.ru.md) (в дорожной карте [трека](../../overview.ru.md))
+- Дальше: [DNS](../04-dns/overview.ru.md); [HTTP](../05-http/overview.ru.md), [программирование сокетов](../08-sockets/overview.ru.md) и [управление перегрузкой](../10-congestion-control/overview.ru.md) (в дорожной карте [трека](../../overview.ru.md)); [диагностика и сетевая безопасность](../12-troubleshooting-and-security/overview.ru.md)
 - В других треках: [операционные системы](../../../operating-systems/overview.ru.md), [Linux](../../../linux/overview.ru.md), [Python](../../../python/overview.ru.md)
