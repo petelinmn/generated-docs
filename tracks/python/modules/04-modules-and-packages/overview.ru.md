@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 04-modules-and-packages
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [modules,packages,import-system,python-m,src-layout,uv,circular-imports,lazy-imports]
 versions: "Python 3.12+ (examples: 3.15), uv 0.13"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Модули и пакеты
@@ -74,8 +74,8 @@ hello-python-world
 | [2. Продвинутая теория](advanced.ru.md) | относительные импорты, `__all__`, src-раскладка и uv, точки входа, циклические импорты, namespace-пакеты |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 04-modules-and-packages level 5` |
-| 6. Тесты | пока не создан — `/learn python 04-modules-and-packages level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

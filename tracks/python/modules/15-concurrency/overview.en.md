@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 15-concurrency
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [threads,multiprocessing,gil,concurrency,parallelism,thread-safety]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Threads and processes
@@ -71,8 +71,8 @@ print(results, f"{time.perf_counter() - start:.1f}s")     # ~0.3, not 1.5
 | [2. Advanced theory](advanced.en.md) | races and Lock, queues, Event, thread-local, map and chunksize, errors and timeouts in pools, sharing data between processes |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 15-concurrency level 5` |
-| 6. Tests | not created yet — `/learn python 15-concurrency level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

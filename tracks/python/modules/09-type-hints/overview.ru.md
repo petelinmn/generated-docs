@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 09-type-hints
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [type-hints,static-typing,mypy,generics,protocols,typing]
 versions: "Python 3.12+ (examples: 3.15), mypy 2.4"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Аннотации типов
@@ -69,8 +69,8 @@ Found 1 error in 1 file (checked 1 source file)
 | [2. Продвинутая теория](advanced.ru.md) | TypeVar и синтаксис обобщений 3.12, Protocol, TypedDict, Literal, Callable, overload, cast, TypeGuard |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 09-type-hints level 5` |
-| 6. Тесты | пока не создан — `/learn python 09-type-hints level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 02-types-and-data-structures
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [types, numbers, strings, list, tuple, dict, set, mutability, references]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Типы и структуры данных
@@ -68,8 +68,8 @@ list
 | [2. Продвинутая теория](advanced.ru.md) | изменяемость, копирование, идентичность, сравнения и представление данных |
 | [3. Экспертная теория](expert.ru.md) | справочник типов, внутренняя модель объектов, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn python 02-types-and-data-structures level 5` |
-| 6. Тесты | ещё не создан — `/learn python 02-types-and-data-structures level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: typer
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [typer,cli,command-line]
 versions: "Typer 0.29, Python 3.15"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Typer
@@ -95,8 +95,8 @@ Try 'app.py --help' for help.
 | [2. Продвинутая теория](advanced.ru.md) | подкоманды, `Annotated` с `Argument`/`Option`, перечисления и пути, проверки, общий контекст, подсказки, тесты с `CliRunner` |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python typer level 5` |
-| 6. Тесты | пока не создан — `/learn python typer level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

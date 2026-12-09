@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 18-performance
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [performance,profiling,benchmarking,tracemalloc,numpy,jit]
 versions: "Python 3.15 (sampling profiler, JIT); most of it 3.11+"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Performance
@@ -66,8 +66,8 @@ set lookup faster than list: True
 | [2. Advanced theory](advanced.en.md) | memory and `tracemalloc`, the sampling profiler, import time, NumPy and vectorization, typical speedups |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 18-performance level 5` |
-| 6. Tests | not created yet — `/learn python 18-performance level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

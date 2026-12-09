@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 11-files-and-io
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [files,io,pathlib,json,csv,encoding,serialization]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Файлы и ввод-вывод
@@ -74,8 +74,8 @@ True 8081
 | [2. Продвинутая теория](advanced.ru.md) | бинарные файлы, буферизация, io.StringIO/BytesIO, tempfile, shutil, атомарная запись, TOML, большие файлы |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 11-files-and-io level 5` |
-| 6. Тесты | пока не создан — `/learn python 11-files-and-io level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 02-types-and-data-structures
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [types, numbers, strings, list, tuple, dict, set, mutability, references]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Types and data structures
@@ -68,8 +68,8 @@ list
 | [2. Advanced](advanced.en.md) | mutability, copying, identity, comparisons, representation |
 | [3. Expert](expert.en.md) | type reference, object model internals, traps, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn python 02-types-and-data-structures level 5` |
-| 6. Tests | not generated yet — `/learn python 02-types-and-data-structures level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

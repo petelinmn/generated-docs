@@ -98,5 +98,5 @@ print(check(program))
 ## Связанные материалы
 
 - Пререквизиты: [синтаксический анализ](../03-parsing/overview.ru.md), [интерпретатор по дереву](../04-tree-walking-interpreter/overview.ru.md)
-- Дальше: [промежуточное представление](../07-intermediate-representation/overview.ru.md)
+- Дальше: [байт-код и виртуальная машина](../06-bytecode-and-vm/overview.ru.md), [промежуточное представление](../07-intermediate-representation/overview.ru.md)
 - В других треках: [система типов C#](../../../csharp/overview.ru.md)

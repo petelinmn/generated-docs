@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 14-asyncio
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [asyncio,async-await,event-loop,coroutine,concurrency,structured-concurrency]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Asyncio
@@ -77,8 +77,8 @@ elapsed ≈ 0.3s
 | [2. Advanced theory](advanced.en.md) | TaskGroup, timeouts, cancellation, Semaphore, Queue, to_thread, async iterators and context managers, as_completed |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 14-asyncio level 5` |
-| 6. Tests | not created yet — `/learn python 14-asyncio level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

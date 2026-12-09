@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 10-decorators-and-closures
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [decorators,closures,scopes,higher-order-functions,functools]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Декораторы и замыкания
@@ -80,8 +80,8 @@ greet("Ann", punctuation="?")
 | [2. Продвинутая теория](advanced.ru.md) | декораторы с параметрами, декораторы классов, класс как декоратор, стек декораторов, типизация, async |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 10-decorators-and-closures level 5` |
-| 6. Тесты | пока не создан — `/learn python 10-decorators-and-closures level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 17-data-model-internals
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [data-model,descriptors,slots,metaclasses,garbage-collection,reference-counting,weakref]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Модель данных и внутренности
@@ -93,8 +93,8 @@ Positive
 | [2. Продвинутая теория](advanced.ru.md) | дескрипторы и `__set_name__`, `__slots__`, `__getattribute__`, слабые ссылки, циклы и `gc` |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 17-data-model-internals level 5` |
-| 6. Тесты | пока не создан — `/learn python 17-data-model-internals level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

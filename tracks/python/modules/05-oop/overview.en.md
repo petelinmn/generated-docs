@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 05-oop
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [oop,classes,inheritance,mro,dunder-methods,dataclasses,abc,enum,composition]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # OOP
@@ -83,8 +83,8 @@ True 6.0
 | [2. Advanced theory](advanced.en.md) | dunder methods, comparison and hashing, MRO and mixins, abstract classes, dataclasses in depth, composition, Enum |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 05-oop level 5` |
-| 6. Tests | not created yet — `/learn python 05-oop level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

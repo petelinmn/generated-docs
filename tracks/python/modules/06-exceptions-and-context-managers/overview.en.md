@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 06-exceptions-and-context-managers
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [exceptions,error-handling,exception-chaining,exception-groups,context-managers,contextlib]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Exceptions and context managers
@@ -79,8 +79,8 @@ abc -> -1
 | [2. Advanced theory](advanced.en.md) | exception chaining, add_note, ExceptionGroup and except*, custom context managers, contextlib |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 06-exceptions-and-context-managers level 5` |
-| 6. Tests | not created yet — `/learn python 06-exceptions-and-context-managers level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

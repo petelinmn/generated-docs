@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 19-web-fastapi
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [fastapi,web-api,pydantic,dependency-injection,openapi,asgi]
 versions: "FastAPI 0.165, Pydantic 2.14, Python 3.15"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Веб на FastAPI
@@ -73,8 +73,8 @@ print(client.get("/hello/Ann?excited=true").json())
 | [2. Продвинутая теория](advanced.ru.md) | зависимости, `async def` и `def`, APIRouter, lifespan, middleware, фоновые задачи, тесты и подмена зависимостей |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 19-web-fastapi level 5` |
-| 6. Тесты | пока не создан — `/learn python 19-web-fastapi level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

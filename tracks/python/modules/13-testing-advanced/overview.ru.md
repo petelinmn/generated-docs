@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 13-testing-advanced
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [testing,mocking,test-doubles,property-based-testing,hypothesis,integration-testing]
 versions: "Python 3.12+ (examples: 3.15), pytest 9.2, Hypothesis 6.170"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Продвинутое тестирование
@@ -71,8 +71,8 @@ True
 | [2. Продвинутая теория](advanced.ru.md) | autospec, AsyncMock, patch.object/patch.dict, фейки вместо моков, стратегии Hypothesis, интеграционные тесты, время и HTTP |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 13-testing-advanced level 5` |
-| 6. Тесты | пока не создан — `/learn python 13-testing-advanced level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

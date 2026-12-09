@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: httpx
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [httpx,http-client,async-await,testing]
 versions: "httpx 0.29, httpx2 2.18, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # httpx
@@ -92,8 +92,8 @@ https://api.example.com/search?q=python&page=2 {'q': 'python', 'page': '2'}
 | [2. Advanced theory](advanced.en.md) | the async client, concurrent requests with a limit, streaming, event hooks, authentication, tests with `MockTransport` |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python httpx level 5` |
-| 6. Tests | not created yet — `/learn python httpx level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

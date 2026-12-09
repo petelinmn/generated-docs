@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: async-scraper
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [web-scraping,asyncio,httpx,semaphore,retries,crawler]
 versions: "Python 3.15, httpx 0.29, beautifulsoup4 4.15, tenacity 9.2.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Асинхронный скрейпер
@@ -82,8 +82,8 @@ asyncio.run(main())
 | [2. Продвинутая теория](advanced.ru.md) | ограничение параллелизма `Semaphore`, повторы `tenacity`, тайм-ауты, обработка ошибок, вежливость к серверу |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python async-scraper level 5` |
-| 6. Тесты | пока не создан — `/learn python async-scraper level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

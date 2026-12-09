@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 19-web-fastapi
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [fastapi,web-api,pydantic,dependency-injection,openapi,asgi]
 versions: "FastAPI 0.165, Pydantic 2.14, Python 3.15"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Web with FastAPI
@@ -73,8 +73,8 @@ print(client.get("/hello/Ann?excited=true").json())
 | [2. Advanced theory](advanced.en.md) | dependencies, `async def` and `def`, APIRouter, lifespan, middleware, background tasks, tests and dependency overrides |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 19-web-fastapi level 5` |
-| 6. Tests | not created yet — `/learn python 19-web-fastapi level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

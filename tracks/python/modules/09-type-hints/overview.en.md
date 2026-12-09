@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 09-type-hints
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [type-hints,static-typing,mypy,generics,protocols,typing]
 versions: "Python 3.12+ (examples: 3.15), mypy 2.4"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Type hints
@@ -69,8 +69,8 @@ Found 1 error in 1 file (checked 1 source file)
 | [2. Advanced theory](advanced.en.md) | TypeVar and the 3.12 generics syntax, Protocol, TypedDict, Literal, Callable, overload, cast, TypeGuard |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 09-type-hints level 5` |
-| 6. Tests | not created yet — `/learn python 09-type-hints level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

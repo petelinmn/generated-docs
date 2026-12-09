@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 05-oop
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [oop,classes,inheritance,mro,dunder-methods,dataclasses,abc,enum,composition]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # ООП
@@ -83,8 +83,8 @@ True 6.0
 | [2. Продвинутая теория](advanced.ru.md) | dunder-методы, сравнение и хэширование, MRO и миксины, абстрактные классы, dataclasses в деталях, композиция, Enum |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 05-oop level 5` |
-| 6. Тесты | пока не создан — `/learn python 05-oop level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

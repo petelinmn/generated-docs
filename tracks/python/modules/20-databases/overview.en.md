@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 20-databases
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [databases,sql,sqlite,sqlalchemy,orm,alembic,migrations,transactions]
 versions: "SQLAlchemy 2.1, Alembic 1.20, Python 3.15"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Databases
@@ -83,8 +83,8 @@ Bob
 | [2. Advanced theory](advanced.en.md) | relationships and loading (N+1), transactions and a session per request, Alembic migrations, async access, testing with a DB |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 20-databases level 5` |
-| 6. Tests | not created yet — `/learn python 20-databases level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

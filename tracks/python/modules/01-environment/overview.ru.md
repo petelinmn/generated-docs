@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 01-environment
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [python, interpreter, uv, virtual-environment, pyproject, repl, ruff]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-11-25
+updated: 2026-12-09
 ---
 
 # Окружение и инструменты
@@ -60,8 +60,8 @@ uv run python -c "import sys; print(sys.version.split()[0])"
 | [2. Продвинутая теория](advanced.ru.md) | пути модулей, выбор интерпретатора, зависимости, переменные окружения |
 | [3. Экспертная теория](expert.ru.md) | внутреннее устройство запуска, справочник и типичные подвохи |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn python 01-environment level 5` |
-| 6. Тесты | ещё не создан — `/learn python 01-environment level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

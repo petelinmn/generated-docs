@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: background-tasks
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [background-tasks,task-queue,fastapi,asyncio,idempotency,outbox]
 versions: "Python 3.15, FastAPI 0.165"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Фоновые задачи
@@ -80,8 +80,8 @@ print(log)
 | [2. Продвинутая теория](advanced.ru.md) | очередь с воркерами в lifespan, статус задачи (202 + опрос), повторы, переполнение очереди, корректная остановка, тесты |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python background-tasks level 5` |
-| 6. Тесты | пока не создан — `/learn python background-tasks level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 21-data-analysis
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [numpy,pandas,polars,dataframe,data-analysis,vectorization]
 versions: "NumPy 2.5, pandas 3.1, Polars 2.2, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Data analysis
@@ -77,8 +77,8 @@ south  book          1    2      12.00
 | [2. Advanced theory](advanced.en.md) | joins and pivot tables, missing values, dates and `resample`, method chaining, Polars lazy queries, file formats |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 21-data-analysis level 5` |
-| 6. Tests | not created yet — `/learn python 21-data-analysis level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

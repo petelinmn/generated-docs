@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 16-packaging
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [packaging,pyproject,wheel,uv,dependencies,pypi,semver]
 versions: "Python 3.12+, uv 0.13 (examples: Python 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Packaging and publishing
@@ -76,8 +76,8 @@ Successfully built dist\greet-0.1.0-py3-none-any.whl
 | [2. Advanced theory](advanced.en.md) | version specifiers, extras and dependency groups, the lock file, package data, versioning, publishing |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 16-packaging level 5` |
-| 6. Tests | not created yet — `/learn python 16-packaging level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

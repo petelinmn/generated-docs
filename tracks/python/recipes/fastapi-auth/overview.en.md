@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: fastapi-auth
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [authentication,authorization,jwt,oauth2,fastapi,password-hashing,refresh-token]
 versions: "Python 3.15, FastAPI 0.165, PyJWT 2.15.1, pwdlib 0.4.2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Authentication in FastAPI
@@ -78,8 +78,8 @@ garbage token : {'detail': 'invalid token'}
 | [2. Advanced theory](advanced.en.md) | roles, lifetime and claim validation (`iss`, `aud`, `exp`), refresh tokens, brute-force protection, tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python fastapi-auth level 5` |
-| 6. Tests | not created yet — `/learn python fastapi-auth level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

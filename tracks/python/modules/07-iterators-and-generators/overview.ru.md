@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 07-iterators-and-generators
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [iterators,generators,yield,lazy-evaluation,itertools,generator-expressions]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Итераторы и генераторы
@@ -75,8 +75,8 @@ generator
 | [2. Продвинутая теория](advanced.ru.md) | протокол итератора в своих классах, yield from, конвейеры, itertools, send/close, генераторы как контекст |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 07-iterators-and-generators level 5` |
-| 6. Тесты | пока не создан — `/learn python 07-iterators-and-generators level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

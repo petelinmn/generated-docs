@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 12-testing-pytest
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [testing,pytest,fixtures,parametrize,mocking,unit-testing]
 versions: "Python 3.12+ (examples: 3.15), pytest 9.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Testing with pytest
@@ -85,8 +85,8 @@ $ uv run pytest -q
 | [2. Advanced theory](advanced.en.md) | fixture scopes, conftest.py, yield fixtures, markers, monkeypatch, capsys, configuration, coverage |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 12-testing-pytest level 5` |
-| 6. Tests | not created yet — `/learn python 12-testing-pytest level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

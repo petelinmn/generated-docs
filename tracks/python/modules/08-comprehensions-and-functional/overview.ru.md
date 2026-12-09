@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 08-comprehensions-and-functional
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [comprehensions,functional-programming,lambda,functools,higher-order-functions,memoization]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Comprehensions и функциональный стиль
@@ -70,8 +70,8 @@ print(signs)
 | [2. Продвинутая теория](advanced.ru.md) | вложенные включения, моржовый оператор, functools (reduce, partial, cache), operator, функции высшего порядка |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 08-comprehensions-and-functional level 5` |
-| 6. Тесты | пока не создан — `/learn python 08-comprehensions-and-functional level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 21-data-analysis
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [numpy,pandas,polars,dataframe,data-analysis,vectorization]
 versions: "NumPy 2.5, pandas 3.1, Polars 2.2, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Анализ данных
@@ -77,8 +77,8 @@ south  book          1    2      12.00
 | [2. Продвинутая теория](advanced.ru.md) | соединения и сводные таблицы, пропуски, даты и `resample`, цепочки методов, ленивые запросы Polars, форматы файлов |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 21-data-analysis level 5` |
-| 6. Тесты | пока не создан — `/learn python 21-data-analysis level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

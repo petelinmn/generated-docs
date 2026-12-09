@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 04-modules-and-packages
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [modules,packages,import-system,python-m,src-layout,uv,circular-imports,lazy-imports]
 versions: "Python 3.12+ (examples: 3.15), uv 0.13"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Modules and packages
@@ -74,8 +74,8 @@ When `tools` is imported, the line with `slugify("Hello Python World")` does not
 | [2. Advanced theory](advanced.en.md) | relative imports, `__all__`, the src layout and uv, entry points, circular imports, namespace packages |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 04-modules-and-packages level 5` |
-| 6. Tests | not created yet — `/learn python 04-modules-and-packages level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

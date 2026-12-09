@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 17-data-model-internals
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [data-model,descriptors,slots,metaclasses,garbage-collection,reference-counting,weakref]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Data model and internals
@@ -93,8 +93,8 @@ Positive
 | [2. Advanced theory](advanced.en.md) | descriptors and `__set_name__`, `__slots__`, `__getattribute__`, weak references, cycles and `gc` |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 17-data-model-internals level 5` |
-| 6. Tests | not created yet — `/learn python 17-data-model-internals level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

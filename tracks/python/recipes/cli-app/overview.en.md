@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: cli-app
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [cli,typer,rich,entry-points,packaging]
 versions: "Python 3.15, Typer 0.29, Rich 15.0"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # A CLI application
@@ -123,8 +123,8 @@ $ python notes.py
 | [2. Advanced theory](advanced.en.md) | a package with an entry point, stdout and stderr, `--json`, config from the environment, tests, `--version` |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python cli-app level 5` |
-| 6. Tests | not created yet — `/learn python cli-app level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 07-iterators-and-generators
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [iterators,generators,yield,lazy-evaluation,itertools,generator-expressions]
 versions: "Python 3.12+ (examples: 3.15)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Iterators and generators
@@ -75,8 +75,8 @@ generator
 | [2. Advanced theory](advanced.en.md) | the iterator protocol in your classes, yield from, pipelines, itertools, send/close, generators and cleanup |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python 07-iterators-and-generators level 5` |
-| 6. Tests | not created yet — `/learn python 07-iterators-and-generators level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

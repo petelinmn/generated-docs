@@ -182,3 +182,81 @@ Solving equations between types by substituting types for type variables. [More]
 <!-- match: constant folding -->
 
 Evaluating constant expressions at compile time. [More](modules/05-semantic-analysis-and-types/advanced.en.md)
+
+## Virtual machine
+
+<!-- match: virtual machine, VM -->
+
+A program that executes bytecode in a "fetch an instruction, execute it" loop. [More](modules/06-bytecode-and-vm/overview.en.md)
+
+## Stack machine
+
+<!-- match: stack machine, postfix order -->
+
+A VM model where operands implicitly sit on the stack and an expression is written in postfix order. [More](modules/06-bytecode-and-vm/basics.en.md)
+
+## Register machine
+
+<!-- match: register machine, three-address code -->
+
+A VM model where instructions name their operand registers explicitly; fewer instructions than in a stack machine. [More](modules/06-bytecode-and-vm/advanced.en.md)
+
+## Back-patching
+
+<!-- match: back-patching, backpatching -->
+
+Filling in a jump address after it has become known, for example after compiling a loop body. [More](modules/06-bytecode-and-vm/basics.en.md)
+
+## Disassembler
+
+<!-- match: disassembler, disassembly -->
+
+A tool that shows bytecode or machine code in readable form. [More](modules/06-bytecode-and-vm/basics.en.md)
+
+## Peephole optimization
+
+<!-- match: peephole optimization, peephole -->
+
+Replacing short patterns of neighboring instructions with shorter ones; requires recomputing jump addresses. [More](modules/06-bytecode-and-vm/advanced.en.md)
+
+## Intermediate representation
+
+<!-- match: intermediate representation, IR -->
+
+A form of a program between the source language and the target (for example three-address code), on which optimizations are done. [More](modules/07-intermediate-representation/overview.en.md)
+
+## Three-address code
+
+<!-- match: three-address code, TAC -->
+
+A linear IR where each instruction has a destination and at most two operands. [More](modules/07-intermediate-representation/basics.en.md)
+
+## Basic block
+
+<!-- match: basic block, basic blocks, leader -->
+
+A straight-line stretch of code with one entry at the start and one exit at the end. [More](modules/07-intermediate-representation/basics.en.md)
+
+## Control-flow graph
+
+<!-- match: control-flow graph, CFG -->
+
+A graph whose nodes are basic blocks and whose edges are possible transfers of control. [More](modules/07-intermediate-representation/basics.en.md)
+
+## SSA
+
+<!-- match: SSA, phi function, phi functions, static single assignment -->
+
+An IR form where each name is defined once; phi functions are inserted where branches merge. [More](modules/07-intermediate-representation/advanced.en.md)
+
+## Dead code elimination
+
+<!-- match: dead code elimination, dead code, DCE -->
+
+An optimization that removes computations whose result nobody reads; side effects stay. [More](modules/07-intermediate-representation/advanced.en.md)
+
+## Common subexpression
+
+<!-- match: common subexpression, common subexpressions, CSE -->
+
+An expression computed again with the same operands; the optimization replaces the repeat with the result of the first computation. [More](modules/07-intermediate-representation/advanced.en.md)

@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: config-management
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [configuration,pydantic-settings,environment-variables,twelve-factor,secrets]
 versions: "Python 3.15, pydantic-settings 2.16.4"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Configuration management
@@ -70,8 +70,8 @@ debug=True workers=8 database_url='sqlite:///app.db'
 | [2. Advanced theory](advanced.en.md) | source order, nested settings, secrets, validation, TOML, the `get_settings` cache, replacement in tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn python config-management level 5` |
-| 6. Tests | not created yet — `/learn python config-management level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

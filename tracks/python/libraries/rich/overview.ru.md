@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: rich
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [rich,cli,terminal-output,logging]
 versions: "Rich 15.0, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Rich
@@ -76,8 +76,8 @@ Error: file a.txt not found
 | [2. Продвинутая теория](advanced.ru.md) | `Text` и стили, темы, деревья и колонки, `Syntax`/`Markdown`, `Progress`, захват и экспорт вывода, протоколы `__rich__`, трейсбэки |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python rich level 5` |
-| 6. Тесты | пока не создан — `/learn python rich level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

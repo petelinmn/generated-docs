@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 03-control-flow-and-functions
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [control-flow, if, match, loops, functions, args, kwargs, scopes, closure]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Control flow and functions
@@ -67,8 +67,8 @@ B
 | [2. Advanced](advanced.en.md) | `*args`, `**kwargs`, scopes, closures, lambdas, best practices |
 | [3. Expert](expert.en.md) | call reference, LEGB, frame internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn python 03-control-flow-and-functions level 5` |
-| 6. Tests | not generated yet — `/learn python 03-control-flow-and-functions level 6` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials
 

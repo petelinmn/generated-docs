@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 20-databases
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [databases,sql,sqlite,sqlalchemy,orm,alembic,migrations,transactions]
 versions: "SQLAlchemy 2.1, Alembic 1.20, Python 3.15"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # Работа с БД
@@ -83,8 +83,8 @@ Bob
 | [2. Продвинутая теория](advanced.ru.md) | связи и загрузка (N+1), транзакции и сессия на запрос, миграции Alembic, асинхронный доступ, тестирование с БД |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn python 20-databases level 5` |
-| 6. Тесты | пока не создан — `/learn python 20-databases level 6` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
 

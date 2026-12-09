@@ -98,5 +98,5 @@ The addition of an `int` and a `str` and the use of the undeclared `c` were foun
 ## Related materials
 
 - Prerequisites: [parsing](../03-parsing/overview.en.md), [tree-walking interpreter](../04-tree-walking-interpreter/overview.en.md)
-- Next: [intermediate representation](../07-intermediate-representation/overview.en.md)
+- Next: [bytecode and a virtual machine](../06-bytecode-and-vm/overview.en.md), [intermediate representation](../07-intermediate-representation/overview.en.md)
 - In other tracks: [the C# type system](../../../csharp/overview.en.md)
