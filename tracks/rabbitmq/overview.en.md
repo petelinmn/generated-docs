@@ -24,6 +24,8 @@ The classic protocol is AMQP 0-9-1; RabbitMQ also speaks AMQP 1.0, MQTT, STOMP a
 
 **Prerequisites:** basic networking and one programming language; the [Python track](../python/overview.en.md) is enough for the examples.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

@@ -24,6 +24,8 @@ It is not a replacement for a transactional database: the primary key does not e
 
 **Prerequisites:** SQL, for example the [PostgreSQL track](../postgresql/overview.en.md); Docker.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

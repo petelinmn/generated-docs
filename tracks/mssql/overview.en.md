@@ -22,6 +22,8 @@ Microsoft SQL Server is a relational database with the T-SQL language, ACID tran
 
 **Prerequisites:** SQL knowledge is not required; you need Docker and a command line. If you know [PostgreSQL](../postgresql/overview.en.md), watch for the differences.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
