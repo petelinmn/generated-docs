@@ -9,7 +9,7 @@ tags: [computer-science, networking, tcp, http]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Computer networks
@@ -21,6 +21,8 @@ updated: 2026-12-08
 Computer networking is the set of protocols that let programs on different machines exchange data over an unreliable medium. Protocols are stacked in layers: each solves its own problem and relies on the one below. The track goes from addresses and packets to TCP, DNS, TLS and HTTP and teaches you to find the layer where things broke.
 
 **Prerequisites:** basic programming and the command line.
+
+Unfamiliar terms are explained in the [glossary](glossary.en.md): on the site they are highlighted in the text, and a click opens a hint.
 
 ## Environment
 

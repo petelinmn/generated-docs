@@ -1,0 +1,144 @@
+---
+title: "Exercises: layers and models"
+lang: en
+track: networks
+kind: module
+doc: exercises
+slug: 01-layers-and-model
+part: 1
+tags: [computer-science, networking, osi, tcp-ip, encapsulation, latency, bandwidth]
+versions: "Python 3.12+"
+status: draft
+updated: 2026-12-09
+---
+
+# Exercises: layers and models
+
+🌐 [Русский](exercises.ru.md) · **English**
+
+> Solve it yourself before opening the hints. Solutions are under spoilers.
+
+## 1. 🟢 Download time
+
+**Task:** estimate the transfer time of a 5 MB file over a 20 Mbit/s link with an 80 ms RTT, if three round trips (handshakes and the request) are needed before the transfer starts. Use the `transfer_time` function from [basics](basics.en.md).
+
+**Expected result:**
+
+```text
+2.24
+```
+
+<details><summary>Hint</summary>
+
+Three exchanges of 0.08 s make 0.24 s. Convert the size to bits.
+
+</details>
+
+<details><summary>Solution</summary>
+
+```python
+def transfer_time(size_bytes, bandwidth_bps, rtt_s, round_trips=1):
+    return round_trips * rtt_s + size_bytes * 8 / bandwidth_bps
+
+print(f"{transfer_time(5_000_000, 20e6, 0.08, 3):.2f}")
+```
+
+```text
+2.24
+```
+
+0.24 s for the exchanges plus 5,000,000 × 8 / 20,000,000 = 2.0 s for the transfer.
+
+</details>
+
+## 2. 🟡 Window to fill the link
+
+**Task:** how much unacknowledged data is needed to fully load a 10 Gbit/s link at a 20 ms RTT?
+
+**Expected result:**
+
+```text
+25000000
+```
+
+<details><summary>Hint</summary>
+
+This is the bandwidth-delay product; do not forget to convert bits to bytes.
+
+</details>
+
+<details><summary>Solution</summary>
+
+```python
+def bdp_bytes(bandwidth_bps, rtt_s):
+    return int(bandwidth_bps * rtt_s / 8)
+
+print(bdp_bytes(10e9, 0.02))
+```
+
+```text
+25000000
+```
+
+That is 25 MB — far more than the default 64 KB window, so window scaling and large buffers are needed.
+
+</details>
+
+## 3. 🔴 Parsing a frame
+
+**Task:** write `parse_frame(frame)` that parses the frame from [basics](basics.en.md) (Ethernet + IPv4 + a simplified 12-byte TCP header) and returns the MAC addresses, EtherType, TTL, protocol number, addresses with ports, and the data.
+
+**Expected result:**
+
+```text
+dst_mac aa:bb:cc:dd:ee:ff
+src_mac 11:22:33:44:55:66
+ethertype 0x800
+ttl 64
+proto 6
+src 10.0.0.1:52000
+dst 10.0.0.2:80
+payload b'GET / HTTP/1.1\r\n\r\n'
+```
+
+<details><summary>Hint</summary>
+
+The IP header length is the low 4 bits of the first byte, times 4. Read fields with `struct.unpack("!…")`.
+
+</details>
+
+<details><summary>Solution</summary>
+
+```python
+import socket
+import struct
+
+payload = b"GET / HTTP/1.1\r\n\r\n"
+segment = struct.pack("!HHII", 52000, 80, 1, 0) + payload
+packet = (struct.pack("!BBH", 0x45, 0, 20 + len(segment)) + b"\x00" * 4
+          + struct.pack("!BB", 64, 6) + b"\x00\x00"
+          + bytes([10, 0, 0, 1]) + bytes([10, 0, 0, 2]) + segment)
+frame = bytes.fromhex("aabbccddeeff") + bytes.fromhex("112233445566") + struct.pack("!H", 0x0800) + packet
+
+
+def parse_frame(frame):
+    dst, src = frame[0:6], frame[6:12]
+    ethertype, = struct.unpack("!H", frame[12:14])
+    ip = frame[14:]
+    ihl = (ip[0] & 0x0F) * 4                       # header length in bytes
+    total_len, = struct.unpack("!H", ip[2:4])
+    ttl, proto = ip[8], ip[9]
+    src_ip, dst_ip = socket.inet_ntoa(ip[12:16]), socket.inet_ntoa(ip[16:20])
+    sport, dport = struct.unpack("!HH", ip[ihl:ihl + 4])
+    return {"dst_mac": dst.hex(":"), "src_mac": src.hex(":"), "ethertype": hex(ethertype),
+            "ttl": ttl, "proto": proto, "src": f"{src_ip}:{sport}", "dst": f"{dst_ip}:{dport}",
+            "payload": ip[ihl + 12:total_len]}   # toy 12-byte transport header
+
+
+for k, v in parse_frame(frame).items():
+    print(k, v)
+```
+
+The idea: each layer is read at an offset given by the header of the previous one (IHL, length).
+
+</details>
