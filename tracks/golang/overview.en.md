@@ -22,6 +22,8 @@ Go (golang) is a statically typed, compiled, garbage-collected language created 
 
 **Prerequisites:** any programming language and a command line. Comparing with [C#](../csharp/overview.en.md) and [Python](../python/overview.en.md) helps.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

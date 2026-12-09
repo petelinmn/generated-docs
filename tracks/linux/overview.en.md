@@ -20,6 +20,8 @@ updated: 2026-11-20
 
 Linux is an open-source operating system kernel. Distributions (Ubuntu, Debian, Fedora and others) add system utilities, a package manager and a user environment on top of the kernel. Linux runs most servers on the internet and in the cloud, and underpins containers and Android. For a developer it is the environment where their applications run in production, so confident work with the shell, permissions, processes and networking is a core skill.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

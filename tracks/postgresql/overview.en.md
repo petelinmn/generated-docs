@@ -24,6 +24,8 @@ PostgreSQL is suitable for OLTP applications, relational search, JSON documents,
 
 **Prerequisites:** SQL knowledge is not required; basic command-line reading and writing is sufficient.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

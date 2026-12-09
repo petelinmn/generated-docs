@@ -22,6 +22,8 @@ Rust is a statically typed, compiled language without a garbage collector. Memor
 
 **Prerequisites:** any programming language and a command line. Comparing with [Go](../golang/overview.en.md) and [C#](../csharp/overview.en.md) helps.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

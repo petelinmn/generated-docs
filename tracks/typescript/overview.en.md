@@ -22,6 +22,8 @@ TypeScript is a superset of [JavaScript](../javascript/overview.en.md) with a st
 
 **Prerequisites:** modules 01–08 of the [JavaScript track](../javascript/overview.en.md).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

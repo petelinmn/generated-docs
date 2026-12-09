@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 JavaScript is a language with dynamic weak typing, prototype-based inheritance and a single-threaded execution model built on an event loop. It is standardized as ECMAScript (the ECMA-262 specification) and runs in browsers and on the server: in Node.js, Deno and Bun. Functions are ordinary values, asynchrony is built in (promises, `async`/`await`), and ES modules (ESM) are the standard way to organize code. Most web interfaces and a huge share of server services are written in JavaScript, and [TypeScript](../typescript/overview.en.md) adds static types to it.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

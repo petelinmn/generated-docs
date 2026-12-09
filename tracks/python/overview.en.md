@@ -20,6 +20,8 @@ updated: 2026-11-20
 
 Python is an interpreted, general-purpose language with dynamic, strong typing and a focus on readable code. The reference implementation is CPython. A huge package ecosystem on PyPI has made Python the main language for automation, data analysis and machine learning, and one of the popular languages for backends. Type annotations are optional, but they are checked by external tools (mypy, pyright) and widely used in modern code.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
