@@ -256,3 +256,27 @@ Mutual TLS: a certificate is required from the client as well as from the server
 <!-- match: forward secrecy -->
 
 The property that stealing the server's long-term key does not reveal previously recorded sessions, because session keys are ephemeral. [More](modules/06-tls/expert.en.md)
+
+## Multiplexing
+
+<!-- match: multiplexing -->
+
+Sending frames of different streams interleaved over one connection (HTTP/2, QUIC). [More](modules/07-http2-http3/basics.en.md)
+
+## HPACK
+
+<!-- match: HPACK, QPACK -->
+
+HTTP/2 header compression (QPACK in HTTP/3) with a shared table: a repeated header takes one byte. [More](modules/07-http2-http3/basics.en.md)
+
+## QUIC
+
+<!-- match: QUIC -->
+
+A UDP-based transport with built-in TLS 1.3, independent streams and connection migration; the basis of HTTP/3. [More](modules/07-http2-http3/advanced.en.md)
+
+## Head-of-line blocking
+
+<!-- match: head-of-line blocking, head-of-line -->
+
+A delay of all data because of one lost or slow item ahead. In TCP it affects all HTTP/2 streams. [More](modules/07-http2-http3/advanced.en.md)

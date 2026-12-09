@@ -66,5 +66,5 @@ The request and response are shown without the service headers `Date` and `Serve
 ## Related materials
 
 - Prerequisites: [TCP and UDP](../03-tcp-and-udp/overview.en.md), [DNS](../04-dns/overview.en.md)
-- Next: [TLS and HTTPS](../06-tls/overview.en.md), HTTP/2 and HTTP/3 (see the [track](../../overview.en.md) roadmap)
+- Next: [TLS and HTTPS](../06-tls/overview.en.md), [HTTP/2 and HTTP/3](../07-http2-http3/overview.en.md) (see the [track](../../overview.en.md) roadmap)
 - In other tracks: [Python](../../../python/overview.en.md), [system design](../../../system-design/overview.en.md), [cryptography](../../../cryptography/overview.en.md)

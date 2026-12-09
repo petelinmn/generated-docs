@@ -66,4 +66,4 @@ TLSv1_2
 
 - Пререквизиты: [08 · PKI и сертификаты](../08-pki-and-certificates/overview.ru.md)
 - Дальше: [10 · Управление ключами](../10-key-management/overview.ru.md)
-- Сети и сервисы: [компьютерные сети](../../../networks/overview.ru.md), [безопасность Kubernetes](../../../kubernetes/modules/17-security/overview.ru.md)
+- Сети и сервисы: [компьютерные сети](../../../networks/overview.ru.md), [TLS в сетевом треке](../../../networks/modules/06-tls/overview.ru.md), [безопасность Kubernetes](../../../kubernetes/modules/17-security/overview.ru.md)

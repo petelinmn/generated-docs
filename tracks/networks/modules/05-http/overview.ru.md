@@ -66,5 +66,5 @@ hello
 ## Связанные материалы
 
 - Пререквизиты: [TCP и UDP](../03-tcp-and-udp/overview.ru.md), [DNS](../04-dns/overview.ru.md)
-- Дальше: [TLS и HTTPS](../06-tls/overview.ru.md), HTTP/2 и HTTP/3 (в дорожной карте [трека](../../overview.ru.md))
+- Дальше: [TLS и HTTPS](../06-tls/overview.ru.md), [HTTP/2 и HTTP/3](../07-http2-http3/overview.ru.md) (в дорожной карте [трека](../../overview.ru.md))
 - В других треках: [Python](../../../python/overview.ru.md), [system design](../../../system-design/overview.ru.md), [криптография](../../../cryptography/overview.ru.md)

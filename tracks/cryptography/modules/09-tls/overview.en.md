@@ -66,4 +66,4 @@ TLSv1_2
 
 - Prerequisites: [08 · PKI and certificates](../08-pki-and-certificates/overview.en.md)
 - Next: [10 · Key management](../10-key-management/overview.en.md)
-- Networks and services: [computer networks](../../../networks/overview.en.md), [Kubernetes security](../../../kubernetes/modules/17-security/overview.en.md)
+- Networks and services: [computer networks](../../../networks/overview.en.md), [TLS in the networks track](../../../networks/modules/06-tls/overview.en.md), [Kubernetes security](../../../kubernetes/modules/17-security/overview.en.md)

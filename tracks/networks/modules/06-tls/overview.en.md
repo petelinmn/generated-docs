@@ -61,5 +61,6 @@ This is a complete TLS 1.3 exchange: the client and server reach a shared key in
 ## Related materials
 
 - Prerequisites: [TCP and UDP](../03-tcp-and-udp/overview.en.md), [HTTP](../05-http/overview.en.md)
-- Next: HTTP/2 and HTTP/3 (see the [track](../../overview.en.md) roadmap)
+- Next: [HTTP/2, HTTP/3 and QUIC](../07-http2-http3/overview.en.md)
+- TLS and PKI in more depth: [cryptography, module 09 · TLS](../../../cryptography/modules/09-tls/overview.en.md)
 - In other tracks: [cryptography](../../../cryptography/overview.en.md) (symmetric and asymmetric encryption, signatures), [Linux](../../../linux/overview.en.md), [Kubernetes](../../../kubernetes/overview.en.md)
