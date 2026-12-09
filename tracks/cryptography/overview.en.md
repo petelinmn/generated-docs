@@ -22,6 +22,8 @@ Cryptography protects data with mathematics: it hides content, detects tampering
 
 **Prerequisites:** programming in any language; examples are written in [Python](../python/overview.en.md).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

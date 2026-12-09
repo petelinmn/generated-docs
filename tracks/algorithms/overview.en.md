@@ -22,6 +22,8 @@ An algorithm is a precise sequence of steps that solves a problem, and a data st
 
 **Prerequisites:** the basics of any language; the examples read easily after [Python basics](../python/overview.en.md).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

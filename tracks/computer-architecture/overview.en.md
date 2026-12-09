@@ -22,6 +22,8 @@ Computer architecture explains what really happens underneath your code: how num
 
 **Prerequisites:** basic programming in any language.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
