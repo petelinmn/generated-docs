@@ -20,6 +20,8 @@ updated: 2026-12-01
 
 C# is a statically typed, object-oriented, general-purpose language from Microsoft. Code is compiled to Intermediate Language (IL) and executed by the .NET runtime, which handles JIT compilation and garbage collection and provides a common class library. .NET is a cross-platform, open-source platform that runs on Windows, Linux and macOS. C# is used for web APIs and backends (ASP.NET Core), desktop and console applications, cloud services and games (Unity).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

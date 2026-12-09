@@ -22,6 +22,8 @@ Docker is a platform for building and running applications in containers. A cont
 
 **Prerequisites:** modules 01–03 of the [Linux track](../linux/overview.en.md) (shell, files, permissions). There is also a short introduction to containers in the [Kubernetes module "Containers and Docker"](../kubernetes/modules/01-containers/overview.en.md); this track goes deeper.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

@@ -1,6 +1,7 @@
 // Term hints. A track gets them by having `tracks/<track>/glossary.ru.md` and `glossary.en.md`:
 // `## Term`, a `<!-- match: … -->` comment with the spellings to look for, then the definition.
-// In the comment, `word` in backticks is marked only in inline code and ~word only in plain text.
+// In the comment, `word` in backticks is marked only in inline code, ~word only in plain text and
+// =Word only with exactly this case. In inline code `List<int>` and `Add()` match `List` and `Add`.
 // `<!-- in: modules/x, tools/y -->` limits one term to those folders; an `only:` front matter line limits them all.
 // Terms are marked while the site is built, so the documents themselves stay untouched.
 import fs from 'node:fs'
@@ -16,12 +17,17 @@ export interface Term {
   html: string // the definition
 }
 
+interface Spelling {
+  term: Term
+  exact: string // the required case, empty for any
+}
+
 interface Glossary {
   only: string // folder of the track, empty for the whole track
   terms: Term[]
   pattern: RegExp | null
-  byProse: Map<string, Term>
-  byCode: Map<string, Term>
+  byProse: Map<string, Spelling[]> // by lower-cased spelling; terms may share one
+  byCode: Map<string, Spelling[]>
 }
 
 const root = path.resolve(import.meta.dirname, '..')
@@ -75,18 +81,23 @@ function parse(track: string, lang: Lang, base: string): Glossary {
     const spellings = match[1].split(',').map((s) => s.trim()).filter(Boolean)
     terms.push({
       id: heading.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ /g, '-'),
-      title: heading.trim(),
+      title: heading.trim().replace(/`/g, ''),
       prose: spellings.filter((s) => !s.startsWith('`')).map((s) => s.replace(/^~/, '')),
       code: spellings.filter((s) => !s.startsWith('~')).map((s) => s.replace(/`/g, '')),
       scope: body.match(/<!--\s*in:([\s\S]*?)-->/)?.[1].split(',').map((s) => s.trim()).filter(Boolean) ?? [],
       html: inlineHtml(body.replace(/<!--[\s\S]*?-->/g, '').trim().replace(/\s+/g, ' '), track, lang, base),
     })
   }
-  const byProse = new Map<string, Term>()
-  const byCode = new Map<string, Term>()
+  const byProse = new Map<string, Spelling[]>()
+  const byCode = new Map<string, Spelling[]>()
+  const add = (map: Map<string, Spelling[]>, spelling: string, term: Term) => {
+    const word = spelling.replace(/^=/, '')
+    const key = word.toLowerCase()
+    map.set(key, [...(map.get(key) ?? []), { term, exact: spelling.startsWith('=') ? word : '' }])
+  }
   for (const term of terms) {
-    for (const s of term.prose) byProse.set(s.toLowerCase(), term)
-    for (const s of term.code) byCode.set(s.toLowerCase(), term)
+    for (const s of term.prose) add(byProse, s, term)
+    for (const s of term.code) add(byCode, s, term)
   }
   const spellings = [...byProse.keys()].sort((a, b) => b.length - a.length).map(escapeRegExp)
   // A whole word, optionally with a Russian ending after a hyphen ("pod-ы"), but not `pod-template-hash`.
@@ -120,6 +131,8 @@ export function termHints(md: any, base: string) {
     if (glossary.only && !page[3].startsWith(`${glossary.only}/`)) return
 
     const applies = (term: Term) => !term.scope.length || term.scope.some((s) => page[3].startsWith(`${s}/`))
+    const find = (map: Map<string, Spelling[]>, word: string) =>
+      map.get(word.toLowerCase())?.find((s) => (!s.exact || s.exact === word) && applies(s.term))?.term
     let seen = new Set<string>()
     const html = (content: string) => Object.assign(new state.Token('html_inline', '', 0), { content })
     const text = (content: string) => Object.assign(new state.Token('text', '', 0), { content })
@@ -140,8 +153,9 @@ export function termHints(md: any, base: string) {
         if (token.type === 'link_open') inLink++
         if (token.type === 'link_close') inLink--
         if (!inLink && token.type === 'code_inline') {
-          const term = glossary.byCode.get(token.content.toLowerCase())
-          if (term && applies(term) && !seen.has(term.id)) {
+          const plain = token.content.replace(/\(\)$/, '')
+          const term = find(glossary.byCode, plain) ?? find(glossary.byCode, plain.replace(/<.*>$/, ''))
+          if (term && !seen.has(term.id)) {
             seen.add(term.id)
             out.push(open(term), token, html('</span>'))
             continue
@@ -150,8 +164,8 @@ export function termHints(md: any, base: string) {
         if (!inLink && token.type === 'text') {
           let done = 0
           for (const m of token.content.matchAll(glossary.pattern)) {
-            const term = glossary.byProse.get(m[1].toLowerCase())!
-            if (seen.has(term.id) || !applies(term)) continue
+            const term = find(glossary.byProse, m[1])
+            if (!term || seen.has(term.id)) continue
             seen.add(term.id)
             out.push(text(token.content.slice(done, m.index)), open(term), text(m[0]), html('</span>'))
             done = m.index + m[0].length
@@ -168,24 +182,24 @@ export function termHints(md: any, base: string) {
   })
 }
 
-/** `virtual:glossary` — the definitions, loaded by the browser only when a term is first opened. */
+/** `virtual:glossary` — loaders of the definitions: a track's file is fetched when a term is first opened. */
 export function glossaryModule(base: string) {
   const id = 'virtual:glossary'
   return {
     name: 'glossary-module',
-    resolveId: (source: string) => (source === id ? '\0' + id : null),
+    resolveId: (source: string) => (source === id || source.startsWith(`${id}/`) ? '\0' + source : null),
     load(this: any, source: string) {
-      if (source !== '\0' + id) return null
-      const data: Record<string, Record<string, { title: string; html: string }>> = {}
-      for (const track of glossaryTracks()) {
-        for (const lang of ['ru', 'en'] as Lang[]) {
-          this.addWatchFile(glossaryFile(track, lang))
-          data[`${lang}/${track}`] = Object.fromEntries(
-            parse(track, lang, base).terms.map((t) => [t.id, { title: t.title, html: t.html }]),
-          )
-        }
+      if (source === '\0' + id) {
+        const loaders = glossaryTracks().flatMap((track) =>
+          ['ru', 'en'].map((lang) => `  '${lang}/${track}': () => import('${id}/${lang}/${track}'),`),
+        )
+        return `export default {\n${loaders.join('\n')}\n}`
       }
-      return `export default ${JSON.stringify(data)}`
+      if (!source.startsWith(`\0${id}/`)) return null
+      const [lang, track] = source.slice(id.length + 2).split('/')
+      this.addWatchFile(glossaryFile(track, lang as Lang))
+      const terms = parse(track, lang as Lang, base).terms
+      return `export default ${JSON.stringify(Object.fromEntries(terms.map((t) => [t.id, { title: t.title, html: t.html }])))}`
     },
   }
 }

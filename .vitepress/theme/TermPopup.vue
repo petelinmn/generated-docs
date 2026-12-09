@@ -19,7 +19,8 @@ async function show(target: HTMLElement) {
   if (!page) return
   const [, lang, track] = page
   const data = (await import('virtual:glossary')).default
-  const found = data[`${lang}/${track}`]?.[target.dataset.term!]
+  const terms = await data[`${lang}/${track}`]?.()
+  const found = terms?.default[target.dataset.term!]
   if (!found) return
   anchor = target
   term.value = {
