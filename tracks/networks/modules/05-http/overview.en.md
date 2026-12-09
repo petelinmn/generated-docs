@@ -68,3 +68,4 @@ The request and response are shown without the service headers `Date` and `Serve
 - Prerequisites: [TCP and UDP](../03-tcp-and-udp/overview.en.md), [DNS](../04-dns/overview.en.md)
 - Next: [TLS and HTTPS](../06-tls/overview.en.md), [HTTP/2 and HTTP/3](../07-http2-http3/overview.en.md); [WebSocket, SSE and RPC](../09-realtime-and-rpc/overview.en.md) (see the [track](../../overview.en.md) roadmap)
 - In other tracks: [Python](../../../python/overview.en.md), [system design](../../../system-design/overview.en.md), [cryptography](../../../cryptography/overview.en.md)
+- An architectural style on top of HTTP: [REST](../../../software-design/modules/15-rest-architecture/overview.en.md)

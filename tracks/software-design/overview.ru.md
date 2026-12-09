@@ -61,6 +61,7 @@ updated: 2026-12-02
 - [12 · Антипаттерны и когда паттерн вредит](modules/12-anti-patterns/overview.ru.md) — God Object, Service Locator, Anemic Model, Golden Hammer, чрезмерная инженерия
 - [13 · Паттерны и идиомы языков](modules/13-patterns-and-language-idioms/overview.ru.md) — что в C# и Python заменяют функции, замыкания, декораторы, протоколы и итераторы
 - [14 · Проектирование для тестируемости](modules/14-designing-for-testability/overview.ru.md) — швы, тестовые двойники, чистые функции, границы и порты
+- [15 · REST как архитектурный стиль](modules/15-rest-architecture/overview.ru.md) — ограничения Филдинга, модель Ричардсона, ресурсы, HATEOAS, кэш и условные запросы, долгие операции, версионирование
 
 ## Рецепты
 

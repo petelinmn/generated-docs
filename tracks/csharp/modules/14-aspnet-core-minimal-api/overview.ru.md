@@ -81,3 +81,4 @@ app.Run();
 - [HTTP-сервисы на Go](../../../golang/modules/12-http-services/overview.ru.md)
 - [Веб-сервисы на Rust](../../../rust/modules/15-web-services/overview.ru.md)
 - Если API хранит пароли: [хранение паролей](../../../cryptography/modules/04-password-storage/overview.ru.md)
+- Теория REST: [REST как архитектурный стиль](../../../software-design/modules/15-rest-architecture/overview.ru.md)

@@ -109,3 +109,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - In C#: [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - In system design: [Architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
 - Recipe: [Plugin architecture](../../recipes/plugin-architecture/overview.en.md)
+- Further on APIs: [15 · REST as an architectural style](../15-rest-architecture/overview.en.md)

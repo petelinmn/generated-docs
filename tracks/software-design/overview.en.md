@@ -61,6 +61,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [12 · Anti-patterns and when a pattern hurts](modules/12-anti-patterns/overview.en.md) — God Object, Service Locator, Anemic Model, Golden Hammer, over-engineering
 - [13 · Patterns and language idioms](modules/13-patterns-and-language-idioms/overview.en.md) — what functions, closures, decorators, protocols and iterators replace in C# and Python
 - [14 · Designing for testability](modules/14-designing-for-testability/overview.en.md) — seams, test doubles, pure functions, boundaries and ports
+- [15 · REST as an architectural style](modules/15-rest-architecture/overview.en.md) — Fielding's constraints, the Richardson model, resources, HATEOAS, caching and conditional requests, long-running operations, versioning
 
 ## Recipes
 

@@ -889,6 +889,7 @@
 - [ ] 12-anti-patterns
 - [ ] 13-patterns-and-language-idioms
 - [ ] 14-designing-for-testability
+- [ ] 15-rest-architecture
 
 ### Рецепты
 

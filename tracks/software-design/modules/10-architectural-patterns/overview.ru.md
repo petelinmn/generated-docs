@@ -109,3 +109,4 @@ for id in (1, 2, 3):
 - В C#: [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - В проектировании систем: [Стили архитектуры](../../../system-design/modules/11-architecture-styles/overview.ru.md)
 - Рецепт: [Архитектура плагинов](../../recipes/plugin-architecture/overview.ru.md)
+- Дальше по теме API: [15 · REST как архитектурный стиль](../15-rest-architecture/overview.ru.md)

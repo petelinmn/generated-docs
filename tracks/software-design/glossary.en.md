@@ -250,3 +250,27 @@ A class that knows and does too much. [More](modules/12-anti-patterns/basics.en.
 <!-- match: testability, testable, mock, mocks, stub, stubs -->
 
 How easy it is to test code in isolation; mocks and stubs replace real dependencies in tests. [More](modules/14-designing-for-testability/basics.en.md)
+
+## REST
+
+<!-- match: REST, RESTful -->
+
+Fielding's architectural style: client-server, statelessness, caching, uniform interface, layers. [More](modules/15-rest-architecture/basics.en.md)
+
+## HATEOAS
+
+<!-- match: HATEOAS, hypermedia -->
+
+Hypermedia as the engine of application state: a response contains links to the actions permitted right now. [More](modules/15-rest-architecture/advanced.en.md)
+
+## ETag
+
+<!-- match: ETag, ETags, If-Match, If-None-Match -->
+
+A version label of a representation: conditional requests (`304`, `412`) and optimistic concurrency rely on it. [More](modules/15-rest-architecture/advanced.en.md)
+
+## Richardson maturity model
+
+<!-- match: Richardson maturity model -->
+
+A four-level scale: HTTP as a transport, resources, methods and status codes, hypermedia. [More](modules/15-rest-architecture/basics.en.md)
