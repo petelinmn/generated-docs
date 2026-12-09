@@ -74,3 +74,4 @@ b'session key'
 - Prerequisites: [03 · Symmetric encryption](../03-symmetric-encryption/overview.en.md)
 - Next: [06 · Digital signatures](../06-digital-signatures/overview.en.md)
 - Keys in practice: [Linux security (SSH)](../../../linux/modules/16-security/overview.en.md)
+- Mathematics: [number theory](../../../theory-of-computation/modules/05-number-theory/overview.en.md) (modular arithmetic, RSA in miniature)

@@ -59,8 +59,7 @@ print(taut(g, 2), [v for v, r in table(g, 2) if not r])
 
 ```text
 True
-False
-[(False, True)]
+False [(False, True)]
 ```
 
 - **Цепочка импликаций** (`p → q`, `q → r` ⟹ `p → r`) верна.

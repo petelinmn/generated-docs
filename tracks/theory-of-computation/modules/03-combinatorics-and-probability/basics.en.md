@@ -96,7 +96,7 @@ print(P(lambda s: sum(s) == 7), P(lambda s: s[0] == 6), P(lambda s: sum(s) >= 10
 ```
 
 ```text
-1/6 1/6 1/12
+1/6 1/6 1/6
 ```
 
 A sum of 7 is the most likely: six pairs out of 36. The value `0 ≤ P(A) ≤ 1`, `P(not A) = 1 − P(A)`, and for mutually exclusive events `P(A ∪ B) = P(A) + P(B)`.

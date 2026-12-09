@@ -74,3 +74,4 @@ b'session key'
 - Пререквизиты: [03 · Симметричное шифрование](../03-symmetric-encryption/overview.ru.md)
 - Дальше: [06 · Цифровые подписи](../06-digital-signatures/overview.ru.md)
 - Ключи на практике: [безопасность Linux (SSH)](../../../linux/modules/16-security/overview.ru.md)
+- Математика: [теория чисел](../../../theory-of-computation/modules/05-number-theory/overview.ru.md) (модульная арифметика, RSA в миниатюре)

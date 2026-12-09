@@ -142,3 +142,129 @@ A graph that can be drawn in the plane without crossing edges. [More](modules/04
 <!-- match: формула Кэли, формулы Кэли, cayley's formula, cayley formula -->
 
 The number of labeled trees on n vertices is n^(n−2). [More](modules/04-graph-theory/basics.en.md)
+
+## Euclidean algorithm
+
+<!-- match: алгоритм Евклида, алгоритма Евклида, euclidean algorithm, euclid's algorithm -->
+
+Finds the GCD of two numbers by replacing (a, b) with (b, a mod b); takes O(log n) steps. [More](modules/05-number-theory/basics.en.md)
+
+## Coprime numbers
+
+<!-- match: взаимно простые, взаимно простых, взаимно простыми, coprime, relatively prime -->
+
+Numbers whose greatest common divisor is 1. [More](modules/05-number-theory/basics.en.md)
+
+## Congruence modulo
+
+<!-- match: сравнение по модулю, сравнения по модулю, сравнений по модулю, модульная арифметика, модульной арифметики, modular arithmetic, congruence -->
+
+The notation a ≡ b (mod m): a and b leave the same remainder when divided by m. [More](modules/05-number-theory/basics.en.md)
+
+## Modular inverse
+
+<!-- match: обратный элемент по модулю, обратного элемента по модулю, обратный по модулю, modular inverse, modular multiplicative inverse -->
+
+A number x with a·x ≡ 1 (mod m); exists only when GCD(a, m) = 1. [More](modules/05-number-theory/basics.en.md)
+
+## Chinese remainder theorem
+
+<!-- match: китайская теорема об остатках, китайской теоремы об остатках, китайскую теорему об остатках, chinese remainder theorem -->
+
+A system of congruences with pairwise coprime moduli has a unique solution modulo their product. [More](modules/05-number-theory/basics.en.md)
+
+## Euler's totient function
+
+<!-- match: функция Эйлера, функции Эйлера, функцию Эйлера, euler's totient, totient function -->
+
+φ(n) is the count of numbers from 1 to n that are coprime to n. [More](modules/05-number-theory/basics.en.md)
+
+## Fermat's little theorem
+
+<!-- match: малая теорема Ферма, малой теоремы Ферма, малую теорему Ферма, fermat's little theorem -->
+
+For prime p and p ∤ a, a^(p−1) ≡ 1 (mod p). [More](modules/05-number-theory/basics.en.md)
+
+## Miller–Rabin test
+
+<!-- match: тест миллера — рабина, теста миллера — рабина, тест миллера-рабина, miller-rabin, miller–rabin -->
+
+A probabilistic primality test that tells primes from composites quickly, including Carmichael numbers. [More](modules/05-number-theory/basics.en.md)
+
+## Finite automaton
+
+<!-- match: конечный автомат, конечного автомата, конечные автоматы, конечных автоматов, finite automaton, finite automata, finite-state machine -->
+
+A model of computation with a finite number of states and no other memory; it reads a string and accepts or rejects it. [More](modules/06-finite-automata/basics.en.md)
+
+## Regular language
+
+<!-- match: регулярный язык, регулярного языка, регулярные языки, регулярных языков, regular language, regular languages -->
+
+A language recognized by a finite automaton or described by a regular expression. [More](modules/06-finite-automata/basics.en.md)
+
+## Pumping lemma
+
+<!-- match: лемма о накачке, леммы о накачке, pumping lemma -->
+
+A property of regular languages used to prove that a language is not regular. [More](modules/06-finite-automata/basics.en.md)
+
+## Subset construction
+
+<!-- match: построение подмножеств, построения подмножеств, subset construction, powerset construction -->
+
+Turns an NFA into an equivalent DFA; DFA states are sets of NFA states. [More](modules/06-finite-automata/basics.en.md)
+
+## ReDoS
+
+<!-- match: redos -->
+
+Denial of service through a regular expression: exponential time of a backtracking engine on a crafted input. [More](modules/06-finite-automata/basics.en.md)
+
+## Context-free grammar
+
+<!-- match: контекстно-свободная грамматика, контекстно-свободной грамматики, контекстно-свободные грамматики, кс-грамматика, кс-грамматики, context-free grammar, context-free grammars, cfg -->
+
+A set of rules “nonterminal → string of symbols” where a nonterminal is replaced independently of its surroundings; allows nesting. [More](modules/07-context-free-languages/basics.en.md)
+
+## Pushdown automaton
+
+<!-- match: автомат с магазином, автомата с магазином, стековый автомат, стекового автомата, pushdown automaton, pushdown automata -->
+
+A finite automaton with a stack of unbounded depth; recognizes context-free languages. [More](modules/07-context-free-languages/basics.en.md)
+
+## Parse tree
+
+<!-- match: дерево разбора, дерева разбора, деревья разбора, деревьев разбора, parse tree, parse trees -->
+
+A tree showing how a string is derived from the start symbol of a grammar. [More](modules/07-context-free-languages/basics.en.md)
+
+## Ambiguous grammar
+
+<!-- match: неоднозначная грамматика, неоднозначной грамматики, неоднозначность грамматики, неоднозначность, ambiguous grammar, ambiguity -->
+
+A grammar in which some string has several parse trees. [More](modules/07-context-free-languages/basics.en.md)
+
+## Chomsky normal form
+
+<!-- match: нормальная форма хомского, нормальной формы хомского, нормальную форму хомского, chomsky normal form -->
+
+A grammar form in which every rule is `A → BC` or `A → a`. [More](modules/07-context-free-languages/basics.en.md)
+
+## CYK algorithm
+
+<!-- match: cyk, алгоритм кока — янгера — касами, cyk algorithm -->
+
+Dynamic programming that checks whether a string belongs to the language of a grammar in Chomsky normal form, `O(n³)`. [More](modules/07-context-free-languages/basics.en.md)
+
+## Chomsky hierarchy
+
+<!-- match: иерархия хомского, иерархии хомского, chomsky hierarchy -->
+
+Four nested classes of languages: regular, context-free, context-sensitive and unrestricted. [More](modules/07-context-free-languages/basics.en.md)
+
+## Left recursion
+
+<!-- match: левая рекурсия, левой рекурсии, левую рекурсию, left recursion, left-recursive -->
+
+A rule in which a nonterminal begins its own right-hand side (`E → E + n`); makes top-down parsers loop forever. [More](modules/07-context-free-languages/basics.en.md)
