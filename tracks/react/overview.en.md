@@ -22,6 +22,8 @@ React is a JavaScript library for building user interfaces from components. A co
 
 **Prerequisites:** [JavaScript](../javascript/overview.en.md): functions, arrays, objects, modules, promises. TypeScript is used in typed examples.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

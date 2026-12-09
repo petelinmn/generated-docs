@@ -22,6 +22,8 @@ RxJS is a library for working with streams of values over time. An `Observable` 
 
 **Prerequisites:** [JavaScript](../javascript/overview.en.md) (closures, promises) and the basics of [TypeScript](../typescript/overview.en.md). RxJS is used heavily in [Angular](../angular/overview.en.md) but does not depend on it.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

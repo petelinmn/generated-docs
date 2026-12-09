@@ -22,6 +22,8 @@ CI/CD is the practice of automatically building, checking and delivering every c
 
 **Prerequisites:** Git, the basics of [Linux](../linux/overview.en.md) (shell, bash scripting) and [Docker](../docker/overview.en.md) (images, Dockerfile).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

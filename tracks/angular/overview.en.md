@@ -22,6 +22,8 @@ Angular is a TypeScript framework for web applications. Out of the box it has co
 
 **Prerequisites:** [TypeScript](../typescript/overview.en.md), HTML and CSS. For the stream-related modules, [RxJS](../rxjs/overview.en.md). Compare the approach with [React](../react/overview.en.md).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
