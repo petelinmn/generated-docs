@@ -187,6 +187,7 @@ tools/check-docs.ps1                    автопроверка: пары ru/en
 .vitepress/, package.json               сайт на GitHub Pages (VitePress): `npm ci && npm run docs:build`; публикует .github/workflows/pages.yml
 tracks/<track>/
 ├── overview.ru.md, overview.en.md      кратко о технологии, окружение, дорожная карта
+├── glossary.ru.md, glossary.en.md      словарь понятий для подсказок на сайте (не во всех треках)
 ├── modules/NN-slug/                    материал (раздел 1)
 ├── libraries/<name>/  (или tools/)     материал
 ├── recipes/<feature>/                  материал
@@ -215,6 +216,15 @@ NN-slug/
 - Обобщённые типы и всё с угловыми скобками в тексте оборачиваются в backticks (`` `List<T>` ``), иначе markdown съест `<T>`.
 - Диаграммы — Mermaid, сравнения — таблицы.
 
+### Словарь и подсказки
+
+Трек с файлами `glossary.ru.md` и `glossary.en.md` получает на сайте подсказки: понятия слегка подсвечены, по клику открывается объяснение (`.vitepress/glossary.mts`). Сейчас так устроен `kubernetes`. Тексты материалов для этого не меняются.
+
+- Понятие — это раздел `## Название`, комментарий `<!-- match: … -->` с написаниями (все нужные формы слова, через запятую) и объяснение в 1–2 предложения со ссылкой «Подробнее».
+- В списке написаний `слово` в backticks ищется только в inline-коде, `~слово` — только в обычном тексте. `<!-- in: modules/x, tools/y -->` ограничивает понятие этими папками, строка `only:` во front matter — весь словарь.
+- Не добавляй написания, совпадающие с обычными словами («под» — это ещё и предлог).
+- Новый материал в таком треке: добавь в словарь понятия, которых там ещё нет.
+
 ## 10. Шаблоны
 
 | Документ | Шаблон |
@@ -239,7 +249,7 @@ title: "Asyncio"
 lang: ru                  # ru | en
 track: python
 kind: module              # track | module | library | recipe | project
-doc: advanced             # overview | basics | advanced | expert | quiz | exercises
+doc: advanced             # overview | basics | advanced | expert | quiz | exercises | glossary
 slug: 14-asyncio
 part: 2                   # часть дорожной карты: 1 | 2 | 3
 tags: [asyncio, event-loop, coroutine]

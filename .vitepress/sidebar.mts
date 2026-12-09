@@ -31,6 +31,7 @@ const labels = {
     },
     parts: ['Часть 1. Основы', 'Часть 2. Продвинутые темы', 'Часть 3. Темы для опытных'],
     track: 'Обзор трека',
+    glossary: 'Словарь терминов',
   },
   en: {
     overview: 'Overview',
@@ -48,6 +49,7 @@ const labels = {
     },
     parts: ['Part 1. Fundamentals', 'Part 2. Advanced topics', 'Part 3. Expert topics'],
     track: 'Track overview',
+    glossary: 'Glossary',
   },
 } as const
 
@@ -112,6 +114,9 @@ export function trackSidebar(track: string, lang: Lang) {
   const l = labels[lang]
   const materials = listMaterials(track, lang)
   const items: any[] = [{ text: l.track, link: `${prefix}/tracks/${track}/overview` }]
+  if (fs.existsSync(path.join(root, 'tracks', track, `glossary.${lang}.md`))) {
+    items.push({ text: l.glossary, link: `${prefix}/tracks/${track}/glossary` })
+  }
 
   for (const kind of kindOrder) {
     const ofKind = materials.filter((m) => m.kind === kind)

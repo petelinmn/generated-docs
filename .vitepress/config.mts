@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import { glossaryModule, glossaryScopes, termHints } from './glossary.mts'
 import { groupTracks } from './groups.mts'
 import { localeSearchIndex } from './search.mts'
 import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
@@ -134,7 +135,9 @@ export default withMermaid(
     ],
     rewrites,
     vite: {
-      plugins: [summaryCodeSpans(), localeSearchIndex()],
+      // `docs:dev` only: Mermaid imports a CommonJS package, which has to be pre-bundled with it.
+      optimizeDeps: { include: ['mermaid'] },
+      plugins: [summaryCodeSpans(), localeSearchIndex(), glossaryModule(base)],
       resolve: {
         // Render sidebar items in the browser only, see theme/SidebarGroup.vue.
         alias: [
@@ -175,6 +178,7 @@ export default withMermaid(
             }
           }
         })
+        termHints(md, base)
         // `{{ … }}` in inline code (Go templates, C# interpolation) must not be treated as a Vue expression.
         const inline = md.renderer.rules.code_inline!
         md.renderer.rules.code_inline = (tokens, idx, options, env, self) =>
@@ -186,6 +190,7 @@ export default withMermaid(
       en: { label: 'English', lang: 'en', link: '/en/', themeConfig: localeThemeConfig('en') },
     },
     themeConfig: {
+      glossaryScopes: glossaryScopes(),
       search: {
         provider: 'local',
         options: {

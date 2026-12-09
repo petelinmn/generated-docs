@@ -11,3 +11,28 @@
   content: ' ✓';
   color: var(--vp-c-success-1);
 }
+
+/* Terms with a hint (see ../glossary.mts): a quiet tint, no underline until the pointer is over it. */
+.vp-doc .term,
+.vp-doc .term code {
+  color: color-mix(in srgb, var(--vp-c-text-1) 40%, #0f8f8a);
+  cursor: help;
+}
+.dark .vp-doc .term,
+.dark .vp-doc .term code {
+  color: color-mix(in srgb, var(--vp-c-text-1) 40%, #4fd1c5);
+}
+.vp-doc .term:hover,
+.vp-doc .term:focus-visible {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+html.terms-off .vp-doc .term,
+html.terms-off .vp-doc .term code {
+  color: inherit;
+  cursor: inherit;
+  text-decoration: none;
+}
+html.terms-off .vp-doc .term code {
+  color: var(--vp-code-color);
+}

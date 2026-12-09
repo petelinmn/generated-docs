@@ -20,6 +20,8 @@ updated: 2026-11-22
 
 Kubernetes is an open-source container orchestration platform. It runs containers on a cluster of machines, restarts failed ones, scales applications, distributes traffic and rolls out updates. You work with it declaratively: you describe the desired state in YAML manifests, and the cluster's controllers continuously bring the actual state in line with it. The project is developed under the Cloud Native Computing Foundation (CNCF).
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 **Prerequisites:** modules 01–06 of the [Linux track](../linux/overview.en.md).
 
 ## Environment
