@@ -85,3 +85,4 @@ public static List<string> Declarations()
 - [Память и сборщик мусора в Go](../../../golang/modules/15-memory-and-gc/overview.ru.md)
 - [Владение и заимствование в Rust](../../../rust/modules/02-ownership-and-borrowing/overview.ru.md)
 - [Умные указатели в Rust](../../../rust/modules/11-smart-pointers/overview.ru.md)
+- Теория: [среда выполнения и сборка мусора](../../../compilers/modules/09-runtime-and-gc/overview.ru.md) — алгоритмы сборщиков, поколения и барьеры

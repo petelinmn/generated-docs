@@ -91,3 +91,4 @@ work measure true
 - Analogues: [Python: performance](../../../python/modules/18-performance/overview.en.md)
 - [RxJS patterns and pitfalls](../../../rxjs/modules/12-patterns-and-pitfalls/overview.en.md)
 - [Angular performance](../../../angular/modules/15-performance/overview.en.md)
+- Theory: [garbage collection](../../../compilers/modules/09-runtime-and-gc/overview.en.md) and [JIT compilation](../../../compilers/modules/10-jit/overview.en.md) — generations, inline caches, deoptimizations

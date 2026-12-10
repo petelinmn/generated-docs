@@ -79,3 +79,4 @@ set lookup faster than list: True
 - [Производительность и память в Rust](../../../rust/modules/19-performance-and-memory/overview.ru.md)
 - Оценка до измерения: [анализ сложности](../../../algorithms/modules/01-complexity-analysis/overview.ru.md)
 - аппаратные счётчики и методика измерений: [Измерение производительности и аппаратные уязвимости](../../../computer-architecture/modules/10-performance-and-security/overview.ru.md)
+- Теория: [JIT-компиляция](../../../compilers/modules/10-jit/overview.ru.md) — специализирующий интерпретатор и JIT CPython

@@ -101,3 +101,4 @@ Positive
 - Before: [05 · OOP](../05-oop/overview.en.md), [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
 - Next: [18 · Performance](../18-performance/overview.en.md)
 - Analogues: [C#: memory and GC](../../../csharp/modules/12-memory-and-gc/overview.en.md), [C#: reflection and source generators](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md)
+- Theory: [runtime and garbage collection](../../../compilers/modules/09-runtime-and-gc/overview.en.md) — reference counting, the cycle collector and generations

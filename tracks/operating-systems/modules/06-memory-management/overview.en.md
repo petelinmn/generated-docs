@@ -80,3 +80,4 @@ worst 300
 - Prerequisites: [02 · Processes](../02-processes-and-threads/overview.en.md)
 - Next: [07 · Virtual memory](../07-virtual-memory/overview.en.md)
 - Hardware side: [virtual memory](../../../computer-architecture/modules/07-virtual-memory/overview.en.md)
+- In other tracks: [runtime and garbage collection](../../../compilers/modules/09-runtime-and-gc/overview.en.md) — how languages manage the heap on top of the OS

@@ -97,3 +97,4 @@ $ go build "-gcflags=-m -l" .
 - [Go scheduler and memory model](../16-scheduler-and-memory-model/overview.en.md)
 - [Go performance and profiling](../17-performance-and-profiling/overview.en.md)
 - [Rust smart pointers](../../../rust/modules/11-smart-pointers/overview.en.md)
+- Theory: [runtime and garbage collection](../../../compilers/modules/09-runtime-and-gc/overview.en.md) — tri-color marking and barriers

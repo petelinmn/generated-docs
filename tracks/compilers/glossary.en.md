@@ -8,7 +8,7 @@ slug: compilers
 tags: [compiler, glossary]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Glossary: Compilers and programming languages
@@ -260,3 +260,129 @@ An optimization that removes computations whose result nobody reads; side effect
 <!-- match: common subexpression, common subexpressions, CSE -->
 
 An expression computed again with the same operands; the optimization replaces the repeat with the result of the first computation. [More](modules/07-intermediate-representation/advanced.en.md)
+
+## Instruction selection
+
+<!-- match: instruction selection, instruction selector -->
+
+The back-end stage that picks machine instructions for IR operations, trying to cover them with as few instructions as possible. [More](modules/08-code-generation/basics.en.md)
+
+## Register allocation
+
+<!-- match: register allocation, register allocator -->
+
+Deciding which values to keep in the processor's few registers and which to spill to memory. [More](modules/08-code-generation/advanced.en.md)
+
+## Liveness analysis
+
+<!-- match: liveness, liveness analysis, live interval, live intervals -->
+
+A backward data-flow analysis: which values will still be read at each program point. Two values live at the same time cannot share a register. [More](modules/08-code-generation/advanced.en.md)
+
+## Linear scan
+
+<!-- match: linear scan -->
+
+A fast single-pass register allocation algorithm over live intervals; JIT compilers like it. [More](modules/08-code-generation/advanced.en.md)
+
+## Graph coloring
+
+<!-- match: graph coloring, interference graph -->
+
+Register allocation as coloring the interference graph: adjacent (simultaneously live) names get different registers. [More](modules/08-code-generation/advanced.en.md)
+
+## Spill
+
+<!-- match: spill, spills, spilled, spilling -->
+
+Moving a value from a register to memory when registers run out; it costs extra loads and stores. [More](modules/08-code-generation/advanced.en.md)
+
+## Calling convention
+
+<!-- match: calling convention, calling conventions -->
+
+ABI rules: which registers hold arguments and the result and which registers a function must preserve. They differ between Linux and Windows x86-64. [More](modules/08-code-generation/expert.en.md)
+
+## Garbage collector
+
+<!-- match: garbage collector, garbage collectors, garbage collection, =GC -->
+
+The part of the runtime that automatically frees the memory of objects the program can no longer reach. [More](modules/09-runtime-and-gc/basics.en.md)
+
+## Reference counting
+
+<!-- match: reference counting, reference count -->
+
+Every object keeps the number of references to it and is freed when it drops to zero. Cycles are not freed this way. [More](modules/09-runtime-and-gc/basics.en.md)
+
+## Mark-and-sweep
+
+<!-- match: mark-and-sweep, mark-sweep -->
+
+Tracing collection in two phases: mark everything reachable from the roots, then free whatever is unmarked. [More](modules/09-runtime-and-gc/basics.en.md)
+
+## Generational collection
+
+<!-- match: generational hypothesis, generational GC, generational collector, generational collection -->
+
+Collection based on the observation that most objects die young: the young generation is collected often and cheaply. [More](modules/09-runtime-and-gc/advanced.en.md)
+
+## Write barrier
+
+<!-- match: write barrier, write barriers -->
+
+Code the compiler inserts into every pointer store so that the collector does not lose a live object. [More](modules/09-runtime-and-gc/advanced.en.md)
+
+## Tri-color marking
+
+<!-- match: tri-color marking, tricolor marking -->
+
+Describing marking with colors: white not found, gray found but not scanned, black scanned. Invariant: black never points to white. [More](modules/09-runtime-and-gc/expert.en.md)
+
+## Weak reference
+
+<!-- match: weak reference, weak references -->
+
+A reference that does not keep its object alive: after the object is collected it returns an empty value. [More](modules/09-runtime-and-gc/advanced.en.md)
+
+## Safepoint
+
+<!-- match: safepoint, safepoints -->
+
+A place in the code where a thread can stop for garbage collection or deoptimization and where the location of every reference is known. [More](modules/09-runtime-and-gc/expert.en.md)
+
+## Tiered compilation
+
+<!-- match: tiered compilation -->
+
+Code first runs in a cheap tier that collects a profile, and hot code is recompiled by an optimizing tier. [More](modules/10-jit/basics.en.md)
+
+## Warm-up
+
+<!-- match: warm-up, warmup -->
+
+The period while code still runs in a slow tier and gets compiled; benchmarks measure only after it. [More](modules/10-jit/basics.en.md)
+
+## Speculative optimization
+
+<!-- match: speculative optimization, speculation, speculations -->
+
+Code is specialized for the observed behavior ("always int") and protected by a guard; when it fails, deoptimization follows. [More](modules/10-jit/advanced.en.md)
+
+## Deoptimization
+
+<!-- match: deoptimization, deoptimizations, deoptimize, deoptimized -->
+
+A transition from optimized code back to general code when a JIT compiler's assumption turns out wrong. [More](modules/10-jit/advanced.en.md)
+
+## Inline cache
+
+<!-- match: inline cache, inline caches -->
+
+A cache of a method lookup result right at the call site; it can be monomorphic, polymorphic or megamorphic. [More](modules/10-jit/advanced.en.md)
+
+## OSR
+
+<!-- match: =OSR, on-stack replacement -->
+
+On-stack replacement: switching from an interpreted frame to a compiled one in the middle of a long loop. [More](modules/10-jit/advanced.en.md)

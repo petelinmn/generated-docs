@@ -79,3 +79,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - [Производительность и профилирование Go](../../../golang/modules/17-performance-and-profiling/overview.ru.md)
 - [Производительность и память в Rust](../../../rust/modules/19-performance-and-memory/overview.ru.md)
 - Оценка до измерения: [анализ сложности](../../../algorithms/modules/01-complexity-analysis/overview.ru.md)
+- Теория: [JIT-компиляция](../../../compilers/modules/10-jit/overview.ru.md) — прогрев, уровни компиляции и деоптимизация

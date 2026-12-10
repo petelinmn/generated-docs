@@ -97,3 +97,4 @@ $ go build "-gcflags=-m -l" .
 - [Планировщик и модель памяти Go](../16-scheduler-and-memory-model/overview.ru.md)
 - [Производительность и профилирование Go](../17-performance-and-profiling/overview.ru.md)
 - [Умные указатели в Rust](../../../rust/modules/11-smart-pointers/overview.ru.md)
+- Теория: [среда выполнения и сборка мусора](../../../compilers/modules/09-runtime-and-gc/overview.ru.md) — трёхцветная маркировка и барьеры

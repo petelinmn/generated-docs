@@ -91,3 +91,4 @@ work measure true
 - Аналоги: [Python: производительность](../../../python/modules/18-performance/overview.ru.md)
 - [RxJS: паттерны и подвохи](../../../rxjs/modules/12-patterns-and-pitfalls/overview.ru.md)
 - [Angular: производительность](../../../angular/modules/15-performance/overview.ru.md)
+- Теория: [сборка мусора](../../../compilers/modules/09-runtime-and-gc/overview.ru.md) и [JIT-компиляция](../../../compilers/modules/10-jit/overview.ru.md) — поколения, встроенные кеши, деоптимизации

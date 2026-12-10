@@ -80,3 +80,4 @@ The source string turned into tokens, then into an assignment tree, then into co
 - Next: [lexical analysis](../02-lexing/overview.en.md) and the other modules of the [roadmap](../../overview.en.md)
 - Prerequisites: [recursion](../../../algorithms/modules/04-recursion-and-binary-search/overview.en.md)
 - In other tracks: [the .NET platform](../../../csharp/modules/01-dotnet-platform/overview.en.md) (IL and JIT), [automata](../../../theory-of-computation/modules/06-finite-automata/overview.en.md) and [context-free languages](../../../theory-of-computation/modules/07-context-free-languages/overview.en.md), [assembly and calls](../../../computer-architecture/modules/04-assembly-and-calls/overview.en.md)
+- More on JIT: [JIT compilation](../10-jit/overview.en.md)

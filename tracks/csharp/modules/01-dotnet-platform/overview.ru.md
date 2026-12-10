@@ -79,3 +79,4 @@ Hello, Alice! Running HelloFileApp on .NET 11
 - [Пакеты и модули Go](../../../golang/modules/06-packages-and-modules/overview.ru.md)
 - [Основы Rust и Cargo](../../../rust/modules/01-basics-and-cargo/overview.ru.md)
 - В других треках: [конвейер компилятора и интерпретаторы](../../../compilers/modules/01-pipeline-and-interpreters/overview.ru.md) — IL, JIT и AOT на общем фоне
+- Теория: [JIT-компиляция](../../../compilers/modules/10-jit/overview.ru.md) — уровни компиляции, динамический PGO и OSR

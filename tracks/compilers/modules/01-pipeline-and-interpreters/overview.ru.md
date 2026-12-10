@@ -80,3 +80,4 @@ Module(body=[Assign(targets=[Name(id='x', ctx=Store())], value=BinOp(left=Consta
 - Дальше: [лексический анализ](../02-lexing/overview.ru.md) и остальные модули [дорожной карты](../../overview.ru.md)
 - Пререквизиты: [рекурсия](../../../algorithms/modules/04-recursion-and-binary-search/overview.ru.md)
 - В других треках: [платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md) (IL и JIT), [автоматы](../../../theory-of-computation/modules/06-finite-automata/overview.ru.md) и [контекстно-свободные языки](../../../theory-of-computation/modules/07-context-free-languages/overview.ru.md), [ассемблер и вызовы](../../../computer-architecture/modules/04-assembly-and-calls/overview.ru.md)
+- Подробнее о JIT: [JIT-компиляция](../10-jit/overview.ru.md)

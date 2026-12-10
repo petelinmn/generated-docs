@@ -75,3 +75,4 @@ factorial(n=3) -> factorial(n=2) -> factorial(n=1)
 - Пререквизиты: [03 · Процессор и команды](../03-cpu-and-instructions/overview.ru.md)
 - Дальше: [05 · Иерархия памяти и кеши](../05-memory-hierarchy/overview.ru.md)
 - Рекурсия: [алгоритмы](../../../algorithms/modules/04-recursion-and-binary-search/overview.ru.md)
+- В других треках: [генерация кода](../../../compilers/modules/08-code-generation/overview.ru.md) — выбор инструкций, регистры и соглашения о вызовах в компиляторе

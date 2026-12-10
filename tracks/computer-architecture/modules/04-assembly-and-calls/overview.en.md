@@ -75,3 +75,4 @@ factorial(n=3) -> factorial(n=2) -> factorial(n=1)
 - Prerequisites: [03 · CPU and instructions](../03-cpu-and-instructions/overview.en.md)
 - Next: [05 · Memory hierarchy and caches](../05-memory-hierarchy/overview.en.md)
 - Recursion: [algorithms](../../../algorithms/modules/04-recursion-and-binary-search/overview.en.md)
+- In other tracks: [code generation](../../../compilers/modules/08-code-generation/overview.en.md) — instruction selection, registers and calling conventions in a compiler

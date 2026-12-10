@@ -83,3 +83,4 @@ fn main() {
 - [Rust advanced type system](../16-advanced-types/overview.en.md)
 - [Rust unsafe and FFI](../18-unsafe-and-ffi/overview.en.md)
 - [Rust performance and memory](../19-performance-and-memory/overview.en.md)
+- Theory: [runtime and garbage collection](../../../compilers/modules/09-runtime-and-gc/overview.en.md) — reference counting versus tracing collection

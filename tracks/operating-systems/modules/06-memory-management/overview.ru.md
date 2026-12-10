@@ -80,3 +80,4 @@ worst 300
 - Пререквизиты: [02 · Процессы](../02-processes-and-threads/overview.ru.md)
 - Дальше: [07 · Виртуальная память](../07-virtual-memory/overview.ru.md)
 - Аппаратная сторона: [виртуальная память](../../../computer-architecture/modules/07-virtual-memory/overview.ru.md)
+- В других треках: [среда выполнения и сборка мусора](../../../compilers/modules/09-runtime-and-gc/overview.ru.md) — как языки управляют кучей поверх ОС
