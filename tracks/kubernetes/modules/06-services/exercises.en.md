@@ -8,7 +8,7 @@ slug: 06-services
 part: 1
 tags: [service, clusterip, dns, headless-service, nodeport, endpointslice]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Exercises: Service and networking
@@ -30,6 +30,8 @@ updated: 2026-11-22
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/01-first-service.sh`](code/solutions/01-first-service.sh)
 
 ```yaml
 apiVersion: v1
@@ -72,6 +74,8 @@ All three pods answered: the choice is random, so the shares are unequal.
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/02-dns-names.sh`](code/solutions/02-dns-names.sh)
+
 ```bash
 for n in web web.learn-06 web.learn-06.svc web.learn-06.svc.cluster.local; do
   kubectl -n learn-06 exec client -- wget -qO- -T 3 http://$n
@@ -105,6 +109,8 @@ The short name works because of the `search` list; `10.96.0.10` is the ClusterIP
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/03-stable-address-and-breakages.sh`](code/solutions/03-stable-address-and-breakages.sh)
 
 ```yaml
 apiVersion: v1
@@ -150,6 +156,8 @@ The node IP: `kubectl get node -o wide`. NodePort check: `docker exec learn-cont
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/04-other-types.sh`](code/solutions/04-other-types.sh)
 
 ```yaml
 apiVersion: v1
@@ -204,6 +212,8 @@ A NodePort opens a port on every node, a headless service returns pod addresses 
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/05-kube-proxy-and-readiness.sh`](code/solutions/05-kube-proxy-and-readiness.sh)
 
 ```bash
 docker exec learn-control-plane sh -c 'iptables-save -t nat | grep "learn-06/web:http"'

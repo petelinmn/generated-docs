@@ -9,14 +9,14 @@ part: 1
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, pod, port-forward]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Локальный кластер и kubectl: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 **Пререквизиты:** [01 · Контейнеры и Docker](../01-containers/overview.ru.md), [02 · Архитектура Kubernetes](../02-architecture/overview.ru.md) · **Время:** ~2 ч
 
@@ -65,6 +65,8 @@ kind delete cluster --name learn
 
 ## kubeconfig и контексты
 
+**Код:** [`examples/05-kubeconfig.sh`](code/examples/05-kubeconfig.sh)
+
 `kubectl` берёт адрес API server и учётные данные из файла kubeconfig (по умолчанию `~/.kube/config`). В нём три списка:
 
 | Раздел | Что хранит |
@@ -108,6 +110,8 @@ $ kubectl get pods
 Вернуть по умолчанию: `kubectl config set-context kind-learn --namespace=`. Убрать за собой: `kubectl delete namespace learn-03` — удалит всё, что внутри.
 
 ## Первый манифест
+
+**Код:** [`examples/01-pod.yaml`](code/examples/01-pod.yaml), [`examples/02-first-pod.sh`](code/examples/02-first-pod.sh)
 
 Манифест — YAML-описание объекта. Минимальный Pod:
 

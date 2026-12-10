@@ -1,0 +1,30 @@
+# Example: init containers run one by one before the app; a failing one blocks the pod.
+#
+# Module: kubernetes/04-pods (advanced)
+# Run:    kubectl -n learn-04 apply -f examples/06-init-containers.yaml
+#         kubectl -n learn-04 get pod init-demo -w   -> Init:0/2, Init:1/2, Running
+#         kubectl -n learn-04 get pod init-fail       -> Init:Error / Init:CrashLoopBackOff
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: init-demo}
+spec:
+  terminationGracePeriodSeconds: 1
+  initContainers:
+    # Typical jobs: wait for a dependency, render config into a shared volume, run migrations.
+    - {name: wait-a, image: alpine:3.22, command: ["sh", "-c", "echo init-a; sleep 6"]}
+    - {name: wait-b, image: alpine:3.22, command: ["sh", "-c", "echo init-b; sleep 3"]}
+  containers:
+    - {name: app, image: alpine:3.22, command: ["sh", "-c", "echo app-started; sleep 3600"]}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: init-fail}
+spec:
+  terminationGracePeriodSeconds: 1
+  initContainers:
+    # restartPolicy Always (default) => kubelet retries the init container with back-off;
+    # "app" never starts while it fails.
+    - {name: setup, image: alpine:3.22, command: ["sh", "-c", "echo failing; exit 1"]}
+  containers:
+    - {name: app, image: alpine:3.22, command: ["sleep", "3600"]}

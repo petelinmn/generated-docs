@@ -8,7 +8,7 @@ slug: 02-architecture
 part: 1
 tags: [kubernetes, architecture, controller, scheduler, etcd, finalizers]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Exercises: Kubernetes architecture
@@ -25,17 +25,19 @@ updated: 2026-11-22
 
 <details><summary>Hint</summary>
 
-`kubectl get events` can print selected fields through `-o custom-columns`. The source field is `.source.component`.
+`kubectl get events` can print selected fields through `-o custom-columns`. The source field is `.reportingComponent`: the older field `.source.component` is empty (`<none>`) for scheduler events.
 
 </details>
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/01-event-chain.sh`](code/solutions/01-event-chain.sh)
+
 ```bash
 kubectl create namespace learn-02
 kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
 kubectl -n learn-02 rollout status deploy/web
-kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.source.component,MSG:.message
+kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.reportingComponent,MSG:.message
 ```
 
 ```text
@@ -72,6 +74,8 @@ Owners are recorded in `metadata.ownerReferences`. Use `-o custom-columns` with 
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/02-owners.sh`](code/solutions/02-owners.sh)
+
 ```bash
 kubectl -n learn-02 get pods -o custom-columns=NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].kind
 kubectl -n learn-02 get rs   -o custom-columns=NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].kind
@@ -96,6 +100,8 @@ The scheduler in kind is a static pod: it is enough to move its manifest out of 
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/03-stop-scheduler.sh`](code/solutions/03-stop-scheduler.sh)
 
 ```bash
 docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/
@@ -133,6 +139,8 @@ The record version is `metadata.resourceVersion`. Replace it with `sed` before `
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/04-conflict.sh`](code/solutions/04-conflict.sh)
+
 ```bash
 kubectl -n learn-02 get deploy web -o jsonpath='{.metadata.resourceVersion}{"\n"}'
 kubectl -n learn-02 get deploy web -o json \
@@ -168,6 +176,8 @@ Error from server (NotFound): configmaps "fin" not found
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/05-finalizer.sh`](code/solutions/05-finalizer.sh)
 
 ```bash
 kubectl -n learn-02 create configmap fin --from-literal=a=b

@@ -9,14 +9,14 @@ part: 1
 tags: [container, docker, image, dockerfile, registry, layers, volume]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 для примеров"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Контейнеры и Docker: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 **Пререквизиты:** [трек Linux](../../../linux/overview.ru.md) (процессы, файловая система) · **Время:** ~2 ч
 
@@ -34,6 +34,8 @@ updated: 2026-11-22
 Аналогия из программирования: образ — класс, контейнер — объект.
 
 ## Тестовое приложение
+
+**Код:** [`examples/01-hello/main.go`](code/examples/01-hello/main.go)
 
 Для всех примеров модуля берём крошечный HTTP-сервер на Go. Язык не важен: нужен единственный исполняемый файл.
 
@@ -63,6 +65,8 @@ func main() {
 Сервер читает приветствие из переменной окружения `GREETING` и отвечает именем хоста. В контейнере имя хоста — идентификатор контейнера, по нему удобно видеть, какой экземпляр ответил. В папке рядом лежит `go.mod` с содержимым `module hello` и `go 1.24`.
 
 ## Dockerfile
+
+**Код:** [`examples/01-hello/Dockerfile.single`](code/examples/01-hello/Dockerfile.single)
 
 Dockerfile — текстовый рецепт сборки образа. Простейший вариант:
 

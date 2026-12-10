@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 05-deployments
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [deployment, replicaset, rolling-update, rollback, scaling, rollout, strategy, revision]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # Deployment and ReplicaSet
@@ -78,8 +78,8 @@ deployment "web" successfully rolled out
 | [2. Advanced](advanced.en.md) | how a rolling update goes step by step, `maxSurge` and `maxUnavailable`, `Recreate`, history and `change-cause`, a stuck rollout and `progressDeadlineSeconds`, pause/resume, `rollout restart` |
 | [3. Expert](expert.en.md) | controller internals and the template hash, a reference of Deployment fields, conditions, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn kubernetes 05-deployments level 5` |
-| 6. Tests | not generated yet — `/learn kubernetes 05-deployments level 6` |
+| [5. Runnable examples](code/examples/) | a Deployment, update strategies, revision history, restarts and the immutable selector and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `bats tests` in the `code/` folder: kubeconform and checks in a kind cluster |
 
 ## Related materials
 

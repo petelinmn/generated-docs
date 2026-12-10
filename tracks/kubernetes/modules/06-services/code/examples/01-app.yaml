@@ -1,0 +1,31 @@
+# Example: the app behind the Service — 3 nginx pods that say who they are — and a client pod.
+#
+# Module: kubernetes/06-services (basics)
+# Run:    kubectl -n learn-06 apply -f examples/01-app.yaml
+# Tests:  bats tests (from the code/ folder)
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}      # the Service selects pods by this label
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.29
+          ports:
+            # A named port: the Service refers to "http", so the number can change in one place.
+            - {name: http, containerPort: 80}
+          # Each pod serves its own hostname (= pod name): responses show who answered.
+          command: ["sh", "-c", "echo \"hello from $(hostname)\" > /usr/share/nginx/html/index.html; exec nginx -g 'daemon off;'"]
+---
+# A pod to call the Service from inside the cluster (wget, nslookup, ping from busybox).
+apiVersion: v1
+kind: Pod
+metadata: {name: client}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - {name: c, image: alpine:3.22, command: ["sleep", "3600"]}

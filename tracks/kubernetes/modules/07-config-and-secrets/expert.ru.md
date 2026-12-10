@@ -9,14 +9,14 @@ part: 1
 tags: [configmap, secret, etcd, encryption-at-rest, rbac, secret-types, external-secrets, sealed-secrets, tmpfs]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # ConfigMap и Secret: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 ## Под капотом
 
@@ -85,7 +85,7 @@ no
 |---|---|---|---|
 | одна переменная | `env[].valueFrom.configMapKeyRef` / `secretKeyRef` | нет | `/proc/<pid>/environ` |
 | все ключи как переменные | `envFrom[].configMapRef` / `secretRef` (+ `prefix`) | нет | `/proc/<pid>/environ` |
-| том | `volumes[].configMap` / `secret` (+ `items`, `defaultMode`, `optional`) | да (~минута) | файловая система контейнера |
+| том | `volumes[].configMap` / `secret` (+ `items`, `defaultMode`, `optional`) | да (до ~минуты) | файловая система контейнера |
 | том + `subPath` | `volumeMounts[].subPath` | нет | файл |
 
 `optional: true` разрешает отсутствие объекта или ключа. С префиксом `envFrom` даёт переменные вида `CFG_good`; ключ `bad-name` попал как `CFG_bad-name` (имя с дефисом допустимо для контейнера, но неудобно для оболочки).
@@ -97,12 +97,12 @@ no
 | `Opaque` | произвольные данные (по умолчанию) | — | да |
 | `kubernetes.io/dockerconfigjson` | доступ к реестру образов (`imagePullSecrets`) | `.dockerconfigjson` | да |
 | `kubernetes.io/tls` | пара сертификат и ключ | `tls.crt`, `tls.key` | да: без ключей объект отклонён |
-| `kubernetes.io/basic-auth` | логин и пароль | `username` или `password` | нет |
-| `kubernetes.io/ssh-auth` | SSH-ключ | `ssh-privatekey` | нет |
-| `kubernetes.io/service-account-token` | токен ServiceAccount | — | нет |
-| `bootstrap.kubernetes.io/token` | токен присоединения нод | — | нет |
+| `kubernetes.io/basic-auth` | логин и пароль | `username` или `password` | да: без обоих отклонён, с одним `username` принят |
+| `kubernetes.io/ssh-auth` | SSH-ключ | `ssh-privatekey` | да: без ключа отклонён |
+| `kubernetes.io/service-account-token` | токен ServiceAccount | аннотация `kubernetes.io/service-account.name` | да: без аннотации отклонён |
+| `bootstrap.kubernetes.io/token` | токен присоединения нод | — | да: с произвольным ключом принят (`--dry-run=server`) |
 
-> ⚠️ Проверить: типы `basic-auth`, `ssh-auth`, `service-account-token`, `bootstrap.kubernetes.io/token` и их обязательные ключи даны по документации и не создавались в этом материале.
+Проверка — [`examples/10-secret-types.sh`](code/examples/10-secret-types.sh): API server отвечает, например, `Secret "probe" is invalid: data[ssh-privatekey]: Required value`.
 
 ## Подвохи
 
@@ -121,6 +121,8 @@ S3cr3t!
 
 ### Подвох: секрет в переменной виден в /proc
 
+**Код:** [`examples/04-inside-the-pod.sh`](code/examples/04-inside-the-pod.sh)
+
 ```text
 $ kubectl -n learn-07 exec app -- sh -c 'cat /proc/1/environ | tr "\0" "\n" | grep DB_PASSWORD'
 DB_PASSWORD=S3cr3t!
@@ -138,9 +140,13 @@ DB_PASSWORD=S3cr3t!
 
 ### Подвох: тип kubernetes.io/tls без ключей отклоняется
 
+**Код:** [`examples/10-secret-types.sh`](code/examples/10-secret-types.sh)
+
 `error: failed to create secret Secret "bad" is invalid: [data[tls.crt]: Required value, data[tls.key]: Required value]`. Проверка выполняется на стороне API по типу.
 
 ### Подвох: объект больше 1 МиБ
+
+**Код:** [`examples/02-create-from-sources.sh`](code/examples/02-create-from-sources.sh)
 
 ```text
 error: failed to create configmap: ConfigMap "huge" is invalid: []: Too long: may not be more than 1048576 bytes
@@ -149,6 +155,8 @@ error: failed to create configmap: ConfigMap "huge" is invalid: []: Too long: ma
 Большие файлы не помещаются: используйте том (PersistentVolume), образ или внешнее хранилище.
 
 ### Подвох: `--from-env-file` нельзя смешивать с другими источниками
+
+**Код:** [`examples/02-create-from-sources.sh`](code/examples/02-create-from-sources.sh)
 
 ```text
 error: from-env-file cannot be combined with from-file or from-literal

@@ -9,18 +9,20 @@ part: 1
 tags: [container, docker, dockerfile, multi-stage-build, dockerignore, non-root, entrypoint, pid1, sigterm, digest]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 для примеров"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Контейнеры и Docker: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 Опирается на [базовую теорию](basics.ru.md): тестовое приложение и команды `docker build` и `docker run` не повторяются.
 
 ## Multi-stage сборка
+
+**Код:** [`examples/01-hello/Dockerfile`](code/examples/01-hello/Dockerfile)
 
 Для сборки Go нужен компилятор на сотни мегабайт, для запуска — только готовый бинарник. Multi-stage разделяет эти задачи: в одном Dockerfile несколько `FROM`, финальный образ берёт из предыдущих стадий только нужные файлы через `COPY --from`.
 
@@ -55,6 +57,8 @@ layers=8
 
 ## Кэш слоёв и .dockerignore
 
+**Код:** [`examples/01-hello/.dockerignore`](code/examples/01-hello/.dockerignore)
+
 Кэш сбрасывается с первого изменившегося шага, поэтому порядок такой: сначала то, что меняется редко (манифест зависимостей и их установка), потом исходный код. В примере `go.mod` копируется отдельно от `*.go`: правка исходников не заставляет пересчитывать шаги до `COPY *.go`.
 
 Второй источник лишних пересборок — контекст сборки: всё содержимое папки, которую передаёт `docker build`. `COPY . .` без `.dockerignore` забирает в образ и секреты, и тяжёлые папки. Опыт: папка с `.env`, `a.txt` и `node_modules` на 5 МБ.
@@ -78,6 +82,8 @@ a.txt
 
 ## Не запускать от root
 
+**Код:** [`examples/02-non-root/Dockerfile`](code/examples/02-non-root/Dockerfile)
+
 По умолчанию процесс в контейнере работает от root. Если злоумышленник выйдет за пределы приложения, права у него будут максимальными внутри контейнера. Инструкция `USER` переключает пользователя:
 
 ```dockerfile
@@ -97,6 +103,8 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 В Kubernetes то же задаётся в `securityContext` (модуль 17); там можно запретить запуск от root на уровне кластера.
 
 ## ENTRYPOINT и CMD
+
+**Код:** [`examples/03-entrypoint-cmd/Dockerfile`](code/examples/03-entrypoint-cmd/Dockerfile)
 
 - `ENTRYPOINT` — что запускать, `CMD` — аргументы по умолчанию. Аргументы после имени образа в `docker run` заменяют `CMD`; `--entrypoint` заменяет `ENTRYPOINT`.
 - Если задан только `CMD`, `docker run образ команда` заменяет всю команду.
@@ -119,6 +127,8 @@ replaced
 В Kubernetes соответствие такое: `command` в манифесте заменяет `ENTRYPOINT`, `args` — `CMD`.
 
 ## PID 1 и SIGTERM
+
+**Код:** [`examples/04-pid1/Dockerfile.exec`](code/examples/04-pid1/Dockerfile.exec), [`examples/04-pid1/Dockerfile.shell2`](code/examples/04-pid1/Dockerfile.shell2)
 
 `docker stop` посылает главному процессу `SIGTERM`, ждёт 10 секунд и, если процесс жив, посылает `SIGKILL`. Главный процесс контейнера — PID 1 в его namespace, а ядро не применяет к PID 1 действия по умолчанию для сигналов: если программа не установила обработчик `SIGTERM`, она его игнорирует.
 

@@ -1,0 +1,37 @@
+# Example: the configuration objects the module uses — two ConfigMaps and a Secret.
+#
+# Module: kubernetes/07-config-and-secrets (basics)
+# Run:    kubectl -n learn-07 apply -f examples/01-config.yaml
+#         kubectl -n learn-07 get secret db -o jsonpath='{.data.password}' | base64 -d   -> S3cr3t!
+# The same objects from the command line: examples/02-create-from-sources.sh
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  # Values are always strings: an unquoted 30 would be a YAML number and is rejected.
+  MODE: prod
+  TIMEOUT: "30"
+  # A key with a dot is fine for files; as an env var name it would be renamed or skipped.
+  nginx.conf: |
+    server { listen 80; }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: from-env
+data:
+  GREETING: hello
+  LOG_LEVEL: debug
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db
+type: Opaque          # the default: arbitrary keys
+# stringData takes plain text; the API stores it base64-encoded under data.
+# Plain text in a manifest means: never commit this file to Git as is.
+stringData:
+  username: admin
+  password: S3cr3t!

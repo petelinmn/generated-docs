@@ -9,14 +9,14 @@ part: 1
 tags: [pod, container, lifecycle, restart-policy, crashloopbackoff, logs, events]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 **Prerequisites:** [03 · Local cluster and kubectl](../03-local-cluster-and-kubectl/overview.en.md) · **Time:** ~2 h
 
@@ -27,6 +27,8 @@ All examples were run in a kind cluster (Kubernetes 1.37.0), namespace `learn-04
 Kubernetes does not run containers "bare": it wraps them in a Pod. A pod is the unit of scheduling, networking and lifecycle. If you understand how a pod goes from `Pending` to `Running`, what `Completed` and `CrashLoopBackOff` mean and how to read events, you can sort out most problems in a cluster.
 
 ## The pod manifest
+
+**Code:** [`examples/01-web.yaml`](code/examples/01-web.yaml)
 
 ```yaml
 apiVersion: v1
@@ -123,6 +125,8 @@ kubectl -n learn-04 exec -it web -- sh
 If there are several containers, the `-c <name>` flag is needed (more in [advanced](advanced.en.md#several-containers-in-a-pod)).
 
 ## restartPolicy: what happens when a container ends
+
+**Code:** [`examples/02-restart-policies.yaml`](code/examples/02-restart-policies.yaml)
 
 Three pods with different policies and commands (image `alpine:3.22`):
 

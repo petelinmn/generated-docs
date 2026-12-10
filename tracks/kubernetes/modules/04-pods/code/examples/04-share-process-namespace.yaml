@@ -1,0 +1,17 @@
+# Example: one process list for all containers of the pod.
+#
+# Module: kubernetes/04-pods (advanced)
+# Run:    kubectl -n learn-04 apply -f examples/04-share-process-namespace.yaml
+#         kubectl -n learn-04 exec spn -c a -- ps   -> /pause as PID 1, both sleeps visible
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: spn}
+spec:
+  # PID 1 becomes the sandbox's /pause process, which also reaps zombies.
+  # Useful for debugging sidecars; it also lets containers signal each other.
+  shareProcessNamespace: true
+  terminationGracePeriodSeconds: 1     # sleep ignores SIGTERM: do not wait 30 s on delete
+  containers:
+    - {name: a, image: alpine:3.22, command: ["sleep", "3600"]}
+    - {name: b, image: alpine:3.22, command: ["sleep", "3601"]}

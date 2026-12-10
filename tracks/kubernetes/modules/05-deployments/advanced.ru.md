@@ -9,18 +9,20 @@ part: 1
 tags: [deployment, rolling-update, maxsurge, maxunavailable, recreate, rollback, revision, progress-deadline, pause, rollout-restart]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Deployment и ReplicaSet: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 Опирается на [базовую теорию](basics.ru.md): манифест, масштабирование и простое обновление не повторяются.
 
 ## Rolling update по шагам
+
+**Код:** [`examples/02-max-surge-zero.yaml`](code/examples/02-max-surge-zero.yaml), [`examples/03-surge-and-unavailable-zero.yaml`](code/examples/03-surge-and-unavailable-zero.yaml)
 
 Что именно происходит при смене образа у Deployment на 3 реплики (значения по умолчанию: `maxSurge: 25%`, `maxUnavailable: 25%`)? Наблюдение за ReplicaSet-ами во время обновления (`kubectl get rs -w`); `web-6d8567df8` — старый (nginx:1.28), `web-c5748c689` — новый (nginx:1.29). Поля: желаемое число, текущее, готовое.
 
@@ -69,7 +71,11 @@ spec:
 
 Оба параметра не могут быть нулевыми одновременно: обновление не сможет начаться.
 
-> ⚠️ Проверить: запрет одновременных нулей у `maxSurge` и `maxUnavailable` дан по документации и не воспроизводился.
+API server отклоняет такой манифест ([`examples/03-surge-and-unavailable-zero.yaml`](code/examples/03-surge-and-unavailable-zero.yaml)), хотя схема его пропускает:
+
+```text
+The Deployment "web-stuck" is invalid: spec.strategy.rollingUpdate.maxUnavailable: Invalid value: 0: may not be 0 when `maxSurge` is 0
+```
 
 ## Стратегия Recreate
 
@@ -84,6 +90,8 @@ Running (3 старых) → Terminating (3) → Pending → ContainerCreating �
 Старые и новые поды не работают одновременно: между ними есть простой. `rollingUpdate: null` нужно передать, иначе API отклонит конфликтующие настройки. Применяйте `Recreate`, когда две версии не могут работать вместе (например, несовместимая схема БД) и простой допустим.
 
 ## История ревизий и откат
+
+**Код:** [`examples/04-history.sh`](code/examples/04-history.sh)
 
 Каждый ReplicaSet соответствует ревизии. История:
 
@@ -130,7 +138,7 @@ REVISION  CHANGE-CAUSE
 
 Старая ревизия оказалась подписана неверно. Правильный порядок: сначала изменить шаблон, затем `kubectl annotate deploy web kubernetes.io/change-cause="…" --overwrite`. Флаг `--record` устарел.
 
-> ⚠️ Проверить: статус флага `--record` (устарел или удалён) в kubectl 1.36 не проверялся запуском.
+В kubectl 1.36 флаг ещё работает, но выводит `Flag --record has been deprecated, --record will be removed in the future` ([`examples/04-history.sh`](code/examples/04-history.sh)).
 
 ## Застрявший деплой
 
@@ -194,6 +202,8 @@ web-79f5c5889 0 0 0
 
 ## Перезапуск без изменения образа
 
+**Код:** [`examples/05-restart-and-selector.sh`](code/examples/05-restart-and-selector.sh)
+
 ```text
 $ kubectl -n learn-05 rollout restart deploy/web
 deployment.apps/web restarted
@@ -204,6 +214,8 @@ $ kubectl -n learn-05 get deploy web -o jsonpath='{.spec.template.metadata.annot
 Команда меняет шаблон: добавляет аннотацию `restartedAt`. Это новый хэш шаблона, новый ReplicaSet и плавный rolling update, а не одномоментный перезапуск. Время записывается в часовом поясе клиента.
 
 ## Неизменяемый selector
+
+**Код:** [`examples/05-restart-and-selector.sh`](code/examples/05-restart-and-selector.sh)
 
 Менять `spec.selector` у существующего Deployment нельзя; попытка получает ошибку валидации:
 

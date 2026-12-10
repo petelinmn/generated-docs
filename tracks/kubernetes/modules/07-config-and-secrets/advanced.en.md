@@ -9,18 +9,20 @@ part: 1
 tags: [configmap, secret, subpath, immutable, optional, default-mode, secret-types, rollout, binarydata]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # ConfigMap and Secret: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 Builds on [basics](basics.en.md): creating objects and the three ways to attach are not repeated.
 
 ## Updating values
+
+**Code:** [`examples/05-update-propagation.yaml`](code/examples/05-update-propagation.yaml), [`examples/06-update-propagation.sh`](code/examples/06-update-propagation.sh)
 
 Let us change the ConfigMap from which a pod reads both the variable `APP_MODE` and the file `/etc/cfg/MODE`, plus a second pod whose file is attached through `subPath`:
 
@@ -38,13 +40,15 @@ subPath file: prod
 
 | Way of attaching | Updates after editing the ConfigMap |
 |---|---|
-| a volume (files) | yes, in about a minute (the kubelet syncs periodically; 57 s in the experiment) |
+| a volume (files) | yes, with a delay of up to a minute or more (the kubelet sync period plus the cache delay; 5 to 78 s in the experiments) |
 | a volume with `subPath` | no, the old value stays |
 | `env`, `envFrom` | no, only after the pod is recreated |
 
 Files are updated atomically: the kubelet creates a new directory `..2026_…`, then switches the `..data` link (this is the link chain visible in `ls -la`). The application must notice the file change itself (re-read the config, watch the file). There is no instant update.
 
 ## A ConfigMap change does not restart pods
+
+**Code:** [`examples/07-immutable-and-rollout.sh`](code/examples/07-immutable-and-rollout.sh)
 
 A Deployment that takes values from a ConfigMap through `envFrom` is not updated after the ConfigMap is edited:
 
@@ -70,6 +74,8 @@ Warning: key nginx.conf transferred to NGINX_CONF
 
 ## Immutable objects
 
+**Code:** [`examples/07-immutable-and-rollout.sh`](code/examples/07-immutable-and-rollout.sh)
+
 The field `immutable: true` forbids changing `data`. This protects from accidental edits and reduces the load on the API server (the kubelet does not watch such objects):
 
 ```text
@@ -83,6 +89,8 @@ The flag cannot be removed: the object must be deleted and created again. The pr
 > ⚠️ Verify: the statement that the kubelet does not watch immutable objects is given from documentation and was not reproduced.
 
 ## Missing objects and keys
+
+**Code:** [`examples/08-missing-refs.yaml`](code/examples/08-missing-refs.yaml)
 
 If a ConfigMap or a key is missing, the container does not start. Three pods with `configMapKeyRef`:
 
@@ -105,6 +113,8 @@ $ kubectl -n learn-07 describe pod badkey
 A pod in `CreateContainerConfigError` waits and starts by itself once the needed object appears (in the experiment, ~20 s after creating `nope`). For a volume `optional` is set in `configMap.optional` and `secret.optional`.
 
 ## File permissions, choosing keys and paths
+
+**Code:** [`examples/09-items-and-modes.yaml`](code/examples/09-items-and-modes.yaml)
 
 For volumes you can choose a subset of keys and set paths and permissions:
 
@@ -139,6 +149,8 @@ $ kubectl -n learn-07 get cm bin -o jsonpath='{.binaryData}'
 The tool detected on its own that the file is binary and put it into `binaryData`, not `data`.
 
 ## Secret types
+
+**Code:** [`examples/10-secret-types.sh`](code/examples/10-secret-types.sh)
 
 The type sets the expected keys, and the API checks them:
 

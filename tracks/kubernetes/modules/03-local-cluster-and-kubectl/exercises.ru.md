@@ -8,7 +8,7 @@ slug: 03-local-cluster-and-kubectl
 part: 1
 tags: [kind, kubectl, kubeconfig, context, namespace, apply, diff, multi-node]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Упражнения: локальный кластер и kubectl
@@ -35,6 +35,8 @@ Hello from hello
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/01-first-pod.sh`](code/solutions/01-first-pod.sh)
 
 ```yaml
 # pod.yaml
@@ -86,6 +88,8 @@ Hello from hello
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/02-contexts.sh`](code/solutions/02-contexts.sh)
+
 ```bash
 kubectl config get-contexts
 kubectl config current-context
@@ -117,6 +121,8 @@ Namespace записан в контексте, поэтому `-n` не нуж�
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/03-create-apply-diff.sh`](code/solutions/03-create-apply-diff.sh)
 
 ```bash
 kubectl -n learn-03 delete pod hello --now
@@ -158,6 +164,8 @@ The Pod "hello" is invalid: spec: Forbidden: pod updates may not change fields o
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/04-generate-and-output.sh`](code/solutions/04-generate-and-output.sh)
+
 ```bash
 kubectl create deployment demo --image=nginx:1.29 --dry-run=client -o yaml > demo.yaml
 kubectl -n learn-03 apply -f demo.yaml
@@ -189,6 +197,8 @@ demo-645c7f9dc-kjxff   nginx:1.29   learn-control-plane
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/05-multi-node.sh`](code/solutions/05-multi-node.sh)
 
 ```yaml
 # kind-multi.yaml

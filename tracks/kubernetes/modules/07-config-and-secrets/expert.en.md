@@ -9,14 +9,14 @@ part: 1
 tags: [configmap, secret, etcd, encryption-at-rest, rbac, secret-types, external-secrets, sealed-secrets, tmpfs]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # ConfigMap and Secret: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 ## Under the hood
 
@@ -85,7 +85,7 @@ Limits:
 |---|---|---|---|
 | one variable | `env[].valueFrom.configMapKeyRef` / `secretKeyRef` | no | `/proc/<pid>/environ` |
 | all keys as variables | `envFrom[].configMapRef` / `secretRef` (+ `prefix`) | no | `/proc/<pid>/environ` |
-| a volume | `volumes[].configMap` / `secret` (+ `items`, `defaultMode`, `optional`) | yes (~a minute) | the container file system |
+| a volume | `volumes[].configMap` / `secret` (+ `items`, `defaultMode`, `optional`) | yes (up to ~a minute) | the container file system |
 | a volume + `subPath` | `volumeMounts[].subPath` | no | a file |
 
 `optional: true` allows an object or key to be absent. With a `prefix`, `envFrom` gives variables like `CFG_good`; the key `bad-name` came as `CFG_bad-name` (a name with a hyphen is allowed for the container but inconvenient for a shell).
@@ -97,12 +97,12 @@ Limits:
 | `Opaque` | arbitrary data (default) | — | yes |
 | `kubernetes.io/dockerconfigjson` | access to an image registry (`imagePullSecrets`) | `.dockerconfigjson` | yes |
 | `kubernetes.io/tls` | a certificate and key pair | `tls.crt`, `tls.key` | yes: without the keys the object was rejected |
-| `kubernetes.io/basic-auth` | login and password | `username` or `password` | no |
-| `kubernetes.io/ssh-auth` | an SSH key | `ssh-privatekey` | no |
-| `kubernetes.io/service-account-token` | a ServiceAccount token | — | no |
-| `bootstrap.kubernetes.io/token` | a node join token | — | no |
+| `kubernetes.io/basic-auth` | login and password | `username` or `password` | yes: rejected without both, accepted with `username` alone |
+| `kubernetes.io/ssh-auth` | an SSH key | `ssh-privatekey` | yes: rejected without the key |
+| `kubernetes.io/service-account-token` | a ServiceAccount token | annotation `kubernetes.io/service-account.name` | yes: rejected without the annotation |
+| `bootstrap.kubernetes.io/token` | a node join token | — | yes: accepted with an arbitrary key (`--dry-run=server`) |
 
-> ⚠️ Verify: the types `basic-auth`, `ssh-auth`, `service-account-token`, `bootstrap.kubernetes.io/token` and their required keys are given from documentation and were not created in this material.
+Checked in [`examples/10-secret-types.sh`](code/examples/10-secret-types.sh): the API server answers, for example, `Secret "probe" is invalid: data[ssh-privatekey]: Required value`.
 
 ## Gotchas
 
@@ -121,6 +121,8 @@ S3cr3t!
 
 ### Gotcha: a secret in a variable is visible in /proc
 
+**Code:** [`examples/04-inside-the-pod.sh`](code/examples/04-inside-the-pod.sh)
+
 ```text
 $ kubectl -n learn-07 exec app -- sh -c 'cat /proc/1/environ | tr "\0" "\n" | grep DB_PASSWORD'
 DB_PASSWORD=S3cr3t!
@@ -138,9 +140,13 @@ A missing ConfigMap or key gives the status `CreateContainerConfigError`, and th
 
 ### Gotcha: the type kubernetes.io/tls without keys is rejected
 
+**Code:** [`examples/10-secret-types.sh`](code/examples/10-secret-types.sh)
+
 `error: failed to create secret Secret "bad" is invalid: [data[tls.crt]: Required value, data[tls.key]: Required value]`. The check is performed on the API side by type.
 
 ### Gotcha: an object larger than 1 MiB
+
+**Code:** [`examples/02-create-from-sources.sh`](code/examples/02-create-from-sources.sh)
 
 ```text
 error: failed to create configmap: ConfigMap "huge" is invalid: []: Too long: may not be more than 1048576 bytes
@@ -149,6 +155,8 @@ error: failed to create configmap: ConfigMap "huge" is invalid: []: Too long: ma
 Large files do not fit: use a volume (PersistentVolume), an image or an external store.
 
 ### Gotcha: `--from-env-file` cannot be mixed with other sources
+
+**Code:** [`examples/02-create-from-sources.sh`](code/examples/02-create-from-sources.sh)
 
 ```text
 error: from-env-file cannot be combined with from-file or from-literal

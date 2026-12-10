@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 01-containers
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [container, docker, image, dockerfile, multi-stage-build, registry, oci, layers]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 for the examples"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Containers and Docker
@@ -72,8 +72,8 @@ In detail, with the application source code, see [basics](basics.en.md).
 | [2. Advanced](advanced.en.md) | multi-stage, `.dockerignore`, non-root user, `ENTRYPOINT` and `CMD`, PID 1 and `SIGTERM`, tags and digests, choosing a base image |
 | [3. Expert](expert.en.md) | image structure (OCI), the dockerd → containerd → runc chain, Dockerfile and `docker run` reference, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn kubernetes 01-containers level 5` |
-| 6. Tests | not generated yet — `/learn kubernetes 01-containers level 6` |
+| [5. Runnable examples](code/examples/) | the Go app, Dockerfiles of the examples and gotchas, manifests for kind and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `bats tests` in the `code/` folder: kubeconform and checks in a kind cluster |
 
 ## Related materials
 

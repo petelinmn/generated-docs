@@ -9,14 +9,14 @@ part: 1
 tags: [kubernetes, architecture, reconciliation, watch, optimistic-concurrency, admission, leader-election, api-groups, rbac]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Kubernetes architecture: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 Builds on [basics](basics.en.md): the component list and ports are not repeated.
 
@@ -36,6 +36,8 @@ The desired state is the `spec` field, the observed one is `status` and the real
 A consequence: you do not need to "deliver" a command to the cluster exactly once; it is enough that the desired state lies in etcd.
 
 ## What happens when a component is unavailable
+
+**Code:** [`examples/04-controller-manager-down.sh`](code/examples/04-controller-manager-down.sh), [`solutions/03-stop-scheduler.sh`](code/solutions/03-stop-scheduler.sh)
 
 An experiment on a kind cluster: a component's static manifest was temporarily removed from the node (`mv` out of `/etc/kubernetes/manifests`), the kubelet stopped its pod, then the manifest was put back.
 
@@ -81,6 +83,8 @@ A summary by component (the first two rows are verified by the experiment above)
 
 ## Watch and paginated lists
 
+**Code:** [`examples/05-api-paging.sh`](code/examples/05-api-paging.sh)
+
 Controllers do not poll the API on a timer but open a **watch** — a long HTTP request in which the server sends changes as they appear. kubectl can do this too:
 
 ```text
@@ -110,6 +114,8 @@ $ kubectl get --raw "/api/v1/namespaces/learn-02/pods?limit=1"
 
 ## Object owners
 
+**Code:** [`solutions/02-owners.sh`](code/solutions/02-owners.sh)
+
 Objects created by controllers refer to their owner in `metadata.ownerReferences`:
 
 ```text
@@ -125,6 +131,8 @@ web-689b9bdbdd   Deployment
 The chain is Deployment → ReplicaSet → Pod. When an owner is deleted, the garbage collector deletes the dependents, so `kubectl delete deployment web` removes the ReplicaSet and the pods too. A pod name is built from the ReplicaSet name (`web-689b9bdbdd`) and a suffix.
 
 ## Optimistic locking
+
+**Code:** [`solutions/04-conflict.sh`](code/solutions/04-conflict.sh)
 
 Every object has `metadata.resourceVersion` — the record version. On `update` the client sends the version it read; if the object has changed since then, the server answers `Conflict`:
 

@@ -8,7 +8,7 @@ slug: 01-containers
 part: 1
 tags: [container, docker, dockerfile, multi-stage-build, pid1, dockerignore]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Exercises: containers and Docker
@@ -38,6 +38,8 @@ The `GREETING` environment variable is set with the `-e` flag, the host port is 
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/01-two-containers.sh`](code/solutions/01-two-containers.sh)
+
 ```bash
 docker build -t hello:multi .
 docker run -d --name h1 -p 18080:8080 hello:multi
@@ -64,6 +66,8 @@ You need a `.dockerignore` file next to the Dockerfile. Compare the context size
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/02-dockerignore/`](code/solutions/02-dockerignore/)
 
 ```dockerfile
 FROM alpine:3.22
@@ -101,6 +105,8 @@ Someone inside the container must react to `SIGTERM`: either an init process or 
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/03-trap/Dockerfile`](code/solutions/03-trap/Dockerfile)
 
 Way 1: `--init`.
 
@@ -146,6 +152,8 @@ A file cannot be deleted from an already created layer. Either create and delete
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/04-no-garbage/`](code/solutions/04-no-garbage/)
 
 Variant 1: create and delete in one `RUN`:
 

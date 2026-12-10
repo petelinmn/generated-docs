@@ -1,0 +1,29 @@
+# Solution: exercise 3 — a ConfigMap as files, one Secret key with mode 0400, and an env var to compare.
+#
+# Module: kubernetes/07-config-and-secrets (exercises)
+# Run:    bash solutions/03-files-and-updates.sh   (from the code/ folder)
+# Tests:  bats tests
+apiVersion: v1
+kind: Pod
+metadata: {name: files}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sh", "-c", "sleep 3600"]
+      env:
+        - name: APP_MODE
+          valueFrom: {configMapKeyRef: {name: app-config, key: MODE}}
+      volumeMounts:
+        - {name: cfg, mountPath: /etc/cfg}
+        - {name: sec, mountPath: /etc/sec, readOnly: true}
+  volumes:
+    - name: cfg
+      configMap: {name: app-config}
+    - name: sec
+      secret:
+        secretName: db
+        defaultMode: 0400
+        items:
+          - {key: password, path: nested/pw.txt}

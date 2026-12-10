@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 06-services
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [service, clusterip, nodeport, loadbalancer, dns, coredns, endpointslice, kube-proxy, headless-service]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # Service and networking
@@ -70,8 +70,8 @@ hello from web-8678fd4948-7xm64
 | [2. Advanced](advanced.en.md) | NodePort, LoadBalancer, headless, ExternalName, readiness and endpoints, typical failures, environment variables, kube-proxy rules |
 | [3. Expert](expert.en.md) | EndpointSlice and DNS internals, a reference of Service fields, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn kubernetes 06-services level 5` |
-| 6. Tests | not generated yet — `/learn kubernetes 06-services level 6` |
+| [5. Runnable examples](code/examples/) | a test app, ClusterIP, balancing and DNS, Service types, breakages and troubleshooting, readiness, environment variables and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `bats tests` in the `code/` folder: kubeconform and checks in a kind cluster |
 
 ## Related materials
 

@@ -9,14 +9,14 @@ part: 1
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, pod, port-forward]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Local cluster and kubectl: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 **Prerequisites:** [01 · Containers and Docker](../01-containers/overview.en.md), [02 · Kubernetes architecture](../02-architecture/overview.en.md) · **Time:** ~2 h
 
@@ -65,6 +65,8 @@ kind delete cluster --name learn
 
 ## kubeconfig and contexts
 
+**Code:** [`examples/05-kubeconfig.sh`](code/examples/05-kubeconfig.sh)
+
 `kubectl` takes the API server address and credentials from a kubeconfig file (`~/.kube/config` by default). It has three lists:
 
 | Section | What it stores |
@@ -108,6 +110,8 @@ $ kubectl get pods
 Restore the default: `kubectl config set-context kind-learn --namespace=`. Clean up: `kubectl delete namespace learn-03` — deletes everything inside.
 
 ## The first manifest
+
+**Code:** [`examples/01-pod.yaml`](code/examples/01-pod.yaml), [`examples/02-first-pod.sh`](code/examples/02-first-pod.sh)
 
 A manifest is a YAML description of an object. A minimal Pod:
 

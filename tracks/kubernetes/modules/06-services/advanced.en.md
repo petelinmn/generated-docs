@@ -9,18 +9,20 @@ part: 1
 tags: [service, nodeport, loadbalancer, headless-service, externalname, readiness, endpoints, kube-proxy, iptables]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Service and networking: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 Builds on [basics](basics.en.md): the ClusterIP Service manifest, endpoints and DNS are not repeated.
 
 ## Service types
+
+**Code:** [`examples/04-service-types.yaml`](code/examples/04-service-types.yaml), [`examples/05-service-types.sh`](code/examples/05-service-types.sh)
 
 | Type | What it does |
 |---|---|
@@ -130,6 +132,8 @@ This way an external service gets an internal name; after a move you change only
 
 ## Pod readiness and endpoints
 
+**Code:** [`examples/08-readiness.sh`](code/examples/08-readiness.sh)
+
 Only ready pods get into an EndpointSlice. Let us check: add to the Deployment a readiness probe that never passes (`/ready` returns 404) and see what happens during the rollout:
 
 ```text
@@ -147,6 +151,8 @@ web    10.244.0.33:80,10.244.0.34:80,10.244.0.35:80   53s
 The new pod is running but not ready (`0/1`), so its address is not among the endpoints: traffic goes only to the three old ones. The rollout itself also stopped on it, and the old pods stayed ([module 05](../05-deployments/advanced.en.md#a-stuck-rollout)). A readiness probe protects users both from calls to a not-ready pod and from a bad release. A rollback (`rollout undo`) brought back the previous version.
 
 ## Typical failures
+
+**Code:** [`examples/06-broken-services.yaml`](code/examples/06-broken-services.yaml), [`examples/07-troubleshoot.sh`](code/examples/07-troubleshoot.sh)
 
 **A typo in the selector.** A Service with `selector: {app: wbe}` finds no pods:
 
@@ -170,6 +176,8 @@ wget: can't connect to remote host (10.96.133.143): Connection refused
 In both cases the error is one, `Connection refused`, and the cause differs. Diagnosis: `kubectl get endpoints <svc>`, then compare the `selector` with pod labels (`kubectl get pods --show-labels`) and `targetPort` with the container port.
 
 ## Service environment variables
+
+**Code:** [`examples/09-env-and-namespaces.sh`](code/examples/09-env-and-namespaces.sh)
 
 For every Service that exists at the moment a pod is created, the kubelet puts variables into the container:
 

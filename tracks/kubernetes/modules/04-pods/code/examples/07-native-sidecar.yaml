@@ -1,0 +1,21 @@
+# Example: a native sidecar — an init container with restartPolicy: Always.
+#
+# Module: kubernetes/04-pods (advanced)
+# Run:    kubectl -n learn-04 apply -f examples/07-native-sidecar.yaml
+#         kubectl -n learn-04 get pod sidecar-demo   -> READY 2/2 Running
+#         kubectl -n learn-04 logs sidecar-demo -c logger
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: sidecar-demo}
+spec:
+  terminationGracePeriodSeconds: 1
+  initContainers:
+    - name: logger
+      image: alpine:3.22
+      # This one field turns "run to completion first" into "start first, keep running":
+      # it starts before the app containers and is stopped after them.
+      restartPolicy: Always
+      command: ["sh", "-c", "while true; do echo sidecar-alive; sleep 5; done"]
+  containers:
+    - {name: app, image: alpine:3.22, command: ["sh", "-c", "echo app-up; sleep 3600"]}

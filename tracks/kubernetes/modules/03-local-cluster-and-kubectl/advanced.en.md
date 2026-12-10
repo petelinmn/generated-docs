@@ -9,18 +9,20 @@ part: 1
 tags: [kind, kubectl, kubeconfig, apply, diff, dry-run, explain, jsonpath, selectors, multi-node]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Local cluster and kubectl: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 Builds on [basics](basics.en.md): installation, `kind create`, namespaces and the basic commands are not repeated.
 
 ## create and apply: imperative and declarative
+
+**Code:** [`examples/03-create-vs-apply.sh`](code/examples/03-create-vs-apply.sh)
 
 `kubectl create` creates an object and fails if it already exists. `kubectl apply` brings the object to the description in the file and is safe to run repeatedly:
 
@@ -45,6 +47,8 @@ Three observations:
 For declarative work keep manifests in Git and apply them with `apply -f` (a file, a folder, or `-k` for Kustomize, [module 14](../../overview.en.md#part-2-advanced-topics)).
 
 ## diff and dry-run
+
+**Code:** [`examples/03-create-vs-apply.sh`](code/examples/03-create-vs-apply.sh)
 
 `kubectl diff -f` compares a file with the cluster state without changing it. We edit the port in the manifest and look at the difference:
 
@@ -115,6 +119,8 @@ This is faster than searching the documentation and always matches your cluster'
 
 ## Output formats
 
+**Code:** [`examples/04-output-formats.sh`](code/examples/04-output-formats.sh)
+
 | Flag | Result |
 |---|---|
 | `-o wide` | extra columns (IP, node) |
@@ -151,6 +157,8 @@ Selectors underlie Kubernetes relations: a Service selects pods, a Deployment se
 
 ## Several clusters and KUBECONFIG
 
+**Code:** [`examples/05-kubeconfig.sh`](code/examples/05-kubeconfig.sh)
+
 By default `~/.kube/config` is read. The `KUBECONFIG` environment variable lets you attach several files; kubectl merges them. The separator is a colon on Linux and macOS and a semicolon on Windows. An experiment on Windows:
 
 ```text
@@ -165,6 +173,8 @@ Writing a colon instead of the semicolon on Windows gives `The filename, directo
 Always know where you are: `kubectl config current-context` and `kubectl --context <name> …`.
 
 ## Multi-node kind
+
+**Code:** [`examples/06-kind-multi.yaml`](code/examples/06-kind-multi.yaml), [`solutions/05-multi-node.sh`](code/solutions/05-multi-node.sh)
 
 A configuration file describes the nodes:
 

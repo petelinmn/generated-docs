@@ -9,14 +9,14 @@ part: 1
 tags: [deployment, replicaset, scaling, rollout, rollback, pod-template-hash]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Deployment и ReplicaSet: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 **Пререквизиты:** [04 · Pod](../04-pods/overview.ru.md) · **Время:** ~2 ч
 
@@ -27,6 +27,8 @@ updated: 2026-11-22
 Одиночный под не вернётся, если его удалят или упадёт нода. Приложение нужно запускать несколькими репликами и обновлять без простоя. Deployment решает обе задачи: вы описываете, какой образ и сколько копий нужно, а Kubernetes поддерживает это состояние и умеет менять его постепенно.
 
 ## Манифест Deployment
+
+**Код:** [`examples/01-web.yaml`](code/examples/01-web.yaml)
 
 ```yaml
 apiVersion: apps/v1

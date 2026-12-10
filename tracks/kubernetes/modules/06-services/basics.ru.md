@@ -9,14 +9,14 @@ part: 1
 tags: [service, clusterip, dns, endpointslice, load-balancing, port-forward]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Service и сеть: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 **Пререквизиты:** [05 · Deployment и ReplicaSet](../05-deployments/overview.ru.md) · **Время:** ~2 ч
 
@@ -27,6 +27,8 @@ updated: 2026-11-22
 Под получает IP при создании и теряет его при удалении. Если приложение A обращается к приложению B по IP пода, всё сломается при первой же выкатке. Service решает это: у него постоянный адрес и имя, а за ним скрываются актуальные поды.
 
 ## Приложение для опытов
+
+**Код:** [`examples/01-app.yaml`](code/examples/01-app.yaml)
 
 Deployment на 3 реплики. Каждый под отвечает своим именем хоста, поэтому видно, какой экземпляр ответил:
 
@@ -58,6 +60,8 @@ spec:
 Здесь порт контейнера назван `http`: на имя можно ссылаться из Service. Под `client` нужен, чтобы обращаться к Service изнутри кластера.
 
 ## Манифест Service
+
+**Код:** [`examples/02-service.yaml`](code/examples/02-service.yaml)
 
 ```yaml
 apiVersion: v1
@@ -104,6 +108,8 @@ web    10.244.0.33:80,10.244.0.34:80,10.244.0.35:80   1s
 
 ## Балансировка
 
+**Код:** [`examples/03-balancing-and-dns.sh`](code/examples/03-balancing-and-dns.sh)
+
 Десять запросов из пода `client` по имени Service:
 
 ```text
@@ -116,6 +122,8 @@ $ for i in $(seq 1 10); do kubectl -n learn-06 exec client -- wget -qO- -T 3 htt
 Запросы разошлись по трём подам неравномерно (3, 2 и 5): выбор пода случайный, а не по кругу. При большем числе запросов распределение выравнивается.
 
 ## DNS: как найти Service по имени
+
+**Код:** [`examples/03-balancing-and-dns.sh`](code/examples/03-balancing-and-dns.sh)
 
 CoreDNS даёт каждому Service имя `<сервис>.<namespace>.svc.cluster.local`. Все четыре формы работают из пода в том же namespace:
 

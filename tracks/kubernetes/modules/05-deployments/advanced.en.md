@@ -9,18 +9,20 @@ part: 1
 tags: [deployment, rolling-update, maxsurge, maxunavailable, recreate, rollback, revision, progress-deadline, pause, rollout-restart]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Deployment and ReplicaSet: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 Builds on [basics](basics.en.md): the manifest, scaling and the simple update are not repeated.
 
 ## Rolling update step by step
+
+**Code:** [`examples/02-max-surge-zero.yaml`](code/examples/02-max-surge-zero.yaml), [`examples/03-surge-and-unavailable-zero.yaml`](code/examples/03-surge-and-unavailable-zero.yaml)
 
 What exactly happens when a Deployment of 3 replicas gets a new image (defaults: `maxSurge: 25%`, `maxUnavailable: 25%`)? Watching the ReplicaSets during the update (`kubectl get rs -w`); `web-6d8567df8` is the old one (nginx:1.28), `web-c5748c689` the new one (nginx:1.29). The fields: desired, current, ready.
 
@@ -69,7 +71,11 @@ spec:
 
 The two parameters cannot both be zero at once: the update would not be able to start.
 
-> ⚠️ Verify: the ban on both `maxSurge` and `maxUnavailable` being zero is given from documentation and was not reproduced.
+The API server rejects such a manifest ([`examples/03-surge-and-unavailable-zero.yaml`](code/examples/03-surge-and-unavailable-zero.yaml)), although the schema lets it through:
+
+```text
+The Deployment "web-stuck" is invalid: spec.strategy.rollingUpdate.maxUnavailable: Invalid value: 0: may not be 0 when `maxSurge` is 0
+```
 
 ## The Recreate strategy
 
@@ -84,6 +90,8 @@ Running (3 old) → Terminating (3) → Pending → ContainerCreating → Runnin
 Old and new pods do not run at the same time: there is downtime between them. `rollingUpdate: null` must be passed, otherwise the API rejects conflicting settings. Use `Recreate` when two versions cannot work together (for example, an incompatible DB schema) and downtime is acceptable.
 
 ## History of revisions and rollback
+
+**Code:** [`examples/04-history.sh`](code/examples/04-history.sh)
 
 Each ReplicaSet corresponds to a revision. The history:
 
@@ -130,7 +138,7 @@ REVISION  CHANGE-CAUSE
 
 The old revision was labeled wrongly. The right order: first change the template, then `kubectl annotate deploy web kubernetes.io/change-cause="…" --overwrite`. The `--record` flag is deprecated.
 
-> ⚠️ Verify: the status of the `--record` flag (deprecated or removed) in kubectl 1.36 was not verified by running.
+In kubectl 1.36 the flag still works but prints `Flag --record has been deprecated, --record will be removed in the future` ([`examples/04-history.sh`](code/examples/04-history.sh)).
 
 ## A stuck rollout
 
@@ -194,6 +202,8 @@ Both changes (the image and the resources) went into one new ReplicaSet `web-754
 
 ## Restarting without changing the image
 
+**Code:** [`examples/05-restart-and-selector.sh`](code/examples/05-restart-and-selector.sh)
+
 ```text
 $ kubectl -n learn-05 rollout restart deploy/web
 deployment.apps/web restarted
@@ -204,6 +214,8 @@ $ kubectl -n learn-05 get deploy web -o jsonpath='{.spec.template.metadata.annot
 The command changes the template: it adds the annotation `restartedAt`. This is a new template hash, a new ReplicaSet and a smooth rolling update, not an instantaneous restart. The time is written in the client's time zone.
 
 ## The immutable selector
+
+**Code:** [`examples/05-restart-and-selector.sh`](code/examples/05-restart-and-selector.sh)
 
 You cannot change `spec.selector` of an existing Deployment; an attempt gets a validation error:
 

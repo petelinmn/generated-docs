@@ -9,18 +9,20 @@ part: 1
 tags: [kind, kubectl, kubeconfig, apply, diff, dry-run, explain, jsonpath, selectors, multi-node]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Локальный кластер и kubectl: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 Опирается на [базовую теорию](basics.ru.md): установка, `kind create`, namespace и базовые команды не повторяются.
 
 ## create и apply: императивно и декларативно
+
+**Код:** [`examples/03-create-vs-apply.sh`](code/examples/03-create-vs-apply.sh)
 
 `kubectl create` создаёт объект и падает, если он уже есть. `kubectl apply` приводит объект к описанию в файле и безопасен при повторном запуске:
 
@@ -45,6 +47,8 @@ pod/hello unchanged
 Для декларативной работы ведите манифесты в Git и применяйте их `apply -f` (файл, папка или `-k` для Kustomize, [модуль 14](../../overview.ru.md#часть-2-продвинутые-темы)).
 
 ## diff и dry-run
+
+**Код:** [`examples/03-create-vs-apply.sh`](code/examples/03-create-vs-apply.sh)
 
 `kubectl diff -f` сравнивает файл с состоянием кластера, не меняя его. Правим порт в манифесте и смотрим разницу:
 
@@ -115,6 +119,8 @@ FIELDS:
 
 ## Форматы вывода
 
+**Код:** [`examples/04-output-formats.sh`](code/examples/04-output-formats.sh)
+
 | Флаг | Результат |
 |---|---|
 | `-o wide` | дополнительные столбцы (IP, нода) |
@@ -151,6 +157,8 @@ $ kubectl -n learn-03 delete pod -l app=demo        # удалить всё, ч�
 
 ## Несколько кластеров и KUBECONFIG
 
+**Код:** [`examples/05-kubeconfig.sh`](code/examples/05-kubeconfig.sh)
+
 По умолчанию читается `~/.kube/config`. Переменная окружения `KUBECONFIG` позволяет подключить несколько файлов; kubectl объединяет их. Разделитель — двоеточие на Linux и macOS и точка с запятой на Windows. Опыт на Windows:
 
 ```text
@@ -165,6 +173,8 @@ kind-learn
 Всегда понимайте, где вы: `kubectl config current-context` и `kubectl --context <имя> …`.
 
 ## Многоузловой kind
+
+**Код:** [`examples/06-kind-multi.yaml`](code/examples/06-kind-multi.yaml), [`solutions/05-multi-node.sh`](code/solutions/05-multi-node.sh)
 
 Файл конфигурации описывает ноды:
 

@@ -1,0 +1,35 @@
+# Example: how long deleting a pod takes, depending on how it treats SIGTERM.
+#
+# Module: kubernetes/04-pods (advanced)
+# Run:    kubectl -n learn-04 apply -f examples/08-termination.yaml
+#         time kubectl -n learn-04 delete pod term-ignore   -> ~30 s (waits for SIGKILL)
+#         time kubectl -n learn-04 delete pod term-trap     -> ~1 s
+#         time kubectl -n learn-04 delete pod term-short    -> ~5 s
+# Tests:  bats tests (from the code/ folder)
+
+# sleep is PID 1 without a SIGTERM handler: the signal is ignored,
+# kubelet waits terminationGracePeriodSeconds (default 30) and sends SIGKILL.
+apiVersion: v1
+kind: Pod
+metadata: {name: term-ignore}
+spec:
+  containers:
+    - {name: c, image: alpine:3.22, command: ["sleep", "3600"]}
+---
+# The shell handles TERM and exits at once. `sleep &` + `wait`: the trap runs only
+# when sh is not blocked in a foreground command.
+apiVersion: v1
+kind: Pod
+metadata: {name: term-trap}
+spec:
+  containers:
+    - {name: c, image: alpine:3.22, command: ["sh", "-c", "trap 'echo got-SIGTERM; exit 0' TERM; sleep 3600 & wait"]}
+---
+# Same ignoring process, but a shorter grace period caps the wait.
+apiVersion: v1
+kind: Pod
+metadata: {name: term-short}
+spec:
+  terminationGracePeriodSeconds: 5
+  containers:
+    - {name: c, image: alpine:3.22, command: ["sleep", "3600"]}

@@ -9,14 +9,14 @@ part: 1
 tags: [pod, pause-container, sandbox, namespaces, qos, oomkilled, exit-code, termination-message, activedeadlineseconds]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 ## Под капотом
 
@@ -104,6 +104,8 @@ $ kubectl -n learn-04 get pod web -o jsonpath='{.status.containerStatuses[0].sta
 
 ### Коды выхода
 
+**Код:** [`examples/10-exits.yaml`](code/examples/10-exits.yaml)
+
 Если контейнер убит сигналом, код выхода равен 128 + номер сигнала. В опыте контейнер, превысивший лимит памяти (`limits.memory: 20Mi`, команда `tail /dev/zero`), завершился так:
 
 ```text
@@ -114,6 +116,8 @@ phase=Failed reason=OOMKilled exit=137
 137 = 128 + 9 (`SIGKILL`); причина `OOMKilled`. Код 143 = 128 + 15 соответствует `SIGTERM`.
 
 ### Сообщение о завершении
+
+**Код:** [`examples/10-exits.yaml`](code/examples/10-exits.yaml)
 
 Контейнер может записать причину в файл `/dev/termination-log` (путь задаёт `terminationMessagePath`), и она появится в статусе:
 
@@ -138,6 +142,8 @@ Failed
 В столбце `STATUS` стоит `Error`, а фаза — `Failed`; у `once` `STATUS=Completed`, фаза `Succeeded`. Для скриптов используйте `status.phase`.
 
 ### Подвох: activeDeadlineSeconds убивает под с зелёным статусом
+
+**Код:** [`examples/10-exits.yaml`](code/examples/10-exits.yaml)
 
 ```text
 $ kubectl -n learn-04 get pod deadline -o jsonpath='phase={.status.phase} reason={.status.reason} msg={.status.message}'

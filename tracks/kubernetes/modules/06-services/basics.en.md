@@ -9,14 +9,14 @@ part: 1
 tags: [service, clusterip, dns, endpointslice, load-balancing, port-forward]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Service and networking: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 **Prerequisites:** [05 · Deployment and ReplicaSet](../05-deployments/overview.en.md) · **Time:** ~2 h
 
@@ -27,6 +27,8 @@ All examples were run in kind (Kubernetes 1.37.0), namespace `learn-06`: `kubect
 A pod gets an IP when created and loses it when deleted. If application A calls application B by a pod IP, everything breaks at the first rollout. A Service solves this: it has a permanent address and name, and the current pods hide behind it.
 
 ## The application for experiments
+
+**Code:** [`examples/01-app.yaml`](code/examples/01-app.yaml)
 
 A Deployment of 3 replicas. Each pod replies with its own host name, so you can see which instance answered:
 
@@ -58,6 +60,8 @@ spec:
 Here the container port is named `http`: a Service can refer to the name. The `client` pod is needed to reach the Service from inside the cluster.
 
 ## The Service manifest
+
+**Code:** [`examples/02-service.yaml`](code/examples/02-service.yaml)
 
 ```yaml
 apiVersion: v1
@@ -104,6 +108,8 @@ These are the IPs of three pods. The `Endpoints` object is deprecated (a warning
 
 ## Balancing
 
+**Code:** [`examples/03-balancing-and-dns.sh`](code/examples/03-balancing-and-dns.sh)
+
 Ten requests from the `client` pod by the Service name:
 
 ```text
@@ -116,6 +122,8 @@ $ for i in $(seq 1 10); do kubectl -n learn-06 exec client -- wget -qO- -T 3 htt
 The requests spread unevenly over three pods (3, 2 and 5): the pod choice is random, not round-robin. With more requests the distribution evens out.
 
 ## DNS: finding a Service by name
+
+**Code:** [`examples/03-balancing-and-dns.sh`](code/examples/03-balancing-and-dns.sh)
 
 CoreDNS gives every Service the name `<service>.<namespace>.svc.cluster.local`. All four forms work from a pod in the same namespace:
 

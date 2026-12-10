@@ -8,7 +8,7 @@ slug: 04-pods
 part: 1
 tags: [pod, restart-policy, init-container, sidecar, termination, emptydir]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Exercises: Pod
@@ -37,6 +37,8 @@ The phase is in `status.phase`, the termination reason in `status.containerStatu
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/01-restart-policies.yaml`](code/solutions/01-restart-policies.yaml)
 
 ```yaml
 apiVersion: v1
@@ -88,6 +90,8 @@ Succeeded reason=Completed
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/02-shared-localhost.yaml`](code/solutions/02-shared-localhost.yaml)
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -133,6 +137,8 @@ The containers share the pod network, so `localhost` is common to them, and the 
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/03-init-containers.yaml`](code/solutions/03-init-containers.yaml)
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -169,6 +175,8 @@ The second pod (`command: ["sh","-c","echo failing; exit 1"]` in the init contai
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/04-termination.yaml`](code/solutions/04-termination.yaml)
 
 ```yaml
 apiVersion: v1
@@ -217,6 +225,8 @@ term-short deleted in 6s
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/05-sidecar-and-oom.yaml`](code/solutions/05-sidecar-and-oom.yaml)
 
 ```yaml
 apiVersion: v1

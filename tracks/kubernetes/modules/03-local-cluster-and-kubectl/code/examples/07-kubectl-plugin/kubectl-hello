@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Example: a kubectl plugin — any executable named kubectl-<name> on PATH.
+#
+# Module: kubernetes/03-local-cluster-and-kubectl (expert)
+# Run:    PATH="$PWD/examples/07-kubectl-plugin:$PATH" kubectl hello a b
+#         -> plugin hello, args: a b
+#         kubectl plugin list   (shows where kubectl found it)
+# On Windows the file needs a PATHEXT extension, e.g. kubectl-hello.cmd.
+# Tests:  bats tests (from the code/ folder)
+set -euo pipefail
+# kubectl passes everything after the plugin name as plain arguments.
+echo "plugin hello, args: $*"

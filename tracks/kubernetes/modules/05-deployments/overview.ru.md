@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 05-deployments
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [deployment, replicaset, rolling-update, rollback, scaling, rollout, strategy, revision]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # Deployment и ReplicaSet
@@ -78,8 +78,8 @@ deployment "web" successfully rolled out
 | [2. Продвинутая теория](advanced.ru.md) | как идёт rolling update по шагам, `maxSurge` и `maxUnavailable`, `Recreate`, история и `change-cause`, застрявший деплой и `progressDeadlineSeconds`, pause/resume, `rollout restart` |
 | [3. Экспертная теория](expert.ru.md) | устройство контроллера и хэш шаблона, справочник полей Deployment, условия, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn kubernetes 05-deployments level 5` |
-| 6. Тесты | ещё не создан — `/learn kubernetes 05-deployments level 6` |
+| [5. Запускаемые примеры](code/examples/) | Deployment, стратегии обновления, история ревизий, перезапуск и неизменяемый selector и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | `bats tests` в папке `code/`: kubeconform и проверка в кластере kind |
 
 ## Связанные материалы
 

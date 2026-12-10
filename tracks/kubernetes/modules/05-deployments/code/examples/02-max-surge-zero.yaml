@@ -1,0 +1,25 @@
+# Example: rolling update without extra pods — replace one at a time, in place.
+#
+# Module: kubernetes/05-deployments (advanced)
+# Run:    kubectl -n learn-05 apply -f examples/02-max-surge-zero.yaml
+# Trade-off: no spare capacity needed, but one replica fewer during the update.
+# Tests:  bats tests (from the code/ folder)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-nosurge
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: web-nosurge}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0          # never more than 3 pods in total
+      maxUnavailable: 1    # so one old pod must go first to make room
+  template:
+    metadata:
+      labels: {app: web-nosurge}
+    spec:
+      containers:
+        - {name: nginx, image: "nginx:1.28"}

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 04-pods
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [pod, container, init-container, sidecar, lifecycle, restart-policy, termination, crashloopbackoff]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod
@@ -70,8 +70,8 @@ web    1/1     Running   0          20s
 | [2. Advanced](advanced.en.md) | several containers, a shared `localhost` and volumes, variables from `fieldRef`, init containers, the native sidecar, pod termination and `preStop` |
 | [3. Expert](expert.en.md) | pod internals (the pause container and namespaces), a reference of `spec` fields, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn kubernetes 04-pods level 5` |
-| 6. Tests | not generated yet — `/learn kubernetes 04-pods level 6` |
+| [5. Runnable examples](code/examples/) | a pod manifest, restartPolicy, several containers, init containers, a native sidecar, termination and preStop, exit codes and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `bats tests` in the `code/` folder: kubeconform and checks in a kind cluster |
 
 ## Related materials
 

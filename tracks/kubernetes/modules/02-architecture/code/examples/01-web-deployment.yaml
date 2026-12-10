@@ -1,0 +1,27 @@
+# Example: the Deployment the module observes — 2 nginx replicas.
+#
+# Module: kubernetes/02-architecture (basics)
+# Run:    kubectl -n learn-02 apply -f examples/01-web-deployment.yaml
+#         (the same object as: kubectl create deployment web --image=nginx:1.29 --replicas=2)
+# Tests:  bats tests (from the code/ folder)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  # Desired state. deployment-controller turns it into a ReplicaSet,
+  # replicaset-controller into Pods, the scheduler picks nodes, kubelet runs containers.
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web          # which Pods belong to this Deployment
+  template:
+    metadata:
+      labels:
+        app: web        # must match the selector, or the API server rejects the object
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.29

@@ -9,14 +9,14 @@ part: 1
 tags: [kind, kubectl, kubeconfig, context, plugins, jsonpath, discovery, apply, diff]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Local cluster and kubectl: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 ## Under the hood
 
@@ -125,6 +125,8 @@ The configuration file (`kind.x-k8s.io/v1alpha4`) was verified in this material 
 
 ### kubectl plugins
 
+**Code:** [`examples/07-kubectl-plugin/kubectl-hello`](code/examples/07-kubectl-plugin/kubectl-hello)
+
 Any executable `kubectl-<name>` in `PATH` becomes the command `kubectl <name>`. The plugin receives the command-line arguments:
 
 ```text
@@ -169,6 +171,8 @@ The warning is harmless (the annotation will be added) but shows that the object
 
 ### Gotcha: get all does not show everything
 
+**Code:** [`examples/08-pitfalls.sh`](code/examples/08-pitfalls.sh)
+
 ```text
 $ kubectl -n learn-03 create configmap cm1 --from-literal=a=b
 $ kubectl -n learn-03 get all
@@ -207,6 +211,8 @@ learn-multi-worker2         NotReady   <none>          11s   v1.37.0
 On Windows the separator is `;`: writing `kc-learn.yaml:C:\…\config` leads to `error: error loading config file … The filename, directory name, or volume label syntax is incorrect`. On Linux and macOS the separator is `:`.
 
 ### Gotcha: a lone pod does not come back
+
+**Code:** [`examples/08-pitfalls.sh`](code/examples/08-pitfalls.sh)
 
 ```text
 $ kubectl -n learn-03 delete pod hello --now

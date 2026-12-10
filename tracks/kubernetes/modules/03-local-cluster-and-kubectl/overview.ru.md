@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 03-local-cluster-and-kubectl
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, declarative]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # Локальный кластер и kubectl
@@ -65,8 +65,8 @@ learn-control-plane   Ready    control-plane   22s   v1.37.0
 | [2. Продвинутая теория](advanced.ru.md) | `create` и `apply`, `diff`, `--dry-run`, `explain`, форматы вывода, селекторы, несколько кластеров и `KUBECONFIG`, многоузловой kind, загрузка образов |
 | [3. Экспертная теория](expert.ru.md) | устройство kubeconfig, как kubectl общается с API, плагины, справочник команд и форматов вывода, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn kubernetes 03-local-cluster-and-kubectl level 5` |
-| 6. Тесты | ещё не создан — `/learn kubernetes 03-local-cluster-and-kubectl level 6` |
+| [5. Запускаемые примеры](code/examples/) | первый под, create/apply/diff, форматы вывода, kubeconfig, плагин kubectl, конфиг многоузлового kind и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | `bats tests` в папке `code/`: kubeconform и проверка в кластере kind |
 
 ## Связанные материалы
 

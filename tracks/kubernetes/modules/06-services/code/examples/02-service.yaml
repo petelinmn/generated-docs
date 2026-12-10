@@ -1,0 +1,19 @@
+# Example: a ClusterIP Service — one stable name and IP for a changing set of pods.
+#
+# Module: kubernetes/06-services (basics)
+# Run:    kubectl -n learn-06 apply -f examples/02-service.yaml
+#         kubectl -n learn-06 get svc web -o wide
+#         kubectl -n learn-06 get endpointslices -l kubernetes.io/service-name=web
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Service
+metadata:
+  name: web              # DNS name: web, web.learn-06, web.learn-06.svc.cluster.local
+spec:
+  # type defaults to ClusterIP: a virtual IP reachable only inside the cluster.
+  selector:
+    app: web             # ready pods with this label become the endpoints
+  ports:
+    - name: http         # named Service port => SRV record _http._tcp.web...
+      port: 80           # what clients connect to
+      targetPort: http   # the container port by name

@@ -1,0 +1,26 @@
+# Example: mount one Secret key under a chosen path with strict permissions.
+#
+# Module: kubernetes/07-config-and-secrets (advanced)
+# Run:    kubectl -n learn-07 apply -f examples/09-items-and-modes.yaml
+#         kubectl -n learn-07 exec modes -- sh -c 'ls -lL /etc/sec/nested; ls /etc/sec'
+#         -> -r-------- ... pw.txt / nested
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: modes}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - {name: sec, mountPath: /etc/sec, readOnly: true}
+  volumes:
+    - name: sec
+      secret:
+        secretName: db
+        defaultMode: 0400        # octal in YAML; the default is 0644
+        items:
+          # Only the listed keys are mounted (username is left out), at the given paths.
+          - {key: password, path: nested/pw.txt}

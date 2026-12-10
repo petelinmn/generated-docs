@@ -9,14 +9,14 @@ part: 1
 tags: [pod, pause-container, sandbox, namespaces, qos, oomkilled, exit-code, termination-message, activedeadlineseconds]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 ## Under the hood
 
@@ -104,6 +104,8 @@ The list of fields was also obtained from `kubectl explain pod.spec.containers`.
 
 ### Exit codes
 
+**Code:** [`examples/10-exits.yaml`](code/examples/10-exits.yaml)
+
 If a container is killed by a signal, the exit code is 128 + the signal number. In the experiment a container that exceeded its memory limit (`limits.memory: 20Mi`, the command `tail /dev/zero`) ended like this:
 
 ```text
@@ -114,6 +116,8 @@ phase=Failed reason=OOMKilled exit=137
 137 = 128 + 9 (`SIGKILL`); the reason is `OOMKilled`. Code 143 = 128 + 15 corresponds to `SIGTERM`.
 
 ### The termination message
+
+**Code:** [`examples/10-exits.yaml`](code/examples/10-exits.yaml)
 
 A container can write a reason to the file `/dev/termination-log` (the path is set by `terminationMessagePath`), and it appears in the status:
 
@@ -138,6 +142,8 @@ Failed
 The `STATUS` column shows `Error` but the phase is `Failed`; for `once` `STATUS=Completed`, the phase is `Succeeded`. In scripts use `status.phase`.
 
 ### Gotcha: activeDeadlineSeconds kills a pod with a green status
+
+**Code:** [`examples/10-exits.yaml`](code/examples/10-exits.yaml)
 
 ```text
 $ kubectl -n learn-04 get pod deadline -o jsonpath='phase={.status.phase} reason={.status.reason} msg={.status.message}'

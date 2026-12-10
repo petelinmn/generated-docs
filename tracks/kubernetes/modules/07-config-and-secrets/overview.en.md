@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 07-config-and-secrets
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [configmap, secret, environment-variables, volume, base64, immutable, configuration, encryption-at-rest]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # ConfigMap and Secret
@@ -68,8 +68,8 @@ DB_PASSWORD=S3cr3t!
 | [2. Advanced](advanced.en.md) | updating values, `subPath`, `immutable`, missing references, file permissions, Secret types, restarting on change |
 | [3. Expert](expert.en.md) | how a Secret is stored in etcd, encryption, RBAC, a reference of types and fields, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn kubernetes 07-config-and-secrets level 5` |
-| 6. Tests | not generated yet — `/learn kubernetes 07-config-and-secrets level 6` |
+| [5. Runnable examples](code/examples/) | ConfigMaps and Secrets from different sources, attaching them to a pod, value updates, immutable, missing references, file permissions, Secret types and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `bats tests` in the `code/` folder: kubeconform and checks in a kind cluster |
 
 ## Related materials
 

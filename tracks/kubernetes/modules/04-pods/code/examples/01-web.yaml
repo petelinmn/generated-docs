@@ -1,0 +1,20 @@
+# Example: the smallest useful pod — one nginx container.
+#
+# Module: kubernetes/04-pods (basics)
+# Run:    kubectl -n learn-04 apply -f examples/01-web.yaml
+#         kubectl -n learn-04 get pod web -o jsonpath='{range .status.conditions[*]}{.type}={.status}{"\n"}{end}'
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: web            # how Services and controllers will find this pod
+spec:
+  # Defaults the API server fills in: restartPolicy Always, dnsPolicy ClusterFirst,
+  # terminationGracePeriodSeconds 30. No requests/limits => QoS class BestEffort.
+  containers:
+    - name: nginx       # name and image are the only required container fields
+      image: nginx:1.29
+      ports:
+        - containerPort: 80   # documentation (and a name target); it opens nothing

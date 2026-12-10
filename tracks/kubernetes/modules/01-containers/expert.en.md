@@ -9,14 +9,14 @@ part: 1
 tags: [container, docker, oci, image, dockerfile, containerd, runc, overlayfs, namespaces, cgroups, buildkit]
 versions: "Docker Engine 29.6.1 (BuildKit, containerd image store), runc, Go 1.24 for the examples"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Containers and Docker: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 ## Under the hood
 
@@ -137,6 +137,8 @@ The image is built on `scratch` and contains one file, `/hello`. You can run in 
 
 ### Gotcha: a deleted file stays in the image
 
+**Code:** [`solutions/04-no-garbage/Dockerfile.rm`](code/solutions/04-no-garbage/Dockerfile.rm)
+
 ```dockerfile
 FROM alpine:3.22
 COPY big.bin /big.bin     # 20 MB
@@ -152,6 +154,8 @@ g:base 12.8MB
 The `COPY` layer stayed unchanged, `rm` only added a whiteout entry. The image is 20 MB heavier than the base. Create and delete temporary files in one `RUN` or use multi-stage.
 
 ### Gotcha: ARG is visible in image history
+
+**Code:** [`examples/05-arg-vs-env/Dockerfile`](code/examples/05-arg-vs-env/Dockerfile)
 
 ```text
 $ docker build --build-arg TOKEN=abc -f D2 -t g:arg .
@@ -186,6 +190,8 @@ Hello from 6376d6528ca9
 
 ### Gotcha: HEALTHCHECK does not work in Kubernetes
 
+**Code:** [`examples/06-healthcheck-ignored/Dockerfile`](code/examples/06-healthcheck-ignored/Dockerfile), [`examples/06-healthcheck-ignored/pod.yaml`](code/examples/06-healthcheck-ignored/pod.yaml)
+
 An image with `HEALTHCHECK --interval=2s CMD false`:
 
 ```text
@@ -199,6 +205,8 @@ hc     1/1     Running   0          8s
 Docker considers the container unhealthy, Kubernetes considers it ready. Health in Kubernetes is determined by probes from the manifest.
 
 ### Gotcha: latest in Kubernetes
+
+**Code:** [`examples/07-latest-in-kubernetes/pods.yaml`](code/examples/07-latest-in-kubernetes/pods.yaml)
 
 The `g:latest` image is loaded onto the node with `kind load`, yet the pod does not start:
 

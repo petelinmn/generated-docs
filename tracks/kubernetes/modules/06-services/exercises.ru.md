@@ -8,7 +8,7 @@ slug: 06-services
 part: 1
 tags: [service, clusterip, dns, headless-service, nodeport, endpointslice]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Упражнения: Service и сеть
@@ -30,6 +30,8 @@ updated: 2026-11-22
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/01-first-service.sh`](code/solutions/01-first-service.sh)
 
 ```yaml
 apiVersion: v1
@@ -72,6 +74,8 @@ for i in $(seq 1 10); do kubectl -n learn-06 exec client -- wget -qO- -T 3 http:
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/02-dns-names.sh`](code/solutions/02-dns-names.sh)
+
 ```bash
 for n in web web.learn-06 web.learn-06.svc web.learn-06.svc.cluster.local; do
   kubectl -n learn-06 exec client -- wget -qO- -T 3 http://$n
@@ -105,6 +109,8 @@ Address: 10.96.37.242
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/03-stable-address-and-breakages.sh`](code/solutions/03-stable-address-and-breakages.sh)
 
 ```yaml
 apiVersion: v1
@@ -150,6 +156,8 @@ IP ноды: `kubectl get node -o wide`. Проверка NodePort: `docker exec
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/04-other-types.sh`](code/solutions/04-other-types.sh)
 
 ```yaml
 apiVersion: v1
@@ -204,6 +212,8 @@ NodePort открывает порт на каждой ноде, headless отд
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/05-kube-proxy-and-readiness.sh`](code/solutions/05-kube-proxy-and-readiness.sh)
 
 ```bash
 docker exec learn-control-plane sh -c 'iptables-save -t nat | grep "learn-06/web:http"'

@@ -1,0 +1,15 @@
+# Example: single-stage build — simple, but the image keeps the whole Go toolchain.
+#
+# Module: kubernetes/01-containers (basics)
+# Build:  docker build -t hello:single -f Dockerfile.single .
+# Tests:  bats tests (from the code/ folder)
+
+# Base image with the Go compiler: ~500 MB end up in the final image.
+FROM golang:1.24-alpine
+WORKDIR /src
+# Copies the whole build context; .dockerignore keeps junk and secrets out.
+COPY . .
+RUN go build -o /hello .
+# Documentation only: the port is published by docker run -p (in Kubernetes, by a Service).
+EXPOSE 8080
+CMD ["/hello"]

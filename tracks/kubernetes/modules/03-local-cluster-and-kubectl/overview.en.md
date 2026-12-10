@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 03-local-cluster-and-kubectl
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, declarative]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # Local cluster and kubectl
@@ -65,8 +65,8 @@ The `pod.yaml` manifest and the output of the other commands are in [basics](bas
 | [2. Advanced](advanced.en.md) | `create` and `apply`, `diff`, `--dry-run`, `explain`, output formats, selectors, several clusters and `KUBECONFIG`, multi-node kind, loading images |
 | [3. Expert](expert.en.md) | kubeconfig structure, how kubectl talks to the API, plugins, a reference of commands and output formats, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn kubernetes 03-local-cluster-and-kubectl level 5` |
-| 6. Tests | not generated yet — `/learn kubernetes 03-local-cluster-and-kubectl level 6` |
+| [5. Runnable examples](code/examples/) | the first pod, create/apply/diff, output formats, kubeconfig, a kubectl plugin, a multi-node kind config and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `bats tests` in the `code/` folder: kubeconform and checks in a kind cluster |
 
 ## Related materials
 

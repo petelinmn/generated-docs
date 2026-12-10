@@ -1,0 +1,18 @@
+# Example: the image with a failing HEALTHCHECK runs as a Ready pod.
+#
+# Module: kubernetes/01-containers (expert)
+# Run:    kubectl -n learn-01 apply -f 06-healthcheck-ignored/pod.yaml
+#         kubectl -n learn-01 get pod hc   ->  READY 1/1, STATUS Running
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hc
+spec:
+  # sleep ignores SIGTERM (see 04-pid1): do not wait 30 s on delete.
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: app
+      image: hc:1.0
+      # The image exists only on the kind node (kind load): never pull it.
+      imagePullPolicy: IfNotPresent

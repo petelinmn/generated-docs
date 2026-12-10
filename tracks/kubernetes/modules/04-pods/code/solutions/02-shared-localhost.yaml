@@ -1,0 +1,24 @@
+# Solution: exercise 2 — shared localhost and a shared volume.
+#
+# Module: kubernetes/04-pods (exercises)
+# Run:    kubectl -n learn-04 apply -f solutions/02-shared-localhost.yaml
+#         kubectl -n learn-04 exec multi -c probe -- wget -qO- http://localhost:80   -> the time
+#         kubectl -n learn-04 exec multi -c probe -- hostname -i
+#         kubectl -n learn-04 exec multi -c web -- hostname -i                       -> same IP
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: multi}
+spec:
+  volumes:
+    - {name: shared, emptyDir: {}}            # the hand-over point between writer and web
+  containers:
+    - name: web
+      image: nginx:1.29
+      volumeMounts: [{name: shared, mountPath: /usr/share/nginx/html}]
+    - name: writer
+      image: alpine:3.22
+      command: ["sh", "-c", "while true; do date +%T > /data/index.html; sleep 2; done"]
+      volumeMounts: [{name: shared, mountPath: /data}]
+    # One network namespace per pod: probe's localhost is web's localhost.
+    - {name: probe, image: alpine:3.22, command: ["sh", "-c", "sleep 3600"]}

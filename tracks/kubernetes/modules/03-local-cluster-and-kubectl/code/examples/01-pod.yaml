@@ -1,0 +1,24 @@
+# Example: the first manifest — one pod with the hello server.
+#
+# Module: kubernetes/03-local-cluster-and-kubectl (basics)
+# Run:    docker build -t hello:multi examples/app
+#         kind load docker-image hello:multi --name learn
+#         kubectl -n learn-03 apply -f examples/01-pod.yaml
+# Tests:  bats tests (from the code/ folder)
+
+# Required in every object: apiVersion + kind say what it is, metadata.name names it.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello
+  labels:
+    app: hello            # labels are how Services and Deployments find pods
+spec:
+  containers:
+    - name: app
+      image: hello:multi
+      # The image exists only on the kind node (kind load), not in any registry.
+      # With an explicit non-latest tag IfNotPresent is already the default; stated for clarity.
+      imagePullPolicy: IfNotPresent
+      ports:
+        - containerPort: 8080   # informational, like EXPOSE; port-forward works without it

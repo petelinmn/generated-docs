@@ -9,18 +9,20 @@ part: 1
 tags: [kubernetes, architecture, etcd, api-server, resourceversion, finalizers, generation, kubelet, scheduler, controller]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Kubernetes architecture: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 ## Under the hood
 
 ### How the API server stores data
+
+**Code:** [`examples/06-etcd-keys.sh`](code/examples/06-etcd-keys.sh)
 
 The API server is the only client of etcd. Each object lies under the key `/registry/<resource>/<namespace>/<name>`. Let us look at the keys of the Deployment and pods in the `learn-02` namespace (etcd is reachable through `etcdctl` inside the `etcd-…` pod, client certificates are required):
 
@@ -114,7 +116,7 @@ The `kube-proxy` mode was taken from its ConfigMap: `mode: iptables`.
 
 ```text
 $ kubectl -n learn-02 get events --sort-by=.metadata.creationTimestamp \
-    -o custom-columns=REASON:.reason,SOURCE:.source.component
+    -o custom-columns=REASON:.reason,SOURCE:.reportingComponent
 REASON              SOURCE
 Scheduled           default-scheduler
 Pulling             kubelet
@@ -131,6 +133,8 @@ The `Scheduled` event ended up above `ScalingReplicaSet`, although logically the
 See above: the value starts with `k8s\0` and contains protobuf. `etcdctl get` without `--keys-only` prints unreadable bytes.
 
 ### Gotcha: an object is stuck in Terminating
+
+**Code:** [`solutions/05-finalizer.sh`](code/solutions/05-finalizer.sh)
 
 ```text
 $ kubectl -n learn-02 patch configmap fin -p '{"metadata":{"finalizers":["example.com/block"]}}'
@@ -156,6 +160,8 @@ After stopping the controller-manager and deleting a pod, `kubectl get deploy we
 
 ### Gotcha: nodeName bypasses the scheduler
 
+**Code:** [`examples/07-manual-nodename.yaml`](code/examples/07-manual-nodename.yaml)
+
 ```text
 $ kubectl -n learn-02 apply -f - <<'EOF'
 apiVersion: v1
@@ -166,7 +172,7 @@ spec:
   containers: [{name: c, image: "nginx:1.29"}]
 EOF
 $ kubectl -n learn-02 get events --field-selector involvedObject.name=manual \
-    -o custom-columns=REASON:.reason,SOURCE:.source.component
+    -o custom-columns=REASON:.reason,SOURCE:.reportingComponent
 REASON    SOURCE
 Pulled    kubelet
 Created   kubelet

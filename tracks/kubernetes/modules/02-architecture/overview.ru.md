@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 02-architecture
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [kubernetes, architecture, control-plane, api-server, etcd, scheduler, kubelet, controller, reconciliation]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Архитектура Kubernetes
@@ -37,7 +37,7 @@ updated: 2026-11-22
 
 ```text
 $ kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
-$ kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.source.component,MSG:.message
+$ kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.reportingComponent,MSG:.message
 REASON              SOURCE                  MSG
 Scheduled           default-scheduler       Successfully assigned learn-02/web-689b9bdbdd-24sgv to learn-control-plane
 Pulling             kubelet                 Pulling image "nginx:1.29"
@@ -62,8 +62,8 @@ SuccessfulCreate    replicaset-controller   Created pod: web-689b9bdbdd-24sgv
 | [2. Продвинутая теория](advanced.ru.md) | цикл согласования, watch, владельцы объектов, оптимистичная блокировка, путь запроса через API server, API-группы, leader election |
 | [3. Экспертная теория](expert.ru.md) | хранение в etcd, справочник эндпоинтов и полей метаданных, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn kubernetes 02-architecture level 5` |
-| 6. Тесты | ещё не создан — `/learn kubernetes 02-architecture level 6` |
+| [5. Запускаемые примеры](code/examples/) | скрипты наблюдения за control plane, самовосстановлением, etcd и API и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | `bats tests` в папке `code/`: kubeconform и проверка в кластере kind |
 
 ## Связанные материалы
 

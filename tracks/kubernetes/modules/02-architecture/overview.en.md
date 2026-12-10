@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 02-architecture
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [kubernetes, architecture, control-plane, api-server, etcd, scheduler, kubelet, controller, reconciliation]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Kubernetes architecture
@@ -37,7 +37,7 @@ We create a Deployment with 2 replicas and look at the events: you can see who d
 
 ```text
 $ kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
-$ kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.source.component,MSG:.message
+$ kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.reportingComponent,MSG:.message
 REASON              SOURCE                  MSG
 Scheduled           default-scheduler       Successfully assigned learn-02/web-689b9bdbdd-24sgv to learn-control-plane
 Pulling             kubelet                 Pulling image "nginx:1.29"
@@ -62,8 +62,8 @@ Here `deployment-controller` created a ReplicaSet, `replicaset-controller` creat
 | [2. Advanced](advanced.en.md) | the reconciliation loop, watch, object owners, optimistic locking, the request path through the API server, API groups, leader election |
 | [3. Expert](expert.en.md) | storage in etcd, a reference of endpoints and metadata fields, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn kubernetes 02-architecture level 5` |
-| 6. Tests | not generated yet — `/learn kubernetes 02-architecture level 6` |
+| [5. Runnable examples](code/examples/) | scripts that observe the control plane, self-healing, etcd and the API and [exercise solutions](code/solutions/) |
+| [6. Tests](code/tests/) | `bats tests` in the `code/` folder: kubeconform and checks in a kind cluster |
 
 ## Related materials
 

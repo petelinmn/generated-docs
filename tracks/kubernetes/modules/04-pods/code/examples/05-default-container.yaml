@@ -1,0 +1,18 @@
+# Example: choose which container kubectl logs/exec use when -c is omitted.
+#
+# Module: kubernetes/04-pods (advanced)
+# Run:    kubectl -n learn-04 apply -f examples/05-default-container.yaml
+#         kubectl -n learn-04 logs dflt   -> "from-app", without the "Defaulted container" notice
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dflt
+  annotations:
+    # Without it kubectl takes the first container in the list ("helper").
+    kubectl.kubernetes.io/default-container: app
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - {name: helper, image: alpine:3.22, command: ["sh", "-c", "echo from-helper; sleep 3600"]}
+    - {name: app, image: alpine:3.22, command: ["sh", "-c", "echo from-app; sleep 3600"]}

@@ -1,0 +1,31 @@
+# Example: a Deployment with 3 nginx replicas.
+#
+# Module: kubernetes/05-deployments (basics)
+# Run:    kubectl -n learn-05 apply -f examples/01-web.yaml
+#         kubectl -n learn-05 rollout status deploy/web
+#         kubectl -n learn-05 get deploy,rs,pods -L pod-template-hash
+# Tests:  bats tests (from the code/ folder)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  # Immutable after creation; must match the template labels below.
+  selector:
+    matchLabels:
+      app: web
+  # Defaults filled in by the API server: strategy RollingUpdate with maxSurge 25%
+  # and maxUnavailable 25%, revisionHistoryLimit 10, progressDeadlineSeconds 600.
+  template:
+    # Any change here = new template hash = new ReplicaSet = a rollout.
+    # Changing only spec.replicas (kubectl scale) is not a rollout.
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.28
+          ports:
+            - containerPort: 80

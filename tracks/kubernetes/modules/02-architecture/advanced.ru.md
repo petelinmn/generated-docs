@@ -9,14 +9,14 @@ part: 1
 tags: [kubernetes, architecture, reconciliation, watch, optimistic-concurrency, admission, leader-election, api-groups, rbac]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Архитектура Kubernetes: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 Опирается на [базовую теорию](basics.ru.md): список компонентов и порты не повторяются.
 
@@ -36,6 +36,8 @@ flowchart LR
 Следствие: не нужно «доставлять» команду кластеру ровно один раз; достаточно, чтобы желаемое состояние лежало в etcd.
 
 ## Что бывает, когда компонент недоступен
+
+**Код:** [`examples/04-controller-manager-down.sh`](code/examples/04-controller-manager-down.sh), [`solutions/03-stop-scheduler.sh`](code/solutions/03-stop-scheduler.sh)
 
 Эксперимент на кластере kind: статический манифест компонента временно убран с ноды (`mv` из `/etc/kubernetes/manifests`), kubelet остановил его под, затем манифест возвращён.
 
@@ -81,6 +83,8 @@ web    3/3     3            3           13m
 
 ## Watch и список с пагинацией
 
+**Код:** [`examples/05-api-paging.sh`](code/examples/05-api-paging.sh)
+
 Контроллеры не опрашивают API по таймеру, а открывают **watch** — длинный HTTP-запрос, в котором сервер присылает изменения по мере появления. kubectl тоже умеет так:
 
 ```text
@@ -110,6 +114,8 @@ $ kubectl get --raw "/api/v1/namespaces/learn-02/pods?limit=1"
 
 ## Владельцы объектов
 
+**Код:** [`solutions/02-owners.sh`](code/solutions/02-owners.sh)
+
 Объекты, которые создают контроллеры, ссылаются на владельца в `metadata.ownerReferences`:
 
 ```text
@@ -125,6 +131,8 @@ web-689b9bdbdd   Deployment
 Цепочка Deployment → ReplicaSet → Pod. При удалении владельца сборщик мусора удаляет зависимые объекты, поэтому `kubectl delete deployment web` убирает и ReplicaSet, и поды. Имя пода строится из имени ReplicaSet (`web-689b9bdbdd`) и суффикса.
 
 ## Оптимистичная блокировка
+
+**Код:** [`solutions/04-conflict.sh`](code/solutions/04-conflict.sh)
 
 У каждого объекта есть `metadata.resourceVersion` — версия записи. При `update` клиент присылает версию, которую прочитал; если с тех пор объект изменился, сервер отвечает `Conflict`:
 

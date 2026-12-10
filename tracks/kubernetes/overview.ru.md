@@ -9,7 +9,7 @@ tags: [kubernetes, containers]
 versions: "Kubernetes 1.37, kind 0.34, kubectl 1.36, Docker Engine 29.6"
 default_level: 4
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Kubernetes
@@ -32,9 +32,29 @@ Kubernetes — платформа оркестрации контейнеров 
 | Контейнеры | Docker Desktop с интеграцией WSL2 |
 | Локальный кластер | kind — `kind create cluster --name learn` |
 | CLI | kubectl, helm, kubeconform, bats |
-| Код модуля | `code/` — `examples/*.yaml`, `solutions/`, `tests/*.bats` |
+| Код модуля | `code/` — `examples/` (манифесты, скрипты, Dockerfile), `solutions/`, `tests/*.bats` |
 | Запустить все тесты модуля | `bats tests` в папке `code/`: валидация манифестов (kubeconform) и проверка в кластере kind |
 | Убрать за модулем | `kubectl delete namespace learn-NN` |
+
+### Как запускать код
+
+Всё выполняется из папки `code/` материала в Git Bash на Windows или в Ubuntu (WSL), где установлены kubectl, kind, kubeconform и bats:
+
+```bash
+cd /c/<путь к репозиторию>/tracks/kubernetes/modules/02-architecture/code   # в WSL путь начинается с /mnt/c/
+kubectl --context kind-learn get nodes   # кластер на месте? если нет: kind create cluster --name learn
+bash examples/03-self-healing.sh         # пример-скрипт; у каждого файла в шапке строка Run: с командами
+bats tests                               # все тесты материала
+bats tests -f self-healing               # только тесты, в названии которых есть слово
+LEARN_SLOW=1 bats tests                  # вместе с долгими тестами (второй кластер kind)
+```
+
+- Скрипты и тесты обращаются к кластеру через `--context kind-learn` и не переключают ваш текущий контекст. Другой кластер: `KIND_CLUSTER=<имя>`.
+- В Git Bash скрипты сами отключают переписывание путей MSYS (`MSYS_NO_PATHCONV=1`) и передают программам Windows пути вида `C:/…`. Если в WSL нет выхода в сеть (например, из-за VPN), запускайте из Git Bash.
+- Каждый материал работает в своём namespace `learn-NN`.
+- Тест пропускается (skip), а не падает, если нет Docker, кластера или нужного инструмента.
+- kubeconform скачивает JSON-схемы при первом запуске и кэширует их в `~/.cache/kubeconform`: дальше сеть не нужна.
+- Скрипты, которые останавливают компоненты control plane, отказываются работать вне кластера kind и возвращают компонент при любом выходе.
 
 ## Дорожная карта
 

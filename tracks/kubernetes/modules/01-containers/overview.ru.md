@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 01-containers
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [container, docker, image, dockerfile, multi-stage-build, registry, oci, layers]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 для примеров"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Контейнеры и Docker
@@ -72,8 +72,8 @@ Hello from 74d74856967e
 | [2. Продвинутая теория](advanced.ru.md) | multi-stage, `.dockerignore`, не-root пользователь, `ENTRYPOINT` и `CMD`, PID 1 и `SIGTERM`, теги и digest, выбор базового образа |
 | [3. Экспертная теория](expert.ru.md) | устройство образа (OCI), цепочка dockerd → containerd → runc, справочник Dockerfile и `docker run`, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn kubernetes 01-containers level 5` |
-| 6. Тесты | ещё не создан — `/learn kubernetes 01-containers level 6` |
+| [5. Запускаемые примеры](code/examples/) | приложение на Go, Dockerfile примеров и подвохов, манифесты для kind и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | `bats tests` в папке `code/`: kubeconform и проверка в кластере kind |
 
 ## Связанные материалы
 

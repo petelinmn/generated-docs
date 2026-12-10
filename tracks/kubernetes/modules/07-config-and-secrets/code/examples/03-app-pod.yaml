@@ -1,0 +1,36 @@
+# Example: one pod, three ways to consume configuration — env, envFrom and volumes.
+#
+# Module: kubernetes/07-config-and-secrets (basics)
+# Run:    kubectl -n learn-07 apply -f examples/01-config.yaml -f examples/03-app-pod.yaml
+#         kubectl -n learn-07 exec app -- env | grep -E "^(APP_MODE|DB_PASSWORD|LOG_LEVEL|GREETING)="
+#         kubectl -n learn-07 exec app -- ls -la /etc/cfg
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: app}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sh", "-c", "sleep 3600"]
+      env:
+        # One key under a name of our choice. Fixed at container start: later edits are not seen.
+        - name: APP_MODE
+          valueFrom: {configMapKeyRef: {name: app-config, key: MODE}}
+        # A secret in an env var is visible in /proc/1/environ and to every child process.
+        - name: DB_PASSWORD
+          valueFrom: {secretKeyRef: {name: db, key: password}}
+      envFrom:
+        # Every key of the ConfigMap as a variable (a prefix: field can namespace them).
+        - configMapRef: {name: from-env}
+      volumeMounts:
+        # Every key becomes a file; kubelet refreshes the files about a minute after an edit.
+        - {name: cfg, mountPath: /etc/cfg}
+        - {name: sec, mountPath: /etc/sec, readOnly: true}
+  volumes:
+    - name: cfg
+      configMap: {name: app-config}
+    - name: sec
+      # Secret volumes are tmpfs: the values never touch the node's disk.
+      secret: {secretName: db}

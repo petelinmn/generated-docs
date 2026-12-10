@@ -1,0 +1,44 @@
+# Example: the other Service types next to ClusterIP.
+#
+# Module: kubernetes/06-services (advanced)
+# Run:    kubectl -n learn-06 apply -f examples/04-service-types.yaml
+#         kubectl -n learn-06 get svc
+# Tests:  bats tests (from the code/ folder)
+
+# NodePort: also opens port 30080 on every node (range 30000-32767).
+# kind nodes are Docker containers, so the port is not on your host without extraPortMappings.
+apiVersion: v1
+kind: Service
+metadata: {name: web-np}
+spec:
+  type: NodePort
+  selector: {app: web}
+  ports: [{port: 80, targetPort: http, nodePort: 30080}]
+---
+# LoadBalancer: NodePort + an external IP from a cloud controller.
+# kind has none, so EXTERNAL-IP stays <pending>; the NodePort part still works.
+apiVersion: v1
+kind: Service
+metadata: {name: web-lb}
+spec:
+  type: LoadBalancer
+  selector: {app: web}
+  ports: [{port: 80, targetPort: http}]
+---
+# Headless: no virtual IP; DNS returns the pod IPs themselves
+# (clients balance on their own; StatefulSets use it for per-pod names).
+apiVersion: v1
+kind: Service
+metadata: {name: web-headless}
+spec:
+  clusterIP: None
+  selector: {app: web}
+  ports: [{port: 80, targetPort: http}]
+---
+# ExternalName: a DNS CNAME to an outside name, no proxying, no selector.
+apiVersion: v1
+kind: Service
+metadata: {name: ext}
+spec:
+  type: ExternalName
+  externalName: example.com

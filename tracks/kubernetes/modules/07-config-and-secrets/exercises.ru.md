@@ -8,7 +8,7 @@ slug: 07-config-and-secrets
 part: 1
 tags: [configmap, secret, volume, subpath, immutable, rollout]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Упражнения: ConfigMap и Secret
@@ -35,6 +35,8 @@ DB_PASSWORD=S3cr3t!
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/01-create-and-attach.sh`](code/solutions/01-create-and-attach.sh)
 
 ```bash
 kubectl -n learn-07 create configmap app-config --from-literal=MODE=prod --from-literal=TIMEOUT=30
@@ -79,6 +81,8 @@ DB_PASSWORD=S3cr3t!
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/02-base64.sh`](code/solutions/02-base64.sh)
+
 ```text
 $ kubectl -n learn-07 get secret db -o yaml
 data:
@@ -99,7 +103,7 @@ base64 — обратимая кодировка без ключа: декоди
 
 **Задача:** подключи ConfigMap `app-config` томом в `/etc/cfg`, а Secret `db` — в `/etc/sec` только ключ `password` по пути `nested/pw.txt` с правами `0400`. Затем измени `MODE` в ConfigMap и замерь, через сколько секунд файл `/etc/cfg/MODE` изменится, и изменится ли переменная `APP_MODE`.
 
-**Ожидаемый результат:** `-r--------` у `pw.txt`; файл обновился примерно через минуту, переменная — нет.
+**Ожидаемый результат:** `-r--------` у `pw.txt`; файл обновился с задержкой (от секунд до минуты с лишним), переменная — нет.
 
 <details><summary>Подсказка</summary>
 
@@ -108,6 +112,8 @@ base64 — обратимая кодировка без ключа: декоди
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/03-files-and-updates.sh`](code/solutions/03-files-and-updates.sh)
 
 ```yaml
 volumes:
@@ -148,6 +154,8 @@ env still: prod
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/04-missing.sh`](code/solutions/04-missing.sh)
+
 ```text
 $ kubectl -n learn-07 get pods missing badkey optional
 NAME       READY   STATUS                       RESTARTS   AGE
@@ -179,6 +187,8 @@ missing pod: Running after ~20s
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/05-deployment-rollout.sh`](code/solutions/05-deployment-rollout.sh)
 
 ```bash
 kubectl -n learn-07 create deployment web --image=alpine:3.22 -- sleep 3600

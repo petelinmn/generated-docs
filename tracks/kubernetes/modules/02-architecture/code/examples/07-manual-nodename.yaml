@@ -1,0 +1,18 @@
+# Example: a pod with spec.nodeName bypasses the scheduler.
+#
+# Module: kubernetes/02-architecture (expert)
+# Run:    kubectl -n learn-02 apply -f examples/07-manual-nodename.yaml
+#         kubectl -n learn-02 get events --field-selector involvedObject.name=manual \
+#           -o custom-columns=REASON:.reason,SOURCE:.reportingComponent
+#         -> only kubelet events, no "Scheduled": no resource, taint or affinity checks ran.
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: manual
+spec:
+  # Written by the scheduler normally. Set by hand, kubelet of that node just starts the pod.
+  nodeName: learn-control-plane
+  containers:
+    - name: c
+      image: nginx:1.29

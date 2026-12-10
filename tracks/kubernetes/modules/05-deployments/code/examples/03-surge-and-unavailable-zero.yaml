@@ -1,0 +1,28 @@
+# Example: an invalid strategy — the API server rejects it.
+#
+# Module: kubernetes/05-deployments (advanced)
+# Run:    kubectl -n learn-05 apply -f examples/03-surge-and-unavailable-zero.yaml
+#         -> The Deployment "web-stuck" is invalid: spec.strategy.rollingUpdate.maxUnavailable:
+#            Invalid value: 0: may not be 0 when `maxSurge` is 0
+# The schema accepts it (kubeconform passes); only server-side validation knows the rule:
+# with no extra pod allowed and no pod allowed to go, the rollout could never start.
+# Tests:  bats tests (from the code/ folder)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-stuck
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: web-stuck}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels: {app: web-stuck}
+    spec:
+      containers:
+        - {name: nginx, image: "nginx:1.28"}

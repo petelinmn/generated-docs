@@ -1,0 +1,13 @@
+# Example: shell form with two commands keeps the shell as PID 1.
+#
+# Module: kubernetes/01-containers (advanced)
+# Build:  docker build -t t:shell2 -f 04-pid1/Dockerfile.shell2 04-pid1
+# Run:    docker run -d --name p4 t:shell2; docker exec p4 ps -o pid,args
+#           1 /bin/sh -c sleep 300; echo done
+#           7 sleep 300
+# Tests:  bats tests (from the code/ folder)
+
+FROM alpine:3.22
+# Shell form runs `/bin/sh -c "..."`. With one command Alpine's sh execs it,
+# with two it must stay alive, and SIGTERM goes to the shell, not to the app.
+CMD sleep 300; echo done

@@ -8,7 +8,7 @@ slug: 01-containers
 part: 1
 tags: [container, docker, dockerfile, multi-stage-build, pid1, dockerignore]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Упражнения: контейнеры и Docker
@@ -38,6 +38,8 @@ Privet from 53b97f96b876
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/01-two-containers.sh`](code/solutions/01-two-containers.sh)
+
 ```bash
 docker build -t hello:multi .
 docker run -d --name h1 -p 18080:8080 hello:multi
@@ -64,6 +66,8 @@ docker stop h1 h2 && docker rm h1 h2
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/02-dockerignore/`](code/solutions/02-dockerignore/)
 
 ```dockerfile
 FROM alpine:3.22
@@ -101,6 +105,8 @@ a.txt
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/03-trap/Dockerfile`](code/solutions/03-trap/Dockerfile)
 
 Способ 1: `--init`.
 
@@ -146,6 +152,8 @@ g:ms   12.8MB
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/04-no-garbage/`](code/solutions/04-no-garbage/)
 
 Вариант 1: создание и удаление в одном `RUN`:
 

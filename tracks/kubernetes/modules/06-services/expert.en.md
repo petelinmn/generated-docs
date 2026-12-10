@@ -9,14 +9,14 @@ part: 1
 tags: [service, endpointslice, coredns, dns, kube-proxy, iptables, srv-record, traffic-policy, clusterip]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Service and networking: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 ## Under the hood
 
@@ -119,6 +119,8 @@ The defaults marked "verified" were obtained with `kubectl get svc … -o jsonpa
 
 ### Gotcha: the short name works only in its own namespace
 
+**Code:** [`examples/09-env-and-namespaces.sh`](code/examples/09-env-and-namespaces.sh)
+
 ```text
 $ kubectl -n learn-06b exec other -- wget -qO- -T 3 http://web
 wget: bad address 'web'
@@ -141,6 +143,8 @@ A ClusterIP is virtual: the DNAT rules are designed for TCP/UDP ports and do not
 
 ### Gotcha: two different failures give one error
 
+**Code:** [`examples/07-troubleshoot.sh`](code/examples/07-troubleshoot.sh)
+
 A typo in `selector` (empty endpoints) and a wrong `targetPort` (endpoints exist, the port is foreign) both give `Connection refused`. `kubectl get endpointslices` tells them apart: `<nil>` in the first case, an address with port `8081` in the second.
 
 ### Gotcha: a not-ready pod gets no traffic
@@ -156,6 +160,8 @@ In kind `EXTERNAL-IP` stays `<pending>` forever: there is no controller to alloc
 `kubectl get endpoints` on our cluster prints `Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice`. Scripts and monitoring are better moved to `EndpointSlice`.
 
 ### Gotcha: Service environment variables depend on creation order
+
+**Code:** [`examples/09-env-and-namespaces.sh`](code/examples/09-env-and-namespaces.sh)
 
 `WEB_SERVICE_HOST` and the like appear in a pod only if the Service existed when the pod was created. A pod started earlier does not get them; DNS does not depend on order.
 

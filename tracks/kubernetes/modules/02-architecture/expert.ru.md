@@ -9,18 +9,20 @@ part: 1
 tags: [kubernetes, architecture, etcd, api-server, resourceversion, finalizers, generation, kubelet, scheduler, controller]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Архитектура Kubernetes: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 ## Под капотом
 
 ### Как API server хранит данные
+
+**Код:** [`examples/06-etcd-keys.sh`](code/examples/06-etcd-keys.sh)
 
 API server — единственный клиент etcd. Каждый объект лежит под ключом `/registry/<ресурс>/<namespace>/<имя>`. Посмотрим ключи Deployment и подов в namespace `learn-02` (etcd доступен через `etcdctl` внутри пода `etcd-…`, нужны клиентские сертификаты):
 
@@ -114,7 +116,7 @@ $ … get /registry/pods/learn-02 --prefix --keys-only
 
 ```text
 $ kubectl -n learn-02 get events --sort-by=.metadata.creationTimestamp \
-    -o custom-columns=REASON:.reason,SOURCE:.source.component
+    -o custom-columns=REASON:.reason,SOURCE:.reportingComponent
 REASON              SOURCE
 Scheduled           default-scheduler
 Pulling             kubelet
@@ -131,6 +133,8 @@ Scheduled           default-scheduler
 См. выше: значение начинается с `k8s\0` и содержит protobuf. `etcdctl get` без `--keys-only` выдаст нечитаемые байты.
 
 ### Подвох: объект застрял в Terminating
+
+**Код:** [`solutions/05-finalizer.sh`](code/solutions/05-finalizer.sh)
 
 ```text
 $ kubectl -n learn-02 patch configmap fin -p '{"metadata":{"finalizers":["example.com/block"]}}'
@@ -156,6 +160,8 @@ Error from server (NotFound): configmaps "fin" not found
 
 ### Подвох: nodeName в обход scheduler
 
+**Код:** [`examples/07-manual-nodename.yaml`](code/examples/07-manual-nodename.yaml)
+
 ```text
 $ kubectl -n learn-02 apply -f - <<'EOF'
 apiVersion: v1
@@ -166,7 +172,7 @@ spec:
   containers: [{name: c, image: "nginx:1.29"}]
 EOF
 $ kubectl -n learn-02 get events --field-selector involvedObject.name=manual \
-    -o custom-columns=REASON:.reason,SOURCE:.source.component
+    -o custom-columns=REASON:.reason,SOURCE:.reportingComponent
 REASON    SOURCE
 Pulled    kubelet
 Created   kubelet

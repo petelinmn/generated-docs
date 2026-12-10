@@ -9,14 +9,14 @@ part: 1
 tags: [service, endpointslice, coredns, dns, kube-proxy, iptables, srv-record, traffic-policy, clusterip]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Service и сеть: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 ## Под капотом
 
@@ -119,6 +119,8 @@ SRV-запись возвращается для именованного пор
 
 ### Подвох: короткое имя работает только в своём namespace
 
+**Код:** [`examples/09-env-and-namespaces.sh`](code/examples/09-env-and-namespaces.sh)
+
 ```text
 $ kubectl -n learn-06b exec other -- wget -qO- -T 3 http://web
 wget: bad address 'web'
@@ -141,6 +143,8 @@ ClusterIP виртуальный: правила DNAT рассчитаны на 
 
 ### Подвох: две разные поломки дают одну ошибку
 
+**Код:** [`examples/07-troubleshoot.sh`](code/examples/07-troubleshoot.sh)
+
 Опечатка в `selector` (endpoints пусты) и неверный `targetPort` (endpoints есть, порт чужой) оба дают `Connection refused`. Различает их `kubectl get endpointslices`: в первом случае `<nil>`, во втором адрес с портом `8081`.
 
 ### Подвох: неготовый под не получает трафик
@@ -156,6 +160,8 @@ ClusterIP виртуальный: правила DNAT рассчитаны на 
 `kubectl get endpoints` в нашем кластере выводит `Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice`. Скрипты и мониторинг лучше переводить на `EndpointSlice`.
 
 ### Подвох: переменные окружения Service зависят от порядка создания
+
+**Код:** [`examples/09-env-and-namespaces.sh`](code/examples/09-env-and-namespaces.sh)
 
 `WEB_SERVICE_HOST` и подобные появляются в поде, только если Service существовал в момент его создания. Под, запущенный раньше, их не получит; DNS от порядка не зависит.
 

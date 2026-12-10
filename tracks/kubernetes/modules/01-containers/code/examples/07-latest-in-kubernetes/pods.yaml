@@ -1,0 +1,35 @@
+# Example: the same local image as :latest and as :1.0 on a kind node.
+#
+# Module: kubernetes/01-containers (expert)
+# Prepare: printf 'FROM alpine:3.22\n' | docker build -t g:latest -t g:1.0 -
+#          kind load docker-image g:latest g:1.0 --name learn
+#          (build rather than `docker tag alpine:3.22 ...`: kind load fails on a re-tagged
+#          multi-platform image when Docker uses the containerd image store)
+# Run:     kubectl -n learn-01 apply -f 07-latest-in-kubernetes/pods.yaml
+#          kubectl -n learn-01 get pods   ->  lt ErrImagePull / ImagePullBackOff, pinned Running
+# Tests:   bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lt
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: app
+      # Tag latest (or no tag) => imagePullPolicy defaults to Always:
+      # kubelet asks docker.io for library/g and fails, although the image is on the node.
+      image: g:latest
+      command: ["sleep", "300"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pinned
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: app
+      # Explicit tag => default policy IfNotPresent; stated here anyway, it documents intent.
+      image: g:1.0
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "300"]

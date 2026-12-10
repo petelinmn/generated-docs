@@ -1,0 +1,11 @@
+# Solution: exercise 4 — the broken starting point (20 MB stays in the image).
+#
+# Module: kubernetes/01-containers (exercises)
+# Build:  head -c 20000000 /dev/zero > big.bin
+#         docker build -t g:rm -f Dockerfile.rm .   ->  32.8MB
+# Tests:  bats tests (from the code/ folder)
+
+FROM alpine:3.22
+COPY big.bin /big.bin
+# rm adds a whiteout entry in a new layer; the COPY layer below still holds 20 MB.
+RUN rm /big.bin

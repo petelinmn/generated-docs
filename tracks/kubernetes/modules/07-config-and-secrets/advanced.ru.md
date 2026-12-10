@@ -9,18 +9,20 @@ part: 1
 tags: [configmap, secret, subpath, immutable, optional, default-mode, secret-types, rollout, binarydata]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # ConfigMap и Secret: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 Опирается на [базовую теорию](basics.ru.md): создание объектов и три способа подключения не повторяются.
 
 ## Обновление значений
+
+**Код:** [`examples/05-update-propagation.yaml`](code/examples/05-update-propagation.yaml), [`examples/06-update-propagation.sh`](code/examples/06-update-propagation.sh)
 
 Изменим ConfigMap, из которого под читает и переменную `APP_MODE`, и файл `/etc/cfg/MODE`, а также второй под, у которого файл подключён через `subPath`:
 
@@ -38,13 +40,15 @@ subPath file: prod
 
 | Способ подключения | Обновляется после правки ConfigMap |
 |---|---|
-| том (файлы) | да, примерно через минуту (kubelet синхронизирует периодически; в опыте 57 с) |
+| том (файлы) | да, с задержкой до минуты и больше (период синхронизации kubelet плюс задержка кэша; в опытах от 5 до 78 с) |
 | том с `subPath` | нет, остаётся старое значение |
 | `env`, `envFrom` | нет, только после пересоздания пода |
 
 Файлы обновляются атомарно: kubelet создаёт новый каталог `..2026_…`, затем переставляет ссылку `..data` (так видна цепочка ссылок в `ls -la`). Приложение должно само заметить изменение файла (перечитать конфиг, отслеживать файл). Мгновенного обновления нет.
 
 ## Изменение ConfigMap не перезапускает поды
+
+**Код:** [`examples/07-immutable-and-rollout.sh`](code/examples/07-immutable-and-rollout.sh)
 
 Deployment, который берёт значения из ConfigMap через `envFrom`, после правки ConfigMap не обновляется:
 
@@ -70,6 +74,8 @@ Warning: key nginx.conf transferred to NGINX_CONF
 
 ## Неизменяемые объекты
 
+**Код:** [`examples/07-immutable-and-rollout.sh`](code/examples/07-immutable-and-rollout.sh)
+
 Поле `immutable: true` запрещает менять `data`. Это защищает от случайных правок и снижает нагрузку на API server (kubelet не следит за такими объектами):
 
 ```text
@@ -83,6 +89,8 @@ The ConfigMap "frozen" is invalid: data: Forbidden: field is immutable when `imm
 > ⚠️ Проверить: утверждение о том, что kubelet не следит за неизменяемыми объектами, дано по документации и не воспроизводилось.
 
 ## Отсутствующие объекты и ключи
+
+**Код:** [`examples/08-missing-refs.yaml`](code/examples/08-missing-refs.yaml)
 
 Если ConfigMap или ключ отсутствует, контейнер не стартует. Три пода с `configMapKeyRef`:
 
@@ -105,6 +113,8 @@ $ kubectl -n learn-07 describe pod badkey
 Под в `CreateContainerConfigError` ждёт и стартует сам, как только появится нужный объект. Для тома `optional` задаётся в `configMap.optional` и `secret.optional`.
 
 ## Права файлов, выбор ключей и путей
+
+**Код:** [`examples/09-items-and-modes.yaml`](code/examples/09-items-and-modes.yaml)
 
 Для томов можно выбрать подмножество ключей, задать пути и права:
 
@@ -139,6 +149,8 @@ $ kubectl -n learn-07 get cm bin -o jsonpath='{.binaryData}'
 Утилита сама определила, что файл бинарный, и положила его в `binaryData`, а не в `data`.
 
 ## Типы Secret
+
+**Код:** [`examples/10-secret-types.sh`](code/examples/10-secret-types.sh)
 
 Тип задаёт ожидаемые ключи, и API их проверяет:
 

@@ -1,0 +1,13 @@
+# Example: a PID 1 that ignores SIGTERM.
+#
+# Module: kubernetes/01-containers (advanced)
+# Build:  docker build -t t:exec -f 04-pid1/Dockerfile.exec 04-pid1
+# Run:    docker run -d --name ps2 t:exec; time docker stop ps2         ->  ~10 s
+#         docker run -d --init --name p3 t:exec; time docker stop p3   ->  <1 s
+# Tests:  bats tests (from the code/ folder)
+
+FROM alpine:3.22
+# sleep installs no SIGTERM handler, and the kernel applies no default action
+# to PID 1, so the signal is ignored and docker stop waits for SIGKILL.
+# --init puts a tiny init in front that forwards the signal.
+CMD ["sleep", "300"]

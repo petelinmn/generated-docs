@@ -9,7 +9,7 @@ tags: [kubernetes, containers]
 versions: "Kubernetes 1.37, kind 0.34, kubectl 1.36, Docker Engine 29.6"
 default_level: 4
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Kubernetes
@@ -32,9 +32,29 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 | Containers | Docker Desktop with WSL2 integration |
 | Local cluster | kind — `kind create cluster --name learn` |
 | CLI | kubectl, helm, kubeconform, bats |
-| Module code | `code/` — `examples/*.yaml`, `solutions/`, `tests/*.bats` |
+| Module code | `code/` — `examples/` (manifests, scripts, Dockerfiles), `solutions/`, `tests/*.bats` |
 | Run all module tests | `bats tests` inside `code/`: manifest validation (kubeconform) and checks in the kind cluster |
 | Clean up after a module | `kubectl delete namespace learn-NN` |
+
+### How to run the code
+
+Everything runs from the material's `code/` folder, in Git Bash on Windows or in Ubuntu (WSL), with kubectl, kind, kubeconform and bats installed:
+
+```bash
+cd /c/<path to the repository>/tracks/kubernetes/modules/02-architecture/code   # in WSL the path starts with /mnt/c/
+kubectl --context kind-learn get nodes   # is the cluster there? if not: kind create cluster --name learn
+bash examples/03-self-healing.sh         # a script example; every file has a Run: line with commands in its header
+bats tests                               # all tests of the material
+bats tests -f self-healing               # only tests whose name contains the word
+LEARN_SLOW=1 bats tests                  # including slow tests (a second kind cluster)
+```
+
+- Scripts and tests reach the cluster through `--context kind-learn` and never switch your current context. Another cluster: `KIND_CLUSTER=<name>`.
+- In Git Bash the scripts turn off MSYS path rewriting themselves (`MSYS_NO_PATHCONV=1`) and pass `C:/…` paths to Windows programs. If WSL has no network access (for example, because of a VPN), run from Git Bash.
+- Each material works in its own namespace `learn-NN`.
+- A test is skipped, not failed, when Docker, the cluster or a required tool is missing.
+- kubeconform downloads JSON schemas on the first run and caches them in `~/.cache/kubeconform`: after that no network is needed.
+- Scripts that stop control-plane components refuse to run outside a kind cluster and restore the component on any exit.
 
 ## Roadmap
 

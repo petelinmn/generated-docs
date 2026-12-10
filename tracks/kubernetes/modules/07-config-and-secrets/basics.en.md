@@ -9,14 +9,14 @@ part: 1
 tags: [configmap, secret, environment-variables, volume, base64]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # ConfigMap and Secret: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 **Prerequisites:** [04 · Pod](../04-pods/overview.en.md) · **Time:** ~2 h
 
@@ -29,6 +29,8 @@ An image is built once and run in different places: development, tests, producti
 ## ConfigMap
 
 ### Creation
+
+**Code:** [`examples/01-config.yaml`](code/examples/01-config.yaml), [`examples/02-create-from-sources.sh`](code/examples/02-create-from-sources.sh)
 
 Three ways: from values, from a file, from a variables file.
 
@@ -118,6 +120,8 @@ username:  5 bytes
 The default type is `Opaque` (arbitrary data). A manifest with `stringData` cannot be stored in Git safely: the values lie as plain text (see the [expert theory](expert.en.md#external-secret-stores-and-alternatives)).
 
 ## How to attach to a pod
+
+**Code:** [`examples/03-app-pod.yaml`](code/examples/03-app-pod.yaml), [`examples/04-inside-the-pod.sh`](code/examples/04-inside-the-pod.sh)
 
 A pod that uses both objects in three ways:
 

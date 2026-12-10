@@ -9,14 +9,14 @@ part: 1
 tags: [container, docker, oci, image, dockerfile, containerd, runc, overlayfs, namespaces, cgroups, buildkit]
 versions: "Docker Engine 29.6.1 (BuildKit, containerd image store), runc, Go 1.24 для примеров"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Контейнеры и Docker: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 ## Под капотом
 
@@ -137,6 +137,8 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 ### Подвох: удалённый файл остаётся в образе
 
+**Код:** [`solutions/04-no-garbage/Dockerfile.rm`](code/solutions/04-no-garbage/Dockerfile.rm)
+
 ```dockerfile
 FROM alpine:3.22
 COPY big.bin /big.bin     # 20 МБ
@@ -152,6 +154,8 @@ g:base 12.8MB
 Слой `COPY` остался неизменным, `rm` лишь добавил запись-whiteout. Образ на 20 МБ тяжелее базового. Создавайте и удаляйте временные файлы в одном `RUN` или используйте multi-stage.
 
 ### Подвох: ARG виден в истории образа
+
+**Код:** [`examples/05-arg-vs-env/Dockerfile`](code/examples/05-arg-vs-env/Dockerfile)
 
 ```text
 $ docker build --build-arg TOKEN=abc -f D2 -t g:arg .
@@ -186,6 +190,8 @@ Hello from 6376d6528ca9
 
 ### Подвох: HEALTHCHECK в Kubernetes не работает
 
+**Код:** [`examples/06-healthcheck-ignored/Dockerfile`](code/examples/06-healthcheck-ignored/Dockerfile), [`examples/06-healthcheck-ignored/pod.yaml`](code/examples/06-healthcheck-ignored/pod.yaml)
+
 Образ с `HEALTHCHECK --interval=2s CMD false`:
 
 ```text
@@ -199,6 +205,8 @@ hc     1/1     Running   0          8s
 Docker считает контейнер нездоровым, Kubernetes — готовым. Здоровье в Kubernetes определяют probes из манифеста.
 
 ### Подвох: latest в Kubernetes
+
+**Код:** [`examples/07-latest-in-kubernetes/pods.yaml`](code/examples/07-latest-in-kubernetes/pods.yaml)
 
 Образ `g:latest` загружен на ноду командой `kind load`, но под не стартует:
 

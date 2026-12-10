@@ -1,0 +1,33 @@
+# Solution: exercise 5 — a native sidecar, and a container killed for memory.
+#
+# Module: kubernetes/04-pods (exercises)
+# Run:    kubectl -n learn-04 apply -f solutions/05-sidecar-and-oom.yaml
+#         kubectl -n learn-04 get pod sidecar-demo          -> 2/2 Running
+#         kubectl -n learn-04 get pod oom -o jsonpath='{.status.containerStatuses[0].state.terminated.reason} {.status.containerStatuses[0].state.terminated.exitCode} {.status.qosClass}'
+#                                                            -> OOMKilled 137 Burstable
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: sidecar-demo}
+spec:
+  terminationGracePeriodSeconds: 1
+  initContainers:
+    - name: logger
+      image: alpine:3.22
+      restartPolicy: Always       # native sidecar: starts first, never "completes"
+      command: ["sh", "-c", "while true; do echo sidecar-alive; sleep 5; done"]
+  containers:
+    - {name: app, image: alpine:3.22, command: ["sh", "-c", "echo app-up; sleep 3600"]}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: oom}
+spec:
+  restartPolicy: Never
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sh", "-c", "tail /dev/zero"]
+      resources:
+        # The kernel's OOM killer sends SIGKILL at the cgroup limit: exit 137 = 128 + 9.
+        limits: {memory: 20Mi}

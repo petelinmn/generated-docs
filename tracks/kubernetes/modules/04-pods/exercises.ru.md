@@ -8,7 +8,7 @@ slug: 04-pods
 part: 1
 tags: [pod, restart-policy, init-container, sidecar, termination, emptydir]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Упражнения: Pod
@@ -37,6 +37,8 @@ failnever   0/1     Error       0             45s
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/01-restart-policies.yaml`](code/solutions/01-restart-policies.yaml)
 
 ```yaml
 apiVersion: v1
@@ -88,6 +90,8 @@ Succeeded reason=Completed
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/02-shared-localhost.yaml`](code/solutions/02-shared-localhost.yaml)
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -133,6 +137,8 @@ $ kubectl -n learn-04 exec multi -c web -- hostname -i
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/03-init-containers.yaml`](code/solutions/03-init-containers.yaml)
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -169,6 +175,8 @@ $ kubectl -n learn-04 get pod init-demo -w
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/04-termination.yaml`](code/solutions/04-termination.yaml)
 
 ```yaml
 apiVersion: v1
@@ -217,6 +225,8 @@ term-short deleted in 6s
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/05-sidecar-and-oom.yaml`](code/solutions/05-sidecar-and-oom.yaml)
 
 ```yaml
 apiVersion: v1

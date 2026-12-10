@@ -9,14 +9,14 @@ part: 1
 tags: [configmap, secret, environment-variables, volume, base64]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # ConfigMap и Secret: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 **Пререквизиты:** [04 · Pod](../04-pods/overview.ru.md) · **Время:** ~2 ч
 
@@ -29,6 +29,8 @@ updated: 2026-11-22
 ## ConfigMap
 
 ### Создание
+
+**Код:** [`examples/01-config.yaml`](code/examples/01-config.yaml), [`examples/02-create-from-sources.sh`](code/examples/02-create-from-sources.sh)
 
 Три способа: из значений, из файла, из файла переменных.
 
@@ -118,6 +120,8 @@ username:  5 bytes
 Тип по умолчанию — `Opaque` (произвольные данные). Манифест с `stringData` нельзя безопасно хранить в Git: значения лежат открытым текстом (см. [экспертную теорию](expert.ru.md#внешние-хранилища-секретов-и-альтернативы)).
 
 ## Как подключить к поду
+
+**Код:** [`examples/03-app-pod.yaml`](code/examples/03-app-pod.yaml), [`examples/04-inside-the-pod.sh`](code/examples/04-inside-the-pod.sh)
 
 Под, который использует оба объекта и тремя способами:
 

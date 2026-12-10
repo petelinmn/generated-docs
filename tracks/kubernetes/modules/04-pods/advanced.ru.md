@@ -9,18 +9,20 @@ part: 1
 tags: [pod, multi-container, init-container, sidecar, emptydir, downward-api, termination, prestop, grace-period]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 Опирается на [базовую теорию](basics.ru.md): манифест пода, фазы и `restartPolicy` не повторяются.
 
 ## Несколько контейнеров в поде
+
+**Код:** [`examples/03-multi-container.yaml`](code/examples/03-multi-container.yaml), [`examples/04-share-process-namespace.yaml`](code/examples/04-share-process-namespace.yaml)
 
 Контейнеры одного пода делят сетевое пространство и могут делить тома. Под `multi` с тремя контейнерами: `web` (nginx) раздаёт папку, `writer` каждые 2 секунды пишет в неё время, `probe` — пустой контейнер для проверок.
 
@@ -92,6 +94,8 @@ multi 10.244.0.11
 
 ### Логи и выбор контейнера
 
+**Код:** [`examples/05-default-container.yaml`](code/examples/05-default-container.yaml)
+
 Когда контейнеров несколько, `kubectl logs` без `-c` выбирает первый и сообщает об этом:
 
 ```text
@@ -103,13 +107,15 @@ $ kubectl -n learn-04 logs multi -c writer
 
 Контейнер по умолчанию можно задать аннотацией `kubectl.kubernetes.io/default-container`.
 
-> ⚠️ Проверить: аннотация `kubectl.kubernetes.io/default-container` не запускалась в этом материале.
+С такой аннотацией `kubectl logs` без `-c` читает указанный контейнер, без сообщения `Defaulted container` ([`examples/05-default-container.yaml`](code/examples/05-default-container.yaml)).
 
 ### Паттерн sidecar
 
 Sidecar — дополнительный контейнер, который помогает основному: собирает логи, обновляет конфигурацию, терминирует TLS. Он делится с основным сетью и томами и масштабируется вместе с ним. Если два контейнера нужно масштабировать независимо, это два разных пода.
 
 ## Init-контейнеры
+
+**Код:** [`examples/06-init-containers.yaml`](code/examples/06-init-containers.yaml)
 
 Init-контейнеры выполняются по очереди, до запуска основных. Каждый должен завершиться успешно, иначе следующий не стартует.
 
@@ -155,6 +161,8 @@ init-fail   0/1     Init:Error   2 (24s ago)   25s
 
 ## Нативный sidecar
 
+**Код:** [`examples/07-native-sidecar.yaml`](code/examples/07-native-sidecar.yaml)
+
 Init-контейнер с `restartPolicy: Always` не завершается: он запускается до основных контейнеров и работает всё время жизни пода. Это «нативный sidecar»:
 
 ```yaml
@@ -181,6 +189,8 @@ true started=true
 Под стал `Running`, хотя «init-контейнер» не завершился: в `READY 2/2` учтён и sidecar. Такой sidecar стартует раньше основных контейнеров и останавливается после них, чего обычным контейнерам в списке `containers` не гарантировано.
 
 ## Остановка пода
+
+**Код:** [`examples/08-termination.yaml`](code/examples/08-termination.yaml), [`examples/09-prestop.yaml`](code/examples/09-prestop.yaml)
 
 Когда под удаляют, kubelet выполняет шаги:
 

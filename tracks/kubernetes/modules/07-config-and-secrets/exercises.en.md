@@ -8,7 +8,7 @@ slug: 07-config-and-secrets
 part: 1
 tags: [configmap, secret, volume, subpath, immutable, rollout]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Exercises: ConfigMap and Secret
@@ -35,6 +35,8 @@ DB_PASSWORD=S3cr3t!
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/01-create-and-attach.sh`](code/solutions/01-create-and-attach.sh)
 
 ```bash
 kubectl -n learn-07 create configmap app-config --from-literal=MODE=prod --from-literal=TIMEOUT=30
@@ -79,6 +81,8 @@ DB_PASSWORD=S3cr3t!
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/02-base64.sh`](code/solutions/02-base64.sh)
+
 ```text
 $ kubectl -n learn-07 get secret db -o yaml
 data:
@@ -99,7 +103,7 @@ base64 is a reversible encoding without a key: anyone who reads the object decod
 
 **Task:** attach the ConfigMap `app-config` as a volume at `/etc/cfg`, and the Secret `db` at `/etc/sec` with only the key `password` at the path `nested/pw.txt` with permissions `0400`. Then change `MODE` in the ConfigMap, measure how many seconds it takes for the file `/etc/cfg/MODE` to change, and whether the variable `APP_MODE` changes.
 
-**Expected result:** `-r--------` on `pw.txt`; the file updated in about a minute, the variable did not.
+**Expected result:** `-r--------` on `pw.txt`; the file updated after a delay (from seconds to over a minute), the variable did not.
 
 <details><summary>Hint</summary>
 
@@ -108,6 +112,8 @@ base64 is a reversible encoding without a key: anyone who reads the object decod
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/03-files-and-updates.sh`](code/solutions/03-files-and-updates.sh)
 
 ```yaml
 volumes:
@@ -148,6 +154,8 @@ Look for the cause in `kubectl describe pod`. `optional: true` is set in `config
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/04-missing.sh`](code/solutions/04-missing.sh)
+
 ```text
 $ kubectl -n learn-07 get pods missing badkey optional
 NAME       READY   STATUS                       RESTARTS   AGE
@@ -179,6 +187,8 @@ Without `optional` a missing object or key blocks startup; the pod starts by its
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/05-deployment-rollout.sh`](code/solutions/05-deployment-rollout.sh)
 
 ```bash
 kubectl -n learn-07 create deployment web --image=alpine:3.22 -- sleep 3600

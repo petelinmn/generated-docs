@@ -1,0 +1,21 @@
+# Example: the preStop hook runs before SIGTERM, inside the grace period.
+#
+# Module: kubernetes/04-pods (advanced)
+# Run:    kubectl -n learn-04 apply -f examples/09-prestop.yaml
+#         kubectl -n learn-04 logs -f prestop &   # keep reading: the log is gone with the pod
+#         time kubectl -n learn-04 delete pod prestop   -> ~4 s; log: preStop-running, got-SIGTERM
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: prestop}
+spec:
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sh", "-c", "trap 'echo got-SIGTERM; exit 0' TERM; sleep 3600 & wait"]
+      lifecycle:
+        preStop:
+          exec:
+            # Writing to PID 1's stdout puts the line into the container log.
+            # Real use: let load balancers drop the pod before the app stops.
+            command: ["sh", "-c", "echo preStop-running >> /proc/1/fd/1; sleep 3"]

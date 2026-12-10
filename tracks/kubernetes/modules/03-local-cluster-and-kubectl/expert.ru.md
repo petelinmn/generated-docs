@@ -9,14 +9,14 @@ part: 1
 tags: [kind, kubectl, kubeconfig, context, plugins, jsonpath, discovery, apply, diff]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Локальный кластер и kubectl: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 ## Под капотом
 
@@ -125,6 +125,8 @@ kind аутентифицирует вас клиентским сертифик
 
 ### Плагины kubectl
 
+**Код:** [`examples/07-kubectl-plugin/kubectl-hello`](code/examples/07-kubectl-plugin/kubectl-hello)
+
 Любой исполняемый файл `kubectl-<имя>` в `PATH` становится командой `kubectl <имя>`. Плагин получает аргументы командной строки:
 
 ```text
@@ -169,6 +171,8 @@ pod/hello configured
 
 ### Подвох: get all показывает не всё
 
+**Код:** [`examples/08-pitfalls.sh`](code/examples/08-pitfalls.sh)
+
 ```text
 $ kubectl -n learn-03 create configmap cm1 --from-literal=a=b
 $ kubectl -n learn-03 get all
@@ -207,6 +211,8 @@ learn-multi-worker2         NotReady   <none>          11s   v1.37.0
 На Windows разделитель — `;`: запись `kc-learn.yaml:C:\…\config` приводит к `error: error loading config file … The filename, directory name, or volume label syntax is incorrect`. На Linux и macOS разделитель — `:`.
 
 ### Подвох: одиночный под не воскресает
+
+**Код:** [`examples/08-pitfalls.sh`](code/examples/08-pitfalls.sh)
 
 ```text
 $ kubectl -n learn-03 delete pod hello --now

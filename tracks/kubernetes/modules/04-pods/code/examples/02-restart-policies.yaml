@@ -1,0 +1,40 @@
+# Example: what restartPolicy does when the container exits.
+#
+# Module: kubernetes/04-pods (basics)
+# Run:    kubectl -n learn-04 apply -f examples/02-restart-policies.yaml
+#         sleep 45; kubectl -n learn-04 get pods once crash failnever
+#         -> once Completed 0 restarts, crash Error/CrashLoopBackOff with restarts, failnever Error 0
+# Tests:  bats tests (from the code/ folder)
+
+# Exit 0 + Never: phase Succeeded, STATUS column shows "Completed".
+apiVersion: v1
+kind: Pod
+metadata: {name: once}
+spec:
+  restartPolicy: Never
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sh", "-c", "echo done; exit 0"]
+---
+# Exit 1 + Always (the default): restarted again and again with a growing back-off,
+# which kubectl shows as CrashLoopBackOff between attempts. Phase stays Running.
+apiVersion: v1
+kind: Pod
+metadata: {name: crash}
+spec:
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sh", "-c", "echo boom; exit 1"]
+---
+# Exit 3 + Never: phase Failed, STATUS "Error", exit code kept in the container status.
+apiVersion: v1
+kind: Pod
+metadata: {name: failnever}
+spec:
+  restartPolicy: Never
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sh", "-c", "exit 3"]

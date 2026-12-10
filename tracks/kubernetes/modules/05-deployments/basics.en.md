@@ -9,14 +9,14 @@ part: 1
 tags: [deployment, replicaset, scaling, rollout, rollback, pod-template-hash]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Deployment and ReplicaSet: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 **Prerequisites:** [04 · Pod](../04-pods/overview.en.md) · **Time:** ~2 h
 
@@ -27,6 +27,8 @@ All examples were run in kind (Kubernetes 1.37.0), namespace `learn-05`: `kubect
 A single pod does not come back if it is deleted or its node fails. An application must run in several replicas and be updated without downtime. A Deployment solves both tasks: you describe which image and how many copies are needed, and Kubernetes maintains that state and can change it gradually.
 
 ## The Deployment manifest
+
+**Code:** [`examples/01-web.yaml`](code/examples/01-web.yaml)
 
 ```yaml
 apiVersion: apps/v1

@@ -9,14 +9,14 @@ part: 1
 tags: [deployment, replicaset, pod-template-hash, revision, conditions, rollout, collisioncount, observedgeneration]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Deployment и ReplicaSet: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 ## Под капотом
 
@@ -115,9 +115,13 @@ Progressing=True  (NewReplicaSetAvailable)    ReplicaSet "web-6d8567df8" has suc
 
 ### Подвох: change-cause подписывает не ту ревизию
 
+**Код:** [`examples/04-history.sh`](code/examples/04-history.sh)
+
 Аннотация, поставленная до смены шаблона, копируется на текущий ReplicaSet, и история показывает один текст у двух ревизий (опыт в [продвинутой теории](advanced.ru.md#причина-изменения-change-cause)). Подписывайте после изменения.
 
 ### Подвох: номера ревизий меняются после отката
+
+**Код:** [`examples/04-history.sh`](code/examples/04-history.sh)
 
 ```text
 REVISION  CHANGE-CAUSE
@@ -151,6 +155,8 @@ Progressing=True (ReplicaSetUpdated)
 После `rollout pause` команды `set image` и `set resources` изменили шаблон, но активный ReplicaSet остался прежним, пока не выполнили `resume`; после него появился один новый ReplicaSet с обоими изменениями.
 
 ### Подвох: selector и метки шаблона
+
+**Код:** [`examples/05-restart-and-selector.sh`](code/examples/05-restart-and-selector.sh)
 
 Попытка поменять `selector` отклонена: ``selector` does not match template `labels` ``. Селектор неизменяем после создания.
 

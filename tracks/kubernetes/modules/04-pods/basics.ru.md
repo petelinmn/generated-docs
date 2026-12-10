@@ -9,14 +9,14 @@ part: 1
 tags: [pod, container, lifecycle, restart-policy, crashloopbackoff, logs, events]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 **Пререквизиты:** [03 · Локальный кластер и kubectl](../03-local-cluster-and-kubectl/overview.ru.md) · **Время:** ~2 ч
 
@@ -27,6 +27,8 @@ updated: 2026-11-22
 Kubernetes не запускает контейнеры «голыми»: он оборачивает их в Pod. Под — единица планирования, сети и жизненного цикла. Если вы понимаете, как под переходит из `Pending` в `Running`, что означают `Completed` и `CrashLoopBackOff` и как читать события, вы можете разобраться с большинством проблем в кластере.
 
 ## Манифест пода
+
+**Код:** [`examples/01-web.yaml`](code/examples/01-web.yaml)
 
 ```yaml
 apiVersion: v1
@@ -123,6 +125,8 @@ kubectl -n learn-04 exec -it web -- sh
 Если контейнеров несколько, нужен флаг `-c <имя>` (подробнее в [продвинутой теории](advanced.ru.md#несколько-контейнеров-в-поде)).
 
 ## restartPolicy: что происходит, когда контейнер завершился
+
+**Код:** [`examples/02-restart-policies.yaml`](code/examples/02-restart-policies.yaml)
 
 Три пода с разными политиками и командами (образ `alpine:3.22`):
 

@@ -1,0 +1,9 @@
+# Solution: exercise 4, fix 1 — create and delete in the same RUN.
+#
+# Module: kubernetes/01-containers (exercises)
+# Build:  docker build -t g:one -f Dockerfile.one .   ->  same size as alpine:3.22
+# Tests:  bats tests (from the code/ folder)
+
+FROM alpine:3.22
+# A layer stores only the result of its step: a file born and removed inside it is gone.
+RUN head -c 20000000 /dev/zero > /big.bin && rm /big.bin

@@ -9,14 +9,14 @@ part: 1
 tags: [container, docker, image, dockerfile, registry, layers, volume]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 for the examples"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Containers and Docker: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 **Prerequisites:** the [Linux track](../../../linux/overview.en.md) (processes, file system) · **Time:** ~2 h
 
@@ -34,6 +34,8 @@ An application depends on a runtime, libraries and environment settings. "It wor
 A programming analogy: an image is a class, a container is an object.
 
 ## The test application
+
+**Code:** [`examples/01-hello/main.go`](code/examples/01-hello/main.go)
 
 All examples in the module use a tiny HTTP server in Go. The language does not matter: all we need is a single executable file.
 
@@ -63,6 +65,8 @@ func main() {
 The server reads the greeting from the `GREETING` environment variable and replies with the host name. In a container the host name is the container identifier, so you can see which instance answered. Next to it lies a `go.mod` with `module hello` and `go 1.24`.
 
 ## Dockerfile
+
+**Code:** [`examples/01-hello/Dockerfile.single`](code/examples/01-hello/Dockerfile.single)
 
 A Dockerfile is a text recipe for building an image. The simplest variant:
 

@@ -1,0 +1,47 @@
+# Example: a missing ConfigMap or key blocks the container — unless optional.
+#
+# Module: kubernetes/07-config-and-secrets (advanced, expert)
+# Run:    kubectl -n learn-07 apply -f examples/08-missing-refs.yaml
+#         kubectl -n learn-07 get pods missing badkey optional
+#         -> CreateContainerConfigError, CreateContainerConfigError, Running
+#         kubectl -n learn-07 create configmap nope --from-literal=k=v   # "missing" starts by itself
+# Tests:  bats tests (from the code/ folder)
+apiVersion: v1
+kind: Pod
+metadata: {name: missing}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sleep", "3600"]
+      env:
+        - name: X
+          valueFrom: {configMapKeyRef: {name: nope, key: k}}      # no such ConfigMap
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: badkey}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sleep", "3600"]
+      env:
+        - name: X
+          valueFrom: {configMapKeyRef: {name: app-config, key: nokey}}   # ConfigMap exists, key does not
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: optional}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: c
+      image: alpine:3.22
+      command: ["sleep", "3600"]
+      env:
+        - name: X
+          # optional: the variable is simply not set and the pod starts.
+          valueFrom: {configMapKeyRef: {name: nope, key: k, optional: true}}

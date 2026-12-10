@@ -8,7 +8,7 @@ slug: 05-deployments
 part: 1
 tags: [deployment, replicaset, rolling-update, rollback, pause, progress-deadline]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Exercises: Deployment and ReplicaSet
@@ -30,6 +30,8 @@ updated: 2026-11-22
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/01-first-deployment.sh`](code/solutions/01-first-deployment.sh)
 
 ```yaml
 apiVersion: apps/v1
@@ -71,6 +73,8 @@ The ReplicaSet name is `web-<template hash>`. `scale` changes only `replicas`, t
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/02-update-and-undo.sh`](code/solutions/02-update-and-undo.sh)
+
 ```bash
 kubectl -n learn-05 set image deploy/web nginx=nginx:1.29
 kubectl -n learn-05 rollout status deploy/web
@@ -101,6 +105,8 @@ After the update there was a new ReplicaSet (1.29), the old one shrank to 0 repl
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/03-rolling-trace.sh`](code/solutions/03-rolling-trace.sh)
 
 ```bash
 kubectl -n learn-05 get rs -w &
@@ -135,6 +141,8 @@ web-6d8567df8 desired=0 current=0 ready=0
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/04-stuck-rollout.sh`](code/solutions/04-stuck-rollout.sh)
+
 ```bash
 kubectl -n learn-05 set image deploy/web nginx=nginx:does-not-exist
 kubectl -n learn-05 get deploy web
@@ -168,6 +176,8 @@ The old pods are untouched (`Available=True`), the new one does not start. The `
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/05-pause-and-recreate.sh`](code/solutions/05-pause-and-recreate.sh)
 
 ```bash
 kubectl -n learn-05 rollout pause deploy/web

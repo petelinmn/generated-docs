@@ -9,18 +9,20 @@ part: 1
 tags: [service, nodeport, loadbalancer, headless-service, externalname, readiness, endpoints, kube-proxy, iptables]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Service и сеть: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 Опирается на [базовую теорию](basics.ru.md): манифест ClusterIP Service, endpoints и DNS не повторяются.
 
 ## Типы Service
+
+**Код:** [`examples/04-service-types.yaml`](code/examples/04-service-types.yaml), [`examples/05-service-types.sh`](code/examples/05-service-types.sh)
 
 | Тип | Что делает |
 |---|---|
@@ -130,6 +132,8 @@ Name:	example.com
 
 ## Готовность подов и endpoints
 
+**Код:** [`examples/08-readiness.sh`](code/examples/08-readiness.sh)
+
 В EndpointSlice попадают только готовые поды. Проверим: добавим Deployment readiness probe, которая никогда не проходит (`/ready` отдаёт 404), и посмотрим, что произойдёт при выкатке:
 
 ```text
@@ -147,6 +151,8 @@ web    10.244.0.33:80,10.244.0.34:80,10.244.0.35:80   53s
 Новый под запущен, но не готов (`0/1`), поэтому его адреса нет среди endpoints: трафик идёт только на три старых. Сама выкатка тоже остановилась на нём, и старые поды остались ([модуль 05](../05-deployments/advanced.ru.md#застрявший-деплой)). Readiness probe защищает пользователей и от обращений к неготовому поду, и от плохого релиза. Откат (`rollout undo`) вернул прежнюю версию.
 
 ## Типичные поломки
+
+**Код:** [`examples/06-broken-services.yaml`](code/examples/06-broken-services.yaml), [`examples/07-troubleshoot.sh`](code/examples/07-troubleshoot.sh)
 
 **Опечатка в selector.** Service с `selector: {app: wbe}` не находит подов:
 
@@ -170,6 +176,8 @@ wget: can't connect to remote host (10.96.133.143): Connection refused
 В обоих случаях ошибка одна, `Connection refused`, а причина разная. Диагностика: `kubectl get endpoints <svc>`, затем сверка `selector` с метками подов (`kubectl get pods --show-labels`) и `targetPort` с портом контейнера.
 
 ## Переменные окружения Service
+
+**Код:** [`examples/09-env-and-namespaces.sh`](code/examples/09-env-and-namespaces.sh)
 
 Для каждого Service, который существует на момент создания пода, kubelet кладёт в контейнер переменные:
 

@@ -8,7 +8,7 @@ slug: 03-local-cluster-and-kubectl
 part: 1
 tags: [kind, kubectl, kubeconfig, context, namespace, apply, diff, multi-node]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Exercises: local cluster and kubectl
@@ -35,6 +35,8 @@ An image from local Docker must be loaded with `kind load docker-image`, and the
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/01-first-pod.sh`](code/solutions/01-first-pod.sh)
 
 ```yaml
 # pod.yaml
@@ -86,6 +88,8 @@ In Kubernetes a container's hostname equals the pod name, hence the reply `Hello
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/02-contexts.sh`](code/solutions/02-contexts.sh)
+
 ```bash
 kubectl config get-contexts
 kubectl config current-context
@@ -117,6 +121,8 @@ The warning about `last-applied-configuration` appears when `apply` is applied t
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/03-create-apply-diff.sh`](code/solutions/03-create-apply-diff.sh)
 
 ```bash
 kubectl -n learn-03 delete pod hello --now
@@ -158,6 +164,8 @@ The Pod "hello" is invalid: spec: Forbidden: pod updates may not change fields o
 
 <details><summary>Solution</summary>
 
+**Solution file:** [`solutions/04-generate-and-output.sh`](code/solutions/04-generate-and-output.sh)
+
 ```bash
 kubectl create deployment demo --image=nginx:1.29 --dry-run=client -o yaml > demo.yaml
 kubectl -n learn-03 apply -f demo.yaml
@@ -189,6 +197,8 @@ Node roles are set in the `kind` configuration file. `kubectl wait --for=conditi
 </details>
 
 <details><summary>Solution</summary>
+
+**Solution file:** [`solutions/05-multi-node.sh`](code/solutions/05-multi-node.sh)
 
 ```yaml
 # kind-multi.yaml

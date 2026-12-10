@@ -9,18 +9,20 @@ part: 1
 tags: [pod, multi-container, init-container, sidecar, emptydir, downward-api, termination, prestop, grace-period]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 Builds on [basics](basics.en.md): the pod manifest, phases and `restartPolicy` are not repeated.
 
 ## Several containers in a pod
+
+**Code:** [`examples/03-multi-container.yaml`](code/examples/03-multi-container.yaml), [`examples/04-share-process-namespace.yaml`](code/examples/04-share-process-namespace.yaml)
 
 Containers of one pod share a network space and can share volumes. The `multi` pod with three containers: `web` (nginx) serves a folder, `writer` writes the time into it every 2 seconds, `probe` is an empty container for checks.
 
@@ -92,6 +94,8 @@ multi 10.244.0.11
 
 ### Logs and choosing a container
 
+**Code:** [`examples/05-default-container.yaml`](code/examples/05-default-container.yaml)
+
 When there are several containers, `kubectl logs` without `-c` picks the first one and says so:
 
 ```text
@@ -103,13 +107,15 @@ $ kubectl -n learn-04 logs multi -c writer
 
 The default container can be set with the annotation `kubectl.kubernetes.io/default-container`.
 
-> ⚠️ Verify: the annotation `kubectl.kubernetes.io/default-container` was not run in this material.
+With this annotation `kubectl logs` without `-c` reads the named container, without the `Defaulted container` notice ([`examples/05-default-container.yaml`](code/examples/05-default-container.yaml)).
 
 ### The sidecar pattern
 
 A sidecar is an additional container that helps the main one: collects logs, refreshes configuration, terminates TLS. It shares network and volumes with the main one and scales with it. If two containers must scale independently, they are two different pods.
 
 ## Init containers
+
+**Code:** [`examples/06-init-containers.yaml`](code/examples/06-init-containers.yaml)
 
 Init containers run one after another, before the main ones start. Each must finish successfully, otherwise the next one does not start.
 
@@ -155,6 +161,8 @@ With the `Always` policy the kubelet restarts a failed init container. Init cont
 
 ## Native sidecar
 
+**Code:** [`examples/07-native-sidecar.yaml`](code/examples/07-native-sidecar.yaml)
+
 An init container with `restartPolicy: Always` does not finish: it starts before the main containers and runs for the whole life of the pod. This is the "native sidecar":
 
 ```yaml
@@ -181,6 +189,8 @@ true started=true
 The pod became `Running` although the "init container" did not finish: `READY 2/2` counts the sidecar too. Such a sidecar starts before the main containers and stops after them, which is not guaranteed for ordinary containers in the `containers` list.
 
 ## Pod termination
+
+**Code:** [`examples/08-termination.yaml`](code/examples/08-termination.yaml), [`examples/09-prestop.yaml`](code/examples/09-prestop.yaml)
 
 When a pod is deleted, the kubelet performs these steps:
 

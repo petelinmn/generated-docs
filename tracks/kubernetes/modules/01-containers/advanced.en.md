@@ -9,18 +9,20 @@ part: 1
 tags: [container, docker, dockerfile, multi-stage-build, dockerignore, non-root, entrypoint, pid1, sigterm, digest]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 for the examples"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Containers and Docker: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 Builds on [basics](basics.en.md): the test application and the `docker build` and `docker run` commands are not repeated.
 
 ## Multi-stage builds
+
+**Code:** [`examples/01-hello/Dockerfile`](code/examples/01-hello/Dockerfile)
 
 Building Go needs a compiler of hundreds of megabytes; running needs only the finished binary. Multi-stage separates these tasks: one Dockerfile has several `FROM`s, and the final image takes only the needed files from earlier stages through `COPY --from`.
 
@@ -55,6 +57,8 @@ The image is 40 times smaller, with a single layer. A smaller size means faster 
 
 ## Layer cache and .dockerignore
 
+**Code:** [`examples/01-hello/.dockerignore`](code/examples/01-hello/.dockerignore)
+
 The cache is invalidated from the first changed step, so the order is: first what changes rarely (the dependency manifest and installing them), then the source code. In the example `go.mod` is copied separately from `*.go`: editing sources does not force recomputing the steps before `COPY *.go`.
 
 The second source of needless rebuilds is the build context: the whole content of the folder passed to `docker build`. `COPY . .` without `.dockerignore` pulls both secrets and heavy folders into the image. The experiment: a folder with `.env`, `a.txt` and a 5 MB `node_modules`.
@@ -78,6 +82,8 @@ The context shrank from 5 MB to 111 bytes, and `.env` did not reach the image. `
 
 ## Do not run as root
 
+**Code:** [`examples/02-non-root/Dockerfile`](code/examples/02-non-root/Dockerfile)
+
 By default the process in a container runs as root. If an attacker breaks out of the application, they have maximum rights inside the container. The `USER` instruction switches the user:
 
 ```dockerfile
@@ -97,6 +103,8 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 In Kubernetes the same is set in `securityContext` (module 17); running as root can be forbidden at the cluster level.
 
 ## ENTRYPOINT and CMD
+
+**Code:** [`examples/03-entrypoint-cmd/Dockerfile`](code/examples/03-entrypoint-cmd/Dockerfile)
 
 - `ENTRYPOINT` is what to run, `CMD` is the default arguments. Arguments after the image name in `docker run` replace `CMD`; `--entrypoint` replaces `ENTRYPOINT`.
 - If only `CMD` is set, `docker run image command` replaces the whole command.
@@ -119,6 +127,8 @@ replaced
 In Kubernetes the mapping is: `command` in the manifest replaces `ENTRYPOINT`, `args` replaces `CMD`.
 
 ## PID 1 and SIGTERM
+
+**Code:** [`examples/04-pid1/Dockerfile.exec`](code/examples/04-pid1/Dockerfile.exec), [`examples/04-pid1/Dockerfile.shell2`](code/examples/04-pid1/Dockerfile.shell2)
 
 `docker stop` sends `SIGTERM` to the main process, waits 10 seconds and, if the process is still alive, sends `SIGKILL`. The main process of a container is PID 1 in its namespace, and the kernel does not apply default signal actions to PID 1: if a program has not installed a `SIGTERM` handler, it ignores the signal.
 

@@ -9,14 +9,14 @@ part: 1
 tags: [kubernetes, architecture, control-plane, api-server, etcd, scheduler, kubelet, controller]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Kubernetes architecture: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 **Prerequisites:** [01 · Containers and Docker](../01-containers/overview.en.md) · **Time:** ~2 h
 
@@ -64,6 +64,8 @@ In a small cluster (including kind) the control plane and the nodes can sit on o
 The ports were obtained with `ss -ltnp` inside the node. In kind the scheduler and controller-manager listen only on `127.0.0.1`, the kubelet on all interfaces.
 
 ## What is visible in kind
+
+**Code:** [`examples/02-control-plane.sh`](code/examples/02-control-plane.sh)
 
 The control plane components are ordinary pods in the `kube-system` namespace:
 
@@ -113,6 +115,8 @@ $ kubectl get --raw /version
 
 ## What happens when a Deployment is created
 
+**Code:** [`examples/01-web-deployment.yaml`](code/examples/01-web-deployment.yaml)
+
 The command `kubectl create deployment web --image=nginx:1.29 --replicas=2` starts a chain that can be read in the events:
 
 ```text
@@ -141,6 +145,8 @@ Step by step:
 Each component does only its own part and talks through the API server.
 
 ## Self-healing
+
+**Code:** [`examples/03-self-healing.sh`](code/examples/03-self-healing.sh)
 
 Controllers maintain the desired state. Let us delete one pod:
 

@@ -1,0 +1,23 @@
+# Example: two broken Services with the same symptom (Connection refused).
+#
+# Module: kubernetes/06-services (advanced, expert)
+# Run:    kubectl -n learn-06 apply -f examples/06-broken-services.yaml
+#         kubectl -n learn-06 get endpointslices -l kubernetes.io/service-name=web-typo   -> no endpoints
+#         kubectl -n learn-06 get endpointslices -l kubernetes.io/service-name=web-badport -> pod IPs, port 8081
+# Tests:  bats tests (from the code/ folder)
+
+# A typo in the selector: no pod has app=wbe, so there are no endpoints.
+apiVersion: v1
+kind: Service
+metadata: {name: web-typo}
+spec:
+  selector: {app: wbe}
+  ports: [{port: 80, targetPort: http}]
+---
+# The right pods, the wrong port: nothing listens on 8081 in the container.
+apiVersion: v1
+kind: Service
+metadata: {name: web-badport}
+spec:
+  selector: {app: web}
+  ports: [{port: 80, targetPort: 8081}]

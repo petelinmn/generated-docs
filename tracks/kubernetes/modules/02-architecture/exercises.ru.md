@@ -8,7 +8,7 @@ slug: 02-architecture
 part: 1
 tags: [kubernetes, architecture, controller, scheduler, etcd, finalizers]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Упражнения: архитектура Kubernetes
@@ -25,17 +25,19 @@ updated: 2026-11-22
 
 <details><summary>Подсказка</summary>
 
-`kubectl get events` умеет выводить выбранные поля через `-o custom-columns`. Поле источника — `.source.component`.
+`kubectl get events` умеет выводить выбранные поля через `-o custom-columns`. Поле источника — `.reportingComponent`: старое поле `.source.component` у событий scheduler пустое (`<none>`).
 
 </details>
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/01-event-chain.sh`](code/solutions/01-event-chain.sh)
+
 ```bash
 kubectl create namespace learn-02
 kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
 kubectl -n learn-02 rollout status deploy/web
-kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.source.component,MSG:.message
+kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.reportingComponent,MSG:.message
 ```
 
 ```text
@@ -72,6 +74,8 @@ web-689b9bdbdd   Deployment
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/02-owners.sh`](code/solutions/02-owners.sh)
+
 ```bash
 kubectl -n learn-02 get pods -o custom-columns=NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].kind
 kubectl -n learn-02 get rs   -o custom-columns=NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].kind
@@ -96,6 +100,8 @@ Scheduler в kind — статический под: достаточно пер
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/03-stop-scheduler.sh`](code/solutions/03-stop-scheduler.sh)
 
 ```bash
 docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/
@@ -133,6 +139,8 @@ No resources found in learn-02 namespace.
 
 <details><summary>Решение</summary>
 
+**Файл решения:** [`solutions/04-conflict.sh`](code/solutions/04-conflict.sh)
+
 ```bash
 kubectl -n learn-02 get deploy web -o jsonpath='{.metadata.resourceVersion}{"\n"}'
 kubectl -n learn-02 get deploy web -o json \
@@ -168,6 +176,8 @@ Error from server (NotFound): configmaps "fin" not found
 </details>
 
 <details><summary>Решение</summary>
+
+**Файл решения:** [`solutions/05-finalizer.sh`](code/solutions/05-finalizer.sh)
 
 ```bash
 kubectl -n learn-02 create configmap fin --from-literal=a=b

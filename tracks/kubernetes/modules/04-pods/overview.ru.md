@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 04-pods
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [pod, container, init-container, sidecar, lifecycle, restart-policy, termination, crashloopbackoff]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Pod
@@ -70,8 +70,8 @@ web    1/1     Running   0          20s
 | [2. Продвинутая теория](advanced.ru.md) | несколько контейнеров, общий `localhost` и тома, переменные из `fieldRef`, init-контейнеры, нативный sidecar, остановка пода и `preStop` |
 | [3. Экспертная теория](expert.ru.md) | устройство пода (pause-контейнер и namespaces), справочник полей `spec`, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn kubernetes 04-pods level 5` |
-| 6. Тесты | ещё не создан — `/learn kubernetes 04-pods level 6` |
+| [5. Запускаемые примеры](code/examples/) | манифест пода, restartPolicy, несколько контейнеров, init-контейнеры, нативный sidecar, остановка и preStop, коды выхода и [решения упражнений](code/solutions/) |
+| [6. Тесты](code/tests/) | `bats tests` в папке `code/`: kubeconform и проверка в кластере kind |
 
 ## Связанные материалы
 

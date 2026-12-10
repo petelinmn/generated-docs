@@ -9,14 +9,14 @@ part: 1
 tags: [deployment, replicaset, pod-template-hash, revision, conditions, rollout, collisioncount, observedgeneration]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Deployment and ReplicaSet: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
 ## Under the hood
 
@@ -115,9 +115,13 @@ The commands `scale`, `set image`, `set resources`, `set env` change a Deploymen
 
 ### Gotcha: change-cause labels the wrong revision
 
+**Code:** [`examples/04-history.sh`](code/examples/04-history.sh)
+
 An annotation set before the template change is copied to the current ReplicaSet, and the history shows one text on two revisions (the experiment is in [advanced](advanced.en.md#the-change-reason-change-cause)). Label after the change.
 
 ### Gotcha: revision numbers change after a rollback
+
+**Code:** [`examples/04-history.sh`](code/examples/04-history.sh)
 
 ```text
 REVISION  CHANGE-CAUSE
@@ -151,6 +155,8 @@ The command adds the `restartedAt` annotation to the template: the hash changes,
 After `rollout pause` the commands `set image` and `set resources` changed the template, but the active ReplicaSet stayed the same until `resume`; after it one new ReplicaSet with both changes appeared.
 
 ### Gotcha: the selector and the template labels
+
+**Code:** [`examples/05-restart-and-selector.sh`](code/examples/05-restart-and-selector.sh)
 
 An attempt to change the `selector` was rejected: ``selector` does not match template `labels` ``. The selector is immutable after creation.
 

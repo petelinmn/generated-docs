@@ -9,14 +9,14 @@ part: 1
 tags: [kubernetes, architecture, control-plane, api-server, etcd, scheduler, kubelet, controller]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-10
 ---
 
 # Архитектура Kubernetes: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
 **Пререквизиты:** [01 · Контейнеры и Docker](../01-containers/overview.ru.md) · **Время:** ~2 ч
 
@@ -64,6 +64,8 @@ flowchart TB
 Порты получены командой `ss -ltnp` внутри ноды. Scheduler и controller-manager в kind слушают только `127.0.0.1`, kubelet — на всех интерфейсах.
 
 ## Что видно в kind
+
+**Код:** [`examples/02-control-plane.sh`](code/examples/02-control-plane.sh)
 
 Компоненты control plane — обычные поды в namespace `kube-system`:
 
@@ -113,6 +115,8 @@ $ kubectl get --raw /version
 
 ## Что происходит при создании Deployment
 
+**Код:** [`examples/01-web-deployment.yaml`](code/examples/01-web-deployment.yaml)
+
 Команда `kubectl create deployment web --image=nginx:1.29 --replicas=2` запускает цепочку, которую можно прочитать в событиях:
 
 ```text
@@ -141,6 +145,8 @@ Started             kubelet                 Container started
 Каждый компонент делает только свою часть и общается через API server.
 
 ## Самовосстановление
+
+**Код:** [`examples/03-self-healing.sh`](code/examples/03-self-healing.sh)
 
 Контроллеры поддерживают желаемое состояние. Удалим один под:
 
