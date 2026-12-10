@@ -71,3 +71,4 @@ OK
 - Prerequisites: [01 · Redis basics](../01-redis-basics/overview.en.md); [06 · Persistence](../06-persistence/overview.en.md); [09 · Replication and Sentinel](../09-replication-and-sentinel/overview.en.md).
 - Nearby: [13 · Performance and memory](../13-performance-and-memory/overview.en.md); next [15 · Internals](../15-internals/overview.en.md).
 - Analogues in other tracks: [Kubernetes](../../../kubernetes/overview.en.md), [PostgreSQL](../../../postgresql/overview.en.md).
+Authentication and diagnostics in [redis-cli](../../tools/redis-cli/overview.en.md).

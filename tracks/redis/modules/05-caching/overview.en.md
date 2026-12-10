@@ -65,3 +65,4 @@ OK
 - Prerequisites: [02 · Strings and keys](../02-strings-and-keys/overview.en.md); [01 · Redis basics](../01-redis-basics/overview.en.md) (expiration).
 - Next: [06 · Persistence](../06-persistence/overview.en.md); [13 · Performance and memory](../13-performance-and-memory/overview.en.md).
 - Elsewhere: [System design: caching](../../../system-design/modules/03-caching/overview.en.md); [C# recipe: caching](../../../csharp/recipes/caching/overview.en.md).
+Caching in Python code and client-side caching: [redis-py](../../libraries/redis-py/overview.en.md).

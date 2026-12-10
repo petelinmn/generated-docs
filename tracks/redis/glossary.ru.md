@@ -8,7 +8,7 @@ slug: redis
 tags: [redis, glossary]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Словарь терминов: Redis
@@ -202,3 +202,39 @@ updated: 2026-12-09
 <!-- match: RediSearch, RedisJSON, RedisBloom, RedisTimeSeries -->
 
 Расширения, поставляемые вместе с Redis 8: поиск, JSON, вероятностные структуры, временные ряды. [Подробнее](modules/12-json-search-and-vectors/basics.ru.md)
+
+## Обход курсором SCAN
+
+<!-- match: `SCAN`, `--scan`, `scan_iter`, `hscan_iter`, `sscan_iter`, `zscan_iter` -->
+
+Перебор ключей короткими вызовами с курсором вместо одного блокирующего `KEYS`; ключ может встретиться дважды, порядок не определён. [Подробнее](tools/redis-cli/advanced.ru.md)
+
+## MONITOR
+
+<!-- match: `MONITOR` -->
+
+Отладочная команда: сервер присылает клиенту каждую полученную команду с адресом отправителя. Заметно снижает пропускную способность. [Подробнее](tools/redis-cli/advanced.ru.md)
+
+## Массовая загрузка
+
+<!-- match: `--pipe`, массовая загрузка, массовой загрузки, массовую загрузку, mass insertion -->
+
+Режим `redis-cli --pipe`: поток команд в протоколе RESP отправляется без ожидания ответов, а в конце сверяется число ответов и ошибок. [Подробнее](tools/redis-cli/advanced.ru.md)
+
+## Пул подключений
+
+<!-- match: пул подключений, пула подключений, пулом подключений, `ConnectionPool`, `BlockingConnectionPool`, connection pool -->
+
+Набор открытых подключений, которые клиент выдаёт командам и забирает обратно; делает один клиент потокобезопасным. [Подробнее](libraries/redis-py/advanced.ru.md)
+
+## decode_responses
+
+<!-- match: `decode_responses` -->
+
+Параметр redis-py: декодировать ответы Redis из `bytes` в `str`. По умолчанию выключен. [Подробнее](libraries/redis-py/basics.ru.md)
+
+## Кэш на стороне клиента
+
+<!-- match: кэш на стороне клиента, кэша на стороне клиента, client-side caching, `CLIENT TRACKING`, `cache_config`, `CacheConfig` -->
+
+Клиент хранит ответы на чтения в своей памяти, а сервер присылает уведомления об изменении ключей (инвалидации); требует RESP3. [Подробнее](libraries/redis-py/expert.ru.md)

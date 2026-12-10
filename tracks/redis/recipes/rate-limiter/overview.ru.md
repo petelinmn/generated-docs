@@ -66,3 +66,4 @@ print([FW(keys=["fw:u1"], args=[1000]) <= 3 for _ in range(5)])
 - Модули: [02 · Строки и ключи](../../modules/02-strings-and-keys/overview.ru.md); [04 · Отсортированные множества](../../modules/04-sorted-sets/overview.ru.md); [07 · Транзакции и скрипты](../../modules/07-transactions-and-scripting/overview.ru.md).
 - Рядом: [рецепт распределённой блокировки](../distributed-lock/overview.ru.md).
 - Другие треки: [rate limiting в ASP.NET Core](../../../csharp/recipes/rate-limiting/overview.ru.md); [паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md).
+Клиент из примеров: [redis-py](../../libraries/redis-py/overview.ru.md).

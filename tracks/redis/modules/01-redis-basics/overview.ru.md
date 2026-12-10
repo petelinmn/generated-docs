@@ -67,3 +67,4 @@ OK
 - Пререквизиты: терминал; [основы Docker](../../../docker/overview.ru.md) для запуска сервера.
 - Дальше: [02 · Строки и ключи](../02-strings-and-keys/overview.ru.md).
 - То же в других треках: [словари Python](../../../python/overview.ru.md) (хранилище «ключ — значение» внутри процесса); [кеширование в проектировании систем](../../../system-design/modules/03-caching/overview.ru.md).
+Инструменты: [redis-cli](../../tools/redis-cli/overview.ru.md) — клиент командной строки; [redis-py](../../libraries/redis-py/overview.ru.md) — клиент для Python.

@@ -53,3 +53,4 @@ psql -c "select version()"
 
 - Пререквизиты: [основы](../../modules/01-postgresql-basics/overview.ru.md)
 - Дальше: [pg_dump](../pg-dump/overview.ru.md)
+Аналог для Redis: [redis-cli](../../../redis/tools/redis-cli/overview.ru.md).

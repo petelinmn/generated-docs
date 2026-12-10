@@ -67,3 +67,4 @@ OK
 - Prerequisites: a terminal; [Docker basics](../../../docker/overview.en.md) to run the server.
 - Next: [02 · Strings and keys](../02-strings-and-keys/overview.en.md).
 - The same idea in other tracks: [Python dictionaries](../../../python/overview.en.md) (an in-process key-value store); [caching in system design](../../../system-design/modules/03-caching/overview.en.md).
+Tools: [redis-cli](../../tools/redis-cli/overview.en.md), the command-line client; [redis-py](../../libraries/redis-py/overview.en.md), the Python client.

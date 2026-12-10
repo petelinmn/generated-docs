@@ -61,3 +61,4 @@ print(r.execute_command("DELEX", "lock:a", "IFEQ", token))   # 1 — released
 - Модули: [02 · Строки и ключи](../../modules/02-strings-and-keys/overview.ru.md); [05 · Кэширование](../../modules/05-caching/overview.ru.md); [07 · Транзакции и скрипты](../../modules/07-transactions-and-scripting/overview.ru.md); [09 · Репликация и Sentinel](../../modules/09-replication-and-sentinel/overview.ru.md).
 - Рядом: [рецепт ограничителя частоты](../rate-limiter/overview.ru.md).
 - Другие треки: [консенсус и координация](../../../system-design/modules/12-consensus-and-coordination/overview.ru.md).
+Клиент из примеров: [redis-py](../../libraries/redis-py/overview.ru.md).

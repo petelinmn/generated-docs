@@ -72,3 +72,4 @@ QUEUED
 - Пререквизиты: [02 · Строки и ключи](../02-strings-and-keys/overview.ru.md); [03 · Хеши, списки и множества](../03-hashes-lists-and-sets/overview.ru.md).
 - Дальше: [08 · Pub/Sub и потоки](../08-pubsub-and-streams/overview.ru.md); [10 · Cluster](../10-cluster/overview.ru.md) (ключи в одном слоте).
 - В других местах: [транзакции PostgreSQL](../../../postgresql/overview.ru.md); [рецепт: ограничитель частоты](../../recipes/rate-limiter/overview.ru.md); [рецепт: распределённая блокировка](../../recipes/distributed-lock/overview.ru.md).
+Конвейеры, `WATCH` и скрипты из Python: [redis-py](../../libraries/redis-py/overview.ru.md); скрипты из файла: [redis-cli --eval](../../tools/redis-cli/overview.ru.md).

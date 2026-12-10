@@ -77,3 +77,4 @@ print(f"{t1*1000:.0f} ms vs {t2*1000:.0f} ms")
 - Prerequisites: [01 · Redis basics](../01-redis-basics/overview.en.md); [02 · Strings and keys](../02-strings-and-keys/overview.en.md); [03 · Hashes, lists, sets](../03-hashes-lists-and-sets/overview.en.md).
 - Next: [14 · Security and operations](../14-security-and-operations/overview.en.md); [15 · Internals](../15-internals/overview.en.md).
 - Analogues: [caching in system-design](../../../system-design/modules/03-caching/overview.en.md).
+Command-line diagnostics (`--bigkeys`, `--memkeys`, `--latency`): [redis-cli](../../tools/redis-cli/overview.en.md).

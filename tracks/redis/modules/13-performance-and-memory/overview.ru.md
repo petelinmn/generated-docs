@@ -77,3 +77,4 @@ print(f"{t1*1000:.0f} ms vs {t2*1000:.0f} ms")
 - Пререквизиты: [01 · Основы Redis](../01-redis-basics/overview.ru.md); [02 · Строки и ключи](../02-strings-and-keys/overview.ru.md); [03 · Хэши, списки, множества](../03-hashes-lists-and-sets/overview.ru.md).
 - Дальше: [14 · Безопасность и эксплуатация](../14-security-and-operations/overview.ru.md); [15 · Внутреннее устройство](../15-internals/overview.ru.md).
 - Аналоги: [кэширование в system-design](../../../system-design/modules/03-caching/overview.ru.md).
+Диагностика из командной строки (`--bigkeys`, `--memkeys`, `--latency`): [redis-cli](../../tools/redis-cli/overview.ru.md).

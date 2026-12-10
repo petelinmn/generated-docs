@@ -65,3 +65,4 @@ OK
 - Пререквизиты: [02 · Строки и ключи](../02-strings-and-keys/overview.ru.md); [01 · Основы Redis](../01-redis-basics/overview.ru.md) (истечение).
 - Дальше: [06 · Персистентность](../06-persistence/overview.ru.md); [13 · Производительность и память](../13-performance-and-memory/overview.ru.md).
 - В других местах: [System design: кеширование](../../../system-design/modules/03-caching/overview.ru.md); [рецепт C#: кеширование](../../../csharp/recipes/caching/overview.ru.md).
+Кэш в коде на Python и кэш на стороне клиента: [redis-py](../../libraries/redis-py/overview.ru.md).

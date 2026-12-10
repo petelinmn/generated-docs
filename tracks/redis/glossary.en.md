@@ -8,7 +8,7 @@ slug: redis
 tags: [redis, glossary]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Glossary: Redis
@@ -202,3 +202,39 @@ A Redis type for storing vectors and finding the nearest ones by similarity. [Mo
 <!-- match: RediSearch, RedisJSON, RedisBloom, RedisTimeSeries -->
 
 Extensions shipped with Redis 8: search, JSON, probabilistic structures, time series. [More](modules/12-json-search-and-vectors/basics.en.md)
+
+## SCAN cursor iteration
+
+<!-- match: `SCAN`, `--scan`, `scan_iter`, `hscan_iter`, `sscan_iter`, `zscan_iter` -->
+
+Walking keys in short cursor-based calls instead of one blocking `KEYS`; a key may appear twice, and the order is undefined. [More](tools/redis-cli/advanced.en.md)
+
+## MONITOR
+
+<!-- match: `MONITOR` -->
+
+A debugging command: the server sends the client every command it receives, with the sender's address. It noticeably lowers throughput. [More](tools/redis-cli/advanced.en.md)
+
+## Mass insertion
+
+<!-- match: `--pipe`, mass insertion, bulk loading -->
+
+The `redis-cli --pipe` mode: a stream of RESP commands is sent without waiting for replies, and the reply and error counts are checked at the end. [More](tools/redis-cli/advanced.en.md)
+
+## Connection pool
+
+<!-- match: connection pool, connection pools, `ConnectionPool`, `BlockingConnectionPool` -->
+
+A set of open connections that the client hands out to commands and takes back; it makes a single client thread-safe. [More](libraries/redis-py/advanced.en.md)
+
+## decode_responses
+
+<!-- match: `decode_responses` -->
+
+A redis-py parameter: decode Redis replies from `bytes` to `str`. Off by default. [More](libraries/redis-py/basics.en.md)
+
+## Client-side caching
+
+<!-- match: client-side caching, client-side cache, `CLIENT TRACKING`, `cache_config`, `CacheConfig` -->
+
+The client keeps replies to reads in its own memory, and the server sends notifications when keys change (invalidations); requires RESP3. [More](libraries/redis-py/expert.en.md)

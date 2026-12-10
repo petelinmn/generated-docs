@@ -53,3 +53,4 @@ psql -c "select version()"
 
 - Prerequisites: [basics](../../modules/01-postgresql-basics/overview.en.md)
 - Next: [pg_dump](../pg-dump/overview.en.md)
+The Redis counterpart: [redis-cli](../../../redis/tools/redis-cli/overview.en.md).

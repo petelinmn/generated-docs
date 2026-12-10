@@ -52,3 +52,4 @@ sqlcmd -C -S localhost -U sa -Q "SELECT @@VERSION"
 
 - Рядом: [SSMS](../ssms/overview.ru.md)
 - Пререквизиты: [основы](../../modules/01-mssql-basics/overview.ru.md)
+Аналог для Redis: [redis-cli](../../../redis/tools/redis-cli/overview.ru.md).

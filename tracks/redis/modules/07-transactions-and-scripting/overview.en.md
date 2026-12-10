@@ -72,3 +72,4 @@ QUEUED
 - Prerequisites: [02 · Strings and keys](../02-strings-and-keys/overview.en.md); [03 · Hashes, lists and sets](../03-hashes-lists-and-sets/overview.en.md).
 - Next: [08 · Pub/Sub and streams](../08-pubsub-and-streams/overview.en.md); [10 · Cluster](../10-cluster/overview.en.md) (keys in one slot).
 - Elsewhere: [PostgreSQL transactions](../../../postgresql/overview.en.md); [recipe: rate limiter](../../recipes/rate-limiter/overview.en.md); [recipe: distributed lock](../../recipes/distributed-lock/overview.en.md).
+Pipelines, `WATCH` and scripts from Python: [redis-py](../../libraries/redis-py/overview.en.md); scripts from a file: [redis-cli --eval](../../tools/redis-cli/overview.en.md).

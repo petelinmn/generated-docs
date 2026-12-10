@@ -66,3 +66,4 @@ print([FW(keys=["fw:u1"], args=[1000]) <= 3 for _ in range(5)])
 - Modules: [02 · Strings and keys](../../modules/02-strings-and-keys/overview.en.md); [04 · Sorted sets](../../modules/04-sorted-sets/overview.en.md); [07 · Transactions and scripting](../../modules/07-transactions-and-scripting/overview.en.md).
 - Nearby: [the distributed lock recipe](../distributed-lock/overview.en.md).
 - Other tracks: [rate limiting in ASP.NET Core](../../../csharp/recipes/rate-limiting/overview.en.md); [reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md).
+The client used in the examples: [redis-py](../../libraries/redis-py/overview.en.md).

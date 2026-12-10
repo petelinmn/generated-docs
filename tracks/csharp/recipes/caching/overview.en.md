@@ -67,3 +67,4 @@ var value = await hc.GetOrCreateAsync("key", async ct => await Load(ct));
 - Recipes and libraries: [Pagination and filtering](../pagination-filtering/overview.en.md)
 - [Caching as part of architecture](../../../system-design/modules/03-caching/overview.en.md)
 - [Applied: URL shortener](../../../system-design/recipes/url-shortener/overview.en.md)
+The Redis client for Python: [redis-py](../../../redis/libraries/redis-py/overview.en.md).

@@ -71,3 +71,4 @@ OK
 - Пререквизиты: [01 · Основы Redis](../01-redis-basics/overview.ru.md); [06 · Персистентность](../06-persistence/overview.ru.md); [09 · Репликация и Sentinel](../09-replication-and-sentinel/overview.ru.md).
 - Рядом: [13 · Производительность и память](../13-performance-and-memory/overview.ru.md); дальше [15 · Внутреннее устройство](../15-internals/overview.ru.md).
 - Аналоги в других треках: [Kubernetes](../../../kubernetes/overview.ru.md), [PostgreSQL](../../../postgresql/overview.ru.md).
+Аутентификация и диагностика в [redis-cli](../../tools/redis-cli/overview.ru.md).

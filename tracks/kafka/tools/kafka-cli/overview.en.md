@@ -65,3 +65,4 @@ docker exec -it learn-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server lo
 - [09 · Monitoring](../../modules/09-monitoring/overview.en.md)
 - [confluent-kafka](../../libraries/confluent-kafka/overview.en.md)
 - [Linux: text processing and pipes](../../../linux/modules/05-text-processing/overview.en.md)
+Counterpart in another track: [redis-cli](../../../redis/tools/redis-cli/overview.en.md).

@@ -61,3 +61,4 @@ print(r.execute_command("DELEX", "lock:a", "IFEQ", token))   # 1 — released
 - Modules: [02 · Strings and keys](../../modules/02-strings-and-keys/overview.en.md); [05 · Caching](../../modules/05-caching/overview.en.md); [07 · Transactions and scripting](../../modules/07-transactions-and-scripting/overview.en.md); [09 · Replication and Sentinel](../../modules/09-replication-and-sentinel/overview.en.md).
 - Nearby: [the rate limiter recipe](../rate-limiter/overview.en.md).
 - Other tracks: [consensus and coordination](../../../system-design/modules/12-consensus-and-coordination/overview.en.md).
+The client used in the examples: [redis-py](../../libraries/redis-py/overview.en.md).

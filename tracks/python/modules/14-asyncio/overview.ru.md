@@ -90,3 +90,4 @@ elapsed ≈ 0.3s
 - [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
 - [Async и Tokio в Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md)
 - что делает цикл событий на уровне ОС: [Ввод-вывод и асинхронность](../../../operating-systems/modules/09-io-and-async/overview.ru.md)
+Асинхронный клиент Redis: [redis-py](../../../redis/libraries/redis-py/overview.ru.md) (`redis.asyncio`).

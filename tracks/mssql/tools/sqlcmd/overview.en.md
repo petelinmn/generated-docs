@@ -52,3 +52,4 @@ sqlcmd -C -S localhost -U sa -Q "SELECT @@VERSION"
 
 - Alongside: [SSMS](../ssms/overview.en.md)
 - Prerequisites: [basics](../../modules/01-mssql-basics/overview.en.md)
+The Redis counterpart: [redis-cli](../../../redis/tools/redis-cli/overview.en.md).
