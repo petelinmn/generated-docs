@@ -71,3 +71,6 @@ ORDER BY city NULLS LAST;
 - Дальше: [дорожная карта трека](../../overview.ru.md)
 - [Основы Kafka](../../../kafka/modules/01-kafka-basics/overview.ru.md)
 - [Основы PostgreSQL](../../../postgresql/modules/01-postgresql-basics/overview.ru.md)
+- [clickhouse-client — консольный клиент ClickHouse](../../tools/clickhouse-client/overview.ru.md)
+- [ClickHouse.Driver — клиент ClickHouse для .NET](../../libraries/clickhouse-driver-dotnet/overview.ru.md)
+- [clickhouse-connect — клиент ClickHouse для Python](../../libraries/clickhouse-connect/overview.ru.md)

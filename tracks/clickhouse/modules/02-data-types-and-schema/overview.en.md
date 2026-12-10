@@ -82,3 +82,4 @@ SELECT *, day FROM payments ORDER BY id;
 - Next: [03 · MergeTree and the primary key](../03-mergetree-and-primary-key/overview.en.md)
 - [Data representation](../../../computer-architecture/modules/01-data-representation/overview.en.md): integers, overflow, IEEE 754
 - [Data modelling in PostgreSQL](../../../postgresql/modules/03-data-modeling-ddl/overview.en.md)
+- [clickhouse-connect — the Python ClickHouse client](../../libraries/clickhouse-connect/overview.en.md)

@@ -8,7 +8,7 @@ slug: clickhouse
 tags: [clickhouse, glossary]
 versions: "ClickHouse 26.8 LTS"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Словарь терминов: ClickHouse
@@ -214,3 +214,71 @@ updated: 2026-12-09
 <!-- match: табличный движок, табличные движки, табличных движков, движок таблицы, движки таблиц, table engine, table engines -->
 
 Определяет, как и где хранятся данные таблицы, какие запросы и индексы поддерживаются. [Подробнее](modules/01-clickhouse-basics/basics.ru.md)
+
+## clickhouse-local
+
+<!-- match: clickhouse-local, `clickhouse-local`, clickhouse local -->
+
+ClickHouse без сервера: тот же движок запросов в одной команде, чтобы выполнять SQL над локальными файлами CSV, JSON и Parquet. [Подробнее](tools/clickhouse-client/basics.ru.md)
+
+## Родной протокол
+
+<!-- match: родной протокол, родного протокола, родному протоколу, родным протоколом, native protocol -->
+
+Двоичный TCP-протокол ClickHouse (порт 9000, с TLS — 9440), которым пользуются `clickhouse-client` и TCP-клиенты драйверов. [Подробнее](tools/clickhouse-client/basics.ru.md)
+
+## HTTP-интерфейс
+
+<!-- match: HTTP-интерфейс, HTTP-интерфейса, HTTP-интерфейсу, HTTP-интерфейсом, HTTP interface -->
+
+Доступ к ClickHouse по HTTP (порт 8123, с TLS — 8443): запрос в теле или параметре, настройки и параметры — в URL. На нём работают clickhouse-connect и ClickHouse.Driver. [Подробнее](libraries/clickhouse-connect/expert.ru.md)
+
+## Серверные параметры запроса
+
+<!-- match: серверные параметры, серверных параметров, серверный параметр, серверным параметром, query parameters -->
+
+Подстановки `{имя:Тип}` в тексте запроса: значения передаются отдельно от SQL, и сервер подставляет их с указанным типом, поэтому инъекция невозможна. [Подробнее](libraries/clickhouse-connect/basics.ru.md)
+
+## Сессия
+
+<!-- match: `session_id`, `UseSession`, `autogenerate_session_id` -->
+
+Контекст на сервере, связывающий запросы одного клиента: временные таблицы и `SET` живут между запросами, но два запроса одной сессии не могут выполняться одновременно. [Подробнее](libraries/clickhouse-connect/advanced.ru.md)
+
+## Асинхронная вставка
+
+<!-- match: асинхронные вставки, асинхронных вставок, асинхронная вставка, асинхронной вставки, `async_insert`, asynchronous inserts -->
+
+Режим, в котором сервер копит мелкие вставки в буфере и пишет их одной частью; в 26.8 включён по умолчанию. [Подробнее](modules/05-inserting-data/advanced.ru.md)
+
+## Полнотекстовый индекс
+
+<!-- match: полнотекстовый индекс, полнотекстового индекса, полнотекстовым индексом, full-text index, text index -->
+
+Индекс пропуска типа `text`: хранит слова колонки и для каждого слова — гранулы, где оно встречается; ускоряет `hasToken` и поиск слов. [Подробнее](recipes/log-analytics/advanced.ru.md)
+
+## Воронка
+
+<!-- match: воронка, воронки, воронку, воронке, воронкой, воронок, `windowFunnel`, funnel -->
+<!-- in: recipes/product-analytics -->
+
+Последовательность шагов (просмотр → корзина → покупка) и число пользователей, прошедших каждый шаг по порядку; в ClickHouse считается функцией `windowFunnel`. [Подробнее](recipes/product-analytics/basics.ru.md)
+
+## Когорта и удержание
+
+<!-- match: когорта, когорты, когорту, когорте, когорт, когортам, `retention`, retention, cohort -->
+<!-- in: recipes/product-analytics -->
+
+Когорта — пользователи, начавшие пользоваться продуктом в один период; удержание — доля когорты, вернувшаяся через N дней. [Подробнее](recipes/product-analytics/basics.ru.md)
+
+## DAU, WAU, MAU
+
+<!-- match: =DAU, =WAU, =MAU -->
+
+Число уникальных активных пользователей за день, неделю и месяц. Уникальные не складываются: WAU не равен сумме DAU. [Подробнее](recipes/product-analytics/basics.ru.md)
+
+## Приближённый подсчёт уникальных
+
+<!-- match: `uniq`, `uniqCombined`, `uniqHLL12`, HyperLogLog -->
+
+Функции `uniq`, `uniqCombined` и подобные считают число различных значений в ограниченной памяти с ошибкой в доли процента — вместо точного `uniqExact`. [Подробнее](recipes/product-analytics/advanced.ru.md)

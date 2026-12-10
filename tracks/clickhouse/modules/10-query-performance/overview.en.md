@@ -89,3 +89,4 @@ FROM (EXPLAIN ESTIMATE SELECT sum(status) FROM logs WHERE request_id = cityHash6
 - Next: [11 · Replication and sharding](../11-replication-and-sharding/overview.en.md)
 - [EXPLAIN in PostgreSQL](../../../postgresql/modules/09-performance-explain/overview.en.md)
 - [Probabilistic structures](../../../algorithms/modules/15-probabilistic-structures/overview.en.md): the Bloom filter
+- [Recipe: log analytics in ClickHouse](../../recipes/log-analytics/overview.en.md)

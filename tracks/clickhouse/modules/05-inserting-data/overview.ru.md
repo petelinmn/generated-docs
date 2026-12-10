@@ -73,3 +73,6 @@ errors: 1000
 - Дальше: [06 · Материализованные представления и проекции](../06-materialized-views-and-projections/overview.ru.md)
 - [Семантика доставки в Kafka](../../../kafka/modules/05-delivery-semantics/overview.ru.md) — повторы и идемпотентность
 - [Producer в Kafka](../../../kafka/modules/02-producers/overview.ru.md) — пакетирование на стороне источника
+- [clickhouse-client — консольный клиент ClickHouse](../../tools/clickhouse-client/overview.ru.md)
+- [clickhouse-connect — клиент ClickHouse для Python](../../libraries/clickhouse-connect/overview.ru.md)
+- [ClickHouse.Driver — клиент ClickHouse для .NET](../../libraries/clickhouse-driver-dotnet/overview.ru.md)

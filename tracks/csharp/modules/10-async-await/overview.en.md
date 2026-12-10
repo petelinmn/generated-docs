@@ -76,3 +76,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Python analogue: [Asyncio](../../../python/modules/14-asyncio/overview.en.md)
 - [Go goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
 - [Rust async and Tokio](../../../rust/modules/13-async-and-tokio/overview.en.md)
+- [ClickHouse.Driver — the .NET ClickHouse client](../../../clickhouse/libraries/clickhouse-driver-dotnet/overview.en.md)

@@ -73,3 +73,4 @@ The commands run in the shell of the track's container (`docker exec -it learn-r
 - Modules: [01 · Redis basics](../../modules/01-redis-basics/overview.en.md); [13 · Performance and memory](../../modules/13-performance-and-memory/overview.en.md); [14 · Security and operations](../../modules/14-security-and-operations/overview.en.md).
 - Nearby: [redis-py](../../libraries/redis-py/overview.en.md), the Python client.
 - Other tracks: [Kafka CLI](../../../kafka/tools/kafka-cli/overview.en.md); [psql](../../../postgresql/tools/psql/overview.en.md); [sqlcmd](../../../mssql/tools/sqlcmd/overview.en.md).
+- [clickhouse-client — the ClickHouse command-line client](../../../clickhouse/tools/clickhouse-client/overview.en.md)

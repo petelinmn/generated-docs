@@ -91,3 +91,4 @@ ORDER BY revenue DESC;
 - Дальше: [05 · Загрузка данных](../05-inserting-data/overview.ru.md)
 - [SQL-запросы в PostgreSQL](../../../postgresql/modules/02-sql-queries/overview.ru.md) — стандартная основа
 - [Агрегации OpenSearch](../../../opensearch/modules/04-aggregations/overview.ru.md) — аналитика в поисковом движке
+- [Рецепт: продуктовая аналитика в ClickHouse](../../recipes/product-analytics/overview.ru.md)

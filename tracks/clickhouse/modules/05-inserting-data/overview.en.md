@@ -73,3 +73,6 @@ errors: 1000
 - Next: [06 · Materialized views and projections](../06-materialized-views-and-projections/overview.en.md)
 - [Delivery semantics in Kafka](../../../kafka/modules/05-delivery-semantics/overview.en.md): retries and idempotence
 - [Kafka producers](../../../kafka/modules/02-producers/overview.en.md): batching at the source
+- [clickhouse-client — the ClickHouse command-line client](../../tools/clickhouse-client/overview.en.md)
+- [clickhouse-connect — the Python ClickHouse client](../../libraries/clickhouse-connect/overview.en.md)
+- [ClickHouse.Driver — the .NET ClickHouse client](../../libraries/clickhouse-driver-dotnet/overview.en.md)

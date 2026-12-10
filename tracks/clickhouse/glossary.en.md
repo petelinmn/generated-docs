@@ -8,7 +8,7 @@ slug: clickhouse
 tags: [clickhouse, glossary]
 versions: "ClickHouse 26.8 LTS"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Glossary: ClickHouse
@@ -214,3 +214,71 @@ The `SELECT … FINAL` modifier: applies merge logic at read time to see the cur
 <!-- match: table engine, table engines -->
 
 Determines how and where table data is stored and which queries and indexes are supported. [More](modules/01-clickhouse-basics/basics.en.md)
+
+## clickhouse-local
+
+<!-- match: clickhouse-local, `clickhouse-local`, clickhouse local -->
+
+ClickHouse without a server: the same query engine in a single command, for running SQL over local CSV, JSON and Parquet files. [More](tools/clickhouse-client/basics.en.md)
+
+## Native protocol
+
+<!-- match: native protocol -->
+
+ClickHouse's binary TCP protocol (port 9000, or 9440 with TLS), used by `clickhouse-client` and the drivers' TCP clients. [More](tools/clickhouse-client/basics.en.md)
+
+## HTTP interface
+
+<!-- match: HTTP interface -->
+
+Access to ClickHouse over HTTP (port 8123, or 8443 with TLS): the query in the body or a parameter, settings and parameters in the URL. clickhouse-connect and ClickHouse.Driver work on top of it. [More](libraries/clickhouse-connect/expert.en.md)
+
+## Query parameters
+
+<!-- match: server-side parameters, server-side parameter, query parameters -->
+
+`{name:Type}` placeholders in the query text: the values are sent separately from the SQL and the server substitutes them with the given type, so injection is impossible. [More](libraries/clickhouse-connect/basics.en.md)
+
+## Session
+
+<!-- match: `session_id`, `UseSession`, `autogenerate_session_id` -->
+
+A server-side context that ties together one client's queries: temporary tables and `SET` survive between queries, but two queries of one session cannot run at the same time. [More](libraries/clickhouse-connect/advanced.en.md)
+
+## Asynchronous insert
+
+<!-- match: asynchronous inserts, asynchronous insert, `async_insert` -->
+
+A mode in which the server buffers small inserts and writes them as one part; on by default in 26.8. [More](modules/05-inserting-data/advanced.en.md)
+
+## Full-text index
+
+<!-- match: full-text index, text index -->
+
+A skip index of type `text`: it stores the words of a column and, for each word, the granules that contain it; it speeds up `hasToken` and word search. [More](recipes/log-analytics/advanced.en.md)
+
+## Funnel
+
+<!-- match: funnel, funnels, `windowFunnel` -->
+<!-- in: recipes/product-analytics -->
+
+A sequence of steps (view → cart → purchase) and the number of users who went through each step in order; in ClickHouse it is computed with `windowFunnel`. [More](recipes/product-analytics/basics.en.md)
+
+## Cohort and retention
+
+<!-- match: cohort, cohorts, retention, `retention` -->
+<!-- in: recipes/product-analytics -->
+
+A cohort is the users who started using the product in the same period; retention is the share of a cohort that came back after N days. [More](recipes/product-analytics/basics.en.md)
+
+## DAU, WAU, MAU
+
+<!-- match: =DAU, =WAU, =MAU -->
+
+The number of unique active users per day, week and month. Unique counts do not add up: WAU is not the sum of DAU. [More](recipes/product-analytics/basics.en.md)
+
+## Approximate distinct count
+
+<!-- match: `uniq`, `uniqCombined`, `uniqHLL12`, HyperLogLog -->
+
+`uniq`, `uniqCombined` and similar functions count distinct values in bounded memory with an error of a fraction of a percent — instead of the exact `uniqExact`. [More](recipes/product-analytics/advanced.en.md)

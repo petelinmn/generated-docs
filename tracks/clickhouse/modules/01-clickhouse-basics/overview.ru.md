@@ -87,3 +87,6 @@ ORDER BY events DESC;
 - Дальше: [02 · Типы данных и схема](../02-data-types-and-schema/overview.ru.md)
 - [Хранение данных в проектировании систем](../../../system-design/modules/04-data-storage/overview.ru.md)
 - [Иерархия памяти](../../../computer-architecture/modules/05-memory-hierarchy/overview.ru.md) — почему последовательное чтение колонки быстрое
+- [clickhouse-client — консольный клиент ClickHouse](../../tools/clickhouse-client/overview.ru.md)
+- [clickhouse-connect — клиент ClickHouse для Python](../../libraries/clickhouse-connect/overview.ru.md)
+- [ClickHouse.Driver — клиент ClickHouse для .NET](../../libraries/clickhouse-driver-dotnet/overview.ru.md)

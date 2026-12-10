@@ -87,3 +87,4 @@ SELECT count() AS rows FROM logs;
 - Дальше: [10 · Производительность запросов](../10-query-performance/overview.ru.md)
 - [Партиционирование в PostgreSQL](../../../postgresql/modules/10-partitioning/overview.ru.md)
 - [Жизненный цикл индексов в OpenSearch](../../../opensearch/modules/08-index-lifecycle/overview.ru.md) — ротация индексов решает ту же задачу
+- [Рецепт: аналитика логов в ClickHouse](../../recipes/log-analytics/overview.ru.md)

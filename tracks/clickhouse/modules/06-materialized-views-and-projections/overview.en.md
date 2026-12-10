@@ -91,3 +91,5 @@ ORDER BY site;
 - Next: [07 · Joins and dictionaries](../07-joins-and-dictionaries/overview.en.md)
 - [Views in PostgreSQL](../../../postgresql/modules/07-views-functions/overview.en.md), refreshed on command
 - [Event sourcing and CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md): read models built from an event stream
+- [Recipe: log analytics in ClickHouse](../../recipes/log-analytics/overview.en.md)
+- [Recipe: product analytics in ClickHouse](../../recipes/product-analytics/overview.en.md)

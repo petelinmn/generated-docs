@@ -66,3 +66,4 @@ print(r.get("visits"), r.get("missing"))
 - Modules: [01 · Redis basics](../../modules/01-redis-basics/overview.en.md); [05 · Caching](../../modules/05-caching/overview.en.md); [07 · Transactions and scripting](../../modules/07-transactions-and-scripting/overview.en.md).
 - Nearby: [redis-cli](../../tools/redis-cli/overview.en.md); the [rate limiter](../../recipes/rate-limiter/overview.en.md) and [distributed lock](../../recipes/distributed-lock/overview.en.md) recipes.
 - Other tracks: [Python: asyncio](../../../python/modules/14-asyncio/overview.en.md).
+- [clickhouse-connect — the Python ClickHouse client](../../../clickhouse/libraries/clickhouse-connect/overview.en.md)

@@ -87,3 +87,6 @@ ORDER BY events DESC;
 - Next: [02 · Data types and schema](../02-data-types-and-schema/overview.en.md)
 - [Data storage in system design](../../../system-design/modules/04-data-storage/overview.en.md)
 - [Memory hierarchy](../../../computer-architecture/modules/05-memory-hierarchy/overview.en.md): why reading a column sequentially is fast
+- [clickhouse-client — the ClickHouse command-line client](../../tools/clickhouse-client/overview.en.md)
+- [clickhouse-connect — the Python ClickHouse client](../../libraries/clickhouse-connect/overview.en.md)
+- [ClickHouse.Driver — the .NET ClickHouse client](../../libraries/clickhouse-driver-dotnet/overview.en.md)

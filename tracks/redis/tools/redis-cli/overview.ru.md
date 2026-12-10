@@ -73,3 +73,4 @@ hello world
 - Модули: [01 · Основы Redis](../../modules/01-redis-basics/overview.ru.md); [13 · Производительность и память](../../modules/13-performance-and-memory/overview.ru.md); [14 · Безопасность и эксплуатация](../../modules/14-security-and-operations/overview.ru.md).
 - Рядом: [redis-py](../../libraries/redis-py/overview.ru.md) — клиент для Python.
 - Другие треки: [консольные утилиты Kafka](../../../kafka/tools/kafka-cli/overview.ru.md); [psql](../../../postgresql/tools/psql/overview.ru.md); [sqlcmd](../../../mssql/tools/sqlcmd/overview.ru.md).
+- [clickhouse-client — консольный клиент ClickHouse](../../../clickhouse/tools/clickhouse-client/overview.ru.md)

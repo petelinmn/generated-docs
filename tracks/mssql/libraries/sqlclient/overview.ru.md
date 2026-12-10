@@ -53,3 +53,4 @@ await c.OpenAsync();
 
 - Рядом: [Dapper](../dapper/overview.ru.md), [EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - Пререквизиты: [транзакции](../../modules/06-transactions/overview.ru.md)
+- [ClickHouse.Driver — клиент ClickHouse для .NET](../../../clickhouse/libraries/clickhouse-driver-dotnet/overview.ru.md)

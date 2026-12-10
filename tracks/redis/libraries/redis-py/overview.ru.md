@@ -66,3 +66,4 @@ print(r.get("visits"), r.get("missing"))
 - Модули: [01 · Основы Redis](../../modules/01-redis-basics/overview.ru.md); [05 · Кэширование](../../modules/05-caching/overview.ru.md); [07 · Транзакции и скрипты](../../modules/07-transactions-and-scripting/overview.ru.md).
 - Рядом: [redis-cli](../../tools/redis-cli/overview.ru.md); рецепты [ограничителя частоты](../../recipes/rate-limiter/overview.ru.md) и [распределённой блокировки](../../recipes/distributed-lock/overview.ru.md).
 - Другие треки: [Python: asyncio](../../../python/modules/14-asyncio/overview.ru.md).
+- [clickhouse-connect — клиент ClickHouse для Python](../../../clickhouse/libraries/clickhouse-connect/overview.ru.md)

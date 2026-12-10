@@ -65,3 +65,4 @@ GET logs-app/_search
 - [04 · Aggregations](../../modules/04-aggregations/overview.en.md)
 - [OpenSearch Dashboards](../../tools/opensearch-dashboards/overview.en.md)
 - [Kubernetes: observability](../../../kubernetes/modules/16-observability/overview.en.md)
+- [Recipe: log analytics in ClickHouse](../../../clickhouse/recipes/log-analytics/overview.en.md)

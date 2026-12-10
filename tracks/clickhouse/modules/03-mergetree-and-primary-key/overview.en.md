@@ -80,3 +80,4 @@ FROM (EXPLAIN ESTIMATE SELECT sum(v) FROM by_site WHERE site = 'shop' AND user_i
 - Next: [04 · Queries and aggregations](../04-queries-and-aggregations/overview.en.md)
 - [PostgreSQL indexes](../../../postgresql/modules/05-indexes/overview.en.md): a dense B-tree versus a sparse index
 - [Binary search](../../../algorithms/modules/04-recursion-and-binary-search/overview.en.md), which is how marks are searched
+- [Recipe: log analytics in ClickHouse](../../recipes/log-analytics/overview.en.md)

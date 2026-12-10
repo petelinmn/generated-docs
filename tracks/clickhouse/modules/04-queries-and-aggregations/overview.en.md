@@ -91,3 +91,4 @@ ORDER BY revenue DESC;
 - Next: [05 · Loading data](../05-inserting-data/overview.en.md)
 - [SQL queries in PostgreSQL](../../../postgresql/modules/02-sql-queries/overview.en.md), the standard foundation
 - [OpenSearch aggregations](../../../opensearch/modules/04-aggregations/overview.en.md): analytics in a search engine
+- [Recipe: product analytics in ClickHouse](../../recipes/product-analytics/overview.en.md)

@@ -85,3 +85,4 @@ south  book          1    2      12.00
 - Раньше: [18 · Производительность](../18-performance/overview.ru.md), [20 · Работа с БД](../20-databases/overview.ru.md)
 - Связанные треки: [PostgreSQL](../../../postgresql/overview.ru.md)
 - Аналоги: [C#: LINQ](../../../csharp/modules/07-linq/overview.ru.md) — запросы к коллекциям в похожем стиле
+- [clickhouse-connect — клиент ClickHouse для Python](../../../clickhouse/libraries/clickhouse-connect/overview.ru.md)

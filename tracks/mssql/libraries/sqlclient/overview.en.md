@@ -53,3 +53,4 @@ await c.OpenAsync();
 
 - Alongside: [Dapper](../dapper/overview.en.md), [EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - Prerequisites: [transactions](../../modules/06-transactions/overview.en.md)
+- [ClickHouse.Driver — the .NET ClickHouse client](../../../clickhouse/libraries/clickhouse-driver-dotnet/overview.en.md)

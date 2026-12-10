@@ -91,3 +91,5 @@ ORDER BY site;
 - Дальше: [07 · Соединения и словари](../07-joins-and-dictionaries/overview.ru.md)
 - [Представления в PostgreSQL](../../../postgresql/modules/07-views-functions/overview.ru.md) — обновление по команде
 - [Event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md) — модели чтения из потока событий
+- [Рецепт: аналитика логов в ClickHouse](../../recipes/log-analytics/overview.ru.md)
+- [Рецепт: продуктовая аналитика в ClickHouse](../../recipes/product-analytics/overview.ru.md)

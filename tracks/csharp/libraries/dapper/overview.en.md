@@ -65,3 +65,4 @@ var users = cn.Query<User>("SELECT Id, Name FROM Users WHERE Id > @min", new { m
 - Recipes and libraries: [Mapperly](../mapperly/overview.en.md)
 - [System design: choosing a store](../../../system-design/modules/04-data-storage/overview.en.md)
 - [Dapper with SQL Server](../../../mssql/libraries/dapper/overview.en.md)
+- [ClickHouse.Driver — the .NET ClickHouse client](../../../clickhouse/libraries/clickhouse-driver-dotnet/overview.en.md)

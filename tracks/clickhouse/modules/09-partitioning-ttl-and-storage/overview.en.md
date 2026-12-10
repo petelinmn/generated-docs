@@ -87,3 +87,4 @@ SELECT count() AS rows FROM logs;
 - Next: [10 · Query performance](../10-query-performance/overview.en.md)
 - [Partitioning in PostgreSQL](../../../postgresql/modules/10-partitioning/overview.en.md)
 - [Index lifecycle in OpenSearch](../../../opensearch/modules/08-index-lifecycle/overview.en.md): index rotation solves the same problem
+- [Recipe: log analytics in ClickHouse](../../recipes/log-analytics/overview.en.md)

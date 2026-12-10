@@ -85,3 +85,4 @@ south  book          1    2      12.00
 - Before: [18 · Performance](../18-performance/overview.en.md), [20 · Databases](../20-databases/overview.en.md)
 - Related tracks: [PostgreSQL](../../../postgresql/overview.en.md)
 - Analogues: [C#: LINQ](../../../csharp/modules/07-linq/overview.en.md) — queries over collections in a similar style
+- [clickhouse-connect — the Python ClickHouse client](../../../clickhouse/libraries/clickhouse-connect/overview.en.md)

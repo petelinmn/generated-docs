@@ -77,3 +77,4 @@ ORDER BY o.id;
 - Next: [08 · Changing data and MergeTree engines](../08-updates-deletes-and-engines/overview.en.md)
 - [Joins and subqueries in PostgreSQL](../../../postgresql/modules/04-joins-and-subqueries/overview.en.md)
 - [Hash tables](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md), the basis of a hash join
+- [Recipe: product analytics in ClickHouse](../../recipes/product-analytics/overview.en.md)

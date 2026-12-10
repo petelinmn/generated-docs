@@ -77,3 +77,4 @@ ORDER BY o.id;
 - Дальше: [08 · Изменение данных и движки семейства MergeTree](../08-updates-deletes-and-engines/overview.ru.md)
 - [Соединения и подзапросы в PostgreSQL](../../../postgresql/modules/04-joins-and-subqueries/overview.ru.md)
 - [Хеш-таблицы](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md) — основа hash join
+- [Рецепт: продуктовая аналитика в ClickHouse](../../recipes/product-analytics/overview.ru.md)

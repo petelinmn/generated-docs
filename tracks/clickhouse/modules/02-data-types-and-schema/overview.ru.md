@@ -82,3 +82,4 @@ SELECT *, day FROM payments ORDER BY id;
 - Дальше: [03 · MergeTree и первичный ключ](../03-mergetree-and-primary-key/overview.ru.md)
 - [Представление данных](../../../computer-architecture/modules/01-data-representation/overview.ru.md) — целые, переполнение, IEEE 754
 - [Моделирование данных в PostgreSQL](../../../postgresql/modules/03-data-modeling-ddl/overview.ru.md)
+- [clickhouse-connect — клиент ClickHouse для Python](../../libraries/clickhouse-connect/overview.ru.md)

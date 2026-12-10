@@ -71,3 +71,6 @@ ORDER BY city NULLS LAST;
 - Next: [the track roadmap](../../overview.en.md)
 - [Kafka basics](../../../kafka/modules/01-kafka-basics/overview.en.md)
 - [PostgreSQL basics](../../../postgresql/modules/01-postgresql-basics/overview.en.md)
+- [clickhouse-client — the ClickHouse command-line client](../../tools/clickhouse-client/overview.en.md)
+- [ClickHouse.Driver — the .NET ClickHouse client](../../libraries/clickhouse-driver-dotnet/overview.en.md)
+- [clickhouse-connect — the Python ClickHouse client](../../libraries/clickhouse-connect/overview.en.md)
