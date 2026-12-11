@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [authentication,authorization,jwt,oauth2,fastapi,password-hashing,refresh-token]
 versions: "Python 3.15, FastAPI 0.165, PyJWT 2.15.1, pwdlib 0.4.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Аутентификация в FastAPI
@@ -78,7 +78,7 @@ garbage token : {'detail': 'invalid token'}
 | [2. Продвинутая теория](advanced.ru.md) | роли, срок и проверка утверждений (`iss`, `aud`, `exp`), refresh-токены, защита от перебора, тесты |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [5. Запускаемые примеры](code/examples/) | запускаемые примеры; решения упражнений — в [упражнениях](exercises.ru.md) |
 | [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы

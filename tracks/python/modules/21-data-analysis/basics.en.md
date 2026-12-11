@@ -9,7 +9,7 @@ part: 3
 tags: [numpy,pandas,polars,dataframe,data-analysis,vectorization]
 versions: "NumPy 2.5, pandas 3.1, Polars 2.2, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-11
 ---
 
 # Data analysis: basics
@@ -81,6 +81,8 @@ print(np.round(prices - prices.mean(axis=0), 2))
 Arrays of different shapes are matched from the end: `(2, 2)` and `(2,)` are compatible — the vector is applied to each row. If sizes differ and neither is 1, you get an error.
 
 ## pandas: reading data
+
+**Code:** [`examples/ex01_sales_pandas.py`](code/examples/ex01_sales_pandas.py) (data: [`examples/sales.csv`](code/examples/sales.csv))
 
 ```python
 import pandas as pd

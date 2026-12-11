@@ -1,0 +1,9 @@
+date,region,product,qty,price
+2026-01-05,north,pen,10,1.5
+2026-01-05,south,pen,4,1.5
+2026-01-12,north,cup,3,6.0
+2026-01-19,south,cup,8,6.0
+2026-02-02,north,pen,7,1.6
+2026-02-09,south,book,2,12.0
+2026-02-16,north,book,5,12.0
+2026-02-23,south,pen,9,1.6

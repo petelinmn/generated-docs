@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [numpy,pandas,polars,dataframe,data-analysis,vectorization]
 versions: "NumPy 2.5, pandas 3.1, Polars 2.2, Python 3.15"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Data analysis

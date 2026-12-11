@@ -36,3 +36,15 @@ def test_sales_report_orders_regions_by_revenue() -> None:
     )
     assert report["region"].tolist() == ["south", "north"]
     assert report["revenue"].tolist() == [50.0, 25.0]
+
+
+def test_sales_example_filters_and_groups() -> None:
+    ex = load("examples", "ex01_sales_pandas.py")
+    df = ex["load"]()
+    assert df.shape == (8, 7)
+    assert df["qty"].sum() == 48
+    assert ex["big_orders"](df)["qty"].tolist() == [10, 8, 9]
+    revenue = ex["revenue_by_product"](df).round(2).to_dict()
+    assert revenue == {"book": 84.0, "cup": 66.0, "pen": 46.6}
+    north_pen = ex["summary"](df).loc[("north", "pen")]
+    assert (north_pen["orders"], north_pen["qty"]) == (2, 17)

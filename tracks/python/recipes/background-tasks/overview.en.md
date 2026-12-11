@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [background-tasks,task-queue,fastapi,asyncio,idempotency,outbox]
 versions: "Python 3.15, FastAPI 0.165"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Background tasks
@@ -80,7 +80,7 @@ print(log)
 | [2. Advanced theory](advanced.en.md) | a queue with workers in the lifespan, task status (202 + polling), retries, queue overflow, graceful shutdown, tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [5. Runnable examples](code/examples/) | runnable examples; exercise solutions are in the [exercises](exercises.en.md) |
 | [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials

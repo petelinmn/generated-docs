@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [structlog,logging,structured-logging,contextvars]
 versions: "structlog 26.1.0, Python 3.15"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # structlog
@@ -76,7 +76,7 @@ request_log.warning("slow_request", ms=1200)
 | [2. Продвинутая теория](advanced.ru.md) | контекст запроса через `contextvars`, интеграция со `logging`, исключения, свои процессоры, тесты с `capture_logs` |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [5. Запускаемые примеры](code/examples/) | запускаемые примеры; решения упражнений — в [упражнениях](exercises.ru.md) |
 | [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы

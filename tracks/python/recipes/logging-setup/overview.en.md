@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [logging,dictconfig,handlers,json-logging,caplog]
 versions: "Python 3.15, structlog 26.1.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Logging setup
@@ -69,7 +69,7 @@ ERROR __main__: cannot connect to db
 | [2. Advanced theory](advanced.en.md) | `dictConfig`, handlers and rotation, filters with context, logging in a library, JSON, a queue, `caplog` tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [5. Runnable examples](code/examples/) | runnable examples; exercise solutions are in the [exercises](exercises.en.md) |
 | [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials

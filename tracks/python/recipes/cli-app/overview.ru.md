@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [cli,typer,rich,entry-points,packaging]
 versions: "Python 3.15, Typer 0.29, Rich 15.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # CLI-приложение
@@ -123,7 +123,7 @@ $ python notes.py
 | [2. Продвинутая теория](advanced.ru.md) | пакет с точкой входа, stdout и stderr, `--json`, конфиг из окружения, тесты, `--version` |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [5. Запускаемые примеры](code/examples/) | запускаемые примеры; решения упражнений — в [упражнениях](exercises.ru.md) |
 | [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [pydantic,validation,serialization,settings,json-schema]
 versions: "Pydantic 2.14, pydantic-settings 2.16, Python 3.15"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Pydantic
@@ -72,7 +72,7 @@ id=42 name='Ann' birthday=datetime.date(2000, 5, 17) tags=[]
 | [2. Продвинутая теория](advanced.ru.md) | валидаторы полей и моделей, вычисляемые поля, вложенные модели и дискриминированные объединения, `TypeAdapter`, настройки через pydantic-settings |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [5. Запускаемые примеры](code/examples/) | запускаемые примеры; решения упражнений — в [упражнениях](exercises.ru.md) |
 | [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы

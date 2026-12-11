@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [web-scraping,asyncio,httpx,semaphore,retries,crawler]
 versions: "Python 3.15, httpx 0.29, beautifulsoup4 4.15, tenacity 9.2.1"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # An async scraper
@@ -82,7 +82,7 @@ asyncio.run(main())
 | [2. Advanced theory](advanced.en.md) | limiting concurrency with `Semaphore`, `tenacity` retries, timeouts, error handling, politeness to the server |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [5. Runnable examples](code/examples/) | runnable examples; exercise solutions are in the [exercises](exercises.en.md) |
 | [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials

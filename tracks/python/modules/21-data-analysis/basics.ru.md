@@ -9,7 +9,7 @@ part: 3
 tags: [numpy,pandas,polars,dataframe,data-analysis,vectorization]
 versions: "NumPy 2.5, pandas 3.1, Polars 2.2, Python 3.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-11
 ---
 
 # Анализ данных: базовая теория
@@ -81,6 +81,8 @@ print(np.round(prices - prices.mean(axis=0), 2))
 Массивы разной формы согласуются с конца: `(2, 2)` и `(2,)` совместимы — вектор применяется к каждой строке. Если размеры не совпадают и ни один не равен 1, получится ошибка.
 
 ## pandas: чтение данных
+
+**Код:** [`examples/ex01_sales_pandas.py`](code/examples/ex01_sales_pandas.py) (данные: [`examples/sales.csv`](code/examples/sales.csv))
 
 ```python
 import pandas as pd

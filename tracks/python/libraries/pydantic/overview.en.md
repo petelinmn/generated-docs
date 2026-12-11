@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [pydantic,validation,serialization,settings,json-schema]
 versions: "Pydantic 2.14, pydantic-settings 2.16, Python 3.15"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Pydantic
@@ -72,7 +72,7 @@ id=42 name='Ann' birthday=datetime.date(2000, 5, 17) tags=[]
 | [2. Advanced theory](advanced.en.md) | field and model validators, computed fields, nested models and discriminated unions, `TypeAdapter`, settings with pydantic-settings |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
+| [5. Runnable examples](code/examples/) | runnable examples; exercise solutions are in the [exercises](exercises.en.md) |
 | [6. Tests](code/tests/) | `uv run pytest` checks |
 
 ## Related materials

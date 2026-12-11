@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [configuration,pydantic-settings,environment-variables,twelve-factor,secrets]
 versions: "Python 3.15, pydantic-settings 2.16.4"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Управление конфигурацией
@@ -70,7 +70,7 @@ debug=True workers=8 database_url='sqlite:///app.db'
 | [2. Продвинутая теория](advanced.ru.md) | порядок источников, вложенные настройки, секреты, проверки, TOML, кэш `get_settings`, подмена в тестах |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
+| [5. Запускаемые примеры](code/examples/) | запускаемые примеры; решения упражнений — в [упражнениях](exercises.ru.md) |
 | [6. Тесты](code/tests/) | проверки `uv run pytest` |
 
 ## Связанные материалы
