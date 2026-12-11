@@ -61,3 +61,6 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # About 25 000 files / 700 MB: GitHub's "syncing_files" step outgrew the default 10 minutes.
+          timeout: 1800000
