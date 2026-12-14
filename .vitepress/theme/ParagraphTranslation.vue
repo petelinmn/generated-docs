@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Shows a paragraph in the other language (see ../paragraphs.mts). The button is added here rather
+// Shows a paragraph, list item, table cell, heading or question in the other language (see ../paragraphs.mts). The button is added here rather
 // than at build time, so the pages stay small.
 import { onContentUpdated, useRoute, withBase } from 'vitepress'
 import { nextTick, onMounted, onUnmounted, ref, render, h, watch } from 'vue'
@@ -21,14 +21,14 @@ const currentLang = () => (route.path.match(/\/(ru|en)\//)?.[1] === 'en' ? 'en' 
 
 function addButtons() {
   const lang = currentLang()
-  for (const p of document.querySelectorAll<HTMLElement>('.vp-doc p[data-tr]')) {
-    if (p.querySelector(':scope > .tr-button')) continue
+  for (const block of document.querySelectorAll<HTMLElement>('.vp-doc [data-tr]')) {
+    if (block.querySelector(':scope > .tr-button')) continue
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'tr-button'
-    button.title = lang === 'ru' ? 'Этот абзац по-английски' : 'This paragraph in Russian'
+    button.title = lang === 'ru' ? 'Показать по-английски' : 'Show in Russian'
     button.setAttribute('aria-label', button.title)
-    p.append(button)
+    block.append(button)
   }
 }
 
@@ -54,23 +54,23 @@ async function show(button: HTMLElement) {
   let html: string
   try {
     if (page?.path !== path) page = { path, content: load(path) }
-    const found = (await page.content).querySelector(`p[data-tr="${paragraph.dataset.tr}"]`)
-    if (!found) throw new Error('no paragraph')
+    const found = (await page.content).querySelector(`[data-tr="${paragraph.dataset.tr}"]`)
+    if (!found) throw new Error('no block')
     const copy = found.cloneNode(true) as HTMLElement
-    copy.querySelectorAll('.tr-button').forEach((b) => b.remove())
+    copy.querySelectorAll('.tr-button, .header-anchor').forEach((b) => b.remove())
     copy.querySelectorAll('.term').forEach((term) => term.replaceWith(...term.childNodes))
     html = copy.innerHTML
   } catch {
     page = null
     html = currentLang() === 'ru' ? 'Не удалось загрузить перевод.' : 'Could not load the translation.'
   }
-  // another paragraph was clicked, or the popup was closed, while loading
+  // another button was clicked, or the popup was closed, while loading
   if (anchor !== button) return
   shown.value = { html, lang }
   await place(paragraph, button)
 }
 
-// below the button (above when there is no room), as wide as the paragraph
+// below the button (above when there is no room), as wide as the block
 async function place(paragraph: HTMLElement, button: HTMLElement) {
   const text = paragraph.getBoundingClientRect()
   const width = Math.min(Math.max(text.width, 320), document.documentElement.clientWidth - 16)
@@ -89,6 +89,8 @@ function onClick(event: MouseEvent) {
   const element = event.target as HTMLElement
   const button = element.closest<HTMLElement>('.tr-button')
   if (button) {
+    // in a <summary> the click would also open or close the answer
+    event.preventDefault()
     if (button === anchor) close()
     else show(button)
   } else if (!box.value?.contains(element) || element.closest('a')) {

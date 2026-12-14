@@ -139,7 +139,7 @@ A set of destinations with their policies.
 
 <details><summary>2. What does the proxy return when no route matches?</summary>
 
-404.
+404\.
 
 → [basics](basics.en.md#the-first-proxy)
 

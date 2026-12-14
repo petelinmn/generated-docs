@@ -105,7 +105,7 @@ At the end of the pipeline.
 
 <details><summary>4. What does `lastValueFrom(from([1,2,3]))` give?</summary>
 
-3.
+3\.
 
 → [basics](basics.en.md#bridging-to-promises)
 

@@ -231,7 +231,7 @@ for width in (8, 32, 64):
 
 <details><summary>Ответ</summary>
 
-16.
+16\.
 
 </details>
 

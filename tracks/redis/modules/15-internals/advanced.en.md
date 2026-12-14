@@ -50,6 +50,7 @@ RESP3:  :0  %1 $1 f $1 1  _    :0  ,1.5
 | `*1\r\n$abc\r\n` | `-ERR Protocol error: invalid bulk length` |
 | `*1\r\n$600000000\r\n` (above `proto-max-bulk-len`) | `-ERR Protocol error: invalid bulk length` |
 | `*2000000000\r\n` | no reply: the server waits for 2 billion arguments |
+| `*2\r\n$3\r\nGET\r\n$3\r\nk…` (length mismatch) | the reply depends on how many bytes arrive |
 
 The server reads exactly the declared bulk length, so lengths are counted in bytes, not characters (in UTF-8 a character takes up to 4 bytes). The reply to `HELLO 3` is a `%7` map (`server`, `version`, `proto`, `id`, `mode`, `role`, `modules`).
 

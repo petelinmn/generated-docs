@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Установщики для macOS, Windows и Linux лежат на ollama.com; есть официальный Docker-образ `ollama/ollama`.
+
 ## Команды
 
 | Команда | Назначение |

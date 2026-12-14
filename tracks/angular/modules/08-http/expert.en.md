@@ -181,7 +181,7 @@ Aborts the request.
 
 <details><summary>3. What status does a network failure have?</summary>
 
-0.
+0\.
 
 → [basics](basics.en.md#errors)
 

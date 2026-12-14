@@ -83,7 +83,7 @@ Models can be fine-tuned on your own pairs (`SentenceTransformerTrainer`).
 
 <details><summary>1. What is this model's vector length?</summary>
 
-384.
+384\.
 
 → [basics](basics.en.md#vectors-and-similarity)
 

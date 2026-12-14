@@ -101,7 +101,7 @@ Equal fields are contiguous and load in one instruction.
 
 <details><summary>Answer</summary>
 
-10.
+10\.
 → [Advanced](advanced.en.md)
 
 </details>

@@ -18,6 +18,8 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Пакет: `dotnet add package OpenSearch.Client`. Во всех фрагментах используются клиент и record `Book` из первого примера.
+
 ## Подключение
 
 ```csharp

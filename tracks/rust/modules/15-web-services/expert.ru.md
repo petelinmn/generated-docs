@@ -190,7 +190,7 @@ POST /small -> 413 Failed to buffer the request body: length limit exceeded
 
 <details><summary>2. Что получит клиент при неверном параметре пути?</summary>
 
-400.
+400\.
 
 → [основы](basics.ru.md#маршруты-и-извлекатели)
 

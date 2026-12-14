@@ -92,7 +92,7 @@ print(0x1000 // 64 % 64, 0x1040 // 64 % 64)
 
 <details><summary>Ответ</summary>
 
-64.
+64\.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>

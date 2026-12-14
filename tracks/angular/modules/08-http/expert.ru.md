@@ -181,7 +181,7 @@ first cancelled: true
 
 <details><summary>3. Какой статус при сбое сети?</summary>
 
-0.
+0\.
 
 → [основы](basics.ru.md#ошибки)
 

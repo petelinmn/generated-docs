@@ -70,7 +70,7 @@ When something must happen regardless of the model.
 3. Which exit code blocks?
 <details><summary>Answer</summary>
 
-2.
+2\.
 </details>
 
 4. Can a hook allow what a rule denies?

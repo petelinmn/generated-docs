@@ -75,6 +75,8 @@ SELECT customer, sum(amount) FROM orders GROUP BY ROLLUP (customer) ORDER BY cus
 -- Ada 65.00 | Grace 180.00 | Linus 10.00 | NULL 255.00
 ```
 
+The `NULL` row is the grand total. The `GROUPING()` function tells it apart from a real `NULL` in the data.
+
 ### GROUPING SETS and CUBE
 
 `GROUPING SETS` lists the grouping sets explicitly, `ROLLUP (a, b)` gives `(a, b)`, `(a)`, `()`, and `CUBE (a, b)` gives every combination.
@@ -99,8 +101,6 @@ SELECT id, sum(amount) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT RO
 ### WITH
 
 `WITH name AS (SELECT ...)` names a subquery; see [04](../04-joins-and-subqueries/overview.en.md).
-
-The `NULL` row is the grand total. The `GROUPING()` function tells it apart from a real `NULL` in the data.
 
 ### Grouping by the primary key
 

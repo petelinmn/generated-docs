@@ -142,7 +142,7 @@ Single instruction, multiple data.
 
 <details><summary>Answer</summary>
 
-8.
+8\.
 
 </details>
 

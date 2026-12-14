@@ -18,6 +18,8 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Ставится через `brew install lazydocker`, `scoop install lazydocker`, `choco install lazydocker`, из релиза или через `go install github.com/jesseduffield/lazydocker@latest`. README требует Docker 29.0.0 или новее. При запуске в папке с `compose.yaml` добавляется панель сервисов.
+
 ## Панели
 
 | Клавиша | Панель |

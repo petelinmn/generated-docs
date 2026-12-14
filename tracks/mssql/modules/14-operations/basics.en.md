@@ -18,6 +18,8 @@ updated: 2026-12-01
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
+**Prerequisites:** [basics](../01-mssql-basics/basics.en.md), [backups](../12-backups-and-recovery/basics.en.md) · **Time:** ~2 h
+
 ## What an administrator does regularly
 
 | Task | With |

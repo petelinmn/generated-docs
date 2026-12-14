@@ -18,6 +18,8 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Что делает сервер и как выбрать режим.
+
 ## Подключение
 
 Новый проект: `ng new --ssr`. Существующий: `ng add @angular/ssr`. Появляются `server.ts`, `main.server.ts`, `app.config.server.ts` и `app.routes.server.ts`.

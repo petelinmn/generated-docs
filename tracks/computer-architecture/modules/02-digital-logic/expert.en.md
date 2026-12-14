@@ -231,7 +231,7 @@ An undefined flip-flop state caused by violating setup time.
 
 <details><summary>Answer</summary>
 
-16.
+16\.
 
 </details>
 

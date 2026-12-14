@@ -80,4 +80,6 @@ with Session(engine) as s:
     print(s.scalars(select(Author.name).where(~Author.books.any()).order_by(Author.name)).all())
 ```
 
+`any()` turns into `EXISTS`, and `~` into `NOT EXISTS`. If you ran the examples from the advanced theory, the list also contains the authors `C1` and `C2`.
+
 </details>

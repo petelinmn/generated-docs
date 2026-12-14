@@ -107,7 +107,7 @@ A capital letter in the query makes it case-sensitive.
 
 <details><summary>6. What is the exit code with no matches?</summary>
 
-1.
+1\.
 
 → [advanced](advanced.en.md#fields-and-exit-codes)
 

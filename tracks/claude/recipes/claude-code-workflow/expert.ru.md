@@ -121,7 +121,7 @@ release: no description
 
 <details><summary>3. Каким кодом hook блокирует?</summary>
 
-2.
+2\.
 
 → [основы](basics.ru.md#первый-hook-и-его-проверка)
 

@@ -190,7 +190,7 @@ An argument type built from the request.
 
 <details><summary>2. What does a client get for a bad path parameter?</summary>
 
-400.
+400\.
 
 → [basics](basics.en.md#routes-and-extractors)
 

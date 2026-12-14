@@ -60,7 +60,7 @@ An important difference: a Google Cloud VPC is global, while a VNet and an AWS V
 
 <details><summary>1. How many usable addresses in a `/24`?</summary>
 
-251.
+251\.
 
 → [basics](basics.en.md#vnets-and-the-address-plan)
 
@@ -76,7 +76,7 @@ No.
 
 <details><summary>3. Which wins: 100 allow or 200 deny?</summary>
 
-100.
+100\.
 
 → [basics](basics.en.md#network-security-groups)
 

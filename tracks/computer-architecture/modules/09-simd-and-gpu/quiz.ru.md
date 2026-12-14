@@ -101,7 +101,7 @@ print(103 // 8, 103 % 8)
 
 <details><summary>Ответ</summary>
 
-10.
+10\.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>

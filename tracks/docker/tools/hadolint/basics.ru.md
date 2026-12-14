@@ -18,6 +18,8 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Ставится из пакетного менеджера, готовым бинарным файлом из релиза или образом `hadolint/hadolint`, который читает Dockerfile из stdin: `docker run --rm -i hadolint/hadolint < Dockerfile`.
+
 ## Что не так в этом файле
 
 ```dockerfile

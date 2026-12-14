@@ -99,7 +99,7 @@ Type and length are inferred from the value.
 
 <details><summary>Answer</summary>
 
-1205.
+1205\.
 
 </details>
 

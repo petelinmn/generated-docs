@@ -18,6 +18,8 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Пакет — `Microsoft.Orleans.Server`; для примеров со стримами и напоминаниями добавляются `Microsoft.Orleans.Streaming` и `Microsoft.Orleans.Reminders`. Код grain обрабатывает генератор исходного кода, поэтому grain объявляются прямо в проекте.
+
 ## Вспомогательный код
 
 `Demo.cs`:

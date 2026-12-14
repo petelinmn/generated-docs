@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Установка: `uv add mcp`. SDK есть и для других языков: TypeScript, C#, Java, Go, Kotlin и не только.
+
 ## Сервер
 
 ```python

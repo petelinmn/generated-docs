@@ -104,7 +104,7 @@ destroyed
 
 <details><summary>1. Какой порт у `ng serve` по умолчанию?</summary>
 
-4200.
+4200\.
 
 → [основы](basics.ru.md#создание-проекта)
 

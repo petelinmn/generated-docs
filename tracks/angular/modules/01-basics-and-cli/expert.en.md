@@ -104,7 +104,7 @@ Before version 19 `standalone` defaulted to `false` and components were declared
 
 <details><summary>1. What is the default `ng serve` port?</summary>
 
-4200.
+4200\.
 
 → [basics](basics.en.md#creating-a-project)
 
@@ -176,7 +176,7 @@ Vitest through `ng test`.
 
 <details><summary>10. Since which version is standalone the default?</summary>
 
-19.
+19\.
 
 → [expert](expert.en.md#ng-new-options)
 

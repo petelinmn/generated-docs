@@ -105,7 +105,7 @@ total$.subscribe((v) => console.log(v)); // same stream, different answer
 
 <details><summary>4. Что вернёт `lastValueFrom(from([1,2,3]))`?</summary>
 
-3.
+3\.
 
 → [основы](basics.ru.md#мост-к-промисам)
 

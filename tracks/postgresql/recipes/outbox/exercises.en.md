@@ -85,4 +85,6 @@ DELETE FROM outbox WHERE id IN (
 );
 ```
 
+Repeat until `DELETE 0` comes back; for large volumes, date partitions work better.
+
 </details>

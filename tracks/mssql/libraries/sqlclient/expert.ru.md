@@ -99,7 +99,7 @@ c.RetryLogicProvider = SqlConfigurableRetryFactory.CreateExponentialRetryProvide
 
 <details><summary>Ответ</summary>
 
-1205.
+1205\.
 
 </details>
 

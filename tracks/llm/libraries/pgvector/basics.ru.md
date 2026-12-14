@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Сервер для экспериментов и клиент:
+
 ```bash
 docker run -d --name learn-pgvector -e POSTGRES_PASSWORD=learn -p 127.0.0.1:55439:5432 pgvector/pgvector:pg17
 uv add "psycopg[binary]" pgvector numpy

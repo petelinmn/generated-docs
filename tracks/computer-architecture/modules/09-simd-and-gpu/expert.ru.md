@@ -142,7 +142,7 @@ print(round(total, 2), round(sum([0.1] * 100_000), 2))
 
 <details><summary>Ответ</summary>
 
-8.
+8\.
 
 </details>
 

@@ -92,7 +92,7 @@ False sharing: the counters share a line. Separate them or accumulate locally.
 
 <details><summary>Answer</summary>
 
-64.
+64\.
 → [Advanced](advanced.en.md)
 
 </details>

@@ -18,6 +18,8 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Ставится из пакетного менеджера (`winget install --id wagoodman.dive`, `brew install dive`), из релиза или запускается образом `wagoodman/dive` с подключённым сокетом Docker. `dive build -t tag .` собирает образ и сразу открывает анализ.
+
 ## Образ с потерями
 
 ```dockerfile

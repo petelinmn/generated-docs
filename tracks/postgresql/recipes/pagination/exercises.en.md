@@ -87,4 +87,6 @@ CREATE INDEX posts_sevens ON posts (created_at DESC, id DESC) WHERE title LIKE '
 SELECT id, title FROM posts WHERE title LIKE '%7' ORDER BY created_at DESC, id DESC LIMIT 3;
 ```
 
+The query predicate must match the index predicate.
+
 </details>

@@ -124,4 +124,6 @@ WHERE n_dead_tup > 0.1 * greatest(n_live_tup, 1)
 ORDER BY n_dead_tup DESC;
 ```
 
+These counters are estimates, not the exact size of the bloat.
+
 </details>

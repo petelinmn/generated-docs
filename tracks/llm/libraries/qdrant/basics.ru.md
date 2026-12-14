@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Сервер запускается в Docker, клиент ставится через `uv add qdrant-client`:
+
 ```bash
 docker run -p 127.0.0.1:6333:6333 -v qdrant_data:/qdrant/storage qdrant/qdrant
 ```

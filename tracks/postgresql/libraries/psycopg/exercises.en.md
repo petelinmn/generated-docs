@@ -97,4 +97,6 @@ print(run_serializable(os.environ["DATABASE_URL"],
                        lambda c: c.execute("SELECT count(*) FROM items").fetchone()[0]))
 ```
 
+The whole transaction is retried, including the reads; side effects outside the database are not allowed inside `work`.
+
 </details>

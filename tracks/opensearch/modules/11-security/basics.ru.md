@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+Узел запускался так:
+
 ```bash
 docker run -d -p 127.0.0.1:9200:9200 -e discovery.type=single-node \
   -e "OPENSEARCH_INITIAL_ADMIN_PASSWORD=<strong password>" opensearchproject/opensearch:3.10.1

@@ -83,7 +83,7 @@ ranked = ranker.rank("how to reset a password", ["doc one", "doc two"])
 
 <details><summary>1. Какова длина вектора у этой модели?</summary>
 
-384.
+384\.
 
 → [основы](basics.ru.md#векторы-и-сходство)
 

@@ -75,3 +75,5 @@ uv run python -c "import sys; print(sys.version.split()[0])"
 - [Python command line and environment](https://docs.python.org/3/using/cmdline.html)
 - [Python virtual environments](https://docs.python.org/3/tutorial/venv.html)
 - [uv: Getting started](https://docs.astral.sh/uv/getting-started/)
+- [uv: Projects](https://docs.astral.sh/uv/guides/projects/)
+- [Ruff](https://docs.astral.sh/ruff/)

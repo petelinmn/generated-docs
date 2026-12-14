@@ -139,7 +139,7 @@ foreach (var path in new[] { "/limited", "/limited", "/limited", "/open" })
 
 <details><summary>2. Что вернёт прокси, если маршрут не совпал?</summary>
 
-404.
+404\.
 
 → [основы](basics.ru.md#первый-прокси)
 

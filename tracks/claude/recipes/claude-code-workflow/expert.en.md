@@ -121,7 +121,7 @@ Once the directory is trusted.
 
 <details><summary>3. Which exit code blocks?</summary>
 
-2.
+2\.
 
 → [basics](basics.en.md#the-first-hook-and-testing-it)
 

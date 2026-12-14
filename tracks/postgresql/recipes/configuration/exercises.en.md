@@ -82,4 +82,6 @@ CREATE ROLE app_blue LOGIN PASSWORD 'b' IN ROLE app_rights;
 CREATE ROLE app_green LOGIN PASSWORD 'g' IN ROLE app_rights;
 ```
 
+Settings such as `search_path` are set on each login role: they are not inherited through membership.
+
 </details>

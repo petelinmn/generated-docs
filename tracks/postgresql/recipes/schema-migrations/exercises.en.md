@@ -94,4 +94,6 @@ UPDATE products SET price_cents = 700 WHERE id = 2;  -- new code
 SELECT id, price, price_cents FROM products WHERE id IN (1, 2) ORDER BY id;
 ```
 
+Both rows are consistent: `500 | 500` and `700 | 700`. Once all the code has switched over, the trigger and `price` are removed in a separate release.
+
 </details>

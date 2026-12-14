@@ -60,7 +60,7 @@ updated: 2026-12-08
 
 <details><summary>1. Сколько свободных адресов в `/24`?</summary>
 
-251.
+251\.
 
 → [основы](basics.ru.md#vnet-и-адресный-план)
 
@@ -76,7 +76,7 @@ updated: 2026-12-08
 
 <details><summary>3. Какое правило победит: 100 allow или 200 deny?</summary>
 
-100.
+100\.
 
 → [основы](basics.ru.md#network-security-group)
 
