@@ -59,3 +59,4 @@ A render mode decides where a component runs and whether it can react to actions
 - Next: [09 · DI and state](../09-dependency-injection-and-state/overview.en.md)
 - [React: server rendering](../../../react/overview.en.md), [Angular: SSR and hydration](../../../angular/overview.en.md)
 - [17 · Interactive Server in depth](../17-interactive-server-in-depth/overview.en.md)
+- [MudBlazor](../../libraries/mudblazor/overview.en.md)

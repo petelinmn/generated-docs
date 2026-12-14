@@ -45,7 +45,7 @@ QuickGrid is a table component from the ASP.NET Core team in a separate package,
 - ✅ Read tables with sorting and pages.
 - ✅ You want a light component without a third-party vendor.
 - ❌ In-cell editing, grouping, export.
-- ❌ You need a ready design system: look at [MudBlazor](../../overview.en.md).
+- ❌ You need a ready design system: look at [MudBlazor](../mudblazor/overview.en.md).
 
 ## Material levels
 

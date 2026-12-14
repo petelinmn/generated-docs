@@ -232,3 +232,9 @@ A class that keeps the state and logic of a screen apart from markup. [Read more
 <!-- match: QuickGrid -->
 
 A data table component for Blazor from the ASP.NET Core team. [Read more](libraries/quickgrid/basics.en.md)
+
+## MudBlazor
+
+<!-- match: MudBlazor -->
+
+A third-party Blazor component library in the Material Design style. [Read more](libraries/mudblazor/basics.en.md)

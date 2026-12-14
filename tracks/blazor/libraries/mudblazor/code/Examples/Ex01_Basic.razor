@@ -1,0 +1,17 @@
+@* Example: inputs, a button and two-way binding.
+   Module: blazor/libraries/mudblazor (basics) *@
+
+<MudPaper Class="pa-4">
+    <MudTextField @bind-Value="name" Label="Name" Immediate="true" />
+    <MudCheckBox T="bool" @bind-Value="loud" Label="Loud" />
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Greet">Greet</MudButton>
+    <MudText Class="greeting">@greeting</MudText>
+</MudPaper>
+
+@code {
+    private string name = "";
+    private bool loud;
+    private string greeting = "";
+
+    private void Greet() => greeting = loud ? $"HELLO, {name.ToUpperInvariant()}!" : $"Hello, {name}";
+}

@@ -1,0 +1,27 @@
+@* Example: a data grid with sorting, a quick filter and paging.
+   Module: blazor/libraries/mudblazor (advanced) *@
+
+<MudDataGrid Items="Visible" SortMode="SortMode.Single">
+    <ToolBarContent>
+        <MudTextField @bind-Value="search" Placeholder="Search" Immediate="true" Class="search" />
+    </ToolBarContent>
+    <Columns>
+        <PropertyColumn Property="p => p.Name" />
+        <PropertyColumn Property="p => p.Price" Format="0.00" />
+    </Columns>
+    <PagerContent>
+        <MudDataGridPager T="Product" />
+    </PagerContent>
+</MudDataGrid>
+
+@code {
+    public sealed record Product(string Name, decimal Price);
+
+    private readonly List<Product> products =
+        [.. Enumerable.Range(1, 30).Select(i => new Product($"Tea {i:00}", 2 + i % 7))];
+
+    private string search = "";
+
+    private IEnumerable<Product> Visible =>
+        products.Where(p => p.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+}

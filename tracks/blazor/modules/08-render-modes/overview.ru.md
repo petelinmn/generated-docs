@@ -59,3 +59,4 @@ updated: 2026-12-14
 - Дальше: [09 · DI и состояние](../09-dependency-injection-and-state/overview.ru.md)
 - [React: серверный рендеринг](../../../react/overview.ru.md), [Angular: SSR и гидратация](../../../angular/overview.ru.md)
 - [17 · Interactive Server подробно](../17-interactive-server-in-depth/overview.ru.md)
+- [MudBlazor](../../libraries/mudblazor/overview.ru.md)

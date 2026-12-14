@@ -1,0 +1,25 @@
+@* Example: opening the dialog and showing a snackbar.
+   Module: blazor/libraries/mudblazor (advanced) *@
+
+@inject IDialogService Dialogs
+@inject ISnackbar Snackbar
+
+<MudButton Class="delete" OnClick="DeleteAsync">Delete</MudButton>
+<p id="result">@result</p>
+
+@code {
+    private string result = "";
+
+    private async Task DeleteAsync()
+    {
+        var parameters = new DialogParameters<Ex04_ConfirmDialog>
+        {
+            { d => d.Text, "Delete the order?" }
+        };
+        var dialog = await Dialogs.ShowAsync<Ex04_ConfirmDialog>("Confirm", parameters);
+        var answer = await dialog.Result;
+
+        result = answer is { Canceled: false } ? "deleted" : "kept";
+        Snackbar.Add(result, Severity.Info);
+    }
+}

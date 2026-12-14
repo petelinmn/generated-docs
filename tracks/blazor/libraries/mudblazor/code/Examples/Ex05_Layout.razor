@@ -1,0 +1,26 @@
+@* Example: a layout with the providers and a custom theme.
+   Module: blazor/libraries/mudblazor (basics) *@
+
+@inherits LayoutComponentBase
+
+<MudThemeProvider Theme="theme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <MudAppBar>
+        <MudText Typo="Typo.h6">Tea shop</MudText>
+    </MudAppBar>
+    <MudMainContent>
+        <MudContainer Class="mt-4">@Body</MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+@code {
+    private readonly MudTheme theme = new()
+    {
+        // The app bar has a colour of its own, it does not follow Primary.
+        PaletteLight = new PaletteLight { Primary = "#2e7d32", AppbarBackground = "#2e7d32" }
+    };
+}

@@ -65,3 +65,4 @@ updated: 2026-12-14
 - Next: [08 · Render modes](../08-render-modes/overview.en.md)
 - [FluentValidation](../../../csharp/libraries/fluentvalidation/overview.en.md) — validation on the server
 - [React: forms](../../../react/modules/05-forms/overview.en.md)
+- [MudBlazor](../../libraries/mudblazor/overview.en.md)

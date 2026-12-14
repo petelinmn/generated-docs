@@ -1,0 +1,23 @@
+@* Solution: exercise 1 - a shopping list.
+   Module: blazor/libraries/mudblazor (exercises) *@
+
+<MudTextField @bind-Value="text" Label="Item" Immediate="true" />
+<MudButton Class="add" Disabled="string.IsNullOrWhiteSpace(text)" OnClick="Add">Add</MudButton>
+
+<MudList T="string">
+    @foreach (var item in items)
+    {
+        <MudListItem T="string" Text="@item" />
+    }
+</MudList>
+
+@code {
+    private readonly List<string> items = [];
+    private string text = "";
+
+    private void Add()
+    {
+        items.Add(text.Trim());
+        text = "";
+    }
+}

@@ -65,3 +65,4 @@ updated: 2026-12-14
 - Дальше: [08 · Режимы отрисовки](../08-render-modes/overview.ru.md)
 - [FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md) — проверки на сервере
 - [React: формы](../../../react/modules/05-forms/overview.ru.md)
+- [MudBlazor](../../libraries/mudblazor/overview.ru.md)

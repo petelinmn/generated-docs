@@ -1,0 +1,25 @@
+@* Solution: exercise 3 - ask before leaving a form with changes.
+   Module: blazor/libraries/mudblazor (exercises) *@
+
+@inject IDialogService Dialogs
+
+<NavigationLock OnBeforeInternalNavigation="ConfirmAsync" />
+<MudTextField @bind-Value="text" Label="Draft" Immediate="true" />
+
+@code {
+    private string text = "";
+
+    private async Task ConfirmAsync(LocationChangingContext context)
+    {
+        if (text.Length == 0)
+        {
+            return;
+        }
+        var leave = await Dialogs.ShowMessageBoxAsync(
+            "Unsaved changes", "Leave the page?", yesText: "Leave", cancelText: "Stay");
+        if (leave != true)
+        {
+            context.PreventNavigation();
+        }
+    }
+}

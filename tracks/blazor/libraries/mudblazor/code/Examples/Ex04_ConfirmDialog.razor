@@ -1,0 +1,15 @@
+@* Example: a dialog component.
+   Module: blazor/libraries/mudblazor (advanced) *@
+
+<MudDialog>
+    <DialogContent>@Text</DialogContent>
+    <DialogActions>
+        <MudButton Class="cancel" OnClick="() => Dialog.Cancel()">Cancel</MudButton>
+        <MudButton Class="ok" Color="Color.Error" OnClick="() => Dialog.Close(DialogResult.Ok(true))">Delete</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance Dialog { get; set; } = default!;
+    [Parameter] public string Text { get; set; } = "";
+}

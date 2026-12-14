@@ -1,0 +1,10 @@
+@* Solution: exercise 2 - a dark mode switch.
+   Module: blazor/libraries/mudblazor (exercises) *@
+
+<MudThemeProvider @bind-IsDarkMode="dark" />
+<MudSwitch T="bool" @bind-Value="dark" Label="Dark" />
+<p id="mode">@(dark ? "dark" : "light")</p>
+
+@code {
+    private bool dark;
+}

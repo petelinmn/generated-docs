@@ -1,0 +1,30 @@
+@* Example: validation with data annotations inside MudForm.
+   Module: blazor/libraries/mudblazor (advanced) *@
+
+<MudForm @ref="form">
+    <MudTextField @bind-Value="model.Email" For="@(() => model.Email)" Label="Email" />
+    <MudNumericField @bind-Value="model.Age" For="@(() => model.Age)" Label="Age" />
+</MudForm>
+<MudButton OnClick="SubmitAsync">Send</MudButton>
+<p id="status">@status</p>
+
+@code {
+    private sealed class Model
+    {
+        [Required, EmailAddress]
+        public string Email { get; set; } = "";
+
+        [Range(18, 120)]
+        public int Age { get; set; }
+    }
+
+    private readonly Model model = new();
+    private MudForm form = default!;
+    private string status = "";
+
+    private async Task SubmitAsync()
+    {
+        await form.ValidateAsync();
+        status = form.IsValid ? "sent" : $"errors: {form.Errors.Length}";
+    }
+}

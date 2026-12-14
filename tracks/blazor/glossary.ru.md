@@ -232,3 +232,9 @@ updated: 2026-12-14
 <!-- match: QuickGrid -->
 
 Компонент таблицы данных для Blazor от команды ASP.NET Core. [Подробнее](libraries/quickgrid/basics.ru.md)
+
+## MudBlazor
+
+<!-- match: MudBlazor -->
+
+Сторонняя библиотека компонентов Blazor в стиле Material Design. [Подробнее](libraries/mudblazor/basics.ru.md)
