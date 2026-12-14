@@ -67,4 +67,5 @@ public sealed class CounterTests : BunitContext
 ## Связанные материалы
 
 - Пререквизиты: [09 · DI и состояние](../09-dependency-injection-and-state/overview.ru.md), [11 · JavaScript interop](../11-js-interop/overview.ru.md)
+- Дальше: [15 · Производительность рендеринга](../15-rendering-performance/overview.ru.md)
 - [C#: модульное тестирование](../../../csharp/modules/16-testing-unit/overview.ru.md), [C#: интеграционное тестирование](../../../csharp/modules/17-testing-integration/overview.ru.md)

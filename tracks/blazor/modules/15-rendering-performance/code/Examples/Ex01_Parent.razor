@@ -1,0 +1,13 @@
+@* Example: which children are updated when the parent renders.
+   Module: blazor/15-rendering-performance (basics) *@
+
+<button @onclick="() => clicks++">render parent (@clicks)</button>
+
+<div id="none"><Ex01_Badge /></div>
+<div id="primitive"><Ex01_Badge Text="fixed" /></div>
+<div id="reference"><Ex01_Badge User="user" /></div>
+
+@code {
+    private readonly Ex01_User user = new();
+    private int clicks;
+}

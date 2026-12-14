@@ -70,3 +70,4 @@ A component receives parameters, initializes, renders, re-renders and is finally
 - [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md), [C#: memory and GC](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [React: effects](../../../react/overview.en.md)
 - [13 · Error handling and logging](../13-error-handling-and-logging/overview.en.md)
+- [15 · Rendering performance in Blazor](../15-rendering-performance/overview.en.md)

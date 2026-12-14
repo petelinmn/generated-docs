@@ -1,0 +1,21 @@
+@* Example: a row that renders only when its data changes.
+   Module: blazor/15-rendering-performance (advanced) *@
+
+<li>@Item.Name: @Item.Price (renders: @(++renders))</li>
+
+@code {
+    [Parameter, EditorRequired] public Ex02_Product Item { get; set; } = default!;
+
+    private Ex02_Product? shown;
+    private bool changed;
+    private int renders;
+
+    // A record is immutable here, so a new reference means new data.
+    protected override void OnParametersSet()
+    {
+        changed = !ReferenceEquals(shown, Item);
+        shown = Item;
+    }
+
+    protected override bool ShouldRender() => changed;
+}

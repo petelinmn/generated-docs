@@ -80,3 +80,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - [Rust performance and memory](../../../rust/modules/19-performance-and-memory/overview.en.md)
 - Estimating before measuring: [complexity analysis](../../../algorithms/modules/01-complexity-analysis/overview.en.md)
 - Theory: [JIT compilation](../../../compilers/modules/10-jit/overview.en.md) — warm-up, compilation tiers and deoptimization
+- [Rendering performance in Blazor](../../../blazor/modules/15-rendering-performance/overview.en.md)

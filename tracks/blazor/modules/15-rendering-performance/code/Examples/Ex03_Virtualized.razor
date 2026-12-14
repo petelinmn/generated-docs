@@ -1,0 +1,24 @@
+@* Example: a long list where only the visible rows are rendered.
+   Module: blazor/15-rendering-performance (advanced) *@
+
+<div style="height: 400px; overflow-y: auto">
+    <Virtualize ItemsProvider="Load" Context="number" ItemSize="32">
+        <ItemContent>
+            <div class="row" @key="number">Row @number</div>
+        </ItemContent>
+        <Placeholder>
+            <div class="row">…</div>
+        </Placeholder>
+    </Virtualize>
+</div>
+
+@code {
+    private const int Total = 100_000;
+
+    private ValueTask<ItemsProviderResult<int>> Load(ItemsProviderRequest request)
+    {
+        var count = Math.Min(request.Count, Total - request.StartIndex);
+        var items = Enumerable.Range(request.StartIndex, count);
+        return ValueTask.FromResult(new ItemsProviderResult<int>(items, Total));
+    }
+}

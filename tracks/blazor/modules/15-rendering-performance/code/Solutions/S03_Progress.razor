@@ -1,0 +1,27 @@
+@* Solution: exercise 3 - report progress without rendering on every step.
+   Module: blazor/15-rendering-performance (exercises) *@
+
+<button @onclick="RunAsync">run</button>
+<progress max="100" value="@percent"></progress>
+
+@code {
+    [Parameter] public int Items { get; set; } = 10_000;
+
+    private int percent;
+
+    private async Task RunAsync()
+    {
+        for (var i = 1; i <= Items; i++)
+        {
+            var next = i * 100 / Items;
+            if (next == percent)
+            {
+                continue;
+            }
+            percent = next;
+            StateHasChanged();
+            // Give the renderer a chance to send the update.
+            await Task.Yield();
+        }
+    }
+}

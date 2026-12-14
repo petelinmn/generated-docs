@@ -67,4 +67,5 @@ public sealed class CounterTests : BunitContext
 ## Related materials
 
 - Prerequisites: [09 · DI and state](../09-dependency-injection-and-state/overview.en.md), [11 · JavaScript interop](../11-js-interop/overview.en.md)
+- Next: [15 · Rendering performance](../15-rendering-performance/overview.en.md)
 - [C#: unit testing](../../../csharp/modules/16-testing-unit/overview.en.md), [C#: integration testing](../../../csharp/modules/17-testing-integration/overview.en.md)

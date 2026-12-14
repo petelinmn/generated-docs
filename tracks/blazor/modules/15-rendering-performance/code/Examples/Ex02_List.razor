@@ -1,0 +1,18 @@
+@* Example: a list that keeps rows attached to their data with @key.
+   Module: blazor/15-rendering-performance (advanced) *@
+
+<button id="reverse" @onclick="() => items.Reverse()">reverse</button>
+<button id="raise" @onclick="Raise">raise the first price</button>
+
+<ul>
+    @foreach (var item in items)
+    {
+        <Ex02_Row @key="item.Id" Item="item" />
+    }
+</ul>
+
+@code {
+    private readonly List<Ex02_Product> items = [new(1, "Tea", 3), new(2, "Coffee", 5)];
+
+    private void Raise() => items[0] = items[0] with { Price = items[0].Price + 1 };
+}

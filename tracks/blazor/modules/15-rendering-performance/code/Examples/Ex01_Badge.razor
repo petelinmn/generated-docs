@@ -1,0 +1,11 @@
+@* Example: a child that counts its renders.
+   Module: blazor/15-rendering-performance (basics) *@
+
+<span class="badge">@Text @User?.Name (renders: @(++renders))</span>
+
+@code {
+    [Parameter] public string Text { get; set; } = "";
+    [Parameter] public Ex01_User? User { get; set; }
+
+    private int renders;
+}

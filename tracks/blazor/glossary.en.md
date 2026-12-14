@@ -178,3 +178,9 @@ A component that shows fallback markup instead of a descendant that threw. [Read
 <!-- match: bUnit -->
 
 A library that renders Blazor components in tests without a browser. [Read more](modules/14-testing-bunit/basics.en.md)
+
+## List virtualization
+
+<!-- match: `Virtualize`, virtualization -->
+
+Rendering only the visible part of a long list. [Read more](modules/15-rendering-performance/advanced.en.md)

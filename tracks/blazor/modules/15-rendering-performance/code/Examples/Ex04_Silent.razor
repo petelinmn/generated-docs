@@ -1,0 +1,20 @@
+@* Example: an event handler that does not re-render the component.
+   Module: blazor/15-rendering-performance (expert) *@
+
+@implements IHandleEvent
+
+<button id="track" @onclick="Track">track</button>
+<p>renders: @(++renders)</p>
+
+@code {
+    [Parameter] public EventCallback<int> Tracked { get; set; }
+
+    private int renders;
+    private int count;
+
+    private Task Track() => Tracked.InvokeAsync(++count);
+
+    // Replaces the default "handle, then StateHasChanged" behaviour.
+    Task IHandleEvent.HandleEventAsync(EventCallbackWorkItem callback, object? arg) =>
+        callback.InvokeAsync(arg);
+}
