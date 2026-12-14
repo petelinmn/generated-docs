@@ -67,3 +67,4 @@ Blazor быстр, пока компоненты рендерятся редко
 - [C#: производительность](../../../csharp/modules/19-performance/overview.ru.md)
 - [QuickGrid](../../libraries/quickgrid/overview.ru.md)
 - [Рецепт: таблица на 100 000 строк](../../recipes/data-grid-virtualization/overview.ru.md)
+- [Рецепт: панель реального времени](../../recipes/realtime-dashboard/overview.ru.md)

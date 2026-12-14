@@ -1,0 +1,33 @@
+@* Example: subscribe to an event, render on the component's dispatcher, unsubscribe. Module: blazor/recipes/realtime-dashboard (basics) *@
+@page "/"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject Ex01_MetricsFeed Feed
+
+<h1>Live value</h1>
+<p id="value">@(sample is null ? "waiting" : sample.Value.ToString("F1", CultureInfo.InvariantCulture))</p>
+<p id="tick">@sample?.Tick</p>
+
+@code {
+    private Sample? sample;
+
+    protected override void OnInitialized()
+    {
+        sample = Feed.Latest;
+
+        // During prerendering there is nobody to update.
+        if (RendererInfo.IsInteractive)
+        {
+            Feed.Published += OnSample;
+        }
+    }
+
+    private void OnSample(Sample next) =>
+        _ = InvokeAsync(() =>
+        {
+            sample = next;
+            StateHasChanged();
+        });
+
+    public void Dispose() => Feed.Published -= OnSample;
+}

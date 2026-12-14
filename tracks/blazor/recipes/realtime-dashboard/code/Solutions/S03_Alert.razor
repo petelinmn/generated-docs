@@ -1,0 +1,32 @@
+@* Solution: an alert with two thresholds, so that it does not flicker. Module: blazor/recipes/realtime-dashboard (exercise 3) *@
+@namespace Solutions
+
+@if (active)
+{
+    <p role="alert">Value is too high: @Value</p>
+}
+
+@code {
+    private bool active;
+
+    [Parameter]
+    public double Value { get; set; }
+
+    [Parameter]
+    public double High { get; set; } = 80;
+
+    [Parameter]
+    public double Low { get; set; } = 70;
+
+    protected override void OnParametersSet()
+    {
+        if (Value >= High)
+        {
+            active = true;
+        }
+        else if (Value < Low)
+        {
+            active = false;
+        }
+    }
+}

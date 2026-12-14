@@ -71,3 +71,4 @@ A component receives parameters, initializes, renders, re-renders and is finally
 - [React: effects](../../../react/overview.en.md)
 - [13 · Error handling and logging](../13-error-handling-and-logging/overview.en.md)
 - [15 · Rendering performance in Blazor](../15-rendering-performance/overview.en.md)
+- [Recipe: a real-time dashboard](../../recipes/realtime-dashboard/overview.en.md)

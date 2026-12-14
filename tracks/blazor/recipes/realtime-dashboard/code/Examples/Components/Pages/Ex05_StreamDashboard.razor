@@ -1,0 +1,65 @@
+@* Example: read a stream, limit the render rate and draw a chart. Module: blazor/recipes/realtime-dashboard (advanced) *@
+@page "/stream"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject Ex04_ChannelFeed Feed
+@inject TimeProvider Time
+
+<h1>Last @Capacity values</h1>
+<svg viewBox="0 0 300 100" width="600" height="200" role="img" aria-label="Recent values">
+    <polyline points="@Points" fill="none" stroke="currentColor" />
+</svg>
+<p id="count">@history.Count</p>
+
+@code {
+    private const int Capacity = 30;
+    private readonly Queue<Sample> history = new();
+    private readonly CancellationTokenSource stop = new();
+    private Task reading = Task.CompletedTask;
+
+    // SVG needs a dot as the decimal separator, whatever the culture of the user.
+    private string Points => string.Join(' ', history.Select((s, i) =>
+        string.Create(CultureInfo.InvariantCulture, $"{i * 10},{100 - s.Value:F1}")));
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            reading = ReadAsync(stop.Token);
+        }
+    }
+
+    private async Task ReadAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await foreach (var sample in Feed.SubscribeAsync(cancellationToken: cancellationToken))
+            {
+                history.Enqueue(sample);
+                if (history.Count > Capacity)
+                {
+                    history.Dequeue();
+                }
+
+                StateHasChanged();
+
+                // At most four renders a second; newer samples replace older ones in the queue.
+                await Task.Delay(TimeSpan.FromMilliseconds(250), Time, cancellationToken);
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch (Exception exception)
+        {
+            await DispatchExceptionAsync(exception);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await stop.CancelAsync();
+        await reading;
+        stop.Dispose();
+    }
+}
