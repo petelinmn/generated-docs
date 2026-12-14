@@ -36,3 +36,11 @@ html.terms-off .vp-doc .term code {
 html.terms-off .vp-doc .term code {
   color: var(--vp-code-color);
 }
+
+/* Per-track counter on the progress page (see Progress.vue). */
+.progress-count {
+  margin-left: 12px;
+  color: var(--vp-c-text-3);
+  font-size: 14px;
+  font-weight: 400;
+}

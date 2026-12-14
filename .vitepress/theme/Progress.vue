@@ -17,6 +17,7 @@ const done = ref(0)
 
 const materialId = computed(() => route.path.match(MATERIAL)?.[1])
 const isTrack = computed(() => TRACK_OVERVIEW.test(route.path))
+const isProgressPage = computed(() => /\/progress(?:\.html)?$/.test(route.path))
 const ru = computed(() => lang.value.startsWith('ru'))
 
 // Storage may be unavailable (private window, blocked site data): the page must still work.
@@ -31,10 +32,13 @@ function load() {
 
 function toggle(event: Event) {
   const id = materialId.value
-  if (!id) return
+  if (id) setLearned(id, (event.target as HTMLInputElement).checked)
+}
+
+function setLearned(id: string, checked: boolean) {
   load() // another tab may have changed the list
   const next = new Set(learned.value)
-  if ((event.target as HTMLInputElement).checked) next.add(id)
+  if (checked) next.add(id)
   else next.delete(id)
   learned.value = next
   try {
@@ -65,10 +69,65 @@ function markRoadmap() {
   done.value = finished.size
 }
 
+// PROGRESS.md reaches the site as plain `[ ] name` list items: turn them into checkboxes
+// bound to the same list as the "Learned" box on material pages.
+function markProgressPage() {
+  if (!isProgressPage.value) return
+  const counts = new Map<HTMLElement, { done: number; total: number }>()
+  let heading: HTMLElement | undefined
+  let track = ''
+  for (const el of document.querySelectorAll<HTMLElement>('.vp-doc h2, .vp-doc li')) {
+    if (el.tagName === 'H2') {
+      heading = el
+      track = el.firstChild?.textContent?.trim() ?? ''
+      continue
+    }
+    let box = el.querySelector<HTMLInputElement>('input')
+    if (!box) {
+      const item = el.textContent?.match(/^\[([ x])\]\s+(\S+)$/i)
+      if (!item) continue
+      const [, mark, name] = item
+      box = document.createElement('input')
+      box.type = 'checkbox'
+      // A bare name is a module; libraries/, tools/, recipes/ and projects/ carry their folder.
+      box.dataset.id = `tracks/${track}/${name.includes('/') ? name : `modules/${name}`}`
+      // `[x]` written in PROGRESS.md by hand cannot be unchecked from the site.
+      box.disabled = mark !== ' '
+      box.addEventListener('change', (event) => {
+        const target = event.target as HTMLInputElement
+        setLearned(target.dataset.id!, target.checked)
+      })
+      const label = document.createElement('label')
+      label.style.cursor = 'pointer'
+      label.append(box, ` ${name}`)
+      el.replaceChildren(label)
+      el.style.listStyle = 'none'
+    }
+    box.checked = box.disabled || learned.value.has(box.dataset.id!)
+    if (!heading) continue
+    const count = counts.get(heading) ?? { done: 0, total: 0 }
+    count.total++
+    if (box.checked) count.done++
+    counts.set(heading, count)
+  }
+  for (const [h, count] of counts) {
+    let badge = h.querySelector<HTMLElement>('.progress-count')
+    if (!badge) {
+      badge = document.createElement('span')
+      badge.className = 'progress-count'
+      h.append(badge)
+    }
+    badge.textContent = `${count.done} / ${count.total}`
+  }
+}
+
 async function refresh() {
   await nextTick()
   // The new page content is rendered after the route changes.
-  requestAnimationFrame(markRoadmap)
+  requestAnimationFrame(() => {
+    markRoadmap()
+    markProgressPage()
+  })
 }
 
 function onStorage(event: StorageEvent) {
@@ -86,7 +145,10 @@ watch([() => route.data, learned], refresh)
 </script>
 
 <template>
-  <div v-if="mounted && materialId" class="progress-box">
+  <div v-if="mounted && isProgressPage" class="progress-box">
+    <span class="progress-hint">{{ ru ? 'Отметки сохраняются в этом браузере и совпадают с «Изучено» на страницах материалов' : 'Marks are saved in this browser and match “Learned” on material pages' }}</span>
+  </div>
+  <div v-else-if="mounted && materialId" class="progress-box">
     <label>
       <input type="checkbox" :checked="learned.has(materialId)" @change="toggle" />
       {{ ru ? 'Изучено' : 'Learned' }}
