@@ -1,0 +1,18 @@
+@* Solution: exercise 1 - show whether the browser is online.
+   Module: blazor/16-webassembly-in-depth (exercises) *@
+
+@using System.Runtime.InteropServices.JavaScript
+@using System.Runtime.Versioning
+@attribute [SupportedOSPlatform("browser")]
+
+<p id="online">@(online ? "online" : "offline")</p>
+<button id="check" @onclick="Check">check</button>
+
+@code {
+    private bool online;
+
+    protected override void OnInitialized() => Check();
+
+    private void Check() =>
+        online = JSHost.GlobalThis.GetPropertyAsJSObject("navigator")!.GetPropertyAsBoolean("onLine");
+}

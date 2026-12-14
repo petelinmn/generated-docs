@@ -1,0 +1,6 @@
+@* Solution: exercise 2 - typed settings from wwwroot/appsettings.json.
+   Module: blazor/16-webassembly-in-depth (exercises) *@
+
+@inject IConfiguration Configuration
+
+<p id="settings">@Configuration["Shop:Title"], page size @Configuration["Shop:PageSize"]</p>

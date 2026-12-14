@@ -63,4 +63,5 @@ Blazor is fast while components render rarely and draw little. It gets slow when
 ## Related materials
 
 - Prerequisites: [05 · Component lifecycle](../05-lifecycle/overview.en.md), [04 · Component composition](../04-component-composition/overview.en.md)
+- Next: [16 · WebAssembly in depth](../16-webassembly-in-depth/overview.en.md)
 - [C#: performance](../../../csharp/modules/19-performance/overview.en.md)

@@ -1,0 +1,17 @@
+@* Solution: exercise 3 - count visits.
+   Module: blazor/16-webassembly-in-depth (exercises) *@
+
+@using System.Runtime.Versioning
+@attribute [SupportedOSPlatform("browser")]
+
+<p id="visits">visits: @visits</p>
+
+@code {
+    private int visits;
+
+    protected override void OnInitialized()
+    {
+        visits = int.TryParse(Storage.GetItem("visits"), out var saved) ? saved + 1 : 1;
+        Storage.SetItem("visits", visits.ToString());
+    }
+}

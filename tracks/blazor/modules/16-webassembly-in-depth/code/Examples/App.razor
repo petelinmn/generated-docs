@@ -1,0 +1,30 @@
+@* Example: lazy loading of an assembly before routing to its page.
+   Module: blazor/16-webassembly-in-depth (advanced) *@
+
+@using System.Reflection
+@inject LazyAssemblyLoader Loader
+
+<Router AppAssembly="typeof(App).Assembly" AdditionalAssemblies="lazy"
+        OnNavigateAsync="LoadAsync" NotFoundPage="typeof(Pages.NotFound)">
+    <Navigating><p id="loading">Loading…</p></Navigating>
+    <Found Context="routeData">
+        <nav>
+            <a href="">home</a> <a href="data">data</a>
+            <a href="interop">interop</a> <a href="reports">reports</a>
+            <a href="solutions">solutions</a>
+        </nav>
+        <RouteView RouteData="routeData" />
+    </Found>
+</Router>
+
+@code {
+    private readonly List<Assembly> lazy = [];
+
+    private async Task LoadAsync(NavigationContext context)
+    {
+        if (context.Path == "reports" && lazy.Count == 0)
+        {
+            lazy.AddRange(await Loader.LoadAssembliesAsync(["Reports.wasm"]));
+        }
+    }
+}

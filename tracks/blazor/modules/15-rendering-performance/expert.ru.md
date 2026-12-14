@@ -178,7 +178,7 @@ Blazor не может узнать, изменился ли объект вну
 
 ## Связанные материалы
 
-- Дальше: 16 · WebAssembly подробно — в [дорожной карте](../../overview.ru.md)
+- Дальше: [16 · WebAssembly подробно](../16-webassembly-in-depth/expert.ru.md)
 - [C#: производительность](../../../csharp/modules/19-performance/expert.ru.md)
 
 ## Источники

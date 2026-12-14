@@ -184,3 +184,15 @@ A library that renders Blazor components in tests without a browser. [Read more]
 <!-- match: `Virtualize`, virtualization -->
 
 Rendering only the visible part of a long list. [Read more](modules/15-rendering-performance/advanced.en.md)
+
+## Trimming
+
+<!-- match: trimming, Trimming -->
+
+Removing unused code on publishing to make the application smaller. [Read more](modules/16-webassembly-in-depth/expert.en.md)
+
+## AOT compilation
+
+<!-- match: AOT -->
+
+Compiling code to native form (WebAssembly in a browser) before running rather than at run time. [Read more](modules/16-webassembly-in-depth/expert.en.md)

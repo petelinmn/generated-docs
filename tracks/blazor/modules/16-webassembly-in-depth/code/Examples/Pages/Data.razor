@@ -1,0 +1,30 @@
+@* Example: HttpClient in the browser is a wrapper over fetch.
+   Module: blazor/16-webassembly-in-depth (basics) *@
+
+@page "/data"
+@inject HttpClient Http
+
+<h1>Ex02: data</h1>
+
+@if (cities is null)
+{
+    <p>Loading…</p>
+}
+else
+{
+    <ul>
+        @foreach (var city in cities)
+        {
+            <li>@city.Name: @city.Population</li>
+        }
+    </ul>
+}
+
+@code {
+    private City[]? cities;
+
+    protected override async Task OnInitializedAsync() =>
+        cities = await Http.GetFromJsonAsync<City[]>("sample-data/cities.json");
+
+    private sealed record City(string Name, int Population);
+}

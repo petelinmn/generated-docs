@@ -184,3 +184,15 @@ updated: 2026-12-14
 <!-- match: `Virtualize`, виртуализация, виртуализацию, виртуализации -->
 
 Рендеринг только видимой части длинного списка. [Подробнее](modules/15-rendering-performance/advanced.ru.md)
+
+## Trimming
+
+<!-- match: trimming, Trimming -->
+
+Удаление неиспользуемого кода при публикации, чтобы уменьшить приложение. [Подробнее](modules/16-webassembly-in-depth/expert.ru.md)
+
+## AOT-компиляция
+
+<!-- match: AOT -->
+
+Компиляция кода в машинный (для браузера — в WebAssembly) до запуска, а не во время работы. [Подробнее](modules/16-webassembly-in-depth/expert.ru.md)

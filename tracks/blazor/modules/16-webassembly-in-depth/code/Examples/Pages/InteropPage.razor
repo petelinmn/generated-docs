@@ -1,0 +1,23 @@
+@* Example: loading the JavaScript module and calling both directions.
+   Module: blazor/16-webassembly-in-depth (advanced) *@
+
+@page "/interop"
+@using System.Runtime.Versioning
+@attribute [SupportedOSPlatform("browser")]
+
+<h1>Ex03: JSImport and JSExport</h1>
+<p id="agent">@agent</p>
+<p id="sum">@sum</p>
+
+@code {
+    private string agent = "";
+    private string sum = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        // The path is relative to the _framework folder.
+        await JSHost.ImportAsync("interop", "../js/interop.js");
+        agent = Interop.GetUserAgent();
+        sum = $"2 + 3 = {await Interop.CallDotNetAsync(2, 3)}";
+    }
+}

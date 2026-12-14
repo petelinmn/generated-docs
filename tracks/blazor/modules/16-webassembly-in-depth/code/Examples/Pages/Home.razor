@@ -1,0 +1,17 @@
+@* Example: where the code is running.
+   Module: blazor/16-webassembly-in-depth (basics) *@
+
+@page "/"
+@inject IWebAssemblyHostEnvironment Environment
+@inject ILogger<Home> Logger
+
+<h1>Ex01: environment</h1>
+<p id="browser">IsBrowser: @OperatingSystem.IsBrowser()</p>
+<p id="renderer">Renderer: @RendererInfo.Name, interactive: @RendererInfo.IsInteractive</p>
+<p id="environment">Environment: @Environment.Environment</p>
+<p id="threads">Processors: @System.Environment.ProcessorCount</p>
+<button id="log" @onclick="Log">write to the browser console</button>
+
+@code {
+    private void Log() => Logger.LogInformation("Hello from {Runtime}", "WebAssembly");
+}

@@ -62,3 +62,4 @@ Blazor не заменяет всё API браузера, поэтому C# ум
 - Дальше: [12 · Аутентификация и авторизация](../12-authentication/overview.ru.md)
 - [JavaScript](../../../javascript/overview.ru.md)
 - [14 · Тестирование компонентов Blazor](../14-testing-bunit/overview.ru.md)
+- [16 · Blazor WebAssembly подробно](../16-webassembly-in-depth/overview.ru.md)
