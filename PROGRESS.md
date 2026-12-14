@@ -74,6 +74,12 @@
 - [ ] projects/cli-tool
 - [ ] projects/worker-service
 
+### Код-ревью
+
+- [ ] code-review/01-cart-total
+- [ ] code-review/02-currency-conversion
+- [ ] code-review/03-seat-reservation
+
 ## aspnet-core
 
 ### Часть 1. Основы

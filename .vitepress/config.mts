@@ -57,6 +57,18 @@ function isPlanned(href: string, dir: string): boolean {
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+// Review comments refer to line numbers, so the code under review is numbered. Snippets inside the
+// spoilers are not. The flag is added here: in the markdown it would break highlighting on GitHub.
+function reviewLineNumbers(md: any) {
+  md.core.ruler.push('review-line-numbers', (state: any) => {
+    if (!/\/code-review\/\d/.test(state.env?.relativePath ?? '')) return
+    for (const token of state.tokens) {
+      if (token.type === 'html_block' && token.content.startsWith('<details')) return
+      if (token.type === 'fence' && token.info === 'csharp') token.info += ':line-numbers'
+    }
+  })
+}
+
 // Markdown is not parsed inside a raw HTML line like `<details><summary>…</summary>`, so
 // `Foo<T>` in backticks would reach Vue as an unclosed <T> tag. Turn code spans into <code>.
 function summaryCodeSpans() {
@@ -190,6 +202,7 @@ export default withMermaid(
         trackCards(md, base)
         paragraphNumbers(md, originalSource)
         termHints(md, base)
+        reviewLineNumbers(md)
         // `{{ … }}` in inline code (Go templates, C# interpolation) must not be treated as a Vue expression.
         const inline = md.renderer.rules.code_inline!
         md.renderer.rules.code_inline = (tokens, idx, options, env, self) =>

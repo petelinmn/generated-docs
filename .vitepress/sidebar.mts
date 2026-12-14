@@ -31,6 +31,7 @@ const labels = {
     },
     parts: ['Часть 1. Основы', 'Часть 2. Продвинутые темы', 'Часть 3. Темы для опытных'],
     track: 'Обзор трека',
+    review: 'Код-ревью',
     glossary: 'Словарь терминов',
   },
   en: {
@@ -49,6 +50,7 @@ const labels = {
     },
     parts: ['Part 1. Fundamentals', 'Part 2. Advanced topics', 'Part 3. Expert topics'],
     track: 'Track overview',
+    review: 'Code review',
     glossary: 'Glossary',
   },
 } as const
@@ -139,7 +141,24 @@ export function trackSidebar(track: string, lang: Lang) {
       })
     }
   }
+  const review = reviewItems(track, lang)
+  if (review.length) items.push({ text: l.review, collapsed: true, items: review })
   return items
+}
+
+// Code review tasks are flat files: tracks/<track>/code-review/{overview,NN-slug}.<lang>.md
+function reviewItems(track: string, lang: Lang) {
+  const dir = path.join(root, 'tracks', track, 'code-review')
+  if (!fs.existsSync(dir)) return []
+  const suffix = `.${lang}.md`
+  const names = fs.readdirSync(dir).filter((f) => f.endsWith(suffix)).map((f) => f.slice(0, -suffix.length))
+  // The overview goes first, the tasks follow in the order of their numbers.
+  return names
+    .sort((a, b) => Number(b === 'overview') - Number(a === 'overview') || a.localeCompare(b))
+    .map((name) => ({
+      text: name === 'overview' ? labels[lang].overview : frontMatter(path.join(dir, name + suffix)).title || name,
+      link: `/${lang}/tracks/${track}/code-review/${name}`,
+    }))
 }
 
 export function listTracks(): string[] {

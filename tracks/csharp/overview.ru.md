@@ -73,6 +73,10 @@ C# — статически типизированный объектно-ори
 - [21 · Архитектура приложений](modules/21-architecture/overview.ru.md) — слои, Clean Architecture, vertical slices, CQRS, основы DDD
 - [22 · Наблюдаемость](modules/22-observability/overview.ru.md) — структурные логи, метрики, трассировка, OpenTelemetry, health checks
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны. Тренировка в чате — `/review-me csharp`.
+
 ## Библиотеки
 
 - [Dapper](libraries/dapper/overview.ru.md) — микро-ORM: SQL вручную, маппинг автоматически

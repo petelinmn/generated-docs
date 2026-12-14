@@ -73,6 +73,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [21 · Application architecture](modules/21-architecture/overview.en.md) — layers, Clean Architecture, vertical slices, CQRS, DDD basics
 - [22 · Observability](modules/22-observability/overview.en.md) — structured logs, metrics, tracing, OpenTelemetry, health checks
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md) — changes from a PR with planted problems, topics mixed. Practice in the chat with `/review-me csharp`.
+
 ## Libraries
 
 - [Dapper](libraries/dapper/overview.en.md) — micro-ORM: hand-written SQL, automatic mapping
