@@ -1,0 +1,23 @@
+@* Example: errors of work that nobody awaits are handed to the component.
+   Module: blazor/13-error-handling-and-logging (advanced) *@
+
+<button id="start" @onclick="Start">start</button>
+
+@code {
+    [Parameter, EditorRequired] public Func<Task> Work { get; set; } = default!;
+
+    private void Start() => _ = RunAsync();
+
+    private async Task RunAsync()
+    {
+        try
+        {
+            await Work();
+        }
+        catch (Exception ex)
+        {
+            // As if it happened in a lifecycle method: boundaries and logging see it.
+            await DispatchExceptionAsync(ex);
+        }
+    }
+}

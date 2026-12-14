@@ -1,0 +1,16 @@
+@* Example: a boundary catches errors of its descendants, not of the component that declares it.
+   Module: blazor/13-error-handling-and-logging (advanced) *@
+
+<ErrorBoundary>
+    <ChildContent>
+        <button id="own" @onclick="Fail">handler of the parent</button>
+    </ChildContent>
+    <ErrorContent>
+        <p class="error">caught</p>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    // The handler belongs to Ex02_Scope, which is outside the boundary.
+    private void Fail() => throw new InvalidOperationException("parent failed");
+}

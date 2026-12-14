@@ -166,3 +166,9 @@ Calls from C# to JavaScript and back. [Read more](modules/11-js-interop/basics.e
 <!-- match: =ClaimsPrincipal, `ClaimsIdentity` -->
 
 A user in .NET: a set of claims about them. [Read more](modules/12-authentication/expert.en.md)
+
+## Error boundary
+
+<!-- match: ErrorBoundary, error boundary, error boundaries -->
+
+A component that shows fallback markup instead of a descendant that threw. [Read more](modules/13-error-handling-and-logging/basics.en.md)

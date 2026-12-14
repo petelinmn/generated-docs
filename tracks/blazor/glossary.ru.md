@@ -166,3 +166,9 @@ updated: 2026-12-14
 <!-- match: =ClaimsPrincipal, `ClaimsIdentity` -->
 
 Пользователь в .NET: набор утверждений (claims) о нём. [Подробнее](modules/12-authentication/expert.ru.md)
+
+## Граница ошибок (error boundary)
+
+<!-- match: ErrorBoundary, error boundary, граница ошибок, границы ошибок, границу ошибок, границей ошибок -->
+
+Компонент, который показывает запасную разметку вместо потомка, бросившего исключение. [Подробнее](modules/13-error-handling-and-logging/basics.ru.md)

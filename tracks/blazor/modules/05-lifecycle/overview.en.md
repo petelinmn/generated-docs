@@ -69,3 +69,4 @@ A component receives parameters, initializes, renders, re-renders and is finally
 - Next: [06 · Routing and navigation](../06-routing-and-navigation/overview.en.md)
 - [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md), [C#: memory and GC](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [React: effects](../../../react/overview.en.md)
+- [13 · Error handling and logging](../13-error-handling-and-logging/overview.en.md)

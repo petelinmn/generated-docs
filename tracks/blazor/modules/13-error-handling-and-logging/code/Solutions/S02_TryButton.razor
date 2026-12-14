@@ -1,0 +1,28 @@
+@* Solution: exercise 2 - expected errors become a message, unexpected ones are not hidden.
+   Module: blazor/13-error-handling-and-logging (exercises) *@
+
+@inject ILogger<S02_TryButton> Logger
+
+<button @onclick="RunAsync">run</button>
+<p id="message">@message</p>
+
+@code {
+    [Parameter, EditorRequired] public Func<Task> Action { get; set; } = default!;
+
+    private string message = "";
+
+    private async Task RunAsync()
+    {
+        message = "";
+        try
+        {
+            await Action();
+            message = "done";
+        }
+        catch (HttpRequestException ex)
+        {
+            Logger.LogWarning(ex, "The service is unavailable");
+            message = "The service is unavailable, try later";
+        }
+    }
+}

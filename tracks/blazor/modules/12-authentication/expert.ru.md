@@ -206,7 +206,7 @@ Cookie ставится только в HTTP-ответе.
 
 ## Связанные материалы
 
-- Дальше: 13 · Ошибки и логирование — в [дорожной карте](../../overview.ru.md)
+- Дальше: [13 · Ошибки и логирование](../13-error-handling-and-logging/expert.ru.md)
 - [JWT-аутентификация](../../../csharp/recipes/jwt-auth/overview.ru.md)
 
 ## Источники

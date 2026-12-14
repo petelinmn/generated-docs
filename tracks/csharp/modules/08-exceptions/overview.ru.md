@@ -81,3 +81,4 @@ finally
 - Аналог в Python: [Исключения и контекстные менеджеры](../../../python/modules/06-exceptions-and-context-managers/overview.ru.md)
 - [Ошибки в Go](../../../golang/modules/05-errors/overview.ru.md)
 - [Обработка ошибок в Rust](../../../rust/modules/05-error-handling/overview.ru.md)
+- [Ошибки в интерфейсе Blazor](../../../blazor/modules/13-error-handling-and-logging/overview.ru.md)

@@ -1,0 +1,15 @@
+@* Example: the background component inside a boundary.
+   Module: blazor/13-error-handling-and-logging (advanced) *@
+
+<ErrorBoundary>
+    <ChildContent>
+        <Ex04_Background Work="Work" />
+    </ChildContent>
+    <ErrorContent Context="exception">
+        <p class="error">@exception.Message</p>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    [Parameter, EditorRequired] public Func<Task> Work { get; set; } = default!;
+}

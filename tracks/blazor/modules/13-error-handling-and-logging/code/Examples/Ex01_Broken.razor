@@ -1,0 +1,10 @@
+@* Example: a component that fails on demand.
+   Module: blazor/13-error-handling-and-logging (basics) *@
+
+<button class="throw" @onclick="Throw">break (@Name)</button>
+
+@code {
+    [Parameter] public string Name { get; set; } = "widget";
+
+    private void Throw() => throw new InvalidOperationException($"{Name} failed");
+}

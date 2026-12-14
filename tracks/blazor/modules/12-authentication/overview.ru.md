@@ -59,5 +59,6 @@ Blazor использует ту же модель пользователя, ч�
 ## Связанные материалы
 
 - Пререквизиты: [06 · Маршрутизация](../06-routing-and-navigation/overview.ru.md), [09 · DI и состояние](../09-dependency-injection-and-state/overview.ru.md)
+- Дальше: [13 · Ошибки и логирование](../13-error-handling-and-logging/overview.ru.md)
 - [JWT-аутентификация в ASP.NET Core](../../../csharp/recipes/jwt-auth/overview.ru.md)
 - [Хранение паролей](../../../cryptography/modules/04-password-storage/overview.ru.md)

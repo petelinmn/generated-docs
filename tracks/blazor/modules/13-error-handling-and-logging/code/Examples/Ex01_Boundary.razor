@@ -1,0 +1,18 @@
+@* Example: ErrorBoundary replaces only the failed part and lets the user retry.
+   Module: blazor/13-error-handling-and-logging (basics) *@
+
+<p>The rest of the page</p>
+
+<ErrorBoundary @ref="boundary">
+    <ChildContent>
+        <Ex01_Broken />
+    </ChildContent>
+    <ErrorContent Context="exception">
+        <p class="error">@exception.Message</p>
+        <button id="retry" @onclick="() => boundary!.Recover()">retry</button>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    private ErrorBoundary? boundary;
+}

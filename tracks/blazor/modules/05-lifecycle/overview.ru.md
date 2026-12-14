@@ -69,3 +69,4 @@ updated: 2026-12-14
 - Дальше: [06 · Маршрутизация и навигация](../06-routing-and-navigation/overview.ru.md)
 - [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md), [C#: память и GC](../../../csharp/modules/12-memory-and-gc/overview.ru.md)
 - [React: эффекты](../../../react/overview.ru.md)
+- [13 · Ошибки и логирование](../13-error-handling-and-logging/overview.ru.md)

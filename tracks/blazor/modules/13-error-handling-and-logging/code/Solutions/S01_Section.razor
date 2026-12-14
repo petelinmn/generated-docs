@@ -1,0 +1,26 @@
+@* Solution: exercise 1 - a section that recovers by itself when its key changes.
+   Module: blazor/13-error-handling-and-logging (exercises) *@
+
+<ErrorBoundary @ref="boundary">
+    <ChildContent>@ChildContent</ChildContent>
+    <ErrorContent>
+        <p class="error">This section is unavailable</p>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    [Parameter, EditorRequired] public string Key { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private ErrorBoundary? boundary;
+    private string? shownKey;
+
+    protected override void OnParametersSet()
+    {
+        if (shownKey is not null && shownKey != Key)
+        {
+            boundary?.Recover();
+        }
+        shownKey = Key;
+    }
+}
