@@ -1,0 +1,23 @@
+@* Example: errors thrown in JavaScript arrive as JSException.
+   Module: blazor/11-js-interop (expert) *@
+
+@inject IJSRuntime JS
+
+<button id="fail" @onclick="FailAsync">call a missing function</button>
+<p id="error">@error</p>
+
+@code {
+    private string error = "";
+
+    private async Task FailAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("noSuchFunction");
+        }
+        catch (JSException ex)
+        {
+            error = ex.Message.Split('\n')[0];
+        }
+    }
+}

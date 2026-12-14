@@ -1,0 +1,57 @@
+@* Example: JavaScript calls back into .NET through a DotNetObjectReference.
+   Module: blazor/11-js-interop (advanced) *@
+
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<p id="keys">keys: @count, last: @last</p>
+
+@code {
+    private int count;
+    private string last = "";
+    private IJSObjectReference? module;
+    private IJSObjectReference? listener;
+    private DotNetObjectReference<Ex03_Keys>? self;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Examples/keys.js");
+            self = DotNetObjectReference.Create(this);
+            listener = await module.InvokeAsync<IJSObjectReference>("listen", self);
+        }
+    }
+
+    [JSInvokable]
+    public void OnKey(string key)
+    {
+        count++;
+        last = key;
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (listener is not null)
+            {
+                await listener.InvokeVoidAsync("dispose");
+                await listener.DisposeAsync();
+            }
+
+            if (module is not null)
+            {
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        finally
+        {
+            self?.Dispose();
+        }
+    }
+}

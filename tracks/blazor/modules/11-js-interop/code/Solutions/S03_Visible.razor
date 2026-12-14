@@ -1,0 +1,54 @@
+@* Solution: exercise 3 - reports when the element becomes visible on the screen.
+   Module: blazor/11-js-interop (exercises) *@
+
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div @ref="element">@ChildContent</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnVisible { get; set; }
+
+    private ElementReference element;
+    private IJSObjectReference? module;
+    private IJSObjectReference? observer;
+    private DotNetObjectReference<S03_Visible>? self;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Solutions/visible.js");
+            self = DotNetObjectReference.Create(this);
+            observer = await module.InvokeAsync<IJSObjectReference>("observe", element, self);
+        }
+    }
+
+    [JSInvokable]
+    public Task Visible() => OnVisible.InvokeAsync();
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (observer is not null)
+            {
+                await observer.InvokeVoidAsync("disconnect");
+                await observer.DisposeAsync();
+            }
+
+            if (module is not null)
+            {
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        finally
+        {
+            self?.Dispose();
+        }
+    }
+}

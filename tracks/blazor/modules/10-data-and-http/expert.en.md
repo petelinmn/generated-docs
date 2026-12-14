@@ -152,7 +152,7 @@ Loading, error, empty, data.
 
 ## Related materials
 
-- Next: 11 · JavaScript interop — see the [roadmap](../../overview.en.md)
+- Next: [11 · JavaScript interop](../11-js-interop/expert.en.md)
 - [gRPC service](../../../csharp/recipes/grpc-service/overview.en.md)
 
 ## Sources

@@ -63,5 +63,6 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [09 · DI и состояние](../09-dependency-injection-and-state/overview.ru.md)
+- Дальше: [11 · JavaScript interop](../11-js-interop/overview.ru.md)
 - [Устойчивость HTTP-клиента](../../../csharp/recipes/http-client-resilience/overview.ru.md), [EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - [TanStack Query](../../../react/overview.ru.md)

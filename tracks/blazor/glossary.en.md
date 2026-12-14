@@ -154,3 +154,9 @@ A service with data and a change event that components subscribe to. [Read more]
 <!-- match: streaming rendering, `StreamRendering` -->
 
 A static response in parts: a placeholder first, the finished markup later. [Read more](modules/10-data-and-http/advanced.en.md)
+
+## JavaScript interop
+
+<!-- match: js interop, javascript interop, `IJSRuntime`, `JSInvokable` -->
+
+Calls from C# to JavaScript and back. [Read more](modules/11-js-interop/basics.en.md)

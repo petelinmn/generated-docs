@@ -1,0 +1,42 @@
+@* Example: a collocated JavaScript module: imported when needed and released at the end.
+   Module: blazor/11-js-interop (basics) *@
+
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div @ref="box" style="width: 320px">measure me</div>
+<p id="width">@width</p>
+
+@code {
+    private ElementReference box;
+    private IJSObjectReference? module;
+    private double width;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>(
+                "import", "./_content/Examples/Ex02_Measure.razor.js");
+            width = await module.InvokeAsync<double>("getWidth", box);
+            StateHasChanged();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone, so is everything on the browser side.
+        }
+    }
+}

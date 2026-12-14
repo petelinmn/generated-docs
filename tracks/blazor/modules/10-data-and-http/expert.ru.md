@@ -152,7 +152,7 @@ updated: 2026-12-14
 
 ## Связанные материалы
 
-- Дальше: 11 · JavaScript interop — в [дорожной карте](../../overview.ru.md)
+- Дальше: [11 · JavaScript interop](../11-js-interop/expert.ru.md)
 - [gRPC-сервис](../../../csharp/recipes/grpc-service/overview.ru.md)
 
 ## Источники

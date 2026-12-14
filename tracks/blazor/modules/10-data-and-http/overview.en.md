@@ -63,5 +63,6 @@ A data screen has four states: loading, error, empty and data. The server can re
 ## Related materials
 
 - Prerequisites: [09 · DI and state](../09-dependency-injection-and-state/overview.en.md)
+- Next: [11 · JavaScript interop](../11-js-interop/overview.en.md)
 - [HTTP client resilience](../../../csharp/recipes/http-client-resilience/overview.en.md), [EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - [TanStack Query](../../../react/overview.en.md)

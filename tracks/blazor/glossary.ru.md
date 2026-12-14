@@ -154,3 +154,9 @@ updated: 2026-12-14
 <!-- match: потоковая отрисовка, потоковой отрисовки, потоковую отрисовку, `StreamRendering` -->
 
 Статический ответ по частям: сначала заглушка, потом готовая разметка. [Подробнее](modules/10-data-and-http/advanced.ru.md)
+
+## JavaScript interop
+
+<!-- match: js interop, javascript interop, `IJSRuntime`, `JSInvokable` -->
+
+Вызовы JavaScript из C# и обратно. [Подробнее](modules/11-js-interop/basics.ru.md)

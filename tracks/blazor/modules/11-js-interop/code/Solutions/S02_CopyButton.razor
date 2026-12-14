@@ -1,0 +1,25 @@
+@* Solution: exercise 2 - a button that copies text to the clipboard and reports the result.
+   Module: blazor/11-js-interop (exercises) *@
+
+@inject IJSRuntime JS
+
+<button @onclick="CopyAsync">@label</button>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+
+    private string label = "Copy";
+
+    private async Task CopyAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Text);
+            label = "Copied";
+        }
+        catch (JSException)
+        {
+            label = "Failed";       // no permission or an insecure context
+        }
+    }
+}

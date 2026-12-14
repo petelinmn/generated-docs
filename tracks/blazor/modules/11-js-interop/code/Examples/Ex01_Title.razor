@@ -1,0 +1,17 @@
+@* Example: calling browser functions and reading properties without any .js file.
+   Module: blazor/11-js-interop (basics) *@
+
+@inject IJSRuntime JS
+
+<button id="set" @onclick="SetAsync">set title</button>
+<p id="title">@title</p>
+
+@code {
+    private string title = "";
+
+    private async Task SetAsync()
+    {
+        await JS.SetValueAsync("document.title", "From .NET");           // .NET 10+
+        title = await JS.GetValueAsync<string>("document.title");
+    }
+}
