@@ -1,0 +1,17 @@
+@* Solution: component for exercise 1.
+   Module: blazor/libraries/bunit (exercises) *@
+
+@inject IClock Clock
+@inject IJSRuntime JS
+
+<h1>@Clock.Now.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)</h1>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("analytics.track", "header");
+        }
+    }
+}

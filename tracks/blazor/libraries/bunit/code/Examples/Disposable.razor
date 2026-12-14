@@ -1,0 +1,9 @@
+@* Example: records that it was disposed.
+   Module: blazor/libraries/bunit (expert) *@
+
+@implements IDisposable
+
+@code {
+    public bool Disposed { get; private set; }
+    public void Dispose() => Disposed = true;
+}

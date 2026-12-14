@@ -1,0 +1,18 @@
+@* Example: a test written in Razor syntax.
+   Module: blazor/libraries/bunit (basics) *@
+
+@inherits BunitContext
+
+@code {
+    [Fact]
+    public void Markup_is_written_as_in_the_application()
+    {
+        var cut = Render(@<CascadingValue Value="@("dark")">
+                              <PriceList Items="new[] { 5m }">
+                                  <Row Context="price"><i>@price</i></Row>
+                              </PriceList>
+                          </CascadingValue>);
+
+        cut.MarkupMatches(@<ul class="dark"><li><i>5</i></li></ul>);
+    }
+}

@@ -1,0 +1,24 @@
+@* Example: state restored after prerendering.
+   Module: blazor/libraries/bunit (advanced) *@
+
+@implements IDisposable
+@inject PersistentComponentState State
+
+<p id="count">@count</p>
+
+@code {
+    private int count;
+    private PersistingComponentStateSubscription subscription;
+
+    protected override void OnInitialized()
+    {
+        count = State.TryTakeFromJson<int>("visits", out var saved) ? saved : 1;
+        subscription = State.RegisterOnPersisting(() =>
+        {
+            State.PersistAsJson("visits", count);
+            return Task.CompletedTask;
+        });
+    }
+
+    public void Dispose() => subscription.Dispose();
+}

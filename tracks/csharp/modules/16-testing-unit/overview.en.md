@@ -81,3 +81,4 @@ public class CalculatorTests
 - [Testing in Go](../../../golang/modules/07-testing/overview.en.md)
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
 - [Testing Blazor components](../../../blazor/modules/14-testing-bunit/overview.en.md)
+- [bUnit](../../../blazor/libraries/bunit/overview.en.md)

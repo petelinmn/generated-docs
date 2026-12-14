@@ -1,0 +1,8 @@
+@* Solution: component for exercise 3.
+   Module: blazor/libraries/bunit (exercises) *@
+
+<span id="@id" class="badge">new</span>
+
+@code {
+    private readonly string id = $"b-{Guid.NewGuid():N}";
+}

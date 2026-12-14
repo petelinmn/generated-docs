@@ -1,0 +1,15 @@
+@* Example: a component with a cascading value and a template.
+   Module: blazor/libraries/bunit (basics) *@
+
+<ul class="@Theme">
+    @foreach (var item in Items)
+    {
+        <li>@Row(item)</li>
+    }
+</ul>
+
+@code {
+    [CascadingParameter] public string Theme { get; set; } = "light";
+    [Parameter, EditorRequired] public IReadOnlyList<decimal> Items { get; set; } = [];
+    [Parameter, EditorRequired] public RenderFragment<decimal> Row { get; set; } = default!;
+}

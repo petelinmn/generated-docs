@@ -1,0 +1,15 @@
+@* Example: a component that calls an HTTP API.
+   Module: blazor/libraries/bunit (advanced) *@
+
+@inject HttpClient Http
+
+<p id="rate">@(rate?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "…")</p>
+
+@code {
+    private decimal? rate;
+
+    protected override async Task OnInitializedAsync() =>
+        rate = (await Http.GetFromJsonAsync<Rate>("rates/eur"))?.Value;
+
+    public sealed record Rate(decimal Value);
+}

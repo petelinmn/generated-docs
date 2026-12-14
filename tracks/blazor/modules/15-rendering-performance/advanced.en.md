@@ -138,4 +138,4 @@ The "reverse" button changes the order of rows, but none renders again: the inst
 
 - [Performance: rendering](https://learn.microsoft.com/aspnet/core/blazor/performance/rendering?view=aspnetcore-11.0)
 - [Virtualization](https://learn.microsoft.com/aspnet/core/blazor/components/virtualization?view=aspnetcore-11.0)
-- [`@key`](https://learn.microsoft.com/aspnet/core/blazor/components/key?view=aspnetcore-11.0)
+- [`@key`](https://learn.microsoft.com/aspnet/core/blazor/components/element-component-model-relationships?view=aspnetcore-11.0)
