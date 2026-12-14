@@ -67,3 +67,4 @@ When one `ChildContent` is not enough, components accept several templates, rece
 - Next: [05 · Lifecycle](../05-lifecycle/overview.en.md)
 - [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
 - [React: props and composition](../../../react/modules/02-props-and-composition/overview.en.md)
+- [QuickGrid](../../libraries/quickgrid/overview.en.md)

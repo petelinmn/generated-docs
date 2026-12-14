@@ -1,0 +1,29 @@
+@* Example: sorting and paging done by the data source.
+   Module: blazor/libraries/quickgrid (advanced) *@
+
+@inject PeopleApi Api
+
+<QuickGrid ItemsProvider="provider" Pagination="pagination">
+    <PropertyColumn Property="@(p => p.Name)" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Salary)" Sortable="true" />
+</QuickGrid>
+
+<Paginator State="pagination" />
+
+@code {
+    private readonly PaginationState pagination = new() { ItemsPerPage = 5 };
+    private GridItemsProvider<Person> provider = default!;
+
+    protected override void OnInitialized() => provider = async request =>
+    {
+        var sort = request.GetSortByProperties().FirstOrDefault();
+        var page = await Api.GetAsync(
+            request.StartIndex,
+            request.Count ?? pagination.ItemsPerPage,
+            sort.PropertyName,
+            sort.Direction == SortDirection.Descending,
+            request.CancellationToken);
+
+        return GridItemsProviderResult.From(page.Items.ToList(), page.Total);
+    };
+}

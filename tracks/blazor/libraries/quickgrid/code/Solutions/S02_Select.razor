@@ -1,0 +1,16 @@
+@* Solution: exercise 2 - a select button in each row.
+   Module: blazor/libraries/quickgrid (exercises) *@
+
+<QuickGrid Items="people">
+    <PropertyColumn Property="@(p => p.Name)" />
+    <TemplateColumn Context="person">
+        <button id="pick-@person.Id" @onclick="() => selected = person">select</button>
+    </TemplateColumn>
+</QuickGrid>
+
+<p id="selected">@(selected?.Name ?? "nobody")</p>
+
+@code {
+    private readonly IQueryable<Examples.Person> people = Examples.People.Make(3).AsQueryable();
+    private Examples.Person? selected;
+}

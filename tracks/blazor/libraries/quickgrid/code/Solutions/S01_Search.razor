@@ -1,0 +1,26 @@
+@* Solution: exercise 1 - a search box that filters the grid and returns to the first page.
+   Module: blazor/libraries/quickgrid (exercises) *@
+
+<input id="search" value="@search" @oninput="SearchAsync" />
+
+<QuickGrid Items="Filtered" Pagination="pagination">
+    <PropertyColumn Property="@(p => p.Name)" />
+    <PropertyColumn Property="@(p => p.City)" />
+</QuickGrid>
+
+<Paginator State="pagination" />
+
+@code {
+    private readonly IQueryable<Examples.Person> people = Examples.People.Make(25).AsQueryable();
+    private readonly PaginationState pagination = new() { ItemsPerPage = 10 };
+    private string search = "";
+
+    private IQueryable<Examples.Person> Filtered =>
+        people.Where(p => p.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+
+    private async Task SearchAsync(ChangeEventArgs e)
+    {
+        search = e.Value?.ToString() ?? "";
+        await pagination.SetCurrentPageIndexAsync(0);
+    }
+}

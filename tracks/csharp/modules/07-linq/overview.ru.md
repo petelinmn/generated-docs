@@ -83,3 +83,4 @@ record P(string Name, string Dept, int Age);
 - [Замыкания и итераторы в Rust](../../../rust/modules/10-closures-and-iterators/overview.ru.md)
 - Что стоит за `OrderBy`: [сортировки](../../../algorithms/modules/05-sorting/overview.ru.md)
 - LINQ в разметке: [Blazor: компоненты и Razor](../../../blazor/modules/02-components-and-razor/overview.ru.md)
+- [QuickGrid](../../../blazor/libraries/quickgrid/overview.ru.md)

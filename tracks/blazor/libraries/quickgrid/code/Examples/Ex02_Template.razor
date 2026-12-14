@@ -1,0 +1,26 @@
+@* Example: a template column with its own sort order and a filter in the header.
+   Module: blazor/libraries/quickgrid (advanced) *@
+
+<QuickGrid Items="Filtered">
+    <TemplateColumn Title="Person" SortBy="byCityThenName">
+        <ChildContent Context="person">
+            <strong>@person.Name</strong> (@person.City)
+        </ChildContent>
+    </TemplateColumn>
+    <PropertyColumn Property="@(p => p.Salary)">
+        <ColumnOptions>
+            <input id="city" @bind="city" @bind:event="oninput" placeholder="city" />
+        </ColumnOptions>
+    </PropertyColumn>
+</QuickGrid>
+
+@code {
+    private readonly IQueryable<Person> people = People.Make(9).AsQueryable();
+    private string city = "";
+
+    private IQueryable<Person> Filtered =>
+        people.Where(p => p.City.StartsWith(city, StringComparison.OrdinalIgnoreCase));
+
+    private readonly GridSort<Person> byCityThenName =
+        GridSort<Person>.ByAscending(p => p.City).ThenAscending(p => p.Name);
+}

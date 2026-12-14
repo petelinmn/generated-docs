@@ -65,3 +65,4 @@ Blazor быстр, пока компоненты рендерятся редко
 - Пререквизиты: [05 · Жизненный цикл](../05-lifecycle/overview.ru.md), [04 · Композиция компонентов](../04-component-composition/overview.ru.md)
 - Дальше: [16 · WebAssembly подробно](../16-webassembly-in-depth/overview.ru.md)
 - [C#: производительность](../../../csharp/modules/19-performance/overview.ru.md)
+- [QuickGrid](../../libraries/quickgrid/overview.ru.md)

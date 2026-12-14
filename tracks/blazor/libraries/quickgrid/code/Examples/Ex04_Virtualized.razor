@@ -1,0 +1,13 @@
+@* Example: a virtualized grid renders only the visible rows.
+   Module: blazor/libraries/quickgrid (expert) *@
+
+<div style="height: 300px; overflow-y: auto">
+    <QuickGrid Items="people" Virtualize="true" ItemSize="40" ItemKey="@(p => p.Id)">
+        <PropertyColumn Property="@(p => p.Name)" />
+        <PropertyColumn Property="@(p => p.City)" />
+    </QuickGrid>
+</div>
+
+@code {
+    private readonly IQueryable<Person> people = People.Make(10_000).AsQueryable();
+}

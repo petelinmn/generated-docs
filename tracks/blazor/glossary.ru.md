@@ -226,3 +226,9 @@ updated: 2026-12-14
 <!-- match: view model, модель представления, модели представления, модель представления (view model) -->
 
 Класс, который держит состояние и логику экрана отдельно от разметки. [Подробнее](modules/20-architecture/advanced.ru.md)
+
+## QuickGrid
+
+<!-- match: QuickGrid -->
+
+Компонент таблицы данных для Blazor от команды ASP.NET Core. [Подробнее](libraries/quickgrid/basics.ru.md)

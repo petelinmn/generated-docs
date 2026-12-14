@@ -226,3 +226,9 @@ The ASP.NET Core subsystem that encrypts cookies, antiforgery tokens and other s
 <!-- match: view model, view models -->
 
 A class that keeps the state and logic of a screen apart from markup. [Read more](modules/20-architecture/advanced.en.md)
+
+## QuickGrid
+
+<!-- match: QuickGrid -->
+
+A data table component for Blazor from the ASP.NET Core team. [Read more](libraries/quickgrid/basics.en.md)

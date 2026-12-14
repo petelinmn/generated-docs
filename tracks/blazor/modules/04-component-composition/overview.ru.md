@@ -67,3 +67,4 @@ updated: 2026-12-14
 - Дальше: [05 · Жизненный цикл](../05-lifecycle/overview.ru.md)
 - [C#: коллекции и обобщения](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
 - [React: props и композиция](../../../react/modules/02-props-and-composition/overview.ru.md)
+- [QuickGrid](../../libraries/quickgrid/overview.ru.md)

@@ -1,0 +1,16 @@
+@* Example: columns, sorting and paging over an in-memory list.
+   Module: blazor/libraries/quickgrid (basics) *@
+
+<QuickGrid Items="people" Pagination="pagination">
+    <PropertyColumn Property="@(p => p.Name)" Sortable="true" />
+    <PropertyColumn Property="@(p => p.City)" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Joined)" Format="yyyy-MM-dd" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Salary)" Align="Align.End" Sortable="true" />
+</QuickGrid>
+
+<Paginator State="pagination" />
+
+@code {
+    private readonly IQueryable<Person> people = People.Make(25).AsQueryable();
+    private readonly PaginationState pagination = new() { ItemsPerPage = 10 };
+}
