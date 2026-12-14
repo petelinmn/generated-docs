@@ -87,3 +87,4 @@ garbage token : {'detail': 'invalid token'}
 - [Recipe: configuration management](../config-management/overview.en.md)
 - [Recipe: background tasks](../background-tasks/overview.en.md)
 - Analogues: [C#: JWT authentication](../../../csharp/recipes/jwt-auth/overview.en.md)
+- Application security: [Access control](../../../application-security/modules/05-access-control/overview.en.md)

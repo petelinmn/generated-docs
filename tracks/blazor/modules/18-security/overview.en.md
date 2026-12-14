@@ -62,4 +62,4 @@ Everything that comes from the browser is untrusted: form values, URL parameters
 - Next: [19 · Deployment](../19-deployment/overview.en.md)
 - [Password storage](../../../cryptography/modules/04-password-storage/overview.en.md)
 - [Recipe: sign-in with ASP.NET Core Identity](../../recipes/identity-auth/overview.en.md)
-- Application security: [Cross-site scripting](../../../application-security/modules/03-xss/overview.en.md)
+- Application security: [Cross-site scripting](../../../application-security/modules/03-xss/overview.en.md), [Cross-site requests](../../../application-security/modules/04-cross-site-requests/overview.en.md)

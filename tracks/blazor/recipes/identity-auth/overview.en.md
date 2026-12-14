@@ -62,3 +62,4 @@ Registration, sign-in, sign-out, roles and protected pages in a Blazor Web App. 
 - [12 · Authentication and authorization](../../modules/12-authentication/overview.en.md)
 - [18 · Security](../../modules/18-security/overview.en.md)
 - [Password storage](../../../cryptography/modules/04-password-storage/overview.en.md)
+- Application security: [Access control](../../../application-security/modules/05-access-control/overview.en.md)

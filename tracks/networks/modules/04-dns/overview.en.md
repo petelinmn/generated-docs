@@ -69,3 +69,4 @@ gaierror
 - Prerequisites: [IP, subnets and routing](../02-ip-and-routing/overview.en.md), [TCP and UDP](../03-tcp-and-udp/overview.en.md)
 - Next: [HTTP](../05-http/overview.en.md) and TLS (see the [track](../../overview.en.md) roadmap)
 - In other tracks: [Linux](../../../linux/overview.en.md), [Kubernetes](../../../kubernetes/overview.en.md) (cluster DNS), [system design](../../../system-design/overview.en.md)
+- Application security: [SSRF](../../../application-security/modules/06-ssrf/overview.en.md)

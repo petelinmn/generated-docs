@@ -70,3 +70,4 @@ app.MapPost("/upload", async (IFormFile file) =>
 - In other tracks: [Linux](../../../linux/overview.en.md) — file system permissions
 - Recipes and libraries: [Real-time with SignalR](../signalr-realtime/overview.en.md)
 - [Files and streams](../../modules/12b-files-and-streams/overview.en.md)
+- Application security: [Files and paths](../../../application-security/modules/07-files-and-paths/overview.en.md)

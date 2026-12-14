@@ -124,3 +124,81 @@ A browser mechanism: dangerous DOM sinks accept only values produced by a declar
 <!-- match: same-origin policy -->
 
 The browser does not let a page read the data of another origin (scheme, host and port). [More](modules/03-xss/basics.en.md)
+
+## CSRF
+
+<!-- match: =CSRF -->
+
+Request forgery: a foreign page makes the browser send a request with the user's credentials. [More](modules/04-cross-site-requests/basics.en.md)
+
+## CORS
+
+<!-- match: =CORS -->
+
+The mechanism by which a server lets another origin read its responses. [More](modules/04-cross-site-requests/basics.en.md)
+
+## SameSite
+
+<!-- match: =SameSite -->
+
+A cookie attribute that decides whether it is sent with cross-site requests. [More](modules/04-cross-site-requests/basics.en.md)
+
+## Preflight
+
+<!-- match: preflight -->
+
+An OPTIONS request with which the browser asks permission before a non-simple cross-origin request. [More](modules/04-cross-site-requests/basics.en.md)
+
+## Clickjacking
+
+<!-- match: clickjacking -->
+
+A trick in which the user clicks an invisible framed page. [More](modules/04-cross-site-requests/basics.en.md)
+
+## IDOR
+
+<!-- match: =IDOR -->
+
+Access to someone else's object by changing an identifier, because permissions are not checked. [More](modules/05-access-control/basics.en.md)
+
+## Mass assignment
+
+<!-- match: mass assignment -->
+
+The client sets model fields it must not change, because the request is bound as a whole. [More](modules/05-access-control/basics.en.md)
+
+## SSRF
+
+<!-- match: =SSRF -->
+
+The attacker makes the server send a request to an address of their choosing. [More](modules/06-ssrf/basics.en.md)
+
+## DNS rebinding
+
+<!-- match: DNS rebinding -->
+
+A name resolves to one address during the check and to another on connect. [More](modules/06-ssrf/basics.en.md)
+
+## Path traversal
+
+<!-- match: path traversal -->
+
+Leaving the allowed directory through `..`, an absolute path or a link. [More](modules/07-files-and-paths/basics.en.md)
+
+## Zip slip
+
+<!-- match: zip slip -->
+
+An archive entry with `..` in its name that writes a file outside the extraction directory. [More](modules/07-files-and-paths/basics.en.md)
+
+## Deserialization
+
+<!-- match: deserialization -->
+
+Restoring objects from bytes or text; dangerous when the data chooses the type. [More](modules/08-deserialization-and-xml/basics.en.md)
+
+## XXE
+
+<!-- match: =XXE -->
+
+An external XML entity that reads a file or an address while the document is parsed. [More](modules/08-deserialization-and-xml/basics.en.md)

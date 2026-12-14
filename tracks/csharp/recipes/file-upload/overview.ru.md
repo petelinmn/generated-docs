@@ -70,3 +70,4 @@ app.MapPost("/upload", async (IFormFile file) =>
 - В других треках: [Linux](../../../linux/overview.ru.md) — права файловой системы
 - Рецепты и библиотеки: [Real-time через SignalR](../signalr-realtime/overview.ru.md)
 - [Файлы и потоки](../../modules/12b-files-and-streams/overview.ru.md)
+- Безопасность приложений: [Файлы и пути](../../../application-security/modules/07-files-and-paths/overview.ru.md)

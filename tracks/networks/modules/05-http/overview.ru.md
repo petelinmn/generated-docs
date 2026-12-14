@@ -69,3 +69,4 @@ hello
 - Дальше: [TLS и HTTPS](../06-tls/overview.ru.md), [HTTP/2 и HTTP/3](../07-http2-http3/overview.ru.md); [WebSocket, SSE и RPC](../09-realtime-and-rpc/overview.ru.md) (в дорожной карте [трека](../../overview.ru.md)); [балансировка, прокси и CDN](../11-load-balancing-and-cdn/overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md), [system design](../../../system-design/overview.ru.md), [криптография](../../../cryptography/overview.ru.md)
 - Архитектурный стиль поверх HTTP: [REST](../../../software-design/modules/15-rest-architecture/overview.ru.md)
+- Безопасность приложений: [Межсайтовые запросы](../../../application-security/modules/04-cross-site-requests/overview.ru.md)

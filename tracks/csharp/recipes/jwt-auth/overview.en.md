@@ -74,3 +74,4 @@ app.MapGet("/me", (ClaimsPrincipal u) => u.Identity?.Name).RequireAuthorization(
 - Recipes and libraries: [File upload](../file-upload/overview.en.md), [gRPC service](../grpc-service/overview.en.md), [Real-time with SignalR](../signalr-realtime/overview.en.md)
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - [Python: authentication in FastAPI](../../../python/recipes/fastapi-auth/overview.en.md)
+- Application security: [Access control](../../../application-security/modules/05-access-control/overview.en.md)

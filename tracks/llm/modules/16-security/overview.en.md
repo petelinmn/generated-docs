@@ -88,4 +88,4 @@ The stub obediently follows the last instruction, so the secret leaked. Real mod
 - Analogue: [Claude: security](../../../claude/modules/16-security/overview.en.md)
 - [Recipe: an agent with tools](../../recipes/agent-with-tools/overview.en.md)
 - [Recipe: your own MCP server](../../recipes/mcp-server/overview.en.md)
-- Application security: [Security basics and threat modelling](../../../application-security/modules/01-security-basics/overview.en.md), [Injection](../../../application-security/modules/02-injection/overview.en.md)
+- Application security: [Security basics and threat modelling](../../../application-security/modules/01-security-basics/overview.en.md), [Injection](../../../application-security/modules/02-injection/overview.en.md), [SSRF](../../../application-security/modules/06-ssrf/overview.en.md)

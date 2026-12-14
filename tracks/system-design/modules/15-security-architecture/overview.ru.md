@@ -67,4 +67,4 @@ public static bool CanRead(User user, Document document) =>
 - Основы под этими решениями: [криптография и модель угроз](../../../cryptography/modules/01-crypto-basics/overview.ru.md)
 - Как хранить пароли: [Argon2id и соль](../../../cryptography/modules/04-password-storage/overview.ru.md)
 - Защита соединений: [TLS на практике](../../../cryptography/modules/09-tls/overview.ru.md)
-- Безопасность приложений: [Основы безопасности и модель угроз](../../../application-security/modules/01-security-basics/overview.ru.md)
+- Безопасность приложений: [Основы безопасности и модель угроз](../../../application-security/modules/01-security-basics/overview.ru.md), [SSRF](../../../application-security/modules/06-ssrf/overview.ru.md)

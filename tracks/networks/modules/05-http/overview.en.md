@@ -69,3 +69,4 @@ The request and response are shown without the service headers `Date` and `Serve
 - Next: [TLS and HTTPS](../06-tls/overview.en.md), [HTTP/2 and HTTP/3](../07-http2-http3/overview.en.md); [WebSocket, SSE and RPC](../09-realtime-and-rpc/overview.en.md) (see the [track](../../overview.en.md) roadmap); [load balancing, proxies and CDN](../11-load-balancing-and-cdn/overview.en.md)
 - In other tracks: [Python](../../../python/overview.en.md), [system design](../../../system-design/overview.en.md), [cryptography](../../../cryptography/overview.en.md)
 - An architectural style on top of HTTP: [REST](../../../software-design/modules/15-rest-architecture/overview.en.md)
+- Application security: [Cross-site requests](../../../application-security/modules/04-cross-site-requests/overview.en.md)

@@ -93,4 +93,4 @@ console.log(good.map((r) => r.name));
 - Signatures and integrity: [hash functions and HMAC](../../../cryptography/modules/02-hashes-and-mac/overview.en.md)
 - How signed tokens are verified: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)
 - Mistakes around cryptography: [attacks and common mistakes](../../../cryptography/modules/11-attacks-and-pitfalls/overview.en.md)
-- Application security: [Injection](../../../application-security/modules/02-injection/overview.en.md), [Cross-site scripting](../../../application-security/modules/03-xss/overview.en.md)
+- Application security: [Injection](../../../application-security/modules/02-injection/overview.en.md), [Cross-site scripting](../../../application-security/modules/03-xss/overview.en.md), [Cross-site requests](../../../application-security/modules/04-cross-site-requests/overview.en.md)

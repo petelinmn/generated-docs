@@ -62,3 +62,4 @@ updated: 2026-12-14
 - [12 · Аутентификация и авторизация](../../modules/12-authentication/overview.ru.md)
 - [18 · Безопасность](../../modules/18-security/overview.ru.md)
 - [Хранение паролей](../../../cryptography/modules/04-password-storage/overview.ru.md)
+- Безопасность приложений: [Контроль доступа](../../../application-security/modules/05-access-control/overview.ru.md)

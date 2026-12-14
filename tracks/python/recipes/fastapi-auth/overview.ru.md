@@ -87,3 +87,4 @@ garbage token : {'detail': 'invalid token'}
 - [Рецепт: управление конфигурацией](../config-management/overview.ru.md)
 - [Рецепт: фоновые задачи](../background-tasks/overview.ru.md)
 - Аналоги: [C#: JWT-аутентификация](../../../csharp/recipes/jwt-auth/overview.ru.md)
+- Безопасность приложений: [Контроль доступа](../../../application-security/modules/05-access-control/overview.ru.md)

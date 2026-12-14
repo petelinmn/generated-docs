@@ -93,4 +93,4 @@ console.log(good.map((r) => r.name));
 - Подписи и целостность: [хеш-функции и HMAC](../../../cryptography/modules/02-hashes-and-mac/overview.ru.md)
 - Как проверяются подписанные токены: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)
 - Ошибки вокруг криптографии: [атаки и типичные ошибки](../../../cryptography/modules/11-attacks-and-pitfalls/overview.ru.md)
-- Безопасность приложений: [Инъекции](../../../application-security/modules/02-injection/overview.ru.md), [Межсайтовый скриптинг](../../../application-security/modules/03-xss/overview.ru.md)
+- Безопасность приложений: [Инъекции](../../../application-security/modules/02-injection/overview.ru.md), [Межсайтовый скриптинг](../../../application-security/modules/03-xss/overview.ru.md), [Межсайтовые запросы](../../../application-security/modules/04-cross-site-requests/overview.ru.md)
