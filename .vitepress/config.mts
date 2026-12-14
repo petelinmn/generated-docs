@@ -5,6 +5,7 @@ import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { glossaryModule, glossaryScopes, termHints } from './glossary.mts'
 import { groupTracks } from './groups.mts'
+import { isHomePage, trackCards } from './home.mts'
 import { paragraphNumbers } from './paragraphs.mts'
 import { localeSearchIndex } from './search.mts'
 import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
@@ -136,6 +137,10 @@ export default withMermaid(
       'tracks/**/projects/*/src/**',
     ],
     rewrites,
+    transformPageData(page) {
+      // The home pages are wide: no outline on the right, room for the track cards.
+      if (isHomePage(page.relativePath)) Object.assign(page.frontmatter, { aside: false, pageClass: page.relativePath === 'index.md' ? 'home-page root-page' : 'home-page' })
+    },
     vite: {
       // `docs:dev` only: Mermaid imports a CommonJS package, which has to be pre-bundled with it.
       optimizeDeps: { include: ['mermaid'] },
@@ -180,6 +185,7 @@ export default withMermaid(
             }
           }
         })
+        trackCards(md, base)
         paragraphNumbers(md, originalSource)
         termHints(md, base)
         // `{{ … }}` in inline code (Go templates, C# interpolation) must not be treated as a Vue expression.

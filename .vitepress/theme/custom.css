@@ -77,3 +77,91 @@ html.terms-off .vp-doc .term code {
     opacity: 0.5;
   }
 }
+
+/* Home pages: wide layout and the tables of tracks as cards (see ../home.mts). */
+.home-page .VPDoc .content,
+.home-page .VPDoc .content-container {
+  max-width: 1104px !important;
+}
+.vp-doc table.track-cards {
+  display: block;
+  overflow: visible;
+}
+.vp-doc table.track-cards thead {
+  display: none;
+}
+.vp-doc table.track-cards tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+}
+.vp-doc table.track-cards tr {
+  position: relative;
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.vp-doc table.track-cards tr:hover,
+.vp-doc table.track-cards tr:focus-within {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--vp-shadow-3);
+  transform: translateY(-2px);
+}
+.vp-doc table.track-cards td {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.vp-doc table.track-cards td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.vp-doc table.track-cards td + td {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.vp-doc table.track-cards a {
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+/* The whole card is clickable (::after is taken by the "learned" mark). */
+.vp-doc table.track-cards a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+/* A light tile in both themes: some logos are black. */
+.track-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background-color: #fff;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 30px 30px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc table.track-cards tr {
+    transition: none;
+  }
+}
+
+/* The language choice on the root page. */
+.root-page .vp-doc h1 + p,
+.root-page .vp-doc h1 + p + p {
+  padding: 20px 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
