@@ -46,7 +46,7 @@ html.terms-off .vp-doc .term code {
 }
 
 /* "Show in the other language" button at the end of a block of text (see ParagraphTranslation.vue):
-   visible while the block is hovered; always visible, but muted, where there is no hover. */
+   visible while the block is hovered; where there is no hover, only on the block that was tapped. */
 .vp-doc .tr-button {
   display: inline-block;
   width: 1em;
@@ -74,8 +74,17 @@ html.terms-off .vp-doc .term code {
   background: var(--vp-c-brand-1);
 }
 @media (hover: none) {
+  /* iOS sends taps on plain text to the document only from elements that look clickable */
+  .vp-doc [data-tr] {
+    cursor: pointer;
+  }
+  /* a hidden button must not catch taps */
   .vp-doc .tr-button {
-    opacity: 0.5;
+    pointer-events: none;
+  }
+  .vp-doc .tr-active > .tr-button {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 

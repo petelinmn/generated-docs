@@ -85,8 +85,17 @@ async function place(paragraph: HTMLElement, button: HTMLElement) {
   position.value = { ...position.value, top: `${top + window.scrollY}px` }
 }
 
+// Without hover (phones, tablets) the button appears on the block that was tapped (see custom.css).
+function activate(element: HTMLElement) {
+  const block = element.closest('.vp-doc [data-tr]')
+  document.querySelectorAll('.vp-doc .tr-active').forEach((b) => b !== block && b.classList.remove('tr-active'))
+  block?.classList.add('tr-active')
+}
+
 function onClick(event: MouseEvent) {
   const element = event.target as HTMLElement
+  // a tap inside the popup keeps the button of its block
+  if (!box.value?.contains(element)) activate(element)
   const button = element.closest<HTMLElement>('.tr-button')
   if (button) {
     // in a <summary> the click would also open or close the answer
