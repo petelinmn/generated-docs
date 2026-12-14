@@ -74,3 +74,4 @@ server
 - [Инструмент: tmux](../../tools/tmux/overview.ru.md)
 - [Рецепт: hardening SSH](../../recipes/ssh-hardening/overview.ru.md)
 - [Инструмент: Ansible](../../tools/ansible/overview.ru.md)
+- [Git: удалённые репозитории](../../../git/modules/03-remotes/overview.ru.md)

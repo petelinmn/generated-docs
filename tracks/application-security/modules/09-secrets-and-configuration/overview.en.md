@@ -66,3 +66,4 @@ API_KEY is not set
 - Stores: [Key Vault and configuration in the cloud](../../../cloud/modules/11-secrets-and-configuration/overview.en.md), [secrets in CI/CD](../../../cicd/modules/06-secrets-and-environments/overview.en.md), [ConfigMap and Secret](../../../kubernetes/modules/07-config-and-secrets/overview.en.md)
 - Encryption: [key management](../../../cryptography/overview.en.md)
 - Next step: [10 · Dependencies and supply chain](../10-supply-chain/overview.en.md)
+- [Git: basics](../../../git/modules/01-basics/overview.en.md) — why a secret stays in history

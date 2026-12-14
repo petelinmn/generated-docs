@@ -163,6 +163,9 @@ code/
 | algorithms, computer-architecture, operating-systems, networks, theory-of-computation, compilers | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
 | cryptography | как python: `pyproject.toml` (библиотека `cryptography`), `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
 | application-security | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; примеры в md на C# и Python; уровни 1–4 без `code/` | xUnit v3 (`xunit.v3`) | `dotnet test` |
+| git | уровни 1–4 без `code/`: примеры — команды в md, проверенные во временном репозитории; с уровня 5 — `examples/NN-name.sh`, `solutions/`, `tests/*.bats` | bats | `bats tests` |
+| observability | уровни 1–4 без `code/`; с уровня 5 — `examples/NN-name/` (`compose.yaml`, конфигурации, исходники), `solutions/`, `tests/*.bats` | bats: проверка конфигураций (`promtool`, `amtool`); тесты с живым стеком пропускаются без Docker | `bats tests` |
+| unity | уровни 1–4 без `code/`; с уровня 5 — проект Unity в `code/` (`Assets/Examples`, `Assets/Solutions`, `Assets/Tests`); `Library/`, `Temp/`, `Logs/` добавить в `.gitignore` | Unity Test Framework (NUnit) | `Unity -batchmode -projectPath . -runTests -testPlatform EditMode` |
 
 Для новой технологии выбери её стандартный тестовый инструмент (Go — `go test`, Rust — `cargo test`, TypeScript — vitest и т. п.), опиши его в overview трека и добавь строку в эту таблицу.
 

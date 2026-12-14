@@ -74,3 +74,4 @@ Details are in the [basic theory](basics.en.md).
 - [Tool: tmux](../../tools/tmux/overview.en.md)
 - [Recipe: SSH hardening](../../recipes/ssh-hardening/overview.en.md)
 - [Tool: Ansible](../../tools/ansible/overview.en.md)
+- [Git: remote repositories](../../../git/modules/03-remotes/overview.en.md)

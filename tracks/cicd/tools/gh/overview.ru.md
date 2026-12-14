@@ -67,3 +67,4 @@ gh pr checks --watch
 - [15 · Цепочка поставок](../../modules/15-supply-chain/overview.ru.md)
 - [actionlint](../../tools/actionlint/overview.ru.md)
 - [act](../../tools/act/overview.ru.md)
+- [Git: удалённые репозитории](../../../git/modules/03-remotes/overview.ru.md)

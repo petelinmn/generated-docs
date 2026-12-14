@@ -72,3 +72,4 @@ Details are in the [basic theory](basics.en.md).
 - [pre-commit](../../tools/pre-commit/overview.en.md)
 - [GitHub CLI (gh)](../../tools/gh/overview.en.md)
 - [Automated releases](../../recipes/automated-releases/overview.en.md)
+- Track: [Git](../../../git/overview.en.md) — [basics](../../../git/modules/01-basics/overview.en.md), [branching and merging](../../../git/modules/02-branching-and-merging/overview.en.md), [remote repositories](../../../git/modules/03-remotes/overview.en.md)

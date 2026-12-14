@@ -66,3 +66,4 @@ API_KEY is not set
 - Хранилища: [Key Vault и конфигурация в облаке](../../../cloud/modules/11-secrets-and-configuration/overview.ru.md), [секреты в CI/CD](../../../cicd/modules/06-secrets-and-environments/overview.ru.md), [ConfigMap и Secret](../../../kubernetes/modules/07-config-and-secrets/overview.ru.md)
 - Шифрование: [управление ключами](../../../cryptography/overview.ru.md)
 - Следующий шаг: [10 · Зависимости и цепочка поставок](../10-supply-chain/overview.ru.md)
+- [Git: основы](../../../git/modules/01-basics/overview.ru.md) — почему секрет остаётся в истории

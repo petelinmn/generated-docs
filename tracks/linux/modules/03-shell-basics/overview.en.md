@@ -67,6 +67,7 @@ sort fruit | uniq -c | sort -rn | head -n 2
 - Next: [05 · Text processing](../05-text-processing/overview.en.md)
 - Next: [06 · Processes and signals](../06-processes/overview.en.md)
 - [Tool: fzf](../../tools/fzf/overview.en.md)
+- [Git: basics](../../../git/modules/01-basics/overview.en.md)
 
 ## Sources
 

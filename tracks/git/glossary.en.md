@@ -1,0 +1,72 @@
+---
+title: "Glossary: Git"
+lang: en
+track: git
+kind: track
+doc: glossary
+slug: git
+tags: [git, glossary]
+versions: "Git 2.53"
+status: draft
+updated: 2026-12-14
+---
+
+# Glossary: Git
+
+🌐 [Русский](glossary.ru.md) · **English**
+
+Short explanations of terms. The site highlights these words in the text, and a click opens the explanation. Highlighting can be turned off with the “Hints” switch in the header.
+
+## Repository
+
+<!-- match: repository, repositories -->
+
+A project directory together with the history of all its versions. [Details](modules/01-basics/basics.en.md)
+
+## Commit
+
+<!-- match: commit, commits -->
+
+A snapshot of all tracked files with an author, a message and a link to the parent. [Details](modules/01-basics/basics.en.md)
+
+## Index
+
+<!-- match: index, staging area -->
+
+The area where the content of the next commit is assembled. [Details](modules/01-basics/basics.en.md)
+
+## HEAD
+
+<!-- match: =HEAD -->
+
+A reference to where you are now: usually the current branch. [Details](modules/01-basics/expert.en.md)
+
+## Reflog
+
+<!-- match: reflog -->
+
+A local journal of HEAD and branch movements; helps find “lost” commits. [Details](modules/01-basics/advanced.en.md)
+
+## Fast-forward
+
+<!-- match: fast-forward -->
+
+Moving a branch forward without a merge commit. [Details](modules/02-branching-and-merging/basics.en.md)
+
+## Merge conflict
+
+<!-- match: conflict, conflicts, merge conflict -->
+
+Both sides changed the same place and Git cannot choose by itself. [Details](modules/02-branching-and-merging/advanced.en.md)
+
+## Remote
+
+<!-- match: remote repository, remotes -->
+
+A named address of another copy of the repository, usually `origin`. [Details](modules/03-remotes/basics.en.md)
+
+## Refspec
+
+<!-- match: refspec -->
+
+A rule saying which references are copied from where to where. [Details](modules/03-remotes/expert.en.md)

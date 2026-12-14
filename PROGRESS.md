@@ -1373,3 +1373,84 @@
 - [ ] 12-business-logic-and-races
 - [ ] 13-logging-and-errors
 - [ ] 14-secure-sdlc
+
+## git
+
+### Часть 1. Основы
+
+- [ ] 01-basics
+- [ ] 02-branching-and-merging
+- [ ] 03-remotes
+- [ ] 04-undoing-changes
+- [ ] 05-exploring-history
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-rebase
+- [ ] 07-stash-and-worktrees
+- [ ] 08-workflows
+- [ ] 09-recovery-and-bisect
+- [ ] 10-hooks-and-attributes
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-internals
+- [ ] 12-rewriting-history
+- [ ] 13-large-repositories
+- [ ] 14-submodules-and-subtrees
+- [ ] 15-signing-and-security
+
+## observability
+
+### Часть 1. Основы
+
+- [ ] 01-fundamentals
+- [ ] 02-prometheus
+- [ ] 03-promql
+- [ ] 04-grafana
+- [ ] 05-logging
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-alerting
+- [ ] 07-distributed-tracing
+- [ ] 08-opentelemetry
+- [ ] 09-instrumenting-applications
+- [ ] 10-slo
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-collector
+- [ ] 12-kubernetes-monitoring
+- [ ] 13-scaling-and-cost
+- [ ] 14-profiling
+- [ ] 15-incident-response
+
+## unity
+
+### Часть 1. Основы
+
+- [ ] 01-editor-and-project
+- [ ] 02-gameobjects-and-components
+- [ ] 03-scripting-and-lifecycle
+- [ ] 04-physics
+- [ ] 05-input
+- [ ] 06-ui
+
+### Часть 2. Продвинутые темы
+
+- [ ] 07-data-and-architecture
+- [ ] 08-async
+- [ ] 09-animation-and-audio
+- [ ] 10-rendering
+- [ ] 11-assets-and-addressables
+- [ ] 12-testing
+
+### Часть 3. Темы для опытных
+
+- [ ] 13-performance
+- [ ] 14-dots
+- [ ] 15-shaders
+- [ ] 16-multiplayer
+- [ ] 17-build-and-ci
+- [ ] 18-coreclr-migration

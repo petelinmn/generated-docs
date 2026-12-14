@@ -24,6 +24,7 @@
 | [C# / .NET](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность |
 | [ASP.NET Core](tracks/aspnet-core/overview.ru.md) | хостинг, middleware, маршрутизация, Minimal API и MVC, аутентификация, кэширование, Kestrel, развёртывание |
 | [Blazor](tracks/blazor/overview.ru.md) | компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность |
+| [Unity](tracks/unity/overview.ru.md) | редактор, компоненты и скрипты на C#, физика, интерфейс, рендеринг, производительность, DOTS, сборка |
 
 ### Языки
 
@@ -60,10 +61,12 @@
 | Трек | О чём |
 |---|---|
 | [Linux](tracks/linux/overview.ru.md) | shell, права, процессы, bash-скрипты, systemd, сеть, диагностика |
+| [Git](tracks/git/overview.ru.md) | коммиты, ветки и слияния, удалённые репозитории, rebase, восстановление, внутреннее устройство |
 | [Docker](tracks/docker/overview.ru.md) | контейнеры, образы, Dockerfile, тома, сети, Compose, безопасность |
 | [Kubernetes](tracks/kubernetes/overview.ru.md) | контейнеры, workload-ы, сеть, Helm, безопасность, GitOps |
 | [CI/CD](tracks/cicd/overview.ru.md) | конвейеры, GitHub Actions, тесты и артефакты, секреты, релизы, стратегии развёртывания, GitOps, безопасность цепочки поставок |
 | [Облака](tracks/cloud/overview.ru.md) | Azure (с соответствиями AWS и GCP): идентичность, вычисления, хранилище, сети, базы, сообщения, IaC, надёжность и стоимость |
+| [Observability](tracks/observability/overview.ru.md) | метрики, логи и трассы: Prometheus, Grafana, Loki, OpenTelemetry, алертинг, SLO |
 
 ### Архитектура
 

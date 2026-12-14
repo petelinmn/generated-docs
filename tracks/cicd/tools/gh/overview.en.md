@@ -67,3 +67,4 @@ gh pr checks --watch
 - [15 · Supply chain](../../modules/15-supply-chain/overview.en.md)
 - [actionlint](../../tools/actionlint/overview.en.md)
 - [act](../../tools/act/overview.en.md)
+- [Git: remote repositories](../../../git/modules/03-remotes/overview.en.md)
