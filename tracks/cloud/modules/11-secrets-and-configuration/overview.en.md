@@ -67,3 +67,4 @@ builder.Configuration.AddAzureKeyVault(
 - [Secrets and environments in CI](../../../cicd/modules/06-secrets-and-environments/overview.en.md)
 - [Kubernetes config and secrets](../../../kubernetes/modules/07-config-and-secrets/overview.en.md)
 - [Cloud: security](../14-security/overview.en.md)
+- Application security: [Secrets and configuration](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)

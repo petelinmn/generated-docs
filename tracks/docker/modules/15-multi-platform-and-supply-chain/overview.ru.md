@@ -70,3 +70,4 @@ x86_64
 - Раньше: [02 · Образы и реестры](../02-images-and-registries/overview.ru.md), [07 · Multi-stage и BuildKit](../07-multi-stage-and-buildkit/overview.ru.md), [11 · Реестры и CI](../11-registries-and-ci/overview.ru.md), [13 · Безопасность](../13-security-deep-dive/overview.ru.md)
 - Рядом: [14 · Диагностика](../14-troubleshooting/overview.ru.md)
 - CI/CD: [15 · Цепочка поставок](../../../cicd/modules/15-supply-chain/overview.ru.md) — attestations, подпись cosign, SLSA
+- Безопасность приложений: [Зависимости и цепочка поставок](../../../application-security/modules/10-supply-chain/overview.ru.md)

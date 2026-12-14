@@ -92,3 +92,4 @@ ok      learn    0.453s
 - [Производительность и профилирование Go](../17-performance-and-profiling/overview.ru.md)
 - [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)
 - [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)
+- Безопасность приложений: [Безопасная разработка](../../../application-security/modules/14-secure-sdlc/overview.ru.md)

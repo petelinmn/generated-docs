@@ -85,3 +85,4 @@ DB_PASSWORD=S3cr3t!
 - [Веб-приложение с БД](../../recipes/deploy-web-app-with-db/overview.ru.md)
 - [HTTPS через cert-manager](../../recipes/tls-with-cert-manager/overview.ru.md)
 - [Облака: секреты и конфигурация](../../../cloud/modules/11-secrets-and-configuration/overview.ru.md)
+- Безопасность приложений: [Секреты и конфигурация](../../../application-security/modules/09-secrets-and-configuration/overview.ru.md)

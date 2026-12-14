@@ -78,3 +78,4 @@ ERROR __main__: cannot connect to db
 - [06 · Исключения и контекстные менеджеры](../../modules/06-exceptions-and-context-managers/overview.ru.md)
 - [Рецепт: управление конфигурацией](../config-management/overview.ru.md)
 - Аналоги: [C#: Serilog](../../../csharp/libraries/serilog/overview.ru.md)
+- Безопасность приложений: [Логи и обработка ошибок](../../../application-security/modules/13-logging-and-errors/overview.ru.md)

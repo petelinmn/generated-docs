@@ -81,3 +81,4 @@ debug=True workers=8 database_url='sqlite:///app.db'
 - Аналоги: [C#: Options pattern в DI и конфигурации](../../../csharp/modules/13-di-config-logging/overview.ru.md)
 - [Рецепт: аутентификация в FastAPI](../fastapi-auth/overview.ru.md) — ключи и секреты
 Аналог в JavaScript: [Конфигурация из окружения](../../../javascript/recipes/config-from-env/overview.ru.md)
+- Безопасность приложений: [Секреты и конфигурация](../../../application-security/modules/09-secrets-and-configuration/overview.ru.md)

@@ -69,3 +69,4 @@ updated: 2026-12-07
 - Дальше: [16 · Self-hosted раннеры](../16-self-hosted-runners/overview.ru.md)
 - [pre-commit](../../tools/pre-commit/overview.ru.md)
 - [Образ Docker в GHCR](../../recipes/docker-image-to-ghcr/overview.ru.md)
+- Безопасность приложений: [Зависимости и цепочка поставок](../../../application-security/modules/10-supply-chain/overview.ru.md)

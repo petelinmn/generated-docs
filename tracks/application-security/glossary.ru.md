@@ -202,3 +202,69 @@ Server-side template injection: ввод пользователя выполня
 <!-- match: =XXE -->
 
 Внешняя сущность XML, читающая файл или адрес при разборе документа. [Подробнее](modules/08-deserialization-and-xml/basics.ru.md)
+
+## Управляемая идентичность
+
+<!-- match: управляемая идентичность, управляемые идентичности, управляемой идентичности, управляемые идентификаторы -->
+
+Выдаваемая облаком учётная запись приложения: временные токены без хранения секретов. [Подробнее](modules/09-secrets-and-configuration/basics.ru.md)
+
+## HSTS
+
+<!-- match: =HSTS -->
+
+Заголовок, велящий браузеру обращаться к сайту только по HTTPS. [Подробнее](modules/09-secrets-and-configuration/basics.ru.md)
+
+## SBOM
+
+<!-- match: =SBOM -->
+
+Перечень компонентов и версий, из которых собрано приложение. [Подробнее](modules/10-supply-chain/basics.ru.md)
+
+## Dependency confusion
+
+<!-- match: dependency confusion -->
+
+Сборка берёт из публичного реестра пакет с именем внутреннего. [Подробнее](modules/10-supply-chain/basics.ru.md)
+
+## Typosquatting
+
+<!-- match: typosquatting -->
+
+Вредоносный пакет с именем, похожим на популярный. [Подробнее](modules/10-supply-chain/basics.ru.md)
+
+## BOLA
+
+<!-- match: =BOLA -->
+
+Доступ к чужому объекту через API из-за отсутствия проверки прав на объект. [Подробнее](modules/11-api-security/basics.ru.md)
+
+## TOCTOU
+
+<!-- match: =TOCTOU -->
+
+Состояние меняется между его проверкой и использованием. [Подробнее](modules/12-business-logic-and-races/basics.ru.md)
+
+## Ключ идемпотентности
+
+<!-- match: ключ идемпотентности, ключа идемпотентности, ключом идемпотентности -->
+
+Идентификатор операции, по которому повторный запрос не выполняется заново. [Подробнее](modules/12-business-logic-and-races/basics.ru.md)
+
+## SAST и DAST
+
+<!-- match: =SAST, =DAST -->
+
+SAST анализирует исходный код, DAST проверяет работающее приложение снаружи. [Подробнее](modules/14-secure-sdlc/basics.ru.md)
+
+## Fuzzing
+
+<!-- match: fuzzing -->
+
+Подача множества случайных входных данных в поиске сбоев. [Подробнее](modules/14-secure-sdlc/basics.ru.md)
+
+## ASVS
+
+<!-- match: =ASVS -->
+
+Стандарт OWASP с проверяемыми требованиями безопасности приложения. [Подробнее](modules/14-secure-sdlc/basics.ru.md)

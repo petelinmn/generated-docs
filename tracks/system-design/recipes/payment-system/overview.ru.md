@@ -58,3 +58,4 @@ ledger.Transfer("t1", "ann", "shop", 300);
 
 - Пререквизиты: [распределённые транзакции](../../modules/10-distributed-transactions/overview.ru.md)
 - Рядом: [бронирование билетов](../ticket-booking/overview.ru.md), [файловое хранилище](../file-storage/overview.ru.md)
+- Безопасность приложений: [Бизнес-логика и гонки](../../../application-security/modules/12-business-logic-and-races/overview.ru.md)

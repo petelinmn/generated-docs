@@ -97,3 +97,4 @@ jobs:
 - [pre-commit](../../tools/pre-commit/overview.ru.md)
 - [CI для .NET-приложения](../../recipes/ci-for-dotnet-app/overview.ru.md)
 - [CI для Python-проекта](../../recipes/ci-for-python-app/overview.ru.md)
+- Безопасность приложений: [Безопасная разработка](../../../application-security/modules/14-secure-sdlc/overview.ru.md)

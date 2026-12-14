@@ -67,3 +67,4 @@ trivy config ./k8s
 - [kubeconform](../kubeconform/overview.ru.md)
 - [Docker: минимальный образ](../../../docker/recipes/minimal-image/overview.ru.md)
 - [CI/CD: контроль качества](../../../cicd/modules/09-quality-gates/overview.ru.md)
+- Безопасность приложений: [Зависимости и цепочка поставок](../../../application-security/modules/10-supply-chain/overview.ru.md)

@@ -58,3 +58,4 @@ ledger.Transfer("t1", "ann", "shop", 300);
 
 - Prerequisites: [distributed transactions](../../modules/10-distributed-transactions/overview.en.md)
 - Alongside: [ticket booking](../ticket-booking/overview.en.md), [file storage](../file-storage/overview.en.md)
+- Application security: [Business logic and races](../../../application-security/modules/12-business-logic-and-races/overview.en.md)

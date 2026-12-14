@@ -85,3 +85,4 @@ DB_PASSWORD=S3cr3t!
 - [A web application with a database](../../recipes/deploy-web-app-with-db/overview.en.md)
 - [HTTPS with cert-manager](../../recipes/tls-with-cert-manager/overview.en.md)
 - [Cloud: secrets and configuration](../../../cloud/modules/11-secrets-and-configuration/overview.en.md)
+- Application security: [Secrets and configuration](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)

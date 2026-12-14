@@ -69,3 +69,4 @@ With `id-token: write` and `attestations: write` permissions this creates signed
 - Next: [16 · Self-hosted runners](../16-self-hosted-runners/overview.en.md)
 - [pre-commit](../../tools/pre-commit/overview.en.md)
 - [Docker image to GHCR](../../recipes/docker-image-to-ghcr/overview.en.md)
+- Application security: [Dependencies and supply chain](../../../application-security/modules/10-supply-chain/overview.en.md)

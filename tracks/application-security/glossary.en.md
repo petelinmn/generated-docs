@@ -202,3 +202,69 @@ Restoring objects from bytes or text; dangerous when the data chooses the type. 
 <!-- match: =XXE -->
 
 An external XML entity that reads a file or an address while the document is parsed. [More](modules/08-deserialization-and-xml/basics.en.md)
+
+## Managed identity
+
+<!-- match: managed identity, managed identities -->
+
+An identity the cloud gives to an application: temporary tokens with no secrets to store. [More](modules/09-secrets-and-configuration/basics.en.md)
+
+## HSTS
+
+<!-- match: =HSTS -->
+
+A header telling the browser to reach the site over HTTPS only. [More](modules/09-secrets-and-configuration/basics.en.md)
+
+## SBOM
+
+<!-- match: =SBOM -->
+
+The list of components and versions an application is built from. [More](modules/10-supply-chain/basics.en.md)
+
+## Dependency confusion
+
+<!-- match: dependency confusion -->
+
+A build takes from a public registry a package named like an internal one. [More](modules/10-supply-chain/basics.en.md)
+
+## Typosquatting
+
+<!-- match: typosquatting -->
+
+A malicious package with a name resembling a popular one. [More](modules/10-supply-chain/basics.en.md)
+
+## BOLA
+
+<!-- match: =BOLA -->
+
+Access to someone else's object through an API because object permissions are not checked. [More](modules/11-api-security/basics.en.md)
+
+## TOCTOU
+
+<!-- match: =TOCTOU -->
+
+The state changes between its check and its use. [More](modules/12-business-logic-and-races/basics.en.md)
+
+## Idempotency key
+
+<!-- match: idempotency key -->
+
+An operation identifier by which a repeated request is not executed again. [More](modules/12-business-logic-and-races/basics.en.md)
+
+## SAST and DAST
+
+<!-- match: =SAST, =DAST -->
+
+SAST analyses source code, DAST tests a running application from outside. [More](modules/14-secure-sdlc/basics.en.md)
+
+## Fuzzing
+
+<!-- match: fuzzing -->
+
+Feeding many random inputs in search of failures. [More](modules/14-secure-sdlc/basics.en.md)
+
+## ASVS
+
+<!-- match: =ASVS -->
+
+The OWASP standard of verifiable application security requirements. [More](modules/14-secure-sdlc/basics.en.md)

@@ -97,3 +97,4 @@ Details are in the [basic theory](basics.en.md).
 - [pre-commit](../../tools/pre-commit/overview.en.md)
 - [CI for a .NET application](../../recipes/ci-for-dotnet-app/overview.en.md)
 - [CI for a Python project](../../recipes/ci-for-python-app/overview.en.md)
+- Application security: [Secure development](../../../application-security/modules/14-secure-sdlc/overview.en.md)
