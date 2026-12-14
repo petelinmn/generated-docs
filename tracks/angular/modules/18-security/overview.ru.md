@@ -77,3 +77,4 @@ WARNING: sanitizing HTML stripped some content, see https://angular.dev/best-pra
 - [08 · HTTP](../../modules/08-http/overview.ru.md)
 - [16 · SSR и гидратация](../../modules/16-ssr-and-hydration/overview.ru.md)
 - [Безопасность в JavaScript](../../../javascript/modules/20-security/overview.ru.md)
+- Безопасность приложений: [Межсайтовый скриптинг](../../../application-security/modules/03-xss/overview.ru.md)

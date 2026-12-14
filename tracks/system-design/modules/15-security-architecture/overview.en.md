@@ -67,3 +67,4 @@ public static bool CanRead(User user, Document document) =>
 - The basics under these decisions: [cryptography and threat model](../../../cryptography/modules/01-crypto-basics/overview.en.md)
 - How to store passwords: [Argon2id and salt](../../../cryptography/modules/04-password-storage/overview.en.md)
 - Protecting connections: [TLS in practice](../../../cryptography/modules/09-tls/overview.en.md)
+- Application security: [Security basics and threat modelling](../../../application-security/modules/01-security-basics/overview.en.md)

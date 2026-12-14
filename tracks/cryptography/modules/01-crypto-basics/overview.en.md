@@ -73,3 +73,4 @@ b'secret'
 - Next: [02 · Hash functions and message authentication](../02-hashes-and-mac/overview.en.md)
 - Security in architecture: [system design](../../../system-design/modules/15-security-architecture/overview.en.md)
 - Application security: [JavaScript](../../../javascript/modules/20-security/overview.en.md), [Linux](../../../linux/modules/16-security/overview.en.md)
+- Application security: [Security basics and threat modelling](../../../application-security/modules/01-security-basics/overview.en.md)

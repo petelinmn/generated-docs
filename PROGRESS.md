@@ -1299,3 +1299,28 @@
 - [ ] 11-attacks-and-pitfalls
 - [ ] 12-post-quantum
 - [ ] 13-protocols
+
+## application-security
+
+### Часть 1. Основы
+
+- [ ] 01-security-basics
+- [ ] 02-injection
+- [ ] 03-xss
+- [ ] 04-cross-site-requests
+- [ ] 05-access-control
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-ssrf
+- [ ] 07-files-and-paths
+- [ ] 08-deserialization-and-xml
+- [ ] 09-secrets-and-configuration
+- [ ] 10-supply-chain
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-api-security
+- [ ] 12-business-logic-and-races
+- [ ] 13-logging-and-errors
+- [ ] 14-secure-sdlc

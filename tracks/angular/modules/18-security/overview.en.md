@@ -77,3 +77,4 @@ WARNING: sanitizing HTML stripped some content, see https://angular.dev/best-pra
 - [08 · HTTP](../../modules/08-http/overview.en.md)
 - [16 · SSR and hydration](../../modules/16-ssr-and-hydration/overview.en.md)
 - [Security in JavaScript](../../../javascript/modules/20-security/overview.en.md)
+- Application security: [Cross-site scripting](../../../application-security/modules/03-xss/overview.en.md)

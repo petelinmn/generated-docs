@@ -64,3 +64,4 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 - [MSSQL: безопасность](../../../mssql/modules/13-security/overview.ru.md)
 - Теория шифрования: [симметричное шифрование](../../../cryptography/modules/03-symmetric-encryption/overview.ru.md)
 - Доступ и эксплуатация в ClickHouse: [Эксплуатация и безопасность](../../../clickhouse/modules/12-operations-and-security/overview.ru.md)
+- Безопасность приложений: [Инъекции](../../../application-security/modules/02-injection/overview.ru.md)

@@ -55,3 +55,4 @@ GRANT SELECT ON SCHEMA::sales TO reader;
 - Пререквизиты: [основы](../01-mssql-basics/overview.ru.md)
 - Дальше: [эксплуатация](../14-operations/overview.ru.md)
 - Аналог: [PostgreSQL: безопасность](../../../postgresql/modules/13-security/overview.ru.md)
+- Безопасность приложений: [Инъекции](../../../application-security/modules/02-injection/overview.ru.md)

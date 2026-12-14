@@ -55,3 +55,4 @@ GRANT SELECT ON SCHEMA::sales TO reader;
 - Prerequisites: [basics](../01-mssql-basics/overview.en.md)
 - Next: [operations](../14-operations/overview.en.md)
 - Counterpart: [PostgreSQL: security](../../../postgresql/modules/13-security/overview.en.md)
+- Application security: [Injection](../../../application-security/modules/02-injection/overview.en.md)

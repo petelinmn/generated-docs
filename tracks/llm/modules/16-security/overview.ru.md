@@ -88,3 +88,4 @@ LEAK: sk-demo-123
 - Аналог: [Claude: безопасность](../../../claude/modules/16-security/overview.ru.md)
 - [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
 - [Рецепт: свой MCP-сервер](../../recipes/mcp-server/overview.ru.md)
+- Безопасность приложений: [Основы безопасности и модель угроз](../../../application-security/modules/01-security-basics/overview.ru.md), [Инъекции](../../../application-security/modules/02-injection/overview.ru.md)

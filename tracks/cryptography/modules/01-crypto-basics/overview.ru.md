@@ -73,3 +73,4 @@ b'secret'
 - Дальше: [02 · Хеш-функции и коды аутентичности](../02-hashes-and-mac/overview.ru.md)
 - Безопасность в архитектуре: [system design](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - Безопасность приложений: [JavaScript](../../../javascript/modules/20-security/overview.ru.md), [Linux](../../../linux/modules/16-security/overview.ru.md)
+- Безопасность приложений: [Основы безопасности и модель угроз](../../../application-security/modules/01-security-basics/overview.ru.md)
