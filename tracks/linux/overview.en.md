@@ -72,6 +72,9 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [fzf](tools/fzf/overview.en.md) — fuzzy search over files and history
 - [ripgrep](tools/ripgrep/overview.en.md) — fast code search
 - [jq](tools/jq/overview.en.md) — JSON processing in the terminal
+- [nginx](tools/nginx/overview.en.md) — web server, reverse proxy, load balancer and cache
+- [Ansible](tools/ansible/overview.en.md) — server configuration from a YAML description
+- [curl](tools/curl/overview.en.md) — HTTP requests from the command line
 
 ## Recipes
 

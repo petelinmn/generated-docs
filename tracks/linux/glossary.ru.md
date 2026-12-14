@@ -299,3 +299,36 @@ updated: 2026-12-09
 <!-- match: reverse proxy, обратный прокси, обратного прокси -->
 
 Сервер, принимающий запросы клиентов и передающий их приложениям за собой. [Подробнее](recipes/nginx-reverse-proxy/basics.ru.md)
+
+## Upstream
+
+<!-- match: upstream -->
+<!-- in: tools/nginx, recipes/nginx-reverse-proxy -->
+
+Группа серверов приложения, которым nginx передаёт запросы. [Подробнее](tools/nginx/advanced.ru.md)
+
+## Идемпотентность
+
+<!-- match: идемпотентность, идемпотентности, идемпотентностью, идемпотентен, идемпотентна, идемпотентные, идемпотентны -->
+
+Свойство операции: повторное выполнение не меняет результат. [Подробнее](tools/ansible/basics.ru.md)
+
+## Playbook
+
+<!-- match: playbook -->
+
+YAML-файл Ansible со списком задач для групп хостов. [Подробнее](tools/ansible/basics.ru.md)
+
+## Inventory
+
+<!-- match: inventory -->
+<!-- in: tools/ansible -->
+
+Список управляемых хостов и их групп. [Подробнее](tools/ansible/basics.ru.md)
+
+## Handler
+
+<!-- match: handler, handlers -->
+<!-- in: tools/ansible -->
+
+Задача Ansible, которая выполняется в конце play и только после изменения. [Подробнее](tools/ansible/basics.ru.md)

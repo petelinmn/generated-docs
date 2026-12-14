@@ -65,3 +65,4 @@ $ jq '[.orders[].items[] | .qty * .price] | add' orders.json
 
 - [05 · Text processing](../../modules/05-text-processing/overview.en.md)
 - [09 · Bash scripting](../../modules/09-bash-scripting/overview.en.md)
+- [curl](../curl/overview.en.md)

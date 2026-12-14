@@ -417,6 +417,9 @@
 - [ ] tools/fzf
 - [ ] tools/ripgrep
 - [ ] tools/jq
+- [ ] tools/nginx
+- [ ] tools/ansible
+- [ ] tools/curl
 
 ### Рецепты
 

@@ -73,3 +73,4 @@ server
 - [16 · Безопасность](../../modules/16-security/overview.ru.md)
 - [Инструмент: tmux](../../tools/tmux/overview.ru.md)
 - [Рецепт: hardening SSH](../../recipes/ssh-hardening/overview.ru.md)
+- [Инструмент: Ansible](../../tools/ansible/overview.ru.md)

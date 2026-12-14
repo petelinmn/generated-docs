@@ -299,3 +299,36 @@ Code loaded into the running kernel, such as a driver. [More](modules/18-boot-an
 <!-- match: reverse proxy, обратный прокси, обратного прокси -->
 
 A server that accepts client requests and forwards them to the applications behind it. [More](recipes/nginx-reverse-proxy/basics.en.md)
+
+## Upstream
+
+<!-- match: upstream -->
+<!-- in: tools/nginx, recipes/nginx-reverse-proxy -->
+
+A group of application servers that nginx passes requests to. [More](tools/nginx/advanced.en.md)
+
+## Idempotency
+
+<!-- match: idempotency, idempotent -->
+
+A property of an operation: repeating it does not change the result. [More](tools/ansible/basics.en.md)
+
+## Playbook
+
+<!-- match: playbook, playbooks -->
+
+An Ansible YAML file with tasks for groups of hosts. [More](tools/ansible/basics.en.md)
+
+## Inventory
+
+<!-- match: inventory -->
+<!-- in: tools/ansible -->
+
+The list of managed hosts and their groups. [More](tools/ansible/basics.en.md)
+
+## Handler
+
+<!-- match: handler, handlers -->
+<!-- in: tools/ansible -->
+
+An Ansible task that runs at the end of a play and only after a change. [More](tools/ansible/basics.en.md)

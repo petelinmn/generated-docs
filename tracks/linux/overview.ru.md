@@ -72,6 +72,9 @@ Linux — ядро операционной системы с открытым �
 - [fzf](tools/fzf/overview.ru.md) — нечёткий поиск по файлам и истории
 - [ripgrep](tools/ripgrep/overview.ru.md) — быстрый поиск по коду
 - [jq](tools/jq/overview.ru.md) — обработка JSON в терминале
+- [nginx](tools/nginx/overview.ru.md) — веб-сервер, reverse proxy, балансировщик и кэш
+- [Ansible](tools/ansible/overview.ru.md) — настройка серверов по описанию в YAML
+- [curl](tools/curl/overview.ru.md) — HTTP-запросы из командной строки
 
 ## Рецепты
 

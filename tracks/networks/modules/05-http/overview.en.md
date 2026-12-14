@@ -70,3 +70,4 @@ The request and response are shown without the service headers `Date` and `Serve
 - In other tracks: [Python](../../../python/overview.en.md), [system design](../../../system-design/overview.en.md), [cryptography](../../../cryptography/overview.en.md)
 - An architectural style on top of HTTP: [REST](../../../software-design/modules/15-rest-architecture/overview.en.md)
 - Application security: [Cross-site requests](../../../application-security/modules/04-cross-site-requests/overview.en.md)
+- Tool: [curl](../../../linux/tools/curl/overview.en.md)

@@ -70,3 +70,4 @@ hello
 - В других треках: [Python](../../../python/overview.ru.md), [system design](../../../system-design/overview.ru.md), [криптография](../../../cryptography/overview.ru.md)
 - Архитектурный стиль поверх HTTP: [REST](../../../software-design/modules/15-rest-architecture/overview.ru.md)
 - Безопасность приложений: [Межсайтовые запросы](../../../application-security/modules/04-cross-site-requests/overview.ru.md)
+- Инструмент: [curl](../../../linux/tools/curl/overview.ru.md)

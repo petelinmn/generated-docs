@@ -65,3 +65,4 @@ $ az deployment group create  --resource-group learn --template-file main.bicep
 - [Helm в Kubernetes](../../../kubernetes/modules/13-helm/overview.ru.md)
 - [Облака: управление и стандарты](../16-governance/overview.ru.md)
 - [Облака: мультиоблако и миграция](../17-multicloud-and-migration/overview.ru.md)
+- Настройка внутри машин: [Ansible](../../../linux/tools/ansible/overview.ru.md)

@@ -77,3 +77,5 @@ hello-app started, GREETING=hi
 - [18 · Загрузка и ядро](../../modules/18-boot-and-kernel/overview.ru.md)
 - [Рецепт: systemd-сервис для приложения](../../recipes/systemd-service-for-app/overview.ru.md)
 - [Рецепт: Nginx как reverse proxy](../../recipes/nginx-reverse-proxy/overview.ru.md)
+- [Инструмент: nginx](../../tools/nginx/overview.ru.md)
+- [Инструмент: Ansible](../../tools/ansible/overview.ru.md)

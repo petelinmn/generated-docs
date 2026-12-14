@@ -77,3 +77,5 @@ Details are in the [basic theory](basics.en.md).
 - [18 · Boot and kernel](../../modules/18-boot-and-kernel/overview.en.md)
 - [Recipe: a systemd service for an application](../../recipes/systemd-service-for-app/overview.en.md)
 - [Recipe: Nginx as a reverse proxy](../../recipes/nginx-reverse-proxy/overview.en.md)
+- [Tool: nginx](../../tools/nginx/overview.en.md)
+- [Tool: Ansible](../../tools/ansible/overview.en.md)

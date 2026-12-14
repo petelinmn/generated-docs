@@ -73,3 +73,4 @@ Details are in the [basic theory](basics.en.md).
 - [16 · Security](../../modules/16-security/overview.en.md)
 - [Tool: tmux](../../tools/tmux/overview.en.md)
 - [Recipe: SSH hardening](../../recipes/ssh-hardening/overview.en.md)
+- [Tool: Ansible](../../tools/ansible/overview.en.md)

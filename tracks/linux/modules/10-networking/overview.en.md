@@ -71,3 +71,5 @@ Details are in the [basic theory](basics.en.md).
 - Next: [11 · systemd](../11-systemd/overview.en.md), [12 · SSH](../12-ssh/overview.en.md)
 - [Recipe: Nginx as a reverse proxy](../../recipes/nginx-reverse-proxy/overview.en.md)
 - [Cloud: networking](../../../cloud/modules/05-networking/overview.en.md)
+- [Tool: curl](../../tools/curl/overview.en.md)
+- [Tool: nginx](../../tools/nginx/overview.en.md)

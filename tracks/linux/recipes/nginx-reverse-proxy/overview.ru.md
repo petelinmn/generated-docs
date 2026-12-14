@@ -84,3 +84,5 @@ $ curl -s -H 'Host: app.test' http://127.0.0.1/hello
 - [11 · systemd](../../modules/11-systemd/overview.ru.md)
 - [systemd-сервис для приложения](../../recipes/systemd-service-for-app/overview.ru.md)
 - [Kubernetes: Ingress и Gateway API](../../../kubernetes/modules/09-ingress-and-gateway-api/overview.ru.md)
+- [Инструмент: nginx](../../tools/nginx/overview.ru.md)
+- [Инструмент: curl](../../tools/curl/overview.ru.md)
