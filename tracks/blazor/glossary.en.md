@@ -172,3 +172,9 @@ A user in .NET: a set of claims about them. [Read more](modules/12-authenticatio
 <!-- match: ErrorBoundary, error boundary, error boundaries -->
 
 A component that shows fallback markup instead of a descendant that threw. [Read more](modules/13-error-handling-and-logging/basics.en.md)
+
+## bUnit
+
+<!-- match: bUnit -->
+
+A library that renders Blazor components in tests without a browser. [Read more](modules/14-testing-bunit/basics.en.md)

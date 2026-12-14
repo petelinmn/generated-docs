@@ -1,0 +1,28 @@
+@* Example: a component that calls JavaScript through a module.
+   Module: blazor/14-testing-bunit (advanced) *@
+
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<button @onclick="CopyAsync">@label</button>
+
+@code {
+    [Parameter, EditorRequired] public string Url { get; set; } = "";
+
+    private IJSObjectReference? module;
+    private string label = "Copy";
+
+    private async Task CopyAsync()
+    {
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./clipboard.js");
+        label = await module.InvokeAsync<bool>("copy", Url) ? "Copied" : "Failed";
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module is not null)
+        {
+            await module.DisposeAsync();
+        }
+    }
+}

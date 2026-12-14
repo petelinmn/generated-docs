@@ -172,3 +172,9 @@ updated: 2026-12-14
 <!-- match: ErrorBoundary, error boundary, граница ошибок, границы ошибок, границу ошибок, границей ошибок -->
 
 Компонент, который показывает запасную разметку вместо потомка, бросившего исключение. [Подробнее](modules/13-error-handling-and-logging/basics.ru.md)
+
+## bUnit
+
+<!-- match: bUnit -->
+
+Библиотека, которая рендерит компоненты Blazor в тестах без браузера. [Подробнее](modules/14-testing-bunit/basics.ru.md)

@@ -80,3 +80,4 @@ public class CalculatorTests
 - Python analogue: [Testing with pytest](../../../python/modules/12-testing-pytest/overview.en.md)
 - [Testing in Go](../../../golang/modules/07-testing/overview.en.md)
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
+- [Testing Blazor components](../../../blazor/modules/14-testing-bunit/overview.en.md)

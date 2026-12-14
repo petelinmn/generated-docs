@@ -1,0 +1,46 @@
+@* Example: loading, empty, error and data states.
+   Module: blazor/14-testing-bunit (advanced) *@
+
+@inject IProductApi Api
+@inject NavigationManager Navigation
+
+@if (error is not null)
+{
+    <p class="error">@error</p>
+}
+else if (products is null)
+{
+    <p class="loading">Loading…</p>
+}
+else if (products.Count == 0)
+{
+    <p class="empty">Nothing found</p>
+}
+else
+{
+    <ul>
+        @foreach (var product in products)
+        {
+            <li @key="product.Id"><button @onclick="() => Open(product)">@product.Name</button></li>
+        }
+    </ul>
+}
+
+@code {
+    private IReadOnlyList<Product>? products;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            products = await Api.GetAsync();
+        }
+        catch (HttpRequestException)
+        {
+            error = "The catalogue is unavailable";
+        }
+    }
+
+    private void Open(Product product) => Navigation.NavigateTo($"products/{product.Id}");
+}

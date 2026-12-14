@@ -1,0 +1,7 @@
+@* Example: different markup for different users.
+   Module: blazor/14-testing-bunit (advanced) *@
+
+<AuthorizeView Roles="admin">
+    <Authorized><button>Delete all</button></Authorized>
+    <NotAuthorized><p>Read only</p></NotAuthorized>
+</AuthorizeView>

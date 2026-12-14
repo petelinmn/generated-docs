@@ -63,4 +63,5 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [05 · Жизненный цикл](../05-lifecycle/overview.ru.md), [08 · Режимы рендеринга](../08-render-modes/overview.ru.md)
+- Дальше: [14 · Тестирование](../14-testing-bunit/overview.ru.md)
 - [Исключения в C#](../../../csharp/modules/08-exceptions/overview.ru.md)

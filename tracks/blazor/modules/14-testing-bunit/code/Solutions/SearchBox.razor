@@ -1,0 +1,31 @@
+@* Solution: component for exercise 2.
+   Module: blazor/14-testing-bunit (exercises) *@
+
+@implements IDisposable
+@inject TimeProvider Time
+
+<input @oninput="OnInput" />
+
+@code {
+    [Parameter] public EventCallback<string> Search { get; set; }
+
+    private CancellationTokenSource? pending;
+
+    private async Task OnInput(ChangeEventArgs e)
+    {
+        pending?.Cancel();
+        pending = new CancellationTokenSource();
+        var token = pending.Token;
+        try
+        {
+            await Task.Delay(TimeSpan.FromMilliseconds(300), Time, token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        await Search.InvokeAsync(e.Value?.ToString() ?? "");
+    }
+
+    public void Dispose() => pending?.Cancel();
+}

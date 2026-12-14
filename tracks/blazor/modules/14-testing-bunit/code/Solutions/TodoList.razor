@@ -1,0 +1,22 @@
+@* Solution: component for exercise 1.
+   Module: blazor/14-testing-bunit (exercises) *@
+
+<input @bind="text" />
+<button @onclick="Add" disabled="@string.IsNullOrWhiteSpace(text)">add</button>
+<ul>
+    @foreach (var item in items)
+    {
+        <li>@item</li>
+    }
+</ul>
+
+@code {
+    private readonly List<string> items = [];
+    private string text = "";
+
+    private void Add()
+    {
+        items.Add(text.Trim());
+        text = "";
+    }
+}

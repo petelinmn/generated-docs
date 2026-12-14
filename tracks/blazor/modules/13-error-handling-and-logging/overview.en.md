@@ -63,4 +63,5 @@ In Blazor Server an unhandled exception in a component terminates the circuit: t
 ## Related materials
 
 - Prerequisites: [05 · Component lifecycle](../05-lifecycle/overview.en.md), [08 · Render modes](../08-render-modes/overview.en.md)
+- Next: [14 · Testing](../14-testing-bunit/overview.en.md)
 - [Exceptions in C#](../../../csharp/modules/08-exceptions/overview.en.md)

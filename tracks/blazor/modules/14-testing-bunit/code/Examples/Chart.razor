@@ -1,0 +1,18 @@
+@* Example: stands for a third-party component.
+   Module: blazor/14-testing-bunit (advanced) *@
+
+@inject IJSRuntime JS
+
+<canvas></canvas>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("chart.draw", Title);
+        }
+    }
+}
