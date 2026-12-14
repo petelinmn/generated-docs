@@ -85,6 +85,9 @@
 - [ ] code-review/07-order-export
 - [ ] code-review/08-notification-retry
 - [ ] code-review/09-order-search
+- [ ] code-review/10-email-queue
+- [ ] code-review/11-profile-cache
+- [ ] code-review/12-message-reader
 
 ## aspnet-core
 

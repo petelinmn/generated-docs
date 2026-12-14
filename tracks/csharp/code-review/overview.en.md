@@ -45,6 +45,9 @@ Code review practice: you get a change from a pull request with its requirements
 | [08 · Sending notifications with retries](08-notification-retry.en.md) | 🟡 | 2 |
 | [09 · Searching orders by number](09-order-search.en.md) | 🟡 | 2 |
 | [03 · Seat reservation with payment](03-seat-reservation.en.md) | 🔴 | 3 |
+| [10 · Sending email in the background](10-email-queue.en.md) | 🔴 | 3 |
+| [11 · Cache of user profiles](11-profile-cache.en.md) | 🔴 | 3 |
+| [12 · Reading messages from a stream](12-message-reader.en.md) | 🔴 | 3 |
 
 The original and the fixed code with tests are in [code/](code/). Do not look there before the walkthrough.
 
