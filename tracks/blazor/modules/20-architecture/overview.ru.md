@@ -62,3 +62,4 @@ public interface IOrderSource
 
 - Пререквизиты: [09 · DI и состояние](../09-dependency-injection-and-state/overview.ru.md), [14 · Тестирование](../14-testing-bunit/overview.ru.md)
 - [C#: архитектура](../../../csharp/modules/21-architecture/overview.ru.md)
+- [Проект: доска задач](../../projects/task-board/overview.ru.md)

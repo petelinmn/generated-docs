@@ -238,3 +238,39 @@ updated: 2026-12-14
 <!-- match: MudBlazor -->
 
 Сторонняя библиотека компонентов Blazor в стиле Material Design. [Подробнее](libraries/mudblazor/basics.ru.md)
+
+## Debounce
+
+<!-- match: debounce -->
+
+Откладывание действия до паузы во вводе: повторное событие отменяет предыдущее ожидание. [Подробнее](recipes/data-grid-virtualization/advanced.ru.md)
+
+## Seek-пагинация
+
+<!-- match: Seek-пагинация, Seek-пагинацией, Seek-пагинацию, keyset -->
+
+Выборка следующей порции после последнего увиденного ключа вместо пропуска `OFFSET` строк. [Подробнее](recipes/data-grid-virtualization/expert.ru.md)
+
+## SignInManager
+
+<!-- match: SignInManager -->
+
+Сервис ASP.NET Core Identity, выполняющий вход и выход: проверяет пароль и выдаёт cookie. [Подробнее](recipes/identity-auth/basics.ru.md)
+
+## Метка безопасности (security stamp)
+
+<!-- match: метка безопасности, метку безопасности, метки безопасности, security stamp, SecurityStamp -->
+
+Значение пользователя, копия которого лежит в cookie; после его смены старые входы перестают действовать при очередной проверке. [Подробнее](recipes/identity-auth/advanced.ru.md)
+
+## BackgroundService
+
+<!-- match: BackgroundService -->
+
+Базовый класс фоновой задачи, которая живёт вместе с приложением. [Подробнее](recipes/realtime-dashboard/basics.ru.md)
+
+## `Channel<T>`
+
+<!-- match: =Channel -->
+
+Очередь для передачи значений между производителем и потребителем; может быть ограниченной по размеру. [Подробнее](recipes/realtime-dashboard/advanced.ru.md)

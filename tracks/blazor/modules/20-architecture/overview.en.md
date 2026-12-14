@@ -62,3 +62,4 @@ The server implements it with a database, a WebAssembly client with an API.
 
 - Prerequisites: [09 · DI and state](../09-dependency-injection-and-state/overview.en.md), [14 · Testing](../14-testing-bunit/overview.en.md)
 - [C#: architecture](../../../csharp/modules/21-architecture/overview.en.md)
+- [Project: a task board](../../projects/task-board/overview.en.md)

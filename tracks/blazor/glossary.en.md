@@ -238,3 +238,39 @@ A data table component for Blazor from the ASP.NET Core team. [Read more](librar
 <!-- match: MudBlazor -->
 
 A third-party Blazor component library in the Material Design style. [Read more](libraries/mudblazor/basics.en.md)
+
+## Debounce
+
+<!-- match: debounce -->
+
+Delaying an action until the input pauses: a new event cancels the previous wait. [Read more](recipes/data-grid-virtualization/advanced.en.md)
+
+## Seek pagination
+
+<!-- match: Seek pagination, keyset -->
+
+Selecting the next portion after the last seen key instead of skipping `OFFSET` rows. [Read more](recipes/data-grid-virtualization/expert.en.md)
+
+## SignInManager
+
+<!-- match: SignInManager -->
+
+The ASP.NET Core Identity service that signs users in and out: it checks the password and issues the cookie. [Read more](recipes/identity-auth/basics.en.md)
+
+## Security stamp
+
+<!-- match: security stamp, SecurityStamp -->
+
+A value of the user whose copy lies in the cookie; after it changes, old sign-ins stop working at the next check. [Read more](recipes/identity-auth/advanced.en.md)
+
+## BackgroundService
+
+<!-- match: BackgroundService -->
+
+The base class for a background task that lives as long as the application. [Read more](recipes/realtime-dashboard/basics.en.md)
+
+## `Channel<T>`
+
+<!-- match: =Channel -->
+
+A queue that passes values between a producer and a consumer; it can be bounded in size. [Read more](recipes/realtime-dashboard/advanced.en.md)
