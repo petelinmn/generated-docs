@@ -1,0 +1,22 @@
+@* Example: updating the UI from an external event with InvokeAsync.
+   Module: blazor/03-data-binding-and-events (expert) *@
+
+@implements IDisposable
+@inject Notifier Notifier
+
+<p id="last">@last</p>
+
+@code {
+    private string last = "";
+
+    protected override void OnInitialized() => Notifier.Message += OnMessage;
+
+    // InvokeAsync moves the call to the renderer's context; StateHasChanged requires it.
+    private void OnMessage(string text) => _ = InvokeAsync(() =>
+    {
+        last = text;
+        StateHasChanged();
+    });
+
+    public void Dispose() => Notifier.Message -= OnMessage;
+}

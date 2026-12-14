@@ -1,0 +1,18 @@
+@* Example: a first component - markup, a parameter and state changed by an event.
+   Module: blazor/01-first-app (basics)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+<h1>Hello, @Name!</h1>
+<p>Clicked @count times</p>
+<button @onclick="Increment">Click me</button>
+
+@code {
+    // A public property marked [Parameter] is set by the parent: <Ex01_Greeting Name="Ann" />
+    [Parameter]
+    public string Name { get; set; } = "Blazor";
+
+    private int count;
+
+    // After an event handler runs, Blazor re-renders the component by itself.
+    private void Increment() => count++;
+}

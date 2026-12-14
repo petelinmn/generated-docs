@@ -1,0 +1,30 @@
+@* Solution: exercise 4 - a button that cannot be pressed again while its action runs.
+   Module: blazor/03-data-binding-and-events (exercises) *@
+
+<button disabled="@busy" @onclick="Run">@(busy ? "Working..." : Text)</button>
+
+@code {
+    [Parameter] public string Text { get; set; } = "Go";
+    [Parameter, EditorRequired] public Func<Task> Action { get; set; } = default!;
+
+    private bool busy;
+
+    private async Task Run()
+    {
+        // The DOM is updated after a delay, so a second click can arrive before the button is disabled.
+        if (busy)
+        {
+            return;
+        }
+
+        busy = true;
+        try
+        {
+            await Action();
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+}

@@ -1,0 +1,9 @@
+@* Example: the same as Ex06_ParameterCopy, plus a parameter that changes.
+   Module: blazor/02-components-and-razor (expert) *@
+
+<button id="noted" @onclick="() => Start++">noted @Note: @Start</button>
+
+@code {
+    [Parameter] public int Start { get; set; }
+    [Parameter] public string Note { get; set; } = "";
+}

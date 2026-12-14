@@ -1,0 +1,17 @@
+@* Solution: exercise 2 - a search box that reports queries of at least MinLength characters.
+   Module: blazor/03-data-binding-and-events (exercises) *@
+
+<input @bind="query" @bind:event="oninput" @bind:after="Report" />
+
+@code {
+    [Parameter] public int MinLength { get; set; } = 3;
+    [Parameter] public EventCallback<string> OnSearch { get; set; }
+
+    private string query = "";
+
+    private Task Report()
+    {
+        var trimmed = query.Trim();
+        return trimmed.Length >= MinLength ? OnSearch.InvokeAsync(trimmed) : Task.CompletedTask;
+    }
+}

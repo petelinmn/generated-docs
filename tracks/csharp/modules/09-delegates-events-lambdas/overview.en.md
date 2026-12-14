@@ -81,3 +81,4 @@ c.Click();                                         // clicked
 - Python analogue: [Comprehensions and functional style](../../../python/modules/08-comprehensions-and-functional/overview.en.md)
 - Python analogue: [Decorators and closures](../../../python/modules/10-decorators-and-closures/overview.en.md)
 [TypeScript: functions](../../../typescript/modules/04-functions/overview.en.md)
+- Events in a UI: [Blazor: data binding and events](../../../blazor/modules/03-data-binding-and-events/overview.en.md)

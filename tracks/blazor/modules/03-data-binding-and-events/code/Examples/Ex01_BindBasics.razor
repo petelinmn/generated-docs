@@ -1,0 +1,16 @@
+@* Example: two-way binding, on change (the default) versus on every input.
+   Module: blazor/03-data-binding-and-events (basics) *@
+
+<input id="name" @bind="name" />
+<input id="live" @bind="live" @bind:event="oninput" />
+<input id="age" @bind="age" />
+<input id="agree" type="checkbox" @bind="agree" />
+
+<p id="out">name=@name; live=@live; age=@age; agree=@agree</p>
+
+@code {
+    private string name = "";
+    private string live = "";
+    private int age = 18;
+    private bool agree;
+}

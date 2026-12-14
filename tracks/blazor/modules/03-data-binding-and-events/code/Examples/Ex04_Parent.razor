@@ -1,0 +1,14 @@
+@* Example: the parent side of @bind-Value, and Action versus EventCallback.
+   Module: blazor/03-data-binding-and-events (advanced) *@
+
+<Ex04_NumberPicker @bind-Value="quantity" />
+<p id="total">total: @(quantity * 5)</p>
+
+<Ex04_Notify OnAction="() => actions++" OnCallback="() => callbacks++" />
+<p id="counts">actions=@actions callbacks=@callbacks</p>
+
+@code {
+    private int quantity = 1;
+    private int actions;
+    private int callbacks;
+}

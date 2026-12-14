@@ -113,6 +113,7 @@ C# — статически типизированный объектно-ори
 - [TypeScript](../typescript/overview.ru.md) — структурная типизация против номинальной
 - [LLM](../llm/overview.ru.md) — LLM-приложения на .NET через Microsoft.Extensions.AI
 - [PostgreSQL](../postgresql/overview.ru.md) — реляционная база для приложений и EF Core
+- [Blazor](../blazor/overview.ru.md) — веб-интерфейс на C#
 
 ## Источники
 

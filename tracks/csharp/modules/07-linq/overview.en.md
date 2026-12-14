@@ -82,3 +82,4 @@ record P(string Name, string Dept, int Age);
 - [Go generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)
 - [Rust closures and iterators](../../../rust/modules/10-closures-and-iterators/overview.en.md)
 - What is behind `OrderBy`: [sorting](../../../algorithms/modules/05-sorting/overview.en.md)
+- LINQ in markup: [Blazor: components and Razor](../../../blazor/modules/02-components-and-razor/overview.en.md)

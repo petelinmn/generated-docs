@@ -100,6 +100,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [React](../react/overview.en.md) — another approach to the same problems
 - [JavaScript](../javascript/overview.en.md) — what it all compiles to
 - [C#](../csharp/overview.en.md) — a common back end for Angular applications
+- [Blazor](../blazor/overview.en.md) — a component framework for .NET
 
 ## Sources
 

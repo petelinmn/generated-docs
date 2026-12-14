@@ -1,0 +1,11 @@
+@* Example: a parent whose re-render passes the same parameter to the child again.
+   Module: blazor/02-components-and-razor (advanced, expert) *@
+
+<button id="parent" @onclick="() => renders++">re-render parent (@renders)</button>
+@* The child gets a new value of Note, so Blazor sets all its parameters again. *@
+<Ex06_ParameterCopy Start="10" @key="1" />
+<Ex06_ParameterCopyWithNote Start="10" Note="@renders.ToString()" />
+
+@code {
+    private int renders;
+}

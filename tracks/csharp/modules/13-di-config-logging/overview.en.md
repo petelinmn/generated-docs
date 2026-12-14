@@ -85,3 +85,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - [Cloud: secrets and configuration](../../../cloud/modules/11-secrets-and-configuration/overview.en.md)
 - [Go logging and configuration](../../../golang/modules/14-logging-and-configuration/overview.en.md)
 - [Angular dependency injection](../../../angular/modules/05-dependency-injection/overview.en.md)
+- The same DI and configuration in a UI: [Blazor: the first app](../../../blazor/modules/01-first-app/overview.en.md)

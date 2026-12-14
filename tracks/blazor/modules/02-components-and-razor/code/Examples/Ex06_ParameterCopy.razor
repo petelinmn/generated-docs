@@ -1,0 +1,16 @@
+@* Example: do not write to your own parameters - the parent overwrites them on its next render.
+   Module: blazor/02-components-and-razor (advanced, expert)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+<button id="broken" @onclick="() => Start++">broken: @Start</button>
+<button id="fixed" @onclick="() => current++">fixed: @current</button>
+
+@code {
+    [Parameter]
+    public int Start { get; set; }
+
+    // Own state, seeded once from the parameter.
+    private int current;
+
+    protected override void OnInitialized() => current = Start;
+}

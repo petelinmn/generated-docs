@@ -1,0 +1,10 @@
+@* Example: a child that raises a plain delegate and an EventCallback.
+   Module: blazor/03-data-binding-and-events (expert) *@
+
+<button id="action" @onclick="() => OnAction?.Invoke()">Action</button>
+<button id="callback" @onclick="() => OnCallback.InvokeAsync()">EventCallback</button>
+
+@code {
+    [Parameter] public Action? OnAction { get; set; }
+    [Parameter] public EventCallback OnCallback { get; set; }
+}

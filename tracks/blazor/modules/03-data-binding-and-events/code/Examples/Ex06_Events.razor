@@ -1,0 +1,27 @@
+@* Example: event arguments, preventDefault and stopPropagation.
+   Module: blazor/03-data-binding-and-events (basics) *@
+
+<div id="outer" @onclick='() => log.Add("outer")'>
+    <button id="bubble" @onclick='() => log.Add("inner")'>bubbles</button>
+    <button id="stop" @onclick='() => log.Add("inner")' @onclick:stopPropagation>stops</button>
+</div>
+
+<button id="point" @onclick="Clicked">where</button>
+<input id="key" @onkeydown="KeyDown" />
+<a id="link" href="/elsewhere" @onclick='() => log.Add("link")' @onclick:preventDefault>link</a>
+
+<p id="out">@string.Join(",", log)</p>
+
+@code {
+    private readonly List<string> log = [];
+
+    private void Clicked(MouseEventArgs e) => log.Add($"x={e.ClientX} shift={e.ShiftKey}");
+
+    private void KeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            log.Add("enter");
+        }
+    }
+}

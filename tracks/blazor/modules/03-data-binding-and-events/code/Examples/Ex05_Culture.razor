@@ -1,0 +1,16 @@
+@* Example: culture and format of bound numbers and dates.
+   Module: blazor/03-data-binding-and-events (advanced) *@
+
+<input id="german" @bind="price" @bind:culture="German" />
+<input id="number" type="number" @bind="price" />
+<input id="date" type="date" @bind="date" />
+<input id="text-date" @bind="date" @bind:format="dd.MM.yyyy" />
+
+<p id="out">@price.ToString(CultureInfo.InvariantCulture) @date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</p>
+
+@code {
+    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
+
+    private decimal price = 1.5m;
+    private DateOnly date = new(2026, 12, 31);
+}

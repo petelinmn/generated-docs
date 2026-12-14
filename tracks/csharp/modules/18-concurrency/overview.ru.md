@@ -87,3 +87,4 @@ public sealed class LockCounter : ICounter
 - [Горутины и каналы Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
 - [Планировщик и модель памяти Go](../../../golang/modules/16-scheduler-and-memory-model/overview.ru.md)
 - [Многопоточность в Rust](../../../rust/modules/12-concurrency/overview.ru.md)
+- Диспетчер рендерера: [Blazor: привязка данных и события](../../../blazor/modules/03-data-binding-and-events/overview.ru.md)

@@ -1,0 +1,16 @@
+@* Solution: exercise 1 - a two-way temperature converter.
+   Module: blazor/03-data-binding-and-events (exercises) *@
+
+<input id="c" type="number" @bind:get="celsius" @bind:set="FromCelsius" />
+<input id="f" type="number" @bind:get="fahrenheit" @bind:set="FromFahrenheit" />
+
+@code {
+    private double celsius;
+    private double fahrenheit = 32;
+
+    private void FromCelsius(double value) =>
+        (celsius, fahrenheit) = (value, Math.Round(value * 9 / 5 + 32, 1));
+
+    private void FromFahrenheit(double value) =>
+        (fahrenheit, celsius) = (value, Math.Round((value - 32) * 5 / 9, 1));
+}

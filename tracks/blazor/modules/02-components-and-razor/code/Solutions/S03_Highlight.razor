@@ -1,0 +1,33 @@
+@* Solution: exercise 3 - highlight a search term without MarkupString, so user text stays encoded.
+   Module: blazor/02-components-and-razor (exercises) *@
+
+@foreach (var (part, match) in Split())
+{
+    if (match)
+    {
+        <mark>@part</mark>
+    }
+    else
+    {
+        @part
+    }
+}
+
+@code {
+    [Parameter] public string Text { get; set; } = "";
+    [Parameter] public string Term { get; set; } = "";
+
+    private IEnumerable<(string Part, bool Match)> Split()
+    {
+        var start = 0;
+        while (Term.Length > 0)
+        {
+            var at = Text.IndexOf(Term, start, StringComparison.OrdinalIgnoreCase);
+            if (at < 0) break;
+            if (at > start) yield return (Text[start..at], false);
+            yield return (Text.Substring(at, Term.Length), true);
+            start = at + Term.Length;
+        }
+        if (start < Text.Length) yield return (Text[start..], false);
+    }
+}

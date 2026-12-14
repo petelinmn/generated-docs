@@ -1,0 +1,17 @@
+@* Solution: exercise 1 - a user card with optional e-mail and a status class.
+   Module: blazor/02-components-and-razor (exercises)
+   Tests:  dotnet test --filter-class "*SolutionsTests" *@
+
+<article class="user @(Online ? "online" : "offline")">
+    <h3>@Name</h3>
+    @if (!string.IsNullOrWhiteSpace(Email))
+    {
+        <a href="mailto:@Email">@Email</a>
+    }
+</article>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public string? Email { get; set; }
+    [Parameter] public bool Online { get; set; }
+}

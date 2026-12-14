@@ -1,0 +1,13 @@
+@* Example: @bind:get and @bind:set, when the incoming value must be transformed.
+   Module: blazor/03-data-binding-and-events (advanced) *@
+
+<input id="coupon" @bind:get="coupon" @bind:set="SetCoupon" @bind:event="oninput" />
+<p id="out">@coupon</p>
+
+@code {
+    private string coupon = "";
+
+    // Only letters and digits survive; the input is re-synchronised with the field.
+    private void SetCoupon(string? value) =>
+        coupon = new string([.. (value ?? "").Where(char.IsLetterOrDigit)]).ToUpperInvariant();
+}

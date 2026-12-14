@@ -1,0 +1,29 @@
+@* Example: rendering around await: what is shown and when StateHasChanged is needed.
+   Module: blazor/03-data-binding-and-events (advanced) *@
+
+<button @onclick="Load">load</button>
+<p id="status">@status</p>
+
+@code {
+    // The steps are passed in, so a test decides when each one finishes.
+    [Parameter] public Func<Task> FirstStep { get; set; } = () => Task.Delay(500);
+    [Parameter] public Func<Task> SecondStep { get; set; } = () => Task.Delay(500);
+    [Parameter] public bool NotifyBetween { get; set; }
+
+    private string status = "idle";
+
+    private async Task Load()
+    {
+        status = "step 1";          // rendered at the first incomplete await
+        await FirstStep();
+
+        status = "step 2";          // not rendered by itself
+        if (NotifyBetween)
+        {
+            StateHasChanged();
+        }
+        await SecondStep();
+
+        status = "done";            // rendered when the handler completes
+    }
+}

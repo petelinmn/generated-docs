@@ -1,0 +1,96 @@
+---
+title: "Словарь терминов: Blazor"
+lang: ru
+track: blazor
+kind: track
+doc: glossary
+slug: blazor
+tags: [blazor, glossary]
+versions: ".NET 11"
+status: draft
+updated: 2026-12-14
+---
+
+# Словарь терминов: Blazor
+
+🌐 **Русский** · [English](glossary.en.md)
+
+Короткие объяснения понятий. На сайте эти слова в тексте слегка подсвечены, по клику открывается объяснение. Подсветку можно выключить переключателем «Подсказки» в шапке сайта.
+
+## Компонент
+
+<!-- match: ~компонент, ~компонента, ~компоненты, ~компонентов, ~компоненту, ~компонентом, ~компоненте, =Component -->
+
+Кусок интерфейса со своей разметкой и поведением: файл `.razor`, из которого компилятор делает класс. [Подробнее](modules/02-components-and-razor/basics.ru.md)
+
+## Razor
+
+<!-- match: =Razor -->
+
+Синтаксис, в котором C# вставляется в HTML через символ `@`. [Подробнее](modules/02-components-and-razor/basics.ru.md)
+
+## Режим отрисовки
+
+<!-- match: режим отрисовки, режима отрисовки, режиме отрисовки, режимы отрисовки, режимов отрисовки, render mode, `@rendermode` -->
+
+Где и как выполняется компонент: статически на сервере, интерактивно на сервере, в WebAssembly или Auto. [Подробнее](modules/01-first-app/advanced.ru.md)
+
+## Пререндеринг
+
+<!-- match: пререндеринг, пререндеринга, пререндеринге, prerendering, prerender -->
+
+Первая отрисовка компонента в HTML на сервере до того, как он станет интерактивным. [Подробнее](modules/01-first-app/advanced.ru.md)
+
+## Circuit
+
+<!-- match: circuit, circuit-а -->
+
+Состояние одного пользователя в Interactive Server: компоненты в памяти сервера и соединение с браузером. [Подробнее](modules/01-first-app/advanced.ru.md)
+
+## WebAssembly
+
+<!-- match: webassembly, wasm -->
+
+Формат байт-кода, который выполняется в браузере; в нём работает .NET на стороне клиента. [Подробнее](modules/01-first-app/basics.ru.md)
+
+## SignalR
+
+<!-- match: =SignalR -->
+
+Библиотека ASP.NET Core для двусторонней связи в реальном времени; по ней работает Interactive Server. [Подробнее](modules/01-first-app/advanced.ru.md)
+
+## RenderFragment
+
+<!-- match: =RenderFragment, `ChildContent` -->
+
+Делегат с куском разметки; так родитель передаёт компоненту вложенное содержимое. [Подробнее](modules/02-components-and-razor/basics.ru.md)
+
+## Splatting атрибутов
+
+<!-- match: splatting, `CaptureUnmatchedValues`, `@attributes` -->
+
+Сбор необъявленных атрибутов в словарь и перенос их на HTML-элемент. [Подробнее](modules/02-components-and-razor/advanced.ru.md)
+
+## CSS isolation
+
+<!-- match: css isolation, `::deep` -->
+
+Стили из `Name.razor.css`, которые действуют только на свой компонент. [Подробнее](modules/02-components-and-razor/advanced.ru.md)
+
+## Привязка данных
+
+<!-- match: привязка данных, привязки данных, привязку данных, двусторонняя привязка, `@bind` -->
+
+Связь поля компонента с элементом ввода в обе стороны. [Подробнее](modules/03-data-binding-and-events/basics.ru.md)
+
+## EventCallback
+
+<!-- match: =EventCallback -->
+
+Тип параметра-события, который после вызова перерисовывает получателя. [Подробнее](modules/03-data-binding-and-events/advanced.ru.md)
+
+## Диспетчер рендерера
+
+<!-- match: диспетчер, диспетчера, диспетчере, dispatcher, `InvokeAsync` -->
+
+Контекст синхронизации Blazor: весь код компонента выполняется в нём по очереди. [Подробнее](modules/03-data-binding-and-events/expert.ru.md)

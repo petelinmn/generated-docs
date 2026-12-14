@@ -78,3 +78,4 @@ public class Dog : Animal
 - [Проектирование ПО: SOLID](../../../software-design/modules/01-solid/overview.ru.md) — принципы и паттерны на C# и Python
 - Python: [05 · ООП](../../../python/modules/05-oop/overview.ru.md) — классы, dataclasses, MRO
 [TypeScript: классы](../../../typescript/modules/07-classes/overview.ru.md)
+- Компоненты как классы: [Blazor: компоненты и Razor](../../../blazor/modules/02-components-and-razor/overview.ru.md)

@@ -1,0 +1,18 @@
+@* Solution: exercise 2 - a panel with a title and child content, hidden when there is no content.
+   Module: blazor/02-components-and-razor (exercises) *@
+
+@if (ChildContent is not null)
+{
+    <section @attributes="Extra">
+        <h2>@Title</h2>
+        @ChildContent
+    </section>
+}
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? Extra { get; set; }
+}

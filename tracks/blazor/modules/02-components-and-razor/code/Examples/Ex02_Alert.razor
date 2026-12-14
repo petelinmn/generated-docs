@@ -1,0 +1,23 @@
+@* Example: parameters and child content.
+   Module: blazor/02-components-and-razor (basics)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+<div class="alert alert-@Level.ToString().ToLowerInvariant()" role="alert">
+    <strong>@Title</strong>
+    @ChildContent
+</div>
+
+@code {
+    public enum Severity { Info, Warning, Error }
+
+    // The compiler warns (RZ2012) when a caller forgets this parameter.
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    [Parameter]
+    public Severity Level { get; set; }
+
+    // Markup written between the opening and closing tags arrives here.
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

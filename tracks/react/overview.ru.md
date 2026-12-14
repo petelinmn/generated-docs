@@ -85,6 +85,7 @@ React — библиотека JavaScript для построения польз
 - [JavaScript](../javascript/overview.ru.md) — язык, на котором пишут на React
 - [TypeScript](../typescript/overview.ru.md) — типы для props и хуков
 - [C# / .NET](../csharp/overview.ru.md) — типичный backend для приложения
+- [Blazor](../blazor/overview.ru.md) — компоненты на C# вместо TypeScript
 
 ## Источники
 

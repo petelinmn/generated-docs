@@ -1094,6 +1094,53 @@
 - [ ] 19-architecture
 - [ ] 20-internals-and-migration
 
+## blazor
+
+### Часть 1. Основы
+
+- [ ] 01-first-app
+- [ ] 02-components-and-razor
+- [ ] 03-data-binding-and-events
+- [ ] 04-component-composition
+- [ ] 05-lifecycle
+- [ ] 06-routing-and-navigation
+- [ ] 07-forms-and-validation
+
+### Часть 2. Продвинутые темы
+
+- [ ] 08-render-modes
+- [ ] 09-dependency-injection-and-state
+- [ ] 10-data-and-http
+- [ ] 11-js-interop
+- [ ] 12-authentication
+- [ ] 13-error-handling-and-logging
+- [ ] 14-testing-bunit
+
+### Часть 3. Темы для опытных
+
+- [ ] 15-rendering-performance
+- [ ] 16-webassembly-in-depth
+- [ ] 17-interactive-server-in-depth
+- [ ] 18-security
+- [ ] 19-deployment
+- [ ] 20-architecture
+
+### Библиотеки
+
+- [ ] libraries/quickgrid
+- [ ] libraries/mudblazor
+- [ ] libraries/bunit
+
+### Рецепты
+
+- [ ] recipes/data-grid-virtualization
+- [ ] recipes/identity-auth
+- [ ] recipes/realtime-dashboard
+
+### Проекты
+
+- [ ] projects/task-board
+
 ## algorithms
 
 ### Часть 1. Основы

@@ -1,0 +1,11 @@
+@* Example: text is encoded; MarkupString inserts raw HTML and is only for trusted content.
+   Module: blazor/02-components-and-razor (advanced, expert)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+<div id="safe">@Text</div>
+<div id="raw">@((MarkupString)Text)</div>
+
+@code {
+    [Parameter]
+    public string Text { get; set; } = "";
+}

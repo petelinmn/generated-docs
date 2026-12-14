@@ -1,0 +1,13 @@
+@* Solution: exercise 1 - a badge with two parameters.
+   Module: blazor/01-first-app (exercises)
+   Tests:  dotnet test --filter-class "*SolutionsTests" *@
+
+<span class="badge badge-@Kind">@Text</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Text { get; set; } = "";
+
+    [Parameter]
+    public string Kind { get; set; } = "info";
+}

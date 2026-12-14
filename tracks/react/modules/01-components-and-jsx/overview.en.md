@@ -72,3 +72,4 @@ console.log(renderToStaticMarkup(<Greeting />));
 - [02 · Props and composition](../02-props-and-composition/overview.en.md)
 - [Angular basics and the CLI](../../../angular/modules/01-basics-and-cli/overview.en.md)
 - [Angular templates](../../../angular/modules/02-templates/overview.en.md)
+- The C# counterpart: [Blazor: components and Razor](../../../blazor/modules/02-components-and-razor/overview.en.md)

@@ -87,3 +87,4 @@ Four threads calling `Increment()` a million times each give exactly `4000000`.
 - [Go goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
 - [Go scheduler and memory model](../../../golang/modules/16-scheduler-and-memory-model/overview.en.md)
 - [Rust concurrency](../../../rust/modules/12-concurrency/overview.en.md)
+- The renderer dispatcher: [Blazor: data binding and events](../../../blazor/modules/03-data-binding-and-events/overview.en.md)

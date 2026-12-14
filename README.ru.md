@@ -35,6 +35,7 @@
 | [React](tracks/react/overview.ru.md) | компоненты, JSX, состояние, хуки, производительность, тестирование |
 | [RxJS](tracks/rxjs/overview.ru.md) | потоки и подписки, операторы, комбинирование, Subject, ошибки, тестирование |
 | [Angular](tracks/angular/overview.ru.md) | компоненты, сигналы, DI, маршрутизация, формы, HTTP, SSR, производительность |
+| [Blazor](tracks/blazor/overview.ru.md) | компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность |
 
 ### Данные и сообщения
 

@@ -1,0 +1,21 @@
+@* Example: run code after the value was bound with @bind:after.
+   Module: blazor/03-data-binding-and-events (basics) *@
+
+<input id="query" @bind="query" @bind:event="oninput" @bind:after="Search" />
+
+<ul>
+    @foreach (var item in found)
+    {
+        <li @key="item">@item</li>
+    }
+</ul>
+
+@code {
+    private static readonly string[] All = ["apple", "apricot", "banana"];
+
+    private string query = "";
+    private string[] found = All;
+
+    private void Search() =>
+        found = [.. All.Where(x => x.Contains(query, StringComparison.OrdinalIgnoreCase))];
+}

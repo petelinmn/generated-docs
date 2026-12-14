@@ -1,0 +1,19 @@
+@* Example: the smallest root component of a Blazor Web App - the HTML document and the router.
+   Module: blazor/01-first-app (basics, expert)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <HeadOutlet />
+</head>
+<body>
+    <Router AppAssembly="typeof(Ex04_HostApp).Assembly">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" />
+        </Found>
+    </Router>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

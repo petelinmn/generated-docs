@@ -70,3 +70,4 @@ class ChatHub : Hub
 - Nearby: [Background jobs](../background-jobs/overview.en.md), [JWT authentication](../jwt-auth/overview.en.md), [Rate limiting](../rate-limiting/overview.en.md)
 - In other tracks: [Python](../../../python/overview.en.md) — WebSockets in asyncio
 - Recipes and libraries: [gRPC service](../grpc-service/overview.en.md)
+- Blazor Interactive Server runs over SignalR: [Blazor: the first app](../../../blazor/modules/01-first-app/overview.en.md)

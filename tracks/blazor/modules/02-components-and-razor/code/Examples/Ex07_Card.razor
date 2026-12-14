@@ -1,0 +1,11 @@
+@* Example: CSS isolation - Ex07_Card.razor.css applies to this component only.
+   Module: blazor/02-components-and-razor (advanced) *@
+
+<div class="card">
+    <h3>@Title</h3>
+</div>
+
+@code {
+    [Parameter]
+    public string Title { get; set; } = "";
+}

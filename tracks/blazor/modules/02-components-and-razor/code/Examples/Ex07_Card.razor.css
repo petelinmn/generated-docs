@@ -1,0 +1,9 @@
+/* Example: scoped styles; at build time every selector gets a unique attribute. */
+.card {
+    border: 1px solid #ccc;
+}
+
+/* ::deep reaches elements rendered by child components. */
+.card ::deep h4 {
+    color: teal;
+}

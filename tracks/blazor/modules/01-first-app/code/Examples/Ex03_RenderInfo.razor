@@ -1,0 +1,13 @@
+@* Example: a component that reports where and how it is being rendered.
+   Module: blazor/01-first-app (advanced)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+<p id="info">renderer=@RendererInfo.Name interactive=@RendererInfo.IsInteractive</p>
+
+@* In static HTML the button exists but does nothing: disable it until the component is live. *@
+<button disabled="@(!RendererInfo.IsInteractive)" @onclick="() => count++">+</button>
+<span id="count">@count</span>
+
+@code {
+    private int count;
+}

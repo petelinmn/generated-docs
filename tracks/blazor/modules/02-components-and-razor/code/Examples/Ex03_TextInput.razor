@@ -1,0 +1,12 @@
+@* Example: attribute splatting - extra attributes go to the inner element.
+   Module: blazor/02-components-and-razor (advanced)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+@* Order matters: attributes written AFTER @attributes win over the splatted ones,
+   attributes written BEFORE it can be overridden by the caller. *@
+<input class="form-control" @attributes="Extra" data-owner="Ex03" />
+
+@code {
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? Extra { get; set; }
+}

@@ -85,3 +85,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - [Облака: секреты и конфигурация](../../../cloud/modules/11-secrets-and-configuration/overview.ru.md)
 - [Логи и конфигурация в Go](../../../golang/modules/14-logging-and-configuration/overview.ru.md)
 - [Angular: внедрение зависимостей](../../../angular/modules/05-dependency-injection/overview.ru.md)
+- Те же DI и конфигурация в интерфейсе: [Blazor: первое приложение](../../../blazor/modules/01-first-app/overview.ru.md)

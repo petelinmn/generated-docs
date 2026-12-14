@@ -1,0 +1,9 @@
+@* Solution: exercise 2 - the e-mail template. Razor HTML-encodes @Name by default. *@
+
+<h1>Welcome, @Name</h1>
+<p>Your account is ready.</p>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = "";
+}

@@ -70,3 +70,4 @@ class ChatHub : Hub
 - Рядом: [Фоновые задачи](../background-jobs/overview.ru.md), [JWT-аутентификация](../jwt-auth/overview.ru.md), [Rate limiting](../rate-limiting/overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) — WebSockets в asyncio
 - Рецепты и библиотеки: [gRPC-сервис](../grpc-service/overview.ru.md)
+- Blazor Interactive Server работает поверх SignalR: [Blazor: первое приложение](../../../blazor/modules/01-first-app/overview.ru.md)

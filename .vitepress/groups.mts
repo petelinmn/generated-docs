@@ -4,7 +4,7 @@ import type { Lang } from './sidebar.mts'
 export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = [
   { title: { ru: 'Computer Science', en: 'Computer Science' }, tracks: ['algorithms', 'computer-architecture', 'operating-systems', 'networks', 'theory-of-computation', 'compilers'] },
   { title: { ru: 'Языки', en: 'Languages' }, tracks: ['csharp', 'python', 'javascript', 'typescript', 'golang', 'rust'] },
-  { title: { ru: 'Фронтенд', en: 'Frontend' }, tracks: ['react', 'rxjs', 'angular'] },
+  { title: { ru: 'Фронтенд', en: 'Frontend' }, tracks: ['react', 'rxjs', 'angular', 'blazor'] },
   { title: { ru: 'Данные и сообщения', en: 'Data and messaging' }, tracks: ['postgresql', 'mssql', 'opensearch', 'redis', 'rabbitmq', 'kafka', 'clickhouse'] },
   { title: { ru: 'Инфраструктура и DevOps', en: 'Infrastructure and DevOps' }, tracks: ['linux', 'docker', 'kubernetes', 'cicd', 'cloud'] },
   { title: { ru: 'Архитектура', en: 'Architecture' }, tracks: ['software-design', 'system-design'] },

@@ -1,0 +1,20 @@
+@* Solution: exercise 4 - a star rating that keeps its own state, seeded from a parameter.
+   Module: blazor/02-components-and-razor (exercises) *@
+
+<div class="rating">
+    @for (var i = 1; i <= Max; i++)
+    {
+        // A copy: without it every lambda would see the final value of the loop variable.
+        var star = i;
+        <button @onclick="() => value = star">@(star <= value ? "★" : "☆")</button>
+    }
+</div>
+
+@code {
+    [Parameter] public int Initial { get; set; }
+    [Parameter] public int Max { get; set; } = 5;
+
+    private int value;
+
+    protected override void OnInitialized() => value = Initial;
+}

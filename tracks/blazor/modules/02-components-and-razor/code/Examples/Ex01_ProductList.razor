@@ -1,0 +1,31 @@
+@* Example: Razor syntax - expressions, conditions, loops and @key.
+   Module: blazor/02-components-and-razor (basics)
+   Tests:  dotnet test --filter-class "*ExamplesTests" *@
+
+<h2>Products (@Items.Count)</h2>
+
+@if (Items.Count == 0)
+{
+    <p class="empty">Nothing here yet</p>
+}
+else
+{
+    <ul>
+        @foreach (var item in Items)
+        {
+            @* @key ties an element to its data, so reordering moves DOM nodes instead of rewriting them. *@
+            <li @key="item.Id" class="@(item.InStock ? "available" : null)">
+                @item.Name - @item.Price.ToString("0.00", CultureInfo.InvariantCulture)
+            </li>
+        }
+    </ul>
+}
+
+<p>Total: @(Items.Sum(i => i.Price).ToString("0.00", CultureInfo.InvariantCulture)) (@@ is an at sign)</p>
+
+@code {
+    public sealed record Item(int Id, string Name, decimal Price, bool InStock);
+
+    [Parameter]
+    public IReadOnlyList<Item> Items { get; set; } = [];
+}

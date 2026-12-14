@@ -1,0 +1,13 @@
+@* Solution: exercise 3 - a quantity field usable with @bind-Value, clamped to Min..Max.
+   Module: blazor/03-data-binding-and-events (exercises) *@
+
+<input type="number" @bind:get="Value" @bind:set="Set" />
+
+@code {
+    [Parameter] public int Value { get; set; }
+    [Parameter] public EventCallback<int> ValueChanged { get; set; }
+    [Parameter] public int Min { get; set; }
+    [Parameter] public int Max { get; set; } = 99;
+
+    private Task Set(int next) => ValueChanged.InvokeAsync(Math.Clamp(next, Min, Max));
+}

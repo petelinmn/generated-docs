@@ -1,0 +1,23 @@
+@* Solution: exercise 4 - a stepper that works only when the component is interactive.
+   Module: blazor/01-first-app (exercises)
+   Tests:  dotnet test --filter-class "*SolutionsTests" *@
+
+@if (!RendererInfo.IsInteractive)
+{
+    <p id="loading">Connecting...</p>
+}
+else
+{
+    <button id="minus" disabled="@(value <= Min)" @onclick="() => value -= Step">-</button>
+    <span id="value">@value</span>
+    <button id="plus" @onclick="() => value += Step">+</button>
+}
+
+@code {
+    [Parameter] public int Step { get; set; } = 1;
+    [Parameter] public int Min { get; set; }
+
+    private int value;
+
+    protected override void OnInitialized() => value = Min;
+}

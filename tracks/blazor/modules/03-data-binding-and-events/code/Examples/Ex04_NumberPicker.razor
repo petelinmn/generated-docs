@@ -1,0 +1,16 @@
+@* Example: a bindable component: Value plus ValueChanged.
+   Module: blazor/03-data-binding-and-events (advanced) *@
+
+<div class="picker">
+    <button class="dec" @onclick="() => Set(Value - 1)">-</button>
+    <span>@Value</span>
+    <button class="inc" @onclick="() => Set(Value + 1)">+</button>
+</div>
+
+@code {
+    [Parameter] public int Value { get; set; }
+    [Parameter] public EventCallback<int> ValueChanged { get; set; }
+
+    // The child does not assign Value: it asks the parent to change it.
+    private Task Set(int next) => ValueChanged.InvokeAsync(next);
+}
