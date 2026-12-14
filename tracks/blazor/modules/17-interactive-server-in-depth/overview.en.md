@@ -60,4 +60,5 @@ builder.Services.AddRazorComponents()
 ## Related materials
 
 - Prerequisites: [08 · Render modes](../08-render-modes/overview.en.md), [09 · DI and state](../09-dependency-injection-and-state/overview.en.md)
+- Next: [18 · Security](../18-security/overview.en.md)
 - [C#: concurrency](../../../csharp/modules/18-concurrency/overview.en.md)

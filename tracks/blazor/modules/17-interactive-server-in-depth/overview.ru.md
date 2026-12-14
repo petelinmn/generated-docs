@@ -60,4 +60,5 @@ builder.Services.AddRazorComponents()
 ## Связанные материалы
 
 - Пререквизиты: [08 · Режимы рендеринга](../08-render-modes/overview.ru.md), [09 · DI и состояние](../09-dependency-injection-and-state/overview.ru.md)
+- Дальше: [18 · Безопасность](../18-security/overview.ru.md)
 - [C#: многопоточность](../../../csharp/modules/18-concurrency/overview.ru.md)

@@ -1,0 +1,27 @@
+@* Solution: exercise 3 - delete only your own document.
+   Module: blazor/18-security (exercises) *@
+
+@inject Examples.Ex03_DocumentService Service
+
+<ul>
+    @foreach (var document in Service.All)
+    {
+        <li @key="document.Id">
+            @document.Title
+            <button id="delete-@document.Id" @onclick="() => DeleteAsync(document.Id)">delete</button>
+        </li>
+    }
+</ul>
+<p id="message">@message</p>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> Authentication { get; set; } = default!;
+
+    private string message = "";
+
+    private async Task DeleteAsync(int id)
+    {
+        var state = await Authentication;
+        message = Service.Delete(id, state.User) ? "deleted" : "not allowed";
+    }
+}

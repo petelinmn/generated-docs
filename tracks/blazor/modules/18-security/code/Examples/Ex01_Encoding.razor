@@ -1,0 +1,9 @@
+@* Example: Razor encodes text; MarkupString does not.
+   Module: blazor/18-security (basics) *@
+
+<p id="encoded">@Comment</p>
+<p id="raw">@((MarkupString)Comment)</p>
+
+@code {
+    [Parameter] public string Comment { get; set; } = "";
+}

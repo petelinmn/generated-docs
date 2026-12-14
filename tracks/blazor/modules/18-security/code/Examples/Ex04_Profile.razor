@@ -1,0 +1,20 @@
+@* Example: an input model that exposes only the editable fields.
+   Module: blazor/18-security (advanced) *@
+
+<EditForm Model="input" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <InputText id="name" @bind-Value="input.Name" />
+    <button type="submit">save</button>
+    <ValidationSummary />
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired] public Ex04_Account Account { get; set; } = default!;
+
+    private readonly Ex04_ProfileInput input = new();
+
+    protected override void OnInitialized() => input.Name = Account.Name;
+
+    // Only the fields listed here are copied; IsAdmin cannot come from the form.
+    private void Save() => Account.Name = input.Name;
+}

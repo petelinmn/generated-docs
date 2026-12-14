@@ -202,3 +202,15 @@ updated: 2026-12-14
 <!-- match: sticky sessions, Sticky sessions, привязка сессии, привязки сессии, привязку сессии -->
 
 Балансировщик направляет запросы одного клиента на один и тот же сервер. [Подробнее](modules/17-interactive-server-in-depth/advanced.ru.md)
+
+## XSS (межсайтовый скриптинг)
+
+<!-- match: XSS -->
+
+Выполнение чужого скрипта на вашей странице из-за вывода недоверенных данных как разметки. [Подробнее](modules/18-security/basics.ru.md)
+
+## Content Security Policy
+
+<!-- match: CSP, Content Security Policy -->
+
+Заголовок, перечисляющий, откуда странице разрешено загружать и выполнять ресурсы. [Подробнее](modules/18-security/expert.ru.md)

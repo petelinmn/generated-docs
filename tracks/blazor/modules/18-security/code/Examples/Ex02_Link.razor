@@ -1,0 +1,13 @@
+@* Example: a link built from user input.
+   Module: blazor/18-security (advanced) *@
+
+<a id="unsafe" href="@Address">as entered</a>
+
+@if (Ex02_SafeUrl.ForLink(Address) is { } url)
+{
+    <a id="safe" href="@url" rel="noopener noreferrer">checked</a>
+}
+
+@code {
+    [Parameter] public string Address { get; set; } = "";
+}

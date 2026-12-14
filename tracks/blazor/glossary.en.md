@@ -202,3 +202,15 @@ Compiling code to native form (WebAssembly in a browser) before running rather t
 <!-- match: sticky sessions, Sticky sessions, session affinity -->
 
 A load balancer sends requests of one client to the same server. [Read more](modules/17-interactive-server-in-depth/advanced.en.md)
+
+## XSS (cross-site scripting)
+
+<!-- match: XSS -->
+
+Someone else's script running on your page because untrusted data was printed as markup. [Read more](modules/18-security/basics.en.md)
+
+## Content Security Policy
+
+<!-- match: CSP, Content Security Policy -->
+
+A header listing where a page is allowed to load and run resources from. [Read more](modules/18-security/expert.en.md)

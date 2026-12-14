@@ -77,3 +77,4 @@ rejected
 - Prerequisites: [02 · Hash functions and MAC](../02-hashes-and-mac/overview.en.md)
 - Next: [05 · Public-key cryptography](../05-asymmetric-encryption/overview.en.md)
 - Authentication in applications: [security architecture](../../../system-design/modules/15-security-architecture/overview.en.md), [JavaScript security](../../../javascript/modules/20-security/overview.en.md)
+- [Securing a Blazor UI](../../../blazor/modules/18-security/overview.en.md)

@@ -62,3 +62,4 @@ Blazor использует ту же модель пользователя, ч�
 - Дальше: [13 · Ошибки и логирование](../13-error-handling-and-logging/overview.ru.md)
 - [JWT-аутентификация в ASP.NET Core](../../../csharp/recipes/jwt-auth/overview.ru.md)
 - [Хранение паролей](../../../cryptography/modules/04-password-storage/overview.ru.md)
+- [18 · Безопасность в Blazor](../18-security/overview.ru.md)
