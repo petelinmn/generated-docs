@@ -1,0 +1,14 @@
+@* Solution: exercise 3 - an island: the data crosses the boundary, the delegate stays inside.
+   Module: blazor/08-render-modes (exercises) *@
+
+<button @onclick="() => likes++">@Title: @likes</button>
+
+@code {
+    // Only serializable values, so the component can be placed on a static page with @rendermode.
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public int Initial { get; set; }
+
+    private int likes;
+
+    protected override void OnInitialized() => likes = Initial;
+}

@@ -62,5 +62,6 @@ updated: 2026-12-14
 ## Related materials
 
 - Prerequisites: [03 · Data binding and events](../03-data-binding-and-events/overview.en.md)
+- Next: [08 · Render modes](../08-render-modes/overview.en.md)
 - [FluentValidation](../../../csharp/libraries/fluentvalidation/overview.en.md) — validation on the server
 - [React: forms](../../../react/modules/05-forms/overview.en.md)

@@ -62,5 +62,6 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [03 · Привязка данных и события](../03-data-binding-and-events/overview.ru.md)
+- Дальше: [08 · Режимы отрисовки](../08-render-modes/overview.ru.md)
 - [FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md) — проверки на сервере
 - [React: формы](../../../react/modules/05-forms/overview.ru.md)

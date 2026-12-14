@@ -1,0 +1,8 @@
+@* Example: the child of the failing page.
+   Module: blazor/08-render-modes (expert) *@
+
+<button @onclick="() => OnDone?.Invoke()">done</button>
+
+@code {
+    [Parameter] public Action? OnDone { get; set; }
+}

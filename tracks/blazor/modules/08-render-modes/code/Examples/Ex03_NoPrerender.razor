@@ -1,0 +1,8 @@
+@* Example: a whole page that is interactive, with prerendering switched off.
+   Module: blazor/08-render-modes (advanced) *@
+
+@page "/no-prerender"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+
+<h1>Rendered only when the circuit is ready</h1>
+<Ex01_Info />

@@ -1,0 +1,12 @@
+@* Example: controls stay disabled until the component can react to them.
+   Module: blazor/08-render-modes (basics) *@
+
+<button disabled="@(!RendererInfo.IsInteractive)" @onclick="() => count++">count: @count</button>
+
+@code {
+    [Parameter] public int Start { get; set; }
+
+    private int count;
+
+    protected override void OnInitialized() => count = Start;
+}

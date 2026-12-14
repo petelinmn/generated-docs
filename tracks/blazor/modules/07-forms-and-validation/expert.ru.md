@@ -266,7 +266,7 @@ public static class Ex06_Host
 
 ## Связанные материалы
 
-- Дальше: 08 · Режимы отрисовки — в [дорожной карте](../../overview.ru.md)
+- Дальше: [08 · Режимы отрисовки](../08-render-modes/expert.ru.md)
 - [JWT-аутентификация](../../../csharp/recipes/jwt-auth/overview.ru.md)
 
 ## Источники

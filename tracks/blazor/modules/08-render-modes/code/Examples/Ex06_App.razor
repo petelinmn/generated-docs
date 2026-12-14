@@ -1,0 +1,14 @@
+@* Example: the root component that hosts the pages of this module.
+   Module: blazor/08-render-modes (advanced) *@
+
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <Router AppAssembly="typeof(Ex06_App).Assembly">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" />
+        </Found>
+    </Router>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

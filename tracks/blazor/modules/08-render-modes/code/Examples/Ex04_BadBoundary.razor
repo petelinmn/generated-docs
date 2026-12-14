@@ -1,0 +1,10 @@
+@* Example: a delegate cannot cross a render mode boundary: this page fails.
+   Module: blazor/08-render-modes (expert) *@
+
+@page "/bad-boundary"
+
+<Ex04_Callback OnDone="Done" @rendermode="InteractiveServer" />
+
+@code {
+    private void Done() { }
+}

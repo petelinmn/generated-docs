@@ -1,0 +1,11 @@
+@* Solution: exercise 1 - a button that is safe to show during prerendering.
+   Module: blazor/08-render-modes (exercises) *@
+
+<button disabled="@(!RendererInfo.IsInteractive)" @onclick="OnClick">
+    @(RendererInfo.IsInteractive ? Text : "Loading...")
+</button>
+
+@code {
+    [Parameter] public string Text { get; set; } = "Go";
+    [Parameter] public EventCallback OnClick { get; set; }
+}

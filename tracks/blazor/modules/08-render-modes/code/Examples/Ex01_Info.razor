@@ -1,0 +1,4 @@
+@* Example: what a component knows about how it is being rendered.
+   Module: blazor/08-render-modes (basics) *@
+
+<p class="info">@RendererInfo.Name interactive=@RendererInfo.IsInteractive assigned=@(AssignedRenderMode?.GetType().Name ?? "none")</p>

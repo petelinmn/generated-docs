@@ -1,0 +1,9 @@
+@* Example: the usual fix: make a wrapper interactive and keep the delegate inside it.
+   Module: blazor/08-render-modes (expert) *@
+
+<p id="done">done: @done</p>
+<Ex04_Callback OnDone="() => done++" />
+
+@code {
+    private int done;
+}

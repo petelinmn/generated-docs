@@ -1,0 +1,14 @@
+@* Solution: exercise 2 - a badge that describes the current mode in words.
+   Module: blazor/08-render-modes (exercises) *@
+
+<span class="badge">@Describe()</span>
+
+@code {
+    private string Describe() => (RendererInfo.Name, RendererInfo.IsInteractive) switch
+    {
+        ("Static", false) => AssignedRenderMode is null ? "static page" : "prerendering",
+        ("Server", _) => "on the server",
+        ("WebAssembly", _) => "in the browser",
+        var (name, _) => name,
+    };
+}

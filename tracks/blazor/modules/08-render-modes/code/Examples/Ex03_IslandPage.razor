@@ -1,0 +1,9 @@
+@* Example: a static page with an interactive island: parameters are serialized.
+   Module: blazor/08-render-modes (advanced) *@
+
+@page "/island"
+
+<h1>Static page</h1>
+<Ex01_Info />
+<Ex02_Counter Start="5" @rendermode="InteractiveServer" />
+<Ex01_Info @rendermode="InteractiveServer" />
