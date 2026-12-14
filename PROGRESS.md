@@ -79,6 +79,9 @@
 - [ ] code-review/01-cart-total
 - [ ] code-review/02-currency-conversion
 - [ ] code-review/03-seat-reservation
+- [ ] code-review/04-sales-report
+- [ ] code-review/05-price-import
+- [ ] code-review/06-mailing-list
 
 ## aspnet-core
 

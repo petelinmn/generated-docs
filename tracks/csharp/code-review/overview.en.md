@@ -37,6 +37,9 @@ Code review practice: you get a change from a pull request with its requirements
 | Task | Difficulty | Part |
 |---|---|---|
 | [01 · Cart total with a promo code](01-cart-total.en.md) | 🟢 | 1 |
+| [04 · Sales report for a period](04-sales-report.en.md) | 🟢 | 1 |
+| [05 · Importing prices from CSV](05-price-import.en.md) | 🟢 | 1 |
+| [06 · Mailing list](06-mailing-list.en.md) | 🟢 | 1 |
 | [02 · Converting payments by exchange rate](02-currency-conversion.en.md) | 🟡 | 2 |
 | [03 · Seat reservation with payment](03-seat-reservation.en.md) | 🔴 | 3 |
 
