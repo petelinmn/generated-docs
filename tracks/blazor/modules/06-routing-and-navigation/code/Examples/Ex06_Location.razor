@@ -1,0 +1,25 @@
+@* Example: reacting to every navigation, with unsubscription.
+   Module: blazor/06-routing-and-navigation (expert) *@
+
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<p id="location">@Navigation.ToBaseRelativePath(current)</p>
+
+@code {
+    private string current = "";
+
+    protected override void OnInitialized()
+    {
+        current = Navigation.Uri;
+        Navigation.LocationChanged += Changed;
+    }
+
+    private void Changed(object? sender, LocationChangedEventArgs e)
+    {
+        current = e.Location;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= Changed;
+}

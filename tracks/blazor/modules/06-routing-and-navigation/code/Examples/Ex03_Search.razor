@@ -1,0 +1,17 @@
+@* Example: query string parameters and navigating by changing them.
+   Module: blazor/06-routing-and-navigation (advanced) *@
+
+@page "/search"
+@inject NavigationManager Navigation
+
+<h1>Search: @(Query ?? "-"), page @(PageNumber ?? 1)</h1>
+
+<button id="next" @onclick="Next">next page</button>
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? Query { get; set; }
+    [SupplyParameterFromQuery(Name = "page")] public int? PageNumber { get; set; }
+
+    private void Next() => Navigation.NavigateTo(
+        Navigation.GetUriWithQueryParameter("page", (PageNumber ?? 1) + 1));
+}

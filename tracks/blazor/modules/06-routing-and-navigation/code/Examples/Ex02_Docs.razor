@@ -1,0 +1,10 @@
+@* Example: a catch-all parameter takes the rest of the path.
+   Module: blazor/06-routing-and-navigation (advanced) *@
+
+@page "/docs/{*Path}"
+
+<h1>Docs: @(Path ?? "index")</h1>
+
+@code {
+    [Parameter] public string? Path { get; set; }
+}

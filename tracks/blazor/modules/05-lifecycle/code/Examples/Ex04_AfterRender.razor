@@ -1,0 +1,22 @@
+@* Example: OnAfterRender: the first render is the place for work that needs the DOM.
+   Module: blazor/05-lifecycle (advanced) *@
+
+<p id="renders">@message</p>
+
+@code {
+    private string message = "first";
+    private int renders;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        renders++;
+        // Without the guard StateHasChanged here would render forever.
+        if (firstRender)
+        {
+            message = "second";
+            StateHasChanged();
+        }
+    }
+
+    public int Renders => renders;
+}

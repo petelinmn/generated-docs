@@ -1,0 +1,12 @@
+@* Example: a layout: the page is rendered where @Body stands.
+   Module: blazor/06-routing-and-navigation (basics) *@
+
+@inherits LayoutComponentBase
+
+<nav>
+    <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
+    <NavLink href="products/1">Product</NavLink>
+    <NavLink href="search">Search</NavLink>
+</nav>
+
+<main>@Body</main>

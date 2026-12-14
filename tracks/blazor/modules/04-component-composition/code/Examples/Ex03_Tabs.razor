@@ -1,0 +1,29 @@
+@* Example: a container that cascades itself so that children can register.
+   Module: blazor/04-component-composition (advanced) *@
+
+<CascadingValue Value="this" IsFixed="true">
+    <div role="tablist">
+        @foreach (var tab in tabs)
+        {
+            <button role="tab" aria-selected="@(tab == active ? "true" : "false")"
+                    @onclick="() => active = tab">@tab.Title</button>
+        }
+    </div>
+    @ChildContent
+    <div role="tabpanel">@active?.ChildContent</div>
+</CascadingValue>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private readonly List<Ex03_Tab> tabs = [];
+    private Ex03_Tab? active;
+
+    internal void Add(Ex03_Tab tab)
+    {
+        tabs.Add(tab);
+        active ??= tab;
+        // The header was already rendered before the child registered itself.
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,8 @@
+@* Example: a widget created by DynamicComponent.
+   Module: blazor/04-component-composition (advanced) *@
+
+<p>Hello, @Name!</p>
+
+@code {
+    [Parameter] public string Name { get; set; } = "";
+}

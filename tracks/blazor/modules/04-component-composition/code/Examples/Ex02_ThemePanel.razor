@@ -1,0 +1,14 @@
+@* Example: provides a cascading value; IsFixed decides whether consumers are updated.
+   Module: blazor/04-component-composition (advanced) *@
+
+<CascadingValue Value="theme" IsFixed="Fixed">
+    <div><Ex02_ThemeLabel /></div>
+</CascadingValue>
+
+<button @onclick='() => theme.Name = "dark"'>dark</button>
+
+@code {
+    [Parameter] public bool Fixed { get; set; }
+
+    private readonly Theme theme = new();
+}

@@ -1,0 +1,40 @@
+@* Solution: exercise 2 - a countdown that raises an event and frees its timer.
+   Module: blazor/05-lifecycle (exercises) *@
+
+@implements IDisposable
+@inject TimeProvider Time
+
+<p>@left</p>
+
+@code {
+    [Parameter] public int Seconds { get; set; } = 3;
+    [Parameter] public EventCallback OnFinished { get; set; }
+
+    private int left;
+    private ITimer? timer;
+
+    protected override void OnInitialized()
+    {
+        left = Seconds;
+        var second = TimeSpan.FromSeconds(1);
+        timer = Time.CreateTimer(_ => _ = InvokeAsync(TickAsync), null, second, second);
+    }
+
+    private async Task TickAsync()
+    {
+        if (left == 0)
+        {
+            return;
+        }
+
+        left--;
+        StateHasChanged();
+        if (left == 0)
+        {
+            timer?.Dispose();
+            await OnFinished.InvokeAsync();
+        }
+    }
+
+    public void Dispose() => timer?.Dispose();
+}

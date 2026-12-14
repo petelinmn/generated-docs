@@ -1,0 +1,12 @@
+@* Example: route parameters with a constraint and an optional segment.
+   Module: blazor/06-routing-and-navigation (basics) *@
+
+@page "/products/{Id:int}"
+@page "/products/{Id:int}/{Tab?}"
+
+<h1>Product @Id, tab @(Tab ?? "info")</h1>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    [Parameter] public string? Tab { get; set; }
+}

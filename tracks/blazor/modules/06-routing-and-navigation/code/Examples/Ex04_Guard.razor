@@ -1,0 +1,26 @@
+@* Example: keeps the user on the page while there are unsaved changes.
+   Module: blazor/06-routing-and-navigation (advanced) *@
+
+@page "/edit"
+
+<h1>Edit</h1>
+<input @bind="text" />
+<p id="blocked">blocked: @blocked</p>
+
+<NavigationLock OnBeforeInternalNavigation="Check" ConfirmExternalNavigation="Dirty" />
+
+@code {
+    private string text = "";
+    private int blocked;
+
+    private bool Dirty => text.Length > 0;
+
+    private void Check(LocationChangingContext context)
+    {
+        if (Dirty)
+        {
+            blocked++;
+            context.PreventNavigation();
+        }
+    }
+}

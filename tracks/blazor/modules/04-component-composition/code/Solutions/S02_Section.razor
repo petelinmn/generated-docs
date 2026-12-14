@@ -1,0 +1,14 @@
+@* Solution: exercise 2 - one section of the accordion.
+   Module: blazor/04-component-composition (exercises) *@
+
+<h3><button @onclick="() => Parent.Toggle(Title)">@Title</button></h3>
+@if (Parent.Open == Title)
+{
+    <div class="body">@ChildContent</div>
+}
+
+@code {
+    [CascadingParameter] public S02_Accordion Parent { get; set; } = default!;
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

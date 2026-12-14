@@ -1,0 +1,20 @@
+@* Example: choosing a component at run time with DynamicComponent.
+   Module: blazor/04-component-composition (advanced) *@
+
+<DynamicComponent Type="Widgets[Kind]" Parameters="ParametersFor(Kind)" />
+
+@code {
+    private static readonly Dictionary<string, Type> Widgets = new()
+    {
+        ["theme"] = typeof(Ex02_ThemeLabel),
+        ["toast"] = typeof(Ex04_Toast),
+        ["tabs"] = typeof(Ex03_Tab),
+        ["people"] = typeof(Ex01_People),
+        ["greeting"] = typeof(Ex05_Greeting),
+    };
+
+    [Parameter] public string Kind { get; set; } = "greeting";
+
+    private static Dictionary<string, object> ParametersFor(string kind) =>
+        kind == "greeting" ? new() { ["Name"] = "Ann" } : [];
+}

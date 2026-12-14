@@ -1,0 +1,17 @@
+@* Example: sections: a child fills a region declared elsewhere.
+   Module: blazor/04-component-composition (advanced) *@
+
+@using Microsoft.AspNetCore.Components.Sections
+
+<header><SectionOutlet SectionName="title" /></header>
+<main>
+    @if (showPage)
+    {
+        <SectionContent SectionName="title">Orders</SectionContent>
+    }
+    <button @onclick="() => showPage = !showPage">toggle</button>
+</main>
+
+@code {
+    private bool showPage = true;
+}

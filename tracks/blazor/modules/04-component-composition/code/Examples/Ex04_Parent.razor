@@ -1,0 +1,22 @@
+@* Example: @ref is assigned only after the first render.
+   Module: blazor/04-component-composition (basics) *@
+
+<Ex04_Toast @ref="toast" />
+<button @onclick='() => toast!.Show("saved")'>save</button>
+<p id="log">@log</p>
+<button id="report" @onclick="() => {}">report</button>
+
+@code {
+    private Ex04_Toast? toast;
+    private string log = "";
+
+    protected override void OnInitialized() => log += $"init:{toast is not null} ";
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            log += $"rendered:{toast is not null}";
+        }
+    }
+}

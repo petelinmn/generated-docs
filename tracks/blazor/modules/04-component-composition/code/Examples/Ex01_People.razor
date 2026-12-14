@@ -1,0 +1,13 @@
+@* Example: using the generic table: the type of TItem is inferred from Items.
+   Module: blazor/04-component-composition (basics) *@
+
+<Ex01_Table Items="people">
+    <Header><th>Name</th><th>Age</th></Header>
+    <Row Context="person"><td>@person.Name</td><td>@person.Age</td></Row>
+</Ex01_Table>
+
+@code {
+    private record Person(string Name, int Age);
+
+    private readonly Person[] people = [new("Ann", 31), new("Bob", 45)];
+}

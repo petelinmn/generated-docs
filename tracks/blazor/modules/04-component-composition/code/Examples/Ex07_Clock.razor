@@ -1,0 +1,8 @@
+@* Example: a root-level cascading value registered in DI.
+   Module: blazor/04-component-composition (expert) *@
+
+<span id="clock">@State?.Ticks</span>
+
+@code {
+    [CascadingParameter] public TickState? State { get; set; }
+}

@@ -1,0 +1,47 @@
+@* Example: reload only when the key parameter changes and cancel the previous request.
+   Module: blazor/05-lifecycle (advanced) *@
+
+@implements IDisposable
+
+<p id="result">@result</p>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter, EditorRequired] public Func<int, CancellationToken, Task<string>> Load { get; set; } = default!;
+
+    private int? loadedId;
+    private string result = "";
+    private CancellationTokenSource? cts;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (loadedId == Id)
+        {
+            return;                     // only Title changed, nothing to reload
+        }
+        loadedId = Id;
+
+        cts?.Cancel();
+        cts?.Dispose();
+        var current = cts = new CancellationTokenSource();
+        result = "...";
+        try
+        {
+            var value = await Load(Id, current.Token);
+            if (!current.IsCancellationRequested)
+            {
+                result = value;         // a late answer must not overwrite a newer one
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+    }
+}

@@ -1,0 +1,18 @@
+@* Example: a component with a method that the parent calls through @ref.
+   Module: blazor/04-component-composition (basics) *@
+
+@if (message is not null)
+{
+    <div class="toast">@message</div>
+}
+
+@code {
+    private string? message;
+
+    public void Show(string text)
+    {
+        message = text;
+        // Nothing else tells this component that it has to render.
+        StateHasChanged();
+    }
+}

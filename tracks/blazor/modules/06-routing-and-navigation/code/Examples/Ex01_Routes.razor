@@ -1,0 +1,9 @@
+@* Example: the router: finds the page for the URL and renders it inside a layout.
+   Module: blazor/06-routing-and-navigation (basics) *@
+
+<Router AppAssembly="typeof(Ex01_Routes).Assembly" NotFoundPage="typeof(Ex05_NotFound)">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(Ex01_MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>

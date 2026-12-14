@@ -1,0 +1,33 @@
+@* Solution: exercise 3 - a confirmation dialog that can be awaited through @ref.
+   Module: blazor/04-component-composition (exercises) *@
+
+@if (pending is not null)
+{
+    <div role="dialog">
+        <p>@question</p>
+        <button id="yes" @onclick="() => Answer(true)">Yes</button>
+        <button id="no" @onclick="() => Answer(false)">No</button>
+    </div>
+}
+
+@code {
+    private TaskCompletionSource<bool>? pending;
+    private string question = "";
+
+    public Task<bool> AskAsync(string text)
+    {
+        // A second question cancels the first one instead of leaving it waiting forever.
+        pending?.TrySetResult(false);
+        pending = new TaskCompletionSource<bool>();
+        question = text;
+        StateHasChanged();
+        return pending.Task;
+    }
+
+    private void Answer(bool value)
+    {
+        var current = pending;
+        pending = null;
+        current?.TrySetResult(value);
+    }
+}

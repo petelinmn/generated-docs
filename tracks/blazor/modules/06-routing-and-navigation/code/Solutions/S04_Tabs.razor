@@ -1,0 +1,22 @@
+@* Solution: exercise 4 - a tab selected by the query string.
+   Module: blazor/06-routing-and-navigation (exercises) *@
+
+@inject NavigationManager Navigation
+
+@foreach (var name in Names)
+{
+    <button aria-selected="@(name == Selected ? "true" : "false")"
+            @onclick="() => Select(name)">@name</button>
+}
+
+@code {
+    private static readonly string[] Names = ["info", "reviews"];
+
+    [SupplyParameterFromQuery(Name = "tab")] public string? Tab { get; set; }
+
+    // An unknown value in the address falls back to the first tab.
+    private string Selected => Names.Contains(Tab) ? Tab! : Names[0];
+
+    private void Select(string name) =>
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("tab", name), replace: true);
+}

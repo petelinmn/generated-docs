@@ -94,3 +94,39 @@ An event parameter type that re-renders the receiver after it is invoked. [Read 
 <!-- match: dispatcher, `InvokeAsync` -->
 
 The synchronization context of Blazor: all component code runs in it, one piece at a time. [Read more](modules/03-data-binding-and-events/expert.en.md)
+
+## Cascading value
+
+<!-- match: cascading value, cascading values, `CascadingValue`, `CascadingParameter` -->
+
+A value an ancestor passes to a whole subtree without a parameter on every level. [Read more](modules/04-component-composition/basics.en.md)
+
+## Generic component
+
+<!-- match: generic component, generic components, `@typeparam` -->
+
+A component with a type parameter, such as a table for any records. [Read more](modules/04-component-composition/basics.en.md)
+
+## Component lifecycle
+
+<!-- match: lifecycle, `OnInitialized`, `OnInitializedAsync`, `OnParametersSet`, `OnAfterRender` -->
+
+The sequence of methods from receiving parameters to disposing of a component. [Read more](modules/05-lifecycle/basics.en.md)
+
+## Routing
+
+<!-- match: routing, router, `Router`, `@page` -->
+
+Choosing a page by the address and filling its parameters. [Read more](modules/06-routing-and-navigation/basics.en.md)
+
+## Layout
+
+<!-- match: layout, layouts, `LayoutComponentBase`, `@layout` -->
+
+A component with the common part of pages; a page is rendered where `@Body` stands. [Read more](modules/06-routing-and-navigation/basics.en.md)
+
+## Enhanced navigation
+
+<!-- match: enhanced navigation -->
+
+A transition without a full reload: new HTML is fetched and applied onto the current DOM. [Read more](modules/06-routing-and-navigation/expert.en.md)

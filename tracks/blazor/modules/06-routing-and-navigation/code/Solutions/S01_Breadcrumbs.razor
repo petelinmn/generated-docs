@@ -1,0 +1,31 @@
+@* Solution: exercise 1 - breadcrumbs built from the current address.
+   Module: blazor/06-routing-and-navigation (exercises) *@
+
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<ol>
+    <li><a href="">home</a></li>
+    @foreach (var (text, href) in Parts())
+    {
+        <li><a href="@href">@text</a></li>
+    }
+</ol>
+
+@code {
+    protected override void OnInitialized() => Navigation.LocationChanged += Changed;
+
+    private IEnumerable<(string Text, string Href)> Parts()
+    {
+        var path = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+        var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        for (var i = 0; i < segments.Length; i++)
+        {
+            yield return (Uri.UnescapeDataString(segments[i]), string.Join('/', segments[..(i + 1)]));
+        }
+    }
+
+    private void Changed(object? sender, LocationChangedEventArgs e) => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Navigation.LocationChanged -= Changed;
+}

@@ -1,0 +1,19 @@
+@* Solution: exercise 3 - ask before leaving a page with unsaved text.
+   Module: blazor/06-routing-and-navigation (exercises) *@
+
+<textarea @bind="text"></textarea>
+<NavigationLock OnBeforeInternalNavigation="Check" ConfirmExternalNavigation="@(text.Length > 0)" />
+
+@code {
+    [Parameter, EditorRequired] public Func<Task<bool>> ConfirmLeave { get; set; } = default!;
+
+    private string text = "";
+
+    private async Task Check(LocationChangingContext context)
+    {
+        if (text.Length > 0 && !await ConfirmLeave())
+        {
+            context.PreventNavigation();
+        }
+    }
+}

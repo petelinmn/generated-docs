@@ -1,0 +1,14 @@
+@* Example: a host that adds and removes a child to show disposal.
+   Module: blazor/05-lifecycle (advanced) *@
+
+<button @onclick="() => show = !show">toggle</button>
+@if (show)
+{
+    <Ex01_Lifecycle Log="Log" Value="1" />
+}
+
+@code {
+    [Parameter, EditorRequired] public List<string> Log { get; set; } = default!;
+
+    private bool show = true;
+}

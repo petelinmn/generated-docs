@@ -1,0 +1,44 @@
+@* Solution: exercise 1 - a loader with loading, error and data states.
+   Module: blazor/05-lifecycle (exercises) *@
+
+@typeparam T
+
+@if (error is not null)
+{
+    <p class="error">@error</p>
+    <button @onclick="LoadAsync">Retry</button>
+}
+else if (!loaded)
+{
+    <p class="loading">Loading...</p>
+}
+else
+{
+    @ChildContent(data!)
+}
+
+@code {
+    [Parameter, EditorRequired] public Func<Task<T>> Load { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment<T> ChildContent { get; set; } = default!;
+
+    private T? data;
+    private bool loaded;
+    private string? error;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        error = null;
+        loaded = false;
+        try
+        {
+            data = await Load();
+            loaded = true;
+        }
+        catch (HttpRequestException ex)
+        {
+            error = ex.Message;
+        }
+    }
+}

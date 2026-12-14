@@ -1,0 +1,8 @@
+@* Example: reads a cascading value: no parameter has to be passed through the levels between.
+   Module: blazor/04-component-composition (basics) *@
+
+<span class="theme">@(Theme?.Name ?? "none")</span>
+
+@code {
+    [CascadingParameter] public Theme? Theme { get; set; }
+}

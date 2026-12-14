@@ -1,0 +1,10 @@
+@* Example: a tab renders nothing itself; the container shows its content.
+   Module: blazor/04-component-composition (advanced) *@
+
+@code {
+    [CascadingParameter] public Ex03_Tabs Parent { get; set; } = default!;
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    protected override void OnInitialized() => Parent.Add(this);
+}

@@ -63,4 +63,5 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [02 · Компоненты и Razor](../02-components-and-razor/overview.ru.md)
+- Дальше: [04 · Композиция компонентов](../04-component-composition/overview.ru.md)
 - [C#: делегаты, события и лямбды](../../../csharp/modules/09-delegates-events-lambdas/overview.ru.md), [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md)

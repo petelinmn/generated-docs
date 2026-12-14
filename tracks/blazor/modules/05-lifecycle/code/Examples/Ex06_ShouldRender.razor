@@ -1,0 +1,23 @@
+@* Example: ShouldRender skips a render when nothing visible changed.
+   Module: blazor/05-lifecycle (expert) *@
+
+<p>@Value (@renders)</p>
+
+@code {
+    [Parameter] public int Value { get; set; }
+
+    private int? shown;
+    private int renders;
+
+    protected override bool ShouldRender() => shown != Value;
+
+    protected override void OnAfterRender(bool firstRender) => shown = Value;
+
+    protected override void OnParametersSet()
+    {
+        if (shown != Value)
+        {
+            renders++;
+        }
+    }
+}

@@ -1,0 +1,19 @@
+@* Example: a page that reports a missing record as not found.
+   Module: blazor/06-routing-and-navigation (expert) *@
+
+@page "/orders/{Id:int}"
+@inject NavigationManager Navigation
+
+<h1>Order @Id</h1>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Id > 100)
+        {
+            Navigation.NotFound();
+        }
+    }
+}

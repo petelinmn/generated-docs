@@ -1,0 +1,17 @@
+@* Solution: exercise 4 - a widget host that does not fail on an unknown widget.
+   Module: blazor/04-component-composition (exercises) *@
+
+@if (Registry.TryGetValue(Name, out var type))
+{
+    <DynamicComponent Type="type" Parameters="Parameters" />
+}
+else
+{
+    <p class="unknown">Unknown widget: @Name</p>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, Type> Registry { get; set; } = default!;
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public IDictionary<string, object>? Parameters { get; set; }
+}

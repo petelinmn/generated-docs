@@ -1,0 +1,44 @@
+@* Example: logs every lifecycle method in the order the framework calls them.
+   Module: blazor/05-lifecycle (basics) *@
+
+@implements IDisposable
+
+<p>@Value</p>
+
+@code {
+    [Parameter] public int Value { get; set; }
+    [Parameter, EditorRequired] public List<string> Log { get; set; } = default!;
+    [Parameter] public Func<Task>? Load { get; set; }
+
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        // Log is read from the view: the properties are not assigned yet.
+        parameters.GetValueOrDefault<List<string>>(nameof(Log))?.Add("SetParametersAsync");
+        return base.SetParametersAsync(parameters);
+    }
+
+    protected override void OnInitialized() => Log.Add("OnInitialized");
+
+    protected override async Task OnInitializedAsync()
+    {
+        Log.Add("OnInitializedAsync start");
+        if (Load is not null)
+        {
+            await Load();
+        }
+        Log.Add("OnInitializedAsync end");
+    }
+
+    protected override void OnParametersSet() => Log.Add($"OnParametersSet Value={Value}");
+
+    protected override bool ShouldRender()
+    {
+        Log.Add("ShouldRender");
+        return true;
+    }
+
+    protected override void OnAfterRender(bool firstRender) =>
+        Log.Add($"OnAfterRender firstRender={firstRender}");
+
+    public void Dispose() => Log.Add("Dispose");
+}

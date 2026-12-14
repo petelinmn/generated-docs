@@ -1,0 +1,16 @@
+@* Solution: exercise 4 - focus the input once, after it exists in the DOM.
+   Module: blazor/05-lifecycle (exercises) *@
+
+<input @ref="input" />
+
+@code {
+    private ElementReference input;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await input.FocusAsync();
+        }
+    }
+}

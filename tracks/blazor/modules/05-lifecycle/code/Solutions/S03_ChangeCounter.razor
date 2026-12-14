@@ -1,0 +1,21 @@
+@* Solution: exercise 3 - count how many times the key parameter really changed.
+   Module: blazor/05-lifecycle (exercises) *@
+
+<p>@Key: @changes</p>
+
+@code {
+    [Parameter, EditorRequired] public string Key { get; set; } = "";
+    [Parameter] public string? Note { get; set; }
+
+    private string? previous;
+    private int changes;
+
+    protected override void OnParametersSet()
+    {
+        if (previous is not null && previous != Key)
+        {
+            changes++;
+        }
+        previous = Key;
+    }
+}

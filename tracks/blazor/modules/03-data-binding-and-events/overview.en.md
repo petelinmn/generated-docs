@@ -63,4 +63,5 @@ Binding connects a component field with an input element in both directions, and
 ## Related materials
 
 - Prerequisites: [02 · Components and Razor](../02-components-and-razor/overview.en.md)
+- Next: [04 · Component composition](../04-component-composition/overview.en.md)
 - [C#: delegates, events and lambdas](../../../csharp/modules/09-delegates-events-lambdas/overview.en.md), [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md)

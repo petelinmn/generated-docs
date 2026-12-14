@@ -1,0 +1,24 @@
+@* Example: the component renders before the data arrives, so it needs a loading state.
+   Module: blazor/05-lifecycle (basics) *@
+
+@if (items is null)
+{
+    <p class="loading">Loading...</p>
+}
+else
+{
+    <ul>
+        @foreach (var item in items)
+        {
+            <li @key="item">@item</li>
+        }
+    </ul>
+}
+
+@code {
+    [Parameter, EditorRequired] public Func<Task<string[]>> Load { get; set; } = default!;
+
+    private string[]? items;
+
+    protected override async Task OnInitializedAsync() => items = await Load();
+}

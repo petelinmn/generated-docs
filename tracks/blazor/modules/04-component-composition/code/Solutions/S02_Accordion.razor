@@ -1,0 +1,18 @@
+@* Solution: exercise 2 - an accordion where only one section is open.
+   Module: blazor/04-component-composition (exercises) *@
+
+<CascadingValue Value="this">
+    @ChildContent
+</CascadingValue>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    internal string? Open { get; private set; }
+
+    internal void Toggle(string title)
+    {
+        Open = Open == title ? null : title;
+        StateHasChanged();
+    }
+}
