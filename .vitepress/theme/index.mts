@@ -1,5 +1,6 @@
 import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
+import ParagraphTranslation from './ParagraphTranslation.vue'
 import Progress from './Progress.vue'
 import TermPopup from './TermPopup.vue'
 import TermToggle from './TermToggle.vue'
@@ -12,6 +13,6 @@ export default {
       'doc-before': () => h(Progress),
       'nav-bar-content-after': () => h(TermToggle),
       'nav-screen-content-after': () => h(TermToggle),
-      'layout-bottom': () => h(TermPopup),
+      'layout-bottom': () => [h(TermPopup), h(ParagraphTranslation)],
     }),
 }

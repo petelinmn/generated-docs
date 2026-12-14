@@ -5,6 +5,7 @@ import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { glossaryModule, glossaryScopes, termHints } from './glossary.mts'
 import { groupTracks } from './groups.mts'
+import { paragraphNumbers } from './paragraphs.mts'
 import { localeSearchIndex } from './search.mts'
 import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
 
@@ -178,6 +179,7 @@ export default withMermaid(
             }
           }
         })
+        paragraphNumbers(md, originalSource)
         termHints(md, base)
         // `{{ … }}` in inline code (Go templates, C# interpolation) must not be treated as a Vue expression.
         const inline = md.renderer.rules.code_inline!

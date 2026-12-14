@@ -44,3 +44,36 @@ html.terms-off .vp-doc .term code {
   font-size: 14px;
   font-weight: 400;
 }
+
+/* "Show in the other language" button at the end of a paragraph (see ParagraphTranslation.vue):
+   visible while the paragraph is hovered; always visible, but muted, where there is no hover. */
+.vp-doc .tr-button {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: -0.12em;
+  background: var(--vp-c-text-3);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  -webkit-mask: var(--tr-icon) center / contain no-repeat;
+  mask: var(--tr-icon) center / contain no-repeat;
+  --tr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6'/%3E%3C/svg%3E");
+}
+.vp-doc p:hover > .tr-button {
+  opacity: 1;
+}
+.vp-doc .tr-button:hover {
+  background: var(--vp-c-brand-1);
+}
+/* the mask would clip an outline, so keyboard focus is shown with the colour */
+.vp-doc .tr-button:focus-visible {
+  opacity: 1;
+  background: var(--vp-c-brand-1);
+}
+@media (hover: none) {
+  .vp-doc .tr-button {
+    opacity: 0.5;
+  }
+}
