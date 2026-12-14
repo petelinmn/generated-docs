@@ -1,0 +1,11 @@
+@* Example: shows different markup to anonymous users, signed-in users and admins.
+   Module: blazor/12-authentication (basics) *@
+
+<AuthorizeView>
+    <Authorized><p>Hello, @context.User.Identity?.Name</p></Authorized>
+    <NotAuthorized><p>Please sign in</p></NotAuthorized>
+</AuthorizeView>
+
+<AuthorizeView Roles="admin">
+    <button>delete everything</button>
+</AuthorizeView>

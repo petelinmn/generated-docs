@@ -160,3 +160,9 @@ updated: 2026-12-14
 <!-- match: js interop, javascript interop, `IJSRuntime`, `JSInvokable` -->
 
 Вызовы JavaScript из C# и обратно. [Подробнее](modules/11-js-interop/basics.ru.md)
+
+## ClaimsPrincipal
+
+<!-- match: =ClaimsPrincipal, `ClaimsIdentity` -->
+
+Пользователь в .NET: набор утверждений (claims) о нём. [Подробнее](modules/12-authentication/expert.ru.md)

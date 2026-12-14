@@ -1,0 +1,12 @@
+@* Example: the router that checks [Authorize] and shows what to do otherwise.
+   Module: blazor/12-authentication (advanced) *@
+
+<Router AppAssembly="typeof(Ex03_Routes).Assembly">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData">
+            <NotAuthorized>
+                <p id="denied">@(context.User.Identity?.IsAuthenticated == true ? "No access" : "Sign in first")</p>
+            </NotAuthorized>
+        </AuthorizeRouteView>
+    </Found>
+</Router>

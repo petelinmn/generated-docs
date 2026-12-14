@@ -170,7 +170,7 @@ JSON, camelCase.
 
 ## Связанные материалы
 
-- Дальше: 12 · Аутентификация — в [дорожной карте](../../overview.ru.md)
+- Дальше: [12 · Аутентификация и авторизация](../12-authentication/expert.ru.md)
 - [JavaScript](../../../javascript/overview.ru.md)
 
 ## Источники

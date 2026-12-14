@@ -59,4 +59,5 @@ Blazor не заменяет всё API браузера, поэтому C# ум
 ## Связанные материалы
 
 - Пререквизиты: [05 · Жизненный цикл](../05-lifecycle/overview.ru.md)
+- Дальше: [12 · Аутентификация и авторизация](../12-authentication/overview.ru.md)
 - [JavaScript](../../../javascript/overview.ru.md)

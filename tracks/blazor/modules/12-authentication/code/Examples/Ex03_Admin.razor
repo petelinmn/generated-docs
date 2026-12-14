@@ -1,0 +1,7 @@
+@* Example: a page only for the admin role.
+   Module: blazor/12-authentication (basics) *@
+
+@page "/admin"
+@attribute [Authorize(Roles = "admin")]
+
+<h1>Admin</h1>

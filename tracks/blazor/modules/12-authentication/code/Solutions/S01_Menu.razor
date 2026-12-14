@@ -1,0 +1,17 @@
+@* Solution: exercise 1 - a menu whose items depend on the user.
+   Module: blazor/12-authentication (exercises) *@
+
+<nav>
+    <a href="">Home</a>
+    <AuthorizeView>
+        <Authorized>
+            <a href="orders">Orders</a>
+        </Authorized>
+        <NotAuthorized>
+            <a href="account/login">Sign in</a>
+        </NotAuthorized>
+    </AuthorizeView>
+    <AuthorizeView Roles="admin,manager" Context="staff">
+        <a href="reports">Reports</a>
+    </AuthorizeView>
+</nav>

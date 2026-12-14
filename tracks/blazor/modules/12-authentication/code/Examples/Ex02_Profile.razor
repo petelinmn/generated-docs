@@ -1,0 +1,17 @@
+@* Example: reads the current user in code.
+   Module: blazor/12-authentication (basics) *@
+
+<p id="user">@name</p>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState>? State { get; set; }
+
+    private string name = "";
+
+    // Not OnInitializedAsync: after sign-in or sign-out a new task arrives as a parameter.
+    protected override async Task OnParametersSetAsync()
+    {
+        var user = (await State!).User;
+        name = user.Identity?.IsAuthenticated == true ? user.Identity.Name! : "anonymous";
+    }
+}

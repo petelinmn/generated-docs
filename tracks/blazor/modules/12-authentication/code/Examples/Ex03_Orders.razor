@@ -1,0 +1,8 @@
+@* Example: a page only for signed-in users.
+   Module: blazor/12-authentication (basics) *@
+
+@page "/orders"
+@attribute [Authorize]
+
+<h1>Orders</h1>
+<Ex02_Profile />

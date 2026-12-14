@@ -160,3 +160,9 @@ A static response in parts: a placeholder first, the finished markup later. [Rea
 <!-- match: js interop, javascript interop, `IJSRuntime`, `JSInvokable` -->
 
 Calls from C# to JavaScript and back. [Read more](modules/11-js-interop/basics.en.md)
+
+## ClaimsPrincipal
+
+<!-- match: =ClaimsPrincipal, `ClaimsIdentity` -->
+
+A user in .NET: a set of claims about them. [Read more](modules/12-authentication/expert.en.md)

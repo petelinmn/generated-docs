@@ -1,0 +1,23 @@
+@* Example: checks the permission again when the action is executed.
+   Module: blazor/12-authentication (expert) *@
+
+@inject IAuthorizationService Authorization
+
+<AuthorizeView Policy="Owner" Resource="Item">
+    <Authorized><button @onclick="() => DeleteAsync(context)">delete</button></Authorized>
+    <NotAuthorized><span>read only</span></NotAuthorized>
+</AuthorizeView>
+<p id="status">@status</p>
+
+@code {
+    [Parameter, EditorRequired] public Document Item { get; set; } = default!;
+
+    private string status = "";
+
+    private async Task DeleteAsync(AuthenticationState state)
+    {
+        // Hiding the button is not protection: the rights may have changed since the render.
+        var result = await Authorization.AuthorizeAsync(state.User, Item, "Owner");
+        status = result.Succeeded ? "deleted" : "forbidden";
+    }
+}
