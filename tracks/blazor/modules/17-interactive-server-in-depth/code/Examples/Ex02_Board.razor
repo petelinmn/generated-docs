@@ -1,0 +1,25 @@
+@* Example: updating a component from an event raised by another circuit.
+   Module: blazor/17-interactive-server-in-depth (advanced) *@
+
+@implements IDisposable
+@inject Ex02_Announcer Announcer
+
+<input id="text" @bind="text" />
+<button id="send" @onclick="() => Announcer.Announce(text)">send to everyone</button>
+<p id="last">@last</p>
+
+@code {
+    private string text = "";
+    private string last = "";
+
+    protected override void OnInitialized() => Announcer.Announced += OnAnnounced;
+
+    // The event arrives on the sender's thread: switch to this circuit first.
+    private void OnAnnounced(string message) => _ = InvokeAsync(() =>
+    {
+        last = message;
+        StateHasChanged();
+    });
+
+    public void Dispose() => Announcer.Announced -= OnAnnounced;
+}

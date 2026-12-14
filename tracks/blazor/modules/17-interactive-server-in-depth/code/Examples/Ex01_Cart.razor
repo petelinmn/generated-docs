@@ -1,0 +1,14 @@
+@* Example: state that survives a paused or evicted circuit.
+   Module: blazor/17-interactive-server-in-depth (basics) *@
+
+<button id="add" @onclick="() => Count++">add</button>
+<p id="persisted">persisted: @Count</p>
+<p id="plain">plain field: @plain</p>
+<button id="other" @onclick="() => plain++">add to the field</button>
+
+@code {
+    [PersistentState]
+    public int Count { get; set; }
+
+    private int plain;
+}

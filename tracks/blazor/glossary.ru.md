@@ -196,3 +196,9 @@ updated: 2026-12-14
 <!-- match: AOT -->
 
 Компиляция кода в машинный (для браузера — в WebAssembly) до запуска, а не во время работы. [Подробнее](modules/16-webassembly-in-depth/expert.ru.md)
+
+## Sticky sessions
+
+<!-- match: sticky sessions, Sticky sessions, привязка сессии, привязки сессии, привязку сессии -->
+
+Балансировщик направляет запросы одного клиента на один и тот же сервер. [Подробнее](modules/17-interactive-server-in-depth/advanced.ru.md)

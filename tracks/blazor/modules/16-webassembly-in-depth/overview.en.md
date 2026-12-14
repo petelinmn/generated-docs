@@ -60,4 +60,5 @@ In WebAssembly these are `True` and `WebAssembly`.
 ## Related materials
 
 - Prerequisites: [08 · Render modes](../08-render-modes/overview.en.md), [11 · JavaScript interop](../11-js-interop/overview.en.md)
+- Next: [17 · Interactive Server in depth](../17-interactive-server-in-depth/overview.en.md)
 - [JavaScript: modules](../../../javascript/overview.en.md)

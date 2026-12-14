@@ -158,7 +158,7 @@ The browser requires CORS permission from the API.
 
 ## Related materials
 
-- Next: 17 · Interactive Server in depth, in the [roadmap](../../overview.en.md)
+- Next: [17 · Interactive Server in depth](../17-interactive-server-in-depth/expert.en.md)
 - [Rendering performance](../15-rendering-performance/expert.en.md)
 
 ## Sources

@@ -158,7 +158,7 @@ updated: 2026-12-14
 
 ## Связанные материалы
 
-- Дальше: 17 · Interactive Server подробно — в [дорожной карте](../../overview.ru.md)
+- Дальше: [17 · Interactive Server подробно](../17-interactive-server-in-depth/expert.ru.md)
 - [Производительность рендеринга](../15-rendering-performance/expert.ru.md)
 
 ## Источники

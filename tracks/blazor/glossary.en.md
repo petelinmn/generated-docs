@@ -196,3 +196,9 @@ Removing unused code on publishing to make the application smaller. [Read more](
 <!-- match: AOT -->
 
 Compiling code to native form (WebAssembly in a browser) before running rather than at run time. [Read more](modules/16-webassembly-in-depth/expert.en.md)
+
+## Sticky sessions
+
+<!-- match: sticky sessions, Sticky sessions, session affinity -->
+
+A load balancer sends requests of one client to the same server. [Read more](modules/17-interactive-server-in-depth/advanced.en.md)
