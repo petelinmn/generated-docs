@@ -62,4 +62,5 @@ ENTRYPOINT ["dotnet", "Shop.dll"]
 ## Related materials
 
 - Prerequisites: [17 · Interactive Server in depth](../17-interactive-server-in-depth/overview.en.md), [16 · WebAssembly in depth](../16-webassembly-in-depth/overview.en.md)
+- Next: [20 · Application architecture](../20-architecture/overview.en.md)
 - [Docker](../../../docker/overview.en.md), [Kubernetes](../../../kubernetes/overview.en.md)

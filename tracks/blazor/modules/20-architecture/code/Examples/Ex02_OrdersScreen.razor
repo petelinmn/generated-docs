@@ -1,0 +1,17 @@
+@* Example: the component only draws the view model.
+   Module: blazor/20-architecture (advanced) *@
+
+@inject Ex02_OrdersViewModel Model
+
+<input id="minimum" type="number" @bind="Model.Minimum" />
+<p id="total">Total: @Model.VisibleTotal</p>
+<ul>
+    @foreach (var order in Model.Visible)
+    {
+        <li @key="order.Id">@order.Customer</li>
+    }
+</ul>
+
+@code {
+    protected override Task OnInitializedAsync() => Model.LoadAsync();
+}

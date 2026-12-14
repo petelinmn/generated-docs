@@ -157,7 +157,7 @@ With the browser console and network tab: the script and the WebSocket.
 
 ## Related materials
 
-- Next: 20 · Architecture, in the [roadmap](../../overview.en.md)
+- Next: [20 · Application architecture](../20-architecture/expert.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)
 
 ## Sources

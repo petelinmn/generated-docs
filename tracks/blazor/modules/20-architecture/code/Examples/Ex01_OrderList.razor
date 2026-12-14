@@ -1,0 +1,24 @@
+@* Example: a component that knows only the contract.
+   Module: blazor/20-architecture (basics) *@
+
+@inject IOrderSource Source
+
+@if (orders is null)
+{
+    <p>Loading…</p>
+}
+else
+{
+    <ul>
+        @foreach (var order in orders)
+        {
+            <li @key="order.Id">@order.Customer: @order.Total</li>
+        }
+    </ul>
+}
+
+@code {
+    private IReadOnlyList<Order>? orders;
+
+    protected override async Task OnInitializedAsync() => orders = await Source.GetAsync();
+}

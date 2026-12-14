@@ -1,0 +1,15 @@
+@* Example: a component that reads the store and sends actions.
+   Module: blazor/20-architecture (advanced) *@
+
+@implements IDisposable
+@inject CartStore Store
+
+<button id="add" @onclick='() => Store.Dispatch(new Add("tea"))'>add tea</button>
+<button id="clear" @onclick="() => Store.Dispatch(new Clear())">clear</button>
+<p id="count">items: @Store.State.Items.Count</p>
+
+@code {
+    protected override void OnInitialized() => Store.Changed += StateHasChanged;
+
+    public void Dispose() => Store.Changed -= StateHasChanged;
+}

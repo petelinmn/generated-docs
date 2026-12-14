@@ -1,0 +1,14 @@
+@* Example: a shell that draws the registered features.
+   Module: blazor/20-architecture (expert) *@
+
+@inject IEnumerable<Feature> Features
+
+@foreach (var feature in Features)
+{
+    <section @key="feature.Title">
+        <h2>@feature.Title</h2>
+        <ErrorBoundary>
+            <DynamicComponent Type="feature.Widget" />
+        </ErrorBoundary>
+    </section>
+}

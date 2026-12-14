@@ -220,3 +220,9 @@ A header listing where a page is allowed to load and run resources from. [Read m
 <!-- match: Data Protection -->
 
 The ASP.NET Core subsystem that encrypts cookies, antiforgery tokens and other state; copies of an application need shared keys. [Read more](modules/19-deployment/advanced.en.md)
+
+## View model
+
+<!-- match: view model, view models -->
+
+A class that keeps the state and logic of a screen apart from markup. [Read more](modules/20-architecture/advanced.en.md)

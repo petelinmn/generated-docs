@@ -220,3 +220,9 @@ updated: 2026-12-14
 <!-- match: Data Protection -->
 
 Подсистема ASP.NET Core, которая шифрует cookie, antiforgery-токены и другое состояние; копиям приложения нужны общие ключи. [Подробнее](modules/19-deployment/advanced.ru.md)
+
+## View model
+
+<!-- match: view model, модель представления, модели представления, модель представления (view model) -->
+
+Класс, который держит состояние и логику экрана отдельно от разметки. [Подробнее](modules/20-architecture/advanced.ru.md)

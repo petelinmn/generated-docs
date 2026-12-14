@@ -1,0 +1,15 @@
+@* Solution: exercise 3 - a navigation menu built from the registered features.
+   Module: blazor/20-architecture (exercises) *@
+
+@inject IEnumerable<Examples.Feature> Features
+
+<nav>
+    @foreach (var feature in Features.OrderBy(f => f.Title))
+    {
+        <a @key="feature.Title" href="@Slug(feature.Title)">@feature.Title</a>
+    }
+</nav>
+
+@code {
+    private static string Slug(string title) => title.ToLowerInvariant().Replace(' ', '-');
+}

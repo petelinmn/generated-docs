@@ -82,3 +82,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - Проектирование ПО: [11 · Предметно-ориентированное проектирование](../../../software-design/modules/11-domain-driven-design/overview.ru.md)
 - [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)
 - [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)
+- [Архитектура приложения на Blazor](../../../blazor/modules/20-architecture/overview.ru.md)

@@ -62,4 +62,5 @@ ENTRYPOINT ["dotnet", "Shop.dll"]
 ## Связанные материалы
 
 - Пререквизиты: [17 · Interactive Server подробно](../17-interactive-server-in-depth/overview.ru.md), [16 · WebAssembly подробно](../16-webassembly-in-depth/overview.ru.md)
+- Дальше: [20 · Архитектура приложения](../20-architecture/overview.ru.md)
 - [Docker](../../../docker/overview.ru.md), [Kubernetes](../../../kubernetes/overview.ru.md)
