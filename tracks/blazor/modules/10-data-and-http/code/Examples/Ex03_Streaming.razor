@@ -1,0 +1,24 @@
+@* Example: streaming rendering: a static page shows a placeholder, then the data.
+   Module: blazor/10-data-and-http (advanced) *@
+
+@page "/streaming"
+@attribute [StreamRendering]
+
+@if (value is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <p>@value</p>
+}
+
+@code {
+    private string? value;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(200);
+        value = "data is here";
+    }
+}

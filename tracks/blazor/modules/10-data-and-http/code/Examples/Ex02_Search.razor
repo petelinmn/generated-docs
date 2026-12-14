@@ -1,0 +1,46 @@
+@* Example: search as you type: wait for a pause and cancel the previous request.
+   Module: blazor/10-data-and-http (advanced) *@
+
+@implements IDisposable
+@inject IProductSource Source
+
+<input @bind="text" @bind:event="oninput" @bind:after="SearchAsync" />
+
+<ul>
+    @foreach (var product in found)
+    {
+        <li @key="product.Id">@product.Name</li>
+    }
+</ul>
+
+@code {
+    [Parameter] public TimeSpan Delay { get; set; } = TimeSpan.FromMilliseconds(300);
+
+    private string text = "";
+    private Product[] found = [];
+    private CancellationTokenSource? cts;
+
+    private async Task SearchAsync()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+        var current = cts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(Delay, current.Token);
+            var result = await Source.ListAsync(text, current.Token);
+            current.Token.ThrowIfCancellationRequested();
+            found = result;
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer keystroke replaced this search.
+        }
+    }
+
+    public void Dispose()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+    }
+}

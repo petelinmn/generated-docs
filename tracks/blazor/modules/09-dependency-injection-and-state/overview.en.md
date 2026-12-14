@@ -59,5 +59,6 @@ Services come into components from DI, but lifetimes in Blazor behave differentl
 ## Related materials
 
 - Prerequisites: [08 · Render modes](../08-render-modes/overview.en.md)
+- Next: [10 · Data and HTTP](../10-data-and-http/overview.en.md)
 - [C#: DI and configuration](../../../csharp/modules/13-di-config-logging/overview.en.md)
 - [Angular: DI](../../../angular/overview.en.md)

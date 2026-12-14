@@ -1,0 +1,59 @@
+@* Example: the four states of a data screen: loading, error, empty, data.
+   Module: blazor/10-data-and-http (basics) *@
+
+@implements IDisposable
+@inject IProductSource Source
+
+@if (error is not null)
+{
+    <p class="error">@error</p>
+    <button @onclick="LoadAsync">retry</button>
+}
+else if (products is null)
+{
+    <p class="loading">Loading...</p>
+}
+else if (products.Length == 0)
+{
+    <p class="empty">No products</p>
+}
+else
+{
+    <ul>
+        @foreach (var product in products)
+        {
+            <li @key="product.Id">@product.Name</li>
+        }
+    </ul>
+}
+
+@code {
+    private readonly CancellationTokenSource cts = new();
+    private Product[]? products;
+    private string? error;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        (products, error) = (null, null);
+        try
+        {
+            products = await Source.ListAsync("", cts.Token);
+        }
+        catch (HttpRequestException ex)
+        {
+            error = $"Could not load: {ex.StatusCode?.ToString() ?? ex.Message}";
+        }
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        {
+            // The component is gone, nothing to show.
+        }
+    }
+
+    public void Dispose()
+    {
+        cts.Cancel();
+        cts.Dispose();
+    }
+}

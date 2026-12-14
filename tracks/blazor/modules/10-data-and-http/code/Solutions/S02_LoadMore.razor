@@ -1,0 +1,46 @@
+@* Solution: exercise 2 - load the list page by page.
+   Module: blazor/10-data-and-http (exercises) *@
+
+<ul>
+    @foreach (var item in items)
+    {
+        <li @key="item">@item</li>
+    }
+</ul>
+
+@if (hasMore)
+{
+    <button disabled="@loading" @onclick="LoadAsync">more</button>
+}
+
+@code {
+    // Returns one page; a page shorter than PageSize is the last one.
+    [Parameter, EditorRequired] public Func<int, int, Task<string[]>> Load { get; set; } = default!;
+    [Parameter] public int PageSize { get; set; } = 3;
+
+    private readonly List<string> items = [];
+    private bool hasMore = true;
+    private bool loading;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        if (loading)
+        {
+            return;
+        }
+
+        loading = true;
+        try
+        {
+            var page = await Load(items.Count, PageSize);
+            items.AddRange(page);
+            hasMore = page.Length == PageSize;
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}

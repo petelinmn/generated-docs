@@ -1,0 +1,14 @@
+@* Example: the root component of the demo server.
+   Module: blazor/10-data-and-http (advanced) *@
+
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <Router AppAssembly="typeof(Ex04_App).Assembly">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" />
+        </Found>
+    </Router>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

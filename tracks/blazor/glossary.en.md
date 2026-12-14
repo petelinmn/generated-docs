@@ -148,3 +148,9 @@ An attack where another site sends a request on behalf of a signed-in user. [Rea
 <!-- match: state container -->
 
 A service with data and a change event that components subscribe to. [Read more](modules/09-dependency-injection-and-state/basics.en.md)
+
+## Streaming rendering
+
+<!-- match: streaming rendering, `StreamRendering` -->
+
+A static response in parts: a placeholder first, the finished markup later. [Read more](modules/10-data-and-http/advanced.en.md)

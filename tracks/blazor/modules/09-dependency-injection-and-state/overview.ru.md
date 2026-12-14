@@ -59,5 +59,6 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [08 · Режимы отрисовки](../08-render-modes/overview.ru.md)
+- Дальше: [10 · Данные и HTTP](../10-data-and-http/overview.ru.md)
 - [C#: DI и конфигурация](../../../csharp/modules/13-di-config-logging/overview.ru.md)
 - [Angular: DI](../../../angular/overview.ru.md)

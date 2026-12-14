@@ -176,7 +176,7 @@ public sealed class CasualGreeter : IGreeter
 
 ## Связанные материалы
 
-- Дальше: 10 · Данные и HTTP — в [дорожной карте](../../overview.ru.md)
+- Дальше: [10 · Данные и HTTP](../10-data-and-http/expert.ru.md)
 - [Кэширование в ASP.NET Core](../../../csharp/recipes/caching/overview.ru.md)
 
 ## Источники
