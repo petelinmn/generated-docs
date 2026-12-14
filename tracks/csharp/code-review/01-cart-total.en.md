@@ -89,7 +89,7 @@ public sealed class CartCalculator
 
 ## How to work through it
 
-Write your comments as you would leave them in the PR: the line, what will happen, how serious it is, how to fix it. Open the walkthrough only after that. You can also do it in the chat with `/review-me csharp 01`: Claude compares your comments with the walkthrough.
+Write your comments as you would leave them in the PR: the line, what will happen, how serious it is, how to fix it. Open the walkthrough only after that.
 
 ## Walkthrough
 

@@ -24,8 +24,6 @@ Code review practice: you get a change from a pull request with its requirements
 2. Write down your comments: the line, what will happen, how serious it is, how to fix it.
 3. Open the walkthrough and compare. Count both misses and false alarms: every task has code that looks suspicious but is correct.
 
-In the chat the `/review-me csharp` command does the same: it takes your comments, goes through them and saves the misses to `review.md` for repetition.
-
 ## Severity of comments
 
 | Severity | Meaning |

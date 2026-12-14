@@ -75,7 +75,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 ## Code review
 
-[Code review tasks](code-review/overview.en.md) — changes from a PR with planted problems, topics mixed. Practice in the chat with `/review-me csharp`.
+[Code review tasks](code-review/overview.en.md) — changes from a PR with planted problems, topics mixed.
 
 ## Libraries
 
