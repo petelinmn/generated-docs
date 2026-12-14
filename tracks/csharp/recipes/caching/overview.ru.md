@@ -68,3 +68,4 @@ var value = await hc.GetOrCreateAsync("key", async ct => await Load(ct));
 - [Кэширование как часть архитектуры](../../../system-design/modules/03-caching/overview.ru.md)
 - [Применение: сокращатель ссылок](../../../system-design/recipes/url-shortener/overview.ru.md)
 Клиент Redis для Python: [redis-py](../../../redis/libraries/redis-py/overview.ru.md).
+- ASP.NET Core: [Кэширование](../../../aspnet-core/modules/12-caching/overview.ru.md)

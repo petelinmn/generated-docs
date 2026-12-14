@@ -82,3 +82,4 @@ finally
 - [Ошибки в Go](../../../golang/modules/05-errors/overview.ru.md)
 - [Обработка ошибок в Rust](../../../rust/modules/05-error-handling/overview.ru.md)
 - [Ошибки в интерфейсе Blazor](../../../blazor/modules/13-error-handling-and-logging/overview.ru.md)
+- ASP.NET Core: [Обработка ошибок](../../../aspnet-core/modules/08-error-handling/overview.ru.md)

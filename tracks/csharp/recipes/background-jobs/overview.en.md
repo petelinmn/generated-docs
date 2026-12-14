@@ -79,3 +79,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [Recipe: task queue with retries](../../../rabbitmq/recipes/task-queue-with-retries/overview.en.md)
 - [Python: background tasks](../../../python/recipes/background-tasks/overview.en.md)
 - [Cloud: serverless](../../../cloud/modules/08-serverless/overview.en.md)
+- ASP.NET Core: [Background services](../../../aspnet-core/modules/14-background-services/overview.en.md)

@@ -82,3 +82,4 @@ finally
 - [Go errors](../../../golang/modules/05-errors/overview.en.md)
 - [Rust error handling](../../../rust/modules/05-error-handling/overview.en.md)
 - [Errors in the Blazor UI](../../../blazor/modules/13-error-handling-and-logging/overview.en.md)
+- ASP.NET Core: [Error handling](../../../aspnet-core/modules/08-error-handling/overview.en.md)

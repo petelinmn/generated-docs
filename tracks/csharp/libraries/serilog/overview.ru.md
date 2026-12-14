@@ -70,3 +70,4 @@ Log.CloseAndFlush();
 - [System design: наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
 - [Python: structlog](../../../python/libraries/structlog/overview.ru.md) — структурные логи в Python
 Аналог в JavaScript: [Pino](../../../javascript/libraries/pino/overview.ru.md)
+- ASP.NET Core: [Развёртывание и наблюдаемость](../../../aspnet-core/modules/19-deployment-and-observability/overview.ru.md)

@@ -71,3 +71,4 @@ class ChatHub : Hub
 - In other tracks: [Python](../../../python/overview.en.md) — WebSockets in asyncio
 - Recipes and libraries: [gRPC service](../grpc-service/overview.en.md)
 - Blazor Interactive Server runs over SignalR: [Blazor: the first app](../../../blazor/modules/01-first-app/overview.en.md)
+- ASP.NET Core: [SignalR and gRPC](../../../aspnet-core/modules/18-realtime-and-grpc/overview.en.md)

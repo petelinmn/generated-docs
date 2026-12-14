@@ -81,3 +81,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Estimating before measuring: [complexity analysis](../../../algorithms/modules/01-complexity-analysis/overview.en.md)
 - Theory: [JIT compilation](../../../compilers/modules/10-jit/overview.en.md) — warm-up, compilation tiers and deoptimization
 - [Rendering performance in Blazor](../../../blazor/modules/15-rendering-performance/overview.en.md)
+- ASP.NET Core: [Performance and Native AOT](../../../aspnet-core/modules/17-performance-and-aot/overview.en.md)

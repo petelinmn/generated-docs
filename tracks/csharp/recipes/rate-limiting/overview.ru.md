@@ -75,3 +75,4 @@ app.MapGet("/fixed", () => "ok").RequireRateLimiting("fixed");
 - [Для нескольких экземпляров: распределённый rate limiter](../../../system-design/recipes/distributed-rate-limiter/overview.ru.md)
 - [Примитивы синхронизации: SemaphoreSlim и другие](../../modules/18a-synchronization-primitives/overview.ru.md)
 - Безопасность приложений: [Безопасность API](../../../application-security/modules/11-api-security/overview.ru.md)
+- ASP.NET Core: [Производительность и Native AOT](../../../aspnet-core/modules/17-performance-and-aot/overview.ru.md)

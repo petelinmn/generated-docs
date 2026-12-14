@@ -17,11 +17,18 @@
 | [Дискретная математика и теория вычислений](tracks/theory-of-computation/overview.ru.md) | логика, графы, автоматы, вычислимость, P и NP |
 | [Компиляторы и языки программирования](tracks/compilers/overview.ru.md) | лексер и парсер, типы, байт-код, оптимизации, сборка мусора, JIT |
 
-### Языки
+### .NET
 
 | Трек | О чём |
 |---|---|
 | [C# / .NET](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность |
+| [ASP.NET Core](tracks/aspnet-core/overview.ru.md) | хостинг, middleware, маршрутизация, Minimal API и MVC, аутентификация, кэширование, Kestrel, развёртывание |
+| [Blazor](tracks/blazor/overview.ru.md) | компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность |
+
+### Языки
+
+| Трек | О чём |
+|---|---|
 | [Python](tracks/python/overview.ru.md) | язык, типизация, asyncio, pytest, FastAPI, работа с данными |
 | [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер |
 | [TypeScript](tracks/typescript/overview.ru.md) | система типов, дженерики, условные типы, конфигурация, vitest |
@@ -35,7 +42,6 @@
 | [React](tracks/react/overview.ru.md) | компоненты, JSX, состояние, хуки, производительность, тестирование |
 | [RxJS](tracks/rxjs/overview.ru.md) | потоки и подписки, операторы, комбинирование, Subject, ошибки, тестирование |
 | [Angular](tracks/angular/overview.ru.md) | компоненты, сигналы, DI, маршрутизация, формы, HTTP, SSR, производительность |
-| [Blazor](tracks/blazor/overview.ru.md) | компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность |
 
 ### Данные и сообщения
 

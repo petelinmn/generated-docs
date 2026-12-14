@@ -66,3 +66,4 @@ for a in ["93.184.216.34", "127.0.0.1", "169.254.169.254"]:
 - Architecture: [security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - Agents with network access: [LLM security](../../../llm/modules/16-security/overview.en.md)
 - Next step: [07 · Files and paths](../07-files-and-paths/overview.en.md)
+- ASP.NET Core: [Outgoing HTTP calls](../../../aspnet-core/modules/13-http-clients/overview.en.md)

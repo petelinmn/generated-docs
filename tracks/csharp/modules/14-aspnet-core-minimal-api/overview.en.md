@@ -83,3 +83,4 @@ Analogue in JavaScript: [Fastify](../../../javascript/libraries/fastify/overview
 - If the API stores passwords: [password storage](../../../cryptography/modules/04-password-storage/overview.en.md)
 - REST theory: [REST as an architectural style](../../../software-design/modules/15-rest-architecture/overview.en.md)
 - A C# UI on top of ASP.NET Core: [Blazor: the first app](../../../blazor/modules/01-first-app/overview.en.md)
+- ASP.NET Core: [Minimal APIs](../../../aspnet-core/modules/04-minimal-apis/overview.en.md)

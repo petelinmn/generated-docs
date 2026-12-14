@@ -66,3 +66,4 @@ for a in ["93.184.216.34", "127.0.0.1", "169.254.169.254"]:
 - Архитектура: [архитектура безопасности](../../../system-design/modules/15-security-architecture/overview.ru.md)
 - Агенты с доступом к сети: [безопасность LLM](../../../llm/modules/16-security/overview.ru.md)
 - Следующий шаг: [07 · Файлы и пути](../07-files-and-paths/overview.ru.md)
+- ASP.NET Core: [Исходящие HTTP-вызовы](../../../aspnet-core/modules/13-http-clients/overview.ru.md)

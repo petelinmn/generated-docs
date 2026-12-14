@@ -68,3 +68,4 @@ var value = await hc.GetOrCreateAsync("key", async ct => await Load(ct));
 - [Caching as part of architecture](../../../system-design/modules/03-caching/overview.en.md)
 - [Applied: URL shortener](../../../system-design/recipes/url-shortener/overview.en.md)
 The Redis client for Python: [redis-py](../../../redis/libraries/redis-py/overview.en.md).
+- ASP.NET Core: [Caching](../../../aspnet-core/modules/12-caching/overview.en.md)

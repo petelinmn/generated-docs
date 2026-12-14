@@ -65,3 +65,4 @@ var items = await db.Products.OrderBy(p => p.Id).Skip((page - 1) * size).Take(si
 - Рецепты и библиотеки: [Dapper](../../libraries/dapper/overview.ru.md), [Mapperly](../../libraries/mapperly/overview.ru.md)
 - [System design: проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
 - [MSSQL: пагинация](../../../mssql/recipes/pagination/overview.ru.md)
+- ASP.NET Core: [Minimal API](../../../aspnet-core/modules/04-minimal-apis/overview.ru.md)

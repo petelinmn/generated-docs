@@ -86,3 +86,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - [Go logging and configuration](../../../golang/modules/14-logging-and-configuration/overview.en.md)
 - [Angular dependency injection](../../../angular/modules/05-dependency-injection/overview.en.md)
 - The same DI and configuration in a UI: [Blazor: the first app](../../../blazor/modules/01-first-app/overview.en.md)
+- ASP.NET Core: [Hosting and application startup](../../../aspnet-core/modules/01-hosting/overview.en.md), [Configuration, DI and options on the web](../../../aspnet-core/modules/07-configuration-and-di/overview.en.md)

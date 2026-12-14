@@ -77,3 +77,4 @@ True False
 - Пререквизиты: [02 · Инъекции](../02-injection/overview.ru.md), [09 · Секреты и конфигурация](../09-secrets-and-configuration/overview.ru.md)
 - Инструменты: [наблюдаемость в C#](../../../csharp/modules/22-observability/overview.ru.md), [настройка логирования в Python](../../../python/recipes/logging-setup/overview.ru.md)
 - Следующий шаг: [14 · Безопасная разработка](../14-secure-sdlc/overview.ru.md)
+- ASP.NET Core: [Развёртывание и наблюдаемость](../../../aspnet-core/modules/19-deployment-and-observability/overview.ru.md)

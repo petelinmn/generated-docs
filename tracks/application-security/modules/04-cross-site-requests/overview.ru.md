@@ -67,3 +67,4 @@ Origin сравнивают целиком, а не по началу строк
 - Пререквизиты: [HTTP](../../../networks/modules/05-http/overview.ru.md), [XSS](../03-xss/overview.ru.md)
 - В браузере: [безопасность JavaScript](../../../javascript/modules/20-security/overview.ru.md), [fetch и DOM](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - Следующий шаг: [05 · Контроль доступа](../05-access-control/overview.ru.md)
+- ASP.NET Core: [Аутентификация](../../../aspnet-core/modules/09-authentication/overview.ru.md)

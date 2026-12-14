@@ -75,3 +75,4 @@ app.MapGet("/me", (ClaimsPrincipal u) => u.Identity?.Name).RequireAuthorization(
 - [System design: security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
 - [Python: authentication in FastAPI](../../../python/recipes/fastapi-auth/overview.en.md)
 - Application security: [Access control](../../../application-security/modules/05-access-control/overview.en.md)
+- ASP.NET Core: [Authentication](../../../aspnet-core/modules/09-authentication/overview.en.md), [Authorization](../../../aspnet-core/modules/10-authorization/overview.en.md)

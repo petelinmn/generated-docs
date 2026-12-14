@@ -74,3 +74,4 @@ public class SmokeTests(WebApplicationFactory<Program> factory) : IClassFixture<
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — FastAPI's `TestClient`
 - Recipes and libraries: [NSubstitute](../../libraries/nsubstitute/overview.en.md), [Testcontainers](../../libraries/testcontainers/overview.en.md), [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [JWT authentication](../../recipes/jwt-auth/overview.en.md)
 - Python analogue: [Advanced testing](../../../python/modules/13-testing-advanced/overview.en.md)
+- ASP.NET Core: [Integration testing](../../../aspnet-core/modules/15-integration-testing/overview.en.md)

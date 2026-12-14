@@ -74,6 +74,37 @@
 - [ ] projects/cli-tool
 - [ ] projects/worker-service
 
+## aspnet-core
+
+### Часть 1. Основы
+
+- [ ] 01-hosting
+- [ ] 02-middleware
+- [ ] 03-routing
+- [ ] 04-minimal-apis
+- [ ] 05-controllers-and-mvc
+- [ ] 06-binding-and-validation
+- [ ] 07-configuration-and-di
+
+### Часть 2. Продвинутые темы
+
+- [ ] 08-error-handling
+- [ ] 09-authentication
+- [ ] 10-authorization
+- [ ] 11-openapi-and-versioning
+- [ ] 12-caching
+- [ ] 13-http-clients
+- [ ] 14-background-services
+- [ ] 15-integration-testing
+
+### Часть 3. Темы для опытных
+
+- [ ] 16-kestrel-and-protocols
+- [ ] 17-performance-and-aot
+- [ ] 18-realtime-and-grpc
+- [ ] 19-deployment-and-observability
+- [ ] 20-razor-pages
+
 ## python
 
 ### Часть 1. Основы

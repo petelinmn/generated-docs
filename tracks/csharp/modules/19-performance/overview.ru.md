@@ -81,3 +81,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Оценка до измерения: [анализ сложности](../../../algorithms/modules/01-complexity-analysis/overview.ru.md)
 - Теория: [JIT-компиляция](../../../compilers/modules/10-jit/overview.ru.md) — прогрев, уровни компиляции и деоптимизация
 - [Производительность рендеринга в Blazor](../../../blazor/modules/15-rendering-performance/overview.ru.md)
+- ASP.NET Core: [Производительность и Native AOT](../../../aspnet-core/modules/17-performance-and-aot/overview.ru.md)

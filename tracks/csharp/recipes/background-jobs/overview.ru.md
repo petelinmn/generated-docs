@@ -79,3 +79,4 @@ builder.Services.AddHostedService<TickWorker>();
 - [Рецепт: очередь задач с повторами](../../../rabbitmq/recipes/task-queue-with-retries/overview.ru.md)
 - [Python: фоновые задачи](../../../python/recipes/background-tasks/overview.ru.md)
 - [Облака: serverless](../../../cloud/modules/08-serverless/overview.ru.md)
+- ASP.NET Core: [Фоновые сервисы](../../../aspnet-core/modules/14-background-services/overview.ru.md)

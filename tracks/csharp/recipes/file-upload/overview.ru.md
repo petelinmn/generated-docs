@@ -71,3 +71,4 @@ app.MapPost("/upload", async (IFormFile file) =>
 - Рецепты и библиотеки: [Real-time через SignalR](../signalr-realtime/overview.ru.md)
 - [Файлы и потоки](../../modules/12b-files-and-streams/overview.ru.md)
 - Безопасность приложений: [Файлы и пути](../../../application-security/modules/07-files-and-paths/overview.ru.md)
+- ASP.NET Core: [Minimal API](../../../aspnet-core/modules/04-minimal-apis/overview.ru.md)

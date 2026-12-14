@@ -68,3 +68,4 @@ var result = await pipeline.ExecuteAsync(async ct => await CallServiceAsync(ct))
 - In other tracks: [Python](../../../python/overview.en.md) — tenacity
 - [System design: reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
 - [Python: tenacity](../../../python/libraries/tenacity/overview.en.md) — retries in Python
+- ASP.NET Core: [Outgoing HTTP calls](../../../aspnet-core/modules/13-http-clients/overview.en.md)

@@ -68,3 +68,4 @@ var result = await pipeline.ExecuteAsync(async ct => await CallServiceAsync(ct))
 - В других треках: [Python](../../../python/overview.ru.md) — tenacity
 - [System design: паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - [Python: tenacity](../../../python/libraries/tenacity/overview.ru.md) — повторные попытки в Python
+- ASP.NET Core: [Исходящие HTTP-вызовы](../../../aspnet-core/modules/13-http-clients/overview.ru.md)

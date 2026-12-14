@@ -67,3 +67,4 @@ Compare the whole origin, not its beginning.
 - Prerequisites: [HTTP](../../../networks/modules/05-http/overview.en.md), [XSS](../03-xss/overview.en.md)
 - In the browser: [JavaScript security](../../../javascript/modules/20-security/overview.en.md), [fetch and the DOM](../../../javascript/modules/17-browser-dom-and-events/overview.en.md)
 - Next step: [05 · Access control](../05-access-control/overview.en.md)
+- ASP.NET Core: [Authentication](../../../aspnet-core/modules/09-authentication/overview.en.md)

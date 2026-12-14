@@ -72,3 +72,4 @@ var result = new UserValidator().Validate(user);
 - In other tracks: [Python](../../../python/overview.en.md) — Pydantic
 - Python analogue: [Pydantic](../../../python/libraries/pydantic/overview.en.md)
 Analogue in JavaScript: [Zod](../../../javascript/libraries/zod/overview.en.md)
+- ASP.NET Core: [Binding and validation](../../../aspnet-core/modules/06-binding-and-validation/overview.en.md)

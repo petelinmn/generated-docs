@@ -68,3 +68,4 @@ builder.Services.AddHttpClient("api", c => c.BaseAddress = new Uri("https://api.
 - [System design: проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
 - [System design: паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - [Python: асинхронный скрейпер](../../../python/recipes/async-scraper/overview.ru.md)
+- ASP.NET Core: [Исходящие HTTP-вызовы](../../../aspnet-core/modules/13-http-clients/overview.ru.md)

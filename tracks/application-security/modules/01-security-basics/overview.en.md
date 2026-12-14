@@ -63,3 +63,4 @@ Console.WriteLine(userName.IsMatch("admin\n"));                // False
 - Next: [02 · Injection](../02-injection/overview.en.md)
 - [Cryptography basics and threat model](../../../cryptography/modules/01-crypto-basics/overview.en.md)
 - [Security architecture](../../../system-design/modules/15-security-architecture/overview.en.md)
+- ASP.NET Core: [Authentication](../../../aspnet-core/modules/09-authentication/overview.en.md)

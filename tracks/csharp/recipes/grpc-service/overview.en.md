@@ -71,3 +71,4 @@ class GreeterService : Greeter.GreeterBase
 - In other tracks: [Python](../../../python/overview.en.md) — gRPC in Python
 - Recipes and libraries: [Refit](../../libraries/refit/overview.en.md)
 - [System design: API design](../../../system-design/modules/05-api-design/overview.en.md)
+- ASP.NET Core: [SignalR and gRPC](../../../aspnet-core/modules/18-realtime-and-grpc/overview.en.md)

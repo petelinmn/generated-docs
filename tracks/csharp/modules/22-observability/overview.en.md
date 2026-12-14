@@ -77,3 +77,4 @@ using (var span = source.StartActivity("PlaceOrder"))     // null when nobody li
 - [Cloud: observability](../../../cloud/modules/12-observability/overview.en.md)
 - [Go logging and configuration](../../../golang/modules/14-logging-and-configuration/overview.en.md)
 - Application security: [Logging and error handling](../../../application-security/modules/13-logging-and-errors/overview.en.md)
+- ASP.NET Core: [Deployment and observability](../../../aspnet-core/modules/19-deployment-and-observability/overview.en.md)

@@ -66,3 +66,4 @@ var api = RestService.ForGenerated<IUsersApi>(
 - In other tracks: [Python](../../../python/overview.en.md) — httpx
 - [System.Text.Json](../../modules/12c-system-text-json/overview.en.md)
 - Python analogue: [httpx](../../../python/libraries/httpx/overview.en.md)
+- ASP.NET Core: [OpenAPI and versioning](../../../aspnet-core/modules/11-openapi-and-versioning/overview.en.md), [Outgoing HTTP calls](../../../aspnet-core/modules/13-http-clients/overview.en.md)

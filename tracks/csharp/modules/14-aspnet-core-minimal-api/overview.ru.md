@@ -83,3 +83,4 @@ app.Run();
 - Если API хранит пароли: [хранение паролей](../../../cryptography/modules/04-password-storage/overview.ru.md)
 - Теория REST: [REST как архитектурный стиль](../../../software-design/modules/15-rest-architecture/overview.ru.md)
 - Интерфейс на C# поверх ASP.NET Core: [Blazor: первое приложение](../../../blazor/modules/01-first-app/overview.ru.md)
+- ASP.NET Core: [Minimal API](../../../aspnet-core/modules/04-minimal-apis/overview.ru.md)

@@ -55,7 +55,7 @@
 - Дорожная карта трека делится на три **части** по сложности тем: `Часть 1. Основы`, `Часть 2. Продвинутые темы`, `Часть 3. Темы для опытных` (en: `Part 1. Fundamentals`, `Part 2. Advanced topics`, `Part 3. Expert topics`). Часть — это место модуля в порядке изучения, а уровень детализации — глубина материала по теме. Это разные вещи.
 - Для рецептов уровни 1–3 означают: минимальное рабочее решение → production-ready → масштаб, edge cases, альтернативы.
 
-**Группы треков.** Треки сгруппированы по областям: Computer Science, языки, фронтенд, данные и сообщения, инфраструктура и DevOps, архитектура, безопасность, ИИ. Новый трек добавляется в подходящую группу в таблицах `README.ru.md` и `README.en.md` и в `.vitepress/groups.mts`. Папки `tracks/<track>/` остаются плоскими.
+**Группы треков.** Треки сгруппированы по областям: Computer Science, .NET, языки, фронтенд, данные и сообщения, инфраструктура и DevOps, архитектура, безопасность, ИИ. Новый трек добавляется в подходящую группу в таблицах `README.ru.md` и `README.en.md` и в `.vitepress/groups.mts`. Папки `tracks/<track>/` остаются плоскими.
 
 ## 3. Два языка
 
@@ -143,6 +143,7 @@ code/
 | rxjs | `package.json` (`"type": "module"`), `tsconfig.json`, `examples/exNN-name.ts`, `solutions/`, `tests/*.test.ts`; уровни 1–4 без `code/` | vitest; операторы со временем — `TestScheduler` | `npm test` (`vitest run`); типы — `npx tsc --noEmit` |
 | angular | проект Angular CLI в `code/`: примеры в `src/app/examples/`, решения в `src/app/solutions/`, тесты `*.spec.ts` рядом; уровни 1–4 без `code/` | Vitest через `ng test` | `npm test` |
 | blazor | как csharp: `Code.slnx`, `Examples/` и `Solutions/` (Razor class libraries, `FrameworkReference Microsoft.AspNetCore.App`), `Tests/`, `global.json` | xUnit v3 + bUnit | `dotnet test` |
+| aspnet-core | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; примеры в md — однофайловые веб-приложения (`#:sdk Microsoft.NET.Sdk.Web`, `dotnet run app.cs`); уровни 1–4 без `code/` | xUnit v3 + `WebApplicationFactory` (`Microsoft.AspNetCore.Mvc.Testing`) | `dotnet test` |
 | kubernetes | `examples/NN-name.{yaml,sh}` или папки `examples/NN-name/` (Dockerfile и исходники), `solutions/`, `tests/{examples,solutions}.bats` + `tests/helpers.bash`; кластер kind `learn` через `--context kind-learn`, ресурсы в namespace `learn-NN`; скрипты работают и в Git Bash на Windows (`MSYS_NO_PATHCONV=1`) | bats: kubeconform + проверка в kind; без Docker/кластера/инструмента тест пропускается; долгие тесты — только с `LEARN_SLOW=1` | `bats tests` |
 | docker | `examples/NN-name/` (Dockerfile, `compose.yaml`, исходники); контейнеры и образы с префиксом `learn-`/`learn/`, свободные порты | bats: сборка образа и проверка запуска; hadolint для Dockerfile; тесты с живым Docker пропускаются без доступного демона | `bats tests` |
 | linux | `examples/NN-name.sh` (`#!/usr/bin/env bash`, `set -euo pipefail`, без замечаний shellcheck) | bats | `bats tests` |

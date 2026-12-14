@@ -57,3 +57,4 @@ string json = JsonSerializer.Serialize(new { Id = 1 }, JsonSerializerOptions.Web
 - Alongside: [Minimal API](../14-aspnet-core-minimal-api/overview.en.md), [source generators](../20-reflection-and-source-generators/overview.en.md), [Refit](../../libraries/refit/overview.en.md)
 - [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)
 - [Rust I/O and serde](../../../rust/modules/14-io-and-serde/overview.en.md)
+- ASP.NET Core: [Minimal APIs](../../../aspnet-core/modules/04-minimal-apis/overview.en.md)
