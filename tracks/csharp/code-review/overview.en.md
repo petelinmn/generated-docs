@@ -41,6 +41,9 @@ Code review practice: you get a change from a pull request with its requirements
 | [05 · Importing prices from CSV](05-price-import.en.md) | 🟢 | 1 |
 | [06 · Mailing list](06-mailing-list.en.md) | 🟢 | 1 |
 | [02 · Converting payments by exchange rate](02-currency-conversion.en.md) | 🟡 | 2 |
+| [07 · Exporting orders to a file](07-order-export.en.md) | 🟡 | 2 |
+| [08 · Sending notifications with retries](08-notification-retry.en.md) | 🟡 | 2 |
+| [09 · Searching orders by number](09-order-search.en.md) | 🟡 | 2 |
 | [03 · Seat reservation with payment](03-seat-reservation.en.md) | 🔴 | 3 |
 
 The original and the fixed code with tests are in [code/](code/). Do not look there before the walkthrough.
