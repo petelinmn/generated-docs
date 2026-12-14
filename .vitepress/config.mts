@@ -87,6 +87,7 @@ function localeThemeConfig(lang: Lang) {
       { text: lang === 'ru' ? 'Прогресс' : 'Progress', link: '/progress' },
     ],
     sidebar,
+    trackTitles: Object.fromEntries(tracks.map((t) => [t, trackTitle(t, lang)])),
     outline: { level: [2, 3], label: lang === 'ru' ? 'На этой странице' : 'On this page' },
     docFooter: lang === 'ru' ? { prev: 'Назад', next: 'Дальше' } : { prev: 'Previous', next: 'Next' },
     darkModeSwitchLabel: lang === 'ru' ? 'Тема' : 'Theme',

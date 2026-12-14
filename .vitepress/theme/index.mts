@@ -4,6 +4,7 @@ import ParagraphTranslation from './ParagraphTranslation.vue'
 import Progress from './Progress.vue'
 import TermPopup from './TermPopup.vue'
 import TermToggle from './TermToggle.vue'
+import TrackName from './TrackName.vue'
 import './custom.css'
 
 export default {
@@ -11,6 +12,7 @@ export default {
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'doc-before': () => h(Progress),
+      'nav-bar-content-before': () => h(TrackName),
       'nav-bar-content-after': () => h(TermToggle),
       'nav-screen-content-after': () => h(TermToggle),
       'layout-bottom': () => [h(TermPopup), h(ParagraphTranslation)],

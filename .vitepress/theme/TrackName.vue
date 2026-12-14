@@ -1,0 +1,68 @@
+<script setup lang="ts">
+// The name of the current track in the navigation bar: track pages look alike, and without it
+// the only way to tell them apart is the address bar.
+import { useData, useRoute, withBase } from 'vitepress'
+import { computed } from 'vue'
+
+const route = useRoute()
+const { theme } = useData()
+
+const track = computed(() => {
+  const m = route.path.match(/\/(ru|en)\/tracks\/([^/]+)\//)
+  const title = m && (theme.value.trackTitles as Record<string, string> | undefined)?.[m[2]]
+  return m && title ? { title, link: withBase(`/${m[1]}/tracks/${m[2]}/overview`) } : null
+})
+</script>
+
+<template>
+  <a v-if="track" class="track-name" :href="track.link" :title="track.title">{{ track.title }}</a>
+</template>
+
+<style>
+.track-name {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 10px;
+  border: 1px solid var(--vp-c-brand-soft);
+  border-radius: 6px;
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.track-name:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+/* Let the name shrink instead of pushing the buttons off a narrow screen. */
+.VPNavBar:has(.track-name) .container > .content {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .track-name {
+    margin-left: 16px;
+  }
+}
+
+/* The hints switch is also in the mobile menu, so it gives up its place here. */
+@media (max-width: 767px) {
+  .VPNavBar:has(.track-name) .content-body .term-toggle {
+    display: none;
+  }
+}
+
+/* Below the sidebar breakpoint there is no room for both names: the logo still leads home. */
+@media (max-width: 959px) {
+  .VPNavBar:has(.track-name) .VPNavBarTitle .title > span {
+    display: none;
+  }
+  .track-name {
+    margin-right: auto;
+  }
+}
+</style>
