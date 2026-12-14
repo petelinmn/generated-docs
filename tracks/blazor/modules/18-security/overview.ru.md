@@ -59,4 +59,5 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [07 · Формы](../07-forms-and-validation/overview.ru.md), [12 · Аутентификация](../12-authentication/overview.ru.md)
+- Дальше: [19 · Развёртывание](../19-deployment/overview.ru.md)
 - [Хранение паролей](../../../cryptography/modules/04-password-storage/overview.ru.md)

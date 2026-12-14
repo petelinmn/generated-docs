@@ -1,0 +1,26 @@
+# Example: two instances behind nginx. Run from the code/Examples folder:
+#   docker compose up --build
+services:
+  app1: &app
+    build:
+      context: ..
+      dockerfile: Examples/Dockerfile
+    image: learn/blazor-19
+    environment:
+      KeysDirectory: /keys
+      # Requests come from the proxy container, so its forwarded headers must be trusted.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    volumes:
+      - keys:/keys
+  app2: *app
+  proxy:
+    image: nginx:1.29-alpine
+    ports:
+      - "8085:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app1
+      - app2
+volumes:
+  keys:

@@ -1,0 +1,18 @@
+@* Example: BasePath makes relative URLs work under a sub-path.
+   Module: blazor/19-deployment (advanced) *@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <BasePath />
+    <style>#blazor-error-ui { display: none; }</style>
+    <ImportMap />
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <div id="blazor-error-ui">An unhandled error has occurred. <a href=".">Reload</a></div>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

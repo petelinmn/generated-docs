@@ -214,3 +214,9 @@ Someone else's script running on your page because untrusted data was printed as
 <!-- match: CSP, Content Security Policy -->
 
 A header listing where a page is allowed to load and run resources from. [Read more](modules/18-security/expert.en.md)
+
+## Data Protection
+
+<!-- match: Data Protection -->
+
+The ASP.NET Core subsystem that encrypts cookies, antiforgery tokens and other state; copies of an application need shared keys. [Read more](modules/19-deployment/advanced.en.md)

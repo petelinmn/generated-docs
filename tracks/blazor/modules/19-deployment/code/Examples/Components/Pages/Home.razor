@@ -1,0 +1,17 @@
+@* Example: a page that shows what the server sees behind the proxy.
+   Module: blazor/19-deployment (advanced) *@
+
+@page "/"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IHostEnvironment Environment
+
+<h1>Deployment check</h1>
+<p id="base">Base URI: @Navigation.BaseUri</p>
+<p id="env">Environment: @Environment.EnvironmentName</p>
+<p id="machine">Instance: @System.Environment.MachineName</p>
+<button id="count" @onclick="() => count++">clicked @count</button>
+
+@code {
+    private int count;
+}

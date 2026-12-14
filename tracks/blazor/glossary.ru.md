@@ -214,3 +214,9 @@ updated: 2026-12-14
 <!-- match: CSP, Content Security Policy -->
 
 Заголовок, перечисляющий, откуда странице разрешено загружать и выполнять ресурсы. [Подробнее](modules/18-security/expert.ru.md)
+
+## Data Protection
+
+<!-- match: Data Protection -->
+
+Подсистема ASP.NET Core, которая шифрует cookie, antiforgery-токены и другое состояние; копиям приложения нужны общие ключи. [Подробнее](modules/19-deployment/advanced.ru.md)
