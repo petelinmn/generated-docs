@@ -134,7 +134,7 @@ public sealed class PeopleApi
 ## Связанные материалы
 
 - [Экспертная теория](expert.ru.md)
-- [Таблица с виртуализацией](../../overview.ru.md)
+- [Таблица с виртуализацией](../../recipes/data-grid-virtualization/advanced.ru.md)
 
 ## Источники
 

@@ -63,3 +63,4 @@ QuickGrid is a table component from the ASP.NET Core team in a separate package,
 - [04 · Component composition](../../modules/04-component-composition/overview.en.md)
 - [15 · Rendering performance](../../modules/15-rendering-performance/overview.en.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/overview.en.md)
+- [Recipe: a table of 100,000 rows](../../recipes/data-grid-virtualization/overview.en.md)

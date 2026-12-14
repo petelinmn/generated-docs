@@ -1,0 +1,61 @@
+@* Example: a virtualized grid with server sorting and a debounced search.
+   Module: blazor/recipes/data-grid-virtualization (advanced) *@
+
+@implements IDisposable
+@inject ProductStore Store
+@inject TimeProvider Time
+
+<input id="search" placeholder="Search" @oninput="OnSearchAsync" />
+<p id="total">Found: @total</p>
+
+<div style="height: 400px; overflow-y: auto">
+    <QuickGrid @ref="grid" ItemsProvider="provider" Virtualize="true" ItemSize="30" ItemKey="@(p => p.Id)">
+        <PropertyColumn Property="@(p => p.Id)" Sortable="true" />
+        <PropertyColumn Property="@(p => p.Name)" Sortable="true" />
+        <PropertyColumn Property="@(p => p.Price)" Sortable="true" />
+    </QuickGrid>
+</div>
+
+@code {
+    private QuickGrid<Product> grid = default!;
+    private GridItemsProvider<Product> provider = default!;
+    private CancellationTokenSource? typing;
+    private string search = "";
+    private int total;
+
+    protected override void OnInitialized() => provider = async request =>
+    {
+        var sort = request.GetSortByProperties().FirstOrDefault();
+        var page = await Store.GetAsync(
+            new(request.StartIndex, request.Count ?? 100, search,
+                sort.PropertyName ?? "Id", sort.Direction == SortDirection.Descending),
+            request.CancellationToken);
+
+        if (total != page.Total)
+        {
+            total = page.Total;
+            StateHasChanged();
+        }
+        return GridItemsProviderResult.From(page.Items.ToList(), page.Total);
+    };
+
+    private async Task OnSearchAsync(ChangeEventArgs e)
+    {
+        typing?.Cancel();
+        typing = new CancellationTokenSource();
+        var token = typing.Token;
+        try
+        {
+            await Task.Delay(TimeSpan.FromMilliseconds(300), Time, token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        search = e.Value?.ToString() ?? "";
+        await grid.RefreshDataAsync();
+    }
+
+    public void Dispose() => typing?.Cancel();
+}

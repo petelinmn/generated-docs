@@ -134,7 +134,7 @@ For a `DbSet` add the `Microsoft.AspNetCore.Components.QuickGrid.EntityFramework
 ## Related materials
 
 - [Expert](expert.en.md)
-- [A virtualized table](../../overview.en.md)
+- [A virtualized table](../../recipes/data-grid-virtualization/advanced.en.md)
 
 ## Sources
 

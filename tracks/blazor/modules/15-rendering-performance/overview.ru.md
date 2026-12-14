@@ -66,3 +66,4 @@ Blazor быстр, пока компоненты рендерятся редко
 - Дальше: [16 · WebAssembly подробно](../16-webassembly-in-depth/overview.ru.md)
 - [C#: производительность](../../../csharp/modules/19-performance/overview.ru.md)
 - [QuickGrid](../../libraries/quickgrid/overview.ru.md)
+- [Рецепт: таблица на 100 000 строк](../../recipes/data-grid-virtualization/overview.ru.md)

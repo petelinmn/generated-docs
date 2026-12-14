@@ -63,3 +63,4 @@ QuickGrid — компонент таблицы от команды ASP.NET Core
 - [04 · Композиция компонентов](../../modules/04-component-composition/overview.ru.md)
 - [15 · Производительность рендеринга](../../modules/15-rendering-performance/overview.ru.md)
 - [C#: LINQ](../../../csharp/modules/07-linq/overview.ru.md)
+- [Рецепт: таблица на 100 000 строк](../../recipes/data-grid-virtualization/overview.ru.md)

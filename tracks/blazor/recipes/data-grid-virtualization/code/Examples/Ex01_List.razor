@@ -1,0 +1,19 @@
+@* Example: the minimal solution: Virtualize asks only for what is visible.
+   Module: blazor/recipes/data-grid-virtualization (basics) *@
+
+@inject ProductStore Store
+
+<div style="height: 400px; overflow-y: auto">
+    <Virtualize ItemsProvider="LoadAsync" Context="product" ItemSize="30">
+        <div style="height: 30px" @key="product.Id">@product.Name: @product.Price</div>
+    </Virtualize>
+</div>
+
+@code {
+    private async ValueTask<ItemsProviderResult<Product>> LoadAsync(ItemsProviderRequest request)
+    {
+        var page = await Store.GetAsync(
+            new(request.StartIndex, request.Count), request.CancellationToken);
+        return new(page.Items, page.Total);
+    }
+}

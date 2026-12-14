@@ -1,0 +1,13 @@
+@* Solution: exercise 3 - an empty state for a virtualized list.
+   Module: blazor/recipes/data-grid-virtualization (exercises) *@
+
+<div style="height: 200px; overflow-y: auto">
+    <Virtualize Items="Items" Context="item">
+        <ItemContent><div @key="item">@item</div></ItemContent>
+        <EmptyContent><p id="empty">Nothing found</p></EmptyContent>
+    </Virtualize>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public ICollection<string> Items { get; set; } = [];
+}
