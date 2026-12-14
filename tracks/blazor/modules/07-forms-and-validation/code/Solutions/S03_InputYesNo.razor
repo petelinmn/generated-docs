@@ -1,0 +1,21 @@
+@* Solution: exercise 3 - a yes/no input based on InputBase.
+   Module: blazor/07-forms-and-validation (exercises) *@
+
+@inherits InputBase<bool>
+
+<select @attributes="AdditionalAttributes" class="@CssClass" @bind="CurrentValueAsString">
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+</select>
+
+@code {
+    protected override string FormatValueAsString(bool value) => value ? "yes" : "no";
+
+    protected override bool TryParseValueFromString(
+        string? value, out bool result, out string validationErrorMessage)
+    {
+        result = value == "yes";
+        validationErrorMessage = value is "yes" or "no" ? "" : "Choose yes or no";
+        return value is "yes" or "no";
+    }
+}

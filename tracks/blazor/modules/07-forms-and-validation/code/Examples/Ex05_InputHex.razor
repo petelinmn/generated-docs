@@ -1,0 +1,23 @@
+@* Example: a custom input: InputBase does the EditContext work.
+   Module: blazor/07-forms-and-validation (expert) *@
+
+@inherits InputBase<int>
+
+<input @attributes="AdditionalAttributes" class="@CssClass" @bind="CurrentValueAsString" />
+
+@code {
+    protected override string FormatValueAsString(int value) => value.ToString("X");
+
+    protected override bool TryParseValueFromString(
+        string? value, out int result, out string validationErrorMessage)
+    {
+        if (int.TryParse(value, System.Globalization.NumberStyles.HexNumber, null, out result))
+        {
+            validationErrorMessage = "";
+            return true;
+        }
+
+        validationErrorMessage = $"{DisplayName ?? FieldIdentifier.FieldName} must be a hex number";
+        return false;
+    }
+}

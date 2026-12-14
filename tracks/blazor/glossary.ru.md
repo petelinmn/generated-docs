@@ -130,3 +130,15 @@ updated: 2026-12-14
 <!-- match: улучшенная навигация, улучшенной навигации, enhanced navigation -->
 
 Переход без полной перезагрузки: новый HTML запрашивается и накладывается на текущий DOM. [Подробнее](modules/06-routing-and-navigation/expert.ru.md)
+
+## EditContext
+
+<!-- match: =EditContext -->
+
+Объект формы: модель, изменённые поля и сообщения проверки. [Подробнее](modules/07-forms-and-validation/advanced.ru.md)
+
+## CSRF
+
+<!-- match: =CSRF, `UseAntiforgery` -->
+
+Атака, при которой чужой сайт отправляет запрос от имени вошедшего пользователя. [Подробнее](modules/07-forms-and-validation/expert.ru.md)

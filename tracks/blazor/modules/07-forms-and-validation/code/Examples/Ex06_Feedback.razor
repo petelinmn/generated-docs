@@ -1,0 +1,30 @@
+@* Example: a form that works without interactivity: FormName and SupplyParameterFromForm.
+   Module: blazor/07-forms-and-validation (expert) *@
+
+@page "/feedback"
+
+<EditForm Model="Input" FormName="feedback" OnValidSubmit="() => sent = true" Enhance>
+    <DataAnnotationsValidator />
+    <InputText @bind-Value="Input!.Text" />
+    <ValidationMessage For="() => Input!.Text" />
+    <button type="submit">Send</button>
+</EditForm>
+@if (sent)
+{
+    <p id="sent">Thanks: @Input!.Text</p>
+}
+
+@code {
+    public sealed class Feedback
+    {
+        [System.ComponentModel.DataAnnotations.Required]
+        public string? Text { get; set; }
+    }
+
+    [SupplyParameterFromForm] private Feedback? Input { get; set; }
+
+    private bool sent;
+
+    // The model is created only when the request did not bring one.
+    protected override void OnInitialized() => Input ??= new();
+}

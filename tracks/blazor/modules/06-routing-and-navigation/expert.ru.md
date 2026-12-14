@@ -208,7 +208,7 @@ updated: 2026-12-14
 
 ## Связанные материалы
 
-- Дальше: 07 · Формы — в [дорожной карте](../../overview.ru.md)
+- Дальше: [07 · Формы и валидация](../07-forms-and-validation/expert.ru.md)
 - [C#: Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md)
 
 ## Источники

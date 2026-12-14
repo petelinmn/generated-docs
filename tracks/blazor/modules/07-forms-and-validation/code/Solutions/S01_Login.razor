@@ -1,0 +1,25 @@
+@* Solution: exercise 1 - a login form that reports the data only when it is valid.
+   Module: blazor/07-forms-and-validation (exercises) *@
+
+@using System.ComponentModel.DataAnnotations
+
+<EditForm Model="model" OnValidSubmit="() => OnLogin.InvokeAsync(model.Email)">
+    <DataAnnotationsValidator />
+    <InputText id="email" @bind-Value="model.Email" />
+    <ValidationMessage For="() => model.Email" />
+    <InputText id="password" type="password" @bind-Value="model.Password" />
+    <ValidationMessage For="() => model.Password" />
+    <button type="submit">Log in</button>
+</EditForm>
+
+@code {
+    private sealed class Credentials
+    {
+        [Required, EmailAddress] public string Email { get; set; } = "";
+        [Required, MinLength(8)] public string Password { get; set; } = "";
+    }
+
+    [Parameter] public EventCallback<string> OnLogin { get; set; }
+
+    private readonly Credentials model = new();
+}

@@ -1,0 +1,15 @@
+@* Example: a form whose validation calls a service; submit waits for it.
+   Module: blazor/07-forms-and-validation (advanced) *@
+
+<EditForm Model="model" OnValidSubmit="() => created = true">
+    <DataAnnotationsValidator />
+    <InputText id="user" @bind-Value="model.UserName" />
+    <ValidationMessage For="() => model.UserName" />
+    <button type="submit">Sign up</button>
+</EditForm>
+<p id="status">@(created ? "created" : "")</p>
+
+@code {
+    private readonly SignUpModel model = new();
+    private bool created;
+}

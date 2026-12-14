@@ -1,0 +1,32 @@
+@* Example: EditForm with the built-in inputs and DataAnnotations validation.
+   Module: blazor/07-forms-and-validation (basics) *@
+
+<EditForm Model="model" OnValidSubmit="Save" OnInvalidSubmit='() => status = "fix errors"'>
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <label>Name <InputText id="name" @bind-Value="model.Name" /></label>
+    <ValidationMessage For="() => model.Name" />
+
+    <label>Age <InputNumber id="age" @bind-Value="model.Age" /></label>
+
+    <label>Plan
+        <InputSelect id="plan" @bind-Value="model.Plan">
+            <option value="">-</option>
+            <option value="free">Free</option>
+            <option value="pro">Pro</option>
+        </InputSelect>
+    </label>
+
+    <label><InputCheckbox id="accept" @bind-Value="model.Accept" /> I accept</label>
+
+    <button type="submit">Register</button>
+</EditForm>
+<p id="status">@status</p>
+
+@code {
+    private readonly RegisterModel model = new();
+    private string status = "";
+
+    private void Save() => status = $"saved {model.Name}, {model.Age}, {model.Plan}";
+}

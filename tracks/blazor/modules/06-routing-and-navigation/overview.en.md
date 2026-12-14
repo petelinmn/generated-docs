@@ -63,5 +63,6 @@ A page is a component with the `@page` directive. The router finds the page by t
 ## Related materials
 
 - Prerequisites: [05 · Lifecycle](../05-lifecycle/overview.en.md)
+- Next: [07 · Forms and validation](../07-forms-and-validation/overview.en.md)
 - [C#: Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md) — routing on the server
 - [React Router](../../../react/overview.en.md)

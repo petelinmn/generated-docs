@@ -1,0 +1,17 @@
+@* Example: the usage of the custom input.
+   Module: blazor/07-forms-and-validation (expert) *@
+
+<EditForm Model="model">
+    <Ex05_InputHex id="color" @bind-Value="model.Color" DisplayName="Color" />
+    <ValidationMessage For="() => model.Color" />
+</EditForm>
+<p id="value">@model.Color</p>
+
+@code {
+    private sealed class Paint
+    {
+        public int Color { get; set; } = 255;
+    }
+
+    private readonly Paint model = new();
+}

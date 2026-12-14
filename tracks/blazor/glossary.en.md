@@ -130,3 +130,15 @@ A component with the common part of pages; a page is rendered where `@Body` stan
 <!-- match: enhanced navigation -->
 
 A transition without a full reload: new HTML is fetched and applied onto the current DOM. [Read more](modules/06-routing-and-navigation/expert.en.md)
+
+## EditContext
+
+<!-- match: =EditContext -->
+
+The object of a form: the model, modified fields and validation messages. [Read more](modules/07-forms-and-validation/advanced.en.md)
+
+## CSRF
+
+<!-- match: =CSRF, `UseAntiforgery` -->
+
+An attack where another site sends a request on behalf of a signed-in user. [Read more](modules/07-forms-and-validation/expert.en.md)

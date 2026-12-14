@@ -1,0 +1,48 @@
+@* Example: EditContext and ValidationMessageStore: cross-field and server-side errors.
+   Module: blazor/07-forms-and-validation (advanced) *@
+
+<EditForm EditContext="context" OnSubmit="Submit">
+    <InputDate id="from" @bind-Value="model.From" />
+    <InputDate id="to" @bind-Value="model.To" />
+    <ValidationMessage For="() => model.To" />
+    <button type="submit">Book</button>
+</EditForm>
+<p id="status">@status</p>
+
+@code {
+    private sealed class Booking
+    {
+        public DateOnly From { get; set; } = new(2027, 1, 10);
+        public DateOnly To { get; set; } = new(2027, 1, 12);
+    }
+
+    [Parameter] public Func<bool> ServerAccepts { get; set; } = () => true;
+
+    private readonly Booking model = new();
+    private EditContext context = default!;
+    private ValidationMessageStore messages = default!;
+    private string status = "";
+
+    protected override void OnInitialized()
+    {
+        context = new EditContext(model);
+        messages = new ValidationMessageStore(context);
+        context.OnFieldChanged += (_, e) => messages.Clear(e.FieldIdentifier);
+    }
+
+    private void Submit()
+    {
+        messages.Clear();
+        if (model.To <= model.From)
+        {
+            messages.Add(() => model.To, "End must be after start");
+        }
+        else if (!ServerAccepts())
+        {
+            messages.Add(() => model.To, "These dates are taken");
+        }
+
+        var valid = context.Validate();
+        status = valid ? "booked" : "not booked";
+    }
+}

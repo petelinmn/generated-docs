@@ -63,5 +63,6 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [05 · Жизненный цикл](../05-lifecycle/overview.ru.md)
+- Дальше: [07 · Формы и валидация](../07-forms-and-validation/overview.ru.md)
 - [C#: Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md) — маршрутизация на сервере
 - [React Router](../../../react/overview.ru.md)

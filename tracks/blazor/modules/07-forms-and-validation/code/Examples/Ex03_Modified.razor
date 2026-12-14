@@ -1,0 +1,19 @@
+@* Example: enable the button only when something was changed.
+   Module: blazor/07-forms-and-validation (advanced) *@
+
+<EditForm EditContext="context">
+    <InputText id="title" @bind-Value="model.Title" />
+    <button type="submit" disabled="@(!context.IsModified())">Save</button>
+</EditForm>
+
+@code {
+    private sealed class Note
+    {
+        public string Title { get; set; } = "draft";
+    }
+
+    private readonly Note model = new();
+    private EditContext context = default!;
+
+    protected override void OnInitialized() => context = new EditContext(model);
+}
