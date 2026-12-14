@@ -1,0 +1,19 @@
+@* Example: the same user inside an interactive circuit. Module: blazor/recipes/identity-auth (advanced) *@
+@page "/live"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+<h1>Live</h1>
+<AuthorizeView>
+    <Authorized>
+        <p id="who">Signed in as @context.User.Identity?.Name</p>
+        <button @onclick="() => clicks++">Clicked @clicks</button>
+    </Authorized>
+    <NotAuthorized>
+        <p id="expired">Your session is no longer valid.</p>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private int clicks;
+}

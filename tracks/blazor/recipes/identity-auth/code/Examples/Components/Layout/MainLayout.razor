@@ -1,0 +1,25 @@
+@* Example: a menu that depends on the user. Module: blazor/recipes/identity-auth (basics) *@
+@inherits LayoutComponentBase
+
+<nav>
+    <a href="">Home</a>
+    <AuthorizeView>
+        <Authorized>
+            <a href="profile">Profile</a>
+            <a href="live">Live</a>
+            <AuthorizeView Roles="@Ex02_IdentitySetup.AdminRole" Context="adminState">
+                <a href="admin">Admin</a>
+            </AuthorizeView>
+            <form method="post" action="logout">
+                <AntiforgeryToken />
+                <input type="hidden" name="returnUrl" value="/" />
+                <button type="submit">Sign out @context.User.Identity?.Name</button>
+            </form>
+        </Authorized>
+        <NotAuthorized>
+            <a href="register">Register</a>
+            <a href="login">Sign in</a>
+        </NotAuthorized>
+    </AuthorizeView>
+</nav>
+<main>@Body</main>

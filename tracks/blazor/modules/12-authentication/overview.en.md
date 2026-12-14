@@ -63,3 +63,4 @@ Blazor uses the same user model as ASP.NET Core: `ClaimsPrincipal`, roles and po
 - [JWT authentication in ASP.NET Core](../../../csharp/recipes/jwt-auth/overview.en.md)
 - [Password storage](../../../cryptography/modules/04-password-storage/overview.en.md)
 - [18 · Security in Blazor](../18-security/overview.en.md)
+- [Recipe: sign-in with ASP.NET Core Identity](../../recipes/identity-auth/overview.en.md)

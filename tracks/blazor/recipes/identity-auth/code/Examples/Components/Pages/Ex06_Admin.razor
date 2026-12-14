@@ -1,0 +1,19 @@
+@* Example: a page for one role. Module: blazor/recipes/identity-auth (basics) *@
+@page "/admin"
+@attribute [Authorize(Roles = Ex02_IdentitySetup.AdminRole)]
+@inject UserManager<AppUser> Users
+
+<h1>Users</h1>
+<ul id="users">
+    @foreach (var email in emails)
+    {
+        <li @key="email">@email</li>
+    }
+</ul>
+
+@code {
+    private List<string> emails = [];
+
+    protected override async Task OnInitializedAsync() =>
+        emails = await Users.Users.OrderBy(u => u.Email).Select(u => u.Email!).ToListAsync();
+}

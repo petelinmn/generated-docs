@@ -1,0 +1,58 @@
+@* Example: sign-in with lockout and a safe return address. Module: blazor/recipes/identity-auth (advanced) *@
+@page "/login"
+@inject SignInManager<AppUser> SignIn
+@inject NavigationManager Navigation
+
+<h1>Sign in</h1>
+
+@if (message is not null)
+{
+    <p role="alert">@message</p>
+}
+
+<EditForm Model="Input" FormName="login" OnValidSubmit="SignInAsync">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <label>Email <InputText @bind-Value="Input!.Email" /></label>
+    <label>Password <InputText type="password" @bind-Value="Input.Password" /></label>
+    <label><InputCheckbox @bind-Value="Input.Remember" /> Remember me</label>
+    <button type="submit">Sign in</button>
+</EditForm>
+
+@code {
+    private string? message;
+
+    [SupplyParameterFromForm]
+    private Model? Input { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    protected override void OnInitialized() => Input ??= new();
+
+    private async Task SignInAsync()
+    {
+        var result = await SignIn.PasswordSignInAsync(
+            Input!.Email, Input.Password, Input.Remember, lockoutOnFailure: true);
+
+        if (result.Succeeded)
+        {
+            Navigation.NavigateTo(Ex04_ReturnUrl.Safe(ReturnUrl));
+            return;
+        }
+
+        // One message for an unknown user and a wrong password: do not reveal which accounts exist.
+        message = result.IsLockedOut ? "Too many attempts. Try again later." : "Wrong email or password.";
+    }
+
+    private sealed class Model
+    {
+        [Required, EmailAddress]
+        public string Email { get; set; } = "";
+
+        [Required]
+        public string Password { get; set; } = "";
+
+        public bool Remember { get; set; }
+    }
+}

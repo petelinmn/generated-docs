@@ -63,3 +63,4 @@ Blazor использует ту же модель пользователя, ч�
 - [JWT-аутентификация в ASP.NET Core](../../../csharp/recipes/jwt-auth/overview.ru.md)
 - [Хранение паролей](../../../cryptography/modules/04-password-storage/overview.ru.md)
 - [18 · Безопасность в Blazor](../18-security/overview.ru.md)
+- [Рецепт: вход с ASP.NET Core Identity](../../recipes/identity-auth/overview.ru.md)

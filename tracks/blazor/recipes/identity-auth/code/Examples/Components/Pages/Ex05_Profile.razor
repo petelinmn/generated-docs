@@ -1,0 +1,15 @@
+@* Example: a page for signed-in users. Module: blazor/recipes/identity-auth (basics) *@
+@page "/profile"
+@attribute [Authorize]
+
+<h1>Profile</h1>
+<p id="name">@name</p>
+
+@code {
+    private string? name;
+
+    [CascadingParameter]
+    private Task<AuthenticationState> State { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync() => name = (await State).User.Identity?.Name;
+}
