@@ -5,7 +5,7 @@ import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { glossaryModule, glossaryScopes, termHints } from './glossary.mts'
 import { groupTracks } from './groups.mts'
-import { isHomePage, trackCards } from './home.mts'
+import { isHomePage, trackCards, trackIcon, trackIconUrl } from './home.mts'
 import { paragraphNumbers } from './paragraphs.mts'
 import { localeSearchIndex } from './search.mts'
 import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
@@ -83,12 +83,14 @@ function localeThemeConfig(lang: Lang) {
     nav: [
       { text: lang === 'ru' ? 'Треки' : 'Tracks', items: groupTracks(tracks, lang).map((g) => ({
         text: g.title,
-        items: g.tracks.map((t) => ({ text: trackTitle(t, lang), link: `/${lang}/tracks/${t}/overview` })),
+        // The menu renders `text` as HTML.
+        items: g.tracks.map((t) => ({ text: trackIcon(t, base, 'small') + escapeHtml(trackTitle(t, lang)), link: `/${lang}/tracks/${t}/overview` })),
       })) },
       { text: lang === 'ru' ? 'Прогресс' : 'Progress', link: '/progress' },
     ],
     sidebar,
     trackTitles: Object.fromEntries(tracks.map((t) => [t, trackTitle(t, lang)])),
+    trackIcons: Object.fromEntries(tracks.map((t) => [t, trackIconUrl(t, base)])),
     outline: { level: [2, 3], label: lang === 'ru' ? 'На этой странице' : 'On this page' },
     docFooter: lang === 'ru' ? { prev: 'Назад', next: 'Дальше' } : { prev: 'Previous', next: 'Next' },
     darkModeSwitchLabel: lang === 'ru' ? 'Тема' : 'Theme',

@@ -10,12 +10,16 @@ const { theme } = useData()
 const track = computed(() => {
   const m = route.path.match(/\/(ru|en)\/tracks\/([^/]+)\//)
   const title = m && (theme.value.trackTitles as Record<string, string> | undefined)?.[m[2]]
-  return m && title ? { title, link: withBase(`/${m[1]}/tracks/${m[2]}/overview`) } : null
+  if (!m || !title) return null
+  const icon = (theme.value.trackIcons as Record<string, string>)[m[2]]
+  return { title, icon, link: withBase(`/${m[1]}/tracks/${m[2]}/overview`) }
 })
 </script>
 
 <template>
-  <a v-if="track" class="track-name" :href="track.link" :title="track.title">{{ track.title }}</a>
+  <a v-if="track" class="track-name" :href="track.link" :title="track.title">
+    <span class="track-icon small" :style="{ backgroundImage: `url(${track.icon})` }" aria-hidden="true" />{{ track.title }}
+  </a>
 </template>
 
 <style>
@@ -25,7 +29,7 @@ const track = computed(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 0 10px;
+  padding: 0 10px 0 4px;
   border: 1px solid var(--vp-c-brand-soft);
   border-radius: 6px;
   background-color: var(--vp-c-brand-soft);

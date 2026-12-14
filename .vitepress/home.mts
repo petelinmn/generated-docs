@@ -6,6 +6,17 @@ const iconsDir = path.resolve(import.meta.dirname, '../public/icons')
 
 export const isHomePage = (rel: string) => /^((ru|en)\/)?index\.md$/.test(rel)
 
+export function trackIconUrl(track: string, base: string) {
+  const file = fs.existsSync(path.join(iconsDir, `${track}.svg`)) ? track : 'default'
+  return `${base}icons/${file}.svg`
+}
+
+// A background image, not <img>: Vite would try to import an <img src> as an asset.
+export function trackIcon(track: string, base: string, extraClass = '') {
+  const cls = ['track-icon', extraClass].filter(Boolean).join(' ')
+  return `<span class="${cls}" style="background-image: url(${trackIconUrl(track, base)})" aria-hidden="true"></span>`
+}
+
 // README stays a plain table on GitHub. On the site every table of tracks becomes a grid of cards
 // (theme/custom.css) with the icon public/icons/<track>.svg.
 export function trackCards(md: MarkdownIt, base: string) {
@@ -24,10 +35,8 @@ export function trackCards(md: MarkdownIt, base: string) {
       const at = children.findIndex((t) => t.type === 'link_open' && /tracks\/[^/]+\/overview/.test(t.attrGet('href') ?? ''))
       if (at < 0) continue
       const slug = children[at].attrGet('href')!.match(/tracks\/([^/]+)\//)![1]
-      const file = fs.existsSync(path.join(iconsDir, `${slug}.svg`)) ? slug : 'default'
       const icon = new state.Token('html_inline', '', 0)
-      // A background image, not <img>: Vite would try to import an <img src> as an asset.
-      icon.content = `<span class="track-icon" style="background-image: url(${base}icons/${file}.svg)" aria-hidden="true"></span>`
+      icon.content = trackIcon(slug, base)
       children.splice(at, 0, icon)
       table.attrSet('class', 'track-cards')
     }
