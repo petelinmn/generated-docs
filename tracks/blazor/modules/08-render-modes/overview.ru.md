@@ -56,4 +56,5 @@ updated: 2026-12-14
 ## Связанные материалы
 
 - Пререквизиты: [01 · Первое приложение](../01-first-app/overview.ru.md), [05 · Жизненный цикл](../05-lifecycle/overview.ru.md)
+- Дальше: [09 · DI и состояние](../09-dependency-injection-and-state/overview.ru.md)
 - [React: серверный рендеринг](../../../react/overview.ru.md), [Angular: SSR и гидратация](../../../angular/overview.ru.md)

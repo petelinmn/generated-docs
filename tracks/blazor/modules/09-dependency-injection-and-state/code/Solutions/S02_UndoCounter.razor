@@ -1,0 +1,9 @@
+@* Solution: exercise 2 - a counter with undo.
+   Module: blazor/09-dependency-injection-and-state (exercises) *@
+
+<button id="add" @onclick="() => history.Set(history.Current + 1)">@history.Current</button>
+<button id="undo" disabled="@(!history.CanUndo)" @onclick="history.Undo">undo</button>
+
+@code {
+    private readonly History<int> history = new(0);
+}

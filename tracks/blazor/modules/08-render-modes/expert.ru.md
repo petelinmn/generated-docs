@@ -187,7 +187,7 @@ Static SSR с островами.
 
 ## Связанные материалы
 
-- Дальше: 09 · DI и состояние — в [дорожной карте](../../overview.ru.md)
+- Дальше: [09 · DI и состояние](../09-dependency-injection-and-state/expert.ru.md)
 - [Angular: SSR](../../../angular/overview.ru.md)
 
 ## Источники

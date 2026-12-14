@@ -1,0 +1,10 @@
+@* Example: OwningComponentBase gives a component its own scope and service instance.
+   Module: blazor/09-dependency-injection-and-state (advanced) *@
+
+@inherits OwningComponentBase<DbSession>
+
+<p class="session">@Service.Number</p>
+
+@code {
+    public DbSession Current => Service;
+}

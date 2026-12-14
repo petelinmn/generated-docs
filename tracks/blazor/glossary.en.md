@@ -142,3 +142,9 @@ The object of a form: the model, modified fields and validation messages. [Read 
 <!-- match: =CSRF, `UseAntiforgery` -->
 
 An attack where another site sends a request on behalf of a signed-in user. [Read more](modules/07-forms-and-validation/expert.en.md)
+
+## State container
+
+<!-- match: state container -->
+
+A service with data and a change event that components subscribe to. [Read more](modules/09-dependency-injection-and-state/basics.en.md)

@@ -1,0 +1,15 @@
+@* Solution: exercise 1 - a switch and a label that stay in step through ThemeState.
+   Module: blazor/09-dependency-injection-and-state (exercises) *@
+
+@implements IDisposable
+@inject ThemeState Theme
+
+<button @onclick="Theme.Toggle">@(Theme.Dark ? "dark" : "light")</button>
+
+@code {
+    protected override void OnInitialized() => Theme.Changed += Refresh;
+
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Theme.Changed -= Refresh;
+}

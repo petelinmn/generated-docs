@@ -1,0 +1,8 @@
+@* Example: injecting a keyed service.
+   Module: blazor/09-dependency-injection-and-state (expert) *@
+
+<p>@Greeter.Greet("Ann")</p>
+
+@code {
+    [Inject(Key = "casual")] private IGreeter Greeter { get; set; } = default!;
+}

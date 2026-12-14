@@ -142,3 +142,9 @@ updated: 2026-12-14
 <!-- match: =CSRF, `UseAntiforgery` -->
 
 Атака, при которой чужой сайт отправляет запрос от имени вошедшего пользователя. [Подробнее](modules/07-forms-and-validation/expert.ru.md)
+
+## Контейнер состояния
+
+<!-- match: контейнер состояния, контейнеры состояния, state container -->
+
+Сервис с данными и событием об изменении, на которое подписываются компоненты. [Подробнее](modules/09-dependency-injection-and-state/basics.ru.md)

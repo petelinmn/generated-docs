@@ -1,0 +1,10 @@
+@* Example: changes the shared state; it knows nothing about who displays it.
+   Module: blazor/09-dependency-injection-and-state (basics) *@
+
+@inject CartState Cart
+
+<button @onclick="() => Cart.Add(Item)">add @Item</button>
+
+@code {
+    [Parameter, EditorRequired] public string Item { get; set; } = "";
+}

@@ -1,0 +1,20 @@
+@* Solution: exercise 3 - load once, even with prerendering.
+   Module: blazor/09-dependency-injection-and-state (exercises) *@
+
+@if (Items is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <p>@string.Join(", ", Items)</p>
+}
+
+@code {
+    [Parameter, EditorRequired] public Func<Task<string[]>> Load { get; set; } = default!;
+
+    [PersistentState]
+    public string[]? Items { get; set; }
+
+    protected override async Task OnInitializedAsync() => Items ??= await Load();
+}

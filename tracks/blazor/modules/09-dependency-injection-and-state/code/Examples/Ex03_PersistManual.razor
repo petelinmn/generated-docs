@@ -1,0 +1,30 @@
+@* Example: the same by hand, with the PersistentComponentState service.
+   Module: blazor/09-dependency-injection-and-state (advanced) *@
+
+@implements IDisposable
+@inject PersistentComponentState State
+
+<p id="value">@value</p>
+
+@code {
+    [Parameter, EditorRequired] public Func<string> Load { get; set; } = default!;
+
+    private string? value;
+    private PersistingComponentStateSubscription subscription;
+
+    protected override void OnInitialized()
+    {
+        subscription = State.RegisterOnPersisting(() =>
+        {
+            State.PersistAsJson("forecast", value);
+            return Task.CompletedTask;
+        });
+
+        if (!State.TryTakeFromJson("forecast", out value))
+        {
+            value = Load();
+        }
+    }
+
+    public void Dispose() => subscription.Dispose();
+}

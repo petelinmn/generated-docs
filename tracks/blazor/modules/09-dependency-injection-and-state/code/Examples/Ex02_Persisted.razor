@@ -1,0 +1,14 @@
+@* Example: keeps data loaded during prerendering for the interactive instance.
+   Module: blazor/09-dependency-injection-and-state (advanced) *@
+
+<p id="value">@Value</p>
+
+@code {
+    [Parameter, EditorRequired] public Func<string> Load { get; set; } = default!;
+
+    // .NET 10+: saved at the end of prerendering and restored before OnInitialized.
+    [PersistentState]
+    public string? Value { get; set; }
+
+    protected override void OnInitialized() => Value ??= Load();
+}

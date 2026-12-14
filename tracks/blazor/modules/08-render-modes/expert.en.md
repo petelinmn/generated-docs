@@ -187,7 +187,7 @@ Static SSR with islands.
 
 ## Related materials
 
-- Next: 09 · DI and state — see the [roadmap](../../overview.en.md)
+- Next: [09 · DI and state](../09-dependency-injection-and-state/expert.en.md)
 - [Angular: SSR](../../../angular/overview.en.md)
 
 ## Sources

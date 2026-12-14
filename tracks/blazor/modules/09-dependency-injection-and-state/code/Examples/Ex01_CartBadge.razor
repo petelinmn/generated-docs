@@ -1,0 +1,16 @@
+@* Example: shows the shared state and re-renders when it changes.
+   Module: blazor/09-dependency-injection-and-state (basics) *@
+
+@implements IDisposable
+@inject CartState Cart
+
+<span class="badge">@Cart.Items.Count</span>
+
+@code {
+    protected override void OnInitialized() => Cart.Changed += Refresh;
+
+    // The change may come from any thread, so go through the dispatcher.
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Cart.Changed -= Refresh;
+}
