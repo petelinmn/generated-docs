@@ -69,6 +69,7 @@ public class Product
 
 ## Связанные материалы
 
+- Дальше: [03 · Запросы LINQ](../03-querying-with-linq/overview.ru.md)
 - Пререквизиты: [01 · ORM и DbContext](../01-orm-and-dbcontext/overview.ru.md)
 - То же в одном модуле: [C# · EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - Типы C#, nullable: [C# · Типы и переменные](../../../csharp/modules/02-types-and-variables/overview.ru.md)

@@ -88,3 +88,33 @@ A primary key made of several columns, for example `(OrderId, LineNumber)`. [Mor
 <!-- match: alternate key, alternate keys -->
 
 A unique constraint that EF Core treats as a key: a foreign key can reference it. [More](modules/02-modeling-basics/advanced.en.md)
+
+## IQueryable
+
+<!-- match: IQueryable -->
+
+A description of a query as an expression tree: it runs at enumeration, not at building. [More](modules/03-querying-with-linq/basics.en.md)
+
+## Deferred execution
+
+<!-- match: deferred execution -->
+
+A query runs when enumerated (`ToList`, `foreach`, `Count`), not when the operator chain is built. [More](modules/03-querying-with-linq/basics.en.md)
+
+## Projection
+
+<!-- match: projection, projections -->
+
+`Select` into a new type: only the needed columns are selected and objects are not tracked. [More](modules/03-querying-with-linq/basics.en.md)
+
+## Expression tree
+
+<!-- match: expression tree, expression trees -->
+
+The data structure into which the compiler turns a lambda for `IQueryable`; the provider takes it apart and builds SQL. [More](modules/03-querying-with-linq/expert.en.md)
+
+## Client evaluation
+
+<!-- match: client evaluation -->
+
+Running part of a query in application memory rather than in the database; allowed only in the outer projection or after `AsEnumerable()`. [More](modules/03-querying-with-linq/advanced.en.md)

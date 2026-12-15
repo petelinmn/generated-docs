@@ -69,6 +69,7 @@ With not a single line of configuration EF Core creates the table `Products` wit
 
 ## Related materials
 
+- Next: [03 · Querying with LINQ](../03-querying-with-linq/overview.en.md)
 - Prerequisites: [01 · ORM and DbContext](../01-orm-and-dbcontext/overview.en.md)
 - The same in one module: [C# · EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - C# types, nullable: [C# · Types and variables](../../../csharp/modules/02-types-and-variables/overview.en.md)
