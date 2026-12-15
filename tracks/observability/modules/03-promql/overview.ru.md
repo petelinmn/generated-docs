@@ -69,3 +69,4 @@ topk(1, sum by (service) (rate(http_requests_total[10s])))
 
 - Раньше: [02 · Prometheus](../02-prometheus/overview.ru.md), [01 · Основы наблюдаемости](../01-fundamentals/overview.ru.md)
 - Трек: [Observability](../../overview.ru.md)
+- Дальше: [04 · Grafana](../04-grafana/overview.ru.md)

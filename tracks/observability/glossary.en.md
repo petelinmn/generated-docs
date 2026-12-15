@@ -112,3 +112,27 @@ The value below which a given share of observations lies (the 95th percentile co
 <!-- match: staleness -->
 
 Marking a series as gone: an instant query no longer returns its old value. [Details](modules/03-promql/expert.en.md)
+
+## Data source
+
+<!-- match: data source, data sources, datasource -->
+
+A Grafana connection to a store (Prometheus, Loki, Tempo, a database) from which panels take data. [Details](modules/04-grafana/basics.en.md)
+
+## Dashboard
+
+<!-- match: dashboard, dashboards -->
+
+A page of panels with queries and variables, described by JSON. [Details](modules/04-grafana/basics.en.md)
+
+## Provisioning
+
+<!-- match: provisioning -->
+
+Describing data sources and dashboards with files that Grafana reads itself (configuration as code). [Details](modules/04-grafana/advanced.en.md)
+
+## Service account
+
+<!-- match: service account, service accounts -->
+
+A non-interactive account with a role and a token for automation through the API. [Details](modules/04-grafana/advanced.en.md)

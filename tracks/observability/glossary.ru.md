@@ -112,3 +112,27 @@ RED (Rate, Errors, Duration) — метрики сервиса; USE (Utilization
 <!-- match: staleness, устаревание -->
 
 Пометка ряда как исчезнувшего: мгновенный запрос больше не возвращает его старое значение. [Подробнее](modules/03-promql/expert.ru.md)
+
+## Источник данных
+
+<!-- match: источник данных, источники данных, data source, datasource -->
+
+Подключение Grafana к хранилищу (Prometheus, Loki, Tempo, база данных), из которого панели берут данные. [Подробнее](modules/04-grafana/basics.ru.md)
+
+## Дашборд
+
+<!-- match: дашборд, дашборды, дашборда, dashboard, dashboards -->
+
+Страница из панелей с запросами и переменными, описанная JSON. [Подробнее](modules/04-grafana/basics.ru.md)
+
+## Provisioning
+
+<!-- match: provisioning -->
+
+Описание источников данных и дашбордов файлами, которые Grafana читает сама (конфигурация как код). [Подробнее](modules/04-grafana/advanced.ru.md)
+
+## Сервисный аккаунт
+
+<!-- match: сервисный аккаунт, service account -->
+
+Неинтерактивная учётная запись с ролью и токеном для автоматизации через API. [Подробнее](modules/04-grafana/advanced.ru.md)
