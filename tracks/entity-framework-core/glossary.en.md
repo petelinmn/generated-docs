@@ -172,3 +172,27 @@ A versioned schema change written as code: Up applies it, Down reverts it; appli
 <!-- match: model snapshot, `ModelSnapshot` -->
 
 Code describing the model as of the last migration; a new migration is built as the difference from it, not from the database. [More](modules/06-migrations/expert.en.md)
+
+## Eager loading
+
+<!-- match: eager loading, `Include`, `ThenInclude` -->
+
+Loading related data in the same query through a JOIN: Include and ThenInclude. [More](modules/07-loading-related-data/basics.en.md)
+
+## N+1 problem
+
+<!-- match: N+1, N+1 problem -->
+
+One query for the list plus one per element; cured by Include, a projection or an aggregate. [More](modules/07-loading-related-data/advanced.en.md)
+
+## Split query
+
+<!-- match: `AsSplitQuery`, split query, split queries -->
+
+A mode in which each included collection is loaded by a separate command, without row multiplication. [More](modules/07-loading-related-data/advanced.en.md)
+
+## Lazy loading
+
+<!-- match: lazy loading, `UseLazyLoadingProxies` -->
+
+Loading a navigation on its first access through a proxy; convenient but easily gives N+1. [More](modules/07-loading-related-data/advanced.en.md)
