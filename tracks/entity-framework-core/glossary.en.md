@@ -55,7 +55,7 @@ A set of operations performed as a whole: changes accumulate and are saved in on
 
 ## Context pooling
 
-<!-- match: context pooling, DbContext pooling, context pool -->
+<!-- match: context pooling, DbContext pooling, context pool, `AddDbContextPool`, `AddPooledDbContextFactory` -->
 
 Reuse of `DbContext` instances: after release the state is reset and the object returns to the pool. [More](modules/01-orm-and-dbcontext/advanced.en.md)
 
@@ -292,3 +292,21 @@ An attack in which user input becomes part of the SQL text; prevented by paramet
 <!-- match: keyless entity, keyless entities, `HasNoKey` -->
 
 A type without a key for reading from a view or a query; not tracked and not changed. [More](modules/12-raw-sql/expert.en.md)
+
+## Query performance
+
+<!-- match: performance, `AsNoTracking`, projection, projections, `ToQueryString` -->
+
+Measuring and reducing the number and volume of database queries: projections, no tracking, one query instead of a loop. [More](modules/13-performance/basics.en.md)
+
+## Query cache
+
+<!-- match: query cache, compiled query, compiled queries, `EF.CompileQuery` -->
+
+A cache of the LINQ-to-SQL translation by query shape; `EF.CompileQuery` creates a delegate that skips the cache lookup. [More](modules/13-performance/advanced.en.md)
+
+## Keyset paging
+
+<!-- match: keyset paging, keyset pagination -->
+
+Paging by the condition `Id > last` instead of `Skip`: the cost does not grow with the page number. [More](modules/13-performance/expert.en.md)

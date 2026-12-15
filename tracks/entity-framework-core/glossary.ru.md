@@ -55,7 +55,7 @@ updated: 2026-12-15
 
 ## Пулинг контекстов
 
-<!-- match: пулинг контекстов, пулинг DbContext, пул контекстов, context pooling, DbContext pooling -->
+<!-- match: пулинг контекстов, пулинг DbContext, пул контекстов, пула контекстов, `AddDbContextPool`, `AddPooledDbContextFactory`, context pooling, DbContext pooling -->
 
 Повторное использование экземпляров `DbContext`: после освобождения состояние сбрасывается, и объект возвращается в пул. [Подробнее](modules/01-orm-and-dbcontext/advanced.ru.md)
 
@@ -292,3 +292,21 @@ updated: 2026-12-15
 <!-- match: бесключевая сущность, бесключевые сущности, `HasNoKey`, keyless entity -->
 
 Тип без ключа для чтения из представления или запроса; не отслеживается и не изменяется. [Подробнее](modules/12-raw-sql/expert.ru.md)
+
+## Производительность запросов
+
+<!-- match: производительность, `AsNoTracking`, проекция, проекции, `ToQueryString`, performance, projection -->
+
+Измерение и сокращение числа и объёма запросов к базе: проекции, отсутствие трекинга, один запрос вместо цикла. [Подробнее](modules/13-performance/basics.ru.md)
+
+## Кэш запросов
+
+<!-- match: кэш запросов, кэша запросов, `EF.CompileQuery`, скомпилированный запрос, скомпилированные запросы, query cache, compiled query -->
+
+Кэш результата трансляции LINQ в SQL по форме запроса; `EF.CompileQuery` создаёт делегат, минующий поиск в кэше. [Подробнее](modules/13-performance/advanced.ru.md)
+
+## Пагинация по ключу
+
+<!-- match: пагинация по ключу, keyset paging, keyset-пагинация -->
+
+Постраничная выдача условием `Id > last` вместо `Skip`: цена не растёт с номером страницы. [Подробнее](modules/13-performance/expert.ru.md)

@@ -61,6 +61,7 @@ var names = context.Products
 
 ## Related materials
 
+- Next: [13 · Performance](../13-performance/overview.en.md)
 - Previous module: [Advanced modeling](../11-advanced-modeling/overview.en.md)
 - [SQL](../../../sql/overview.en.md)
 - [Track glossary](../../glossary.en.md)

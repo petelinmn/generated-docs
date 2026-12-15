@@ -61,6 +61,7 @@ var names = context.Products
 
 ## Связанные материалы
 
+- Дальше: [13 · Производительность](../13-performance/overview.ru.md)
 - Предыдущий модуль: [Продвинутое моделирование](../11-advanced-modeling/overview.ru.md)
 - [SQL](../../../sql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
