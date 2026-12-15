@@ -80,3 +80,4 @@ $ git log --oneline --graph --all
 - Team processes: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
 - A dirty tree before a rebase: [07 · Stash and worktrees](../07-stash-and-worktrees/overview.en.md)
 - Merge methods in a workflow: [08 · Workflows](../08-workflows/overview.en.md)
+- Recovering from a bad rebase: [09 · Recovery and bisect](../09-recovery-and-bisect/overview.en.md)

@@ -81,3 +81,4 @@ $ git status -s
 - Merges and undoing them: [02 · Branching and merging](../02-branching-and-merging/overview.en.md)
 - Finding what to undo: [05 · Exploring history](../05-exploring-history/overview.en.md)
 - Editing local history: [06 · Rebase](../06-rebase/overview.en.md)
+- Finding lost work: [09 · Recovery and bisect](../09-recovery-and-bisect/overview.en.md)

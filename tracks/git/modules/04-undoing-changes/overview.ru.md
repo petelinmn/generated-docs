@@ -81,3 +81,4 @@ $ git status -s
 - Слияния и их отмена: [02 · Ветки и слияния](../02-branching-and-merging/overview.ru.md)
 - Найти, что отменять: [05 · Изучение истории](../05-exploring-history/overview.ru.md)
 - Править локальную историю: [06 · Rebase](../06-rebase/overview.ru.md)
+- Найти потерянное: [09 · Восстановление и bisect](../09-recovery-and-bisect/overview.ru.md)

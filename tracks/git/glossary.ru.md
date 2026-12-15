@@ -124,3 +124,15 @@ updated: 2026-12-15
 <!-- match: squash, squash-слияние -->
 
 Объединение нескольких коммитов в один: `merge --squash` или `squash` в `rebase -i`. [Подробнее](modules/08-workflows/basics.ru.md)
+
+## Bisect
+
+<!-- match: bisect, git bisect -->
+
+Бинарный поиск по истории: Git делит интервал «хорошо–плохо» пополам и находит первый коммит, внёсший ошибку. [Подробнее](modules/09-recovery-and-bisect/basics.ru.md)
+
+## Dangling object
+
+<!-- match: dangling, недостижимый объект -->
+
+Объект в базе Git, на который не указывает ни одна ссылка; его находит `git fsck --lost-found`. [Подробнее](modules/09-recovery-and-bisect/advanced.ru.md)

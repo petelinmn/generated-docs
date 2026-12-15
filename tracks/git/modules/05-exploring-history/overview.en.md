@@ -88,3 +88,4 @@ $ git log --stat -1
 - Earlier: [01 · Git basics](../01-basics/overview.en.md), [02 · Branching and merging](../02-branching-and-merging/overview.en.md)
 - Undoing what you found: [04 · Undoing changes](../04-undoing-changes/overview.en.md)
 - Text search outside Git: [Linux: grep and sed](../../../linux/modules/03-shell-basics/overview.en.md)
+- Finding a regression: [09 · Recovery and bisect](../09-recovery-and-bisect/overview.en.md)

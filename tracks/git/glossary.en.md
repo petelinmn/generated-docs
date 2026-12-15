@@ -124,3 +124,15 @@ Copying a single commit onto another branch as a new commit with the same change
 <!-- match: squash, squash merge -->
 
 Combining several commits into one: `merge --squash` or `squash` in `rebase -i`. [Details](modules/08-workflows/basics.en.md)
+
+## Bisect
+
+<!-- match: bisect, git bisect -->
+
+Binary search through history: Git halves the good–bad interval and finds the first commit that introduced a bug. [Details](modules/09-recovery-and-bisect/basics.en.md)
+
+## Dangling object
+
+<!-- match: dangling, unreachable object -->
+
+An object in the Git database that no reference points at; `git fsck --lost-found` finds it. [Details](modules/09-recovery-and-bisect/advanced.en.md)

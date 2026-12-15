@@ -88,3 +88,4 @@ $ git log --stat -1
 - Раньше: [01 · Основы Git](../01-basics/overview.ru.md), [02 · Ветки и слияния](../02-branching-and-merging/overview.ru.md)
 - Отмена найденного: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
 - Поиск по тексту вне Git: [Linux: grep и sed](../../../linux/modules/03-shell-basics/overview.ru.md)
+- Поиск регрессии: [09 · Восстановление и bisect](../09-recovery-and-bisect/overview.ru.md)

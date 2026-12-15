@@ -79,3 +79,4 @@ $ git status -s                     # b.txt is no longer staged
 - Earlier: [01 · Git basics](../01-basics/overview.en.md), [02 · Branching and merging](../02-branching-and-merging/overview.en.md)
 - Lost contents: [04 · Undoing changes](../04-undoing-changes/overview.en.md)
 - Before a rebase: [06 · Rebase](../06-rebase/overview.en.md)
+- Recovering what was dropped: [09 · Recovery and bisect](../09-recovery-and-bisect/overview.en.md)
