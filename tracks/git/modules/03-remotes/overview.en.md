@@ -6,7 +6,7 @@ kind: module
 doc: overview
 slug: 03-remotes
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [git, remote, push, pull, fetch, tracking-branch]
 versions: "Git 2.53"
 status: draft
@@ -68,7 +68,7 @@ $ git branch -vv
 | [2. Advanced](advanced.en.md) | upstream, deleting branches, force, tags |
 | [3. Expert](expert.en.md) | refspec, reference, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn git 03-remotes level 5` |
+| [5. Runnable examples](code/examples/) | scripts with a local "server" (a bare repository): clone and push, diverged branches, upstream and prune, `--force-with-lease`, tags; [exercise solutions](code/solutions/) |
 | 6. Tests | not generated yet — `/learn git 03-remotes level 6` |
 
 ## Related materials

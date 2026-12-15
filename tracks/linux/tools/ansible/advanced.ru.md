@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/)
+
+**Код:** [`examples/02-adhoc-and-precedence.sh`](code/examples/02-adhoc-and-precedence.sh), [`examples/03-loop-and-register.sh`](code/examples/03-loop-and-register.sh), [`examples/04-handlers.sh`](code/examples/04-handlers.sh), [`examples/06-rolling-update.sh`](code/examples/06-rolling-update.sh). Скрипты создают всё во временной папке и убирают за собой, поэтому пути в них могут отличаться от путей в тексте; поведение и вывод те же.
 
 ## Циклы, результаты, условия, факты
 

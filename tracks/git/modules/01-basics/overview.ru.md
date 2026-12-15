@@ -6,7 +6,7 @@ kind: module
 doc: overview
 slug: 01-basics
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
@@ -70,7 +70,7 @@ $ git commit -m "Add readme"
 | [2. Продвинутая теория](advanced.ru.md) | объекты, исправление коммита, `.gitignore`, переименования |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не созданы — `/learn git 01-basics level 5` |
+| [5. Запускаемые примеры](code/examples/) | скрипты во временных репозиториях: первый коммит, три области, объекты, `--amend` и reflog, игнорирование отслеживаемого файла, определение переименования; [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не созданы — `/learn git 01-basics level 6` |
 
 ## Связанные материалы

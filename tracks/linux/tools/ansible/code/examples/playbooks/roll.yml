@@ -1,0 +1,15 @@
+- hosts: web
+  gather_facts: false
+  serial: 1
+  max_fail_percentage: 0
+  tasks:
+    - name: Deploy version
+      ansible.builtin.copy:
+        content: "{{ version }}\n"
+        dest: "{{ root }}/release"
+        mode: "0644"
+
+    - name: Verify the node
+      ansible.builtin.command: grep -qx {{ version }} {{ root }}/release
+      changed_when: false
+      failed_when: version == 'bad'     # simulate a failed health check

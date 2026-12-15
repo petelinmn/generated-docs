@@ -1,0 +1,5 @@
+- hosts: web1
+  gather_facts: false
+  tasks:
+    - ansible.builtin.file: {path: "{{ root }}/mode-str", state: touch, mode: "0644"}
+    - ansible.builtin.file: {path: "{{ root }}/mode-int", state: touch, mode: 644}   # a number, not an octal string

@@ -6,7 +6,7 @@ kind: module
 doc: overview
 slug: 02-branching-and-merging
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [git, branching, merge, merge-conflict, fast-forward]
 versions: "Git 2.53"
 status: draft
@@ -69,7 +69,7 @@ Deleted branch feature (was 907322b).
 | [2. Advanced](advanced.en.md) | merge commit, conflicts, squash, detached HEAD |
 | [3. Expert](expert.en.md) | three-way merge, reference, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn git 02-branching-and-merging level 5` |
+| [5. Runnable examples](code/examples/) | scripts in throwaway repositories: fast-forward, a merge commit, a conflict, squash and a detached HEAD; [exercise solutions](code/solutions/) |
 | 6. Tests | not generated yet — `/learn git 02-branching-and-merging level 6` |
 
 ## Related materials

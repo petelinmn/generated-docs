@@ -18,6 +18,8 @@ updated: 2026-12-14
 
 > Solve them yourself; hints and solutions are under spoilers.
 
+> The solutions as runnable scripts: [`code/solutions/`](code/solutions/). Each prints `OK` for every check that holds.
+
 ## 1. 🟢 A branch and a fast-forward
 
 **Task:** make a change in a `feature` branch and merge it into `main`.

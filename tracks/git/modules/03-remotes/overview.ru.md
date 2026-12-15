@@ -6,7 +6,7 @@ kind: module
 doc: overview
 slug: 03-remotes
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [git, remote, push, pull, fetch, tracking-branch]
 versions: "Git 2.53"
 status: draft
@@ -68,7 +68,7 @@ $ git branch -vv
 | [2. Продвинутая теория](advanced.ru.md) | upstream, удаление веток, force, теги |
 | [3. Экспертная теория](expert.ru.md) | refspec, справочник, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не созданы — `/learn git 03-remotes level 5` |
+| [5. Запускаемые примеры](code/examples/) | скрипты с локальным «сервером» (bare-репозиторием): clone и push, расхождение веток, upstream и prune, `--force-with-lease`, теги; [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не созданы — `/learn git 03-remotes level 6` |
 
 ## Связанные материалы

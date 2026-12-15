@@ -6,7 +6,7 @@ kind: library
 doc: overview
 slug: nginx
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [nginx, web-server, reverse-proxy, load-balancing, caching, tls]
 versions: "nginx 1.28.3 (Ubuntu 26.04), 1.30"
 status: draft
@@ -62,7 +62,7 @@ server {
 | [2. Продвинутая теория](advanced.ru.md) | выбор `location`, `root` и `alias`, upstream, кэш, лимиты, TLS |
 | [3. Экспертная теория](expert.ru.md) | фазы обработки, справочник, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не созданы — `/learn linux nginx level 5` |
+| [5. Запускаемые примеры](code/examples/) | запуск изолированного nginx на высоких портах: статика, выбор location, root и alias, балансировка с `zone` и без, кэш и утечка по `Authorization`, лимиты, наследование заголовков, TLS и HTTP/2; [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не созданы — `/learn linux nginx level 6` |
 
 ## Связанные материалы

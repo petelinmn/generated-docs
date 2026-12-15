@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/)
+
+**Код:** [`examples/02-send-data.sh`](code/examples/02-send-data.sh), [`examples/04-redirects.sh`](code/examples/04-redirects.sh), [`examples/06-retry-timing-reuse.sh`](code/examples/06-retry-timing-reuse.sh). Скрипты создают всё во временной папке и убирают за собой, поэтому пути в них могут отличаться от путей в тексте; поведение и вывод те же.
 
 ## Под капотом
 

@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/)
+
+**Code:** [`examples/01-idempotency.sh`](code/examples/01-idempotency.sh), [`examples/02-adhoc-and-precedence.sh`](code/examples/02-adhoc-and-precedence.sh). The scripts create everything in a temporary folder and clean up after themselves, so paths may differ from the ones in the text; the behavior and output are the same.
 
 The examples were run with ansible-core 2.20.1: an Ubuntu 26.04 control container and two nodes `web1` and `web2` with an SSH server and Python.
 

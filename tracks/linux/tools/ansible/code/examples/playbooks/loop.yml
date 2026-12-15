@@ -1,0 +1,22 @@
+- hosts: web
+  vars:
+    users: [alice, bob]
+  tasks:
+    # The text uses ansible.builtin.user; that needs root and changes the machine,
+    # so here each "user" is a home directory inside the node root.
+    - name: Ensure users
+      ansible.builtin.file:
+        path: "{{ root }}/home/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ users }}"
+
+    - name: Check config
+      ansible.builtin.command: grep -c . {{ root }}/etc/app/app.conf
+      register: lines
+      changed_when: false
+
+    - name: Report on the first node
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ lines.stdout }} lines, {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+      when: inventory_hostname == 'web1'

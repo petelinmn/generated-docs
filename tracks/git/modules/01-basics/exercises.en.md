@@ -18,6 +18,8 @@ updated: 2026-12-14
 
 > Solve them yourself; hints and solutions are under spoilers.
 
+> The solutions as runnable scripts: [`code/solutions/`](code/solutions/). Each prints `OK` for every check that holds.
+
 ## 1. 🟢 The first commit
 
 **Task:** create a repository with `readme.md` so that `*.log` files do not get into history.

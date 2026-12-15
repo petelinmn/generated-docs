@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/)
+
+**Code:** [`examples/02-location-matching.sh`](code/examples/02-location-matching.sh), [`examples/03-root-vs-alias.sh`](code/examples/03-root-vs-alias.sh), [`examples/04-load-balancing.sh`](code/examples/04-load-balancing.sh), [`examples/05-proxy-cache.sh`](code/examples/05-proxy-cache.sh), [`examples/06-rate-limit.sh`](code/examples/06-rate-limit.sh), [`examples/08-tls-http2.sh`](code/examples/08-tls-http2.sh). The scripts create everything in a temporary folder and clean up after themselves, so paths may differ from the ones in the text; the behavior and output are the same.
 
 ## How a location is chosen
 

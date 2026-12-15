@@ -6,7 +6,7 @@ kind: library
 doc: overview
 slug: ansible
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [ansible, configuration-management, idempotency, ssh, automation, yaml]
 versions: "ansible-core 2.20.1 (Ubuntu 26.04)"
 status: draft
@@ -71,7 +71,7 @@ web1
 | [2. Продвинутая теория](advanced.ru.md) | переменные, циклы, условия, ошибки, роли, vault, поэтапная выкатка |
 | [3. Экспертная теория](expert.ru.md) | модель выполнения, справочник, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не созданы — `/learn linux ansible level 5` |
+| [5. Запускаемые примеры](code/examples/) | двухузловой «кластер» на `ansible_connection=local`: идемпотентность и `--check --diff`, ad-hoc и приоритет переменных, циклы и `register`, потерянный handler, типы в YAML, поэтапная выкатка; [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не созданы — `/learn linux ansible level 6` |
 
 ## Связанные материалы

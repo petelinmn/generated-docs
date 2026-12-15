@@ -6,7 +6,7 @@ kind: library
 doc: overview
 slug: ansible
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [ansible, configuration-management, idempotency, ssh, automation, yaml]
 versions: "ansible-core 2.20.1 (Ubuntu 26.04)"
 status: draft
@@ -71,7 +71,7 @@ web1
 | [2. Advanced](advanced.en.md) | variables, loops, conditions, errors, roles, vault, rolling updates |
 | [3. Expert](expert.en.md) | execution model, reference, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn linux ansible level 5` |
+| [5. Runnable examples](code/examples/) | a two-node "cluster" on `ansible_connection=local`: idempotency and `--check --diff`, ad-hoc and variable precedence, loops and `register`, the lost handler, YAML types, a rolling update; [exercise solutions](code/solutions/) |
 | 6. Tests | not generated yet — `/learn linux ansible level 6` |
 
 ## Related materials

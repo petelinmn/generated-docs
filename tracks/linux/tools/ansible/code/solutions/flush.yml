@@ -1,0 +1,17 @@
+- hosts: web1
+  gather_facts: false
+  tasks:
+    - ansible.builtin.copy:
+        content: "v{{ version }}\n"
+        dest: "{{ root }}/version"
+        mode: "0644"
+      notify: Apply
+    - ansible.builtin.meta: flush_handlers
+    - ansible.builtin.command: "false"
+      when: break | default(false) | bool
+    - ansible.builtin.debug:
+        msg: after flush
+  handlers:
+    - name: Apply
+      ansible.builtin.debug:
+        msg: applied

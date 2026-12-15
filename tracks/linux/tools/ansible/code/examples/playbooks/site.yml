@@ -1,0 +1,19 @@
+- name: Configure web nodes
+  hosts: web
+  tasks:
+    - name: Create app directory
+      ansible.builtin.file:
+        path: "{{ root }}/etc/app"
+        state: directory
+        mode: "0755"
+
+    - name: Render config
+      ansible.builtin.template:
+        src: app.conf.j2
+        dest: "{{ root }}/etc/app/app.conf"
+        mode: "0644"
+      notify: Record restart
+
+  handlers:
+    - name: Record restart
+      ansible.builtin.shell: date +%s >> {{ root }}/restarts

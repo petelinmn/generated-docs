@@ -6,7 +6,7 @@ kind: library
 doc: overview
 slug: curl
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [curl, http, api, debugging, tls]
 versions: "curl 8.18.0 (Ubuntu 26.04)"
 status: draft
@@ -61,7 +61,7 @@ exit 22
 | [2. Продвинутая теория](advanced.ru.md) | коды ошибок, редиректы, cookie, повторы, таймауты, замеры |
 | [3. Экспертная теория](expert.ru.md) | справочник, соединения и TLS, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не созданы — `/learn linux curl level 5` |
+| [5. Запускаемые примеры](code/examples/) | учебный echo-сервер и сценарии: GET и `-v`, отправка данных, коды ошибок, редиректы, cookie и авторизация, повторы, замеры и glob; [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не созданы — `/learn linux curl level 6` |
 
 ## Связанные материалы

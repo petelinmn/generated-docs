@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/)
+
+**Код:** [`examples/04-amend-and-reflog.sh`](code/examples/04-amend-and-reflog.sh), [`examples/05-ignore-tracked.sh`](code/examples/05-ignore-tracked.sh). Скрипты создают всё во временной папке и убирают за собой, поэтому пути в них могут отличаться от путей в тексте; поведение и вывод те же.
 
 ## Что лежит внутри
 

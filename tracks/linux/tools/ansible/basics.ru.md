@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/)
+
+**Код:** [`examples/01-idempotency.sh`](code/examples/01-idempotency.sh), [`examples/02-adhoc-and-precedence.sh`](code/examples/02-adhoc-and-precedence.sh). Скрипты создают всё во временной папке и убирают за собой, поэтому пути в них могут отличаться от путей в тексте; поведение и вывод те же.
 
 Примеры проверены на ansible-core 2.20.1: управляющий контейнер Ubuntu 26.04 и два узла `web1` и `web2` с SSH-сервером и Python.
 

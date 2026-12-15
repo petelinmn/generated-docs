@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/)
+
+**Code:** [`examples/01-clone-and-push.sh`](code/examples/01-clone-and-push.sh), [`examples/02-diverged.sh`](code/examples/02-diverged.sh). The scripts create everything in a temporary folder and clean up after themselves, so paths may differ from the ones in the text; the behavior and output are the same.
 
 The examples were run with Git 2.53. A local bare repository — one without a working tree — plays the server; with GitHub or GitLab the commands are the same, only the address differs.
 

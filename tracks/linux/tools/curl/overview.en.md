@@ -6,7 +6,7 @@ kind: library
 doc: overview
 slug: curl
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [curl, http, api, debugging, tls]
 versions: "curl 8.18.0 (Ubuntu 26.04)"
 status: draft
@@ -61,7 +61,7 @@ exit 22
 | [2. Advanced](advanced.en.md) | error codes, redirects, cookies, retries, timeouts, timings |
 | [3. Expert](expert.en.md) | reference, connections and TLS, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn linux curl level 5` |
+| [5. Runnable examples](code/examples/) | a teaching echo server and scenarios: GET and `-v`, sending data, error codes, redirects, cookies and auth, retries, timings and globbing; [exercise solutions](code/solutions/) |
 | 6. Tests | not generated yet — `/learn linux curl level 6` |
 
 ## Related materials

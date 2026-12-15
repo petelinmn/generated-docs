@@ -16,7 +16,9 @@ updated: 2026-12-14
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/)
+
+**Код:** [`examples/01-static-site.sh`](code/examples/01-static-site.sh). Скрипты создают всё во временной папке и убирают за собой, поэтому пути в них могут отличаться от путей в тексте; поведение и вывод те же.
 
 Примеры проверены в контейнере Ubuntu 26.04 (`apt install nginx`, версия 1.28.3). Сайт лежит в `/srv/site`, стандартный сайт `/etc/nginx/sites-enabled/default` удалён.
 

@@ -1,0 +1,6 @@
+- hosts: web1
+  gather_facts: false
+  tasks:
+    - ansible.builtin.debug:
+        msg: feature is on
+      when: feature

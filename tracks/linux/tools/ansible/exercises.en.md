@@ -18,6 +18,8 @@ updated: 2026-12-14
 
 > Solve them yourself; hints and solutions are under spoilers.
 
+> The solutions as runnable scripts: [`code/solutions/`](code/solutions/). Each prints `OK` for every check that holds.
+
 ## 1. 🟢 Configuration on two nodes
 
 **Task:** create the `/etc/app` directory and put a config rendered from a template with the node name and port into it.

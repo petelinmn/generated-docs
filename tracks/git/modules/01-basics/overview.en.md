@@ -6,7 +6,7 @@ kind: module
 doc: overview
 slug: 01-basics
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
@@ -70,7 +70,7 @@ $ git commit -m "Add readme"
 | [2. Advanced](advanced.en.md) | objects, fixing a commit, `.gitignore`, renames |
 | [3. Expert](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not generated yet — `/learn git 01-basics level 5` |
+| [5. Runnable examples](code/examples/) | scripts in throwaway repositories: the first commit, the three areas, objects, `--amend` and the reflog, ignoring a tracked file, rename detection; [exercise solutions](code/solutions/) |
 | 6. Tests | not generated yet — `/learn git 01-basics level 6` |
 
 ## Related materials
