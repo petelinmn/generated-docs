@@ -78,3 +78,4 @@ $ git log --oneline --graph --all
 - Earlier: [02 · Branching and merging](../02-branching-and-merging/overview.en.md), [03 · Remote repositories](../03-remotes/overview.en.md)
 - If something went wrong: [04 · Undoing changes](../04-undoing-changes/overview.en.md)
 - Team processes: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
+- A dirty tree before a rebase: [07 · Stash and worktrees](../07-stash-and-worktrees/overview.en.md)

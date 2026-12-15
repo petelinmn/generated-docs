@@ -80,3 +80,4 @@ Deleted branch feature (was 907322b).
 - Отмена слияния: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
 - Просмотр ветвей: [05 · Изучение истории](../05-exploring-history/overview.ru.md)
 - Альтернатива слиянию: [06 · Rebase](../06-rebase/overview.ru.md)
+- Несколько веток одновременно: [07 · Stash и рабочие деревья](../07-stash-and-worktrees/overview.ru.md)

@@ -100,3 +100,15 @@ Searching commits by content change: `git log -S` (occurrences of a string) and 
 <!-- match: rebase, git rebase -->
 
 Replaying a branch's commits on top of another base: copies with new hashes and a linear history are created. [Details](modules/06-rebase/basics.en.md)
+
+## Stash
+
+<!-- match: stash, git stash -->
+
+A stack of temporarily hidden uncommitted changes: `git stash` puts them away, `git stash pop` brings them back. [Details](modules/07-stash-and-worktrees/basics.en.md)
+
+## Worktree
+
+<!-- match: worktree -->
+
+An additional working directory of the same repository with its own branch, `HEAD` and index (`git worktree add`). [Details](modules/07-stash-and-worktrees/basics.en.md)

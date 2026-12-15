@@ -100,3 +100,15 @@ updated: 2026-12-15
 <!-- match: rebase, git rebase -->
 
 Перенос коммитов ветки поверх другой основы: создаются копии с новыми хешами и линейной историей. [Подробнее](modules/06-rebase/basics.ru.md)
+
+## Stash
+
+<!-- match: stash, git stash -->
+
+Стек временно спрятанных незакоммиченных изменений: `git stash` убирает их, `git stash pop` возвращает. [Подробнее](modules/07-stash-and-worktrees/basics.ru.md)
+
+## Worktree
+
+<!-- match: worktree, рабочее дерево -->
+
+Дополнительный рабочий каталог того же репозитория с собственной веткой, `HEAD` и индексом (`git worktree add`). [Подробнее](modules/07-stash-and-worktrees/basics.ru.md)

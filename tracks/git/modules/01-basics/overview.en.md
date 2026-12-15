@@ -80,3 +80,4 @@ $ git commit -m "Add readme"
 - Secrets in a repository: [secrets and configuration](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)
 - Undoing changes: [04 · Undoing changes](../04-undoing-changes/overview.en.md)
 - Searching history: [05 · Exploring history](../05-exploring-history/overview.en.md)
+- Setting work aside: [07 · Stash and worktrees](../07-stash-and-worktrees/overview.en.md)
