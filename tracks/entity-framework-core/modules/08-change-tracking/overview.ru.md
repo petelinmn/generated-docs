@@ -61,5 +61,6 @@ var price = context.Entry(robot).Property(p => p.Price);
 
 ## Связанные материалы
 
+- Дальше: [09 · Конкурентный доступ](../09-concurrency/overview.ru.md)
 - Предыдущий модуль: [Загрузка связанных данных](../07-loading-related-data/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

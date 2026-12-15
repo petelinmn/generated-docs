@@ -214,3 +214,21 @@ updated: 2026-12-15
 <!-- match: `DetectChanges` -->
 
 Сравнение текущих значений сущностей со снимками исходных; вызывается автоматически при SaveChanges и Entry. [Подробнее](modules/08-change-tracking/expert.ru.md)
+
+## Оптимистичная конкуренция
+
+<!-- match: оптимистичная конкуренция, оптимистичной конкуренции, оптимистичный подход, optimistic concurrency -->
+
+Подход без блокировок: конфликт обнаруживается при записи по маркеру в WHERE и вызывает DbUpdateConcurrencyException. [Подробнее](modules/09-concurrency/basics.ru.md)
+
+## Маркер конкурентности
+
+<!-- match: маркер конкурентности, маркера конкурентности, `IsConcurrencyToken`, `ConcurrencyCheck`, concurrency token -->
+
+Свойство, исходное значение которого добавляется в WHERE при UPDATE и DELETE, чтобы заметить чужое изменение. [Подробнее](modules/09-concurrency/basics.ru.md)
+
+## rowversion
+
+<!-- match: `rowversion`, `IsRowVersion`, `Timestamp` -->
+
+Версия строки, которую база сама обновляет при каждой записи (SQL Server); в EF Core используется как маркер конкурентности. [Подробнее](modules/09-concurrency/expert.ru.md)

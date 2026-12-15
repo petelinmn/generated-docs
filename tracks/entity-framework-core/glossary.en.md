@@ -214,3 +214,21 @@ The guarantee that one row in one context is one object; AsNoTracking does not g
 <!-- match: `DetectChanges` -->
 
 Comparison of the entities' current values with snapshots of the originals; called automatically on SaveChanges and Entry. [More](modules/08-change-tracking/expert.en.md)
+
+## Optimistic concurrency
+
+<!-- match: optimistic concurrency, optimistic approach -->
+
+A lock-free approach: the conflict is detected on write by a token in WHERE and raises DbUpdateConcurrencyException. [More](modules/09-concurrency/basics.en.md)
+
+## Concurrency token
+
+<!-- match: concurrency token, `IsConcurrencyToken`, `ConcurrencyCheck` -->
+
+A property whose original value is added to WHERE on UPDATE and DELETE to notice someone else's change. [More](modules/09-concurrency/basics.en.md)
+
+## rowversion
+
+<!-- match: `rowversion`, `IsRowVersion`, `Timestamp` -->
+
+A row version the database updates itself on every write (SQL Server); used in EF Core as a concurrency token. [More](modules/09-concurrency/expert.en.md)
