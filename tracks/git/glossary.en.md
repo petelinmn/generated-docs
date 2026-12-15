@@ -82,3 +82,15 @@ A command that moves the branch to another commit and, depending on the mode (`-
 <!-- match: revert, git revert -->
 
 A command that creates a new commit with the opposite change without rewriting history. [Details](modules/04-undoing-changes/basics.en.md)
+
+## Blame
+
+<!-- match: blame, git blame -->
+
+A command that shows, for each line of a file, the last commit and author that changed it. [Details](modules/05-exploring-history/advanced.en.md)
+
+## Pickaxe
+
+<!-- match: pickaxe -->
+
+Searching commits by content change: `git log -S` (occurrences of a string) and `-G` (regex over changed lines). [Details](modules/05-exploring-history/advanced.en.md)

@@ -82,3 +82,15 @@ updated: 2026-12-15
 <!-- match: revert, git revert -->
 
 Команда, которая создаёт новый коммит с обратным изменением, не переписывая историю. [Подробнее](modules/04-undoing-changes/basics.ru.md)
+
+## Blame
+
+<!-- match: blame, git blame -->
+
+Команда, которая для каждой строки файла показывает последний коммит и автора, менявшего её. [Подробнее](modules/05-exploring-history/advanced.ru.md)
+
+## Pickaxe
+
+<!-- match: pickaxe, кирка -->
+
+Поиск коммитов по изменению содержимого: `git log -S` (число вхождений строки) и `-G` (regex по изменённым строкам). [Подробнее](modules/05-exploring-history/advanced.ru.md)

@@ -79,3 +79,4 @@ $ git commit -m "Add readme"
 - Git in pipelines: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
 - Secrets in a repository: [secrets and configuration](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)
 - Undoing changes: [04 · Undoing changes](../04-undoing-changes/overview.en.md)
+- Searching history: [05 · Exploring history](../05-exploring-history/overview.en.md)

@@ -79,3 +79,4 @@ $ git commit -m "Add readme"
 - Git в конвейерах: [CI/CD: Git для CI/CD](../../../cicd/modules/02-git-workflows/overview.ru.md)
 - Секреты в репозитории: [секреты и конфигурация](../../../application-security/modules/09-secrets-and-configuration/overview.ru.md)
 - Отмена изменений: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
+- Поиск в истории: [05 · Изучение истории](../05-exploring-history/overview.ru.md)
