@@ -88,3 +88,27 @@ RED (Rate, Errors, Duration) — метрики сервиса; USE (Utilization
 <!-- match: TSDB -->
 
 База временных рядов Prometheus: свежие данные в памяти с WAL, затем блоки на диске. [Подробнее](modules/02-prometheus/expert.ru.md)
+
+## PromQL
+
+<!-- match: PromQL -->
+
+Язык запросов Prometheus для временных рядов: селекторы, rate, агрегации. [Подробнее](modules/03-promql/basics.ru.md)
+
+## Вектор (мгновенный и диапазонный)
+
+<!-- match: instant vector, range vector, мгновенный вектор, диапазонный вектор -->
+
+Мгновенный вектор — по одному значению на ряд; диапазонный — все значения за окно. [Подробнее](modules/03-promql/basics.ru.md)
+
+## Квантиль и процентиль
+
+<!-- match: квантиль, процентиль, percentile, quantile, histogram_quantile -->
+
+Значение, ниже которого лежит заданная доля наблюдений (95-й процентиль — 95%). [Подробнее](modules/03-promql/advanced.ru.md)
+
+## Staleness
+
+<!-- match: staleness, устаревание -->
+
+Пометка ряда как исчезнувшего: мгновенный запрос больше не возвращает его старое значение. [Подробнее](modules/03-promql/expert.ru.md)

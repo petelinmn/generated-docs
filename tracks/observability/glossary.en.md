@@ -88,3 +88,27 @@ An intermediate service for metrics of short jobs: it keeps the last pushed valu
 <!-- match: TSDB -->
 
 Prometheus's time-series database: fresh data in memory with a WAL, then blocks on disk. [Details](modules/02-prometheus/expert.en.md)
+
+## PromQL
+
+<!-- match: PromQL -->
+
+The Prometheus query language for time series: selectors, rate, aggregations. [Details](modules/03-promql/basics.en.md)
+
+## Vector (instant and range)
+
+<!-- match: instant vector, range vector -->
+
+An instant vector has one value per series; a range vector has all values over a window. [Details](modules/03-promql/basics.en.md)
+
+## Quantile and percentile
+
+<!-- match: quantile, percentile, histogram_quantile -->
+
+The value below which a given share of observations lies (the 95th percentile covers 95%). [Details](modules/03-promql/advanced.en.md)
+
+## Staleness
+
+<!-- match: staleness -->
+
+Marking a series as gone: an instant query no longer returns its old value. [Details](modules/03-promql/expert.en.md)

@@ -79,3 +79,4 @@ scrape_configs:
 - Раньше: [01 · Основы наблюдаемости](../01-fundamentals/overview.ru.md)
 - Трек: [Observability](../../overview.ru.md)
 - Окружение: [Docker](../../../docker/overview.ru.md), [Kubernetes](../../../kubernetes/overview.ru.md)
+- Дальше: [03 · PromQL](../03-promql/overview.ru.md)

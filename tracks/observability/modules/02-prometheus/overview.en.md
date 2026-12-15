@@ -79,3 +79,4 @@ scrape_configs:
 - Earlier: [01 · Observability fundamentals](../01-fundamentals/overview.en.md)
 - Track: [Observability](../../overview.en.md)
 - Environment: [Docker](../../../docker/overview.en.md), [Kubernetes](../../../kubernetes/overview.en.md)
+- Next: [03 · PromQL](../03-promql/overview.en.md)
