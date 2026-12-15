@@ -232,3 +232,21 @@ updated: 2026-12-15
 <!-- match: `rowversion`, `IsRowVersion`, `Timestamp` -->
 
 Версия строки, которую база сама обновляет при каждой записи (SQL Server); в EF Core используется как маркер конкурентности. [Подробнее](modules/09-concurrency/expert.ru.md)
+
+## Транзакция
+
+<!-- match: транзакция, транзакции, транзакцию, транзакций, `BeginTransaction`, `Commit`, `Rollback` -->
+
+Группа операций, выполняемых как единое целое: либо все применяются (Commit), либо ни одна (Rollback). [Подробнее](modules/10-transactions/basics.ru.md)
+
+## Точка сохранения
+
+<!-- match: точка сохранения, точки сохранения, savepoint, `CreateSavepoint` -->
+
+Метка внутри транзакции, к которой можно откатиться, не отменяя предыдущую работу. [Подробнее](modules/10-transactions/advanced.ru.md)
+
+## Стратегия выполнения
+
+<!-- match: стратегия выполнения, стратегии выполнения, `ExecutionStrategy`, `EnableRetryOnFailure` -->
+
+Объект, повторяющий единицу работы целиком при временных сбоях соединения; нужен для облачных баз. [Подробнее](modules/10-transactions/expert.ru.md)

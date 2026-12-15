@@ -232,3 +232,21 @@ A property whose original value is added to WHERE on UPDATE and DELETE to notice
 <!-- match: `rowversion`, `IsRowVersion`, `Timestamp` -->
 
 A row version the database updates itself on every write (SQL Server); used in EF Core as a concurrency token. [More](modules/09-concurrency/expert.en.md)
+
+## Transaction
+
+<!-- match: transaction, transactions, `BeginTransaction`, `Commit`, `Rollback` -->
+
+A group of operations executed as one whole: either all are applied (Commit) or none (Rollback). [More](modules/10-transactions/basics.en.md)
+
+## Savepoint
+
+<!-- match: savepoint, savepoints, `CreateSavepoint` -->
+
+A mark inside a transaction you can roll back to without undoing earlier work. [More](modules/10-transactions/advanced.en.md)
+
+## Execution strategy
+
+<!-- match: execution strategy, execution strategies, `ExecutionStrategy`, `EnableRetryOnFailure` -->
+
+An object that repeats a whole unit of work on transient connection failures; needed for cloud databases. [More](modules/10-transactions/expert.en.md)

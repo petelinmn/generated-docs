@@ -62,6 +62,7 @@ catch (DbUpdateConcurrencyException e)
 
 ## Related materials
 
+- Next: [10 · Transactions](../10-transactions/overview.en.md)
 - Previous module: [Change tracking](../08-change-tracking/overview.en.md)
 - [C# · Concurrency (threads and synchronization)](../../../csharp/modules/18-concurrency/overview.en.md)
 - [Track glossary](../../glossary.en.md)

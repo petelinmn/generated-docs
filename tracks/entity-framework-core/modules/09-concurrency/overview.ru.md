@@ -62,6 +62,7 @@ catch (DbUpdateConcurrencyException e)
 
 ## Связанные материалы
 
+- Дальше: [10 · Транзакции](../10-transactions/overview.ru.md)
 - Предыдущий модуль: [Отслеживание изменений](../08-change-tracking/overview.ru.md)
 - [C# · Параллелизм (потоки и синхронизация)](../../../csharp/modules/18-concurrency/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
