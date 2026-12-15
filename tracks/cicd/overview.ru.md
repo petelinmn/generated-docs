@@ -95,6 +95,7 @@ CI/CD — практика, при которой каждое изменени�
 - [Kubernetes](../kubernetes/overview.ru.md) — куда выкатывают; см. [Kubernetes: GitOps и Argo CD](../kubernetes/modules/20-gitops/overview.ru.md)
 - [Linux](../linux/overview.ru.md) — shell и bash-скрипты в шагах конвейера
 - [C# / .NET](../csharp/overview.ru.md), [Python](../python/overview.ru.md) — приложения, которые собирает и тестирует CI
+- [Безопасность инфраструктуры: безопасность IaC и цепочка поставок](../infrastructure-security/modules/09-supply-chain-and-artifacts/overview.ru.md)
 
 ## Источники
 

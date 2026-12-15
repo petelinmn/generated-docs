@@ -67,6 +67,7 @@ updated: 2026-12-15
 - [Криптография](../cryptography/overview.ru.md) — TLS, PKI, управление ключами
 - [Идентичность](../identity/overview.ru.md) — доступ людей и сервисов
 - [Observability](../observability/overview.ru.md) — журналы и метрики для обнаружения
+- [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 
 ## Источники
 

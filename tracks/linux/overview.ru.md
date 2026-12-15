@@ -96,6 +96,7 @@ Linux — ядро операционной системы с открытым �
 - [CI/CD](../cicd/overview.ru.md) — shell и bash-скрипты в шагах конвейера
 - [Операционные системы](../operating-systems/overview.ru.md) — принципы, стоящие за инструментами Linux
 - как устроено то, чем вы пользуетесь в командной строке: [Что делает операционная система](../operating-systems/modules/01-os-structure/overview.ru.md)
+- [Безопасность инфраструктуры: усиление хоста](../infrastructure-security/modules/02-host-hardening/overview.ru.md)
 
 ## Источники
 

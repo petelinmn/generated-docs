@@ -91,6 +91,7 @@ Docker — платформа для сборки и запуска прилож
 - [Python](../python/overview.ru.md), [C# / .NET](../csharp/overview.ru.md) — приложения для контейнеризации
 - [CI/CD](../cicd/overview.ru.md) — конвейеры, которые собирают и публикуют образы
 - на каких механизмах ядра стоят контейнеры: [Виртуализация и контейнеры](../operating-systems/modules/10-virtualization/overview.ru.md)
+- [Безопасность инфраструктуры: безопасность контейнеров](../infrastructure-security/modules/05-container-security/overview.ru.md)
 
 ## Источники
 

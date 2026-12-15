@@ -67,6 +67,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Cryptography](../cryptography/overview.en.md) — TLS, PKI, key management
 - [Identity](../identity/overview.en.md) — access for people and services
 - [Observability](../observability/overview.en.md) — logs and metrics for detection
+- [Glossary](glossary.en.md) — short explanations of concepts used in the track
 
 ## Sources
 

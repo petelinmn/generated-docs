@@ -79,3 +79,4 @@ no
 - [Cloud: identity and access](../../../cloud/modules/02-identity-and-access/overview.en.md)
 - [Cloud: governance](../../../cloud/modules/16-governance/overview.en.md)
 - [Identity · API and service authentication](../../../identity/modules/10-service-authentication/overview.en.md)
+- [Infrastructure security: Kubernetes security](../../../infrastructure-security/modules/06-kubernetes-security/overview.en.md)

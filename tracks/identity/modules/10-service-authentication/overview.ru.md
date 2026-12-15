@@ -70,3 +70,4 @@ sk_ 46 True
 - - Безопасность API: [Безопасность приложений · API](../../../application-security/modules/11-api-security/overview.ru.md)
 - - Секреты: [Безопасность приложений · секреты](../../../application-security/modules/09-secrets-and-configuration/overview.ru.md)
 - - [Словарь трека](../../glossary.ru.md)
+- [Безопасность инфраструктуры: операции PKI и секреты](../../../infrastructure-security/modules/13-pki-operations/overview.ru.md)

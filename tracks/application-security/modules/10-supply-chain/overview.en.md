@@ -64,3 +64,4 @@ Project `app` has the following vulnerable packages
 - In the build: [supply chain in CI/CD](../../../cicd/modules/15-supply-chain/overview.en.md), [SBOM and image provenance](../../../docker/modules/15-multi-platform-and-supply-chain/overview.en.md), [Trivy](../../../kubernetes/tools/trivy/overview.en.md)
 - Signatures: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)
 - Next step: [11 · API security](../11-api-security/overview.en.md)
+- [Infrastructure security: supply chain and artifacts](../../../infrastructure-security/modules/09-supply-chain-and-artifacts/overview.en.md)

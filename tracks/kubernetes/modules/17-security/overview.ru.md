@@ -91,3 +91,4 @@ wget: download timed out
 - Что стоит за токенами и подписями образов: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)
 - Что стоит за mTLS: [TLS на практике](../../../cryptography/modules/09-tls/overview.ru.md)
 - [Идентификация · Аутентификация API и сервисов](../../../identity/modules/10-service-authentication/overview.ru.md)
+- [Безопасность инфраструктуры: безопасность Kubernetes](../../../infrastructure-security/modules/06-kubernetes-security/overview.ru.md)

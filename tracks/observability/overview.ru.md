@@ -64,6 +64,7 @@ Observability (наблюдаемость) — способность понят
 - [Linux](../linux/overview.ru.md) — метрики и логи самой машины
 - [Kubernetes](../kubernetes/overview.ru.md) — главная среда, где всё это разворачивают
 - [System design](../system-design/overview.ru.md) — надёжность и целевые показатели
+- [Безопасность инфраструктуры: обнаружение и мониторинг](../infrastructure-security/modules/11-detection-and-monitoring/overview.ru.md)
 
 ## Источники
 

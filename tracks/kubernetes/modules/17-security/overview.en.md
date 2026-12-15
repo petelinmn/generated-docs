@@ -91,3 +91,4 @@ Before the policy was applied, the same request returned a response.
 - What is behind tokens and image signatures: [digital signatures](../../../cryptography/modules/06-digital-signatures/overview.en.md)
 - What is behind mTLS: [TLS in practice](../../../cryptography/modules/09-tls/overview.en.md)
 - [Identity · API and service authentication](../../../identity/modules/10-service-authentication/overview.en.md)
+- [Infrastructure security: Kubernetes security](../../../infrastructure-security/modules/06-kubernetes-security/overview.en.md)

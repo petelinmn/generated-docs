@@ -108,3 +108,4 @@ signature ok
 - Next: [09 · TLS in practice](../09-tls/overview.en.md)
 - Certificates in infrastructure: [Kubernetes security](../../../kubernetes/modules/17-security/overview.en.md), [Linux security](../../../linux/modules/16-security/overview.en.md)
 - [Identity · API and service authentication](../../../identity/modules/10-service-authentication/overview.en.md)
+- [Infrastructure security: PKI operations](../../../infrastructure-security/modules/13-pki-operations/overview.en.md)

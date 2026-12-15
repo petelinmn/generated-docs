@@ -108,3 +108,4 @@ signature ok
 - Дальше: [09 · TLS на практике](../09-tls/overview.ru.md)
 - Сертификаты в инфраструктуре: [безопасность Kubernetes](../../../kubernetes/modules/17-security/overview.ru.md), [безопасность Linux](../../../linux/modules/16-security/overview.ru.md)
 - [Идентификация · Аутентификация API и сервисов](../../../identity/modules/10-service-authentication/overview.ru.md)
+- [Безопасность инфраструктуры: операции PKI](../../../infrastructure-security/modules/13-pki-operations/overview.ru.md)

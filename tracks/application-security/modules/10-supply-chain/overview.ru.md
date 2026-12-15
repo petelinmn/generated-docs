@@ -64,3 +64,4 @@ Project `app` has the following vulnerable packages
 - В сборке: [цепочка поставок в CI/CD](../../../cicd/modules/15-supply-chain/overview.ru.md), [SBOM и происхождение образов](../../../docker/modules/15-multi-platform-and-supply-chain/overview.ru.md), [Trivy](../../../kubernetes/tools/trivy/overview.ru.md)
 - Подписи: [цифровые подписи](../../../cryptography/modules/06-digital-signatures/overview.ru.md)
 - Следующий шаг: [11 · Безопасность API](../11-api-security/overview.ru.md)
+- [Безопасность инфраструктуры: цепочка поставок и артефакты](../../../infrastructure-security/modules/09-supply-chain-and-artifacts/overview.ru.md)

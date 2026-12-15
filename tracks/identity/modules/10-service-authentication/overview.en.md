@@ -70,3 +70,4 @@ sk_ 46 True
 - - API security: [Application security · API](../../../application-security/modules/11-api-security/overview.en.md)
 - - Secrets: [Application security · secrets](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)
 - - [Track glossary](../../glossary.en.md)
+- [Infrastructure security: PKI operations and secrets](../../../infrastructure-security/modules/13-pki-operations/overview.en.md)
