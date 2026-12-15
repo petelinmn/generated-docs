@@ -74,3 +74,4 @@ Details are in the [basic theory](basics.en.md).
 - [Automated releases](../../recipes/automated-releases/overview.en.md)
 - Track: [Git](../../../git/overview.en.md) — [basics](../../../git/modules/01-basics/overview.en.md), [branching and merging](../../../git/modules/02-branching-and-merging/overview.en.md), [remote repositories](../../../git/modules/03-remotes/overview.en.md)
 - The Git commands in depth: [Git: 08 · Workflows](../../../git/modules/08-workflows/overview.en.md)
+- Fast cloning in CI: [Git: 13 · Large repositories](../../../git/modules/13-large-repositories/overview.en.md)

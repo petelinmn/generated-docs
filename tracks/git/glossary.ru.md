@@ -172,3 +172,15 @@ updated: 2026-12-15
 <!-- match: force-with-lease -->
 
 Безопасная принудительная отправка: перезаписывает ветку, только если на сервере то, что вы видели в последний раз. [Подробнее](modules/12-rewriting-history/advanced.ru.md)
+
+## Частичный клон
+
+<!-- match: partial clone, частичный клон, promisor -->
+
+Клон без части объектов (например, содержимого файлов); недостающее докачивается по требованию. [Подробнее](modules/13-large-repositories/basics.ru.md)
+
+## sparse-checkout
+
+<!-- match: sparse-checkout -->
+
+Режим, в котором в рабочем каталоге остаются только выбранные папки. [Подробнее](modules/13-large-repositories/basics.ru.md)

@@ -82,3 +82,4 @@ b44a0d7 add app
 
 - Раньше: [06 · Rebase](../06-rebase/overview.ru.md), [11 · Внутреннее устройство](../11-internals/overview.ru.md)
 - Секреты: [Безопасность приложений: секреты и конфигурация](../../../application-security/modules/09-secrets-and-configuration/overview.ru.md)
+- Большие файлы и монорепозитории: [13 · Большие репозитории](../13-large-repositories/overview.ru.md)

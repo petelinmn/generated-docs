@@ -172,3 +172,15 @@ A built-in history-rewriting command that applies filters to every commit. Slow;
 <!-- match: force-with-lease -->
 
 A safer forced push: overwrites the branch only if the server has what you last saw. [Details](modules/12-rewriting-history/advanced.en.md)
+
+## Partial clone
+
+<!-- match: partial clone, promisor -->
+
+A clone without some objects (such as file contents); the missing ones are fetched on demand. [Details](modules/13-large-repositories/basics.en.md)
+
+## sparse-checkout
+
+<!-- match: sparse-checkout -->
+
+A mode in which only chosen folders are kept in the working tree. [Details](modules/13-large-repositories/basics.en.md)
