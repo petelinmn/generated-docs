@@ -63,6 +63,6 @@ secret length: 43
 - [Предыдущий модуль: сетевая безопасность](../03-network-security/overview.ru.md)
 - [Следующий модуль: безопасность контейнеров](../05-container-security/overview.ru.md)
 - [Криптография: управление ключами](../../../cryptography/modules/10-key-management/overview.ru.md)
-- [Безопасность приложений: секреты](../../../application-security/modules/09-secrets/overview.ru.md)
+- [Безопасность приложений: секреты](../../../application-security/modules/09-secrets-and-configuration/overview.ru.md)
 - [Идентичность: аутентификация сервисов](../../../identity/modules/10-service-authentication/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

@@ -63,6 +63,6 @@ secret length: 43
 - [Previous module: network security](../03-network-security/overview.en.md)
 - [Next module: container security](../05-container-security/overview.en.md)
 - [Cryptography: key management](../../../cryptography/modules/10-key-management/overview.en.md)
-- [Application security: secrets](../../../application-security/modules/09-secrets/overview.en.md)
+- [Application security: secrets](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)
 - [Identity: service authentication](../../../identity/modules/10-service-authentication/overview.en.md)
 - [Track glossary](../../glossary.en.md)
