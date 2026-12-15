@@ -80,3 +80,4 @@ $ git branch -vv
 - Отмена опубликованного: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
 - Rebase и force push: [06 · Rebase](../06-rebase/overview.ru.md)
 - Процессы с форками и PR: [08 · Процессы работы](../08-workflows/overview.ru.md)
+- Проверки при отправке: [10 · Хуки и атрибуты](../10-hooks-and-attributes/overview.ru.md)

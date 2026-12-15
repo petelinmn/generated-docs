@@ -67,3 +67,4 @@ API_KEY is not set
 - Шифрование: [управление ключами](../../../cryptography/overview.ru.md)
 - Следующий шаг: [10 · Зависимости и цепочка поставок](../10-supply-chain/overview.ru.md)
 - [Git: основы](../../../git/modules/01-basics/overview.ru.md) — почему секрет остаётся в истории
+- Хуки против коммита секретов: [Git: 10 · Хуки и атрибуты](../../../git/modules/10-hooks-and-attributes/overview.ru.md)

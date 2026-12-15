@@ -81,3 +81,4 @@ $ git commit -m "Add readme"
 - Undoing changes: [04 · Undoing changes](../04-undoing-changes/overview.en.md)
 - Searching history: [05 · Exploring history](../05-exploring-history/overview.en.md)
 - Setting work aside: [07 · Stash and worktrees](../07-stash-and-worktrees/overview.en.md)
+- Hooks and attributes: [10 · Hooks and attributes](../10-hooks-and-attributes/overview.en.md)

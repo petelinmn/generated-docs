@@ -136,3 +136,15 @@ updated: 2026-12-15
 <!-- match: dangling, недостижимый объект -->
 
 Объект в базе Git, на который не указывает ни одна ссылка; его находит `git fsck --lost-found`. [Подробнее](modules/09-recovery-and-bisect/advanced.ru.md)
+
+## Hook
+
+<!-- match: hook, hooks, хук, хуки -->
+
+Исполняемый скрипт, который Git запускает в определённый момент (`pre-commit`, `commit-msg`, `pre-push`). [Подробнее](modules/10-hooks-and-attributes/basics.ru.md)
+
+## gitattributes
+
+<!-- match: `.gitattributes`, gitattributes -->
+
+Файл правил, задающих, как Git обращается с путями: концы строк, сравнение, слияние, фильтры, архивы. [Подробнее](modules/10-hooks-and-attributes/advanced.ru.md)

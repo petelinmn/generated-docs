@@ -67,3 +67,4 @@ API_KEY is not set
 - Encryption: [key management](../../../cryptography/overview.en.md)
 - Next step: [10 · Dependencies and supply chain](../10-supply-chain/overview.en.md)
 - [Git: basics](../../../git/modules/01-basics/overview.en.md) — why a secret stays in history
+- Hooks against committing secrets: [Git: 10 · Hooks and attributes](../../../git/modules/10-hooks-and-attributes/overview.en.md)

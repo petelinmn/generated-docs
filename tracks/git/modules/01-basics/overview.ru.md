@@ -81,3 +81,4 @@ $ git commit -m "Add readme"
 - Отмена изменений: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
 - Поиск в истории: [05 · Изучение истории](../05-exploring-history/overview.ru.md)
 - Отложить работу: [07 · Stash и рабочие деревья](../07-stash-and-worktrees/overview.ru.md)
+- Хуки и атрибуты: [10 · Хуки и атрибуты](../10-hooks-and-attributes/overview.ru.md)

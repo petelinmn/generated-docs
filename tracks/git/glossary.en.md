@@ -136,3 +136,15 @@ Binary search through history: Git halves the good–bad interval and finds the 
 <!-- match: dangling, unreachable object -->
 
 An object in the Git database that no reference points at; `git fsck --lost-found` finds it. [Details](modules/09-recovery-and-bisect/advanced.en.md)
+
+## Hook
+
+<!-- match: hook, hooks -->
+
+An executable script Git runs at a given moment (`pre-commit`, `commit-msg`, `pre-push`). [Details](modules/10-hooks-and-attributes/basics.en.md)
+
+## gitattributes
+
+<!-- match: `.gitattributes`, gitattributes -->
+
+A rules file that defines how Git treats paths: line endings, comparison, merging, filters, archives. [Details](modules/10-hooks-and-attributes/advanced.en.md)
