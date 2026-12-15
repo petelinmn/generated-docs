@@ -72,3 +72,4 @@ datasources:
 - Earlier: [03 · PromQL](../03-promql/overview.en.md), [02 · Prometheus](../02-prometheus/overview.en.md)
 - Track: [Observability](../../overview.en.md)
 - Environment: [Docker](../../../docker/overview.en.md)
+- Next: [05 · Logging](../05-logging/overview.en.md)

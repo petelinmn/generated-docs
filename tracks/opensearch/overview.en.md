@@ -102,6 +102,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Kubernetes](../kubernetes/overview.en.md) — running with an operator
 - [Linux](../linux/overview.en.md) — the file system, memory and diagnostics
 - [ClickHouse](../clickhouse/overview.en.md) — when you need aggregations rather than full-text search
+- [Observability](../observability/overview.en.md) — logs in Loki and search metrics
 
 ## Sources
 

@@ -136,3 +136,27 @@ Describing data sources and dashboards with files that Grafana reads itself (con
 <!-- match: service account, service accounts -->
 
 A non-interactive account with a role and a token for automation through the API. [Details](modules/04-grafana/advanced.en.md)
+
+## Loki
+
+<!-- match: loki -->
+
+Grafana's log store: it indexes only stream labels and keeps content in compressed chunks. [Details](modules/05-logging/basics.en.md)
+
+## LogQL
+
+<!-- match: LogQL -->
+
+Loki's query language: a stream selector, a pipeline of filters and parsers, metrics from logs. [Details](modules/05-logging/advanced.en.md)
+
+## Stream
+
+<!-- match: log stream, stream, streams -->
+
+A sequence of records with the same set of labels. [Details](modules/05-logging/basics.en.md)
+
+## Structured log
+
+<!-- match: structured logs, structured log -->
+
+A log record with fields (usually JSON) that can be filtered and aggregated. [Details](modules/05-logging/basics.en.md)

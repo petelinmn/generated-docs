@@ -72,3 +72,4 @@ datasources:
 - Раньше: [03 · PromQL](../03-promql/overview.ru.md), [02 · Prometheus](../02-prometheus/overview.ru.md)
 - Трек: [Observability](../../overview.ru.md)
 - Окружение: [Docker](../../../docker/overview.ru.md)
+- Дальше: [05 · Логи](../05-logging/overview.ru.md)
