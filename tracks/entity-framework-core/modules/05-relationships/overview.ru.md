@@ -59,6 +59,7 @@ context.SaveChanges();   // book.AuthorId == author.Id for both books
 
 ## Связанные материалы
 
+- Дальше: [06 · Миграции](../06-migrations/overview.ru.md)
 - Предыдущий модуль: [Сохранение данных](../04-saving-data/overview.ru.md)
 - [C# · EF Core](../../../csharp/modules/15-ef-core/overview.ru.md) — краткая версия темы
 - [SQL](../../../sql/overview.ru.md) — внешние ключи на уровне базы

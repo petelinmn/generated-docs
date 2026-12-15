@@ -160,3 +160,15 @@ Automatic reconciliation of navigations and keys of tracked objects without data
 <!-- match: cascade delete, `Cascade`, `OnDelete` -->
 
 Deleting dependent rows together with the principal; set via OnDelete (Cascade, Restrict, SetNull). [More](modules/05-relationships/advanced.en.md)
+
+## Migration
+
+<!-- match: migration, migrations, `Migrate` -->
+
+A versioned schema change written as code: Up applies it, Down reverts it; applied ones are stored in __EFMigrationsHistory. [More](modules/06-migrations/basics.en.md)
+
+## Model snapshot
+
+<!-- match: model snapshot, `ModelSnapshot` -->
+
+Code describing the model as of the last migration; a new migration is built as the difference from it, not from the database. [More](modules/06-migrations/expert.en.md)

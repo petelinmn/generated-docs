@@ -59,6 +59,7 @@ context.SaveChanges();   // book.AuthorId == author.Id for both books
 
 ## Related materials
 
+- Next: [06 · Migrations](../06-migrations/overview.en.md)
 - Previous module: [Saving data](../04-saving-data/overview.en.md)
 - [C# · EF Core](../../../csharp/modules/15-ef-core/overview.en.md) — the short version of the topic
 - [SQL](../../../sql/overview.en.md) — foreign keys at the database level
