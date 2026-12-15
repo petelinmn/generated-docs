@@ -67,6 +67,7 @@ SQL — декларативный язык запросов к реляцион
 - [Устройство баз данных](../databases-internals/overview.ru.md) — как СУБД выполняет запросы
 - [Entity Framework Core](../entity-framework-core/overview.ru.md) — ORM поверх SQL
 - [Безопасность приложений](../application-security/overview.ru.md) — SQL-инъекции
+- [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 
 ## Источники
 

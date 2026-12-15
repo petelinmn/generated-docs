@@ -65,6 +65,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 ## Related tracks
 
 - [Cryptography](../cryptography/overview.en.md) — encryption, TLS and password storage
+- [SQL](../sql/overview.en.md) — queries, parameters and migrations
 - [Architecture and system design](../system-design/overview.en.md) — [security architecture](../system-design/modules/15-security-architecture/overview.en.md)
 - [JavaScript](../javascript/modules/20-security/overview.en.md), [Angular](../angular/modules/18-security/overview.en.md), [Blazor](../blazor/modules/18-security/overview.en.md) — protection on the UI side
 - [LLM](../llm/modules/16-security/overview.en.md) — prompt injection and agents
