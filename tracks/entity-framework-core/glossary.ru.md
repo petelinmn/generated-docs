@@ -118,3 +118,21 @@ updated: 2026-12-15
 <!-- match: клиентская оценка, клиентской оценки, client evaluation -->
 
 Выполнение части запроса в памяти приложения, а не в базе; допустимо только во внешней проекции или после `AsEnumerable()`. [Подробнее](modules/03-querying-with-linq/advanced.ru.md)
+
+## SaveChanges
+
+<!-- match: SaveChanges -->
+
+Метод контекста: отправляет накопленные изменения в базу одной транзакцией и возвращает число затронутых строк. [Подробнее](modules/04-saving-data/basics.ru.md)
+
+## Состояние сущности
+
+<!-- match: состояние сущности, состояния сущностей, `EntityState` -->
+
+Одно из значений Detached, Unchanged, Added, Modified, Deleted: по нему трекер решает, какую команду отправить. [Подробнее](modules/04-saving-data/basics.ru.md)
+
+## ExecuteUpdate / ExecuteDelete
+
+<!-- match: `ExecuteUpdate`, `ExecuteDelete` -->
+
+Массовые UPDATE и DELETE одной командой, мимо трекера и без SaveChanges. [Подробнее](modules/04-saving-data/advanced.ru.md)

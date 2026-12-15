@@ -72,6 +72,7 @@ ORDER BY "p"."Price" COLLATE "EF_DECIMAL"
 
 ## Связанные материалы
 
+- Дальше: [04 · Сохранение данных](../04-saving-data/overview.ru.md)
 - Пререквизиты: [02 · Основы моделирования](../02-modeling-basics/overview.ru.md), [C# · LINQ](../../../csharp/modules/07-linq/overview.ru.md)
 - То же в одном модуле: [C# · EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - Язык запросов: [SQL · SELECT](../../../sql/overview.ru.md)

@@ -118,3 +118,21 @@ The data structure into which the compiler turns a lambda for `IQueryable`; the 
 <!-- match: client evaluation -->
 
 Running part of a query in application memory rather than in the database; allowed only in the outer projection or after `AsEnumerable()`. [More](modules/03-querying-with-linq/advanced.en.md)
+
+## SaveChanges
+
+<!-- match: SaveChanges -->
+
+The context method that sends accumulated changes to the database in one transaction and returns the number of affected rows. [More](modules/04-saving-data/basics.en.md)
+
+## Entity state
+
+<!-- match: entity state, entity states, `EntityState` -->
+
+One of Detached, Unchanged, Added, Modified, Deleted: the tracker picks the command to send from it. [More](modules/04-saving-data/basics.en.md)
+
+## ExecuteUpdate / ExecuteDelete
+
+<!-- match: `ExecuteUpdate`, `ExecuteDelete` -->
+
+Bulk UPDATE and DELETE in one command, bypassing the tracker and SaveChanges. [More](modules/04-saving-data/advanced.en.md)

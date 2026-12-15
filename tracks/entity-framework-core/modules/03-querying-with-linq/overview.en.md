@@ -72,6 +72,7 @@ ORDER BY "p"."Price" COLLATE "EF_DECIMAL"
 
 ## Related materials
 
+- Next: [04 · Saving data](../04-saving-data/overview.en.md)
 - Prerequisites: [02 · Modelling basics](../02-modeling-basics/overview.en.md), [C# · LINQ](../../../csharp/modules/07-linq/overview.en.md)
 - The same in one module: [C# · EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - The query language: [SQL · SELECT](../../../sql/overview.en.md)
