@@ -68,3 +68,4 @@ API_KEY is not set
 - Следующий шаг: [10 · Зависимости и цепочка поставок](../10-supply-chain/overview.ru.md)
 - [Git: основы](../../../git/modules/01-basics/overview.ru.md) — почему секрет остаётся в истории
 - Хуки против коммита секретов: [Git: 10 · Хуки и атрибуты](../../../git/modules/10-hooks-and-attributes/overview.ru.md)
+- Удаление секрета из истории Git: [Git: 12 · Переписывание истории](../../../git/modules/12-rewriting-history/overview.ru.md)

@@ -160,3 +160,15 @@ updated: 2026-12-15
 <!-- match: packfile, pack-файл, pack -->
 
 Файл, в котором много объектов упакованы вместе с дельта-сжатием. [Подробнее](modules/11-internals/advanced.ru.md)
+
+## filter-branch
+
+<!-- match: filter-branch -->
+
+Встроенная команда переписывания истории: применяет фильтры ко всем коммитам. Медленная, Git рекомендует filter-repo. [Подробнее](modules/12-rewriting-history/basics.ru.md)
+
+## force-with-lease
+
+<!-- match: force-with-lease -->
+
+Безопасная принудительная отправка: перезаписывает ветку, только если на сервере то, что вы видели в последний раз. [Подробнее](modules/12-rewriting-history/advanced.ru.md)

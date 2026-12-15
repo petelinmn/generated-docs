@@ -81,3 +81,4 @@ $ git log --oneline --graph --all
 - A dirty tree before a rebase: [07 · Stash and worktrees](../07-stash-and-worktrees/overview.en.md)
 - Merge methods in a workflow: [08 · Workflows](../08-workflows/overview.en.md)
 - Recovering from a bad rebase: [09 · Recovery and bisect](../09-recovery-and-bisect/overview.en.md)
+- Heavy history rewriting: [12 · Rewriting history](../12-rewriting-history/overview.en.md)

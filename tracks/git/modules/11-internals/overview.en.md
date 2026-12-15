@@ -76,3 +76,4 @@ ce013625030ba8dba906f756967f9e9ca394464a  -
 
 - Earlier: [01 · Git basics](../01-basics/overview.en.md), [09 · Recovery and bisect](../09-recovery-and-bisect/overview.en.md)
 - Hashes and integrity: [Cryptography: hash functions](../../../cryptography/overview.en.md)
+- Next: [12 · Rewriting history](../12-rewriting-history/overview.en.md)

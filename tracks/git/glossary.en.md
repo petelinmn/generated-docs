@@ -160,3 +160,15 @@ A Git object that stores a file's content without a name. [Details](modules/11-i
 <!-- match: packfile, pack -->
 
 A file holding many objects packed together with delta compression. [Details](modules/11-internals/advanced.en.md)
+
+## filter-branch
+
+<!-- match: filter-branch -->
+
+A built-in history-rewriting command that applies filters to every commit. Slow; Git recommends filter-repo. [Details](modules/12-rewriting-history/basics.en.md)
+
+## force-with-lease
+
+<!-- match: force-with-lease -->
+
+A safer forced push: overwrites the branch only if the server has what you last saw. [Details](modules/12-rewriting-history/advanced.en.md)

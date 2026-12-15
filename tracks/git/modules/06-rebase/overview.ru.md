@@ -81,3 +81,4 @@ $ git log --oneline --graph --all
 - Грязное дерево перед rebase: [07 · Stash и рабочие деревья](../07-stash-and-worktrees/overview.ru.md)
 - Способы слияния в процессе: [08 · Процессы работы](../08-workflows/overview.ru.md)
 - Откат неудачного rebase: [09 · Восстановление и bisect](../09-recovery-and-bisect/overview.ru.md)
+- Тяжёлое переписывание истории: [12 · Переписывание истории](../12-rewriting-history/overview.ru.md)
