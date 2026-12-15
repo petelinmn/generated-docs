@@ -61,6 +61,7 @@ string sql = context.Products
 
 ## Связанные материалы
 
+- Дальше: [14 · Тестирование кода с EF Core](../14-testing/overview.ru.md)
 - Предыдущий модуль: [Сырой SQL](../12-raw-sql/overview.ru.md)
 - [SQL](../../../sql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

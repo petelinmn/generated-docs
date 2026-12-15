@@ -310,3 +310,27 @@ updated: 2026-12-15
 <!-- match: пагинация по ключу, keyset paging, keyset-пагинация -->
 
 Постраничная выдача условием `Id > last` вместо `Skip`: цена не растёт с номером страницы. [Подробнее](modules/13-performance/expert.ru.md)
+
+## Провайдер InMemory
+
+<!-- match: InMemory, провайдер InMemory, `UseInMemoryDatabase`, InMemory provider -->
+
+Нереляционный провайдер EF Core, хранящий данные в памяти; не проверяет ограничения, не поддерживает транзакции и SQL. [Подробнее](modules/14-testing/basics.ru.md)
+
+## SQLite in-memory
+
+<!-- match: SQLite in-memory, `DataSource=:memory:` -->
+
+База SQLite в памяти, живущая, пока открыто соединение; быстрый реляционный вариант для тестов. [Подробнее](modules/14-testing/basics.ru.md)
+
+## TimeProvider
+
+<!-- match: `TimeProvider`, `FixedClock` -->
+
+Абстракция времени .NET: сервис принимает её, а тест подставляет фиксированные часы. [Подробнее](modules/14-testing/advanced.ru.md)
+
+## Testcontainers
+
+<!-- match: Testcontainers -->
+
+Библиотека, поднимающая Docker-контейнер с боевой СУБД на время теста. [Подробнее](modules/14-testing/expert.ru.md)

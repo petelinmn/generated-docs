@@ -310,3 +310,27 @@ A cache of the LINQ-to-SQL translation by query shape; `EF.CompileQuery` creates
 <!-- match: keyset paging, keyset pagination -->
 
 Paging by the condition `Id > last` instead of `Skip`: the cost does not grow with the page number. [More](modules/13-performance/expert.en.md)
+
+## InMemory provider
+
+<!-- match: InMemory, InMemory provider, `UseInMemoryDatabase` -->
+
+A non-relational EF Core provider that keeps data in memory; it does not check constraints and does not support transactions or SQL. [More](modules/14-testing/basics.en.md)
+
+## SQLite in-memory
+
+<!-- match: SQLite in-memory, `DataSource=:memory:` -->
+
+An SQLite database in memory that lives while the connection is open; a fast relational option for tests. [More](modules/14-testing/basics.en.md)
+
+## TimeProvider
+
+<!-- match: `TimeProvider`, `FixedClock` -->
+
+The .NET time abstraction: a service accepts it and a test supplies a fixed clock. [More](modules/14-testing/advanced.en.md)
+
+## Testcontainers
+
+<!-- match: Testcontainers -->
+
+A library that starts a Docker container with the production database for the duration of a test. [More](modules/14-testing/expert.en.md)

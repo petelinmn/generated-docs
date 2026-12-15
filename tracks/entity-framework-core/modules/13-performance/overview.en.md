@@ -61,6 +61,7 @@ string sql = context.Products
 
 ## Related materials
 
+- Next: [14 · Testing EF Core code](../14-testing/overview.en.md)
 - Previous module: [Raw SQL](../12-raw-sql/overview.en.md)
 - [SQL](../../../sql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
