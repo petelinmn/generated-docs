@@ -193,6 +193,26 @@ EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF) SELECT id, ag
 (5 rows)
 ```
 
+Многоколоночный индекс упорядочивает по `(country, age)`, но `Bitmap Heap Scan` читает таблицу по страницам и теряет порядок, поэтому после него нужен `Sort`:
+
+```sql
+EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF) SELECT * FROM users WHERE country = 'DE' AND age > 70 ORDER BY age;
+```
+
+```text
+                                    QUERY PLAN
+-----------------------------------------------------------------------------------
+ Sort (actual rows=1666 loops=1)
+   Sort Key: age
+   Sort Method: quicksort  Memory: 179kB
+   ->  Bitmap Heap Scan on users (actual rows=1666 loops=1)
+         Recheck Cond: ((country = 'DE'::text) AND (age > 70))
+         Heap Blocks: exact=1136
+         ->  Bitmap Index Scan on users_country_age_idx (actual rows=1666 loops=1)
+               Index Cond: ((country = 'DE'::text) AND (age > 70))
+(8 rows)
+```
+
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md), [экспертная](expert.ru.md).

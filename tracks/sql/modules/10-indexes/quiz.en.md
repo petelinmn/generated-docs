@@ -180,7 +180,7 @@ updated: 2026-12-15
 
 <details><summary>Answer</summary>
 
-**A.** Visible in plan `P7`.
+**A.** Visible in the last plan of the Sorting section.
 → [Expert](expert.en.md)
 
 </details>
