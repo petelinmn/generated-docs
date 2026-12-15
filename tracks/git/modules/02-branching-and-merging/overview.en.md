@@ -77,3 +77,4 @@ Deleted branch feature (was 907322b).
 - Before: [01 · Git basics](../01-basics/overview.en.md)
 - Next: [03 · Remote repositories](../03-remotes/overview.en.md)
 - Branching strategies: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
+- Undoing a merge: [04 · Undoing changes](../04-undoing-changes/overview.en.md)

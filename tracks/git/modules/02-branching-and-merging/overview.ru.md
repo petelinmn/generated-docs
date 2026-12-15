@@ -77,3 +77,4 @@ Deleted branch feature (was 907322b).
 - Раньше: [01 · Основы Git](../01-basics/overview.ru.md)
 - Дальше: [03 · Удалённые репозитории](../03-remotes/overview.ru.md)
 - Стратегии ветвления: [CI/CD: Git для CI/CD](../../../cicd/modules/02-git-workflows/overview.ru.md)
+- Отмена слияния: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)

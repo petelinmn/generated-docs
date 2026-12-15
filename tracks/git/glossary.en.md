@@ -8,7 +8,7 @@ slug: git
 tags: [git, glossary]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Glossary: Git
@@ -70,3 +70,15 @@ A named address of another copy of the repository, usually `origin`. [Details](m
 <!-- match: refspec -->
 
 A rule saying which references are copied from where to where. [Details](modules/03-remotes/expert.en.md)
+
+## Reset
+
+<!-- match: reset, git reset -->
+
+A command that moves the branch to another commit and, depending on the mode (`--soft`, `--mixed`, `--hard`), resets the index and the working tree. [Details](modules/04-undoing-changes/basics.en.md)
+
+## Revert
+
+<!-- match: revert, git revert -->
+
+A command that creates a new commit with the opposite change without rewriting history. [Details](modules/04-undoing-changes/basics.en.md)

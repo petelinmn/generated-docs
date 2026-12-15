@@ -78,3 +78,4 @@ $ git commit -m "Add readme"
 - Next: [02 · Branching and merging](../02-branching-and-merging/overview.en.md)
 - Git in pipelines: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
 - Secrets in a repository: [secrets and configuration](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)
+- Undoing changes: [04 · Undoing changes](../04-undoing-changes/overview.en.md)

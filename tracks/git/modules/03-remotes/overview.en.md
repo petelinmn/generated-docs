@@ -77,3 +77,4 @@ $ git branch -vv
 - Pull requests and branch protection: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
 - Access over SSH: [Linux: SSH](../../../linux/modules/12-ssh/overview.en.md)
 - GitHub from the terminal: [gh](../../../cicd/tools/gh/overview.en.md)
+- Undoing published work: [04 · Undoing changes](../04-undoing-changes/overview.en.md)

@@ -8,7 +8,7 @@ slug: git
 tags: [git, glossary]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Словарь терминов: Git
@@ -70,3 +70,15 @@ updated: 2026-12-14
 <!-- match: refspec -->
 
 Правило, какие ссылки откуда и куда копировать при обмене. [Подробнее](modules/03-remotes/expert.ru.md)
+
+## Reset
+
+<!-- match: reset, git reset -->
+
+Команда, которая двигает ветку на другой коммит и, в зависимости от режима (`--soft`, `--mixed`, `--hard`), сбрасывает индекс и рабочий каталог. [Подробнее](modules/04-undoing-changes/basics.ru.md)
+
+## Revert
+
+<!-- match: revert, git revert -->
+
+Команда, которая создаёт новый коммит с обратным изменением, не переписывая историю. [Подробнее](modules/04-undoing-changes/basics.ru.md)
