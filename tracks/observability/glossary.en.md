@@ -46,3 +46,45 @@ Pull means the server polls the target; push means the application sends data. [
 <!-- match: RED, USE -->
 
 RED (Rate, Errors, Duration) are service metrics; USE (Utilization, Saturation, Errors) are resource metrics. [Details](modules/01-fundamentals/advanced.en.md)
+
+## Scrape
+
+<!-- match: scrape, scraping -->
+
+One poll of a target: Prometheus requests `/metrics` and stores the values. [Details](modules/02-prometheus/basics.en.md)
+
+## Exporter
+
+<!-- match: exporter, exporters -->
+
+A process that translates a system's data into the Prometheus metrics format (for example node_exporter). [Details](modules/02-prometheus/basics.en.md)
+
+## Relabeling
+
+<!-- match: relabeling, relabel_configs, metric_relabel_configs -->
+
+Transforming target labels before the scrape or metrics after it (choosing, renaming, dropping). [Details](modules/02-prometheus/advanced.en.md)
+
+## Recording rule
+
+<!-- match: recording rule, recording rules -->
+
+A rule that precomputes a query and stores the result as a new series. [Details](modules/02-prometheus/advanced.en.md)
+
+## Histogram
+
+<!-- match: histogram, histograms -->
+
+A metric type: cumulative counters per value bucket, a sum and a count; quantiles are computed from it. [Details](modules/02-prometheus/advanced.en.md)
+
+## Pushgateway
+
+<!-- match: pushgateway -->
+
+An intermediate service for metrics of short jobs: it keeps the last pushed value for Prometheus. [Details](modules/02-prometheus/advanced.en.md)
+
+## TSDB
+
+<!-- match: TSDB -->
+
+Prometheus's time-series database: fresh data in memory with a WAL, then blocks on disk. [Details](modules/02-prometheus/expert.en.md)

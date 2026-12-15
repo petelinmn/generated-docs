@@ -72,3 +72,4 @@ app_queue_length 4
 - Трек: [Observability](../../overview.ru.md)
 - Среда: [Linux](../../../linux/overview.ru.md), [Kubernetes](../../../kubernetes/overview.ru.md)
 - Надёжность: [System design](../../../system-design/overview.ru.md)
+- Дальше: [02 · Prometheus](../02-prometheus/overview.ru.md)

@@ -46,3 +46,45 @@ Pull — сервер сам опрашивает цель; push — прило�
 <!-- match: RED, USE -->
 
 RED (Rate, Errors, Duration) — метрики сервиса; USE (Utilization, Saturation, Errors) — метрики ресурса. [Подробнее](modules/01-fundamentals/advanced.ru.md)
+
+## Scrape
+
+<!-- match: scrape, сбор метрик -->
+
+Один опрос цели: Prometheus запрашивает `/metrics` и сохраняет значения. [Подробнее](modules/02-prometheus/basics.ru.md)
+
+## Экспортер
+
+<!-- match: экспортер, экспортеры, exporter, exporters -->
+
+Процесс, переводящий данные системы в формат метрик Prometheus (например, node_exporter). [Подробнее](modules/02-prometheus/basics.ru.md)
+
+## Relabeling
+
+<!-- match: relabeling, relabel_configs, metric_relabel_configs -->
+
+Преобразование меток цели до сбора или метрик после сбора (выбор, переименование, удаление). [Подробнее](modules/02-prometheus/advanced.ru.md)
+
+## Recording rule
+
+<!-- match: recording rule, recording rules, записывающее правило, правила записи -->
+
+Правило, которое заранее вычисляет запрос и сохраняет результат как новый ряд. [Подробнее](modules/02-prometheus/advanced.ru.md)
+
+## Гистограмма
+
+<!-- match: гистограмма, гистограммы, histogram, histograms -->
+
+Тип метрики: накопленные счётчики по корзинам значений, сумма и количество; по ним считают квантили. [Подробнее](modules/02-prometheus/advanced.ru.md)
+
+## Pushgateway
+
+<!-- match: pushgateway -->
+
+Промежуточный сервис для метрик коротких заданий: хранит последнее отправленное значение для Prometheus. [Подробнее](modules/02-prometheus/advanced.ru.md)
+
+## TSDB
+
+<!-- match: TSDB -->
+
+База временных рядов Prometheus: свежие данные в памяти с WAL, затем блоки на диске. [Подробнее](modules/02-prometheus/expert.ru.md)

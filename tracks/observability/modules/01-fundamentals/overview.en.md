@@ -72,3 +72,4 @@ This is the Prometheus text format: a metric name, labels in braces and a value.
 - Track: [Observability](../../overview.en.md)
 - Environment: [Linux](../../../linux/overview.en.md), [Kubernetes](../../../kubernetes/overview.en.md)
 - Reliability: [System design](../../../system-design/overview.en.md)
+- Next: [02 · Prometheus](../02-prometheus/overview.en.md)
