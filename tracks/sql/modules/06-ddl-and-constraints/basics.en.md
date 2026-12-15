@@ -236,7 +236,7 @@ INSERT INTO books (author_id, title, pages) VALUES (1,'Bad',0);
 
 ```text
 ERROR:  new row for relation "books" violates check constraint "books_pages_check"
-DETAIL:  Failing row contains (2, 1, null, Bad, 0, 0.00, draft, 2026-12-15 18:36:18.892323+04).
+DETAIL:  Failing row contains (2, 1, null, Bad, 0, 0.00, draft, 2026-12-15 18:47:47.256309+04).
 ```
 
 ```sql
@@ -245,7 +245,7 @@ INSERT INTO books (author_id, title, status) VALUES (1,'Bad2','archived');
 
 ```text
 ERROR:  new row for relation "books" violates check constraint "books_status_check"
-DETAIL:  Failing row contains (3, 1, null, Bad2, null, 0.00, archived, 2026-12-15 18:36:18.930952+04).
+DETAIL:  Failing row contains (3, 1, null, Bad2, null, 0.00, archived, 2026-12-15 18:47:47.294246+04).
 ```
 
 ```sql
@@ -358,7 +358,7 @@ INSERT INTO books (author_id, title) VALUES (2,'A very long title');
 
 ```text
 ERROR:  new row for relation "books" violates check constraint "books_title_len"
-DETAIL:  Failing row contains (6, 2, null, A very long title, null, 0.00, draft, 2026-12-15 18:36:19.967512+04, en).
+DETAIL:  Failing row contains (6, 2, null, A very long title, null, 0.00, draft, 2026-12-15 18:47:48.66631+04, en).
 ```
 
 A `NOT NULL` column without a default cannot be added to a non-empty table:

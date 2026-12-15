@@ -51,7 +51,7 @@ EXPLAIN SELECT * FROM orders WHERE amount > 400;
 ```text
                           QUERY PLAN
 --------------------------------------------------------------
- Seq Scan on orders  (cost=0.00..1791.00 rows=21517 width=16)
+ Seq Scan on orders  (cost=0.00..1791.00 rows=21991 width=16)
    Filter: (amount > 400)
 (2 rows)
 ```
@@ -67,13 +67,13 @@ EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF) SELECT * FROM orders WHERE amount > 4
 ```text
                                         QUERY PLAN
 ------------------------------------------------------------------------------------------
- Seq Scan on orders  (cost=0.00..1791.00 rows=21517 width=16) (actual rows=21800 loops=1)
+ Seq Scan on orders  (cost=0.00..1791.00 rows=21991 width=16) (actual rows=21800 loops=1)
    Filter: (amount > 400)
    Rows Removed by Filter: 78200
 (3 rows)
 ```
 
-Estimate 21,663 rows, actual 21,800 — a good estimate. The main diagnostic rule: **compare `rows` (estimate) with `actual rows`**. A big gap means the planner chose a plan on wrong data.
+Estimate 21,991 rows (yours may differ slightly: `ANALYZE` samples), actual 21,800 — a good estimate. The main diagnostic rule: **compare `rows` (estimate) with `actual rows`**. A big gap means the planner chose a plan on wrong data.
 
 > `EXPLAIN ANALYZE` really executes the command. For `INSERT`/`UPDATE`/`DELETE` wrap it in a transaction with `ROLLBACK`:
 
@@ -137,7 +137,7 @@ EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS) SELECT * FROM ord
    Index Cond: (id = 500)
    Buffers: shared hit=3
  Planning:
-   Buffers: shared hit=83
+   Buffers: shared hit=87
 (5 rows)
 ```
 
@@ -159,7 +159,7 @@ SELECT relname, reltuples::bigint AS est_rows, relpages FROM pg_class WHERE reln
 (2 rows)
 ```
 
-Without statistics estimates are rough: in the new table `fresh` before `ANALYZE` the estimate is 251 rows, after — 4933 (actually 5000):
+Without statistics estimates are rough: in the new table `fresh` before `ANALYZE` the estimate is 251 rows, after — 4988 (actually 5000):
 
 ```sql
 CREATE TABLE fresh (id int PRIMARY KEY, v int); INSERT INTO fresh SELECT g, g % 10 FROM generate_series(1, 50000) g;
@@ -184,7 +184,7 @@ ANALYZE fresh; EXPLAIN SELECT * FROM fresh WHERE v = 3;
 ```text
                         QUERY PLAN
 ----------------------------------------------------------
- Seq Scan on fresh  (cost=0.00..847.00 rows=5003 width=8)
+ Seq Scan on fresh  (cost=0.00..847.00 rows=4988 width=8)
    Filter: (v = 3)
 (2 rows)
 ```

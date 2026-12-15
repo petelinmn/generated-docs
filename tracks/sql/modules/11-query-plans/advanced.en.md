@@ -106,12 +106,12 @@ SELECT attname, n_distinct, correlation FROM pg_stats WHERE schemaname = 'm11' A
 ```
 
 ```text
-   attname   | n_distinct |  correlation
--------------+------------+---------------
- amount      |        500 | -0.0018722567
- created     |        365 |   0.011638972
- customer_id |       9987 |   0.013199853
- id          |         -1 |             1
+   attname   | n_distinct | correlation
+-------------+------------+--------------
+ amount      |        500 | 0.0069449805
+ created     |        365 |  0.003079332
+ customer_id |   -0.10003 |  0.008155311
+ id          |         -1 |            1
 (4 rows)
 ```
 

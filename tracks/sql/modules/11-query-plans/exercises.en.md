@@ -29,7 +29,7 @@ Compare `rows` and `actual rows`.
 
 <details><summary>Solution</summary>
 
-Estimate 21,663, fact 21,800 — under 1% difference; 78,200 rows discarded.
+Estimate 21,991, fact 21,800 — a difference on the order of a percent; 78,200 rows discarded.
 
 </details>
 

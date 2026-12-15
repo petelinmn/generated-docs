@@ -51,7 +51,7 @@ EXPLAIN SELECT * FROM orders WHERE amount > 400;
 ```text
                           QUERY PLAN
 --------------------------------------------------------------
- Seq Scan on orders  (cost=0.00..1791.00 rows=21517 width=16)
+ Seq Scan on orders  (cost=0.00..1791.00 rows=21991 width=16)
    Filter: (amount > 400)
 (2 rows)
 ```
@@ -67,13 +67,13 @@ EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF) SELECT * FROM orders WHERE amount > 4
 ```text
                                         QUERY PLAN
 ------------------------------------------------------------------------------------------
- Seq Scan on orders  (cost=0.00..1791.00 rows=21517 width=16) (actual rows=21800 loops=1)
+ Seq Scan on orders  (cost=0.00..1791.00 rows=21991 width=16) (actual rows=21800 loops=1)
    Filter: (amount > 400)
    Rows Removed by Filter: 78200
 (3 rows)
 ```
 
-Оценка 21 663 строки, фактически 21 800 — оценка хорошая. Главное правило диагностики: **сравнивайте `rows` (оценку) и `actual rows`**. Большое расхождение означает, что планировщик выбрал план по неверным данным.
+Оценка 21 991 строк (у вас число может немного отличаться: `ANALYZE` берёт выборку), фактически 21 800 — оценка хорошая. Главное правило диагностики: **сравнивайте `rows` (оценку) и `actual rows`**. Большое расхождение означает, что планировщик выбрал план по неверным данным.
 
 > `EXPLAIN ANALYZE` действительно выполняет команду. Для `INSERT`/`UPDATE`/`DELETE` оборачивайте её в транзакцию с `ROLLBACK`:
 
@@ -137,7 +137,7 @@ EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS) SELECT * FROM ord
    Index Cond: (id = 500)
    Buffers: shared hit=3
  Planning:
-   Buffers: shared hit=83
+   Buffers: shared hit=87
 (5 rows)
 ```
 
@@ -159,7 +159,7 @@ SELECT relname, reltuples::bigint AS est_rows, relpages FROM pg_class WHERE reln
 (2 rows)
 ```
 
-Если статистики нет, оценки грубые: в новой таблице `fresh` до `ANALYZE` оценка 251 строка, после — 4933 (фактически 5000):
+Если статистики нет, оценки грубые: в новой таблице `fresh` до `ANALYZE` оценка 251 строка, после — 4988 (фактически 5000):
 
 ```sql
 CREATE TABLE fresh (id int PRIMARY KEY, v int); INSERT INTO fresh SELECT g, g % 10 FROM generate_series(1, 50000) g;
@@ -184,7 +184,7 @@ ANALYZE fresh; EXPLAIN SELECT * FROM fresh WHERE v = 3;
 ```text
                         QUERY PLAN
 ----------------------------------------------------------
- Seq Scan on fresh  (cost=0.00..847.00 rows=5003 width=8)
+ Seq Scan on fresh  (cost=0.00..847.00 rows=4988 width=8)
    Filter: (v = 3)
 (2 rows)
 ```
