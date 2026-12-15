@@ -136,3 +136,27 @@ updated: 2026-12-15
 <!-- match: `ExecuteUpdate`, `ExecuteDelete` -->
 
 Массовые UPDATE и DELETE одной командой, мимо трекера и без SaveChanges. [Подробнее](modules/04-saving-data/advanced.ru.md)
+
+## Внешний ключ
+
+<!-- match: внешний ключ, внешнего ключа, внешние ключи, `HasForeignKey` -->
+
+Столбец зависимой таблицы, ссылающийся на ключ главной; в EF Core это свойство вроде CustomerId. [Подробнее](modules/05-relationships/basics.ru.md)
+
+## Навигационное свойство
+
+<!-- match: навигация, навигации, навигационное свойство, навигационные свойства -->
+
+Свойство класса, ссылающееся на связанную сущность или коллекцию (Order.Customer, Customer.Orders). [Подробнее](modules/05-relationships/basics.ru.md)
+
+## Fix-up
+
+<!-- match: fix-up -->
+
+Автоматическое согласование навигаций и ключей отслеживаемых объектов без запросов к базе. [Подробнее](modules/05-relationships/basics.ru.md)
+
+## Каскадное удаление
+
+<!-- match: каскадное удаление, каскадного удаления, `Cascade`, `OnDelete` -->
+
+Удаление зависимых строк вместе с главной; поведение задаётся OnDelete (Cascade, Restrict, SetNull). [Подробнее](modules/05-relationships/advanced.ru.md)

@@ -61,6 +61,7 @@ int rows = context.SaveChanges();   // 1; product.Id is now set by the database
 
 ## Связанные материалы
 
+- Дальше: [05 · Связи между сущностями](../05-relationships/overview.ru.md)
 - Пререквизиты: [03 · Запросы LINQ](../03-querying-with-linq/overview.ru.md)
 - То же в одном модуле: [C# · EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - Транзакции в базе: [SQL · Транзакции](../../../sql/overview.ru.md), [PostgreSQL](../../../postgresql/overview.ru.md)

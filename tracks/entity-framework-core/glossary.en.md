@@ -136,3 +136,27 @@ One of Detached, Unchanged, Added, Modified, Deleted: the tracker picks the comm
 <!-- match: `ExecuteUpdate`, `ExecuteDelete` -->
 
 Bulk UPDATE and DELETE in one command, bypassing the tracker and SaveChanges. [More](modules/04-saving-data/advanced.en.md)
+
+## Foreign key
+
+<!-- match: foreign key, foreign keys, `HasForeignKey` -->
+
+A column of the dependent table that refers to the principal's key; in EF Core a property like CustomerId. [More](modules/05-relationships/basics.en.md)
+
+## Navigation property
+
+<!-- match: navigation, navigations, navigation property, navigation properties -->
+
+A class property that refers to a related entity or collection (Order.Customer, Customer.Orders). [More](modules/05-relationships/basics.en.md)
+
+## Fix-up
+
+<!-- match: fix-up -->
+
+Automatic reconciliation of navigations and keys of tracked objects without database queries. [More](modules/05-relationships/basics.en.md)
+
+## Cascade delete
+
+<!-- match: cascade delete, `Cascade`, `OnDelete` -->
+
+Deleting dependent rows together with the principal; set via OnDelete (Cascade, Restrict, SetNull). [More](modules/05-relationships/advanced.en.md)
