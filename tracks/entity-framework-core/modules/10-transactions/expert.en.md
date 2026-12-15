@@ -72,6 +72,14 @@ A dropped connection during the commit does not say whether the transaction was 
 
 `InvalidOperationException` causes no retries: one attempt (checked). The list of transient errors is set by `ShouldRetryOn`; the limit is `RetryLimitExceededException` after 4 attempts (the first + 3 retries, checked).
 
+## Code review checklist
+
+- [ ] An explicit transaction exists where a chain of steps must be atomic, and is not around a single `SaveChanges`.
+- [ ] `Commit` is at the end of the success path; the transaction is short, with no external calls inside.
+- [ ] `AutoTransactionBehavior.Never` is not used without an explicit transaction.
+- [ ] A repeatable unit inside `Execute` starts with `ChangeTracker.Clear()` and has no side effects.
+- [ ] The isolation level is chosen deliberately and tested on the real database.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |

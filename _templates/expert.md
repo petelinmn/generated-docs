@@ -43,6 +43,10 @@ How it works at the compiler / runtime level. Mermaid diagram if it helps.
 
 Result and explanation.
 
+## Code review checklist <!-- ru: Чек-лист code review -->
+<!-- 5-7 "- [ ]" items: what to check when reviewing code on this topic. Omit if the topic has no code to review.
+     Worked review examples (bad code -> reviewer comments -> fixed code, verified by running): 5-10 per language track, 1-3 per other track. -->
+
 ## Trade-offs and alternatives <!-- ru: Компромиссы и альтернативы -->
 
 ## Interview questions <!-- ru: Вопросы с собеседований -->

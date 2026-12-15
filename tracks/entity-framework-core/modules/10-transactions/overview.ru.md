@@ -60,6 +60,7 @@ tx.Commit();   // both steps or neither
 
 ## Связанные материалы
 
+- Дальше: [11 · Продвинутое моделирование](../11-advanced-modeling/overview.ru.md)
 - Предыдущий модуль: [Конкурентный доступ](../09-concurrency/overview.ru.md)
 - [PostgreSQL — транзакции и изоляция](../../../postgresql/overview.ru.md)
 - [Microsoft SQL Server — транзакции и изоляция](../../../mssql/overview.ru.md)

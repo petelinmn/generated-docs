@@ -70,6 +70,14 @@ After a separate query of orders `ada.Orders.Count == 2` although `Include` was 
 
 > ⚠️ Проверить: the exception for `Detached` is described from the documentation, not run.
 
+## Code review checklist
+
+- [ ] No queries inside loops (N+1): `Include`, a projection or an aggregate.
+- [ ] Several collections in one query — the Cartesian explosion is checked; the solution (`AsSplitQuery`) is justified by measurement.
+- [ ] Lazy loading is not enabled in web code and serializers.
+- [ ] `Include` is not used where a projection is enough.
+- [ ] `AutoInclude` is only on light, always-needed navigations.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |

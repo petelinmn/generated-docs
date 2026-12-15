@@ -77,6 +77,14 @@ If you need the date a tag was added or an order, you need an explicit entity. S
 
 > ⚠️ Проверить: behavior not reproduced by a run, described from the documentation.
 
+## Code review checklist
+
+- [ ] The foreign key and required-ness are set explicitly (`int` vs `int?`, `HasForeignKey`).
+- [ ] Delete behavior is chosen deliberately: for data with history — `Restrict`, not the default cascade.
+- [ ] Are navigations needed on both sides? Extra inverse references are removed.
+- [ ] A many-to-many join with its own data is an explicit entity.
+- [ ] No assumption that navigations are filled without `Include`.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |

@@ -84,6 +84,14 @@ Ten inserts are ten commands. Conclusions about the number of queries made on SQ
 
 `Remove(new Product { Id = 6, Name = "stub" })` is one command `DELETE ... WHERE "Id" = @p0`. The other fields of the stub are ignored unless concurrency is configured: with a concurrency token the stub must carry its value.
 
+## Code review checklist
+
+- [ ] One `SaveChanges` per unit of work, not a call in a loop.
+- [ ] Objects from outside use a DTO + loading or `Attach` with `IsModified`, not a blind `Update`.
+- [ ] Bulk changes go through `ExecuteUpdate`/`ExecuteDelete`, not loading thousands of rows.
+- [ ] `DbUpdateException` is handled, and after it the context is not used "as is".
+- [ ] After `ExecuteUpdate` loaded objects are not used without `Reload`.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |

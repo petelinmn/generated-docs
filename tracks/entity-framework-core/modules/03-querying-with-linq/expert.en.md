@@ -115,6 +115,14 @@ A comparison turns into `ef_compare(...)`, sorting into `COLLATE "EF_DECIMAL"`, 
 
 `SingleOrDefault(p => p.Price > 0)` with six rows → `InvalidOperationException`; for a missing row — `null`. If you need "any one" — `FirstOrDefault` with `OrderBy`.
 
+## Code review checklist
+
+- [ ] Filters, ordering and paging run on the server: no `ToList()` before `Where`/`OrderBy`.
+- [ ] For reading there is a projection (`Select`) into the needed shape, not whole entities.
+- [ ] No calls to methods and properties that do not translate to SQL; client evaluation is deliberate.
+- [ ] Paging is stable: `Skip`/`Take` has a deterministic order.
+- [ ] No query in a loop: related data comes in a single query.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |

@@ -71,6 +71,14 @@ A bulk update ignores concurrency tokens: `Balance + 10` twice gave `120`, but a
 
 The whole `SaveChanges` rolls back: changes of other entities from the same operation are not applied either. After `Reload` of one entity the other edits must be saved again.
 
+## Code review checklist
+
+- [ ] Data changed in parallel has a concurrency token (`rowversion` or a version).
+- [ ] `DbUpdateConcurrencyException` is handled: a strategy is chosen and described (database wins, client wins, merge).
+- [ ] The number of retries is limited; no endless loop.
+- [ ] Accumulating values (stock, counter) change atomically (`ExecuteUpdate` with an expression).
+- [ ] The API returns `409`/`412`, not 500, and gives the current version.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |

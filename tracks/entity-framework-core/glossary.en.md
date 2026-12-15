@@ -250,3 +250,27 @@ A mark inside a transaction you can roll back to without undoing earlier work. [
 <!-- match: execution strategy, execution strategies, `ExecutionStrategy`, `EnableRetryOnFailure` -->
 
 An object that repeats a whole unit of work on transient connection failures; needed for cloud databases. [More](modules/10-transactions/expert.en.md)
+
+## Owned type
+
+<!-- match: owned type, owned types, `OwnsOne` -->
+
+A type with no identity of its own stored in the owner's table or a JSON column; fits value objects. [More](modules/11-advanced-modeling/basics.en.md)
+
+## Value converter
+
+<!-- match: value converter, value converters, `HasConversion` -->
+
+A transformation of a property value on writing to and reading from the database, for example an enum to a string. [More](modules/11-advanced-modeling/basics.en.md)
+
+## TPH, TPT, TPC
+
+<!-- match: TPH, TPT, TPC -->
+
+Inheritance mapping strategies: one table per hierarchy, a table per type, a table per concrete type. [More](modules/11-advanced-modeling/advanced.en.md)
+
+## Global query filter
+
+<!-- match: global filter, global filters, `HasQueryFilter`, `IgnoreQueryFilters`, query filter -->
+
+A condition added automatically to every query on an entity; used for soft delete and multitenancy. [More](modules/11-advanced-modeling/expert.en.md)

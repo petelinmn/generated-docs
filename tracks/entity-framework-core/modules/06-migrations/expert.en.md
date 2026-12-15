@@ -82,6 +82,14 @@ If you rename a property without a hint, the tool may create `DropColumn` + `Add
 
 > ⚠️ Проверить: gotchas 4–6 are described from the documentation and were not reproduced by a run.
 
+## Code review checklist
+
+- [ ] The migration is created separately from code changes and contains only the needed operations (`Up` and `Down` reviewed).
+- [ ] Applied migrations are not edited; a fix is a new migration.
+- [ ] A rename is expressed with `RenameColumn`/`RenameTable`, not a drop and create (data loss).
+- [ ] Data migrations are idempotent and consider table size.
+- [ ] CI has a `has-pending-model-changes` check; the production script is reviewed and tested on the right provider.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |

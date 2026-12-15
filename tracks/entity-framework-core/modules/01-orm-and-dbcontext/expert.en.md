@@ -128,6 +128,14 @@ If the context class has a field that depends on a request (for example, `Tenant
 
 Do not put code with side effects or dependence on instance state into it: for one options configuration it runs once. If the model must depend on a value (for example, a schema per tenant), you need `IModelCacheKeyFactory` — the topic of [module 16](../../overview.en.md#part-3-expert-topics).
 
+## Code review checklist
+
+- [ ] A `DbContext` is created per unit of work and disposed (`using` or DI), not kept in a static field.
+- [ ] The connection string and provider come from configuration, not hard-coded.
+- [ ] No synchronous calls in asynchronous code (`ToList()` instead of `ToListAsync()` inside `async`).
+- [ ] Queries are not materialized too early (`ToList()` before `Where`).
+- [ ] SQL logging and detailed errors are on only where allowed (sensitive data).
+
 ## Trade-offs and alternatives
 
 | Solution | Choose when | Alternative |

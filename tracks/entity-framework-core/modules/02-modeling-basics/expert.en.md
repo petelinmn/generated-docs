@@ -115,6 +115,14 @@ Result: `InvalidOperationException: The entity type 'A' requires a primary key t
 
 In one context — `InvalidOperationException` already at `Add` (the tracker sees the conflict). In another — `DbUpdateException` at `SaveChanges`. A "no such row" check before `Add` does not protect against a race; the only reliable protection is a constraint in the database.
 
+## Code review checklist
+
+- [ ] Every entity has an explicit key; composite and alternate keys are configured deliberately.
+- [ ] Required-ness, string lengths and `decimal` precision are set, not left to defaults.
+- [ ] Configuration is gathered in `IEntityTypeConfiguration<T>`, not scattered through `OnModelCreating`.
+- [ ] Indexes and uniqueness are expressed in the model, not only in the database.
+- [ ] No convention "magic" where the result is unclear: table and column names are checked with `ToDebugString()`.
+
 ## Trade-offs and alternatives
 
 | Solution | Pro | Con |

@@ -77,6 +77,14 @@ Five orders gave five customer instances instead of three; comparing customers b
 
 On loading by a query `Tracked` arrives, and `StateChanged` only on later transitions (`Unchanged->Modified`).
 
+## Code review checklist
+
+- [ ] Read-only queries use `AsNoTracking` (with `...WithIdentityResolution` if shared instances are needed).
+- [ ] The context is short-lived: no singleton context and no accumulation of entities.
+- [ ] Incoming DTOs are applied through `SetValues` on a loaded entity, not by replacing the object.
+- [ ] No changing of objects from `AsNoTracking` expecting them to be saved.
+- [ ] In bulk operations auto-detection is turned off deliberately and `DetectChanges()` is called explicitly.
+
 ## Trade-offs and alternatives
 
 | Approach | Pro | Con |
