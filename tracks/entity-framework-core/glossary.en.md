@@ -274,3 +274,21 @@ Inheritance mapping strategies: one table per hierarchy, a table per type, a tab
 <!-- match: global filter, global filters, `HasQueryFilter`, `IgnoreQueryFilters`, query filter -->
 
 A condition added automatically to every query on an entity; used for soft delete and multitenancy. [More](modules/11-advanced-modeling/expert.en.md)
+
+## Raw SQL
+
+<!-- match: raw SQL, `FromSql`, `FromSqlRaw`, `FromSqlInterpolated` -->
+
+Queries written in SQL by hand and executed through FromSql, SqlQuery and ExecuteSql; values are passed as parameters. [More](modules/12-raw-sql/basics.en.md)
+
+## SQL injection
+
+<!-- match: SQL injection, injection -->
+
+An attack in which user input becomes part of the SQL text; prevented by parameters. [More](modules/12-raw-sql/basics.en.md)
+
+## Keyless entity
+
+<!-- match: keyless entity, keyless entities, `HasNoKey` -->
+
+A type without a key for reading from a view or a query; not tracked and not changed. [More](modules/12-raw-sql/expert.en.md)

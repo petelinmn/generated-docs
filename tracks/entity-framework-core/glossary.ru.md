@@ -274,3 +274,21 @@ updated: 2026-12-15
 <!-- match: глобальный фильтр, глобальные фильтры, `HasQueryFilter`, `IgnoreQueryFilters`, query filter -->
 
 Условие, автоматически добавляемое в каждый запрос по сущности; применяют для мягкого удаления и мультиарендности. [Подробнее](modules/11-advanced-modeling/expert.ru.md)
+
+## Сырой SQL
+
+<!-- match: сырой SQL, сырого SQL, `FromSql`, `FromSqlRaw`, `FromSqlInterpolated`, raw SQL -->
+
+Запросы, написанные на SQL вручную и выполняемые через FromSql, SqlQuery и ExecuteSql; значения передаются параметрами. [Подробнее](modules/12-raw-sql/basics.ru.md)
+
+## SQL-инъекция
+
+<!-- match: SQL-инъекция, SQL-инъекции, SQL-инъекцию, инъекция, SQL injection -->
+
+Атака, при которой пользовательский ввод становится частью текста SQL; предотвращается параметрами. [Подробнее](modules/12-raw-sql/basics.ru.md)
+
+## Бесключевая сущность
+
+<!-- match: бесключевая сущность, бесключевые сущности, `HasNoKey`, keyless entity -->
+
+Тип без ключа для чтения из представления или запроса; не отслеживается и не изменяется. [Подробнее](modules/12-raw-sql/expert.ru.md)

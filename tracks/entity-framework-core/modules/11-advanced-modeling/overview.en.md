@@ -61,6 +61,7 @@ modelBuilder.Entity<Client>(b =>
 
 ## Related materials
 
+- Next: [12 · Raw SQL](../12-raw-sql/overview.en.md)
 - Previous module: [Transactions](../10-transactions/overview.en.md)
 - [Modeling basics](../02-modeling-basics/overview.en.md)
 - [Track glossary](../../glossary.en.md)

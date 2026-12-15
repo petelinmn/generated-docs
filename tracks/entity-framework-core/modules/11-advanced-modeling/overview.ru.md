@@ -61,6 +61,7 @@ modelBuilder.Entity<Client>(b =>
 
 ## Связанные материалы
 
+- Дальше: [12 · Сырой SQL](../12-raw-sql/overview.ru.md)
 - Предыдущий модуль: [Транзакции](../10-transactions/overview.ru.md)
 - [Основы моделирования](../02-modeling-basics/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
