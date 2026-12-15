@@ -77,3 +77,4 @@ tampered
 - Пререквизиты: [02 · Хеш-функции и MAC](../02-hashes-and-mac/overview.ru.md), [05 · Асимметричная криптография](../05-asymmetric-encryption/overview.ru.md)
 - Дальше: [07 · Обмен ключами](../07-key-exchange/overview.ru.md)
 - Подпись артефактов: [безопасность конвейера](../../../cicd/modules/14-pipeline-security/overview.ru.md), [безопасность Docker](../../../docker/modules/13-security-deep-dive/overview.ru.md)
+- [Идентификация · Токены и JWT](../../../identity/modules/04-tokens-and-jwt/overview.ru.md)

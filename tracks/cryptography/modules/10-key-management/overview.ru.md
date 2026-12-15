@@ -74,3 +74,4 @@ old key cannot read rotated data
 - Пререквизиты: [03 · Симметричное шифрование](../03-symmetric-encryption/overview.ru.md)
 - Дальше: [11 · Атаки и типичные ошибки](../11-attacks-and-pitfalls/overview.ru.md)
 - Хранилища секретов: [безопасность в облаке](../../../cloud/modules/14-security/overview.ru.md), [безопасность конвейера](../../../cicd/modules/14-pipeline-security/overview.ru.md)
+- [Идентификация · Жизненный цикл идентичности](../../../identity/modules/15-identity-lifecycle/overview.ru.md)

@@ -75,6 +75,7 @@ updated: 2026-12-07
 - [Docker](../docker/overview.ru.md) и [Kubernetes](../kubernetes/overview.ru.md) — контейнеры и оркестрация
 - [CI/CD](../cicd/overview.ru.md) — доставка изменений в облако
 - [C#](../csharp/overview.ru.md) — язык примеров
+- [Идентификация · Провайдеры идентификации](../identity/modules/08-identity-providers/overview.ru.md)
 
 ## Источники
 

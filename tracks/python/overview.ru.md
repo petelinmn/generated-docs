@@ -103,6 +103,7 @@ Python — интерпретируемый язык общего назначе
 - [PostgreSQL](../postgresql/overview.ru.md) — базы данных для Python-приложений
 - [Проектирование ПО](../software-design/overview.ru.md) — принципы и паттерны на Python и C#
 - [Алгоритмы и структуры данных](../algorithms/overview.ru.md) — примеры на Python
+- [Идентификация · Реализация на Python](../identity/modules/12-implementation-in-python/overview.ru.md)
 
 ## Источники
 

@@ -103,6 +103,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [PostgreSQL](../postgresql/overview.en.md) — databases for Python applications
 - [Software design](../software-design/overview.en.md) — principles and patterns in Python and C#
 - [Algorithms and data structures](../algorithms/overview.en.md) — examples in Python
+- [Identity · Implementation in Python](../identity/modules/12-implementation-in-python/overview.en.md)
 
 ## Sources
 

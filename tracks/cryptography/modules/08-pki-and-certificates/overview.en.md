@@ -107,3 +107,4 @@ signature ok
 - Prerequisites: [06 · Digital signatures](../06-digital-signatures/overview.en.md)
 - Next: [09 · TLS in practice](../09-tls/overview.en.md)
 - Certificates in infrastructure: [Kubernetes security](../../../kubernetes/modules/17-security/overview.en.md), [Linux security](../../../linux/modules/16-security/overview.en.md)
+- [Identity · API and service authentication](../../../identity/modules/10-service-authentication/overview.en.md)

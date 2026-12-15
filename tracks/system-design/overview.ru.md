@@ -98,6 +98,7 @@ System design — это умение превратить требования 
 - [OpenSearch](../opensearch/overview.ru.md) — поиск
 - [Компьютерные сети](../networks/overview.ru.md) — протоколы, на которых строится система
 - [Криптография](../cryptography/overview.ru.md) — примитивы, на которых строится защита системы
+- [Идентификация · Zero Trust и авторизация в масштабе](../identity/modules/14-zero-trust-and-authz-at-scale/overview.ru.md)
 
 ## Источники
 

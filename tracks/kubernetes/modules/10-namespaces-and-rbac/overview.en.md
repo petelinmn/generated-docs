@@ -78,3 +78,4 @@ no
 - [kubectx and kubens](../../tools/kubectx-kubens/overview.en.md)
 - [Cloud: identity and access](../../../cloud/modules/02-identity-and-access/overview.en.md)
 - [Cloud: governance](../../../cloud/modules/16-governance/overview.en.md)
+- [Identity · API and service authentication](../../../identity/modules/10-service-authentication/overview.en.md)

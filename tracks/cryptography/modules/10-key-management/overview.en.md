@@ -74,3 +74,4 @@ old key cannot read rotated data
 - Prerequisites: [03 · Symmetric encryption](../03-symmetric-encryption/overview.en.md)
 - Next: [11 · Attacks and common mistakes](../11-attacks-and-pitfalls/overview.en.md)
 - Secret stores: [cloud security](../../../cloud/modules/14-security/overview.en.md), [pipeline security](../../../cicd/modules/14-pipeline-security/overview.en.md)
+- [Identity · Identity lifecycle](../../../identity/modules/15-identity-lifecycle/overview.en.md)

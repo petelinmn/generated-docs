@@ -70,3 +70,129 @@ updated: 2026-12-15
 <!-- match: `SameSite` -->
 
 Атрибут cookie (Strict, Lax, None): отправляется ли она в межсайтовых запросах. [Подробнее](modules/03-sessions-and-cookies/basics.ru.md)
+
+## JWT
+
+<!-- match: JWT, JWS -->
+
+Подписанный токен из трёх частей в Base64url (заголовок, нагрузка, подпись) с утверждениями. Нагрузку читает любой; подпись защищает целостность. [Подробнее](modules/04-tokens-and-jwt/basics.ru.md)
+
+## JWKS
+
+<!-- match: JWKS, JWK, kid -->
+
+Опубликованный набор публичных ключей издателя; `kid` в заголовке токена указывает, каким ключом проверять подпись. [Подробнее](modules/04-tokens-and-jwt/basics.ru.md)
+
+## Refresh-токен
+
+<!-- match: refresh-токен, refresh-токена, refresh-токены -->
+
+Долгоживущий токен для получения нового access-токена; ротируется при каждом использовании с обнаружением повторного предъявления. [Подробнее](modules/04-tokens-and-jwt/basics.ru.md)
+
+## RBAC
+
+<!-- match: RBAC, ролевая модель -->
+
+Авторизация по ролям: пользователям назначают роли, роли несут разрешения. [Подробнее](modules/05-authorization-models/basics.ru.md)
+
+## ABAC
+
+<!-- match: ABAC, атрибутная модель -->
+
+Авторизация правилом над атрибутами субъекта, ресурса, действия и контекста. [Подробнее](modules/05-authorization-models/basics.ru.md)
+
+## ReBAC
+
+<!-- match: ReBAC, отношения, Zanzibar -->
+
+Авторизация, выводимая из отношений в графе (команда → папка → документ). [Подробнее](modules/05-authorization-models/basics.ru.md)
+
+## IDOR
+
+<!-- match: IDOR -->
+
+Доступ к чужому объекту подменой идентификатора в запросе из-за отсутствия проверки принадлежности. [Подробнее](modules/05-authorization-models/basics.ru.md)
+
+## OAuth 2.0
+
+<!-- match: OAuth, OAuth 2.0 -->
+
+Протокол делегирования доступа: приложение получает ограниченный токен от сервера авторизации. [Подробнее](modules/06-oauth2/basics.ru.md)
+
+## PKCE
+
+<!-- match: PKCE, code_verifier, code_challenge -->
+
+Привязывает обмен кода авторизации к клиенту, начавшему поток: украденный код бесполезен. [Подробнее](modules/06-oauth2/basics.ru.md)
+
+## redirect_uri
+
+<!-- match: `redirect_uri` -->
+
+Адрес, на который сервер возвращает пользователя с кодом; должен точно совпадать с зарегистрированным. [Подробнее](modules/06-oauth2/basics.ru.md)
+
+## OpenID Connect
+
+<!-- match: OpenID Connect, OIDC, ID-токен -->
+
+Слой идентификации поверх OAuth 2.0: ID-токен сообщает приложению, кто вошёл. [Подробнее](modules/07-openid-connect/basics.ru.md)
+
+## Провайдер идентификации
+
+<!-- match: провайдер идентификации, IdP, Keycloak, Entra ID, Auth0 -->
+
+Сервис, который хранит учётные записи, аутентифицирует и выдаёт токены (Keycloak, Microsoft Entra ID, Auth0). [Подробнее](modules/08-identity-providers/basics.ru.md)
+
+## SSO
+
+<!-- match: SSO, единый вход, SAML -->
+
+Один вход у IdP, которому доверяют многие приложения (SAML или OIDC). [Подробнее](modules/09-sso-and-federation/basics.ru.md)
+
+## SCIM
+
+<!-- match: SCIM, провижининг -->
+
+Протокол автоматического создания, обновления и отключения учётных записей в приложениях. [Подробнее](modules/09-sso-and-federation/basics.ru.md)
+
+## mTLS
+
+<!-- match: mTLS, взаимный TLS -->
+
+TLS, где клиент тоже предъявляет сертификат; токены можно привязать к нему (`cnf`). [Подробнее](modules/10-service-authentication/basics.ru.md)
+
+## Обмен токенов
+
+<!-- match: обмен токенов, RFC 8693 -->
+
+Обмен токена на другой — для другого получателя или с более узкими правами. [Подробнее](modules/10-service-authentication/basics.ru.md)
+
+## Идентичность нагрузки
+
+<!-- match: идентичность нагрузки, идентичность рабочей нагрузки -->
+
+Короткоживущий токен, выдаваемый платформой сервису вместо долгоживущего секрета. [Подробнее](modules/10-service-authentication/basics.ru.md)
+
+## Mix-up
+
+<!-- match: mix-up -->
+
+Атака подмены ответа одного провайдера ответом другого; защита — проверка `iss`. [Подробнее](modules/13-oauth-attacks-and-defences/basics.ru.md)
+
+## Zero Trust
+
+<!-- match: Zero Trust, нулевое доверие, PDP, PEP -->
+
+Не доверять по расположению в сети: проверять каждый запрос, давать минимум доступа. [Подробнее](modules/14-zero-trust-and-authz-at-scale/basics.ru.md)
+
+## JIT-доступ
+
+<!-- match: JIT, доступ на время, PAM -->
+
+Привилегированный доступ на ограниченное время с записанной причиной. [Подробнее](modules/15-identity-lifecycle/basics.ru.md)
+
+## Joiner–mover–leaver
+
+<!-- match: joiner, mover, leaver -->
+
+События жизненного цикла учётной записи: приём, перевод, увольнение; каждое меняет права. [Подробнее](modules/15-identity-lifecycle/basics.ru.md)

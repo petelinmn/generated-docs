@@ -66,3 +66,4 @@ code ran while loading
 - Пререквизиты: [01 · Основы и модель угроз](../01-security-basics/overview.ru.md), [02 · Инъекции](../02-injection/overview.ru.md)
 - Сериализация: [.NET](../../../csharp/overview.ru.md), [Python](../../../python/overview.ru.md)
 - Следующий шаг: [09 · Секреты и конфигурация](../09-secrets-and-configuration/overview.ru.md)
+- [Идентификация · SSO и федерация](../../../identity/modules/09-sso-and-federation/overview.ru.md)

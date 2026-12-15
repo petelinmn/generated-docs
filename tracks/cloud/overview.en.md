@@ -75,6 +75,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Docker](../docker/overview.en.md) and [Kubernetes](../kubernetes/overview.en.md) — containers and orchestration
 - [CI/CD](../cicd/overview.en.md) — delivering changes to the cloud
 - [C#](../csharp/overview.en.md) — the language of the examples
+- [Identity · Identity providers](../identity/modules/08-identity-providers/overview.en.md)
 
 ## Sources
 

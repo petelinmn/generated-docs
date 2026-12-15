@@ -86,6 +86,7 @@ Redis — не только кеш. Он умеет сохранять данн�
 - [Kubernetes](../kubernetes/overview.ru.md) — запуск Redis в кластере
 - [Алгоритмы](../algorithms/overview.ru.md) — [вероятностные структуры](../algorithms/modules/15-probabilistic-structures/overview.ru.md) за HyperLogLog и фильтрами Блума
 - [Рецепт кеширования на C#](../csharp/recipes/caching/overview.ru.md) — Redis как распределённый кеш для .NET
+- [Идентификация · Сессии и cookie](../identity/modules/03-sessions-and-cookies/overview.ru.md)
 
 ## Источники
 

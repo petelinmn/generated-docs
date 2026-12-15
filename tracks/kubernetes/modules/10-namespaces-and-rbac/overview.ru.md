@@ -78,3 +78,4 @@ no
 - [kubectx и kubens](../../tools/kubectx-kubens/overview.ru.md)
 - [Облака: идентичность и доступ](../../../cloud/modules/02-identity-and-access/overview.ru.md)
 - [Облака: управление и стандарты](../../../cloud/modules/16-governance/overview.ru.md)
+- [Идентификация · Аутентификация API и сервисов](../../../identity/modules/10-service-authentication/overview.ru.md)

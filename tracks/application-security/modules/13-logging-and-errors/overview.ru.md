@@ -78,3 +78,4 @@ True False
 - Инструменты: [наблюдаемость в C#](../../../csharp/modules/22-observability/overview.ru.md), [настройка логирования в Python](../../../python/recipes/logging-setup/overview.ru.md)
 - Следующий шаг: [14 · Безопасная разработка](../14-secure-sdlc/overview.ru.md)
 - ASP.NET Core: [Развёртывание и наблюдаемость](../../../aspnet-core/modules/19-deployment-and-observability/overview.ru.md)
+- [Идентификация · Жизненный цикл идентичности](../../../identity/modules/15-identity-lifecycle/overview.ru.md)

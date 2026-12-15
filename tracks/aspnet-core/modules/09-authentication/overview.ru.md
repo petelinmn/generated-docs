@@ -61,3 +61,7 @@ app.MapGet("/me", (ClaimsPrincipal user) => user.Identity!.Name).RequireAuthoriz
 - Следующий шаг: [10 · Авторизация](../10-authorization/overview.ru.md)
 - [Идентификация · Сессии и cookie](../../../identity/modules/03-sessions-and-cookies/overview.ru.md)
 - [Идентификация · Пароли и MFA](../../../identity/modules/02-passwords-and-mfa/overview.ru.md)
+- [Идентификация · Токены и JWT](../../../identity/modules/04-tokens-and-jwt/overview.ru.md)
+- [Идентификация · OAuth 2.0](../../../identity/modules/06-oauth2/overview.ru.md)
+- [Идентификация · OpenID Connect](../../../identity/modules/07-openid-connect/overview.ru.md)
+- [Идентификация · Реализация в .NET](../../../identity/modules/11-implementation-in-dotnet/overview.ru.md)

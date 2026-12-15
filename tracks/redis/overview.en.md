@@ -86,6 +86,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Kubernetes](../kubernetes/overview.en.md) — running Redis in a cluster
 - [Algorithms](../algorithms/overview.en.md) — [probabilistic structures](../algorithms/modules/15-probabilistic-structures/overview.en.md) behind HyperLogLog and Bloom filters
 - [C# caching recipe](../csharp/recipes/caching/overview.en.md) — Redis as a distributed cache for .NET
+- [Identity · Sessions and cookies](../identity/modules/03-sessions-and-cookies/overview.en.md)
 
 ## Sources
 

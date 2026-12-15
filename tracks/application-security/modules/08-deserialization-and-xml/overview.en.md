@@ -66,3 +66,4 @@ code ran while loading
 - Prerequisites: [01 · Basics and threat modelling](../01-security-basics/overview.en.md), [02 · Injection](../02-injection/overview.en.md)
 - Serialization: [.NET](../../../csharp/overview.en.md), [Python](../../../python/overview.en.md)
 - Next step: [09 · Secrets and configuration](../09-secrets-and-configuration/overview.en.md)
+- [Identity · SSO and federation](../../../identity/modules/09-sso-and-federation/overview.en.md)

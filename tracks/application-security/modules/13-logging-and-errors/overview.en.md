@@ -78,3 +78,4 @@ The first variant lets everyone in on failure.
 - Tools: [observability in C#](../../../csharp/modules/22-observability/overview.en.md), [logging setup in Python](../../../python/recipes/logging-setup/overview.en.md)
 - Next step: [14 · Secure development](../14-secure-sdlc/overview.en.md)
 - ASP.NET Core: [Deployment and observability](../../../aspnet-core/modules/19-deployment-and-observability/overview.en.md)
+- [Identity · Identity lifecycle](../../../identity/modules/15-identity-lifecycle/overview.en.md)

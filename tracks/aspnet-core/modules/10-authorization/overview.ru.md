@@ -60,3 +60,5 @@ app.MapPost("/refunds", Refund).RequireAuthorization("CanRefund");
 - Безопасность: [контроль доступа](../../../application-security/modules/05-access-control/overview.ru.md)
 - Следующий шаг: [11 · OpenAPI и версионирование](../11-openapi-and-versioning/overview.ru.md)
 - [Идентификация · Аутентификация и авторизация](../../../identity/modules/01-authn-vs-authz/overview.ru.md)
+- [Идентификация · Модели авторизации](../../../identity/modules/05-authorization-models/overview.ru.md)
+- [Идентификация · Реализация в .NET](../../../identity/modules/11-implementation-in-dotnet/overview.ru.md)
