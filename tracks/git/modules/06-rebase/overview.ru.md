@@ -79,3 +79,4 @@ $ git log --oneline --graph --all
 - Если что-то пошло не так: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
 - Процессы команды: [CI/CD: Git для CI/CD](../../../cicd/modules/02-git-workflows/overview.ru.md)
 - Грязное дерево перед rebase: [07 · Stash и рабочие деревья](../07-stash-and-worktrees/overview.ru.md)
+- Способы слияния в процессе: [08 · Процессы работы](../08-workflows/overview.ru.md)

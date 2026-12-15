@@ -112,3 +112,15 @@ A stack of temporarily hidden uncommitted changes: `git stash` puts them away, `
 <!-- match: worktree -->
 
 An additional working directory of the same repository with its own branch, `HEAD` and index (`git worktree add`). [Details](modules/07-stash-and-worktrees/basics.en.md)
+
+## Cherry-pick
+
+<!-- match: cherry-pick, git cherry-pick -->
+
+Copying a single commit onto another branch as a new commit with the same change. [Details](modules/08-workflows/advanced.en.md)
+
+## Squash
+
+<!-- match: squash, squash merge -->
+
+Combining several commits into one: `merge --squash` or `squash` in `rebase -i`. [Details](modules/08-workflows/basics.en.md)

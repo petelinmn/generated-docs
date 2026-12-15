@@ -79,3 +79,4 @@ $ git branch -vv
 - Работа с GitHub из терминала: [gh](../../../cicd/tools/gh/overview.ru.md)
 - Отмена опубликованного: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
 - Rebase и force push: [06 · Rebase](../06-rebase/overview.ru.md)
+- Процессы с форками и PR: [08 · Процессы работы](../08-workflows/overview.ru.md)

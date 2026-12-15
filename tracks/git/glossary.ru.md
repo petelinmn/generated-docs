@@ -112,3 +112,15 @@ updated: 2026-12-15
 <!-- match: worktree, рабочее дерево -->
 
 Дополнительный рабочий каталог того же репозитория с собственной веткой, `HEAD` и индексом (`git worktree add`). [Подробнее](modules/07-stash-and-worktrees/basics.ru.md)
+
+## Cherry-pick
+
+<!-- match: cherry-pick, git cherry-pick -->
+
+Копирование одного коммита на другую ветку как нового коммита с тем же изменением. [Подробнее](modules/08-workflows/advanced.ru.md)
+
+## Squash
+
+<!-- match: squash, squash-слияние -->
+
+Объединение нескольких коммитов в один: `merge --squash` или `squash` в `rebase -i`. [Подробнее](modules/08-workflows/basics.ru.md)

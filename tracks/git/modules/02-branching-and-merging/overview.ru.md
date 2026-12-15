@@ -81,3 +81,4 @@ Deleted branch feature (was 907322b).
 - Просмотр ветвей: [05 · Изучение истории](../05-exploring-history/overview.ru.md)
 - Альтернатива слиянию: [06 · Rebase](../06-rebase/overview.ru.md)
 - Несколько веток одновременно: [07 · Stash и рабочие деревья](../07-stash-and-worktrees/overview.ru.md)
+- Процессы команды: [08 · Процессы работы](../08-workflows/overview.ru.md)

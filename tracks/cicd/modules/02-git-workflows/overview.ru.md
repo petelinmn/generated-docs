@@ -73,3 +73,4 @@ $ git push -u origin feature/login     # then open a pull request
 - [GitHub CLI (gh)](../../tools/gh/overview.ru.md)
 - [Автоматические релизы](../../recipes/automated-releases/overview.ru.md)
 - Трек: [Git](../../../git/overview.ru.md) — [основы](../../../git/modules/01-basics/overview.ru.md), [ветки и слияния](../../../git/modules/02-branching-and-merging/overview.ru.md), [удалённые репозитории](../../../git/modules/03-remotes/overview.ru.md)
+- Команды Git подробно: [Git: 08 · Процессы работы](../../../git/modules/08-workflows/overview.ru.md)

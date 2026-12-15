@@ -81,3 +81,4 @@ Deleted branch feature (was 907322b).
 - Viewing branches: [05 · Exploring history](../05-exploring-history/overview.en.md)
 - An alternative to merging: [06 · Rebase](../06-rebase/overview.en.md)
 - Several branches at once: [07 · Stash and worktrees](../07-stash-and-worktrees/overview.en.md)
+- Team workflows: [08 · Workflows](../08-workflows/overview.en.md)
