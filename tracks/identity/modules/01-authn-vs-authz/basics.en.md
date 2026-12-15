@@ -71,7 +71,7 @@ After sign-in the server must remember who you are. Two ways:
 | Revocation | delete the record on the server | harder: a revocation list or a short lifetime |
 | Scale | a shared store between servers | verification without a store lookup |
 
-More: [sessions and cookies](../03-sessions-and-cookies/overview.en.md), tokens and JWT.
+More: [sessions and cookies](../03-sessions-and-cookies/overview.en.md), [tokens and JWT](../04-tokens-and-jwt/overview.en.md).
 
 ## Related materials
 

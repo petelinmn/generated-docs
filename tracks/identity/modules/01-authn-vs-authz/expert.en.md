@@ -24,7 +24,7 @@ updated: 2026-12-15
 
 **Challenge and forbid.** When authorization fails, the framework chooses between two actions: *challenge* (demand authentication — `401` or a redirect to sign-in) and *forbid* (authenticated but not allowed — `403`). Verified: an anonymous caller on `/admin` got `401`, an ordinary user got `403`.
 
-**Sign-in state.** A session identifier is an opaque reference to a record on the server; a token is a self-contained statement with a signature. Revoking a session is immediate, revoking a token is limited by its lifetime unless the server keeps a revocation list. This difference is covered by [module 03](../03-sessions-and-cookies/overview.en.md) and module 04.
+**Sign-in state.** A session identifier is an opaque reference to a record on the server; a token is a self-contained statement with a signature. Revoking a session is immediate, revoking a token is limited by its lifetime unless the server keeps a revocation list. This difference is covered by [module 03](../03-sessions-and-cookies/overview.en.md) and [module 04](../04-tokens-and-jwt/overview.en.md).
 
 ## Reference
 

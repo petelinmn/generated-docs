@@ -71,7 +71,7 @@ if self.path == "/admin" and user[1] != "admin":   # authorization failed
 | Отзыв | удалить запись на сервере | сложнее: нужен список отзыва или короткий срок |
 | Масштаб | общее хранилище между серверами | проверка без обращения к хранилищу |
 
-Подробнее: [сессии и cookie](../03-sessions-and-cookies/overview.ru.md), токены и JWT.
+Подробнее: [сессии и cookie](../03-sessions-and-cookies/overview.ru.md), [токены и JWT](../04-tokens-and-jwt/overview.ru.md).
 
 ## Связанные материалы
 

@@ -54,7 +54,7 @@ The more valuable the resource (a payment, administrative access), the higher th
 
 ## Where to check rights
 
-Rights are checked on the server, at the resource, on every access: a hidden button does not protect an endpoint. Check not only "the role is sufficient" but also "this object belongs to this subject" — otherwise you get a vulnerability of accessing other people's objects by identifier ([access control](../../../application-security/modules/05-access-control/basics.en.md)). Permission models (roles, attributes, relationships) are in module 05.
+Rights are checked on the server, at the resource, on every access: a hidden button does not protect an endpoint. Check not only "the role is sufficient" but also "this object belongs to this subject" — otherwise you get a vulnerability of accessing other people's objects by identifier ([access control](../../../application-security/modules/05-access-control/basics.en.md)). Permission models (roles, attributes, relationships) are in [module 05](../05-authorization-models/overview.en.md).
 
 ## 404 instead of 403
 
