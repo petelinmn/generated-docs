@@ -184,3 +184,15 @@ updated: 2026-12-15
 <!-- match: sparse-checkout -->
 
 Режим, в котором в рабочем каталоге остаются только выбранные папки. [Подробнее](modules/13-large-repositories/basics.ru.md)
+
+## Submodule
+
+<!-- match: submodule, submodules, подмодуль, подмодули, gitlink -->
+
+Репозиторий внутри другого репозитория: родитель хранит только путь, URL и точный коммит. [Подробнее](modules/14-submodules-and-subtrees/basics.ru.md)
+
+## Subtree
+
+<!-- match: subtree, git subtree -->
+
+Способ включить чужой репозиторий в каталог своего как обычные файлы и коммиты, без отдельной ссылки. [Подробнее](modules/14-submodules-and-subtrees/advanced.ru.md)

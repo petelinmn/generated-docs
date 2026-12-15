@@ -75,3 +75,4 @@ $ git cat-file --batch-all-objects --batch-check='%(objecttype)' | sort | uniq -
 
 - Earlier: [03 · Remotes](../03-remotes/overview.en.md), [11 · Internals](../11-internals/overview.en.md), [12 · Rewriting history](../12-rewriting-history/overview.en.md)
 - Monorepos and CI: [CI/CD: Git workflows](../../../cicd/modules/02-git-workflows/overview.en.md)
+- Dependencies inside a repository: [14 · Submodules and subtrees](../14-submodules-and-subtrees/overview.en.md)

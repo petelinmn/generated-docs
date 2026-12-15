@@ -77,3 +77,4 @@ ce013625030ba8dba906f756967f9e9ca394464a  -
 - Раньше: [01 · Основы Git](../01-basics/overview.ru.md), [09 · Восстановление и bisect](../09-recovery-and-bisect/overview.ru.md)
 - Хеши и целостность: [Криптография: хеш-функции](../../../cryptography/overview.ru.md)
 - Дальше: [12 · Переписывание истории](../12-rewriting-history/overview.ru.md)
+- Gitlink в деле: [14 · Подмодули и subtree](../14-submodules-and-subtrees/overview.ru.md)

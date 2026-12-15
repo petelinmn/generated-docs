@@ -82,3 +82,4 @@ $ git branch -vv
 - Fork and PR workflows: [08 · Workflows](../08-workflows/overview.en.md)
 - Checks on push: [10 · Hooks and attributes](../10-hooks-and-attributes/overview.en.md)
 - Large repositories and partial clones: [13 · Large repositories](../13-large-repositories/overview.en.md)
+- Submodules and subtrees: [14 · Submodules and subtrees](../14-submodules-and-subtrees/overview.en.md)

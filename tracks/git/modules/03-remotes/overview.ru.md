@@ -82,3 +82,4 @@ $ git branch -vv
 - Процессы с форками и PR: [08 · Процессы работы](../08-workflows/overview.ru.md)
 - Проверки при отправке: [10 · Хуки и атрибуты](../10-hooks-and-attributes/overview.ru.md)
 - Большие репозитории и частичные клоны: [13 · Большие репозитории](../13-large-repositories/overview.ru.md)
+- Подмодули и subtree: [14 · Подмодули и subtree](../14-submodules-and-subtrees/overview.ru.md)

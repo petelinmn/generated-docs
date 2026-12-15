@@ -184,3 +184,15 @@ A clone without some objects (such as file contents); the missing ones are fetch
 <!-- match: sparse-checkout -->
 
 A mode in which only chosen folders are kept in the working tree. [Details](modules/13-large-repositories/basics.en.md)
+
+## Submodule
+
+<!-- match: submodule, submodules, gitlink -->
+
+A repository inside another repository: the parent stores only the path, URL and exact commit. [Details](modules/14-submodules-and-subtrees/basics.en.md)
+
+## Subtree
+
+<!-- match: subtree, git subtree -->
+
+A way to include another repository in a directory of yours as ordinary files and commits, with no separate reference. [Details](modules/14-submodules-and-subtrees/advanced.en.md)

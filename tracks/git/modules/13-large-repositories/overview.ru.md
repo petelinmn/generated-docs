@@ -75,3 +75,4 @@ $ git cat-file --batch-all-objects --batch-check='%(objecttype)' | sort | uniq -
 
 - Раньше: [03 · Удалённые репозитории](../03-remotes/overview.ru.md), [11 · Внутреннее устройство](../11-internals/overview.ru.md), [12 · Переписывание истории](../12-rewriting-history/overview.ru.md)
 - Монорепозитории и CI: [CI/CD: рабочие процессы Git](../../../cicd/modules/02-git-workflows/overview.ru.md)
+- Зависимости внутри репозитория: [14 · Подмодули и subtree](../14-submodules-and-subtrees/overview.ru.md)
