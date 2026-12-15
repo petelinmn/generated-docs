@@ -71,6 +71,7 @@ Result: `["Ada", "Linus"]`. Two `Add` calls and one `SaveChanges` sent an `INSER
 
 ## Related materials
 
+- Next: [02 · Modelling basics](../02-modeling-basics/overview.en.md)
 - Prerequisites: [C#](../../../csharp/overview.en.md), [LINQ](../../../csharp/modules/07-linq/overview.en.md), [SQL](../../../sql/overview.en.md)
 - A short overview of EF Core in one module: [C# · EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - Dependency injection: [C# · DI, configuration, logging](../../../csharp/modules/13-di-config-logging/overview.en.md), [ASP.NET Core · Configuration and DI](../../../aspnet-core/modules/07-configuration-and-di/overview.en.md)

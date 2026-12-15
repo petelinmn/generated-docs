@@ -58,3 +58,33 @@ updated: 2026-12-15
 <!-- match: пулинг контекстов, пулинг DbContext, пул контекстов, context pooling, DbContext pooling -->
 
 Повторное использование экземпляров `DbContext`: после освобождения состояние сбрасывается, и объект возвращается в пул. [Подробнее](modules/01-orm-and-dbcontext/advanced.ru.md)
+
+## Соглашения модели
+
+<!-- match: соглашения, соглашений, соглашениям, соглашениями, convention -->
+
+Конвенции построителя модели: правила, по которым EF Core выводит ключи, имена и обязательность без настройки. [Подробнее](modules/02-modeling-basics/basics.ru.md)
+
+## Fluent API
+
+<!-- match: Fluent API -->
+
+Настройка модели вызовами `ModelBuilder` в `OnModelCreating`; сильнее соглашений и атрибутов. [Подробнее](modules/02-modeling-basics/basics.ru.md)
+
+## Атрибуты данных
+
+<!-- match: data annotations, атрибуты данных -->
+
+Атрибуты на классах и свойствах (`[Key]`, `[Required]`, `[MaxLength]`), которые настраивают модель. [Подробнее](modules/02-modeling-basics/basics.ru.md)
+
+## Составной ключ
+
+<!-- match: составной ключ, составного ключа, составным ключом, composite key -->
+
+Первичный ключ из нескольких столбцов, например `(OrderId, LineNumber)`. [Подробнее](modules/02-modeling-basics/advanced.ru.md)
+
+## Альтернативный ключ
+
+<!-- match: альтернативный ключ, альтернативного ключа, alternate key -->
+
+Уникальное ограничение, которое EF Core считает ключом: на него можно ссылаться внешним ключом. [Подробнее](modules/02-modeling-basics/advanced.ru.md)

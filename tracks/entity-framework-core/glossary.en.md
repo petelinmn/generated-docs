@@ -58,3 +58,33 @@ A set of operations performed as a whole: changes accumulate and are saved in on
 <!-- match: context pooling, DbContext pooling, context pool -->
 
 Reuse of `DbContext` instances: after release the state is reset and the object returns to the pool. [More](modules/01-orm-and-dbcontext/advanced.en.md)
+
+## Model conventions
+
+<!-- match: conventions, convention -->
+
+The rules by which EF Core infers keys, names and nullability without configuration. [More](modules/02-modeling-basics/basics.en.md)
+
+## Fluent API
+
+<!-- match: Fluent API -->
+
+Configuring the model with `ModelBuilder` calls in `OnModelCreating`; stronger than conventions and attributes. [More](modules/02-modeling-basics/basics.en.md)
+
+## Data annotations
+
+<!-- match: data annotations -->
+
+Attributes on classes and properties (`[Key]`, `[Required]`, `[MaxLength]`) that configure the model. [More](modules/02-modeling-basics/basics.en.md)
+
+## Composite key
+
+<!-- match: composite key, composite keys -->
+
+A primary key made of several columns, for example `(OrderId, LineNumber)`. [More](modules/02-modeling-basics/advanced.en.md)
+
+## Alternate key
+
+<!-- match: alternate key, alternate keys -->
+
+A unique constraint that EF Core treats as a key: a foreign key can reference it. [More](modules/02-modeling-basics/advanced.en.md)

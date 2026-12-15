@@ -71,6 +71,7 @@ List<string> names = reader.Customers.OrderBy(c => c.Name).Select(c => c.Name).T
 
 ## Связанные материалы
 
+- Дальше: [02 · Основы моделирования](../02-modeling-basics/overview.ru.md)
 - Пререквизиты: [C#](../../../csharp/overview.ru.md), [LINQ](../../../csharp/modules/07-linq/overview.ru.md), [SQL](../../../sql/overview.ru.md)
 - Краткий обзор EF Core в одном модуле: [C# · EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - Внедрение зависимостей: [C# · DI, конфигурация, логирование](../../../csharp/modules/13-di-config-logging/overview.ru.md), [ASP.NET Core · Конфигурация и DI](../../../aspnet-core/modules/07-configuration-and-di/overview.ru.md)
