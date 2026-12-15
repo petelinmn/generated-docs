@@ -63,6 +63,7 @@ updated: 2026-12-08
 - [Linux](../linux/overview.ru.md) — практика на конкретной операционной системе
 - [Docker](../docker/overview.ru.md) — контейнеры построены на механизмах ядра
 - [Архитектура компьютера](../computer-architecture/overview.ru.md) — аппаратная основа: прерывания, MMU, атомарные операции
+- [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 
 ## Источники
 

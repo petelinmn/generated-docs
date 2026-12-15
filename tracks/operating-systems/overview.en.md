@@ -63,6 +63,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Linux](../linux/overview.en.md) — practice on a specific operating system
 - [Docker](../docker/overview.en.md) — containers are built on kernel mechanisms
 - [Computer architecture](../computer-architecture/overview.en.md) — the hardware basis: interrupts, MMU, atomics
+- [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 
 ## Sources
 

@@ -68,6 +68,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Python](../python/overview.en.md) — the language of the examples and built-in data structures
 - [Theory of computation](../theory-of-computation/overview.en.md) — proofs, graphs and the limits of efficient algorithms
 - [C# / .NET](../csharp/overview.en.md) — .NET collections are built on the same structures
+- [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 
 ## Sources
 

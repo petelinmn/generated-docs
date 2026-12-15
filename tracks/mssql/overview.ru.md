@@ -90,6 +90,7 @@ docker exec -it learn-mssql /opt/mssql-tools18/bin/sqlcmd -C -I -S localhost -U 
 
 - [PostgreSQL](../postgresql/overview.ru.md) — другая реляционная СУБД
 - [C# / .NET](../csharp/overview.ru.md) — EF Core и доступ к данным
+- [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 
 ## Источники
 

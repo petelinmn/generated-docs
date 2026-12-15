@@ -90,6 +90,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default de
 
 - [PostgreSQL](../postgresql/overview.en.md) — another relational database
 - [C# / .NET](../csharp/overview.en.md) — EF Core and data access
+- [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 
 ## Sources
 

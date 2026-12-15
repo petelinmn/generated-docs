@@ -92,6 +92,7 @@ Apache Kafka — распределённая платформа потоков�
 - [Linux](../linux/overview.ru.md) — файловая система, страничный кэш и диагностика
 - [Фоновые задачи в C#](../csharp/recipes/background-jobs/overview.ru.md) — обработка очереди работ в .NET-сервисе
 - [ClickHouse](../clickhouse/overview.ru.md) — колоночная аналитика по потоку событий
+- [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 
 ## Источники
 

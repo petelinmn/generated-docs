@@ -87,6 +87,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Algorithms](../algorithms/overview.en.md) — [probabilistic structures](../algorithms/modules/15-probabilistic-structures/overview.en.md) behind HyperLogLog and Bloom filters
 - [C# caching recipe](../csharp/recipes/caching/overview.en.md) — Redis as a distributed cache for .NET
 - [Identity · Sessions and cookies](../identity/modules/03-sessions-and-cookies/overview.en.md)
+- [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 
 ## Sources
 

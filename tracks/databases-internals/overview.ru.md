@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: databases-internals
 tags: [databases-internals, storage-engine, btree, lsm-tree, mvcc, wal]
-versions: ""
+versions: "PostgreSQL 17.5, Python 3.14"
 default_level: 4
 status: draft
 updated: 2026-12-15
@@ -68,6 +68,7 @@ updated: 2026-12-15
 - [Kafka](../kafka/overview.ru.md) — журнал как структура данных
 - [Распределённые системы](../distributed-systems/overview.ru.md) — репликация и консенсус
 - [Операционные системы](../operating-systems/overview.ru.md) — файловые системы и память
+- [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 
 ## Источники
 

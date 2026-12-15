@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: databases-internals
 tags: [databases-internals, storage-engine, btree, lsm-tree, mvcc, wal]
-versions: ""
+versions: "PostgreSQL 17.5, Python 3.14"
 default_level: 4
 status: draft
 updated: 2026-12-15
@@ -68,6 +68,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Kafka](../kafka/overview.en.md) — the log as a data structure
 - [Distributed systems](../distributed-systems/overview.en.md) — replication and consensus
 - [Operating systems](../operating-systems/overview.en.md) — file systems and memory
+- [Glossary](glossary.en.md) — short explanations of concepts used in the track
 
 ## Sources
 

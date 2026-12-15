@@ -99,6 +99,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [OpenSearch](../opensearch/overview.en.md) — when full-text search is needed, not only aggregations
 - [Python](../python/overview.en.md) — the client language in the examples
 - [Docker](../docker/overview.en.md) — running the server
+- [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 
 ## Sources
 

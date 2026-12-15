@@ -99,6 +99,7 @@ docker exec -it clickhouse clickhouse-client --database learn
 - [OpenSearch](../opensearch/overview.ru.md) — когда нужен полнотекстовый поиск, а не только агрегации
 - [Python](../python/overview.ru.md) — язык клиента в примерах
 - [Docker](../docker/overview.ru.md) — запуск сервера
+- [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 
 ## Источники
 
