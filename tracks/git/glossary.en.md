@@ -148,3 +148,15 @@ An executable script Git runs at a given moment (`pre-commit`, `commit-msg`, `pr
 <!-- match: `.gitattributes`, gitattributes -->
 
 A rules file that defines how Git treats paths: line endings, comparison, merging, filters, archives. [Details](modules/10-hooks-and-attributes/advanced.en.md)
+
+## Blob
+
+<!-- match: blob, blobs -->
+
+A Git object that stores a file's content without a name. [Details](modules/11-internals/basics.en.md)
+
+## Packfile
+
+<!-- match: packfile, pack -->
+
+A file holding many objects packed together with delta compression. [Details](modules/11-internals/advanced.en.md)

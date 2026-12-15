@@ -148,3 +148,15 @@ updated: 2026-12-15
 <!-- match: `.gitattributes`, gitattributes -->
 
 Файл правил, задающих, как Git обращается с путями: концы строк, сравнение, слияние, фильтры, архивы. [Подробнее](modules/10-hooks-and-attributes/advanced.ru.md)
+
+## Blob
+
+<!-- match: blob, blobs -->
+
+Объект Git, хранящий содержимое файла без имени. [Подробнее](modules/11-internals/basics.ru.md)
+
+## Packfile
+
+<!-- match: packfile, pack-файл, pack -->
+
+Файл, в котором много объектов упакованы вместе с дельта-сжатием. [Подробнее](modules/11-internals/advanced.ru.md)

@@ -76,3 +76,4 @@ ac31c85 Base
 - Earlier: [04 · Undoing changes](../04-undoing-changes/overview.en.md), [05 · Exploring history](../05-exploring-history/overview.en.md), [06 · Rebase](../06-rebase/overview.en.md)
 - A lost stash: [07 · Stash and worktrees](../07-stash-and-worktrees/overview.en.md)
 - Automating the check: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
+- Objects and garbage collection: [11 · Internals](../11-internals/overview.en.md)

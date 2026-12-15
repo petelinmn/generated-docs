@@ -76,3 +76,4 @@ ac31c85 Base
 - Раньше: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md), [05 · Изучение истории](../05-exploring-history/overview.ru.md), [06 · Rebase](../06-rebase/overview.ru.md)
 - Потерянный stash: [07 · Stash и рабочие деревья](../07-stash-and-worktrees/overview.ru.md)
 - Автоматизация проверки: [CI/CD: Git для CI/CD](../../../cicd/modules/02-git-workflows/overview.ru.md)
+- Объекты и сборка мусора: [11 · Внутреннее устройство](../11-internals/overview.ru.md)

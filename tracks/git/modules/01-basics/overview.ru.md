@@ -82,3 +82,4 @@ $ git commit -m "Add readme"
 - Поиск в истории: [05 · Изучение истории](../05-exploring-history/overview.ru.md)
 - Отложить работу: [07 · Stash и рабочие деревья](../07-stash-and-worktrees/overview.ru.md)
 - Хуки и атрибуты: [10 · Хуки и атрибуты](../10-hooks-and-attributes/overview.ru.md)
+- Внутреннее устройство: [11 · Внутреннее устройство](../11-internals/overview.ru.md)
