@@ -22,6 +22,8 @@ Entity Framework Core (EF Core) — ORM для .NET: он отображает �
 
 **Пререквизиты:** [C#](../csharp/overview.ru.md), основы SQL ([PostgreSQL](../postgresql/overview.ru.md) или [SQL Server](../mssql/overview.ru.md)); для веб-примеров — [ASP.NET Core](../aspnet-core/overview.ru.md).
 
+Незнакомые понятия объяснены в [словаре терминов](glossary.ru.md): на сайте они подсвечены в тексте, по клику открывается подсказка.
+
 ## Окружение
 
 | Что | Инструмент |

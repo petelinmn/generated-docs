@@ -22,6 +22,8 @@ Entity Framework Core (EF Core) is an ORM for .NET: it maps C# classes to relati
 
 **Prerequisites:** [C#](../csharp/overview.en.md), SQL basics ([PostgreSQL](../postgresql/overview.en.md) or [SQL Server](../mssql/overview.en.md)); for web examples, [ASP.NET Core](../aspnet-core/overview.en.md).
 
+Unfamiliar terms are explained in the [glossary](glossary.en.md): on the site they are highlighted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
