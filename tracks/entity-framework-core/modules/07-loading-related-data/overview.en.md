@@ -59,6 +59,7 @@ var ada = context.Customers
 
 ## Related materials
 
+- Next: [08 · Change tracking](../08-change-tracking/overview.en.md)
 - Previous module: [Migrations](../06-migrations/overview.en.md)
 - [SQL — JOINs](../../../sql/overview.en.md)
 - [Track glossary](../../glossary.en.md)

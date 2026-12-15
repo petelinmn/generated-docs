@@ -196,3 +196,21 @@ A mode in which each included collection is loaded by a separate command, withou
 <!-- match: lazy loading, `UseLazyLoadingProxies` -->
 
 Loading a navigation on its first access through a proxy; convenient but easily gives N+1. [More](modules/07-loading-related-data/advanced.en.md)
+
+## Change tracker
+
+<!-- match: change tracker, `ChangeTracker`, tracker -->
+
+The context component that keeps tracked entities, their states and value snapshots; SaveChanges builds commands from it. [More](modules/08-change-tracking/basics.en.md)
+
+## Identity resolution
+
+<!-- match: identity, identity resolution, `AsNoTracking` -->
+
+The guarantee that one row in one context is one object; AsNoTracking does not give it without WithIdentityResolution. [More](modules/08-change-tracking/basics.en.md)
+
+## DetectChanges
+
+<!-- match: `DetectChanges` -->
+
+Comparison of the entities' current values with snapshots of the originals; called automatically on SaveChanges and Entry. [More](modules/08-change-tracking/expert.en.md)

@@ -196,3 +196,21 @@ updated: 2026-12-15
 <!-- match: ленивая загрузка, ленивой загрузки, `UseLazyLoadingProxies` -->
 
 Загрузка навигации при первом обращении к ней через прокси; удобно, но легко даёт N+1. [Подробнее](modules/07-loading-related-data/advanced.ru.md)
+
+## Трекер изменений
+
+<!-- match: трекер изменений, трекера изменений, `ChangeTracker`, трекер, трекера -->
+
+Компонент контекста, хранящий отслеживаемые сущности, их состояния и снимки значений; по нему SaveChanges строит команды. [Подробнее](modules/08-change-tracking/basics.ru.md)
+
+## Разрешение идентичности
+
+<!-- match: идентичность, разрешение идентичности, identity resolution, `AsNoTracking` -->
+
+Гарантия, что одна строка в одном контексте представлена одним объектом; AsNoTracking её не даёт без WithIdentityResolution. [Подробнее](modules/08-change-tracking/basics.ru.md)
+
+## DetectChanges
+
+<!-- match: `DetectChanges` -->
+
+Сравнение текущих значений сущностей со снимками исходных; вызывается автоматически при SaveChanges и Entry. [Подробнее](modules/08-change-tracking/expert.ru.md)

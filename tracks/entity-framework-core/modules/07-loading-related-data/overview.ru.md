@@ -59,6 +59,7 @@ var ada = context.Customers
 
 ## Связанные материалы
 
+- Дальше: [08 · Отслеживание изменений](../08-change-tracking/overview.ru.md)
 - Предыдущий модуль: [Миграции](../06-migrations/overview.ru.md)
 - [SQL — соединения JOIN](../../../sql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
