@@ -81,3 +81,4 @@ exit 0
 - Секреты в репозитории: [Безопасность приложений: секреты](../../../application-security/modules/09-secrets-and-configuration/overview.ru.md)
 - Проверки в конвейере: [CI/CD: Git для CI/CD](../../../cicd/modules/02-git-workflows/overview.ru.md)
 - Концы строк в Linux и Windows: [Linux: основы shell](../../../linux/modules/03-shell-basics/overview.ru.md)
+- Подписи коммитов: [15 · Подписи и безопасность](../15-signing-and-security/overview.ru.md)

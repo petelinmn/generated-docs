@@ -196,3 +196,9 @@ A repository inside another repository: the parent stores only the path, URL and
 <!-- match: subtree, git subtree -->
 
 A way to include another repository in a directory of yours as ordinary files and commits, with no separate reference. [Details](modules/14-submodules-and-subtrees/advanced.en.md)
+
+## Commit signature
+
+<!-- match: commit signature, signed commit, gpgsig, allowed_signers -->
+
+A cryptographic signature of a commit or tag made with the author's key: it confirms the key's owner, not the code's safety. [Details](modules/15-signing-and-security/basics.en.md)

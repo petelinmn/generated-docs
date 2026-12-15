@@ -78,3 +78,4 @@ ce013625030ba8dba906f756967f9e9ca394464a  -
 - Hashes and integrity: [Cryptography: hash functions](../../../cryptography/overview.en.md)
 - Next: [12 · Rewriting history](../12-rewriting-history/overview.en.md)
 - Gitlinks in practice: [14 · Submodules and subtrees](../14-submodules-and-subtrees/overview.en.md)
+- Authorship and authenticity: [15 · Signing and security](../15-signing-and-security/overview.en.md)

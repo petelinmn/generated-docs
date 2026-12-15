@@ -69,3 +69,4 @@ API_KEY is not set
 - [Git: basics](../../../git/modules/01-basics/overview.en.md) — why a secret stays in history
 - Hooks against committing secrets: [Git: 10 · Hooks and attributes](../../../git/modules/10-hooks-and-attributes/overview.en.md)
 - Removing a secret from Git history: [Git: 12 · Rewriting history](../../../git/modules/12-rewriting-history/overview.en.md)
+- Commit signing and the supply chain: [Git: 15 · Signing and security](../../../git/modules/15-signing-and-security/overview.en.md)

@@ -81,3 +81,4 @@ exit 0
 - Secrets in a repository: [Application security: secrets](../../../application-security/modules/09-secrets-and-configuration/overview.en.md)
 - Checks in a pipeline: [CI/CD: Git for CI/CD](../../../cicd/modules/02-git-workflows/overview.en.md)
 - Line endings in Linux and Windows: [Linux: shell basics](../../../linux/modules/03-shell-basics/overview.en.md)
+- Commit signatures: [15 · Signing and security](../15-signing-and-security/overview.en.md)
