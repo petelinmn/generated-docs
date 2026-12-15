@@ -68,3 +68,4 @@ Compare the whole origin, not its beginning.
 - In the browser: [JavaScript security](../../../javascript/modules/20-security/overview.en.md), [fetch and the DOM](../../../javascript/modules/17-browser-dom-and-events/overview.en.md)
 - Next step: [05 · Access control](../05-access-control/overview.en.md)
 - ASP.NET Core: [Authentication](../../../aspnet-core/modules/09-authentication/overview.en.md)
+- [Identity · Sessions and cookies](../../../identity/modules/03-sessions-and-cookies/overview.en.md)

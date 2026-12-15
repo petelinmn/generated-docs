@@ -59,3 +59,5 @@ app.MapGet("/me", (ClaimsPrincipal user) => user.Identity!.Name).RequireAuthoriz
 - Рецепт: [JWT-аутентификация](../../../csharp/recipes/jwt-auth/overview.ru.md)
 - Безопасность: [основы](../../../application-security/modules/01-security-basics/overview.ru.md), [CSRF и cookie](../../../application-security/modules/04-cross-site-requests/overview.ru.md)
 - Следующий шаг: [10 · Авторизация](../10-authorization/overview.ru.md)
+- [Идентификация · Сессии и cookie](../../../identity/modules/03-sessions-and-cookies/overview.ru.md)
+- [Идентификация · Пароли и MFA](../../../identity/modules/02-passwords-and-mfa/overview.ru.md)

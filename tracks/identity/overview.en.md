@@ -65,6 +65,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [ASP.NET Core](../aspnet-core/overview.en.md) — authentication and authorization in a web application
 - [Cloud](../cloud/overview.en.md) — access management in Azure
 - [Infrastructure security](../infrastructure-security/overview.en.md) — secrets, mTLS, cluster access
+- [Glossary](glossary.en.md) — short explanations of concepts used in the track
 
 ## Sources
 

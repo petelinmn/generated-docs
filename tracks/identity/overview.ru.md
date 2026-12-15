@@ -65,6 +65,7 @@ updated: 2026-12-15
 - [ASP.NET Core](../aspnet-core/overview.ru.md) — аутентификация и авторизация в веб-приложении
 - [Облака](../cloud/overview.ru.md) — управление доступом в Azure
 - [Безопасность инфраструктуры](../infrastructure-security/overview.ru.md) — секреты, mTLS, доступ к кластеру
+- [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 
 ## Источники
 

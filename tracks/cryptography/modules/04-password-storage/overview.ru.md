@@ -78,3 +78,4 @@ rejected
 - Дальше: [05 · Асимметричная криптография](../05-asymmetric-encryption/overview.ru.md)
 - Аутентификация в приложениях: [архитектура безопасности](../../../system-design/modules/15-security-architecture/overview.ru.md), [безопасность JavaScript](../../../javascript/modules/20-security/overview.ru.md)
 - [Безопасность интерфейса на Blazor](../../../blazor/modules/18-security/overview.ru.md)
+- [Идентификация · Пароли и многофакторная аутентификация](../../../identity/modules/02-passwords-and-mfa/overview.ru.md)

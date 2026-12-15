@@ -68,3 +68,4 @@ Origin сравнивают целиком, а не по началу строк
 - В браузере: [безопасность JavaScript](../../../javascript/modules/20-security/overview.ru.md), [fetch и DOM](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - Следующий шаг: [05 · Контроль доступа](../05-access-control/overview.ru.md)
 - ASP.NET Core: [Аутентификация](../../../aspnet-core/modules/09-authentication/overview.ru.md)
+- [Идентификация · Сессии и cookie](../../../identity/modules/03-sessions-and-cookies/overview.ru.md)
