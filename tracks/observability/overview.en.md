@@ -20,6 +20,8 @@ updated: 2026-12-14
 
 Observability is the ability to understand what happens inside a system from the data it emits. The main kinds of data are metrics, logs and traces. A typical open stack: Prometheus collects metrics, Loki stores logs, Tempo stores traces, Grafana displays all of it, and OpenTelemetry gives one way to instrument applications.
 
+Unfamiliar terms are explained in the [glossary](glossary.en.md): the site highlights them, and a click opens the hint.
+
 ## Environment
 
 | What | Tool |
