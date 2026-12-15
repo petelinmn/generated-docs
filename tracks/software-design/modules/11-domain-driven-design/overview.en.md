@@ -111,3 +111,4 @@ All examples were run on C# (.NET 11) and Python 3.15. Details are in the [basic
 - Next: [12 · Anti-patterns](../12-anti-patterns/overview.en.md)
 - In system design: [Event sourcing and CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md), [Architecture styles](../../../system-design/modules/11-architecture-styles/overview.en.md)
 - In C#: [Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
+- In EF Core: [Patterns and architecture](../../../entity-framework-core/modules/17-patterns-and-architecture/overview.en.md) — DDD aggregates and EF Core

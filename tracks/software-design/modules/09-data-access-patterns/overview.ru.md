@@ -131,3 +131,4 @@ no product 9
 - В C#: [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md), [Внедрение зависимостей](../../../csharp/modules/13-di-config-logging/overview.ru.md)
 - В базах данных: [PostgreSQL](../../../postgresql/overview.ru.md)
 - [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)
+- В EF Core: [Паттерны и архитектура](../../../entity-framework-core/modules/17-patterns-and-architecture/overview.ru.md) — репозиторий, агрегаты и CQRS поверх EF Core

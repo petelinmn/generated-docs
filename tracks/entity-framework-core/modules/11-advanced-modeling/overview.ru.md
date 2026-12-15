@@ -64,4 +64,5 @@ modelBuilder.Entity<Client>(b =>
 - Дальше: [12 · Сырой SQL](../12-raw-sql/overview.ru.md)
 - Предыдущий модуль: [Транзакции](../10-transactions/overview.ru.md)
 - [Основы моделирования](../02-modeling-basics/overview.ru.md)
+- [Перехватчики и аудит](../16-interceptors-and-auditing/overview.ru.md): мягкое удаление и арендаторы через перехватчики
 - [Словарь трека](../../glossary.ru.md)

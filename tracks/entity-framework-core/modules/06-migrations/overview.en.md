@@ -67,4 +67,5 @@ context.Database.Migrate();   // applies everything that is pending
 - Previous module: [Relationships](../05-relationships/overview.en.md)
 - [C# · EF Core](../../../csharp/modules/15-ef-core/overview.en.md) — the short version of the topic
 - [SQL](../../../sql/overview.en.md) — the DDL that migrations generate
+- [Migrations in production](../18-migrations-in-production/overview.en.md): expand/contract, bundles, scripts
 - [Track glossary](../../glossary.en.md)

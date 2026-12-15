@@ -64,4 +64,5 @@ tx.Commit();   // both steps or neither
 - Previous module: [Concurrency](../09-concurrency/overview.en.md)
 - [PostgreSQL — transactions and isolation](../../../postgresql/overview.en.md)
 - [Microsoft SQL Server — transactions and isolation](../../../mssql/overview.en.md)
+- [Patterns and architecture](../17-patterns-and-architecture/overview.en.md): Unit of Work, repository, events after the commit
 - [Track glossary](../../glossary.en.md)

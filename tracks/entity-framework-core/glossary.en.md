@@ -346,3 +346,75 @@ A description of entity types, properties, keys and relationships that EF Core b
 <!-- match: snapshot, snapshots, `DetectChanges` -->
 
 A copy of the entity values at load time; `DetectChanges` compares the current values with it. [More](modules/15-internals/expert.en.md)
+
+## Interceptor
+
+<!-- match: interceptor, interceptors, `SaveChangesInterceptor`, `DbCommandInterceptor` -->
+
+A class that EF Core calls when saving, executing a command or working with a connection; it can change the operation or cancel it. [More](modules/16-interceptors-and-auditing/basics.en.md)
+
+## Soft delete
+
+<!-- match: soft delete, soft-delete, soft-deleted, soft deletion -->
+
+Instead of `DELETE` the row is marked with an `IsDeleted` flag, and a global filter hides such rows from queries. [More](modules/16-interceptors-and-auditing/basics.en.md)
+
+## Multitenancy
+
+<!-- match: multitenancy, multi-tenancy, tenant, tenants -->
+
+One database serves several customers (tenants); every row has a `TenantId`, and a filter shows only the current tenant's rows. [More](modules/16-interceptors-and-auditing/advanced.en.md)
+
+## Aggregate
+
+<!-- match: aggregate, aggregates, aggregate root -->
+
+A group of domain objects that changes as a whole through its root and holds its own invariants. [More](modules/17-patterns-and-architecture/basics.en.md)
+
+## Repository
+
+<!-- match: repository, repositories -->
+
+An object that hides storage: loads and saves aggregates with methods in the language of the domain. In EF Core `DbSet` already plays this role. [More](modules/17-patterns-and-architecture/basics.en.md)
+
+## Specification
+
+<!-- match: specification, specifications -->
+
+A named query condition as an object: reusable, combinable and testable on its own. [More](modules/17-patterns-and-architecture/advanced.en.md)
+
+## CQRS
+
+<!-- match: CQRS -->
+
+Separating the write path (commands, aggregates) from the read path (queries, projections). In the simple form — one database, different ways to access it. [More](modules/17-patterns-and-architecture/advanced.en.md)
+
+## Domain event
+
+<!-- match: domain event, domain events -->
+
+A fact that happened in the domain (`CartCheckedOut`); the aggregate collects it, and the receiver gets it after the commit. [More](modules/17-patterns-and-architecture/advanced.en.md)
+
+## Dapper
+
+<!-- match: Dapper -->
+
+A lightweight library for raw SQL: maps result rows to objects; works on the same connection as EF Core. [More](modules/17-patterns-and-architecture/advanced.en.md)
+
+## Expand/contract
+
+<!-- match: expand/contract, expand and contract, expand-contract -->
+
+A change scheme without downtime: first add the new thing and stay compatible with the old code (expand), later remove the old thing (contract). [More](modules/18-migrations-in-production/advanced.en.md)
+
+## Migration bundle
+
+<!-- match: migration bundle, migration bundles, bundle, `efbundle` -->
+
+An executable built with `dotnet ef migrations bundle`: it applies the migrations to the database by itself, given a connection string. [More](modules/18-migrations-in-production/basics.en.md)
+
+## Idempotent script
+
+<!-- match: idempotent script, idempotent scripts -->
+
+An SQL migration script that checks `__EFMigrationsHistory` for what is already applied and is safe to run again. [More](modules/18-migrations-in-production/basics.en.md)

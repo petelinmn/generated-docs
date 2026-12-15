@@ -131,3 +131,4 @@ All examples were run on C# (.NET 11) and Python 3.15; the storage everywhere is
 - In C#: [Application architecture](../../../csharp/modules/21-architecture/overview.en.md), [Dependency injection](../../../csharp/modules/13-di-config-logging/overview.en.md)
 - In databases: [PostgreSQL](../../../postgresql/overview.en.md)
 - [Go databases](../../../golang/modules/13-databases/overview.en.md)
+- In EF Core: [Patterns and architecture](../../../entity-framework-core/modules/17-patterns-and-architecture/overview.en.md) — repository, aggregates and CQRS on top of EF Core

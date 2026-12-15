@@ -64,4 +64,5 @@ tx.Commit();   // both steps or neither
 - Предыдущий модуль: [Конкурентный доступ](../09-concurrency/overview.ru.md)
 - [PostgreSQL — транзакции и изоляция](../../../postgresql/overview.ru.md)
 - [Microsoft SQL Server — транзакции и изоляция](../../../mssql/overview.ru.md)
+- [Паттерны и архитектура](../17-patterns-and-architecture/overview.ru.md): Unit of Work, репозиторий, события после фиксации
 - [Словарь трека](../../glossary.ru.md)

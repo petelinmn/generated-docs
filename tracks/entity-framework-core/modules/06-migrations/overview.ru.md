@@ -67,4 +67,5 @@ context.Database.Migrate();   // applies everything that is pending
 - Предыдущий модуль: [Связи между сущностями](../05-relationships/overview.ru.md)
 - [C# · EF Core](../../../csharp/modules/15-ef-core/overview.ru.md) — краткая версия темы
 - [SQL](../../../sql/overview.ru.md) — DDL, который генерируют миграции
+- [Миграции в production](../18-migrations-in-production/overview.ru.md): expand/contract, бандлы, скрипты
 - [Словарь трека](../../glossary.ru.md)

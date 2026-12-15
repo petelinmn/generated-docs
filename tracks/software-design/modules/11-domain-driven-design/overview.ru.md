@@ -111,3 +111,4 @@ different customers: True
 - Дальше: [12 · Антипаттерны](../12-anti-patterns/overview.ru.md)
 - В проектировании систем: [Event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md), [Стили архитектуры](../../../system-design/modules/11-architecture-styles/overview.ru.md)
 - В C#: [Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
+- В EF Core: [Паттерны и архитектура](../../../entity-framework-core/modules/17-patterns-and-architecture/overview.ru.md) — агрегаты DDD и EF Core

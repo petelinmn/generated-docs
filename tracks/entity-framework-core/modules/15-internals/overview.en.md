@@ -59,5 +59,6 @@ Console.WriteLine(expression.Body);   // (p.Stock > 5) — a tree you can read, 
 ## Related materials
 
 - Previous module: [Testing EF Core code](../14-testing/overview.en.md)
+- Next module: [Interceptors and auditing](../16-interceptors-and-auditing/overview.en.md)
 - [LINQ in C#](../../../csharp/modules/07-linq/overview.en.md)
 - [Track glossary](../../glossary.en.md)

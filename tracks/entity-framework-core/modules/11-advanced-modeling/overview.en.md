@@ -64,4 +64,5 @@ modelBuilder.Entity<Client>(b =>
 - Next: [12 · Raw SQL](../12-raw-sql/overview.en.md)
 - Previous module: [Transactions](../10-transactions/overview.en.md)
 - [Modeling basics](../02-modeling-basics/overview.en.md)
+- [Interceptors and auditing](../16-interceptors-and-auditing/overview.en.md): soft delete and tenants through interceptors
 - [Track glossary](../../glossary.en.md)
