@@ -334,3 +334,15 @@ The .NET time abstraction: a service accepts it and a test supplies a fixed cloc
 <!-- match: Testcontainers -->
 
 A library that starts a Docker container with the production database for the duration of a test. [More](modules/14-testing/expert.en.md)
+
+## EF Core model
+
+<!-- match: EF Core model, `IModel`, `context.Model`, model metadata -->
+
+A description of entity types, properties, keys and relationships that EF Core builds once per context type. [More](modules/15-internals/advanced.en.md)
+
+## Snapshot
+
+<!-- match: snapshot, snapshots, `DetectChanges` -->
+
+A copy of the entity values at load time; `DetectChanges` compares the current values with it. [More](modules/15-internals/expert.en.md)

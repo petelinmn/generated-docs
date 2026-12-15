@@ -61,6 +61,7 @@ context.Database.EnsureCreated();
 
 ## Связанные материалы
 
+- Дальше: [15 · Внутреннее устройство](../15-internals/overview.ru.md)
 - Предыдущий модуль: [Производительность](../13-performance/overview.ru.md)
 - [Тестирование](../../../testing/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

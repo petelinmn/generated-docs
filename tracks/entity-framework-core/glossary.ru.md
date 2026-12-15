@@ -334,3 +334,15 @@ updated: 2026-12-15
 <!-- match: Testcontainers -->
 
 Библиотека, поднимающая Docker-контейнер с боевой СУБД на время теста. [Подробнее](modules/14-testing/expert.ru.md)
+
+## Модель EF Core
+
+<!-- match: модель EF Core, `IModel`, `context.Model`, метаданные модели -->
+
+Описание типов сущностей, свойств, ключей и связей, которое EF Core строит один раз на тип контекста. [Подробнее](modules/15-internals/advanced.ru.md)
+
+## Снимок (snapshot)
+
+<!-- match: снимок, снимка, снимки, snapshot, `DetectChanges` -->
+
+Копия значений сущности при загрузке; `DetectChanges` сравнивает с ней текущие значения. [Подробнее](modules/15-internals/expert.ru.md)

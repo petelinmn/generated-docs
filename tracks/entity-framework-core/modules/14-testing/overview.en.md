@@ -61,6 +61,7 @@ context.Database.EnsureCreated();
 
 ## Related materials
 
+- Next: [15 · Internals](../15-internals/overview.en.md)
 - Previous module: [Performance](../13-performance/overview.en.md)
 - [Testing](../../../testing/overview.en.md)
 - [Track glossary](../../glossary.en.md)
