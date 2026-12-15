@@ -23,7 +23,7 @@
 - `level N` (или «уровень N») означает все уровни от 1 до N. Например, `/learn python 14 level 2` создаёт overview, базовую и продвинутую теорию.
 - Можно перечислить уровни явно: `levels 1,4` — только базовая теория и самопроверка. Уровень 6 требует уровня 5: тестам нужен код.
 - Уровень не указан → берётся `default_level` из front matter overview трека. Если его нет — уровень 4.
-- Текущие значения по умолчанию: `csharp` — 6 (основная специализация, нужна исчерпывающая информация с тестами), `system-design` — 6, `blazor` — 6; `software-design` — 4 (код в md, без `code/`); остальные треки — 4.
+- Текущие значения по умолчанию: `csharp` — 6 (основная специализация, нужна исчерпывающая информация с тестами), `system-design` — 6, `blazor` — 6, `entity-framework-core` — 6; `software-design` — 4 (код в md, без `code/`); остальные треки — 4.
 
 **Повышение уровня**
 
@@ -143,6 +143,7 @@ code/
 | rxjs | `package.json` (`"type": "module"`), `tsconfig.json`, `examples/exNN-name.ts`, `solutions/`, `tests/*.test.ts`; уровни 1–4 без `code/` | vitest; операторы со временем — `TestScheduler` | `npm test` (`vitest run`); типы — `npx tsc --noEmit` |
 | angular | проект Angular CLI в `code/`: примеры в `src/app/examples/`, решения в `src/app/solutions/`, тесты `*.spec.ts` рядом; уровни 1–4 без `code/` | Vitest через `ng test` | `npm test` |
 | blazor | как csharp: `Code.slnx`, `Examples/` и `Solutions/` (Razor class libraries, `FrameworkReference Microsoft.AspNetCore.App`), `Tests/`, `global.json` | xUnit v3 + bUnit | `dotnet test` |
+| entity-framework-core | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; провайдер SQLite in-memory; серверные СУБД — контейнеры, тесты с ними пропускаются без Docker | xUnit v3 | `dotnet test` |
 | aspnet-core | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; примеры в md — однофайловые веб-приложения (`#:sdk Microsoft.NET.Sdk.Web`, `dotnet run app.cs`); уровни 1–4 без `code/` | xUnit v3 + `WebApplicationFactory` (`Microsoft.AspNetCore.Mvc.Testing`) | `dotnet test` |
 | kubernetes | `examples/NN-name.{yaml,sh}` или папки `examples/NN-name/` (Dockerfile и исходники), `solutions/`, `tests/{examples,solutions}.bats` + `tests/helpers.bash`; кластер kind `learn` через `--context kind-learn`, ресурсы в namespace `learn-NN`; скрипты работают и в Git Bash на Windows (`MSYS_NO_PATHCONV=1`) | bats: kubeconform + проверка в kind; без Docker/кластера/инструмента тест пропускается; долгие тесты — только с `LEARN_SLOW=1` | `bats tests` |
 | docker | `examples/NN-name/` (Dockerfile, `compose.yaml`, исходники); контейнеры и образы с префиксом `learn-`/`learn/`, свободные порты | bats: сборка образа и проверка запуска; hadolint для Dockerfile; тесты с живым Docker пропускаются без доступного демона | `bats tests` |

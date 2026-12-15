@@ -25,6 +25,7 @@
 | [ASP.NET Core](tracks/aspnet-core/overview.ru.md) | хостинг, middleware, маршрутизация, Minimal API и MVC, аутентификация, кэширование, Kestrel, развёртывание |
 | [Blazor](tracks/blazor/overview.ru.md) | компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность |
 | [Unity](tracks/unity/overview.ru.md) | редактор, компоненты и скрипты на C#, физика, интерфейс, рендеринг, производительность, DOTS, сборка |
+| [Entity Framework Core](tracks/entity-framework-core/overview.ru.md) | DbContext, моделирование, LINQ-запросы, связи, миграции, отслеживание изменений, конкурентность, производительность, тесты |
 
 ### Языки
 
@@ -55,6 +56,10 @@
 | [RabbitMQ](tracks/rabbitmq/overview.ru.md) | модель AMQP, обменники и очереди, надёжность, кворумные очереди, кластер, безопасность |
 | [Kafka](tracks/kafka/overview.ru.md) | журнал, темы и партиции, группы потребителей, семантика доставки, репликация, Kafka Connect |
 | [ClickHouse](tracks/clickhouse/overview.ru.md) | колоночная аналитика, типы, MergeTree и первичный ключ, материализованные представления, репликация |
+| [SQL](tracks/sql/overview.ru.md) | SELECT и соединения, агрегация, оконные функции, CTE, индексы и планы, транзакции, проектирование схемы, диалекты |
+| [Устройство баз данных](tracks/databases-internals/overview.ru.md) | страницы и буферный пул, B-деревья и LSM, WAL, MVCC, блокировки, оптимизатор, репликация, шардирование |
+| [gRPC и Protocol Buffers](tracks/grpc-and-protobuf/overview.ru.md) | Protocol Buffers, унарные вызовы и стриминг, ошибки и дедлайны, эволюция схемы, перехватчики, безопасность, балансировка, производительность |
+| [MongoDB](tracks/mongodb/overview.ru.md) | документная модель, CRUD, моделирование данных, индексы, aggregation pipeline, транзакции, репликация, шардирование, change streams |
 
 ### Инфраструктура и DevOps
 
@@ -74,6 +79,8 @@
 |---|---|
 | [Проектирование ПО](tracks/software-design/overview.ru.md) | SOLID, базовые принципы, паттерны GoF, внедрение зависимостей, рефакторинг, архитектурные шаблоны; примеры на C# и Python |
 | [Архитектура и system design](tracks/system-design/overview.ru.md) | требования и оценки, масштабирование, кэширование, согласованность, надёжность; примеры на .NET |
+| [Распределённые системы](tracks/distributed-systems/overview.ru.md) | сбои и время, модели согласованности, CAP, консенсус (Raft, Paxos), репликация, транзакции, CRDT, тестирование |
+| [Тестирование](tracks/testing/overview.ru.md) | виды тестов, юнит-тесты, тестовые дублёры, TDD, интеграционные и контрактные тесты, property-based, мутационное, E2E, нагрузка, стратегия |
 
 ### Безопасность
 
@@ -81,6 +88,8 @@
 |---|---|
 | [Криптография](tracks/cryptography/overview.ru.md) | хеши и MAC, симметричное и асимметричное шифрование, подписи, PKI и TLS, управление ключами |
 | [Безопасность приложений](tracks/application-security/overview.ru.md) | модель угроз, инъекции, XSS, контроль доступа, SSRF, цепочка поставок, безопасная разработка |
+| [Идентичность: аутентификация и авторизация](tracks/identity/overview.ru.md) | сессии и токены, JWT, модели авторизации, OAuth 2.0, OpenID Connect, SSO, провайдеры идентичности, атаки и защита |
+| [Безопасность инфраструктуры](tracks/infrastructure-security/overview.ru.md) | укрепление хостов, сети, секреты, контейнеры и Kubernetes, облако, IaC, уязвимости, обнаружение и реагирование на инциденты |
 
 ### ИИ
 

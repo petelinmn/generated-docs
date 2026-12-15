@@ -1454,3 +1454,243 @@
 - [ ] 16-multiplayer
 - [ ] 17-build-and-ci
 - [ ] 18-coreclr-migration
+
+## entity-framework-core
+
+### Часть 1. Основы
+
+- [ ] 01-orm-and-dbcontext
+- [ ] 02-modeling-basics
+- [ ] 03-querying-with-linq
+- [ ] 04-saving-data
+- [ ] 05-relationships
+- [ ] 06-migrations
+
+### Часть 2. Продвинутые темы
+
+- [ ] 07-loading-related-data
+- [ ] 08-change-tracking
+- [ ] 09-concurrency
+- [ ] 10-transactions
+- [ ] 11-advanced-modeling
+- [ ] 12-raw-sql
+- [ ] 13-performance
+
+### Часть 3. Темы для опытных
+
+- [ ] 14-testing
+- [ ] 15-internals
+- [ ] 16-interceptors-and-auditing
+- [ ] 17-patterns-and-architecture
+- [ ] 18-migrations-in-production
+
+## identity
+
+### Часть 1. Основы
+
+- [ ] 01-authn-vs-authz
+- [ ] 02-passwords-and-mfa
+- [ ] 03-sessions-and-cookies
+- [ ] 04-tokens-and-jwt
+- [ ] 05-authorization-models
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-oauth2
+- [ ] 07-openid-connect
+- [ ] 08-identity-providers
+- [ ] 09-sso-and-federation
+- [ ] 10-service-authentication
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-implementation-in-dotnet
+- [ ] 12-implementation-in-python
+- [ ] 13-oauth-attacks-and-defences
+- [ ] 14-zero-trust-and-authz-at-scale
+- [ ] 15-identity-lifecycle
+
+## infrastructure-security
+
+### Часть 1. Основы
+
+- [ ] 01-fundamentals
+- [ ] 02-host-hardening
+- [ ] 03-network-security
+- [ ] 04-secrets-management
+- [ ] 05-container-security
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-kubernetes-security
+- [ ] 07-cloud-security
+- [ ] 08-iac-security
+- [ ] 09-supply-chain-and-artifacts
+- [ ] 10-vulnerability-management
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-detection-and-monitoring
+- [ ] 12-incident-response
+- [ ] 13-pki-operations
+- [ ] 14-compliance
+
+## sql
+
+### Часть 1. Основы
+
+- [ ] 01-relational-model
+- [ ] 02-select
+- [ ] 03-joins
+- [ ] 04-aggregation
+- [ ] 05-data-modification
+- [ ] 06-ddl-and-constraints
+
+### Часть 2. Продвинутые темы
+
+- [ ] 07-subqueries-and-cte
+- [ ] 08-window-functions
+- [ ] 09-set-operations-and-conditionals
+- [ ] 10-indexes
+- [ ] 11-query-plans
+- [ ] 12-transactions-and-isolation
+
+### Часть 3. Темы для опытных
+
+- [ ] 13-schema-design
+- [ ] 14-advanced-queries
+- [ ] 15-dialects
+- [ ] 16-sql-in-applications
+
+## databases-internals
+
+### Часть 1. Основы
+
+- [ ] 01-storage-and-pages
+- [ ] 02-btree
+- [ ] 03-lsm
+- [ ] 04-wal-and-recovery
+- [ ] 05-query-execution
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-transactions-and-acid
+- [ ] 07-mvcc
+- [ ] 08-locking-and-isolation
+- [ ] 09-joins-and-optimizer
+- [ ] 10-columnar-storage
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-replication
+- [ ] 12-partitioning-and-sharding
+- [ ] 13-distributed-transactions
+- [ ] 14-other-index-structures
+- [ ] 15-toy-database
+
+## distributed-systems
+
+### Часть 1. Основы
+
+- [ ] 01-fundamentals
+- [ ] 02-time-and-ordering
+- [ ] 03-communication
+- [ ] 04-failure-detection
+- [ ] 05-replication-basics
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-consistency-models
+- [ ] 07-cap-and-pacelc
+- [ ] 08-consensus-and-raft
+- [ ] 09-paxos-and-relatives
+- [ ] 10-distributed-transactions
+- [ ] 11-crdt
+
+### Часть 3. Темы для опытных
+
+- [ ] 12-partitioning-and-hashing
+- [ ] 13-dynamo-and-leaderless
+- [ ] 14-spanner-and-newsql
+- [ ] 15-byzantine-faults
+- [ ] 16-testing-distributed-systems
+
+## testing
+
+### Часть 1. Основы
+
+- [ ] 01-testing-basics
+- [ ] 02-unit-tests
+- [ ] 03-test-doubles
+- [ ] 04-tdd
+- [ ] 05-test-design
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-integration-tests
+- [ ] 07-contract-and-api-tests
+- [ ] 08-property-based-testing
+- [ ] 09-mutation-testing
+- [ ] 10-flaky-and-deterministic-tests
+- [ ] 11-test-organisation
+
+### Часть 3. Темы для опытных
+
+- [ ] 12-e2e-and-ui-tests
+- [ ] 13-load-testing
+- [ ] 14-testing-in-production
+- [ ] 15-testing-strategy
+- [ ] 16-testing-legacy-code
+
+## grpc-and-protobuf
+
+### Часть 1. Основы
+
+- [ ] 01-rpc-and-grpc-intro
+- [ ] 02-protobuf-basics
+- [ ] 03-first-service
+- [ ] 04-streaming
+- [ ] 05-errors-and-deadlines
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-schema-evolution
+- [ ] 07-metadata-and-interceptors
+- [ ] 08-security
+- [ ] 09-retries-and-resilience
+- [ ] 10-load-balancing-and-proxies
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-wire-format
+- [ ] 12-performance
+- [ ] 13-testing-and-tooling
+- [ ] 14-api-design
+- [ ] 15-alternatives
+
+## mongodb
+
+### Часть 1. Основы
+
+- [ ] 01-document-model
+- [ ] 02-crud
+- [ ] 03-querying
+- [ ] 04-data-modeling
+- [ ] 05-indexes
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-aggregation
+- [ ] 07-query-plans
+- [ ] 08-transactions-and-consistency
+- [ ] 09-replication
+- [ ] 10-schema-validation
+- [ ] 11-change-streams
+
+### Часть 3. Темы для опытных
+
+- [ ] 12-sharding
+- [ ] 13-storage-engine
+- [ ] 14-security-and-operations
+- [ ] 15-search-and-time-series
+- [ ] 16-mongodb-in-applications
