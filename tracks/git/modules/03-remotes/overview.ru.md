@@ -78,3 +78,4 @@ $ git branch -vv
 - Доступ по SSH: [Linux: SSH](../../../linux/modules/12-ssh/overview.ru.md)
 - Работа с GitHub из терминала: [gh](../../../cicd/tools/gh/overview.ru.md)
 - Отмена опубликованного: [04 · Отмена изменений](../04-undoing-changes/overview.ru.md)
+- Rebase и force push: [06 · Rebase](../06-rebase/overview.ru.md)

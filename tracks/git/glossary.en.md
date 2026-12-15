@@ -94,3 +94,9 @@ A command that shows, for each line of a file, the last commit and author that c
 <!-- match: pickaxe -->
 
 Searching commits by content change: `git log -S` (occurrences of a string) and `-G` (regex over changed lines). [Details](modules/05-exploring-history/advanced.en.md)
+
+## Rebase
+
+<!-- match: rebase, git rebase -->
+
+Replaying a branch's commits on top of another base: copies with new hashes and a linear history are created. [Details](modules/06-rebase/basics.en.md)

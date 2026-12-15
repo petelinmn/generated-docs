@@ -94,3 +94,9 @@ updated: 2026-12-15
 <!-- match: pickaxe, кирка -->
 
 Поиск коммитов по изменению содержимого: `git log -S` (число вхождений строки) и `-G` (regex по изменённым строкам). [Подробнее](modules/05-exploring-history/advanced.ru.md)
+
+## Rebase
+
+<!-- match: rebase, git rebase -->
+
+Перенос коммитов ветки поверх другой основы: создаются копии с новыми хешами и линейной историей. [Подробнее](modules/06-rebase/basics.ru.md)

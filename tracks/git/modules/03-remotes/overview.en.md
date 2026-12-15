@@ -78,3 +78,4 @@ $ git branch -vv
 - Access over SSH: [Linux: SSH](../../../linux/modules/12-ssh/overview.en.md)
 - GitHub from the terminal: [gh](../../../cicd/tools/gh/overview.en.md)
 - Undoing published work: [04 · Undoing changes](../04-undoing-changes/overview.en.md)
+- Rebase and force push: [06 · Rebase](../06-rebase/overview.en.md)

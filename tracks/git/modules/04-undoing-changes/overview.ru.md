@@ -80,3 +80,4 @@ $ git status -s
 - Раньше: [01 · Основы Git](../01-basics/overview.ru.md), [03 · Удалённые репозитории](../03-remotes/overview.ru.md)
 - Слияния и их отмена: [02 · Ветки и слияния](../02-branching-and-merging/overview.ru.md)
 - Найти, что отменять: [05 · Изучение истории](../05-exploring-history/overview.ru.md)
+- Править локальную историю: [06 · Rebase](../06-rebase/overview.ru.md)
