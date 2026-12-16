@@ -21,28 +21,16 @@
 
 | Трек | О чём |
 |---|---|
-| [C#](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность |
-| [ASP.NET Core](tracks/aspnet-core/overview.ru.md) | хостинг, middleware, маршрутизация, Minimal API и MVC, аутентификация, кэширование, Kestrel, развёртывание |
-| [Blazor](tracks/blazor/overview.ru.md) | компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность |
-| [Unity](tracks/unity/overview.ru.md) | редактор, компоненты и скрипты на C#, физика, интерфейс, рендеринг, производительность, DOTS, сборка |
-| [Entity Framework Core](tracks/entity-framework-core/overview.ru.md) | DbContext, моделирование, LINQ-запросы, связи, миграции, отслеживание изменений, конкурентность, производительность, тесты |
+| [C#](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность<br>↳ [ASP.NET Core](tracks/aspnet-core/overview.ru.md): хостинг, middleware, маршрутизация, Minimal API и MVC, аутентификация, кэширование, Kestrel, развёртывание<br>↳ [Entity Framework Core](tracks/entity-framework-core/overview.ru.md): DbContext, моделирование, LINQ-запросы, связи, миграции, отслеживание изменений, конкурентность, производительность, тесты<br>↳ [Blazor](tracks/blazor/overview.ru.md): компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность<br>↳ [Unity](tracks/unity/overview.ru.md): редактор, компоненты и скрипты на C#, физика, интерфейс, рендеринг, производительность, DOTS, сборка |
 
 ### Языки
 
 | Трек | О чём |
 |---|---|
 | [Python](tracks/python/overview.ru.md) | язык, типизация, asyncio, pytest, FastAPI, работа с данными |
-| [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер<br>↳ [TypeScript](tracks/typescript/overview.ru.md): система типов, дженерики, условные типы, конфигурация, vitest |
+| [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер<br>↳ [TypeScript](tracks/typescript/overview.ru.md): система типов, дженерики, условные типы, конфигурация, vitest<br>↳ [React](tracks/react/overview.ru.md): компоненты, JSX, состояние, хуки, производительность, тестирование<br>↳ [RxJS](tracks/rxjs/overview.ru.md): потоки и подписки, операторы, комбинирование, Subject, ошибки, тестирование<br>↳ [Angular](tracks/angular/overview.ru.md): компоненты, сигналы, DI, маршрутизация, формы, HTTP, SSR, производительность |
 | [Go](tracks/golang/overview.ru.md) | типы и интерфейсы, ошибки, горутины и каналы, HTTP-сервисы, память и профилирование |
 | [Rust](tracks/rust/overview.ru.md) | владение и заимствование, трейты, ошибки, многопоточность и async, unsafe, производительность |
-
-### Фронтенд
-
-| Трек | О чём |
-|---|---|
-| [React](tracks/react/overview.ru.md) | компоненты, JSX, состояние, хуки, производительность, тестирование |
-| [RxJS](tracks/rxjs/overview.ru.md) | потоки и подписки, операторы, комбинирование, Subject, ошибки, тестирование |
-| [Angular](tracks/angular/overview.ru.md) | компоненты, сигналы, DI, маршрутизация, формы, HTTP, SSR, производительность |
 
 ### Реляционные базы данных
 

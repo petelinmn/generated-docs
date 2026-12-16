@@ -4,8 +4,7 @@ import type { Lang } from './sidebar.mts'
 export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = [
   { title: { ru: 'Computer Science', en: 'Computer Science' }, tracks: ['algorithms', 'computer-architecture', 'operating-systems', 'networks', 'theory-of-computation', 'compilers'] },
   { title: { ru: '.NET', en: '.NET' }, tracks: ['csharp', 'aspnet-core', 'entity-framework-core', 'blazor', 'unity'] },
-  { title: { ru: 'Языки', en: 'Languages' }, tracks: ['python', 'javascript', 'typescript', 'golang', 'rust'] },
-  { title: { ru: 'Фронтенд', en: 'Frontend' }, tracks: ['react', 'rxjs', 'angular'] },
+  { title: { ru: 'Языки', en: 'Languages' }, tracks: ['python', 'javascript', 'typescript', 'react', 'rxjs', 'angular', 'golang', 'rust'] },
   { title: { ru: 'Реляционные базы данных', en: 'Relational databases' }, tracks: ['sql', 'postgresql', 'mssql', 'oracle', 'plsql', 'databases-internals'] },
   { title: { ru: 'NoSQL и аналитика', en: 'NoSQL and analytics' }, tracks: ['mongodb', 'redis', 'opensearch', 'clickhouse'] },
   { title: { ru: 'Сообщения и API', en: 'Messaging and APIs' }, tracks: ['kafka', 'rabbitmq', 'grpc-and-protobuf'] },
@@ -16,7 +15,12 @@ export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = 
 ]
 
 // A child track is shown inside its parent track: keep it right after the parent in its group.
-export const parentTrack: Record<string, string> = { plsql: 'oracle', typescript: 'javascript', claude: 'llm' }
+export const parentTrack: Record<string, string> = {
+  'aspnet-core': 'csharp', 'entity-framework-core': 'csharp', blazor: 'csharp', unity: 'csharp',
+  typescript: 'javascript', react: 'javascript', rxjs: 'javascript', angular: 'javascript',
+  plsql: 'oracle',
+  claude: 'llm',
+}
 
 // Groups that are a technology of their own: their name is shown before the track name in the header.
 const umbrellaGroups = ['.NET']
