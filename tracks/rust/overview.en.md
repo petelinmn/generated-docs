@@ -70,6 +70,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [19 · Performance and memory](modules/19-performance-and-memory/overview.en.md) — type layout, allocations, build profiles, measuring
 - [20 · Design and idioms](modules/20-design-and-idioms/overview.en.md) — crate APIs, builders, conversions, SemVer, common mistakes
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Related tracks
 
 - [Go](../golang/overview.en.md) — the other choice: a garbage collector and a simple language
