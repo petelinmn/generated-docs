@@ -103,17 +103,9 @@ SELECT name FROM v$pdbs ORDER BY con_id;
 ```
 
 ```text
-ALTER PLUGGABLE DATABASE learnmoved CLOSE IMMEDIATE
-*
-ERROR at line 1:
-ORA-65011: Pluggable database LEARNMOVED does not exist.
-Help: https://docs.oracle.com/error-help/db/ora-65011/
+Pluggable database altered.
 
-DROP PLUGGABLE DATABASE learnmoved INCLUDING DATAFILES
-*
-ERROR at line 1:
-ORA-65011: Pluggable database LEARNMOVED does not exist.
-Help: https://docs.oracle.com/error-help/db/ora-65011/
+Pluggable database dropped.
 
 Pluggable database altered.
 
@@ -123,7 +115,6 @@ NAME
 ---------------------------------------------
 PDB$SEED
 FREEPDB1
-LEARNCLONE
 ```
 
 ## Справочник
