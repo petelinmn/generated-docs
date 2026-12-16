@@ -1,0 +1,139 @@
+---
+title: "Multitenant and upgrades: advanced theory"
+lang: en
+track: oracle
+kind: module
+doc: advanced
+slug: 15-multitenant-and-upgrades
+part: 3
+tags: [oracle, multitenant, cdb, pdb, upgrade, patching, release-update]
+versions: "Oracle AI Database 26ai Free 23.26"
+status: draft
+updated: 2026-12-16
+---
+
+# Multitenant and upgrades: advanced theory
+
+🌐 [Русский](advanced.ru.md) · **English**
+
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+The new PDB from the basics:
+
+```sql
+CREATE PLUGGABLE DATABASE learnpdb ADMIN USER pdbadmin IDENTIFIED BY <password>
+  FILE_NAME_CONVERT = ('pdbseed', 'learnpdb');
+ALTER PLUGGABLE DATABASE learnpdb OPEN;
+SELECT name, open_mode FROM v$pdbs WHERE name = 'LEARNPDB';
+```
+
+```sql
+ALTER SESSION SET CONTAINER = learnpdb;
+CREATE TABLESPACE users DATAFILE '/opt/oracle/oradata/FREE/learnpdb/users01.dbf' SIZE 20M;
+CREATE USER app IDENTIFIED BY <password> DEFAULT TABLESPACE users QUOTA UNLIMITED ON users;
+CREATE TABLE app.t AS SELECT level AS id FROM dual CONNECT BY level <= 100;
+SELECT COUNT(*) AS rows_in_pdb FROM app.t;
+```
+
+## Cloning
+
+```sql
+CREATE PLUGGABLE DATABASE learnclone FROM learnpdb
+  FILE_NAME_CONVERT = ('learnpdb', 'learnclone');
+ALTER PLUGGABLE DATABASE learnclone OPEN;
+ALTER SESSION SET CONTAINER = learnclone;
+SELECT COUNT(*) AS rows_in_clone FROM app.t;
+ALTER SESSION SET CONTAINER = CDB$ROOT;
+```
+
+```text
+Pluggable database created.
+
+Pluggable database altered.
+
+Session altered.
+
+ROWS_IN_CLONE
+-------------
+          100
+
+Session altered.
+```
+
+A clone is a full copy with data: handy for tests.
+
+## Moving
+
+```sql
+ALTER PLUGGABLE DATABASE learnclone CLOSE IMMEDIATE;
+ALTER PLUGGABLE DATABASE learnclone UNPLUG INTO '/tmp/learnclone.xml';
+DROP PLUGGABLE DATABASE learnclone KEEP DATAFILES;
+SELECT COUNT(*) AS plugged FROM v$pdbs WHERE name = 'LEARNCLONE';
+CREATE PLUGGABLE DATABASE learnmoved USING '/tmp/learnclone.xml' NOCOPY TEMPFILE REUSE;
+ALTER PLUGGABLE DATABASE learnmoved OPEN;
+SELECT name, open_mode FROM v$pdbs WHERE name = 'LEARNMOVED';
+```
+
+```text
+Pluggable database altered.
+
+Pluggable database altered.
+
+Pluggable database dropped.
+
+   PLUGGED
+----------
+         0
+
+Pluggable database created.
+
+Pluggable database altered.
+
+NAME                                          OPEN_MODE
+--------------------------------------------- ------------
+LEARNMOVED                                    READ WRITE
+```
+
+`UNPLUG` writes the description of a PDB into XML, the data files stay; `CREATE … USING` plugs them into this or another CDB. This is also how PDBs are moved and upgraded.
+
+## Common and local users
+
+```sql
+CREATE USER c##monitor IDENTIFIED BY <password> CONTAINER = ALL;
+ALTER SESSION SET CONTAINER = learnpdb;
+SELECT username, common FROM dba_users WHERE username IN ('APP', 'C##MONITOR') ORDER BY username;
+ALTER SESSION SET CONTAINER = CDB$ROOT;
+DROP USER c##monitor;
+```
+
+```text
+User created.
+
+Session altered.
+
+USERNAME     COM
+------------ ---
+APP          NO
+C##MONITOR   YES
+
+Session altered.
+
+User dropped.
+```
+
+A common user (`c##…`) exists in every container, a local one only in its own.
+
+## Common mistakes
+
+- Not opening a PDB and saving its state (`ALTER PLUGGABLE DATABASE … SAVE STATE`): after a restart it is closed.
+- Cloning production personal data into test without masking.
+
+## Related materials
+
+- [Basics](basics.en.md)
+- [Expert](expert.en.md)
+
+## Sources
+
+- [Multitenant Administrator's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/multi/index.html)
+- [Database Upgrade Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/index.html)
