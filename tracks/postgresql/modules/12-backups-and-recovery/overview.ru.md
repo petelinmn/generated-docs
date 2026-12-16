@@ -62,3 +62,4 @@ pg_restore -U postgres -d restored /tmp/shop.dump
 - [pg_dump](../../tools/pg-dump/overview.ru.md)
 - [MSSQL: резервные копии](../../../mssql/modules/12-backups-and-recovery/overview.ru.md)
 - Резервные копии в ClickHouse: [Эксплуатация и безопасность](../../../clickhouse/modules/12-operations-and-security/overview.ru.md)
+- [Oracle: резервное копирование и RMAN](../../../oracle/modules/11-backup-and-rman/overview.ru.md)

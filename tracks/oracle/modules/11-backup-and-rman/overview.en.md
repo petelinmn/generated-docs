@@ -67,6 +67,6 @@ Key     TY LV S Device Type Completion Time     #Pieces #Copies Compressed Tag
 
 - [Previous module: diagnostics](../10-performance-diagnostics/overview.en.md)
 - [Next module: Data Guard](../12-data-guard/overview.en.md)
-- [PostgreSQL: administration](../../../postgresql/overview.en.md)
+- [PostgreSQL: administration](../../../postgresql/modules/12-backups-and-recovery/overview.en.md)
 - [Database internals: WAL and recovery](../../../databases-internals/modules/04-wal-and-recovery/overview.en.md)
 - [Track glossary](../../glossary.en.md)

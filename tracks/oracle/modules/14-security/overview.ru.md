@@ -87,5 +87,5 @@ APP_READ_ROLE
 - [Следующий модуль: multitenant и обновления](../15-multitenant-and-upgrades/overview.ru.md)
 - [PL/SQL: динамический SQL и инъекции](../../../plsql/modules/10-dynamic-sql/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
-- [PostgreSQL: безопасность](../../../postgresql/modules/12-security/overview.ru.md)
+- [PostgreSQL: безопасность](../../../postgresql/modules/13-security/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

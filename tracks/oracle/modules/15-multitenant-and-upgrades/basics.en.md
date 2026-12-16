@@ -20,7 +20,7 @@ updated: 2026-12-16
 
 **Prerequisites:** [Oracle architecture](../01-architecture/basics.en.md), [Security](../14-security/basics.en.md) · **Time:** ~3 h
 
-The module is about managing PDBs and changing versions. The commands run in SQL\*Plus as `SYSDBA` in the study CDB; they create and **drop** PDBs, so only in a throwaway environment. The output is copied from a run in SQL\*Plus on Oracle AI Database 26ai Free 23.26 (`SET SERVEROUTPUT ON`) in a separate empty schema. The blocks run in order in one session: each one uses the objects of the previous ones.
+The module is about managing PDBs and changing versions. The commands run in SQL\*Plus as `SYSDBA` in the study CDB; they create and **drop** PDBs, so only in a throwaway environment. The output is copied from a run in SQL\*Plus on Oracle AI Database 26ai Free 23.26 as `SYSDBA`. The blocks run in order in one session: each one uses the objects of the previous ones.
 
 ## Where we are
 

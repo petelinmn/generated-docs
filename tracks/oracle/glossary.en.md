@@ -86,3 +86,63 @@ A monotonic number that orders changes and defines the snapshot of a query. [Rea
 <!-- match: write skew -->
 
 Two transactions read common data and change different rows, together breaking a rule. [Read more](modules/03-transactions-and-undo/expert.en.md)
+
+## Partition pruning
+
+<!-- match: partition pruning -->
+
+Reading only the partitions that match the condition on the partitioning key. [Read more](modules/08-partitioning/basics.en.md)
+
+## Redo log
+
+<!-- match: redo log -->
+
+The log of changes, written before the data itself and needed for recovery. [Read more](modules/09-redo-and-recovery/basics.en.md)
+
+## Checkpoint
+
+<!-- match: ~checkpoint -->
+
+A mark up to which changed blocks are already written to disk. [Read more](modules/09-redo-and-recovery/advanced.en.md)
+
+## Wait event
+
+<!-- match: wait event, wait events -->
+
+A named reason why a session is not on CPU: a block read, a lock, a redo write. [Read more](modules/10-performance-diagnostics/basics.en.md)
+
+## AWR
+
+<!-- match: AWR, ASH -->
+
+Statistics snapshots (AWR) and per-second samples of active sessions (ASH); they need the Diagnostics Pack licence. [Read more](modules/10-performance-diagnostics/advanced.en.md)
+
+## RMAN
+
+<!-- match: =RMAN -->
+
+Recovery Manager, the built-in tool for physical backup and recovery of a database. [Read more](modules/11-backup-and-rman/basics.en.md)
+
+## Data Pump
+
+<!-- match: Data Pump, `expdp`, `impdp` -->
+
+Server-side logical export and import of objects and data. [Read more](modules/11-backup-and-rman/expert.en.md)
+
+## Standby database
+
+<!-- match: ~standby -->
+
+A reserve database that receives and applies the redo of the primary. [Read more](modules/12-data-guard/basics.en.md)
+
+## RAC
+
+<!-- match: =RAC, Real Application Clusters -->
+
+Several instances on different servers working with one database. [Read more](modules/13-rac-and-availability/basics.en.md)
+
+## VPD
+
+<!-- match: =VPD, Virtual Private Database -->
+
+A policy with which the database adds an access condition to a query itself. [Read more](modules/14-security/advanced.en.md)

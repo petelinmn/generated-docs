@@ -74,3 +74,4 @@ EXPLAIN (COSTS OFF) SELECT count(*) FROM events WHERE ts = '2024-01-10';
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
 - [Partitioning and hashing](../../../distributed-systems/modules/12-partitioning-and-hashing/overview.en.md)
+- [Oracle: partitioning](../../../oracle/modules/08-partitioning/overview.en.md)

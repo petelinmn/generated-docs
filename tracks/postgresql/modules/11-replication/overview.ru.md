@@ -64,3 +64,4 @@ SELECT application_name, state, sync_state FROM pg_stat_replication;
 - [Резервные копии PostgreSQL](../12-backups-and-recovery/overview.ru.md)
 - [MSSQL: высокая доступность](../../../mssql/modules/11-high-availability/overview.ru.md)
 - Репликация и шардирование в ClickHouse: [Репликация и шардирование](../../../clickhouse/modules/11-replication-and-sharding/overview.ru.md)
+- [Oracle: Data Guard](../../../oracle/modules/12-data-guard/overview.ru.md)

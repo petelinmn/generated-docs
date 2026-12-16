@@ -96,3 +96,4 @@ Execution Time: 0.095 ms
 - [PostgreSQL operations](../14-operations/overview.en.md)
 - [MSSQL: query plans](../../../mssql/modules/09-performance-plans/overview.en.md)
 - Query performance in ClickHouse: [Query performance](../../../clickhouse/modules/10-query-performance/overview.en.md)
+- [Oracle: performance diagnostics](../../../oracle/modules/10-performance-diagnostics/overview.en.md)

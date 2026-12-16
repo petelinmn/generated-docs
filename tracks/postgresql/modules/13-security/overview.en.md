@@ -65,3 +65,4 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 - Encryption theory: [symmetric encryption](../../../cryptography/modules/03-symmetric-encryption/overview.en.md)
 - Access and operations in ClickHouse: [Operations and security](../../../clickhouse/modules/12-operations-and-security/overview.en.md)
 - Application security: [Injection](../../../application-security/modules/02-injection/overview.en.md)
+- [Oracle: security](../../../oracle/modules/14-security/overview.en.md)

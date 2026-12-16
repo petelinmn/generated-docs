@@ -71,3 +71,4 @@ SELECT tableoid::regclass AS partition, msg FROM logs;
 - The same idea in other tracks: [replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md), [Kafka topics and retention](../../../kafka/modules/04-topics-and-retention/overview.en.md), [OpenSearch shards](../../../opensearch/modules/07-cluster-and-shards/overview.en.md)
 - [MSSQL: partitioning](../../../mssql/modules/10-partitioning/overview.en.md)
 - Partitions and TTL in ClickHouse: [Partitions, TTL and storage](../../../clickhouse/modules/09-partitioning-ttl-and-storage/overview.en.md)
+- [Oracle: partitioning](../../../oracle/modules/08-partitioning/overview.en.md)

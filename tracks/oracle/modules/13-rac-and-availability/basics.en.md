@@ -22,7 +22,7 @@ updated: 2026-12-16
 
 The module is about the cluster and how an application survives failures.
 
-> ⚠️ Verify: Oracle Free has no RAC, so a cluster was **not deployed** here; its behaviour is described from the documentation. The examples were run on one instance: services and `GV$` views. The output is copied from a run in SQL\*Plus on Oracle AI Database 26ai Free 23.26 (`SET SERVEROUTPUT ON`) in a separate empty schema. The blocks run in order in one session: each one uses the objects of the previous ones.
+> ⚠️ Verify: Oracle Free has no RAC, so a cluster was **not deployed** here; its behaviour is described from the documentation. The examples were run on one instance: services and `GV$` views. The output is copied from a run in SQL\*Plus on Oracle AI Database 26ai Free 23.26 as `SYSDBA`. The blocks run in order in one session: each one uses the objects of the previous ones.
 
 ## A cluster
 

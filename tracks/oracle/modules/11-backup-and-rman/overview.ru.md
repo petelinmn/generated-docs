@@ -67,6 +67,6 @@ Key     TY LV S Device Type Completion Time     #Pieces #Copies Compressed Tag
 
 - [Предыдущий модуль: диагностика](../10-performance-diagnostics/overview.ru.md)
 - [Следующий модуль: Data Guard](../12-data-guard/overview.ru.md)
-- [PostgreSQL: администрирование](../../../postgresql/overview.ru.md)
+- [PostgreSQL: администрирование](../../../postgresql/modules/12-backups-and-recovery/overview.ru.md)
 - [Устройство баз данных: WAL и восстановление](../../../databases-internals/modules/04-wal-and-recovery/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

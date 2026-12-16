@@ -96,3 +96,4 @@ Execution Time: 0.095 ms
 - [Эксплуатация PostgreSQL](../14-operations/overview.ru.md)
 - [MSSQL: планы запросов](../../../mssql/modules/09-performance-plans/overview.ru.md)
 - Производительность запросов в ClickHouse: [Производительность запросов](../../../clickhouse/modules/10-query-performance/overview.ru.md)
+- [Oracle: диагностика производительности](../../../oracle/modules/10-performance-diagnostics/overview.ru.md)

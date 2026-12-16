@@ -86,3 +86,63 @@ updated: 2026-12-16
 <!-- match: write skew -->
 
 Две транзакции читают общие данные и меняют разные строки, вместе нарушая правило. [Подробнее](modules/03-transactions-and-undo/expert.ru.md)
+
+## Partition pruning
+
+<!-- match: partition pruning, отсечение секций, отсечения секций -->
+
+Чтение только тех секций, которые подходят под условие по ключу секционирования. [Подробнее](modules/08-partitioning/basics.ru.md)
+
+## Redo log
+
+<!-- match: redo log, redo-журнал, redo-журналы, redo-журналов -->
+
+Журнал изменений, который пишется раньше самих данных и нужен для восстановления. [Подробнее](modules/09-redo-and-recovery/basics.ru.md)
+
+## Контрольная точка
+
+<!-- match: контрольная точка, контрольной точки, контрольную точку, ~checkpoint -->
+
+Отметка, до которой изменённые блоки уже записаны на диск. [Подробнее](modules/09-redo-and-recovery/advanced.ru.md)
+
+## Событие ожидания
+
+<!-- match: wait event, событие ожидания, событий ожидания, ожидания сеанса -->
+
+Именованная причина, по которой сеанс не работает на CPU: чтение блока, блокировка, запись redo. [Подробнее](modules/10-performance-diagnostics/basics.ru.md)
+
+## AWR
+
+<!-- match: AWR, ASH -->
+
+Снимки статистики (AWR) и ежесекундные выборки активных сеансов (ASH); требуют лицензии Diagnostics Pack. [Подробнее](modules/10-performance-diagnostics/advanced.ru.md)
+
+## RMAN
+
+<!-- match: =RMAN -->
+
+Recovery Manager — штатное средство физического копирования и восстановления базы. [Подробнее](modules/11-backup-and-rman/basics.ru.md)
+
+## Data Pump
+
+<!-- match: Data Pump, `expdp`, `impdp` -->
+
+Логическая выгрузка и загрузка объектов и данных на стороне сервера. [Подробнее](modules/11-backup-and-rman/expert.ru.md)
+
+## Standby
+
+<!-- match: ~standby, standby-база, standby-базы -->
+
+Резервная база, которая получает и применяет redo основной. [Подробнее](modules/12-data-guard/basics.ru.md)
+
+## RAC
+
+<!-- match: =RAC, Real Application Clusters -->
+
+Несколько экземпляров на разных серверах, работающих с одной базой. [Подробнее](modules/13-rac-and-availability/basics.ru.md)
+
+## VPD
+
+<!-- match: =VPD, Virtual Private Database -->
+
+Политика, с которой база сама добавляет условие доступа к запросу. [Подробнее](modules/14-security/advanced.ru.md)

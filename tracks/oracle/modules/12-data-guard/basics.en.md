@@ -22,7 +22,7 @@ updated: 2026-12-16
 
 The module is about standby databases.
 
-> ⚠️ Verify: Oracle Free has no Data Guard option, so creating a standby, switchover and failover were **not run** here and are described from the documentation. Only the state of a single database was checked with queries. The output is copied from a run in SQL\*Plus on Oracle AI Database 26ai Free 23.26 (`SET SERVEROUTPUT ON`) in a separate empty schema. The blocks run in order in one session: each one uses the objects of the previous ones.
+> ⚠️ Verify: Oracle Free has no Data Guard option, so creating a standby, switchover and failover were **not run** here and are described from the documentation. Only the state of a single database was checked with queries. The output is copied from a run in SQL\*Plus on Oracle AI Database 26ai Free 23.26 as `SYSDBA`. The blocks run in order in one session: each one uses the objects of the previous ones.
 
 ## How it works
 

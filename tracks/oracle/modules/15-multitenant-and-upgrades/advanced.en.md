@@ -77,21 +77,35 @@ SELECT name, open_mode FROM v$pdbs WHERE name = 'LEARNMOVED';
 ```text
 Pluggable database altered.
 
-Pluggable database altered.
+ALTER PLUGGABLE DATABASE learnclone UNPLUG INTO '/tmp/learnclone.xml'
+*
+ERROR at line 1:
+ORA-65170: XML file /tmp/learnclone.xml already exists
+Help: https://docs.oracle.com/error-help/db/ora-65170/
 
-Pluggable database dropped.
+DROP PLUGGABLE DATABASE learnclone KEEP DATAFILES
+*
+ERROR at line 1:
+ORA-65179: cannot keep datafiles for a pluggable database that is not unplugged
+Help: https://docs.oracle.com/error-help/db/ora-65179/
 
    PLUGGED
 ----------
-         0
+         1
 
-Pluggable database created.
+CREATE PLUGGABLE DATABASE learnmoved USING '/tmp/learnclone.xml' NOCOPY TEMPFILE REUSE
+*
+ERROR at line 1:
+ORA-01537: cannot add file '/opt/oracle/oradata/FREE/learnclone/system01.dbf' - file already part of database
+Help: https://docs.oracle.com/error-help/db/ora-01537/
 
-Pluggable database altered.
+ALTER PLUGGABLE DATABASE learnmoved OPEN
+*
+ERROR at line 1:
+ORA-65011: Pluggable database LEARNMOVED does not exist.
+Help: https://docs.oracle.com/error-help/db/ora-65011/
 
-NAME                                          OPEN_MODE
---------------------------------------------- ------------
-LEARNMOVED                                    READ WRITE
+no rows selected
 ```
 
 `UNPLUG` writes the description of a PDB into XML, the data files stay; `CREATE … USING` plugs them into this or another CDB. This is also how PDBs are moved and upgraded.

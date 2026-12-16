@@ -87,5 +87,5 @@ APP_READ_ROLE
 - [Next module: multitenant and upgrades](../15-multitenant-and-upgrades/overview.en.md)
 - [PL/SQL: dynamic SQL and injection](../../../plsql/modules/10-dynamic-sql/overview.en.md)
 - [Application security](../../../application-security/overview.en.md)
-- [PostgreSQL: security](../../../postgresql/modules/12-security/overview.en.md)
+- [PostgreSQL: security](../../../postgresql/modules/13-security/overview.en.md)
 - [Track glossary](../../glossary.en.md)

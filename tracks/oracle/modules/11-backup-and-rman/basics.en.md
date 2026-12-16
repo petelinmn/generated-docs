@@ -20,7 +20,7 @@ updated: 2026-12-16
 
 **Prerequisites:** [Redo and recovery](../09-redo-and-recovery/basics.en.md) · **Time:** ~4 h
 
-The module is about backups and recovery. The `latest-lite` image has neither RMAN nor Data Pump, so the examples were run in the full image `container-registry.oracle.com/database/free:latest`, in a throwaway container. **One of the steps deletes a data file: run it only in such a container.** The output is copied from a run in SQL\*Plus on Oracle AI Database 26ai Free 23.26 (`SET SERVEROUTPUT ON`) in a separate empty schema. The blocks run in order in one session: each one uses the objects of the previous ones.
+The module is about backups and recovery. The `latest-lite` image has neither RMAN nor Data Pump, so the examples were run in the full image `container-registry.oracle.com/database/free:latest`, in a throwaway container. **One of the steps deletes a data file: run it only in such a container.** The output is copied from a run on Oracle AI Database 26ai Free 23.26. The steps run in order: each one relies on the result of the previous ones.
 
 ## Preparation
 

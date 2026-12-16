@@ -64,3 +64,4 @@ SELECT application_name, state, sync_state FROM pg_stat_replication;
 - [PostgreSQL backups](../12-backups-and-recovery/overview.en.md)
 - [MSSQL: high availability](../../../mssql/modules/11-high-availability/overview.en.md)
 - Replication and sharding in ClickHouse: [Replication and sharding](../../../clickhouse/modules/11-replication-and-sharding/overview.en.md)
+- [Oracle: Data Guard](../../../oracle/modules/12-data-guard/overview.en.md)

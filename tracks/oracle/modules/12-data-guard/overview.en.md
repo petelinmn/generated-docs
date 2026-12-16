@@ -60,6 +60,6 @@ PRIMARY          READ WRITE   MAXIMUM PERFORMANCE  NOT ALLOWED
 
 - [Previous module: RMAN](../11-backup-and-rman/overview.en.md)
 - [Next module: RAC and availability](../13-rac-and-availability/overview.en.md)
-- [PostgreSQL: replication](../../../postgresql/modules/11-replication-ha/overview.en.md)
+- [PostgreSQL: replication](../../../postgresql/modules/11-replication/overview.en.md)
 - [Distributed systems: replication](../../../distributed-systems/overview.en.md)
 - [Track glossary](../../glossary.en.md)

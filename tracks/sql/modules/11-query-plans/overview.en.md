@@ -69,3 +69,4 @@ EXPLAIN SELECT * FROM orders WHERE id = 500;
 - [Database internals](../../../databases-internals/overview.en.md)
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [Oracle: partitioning](../../../oracle/modules/08-partitioning/overview.en.md)
