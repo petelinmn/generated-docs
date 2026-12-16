@@ -65,3 +65,4 @@ ERROR:  new row for relation "books" violates check constraint "books_pages_chec
 - [Schema design](../13-schema-design/overview.en.md)
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [Oracle: tables and data types](../../../oracle/modules/02-tables-and-data-types/overview.en.md)

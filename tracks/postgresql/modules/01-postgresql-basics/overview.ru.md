@@ -80,6 +80,7 @@ INSERT INTO app.users (name) VALUES ('Ada'), ('Linus') RETURNING *;
 - [pgAdmin](../../tools/pgadmin/overview.ru.md)
 - [SQL Server: основы](../../../mssql/modules/01-mssql-basics/overview.ru.md)
 - Колоночная альтернатива для аналитики: [Основы ClickHouse](../../../clickhouse/modules/01-clickhouse-basics/overview.ru.md)
+- [Oracle: архитектура](../../../oracle/modules/01-architecture/overview.ru.md)
 
 ## Источники
 

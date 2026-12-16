@@ -1,7 +1,7 @@
 Sources of the track icons:
 - devicon (MIT), https://github.com/devicons/devicon
 - simple-icons (CC0 1.0), https://github.com/simple-icons/simple-icons: claude, opensearch
-- lucide (ISC), https://github.com/lucide-icons/lucide: icons of the concept tracks and default, observability, entity-framework-core, sql, databases-internals, mongodb, grpc-and-protobuf, distributed-systems, testing, identity, infrastructure-security
+- lucide (ISC), https://github.com/lucide-icons/lucide: icons of the concept tracks and default, observability, entity-framework-core, sql, databases-internals, mongodb, grpc-and-protobuf, distributed-systems, testing, identity, infrastructure-security, oracle, plsql
 Logos are trademarks of their owners and are used only to identify the technology.
 
 --- devicon ---

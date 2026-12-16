@@ -75,3 +75,4 @@ COMMIT
 - [Распределённые транзакции](../13-distributed-transactions/overview.ru.md)
 - [Операционные системы: синхронизация](../../../operating-systems/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [Oracle: транзакции и undo](../../../oracle/modules/03-transactions-and-undo/overview.ru.md)

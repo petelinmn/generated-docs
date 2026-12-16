@@ -75,3 +75,4 @@ COMMIT
 - [Distributed transactions](../13-distributed-transactions/overview.en.md)
 - [Operating systems: synchronization](../../../operating-systems/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [Oracle: transactions and undo](../../../oracle/modules/03-transactions-and-undo/overview.en.md)

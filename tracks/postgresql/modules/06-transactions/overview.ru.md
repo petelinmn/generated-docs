@@ -85,3 +85,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [MSSQL: транзакции и блокировки](../../../mssql/modules/06-transactions/overview.ru.md)
 - [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)
 - Изменение данных в ClickHouse: [Изменение данных и движки семейства MergeTree](../../../clickhouse/modules/08-updates-deletes-and-engines/overview.ru.md)
+- [Oracle: транзакции и undo](../../../oracle/modules/03-transactions-and-undo/overview.ru.md)

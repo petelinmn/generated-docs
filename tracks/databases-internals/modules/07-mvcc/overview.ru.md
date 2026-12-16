@@ -70,3 +70,4 @@ print(db.read(reader, "x"), db.read(db.begin(), "x"))   # old snapshot vs new on
 - [MS SQL Server](../../../mssql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
 - [Spanner и NewSQL (чтение снимка)](../../../distributed-systems/modules/14-spanner-and-newsql/overview.ru.md)
+- [Oracle: транзакции и undo](../../../oracle/modules/03-transactions-and-undo/overview.ru.md)

@@ -67,3 +67,4 @@ INSERT INTO items (sku, title, price) VALUES ('D4','Cable',3.00) RETURNING *;
 - [Transactions and isolation](../12-transactions-and-isolation/overview.en.md)
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [PL/SQL: SQL inside PL/SQL](../../../plsql/modules/02-sql-in-plsql/overview.en.md)

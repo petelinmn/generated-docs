@@ -65,3 +65,4 @@ S1> SELECT balance FROM acc WHERE id = 1;     -- still 100
 - [Устройство баз данных](../../../databases-internals/overview.ru.md)
 - [Распределённые системы](../../../distributed-systems/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [Oracle: транзакции и undo](../../../oracle/modules/03-transactions-and-undo/overview.ru.md)

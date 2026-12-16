@@ -83,3 +83,4 @@ SELECT price_with_tax(10), price_with_tax(10, rate => 0.1);   -- 12.00 | 11.00
 - [PostgreSQL security](../13-security/overview.en.md)
 - [MSSQL: procedures and triggers](../../../mssql/modules/07-programmability/overview.en.md)
 - Incremental views in ClickHouse: [Materialized views and projections](../../../clickhouse/modules/06-materialized-views-and-projections/overview.en.md)
+- [PL/SQL: language basics](../../../plsql/modules/01-language-basics/overview.en.md)

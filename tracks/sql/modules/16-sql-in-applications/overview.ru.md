@@ -70,3 +70,4 @@ print(conn.execute("SELECT name FROM users WHERE name = ?", ("x' OR '1'='1",)).f
 - [Entity Framework Core](../../../entity-framework-core/overview.ru.md)
 - [Внутреннее устройство баз данных](../../../databases-internals/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [PL/SQL: курсоры](../../../plsql/modules/03-cursors/overview.ru.md)

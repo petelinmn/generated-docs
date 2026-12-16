@@ -1,0 +1,108 @@
+---
+title: "Упражнения: курсоры"
+lang: ru
+track: plsql
+kind: module
+doc: exercises
+slug: 03-cursors
+part: 1
+tags: [plsql, cursor, cursor-for-loop, ref-cursor, for-update, open-cursors, code-review]
+status: draft
+updated: 2026-12-16
+---
+
+# Упражнения: курсоры
+
+🌐 **Русский** · [English](exercises.en.md)
+
+Решения в виде кода — под спойлерами; запускайте их сами.
+
+## 1. Сводка по отделам
+
+Выведите число людей и сумму зарплат по отделам.
+
+<details><summary>Подсказка</summary>
+
+Цикл `FOR` по запросу с `GROUP BY`.
+
+</details>
+
+<details><summary>Решение</summary>
+
+```sql
+BEGIN
+  FOR r IN (SELECT dept, COUNT(*) AS n, SUM(salary) AS total FROM emp GROUP BY dept ORDER BY dept) LOOP
+    DBMS_OUTPUT.PUT_LINE(r.dept || ': ' || r.n || ' people, ' || r.total);
+  END LOOP;
+END;
+/
+```
+
+</details>
+
+## 2. Параметризованный курсор
+
+Напишите явный курсор с параметром «отдел».
+
+<details><summary>Подсказка</summary>
+
+`CURSOR c(p …) IS`.
+
+</details>
+
+<details><summary>Решение</summary>
+
+```sql
+DECLARE
+  CURSOR c_emp(p_dept emp.dept%TYPE) IS
+    SELECT name, salary FROM emp WHERE dept = p_dept ORDER BY name;
+  v_emp c_emp%ROWTYPE;
+BEGIN
+  OPEN c_emp('dev');
+  LOOP
+    FETCH c_emp INTO v_emp;
+    EXIT WHEN c_emp%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(c_emp%ROWCOUNT || '. ' || v_emp.name || ' ' || v_emp.salary);
+  END LOOP;
+  CLOSE c_emp;
+END;
+/
+```
+
+</details>
+
+## 3. Вернуть результат
+
+Функция должна возвращать сотрудников отдела.
+
+<details><summary>Подсказка</summary>
+
+`SYS_REFCURSOR`.
+
+</details>
+
+<details><summary>Решение</summary>
+
+```sql
+CREATE OR REPLACE FUNCTION open_dept(p_dept VARCHAR2) RETURN SYS_REFCURSOR IS
+  v_rc SYS_REFCURSOR;
+BEGIN
+  OPEN v_rc FOR SELECT name FROM emp WHERE dept = p_dept ORDER BY name;
+  RETURN v_rc;
+END;
+/
+DECLARE
+  v_rc SYS_REFCURSOR := open_dept('dev');
+  v_name emp.name%TYPE;
+BEGIN
+  LOOP
+    FETCH v_rc INTO v_name;
+    EXIT WHEN v_rc%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(v_name);
+  END LOOP;
+  CLOSE v_rc;
+END;
+/
+```
+
+</details>

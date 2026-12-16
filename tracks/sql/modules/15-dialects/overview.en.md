@@ -65,3 +65,4 @@ SQLite:     WITH v(n) AS (VALUES (1),(2),(3),(4),(5)) SELECT n FROM v ORDER BY n
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [Entity Framework Core](../../../entity-framework-core/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [Oracle: tables and data types](../../../oracle/modules/02-tables-and-data-types/overview.en.md)

@@ -1694,3 +1694,55 @@
 - [ ] 14-security-and-operations
 - [ ] 15-search-and-time-series
 - [ ] 16-mongodb-in-applications
+
+## oracle
+
+### Часть 1. Основы
+
+- [ ] 01-architecture
+- [ ] 02-tables-and-data-types
+- [ ] 03-transactions-and-undo
+- [ ] 04-indexes
+- [ ] 05-execution-plans
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-optimizer-and-statistics
+- [ ] 07-cursors-and-shared-pool
+- [ ] 08-partitioning
+- [ ] 09-redo-and-recovery
+- [ ] 10-performance-diagnostics
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-backup-and-rman
+- [ ] 12-data-guard
+- [ ] 13-rac-and-availability
+- [ ] 14-security
+- [ ] 15-multitenant-and-upgrades
+
+## plsql
+
+### Часть 1. Основы
+
+- [ ] 01-language-basics
+- [ ] 02-sql-in-plsql
+- [ ] 03-cursors
+- [ ] 04-exceptions
+- [ ] 05-procedures-and-functions
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-packages
+- [ ] 07-collections-and-records
+- [ ] 08-bulk-processing
+- [ ] 09-triggers
+- [ ] 10-dynamic-sql
+
+### Часть 3. Темы для опытных
+
+- [ ] 11-transactions-in-plsql
+- [ ] 12-performance
+- [ ] 13-object-types-and-pipelined
+- [ ] 14-scheduler-and-concurrency
+- [ ] 15-testing-and-code-review

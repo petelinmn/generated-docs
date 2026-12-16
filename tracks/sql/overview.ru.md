@@ -62,6 +62,8 @@ SQL — декларативный язык запросов к реляцион
 ## Связанные треки
 
 - [PostgreSQL](../postgresql/overview.ru.md) — сервер и его возможности
+- [Oracle Database](../oracle/overview.ru.md) — сервер Oracle
+- [PL/SQL](../plsql/overview.ru.md) — процедурный язык Oracle
 - [Microsoft SQL Server](../mssql/overview.ru.md) — T-SQL
 - [ClickHouse](../clickhouse/overview.ru.md) — SQL для аналитики
 - [Устройство баз данных](../databases-internals/overview.ru.md) — как СУБД выполняет запросы

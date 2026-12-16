@@ -62,6 +62,8 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 ## Related tracks
 
 - [PostgreSQL](../postgresql/overview.en.md) — the server and its features
+- [Oracle Database](../oracle/overview.en.md) — the Oracle server
+- [PL/SQL](../plsql/overview.en.md) — the Oracle procedural language
 - [Microsoft SQL Server](../mssql/overview.en.md) — T-SQL
 - [ClickHouse](../clickhouse/overview.en.md) — SQL for analytics
 - [Database internals](../databases-internals/overview.en.md) — how a database executes queries
