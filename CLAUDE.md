@@ -198,7 +198,9 @@ Tests: uv run pytest -k task_group
 README.md, README.ru.md, README.en.md   точка входа
 PROGRESS.md                             прогресс изучения — единственное место с чекбоксами
 tools/check-docs.ps1                    автопроверка: пары ru/en, структура, front matter, ссылки, уровни
-.vitepress/, package.json               сайт на GitHub Pages (VitePress): `npm ci && npm run docs:build`; публикует .github/workflows/pages.yml
+.vitepress/, package.json               два сайта на GitHub Pages (VitePress), по одному на язык: `SITE_LANG=en|ru npm run docs:build`
+                                        (без SITE_LANG, как в `docs:dev`, оба языка в одном); английский (основной) публикует
+                                        .github/workflows/pages.yml, русский — репозиторий generated-docs-ru (.github/ru-site/pages.yml)
 tracks/<track>/
 ├── overview.ru.md, overview.en.md      кратко о технологии, окружение, дорожная карта
 ├── glossary.ru.md, glossary.en.md      словарь понятий для подсказок на сайте

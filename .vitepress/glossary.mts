@@ -183,7 +183,7 @@ export function termHints(md: any, base: string) {
 }
 
 /** `virtual:glossary` — loaders of the definitions: a track's file is fetched when a term is first opened. */
-export function glossaryModule(base: string) {
+export function glossaryModule(base: string, langs: string[]) {
   const id = 'virtual:glossary'
   return {
     name: 'glossary-module',
@@ -191,7 +191,7 @@ export function glossaryModule(base: string) {
     load(this: any, source: string) {
       if (source === '\0' + id) {
         const loaders = glossaryTracks().flatMap((track) =>
-          ['ru', 'en'].map((lang) => `  '${lang}/${track}': () => import('${id}/${lang}/${track}'),`),
+          langs.map((lang) => `  '${lang}/${track}': () => import('${id}/${lang}/${track}'),`),
         )
         return `export default {\n${loaders.join('\n')}\n}`
       }

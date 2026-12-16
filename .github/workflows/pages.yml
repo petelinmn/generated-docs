@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -24,43 +24,23 @@ jobs:
       - run: ./tools/check-docs.ps1
         shell: pwsh
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
+  english:
+    needs: check
+    uses: ./.github/workflows/site.yml
+    with:
+      lang: en
 
-      # The build peaks at about 15 GB of memory (it grows with the number of pages); the runner has 16 GB.
-      # Swap on the temporary disk keeps it from being killed.
-      - name: Add swap
-        run: |
-          sudo swapoff -a
-          sudo fallocate -l 12G /mnt/swapfile
-          sudo chmod 600 /mnt/swapfile
-          sudo mkswap /mnt/swapfile
-          sudo swapon /mnt/swapfile
-          free -h
-
-      - run: npm ci
-      - run: npm run docs:build
-        env:
-          # 12 GB was not enough at about 8000 pages: the heap limit is raised above RAM + swap.
-          NODE_OPTIONS: --max-old-space-size=26624
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .vitepress/dist
-
-  deploy:
-    needs: build
+  # The Russian site is built by its own repository; this only starts that workflow.
+  # RU_SITE_TOKEN: a fine-grained token for petelinmn/generated-docs-ru with "Actions: read and write".
+  russian:
+    needs: check
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          # About 25 000 files / 700 MB: GitHub's "syncing_files" step outgrew the default 10 minutes.
-          timeout: 1800000
+      - env:
+          GH_TOKEN: ${{ secrets.RU_SITE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::RU_SITE_TOKEN is not set: start the workflow of generated-docs-ru by hand"
+            exit 0
+          fi
+          gh workflow run pages.yml --repo petelinmn/generated-docs-ru --ref main

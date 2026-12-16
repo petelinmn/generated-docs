@@ -1,10 +1,11 @@
 <script setup lang="ts">
 // Shows a paragraph, list item, table cell, heading or question in the other language (see ../paragraphs.mts). The button is added here rather
 // than at build time, so the pages stay small.
-import { onContentUpdated, useRoute, withBase } from 'vitepress'
+import { onContentUpdated, useData, useRoute, withBase } from 'vitepress'
 import { nextTick, onMounted, onUnmounted, ref, render, h, watch } from 'vue'
 
 const route = useRoute()
+const { theme } = useData()
 const box = ref<HTMLElement>()
 const shown = ref<{ html: string; lang: string }>()
 const position = ref({ top: '0px', left: '0px', width: '0px' })
@@ -49,7 +50,10 @@ async function load(path: string): Promise<ParentNode> {
 async function show(button: HTMLElement) {
   const paragraph = button.parentElement!
   const lang = currentLang() === 'ru' ? 'en' : 'ru'
-  const path = route.path.replace(withBase(`/${currentLang()}/`), withBase(`/${lang}/`))
+  // the other language is either a part of this site or a site of its own on the same origin
+  const otherSite = theme.value.otherSite
+  const prefix = otherSite ? `${otherSite.base}${lang}/` : withBase(`/${lang}/`)
+  const path = route.path.replace(withBase(`/${currentLang()}/`), prefix)
   anchor = button
   let html: string
   try {
@@ -59,6 +63,8 @@ async function show(button: HTMLElement) {
     const copy = found.cloneNode(true) as HTMLElement
     copy.querySelectorAll('.tr-button, .header-anchor').forEach((b) => b.remove())
     copy.querySelectorAll('.term').forEach((term) => term.replaceWith(...term.childNodes))
+    // links of the other site must not be taken by this site's router
+    if (otherSite) copy.querySelectorAll('a').forEach((a) => (a.target = '_self'))
     html = copy.innerHTML
   } catch {
     page = null

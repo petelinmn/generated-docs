@@ -1,0 +1,20 @@
+# Lives in petelinmn/generated-docs-ru as .github/workflows/pages.yml; this is the master copy.
+name: Deploy the Russian site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  site:
+    uses: petelinmn/generated-docs/.github/workflows/site.yml@main
+    with:
+      lang: ru

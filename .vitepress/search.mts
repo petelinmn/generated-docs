@@ -57,7 +57,7 @@ async function buildIndexes(site: SiteConfig) {
   return indexes
 }
 
-export function localeSearchIndex(): Plugin {
+export function localeSearchIndex(rootLang: string): Plugin {
   let site: SiteConfig
   let indexes: ReturnType<typeof buildIndexes> | undefined
   return {
@@ -74,9 +74,9 @@ export function localeSearchIndex(): Plugin {
       const built = await (indexes ??= buildIndexes(site))
       const lang = id.slice(ID.length)
       if (lang) return `export default ${JSON.stringify(JSON.stringify(built.get(lang) ?? {}))}`
-      // `root` is for pages outside /ru/ and /en/ (the language chooser, progress): reuse the Russian index.
+      // `root` is for pages outside /ru/ and /en/ (the language chooser, progress): reuse the index of `rootLang`.
       const entries = [...built.keys(), 'root'].map(
-        (l) => `${l}: () => import('@localSearchIndex${l === 'root' ? 'ru' : l}')`,
+        (l) => `${l}: () => import('@localSearchIndex${l === 'root' ? rootLang : l}')`,
       )
       return `export default {${entries.join(',')}}`
     },

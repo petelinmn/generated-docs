@@ -11,7 +11,18 @@ import { localeSearchIndex } from './search.mts'
 import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
 
 const tracks = listTracks()
-const base = process.env.DOCS_BASE ?? '/generated-docs/'
+
+// Two published sites, one per language: the whole site does not fit into the 1 GB limit of GitHub Pages.
+// `SITE_LANG=en|ru` builds one of them; without it (`docs:dev`) one site holds both languages.
+const siteBases: Record<Lang, string> = { en: '/generated-docs/', ru: '/generated-docs-ru/' }
+const only = process.env.SITE_LANG as Lang | undefined
+if (only && !(only in siteBases)) throw new Error(`SITE_LANG must be en or ru, not ${only}`)
+const langs: Lang[] = only ? [only] : ['ru', 'en']
+const base = process.env.DOCS_BASE ?? siteBases[only ?? 'en']
+// The other language's site. Both are on one origin, so they share localStorage and can fetch each other.
+const origin = process.env.SITE_ORIGIN ?? 'https://petelinmn.github.io'
+const other: Lang | undefined = only === 'en' ? 'ru' : only === 'ru' ? 'en' : undefined
+const otherSite = other && { lang: other, base: siteBases[other], url: origin + siteBases[other] }
 
 // `ru/tracks/x/name.md` (rewritten page path) -> `tracks/x/name.ru.md` (file in the repo)
 function originalSource(rel: string): string | null {
@@ -36,15 +47,18 @@ function siteUrl(href: string, dir: string): string | null {
   if (resolved === 'PROGRESS.md') return `/progress${hash}`
   if (resolved === 'README.md') return `/${hash}`
   const lang = resolved.match(/^README\.(ru|en)\.md$/)
-  if (lang) return `/${lang[1]}/${hash}`
+  if (lang) return pageUrl(lang[1] as Lang, `${lang[1]}/${hash}`)
   const doc = resolved.match(/^(tracks\/.*)\.(ru|en)\.md$/)
-  if (doc && !/\/(notes|review)\.(ru|en)\.md$/.test(resolved)) return `/${doc[2]}/${doc[1]}${hash}`
+  if (doc && !/\/(notes|review)\.(ru|en)\.md$/.test(resolved)) return pageUrl(doc[2] as Lang, `${doc[2]}/${doc[1]}${hash}`)
   const full = path.join(repoRoot, resolved)
   if (fs.existsSync(full)) {
     return `${repoUrl}/${fs.statSync(full).isDirectory() ? 'tree' : 'blob'}/main/${resolved}`
   }
   return null
 }
+
+// A page of this site, or of the other one when its language is not built here.
+const pageUrl = (lang: Lang, page: string) => (lang === other ? otherSite!.url + page : `/${page}`)
 
 // A link to a markdown file that does not exist yet (a planned material in a roadmap, README or PROGRESS).
 // Such links are rendered red on the site (see theme/custom.css).
@@ -127,7 +141,18 @@ export default withMermaid(
     title: 'Generated Docs',
     description: 'Knowledge base for learning technologies / База знаний для изучения технологий',
     base,
-    head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]],
+    ...(only && { lang: only }),
+    head: [
+      ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+      // Links to the Russian pages from the time of the single site end up on the 404 page of this one.
+      ...(only === 'en'
+        ? [['script', {}, `if (location.pathname.startsWith('${base}ru/')) location.replace('${otherSite!.url}' + location.pathname.slice(${base.length}) + location.search + location.hash)`] as [string, Record<string, string>, string]]
+        : []),
+    ],
+    transformHead({ pageData }) {
+      // The root page only chooses a language, and a single-language site has nothing to choose.
+      if (only && pageData.relativePath === 'index.md') return [['script', {}, `location.replace('${base}${only}/')`]]
+    },
     // Keep site data (all sidebars, page hashes) in one shared script instead of every HTML file:
     // without this the site exceeds the 1 GB GitHub Pages limit.
     metaChunk: true,
@@ -149,6 +174,7 @@ export default withMermaid(
       '**/review.md',
       'tracks/**/code/**',
       'tracks/**/projects/*/src/**',
+      ...(other ? [`**/*.${other}.md`] : []),
     ],
     rewrites,
     transformPageData(page) {
@@ -158,7 +184,7 @@ export default withMermaid(
     vite: {
       // `docs:dev` only: Mermaid imports a CommonJS package, which has to be pre-bundled with it.
       optimizeDeps: { include: ['mermaid'] },
-      plugins: [summaryCodeSpans(), localeSearchIndex(), glossaryModule(base)],
+      plugins: [summaryCodeSpans(), localeSearchIndex(only ?? 'ru'), glossaryModule(base, langs)],
       resolve: {
         // Render sidebar items in the browser only, see theme/SidebarGroup.vue.
         alias: [
@@ -196,6 +222,8 @@ export default withMermaid(
               }
               const target = href && siteUrl(href, dir)
               if (target) tok.attrSet('href', target)
+              // Same tab, and past the router, which would treat a page of the same origin as its own.
+              if (otherSite && target?.startsWith(otherSite.url)) tok.attrSet('target', '_self')
             }
           }
         })
@@ -209,12 +237,12 @@ export default withMermaid(
           inline(tokens, idx, options, env, self).replace(/^<code/, '<code v-pre')
       },
     },
-    locales: {
-      ru: { label: 'Русский', lang: 'ru', link: '/ru/', themeConfig: localeThemeConfig('ru') },
-      en: { label: 'English', lang: 'en', link: '/en/', themeConfig: localeThemeConfig('en') },
-    },
+    locales: Object.fromEntries(
+      langs.map((l) => [l, { label: l === 'ru' ? 'Русский' : 'English', lang: l, link: `/${l}/`, themeConfig: localeThemeConfig(l) }]),
+    ),
     themeConfig: {
       glossaryScopes: glossaryScopes(),
+      otherSite,
       search: {
         provider: 'local',
         options: {

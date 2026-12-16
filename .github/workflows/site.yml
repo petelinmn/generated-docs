@@ -1,0 +1,60 @@
+# Builds the site of one language and publishes it to GitHub Pages of the calling repository:
+# English from this one (pages.yml), Russian from petelinmn/generated-docs-ru (.github/ru-site/pages.yml).
+name: Build and deploy a site
+
+on:
+  workflow_call:
+    inputs:
+      lang:
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: petelinmn/generated-docs
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      # The build of one language peaks at several GB, and it grows with the number of pages; the runner has 16 GB.
+      # Swap on the temporary disk keeps it from being killed.
+      - name: Add swap
+        run: |
+          sudo swapoff -a
+          sudo fallocate -l 12G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
+
+      - run: npm ci
+      - run: npm run docs:build
+        env:
+          SITE_LANG: ${{ inputs.lang }}
+          NODE_OPTIONS: --max-old-space-size=26624
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          # GitHub's "syncing_files" step can outgrow the default 10 minutes.
+          timeout: 1800000
