@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { glossaryModule, glossaryScopes, termHints } from './glossary.mts'
-import { groupTracks, parentTrack, umbrellaOf } from './groups.mts'
+import { groupTracks, parentTrack } from './groups.mts'
 import { isHomePage, trackCards, trackIcon, trackIconUrl } from './home.mts'
 import { paragraphNumbers } from './paragraphs.mts'
 import { localeSearchIndex } from './search.mts'
@@ -109,9 +109,7 @@ function localeThemeConfig(lang: Lang) {
   for (const t of tracks) sidebar[`${langPrefix(lang)}/tracks/${t}/`] = trackSidebar(t, lang)
   const parents = Object.fromEntries(tracks.flatMap((t) => {
     const p = parentTrack[t]
-    if (p) return [[t, { title: trackTitle(p, lang), link: `${langPrefix(lang)}/tracks/${p}/overview` }]]
-    const umbrella = umbrellaOf(t)
-    return umbrella ? [[t, { title: umbrella }]] : []
+    return p ? [[t, { title: trackTitle(p, lang), link: `${langPrefix(lang)}/tracks/${p}/overview` }]] : []
   }))
   return {
     nav: [

@@ -103,6 +103,7 @@ html.terms-off .vp-doc .term code {
 .vp-doc table.track-cards tbody {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-auto-flow: dense;
   gap: 12px;
 }
 .vp-doc table.track-cards tr {
@@ -205,22 +206,34 @@ html.terms-off .vp-doc .term code {
 .vp-doc table.track-cards td + td a {
   position: relative;
   z-index: 1;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
 }
 .vp-doc table.track-cards td + td a::before {
   content: none;
+}
+.track-child,
+.track-child-desc {
+  display: block;
+}
+.track-child {
+  margin-top: 8px;
+}
+.track-child-desc {
+  padding-left: 26px;
 }
 .vp-doc table.track-cards td + td .track-icon {
   display: inline-block;
   width: 18px;
   height: 18px;
-  margin: 0 6px 0 4px;
+  margin-right: 8px;
   vertical-align: -4px;
   border-radius: 4px;
   background-size: 13px 13px;
 }
-.vp-doc table.track-cards td + td a {
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
+/* A card with several child tracks is as tall as three ordinary ones: those stack beside it. */
+.vp-doc table.track-cards tr:has(.track-child ~ .track-child ~ .track-child) {
+  grid-row: span 3;
 }
 .vp-doc table.track-cards td + td a:hover {
   text-decoration: underline;
