@@ -65,6 +65,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Kubernetes](../kubernetes/overview.en.md) — the main environment where all this is deployed
 - [System design](../system-design/overview.en.md) — reliability and targets
 - [Infrastructure security: detection and monitoring](../infrastructure-security/modules/11-detection-and-monitoring/overview.en.md)
+- [Testing](../testing/overview.en.md)
 
 ## Sources
 

@@ -78,6 +78,7 @@ updated: 2026-12-02
 - [C#](../csharp/overview.ru.md) — язык; [архитектура приложений](../csharp/modules/21-architecture/overview.ru.md) и [внедрение зависимостей](../csharp/modules/13-di-config-logging/overview.ru.md)
 - [Python](../python/overview.ru.md) — язык примеров
 - [Архитектура и system design](../system-design/overview.ru.md) — то же в масштабе системы: стили архитектуры, надёжность, события
+- [Тестирование](../testing/overview.ru.md)
 
 ## Источники
 

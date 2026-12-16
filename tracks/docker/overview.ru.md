@@ -92,6 +92,7 @@ Docker — платформа для сборки и запуска прилож
 - [CI/CD](../cicd/overview.ru.md) — конвейеры, которые собирают и публикуют образы
 - на каких механизмах ядра стоят контейнеры: [Виртуализация и контейнеры](../operating-systems/modules/10-virtualization/overview.ru.md)
 - [Безопасность инфраструктуры: безопасность контейнеров](../infrastructure-security/modules/05-container-security/overview.ru.md)
+- [Тестирование](../testing/overview.ru.md)
 
 ## Источники
 

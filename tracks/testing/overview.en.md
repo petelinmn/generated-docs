@@ -69,6 +69,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Entity Framework Core](../entity-framework-core/overview.en.md) — tests with a database
 - [Distributed systems](../distributed-systems/overview.en.md) — testing failures
 - [Testing distributed systems](../distributed-systems/modules/16-testing-distributed-systems/overview.en.md)
+- [Glossary](glossary.en.md) — short explanations of the track terms
 
 ## Sources
 

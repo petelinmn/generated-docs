@@ -86,6 +86,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 
 - [C#](../csharp/overview.en.md) — the language, ASP.NET Core, EF Core and testing
 - [React](../react/overview.en.md), [Angular](../angular/overview.en.md) — the same component ideas in TypeScript
+- [Testing](../testing/overview.en.md)
 
 ## Sources
 

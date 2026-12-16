@@ -104,6 +104,7 @@ Python — интерпретируемый язык общего назначе
 - [Проектирование ПО](../software-design/overview.ru.md) — принципы и паттерны на Python и C#
 - [Алгоритмы и структуры данных](../algorithms/overview.ru.md) — примеры на Python
 - [Идентификация · Реализация на Python](../identity/modules/12-implementation-in-python/overview.ru.md)
+- [Тестирование](../testing/overview.ru.md)
 
 ## Источники
 

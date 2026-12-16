@@ -69,6 +69,7 @@ updated: 2026-12-08
 - [Теория вычислений](../theory-of-computation/overview.ru.md) — доказательства, графы и пределы эффективных алгоритмов
 - [C# / .NET](../csharp/overview.ru.md) — коллекции .NET построены на тех же структурах
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
+- [Тестирование](../testing/overview.ru.md)
 
 ## Источники
 

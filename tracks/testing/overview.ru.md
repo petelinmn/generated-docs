@@ -69,6 +69,7 @@ updated: 2026-12-15
 - [Entity Framework Core](../entity-framework-core/overview.ru.md) — тесты с базой данных
 - [Распределённые системы](../distributed-systems/overview.ru.md) — тестирование сбоев
 - [Тестирование распределённых систем](../distributed-systems/modules/16-testing-distributed-systems/overview.ru.md)
+- [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 
 ## Источники
 

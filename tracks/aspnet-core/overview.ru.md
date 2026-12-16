@@ -99,6 +99,7 @@ ASP.NET Core — кроссплатформенный фреймворк .NET д
 - [Безопасность приложений](../application-security/overview.ru.md) — общая теория защиты
 - [Архитектура и system design](../system-design/overview.ru.md)
 - [Docker](../docker/overview.ru.md) и [Kubernetes](../kubernetes/overview.ru.md) — развёртывание
+- [Тестирование](../testing/overview.ru.md)
 
 ## Источники
 

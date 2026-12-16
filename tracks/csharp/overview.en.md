@@ -118,6 +118,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [LLM](../llm/overview.en.md) — LLM applications on .NET with Microsoft.Extensions.AI
 - [PostgreSQL](../postgresql/overview.en.md) — the relational database for applications and EF Core
 - [Blazor](../blazor/overview.en.md) — web UI in C#
+- [Testing](../testing/overview.en.md)
 
 ## Sources
 

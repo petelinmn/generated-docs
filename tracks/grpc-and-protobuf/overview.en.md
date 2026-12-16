@@ -67,6 +67,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Kubernetes](../kubernetes/overview.en.md) — gRPC load balancing in a cluster
 - [Distributed systems](../distributed-systems/overview.en.md) — RPC, timeouts and retries
 - [Application security](../application-security/overview.en.md) — API security
+- [Testing](../testing/overview.en.md)
 
 ## Sources
 

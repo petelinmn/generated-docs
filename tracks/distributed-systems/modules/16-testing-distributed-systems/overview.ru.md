@@ -65,3 +65,5 @@ False
 - [Византийские сбои](../15-byzantine-faults/overview.ru.md)
 - [Тестирование (трек)](../../../testing/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [Property-based тесты](../../../testing/modules/08-property-based-testing/overview.ru.md)
+- [Нестабильные и детерминированные тесты](../../../testing/modules/10-flaky-and-deterministic-tests/overview.ru.md)

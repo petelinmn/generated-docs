@@ -65,3 +65,5 @@ False
 - [Byzantine faults](../15-byzantine-faults/overview.en.md)
 - [Testing (track)](../../../testing/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [Property-based testing](../../../testing/modules/08-property-based-testing/overview.en.md)
+- [Flaky and deterministic tests](../../../testing/modules/10-flaky-and-deterministic-tests/overview.en.md)

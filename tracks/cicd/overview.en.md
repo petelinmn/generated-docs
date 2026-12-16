@@ -96,6 +96,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Linux](../linux/overview.en.md) — shell and bash scripts in pipeline steps
 - [C# / .NET](../csharp/overview.en.md), [Python](../python/overview.en.md) — applications that CI builds and tests
 - [Infrastructure security: IaC security and supply chain](../infrastructure-security/modules/09-supply-chain-and-artifacts/overview.en.md)
+- [Testing](../testing/overview.en.md)
 
 ## Sources
 

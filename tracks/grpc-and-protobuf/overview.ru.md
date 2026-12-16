@@ -67,6 +67,7 @@ gRPC — фреймворк удалённых вызовов (remote procedure 
 - [Kubernetes](../kubernetes/overview.ru.md) — балансировка gRPC в кластере
 - [Распределённые системы](../distributed-systems/overview.ru.md) — RPC, таймауты и повторы
 - [Безопасность приложений](../application-security/overview.ru.md) — безопасность API
+- [Тестирование](../testing/overview.ru.md)
 
 ## Источники
 

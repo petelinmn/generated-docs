@@ -65,6 +65,7 @@ Observability (наблюдаемость) — способность понят
 - [Kubernetes](../kubernetes/overview.ru.md) — главная среда, где всё это разворачивают
 - [System design](../system-design/overview.ru.md) — надёжность и целевые показатели
 - [Безопасность инфраструктуры: обнаружение и мониторинг](../infrastructure-security/modules/11-detection-and-monitoring/overview.ru.md)
+- [Тестирование](../testing/overview.ru.md)
 
 ## Источники
 

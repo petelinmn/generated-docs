@@ -92,6 +92,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [CI/CD](../cicd/overview.en.md) — pipelines that build and publish images
 - the kernel mechanisms containers stand on: [Virtualization and containers](../operating-systems/modules/10-virtualization/overview.en.md)
 - [Infrastructure security: container security](../infrastructure-security/modules/05-container-security/overview.en.md)
+- [Testing](../testing/overview.en.md)
 
 ## Sources
 

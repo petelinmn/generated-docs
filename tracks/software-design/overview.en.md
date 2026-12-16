@@ -78,6 +78,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [C#](../csharp/overview.en.md) — the language; [application architecture](../csharp/modules/21-architecture/overview.en.md) and [dependency injection](../csharp/modules/13-di-config-logging/overview.en.md)
 - [Python](../python/overview.en.md) — the language of the examples
 - [Architecture and system design](../system-design/overview.en.md) — the same at system scale: architecture styles, reliability, events
+- [Testing](../testing/overview.en.md)
 
 ## Sources
 
