@@ -68,6 +68,10 @@ JavaScript — язык с динамической слабой типизац�
 - [20 · Безопасность](modules/20-security/overview.ru.md) — XSS, prototype pollution, CSP, цепочка поставок npm
 - [21 · HTTP-сервис на Node.js](modules/21-http-service/overview.ru.md) — модуль `http`, маршрутизация, middleware, Fastify, тесты
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Библиотеки
 
 - [Zod](libraries/zod/overview.ru.md) — валидация данных на границах приложения

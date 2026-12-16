@@ -68,6 +68,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [20 · Security](modules/20-security/overview.en.md) — XSS, prototype pollution, CSP, the npm supply chain
 - [21 · An HTTP service on Node.js](modules/21-http-service/overview.en.md) — the `http` module, routing, middleware, Fastify, tests
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Libraries
 
 - [Zod](libraries/zod/overview.en.md) — data validation at application boundaries
