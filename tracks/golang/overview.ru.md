@@ -69,6 +69,10 @@ Go (golang) — статически типизированный компили
 - [18 · Reflect, unsafe и генерация кода](modules/18-reflection-unsafe-and-codegen/overview.ru.md) — `reflect`, теги, `unsafe`, `go generate`, build tags, cgo
 - [19 · Проектирование и идиомы](modules/19-design-and-idioms/overview.ru.md) — структура проекта, зависимости, API пакетов, типичные ошибки
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Связанные треки
 
 - [C#](../csharp/overview.ru.md) и [Python](../python/overview.ru.md) — другой подход к ошибкам, типам и конкурентности

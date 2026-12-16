@@ -69,6 +69,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [18 · Reflection, unsafe and code generation](modules/18-reflection-unsafe-and-codegen/overview.en.md) — `reflect`, tags, `unsafe`, `go generate`, build tags, cgo
 - [19 · Design and idioms](modules/19-design-and-idioms/overview.en.md) — project layout, dependencies, package APIs, common mistakes
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Related tracks
 
 - [C#](../csharp/overview.en.md) and [Python](../python/overview.en.md) — a different approach to errors, types and concurrency
