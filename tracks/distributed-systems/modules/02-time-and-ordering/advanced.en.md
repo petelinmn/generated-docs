@@ -86,8 +86,8 @@ Two events within one millisecond are told apart by the counter: `(1000, 0)` and
 
 ## Where this is used
 
-- **Version conflicts.** Leaderless systems keep vector clocks (or "version vectors") to see concurrent writes ([module 13](../13-dynamo-and-leaderless/overview.en.md), [module 11](../11-crdt/overview.en.md)).
-- **LWW.** If conflicts are resolved by a timestamp, you need an HLC or a bounded clock uncertainty (TrueTime in [Spanner](../14-spanner-and-newsql/overview.en.md); see also [commit wait](../../../databases-internals/modules/13-distributed-transactions/advanced.en.md)).
+- **Version conflicts.** Leaderless systems keep vector clocks (or "version vectors") to see concurrent writes (module 13, module 11).
+- **LWW.** If conflicts are resolved by a timestamp, you need an HLC or a bounded clock uncertainty (TrueTime in Spanner; see also [commit wait](../../../databases-internals/modules/13-distributed-transactions/advanced.en.md)).
 - **Message ordering.** Causal delivery relies on vector clocks ([module 06](../06-consistency-models/overview.en.md)).
 - **Logs and tracing.** The order of events across machines is reconstructed from causal links, not from timestamps.
 

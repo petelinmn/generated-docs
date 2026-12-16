@@ -61,7 +61,7 @@ Two replicas independently added 1 each.
 
 <details><summary>Solution</summary>
 
-Both rules give 1 instead of 2: a loss. A counter that converges without loss is needed (G-Counter, [module 11](../11-crdt/overview.en.md)).
+Both rules give 1 instead of 2: a loss. A counter that converges without loss is needed (G-Counter, module 11).
 
 </details>
 

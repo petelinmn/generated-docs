@@ -44,7 +44,7 @@ split-brain: True
 crash only, everyone sees all states: commit
 ```
 
-On a clean crash the rule works. But under a **network partition**, when only P0 received the pre-commit, the group `{P0}` commits while the group `{P1, P2}` aborts: **disagreement**. 3PC avoids blocking at the price of safety under partitions, which is why it is hardly used in practice. The real solution is **consensus for the commit decision** (Paxos Commit, Spanner transactions over Paxos/Raft; ⚠️ from literature, [module 14](../14-spanner-and-newsql/overview.en.md)): the coordinator stops being a single point of failure.
+On a clean crash the rule works. But under a **network partition**, when only P0 received the pre-commit, the group `{P0}` commits while the group `{P1, P2}` aborts: **disagreement**. 3PC avoids blocking at the price of safety under partitions, which is why it is hardly used in practice. The real solution is **consensus for the commit decision** (Paxos Commit, Spanner transactions over Paxos/Raft; ⚠️ from literature, module 14): the coordinator stops being a single point of failure.
 
 ## Compensations: what counts as a rollback
 
@@ -73,7 +73,7 @@ Instead of the relay polling an outbox table, it can read the DB log (change dat
 - If 2PC is needed — why, with what lock timeout; who recovers "hung" prepared transactions.
 - Compensations are idempotent; irreversible steps go last.
 - Events are published through outbox, consumers are idempotent.
-- Sagas and outbox are tested by injecting failures between steps ([module 16](../16-testing-distributed-systems/overview.en.md)).
+- Sagas and outbox are tested by injecting failures between steps (module 16).
 
 ## Related materials
 

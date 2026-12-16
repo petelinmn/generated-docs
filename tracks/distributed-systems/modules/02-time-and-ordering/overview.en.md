@@ -63,7 +63,5 @@ before concurrent
 - [Previous module: fundamentals](../01-fundamentals/overview.en.md)
 - [Next module: communication](../03-communication/overview.en.md)
 - [Consistency models](../06-consistency-models/overview.en.md)
-- [CRDTs](../11-crdt/overview.en.md)
-- [Spanner and NewSQL](../14-spanner-and-newsql/overview.en.md)
 - [Database internals: distributed transactions](../../../databases-internals/modules/13-distributed-transactions/overview.en.md)
 - [Track glossary](../../glossary.en.md)

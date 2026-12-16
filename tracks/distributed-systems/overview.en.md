@@ -69,6 +69,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Redis](../redis/overview.en.md) — replication and cluster
 - [Observability](../observability/overview.en.md) — tracing distributed requests
 - [Testing](../testing/overview.en.md) — deterministic tests
+- [Glossary](glossary.en.md) — short explanations of concepts used in the track
 
 ## Sources
 

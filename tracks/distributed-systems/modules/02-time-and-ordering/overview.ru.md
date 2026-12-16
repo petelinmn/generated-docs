@@ -63,7 +63,5 @@ before concurrent
 - [Предыдущий модуль: основы распределённых систем](../01-fundamentals/overview.ru.md)
 - [Следующий модуль: коммуникация](../03-communication/overview.ru.md)
 - [Модели согласованности](../06-consistency-models/overview.ru.md)
-- [CRDT](../11-crdt/overview.ru.md)
-- [Spanner и NewSQL](../14-spanner-and-newsql/overview.ru.md)
 - [Устройство баз данных: распределённые транзакции](../../../databases-internals/modules/13-distributed-transactions/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

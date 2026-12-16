@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**Serializability and linearizability.** Serializability is a property of **transactions** over several objects: the result equals some serial order, **without** real-time requirements. Linearizability is a property of operations on a **single object** with real time. **Strict serializability** combines both: the order of transactions is compatible with real time (Spanner promises it, [module 14](../14-spanner-and-newsql/overview.en.md)). Database isolation levels ([module 08 of "Database internals"](../../../databases-internals/modules/08-locking-and-isolation/expert.en.md)) are a separate axis that does not coincide with replication models. ⚠️ From literature.
+**Serializability and linearizability.** Serializability is a property of **transactions** over several objects: the result equals some serial order, **without** real-time requirements. Linearizability is a property of operations on a **single object** with real time. **Strict serializability** combines both: the order of transactions is compatible with real time (Spanner promises it, module 14). Database isolation levels ([module 08 of "Database internals"](../../../databases-internals/modules/08-locking-and-isolation/expert.en.md)) are a separate axis that does not coincide with replication models. ⚠️ From literature.
 
 **Checking linearizability.** The problem of checking a history is NP-complete (⚠️ from literature: Gibbons, Korach); the order brute force in this module suits only a few operations; real checkers (Knossos, Porcupine) use search with pruning. Verified: the five histories differ across models as in the table.
 
@@ -28,7 +28,7 @@ updated: 2026-12-15
 
 **Causal consistency and metadata.** For causal delivery a replica stores (or receives with an update) dependencies; an update is not applied until its dependencies are applied (verified: the reply was held back until the photo). Metadata grows with the number of clients or replicas; in practice it is bounded (⚠️ from literature).
 
-**Eventual consistency is not a single guarantee.** "They will converge" without a merge rule may mean any value (verified: 779 divergences without a rule, 0 with LWW). Strong eventual consistency requires replicas that received the same set of updates to be in the same state: CRDTs provide this ([module 11](../11-crdt/expert.en.md)). ⚠️ From literature.
+**Eventual consistency is not a single guarantee.** "They will converge" without a merge rule may mean any value (verified: 779 divergences without a rule, 0 with LWW). Strong eventual consistency requires replicas that received the same set of updates to be in the same state: CRDTs provide this (module 11). ⚠️ From literature.
 
 **Names in products.** In database settings identical names often mean different things ("strong", "session", "bounded staleness"); check the documentation and verify with histories. ⚠️ Reasoning, products were not run.
 

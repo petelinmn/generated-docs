@@ -128,7 +128,7 @@ All are **equivalent in safety** and differ in structure, log constraints and th
 ## Checklist
 
 - Do not implement Paxos "from memory": use a proven implementation (etcd/Raft, ZooKeeper) or check against a formal specification (TLA+).
-- Checks on random schedules and fault injection are mandatory ([module 16](../16-testing-distributed-systems/overview.en.md)).
+- Checks on random schedules and fault injection are mandatory (module 16).
 - Unique proposal numbers (an identifier + a counter).
 - Persist the acceptor's state (`promised`, `accepted`) to disk before replying.
 - Limit duels: a random delay and a single proposer.
