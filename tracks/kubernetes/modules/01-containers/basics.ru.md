@@ -9,7 +9,7 @@ part: 1
 tags: [container, docker, image, dockerfile, registry, layers, volume]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 для примеров"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-16
 ---
 
 # Контейнеры и Docker: базовая теория
@@ -33,9 +33,60 @@ updated: 2026-12-10
 
 Аналогия из программирования: образ — класс, контейнер — объект.
 
+## Как запускать примеры
+
+Весь код модуля лежит в папке `code/`. Под каждой ссылкой на код есть блок **«Запуск»**: из какой папки, какие команды и что должно получиться. Подготовка делается один раз на каждый новый терминал.
+
+| Что нужно | Как проверить | Зачем |
+|---|---|---|
+| Docker Desktop (запущен) | `docker version` — есть раздел `Server` | все примеры модуля |
+| Git Bash или Ubuntu в WSL | `bash --version` | команды записаны для bash |
+| kind и kubectl | `kind version`, `kubectl version --client` | только примеры с подами (06, 07) |
+| Go | `go version` | не обязателен: программа собирается внутри Docker |
+
+Откройте терминал в корне репозитория и выполните:
+
+```bash
+cd tracks/kubernetes/modules/01-containers/code/examples
+# Git Bash on Windows only: keeps paths like /data from turning into C:/Program Files/Git/data
+export MSYS_NO_PATHCONV=1
+```
+
+**Если вы в PowerShell.** Команды `docker`, `kubectl` и `kind` работают так же. Отличаются только вспомогательные:
+
+| В bash | В PowerShell |
+|---|---|
+| `curl -s localhost:18080` | `curl.exe -s localhost:18080` |
+| `time docker stop h1` | `Measure-Command { docker stop h1 }` |
+| `... \| grep abc` | `... \| Select-String abc` |
+| `export MSYS_NO_PATHCONV=1` | не нужно |
+
+| Пример | Что показывает | Где разобран |
+|---|---|---|
+| `01-hello` | сборка, запуск, размер образа | здесь и в [продвинутой теории](advanced.ru.md#multi-stage-сборка) |
+| `02-non-root` | пользователь процесса | [продвинутая](advanced.ru.md#не-запускать-от-root) |
+| `03-entrypoint-cmd` | `ENTRYPOINT` и `CMD` | [продвинутая](advanced.ru.md#entrypoint-и-cmd) |
+| `04-pid1` | остановка и `SIGTERM` | [продвинутая](advanced.ru.md#pid-1-и-sigterm) |
+| `05-arg-vs-env` | `ARG`, `ENV` и утечка секрета | [экспертная](expert.ru.md#подвох-arg-виден-в-истории-образа) |
+| `06-healthcheck-ignored` | `HEALTHCHECK` в Kubernetes | [экспертная](expert.ru.md#подвох-healthcheck-в-kubernetes-не-работает) |
+| `07-latest-in-kubernetes` | тег `latest` | [экспертная](expert.ru.md#подвох-latest-в-kubernetes) |
+
+Все проверки модуля сразу запускаются из папки `code/` командой `bats tests` (нужен [bats](https://bats-core.readthedocs.io/); тесты, для которых нет Docker или кластера, пропускаются).
+
 ## Тестовое приложение
 
 **Код:** [`examples/01-hello/main.go`](code/examples/01-hello/main.go)
+
+**Запуск** (из `code/examples/`):
+
+```bash
+docker build -t hello:multi 01-hello
+docker run --rm -p 18080:8080 hello:multi      # the terminal is busy with the server
+# in a second terminal:
+curl -s localhost:18080                         # Hello from <container id>
+```
+
+Остановить сервер — `Ctrl+C`; флаг `--rm` удалит контейнер сам. Без Docker, только с Go: `cd 01-hello && go run .`, адрес `localhost:8080`, вместо идентификатора контейнера в ответе будет имя компьютера.
 
 Для всех примеров модуля берём крошечный HTTP-сервер на Go. Язык не важен: нужен единственный исполняемый файл.
 
@@ -68,6 +119,15 @@ func main() {
 
 **Код:** [`examples/01-hello/Dockerfile.single`](code/examples/01-hello/Dockerfile.single)
 
+**Запуск** (из `code/examples/`):
+
+```bash
+docker build -t hello:single -f 01-hello/Dockerfile.single 01-hello
+docker images hello:single                      # about 516MB
+```
+
+Последний аргумент `01-hello` — контекст сборки: папка, файлы из которой доступны инструкции `COPY`. Флаг `-f` указывает Dockerfile отдельно от контекста.
+
 Dockerfile — текстовый рецепт сборки образа. Простейший вариант:
 
 ```dockerfile
@@ -91,22 +151,55 @@ CMD ["/hello"]
 ## Сборка и запуск
 
 ```bash
-docker build -t hello:single -f Dockerfile.single .   # простой Dockerfile из примера выше
-docker build -t hello:multi .                         # многостадийный Dockerfile (см. обзор)
+docker build -t hello:single -f 01-hello/Dockerfile.single 01-hello
+docker build -t hello:multi 01-hello
 docker run -d --name h1 -p 18080:8080 hello:multi
+docker run -d --name h2 -p 18081:8080 -e GREETING=Privet hello:multi
 ```
 
 `-t` задаёт имя и тег, `-f` — файл Dockerfile (по умолчанию `Dockerfile`), `-d` запускает в фоне, `--name` даёт контейнеру имя, `-p хост:контейнер` публикует порт. Основные команды управления:
 
-```bash
-docker ps                 # запущенные контейнеры
-docker logs h1            # stdout и stderr контейнера
-docker exec -it h1 sh     # команда внутри запущенного контейнера (нужен sh в образе)
-docker stop h1            # остановить (SIGTERM, затем SIGKILL)
-docker rm h1              # удалить остановленный контейнер
-```
+| Команда | Что делает |
+|---|---|
+| `docker ps` | запущенные контейнеры; `-a` — вместе с остановленными |
+| `docker logs h1` | stdout и stderr контейнера; `-f` — следить за выводом |
+| `docker exec -it <имя> sh` | оболочка внутри запущенного контейнера (нужен `sh` в образе) |
+| `docker stop h1` | остановить: `SIGTERM`, затем `SIGKILL` |
+| `docker rm h1` | удалить остановленный контейнер |
+
+Не удаляйте пока `h1` и `h2`: они нужны в примерах ниже, команды уборки идут в конце раздела.
 
 Образ `hello:multi` собран на `scratch`: в нём нет даже `sh`, и `docker exec h1 sh` завершится ошибкой (см. [подвохи](expert.ru.md#подвох-в-образе-на-scratch-нет-shell)). В `hello:single` оболочка есть.
+
+`docker ps` показывает оба контейнера и опубликованные порты (вывод сокращён до нужных колонок):
+
+```bash
+docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+```
+
+```text
+NAMES     IMAGE         STATUS         PORTS
+h2        hello:multi   Up 2 seconds   0.0.0.0:18081->8080/tcp, [::]:18081->8080/tcp
+h1        hello:multi   Up 2 seconds   0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp
+```
+
+Контейнер стоит почти ничего: это один процесс, а не отдельная операционная система.
+
+```bash
+docker stats --no-stream --format "table {{.Name}}\t{{.MemUsage}}\t{{.PIDs}}" h1 h2
+docker top h1          # the process as the Docker host sees it
+```
+
+```text
+NAME      MEM USAGE / LIMIT     PIDS
+h1        1.289MiB / 31.22GiB   5
+h2        1.43MiB / 31.22GiB    5
+
+UID    PID      PPID     C    STIME    TTY    TIME        CMD
+root   145756   145733   0    17:48    ?      00:00:00    /hello
+```
+
+Около мегабайта памяти на экземпляр. `PIDS` — число потоков рантайма Go. `docker top` показывает, что `/hello` — обычный процесс Linux со своим PID на хосте (на Windows хост — это виртуальная машина Docker Desktop). Внутри контейнера тот же процесс имеет PID 1.
 
 Результат запроса к двум контейнерам из одного образа:
 
@@ -127,6 +220,14 @@ listening on :8080
 ```
 
 Контейнер — это процесс, пока он жив, контейнер «запущен». Когда главный процесс завершился, контейнер остановился.
+
+**Уборка** после раздела (пока контейнеры есть, имена `h1` и `h2` заняты):
+
+```bash
+docker stop h1 h2
+docker ps -a --format "table {{.Names}}\t{{.Status}}"    # Exited (2): stopped, but not removed
+docker rm h1 h2
+```
 
 ## Слои и кэш
 
@@ -155,6 +256,33 @@ listening on :8080
 
 Шаги до `COPY *.go` взяты из кэша, начиная с изменённого файла всё выполнено заново. Поэтому редко меняющееся (зависимости) копируют раньше часто меняющегося (исходники). Подробнее — в [продвинутой теории](advanced.ru.md#кэш-слоёв-и-dockerignore).
 
+**Запуск** (из `code/examples/`): повторите опыт на копии, чтобы не менять исходники.
+
+```bash
+mkdir -p ../tmp-run && cp -r 01-hello/. ../tmp-run/
+docker build -t hello:cache ../tmp-run
+echo "// cache test" >> ../tmp-run/main.go
+docker build --progress=plain -t hello:cache ../tmp-run   # look for CACHED and DONE
+rm -rf ../tmp-run
+```
+
+Во второй сборке пересобираются только копирование исходников и всё, что после него:
+
+```text
+#8 [build 2/5] WORKDIR /src
+#8 CACHED
+#9 [build 3/5] COPY go.mod ./
+#9 CACHED
+#10 [build 4/5] COPY *.go ./
+#10 DONE 0.0s
+#11 [build 5/5] RUN CGO_ENABLED=0 go build -o /hello .
+#11 DONE 5.7s
+#12 [stage-1 1/1] COPY --from=build /hello /hello
+#12 DONE 0.0s
+```
+
+Компиляция занимает почти всё время (5,7 с), остальные шаги — доли секунды.
+
 ## Данные: слой для записи и volume
 
 Контейнер пишет в тонкий слой поверх образа. Он удаляется вместе с контейнером:
@@ -176,6 +304,22 @@ persisted
 ```
 
 Первый контейнер удалён, данные прочитал уже второй. В Kubernetes ту же роль играют тома и PersistentVolume.
+
+**Запуск** (из любой папки; в Git Bash нужен `export MSYS_NO_PATHCONV=1`):
+
+```bash
+docker run -d --name h3 hello:single
+docker exec h3 sh -c 'echo hi > /tmp/x'
+docker diff h3
+docker rm -f h3
+
+docker volume create learn-v1
+docker run --rm -v learn-v1:/data alpine:3.22 sh -c 'echo persisted > /data/f'
+docker run --rm -v learn-v1:/data alpine:3.22 cat /data/f     # persisted
+docker volume rm learn-v1
+```
+
+Удаляйте тома по имени: `docker volume prune` и `docker system prune --volumes` могут забрать и данные других ваших проектов.
 
 ## Реестр и имя образа
 
@@ -199,6 +343,20 @@ $ curl -s localhost:15000/v2/team/hello/tags/list
 ```
 
 `docker pull` скачивает образ из реестра. Kubernetes делает то же на каждой ноде, когда запускает под.
+
+**Запуск** (из `code/examples/`, образ `hello:multi` уже собран):
+
+```bash
+docker run -d --name learn-registry -p 15000:5000 registry:2
+docker tag hello:multi localhost:15000/team/hello:1.0
+docker push localhost:15000/team/hello:1.0
+curl -s localhost:15000/v2/_catalog
+curl -s localhost:15000/v2/team/hello/tags/list
+docker rm -f learn-registry                  # the pushed images are gone with it
+docker rmi localhost:15000/team/hello:1.0
+```
+
+Digest в выводе `docker push` у вас будет другим: он зависит от содержимого и метаданных вашей сборки.
 
 ## Ошибки новичка
 

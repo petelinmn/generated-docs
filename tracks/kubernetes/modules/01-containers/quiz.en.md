@@ -126,7 +126,7 @@ entry custom-arg
 
 <details><summary>Answer</summary>
 
-**B, D.** A is wrong: the layer with the file stays (32.8 MB against 12.8 MB). C is wrong: the history shows `RUN |1 TOKEN=abc …`. B is right: 516 MB → 12.8 MB. D is right: context 5 MB → 111 bytes.
+**B, D.** A is wrong: the layer with the file stays (32.8 MB against 12.8 MB). C is wrong: the history shows `RUN |1 TOKEN=abc …`. B is right: 516 MB → 12.8 MB. D is right: context 5 MB → 112 bytes.
 → [Advanced](advanced.en.md)
 
 </details>

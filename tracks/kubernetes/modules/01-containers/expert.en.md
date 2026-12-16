@@ -9,7 +9,7 @@ part: 1
 tags: [container, docker, oci, image, dockerfile, containerd, runc, overlayfs, namespaces, cgroups, buildkit]
 versions: "Docker Engine 29.6.1 (BuildKit, containerd image store), runc, Go 1.24 for the examples"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-16
 ---
 
 # Containers and Docker: expert
@@ -43,6 +43,25 @@ The chain of references that you can read by hand:
 Everything is addressed by content hash (content-addressable): identical layers of different images are stored and downloaded once. In our index, besides the `linux/amd64` manifest there is a second one with `vnd.docker.reference.type: attestation-manifest`: BuildKit adds a build provenance attestation to the image by default.
 
 Deleting a file in a layer is expressed by a special tar entry (a "whiteout" file), not by removing bytes from the lower layer. That is why `RUN rm` does not shrink the image (see the gotcha below).
+
+**Run** (from `code/examples/`): take the image apart by hand.
+
+```bash
+docker build -t hello:multi 01-hello
+mkdir -p ../tmp-run
+docker save hello:multi -o ../tmp-run/hello.tar
+tar -tf ../tmp-run/hello.tar
+tar -xOf ../tmp-run/hello.tar index.json
+rm -rf ../tmp-run
+```
+
+`index.json` is one line of JSON; it points by digest to the image index (your digest will differ):
+
+```text
+{"schemaVersion":2,"mediaType":"application/vnd.oci.image.index.v1+json","manifests":[{"mediaType":"application/vnd.oci.image.index.v1+json","digest":"sha256:35df…","size":855,"annotations":{"io.containerd.image.name":"docker.io/library/hello:multi","org.opencontainers.image.ref.name":"multi"}}]}
+```
+
+Follow the chain: `tar -xOf ../tmp-run/hello.tar blobs/sha256/<digest>` prints any object by its digest (run it before removing `tmp-run`).
 
 ### How a container starts
 
@@ -135,9 +154,60 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 The image is built on `scratch` and contains one file, `/hello`. You can run in it only what it contains. For debugging in Kubernetes an ephemeral container with tools is attached to a running pod (module 21).
 
+**Run** (from `code/examples/`): a pod in kind and an ephemeral container next to it.
+
+```bash
+kind create cluster --name learn --wait 90s
+kubectl --context kind-learn create namespace learn-01
+kubectl --context kind-learn -n learn-01 wait --for=create serviceaccount/default --timeout=30s
+
+docker build -t hello:multi 01-hello
+kind load docker-image hello:multi --name learn
+kubectl --context kind-learn -n learn-01 run hello --image=hello:multi --image-pull-policy=IfNotPresent
+kubectl --context kind-learn -n learn-01 wait --for=condition=Ready pod/hello --timeout=60s
+kubectl --context kind-learn -n learn-01 exec hello -- sh -c ls      # fails: no sh
+
+kubectl --context kind-learn -n learn-01 debug hello --image=alpine:3.22 --target=hello --container=dbg --attach=false -- sleep 600
+kubectl --context kind-learn -n learn-01 wait --for=jsonpath='{.status.ephemeralContainerStatuses[0].state.running}' pod/hello --timeout=60s
+kubectl --context kind-learn -n learn-01 exec hello -c dbg -- ps -o pid,user,args
+kubectl --context kind-learn -n learn-01 exec hello -c dbg -- wget -qO- localhost:8080
+kubectl --context kind-learn -n learn-01 exec hello -c dbg -- ls /proc/1/root
+```
+
+```text
+PID   USER     COMMAND
+    1 root     /hello
+   21 root     sleep 600
+   31 root     ps -o pid,user,args
+
+Hello from hello
+
+dev
+etc
+hello
+proc
+product_uuid
+sys
+var
+```
+
+The debug container sees the application process (`--target`), its network (`localhost:8080`) and its file system (`/proc/1/root`). The host name in the server reply is the pod name. The next two gotchas need the cluster; delete it with `kind delete cluster --name learn`.
+
 ### Gotcha: a deleted file stays in the image
 
 **Code:** [`solutions/04-no-garbage/Dockerfile.rm`](code/solutions/04-no-garbage/Dockerfile.rm)
+
+**Run** (from `code/examples/`):
+
+```bash
+mkdir -p ../tmp-run && cp ../solutions/04-no-garbage/Dockerfile.rm ../tmp-run/
+head -c 20000000 /dev/zero > ../tmp-run/big.bin
+docker build -t g:rm -f ../tmp-run/Dockerfile.rm ../tmp-run
+docker history g:rm
+rm -rf ../tmp-run
+```
+
+The history shows both layers: `COPY big.bin /big.bin` of 20 MB and `RUN rm /big.bin` of 4.1 kB. The second does not undo the first.
 
 ```dockerfile
 FROM alpine:3.22
@@ -157,8 +227,19 @@ The `COPY` layer stayed unchanged, `rm` only added a whiteout entry. The image i
 
 **Code:** [`examples/05-arg-vs-env/Dockerfile`](code/examples/05-arg-vs-env/Dockerfile)
 
+**Run** (from `code/examples/`):
+
+```bash
+docker build --build-arg TOKEN=abc -t g:arg 05-arg-vs-env
+docker run --rm g:arg                      # run: TOKEN=[] MODE=[prod]
+docker run --rm -e TOKEN=xyz g:arg         # run: TOKEN=[xyz]: -e sets it only at run time
+docker history g:arg --no-trunc --format '{{.CreatedBy}}' | grep TOKEN=abc
+```
+
+BuildKit warns during the build: `SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data`.
+
 ```text
-$ docker build --build-arg TOKEN=abc -f D2 -t g:arg .
+$ docker build --build-arg TOKEN=abc -t g:arg 05-arg-vs-env
 $ docker run --rm g:arg
 run: TOKEN=[] MODE=[prod]
 $ docker history g:arg --no-trunc --format '{{.CreatedBy}}'
@@ -192,6 +273,21 @@ Hello from 6376d6528ca9
 
 **Code:** [`examples/06-healthcheck-ignored/Dockerfile`](code/examples/06-healthcheck-ignored/Dockerfile), [`examples/06-healthcheck-ignored/pod.yaml`](code/examples/06-healthcheck-ignored/pod.yaml)
 
+**Run** (from `code/examples/`; the `learn` cluster and the `learn-01` namespace are created in the [scratch gotcha](#gotcha-a-scratch-image-has-no-shell)):
+
+```bash
+docker build -t hc:1.0 06-healthcheck-ignored
+docker run -d --name hc hc:1.0
+sleep 8
+docker inspect hc --format 'docker health: {{.State.Health.Status}}'    # unhealthy
+docker rm -f hc
+
+kind load docker-image hc:1.0 --name learn
+kubectl --context kind-learn -n learn-01 apply -f 06-healthcheck-ignored/pod.yaml
+kubectl --context kind-learn -n learn-01 wait --for=condition=Ready pod/hc --timeout=90s
+kubectl --context kind-learn -n learn-01 get pod hc                     # 1/1 Running
+```
+
 An image with `HEALTHCHECK --interval=2s CMD false`:
 
 ```text
@@ -207,6 +303,28 @@ Docker considers the container unhealthy, Kubernetes considers it ready. Health 
 ### Gotcha: latest in Kubernetes
 
 **Code:** [`examples/07-latest-in-kubernetes/pods.yaml`](code/examples/07-latest-in-kubernetes/pods.yaml)
+
+**Run** (from `code/examples/`, the same cluster):
+
+```bash
+printf 'FROM alpine:3.22\nCMD ["sleep", "300"]\n' | docker build -t g:latest -t g:1.0 -
+kind load docker-image g:latest g:1.0 --name learn
+kubectl --context kind-learn -n learn-01 apply -f 07-latest-in-kubernetes/pods.yaml
+sleep 20
+kubectl --context kind-learn -n learn-01 get pods
+kubectl --context kind-learn -n learn-01 describe pod lt      # read Events at the bottom
+kind delete cluster --name learn                              # cleanup
+```
+
+Both tags point to the same image, only the pull policy differs:
+
+```text
+NAME     READY   STATUS             RESTARTS   AGE
+lt       0/1     ImagePullBackOff   0          20s
+pinned   1/1     Running            0          20s
+
+Warning  Failed  Failed to pull image "g:latest": ... pull access denied, repository does not exist or may require authorization
+```
 
 The `g:latest` image is loaded onto the node with `kind load`, yet the pod does not start:
 
@@ -286,7 +404,7 @@ A tag is a mutable reference and can be redirected to another image. A digest is
 
 <details><summary>Answer</summary>
 
-Instruction order: first what changes rarely (dependency manifests, installation), then the sources, because the cache is invalidated from the first changed step. Plus `.dockerignore`, so that junk does not enter the context and invalidate `COPY . .`. In the experiment the context shrank from 5 MB to 111 bytes.
+Instruction order: first what changes rarely (dependency manifests, installation), then the sources, because the cache is invalidated from the first changed step. Plus `.dockerignore`, so that junk does not enter the context and invalidate `COPY . .`. In the experiment the context shrank from 5 MB to 112 bytes.
 
 </details>
 
@@ -351,6 +469,14 @@ There is no `sh` file in the image: you can run only what it contains. In Kubern
 <details><summary>Answer</summary>
 
 No. Version 1.24 removed dockershim, the direct kubelet integration with Docker Engine. OCI images built by Docker keep working: the kubelet runs them through a CRI runtime (`containerd` or CRI-O).
+
+</details>
+
+**16. A container exited with code 137. What does it mean?**
+
+<details><summary>Answer</summary>
+
+137 = 128 + 9: the process was killed by `SIGKILL`. Causes: it did not exit on `SIGTERM` in the allowed time (in the experiment `sleep` after 10 s) or exceeded the memory limit. 143 = 128 + 15 means it exited on `SIGTERM`.
 
 </details>
 

@@ -1,9 +1,12 @@
 # Example: a PID 1 that ignores SIGTERM.
 #
 # Module: kubernetes/01-containers (advanced)
+# Folder: tracks/kubernetes/modules/01-containers/code/examples
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
 # Build:  docker build -t t:exec -f 04-pid1/Dockerfile.exec 04-pid1
 # Run:    docker run -d --name ps2 t:exec; time docker stop ps2         ->  ~10 s
-#         docker run -d --init --name p3 t:exec; time docker stop p3   ->  <1 s
+#         docker run -d --init --name p3 t:exec; time docker stop p3    ->  <1 s
+# Clean:  docker rm ps2 p3
 # Tests:  bats tests (from the code/ folder)
 
 FROM alpine:3.22

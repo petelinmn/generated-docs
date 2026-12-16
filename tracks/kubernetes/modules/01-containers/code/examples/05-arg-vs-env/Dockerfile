@@ -1,6 +1,8 @@
 # Example: ARG exists only at build time, ENV stays in the image — and both leak to history.
 #
 # Module: kubernetes/01-containers (expert)
+# Folder: tracks/kubernetes/modules/01-containers/code/examples
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
 # Build:  docker build --build-arg TOKEN=abc -t g:arg 05-arg-vs-env
 # Run:    docker run --rm g:arg                          ->  run: TOKEN=[] MODE=[prod]
 #         docker history g:arg --no-trunc --format '{{.CreatedBy}}' | grep TOKEN=abc

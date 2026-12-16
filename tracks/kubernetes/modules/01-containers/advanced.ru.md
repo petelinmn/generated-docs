@@ -9,7 +9,7 @@ part: 1
 tags: [container, docker, dockerfile, multi-stage-build, dockerignore, non-root, entrypoint, pid1, sigterm, digest]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 для примеров"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-16
 ---
 
 # Контейнеры и Docker: продвинутая теория
@@ -23,6 +23,16 @@ updated: 2026-12-10
 ## Multi-stage сборка
 
 **Код:** [`examples/01-hello/Dockerfile`](code/examples/01-hello/Dockerfile)
+
+**Запуск** (из `code/examples/`, подготовка терминала — в [базовой теории](basics.ru.md#как-запускать-примеры)):
+
+```bash
+docker build -t hello:multi 01-hello
+docker build -t hello:single -f 01-hello/Dockerfile.single 01-hello
+docker images hello --format 'table {{.Repository}}:{{.Tag}}\t{{.Size}}'
+docker history hello:multi
+docker history hello:single
+```
 
 Для сборки Go нужен компилятор на сотни мегабайт, для запуска — только готовый бинарник. Multi-stage разделяет эти задачи: в одном Dockerfile несколько `FROM`, финальный образ берёт из предыдущих стадий только нужные файлы через `COPY --from`.
 
@@ -55,6 +65,35 @@ layers=8
 
 Образ меньше в 40 раз, слой один. Меньше размер — быстрее скачивание на ноду, меньше поверхность атаки (нет компилятора, нет оболочки). Другие технологии устроены так же: [Native AOT в C#](../../../csharp/modules/01-dotnet-platform/advanced.ru.md) или `venv` в Python копируют в финальный образ только результат сборки.
 
+`docker history` показывает, из чего складывается размер (колонки сокращены, читать снизу вверх):
+
+```text
+# hello:multi
+CREATED BY                                     SIZE
+ENTRYPOINT ["/hello"]                          0B
+EXPOSE 8080/tcp                                0B
+COPY /hello /hello # buildkit                  8.16MB
+
+# hello:single
+CMD ["/hello"]                                 0B
+EXPOSE [8080/tcp]                              0B
+RUN /bin/sh -c go build -o /hello . # buildk…  97MB
+COPY . . # buildkit                            16.4kB
+WORKDIR /src                                   8.19kB
+…
+COPY /target/ / # buildkit                     300MB
+RUN /bin/sh -c apk add --no-cache ca-certifi…  1.49MB
+ADD alpine-minirootfs-3.23.3-x86_64.tar.gz /…  9.11MB
+```
+
+| Что занимает место в `hello:single` | Размер | Нужно ли при запуске |
+|---|---|---|
+| компилятор и стандартная библиотека Go | 300 МБ | нет |
+| результат `go build`: бинарник и кэш компиляции | 97 МБ | только бинарник (8 МБ) |
+| Alpine и сертификаты | около 11 МБ | статическому серверу без исходящего HTTPS — нет |
+
+Команда `docker images` показывает 12,8 МБ у `hello:multi` при слое в 8,16 МБ: с хранилищем образов containerd в размер входят и распакованные файлы, и сжатые слои.
+
 ## Кэш слоёв и .dockerignore
 
 **Код:** [`examples/01-hello/.dockerignore`](code/examples/01-hello/.dockerignore)
@@ -66,23 +105,46 @@ layers=8
 ```text
 # без .dockerignore
 #4 transferring context: 5.00MB 0.4s done
-.env
-Dockerfile
-a.txt
-node_modules
+#7 0.235 .env
+#7 0.235 Dockerfile
+#7 0.235 a.txt
+#7 0.235 node_modules
 
 # с .dockerignore (в нём: .env и node_modules)
-#5 transferring context: 111B done
-.dockerignore
-Dockerfile
-a.txt
+#5 transferring context: 112B done
+#7 0.198 .dockerignore
+#7 0.198 Dockerfile
+#7 0.198 a.txt
 ```
 
-Контекст уменьшился с 5 МБ до 111 байт, `.env` в образ не попал. Правила `.dockerignore` похожи на `.gitignore`.
+Контекст уменьшился с 5 МБ до 112 байт, `.env` в образ не попал. Правила `.dockerignore` похожи на `.gitignore`.
+
+**Запуск** (из `code/examples/`): опыт делается в отдельной временной папке `code/tmp-run/`.
+
+```bash
+mkdir -p ../tmp-run/node_modules
+cp ../solutions/02-dockerignore/Dockerfile ../tmp-run/
+echo a > ../tmp-run/a.txt
+echo SECRET=1 > ../tmp-run/.env
+head -c 5000000 /dev/urandom > ../tmp-run/node_modules/big.bin
+
+docker build --no-cache --progress=plain ../tmp-run     # context about 5MB, .env is listed
+printf '.env\nnode_modules\n' > ../tmp-run/.dockerignore
+docker build --no-cache --progress=plain ../tmp-run     # context about 100B, no .env
+rm -rf ../tmp-run
+```
 
 ## Не запускать от root
 
 **Код:** [`examples/02-non-root/Dockerfile`](code/examples/02-non-root/Dockerfile)
+
+**Запуск** (из `code/examples/`):
+
+```bash
+docker build -t t:user 02-non-root
+docker run --rm t:user              # uid=1000(app) ...
+docker run --rm alpine:3.22 id      # uid=0(root) ...: the same base image without USER
+```
 
 По умолчанию процесс в контейнере работает от root. Если злоумышленник выйдет за пределы приложения, права у него будут максимальными внутри контейнера. Инструкция `USER` переключает пользователя:
 
@@ -105,6 +167,18 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 ## ENTRYPOINT и CMD
 
 **Код:** [`examples/03-entrypoint-cmd/Dockerfile`](code/examples/03-entrypoint-cmd/Dockerfile)
+
+**Запуск** (из `code/examples/`):
+
+```bash
+docker build -t t:cmd 03-entrypoint-cmd
+docker run --rm t:cmd                                # entry default-arg
+docker run --rm t:cmd custom-arg                     # entry custom-arg
+docker run --rm --entrypoint echo t:cmd replaced     # replaced
+docker image inspect t:cmd --format 'entrypoint={{json .Config.Entrypoint}} cmd={{json .Config.Cmd}}'
+```
+
+Последняя команда показывает, что записано в самом образе: `entrypoint=["echo","entry"] cmd=["default-arg"]`.
 
 - `ENTRYPOINT` — что запускать, `CMD` — аргументы по умолчанию. Аргументы после имени образа в `docker run` заменяют `CMD`; `--entrypoint` заменяет `ENTRYPOINT`.
 - Если задан только `CMD`, `docker run образ команда` заменяет всю команду.
@@ -130,6 +204,28 @@ replaced
 
 **Код:** [`examples/04-pid1/Dockerfile.exec`](code/examples/04-pid1/Dockerfile.exec), [`examples/04-pid1/Dockerfile.shell2`](code/examples/04-pid1/Dockerfile.shell2)
 
+**Запуск** (из `code/examples/`):
+
+```bash
+docker build -t t:exec -f 04-pid1/Dockerfile.exec 04-pid1
+docker run -d --name ps2 t:exec
+docker exec ps2 ps -o pid,args          # sleep is PID 1
+time docker stop ps2                    # about 10 s
+
+docker run -d --init --name p3 t:exec
+docker exec p3 ps -o pid,args           # docker-init is PID 1
+time docker stop p3                     # under 1 s
+
+docker build -t t:shell2 -f 04-pid1/Dockerfile.shell2 04-pid1
+docker run -d --name p4 t:shell2
+docker exec p4 ps -o pid,args           # /bin/sh is PID 1
+
+docker inspect ps2 p3 --format '{{.Name}} exit={{.State.ExitCode}}'
+docker rm -f ps2 p3 p4                  # cleanup
+```
+
+Сборка `t:shell2` выводит предупреждение `JSONArgsRecommended`: BuildKit сам замечает форму shell, из-за которой сигналы не дойдут до программы.
+
 `docker stop` посылает главному процессу `SIGTERM`, ждёт 10 секунд и, если процесс жив, посылает `SIGKILL`. Главный процесс контейнера — PID 1 в его namespace, а ядро не применяет к PID 1 действия по умолчанию для сигналов: если программа не установила обработчик `SIGTERM`, она его игнорирует.
 
 ```text
@@ -147,6 +243,16 @@ real    0m0.336s
 ```
 
 `sleep` не обрабатывает `SIGTERM`, поэтому контейнер ждал полные 10 секунд до `SIGKILL`. Флаг `--init` запускает перед программой крошечный init-процесс, который пересылает сигналы и подбирает «зомби». Приложение на Go из нашего примера остановилось за 0.45 с: рантайм Go сам обрабатывает `SIGTERM`.
+
+Код завершения показывает, чем кончилась остановка. Значение больше 128 означает «128 + номер сигнала»:
+
+| Контейнер | Время `docker stop` | Код | Что произошло |
+|---|---|---|---|
+| `ps2` (`sleep` как PID 1) | 10,3 с | 137 = 128 + 9 | не отреагировал на `SIGTERM`, убит `SIGKILL` |
+| `p3` (с `--init`) | 0,3 с | 143 = 128 + 15 | `sleep` получил `SIGTERM` и завершился |
+| `h1`, `h2` (сервер на Go, оба вместе) | 0,55 с | 2 | рантайм Go обработал сигнал и вышел сам |
+
+Тот же код 137 вы увидите в Kubernetes у контейнера, который не уложился в отведённое на остановку время или был убит по памяти ([модуль 11](../11-probes-and-resources/overview.ru.md)).
 
 Форма команды тоже важна. Форма shell (`CMD sleep 300`) выполняется как `/bin/sh -c "sleep 300"`; в Alpine оболочка заменяет себя последней командой, поэтому PID 1 всё равно `sleep`. Но если команд несколько, PID 1 остаётся оболочка и сигнал до приложения не доходит:
 
@@ -170,6 +276,15 @@ alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 ```
 
 Закрепить образ по digest (`alpine@sha256:…`) — единственный способ гарантировать, что завтра запустится то же самое. Практика: человекочитаемый тег для людей (`1.4.2`), digest для воспроизводимых деплоев.
+
+**Запуск** (из любой папки):
+
+```bash
+docker pull alpine:3.22
+docker image inspect alpine:3.22 --format '{{index .RepoDigests 0}}'
+```
+
+Ваш digest может отличаться от показанного: тег `3.22` переезжает на новые сборки с исправлениями — это и есть «подвижная ссылка».
 
 ## Выбор базового образа
 

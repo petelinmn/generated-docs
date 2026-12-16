@@ -8,14 +8,14 @@ slug: 01-containers
 part: 1
 tags: [container, docker, dockerfile, multi-stage-build, pid1, dockerignore]
 status: draft
-updated: 2026-12-10
+updated: 2026-12-16
 ---
 
 # Упражнения: контейнеры и Docker
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Реши сам, прежде чем открывать подсказки. Решения — под спойлерами. Для упражнений нужен Docker; приложение из [базовой теории](basics.ru.md) (`main.go` и `go.mod`) лежит в папке `app/`.
+> Реши сам, прежде чем открывать подсказки. Решения — под спойлерами. Для упражнений нужен Docker; приложение из [базовой теории](basics.ru.md) (`main.go` и `go.mod`) лежит в `code/examples/01-hello/`. Команды в решениях выполняются из `code/examples/`; подготовка терминала — в [базовой теории](basics.ru.md#как-запускать-примеры).
 
 ## 1. 🟢 Два контейнера из одного образа
 
@@ -40,8 +40,10 @@ Privet from 53b97f96b876
 
 **Файл решения:** [`solutions/01-two-containers.sh`](code/solutions/01-two-containers.sh)
 
+Всё решение одним скриптом (из папки `code/`): `bash solutions/01-two-containers.sh`. Или по шагам из `code/examples/`:
+
 ```bash
-docker build -t hello:multi .
+docker build -t hello:multi 01-hello
 docker run -d --name h1 -p 18080:8080 hello:multi
 docker run -d --name h2 -p 18081:8080 -e GREETING=Privet hello:multi
 curl -s localhost:18080
@@ -69,6 +71,19 @@ docker stop h1 h2 && docker rm h1 h2
 
 **Файл решения:** [`solutions/02-dockerignore/`](code/solutions/02-dockerignore/)
 
+**Запуск** (из `code/examples/`):
+
+```bash
+mkdir -p ../tmp-run/node_modules
+cp ../solutions/02-dockerignore/Dockerfile ../tmp-run/
+echo a > ../tmp-run/a.txt
+echo SECRET=1 > ../tmp-run/.env
+head -c 5000000 /dev/urandom > ../tmp-run/node_modules/big.bin
+printf '.env\nnode_modules\n' > ../tmp-run/.dockerignore
+docker build --no-cache --progress=plain ../tmp-run
+rm -rf ../tmp-run
+```
+
 ```dockerfile
 FROM alpine:3.22
 COPY . /ctx
@@ -82,7 +97,7 @@ node_modules
 ```
 
 ```text
-#5 transferring context: 111B done
+#5 transferring context: 112B done
 .dockerignore
 Dockerfile
 a.txt
@@ -108,11 +123,26 @@ a.txt
 
 **Файл решения:** [`solutions/03-trap/Dockerfile`](code/solutions/03-trap/Dockerfile)
 
+**Запуск** (из `code/examples/`):
+
+```bash
+docker build -t t:exec -f 04-pid1/Dockerfile.exec 04-pid1     # way 1
+docker run -d --init --name p3 t:exec
+time docker stop p3
+
+docker build -t t:trap ../solutions/03-trap                    # way 2
+docker run -d --name tr t:trap
+time docker stop tr
+docker logs tr                                                 # bye
+docker rm p3 tr
+```
+
 Способ 1: `--init`.
 
 ```bash
 docker run -d --init --name p3 t:exec    # t:exec — образ с CMD ["sleep", "300"]
 time docker stop p3                      # real 0m0.336s
+docker rm p3
 ```
 
 Способ 2: оболочка с `trap`.
@@ -154,6 +184,21 @@ g:ms   12.8MB
 <details><summary>Решение</summary>
 
 **Файл решения:** [`solutions/04-no-garbage/`](code/solutions/04-no-garbage/)
+
+**Запуск** (из `code/examples/`):
+
+```bash
+mkdir -p ../tmp-run && cp ../solutions/04-no-garbage/* ../tmp-run/
+head -c 20000000 /dev/zero > ../tmp-run/big.bin
+echo 'FROM alpine:3.22' | docker build -t g:base -
+for v in rm one ms; do docker build -t g:$v -f ../tmp-run/Dockerfile.$v ../tmp-run; done
+docker images g
+
+TOKEN=abc docker build --no-cache --progress=plain --secret id=token,env=TOKEN -t g:sec -f ../tmp-run/Dockerfile.secret ../tmp-run
+docker history g:sec --no-trunc | grep -c abc                  # 0
+docker run --rm g:sec ls /run/secrets                          # No such file or directory
+rm -rf ../tmp-run
+```
 
 Вариант 1: создание и удаление в одном `RUN`:
 

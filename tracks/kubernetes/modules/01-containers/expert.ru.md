@@ -9,7 +9,7 @@ part: 1
 tags: [container, docker, oci, image, dockerfile, containerd, runc, overlayfs, namespaces, cgroups, buildkit]
 versions: "Docker Engine 29.6.1 (BuildKit, containerd image store), runc, Go 1.24 для примеров"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-16
 ---
 
 # Контейнеры и Docker: экспертная теория
@@ -43,6 +43,25 @@ blobs/sha256/<digest> # все остальное: индекс, манифес�
 Всё адресуется по хэшу содержимого (content-addressable): одинаковые слои у разных образов хранятся и скачиваются один раз. В нашем индексе, кроме манифеста `linux/amd64`, лежит второй, с `vnd.docker.reference.type: attestation-manifest`: BuildKit по умолчанию добавляет к образу аттестацию происхождения сборки (provenance).
 
 Удаление файла в слое выражается специальной записью в tar (файл-«whiteout»), а не удалением байтов из нижнего слоя. Поэтому `RUN rm` не уменьшает образ (см. подвох ниже).
+
+**Запуск** (из `code/examples/`): разберите образ руками.
+
+```bash
+docker build -t hello:multi 01-hello
+mkdir -p ../tmp-run
+docker save hello:multi -o ../tmp-run/hello.tar
+tar -tf ../tmp-run/hello.tar
+tar -xOf ../tmp-run/hello.tar index.json
+rm -rf ../tmp-run
+```
+
+`index.json` — одна строка JSON; она указывает по digest на индекс образа (digest у вас будет свой):
+
+```text
+{"schemaVersion":2,"mediaType":"application/vnd.oci.image.index.v1+json","manifests":[{"mediaType":"application/vnd.oci.image.index.v1+json","digest":"sha256:35df…","size":855,"annotations":{"io.containerd.image.name":"docker.io/library/hello:multi","org.opencontainers.image.ref.name":"multi"}}]}
+```
+
+Дальше по цепочке: `tar -xOf ../tmp-run/hello.tar blobs/sha256/<digest>` выводит любой объект по его digest (выполните до удаления `tmp-run`).
 
 ### Как запускается контейнер
 
@@ -135,9 +154,60 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 Образ собран на `scratch` и содержит один файл `/hello`. Выполнить в нём можно только то, что в нём лежит. Для отладки в Kubernetes подключают эфемерный контейнер с инструментами к работающему поду (модуль 21).
 
+**Запуск** (из `code/examples/`): под в kind и эфемерный контейнер рядом с ним.
+
+```bash
+kind create cluster --name learn --wait 90s
+kubectl --context kind-learn create namespace learn-01
+kubectl --context kind-learn -n learn-01 wait --for=create serviceaccount/default --timeout=30s
+
+docker build -t hello:multi 01-hello
+kind load docker-image hello:multi --name learn
+kubectl --context kind-learn -n learn-01 run hello --image=hello:multi --image-pull-policy=IfNotPresent
+kubectl --context kind-learn -n learn-01 wait --for=condition=Ready pod/hello --timeout=60s
+kubectl --context kind-learn -n learn-01 exec hello -- sh -c ls      # fails: no sh
+
+kubectl --context kind-learn -n learn-01 debug hello --image=alpine:3.22 --target=hello --container=dbg --attach=false -- sleep 600
+kubectl --context kind-learn -n learn-01 wait --for=jsonpath='{.status.ephemeralContainerStatuses[0].state.running}' pod/hello --timeout=60s
+kubectl --context kind-learn -n learn-01 exec hello -c dbg -- ps -o pid,user,args
+kubectl --context kind-learn -n learn-01 exec hello -c dbg -- wget -qO- localhost:8080
+kubectl --context kind-learn -n learn-01 exec hello -c dbg -- ls /proc/1/root
+```
+
+```text
+PID   USER     COMMAND
+    1 root     /hello
+   21 root     sleep 600
+   31 root     ps -o pid,user,args
+
+Hello from hello
+
+dev
+etc
+hello
+proc
+product_uuid
+sys
+var
+```
+
+Отладочный контейнер видит процесс приложения (`--target`), его сеть (`localhost:8080`) и файловую систему (`/proc/1/root`). В ответе сервера имя хоста — имя пода. Кластер понадобится в двух следующих подвохах; удалить его — `kind delete cluster --name learn`.
+
 ### Подвох: удалённый файл остаётся в образе
 
 **Код:** [`solutions/04-no-garbage/Dockerfile.rm`](code/solutions/04-no-garbage/Dockerfile.rm)
+
+**Запуск** (из `code/examples/`):
+
+```bash
+mkdir -p ../tmp-run && cp ../solutions/04-no-garbage/Dockerfile.rm ../tmp-run/
+head -c 20000000 /dev/zero > ../tmp-run/big.bin
+docker build -t g:rm -f ../tmp-run/Dockerfile.rm ../tmp-run
+docker history g:rm
+rm -rf ../tmp-run
+```
+
+В истории видны оба слоя: `COPY big.bin /big.bin` на 20 МБ и `RUN rm /big.bin` на 4,1 кБ. Второй не отменяет первый.
 
 ```dockerfile
 FROM alpine:3.22
@@ -157,8 +227,19 @@ g:base 12.8MB
 
 **Код:** [`examples/05-arg-vs-env/Dockerfile`](code/examples/05-arg-vs-env/Dockerfile)
 
+**Запуск** (из `code/examples/`):
+
+```bash
+docker build --build-arg TOKEN=abc -t g:arg 05-arg-vs-env
+docker run --rm g:arg                      # run: TOKEN=[] MODE=[prod]
+docker run --rm -e TOKEN=xyz g:arg         # run: TOKEN=[xyz]: -e sets it only at run time
+docker history g:arg --no-trunc --format '{{.CreatedBy}}' | grep TOKEN=abc
+```
+
+BuildKit при сборке предупреждает сам: `SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data`.
+
 ```text
-$ docker build --build-arg TOKEN=abc -f D2 -t g:arg .
+$ docker build --build-arg TOKEN=abc -t g:arg 05-arg-vs-env
 $ docker run --rm g:arg
 run: TOKEN=[] MODE=[prod]
 $ docker history g:arg --no-trunc --format '{{.CreatedBy}}'
@@ -192,6 +273,21 @@ Hello from 6376d6528ca9
 
 **Код:** [`examples/06-healthcheck-ignored/Dockerfile`](code/examples/06-healthcheck-ignored/Dockerfile), [`examples/06-healthcheck-ignored/pod.yaml`](code/examples/06-healthcheck-ignored/pod.yaml)
 
+**Запуск** (из `code/examples/`; кластер `learn` и namespace `learn-01` созданы в [подвохе про scratch](#подвох-в-образе-на-scratch-нет-shell)):
+
+```bash
+docker build -t hc:1.0 06-healthcheck-ignored
+docker run -d --name hc hc:1.0
+sleep 8
+docker inspect hc --format 'docker health: {{.State.Health.Status}}'    # unhealthy
+docker rm -f hc
+
+kind load docker-image hc:1.0 --name learn
+kubectl --context kind-learn -n learn-01 apply -f 06-healthcheck-ignored/pod.yaml
+kubectl --context kind-learn -n learn-01 wait --for=condition=Ready pod/hc --timeout=90s
+kubectl --context kind-learn -n learn-01 get pod hc                     # 1/1 Running
+```
+
 Образ с `HEALTHCHECK --interval=2s CMD false`:
 
 ```text
@@ -207,6 +303,28 @@ Docker считает контейнер нездоровым, Kubernetes — г
 ### Подвох: latest в Kubernetes
 
 **Код:** [`examples/07-latest-in-kubernetes/pods.yaml`](code/examples/07-latest-in-kubernetes/pods.yaml)
+
+**Запуск** (из `code/examples/`, тот же кластер):
+
+```bash
+printf 'FROM alpine:3.22\nCMD ["sleep", "300"]\n' | docker build -t g:latest -t g:1.0 -
+kind load docker-image g:latest g:1.0 --name learn
+kubectl --context kind-learn -n learn-01 apply -f 07-latest-in-kubernetes/pods.yaml
+sleep 20
+kubectl --context kind-learn -n learn-01 get pods
+kubectl --context kind-learn -n learn-01 describe pod lt      # read Events at the bottom
+kind delete cluster --name learn                              # cleanup
+```
+
+Оба тега указывают на один образ, различается только политика загрузки:
+
+```text
+NAME     READY   STATUS             RESTARTS   AGE
+lt       0/1     ImagePullBackOff   0          20s
+pinned   1/1     Running            0          20s
+
+Warning  Failed  Failed to pull image "g:latest": ... pull access denied, repository does not exist or may require authorization
+```
 
 Образ `g:latest` загружен на ноду командой `kind load`, но под не стартует:
 
@@ -286,7 +404,7 @@ Always
 
 <details><summary>Ответ</summary>
 
-Порядок инструкций: сначала редко меняющееся (манифесты зависимостей, установка), потом исходники, потому что кэш сбрасывается с первого изменившегося шага. Плюс `.dockerignore`, чтобы мусор не попадал в контекст и не инвалидировал `COPY . .`. В опыте контекст уменьшился с 5 МБ до 111 байт.
+Порядок инструкций: сначала редко меняющееся (манифесты зависимостей, установка), потом исходники, потому что кэш сбрасывается с первого изменившегося шага. Плюс `.dockerignore`, чтобы мусор не попадал в контекст и не инвалидировал `COPY . .`. В опыте контекст уменьшился с 5 МБ до 112 байт.
 
 </details>
 
@@ -351,6 +469,14 @@ Namespaces дают отдельное представление о проце�
 <details><summary>Ответ</summary>
 
 Нет. В версии 1.24 удалён dockershim — прямая интеграция kubelet с Docker Engine. Образы формата OCI, собранные Docker, продолжают работать: kubelet запускает их через CRI-рантайм (`containerd` или CRI-O).
+
+</details>
+
+**16. Контейнер завершился с кодом 137. Что это значит?**
+
+<details><summary>Ответ</summary>
+
+137 = 128 + 9: процесс убит сигналом `SIGKILL`. Причины: он не завершился по `SIGTERM` за отведённое время (в опыте `sleep` после 10 с) или превысил лимит памяти. 143 = 128 + 15 — завершение по `SIGTERM`.
 
 </details>
 

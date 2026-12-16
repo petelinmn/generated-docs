@@ -89,3 +89,6 @@ tracks/**/dist/
 labs/work/
 labs/.venv/
 labs/.env
+
+# scratch folders of the run instructions
+tmp-run/

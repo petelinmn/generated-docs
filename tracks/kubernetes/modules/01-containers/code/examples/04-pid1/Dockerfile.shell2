@@ -1,10 +1,13 @@
 # Example: shell form with two commands keeps the shell as PID 1.
 #
 # Module: kubernetes/01-containers (advanced)
+# Folder: tracks/kubernetes/modules/01-containers/code/examples
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
 # Build:  docker build -t t:shell2 -f 04-pid1/Dockerfile.shell2 04-pid1
 # Run:    docker run -d --name p4 t:shell2; docker exec p4 ps -o pid,args
 #           1 /bin/sh -c sleep 300; echo done
 #           7 sleep 300
+# Clean:  docker rm -f p4
 # Tests:  bats tests (from the code/ folder)
 
 FROM alpine:3.22

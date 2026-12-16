@@ -2,7 +2,8 @@
 # Solution: exercise 1 — two containers from one image.
 #
 # Module: kubernetes/01-containers (exercises)
-# Run:    bash solutions/01-two-containers.sh   (from the code/ folder)
+# Folder: tracks/kubernetes/modules/01-containers/code
+# Run:    bash solutions/01-two-containers.sh
 # Prints: Hello from <id1> / Privet from <id2>, then removes both containers.
 # Tests:  bats tests (from the code/ folder)
 set -euo pipefail

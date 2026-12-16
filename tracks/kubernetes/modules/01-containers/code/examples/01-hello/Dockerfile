@@ -2,7 +2,11 @@
 # Example: multi-stage build — compile in one stage, ship only the binary.
 #
 # Module: kubernetes/01-containers (basics, advanced)
-# Build:  docker build -t hello:multi .
+# Folder: tracks/kubernetes/modules/01-containers/code/examples
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
+# Build:  docker build -t hello:multi 01-hello
+# Run:    docker run --rm -p 18080:8080 hello:multi     (Ctrl+C stops it)
+#         curl -s localhost:18080   ->  Hello from <container id>
 # Tests:  bats tests (from the code/ folder)
 
 # Stage 1: has the compiler, never shipped.

@@ -1,6 +1,12 @@
 // Example: the tiny HTTP server every example of the module packs into an image.
 //
 // Module: kubernetes/01-containers (basics)
+// Folder: tracks/kubernetes/modules/01-containers/code/examples
+//         (Git Bash: export MSYS_NO_PATHCONV=1)
+// Run:    docker build -t hello:multi 01-hello
+//         docker run --rm -p 18080:8080 hello:multi     (Ctrl+C stops it)
+//         curl -s localhost:18080   ->  Hello from <container id>
+// No Docker: cd 01-hello && go run .   ->  localhost:8080
 // Tests: bats tests (from the code/ folder)
 package main
 

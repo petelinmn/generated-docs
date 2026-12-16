@@ -1,8 +1,16 @@
 # Example: the image with a failing HEALTHCHECK runs as a Ready pod.
 #
 # Module: kubernetes/01-containers (expert)
-# Run:    kubectl -n learn-01 apply -f 06-healthcheck-ignored/pod.yaml
-#         kubectl -n learn-01 get pod hc   ->  READY 1/1, STATUS Running
+# Folder: tracks/kubernetes/modules/01-containers/code/examples
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
+# Setup:  kind create cluster --name learn --wait 90s
+#         kubectl --context kind-learn create namespace learn-01
+#         kubectl --context kind-learn -n learn-01 wait --for=create serviceaccount/default
+#         docker build -t hc:1.0 06-healthcheck-ignored
+#         kind load docker-image hc:1.0 --name learn
+# Run:    kubectl --context kind-learn -n learn-01 apply -f 06-healthcheck-ignored/pod.yaml
+#         kubectl --context kind-learn -n learn-01 get pod hc   ->  READY 1/1, STATUS Running
+# Clean:  kind delete cluster --name learn
 # Tests:  bats tests (from the code/ folder)
 apiVersion: v1
 kind: Pod

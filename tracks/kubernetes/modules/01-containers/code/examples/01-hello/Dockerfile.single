@@ -1,7 +1,10 @@
 # Example: single-stage build — simple, but the image keeps the whole Go toolchain.
 #
 # Module: kubernetes/01-containers (basics)
-# Build:  docker build -t hello:single -f Dockerfile.single .
+# Folder: tracks/kubernetes/modules/01-containers/code/examples
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
+# Build:  docker build -t hello:single -f 01-hello/Dockerfile.single 01-hello
+# Check:  docker images hello:single   ->  about 516MB
 # Tests:  bats tests (from the code/ folder)
 
 # Base image with the Go compiler: ~500 MB end up in the final image.

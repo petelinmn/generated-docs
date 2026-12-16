@@ -1,8 +1,12 @@
 # Solution: exercise 4, fix 2 — use the big file in a throwaway stage.
 #
 # Module: kubernetes/01-containers (exercises)
-# Build:  head -c 20000000 /dev/zero > big.bin
-#         docker build -t g:ms -f Dockerfile.ms .   ->  same size as alpine:3.22
+# Folder: tracks/kubernetes/modules/01-containers/code/solutions
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
+# Run:    mkdir -p ../tmp-run && head -c 20000000 /dev/zero > ../tmp-run/big.bin
+#         docker build -t g:ms -f 04-no-garbage/Dockerfile.ms ../tmp-run
+#         docker images g:ms   ->  12.8MB
+# Clean:  rm -rf ../tmp-run
 # Tests:  bats tests (from the code/ folder)
 
 FROM alpine:3.22 AS build

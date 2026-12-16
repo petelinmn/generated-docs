@@ -1,12 +1,18 @@
 # Example: the same local image as :latest and as :1.0 on a kind node.
 #
 # Module: kubernetes/01-containers (expert)
-# Prepare: printf 'FROM alpine:3.22\n' | docker build -t g:latest -t g:1.0 -
-#          kind load docker-image g:latest g:1.0 --name learn
-#          (build rather than `docker tag alpine:3.22 ...`: kind load fails on a re-tagged
-#          multi-platform image when Docker uses the containerd image store)
-# Run:     kubectl -n learn-01 apply -f 07-latest-in-kubernetes/pods.yaml
-#          kubectl -n learn-01 get pods   ->  lt ErrImagePull / ImagePullBackOff, pinned Running
+# Folder: tracks/kubernetes/modules/01-containers/code/examples
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
+# Setup:  kind create cluster --name learn --wait 90s
+#         kubectl --context kind-learn create namespace learn-01
+#         kubectl --context kind-learn -n learn-01 wait --for=create serviceaccount/default
+#         printf 'FROM alpine:3.22\nCMD ["sleep", "300"]\n' | docker build -t g:latest -t g:1.0 -
+#         kind load docker-image g:latest g:1.0 --name learn
+#         (build rather than `docker tag alpine:3.22 ...`: kind load fails on a re-tagged
+#         multi-platform image when Docker uses the containerd image store)
+# Run:    kubectl --context kind-learn -n learn-01 apply -f 07-latest-in-kubernetes/pods.yaml
+#         kubectl --context kind-learn -n learn-01 get pods   ->  lt ImagePullBackOff, pinned Running
+# Clean:  kind delete cluster --name learn
 # Tests:   bats tests (from the code/ folder)
 apiVersion: v1
 kind: Pod

@@ -1,8 +1,12 @@
 # Solution: exercise 4 — the broken starting point (20 MB stays in the image).
 #
 # Module: kubernetes/01-containers (exercises)
-# Build:  head -c 20000000 /dev/zero > big.bin
-#         docker build -t g:rm -f Dockerfile.rm .   ->  32.8MB
+# Folder: tracks/kubernetes/modules/01-containers/code/solutions
+#         (Git Bash: export MSYS_NO_PATHCONV=1)
+# Run:    mkdir -p ../tmp-run && head -c 20000000 /dev/zero > ../tmp-run/big.bin
+#         docker build -t g:rm -f 04-no-garbage/Dockerfile.rm ../tmp-run
+#         docker images g:rm   ->  32.8MB (the broken version)
+# Clean:  rm -rf ../tmp-run
 # Tests:  bats tests (from the code/ folder)
 
 FROM alpine:3.22

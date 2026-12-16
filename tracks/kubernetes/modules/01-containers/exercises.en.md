@@ -8,14 +8,14 @@ slug: 01-containers
 part: 1
 tags: [container, docker, dockerfile, multi-stage-build, pid1, dockerignore]
 status: draft
-updated: 2026-12-10
+updated: 2026-12-16
 ---
 
 # Exercises: containers and Docker
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. Solutions are under spoilers. The exercises need Docker; the application from [basics](basics.en.md) (`main.go` and `go.mod`) lies in the `app/` folder.
+> Solve it yourself before opening the hints. Solutions are under spoilers. The exercises need Docker; the application from [basics](basics.en.md) (`main.go` and `go.mod`) lies in `code/examples/01-hello/`. The commands in the solutions run from `code/examples/`; the terminal setup is in [basics](basics.en.md#how-to-run-the-examples).
 
 ## 1. 🟢 Two containers from one image
 
@@ -40,8 +40,10 @@ The `GREETING` environment variable is set with the `-e` flag, the host port is 
 
 **Solution file:** [`solutions/01-two-containers.sh`](code/solutions/01-two-containers.sh)
 
+The whole solution as one script (from the `code/` folder): `bash solutions/01-two-containers.sh`. Or step by step from `code/examples/`:
+
 ```bash
-docker build -t hello:multi .
+docker build -t hello:multi 01-hello
 docker run -d --name h1 -p 18080:8080 hello:multi
 docker run -d --name h2 -p 18081:8080 -e GREETING=Privet hello:multi
 curl -s localhost:18080
@@ -69,6 +71,19 @@ You need a `.dockerignore` file next to the Dockerfile. Compare the context size
 
 **Solution file:** [`solutions/02-dockerignore/`](code/solutions/02-dockerignore/)
 
+**Run** (from `code/examples/`):
+
+```bash
+mkdir -p ../tmp-run/node_modules
+cp ../solutions/02-dockerignore/Dockerfile ../tmp-run/
+echo a > ../tmp-run/a.txt
+echo SECRET=1 > ../tmp-run/.env
+head -c 5000000 /dev/urandom > ../tmp-run/node_modules/big.bin
+printf '.env\nnode_modules\n' > ../tmp-run/.dockerignore
+docker build --no-cache --progress=plain ../tmp-run
+rm -rf ../tmp-run
+```
+
 ```dockerfile
 FROM alpine:3.22
 COPY . /ctx
@@ -82,7 +97,7 @@ node_modules
 ```
 
 ```text
-#5 transferring context: 111B done
+#5 transferring context: 112B done
 .dockerignore
 Dockerfile
 a.txt
@@ -108,11 +123,26 @@ Someone inside the container must react to `SIGTERM`: either an init process or 
 
 **Solution file:** [`solutions/03-trap/Dockerfile`](code/solutions/03-trap/Dockerfile)
 
+**Run** (from `code/examples/`):
+
+```bash
+docker build -t t:exec -f 04-pid1/Dockerfile.exec 04-pid1     # way 1
+docker run -d --init --name p3 t:exec
+time docker stop p3
+
+docker build -t t:trap ../solutions/03-trap                    # way 2
+docker run -d --name tr t:trap
+time docker stop tr
+docker logs tr                                                 # bye
+docker rm p3 tr
+```
+
 Way 1: `--init`.
 
 ```bash
 docker run -d --init --name p3 t:exec    # t:exec is an image with CMD ["sleep", "300"]
 time docker stop p3                      # real 0m0.336s
+docker rm p3
 ```
 
 Way 2: a shell with `trap`.
@@ -154,6 +184,21 @@ A file cannot be deleted from an already created layer. Either create and delete
 <details><summary>Solution</summary>
 
 **Solution file:** [`solutions/04-no-garbage/`](code/solutions/04-no-garbage/)
+
+**Run** (from `code/examples/`):
+
+```bash
+mkdir -p ../tmp-run && cp ../solutions/04-no-garbage/* ../tmp-run/
+head -c 20000000 /dev/zero > ../tmp-run/big.bin
+echo 'FROM alpine:3.22' | docker build -t g:base -
+for v in rm one ms; do docker build -t g:$v -f ../tmp-run/Dockerfile.$v ../tmp-run; done
+docker images g
+
+TOKEN=abc docker build --no-cache --progress=plain --secret id=token,env=TOKEN -t g:sec -f ../tmp-run/Dockerfile.secret ../tmp-run
+docker history g:sec --no-trunc | grep -c abc                  # 0
+docker run --rm g:sec ls /run/secrets                          # No such file or directory
+rm -rf ../tmp-run
+```
 
 Variant 1: create and delete in one `RUN`:
 
