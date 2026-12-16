@@ -1,5 +1,5 @@
 ---
-title: "C# / .NET"
+title: "C#"
 lang: en
 track: csharp
 kind: track
@@ -12,7 +12,7 @@ status: draft
 updated: 2026-12-01
 ---
 
-# C# / .NET
+# C#
 
 🌐 [Русский](overview.ru.md) · **English**
 

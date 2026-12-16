@@ -13,14 +13,21 @@ const track = computed(() => {
   const title = m && (theme.value.trackTitles as Record<string, string> | undefined)?.[m[2]]
   if (!m || !title) return null
   const icon = (theme.value.trackIcons as Record<string, string>)[m[2]]
-  return { title, icon, link: `${m[1]}/overview` }
+  const parent = (theme.value.trackParents as Record<string, { title: string; link?: string }> | undefined)?.[m[2]]
+  return { title, icon, link: `${m[1]}/overview`, parent: parent && { ...parent, link: parent.link && withBase(parent.link) } }
 })
 </script>
 
 <template>
-  <a v-if="track" class="track-name" :href="track.link" :title="track.title">
-    <span class="track-icon small" :style="{ backgroundImage: `url(${track.icon})` }" aria-hidden="true" />{{ track.title }}
-  </a>
+  <span v-if="track" class="track-name">
+    <template v-if="track.parent">
+      <component :is="track.parent.link ? 'a' : 'span'" class="parent" :href="track.parent.link">{{ track.parent.title }}</component>
+      <span class="parent" aria-hidden="true"> › </span>
+    </template>
+    <a :href="track.link" :title="track.title">
+      <span class="track-icon small" :style="{ backgroundImage: `url(${track.icon})` }" aria-hidden="true" />{{ track.title }}
+    </a>
+  </span>
 </template>
 
 <style>
@@ -38,6 +45,17 @@ const track = computed(() => {
   font-size: 14px;
   font-weight: 600;
   line-height: 26px;
+}
+.track-name .parent {
+  font-weight: 400;
+}
+.track-name a.parent:hover {
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .track-name .parent {
+    display: none;
+  }
 }
 .track-name:hover {
   border-color: var(--vp-c-brand-1);

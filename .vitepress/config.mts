@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { glossaryModule, glossaryScopes, termHints } from './glossary.mts'
-import { groupTracks } from './groups.mts'
+import { groupTracks, parentTrack, umbrellaOf } from './groups.mts'
 import { isHomePage, trackCards, trackIcon, trackIconUrl } from './home.mts'
 import { paragraphNumbers } from './paragraphs.mts'
 import { localeSearchIndex } from './search.mts'
@@ -106,16 +106,26 @@ function summaryCodeSpans() {
 function localeThemeConfig(lang: Lang) {
   const sidebar: Record<string, any> = {}
   for (const t of tracks) sidebar[`${langPrefix(lang)}/tracks/${t}/`] = trackSidebar(t, lang)
+  const parents = Object.fromEntries(tracks.flatMap((t) => {
+    const p = parentTrack[t]
+    if (p) return [[t, { title: trackTitle(p, lang), link: `${langPrefix(lang)}/tracks/${p}/overview` }]]
+    const umbrella = umbrellaOf(t)
+    return umbrella ? [[t, { title: umbrella }]] : []
+  }))
   return {
     nav: [
       { text: lang === 'ru' ? 'Треки' : 'Tracks', items: groupTracks(tracks, lang).map((g) => ({
         text: g.title,
         // The menu renders `text` as HTML.
-        items: g.tracks.map((t) => ({ text: trackIcon(t, base, 'small') + escapeHtml(trackTitle(t, lang)), link: `${langPrefix(lang)}/tracks/${t}/overview` })),
+        items: g.tracks.map((t) => {
+          const label = trackIcon(t, base, 'small') + escapeHtml(trackTitle(t, lang))
+          return { text: parentTrack[t] ? `<span class="nav-child">${label}</span>` : label, link: `${langPrefix(lang)}/tracks/${t}/overview` }
+        }),
       })) },
       { text: lang === 'ru' ? 'Прогресс' : 'Progress', link: '/progress' },
     ],
     sidebar,
+    trackParents: parents,
     trackTitles: Object.fromEntries(tracks.map((t) => [t, trackTitle(t, lang)])),
     trackIcons: Object.fromEntries(tracks.map((t) => [t, trackIconUrl(t, base)])),
     outline: { level: [2, 3], label: lang === 'ru' ? 'На этой странице' : 'On this page' },

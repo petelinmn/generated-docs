@@ -21,7 +21,7 @@
 
 | Трек | О чём |
 |---|---|
-| [C# / .NET](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность |
+| [C#](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность |
 | [ASP.NET Core](tracks/aspnet-core/overview.ru.md) | хостинг, middleware, маршрутизация, Minimal API и MVC, аутентификация, кэширование, Kestrel, развёртывание |
 | [Blazor](tracks/blazor/overview.ru.md) | компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность |
 | [Unity](tracks/unity/overview.ru.md) | редактор, компоненты и скрипты на C#, физика, интерфейс, рендеринг, производительность, DOTS, сборка |
@@ -32,8 +32,7 @@
 | Трек | О чём |
 |---|---|
 | [Python](tracks/python/overview.ru.md) | язык, типизация, asyncio, pytest, FastAPI, работа с данными |
-| [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер |
-| [TypeScript](tracks/typescript/overview.ru.md) | система типов, дженерики, условные типы, конфигурация, vitest |
+| [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер<br>↳ [TypeScript](tracks/typescript/overview.ru.md): система типов, дженерики, условные типы, конфигурация, vitest |
 | [Go](tracks/golang/overview.ru.md) | типы и интерфейсы, ошибки, горутины и каналы, HTTP-сервисы, память и профилирование |
 | [Rust](tracks/rust/overview.ru.md) | владение и заимствование, трейты, ошибки, многопоточность и async, unsafe, производительность |
 
@@ -51,8 +50,7 @@
 |---|---|
 | [PostgreSQL](tracks/postgresql/overview.ru.md) | реляционная модель, SQL, схема и DDL, индексы, транзакции, репликация, резервное копирование |
 | [Microsoft SQL Server](tracks/mssql/overview.ru.md) | T-SQL, схема и DDL, индексы, транзакции и блокировки, планы запросов, эксплуатация |
-| [Oracle Database](tracks/oracle/overview.ru.md) | архитектура, типы и ограничения, транзакции и undo, индексы, оптимизатор, резервное копирование, высокая доступность |
-| [PL/SQL](tracks/plsql/overview.ru.md) | блоки, SQL в коде, курсоры, исключения, пакеты, массовая обработка, триггеры |
+| [Oracle Database](tracks/oracle/overview.ru.md) | архитектура, типы и ограничения, транзакции и undo, индексы, оптимизатор, резервное копирование, высокая доступность<br>↳ [PL/SQL](tracks/plsql/overview.ru.md): блоки, SQL в коде, курсоры, исключения, пакеты, массовая обработка, триггеры |
 | [OpenSearch](tracks/opensearch/overview.ru.md) | индексы и отображения, анализ текста, поисковые запросы, агрегации, шарды, векторный поиск |
 | [Redis](tracks/redis/overview.ru.md) | структуры данных, кеширование, персистентность, транзакции и скрипты, потоки, репликация и кластер, вероятностные типы, JSON и поиск, безопасность, внутреннее устройство |
 | [RabbitMQ](tracks/rabbitmq/overview.ru.md) | модель AMQP, обменники и очереди, надёжность, кворумные очереди, кластер, безопасность |
@@ -97,8 +95,7 @@
 
 | Трек | О чём |
 |---|---|
-| [LLM](tracks/llm/overview.ru.md) | как работают LLM, API, tool use, RAG, агенты, MCP, evals |
-| [Claude](tracks/claude/overview.ru.md) | Claude API, Claude Code, tool use, MCP, агенты и production |
+| [LLM](tracks/llm/overview.ru.md) | как работают LLM, API, tool use, RAG, агенты, MCP, evals<br>↳ [Claude](tracks/claude/overview.ru.md): Claude API, Claude Code, tool use, MCP, агенты и production |
 
 Новую технологию можно добавить в любой момент: `/learn <технология>` создаст трек по тем же правилам.
 

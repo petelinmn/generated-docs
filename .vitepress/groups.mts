@@ -13,6 +13,14 @@ export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = 
   { title: { ru: 'ИИ', en: 'AI' }, tracks: ['llm', 'claude'] },
 ]
 
+// A child track is shown inside its parent track: keep it right after the parent in its group.
+export const parentTrack: Record<string, string> = { plsql: 'oracle', typescript: 'javascript', claude: 'llm' }
+
+// Groups that are a technology of their own: their name is shown before the track name in the header.
+const umbrellaGroups = ['.NET']
+export const umbrellaOf = (track: string) =>
+  trackGroups.find((g) => umbrellaGroups.includes(g.title.en) && g.tracks.includes(track))?.title.en
+
 // A track missing from the groups still has to be reachable from the menu.
 export function groupTracks(tracks: string[], lang: Lang) {
   const grouped = new Set(trackGroups.flatMap((g) => g.tracks))

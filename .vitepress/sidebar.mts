@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { parentTrack } from './groups.mts'
 
 export type Lang = 'ru' | 'en'
 
@@ -130,6 +131,10 @@ export function trackSidebar(track: string, lang: Lang) {
   const items: any[] = [{ text: l.track, link: `${prefix}/tracks/${track}/overview` }]
   if (fs.existsSync(path.join(root, 'tracks', track, `glossary.${lang}.md`))) {
     items.push({ text: l.glossary, link: `${prefix}/tracks/${track}/glossary` })
+  }
+
+  for (const child of listTracks().filter((t) => parentTrack[t] === track)) {
+    items.push({ text: trackTitle(child, lang), link: `${prefix}/tracks/${child}/overview` })
   }
 
   for (const kind of kindOrder) {

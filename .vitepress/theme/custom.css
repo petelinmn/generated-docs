@@ -185,3 +185,43 @@ html.terms-off .vp-doc .term code {
   border-radius: 12px;
   background: var(--vp-c-bg-soft);
 }
+
+/* The "Tracks" menu: tracks are indented under their group, child tracks under their parent. */
+.VPMenuGroup .title {
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+.VPMenuGroup .VPMenuLink a,
+.VPNavScreenMenuGroupLink {
+  padding-left: 24px;
+}
+.nav-child::before {
+  content: '└';
+  margin: 0 6px 0 8px;
+  color: var(--vp-c-text-3);
+}
+
+/* A child track inside the card of its parent: its link lies above the clickable card. */
+.vp-doc table.track-cards td + td a {
+  position: relative;
+  z-index: 1;
+}
+.vp-doc table.track-cards td + td a::before {
+  content: none;
+}
+.vp-doc table.track-cards td + td .track-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 0 4px;
+  vertical-align: -4px;
+  border-radius: 4px;
+  background-size: 13px 13px;
+}
+.vp-doc table.track-cards td + td a {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+.vp-doc table.track-cards td + td a:hover {
+  text-decoration: underline;
+}
