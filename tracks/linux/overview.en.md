@@ -97,6 +97,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Operating systems](../operating-systems/overview.en.md) — the principles behind the Linux tools
 - what lies under the command line you use: [What an operating system does](../operating-systems/modules/01-os-structure/overview.en.md)
 - [Infrastructure security: host hardening](../infrastructure-security/modules/02-host-hardening/overview.en.md)
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

@@ -79,6 +79,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Python](../python/overview.en.md) — the language of the examples
 - [Architecture and system design](../system-design/overview.en.md) — the same at system scale: architecture styles, reliability, events
 - [Testing](../testing/overview.en.md)
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

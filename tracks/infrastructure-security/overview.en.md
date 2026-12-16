@@ -68,6 +68,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Identity](../identity/overview.en.md) — access for people and services
 - [Observability](../observability/overview.en.md) — logs and metrics for detection
 - [Glossary](glossary.en.md) — short explanations of concepts used in the track
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

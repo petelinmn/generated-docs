@@ -71,3 +71,4 @@ def test_provider_keeps_the_consumer_contract():
 - [ASP.NET Core](../../../aspnet-core/overview.ru.md)
 - [CI/CD](../../../cicd/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [Валидация схемы и её эволюция](../../../mongodb/modules/10-schema-validation/overview.ru.md)

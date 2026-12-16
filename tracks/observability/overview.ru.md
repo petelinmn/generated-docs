@@ -66,6 +66,7 @@ Observability (наблюдаемость) — способность понят
 - [System design](../system-design/overview.ru.md) — надёжность и целевые показатели
 - [Безопасность инфраструктуры: обнаружение и мониторинг](../infrastructure-security/modules/11-detection-and-monitoring/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

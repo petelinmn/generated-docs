@@ -100,6 +100,7 @@ System design — это умение превратить требования 
 - [Криптография](../cryptography/overview.ru.md) — примитивы, на которых строится защита системы
 - [Идентификация · Zero Trust и авторизация в масштабе](../identity/modules/14-zero-trust-and-authz-at-scale/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

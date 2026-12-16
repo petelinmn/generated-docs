@@ -100,6 +100,7 @@ ASP.NET Core — кроссплатформенный фреймворк .NET д
 - [Архитектура и system design](../system-design/overview.ru.md)
 - [Docker](../docker/overview.ru.md) и [Kubernetes](../kubernetes/overview.ru.md) — развёртывание
 - [Тестирование](../testing/overview.ru.md)
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

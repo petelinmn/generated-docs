@@ -100,6 +100,7 @@ docker exec -it clickhouse clickhouse-client --database learn
 - [Python](../python/overview.ru.md) — язык клиента в примерах
 - [Docker](../docker/overview.ru.md) — запуск сервера
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

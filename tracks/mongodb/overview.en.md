@@ -68,6 +68,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Database internals](../databases-internals/overview.en.md) — B-trees, replication, MVCC
 - [Distributed systems](../distributed-systems/overview.en.md) — consistency and consensus
 - [Kafka](../kafka/overview.en.md) — CDC and event streams
+- [Glossary](glossary.en.md) — short explanations of the track terms
 
 ## Sources
 

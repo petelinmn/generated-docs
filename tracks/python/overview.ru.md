@@ -105,6 +105,7 @@ Python — интерпретируемый язык общего назначе
 - [Алгоритмы и структуры данных](../algorithms/overview.ru.md) — примеры на Python
 - [Идентификация · Реализация на Python](../identity/modules/12-implementation-in-python/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

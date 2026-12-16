@@ -70,6 +70,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Distributed systems](../distributed-systems/overview.en.md) — testing failures
 - [Testing distributed systems](../distributed-systems/modules/16-testing-distributed-systems/overview.en.md)
 - [Glossary](glossary.en.md) — short explanations of the track terms
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

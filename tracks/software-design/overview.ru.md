@@ -79,6 +79,7 @@ updated: 2026-12-02
 - [Python](../python/overview.ru.md) — язык примеров
 - [Архитектура и system design](../system-design/overview.ru.md) — то же в масштабе системы: стили архитектуры, надёжность, события
 - [Тестирование](../testing/overview.ru.md)
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

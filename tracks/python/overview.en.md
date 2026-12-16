@@ -105,6 +105,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Algorithms and data structures](../algorithms/overview.en.md) — examples in Python
 - [Identity · Implementation in Python](../identity/modules/12-implementation-in-python/overview.en.md)
 - [Testing](../testing/overview.en.md)
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

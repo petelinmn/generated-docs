@@ -68,6 +68,7 @@ updated: 2026-12-15
 - [Идентичность](../identity/overview.ru.md) — доступ людей и сервисов
 - [Observability](../observability/overview.ru.md) — журналы и метрики для обнаружения
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

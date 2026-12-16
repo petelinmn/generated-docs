@@ -66,6 +66,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [System design](../system-design/overview.en.md) — reliability and targets
 - [Infrastructure security: detection and monitoring](../infrastructure-security/modules/11-detection-and-monitoring/overview.en.md)
 - [Testing](../testing/overview.en.md)
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

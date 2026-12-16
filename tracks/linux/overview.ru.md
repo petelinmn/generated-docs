@@ -97,6 +97,7 @@ Linux — ядро операционной системы с открытым �
 - [Операционные системы](../operating-systems/overview.ru.md) — принципы, стоящие за инструментами Linux
 - как устроено то, чем вы пользуетесь в командной строке: [Что делает операционная система](../operating-systems/modules/01-os-structure/overview.ru.md)
 - [Безопасность инфраструктуры: усиление хоста](../infrastructure-security/modules/02-host-hardening/overview.ru.md)
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

@@ -70,6 +70,7 @@ updated: 2026-12-15
 - [Observability](../observability/overview.ru.md) — трассировка распределённых запросов
 - [Тестирование](../testing/overview.ru.md) — детерминированные тесты
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

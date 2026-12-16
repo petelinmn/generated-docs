@@ -100,6 +100,7 @@ Recipes are shared with the C# track:
 - [Architecture and system design](../system-design/overview.en.md)
 - [Docker](../docker/overview.en.md) and [Kubernetes](../kubernetes/overview.en.md) — deployment
 - [Testing](../testing/overview.en.md)
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

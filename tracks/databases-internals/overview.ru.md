@@ -69,6 +69,7 @@ updated: 2026-12-15
 - [Распределённые системы](../distributed-systems/overview.ru.md) — репликация и консенсус
 - [Операционные системы](../operating-systems/overview.ru.md) — файловые системы и память
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

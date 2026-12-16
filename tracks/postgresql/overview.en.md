@@ -102,6 +102,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default de
 - [ClickHouse](../clickhouse/overview.en.md) — a columnar DBMS for reports over large volumes
 - [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 - [Testing](../testing/overview.en.md)
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

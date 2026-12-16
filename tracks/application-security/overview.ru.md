@@ -69,6 +69,7 @@ updated: 2026-12-14
 - [Архитектура и system design](../system-design/overview.ru.md) — [архитектура безопасности](../system-design/modules/15-security-architecture/overview.ru.md)
 - [JavaScript](../javascript/modules/20-security/overview.ru.md), [Angular](../angular/modules/18-security/overview.ru.md), [Blazor](../blazor/modules/18-security/overview.ru.md) — защита на стороне интерфейса
 - [LLM](../llm/modules/16-security/overview.ru.md) — prompt injection и агенты
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

@@ -103,6 +103,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Linux](../linux/overview.en.md) — the file system, memory and diagnostics
 - [ClickHouse](../clickhouse/overview.en.md) — when you need aggregations rather than full-text search
 - [Observability](../observability/overview.en.md) — logs in Loki and search metrics
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

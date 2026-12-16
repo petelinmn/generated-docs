@@ -70,6 +70,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Entity Framework Core](../entity-framework-core/overview.en.md) — an ORM on top of SQL
 - [Application security](../application-security/overview.en.md) — SQL injection
 - [Glossary](glossary.en.md) — short explanations of concepts used in the track
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 

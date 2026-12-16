@@ -103,6 +103,7 @@ docker run -d --name opensearch -p 9200:9200 \
 - [Linux](../linux/overview.ru.md) — файловая система, память и диагностика
 - [ClickHouse](../clickhouse/overview.ru.md) — когда нужны агрегации, а не полнотекстовый поиск
 - [Observability](../observability/overview.ru.md) — логи в Loki и метрики поиска
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

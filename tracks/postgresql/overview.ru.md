@@ -102,6 +102,7 @@ docker exec -it learn-postgres psql -U postgres -d learn
 - [ClickHouse](../clickhouse/overview.ru.md) — колоночная СУБД для отчётов по большим объёмам
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 - [Тестирование](../testing/overview.ru.md)
+- [MongoDB](../mongodb/overview.ru.md)
 
 ## Источники
 

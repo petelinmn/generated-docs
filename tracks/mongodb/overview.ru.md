@@ -68,6 +68,7 @@ MongoDB — документная база данных: записи хран�
 - [Устройство баз данных](../databases-internals/overview.ru.md) — B-деревья, репликация, MVCC
 - [Распределённые системы](../distributed-systems/overview.ru.md) — согласованность и консенсус
 - [Kafka](../kafka/overview.ru.md) — CDC и потоки событий
+- [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 
 ## Источники
 

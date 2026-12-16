@@ -69,6 +69,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Distributed systems](../distributed-systems/overview.en.md) — replication and consensus
 - [Operating systems](../operating-systems/overview.en.md) — file systems and memory
 - [Glossary](glossary.en.md) — short explanations of concepts used in the track
+- [MongoDB](../mongodb/overview.en.md)
 
 ## Sources
 
