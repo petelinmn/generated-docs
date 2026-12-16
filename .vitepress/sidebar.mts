@@ -3,6 +3,18 @@ import path from 'node:path'
 
 export type Lang = 'ru' | 'en'
 
+// `SITE_LANG=en|ru` builds the site of one language (see config.mts): its addresses have no /ru/ or /en/.
+// Without it one site holds both languages, each in its folder.
+export const siteLang = process.env.SITE_LANG as Lang | undefined
+export const langPrefix = (lang: Lang) => (siteLang ? '' : `/${lang}`)
+
+// Page path as VitePress knows it -> its language and the path inside that language.
+export function splitLang(rel: string): { lang: Lang; page: string } | null {
+  if (siteLang) return { lang: siteLang, page: rel }
+  const m = rel.match(/^(ru|en)\/(.*)$/)
+  return m ? { lang: m[1] as Lang, page: m[2] } : null
+}
+
 interface Material {
   dir: string // path relative to the repo root, e.g. tracks/kubernetes/modules/04-pods
   kind: string // modules | libraries | recipes | tools | projects
@@ -112,7 +124,7 @@ function materialItem(m: Material, lang: Lang, prefix: string) {
 }
 
 export function trackSidebar(track: string, lang: Lang) {
-  const prefix = `/${lang}`
+  const prefix = langPrefix(lang)
   const l = labels[lang]
   const materials = listMaterials(track, lang)
   const items: any[] = [{ text: l.track, link: `${prefix}/tracks/${track}/overview` }]
@@ -157,7 +169,7 @@ function reviewItems(track: string, lang: Lang) {
     .sort((a, b) => Number(b === 'overview') - Number(a === 'overview') || a.localeCompare(b))
     .map((name) => ({
       text: name === 'overview' ? labels[lang].overview : frontMatter(path.join(dir, name + suffix)).title || name,
-      link: `/${lang}/tracks/${track}/code-review/${name}`,
+      link: `${langPrefix(lang)}/tracks/${track}/code-review/${name}`,
     }))
 }
 

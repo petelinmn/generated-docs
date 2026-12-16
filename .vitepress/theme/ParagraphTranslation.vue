@@ -5,7 +5,7 @@ import { onContentUpdated, useData, useRoute, withBase } from 'vitepress'
 import { nextTick, onMounted, onUnmounted, ref, render, h, watch } from 'vue'
 
 const route = useRoute()
-const { theme } = useData()
+const { theme, lang: pageLang } = useData()
 const box = ref<HTMLElement>()
 const shown = ref<{ html: string; lang: string }>()
 const position = ref({ top: '0px', left: '0px', width: '0px' })
@@ -18,7 +18,7 @@ function close() {
   anchor = null
 }
 
-const currentLang = () => (route.path.match(/\/(ru|en)\//)?.[1] === 'en' ? 'en' : 'ru')
+const currentLang = () => (pageLang.value.startsWith('ru') ? 'ru' : 'en')
 
 function addButtons() {
   const lang = currentLang()
@@ -52,8 +52,9 @@ async function show(button: HTMLElement) {
   const lang = currentLang() === 'ru' ? 'en' : 'ru'
   // the other language is either a part of this site or a site of its own on the same origin
   const otherSite = theme.value.otherSite
-  const prefix = otherSite ? `${otherSite.base}${lang}/` : withBase(`/${lang}/`)
-  const path = route.path.replace(withBase(`/${currentLang()}/`), prefix)
+  const path = otherSite
+    ? route.path.replace(withBase('/'), otherSite.base)
+    : route.path.replace(withBase(`/${currentLang()}/`), withBase(`/${lang}/`))
   anchor = button
   let html: string
   try {

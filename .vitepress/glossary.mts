@@ -6,7 +6,7 @@
 // Terms are marked while the site is built, so the documents themselves stay untouched.
 import fs from 'node:fs'
 import path from 'node:path'
-import type { Lang } from './sidebar.mts'
+import { langPrefix, siteLang, splitLang, type Lang } from './sidebar.mts'
 
 export interface Term {
   id: string
@@ -47,7 +47,7 @@ function inlineHtml(text: string, track: string, lang: Lang, base: string): stri
           if (/^https?:/.test(href)) return `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`
           const [file, hash] = href.split('#')
           const target = path.posix.normalize(path.posix.join('tracks', track, file)).replace(/\.(ru|en)\.md$/, '')
-          return `<a href="${base}${lang}/${target}${hash ? '#' + hash : ''}">${label}</a>`
+          return `<a href="${base}${langPrefix(lang).slice(1)}${siteLang ? '' : '/'}${target}${hash ? '#' + hash : ''}">${label}</a>`
         })
     })
     .join('')
@@ -124,13 +124,14 @@ export function termHints(md: any, base: string) {
 
   md.core.ruler.push('term-hints', (state: any) => {
     const rel: string = state.env?.relativePath ?? ''
-    const page = rel.match(/^(ru|en)\/tracks\/([^/]+)\/(.+)\.md$/)
-    if (!page || page[3] === 'glossary') return
-    const glossary = glossaryFor(page[2], page[1] as Lang)
+    const at = splitLang(rel)
+    const page = at?.page.match(/^tracks\/([^/]+)\/(.+)\.md$/)
+    if (!at || !page || page[2] === 'glossary') return
+    const glossary = glossaryFor(page[1], at.lang)
     if (!glossary?.pattern) return
-    if (glossary.only && !page[3].startsWith(`${glossary.only}/`)) return
+    if (glossary.only && !page[2].startsWith(`${glossary.only}/`)) return
 
-    const applies = (term: Term) => !term.scope.length || term.scope.some((s) => page[3].startsWith(`${s}/`))
+    const applies = (term: Term) => !term.scope.length || term.scope.some((s) => page[2].startsWith(`${s}/`))
     const find = (map: Map<string, Spelling[]>, word: string) =>
       map.get(word.toLowerCase())?.find((s) => (!s.exact || s.exact === word) && applies(s.term))?.term
     let seen = new Set<string>()

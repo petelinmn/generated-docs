@@ -26,7 +26,7 @@ export function trackCards(md: MarkdownIt, base: string) {
     return self.renderToken(tokens, idx, options)
   }
   md.core.ruler.push('track-cards', (state) => {
-    if (!/^(ru|en)\/index\.md$/.test((state.env as any)?.relativePath ?? '')) return
+    if (!isHomePage((state.env as any)?.relativePath ?? '')) return
     let table: (typeof state.tokens)[number] | undefined
     for (const block of state.tokens) {
       if (block.type === 'table_open') table = block

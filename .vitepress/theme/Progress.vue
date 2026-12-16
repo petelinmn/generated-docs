@@ -5,8 +5,8 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const KEY = 'generated-docs:learned'
 // The id has no language segment, so the ru and en versions share one mark.
-const MATERIAL = /\/(?:ru|en)\/(tracks\/[^/]+\/(?:modules|libraries|tools|recipes|projects)\/[^/]+)\//
-const TRACK_OVERVIEW = /\/(?:ru|en)\/tracks\/[^/]+\/overview(?:\.html)?$/
+const MATERIAL = /\/(tracks\/[^/]+\/(?:modules|libraries|tools|recipes|projects)\/[^/]+)\//
+const TRACK_OVERVIEW = /\/tracks\/[^/]+\/overview(?:\.html)?$/
 
 const route = useRoute()
 const { lang } = useData()

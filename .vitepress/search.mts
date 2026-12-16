@@ -33,15 +33,17 @@ function* sections(html: string) {
   }
 }
 
-async function buildIndexes(site: SiteConfig) {
+async function buildIndexes(site: SiteConfig, only?: string) {
   const md = await createMarkdownRenderer(site.srcDir, site.markdown, site.site.base, site.logger)
   const indexes = new Map(
-    ['ru', 'en'].map((lang) => [lang, new MiniSearch({ fields: ['title', 'titles', 'text'], storeFields: ['title', 'titles'] })]),
+    (only ? [only] : ['ru', 'en']).map((lang) => [lang, new MiniSearch({ fields: ['title', 'titles', 'text'], storeFields: ['title', 'titles'] })]),
   )
   for (const page of site.pages) {
     const target = site.rewrites.map[page] || page
-    const index = indexes.get(target.split('/')[0])
-    if (!index) continue // pages outside /ru/ and /en/ (the language chooser, progress)
+    // A single-language site has no language folders: its pages are the home page and the tracks.
+    const lang = only ? (/^(index\.md$|tracks\/)/.test(target) ? only : '') : target.split('/')[0]
+    const index = indexes.get(lang)
+    if (!index) continue // progress, labs and the language chooser
     const file = path.join(site.srcDir, page)
     const html = md.render(fs.readFileSync(file, 'utf-8'), { path: file, relativePath: page, cleanUrls: site.cleanUrls })
     let url = path.posix.join(site.site.base, target).replace(/(^|\/)index\.md$/, '$1')
@@ -57,7 +59,7 @@ async function buildIndexes(site: SiteConfig) {
   return indexes
 }
 
-export function localeSearchIndex(rootLang: string): Plugin {
+export function localeSearchIndex(only?: string): Plugin {
   let site: SiteConfig
   let indexes: ReturnType<typeof buildIndexes> | undefined
   return {
@@ -71,12 +73,13 @@ export function localeSearchIndex(rootLang: string): Plugin {
     },
     async load(id) {
       if (!id.startsWith(ID)) return
-      const built = await (indexes ??= buildIndexes(site))
+      const built = await (indexes ??= buildIndexes(site, only))
       const lang = id.slice(ID.length)
       if (lang) return `export default ${JSON.stringify(JSON.stringify(built.get(lang) ?? {}))}`
-      // `root` is for pages outside /ru/ and /en/ (the language chooser, progress): reuse the index of `rootLang`.
-      const entries = [...built.keys(), 'root'].map(
-        (l) => `${l}: () => import('@localSearchIndex${l === 'root' ? rootLang : l}')`,
+      // VitePress looks the index up by locale. A single-language site has only the `root` one; with both
+      // languages `root` is for the pages outside /ru/ and /en/ and reuses the Russian index.
+      const entries = (only ? ['root'] : [...built.keys(), 'root']).map(
+        (l) => `${l}: () => import('@localSearchIndex${l === 'root' ? (only ?? 'ru') : l}')`,
       )
       return `export default {${entries.join(',')}}`
     },

@@ -8,14 +8,13 @@ import { groupTracks } from './groups.mts'
 import { isHomePage, trackCards, trackIcon, trackIconUrl } from './home.mts'
 import { paragraphNumbers } from './paragraphs.mts'
 import { localeSearchIndex } from './search.mts'
-import { listTracks, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
+import { langPrefix, listTracks, siteLang as only, splitLang, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
 
 const tracks = listTracks()
 
 // Two published sites, one per language: the whole site does not fit into the 1 GB limit of GitHub Pages.
 // `SITE_LANG=en|ru` builds one of them; without it (`docs:dev`) one site holds both languages.
 const siteBases: Record<Lang, string> = { en: '/generated-docs/', ru: '/generated-docs-ru/' }
-const only = process.env.SITE_LANG as Lang | undefined
 if (only && !(only in siteBases)) throw new Error(`SITE_LANG must be en or ru, not ${only}`)
 const langs: Lang[] = only ? [only] : ['ru', 'en']
 const base = process.env.DOCS_BASE ?? siteBases[only ?? 'en']
@@ -24,13 +23,15 @@ const origin = process.env.SITE_ORIGIN ?? 'https://petelinmn.github.io'
 const other: Lang | undefined = only === 'en' ? 'ru' : only === 'ru' ? 'en' : undefined
 const otherSite = other && { lang: other, base: siteBases[other], url: origin + siteBases[other] }
 
-// `ru/tracks/x/name.md` (rewritten page path) -> `tracks/x/name.ru.md` (file in the repo)
+// `tracks/x/name.md` (rewritten page path, under ru/ or en/ when both languages are built) ->
+// `tracks/x/name.ru.md` (file in the repo)
 function originalSource(rel: string): string | null {
-  let m = rel.match(/^(ru|en)\/index\.md$/)
-  if (m) return `README.${m[1]}.md`
-  m = rel.match(/^(ru|en)\/(tracks\/.*)\.md$/)
-  if (m) return `${m[2]}.${m[1]}.md`
-  return rel === 'index.md' ? 'README.md' : rel === 'progress.md' ? 'PROGRESS.md' : null
+  if (rel === 'progress.md') return 'PROGRESS.md'
+  const at = splitLang(rel)
+  if (at?.page === 'index.md') return `README.${at.lang}.md`
+  const doc = at?.page.match(/^(tracks\/.*)\.md$/)
+  if (doc) return `${doc[1]}.${at!.lang}.md`
+  return rel === 'index.md' ? 'README.md' : null
 }
 
 const repoUrl = 'https://github.com/petelinmn/generated-docs'
@@ -47,9 +48,9 @@ function siteUrl(href: string, dir: string): string | null {
   if (resolved === 'PROGRESS.md') return `/progress${hash}`
   if (resolved === 'README.md') return `/${hash}`
   const lang = resolved.match(/^README\.(ru|en)\.md$/)
-  if (lang) return pageUrl(lang[1] as Lang, `${lang[1]}/${hash}`)
+  if (lang) return pageUrl(lang[1] as Lang, hash)
   const doc = resolved.match(/^(tracks\/.*)\.(ru|en)\.md$/)
-  if (doc && !/\/(notes|review)\.(ru|en)\.md$/.test(resolved)) return pageUrl(doc[2] as Lang, `${doc[2]}/${doc[1]}${hash}`)
+  if (doc && !/\/(notes|review)\.(ru|en)\.md$/.test(resolved)) return pageUrl(doc[2] as Lang, `${doc[1]}${hash}`)
   const full = path.join(repoRoot, resolved)
   if (fs.existsSync(full)) {
     return `${repoUrl}/${fs.statSync(full).isDirectory() ? 'tree' : 'blob'}/main/${resolved}`
@@ -58,7 +59,7 @@ function siteUrl(href: string, dir: string): string | null {
 }
 
 // A page of this site, or of the other one when its language is not built here.
-const pageUrl = (lang: Lang, page: string) => (lang === other ? otherSite!.url + page : `/${page}`)
+const pageUrl = (lang: Lang, page: string) => (lang === other ? otherSite!.url + page : `${langPrefix(lang)}/${page}`)
 
 // A link to a markdown file that does not exist yet (a planned material in a roadmap, README or PROGRESS).
 // Such links are rendered red on the site (see theme/custom.css).
@@ -104,13 +105,13 @@ function summaryCodeSpans() {
 
 function localeThemeConfig(lang: Lang) {
   const sidebar: Record<string, any> = {}
-  for (const t of tracks) sidebar[`/${lang}/tracks/${t}/`] = trackSidebar(t, lang)
+  for (const t of tracks) sidebar[`${langPrefix(lang)}/tracks/${t}/`] = trackSidebar(t, lang)
   return {
     nav: [
       { text: lang === 'ru' ? 'Треки' : 'Tracks', items: groupTracks(tracks, lang).map((g) => ({
         text: g.title,
         // The menu renders `text` as HTML.
-        items: g.tracks.map((t) => ({ text: trackIcon(t, base, 'small') + escapeHtml(trackTitle(t, lang)), link: `/${lang}/tracks/${t}/overview` })),
+        items: g.tracks.map((t) => ({ text: trackIcon(t, base, 'small') + escapeHtml(trackTitle(t, lang)), link: `${langPrefix(lang)}/tracks/${t}/overview` })),
       })) },
       { text: lang === 'ru' ? 'Прогресс' : 'Progress', link: '/progress' },
     ],
@@ -126,15 +127,28 @@ function localeThemeConfig(lang: Lang) {
   }
 }
 
-// Files `name.ru.md` / `name.en.md` live side by side in the repo; map them to /ru/ and /en/ trees.
-const rewrites: Record<string, string> = {
-  'README.ru.md': 'ru/index.md',
-  'README.en.md': 'en/index.md',
-  'README.md': 'index.md',
-  'PROGRESS.md': 'progress.md',
-  'tracks/:path*/:name.ru.md': 'ru/tracks/:path*/:name.md',
-  'tracks/:path*/:name.en.md': 'en/tracks/:path*/:name.md',
-}
+// Files `name.ru.md` / `name.en.md` live side by side in the repo. A single-language site serves them without
+// the suffix; with both languages they go to the /ru/ and /en/ trees.
+const rewrites: Record<string, string> = only
+  ? {
+      [`README.${only}.md`]: 'index.md',
+      'PROGRESS.md': 'progress.md',
+      [`tracks/:path*/:name.${only}.md`]: 'tracks/:path*/:name.md',
+    }
+  : {
+      'README.ru.md': 'ru/index.md',
+      'README.en.md': 'en/index.md',
+      'README.md': 'index.md',
+      'PROGRESS.md': 'progress.md',
+      'tracks/:path*/:name.ru.md': 'ru/tracks/:path*/:name.md',
+      'tracks/:path*/:name.en.md': 'en/tracks/:path*/:name.md',
+    }
+
+// Addresses that had a language folder before: the site's own, and on the main site also the Russian ones
+// from the time of the single site. They all end up on the 404 page, which runs the same script.
+const oldAddresses = only
+  ? [[`${base}${only}/`, base], ...(only === 'en' ? [[`${base}ru/`, otherSite!.url]] : [])]
+  : []
 
 export default withMermaid(
   defineConfig({
@@ -144,15 +158,10 @@ export default withMermaid(
     ...(only && { lang: only }),
     head: [
       ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
-      // Links to the Russian pages from the time of the single site end up on the 404 page of this one.
-      ...(only === 'en'
-        ? [['script', {}, `if (location.pathname.startsWith('${base}ru/')) location.replace('${otherSite!.url}' + location.pathname.slice(${base.length}) + location.search + location.hash)`] as [string, Record<string, string>, string]]
+      ...(oldAddresses.length
+        ? [['script', {}, `for (const [from, to] of ${JSON.stringify(oldAddresses)}) if (location.pathname.startsWith(from)) location.replace(to + location.pathname.slice(from.length) + location.search + location.hash)`] as [string, Record<string, string>, string]]
         : []),
     ],
-    transformHead({ pageData }) {
-      // The root page only chooses a language, and a single-language site has nothing to choose.
-      if (only && pageData.relativePath === 'index.md') return [['script', {}, `location.replace('${base}${only}/')`]]
-    },
     // Keep site data (all sidebars, page hashes) in one shared script instead of every HTML file:
     // without this the site exceeds the 1 GB GitHub Pages limit.
     metaChunk: true,
@@ -174,17 +183,18 @@ export default withMermaid(
       '**/review.md',
       'tracks/**/code/**',
       'tracks/**/projects/*/src/**',
-      ...(other ? [`**/*.${other}.md`] : []),
+      // the root README only chooses a language, a single-language site starts with its own one
+      ...(other ? [`**/*.${other}.md`, 'README.md'] : []),
     ],
     rewrites,
     transformPageData(page) {
       // The home pages are wide: no outline on the right, room for the track cards.
-      if (isHomePage(page.relativePath)) Object.assign(page.frontmatter, { aside: false, pageClass: page.relativePath === 'index.md' ? 'home-page root-page' : 'home-page' })
+      if (isHomePage(page.relativePath)) Object.assign(page.frontmatter, { aside: false, pageClass: !only && page.relativePath === 'index.md' ? 'home-page root-page' : 'home-page' })
     },
     vite: {
       // `docs:dev` only: Mermaid imports a CommonJS package, which has to be pre-bundled with it.
       optimizeDeps: { include: ['mermaid'] },
-      plugins: [summaryCodeSpans(), localeSearchIndex(only ?? 'ru'), glossaryModule(base, langs)],
+      plugins: [summaryCodeSpans(), localeSearchIndex(only), glossaryModule(base, langs)],
       resolve: {
         // Render sidebar items in the browser only, see theme/SidebarGroup.vue.
         alias: [
@@ -238,7 +248,7 @@ export default withMermaid(
       },
     },
     locales: Object.fromEntries(
-      langs.map((l) => [l, { label: l === 'ru' ? 'Русский' : 'English', lang: l, link: `/${l}/`, themeConfig: localeThemeConfig(l) }]),
+      langs.map((l) => [only ? 'root' : l, { label: l === 'ru' ? 'Русский' : 'English', lang: l, link: `${langPrefix(l)}/`, themeConfig: localeThemeConfig(l) }]),
     ),
     themeConfig: {
       glossaryScopes: glossaryScopes(),
@@ -247,7 +257,7 @@ export default withMermaid(
         provider: 'local',
         options: {
           locales: {
-            ru: {
+            [only === 'ru' ? 'root' : 'ru']: {
               translations: {
                 button: { buttonText: 'Поиск', buttonAriaLabel: 'Поиск' },
                 modal: {

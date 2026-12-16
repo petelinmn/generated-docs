@@ -8,11 +8,12 @@ const route = useRoute()
 const { theme } = useData()
 
 const track = computed(() => {
-  const m = route.path.match(/\/(ru|en)\/tracks\/([^/]+)\//)
+  // [1] is the address of the track: it has a language folder when one site holds both languages
+  const m = route.path.match(/^(.*\/tracks\/([^/]+))\//)
   const title = m && (theme.value.trackTitles as Record<string, string> | undefined)?.[m[2]]
   if (!m || !title) return null
   const icon = (theme.value.trackIcons as Record<string, string>)[m[2]]
-  return { title, icon, link: withBase(`/${m[1]}/tracks/${m[2]}/overview`) }
+  return { title, icon, link: `${m[1]}/overview` }
 })
 </script>
 

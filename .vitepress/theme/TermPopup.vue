@@ -1,9 +1,10 @@
 <script setup lang="ts">
 // The popup of a marked term (see ../glossary.mts). One for the whole site: clicks are delegated.
-import { useRoute, withBase } from 'vitepress'
+import { useData, useRoute } from 'vitepress'
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const route = useRoute()
+const { lang: pageLang } = useData()
 const box = ref<HTMLElement>()
 const term = ref<{ title: string; html: string; more: string; label: string }>()
 const position = ref({ top: '0px', left: '0px' })
@@ -15,9 +16,10 @@ function close() {
 }
 
 async function show(target: HTMLElement) {
-  const page = route.path.match(/\/(ru|en)\/tracks\/([^/]+)\//)
+  const page = route.path.match(/^(.*\/tracks\/([^/]+))\//)
   if (!page) return
-  const [, lang, track] = page
+  const [, address, track] = page
+  const lang = pageLang.value.startsWith('ru') ? 'ru' : 'en'
   const data = (await import('virtual:glossary')).default
   const terms = await data[`${lang}/${track}`]?.()
   const found = terms?.default[target.dataset.term!]
@@ -25,7 +27,7 @@ async function show(target: HTMLElement) {
   anchor = target
   term.value = {
     ...found,
-    more: `${withBase(`/${lang}/tracks/${track}/glossary`)}#${target.dataset.term}`,
+    more: `${address}/glossary#${target.dataset.term}`,
     label: lang === 'ru' ? 'Весь словарь' : 'All terms',
   }
   await nextTick()
