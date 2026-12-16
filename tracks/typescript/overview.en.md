@@ -70,6 +70,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [20 · Compiler performance](modules/20-compiler-performance/overview.en.md) — `tsc` diagnostics, `isolatedDeclarations`, project references
 - [21 · TypeScript in production](modules/21-typescript-in-production/overview.en.md) — migrating from JavaScript, linting, API design
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Libraries
 
 - [Zod](libraries/zod/overview.en.md) — schemas and type inference from them

@@ -70,6 +70,10 @@ TypeScript — надмножество [JavaScript](../javascript/overview.ru.m
 - [20 · Производительность компилятора](modules/20-compiler-performance/overview.ru.md) — диагностика `tsc`, `isolatedDeclarations`, project references
 - [21 · TypeScript в продакшене](modules/21-typescript-in-production/overview.ru.md) — миграция с JavaScript, линтинг, проектирование API
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Библиотеки
 
 - [Zod](libraries/zod/overview.ru.md) — схемы и вывод типов из них
