@@ -69,3 +69,4 @@ print(db.read(reader, "x"), db.read(db.begin(), "x"))   # old snapshot vs new on
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [MS SQL Server](../../../mssql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [Spanner and NewSQL (snapshot reads)](../../../distributed-systems/modules/14-spanner-and-newsql/overview.en.md)

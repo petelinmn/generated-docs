@@ -73,3 +73,4 @@ OK
 - Пререквизиты: [09 · Репликация и Sentinel](../09-replication-and-sentinel/overview.ru.md); [07 · Транзакции и скрипты](../07-transactions-and-scripting/overview.ru.md) (ключи скрипта в одном слоте).
 - Дальше: [13 · Производительность и память](../13-performance-and-memory/overview.ru.md); [14 · Безопасность и эксплуатация](../14-security-and-operations/overview.ru.md).
 - В других местах: [репликация и партиционирование в системном дизайне](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md); [партиции Kafka](../../../kafka/overview.ru.md) как аналог разбиения данных.
+- [Секционирование и хеширование](../../../distributed-systems/modules/12-partitioning-and-hashing/overview.ru.md)

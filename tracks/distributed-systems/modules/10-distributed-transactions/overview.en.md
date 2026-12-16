@@ -60,8 +60,10 @@ abort ['aborted', 'aborted', 'aborted']
 ## Related materials
 
 - [Previous module: Paxos and relatives](../09-paxos-and-relatives/overview.en.md)
+- [Next module: CRDT](../11-crdt/overview.en.md)
 - [Consensus and Raft](../08-consensus-and-raft/overview.en.md)
 - [Communication, retries and idempotency](../03-communication/overview.en.md)
+- [Spanner and NewSQL](../14-spanner-and-newsql/overview.en.md)
 - [Distributed transactions in databases (PREPARE TRANSACTION, Calvin)](../../../databases-internals/modules/13-distributed-transactions/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md)
 - [Track glossary](../../glossary.en.md)

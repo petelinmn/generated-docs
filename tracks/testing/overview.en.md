@@ -68,6 +68,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [ASP.NET Core](../aspnet-core/overview.en.md) — `WebApplicationFactory`
 - [Entity Framework Core](../entity-framework-core/overview.en.md) — tests with a database
 - [Distributed systems](../distributed-systems/overview.en.md) — testing failures
+- [Testing distributed systems](../distributed-systems/modules/16-testing-distributed-systems/overview.en.md)
 
 ## Sources
 

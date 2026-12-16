@@ -73,3 +73,4 @@ EXPLAIN (COSTS OFF) SELECT count(*) FROM events WHERE ts = '2024-01-10';
 - [Kafka (партиции топиков)](../../../kafka/overview.ru.md)
 - [PostgreSQL](../../../postgresql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [Секционирование и хеширование](../../../distributed-systems/modules/12-partitioning-and-hashing/overview.ru.md)

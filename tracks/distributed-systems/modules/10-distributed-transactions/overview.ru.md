@@ -60,8 +60,10 @@ abort ['aborted', 'aborted', 'aborted']
 ## Связанные материалы
 
 - [Предыдущий модуль: Paxos и родственные](../09-paxos-and-relatives/overview.ru.md)
+- [Следующий модуль: CRDT](../11-crdt/overview.ru.md)
 - [Консенсус и Raft](../08-consensus-and-raft/overview.ru.md)
 - [Связь, повторы и идемпотентность](../03-communication/overview.ru.md)
+- [Spanner и NewSQL](../14-spanner-and-newsql/overview.ru.md)
 - [Распределённые транзакции в СУБД (PREPARE TRANSACTION, Calvin)](../../../databases-internals/modules/13-distributed-transactions/overview.ru.md)
 - [Kafka](../../../kafka/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

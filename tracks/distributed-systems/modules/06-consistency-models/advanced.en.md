@@ -60,13 +60,13 @@ Causal is the strongest of the models that remain available under a partition (�
 
 - **Money, locks, leader election, uniqueness** — linearizability (or serializable transactions).
 - **Feeds, comments, profiles** — causal or session guarantees.
-- **Counters, caches, search** — eventual plus convergent data types (CRDTs).
+- **Counters, caches, search** — eventual plus convergent data types ([CRDTs](../11-crdt/overview.en.md)).
 - Write down clearly which model each component promises.
 
 ## Checklist
 
 - Know which model your store gives by default (it is often weaker than expected).
-- To check a real system use testing with history analysis (Jepsen, module 16).
+- To check a real system use testing with history analysis (Jepsen, [module 16](../16-testing-distributed-systems/overview.en.md)).
 - Implement session guarantees by routing to a replica or a version stamp.
 - If eventual consistency is chosen, define the merge rule and verify convergence.
 - Distinguish "ACID consistency" (invariants) from replica consistency.

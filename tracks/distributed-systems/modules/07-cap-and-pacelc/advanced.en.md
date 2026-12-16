@@ -26,7 +26,7 @@ updated: 2026-12-15
 | "CAP is about the whole system" | the theorem is about **a single register** and linearizability, not all database behavior |
 | "A means low latency" | A in the theorem: every request to a live node gets a response (even a very slow one) |
 | "A system is either CP or AP" | the choice can be **per operation**: reads one way, writes another; it depends on settings |
-| "AP means data is lost" | not always: with convergent data types (CRDTs) there is no loss |
+| "AP means data is lost" | not always: with convergent data types ([CRDTs](../11-crdt/overview.en.md)) there is no loss |
 | "CP means the system is unavailable" | the **minority** is unavailable during a partition; the majority works (verified: 50 of 50) |
 
 ## An analysis: what exactly is lost in AP
@@ -46,7 +46,7 @@ The classification of specific products depends on settings and version; ⚠️ 
 
 ## The price of consistency without a partition
 
-The latency model from the example shows it is not only about a partition: acknowledgment by `W` replicas is waiting for the `W`-th fastest answer. If replicas are spread over continents, a consistent write costs tens or hundreds of milliseconds. This is why geo-distributed systems either sacrifice consistency or use special techniques (local reads from replicas, delayed replication, Spanner).
+The latency model from the example shows it is not only about a partition: acknowledgment by `W` replicas is waiting for the `W`-th fastest answer. If replicas are spread over continents, a consistent write costs tens or hundreds of milliseconds. This is why geo-distributed systems either sacrifice consistency or use special techniques (local reads from replicas, delayed replication, [Spanner](../14-spanner-and-newsql/overview.en.md)).
 
 ## Checklist
 
@@ -54,7 +54,7 @@ The latency model from the example shows it is not only about a partition: ackno
 - For AP define how conflicts are merged and what is lost.
 - Do not call a system "CP" or "AP" without specifying operations and settings.
 - Measure the price of consistency in latency for your geography.
-- Check the behavior on a partition with a test (partition injection, module 16).
+- Check the behavior on a partition with a test (partition injection, [module 16](../16-testing-distributed-systems/overview.en.md)).
 
 ## Related materials
 

@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**Quorums and linearizability.** The condition `W + R > N` guarantees that a read sees the **last acknowledged** write, but by itself does **not** give linearizability: with concurrent operations, partial writes (a write reached only some replicas and was not acknowledged) and different clocks anomalies are possible; read repair and/or consensus is needed ([module 06](../06-consistency-models/expert.en.md), module 13). ⚠️ From literature (Kleppmann).
+**Quorums and linearizability.** The condition `W + R > N` guarantees that a read sees the **last acknowledged** write, but by itself does **not** give linearizability: with concurrent operations, partial writes (a write reached only some replicas and was not acknowledged) and different clocks anomalies are possible; read repair and/or consensus is needed ([module 06](../06-consistency-models/expert.en.md), [module 13](../13-dynamo-and-leaderless/expert.en.md)). ⚠️ From literature (Kleppmann).
 
 **Sloppy quorum.** When the "home" replicas are unavailable, neighbors accept the write with a later handoff (hinted handoff): availability grows, but the intersection guarantee is lost. ⚠️ From literature (DeCandia et al., 2007).
 

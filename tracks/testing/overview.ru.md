@@ -68,6 +68,7 @@ updated: 2026-12-15
 - [ASP.NET Core](../aspnet-core/overview.ru.md) — `WebApplicationFactory`
 - [Entity Framework Core](../entity-framework-core/overview.ru.md) — тесты с базой данных
 - [Распределённые системы](../distributed-systems/overview.ru.md) — тестирование сбоев
+- [Тестирование распределённых систем](../distributed-systems/modules/16-testing-distributed-systems/overview.ru.md)
 
 ## Источники
 

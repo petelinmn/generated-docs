@@ -72,3 +72,4 @@ public static bool Overlaps(int n, int w, int r) => w + r > n;
 - [Облака: хранилище](../../../cloud/modules/04-storage/overview.ru.md)
 - [Облака: базы данных](../../../cloud/modules/06-databases/overview.ru.md)
 - Репликация и шарды в ClickHouse: [Репликация и шардирование](../../../clickhouse/modules/11-replication-and-sharding/overview.ru.md)
+- [Секционирование и хеширование](../../../distributed-systems/modules/12-partitioning-and-hashing/overview.ru.md)

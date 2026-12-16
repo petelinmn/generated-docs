@@ -172,3 +172,87 @@ A chain of local transactions in which compensating actions run on failure. [Mor
 <!-- match: outbox -->
 
 The message is written to a table in the same transaction as the data and sent separately. [More](modules/10-distributed-transactions/basics.en.md)
+
+## CRDT
+
+<!-- match: =CRDT, CRDTs -->
+
+A data type whose replicas converge without coordination thanks to a commutative, associative and idempotent merge. [More](modules/11-crdt/basics.en.md)
+
+## Last-writer-wins
+
+<!-- match: last-writer-wins, =LWW -->
+
+Conflict resolution by timestamp: the write with the larger one stays, the others are lost. [More](modules/11-crdt/basics.en.md)
+
+## Consistent hashing
+
+<!-- match: consistent hashing -->
+
+Assigning keys on a hash ring so that changing the node count moves only a small share of keys. [More](modules/12-partitioning-and-hashing/basics.en.md)
+
+## Virtual nodes
+
+<!-- match: virtual nodes, vnodes -->
+
+Many ring points for one physical node: they even out the load. [More](modules/12-partitioning-and-hashing/basics.en.md)
+
+## Hot key
+
+<!-- match: hot key, hot keys -->
+
+A key receiving a disproportionately large share of requests. [More](modules/12-partitioning-and-hashing/basics.en.md)
+
+## Sloppy quorum
+
+<!-- match: sloppy quorum -->
+
+Writing to stand-in nodes instead of unreachable owners for availability. [More](modules/13-dynamo-and-leaderless/basics.en.md)
+
+## Merkle tree
+
+<!-- match: Merkle tree, Merkle trees -->
+
+A tree of hashes by which replicas find differences without sending all the data. [More](modules/13-dynamo-and-leaderless/basics.en.md)
+
+## Tombstone
+
+<!-- match: tombstone, tombstones -->
+
+A write with a new version meaning "deleted", so an old copy cannot bring the data back. [More](modules/13-dynamo-and-leaderless/basics.en.md)
+
+## TrueTime
+
+<!-- match: =TrueTime -->
+
+The Spanner clock API returning an interval that contains the true time. [More](modules/14-spanner-and-newsql/basics.en.md)
+
+## Commit wait
+
+<!-- match: commit wait -->
+
+A pause before announcing a commit until the transaction timestamp is certainly in the past. [More](modules/14-spanner-and-newsql/basics.en.md)
+
+## Byzantine fault
+
+<!-- match: Byzantine fault, Byzantine faults, Byzantine node -->
+
+Arbitrary behaviour of a node, including lying differently to different receivers. [More](modules/15-byzantine-faults/basics.en.md)
+
+## PBFT
+
+<!-- match: =PBFT -->
+
+Leader-based BFT consensus with pre-prepare, prepare and commit phases over 3f+1 replicas. [More](modules/15-byzantine-faults/basics.en.md)
+
+## Deterministic simulation
+
+<!-- match: deterministic simulation -->
+
+Running a system with substituted network, time and randomness, reproducible by a seed. [More](modules/16-testing-distributed-systems/basics.en.md)
+
+## Jepsen
+
+<!-- match: =Jepsen -->
+
+Testing live distributed systems: load, fault injection and analysis of the operation history. [More](modules/16-testing-distributed-systems/basics.en.md)

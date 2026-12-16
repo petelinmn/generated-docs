@@ -167,7 +167,7 @@ last-arrival    : replicas disagree after all messages arrived in 779 of 1000 ru
 timestamp (LWW) : replicas disagree after all messages arrived in 0 of 1000 runs
 ```
 
-If replicas simply apply the last arriving write, with different delivery orders they **diverge** in 779 of 1000 runs — forever. The rule "the last by timestamp wins" (LWW) makes the result independent of order: 0 divergences. But LWW can [lose a write](../02-time-and-ordering/basics.en.md); convergence without loss is given by CRDTs.
+If replicas simply apply the last arriving write, with different delivery orders they **diverge** in 779 of 1000 runs — forever. The rule "the last by timestamp wins" (LWW) makes the result independent of order: 0 divergences. But LWW can [lose a write](../02-time-and-ordering/basics.en.md); convergence without loss is given by [CRDTs](../11-crdt/overview.en.md).
 
 ## Key points
 

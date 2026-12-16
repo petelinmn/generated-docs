@@ -36,7 +36,7 @@ updated: 2026-12-15
 
 **Zab.** The ZooKeeper protocol: discovery, synchronization and broadcast phases; preserves the **order** of the leader's transactions. ⚠️ From literature.
 
-**Verification.** For consensus protocols it is customary to write formal specifications (TLA+) and check them by model checking (module 16); the random schedules in this module are a simplified version.
+**Verification.** For consensus protocols it is customary to write formal specifications (TLA+) and check them by model checking ([module 16](../16-testing-distributed-systems/overview.en.md)); the random schedules in this module are a simplified version.
 
 > ⚠️ Verify: the wording of P2c, Flexible Paxos, Fast Paxos, EPaxos, VR and Zab are described from literature; single-decree Paxos on the model, safety on 3000 schedules, the broken variant, dueling proposers and the majority threshold were verified by running.
 

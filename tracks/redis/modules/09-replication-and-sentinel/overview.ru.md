@@ -71,3 +71,4 @@ OK
 - Пререквизиты: [06 · Персистентность](../06-persistence/overview.ru.md) (RDB используется при синхронизации); [08 · Pub/Sub и потоки](../08-pubsub-and-streams/overview.ru.md) (`PUBLISH` реплицируется).
 - Дальше: [10 · Cluster](../10-cluster/overview.ru.md) (шардирование с репликами); [14 · Безопасность и эксплуатация](../14-security-and-operations/overview.ru.md).
 - В других местах: [Kubernetes StatefulSet](../../../kubernetes/overview.ru.md) для запуска реплик; [PostgreSQL](../../../postgresql/overview.ru.md) — репликация в реляционной базе.
+- [CRDT и разрешение конфликтов](../../../distributed-systems/modules/11-crdt/overview.ru.md)

@@ -62,6 +62,8 @@ False True
 - [Предыдущий модуль: основы репликации](../05-replication-basics/overview.ru.md)
 - [Следующий модуль: CAP и PACELC](../07-cap-and-pacelc/overview.ru.md)
 - [Время и порядок событий](../02-time-and-ordering/overview.ru.md)
+- [CRDT](../11-crdt/overview.ru.md)
+- [Тестирование распределённых систем](../16-testing-distributed-systems/overview.ru.md)
 - [Устройство баз данных: транзакции и ACID](../../../databases-internals/modules/06-transactions-and-acid/overview.ru.md)
 - [Устройство баз данных: блокировки и изоляция](../../../databases-internals/modules/08-locking-and-isolation/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

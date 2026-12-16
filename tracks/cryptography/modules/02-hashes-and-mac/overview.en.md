@@ -75,3 +75,4 @@ False
 - Prerequisites: [01 · Cryptography basics](../01-crypto-basics/overview.en.md)
 - Next: [03 · Symmetric encryption](../03-symmetric-encryption/overview.en.md)
 - Hashes in data structures (a different task): [hash tables](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md)
+- [Byzantine faults](../../../distributed-systems/modules/15-byzantine-faults/overview.en.md)

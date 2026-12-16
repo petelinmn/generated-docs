@@ -60,7 +60,7 @@ You can reason about correctness only within a **model** — a set of assumption
 | Aspect | Options | How they differ |
 |---|---|---|
 | Network | reliable links; **fair-loss**; arbitrary (may duplicate and reorder) | the weaker the assumption, the harder the protocol |
-| Processes (failures) | **crash-stop**: crashed and never returned; **crash-recovery**: crashed and returned with its disk; **omission**: drops messages; **Byzantine**: behaves arbitrarily, including maliciously | Byzantine is the strongest model (module 15) |
+| Processes (failures) | **crash-stop**: crashed and never returned; **crash-recovery**: crashed and returned with its disk; **omission**: drops messages; **Byzantine**: behaves arbitrarily, including maliciously | Byzantine is the strongest model ([module 15](../15-byzantine-faults/overview.en.md)) |
 | Time | **synchronous** (delay bounds are known); **asynchronous** (no bounds); **partially synchronous** (bounds exist but are unknown or hold after an unknown moment) | in the asynchronous model a slow node cannot be told from a crashed one |
 
 Real systems are closest to the **partially synchronous** model with crash-recovery failures. Impossibility results (for example FLP in [module 08](../08-consensus-and-raft/overview.en.md)) refer to the asynchronous model.
@@ -88,7 +88,7 @@ Every solution pays for being distributed:
 |---|---|
 | fault tolerance | replication and coordination ([module 05](../05-replication-basics/overview.en.md)) |
 | consistency of copies | latency and unavailability on a partition ([module 07](../07-cap-and-pacelc/overview.en.md)) |
-| scale | partitioning and distributed operations (module 12) |
+| scale | partitioning and distributed operations ([module 12](../12-partitioning-and-hashing/overview.en.md)) |
 | order of events | logical clocks instead of physical ones ([module 02](../02-time-and-ordering/overview.en.md)) |
 
 ## A design checklist

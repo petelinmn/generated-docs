@@ -75,3 +75,4 @@ False
 - Пререквизиты: [01 · Основы криптографии](../01-crypto-basics/overview.ru.md)
 - Дальше: [03 · Симметричное шифрование](../03-symmetric-encryption/overview.ru.md)
 - Хеши в структурах данных (другая задача): [хеш-таблицы](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md)
+- [Византийские сбои](../../../distributed-systems/modules/15-byzantine-faults/overview.ru.md)

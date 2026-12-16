@@ -72,3 +72,4 @@ COMMIT PREPARED
 - [Распределённые системы](../../../distributed-systems/overview.ru.md)
 - [Kafka](../../../kafka/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [Spanner и NewSQL](../../../distributed-systems/modules/14-spanner-and-newsql/overview.ru.md)

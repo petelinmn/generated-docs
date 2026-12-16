@@ -1,0 +1,94 @@
+---
+title: "Byzantine faults: basics"
+lang: en
+track: distributed-systems
+kind: module
+doc: basics
+slug: 15-byzantine-faults
+part: 3
+tags: [byzantine-faults, bft, pbft, quorum, consensus, blockchain, proof-of-work, message-authentication]
+versions: "Python 3.14"
+status: draft
+updated: 2026-12-16
+---
+
+# Byzantine faults: basics
+
+🌐 [Русский](basics.ru.md) · **English**
+
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Prerequisites:** [Consensus and Raft](../08-consensus-and-raft/basics.en.md), [Fundamentals](../01-fundamentals/basics.en.md) · **Time:** ~3 h
+
+Raft and Paxos assume a node either follows the protocol or stays silent. A **Byzantine fault** is arbitrary behaviour: a bug, memory corruption, a compromise. **BFT** (Byzantine fault tolerance) protocols stay correct while there are at most `f` such nodes. The output is copied from a run on Python 3.14. The code blocks run in order in one file: each one uses the definitions of the previous ones.
+
+## Why a majority is not enough
+
+Three nodes, node `C` is a traitor. The honest `A` and `B` want to reach a common decision by majority.
+
+```python
+from collections import Counter
+
+def majority(votes):
+    value, n = Counter(votes).most_common(1)[0]
+    return value if n > len(votes) // 2 else None
+
+# 3 nodes, node C is a traitor: it tells A "attack" and tells B "retreat"
+a_view = ["attack", "retreat", "attack"]     # own vote of A, vote of B, what C told A
+b_view = ["attack", "retreat", "retreat"]    # vote of A, own vote of B, what C told B
+print("A decides:", majority(a_view))
+print("B decides:", majority(b_view))
+```
+
+```text
+A decides: attack
+B decides: retreat
+```
+
+`C` told each what tipped it to its own side, and the honest ones diverged. A simple majority of `2f+1` nodes, enough for crashes, does not work here.
+
+## Why 3f+1
+
+A node cannot wait for everyone: `f` of them may stay silent. So it acts on `n - f` replies. Two such sets must intersect so that the intersection holds an **honest** node, which will not confirm both contradictory decisions.
+
+```python
+from itertools import combinations
+
+def min_honest_overlap(n, f, q):
+    """Worst case over all pairs of quorums of size q: honest nodes in the intersection."""
+    return min(len(set(x) & set(y)) for x in combinations(range(n), q) for y in combinations(range(n), q)) - f
+
+for n, f, q in ((3, 1, 2), (4, 1, 3), (6, 1, 4), (7, 2, 5)):
+    print(f"n={n} f={f} q={q}: honest overlap >= {max(min_honest_overlap(n, f, q), 0)}, "
+          f"progress with {f} silent: {n - f >= q}")
+```
+
+```text
+n=3 f=1 q=2: honest overlap >= 0, progress with 1 silent: True
+n=4 f=1 q=3: honest overlap >= 1, progress with 1 silent: True
+n=6 f=1 q=4: honest overlap >= 1, progress with 1 silent: True
+n=7 f=2 q=5: honest overlap >= 1, progress with 2 silent: True
+```
+
+With `n=3` there is no honest intersection. With `n=4` and a quorum of 3 there is, and progress is possible with one silent node.
+
+## What to remember
+
+- A Byzantine node can tell different nodes different things (equivocation).
+- `f` such nodes need at least `3f+1`.
+- A quorum of `2f+1`: two quorums share at least one honest node.
+- Signatures prevent forging others' messages but not lying in your own name.
+- PBFT: pre-prepare, prepare, commit; the leader is changed when faulty.
+- Open membership needs protection from Sybil attacks: work or stake.
+
+## Related materials
+
+- [Advanced](advanced.en.md)
+- [Expert](expert.en.md)
+
+## Sources
+
+- Lamport, Shostak, Pease. The Byzantine Generals Problem, ACM TOPLAS 1982
+- Castro, Liskov. Practical Byzantine Fault Tolerance, OSDI 1999
+- Yin et al. HotStuff: BFT Consensus with Linearity and Responsiveness, PODC 2019
+- Nakamoto. Bitcoin: A Peer-to-Peer Electronic Cash System, 2008

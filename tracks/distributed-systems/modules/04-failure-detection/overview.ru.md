@@ -63,6 +63,7 @@ print(evaluate(gaps, fixed_threshold, 250)[0], evaluate(gaps, phi_threshold, 8)[
 - [Следующий модуль: основы репликации](../05-replication-basics/overview.ru.md)
 - [Основы распределённых систем](../01-fundamentals/overview.ru.md)
 - [Консенсус и Raft](../08-consensus-and-raft/overview.ru.md)
+- [Системы без лидера](../13-dynamo-and-leaderless/overview.ru.md)
 - [Redis](../../../redis/overview.ru.md)
 - [Kubernetes](../../../kubernetes/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

@@ -62,6 +62,8 @@ False True
 - [Previous module: replication basics](../05-replication-basics/overview.en.md)
 - [Next module: CAP and PACELC](../07-cap-and-pacelc/overview.en.md)
 - [Time and ordering](../02-time-and-ordering/overview.en.md)
+- [CRDTs](../11-crdt/overview.en.md)
+- [Testing distributed systems](../16-testing-distributed-systems/overview.en.md)
 - [Database internals: transactions and ACID](../../../databases-internals/modules/06-transactions-and-acid/overview.en.md)
 - [Database internals: locking and isolation](../../../databases-internals/modules/08-locking-and-isolation/overview.en.md)
 - [Track glossary](../../glossary.en.md)

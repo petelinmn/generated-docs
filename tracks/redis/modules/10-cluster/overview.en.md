@@ -73,3 +73,4 @@ OK
 - Prerequisites: [09 · Replication and Sentinel](../09-replication-and-sentinel/overview.en.md); [07 · Transactions and scripting](../07-transactions-and-scripting/overview.en.md) (script keys in one slot).
 - Next: [13 · Performance and memory](../13-performance-and-memory/overview.en.md); [14 · Security and operations](../14-security-and-operations/overview.en.md).
 - Elsewhere: [replication and partitioning in system design](../../../system-design/modules/06-replication-and-partitioning/overview.en.md); [Kafka partitions](../../../kafka/overview.en.md) as an analogue of data partitioning.
+- [Partitioning and hashing](../../../distributed-systems/modules/12-partitioning-and-hashing/overview.en.md)

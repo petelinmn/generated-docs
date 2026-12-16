@@ -71,3 +71,4 @@ OK
 - Prerequisites: [06 · Persistence](../06-persistence/overview.en.md) (RDB is used during synchronization); [08 · Pub/Sub and streams](../08-pubsub-and-streams/overview.en.md) (`PUBLISH` is replicated).
 - Next: [10 · Cluster](../10-cluster/overview.en.md) (sharding with replicas); [14 · Security and operations](../14-security-and-operations/overview.en.md).
 - Elsewhere: [Kubernetes StatefulSet](../../../kubernetes/overview.en.md) for running replicas; [PostgreSQL](../../../postgresql/overview.en.md) — replication in a relational database.
+- [CRDT and conflict resolution](../../../distributed-systems/modules/11-crdt/overview.en.md)
