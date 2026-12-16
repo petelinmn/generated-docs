@@ -64,6 +64,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 
 - [C# / .NET](../csharp/overview.en.md) — the scripting language of Unity
 - [Git](../git/overview.en.md) — version control of the project
+- [Glossary](glossary.en.md) — short explanations of the track terms
 
 ## Sources
 

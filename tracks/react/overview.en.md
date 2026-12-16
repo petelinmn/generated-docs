@@ -87,6 +87,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [C# / .NET](../csharp/overview.en.md) — a typical backend for the application
 - [Blazor](../blazor/overview.en.md) — components in C# instead of TypeScript
 - [Testing](../testing/overview.en.md)
+- [Unity](../unity/overview.en.md)
 
 ## Sources
 

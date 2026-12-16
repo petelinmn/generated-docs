@@ -64,6 +64,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Linux](../linux/overview.en.md) — the shell Git is used from
 - [CI/CD](../cicd/overview.en.md) — pipelines triggered by Git events
 - [Testing](../testing/overview.en.md)
+- [Unity](../unity/overview.en.md)
 
 ## Sources
 

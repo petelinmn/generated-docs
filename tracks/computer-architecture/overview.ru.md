@@ -64,6 +64,7 @@ updated: 2026-12-08
 - [Rust](../rust/overview.ru.md) — язык, где устройство памяти видно явно
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
+- [Unity](../unity/overview.ru.md)
 
 ## Источники
 

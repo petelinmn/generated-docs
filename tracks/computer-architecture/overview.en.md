@@ -64,6 +64,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Rust](../rust/overview.en.md) — a language where memory layout is explicit
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
+- [Unity](../unity/overview.en.md)
 
 ## Sources
 

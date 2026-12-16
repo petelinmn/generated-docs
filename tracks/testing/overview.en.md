@@ -72,6 +72,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Glossary](glossary.en.md) — short explanations of the track terms
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
+- [Unity](../unity/overview.en.md)
 
 ## Sources
 

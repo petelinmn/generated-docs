@@ -62,6 +62,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Theory of computation](../theory-of-computation/overview.en.md) — automata and grammars behind parsing
 - [Computer architecture](../computer-architecture/overview.en.md) — the target machine of code generation
 - [C# / .NET](../csharp/overview.en.md) — Roslyn, IL and JIT in practice
+- [Unity](../unity/overview.en.md)
 
 ## Sources
 

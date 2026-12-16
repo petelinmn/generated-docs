@@ -62,6 +62,7 @@ updated: 2026-12-08
 - [Теория вычислений](../theory-of-computation/overview.ru.md) — автоматы и грамматики, на которых стоит разбор
 - [Архитектура компьютера](../computer-architecture/overview.ru.md) — целевая машина генератора кода
 - [C# / .NET](../csharp/overview.ru.md) — Roslyn, IL и JIT на практике
+- [Unity](../unity/overview.ru.md)
 
 ## Источники
 

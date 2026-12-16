@@ -62,6 +62,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Algorithms and data structures](../algorithms/overview.en.md) — applications: complexity estimates and graph algorithms
 - [Compilers](../compilers/overview.en.md) — automata and grammars in practice
 - [Post-quantum cryptography](../cryptography/modules/12-post-quantum/overview.en.md)
+- [Unity](../unity/overview.en.md)
 
 ## Sources
 
