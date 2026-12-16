@@ -160,3 +160,63 @@ A sequence of records with the same set of labels. [Details](modules/05-logging/
 <!-- match: structured logs, structured log -->
 
 A log record with fields (usually JSON) that can be filtered and aggregated. [Details](modules/05-logging/basics.en.md)
+
+## Alertmanager
+
+<!-- match: Alertmanager -->
+
+The service that groups, inhibits and sends Prometheus alerts. [Read more](modules/06-alerting/basics.en.md)
+
+## Span
+
+<!-- match: span, spans -->
+
+One operation in a trace: a name, start, end, attributes and a parent. [Read more](modules/07-distributed-tracing/basics.en.md)
+
+## Sampling
+
+<!-- match: sampling -->
+
+Deciding which traces to keep and which to drop. [Read more](modules/07-distributed-tracing/advanced.en.md)
+
+## OpenTelemetry
+
+<!-- match: OpenTelemetry -->
+
+An open standard and libraries for traces, metrics and logs. [Read more](modules/08-opentelemetry/basics.en.md)
+
+## OTLP
+
+<!-- match: =OTLP -->
+
+The OpenTelemetry protocol for sending telemetry over gRPC or HTTP. [Read more](modules/08-opentelemetry/expert.en.md)
+
+## SLI, SLO and SLA
+
+<!-- match: =SLI, =SLO, =SLA -->
+
+A measured indicator, its target and a contract about it. [Read more](modules/10-slo/basics.en.md)
+
+## Error budget
+
+<!-- match: error budget, error budgets -->
+
+The volume of failures a reliability target allows. [Read more](modules/10-slo/basics.en.md)
+
+## Collector
+
+<!-- match: =Collector -->
+
+The OpenTelemetry service that receives, processes and sends telemetry. [Read more](modules/11-collector/basics.en.md)
+
+## Flame graph
+
+<!-- match: flame graph, flame graphs -->
+
+A profile diagram: the width of a box is the share of samples with that function on the stack. [Read more](modules/14-profiling/expert.en.md)
+
+## Postmortem
+
+<!-- match: postmortem, postmortems -->
+
+A written analysis of an incident: impact, timeline, causes and actions. [Read more](modules/15-incident-response/expert.en.md)

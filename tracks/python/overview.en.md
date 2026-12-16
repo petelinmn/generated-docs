@@ -107,6 +107,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Testing](../testing/overview.en.md)
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
+- [Observability](../observability/overview.en.md)
 
 ## Sources
 

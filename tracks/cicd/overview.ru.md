@@ -98,6 +98,7 @@ CI/CD — практика, при которой каждое изменени�
 - [Безопасность инфраструктуры: безопасность IaC и цепочка поставок](../infrastructure-security/modules/09-supply-chain-and-artifacts/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
+- [Наблюдаемость](../observability/overview.ru.md)
 
 ## Источники
 

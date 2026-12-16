@@ -121,6 +121,7 @@ LEARN_SLOW=1 bats tests                  # вместе с долгими тес
 - [CI/CD](../cicd/overview.ru.md) — конвейеры, которые выкатывают в кластер
 - [Тестирование](../testing/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
+- [Наблюдаемость](../observability/overview.ru.md)
 
 ## Источники
 

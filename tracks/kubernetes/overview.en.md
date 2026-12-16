@@ -121,6 +121,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [CI/CD](../cicd/overview.en.md) — pipelines that deploy to the cluster
 - [Testing](../testing/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
+- [Observability](../observability/overview.en.md)
 
 ## Sources
 

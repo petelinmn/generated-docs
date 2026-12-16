@@ -77,6 +77,7 @@ updated: 2026-12-07
 - [C#](../csharp/overview.ru.md) — язык примеров
 - [Идентификация · Провайдеры идентификации](../identity/modules/08-identity-providers/overview.ru.md)
 - [Безопасность инфраструктуры: безопасность облака](../infrastructure-security/modules/07-cloud-security/overview.ru.md)
+- [Наблюдаемость](../observability/overview.ru.md)
 
 ## Источники
 

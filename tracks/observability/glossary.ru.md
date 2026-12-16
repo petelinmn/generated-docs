@@ -160,3 +160,63 @@ RED (Rate, Errors, Duration) — метрики сервиса; USE (Utilization
 <!-- match: структурированные логи, структурированный лог, structured logs -->
 
 Запись лога с полями (обычно JSON), по которым можно фильтровать и агрегировать. [Подробнее](modules/05-logging/basics.ru.md)
+
+## Alertmanager
+
+<!-- match: Alertmanager -->
+
+Служба, которая группирует, подавляет и рассылает алерты Prometheus. [Подробнее](modules/06-alerting/basics.ru.md)
+
+## Span
+
+<!-- match: span, spans -->
+
+Одна операция в трассе: имя, начало, конец, атрибуты и родитель. [Подробнее](modules/07-distributed-tracing/basics.ru.md)
+
+## Сэмплирование
+
+<!-- match: сэмплирование, сэмплирования, сэмплированием, sampling -->
+
+Решение, какие трассы сохранять, а какие отбросить. [Подробнее](modules/07-distributed-tracing/advanced.ru.md)
+
+## OpenTelemetry
+
+<!-- match: OpenTelemetry -->
+
+Открытый стандарт и библиотеки для трасс, метрик и логов. [Подробнее](modules/08-opentelemetry/basics.ru.md)
+
+## OTLP
+
+<!-- match: =OTLP -->
+
+Протокол передачи телеметрии OpenTelemetry поверх gRPC или HTTP. [Подробнее](modules/08-opentelemetry/expert.ru.md)
+
+## SLI, SLO и SLA
+
+<!-- match: =SLI, =SLO, =SLA -->
+
+Измеряемый показатель, его цель и договор о нём. [Подробнее](modules/10-slo/basics.ru.md)
+
+## Бюджет ошибок
+
+<!-- match: бюджет ошибок, бюджета ошибок, бюджетом ошибок, error budget -->
+
+Объём неудач, который допускает цель надёжности. [Подробнее](modules/10-slo/basics.ru.md)
+
+## Collector
+
+<!-- match: =Collector -->
+
+Служба OpenTelemetry, которая принимает, обрабатывает и отправляет телеметрию. [Подробнее](modules/11-collector/basics.ru.md)
+
+## Flame graph
+
+<!-- match: flame graph, flame graphs -->
+
+Диаграмма профиля: ширина блока показывает долю сэмплов с этой функцией в стеке. [Подробнее](modules/14-profiling/expert.ru.md)
+
+## Постмортем
+
+<!-- match: постмортем, постмортема, постмортемы, постмортеме, postmortem -->
+
+Письменный разбор инцидента: влияние, хронология, причины и действия. [Подробнее](modules/15-incident-response/expert.ru.md)

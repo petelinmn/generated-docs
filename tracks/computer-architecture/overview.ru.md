@@ -63,6 +63,7 @@ updated: 2026-12-08
 - [Компиляторы](../compilers/overview.ru.md) — кто превращает код в инструкции
 - [Rust](../rust/overview.ru.md) — язык, где устройство памяти видно явно
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
+- [Наблюдаемость](../observability/overview.ru.md)
 
 ## Источники
 

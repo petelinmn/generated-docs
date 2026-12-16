@@ -69,6 +69,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Application security](../application-security/overview.en.md) — API security
 - [Testing](../testing/overview.en.md)
 - [Glossary](glossary.en.md) — short explanations of the track terms
+- [Observability](../observability/overview.en.md)
 
 ## Sources
 

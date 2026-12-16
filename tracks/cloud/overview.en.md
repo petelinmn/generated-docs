@@ -77,6 +77,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [C#](../csharp/overview.en.md) — the language of the examples
 - [Identity · Identity providers](../identity/modules/08-identity-providers/overview.en.md)
 - [Infrastructure security: cloud security](../infrastructure-security/modules/07-cloud-security/overview.en.md)
+- [Observability](../observability/overview.en.md)
 
 ## Sources
 
