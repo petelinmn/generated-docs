@@ -75,11 +75,12 @@ const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 // Review comments refer to line numbers, so the code under review is numbered. Snippets inside the
 // spoilers are not. The flag is added here: in the markdown it would break highlighting on GitHub.
 function reviewLineNumbers(md: any) {
+  const codeFences = ['csharp', 'python', 'javascript', 'typescript', 'tsx', 'go', 'rust', 'sql', 'yaml', 'dockerfile']
   md.core.ruler.push('review-line-numbers', (state: any) => {
     if (!/\/code-review\/\d/.test(state.env?.relativePath ?? '')) return
     for (const token of state.tokens) {
       if (token.type === 'html_block' && token.content.startsWith('<details')) return
-      if (token.type === 'fence' && token.info === 'csharp') token.info += ':line-numbers'
+      if (token.type === 'fence' && codeFences.includes(token.info)) token.info += ':line-numbers'
     }
   })
 }

@@ -68,6 +68,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [20 · Databases](modules/20-databases/overview.en.md) — sqlite3, SQLAlchemy 2.0, Alembic, async access
 - [21 · Data analysis](modules/21-data-analysis/overview.en.md) — NumPy, pandas, Polars: basics and comparison
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Libraries
 
 - [httpx](libraries/httpx/overview.en.md) — HTTP client, sync and async

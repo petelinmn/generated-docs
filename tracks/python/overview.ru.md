@@ -68,6 +68,10 @@ Python — интерпретируемый язык общего назначе
 - [20 · Работа с БД](modules/20-databases/overview.ru.md) — sqlite3, SQLAlchemy 2.0, Alembic, асинхронный доступ
 - [21 · Анализ данных](modules/21-data-analysis/overview.ru.md) — NumPy, pandas, Polars: основы и сравнение
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Библиотеки
 
 - [httpx](libraries/httpx/overview.ru.md) — HTTP-клиент, sync и async
