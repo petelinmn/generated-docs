@@ -70,6 +70,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [JavaScript](../javascript/modules/20-security/overview.en.md), [Angular](../angular/modules/18-security/overview.en.md), [Blazor](../blazor/modules/18-security/overview.en.md) — protection on the UI side
 - [LLM](../llm/modules/16-security/overview.en.md) — prompt injection and agents
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

@@ -66,6 +66,7 @@ updated: 2026-12-09
 - [Архитектура и system design](../system-design/overview.ru.md) — где криптография встраивается в архитектуру
 - [Компьютерные сети](../networks/overview.ru.md) — TLS поверх сетевых протоколов
 - [Теория вычислений](../theory-of-computation/overview.ru.md) — теория чисел и трудные задачи, на которых держится стойкость
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

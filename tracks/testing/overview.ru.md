@@ -71,6 +71,7 @@ updated: 2026-12-15
 - [Тестирование распределённых систем](../distributed-systems/modules/16-testing-distributed-systems/overview.ru.md)
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

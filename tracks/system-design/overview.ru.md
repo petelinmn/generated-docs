@@ -101,6 +101,7 @@ System design — это умение превратить требования 
 - [Идентификация · Zero Trust и авторизация в масштабе](../identity/modules/14-zero-trust-and-authz-at-scale/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

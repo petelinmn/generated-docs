@@ -106,6 +106,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [Identity · Implementation in Python](../identity/modules/12-implementation-in-python/overview.en.md)
 - [Testing](../testing/overview.en.md)
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

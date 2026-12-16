@@ -68,6 +68,7 @@ gRPC — фреймворк удалённых вызовов (remote procedure 
 - [Распределённые системы](../distributed-systems/overview.ru.md) — RPC, таймауты и повторы
 - [Безопасность приложений](../application-security/overview.ru.md) — безопасность API
 - [Тестирование](../testing/overview.ru.md)
+- [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 
 ## Источники
 

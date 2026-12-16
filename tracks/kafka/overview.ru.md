@@ -94,6 +94,7 @@ Apache Kafka — распределённая платформа потоков�
 - [ClickHouse](../clickhouse/overview.ru.md) — колоночная аналитика по потоку событий
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

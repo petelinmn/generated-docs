@@ -62,6 +62,7 @@ updated: 2026-12-08
 - [Операционные системы](../operating-systems/overview.ru.md) — ОС управляет процессором и памятью, описанными здесь
 - [Компиляторы](../compilers/overview.ru.md) — кто превращает код в инструкции
 - [Rust](../rust/overview.ru.md) — язык, где устройство памяти видно явно
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

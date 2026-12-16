@@ -80,6 +80,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Architecture and system design](../system-design/overview.en.md) — the same at system scale: architecture styles, reliability, events
 - [Testing](../testing/overview.en.md)
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

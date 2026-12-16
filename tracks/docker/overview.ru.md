@@ -94,6 +94,7 @@ Docker — платформа для сборки и запуска прилож
 - [Безопасность инфраструктуры: безопасность контейнеров](../infrastructure-security/modules/05-container-security/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

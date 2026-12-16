@@ -69,6 +69,7 @@ updated: 2026-12-15
 - [Observability](../observability/overview.ru.md) — журналы и метрики для обнаружения
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

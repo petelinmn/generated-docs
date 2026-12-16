@@ -119,6 +119,7 @@ C# — статически типизированный объектно-ори
 - [PostgreSQL](../postgresql/overview.ru.md) — реляционная база для приложений и EF Core
 - [Blazor](../blazor/overview.ru.md) — веб-интерфейс на C#
 - [Тестирование](../testing/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

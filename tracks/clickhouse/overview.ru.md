@@ -101,6 +101,7 @@ docker exec -it clickhouse clickhouse-client --database learn
 - [Docker](../docker/overview.ru.md) — запуск сервера
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

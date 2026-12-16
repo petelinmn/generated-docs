@@ -103,6 +103,7 @@ docker exec -it learn-postgres psql -U postgres -d learn
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 - [Тестирование](../testing/overview.ru.md)
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

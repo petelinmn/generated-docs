@@ -71,6 +71,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Testing](../testing/overview.en.md) — deterministic tests
 - [Glossary](glossary.en.md) — short explanations of concepts used in the track
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

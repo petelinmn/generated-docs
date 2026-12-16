@@ -67,6 +67,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Infrastructure security: detection and monitoring](../infrastructure-security/modules/11-detection-and-monitoring/overview.en.md)
 - [Testing](../testing/overview.en.md)
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

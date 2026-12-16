@@ -64,6 +64,7 @@ updated: 2026-12-08
 - [Docker](../docker/overview.ru.md) — контейнеры построены на механизмах ядра
 - [Архитектура компьютера](../computer-architecture/overview.ru.md) — аппаратная основа: прерывания, MMU, атомарные операции
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

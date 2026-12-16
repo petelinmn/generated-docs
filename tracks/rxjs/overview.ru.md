@@ -67,6 +67,7 @@ RxJS — библиотека для работы с потоками значе
 - [Angular](../angular/overview.ru.md) — основной потребитель RxJS в экосистеме фронтенда
 - [JavaScript](../javascript/overview.ru.md) — промисы и цикл событий, на которых всё работает
 - [TypeScript](../typescript/overview.ru.md) — типы операторов
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

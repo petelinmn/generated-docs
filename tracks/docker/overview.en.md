@@ -94,6 +94,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Infrastructure security: container security](../infrastructure-security/modules/05-container-security/overview.en.md)
 - [Testing](../testing/overview.en.md)
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

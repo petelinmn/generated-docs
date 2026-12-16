@@ -67,6 +67,7 @@ Observability (наблюдаемость) — способность понят
 - [Безопасность инфраструктуры: обнаружение и мониторинг](../infrastructure-security/modules/11-detection-and-monitoring/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

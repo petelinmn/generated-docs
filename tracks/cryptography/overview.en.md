@@ -66,6 +66,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Architecture and system design](../system-design/overview.en.md) — where cryptography fits into an architecture
 - [Computer networks](../networks/overview.en.md) — TLS on top of network protocols
 - [Theory of computation](../theory-of-computation/overview.en.md) — number theory and the hard problems security rests on
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

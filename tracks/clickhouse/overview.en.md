@@ -101,6 +101,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Docker](../docker/overview.en.md) — running the server
 - [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

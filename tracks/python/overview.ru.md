@@ -106,6 +106,7 @@ Python — интерпретируемый язык общего назначе
 - [Идентификация · Реализация на Python](../identity/modules/12-implementation-in-python/overview.ru.md)
 - [Тестирование](../testing/overview.ru.md)
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

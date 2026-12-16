@@ -101,6 +101,7 @@ Recipes are shared with the C# track:
 - [Docker](../docker/overview.en.md) and [Kubernetes](../kubernetes/overview.en.md) — deployment
 - [Testing](../testing/overview.en.md)
 - [MongoDB](../mongodb/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

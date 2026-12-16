@@ -66,6 +66,7 @@ updated: 2026-12-15
 - [Облака](../cloud/overview.ru.md) — управление доступом в Azure
 - [Безопасность инфраструктуры](../infrastructure-security/overview.ru.md) — секреты, mTLS, доступ к кластеру
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

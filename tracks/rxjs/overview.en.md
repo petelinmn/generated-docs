@@ -67,6 +67,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [Angular](../angular/overview.en.md) — the main consumer of RxJS on the front end
 - [JavaScript](../javascript/overview.en.md) — the promises and event loop underneath
 - [TypeScript](../typescript/overview.en.md) — operator types
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

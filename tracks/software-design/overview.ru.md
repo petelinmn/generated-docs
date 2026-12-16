@@ -80,6 +80,7 @@ updated: 2026-12-02
 - [Архитектура и system design](../system-design/overview.ru.md) — то же в масштабе системы: стили архитектуры, надёжность, события
 - [Тестирование](../testing/overview.ru.md)
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

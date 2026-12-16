@@ -62,6 +62,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module
 - [Operating systems](../operating-systems/overview.en.md) — the OS manages the processor and memory described here
 - [Compilers](../compilers/overview.en.md) — what turns code into instructions
 - [Rust](../rust/overview.en.md) — a language where memory layout is explicit
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 

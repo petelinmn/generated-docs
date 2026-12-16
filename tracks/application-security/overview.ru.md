@@ -70,6 +70,7 @@ updated: 2026-12-14
 - [JavaScript](../javascript/modules/20-security/overview.ru.md), [Angular](../angular/modules/18-security/overview.ru.md), [Blazor](../blazor/modules/18-security/overview.ru.md) — защита на стороне интерфейса
 - [LLM](../llm/modules/16-security/overview.ru.md) — prompt injection и агенты
 - [MongoDB](../mongodb/overview.ru.md)
+- [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 
 ## Источники
 

@@ -120,6 +120,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [C# / .NET](../csharp/overview.en.md), [Python](../python/overview.en.md) and [JavaScript](../javascript/overview.en.md) — applications to deploy
 - [CI/CD](../cicd/overview.en.md) — pipelines that deploy to the cluster
 - [Testing](../testing/overview.en.md)
+- [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 
 ## Sources
 
