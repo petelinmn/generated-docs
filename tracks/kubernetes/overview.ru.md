@@ -90,6 +90,10 @@ LEARN_SLOW=1 bats tests                  # вместе с долгими тес
 - [20 · GitOps](modules/20-gitops/overview.ru.md) — Argo CD или Flux, деплой из Git
 - [21 · Диагностика](modules/21-troubleshooting/overview.ru.md) — CrashLoopBackOff, Pending, события, отладка сети
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Инструменты
 
 - [k9s](tools/k9s/overview.ru.md) — терминальный UI для кластера

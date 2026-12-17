@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cleaner
+  namespace: shop
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-cleaner
+  namespace: shop
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["list", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cleaner
+  namespace: shop
+subjects:
+  - kind: ServiceAccount
+    name: cleaner
+    namespace: shop
+roleRef:
+  kind: Role
+  name: pod-cleaner
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cleanup
+  namespace: shop
+spec:
+  schedule: "0 2 * * *"
+  timeZone: Europe/Moscow
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          serviceAccountName: cleaner
+          restartPolicy: OnFailure
+          containers:
+            - name: cleanup
+              image: registry.example.com/tools/kubectl:1.34.1
+              command: ["kubectl", "delete", "pods", "--field-selector=status.phase=Succeeded"]

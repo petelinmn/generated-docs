@@ -90,6 +90,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [20 · GitOps](modules/20-gitops/overview.en.md) — Argo CD or Flux, deploying from Git
 - [21 · Troubleshooting](modules/21-troubleshooting/overview.en.md) — CrashLoopBackOff, Pending, events, network debugging
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Tools
 
 - [k9s](tools/k9s/overview.en.md) — terminal UI for the cluster
