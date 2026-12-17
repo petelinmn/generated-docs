@@ -18,7 +18,7 @@ updated: 2026-12-10
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/) · [6. Тесты](code/tests/)
 
-Опирается на [базовую теорию](basics.ru.md): список компонентов и порты не повторяются.
+Опирается на [базовую теорию](basics.ru.md): список компонентов и порты не повторяются. Команды повторяются на стенде из [подготовки](basics.ru.md#подготовка-стенда): кластер `kind-learn` и namespace `learn-02` с Deployment `web` на две реплики.
 
 ## Цикл согласования
 
@@ -39,9 +39,32 @@ flowchart LR
 
 **Код:** [`examples/04-controller-manager-down.sh`](code/examples/04-controller-manager-down.sh), [`solutions/03-stop-scheduler.sh`](code/solutions/03-stop-scheduler.sh)
 
-Эксперимент на кластере kind: статический манифест компонента временно убран с ноды (`mv` из `/etc/kubernetes/manifests`), kubelet остановил его под, затем манифест возвращён.
+Эксперимент на одноразовом кластере kind: статический манифест компонента временно убирают с ноды (`mv` из `/etc/kubernetes/manifests`), kubelet останавливает его под, затем манифест возвращают. Нужен [стенд из базовой теории](basics.ru.md#подготовка-стенда). Если опыт прервался на середине, выполните последнюю команду «вернуть» ещё раз: пока манифеста нет на месте, компонент не работает.
 
-**Scheduler остановлен.** Увеличиваем `replicas` с 2 до 3:
+**Опыт 1. Scheduler остановлен.** Пошагово:
+
+1. Уберите манифест scheduler с ноды:
+
+   ```bash
+   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/ks.yaml
+   ```
+
+2. Подождите несколько секунд, пока kubelet остановит под: команда должна ответить `NotFound`.
+
+   ```bash
+   kubectl -n kube-system get pod kube-scheduler-learn-control-plane
+   ```
+
+3. Увеличьте `replicas` с 2 до 3 и посмотрите на поды и события (вывод ниже).
+
+4. Верните манифест и дождитесь, пока под станет `Running` (оставьте 3 реплики: они нужны для опыта 2):
+
+   ```bash
+   docker exec learn-control-plane mv /tmp/ks.yaml /etc/kubernetes/manifests/kube-scheduler.yaml
+   kubectl -n learn-02 rollout status deploy/web
+   ```
+
+Шаг 3:
 
 ```text
 $ kubectl -n learn-02 scale deploy/web --replicas=3
@@ -55,7 +78,27 @@ No resources found in learn-02 namespace.
 
 Под создан (контроллеры работают), но остаётся `Pending`: без scheduler у него нет ноды. Событий `FailedScheduling` нет, потому что их порождает сам scheduler. После возврата манифеста под получил ноду и стал `Running`. Уже работающие поды scheduler не затронуло.
 
-**Controller-manager остановлен.** Удаляем один под:
+**Опыт 2. Controller-manager остановлен.** Нужны три пода из опыта 1. Пошагово:
+
+1. Уберите манифест и дождитесь, пока под исчезнет:
+
+   ```bash
+   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-controller-manager.yaml /tmp/kcm.yaml
+   kubectl -n kube-system get pod kube-controller-manager-learn-control-plane   # ждите NotFound
+   ```
+
+2. Удалите один под (возьмите имя из `kubectl -n learn-02 get pods`) и посмотрите на поды и на Deployment (вывод ниже).
+
+3. Верните манифест и дождитесь, пока подов снова станет три (`rollout status` здесь не годится: он читает тот же устаревший статус):
+
+   ```bash
+   docker exec learn-control-plane mv /tmp/kcm.yaml /etc/kubernetes/manifests/kube-controller-manager.yaml
+   kubectl -n learn-02 get pods   # повторяйте, пока не будет трёх Running
+   ```
+
+4. Верните две реплики: `kubectl -n learn-02 scale deploy/web --replicas=2`.
+
+Шаг 2:
 
 ```text
 $ kubectl -n learn-02 delete pod <имя> --now
@@ -97,6 +140,8 @@ web-689b9bdbdd-f2ppw 1/1 Running
 ```
 
 Первые две строки — текущее состояние, остальные — события после `kubectl scale --replicas=3` (повторные `Pending` и `ContainerCreating` в выводе убраны).
+
+Как повторить: откройте два терминала. В первом запустите команду выше и оставьте её работать. Во втором выполните `kubectl -n learn-02 scale deploy/web --replicas=3`. Когда появится `1/1 Running` для нового пода, остановите watch в первом терминале (Ctrl+C) и верните две реплики: `kubectl -n learn-02 scale deploy/web --replicas=2`.
 
 Обычный `get` — это HTTP-запрос к REST API. Флаг `-v=6` показывает его:
 

@@ -22,6 +22,37 @@ updated: 2026-12-10
 
 Все примеры вывода получены на кластере kind (один узел `learn-control-plane`) с Kubernetes 1.37.0. Как создать такой кластер, — в [модуле 03](../03-local-cluster-and-kubectl/overview.ru.md).
 
+## Подготовка стенда
+
+Чтобы повторять команды этого модуля, нужны кластер kind `learn` и namespace `learn-02` с Deployment `web`. Выполните шаги один раз; в остальных файлах модуля (продвинутая и экспертная теория, упражнения) они считаются сделанными.
+
+**1. Терминал.** Git Bash или Ubuntu в WSL; в Git Bash сначала выполните `export MSYS_NO_PATHCONV=1`, иначе путь `/etc/kubernetes/...` в командах `docker exec` превратится в `C:/Program Files/Git/...`. В PowerShell `kubectl`, `docker` и `kind` работают так же, `export` не нужен.
+
+**2. Кластер.** Проверьте, что кластер `learn` есть, и сделайте его текущим:
+
+```bash
+kubectl config get-contexts            # в списке должен быть kind-learn
+kubectl config use-context kind-learn  # команды ниже идут в текущий контекст
+kubectl get nodes                      # узел learn-control-plane в статусе Ready
+```
+
+Если `kind-learn` нет, создайте кластер: `kind create cluster --name learn` (первый раз несколько минут: скачивается образ ноды). Часть опытов ниже останавливает компоненты control plane, поэтому проверьте контекст перед каждым из них: только одноразовый кластер kind.
+
+**3. Namespace и Deployment.** Создайте их и дождитесь готовности:
+
+```bash
+kubectl create namespace learn-02
+kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
+kubectl -n learn-02 rollout status deploy/web
+kubectl -n learn-02 get pods
+```
+
+Ожидается `deployment "web" successfully rolled out` и два пода `Running`. Имена подов вида `web-689b9bdbdd-24sgv` у вас будут другими: в командах подставляйте свои. Тот же Deployment лежит файлом: `kubectl -n learn-02 apply -f code/examples/01-web-deployment.yaml`.
+
+**4. Убрать за собой.** `kubectl delete namespace learn-02` удаляет всё созданное в модуле.
+
+Папка `code/` содержит те же опыты в виде скриптов. Они не обязательны: всё нужное записано командами в тексте.
+
 ## Зачем это нужно
 
 Один контейнер запускает Docker. Когда контейнеров сотни, на десятках машин, возникают вопросы: на какой машине запустить, что делать, если она упала, как раздать трафик, как обновить без простоя. Kubernetes отвечает на них, принимая от вас **описание желаемого состояния** («хочу 3 копии этого образа») и непрерывно поддерживая его.
@@ -68,6 +99,12 @@ flowchart TB
 **Код:** [`examples/02-control-plane.sh`](code/examples/02-control-plane.sh)
 
 Компоненты control plane — обычные поды в namespace `kube-system`:
+
+```bash
+kubectl get pods -n kube-system
+```
+
+Вывод ниже сокращён до столбцов `NAME`, `READY`, `STATUS` и `NODE` (в настоящем выводе есть ещё `RESTARTS` и `AGE`):
 
 ```text
 $ kubectl get pods -n kube-system
@@ -117,7 +154,13 @@ $ kubectl get --raw /version
 
 **Код:** [`examples/01-web-deployment.yaml`](code/examples/01-web-deployment.yaml)
 
-Команда `kubectl create deployment web --image=nginx:1.29 --replicas=2` запускает цепочку, которую можно прочитать в событиях:
+Команда `kubectl create deployment web --image=nginx:1.29 --replicas=2` (шаг 3 подготовки) запускает цепочку, которую можно прочитать в событиях. События уже лежат в вашем namespace, выведите их:
+
+```bash
+kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.reportingComponent,MSG:.message
+```
+
+Вот нужные строки из такого вывода:
 
 ```text
 REASON              SOURCE                  MSG
@@ -148,7 +191,7 @@ Started             kubelet                 Container started
 
 **Код:** [`examples/03-self-healing.sh`](code/examples/03-self-healing.sh)
 
-Контроллеры поддерживают желаемое состояние. Удалим один под:
+Контроллеры поддерживают желаемое состояние. Возьмите имя любого пода из `kubectl -n learn-02 get pods` (ниже имена из нашего запуска, у вас будут другие) и удалите его:
 
 ```text
 $ kubectl -n learn-02 delete pod web-689b9bdbdd-24sgv

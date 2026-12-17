@@ -20,6 +20,8 @@ updated: 2026-12-10
 
 ## Under the hood
 
+> The experiments of this file run on the lab from the [setup](basics.en.md#setting-up-the-lab): the `kind-learn` cluster, the namespace `learn-02`, the Deployment `web`. In Git Bash run `export MSYS_NO_PATHCONV=1` first.
+
 ### How the API server stores data
 
 **Code:** [`examples/06-etcd-keys.sh`](code/examples/06-etcd-keys.sh)
@@ -34,12 +36,25 @@ $ kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
     get /registry/deployments/learn-02 --prefix --keys-only
 /registry/deployments/learn-02/web
 
-$ … get /registry/pods/learn-02 --prefix --keys-only
+$ kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
+    --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+    --cert=/etc/kubernetes/pki/etcd/server.crt \
+    --key=/etc/kubernetes/pki/etcd/server.key \
+    get /registry/pods/learn-02 --prefix --keys-only
 /registry/pods/learn-02/web-689b9bdbdd-7hpbd
 /registry/pods/learn-02/web-689b9bdbdd-r4tkv
 ```
 
 The value is neither YAML nor JSON. The first bytes of the Deployment value:
+
+The command that produced the first bytes (the same certificates, the Deployment key, and `od -c` prints the bytes as characters):
+
+```bash
+kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  get /registry/deployments/learn-02/web --print-value-only | head -c 32 | od -c | head -2
+```
 
 ```text
 0000000   k   8   s  \0  \n 025  \n  \a   a   p   p   s   /   v   1 022
@@ -137,6 +152,8 @@ See above: the value starts with `k8s\0` and contains protobuf. `etcdctl get` wi
 **Code:** [`solutions/05-finalizer.sh`](code/solutions/05-finalizer.sh)
 
 ```text
+$ kubectl -n learn-02 create configmap fin --from-literal=a=b
+configmap/fin created
 $ kubectl -n learn-02 patch configmap fin -p '{"metadata":{"finalizers":["example.com/block"]}}'
 $ kubectl -n learn-02 delete configmap fin --wait=false
 configmap "fin" deleted from learn-02 namespace
@@ -179,7 +196,7 @@ Created   kubelet
 Started   kubelet
 ```
 
-There is no `Scheduled` event: the pod bypassed the scheduler and went straight to the node. Resource, taint and affinity checks are not performed.
+There is no `Scheduled` event: the pod bypassed the scheduler and went straight to the node. Resource, taint and affinity checks are not performed. Remove the trial pod: `kubectl -n learn-02 delete pod manual --now`.
 
 ### Gotcha: in a single-node kind applications run on the control plane
 
@@ -188,7 +205,7 @@ $ kubectl get node learn-control-plane -o jsonpath='{.spec.taints}'
                                   # empty: no taints
 ```
 
-In our single-node kind the control plane node has no taints, and application pods run on it (in the `get pods -o wide` output it is `learn-control-plane` everywhere). In a multi-node kind (1 control plane + 2 workers, [module 03](../03-local-cluster-and-kubectl/advanced.en.md#multi-node-kind)) the picture is different: the control plane is isolated with a taint, and the three application pods went to the workers:
+In our single-node kind the control plane node has no taints, and application pods run on it (in the `get pods -o wide` output it is `learn-control-plane` everywhere). In a multi-node kind (1 control plane + 2 workers, [module 03](../03-local-cluster-and-kubectl/advanced.en.md#multi-node-kind); run the commands below in that cluster by giving its context with `kubectl --context`) the picture is different: the control plane is isolated with a taint, and the three application pods went to the workers:
 
 ```text
 $ kubectl get nodes -o jsonpath='{range .items[*]}{.metadata.name}{" taints="}{.spec.taints}{"\n"}{end}'

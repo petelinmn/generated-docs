@@ -18,7 +18,7 @@ updated: 2026-12-10
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
-Builds on [basics](basics.en.md): the component list and ports are not repeated.
+Builds on [basics](basics.en.md): the component list and ports are not repeated. The commands are repeated on the lab from the [setup](basics.en.md#setting-up-the-lab): the `kind-learn` cluster and the namespace `learn-02` with the Deployment `web` on two replicas.
 
 ## The reconciliation loop
 
@@ -39,9 +39,32 @@ A consequence: you do not need to "deliver" a command to the cluster exactly onc
 
 **Code:** [`examples/04-controller-manager-down.sh`](code/examples/04-controller-manager-down.sh), [`solutions/03-stop-scheduler.sh`](code/solutions/03-stop-scheduler.sh)
 
-An experiment on a kind cluster: a component's static manifest was temporarily removed from the node (`mv` out of `/etc/kubernetes/manifests`), the kubelet stopped its pod, then the manifest was put back.
+An experiment on a disposable kind cluster: a component's static manifest is temporarily removed from the node (`mv` out of `/etc/kubernetes/manifests`), the kubelet stops its pod, then the manifest is put back. It needs the [lab from the basics](basics.en.md#setting-up-the-lab). If the experiment broke off in the middle, run the last "put back" command again: while the manifest is not in place, the component does not work.
 
-**The scheduler is stopped.** We raise `replicas` from 2 to 3:
+**Experiment 1. The scheduler is stopped.** Step by step:
+
+1. Remove the scheduler manifest from the node:
+
+   ```bash
+   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/ks.yaml
+   ```
+
+2. Wait a few seconds until the kubelet stops the pod: the command must answer `NotFound`.
+
+   ```bash
+   kubectl -n kube-system get pod kube-scheduler-learn-control-plane
+   ```
+
+3. Raise `replicas` from 2 to 3 and look at the pods and events (the output is below).
+
+4. Put the manifest back and wait until the pod is `Running` (keep 3 replicas: experiment 2 needs them):
+
+   ```bash
+   docker exec learn-control-plane mv /tmp/ks.yaml /etc/kubernetes/manifests/kube-scheduler.yaml
+   kubectl -n learn-02 rollout status deploy/web
+   ```
+
+Step 3:
 
 ```text
 $ kubectl -n learn-02 scale deploy/web --replicas=3
@@ -55,7 +78,27 @@ No resources found in learn-02 namespace.
 
 The pod is created (controllers work) but stays `Pending`: without a scheduler it has no node. There are no `FailedScheduling` events because the scheduler itself emits them. After the manifest was returned, the pod got a node and became `Running`. Already running pods were not affected by the scheduler.
 
-**The controller-manager is stopped.** We delete one pod:
+**Experiment 2. The controller-manager is stopped.** It needs the three pods from experiment 1. Step by step:
+
+1. Remove the manifest and wait until the pod disappears:
+
+   ```bash
+   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-controller-manager.yaml /tmp/kcm.yaml
+   kubectl -n kube-system get pod kube-controller-manager-learn-control-plane   # wait for NotFound
+   ```
+
+2. Delete one pod (take the name from `kubectl -n learn-02 get pods`) and look at the pods and at the Deployment (the output is below).
+
+3. Put the manifest back and wait until there are three pods again (`rollout status` does not fit here: it reads the same stale status):
+
+   ```bash
+   docker exec learn-control-plane mv /tmp/kcm.yaml /etc/kubernetes/manifests/kube-controller-manager.yaml
+   kubectl -n learn-02 get pods   # repeat until there are three Running
+   ```
+
+4. Return to two replicas: `kubectl -n learn-02 scale deploy/web --replicas=2`.
+
+Step 2:
 
 ```text
 $ kubectl -n learn-02 delete pod <name> --now
@@ -97,6 +140,8 @@ web-689b9bdbdd-f2ppw 1/1 Running
 ```
 
 The first two lines are the current state, the rest are events after `kubectl scale --replicas=3` (repeated `Pending` and `ContainerCreating` lines were removed from the output).
+
+How to repeat it: open two terminals. In the first, run the command above and leave it running. In the second, run `kubectl -n learn-02 scale deploy/web --replicas=3`. When `1/1 Running` appears for the new pod, stop the watch in the first terminal (Ctrl+C) and return to two replicas: `kubectl -n learn-02 scale deploy/web --replicas=2`.
 
 An ordinary `get` is an HTTP request to the REST API. The `-v=6` flag shows it:
 

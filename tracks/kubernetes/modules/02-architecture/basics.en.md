@@ -22,6 +22,37 @@ updated: 2026-12-10
 
 All output examples were obtained on a kind cluster (one node, `learn-control-plane`) with Kubernetes 1.37.0. How to create such a cluster is in [module 03](../03-local-cluster-and-kubectl/overview.en.md).
 
+## Setting up the lab
+
+To repeat the commands of this module you need the kind cluster `learn` and the namespace `learn-02` with the Deployment `web`. Do the steps once; the other files of the module (advanced and expert theory, exercises) assume they are done.
+
+**1. Terminal.** Git Bash or Ubuntu in WSL; in Git Bash first run `export MSYS_NO_PATHCONV=1`, otherwise the path `/etc/kubernetes/...` in `docker exec` commands turns into `C:/Program Files/Git/...`. In PowerShell `kubectl`, `docker` and `kind` work the same way and no `export` is needed.
+
+**2. The cluster.** Check that the `learn` cluster exists and make it current:
+
+```bash
+kubectl config get-contexts            # kind-learn must be in the list
+kubectl config use-context kind-learn  # the commands below use the current context
+kubectl get nodes                      # the learn-control-plane node is Ready
+```
+
+If `kind-learn` is missing, create the cluster: `kind create cluster --name learn` (a few minutes the first time: the node image is downloaded). Some experiments below stop control plane components, so check the context before each of them: a disposable kind cluster only.
+
+**3. The namespace and the Deployment.** Create them and wait until they are ready:
+
+```bash
+kubectl create namespace learn-02
+kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
+kubectl -n learn-02 rollout status deploy/web
+kubectl -n learn-02 get pods
+```
+
+Expect `deployment "web" successfully rolled out` and two `Running` pods. Pod names like `web-689b9bdbdd-24sgv` will differ on your machine: use your own in the commands. The same Deployment is available as a file: `kubectl -n learn-02 apply -f code/examples/01-web-deployment.yaml`.
+
+**4. Cleaning up.** `kubectl delete namespace learn-02` removes everything created in the module.
+
+The `code/` folder holds the same experiments as scripts. They are optional: everything needed is written as commands in the text.
+
 ## Why it matters
 
 Docker runs one container. When there are hundreds of containers on dozens of machines, questions arise: on which machine to run, what to do when it fails, how to distribute traffic, how to update without downtime. Kubernetes answers them by accepting a **description of the desired state** ("I want 3 copies of this image") from you and continuously maintaining it.
@@ -68,6 +99,12 @@ The ports were obtained with `ss -ltnp` inside the node. In kind the scheduler a
 **Code:** [`examples/02-control-plane.sh`](code/examples/02-control-plane.sh)
 
 The control plane components are ordinary pods in the `kube-system` namespace:
+
+```bash
+kubectl get pods -n kube-system
+```
+
+The output below is trimmed to the columns `NAME`, `READY`, `STATUS` and `NODE` (the real output also has `RESTARTS` and `AGE`):
 
 ```text
 $ kubectl get pods -n kube-system
@@ -117,7 +154,13 @@ $ kubectl get --raw /version
 
 **Code:** [`examples/01-web-deployment.yaml`](code/examples/01-web-deployment.yaml)
 
-The command `kubectl create deployment web --image=nginx:1.29 --replicas=2` starts a chain that can be read in the events:
+The command `kubectl create deployment web --image=nginx:1.29 --replicas=2` (step 3 of the setup) starts a chain that can be read in the events. The events are already in your namespace, print them:
+
+```bash
+kubectl -n learn-02 get events -o custom-columns=REASON:.reason,SOURCE:.reportingComponent,MSG:.message
+```
+
+Here are the relevant lines of such output:
 
 ```text
 REASON              SOURCE                  MSG
@@ -148,7 +191,7 @@ Each component does only its own part and talks through the API server.
 
 **Code:** [`examples/03-self-healing.sh`](code/examples/03-self-healing.sh)
 
-Controllers maintain the desired state. Let us delete one pod:
+Controllers maintain the desired state. Take the name of any pod from `kubectl -n learn-02 get pods` (below are the names from our run, yours will differ) and delete it:
 
 ```text
 $ kubectl -n learn-02 delete pod web-689b9bdbdd-24sgv

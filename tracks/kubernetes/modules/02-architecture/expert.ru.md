@@ -20,6 +20,8 @@ updated: 2026-12-10
 
 ## Под капотом
 
+> Опыты этого файла идут на стенде из [подготовки](basics.ru.md#подготовка-стенда): кластер `kind-learn`, namespace `learn-02`, Deployment `web`. В Git Bash сначала `export MSYS_NO_PATHCONV=1`.
+
 ### Как API server хранит данные
 
 **Код:** [`examples/06-etcd-keys.sh`](code/examples/06-etcd-keys.sh)
@@ -34,12 +36,25 @@ $ kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
     get /registry/deployments/learn-02 --prefix --keys-only
 /registry/deployments/learn-02/web
 
-$ … get /registry/pods/learn-02 --prefix --keys-only
+$ kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
+    --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+    --cert=/etc/kubernetes/pki/etcd/server.crt \
+    --key=/etc/kubernetes/pki/etcd/server.key \
+    get /registry/pods/learn-02 --prefix --keys-only
 /registry/pods/learn-02/web-689b9bdbdd-7hpbd
 /registry/pods/learn-02/web-689b9bdbdd-r4tkv
 ```
 
 Значение — не YAML и не JSON. Первые байты значения Deployment:
+
+Команда, которой получены первые байты (те же сертификаты, ключ Deployment, а `od -c` печатает байты символами):
+
+```bash
+kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  get /registry/deployments/learn-02/web --print-value-only | head -c 32 | od -c | head -2
+```
 
 ```text
 0000000   k   8   s  \0  \n 025  \n  \a   a   p   p   s   /   v   1 022
@@ -137,6 +152,8 @@ Scheduled           default-scheduler
 **Код:** [`solutions/05-finalizer.sh`](code/solutions/05-finalizer.sh)
 
 ```text
+$ kubectl -n learn-02 create configmap fin --from-literal=a=b
+configmap/fin created
 $ kubectl -n learn-02 patch configmap fin -p '{"metadata":{"finalizers":["example.com/block"]}}'
 $ kubectl -n learn-02 delete configmap fin --wait=false
 configmap "fin" deleted from learn-02 namespace
@@ -179,7 +196,7 @@ Created   kubelet
 Started   kubelet
 ```
 
-События `Scheduled` нет: под минул scheduler и сразу ушёл на ноду. Проверки ресурсов, taints и affinity при этом не выполняются.
+События `Scheduled` нет: под минул scheduler и сразу ушёл на ноду. Проверки ресурсов, taints и affinity при этом не выполняются. Уберите пробный под: `kubectl -n learn-02 delete pod manual --now`.
 
 ### Подвох: в одноузловом kind приложения идут на control plane
 
@@ -188,7 +205,7 @@ $ kubectl get node learn-control-plane -o jsonpath='{.spec.taints}'
                                   # пусто: taints нет
 ```
 
-В нашем одноузловом kind у ноды control plane нет taints, и поды приложения запускаются на ней (в выводе `get pods -o wide` везде `learn-control-plane`). В многоузловом kind (1 control plane + 2 worker, [модуль 03](../03-local-cluster-and-kubectl/advanced.ru.md#многоузловой-kind)) картина другая: control plane изолирован taint-ом, и три пода приложения ушли на worker-ы:
+В нашем одноузловом kind у ноды control plane нет taints, и поды приложения запускаются на ней (в выводе `get pods -o wide` везде `learn-control-plane`). В многоузловом kind (1 control plane + 2 worker, [модуль 03](../03-local-cluster-and-kubectl/advanced.ru.md#многоузловой-kind); команды ниже выполняйте в том кластере, указав его контекст через `kubectl --context`) картина другая: control plane изолирован taint-ом, и три пода приложения ушли на worker-ы:
 
 ```text
 $ kubectl get nodes -o jsonpath='{range .items[*]}{.metadata.name}{" taints="}{.spec.taints}{"\n"}{end}'
