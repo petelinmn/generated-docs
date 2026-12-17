@@ -1,0 +1,53 @@
+@inject IUserApi Api
+
+@if (_failed)
+{
+    <p class="error">Failed to load</p>
+}
+else if (_user is null)
+{
+    <p class="loading">Loading…</p>
+}
+else
+{
+    <h2>@_user.Name</h2>
+    <div class="bio">@_user.Bio</div>
+}
+
+@code {
+    private User? _user;
+    private bool _failed;
+    private int? _loadedId;
+
+    [Parameter]
+    public int UserId { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_loadedId == UserId)
+        {
+            return;
+        }
+
+        var id = UserId;
+        _loadedId = id;
+        _user = null;
+        _failed = false;
+        try
+        {
+            var user = await Api.GetAsync(id);
+            if (id == UserId)
+            {
+                _user = user;
+            }
+        }
+        catch
+        {
+            // A late failure of an old request must not hide the current user
+            if (id == UserId)
+            {
+                _failed = true;
+            }
+        }
+    }
+}

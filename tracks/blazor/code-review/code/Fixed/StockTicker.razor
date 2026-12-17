@@ -1,0 +1,24 @@
+@implements IDisposable
+@inject StockFeed Feed
+
+<p class="price">@_price.ToString("0.00", CultureInfo.InvariantCulture)</p>
+
+@code {
+    private decimal _price;
+
+    protected override void OnInitialized()
+    {
+        _price = Feed.Current;
+        Feed.PriceChanged += OnPriceChanged;
+    }
+
+    // The event comes from another thread: the work moves to the renderer's context
+    private void OnPriceChanged(decimal price) =>
+        _ = InvokeAsync(() =>
+        {
+            _price = price;
+            StateHasChanged();
+        });
+
+    public void Dispose() => Feed.PriceChanged -= OnPriceChanged;
+}

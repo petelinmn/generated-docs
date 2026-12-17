@@ -66,6 +66,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [19 · Deployment](modules/19-deployment/overview.en.md) — publishing, containers, static hosting, sticky sessions
 - [20 · Application architecture](modules/20-architecture/overview.en.md) — solution structure, Razor class libraries, MAUI Blazor Hybrid
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Libraries
 
 - [QuickGrid](libraries/quickgrid/overview.en.md) — the data grid from the ASP.NET Core team

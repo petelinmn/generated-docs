@@ -1,0 +1,32 @@
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+
+<input @ref="_input" @bind="_text" @bind:event="oninput" @bind:after="NotifyAsync" />
+
+@code {
+    private ElementReference _input;
+    private string _text = "";
+    private IJSObjectReference? _module;
+
+    [Parameter]
+    public EventCallback<string> OnSearch { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./focus.js");
+            await _module.InvokeVoidAsync("focus", _input);
+        }
+    }
+
+    private Task NotifyAsync() => OnSearch.InvokeAsync(_text);
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is not null)
+        {
+            await _module.DisposeAsync();
+        }
+    }
+}

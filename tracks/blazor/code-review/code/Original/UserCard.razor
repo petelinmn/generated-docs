@@ -1,0 +1,23 @@
+@inject IUserApi Api
+
+@if (_user is null)
+{
+    <p class="loading">Loading…</p>
+}
+else
+{
+    <h2>@_user.Name</h2>
+    <div class="bio">@((MarkupString)_user.Bio)</div>
+}
+
+@code {
+    private User? _user;
+
+    [Parameter]
+    public int UserId { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _user = await Api.GetAsync(UserId);
+    }
+}

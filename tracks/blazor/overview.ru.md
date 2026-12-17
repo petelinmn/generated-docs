@@ -66,6 +66,10 @@ Blazor — часть ASP.NET Core для веб-интерфейсов на C#.
 - [19 · Развёртывание](modules/19-deployment/overview.ru.md) — публикация, контейнеры, статический хостинг, sticky sessions
 - [20 · Архитектура приложения](modules/20-architecture/overview.ru.md) — структура решения, Razor class libraries, MAUI Blazor Hybrid
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Библиотеки
 
 - [QuickGrid](libraries/quickgrid/overview.ru.md) — таблица данных от команды ASP.NET Core

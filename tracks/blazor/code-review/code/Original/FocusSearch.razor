@@ -1,0 +1,19 @@
+@inject IJSRuntime Js
+
+<input @ref="_input" @bind="_text" @bind:after="NotifyAsync" />
+
+@code {
+    private ElementReference _input;
+    private string _text = "";
+
+    [Parameter]
+    public EventCallback<string> OnSearch { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var module = await Js.InvokeAsync<IJSObjectReference>("import", "./focus.js");
+        await module.InvokeVoidAsync("focus", _input);
+    }
+
+    private Task NotifyAsync() => OnSearch.InvokeAsync(_text);
+}

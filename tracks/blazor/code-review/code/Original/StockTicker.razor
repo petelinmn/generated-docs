@@ -1,0 +1,18 @@
+@inject StockFeed Feed
+
+<p class="price">@_price.ToString("0.00")</p>
+
+@code {
+    private decimal _price;
+
+    protected override void OnInitialized()
+    {
+        Feed.PriceChanged += OnPriceChanged;
+    }
+
+    private void OnPriceChanged(decimal price)
+    {
+        _price = price;
+        StateHasChanged();
+    }
+}

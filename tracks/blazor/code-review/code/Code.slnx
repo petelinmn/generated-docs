@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Shared/Shared.csproj" />
+  <Project Path="Original/Original.csproj" />
+  <Project Path="Fixed/Fixed.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>
