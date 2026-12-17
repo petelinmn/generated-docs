@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 10-closures-and-functional
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [closure, higher-order-function, currying, partial-application, composition, memoization, immutability, pure-function]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Closures and functional style
@@ -69,7 +69,7 @@ Every call of `makeCounter` has its own variable `n`.
 | [2. Advanced theory](advanced.en.md) | higher-order functions, currying, composition, memoization, immutability |
 | [3. Expert theory](expert.en.md) | a reference, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 10-closures-and-functional level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 10-closures-and-functional level 6` |
 
 ## Related materials

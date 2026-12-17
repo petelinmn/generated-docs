@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 10-closures-and-functional
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [closure, higher-order-function, currying, partial-application, composition, memoization, immutability, pure-function]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Замыкания и функциональный стиль
@@ -69,7 +69,7 @@ console.log(c1.get(), c2.get());
 | [2. Продвинутая теория](advanced.ru.md) | функции высшего порядка, каррирование, композиция, мемоизация, неизменяемость |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 10-closures-and-functional level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 10-closures-and-functional level 6` |
 
 ## Связанные материалы

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 12-promises-and-async-await
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [promise, async-await, promise-all, promise-allsettled, promise-any, microtask, unhandled-rejection, abort-signal]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Промисы и async/await
@@ -72,7 +72,7 @@ a b
 | [2. Продвинутая теория](advanced.ru.md) | комбинаторы, параллелизм и последовательность, таймаут и отмена, пул, повтор, необработанные отклонения |
 | [3. Экспертная теория](expert.ru.md) | справочник, порядок микрозадач, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 12-promises-and-async-await level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 12-promises-and-async-await level 6` |
 
 ## Связанные материалы

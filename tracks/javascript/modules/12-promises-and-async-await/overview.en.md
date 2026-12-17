@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 12-promises-and-async-await
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [promise, async-await, promise-all, promise-allsettled, promise-any, microtask, unhandled-rejection, abort-signal]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Promises and async/await
@@ -72,7 +72,7 @@ Two operations run simultaneously, and `await` waits for both.
 | [2. Advanced theory](advanced.en.md) | combinators, parallel and sequential, timeout and cancellation, a pool, retry, unhandled rejections |
 | [3. Expert theory](expert.en.md) | a reference, microtask order, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 12-promises-and-async-await level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 12-promises-and-async-await level 6` |
 
 ## Related materials

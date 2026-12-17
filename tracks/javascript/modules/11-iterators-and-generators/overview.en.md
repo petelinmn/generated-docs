@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 11-iterators-and-generators
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [iterator, iterable, generator, iteration-protocol, async-iterator, async-generator, iterator-helpers, lazy-evaluation]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Iterators and generators
@@ -67,7 +67,7 @@ The infinite sequence is processed lazily: only what is needed for four results 
 | [2. Advanced theory](advanced.en.md) | `next(x)`, `yield*`, `return`/`throw`, closing iterators, iterator helpers, async iterators |
 | [3. Expert theory](expert.en.md) | a reference, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 11-iterators-and-generators level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 11-iterators-and-generators level 6` |
 
 ## Related materials
