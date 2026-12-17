@@ -33,6 +33,13 @@ A container's file system is ephemeral: when a container restarts or a pod is re
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-08
+```
+
 ```yaml
 apiVersion: v1
 kind: PersistentVolumeClaim

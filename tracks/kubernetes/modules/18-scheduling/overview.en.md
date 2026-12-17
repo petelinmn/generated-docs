@@ -34,6 +34,13 @@ The **scheduler** chooses a node for every new pod: it first discards unsuitable
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-18
+```
+
 ```yaml
 apiVersion: v1
 kind: Pod

@@ -34,6 +34,13 @@ When something does not work, one order of actions helps: **object status → ev
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-21
+```
+
 ```text
 $ kubectl -n learn-21 get pods
 NAME     READY   STATUS                       RESTARTS      AGE

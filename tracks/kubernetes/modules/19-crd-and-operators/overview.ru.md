@@ -34,6 +34,13 @@ Kubernetes можно расширять собственными типами �
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-19
+```
+
 ```yaml
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition

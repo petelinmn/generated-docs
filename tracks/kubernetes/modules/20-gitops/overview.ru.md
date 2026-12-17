@@ -34,6 +34,13 @@ updated: 2026-12-04
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-20
+```
+
 ```yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Application

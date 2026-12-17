@@ -33,6 +33,13 @@ A Kubernetes cluster consists of a **control plane** (the managing part that mak
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module. The full lab setup is in the [basics](basics.en.md#setting-up-the-lab).
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-02
+```
+
 We create a Deployment with 2 replicas and look at the events: you can see who did what.
 
 ```text

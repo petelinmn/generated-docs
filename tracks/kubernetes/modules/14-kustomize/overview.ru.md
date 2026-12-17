@@ -33,6 +33,13 @@ Kustomize настраивает обычные манифесты без шаб
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-14
+```
+
 ```text
 $ cat overlays/prod/kustomization.yaml
 resources: [../../base]

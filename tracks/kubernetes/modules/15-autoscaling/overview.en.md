@@ -33,6 +33,13 @@ You do not have to pick the replica count by hand: the **HorizontalPodAutoscaler
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-15
+```
+
 ```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler

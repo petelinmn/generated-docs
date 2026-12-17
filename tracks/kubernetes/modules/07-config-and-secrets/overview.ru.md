@@ -33,6 +33,13 @@ updated: 2026-12-10
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-07
+```
+
 ```bash
 kubectl -n learn-07 create configmap app-config --from-literal=MODE=prod --from-literal=TIMEOUT=30
 kubectl -n learn-07 create secret generic db --from-literal=username=admin --from-literal=password='S3cr3t!'

@@ -33,6 +33,13 @@ One cluster is usually shared between teams and environments. A **namespace** se
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-10a
+```
+
 ```bash
 kubectl create serviceaccount reader -n learn-10a
 kubectl create role pod-reader --verb=get,list,watch --resource=pods -n learn-10a

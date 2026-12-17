@@ -34,6 +34,13 @@ By default in Kubernetes any pod can reach any other, a container runs as root w
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-17
+```
+
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

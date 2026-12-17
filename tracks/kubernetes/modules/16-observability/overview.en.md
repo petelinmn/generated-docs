@@ -34,6 +34,13 @@ To understand what is happening in a cluster there are three sources. **Logs** â
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-16
+```
+
 ```text
 $ kubectl -n learn-16 logs multi --all-containers --prefix --tail=2
 [pod/multi/app] app line 19

@@ -34,6 +34,13 @@ updated: 2026-12-07
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-16
+```
+
 ```text
 $ kubectl -n learn-16 logs multi --all-containers --prefix --tail=2
 [pod/multi/app] app line 19

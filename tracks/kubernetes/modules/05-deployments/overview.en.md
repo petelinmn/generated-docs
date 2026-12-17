@@ -33,6 +33,13 @@ A Deployment describes the desired state of an application: the image, the numbe
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-05
+```
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment

@@ -33,6 +33,13 @@ Helm is a package manager for Kubernetes. A **chart** is a set of manifest templ
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-13
+```
+
 ```text
 $ helm install web ./mini -n learn-13 --wait
 NAME: web

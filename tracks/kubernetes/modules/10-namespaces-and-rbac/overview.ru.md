@@ -33,6 +33,13 @@ updated: 2026-12-07
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-10a
+```
+
 ```bash
 kubectl create serviceaccount reader -n learn-10a
 kubectl create role pod-reader --verb=get,list,watch --resource=pods -n learn-10a

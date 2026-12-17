@@ -33,6 +33,13 @@ Pod — наименьшая единица, которую запускает K
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-04
+```
+
 ```yaml
 apiVersion: v1
 kind: Pod

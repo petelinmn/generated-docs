@@ -33,6 +33,13 @@ Pods are ephemeral and their IPs change with every replacement. A Service gives 
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-06
+```
+
 ```yaml
 apiVersion: v1
 kind: Service

@@ -33,6 +33,13 @@ updated: 2026-12-07
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-12
+```
+
 ```yaml
 apiVersion: batch/v1
 kind: Job

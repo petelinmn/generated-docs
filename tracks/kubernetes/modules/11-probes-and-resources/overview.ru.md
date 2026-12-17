@@ -33,6 +33,13 @@ Kubernetes не знает, здорово ли приложение внутр�
 
 ## Минимальный пример
 
+Сначала подготовка (один раз): кластер kind `learn` ([как создать — модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) и namespace модуля.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-11
+```
+
 ```yaml
 apiVersion: v1
 kind: Pod

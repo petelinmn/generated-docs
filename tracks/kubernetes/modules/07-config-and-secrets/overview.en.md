@@ -33,6 +33,13 @@ Configuration must not live inside the image: the same image is run in different
 
 ## Minimal example
 
+Preparation first (once): the kind cluster `learn` ([how to create it: module 03](../03-local-cluster-and-kubectl/overview.en.md)) and the namespace of the module.
+
+```bash
+kubectl config use-context kind-learn
+kubectl create namespace learn-07
+```
+
 ```bash
 kubectl -n learn-07 create configmap app-config --from-literal=MODE=prod --from-literal=TIMEOUT=30
 kubectl -n learn-07 create secret generic db --from-literal=username=admin --from-literal=password='S3cr3t!'
