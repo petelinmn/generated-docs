@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 09-modules
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [esm, commonjs, import, export, dynamic-import, live-bindings, package-exports, circular-dependencies, top-level-await, interop]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Modules
@@ -77,7 +77,7 @@ default 0
 | [2. Advanced theory](advanced.en.md) | cycles, import errors, interoperability with CommonJS, `require(esm)`, `exports` and `imports` in `package.json`, the dual package hazard, built-in modules |
 | [3. Expert theory](expert.en.md) | a syntax reference, loading phases, the module cache, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 09-modules level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 09-modules level 6` |
 
 ## Related materials

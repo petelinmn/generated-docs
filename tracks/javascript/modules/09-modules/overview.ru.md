@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 09-modules
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [esm, commonjs, import, export, dynamic-import, live-bindings, package-exports, circular-dependencies, top-level-await, interop]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Модули
@@ -77,7 +77,7 @@ default 0
 | [2. Продвинутая теория](advanced.ru.md) | циклы, ошибки импорта, взаимодействие с CommonJS, `require(esm)`, `exports` и `imports` в `package.json`, dual package hazard, встроенные модули |
 | [3. Экспертная теория](expert.ru.md) | справочник синтаксиса, этапы загрузки, кэш модулей, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn javascript 09-modules level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | ещё не создан — `/learn javascript 09-modules level 6` |
 
 ## Связанные материалы

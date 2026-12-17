@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 07-arrays-and-collections
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [array, map, set, weakmap, typed-array, sort, iteration, immutability, array-methods, array-holes]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Arrays and collections
@@ -72,7 +72,7 @@ console.log([...new Set([1, 2, 2, 3])], new Map([['a', 1]]).get('a'));
 | [2. Advanced theory](advanced.en.md) | `Set` and set operations, `Map` and comparison with an object, `WeakMap`/`WeakSet`, typed arrays, `ArrayBuffer`, `DataView` |
 | [3. Expert theory](expert.en.md) | a reference of methods, SameValueZero semantics, holes, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 07-arrays-and-collections level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 07-arrays-and-collections level 6` |
 
 ## Related materials

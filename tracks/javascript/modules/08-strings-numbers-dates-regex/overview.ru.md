@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 08-strings-numbers-dates-regex
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [strings, unicode, intl, number-formatting, math, date, timezone, regexp, named-groups, lookahead, redos, template-literals]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Строки, числа, даты, регулярные выражения
@@ -68,7 +68,7 @@ console.log(new Date(Date.UTC(2024, 0, 31)).toISOString(), '2024-05-17'.match(/(
 | [2. Продвинутая теория](advanced.ru.md) | кодовые точки и графемы, нормализация, кодирование, шаблонные теги, `Intl` подробно, ловушки `Date`, группы, lookaround, флаги, ReDoS |
 | [3. Экспертная теория](expert.ru.md) | справочники (строки, `Math`, флаги, формы `Date`), устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn javascript 08-strings-numbers-dates-regex level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | ещё не создан — `/learn javascript 08-strings-numbers-dates-regex level 6` |
 
 ## Связанные материалы
