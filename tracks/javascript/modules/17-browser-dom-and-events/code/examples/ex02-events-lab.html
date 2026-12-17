@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  Example: event phases, stopPropagation, once, passive listeners and AbortController for cleanup.
+
+  Module: javascript/17-browser-dom-and-events (advanced)
+  Run: open this file in a browser and click the inner button; the log shows the order.
+-->
+<meta charset="utf-8">
+<title>Events</title>
+<div id="outer" style="padding:1em;border:1px solid"><button id="inner">Click me</button></div>
+<pre id="log"></pre>
+
+<script type="module">
+  const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+  const outer = document.getElementById('outer');
+  const inner = document.getElementById('inner');
+  const ac = new AbortController();
+
+  outer.addEventListener('click', () => log('outer, capture'), { capture: true, signal: ac.signal });
+  inner.addEventListener('click', (e) => log(`inner, target=${e.target.id}, currentTarget=${e.currentTarget.id}`), { signal: ac.signal });
+  outer.addEventListener('click', () => log('outer, bubble'), { signal: ac.signal });
+  inner.addEventListener('click', () => log('once: runs a single time'), { once: true });
+
+  // a synthetic click shows the same order without a mouse
+  inner.click();
+  inner.click();
+  ac.abort(); // removes every listener registered with this signal
+  inner.click();
+  log('after abort(): no more listener output');
+</script>

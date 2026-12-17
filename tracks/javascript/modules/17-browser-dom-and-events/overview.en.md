@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 17-browser-dom-and-events
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [dom, events, event-bubbling, event-delegation, fetch, web-storage, shadow-dom, custom-elements, cors, web-workers]
 versions: "WHATWG DOM and HTML Living Standard; checked in Chrome 157 (headless)"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Browser: the DOM and events
@@ -78,7 +78,7 @@ One handler on `<ul>` serves all the `<li>`s, including those added later.
 | [2. Advanced theory](advanced.en.md) | load order, forms, custom elements and Shadow DOM, CORS, workers, history, IndexedDB, observers |
 | [3. Expert theory](expert.en.md) | a reference, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 17-browser-dom-and-events level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 17-browser-dom-and-events level 6` |
 
 ## Related materials

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 18-metaprogramming
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [proxy, reflect, symbol, well-known-symbols, tagged-template, weak-ref, property-descriptor, metaprogramming]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Метапрограммирование
@@ -72,7 +72,7 @@ get a
 | [2. Продвинутая теория](advanced.ru.md) | ловушки и инварианты, известные символы, реактивность, ограничения прокси, слабые ссылки |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутренние методы объекта, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 18-metaprogramming level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 18-metaprogramming level 6` |
 
 ## Связанные материалы

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 18-metaprogramming
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [proxy, reflect, symbol, well-known-symbols, tagged-template, weak-ref, property-descriptor, metaprogramming]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Metaprogramming
@@ -72,7 +72,7 @@ Reading the property went through the `get` trap.
 | [2. Advanced theory](advanced.en.md) | traps and invariants, well-known symbols, reactivity, proxy limitations, weak references |
 | [3. Expert theory](expert.en.md) | a reference, an object's internal methods, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 18-metaprogramming level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 18-metaprogramming level 6` |
 
 ## Related materials

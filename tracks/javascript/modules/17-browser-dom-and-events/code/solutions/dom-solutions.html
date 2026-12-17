@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  Solutions to exercises 1-4: open in a browser; the results are printed below the page.
+  Exercise 5 (fetch) is in examples/ex03-fetch.html with its server.
+-->
+<meta charset="utf-8">
+<title>Solutions</title>
+<ul id="todo"></ul>
+<form id="add"><input name="title"><button>Add</button></form>
+<pre id="out"></pre>
+
+<script type="module">
+  const out = [];
+  const print = (...a) => out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
+  localStorage.removeItem('todo-v1');
+
+  // 1. safe list rendering
+  function render(list, titles) { list.replaceChildren(...titles.map((t) => Object.assign(document.createElement('li'), { textContent: t }))); }
+  const todo = document.getElementById('todo');
+  render(todo, ['a', '<b>b</b>']);
+  print('1:', todo.children.length, todo.innerHTML);
+
+  // 2. delegation
+  const clicked = [];
+  todo.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) clicked.push(li.textContent); });
+  render(todo, ['x', 'y']);
+  [...todo.children].forEach((li) => li.click());
+  print('2:', clicked);
+
+  // 3. adding through a form
+  const form = document.getElementById('add');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = new FormData(form).get('title').trim();
+    if (!t) return;
+    todo.append(Object.assign(document.createElement('li'), { textContent: t }));
+    form.reset();
+  });
+  form.elements.title.value = '  new item ';
+  form.requestSubmit();
+  form.requestSubmit();
+  print('3:', todo.children.length, todo.lastElementChild.textContent, JSON.stringify(form.elements.title.value));
+
+  // 4. localStorage
+  const KEY = 'todo-v1';
+  const save = () => localStorage.setItem(KEY, JSON.stringify([...todo.children].map((li) => li.textContent)));
+  const load = () => JSON.parse(localStorage.getItem(KEY) ?? '[]');
+  save();
+  todo.replaceChildren();
+  render(todo, load());
+  print('4:', load(), todo.children.length);
+
+  document.getElementById('out').textContent = out.join('\n');
+</script>

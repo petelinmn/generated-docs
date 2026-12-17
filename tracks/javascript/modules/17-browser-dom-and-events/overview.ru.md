@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 17-browser-dom-and-events
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [dom, events, event-bubbling, event-delegation, fetch, web-storage, shadow-dom, custom-elements, cors, web-workers]
 versions: "WHATWG DOM и HTML Living Standard; проверено в Chrome 157 (headless)"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Браузер: DOM и события
@@ -78,7 +78,7 @@ clicked One
 | [2. Продвинутая теория](advanced.ru.md) | порядок загрузки, формы, пользовательские элементы и Shadow DOM, CORS, воркеры, история, IndexedDB, наблюдатели |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 17-browser-dom-and-events level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 17-browser-dom-and-events level 6` |
 
 ## Связанные материалы

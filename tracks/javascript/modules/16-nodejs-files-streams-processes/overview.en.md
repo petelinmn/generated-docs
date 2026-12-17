@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 16-nodejs-files-streams-processes
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [nodejs, fs, path, streams, backpressure, pipeline, child-process, process-env, buffer, parse-args]
 versions: "Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Node.js: files, streams, processes
@@ -71,7 +71,7 @@ console.log(JSON.stringify(await fsp.readFile(file, 'utf8')));
 | [2. Advanced theory](advanced.en.md) | streams, `pipeline`, backpressure, `Transform`, gzip, `readline`, `Buffer`, child processes, `parseArgs` |
 | [3. Expert theory](expert.en.md) | a reference, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 16-nodejs-files-streams-processes level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 16-nodejs-files-streams-processes level 6` |
 
 ## Related materials

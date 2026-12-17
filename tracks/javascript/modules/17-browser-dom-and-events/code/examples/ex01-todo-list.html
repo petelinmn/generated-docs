@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  Example: a todo list with safe rendering, event delegation, a form and localStorage.
+
+  Module: javascript/17-browser-dom-and-events (basics)
+  Run: open this file in a browser (no server needed), or: node examples/serve.js
+-->
+<meta charset="utf-8">
+<title>Todo</title>
+<ul id="todo"></ul>
+<form id="add"><input name="title" placeholder="New item"><button>Add</button></form>
+<p>Clicked: <output id="clicked">nothing</output></p>
+
+<script type="module">
+  const KEY = 'todo-v1';
+  const todo = document.getElementById('todo');
+  const form = document.getElementById('add');
+
+  // textContent never parses markup, so '<b>b</b>' is shown as text
+  const li = (text) => Object.assign(document.createElement('li'), { textContent: text });
+  const render = (titles) => todo.replaceChildren(...titles.map(li));
+  const save = () => localStorage.setItem(KEY, JSON.stringify([...todo.children].map((x) => x.textContent)));
+  const load = () => JSON.parse(localStorage.getItem(KEY) ?? '[]');
+
+  render(load().length ? load() : ['a', '<b>b</b>']);
+
+  // one listener on the list serves current and future items (delegation)
+  todo.addEventListener('click', (e) => {
+    const item = e.target.closest('li');
+    if (item) document.getElementById('clicked').value = item.textContent;
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // no page reload
+    const title = new FormData(form).get('title').trim();
+    if (!title) return;
+    todo.append(li(title));
+    form.reset();
+    save();
+  });
+</script>

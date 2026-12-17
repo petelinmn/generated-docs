@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  Example: fetch with a status check, a timeout through AbortSignal.timeout and JSON parsing.
+
+  Module: javascript/17-browser-dom-and-events (expert)
+  Run: node examples/serve.js   then open the printed address (the page needs the server)
+-->
+<meta charset="utf-8">
+<title>Fetch</title>
+<pre id="out"></pre>
+
+<script type="module">
+  async function getJson(url, ms) {
+    const r = await fetch(url, { signal: AbortSignal.timeout(ms) });
+    if (!r.ok) throw new Error('HTTP ' + r.status); // fetch rejects only on network errors, not on 404
+    return r.json();
+  }
+  const lines = [];
+  lines.push(JSON.stringify(await getJson('/json', 1000)));
+  lines.push(await getJson('/nope', 1000).then(() => 'ok', (e) => e.message));
+  lines.push(await getJson('/slow', 50).then(() => 'ok', (e) => e.name));
+  document.getElementById('out').textContent = lines.join('\n');
+</script>
