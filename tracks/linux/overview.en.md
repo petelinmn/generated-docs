@@ -65,6 +65,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [17 · Namespaces and cgroups](modules/17-namespaces-and-cgroups/overview.en.md) — process isolation, the foundation of containers (a bridge to Kubernetes)
 - [18 · Boot and kernel](modules/18-boot-and-kernel/overview.en.md) — UEFI, GRUB, initramfs, kernel modules, sysctl
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Tools
 
 - [tmux](tools/tmux/overview.en.md) — terminal multiplexer, sessions on a server

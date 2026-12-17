@@ -65,6 +65,10 @@ Linux — ядро операционной системы с открытым �
 - [17 · Namespaces и cgroups](modules/17-namespaces-and-cgroups/overview.ru.md) — изоляция процессов, основа контейнеров (мост к Kubernetes)
 - [18 · Загрузка и ядро](modules/18-boot-and-kernel/overview.ru.md) — UEFI, GRUB, initramfs, модули ядра, sysctl
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Инструменты
 
 - [tmux](tools/tmux/overview.ru.md) — мультиплексор терминала, сессии на сервере
