@@ -37,8 +37,11 @@ updated: 2026-12-16
 | Задача | Сложность | Часть |
 |---|---|---|
 | [01 · Deployment и Service для веб-приложения](01-shop-web-deployment.ru.md) | 🟢 | 1 |
+| [04 · Конфигурация и пароль для billing-worker](04-billing-worker-config.ru.md) | 🟢 | 1 |
 | [02 · Ночная очистка: CronJob и права](02-nightly-cleanup-cronjob.ru.md) | 🟡 | 2 |
+| [05 · Кластер кеша: StatefulSet и хранилище](05-cache-store-statefulset.ru.md) | 🟡 | 2 |
 | [03 · Раскатка orders-api: HPA, PDB и пробы](03-orders-api-rollout.ru.md) | 🔴 | 3 |
+| [06 · Публикация магазина: Ingress и NetworkPolicy](06-shop-ingress-networkpolicy.ru.md) | 🔴 | 3 |
 
 Исходный и исправленный код вместе с тестами лежат в [code/](code/). Не заглядывай туда до разбора.
 

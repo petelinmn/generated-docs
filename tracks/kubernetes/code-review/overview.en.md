@@ -37,8 +37,11 @@ Code review practice: you get a change from a pull request with its requirements
 | Task | Difficulty | Part |
 |---|---|---|
 | [01 · A Deployment and a Service for a web application](01-shop-web-deployment.en.md) | 🟢 | 1 |
+| [04 · Configuration and a password for billing-worker](04-billing-worker-config.en.md) | 🟢 | 1 |
 | [02 · Nightly cleanup: a CronJob and its permissions](02-nightly-cleanup-cronjob.en.md) | 🟡 | 2 |
+| [05 · A cache cluster: a StatefulSet and storage](05-cache-store-statefulset.en.md) | 🟡 | 2 |
 | [03 · Rolling out orders-api: HPA, PDB and probes](03-orders-api-rollout.en.md) | 🔴 | 3 |
+| [06 · Publishing the shop: an Ingress and a NetworkPolicy](06-shop-ingress-networkpolicy.en.md) | 🔴 | 3 |
 
 The original and the fixed code with tests are in [code/](code/). Do not look there before the walkthrough.
 

@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: billing-config
+data:
+  LOG_LEVEL: info
+  QUEUE_URL: amqp://rabbitmq.shop.svc:5672
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: billing-db
+type: Opaque
+stringData:
+  password: hunter2-prod
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: billing-worker
+  template:
+    metadata:
+      labels:
+        app: billing-worker
+    spec:
+      containers:
+        - name: worker
+          image: registry.example.com/billing-worker:2.4.0
+          env:
+            - name: LOG_LEVEL
+              valueFrom:
+                configMapKeyRef:
+                  name: billing-config
+                  key: LOGLEVEL
+            - name: QUEUE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: billing-config
+                  key: QUEUE_URL
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: billing-db
+                  key: password
