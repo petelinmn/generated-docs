@@ -59,6 +59,10 @@ Git — распределённая система контроля верси�
 - [14 · Submodule и subtree](modules/14-submodules-and-subtrees/overview.ru.md) — зависимости между репозиториями
 - [15 · Подписи и безопасность](modules/15-signing-and-security/overview.ru.md) — подписанные коммиты и теги, доверие к репозиторию
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Связанные треки
 
 - [Linux](../linux/overview.ru.md) — shell, в котором работают с Git

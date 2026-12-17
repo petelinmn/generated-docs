@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# pre-commit: rejects staged secrets and big files. Install: cp pre-commit .git/hooks/ && chmod +x .git/hooks/pre-commit
+# No `pipefail` on purpose: `grep -q` exits at the first match and would turn the pipeline into a failure.
+set -eu
+
+limit=1048576
+status=0
+
+# -z: names are NUL-separated, so spaces and odd characters are safe; ACM: no deleted files
+while IFS= read -r -d '' f; do
+  size=$(git cat-file -s ":$f")
+  if (( size > limit )); then
+    echo "too big ($size bytes): $f" >&2
+    status=1
+  fi
+  # -a: treat binary files as text; the staged blob is read, not the working file
+  if git show ":$f" | grep -aqE 'AKIA[0-9A-Z]{16}'; then
+    echo "secret in $f" >&2
+    status=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+exit "$status"

@@ -59,6 +59,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [14 · Submodules and subtrees](modules/14-submodules-and-subtrees/overview.en.md) — dependencies between repositories
 - [15 · Signing and security](modules/15-signing-and-security/overview.en.md) — signed commits and tags, trusting a repository
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Related tracks
 
 - [Linux](../linux/overview.en.md) — the shell Git is used from

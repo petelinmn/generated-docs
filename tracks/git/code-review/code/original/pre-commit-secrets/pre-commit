@@ -1,0 +1,7 @@
+#!/bin/sh
+for f in $(git diff --cached --name-only); do
+  if grep -q 'AKIA[0-9A-Z]\{16\}' $f; then
+    echo "secret in $f"
+  fi
+done
+exit 0
