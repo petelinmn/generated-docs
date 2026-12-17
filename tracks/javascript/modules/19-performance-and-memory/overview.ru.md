@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 19-performance-and-memory
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [performance,memory,garbage-collection,v8,profiling,memory-leak,perf-hooks]
 versions: "Node.js 24, V8 13.6"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Производительность и память
@@ -78,7 +78,7 @@ work measure true
 | [2. Продвинутая теория](advanced.ru.md) | сборщик мусора, утечки, профили `--cpu-prof`, снимки кучи, задержка цикла событий |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 19-performance-and-memory level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 19-performance-and-memory level 6` |
 
 ## Связанные материалы

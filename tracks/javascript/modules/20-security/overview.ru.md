@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 20-security
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [security,injection,xss,csrf,prototype-pollution,ssrf,npm-audit,owasp]
 versions: "Node.js 24, OWASP Top 10"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Безопасность
@@ -77,7 +77,7 @@ console.log(good.map((r) => r.name));
 | [2. Продвинутая теория](advanced.ru.md) | загрязнение прототипа, SSRF, обход пути, CSRF, заголовки, ReDoS, пароли, зависимости |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 20-security level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 20-security level 6` |
 
 ## Связанные материалы

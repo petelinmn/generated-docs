@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 21-http-service
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [http,nodejs,routing,middleware,graceful-shutdown,streams]
 versions: "Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # An HTTP service on Node.js
@@ -81,7 +81,7 @@ await withServer(
 | [2. Advanced theory](advanced.en.md) | middleware, error handling, timeouts, streamed responses, graceful shutdown, tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 21-http-service level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 21-http-service level 6` |
 
 ## Related materials
