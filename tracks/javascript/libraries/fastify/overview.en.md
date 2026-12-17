@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: fastify
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [fastify,rest-api,web-framework,json-schema,nodejs]
 versions: "Fastify 5.12.8, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Fastify
@@ -77,7 +77,7 @@ await show(app, { method: "GET", url: "/nope" });
 | [2. Advanced theory](advanced.en.md) | JSON Schema, hooks, plugins and encapsulation, decorators, error handling |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript fastify level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript fastify level 6` |
 
 ## Related materials

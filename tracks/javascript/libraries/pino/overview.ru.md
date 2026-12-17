@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: pino
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [pino,logging,structured-logging,nodejs]
 versions: "pino 10.4.0, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Pino
@@ -73,7 +73,7 @@ show();
 | [2. Продвинутая теория](advanced.ru.md) | редактирование секретов, сериализаторы ошибок, форматирование уровней, mixin, свои уровни, транспорты |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript pino level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript pino level 6` |
 
 ## Связанные материалы

@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: date-fns
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [date-fns,dates,datetime,nodejs]
 versions: "date-fns 4.4.0, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # date-fns
@@ -66,7 +66,7 @@ true false
 | [2. Advanced theory](advanced.en.md) | period boundaries, intervals, locales, time zones and `Date` pitfalls |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript date-fns level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript date-fns level 6` |
 
 ## Related materials

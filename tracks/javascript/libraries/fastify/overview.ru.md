@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: fastify
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [fastify,rest-api,web-framework,json-schema,nodejs]
 versions: "Fastify 5.12.8, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Fastify
@@ -77,7 +77,7 @@ await show(app, { method: "GET", url: "/nope" });
 | [2. Продвинутая теория](advanced.ru.md) | схемы JSON Schema, хуки, плагины и инкапсуляция, декораторы, обработка ошибок |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript fastify level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript fastify level 6` |
 
 ## Связанные материалы

@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: zod
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [zod,schema-validation,runtime-validation,typescript]
 versions: "zod 4.6.7, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Zod
@@ -71,7 +71,7 @@ false
 | [2. Продвинутая теория](advanced.ru.md) | преобразования, уточнения, объединения, коэрсия, ошибки и их форматирование, асинхронные проверки |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript zod level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript zod level 6` |
 
 ## Связанные материалы

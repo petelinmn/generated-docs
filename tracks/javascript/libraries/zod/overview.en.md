@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: zod
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [zod,schema-validation,runtime-validation,typescript]
 versions: "zod 4.6.7, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Zod
@@ -71,7 +71,7 @@ false
 | [2. Advanced theory](advanced.en.md) | transforms, refinements, unions, coercion, errors and their formatting, async checks |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript zod level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript zod level 6` |
 
 ## Related materials

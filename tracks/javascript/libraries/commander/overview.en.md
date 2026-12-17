@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: commander
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [commander,cli,argument-parsing,nodejs]
 versions: "commander 15.1.0, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Commander
@@ -70,7 +70,7 @@ program.parse(["a.txt", "b.txt", "-n", "3", "--json"], { from: "user" });
 | [2. Advanced theory](advanced.en.md) | subcommands, custom value parsers, choices and environment variables, errors, async actions |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript commander level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript commander level 6` |
 
 ## Related materials

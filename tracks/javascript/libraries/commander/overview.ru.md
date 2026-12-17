@@ -6,11 +6,11 @@ kind: library
 doc: overview
 slug: commander
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [commander,cli,argument-parsing,nodejs]
 versions: "commander 15.1.0, Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Commander
@@ -70,7 +70,7 @@ program.parse(["a.txt", "b.txt", "-n", "3", "--json"], { from: "user" });
 | [2. Продвинутая теория](advanced.ru.md) | подкоманды, свои парсеры значений, варианты и переменные окружения, ошибки, асинхронные действия |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript commander level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript commander level 6` |
 
 ## Связанные материалы
