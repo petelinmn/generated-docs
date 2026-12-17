@@ -81,6 +81,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default de
 - [pg_dump](tools/pg-dump/overview.en.md) — logical backups
 - [pgAdmin](tools/pgadmin/overview.en.md) — graphical administration
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Recipes
 
 - [Pagination](recipes/pagination/overview.en.md) — keyset and offset pagination

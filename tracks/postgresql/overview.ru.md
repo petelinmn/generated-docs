@@ -81,6 +81,10 @@ docker exec -it learn-postgres psql -U postgres -d learn
 - [pg_dump](tools/pg-dump/overview.ru.md) — логическое резервное копирование
 - [pgAdmin](tools/pgadmin/overview.ru.md) — графическая администрация
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Рецепты
 
 - [Пагинация](recipes/pagination/overview.ru.md) — keyset и offset пагинация

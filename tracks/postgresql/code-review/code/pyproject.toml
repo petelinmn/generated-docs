@@ -1,0 +1,13 @@
+[project]
+name = "postgresql-code-review"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]>=3.2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+testpaths = ["tests"]
+markers = ["integration: needs a running PostgreSQL server"]
