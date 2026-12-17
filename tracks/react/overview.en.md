@@ -63,6 +63,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [13 · Actions](modules/13-actions/overview.en.md) — async transitions, form actions, optimistic updates
 - [14 · Server rendering](modules/14-server-rendering/overview.en.md) — SSR, hydration, Server Components
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Libraries
 
 - [React Router](libraries/react-router/overview.en.md) — routing

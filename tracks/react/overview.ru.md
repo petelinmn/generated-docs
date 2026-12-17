@@ -63,6 +63,10 @@ React — библиотека JavaScript для построения польз
 - [13 · Actions](modules/13-actions/overview.ru.md) — асинхронные transitions, actions форм, оптимистичные обновления
 - [14 · Серверный рендеринг](modules/14-server-rendering/overview.ru.md) — SSR, гидратация, Server Components
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Библиотеки
 
 - [React Router](libraries/react-router/overview.ru.md) — маршрутизация
