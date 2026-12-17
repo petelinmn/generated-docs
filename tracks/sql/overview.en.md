@@ -59,6 +59,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [15 · Dialects](modules/15-dialects/overview.en.md) — differences between PostgreSQL, SQL Server, MySQL and SQLite, portable SQL
 - [16 · SQL in applications](modules/16-sql-in-applications/overview.en.md) — parameters, ORM vs SQL, migrations, N+1, security
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Related tracks
 
 - [PostgreSQL](../postgresql/overview.en.md) — the server and its features

@@ -59,6 +59,10 @@ SQL — декларативный язык запросов к реляцион
 - [15 · Диалекты](modules/15-dialects/overview.ru.md) — различия PostgreSQL, SQL Server, MySQL и SQLite, переносимый SQL
 - [16 · SQL в приложениях](modules/16-sql-in-applications/overview.ru.md) — параметры, ORM против SQL, миграции, N+1, безопасность
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Связанные треки
 
 - [PostgreSQL](../postgresql/overview.ru.md) — сервер и его возможности
