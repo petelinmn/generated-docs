@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 06-classes
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [classes, inheritance, private-fields, static, getters-setters, super, mixins, new-target, extends]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Классы
@@ -74,7 +74,7 @@ console.log(p.len, `${p}`, p.reveal(), Object.keys(p));
 | [2. Продвинутая теория](advanced.ru.md) | приватные методы и `#x in o`, статические блоки, порядок инициализации полей, потеря `this`, расширение встроенных классов, mixins, `new.target`, `Symbol.hasInstance` |
 | [3. Экспертная теория](expert.ru.md) | справочник элементов класса, устройство (прототипы, `super`, приватные имена), подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn javascript 06-classes level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | ещё не создан — `/learn javascript 06-classes level 6` |
 
 ## Связанные материалы

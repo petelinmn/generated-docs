@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 04-functions
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [functions, arrow-functions, this, call-apply-bind, default-parameters, rest-parameters, arguments, new-target, recursion]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Functions
@@ -66,7 +66,7 @@ console.log(add(1), add(1, 2, 3, 4), [1, 2, 3].map(double));
 | [2. Advanced theory](advanced.en.md) | `call`/`apply`/`bind`, partial application, arrow limitations, constructor functions and `new`, `new.target`, function properties |
 | [3. Expert theory](expert.en.md) | a reference of forms and `this` rules, how calling and constructing work, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 04-functions level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 04-functions level 6` |
 
 ## Related materials

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 05-objects-and-prototypes
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [objects, prototype, prototype-chain, property-descriptors, destructuring, spread, object-create, freeze, structured-clone]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Объекты и прототипы
@@ -68,7 +68,7 @@ hi c [ 'name' ] x { a: 1, b: 2 }
 | [2. Продвинутая теория](advanced.ru.md) | дескрипторы свойств, `freeze`/`seal`, глубокое копирование, ловушки прототипов, объекты без прототипа, символы как ключи |
 | [3. Экспертная теория](expert.ru.md) | справочник методов `Object`, правила порядка ключей, поиск свойства, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn javascript 05-objects-and-prototypes level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | ещё не создан — `/learn javascript 05-objects-and-prototypes level 6` |
 
 ## Связанные материалы
