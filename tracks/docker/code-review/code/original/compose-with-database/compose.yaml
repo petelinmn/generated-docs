@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_PASSWORD: example123
+    ports:
+      - "5432:5432"
+  web:
+    image: learn/web:1.4
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://postgres:example123@db:5432/postgres
+    ports:
+      - "8080:8080"

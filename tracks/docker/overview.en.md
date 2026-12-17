@@ -65,6 +65,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [14 · Troubleshooting](modules/14-troubleshooting/overview.en.md) — crashed containers, networking, disk space, `docker events` and `inspect`
 - [15 · Multi-platform and supply chain](modules/15-multi-platform-and-supply-chain/overview.en.md) — buildx, SBOM, image signing
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Tools
 
 - [dive](tools/dive/overview.en.md) — analyzing image layers

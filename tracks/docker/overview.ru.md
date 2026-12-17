@@ -65,6 +65,10 @@ Docker — платформа для сборки и запуска прилож
 - [14 · Диагностика](modules/14-troubleshooting/overview.ru.md) — упавшие контейнеры, сеть, место на диске, `docker events` и `inspect`
 - [15 · Мультиплатформенность и цепочка поставок](modules/15-multi-platform-and-supply-chain/overview.ru.md) — buildx, SBOM, подпись образов
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Инструменты
 
 - [dive](tools/dive/overview.ru.md) — анализ слоёв образа
