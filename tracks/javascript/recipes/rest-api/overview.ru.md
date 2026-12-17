@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: rest-api
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [rest,http,fastify,validation,pagination,json-schema]
 versions: "Node.js 24, Fastify 5.12.8"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Рецепт: REST API
@@ -156,7 +156,7 @@ GET /tasks/2 404 { error: 'not found' }
 | [2. Продвинутая теория](advanced.ru.md) | готовое к продакшену: схемы валидации, пагинация, единый формат ошибок, тесты через `inject` |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript recipes/rest-api level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript recipes/rest-api level 6` |
 
 ## Связанные материалы

@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: fetch-with-retry
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [fetch,retry,backoff,timeout,idempotency,abort-signal]
 versions: "Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Recipe: fetch with retries
@@ -103,7 +103,7 @@ HTTP 500 calls: 3
 | [2. Advanced theory](advanced.en.md) | production-ready: backoff with jitter, `Retry-After`, idempotency, cancellation, tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript recipes/fetch-with-retry level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript recipes/fetch-with-retry level 6` |
 
 ## Related materials

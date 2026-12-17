@@ -1,0 +1,6 @@
+{
+  "name": "javascript-recipe-fetch-with-retry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module"
+}

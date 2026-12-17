@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: cli-app
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [cli,nodejs,parseargs,exit-code,stdin]
 versions: "Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Рецепт: консольная утилита
@@ -103,7 +103,7 @@ Node.js v24.15.0
 | [2. Продвинутая теория](advanced.ru.md) | готовое к продакшену: подкоманды, stdin и конвейеры, ошибки, справка, `bin` в package.json, тесты |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript recipes/cli-app level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript recipes/cli-app level 6` |
 
 ## Связанные материалы

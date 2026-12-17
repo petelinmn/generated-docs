@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: fetch-with-retry
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [fetch,retry,backoff,timeout,idempotency,abort-signal]
 versions: "Node.js 24"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Рецепт: fetch с повторами
@@ -103,7 +103,7 @@ HTTP 500 calls: 3
 | [2. Продвинутая теория](advanced.ru.md) | готовое к продакшену: backoff с jitter, `Retry-After`, идемпотентность, отмена, тесты |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript recipes/fetch-with-retry level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript recipes/fetch-with-retry level 6` |
 
 ## Связанные материалы

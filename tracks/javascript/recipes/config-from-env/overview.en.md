@@ -6,11 +6,11 @@ kind: recipe
 doc: overview
 slug: config-from-env
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [configuration,environment-variables,env-file,zod,twelve-factor]
 versions: "Node.js 24, zod 4.6.7"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-17
 ---
 
 # Recipe: configuration from the environment
@@ -70,7 +70,7 @@ console.log(loadConfig({ PORT: "oops" }));      // NaN slips through silently
 | [2. Advanced theory](advanced.en.md) | production-ready: a zod schema, failing fast, `.env` files, secrets, tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript recipes/config-from-env level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript recipes/config-from-env level 6` |
 
 ## Related materials
