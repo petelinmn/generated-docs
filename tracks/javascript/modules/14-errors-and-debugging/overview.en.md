@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 14-errors-and-debugging
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [error, try-catch, error-cause, aggregate-error, custom-error, stack-trace, debugging, unhandled-rejection, explicit-resource-management]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Errors and debugging
@@ -72,7 +72,7 @@ The original error is not lost: it is in `cause`.
 | [2. Advanced theory](advanced.en.md) | custom classes, `cause`, `AggregateError`, catching by type, async errors, top-level handlers, Node.js error codes, debugging |
 | [3. Expert theory](expert.en.md) | a reference, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 14-errors-and-debugging level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 14-errors-and-debugging level 6` |
 
 ## Related materials

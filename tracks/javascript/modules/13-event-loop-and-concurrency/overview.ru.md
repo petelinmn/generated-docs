@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 13-event-loop-and-concurrency
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [event-loop, macrotask, microtask, timers, set-immediate, next-tick, worker-threads, atomics, shared-array-buffer]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Цикл событий и параллелизм
@@ -72,7 +72,7 @@ console.log('2 sync');
 | [2. Продвинутая теория](advanced.ru.md) | фазы цикла Node.js, порядок очередей, рабочие потоки, сообщения, общая память, измерение задержек |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 13-event-loop-and-concurrency level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 13-event-loop-and-concurrency level 6` |
 
 ## Связанные материалы

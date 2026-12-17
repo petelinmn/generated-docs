@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 15-testing
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [testing, node-test, assert, mock, fake-timers, coverage, snapshot, test-runner]
 versions: "Node.js 24.15 LTS (node:test, node:assert)"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Testing
@@ -72,7 +72,7 @@ $ node --test
 | [2. Advanced theory](advanced.en.md) | mocks, fake timers, filters, timeouts, coverage, snapshots, reporters, test layout |
 | [3. Expert theory](expert.en.md) | a reference, file discovery, isolation, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 15-testing level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 15-testing level 6` |
 
 ## Related materials

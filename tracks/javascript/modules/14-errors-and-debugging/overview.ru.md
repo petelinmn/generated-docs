@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 14-errors-and-debugging
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [error, try-catch, error-cause, aggregate-error, custom-error, stack-trace, debugging, unhandled-rejection, explicit-resource-management]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Ошибки и отладка
@@ -72,7 +72,7 @@ config failed <- SyntaxError
 | [2. Продвинутая теория](advanced.ru.md) | свои классы, `cause`, `AggregateError`, ловля по типу, асинхронные ошибки, обработчики верхнего уровня, коды ошибок Node.js, отладка |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | пока не создан — `/learn javascript 14-errors-and-debugging level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | пока не создан — `/learn javascript 14-errors-and-debugging level 6` |
 
 ## Связанные материалы

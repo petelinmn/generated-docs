@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 13-event-loop-and-concurrency
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [event-loop, macrotask, microtask, timers, set-immediate, next-tick, worker-threads, atomics, shared-array-buffer]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # The event loop and concurrency
@@ -72,7 +72,7 @@ First all the synchronous code, then microtasks, then the timer.
 | [2. Advanced theory](advanced.en.md) | Node.js loop phases, queue order, worker threads, messages, shared memory, measuring delays |
 | [3. Expert theory](expert.en.md) | a reference, internals, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 13-event-loop-and-concurrency level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 13-event-loop-and-concurrency level 6` |
 
 ## Related materials
