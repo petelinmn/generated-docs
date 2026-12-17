@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [kubernetes, architecture, control-plane, api-server, etcd, scheduler, kubelet, controller, reconciliation]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # Kubernetes architecture
@@ -65,6 +65,7 @@ Here `deployment-controller` created a ReplicaSet, `replicaset-controller` creat
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | control plane and node components, ports, what is visible in kind, the event chain when a Deployment is created |
 | [2. Advanced](advanced.en.md) | the reconciliation loop, watch, object owners, optimistic locking, the request path through the API server, API groups, leader election |
 | [3. Expert](expert.en.md) | storage in etcd, a reference of endpoints and metadata fields, gotchas, interview questions |

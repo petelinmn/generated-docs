@@ -30,6 +30,7 @@ const root = path.resolve(import.meta.dirname, '..')
 const labels = {
   ru: {
     overview: 'Обзор',
+    practice: 'Практикум',
     basics: '1. Базовая теория',
     advanced: '2. Продвинутая теория',
     expert: '3. Экспертная теория',
@@ -49,6 +50,7 @@ const labels = {
   },
   en: {
     overview: 'Overview',
+    practice: 'Practicum',
     basics: '1. Basics',
     advanced: '2. Advanced',
     expert: '3. Expert',
@@ -68,7 +70,7 @@ const labels = {
   },
 } as const
 
-const docOrder = ['overview', 'basics', 'advanced', 'expert', 'quiz', 'exercises']
+const docOrder = ['overview', 'practice', 'basics', 'advanced', 'expert', 'quiz', 'exercises']
 const kindOrder = ['modules', 'libraries', 'tools', 'recipes', 'projects']
 
 function frontMatter(file: string): Record<string, string> {

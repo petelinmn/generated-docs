@@ -20,7 +20,7 @@ updated: 2026-12-10
 
 ## Под капотом
 
-> Опыты этого файла идут на стенде из [подготовки](basics.ru.md#подготовка-стенда): кластер `kind-learn`, namespace `learn-02`, Deployment `web`. Команды с префиксом `MSYS_NO_PATHCONV=1` копируйте целиком (зачем он нужен в Git Bash — в [подготовке](basics.ru.md#подготовка-стенда)).
+> Команды этого файла повторяются по [практикуму](practice.ru.md) (части 10–12).
 
 ### Как API server хранит данные
 
@@ -46,15 +46,6 @@ $ MSYS_NO_PATHCONV=1 kubectl -n kube-system exec etcd-learn-control-plane -- etc
 ```
 
 Значение — не YAML и не JSON. Первые байты значения Deployment:
-
-Команда, которой получены первые байты (те же сертификаты, ключ Deployment, а `od -c` печатает байты символами):
-
-```bash
-MSYS_NO_PATHCONV=1 kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
-  --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt \
-  --key=/etc/kubernetes/pki/etcd/server.key \
-  get /registry/deployments/learn-02/web --print-value-only | head -c 32 | od -c | head -2
-```
 
 ```text
 0000000   k   8   s  \0  \n 025  \n  \a   a   p   p   s   /   v   1 022

@@ -20,7 +20,7 @@ updated: 2026-12-10
 
 ## Under the hood
 
-> The experiments of this file run on the lab from the [setup](basics.en.md#setting-up-the-lab): the `kind-learn` cluster, the namespace `learn-02`, the Deployment `web`. Copy the commands with the `MSYS_NO_PATHCONV=1` prefix whole (why Git Bash needs it is explained in the [setup](basics.en.md#setting-up-the-lab)).
+> The commands of this file are repeated in the [practicum](practice.en.md) (parts 10-12).
 
 ### How the API server stores data
 
@@ -46,15 +46,6 @@ $ MSYS_NO_PATHCONV=1 kubectl -n kube-system exec etcd-learn-control-plane -- etc
 ```
 
 The value is neither YAML nor JSON. The first bytes of the Deployment value:
-
-The command that produced the first bytes (the same certificates, the Deployment key, and `od -c` prints the bytes as characters):
-
-```bash
-MSYS_NO_PATHCONV=1 kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
-  --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt \
-  --key=/etc/kubernetes/pki/etcd/server.key \
-  get /registry/deployments/learn-02/web --print-value-only | head -c 32 | od -c | head -2
-```
 
 ```text
 0000000   k   8   s  \0  \n 025  \n  \a   a   p   p   s   /   v   1 022

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, declarative]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # Local cluster and kubectl
@@ -61,6 +61,7 @@ The `pod.yaml` manifest and the output of the other commands are in [basics](bas
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | installing kind and kubectl, creating a cluster, kubeconfig and contexts, namespaces, a pod manifest, get/describe/logs/port-forward/delete |
 | [2. Advanced](advanced.en.md) | `create` and `apply`, `diff`, `--dry-run`, `explain`, output formats, selectors, several clusters and `KUBECONFIG`, multi-node kind, loading images |
 | [3. Expert](expert.en.md) | kubeconfig structure, how kubectl talks to the API, plugins, a reference of commands and output formats, gotchas, interview questions |

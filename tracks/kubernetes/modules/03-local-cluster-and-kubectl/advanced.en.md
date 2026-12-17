@@ -18,6 +18,8 @@ updated: 2026-12-10
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
+**Practicum:** all commands of the module step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here the commands are only mentioned.
+
 Builds on [basics](basics.en.md): installation, `kind create`, namespaces and the basic commands are not repeated.
 
 ## create and apply: imperative and declarative

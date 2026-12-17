@@ -24,34 +24,7 @@ All output examples were obtained on a kind cluster (one node, `learn-control-pl
 
 ## Setting up the lab
 
-To repeat the commands of this module you need the kind cluster `learn` and the namespace `learn-02` with the Deployment `web`. Do the steps once; the other files of the module (advanced and expert theory, exercises) assume they are done.
-
-**1. Terminal.** Git Bash or Ubuntu in WSL; in Git Bash paths like `/etc/kubernetes/...` in the arguments of `docker exec` and `kubectl exec` turn into `C:/Program Files/Git/...` and the command fails with `No such file or directory`. That is why such commands below start with `MSYS_NO_PATHCONV=1` (it switches the conversion off for that one command only; in WSL and Linux the prefix is harmless, copy the command whole). In PowerShell `kubectl`, `docker` and `kind` work the same way, but the `VAR=value` prefix is not supported there: use Git Bash or WSL.
-
-**2. The cluster.** Check that the `learn` cluster exists and make it current:
-
-```bash
-kubectl config get-contexts            # kind-learn must be in the list
-kubectl config use-context kind-learn  # the commands below use the current context
-kubectl get nodes                      # the learn-control-plane node is Ready
-```
-
-If `kind-learn` is missing, create the cluster: `kind create cluster --name learn` (a few minutes the first time: the node image is downloaded). Some experiments below stop control plane components, so check the context before each of them: a disposable kind cluster only.
-
-**3. The namespace and the Deployment.** Create them and wait until they are ready:
-
-```bash
-kubectl create namespace learn-02
-kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
-kubectl -n learn-02 rollout status deploy/web
-kubectl -n learn-02 get pods
-```
-
-Expect `deployment "web" successfully rolled out` and two `Running` pods. Pod names like `web-689b9bdbdd-24sgv` will differ on your machine: use your own in the commands. The same Deployment is available as a file: `kubectl -n learn-02 apply -f code/examples/01-web-deployment.yaml`.
-
-**4. Cleaning up.** `kubectl delete namespace learn-02` removes everything created in the module.
-
-The `code/` folder holds the same experiments as scripts. They are optional: everything needed is written as commands in the text.
+The commands of the module are repeated on the kind cluster `learn` in the namespace `learn-02`. A step-by-step guide from an empty terminal to cleaning up, with a comment on every command, is in the [practicum](practice.en.md#part-0-preparation): it prepares the cluster, the namespace and the Deployment `web`. In this file the commands are only mentioned, and the outputs show the result.
 
 ## Why it matters
 

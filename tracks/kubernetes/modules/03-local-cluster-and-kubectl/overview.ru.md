@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, declarative]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # Локальный кластер и kubectl
@@ -61,6 +61,7 @@ learn-control-plane   Ready    control-plane   22s   v1.37.0
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | установка kind и kubectl, создание кластера, kubeconfig и контексты, namespace, манифест пода, get/describe/logs/port-forward/delete |
 | [2. Продвинутая теория](advanced.ru.md) | `create` и `apply`, `diff`, `--dry-run`, `explain`, форматы вывода, селекторы, несколько кластеров и `KUBECONFIG`, многоузловой kind, загрузка образов |
 | [3. Экспертная теория](expert.ru.md) | устройство kubeconfig, как kubectl общается с API, плагины, справочник команд и форматов вывода, подвохи, вопросы с собеседований |

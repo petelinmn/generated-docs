@@ -24,34 +24,7 @@ updated: 2026-12-10
 
 ## Подготовка стенда
 
-Чтобы повторять команды этого модуля, нужны кластер kind `learn` и namespace `learn-02` с Deployment `web`. Выполните шаги один раз; в остальных файлах модуля (продвинутая и экспертная теория, упражнения) они считаются сделанными.
-
-**1. Терминал.** Git Bash или Ubuntu в WSL; в Git Bash пути вида `/etc/kubernetes/...` в аргументах `docker exec` и `kubectl exec` превращаются в `C:/Program Files/Git/...` и команда падает с `No such file or directory`. Поэтому такие команды ниже начинаются с `MSYS_NO_PATHCONV=1` (это отключает превращение только для одной команды; в WSL и Linux префикс безвреден, копируйте команду целиком). В PowerShell `kubectl`, `docker` и `kind` работают так же, но префикс `VAR=значение` там не поддерживается: используйте Git Bash или WSL.
-
-**2. Кластер.** Проверьте, что кластер `learn` есть, и сделайте его текущим:
-
-```bash
-kubectl config get-contexts            # в списке должен быть kind-learn
-kubectl config use-context kind-learn  # команды ниже идут в текущий контекст
-kubectl get nodes                      # узел learn-control-plane в статусе Ready
-```
-
-Если `kind-learn` нет, создайте кластер: `kind create cluster --name learn` (первый раз несколько минут: скачивается образ ноды). Часть опытов ниже останавливает компоненты control plane, поэтому проверьте контекст перед каждым из них: только одноразовый кластер kind.
-
-**3. Namespace и Deployment.** Создайте их и дождитесь готовности:
-
-```bash
-kubectl create namespace learn-02
-kubectl -n learn-02 create deployment web --image=nginx:1.29 --replicas=2
-kubectl -n learn-02 rollout status deploy/web
-kubectl -n learn-02 get pods
-```
-
-Ожидается `deployment "web" successfully rolled out` и два пода `Running`. Имена подов вида `web-689b9bdbdd-24sgv` у вас будут другими: в командах подставляйте свои. Тот же Deployment лежит файлом: `kubectl -n learn-02 apply -f code/examples/01-web-deployment.yaml`.
-
-**4. Убрать за собой.** `kubectl delete namespace learn-02` удаляет всё созданное в модуле.
-
-Папка `code/` содержит те же опыты в виде скриптов. Они не обязательны: всё нужное записано командами в тексте.
+Команды модуля повторяются на кластере kind `learn` в namespace `learn-02`. Пошаговая инструкция от пустого терминала до очистки, с комментариями к каждой команде, — в [практикуме](practice.ru.md#часть-0-подготовка): он готовит кластер, namespace и Deployment `web`. В этом файле команды только упоминаются, а выводы показывают результат.
 
 ## Зачем это нужно
 

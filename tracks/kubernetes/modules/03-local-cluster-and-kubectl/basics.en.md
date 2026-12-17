@@ -20,6 +20,8 @@ updated: 2026-12-10
 
 **Prerequisites:** [01 · Containers and Docker](../01-containers/overview.en.md), [02 · Kubernetes architecture](../02-architecture/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all commands of the module step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here the commands are only mentioned.
+
 ## Why it matters
 
 To try Kubernetes you need a cluster that you do not mind breaking. kind starts it on your machine: each node is a Docker container with a kubelet and containerd inside. You interact through `kubectl`.

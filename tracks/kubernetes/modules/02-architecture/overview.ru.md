@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [kubernetes, architecture, control-plane, api-server, etcd, scheduler, kubelet, controller, reconciliation]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # Архитектура Kubernetes
@@ -65,6 +65,7 @@ SuccessfulCreate    replicaset-controller   Created pod: web-689b9bdbdd-24sgv
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | компоненты control plane и ноды, порты, что видно в kind, цепочка событий при создании Deployment |
 | [2. Продвинутая теория](advanced.ru.md) | цикл согласования, watch, владельцы объектов, оптимистичная блокировка, путь запроса через API server, API-группы, leader election |
 | [3. Экспертная теория](expert.ru.md) | хранение в etcd, справочник эндпоинтов и полей метаданных, подвохи, вопросы с собеседований |
