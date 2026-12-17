@@ -62,6 +62,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [11 · Custom operators and internals](modules/11-custom-operators/overview.en.md) — composition, `new Observable`, teardown, backpressure
 - [12 · Patterns and pitfalls](modules/12-patterns-and-pitfalls/overview.en.md) — state with `scan`, caching, polling, typeahead, leaks, upgrading
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Related tracks
 
 - [Angular](../angular/overview.en.md) — the main consumer of RxJS on the front end

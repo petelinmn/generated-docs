@@ -62,6 +62,10 @@ RxJS — библиотека для работы с потоками значе
 - [11 · Свои операторы и устройство](modules/11-custom-operators/overview.ru.md) — композиция, `new Observable`, teardown, обратное давление
 - [12 · Паттерны и подвохи](modules/12-patterns-and-pitfalls/overview.ru.md) — состояние на `scan`, кеш, polling, поиск, утечки, переход на новые версии
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Связанные треки
 
 - [Angular](../angular/overview.ru.md) — основной потребитель RxJS в экосистеме фронтенда
