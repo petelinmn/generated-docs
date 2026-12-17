@@ -1,0 +1,17 @@
+name: preview
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions: write-all
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "Preview for ${{ github.event.pull_request.title }}"
+      - run: npm ci && npm run build
+      - run: ./scripts/deploy-preview.sh "pr-${{ github.event.number }}"

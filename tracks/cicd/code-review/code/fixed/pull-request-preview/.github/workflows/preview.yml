@@ -1,0 +1,20 @@
+name: preview
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  preview:
+    # pull_request from a fork has no secrets, so previews are made only for branches of this repository
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: echo "Preview for $PR_TITLE"
+      - run: npm ci && npm run build
+      - env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: ./scripts/deploy-preview.sh "pr-${{ github.event.number }}"

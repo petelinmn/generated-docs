@@ -68,6 +68,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [17 · Speed and monorepos](modules/17-performance-and-monorepos/overview.en.md) — caching, building only what changed, test splitting, flaky tests
 - [18 · Metrics and troubleshooting](modules/18-metrics-and-troubleshooting/overview.en.md) — DORA metrics, pipeline observability, analyzing failed runs
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Tools
 
 - [actionlint](tools/actionlint/overview.en.md) — static checking of GitHub Actions workflows

@@ -68,6 +68,10 @@ CI/CD — практика, при которой каждое изменени�
 - [17 · Скорость и монорепозитории](modules/17-performance-and-monorepos/overview.ru.md) — кэширование, сборка только изменённого, разбиение тестов, нестабильные тесты
 - [18 · Метрики и диагностика](modules/18-metrics-and-troubleshooting/overview.ru.md) — метрики DORA, наблюдаемость конвейера, разбор упавших запусков
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Инструменты
 
 - [actionlint](tools/actionlint/overview.ru.md) — статическая проверка workflow GitHub Actions
