@@ -26,7 +26,7 @@ updated: 2026-12-10
 
 Чтобы повторять команды этого модуля, нужны кластер kind `learn` и namespace `learn-02` с Deployment `web`. Выполните шаги один раз; в остальных файлах модуля (продвинутая и экспертная теория, упражнения) они считаются сделанными.
 
-**1. Терминал.** Git Bash или Ubuntu в WSL; в Git Bash сначала выполните `export MSYS_NO_PATHCONV=1`, иначе путь `/etc/kubernetes/...` в командах `docker exec` превратится в `C:/Program Files/Git/...`. В PowerShell `kubectl`, `docker` и `kind` работают так же, `export` не нужен.
+**1. Терминал.** Git Bash или Ubuntu в WSL; в Git Bash пути вида `/etc/kubernetes/...` в аргументах `docker exec` и `kubectl exec` превращаются в `C:/Program Files/Git/...` и команда падает с `No such file or directory`. Поэтому такие команды ниже начинаются с `MSYS_NO_PATHCONV=1` (это отключает превращение только для одной команды; в WSL и Linux префикс безвреден, копируйте команду целиком). В PowerShell `kubectl`, `docker` и `kind` работают так же, но префикс `VAR=значение` там не поддерживается: используйте Git Bash или WSL.
 
 **2. Кластер.** Проверьте, что кластер `learn` есть, и сделайте его текущим:
 
@@ -124,7 +124,7 @@ kube-scheduler-learn-control-plane            1/1    Running  learn-control-plan
 Эти четыре компонента control plane kubelet запускает как «статические поды» из манифестов в папке на ноде:
 
 ```text
-$ docker exec learn-control-plane ls /etc/kubernetes/manifests
+$ MSYS_NO_PATHCONV=1 docker exec learn-control-plane ls /etc/kubernetes/manifests
 etcd.yaml
 kube-apiserver.yaml
 kube-controller-manager.yaml

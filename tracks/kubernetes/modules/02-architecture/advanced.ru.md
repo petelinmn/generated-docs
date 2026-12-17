@@ -46,7 +46,7 @@ flowchart LR
 1. Уберите манифест scheduler с ноды:
 
    ```bash
-   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/ks.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/ks.yaml
    ```
 
 2. Подождите несколько секунд, пока kubelet остановит под: команда должна ответить `NotFound`.
@@ -60,7 +60,7 @@ flowchart LR
 4. Верните манифест и дождитесь, пока под станет `Running` (оставьте 3 реплики: они нужны для опыта 2):
 
    ```bash
-   docker exec learn-control-plane mv /tmp/ks.yaml /etc/kubernetes/manifests/kube-scheduler.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /tmp/ks.yaml /etc/kubernetes/manifests/kube-scheduler.yaml
    kubectl -n learn-02 rollout status deploy/web
    ```
 
@@ -83,7 +83,7 @@ No resources found in learn-02 namespace.
 1. Уберите манифест и дождитесь, пока под исчезнет:
 
    ```bash
-   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-controller-manager.yaml /tmp/kcm.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-controller-manager.yaml /tmp/kcm.yaml
    kubectl -n kube-system get pod kube-controller-manager-learn-control-plane   # ждите NotFound
    ```
 
@@ -92,7 +92,7 @@ No resources found in learn-02 namespace.
 3. Верните манифест и дождитесь, пока подов снова станет три (`rollout status` здесь не годится: он читает тот же устаревший статус):
 
    ```bash
-   docker exec learn-control-plane mv /tmp/kcm.yaml /etc/kubernetes/manifests/kube-controller-manager.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /tmp/kcm.yaml /etc/kubernetes/manifests/kube-controller-manager.yaml
    kubectl -n learn-02 get pods   # повторяйте, пока не будет трёх Running
    ```
 

@@ -26,7 +26,7 @@ All output examples were obtained on a kind cluster (one node, `learn-control-pl
 
 To repeat the commands of this module you need the kind cluster `learn` and the namespace `learn-02` with the Deployment `web`. Do the steps once; the other files of the module (advanced and expert theory, exercises) assume they are done.
 
-**1. Terminal.** Git Bash or Ubuntu in WSL; in Git Bash first run `export MSYS_NO_PATHCONV=1`, otherwise the path `/etc/kubernetes/...` in `docker exec` commands turns into `C:/Program Files/Git/...`. In PowerShell `kubectl`, `docker` and `kind` work the same way and no `export` is needed.
+**1. Terminal.** Git Bash or Ubuntu in WSL; in Git Bash paths like `/etc/kubernetes/...` in the arguments of `docker exec` and `kubectl exec` turn into `C:/Program Files/Git/...` and the command fails with `No such file or directory`. That is why such commands below start with `MSYS_NO_PATHCONV=1` (it switches the conversion off for that one command only; in WSL and Linux the prefix is harmless, copy the command whole). In PowerShell `kubectl`, `docker` and `kind` work the same way, but the `VAR=value` prefix is not supported there: use Git Bash or WSL.
 
 **2. The cluster.** Check that the `learn` cluster exists and make it current:
 
@@ -124,7 +124,7 @@ Besides the cluster's own components there are **CoreDNS** (DNS inside the clust
 The kubelet starts these four control plane components as "static pods" from manifests in a folder on the node:
 
 ```text
-$ docker exec learn-control-plane ls /etc/kubernetes/manifests
+$ MSYS_NO_PATHCONV=1 docker exec learn-control-plane ls /etc/kubernetes/manifests
 etcd.yaml
 kube-apiserver.yaml
 kube-controller-manager.yaml

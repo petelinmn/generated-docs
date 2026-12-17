@@ -46,7 +46,7 @@ An experiment on a disposable kind cluster: a component's static manifest is tem
 1. Remove the scheduler manifest from the node:
 
    ```bash
-   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/ks.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/ks.yaml
    ```
 
 2. Wait a few seconds until the kubelet stops the pod: the command must answer `NotFound`.
@@ -60,7 +60,7 @@ An experiment on a disposable kind cluster: a component's static manifest is tem
 4. Put the manifest back and wait until the pod is `Running` (keep 3 replicas: experiment 2 needs them):
 
    ```bash
-   docker exec learn-control-plane mv /tmp/ks.yaml /etc/kubernetes/manifests/kube-scheduler.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /tmp/ks.yaml /etc/kubernetes/manifests/kube-scheduler.yaml
    kubectl -n learn-02 rollout status deploy/web
    ```
 
@@ -83,7 +83,7 @@ The pod is created (controllers work) but stays `Pending`: without a scheduler i
 1. Remove the manifest and wait until the pod disappears:
 
    ```bash
-   docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-controller-manager.yaml /tmp/kcm.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-controller-manager.yaml /tmp/kcm.yaml
    kubectl -n kube-system get pod kube-controller-manager-learn-control-plane   # wait for NotFound
    ```
 
@@ -92,7 +92,7 @@ The pod is created (controllers work) but stays `Pending`: without a scheduler i
 3. Put the manifest back and wait until there are three pods again (`rollout status` does not fit here: it reads the same stale status):
 
    ```bash
-   docker exec learn-control-plane mv /tmp/kcm.yaml /etc/kubernetes/manifests/kube-controller-manager.yaml
+   MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /tmp/kcm.yaml /etc/kubernetes/manifests/kube-controller-manager.yaml
    kubectl -n learn-02 get pods   # repeat until there are three Running
    ```
 

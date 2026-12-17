@@ -104,12 +104,12 @@ Scheduler в kind — статический под: достаточно пер
 **Файл решения:** [`solutions/03-stop-scheduler.sh`](code/solutions/03-stop-scheduler.sh)
 
 ```bash
-docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/
+MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/
 sleep 20
 kubectl -n learn-02 scale deploy/web --replicas=3
 kubectl -n learn-02 get pods
 kubectl -n learn-02 get events --field-selector reason=FailedScheduling
-docker exec learn-control-plane mv /tmp/kube-scheduler.yaml /etc/kubernetes/manifests/
+MSYS_NO_PATHCONV=1 docker exec learn-control-plane mv /tmp/kube-scheduler.yaml /etc/kubernetes/manifests/
 sleep 25
 kubectl -n learn-02 get pods
 ```

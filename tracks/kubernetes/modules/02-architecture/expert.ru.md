@@ -20,7 +20,7 @@ updated: 2026-12-10
 
 ## Под капотом
 
-> Опыты этого файла идут на стенде из [подготовки](basics.ru.md#подготовка-стенда): кластер `kind-learn`, namespace `learn-02`, Deployment `web`. В Git Bash сначала `export MSYS_NO_PATHCONV=1`.
+> Опыты этого файла идут на стенде из [подготовки](basics.ru.md#подготовка-стенда): кластер `kind-learn`, namespace `learn-02`, Deployment `web`. Команды с префиксом `MSYS_NO_PATHCONV=1` копируйте целиком (зачем он нужен в Git Bash — в [подготовке](basics.ru.md#подготовка-стенда)).
 
 ### Как API server хранит данные
 
@@ -29,14 +29,14 @@ updated: 2026-12-10
 API server — единственный клиент etcd. Каждый объект лежит под ключом `/registry/<ресурс>/<namespace>/<имя>`. Посмотрим ключи Deployment и подов в namespace `learn-02` (etcd доступен через `etcdctl` внутри пода `etcd-…`, нужны клиентские сертификаты):
 
 ```text
-$ kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
+$ MSYS_NO_PATHCONV=1 kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
     --cacert=/etc/kubernetes/pki/etcd/ca.crt \
     --cert=/etc/kubernetes/pki/etcd/server.crt \
     --key=/etc/kubernetes/pki/etcd/server.key \
     get /registry/deployments/learn-02 --prefix --keys-only
 /registry/deployments/learn-02/web
 
-$ kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
+$ MSYS_NO_PATHCONV=1 kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
     --cacert=/etc/kubernetes/pki/etcd/ca.crt \
     --cert=/etc/kubernetes/pki/etcd/server.crt \
     --key=/etc/kubernetes/pki/etcd/server.key \
@@ -50,7 +50,7 @@ $ kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
 Команда, которой получены первые байты (те же сертификаты, ключ Deployment, а `od -c` печатает байты символами):
 
 ```bash
-kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
+MSYS_NO_PATHCONV=1 kubectl -n kube-system exec etcd-learn-control-plane -- etcdctl \
   --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt \
   --key=/etc/kubernetes/pki/etcd/server.key \
   get /registry/deployments/learn-02/web --print-value-only | head -c 32 | od -c | head -2
