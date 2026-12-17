@@ -93,6 +93,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [19 · Architecture](modules/19-architecture/overview.en.md) — feature structure, libraries, boundaries, large applications
 - [20 · Internals and migration](modules/20-internals-and-migration/overview.en.md) — the compiler, Ivy instructions, `ng update`, moving to new APIs
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Related tracks
 
 - [RxJS](../rxjs/overview.en.md) — the streams behind `HttpClient`, forms and the router

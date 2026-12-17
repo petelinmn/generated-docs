@@ -93,6 +93,10 @@ export function html(fixture: ComponentFixture<unknown>): string {
 - [19 · Архитектура](modules/19-architecture/overview.ru.md) — структура по функциям, библиотеки, границы, большие приложения
 - [20 · Устройство и миграции](modules/20-internals-and-migration/overview.ru.md) — компилятор, инструкции Ivy, `ng update`, переход на новые API
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Связанные треки
 
 - [RxJS](../rxjs/overview.ru.md) — потоки, на которых построены `HttpClient`, формы и роутер
