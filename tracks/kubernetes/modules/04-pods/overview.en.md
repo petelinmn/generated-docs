@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [pod, container, init-container, sidecar, lifecycle, restart-policy, termination, crashloopbackoff]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # Pod
@@ -73,6 +73,7 @@ web    1/1     Running   0          20s
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | the pod manifest, phases and conditions, `restartPolicy`, `Completed`/`Error`/`CrashLoopBackOff`, logs, exec, events |
 | [2. Advanced](advanced.en.md) | several containers, a shared `localhost` and volumes, variables from `fieldRef`, init containers, the native sidecar, pod termination and `preStop` |
 | [3. Expert](expert.en.md) | pod internals (the pause container and namespaces), a reference of `spec` fields, gotchas, interview questions |

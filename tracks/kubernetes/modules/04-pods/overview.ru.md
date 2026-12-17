@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [pod, container, init-container, sidecar, lifecycle, restart-policy, termination, crashloopbackoff]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # Pod
@@ -73,6 +73,7 @@ web    1/1     Running   0          20s
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | манифест пода, фазы и условия, `restartPolicy`, `Completed`/`Error`/`CrashLoopBackOff`, логи, exec, события |
 | [2. Продвинутая теория](advanced.ru.md) | несколько контейнеров, общий `localhost` и тома, переменные из `fieldRef`, init-контейнеры, нативный sidecar, остановка пода и `preStop` |
 | [3. Экспертная теория](expert.ru.md) | устройство пода (pause-контейнер и namespaces), справочник полей `spec`, подвохи, вопросы с собеседований |

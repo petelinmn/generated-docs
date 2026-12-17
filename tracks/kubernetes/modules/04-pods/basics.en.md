@@ -20,6 +20,8 @@ updated: 2026-12-10
 
 **Prerequisites:** [03 · Local cluster and kubectl](../03-local-cluster-and-kubectl/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all commands of the module step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here the commands are only mentioned.
+
 All examples were run in a kind cluster (Kubernetes 1.37.0), namespace `learn-04`: `kubectl create namespace learn-04`.
 
 ## Why it matters
