@@ -1,0 +1,6 @@
+{
+  "name": "javascript-03-scopes-and-hoisting",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module"
+}

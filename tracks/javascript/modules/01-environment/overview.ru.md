@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 01-environment
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [nodejs, npm, package-json, esm, commonjs, repl, node-test, env-file]
 versions: "Node.js 24.15 LTS, npm 11.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Окружение и инструменты
@@ -66,7 +66,7 @@ $ node -p "1 + 1"
 | [2. Продвинутая теория](advanced.ru.md) | различия ESM и CommonJS, строгий режим, глобальные объекты Node.js, импорт JSON, коды возврата, версии Node.js |
 | [3. Экспертная теория](expert.ru.md) | справочник флагов и полей, обёртка модуля CommonJS, разрешение путей, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn javascript 01-environment level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | ещё не создан — `/learn javascript 01-environment level 6` |
 
 ## Связанные материалы

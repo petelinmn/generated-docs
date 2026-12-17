@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 02-types-and-values
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [types, typeof, coercion, equality, nan, bigint, symbol, null, undefined, truthy-falsy, nullish-coalescing]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Types and values
@@ -66,7 +66,7 @@ number string object undefined
 | [2. Advanced theory](advanced.en.md) | `BigInt`, `Symbol`, wrapper objects, `Object.is`, non-obvious coercion, JSON, `typeof` of an undeclared variable |
 | [3. Expert theory](expert.en.md) | a reference of conversions, the `==` algorithm, how numbers and strings work, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 02-types-and-values level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 02-types-and-values level 6` |
 
 ## Related materials

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 01-environment
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [nodejs, npm, package-json, esm, commonjs, repl, node-test, env-file]
 versions: "Node.js 24.15 LTS, npm 11.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Environment and tools
@@ -66,7 +66,7 @@ $ node -p "1 + 1"
 | [2. Advanced theory](advanced.en.md) | ESM versus CommonJS, strict mode, Node.js globals, importing JSON, exit codes, Node.js versions |
 | [3. Expert theory](expert.en.md) | reference of flags and fields, the CommonJS module wrapper, path resolution, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 01-environment level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 01-environment level 6` |
 
 ## Related materials

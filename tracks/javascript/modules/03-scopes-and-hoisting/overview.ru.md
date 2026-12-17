@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 03-scopes-and-hoisting
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [scope, hoisting, tdz, let, const, var, closure, block-scope, shadowing, strict-mode]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-17
 ---
 
 # Переменные и области видимости
@@ -68,7 +68,7 @@ console.log(fv.map(f => f()), fl.map(f => f()));
 | [2. Продвинутая теория](advanced.ru.md) | цепочка областей, область модуля и глобальная область, функции в блоках, область параметров по умолчанию, `switch`, `catch`, IIFE |
 | [3. Экспертная теория](expert.ru.md) | справочник форм объявления, окружения и контексты выполнения, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
-| 5. Запускаемые примеры | ещё не создан — `/learn javascript 03-scopes-and-hoisting level 5` |
+| [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | 6. Тесты | ещё не создан — `/learn javascript 03-scopes-and-hoisting level 6` |
 
 ## Связанные материалы

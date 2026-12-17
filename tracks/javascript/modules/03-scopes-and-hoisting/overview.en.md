@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 03-scopes-and-hoisting
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5]
 tags: [scope, hoisting, tdz, let, const, var, closure, block-scope, shadowing, strict-mode]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-17
 ---
 
 # Variables and scopes
@@ -68,7 +68,7 @@ With `var` there is one variable for the whole loop, with `let` a new one on eve
 | [2. Advanced theory](advanced.en.md) | the scope chain, module and global scope, functions in blocks, the parameter scope, `switch`, `catch`, IIFE |
 | [3. Expert theory](expert.en.md) | a reference of declaration forms, environments and execution contexts, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
-| 5. Runnable examples | not created yet — `/learn javascript 03-scopes-and-hoisting level 5` |
+| [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | 6. Tests | not created yet — `/learn javascript 03-scopes-and-hoisting level 6` |
 
 ## Related materials
