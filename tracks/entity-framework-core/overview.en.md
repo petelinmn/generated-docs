@@ -65,6 +65,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [17 · Patterns and architecture](modules/17-patterns-and-architecture/overview.en.md) — are repositories and Unit of Work needed, DDD aggregates, CQRS, Dapper alongside
 - [18 · Migrations in production](modules/18-migrations-in-production/overview.en.md) — zero downtime, expand/contract, large tables
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Related tracks
 
 - [C#](../csharp/overview.en.md) — the language and LINQ

@@ -65,6 +65,10 @@ Entity Framework Core (EF Core) — ORM для .NET: он отображает �
 - [17 · Паттерны и архитектура](modules/17-patterns-and-architecture/overview.ru.md) — нужны ли репозиторий и Unit of Work, агрегаты DDD, CQRS, Dapper рядом
 - [18 · Миграции в production](modules/18-migrations-in-production/overview.ru.md) — нулевой простой, expand/contract, большие таблицы
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Связанные треки
 
 - [C#](../csharp/overview.ru.md) — язык и LINQ

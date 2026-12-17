@@ -68,6 +68,10 @@ ASP.NET Core — кроссплатформенный фреймворк .NET д
 - [19 · Развёртывание и наблюдаемость](modules/19-deployment-and-observability/overview.ru.md) — публикация, контейнеры, health checks, OpenTelemetry
 - [20 · Razor Pages](modules/20-razor-pages/overview.ru.md) — страницы, обработчики, формы, tag helpers
 
+## Код-ревью
+
+[Задачи на код-ревью](code-review/overview.ru.md) — изменения из PR с заложенными проблемами, темы перемешаны.
+
 ## Библиотеки
 
 - [FluentValidation](../csharp/libraries/fluentvalidation/overview.ru.md)

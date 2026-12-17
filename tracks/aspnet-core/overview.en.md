@@ -68,6 +68,10 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 - [19 · Deployment and observability](modules/19-deployment-and-observability/overview.en.md) — publishing, containers, health checks, OpenTelemetry
 - [20 · Razor Pages](modules/20-razor-pages/overview.en.md) — pages, handlers, forms, tag helpers
 
+## Code review
+
+[Code review tasks](code-review/overview.en.md): changes from PRs with planted problems, topics mixed.
+
 ## Libraries
 
 - [FluentValidation](../csharp/libraries/fluentvalidation/overview.en.md)
