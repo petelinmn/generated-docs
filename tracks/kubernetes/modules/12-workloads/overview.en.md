@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [statefulset, daemonset, job, cronjob, workload, headless-service, volumeclaimtemplates, batch, backofflimit, concurrency-policy]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Other workloads: StatefulSet, DaemonSet, Job, CronJob
@@ -76,6 +76,7 @@ job-done
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | StatefulSet and headless Service, DaemonSet, Job, CronJob: manifests and basic behavior |
 | [2. Advanced theory](advanced.en.md) | data persistence and ordering in StatefulSet, update with `partition`, PVC policy, DaemonSet tolerations, Job retries and indexes, CronJob: concurrency, pause, history |
 | [3. Expert theory](expert.en.md) | field reference of the four controllers, Job conditions, pitfalls, trade-offs, interview questions |

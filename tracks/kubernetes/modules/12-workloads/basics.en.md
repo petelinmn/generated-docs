@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [05 · Deployment and ReplicaSet](../05-deployments/overview.en.md), [08 · Storage](../08-storage/overview.en.md) · **Time:** ~3 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-12`. The DaemonSet is shown on a 3-node cluster (1 control plane + 2 workers).
 
 ## Why this is needed
