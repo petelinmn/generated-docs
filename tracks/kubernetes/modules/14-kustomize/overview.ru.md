@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kustomize, overlay, patch, configmap-generator, base, environments]
 versions: "Kustomize 5.8.1 (в составе kubectl 1.36.1), Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-19
 ---
 
 # Kustomize
@@ -69,6 +69,7 @@ deployment.apps/prod-web created
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | base и overlay, `kustomization.yaml`, namespace, префикс, метки, образы, реплики, `apply -k` |
 | [2. Продвинутая теория](advanced.ru.md) | патчи, генераторы с хешем, replacements, компоненты, диагностика ошибок |
 | [3. Экспертная теория](expert.ru.md) | справочник полей, порядок вывода, ограничения загрузки, подвохи, вопросы с собеседований |

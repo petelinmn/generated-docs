@@ -18,6 +18,8 @@ updated: 2026-11-23
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 Builds on [basic](basics.en.md) and [advanced](advanced.en.md) theory. What was verified by running in Kustomize 5.8.1 is marked "in the experiment".
 
 ## `kustomization.yaml` field reference

@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [05 · Deployment](../05-deployments/overview.en.md), [03 · kubectl](../03-local-cluster-and-kubectl/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0) with the commands `kubectl kustomize` and `kubectl apply -k` (Kustomize 5.8.1 bundled with kubectl 1.36.1). Nothing separate needs to be installed.
 
 ## Why this is needed

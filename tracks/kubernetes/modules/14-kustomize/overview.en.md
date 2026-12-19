@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kustomize, overlay, patch, configmap-generator, base, environments]
 versions: "Kustomize 5.8.1 (bundled with kubectl 1.36.1), Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-19
 ---
 
 # Kustomize
@@ -69,6 +69,7 @@ deployment.apps/prod-web created
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | base and overlay, `kustomization.yaml`, namespace, prefix, labels, images, replicas, `apply -k` |
 | [2. Advanced theory](advanced.en.md) | patches, hashed generators, replacements, components, error diagnosis |
 | [3. Expert theory](expert.en.md) | field reference, output order, load restrictions, pitfalls, interview questions |

@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Пререквизиты:** [05 · Deployment](../05-deployments/overview.ru.md), [03 · kubectl](../03-local-cluster-and-kubectl/overview.ru.md) · **Время:** ~2 ч
 
+**Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
+
 Все примеры выполнены в kind (Kubernetes 1.37.0) командами `kubectl kustomize` и `kubectl apply -k` (Kustomize 5.8.1 в составе kubectl 1.36.1). Отдельно устанавливать ничего не нужно.
 
 ## Зачем это нужно
