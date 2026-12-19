@@ -18,6 +18,8 @@ updated: 2026-11-23
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
+**Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
+
 Опирается на [базовую теорию](basics.ru.md). Опыты — в kind, источник — репозиторий `argoproj/argocd-example-apps`.
 
 ## Автоматическая синхронизация
@@ -84,7 +86,7 @@ $ kubectl -n argocd patch app guestbook --type=merge \
 … operationState.phase = Succeeded
 ```
 
-> ⚠️ Проверить: как с этим справляются `argocd app sync` и интерфейс (по документации они учитывают политику приложения), в опыте не проверялось: CLI не использовался.
+`argocd app sync` (проверено в режиме `--core`, Argo CD v3.6.7) берёт `syncOptions` из политики приложения: namespace создаётся без явной опции. Шаги — в [части 7 практикума](practice.ru.md#часть-7-cli-argocd-в-режиме-core).
 
 > ⚠️ Проверить: перечень остальных опций (`Prune=false`, `ServerSideApply=true`, `Replace=true`, `ApplyOutOfSyncOnly=true`), `retry` и `syncWaves`/хуки взят из документации; запуском проверена только `CreateNamespace=true`.
 

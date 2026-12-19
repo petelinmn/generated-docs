@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [gitops, argocd, application, sync, self-heal, drift, declarative, continuous-delivery]
 versions: "Kubernetes 1.37.0 (kind v0.34), Argo CD v3.6.2, kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-19
 ---
 
 # GitOps and Argo CD
@@ -81,6 +81,7 @@ The example uses the public examples repository of the Argo CD project.
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | GitOps principles, installing Argo CD, the first `Application`, sync |
 | [2. Advanced theory](advanced.en.md) | auto-sync, self-heal and drift, sync options, Helm as a source, deleting an application |
 | [3. Expert theory](expert.en.md) | reference of fields and statuses, Argo CD internals, pitfalls, Flux and other approaches, interview questions |

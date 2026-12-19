@@ -18,6 +18,8 @@ updated: 2026-11-23
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 Builds on [basic theory](basics.en.md). Experiments were run in kind, the source is the repository `argoproj/argocd-example-apps`.
 
 ## Automatic sync
@@ -84,7 +86,7 @@ $ kubectl -n argocd patch app guestbook --type=merge \
 … operationState.phase = Succeeded
 ```
 
-> ⚠️ Verify: how `argocd app sync` and the UI deal with this (per the documentation they take the application's policy into account) was not checked in the experiment: the CLI was not used.
+`argocd app sync` (checked in `--core` mode, Argo CD v3.6.7) takes `syncOptions` from the application policy: the namespace is created without an explicit option. The steps are in [part 7 of the practicum](practice.en.md#part-7-the-argocd-cli-in-core-mode).
 
 > ⚠️ Verify: the other options (`Prune=false`, `ServerSideApply=true`, `Replace=true`, `ApplyOutOfSyncOnly=true`), `retry` and `syncWaves`/hooks are taken from the documentation; only `CreateNamespace=true` was verified by running.
 

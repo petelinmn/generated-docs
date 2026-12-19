@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [gitops, argocd, application, sync, self-heal, drift, declarative, continuous-delivery]
 versions: "Kubernetes 1.37.0 (kind v0.34), Argo CD v3.6.2, kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-19
 ---
 
 # GitOps и Argo CD
@@ -81,6 +81,7 @@ guestbook   Synced        Healthy
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | принципы GitOps, установка Argo CD, первый `Application`, синхронизация |
 | [2. Продвинутая теория](advanced.ru.md) | автосинхронизация, self-heal и дрейф, опции синхронизации, Helm как источник, удаление приложения |
 | [3. Экспертная теория](expert.ru.md) | справочник полей и статусов, устройство Argo CD, подвохи, Flux и другие подходы, вопросы с собеседований |

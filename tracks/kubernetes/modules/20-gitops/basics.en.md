@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [05 · Deployment](../05-deployments/overview.en.md), [19 · CRDs and operators](../19-crd-and-operators/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), Argo CD v3.6.2. The manifest source is the public repository `argoproj/argocd-example-apps` (the `guestbook` application), so you do not need your own repository for the experiments.
 
 ## Why it matters
