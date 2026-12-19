@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [02 · Architecture](../02-architecture/overview.en.md), [05 · Deployment](../05-deployments/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-19`. The domain object is a `Widget`: a "widget" that in the [advanced theory](advanced.en.md#a-toy-operator) turns into a Deployment.
 
 ## Why it matters

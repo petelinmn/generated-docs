@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [crd, custom-resource, operator, controller, reconcile, cel, status-subresource, owner-reference, cert-manager]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1, cert-manager v1.21.3, Helm 4.3"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # CRD и операторы
@@ -91,6 +91,7 @@ $ kubectl -n learn-19 get widget w1 -o jsonpath='{.spec}'
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | CRD и объект, схема, значения по умолчанию, проверки, `kubectl explain`, status subresource |
 | [2. Продвинутая теория](advanced.ru.md) | CEL-правила, pruning, status, ownerReferences, игрушечный оператор с RBAC, cert-manager |
 | [3. Экспертная теория](expert.ru.md) | справочник полей CRD, устройство контроллеров, версии, подвохи, вопросы с собеседований |

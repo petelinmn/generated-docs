@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [crd, custom-resource, operator, controller, reconcile, cel, status-subresource, owner-reference, cert-manager]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1, cert-manager v1.21.3, Helm 4.3"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # CRDs and operators
@@ -91,6 +91,7 @@ The `replicas` field was not set and got the default value from the schema.
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | a CRD and an object, schema, defaults, validation, `kubectl explain`, the status subresource |
 | [2. Advanced theory](advanced.en.md) | CEL rules, pruning, status, ownerReferences, a toy operator with RBAC, cert-manager |
 | [3. Expert theory](expert.en.md) | CRD field reference, controller internals, versions, pitfalls, interview questions |
