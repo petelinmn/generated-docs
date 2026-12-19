@@ -18,6 +18,8 @@ updated: 2026-12-16
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/) · [6. Tests](code/tests/)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 Builds on [basics](basics.en.md): the test application and the `docker build` and `docker run` commands are not repeated.
 
 ## Multi-stage builds

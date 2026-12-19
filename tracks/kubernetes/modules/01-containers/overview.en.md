@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [container, docker, image, dockerfile, multi-stage-build, registry, oci, layers]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 for the examples"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # Containers and Docker
@@ -68,6 +68,7 @@ In detail, with the application source code, see [basics](basics.en.md).
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | image and container, Dockerfile, build and run, ports and variables, layers and cache, volumes, registries |
 | [2. Advanced](advanced.en.md) | multi-stage, `.dockerignore`, non-root user, `ENTRYPOINT` and `CMD`, PID 1 and `SIGTERM`, tags and digests, choosing a base image |
 | [3. Expert](expert.en.md) | image structure (OCI), the dockerd → containerd → runc chain, Dockerfile and `docker run` reference, gotchas, interview questions |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [container, docker, image, dockerfile, multi-stage-build, registry, oci, layers]
 versions: "Docker Engine 29.6.1 (BuildKit), Go 1.24 для примеров"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # Контейнеры и Docker
@@ -68,6 +68,7 @@ Hello from 74d74856967e
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | образ и контейнер, Dockerfile, сборка и запуск, порты и переменные, слои и кэш, volume, реестры |
 | [2. Продвинутая теория](advanced.ru.md) | multi-stage, `.dockerignore`, не-root пользователь, `ENTRYPOINT` и `CMD`, PID 1 и `SIGTERM`, теги и digest, выбор базового образа |
 | [3. Экспертная теория](expert.ru.md) | устройство образа (OCI), цепочка dockerd → containerd → runc, справочник Dockerfile и `docker run`, подвохи, вопросы с собеседований |

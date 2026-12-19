@@ -20,6 +20,8 @@ updated: 2026-12-16
 
 **Prerequisites:** the [Linux track](../../../linux/overview.en.md) (processes, file system) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All commands were run on Docker Engine 29.6.1. On Windows, run `docker` commands in WSL2 or in PowerShell with Docker Desktop.
 
 ## Why it matters
