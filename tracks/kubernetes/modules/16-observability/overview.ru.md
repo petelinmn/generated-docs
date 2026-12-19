@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, logs, events, metrics, prometheus, grafana, kube-state-metrics, cadvisor, fluent-bit, promql]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1, Prometheus v3.16.0 (chart 30.0.0), Grafana 13.3.1 (chart 14.5.0), fluent-bit 4.1, Helm 4.3"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Наблюдаемость: логи, события, метрики
@@ -69,6 +69,7 @@ LAST SEEN           TYPE      REASON    OBJECT      MESSAGE
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | `kubectl logs` и его флаги, события, `--previous`, где логи на ноде |
 | [2. Продвинутая теория](advanced.ru.md) | сбор логов DaemonSet'ом, Prometheus: цели, PromQL, метрики приложения, Grafana, ошибки |
 | [3. Экспертная теория](expert.ru.md) | справочник источников метрик и запросов, устройство, подвохи, вопросы с собеседований |

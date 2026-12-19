@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [04 · Pod](../04-pods/overview.en.md) · **Time:** ~1.5 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0, three nodes), namespace `learn-16`. Two pods for the experiments:
 
 - `multi` — two containers: `app` writes `app line N` to stdout once a second, `side` writes `side-log` to stderr once every two seconds;

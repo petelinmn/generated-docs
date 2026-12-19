@@ -18,6 +18,8 @@ updated: 2026-11-23
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 Builds on [basic theory](basics.en.md). Experiments were run in kind, namespace `learn-16`. Prometheus and Grafana were installed with [Helm](../13-helm/overview.en.md) charts from external repositories.
 
 ## Log collection with a node daemon
