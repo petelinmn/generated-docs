@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Пререквизиты:** [04 · Pod](../04-pods/overview.ru.md), [05 · Deployment](../05-deployments/overview.ru.md) · **Время:** ~2 ч
 
+**Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
+
 Все примеры выполнены в kind (Kubernetes 1.37.0) на трёх нодах: `learn-control-plane`, `learn-worker`, `learn-worker2`; namespace `learn-18`. Ноды получили метки командами `kubectl label node learn-worker disk=ssd zone=a` и `kubectl label node learn-worker2 zone=b`.
 
 ## Зачем это нужно

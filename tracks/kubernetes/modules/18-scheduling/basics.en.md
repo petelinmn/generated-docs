@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [04 · Pod](../04-pods/overview.en.md), [05 · Deployment](../05-deployments/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0) on three nodes: `learn-control-plane`, `learn-worker`, `learn-worker2`; namespace `learn-18`. The nodes got labels with `kubectl label node learn-worker disk=ssd zone=a` and `kubectl label node learn-worker2 zone=b`.
 
 ## Why it matters

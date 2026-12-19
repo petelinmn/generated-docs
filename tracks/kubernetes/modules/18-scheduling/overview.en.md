@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [scheduler, nodeselector, affinity, taints, tolerations, topology-spread, priorityclass, preemption, drain, pdb]
 versions: "Kubernetes 1.37.0 (kind v0.34, 3 nodes), kubectl 1.36.1"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-19
 ---
 
 # Pod scheduling
@@ -77,6 +77,7 @@ No node has the label `disk=nvme`, and the control-plane has a taint.
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | how the scheduler chooses a node, nodeSelector, nodeAffinity, taints and tolerations, reading `FailedScheduling` |
 | [2. Advanced theory](advanced.en.md) | podAffinity and antiAffinity, topology spread, `NoExecute` and `tolerationSeconds`, priorities and preemption, cordon/drain and PDB |
 | [3. Expert theory](expert.en.md) | reference of fields and operators, built-in taints, scheduler internals, pitfalls, interview questions |
