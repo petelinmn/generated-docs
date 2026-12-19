@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [06 · Service and networking](../06-services/overview.en.md) · **Time:** ~3 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), in the namespaces `learn-10a` and `learn-10b`.
 
 ## Why it matters

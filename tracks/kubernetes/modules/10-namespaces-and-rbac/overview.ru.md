@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [namespace, rbac, role, rolebinding, clusterrole, serviceaccount, resourcequota, limitrange, authorization]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Namespace и RBAC
@@ -65,6 +65,7 @@ no
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | namespace: создание, область действия, удаление; Role, RoleBinding, ServiceAccount, `auth can-i`, запрос к API из пода |
 | [2. Продвинутая теория](advanced.ru.md) | ResourceQuota и LimitRange, ClusterRole и привязки, встроенные роли, группы, токены ServiceAccount |
 | [3. Экспертная теория](expert.ru.md) | устройство авторизации, справочник объектов RBAC, защита от повышения прав, подвохи, вопросы с собеседований |
