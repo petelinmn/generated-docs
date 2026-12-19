@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [troubleshooting, debugging, crashloopbackoff, imagepullbackoff, oomkilled, pending, endpoints, dns, kubectl-debug, events, finalizer]
 versions: "Kubernetes 1.37.0 (kind v0.34, 3 ноды), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Диагностика: Pending, CrashLoopBackOff, сеть, ноды
@@ -69,6 +69,7 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | метод диагностики, типовые статусы подов и их причины |
 | [2. Продвинутая теория](advanced.ru.md) | Service и endpoints, DNS, `kubectl debug`, квота, `Terminating`, нода `NotReady` |
 | [3. Экспертная теория](expert.ru.md) | справочник статусов и команд, алгоритм, устройство, подвохи, вопросы с собеседований |

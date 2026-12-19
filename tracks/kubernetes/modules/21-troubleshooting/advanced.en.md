@@ -18,6 +18,8 @@ updated: 2026-11-23
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 Builds on [basic theory](basics.en.md). Experiments were run in kind on three nodes, namespace `learn-21`.
 
 ## A Service without endpoints
@@ -133,7 +135,9 @@ learn-worker
 
 The debugging pod stays in the namespace after it finishes: delete it (`kubectl delete pod node-debugger-…`). An ephemeral container cannot be removed from a pod, it disappears with the pod.
 
-> ⚠️ Verify: interactive work (`-it`), `--copy-to`, `--share-processes` and profiles (`--profile`) were not run in the experiments.
+`--copy-to` (a copy of the pod with another command) and profiles were checked in [part 4 of the practicum](practice.en.md#part-4-dns-and-kubectl-debug) (Kubernetes 1.34): without `--profile` (the deprecated `legacy` profile, kubectl warns about it) the ephemeral container cannot read `/proc/1/root` of a target container that runs as another user (`Permission denied`), while with `--profile=general` or `sysadmin` it can.
+
+> ⚠️ Verify: interactive work (`-it`) and `--share-processes` were not run in the experiments.
 
 ## An object stuck in Terminating
 
@@ -189,7 +193,7 @@ spread-…  1/1  Running  learn-worker2
 
 The node controller, receiving no messages from the kubelet, marked the node `NotReady` (the conditions are `Unknown`) and set the `unreachable` taints. The pods on the node are **not evicted yet**: by default they have a 300-second toleration ([module 18](../18-scheduling/advanced.en.md#noexecute-and-tolerationseconds)), and `kubectl` keeps showing them as `Running`. After `docker start` the node returned to `Ready` and the taints disappeared.
 
-> ⚠️ Verify: the eviction of pods from an unreachable node after 300 seconds was not observed in this experiment, since it was stopped earlier.
+The eviction was observed in [part 6 of the practicum](practice.en.md#part-6-a-notready-node) (Kubernetes 1.34): the node became `NotReady` after about 50 seconds, the pods with `tolerationSeconds: 30` were evicted after about 84 seconds, and the pod with the default toleration after about 356 seconds (about 300 seconds after `NotReady`). While the node is unreachable, the evicted pods stay `Terminating`: the kubelet cannot confirm that they stopped.
 
 ## Best practices
 

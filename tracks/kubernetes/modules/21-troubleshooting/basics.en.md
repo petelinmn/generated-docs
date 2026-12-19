@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [04 · Pod](../04-pods/overview.en.md), [16 · Observability](../16-observability/basics.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-21`: for each typical failure a pod with a deliberately wrong setup was created.
 
 ## Why it matters
