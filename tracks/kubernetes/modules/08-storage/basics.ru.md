@@ -20,6 +20,8 @@ updated: 2026-11-22
 
 **Пререквизиты:** [04 · Pod](../04-pods/overview.ru.md) · **Время:** ~2 ч
 
+**Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
+
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-08`: `kubectl create namespace learn-08`. В kind по умолчанию есть StorageClass `standard` с провайдером `rancher.io/local-path`: диски создаются как каталоги на ноде.
 
 ## Зачем это нужно

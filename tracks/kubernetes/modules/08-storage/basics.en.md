@@ -20,6 +20,8 @@ updated: 2026-11-22
 
 **Prerequisites:** [04 · Pod](../04-pods/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-08`: `kubectl create namespace learn-08`. kind has a default StorageClass `standard` with the provisioner `rancher.io/local-path`: disks are created as directories on the node.
 
 ## Why it matters

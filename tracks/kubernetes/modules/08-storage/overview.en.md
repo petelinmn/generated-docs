@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [volume, persistentvolume, persistentvolumeclaim, storageclass, emptydir, hostpath, dynamic-provisioning, reclaim-policy, csi]
 versions: "Kubernetes 1.37.0 (kind v0.34, local-path-provisioner), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Storage
@@ -80,6 +80,7 @@ data   Bound    pvc-eac81e8c-2cc1-4f1c-b4ef-888b1005a130   1Gi        RWO       
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | volume types, PVC and dynamic provisioning, `WaitForFirstConsumer`, data durability, deleting a PVC and protection |
 | [2. Advanced](advanced.en.md) | static PVs and binding rules, `reclaimPolicy`, StorageClass, access modes, in-memory `emptyDir`, `hostPath`, volume expansion |
 | [3. Expert](expert.en.md) | the PV lifecycle, binding and CSI, a reference of fields, gotchas, interview questions |
