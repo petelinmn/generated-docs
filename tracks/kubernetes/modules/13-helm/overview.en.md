@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [helm, chart, values, release, templates, hooks, package-manager]
 versions: "Helm 4.3, Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Helm
@@ -69,6 +69,7 @@ Rollback was a success! Happy Helming!
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | chart structure, templates, values, install/upgrade/rollback/uninstall |
 | [2. Advanced theory](advanced.en.md) | values precedence, `--reuse-values`, `--wait` and `--atomic`, schema and `required`, hooks, dependencies, packaging |
 | [3. Expert theory](expert.en.md) | command and template-object reference, release storage, server-side apply, pitfalls, interview questions |

@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Пререквизиты:** [05 · Deployment](../05-deployments/overview.ru.md), [06 · Service](../06-services/overview.ru.md) · **Время:** ~3 ч
 
+**Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
+
 Все примеры выполнены в kind (Kubernetes 1.37.0) с Helm 4.3, namespace `learn-13`. Helm — отдельная программа, не часть kubectl; установка: [документация](https://helm.sh/docs/intro/install/).
 
 ## Зачем это нужно

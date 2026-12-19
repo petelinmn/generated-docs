@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [05 · Deployment](../05-deployments/overview.en.md), [06 · Service](../06-services/overview.en.md) · **Time:** ~3 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0) with Helm 4.3, namespace `learn-13`. Helm is a separate program, not part of kubectl; installation: [documentation](https://helm.sh/docs/intro/install/).
 
 ## Why this is needed

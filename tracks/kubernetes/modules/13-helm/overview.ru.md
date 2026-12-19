@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [helm, chart, values, release, templates, hooks, package-manager]
 versions: "Helm 4.3, Kubernetes 1.37.0 (kind v0.34)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Helm
@@ -69,6 +69,7 @@ Rollback was a success! Happy Helming!
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | структура чарта, шаблоны, values, install/upgrade/rollback/uninstall |
 | [2. Продвинутая теория](advanced.ru.md) | приоритет values, `--reuse-values`, `--wait` и `--atomic`, схема и `required`, хуки, зависимости, упаковка |
 | [3. Экспертная теория](expert.ru.md) | справочник команд и объектов шаблона, хранение релиза, server-side apply, подвохи, вопросы с собеседований |
