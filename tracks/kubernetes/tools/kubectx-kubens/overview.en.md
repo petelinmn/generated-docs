@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubectx,kubens,kubeconfig,context,namespace]
 versions: "kubectx 0.11.0, Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # kubectx and kubens: contexts and namespaces
@@ -67,6 +67,7 @@ learn-dev
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | listing and switching contexts and namespaces |
 | [2. Advanced theory](advanced.en.md) | renaming, deleting, a separate shell, safety |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

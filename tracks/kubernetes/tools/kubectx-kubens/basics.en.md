@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 For a first acquaintance. The examples were run with a copy of a kubeconfig so as not to change the working configuration; the contexts `learn-dev` and `learn-prod` pointing to one kind cluster were created in it.
 
 ## Installation
