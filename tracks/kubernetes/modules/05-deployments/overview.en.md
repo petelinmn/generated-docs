@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [deployment, replicaset, rolling-update, rollback, scaling, rollout, strategy, revision]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # Deployment and ReplicaSet
@@ -81,6 +81,7 @@ deployment "web" successfully rolled out
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | the Deployment manifest, ReplicaSet and `pod-template-hash`, scaling, updating the image, `rollout status` and rollback |
 | [2. Advanced](advanced.en.md) | how a rolling update goes step by step, `maxSurge` and `maxUnavailable`, `Recreate`, history and `change-cause`, a stuck rollout and `progressDeadlineSeconds`, pause/resume, `rollout restart` |
 | [3. Expert](expert.en.md) | controller internals and the template hash, a reference of Deployment fields, conditions, gotchas, interview questions |

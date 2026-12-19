@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [deployment, replicaset, rolling-update, rollback, scaling, rollout, strategy, revision]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # Deployment и ReplicaSet
@@ -81,6 +81,7 @@ deployment "web" successfully rolled out
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | манифест Deployment, ReplicaSet и `pod-template-hash`, масштабирование, обновление образа, `rollout status` и откат |
 | [2. Продвинутая теория](advanced.ru.md) | как идёт rolling update по шагам, `maxSurge` и `maxUnavailable`, `Recreate`, история и `change-cause`, застрявший деплой и `progressDeadlineSeconds`, pause/resume, `rollout restart` |
 | [3. Экспертная теория](expert.ru.md) | устройство контроллера и хэш шаблона, справочник полей Deployment, условия, подвохи, вопросы с собеседований |
