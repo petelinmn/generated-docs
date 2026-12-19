@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [trivy,security-scanning,vulnerabilities,misconfiguration,sbom]
 versions: "Trivy (docs of the main branch)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Trivy: a vulnerability scanner
@@ -54,6 +54,7 @@ trivy config ./k8s
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | scanning images, directories and manifests, severity levels |
 | [2. Advanced theory](advanced.en.md) | filtering, ignoring, CI, scanning a cluster |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
