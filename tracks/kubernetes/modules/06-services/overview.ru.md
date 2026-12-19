@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [service, clusterip, nodeport, loadbalancer, dns, coredns, endpointslice, kube-proxy, headless-service]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # Service и сеть
@@ -73,6 +73,7 @@ hello from web-8678fd4948-7xm64
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | манифест Service, ClusterIP и endpoints, балансировка, DNS-имена, `port-forward` к Service |
 | [2. Продвинутая теория](advanced.ru.md) | NodePort, LoadBalancer, headless, ExternalName, готовность и endpoints, типичные поломки, переменные окружения, правила kube-proxy |
 | [3. Экспертная теория](expert.ru.md) | EndpointSlice и DNS изнутри, справочник полей Service, подвохи, вопросы с собеседований |

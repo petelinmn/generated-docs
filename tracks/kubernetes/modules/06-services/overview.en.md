@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [service, clusterip, nodeport, loadbalancer, dns, coredns, endpointslice, kube-proxy, headless-service]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # Service and networking
@@ -73,6 +73,7 @@ hello from web-8678fd4948-7xm64
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | the Service manifest, ClusterIP and endpoints, balancing, DNS names, `port-forward` to a Service |
 | [2. Advanced](advanced.en.md) | NodePort, LoadBalancer, headless, ExternalName, readiness and endpoints, typical failures, environment variables, kube-proxy rules |
 | [3. Expert](expert.en.md) | EndpointSlice and DNS internals, a reference of Service fields, gotchas, interview questions |

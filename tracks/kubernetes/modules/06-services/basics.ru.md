@@ -20,6 +20,8 @@ updated: 2026-12-10
 
 **Пререквизиты:** [05 · Deployment и ReplicaSet](../05-deployments/overview.ru.md) · **Время:** ~2 ч
 
+**Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
+
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-06`: `kubectl create namespace learn-06`.
 
 ## Зачем это нужно
