@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [probes, liveness-probe, readiness-probe, startup-probe, resources, requests, limits, qos, cgroups, cpu-throttling, oomkilled]
 versions: "Kubernetes 1.37.0 (kind v0.34, cgroup v2), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Probes and resources
@@ -77,6 +77,7 @@ web    1/1     Running   0          20s
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | liveness, readiness, mechanisms and parameters, requests and limits, QoS classes, `Insufficient cpu` |
 | [2. Advanced](advanced.en.md) | the startup probe and a slow start, how to design probes, cgroups from the inside, CPU throttling, OOM, node capacity |
 | [3. Expert](expert.en.md) | how the kubelet handles probes, QoS and `oom_score_adj`, a reference of fields, gotchas, interview questions |
