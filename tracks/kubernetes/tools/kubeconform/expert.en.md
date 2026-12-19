@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 Builds on the [basics](basics.en.md) and the [advanced theory](advanced.en.md). kubeconform 0.8.0.
 
 ## Flag reference

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubeconform,validation,json-schema,manifests,ci]
 versions: "kubeconform 0.8.0, Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # kubeconform: валидация манифестов
@@ -60,6 +60,7 @@ Summary: 1 resource found in 1 file - Valid: 1, Invalid: 0, Errors: 0, Skipped: 
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | установка, проверка файлов и каталогов, коды возврата |
 | [2. Продвинутая теория](advanced.ru.md) | строгий режим, версия Kubernetes, CRD, выбор вывода, CI |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubeconform,validation,json-schema,manifests,ci]
 versions: "kubeconform 0.8.0, Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # kubeconform: manifest validation
@@ -60,6 +60,7 @@ Above, `good.yaml` is an ordinary Deployment. Exit code `0` and empty output mea
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | installation, checking files and directories, exit codes |
 | [2. Advanced theory](advanced.en.md) | strict mode, the Kubernetes version, CRDs, output formats, CI |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
