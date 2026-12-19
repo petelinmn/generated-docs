@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [04 · Pod](../04-pods/overview.en.md), [06 · Service and networking](../06-services/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0, network plugin kindnet), namespaces `learn-17`, `learn-17-other` and `learn-17-psa`.
 
 ## Why it matters

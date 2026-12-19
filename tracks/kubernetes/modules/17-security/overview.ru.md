@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [networkpolicy, pod-security-admission, pod-security-standards, securitycontext, capabilities, serviceaccount, validatingadmissionpolicy, seccomp]
 versions: "Kubernetes 1.37.0 (kind v0.34, kindnet), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Безопасность подов и сети
@@ -74,6 +74,7 @@ wget: download timed out
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | NetworkPolicy: default deny и разрешение по меткам; securityContext; метки PSA |
 | [2. Продвинутая теория](advanced.ru.md) | namespaceSelector (AND и OR), egress и DNS, режимы PSA, capabilities, токен ServiceAccount, ValidatingAdmissionPolicy |
 | [3. Экспертная теория](expert.ru.md) | справочник полей, уровни PSS, устройство, подвохи, вопросы с собеседований |

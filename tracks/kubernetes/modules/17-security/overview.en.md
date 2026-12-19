@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [networkpolicy, pod-security-admission, pod-security-standards, securitycontext, capabilities, serviceaccount, validatingadmissionpolicy, seccomp]
 versions: "Kubernetes 1.37.0 (kind v0.34, kindnet), kubectl 1.36.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Pod and network security
@@ -74,6 +74,7 @@ Before the policy was applied, the same request returned a response.
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | NetworkPolicy: default deny and allowing by labels; securityContext; PSA labels |
 | [2. Advanced theory](advanced.en.md) | namespaceSelector (AND and OR), egress and DNS, PSA modes, capabilities, ServiceAccount token, ValidatingAdmissionPolicy |
 | [3. Expert theory](expert.en.md) | field reference, PSS levels, internals, pitfalls, interview questions |
