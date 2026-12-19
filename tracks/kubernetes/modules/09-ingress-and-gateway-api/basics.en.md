@@ -20,6 +20,8 @@ updated: 2026-11-22
 
 **Prerequisites:** [06 · Service and networking](../06-services/overview.en.md) · **Time:** ~3 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-09`. The controllers are installed into a disposable cluster; their installation is described in the sections below.
 
 ## Why it matters

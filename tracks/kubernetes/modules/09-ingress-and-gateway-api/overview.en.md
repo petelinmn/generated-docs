@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ingress, gateway-api, httproute, gateway, ingress-controller, envoy-gateway, ingress-nginx, tls, routing]
 versions: "Kubernetes 1.37.0 (kind v0.34), Gateway API CRDs v1.4.1, Envoy Gateway v1.7.4, ingress-nginx 1.15.1 (the project is retired)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # Ingress and Gateway API
@@ -71,6 +71,7 @@ v1 api from web-v1-584794c796-qxvt5
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | why an entry point is needed, the controller and IngressClass, an Ingress with hosts and paths, TLS, the first Gateway and HTTPRoute |
 | [2. Advanced](advanced.en.md) | matching by path and headers, weights, redirect, rewrite, a TLS listener, permissions between namespaces, diagnosis by status, migrating from Ingress |
 | [3. Expert](expert.en.md) | controller and data plane internals, Gateway API resources, a reference of fields and filters, gotchas, interview questions |
