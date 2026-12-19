@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [configmap, secret, environment-variables, volume, base64, immutable, configuration, encryption-at-rest]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # ConfigMap и Secret
@@ -71,6 +71,7 @@ DB_PASSWORD=S3cr3t!
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | создание ConfigMap и Secret, base64, подключение через `env`, `envFrom` и тома |
 | [2. Продвинутая теория](advanced.ru.md) | обновление значений, `subPath`, `immutable`, отсутствующие ссылки, права файлов, типы Secret, перезапуск при изменении |
 | [3. Экспертная теория](expert.ru.md) | хранение Secret в etcd, шифрование, RBAC, справочник типов и полей, подвохи, вопросы с собеседований |

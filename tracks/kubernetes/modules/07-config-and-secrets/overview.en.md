@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5, 6]
 tags: [configmap, secret, environment-variables, volume, base64, immutable, configuration, encryption-at-rest]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 # ConfigMap and Secret
@@ -71,6 +71,7 @@ DB_PASSWORD=S3cr3t!
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | creating a ConfigMap and Secret, base64, attaching through `env`, `envFrom` and volumes |
 | [2. Advanced](advanced.en.md) | updating values, `subPath`, `immutable`, missing references, file permissions, Secret types, restarting on change |
 | [3. Expert](expert.en.md) | how a Secret is stored in etcd, encryption, RBAC, a reference of types and fields, gotchas, interview questions |
