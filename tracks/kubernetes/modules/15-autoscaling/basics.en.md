@@ -20,6 +20,8 @@ updated: 2026-11-23
 
 **Prerequisites:** [05 · Deployment](../05-deployments/overview.en.md), [11 · Probes and resources](../11-probes-and-resources/overview.en.md) · **Time:** ~2 h
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-15`. The load is created by a pod that sends requests to the application in a loop.
 
 ## Why this is needed

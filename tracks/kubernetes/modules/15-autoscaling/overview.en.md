@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [hpa, autoscaling, metrics-server, vpa, cluster-autoscaler, requests, kubectl-top]
 versions: "Kubernetes 1.37.0 (kind v0.34), metrics-server v0.9.1, kubectl 1.36.1"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-19
 ---
 
 # Autoscaling
@@ -79,6 +79,7 @@ php-apache   Deployment/php-apache   cpu: 250%/50%   1       5         5
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | metrics-server, `kubectl top`, the first HPA, how replicas are computed |
 | [2. Advanced theory](advanced.en.md) | `behavior`, stabilization windows, several metrics, custom/external metrics, errors, VPA and Cluster Autoscaler |
 | [3. Expert theory](expert.en.md) | HPA field and condition reference, the algorithm, pitfalls, interview questions |
