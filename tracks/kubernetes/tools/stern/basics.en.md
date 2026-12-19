@@ -18,6 +18,8 @@ updated: 2026-12-07
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
+**Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
+
 For a first acquaintance. The examples were run with stern 1.35.0 on a kind cluster, Kubernetes 1.37.0. The namespace `learn-stern` contains a Deployment `web` (two replicas, two containers `app` and `sidecar`) and `api` (one replica).
 
 ## Installation

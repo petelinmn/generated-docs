@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [stern,logs,kubernetes,observability]
 versions: "stern 1.35.0, Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # stern: logs of several pods
@@ -131,6 +131,7 @@ web-<hash>-qzvpr sidecar sidecar heartbeat
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands in order, with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | running, selecting pods by name and labels, containers |
 | [2. Advanced theory](advanced.en.md) | line filters, output formats, templates, several namespaces |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
