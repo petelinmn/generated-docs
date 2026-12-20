@@ -296,6 +296,7 @@ Only one thread at a time holds the upgradeable read. Recursion is off by defaul
 ## Related materials
 
 - [Concurrency: deadlocks](../18-concurrency/advanced.en.md)
+- Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 
 ## Sources
 

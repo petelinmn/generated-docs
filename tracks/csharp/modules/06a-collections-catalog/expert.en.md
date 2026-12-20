@@ -609,6 +609,7 @@ It gives a `Span<T>` over the inner array of a `List<T>`: enumeration and change
 - Threads and channels: [18 · Concurrency](../18-concurrency/advanced.en.md)
 - Language-agnostic data structures: [stacks, queues, hash tables](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md), [heaps and priority queues](../../../algorithms/modules/07-heaps-and-priority-queues/overview.en.md)
 - How `dict` and `list` work in CPython: [Python: data model internals](../../../python/modules/17-data-model-internals/overview.en.md)
+- Thread synchronization mechanisms: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 
 ## Sources
 

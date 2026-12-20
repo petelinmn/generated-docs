@@ -609,6 +609,7 @@ public static List<string> ActiveUnique(IEnumerable<string> users, IEnumerable<s
 - Потоки и каналы: [18 · Многопоточность](../18-concurrency/advanced.ru.md)
 - Структуры данных без привязки к языку: [стеки, очереди, хеш-таблицы](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md), [кучи и очереди с приоритетом](../../../algorithms/modules/07-heaps-and-priority-queues/overview.ru.md)
 - Устройство `dict` и `list` в CPython: [Python: модель данных изнутри](../../../python/modules/17-data-model-internals/overview.ru.md)
+- Механизмы синхронизации потоков: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 
 ## Источники
 

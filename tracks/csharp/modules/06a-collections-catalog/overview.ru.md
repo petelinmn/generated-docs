@@ -68,3 +68,4 @@ Console.WriteLine($"{seen.Count} {queue.Dequeue()}");   // 3 high
 - Дальше: [07 · LINQ](../07-linq/overview.ru.md), [12a · Span и Memory](../12a-span-and-memory/overview.ru.md), [18 · Многопоточность](../18-concurrency/overview.ru.md), [19 · Производительность](../19-performance/overview.ru.md)
 - Структуры данных: [стеки, очереди, хеш-таблицы](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md), [кучи](../../../algorithms/modules/07-heaps-and-priority-queues/overview.ru.md)
 - Аналоги: [Python](../../../python/modules/02-types-and-data-structures/overview.ru.md), [JavaScript](../../../javascript/modules/07-arrays-and-collections/overview.ru.md), [Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md), [Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md)
+- Механизмы синхронизации потоков: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)

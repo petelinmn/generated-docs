@@ -90,3 +90,4 @@ public sealed class LockCounter : ICounter
 - [Многопоточность в Rust](../../../rust/modules/12-concurrency/overview.ru.md)
 - Диспетчер рендерера: [Blazor: привязка данных и события](../../../blazor/modules/03-data-binding-and-events/overview.ru.md)
 - Безопасность приложений: [Бизнес-логика и гонки](../../../application-security/modules/12-business-logic-and-races/overview.ru.md)
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)

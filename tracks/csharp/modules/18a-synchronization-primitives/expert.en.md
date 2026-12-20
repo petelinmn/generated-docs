@@ -406,6 +406,7 @@ No, `Dispose` is not thread-safe.
 
 - [Concurrency: memory model and lock-free](../18-concurrency/expert.en.md)
 - [Distributed rate limiter](../../../system-design/recipes/distributed-rate-limiter/overview.en.md)
+- Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 
 ## Sources
 

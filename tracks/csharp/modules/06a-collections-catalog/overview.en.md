@@ -68,3 +68,4 @@ Console.WriteLine($"{seen.Count} {queue.Dequeue()}");   // 3 high
 - Next: [07 · LINQ](../07-linq/overview.en.md), [12a · Span and Memory](../12a-span-and-memory/overview.en.md), [18 · Concurrency](../18-concurrency/overview.en.md), [19 · Performance](../19-performance/overview.en.md)
 - Data structures: [stacks, queues, hash tables](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md), [heaps](../../../algorithms/modules/07-heaps-and-priority-queues/overview.en.md)
 - Counterparts: [Python](../../../python/modules/02-types-and-data-structures/overview.en.md), [JavaScript](../../../javascript/modules/07-arrays-and-collections/overview.en.md), [Go](../../../golang/modules/02-slices-maps-strings/overview.en.md), [Rust](../../../rust/modules/04-collections-and-strings/overview.en.md)
+- Thread synchronization mechanisms: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)

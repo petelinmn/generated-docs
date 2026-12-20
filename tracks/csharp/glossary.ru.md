@@ -882,3 +882,63 @@ RPC поверх HTTP/2 с контрактами в Protocol Buffers. [Подр
 <!-- match: амортизированная сложность, амортизированно, амортизированная оценка, amortized -->
 
 Средняя стоимость операции на длинной последовательности: отдельный `List<T>.Add` при росте массива стоит O(n), но в среднем — O(1). [Подробнее](modules/06a-collections-catalog/advanced.ru.md)
+
+## System.Threading.Lock
+
+<!-- match: `=Lock`, System.Threading.Lock -->
+
+Отдельный тип блокировки (.NET 9): `lock` по полю типа `Lock` быстрее `lock (object)` и не зависит от заголовка объекта. Приведение к `object` возвращает к `Monitor` — предупреждение CS9216. [Подробнее](modules/18b-synchronization-catalog/basics.ru.md)
+
+## SpinLock
+
+<!-- match: SpinLock, SpinWait -->
+
+Блокировка с активным ожиданием: поток крутится в цикле, а не засыпает. Изменяемая структура — поле не должно быть `readonly`; не реентерабельна. [Подробнее](modules/18b-synchronization-catalog/expert.ru.md)
+
+## События синхронизации
+
+<!-- match: ManualResetEventSlim, ManualResetEvent, AutoResetEvent, EventWaitHandle -->
+
+Флаг, которого ждут потоки: `ManualResetEvent*` — ворота для всех до `Reset`, `AutoResetEvent` — пропускает одного и закрывается. Сигналы не считаются. [Подробнее](modules/18b-synchronization-catalog/basics.ru.md)
+
+## CountdownEvent
+
+<!-- match: CountdownEvent -->
+
+Событие, которое открывается, когда счётчик дошёл до нуля: ждать, пока N работников вызовут `Signal`. [Подробнее](modules/18b-synchronization-catalog/basics.ru.md)
+
+## Barrier
+
+<!-- match: `=Barrier` -->
+
+Точка встречи N участников: каждый вызывает `SignalAndWait` в конце фазы, и все идут дальше, когда пришёл последний. [Подробнее](modules/18b-synchronization-catalog/advanced.ru.md)
+
+## ThreadLocal и AsyncLocal
+
+<!-- match: ThreadLocal, AsyncLocal, ThreadStatic -->
+
+Данные без синхронизации: `ThreadLocal<T>` и `[ThreadStatic]` — своё значение у каждого потока, `AsyncLocal<T>` — у каждого логического потока выполнения, переходит через `await`. [Подробнее](modules/18b-synchronization-catalog/advanced.ru.md)
+
+## TaskCompletionSource
+
+<!-- match: TaskCompletionSource -->
+
+Источник задачи, которую завершают вручную (`SetResult`, `SetException`): превращает обратный вызов или сигнал в `Task`. Создавайте с `RunContinuationsAsynchronously`. [Подробнее](modules/18b-synchronization-catalog/advanced.ru.md)
+
+## Lazy
+
+<!-- match: `=Lazy`, LazyInitializer, ленивая инициализация, ленивой инициализации -->
+
+`Lazy<T>` вычисляет значение при первом обращении к `Value`, по умолчанию ровно один раз и потокобезопасно; исключение фабрики при этом кешируется. [Подробнее](modules/18b-synchronization-catalog/advanced.ru.md)
+
+## CAS
+
+<!-- match: =CAS, compare-and-swap, CompareExchange, CAS-цикл, CAS-цикла, CAS-циклом -->
+
+Сравнение с обменом: записать новое значение, только если в переменной всё ещё ожидаемое. В .NET — `Interlocked.CompareExchange`; цикл вокруг него делает атомарной любую операцию. [Подробнее](modules/18b-synchronization-catalog/advanced.ru.md)
+
+## Объект ядра
+
+<!-- match: объект ядра, объекты ядра, объекта ядра, объектов ядра, kernel object -->
+
+Объект синхронизации операционной системы (`Mutex`, `Semaphore`, `EventWaitHandle`): каждая операция — системный вызов, примерно в 20 раз дороже *Slim*-примитивов, зато с именем виден другим процессам. [Подробнее](modules/18b-synchronization-catalog/expert.ru.md)

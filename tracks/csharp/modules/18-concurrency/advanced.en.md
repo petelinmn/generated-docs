@@ -292,6 +292,7 @@ Python in detail — in the [Python track](../../../python/overview.en.md), modu
 - Next: [expert theory](expert.en.md) — the memory model, `Monitor.Wait/Pulse`, lock-free, a reference of primitives
 - A real-world case: one `DbContext` from several threads — [15 · EF Core](../15-ef-core/advanced.en.md#dbcontext-lifetime)
 - The same idea in other tracks: [Python](../../../python/overview.en.md)
+- Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 
 ## Sources
 

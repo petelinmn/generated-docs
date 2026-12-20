@@ -193,6 +193,7 @@ public static IReadOnlyDictionary<string, int> CountWords(IEnumerable<string> wo
 - Дальше: [продвинутая теория](advanced.ru.md) — семафоры, `ReaderWriterLockSlim`, сигналы, каналы, взаимоблокировки
 - Пререквизиты: [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/overview.ru.md), [02 · Типы и переменные](../02-types-and-variables/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — модуль 15 «Потоки и процессы», GIL и `threading.Lock`
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 
 ## Источники
 

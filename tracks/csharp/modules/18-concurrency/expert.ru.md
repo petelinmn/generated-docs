@@ -416,6 +416,7 @@ sem.Wait(100);   // False: the same thread waits like any other
 - Сборщик мусора и время жизни объектов: [12 · Память и GC](../12-memory-and-gc/expert.ru.md)
 - Как EF Core обнаруживает параллельное использование контекста: [15 · EF Core](../15-ef-core/expert.ru.md#детектор-параллельного-использования)
 - То же в других треках: [Python](../../../python/overview.ru.md) — GIL и модели параллелизма
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 
 ## Источники
 

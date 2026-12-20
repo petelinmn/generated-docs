@@ -193,6 +193,7 @@ public static IReadOnlyDictionary<string, int> CountWords(IEnumerable<string> wo
 - Next: [advanced theory](advanced.en.md) — semaphores, `ReaderWriterLockSlim`, signals, channels, deadlocks
 - Prerequisites: [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md), [02 · Types and variables](../02-types-and-variables/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — module 15 "Threads and processes", the GIL and `threading.Lock`
+- Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 
 ## Sources
 

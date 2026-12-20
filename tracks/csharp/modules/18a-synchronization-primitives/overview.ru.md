@@ -62,3 +62,4 @@ finally { semaphore.Release(); }
 - Рядом: [фоновые задачи](../../recipes/background-jobs/overview.ru.md), [ограничение запросов](../../recipes/rate-limiting/overview.ru.md)
 - Аналог в Python: [Потоки и процессы](../../../python/modules/15-concurrency/overview.ru.md)
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)

@@ -115,6 +115,7 @@ public static class Throttled
 ## Связанные материалы
 
 - [Многопоточность и синхронизация](../18-concurrency/overview.ru.md)
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 
 ## Источники
 

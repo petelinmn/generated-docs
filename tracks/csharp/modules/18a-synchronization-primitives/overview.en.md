@@ -62,3 +62,4 @@ finally { semaphore.Release(); }
 - Alongside: [background jobs](../../recipes/background-jobs/overview.en.md), [rate limiting](../../recipes/rate-limiting/overview.en.md)
 - Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)
 - [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
+- Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)

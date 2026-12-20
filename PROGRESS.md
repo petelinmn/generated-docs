@@ -38,6 +38,7 @@
 
 - [ ] 18-concurrency
 - [ ] 18a-synchronization-primitives
+- [ ] 18b-synchronization-catalog
 - [ ] 19-performance
 - [ ] 20-reflection-and-source-generators
 - [ ] 21-architecture

@@ -416,6 +416,7 @@ After waking up, the thread competes for the lock again. While it was getting it
 - The garbage collector and object lifetime: [12 · Memory and GC](../12-memory-and-gc/expert.en.md)
 - How EF Core detects concurrent use of a context: [15 · EF Core](../15-ef-core/expert.en.md#the-concurrent-use-detector)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — the GIL and concurrency models
+- Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 
 ## Sources
 

@@ -292,6 +292,7 @@ public static void Transfer(Account from, Account to, decimal amount)
 - Дальше: [экспертная теория](expert.ru.md) — модель памяти, `Monitor.Wait/Pulse`, lock-free, справочник примитивов
 - Пример из практики: один `DbContext` из нескольких потоков — [15 · EF Core](../15-ef-core/advanced.ru.md#жизненный-цикл-dbcontext)
 - То же в других треках: [Python](../../../python/overview.ru.md)
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 
 ## Источники
 

@@ -115,6 +115,7 @@ Results come in input order. Tasks for all items are created at once here; for v
 ## Related materials
 
 - [Concurrency and synchronization](../18-concurrency/overview.en.md)
+- Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 
 ## Sources
 

@@ -296,6 +296,7 @@ public sealed class Registry : IDisposable
 ## Связанные материалы
 
 - [Многопоточность: взаимоблокировки](../18-concurrency/advanced.ru.md)
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 
 ## Источники
 

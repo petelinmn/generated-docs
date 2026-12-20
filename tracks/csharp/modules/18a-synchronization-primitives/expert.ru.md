@@ -406,6 +406,7 @@ public static class Bounded
 
 - [Многопоточность: модель памяти и lock-free](../18-concurrency/expert.ru.md)
 - [Распределённый rate limiter](../../../system-design/recipes/distributed-rate-limiter/overview.ru.md)
+- Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 
 ## Источники
 

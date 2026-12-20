@@ -882,3 +882,63 @@ An array in which the start and end of a queue move in a circle: on reaching the
 <!-- match: amortized complexity, amortized -->
 
 The average cost of an operation over a long sequence: a single `List<T>.Add` costs O(n) when the array grows, but O(1) on average. [More](modules/06a-collections-catalog/advanced.en.md)
+
+## System.Threading.Lock
+
+<!-- match: `=Lock`, System.Threading.Lock -->
+
+A dedicated lock type (.NET 9): `lock` on a field of type `Lock` is faster than `lock (object)` and does not depend on the object header. Converting it to `object` falls back to `Monitor` — warning CS9216. [More](modules/18b-synchronization-catalog/basics.en.md)
+
+## SpinLock
+
+<!-- match: SpinLock, SpinWait -->
+
+A lock with busy waiting: the thread spins in a loop instead of sleeping. A mutable struct — the field must not be `readonly`; not reentrant. [More](modules/18b-synchronization-catalog/expert.en.md)
+
+## Synchronization events
+
+<!-- match: ManualResetEventSlim, ManualResetEvent, AutoResetEvent, EventWaitHandle -->
+
+A flag that threads wait for: `ManualResetEvent*` is a gate for everyone until `Reset`, `AutoResetEvent` lets one through and closes. Signals are not counted. [More](modules/18b-synchronization-catalog/basics.en.md)
+
+## CountdownEvent
+
+<!-- match: CountdownEvent -->
+
+An event that opens when its counter reaches zero: wait until N workers have called `Signal`. [More](modules/18b-synchronization-catalog/basics.en.md)
+
+## Barrier
+
+<!-- match: `=Barrier` -->
+
+A meeting point of N participants: each calls `SignalAndWait` at the end of a phase, and everyone moves on when the last one arrives. [More](modules/18b-synchronization-catalog/advanced.en.md)
+
+## ThreadLocal and AsyncLocal
+
+<!-- match: ThreadLocal, AsyncLocal, ThreadStatic -->
+
+Data without synchronization: `ThreadLocal<T>` and `[ThreadStatic]` give each thread its own value, `AsyncLocal<T>` gives one to each logical flow of execution and passes through `await`. [More](modules/18b-synchronization-catalog/advanced.en.md)
+
+## TaskCompletionSource
+
+<!-- match: TaskCompletionSource -->
+
+A source of a task completed by hand (`SetResult`, `SetException`): it turns a callback or a signal into a `Task`. Create it with `RunContinuationsAsynchronously`. [More](modules/18b-synchronization-catalog/advanced.en.md)
+
+## Lazy
+
+<!-- match: `=Lazy`, LazyInitializer, lazy initialization -->
+
+`Lazy<T>` computes the value on the first access to `Value`, by default exactly once and thread-safely; a factory exception is cached as well. [More](modules/18b-synchronization-catalog/advanced.en.md)
+
+## CAS
+
+<!-- match: =CAS, compare-and-swap, CompareExchange, CAS loop, CAS loops -->
+
+Compare-and-swap: write a new value only if the variable still holds the expected one. In .NET it is `Interlocked.CompareExchange`; a loop around it makes any operation atomic. [More](modules/18b-synchronization-catalog/advanced.en.md)
+
+## Kernel object
+
+<!-- match: kernel object, kernel objects -->
+
+An operating system synchronization object (`Mutex`, `Semaphore`, `EventWaitHandle`): every operation is a system call, about 20 times more expensive than the *Slim* primitives, but when named it is visible to other processes. [More](modules/18b-synchronization-catalog/expert.en.md)
