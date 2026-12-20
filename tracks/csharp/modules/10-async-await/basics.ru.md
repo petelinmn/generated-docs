@@ -179,6 +179,7 @@ Console.WriteLine(await Task.Run(() => Thread.CurrentThread.IsThreadPoolThread))
 - [18 · Многопоточность](../18-concurrency/overview.ru.md) — потоки, `SemaphoreSlim`, `Channel<T>`.
 - [08 · Исключения](../08-exceptions/overview.ru.md) — как работают `try`/`catch`.
 - [Python](../../../python/overview.ru.md) — `asyncio`: похожая модель `async`/`await`, но один поток и цикл событий.
+- Справочник: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md) — все инструменты, таймеры, `TimeProvider`, устройство и стоимость
 
 ## Источники
 

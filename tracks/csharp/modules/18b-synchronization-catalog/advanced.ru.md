@@ -496,6 +496,7 @@ public static int TableSize() =>
 - Взаимоблокировки, `Parallel`, PLINQ: [18 · Многопоточность](../18-concurrency/advanced.ru.md)
 - Неизменяемые снимки и потокобезопасные коллекции: [06a · Справочник коллекций .NET](../06a-collections-catalog/advanced.ru.md)
 - Взаимоблокировки без привязки к языку: [ОС: взаимоблокировки](../../../operating-systems/modules/05-deadlocks/overview.ru.md)
+- Асинхронность: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md)
 
 ## Источники
 

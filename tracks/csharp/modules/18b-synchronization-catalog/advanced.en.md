@@ -496,6 +496,7 @@ More: [Go: synchronization and context](../../../golang/modules/10-synchronizati
 - Deadlocks, `Parallel`, PLINQ: [18 · Concurrency](../18-concurrency/advanced.en.md)
 - Immutable snapshots and thread-safe collections: [06a · .NET collections catalog](../06a-collections-catalog/advanced.en.md)
 - Language-agnostic deadlocks: [OS: deadlocks](../../../operating-systems/modules/05-deadlocks/overview.en.md)
+- Async: [10a · .NET async catalog](../10a-async-catalog/overview.en.md)
 
 ## Sources
 

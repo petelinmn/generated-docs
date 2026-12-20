@@ -91,3 +91,4 @@ elapsed ≈ 0.3s
 - [Async и Tokio в Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md)
 - что делает цикл событий на уровне ОС: [Ввод-вывод и асинхронность](../../../operating-systems/modules/09-io-and-async/overview.ru.md)
 Асинхронный клиент Redis: [redis-py](../../../redis/libraries/redis-py/overview.ru.md) (`redis.asyncio`).
+- Аналог в C#: [справочник асинхронности .NET](../../../csharp/modules/10a-async-catalog/overview.ru.md)

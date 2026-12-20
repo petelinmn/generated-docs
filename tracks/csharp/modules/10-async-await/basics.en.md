@@ -179,6 +179,7 @@ Console.WriteLine(await Task.Run(() => Thread.CurrentThread.IsThreadPoolThread))
 - [18 · Concurrency](../18-concurrency/overview.en.md) — threads, `SemaphoreSlim`, `Channel<T>`.
 - [08 · Exceptions](../08-exceptions/overview.en.md) — how `try`/`catch` works.
 - [Python](../../../python/overview.en.md) — `asyncio`: a similar `async`/`await` model, but a single thread and an event loop.
+- Reference: [10a · .NET async catalog](../10a-async-catalog/overview.en.md) — every tool, timers, `TimeProvider`, internals and cost
 
 ## Sources
 

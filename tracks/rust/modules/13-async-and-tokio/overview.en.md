@@ -111,3 +111,4 @@ together: true
 - [Python asyncio](../../../python/modules/14-asyncio/overview.en.md)
 - [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [Rust web services](../15-web-services/overview.en.md)
+- C# counterpart: [.NET async catalog](../../../csharp/modules/10a-async-catalog/overview.en.md)

@@ -266,6 +266,7 @@ await Task.Delay(100);   // background work failed: boom
 - [08 · Исключения](../08-exceptions/overview.ru.md) — `AggregateException`, фильтры `when`.
 - [15 · EF Core](../15-ef-core/overview.ru.md) — асинхронные запросы (`ToListAsync`).
 - [Python](../../../python/overview.ru.md) — `asyncio`: `gather` ↔ `Task.WhenAll`, `TaskGroup`.
+- Справочник: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md) — все инструменты, таймеры, `TimeProvider`, устройство и стоимость
 
 ## Источники
 

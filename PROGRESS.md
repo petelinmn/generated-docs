@@ -24,6 +24,7 @@
 ### Часть 2. Продвинутые темы
 
 - [ ] 10-async-await
+- [ ] 10a-async-catalog
 - [ ] 11-modern-csharp
 - [ ] 12-memory-and-gc
 - [ ] 12a-span-and-memory

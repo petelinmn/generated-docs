@@ -91,3 +91,4 @@ Four threads calling `Increment()` a million times each give exactly `4000000`.
 - The renderer dispatcher: [Blazor: data binding and events](../../../blazor/modules/03-data-binding-and-events/overview.en.md)
 - Application security: [Business logic and races](../../../application-security/modules/12-business-logic-and-races/overview.en.md)
 - Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
+- Async: [10a · .NET async catalog](../10a-async-catalog/overview.en.md)

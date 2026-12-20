@@ -347,6 +347,7 @@ All pool threads are blocked (most often by sync-over-async), new tasks wait in 
 - [08 · Exceptions](../08-exceptions/overview.en.md), [09 · Delegates, events, lambdas](../09-delegates-events-lambdas/overview.en.md) — lambdas and exceptions in async code.
 - [12 · Memory and GC](../12-memory-and-gc/overview.en.md) — state machine allocations, `IAsyncDisposable`.
 - [Python](../../../python/overview.en.md) — `asyncio`: coroutines, the event loop, `Task`.
+- Reference: [10a · .NET async catalog](../10a-async-catalog/overview.en.md) — every tool, timers, `TimeProvider`, internals and cost
 
 ## Sources
 

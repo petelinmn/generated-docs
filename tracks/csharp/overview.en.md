@@ -55,6 +55,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 ### Part 2. Advanced topics
 
 - [10 · Async/await](modules/10-async-await/overview.en.md) — `Task`, `ValueTask`, `CancellationToken`, deadlocks, common mistakes
+- [10a · .NET async catalog](modules/10a-async-catalog/overview.en.md) — every tool around `async`/`await`: task types, combinators, context, cancellation, five timers and `TimeProvider`, async streams; internals and cost
 - [11 · Modern C#](modules/11-modern-csharp/overview.en.md) — pattern matching, switch expressions, primary constructors, collection expressions, required/init, extension members
 - [12 · Memory and GC](modules/12-memory-and-gc/overview.en.md) — stack and heap, GC generations, `IDisposable` and `using`, finalizers and `SafeHandle`, memory leaks, GC modes and settings
 - [12a · Span and Memory](modules/12a-span-and-memory/overview.en.md) — `Span<T>`, `Memory<T>`, `stackalloc`, `ref struct`, `System.IO.Pipelines`

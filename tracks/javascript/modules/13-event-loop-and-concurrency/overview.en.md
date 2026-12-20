@@ -87,3 +87,4 @@ First all the synchronous code, then microtasks, then the timer.
 - Next: [19 · Performance and memory](../19-performance-and-memory/overview.en.md)
 - [RxJS time operators](../../../rxjs/modules/04-time-operators/overview.en.md)
 - [RxJS schedulers](../../../rxjs/modules/10-schedulers/overview.en.md)
+- C# counterpart: [.NET async catalog](../../../csharp/modules/10a-async-catalog/overview.en.md)

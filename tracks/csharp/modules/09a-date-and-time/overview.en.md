@@ -58,3 +58,4 @@ TimeSpan left = now.AddDays(30) - now;
 - Prerequisites: [types and variables](../02-types-and-variables/overview.en.md)
 - Alongside: [testing](../16-testing-unit/overview.en.md), [background jobs](../../recipes/background-jobs/overview.en.md)
 - Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
+- Async: [10a · .NET async catalog](../10a-async-catalog/overview.en.md)

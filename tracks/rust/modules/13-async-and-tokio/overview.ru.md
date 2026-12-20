@@ -111,3 +111,4 @@ together: true
 - [asyncio в Python](../../../python/modules/14-asyncio/overview.ru.md)
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
 - [Веб-сервисы на Rust](../15-web-services/overview.ru.md)
+- Аналог в C#: [справочник асинхронности .NET](../../../csharp/modules/10a-async-catalog/overview.ru.md)

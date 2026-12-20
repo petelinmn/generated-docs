@@ -1014,3 +1014,34 @@ RPC поверх HTTP/2 с контрактами в Protocol Buffers. [Подр
 <!-- match: =ICU -->
 
 International Components for Unicode — библиотека, через которую .NET выполняет лингвистические операции на Linux, macOS и Windows 10+. Результаты зависят от её версии. [Подробнее](modules/02a-strings-and-text/expert.ru.md)
+
+## PeriodicTimer
+
+<!-- match: PeriodicTimer -->
+
+Таймер для периодической асинхронной работы: `await timer.WaitForNextTickAsync(ct)` в цикле. Тело не перекрывается само с собой, пропущенные тики не копятся. [Подробнее](modules/10a-async-catalog/basics.ru.md)
+
+## FakeTimeProvider
+
+<!-- match: FakeTimeProvider -->
+
+Подменный `TimeProvider` для тестов из пакета `Microsoft.Extensions.TimeProvider.Testing`: `Advance` двигает время вручную и запускает таймеры. [Подробнее](modules/10a-async-catalog/advanced.ru.md)
+
+## Машина состояний async-метода
+
+<!-- match: машина состояний, машины состояний, машину состояний, state machine, IAsyncStateMachine -->
+<!-- in: modules/10-async-await, modules/10a-async-catalog -->
+
+Тип, в который компилятор превращает async-метод: поле состояния, builder, awaiter-ы и живые локальные переменные. В Release — структура, на первом настоящем ожидании упаковывается в задачу. [Подробнее](modules/10a-async-catalog/expert.ru.md)
+
+## IValueTaskSource
+
+<!-- match: IValueTaskSource, ManualResetValueTaskSourceCore -->
+
+Интерфейс переиспользуемого источника результата для `ValueTask`: одна операция завершилась — тот же объект обслуживает следующую, без выделений памяти. [Подробнее](modules/10a-async-catalog/expert.ru.md)
+
+## Комбинаторы задач
+
+<!-- match: `WhenAll`, `WhenAny`, `WhenEach`, `WaitAsync` -->
+
+Методы `Task`, которые ждут несколько задач: `WhenAll` — все, `WhenAny` — первую, `WhenEach` — по мере завершения; `WaitAsync` ограничивает ожидание одной задачи. [Подробнее](modules/10a-async-catalog/basics.ru.md)

@@ -87,3 +87,4 @@ console.log('2 sync');
 - Дальше: [19 · Производительность и память](../19-performance-and-memory/overview.ru.md)
 - [RxJS: операторы времени](../../../rxjs/modules/04-time-operators/overview.ru.md)
 - [RxJS: планировщики](../../../rxjs/modules/10-schedulers/overview.ru.md)
+- Аналог в C#: [справочник асинхронности .NET](../../../csharp/modules/10a-async-catalog/overview.ru.md)

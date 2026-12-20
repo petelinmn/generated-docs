@@ -78,3 +78,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - [Async и Tokio в Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md)
 - [ClickHouse.Driver — клиент ClickHouse для .NET](../../../clickhouse/libraries/clickhouse-driver-dotnet/overview.ru.md)
 - Async в обработчиках интерфейса: [Blazor: привязка данных и события](../../../blazor/modules/03-data-binding-and-events/overview.ru.md)
+- Справочник: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md) — все инструменты, таймеры, `TimeProvider`, устройство и стоимость

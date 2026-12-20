@@ -63,3 +63,4 @@ finally { semaphore.Release(); }
 - Python analogue: [Threads and processes](../../../python/modules/15-concurrency/overview.en.md)
 - [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - Every synchronization mechanism — purpose, internals, cost: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
+- Async: [10a · .NET async catalog](../10a-async-catalog/overview.en.md)

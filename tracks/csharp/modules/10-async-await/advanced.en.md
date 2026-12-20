@@ -266,6 +266,7 @@ await Task.Delay(100);   // background work failed: boom
 - [08 · Exceptions](../08-exceptions/overview.en.md) — `AggregateException`, `when` filters.
 - [15 · EF Core](../15-ef-core/overview.en.md) — asynchronous queries (`ToListAsync`).
 - [Python](../../../python/overview.en.md) — `asyncio`: `gather` ↔ `Task.WhenAll`, `TaskGroup`.
+- Reference: [10a · .NET async catalog](../10a-async-catalog/overview.en.md) — every tool, timers, `TimeProvider`, internals and cost
 
 ## Sources
 

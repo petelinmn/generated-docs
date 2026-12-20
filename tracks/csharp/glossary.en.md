@@ -1014,3 +1014,34 @@ Denial of service through a regular expression: a backtracking engine on a patte
 <!-- match: =ICU -->
 
 International Components for Unicode — the library .NET uses for linguistic operations on Linux, macOS and Windows 10+. Results depend on its version. [More](modules/02a-strings-and-text/expert.en.md)
+
+## PeriodicTimer
+
+<!-- match: PeriodicTimer -->
+
+A timer for periodic async work: `await timer.WaitForNextTickAsync(ct)` in a loop. The body never overlaps itself, and missed ticks do not accumulate. [More](modules/10a-async-catalog/basics.en.md)
+
+## FakeTimeProvider
+
+<!-- match: FakeTimeProvider -->
+
+A replacement `TimeProvider` for tests from the `Microsoft.Extensions.TimeProvider.Testing` package: `Advance` moves time by hand and runs timers. [More](modules/10a-async-catalog/advanced.en.md)
+
+## Async state machine
+
+<!-- match: state machine, state machines, IAsyncStateMachine -->
+<!-- in: modules/10-async-await, modules/10a-async-catalog -->
+
+The type the compiler turns an async method into: a state field, the builder, awaiters and live locals. In Release it is a struct, boxed into the task at the first real wait. [More](modules/10a-async-catalog/expert.en.md)
+
+## IValueTaskSource
+
+<!-- match: IValueTaskSource, ManualResetValueTaskSourceCore -->
+
+The interface of a reusable result source for `ValueTask`: one operation completes, and the same object serves the next one, with no allocations. [More](modules/10a-async-catalog/expert.en.md)
+
+## Task combinators
+
+<!-- match: `WhenAll`, `WhenAny`, `WhenEach`, `WaitAsync` -->
+
+`Task` methods that wait for several tasks: `WhenAll` for all, `WhenAny` for the first, `WhenEach` as they complete; `WaitAsync` bounds the waiting for one task. [More](modules/10a-async-catalog/basics.en.md)

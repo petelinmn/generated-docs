@@ -347,6 +347,7 @@ Console.WriteLine(Thread.CurrentThread.IsThreadPoolThread);   // True
 - [08 · Исключения](../08-exceptions/overview.ru.md), [09 · Делегаты, события, лямбды](../09-delegates-events-lambdas/overview.ru.md) — лямбды и исключения в async-коде.
 - [12 · Память и GC](../12-memory-and-gc/overview.ru.md) — выделения памяти конечным автоматом, `IAsyncDisposable`.
 - [Python](../../../python/overview.ru.md) — `asyncio`: корутины, цикл событий, `Task`.
+- Справочник: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md) — все инструменты, таймеры, `TimeProvider`, устройство и стоимость
 
 ## Источники
 

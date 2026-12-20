@@ -55,6 +55,7 @@ C# — статически типизированный объектно-ори
 ### Часть 2. Продвинутые темы
 
 - [10 · Async/await](modules/10-async-await/overview.ru.md) — `Task`, `ValueTask`, `CancellationToken`, deadlock-и, частые ошибки
+- [10a · Справочник асинхронности .NET](modules/10a-async-catalog/overview.ru.md) — все инструменты вокруг `async`/`await`: типы задач, комбинаторы, контекст, отмена, пять таймеров и `TimeProvider`, асинхронные потоки; устройство и стоимость
 - [11 · Современный C#](modules/11-modern-csharp/overview.ru.md) — pattern matching, switch expressions, primary constructors, collection expressions, required/init, extension members
 - [12 · Память и GC](modules/12-memory-and-gc/overview.ru.md) — стек и куча, поколения GC, `IDisposable` и `using`, финализаторы и `SafeHandle`, утечки памяти, режимы и настройки GC
 - [12a · Span и Memory](modules/12a-span-and-memory/overview.ru.md) — `Span<T>`, `Memory<T>`, `stackalloc`, `ref struct`, `System.IO.Pipelines`

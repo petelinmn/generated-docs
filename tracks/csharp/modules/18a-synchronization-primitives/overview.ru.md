@@ -63,3 +63,4 @@ finally { semaphore.Release(); }
 - Аналог в Python: [Потоки и процессы](../../../python/modules/15-concurrency/overview.ru.md)
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
 - Все механизмы синхронизации — назначение, устройство, стоимость: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
+- Асинхронность: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md)

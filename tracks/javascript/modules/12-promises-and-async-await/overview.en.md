@@ -88,3 +88,4 @@ Two operations run simultaneously, and `await` waits for both.
 - [RxJS observables and subscriptions](../../../rxjs/modules/01-observables-and-subscriptions/overview.en.md)
 - [RxJS combining streams](../../../rxjs/modules/05-combination/overview.en.md)
 - [RxJS higher-order mapping](../../../rxjs/modules/06-higher-order-mapping/overview.en.md)
+- C# counterpart: [.NET async catalog](../../../csharp/modules/10a-async-catalog/overview.en.md)

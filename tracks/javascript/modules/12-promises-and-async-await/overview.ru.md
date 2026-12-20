@@ -88,3 +88,4 @@ a b
 - [RxJS: Observable и подписки](../../../rxjs/modules/01-observables-and-subscriptions/overview.ru.md)
 - [RxJS: комбинирование потоков](../../../rxjs/modules/05-combination/overview.ru.md)
 - [RxJS: операторы высшего порядка](../../../rxjs/modules/06-higher-order-mapping/overview.ru.md)
+- Аналог в C#: [справочник асинхронности .NET](../../../csharp/modules/10a-async-catalog/overview.ru.md)
