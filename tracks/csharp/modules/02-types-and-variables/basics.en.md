@@ -199,6 +199,7 @@ public static int? FindIndex(int[] values, int target)
 - Next: [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md) — `ref`, `out`, `in` and passing value types to methods
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — dynamic typing and type annotations instead of static types
 - Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
+- Numbers: [02b · .NET numbers and math reference](../02b-numeric-types-and-math/overview.en.md) — overflow, precision, `decimal`, rounding, generic math
 
 ## Sources
 

@@ -469,6 +469,7 @@ It tells the nullable analyzer that when the method returns `true`, the argument
 - The heap, the GC and `Dispose`: [12 · Memory and GC](../12-memory-and-gc/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — dynamic typing and type annotations instead of static types
 - Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
+- Numbers: [02b · .NET numbers and math reference](../02b-numeric-types-and-math/overview.en.md) — overflow, precision, `decimal`, rounding, generic math
 
 ## Sources
 

@@ -42,6 +42,7 @@ C# — статически типизированный объектно-ори
 - [01 · Платформа .NET и dotnet CLI](modules/01-dotnet-platform/overview.ru.md) — SDK и runtime, CLR, JIT и AOT, csproj/slnx, file-based apps, NuGet
 - [02 · Типы и переменные](modules/02-types-and-variables/overview.ru.md) — value и reference types, приведение, строки, nullable reference types
 - [02a · Строки и текст в .NET](modules/02a-strings-and-text/overview.ru.md) — литералы, `StringBuilder`, сравнение и культуры, Unicode, кодировки, форматирование, регулярные выражения; устройство и стоимость
+- [02b · Справочник чисел и математики .NET](modules/02b-numeric-types-and-math/overview.ru.md) — типы, переполнение, IEEE 754 и `decimal`, округление, `BigInteger`, обобщённая математика, биты, разбор, случайные числа, SIMD
 - [03 · Управляющие конструкции и методы](modules/03-control-flow-and-methods/overview.ru.md) — if/switch, циклы, параметры ref/out/in, перегрузка, локальные функции
 - [04 · ООП: классы и объекты](modules/04-oop-basics/overview.ru.md) — инкапсуляция, свойства, конструкторы, static, наследование, полиморфизм
 - [05 · Интерфейсы, структуры, записи](modules/05-interfaces-structs-records/overview.ru.md) — interface и abstract class, struct, record, равенство объектов

@@ -84,3 +84,4 @@ public static (int Original, int Copy) MutateClassCopy()
 - [Date and time](../09a-date-and-time/overview.en.md)
 - [Go basics](../../../golang/modules/01-basics-and-toolchain/overview.en.md)
 - Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
+- Numbers: [02b · .NET numbers and math reference](../02b-numeric-types-and-math/overview.en.md) — overflow, precision, `decimal`, rounding, generic math

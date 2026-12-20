@@ -82,3 +82,4 @@ Console.WriteLine(sum);   // 67
 - [Rust lifetimes](../../../rust/modules/09-lifetimes/overview.en.md)
 - [Rust unsafe and FFI](../../../rust/modules/18-unsafe-and-ffi/overview.en.md)
 - Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
+- Numbers: [02b · .NET numbers and math reference](../02b-numeric-types-and-math/overview.en.md) — overflow, precision, `decimal`, rounding, generic math

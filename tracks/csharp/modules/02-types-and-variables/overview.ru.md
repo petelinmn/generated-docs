@@ -84,3 +84,4 @@ public static (int Original, int Copy) MutateClassCopy()
 - [Дата и время](../09a-date-and-time/overview.ru.md)
 - [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
 - Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения
+- Числа: [02b · Справочник чисел и математики .NET](../02b-numeric-types-and-math/overview.ru.md) — переполнение, точность, `decimal`, округление, обобщённая математика

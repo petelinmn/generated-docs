@@ -83,3 +83,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - [Производительность рендеринга в Blazor](../../../blazor/modules/15-rendering-performance/overview.ru.md)
 - ASP.NET Core: [Производительность и Native AOT](../../../aspnet-core/modules/17-performance-and-aot/overview.ru.md)
 - Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения
+- Числа: [02b · Справочник чисел и математики .NET](../02b-numeric-types-and-math/overview.ru.md) — переполнение, точность, `decimal`, округление, обобщённая математика

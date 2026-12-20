@@ -1075,3 +1075,27 @@ Validating options when the host starts: an error brings the application down at
 <!-- match: IChangeToken, `ChangeToken` -->
 
 A "something changed" signal object: configuration and `IOptionsMonitor` use it to report a reload. [More](modules/13a-di-options-configuration-catalog/expert.en.md)
+
+## Integer overflow
+
+<!-- match: integer overflow, `checked`, `unchecked`, `OverflowException` -->
+
+The result does not fit into the type. By default the value wraps around, and in `checked` an exception is thrown. [More](modules/02b-numeric-types-and-math/basics.en.md)
+
+## IEEE 754
+
+<!-- match: IEEE 754 -->
+
+The standard for binary floating-point numbers: `float` and `double` follow it, including `NaN` and infinities. [More](modules/02b-numeric-types-and-math/expert.en.md)
+
+## BigInteger
+
+<!-- match: `BigInteger` -->
+
+An integer of arbitrary size: it does not overflow, is limited by memory and is immutable. [More](modules/02b-numeric-types-and-math/advanced.en.md)
+
+## Generic math
+
+<!-- match: generic math, `INumber` -->
+
+Interfaces such as `INumber<T>` with static abstract members: one algorithm for all numeric types. [More](modules/02b-numeric-types-and-math/advanced.en.md)

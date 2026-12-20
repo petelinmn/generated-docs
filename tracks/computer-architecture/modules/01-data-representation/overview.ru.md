@@ -69,3 +69,4 @@ print(f"{n:08b}", f"{n:02X}")
 - Те же биты в криптографии: [основы криптографии](../../../cryptography/modules/01-crypto-basics/overview.ru.md)
 - Типы и переполнение в аналитической СУБД: [Типы данных и схема](../../../clickhouse/modules/02-data-types-and-schema/overview.ru.md)
 - C#: [строки и текст в .NET](../../../csharp/modules/02a-strings-and-text/overview.ru.md)
+- Числа: [02b · Справочник чисел и математики .NET](../../../csharp/modules/02b-numeric-types-and-math/overview.ru.md) — переполнение, точность, `decimal`, округление, обобщённая математика

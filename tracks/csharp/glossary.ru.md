@@ -1075,3 +1075,27 @@ International Components for Unicode — библиотека, через кот
 <!-- match: IChangeToken, `ChangeToken` -->
 
 Объект-сигнал «что-то изменилось»: им конфигурация и `IOptionsMonitor` сообщают о перезагрузке. [Подробнее](modules/13a-di-options-configuration-catalog/expert.ru.md)
+
+## Целочисленное переполнение
+
+<!-- match: целочисленное переполнение, целочисленного переполнения, `checked`, `unchecked`, `OverflowException` -->
+
+Результат не помещается в тип. По умолчанию значение переходит через границу, а в `checked` бросается исключение. [Подробнее](modules/02b-numeric-types-and-math/basics.ru.md)
+
+## IEEE 754
+
+<!-- match: IEEE 754 -->
+
+Стандарт двоичных чисел с плавающей точкой: по нему устроены `float` и `double`, включая `NaN` и бесконечности. [Подробнее](modules/02b-numeric-types-and-math/expert.ru.md)
+
+## BigInteger
+
+<!-- match: `BigInteger` -->
+
+Целое произвольной величины: не переполняется, ограничено памятью, неизменяемо. [Подробнее](modules/02b-numeric-types-and-math/advanced.ru.md)
+
+## Обобщённая математика
+
+<!-- match: обобщённая математика, обобщённой математики, обобщённую математику, generic math, `INumber` -->
+
+Интерфейсы вроде `INumber<T>` со статическими абстрактными членами: один алгоритм для всех числовых типов. [Подробнее](modules/02b-numeric-types-and-math/advanced.ru.md)
