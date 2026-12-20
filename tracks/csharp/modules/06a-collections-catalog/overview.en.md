@@ -70,3 +70,4 @@ Console.WriteLine($"{seen.Count} {queue.Dequeue()}");   // 3 high
 - Counterparts: [Python](../../../python/modules/02-types-and-data-structures/overview.en.md), [JavaScript](../../../javascript/modules/07-arrays-and-collections/overview.en.md), [Go](../../../golang/modules/02-slices-maps-strings/overview.en.md), [Rust](../../../rust/modules/04-collections-and-strings/overview.en.md)
 - Thread synchronization mechanisms: [18b · .NET synchronization catalog](../18b-synchronization-catalog/overview.en.md)
 - Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
+- All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost

@@ -154,6 +154,7 @@ HashSet<string> depts = people.Select(p => p.Dept).ToHashSet();
 - Лямбды и делегаты: [09 · Делегаты, события, лямбды](../09-delegates-events-lambdas/overview.ru.md)
 - LINQ к базе данных: [15 · EF Core](../15-ef-core/basics.ru.md#запросы-linq-превращается-в-sql)
 - То же в других треках: [Python](../../../python/overview.ru.md) — генераторы списков, `itertools`, `map`/`filter`
+- Все операторы: [07a · Каталог операторов LINQ](../07a-linq-operators-catalog/overview.ru.md) — поведение, выполнение и стоимость
 
 ## Источники
 

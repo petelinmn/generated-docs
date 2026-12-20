@@ -70,3 +70,4 @@ Console.WriteLine($"{seen.Count} {queue.Dequeue()}");   // 3 high
 - Аналоги: [Python](../../../python/modules/02-types-and-data-structures/overview.ru.md), [JavaScript](../../../javascript/modules/07-arrays-and-collections/overview.ru.md), [Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md), [Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md)
 - Механизмы синхронизации потоков: [18b · Справочник механизмов синхронизации .NET](../18b-synchronization-catalog/overview.ru.md)
 - Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения
+- Все операторы: [07a · Каталог операторов LINQ](../07a-linq-operators-catalog/overview.ru.md) — поведение, выполнение и стоимость

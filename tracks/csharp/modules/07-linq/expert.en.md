@@ -359,6 +359,7 @@ Yes. On .NET 11 the operators over `IAsyncEnumerable<T>` are part of the platfor
 - LINQ over a database: [15 · EF Core](../15-ef-core/expert.en.md)
 - `async`/`await` and `await foreach`: 10 · Async/await
 - Measuring allocations: [12 · Memory and GC](../12-memory-and-gc/advanced.en.md#measuring-allocations)
+- All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost
 
 ## Sources
 

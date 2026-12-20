@@ -154,6 +154,7 @@ HashSet<string> depts = people.Select(p => p.Dept).ToHashSet();
 - Lambdas and delegates: [09 · Delegates, events, lambdas](../09-delegates-events-lambdas/overview.en.md)
 - LINQ to a database: [15 · EF Core](../15-ef-core/basics.en.md#queries-linq-becomes-sql)
 - The same in other tracks: [Python](../../../python/overview.en.md) — list comprehensions, `itertools`, `map`/`filter`
+- All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost
 
 ## Sources
 

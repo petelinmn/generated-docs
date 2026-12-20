@@ -18,6 +18,7 @@
 - [ ] 06-collections-and-generics
 - [ ] 06a-collections-catalog
 - [ ] 07-linq
+- [ ] 07a-linq-operators-catalog
 - [ ] 08-exceptions
 - [ ] 09-delegates-events-lambdas
 - [ ] 09a-date-and-time

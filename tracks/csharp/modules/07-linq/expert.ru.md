@@ -359,6 +359,7 @@ Console.WriteLine(string.Join(",", fs.Select(f => f())));
 - LINQ над БД: [15 · EF Core](../15-ef-core/expert.ru.md)
 - `async`/`await` и `await foreach`: 10 · Async/await
 - Замеры выделений: [12 · Память и GC](../12-memory-and-gc/advanced.ru.md#измерение-выделений-памяти)
+- Все операторы: [07a · Каталог операторов LINQ](../07a-linq-operators-catalog/overview.ru.md) — поведение, выполнение и стоимость
 
 ## Источники
 

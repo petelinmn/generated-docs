@@ -84,3 +84,4 @@ record P(string Name, string Dept, int Age);
 - Что стоит за `OrderBy`: [сортировки](../../../algorithms/modules/05-sorting/overview.ru.md)
 - LINQ в разметке: [Blazor: компоненты и Razor](../../../blazor/modules/02-components-and-razor/overview.ru.md)
 - [QuickGrid](../../../blazor/libraries/quickgrid/overview.ru.md)
+- Все операторы: [07a · Каталог операторов LINQ](../07a-linq-operators-catalog/overview.ru.md) — поведение, выполнение и стоимость

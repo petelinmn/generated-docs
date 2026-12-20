@@ -242,6 +242,7 @@ Console.WriteLine(ex.Compile()(3));            // True
 - LINQ над БД, трансляция в SQL, клиентская оценка: [15 · EF Core](../15-ef-core/advanced.ru.md)
 - Замыкания и делегаты: [09 · Делегаты, события, лямбды](../09-delegates-events-lambdas/overview.ru.md)
 - Итераторы и циклы: [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/expert.ru.md)
+- Все операторы: [07a · Каталог операторов LINQ](../07a-linq-operators-catalog/overview.ru.md) — поведение, выполнение и стоимость
 
 ## Источники
 

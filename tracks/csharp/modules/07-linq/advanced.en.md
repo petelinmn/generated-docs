@@ -242,6 +242,7 @@ Console.WriteLine(ex.Compile()(3));            // True
 - LINQ over a database, translation to SQL, client evaluation: [15 · EF Core](../15-ef-core/advanced.en.md)
 - Closures and delegates: [09 · Delegates, events, lambdas](../09-delegates-events-lambdas/overview.en.md)
 - Iterators and loops: [03 · Control flow and methods](../03-control-flow-and-methods/expert.en.md)
+- All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost
 
 ## Sources
 

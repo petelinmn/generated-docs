@@ -74,3 +74,4 @@ static async Task<string> Load(string name, CancellationToken ct)
 - Рядом: [18b · Справочник механизмов синхронизации](../18b-synchronization-catalog/overview.ru.md), [18a · Примитивы синхронизации](../18a-synchronization-primitives/overview.ru.md), [09a · Дата и время](../09a-date-and-time/overview.ru.md) — `TimeProvider`
 - Дальше: [18 · Многопоточность](../18-concurrency/overview.ru.md), [19 · Производительность](../19-performance/overview.ru.md)
 - Аналоги: [JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md), [Python](../../../python/modules/14-asyncio/overview.ru.md), [Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md), [Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
+- Все операторы: [07a · Каталог операторов LINQ](../07a-linq-operators-catalog/overview.ru.md) — поведение, выполнение и стоимость

@@ -74,3 +74,4 @@ Output: `b`, `a`, `tick 0`, `tick 1`, `tick 2`.
 - Nearby: [18b · Synchronization catalog](../18b-synchronization-catalog/overview.en.md), [18a · Synchronization primitives](../18a-synchronization-primitives/overview.en.md), [09a · Date and time](../09a-date-and-time/overview.en.md) — `TimeProvider`
 - Next: [18 · Concurrency](../18-concurrency/overview.en.md), [19 · Performance](../19-performance/overview.en.md)
 - Counterparts: [JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.en.md), [Python](../../../python/modules/14-asyncio/overview.en.md), [Rust](../../../rust/modules/13-async-and-tokio/overview.en.md), [Go](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
+- All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost

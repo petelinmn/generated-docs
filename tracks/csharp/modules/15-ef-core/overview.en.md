@@ -88,3 +88,4 @@ EF generates `SELECT "p"."Title" FROM "Posts" … WHERE … "p"."Likes" >= @minL
 - [SQL Server modeling and DDL](../../../mssql/modules/03-data-modeling-ddl/overview.en.md)
 - Python: [Databases (sqlite3, SQLAlchemy, Alembic)](../../../python/modules/20-databases/overview.en.md)
 - [Go databases](../../../golang/modules/13-databases/overview.en.md)
+- All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost

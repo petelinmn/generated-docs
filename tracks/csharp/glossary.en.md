@@ -1099,3 +1099,15 @@ An integer of arbitrary size: it does not overflow, is limited by memory and is 
 <!-- match: generic math, `INumber` -->
 
 Interfaces such as `INumber<T>` with static abstract members: one algorithm for all numeric types. [More](modules/02b-numeric-types-and-math/advanced.en.md)
+
+## Buffering operator
+
+<!-- match: buffering operator, buffering operators, buffering ones -->
+
+A LINQ operator that reads the whole sequence before the first result, such as `OrderBy` and `GroupBy`. [More](modules/07a-linq-operators-catalog/expert.en.md)
+
+## Outer join
+
+<!-- match: outer join, outer joins, `LeftJoin`, `RightJoin`, `FullJoin` -->
+
+A join that keeps elements without a pair: the missing side is `null`. [More](modules/07a-linq-operators-catalog/advanced.en.md)

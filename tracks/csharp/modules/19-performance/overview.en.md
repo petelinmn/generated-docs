@@ -84,3 +84,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - ASP.NET Core: [Performance and Native AOT](../../../aspnet-core/modules/17-performance-and-aot/overview.en.md)
 - Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
 - Numbers: [02b · .NET numbers and math reference](../02b-numeric-types-and-math/overview.en.md) — overflow, precision, `decimal`, rounding, generic math
+- All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost
