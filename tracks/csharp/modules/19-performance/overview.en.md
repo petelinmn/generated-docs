@@ -82,3 +82,4 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 - Theory: [JIT compilation](../../../compilers/modules/10-jit/overview.en.md) — warm-up, compilation tiers and deoptimization
 - [Rendering performance in Blazor](../../../blazor/modules/15-rendering-performance/overview.en.md)
 - ASP.NET Core: [Performance and Native AOT](../../../aspnet-core/modules/17-performance-and-aot/overview.en.md)
+- Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions

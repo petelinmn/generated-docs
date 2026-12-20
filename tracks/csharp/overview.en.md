@@ -41,6 +41,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 - [01 · The .NET platform and dotnet CLI](modules/01-dotnet-platform/overview.en.md) — SDK and runtime, CLR, JIT and AOT, csproj/slnx, file-based apps, NuGet
 - [02 · Types and variables](modules/02-types-and-variables/overview.en.md) — value and reference types, conversions, strings, nullable reference types
+- [02a · Strings and text in .NET](modules/02a-strings-and-text/overview.en.md) — literals, `StringBuilder`, comparison and cultures, Unicode, encodings, formatting, regular expressions; internals and costs
 - [03 · Control flow and methods](modules/03-control-flow-and-methods/overview.en.md) — if/switch, loops, ref/out/in parameters, overloading, local functions
 - [04 · OOP: classes and objects](modules/04-oop-basics/overview.en.md) — encapsulation, properties, constructors, static, inheritance, polymorphism
 - [05 · Interfaces, structs, records](modules/05-interfaces-structs-records/overview.en.md) — interface vs abstract class, struct, record, object equality

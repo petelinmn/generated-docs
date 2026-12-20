@@ -81,3 +81,4 @@ Console.WriteLine(sum);   // 67
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 - [Rust lifetimes](../../../rust/modules/09-lifetimes/overview.en.md)
 - [Rust unsafe and FFI](../../../rust/modules/18-unsafe-and-ffi/overview.en.md)
+- Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions

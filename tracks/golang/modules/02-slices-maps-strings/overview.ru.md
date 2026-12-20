@@ -94,3 +94,4 @@ kiwi: 0, present: false
 - [Память и сборщик мусора в Go](../15-memory-and-gc/overview.ru.md)
 - [Владение и заимствование в Rust](../../../rust/modules/02-ownership-and-borrowing/overview.ru.md)
 - [Коллекции и строки в Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md)
+- C#: [строки и текст в .NET](../../../csharp/modules/02a-strings-and-text/overview.ru.md)

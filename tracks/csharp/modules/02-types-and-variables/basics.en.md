@@ -198,6 +198,7 @@ public static int? FindIndex(int[] values, int target)
 - Prerequisites: [01 · The .NET platform and dotnet CLI](../01-dotnet-platform/overview.en.md) — the project, `<Nullable>enable</Nullable>`, building
 - Next: [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md) — `ref`, `out`, `in` and passing value types to methods
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — dynamic typing and type annotations instead of static types
+- Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
 
 ## Sources
 

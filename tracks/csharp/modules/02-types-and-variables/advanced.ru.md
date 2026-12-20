@@ -161,6 +161,7 @@ public static string FormatInvariant(double value) => value.ToString("N2", Cultu
 - Сколько стоит упаковка для GC: [12 · Память и GC](../12-memory-and-gc/advanced.ru.md#измерение-выделений-памяти)
 - `decimal` в базе данных через EF Core (в SQLite хранится как `TEXT`): [15 · EF Core](../15-ef-core/expert.ru.md#особенности-sqlite)
 - То же в других треках: [Python](../../../python/overview.ru.md) — динамическая типизация и аннотации типов вместо статических типов
+- Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения
 
 ## Источники
 

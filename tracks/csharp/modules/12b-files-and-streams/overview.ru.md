@@ -59,3 +59,4 @@ string text = await File.ReadAllTextAsync("note.txt");
 - Аналог в Python: [Файлы и ввод-вывод](../../../python/modules/11-files-and-io/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../../../golang/modules/11-io-and-encoding/overview.ru.md)
 - [Ввод-вывод и serde в Rust](../../../rust/modules/14-io-and-serde/overview.ru.md)
+- Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения

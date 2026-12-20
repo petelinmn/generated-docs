@@ -81,3 +81,4 @@ Console.WriteLine(sum);   // 67
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 - [Времена жизни в Rust](../../../rust/modules/09-lifetimes/overview.ru.md)
 - [Unsafe и FFI в Rust](../../../rust/modules/18-unsafe-and-ffi/overview.ru.md)
+- Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения

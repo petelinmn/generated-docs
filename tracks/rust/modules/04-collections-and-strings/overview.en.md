@@ -85,3 +85,4 @@ fn main() {
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 - [C# collections](../../../csharp/modules/06-collections-and-generics/overview.en.md)
 - [Rust performance and memory](../19-performance-and-memory/overview.en.md)
+- C#: [strings and text in .NET](../../../csharp/modules/02a-strings-and-text/overview.en.md)

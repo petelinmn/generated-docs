@@ -10,6 +10,7 @@
 
 - [ ] 01-dotnet-platform
 - [ ] 02-types-and-variables
+- [ ] 02a-strings-and-text
 - [ ] 03-control-flow-and-methods
 - [ ] 04-oop-basics
 - [ ] 05-interfaces-structs-records

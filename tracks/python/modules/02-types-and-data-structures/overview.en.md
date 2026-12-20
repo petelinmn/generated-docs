@@ -83,6 +83,7 @@ list
 - A priority queue on top of a list: [Heaps and priority queues](../../../algorithms/modules/07-heaps-and-priority-queues/overview.en.md)
 - how string search algorithms work: [String algorithms](../../../algorithms/modules/13-string-algorithms/overview.en.md)
 - how numbers and text are stored as bits: [Data representation](../../../computer-architecture/modules/01-data-representation/overview.en.md)
+- C#: [strings and text in .NET](../../../csharp/modules/02a-strings-and-text/overview.en.md)
 
 ## Sources
 

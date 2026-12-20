@@ -83,3 +83,4 @@ public static (int Original, int Copy) MutateClassCopy()
 - [System design: процесс проектирования и оценки](../../../system-design/modules/01-design-process/overview.ru.md)
 - [Дата и время](../09a-date-and-time/overview.ru.md)
 - [Основы Go](../../../golang/modules/01-basics-and-toolchain/overview.ru.md)
+- Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения

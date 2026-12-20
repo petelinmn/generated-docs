@@ -78,3 +78,4 @@ console.log(new Date(Date.UTC(2024, 0, 31)).toISOString(), '2024-05-17'.match(/(
 - Regular expression security: module 20 of the [track](../../overview.en.md) roadmap
 - Analogues in other tracks: [Python: strings and regular expressions](../../../python/overview.en.md), [C#: strings, dates](../../../csharp/overview.en.md)
 - [Angular directives and pipes](../../../angular/modules/06-directives-and-pipes/overview.en.md)
+- C#: [strings and text in .NET](../../../csharp/modules/02a-strings-and-text/overview.en.md)

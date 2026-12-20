@@ -83,6 +83,7 @@ list
 - Очередь с приоритетом поверх списка: [Кучи и очереди с приоритетом](../../../algorithms/modules/07-heaps-and-priority-queues/overview.ru.md)
 - как устроены алгоритмы поиска в строках: [Строковые алгоритмы](../../../algorithms/modules/13-string-algorithms/overview.ru.md)
 - как числа и текст хранятся в битах: [Представление данных](../../../computer-architecture/modules/01-data-representation/overview.ru.md)
+- C#: [строки и текст в .NET](../../../csharp/modules/02a-strings-and-text/overview.ru.md)
 
 ## Источники
 

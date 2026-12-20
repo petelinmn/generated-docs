@@ -78,3 +78,4 @@ console.log(new Date(Date.UTC(2024, 0, 31)).toISOString(), '2024-05-17'.match(/(
 - Безопасность регулярных выражений: [модуль 20 дорожной карты](../20-security/overview.ru.md) [трека](../../overview.ru.md)
 - Аналоги в других треках: [Python: строки и регулярные выражения](../../../python/overview.ru.md), [C#: строки, даты](../../../csharp/overview.ru.md)
 - [Angular: директивы и пайпы](../../../angular/modules/06-directives-and-pipes/overview.ru.md)
+- C#: [строки и текст в .NET](../../../csharp/modules/02a-strings-and-text/overview.ru.md)

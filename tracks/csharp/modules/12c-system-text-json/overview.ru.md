@@ -58,3 +58,4 @@ string json = JsonSerializer.Serialize(new { Id = 1 }, JsonSerializerOptions.Web
 - [Ввод-вывод и кодирование в Go](../../../golang/modules/11-io-and-encoding/overview.ru.md)
 - [Ввод-вывод и serde в Rust](../../../rust/modules/14-io-and-serde/overview.ru.md)
 - ASP.NET Core: [Minimal API](../../../aspnet-core/modules/04-minimal-apis/overview.ru.md)
+- Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения

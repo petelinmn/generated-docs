@@ -83,3 +83,4 @@ public static (int Original, int Copy) MutateClassCopy()
 - [System design: design process and estimation](../../../system-design/modules/01-design-process/overview.en.md)
 - [Date and time](../09a-date-and-time/overview.en.md)
 - [Go basics](../../../golang/modules/01-basics-and-toolchain/overview.en.md)
+- Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions

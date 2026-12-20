@@ -94,3 +94,4 @@ kiwi: 0, present: false
 - [Go memory and garbage collector](../15-memory-and-gc/overview.en.md)
 - [Rust ownership and borrowing](../../../rust/modules/02-ownership-and-borrowing/overview.en.md)
 - [Rust collections and strings](../../../rust/modules/04-collections-and-strings/overview.en.md)
+- C#: [strings and text in .NET](../../../csharp/modules/02a-strings-and-text/overview.en.md)

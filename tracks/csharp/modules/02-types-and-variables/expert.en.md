@@ -468,6 +468,7 @@ It tells the nullable analyzer that when the method returns `true`, the argument
 - Next: [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md) — `ref`, `out`, `in` and passing value types to methods
 - The heap, the GC and `Dispose`: [12 · Memory and GC](../12-memory-and-gc/overview.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — dynamic typing and type annotations instead of static types
+- Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
 
 ## Sources
 

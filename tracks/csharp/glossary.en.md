@@ -942,3 +942,75 @@ Compare-and-swap: write a new value only if the variable still holds the expecte
 <!-- match: kernel object, kernel objects -->
 
 An operating system synchronization object (`Mutex`, `Semaphore`, `EventWaitHandle`): every operation is a system call, about 20 times more expensive than the *Slim* primitives, but when named it is visible to other processes. [More](modules/18b-synchronization-catalog/expert.en.md)
+
+## StringBuilder
+
+<!-- match: `StringBuilder` -->
+
+A mutable buffer for building a string: a linked list of chunks, `Append` does not copy what has accumulated, `ToString()` creates the string once. The replacement for `+=` in a loop. [More](modules/02a-strings-and-text/basics.en.md)
+
+## Ordinal comparison
+
+<!-- match: ordinal comparison, ordinal, `Ordinal`, `OrdinalIgnoreCase` -->
+
+String comparison by the numeric codes of `char`s, without language rules: fast and the same on every machine. For keys, identifiers, paths and protocols. [More](modules/02a-strings-and-text/basics.en.md)
+
+## Linguistic comparison
+
+<!-- match: linguistic comparison, linguistic -->
+
+String comparison by culture rules: letter order, ignorable characters, case. It goes through ICU, costs 10–20 times more than ordinal comparison and depends on the OS. [More](modules/02a-strings-and-text/advanced.en.md)
+
+## String interning
+
+<!-- match: interning, intern pool, interned, string interning, `string.Intern` -->
+
+Keeping identical strings as one object: literals enter the pool automatically, run-time strings via `string.Intern`. The pool is not cleared until the process ends. [More](modules/02a-strings-and-text/expert.en.md)
+
+## Surrogate pair
+
+<!-- match: surrogate pair, surrogate pairs, surrogate, surrogates -->
+
+Two UTF-16 `char`s that encode a character outside the Basic Multilingual Plane (emoji, rare ideographs). A cut pair turns into U+FFFD. [More](modules/02a-strings-and-text/advanced.en.md)
+
+## Rune
+
+<!-- match: `Rune`, =Rune -->
+
+A Unicode scalar value — a code point other than a surrogate, 1 or 2 `char`s. Walk a string by them with `EnumerateRunes()`. [More](modules/02a-strings-and-text/advanced.en.md)
+
+## Grapheme
+
+<!-- match: grapheme, graphemes, grapheme cluster, text element -->
+
+What a person sees as one character: a letter with a diacritic, an emoji with a skin tone; it can consist of several `Rune`s. Counted with `StringInfo`. [More](modules/02a-strings-and-text/basics.en.md)
+
+## BOM
+
+<!-- match: =BOM, byte order mark -->
+
+Byte order mark: `EF BB BF` at the start of a UTF-8 file. `File` methods without an encoding do not write it, the `Encoding.UTF8` property does. [More](modules/02a-strings-and-text/advanced.en.md)
+
+## Unicode normalization
+
+<!-- match: Unicode normalization, NFC, NFD, NFKC, `Normalize` -->
+
+Bringing text to a single form: `é` can be one character U+00E9 or `e` + U+0301. `Normalize()` produces form NFC by default. [More](modules/02a-strings-and-text/advanced.en.md)
+
+## SearchValues
+
+<!-- match: `SearchValues` -->
+
+A precomputed set of characters or strings to search for (.NET 8/9): it picks a vectorized algorithm for the set. Create it once in a `static readonly` field. [More](modules/02a-strings-and-text/advanced.en.md)
+
+## ReDoS
+
+<!-- match: =ReDoS, catastrophic backtracking -->
+
+Denial of service through a regular expression: a backtracking engine on a pattern like `(\w+\s?)*` tries exponentially many alternatives. Protection: a timeout and `RegexOptions.NonBacktracking`. [More](modules/02a-strings-and-text/advanced.en.md)
+
+## ICU
+
+<!-- match: =ICU -->
+
+International Components for Unicode — the library .NET uses for linguistic operations on Linux, macOS and Windows 10+. Results depend on its version. [More](modules/02a-strings-and-text/expert.en.md)

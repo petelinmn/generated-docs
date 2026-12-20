@@ -85,3 +85,4 @@ fn main() {
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 - [Коллекции в C#](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
 - [Производительность и память в Rust](../19-performance-and-memory/overview.ru.md)
+- C#: [строки и текст в .NET](../../../csharp/modules/02a-strings-and-text/overview.ru.md)

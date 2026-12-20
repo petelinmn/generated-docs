@@ -58,3 +58,4 @@ string json = JsonSerializer.Serialize(new { Id = 1 }, JsonSerializerOptions.Web
 - [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)
 - [Rust I/O and serde](../../../rust/modules/14-io-and-serde/overview.en.md)
 - ASP.NET Core: [Minimal APIs](../../../aspnet-core/modules/04-minimal-apis/overview.en.md)
+- Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions

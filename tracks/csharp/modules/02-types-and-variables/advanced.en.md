@@ -161,6 +161,7 @@ If `InvariantGlobalization` is enabled in the project, cultures are not availabl
 - What boxing costs the GC: [12 · Memory and GC](../12-memory-and-gc/advanced.en.md#measuring-allocations)
 - `decimal` in a database through EF Core (SQLite stores it as `TEXT`): [15 · EF Core](../15-ef-core/expert.en.md#sqlite-specifics)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — dynamic typing and type annotations instead of static types
+- Strings and text: [02a · Strings and text in .NET](../02a-strings-and-text/overview.en.md) — comparison, cultures, Unicode, encodings, formatting, regular expressions
 
 ## Sources
 
