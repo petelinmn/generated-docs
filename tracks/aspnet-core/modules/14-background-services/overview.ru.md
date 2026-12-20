@@ -57,3 +57,4 @@ builder.Services.AddHostedService<CleanupService>();
 - Рецепт: [фоновые задачи](../../../csharp/recipes/background-jobs/overview.ru.md)
 - Надёжные очереди: [RabbitMQ](../../../rabbitmq/overview.ru.md), [Kafka](../../../kafka/overview.ru.md)
 - Следующий шаг: [15 · Интеграционные тесты](../15-integration-testing/overview.ru.md)
+- C#: [Справочник DI, Options и Configuration](../../../csharp/modules/13a-di-options-configuration-catalog/overview.ru.md)

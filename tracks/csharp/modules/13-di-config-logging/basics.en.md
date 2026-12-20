@@ -167,6 +167,7 @@ await host.RunAsync();                                     // runs until Ctrl+C 
 - [05 · Interfaces, structs, records](../05-interfaces-structs-records/overview.en.md) — interfaces as dependency contracts.
 - [12 · Memory and GC](../12-memory-and-gc/overview.en.md) — `IDisposable` and disposing services.
 - [Python](../../../python/overview.en.md) — dependency injection (FastAPI `Depends`), `logging`.
+- Reference: [13a · DI, Options and Configuration catalog](../13a-di-options-configuration-catalog/overview.en.md) — every capability, validation, internals and cost
 
 ## Sources
 

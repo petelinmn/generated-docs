@@ -62,6 +62,7 @@ C# — статически типизированный объектно-ори
 - [12b · Файлы и потоки](modules/12b-files-and-streams/overview.ru.md) — `File`, `Stream`, `StreamReader`, пути, безопасная запись, сжатие
 - [12c · System.Text.Json](modules/12c-system-text-json/overview.ru.md) — настройки, строгий контракт, конвертеры, полиморфизм, генерация кода, потоковое чтение
 - [13 · DI, конфигурация, логирование](modules/13-di-config-logging/overview.ru.md) — Generic Host, DI-контейнер и lifetimes, Options pattern, `ILogger`
+- [13a · Справочник DI, Options и Configuration](modules/13a-di-options-configuration-catalog/overview.ru.md) — все возможности контейнера, источников конфигурации и шаблона Options; проверка настроек, устройство и стоимость
 - [14 · ASP.NET Core: Minimal API](modules/14-aspnet-core-minimal-api/overview.ru.md) — маршрутизация, middleware, валидация, OpenAPI, обработка ошибок
 - [15 · EF Core](modules/15-ef-core/overview.ru.md) — DbContext, LINQ → SQL, change tracking, проблема N+1, конкурентность и транзакции, наследование, миграции
 - [16 · Тестирование: unit-тесты](modules/16-testing-unit/overview.ru.md) — xUnit, AAA, параметризованные тесты, моки, покрытие

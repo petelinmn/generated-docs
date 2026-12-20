@@ -105,3 +105,4 @@ console.log(html(fixture));
 - [Angular: тестирование](../13-testing/overview.ru.md)
 - [Angular: динамические компоненты и DI](../17-dynamic-components-and-advanced-di/overview.ru.md)
 - [Angular: архитектура](../19-architecture/overview.ru.md)
+- Аналог в C#: [справочник DI, Options и Configuration](../../../csharp/modules/13a-di-options-configuration-catalog/overview.ru.md)

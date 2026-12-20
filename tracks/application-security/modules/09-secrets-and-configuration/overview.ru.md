@@ -72,3 +72,4 @@ API_KEY is not set
 - Подписи коммитов и цепочка поставок: [Git: 15 · Подписи и безопасность](../../../git/modules/15-signing-and-security/overview.ru.md)
 - [Идентификация · Аутентификация API и сервисов](../../../identity/modules/10-service-authentication/overview.ru.md)
 - [Безопасность инфраструктуры: управление секретами](../../../infrastructure-security/modules/04-secrets-management/overview.ru.md)
+- C#: [Справочник DI, Options и Configuration](../../../csharp/modules/13a-di-options-configuration-catalog/overview.ru.md)

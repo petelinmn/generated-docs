@@ -57,3 +57,4 @@ builder.Services.AddOptions<ShopOptions>().BindConfiguration("Shop").ValidateDat
 - Prerequisites: [DI, configuration and logging in C#](../../../csharp/modules/13-di-config-logging/overview.en.md), [01 · Hosting](../01-hosting/overview.en.md)
 - Patterns: [software design](../../../software-design/overview.en.md)
 - Next step: [08 · Error handling](../08-error-handling/overview.en.md)
+- C#: [DI, Options and Configuration catalog](../../../csharp/modules/13a-di-options-configuration-catalog/overview.en.md)

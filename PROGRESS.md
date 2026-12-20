@@ -31,6 +31,7 @@
 - [ ] 12b-files-and-streams
 - [ ] 12c-system-text-json
 - [ ] 13-di-config-logging
+- [ ] 13a-di-options-configuration-catalog
 - [ ] 14-aspnet-core-minimal-api
 - [ ] 15-ef-core
 - [ ] 16-testing-unit

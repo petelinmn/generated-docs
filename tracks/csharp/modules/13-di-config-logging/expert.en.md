@@ -187,6 +187,7 @@ No: you remain the owner. It disposes only what it created itself.
 - [10 · Async/await](../10-async-await/overview.en.md) — `IAsyncDisposable`, canceling background services.
 - [15 · EF Core](../15-ef-core/overview.en.md) — the `DbContext` lifetime.
 - [Python](../../../python/overview.en.md) — dependencies in FastAPI, `logging`.
+- Reference: [13a · DI, Options and Configuration catalog](../13a-di-options-configuration-catalog/overview.en.md) — every capability, validation, internals and cost
 
 ## Sources
 

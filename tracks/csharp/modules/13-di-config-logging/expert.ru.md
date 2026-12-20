@@ -187,6 +187,7 @@ Singleton держит Scoped-сервис (например, `DbContext`), а �
 - [10 · Async/await](../10-async-await/overview.ru.md) — `IAsyncDisposable`, отмена фоновых сервисов.
 - [15 · EF Core](../15-ef-core/overview.ru.md) — время жизни `DbContext`.
 - [Python](../../../python/overview.ru.md) — зависимости в FastAPI, `logging`.
+- Справочник: [13a · Справочник DI, Options и Configuration](../13a-di-options-configuration-catalog/overview.ru.md) — все возможности, проверки, устройство и стоимость
 
 ## Источники
 

@@ -167,6 +167,7 @@ await host.RunAsync();                                     // runs until Ctrl+C 
 - [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/overview.ru.md) — интерфейсы как контракты зависимостей.
 - [12 · Память и GC](../12-memory-and-gc/overview.ru.md) — `IDisposable` и освобождение сервисов.
 - [Python](../../../python/overview.ru.md) — внедрение зависимостей (FastAPI `Depends`), `logging`.
+- Справочник: [13a · Справочник DI, Options и Configuration](../13a-di-options-configuration-catalog/overview.ru.md) — все возможности, проверки, устройство и стоимость
 
 ## Источники
 

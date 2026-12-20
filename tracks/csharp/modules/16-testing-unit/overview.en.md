@@ -82,3 +82,4 @@ public class CalculatorTests
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
 - [Testing Blazor components](../../../blazor/modules/14-testing-bunit/overview.en.md)
 - [bUnit](../../../blazor/libraries/bunit/overview.en.md)
+- DI and settings: [13a · DI, Options and Configuration catalog](../13a-di-options-configuration-catalog/overview.en.md)

@@ -72,3 +72,4 @@ API_KEY is not set
 - Commit signing and the supply chain: [Git: 15 · Signing and security](../../../git/modules/15-signing-and-security/overview.en.md)
 - [Identity · API and service authentication](../../../identity/modules/10-service-authentication/overview.en.md)
 - [Infrastructure security: secrets management](../../../infrastructure-security/modules/04-secrets-management/overview.en.md)
+- C#: [DI, Options and Configuration catalog](../../../csharp/modules/13a-di-options-configuration-catalog/overview.en.md)

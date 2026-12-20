@@ -1045,3 +1045,33 @@ International Components for Unicode — библиотека, через кот
 <!-- match: `WhenAll`, `WhenAny`, `WhenEach`, `WaitAsync` -->
 
 Методы `Task`, которые ждут несколько задач: `WhenAll` — все, `WhenAny` — первую, `WhenEach` — по мере завершения; `WaitAsync` ограничивает ожидание одной задачи. [Подробнее](modules/10a-async-catalog/basics.ru.md)
+
+## Keyed-сервисы
+
+<!-- match: keyed-сервис, keyed-сервисы, keyed-сервисов, ключевые сервисы, `AddKeyedSingleton`, `FromKeyedServices` -->
+
+Несколько реализаций одного интерфейса под ключами: запрашиваются по ключу или атрибутом `[FromKeyedServices]`. [Подробнее](modules/13a-di-options-configuration-catalog/advanced.ru.md)
+
+## Провайдер конфигурации
+
+<!-- match: провайдер конфигурации, провайдера конфигурации, провайдеры конфигурации, провайдеров конфигурации, `ConfigurationProvider` -->
+
+Источник настроек (файл, окружение, командная строка, свой класс), который отдаёт пары «ключ — значение»; более поздний провайдер побеждает. [Подробнее](modules/13a-di-options-configuration-catalog/expert.ru.md)
+
+## IOptionsMonitor
+
+<!-- match: IOptionsMonitor, IOptionsSnapshot -->
+
+Интерфейсы для меняющихся настроек: `IOptionsSnapshot` пересчитывается в каждой области, `IOptionsMonitor` — singleton с уведомлениями об изменениях. [Подробнее](modules/13a-di-options-configuration-catalog/basics.ru.md)
+
+## ValidateOnStart
+
+<!-- match: ValidateOnStart -->
+
+Проверка настроек при запуске хоста: ошибка роняет приложение сразу, а не на первом запросе. [Подробнее](modules/13a-di-options-configuration-catalog/advanced.ru.md)
+
+## IChangeToken
+
+<!-- match: IChangeToken, `ChangeToken` -->
+
+Объект-сигнал «что-то изменилось»: им конфигурация и `IOptionsMonitor` сообщают о перезагрузке. [Подробнее](modules/13a-di-options-configuration-catalog/expert.ru.md)

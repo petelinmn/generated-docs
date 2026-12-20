@@ -62,6 +62,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [12b · Files and streams](modules/12b-files-and-streams/overview.en.md) — `File`, `Stream`, `StreamReader`, paths, safe writes, compression
 - [12c · System.Text.Json](modules/12c-system-text-json/overview.en.md) — options, strict contract, converters, polymorphism, source generation, streaming
 - [13 · DI, configuration, logging](modules/13-di-config-logging/overview.en.md) — Generic Host, DI container and lifetimes, Options pattern, `ILogger`
+- [13a · DI, Options and Configuration catalog](modules/13a-di-options-configuration-catalog/overview.en.md) — every capability of the container, configuration sources and the Options pattern; validation, internals and cost
 - [14 · ASP.NET Core: Minimal API](modules/14-aspnet-core-minimal-api/overview.en.md) — routing, middleware, validation, OpenAPI, error handling
 - [15 · EF Core](modules/15-ef-core/overview.en.md) — DbContext, LINQ → SQL, change tracking, the N+1 problem, concurrency and transactions, inheritance, migrations
 - [16 · Testing: unit tests](modules/16-testing-unit/overview.en.md) — xUnit, AAA, parameterized tests, mocks, coverage

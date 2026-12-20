@@ -57,3 +57,4 @@ builder.Services.AddOptions<ShopOptions>().BindConfiguration("Shop").ValidateDat
 - Пререквизиты: [DI, конфигурация и логирование в C#](../../../csharp/modules/13-di-config-logging/overview.ru.md), [01 · Хостинг](../01-hosting/overview.ru.md)
 - Паттерны: [проектирование ПО](../../../software-design/overview.ru.md)
 - Следующий шаг: [08 · Обработка ошибок](../08-error-handling/overview.ru.md)
+- C#: [Справочник DI, Options и Configuration](../../../csharp/modules/13a-di-options-configuration-catalog/overview.ru.md)

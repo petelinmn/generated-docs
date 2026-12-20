@@ -1045,3 +1045,33 @@ The interface of a reusable result source for `ValueTask`: one operation complet
 <!-- match: `WhenAll`, `WhenAny`, `WhenEach`, `WaitAsync` -->
 
 `Task` methods that wait for several tasks: `WhenAll` for all, `WhenAny` for the first, `WhenEach` as they complete; `WaitAsync` bounds the waiting for one task. [More](modules/10a-async-catalog/basics.en.md)
+
+## Keyed services
+
+<!-- match: keyed service, keyed services, `AddKeyedSingleton`, `FromKeyedServices` -->
+
+Several implementations of one interface under keys: requested by key or with the `[FromKeyedServices]` attribute. [More](modules/13a-di-options-configuration-catalog/advanced.en.md)
+
+## Configuration provider
+
+<!-- match: configuration provider, configuration providers, `ConfigurationProvider` -->
+
+A source of settings (a file, the environment, the command line, your own class) that yields key-value pairs; a later provider wins. [More](modules/13a-di-options-configuration-catalog/expert.en.md)
+
+## IOptionsMonitor
+
+<!-- match: IOptionsMonitor, IOptionsSnapshot -->
+
+Interfaces for changing settings: `IOptionsSnapshot` is recomputed in every scope, `IOptionsMonitor` is a singleton with change notifications. [More](modules/13a-di-options-configuration-catalog/basics.en.md)
+
+## ValidateOnStart
+
+<!-- match: ValidateOnStart -->
+
+Validating options when the host starts: an error brings the application down at once, not on the first request. [More](modules/13a-di-options-configuration-catalog/advanced.en.md)
+
+## IChangeToken
+
+<!-- match: IChangeToken, `ChangeToken` -->
+
+A "something changed" signal object: configuration and `IOptionsMonitor` use it to report a reload. [More](modules/13a-di-options-configuration-catalog/expert.en.md)

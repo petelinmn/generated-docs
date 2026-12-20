@@ -57,3 +57,4 @@ builder.Services.AddHostedService<CleanupService>();
 - Recipe: [background jobs](../../../csharp/recipes/background-jobs/overview.en.md)
 - Reliable queues: [RabbitMQ](../../../rabbitmq/overview.en.md), [Kafka](../../../kafka/overview.en.md)
 - Next step: [15 · Integration testing](../15-integration-testing/overview.en.md)
+- C#: [DI, Options and Configuration catalog](../../../csharp/modules/13a-di-options-configuration-catalog/overview.en.md)

@@ -83,3 +83,4 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 - [Проектирование и идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md)
 - [Проектирование и идиомы Rust](../../../rust/modules/20-design-and-idioms/overview.ru.md)
 - [Архитектура приложения на Blazor](../../../blazor/modules/20-architecture/overview.ru.md)
+- DI и настройки: [13a · Справочник DI, Options и Configuration](../13a-di-options-configuration-catalog/overview.ru.md)

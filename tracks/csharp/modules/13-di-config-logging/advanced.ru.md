@@ -174,6 +174,7 @@ partial class Worker(ILogger<Worker> logger)
 - [15 · EF Core](../15-ef-core/overview.ru.md) — `DbContext` как Scoped-сервис.
 - [14 · ASP.NET Core: Minimal API](../14-aspnet-core-minimal-api/overview.ru.md) — область = запрос.
 - [12 · Память и GC](../12-memory-and-gc/overview.ru.md) — освобождение сервисов контейнером.
+- Справочник: [13a · Справочник DI, Options и Configuration](../13a-di-options-configuration-catalog/overview.ru.md) — все возможности, проверки, устройство и стоимость
 
 ## Источники
 

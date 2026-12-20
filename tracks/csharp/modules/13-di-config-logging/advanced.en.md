@@ -174,6 +174,7 @@ Verified: code with the attribute compiles and works; the generator is part of t
 - [15 · EF Core](../15-ef-core/overview.en.md) — `DbContext` as a Scoped service.
 - [14 · ASP.NET Core: Minimal API](../14-aspnet-core-minimal-api/overview.en.md) — a scope = a request.
 - [12 · Memory and GC](../12-memory-and-gc/overview.en.md) — the container disposing services.
+- Reference: [13a · DI, Options and Configuration catalog](../13a-di-options-configuration-catalog/overview.en.md) — every capability, validation, internals and cost
 
 ## Sources
 
