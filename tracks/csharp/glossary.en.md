@@ -8,7 +8,7 @@ slug: csharp
 tags: [csharp, glossary]
 versions: ".NET 11"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-20
 ---
 
 # Glossary: C# / .NET
@@ -828,3 +828,57 @@ The ASP.NET Core library for real-time messaging, most often over WebSocket. [Mo
 <!-- match: cache stampede, stampede -->
 
 Many requests miss the same cache entry at once and all hit the source together. [More](recipes/caching/basics.en.md)
+
+## PriorityQueue
+
+<!-- match: PriorityQueue, priority queue, priority queues -->
+
+`PriorityQueue<TElement, TPriority>` is a queue from which the item with the smallest priority comes out first; inside it is a 4-ary heap in an array, and the order of equal priorities is not guaranteed. [More](modules/06a-collections-catalog/basics.en.md)
+
+## OrderedDictionary
+
+<!-- match: OrderedDictionary -->
+
+`OrderedDictionary<TKey, TValue>` (.NET 9) is a dictionary that remembers insertion order and gives access by position (`GetAt`); its indexer still looks up by key. [More](modules/06a-collections-catalog/basics.en.md)
+
+## Immutable collections
+
+<!-- match: ImmutableArray, ImmutableList, ImmutableDictionary, ImmutableHashSet, immutable collections, immutable collection -->
+
+Collections from `System.Collections.Immutable`: a "change" returns a new version and the old one stays the same; versions share common structure. [More](modules/06a-collections-catalog/basics.en.md)
+
+## Frozen collections
+
+<!-- match: FrozenDictionary, FrozenSet, frozen collections, frozen collection -->
+
+`FrozenDictionary` and `FrozenSet` (.NET 8) are read-only collections: at creation they analyse the keys and choose the implementation fastest for lookups. [More](modules/06a-collections-catalog/basics.en.md)
+
+## ConcurrentDictionary
+
+<!-- match: ConcurrentDictionary -->
+
+A thread-safe dictionary: reads take no locks, writes take one of several locks; the `GetOrAdd` factory may run more than once. [More](modules/06a-collections-catalog/advanced.en.md)
+
+## ObservableCollection
+
+<!-- match: ObservableCollection -->
+
+A list that reports every change with a `CollectionChanged` event; the basis of data binding in WPF, MAUI, Avalonia. [More](modules/06a-collections-catalog/basics.en.md)
+
+## CollectionsMarshal
+
+<!-- match: CollectionsMarshal -->
+
+A class with unsafe fast access to collection internals: a `Span<T>` over the array of a `List<T>`, a `ref` to a value in a dictionary. While you hold the span or the `ref`, the collection must not change. [More](modules/06a-collections-catalog/advanced.en.md)
+
+## Ring buffer
+
+<!-- match: ring buffer, ring buffers, circular buffer -->
+
+An array in which the start and end of a queue move in a circle: on reaching the end the index wraps to the start, and items are not shifted. That is how `Queue<T>` works. [More](modules/06a-collections-catalog/expert.en.md)
+
+## Amortized complexity
+
+<!-- match: amortized complexity, amortized -->
+
+The average cost of an operation over a long sequence: a single `List<T>.Add` costs O(n) when the array grows, but O(1) on average. [More](modules/06a-collections-catalog/advanced.en.md)

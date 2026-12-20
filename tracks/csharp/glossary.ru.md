@@ -8,7 +8,7 @@ slug: csharp
 tags: [csharp, glossary]
 versions: ".NET 11"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-20
 ---
 
 # Словарь терминов: C# / .NET
@@ -828,3 +828,57 @@ RPC поверх HTTP/2 с контрактами в Protocol Buffers. [Подр
 <!-- match: cache stampede, stampede -->
 
 Много запросов одновременно не находят запись в кэше и разом идут в источник. [Подробнее](recipes/caching/basics.ru.md)
+
+## PriorityQueue
+
+<!-- match: PriorityQueue, очередь с приоритетом, очереди с приоритетом, очередь с приоритетами -->
+
+`PriorityQueue<TElement, TPriority>` — очередь, из которой первым выходит элемент с наименьшим приоритетом; внутри — 4-арная куча в массиве, порядок равных приоритетов не гарантирован. [Подробнее](modules/06a-collections-catalog/basics.ru.md)
+
+## OrderedDictionary
+
+<!-- match: OrderedDictionary -->
+
+`OrderedDictionary<TKey, TValue>` (.NET 9) — словарь, который помнит порядок вставки и даёт доступ по позиции (`GetAt`); индексатор при этом ищет по ключу. [Подробнее](modules/06a-collections-catalog/basics.ru.md)
+
+## Неизменяемые коллекции
+
+<!-- match: ImmutableArray, ImmutableList, ImmutableDictionary, ImmutableHashSet, неизменяемые коллекции, неизменяемых коллекций, неизменяемая коллекция -->
+
+Коллекции из `System.Collections.Immutable`: «изменение» возвращает новую версию, старая не меняется; версии разделяют общую структуру. [Подробнее](modules/06a-collections-catalog/basics.ru.md)
+
+## Замороженные коллекции
+
+<!-- match: FrozenDictionary, FrozenSet, замороженные коллекции, замороженных коллекций, замороженная коллекция -->
+
+`FrozenDictionary` и `FrozenSet` (.NET 8) — коллекции только для чтения: при создании анализируют ключи и выбирают самую быструю для поиска реализацию. [Подробнее](modules/06a-collections-catalog/basics.ru.md)
+
+## ConcurrentDictionary
+
+<!-- match: ConcurrentDictionary -->
+
+Потокобезопасный словарь: чтение без блокировок, запись под одной из нескольких блокировок; фабрика `GetOrAdd` может вызваться несколько раз. [Подробнее](modules/06a-collections-catalog/advanced.ru.md)
+
+## ObservableCollection
+
+<!-- match: ObservableCollection -->
+
+Список, который сообщает о каждом изменении событием `CollectionChanged`; основа привязки данных в WPF, MAUI, Avalonia. [Подробнее](modules/06a-collections-catalog/basics.ru.md)
+
+## CollectionsMarshal
+
+<!-- match: CollectionsMarshal -->
+
+Класс с небезопасным быстрым доступом к внутренностям коллекций: `Span<T>` над массивом `List<T>`, `ref` на значение в словаре. Пока держите span или `ref`, коллекцию менять нельзя. [Подробнее](modules/06a-collections-catalog/advanced.ru.md)
+
+## Кольцевой буфер
+
+<!-- match: кольцевой буфер, кольцевого буфера, кольцевым буфером, ring buffer -->
+
+Массив, в котором начало и конец очереди движутся по кругу: при достижении конца индекс переходит в начало, элементы не сдвигаются. Так устроена `Queue<T>`. [Подробнее](modules/06a-collections-catalog/expert.ru.md)
+
+## Амортизированная сложность
+
+<!-- match: амортизированная сложность, амортизированно, амортизированная оценка, amortized -->
+
+Средняя стоимость операции на длинной последовательности: отдельный `List<T>.Add` при росте массива стоит O(n), но в среднем — O(1). [Подробнее](modules/06a-collections-catalog/advanced.ru.md)

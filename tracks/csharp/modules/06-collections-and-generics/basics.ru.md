@@ -179,6 +179,7 @@ Console.WriteLine(Max("a", "b"));       // b — T is inferred as string
 - Дальше: [продвинутая теория](advanced.ru.md) — ёмкость, правила изменения при обходе, ограничения, вариантность, неизменяемые коллекции
 - Структуры, записи, равенство (важно для ключей): [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/overview.ru.md)
 - Запросы к коллекциям: [07 · LINQ](../07-linq/overview.ru.md)
+- Все коллекции .NET — назначение, сценарии, устройство: [06a · Справочник коллекций .NET](../06a-collections-catalog/overview.ru.md)
 - Классы и наследование: [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — `list`, `dict`, `set`, `deque`, `heapq`, аннотации типов
 

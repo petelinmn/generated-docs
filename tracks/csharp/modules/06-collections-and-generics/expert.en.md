@@ -324,6 +324,7 @@ The compiler chooses the method by the target type: an array, `List<T>`, `Span<T
 - Before: [basics](basics.en.md), [advanced](advanced.en.md)
 - Equality, `IEquatable<T>`, boxing: [05 · Interfaces, structs, records](../05-interfaces-structs-records/expert.en.md)
 - Querying collections: [07 · LINQ](../07-linq/overview.en.md)
+- All .NET collections — purpose, scenarios, internals: [06a · .NET collections catalog](../06a-collections-catalog/overview.en.md)
 - Measuring allocations: [12 · Memory and GC](../12-memory-and-gc/advanced.en.md#measuring-allocations)
 - Thread-safe collections: [18 · Concurrency](../18-concurrency/advanced.en.md)
 

@@ -79,6 +79,7 @@ public sealed class LockCounter : ICounter
 - `Task`, `async`/`await`, отмена: [10 · Async/await](../10-async-await/overview.ru.md)
 - `ArrayPool`, `Pipelines`: [12a · Span и Memory](../12a-span-and-memory/overview.ru.md)
 - Пул потоков и производительность: [19 · Производительность](../19-performance/overview.ru.md)
+- Устройство `ConcurrentDictionary`, `ConcurrentQueue`, `ConcurrentBag` и неизменяемых коллекций: [06a · Справочник коллекций .NET](../06a-collections-catalog/expert.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — GIL, `threading` и `asyncio`
 - Рецепты и библиотеки: [Фоновые задачи](../../recipes/background-jobs/overview.ru.md)
 - [System design: согласованность и CAP](../../../system-design/modules/07-consistency-and-cap/overview.ru.md)

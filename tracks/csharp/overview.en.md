@@ -45,6 +45,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 - [04 · OOP: classes and objects](modules/04-oop-basics/overview.en.md) — encapsulation, properties, constructors, static, inheritance, polymorphism
 - [05 · Interfaces, structs, records](modules/05-interfaces-structs-records/overview.en.md) — interface vs abstract class, struct, record, object equality
 - [06 · Collections and generics](modules/06-collections-and-generics/overview.en.md) — `List<T>`, `Dictionary<TKey,TValue>`, `HashSet<T>`, generics, constraints, variance
+- [06a · .NET collections catalog](modules/06a-collections-catalog/overview.en.md) — every collection of the standard library: purpose, scenarios, internals
 - [07 · LINQ](modules/07-linq/overview.en.md) — query and method syntax, deferred execution, `IEnumerable<T>` vs `IQueryable<T>`
 - [08 · Exceptions](modules/08-exceptions/overview.en.md) — try/catch/finally, hierarchy, custom exceptions, `when` filters, best practices
 - [09 · Delegates, events, lambdas](modules/09-delegates-events-lambdas/overview.en.md) — `Func`/`Action`, closures, events

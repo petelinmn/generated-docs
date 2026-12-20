@@ -182,6 +182,7 @@ For a public API `IReadOnlyList<T>` is usually enough. Immutability is needed wh
 - Next: [expert](expert.en.md) — the internals of `List` and `Dictionary`, generics at run time, reference, interview questions
 - Equality, `GetHashCode`, boxing: [05 · Interfaces, structs, records](../05-interfaces-structs-records/advanced.en.md)
 - Querying collections: [07 · LINQ](../07-linq/overview.en.md)
+- All .NET collections — purpose, scenarios, internals: [06a · .NET collections catalog](../06a-collections-catalog/overview.en.md)
 - Collections for multithreaded code: [18 · Concurrency](../18-concurrency/advanced.en.md)
 - The same in other tracks: [Python](../../../python/overview.en.md)
 

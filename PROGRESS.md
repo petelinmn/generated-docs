@@ -14,6 +14,7 @@
 - [ ] 04-oop-basics
 - [ ] 05-interfaces-structs-records
 - [ ] 06-collections-and-generics
+- [ ] 06a-collections-catalog
 - [ ] 07-linq
 - [ ] 08-exceptions
 - [ ] 09-delegates-events-lambdas

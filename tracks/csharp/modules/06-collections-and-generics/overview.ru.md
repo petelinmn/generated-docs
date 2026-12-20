@@ -70,6 +70,7 @@ Console.WriteLine(Max(3, 7));            // 7
 
 - Пререквизиты: [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/overview.ru.md), [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md)
 - Дальше: [07 · LINQ](../07-linq/overview.ru.md)
+- Все коллекции .NET — назначение, сценарии, устройство: [06a · Справочник коллекций .NET](../06a-collections-catalog/overview.ru.md)
 - Измерение выделений: [12 · Память и GC](../12-memory-and-gc/overview.ru.md)
 - Потокобезопасные коллекции: [18 · Многопоточность](../18-concurrency/overview.ru.md)
 - Выражения коллекций `[..]`: [11 · Современный C#](../11-modern-csharp/overview.ru.md)

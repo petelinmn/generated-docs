@@ -324,6 +324,7 @@ updated: 2026-11-22
 - Раньше: [базовая теория](basics.ru.md), [продвинутая теория](advanced.ru.md)
 - Равенство, `IEquatable<T>`, упаковка: [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/expert.ru.md)
 - Запросы к коллекциям: [07 · LINQ](../07-linq/overview.ru.md)
+- Все коллекции .NET — назначение, сценарии, устройство: [06a · Справочник коллекций .NET](../06a-collections-catalog/overview.ru.md)
 - Измерение выделений: [12 · Память и GC](../12-memory-and-gc/advanced.ru.md#измерение-выделений-памяти)
 - Потокобезопасные коллекции: [18 · Многопоточность](../18-concurrency/advanced.ru.md)
 

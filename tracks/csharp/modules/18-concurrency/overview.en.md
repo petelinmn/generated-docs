@@ -79,6 +79,7 @@ Four threads calling `Increment()` a million times each give exactly `4000000`.
 - `Task`, `async`/`await`, cancellation: [10 · Async/await](../10-async-await/overview.en.md)
 - `ArrayPool`, `Pipelines`: [12a · Span and Memory](../12a-span-and-memory/overview.en.md)
 - The thread pool and performance: [19 · Performance](../19-performance/overview.en.md)
+- How `ConcurrentDictionary`, `ConcurrentQueue`, `ConcurrentBag` and immutable collections work: [06a · .NET collections catalog](../06a-collections-catalog/expert.en.md)
 - The same idea in other tracks: [Python](../../../python/overview.en.md) — the GIL, `threading` and `asyncio`
 - Recipes and libraries: [Background jobs](../../recipes/background-jobs/overview.en.md)
 - [System design: consistency and CAP](../../../system-design/modules/07-consistency-and-cap/overview.en.md)

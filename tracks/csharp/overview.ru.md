@@ -45,6 +45,7 @@ C# — статически типизированный объектно-ори
 - [04 · ООП: классы и объекты](modules/04-oop-basics/overview.ru.md) — инкапсуляция, свойства, конструкторы, static, наследование, полиморфизм
 - [05 · Интерфейсы, структуры, записи](modules/05-interfaces-structs-records/overview.ru.md) — interface и abstract class, struct, record, равенство объектов
 - [06 · Коллекции и обобщения](modules/06-collections-and-generics/overview.ru.md) — `List<T>`, `Dictionary<TKey,TValue>`, `HashSet<T>`, generics, ограничения, вариантность
+- [06a · Справочник коллекций .NET](modules/06a-collections-catalog/overview.ru.md) — все коллекции стандартной библиотеки: назначение, сценарии, внутреннее устройство
 - [07 · LINQ](modules/07-linq/overview.ru.md) — синтаксис запросов и методов, отложенное выполнение, `IEnumerable<T>` и `IQueryable<T>`
 - [08 · Исключения](modules/08-exceptions/overview.ru.md) — try/catch/finally, иерархия, свои исключения, фильтры `when`, best practices
 - [09 · Делегаты, события, лямбды](modules/09-delegates-events-lambdas/overview.ru.md) — `Func`/`Action`, замыкания, события

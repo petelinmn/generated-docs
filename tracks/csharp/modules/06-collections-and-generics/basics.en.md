@@ -179,6 +179,7 @@ Console.WriteLine(Max("a", "b"));       // b — T is inferred as string
 - Next: [advanced](advanced.en.md) — capacity, rules for modification during iteration, constraints, variance, immutable collections
 - Structs, records, equality (important for keys): [05 · Interfaces, structs, records](../05-interfaces-structs-records/overview.en.md)
 - Querying collections: [07 · LINQ](../07-linq/overview.en.md)
+- All .NET collections — purpose, scenarios, internals: [06a · .NET collections catalog](../06a-collections-catalog/overview.en.md)
 - Classes and inheritance: [04 · OOP: classes and objects](../04-oop-basics/overview.en.md)
 - The same in other tracks: [Python](../../../python/overview.en.md) — `list`, `dict`, `set`, `deque`, `heapq`, type hints
 

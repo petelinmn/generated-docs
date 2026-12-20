@@ -182,6 +182,7 @@ Action<string> asx = ao;                             // Action<in T>: contravari
 - Дальше: [экспертная теория](expert.ru.md) — устройство `List` и `Dictionary`, обобщения в runtime, справочник, вопросы с собеседований
 - Равенство, `GetHashCode`, упаковка: [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/advanced.ru.md)
 - Запросы к коллекциям: [07 · LINQ](../07-linq/overview.ru.md)
+- Все коллекции .NET — назначение, сценарии, устройство: [06a · Справочник коллекций .NET](../06a-collections-catalog/overview.ru.md)
 - Коллекции для многопоточного кода: [18 · Многопоточность](../18-concurrency/advanced.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md)
 
