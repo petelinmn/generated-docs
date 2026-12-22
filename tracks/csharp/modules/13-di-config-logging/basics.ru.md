@@ -8,8 +8,8 @@ slug: 13-di-config-logging
 part: 2
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # DI, конфигурация, логирование: базовая теория

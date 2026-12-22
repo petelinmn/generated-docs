@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [linq, query-syntax, method-syntax, deferred-execution, iterators, yield, expression-trees, iqueryable, group-join, closures]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # LINQ

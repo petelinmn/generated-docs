@@ -8,8 +8,8 @@ slug: 19-performance
 part: 3
 tags: [performance, jit, tiered-compilation, native-aot, simd, gc-modes, microbenchmark-pitfalls, interview-questions]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Производительность: экспертная теория
@@ -26,7 +26,27 @@ updated: 2026-11-22
 
 Следствия для измерений: первые вызовы метода медленнее установившихся; поэтому бенчмарки прогревают код, а `Stopwatch` вокруг одного вызова ничего не доказывает. Режимы **ReadyToRun** (предкомпилированный код, быстрее старт, затем перекомпиляция горячих методов) и **Native AOT** (полностью предкомпилированный исполняемый файл) убирают часть расходов старта.
 
-> ⚠️ Проверить: конкретные пороги перехода между ступенями и настройки (`TieredCompilation`, `TieredPGO`, `TC_QuickJitForLoops`) зависят от версии runtime; сверьтесь с документацией «Configuring tiered compilation» для .NET 11, прежде чем использовать числа.
+Ступени наблюдались через `EventListener` на событиях JIT провайдера `Microsoft-Windows-DotNETRuntime` (ключевое слово `0x10`): событие `MethodLoadVerbose` несёт ступень в битах 7–9 поля `MethodFlags`. Метод `Hot` вызвали один раз, затем после паузы 29 раз, 1 раз и ещё 30 раз:
+
+```text
+default (TieredPGO on):  Hot: Tier0 → after 30 counted calls Tier0 instrumented → after 30 more Tier1
+DOTNET_TieredPGO=0:      Hot: Tier0 → after 30 counted calls Tier1
+a method with a loop:    Loop: Tier0 → Tier1 OSR during the same call
+AggressiveOptimization:  Aggressive: Optimized at once, no tiers
+```
+
+Вызовы считаются только после задержки подсчёта: самый первый вызов, сделанный, пока runtime ещё JIT-компилировал новые методы, не засчитался. Так же проверены настройки:
+
+| Настройка | Переменная окружения | Свойство MSBuild → `runtimeconfig.json` | По умолчанию | Проверенный эффект |
+|---|---|---|---|---|
+| ступенчатая компиляция | `DOTNET_TieredCompilation` | `TieredCompilation` → `System.Runtime.TieredCompilation` | вкл. | `0`: каждый метод сразу Optimized |
+| быстрый JIT (Tier0) | `DOTNET_TC_QuickJit` | `TieredCompilationQuickJit` → `System.Runtime.TieredCompilation.QuickJit` | вкл. | `0`: сразу Optimized |
+| быстрый JIT для методов с циклами | `DOTNET_TC_QuickJitForLoops` | `TieredCompilationQuickJitForLoops` → `System.Runtime.TieredCompilation.QuickJitForLoops` | вкл. (с OSR) | `0`: метод с циклом сразу Optimized, без OSR |
+| динамический PGO | `DOTNET_TieredPGO` | `TieredPGO` → `System.Runtime.TieredPGO` | вкл. | `0`: нет инструментированной ступени |
+| порог вызовов | `DOTNET_TC_CallCountThreshold` | — | 30 | `5`: переход на следующую ступень после 5 вызовов |
+| для одного метода | — | `[MethodImpl(MethodImplOptions.AggressiveOptimization)]` | — | сразу Optimized |
+
+Свойства MSBuild проверены по сгенерированному `runtimeconfig.json`; пороги — детали реализации runtime и могут меняться между версиями.
 
 ## Native AOT
 
@@ -58,7 +78,7 @@ static int SumVec(int[] a)
 | Non-concurrent | без фонового GC; меньше накладных расходов |
 | `GCSettings.LatencyMode` / `GC.TryStartNoGCRegion` | временные ограничения на сборки в критических участках |
 
-Режим задают в `runtimeconfig.json` (`System.GC.Server`, `System.GC.Concurrent`) или переменными окружения. Подробно о поколениях и режимах — в [12 · Память и GC](../12-memory-and-gc/expert.ru.md).
+Режим задают в `runtimeconfig.json` (`System.GC.Server`, `System.GC.Concurrent`), свойствами MSBuild `ServerGarbageCollection` и `ConcurrentGarbageCollection` (проверено: `<ServerGarbageCollection>true</ServerGarbageCollection>` записал `"System.GC.Server": true`, и `GCSettings.IsServerGC` стал `True`) или переменными окружения. Подробно о поколениях и режимах — в [12 · Память и GC](../12-memory-and-gc/expert.ru.md).
 
 ## Ловушки микробенчмарков
 
@@ -76,11 +96,12 @@ static int SumVec(int[] a)
 |---|---|
 | Микробенчмарки | BenchmarkDotNet (`[Benchmark]`, `[MemoryDiagnoser]`, `[Params]`) |
 | Выделения | `GC.GetAllocatedBytesForCurrentThread`, `GC.GetTotalAllocatedBytes`, `MemoryDiagnoser` |
-| Сборки | `GC.CollectionCount(n)` (проверено: 22 сборки gen0 на 200 тыс. выделений по 1 КБ) |
+| Сборки | `GC.CollectionCount(n)` (проверено: от 16 до 22 сборок gen0 на 200 тыс. выделений по 1 КБ в разных запусках — число зависит от машины) |
 | Буферы | `ArrayPool<T>`, `stackalloc`, `Span<T>`, `MemoryPool<T>` |
 | Векторизация | `Vector<T>`, `Vector128/256/512`, `SearchValues` |
 | Старт и размер | ReadyToRun, trimming, Native AOT |
 | Диагностика | `dotnet-counters`, `dotnet-trace`, `dotnet-dump`, PerfView |
+| Настройки JIT | `TieredCompilation`, `TieredPGO`, `TieredCompilationQuickJit`, `TieredCompilationQuickJitForLoops`, `[MethodImpl(AggressiveOptimization)]` |
 | Настройка GC | `System.GC.Server`, `System.GC.Concurrent`, `GCSettings` |
 
 ## Подвохи
@@ -100,6 +121,18 @@ static int SumVec(int[] a)
 **7. `params object[]`.** Каждый вызов с аргументами — выделение массива и упаковка (120 байт на три числа); `params ReadOnlySpan<T>` — 0 (проверено).
 
 **8. Пул без возврата.** `ArrayPool` быстр, пока вы возвращаете буферы; забытый `Return` превращает его в обычное выделение.
+
+**9. Пустые счётчики у file-based app.** `dotnet run app.cs` по умолчанию собирает с `PublishAot=true`, и в его `runtimeconfig.json` стоит `"System.Diagnostics.Tracing.EventSource.IsSupported": false`. `dotnet-counters collect` для такого процесса записал CSV из одной строки заголовка; после `#:property PublishAot=false` — 30 метрик `System.Runtime` (проверено).
+
+## Чек-лист code review
+
+- Оптимизация сопровождается замером: профилем или результатом BenchmarkDotNet в Release с `[MemoryDiagnoser]`, до и после.
+- Бенчмарк возвращает результат, берёт данные из полей или `[GlobalSetup]` и покрывает реалистичные размеры (`[Params]`).
+- Горячие пути не выделяют память без нужды: нет захватывающих лямбд, упаковки, `params object[]`, LINQ и склейки строк в циклах.
+- Арендованные буферы возвращаются в `finally`, не используются после `Return`, и от них не ждут обнулённости и точного размера.
+- `stackalloc` — только для малых ограниченных размеров.
+- На серверных путях нет блокирующих ожиданий (`.Result`, `.Wait()`).
+- У низкоуровневого кода (`Vector<T>`, `Unsafe`, ручные циклы) есть тест на корректность и бенчмарк, доказывающий выигрыш.
 
 ## Компромиссы и альтернативы
 
@@ -134,7 +167,7 @@ static int SumVec(int[] a)
 
 <details><summary>4. Что такое давление на GC и как его снизить?</summary>
 
-Большое число выделений вызывает частые сборки (проверено: 22 сборки gen0 на 200 тыс. выделений по 1 КБ). Снижают: пулы, `Span`/`stackalloc`, структуры, отказ от упаковки и лишних строк/LINQ в горячем пути.
+Большое число выделений вызывает частые сборки (проверено: от 16 до 22 сборок gen0 на 200 тыс. выделений по 1 КБ в разных запусках — число зависит от машины). Снижают: пулы, `Span`/`stackalloc`, структуры, отказ от упаковки и лишних строк/LINQ в горячем пути.
 
 </details>
 

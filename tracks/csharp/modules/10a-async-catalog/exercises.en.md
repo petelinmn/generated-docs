@@ -8,8 +8,8 @@ slug: 10a-async-catalog
 part: 2
 tags: [async-await, time-provider, task-combinators, async-streams, channels, cancellation-token]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: .NET async catalog

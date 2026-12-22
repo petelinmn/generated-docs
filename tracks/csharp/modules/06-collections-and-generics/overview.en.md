@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [collections, generics, list, dictionary, hashset, queue, stack, array, ienumerable, collection-expressions, type-parameters]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Collections and generics

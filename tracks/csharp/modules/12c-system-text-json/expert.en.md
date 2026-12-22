@@ -9,7 +9,7 @@ part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-22
 ---
 
 # System.Text.Json: expert
@@ -93,6 +93,16 @@ There are `Serialize`/`Deserialize` overloads for strings and streams; `Serializ
 | `PreferredObjectCreationHandling` | `Replace` | replace or populate existing objects |
 | `Encoder` | escaping | what to escape |
 | `TypeInfoResolver` | reflection | source of metadata |
+| `DictionaryKeyPolicy` | none | naming of dictionary keys (`CamelCase` turned `MyKey` into `myKey`) |
+| `IgnoreReadOnlyProperties` | `false` | skip get-only properties when writing |
+| `UnknownTypeHandling` | `JsonElement` | what `object` becomes when reading |
+| `AllowDuplicateProperties` | `true` | `false` — a repeated property is a `JsonException` |
+| `RespectNullableAnnotations` | `false` | `true` — `null` for a non-nullable `string` is a `JsonException` |
+| `RespectRequiredConstructorParameters` | `false` | `true` — a missing constructor parameter is an error |
+| `IndentSize`, `IndentCharacter`, `NewLine` | 2, space, the system line ending | the look of `WriteIndented` output |
+| `DefaultBufferSize` | 16384 | the buffer for stream (de)serialization |
+
+The defaults were read through reflection from `new JsonSerializerOptions()` on .NET 11. There are ready-made instances: `JsonSerializerOptions.Web` (camelCase, case-insensitive reading, numbers from strings) and `JsonSerializerOptions.Strict` (`UnmappedMemberHandling.Disallow`, `RespectNullableAnnotations`, `RespectRequiredConstructorParameters`, `AllowDuplicateProperties = false`); both differ from the defaults only in these properties (verified by comparing all writable properties).
 
 | .NET type | In JSON |
 |---|---|
@@ -121,7 +131,7 @@ JsonSerializer.Deserialize<OrderStatus>("42");                 // (OrderStatus)4
 JsonSerializer.Serialize(double.NaN);                          // ArgumentException
 ```
 
-A numeric enum value is not checked for existence: use `Enum.IsDefined`. Comments, trailing commas and nesting deeper than 64 raise `JsonException`. Verified by [ReferenceFactsTests](code/Tests/Tests.cs).
+Duplicates are rejected only with `AllowDuplicateProperties = false` or `JsonSerializerOptions.Strict` (`JsonException`, verified). A numeric enum value is not checked for existence: use `Enum.IsDefined`. Comments, trailing commas and nesting deeper than 64 raise `JsonException`. Verified by [ReferenceFactsTests](code/Tests/Tests.cs).
 
 ## Callbacks
 
@@ -263,6 +273,16 @@ public static class References
 [Ex07_Other.cs](code/Examples/Ex07_Other.cs)
 
 It does not work for value types or immutable types. The receiver must understand such JSON, so it usually does not suit a public API.
+
+## Code review checklist
+
+- A new `JsonSerializerOptions` is created on every call: metadata is cached per options instance, so keep one static instance (or use `JsonSerializerOptions.Web`).
+- Case and naming do not match the other side (no `PropertyNameCaseInsensitive`/naming policy), so the object silently stays empty.
+- Input from outside is read without `RespectNullableAnnotations`/`[JsonRequired]`/`Strict` where missing or `null` fields must be errors; numeric enum values are not checked.
+- A `JsonDocument` without `using`, or a `JsonElement` used after the document is disposed (`Clone()` is needed).
+- Reflection-based serialization in a trimmed or Native AOT app instead of a `JsonSerializerContext`.
+- Domain or EF entities serialized directly (cycles, internal fields, passwords) instead of DTOs.
+- `UnsafeRelaxedJsonEscaping` for output that ends up in HTML.
 
 ## Trade-offs and alternatives
 

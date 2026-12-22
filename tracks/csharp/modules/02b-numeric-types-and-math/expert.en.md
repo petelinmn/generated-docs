@@ -8,8 +8,8 @@ slug: 02b-numeric-types-and-math
 part: 1
 tags: [ieee-754, decimal, simd, tensor-primitives, performance, generic-math, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET numbers and math reference: expert
@@ -55,6 +55,52 @@ The size is 16 bytes; there is no hardware support, everything is computed in so
 ### `BigInteger`
 
 An immutable struct: small values fit into the struct itself (adding `12345 + 12345` allocated nothing), large ones are kept in an array, and every operation creates a new array (multiplying two 1000-digit numbers takes 856 bytes).
+
+### Formatting `double`
+
+Since .NET Core 3.0, `ToString()`, `"G"` and `"R"` give the **shortest** string that parses back into the same number. The output does not hide the error: it shows exactly what is stored.
+
+```csharp
+var inv = CultureInfo.InvariantCulture;
+Console.WriteLine((0.1 + 0.2).ToString(inv));       // 0.30000000000000004
+Console.WriteLine(0.1.ToString("G17", inv));        // 0.10000000000000001
+Console.WriteLine(123456789f.ToString(inv));        // 123456790
+```
+
+`"G17"` prints 17 significant digits — what the old runtimes needed for a round trip. `float` holds about 7 significant digits, so `123456789f` is stored as `123456792` and printed as the shortest equivalent `123456790`.
+
+### `NaN` and negative zero
+
+| Expression | Result |
+|---|---|
+| `double.NaN == double.NaN` | `False` |
+| `double.NaN.Equals(double.NaN)` | `True` |
+| `double.NaN.CompareTo(0.0)` | `-1`: for sorting `NaN` is less than everything |
+| `Array.Sort([3, NaN, -1, -∞])` | `NaN, -∞, -1, 3` |
+| `-0.0 == 0.0` | `True` |
+| `double.IsNegative(-0.0)` | `True` |
+| `1 / -0.0` | `-∞` |
+| `(-0.0).ToString()` | `-0` |
+
+`==` follows IEEE 754, while `Equals` and `CompareTo` follow the contracts of `Dictionary` and sorting: otherwise a `NaN` key could never be found again. That is why LINQ `Min` returns `NaN` and `Max` ignores it.
+
+### Floating point to integer
+
+An unchecked cast from `double` or `float` to an integer **saturates**: values below the range give `MinValue`, above it `MaxValue`, `NaN` gives `0`.
+
+| `x` | `(int)x` | `(long)x` |
+|---|---|---|
+| `NaN` | 0 | 0 |
+| `1e20` | 2147483647 | 9223372036854775807 |
+| `-1e20` | -2147483648 | -9223372036854775808 |
+| `3.9` / `-3.9` | 3 / -3 | 3 / -3 |
+| `+∞` | 2147483647 | 9223372036854775807 |
+
+This behavior became guaranteed in .NET 9 on x86 and x64 (before that, out-of-range values gave `int.MinValue` and odd results for `uint`). In .NET 11 it extends to `sbyte`, `byte`, `short`, `ushort` and `char` on CoreCLR and Native AOT, but not on Mono: `(byte)300.7` is `255`, `(short)1e9` is `32767`. The `double.ConvertToIntegerNative<T>` methods are faster but guarantee nothing outside the range.
+
+### `Random`
+
+`new Random()` and `Random.Shared` use the xoshiro algorithm, while `new Random(seed)` keeps the legacy algorithm so that old sequences stay the same: the private implementation was `XoshiroImpl` and `CompatSeedImpl` respectively (seen with reflection on .NET 11.0.1). Within one runtime version, the same seed gives the same sequence: `new Random(42).Next(100)` returned `66` twice. The documentation does not promise the same sequence across .NET versions, so do not store generated data as "reproducible by seed" for years. `Random.Shared` is thread-safe, an ordinary instance is not.
 
 ## SIMD
 
@@ -128,8 +174,26 @@ Conclusions: `decimal` is several times slower than `double` (use it where decim
 | Trigonometry | `Sin`, `Cos`, `Tan`, `Atan2`, hyperbolic, `SinCos` |
 | Integer | `DivRem`, `BigMul` |
 | Precision | `FusedMultiplyAdd`, `BitIncrement`, `BitDecrement`, `IEEERemainder`, `ReciprocalEstimate` |
+| Sign and exponent | `CopySign(3.0, -0.0)` = `-3`, `ScaleB(1.5, 3)` = `12`, `MaxMagnitude(-5, 3)` = `-5`, `MinMagnitude(-5, 3)` = `3` |
+| Inverse trigonometry | `Asin`, `Acos`, `Atan`, `Asinh`, `Acosh`, `Atanh` |
+| Classification (`double.`) | `IsNaN`, `IsFinite`, `IsInfinity`, `IsNegative`, `IsNormal`, `IsSubnormal` (`double.Epsilon` is subnormal), `IsInteger` |
 
 `double.RootN`, `double.Hypot`, `int.IsOddInteger` are methods from the generic math interfaces.
+
+### `BitOperations` and integer methods
+
+| Call | Result |
+|---|---|
+| `BitOperations.PopCount(255u)` | 8 |
+| `BitOperations.LeadingZeroCount(1u)` | 31 |
+| `BitOperations.TrailingZeroCount(8u)` | 3 |
+| `BitOperations.Log2(1000u)` | 9 |
+| `BitOperations.RotateLeft(0x80000001u, 1)` | 3 |
+| `BitOperations.IsPow2(64)` | True |
+| `BitOperations.RoundUpToPowerOf2(100u)` | 128 |
+| `-8 >> 1` / `-8 >>> 1` (C# 11) | -4 / 2147483644 |
+
+The same operations are available as static methods of the types themselves through generic math: `int.PopCount(7)` = 3, `int.Log2(1000)` = 9, `int.IsPow2(64)`, `int.RotateLeft(1, 33)` = 2.
 
 ### `System.Numerics` interfaces
 
@@ -140,16 +204,39 @@ Conclusions: `decimal` is several times slower than `double` (use it where decim
 | `IFloatingPoint<T>`, `IFloatingPointIeee754<T>` | rounding, `NaN`, `Infinity`, `Epsilon` |
 | `IAdditionOperators<,,>` and other operator interfaces | a minimal constraint for your own types |
 | `IParsable<T>`, `ISpanParsable<T>`, `IUtf8SpanParsable<T>` | parsing |
+| `INumberBase<T>` | the base of all numbers, including `Complex`: `Zero`, `One`, `IsNaN`, `Abs`, `CreateChecked` |
+| `IMinMaxValue<T>` | `MinValue`, `MaxValue` |
+| `ISignedNumber<T>`, `IUnsignedNumber<T>` | `NegativeOne`; marking unsigned types |
+| `IShiftOperators<,,>`, `IBitwiseOperators<,,>` | `<<`, `>>`, `>>>`, `&`, `\|`, `^`, `~` |
+| `IExponentialFunctions<T>`, `ILogarithmicFunctions<T>`, `IPowerFunctions<T>`, `IRootFunctions<T>`, `ITrigonometricFunctions<T>`, `IHyperbolicFunctions<T>` | `Math` functions as static members: `T.Sqrt(x)`, `T.Sin(x)` |
+
+`double` implements 29 interfaces of `System.Numerics` (checked with reflection); `int` adds `IBinaryInteger<T>` and `IShiftOperators` to the common ones and has no floating-point and function interfaces.
 
 ### Conversion modes
 
 | Way | Out-of-range value |
 |---|---|
 | `(T)x` from an integer, `unchecked` | drops the high bits |
-| `(T)x` from floating point, `unchecked` | saturates, `NaN` → 0 |
+| `(T)x` from floating point, `unchecked` | saturates, `NaN` → 0 (.NET 9+ for `int`/`long`, .NET 11 also for small types; see [above](#floating-point-to-integer)) |
 | `checked((T)x)`, `CreateChecked`, `Convert.ToXxx` | `OverflowException` |
 | `CreateSaturating` | range boundaries |
 | `CreateTruncating` | drops bits |
+
+### Types and versions
+
+| Type or feature | Since |
+|---|---|
+| `Complex`, `BigInteger` | .NET Framework 4 |
+| `Half` (16 bits, maximum `65504`) | .NET 5 |
+| `nint`, `nuint` | C# 9; since C# 11 aliases of `IntPtr`/`UIntPtr` |
+| `NFloat` (`float` or `double` by process bitness, for interop) | .NET 6 |
+| `Int128`, `UInt128`, generic math (`INumber<T>`) | .NET 7 |
+| `>>>`, `checked` user-defined operators, static abstract interface members | C# 11 |
+| `Vector512`, `TensorPrimitives` | .NET 8 |
+| saturating floating point → `int`/`long` on x86/x64 | .NET 9 |
+| saturation for `byte`, `short`, `char` | .NET 11 |
+
+`System.Numerics.BFloat16` (a 16-bit format of machine learning) is present in `System.Private.CoreLib` of .NET 11.
 
 ## Gotchas
 
@@ -181,6 +268,16 @@ For `double` you get `1`, because `1.005` is stored as a slightly smaller number
 ### The shift count is masked
 
 `1 << 33` equals `2`, not `0`: only the low 5 bits of the count are used (6 for `long`).
+
+### A constant cast is not a run-time cast
+
+```csharp
+double big = 300.7;
+Console.WriteLine(unchecked((byte)big));     // 255: the runtime saturates
+Console.WriteLine(unchecked((byte)300.7));   // 0: the compiler folded the constant
+```
+
+An expression made of constants is computed by the compiler, and for out-of-range values its result differs from the runtime's. A test with literals checks something other than the production code with variables.
 
 ## Code review checklist
 
@@ -297,7 +394,7 @@ A half is rounded to the nearest even number: `2.5` → `2`, `3.5` → `4`. It i
 <details>
 <summary>9. What does `(byte)300` return?</summary>
 
-`44` (the high bits are dropped) in `unchecked`; an exception in `checked`. And `(byte)300.7` from a `double` saturates to `255`.
+`44` (the high bits are dropped) in `unchecked`; an exception in `checked`. And `(byte)x` for a `double x = 300.7` saturates to `255` on .NET 11, while the constant `unchecked((byte)300.7)` is folded by the compiler to `0`.
 
 </details>
 
@@ -348,3 +445,7 @@ Accumulate in a `double`, use compensated summation (Kahan, Neumaier) or sort by
 - [SIMD-accelerated types](https://learn.microsoft.com/dotnet/standard/simd)
 - [TensorPrimitives class](https://learn.microsoft.com/dotnet/api/system.numerics.tensors.tensorprimitives)
 - [Math class](https://learn.microsoft.com/dotnet/api/system.math)
+- [Floating point-to-integer conversions are saturating (.NET 9)](https://learn.microsoft.com/dotnet/core/compatibility/jit/9.0/fp-to-integer)
+- [Standard numeric format strings: round-trip](https://learn.microsoft.com/dotnet/standard/base-types/standard-numeric-format-strings#round-trip-format-specifier-r)
+- [BitOperations class](https://learn.microsoft.com/dotnet/api/system.numerics.bitoperations)
+- [Generic math](https://learn.microsoft.com/dotnet/standard/generics/math)

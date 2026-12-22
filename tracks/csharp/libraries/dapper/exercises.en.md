@@ -7,8 +7,8 @@ doc: exercises
 slug: dapper
 part: 2
 tags: [dapper, sql, multi-mapping, transactions]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Dapper

@@ -8,8 +8,8 @@ slug: 02b-numeric-types-and-math
 part: 1
 tags: [ieee-754, decimal, simd, tensor-primitives, performance, generic-math, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник чисел и математики .NET: экспертная теория
@@ -55,6 +55,52 @@ public static (int Scale, bool Negative, int Size) Bits()
 ### `BigInteger`
 
 Неизменяемая структура: маленькие значения помещаются в саму структуру (сложение `12345 + 12345` не выделило память), большие хранятся в массиве, и каждая операция создаёт новый массив (умножение двух чисел по 1000 цифр — 856 байт).
+
+### Форматирование `double`
+
+С .NET Core 3.0 `ToString()`, `"G"` и `"R"` дают **кратчайшую** строку, которая разбирается обратно в то же число. Вывод не прячет погрешность: он показывает ровно то, что хранится.
+
+```csharp
+var inv = CultureInfo.InvariantCulture;
+Console.WriteLine((0.1 + 0.2).ToString(inv));       // 0.30000000000000004
+Console.WriteLine(0.1.ToString("G17", inv));        // 0.10000000000000001
+Console.WriteLine(123456789f.ToString(inv));        // 123456790
+```
+
+`"G17"` печатает 17 значащих цифр — столько требовали старые среды для обратного преобразования. `float` хранит около 7 значащих цифр, поэтому `123456789f` хранится как `123456792` и печатается кратчайшим эквивалентом `123456790`.
+
+### `NaN` и отрицательный ноль
+
+| Выражение | Результат |
+|---|---|
+| `double.NaN == double.NaN` | `False` |
+| `double.NaN.Equals(double.NaN)` | `True` |
+| `double.NaN.CompareTo(0.0)` | `-1`: при сортировке `NaN` меньше всех |
+| `Array.Sort([3, NaN, -1, -∞])` | `NaN, -∞, -1, 3` |
+| `-0.0 == 0.0` | `True` |
+| `double.IsNegative(-0.0)` | `True` |
+| `1 / -0.0` | `-∞` |
+| `(-0.0).ToString()` | `-0` |
+
+`==` следует IEEE 754, а `Equals` и `CompareTo` — контрактам `Dictionary` и сортировки: иначе ключ `NaN` нельзя было бы найти. Поэтому LINQ `Min` возвращает `NaN`, а `Max` его пропускает.
+
+### Вещественное в целое
+
+Непроверяемое приведение `double` или `float` к целому **насыщается**: значения ниже диапазона дают `MinValue`, выше — `MaxValue`, `NaN` даёт `0`.
+
+| `x` | `(int)x` | `(long)x` |
+|---|---|---|
+| `NaN` | 0 | 0 |
+| `1e20` | 2147483647 | 9223372036854775807 |
+| `-1e20` | -2147483648 | -9223372036854775808 |
+| `3.9` / `-3.9` | 3 / -3 | 3 / -3 |
+| `+∞` | 2147483647 | 9223372036854775807 |
+
+Такое поведение гарантировано с .NET 9 на x86 и x64 (раньше значения вне диапазона давали `int.MinValue` и странные результаты для `uint`). В .NET 11 оно распространено на `sbyte`, `byte`, `short`, `ushort` и `char` в CoreCLR и Native AOT, но не в Mono: `(byte)300.7` — это `255`, `(short)1e9` — `32767`. Методы `double.ConvertToIntegerNative<T>` быстрее, но вне диапазона ничего не гарантируют.
+
+### `Random`
+
+`new Random()` и `Random.Shared` используют алгоритм xoshiro, а `new Random(seed)` сохраняет прежний алгоритм, чтобы старые последовательности не менялись: внутренняя реализация — соответственно `XoshiroImpl` и `CompatSeedImpl` (видно рефлексией на .NET 11.0.1). В пределах одной версии среды одно зерно даёт одну последовательность: `new Random(42).Next(100)` дважды вернул `66`. Одинаковую последовательность между версиями .NET документация не обещает, поэтому не храните данные годами как «воспроизводимые по зерну». `Random.Shared` потокобезопасен, обычный экземпляр — нет.
 
 ## SIMD
 
@@ -128,8 +174,26 @@ public static (float[] Sum, float Total, float Dot, float Max) Tensor()
 | Тригонометрия | `Sin`, `Cos`, `Tan`, `Atan2`, гиперболические, `SinCos` |
 | Целочисленное | `DivRem`, `BigMul` |
 | Точность | `FusedMultiplyAdd`, `BitIncrement`, `BitDecrement`, `IEEERemainder`, `ReciprocalEstimate` |
+| Знак и порядок | `CopySign(3.0, -0.0)` = `-3`, `ScaleB(1.5, 3)` = `12`, `MaxMagnitude(-5, 3)` = `-5`, `MinMagnitude(-5, 3)` = `3` |
+| Обратная тригонометрия | `Asin`, `Acos`, `Atan`, `Asinh`, `Acosh`, `Atanh` |
+| Классификация (`double.`) | `IsNaN`, `IsFinite`, `IsInfinity`, `IsNegative`, `IsNormal`, `IsSubnormal` (`double.Epsilon` — субнормальное), `IsInteger` |
 
 `double.RootN`, `double.Hypot`, `int.IsOddInteger` — методы из интерфейсов обобщённой математики.
+
+### `BitOperations` и методы целых
+
+| Вызов | Результат |
+|---|---|
+| `BitOperations.PopCount(255u)` | 8 |
+| `BitOperations.LeadingZeroCount(1u)` | 31 |
+| `BitOperations.TrailingZeroCount(8u)` | 3 |
+| `BitOperations.Log2(1000u)` | 9 |
+| `BitOperations.RotateLeft(0x80000001u, 1)` | 3 |
+| `BitOperations.IsPow2(64)` | True |
+| `BitOperations.RoundUpToPowerOf2(100u)` | 128 |
+| `-8 >> 1` / `-8 >>> 1` (C# 11) | -4 / 2147483644 |
+
+Те же операции есть статическими методами самих типов через обобщённую математику: `int.PopCount(7)` = 3, `int.Log2(1000)` = 9, `int.IsPow2(64)`, `int.RotateLeft(1, 33)` = 2.
 
 ### Интерфейсы `System.Numerics`
 
@@ -140,16 +204,39 @@ public static (float[] Sum, float Total, float Dot, float Max) Tensor()
 | `IFloatingPoint<T>`, `IFloatingPointIeee754<T>` | округление, `NaN`, `Infinity`, `Epsilon` |
 | `IAdditionOperators<,,>` и другие операторные | минимальное ограничение для своих типов |
 | `IParsable<T>`, `ISpanParsable<T>`, `IUtf8SpanParsable<T>` | разбор |
+| `INumberBase<T>` | основа всех чисел, включая `Complex`: `Zero`, `One`, `IsNaN`, `Abs`, `CreateChecked` |
+| `IMinMaxValue<T>` | `MinValue`, `MaxValue` |
+| `ISignedNumber<T>`, `IUnsignedNumber<T>` | `NegativeOne`; пометка беззнаковых типов |
+| `IShiftOperators<,,>`, `IBitwiseOperators<,,>` | `<<`, `>>`, `>>>`, `&`, `\|`, `^`, `~` |
+| `IExponentialFunctions<T>`, `ILogarithmicFunctions<T>`, `IPowerFunctions<T>`, `IRootFunctions<T>`, `ITrigonometricFunctions<T>`, `IHyperbolicFunctions<T>` | функции `Math` статическими членами: `T.Sqrt(x)`, `T.Sin(x)` |
+
+`double` реализует 29 интерфейсов `System.Numerics` (проверено рефлексией); `int` добавляет к общим `IBinaryInteger<T>` и `IShiftOperators`, а вещественных интерфейсов и интерфейсов функций у него нет.
 
 ### Режимы преобразования
 
 | Способ | Значение вне диапазона |
 |---|---|
 | `(T)x` из целого, `unchecked` | отбрасывает старшие биты |
-| `(T)x` из вещественного, `unchecked` | насыщает, `NaN` → 0 |
+| `(T)x` из вещественного, `unchecked` | насыщает, `NaN` → 0 (.NET 9+ для `int`/`long`, .NET 11 и для малых типов; см. [выше](#вещественное-в-целое)) |
 | `checked((T)x)`, `CreateChecked`, `Convert.ToXxx` | `OverflowException` |
 | `CreateSaturating` | границы диапазона |
 | `CreateTruncating` | отбрасывает биты |
+
+### Типы и версии
+
+| Тип или возможность | С версии |
+|---|---|
+| `Complex`, `BigInteger` | .NET Framework 4 |
+| `Half` (16 бит, максимум `65504`) | .NET 5 |
+| `nint`, `nuint` | C# 9; с C# 11 — псевдонимы `IntPtr`/`UIntPtr` |
+| `NFloat` (`float` или `double` по разрядности процесса, для interop) | .NET 6 |
+| `Int128`, `UInt128`, обобщённая математика (`INumber<T>`) | .NET 7 |
+| `>>>`, `checked`-операторы своих типов, статические абстрактные члены интерфейсов | C# 11 |
+| `Vector512`, `TensorPrimitives` | .NET 8 |
+| насыщение вещественного → `int`/`long` на x86/x64 | .NET 9 |
+| насыщение для `byte`, `short`, `char` | .NET 11 |
+
+`System.Numerics.BFloat16` (16-битный формат машинного обучения) есть в `System.Private.CoreLib` .NET 11.
 
 ## Подвохи
 
@@ -181,6 +268,16 @@ Console.WriteLine((int)(1.15 * 100));   // 114
 ### Количество сдвига маскируется
 
 `1 << 33` равно `2`, а не `0`: берутся только младшие 5 бит количества (6 для `long`).
+
+### Приведение константы — не приведение во время выполнения
+
+```csharp
+double big = 300.7;
+Console.WriteLine(unchecked((byte)big));     // 255: the runtime saturates
+Console.WriteLine(unchecked((byte)300.7));   // 0: the compiler folded the constant
+```
+
+Выражение из констант вычисляет компилятор, и для значений вне диапазона его результат отличается от результата среды. Тест на литералах проверяет не то, что делает рабочий код с переменными.
 
 ## Чек-лист code review
 
@@ -297,7 +394,7 @@ static class Invoice
 <details>
 <summary>9. Что вернёт `(byte)300`?</summary>
 
-`44` (отбрасываются старшие биты) в `unchecked`; в `checked` — исключение. А `(byte)300.7` из `double` насыщается до `255`.
+`44` (отбрасываются старшие биты) в `unchecked`; в `checked` — исключение. А `(byte)x` для `double x = 300.7` в .NET 11 насыщается до `255`, тогда как константу `unchecked((byte)300.7)` компилятор сворачивает в `0`.
 
 </details>
 
@@ -348,3 +445,7 @@ static class Invoice
 - [SIMD-accelerated types](https://learn.microsoft.com/dotnet/standard/simd)
 - [TensorPrimitives class](https://learn.microsoft.com/dotnet/api/system.numerics.tensors.tensorprimitives)
 - [Math class](https://learn.microsoft.com/dotnet/api/system.math)
+- [Floating point-to-integer conversions are saturating (.NET 9)](https://learn.microsoft.com/dotnet/core/compatibility/jit/9.0/fp-to-integer)
+- [Standard numeric format strings: round-trip](https://learn.microsoft.com/dotnet/standard/base-types/standard-numeric-format-strings#round-trip-format-specifier-r)
+- [BitOperations class](https://learn.microsoft.com/dotnet/api/system.numerics.bitoperations)
+- [Generic math](https://learn.microsoft.com/dotnet/standard/generics/math)

@@ -6,10 +6,10 @@ kind: module
 doc: expert
 slug: 21-architecture
 part: 3
-tags: [bounded-context, anti-corruption-layer, outbox-pattern, modular-monolith, microservices, event-sourcing, conways-law, interview-questions]
+tags: [bounded-context, context-map, anti-corruption-layer, outbox-pattern, inbox-pattern, saga, architecture-tests, modular-monolith, microservices, event-sourcing, conways-law, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Архитектура приложений: экспертная теория
@@ -28,6 +28,16 @@ updated: 2026-11-22
 - **Карта контекстов (context map)** описывает отношения контекстов: общее ядро, «заказчик–поставщик», подчинение, **слой защиты от повреждений** (anti-corruption layer, ACL) — прослойка, которая переводит чужую модель в вашу, чтобы устаревшая или внешняя система не загрязняла домен.
 - **Поддомены:** ядро (конкурентное преимущество — вкладываем лучшие силы), вспомогательные и универсальные (аутентификация, платежи — берём готовое).
 
+| Отношение на карте контекстов | Смысл |
+|---|---|
+| Партнёрство (partnership) | две команды вместе добиваются успеха или проваливаются и планируют изменения совместно |
+| Общее ядро (shared kernel) | небольшая общая часть модели, меняется только по договорённости |
+| Заказчик–поставщик (customer–supplier) | потребности нижестоящего контекста входят в планы вышестоящего |
+| Конформист (conformist) | нижестоящий контекст берёт модель вышестоящего как есть |
+| Предохранительный слой (anti-corruption layer) | нижестоящий контекст переводит чужую модель в свою |
+| Открытый сервис + опубликованный язык (open host service, published language) | вышестоящий контекст публикует документированный протокол для всех потребителей |
+| Раздельные пути (separate ways) | без интеграции: дублирование дешевле связанности |
+
 Контекст обычно соответствует модулю монолита или сервису, и границы кода должны совпадать с границами модели.
 
 ## События и согласованность
@@ -37,6 +47,57 @@ updated: 2026-11-22
 **Согласованность в конечном счёте (eventual consistency):** между агрегатами и сервисами данные согласуются не мгновенно, а через события; пользовательский интерфейс и бизнес-правила должны с этим жить. Распределённые транзакции (2PC) обычно избегают; для длинных сценариев используют **саги** (цепочки локальных транзакций с компенсациями).
 
 **Event sourcing** хранит не текущее состояние, а последовательность событий, из которой оно восстанавливается; даёт аудит и «машину времени», но усложняет запросы и миграцию схем событий. Применяется выборочно, не по умолчанию.
+
+## Outbox и Inbox в EF Core
+
+Перехватчик `SaveChanges` превращает накопленные агрегатами события в строки таблицы `Outbox`, поэтому данные и события записывает один `SaveChanges` — одна транзакция ([EF Core: перехватчики](../../../entity-framework-core/modules/16-interceptors-and-auditing/overview.ru.md)):
+
+```csharp
+// Turns aggregate events into outbox rows inside the same SaveChanges (and so the same transaction).
+public sealed class OutboxInterceptor : SaveChangesInterceptor
+{
+    public override ValueTask<InterceptionResult<int>> SavingChangesAsync(DbContextEventData e, InterceptionResult<int> result, CancellationToken ct = default)
+    {
+        var db = e.Context!;
+        foreach (var order in db.ChangeTracker.Entries<Order>().Select(x => x.Entity).ToList())
+        {
+            foreach (var ev in order.Events)
+                db.Set<OutboxMessage>().Add(new OutboxMessage { Type = ev.GetType().Name, Payload = JsonSerializer.Serialize(ev, ev.GetType()) });
+            order.ClearEvents();
+        }
+        return base.SavingChangesAsync(e, result, ct);
+    }
+}
+
+public sealed class OutboxMessage { public Guid Id { get; set; } = Guid.CreateVersion7(); public string Type { get; set; } = ""; public string Payload { get; set; } = ""; public DateTimeOffset? ProcessedAt { get; set; } }
+public sealed class InboxMessage { public Guid MessageId { get; set; } }   // the key is the message id
+
+// in OnModelCreating: a strongly typed id is stored as its Guid
+b.Entity<Order>().Property(x => x.Id).HasConversion(id => id.Value, v => new OrderId(v));
+b.Entity<Order>().Ignore(x => x.Events);
+b.Entity<InboxMessage>().HasKey(x => x.MessageId);
+```
+
+Проверено на SQLite (EF Core 11.0.0):
+
+- после `Place()` и одного `SaveChangesAsync` в базе оказалось `orders=1 outbox=1 type=OrderPlaced`;
+- `SaveChanges`, добавлявший новый заказ и дубликат существующего ключа, упал с `DbUpdateException`, и не появились ни новый заказ, ни его строка outbox (`orders=1 outbox=1`);
+- ретранслятор, который «отправил» сообщение и упал до отметки `ProcessedAt`, при следующем запуске отправил его снова: `deliveries=2 distinct=1` — это и есть «минимум один раз»;
+- потребитель, который сначала вставляет id сообщения в таблицу `Inbox` с этим id в качестве ключа, обработал сообщение один раз: вторая вставка упала с `DbUpdateException` (`duplicate ignored`, `handled=1`). В реальном коде побочный эффект и строка inbox пишутся одной транзакцией;
+- строго типизированный `OrderId` с `HasConversion` хранится как `Guid` и работает в запросах (`Where(x => x.Id == id)` нашёл заказ).
+
+Готовые реализации: транзакционный outbox в [MassTransit](../../libraries/masstransit/overview.ru.md) и других шинах сообщений; тот же шаблон на PostgreSQL — в [рецепте outbox](../../../postgresql/recipes/outbox/overview.ru.md).
+
+## Саги: хореография и оркестрация
+
+| | Хореография | Оркестрация |
+|---|---|---|
+| Кто управляет | каждый сервис реагирует на события и публикует свои | координатор (конечный автомат) шлёт команды и ждёт ответов |
+| Связанность | низкая, но сценарий размазан по сервисам | сценарий в одном месте, координатор знает всех участников |
+| Подходит | 2–3 шага | длинные сценарии с ветвлениями, тайм-аутами и компенсациями |
+| В .NET | обработчики событий | конечные автоматы MassTransit, durable workflows |
+
+Компенсация — не откат, а новое бизнес-действие («вернуть платёж»), и она тоже должна быть идемпотентной. Подробнее: [распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md).
 
 ## Монолит, модульный монолит, микросервисы
 
@@ -54,6 +115,33 @@ updated: 2026-11-22
 - **Медиатор скрывает поток управления:** вызов `SendAsync` не показывает, какой код выполнится; поиск обработчика через `MakeGenericType` и `dynamic` стоит времени и тянет зависимость (в проверенном решении `dynamic` добавил в `Application` ссылку на `Microsoft.CSharp`, и архитектурный тест её обнаружил). Если команд мало, прямой вызов сервиса проще; если много — используйте готовую библиотеку или генератор ([20 · Рефлексия и генераторы кода](../20-reflection-and-source-generators/overview.ru.md)).
 - **Валидация:** формальная (формат входа) — на границе; бизнес-инварианты — в домене; не дублируйте одно и то же правило в трёх слоях без необходимости.
 
+## Архитектурные тесты с NetArchTest
+
+Проверки ссылок сборок ([продвинутая теория](advanced.ru.md#архитектурные-тесты)) видят только сборки. NetArchTest.Rules (1.3.2) проверяет зависимости и соглашения типов:
+
+```csharp
+[Fact]
+public void Domain_DoesNotDependOnOuterLayers()
+{
+    var result = Types.InAssembly(typeof(Domain.Order).Assembly)
+        .ShouldNot().HaveDependencyOnAny("Application", "Infrastructure", "Microsoft.EntityFrameworkCore")
+        .GetResult();
+    Assert.True(result.IsSuccessful);
+}
+
+[Fact]
+public void Handlers_AreSealed_AndNamedHandler()
+{
+    var result = Types.InAssembly(typeof(Application.Mediator).Assembly)
+        .That().ImplementInterface(typeof(Application.IRequestHandler<,>))
+        .Should().BeSealed().And().HaveNameEndingWith("Handler")
+        .GetResult();
+    Assert.True(result.IsSuccessful, string.Join(", ", result.FailingTypeNames ?? []));
+}
+```
+
+Проверено: оба теста проходят на учебном решении, а правило «`Infrastructure` не зависит от `Application`», применённое к сборке инфраструктуры, не выполняется, и `FailingTypeNames` содержит `Infrastructure.InMemoryOrderRepository`. ArchUnitNET — альтернатива с более богатым языком правил.
+
 ## Справочник
 
 | Понятие | Кратко |
@@ -66,7 +154,11 @@ updated: 2026-11-22
 | Saga | цепочка локальных транзакций с компенсацией |
 | Bounded context | граница значения терминов |
 | ACL | слой перевода между моделями |
-| Modular monolith | модули с жёсткими границами в одном развёртывании |
+| Модульный монолит | модули с жёсткими границами в одном развёртывании |
+| Inbox / идемпотентный потребитель | id обработанного сообщения хранится с уникальным ключом |
+| Строго типизированный ID | `readonly record struct OrderId(Guid Value)` + `HasConversion` |
+| Карта контекстов | партнёрство, общее ядро, заказчик–поставщик, конформист, ACL, открытый сервис, раздельные пути |
+| Архитектурные тесты | ссылки сборок, NetArchTest, ArchUnitNET |
 
 ## Подвохи
 
@@ -86,6 +178,12 @@ updated: 2026-11-22
 
 **8. Микросервисы слишком рано.** Распределённая сложность до появления потребности.
 
+**9. Публикация сразу после `SaveChanges` — не outbox.** Если процесс упадёт между сохранением и отправкой, событие потеряется; опыт выше показывает и вторую половину: ретранслятор, упавший после отправки, повторяет сообщение (`deliveries=2 distinct=1`), и потребитель без inbox обработает его дважды.
+
+**10. Доменное и интеграционное событие — один класс.** Внутренний тип становится публичным контрактом: переименование свойства ломает другие сервисы. Отображайте доменные события в отдельные версионируемые интеграционные.
+
+**11. `dynamic` в слое приложения.** Тянет в ссылки `Microsoft.CSharp` (проверено: `Application` ссылается на `Microsoft.CSharp` рядом с `Domain`) и переносит ошибки на время выполнения.
+
 ## Компромиссы и альтернативы
 
 | Подход | Когда уместен |
@@ -96,6 +194,17 @@ updated: 2026-11-22
 | Vertical slices | много независимых сценариев, команда любит фичи целиком |
 | DDD (тактика) | сложные правила предметной области |
 | Микросервисы | независимые команды и нагрузка, зрелая платформа |
+
+## Чек-лист code review
+
+- Направлены ли зависимости внутрь: ссылается ли `Domain` только на платформу, принадлежат ли порты потребителю?
+- Находятся ли инварианты внутри агрегата (закрытые сеттеры, методы с проверками), а не в `if` обработчиков и контроллеров?
+- Ссылаются ли на другие агрегаты по идентификатору, меняет ли одна транзакция один агрегат?
+- Публикуются ли события через outbox в той же транзакции, идемпотентны ли потребители (inbox или естественный ключ)?
+- Отделены ли интеграционные события как версионируемые контракты от доменных типов?
+- Даёт ли репозиторий доменные методы (`FindAsync(OrderId)`), а не `IQueryable<T>`?
+- Оправдана ли сложность: нет ли у CRUD-сценария слоёв, CQRS и медиатора только потому, что «так принято»?
+- Охраняют ли границы архитектурные тесты в CI?
 
 ## Вопросы с собеседований
 
@@ -165,9 +274,27 @@ Outbox: записать событие в ту же транзакцию, а о
 
 </details>
 
-<details><summary>12. Вопрос с подвохом: ссылка `Domain` → `Microsoft.CSharp` появилась без изменения кода домена. Откуда?</summary>
+<details><summary>12. Вопрос с подвохом: у сборки `Application` появилась ссылка на `Microsoft.CSharp`, хотя пакет никто не добавлял. Откуда?</summary>
 
-Из-за `dynamic` в проекте (в нашем решении — в `Application`): компилятор добавляет зависимость. Архитектурный тест нашёл её; `dynamic` заменяют генератором или явным кодом.
+Из-за `dynamic` в `Mediator`: компилятор добавляет зависимость (проверено: `Application` ссылается на `Domain`, `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.CSharp` и платформу). Архитектурный тест нашёл её; `dynamic` заменяют генератором или явным кодом.
+
+</details>
+
+<details><summary>13. Чем Inbox отличается от Outbox?</summary>
+
+Outbox — на стороне отправителя: событие сохраняется той же транзакцией, что и данные, и отправляется минимум один раз. Inbox — на стороне получателя: id обработанного сообщения хранится с уникальным ключом, поэтому повторная доставка распознаётся и пропускается (проверено: вторая вставка дала `DbUpdateException`).
+
+</details>
+
+<details><summary>14. Хореография или оркестрация саги?</summary>
+
+Хореография (сервисы реагируют на события друг друга) подходит для коротких сценариев и даёт низкую связанность, но процесс размазан по сервисам. Оркестрация (координатор — конечный автомат) держит длинный сценарий с тайм-аутами и компенсациями в одном месте. Компенсации — новые идемпотентные бизнес-действия, а не откаты.
+
+</details>
+
+<details><summary>15. Вопрос с подвохом: мешает ли строго типизированный `OrderId` EF Core?</summary>
+
+Нет: конвертер значений `HasConversion(id => id.Value, v => new OrderId(v))` хранит его как `Guid`, и LINQ-запросы со сравнением работают (проверено). Выигрыш: компилятор не даст передать `CustomerId` туда, где ждут `OrderId`.
 
 </details>
 
@@ -178,6 +305,10 @@ Outbox: записать событие в ту же транзакцию, а о
 - [18 · Многопоточность](../18-concurrency/overview.ru.md) — конкурентность агрегатов.
 - [15 · EF Core](../15-ef-core/overview.ru.md) — конкурентность и транзакции.
 - [Kubernetes](../../../kubernetes/overview.ru.md) — развёртывание микросервисов.
+- [Проектирование ПО · DDD](../../../software-design/modules/11-domain-driven-design/overview.ru.md) и [архитектурные шаблоны](../../../software-design/modules/10-architectural-patterns/overview.ru.md) — те же идеи вне языка.
+- [System design · распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md) и [event sourcing и CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.ru.md).
+- [EF Core · шаблоны и архитектура](../../../entity-framework-core/modules/17-patterns-and-architecture/overview.ru.md) — репозитории, единица работы, спецификации.
+- [MassTransit](../../libraries/masstransit/overview.ru.md) — саги и транзакционный outbox.
 
 ## Источники
 
@@ -185,3 +316,6 @@ Outbox: записать событие в ту же транзакцию, а о
 - [Паттерн Outbox](https://learn.microsoft.com/azure/architecture/best-practices/transactional-outbox-cosmos)
 - [Saga](https://learn.microsoft.com/azure/architecture/patterns/saga)
 - [Anti-corruption layer](https://learn.microsoft.com/azure/architecture/patterns/anti-corruption-layer)
+- [Доменные события: проектирование и реализация](https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-events-design-implementation)
+- [Перехватчики EF Core](https://learn.microsoft.com/ef/core/logging-events-diagnostics/interceptors)
+- [NetArchTest](https://github.com/BenMorris/NetArchTest)

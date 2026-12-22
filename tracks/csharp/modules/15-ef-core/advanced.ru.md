@@ -8,8 +8,8 @@ slug: 15-ef-core
 part: 2
 tags: [ef-core, n-plus-one, eager-loading, lazy-loading, split-query, no-tracking, optimistic-concurrency, transactions, query-filters, raw-sql, sql-injection]
 versions: "EF Core 11.0, .NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # EF Core: продвинутая теория

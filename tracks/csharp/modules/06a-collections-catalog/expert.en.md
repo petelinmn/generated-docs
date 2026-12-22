@@ -8,8 +8,8 @@ slug: 06a-collections-catalog
 part: 1
 tags: [collections, hash-table, red-black-tree, binary-heap, ring-buffer, immutable-collections, frozen-collections, concurrent-collections, collections-marshal]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET collections catalog: expert
@@ -64,7 +64,7 @@ flowchart LR
 
 **Protection against hash attacks.** `string.GetHashCode()` is randomized: the value changes from run to run (in our two runs the hash of `"abc"` was `1552369725` and `-20873691`). But for a dictionary with string keys and the default comparer .NET substitutes the internal `NonRandomizedStringEqualityComparer` (the `Misc` test): it is faster because the hash is not randomized. The public `Comparer` property still returns the ordinary comparer.
 
-> ⚠️ Verify: according to the runtime source, on a long collision chain (a threshold of about 100) the dictionary switches to a randomized comparer and rebuilds the table. The switch was not reproduced in our experiment.
+When the collision chain gets long, the dictionary switches to a randomized comparer and rebuilds the table with new hashes. Verified: we picked through reflection keys whose non-randomized hashes fall into one bucket; with 101 such keys the internal comparer was still `NonRandomizedStringEqualityComparer+OrdinalComparer`, and after the 102nd key (more than 100 steps along the chain) it became `RandomizedStringEqualityComparer+OrdinalComparer`. The public `Comparer` did not change.
 
 ### `OrderedDictionary<TKey, TValue>`
 
@@ -616,7 +616,7 @@ It gives a `Span<T>` over the inner array of a `List<T>`: enumeration and change
 - [`Dictionary<TKey,TValue>` source (dotnet/runtime)](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/Dictionary.cs)
 - [`PriorityQueue<TElement,TPriority>` source](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Collections/src/System/Collections/Generic/PriorityQueue.cs)
 - [`ConcurrentDictionary<TKey,TValue>` source](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Collections.Concurrent/src/System/Collections/Concurrent/ConcurrentDictionary.cs)
-- [System.Collections.Frozen source](https://github.com/dotnet/runtime/tree/main/src/libraries/System.Collections.Immutable/src/System/Collections/Frozen)
+- [`FrozenDictionary<TKey,TValue>`](https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2)
 - [Collections and data structures](https://learn.microsoft.com/dotnet/standard/collections/)
 - [Immutable collections](https://learn.microsoft.com/dotnet/api/system.collections.immutable)
 - [Collection expressions](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/collection-expressions)

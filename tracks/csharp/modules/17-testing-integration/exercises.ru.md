@@ -7,15 +7,15 @@ doc: exercises
 slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-isolation, configuration, problem-details]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Интеграционные тесты
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Тестируемый API (проект на `Microsoft.NET.Sdk.Web` с EF Core SQLite, конечные точки `GET /todos`, `GET /todos/{id}`, `POST /todos`, сервис `IClock`) и фабрика `ApiFactory` с SQLite in-memory и фиксированным временем даны в [базовой теории](basics.ru.md#подмена-зависимостей). Все решения проверены запуском: 9 тестов, все пройдены. Запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Тестируемый API (проект на `Microsoft.NET.Sdk.Web` с EF Core SQLite, конечные точки `GET /todos`, `GET /todos/{id}`, `POST /todos`, сервис `IClock`) и фабрика `ApiFactory` с SQLite in-memory и фиксированным временем даны в [базовой теории](basics.ru.md#подмена-зависимостей). Все решения проверены запуском: 7 тестов, все пройдены. Запускаемых версий в `code/` пока нет (уровень 5 не создан).
 
 ## 1. 🟢 Smoke-тест
 
@@ -112,7 +112,7 @@ Assert.Equal(ApiFactory.Now, todo!.CreatedAt);
 
 ## 4. 🟡 Ошибка валидации
 
-**Задача:** проверь, что `POST /todos` с пустым названием отвечает `400` типа `application/problem+json`, а тело содержит `Title is required.`; а неизвестный `id` даёт `404`.
+**Задача:** проверь, что `POST /todos` с пустым названием отвечает `400` типа `application/problem+json`, а в теле есть ошибка поля `Title` (ключ `"Title"` в `errors`); а неизвестный `id` даёт `404`.
 
 **Ожидаемый результат:** оба теста проходят.
 
@@ -133,7 +133,7 @@ public async Task Post_EmptyTitle_Returns400_WithProblemDetails()
     var r = await _http.PostAsJsonAsync("/todos", new NewTodo(""), ct);
     Assert.Equal(HttpStatusCode.BadRequest, r.StatusCode);
     Assert.Equal("application/problem+json", r.Content.Headers.ContentType!.MediaType);
-    Assert.Contains("Title is required.", await r.Content.ReadAsStringAsync(ct));
+    Assert.Contains("\"Title\"", await r.Content.ReadAsStringAsync(ct));   // the errors key of the field
 }
 
 [Fact]

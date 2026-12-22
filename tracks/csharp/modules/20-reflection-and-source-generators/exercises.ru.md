@@ -7,8 +7,8 @@ doc: exercises
 slug: 20-reflection-and-source-generators
 part: 3
 tags: [reflection, attributes, expression-trees, plugins, source-generators]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Рефлексия и генераторы кода
@@ -137,7 +137,7 @@ public static class Mapper
 }
 ```
 
-Проверено: оба метода скопировали `Name` и `Age`; выделения — `64 B` и `0 B`. В Native AOT `Compile()` недоступен — там нужен генератор.
+Проверено: оба метода скопировали `Name` и `Age`; выделения — `64 B` и `0 B`. В Native AOT `Compile()` только интерпретирует дерево (медленно) — там нужен генератор.
 
 </details>
 

@@ -8,8 +8,8 @@ slug: 02b-numeric-types-and-math
 part: 1
 tags: [floating-point, integer-overflow, decimal, biginteger, generic-math, bit-manipulation, parsing]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник чисел и математики .NET: продвинутая теория
@@ -39,7 +39,7 @@ public static (int Huge, int NaN, uint Negative, byte Fraction, byte Truncated) 
 }
 ```
 
-Результат: `(2147483647, 0, 0, 255, 44)`. Вещественное → целое **насыщается** (берётся граница диапазона, `NaN` превращается в `0`), а целое → целое отбрасывает старшие биты: `(byte)300` — это `44`. В `checked` оба случая бросают `OverflowException`.
+Результат: `(2147483647, 0, 0, 255, 44)`. Вещественное → целое **насыщается** (берётся граница диапазона, `NaN` превращается в `0`), а целое → целое отбрасывает старшие биты: `(byte)300` — это `44`. В `checked` оба случая бросают `OverflowException`. Насыщение гарантировано с .NET 9 (x86/x64, `int`/`long`), для `byte`, `short` и `char` — с .NET 11 ([подробнее](expert.ru.md#вещественное-в-целое)).
 
 В обобщённом коде то же самое называется явно:
 

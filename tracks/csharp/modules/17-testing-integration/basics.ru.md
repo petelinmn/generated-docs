@@ -8,8 +8,8 @@ slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-server, xunit, http-client]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Интеграционные тесты: базовая теория
@@ -28,13 +28,13 @@ Unit-тесты проверяют отдельные классы и не ло�
 
 Пакет `Microsoft.AspNetCore.Mvc.Testing` содержит `WebApplicationFactory<TEntryPoint>`: она **запускает ваше приложение внутри теста** на in-memory-сервере (`TestServer`) — без сети и занятых портов — и выдаёт `HttpClient` для обращений к нему. Проверено: `CreateClient()` даёт клиент с адресом `http://localhost/`, сервер — `TestServer`, окружение — `Development`.
 
-Для приложения с top-level statements у класса `Program` нужно открыть тип тестам, добавив в проект API:
+Для приложения с top-level statements компилятор генерирует класс `Program` как `internal`. С .NET 10 генератор исходного кода Web SDK сам добавляет `public partial class Program`, поэтому `WebApplicationFactory<Program>` видит тип без дополнительного кода (проверено на .NET 11: тестовый проект собрался без объявления, `typeof(Program).IsPublic` — `True`). В .NET 8 и 9 объявление добавляют в проект API сами:
 
 ```csharp
 public partial class Program { }
 ```
 
-(Без этого `Program` внутренний, и `WebApplicationFactory<Program>` его не видит.) Тестовый проект — обычный проект xUnit v3 ([16 · Unit-тесты](../16-testing-unit/overview.ru.md)) с ссылкой на проект API и пакетом `Microsoft.AspNetCore.Mvc.Testing`.
+(В .NET 8–9 без него `Program` остаётся внутренним, и `WebApplicationFactory<Program>` его не видит; в .NET 10+ явное объявление избыточно, и анализатор предлагает его удалить.) Тестовый проект — обычный проект xUnit v3 ([16 · Unit-тесты](../16-testing-unit/overview.ru.md)) с ссылкой на проект API и пакетом `Microsoft.AspNetCore.Mvc.Testing`.
 
 ## Первый тест
 
@@ -88,6 +88,7 @@ public class ApiFactory : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>                      // using Microsoft.AspNetCore.TestHost;
         {
             services.RemoveAll<DbContextOptions<AppDb>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<AppDb>>();   // the app's UseSqlite(...) callback
             services.AddDbContext<AppDb>(o => o.UseSqlite(_connection));
             services.RemoveAll<IClock>();
             services.AddSingleton<IClock>(new FixedClock(Now));
@@ -98,11 +99,11 @@ public class ApiFactory : WebApplicationFactory<Program>
 }
 ```
 
-Проверено: тест увидел фиксированное время (`CreatedAt == Now`), а `db.Database.ProviderName` содержит `Sqlite`. `ConfigureTestServices` выполняется **после** регистраций приложения, поэтому подмена побеждает. Для `ConfigureTestServices` нужна директива `using Microsoft.AspNetCore.TestHost;` — без неё метод расширения не найден (проверено).
+Проверено: тест увидел фиксированное время (`CreatedAt == Now`), а `db.Database.ProviderName` содержит `Sqlite`. `ConfigureTestServices` выполняется **после** регистраций приложения, поэтому подмена побеждает. Контекст заменяют, удаляя две регистрации: с EF Core 8 `UseSqlite(...)` из `Program` хранится как `IDbContextOptionsConfiguration<AppDb>` (пространство имён `Microsoft.EntityFrameworkCore.Infrastructure`) и применяется и к новым параметрам. С тем же провайдером это незаметно, но при замене SQLite на PostgreSQL без второго `RemoveAll` тест упал: «Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Npgsql.EntityFrameworkCore.PostgreSQL' have been registered in the service provider» (проверено). Для `ConfigureTestServices` нужна директива `using Microsoft.AspNetCore.TestHost;` — без неё метод расширения не найден (проверено).
 
 ## Ошибки новичка
 
-- ❌ `Program` не открыт тестам → ✅ `public partial class Program { }`.
+- ❌ В .NET 8–9 `Program` не открыт тестам → ✅ `public partial class Program { }` (с .NET 10 он генерируется).
 - ❌ Тесты ходят в боевую БД → ✅ отдельная база (SQLite в памяти, контейнер) и подмена сервисов.
 - ❌ Настоящие часы, случайность, внешние API → ✅ подмена через `ConfigureTestServices`.
 - ❌ Тесты зависят друг от друга через общую БД → ✅ изоляция ([продвинутая теория](advanced.ru.md#изоляция-данных-между-тестами)).

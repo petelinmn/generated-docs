@@ -8,8 +8,8 @@ slug: 06a-collections-catalog
 part: 1
 tags: [collections, hash-table, red-black-tree, binary-heap, ring-buffer, immutable-collections, frozen-collections, concurrent-collections, collections-marshal]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник коллекций .NET: экспертная теория
@@ -64,7 +64,7 @@ flowchart LR
 
 **Защита от атак на хеш.** `string.GetHashCode()` рандомизирован: значение меняется от запуска к запуску (в двух наших запусках хеш `"abc"` был `1552369725` и `-20873691`). Но для словаря со строковыми ключами и стандартным компаратором .NET подставляет внутренний `NonRandomizedStringEqualityComparer` (тест `Misc`): он быстрее, потому что хеш не рандомизирован. Публичное свойство `Comparer` при этом возвращает обычный компаратор.
 
-> ⚠️ Проверить: по исходному коду runtime при длинной цепочке коллизий (порог около 100) словарь переключается на рандомизированный компаратор и перестраивает таблицу. Переключение в нашем опыте не воспроизводилось.
+При длинной цепочке коллизий словарь переключается на рандомизированный компаратор и перестраивает таблицу с новыми хешами. Проверено: через рефлексию подобраны ключи, чьи нерандомизированные хеши попадают в один бакет; при 101 таком ключе внутренний компаратор ещё был `NonRandomizedStringEqualityComparer+OrdinalComparer`, а после 102-го ключа (больше 100 шагов по цепочке) стал `RandomizedStringEqualityComparer+OrdinalComparer`. Публичный `Comparer` не изменился.
 
 ### `OrderedDictionary<TKey, TValue>`
 
@@ -613,10 +613,10 @@ public static List<string> ActiveUnique(IEnumerable<string> users, IEnumerable<s
 
 ## Источники
 
-- [`Dictionary<TKey,TValue>` source (dotnet/runtime)](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/Dictionary.cs)
-- [`PriorityQueue<TElement,TPriority>` source](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Collections/src/System/Collections/Generic/PriorityQueue.cs)
-- [`ConcurrentDictionary<TKey,TValue>` source](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Collections.Concurrent/src/System/Collections/Concurrent/ConcurrentDictionary.cs)
-- [System.Collections.Frozen source](https://github.com/dotnet/runtime/tree/main/src/libraries/System.Collections.Immutable/src/System/Collections/Frozen)
+- [`Dictionary<TKey,TValue>` — исходный код (dotnet/runtime)](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/Dictionary.cs)
+- [`PriorityQueue<TElement,TPriority>` — исходный код](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Collections/src/System/Collections/Generic/PriorityQueue.cs)
+- [`ConcurrentDictionary<TKey,TValue>` — исходный код](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Collections.Concurrent/src/System/Collections/Concurrent/ConcurrentDictionary.cs)
+- [`FrozenDictionary<TKey,TValue>`](https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2)
 - [Collections and data structures](https://learn.microsoft.com/dotnet/standard/collections/)
 - [Immutable collections](https://learn.microsoft.com/dotnet/api/system.collections.immutable)
 - [Collection expressions](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/collection-expressions)

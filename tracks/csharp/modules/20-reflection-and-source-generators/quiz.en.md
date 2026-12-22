@@ -7,8 +7,8 @@ doc: quiz
 slug: 20-reflection-and-source-generators
 part: 3
 tags: [reflection, attributes, expression-trees, source-generators, trimming]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: Reflection and source generators
@@ -89,7 +89,7 @@ _ = getter(person);                 // a cached delegate
 
 <details><summary>Answer</summary>
 
-**A.** Verified: `Invoke` allocated 72 bytes (an argument array and boxing), while `GetValue` for a string and the delegate — 0. Hot calls are moved to cached delegates.
+**A.** Verified: `Invoke` allocated 72 bytes (a 32-byte argument array; the other 40 bytes are the result string `"x, Bob"`, which `Greet` builds on a direct call too), while `GetValue` for a string and the delegate — 0. Hot calls are moved to cached delegates.
 → [Advanced theory](advanced.en.md#the-cost-of-reflection-and-speeding-it-up)
 
 </details>
@@ -103,7 +103,7 @@ _ = getter(person);                 // a cached delegate
 
 <details><summary>Answer</summary>
 
-**B.** A static field of a generic type is created separately for each closed pair. The compiled copy gave `0 B` versus `64 B` for the reflective one (verified). In Native AOT `Compile()` is unavailable.
+**B.** A static field of a generic type is created separately for each closed pair. The compiled copy gave `0 B` versus `64 B` for the reflective one (verified). In Native AOT `Compile()` falls back to the slow interpreter.
 → [Advanced theory](advanced.en.md#compiling-expressions-for-fast-access)
 
 </details>

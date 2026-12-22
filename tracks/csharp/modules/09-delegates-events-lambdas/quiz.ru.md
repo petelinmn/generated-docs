@@ -7,8 +7,8 @@ doc: quiz
 slug: 09-delegates-events-lambdas
 part: 1
 tags: [delegates, lambdas, events, closures, multicast, func-action]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Делегаты, события, лямбды
@@ -187,7 +187,15 @@ Func<int> f = static () => x;
 ## 11. 🔴 Что произойдёт, если обработчик отпишет сам себя во время вызова события?
 
 ```csharp
-// a one-shot handler: removes itself on the first call
+var pub = new Publisher();             // Changed is EventHandler<ValueEventArgs>
+var log = new List<string>();
+EventHandler<ValueEventArgs>? once = null;
+once = (s, e) => { log.Add("once"); pub.Changed -= once; };   // a one-shot handler
+pub.Changed += once;
+pub.Changed += (s, e) => log.Add("other");
+pub.Set(1);
+pub.Set(2);
+Console.WriteLine(string.Join(" ", log));
 ```
 
 - A) `InvalidOperationException`
@@ -197,7 +205,7 @@ Func<int> f = static () => x;
 
 <details><summary>Ответ</summary>
 
-**B.** Делегат неизменяем: отписка создаёт новый делегат, а текущий вызов продолжает обходить старый список (проверено: первая рассылка вызвала обоих, вторая — только оставшийся).
+**B.** Делегат неизменяем: отписка создаёт новый делегат, а текущий вызов продолжает обходить старый список (проверено: первая рассылка вызвала обоих, вторая — только оставшийся: `once other other`).
 → [Экспертная теория](expert.ru.md#отписка-во-время-вызова-безопасна)
 
 </details>

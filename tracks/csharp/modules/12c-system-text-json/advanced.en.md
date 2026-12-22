@@ -9,7 +9,7 @@ part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-22
 ---
 
 # System.Text.Json: advanced

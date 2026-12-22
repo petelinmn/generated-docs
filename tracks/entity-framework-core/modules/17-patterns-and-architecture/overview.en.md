@@ -64,6 +64,7 @@ public void AddItem(string sku, int quantity, decimal unitPrice)
 
 - Previous module: [Interceptors and auditing](../16-interceptors-and-auditing/overview.en.md)
 - Next module: [Migrations in production](../18-migrations-in-production/overview.en.md)
+- Layers, aggregates and the outbox in an application: [C# · 21 · Application architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - [Saving data](../04-saving-data/overview.en.md), [Transactions](../10-transactions/overview.en.md)
 - [Data access patterns](../../../software-design/modules/09-data-access-patterns/overview.en.md), [Domain-driven design](../../../software-design/modules/11-domain-driven-design/overview.en.md)
 - [Track glossary](../../glossary.en.md)

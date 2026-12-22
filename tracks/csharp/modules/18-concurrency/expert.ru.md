@@ -8,8 +8,8 @@ slug: 18-concurrency
 part: 3
 tags: [concurrency, memory-model, volatile, monitor, lock-free, compare-and-swap, spinlock, async-local, thread-pool]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Многопоточность и синхронизация: экспертная теория
@@ -257,6 +257,16 @@ sem.Wait(100);   // False: the same thread waits like any other
 ### Random из нескольких потоков
 
 `Random` не потокобезопасен. Документация предупреждает: при обращении без синхронизации методы начинают возвращать 0. Для общего генератора есть `Random.Shared`.
+
+## Чек-лист code review
+
+- У каждого общего изменяемого состояния один именованный страж (`private readonly Lock _gate`), и любой доступ к состоянию идёт через него.
+- Нет `lock (this)`, `lock (typeof(…))`, блокировок на строках и на `Lock`, приведённом к `object` (CS9216).
+- Под блокировкой нет `await`, чужих обратных вызовов и долгого ввода-вывода; асинхронные секции — через `SemaphoreSlim.WaitAsync` с `Release` в `finally`.
+- Несколько блокировок всегда берутся в одном задокументированном порядке, иначе используется тайм-аут.
+- Счётчики и флаги — через `Interlocked`/`Volatile`, а не `volatile` с `++`.
+- Фабрики `ConcurrentDictionary` без побочных эффектов или обёрнуты в `Lazy<T>`; последовательности «проверить, потом действовать» не разбиты на отдельные вызовы.
+- Нет `.Result`/`.Wait()` в потоках пула; `SpinLock` не хранится в `readonly`-полях; `Random.Shared` вместо общего `Random`.
 
 ## Компромиссы и альтернативы
 

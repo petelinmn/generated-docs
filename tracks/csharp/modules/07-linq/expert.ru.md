@@ -8,8 +8,8 @@ slug: 07-linq
 part: 1
 tags: [linq, query-translation, iterator-state-machine, expression-trees, iqueryable, enumerable-shortcuts, async-linq, deferred-execution, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # LINQ: экспертная теория
@@ -65,7 +65,7 @@ LINQ to Objects — статический класс `Enumerable` с метод
 
 ### Деревья выражений и IQueryable
 
-`Queryable.Where` принимает `Expression<Func<T,bool>>`, а не делегат (проверено: тип параметра — `Expression`1`). Компилятор строит **дерево данных**: для `x => x > 2` — `Expression.Lambda` с узлом `GreaterThan`, параметром `x` и константой `2`; `ToString()` дерева даёт `x => (x > 2)`. Провайдер (EF Core, LINQ to XML…) обходит дерево и переводит в свой язык (SQL). `ex.Compile()` превращает дерево в делегат.
+`Queryable.Where` принимает `Expression<Func<T,bool>>`, а не делегат (проверено: тип параметра — `Expression`1`). Компилятор строит **дерево данных**: для `x => x > 2` — `Expression.Lambda` с узлом `GreaterThan`, параметром `x` и константой `2`; `ToString()` дерева даёт `x => (x > 2)`. Провайдер (EF Core, драйвер MongoDB…) обходит дерево и переводит в свой язык (SQL). `ex.Compile()` превращает дерево в делегат.
 
 - `AsQueryable()` над коллекцией в памяти создаёт `EnumerableQuery<T>`: его `Expression` — `System.Int32[].Where(x => (x > 1))`, а исполняет он дерево, компилируя его обратно в делегаты (проверено).
 - В дерево нельзя превратить лямбду с телом-блоком (CS0834) и литерал кортежа (CS8143), нельзя вызвать метод с `ref`/`out` и ряд других конструкций.
@@ -77,7 +77,7 @@ LINQ to Objects — статический класс `Enumerable` с метод
 
 ## Справочник
 
-> ⚠️ Проверить: версии, в которых появились отдельные операторы (`Chunk`, `MinBy`/`MaxBy` — .NET 6; `Order` — .NET 7; `CountBy`, `AggregateBy`, `Index` — .NET 9; `LeftJoin`/`RightJoin` — .NET 10), сверены не по официальной документации, а по памяти. На .NET 11 все они работают (проверено запуском).
+Версии операторов (по страницам API на Microsoft Learn): `Chunk`, `MinBy`/`MaxBy` — .NET 6; `Order` — .NET 7; `CountBy`, `AggregateBy`, `Index` — .NET 9; `LeftJoin`/`RightJoin` — .NET 10. На .NET 11 все они работают (проверено запуском).
 
 ### Операторы по категориям
 
@@ -136,6 +136,21 @@ LINQ to Objects — статический класс `Enumerable` с метод
 
 `Count()` и `Sum()` над одним запросом выполнили источник дважды: `e1 e2 e1 e2`.
 
+```csharp
+var q = Src("e", 2);
+var count = q.Count();
+var sum = q.Sum();   // the source runs again
+
+static IEnumerable<int> Src(string p, int n)
+{
+    for (int i = 1; i <= n; i++) { Console.Write($"{p}{i} "); yield return i; }
+}
+```
+
+```text
+e1 e2 e1 e2
+```
+
 ### OrderBy буферизует, Take не спасает
 
 `Src("a",3).OrderBy(x => -x).Take(1)` прочитал все три элемента перед первым результатом.
@@ -164,6 +179,17 @@ LINQ to Objects — статический класс `Enumerable` с метод
 
 `Select(x => 1 / x)` создаётся без ошибки; `DivideByZeroException` — при `ToList()`.
 
+```csharp
+var q = new[] { 1, 0 }.Select(x => 1 / x);
+Console.WriteLine("created");
+q.ToList();   // DivideByZeroException is thrown here
+```
+
+```text
+created
+Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.
+```
+
 ### Проверка аргументов: LINQ немедленно, ваш итератор — нет
 
 `Enumerable.Where<int>(null!, …)` бросает сразу, а собственный `yield`-метод — только при первом `MoveNext`.
@@ -172,9 +198,30 @@ LINQ to Objects — статический класс `Enumerable` с метод
 
 `list.Select(x => { Log(); return x; }).Count()` вызвал лямбду для каждого элемента: оптимизация `Count` не отменяет вызов делегата.
 
+```csharp
+int calls = 0;
+var list = new List<int> { 1, 2, 3 };
+var n = list.Select(x => { calls++; return x; }).Count();
+Console.WriteLine($"{n} {calls}");
+```
+
+```text
+3 3
+```
+
 ### yield и try/catch
 
 `yield return` внутри `try` с `catch` — ошибка CS1626; параметр `ref` в итераторе — CS1623.
+
+## Чек-лист code review
+
+- Результат запроса перечисляется больше одного раза (`Count()` + `foreach`, два `Sum`): материализуйте его один раз через `ToList()`/`ToArray()`.
+- `Count() > 0` или `Count() == 0` вместо `Any()`; `Where(p).First()` вместо `First(p)` — лишь вопрос стиля, но `Count()` над ленивой последовательностью читает её целиком.
+- `First`/`Single` там, где элемента может не быть: `FirstOrDefault`/`SingleOrDefault` с явной проверкой или понятное исключение.
+- Побочные эффекты в лямбдах `Select`/`Where`: они выполняются лениво, возможно несколько раз или ни разу.
+- `ToDictionary` по данным, где возможны повторяющиеся ключи: нужен `ToLookup` или `GroupBy`.
+- `OrderBy` по большой последовательности и затем `Take(1)`: `MinBy`/`MaxBy` дают O(n) без буферизации.
+- `IQueryable` (EF Core) незаметно превратился в `IEnumerable` (`AsEnumerable`, метод, который не переводится в SQL): фильтрация тогда идёт в памяти.
 
 ## Компромиссы и альтернативы
 
@@ -364,9 +411,11 @@ Console.WriteLine(string.Join(",", fs.Select(f => f())));
 ## Источники
 
 - [LINQ](https://learn.microsoft.com/dotnet/csharp/linq/)
-- [Перевод запросных выражений в вызовы методов (спецификация C#)](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#127-query-expressions)
+- [Перевод запросных выражений в вызовы методов (спецификация C#)](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#12233-query-expression-translation)
 - [yield](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/yield)
 - [Деревья выражений](https://learn.microsoft.com/dotnet/csharp/advanced-topics/expression-trees/)
 - [Что нового в .NET 10: библиотеки](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-10/libraries)
 - [Enumerable](https://learn.microsoft.com/dotnet/api/system.linq.enumerable)
 - [Queryable](https://learn.microsoft.com/dotnet/api/system.linq.queryable)
+- [`Enumerable.Chunk` (сведения о версиях)](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.chunk)
+- [CA1851: возможное многократное перечисление](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1851)

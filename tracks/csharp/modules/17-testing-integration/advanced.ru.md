@@ -7,9 +7,9 @@ doc: advanced
 slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-isolation, testcontainers, sqlite, test-configuration]
-versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0; Testcontainers.PostgreSql 4.17.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Интеграционные тесты: продвинутая теория
@@ -82,7 +82,27 @@ Assert.Equal("on", cfg["Feature:Flag"]);               // verified
 
 В проверенных тестах использована SQLite in-memory: настоящий SQL и ограничения, быстро, без внешних зависимостей. Соединение должно оставаться открытым, пока живёт база, — поэтому его держит фабрика.
 
-> ⚠️ Проверить: **Testcontainers** запускает настоящую СУБД (например, PostgreSQL) в Docker-контейнере на время тестов; в среде, где готовился материал, Docker-демон был недоступен, поэтому этот способ не запускался. Схема: фикстура с `IAsyncLifetime` запускает контейнер (`PostgreSqlBuilder().Build()` → `StartAsync()`), передаёт строку подключения в фабрику через `ConfigureTestServices`, останавливает контейнер в `DisposeAsync`. Тесты с контейнерами помечают и пропускают, если Docker недоступен. Подробности — в материале «Testcontainers» (ещё не создан).
+**Testcontainers** запускает настоящую СУБД (например, PostgreSQL) в Docker-контейнере на время тестов. Фабрика сама реализует `IAsyncLifetime`: xUnit запускает контейнер перед первым тестом класса, строка подключения передаётся в `ConfigureTestServices`, а контейнер останавливается в `DisposeAsync`:
+
+```csharp
+public sealed class PgFactory : WebApplicationFactory<Program>, IAsyncLifetime
+{
+    private readonly PostgreSqlContainer _pg = new PostgreSqlBuilder("postgres:17-alpine").Build();
+
+    public async ValueTask InitializeAsync() => await _pg.StartAsync();
+    public new async ValueTask DisposeAsync() { await base.DisposeAsync(); await _pg.DisposeAsync(); }
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
+        builder.ConfigureTestServices(s =>
+        {
+            s.RemoveAll<DbContextOptions<AppDb>>();
+            s.RemoveAll<IDbContextOptionsConfiguration<AppDb>>();   // otherwise both SQLite and Npgsql are registered
+            s.AddDbContext<AppDb>(o => o.UseNpgsql(_pg.GetConnectionString()));
+        });
+}
+```
+
+Проверено с Testcontainers.PostgreSql 4.17.0 и Docker 29: `POST` и `GET` прошли через PostgreSQL (`ProviderName` содержит `Npgsql`), тест занял около 18 с вместе с первой загрузкой образа. Тесты с контейнерами помечают и пропускают, если Docker недоступен. Подробности: [Testcontainers](../../libraries/testcontainers/overview.ru.md).
 
 ## Что проверять интеграционными тестами
 

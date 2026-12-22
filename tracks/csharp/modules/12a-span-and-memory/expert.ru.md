@@ -8,8 +8,8 @@ slug: 12a-span-and-memory
 part: 2
 tags: [span, memory, ref-struct, interior-pointer, scoped, allows-ref-struct, memory-marshal, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Span и Memory: экспертная теория
@@ -81,6 +81,15 @@ updated: 2026-11-22
 
 **2. Ковариантность массивов.** Создание `Span<object>` над `string[]` бросает `ArrayTypeMismatchException`: `Span<T>` не допускает ковариации массивов, чтобы запись не нарушила типобезопасность. Для чтения достаточно `ReadOnlySpan<object>` — он создаётся без ошибки (проверено).
 
+```csharp
+string[] strs = ["a", "b"];
+object[] objs = strs;                     // array covariance
+try { Span<object> so = objs; }
+catch (Exception e) { Console.WriteLine(e.GetType().Name); }   // ArrayTypeMismatchException
+ReadOnlySpan<object> ro = objs;           // reading is safe
+Console.WriteLine(ro.Length);             // 2
+```
+
 **3. `Rent` возвращает массив большей длины.** Работайте с запрошенной длиной через `AsSpan(0, n)`, а не с `rented.Length`.
 
 **4. `Span` и `async`.** Любая локальная переменная `Span` в `async`-методе, которая используется после `await`, — ошибка `CS4007`. В главной программе с top-level statements это проявляется неожиданно: `Span`, объявленный до `await`, не может использоваться после него.
@@ -90,6 +99,16 @@ updated: 2026-11-22
 **6. `MemoryMarshal.Cast` и выравнивание.** Приведение `Span<byte>` к `Span<int>` требует, чтобы длина делилась на размер типа (лишние байты отбрасываются), и зависит от порядка байтов платформы.
 
 **7. Микрооптимизация без измерений.** Проверено только одно: `AsSpan` не выделяет память, а `Substring` выделяет; выигрыш по времени надо мерить.
+
+## Чек-лист code review
+
+- `Span`, полученный через `CollectionsMarshal.AsSpan(list)`, используется после изменения списка.
+- `ArrayPool<T>.Rent` без `Return` в `finally`, использование массива после `Return` или работа с `rented.Length` вместо запрошенной длины.
+- `stackalloc` в цикле или с размером из входных данных без верхней границы (переполнение стека); для больших размеров нужен запасной вариант через кучу или пул.
+- `Span<T>` над ковариантным массивом (`object[]`, который на деле `string[]`): `ArrayTypeMismatchException`.
+- `MemoryMarshal.Cast`/`Unsafe` без проверки длины, выравнивания и порядка байтов.
+- `==` у span там, где нужно сравнение содержимого (`SequenceEqual`).
+- Код на `Span` без замера, который показывает, что он быстрее простого варианта.
 
 ## Компромиссы и альтернативы
 

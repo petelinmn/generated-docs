@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [exceptions, try-catch-finally, throw, custom-exceptions, exception-hierarchy, argument-validation, exception-filters, rethrow, inner-exception]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Exceptions
@@ -83,3 +83,4 @@ finally
 - [Rust error handling](../../../rust/modules/05-error-handling/overview.en.md)
 - [Errors in the Blazor UI](../../../blazor/modules/13-error-handling-and-logging/overview.en.md)
 - ASP.NET Core: [Error handling](../../../aspnet-core/modules/08-error-handling/overview.en.md)
+- Reference: [08a · Exceptions and error handling reference for .NET](../08a-exceptions-catalog/overview.en.md)

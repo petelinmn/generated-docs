@@ -7,8 +7,8 @@ doc: exercises
 slug: benchmarkdotnet
 part: 2
 tags: [benchmarkdotnet, memory-diagnoser, globalsetup, params, baseline]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: BenchmarkDotNet

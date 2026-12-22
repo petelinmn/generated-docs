@@ -8,8 +8,8 @@ slug: 05-interfaces-structs-records
 part: 1
 tags: [explicit-interface-implementation, default-interface-methods, static-abstract-members, iequatable, gethashcode, mutable-struct, defensive-copy, boxing, record-inheritance, readonly-struct]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Interfaces, structs, records: advanced

@@ -7,8 +7,8 @@ doc: quiz
 slug: 21-architecture
 part: 3
 tags: [architecture, dependency-rule, ddd, cqrs, aggregate, architecture-tests]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Архитектура приложений

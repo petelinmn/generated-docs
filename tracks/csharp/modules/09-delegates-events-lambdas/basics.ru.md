@@ -8,8 +8,8 @@ slug: 09-delegates-events-lambdas
 part: 1
 tags: [delegates, lambdas, events, func-action, multicast, closures, event-handler, callbacks]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Делегаты, события, лямбды: базовая теория

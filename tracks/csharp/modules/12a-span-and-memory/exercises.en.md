@@ -7,8 +7,8 @@ doc: exercises
 slug: 12a-span-and-memory
 part: 2
 tags: [span, readonly-span, stackalloc, ref-struct, enumerator, zero-allocation]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Span and Memory

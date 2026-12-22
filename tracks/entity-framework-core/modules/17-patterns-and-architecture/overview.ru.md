@@ -64,6 +64,7 @@ public void AddItem(string sku, int quantity, decimal unitPrice)
 
 - Предыдущий модуль: [Перехватчики и аудит](../16-interceptors-and-auditing/overview.ru.md)
 - Следующий модуль: [Миграции в production](../18-migrations-in-production/overview.ru.md)
+- Слои, агрегаты и outbox в приложении: [C# · 21 · Архитектура приложений](../../../csharp/modules/21-architecture/overview.ru.md)
 - [Сохранение данных](../04-saving-data/overview.ru.md), [Транзакции](../10-transactions/overview.ru.md)
 - [Паттерны доступа к данным](../../../software-design/modules/09-data-access-patterns/overview.ru.md), [Предметно-ориентированное проектирование](../../../software-design/modules/11-domain-driven-design/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

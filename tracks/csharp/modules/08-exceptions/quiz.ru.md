@@ -7,8 +7,8 @@ doc: quiz
 slug: 08-exceptions
 part: 1
 tags: [exceptions, try-catch-finally, exception-filters, rethrow, aggregate-exception]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Исключения
@@ -192,13 +192,14 @@ try { OuterBad(); } catch (Exception e) { Console.WriteLine(e.StackTrace!.Contai
 ## 11. 🔴 Какие результаты дадут эти выражения?
 
 ```csharp
-Console.WriteLine(1.0 / 0);
-Console.WriteLine(1 / 0);
+int zero = 0;
+Console.WriteLine(1.0 / zero);
+Console.WriteLine(1 / zero);
 ```
 
 <details><summary>Ответ</summary>
 
-Первое выведет `∞` (в зависимости от культуры — `Infinity`) без исключения: вещественное деление следует IEEE 754. Второе бросит `DivideByZeroException`: целочисленное деление на ноль — ошибка (проверено).
+Первое выведет `∞` (в зависимости от культуры — `Infinity`) без исключения: вещественное деление следует IEEE 754. Второе бросит `DivideByZeroException`: целочисленное деление на ноль — ошибка (проверено). С литералом `1 / 0` код вообще не скомпилируется: деление на константу ноль — ошибка `CS0020`.
 → [Экспертная теория](expert.ru.md#деление-целые-и-вещественные)
 
 </details>

@@ -8,8 +8,8 @@ slug: 07-linq
 part: 1
 tags: [linq, query-translation, iterator-state-machine, expression-trees, iqueryable, enumerable-shortcuts, async-linq, deferred-execution, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # LINQ: expert
@@ -65,7 +65,7 @@ The result of `Select(...).Count()` over a list **ran** the projections (the sid
 
 ### Expression trees and IQueryable
 
-`Queryable.Where` takes an `Expression<Func<T,bool>>`, not a delegate (verified: the parameter type is `Expression`1`). The compiler builds a **data tree**: for `x => x > 2` — an `Expression.Lambda` with a `GreaterThan` node, the parameter `x` and the constant `2`; the tree's `ToString()` gives `x => (x > 2)`. A provider (EF Core, LINQ to XML…) walks the tree and translates it into its own language (SQL). `ex.Compile()` turns the tree into a delegate.
+`Queryable.Where` takes an `Expression<Func<T,bool>>`, not a delegate (verified: the parameter type is `Expression`1`). The compiler builds a **data tree**: for `x => x > 2` — an `Expression.Lambda` with a `GreaterThan` node, the parameter `x` and the constant `2`; the tree's `ToString()` gives `x => (x > 2)`. A provider (EF Core, the MongoDB driver…) walks the tree and translates it into its own language (SQL). `ex.Compile()` turns the tree into a delegate.
 
 - `AsQueryable()` over an in-memory collection creates an `EnumerableQuery<T>`: its `Expression` is `System.Int32[].Where(x => (x > 1))`, and it executes the tree by compiling it back into delegates (verified).
 - A lambda with a block body (CS0834) and a tuple literal (CS8143) cannot be turned into a tree, nor can a method with `ref`/`out` be called, among other constructs.
@@ -77,7 +77,7 @@ On .NET 11 the asynchronous operators over `IAsyncEnumerable<T>` are part of the
 
 ## Reference
 
-> ⚠️ Verify: the versions in which individual operators appeared (`Chunk`, `MinBy`/`MaxBy` — .NET 6; `Order` — .NET 7; `CountBy`, `AggregateBy`, `Index` — .NET 9; `LeftJoin`/`RightJoin` — .NET 10) were checked from memory, not against the official documentation. On .NET 11 all of them work (verified by running).
+Operator versions (by the Microsoft Learn API pages): `Chunk`, `MinBy`/`MaxBy` — .NET 6; `Order` — .NET 7; `CountBy`, `AggregateBy`, `Index` — .NET 9; `LeftJoin`/`RightJoin` — .NET 10. On .NET 11 all of them work (verified by running).
 
 ### Operators by category
 
@@ -136,6 +136,21 @@ A query with `limit` changed after the query was created used the new value (`5`
 
 `Count()` and `Sum()` over the same query ran the source twice: `e1 e2 e1 e2`.
 
+```csharp
+var q = Src("e", 2);
+var count = q.Count();
+var sum = q.Sum();   // the source runs again
+
+static IEnumerable<int> Src(string p, int n)
+{
+    for (int i = 1; i <= n; i++) { Console.Write($"{p}{i} "); yield return i; }
+}
+```
+
+```text
+e1 e2 e1 e2
+```
+
 ### OrderBy buffers, Take does not save you
 
 `Src("a",3).OrderBy(x => -x).Take(1)` read all three elements before the first result.
@@ -164,6 +179,17 @@ A query with `limit` changed after the query was created used the new value (`5`
 
 `Select(x => 1 / x)` is created without an error; `DivideByZeroException` — on `ToList()`.
 
+```csharp
+var q = new[] { 1, 0 }.Select(x => 1 / x);
+Console.WriteLine("created");
+q.ToList();   // DivideByZeroException is thrown here
+```
+
+```text
+created
+Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.
+```
+
 ### Argument checks: LINQ immediately, your iterator not
 
 `Enumerable.Where<int>(null!, …)` throws at once, while your own `yield` method — only on the first `MoveNext`.
@@ -172,9 +198,30 @@ A query with `limit` changed after the query was created used the new value (`5`
 
 `list.Select(x => { Log(); return x; }).Count()` called the lambda for every element: the `Count` optimization does not cancel the delegate call.
 
+```csharp
+int calls = 0;
+var list = new List<int> { 1, 2, 3 };
+var n = list.Select(x => { calls++; return x; }).Count();
+Console.WriteLine($"{n} {calls}");
+```
+
+```text
+3 3
+```
+
 ### yield and try/catch
 
 `yield return` inside a `try` with a `catch` is error CS1626; a `ref` parameter in an iterator is CS1623.
+
+## Code review checklist
+
+- A query result is enumerated more than once (`Count()` + `foreach`, two `Sum`s): materialize it once with `ToList()`/`ToArray()`.
+- `Count() > 0` or `Count() == 0` instead of `Any()`; `Where(p).First()` instead of `First(p)` is only a style issue, but `Count()` on a lazy sequence reads all of it.
+- `First`/`Single` where the element may be missing: `FirstOrDefault`/`SingleOrDefault` with an explicit check, or a clear exception.
+- Side effects in `Select`/`Where` lambdas: they run lazily, possibly several times or not at all.
+- `ToDictionary` over data that can contain duplicate keys; `ToLookup` or `GroupBy` is needed.
+- `OrderBy` on a large sequence followed by `Take(1)`: `MinBy`/`MaxBy` give O(n) without buffering.
+- `IQueryable` (EF Core) silently switched to `IEnumerable` (`AsEnumerable`, a method not translatable to SQL): filtering then happens in memory.
 
 ## Trade-offs and alternatives
 
@@ -364,9 +411,11 @@ Yes. On .NET 11 the operators over `IAsyncEnumerable<T>` are part of the platfor
 ## Sources
 
 - [LINQ](https://learn.microsoft.com/dotnet/csharp/linq/)
-- [Translating query expressions into method calls (C# specification)](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#127-query-expressions)
+- [Translating query expressions into method calls (C# specification)](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#12233-query-expression-translation)
 - [yield](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/yield)
 - [Expression trees](https://learn.microsoft.com/dotnet/csharp/advanced-topics/expression-trees/)
 - [What's new in .NET 10: libraries](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-10/libraries)
 - [Enumerable](https://learn.microsoft.com/dotnet/api/system.linq.enumerable)
 - [Queryable](https://learn.microsoft.com/dotnet/api/system.linq.queryable)
+- [`Enumerable.Chunk` (version information)](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.chunk)
+- [CA1851: possible multiple enumerations](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1851)

@@ -7,8 +7,8 @@ doc: quiz
 slug: 06-collections-and-generics
 part: 1
 tags: [list, dictionary, hashset, generics, variance, collections]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Коллекции и обобщения

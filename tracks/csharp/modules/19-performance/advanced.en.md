@@ -8,8 +8,8 @@ slug: 19-performance
 part: 3
 tags: [performance, benchmarkdotnet, array-pool, stackalloc, struct, profiling, memory-diagnoser]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Performance: advanced
@@ -105,7 +105,19 @@ Each `async` method is a state machine; on a real suspension an object is alloca
 
 Micro-benchmarks answer "which of two variants is faster", while a **profiler** answers "where in my application is time spent". .NET tools: `dotnet-counters` (real-time metrics: allocations, GC, the thread pool), `dotnet-trace` (tracing and CPU profile), `dotnet-dump` (dump analysis), PerfView, the Visual Studio and Rider profilers.
 
-> ⚠️ Verify: the commands and output of `dotnet-counters`/`dotnet-trace` were not run in this material (the tools were not installed). The typical order: `dotnet tool install -g dotnet-counters`, then `dotnet-counters monitor --process-id <PID>`; a trace is taken with `dotnet-trace collect --process-id <PID>` and opened in PerfView/Speedscope. Check the parameters against the documentation before use.
+A verified session (dotnet-counters and dotnet-trace 10.0.750501 as local tools, the application under load — a loop of `new byte[1024]`):
+
+```bash
+dotnet new tool-manifest
+dotnet tool install dotnet-counters
+dotnet tool install dotnet-trace
+dotnet counters ps                     # the PID of the process
+dotnet counters collect --process-id <PID> --refresh-interval 1 --duration 00:00:05 --format csv -o counters.csv
+dotnet trace collect --process-id <PID> --duration 00:00:00:03 -o app.nettrace
+dotnet trace convert app.nettrace --format Speedscope -o app
+```
+
+Without `--counters` the `System.Runtime` set is collected: `dotnet.gc.heap.total_allocated`, `dotnet.gc.collections` by generation, `dotnet.gc.pause.time`, `dotnet.thread_pool.thread.count`, `dotnet.process.memory.working_set` and others — 30 metrics. For the loop the CSV showed about 5.9 GB/s of allocations and 469 gen0 collections per second. `dotnet-trace` without parameters took the `dotnet-common` and `dotnet-sampled-thread-time` profiles; the 2.5 MB `.nettrace` file opens in PerfView or Visual Studio, and after `convert` — in Speedscope. `dotnet-counters monitor` draws a live table and needs a real console: with redirected output it failed with `IOException`.
 
 ## Best practices
 
@@ -132,3 +144,4 @@ Micro-benchmarks answer "which of two variants is faster", while a **profiler** 
 - [`ArrayPool<T>`](https://learn.microsoft.com/dotnet/api/system.buffers.arraypool-1)
 - [.NET diagnostic tools](https://learn.microsoft.com/dotnet/core/diagnostics/)
 - [dotnet-counters](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-counters)
+- [dotnet-trace](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-trace)

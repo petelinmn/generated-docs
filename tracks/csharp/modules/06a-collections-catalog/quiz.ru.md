@@ -8,8 +8,8 @@ slug: 06a-collections-catalog
 part: 1
 tags: [collections, dictionary, priority-queue, immutable-collections, frozen-collections, concurrent-collections]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: справочник коллекций .NET

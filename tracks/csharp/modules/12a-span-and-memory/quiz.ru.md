@@ -7,8 +7,8 @@ doc: quiz
 slug: 12a-span-and-memory
 part: 2
 tags: [span, memory, stackalloc, ref-struct, array-pool, pipelines]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Span и Memory

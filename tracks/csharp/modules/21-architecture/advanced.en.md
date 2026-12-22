@@ -8,8 +8,8 @@ slug: 21-architecture
 part: 3
 tags: [clean-architecture, hexagonal-architecture, cqrs, mediator, vertical-slices, ddd, architecture-tests, domain-events]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Application architecture: advanced

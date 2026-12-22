@@ -8,8 +8,8 @@ slug: 18b-synchronization-catalog
 part: 3
 tags: [synchronization, lock, monitor, memory-model, interlocked, spin-lock, semaphore, mutex, reader-writer-lock, barrier, thread-local, async-local]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник механизмов синхронизации .NET: экспертная теория
@@ -45,7 +45,19 @@ flowchart LR
 
 `lock (object)` хранит состояние блокировки в самом объекте. В заголовке каждого объекта CoreCLR есть слово, в котором умещается **тонкая блокировка** (thin lock): номер потока-владельца и счётчик повторных входов. Если появляется конкуренция, вызывается `Monitor.Wait` или слово уже занято хеш-кодом, блокировка «раздувается» (inflation) до **блока синхронизации** (sync block) — отдельной структуры во внутренней таблице runtime с очередью ожидающих.
 
-> ⚠️ Проверить: детали формата заголовка объекта (какие биты что хранят) взяты из исходного кода runtime (`syncblk.h`), а не из опыта.
+Формат проверен опытом: программа читала 32-битное слово заголовка прямо перед указателем на MethodTable объекта (x64, .NET 11, управляемый номер потока `2`):
+
+```text
+fresh:            0x00000000
+lock:             0x00000002   thin lock: thread id in the low 16 bits
+nested lock:      0x00010002   recursion counter starts at bit 16
+after unlock:     0x00000000
+GetHashCode():    0x0E1B46D2   bits 26 and 27 set, the hash 0x21B46D2 in the low 26 bits
+lock after hash:  0x08000001   bit 27 only: the low bits are now a sync block index (1)
+after contention: 0x08000002   a waiting thread inflated another object to sync block 2
+```
+
+Хеш-код переживает раздувание: после `lock` `GetHashCode()` вернул то же значение — он переехал в sync block. Раскладка битов совпадает с константами в исходном коде runtime (`syncblk.h`).
 
 ### `System.Threading.Lock`
 
@@ -143,7 +155,7 @@ public static IReadOnlyList<string> BuildingBlocks() =>
 
 `Mutex`, `Semaphore`, `EventWaitHandle` (база `AutoResetEvent` и `ManualResetEvent`) наследуют `WaitHandle` и хранят только `SafeWaitHandle _waitHandle` — дескриптор объекта ОС. На Windows это объекты ядра: каждая операция — системный вызов (около 600 нс в нашем замере), зато `WaitHandle.WaitAny` и `WaitAll` ждут сразу нескольких (до 64 дескрипторов), а с именем объект виден другим процессам.
 
-> ⚠️ Проверить: на Linux и macOS runtime эмулирует эти объекты внутри процесса, а именованный `Mutex` реализует через разделяемую память в файловой системе. Проверено только на Windows.
+В Linux таких объектов ядра нет, и runtime реализует их сам. Именованный `Mutex` — это файл в разделяемой памяти: пока один процесс держал `learn-18b-x`, в его память был отображён файл `/run/user/1000/.dotnet/shm/session1036/learn-18b-x` (то есть `$XDG_RUNTIME_DIR/.dotnet/shm/session<номер сеанса>/<имя>`). Второй процесс получил `WaitOne(0) == False`, а после освобождения мьютекса первым — `WaitOne(5000) == True` (проверено на Ubuntu 24.04 в WSL, .NET 11). Каталог принадлежит пользователю, поэтому по умолчанию такой мьютекс виден только процессам этого пользователя.
 
 ### `TaskCompletionSource`, `CancellationTokenSource`, данные потока
 
@@ -298,7 +310,7 @@ static class PerThread
 // main thread: 42, another thread: 0
 ```
 
-Инициализатор — часть статического конструктора, а он выполняется один раз, в одном потоке. Остальные потоки видят `default`. Для значения по умолчанию на каждый поток — `ThreadLocal<T>` с фабрикой.
+Инициализатор — часть статического конструктора, а он выполняется один раз, в потоке, который первым обратился к классу. Остальные потоки видят `default`: когда главный поток первым прочитал `Value`, он получил 42, а другой поток — 0; когда первым был другой поток, наоборот — главный 0, другой 42 (проверено). Для значения по умолчанию на каждый поток — `ThreadLocal<T>` с фабрикой.
 
 ### `AsyncLocal` не возвращается из вызова
 

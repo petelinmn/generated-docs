@@ -8,8 +8,8 @@ slug: 11-modern-csharp
 part: 2
 tags: [pattern-matching, list-patterns, extension-members, field-keyword, collection-expressions, primary-constructor, required-members, null-conditional-assignment]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Современный C#: продвинутая теория

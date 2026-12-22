@@ -8,8 +8,8 @@ slug: 12-memory-and-gc
 part: 2
 tags: [gc, mark-and-compact, card-table, write-barrier, gc-regions, object-lifetime, gc-keepalive, finalization, resurrection, large-object-heap, pinned-object-heap, pinning, latency-modes, gc-settings, datas]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Memory and GC: expert
@@ -314,6 +314,16 @@ The value is read as hexadecimal: `0x10000000` = 268,435,456 bytes. Verified: `G
 ### A generation 2 collection counts for younger generations too
 
 `GC.Collect(2)` increased `GC.CollectionCount(0)`, `CollectionCount(1)` and `CollectionCount(2)` by 1 each: a full collection also collects the younger generations. The number of generation-0-only collections is the difference `CollectionCount(0) - CollectionCount(1)`.
+
+## Code review checklist
+
+- An `IDisposable` created and not disposed (no `using`), or owned by a class that does not implement `IDisposable` itself.
+- A finalizer in an ordinary class instead of a `SafeHandle`; a finalizer that touches other managed objects.
+- `Dispose` that can throw, or is not safe to call twice.
+- Subscribing to a long-lived publisher (a singleton, a static event) without unsubscribing: the subscriber never dies.
+- A `Timer` (or another callback holder) kept only in a local variable or discarded with `_ =`.
+- `GC.Collect()` in production code "to free memory"; nulling locals for the GC.
+- Large temporary arrays (≥ 85,000 bytes go to the LOH) allocated per request instead of `ArrayPool<T>`; long `fixed`/`GCHandle.Alloc(Pinned)` pins of small objects.
 
 ## Trade-offs and alternatives
 

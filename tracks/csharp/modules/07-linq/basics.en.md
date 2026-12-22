@@ -8,8 +8,8 @@ slug: 07-linq
 part: 1
 tags: [linq, query-syntax, method-syntax, deferred-execution, where, select, orderby, groupby, lambda, ienumerable]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # LINQ: basics

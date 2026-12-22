@@ -7,8 +7,8 @@ doc: quiz
 slug: 09-delegates-events-lambdas
 part: 1
 tags: [delegates, lambdas, events, closures, multicast, func-action]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: Delegates, events, lambdas
@@ -187,7 +187,15 @@ Error `CS8820`: a `static` lambda cannot capture locals or `this` (verified). In
 ## 11. 🔴 What happens if a handler unsubscribes itself during an event call?
 
 ```csharp
-// a one-shot handler: removes itself on the first call
+var pub = new Publisher();             // Changed is EventHandler<ValueEventArgs>
+var log = new List<string>();
+EventHandler<ValueEventArgs>? once = null;
+once = (s, e) => { log.Add("once"); pub.Changed -= once; };   // a one-shot handler
+pub.Changed += once;
+pub.Changed += (s, e) => log.Add("other");
+pub.Set(1);
+pub.Set(2);
+Console.WriteLine(string.Join(" ", log));
 ```
 
 - A) `InvalidOperationException`
@@ -197,7 +205,7 @@ Error `CS8820`: a `static` lambda cannot capture locals or `this` (verified). In
 
 <details><summary>Answer</summary>
 
-**B.** A delegate is immutable: unsubscribing creates a new delegate, while the current call keeps walking the old list (verified: the first broadcast called both, the second only the remaining one).
+**B.** A delegate is immutable: unsubscribing creates a new delegate, while the current call keeps walking the old list (verified: the first broadcast called both, the second only the remaining one: `once other other`).
 → [Expert theory](expert.en.md#unsubscribing-during-a-call-is-safe)
 
 </details>

@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [dependency-injection, service-lifetime, service-provider, keyed-services, disposal, configuration, configuration-providers, options-pattern, options-validation, change-token, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.1"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник DI, Options и Configuration

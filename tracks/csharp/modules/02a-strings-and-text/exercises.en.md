@@ -8,8 +8,8 @@ slug: 02a-strings-and-text
 part: 1
 tags: [string, stringbuilder, unicode, rune, utf-8, span, regex]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: strings and text in .NET

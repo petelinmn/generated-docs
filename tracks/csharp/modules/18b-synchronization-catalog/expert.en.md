@@ -8,8 +8,8 @@ slug: 18b-synchronization-catalog
 part: 3
 tags: [synchronization, lock, monitor, memory-model, interlocked, spin-lock, semaphore, mutex, reader-writer-lock, barrier, thread-local, async-local]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET synchronization catalog: expert
@@ -45,7 +45,19 @@ The *Slim* mechanisms, `Lock` and `Monitor` go all along this path. `Mutex`, `Se
 
 `lock (object)` keeps the lock state in the object itself. The header of every CoreCLR object has a word that can hold a **thin lock**: the owner thread number and a recursion counter. If contention appears, `Monitor.Wait` is called or the word is already taken by a hash code, the lock is "inflated" to a **sync block** — a separate structure in an internal runtime table with a queue of waiters.
 
-> ⚠️ Verify: the details of the object header format (which bits hold what) come from the runtime source (`syncblk.h`), not from an experiment.
+The format was checked by an experiment: a program read the 32-bit header word right before the object's MethodTable pointer (x64, .NET 11, managed thread id `2`):
+
+```text
+fresh:            0x00000000
+lock:             0x00000002   thin lock: thread id in the low 16 bits
+nested lock:      0x00010002   recursion counter starts at bit 16
+after unlock:     0x00000000
+GetHashCode():    0x0E1B46D2   bits 26 and 27 set, the hash 0x21B46D2 in the low 26 bits
+lock after hash:  0x08000001   bit 27 only: the low bits are now a sync block index (1)
+after contention: 0x08000002   a waiting thread inflated another object to sync block 2
+```
+
+The hash code survives inflation: after the `lock` `GetHashCode()` returned the same value — it moved into the sync block. The bit layout matches the constants in the runtime source (`syncblk.h`).
 
 ### `System.Threading.Lock`
 
@@ -143,7 +155,7 @@ The reader and writer counters (`_owners`, `_numWriteWaiters`, `_numReadWaiters`
 
 `Mutex`, `Semaphore`, `EventWaitHandle` (the base of `AutoResetEvent` and `ManualResetEvent`) derive from `WaitHandle` and keep only `SafeWaitHandle _waitHandle` — an OS object handle. On Windows these are kernel objects: every operation is a system call (about 600 ns in our measurement), but `WaitHandle.WaitAny` and `WaitAll` wait for several at once (up to 64 handles), and a named object is visible to other processes.
 
-> ⚠️ Verify: on Linux and macOS the runtime emulates these objects inside the process and implements a named `Mutex` through shared memory in the file system. Checked on Windows only.
+Linux has no such kernel objects, and the runtime implements them itself. A named `Mutex` is a file in shared memory: while one process held `learn-18b-x`, the file `/run/user/1000/.dotnet/shm/session1036/learn-18b-x` (that is, `$XDG_RUNTIME_DIR/.dotnet/shm/session<session id>/<name>`) was mapped into its memory. A second process got `WaitOne(0) == False` and, after the first released the mutex, `WaitOne(5000) == True` (verified on Ubuntu 24.04 in WSL, .NET 11). Because the directory belongs to the user, such a mutex is visible only to that user's processes by default.
 
 ### `TaskCompletionSource`, `CancellationTokenSource`, thread data
 
@@ -298,7 +310,7 @@ static class PerThread
 // main thread: 42, another thread: 0
 ```
 
-The initializer is part of the static constructor, and that runs once, on one thread. The other threads see `default`. For a default value on each thread — `ThreadLocal<T>` with a factory.
+The initializer is part of the static constructor, and that runs once, on the thread that first touches the class. The other threads see `default`: when the main thread read `Value` first, it got 42 and another thread got 0; when the other thread was first, it was the other way round — main 0, other 42 (verified). For a default value on each thread — `ThreadLocal<T>` with a factory.
 
 ### `AsyncLocal` does not come back from a call
 

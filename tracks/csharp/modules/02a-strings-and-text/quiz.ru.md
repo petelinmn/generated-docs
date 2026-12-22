@@ -8,8 +8,8 @@ slug: 02a-strings-and-text
 part: 1
 tags: [string, stringbuilder, string-comparison, culture, unicode, encoding, regex]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: строки и текст в .NET

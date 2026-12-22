@@ -7,8 +7,8 @@ doc: quiz
 slug: 05-interfaces-structs-records
 part: 1
 tags: [interface, struct, record, equality, gethashcode, with-expression]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Интерфейсы, структуры, записи
@@ -180,7 +180,7 @@ Console.WriteLine(double.NaN.Equals(double.NaN));
 
 <details><summary>Ответ</summary>
 
-**B.** Оператор `==` следует IEEE 754 (`NaN` не равно ничему, даже себе), а `Equals` обязан быть рефлексивным, чтобы `NaN` можно было найти в словаре. То же расхождение возникает у записей и структур с полем `double` (проверено).
+**B.** Оператор `==` следует IEEE 754 (`NaN` не равно ничему, даже себе), а `Equals` обязан быть рефлексивным, чтобы `NaN` можно было найти в словаре. У записей и структур с полем `double` этого расхождения нет: их равенство сравнивает поля через `Equals`, и значения с `NaN` равны (проверено).
 → [Экспертная теория](expert.ru.md#nan)
 
 </details>

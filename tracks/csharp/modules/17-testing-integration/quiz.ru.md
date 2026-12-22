@@ -7,8 +7,8 @@ doc: quiz
 slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-isolation, sqlite, test-server]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Интеграционные тесты
@@ -31,7 +31,7 @@ updated: 2026-11-22
 
 </details>
 
-## 2. 🟢 Зачем в API-проекте нужно `public partial class Program { }`?
+## 2. 🟢 Зачем в API-проекте на .NET 8–9 нужно было `public partial class Program { }`?
 
 - A) для ускорения запуска
 - B) чтобы тестовый проект видел класс `Program` приложения с top-level statements
@@ -40,7 +40,7 @@ updated: 2026-11-22
 
 <details><summary>Ответ</summary>
 
-**B.** Сгенерированный `Program` внутренний; частичное объявление делает его доступным для `WebApplicationFactory<Program>`.
+**B.** Сгенерированный `Program` внутренний; частичное объявление делает его доступным для `WebApplicationFactory<Program>`. С .NET 10 генератор исходного кода Web SDK добавляет это объявление сам, поэтому в новых проектах оно не нужно (проверено на .NET 11).
 → [Базовая теория](basics.ru.md#webapplicationfactory)
 
 </details>

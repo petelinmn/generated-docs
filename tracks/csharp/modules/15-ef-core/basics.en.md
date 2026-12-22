@@ -8,8 +8,8 @@ slug: 15-ef-core
 part: 2
 tags: [ef-core, orm, dbcontext, linq, change-tracking, migrations, sqlite]
 versions: "EF Core 11.0, .NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # EF Core: basics
@@ -208,6 +208,7 @@ The actual result:
 - `migrations add` created three files: `20261121042657_InitialCreate.cs` (the migration), `20261121042657_InitialCreate.Designer.cs` (metadata) and `AppContext2ModelSnapshot.cs` (a snapshot of the current model — the next migration is computed against it).
 - `database update` applied the migration and recorded it in the `__EFMigrationsHistory` table.
 - `migrations script` produced a SQL script to apply by hand.
+- In a project that has never been restored, `dotnet ef` stops with "Unable to retrieve project metadata. Restore the project…": run `dotnet restore` or `dotnet build` first.
 
 A migration is a class with `Up` (apply) and `Down` (revert) methods:
 

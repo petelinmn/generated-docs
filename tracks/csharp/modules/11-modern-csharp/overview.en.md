@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [pattern-matching, switch-expression, primary-constructor, collection-expressions, required-members, extension-members, union-types]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Modern C#

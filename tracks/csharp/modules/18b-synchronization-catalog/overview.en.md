@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4, 5, 6]
 tags: [synchronization, lock, monitor, interlocked, semaphore, mutex, reader-writer-lock, manual-reset-event, countdown-event, barrier, thread-local, async-local, lazy-initialization, concurrency]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET synchronization catalog
@@ -74,3 +74,4 @@ public async Task SaveAsync()
 - Language-agnostic: [OS: synchronization](../../../operating-systems/modules/04-synchronization/overview.en.md), [OS: deadlocks](../../../operating-systems/modules/05-deadlocks/overview.en.md)
 - Counterparts: [Go](../../../golang/modules/10-synchronization-and-context/overview.en.md), [Python](../../../python/modules/15-concurrency/overview.en.md), [Rust](../../../rust/modules/12-concurrency/overview.en.md)
 - Async: [10a · .NET async catalog](../10a-async-catalog/overview.en.md)
+- Reference: [08a · Exceptions and error handling reference for .NET](../08a-exceptions-catalog/overview.en.md)

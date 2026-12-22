@@ -8,8 +8,8 @@ slug: 10a-async-catalog
 part: 2
 tags: [async-await, task, valuetask, task-combinators, configureawait, timers, periodic-timer, async-streams]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: .NET async catalog
@@ -101,7 +101,7 @@ Console.WriteLine("after");
 
 <details><summary>Answer</summary>
 
-`StartNew` with an async lambda returns `Task<Task>`. The outer task completes at the first `await` inside the lambda, so `"after"` is printed right away and `"done"` a second later. Use `Task.Run(async () => …)` or `.Unwrap()`. → [Advanced](advanced.en.md#taskfactorystartnew-and-longrunning)
+`StartNew` with an async lambda returns `Task<Task>`. The outer task completes at the first `await` inside the lambda, so `"after"` is printed right away and `"done"` a second later if the process is still running (in a console program where this is the last line, `"done"` is not printed: the process exits first). Use `Task.Run(async () => …)` or `.Unwrap()`. → [Advanced](advanced.en.md#taskfactorystartnew-and-longrunning)
 
 </details>
 

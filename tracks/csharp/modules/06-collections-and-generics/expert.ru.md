@@ -8,8 +8,8 @@ slug: 06-collections-and-generics
 part: 1
 tags: [list-internals, dictionary-internals, hash-table, generics-runtime, reification, variance, collection-expressions, complexity, comparers, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Коллекции и обобщения: экспертная теория
@@ -89,6 +89,16 @@ updated: 2026-11-22
 
 Правила: `out` — параметр только в позициях результата; `in` — только в позициях аргументов; вариантность работает только между **ссылочными** типами и только на интерфейсах и делегатах.
 
+### Ограничения по версиям языка
+
+| Ограничение | С версии | Правило |
+|---|---|---|
+| `class`, `struct`, `new()`, базовый класс, интерфейс, другой параметр типа | C# 2 | `class`/`struct` первым, `new()` последним; `struct` уже подразумевает `new()` |
+| `unmanaged`, `System.Enum`, `System.Delegate` как базовый класс | C# 7.3 | `unmanaged` подразумевает `struct` |
+| `notnull`, `class?` | C# 8 | влияют только на предупреждения nullable |
+| `default` | C# 9 | только в переопределениях и явных реализациях, чтобы разрешить `T?` без `class`/`struct` |
+| `allows ref struct` | C# 13 | антиограничение: аргументом типа может быть `ref struct`; стоит последним |
+
 ### Классы и интерфейсы для сравнения
 
 | Нужно | Реализовать |
@@ -149,7 +159,85 @@ updated: 2026-11-22
 
 ### Устойчивость сортировки
 
-`OrderBy` сохранил порядок равных ключей (`c,b,a` для `("b",1),("a",1),("c",0)`). `List.Sort` и `Array.Sort` этого не гарантируют.
+`OrderBy` сохранил порядок равных ключей (`c,b,a` для `("b",1),("a",1),("c",0)`). `List.Sort` и `Array.Sort` этого не гарантируют: на 20 элементах с двумя ключами `List.Sort` перемешал порядок чётных id, `OrderBy` — нет.
+
+```csharp
+var items = Enumerable.Range(0, 20).Select(i => (Key: i % 2, Id: i)).ToList();
+var sorted = items.ToList();
+sorted.Sort((a, b) => a.Key.CompareTo(b.Key));
+Console.WriteLine(string.Join(",", sorted.Where(x => x.Key == 0).Select(x => x.Id)));
+Console.WriteLine(string.Join(",", items.OrderBy(x => x.Key).Where(x => x.Key == 0).Select(x => x.Id)));
+```
+
+```text
+0,2,16,4,6,14,8,18,10,12
+0,2,4,6,8,10,12,14,16,18
+```
+
+### Ключ изменили после вставки
+
+Если хеш ключа зависит от изменяемого поля, после изменения элемент остаётся в старом бакете: `Contains` его больше не находит, хотя линейный поиск находит.
+
+```csharp
+var p = new Point { X = 1 };
+var set = new HashSet<Point> { p };
+p.X = 2;
+Console.WriteLine($"{set.Contains(p)} {set.Count} {set.Any(q => q.Equals(p))}");
+
+class Point
+{
+    public int X;
+    public override bool Equals(object? o) => o is Point q && q.X == X;
+    public override int GetHashCode() => X;
+}
+```
+
+```text
+False 1 True
+```
+
+### `ToDictionary` теряет компаратор
+
+Копия, сделанная через `ToDictionary`, использует компаратор по умолчанию, и словарь без учёта регистра становится чувствительным к регистру. Передавайте компаратор явно.
+
+```csharp
+var ci = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase) { ["A"] = 1 };
+var copy = ci.ToDictionary(kv => kv.Key, kv => kv.Value);
+var copy2 = new Dictionary<string, int>(ci, ci.Comparer);
+Console.WriteLine($"{ci.ContainsKey("a")} {copy.ContainsKey("a")} {copy2.ContainsKey("a")}");
+```
+
+```text
+True False True
+```
+
+### `default(ImmutableArray<T>)`
+
+`ImmutableArray<T>` — структура над массивом; её значение `default` содержит `null`, и почти любой член бросает исключение.
+
+```csharp
+using System.Collections.Immutable;
+
+ImmutableArray<int> arr = default;
+Console.WriteLine(arr.IsDefault);
+try { Console.WriteLine(arr.Length); }
+catch (Exception e) { Console.WriteLine(e.GetType().Name); }
+```
+
+```text
+True
+NullReferenceException
+```
+
+## Чек-лист code review
+
+- Коллекция меняется во время `foreach` (в том числе через методы, которые вызывает цикл): нужен `RemoveAll`, копия или отложенные изменения.
+- `List.Contains`, `IndexOf` или `First` внутри цикла по другой коллекции: квадратичный алгоритм, нужен `HashSet` или `Dictionary`.
+- Ключ словаря или множества с изменяемым хешем или тип ключа без `Equals`/`GetHashCode`/`IEquatable<T>`.
+- `dict[key]` там, где ключа может не быть: `TryGetValue` или `GetValueOrDefault`; `ContainsKey` + индексатор — двойной поиск.
+- Строковые ключи без явного `StringComparer` и копии (`ToDictionary`, `new HashSet<T>(source)`), которые теряют компаратор источника.
+- Публичное свойство возвращает внутренний изменяемый `List<T>` или `IReadOnlyList<T>`, который можно привести обратно.
+- Код зависит от порядка `Dictionary`/`HashSet` или от устойчивости `List.Sort`.
 
 ## Компромиссы и альтернативы
 
@@ -338,3 +426,5 @@ updated: 2026-11-22
 - [Frozen-коллекции](https://learn.microsoft.com/dotnet/api/system.collections.frozen)
 - [CollectionsMarshal](https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.collectionsmarshal)
 - [`List<T>.Sort`: примечания](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.sort)
+- [Ограничения параметров типа](https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters)
+- [`ImmutableArray<T>`](https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1)

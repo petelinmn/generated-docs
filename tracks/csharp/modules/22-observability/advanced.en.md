@@ -7,9 +7,9 @@ doc: advanced
 slug: 22-observability
 part: 3
 tags: [opentelemetry, distributed-tracing, trace-context, instrumentation, exporters, health-checks, correlation]
-versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Observability: advanced
@@ -36,7 +36,18 @@ builder.Services.AddOpenTelemetry()
 
 The resource (`service.name` and other attributes) says **who** emits the signals. To send to a collector and to backends (Jaeger, Tempo, Prometheus and so on) you add the OTLP exporter (`.AddOtlpExporter()` or `UseOtlpExporter()`); the address is usually set with the environment variable `OTEL_EXPORTER_OTLP_ENDPOINT`.
 
-> ⚠️ Verify: sending over OTLP to a real collector was not run in this material (there is no collector); only in-memory exporters and local listeners were verified. The scheme and environment variable names follow the OpenTelemetry documentation; check them before use.
+All three signals go to a collector through one call:
+
+```csharp
+builder.Services.AddOpenTelemetry()
+    .ConfigureResource(r => r.AddService("shop-api"))
+    .WithTracing(t => t.AddSource("Demo.Shop"))
+    .WithMetrics(m => m.AddMeter("Demo.Shop"))
+    .WithLogging()
+    .UseOtlpExporter();                       // endpoint and protocol come from OTEL_EXPORTER_OTLP_* variables
+```
+
+Verified with the `otel/opentelemetry-collector` 0.167.0 container (receiver `otlp` on 4317/gRPC and 4318/HTTP, exporter `debug`) and `OpenTelemetry.Exporter.OpenTelemetryProtocol` 1.22.0: with `OTEL_EXPORTER_OTLP_PROTOCOL=grpc` and `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14317` and then with `http/protobuf` on `http://localhost:14318` the collector received the span `Checkout` with `service.name: shop-api`, the metric `shop.orders` and the log record `Order {OrderId} placed` with the attribute `OrderId: Int(42)` and the **same Trace ID** as the span — logs and traces are correlated with no extra code. For HTTP it was enough to give the base address: the exporter adds the paths `/v1/traces`, `/v1/metrics`, `/v1/logs` itself. The defaults are gRPC and `http://localhost:4317`.
 
 Verified with in-memory exporters: after `using (source.StartActivity("Checkout")) …` the span list holds one span `Checkout` with the tag `user=ann`; the metrics `shop.orders` and `shop.queue.length` were exported after `ForceFlush`.
 

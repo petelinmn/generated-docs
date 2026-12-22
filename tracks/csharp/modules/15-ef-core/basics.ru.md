@@ -8,8 +8,8 @@ slug: 15-ef-core
 part: 2
 tags: [ef-core, orm, dbcontext, linq, change-tracking, migrations, sqlite]
 versions: "EF Core 11.0, .NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # EF Core: базовая теория
@@ -208,6 +208,7 @@ dotnet ef migrations script
 - `migrations add` создал три файла: `20261121042657_InitialCreate.cs` (сама миграция), `20261121042657_InitialCreate.Designer.cs` (метаданные) и `AppContext2ModelSnapshot.cs` (снимок текущей модели — с ним сравнивается следующая миграция).
 - `database update` применил миграцию и записал её в таблицу `__EFMigrationsHistory`.
 - `migrations script` выдал SQL-скрипт для ручного применения.
+- В проекте, который ещё ни разу не восстанавливался, `dotnet ef` останавливается с «Unable to retrieve project metadata. Restore the project…»: сначала выполни `dotnet restore` или `dotnet build`.
 
 Миграция — это класс с методами `Up` (применить) и `Down` (откатить):
 

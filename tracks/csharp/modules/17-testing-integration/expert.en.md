@@ -8,8 +8,8 @@ slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-server, host-factory, test-pyramid, flaky-tests, interview-questions]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Integration tests: expert
@@ -41,7 +41,7 @@ An in-memory host does not go through the network, TLS, real Kestrel limits (bod
 |---|---|
 | Running the application | `WebApplicationFactory<Program>`, `CreateClient()`, `CreateDefaultClient()` |
 | Host settings | `ConfigureWebHost`, `WithWebHostBuilder`, `UseEnvironment`, `ConfigureAppConfiguration` |
-| Replacing services | `ConfigureTestServices` (`Microsoft.AspNetCore.TestHost`), `RemoveAll<T>()` |
+| Replacing services | `ConfigureTestServices` (`Microsoft.AspNetCore.TestHost`), `RemoveAll<T>()`; for a `DbContext` also `RemoveAll<IDbContextOptionsConfiguration<T>>()` |
 | The client | `WebApplicationFactoryClientOptions` (`AllowAutoRedirect`, `BaseAddress`, `HandleCookies`) |
 | Application services | `factory.Services`, `factory.Server` |
 | xUnit fixtures | `IClassFixture<T>`, `ICollectionFixture<T>`, `IAsyncLifetime` |
@@ -53,7 +53,7 @@ An in-memory host does not go through the network, TLS, real Kestrel limits (bod
 
 **2. The in-memory SQLite connection.** The database vanishes when the connection closes: if the context opens and closes the connection itself, each request will see an empty database. Pass an open connection (`UseSqlite(_connection)`).
 
-**3. `Program` is not visible.** A compile error with `WebApplicationFactory<Program>`: you need `public partial class Program { }`.
+**3. `Program` and the .NET version.** On .NET 8–9 `WebApplicationFactory<Program>` does not compile without `public partial class Program { }`: the type is internal. Since .NET 10 a source generator adds the declaration, and on .NET 11 the tests compiled without it (verified); an explicit declaration is left only for older target frameworks.
 
 **4. `ConfigureTestServices` is not found** without `using Microsoft.AspNetCore.TestHost;` (verified: `CS1061`).
 
@@ -64,6 +64,18 @@ An in-memory host does not go through the network, TLS, real Kestrel limits (bod
 **7. Flaky tests.** Causes: shared data, real time, races with background processing, order. The cure is isolation and controlled dependencies, not retries and `Thread.Sleep`.
 
 **8. Start-up time.** Every new factory is a new application start (in the verified tests about a second per start); do not create one for every small thing.
+
+**9. Replacing the database provider.** `RemoveAll<DbContextOptions<AppDb>>()` alone is not enough: the `UseSqlite(...)` from `Program` stays as an `IDbContextOptionsConfiguration<AppDb>` and is applied to the new registration. When SQLite was replaced with PostgreSQL the test failed with `InvalidOperationException: Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Npgsql.EntityFrameworkCore.PostgreSQL' have been registered in the service provider. Only a single database provider can be registered in a service provider.`; after `RemoveAll<IDbContextOptionsConfiguration<AppDb>>()` it passed (verified).
+
+## Code review checklist
+
+- Each test class gets its own data or clears it; no test counts "everything in the table" in a shared database.
+- External dependencies (time, mail, payments, HTTP) are replaced in `ConfigureTestServices`; the database is replaced together with `IDbContextOptionsConfiguration<T>`.
+- The in-memory SQLite connection is opened once, held by the factory and disposed in `Dispose(bool)`.
+- Tests check the status code and the body (ProblemDetails for errors), not only "no exception".
+- Requests get `TestContext.Current.CancellationToken`; there are no `Thread.Sleep` and retries instead of synchronization.
+- Container tests are marked and skipped without Docker; images are pinned to a version.
+- Background services that interfere with tests are disabled or replaced.
 
 ## Trade-offs and alternatives
 
@@ -89,9 +101,9 @@ The factory builds the application's host for a test; `TestServer` is an in-memo
 
 </details>
 
-<details><summary>3. Why is `public partial class Program` needed?</summary>
+<details><summary>3. Why was `public partial class Program` needed, and is it still needed?</summary>
 
-With top-level statements the `Program` class is generated as internal; to let `WebApplicationFactory<Program>` see it from another project, the type is exposed through a partial declaration.
+With top-level statements the `Program` class is generated as internal; to let `WebApplicationFactory<Program>` see it from another project, the type was exposed through a partial declaration. Since .NET 10 a Web SDK source generator emits this declaration itself, so on .NET 10+ it is redundant (verified on .NET 11: `typeof(Program).IsPublic` is `True` without it).
 
 </details>
 
@@ -162,3 +174,4 @@ InMemory does not check constraints and does not execute SQL; the divergence com
 - [Integration tests in ASP.NET Core](https://learn.microsoft.com/aspnet/core/test/integration-tests)
 - [Choosing an EF Core testing strategy](https://learn.microsoft.com/ef/core/testing/choosing-a-testing-strategy)
 - [`TestServer`](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.testhost.testserver)
+- [What's new in ASP.NET Core 10: testing apps with top-level statements](https://learn.microsoft.com/aspnet/core/release-notes/aspnetcore-10.0#better-support-for-testing-apps-with-top-level-statements)

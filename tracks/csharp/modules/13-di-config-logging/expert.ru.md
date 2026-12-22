@@ -8,8 +8,8 @@ slug: 13-di-config-logging
 part: 2
 tags: [dependency-injection, service-provider, disposal, constructor-selection, options-factory, configuration-providers, logging-pipeline, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # DI, конфигурация, логирование: экспертная теория
@@ -83,6 +83,16 @@ updated: 2026-11-22
 **7. `ClearProviders` требует `using Microsoft.Extensions.Logging;`.** Без директивы метод расширения не виден (проверено).
 
 **8. Service Locator.** Вызов `provider.GetService<T>()` из бизнес-кода прячет зависимости: класс нельзя понять по конструктору и сложно тестировать.
+
+## Чек-лист code review
+
+- Singleton зависит от `Scoped`-сервиса (напрямую или через цепочку): захваченная зависимость; `ValidateScopes`/`ValidateOnBuild` должны быть включены в тестах и при разработке.
+- `IServiceProvider`/`GetService` в бизнес-коде (Service Locator) вместо параметров конструктора.
+- Освобождаемый сервис зарегистрирован как `Transient` и запрашивается из корневого провайдера: экземпляры живут до освобождения провайдера.
+- Настройки читаются строками из `IConfiguration` вместо типизированных options с `ValidateOnStart`.
+- `IOptions<T>` там, где значение должно меняться во время работы (нужны `IOptionsMonitor<T>`/`IOptionsSnapshot<T>`).
+- Логирование через интерполяцию строк (`$"…"`) вместо шаблона с именованными параметрами; логирование на горячем пути без `[LoggerMessage]`.
+- Секреты в `appsettings.json` в репозитории вместо переменных окружения, user secrets или хранилища секретов.
 
 ## Компромиссы и альтернативы
 

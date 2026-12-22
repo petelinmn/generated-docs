@@ -7,9 +7,9 @@ doc: advanced
 slug: 22-observability
 part: 3
 tags: [opentelemetry, distributed-tracing, trace-context, instrumentation, exporters, health-checks, correlation]
-versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Наблюдаемость: продвинутая теория
@@ -36,7 +36,18 @@ builder.Services.AddOpenTelemetry()
 
 Ресурс (`service.name` и другие атрибуты) говорит, **кто** излучает сигналы. Для отправки на сборщик (collector) и в бэкенды (Jaeger, Tempo, Prometheus и т. д.) добавляют экспортёр OTLP (`.AddOtlpExporter()` или `UseOtlpExporter()`); адрес обычно задают переменной окружения `OTEL_EXPORTER_OTLP_ENDPOINT`.
 
-> ⚠️ Проверить: отправка по OTLP на настоящий сборщик в этом материале не запускалась (нет коллектора); проверены только in-memory-экспортёры и локальные слушатели. Схема и имена переменных окружения — по документации OpenTelemetry; сверьте их перед использованием.
+Все три сигнала уходят на сборщик одним вызовом:
+
+```csharp
+builder.Services.AddOpenTelemetry()
+    .ConfigureResource(r => r.AddService("shop-api"))
+    .WithTracing(t => t.AddSource("Demo.Shop"))
+    .WithMetrics(m => m.AddMeter("Demo.Shop"))
+    .WithLogging()
+    .UseOtlpExporter();                       // endpoint and protocol come from OTEL_EXPORTER_OTLP_* variables
+```
+
+Проверено с контейнером `otel/opentelemetry-collector` 0.167.0 (приёмник `otlp` на 4317/gRPC и 4318/HTTP, экспортёр `debug`) и `OpenTelemetry.Exporter.OpenTelemetryProtocol` 1.22.0: с `OTEL_EXPORTER_OTLP_PROTOCOL=grpc` и `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14317`, а затем с `http/protobuf` на `http://localhost:14318` сборщик получил span `Checkout` с `service.name: shop-api`, метрику `shop.orders` и запись лога `Order {OrderId} placed` с атрибутом `OrderId: Int(42)` и **тем же Trace ID**, что у span'а, — логи и трассы связаны без дополнительного кода. Для HTTP хватило базового адреса: пути `/v1/traces`, `/v1/metrics`, `/v1/logs` экспортёр добавляет сам. По умолчанию — gRPC и `http://localhost:4317`.
 
 Проверено с in-memory-экспортёрами: после `using (source.StartActivity("Checkout")) …` в списке спанов один спан `Checkout` с тегом `user=ann`; метрики `shop.orders` и `shop.queue.length` экспортированы после `ForceFlush`.
 

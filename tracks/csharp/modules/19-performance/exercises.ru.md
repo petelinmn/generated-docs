@@ -7,8 +7,8 @@ doc: exercises
 slug: 19-performance
 part: 3
 tags: [performance, allocations, span, array-pool, linq, boxing, gc]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Производительность

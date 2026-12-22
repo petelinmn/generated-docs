@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [architecture, clean-architecture, ddd, cqrs, vertical-slices, hexagonal-architecture, architecture-tests]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Архитектура приложений
@@ -60,7 +60,7 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 |---|---|
 | [1. Базовая теория](basics.ru.md) | зачем архитектура, слои и правило зависимостей, богатая модель, value objects, корень композиции |
 | [2. Продвинутая теория](advanced.ru.md) | Clean/Hexagonal, порты и адаптеры, CQRS и медиатор, срезы, основы DDD, доменные события, архитектурные тесты |
-| [3. Экспертная теория](expert.ru.md) | bounded context и ACL, Outbox и согласованность, монолит против микросервисов, репозиторий и EF Core, подвохи, 12 вопросов с собеседований |
+| [3. Экспертная теория](expert.ru.md) | bounded context и ACL, карта контекстов, Outbox и Inbox в EF Core, саги, монолит против микросервисов, репозиторий и EF Core, NetArchTest, подвохи, чек-лист code review, 15 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
 | 5. Запускаемые примеры | ещё не создан — `/learn csharp 21-architecture level 5` |
 | 6. Тесты | ещё не создан — `/learn csharp 21-architecture level 6` |

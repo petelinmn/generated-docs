@@ -8,8 +8,8 @@ slug: 08-exceptions
 part: 1
 tags: [two-pass-exception-handling, exception-clauses, stack-trace, rethrow, exception-filters, unhandled-exceptions, exception-cost, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Исключения: экспертная теория
@@ -116,9 +116,30 @@ updated: 2026-11-22
 
 `try { throw A } finally { throw B }` — вызывающий получил `B` без `InnerException`: исходная ошибка потеряна.
 
+```csharp
+try
+{
+    try { throw new Exception("A"); }
+    finally { throw new Exception("B"); }
+}
+catch (Exception e) { Console.WriteLine($"{e.Message} {e.InnerException is null}"); }
+```
+
+```text
+B True
+```
+
 ### Возвращаемое значение фиксируется до finally
 
 `try { return x; } finally { x = 99; }` вернул `1`. Но если возвращается ссылка на изменяемый объект, `finally` его изменит (в списке стало 2 элемента).
+
+```csharp
+Console.WriteLine(F());          // 1
+Console.WriteLine(G().Count);    // 2
+
+static int F() { int x = 1; try { return x; } finally { x = 99; } }
+static List<int> G() { var l = new List<int> { 1 }; try { return l; } finally { l.Add(2); } }
+```
 
 ### Фильтр выполняется до finally
 
@@ -138,7 +159,13 @@ updated: 2026-11-22
 
 ### Деление: целые и вещественные
 
-`1 / 0` для `int` — исключение, а `1.0 / 0` — `∞` без исключения.
+Целочисленное деление на ноль — исключение, а вещественное даёт `∞` без исключения. С константами компилятор ловит это раньше: `1 / 0` — ошибка `CS0020`, поэтому проверять нужно с переменной.
+
+```csharp
+int zero = 0;
+Console.WriteLine(1.0 / zero);   // ∞
+Console.WriteLine(1 / zero);     // DivideByZeroException
+```
 
 ### Фильтр, который возвращает false
 
@@ -147,6 +174,16 @@ updated: 2026-11-22
 ### Стоимость броска
 
 20 000 бросков ≈ 37 мс против ≈ 0,3 мс для `TryParse`: исключения не подходят для ожидаемых результатов.
+
+## Чек-лист code review
+
+- `catch (Exception)` без фильтра и без повторного выброса в коде, который не может обработать любую ошибку; пустой `catch { }`.
+- `throw ex;` вместо `throw;` (анализатор CA2200): исходный стек потерян.
+- Оборачивающее исключение без исходного в `InnerException`.
+- Исключения для ожидаемых исходов (валидация, «не найдено» на горячем пути) вместо `TryXxx` или результата.
+- `finally` или `Dispose`, которые могут бросить исключение и скрыть исходную ошибку.
+- Фильтр `when (…)` с побочными эффектами, кроме логирования, или фильтр, который сам может бросить исключение.
+- Ручные проверки аргументов вместо `ArgumentNullException.ThrowIfNull` и подобных методов; потерянное имя параметра.
 
 ## Компромиссы и альтернативы
 
@@ -261,11 +298,11 @@ updated: 2026-11-22
 
 </details>
 
-**13. Подвох: почему `1 / 0` бросает исключение, а `1.0 / 0` нет?**
+**13. Подвох: почему `1 / zero` бросает исключение, а `1.0 / zero` нет (`int zero = 0`)?**
 
 <details><summary>Ответ</summary>
 
-Целочисленное деление на ноль не имеет результата и бросает `DivideByZeroException`; для чисел с плавающей точкой стандарт IEEE 754 определяет бесконечность и `NaN` (проверено: `∞`).
+Целочисленное деление на ноль не имеет результата и бросает `DivideByZeroException`; для чисел с плавающей точкой стандарт IEEE 754 определяет бесконечность и `NaN` (проверено: `∞`). С литералами `1 / 0` не компилируется (`CS0020`).
 
 </details>
 
@@ -329,13 +366,15 @@ catch (Exception) when (Log()) { Console.Write("catch"); }
 - Исключения в `async`: 10 · Async/await
 - `checked`/`unchecked` и переполнение: [02 · Типы и переменные](../02-types-and-variables/basics.ru.md)
 - Методы и итераторы: [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/expert.ru.md)
+- Справочник: [08a · Справочник исключений и обработки ошибок .NET](../08a-exceptions-catalog/overview.ru.md)
 
 ## Источники
 
 - [Исключения в C#](https://learn.microsoft.com/dotnet/csharp/fundamentals/exceptions/)
 - [Рекомендации по исключениям](https://learn.microsoft.com/dotnet/standard/exceptions/best-practices-for-exceptions)
-- [Структура обработки исключений в CLR (ECMA-335, раздел I.12.4.2)](https://learn.microsoft.com/dotnet/standard/clr)
+- [Структура обработки исключений в CLR (ECMA-335, раздел I.12.4.2)](https://www.ecma-international.org/publications-and-standards/standards/ecma-335/)
 - [Exception](https://learn.microsoft.com/dotnet/api/system.exception)
+- [CA2200: сохраняйте сведения о стеке](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200)
 - [ExceptionHandlingClause](https://learn.microsoft.com/dotnet/api/system.reflection.exceptionhandlingclause)
 - [Environment.FailFast](https://learn.microsoft.com/dotnet/api/system.environment.failfast)
 - [Операторы checked и unchecked](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked)

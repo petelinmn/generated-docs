@@ -8,9 +8,9 @@ slug: 22-observability
 part: 3
 levels: [1, 2, 3, 4]
 tags: [observability, logging, metrics, tracing, opentelemetry, health-checks, sampling]
-versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
-status: draft
-updated: 2026-12-07
+versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Наблюдаемость
@@ -60,7 +60,7 @@ using (var span = source.StartActivity("PlaceOrder"))     // null when nobody li
 |---|---|
 | [1. Базовая теория](basics.ru.md) | три сигнала, структурные логи, `Meter` и инструменты, `ActivitySource`, health checks |
 | [2. Продвинутая теория](advanced.ru.md) | OpenTelemetry SDK, распространение контекста W3C, теги и статусы, сэмплирование, практики метрик, корреляция, пробы |
-| [3. Экспертная теория](expert.ru.md) | модель источник—слушатель, `Tags` и `TagObjects`, кардинальность, head/tail-выборка, SLI/SLO, диагностика, подвохи, 13 вопросов с собеседований |
+| [3. Экспертная теория](expert.ru.md) | модель источник—слушатель, `Tags` и `TagObjects`, кардинальность, head/tail-выборка, SLI/SLO, OTLP на сборщик, инструменты диагностики, `AddException`, ссылки, `InstrumentAdvice`, `IMeterFactory`, подвохи, чек-лист code review, 16 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
 | 5. Запускаемые примеры | ещё не создан — `/learn csharp 22-observability level 5` |
 | 6. Тесты | ещё не создан — `/learn csharp 22-observability level 6` |

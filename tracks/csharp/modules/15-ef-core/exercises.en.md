@@ -7,8 +7,8 @@ doc: exercises
 slug: 15-ef-core
 part: 2
 tags: [ef-core, projection, n-plus-one, optimistic-concurrency, interceptors, soft-delete]
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: EF Core

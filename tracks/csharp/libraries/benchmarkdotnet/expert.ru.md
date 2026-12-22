@@ -8,8 +8,8 @@ slug: benchmarkdotnet
 part: 2
 tags: [benchmarkdotnet, toolchains, jit, tiered-compilation, statistics, interview-questions]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # BenchmarkDotNet: экспертный уровень
@@ -33,7 +33,41 @@ BenchmarkDotNet не измеряет код в вашем процессе. О�
 
 Проверено косвенно: дочерний процесс в нашей среде действительно требовал доступа к `.csproj` (ошибка «Unable to find … and its subfolders» из глубокой папки); значения `IterationCount`, `WarmupCount`, `LaunchCount` печатались в заголовке отчёта.
 
-> ⚠️ Проверить: внутренние стадии (*Pilot*, *Overhead*) и поведение in-process toolchain в этом материале не исследовались; сверьтесь с документацией — в версии 0.16 API in-process toolchain отличается от 0.15.
+Стадии видны в журнале запуска. Проверено в 0.16.0-preview.2: строки `WorkloadJitting`, `WorkloadPilot` (подбор числа операций: `1 op`, `16 op`, `32 op`…), `WorkloadWarmup`, `WorkloadActual`, `WorkloadResult` и `WorkloadExtra` — одна дополнительная итерация для каждого бенчмарка с `MemoryDiagnoser` (6 строк на 6 таких бенчмарков). Стадий `Overhead*`, которые описывает документация линейки 0.15, не было.
+
+**In-process toolchain.** `[InProcess]` (или `--inProcess`) запускает бенчмарк через `InProcessEmitToolchain` прямо в процессе-хосте: проверено — в отчёте `Toolchain=InProcessEmitToolchain`, а в журнале для него нет строки `Benchmark Process … has exited`, которая есть у обычных заданий. Он быстрее стартует и не требует дочерней сборки, но бенчмарк делит процесс (состояние JIT, настройки GC, загруженный код) с самим BenchmarkDotNet, и сравнивать среды выполнения нельзя.
+
+## Справочник
+
+| Атрибут | Назначение |
+|---|---|
+| `[Benchmark]`, `Baseline = true`, `OperationsPerInvoke = n` | измеряемый метод; база сравнения; время делится на `n` операций |
+| `[Params(…)]`, `[ParamsSource(nameof(…))]`, `[ParamsAllValues]` | значения поля/свойства: список, член, который их возвращает, все значения `bool`/`enum` |
+| `[Arguments(…)]`, `[ArgumentsSource(nameof(…))]` | аргументы самого метода бенчмарка |
+| `[GlobalSetup]`/`[GlobalCleanup]` | один раз на бенчмарк, вне замера |
+| `[IterationSetup]`/`[IterationCleanup]` (`Target = …`) | перед каждой итерацией; вынуждает `InvocationCount = 1`, `UnrollFactor = 1` |
+| `[BenchmarkCategory]`, `[GroupBenchmarksBy(…)]`, `[CategoriesColumn]` | группировка в отчёте и фильтр `--anyCategories` |
+| `[SimpleJob(…)]`, `[ShortRunJob]`, `[MediumRunJob]`, `[LongRunJob]`, `[DryJob]`, `[InProcess]` | задания запуска |
+| `[MemoryDiagnoser]`, `[ThreadingDiagnoser]`, `[ExceptionDiagnoser]`, `[DisassemblyDiagnoser]`, `[EventPipeProfiler(…)]` | диагносты: выделения, пул потоков и блокировки, исключения, ассемблер JIT, трасса |
+| `[RankColumn]`, `[MedianColumn]`, `[MinColumn]`, `[MaxColumn]` | дополнительные столбцы |
+
+| Параметр командной строки (`BenchmarkSwitcher`) | Что делает |
+|---|---|
+| `--list flat` | список бенчмарков без запуска |
+| `--filter "*Bench.Concat*" "*Span*"` | запуск по маскам |
+| `--job dry` / `short` / `medium` / `long` | добавить задание такого вида |
+| `--exporters json csv` | дополнительные форматы отчёта |
+| `--inProcess`, `--runtimes net10.0 net11.0`, `--memory` | toolchain, среды выполнения, `MemoryDiagnoser` |
+
+Проверено (0.16.0-preview.2, .NET 11) с `BenchmarkSwitcher.FromAssembly(...).Run(args)`:
+
+- `--list flat` вывел все 16 бенчмарков как `Class.Method`; `--filter` с двумя масками запустил только их;
+- `[ArgumentsSource]` и `[Arguments(10), Arguments(20)]` дали по строке на набор (столбцы `s`, `n`); `[ParamsAllValues]` на `bool` — `False` и `True`; `[ParamsSource]` — `8` и `64`;
+- `[IterationSetup(Target = nameof(SortCopy))]` вынес метод в отдельное задание с `InvocationCount = 1`, `UnrollFactor = 1`, и BenchmarkDotNet предупредил `MinIterationTime`: итерация из одного вызова слишком коротка для точного замера;
+- `OperationsPerInvoke = 16` для цикла из 16 шагов дал `0.96 ns` на операцию;
+- `[ExceptionDiagnoser]` показал `Exceptions 1.0000` у метода, бросающего исключение, `[ThreadingDiagnoser]` — `Completed Work Items 1.0167` у `Task.Run`;
+- по умолчанию результаты — `*-report-github.md`, `*-report.csv`, `*-report.html` в `BenchmarkDotNet.Artifacts/results`; `--exporters json` добавил `*-report-full-compressed.json`;
+- на время запуска BenchmarkDotNet переключил схему питания Windows на «Высокая производительность» (`Setup power plan` в журнале) и затем вернул прежнюю.
 
 ## Грани и подвохи
 
@@ -55,7 +89,13 @@ BenchmarkDotNet не измеряет код в вашем процессе. О�
 
 **9. Микро vs макро.** Выигрыш в наносекундах не значим, если метод вызывается редко; сначала профилируйте приложение.
 
-**10. Параллельные запуски.** Не запускайте бенчмарки одновременно с другой нагрузкой на машине — шум.
+**10. Параллельные запуски.** Не запускайте бенчмарки одновременно с другой нагрузкой на машине — шум. Проверено: повторный запуск примера из [базового уровня](basics.ru.md) при загрузке CPU другими программами на 43 % дал `Concat N=100 — 3,076.9 ns` вместо `904.1 ns` и `Error`, в разы больший `StdDev`, а `Allocated` не изменился (`12576 B`, `768 B`, `1025976 B`, `4576 B`).
+
+**11. `[IterationSetup]` искажает короткие бенчмарки.** Он вынуждает один вызов на итерацию (`InvocationCount = 1`) и предупреждение `MinIterationTime` (проверено); для методов в микросекунды готовьте данные в `[GlobalSetup]` или удлиняйте итерацию.
+
+**12. `Dry` измеряет холодный старт.** `--job dry` дал `89,100 ns` для метода с установившимся временем `2.2 ns` (проверено): один вызов без прогрева включает JIT-компиляцию. Он нужен, чтобы проверить, что бенчмарки запускаются, а не ради цифр.
+
+**13. `[InProcess]` не изолирован.** Бенчмарк живёт в процессе-хосте (проверено: дочернего процесса нет); разные среды выполнения и настройки уровня процесса так не сравнить.
 
 ## Компромиссы и альтернативы
 
@@ -66,6 +106,16 @@ BenchmarkDotNet не измеряет код в вашем процессе. О�
 | Профилировщики (dotnet-trace, PerfView) | находят узкие места в реальном приложении | не дают точных сравнений вариантов |
 | Нагрузочные тесты (k6, NBomber) | реальные сценарии | не про отдельный метод |
 | Встроенные счётчики и метрики | в продакшене | косвенные |
+
+## Чек-лист code review
+
+- Собран и запущен ли проект в Release, на целевой среде выполнения, с версией BenchmarkDotNet, которая её распознаёт?
+- Возвращают ли бенчмарки результат или используют `Consumer`, чтобы ничего не выбросилось как мёртвый код?
+- Подготовка — в `[GlobalSetup]`, а `[IterationSetup]` — только там, где состояние действительно нужно обновлять?
+- Есть ли `Baseline` и `[MemoryDiagnoser]`; делаются ли выводы по `Ratio` и `Allocated`, а не по абсолютным наносекундам?
+- Реалистичны ли и параметризованы ли размеры входа (`[Params]`, `[Arguments]`)?
+- Используются ли укороченные задания (`SimpleJob` с малыми числами, `Dry`) только для проверки, а не для публикуемых цифр?
+- Сравнение — на одной машине без фоновой нагрузки, и окружение записано вместе с результатами?
 
 ## Вопросы с собеседований
 
@@ -135,6 +185,24 @@ BenchmarkDotNet не измеряет код в вашем процессе. О�
 
 </details>
 
+<details><summary>12. Что делают `WorkloadPilot` и `WorkloadWarmup`?</summary>
+
+Пилот подбирает, сколько операций нужно на итерацию, чтобы она длилась достаточно долго (в журнале `1 op`, `16 op`, `32 op`…); прогрев гоняет итерации, пока JIT не закончит свои уровни, и только потом `WorkloadActual` измеряет (проверено по журналу).
+
+</details>
+
+<details><summary>13. Подвох: бенчмарк `Math.Sqrt(i)` в цикле так же быстр, как пустой цикл. Почему?</summary>
+
+Результат не используется, и JIT удалил вычисление как мёртвый код (проверено: `Ratio 0.92` против пустого цикла и `5.59`, когда сумма возвращается). Верните значение или передайте его в `Consumer.Consume`.
+
+</details>
+
+<details><summary>14. Когда уместен `[InProcess]`?</summary>
+
+Когда дочерняя сборка невозможна или слишком медленна (ограниченные среды, быстрые проверки). Цена — отсутствие изоляции: бенчмарк идёт в процессе самого BenchmarkDotNet (проверено: `InProcessEmitToolchain`, дочернего процесса нет), поэтому сравнивать среды выполнения и настройки процесса нельзя.
+
+</details>
+
 ## Связанные материалы
 
 - Назад: [продвинутый](advanced.ru.md). Проверьте себя: [квиз](quiz.ru.md) и [упражнения](exercises.ru.md).
@@ -147,3 +215,6 @@ BenchmarkDotNet не измеряет код в вашем процессе. О�
 - [BenchmarkDotNet: How it works](https://benchmarkdotnet.org/articles/guides/how-it-works.html)
 - [BenchmarkDotNet: Toolchains](https://benchmarkdotnet.org/articles/configs/toolchains.html)
 - [.NET: Tiered compilation](https://learn.microsoft.com/dotnet/core/runtime-config/compilation)
+- [BenchmarkDotNet: параметризация](https://benchmarkdotnet.org/articles/features/parameterization.html)
+- [BenchmarkDotNet: аргументы командной строки](https://benchmarkdotnet.org/articles/guides/console-args.html)
+- [BenchmarkDotNet: диагносты](https://benchmarkdotnet.org/articles/configs/diagnosers.html)

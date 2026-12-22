@@ -8,8 +8,8 @@ slug: 13a-di-options-configuration-catalog
 part: 2
 tags: [dependency-injection, service-lifetime, keyed-services, disposal, options-pattern, options-validation, configuration, generic-host, background-service]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.1"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник DI, Options и Configuration: продвинутая теория

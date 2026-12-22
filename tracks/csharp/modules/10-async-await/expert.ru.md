@@ -8,8 +8,8 @@ slug: 10-async-await
 part: 2
 tags: [async-await, state-machine, awaitable, execution-context, async-local, valuetask, task-scheduler, thread-pool-starvation, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Async/await: экспертная теория
@@ -224,6 +224,16 @@ Console.WriteLine(Thread.CurrentThread.IsThreadPoolThread);   // True
 **7. Одинаковые готовые задачи.** `Task.FromResult(true)` возвращает кэшированный экземпляр: `ReferenceEquals(Task.FromResult(true), Task.FromResult(true))` — `True` (проверено). Сравнивать задачи по ссылке нельзя.
 
 **8. `lock` и `await`.** `lock (o) { await ... }` — ошибка компиляции `CS1996`: поток после `await` может быть другим, а `Monitor` привязан к потоку. Нужен `SemaphoreSlim.WaitAsync`.
+
+## Чек-лист code review
+
+- Sync over async: `.Result`, `.Wait()`, `GetAwaiter().GetResult()` в коде, который может выполняться под контекстом или на потоках пула (взаимоблокировки, голодание).
+- `async void` вне обработчиков событий; fire-and-forget (`_ = DoAsync()`) без перехвата и логирования исключения.
+- `CancellationToken` принимается, но не передаётся дальше (в `Task.Delay`, HTTP, базу данных), или `OperationCanceledException` проглатывается в `catch (Exception)`.
+- Независимые операции ожидаются по очереди вместо `Task.WhenAll`; `Select(async …)` передаётся в `WhenAll` без материализации.
+- Нет `ConfigureAwait(false)` в библиотечном коде, который могут вызвать из UI или из контекста старого ASP.NET.
+- `TaskCompletionSource` в библиотечном коде без `RunContinuationsAsynchronously`.
+- `ValueTask` ожидается дважды, сохраняется или многократно превращается в `.AsTask()`.
 
 ## Компромиссы и альтернативы
 

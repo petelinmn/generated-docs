@@ -8,8 +8,8 @@ slug: 02b-numeric-types-and-math
 part: 1
 tags: [numeric-types, integer-overflow, floating-point, decimal, rounding]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: .NET numbers and math reference

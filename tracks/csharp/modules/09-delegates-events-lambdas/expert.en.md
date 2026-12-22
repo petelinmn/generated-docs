@@ -8,8 +8,8 @@ slug: 09-delegates-events-lambdas
 part: 1
 tags: [delegate-internals, multicast-delegate, display-class, lambda-caching, event-accessors, function-pointers, closures, delegate-equality, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Delegates, events, lambdas: expert
@@ -57,7 +57,7 @@ For the declaration `public event EventHandler<ValueEventArgs>? Changed;` the co
 | the method `remove_Changed` | unsubscribing: `-=` |
 | the event `Changed` | metadata linking `add`/`remove` |
 
-Only `add` and `remove` are visible from outside, so an event cannot be assigned or raised (CS0070). Inside the class the name `Changed` refers to the field, so `Changed?.Invoke(...)` works. The accessors of field-like events are generated thread-safe (by the specification: the field is updated with a compare-and-swap loop). If you write `add`/`remove` by hand, thread safety is up to you.
+Only `add` and `remove` are visible from outside, so an event cannot be assigned or raised (CS0070). Inside the class the name `Changed` refers to the field, so `Changed?.Invoke(...)` works. The accessors of field-like events are generated thread-safe (verified by the IL: the field is updated with a compare-and-swap loop, `Interlocked.CompareExchange`). If you write `add`/`remove` by hand, thread safety is up to you.
 
 ### Function pointers
 
@@ -73,7 +73,7 @@ Unsafe code has the type `delegate*<…>`: a "bare" pointer to a method with no 
 
 ## Reference
 
-> ⚠️ Verify: the language versions in the lambda forms table and the version since which method groups of static methods are cached (C# 11) are given from memory, not from the official documentation; the forms themselves work on C# 15 (verified by running). The statement about thread-safe accessors of field-like events is based on the language specification and was not verified by running.
+The versions in the lambda forms table were checked by compiling with `LangVersion` one version lower (an error) and with the stated one (no error). The caching of static method groups was checked the same way: with `LangVersion=10` each conversion allocated 56 bytes and gave a new object, with `11` — 0 bytes and the same object. The thread safety of field-like event accessors was checked by the IL of `add_Changed`: it calls `Delegate.Combine` and `Interlocked.CompareExchange` in a loop.
 
 ### Standard delegate types
 
@@ -101,7 +101,7 @@ Unsafe code has the type `delegate*<…>`: a "bare" pointer to a method with no 
 | an explicit return type | `int (int x) => x` | C# 10 |
 | attributes on a lambda | `[Obsolete] (int x) => x` | C# 10 |
 | default parameters and `params` | `(int x, int y = 10) => x + y` | C# 12 |
-| a method group | `Func<int,int> f = Twice;` | C# 1 |
+| a method group | `Func<int,int> f = Twice;` | C# 2 (in C# 1 only `new D(Twice)`) |
 
 ### What a closure captures
 
@@ -138,9 +138,31 @@ A `Func<int>` with `1, 2, 3` returned `3`; the values of the first two are lost.
 
 `combined -= l2` (a lambda with the same text) left the handler: the output is still `lam`.
 
+```csharp
+Action la = () => Console.WriteLine("lam");
+Action combined = la;
+combined -= () => Console.WriteLine("lam");   // another delegate: nothing is removed
+combined();
+```
+
+```text
+lam
+```
+
 ### A copy of a delegate does not see changes
 
 `Action copy = orig; orig += …; copy();` called only the original method: `+=` creates a new delegate.
+
+```csharp
+Action orig = () => Console.Write("o ");
+Action copy = orig;
+orig += () => Console.Write("added ");
+copy();
+```
+
+```text
+o
+```
 
 ### A closure keeps extra objects alive
 
@@ -169,6 +191,16 @@ The first handler unsubscribed itself in `Set(1)`; the second dispatch called on
 ### Two identical lambda expressions are not equal
 
 `(Func<int>)(() => 1) == (Func<int>)(() => 1)` — `False`: different methods.
+
+## Code review checklist
+
+- A subscription without an unsubscription on an object that lives shorter than the publisher: a memory leak through the event.
+- Unsubscribing with a new lambda (`-= () => …`): nothing is removed; keep the delegate in a field or return `IDisposable`.
+- Raising an event without `?.Invoke` or through a field read twice (`if (E != null) E(…)`): a race with unsubscription.
+- A multicast `Func<T>` whose result is used: only the last handler's value is returned.
+- A lambda in a hot path that captures variables or `this`, or an instance method group created in a loop: an allocation on every call; `static` lambdas show the intent.
+- `async void` lambdas passed as `Action`: exceptions cannot be caught by the caller.
+- A public delegate field instead of an `event`: outside code can overwrite or raise it.
 
 ## Trade-offs and alternatives
 
@@ -346,7 +378,7 @@ Iterate `GetInvocationList()` and call each one in its own `try/catch`; then one
 - [Delegates](https://learn.microsoft.com/dotnet/csharp/programming-guide/delegates/)
 - [Events](https://learn.microsoft.com/dotnet/csharp/programming-guide/events/)
 - [Lambda expressions](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions)
-- [Specification: anonymous functions and closures](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1214-anonymous-function-expressions)
+- [Specification: anonymous functions and closures](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1222-anonymous-function-expressions)
 - [Function pointers](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-9.0/function-pointers)
 - [MulticastDelegate](https://learn.microsoft.com/dotnet/api/system.multicastdelegate)
 - [Delegate](https://learn.microsoft.com/dotnet/api/system.delegate)

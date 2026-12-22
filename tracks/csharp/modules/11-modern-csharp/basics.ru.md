@@ -8,8 +8,8 @@ slug: 11-modern-csharp
 part: 2
 tags: [pattern-matching, switch-expression, primary-constructor, collection-expressions, required-members, init-only, raw-string-literals]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Современный C#: базовая теория

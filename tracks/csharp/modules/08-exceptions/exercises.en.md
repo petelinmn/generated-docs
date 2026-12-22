@@ -7,8 +7,8 @@ doc: exercises
 slug: 08-exceptions
 part: 1
 tags: [exceptions, custom-exception, rethrow, exception-filters, retry, finally]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Exceptions

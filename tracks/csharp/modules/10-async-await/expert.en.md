@@ -8,8 +8,8 @@ slug: 10-async-await
 part: 2
 tags: [async-await, state-machine, awaitable, execution-context, async-local, valuetask, task-scheduler, thread-pool-starvation, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Async/await: expert
@@ -224,6 +224,16 @@ This matters for thread-dependent code (`[ThreadStatic]`, COM): after `await` th
 **7. Identical ready-made tasks.** `Task.FromResult(true)` returns a cached instance: `ReferenceEquals(Task.FromResult(true), Task.FromResult(true))` is `True` (verified). Do not compare tasks by reference.
 
 **8. `lock` and `await`.** `lock (o) { await ... }` is a compile error `CS1996`: after `await` the thread may differ, and `Monitor` is bound to a thread. Use `SemaphoreSlim.WaitAsync`.
+
+## Code review checklist
+
+- Sync over async: `.Result`, `.Wait()`, `GetAwaiter().GetResult()` in code that can run under a context or on pool threads (deadlocks, starvation).
+- `async void` outside event handlers; fire-and-forget (`_ = DoAsync()`) without catching and logging the exception.
+- A `CancellationToken` is accepted but not passed further down (to `Task.Delay`, HTTP, the database), or `OperationCanceledException` is swallowed by `catch (Exception)`.
+- Independent operations awaited one by one instead of `Task.WhenAll`; `Select(async …)` passed to `WhenAll` without materialization.
+- `ConfigureAwait(false)` missing in library code that may be called from a UI or legacy ASP.NET context.
+- A `TaskCompletionSource` in library code without `RunContinuationsAsynchronously`.
+- A `ValueTask` awaited twice, stored, or converted with `.AsTask()` repeatedly.
 
 ## Trade-offs and alternatives
 

@@ -8,8 +8,8 @@ slug: 10a-async-catalog
 part: 2
 tags: [async-await, task, valuetask, ivaluetasksource, async-state-machine, async-method-builder, synchronization-context, timers, periodic-timer, time-provider, async-streams]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET async catalog: expert
@@ -177,9 +177,7 @@ At every `await` the builder captures the `ExecutionContext` — the container f
 
 ### Timers inside
 
-`Task.Delay`, `System.Threading.Timer`, `PeriodicTimer`, `System.Timers.Timer` and `CancellationTokenSource` with a timeout are built on one runtime timer queue (`TimerQueue`), served by a single native timer. Precision is limited by the system timer resolution: 15.6 ms on Windows by default. Measurement: `Task.Delay(1)`, `Delay(5)` and `Delay(15)` lasted 15.6–16.7 ms each, `Delay(16)` 30 ms, `Delay(50)` 62 ms.
-
-> ⚠️ Verify: in .NET Core there are several timer queues (one per processor) to reduce lock contention; the description is based on the runtime source code and may change between versions.
+`Task.Delay`, `System.Threading.Timer`, `PeriodicTimer`, `System.Timers.Timer` and `CancellationTokenSource` with a timeout are built on the runtime timer queues (`TimerQueue`). There are as many queues as processors, which reduces lock contention: verified through reflection, `TimerQueue.Instances.Length` was 20 on a 20-processor machine and 3 with `DOTNET_PROCESSOR_COUNT=3`. Precision is limited by the system timer resolution: 15.6 ms on Windows by default. Measurement: `Task.Delay(1)`, `Delay(5)` and `Delay(15)` lasted 15.6–16.7 ms each, `Delay(16)` 30 ms, `Delay(50)` 62 ms.
 
 The queue holds an internal timer object, not the `Timer` itself. When no references to the `Timer` remain, the garbage collector collects it, the finalizer stops the internal timer, and the ticks stop ([gotcha](#a-timer-with-no-reference-stops)).
 

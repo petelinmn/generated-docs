@@ -8,8 +8,8 @@ slug: 16-testing-unit
 part: 2
 tags: [unit-testing, xunit-v3, microsoft-testing-platform, test-parallelism, assertions, test-design, interview-questions]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Unit tests: expert
@@ -32,7 +32,7 @@ updated: 2026-11-22
 
 - **Exact type match.** `Assert.Throws<Exception>(...)` **fails** for an `InvalidOperationException` ("Exception type was not an exact match"); `Assert.ThrowsAny<Exception>(...)` passes (verified).
 - **Collection order.** `Assert.Equal(new[]{1,2}, new[]{2,1})` fails ("Collections differ"); an order-insensitive comparison is `Assert.Equivalent` (verified: passes).
-- **Asynchronous code.** `Assert.Throws<T>(() => throw …)` with a lambda the compiler binds to `Func<Task>` is a compile error `CS0619`: `You must call Assert.ThrowsAsync<T> (and await the result) when testing async code`. For asynchronous code — `ThrowsAsync` with `await`; for synchronous — an `Action` lambda or a method group (verified).
+- **Asynchronous code.** `Assert.Throws<T>(() => throw …)` with a lambda the compiler binds to `Func<Task>` (an `async` lambda, and also `() => throw …`) is a compile error `CS0619`: `You must call Assert.ThrowsAsync<T> (and await the result) when testing async code`. For asynchronous code — `ThrowsAsync` with `await`; for synchronous — an `Action` lambda or a method group (verified).
 - **Conditional skip at run time.** `Assert.Skip("reason")` ends the test as skipped (verified: `skipped … not on this OS`); `[Fact(Skip = …)]` is unconditional.
 - **Comparing floating-point numbers.** Only with precision (`precision`) or a tolerance.
 - **Messages.** For strings the position of the first difference is given, for collections both lists (verified).
@@ -41,14 +41,17 @@ updated: 2026-11-22
 
 | What | xUnit v3 API |
 |---|---|
-| A test | `[Fact]`, `[Fact(Skip = "…")]`, `Assert.Skip(…)` |
-| Parameterization | `[Theory]`, `[InlineData]`, `[MemberData]`, `[ClassData]`, `TheoryData<…>` |
+| A test | `[Fact]`, `[Fact(Skip = "…")]`, `Assert.Skip(…)`, `Skip` + `SkipUnless`/`SkipWhen` (a static `bool` property), `[Fact(Explicit = true)]`, `[Fact(Timeout = ms)]` |
+| Parameterization | `[Theory]`, `[InlineData]`, `[MemberData]`, `[ClassData]`, `TheoryData<…>`, `MatrixTheoryData<…>` (all combinations), `TheoryDataRow<…>` (a row with `Skip`, `TestDisplayName`) |
 | Shared state | `IClassFixture<T>`, `ICollectionFixture<T>`, `[Collection]`, `IAsyncLifetime` |
-| Labels and filters | `[Trait]`, `--filter-trait`, `--filter-method`, `--filter-class`, `--filter-namespace` |
+| Labels and filters | `[Trait]`, `--filter-trait`, `--filter-method`, `--filter-class`, `--filter-namespace`, `--explicit on/only` |
+| Output and exceptions | `ITestOutputHelper` (constructor), `Record.Exception`/`Record.ExceptionAsync`, `Assert.Multiple(…)` (collects all failures) |
 | Test context | `TestContext.Current` (`CancellationToken`, output, status) |
 | Assertions | `Equal`, `Equivalent`, `Throws`/`ThrowsAny`/`…Async`, `Collection`, `All`, `Single`, `Contains`, `Raises` |
 | Parallelism | `[assembly: CollectionBehavior(...)]`, `DisableParallelization` |
 | Coverage | `Microsoft.Testing.Extensions.CodeCoverage` (`--coverage`) |
+
+Verified on xunit.v3 4.0.3: a `[Fact(Explicit = true)]` test is not run by default ("Not run (due to explicit test filtering)"), `--explicit only` runs only such tests, `--explicit on` runs everything. `SkipUnless = nameof(IsCi)` with `IsCi == false` skipped the test with the `Skip` text. `Timeout = 100` interrupted `Task.Delay(1000)`: "Test execution timed out after 100 milliseconds". `MatrixTheoryData<int, string>` over `[1, 2, 3]` and `["a", "b"]` gave 6 cases. `Assert.Multiple` with two failing checks reported both. In MTP mode the options can be passed with or without `--`: `dotnet test --filter-trait …` and `dotnet test -- --filter-trait …` selected the same test.
 
 ## Gotchas
 
@@ -56,7 +59,7 @@ updated: 2026-11-22
 
 **2. An exception without `ThrowsAny`.** `Throws<Exception>` does not catch derived exceptions.
 
-**3. `async void` tests** are not awaited — the test "passes" before it completes. Only `async Task`.
+**3. `async void` tests are not supported in v3.** In xUnit v2 such a test was not awaited and "passed" before it completed. In v3 it is a build error: `error xUnit1049: Support for 'async void' unit tests has been removed from xUnit.net v3. Convert the test to 'async Task' or 'async ValueTask' instead.` If the analyzer is suppressed, the test fails at run time: "Tests marked as 'async void' are no longer supported" (verified). Only `async Task` or `async ValueTask`.
 
 **4. Order dependence.** Tests in a class have no guaranteed order, so they cannot depend on each other.
 
@@ -66,7 +69,17 @@ updated: 2026-11-22
 
 **7. Over-mocking.** A test that checks every internal call breaks on any refactoring.
 
-**8. The external environment.** Clocks, randomness, the file system, environment variables, culture: a number's `ToString()` depends on the current culture — a test comparing strings fails on another locale.
+**8. The external environment.** Clocks, randomness, the file system, environment variables, culture: a number's `ToString()` depends on the current culture — a test comparing strings fails on another locale (verified: under `ru-RU` `1.5.ToString()` gave `"1,5"`).
+
+## Code review checklist
+
+- Each test checks one behavior, has a name "method_condition_result" and an AAA structure; there is a real `Assert`.
+- `Assert.Equal(expected, actual)` — the expected value first; exceptions are checked with the exact type, `ThrowsAny` only on purpose.
+- Async tests are `async Task` with `await Assert.ThrowsAsync`; tokens come from `TestContext.Current.CancellationToken`.
+- No static mutable state and no dependence on test order; shared resources are in a fixture or a collection.
+- Time, randomness, culture and the file system come through abstractions (`TimeProvider`, interfaces) or are fixed explicitly.
+- Mocks check only interactions that are requirements, not every internal call.
+- Skipped tests have a reason and an owner; `Explicit` is used instead of commented-out tests.
 
 ## Trade-offs and alternatives
 
@@ -147,9 +160,9 @@ Probably shared static state: tests of different classes (or the order within a 
 
 </details>
 
-<details><summary>12. Trick question: an `async void` test shows "success" although there is an exception inside. Why?</summary>
+<details><summary>12. Trick question: after moving from xUnit v2 to v3, an `async void` test stopped building. Why?</summary>
 
-An `async void` cannot be awaited — the exception is not delivered to the runner, and the test ends earlier. You need `async Task`.
+An `async void` cannot be awaited: in v2 the exception did not reach the runner, and the test "passed" before it completed. v3 removed support for such tests: the analyzer gives error xUnit1049, and at run time the test fails with "Tests marked as 'async void' are no longer supported" (verified). Change it to `async Task` or `async ValueTask`.
 
 </details>
 
@@ -172,4 +185,6 @@ Coverage is counted for assemblies other than the test one. If the code under te
 - [xUnit.net: shared context](https://xunit.net/docs/shared-context)
 - [xUnit.net: running tests in parallel](https://xunit.net/docs/running-tests-in-parallel)
 - [Microsoft.Testing.Platform: exit codes](https://aka.ms/testingplatform/exitcodes)
+- [xUnit.net v3: what's new](https://xunit.net/docs/getting-started/v3/whats-new)
+- [xUnit1049](https://xunit.net/xunit.analyzers/rules/xUnit1049)
 - [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/)

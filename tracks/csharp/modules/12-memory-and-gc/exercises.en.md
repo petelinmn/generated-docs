@@ -7,8 +7,8 @@ doc: exercises
 slug: 12-memory-and-gc
 part: 2
 tags: [idisposable, dispose-pattern, memory-leak, weak-reference, weak-event]
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Memory and GC

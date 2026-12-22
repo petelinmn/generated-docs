@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [async-await, task, valuetask, ivaluetasksource, task-combinators, synchronization-context, configureawait, cancellation-token, timers, periodic-timer, time-provider, async-streams, iasyncenumerable, async-disposable]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET async catalog
@@ -75,3 +75,4 @@ Output: `b`, `a`, `tick 0`, `tick 1`, `tick 2`.
 - Next: [18 · Concurrency](../18-concurrency/overview.en.md), [19 · Performance](../19-performance/overview.en.md)
 - Counterparts: [JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.en.md), [Python](../../../python/modules/14-asyncio/overview.en.md), [Rust](../../../rust/modules/13-async-and-tokio/overview.en.md), [Go](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
 - All operators: [07a · LINQ operator catalog](../07a-linq-operators-catalog/overview.en.md) — behavior, execution and cost
+- Reference: [08a · Exceptions and error handling reference for .NET](../08a-exceptions-catalog/overview.en.md)

@@ -8,8 +8,8 @@ slug: 18b-synchronization-catalog
 part: 3
 tags: [synchronization, interlocked, compare-and-swap, auto-reset-event, task-completion-source, deadlock, barrier]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: .NET synchronization catalog

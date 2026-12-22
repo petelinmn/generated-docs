@@ -8,8 +8,8 @@ slug: 06a-collections-catalog
 part: 1
 tags: [collections, hashset, priority-queue, linked-list, sorted-collections, concurrent-collections]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: .NET collections catalog

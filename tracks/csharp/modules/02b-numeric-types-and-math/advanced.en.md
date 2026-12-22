@@ -8,8 +8,8 @@ slug: 02b-numeric-types-and-math
 part: 1
 tags: [floating-point, integer-overflow, decimal, biginteger, generic-math, bit-manipulation, parsing]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET numbers and math reference: advanced
@@ -39,7 +39,7 @@ public static (int Huge, int NaN, uint Negative, byte Fraction, byte Truncated) 
 }
 ```
 
-Result: `(2147483647, 0, 0, 255, 44)`. Floating-point → integer **saturates** (the range boundary is taken, `NaN` becomes `0`), while integer → integer drops the high bits: `(byte)300` is `44`. In `checked` both cases throw `OverflowException`.
+Result: `(2147483647, 0, 0, 255, 44)`. Floating-point → integer **saturates** (the range boundary is taken, `NaN` becomes `0`), while integer → integer drops the high bits: `(byte)300` is `44`. In `checked` both cases throw `OverflowException`. Saturation is guaranteed since .NET 9 (x86/x64, `int`/`long`), for `byte`, `short` and `char` since .NET 11 ([details](expert.en.md#floating-point-to-integer)).
 
 In generic code the same is spelled out explicitly:
 

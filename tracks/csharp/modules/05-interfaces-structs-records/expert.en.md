@@ -8,8 +8,8 @@ slug: 05-interfaces-structs-records
 part: 1
 tags: [record-internals, equality-contract, struct-layout, boxing, constrained-call, default-interface-methods, ref-struct, equals-gethashcode, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Interfaces, structs, records: expert
@@ -83,6 +83,10 @@ Structs have sequential layout by default (`LayoutKind.Sequential`: verified `Is
 | `record struct`, `readonly record struct` | C# 10 |
 | `default` | all fields zero, no constructor is called |
 | `with` | works for structs and records |
+| `ref struct` implementing an interface, `allows ref struct` | C# 13: a `ref struct` can implement interfaces and be passed to a generic method with the `allows ref struct` anti-constraint, but cannot be converted to the interface (that would be boxing) |
+| `[StructLayout(LayoutKind.Explicit)]` and `[FieldOffset]` | fields at given offsets, overlapping is allowed: `int` and `byte` at offset 0 give 4 bytes, and the byte reads the low byte (`0x01020304` → `4` on x64) |
+| `[StructLayout(LayoutKind.Sequential, Pack = 1)]` | no alignment: `byte, int, byte` takes 6 bytes instead of 12 |
+| `[InlineArray(N)]` | C# 12: a fixed-size buffer inside a struct with an indexer; `[InlineArray(4)]` over `int` is 16 bytes |
 
 ### Records
 
@@ -93,6 +97,23 @@ Structs have sequential layout by default (`LayoutKind.Sequential`: verified `Is
 | `readonly record struct P(int X)` | value | `init`, immutable |
 | `record P { … }` | reference | hand-declared |
 | `record B : A` | record inheritance | equality takes the exact type into account |
+
+### Construction and initialization
+
+| Feature | Since | Behavior (verified) |
+|---|---|---|
+| `init` accessor | C# 9 | the property is set only in an object initializer or `with` |
+| `required` member | C# 11 | the object initializer must set it, otherwise error CS9035; a constructor marked `[SetsRequiredMembers]` releases the caller from this |
+| primary constructor of a class or struct | C# 12 | the parameter is **not** a property: it is captured into a hidden field if members use it; `typeof(Counter).GetProperties()` shows only the declared properties |
+| positional record parameter | C# 9 | becomes a public property (`init` in `record class`, `get; set` in `record struct`) |
+| field initializers in a struct | C# 10 | need an explicitly declared constructor (error CS8983); a primary constructor counts |
+| `new S()` / `default(S)` / an array element / `Activator.CreateInstance<S>()` | — | with an explicit `S()` constructor: `5` / `0` / `0` / `5`: `default` and arrays never call a constructor |
+
+### Customizing records
+
+- `sealed override ToString()` (C# 10) fixes the string for the whole hierarchy: for `record Kid : Pretty` the output stays `Ann (3)`.
+- `protected virtual bool PrintMembers(StringBuilder)` changes only the list of members inside `{ … }`.
+- Your own `virtual bool Equals(Person? other)` replaces the generated one; then also write `GetHashCode`, otherwise warning CS8851.
 
 ### Equality
 
@@ -132,7 +153,7 @@ After `k.Id = 2` the element stayed in the set (`Count == 1`), but `Contains(k)`
 
 ### NaN
 
-`double.NaN == double.NaN` → `False`, while `double.NaN.Equals(double.NaN)` → `True`: the operator follows IEEE 754, and `Equals` must be reflexive (so that `NaN` can be found in a dictionary). For records and structs with a `double` field this gives the same discrepancy.
+`double.NaN == double.NaN` → `False`, while `double.NaN.Equals(double.NaN)` → `True`: the operator follows IEEE 754, and `Equals` must be reflexive (so that `NaN` can be found in a dictionary). Records and structs with a `double` field do **not** repeat this discrepancy: the generated `==` of `record class` and `record struct` and `ValueType.Equals` compare fields through `Equals`, so two values with `NaN` are equal (`True` in all three cases, verified). A tuple, on the other hand, compares elements with `==`: `(double.NaN, 1) == (double.NaN, 1)` is `False`, while `Equals` is `True`.
 
 ### A default method is not visible on the class
 
@@ -145,6 +166,56 @@ After `k.Id = 2` the element stayed in the set (`Count == 1`), but `Contains(k)`
 ### Strings and references
 
 `"a" + "b" == string.Concat("a", "b")` → `True` (compared by content), while `ReferenceEquals(new string('a', 2), new string('a', 2))` → `False`: two different strings in memory.
+
+### The hash of a struct with a reference field
+
+```csharp
+struct Two(string s, int i) { public string S = s; public int I = i; }
+struct TwoInts(int a, int b) { public int A = a; public int B = b; }
+
+Console.WriteLine(new Two("a", 1).GetHashCode() == new Two("a", 2).GetHashCode());       // True
+Console.WriteLine(new Two("a", 1).Equals(new Two("a", 2)));                              // False
+Console.WriteLine(new TwoInts(1, 1).GetHashCode() == new TwoInts(1, 2).GetHashCode());   // False
+```
+
+If a struct has a reference field, the default `ValueType.GetHashCode` hashes only the first non-null field: all `Two` values with the same string end up in one bucket. A struct of value-type fields only is hashed by all its bytes. One more reason to implement `IEquatable<T>` and `GetHashCode` or use a `record struct`.
+
+### `new S()` with a primary constructor skips the initializers
+
+```csharp
+struct S3(int y) { public int X = 5; public int Y = y; }
+
+Console.WriteLine(new S3(1).X + " " + new S3().X);   // 5 0
+```
+
+A struct with a primary constructor has no parameterless constructor of its own, so `new S3()` is the same as `default`: field initializers run only inside the primary constructor.
+
+### A primary constructor parameter is stored twice
+
+```csharp
+class Twice(int start)
+{
+    public int Start { get; } = start;    // a copy at construction time
+    public void Bump() => start++;        // the captured parameter
+    public int Param() => start;
+}
+
+var t = new Twice(1);
+t.Bump();
+Console.WriteLine($"{t.Start} {t.Param()}");   // 1 2
+```
+
+The parameter initializes the property and is also captured by `Bump`: there are two independent values. The compiler warns with CS9124. Use either the parameter or a property, not both.
+
+## Code review checklist
+
+1. A type with value semantics is a `record` or `readonly record struct`; an entity with an identity is a class with reference equality.
+2. `Equals`, `GetHashCode` and `IEquatable<T>` are overridden together and use the same fields; dictionary keys are immutable.
+3. Structs are small (up to ~16 bytes) and `readonly`; no mutating methods called through `readonly` fields or `in` parameters.
+4. A struct is not passed through an interface parameter in hot code: a generic method with a constraint instead.
+5. Records do not hold mutable collections when value equality or `with` is expected.
+6. Default interface methods are used to evolve a published interface, not as a replacement for a base class.
+7. A primary constructor parameter is not captured and copied into a property at the same time (CS9124); `required` is set for mandatory members of DTOs.
 
 ## Trade-offs and alternatives
 
@@ -341,3 +412,8 @@ For `string` the `==` operator is overloaded and compares content. `ReferenceEqu
 - [Object.Equals: remarks](https://learn.microsoft.com/dotnet/api/system.object.equals)
 - [Object.GetHashCode: remarks](https://learn.microsoft.com/dotnet/api/system.object.gethashcode)
 - [Guidelines for choosing between class and struct](https://learn.microsoft.com/dotnet/standard/design-guidelines/choosing-between-class-and-struct)
+- [Primary constructors](https://learn.microsoft.com/dotnet/csharp/whats-new/tutorials/primary-constructors)
+- [required modifier](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required)
+- [Inline arrays](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct#inline-arrays)
+- [ref struct types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/ref-struct)
+- [ValueType.GetHashCode: remarks](https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode)

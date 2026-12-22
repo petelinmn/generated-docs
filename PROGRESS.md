@@ -20,6 +20,7 @@
 - [ ] 07-linq
 - [ ] 07a-linq-operators-catalog
 - [ ] 08-exceptions
+- [ ] 08a-exceptions-catalog
 - [ ] 09-delegates-events-lambdas
 - [ ] 09a-date-and-time
 

@@ -8,8 +8,8 @@ slug: benchmarkdotnet
 part: 2
 tags: [benchmarkdotnet, benchmarking, performance, memory-diagnoser, microbenchmarks]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # BenchmarkDotNet: basics
@@ -32,6 +32,7 @@ dotnet run -c Release          # always Release
 ## The first benchmark
 
 ```csharp
+using System.Text;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 

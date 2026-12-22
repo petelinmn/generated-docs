@@ -8,8 +8,8 @@ slug: 07a-linq-operators-catalog
 part: 1
 tags: [linq, deferred-execution, aggregation, sorting, group-join]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: LINQ operator catalog

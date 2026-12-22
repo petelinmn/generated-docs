@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [architecture, clean-architecture, ddd, cqrs, vertical-slices, hexagonal-architecture, architecture-tests]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Application architecture
@@ -60,7 +60,7 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 |---|---|
 | [1. Basics](basics.en.md) | why architecture, layers and the dependency rule, a rich model, value objects, the composition root |
 | [2. Advanced](advanced.en.md) | Clean/Hexagonal, ports and adapters, CQRS and the mediator, slices, DDD basics, domain events, architecture tests |
-| [3. Expert](expert.en.md) | bounded context and ACL, Outbox and consistency, monolith versus microservices, a repository and EF Core, gotchas, 12 interview questions |
+| [3. Expert](expert.en.md) | bounded context and ACL, context map, Outbox and Inbox in EF Core, sagas, monolith versus microservices, a repository and EF Core, NetArchTest, gotchas, code review checklist, 15 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
 | 5. Runnable examples | not generated yet — `/learn csharp 21-architecture level 5` |
 | 6. Tests | not generated yet — `/learn csharp 21-architecture level 6` |

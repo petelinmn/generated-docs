@@ -8,8 +8,8 @@ slug: 13a-di-options-configuration-catalog
 part: 2
 tags: [dependency-injection, service-lifetime, service-provider, configuration, configuration-providers, options-pattern]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.1"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # DI, Options and Configuration catalog: basics

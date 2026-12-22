@@ -8,8 +8,8 @@ slug: 15-ef-core
 part: 2
 tags: [ef-core, change-tracking, query-pipeline, interceptors, inheritance-mapping, tph, tpt, tpc, value-converters, complex-types, compiled-queries, dbcontext-pooling, migrations]
 versions: "EF Core 11.0, .NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # EF Core: expert
@@ -227,7 +227,7 @@ private static readonly Func<BloggingContext, int, IEnumerable<Post>> PostsWithM
 
 **Context pooling.** `AddDbContextPool` or `PooledDbContextFactory` reset the context state on `Dispose` and return the instance to the pool. Verified: the second `CreateDbContext()` returned the same object. The default pool size is 1024. A limitation: `OnConfiguring` is called only when an instance is first created, so it cannot set state that varies per request (a tenant ID, for example). EF state is reset, but the database driver's state is not.
 
-**Compiled model** (`dotnet ef dbcontext optimize`) speeds up startup of an application with a large model. Limitations: global query filters, lazy-loading and change-tracking proxies, value converters referencing private methods, and custom `IModelCacheKeyFactory` implementations are not supported. The model must be regenerated after every configuration change. Use it only if startup is really slow.
+**Compiled model** (`dotnet ef dbcontext optimize`) speeds up startup of an application with a large model. Limitations from the documentation: global query filters, value converters referencing private methods, and custom `IModelCacheKeyFactory` implementations are not supported. The model must be regenerated after every configuration change. Use it only if startup is really slow.
 
 **Batching.** `SaveChanges` combines commands into batches when it can. For SQL Server a batch has at most 42 statements by default (`MaxBatchSize`). In SQLite three added blogs went as three `INSERT … RETURNING "Id"` commands.
 
@@ -335,8 +335,8 @@ Lazy loading is off, and EF does not load navigations without `Include`. The res
 ### ExecuteDelete, then SaveChanges
 
 ```csharp
-var blog = context.Blogs.Single(b => b.Name == "B-a");
-context.Blogs.Where(b => b.Name == "B-a").ExecuteDelete();
+var blog = context.Blogs.Single(b => b.Name == "Blog 1");
+context.Blogs.Where(b => b.Name == "Blog 1").ExecuteDelete();
 blog.Name = "B-a2"; blog.Version++;
 context.SaveChanges();   // DbUpdateConcurrencyException
 ```
@@ -382,6 +382,16 @@ EF checks for concurrent use of a context only while an operation is inside a ca
 ### EnsureCreated and migrations
 
 `EnsureCreated()` creates the schema without the `__EFMigrationsHistory` table. A later `Migrate()` assumes no migration is applied, starts from the first one, and fails on the existing tables. Verified: `SqliteException: SQLite Error 1: 'table "Blogs" already exists'`. Pick one: `EnsureCreated` for tests and prototypes, migrations for anything that lives longer.
+
+## Code review checklist
+
+- Read-only queries use `AsNoTracking()` or a projection into a DTO; entities are not returned from the API.
+- No navigation is read without `Include`, a projection or explicit loading; there is no lazy loading in a loop (N+1).
+- `Where`, `OrderBy`, `Take` run before `ToList()`/`AsEnumerable()`, not after.
+- Raw SQL goes through `FromSql`/`SqlQuery` with interpolation; `FromSqlRaw` gets no concatenation or interpolation (EF1002, EF1003).
+- Updated entities have a concurrency token, and `DbUpdateConcurrencyException` is handled; an application-managed token is incremented.
+- After `ExecuteUpdate`/`ExecuteDelete` the code does not rely on already loaded entities.
+- One `DbContext` is not shared between parallel tasks; contexts for background work come from `IDbContextFactory<T>`.
 
 ## Trade-offs and alternatives
 
@@ -557,11 +567,11 @@ LINQ queries are always parameterized: variable values are sent as parameters. `
 
 </details>
 
-**19. How does lazy loading work, and what happens if you touch a navigation after the context is disposed?**
+**19. How does lazy loading work, and what happens if you touch a navigation after the context's `Dispose`?**
 
 <details><summary>Answer</summary>
 
-Through proxies (a derived class overrides the `virtual` navigations) or through an `ILazyLoader` injected into the entity. Loading happens on the first access to the navigation. After the context is disposed EF throws `InvalidOperationException` because of the `LazyLoadOnDisposedContextWarning` warning, which is configured as an error by default (verified).
+Through proxies (a derived class overrides the `virtual` navigations) or through an `ILazyLoader` injected into the entity. Loading happens on the first access to the navigation. After the context's `Dispose` EF throws `InvalidOperationException` because of the `LazyLoadOnDisposedContextWarning` warning, which is configured as an error by default (verified).
 
 </details>
 

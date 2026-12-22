@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # DI, configuration, logging

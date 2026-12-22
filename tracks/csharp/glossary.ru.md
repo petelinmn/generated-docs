@@ -407,6 +407,12 @@ JIT сначала быстро компилирует метод без опт�
 
 Тип C# 15, значение которого — один из перечисленных типов; компилятор проверяет полноту разбора. [Подробнее](modules/11-modern-csharp/basics.ru.md)
 
+## Закрытые иерархии
+
+<!-- match: закрытая иерархия, закрытые иерархии, закрытой иерархии, closed hierarchy, `=closed` -->
+
+Класс C# 15 с модификатором `closed`: наследники разрешены только в его сборке, поэтому `switch` по потомкам проверяется на полноту. [Подробнее](modules/11-modern-csharp/expert.ru.md#закрытые-иерархии-c-15)
+
 ## GC
 
 <!-- match: GC, сборщик мусора, сборщика мусора, сборщику мусора, сборка мусора, сборки мусора, garbage collector -->
@@ -520,6 +526,18 @@ JIT сначала быстро компилирует метод без опт�
 <!-- match: source generator, source generators, генератор исходного кода, генераторы кода -->
 
 Часть компиляции, которая создаёт дополнительный C#-код; заменяет рефлексию во время выполнения. [Подробнее](modules/20-reflection-and-source-generators/basics.ru.md)
+
+## Перехватчик
+
+<!-- match: перехватчик, перехватчики, перехватчика, перехватчиков, interceptors, `InterceptsLocation` -->
+
+Метод, который компилятор вызывает вместо конкретного вызова в исходнике; его выпускает генератор исходного кода, а включает свойство `<InterceptorsNamespaces>`. [Подробнее](modules/20-reflection-and-source-generators/expert.ru.md#перехватчики)
+
+## UnsafeAccessor
+
+<!-- match: `UnsafeAccessor`, ~UnsafeAccessor -->
+
+Атрибут (.NET 8), который связывает `extern`-метод напрямую с закрытым полем, методом или конструктором: доступ без рефлексии, совместимый с Native AOT. [Подробнее](modules/20-reflection-and-source-generators/expert.ru.md#быстрый-и-прямой-доступ-methodinvoker-и-unsafeaccessor)
 
 ## Рефлексия
 
@@ -1111,3 +1129,27 @@ International Components for Unicode — библиотека, через кот
 <!-- match: внешнее соединение, внешнего соединения, внешние соединения, `LeftJoin`, `RightJoin`, `FullJoin` -->
 
 Соединение, сохраняющее элементы без пары: отсутствующая сторона равна `null`. [Подробнее](modules/07a-linq-operators-catalog/advanced.ru.md)
+
+## FirstChanceException
+
+<!-- match: FirstChanceException, first-chance, first chance -->
+
+Событие `AppDomain.FirstChanceException`: наступает при каждом броске, ещё до поиска обработчика, в том числе для исключений, которые потом будут перехвачены. [Подробнее](modules/08a-exceptions-catalog/expert.ru.md#первый-шанс-firstchanceexception)
+
+## ExceptionDispatchInfo
+
+<!-- match: ExceptionDispatchInfo -->
+
+Класс, который захватывает исключение вместе со стеком и позволяет бросить его позже или в другом месте без потери стека. [Подробнее](modules/08a-exceptions-catalog/advanced.ru.md#повторный-бросок)
+
+## TypeInitializationException
+
+<!-- match: TypeInitializationException -->
+
+Исключение, которое бросается при каждом обращении к типу, статический конструктор которого завершился с ошибкой; исходная ошибка лежит в `InnerException`. [Подробнее](modules/08a-exceptions-catalog/expert.ru.md#сбой-статического-конструктора)
+
+## Шаблон Try
+
+<!-- match: шаблон Try, шаблон TryXxx, Try-шаблон -->
+
+Метод вида `bool TryXxx(…, out T result)`: ожидаемый сбой возвращается значением, а не исключением. [Подробнее](modules/08a-exceptions-catalog/advanced.ru.md#шаблон-try)

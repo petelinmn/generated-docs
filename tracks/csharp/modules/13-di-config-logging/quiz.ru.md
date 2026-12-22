@@ -7,8 +7,8 @@ doc: quiz
 slug: 13-di-config-logging
 part: 2
 tags: [dependency-injection, service-lifetime, options-pattern, configuration, logging]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: DI, конфигурация, логирование

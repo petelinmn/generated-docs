@@ -8,8 +8,8 @@ slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-server, xunit, http-client]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Integration tests: basics
@@ -28,13 +28,13 @@ Unit tests check individual classes and do not catch errors "at the seams": a wr
 
 The `Microsoft.AspNetCore.Mvc.Testing` package contains `WebApplicationFactory<TEntryPoint>`: it **runs your application inside the test** on an in-memory server (`TestServer`) — with no network and no occupied ports — and hands out an `HttpClient` to talk to it. Verified: `CreateClient()` gives a client with the address `http://localhost/`, the server is `TestServer`, the environment is `Development`.
 
-For an application with top-level statements the `Program` class must be exposed to tests by adding this to the API project:
+For an application with top-level statements the compiler generates the `Program` class as `internal`. Since .NET 10 a source generator of the Web SDK adds `public partial class Program` itself, so `WebApplicationFactory<Program>` sees the type without extra code (verified on .NET 11: the test project compiled without the declaration, `typeof(Program).IsPublic` is `True`). On .NET 8 and 9 you add the declaration to the API project yourself:
 
 ```csharp
 public partial class Program { }
 ```
 
-(Without it `Program` is internal and `WebApplicationFactory<Program>` cannot see it.) The test project is an ordinary xUnit v3 project ([16 · Unit tests](../16-testing-unit/overview.en.md)) with a reference to the API project and the package `Microsoft.AspNetCore.Mvc.Testing`.
+(On .NET 8–9 without it `Program` stays internal and `WebApplicationFactory<Program>` cannot see it; on .NET 10+ the explicit declaration is redundant, and an analyzer suggests removing it.) The test project is an ordinary xUnit v3 project ([16 · Unit tests](../16-testing-unit/overview.en.md)) with a reference to the API project and the package `Microsoft.AspNetCore.Mvc.Testing`.
 
 ## The first test
 
@@ -88,6 +88,7 @@ public class ApiFactory : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>                      // using Microsoft.AspNetCore.TestHost;
         {
             services.RemoveAll<DbContextOptions<AppDb>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<AppDb>>();   // the app's UseSqlite(...) callback
             services.AddDbContext<AppDb>(o => o.UseSqlite(_connection));
             services.RemoveAll<IClock>();
             services.AddSingleton<IClock>(new FixedClock(Now));
@@ -98,11 +99,11 @@ public class ApiFactory : WebApplicationFactory<Program>
 }
 ```
 
-Verified: the test saw the fixed time (`CreatedAt == Now`), and `db.Database.ProviderName` contains `Sqlite`. `ConfigureTestServices` runs **after** the application's registrations, so the replacement wins. `ConfigureTestServices` needs the directive `using Microsoft.AspNetCore.TestHost;` — without it the extension method is not found (verified).
+Verified: the test saw the fixed time (`CreatedAt == Now`), and `db.Database.ProviderName` contains `Sqlite`. `ConfigureTestServices` runs **after** the application's registrations, so the replacement wins. The context is replaced by removing two registrations: since EF Core 8 the `UseSqlite(...)` from `Program` is stored as an `IDbContextOptionsConfiguration<AppDb>` (namespace `Microsoft.EntityFrameworkCore.Infrastructure`) and is applied to the new options too. With the same provider it goes unnoticed, but when replacing SQLite with PostgreSQL without the second `RemoveAll` the test failed: "Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Npgsql.EntityFrameworkCore.PostgreSQL' have been registered in the service provider" (verified). `ConfigureTestServices` needs the directive `using Microsoft.AspNetCore.TestHost;` — without it the extension method is not found (verified).
 
 ## Beginner mistakes
 
-- ❌ `Program` not exposed to tests → ✅ `public partial class Program { }`.
+- ❌ On .NET 8–9 `Program` is not exposed to tests → ✅ `public partial class Program { }` (since .NET 10 it is generated).
 - ❌ Tests go to the production database → ✅ a separate database (in-memory SQLite, a container) and replaced services.
 - ❌ A real clock, randomness, external APIs → ✅ replace through `ConfigureTestServices`.
 - ❌ Tests depend on each other through a shared database → ✅ isolation ([advanced theory](advanced.en.md#data-isolation-between-tests)).

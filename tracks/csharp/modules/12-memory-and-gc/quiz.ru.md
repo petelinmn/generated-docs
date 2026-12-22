@@ -7,8 +7,8 @@ doc: quiz
 slug: 12-memory-and-gc
 part: 2
 tags: [gc, generations, large-object-heap, idisposable, finalizer, memory-leak, object-lifetime]
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Память и GC

@@ -8,8 +8,8 @@ slug: 12a-span-and-memory
 part: 2
 tags: [span, memory, ref-struct, interior-pointer, scoped, allows-ref-struct, memory-marshal, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Span and Memory: expert
@@ -81,6 +81,15 @@ Access `span[i]` contains a bounds check. The JIT removes it where it can prove 
 
 **2. Array covariance.** Creating a `Span<object>` over a `string[]` throws `ArrayTypeMismatchException`: `Span<T>` does not allow array covariance so that a write cannot break type safety. For reading, a `ReadOnlySpan<object>` is enough — it is created without an error (verified).
 
+```csharp
+string[] strs = ["a", "b"];
+object[] objs = strs;                     // array covariance
+try { Span<object> so = objs; }
+catch (Exception e) { Console.WriteLine(e.GetType().Name); }   // ArrayTypeMismatchException
+ReadOnlySpan<object> ro = objs;           // reading is safe
+Console.WriteLine(ro.Length);             // 2
+```
+
 **3. `Rent` returns a longer array.** Work with the requested length via `AsSpan(0, n)`, not with `rented.Length`.
 
 **4. `Span` and `async`.** Any local `Span` variable in an `async` method that is used after an `await` is error `CS4007`. In a top-level-statements program this shows up unexpectedly: a `Span` declared before an `await` cannot be used after it.
@@ -90,6 +99,16 @@ Access `span[i]` contains a bounds check. The JIT removes it where it can prove 
 **6. `MemoryMarshal.Cast` and alignment.** Casting a `Span<byte>` to `Span<int>` requires the length to be divisible by the type size (extra bytes are dropped) and depends on the platform's byte order.
 
 **7. Micro-optimization without measurement.** Only one thing is verified: `AsSpan` does not allocate while `Substring` does; the time gain must be measured.
+
+## Code review checklist
+
+- A `Span` obtained from `CollectionsMarshal.AsSpan(list)` is used after the list is changed.
+- `ArrayPool<T>.Rent` without `Return` in `finally`, use of the array after `Return`, or work with `rented.Length` instead of the requested length.
+- `stackalloc` inside a loop or with a size that comes from input without an upper bound (stack overflow); for large sizes there must be a heap or pool fallback.
+- `Span<T>` over a covariant array (`object[]` that is really `string[]`): `ArrayTypeMismatchException`.
+- `MemoryMarshal.Cast`/`Unsafe` without checking length, alignment and byte order.
+- `==` on spans where content comparison (`SequenceEqual`) is meant.
+- `Span`-based code without a measurement that shows it is faster than the simple version.
 
 ## Trade-offs and alternatives
 

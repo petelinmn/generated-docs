@@ -8,8 +8,8 @@ slug: 18-concurrency
 part: 3
 tags: [concurrency, threads, thread-pool, race-condition, lock, monitor, interlocked, concurrent-collections]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Multithreading and synchronization: basics

@@ -8,8 +8,8 @@ slug: 18-concurrency
 part: 3
 tags: [concurrency, memory-model, volatile, monitor, lock-free, compare-and-swap, spinlock, async-local, thread-pool]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Multithreading and synchronization: expert
@@ -257,6 +257,16 @@ A regular `Dictionary` throws `InvalidOperationException` ("Collection was modif
 ### Random from several threads
 
 `Random` is not thread-safe. The documentation warns that without synchronization its methods start returning 0. A shared generator is available as `Random.Shared`.
+
+## Code review checklist
+
+- Every piece of shared mutable state has one named guard (`private readonly Lock _gate`), and every access to it goes through that guard.
+- No `lock (this)`, `lock (typeof(…))`, locks on strings or on a `Lock` converted to `object` (CS9216).
+- No `await`, foreign callbacks or long I/O under a lock; async sections use `SemaphoreSlim.WaitAsync` with `Release` in `finally`.
+- Several locks are always taken in one documented order, or a timeout is used.
+- Counters and flags use `Interlocked`/`Volatile`, not `volatile` with `++`.
+- `ConcurrentDictionary` factories are side-effect free or wrapped in `Lazy<T>`; check-then-act sequences are not split into separate calls.
+- No `.Result`/`.Wait()` on pool threads; `SpinLock` is not stored in `readonly` fields; `Random.Shared` instead of a shared `Random`.
 
 ## Trade-offs and alternatives
 

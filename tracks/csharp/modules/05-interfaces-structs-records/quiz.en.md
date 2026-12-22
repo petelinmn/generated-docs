@@ -7,8 +7,8 @@ doc: quiz
 slug: 05-interfaces-structs-records
 part: 1
 tags: [interface, struct, record, equality, gethashcode, with-expression]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: Interfaces, structs, records
@@ -180,7 +180,7 @@ Console.WriteLine(double.NaN.Equals(double.NaN));
 
 <details><summary>Answer</summary>
 
-**B.** The `==` operator follows IEEE 754 (`NaN` is not equal to anything, even itself), while `Equals` must be reflexive so that `NaN` can be found in a dictionary. The same divergence arises for records and structs with a `double` field (verified).
+**B.** The `==` operator follows IEEE 754 (`NaN` is not equal to anything, even itself), while `Equals` must be reflexive so that `NaN` can be found in a dictionary. Records and structs with a `double` field do not have this divergence: their equality compares fields through `Equals`, and `NaN` values are equal (verified).
 → [Expert theory](expert.en.md#nan)
 
 </details>

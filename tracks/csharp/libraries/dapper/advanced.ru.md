@@ -7,9 +7,9 @@ doc: advanced
 slug: dapper
 part: 2
 tags: [dapper, multi-mapping, transactions, type-mapping, query-multiple]
-versions: ".NET 11, C# 15; Dapper 2.1.100, Microsoft.Data.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; Dapper 2.1.100, Dapper.AOT 1.1.0, Microsoft.Data.Sqlite 11.0.0, Npgsql 11.0.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Dapper: продвинутый уровень
@@ -68,19 +68,38 @@ cn.Execute("INSERT INTO Users(Name) VALUES ('Tmp')", transaction: tx);
 tx.Rollback();
 ```
 
-Проверено: после `Rollback` число строк осталось 3. Транзакцию нужно передавать в каждый вызов (`transaction: tx`) — Dapper сам её не подхватывает.
+Проверено: после `Rollback` число строк осталось 3. Транзакцию нужно передавать в каждый вызов (`transaction: tx`) — Dapper сам её не подхватывает. Упадёт ли команда без `transaction:`, зависит от провайдера: Microsoft.Data.Sqlite и Npgsql всё равно выполняют её в активной транзакции (проверено: строка, вставленная без `transaction:`, откатилась вместе с транзакцией), а SqlClient требует, чтобы транзакция была задана у команды.
 
 ## Хранимые процедуры и динамические параметры
 
 `cn.Query<T>("sp_name", new { … }, commandType: CommandType.StoredProcedure)`; для выходных параметров — `DynamicParameters`.
 
-> ⚠️ Проверить: хранимые процедуры и `DynamicParameters` с выходными параметрами требуют СУБД, поддерживающей их (SQLite не поддерживает) — в этом материале не запускались.
+В SQLite процедур нет, поэтому проверено на PostgreSQL 17 (Npgsql 11.0.0):
+
+```csharp
+// PostgreSQL: CREATE PROCEDURE add_user(p_name text, INOUT p_id int DEFAULT NULL) ...
+var p = new DynamicParameters();
+p.Add("p_name", "Cid");
+p.Add("p_id", dbType: DbType.Int32, direction: ParameterDirection.InputOutput);
+cn.Execute("add_user", p, commandType: CommandType.StoredProcedure);
+var id = p.Get<int>("p_id");   // 3
+```
+
+Проверено: параметр `INOUT` вернул новый id `3`. С `CommandType.StoredProcedure` Npgsql выполняет `CALL`, поэтому **функцию** так не вызвать: `42809: user_count() is not a procedure`; функцию вызывают через `SELECT user_count()` (проверено: `3`).
 
 ## Асинхронность
 
 Каждый метод имеет `…Async`-вариант: `QueryAsync<T>`, `ExecuteAsync`, `QueryFirstOrDefaultAsync<T>`. Передавайте `CommandDefinition` с `CancellationToken`.
 
-> ⚠️ Проверить: сигнатуры `CommandDefinition` и отмены в этом материале не запускались.
+```csharp
+var cts = new CancellationTokenSource(); cts.Cancel();
+await cn.QueryAsync<User>(new CommandDefinition("SELECT * FROM Users", cancellationToken: cts.Token));   // OperationCanceledException
+
+await foreach (var u in cn.QueryUnbufferedAsync<User>("SELECT * FROM Users ORDER BY Id"))   // streaming, row by row
+    Console.Write($"{u.Name} ");
+```
+
+Проверено: с уже отменённым токеном `QueryAsync` бросил `OperationCanceledException`; `new CommandDefinition(sql, new { id = 2 }, cancellationToken: …)` вернул `Bob`; `QueryUnbufferedAsync` выдал `Ann Bob Cid` как `IAsyncEnumerable<T>`.
 
 ## Best practices
 

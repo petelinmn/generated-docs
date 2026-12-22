@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [string, stringbuilder, string-comparison, culture, unicode, rune, encoding, utf-8, formatting, regex, search-values, span, string-interning, icu]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Strings and text in .NET

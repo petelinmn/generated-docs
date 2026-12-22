@@ -7,9 +7,9 @@ doc: basics
 slug: 22-observability
 part: 3
 tags: [observability, logging, metrics, tracing, opentelemetry, health-checks]
-versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Observability: basics

@@ -8,8 +8,8 @@ slug: 08-exceptions
 part: 1
 tags: [two-pass-exception-handling, exception-clauses, stack-trace, rethrow, exception-filters, unhandled-exceptions, exception-cost, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exceptions: expert
@@ -116,9 +116,30 @@ After `catch (Exception ex) { throw ex; }` the trace started with the catching m
 
 `try { throw A } finally { throw B }` — the caller got `B` without an `InnerException`: the original error is lost.
 
+```csharp
+try
+{
+    try { throw new Exception("A"); }
+    finally { throw new Exception("B"); }
+}
+catch (Exception e) { Console.WriteLine($"{e.Message} {e.InnerException is null}"); }
+```
+
+```text
+B True
+```
+
 ### The return value is fixed before finally
 
 `try { return x; } finally { x = 99; }` returned `1`. But if a reference to a mutable object is returned, `finally` will change it (the list got 2 elements).
+
+```csharp
+Console.WriteLine(F());          // 1
+Console.WriteLine(G().Count);    // 2
+
+static int F() { int x = 1; try { return x; } finally { x = 99; } }
+static List<int> G() { var l = new List<int> { 1 }; try { return l; } finally { l.Add(2); } }
+```
 
 ### The filter runs before finally
 
@@ -138,7 +159,13 @@ On an exception in the body of two `using var` the order is `body, dispose b, di
 
 ### Division: integer and floating-point
 
-`1 / 0` for `int` is an exception, while `1.0 / 0` is `∞` without an exception.
+Integer division by zero is an exception, while floating-point division gives `∞` without an exception. With constants the compiler catches it earlier: `1 / 0` is error `CS0020`, so the check needs a variable.
+
+```csharp
+int zero = 0;
+Console.WriteLine(1.0 / zero);   // ∞
+Console.WriteLine(1 / zero);     // DivideByZeroException
+```
 
 ### A filter that returns false
 
@@ -147,6 +174,16 @@ On an exception in the body of two `using var` the order is `body, dispose b, di
 ### The cost of a throw
 
 20,000 throws ≈ 37 ms versus ≈ 0.3 ms for `TryParse`: exceptions are not suitable for expected results.
+
+## Code review checklist
+
+- `catch (Exception)` without a filter and without rethrowing in code that cannot really handle every error; an empty `catch { }`.
+- `throw ex;` instead of `throw;` (analyzer CA2200): the original stack is lost.
+- A wrapping exception without the original in `InnerException`.
+- Exceptions for expected outcomes (validation, "not found" in a hot path) instead of `TryXxx` or a result.
+- `finally` or `Dispose` that can throw and mask the original error.
+- A filter `when (…)` with side effects other than logging, or one that can throw itself.
+- Argument checks by hand instead of `ArgumentNullException.ThrowIfNull` and similar helpers; a lost parameter name.
 
 ## Trade-offs and alternatives
 
@@ -261,11 +298,11 @@ Throwing and catching are expensive (the stack is collected and unwound). Enteri
 
 </details>
 
-**13. Trick question: why does `1 / 0` throw an exception while `1.0 / 0` does not?**
+**13. Trick question: why does `1 / zero` throw an exception while `1.0 / zero` does not (`int zero = 0`)?**
 
 <details><summary>Answer</summary>
 
-Integer division by zero has no result and throws `DivideByZeroException`; for floating-point numbers the IEEE 754 standard defines infinity and `NaN` (verified: `∞`).
+Integer division by zero has no result and throws `DivideByZeroException`; for floating-point numbers the IEEE 754 standard defines infinity and `NaN` (verified: `∞`). With literals `1 / 0` does not compile (`CS0020`).
 
 </details>
 
@@ -329,13 +366,15 @@ Right at the start of a public method: `ArgumentNullException.ThrowIfNull(x)`, `
 - Exceptions in `async`: 10 · Async/await
 - `checked`/`unchecked` and overflow: [02 · Types and variables](../02-types-and-variables/basics.en.md)
 - Methods and iterators: [03 · Control flow and methods](../03-control-flow-and-methods/expert.en.md)
+- Reference: [08a · Exceptions and error handling reference for .NET](../08a-exceptions-catalog/overview.en.md)
 
 ## Sources
 
 - [Exceptions in C#](https://learn.microsoft.com/dotnet/csharp/fundamentals/exceptions/)
 - [Best practices for exceptions](https://learn.microsoft.com/dotnet/standard/exceptions/best-practices-for-exceptions)
-- [The CLR exception handling structure (ECMA-335, section I.12.4.2)](https://learn.microsoft.com/dotnet/standard/clr)
+- [The CLR exception handling structure (ECMA-335, section I.12.4.2)](https://www.ecma-international.org/publications-and-standards/standards/ecma-335/)
 - [Exception](https://learn.microsoft.com/dotnet/api/system.exception)
+- [CA2200: rethrow to preserve stack details](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200)
 - [ExceptionHandlingClause](https://learn.microsoft.com/dotnet/api/system.reflection.exceptionhandlingclause)
 - [Environment.FailFast](https://learn.microsoft.com/dotnet/api/system.environment.failfast)
 - [The checked and unchecked statements](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked)

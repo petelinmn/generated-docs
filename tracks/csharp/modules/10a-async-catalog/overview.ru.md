@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [async-await, task, valuetask, ivaluetasksource, task-combinators, synchronization-context, configureawait, cancellation-token, timers, periodic-timer, time-provider, async-streams, iasyncenumerable, async-disposable]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник асинхронности .NET
@@ -75,3 +75,4 @@ static async Task<string> Load(string name, CancellationToken ct)
 - Дальше: [18 · Многопоточность](../18-concurrency/overview.ru.md), [19 · Производительность](../19-performance/overview.ru.md)
 - Аналоги: [JavaScript](../../../javascript/modules/12-promises-and-async-await/overview.ru.md), [Python](../../../python/modules/14-asyncio/overview.ru.md), [Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md), [Go](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
 - Все операторы: [07a · Каталог операторов LINQ](../07a-linq-operators-catalog/overview.ru.md) — поведение, выполнение и стоимость
+- Справочник: [08a · Справочник исключений и обработки ошибок .NET](../08a-exceptions-catalog/overview.ru.md)

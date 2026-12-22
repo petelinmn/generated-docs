@@ -8,8 +8,8 @@ slug: 10a-async-catalog
 part: 2
 tags: [async-await, task, valuetask, task-combinators, configureawait, timers, periodic-timer, async-streams]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: справочник асинхронности .NET
@@ -101,7 +101,7 @@ Console.WriteLine("after");
 
 <details><summary>Ответ</summary>
 
-`StartNew` с async-лямбдой возвращает `Task<Task>`. Внешняя задача завершается на первом `await` внутри лямбды, поэтому `"after"` выводится сразу, а `"done"` — через секунду. Нужен `Task.Run(async () => …)` или `.Unwrap()`. → [Продвинутая теория](advanced.ru.md#taskfactorystartnew-и-longrunning)
+`StartNew` с async-лямбдой возвращает `Task<Task>`. Внешняя задача завершается на первом `await` внутри лямбды, поэтому `"after"` выводится сразу, а `"done"` — через секунду, если процесс ещё работает (в консольной программе, где это последняя строка, `"done"` не выводится: процесс завершается раньше). Нужен `Task.Run(async () => …)` или `.Unwrap()`. → [Продвинутая теория](advanced.ru.md#taskfactorystartnew-и-longrunning)
 
 </details>
 

@@ -8,8 +8,8 @@ slug: 10a-async-catalog
 part: 2
 tags: [async-await, task, valuetask, ivaluetasksource, async-state-machine, async-method-builder, synchronization-context, timers, periodic-timer, time-provider, async-streams]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник асинхронности .NET: экспертная теория
@@ -177,9 +177,7 @@ public static async ValueTask<int> RegularAsync(int x)
 
 ### Таймеры внутри
 
-`Task.Delay`, `System.Threading.Timer`, `PeriodicTimer`, `System.Timers.Timer` и `CancellationTokenSource` с таймаутом построены на одной очереди таймеров runtime (`TimerQueue`), которую обслуживает один нативный таймер. Точность ограничена разрешением системного таймера: в Windows по умолчанию 15,6 мс. Замер: `Task.Delay(1)`, `Delay(5)` и `Delay(15)` длились по 15,6–16,7 мс, `Delay(16)` — 30 мс, `Delay(50)` — 62 мс.
-
-> ⚠️ Проверить: в .NET Core очередей таймеров несколько (по числу процессоров), чтобы уменьшить конкуренцию за блокировку; описание основано на исходном коде runtime и может меняться между версиями.
+`Task.Delay`, `System.Threading.Timer`, `PeriodicTimer`, `System.Timers.Timer` и `CancellationTokenSource` с таймаутом построены на очередях таймеров runtime (`TimerQueue`). Очередей столько же, сколько процессоров, — это уменьшает конкуренцию за блокировку: проверено рефлексией, `TimerQueue.Instances.Length` был равен 20 на машине с 20 процессорами и 3 с `DOTNET_PROCESSOR_COUNT=3`. Точность ограничена разрешением системного таймера: в Windows по умолчанию 15,6 мс. Замер: `Task.Delay(1)`, `Delay(5)` и `Delay(15)` длились по 15,6–16,7 мс, `Delay(16)` — 30 мс, `Delay(50)` — 62 мс.
 
 Очередь хранит внутренний объект таймера, а не сам `Timer`. Когда на `Timer` не остаётся ссылок, сборщик мусора собирает его, финализатор останавливает внутренний таймер, и тики прекращаются ([подвох](#таймер-без-ссылки-останавливается)).
 

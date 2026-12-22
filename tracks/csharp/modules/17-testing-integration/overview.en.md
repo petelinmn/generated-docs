@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [integration-testing, web-application-factory, test-server, test-isolation, sqlite, testcontainers]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-22
 ---
 
 # Integration tests
@@ -24,7 +24,7 @@ An integration test runs the application as a whole (or a significant part of it
 ## Key ideas
 
 - **`WebApplicationFactory<Program>`** builds the host lazily (on the first `CreateClient()`); the default environment is `Development`.
-- **`public partial class Program { }`** exposes `Program` to tests.
+- **`Program` is visible to tests**: since .NET 10 the `public partial class Program` declaration is generated; on .NET 8–9 you write it yourself.
 - **`ConfigureTestServices`** replaces services after the application's registrations (`using Microsoft.AspNetCore.TestHost;`).
 - **Data isolation:** a factory in `IClassFixture` is one per class, the database is shared; for independent tests — a factory per test, clearing or unique data.
 - **The database:** InMemory (not relational), in-memory SQLite (keep the connection open), Testcontainers (a real DBMS, needs Docker).

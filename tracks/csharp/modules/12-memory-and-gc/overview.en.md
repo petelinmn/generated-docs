@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [gc, garbage-collection, managed-heap, generations, large-object-heap, idisposable, using, finalizer, safehandle, memory-leak, weak-reference, pinning, server-gc]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Memory and GC
@@ -86,3 +86,4 @@ The result is `["body end", "dispose b", "dispose a", "after block"]` — the re
 - [Rust ownership and borrowing](../../../rust/modules/02-ownership-and-borrowing/overview.en.md)
 - [Rust smart pointers](../../../rust/modules/11-smart-pointers/overview.en.md)
 - Theory: [runtime and garbage collection](../../../compilers/modules/09-runtime-and-gc/overview.en.md) — collector algorithms, generations and barriers
+- Reference: [08a · Exceptions and error handling reference for .NET](../08a-exceptions-catalog/overview.en.md)

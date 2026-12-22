@@ -8,8 +8,8 @@ slug: 20-reflection-and-source-generators
 part: 3
 tags: [reflection, expression-trees, source-generators, incremental-generator, delegate-caching, system-text-json, generated-regex]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Рефлексия и генераторы кода: продвинутая теория
@@ -28,7 +28,7 @@ updated: 2026-11-22
 |---|---|
 | прямое чтение свойства `person.Name` | 0 Б |
 | `PropertyInfo.GetValue(person)` (строка) | 0 Б |
-| `MethodInfo.Invoke(person, ["x"])` | 72 Б |
+| `MethodInfo.Invoke(person, ["x"])` для `Greet` | 72 Б (из них 40 Б — строка результата `"x, Bob"`, которую выделяет и прямой вызов; 32 Б — массив аргументов) |
 | делегат, созданный один раз через `Delegate.CreateDelegate` | 0 Б |
 
 `Invoke` выделяет массив аргументов и упаковывает значимые аргументы; `GetValue` для значимых типов упаковывает результат. Время поиска (`GetProperty`, `GetMethod`) тоже заметно, поэтому **объекты рефлексии кэшируют**, а горячие вызовы превращают в делегаты:
@@ -77,7 +77,7 @@ public static class Mapper
 
 Проверено: оба варианта скопировали `Name` и `Age` (`Extra` остался `null`); выделения на вызов — `64 Б` у рефлексивного и `0 Б` у скомпилированного. Статический класс `Cache<TFrom, TTo>` хранит делегат для каждой пары типов: приём «статический кэш в обобщённом классе» ([06 · Коллекции и обобщения](../06-collections-and-generics/expert.ru.md#статические-поля-обобщённого-типа)).
 
-Ограничение: `Compile()` генерирует код во время выполнения — в Native AOT это недоступно ([19 · Производительность](../19-performance/expert.ru.md#native-aot)); там нужны генераторы.
+Ограничение: `Compile()` генерирует код во время выполнения; в Native AOT генерации кода нет, и дерево только интерпретируется — работает, но медленно ([19 · Производительность](../19-performance/expert.ru.md#native-aot), [экспертная теория](expert.ru.md#trimming-и-native-aot)); там нужны генераторы.
 
 ## Обнаружение плагинов
 

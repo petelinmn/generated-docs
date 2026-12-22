@@ -7,8 +7,8 @@ doc: exercises
 slug: 07-linq
 part: 1
 tags: [linq, groupby, groupjoin, deferred-execution, iterator, yield]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: LINQ

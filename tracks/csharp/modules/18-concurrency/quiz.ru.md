@@ -7,8 +7,8 @@ doc: quiz
 slug: 18-concurrency
 part: 3
 tags: [concurrency, lock, interlocked, semaphore, deadlock, memory-model]
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Многопоточность и синхронизация

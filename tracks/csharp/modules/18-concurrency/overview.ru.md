@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4, 5, 6]
 tags: [concurrency, threads, thread-pool, race-condition, lock, monitor, interlocked, semaphore, reader-writer-lock, channels, deadlock, memory-model]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Многопоточность и синхронизация

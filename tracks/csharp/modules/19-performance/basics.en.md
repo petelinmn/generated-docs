@@ -8,8 +8,8 @@ slug: 19-performance
 part: 3
 tags: [performance, allocations, gc-pressure, boxing, stringbuilder, benchmarking]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Performance: basics
@@ -37,7 +37,7 @@ Always measure a **Release build**: in Debug the code is not optimized and the n
 
 ## Allocations and GC pressure
 
-Every heap allocation is work for the [garbage collector](../12-memory-and-gc/overview.en.md): the more garbage, the more frequent the collections. In the verified loop of 200,000 allocations of 1 KB arrays, 22 generation-0 collections occurred. So in hot code it matters to know **what allocates memory**. Measuring this is easy:
+Every heap allocation is work for the [garbage collector](../12-memory-and-gc/overview.en.md): the more garbage, the more frequent the collections. In the verified loop of 200,000 allocations of 1 KB arrays, 16 to 22 generation-0 collections occurred in different runs: the number depends on the machine. So in hot code it matters to know **what allocates memory**. Measuring this is easy:
 
 ```csharp
 static long Alloc(Action a)

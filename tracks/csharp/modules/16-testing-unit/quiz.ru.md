@@ -7,8 +7,8 @@ doc: quiz
 slug: 16-testing-unit
 part: 2
 tags: [unit-testing, xunit, theory, fixtures, mocking, parallelism]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: Unit-тесты

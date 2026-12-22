@@ -8,8 +8,8 @@ slug: 14-aspnet-core-minimal-api
 part: 2
 tags: [aspnet-core, minimal-api, kestrel, endpoint-routing, request-delegate, native-aot, content-negotiation, interview-questions]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # ASP.NET Core: Minimal API: expert
@@ -30,41 +30,48 @@ updated: 2026-11-22
 
 ### Binding rules and response codes
 
-The parameter source is determined by the order of checks: an attribute (`[FromRoute]`, `[FromQuery]`, `[FromBody]`, `[FromServices]`, `[FromHeader]`) → special types (`HttpContext`, `CancellationToken` — this is `RequestAborted`) → a name in the route template → a registered service → a simple type from the query string → a complex type from the body. Verified:
+The parameter source is determined by the order of checks from the documentation: an explicit attribute (`[FromRoute]`, `[FromQuery]`, `[FromHeader]`, `[FromBody]`, `[FromForm]`, `[FromServices]`, `[AsParameters]`) → special types (`HttpContext`, `HttpRequest`, `HttpResponse`, `ClaimsPrincipal`, `CancellationToken` — this is `RequestAborted`, `IFormFile`, `IFormFileCollection`, `IFormCollection`, `Stream`, `PipeReader`) → a type with a static `BindAsync` → `string` or a type with a static `TryParse`: from the route if the name is in the template, otherwise from the query string → a registered DI service → the body. Your own type with `public static bool TryParse(string s, out Point p)` is bound from the query string: `/point?p=3,4` → `3,4`, `/point?p=zz` → `400` (verified). Verified:
 
 | Request | Response |
 |---|---|
 | `POST /todos` with `Content-Type: text/plain` | `415 Unsupported Media Type` |
-| `POST /todos` with broken JSON | `400` |
+| `POST /todos` with broken JSON | `400` (with `AddProblemDetails` — `application/problem+json` with an error on the `$` key) |
 | `POST /todos` without a body | `400` |
 | `GET /search?page=abc` (an `int` parameter) | `400` |
 | `GET /items/abc` (the `:int` constraint) | `404` |
 | `PUT /` with only `MapGet("/")` | `405` |
 | `HEAD` for `MapGet` | `405` (in the verified version) |
 | a path in another case (`/WHO` instead of `/who`) | found: path matching is case-insensitive |
-| two identical `MapGet("/a")` | the application starts, but a request to `/a` gives `500` (an ambiguous match) |
+| two identical `MapGet("/a")` | the application starts, but a request to `/a` gives `500` (an ambiguous match); the compiler warns with ASP0022 |
+| `Map("/health", …)` | answers any method: `POST /health` → `200` |
 
-With `MapFallback`, unmatched requests (including `text/plain` instead of JSON and a non-matching method) go to the fallback handler — verified: instead of `415` the `fallback` response arrived.
+With `MapFallback`, unmatched requests (including `text/plain` instead of JSON and a non-matching method) go to the fallback handler — verified: instead of `415`, `405` and `404` the `200 fallback` response arrived.
 
 **JSON.** `System.Text.Json` is used with web defaults: camelCase names, case-insensitive parsing. Anonymous types, records and ordinary classes are serialized without attributes. Native AOT needs a `JsonSerializerContext` (a generator), otherwise reflection-based serialization is unavailable.
 
 ## The pipeline and ordering
 
-The recommended order of the built-in middleware: exception handling → HTTPS redirection/HSTS → static files → routing → CORS → authentication → authorization → your middleware → endpoints. Rules: the error handler first (it must wrap everything), authentication before authorization, CORS before authorization. Verified: with `UseExceptionHandler()` first and a custom correlation middleware, the `X-Request-Id` header is present in the response.
+The recommended order of the built-in middleware: exception handling → HTTPS redirection/HSTS → static files → routing → CORS → authentication → authorization → your middleware → endpoints. Rules: the error handler first (it must wrap everything), authentication before authorization, CORS before authorization. Verified: with `UseExceptionHandler()` first and a custom correlation middleware, the `X-Request-Id` header is present in a successful response, but disappears from the error response (see gotcha 9).
 
-Endpoint filters and middleware differ in level: middleware sees the `HttpContext` of every request, while a filter sees the typed **arguments** of an already selected endpoint and the result; a filter can replace the result and works on a group/endpoint.
+Endpoint filters and middleware differ in level: middleware sees the `HttpContext` of every request, while a filter sees the typed **arguments** of an already selected endpoint and the result; a filter can replace the result and works on a group/endpoint. Several filters run in the order they were added, wrapping each other: `f1 in>f2 in>f2 out>f1 out`, the handler runs between `f2 in` and `f2 out` (verified).
+
+`ShortCircuit()` on an endpoint executes it right after routing, skipping the rest of the middleware (verified: the correlation middleware did not add its header); `MapShortCircuit(404, "robots.txt")` answers such paths with a code and no handler (verified: `404`).
 
 ## Reference
 
 | What | API |
 |---|---|
-| Methods | `MapGet/Post/Put/Delete/Patch`, `MapMethods`, `Map` |
+| Methods | `MapGet/Post/Put/Delete/Patch`, `MapMethods`, `Map` (any method), `MapFallback` |
 | Groups | `MapGroup`, `WithTags`, `RequireAuthorization`, `AddEndpointFilter` |
 | Results | `Results.*`, `TypedResults.*`, `Results<T1, T2, …>` |
-| Binding | `[FromRoute/Query/Header/Body/Services/Form]`, `[AsParameters]` |
-| Metadata | `WithName`, `WithSummary`, `Produces<T>`, `Accepts<T>`, `WithOpenApi` |
+| Binding | `[FromRoute/Query/Header/Body/Services/Form]`, `[AsParameters]`, static `TryParse`/`BindAsync` on your type |
+| Forms | `IFormFile`, `IFormFileCollection`, `[FromForm]`; `AddAntiforgery` + `UseAntiforgery`, `DisableAntiforgery()` |
+| Route constraints | `int`, `long`, `guid`, `bool`, `datetime`, `decimal`, `alpha`, `min(n)`, `max(n)`, `range(a,b)`, `length(n)`, `regex(…)`, `required` |
+| Metadata | `WithName`, `WithSummary`, `WithDescription`, `Produces<T>`, `Accepts<T>`; `WithOpenApi` is obsolete since .NET 10 (ASPDEPR002) |
+| Pipeline | `ShortCircuit()`, `MapShortCircuit`, `Response.OnStarting` |
+| Streaming | `TypedResults.ServerSentEvents` (.NET 10+, `text/event-stream`), `Results.Stream` |
 | Errors | `UseExceptionHandler`, `IExceptionHandler`, `AddProblemDetails`, `UseStatusCodePages` |
-| Validation | `AddValidation` (.NET 10+), DataAnnotations, filters |
+| Validation | `AddValidation` (.NET 10+), DataAnnotations, `DisableValidation()`, filters |
 | Documentation | `AddOpenApi`, `MapOpenApi` |
 | AOT | `CreateSlimBuilder`, `CreateEmptyBuilder`, `JsonSerializerContext` |
 
@@ -72,19 +79,53 @@ Endpoint filters and middleware differ in level: middleware sees the `HttpContex
 
 **1. Middleware order.** `UseExceptionHandler` after your own middleware will not catch its exceptions; `UseAuthorization` without `UseAuthentication` has no user.
 
-**2. Two identical routes are not an error at startup.** The application starts, and the request fails with `500` (verified).
+**2. Two identical routes are not an error at startup.** The application starts, and the request fails with `500` (verified). The compiler does catch it: the analyzer gives warning ASP0022 "Route '/a' conflicts with another handler route" — do not ignore it.
 
 **3. `HEAD` does not work on `MapGet` automatically** (verified: `405`); it needs `MapMethods` or a hand-written endpoint.
 
 **4. Filters do not see requests that did not reach an endpoint** (`404`, `405`, `415`) — those need middleware or `UseStatusCodePages`.
 
-**5. A singleton and a scope.** A service parameter in a handler is taken from the request scope: `Scoped` services work correctly ([13 · DI](../13-di-config-logging/overview.en.md)); you must not inject a scoped service into singleton middleware.
+**5. A singleton and a scope.** A service parameter in a handler is taken from the request scope: `Scoped` services work correctly ([13 · DI](../13-di-config-logging/overview.en.md)). Conventional middleware (`UseMiddleware<T>`) is created once, so a scoped service in its constructor is captured:
 
-**6. The default binding is not `[FromBody]` for simple types.** According to the documentation a simple type such as `string title` is looked up in the query string, not in the body; for the body you need a record type or `[FromBody]`.
+```csharp
+builder.Services.AddScoped<Scoped>();
+app.UseMiddleware<Bad>();
+
+class Bad(RequestDelegate next, Scoped s) { public Task InvokeAsync(HttpContext c) => next(c); }
+```
+
+Verified: in Development the start fails with `InvalidOperationException: Cannot resolve scoped service 'Scoped' from root provider.`, while in Production the application starts and silently keeps one instance for all requests. Take a scoped service as a parameter of `InvokeAsync`.
+
+**6. The default binding is not `[FromBody]` for simple types.** A simple type such as `string title` is looked up in the query string, not in the body: `MapPost("/simple", (string title) => title)` on `POST /simple?title=q` with the body `{"title":"b"}` returned `q`, and without the query string — `400` (verified). For the body you need a record type or `[FromBody]`.
 
 **7. Returning an EF Core entity.** Navigation property cycles break serialization, and extra fields leak to the client — return DTOs.
 
 **8. Blocking code in a handler** occupies a pool thread ([10 · Async/await](../10-async-await/overview.en.md)).
+
+**9. The exception handler clears response headers.** Before writing the `500`, `UseExceptionHandler` resets the response, so a header set in middleware before `next()` disappears: `/crash` and `/orders/7` came back without `X-Request-Id` (verified). A header that must survive is set in a callback right before the response starts:
+
+```csharp
+app.Use(async (ctx, next) =>
+{
+    var id = ctx.Request.Headers["X-Request-Id"].FirstOrDefault() ?? Guid.NewGuid().ToString("N")[..8];
+    ctx.Response.OnStarting(() => { ctx.Response.Headers["X-Request-Id"] = id; return Task.CompletedTask; });
+    await next();
+});
+```
+
+Verified: with `OnStarting` the header is present in the `500` response too.
+
+**10. Antiforgery is checked only with `UseAntiforgery`.** Form binding (`IFormFile`, `[FromForm]`) requires a token only when the middleware is in the pipeline: without `UseAntiforgery` (even with `AddAntiforgery`) the form went through with `200`, with it — `400 Antiforgery validation failed`; `DisableAntiforgery()` turns the check off for an endpoint (verified).
+
+## Code review checklist
+
+- Handlers return `TypedResults` with `Results<…>` listing every response, so OpenAPI matches reality.
+- Input is validated at the boundary (`AddValidation`, a filter), and errors come as ProblemDetails.
+- `UseExceptionHandler` is first; error responses do not contain exception text; headers that must survive errors are set via `OnStarting`.
+- No ASP0022 warnings (duplicate routes), no obsolete `WithOpenApi`.
+- Handlers are `async` and accept a `CancellationToken`; no `.Result`/`.Wait()`.
+- Scoped services are not captured by middleware constructors or singletons.
+- Responses are DTOs, not EF Core entities; forms with cookies are protected by antiforgery.
 
 ## Trade-offs and alternatives
 
@@ -157,15 +198,15 @@ A complex type is deserialized from JSON by `System.Text.Json`; a `CancellationT
 
 </details>
 
-<details><summary>11. Trick question: why did a `POST` with `text/plain` return `404` rather than `415`?</summary>
+<details><summary>11. Trick question: why did a `POST` with `text/plain` return `200` rather than `415`?</summary>
 
-The verified application had a `MapFallback`: the endpoint did not match by `Content-Type`, and the request went to the fallback handler. Without the fallback, `415` would have come.
+The verified application had a `MapFallback`: the endpoint did not match by `Content-Type`, and the request went to the fallback handler, which answered `200 fallback`. Without the fallback, `415` would have come.
 
 </details>
 
 <details><summary>12. Trick question: why do two identical `MapGet("/a")` not fail at startup?</summary>
 
-The ambiguity is detected only when matching a request: the application starts, and a request to `/a` gives `500` (verified).
+The ambiguity is detected only when matching a request: the application starts, and a request to `/a` gives `500` (verified). Only the ASP0022 analyzer warning at build time points to it.
 
 </details>
 
@@ -181,6 +222,7 @@ No, with `UseExceptionHandler` + ProblemDetails the body contains only a generic
 - [13 · DI, configuration, logging](../13-di-config-logging/overview.en.md) — the host and the container.
 - [10 · Async/await](../10-async-await/overview.en.md) — `CancellationToken`, blocking.
 - [11 · Modern C#](../11-modern-csharp/overview.en.md) — records for DTOs, `required`.
+- ASP.NET Core track: [middleware](../../../aspnet-core/modules/02-middleware/overview.en.md), [routing](../../../aspnet-core/modules/03-routing/overview.en.md), [Minimal APIs](../../../aspnet-core/modules/04-minimal-apis/overview.en.md), [binding and validation](../../../aspnet-core/modules/06-binding-and-validation/overview.en.md), [error handling](../../../aspnet-core/modules/08-error-handling/overview.en.md) — the full reference of the framework.
 - [Python](../../../python/overview.en.md) — FastAPI/ASGI: an analog of the pipeline and binding.
 
 ## Sources
@@ -189,4 +231,7 @@ No, with `UseExceptionHandler` + ProblemDetails the body contains only a generic
 - [Endpoint routing](https://learn.microsoft.com/aspnet/core/fundamentals/routing)
 - [Minimal APIs and Native AOT](https://learn.microsoft.com/aspnet/core/fundamentals/native-aot)
 - [Kestrel](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel)
+- [Parameter binding: binding precedence](https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding#binding-precedence)
+- [Route constraints](https://learn.microsoft.com/aspnet/core/fundamentals/routing#route-constraints)
+- [ASP0022: route conflicts](https://learn.microsoft.com/aspnet/core/diagnostics/asp0022)
 - [ProblemDetails (RFC 9457)](https://www.rfc-editor.org/rfc/rfc9457)

@@ -8,8 +8,8 @@ slug: 02a-strings-and-text
 part: 1
 tags: [string, stringbuilder, string-comparison, culture, unicode, rune, encoding, utf-8, formatting, regex, search-values, span]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Strings and text in .NET: advanced

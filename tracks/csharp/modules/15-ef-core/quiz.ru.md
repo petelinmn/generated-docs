@@ -7,8 +7,8 @@ doc: quiz
 slug: 15-ef-core
 part: 2
 tags: [ef-core, change-tracking, n-plus-one, optimistic-concurrency, raw-sql, inheritance-mapping]
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Квиз: EF Core

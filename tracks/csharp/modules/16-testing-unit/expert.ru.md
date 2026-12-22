@@ -8,8 +8,8 @@ slug: 16-testing-unit
 part: 2
 tags: [unit-testing, xunit-v3, microsoft-testing-platform, test-parallelism, assertions, test-design, interview-questions]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Unit-тесты: экспертная теория
@@ -32,7 +32,7 @@ updated: 2026-11-22
 
 - **Точное совпадение типа.** `Assert.Throws<Exception>(...)` для `InvalidOperationException` **падает** («Exception type was not an exact match»); `Assert.ThrowsAny<Exception>(...)` — проходит (проверено).
 - **Порядок коллекций.** `Assert.Equal(new[]{1,2}, new[]{2,1})` падает («Collections differ»); сравнение без учёта порядка — `Assert.Equivalent` (проверено: проходит).
-- **Асинхронный код.** `Assert.Throws<T>(() => throw …)` с лямбдой, которую компилятор привязывает к `Func<Task>`, — ошибка компиляции `CS0619`: «`You must call Assert.ThrowsAsync<T> (and await the result) when testing async code`». Для асинхронного кода — `ThrowsAsync` с `await`; для синхронного — лямбда-`Action` или группа методов (проверено).
+- **Асинхронный код.** `Assert.Throws<T>(() => throw …)` с лямбдой, которую компилятор привязывает к `Func<Task>` (`async`-лямбда, а также `() => throw …`), — ошибка компиляции `CS0619`: «`You must call Assert.ThrowsAsync<T> (and await the result) when testing async code`». Для асинхронного кода — `ThrowsAsync` с `await`; для синхронного — лямбда-`Action` или группа методов (проверено).
 - **Условный пропуск во время выполнения.** `Assert.Skip("причина")` прерывает тест как пропущенный (проверено: `пропущено … not on this OS`); `[Fact(Skip = …)]` — безусловный.
 - **Сравнение вещественных.** Только с точностью (`precision`) или допуском.
 - **Сообщения.** Для строк указывается позиция первого различия, для коллекций — оба списка (проверено).
@@ -41,14 +41,17 @@ updated: 2026-11-22
 
 | Что | API xUnit v3 |
 |---|---|
-| Тест | `[Fact]`, `[Fact(Skip = "…")]`, `Assert.Skip(…)` |
-| Параметризация | `[Theory]`, `[InlineData]`, `[MemberData]`, `[ClassData]`, `TheoryData<…>` |
+| Тест | `[Fact]`, `[Fact(Skip = "…")]`, `Assert.Skip(…)`, `Skip` + `SkipUnless`/`SkipWhen` (статическое свойство `bool`), `[Fact(Explicit = true)]`, `[Fact(Timeout = ms)]` |
+| Параметризация | `[Theory]`, `[InlineData]`, `[MemberData]`, `[ClassData]`, `TheoryData<…>`, `MatrixTheoryData<…>` (все сочетания), `TheoryDataRow<…>` (строка со `Skip`, `TestDisplayName`) |
 | Общее состояние | `IClassFixture<T>`, `ICollectionFixture<T>`, `[Collection]`, `IAsyncLifetime` |
-| Метки и фильтры | `[Trait]`, `--filter-trait`, `--filter-method`, `--filter-class`, `--filter-namespace` |
+| Метки и фильтры | `[Trait]`, `--filter-trait`, `--filter-method`, `--filter-class`, `--filter-namespace`, `--explicit on/only` |
+| Вывод и исключения | `ITestOutputHelper` (конструктор), `Record.Exception`/`Record.ExceptionAsync`, `Assert.Multiple(…)` (собирает все сбои) |
 | Контекст теста | `TestContext.Current` (`CancellationToken`, вывод, статус) |
 | Проверки | `Equal`, `Equivalent`, `Throws`/`ThrowsAny`/`…Async`, `Collection`, `All`, `Single`, `Contains`, `Raises` |
 | Параллельность | `[assembly: CollectionBehavior(...)]`, `DisableParallelization` |
 | Покрытие | `Microsoft.Testing.Extensions.CodeCoverage` (`--coverage`) |
+
+Проверено на xunit.v3 4.0.3: тест `[Fact(Explicit = true)]` по умолчанию не запускается («Not run (due to explicit test filtering)»), `--explicit only` запускает только такие тесты, `--explicit on` — все. `SkipUnless = nameof(IsCi)` при `IsCi == false` пропустил тест с текстом из `Skip`. `Timeout = 100` прервал `Task.Delay(1000)`: «Test execution timed out after 100 milliseconds». `MatrixTheoryData<int, string>` по `[1, 2, 3]` и `["a", "b"]` дал 6 случаев. `Assert.Multiple` с двумя ложными проверками сообщил об обеих. В режиме MTP параметры можно передавать и с `--`, и без: `dotnet test --filter-trait …` и `dotnet test -- --filter-trait …` выбрали один и тот же тест.
 
 ## Подвохи
 
@@ -56,7 +59,7 @@ updated: 2026-11-22
 
 **2. Исключение без `ThrowsAny`.** `Throws<Exception>` не ловит наследников.
 
-**3. `async void` тесты** не ожидаются — тест «проходит» до завершения. Только `async Task`.
+**3. Тесты `async void` в v3 не поддерживаются.** В xUnit v2 такой тест не ожидался и «проходил» до завершения. В v3 это ошибка сборки: `error xUnit1049: Support for 'async void' unit tests has been removed from xUnit.net v3. Convert the test to 'async Task' or 'async ValueTask' instead.` Если подавить анализатор, тест падает при запуске: «Tests marked as 'async void' are no longer supported» (проверено). Только `async Task` или `async ValueTask`.
 
 **4. Зависимость от порядка.** Тесты в классе не гарантируют порядок, поэтому зависеть друг от друга нельзя.
 
@@ -66,7 +69,17 @@ updated: 2026-11-22
 
 **7. Перебор моков.** Тест, проверяющий каждый внутренний вызов, ломается при любом рефакторинге.
 
-**8. Внешняя среда.** Часы, случайность, файловая система, переменные окружения, культура: `ToString()` числа зависит от текущей культуры — тест, сравнивающий строки, падает на другой локали.
+**8. Внешняя среда.** Часы, случайность, файловая система, переменные окружения, культура: `ToString()` числа зависит от текущей культуры — тест, сравнивающий строки, падает на другой локали (проверено: при `ru-RU` `1.5.ToString()` дал `"1,5"`).
+
+## Чек-лист code review
+
+- Каждый тест проверяет одно поведение, назван по схеме «метод_условие_результат» и построен по AAA; в нём есть настоящий `Assert`.
+- `Assert.Equal(expected, actual)` — ожидаемое первым; исключения проверяются по точному типу, `ThrowsAny` — только намеренно.
+- Асинхронные тесты — `async Task` с `await Assert.ThrowsAsync`; токены берутся из `TestContext.Current.CancellationToken`.
+- Нет статического изменяемого состояния и зависимости от порядка тестов; общие ресурсы — в фикстуре или коллекции.
+- Время, случайность, культура и файловая система приходят через абстракции (`TimeProvider`, интерфейсы) или фиксируются явно.
+- Моки проверяют только взаимодействия, которые являются требованием, а не каждый внутренний вызов.
+- У пропущенных тестов есть причина и владелец; вместо закомментированных тестов — `Explicit`.
 
 ## Компромиссы и альтернативы
 
@@ -147,9 +160,9 @@ Stub возвращает заданные значения; fake — рабоч
 
 </details>
 
-<details><summary>12. Вопрос с подвохом: тест `async void` показывает «успех», хотя внутри исключение. Почему?</summary>
+<details><summary>12. Вопрос с подвохом: после перехода с xUnit v2 на v3 тест `async void` перестал собираться. Почему?</summary>
 
-`async void` нельзя ожидать — исключение не передаётся раннеру, тест завершается раньше. Нужно `async Task`.
+`async void` нельзя ожидать: в v2 исключение не доходило до раннера, и тест «проходил» до завершения. В v3 поддержку таких тестов убрали: анализатор выдаёт ошибку xUnit1049, а при запуске тест падает с «Tests marked as 'async void' are no longer supported» (проверено). Замените на `async Task` или `async ValueTask`.
 
 </details>
 
@@ -172,4 +185,6 @@ Stub возвращает заданные значения; fake — рабоч
 - [xUnit.net: общий контекст](https://xunit.net/docs/shared-context)
 - [xUnit.net: параллельность](https://xunit.net/docs/running-tests-in-parallel)
 - [Microsoft.Testing.Platform: коды завершения](https://aka.ms/testingplatform/exitcodes)
+- [xUnit.net v3: что нового](https://xunit.net/docs/getting-started/v3/whats-new)
+- [xUnit1049](https://xunit.net/xunit.analyzers/rules/xUnit1049)
 - [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/)

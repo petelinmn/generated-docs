@@ -7,8 +7,8 @@ doc: exercises
 slug: 06-collections-and-generics
 part: 1
 tags: [dictionary, hashset, list, generics, constraints, lru-cache]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Коллекции и обобщения
@@ -127,9 +127,9 @@ Console.WriteLine($"{removed} {string.Join(",", nums)}");   // 3 1,3,5
 **Ожидаемый результат:**
 
 ```text
-Max([3, 9, 2])              → 9
+Max([3, 9, 2])                  → 9
 Max(["pear", "apple", "zebra"]) → zebra
-Max([])                     → InvalidOperationException
+Max([])                         → InvalidOperationException
 ```
 
 <details><summary>Подсказка</summary>

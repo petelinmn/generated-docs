@@ -7,8 +7,8 @@ doc: exercises
 slug: 18-concurrency
 part: 3
 tags: [lock, double-checked-locking, semaphore, compare-and-swap]
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Многопоточность и синхронизация

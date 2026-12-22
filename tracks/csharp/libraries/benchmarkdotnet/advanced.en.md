@@ -8,8 +8,8 @@ slug: benchmarkdotnet
 part: 2
 tags: [benchmarkdotnet, globalsetup, params, baseline, dead-code-elimination, jobs]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # BenchmarkDotNet: advanced
@@ -43,13 +43,36 @@ Real output (a string of 1000 numbers separated by commas):
 | `SplitCount` | 6,350.5 ns | 1.00 | 39,944 B |
 | `SpanCount` | 1,042.0 ns | 0.16 | **0 B** |
 
-Counting commas through a `Span` is ~6 times faster and allocates no memory: `Split` creates an array of strings. This is a typical win from the optimizations of [12a · Span and memory](../../modules/12a-span-and-memory/overview.en.md). `[Params]` iterates the parameter values (see [basics](basics.en.md#the-first-benchmark)), giving a separate row for each.
+Counting commas through a `Span` is ~6 times faster and allocates no memory (in the report itself a zero is printed as `-`): `Split` creates an array of strings. This is a typical win from the optimizations of [12a · Span and memory](../../modules/12a-span-and-memory/overview.en.md). `[Params]` iterates the parameter values (see [basics](basics.en.md#the-first-benchmark)), giving a separate row for each.
 
 ## Return the result
 
 BenchmarkDotNet "consumes" a method's return value, so the JIT cannot throw the computation out as dead code (dead code elimination, DCE). A check: a summing loop `x += i` without a return and with one gave close values (`239.2 ns` and `279.4 ns`) — in this case the JIT did not drop the result, but you cannot rely on it: return a value or use a `Consumer`.
 
-> ⚠️ Verify: scenarios in which the JIT really removes an unused computation, and the `Consumer`/`Blackhole` class, were not run in this material.
+A case where the JIT does remove a computation:
+
+```csharp
+[SimpleJob(warmupCount: 2, iterationCount: 5, launchCount: 1)]
+public class DceBench
+{
+    private readonly Consumer _consumer = new();
+    [Benchmark(Baseline = true)] public void NoReturn() { long x = 0; for (int i = 0; i < 1000; i++) x += i; }
+    [Benchmark] public long Return() { long x = 0; for (int i = 0; i < 1000; i++) x += i; return x; }
+    [Benchmark] public void Consume() { long x = 0; for (int i = 0; i < 1000; i++) x += i; _consumer.Consume(x); }
+    [Benchmark] public double SqrtNoReturn() { double r = 0; for (int i = 0; i < 1000; i++) Math.Sqrt(i); return r; }
+    [Benchmark] public double SqrtReturn() { double r = 0; for (int i = 0; i < 1000; i++) r += Math.Sqrt(i); return r; }
+}
+```
+
+| Method | Mean | Ratio |
+|---|---|---|
+| `NoReturn` | 474.7 ns | 1.00 |
+| `Return` | 668.9 ns | 1.42 |
+| `Consume` | 730.3 ns | 1.55 |
+| `SqrtNoReturn` | 435.7 ns | 0.92 |
+| `SqrtReturn` | 2,639.9 ns | 5.59 |
+
+Verified (a shortened job, the machine was loaded by other processes, so the absolute numbers are higher than above): `Math.Sqrt(i)` whose result is not used was thrown out — `SqrtNoReturn` costs as much as an empty loop (`Ratio 0.92`), while the accumulated sum is 5.6 times slower. `Consumer.Consume(x)` (the `BenchmarkDotNet.Engines` namespace) keeps a value without returning it.
 
 ## Run configuration
 

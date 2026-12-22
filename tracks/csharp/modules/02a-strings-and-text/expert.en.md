@@ -8,8 +8,8 @@ slug: 02a-strings-and-text
 part: 1
 tags: [string, stringbuilder, string-comparison, culture, unicode, rune, encoding, utf-8, formatting, regex, search-values, span, string-interning, icu]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Strings and text in .NET: expert
@@ -181,7 +181,7 @@ The result is `True`: `string.GetHashCode(s, comparison)` and `StringComparer.Ge
 
 Because of this, the results of linguistic operations **depend on the OS and the ICU version**. Example: with ICU, `"abc".IndexOf("\0")` returns `0`, because `\0` is an ignorable character for ICU. Ordinal operations do not depend on the platform. The `InvariantGlobalization` mode reduces the app size (no ICU needed, handy for containers), but in it `CultureInfo.GetCultureInfo("ru-RU")` throws `CultureNotFoundException` by default. With `PredefinedCulturesOnly=false` the call returns a culture with invariant data: the name is `ru-RU`, and the decimal separator is a dot.
 
-> ⚠️ Verify: the results of linguistic comparisons in this module were obtained with ICU on Windows 11. In NLS mode (`UseNls`) some of them, for example comparing `ß` and `ss`, may differ.
+The linguistic results in this module were obtained with ICU on Windows 11. A run of the same code with NLS (the environment variable `DOTNET_SYSTEM_GLOBALIZATION_USENLS=1`) gave different answers: `string.Compare("Straße", "Strasse", de-DE)` returned `0` instead of `1`, and `"abc".IndexOf("\0")` returned `-1` instead of `0`. The soft hyphen and `IgnoreSymbols` behaved the same in both modes.
 
 ### Regular expressions: from pattern to code
 
@@ -202,11 +202,13 @@ The backtracking engines (the first three) support the full syntax but are expon
 
 `SearchValues.Create` picks an implementation for the set:
 
-- a set of ASCII characters — a 128-bit bitmap, checking 16–32 characters at a time;
-- arbitrary characters — a probabilistic map with an exact check of candidates;
-- a set of strings — the vectorized Teddy algorithm for small sets or an Aho–Corasick automaton.
+- one character — `Any1CharPackedSearchValues`, a contiguous range (`"abc"`, `a`–`z`) — `RangeCharSearchValues`: a vectorized comparison;
+- a set of ASCII characters — `AsciiCharSearchValues`, a 128-bit bitmap checked 16–32 characters at a time;
+- non-ASCII characters — `ProbabilisticCharSearchValues` (with an ASCII fast path, if the set has ASCII), a probabilistic map with an exact check of candidates;
+- one string — `SingleStringSearchValuesPackedThreeChars`: a vectorized search by three characters of the needle;
+- several ASCII strings of three or more characters — the vectorized Teddy algorithm (`AsciiStringSearchValuesTeddy…`), also for `OrdinalIgnoreCase`; non-ASCII strings, very short strings or hundreds of strings — an Aho–Corasick automaton (`StringSearchValuesAhoCorasick`).
 
-> ⚠️ Verify: the exact implementation choice depends on the set and the CPU; the list above is based on the .NET source code and may change between versions.
+The type names were obtained with `GetType().Name` on .NET 11.0.1. They are internal types of the runtime, and the choice may change between versions.
 
 ### Cost
 
@@ -355,7 +357,7 @@ string.Compare("Straße", "Strasse", CultureInfo.GetCultureInfo("de-DE"),
     CompareOptions.None);                                            // 1
 ```
 
-.NET uses simple case mapping: one character to one character. `ß` → `SS` makes the string longer and is not part of it. With ICU, linguistic comparison also treats `ß` and `ss` as different.
+.NET uses simple case mapping: one character to one character. `ß` → `SS` makes the string longer and is not part of it. With ICU, linguistic comparison also treats `ß` and `ss` as different; with NLS they are equal.
 
 ### Concatenation and interpolation use the current culture
 

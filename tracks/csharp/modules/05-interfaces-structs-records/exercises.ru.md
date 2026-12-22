@@ -7,8 +7,8 @@ doc: exercises
 slug: 05-interfaces-structs-records
 part: 1
 tags: [interface, record, readonly-struct, equality, static-abstract, explicit-implementation]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Интерфейсы, структуры, записи

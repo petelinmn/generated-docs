@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Рефлексия и генераторы кода
@@ -26,7 +26,7 @@ updated: 2026-12-07
 - **`Type` и `BindingFlags`:** `GetProperties`, `GetMethod`, `Activator.CreateInstance`; имена регистрозависимы, закрытые члены — только с `NonPublic`.
 - **Атрибуты** — метаданные; читаются `GetCustomAttribute<T>`; сами ничего не делают.
 - **Стоимость:** `MethodInfo.Invoke` выделяет память (72 Б в проверенном замере), кэшированный делегат — 0; кэшируйте `MethodInfo` и делегаты.
-- **Деревья выражений:** `Expression<Func<…>>` — данные; `Compile()` даёт делегат (недоступно в Native AOT).
+- **Деревья выражений:** `Expression<Func<…>>` — данные; `Compile()` даёт делегат (в Native AOT — только через медленный интерпретатор).
 - **Source generators:** `IIncrementalGenerator` в проекте `netstandard2.0`, подключается как анализатор; только добавляет файлы; класс должен быть `partial`.
 - **Готовые генераторы:** `[LoggerMessage]`, `[GeneratedRegex]`, `JsonSerializerContext`.
 - **Trimming и AOT:** рефлексия по строкам ломает обрезку — аннотации (`DynamicallyAccessedMembers`) или генераторы.
@@ -64,7 +64,7 @@ foreach (var p in typeof(Person).GetProperties())
 |---|---|
 | [1. Базовая теория](basics.ru.md) | `Type`, создание и вызов, закрытые члены, атрибуты, обобщения, поиск типов, деревья выражений, идея генераторов |
 | [2. Продвинутая теория](advanced.ru.md) | стоимость и кэширование, компиляция выражений, плагины, `IIncrementalGenerator` (рабочий пример), готовые генераторы, отладка |
-| [3. Экспертная теория](expert.ru.md) | метаданные, правила поиска, исполнение `Invoke`, обрезка и AOT-аннотации, загрузка сборок, устройство генератора, 13 вопросов с собеседований |
+| [3. Экспертная теория](expert.ru.md) | метаданные, правила поиска, исполнение `Invoke`, обрезка и AOT-аннотации, загрузка сборок, устройство генератора, `MethodInvoker` и `UnsafeAccessor`, перехватчики, чек-лист code review, 17 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
 | 5. Запускаемые примеры | ещё не создан — `/learn csharp 20-reflection-and-source-generators level 5` |
 | 6. Тесты | ещё не создан — `/learn csharp 20-reflection-and-source-generators level 6` |

@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [integration-testing, web-application-factory, test-server, test-isolation, sqlite, testcontainers]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-22
 ---
 
 # Интеграционные тесты
@@ -24,7 +24,7 @@ updated: 2026-12-04
 ## Ключевые идеи
 
 - **`WebApplicationFactory<Program>`** строит хост лениво (при первом `CreateClient()`); окружение по умолчанию — `Development`.
-- **`public partial class Program { }`** открывает `Program` тестам.
+- **`Program` виден тестам**: с .NET 10 объявление `public partial class Program` генерируется; в .NET 8–9 его пишут сами.
 - **`ConfigureTestServices`** подменяет сервисы после регистраций приложения (`using Microsoft.AspNetCore.TestHost;`).
 - **Изоляция данных:** фабрика в `IClassFixture` — одна на класс, база общая; для независимых тестов — фабрика на тест, очистка или уникальные данные.
 - **База:** InMemory (не реляционная), SQLite in-memory (держите соединение открытым), Testcontainers (настоящая СУБД, нужен Docker).

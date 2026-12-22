@@ -8,8 +8,8 @@ slug: 14-aspnet-core-minimal-api
 part: 2
 tags: [aspnet-core, minimal-api, typed-results, endpoint-filters, validation, problem-details, openapi, exception-handling]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0; Microsoft.AspNetCore.OpenApi 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # ASP.NET Core: Minimal API: продвинутая теория

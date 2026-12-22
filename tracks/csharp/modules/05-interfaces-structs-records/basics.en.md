@@ -8,8 +8,8 @@ slug: 05-interfaces-structs-records
 part: 1
 tags: [interface, abstract-class, struct, record, value-semantics, value-equality, with-expression, deconstruction, equals]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Interfaces, structs, records: basics

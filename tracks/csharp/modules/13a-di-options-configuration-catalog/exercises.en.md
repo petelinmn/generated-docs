@@ -8,8 +8,8 @@ slug: 13a-di-options-configuration-catalog
 part: 2
 tags: [dependency-injection, keyed-services, configuration-providers, options-pattern, options-validation]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.1"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: DI, Options and Configuration catalog

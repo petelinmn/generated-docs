@@ -7,8 +7,8 @@ doc: exercises
 slug: 09-delegates-events-lambdas
 part: 1
 tags: [delegates, lambdas, events, closures, multicast, idisposable]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Delegates, events, lambdas

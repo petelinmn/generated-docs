@@ -7,8 +7,8 @@ doc: quiz
 slug: 08-exceptions
 part: 1
 tags: [exceptions, try-catch-finally, exception-filters, rethrow, aggregate-exception]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: Exceptions
@@ -192,13 +192,14 @@ try { OuterBad(); } catch (Exception e) { Console.WriteLine(e.StackTrace!.Contai
 ## 11. 🔴 What do these expressions give?
 
 ```csharp
-Console.WriteLine(1.0 / 0);
-Console.WriteLine(1 / 0);
+int zero = 0;
+Console.WriteLine(1.0 / zero);
+Console.WriteLine(1 / zero);
 ```
 
 <details><summary>Answer</summary>
 
-The first prints `∞` (depending on the culture — `Infinity`) with no exception: floating-point division follows IEEE 754. The second throws `DivideByZeroException`: integer division by zero is an error (verified).
+The first prints `∞` (depending on the culture — `Infinity`) with no exception: floating-point division follows IEEE 754. The second throws `DivideByZeroException`: integer division by zero is an error (verified). With the literal `1 / 0` the code would not compile at all: division by a constant zero is error `CS0020`.
 → [Expert theory](expert.en.md#division-integer-and-floating-point)
 
 </details>

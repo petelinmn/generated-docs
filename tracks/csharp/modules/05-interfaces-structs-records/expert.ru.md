@@ -8,8 +8,8 @@ slug: 05-interfaces-structs-records
 part: 1
 tags: [record-internals, equality-contract, struct-layout, boxing, constrained-call, default-interface-methods, ref-struct, equals-gethashcode, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Интерфейсы, структуры, записи: экспертная теория
@@ -83,6 +83,10 @@ updated: 2026-11-22
 | `record struct`, `readonly record struct` | C# 10 |
 | `default` | все поля нулевые, конструктор не вызывается |
 | `with` | работает для структур и записей |
+| `ref struct` с интерфейсом, `allows ref struct` | C# 13: `ref struct` может реализовать интерфейсы и передаваться в обобщённый метод с антиограничением `allows ref struct`, но не приводится к интерфейсу (это была бы упаковка) |
+| `[StructLayout(LayoutKind.Explicit)]` и `[FieldOffset]` | поля по заданным смещениям, перекрытие допустимо: `int` и `byte` на смещении 0 дают 4 байта, а байт читает младший байт (`0x01020304` → `4` на x64) |
+| `[StructLayout(LayoutKind.Sequential, Pack = 1)]` | без выравнивания: `byte, int, byte` занимает 6 байт вместо 12 |
+| `[InlineArray(N)]` | C# 12: буфер фиксированного размера внутри структуры с индексатором; `[InlineArray(4)]` над `int` — 16 байт |
 
 ### Записи
 
@@ -93,6 +97,23 @@ updated: 2026-11-22
 | `readonly record struct P(int X)` | значимый | `init`, неизменяемая |
 | `record P { … }` | ссылочный | вручную объявленные |
 | `record B : A` | наследование записей | равенство учитывает точный тип |
+
+### Создание и инициализация
+
+| Возможность | С версии | Поведение (проверено) |
+|---|---|---|
+| аксессор `init` | C# 9 | свойство задаётся только в инициализаторе объекта или `with` |
+| член `required` | C# 11 | инициализатор объекта обязан его задать, иначе ошибка CS9035; конструктор с `[SetsRequiredMembers]` освобождает от этого вызывающего |
+| первичный конструктор класса или структуры | C# 12 | параметр — **не** свойство: он захватывается в скрытое поле, если его используют члены; `typeof(Counter).GetProperties()` показывает только объявленные свойства |
+| позиционный параметр записи | C# 9 | становится открытым свойством (`init` в `record class`, `get; set` в `record struct`) |
+| инициализаторы полей в структуре | C# 10 | требуют явно объявленного конструктора (ошибка CS8983); первичный конструктор считается |
+| `new S()` / `default(S)` / элемент массива / `Activator.CreateInstance<S>()` | — | при явном конструкторе `S()`: `5` / `0` / `0` / `5`: `default` и массивы конструктор не вызывают никогда |
+
+### Настройка записей
+
+- `sealed override ToString()` (C# 10) закрепляет строку для всей иерархии: у `record Kid : Pretty` вывод остаётся `Ann (3)`.
+- `protected virtual bool PrintMembers(StringBuilder)` меняет только список членов внутри `{ … }`.
+- Свой `virtual bool Equals(Person? other)` заменяет сгенерированный; тогда напишите и `GetHashCode`, иначе предупреждение CS8851.
 
 ### Равенство
 
@@ -132,7 +153,7 @@ updated: 2026-11-22
 
 ### NaN
 
-`double.NaN == double.NaN` → `False`, а `double.NaN.Equals(double.NaN)` → `True`: оператор следует IEEE 754, а `Equals` обязан быть рефлексивным (чтобы `NaN` можно было найти в словаре). Для записей и структур с полем `double` это даёт то же расхождение.
+`double.NaN == double.NaN` → `False`, а `double.NaN.Equals(double.NaN)` → `True`: оператор следует IEEE 754, а `Equals` обязан быть рефлексивным (чтобы `NaN` можно было найти в словаре). Записи и структуры с полем `double` это расхождение **не** повторяют: сгенерированный `==` у `record class` и `record struct`, а также `ValueType.Equals` сравнивают поля через `Equals`, поэтому два значения с `NaN` равны (`True` во всех трёх случаях, проверено). А кортеж сравнивает элементы через `==`: `(double.NaN, 1) == (double.NaN, 1)` — `False`, тогда как `Equals` — `True`.
 
 ### Метод по умолчанию не виден у класса
 
@@ -145,6 +166,56 @@ updated: 2026-11-22
 ### Строки и ссылки
 
 `"a" + "b" == string.Concat("a", "b")` → `True` (сравнение по содержимому), а `ReferenceEquals(new string('a', 2), new string('a', 2))` → `False`: две разные строки в памяти.
+
+### Хеш структуры со ссылочным полем
+
+```csharp
+struct Two(string s, int i) { public string S = s; public int I = i; }
+struct TwoInts(int a, int b) { public int A = a; public int B = b; }
+
+Console.WriteLine(new Two("a", 1).GetHashCode() == new Two("a", 2).GetHashCode());       // True
+Console.WriteLine(new Two("a", 1).Equals(new Two("a", 2)));                              // False
+Console.WriteLine(new TwoInts(1, 1).GetHashCode() == new TwoInts(1, 2).GetHashCode());   // False
+```
+
+Если у структуры есть ссылочное поле, `ValueType.GetHashCode` по умолчанию хеширует только первое ненулевое поле: все значения `Two` с одной строкой попадают в одну корзину. Структура только из значимых полей хешируется по всем байтам. Ещё одна причина реализовать `IEquatable<T>` и `GetHashCode` или взять `record struct`.
+
+### `new S()` с первичным конструктором пропускает инициализаторы
+
+```csharp
+struct S3(int y) { public int X = 5; public int Y = y; }
+
+Console.WriteLine(new S3(1).X + " " + new S3().X);   // 5 0
+```
+
+У структуры с первичным конструктором нет своего конструктора без параметров, поэтому `new S3()` — то же, что `default`: инициализаторы полей выполняются только внутри первичного конструктора.
+
+### Параметр первичного конструктора хранится дважды
+
+```csharp
+class Twice(int start)
+{
+    public int Start { get; } = start;    // a copy at construction time
+    public void Bump() => start++;        // the captured parameter
+    public int Param() => start;
+}
+
+var t = new Twice(1);
+t.Bump();
+Console.WriteLine($"{t.Start} {t.Param()}");   // 1 2
+```
+
+Параметр инициализирует свойство и одновременно захвачен методом `Bump`: получается два независимых значения. Компилятор предупреждает CS9124. Используйте либо параметр, либо свойство, но не оба.
+
+## Чек-лист code review
+
+1. Тип со значимой семантикой — `record` или `readonly record struct`; сущность с идентичностью — класс со ссылочным равенством.
+2. `Equals`, `GetHashCode` и `IEquatable<T>` переопределены вместе и по одним полям; ключи словарей неизменяемы.
+3. Структуры маленькие (до ~16 байт) и `readonly`; нет изменяющих методов, вызываемых через `readonly`-поля и `in`-параметры.
+4. Структура не передаётся через параметр-интерфейс в горячем коде: вместо этого обобщённый метод с ограничением.
+5. Записи не хранят изменяемые коллекции там, где ожидается равенство по значению или `with`.
+6. Методы интерфейса по умолчанию нужны для развития опубликованного интерфейса, а не вместо базового класса.
+7. Параметр первичного конструктора не захватывается и не копируется в свойство одновременно (CS9124); у обязательных членов DTO стоит `required`.
 
 ## Компромиссы и альтернативы
 
@@ -341,3 +412,8 @@ updated: 2026-11-22
 - [Object.Equals: примечания](https://learn.microsoft.com/dotnet/api/system.object.equals)
 - [Object.GetHashCode: примечания](https://learn.microsoft.com/dotnet/api/system.object.gethashcode)
 - [Руководство по выбору между классом и структурой](https://learn.microsoft.com/dotnet/standard/design-guidelines/choosing-between-class-and-struct)
+- [Первичные конструкторы](https://learn.microsoft.com/dotnet/csharp/whats-new/tutorials/primary-constructors)
+- [Модификатор required](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required)
+- [Встроенные массивы](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct#inline-arrays)
+- [Типы ref struct](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/ref-struct)
+- [ValueType.GetHashCode: примечания](https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode)

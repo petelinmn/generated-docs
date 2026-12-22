@@ -22,6 +22,40 @@ updated: 2026-12-01
 
 Между кодом и диском несколько буферов: `StreamWriter`, `FileStream` и кэш операционной системы. `Flush()` сбрасывает буфер потока в систему, но не гарантирует, что данные на носителе. `Flush(flushToDisk: true)` записывает на диск и все промежуточные буферы — это заметно дороже.
 
+С .NET 6 `FileStream` — обёртка над **стратегией**. Проверено рефлексией в Windows: обычный `new FileStream(path, FileMode.Create)` содержит `BufferedFileStreamStrategy` с буфером 4096 байт поверх `SyncWindowsFileStreamStrategy`; с `bufferSize: 0` (или 1) слой буферизации исчезает, и поток работает напрямую с ОС. `FileOptions.Asynchronous` делает `IsAsync` равным `True` и заменяет внутреннюю стратегию на `AsyncWindowsFileStreamStrategy` (проверено так же); слой буферизации остаётся. Имена классов приведены для Windows: в других системах свои внутренние стратегии.
+
+Пока файл открыт с `FileShare.None`, второй `FileStream` над ним получает `IOException` (в Windows `HResult` `0x80070020`, «файл занят другим процессом»). `FileOptions.DeleteOnClose` удаляет файл при закрытии последнего дескриптора (проверено: файл существует, пока поток открыт, и исчезает после `Dispose`).
+
+### Кодировки и BOM
+
+`StreamReader` и `File.ReadAllText` определяют кодировку по метке порядка байтов (BOM) при первом чтении; без BOM они используют UTF-8. Проверено: файл, записанный с `Encoding.Unicode` (байты `FF-FE-…`), читается правильно, а те же байты UTF-16 без BOM превращают `"Hi"` в 4 символа с нулями. `CurrentEncoding` меняется только после первого чтения:
+
+```csharp
+File.WriteAllText(path, "x", Encoding.Unicode);       // UTF-16 LE with BOM FF-FE
+using var r = new StreamReader(path);
+Console.WriteLine(r.CurrentEncoding.WebName);           // utf-8: nothing has been read yet
+r.Peek();
+Console.WriteLine(r.CurrentEncoding.WebName);           // utf-16: detected from the BOM
+```
+
+При записи по умолчанию — UTF-8 без BOM (`StreamWriter.Encoding.GetPreamble().Length` равен 0); явно переданный `Encoding.UTF8` записывает BOM (3 байта).
+
+### Безопасная замена файла
+
+Если писать прямо в целевой файл, при сбое процесса он останется записанным наполовину. Обычный приём — записать временный файл рядом и переместить его поверх целевого:
+
+```csharp
+var tmp = target + ".tmp";
+File.WriteAllText(tmp, "new");
+File.Move(tmp, target, overwrite: true);   // on Windows it can fail while a reader has the target open
+```
+
+Проверено в Windows со вторым потоком, который читал целевой файл в цикле, пока его заменяли 300 раз: читатель ни разу не увидел недописанного содержимого, но 286 из 300 перемещений завершились `UnauthorizedAccessException` (в этот момент целевой файл был открыт на чтение), а 16 открытий у читателя — `IOException`. Поэтому в Windows перемещению нужен повтор, а читатели должны переживать кратковременную ошибку открытия. [`File.Replace`](#filereplace) дополнительно сохраняет резервную копию.
+
+### `FileSystemWatcher`
+
+Уведомления собираются в буфер размером `InternalBufferSize` байт (по умолчанию 8192, проверено). Если изменения приходят быстрее, чем обрабатываются, буфер переполняется: срабатывает событие `Error` с `InternalBufferOverflowException`, и часть изменений теряется. Проверено: при `InternalBufferSize = 4096`, медленном обработчике `Created` и 3000 новых файлах пришло только 123 события `Created`, а `Error` сработал 4 раза. Делайте обработчики короткими, фильтруйте через `NotifyFilter` и `Filter`, а после `Error` пересканируйте папку.
+
 ## Справочник
 
 | `FileMode` | Файл есть | Файла нет |
@@ -250,6 +284,16 @@ public static class Host
 [Ex06_Other.cs](code/Examples/Ex06_Other.cs)
 
 Проверка свободного места не гарантирует успех записи: обрабатывайте `IOException`. `CopyStdinAsync` не покрыт тестом, так как зависит от окружения запуска.
+
+## Чек-лист code review
+
+- Поток, reader или writer создаётся без `using`/`await using`; данные, записанные через `StreamWriter`, читаются до `Flush`/`Dispose`.
+- Один вызов `Read`/`ReadAsync` считается «прочитать всё»: нужен цикл, `ReadExactly` или `ReadAtLeast`.
+- Пути склеиваются через `+` или через `Path.Combine` из недоверенного ввода (абсолютная вторая часть отбрасывает первую); нет проверки, что результат остался в ожидаемой папке.
+- Целевой файл перезаписывается на месте там, где нужны временный файл и `File.Move(..., overwrite: true)` с повтором.
+- Кодировка неявная там, где формат требует конкретную (BOM для потребителя, который его ждёт, или без BOM).
+- `File.Exists` перед открытием используется как гарантия (файл может исчезнуть между вызовами): вместо этого обрабатывайте `IOException`.
+- Распаковка недоверенного архива без ограничения размера; `FileSystemWatcher` без обработки `Error`.
 
 ## Компромиссы и альтернативы
 

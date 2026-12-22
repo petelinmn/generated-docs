@@ -8,8 +8,8 @@ slug: 10a-async-catalog
 part: 2
 tags: [async-await, task, valuetask, task-combinators, synchronization-context, cancellation-token, timers, periodic-timer, time-provider, async-streams, iasyncenumerable, async-disposable]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET async catalog: basics

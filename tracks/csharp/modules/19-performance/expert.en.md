@@ -8,8 +8,8 @@ slug: 19-performance
 part: 3
 tags: [performance, jit, tiered-compilation, native-aot, simd, gc-modes, microbenchmark-pitfalls, interview-questions]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Performance: expert
@@ -26,7 +26,27 @@ updated: 2026-11-22
 
 Consequences for measurement: the first calls of a method are slower than the steady state; so benchmarks warm the code up, and a `Stopwatch` around one call proves nothing. **ReadyToRun** (precompiled code, faster start, then recompilation of hot methods) and **Native AOT** (a fully precompiled executable) remove part of the startup cost.
 
-> ⚠️ Verify: the specific thresholds for moving between tiers and the settings (`TieredCompilation`, `TieredPGO`, `TC_QuickJitForLoops`) depend on the runtime version; check the "Configuring tiered compilation" documentation for .NET 11 before relying on numbers.
+The tiers were observed with an `EventListener` on the JIT events of the `Microsoft-Windows-DotNETRuntime` provider (keyword `0x10`): the `MethodLoadVerbose` event carries the tier in bits 7–9 of `MethodFlags`. A method `Hot` was called once, then after a pause 29 times, 1 time and 30 more times:
+
+```text
+default (TieredPGO on):  Hot: Tier0 → after 30 counted calls Tier0 instrumented → after 30 more Tier1
+DOTNET_TieredPGO=0:      Hot: Tier0 → after 30 counted calls Tier1
+a method with a loop:    Loop: Tier0 → Tier1 OSR during the same call
+AggressiveOptimization:  Aggressive: Optimized at once, no tiers
+```
+
+Calls are counted only after the call-counting delay: the very first call, made while the runtime was still JIT-compiling new methods, did not count. The settings were checked the same way:
+
+| Setting | Environment variable | MSBuild property → `runtimeconfig.json` | Default | Verified effect |
+|---|---|---|---|---|
+| tiered compilation | `DOTNET_TieredCompilation` | `TieredCompilation` → `System.Runtime.TieredCompilation` | on | `0`: every method is Optimized at once |
+| quick JIT (Tier0) | `DOTNET_TC_QuickJit` | `TieredCompilationQuickJit` → `System.Runtime.TieredCompilation.QuickJit` | on | `0`: Optimized at once |
+| quick JIT for methods with loops | `DOTNET_TC_QuickJitForLoops` | `TieredCompilationQuickJitForLoops` → `System.Runtime.TieredCompilation.QuickJitForLoops` | on (with OSR) | `0`: a method with a loop is Optimized at once, without OSR |
+| dynamic PGO | `DOTNET_TieredPGO` | `TieredPGO` → `System.Runtime.TieredPGO` | on | `0`: no instrumented tier |
+| call threshold | `DOTNET_TC_CallCountThreshold` | — | 30 | `5`: the move to the next tier happened after 5 calls |
+| per method | — | `[MethodImpl(MethodImplOptions.AggressiveOptimization)]` | — | Optimized at once |
+
+The MSBuild properties were checked by the generated `runtimeconfig.json`; the thresholds are runtime implementation details and may change between versions.
 
 ## Native AOT
 
@@ -58,7 +78,7 @@ Writing SIMD by hand is worth it only for the hottest kernels after measuring; t
 | Non-concurrent | no background GC; less overhead |
 | `GCSettings.LatencyMode` / `GC.TryStartNoGCRegion` | temporary limits on collections in critical sections |
 
-The mode is set in `runtimeconfig.json` (`System.GC.Server`, `System.GC.Concurrent`) or by environment variables. More on generations and modes in [12 · Memory and GC](../12-memory-and-gc/expert.en.md).
+The mode is set in `runtimeconfig.json` (`System.GC.Server`, `System.GC.Concurrent`), by the MSBuild properties `ServerGarbageCollection` and `ConcurrentGarbageCollection` (verified: `<ServerGarbageCollection>true</ServerGarbageCollection>` wrote `"System.GC.Server": true`, and `GCSettings.IsServerGC` became `True`) or by environment variables. More on generations and modes in [12 · Memory and GC](../12-memory-and-gc/expert.en.md).
 
 ## Micro-benchmark pitfalls
 
@@ -76,11 +96,12 @@ The mode is set in `runtimeconfig.json` (`System.GC.Server`, `System.GC.Concurre
 |---|---|
 | Micro-benchmarks | BenchmarkDotNet (`[Benchmark]`, `[MemoryDiagnoser]`, `[Params]`) |
 | Allocations | `GC.GetAllocatedBytesForCurrentThread`, `GC.GetTotalAllocatedBytes`, `MemoryDiagnoser` |
-| Collections | `GC.CollectionCount(n)` (verified: 22 gen0 collections for 200k allocations of 1 KB) |
+| Collections | `GC.CollectionCount(n)` (verified: 16 to 22 gen0 collections for 200k allocations of 1 KB in different runs — the number depends on the machine) |
 | Buffers | `ArrayPool<T>`, `stackalloc`, `Span<T>`, `MemoryPool<T>` |
 | Vectorization | `Vector<T>`, `Vector128/256/512`, `SearchValues` |
 | Startup and size | ReadyToRun, trimming, Native AOT |
 | Diagnostics | `dotnet-counters`, `dotnet-trace`, `dotnet-dump`, PerfView |
+| JIT settings | `TieredCompilation`, `TieredPGO`, `TieredCompilationQuickJit`, `TieredCompilationQuickJitForLoops`, `[MethodImpl(AggressiveOptimization)]` |
 | GC settings | `System.GC.Server`, `System.GC.Concurrent`, `GCSettings` |
 
 ## Gotchas
@@ -100,6 +121,18 @@ The mode is set in `runtimeconfig.json` (`System.GC.Server`, `System.GC.Concurre
 **7. `params object[]`.** Each call with arguments is an array allocation and boxing (120 bytes for three numbers); `params ReadOnlySpan<T>` — 0 (verified).
 
 **8. A pool without returning.** `ArrayPool` is fast as long as you return buffers; a forgotten `Return` turns it into an ordinary allocation.
+
+**9. Empty counters for a file-based app.** `dotnet run app.cs` builds with `PublishAot=true` by default, and its `runtimeconfig.json` contains `"System.Diagnostics.Tracing.EventSource.IsSupported": false`. `dotnet-counters collect` against such a process wrote a CSV with only the header row; after `#:property PublishAot=false` it wrote 30 `System.Runtime` metrics (verified).
+
+## Code review checklist
+
+- An optimization comes with a measurement: a profile or a BenchmarkDotNet result in Release, with `[MemoryDiagnoser]`, before and after.
+- A benchmark returns its result, takes data from fields or `[GlobalSetup]` and covers realistic sizes (`[Params]`).
+- Hot paths do not allocate needlessly: no capturing lambdas, boxing, `params object[]`, LINQ or string concatenation in loops.
+- Rented buffers are returned in `finally`, are not used after `Return` and are not assumed to be zeroed or exactly sized.
+- `stackalloc` is used only for small, bounded sizes.
+- Blocking waits (`.Result`, `.Wait()`) are not used on server paths.
+- Low-level code (`Vector<T>`, `Unsafe`, manual loops) has a test for correctness and a benchmark proving the gain.
 
 ## Trade-offs and alternatives
 
@@ -134,7 +167,7 @@ A method is first compiled quickly (tier 0), a hot one is recompiled with optimi
 
 <details><summary>4. What is GC pressure and how do you reduce it?</summary>
 
-A large number of allocations causes frequent collections (verified: 22 gen0 collections for 200k allocations of 1 KB). Reduce it with pools, `Span`/`stackalloc`, structs, and avoiding boxing and extra strings/LINQ in a hot path.
+A large number of allocations causes frequent collections (verified: 16 to 22 gen0 collections for 200k allocations of 1 KB in different runs — the number depends on the machine). Reduce it with pools, `Span`/`stackalloc`, structs, and avoiding boxing and extra strings/LINQ in a hot path.
 
 </details>
 

@@ -9,7 +9,7 @@ part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-22
 ---
 
 # System.Text.Json: экспертная теория
@@ -93,6 +93,16 @@ public static class Streaming
 | `PreferredObjectCreationHandling` | `Replace` | заменять или заполнять существующие объекты |
 | `Encoder` | экранирующий | что экранировать |
 | `TypeInfoResolver` | рефлексия | источник метаданных |
+| `DictionaryKeyPolicy` | нет | имена ключей словаря (`CamelCase` превратил `MyKey` в `myKey`) |
+| `IgnoreReadOnlyProperties` | `false` | пропускать свойства только для чтения при записи |
+| `UnknownTypeHandling` | `JsonElement` | чем становится `object` при чтении |
+| `AllowDuplicateProperties` | `true` | `false` — повтор свойства даёт `JsonException` |
+| `RespectNullableAnnotations` | `false` | `true` — `null` для `string` без `?` даёт `JsonException` |
+| `RespectRequiredConstructorParameters` | `false` | `true` — отсутствующий параметр конструктора — ошибка |
+| `IndentSize`, `IndentCharacter`, `NewLine` | 2, пробел, системный перевод строки | вид вывода `WriteIndented` |
+| `DefaultBufferSize` | 16384 | буфер для (де)сериализации через поток |
+
+Значения по умолчанию прочитаны рефлексией из `new JsonSerializerOptions()` на .NET 11. Есть готовые экземпляры: `JsonSerializerOptions.Web` (camelCase, чтение без учёта регистра, числа из строк) и `JsonSerializerOptions.Strict` (`UnmappedMemberHandling.Disallow`, `RespectNullableAnnotations`, `RespectRequiredConstructorParameters`, `AllowDuplicateProperties = false`); оба отличаются от значений по умолчанию только этими свойствами (проверено сравнением всех изменяемых свойств).
 
 | Тип .NET | В JSON |
 |---|---|
@@ -121,7 +131,7 @@ JsonSerializer.Deserialize<OrderStatus>("42");                 // (OrderStatus)4
 JsonSerializer.Serialize(double.NaN);                          // ArgumentException
 ```
 
-Числовое значение перечисления не проверяется на существование: проверяйте `Enum.IsDefined`. Комментарии, висячие запятые и вложенность глубже 64 дают `JsonException`. Проверено тестами [ReferenceFactsTests](code/Tests/Tests.cs).
+Дубликаты отклоняются только с `AllowDuplicateProperties = false` или `JsonSerializerOptions.Strict` (`JsonException`, проверено). Числовое значение перечисления не проверяется на существование: проверяйте `Enum.IsDefined`. Комментарии, висячие запятые и вложенность глубже 64 дают `JsonException`. Проверено тестами [ReferenceFactsTests](code/Tests/Tests.cs).
 
 ## Обратные вызовы
 
@@ -263,6 +273,16 @@ public static class References
 [Ex07_Other.cs](code/Examples/Ex07_Other.cs)
 
 Не работает для типов-значений и неизменяемых типов. Такой JSON должен понимать и получатель, поэтому для внешнего API он обычно не подходит.
+
+## Чек-лист code review
+
+- Новый `JsonSerializerOptions` создаётся при каждом вызове: метаданные кэшируются в экземпляре параметров, поэтому держите один статический экземпляр (или используйте `JsonSerializerOptions.Web`).
+- Регистр и имена не совпадают с другой стороной (нет `PropertyNameCaseInsensitive`/политики имён), и объект молча остаётся пустым.
+- Внешний ввод читается без `RespectNullableAnnotations`/`[JsonRequired]`/`Strict` там, где отсутствующие или `null`-поля должны быть ошибкой; числовые значения перечислений не проверяются.
+- `JsonDocument` без `using` или `JsonElement`, который используется после освобождения документа (нужен `Clone()`).
+- Сериализация на рефлексии в приложении с тримингом или Native AOT вместо `JsonSerializerContext`.
+- Доменные сущности или сущности EF сериализуются напрямую (циклы, внутренние поля, пароли) вместо DTO.
+- `UnsafeRelaxedJsonEscaping` для вывода, который попадает в HTML.
 
 ## Компромиссы и альтернативы
 

@@ -8,8 +8,8 @@ slug: 06-collections-and-generics
 part: 1
 tags: [list-capacity, dictionary, modification-during-enumeration, generic-constraints, variance, covariance, immutable-collections, frozen-collections, icomparable, sorting]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Collections and generics: advanced

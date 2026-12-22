@@ -8,8 +8,8 @@ slug: 12-memory-and-gc
 part: 2
 tags: [gc, garbage-collection, managed-heap, generations, large-object-heap, idisposable, using]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Memory and GC: basics

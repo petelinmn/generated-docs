@@ -8,8 +8,8 @@ slug: 07-linq
 part: 1
 tags: [linq, deferred-execution, streaming, buffering, closures, group-join, selectmany, iterators, yield, iqueryable, expression-trees]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # LINQ: advanced

@@ -8,8 +8,8 @@ slug: 14-aspnet-core-minimal-api
 part: 2
 tags: [aspnet-core, minimal-api, routing, middleware, model-binding, http-results]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # ASP.NET Core: Minimal API: basics

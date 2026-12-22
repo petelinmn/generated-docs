@@ -8,8 +8,8 @@ slug: 18b-synchronization-catalog
 part: 3
 tags: [synchronization, lock, interlocked, semaphore, mutex, monitor, lazy-initialization]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: .NET synchronization catalog

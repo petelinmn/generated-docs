@@ -8,8 +8,8 @@ slug: 11-modern-csharp
 part: 2
 tags: [pattern-matching, union-types, switch-expression, collection-expressions, primary-constructor, extension-members, required-members, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Современный C#: экспертная теория
@@ -43,6 +43,24 @@ Console.WriteLine(p.Value?.GetType().Name);   // Cat
 - `p is Dog` работает как обычная проверка типа.
 
 Союзы обобщаются: `public union Result<T>(Ok<T>, Error);` — проверено в [упражнении 6](exercises.ru.md). Это наиболее значимое расширение системы типов за годы: до него варианты моделировали иерархиями с `abstract record` или библиотеками вроде OneOf. Возможность новая, поэтому сверяйтесь со страницей «What's new in C# 15» перед использованием в публичных API.
+
+## Закрытые иерархии (C# 15)
+
+Модификатор `closed` у класса разрешает наследников только в его сборке, поэтому компилятор знает всех прямых потомков и проверяет полноту `switch` без ветви `_`:
+
+```csharp
+Shape s = new Circle(1);
+Console.WriteLine(Area(s));                  // 3
+Console.WriteLine(typeof(Shape).IsAbstract); // True
+
+static double Area(Shape s) => s switch { Circle c => 3 * c.R * c.R, Square q => q.A * q.A };
+
+public closed class Shape;
+public sealed class Circle(double r) : Shape { public double R => r; }
+public sealed class Square(double a) : Shape { public double A => a; }
+```
+
+Проверено: класс `closed` неявно абстрактный (`IsAbstract = True`, `new Shape()` — ошибка `CS0144`, а явное `abstract closed` — ошибка `CS9384`); если убрать ветвь `Square`, компилятор выдаёт `CS8509` и называет `Square`. В отличие от union, варианты здесь — классы одной иерархии, а не произвольные существующие типы.
 
 ## Как компилируются образцы
 
@@ -81,7 +99,7 @@ Unmatched value was 5.
 | C# 12 | первичные конструкторы для классов и структур, выражения коллекций, псевдонимы любых типов, параметры лямбд по умолчанию, `[InlineArray]` |
 | C# 13 | `params` для коллекций и `Span`, тип `Lock`, escape `\e`, `partial`-свойства, `allows ref struct` |
 | C# 14 | extension members, ключевое слово `field`, `?.=`, `nameof(List<>)`, `partial`-конструкторы, неявные преобразования `Span` |
-| C# 15 | union-типы, аргументы в выражениях коллекций `with(...)`, метки для `break`/`continue`, индексаторы-расширения, первый предпросмотр модели `unsafe` |
+| C# 15 | union-типы, аргументы в выражениях коллекций `with(...)`, метки для `break`/`continue`, индексаторы-расширения, закрытые иерархии (`closed`), статические члены интерфейсов с телом на runtime без реализаций интерфейсов по умолчанию, правила безопасности памяти (предпросмотр, `LangVersion=preview`) |
 
 Список построен по страницам «What's new in C#»; версии отдельных пунктов сверяйте с ними. Проверка запуском выполнена для: switch-выражений, списочных образцов, первичных конструкторов, выражений коллекций, `required`/`init`, `field`, `?.=`, extension members, `Lock`, inline arrays, псевдонимов, `params ReadOnlySpan<T>`, `nameof` без аргументов, `with(...)`, меток и union-типов.
 
@@ -105,7 +123,41 @@ string s = n switch { int => "int", 1 => "one" };   // error CS8510: pattern alr
 
 **7. Присваивание `h?.Value = 5` не вычисляет правую часть при `null`.** Побочные эффекты в правой части не произойдут.
 
-**8. `default(Pet)`.** У union-структуры по умолчанию `Value == null`: `switch` только по вариантам бросит `SwitchExpressionException`, а добавленная ветвь `null => "empty"` сработает (проверено).
+**8. `default(Pet)`.** У union-структуры по умолчанию `Value == null`: `switch` только по вариантам бросит `SwitchExpressionException`, а добавленная ветвь `null => "empty"` сработает (проверено). Компилятор предупреждает об этом (`CS8655`), только если анализ потока видит, что значение может быть `default`.
+
+**9. Ключевое слово `field` скрывает поле с именем `field`.** С C# 14 внутри аксессора свойства `field` — синтезированное резервное поле, а не ваш член: предупреждение `CS9258`, и программа молча использует другое хранилище:
+
+```csharp
+var c = new C(); c.P = 5;
+Console.WriteLine($"{c.P} {c.GetField()}");   // 10 100
+
+class C
+{
+    private int field = 100;
+    public int P { get => field; set => field = value * 2; }   // warning CS9258
+    public int GetField() => this.field;
+}
+```
+
+Внутри аксессоров пишите `this.field` или `@field` либо переименуйте член.
+
+**10. `with(...)` идёт первым.** Элемент передаёт аргументы конструктору (ёмкость, компаратор) и должен быть первым элементом выражения коллекции:
+
+```csharp
+HashSet<string> s = [with(StringComparer.OrdinalIgnoreCase), "a", "A"];
+Console.WriteLine(s.Count);                      // 1
+List<int> bad = [1, with(capacity: 10), 2];      // error CS9354: with(...) must be the first element
+```
+
+## Чек-лист code review
+
+- В `switch` по закрытому набору вариантов (enum, union, иерархия `closed`) есть ветвь `_`, которая скрывает от компилятора новые варианты.
+- `== null` у типов с перегруженным равенством там, где имеется в виду `is null`.
+- Параметр первичного конструктора используется в методах как изменяемое состояние (`CS9124`) вместо явного поля или свойства.
+- `required`-члены у типов, которые обобщённый код создаёт через `new()`.
+- Иерархия классов или обёртка в стиле `OneOf` там, где `union` или иерархия `closed` точнее выражают варианты (C# 15).
+- Обращение к члену с именем `field` внутри аксессоров свойства (`CS9258`).
+- Выражения коллекций со spread ленивых последовательностей, которые выполняются дважды, или без аргументов `with(...)` (ёмкость, компаратор) там, где они важны.
 
 ## Компромиссы и альтернативы
 
@@ -229,5 +281,6 @@ Null-условное присваивание (C# 14): если `h` равно 
 
 - [Что нового в C# 15](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15)
 - [Что нового в C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14)
+- [Ключевое слово `field`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/field)
 - [Образцы: спецификация](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
 - [Ошибка CS9040](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/required-member-errors)

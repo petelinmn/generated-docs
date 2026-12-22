@@ -8,8 +8,8 @@ slug: benchmarkdotnet
 part: 2
 tags: [benchmarkdotnet, globalsetup, params, baseline, dead-code-elimination, jobs]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # BenchmarkDotNet: продвинутый уровень
@@ -43,13 +43,36 @@ public class Bench
 | `SplitCount` | 6 350,5 нс | 1,00 | 39 944 B |
 | `SpanCount` | 1 042,0 нс | 0,16 | **0 B** |
 
-Подсчёт запятых по `Span` в ~6 раз быстрее и не выделяет память: `Split` создаёт массив строк. Это типичный выигрыш от оптимизаций из [12a · Span и память](../../modules/12a-span-and-memory/overview.ru.md). `[Params]` перебирает значения параметров (см. [основы](basics.ru.md#первый-бенчмарк)), давая отдельную строку на каждое.
+Подсчёт запятых по `Span` в ~6 раз быстрее и не выделяет память (в самом отчёте ноль печатается как `-`): `Split` создаёт массив строк. Это типичный выигрыш от оптимизаций из [12a · Span и память](../../modules/12a-span-and-memory/overview.ru.md). `[Params]` перебирает значения параметров (см. [основы](basics.ru.md#первый-бенчмарк)), давая отдельную строку на каждое.
 
 ## Возвращайте результат
 
 BenchmarkDotNet «потребляет» возвращаемое значение метода, поэтому JIT не может выбросить вычисление как мёртвый код (dead code elimination, DCE). Проверка: цикл суммирования `x += i` без возврата и с возвратом дал близкие значения (`239,2 нс` и `279,4 нс`) — в этом случае JIT результат не выбросил, но полагаться на это нельзя: возвращайте значение либо используйте `Consumer`.
 
-> ⚠️ Проверить: сценарии, в которых JIT действительно удаляет неиспользованное вычисление, и класс `Consumer`/`Blackhole` в этом материале не запускали.
+Случай, когда JIT вычисление всё-таки удаляет:
+
+```csharp
+[SimpleJob(warmupCount: 2, iterationCount: 5, launchCount: 1)]
+public class DceBench
+{
+    private readonly Consumer _consumer = new();
+    [Benchmark(Baseline = true)] public void NoReturn() { long x = 0; for (int i = 0; i < 1000; i++) x += i; }
+    [Benchmark] public long Return() { long x = 0; for (int i = 0; i < 1000; i++) x += i; return x; }
+    [Benchmark] public void Consume() { long x = 0; for (int i = 0; i < 1000; i++) x += i; _consumer.Consume(x); }
+    [Benchmark] public double SqrtNoReturn() { double r = 0; for (int i = 0; i < 1000; i++) Math.Sqrt(i); return r; }
+    [Benchmark] public double SqrtReturn() { double r = 0; for (int i = 0; i < 1000; i++) r += Math.Sqrt(i); return r; }
+}
+```
+
+| Method | Mean | Ratio |
+|---|---|---|
+| `NoReturn` | 474.7 ns | 1.00 |
+| `Return` | 668.9 ns | 1.42 |
+| `Consume` | 730.3 ns | 1.55 |
+| `SqrtNoReturn` | 435.7 ns | 0.92 |
+| `SqrtReturn` | 2,639.9 ns | 5.59 |
+
+Проверено (укороченное задание, машина была нагружена другими процессами, поэтому абсолютные числа выше, чем выше по тексту): `Math.Sqrt(i)`, результат которого не используется, выброшен — `SqrtNoReturn` стоит как пустой цикл (`Ratio 0.92`), а накопленная сумма в 5,6 раза медленнее. `Consumer.Consume(x)` (пространство имён `BenchmarkDotNet.Engines`) сохраняет значение без возврата.
 
 ## Настройка запуска
 

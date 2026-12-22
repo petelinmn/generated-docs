@@ -7,8 +7,8 @@ doc: quiz
 slug: 22-observability
 part: 3
 tags: [observability, metrics, tracing, opentelemetry, health-checks]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: Observability

@@ -8,8 +8,8 @@ slug: 08-exceptions
 part: 1
 tags: [exceptions, try-catch-finally, throw, custom-exceptions, exception-hierarchy, argument-validation, using, inner-exception]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Исключения: базовая теория

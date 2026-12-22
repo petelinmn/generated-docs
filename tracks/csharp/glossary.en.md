@@ -407,6 +407,12 @@ Methods and properties declared outside a type but called as if they belonged to
 
 A C# 15 type whose value is one of the listed types; the compiler checks that all cases are handled. [More](modules/11-modern-csharp/basics.en.md)
 
+## Closed hierarchies
+
+<!-- match: closed hierarchy, closed hierarchies, closed class, `=closed` -->
+
+A C# 15 class marked `closed`: derived classes are allowed only in its assembly, so `switch` over its descendants is checked for exhaustiveness. [More](modules/11-modern-csharp/expert.en.md#closed-hierarchies-c-15)
+
 ## GC
 
 <!-- match: GC, garbage collector, garbage collection -->
@@ -520,6 +526,18 @@ Turning an object into text or bytes (JSON, for instance); deserialization goes 
 <!-- match: source generator, source generators -->
 
 A compilation component that produces extra C# code; it replaces run-time reflection. [More](modules/20-reflection-and-source-generators/basics.en.md)
+
+## Interceptor
+
+<!-- match: interceptor, interceptors, `InterceptsLocation` -->
+
+A method that the compiler calls instead of a specific call in the source; it is emitted by a source generator and enabled with `<InterceptorsNamespaces>`. [More](modules/20-reflection-and-source-generators/expert.en.md#interceptors)
+
+## UnsafeAccessor
+
+<!-- match: `UnsafeAccessor`, ~UnsafeAccessor -->
+
+An attribute (.NET 8) that binds an `extern` method directly to a private field, method or constructor: access without reflection, compatible with Native AOT. [More](modules/20-reflection-and-source-generators/expert.en.md#fast-and-direct-access-methodinvoker-and-unsafeaccessor)
 
 ## Reflection
 
@@ -1111,3 +1129,27 @@ A LINQ operator that reads the whole sequence before the first result, such as `
 <!-- match: outer join, outer joins, `LeftJoin`, `RightJoin`, `FullJoin` -->
 
 A join that keeps elements without a pair: the missing side is `null`. [More](modules/07a-linq-operators-catalog/advanced.en.md)
+
+## FirstChanceException
+
+<!-- match: FirstChanceException, first-chance, first chance -->
+
+The `AppDomain.FirstChanceException` event: it fires on every throw, before the search for a handler, including exceptions that will be caught later. [More](modules/08a-exceptions-catalog/expert.en.md#first-chance-firstchanceexception)
+
+## ExceptionDispatchInfo
+
+<!-- match: ExceptionDispatchInfo -->
+
+A class that captures an exception together with its stack and lets you throw it later or elsewhere without losing the stack. [More](modules/08a-exceptions-catalog/advanced.en.md#rethrowing)
+
+## TypeInitializationException
+
+<!-- match: TypeInitializationException -->
+
+The exception thrown on every access to a type whose static constructor failed; the original error is in `InnerException`. [More](modules/08a-exceptions-catalog/expert.en.md#a-failing-static-constructor)
+
+## Try pattern
+
+<!-- match: Try pattern, TryXxx pattern -->
+
+A method of the form `bool TryXxx(…, out T result)`: an expected failure is returned as a value, not as an exception. [More](modules/08a-exceptions-catalog/advanced.en.md#the-try-pattern)

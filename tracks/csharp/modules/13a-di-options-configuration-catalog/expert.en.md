@@ -8,8 +8,8 @@ slug: 13a-di-options-configuration-catalog
 part: 2
 tags: [dependency-injection, service-provider, call-site, options-factory, configuration-providers, change-token, source-generator, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.1"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # DI, Options and Configuration catalog: expert
@@ -40,7 +40,7 @@ flowchart LR
 
 A `CallSite` is a creation plan: a constructor and the plans of its parameters, a factory, a constant or an enumerable. It is built once per service and cached. Verified by reflection: after the first resolution the cache holds a plan walker, after the second it is replaced with a compiled method. That is why the first resolution is noticeably more expensive than the following ones.
 
-> ⚠️ Verify: the "compile after the second resolution" threshold and the choice between `ILEmit` and expression trees are taken from the runtime source code and may change between versions. For Native AOT, where code generation is unavailable, another engine is used.
+On .NET 11 the delegate in the accessor cache was inspected after each resolution: after the first it is a closure of `RealizeService` (the plan is walked with reflection), after the second it is a method built by `ILEmitResolverBuilder` (its target is `ILEmitResolverBuilderRuntimeContext`), and it stays so afterwards. The threshold is an implementation detail and may change between versions; where dynamic code generation is unavailable (Native AOT), the IL step cannot happen.
 
 Dependencies are checked when the plan is built: a cycle `A → B → A` errors on the first resolution, and `ValidateOnBuild` builds all plans in advance. Factories `sp => …` cannot be checked: verified that `ValidateOnBuild` passes a factory registration in which a service is missing.
 
@@ -152,7 +152,7 @@ The order of sources of `Host.CreateApplicationBuilder` in the `Development` env
 
 The JSON files are `optional: true` and `reloadOnChange: true`.
 
-> ⚠️ Verify: the trial run had no `UserSecretsId`, so the position of user secrets is taken from the documentation.
+Verified with `UserSecretsId` set: `secrets.json` (`optional: true`, `reloadOnChange: true`) comes right after the `<application>.settings.*` files and before environment variables without a prefix.
 
 ### Source generators
 

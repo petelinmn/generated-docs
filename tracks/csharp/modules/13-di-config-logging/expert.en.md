@@ -8,8 +8,8 @@ slug: 13-di-config-logging
 part: 2
 tags: [dependency-injection, service-provider, disposal, constructor-selection, options-factory, configuration-providers, logging-pipeline, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # DI, configuration, logging: expert
@@ -83,6 +83,16 @@ The gotcha with `Transient`: the container keeps references to created disposabl
 **7. `ClearProviders` requires `using Microsoft.Extensions.Logging;`.** Without the directive the extension method is not visible (verified).
 
 **8. Service Locator.** Calling `provider.GetService<T>()` from business code hides dependencies: the class cannot be understood from its constructor and is hard to test.
+
+## Code review checklist
+
+- A singleton depends on a `Scoped` service (directly or through a chain): a captive dependency; `ValidateScopes`/`ValidateOnBuild` must be on in tests and development.
+- `IServiceProvider`/`GetService` in business code (Service Locator) instead of constructor parameters.
+- A disposable service registered as `Transient` and resolved from the root provider: instances live until the provider is disposed.
+- Settings read as raw strings from `IConfiguration` instead of typed options with `ValidateOnStart`.
+- `IOptions<T>` where the value must change at run time (`IOptionsMonitor<T>`/`IOptionsSnapshot<T>` are needed).
+- Logging with string interpolation (`$"…"`) instead of a template with named placeholders; hot-path logging without `[LoggerMessage]`.
+- Secrets in `appsettings.json` committed to the repository instead of environment variables, user secrets or a vault.
 
 ## Trade-offs and alternatives
 

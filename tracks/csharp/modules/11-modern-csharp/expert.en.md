@@ -8,8 +8,8 @@ slug: 11-modern-csharp
 part: 2
 tags: [pattern-matching, union-types, switch-expression, collection-expressions, primary-constructor, extension-members, required-members, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Modern C#: expert
@@ -43,6 +43,24 @@ Verified on SDK 11.0.100 (no extra flags). What running established:
 - `p is Dog` works as an ordinary type check.
 
 Unions can be generic: `public union Result<T>(Ok<T>, Error);` — verified in [exercise 6](exercises.en.md). This is the most significant extension of the type system in years: before it, variants were modeled with `abstract record` hierarchies or libraries such as OneOf. The feature is new, so check the "What's new in C# 15" page before using it in public APIs.
+
+## Closed hierarchies (C# 15)
+
+The `closed` modifier on a class allows derived classes only in its own assembly, so the compiler knows all direct descendants and checks `switch` exhaustiveness without a `_` arm:
+
+```csharp
+Shape s = new Circle(1);
+Console.WriteLine(Area(s));                  // 3
+Console.WriteLine(typeof(Shape).IsAbstract); // True
+
+static double Area(Shape s) => s switch { Circle c => 3 * c.R * c.R, Square q => q.A * q.A };
+
+public closed class Shape;
+public sealed class Circle(double r) : Shape { public double R => r; }
+public sealed class Square(double a) : Shape { public double A => a; }
+```
+
+Verified: a `closed` class is implicitly abstract (`IsAbstract = True`, `new Shape()` is error `CS0144`, and the explicit `abstract closed` is error `CS9384`); if the `Square` arm is removed, the compiler reports `CS8509` and names `Square`. Unlike a union, the cases are classes of one hierarchy, not arbitrary existing types.
 
 ## How patterns are compiled
 
@@ -81,7 +99,7 @@ Unmatched value was 5.
 | C# 12 | primary constructors for classes and structs, collection expressions, aliases for any types, default lambda parameters, `[InlineArray]` |
 | C# 13 | `params` for collections and `Span`, the `Lock` type, the `\e` escape, `partial` properties, `allows ref struct` |
 | C# 14 | extension members, the `field` keyword, `?.=`, `nameof(List<>)`, `partial` constructors, implicit `Span` conversions |
-| C# 15 | union types, collection expression arguments `with(...)`, labels for `break`/`continue`, extension indexers, the first preview of the `unsafe` model |
+| C# 15 | union types, collection expression arguments `with(...)`, labels for `break`/`continue`, extension indexers, closed hierarchies (`closed`), static interface members with bodies on runtimes without default interface implementations, memory safety rules (preview, `LangVersion=preview`) |
 
 The list is based on the "What's new in C#" pages; check individual items against them. Verified by running: switch expressions, list patterns, primary constructors, collection expressions, `required`/`init`, `field`, `?.=`, extension members, `Lock`, inline arrays, aliases, `params ReadOnlySpan<T>`, `nameof` without arguments, `with(...)`, labels and union types.
 
@@ -105,7 +123,41 @@ string s = n switch { int => "int", 1 => "one" };   // error CS8510: pattern alr
 
 **7. The assignment `h?.Value = 5` does not evaluate the right-hand side when `h` is `null`.** Side effects on the right will not happen.
 
-**8. `default(Pet)`.** A union struct has `Value == null` by default: a `switch` over the cases only throws `SwitchExpressionException`, while an added arm `null => "empty"` fires (verified).
+**8. `default(Pet)`.** A union struct has `Value == null` by default: a `switch` over the cases only throws `SwitchExpressionException`, while an added arm `null => "empty"` fires (verified). The compiler warns about this (`CS8655`) only when flow analysis sees that the value may be `default`.
+
+**9. The `field` keyword hides a field named `field`.** Since C# 14, inside a property accessor `field` is the synthesized backing field, not your member: warning `CS9258`, and the program silently uses another storage:
+
+```csharp
+var c = new C(); c.P = 5;
+Console.WriteLine($"{c.P} {c.GetField()}");   // 10 100
+
+class C
+{
+    private int field = 100;
+    public int P { get => field; set => field = value * 2; }   // warning CS9258
+    public int GetField() => this.field;
+}
+```
+
+Inside accessors write `this.field` or `@field`, or rename the member.
+
+**10. `with(...)` comes first.** The element passes arguments to the constructor (capacity, a comparer) and must be the first element of the collection expression:
+
+```csharp
+HashSet<string> s = [with(StringComparer.OrdinalIgnoreCase), "a", "A"];
+Console.WriteLine(s.Count);                      // 1
+List<int> bad = [1, with(capacity: 10), 2];      // error CS9354: with(...) must be the first element
+```
+
+## Code review checklist
+
+- A `switch` over a closed set of cases (enum, union, `closed` hierarchy) has a `_` arm that hides newly added cases from the compiler.
+- `== null` on types with overloaded equality where `is null` is meant.
+- A primary-constructor parameter used as mutable state in methods (`CS9124`) instead of an explicit field or property.
+- `required` members on types that generic code creates via `new()`.
+- A class hierarchy or `OneOf`-style wrapper where a `union` or a `closed` hierarchy expresses the variants more precisely (C# 15).
+- A member named `field` accessed inside property accessors (`CS9258`).
+- Collection expressions with spreads of lazy sequences that run twice, or `with(...)` arguments (capacity, comparer) that are missing where they matter.
 
 ## Trade-offs and alternatives
 
@@ -229,5 +281,6 @@ The compiler still warns (`CS8524`): an enum value can be any number of the unde
 
 - [What's new in C# 15](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15)
 - [What's new in C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14)
+- [The `field` keyword](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/field)
 - [Patterns: specification](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
 - [Error CS9040](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/required-member-errors)

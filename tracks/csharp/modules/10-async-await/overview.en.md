@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [async-await, task, valuetask, cancellation-token, configureawait, deadlock, async-streams]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Async/await

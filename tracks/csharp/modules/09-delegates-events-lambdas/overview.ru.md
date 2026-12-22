@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4]
 tags: [delegates, lambdas, events, func-action, multicast, closures, event-handler, callbacks]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-22
 ---
 
 # Делегаты, события, лямбды
@@ -82,3 +82,4 @@ c.Click();                                         // clicked
 - Аналог в Python: [Декораторы и замыкания](../../../python/modules/10-decorators-and-closures/overview.ru.md)
 [TypeScript: функции](../../../typescript/modules/04-functions/overview.ru.md)
 - События в интерфейсе: [Blazor: привязка данных и события](../../../blazor/modules/03-data-binding-and-events/overview.ru.md)
+- Справочник: [08a · Справочник исключений и обработки ошибок .NET](../08a-exceptions-catalog/overview.ru.md)

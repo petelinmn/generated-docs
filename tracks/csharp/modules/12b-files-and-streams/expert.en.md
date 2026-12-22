@@ -22,6 +22,40 @@ updated: 2026-12-01
 
 Several buffers sit between code and disk: `StreamWriter`, `FileStream` and the operating system cache. `Flush()` empties the stream buffer into the system but does not guarantee the data is on the medium. `Flush(flushToDisk: true)` writes all intermediate buffers to disk too, which costs noticeably more.
 
+Since .NET 6 `FileStream` is a wrapper over a **strategy**. Verified through reflection on Windows: an ordinary `new FileStream(path, FileMode.Create)` holds a `BufferedFileStreamStrategy` with a 4096-byte buffer over a `SyncWindowsFileStreamStrategy`; with `bufferSize: 0` (or 1) the buffering layer disappears and the stream works directly with the OS. `FileOptions.Asynchronous` makes `IsAsync` `True` and replaces the inner strategy with `AsyncWindowsFileStreamStrategy` (verified the same way); the buffering layer stays. The class names are given for Windows: other systems have their own inner strategies.
+
+While a file is open with `FileShare.None`, a second `FileStream` over it gets an `IOException` (on Windows `HResult` `0x80070020`, "the file is used by another process"). `FileOptions.DeleteOnClose` deletes the file when the last handle is closed (verified: the file exists while the stream is open and disappears after `Dispose`).
+
+### Encodings and the BOM
+
+`StreamReader` and `File.ReadAllText` determine the encoding from the byte order mark (BOM) when they read for the first time; without a BOM they use UTF-8. Verified: a file written with `Encoding.Unicode` (bytes `FF-FE-…`) is read back correctly, while the same UTF-16 bytes without a BOM turn `"Hi"` into 4 characters with zeros. `CurrentEncoding` changes only after the first read:
+
+```csharp
+File.WriteAllText(path, "x", Encoding.Unicode);       // UTF-16 LE with BOM FF-FE
+using var r = new StreamReader(path);
+Console.WriteLine(r.CurrentEncoding.WebName);           // utf-8: nothing has been read yet
+r.Peek();
+Console.WriteLine(r.CurrentEncoding.WebName);           // utf-16: detected from the BOM
+```
+
+On writing the default is UTF-8 without a BOM (`StreamWriter.Encoding.GetPreamble().Length` is 0); `Encoding.UTF8` passed explicitly writes a BOM (3 bytes).
+
+### Replacing a file safely
+
+Writing straight into the target file leaves it half-written if the process fails. The usual pattern is to write a temporary file next to it and move it over the target:
+
+```csharp
+var tmp = target + ".tmp";
+File.WriteAllText(tmp, "new");
+File.Move(tmp, target, overwrite: true);   // on Windows it can fail while a reader has the target open
+```
+
+Verified on Windows with a second thread that read the target in a loop while it was replaced 300 times: the reader never saw half-written content, but 286 of the 300 moves failed with `UnauthorizedAccessException` (at that moment the target was open for reading), and 16 of the reader's opens failed with `IOException`. So on Windows the move needs a retry, and readers must tolerate a short failure to open the file. [`File.Replace`](#filereplace) additionally keeps a backup copy.
+
+### `FileSystemWatcher`
+
+Notifications are collected in a buffer of `InternalBufferSize` bytes (8192 by default, verified). If changes arrive faster than they are handled, the buffer overflows: the `Error` event fires with an `InternalBufferOverflowException`, and some changes are lost. Verified: with `InternalBufferSize = 4096`, a slow `Created` handler and 3000 new files, only 123 `Created` events arrived and `Error` fired 4 times. Keep handlers short, filter with `NotifyFilter` and `Filter`, and after an `Error` rescan the folder.
+
 ## Reference
 
 | `FileMode` | File exists | File is missing |
@@ -250,6 +284,16 @@ public static class Host
 [Ex06_Other.cs](code/Examples/Ex06_Other.cs)
 
 Checking free space does not guarantee a write succeeds: handle `IOException`. `CopyStdinAsync` has no test because it depends on the launch environment.
+
+## Code review checklist
+
+- A stream, reader or writer is created without `using`/`await using`; data written through a `StreamWriter` is read before `Flush`/`Dispose`.
+- One `Read`/`ReadAsync` call is treated as "read everything": a loop, `ReadExactly` or `ReadAtLeast` is needed.
+- Paths are glued with `+` or with `Path.Combine` from untrusted input (an absolute second part drops the first); there is no check that the result stays inside the expected folder.
+- The target file is overwritten in place where a temporary file and `File.Move(..., overwrite: true)` with a retry are needed.
+- The encoding is implicit where the format requires a specific one (a BOM for a consumer that expects it, or no BOM).
+- `File.Exists` before opening is used as a guarantee (the file can disappear in between): handle `IOException` instead.
+- Extracting an untrusted archive without size limits; `FileSystemWatcher` without handling `Error`.
 
 ## Trade-offs and alternatives
 

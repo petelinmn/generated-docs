@@ -7,9 +7,9 @@ doc: expert
 slug: 22-observability
 part: 3
 tags: [observability, activity-listener, meter-listener, sampling, cardinality, slo, tail-sampling, interview-questions]
-versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Observability: expert
@@ -26,7 +26,7 @@ The .NET platform separates **emitting** signals from **collecting** them. Code 
 
 - **Zero cost without a listener.** While there is no listener, `StartActivity` returns `null` (verified), and `Counter.Add` is almost a no-op. That is why instrumentation is added to libraries freely.
 - **Subscription by name.** A listener selects sources by name (`ShouldListenTo`, `AddSource("Demo.Shop")`, `AddMeter`). A forgotten `AddSource` is a frequent cause of "there are no spans".
-- **The decision to record** is made by the listener's `Sample`. Verified: `None` → `null`; `PropagationData` → an activity is created but data is not collected (`IsAllDataRequested = False`); `AllData` → `IsAllDataRequested = True`; `AllDataAndRecorded` → also `Recorded = True` (the recorded flag, passed in `traceparent` as `01`).
+- **The decision to record** is made by the listener's `Sample`. Verified: `None` → `null`; `PropagationData` → an activity is created but data is not collected (`IsAllDataRequested = False`); `AllData` → `IsAllDataRequested = True`; `AllDataAndRecorded` → also `Recorded = True` (the sampled flag `01` in the `traceparent` flags). Verified on .NET 11: `Activity.Id` ends in `-03` for a recorded activity and in `-02` otherwise: the bit `02` is the "random trace-id" flag of W3C Trace Context Level 2, which .NET sets because it generates random identifiers.
 - **`Activity.Current`** is stored in an `AsyncLocal`, so it flows through `await` and `Task.Run` ([10 · Async/await](../10-async-await/expert.en.md#execution-context-executioncontext-and-asynclocalt)); child spans get their parent implicitly. After an `await` on a "foreign" thread (for example through your own pool) the context can be lost.
 - **`MeterListener`** receives measurements synchronously on the recording thread (verified: `shop.orders=1 [region:eu]` arrived inside `Add`); an `ObservableGauge` is polled on `RecordObservableInstruments()`. So callbacks must be fast and thread-safe.
 
@@ -58,7 +58,48 @@ The decision must be made **consistently** across services — otherwise traces 
 
 Besides OpenTelemetry, .NET has low-level tools: **EventPipe/EventSource** (runtime counters and events: GC, thread pool, allocations) is read through `dotnet-counters`/`dotnet-trace`; dumps (`dotnet-dump`) and profilers give an "inside the process" picture ([19 · Performance](../19-performance/overview.en.md)). OpenTelemetry metrics show the symptom at the service level, while a profiler shows the cause in the code.
 
-> ⚠️ Verify: the `dotnet-counters`, `dotnet-trace`, `dotnet-dump` commands were not run in this material (the tools were not installed); check the documentation before use.
+| Command | What it gives |
+|---|---|
+| `dotnet-counters ps` | the list of .NET processes |
+| `dotnet-counters collect -p <pid> --counters System.Runtime,Demo.Shop --format csv -o c.csv --duration 00:00:00:04` | runtime metrics and your own `Meter` to a file |
+| `dotnet-counters monitor -p <pid>` | the same live (needs an interactive console) |
+| `dotnet-trace collect -p <pid> --duration 00:00:00:03 -o t.nettrace` | EventPipe events and CPU samples |
+| `dotnet-dump collect -p <pid> -o d.dmp` | a full process dump |
+| `dotnet-dump analyze d.dmp -c "clrthreads" -c "dumpheap -stat"` | SOS commands on the dump: threads, heap statistics |
+
+Verified with the tools 10.0.750501 on a process that adds `shop.orders` in a loop: `collect` wrote `Demo.Shop,shop.orders ({order} / 1 sec)[region=eu],Rate,65` next to about thirty `System.Runtime` metrics (`dotnet.gc.collections`, `dotnet.thread_pool.queue.length`, `dotnet.process.cpu.time`…) — your own `Meter` is visible without OpenTelemetry; `dotnet-trace` wrote an 866 KB `.nettrace`; `dotnet-dump analyze` showed `ThreadCount: 6` and in `dumpheap -stat -min 1000` the leader `System.Byte[]` (2,416 objects, 2.49 MB) — the buffers that the loop keeps. More on the tools: [19 · Performance](../19-performance/advanced.en.md).
+
+## Newer APIs
+
+```csharp
+// links and exceptions on a span
+using (var a = src.StartActivity("Consume", ActivityKind.Consumer, parentContext: default, links: [new ActivityLink(linkCtx)]))
+{
+    try { throw new InvalidOperationException("boom"); }
+    catch (Exception e) { a!.AddException(e); a.SetStatus(ActivityStatusCode.Error, e.Message); }
+}
+
+// histogram buckets: advice from the library or a view in the application
+var h2 = meter.CreateHistogram<double>("shop.order.duration.advised", "s", null, null,
+    new InstrumentAdvice<double> { HistogramBucketBoundaries = [0.01, 0.05, 0.1, 0.5, 1] });
+Sdk.CreateMeterProviderBuilder().AddMeter("Demo.Shop")
+    .AddView("shop.order.duration", new ExplicitBucketHistogramConfiguration { Boundaries = [10, 50, 100] });
+
+// metrics in DI and in tests
+public sealed class Shop(IMeterFactory f)
+{
+    private readonly Counter<long> _orders = f.Create("Demo.Shop").CreateCounter<long>("shop.orders");
+    public void Place(string region) => _orders.Add(1, new KeyValuePair<string, object?>("region", region));
+}
+var collector = new MetricCollector<long>(sp.GetRequiredService<IMeterFactory>(), "Demo.Shop", "shop.orders");
+```
+
+Verified (OpenTelemetry 1.22.0, `Microsoft.Extensions.Diagnostics.Testing` 10.11.1):
+
+- `AddException` (.NET 9) added the event `exception` with the tags `exception.message=boom`, `exception.stacktrace`, `exception.type=System.InvalidOperationException` — by the semantic conventions; the status is still set separately;
+- an `ActivityLink` ties a span to another trace without making it a child (`links 1`, no parent) — the way to connect a message consumer with its producer in batch processing;
+- `InstrumentAdvice` (.NET 9) gave the buckets `0.01,0.05,0.1,0.5,1,+inf`, and the application's `AddView` overrode the boundaries of another histogram to `10,50,100,+inf`;
+- `IMeterFactory` (.NET 8, `AddMetrics()`) returns the same `Meter` for the same name within a container, and `MetricCollector<T>` collected both measurements with their tags (`1 region=eu, 1 region=us`) — a unit test of metrics without an SDK.
 
 ## Reference
 
@@ -71,6 +112,8 @@ Besides OpenTelemetry, .NET has low-level tools: **EventPipe/EventSource** (runt
 | SDK | `OpenTelemetry.*`: `AddSource`, `AddMeter`, exporters (OTLP, console, in-memory) |
 | Health | `AddHealthChecks`, `MapHealthChecks`, `HealthCheckResult` |
 | Diagnostics | `dotnet-counters`, `dotnet-trace`, `dotnet-dump` |
+| Newer APIs | `Activity.AddException` (.NET 9), `ActivityLink`, `InstrumentAdvice<T>` (.NET 9), `IMeterFactory` (.NET 8), `MetricCollector<T>` |
+| OTLP configuration | `UseOtlpExporter()`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_PROTOCOL` (`grpc` / `http/protobuf`), `OTEL_SERVICE_NAME`, `OTEL_RESOURCE_ATTRIBUTES` |
 
 ## Gotchas
 
@@ -90,7 +133,13 @@ Besides OpenTelemetry, .NET has low-level tools: **EventPipe/EventSource** (runt
 
 **8. Secrets and PII in tags/logs** end up in external systems.
 
-**9. Heavy `MeterListener`/`ObservableGauge` handlers** slow the application, since they run synchronously.
+**9. Heavy `MeterListener`/`ObservableGauge` handlers** slow the application, since they run synchronously (verified: the measurement arrived in the callback on the same thread, before `Add` returned; the gauge is read only on `RecordObservableInstruments()`).
+
+**10. `OTEL_*` variables affect every process.** When `OTEL_EXPORTER_OTLP_ENDPOINT` was set in the shell, the collector also received spans from the `dotnet` CLI itself (`dotnet run`, `parse`, `first-time-use`): set the variables for the application process, not globally.
+
+**11. The in-memory exporter collects metrics more than once.** After `ForceFlush` and the provider's `Dispose` the list held `shop.orders,shop.queue.length,shop.orders,shop.queue.length` (verified): take the last point or count unique names in tests.
+
+**12. A recorded `traceparent` ends in `03`, not `01`** (verified): parsers that compare the flags with `01` exactly break; check the bit `& 1`.
 
 ## Trade-offs and alternatives
 
@@ -101,6 +150,16 @@ Besides OpenTelemetry, .NET has low-level tools: **EventPipe/EventSource** (runt
 | Logs only | simple | no metrics and end-to-end traces |
 | Prometheus + Grafana, Jaeger/Tempo, Loki | an open stack | you operate it yourself |
 | An on-demand profiler | the cause in code | does not replace monitoring |
+
+## Code review checklist
+
+- Are `ActivitySource`/`Meter` created once (static or through `IMeterFactory`) and named after the component; are they subscribed to (`AddSource`/`AddMeter`)?
+- Is `StartActivity` used with `?.` and `using`, is an error marked with `SetStatus(Error)` and `AddException`?
+- Do metric tags have low cardinality; do identifiers go to traces and logs instead?
+- Are histograms used for latencies, with units in the name/`unit` and suitable buckets?
+- Do logs use templates (`{OrderId}`) instead of interpolation and carry no secrets or personal data?
+- Is liveness independent of external systems, is `Degraded` mapped to the needed HTTP code?
+- Is the context carried through queues and background tasks by hand where instrumentation does not do it?
 
 ## Interview questions
 
@@ -182,6 +241,24 @@ By default `Degraded` answers HTTP 200 (verified); for 503 you need to configure
 
 </details>
 
+<details><summary>14. How are logs tied to traces?</summary>
+
+A log record written inside an activity carries its `TraceId` and `SpanId`; when logs are exported through OpenTelemetry (`WithLogging()`), the backend links them to the span. Verified on a collector: the record `Order {OrderId} placed` had the same Trace ID as the span `Checkout`.
+
+</details>
+
+<details><summary>15. How do you test that code writes a metric?</summary>
+
+Create meters through `IMeterFactory` and in the test subscribe with `MetricCollector<T>` (or a `MeterListener`): it gives the measurements with tags without an SDK and an exporter (verified: `1 region=eu, 1 region=us`).
+
+</details>
+
+<details><summary>16. Trick question: what is a span link for if there is a parent?</summary>
+
+A parent is one, a link can be many and can point to another trace: a consumer that processes a batch of messages from different producers links to all of them while staying the root of its own trace (verified: `links 1`, no parent).
+
+</details>
+
 ## Related materials
 
 - Back: [advanced theory](advanced.en.md). Check yourself: [quiz](quiz.en.md) and [exercises](exercises.en.md).
@@ -196,3 +273,7 @@ By default `Degraded` answers HTTP 200 (verified); for 503 you need to configure
 - [`MeterListener`](https://learn.microsoft.com/dotnet/api/system.diagnostics.metrics.meterlistener)
 - [Sampling in OpenTelemetry](https://opentelemetry.io/docs/concepts/sampling/)
 - [Google SRE Book: SLOs](https://sre.google/sre-book/service-level-objectives/)
+- [OTLP exporter for .NET: configuration](https://github.com/open-telemetry/opentelemetry-dotnet/blob/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol/README.md)
+- [`dotnet-counters`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-counters) and [`dotnet-dump`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-dump)
+- [Unit testing metrics (`MetricCollector`)](https://learn.microsoft.com/dotnet/core/diagnostics/metrics-instrumentation#test-custom-metrics)
+- [W3C Trace Context Level 2: flags](https://www.w3.org/TR/trace-context-2/#trace-flags)

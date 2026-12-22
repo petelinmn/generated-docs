@@ -8,8 +8,8 @@ slug: 15-ef-core
 part: 2
 tags: [ef-core, change-tracking, query-pipeline, interceptors, inheritance-mapping, tph, tpt, tpc, value-converters, complex-types, compiled-queries, dbcontext-pooling, migrations]
 versions: "EF Core 11.0, .NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # EF Core: экспертная теория
@@ -227,7 +227,7 @@ private static readonly Func<BloggingContext, int, IEnumerable<Post>> PostsWithM
 
 **Пул контекстов.** `AddDbContextPool` или `PooledDbContextFactory` при `Dispose` сбрасывают состояние контекста и возвращают экземпляр в пул. Проверено: второй `CreateDbContext()` вернул тот же объект. Размер пула по умолчанию — 1024. Ограничение: `OnConfiguring` вызывается только при первом создании экземпляра, поэтому в нём нельзя задавать состояние, которое меняется от запроса к запросу (например, идентификатор арендатора). Сбрасывается состояние EF, но не состояние драйвера базы данных.
 
-**Скомпилированная модель** (`dotnet ef dbcontext optimize`) ускоряет запуск приложения с большой моделью. Ограничения: не поддерживаются глобальные фильтры запросов, прокси ленивой загрузки и отслеживания изменений, конвертеры значений со ссылками на приватные методы, собственные `IModelCacheKeyFactory`. Модель нужно перегенерировать после каждого изменения конфигурации. Применять стоит, только если запуск действительно медленный.
+**Скомпилированная модель** (`dotnet ef dbcontext optimize`) ускоряет запуск приложения с большой моделью. Ограничения по документации: не поддерживаются глобальные фильтры запросов, конвертеры значений со ссылками на приватные методы, собственные `IModelCacheKeyFactory`. Модель нужно перегенерировать после каждого изменения конфигурации. Применять стоит, только если запуск действительно медленный.
 
 **Пакетирование.** `SaveChanges` по возможности объединяет команды в пакеты. Для SQL Server по умолчанию в пакете не больше 42 команд (`MaxBatchSize`). В SQLite три добавленных блога ушли тремя командами `INSERT … RETURNING "Id"`.
 
@@ -335,8 +335,8 @@ Console.WriteLine(tag.Posts.Count);   // 0, although six posts have this tag
 ### ExecuteDelete, затем SaveChanges
 
 ```csharp
-var blog = context.Blogs.Single(b => b.Name == "B-a");
-context.Blogs.Where(b => b.Name == "B-a").ExecuteDelete();
+var blog = context.Blogs.Single(b => b.Name == "Blog 1");
+context.Blogs.Where(b => b.Name == "Blog 1").ExecuteDelete();
 blog.Name = "B-a2"; blog.Version++;
 context.SaveChanges();   // DbUpdateConcurrencyException
 ```
@@ -382,6 +382,16 @@ EF проверяет параллельный доступ к контекст�
 ### EnsureCreated и миграции
 
 `EnsureCreated()` создаёт схему без таблицы `__EFMigrationsHistory`. Последующий `Migrate()` считает, что ни одна миграция не применена, начинает с первой и падает на существующих таблицах. Проверено: `SqliteException: SQLite Error 1: 'table "Blogs" already exists'`. Выбирай одно: `EnsureCreated` — для тестов и прототипов, миграции — для всего, что живёт дольше.
+
+## Чек-лист code review
+
+- Запросы только для чтения используют `AsNoTracking()` или проекцию в DTO; сущности не возвращаются из API.
+- Навигации не читаются без `Include`, проекции или явной загрузки; нет ленивой загрузки в цикле (N+1).
+- `Where`, `OrderBy`, `Take` выполняются до `ToList()`/`AsEnumerable()`, а не после.
+- Сырой SQL идёт через `FromSql`/`SqlQuery` с интерполяцией; в `FromSqlRaw` нет конкатенации и интерполяции (EF1002, EF1003).
+- У изменяемых сущностей есть токен параллелизма, `DbUpdateConcurrencyException` обрабатывается; токен, которым управляет приложение, увеличивается.
+- После `ExecuteUpdate`/`ExecuteDelete` код не полагается на уже загруженные сущности.
+- Один `DbContext` не используется из параллельных задач; контексты для фоновой работы берутся из `IDbContextFactory<T>`.
 
 ## Компромиссы и альтернативы
 

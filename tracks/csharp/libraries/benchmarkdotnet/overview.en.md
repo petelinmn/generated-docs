@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [benchmarkdotnet, benchmarking, performance, memory-diagnoser]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # BenchmarkDotNet
@@ -57,7 +57,7 @@ public class Bench
 |---|---|
 | [1. Basics](basics.en.md) | the first benchmark, reading the report, attributes |
 | [2. Advanced](advanced.en.md) | `GlobalSetup`, parameters, DCE, the environment |
-| [3. Expert](expert.en.md) | how a run works, gotchas, alternatives, 11 interview questions |
+| [3. Expert](expert.en.md) | how a run works (stages, in-process toolchain), a reference of attributes, jobs, diagnosers and command-line options, gotchas, alternatives, code review checklist, 14 interview questions |
 | [4. Self-check](quiz.en.md) | 10 questions and [4 exercises](exercises.en.md) with solutions |
 | 5. Runnable examples | not generated yet — `/learn csharp benchmarkdotnet level 5` |
 | 6. Tests | not generated yet — `/learn csharp benchmarkdotnet level 6` |

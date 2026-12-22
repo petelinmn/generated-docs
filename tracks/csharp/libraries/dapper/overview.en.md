@@ -8,9 +8,9 @@ slug: dapper
 part: 2
 levels: [1, 2, 3, 4]
 tags: [dapper, micro-orm, sql, ado-net]
-versions: ".NET 11, C# 15; Dapper 2.1.100, Microsoft.Data.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-30
+versions: ".NET 11, C# 15; Dapper 2.1.100, Dapper.AOT 1.1.0, Microsoft.Data.Sqlite 11.0.0, Npgsql 11.0.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Dapper
@@ -52,7 +52,7 @@ var users = cn.Query<User>("SELECT Id, Name FROM Users WHERE Id > @min", new { m
 |---|---|
 | [1. Basics](basics.en.md) | queries, parameters, methods, injection |
 | [2. Advanced](advanced.en.md) | name mapping, `IN`, multi-mapping, transactions |
-| [3. Expert](expert.en.md) | internals, comparison with EF, gotchas, 11 interview questions |
+| [3. Expert](expert.en.md) | internals, the query cache and Native AOT (Dapper.AOT), comparison with EF, a reference of methods and features, gotchas, code review checklist, 14 interview questions |
 | [4. Self-check](quiz.en.md) | 10 questions and [4 exercises](exercises.en.md) with solutions |
 | 5. Runnable examples | not generated yet — `/learn csharp dapper level 5` |
 | 6. Tests | not generated yet — `/learn csharp dapper level 6` |

@@ -8,8 +8,8 @@ slug: 19-performance
 part: 3
 tags: [performance, benchmarkdotnet, array-pool, stackalloc, struct, profiling, memory-diagnoser]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Производительность: продвинутая теория
@@ -105,7 +105,19 @@ BenchmarkRunner.Run<Strings>();
 
 Микробенчмарки отвечают на вопрос «какой из двух вариантов быстрее», а **профилировщик** — «где в моём приложении тратится время». Инструменты .NET: `dotnet-counters` (метрики в реальном времени: аллокации, GC, пул потоков), `dotnet-trace` (трассировка и CPU-профиль), `dotnet-dump` (анализ дампов), PerfView, профилировщики Visual Studio и Rider.
 
-> ⚠️ Проверить: команды и вывод `dotnet-counters`/`dotnet-trace` в этом материале не запускались (инструменты не устанавливались). Типичный порядок: `dotnet tool install -g dotnet-counters`, затем `dotnet-counters monitor --process-id <PID>`; трассу снимают `dotnet-trace collect --process-id <PID>` и открывают в PerfView/Speedscope. Сверьте параметры с документацией перед использованием.
+Проверенный сеанс (dotnet-counters и dotnet-trace 10.0.750501 как локальные инструменты, приложение под нагрузкой — цикл `new byte[1024]`):
+
+```bash
+dotnet new tool-manifest
+dotnet tool install dotnet-counters
+dotnet tool install dotnet-trace
+dotnet counters ps                     # the PID of the process
+dotnet counters collect --process-id <PID> --refresh-interval 1 --duration 00:00:05 --format csv -o counters.csv
+dotnet trace collect --process-id <PID> --duration 00:00:00:03 -o app.nettrace
+dotnet trace convert app.nettrace --format Speedscope -o app
+```
+
+Без `--counters` собирается набор `System.Runtime`: `dotnet.gc.heap.total_allocated`, `dotnet.gc.collections` по поколениям, `dotnet.gc.pause.time`, `dotnet.thread_pool.thread.count`, `dotnet.process.memory.working_set` и другие — 30 метрик. Для цикла CSV показал около 5,9 ГБ/с выделений и 469 сборок gen0 в секунду. `dotnet-trace` без параметров взял профили `dotnet-common` и `dotnet-sampled-thread-time`; файл `.nettrace` размером 2,5 МБ открывается в PerfView или Visual Studio, а после `convert` — в Speedscope. `dotnet-counters monitor` рисует живую таблицу и требует настоящей консоли: с перенаправленным выводом он упал с `IOException`.
 
 ## Лучшие практики
 
@@ -132,3 +144,4 @@ BenchmarkRunner.Run<Strings>();
 - [`ArrayPool<T>`](https://learn.microsoft.com/dotnet/api/system.buffers.arraypool-1)
 - [Инструменты диагностики .NET](https://learn.microsoft.com/dotnet/core/diagnostics/)
 - [dotnet-counters](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-counters)
+- [dotnet-trace](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-trace)

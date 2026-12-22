@@ -8,8 +8,8 @@ slug: 18b-synchronization-catalog
 part: 3
 tags: [synchronization, monitor, condition-variable, reader-writer-lock, barrier, countdown-event, mutex, compare-and-swap, task-completion-source, async-local, lazy-initialization]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник механизмов синхронизации .NET: продвинутая теория
@@ -38,7 +38,7 @@ updated: 2026-12-20
 
 Числа — пара «захватить и отпустить» в одном потоке, Release-сборка, .NET 11, наша машина (20 логических процессоров); методика — в [экспертной теории](expert.ru.md#стоимость). «Привязан к потоку» означает, что освободить может только захвативший поток, — и поэтому такой механизм нельзя держать через `await`: продолжение может выполниться в другом потоке.
 
-> ⚠️ Проверить: по документации на Linux и macOS имя поддерживает только `Mutex`; `Semaphore` и `EventWaitHandle` с именем там бросают `PlatformNotSupportedException`. Проверено только на Windows.
+На Linux имя поддерживает только `Mutex`. Именованные `Semaphore` и `EventWaitHandle` бросают `PlatformNotSupportedException: The named version of this synchronization primitive is not supported on this platform.`, те же объекты без имени создаются как обычно, а именованный `Mutex` (в том числе с префиксом `Global\`) работает (проверено на Ubuntu 24.04 в WSL, .NET 11). Для macOS документация указывает то же ограничение.
 
 ## Условная переменная: `Monitor.Wait` и `PulseAll`
 

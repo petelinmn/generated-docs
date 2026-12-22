@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [linq, deferred-execution, iterators, yield, aggregation, sorting, group-join, iqueryable, async-streams]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Каталог операторов LINQ

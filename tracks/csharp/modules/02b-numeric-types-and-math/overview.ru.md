@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [numeric-types, integer-overflow, floating-point, ieee-754, decimal, biginteger, generic-math, simd, rounding, parsing, random-numbers, bit-manipulation]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник чисел и математики .NET

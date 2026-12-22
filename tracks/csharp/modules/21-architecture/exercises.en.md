@@ -7,8 +7,8 @@ doc: exercises
 slug: 21-architecture
 part: 3
 tags: [architecture, value-object, aggregate, ports-and-adapters, architecture-tests, cqrs]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Application architecture

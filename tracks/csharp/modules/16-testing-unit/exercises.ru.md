@@ -7,8 +7,8 @@ doc: exercises
 slug: 16-testing-unit
 part: 2
 tags: [unit-testing, xunit, theory, assertions, nsubstitute, async-tests]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Unit-тесты

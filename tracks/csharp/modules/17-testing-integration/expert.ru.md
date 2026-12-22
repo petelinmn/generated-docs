@@ -8,8 +8,8 @@ slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-server, host-factory, test-pyramid, flaky-tests, interview-questions]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Интеграционные тесты: экспертная теория
@@ -41,7 +41,7 @@ updated: 2026-11-22
 |---|---|
 | Запуск приложения | `WebApplicationFactory<Program>`, `CreateClient()`, `CreateDefaultClient()` |
 | Настройки хоста | `ConfigureWebHost`, `WithWebHostBuilder`, `UseEnvironment`, `ConfigureAppConfiguration` |
-| Подмена сервисов | `ConfigureTestServices` (`Microsoft.AspNetCore.TestHost`), `RemoveAll<T>()` |
+| Подмена сервисов | `ConfigureTestServices` (`Microsoft.AspNetCore.TestHost`), `RemoveAll<T>()`; для `DbContext` ещё `RemoveAll<IDbContextOptionsConfiguration<T>>()` |
 | Клиент | `WebApplicationFactoryClientOptions` (`AllowAutoRedirect`, `BaseAddress`, `HandleCookies`) |
 | Сервисы приложения | `factory.Services`, `factory.Server` |
 | Фикстуры xUnit | `IClassFixture<T>`, `ICollectionFixture<T>`, `IAsyncLifetime` |
@@ -53,7 +53,7 @@ updated: 2026-11-22
 
 **2. Соединение SQLite in-memory.** База исчезает при закрытии соединения: если контекст сам открывает и закрывает соединение, каждый запрос увидит пустую базу. Передавайте открытое соединение (`UseSqlite(_connection)`).
 
-**3. `Program` не виден.** Ошибка компиляции `WebApplicationFactory<Program>`: нужен `public partial class Program { }`.
+**3. `Program` и версия .NET.** В .NET 8–9 `WebApplicationFactory<Program>` не компилируется без `public partial class Program { }`: тип внутренний. С .NET 10 объявление добавляет генератор исходного кода, и на .NET 11 тесты собрались без него (проверено); явное объявление оставляют только для старых целевых платформ.
 
 **4. `ConfigureTestServices` не найден** без `using Microsoft.AspNetCore.TestHost;` (проверено: `CS1061`).
 
@@ -64,6 +64,18 @@ updated: 2026-11-22
 **7. Нестабильные (flaky) тесты.** Причины: общие данные, реальное время, гонки с фоновой обработкой, порядок. Лечение — изоляция и управляемые зависимости, а не повторы и `Thread.Sleep`.
 
 **8. Время запуска.** Каждая новая фабрика — новый запуск приложения (в проверенных тестах около секунды на старт); не создавайте её на каждую мелочь.
+
+**9. Замена провайдера базы данных.** Одного `RemoveAll<DbContextOptions<AppDb>>()` мало: `UseSqlite(...)` из `Program` остаётся как `IDbContextOptionsConfiguration<AppDb>` и применяется к новой регистрации. При замене SQLite на PostgreSQL тест упал с `InvalidOperationException: Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Npgsql.EntityFrameworkCore.PostgreSQL' have been registered in the service provider. Only a single database provider can be registered in a service provider.`; после `RemoveAll<IDbContextOptionsConfiguration<AppDb>>()` прошёл (проверено).
+
+## Чек-лист code review
+
+- Каждый тестовый класс получает свои данные или очищает их; ни один тест не считает «всё в таблице» в общей базе.
+- Внешние зависимости (время, почта, платежи, HTTP) заменены в `ConfigureTestServices`; база заменяется вместе с `IDbContextOptionsConfiguration<T>`.
+- Соединение SQLite in-memory открыто один раз, его держит фабрика и освобождает в `Dispose(bool)`.
+- Тесты проверяют код ответа и тело (ProblemDetails для ошибок), а не только «нет исключения».
+- Запросы получают `TestContext.Current.CancellationToken`; нет `Thread.Sleep` и повторов вместо синхронизации.
+- Тесты с контейнерами помечены и пропускаются без Docker; образы закреплены по версии.
+- Фоновые сервисы, мешающие тестам, отключены или заменены.
 
 ## Компромиссы и альтернативы
 
@@ -89,9 +101,9 @@ Unit-тест проверяет единицу изолированно, с д�
 
 </details>
 
-<details><summary>3. Зачем нужен `public partial class Program`?</summary>
+<details><summary>3. Зачем был нужен `public partial class Program` и нужен ли он сейчас?</summary>
 
-При top-level statements класс `Program` генерируется внутренним; чтобы `WebApplicationFactory<Program>` его увидела из другого проекта, тип открывают через частичное объявление.
+При top-level statements класс `Program` генерируется внутренним; чтобы `WebApplicationFactory<Program>` его увидела из другого проекта, тип открывали через частичное объявление. С .NET 10 генератор исходного кода Web SDK выдаёт это объявление сам, поэтому в .NET 10+ оно избыточно (проверено на .NET 11: `typeof(Program).IsPublic` — `True` без него).
 
 </details>
 
@@ -162,3 +174,4 @@ InMemory не проверяет ограничения и не выполняе
 - [Интеграционные тесты в ASP.NET Core](https://learn.microsoft.com/aspnet/core/test/integration-tests)
 - [Выбор стратегии тестирования EF Core](https://learn.microsoft.com/ef/core/testing/choosing-a-testing-strategy)
 - [`TestServer`](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.testhost.testserver)
+- [Что нового в ASP.NET Core 10: тестирование приложений с top-level statements](https://learn.microsoft.com/aspnet/core/release-notes/aspnetcore-10.0#better-support-for-testing-apps-with-top-level-statements)

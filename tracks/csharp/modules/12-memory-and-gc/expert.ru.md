@@ -8,8 +8,8 @@ slug: 12-memory-and-gc
 part: 2
 tags: [gc, mark-and-compact, card-table, write-barrier, gc-regions, object-lifetime, gc-keepalive, finalization, resurrection, large-object-heap, pinned-object-heap, pinning, latency-modes, gc-settings, datas]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Память и GC: экспертная теория
@@ -314,6 +314,16 @@ DOTNET_GCHeapHardLimit=10000000 dotnet run
 ### Сборка поколения 2 считается и в младших поколениях
 
 `GC.Collect(2)` увеличил `GC.CollectionCount(0)`, `CollectionCount(1)` и `CollectionCount(2)` на 1 каждый: полная сборка собирает и младшие поколения. Число сборок только поколения 0 — это разность `CollectionCount(0) - CollectionCount(1)`.
+
+## Чек-лист code review
+
+- `IDisposable` создаётся и не освобождается (нет `using`) или принадлежит классу, который сам не реализует `IDisposable`.
+- Финализатор в обычном классе вместо `SafeHandle`; финализатор, который обращается к другим управляемым объектам.
+- `Dispose`, который может бросить исключение или небезопасен при повторном вызове.
+- Подписка на долгоживущего издателя (singleton, статическое событие) без отписки: подписчик никогда не умирает.
+- `Timer` (или другой держатель обратного вызова) хранится только в локальной переменной или отброшен через `_ =`.
+- `GC.Collect()` в рабочем коде «чтобы освободить память»; обнуление локальных переменных ради GC.
+- Большие временные массивы (от 85 000 байт попадают в LOH), которые выделяются на каждый запрос вместо `ArrayPool<T>`; долгое закрепление мелких объектов через `fixed`/`GCHandle.Alloc(Pinned)`.
 
 ## Компромиссы и альтернативы
 

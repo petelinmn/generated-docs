@@ -8,8 +8,8 @@ slug: 13-di-config-logging
 part: 2
 tags: [dependency-injection, captive-dependency, keyed-services, options-pattern, options-validation, logger-message, background-service]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # DI, configuration, logging: advanced

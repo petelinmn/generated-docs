@@ -8,8 +8,8 @@ slug: 18b-synchronization-catalog
 part: 3
 tags: [synchronization, monitor, condition-variable, reader-writer-lock, barrier, countdown-event, mutex, compare-and-swap, task-completion-source, async-local, lazy-initialization]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # .NET synchronization catalog: advanced
@@ -38,7 +38,7 @@ Builds on the [basics](basics.en.md). This level compares the mechanisms by thei
 
 The numbers are an "acquire and release" pair on one thread, Release build, .NET 11, our machine (20 logical processors); the method is in the [expert level](expert.en.md#cost). "Thread-affine" means only the acquiring thread may release it — which is why such a mechanism cannot be held across `await`: the continuation may run on another thread.
 
-> ⚠️ Verify: according to the documentation, on Linux and macOS only `Mutex` supports a name; a named `Semaphore` or `EventWaitHandle` throws `PlatformNotSupportedException` there. Checked on Windows only.
+On Linux only `Mutex` supports a name. A named `Semaphore` or `EventWaitHandle` throws `PlatformNotSupportedException: The named version of this synchronization primitive is not supported on this platform.`, while the same objects without a name are created normally, and a named `Mutex` (including one with the `Global\` prefix) works (verified on Ubuntu 24.04 in WSL, .NET 11). The documentation states the same restriction for macOS.
 
 ## A condition variable: `Monitor.Wait` and `PulseAll`
 

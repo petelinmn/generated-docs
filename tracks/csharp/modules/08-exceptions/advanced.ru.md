@@ -8,8 +8,8 @@ slug: 08-exceptions
 part: 1
 tags: [exception-filters, rethrow, exception-dispatch-info, aggregate-exception, finally, try-pattern, custom-exceptions, exception-cost, global-handlers]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Исключения: продвинутая теория

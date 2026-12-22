@@ -7,9 +7,9 @@ doc: advanced
 slug: dapper
 part: 2
 tags: [dapper, multi-mapping, transactions, type-mapping, query-multiple]
-versions: ".NET 11, C# 15; Dapper 2.1.100, Microsoft.Data.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; Dapper 2.1.100, Dapper.AOT 1.1.0, Microsoft.Data.Sqlite 11.0.0, Npgsql 11.0.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Dapper: advanced
@@ -68,19 +68,38 @@ cn.Execute("INSERT INTO Users(Name) VALUES ('Tmp')", transaction: tx);
 tx.Rollback();
 ```
 
-Verified: after `Rollback` the row count stayed 3. The transaction must be passed to every call (`transaction: tx`) — Dapper does not pick it up by itself.
+Verified: after `Rollback` the row count stayed 3. The transaction must be passed to every call (`transaction: tx`) — Dapper does not pick it up by itself. Whether a command without `transaction:` fails depends on the provider: Microsoft.Data.Sqlite and Npgsql run it in the active transaction anyway (verified: a row inserted without `transaction:` was rolled back together with the transaction), while SqlClient requires the transaction to be set on the command.
 
 ## Stored procedures and dynamic parameters
 
 `cn.Query<T>("sp_name", new { … }, commandType: CommandType.StoredProcedure)`; for output parameters — `DynamicParameters`.
 
-> ⚠️ Verify: stored procedures and `DynamicParameters` with output parameters need a DBMS that supports them (SQLite does not) — not run in this material.
+SQLite has no procedures, so this was verified on PostgreSQL 17 (Npgsql 11.0.0):
+
+```csharp
+// PostgreSQL: CREATE PROCEDURE add_user(p_name text, INOUT p_id int DEFAULT NULL) ...
+var p = new DynamicParameters();
+p.Add("p_name", "Cid");
+p.Add("p_id", dbType: DbType.Int32, direction: ParameterDirection.InputOutput);
+cn.Execute("add_user", p, commandType: CommandType.StoredProcedure);
+var id = p.Get<int>("p_id");   // 3
+```
+
+Verified: the `INOUT` parameter returned the new id `3`. With `CommandType.StoredProcedure` Npgsql issues `CALL`, so a **function** cannot be called this way: `42809: user_count() is not a procedure`; a function is called with `SELECT user_count()` (verified: `3`).
 
 ## Asynchrony
 
 Every method has an `…Async` variant: `QueryAsync<T>`, `ExecuteAsync`, `QueryFirstOrDefaultAsync<T>`. Pass a `CommandDefinition` with a `CancellationToken`.
 
-> ⚠️ Verify: the `CommandDefinition` and cancellation signatures were not run in this material.
+```csharp
+var cts = new CancellationTokenSource(); cts.Cancel();
+await cn.QueryAsync<User>(new CommandDefinition("SELECT * FROM Users", cancellationToken: cts.Token));   // OperationCanceledException
+
+await foreach (var u in cn.QueryUnbufferedAsync<User>("SELECT * FROM Users ORDER BY Id"))   // streaming, row by row
+    Console.Write($"{u.Name} ");
+```
+
+Verified: with an already cancelled token `QueryAsync` threw `OperationCanceledException`; `new CommandDefinition(sql, new { id = 2 }, cancellationToken: …)` returned `Bob`; `QueryUnbufferedAsync` gave `Ann Bob Cid` as an `IAsyncEnumerable<T>`.
 
 ## Best practices
 

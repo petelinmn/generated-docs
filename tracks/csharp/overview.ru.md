@@ -51,6 +51,7 @@ C# — статически типизированный объектно-ори
 - [07 · LINQ](modules/07-linq/overview.ru.md) — синтаксис запросов и методов, отложенное выполнение, `IEnumerable<T>` и `IQueryable<T>`
 - [07a · Каталог операторов LINQ](modules/07a-linq-operators-catalog/overview.ru.md) — все операторы `Enumerable`, поток и буфер, соединения, новинки .NET 9–11, async и `IQueryable`, стоимость
 - [08 · Исключения](modules/08-exceptions/overview.ru.md) — try/catch/finally, иерархия, свои исключения, фильтры `when`, best practices
+- [08a · Справочник исключений и обработки ошибок .NET](modules/08a-exceptions-catalog/overview.ru.md) — иерархия и типичные причины, методы `ThrowIf…`, фильтры и `finally`, повторный бросок и `ExceptionDispatchInfo`, `async` и `AggregateException`, `FirstChanceException`, особые случаи, цена броска
 - [09 · Делегаты, события, лямбды](modules/09-delegates-events-lambdas/overview.ru.md) — `Func`/`Action`, замыкания, события
 - [09a · Дата и время](modules/09a-date-and-time/overview.ru.md) — `DateTimeOffset`, `DateOnly`/`TimeOnly`, часовые пояса, форматы, `TimeProvider`
 

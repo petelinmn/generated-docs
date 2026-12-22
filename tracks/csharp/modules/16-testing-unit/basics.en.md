@@ -8,8 +8,8 @@ slug: 16-testing-unit
 part: 2
 tags: [unit-testing, xunit, arrange-act-assert, theory, assertions, test-isolation]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Unit tests: basics

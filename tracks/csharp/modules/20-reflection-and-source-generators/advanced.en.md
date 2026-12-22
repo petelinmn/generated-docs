@@ -8,8 +8,8 @@ slug: 20-reflection-and-source-generators
 part: 3
 tags: [reflection, expression-trees, source-generators, incremental-generator, delegate-caching, system-text-json, generated-regex]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Reflection and source generators: advanced
@@ -28,7 +28,7 @@ Dynamic calls are slower than direct ones and can allocate memory. Allocation pe
 |---|---|
 | a direct read of the property `person.Name` | 0 B |
 | `PropertyInfo.GetValue(person)` (a string) | 0 B |
-| `MethodInfo.Invoke(person, ["x"])` | 72 B |
+| `MethodInfo.Invoke(person, ["x"])` for `Greet` | 72 B (40 B of them is the result string `"x, Bob"`, which a direct call also allocates; 32 B is the argument array) |
 | a delegate created once via `Delegate.CreateDelegate` | 0 B |
 
 `Invoke` allocates an argument array and boxes value-type arguments; `GetValue` for value types boxes the result. The lookup time (`GetProperty`, `GetMethod`) is noticeable too, so **reflection objects are cached**, and hot calls are turned into delegates:
@@ -77,7 +77,7 @@ public static class Mapper
 
 Verified: both variants copied `Name` and `Age` (`Extra` stayed `null`); allocations per call — `64 B` for the reflective one and `0 B` for the compiled one. The static class `Cache<TFrom, TTo>` holds a delegate for each pair of types: the "static cache in a generic class" technique ([06 · Collections and generics](../06-collections-and-generics/expert.en.md#static-fields-of-a-generic-type)).
 
-A limitation: `Compile()` generates code at run time — this is unavailable in Native AOT ([19 · Performance](../19-performance/expert.en.md#native-aot)); generators are needed there.
+A limitation: `Compile()` generates code at run time; in Native AOT there is no code generation, and the tree is only interpreted — it works, but slowly ([19 · Performance](../19-performance/expert.en.md#native-aot), [expert theory](expert.en.md#trimming-and-native-aot)); generators are needed there.
 
 ## Plugin discovery
 

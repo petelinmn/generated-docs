@@ -7,8 +7,8 @@ doc: exercises
 slug: 22-observability
 part: 3
 tags: [observability, metrics, tracing, health-checks, opentelemetry, trace-context]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Упражнения: Наблюдаемость

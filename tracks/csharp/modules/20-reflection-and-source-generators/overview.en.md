@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-22
 ---
 
 # Reflection and source generators
@@ -26,7 +26,7 @@ Reflection reads type metadata at run time: find members, create an object, call
 - **`Type` and `BindingFlags`:** `GetProperties`, `GetMethod`, `Activator.CreateInstance`; names are case-sensitive, private members only with `NonPublic`.
 - **Attributes** are metadata; read with `GetCustomAttribute<T>`; they do nothing themselves.
 - **Cost:** `MethodInfo.Invoke` allocates memory (72 B in the verified measurement), a cached delegate — 0; cache `MethodInfo` and delegates.
-- **Expression trees:** `Expression<Func<…>>` is data; `Compile()` gives a delegate (unavailable in Native AOT).
+- **Expression trees:** `Expression<Func<…>>` is data; `Compile()` gives a delegate (in Native AOT only through a slow interpreter).
 - **Source generators:** `IIncrementalGenerator` in a `netstandard2.0` project, attached as an analyzer; they only add files; the class must be `partial`.
 - **Ready generators:** `[LoggerMessage]`, `[GeneratedRegex]`, `JsonSerializerContext`.
 - **Trimming and AOT:** reflection by strings breaks trimming — annotations (`DynamicallyAccessedMembers`) or generators.
@@ -64,7 +64,7 @@ foreach (var p in typeof(Person).GetProperties())
 |---|---|
 | [1. Basics](basics.en.md) | `Type`, creating and calling, private members, attributes, generics, type discovery, expression trees, the idea of generators |
 | [2. Advanced](advanced.en.md) | cost and caching, compiling expressions, plugins, `IIncrementalGenerator` (a working example), ready generators, debugging |
-| [3. Expert](expert.en.md) | metadata, lookup rules, how `Invoke` executes, trimming and AOT annotations, assembly loading, generator internals, 13 interview questions |
+| [3. Expert](expert.en.md) | metadata, lookup rules, how `Invoke` executes, trimming and AOT annotations, assembly loading, generator internals, `MethodInvoker` and `UnsafeAccessor`, interceptors, code review checklist, 17 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
 | 5. Runnable examples | not generated yet — `/learn csharp 20-reflection-and-source-generators level 5` |
 | 6. Tests | not generated yet — `/learn csharp 20-reflection-and-source-generators level 6` |

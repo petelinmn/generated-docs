@@ -8,8 +8,8 @@ slug: 09-delegates-events-lambdas
 part: 1
 tags: [multicast-delegates, closures, static-lambda, delegate-allocation, event-pattern, thread-safety, custom-event-accessors, delegate-variance, local-functions, async-void]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Delegates, events, lambdas: advanced

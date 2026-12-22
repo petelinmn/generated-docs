@@ -8,8 +8,8 @@ slug: 07a-linq-operators-catalog
 part: 1
 tags: [linq, performance, deferred-execution, expression-trees, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Каталог операторов LINQ: экспертная теория
@@ -366,5 +366,5 @@ var top = orders
 
 - [Enumerable class](https://learn.microsoft.com/dotnet/api/system.linq.enumerable)
 - [Deferred execution and lazy evaluation](https://learn.microsoft.com/dotnet/standard/linq/deferred-execution-lazy-evaluation)
-- [dotnet/runtime: System.Linq](https://github.com/dotnet/runtime/tree/main/src/libraries/System.Linq/src/System/Linq)
+- [`Enumerable.FullJoin` (.NET 11)](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.fulljoin)
 - [File-based apps](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps)

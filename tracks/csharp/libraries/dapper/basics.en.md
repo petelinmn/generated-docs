@@ -7,9 +7,9 @@ doc: basics
 slug: dapper
 part: 2
 tags: [dapper, micro-orm, sql, ado-net, sqlite]
-versions: ".NET 11, C# 15; Dapper 2.1.100, Microsoft.Data.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; Dapper 2.1.100, Dapper.AOT 1.1.0, Microsoft.Data.Sqlite 11.0.0, Npgsql 11.0.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Dapper: basics

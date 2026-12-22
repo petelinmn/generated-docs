@@ -7,9 +7,9 @@ doc: expert
 slug: 22-observability
 part: 3
 tags: [observability, activity-listener, meter-listener, sampling, cardinality, slo, tail-sampling, interview-questions]
-versions: ".NET 11, C# 15; OpenTelemetry 1.21.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Наблюдаемость: экспертная теория
@@ -26,7 +26,7 @@ updated: 2026-11-22
 
 - **Нулевая стоимость без слушателя.** Пока слушателя нет, `StartActivity` возвращает `null` (проверено), а `Counter.Add` — почти пустая операция. Поэтому в библиотеках без раздумий добавляют инструментацию.
 - **Подписка по имени.** Слушатель выбирает источники по имени (`ShouldListenTo`, `AddSource("Demo.Shop")`, `AddMeter`). Забытый `AddSource` — частая причина «спанов нет».
-- **Решение о записи** принимает `Sample` слушателя. Проверено: `None` → `null`; `PropagationData` → активность создана, но данные не собираются (`IsAllDataRequested = False`); `AllData` → `IsAllDataRequested = True`; `AllDataAndRecorded` → ещё и `Recorded = True` (флаг записи, который передаётся в `traceparent` как `01`).
+- **Решение о записи** принимает `Sample` слушателя. Проверено: `None` → `null`; `PropagationData` → активность создана, но данные не собираются (`IsAllDataRequested = False`); `AllData` → `IsAllDataRequested = True`; `AllDataAndRecorded` → ещё и `Recorded = True` (флаг sampled `01` во флагах `traceparent`). Проверено на .NET 11: `Activity.Id` записанной активности заканчивается на `-03`, иначе на `-02`: бит `02` — флаг «случайный trace-id» из W3C Trace Context Level 2, его ставит .NET, потому что генерирует случайные идентификаторы.
 - **`Activity.Current`** хранится в `AsyncLocal`, поэтому течёт через `await` и `Task.Run` ([10 · Async/await](../10-async-await/expert.ru.md#контекст-выполнения-executioncontext-и-asynclocalt)); дочерние спаны получают родителя неявно. После `await` в «чужом» потоке (например, через собственный пул) контекст может потеряться.
 - **`MeterListener`** получает измерения синхронно в потоке записавшего (проверено: `shop.orders=1 [region:eu]` прилетело внутри `Add`); `ObservableGauge` опрашивается при `RecordObservableInstruments()`. Поэтому обратные вызовы должны быть быстрыми и потокобезопасными.
 
@@ -58,7 +58,48 @@ updated: 2026-11-22
 
 Помимо OpenTelemetry, в .NET есть низкоуровневые средства: **EventPipe/EventSource** (счётчики и события runtime: GC, пул потоков, аллокации) читаются через `dotnet-counters`/`dotnet-trace`; дампы (`dotnet-dump`) и профилировщики дают картину «внутри процесса» ([19 · Производительность](../19-performance/overview.ru.md)). Метрики OpenTelemetry показывают симптом на уровне сервиса, а профилировщик — причину в коде.
 
-> ⚠️ Проверить: команды `dotnet-counters`, `dotnet-trace`, `dotnet-dump` в этом материале не запускались (инструменты не устанавливались); сверьтесь с документацией перед использованием.
+| Команда | Что даёт |
+|---|---|
+| `dotnet-counters ps` | список .NET-процессов |
+| `dotnet-counters collect -p <pid> --counters System.Runtime,Demo.Shop --format csv -o c.csv --duration 00:00:00:04` | метрики runtime и собственный `Meter` в файл |
+| `dotnet-counters monitor -p <pid>` | то же в реальном времени (нужна интерактивная консоль) |
+| `dotnet-trace collect -p <pid> --duration 00:00:00:03 -o t.nettrace` | события EventPipe и выборки CPU |
+| `dotnet-dump collect -p <pid> -o d.dmp` | полный дамп процесса |
+| `dotnet-dump analyze d.dmp -c "clrthreads" -c "dumpheap -stat"` | команды SOS по дампу: потоки, статистика кучи |
+
+Проверено инструментами 10.0.750501 на процессе, который в цикле добавляет `shop.orders`: `collect` записал `Demo.Shop,shop.orders ({order} / 1 sec)[region=eu],Rate,65` рядом с примерно тридцатью метриками `System.Runtime` (`dotnet.gc.collections`, `dotnet.thread_pool.queue.length`, `dotnet.process.cpu.time`…) — собственный `Meter` виден без OpenTelemetry; `dotnet-trace` записал `.nettrace` на 866 КБ; `dotnet-dump analyze` показал `ThreadCount: 6` и в `dumpheap -stat -min 1000` лидера `System.Byte[]` (2 416 объектов, 2,49 МБ) — буферы, которые держит цикл. Подробнее об инструментах: [19 · Производительность](../19-performance/advanced.ru.md).
+
+## Новые API
+
+```csharp
+// links and exceptions on a span
+using (var a = src.StartActivity("Consume", ActivityKind.Consumer, parentContext: default, links: [new ActivityLink(linkCtx)]))
+{
+    try { throw new InvalidOperationException("boom"); }
+    catch (Exception e) { a!.AddException(e); a.SetStatus(ActivityStatusCode.Error, e.Message); }
+}
+
+// histogram buckets: advice from the library or a view in the application
+var h2 = meter.CreateHistogram<double>("shop.order.duration.advised", "s", null, null,
+    new InstrumentAdvice<double> { HistogramBucketBoundaries = [0.01, 0.05, 0.1, 0.5, 1] });
+Sdk.CreateMeterProviderBuilder().AddMeter("Demo.Shop")
+    .AddView("shop.order.duration", new ExplicitBucketHistogramConfiguration { Boundaries = [10, 50, 100] });
+
+// metrics in DI and in tests
+public sealed class Shop(IMeterFactory f)
+{
+    private readonly Counter<long> _orders = f.Create("Demo.Shop").CreateCounter<long>("shop.orders");
+    public void Place(string region) => _orders.Add(1, new KeyValuePair<string, object?>("region", region));
+}
+var collector = new MetricCollector<long>(sp.GetRequiredService<IMeterFactory>(), "Demo.Shop", "shop.orders");
+```
+
+Проверено (OpenTelemetry 1.22.0, `Microsoft.Extensions.Diagnostics.Testing` 10.11.1):
+
+- `AddException` (.NET 9) добавил событие `exception` с тегами `exception.message=boom`, `exception.stacktrace`, `exception.type=System.InvalidOperationException` — по семантическим соглашениям; статус по-прежнему задаётся отдельно;
+- `ActivityLink` связывает span с другой трассой, не делая его дочерним (`links 1`, родителя нет), — так связывают потребителя сообщений с производителем при пакетной обработке;
+- `InstrumentAdvice` (.NET 9) дал корзины `0.01,0.05,0.1,0.5,1,+inf`, а `AddView` приложения переопределил границы другой гистограммы на `10,50,100,+inf`;
+- `IMeterFactory` (.NET 8, `AddMetrics()`) возвращает для одного имени один и тот же `Meter` в пределах контейнера, а `MetricCollector<T>` собрал оба измерения с тегами (`1 region=eu, 1 region=us`) — модульный тест метрик без SDK.
 
 ## Справочник
 
@@ -71,6 +112,8 @@ updated: 2026-11-22
 | SDK | `OpenTelemetry.*`: `AddSource`, `AddMeter`, экспортёры (OTLP, консоль, in-memory) |
 | Здоровье | `AddHealthChecks`, `MapHealthChecks`, `HealthCheckResult` |
 | Диагностика | `dotnet-counters`, `dotnet-trace`, `dotnet-dump` |
+| Новые API | `Activity.AddException` (.NET 9), `ActivityLink`, `InstrumentAdvice<T>` (.NET 9), `IMeterFactory` (.NET 8), `MetricCollector<T>` |
+| Настройка OTLP | `UseOtlpExporter()`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_PROTOCOL` (`grpc` / `http/protobuf`), `OTEL_SERVICE_NAME`, `OTEL_RESOURCE_ATTRIBUTES` |
 
 ## Подвохи
 
@@ -90,7 +133,13 @@ updated: 2026-11-22
 
 **8. Секреты и PII в тегах/логах** попадают во внешние системы.
 
-**9. Тяжёлые обработчики `MeterListener`/`ObservableGauge`** тормозят приложение, так как выполняются синхронно.
+**9. Тяжёлые обработчики `MeterListener`/`ObservableGauge`** тормозят приложение, так как выполняются синхронно (проверено: измерение пришло в обработчик в том же потоке, до возврата из `Add`; gauge читается только на `RecordObservableInstruments()`).
+
+**10. Переменные `OTEL_*` действуют на любой процесс.** Когда `OTEL_EXPORTER_OTLP_ENDPOINT` была задана в оболочке, сборщик получил и span'ы самого CLI `dotnet` (`dotnet run`, `parse`, `first-time-use`): задавайте переменные процессу приложения, а не глобально.
+
+**11. In-memory-экспортёр собирает метрики не один раз.** После `ForceFlush` и `Dispose` провайдера в списке оказалось `shop.orders,shop.queue.length,shop.orders,shop.queue.length` (проверено): в тестах берите последнюю точку или считайте уникальные имена.
+
+**12. Записанный `traceparent` заканчивается на `03`, а не `01`** (проверено): парсеры, сравнивающие флаги с `01` точно, ломаются; проверяйте бит `& 1`.
 
 ## Компромиссы и альтернативы
 
@@ -101,6 +150,16 @@ updated: 2026-11-22
 | Только логи | просто | нет метрик и сквозных трасс |
 | Prometheus + Grafana, Jaeger/Tempo, Loki | открытый стек | эксплуатировать самим |
 | Профилировщик по требованию | причина в коде | не заменяет мониторинг |
+
+## Чек-лист code review
+
+- Создаются ли `ActivitySource`/`Meter` один раз (статически или через `IMeterFactory`) и названы ли по компоненту; есть ли подписка (`AddSource`/`AddMeter`)?
+- Используется ли `StartActivity` с `?.` и `using`, отмечена ли ошибка `SetStatus(Error)` и `AddException`?
+- Низкая ли кардинальность у тегов метрик; уходят ли идентификаторы в трассы и логи?
+- Используются ли для задержек гистограммы, с единицами в имени/`unit` и подходящими корзинами?
+- Пишут ли логи шаблонами (`{OrderId}`), а не интерполяцией, и без секретов и персональных данных?
+- Не зависит ли liveness от внешних систем, отображается ли `Degraded` в нужный HTTP-код?
+- Передаётся ли контекст через очереди и фоновые задачи вручную там, где этого не делает инструментирование?
 
 ## Вопросы с собеседований
 
@@ -182,6 +241,24 @@ SLI — измеримый показатель, SLO — цель по нему,
 
 </details>
 
+<details><summary>14. Как логи связываются с трассами?</summary>
+
+Запись лога внутри активности несёт её `TraceId` и `SpanId`; при экспорте логов через OpenTelemetry (`WithLogging()`) бэкенд связывает их со span'ом. Проверено на сборщике: у записи `Order {OrderId} placed` тот же Trace ID, что у span'а `Checkout`.
+
+</details>
+
+<details><summary>15. Как проверить тестом, что код пишет метрику?</summary>
+
+Создавать счётчики через `IMeterFactory`, а в тесте подписаться `MetricCollector<T>` (или `MeterListener`): он отдаёт измерения с тегами без SDK и экспортёра (проверено: `1 region=eu, 1 region=us`).
+
+</details>
+
+<details><summary>16. Вопрос с подвохом: зачем ссылка (link) span'а, если есть родитель?</summary>
+
+Родитель один, а ссылок может быть много, и они могут вести в другую трассу: потребитель, обрабатывающий пакет сообщений от разных производителей, ссылается на все, оставаясь корнем своей трассы (проверено: `links 1`, родителя нет).
+
+</details>
+
 ## Связанные материалы
 
 - Назад: [продвинутая теория](advanced.ru.md). Проверка: [квиз](quiz.ru.md) и [упражнения](exercises.ru.md).
@@ -196,3 +273,7 @@ SLI — измеримый показатель, SLO — цель по нему,
 - [`MeterListener`](https://learn.microsoft.com/dotnet/api/system.diagnostics.metrics.meterlistener)
 - [Семплирование в OpenTelemetry](https://opentelemetry.io/docs/concepts/sampling/)
 - [Google SRE Book: SLO](https://sre.google/sre-book/service-level-objectives/)
+- [Экспортёр OTLP для .NET: настройка](https://github.com/open-telemetry/opentelemetry-dotnet/blob/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol/README.md)
+- [`dotnet-counters`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-counters) и [`dotnet-dump`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-dump)
+- [Модульное тестирование метрик (`MetricCollector`)](https://learn.microsoft.com/dotnet/core/diagnostics/metrics-instrumentation#test-custom-metrics)
+- [W3C Trace Context Level 2: флаги](https://www.w3.org/TR/trace-context-2/#trace-flags)

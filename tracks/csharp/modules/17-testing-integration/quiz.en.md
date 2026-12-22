@@ -7,8 +7,8 @@ doc: quiz
 slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-isolation, sqlite, test-server]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Quiz: Integration tests
@@ -31,7 +31,7 @@ updated: 2026-11-22
 
 </details>
 
-## 2. 🟢 Why does an API project need `public partial class Program { }`?
+## 2. 🟢 Why did an API project on .NET 8–9 need `public partial class Program { }`?
 
 - A) to speed up startup
 - B) so that the test project can see the `Program` class of an application with top-level statements
@@ -40,7 +40,7 @@ updated: 2026-11-22
 
 <details><summary>Answer</summary>
 
-**B.** The generated `Program` is internal; the partial declaration makes it accessible to `WebApplicationFactory<Program>`.
+**B.** The generated `Program` is internal; the partial declaration makes it accessible to `WebApplicationFactory<Program>`. Since .NET 10 a Web SDK source generator adds this declaration itself, so in new projects it is not needed (verified on .NET 11).
 → [Basics](basics.en.md#webapplicationfactory)
 
 </details>

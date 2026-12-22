@@ -8,8 +8,8 @@ slug: 09-delegates-events-lambdas
 part: 1
 tags: [delegate-internals, multicast-delegate, display-class, lambda-caching, event-accessors, function-pointers, closures, delegate-equality, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Делегаты, события, лямбды: экспертная теория
@@ -57,7 +57,7 @@ updated: 2026-11-22
 | метод `remove_Changed` | отписка: `-=` |
 | событие `Changed` | метаданные, связывающие `add`/`remove` |
 
-Снаружи видны только `add` и `remove`, поэтому присвоить или вызвать событие нельзя (CS0070). Внутри класса имя `Changed` указывает на поле, поэтому `Changed?.Invoke(...)` работает. Аксессоры событий-полей генерируются потокобезопасными (по спецификации: обновление поля — циклом сравнения и обмена). Если написать `add`/`remove` вручную, потокобезопасность — на вас.
+Снаружи видны только `add` и `remove`, поэтому присвоить или вызвать событие нельзя (CS0070). Внутри класса имя `Changed` указывает на поле, поэтому `Changed?.Invoke(...)` работает. Аксессоры событий-полей генерируются потокобезопасными (проверено по IL: поле обновляется циклом сравнения и обмена, `Interlocked.CompareExchange`). Если написать `add`/`remove` вручную, потокобезопасность — на вас.
 
 ### Указатели на функции
 
@@ -73,7 +73,7 @@ updated: 2026-11-22
 
 ## Справочник
 
-> ⚠️ Проверить: версии языка в таблице форм лямбд и версия, с которой кешируются группы методов статических методов (C# 11), указаны по памяти, а не по официальной документации; сами формы работают на C# 15 (проверено запуском). Утверждение о потокобезопасных аксессорах событий-полей основано на спецификации языка, запуском не проверено.
+Версии в таблице форм лямбд проверены компиляцией с `LangVersion` на версию ниже (ошибка) и с указанной (без ошибки). Кеширование групп статических методов проверено так же: с `LangVersion=10` каждое преобразование выделяло 56 байт и давало новый объект, с `11` — 0 байт и тот же объект. Потокобезопасность аксессоров событий-полей проверена по IL метода `add_Changed`: он вызывает `Delegate.Combine` и `Interlocked.CompareExchange` в цикле.
 
 ### Стандартные типы делегатов
 
@@ -101,7 +101,7 @@ updated: 2026-11-22
 | явный возвращаемый тип | `int (int x) => x` | C# 10 |
 | атрибуты на лямбде | `[Obsolete] (int x) => x` | C# 10 |
 | параметры по умолчанию и `params` | `(int x, int y = 10) => x + y` | C# 12 |
-| группа методов | `Func<int,int> f = Twice;` | C# 1 |
+| группа методов | `Func<int,int> f = Twice;` | C# 2 (в C# 1 только `new D(Twice)`) |
 
 ### Что захватывает замыкание
 
@@ -138,9 +138,31 @@ updated: 2026-11-22
 
 `combined -= l2` (лямбда с тем же текстом) оставила обработчик: вывод всё равно `lam`.
 
+```csharp
+Action la = () => Console.WriteLine("lam");
+Action combined = la;
+combined -= () => Console.WriteLine("lam");   // another delegate: nothing is removed
+combined();
+```
+
+```text
+lam
+```
+
 ### Копия делегата не видит изменений
 
 `Action copy = orig; orig += …; copy();` вызвал только исходный метод: `+=` создаёт новый делегат.
+
+```csharp
+Action orig = () => Console.Write("o ");
+Action copy = orig;
+orig += () => Console.Write("added ");
+copy();
+```
+
+```text
+o
+```
 
 ### Замыкание удерживает лишнее
 
@@ -169,6 +191,16 @@ updated: 2026-11-22
 ### Два одинаковых лямбда-выражения не равны
 
 `(Func<int>)(() => 1) == (Func<int>)(() => 1)` — `False`: разные методы.
+
+## Чек-лист code review
+
+- Подписка без отписки у объекта, который живёт меньше издателя: утечка памяти через событие.
+- Отписка новой лямбдой (`-= () => …`): ничего не удаляется; храните делегат в поле или возвращайте `IDisposable`.
+- Вызов события без `?.Invoke` или через поле, прочитанное дважды (`if (E != null) E(…)`): гонка с отпиской.
+- Многоадресный `Func<T>`, результат которого используется: возвращается только значение последнего обработчика.
+- Лямбда на горячем пути, которая захватывает переменные или `this`, или группа метода экземпляра, созданная в цикле: выделение памяти на каждый вызов; лямбды `static` показывают намерение.
+- Лямбды `async void`, переданные как `Action`: вызывающий код не может поймать их исключения.
+- Публичное поле-делегат вместо `event`: внешний код может его перезаписать или вызвать.
 
 ## Компромиссы и альтернативы
 
@@ -346,7 +378,7 @@ foreach (var f in fs) Console.Write(f() + " ");
 - [Делегаты](https://learn.microsoft.com/dotnet/csharp/programming-guide/delegates/)
 - [События](https://learn.microsoft.com/dotnet/csharp/programming-guide/events/)
 - [Лямбда-выражения](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions)
-- [Спецификация: анонимные функции и замыкания](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1214-anonymous-function-expressions)
+- [Спецификация: анонимные функции и замыкания](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1222-anonymous-function-expressions)
 - [Указатели на функции](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-9.0/function-pointers)
 - [MulticastDelegate](https://learn.microsoft.com/dotnet/api/system.multicastdelegate)
 - [Delegate](https://learn.microsoft.com/dotnet/api/system.delegate)

@@ -8,8 +8,8 @@ slug: 12a-span-and-memory
 part: 2
 tags: [span, memory, readonly-span, stackalloc, ref-struct, slicing, zero-allocation]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Span и Memory: базовая теория

@@ -8,8 +8,8 @@ slug: 06-collections-and-generics
 part: 1
 tags: [list-internals, dictionary-internals, hash-table, generics-runtime, reification, variance, collection-expressions, complexity, comparers, interview-questions]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Collections and generics: expert
@@ -89,6 +89,16 @@ Unlike Java, .NET **reifies** generics: the information about type parameters is
 
 The rules: `out` — the parameter only in result positions; `in` — only in argument positions; variance works only between **reference** types and only on interfaces and delegates.
 
+### Constraints by language version
+
+| Constraint | Since | Rule |
+|---|---|---|
+| `class`, `struct`, `new()`, base class, interface, another type parameter | C# 2 | `class`/`struct` first, `new()` last; `struct` already implies `new()` |
+| `unmanaged`, `System.Enum`, `System.Delegate` as a base class | C# 7.3 | `unmanaged` implies `struct` |
+| `notnull`, `class?` | C# 8 | only affect nullable warnings |
+| `default` | C# 9 | only in overrides and explicit implementations, to allow `T?` without `class`/`struct` |
+| `allows ref struct` | C# 13 | an anti-constraint: the type argument may be a `ref struct`; it comes last |
+
 ### Classes and interfaces for comparison
 
 | Need | Implement |
@@ -149,7 +159,85 @@ Two runs gave `1199515494` and `373536423` for `"abc"`. Never write a string's `
 
 ### Sort stability
 
-`OrderBy` preserved the order of equal keys (`c,b,a` for `("b",1),("a",1),("c",0)`). `List.Sort` and `Array.Sort` do not guarantee this.
+`OrderBy` preserved the order of equal keys (`c,b,a` for `("b",1),("a",1),("c",0)`). `List.Sort` and `Array.Sort` do not guarantee this: on 20 elements with two keys `List.Sort` mixed up the order of the even ids, `OrderBy` did not.
+
+```csharp
+var items = Enumerable.Range(0, 20).Select(i => (Key: i % 2, Id: i)).ToList();
+var sorted = items.ToList();
+sorted.Sort((a, b) => a.Key.CompareTo(b.Key));
+Console.WriteLine(string.Join(",", sorted.Where(x => x.Key == 0).Select(x => x.Id)));
+Console.WriteLine(string.Join(",", items.OrderBy(x => x.Key).Where(x => x.Key == 0).Select(x => x.Id)));
+```
+
+```text
+0,2,16,4,6,14,8,18,10,12
+0,2,4,6,8,10,12,14,16,18
+```
+
+### A key mutated after insertion
+
+If a key's hash depends on a mutable field, after the change the element stays in the old bucket: `Contains` no longer finds it, although a linear search does.
+
+```csharp
+var p = new Point { X = 1 };
+var set = new HashSet<Point> { p };
+p.X = 2;
+Console.WriteLine($"{set.Contains(p)} {set.Count} {set.Any(q => q.Equals(p))}");
+
+class Point
+{
+    public int X;
+    public override bool Equals(object? o) => o is Point q && q.X == X;
+    public override int GetHashCode() => X;
+}
+```
+
+```text
+False 1 True
+```
+
+### `ToDictionary` loses the comparer
+
+A copy made with `ToDictionary` uses the default comparer, so a case-insensitive dictionary becomes case-sensitive. Pass the comparer explicitly.
+
+```csharp
+var ci = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase) { ["A"] = 1 };
+var copy = ci.ToDictionary(kv => kv.Key, kv => kv.Value);
+var copy2 = new Dictionary<string, int>(ci, ci.Comparer);
+Console.WriteLine($"{ci.ContainsKey("a")} {copy.ContainsKey("a")} {copy2.ContainsKey("a")}");
+```
+
+```text
+True False True
+```
+
+### `default(ImmutableArray<T>)`
+
+`ImmutableArray<T>` is a struct over an array; its `default` value holds `null`, and almost any member throws.
+
+```csharp
+using System.Collections.Immutable;
+
+ImmutableArray<int> arr = default;
+Console.WriteLine(arr.IsDefault);
+try { Console.WriteLine(arr.Length); }
+catch (Exception e) { Console.WriteLine(e.GetType().Name); }
+```
+
+```text
+True
+NullReferenceException
+```
+
+## Code review checklist
+
+- A collection modified during `foreach` (including through methods the loop calls): use `RemoveAll`, a copy or deferred changes.
+- `List.Contains`, `IndexOf` or `First` inside a loop over another collection: quadratic algorithm, a `HashSet` or `Dictionary` is needed.
+- A dictionary or set key with a mutable hash, or a key type without `Equals`/`GetHashCode`/`IEquatable<T>`.
+- `dict[key]` where the key may be missing: `TryGetValue` or `GetValueOrDefault`; `ContainsKey` + indexer is a double lookup.
+- String keys without an explicit `StringComparer`, and copies (`ToDictionary`, `new HashSet<T>(source)`) that drop the source comparer.
+- A public property returns the internal mutable `List<T>` or an `IReadOnlyList<T>` that can be cast back.
+- Code that depends on `Dictionary`/`HashSet` order or on `List.Sort` stability.
 
 ## Trade-offs and alternatives
 
@@ -338,3 +426,5 @@ The compiler chooses the method by the target type: an array, `List<T>`, `Span<T
 - [Frozen collections](https://learn.microsoft.com/dotnet/api/system.collections.frozen)
 - [CollectionsMarshal](https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.collectionsmarshal)
 - [`List<T>.Sort`: remarks](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.sort)
+- [Constraints on type parameters](https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters)
+- [`ImmutableArray<T>`](https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1)

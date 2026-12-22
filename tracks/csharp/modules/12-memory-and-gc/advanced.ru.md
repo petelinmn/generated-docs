@@ -8,8 +8,8 @@ slug: 12-memory-and-gc
 part: 2
 tags: [idisposable, dispose-pattern, iasyncdisposable, finalizer, safehandle, memory-leak, weak-reference, conditional-weak-table, allocations, server-gc]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-21
+status: verified
+updated: 2026-12-22
 ---
 
 # Память и GC: продвинутая теория

@@ -8,8 +8,8 @@ slug: 13a-di-options-configuration-catalog
 part: 2
 tags: [dependency-injection, service-provider, call-site, options-factory, configuration-providers, change-token, source-generator, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.1"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-22
 ---
 
 # Справочник DI, Options и Configuration: экспертная теория
@@ -40,7 +40,7 @@ flowchart LR
 
 `CallSite` — план создания: конструктор и планы его параметров, фабрика, константа или перечисление. Он строится один раз на сервис и кешируется. Проверено отражением: после первого разрешения в кеше лежит обходчик плана, после второго — заменяется на скомпилированный метод. Поэтому первое разрешение заметно дороже последующих.
 
-> ⚠️ Проверить: порог «компиляция после второго разрешения» и выбор между `ILEmit` и expression trees взяты из исходного кода runtime и могут меняться между версиями. Для Native AOT, где генерация кода недоступна, используется другой движок.
+На .NET 11 делегат в кэше осмотрен после каждого разрешения: после первого это замыкание `RealizeService` (план обходится рефлексией), после второго — метод, собранный `ILEmitResolverBuilder` (его цель — `ILEmitResolverBuilderRuntimeContext`), и дальше он не меняется. Порог — деталь реализации и может меняться между версиями; там, где динамическая генерация кода недоступна (Native AOT), шаг с IL невозможен.
 
 Зависимости проверяются, когда строится план: цикл `A → B → A` даёт ошибку при первом разрешении, а `ValidateOnBuild` строит все планы заранее. Фабрики `sp => …` проверить нельзя: проверено, что `ValidateOnBuild` пропускает регистрацию с фабрикой, внутри которой сервиса не хватает.
 
@@ -152,7 +152,7 @@ public static (int AfterSet, int AfterReload) IndexerDoesNotNotify()
 
 Файлы JSON — `optional: true` и `reloadOnChange: true`.
 
-> ⚠️ Проверить: в пробном запуске `UserSecretsId` не было задано, поэтому позиция user secrets взята из документации.
+Проверено с заданным `UserSecretsId`: `secrets.json` (`optional: true`, `reloadOnChange: true`) идёт сразу после файлов `<приложение>.settings.*` и перед переменными окружения без префикса.
 
 ### Генераторы кода
 

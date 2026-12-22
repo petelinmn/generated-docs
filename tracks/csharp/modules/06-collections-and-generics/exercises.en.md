@@ -7,8 +7,8 @@ doc: exercises
 slug: 06-collections-and-generics
 part: 1
 tags: [dictionary, hashset, list, generics, constraints, lru-cache]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Collections and generics

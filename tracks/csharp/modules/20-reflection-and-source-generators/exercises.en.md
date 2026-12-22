@@ -7,8 +7,8 @@ doc: exercises
 slug: 20-reflection-and-source-generators
 part: 3
 tags: [reflection, attributes, expression-trees, plugins, source-generators]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Exercises: Reflection and source generators
@@ -137,7 +137,7 @@ public static class Mapper
 }
 ```
 
-Verified: both methods copied `Name` and `Age`; allocations — `64 B` and `0 B`. In Native AOT `Compile()` is unavailable — a generator is needed there.
+Verified: both methods copied `Name` and `Age`; allocations — `64 B` and `0 B`. In Native AOT `Compile()` only interprets the tree (slowly) — a generator is needed there.
 
 </details>
 

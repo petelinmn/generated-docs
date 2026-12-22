@@ -8,8 +8,8 @@ slug: 20-reflection-and-source-generators
 part: 3
 tags: [reflection, attributes, expression-trees, source-generators, metadata, activator]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Рефлексия и генераторы кода: базовая теория

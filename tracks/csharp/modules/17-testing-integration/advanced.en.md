@@ -7,9 +7,9 @@ doc: advanced
 slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-isolation, testcontainers, sqlite, test-configuration]
-versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: draft
-updated: 2026-11-22
+versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0; Testcontainers.PostgreSql 4.17.0"
+status: verified
+updated: 2026-12-22
 ---
 
 # Integration tests: advanced
@@ -82,7 +82,27 @@ This is how you turn flags on, change connection strings, disable background ser
 
 The verified tests use in-memory SQLite: real SQL and constraints, fast, no external dependencies. The connection must stay open as long as the database lives — so the factory holds it.
 
-> ⚠️ Verify: **Testcontainers** starts a real DBMS (for example PostgreSQL) in a Docker container for the duration of the tests; in the environment where this material was prepared the Docker daemon was unavailable, so this method was not run. The scheme: a fixture with `IAsyncLifetime` starts the container (`PostgreSqlBuilder().Build()` → `StartAsync()`), passes the connection string to the factory through `ConfigureTestServices`, and stops the container in `DisposeAsync`. Container tests are marked and skipped if Docker is unavailable. Details are in the "Testcontainers" material (not created yet).
+**Testcontainers** starts a real DBMS (for example PostgreSQL) in a Docker container for the duration of the tests. The factory itself implements `IAsyncLifetime`: xUnit starts the container before the first test of the class, the connection string goes into `ConfigureTestServices`, and the container is stopped in `DisposeAsync`:
+
+```csharp
+public sealed class PgFactory : WebApplicationFactory<Program>, IAsyncLifetime
+{
+    private readonly PostgreSqlContainer _pg = new PostgreSqlBuilder("postgres:17-alpine").Build();
+
+    public async ValueTask InitializeAsync() => await _pg.StartAsync();
+    public new async ValueTask DisposeAsync() { await base.DisposeAsync(); await _pg.DisposeAsync(); }
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
+        builder.ConfigureTestServices(s =>
+        {
+            s.RemoveAll<DbContextOptions<AppDb>>();
+            s.RemoveAll<IDbContextOptionsConfiguration<AppDb>>();   // otherwise both SQLite and Npgsql are registered
+            s.AddDbContext<AppDb>(o => o.UseNpgsql(_pg.GetConnectionString()));
+        });
+}
+```
+
+Verified with Testcontainers.PostgreSql 4.17.0 and Docker 29: a `POST` and a `GET` went through PostgreSQL (`ProviderName` contains `Npgsql`), the test took about 18 s with the first image download. Container tests are marked and skipped if Docker is unavailable. Details: [Testcontainers](../../libraries/testcontainers/overview.en.md).
 
 ## What to check with integration tests
 

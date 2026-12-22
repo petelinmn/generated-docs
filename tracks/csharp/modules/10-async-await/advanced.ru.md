@@ -8,8 +8,8 @@ slug: 10-async-await
 part: 2
 tags: [async-await, configureawait, synchronization-context, deadlock, valuetask, async-streams, cancellation-token, task-whenall]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-22
 ---
 
 # Async/await: продвинутая теория
