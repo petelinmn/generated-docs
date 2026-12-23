@@ -388,3 +388,21 @@ The amount of information and tasks a team can hold and maintain; it limits the 
 <!-- match: platform team, team topologies -->
 
 A team that provides other teams with internal tools and a self-service platform. [More](modules/16-organization/basics.en.md)
+
+## Nanoservices
+
+<!-- match: nanoservices, nanoservice, nano services -->
+
+Services split so finely that overhead and coupling outweigh the benefit. [More](modules/17-antipatterns/basics.en.md)
+
+## Chatty services
+
+<!-- match: chatty, chatty services, chattiness -->
+
+Interaction in which one operation needs many small calls between services. [More](modules/17-antipatterns/basics.en.md)
+
+## Dependency cycle
+
+<!-- match: dependency cycle, circular dependency -->
+
+A situation where services depend on each other in a loop, directly or through a chain; it requires coordinated deployment. [More](modules/17-antipatterns/basics.en.md)
