@@ -52,3 +52,21 @@ A system's architecture mirrors the communication structure of the organization 
 <!-- match: independent deployment, independently deployable, deployed independently -->
 
 The ability to release a new version of one service without touching the others. The main sign of a real microservice. [More](modules/01-what-are-microservices/basics.en.md)
+
+## Bounded context
+
+<!-- match: bounded context, bounded contexts -->
+
+An area inside which terms and the data model have one meaning. A context boundary is a candidate for a service boundary. [More](modules/02-decomposition/basics.en.md)
+
+## Business capability
+
+<!-- match: business capability, business capabilities -->
+
+What a business does to deliver value: "accept an order", "issue an invoice". Systems are cut into services along capabilities. [More](modules/02-decomposition/basics.en.md)
+
+## Change coupling
+
+<!-- match: change coupling, co-change -->
+
+How often two services are changed in the same changes. A high value signals a wrong boundary. [More](modules/02-decomposition/basics.en.md)
