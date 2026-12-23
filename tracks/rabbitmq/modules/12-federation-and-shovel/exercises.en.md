@@ -15,7 +15,7 @@ updated: 2026-12-02
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. You need two independent disposable brokers `rmqa` and `rmqb` on one Docker network with the plugins `rabbitmq_shovel` and `rabbitmq_federation` enabled (a teaching setup, the `guest` account). At the end remove the containers and the network: `docker rm -f rmqa rmqb; docker network rm rmqnet`.
+> Solve on your own; hints and solutions are under spoilers. You need the bench of two independent disposable brokers `rmqa` and `rmqb` from [Preparation](basics.en.md#preparation) (the Shovel and Federation plugins enabled, the `guest` account). The helpers `run`, `depth`, `drain`, `publish` come from `link_utils.py` there. At the end remove the bench: `docker compose -p learn-links down -v`.
 
 ## 1. 🟢 Start two brokers
 
@@ -31,7 +31,7 @@ updated: 2026-12-02
 
 <details><summary>Solution</summary>
 
-See the [basics](basics.en.md#how-the-code-was-verified).
+See the [basics](basics.en.md#preparation).
 
 </details>
 

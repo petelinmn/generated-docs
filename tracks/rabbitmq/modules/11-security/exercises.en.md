@@ -15,7 +15,7 @@ updated: 2026-12-02
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. Work on a disposable broker (`docker exec rabbit …`), the passwords are for teaching. Delete the users and vhosts after the exercises.
+> Solve on your own; hints and solutions are under spoilers. Work on a disposable broker (`docker exec learn-rabbit …`), the passwords are for teaching. Delete the users and vhosts after the exercises.
 
 ## 1. 🟢 A vhost, a user, permissions
 

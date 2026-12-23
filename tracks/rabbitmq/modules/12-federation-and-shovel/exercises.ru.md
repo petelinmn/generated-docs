@@ -15,7 +15,7 @@ updated: 2026-12-02
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решайте сами; подсказки и решения — под спойлерами. Нужны два независимых одноразовых брокера `rmqa` и `rmqb` в одной сети Docker с включёнными плагинами `rabbitmq_shovel` и `rabbitmq_federation` (учебная среда, учётная запись `guest`). В конце удалите контейнеры и сеть: `docker rm -f rmqa rmqb; docker network rm rmqnet`.
+> Решайте сами; подсказки и решения — под спойлерами. Нужен стенд из двух независимых одноразовых брокеров `rmqa` и `rmqb` из [подготовки](basics.ru.md#подготовка) (плагины Shovel и Federation включены, учётная запись `guest`). Помощники `run`, `depth`, `drain`, `publish` — из `link_utils.py` там же. В конце уберите стенд: `docker compose -p learn-links down -v`.
 
 ## 1. 🟢 Поднимите два брокера
 
@@ -31,7 +31,7 @@ updated: 2026-12-02
 
 <details><summary>Решение</summary>
 
-См. [основы](basics.ru.md#как-проверялся-код).
+См. [основы](basics.ru.md#подготовка).
 
 </details>
 
