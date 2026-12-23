@@ -220,3 +220,27 @@ A service quality target (for example 99.9 % successful requests) measured by an
 <!-- match: liveness, readiness, health check, health checks -->
 
 Checks: is the process alive (liveness) and is it ready to accept traffic (readiness). [More](modules/09-observability/basics.en.md)
+
+## Authentication and authorisation
+
+<!-- match: authentication, authorization, authorisation -->
+
+Authentication establishes who is calling; authorisation decides what that subject may do. [More](modules/10-security/basics.en.md)
+
+## JWT
+
+<!-- match: jwt, json web token, access token -->
+
+A signed token with claims about the user; the receiver verifies the signature and does not call the issuing server. [More](modules/10-security/basics.en.md)
+
+## Zero trust
+
+<!-- match: zero trust -->
+
+A security model: a position inside the internal network gives no trust, every call is authenticated and authorised. [More](modules/10-security/basics.en.md)
+
+## mTLS
+
+<!-- match: mtls, mutual tls -->
+
+TLS in which both sides present certificates: services authenticate each other and encrypt traffic. [More](modules/10-security/basics.en.md)
