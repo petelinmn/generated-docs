@@ -48,7 +48,7 @@ public int? StockLevel { get; set; }
 <details><summary>Answer</summary>
 
 **B.** `The entity type 'A' requires a primary key to be defined...` — at the first access to the model. For entities without a key there is `HasNoKey`.
-→ [Basics](basics.en.md#beginner-mistakes)
+→ [Basics](basics.en.md#common-beginner-mistakes)
 
 </details>
 

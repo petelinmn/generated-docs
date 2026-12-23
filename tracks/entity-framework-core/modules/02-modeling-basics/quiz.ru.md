@@ -48,7 +48,7 @@ public int? StockLevel { get; set; }
 <details><summary>Ответ</summary>
 
 **B.** `The entity type 'A' requires a primary key to be defined...` — при первом обращении к модели. Для сущностей без ключа есть `HasNoKey`.
-→ [Базовая теория](basics.ru.md#ошибки-новичка)
+→ [Базовая теория](basics.ru.md#типичные-ошибки-новичков)
 
 </details>
 
