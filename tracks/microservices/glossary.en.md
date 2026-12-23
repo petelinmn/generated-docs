@@ -370,3 +370,21 @@ A store of message schemas that checks their compatibility before publication. [
 <!-- match: deprecation, deprecated -->
 
 The decommissioning procedure: announce, measure usage, remove. [More](modules/15-versioning-and-evolution/basics.en.md)
+
+## Inverse Conway manoeuvre
+
+<!-- match: inverse conway maneuver, inverse conway manoeuvre -->
+
+A technique: design the team structure so as to get the desired architecture. [More](modules/16-organization/basics.en.md)
+
+## Cognitive load
+
+<!-- match: cognitive load -->
+
+The amount of information and tasks a team can hold and maintain; it limits the number of a team's services. [More](modules/16-organization/basics.en.md)
+
+## Platform team
+
+<!-- match: platform team, team topologies -->
+
+A team that provides other teams with internal tools and a self-service platform. [More](modules/16-organization/basics.en.md)
