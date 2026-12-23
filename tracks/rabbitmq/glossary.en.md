@@ -8,7 +8,7 @@ slug: rabbitmq
 tags: [rabbitmq, glossary]
 versions: "RabbitMQ 4.4; AMQP 0-9-1; Python pika"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-23
 ---
 
 # Glossary: RabbitMQ
@@ -214,3 +214,27 @@ A delivery guarantee: at least once (duplicates possible), at most once (loss po
 <!-- match: =TLS -->
 
 Encryption of client connections and of node-to-node traffic. [More](modules/11-security/basics.en.md)
+
+## Topic exchange
+
+<!-- match: topic exchange -->
+
+An exchange that routes by a pattern of the routing key (`*` is one word, `#` is any number of words). [More](modules/02-exchanges-and-routing/basics.en.md)
+
+## Direct exchange
+
+<!-- match: direct exchange -->
+
+An exchange that delivers a message to queues whose binding key equals the routing key exactly. [More](modules/02-exchanges-and-routing/basics.en.md)
+
+## Fanout exchange
+
+<!-- match: fanout exchange -->
+
+An exchange that copies every message to all bound queues, ignoring the routing key. [More](modules/02-exchanges-and-routing/basics.en.md)
+
+## Work queue
+
+<!-- match: work queue, competing consumers -->
+
+A pattern where several consumers take tasks from one queue, so the work is shared between them. [More](modules/04-messaging-patterns/basics.en.md)

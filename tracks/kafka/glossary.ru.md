@@ -8,7 +8,7 @@ slug: kafka
 tags: [kafka, glossary]
 versions: "Apache Kafka 4.3; Python confluent-kafka 2.16"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-23
 ---
 
 # Словарь терминов: Apache Kafka
@@ -245,3 +245,27 @@ updated: 2026-12-09
 <!-- match: outbox -->
 
 Событие пишут в таблицу вместе с данными в одной транзакции, а в Kafka отправляет отдельный процесс. [Подробнее](recipes/outbox/basics.ru.md)
+
+## Фактор репликации
+
+<!-- match: replication factor, фактор репликации -->
+
+Число копий каждой партиции, хранимых на разных брокерах. [Подробнее](modules/07-replication-and-availability/basics.ru.md)
+
+## Пакетирование (linger.ms)
+
+<!-- match: linger.ms, пакетирование, батчинг -->
+
+Производитель собирает записи в пакеты; `linger.ms` — сколько ждать заполнения пакета: задержка обменивается на пропускную способность. [Подробнее](modules/02-producers/basics.ru.md)
+
+## Партиционер
+
+<!-- match: partitioner, партиционер -->
+
+Логика выбора партиции для записи; по умолчанию — по хешу ключа. [Подробнее](modules/02-producers/basics.ru.md)
+
+## Kafka Streams
+
+<!-- match: Kafka Streams -->
+
+Java-библиотека для обработки топиков как потоков внутри обычного приложения, с хранилищами состояния и окнами. [Подробнее](modules/12-stream-processing/basics.ru.md)

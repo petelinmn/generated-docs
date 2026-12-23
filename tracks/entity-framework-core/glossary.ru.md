@@ -8,7 +8,7 @@ slug: entity-framework-core
 tags: [ef-core, orm, glossary]
 versions: "EF Core 11.0, .NET 11"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 
 # Словарь терминов: Entity Framework Core
@@ -418,3 +418,27 @@ updated: 2026-12-15
 <!-- match: идемпотентный скрипт, идемпотентного скрипта, идемпотентные скрипты, idempotent script -->
 
 SQL-скрипт миграций, который сам проверяет по `__EFMigrationsHistory`, что уже применено, и безопасен при повторном запуске. [Подробнее](modules/18-migrations-in-production/basics.ru.md)
+
+## Теневое свойство
+
+<!-- match: shadow property, теневое свойство -->
+
+Столбец, известный EF Core, но не объявленный свойством класса; доступ через `Entry(...).Property(...)` и `EF.Property`. [Подробнее](modules/11-advanced-modeling/basics.ru.md)
+
+## Резервное поле
+
+<!-- match: backing field, резервное поле -->
+
+Закрытое поле, которое EF Core читает и пишет вместо свойства: агрегат может отдавать наружу только чтение. [Подробнее](modules/17-patterns-and-architecture/basics.ru.md)
+
+## Журнал аудита
+
+<!-- match: audit log, журнал аудита -->
+
+Таблица, где записано, кто, что и когда изменил; пишется тем же сохранением, что и описываемые данные. [Подробнее](modules/16-interceptors-and-auditing/basics.ru.md)
+
+## Объект-значение
+
+<!-- match: value object, объект-значение -->
+
+Объект без собственной идентичности, равный по содержимому (адрес); отображается как владеемый тип. [Подробнее](modules/11-advanced-modeling/basics.ru.md)

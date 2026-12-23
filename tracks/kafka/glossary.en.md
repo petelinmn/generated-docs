@@ -8,7 +8,7 @@ slug: kafka
 tags: [kafka, glossary]
 versions: "Apache Kafka 4.3; Python confluent-kafka 2.16"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-23
 ---
 
 # Glossary: Apache Kafka
@@ -245,3 +245,27 @@ A topic for messages that could not be processed. [More](recipes/consumer-with-r
 <!-- match: outbox -->
 
 An event is written to a table in the same transaction as the data, and a separate process sends it to Kafka. [More](recipes/outbox/basics.en.md)
+
+## Replication factor
+
+<!-- match: replication factor -->
+
+The number of copies of each partition kept on different brokers. [More](modules/07-replication-and-availability/basics.en.md)
+
+## Batching (linger.ms)
+
+<!-- match: linger.ms, batching -->
+
+A producer groups records into batches; `linger.ms` is how long it waits to fill a batch, trading latency for throughput. [More](modules/02-producers/basics.en.md)
+
+## Partitioner
+
+<!-- match: partitioner -->
+
+The logic that picks the partition for a record, by default from the hash of its key. [More](modules/02-producers/basics.en.md)
+
+## Kafka Streams
+
+<!-- match: Kafka Streams -->
+
+A Java library for processing topics as streams inside an ordinary application, with state stores and windows. [More](modules/12-stream-processing/basics.en.md)

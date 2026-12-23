@@ -8,7 +8,7 @@ slug: system-design
 tags: [system-design, glossary]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-23
 ---
 
 # Glossary: Architecture and system design
@@ -244,3 +244,33 @@ Every request is verified regardless of which network it came from. [More](modul
 <!-- match: multi-region, active-active, active-passive, =RPO, =RTO -->
 
 Running in several regions; RPO is tolerable data loss, RTO tolerable recovery time. [More](modules/16-multi-region-and-dr/basics.en.md)
+
+## Rate limiting
+
+<!-- match: rate limit, rate limiting -->
+
+Capping how many requests a client may send per time unit, to protect a service from overload and abuse. [More](modules/09-reliability-patterns/basics.en.md)
+
+## Cache stampede
+
+<!-- match: cache stampede, thundering herd -->
+
+Many requests miss the cache at once after an entry expires and all hit the database together. [More](modules/03-caching/basics.en.md)
+
+## Write-ahead log (WAL)
+
+<!-- match: write-ahead log, WAL -->
+
+A log to which a change is written before the data files, so a crash can be recovered from. [More](modules/04-data-storage/basics.en.md)
+
+## Two-phase commit
+
+<!-- match: two-phase commit, 2PC -->
+
+A protocol where a coordinator asks all participants to prepare and then commits only if all agreed. [More](modules/10-distributed-transactions/basics.en.md)
+
+## Idempotency key
+
+<!-- match: idempotency key -->
+
+A unique id sent with a request so the server can recognize a repeat and not apply the operation twice. [More](modules/05-api-design/basics.en.md)

@@ -8,7 +8,7 @@ slug: rabbitmq
 tags: [rabbitmq, glossary]
 versions: "RabbitMQ 4.4; AMQP 0-9-1; Python pika"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-23
 ---
 
 # Словарь терминов: RabbitMQ
@@ -214,3 +214,27 @@ updated: 2026-12-09
 <!-- match: =TLS -->
 
 Шифрование соединений клиентов и узлов между собой. [Подробнее](modules/11-security/basics.ru.md)
+
+## Обмен topic
+
+<!-- match: topic exchange, обмен topic -->
+
+Обменник, который маршрутизирует по шаблону ключа маршрутизации (`*` — одно слово, `#` — любое число слов). [Подробнее](modules/02-exchanges-and-routing/basics.ru.md)
+
+## Обмен direct
+
+<!-- match: direct exchange, обмен direct -->
+
+Обменник, который доставляет сообщение в очереди, ключ привязки которых точно равен ключу маршрутизации. [Подробнее](modules/02-exchanges-and-routing/basics.ru.md)
+
+## Обмен fanout
+
+<!-- match: fanout exchange, обмен fanout -->
+
+Обменник, который копирует каждое сообщение во все привязанные очереди, не глядя на ключ маршрутизации. [Подробнее](modules/02-exchanges-and-routing/basics.ru.md)
+
+## Рабочая очередь
+
+<!-- match: work queue, рабочая очередь, конкурирующие потребители -->
+
+Шаблон, где несколько потребителей берут задачи из одной очереди, и работа делится между ними. [Подробнее](modules/04-messaging-patterns/basics.ru.md)

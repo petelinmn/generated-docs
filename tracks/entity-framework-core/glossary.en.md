@@ -8,7 +8,7 @@ slug: entity-framework-core
 tags: [ef-core, orm, glossary]
 versions: "EF Core 11.0, .NET 11"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 
 # Glossary: Entity Framework Core
@@ -418,3 +418,27 @@ An executable built with `dotnet ef migrations bundle`: it applies the migration
 <!-- match: idempotent script, idempotent scripts -->
 
 An SQL migration script that checks `__EFMigrationsHistory` for what is already applied and is safe to run again. [More](modules/18-migrations-in-production/basics.en.md)
+
+## Shadow property
+
+<!-- match: shadow property -->
+
+A column known to EF Core but not declared as a property of the class; accessed through `Entry(...).Property(...)` and `EF.Property`. [More](modules/11-advanced-modeling/basics.en.md)
+
+## Backing field
+
+<!-- match: backing field -->
+
+A private field EF Core reads and writes instead of a property, letting an aggregate expose a read-only view. [More](modules/17-patterns-and-architecture/basics.en.md)
+
+## Audit log
+
+<!-- match: audit log -->
+
+A table recording who changed what and when; written in the same save as the data it describes. [More](modules/16-interceptors-and-auditing/basics.en.md)
+
+## Value object
+
+<!-- match: value object -->
+
+An object without its own identity, equal by content (an address); mapped as an owned type. [More](modules/11-advanced-modeling/basics.en.md)
