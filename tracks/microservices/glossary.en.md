@@ -298,3 +298,27 @@ A condition in code that enables a feature without a new deployment; separates r
 <!-- match: gitops -->
 
 An approach: the desired system state is stored in Git and an operator automatically brings the environment to it. [More](modules/12-deployment/basics.en.md)
+
+## Strangler fig
+
+<!-- match: strangler fig, strangler -->
+
+A migration pattern: a facade routes routes to new services in parts until the old system is empty. [More](modules/13-migration/basics.en.md)
+
+## Anti-corruption layer
+
+<!-- match: anti-corruption layer, acl -->
+
+A translating layer that converts the old model into the new context's clean model and keeps the old concepts out. [More](modules/13-migration/basics.en.md)
+
+## Branch by abstraction
+
+<!-- match: branch by abstraction -->
+
+A technique: hide an implementation behind an interface, add a new one and switch without long-lived branches. [More](modules/13-migration/basics.en.md)
+
+## Shadow mode
+
+<!-- match: shadow mode, shadow traffic -->
+
+The new implementation receives the same requests but its result is only compared with the old one and not returned to the user. [More](modules/13-migration/basics.en.md)
