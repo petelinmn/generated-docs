@@ -148,3 +148,27 @@ Each next attempt waits twice as long; randomness (jitter) keeps clients from re
 <!-- match: fallback, substitute answer -->
 
 A substitute answer when a dependency fails: a cached value, a default or a simplified mode. [More](modules/06-resilience/basics.en.md)
+
+## Saga
+
+<!-- match: saga, sagas -->
+
+A sequence of local transactions in different services; when a step fails, compensating actions are executed. [More](modules/07-sagas-and-consistency/basics.en.md)
+
+## Compensation
+
+<!-- match: compensation, compensations, compensating action, compensating actions -->
+
+A business action that undoes the result of an earlier saga step (refund, cancellation, releasing a reservation). [More](modules/07-sagas-and-consistency/basics.en.md)
+
+## Transactional outbox
+
+<!-- match: transactional outbox, outbox -->
+
+A pattern: the event is written to a table in the same transaction as the data change, and a separate process publishes it to the broker. [More](modules/07-sagas-and-consistency/basics.en.md)
+
+## Orchestration and choreography
+
+<!-- match: orchestration, choreography -->
+
+Two ways to coordinate a saga: a central coordinator or services reacting to each other's events. [More](modules/07-sagas-and-consistency/basics.en.md)
