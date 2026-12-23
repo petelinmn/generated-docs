@@ -24,7 +24,7 @@ updated: 2026-12-01
 
 <details><summary>Solution</summary>
 
-`docker exec rabbit sh -c 'ls /var/lib/rabbitmq/mnesia/rabbit@$(hostname)'` — the directories from the table in [basics](basics.en.md#the-data-directory).
+`docker exec learn-rabbit sh -c 'ls /var/lib/rabbitmq/mnesia/rabbit@$(hostname)'` — the directories from the table in [basics](basics.en.md#the-data-directory).
 
 </details>
 

@@ -286,7 +286,7 @@ channel.queue_delete("bulk")
 <details>
 <summary>3. Что, если после <code>ack</code> брокер сразу перезапустят, а сообщение было transient в durable-очереди?</summary>
 
-Сообщение пропадёт, хотя издатель получил `ack`: подтверждение значит «принято», а на диск transient-сообщение не пишется ([модуль 03](../03-queues-and-delivery/basics.ru.md#durable-и-persistent)). Для сохранности нужны durable-очередь, `delivery_mode=2` и confirms вместе.
+Сообщение пропадёт, хотя издатель получил `ack`: подтверждение значит «принято», а transient-сообщение после перезапуска не восстанавливается ([модуль 03](../03-queues-and-delivery/basics.ru.md#durable-и-persistent)). Для сохранности нужны durable-очередь, `delivery_mode=2` и confirms вместе.
 
 </details>
 

@@ -24,7 +24,7 @@ updated: 2026-12-01
 
 <details><summary>Решение</summary>
 
-`docker exec rabbit sh -c 'ls /var/lib/rabbitmq/mnesia/rabbit@$(hostname)'` — каталоги из таблицы в [основах](basics.ru.md#каталог-данных).
+`docker exec learn-rabbit sh -c 'ls /var/lib/rabbitmq/mnesia/rabbit@$(hostname)'` — каталоги из таблицы в [основах](basics.ru.md#каталог-данных).
 
 </details>
 

@@ -286,7 +286,7 @@ None: no `ack` arrives, the helper returns `timeout` after 5 seconds, and the br
 <details>
 <summary>3. What if the broker is restarted right after the <code>ack</code> and the message was transient in a durable queue?</summary>
 
-The message is lost although the publisher received `ack`: the confirmation means "accepted", and a transient message is not written to disk ([module 03](../03-queues-and-delivery/basics.en.md#durable-and-persistent)). Safety needs a durable queue, `delivery_mode=2` and confirms together.
+The message is lost although the publisher received `ack`: the confirmation means "accepted", and a transient message is not restored after a restart ([module 03](../03-queues-and-delivery/basics.en.md#durable-and-persistent)). Safety needs a durable queue, `delivery_mode=2` and confirms together.
 
 </details>
 
