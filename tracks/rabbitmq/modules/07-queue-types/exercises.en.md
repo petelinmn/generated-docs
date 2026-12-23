@@ -15,7 +15,7 @@ updated: 2026-12-01
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. The solutions were run on a single RabbitMQ 4.4.1 node with pika 1.5.0. Delete the queues you create.
+> Solve on your own; hints and solutions are under spoilers. The solutions ran against a single RabbitMQ 4.4.2 node with pika 1.5.2. The connection comes from [Preparation](basics.en.md#preparation): `from rabbit_utils import channel as ch, connect`. Delete the queues you create.
 
 ## 1. 🟢 Three types
 

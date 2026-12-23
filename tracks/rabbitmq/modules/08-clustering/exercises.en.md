@@ -15,7 +15,7 @@ updated: 2026-12-01
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. You need Docker and the three-node rig from the [basic theory](basics.en.md#how-the-code-was-verified) (a disposable teaching setup; at the end remove the containers and the network: `docker rm -f rmq1 rmq2 rmq3; docker network rm rmqnet`).
+> Solve on your own; hints and solutions are under spoilers. You need Docker and the three-node bench from [Preparation](basics.en.md#preparation) (a disposable teaching setup; at the end remove it: `docker compose -p learn-cluster down -v`). The helpers `publish`, `depth`, `docker` come from `cluster_utils.py` there.
 
 ## 1. 🟢 Build a cluster
 
@@ -31,7 +31,7 @@ On the joining nodes run `rabbitmqctl join_cluster rabbit@rmq1`; all nodes share
 
 <details><summary>Solution</summary>
 
-The commands are in the [basics](basics.en.md#what-a-cluster-is).
+The commands are in the [basics](basics.en.md#what-a-cluster-is-in-practice).
 
 </details>
 
@@ -79,7 +79,7 @@ See the [basics](basics.en.md#a-node-failure).
 
 <details><summary>Hint</summary>
 
-Use the `publish` helper from the [basics](basics.en.md#how-the-code-was-verified).
+Use the `publish` helper from the [basics](basics.en.md#preparation).
 
 </details>
 

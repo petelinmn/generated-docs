@@ -15,7 +15,7 @@ updated: 2026-12-01
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решайте сами; подсказки и решения — под спойлерами. Нужен Docker и трёхузловой стенд из [базовой теории](basics.ru.md#как-проверялся-код) (учебная одноразовая среда; в конце удалите контейнеры и сеть: `docker rm -f rmq1 rmq2 rmq3; docker network rm rmqnet`).
+> Решайте сами; подсказки и решения — под спойлерами. Нужен Docker и трёхузловой стенд из [подготовки](basics.ru.md#подготовка) (одноразовый учебный стенд; в конце уберите его: `docker compose -p learn-cluster down -v`). Помощники `publish`, `depth`, `docker` — из `cluster_utils.py` там же.
 
 ## 1. 🟢 Соберите кластер
 
@@ -31,7 +31,7 @@ updated: 2026-12-01
 
 <details><summary>Решение</summary>
 
-Команды — в [основах](basics.ru.md#что-такое-кластер).
+Команды — в [основах](basics.ru.md#что-такое-кластер-на-деле).
 
 </details>
 
@@ -79,7 +79,7 @@ Publish в `cl` с `delivery_mode=2`; после `docker start rmq1` подож�
 
 <details><summary>Подсказка</summary>
 
-Используйте помощник `publish` из [основ](basics.ru.md#как-проверялся-код).
+Используйте помощник `publish` из [основ](basics.ru.md#подготовка).
 
 </details>
 
