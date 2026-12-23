@@ -244,3 +244,27 @@ A security model: a position inside the internal network gives no trust, every c
 <!-- match: mtls, mutual tls -->
 
 TLS in which both sides present certificates: services authenticate each other and encrypt traffic. [More](modules/10-security/basics.en.md)
+
+## Test pyramid
+
+<!-- match: test pyramid -->
+
+The ratio of tests: many fast unit tests, fewer integration, few end-to-end. [More](modules/11-testing/basics.en.md)
+
+## Contract test
+
+<!-- match: contract test, contract tests, consumer-driven contract -->
+
+A test checking that a provider meets the consumer's expectations described in a contract. [More](modules/11-testing/basics.en.md)
+
+## Test double
+
+<!-- match: test double, stub, mock, fake -->
+
+A replacement of a real dependency in a test: a stub, a fake implementation, a spy. [More](modules/11-testing/basics.en.md)
+
+## Component test
+
+<!-- match: component test, component tests -->
+
+A test of one service as a whole (with real logic) with its external dependencies replaced. [More](modules/11-testing/basics.en.md)
