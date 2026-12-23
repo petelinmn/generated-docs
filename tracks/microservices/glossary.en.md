@@ -172,3 +172,27 @@ A pattern: the event is written to a table in the same transaction as the data c
 <!-- match: orchestration, choreography -->
 
 Two ways to coordinate a saga: a central coordinator or services reacting to each other's events. [More](modules/07-sagas-and-consistency/basics.en.md)
+
+## Event sourcing
+
+<!-- match: event sourcing, event log -->
+
+Storing changes as an immutable sequence of events; the current state is obtained by folding them. [More](modules/08-event-driven/basics.en.md)
+
+## CQRS
+
+<!-- match: cqrs, command query responsibility segregation -->
+
+A pattern: separate models for writes (commands) and reads (queries); the read side is usually built by projections. [More](modules/08-event-driven/basics.en.md)
+
+## Projection
+
+<!-- match: projection, projections, read model -->
+
+A view of data for reads built from an event stream; it can be deleted and rebuilt. [More](modules/08-event-driven/basics.en.md)
+
+## Upcasting
+
+<!-- match: upcasting, upcaster -->
+
+Converting an old event to the current schema version on read. [More](modules/08-event-driven/basics.en.md)
