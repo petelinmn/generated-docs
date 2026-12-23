@@ -106,3 +106,21 @@ A read pattern: a separate component assembles an answer by calling several serv
 <!-- match: eventual consistency -->
 
 Copies of data may temporarily diverge but converge to one value when no new changes arrive. [More](modules/04-data-management/basics.en.md)
+
+## API gateway
+
+<!-- match: api gateway, gateway -->
+
+A single entry point for clients: it routes requests to services and performs shared checks. [More](modules/05-gateway-and-discovery/basics.en.md)
+
+## BFF
+
+<!-- match: bff, backend for frontend -->
+
+A gateway for a specific kind of client (web, mobile app) that assembles and trims data for its screens. [More](modules/05-gateway-and-discovery/basics.en.md)
+
+## Service discovery
+
+<!-- match: service discovery, service registry -->
+
+The mechanism by which clients find the addresses of live instances of a service while they come and go. [More](modules/05-gateway-and-discovery/basics.en.md)
