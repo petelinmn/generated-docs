@@ -181,7 +181,7 @@ Speed: the write is replicated and confirmed by a majority (19.6k against 24.5k 
 
 Measure in the target environment, with real message sizes and load, repeating the runs; one run on a laptop proves nothing.
 
-→ [Basics](basics.en.md#how-the-code-was-verified)
+→ [Basics](basics.en.md#preparation)
 
 </details>
 
