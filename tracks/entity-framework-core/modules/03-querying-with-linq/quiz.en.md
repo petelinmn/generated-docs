@@ -83,7 +83,7 @@ A variable from the closure is read at every execution of the query. At `10` fiv
 <details><summary>Answer</summary>
 
 **A, C.** B is wrong: `ToList()` loads the whole table (6 rows to keep 4 in the example). D is wrong: without sorting the "first" row is undefined.
-→ [Basics](basics.en.md#beginner-mistakes)
+→ [Basics](basics.en.md#common-beginner-mistakes)
 
 </details>
 
