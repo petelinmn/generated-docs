@@ -23,6 +23,14 @@ public sealed class MessagesDb : IDisposable
         command.ExecuteNonQuery();
     }
 
+    // Runs a query that returns one number, such as COUNT(*).
+    public long Scalar(string sql)
+    {
+        using SqliteCommand command = _connection.CreateCommand();
+        command.CommandText = sql;
+        return (long)command.ExecuteScalar()!;
+    }
+
     // The wording of the plan may change between SQLite releases: for humans, not for program logic.
     public string Plan(string query)
     {
