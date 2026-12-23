@@ -177,3 +177,34 @@ public class DrainingTests
         await Assert.ThrowsAsync<HttpRequestException>(() => request);
     }
 }
+
+public class SessionsTests
+{
+    [Fact]
+    public void Local_sessions_are_lost_when_the_next_request_hits_another_instance()
+    {
+        var rr = new RoundRobin(["a", "b"]);
+        var instances = new Dictionary<string, AppInstance>
+        {
+            ["a"] = new("a", new LocalSessions()),
+            ["b"] = new("b", new LocalSessions()),
+        };
+
+        instances[rr.Pick()].Login("s1", "anna");
+        string answer = instances[rr.Pick()].Profile("s1");
+
+        Assert.Equal("b: please log in", answer);
+    }
+
+    [Fact]
+    public void A_shared_store_makes_any_instance_able_to_answer()
+    {
+        var shared = new LocalSessions(); // stands in for a database or a distributed cache
+        var a = new AppInstance("a", shared);
+        var b = new AppInstance("b", shared);
+
+        a.Login("s1", "anna");
+
+        Assert.Equal("b: hello, anna", b.Profile("s1"));
+    }
+}
