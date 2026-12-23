@@ -346,3 +346,27 @@ TLS, в котором обе стороны предъявляют сертиф
 <!-- match: ambassador, амбассадор -->
 
 Прокси рядом с клиентом, обслуживающий его исходящие вызовы к внешним сервисам. [Подробнее](modules/14-sidecar-and-service-mesh/basics.ru.md)
+
+## Tolerant reader
+
+<!-- match: tolerant reader, толерантный читатель -->
+
+Подход потребителя: читать только нужные поля и игнорировать неизвестные, чтобы добавление полей не ломало его. [Подробнее](modules/15-versioning-and-evolution/basics.ru.md)
+
+## Совместимость схем
+
+<!-- match: совместимость схем, backward compatibility, forward compatibility, обратная совместимость -->
+
+Свойство новой схемы читать старые данные (обратная) или быть прочитанной старым кодом (прямая). [Подробнее](modules/15-versioning-and-evolution/basics.ru.md)
+
+## Реестр схем
+
+<!-- match: реестр схем, schema registry -->
+
+Хранилище схем сообщений, проверяющее их совместимость до публикации. [Подробнее](modules/15-versioning-and-evolution/basics.ru.md)
+
+## Устаревание
+
+<!-- match: устаревание, deprecation, deprecated -->
+
+Процедура вывода из эксплуатации: объявление, измерение использования, удаление. [Подробнее](modules/15-versioning-and-evolution/basics.ru.md)

@@ -346,3 +346,27 @@ The data plane is the proxies through which traffic flows; the control plane han
 <!-- match: ambassador -->
 
 A proxy beside a client that serves its outgoing calls to external services. [More](modules/14-sidecar-and-service-mesh/basics.en.md)
+
+## Tolerant reader
+
+<!-- match: tolerant reader -->
+
+A consumer approach: read only the needed fields and ignore unknown ones so that added fields do not break it. [More](modules/15-versioning-and-evolution/basics.en.md)
+
+## Schema compatibility
+
+<!-- match: schema compatibility, backward compatibility, forward compatibility -->
+
+The property of a new schema to read old data (backward) or to be read by old code (forward). [More](modules/15-versioning-and-evolution/basics.en.md)
+
+## Schema registry
+
+<!-- match: schema registry -->
+
+A store of message schemas that checks their compatibility before publication. [More](modules/15-versioning-and-evolution/basics.en.md)
+
+## Deprecation
+
+<!-- match: deprecation, deprecated -->
+
+The decommissioning procedure: announce, measure usage, remove. [More](modules/15-versioning-and-evolution/basics.en.md)
