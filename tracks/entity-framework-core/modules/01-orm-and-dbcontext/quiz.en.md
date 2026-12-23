@@ -31,7 +31,7 @@ context.Customers.Add(new Customer { Name = "Ada" });
 <details><summary>Answer</summary>
 
 **B.** `Add` changes only the tracking state. The `INSERT` is sent at `SaveChanges()`. A is wrong: EF Core accumulates changes and sends them as a batch. C is wrong: the database generates the key itself. D is wrong: an exception is possible only at `SaveChanges`.
-→ [Basics](basics.en.md#creating-the-database-and-writing-data)
+→ [Basics](basics.en.md#the-first-dbcontext)
 
 </details>
 
@@ -52,7 +52,7 @@ public class Ctx(DbContextOptions<Ctx> o) : DbContext(o)
 <details><summary>Answer</summary>
 
 **C.** For a type with a `DbSet` the convention takes the table name from the property. Without a `DbSet` it would be the class name (`Item`). Checked by running: the error in it reads `no such table: Clients`.
-→ [Basics](basics.en.md#beginner-mistakes)
+→ [Basics](basics.en.md#common-beginner-mistakes)
 
 </details>
 
@@ -66,7 +66,7 @@ public class Ctx(DbContextOptions<Ctx> o) : DbContext(o)
 <details><summary>Answer</summary>
 
 **B.** The method is called on an `IQueryable` and returns the SQL text (and parameters) without touching the database. For a journal of executed commands you need `LogTo`.
-→ [Basics](basics.en.md#which-sql-goes-to-the-database)
+→ [Basics](basics.en.md#what-sql-goes-to-the-database)
 
 </details>
 
@@ -80,7 +80,7 @@ public class Ctx(DbContextOptions<Ctx> o) : DbContext(o)
 <details><summary>Answer</summary>
 
 **A, C, D.** B is wrong: a context is not thread-safe, parallel calls on one instance cause `InvalidOperationException`.
-→ [Basics](basics.en.md#a-context-is-short-lived)
+→ [Basics](basics.en.md#a-context-lives-briefly)
 
 </details>
 

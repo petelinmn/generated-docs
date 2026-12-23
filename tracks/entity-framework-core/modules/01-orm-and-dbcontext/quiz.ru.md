@@ -31,7 +31,7 @@ context.Customers.Add(new Customer { Name = "Ada" });
 <details><summary>Ответ</summary>
 
 **B.** `Add` меняет только состояние отслеживания. `INSERT` уйдёт при `SaveChanges()`. A неверно: EF Core накапливает изменения и отправляет пакетом. C неверно: ключ база сгенерирует сама. D неверно: исключение возможно только при `SaveChanges`.
-→ [Базовая теория](basics.ru.md#создание-базы-и-запись-данных)
+→ [Базовая теория](basics.ru.md#первый-dbcontext)
 
 </details>
 
@@ -52,7 +52,7 @@ public class Ctx(DbContextOptions<Ctx> o) : DbContext(o)
 <details><summary>Ответ</summary>
 
 **C.** Для типа с `DbSet` соглашение берёт имя таблицы из свойства. Без `DbSet` было бы имя класса (`Item`). Проверено запуском: ошибка в нём звучит как `no such table: Clients`.
-→ [Базовая теория](basics.ru.md#ошибки-новичка)
+→ [Базовая теория](basics.ru.md#типичные-ошибки-новичков)
 
 </details>
 
