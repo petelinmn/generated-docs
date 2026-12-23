@@ -70,3 +70,21 @@ What a business does to deliver value: "accept an order", "issue an invoice". Sy
 <!-- match: change coupling, co-change -->
 
 How often two services are changed in the same changes. A high value signals a wrong boundary. [More](modules/02-decomposition/basics.en.md)
+
+## Synchronous call
+
+<!-- match: synchronous call, synchronous calls -->
+
+The caller waits for the answer. Simple, but it couples services in time. [More](modules/03-communication/basics.en.md)
+
+## Asynchronous message
+
+<!-- match: asynchronous message, asynchronous messages, asynchronous exchange, message queue -->
+
+The sender puts a message into a queue and does not wait for the receiver. The message survives receiver downtime. [More](modules/03-communication/basics.en.md)
+
+## Idempotent consumer
+
+<!-- match: idempotent consumer, idempotent consumers -->
+
+A consumer whose processing of a duplicate does not change the result. Needed with at-least-once delivery. [More](modules/03-communication/basics.en.md)
