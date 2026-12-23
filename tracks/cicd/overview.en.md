@@ -95,6 +95,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 
 ## Related tracks
 
+- [Microservices](../microservices/modules/12-deployment/overview.en.md) — independent pipelines, safe releases, GitOps
 - [Docker](../docker/overview.en.md) — the images the pipeline builds; see [Docker: registries and CI](../docker/modules/11-registries-and-ci/overview.en.md)
 - [Kubernetes](../kubernetes/overview.en.md) — where things are deployed; see [Kubernetes: GitOps and Argo CD](../kubernetes/modules/20-gitops/overview.en.md)
 - [Linux](../linux/overview.en.md) — shell and bash scripts in pipeline steps

@@ -61,6 +61,7 @@ Observability (наблюдаемость) — способность понят
 
 ## Связанные треки
 
+- [Микросервисы](../microservices/modules/09-observability/overview.ru.md) — наблюдаемость распределённой системы (correlation id, трассировка, SLO)
 - [Linux](../linux/overview.ru.md) — метрики и логи самой машины
 - [Kubernetes](../kubernetes/overview.ru.md) — главная среда, где всё это разворачивают
 - [System design](../system-design/overview.ru.md) — надёжность и целевые показатели

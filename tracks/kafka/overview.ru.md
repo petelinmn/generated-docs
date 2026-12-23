@@ -92,6 +92,7 @@ Apache Kafka — распределённая платформа потоков�
 
 ## Связанные треки
 
+- [Микросервисы](../microservices/modules/08-event-driven/overview.ru.md) — события, саги, outbox и CQRS поверх брокера
 - [Redis](../redis/overview.ru.md) — потоки и Pub/Sub в памяти: сравнение с журналом Kafka
 - [RabbitMQ](../rabbitmq/overview.ru.md) — классический брокер очередей: сравнение моделей
 - [OpenSearch](../opensearch/overview.ru.md) — индексация потока событий для поиска

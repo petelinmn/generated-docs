@@ -119,6 +119,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 ## Related tracks
 
+- [Microservices](../microservices/modules/12-deployment/overview.en.md) — deployment (rolling update, canary) and sidecar/service mesh in practice
 - [Redis](../redis/overview.en.md) — running Redis with Sentinel/Cluster in a cluster
 - [Linux](../linux/overview.en.md) — the foundation: processes, networking, namespaces and cgroups
 - [C# / .NET](../csharp/overview.en.md), [Python](../python/overview.en.md) and [JavaScript](../javascript/overview.en.md) — applications to deploy

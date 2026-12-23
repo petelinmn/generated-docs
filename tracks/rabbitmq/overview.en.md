@@ -95,6 +95,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 ## Related tracks
 
+- [Microservices](../microservices/modules/03-communication/overview.en.md) — asynchronous communication, idempotent consumers, sagas
 - [Redis](../redis/overview.en.md) — lists, streams and Pub/Sub as lightweight queues
 - [Kafka](../kafka/overview.en.md) — an event log instead of a queue: comparing the models
 - [Python](../python/overview.en.md) — language of the examples

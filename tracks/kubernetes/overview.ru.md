@@ -119,6 +119,7 @@ LEARN_SLOW=1 bats tests                  # вместе с долгими тес
 
 ## Связанные треки
 
+- [Микросервисы](../microservices/modules/12-deployment/overview.ru.md) — развёртывание (плавное обновление, канарейка) и sidecar/service mesh на практике
 - [Redis](../redis/overview.ru.md) — запуск Redis и Sentinel/Cluster в кластере
 - [Linux](../linux/overview.ru.md) — фундамент: процессы, сеть, namespaces и cgroups
 - [C# / .NET](../csharp/overview.ru.md), [Python](../python/overview.ru.md) и [JavaScript](../javascript/overview.ru.md) — приложения для деплоя

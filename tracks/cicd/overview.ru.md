@@ -95,6 +95,7 @@ CI/CD — практика, при которой каждое изменени�
 
 ## Связанные треки
 
+- [Микросервисы](../microservices/modules/12-deployment/overview.ru.md) — независимые конвейеры, безопасные выпуски, GitOps
 - [Docker](../docker/overview.ru.md) — образы, которые собирает конвейер; см. [Docker: реестры и CI](../docker/modules/11-registries-and-ci/overview.ru.md)
 - [Kubernetes](../kubernetes/overview.ru.md) — куда выкатывают; см. [Kubernetes: GitOps и Argo CD](../kubernetes/modules/20-gitops/overview.ru.md)
 - [Linux](../linux/overview.ru.md) — shell и bash-скрипты в шагах конвейера

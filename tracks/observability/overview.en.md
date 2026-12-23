@@ -61,6 +61,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 
 ## Related tracks
 
+- [Microservices](../microservices/modules/09-observability/overview.en.md) — observability of a distributed system (correlation id, tracing, SLO)
 - [Linux](../linux/overview.en.md) — metrics and logs of the machine itself
 - [Kubernetes](../kubernetes/overview.en.md) — the main environment where all this is deployed
 - [System design](../system-design/overview.en.md) — reliability and targets

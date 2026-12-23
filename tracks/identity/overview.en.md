@@ -60,6 +60,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 
 ## Related tracks
 
+- [Microservices](../microservices/modules/10-security/overview.en.md) — service security (tokens, zero trust, mTLS)
 - [Application security](../application-security/overview.en.md) — access control, CSRF, APIs
 - [Cryptography](../cryptography/overview.en.md) — password hashing, signatures, TLS
 - [ASP.NET Core](../aspnet-core/overview.en.md) — authentication and authorization in a web application

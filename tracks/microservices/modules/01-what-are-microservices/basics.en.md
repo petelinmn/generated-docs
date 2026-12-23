@@ -244,7 +244,7 @@ If the price is that high, why bother? The gain is real, but it is organizationa
 
 - **Independent releases.** The stock team ships a new version without coordinating with the payment team. In a monolith all changes go through a shared release cycle.
 - **Independent scaling.** The catalog is read a hundred times more often than orders are placed: one can run 20 copies of the catalog and 2 of payment. A monolith scales as a whole.
-- **Fault isolation.** A failing recommendation service must not bring down checkout, provided services are designed to be resilient (module 06).
+- **Fault isolation.** A failing recommendation service must not bring down checkout, provided services are designed to be resilient ([module 06](../06-resilience/overview.en.md)).
 - **Freedom of technology.** The search service may use another language and another database. This is an extra possibility rather than a goal: very different technologies are expensive to maintain.
 - **A bounded codebase.** A new developer understands one service, not a million lines.
 
@@ -346,7 +346,7 @@ The `Orders` module does not read the `catalog_items` table: it gets the price b
 - The gain of microservices is organizational: independent releases, scaling and fault isolation with several teams.
 - A modular monolith is a safe step: boundaries are ready, the price of the network is not yet paid.
 
-**Next:** how to choose boundaries so the cut does not have to be redone — in module 02 "Decomposition"; traps, Conway's law and ways to decide — at the [advanced level](advanced.en.md).
+**Next:** how to choose boundaries so the cut does not have to be redone — in module [02 "Decomposition"](../02-decomposition/overview.en.md); traps, Conway's law and ways to decide — at the [advanced level](advanced.en.md).
 
 ## Related materials
 

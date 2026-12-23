@@ -60,6 +60,7 @@ updated: 2026-12-15
 
 ## Связанные треки
 
+- [Микросервисы](../microservices/modules/10-security/overview.ru.md) — безопасность сервисов (токены, нулевое доверие, mTLS)
 - [Безопасность приложений](../application-security/overview.ru.md) — контроль доступа, CSRF, API
 - [Криптография](../cryptography/overview.ru.md) — хеширование паролей, подписи, TLS
 - [ASP.NET Core](../aspnet-core/overview.ru.md) — аутентификация и авторизация в веб-приложении
