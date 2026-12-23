@@ -88,3 +88,21 @@ The sender puts a message into a queue and does not wait for the receiver. The m
 <!-- match: idempotent consumer, idempotent consumers -->
 
 A consumer whose processing of a duplicate does not change the result. Needed with at-least-once delivery. [More](modules/03-communication/basics.en.md)
+
+## Database per service
+
+<!-- match: database per service, database-per-service -->
+
+A pattern: each service owns its data, and others access it only through an API or events. [More](modules/04-data-management/basics.en.md)
+
+## API composition
+
+<!-- match: api composition -->
+
+A read pattern: a separate component assembles an answer by calling several services and combining the results. [More](modules/04-data-management/basics.en.md)
+
+## Eventual consistency
+
+<!-- match: eventual consistency -->
+
+Copies of data may temporarily diverge but converge to one value when no new changes arrive. [More](modules/04-data-management/basics.en.md)
