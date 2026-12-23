@@ -16,13 +16,13 @@ updated: 2026-12-02
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Work on a disposable broker (`docker run -d --name kafka -p 9092:9092 apache/kafka:4.3.1`); the setup with helpers is in the [basics](basics.en.md#how-the-code-was-verified).
+> Work on a disposable broker (`docker run -d --name kafka -p 9092:9092 apache/kafka:4.3.1`); the setup with helpers is in the [basics](basics.en.md#preparation).
 
 ## 1. 🟢 Lag per partition
 
-**Task:** write 900 records to a topic with three partitions, read 600 with the group `mon-group` committing offsets, and print the lag with `kafka-consumer-groups.sh`.
+**Task:** write 900 records to a topic with three partitions, spread evenly, read with the group `shipping` 100 records from partition 0 and 300 from each of the others, committing offsets, and print the lag with `kafka-consumer-groups.sh`.
 
-**Expected output:** lag only where unread records remain (300 in partition 0 in the check).
+**Expected output:** lag only where unread records remain (200 in partition 0).
 
 <details><summary>Hint</summary>
 
@@ -40,7 +40,7 @@ See the code in the [basics](basics.en.md#what-lag-is).
 
 **Task:** print the group's state and members, then close the consumer and look at the state again.
 
-**Expected output:** `Stable` with one member; after closing the tool prints `Consumer group 'mon-group' has no active members.` (the group is `Empty`).
+**Expected output:** `Stable` with one member; after closing the tool prints `Consumer group 'shipping' has no active members.` (the group is `Empty`).
 
 <details><summary>Hint</summary>
 

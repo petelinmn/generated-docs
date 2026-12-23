@@ -68,7 +68,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** In the test: `offsets reported: {None}`.
+**B.** With `acks=0` the broker acknowledges nothing, so the offset of a record without acknowledgement is unknown — `None`. Over 20,000 records this does not hit all of them: in two check runs the offset was unknown for 3,209 and for 4,022 records.
 → [Basics](basics.en.md#broker-acknowledgements-acks)
 
 </details>

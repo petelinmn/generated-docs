@@ -15,7 +15,7 @@ updated: 2026-11-24
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. You need a disposable `apache/kafka:4.3.1` broker with accelerated checks (see [how the code was verified](basics.en.md#how-the-code-was-verified)) and `confluent-kafka`. The solutions were run on Apache Kafka 4.3.1.
+> Solve on your own; hints and solutions are under spoilers. You need a disposable `apache/kafka:4.3.1` broker with accelerated checks (see [preparation](basics.en.md#preparation)) and `confluent-kafka`. The solutions were run on Apache Kafka 4.3.1.
 
 ## 1. 🟢 Retention
 

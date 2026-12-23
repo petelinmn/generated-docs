@@ -16,7 +16,7 @@ updated: 2026-12-02
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Work on a disposable broker (`docker run -d --name kafka -p 9092:9092 apache/kafka:4.3.1`); the setup with helpers is in the [basics](basics.en.md#how-the-code-was-verified). Your numbers will differ: compare **ratios**.
+> Work on a disposable broker (`docker run -d --name kafka -p 9092:9092 apache/kafka:4.3.1`); the setup with helpers is in the [basics](basics.en.md#preparation). Your numbers will differ: compare **ratios**.
 
 ## 1. 🟢 The price of no batching
 

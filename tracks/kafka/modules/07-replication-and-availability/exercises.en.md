@@ -15,7 +15,7 @@ updated: 2026-11-24
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. You need a disposable cluster of three Apache Kafka 4.3.1 brokers in Docker (combined KRaft nodes, see [how the code was verified](basics.en.md#how-the-code-was-verified)) and `confluent-kafka`. Afterwards: `docker rm -f kafka1 kafka2 kafka3; docker network rm kfk`.
+> Solve on your own; hints and solutions are under spoilers. You need a disposable cluster of three Apache Kafka 4.3.1 brokers in Docker (combined KRaft nodes, see [preparation](basics.en.md#preparation)) and `confluent-kafka`. Afterwards: `docker compose down`.
 
 ## 1. 🟢 The leader layout
 

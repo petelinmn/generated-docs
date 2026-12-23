@@ -15,7 +15,42 @@ updated: 2026-12-01
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решайте сами; подсказки и решения — под спойлерами. Решения запускались на настоящем RabbitMQ 4.4.1 с pika 1.5.0 с помощниками `drain` и `setup` из [базовой теории](basics.ru.md#как-проверялся-код). Удаляйте созданные обменники.
+> Решайте сами; подсказки и решения — под спойлерами. Решения запускались на RabbitMQ 4.4.2 с pika 1.5.2. Брокер и `pika` — как в [подготовке](basics.ru.md#подготовка); решения используют общий файл `exercise_utils.py` (импорт: `from exercise_utils import ch, drain, setup`). Удаляйте созданные обменники.
+
+`exercise_utils.py`:
+
+```python
+import time
+
+import pika
+
+connection = pika.Connection(pika.ConnectionParameters("localhost"))
+ch = connection.channel()
+
+
+def drain(queue_name):
+    time.sleep(0.3)  # publishing is asynchronous
+    bodies = []
+    while True:
+        method, _, body = ch.basic_get(queue_name, auto_ack=True)
+        if method is None:
+            return bodies
+        bodies.append(body.decode())
+
+
+def setup(exchange, exchange_type, bindings):
+    """Declare an exchange and one anonymous exclusive queue per binding; return the queue names."""
+    ch.exchange_declare(exchange, exchange_type=exchange_type)
+    names = []
+    for binding in bindings:
+        queue_name = ch.queue_declare("", exclusive=True).method.queue
+        if isinstance(binding, str):
+            ch.queue_bind(queue_name, exchange, routing_key=binding)
+        else:
+            ch.queue_bind(queue_name, exchange, arguments=binding)
+        names.append(queue_name)
+    return names
+```
 
 ## 1. 🟢 Предскажите совпадения topic
 

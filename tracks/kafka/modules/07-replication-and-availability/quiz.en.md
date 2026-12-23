@@ -54,7 +54,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** In the test broker 1 became the leader and the ISR shrank to `[1, 2]`.
+**B.** In the experiment from the basics broker 1 became the leader and the ISR shrank to `[1, 2]`.
 → [Basics](basics.en.md#a-leader-failure)
 
 </details>

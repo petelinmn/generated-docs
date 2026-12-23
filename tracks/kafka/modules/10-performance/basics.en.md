@@ -5,160 +5,244 @@ track: kafka
 kind: module
 doc: basics
 slug: 10-performance
-part: 3
-tags: [kafka,performance,batching,compression,throughput,latency,tuning]
+part: 2
+tags: [kafka, performance, batching, linger, throughput, latency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-23
 ---
 
 # Performance: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basic** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-**Prerequisites:** [02 · Producers](../02-producers/basics.en.md), [03 · Consumers and groups](../03-consumers-and-groups/basics.en.md) · **Time:** ~1.5 h
+**Prerequisites:** [02 · Producers](../02-producers/basics.en.md), [09 · Monitoring](../09-monitoring/basics.en.md) · **Time:** ~1.5 h
 
-## How the code was verified
+## What this module is about
 
-One Apache Kafka 4.3.1 broker in Docker (`apache/kafka:4.3.1`, container `kafka`) and `confluent-kafka` 2.16.2 (librdkafka 2.16.0) on the same machine (Docker Desktop on Windows); the outputs are copied from the runs. **Absolute numbers do not carry over to your hardware:** the broker and the client share the machine, the client is a single Python process that itself hits a limit of about 300–400k records per second. The **ratios** are useful, and not all of them: the speed of one and the same setting varied twofold between runs while foreign containers were running on the machine. So the comparisons below work like this: the settings run in turn, and the best of five runs is kept. The common setup:
+A sale starts in the shop and the flow of orders grows tenfold. Kafka generally copes, but with unlucky settings the producer sends records one by one, the network is busy with tiny requests and the broker is nearly idle. On the other hand, settings "for speed" can turn sending a single order into a half-second wait. You need to understand what **throughput** (records per second) and **latency** (how long one record waits) depend on, and how to measure them without fooling yourself.
+
+The module answers:
+
+1. **Why is Kafka fast**, and what does the producer do to be fast?
+2. **What is a batch**, and how do `linger.ms` and the batch size change speed and latency?
+3. **How do you measure** speed so that the conclusions can be trusted?
+
+After this module you can explain why batching gives an order of magnitude more records per second, measure your own load and choose a trade-off between latency and throughput. [Metrics](../09-monitoring/basics.en.md) are needed to see the bottleneck first and tune it second.
+
+## Why Kafka is fast
+
+Kafka is built to do nothing superfluous (per the Kafka documentation, section Design):
+
+- **Sequential writes.** Records are appended to the end of the log ([module 01](../01-kafka-basics/basics.en.md)), and sequential disk writes are an order of magnitude faster than random ones.
+- **The operating system page cache.** The broker keeps no cache of its own: recently written data sits in OS memory, and readers following the end of the log get it from memory without touching the disk.
+- **Batches.** Records are collected into batches, and whole batches travel over the network, to disk and between brokers, not individual records.
+- **Copying without extra steps** (zero-copy): data goes from a file to the network, bypassing a copy into program memory.
+
+An analogy: a truck and couriers. Sending a thousand parcels with a thousand couriers is expensive: each one travels separately. Sending them in one truck (a batch) is cheap. But the truck has to be loaded: the longer you wait for parcels, the higher the dispatch delay. This deal "batch against waiting" is the center of the module.
+
+```mermaid
+flowchart LR
+    A[produce<br/>record] --> Q[Client queue<br/>per partition]
+    Q -->|batch closed:<br/>size reached<br/>or linger.ms passed| R[One request<br/>to the broker]
+    R --> B[Broker:<br/>log + page cache]
+    B --> D[Delivery report]
+    D --> A2[on_delivery]
+```
+
+## Preparation
+
+A broker from [module 01](../01-kafka-basics/basics.en.md#preparation) and `confluent-kafka` are needed. The shared file `perf_utils.py`:
+
 ```python
-import json, random, subprocess, threading, time
-from confluent_kafka import Consumer, Producer
+import json
+import random
+import time
+
+from confluent_kafka import Producer
 from confluent_kafka.admin import AdminClient, NewTopic
 
 BOOTSTRAP = "localhost:9092"
-admin = AdminClient({"bootstrap.servers": BOOTSTRAP})
 
-def kafka(tool, *args):
-    """Run a Kafka CLI tool inside the container and return its output."""
-    cmd = ["docker", "exec", "kafka", f"/opt/kafka/bin/{tool}", "--bootstrap-server", "localhost:9092", *args]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    return (r.stdout + r.stderr).strip()
 
-def fresh(topic, partitions=3, **config):
-    if topic in admin.list_topics().topics:
-        admin.delete_topics([topic])[topic].result()
-        time.sleep(1)
-    admin.create_topics([NewTopic(topic, partitions, 1, config=config)])[topic].result()
-    time.sleep(1)
+def fresh_topic(name, partitions=3):
+    """Delete the topic if it exists and create it again, empty."""
+    admin = AdminClient({"bootstrap.servers": BOOTSTRAP})
+    if name in admin.list_topics(timeout=10).topics:
+        admin.delete_topics([name])[name].result()
+        while name in admin.list_topics(timeout=10).topics:
+            time.sleep(0.5)
+    while True:
+        try:
+            admin.create_topics([NewTopic(name, partitions, 1)])[name].result()
+            break
+        except Exception as e:
+            if "ALREADY_EXISTS" not in str(e):
+                raise
+            time.sleep(0.5)
+    while name not in admin.list_topics(timeout=10).topics:
+        time.sleep(0.2)
+
 
 random.seed(7)
+
+
 def record(i):
-    """A JSON-like record of about 1 KB: realistic, compressible text."""
-    body = {"id": i, "user": f"user-{random.randint(1, 5000)}", "event": random.choice(["view", "click", "buy"]),
-            "path": f"/shop/item/{random.randint(1, 900)}", "ua": "Mozilla/5.0 (X11; Linux x86_64)",
-            "session": "%032x" % random.getrandbits(128), "trace": "%0400x" % random.getrandbits(1600),
+    """An order-event record of exactly 1000 bytes."""
+    body = {"id": i, "user": f"user-{random.randint(1, 5000)}",
+            "event": random.choice(["view", "click", "buy"]),
+            "path": f"/shop/item/{random.randint(1, 900)}",
+            "session": "%032x" % random.getrandbits(128),
+            "trace": "%0400x" % random.getrandbits(1600),
             "note": "customer viewed the product page and added it to the basket " * 6}
     return json.dumps(body).encode()[:1000].ljust(1000, b" ")
 
-PAYLOAD = [record(i) for i in range(2000)]               # reused, so generation costs nothing
 
-def topic_bytes(topic):
-    """Bytes the broker stored for a topic (kafka-log-dirs)."""
-    out = kafka("kafka-log-dirs.sh", "--describe", "--topic-list", topic)
-    data = json.loads(out[out.index("{"):])
-    return sum(p["size"] for d in data["brokers"][0]["logDirs"] for p in d["partitions"])
+PAYLOAD = [record(i) for i in range(2000)]  # built once, so generating records costs nothing in the tests
 
-def send(topic, n, **config):
-    """Produce n records, wait for every delivery report, return (seconds, errors)."""
+
+def send(topic, count, **config):
+    """Produce `count` records, wait for every delivery report, return (seconds, errors)."""
     errors = []
-    p = Producer({"bootstrap.servers": BOOTSTRAP, **config})
+    producer = Producer({"bootstrap.servers": BOOTSTRAP, **config})
     start = time.perf_counter()
-    for i in range(n):
+    for i in range(count):
         while True:
             try:
-                p.produce(topic, PAYLOAD[i % len(PAYLOAD)], on_delivery=lambda err, msg: errors.append(err) if err else None)
+                producer.produce(topic, PAYLOAD[i % len(PAYLOAD)],
+                                 on_delivery=lambda err, msg: errors.append(err) if err else None)
                 break
-            except BufferError:
-                p.poll(0.01)
+            except BufferError:  # local queue is full: let the client send something first
+                producer.poll(0.01)
         if i % 1000 == 0:
-            p.poll(0)
-    p.flush()
+            producer.poll(0)
+    producer.flush()
     return time.perf_counter() - start, len(errors)
 
-def compare(measure, configs, reps=5):
-    """Run every configuration `reps` times in turn and keep the best run of each.
+
+def compare(measure, configs, repeats=5):
+    """Run every configuration `repeats` times in turn and keep the best run of each.
 
     One run on a laptop is too noisy to compare; interleaving cancels slow drift."""
     best = {label: float("inf") for label in configs}
-    for _ in range(reps):
-        for label, cfg in configs.items():
-            best[label] = min(best[label], measure(cfg))
+    for _ in range(repeats):
+        for label, config in configs.items():
+            best[label] = min(best[label], measure(config))
     return best
 
-def rate(n, seconds):
-    return f"{n / seconds:,.0f} msg/s = {n * 1000 / seconds / 1e6:.0f} MB/s"
+
+def rate(count, seconds):
+    return f"{count / seconds:,.0f} msg/s = {count * 1000 / seconds / 1e6:.0f} MB/s"
 ```
 
-## What write speed is made of
+- `record` builds an order-event record of exactly 1000 bytes; `PAYLOAD` is a ready set so creating records is not part of the measurement.
+- `send` sends `count` records and waits for delivery reports; when the local queue overflows (`BufferError`), the client lets it drain.
+- `compare` runs all settings **in turn** several times and keeps each one's best result: a single run on a laptop is too noisy, and interleaving removes drift (background load, warm-up).
+- `rate` converts time into records and megabytes per second.
 
-A producer does not send records one by one. The `produce` method puts a record into a queue, and a background thread gathers the records of one partition into a **batch** and sends it in one request. A batch closes when it reaches the needed size (`batch.size`, `batch.num.messages`) or the waiting time `linger.ms` runs out. A batch is the unit of everything: compression, writing to the log, replication and reading.
-
-| What | Effect |
-|---|---|
-| `linger.ms` | how long to wait for a batch to fill: more means bigger batches and higher latency |
-| `batch.size`, `batch.num.messages` | the batch size limit |
-| `compression.type` | batch compression: less network and disk, more CPU |
-| `acks` | how many replicas confirm a write ([module 07](../07-replication-and-availability/basics.en.md)) |
-| the number of partitions | write and read parallelism |
+**Absolute numbers in this module do not transfer to other hardware:** the broker and the client run on one machine, the client is one Python process. Ratios matter. The results below were obtained on a laptop with background containers running; in other runs the numbers differed severalfold.
 
 ## Batching
 
-Experiment: 50,000 records of 1 KB, four settings in turn:
+The `produce` method does not send a record at once: it puts it into the client's queue, and a background thread collects the records of one partition into a **batch** and sends it as one request. A batch closes when it reaches the required size (`batch.size`, `batch.num.messages`) or the waiting time `linger.ms` expires. A batch is the unit of everything: compression, writing to the log, replication and reading.
+
+| Setting | Effect |
+|---|---|
+| `linger.ms` | how long to wait for a batch to fill: more means larger batches and higher latency |
+| `batch.size`, `batch.num.messages` | the batch size limit |
+| `compression.type` | batch compression: less network and disk, more CPU ([advanced theory](advanced.en.md)) |
+| `acks` | how many replicas confirm a write ([module 07](../07-replication-and-availability/basics.en.md)) |
+| number of partitions | write and read parallelism |
+
+The experiment: 50,000 records of 1 KB each, four settings in turn, the best of five measurements.
+
+`batching.py`:
+
 ```python
-N = 50_000
-fresh("perf")
-send("perf", 20_000)                                        # warm-up
-configs = {"defaults": {}, "linger.ms=0": {"linger.ms": 0}, "linger.ms=50": {"linger.ms": 50},
-           "no batching (1 record per batch)": {"batch.num.messages": 1, "linger.ms": 0}}
-for label, seconds in compare(lambda cfg: send("perf", N, **cfg)[0], configs).items():
-    print(f"{label:<32} {rate(N, seconds)}")
+from perf_utils import compare, fresh_topic, rate, send
+
+COUNT = 50_000
+fresh_topic("perf")
+send("perf", 20_000)  # warm-up: connections, page cache
+configs = {
+    "defaults": {},
+    "linger.ms=0": {"linger.ms": 0},
+    "linger.ms=50": {"linger.ms": 50},
+    "no batching (1 record per batch)": {"batch.num.messages": 1, "linger.ms": 0},
+}
+for label, seconds in compare(lambda config: send("perf", COUNT, **config)[0], configs).items():
+    print(f"{label:<32} {rate(COUNT, seconds)}")
 ```
 
 ```text
-defaults                         295,400 msg/s = 295 MB/s
-linger.ms=0                      231,353 msg/s = 231 MB/s
-linger.ms=50                     297,363 msg/s = 297 MB/s
-no batching (1 record per batch) 8,217 msg/s = 8 MB/s
+defaults                         45,551 msg/s = 46 MB/s
+linger.ms=0                      48,315 msg/s = 48 MB/s
+linger.ms=50                     43,473 msg/s = 43 MB/s
+no batching (1 record per batch) 3,487 msg/s = 3 MB/s
 ```
 
-- **Without batching** (one record per batch) speed fell 35 times: every record pays for a request of its own.
-- The difference between `linger.ms` 0, 5 (the default) and 50 on this rig is **within noise**: the Python client cannot generate the load at which waiting for a batch matters. With a faster client and network the effect appears earlier.
-- Do not decide on such numbers: measure your own load first.
+Walkthrough:
+
+- **Without batching** (one record per batch, the last line) speed fell about 13 times: each record pays for a separate request.
+- The difference between `linger.ms` 0, 5 (default) and 50 is **within noise**: the Python client does not send records so fast that waiting for a batch changes anything. Batches fill on their own while the client is busy. On a faster client the effect of `linger.ms` is more visible.
+- Do not make decisions from such numbers: measure on your own load first.
+
+The growth of speed with batch size is visible when the number of records per batch (`batch.num.messages`) is limited, 30,000 records, three measurements:
+
+```text
+batch.num.messages=1         3,318 msg/s = 3 MB/s
+batch.num.messages=10        10,415 msg/s = 10 MB/s
+batch.num.messages=100       25,365 msg/s = 25 MB/s
+batch.num.messages=10000     36,436 msg/s = 36 MB/s
+```
+
+Speed grows with the number of records in a batch, but slows down: from 1 to 100 the gain is 8 times, from 100 to 10,000 only 1.4 times. The first records of a batch pay off the request overhead; after that the gain is small.
 
 ## Defaults differ between clients
 
-The defaults in the Java client and in librdkafka (which `confluent-kafka` is built on) **differ**:
+The default settings of the Java client and of librdkafka (which `confluent-kafka` is built on) **differ**:
 
 | Setting | Java client 4.3 | librdkafka (confluent-kafka) |
 |---|---|---|
 | `linger.ms` | 5 (was 0, changed in 4.0) | 5 |
 | batch size | `batch.size` 16384 bytes | `batch.size` 1000000 bytes and `batch.num.messages` 10000 |
-| `acks` | `all` | `-1` (the same as `all`) |
+| `acks` | `all` | `-1` (same as `all`) |
 | `enable.idempotence` | `true` | `false` |
 | `compression.type` | `none` | `none` |
 
-So the advice "raise `batch.size` from 16 KB" makes no sense for librdkafka: it is already 1 MB there. Idempotence in librdkafka has to be switched on explicitly ([module 05](../05-delivery-semantics/basics.en.md)).
+So the advice "increase `batch.size` from 16 KB" makes no sense for librdkafka: it is already 1 MB there. Idempotence in librdkafka must be enabled explicitly ([module 05](../05-delivery-semantics/basics.en.md)).
 
 ## Latency against throughput
 
-`linger.ms` is the direct price of batches. Experiment: one record at a time with a pause, waiting for the delivery report:
+`linger.ms` is the direct price of batches: the producer waits to see whether another record arrives. If records come rarely, the waiting is pure lost time. The experiment: one record at a time with a pause, waiting for each delivery report.
+
+`latency.py`:
+
 ```python
-def latencies(n, **config):
+import time
+
+from confluent_kafka import Producer
+
+from perf_utils import BOOTSTRAP, PAYLOAD
+
+
+def latencies(count, **config):
     """Per-record latency in ms (produce call to delivery report) for a slow trickle of records."""
     done = []
-    p = Producer({"bootstrap.servers": BOOTSTRAP, **config})
-    for i in range(n):
-        before, t0 = len(done), time.perf_counter()
-        p.produce("perf", PAYLOAD[i], on_delivery=lambda err, msg: done.append((time.perf_counter() - t0) * 1000))
-        while len(done) == before:                          # wait for this record's delivery report
-            p.poll(0.0005)
+    producer = Producer({"bootstrap.servers": BOOTSTRAP, **config})
+    for i in range(count):
+        before, started = len(done), time.perf_counter()
+        producer.produce("perf", PAYLOAD[i],
+                         on_delivery=lambda err, msg: done.append((time.perf_counter() - started) * 1000))
+        while len(done) == before:  # wait for this record's delivery report
+            producer.poll(0.0005)
         time.sleep(0.02)
-    p.flush()
+    producer.flush()
     done.sort()
     return done[len(done) // 2], done[int(len(done) * 0.95)]
+
 
 for linger in (0, 500):
     median, p95 = latencies(20, **{"linger.ms": linger})
@@ -166,26 +250,90 @@ for linger in (0, 500):
 ```
 
 ```text
-linger.ms=0    median   43.8 ms   p95   48.6 ms
-linger.ms=500  median  511.1 ms   p95  516.9 ms
+linger.ms=0    median    2.5 ms   p95   47.0 ms
+linger.ms=500  median  507.6 ms   p95  517.2 ms
 ```
 
-At `linger.ms=500` every single record waits half a second for the batch to "ripen". The 43.8 ms at `linger.ms=0` is an overestimate: other runs on this very machine gave 1.2 ms (Windows timers and background load), so for small latencies the numbers are unreliable, while a difference of hundreds of milliseconds is reliable.
+- With `linger.ms=500` each single record waits half a second (median 507.6 ms) for the batch to "mature". That is the price of batching.
+- The median is the typical value, p95 is the value that 95% of records do not exceed. For latency, look at percentiles, not the average: rare slow records get lost in an average.
+- Small values (2.5 ms at `linger.ms=0`) are unreliable: Windows timers and background load add scatter (in another run the median was higher), while a difference of hundreds of milliseconds is stable.
+
+## How to measure
+
+- **Several runs in turn**, best or median — as in `compare`.
+- **Warm-up:** the first records include connection setup and a cold cache.
+- **Measure the bottleneck, not the whole rig.** The Python client, the network and the broker have different limits: if the client is 100% busy, you are not loading the broker.
+- **Metrics first.** Without [monitoring](../09-monitoring/basics.en.md) (lag, broker load) tuning turns into guessing.
+
+## When to use
+
+The two tuning goals are opposed:
+
+| Goal | What to change | Price |
+|---|---|---|
+| Maximum records per second | larger `linger.ms`, big batches, compression | higher send latency |
+| Minimum latency | `linger.ms=0`, small batches | more write requests, lower throughput |
+| Durability | `acks=all`, idempotence ([module 05](../05-delivery-semantics/basics.en.md)) | longer acknowledgements |
+
+Batch exports and analytics events lean towards throughput. Payment confirmations and interactive requests lean towards latency.
+
+| Criterion | Kafka | [RabbitMQ](../../../rabbitmq/modules/10-performance/basics.en.md) | A database as a queue |
+|---|---|---|---|
+| Main win | batches and sequential writes: hundreds of thousands of records per second per broker | low latency for individual messages | simplicity, transactions |
+| Price of batching | latency of `linger.ms` | publisher confirms per message or per batch | locks and table load |
+| Scale | partitions and brokers | queues and nodes | vertical growth |
+
+The comparison numbers depend on hardware, data format and settings; they are guidelines, not measurements.
+
+## Try it yourself
+
+<details>
+<summary>1. Why is speed an order of magnitude lower at <code>batch.num.messages=1</code>?</summary>
+
+Each record goes in a separate request and carries all the overhead: the request header, broker processing, the delivery report. In the experiment speed was about 3 thousand records per second against tens of thousands with ordinary batching.
+
+</details>
+
+<details>
+<summary>2. Set <code>linger.ms=500</code> and send one record with <code>flush()</code>. How long does sending take?</summary>
+
+With `flush()` sending took about 14 ms: `flush()` makes the client send what has accumulated without waiting for `linger.ms`. If you only wait for the delivery report (a `poll` loop, as in `latency.py`), the record waits about 505 ms.
+
+</details>
+
+<details>
+<summary>3. Why is p95 used to judge latency, not the average?</summary>
+
+The average hides rare slow records: 5% of records with a large delay barely change the average, yet users notice them. A percentile shows the latency that a given share of records does not exceed.
+
+</details>
 
 ## Common beginner mistakes
 
-- ❌ Measuring with one run and one number → ✅ several runs in turn, the best or the median.
-- ❌ Switching batching off "for latency" → ✅ lower `linger.ms` deliberately, knowing the price in requests.
-- ❌ Carrying Java client settings over to librdkafka → ✅ check the defaults of your own client.
-- ❌ Measuring the client's speed and taking it for the broker's → ✅ watch the load of the client, broker and network separately.
-- ❌ Optimising without metrics → ✅ [monitoring](../09-monitoring/basics.en.md) first.
+- ❌ Measuring with one run and one number → ✅ several runs in turn, best or median.
+- ❌ Turning batching off "for latency" → ✅ lower `linger.ms` deliberately, understanding the price in requests.
+- ❌ Transferring Java client settings to librdkafka → ✅ check the defaults of your own client.
+- ❌ Measuring client speed and calling it broker speed → ✅ watch client, broker and network load separately.
+- ❌ Optimizing without metrics → ✅ [monitoring](../09-monitoring/basics.en.md) first.
+- ❌ Judging latency by the average → ✅ look at the median and p95/p99.
+
+## Summary
+
+- Kafka is fast thanks to sequential writes, the OS page cache, batches and copying without extra steps.
+- The producer collects records into batches; a batch closes by size or by `linger.ms`.
+- Batching gives an order of magnitude more records per second; without it each record pays for a separate request.
+- `linger.ms` is a trade-off: more throughput, but higher latency of a single record.
+- The defaults of the Java client and librdkafka differ; check your own.
+- Measure in turn, look at percentiles and set up monitoring first.
+
+**Next:** speed is there, but anyone can connect and read orders. How do you protect the cluster: encryption, authentication, access rights? The answer is in [module 11 · Security](../11-security/overview.en.md). Compression, the number of partitions and consumer fetch parameters are in the [advanced theory](advanced.en.md).
 
 ## Related materials
 
-- Next: [advanced theory](advanced.en.md) — compression, partitions, consumer fetching
-- Before: [02 · Producers](../02-producers/basics.en.md), [09 · Monitoring](../09-monitoring/basics.en.md)
+- Next: [advanced theory](advanced.en.md) — compression, partitions, consumer fetch
+- Earlier: [02 · Producers](../02-producers/basics.en.md), [09 · Monitoring](../09-monitoring/basics.en.md)
 - Next module: [11 · Security](../11-security/overview.en.md)
-- RabbitMQ analogue: [Performance](../../../rabbitmq/modules/10-performance/basics.en.md)
+- Analog in RabbitMQ: [Performance](../../../rabbitmq/modules/10-performance/basics.en.md)
 
 ## Sources
 

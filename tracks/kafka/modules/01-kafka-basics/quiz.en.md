@@ -73,7 +73,7 @@ updated: 2026-11-25
 
 </details>
 
-## 5. 🟡 Two records with key `user1` are published in a row. Where do they end up?
+## 5. 🟡 Two records with key `alice` are published in a row. Where do they end up?
 
 - A) In different partitions
 - B) In one partition, with consecutive offsets
@@ -82,7 +82,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** One key — one partition (in the test `user1` → partition 1, offsets 0, 1, 2).
+**B.** One key — one partition (in the text `alice` → partition 2, offsets 0, 1, 2).
 → [Basics](basics.en.md#writing)
 
 </details>

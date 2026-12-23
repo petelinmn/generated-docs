@@ -15,7 +15,7 @@ updated: 2026-11-24
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решайте сами; подсказки и решения — под спойлерами. Нужен одноразовый кластер из трёх брокеров Apache Kafka 4.3.1 в Docker (комбинированные узлы KRaft, см. [как проверялся код](basics.ru.md#как-проверялся-код)) и `confluent-kafka`. По окончании: `docker rm -f kafka1 kafka2 kafka3; docker network rm kfk`.
+> Решайте сами; подсказки и решения — под спойлерами. Нужен одноразовый кластер из трёх брокеров Apache Kafka 4.3.1 в Docker (комбинированные узлы KRaft, см. [подготовку](basics.ru.md#подготовка)) и `confluent-kafka`. По окончании: `docker compose down`.
 
 ## 1. 🟢 Раскладка лидеров
 

@@ -9,7 +9,8 @@
   - relative links point to existing files. Roadmaps (track overviews, root READMEs, PROGRESS.md)
     may link to materials that are not created yet; such links are reported as "planned";
   - every <details> is closed, and headings and prose have no tags (like `List<T>`) outside backticks;
-  - the `levels` list in a material's overview matches the level files and code/ folders on disk.
+  - the `levels` list in a material's overview matches the level files and code/ folders on disk;
+  - a warning (not a failure) for a basics.ru.md under 1200 words of prose.
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-docs.ps1
@@ -24,6 +25,7 @@ $scope = if ($Path) { (Resolve-Path $Path).Path } else { $repoRoot }
 
 $problems = New-Object System.Collections.Generic.List[string]
 $planned = New-Object System.Collections.Generic.List[string]
+$warnings = New-Object System.Collections.Generic.List[string]
 
 function Get-RelPath([string]$full) {
     if ($full.StartsWith($repoRoot)) {
@@ -140,6 +142,11 @@ foreach ($f in $files) {
             }
         }
     }
+    # A textbook chapter, not a summary (CLAUDE.md §4): a short basics is reported, but does not fail the check.
+    if ($rel -match '^tracks[\\/].+[\\/]basics\.ru\.md$') {
+        $words = ($doc.Prose -join ' ' -split '\s+' | Where-Object { $_ -match '\w' }).Count
+        if ($words -lt 1200) { $warnings.Add("$rel : basics has $words words of prose (textbook chapter: 1500-3000)") }
+    }
     if ($openDetails -gt 0) { $problems.Add("$rel : $openDetails <details> not closed") }
     if ($strayClose) { $problems.Add("$rel : </details> without an opening <details>") }
 
@@ -209,6 +216,10 @@ foreach ($f in $files) {
 Write-Host "Checked $($files.Count) markdown files and $materials materials in $(Get-RelPath $scope)"
 if ($planned.Count -gt 0) {
     Write-Host "Planned: $($planned.Count) roadmap links to materials that are not created yet"
+}
+if ($warnings.Count -gt 0) {
+    Write-Host "Warnings: $($warnings.Count)" -ForegroundColor Yellow
+    foreach ($w in $warnings) { Write-Host "  $w" }
 }
 if ($problems.Count -gt 0) {
     Write-Host "Problems: $($problems.Count)" -ForegroundColor Red

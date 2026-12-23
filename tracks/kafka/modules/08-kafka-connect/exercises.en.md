@@ -15,7 +15,7 @@ updated: 2026-11-24
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. You need a Kafka cluster and a Connect worker in distributed mode with `connect-file-*.jar` in `plugin.path` (see [how the code was verified](basics.en.md#how-the-code-was-verified)); REST at `http://localhost:18083`. The solutions were run on Kafka 4.3.1. Afterwards remove the `connect` container.
+> Solve on your own; hints and solutions are under spoilers. You need a Kafka cluster and a Connect worker in distributed mode with `connect-file-*.jar` in `plugin.path` (see [preparation](basics.en.md#preparation)); REST at `http://localhost:8083`. The solutions were run on Kafka 4.3.1. Afterwards remove the `connect` container.
 
 ## 1. 🟢 A source
 

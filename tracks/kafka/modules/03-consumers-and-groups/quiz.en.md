@@ -40,7 +40,7 @@ updated: 2026-11-25
 
 <details><summary>Answer</summary>
 
-**B.** In the test: `[[1], [2], [0], []]`.
+**B.** One member is left without partitions; which one depends on the run, for example `[[2], [], [1], [0]]`.
 → [Basics](basics.en.md#more-consumers-than-partitions)
 
 </details>

@@ -8,7 +8,7 @@ slug: 02-producers
 part: 1
 tags: [kafka, producer, acks, partitioning, idempotence, compression]
 status: draft
-updated: 2026-11-25
+updated: 2026-12-22
 ---
 
 # Квиз: производители
@@ -68,7 +68,7 @@ updated: 2026-11-25
 
 <details><summary>Ответ</summary>
 
-**B.** В тесте: `offsets reported: {None}`.
+**B.** При `acks=0` брокер ничего не подтверждает, поэтому для записи без подтверждения смещение неизвестно — `None`. На 20 000 записей это касается не всех: в двух проверочных запусках смещение было неизвестно у 3 209 и у 4 022 записей.
 → [Основы](basics.ru.md#подтверждения-брокера-acks)
 
 </details>

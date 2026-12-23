@@ -16,7 +16,7 @@ updated: 2026-12-02
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Work only on a disposable broker and teaching certificates. The rig is in the [basics](basics.en.md#how-the-code-was-verified). Afterwards: `docker rm -f kafkas`.
+> Work only on a disposable broker and teaching certificates. The rig is in the [basics](basics.en.md#preparation). Afterwards: `docker compose down`.
 
 ## 1. 🟢 Connection refusals
 

@@ -15,7 +15,7 @@ updated: 2026-12-01
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. The solutions ran against a real RabbitMQ 4.4.1 on `localhost:5672` with pika 1.5.0 (see "How the code was checked" in the [basic theory](basics.en.md)). Clean up the queues you create.
+> Solve on your own; hints and solutions are under spoilers. The solutions ran against a real RabbitMQ 4.4.1 on `localhost:5672` with pika 1.5.0 (preparation is in the [basic theory](basics.en.md#preparation)). Clean up the queues you create.
 
 Common helper used by the solutions:
 

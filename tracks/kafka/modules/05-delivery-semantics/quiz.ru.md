@@ -82,7 +82,7 @@ updated: 2026-11-25
 
 <details><summary>Ответ</summary>
 
-**B.** В тесте: `aborted-0`, `aborted-1` видны.
+**B.** В опыте из основ: `aborted-0`, `aborted-1` видны.
 → [Основы](basics.ru.md#транзакции-производителя)
 
 </details>

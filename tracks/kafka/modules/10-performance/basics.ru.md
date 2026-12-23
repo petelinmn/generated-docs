@@ -5,11 +5,11 @@ track: kafka
 kind: module
 doc: basics
 slug: 10-performance
-part: 3
-tags: [kafka,performance,batching,compression,throughput,latency,tuning]
+part: 2
+tags: [kafka, performance, batching, linger, throughput, latency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-23
 ---
 
 # Производительность: основы
@@ -18,115 +18,187 @@ updated: 2026-12-02
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-**Пререквизиты:** [02 · Производители](../02-producers/basics.ru.md), [03 · Потребители и группы](../03-consumers-and-groups/basics.ru.md) · **Время:** ~1,5 ч
+**Пререквизиты:** [02 · Производители](../02-producers/basics.ru.md), [09 · Мониторинг](../09-monitoring/basics.ru.md) · **Время:** ~1,5 ч
 
-## Как проверялся код
+## О чём этот модуль
 
-Один брокер Apache Kafka 4.3.1 в Docker (`apache/kafka:4.3.1`, контейнер `kafka`) и `confluent-kafka` 2.16.2 (librdkafka 2.16.0) на той же машине (Docker Desktop под Windows); выводы скопированы из запусков. **Абсолютные цифры не переносятся на ваше железо:** брокер и клиент делят машину, клиент — один процесс Python, который сам упирается в предел около 300–400 тыс. записей в секунду. Полезны **соотношения**, и далеко не все: скорость одной и той же настройки менялась вдвое между запусками, пока на машине работали посторонние контейнеры. Поэтому сравнения ниже делаются так: настройки запускаются по кругу, из пяти замеров берётся лучший. Общая заготовка:
+В магазине начинается распродажа, поток заказов вырастает в десять раз. Kafka в целом справляется, но при неудачных настройках производитель отправляет записи по одной, сеть загружена мелкими запросами, а брокер почти простаивает. С другой стороны, настройки «для скорости» могут превратить отправку одного заказа в ожидание полсекунды. Нужно понимать, от чего зависят **пропускная способность** (throughput, сколько записей в секунду) и **задержка** (latency, сколько ждёт одна запись), и как это измерять, не обманывая себя.
+
+Модуль отвечает на вопросы:
+
+1. **Почему Kafka быстра** и что делает производитель, чтобы быть быстрым?
+2. **Что такое пакет (batch)** и как `linger.ms` и размер пакета меняют скорость и задержку?
+3. **Как измерять** скорость так, чтобы выводам можно было верить?
+
+После модуля вы сможете объяснить, почему пакетирование даёт на порядок больше записей в секунду, измерить свою нагрузку и выбрать компромисс между задержкой и пропускной способностью. [Метрики](../09-monitoring/basics.ru.md) нужны, чтобы сначала увидеть узкое место, а потом его настраивать.
+
+## Почему Kafka быстра
+
+Kafka построена так, чтобы ничего не делать лишнего (по документации Kafka, раздел Design):
+
+- **Последовательная запись.** Записи добавляются в конец журнала ([модуль 01](../01-kafka-basics/basics.ru.md)), а последовательная запись на диск на порядок быстрее случайной.
+- **Страничный кэш операционной системы.** Брокер не держит свой кэш: недавно записанные данные лежат в памяти ОС, и читатели, идущие за концом журнала, получают их из памяти, не обращаясь к диску.
+- **Пакеты.** Записи собираются в пакеты, и по сети, на диск и между брокерами идут пакеты целиком, а не отдельные записи.
+- **Копирование без лишних шагов** (zero-copy): данные из файла уходят в сеть, минуя копирование в память программы.
+
+Аналогия — грузовик и курьеры. Отправить тысячу посылок тысячей курьеров дорого: каждый едет отдельно. Отправить их одним грузовиком (пакетом) дёшево. Но грузовик нужно загрузить: чем дольше ждёшь посылок, тем выше задержка отправки. Эта сделка «пакет против ожидания» — центр модуля.
+
+```mermaid
+flowchart LR
+    A[produce<br/>запись] --> Q[Очередь клиента<br/>по партициям]
+    Q -->|пакет закрыт:<br/>набрался размер<br/>или прошло linger.ms| R[Один запрос<br/>на брокер]
+    R --> B[Брокер:<br/>журнал + страничный кэш]
+    B --> D[Отчёт о доставке]
+    D --> A2[on_delivery]
+```
+
+## Подготовка
+
+Нужен брокер из [модуля 01](../01-kafka-basics/basics.ru.md#подготовка) и `confluent-kafka`. Общий файл `perf_utils.py`:
+
 ```python
-import json, random, subprocess, threading, time
-from confluent_kafka import Consumer, Producer
+import json
+import random
+import time
+
+from confluent_kafka import Producer
 from confluent_kafka.admin import AdminClient, NewTopic
 
 BOOTSTRAP = "localhost:9092"
-admin = AdminClient({"bootstrap.servers": BOOTSTRAP})
 
-def kafka(tool, *args):
-    """Run a Kafka CLI tool inside the container and return its output."""
-    cmd = ["docker", "exec", "kafka", f"/opt/kafka/bin/{tool}", "--bootstrap-server", "localhost:9092", *args]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    return (r.stdout + r.stderr).strip()
 
-def fresh(topic, partitions=3, **config):
-    if topic in admin.list_topics().topics:
-        admin.delete_topics([topic])[topic].result()
-        time.sleep(1)
-    admin.create_topics([NewTopic(topic, partitions, 1, config=config)])[topic].result()
-    time.sleep(1)
+def fresh_topic(name, partitions=3):
+    """Delete the topic if it exists and create it again, empty."""
+    admin = AdminClient({"bootstrap.servers": BOOTSTRAP})
+    if name in admin.list_topics(timeout=10).topics:
+        admin.delete_topics([name])[name].result()
+        while name in admin.list_topics(timeout=10).topics:
+            time.sleep(0.5)
+    while True:
+        try:
+            admin.create_topics([NewTopic(name, partitions, 1)])[name].result()
+            break
+        except Exception as e:
+            if "ALREADY_EXISTS" not in str(e):
+                raise
+            time.sleep(0.5)
+    while name not in admin.list_topics(timeout=10).topics:
+        time.sleep(0.2)
+
 
 random.seed(7)
+
+
 def record(i):
-    """A JSON-like record of about 1 KB: realistic, compressible text."""
-    body = {"id": i, "user": f"user-{random.randint(1, 5000)}", "event": random.choice(["view", "click", "buy"]),
-            "path": f"/shop/item/{random.randint(1, 900)}", "ua": "Mozilla/5.0 (X11; Linux x86_64)",
-            "session": "%032x" % random.getrandbits(128), "trace": "%0400x" % random.getrandbits(1600),
+    """An order-event record of exactly 1000 bytes."""
+    body = {"id": i, "user": f"user-{random.randint(1, 5000)}",
+            "event": random.choice(["view", "click", "buy"]),
+            "path": f"/shop/item/{random.randint(1, 900)}",
+            "session": "%032x" % random.getrandbits(128),
+            "trace": "%0400x" % random.getrandbits(1600),
             "note": "customer viewed the product page and added it to the basket " * 6}
     return json.dumps(body).encode()[:1000].ljust(1000, b" ")
 
-PAYLOAD = [record(i) for i in range(2000)]               # reused, so generation costs nothing
 
-def topic_bytes(topic):
-    """Bytes the broker stored for a topic (kafka-log-dirs)."""
-    out = kafka("kafka-log-dirs.sh", "--describe", "--topic-list", topic)
-    data = json.loads(out[out.index("{"):])
-    return sum(p["size"] for d in data["brokers"][0]["logDirs"] for p in d["partitions"])
+PAYLOAD = [record(i) for i in range(2000)]  # built once, so generating records costs nothing in the tests
 
-def send(topic, n, **config):
-    """Produce n records, wait for every delivery report, return (seconds, errors)."""
+
+def send(topic, count, **config):
+    """Produce `count` records, wait for every delivery report, return (seconds, errors)."""
     errors = []
-    p = Producer({"bootstrap.servers": BOOTSTRAP, **config})
+    producer = Producer({"bootstrap.servers": BOOTSTRAP, **config})
     start = time.perf_counter()
-    for i in range(n):
+    for i in range(count):
         while True:
             try:
-                p.produce(topic, PAYLOAD[i % len(PAYLOAD)], on_delivery=lambda err, msg: errors.append(err) if err else None)
+                producer.produce(topic, PAYLOAD[i % len(PAYLOAD)],
+                                 on_delivery=lambda err, msg: errors.append(err) if err else None)
                 break
-            except BufferError:
-                p.poll(0.01)
+            except BufferError:  # local queue is full: let the client send something first
+                producer.poll(0.01)
         if i % 1000 == 0:
-            p.poll(0)
-    p.flush()
+            producer.poll(0)
+    producer.flush()
     return time.perf_counter() - start, len(errors)
 
-def compare(measure, configs, reps=5):
-    """Run every configuration `reps` times in turn and keep the best run of each.
+
+def compare(measure, configs, repeats=5):
+    """Run every configuration `repeats` times in turn and keep the best run of each.
 
     One run on a laptop is too noisy to compare; interleaving cancels slow drift."""
     best = {label: float("inf") for label in configs}
-    for _ in range(reps):
-        for label, cfg in configs.items():
-            best[label] = min(best[label], measure(cfg))
+    for _ in range(repeats):
+        for label, config in configs.items():
+            best[label] = min(best[label], measure(config))
     return best
 
-def rate(n, seconds):
-    return f"{n / seconds:,.0f} msg/s = {n * 1000 / seconds / 1e6:.0f} MB/s"
+
+def rate(count, seconds):
+    return f"{count / seconds:,.0f} msg/s = {count * 1000 / seconds / 1e6:.0f} MB/s"
 ```
 
-## Из чего складывается скорость записи
+- `record` строит запись заказа-события ровно в 1000 байт; `PAYLOAD` — готовый набор, чтобы создание записей не входило в замер.
+- `send` отправляет `count` записей и ждёт отчётов о доставке; при переполнении локальной очереди (`BufferError`) клиент даёт ей разгрузиться.
+- `compare` запускает все настройки **по кругу** несколько раз и берёт лучший результат каждой: один прогон на ноутбуке слишком шумный, а чередование убирает дрейф (фоновую нагрузку, прогрев).
+- `rate` переводит время в записи и мегабайты в секунду.
 
-Производитель не отправляет записи по одной. Метод `produce` кладёт запись в очередь, а фоновый поток собирает записи одной партиции в **пакет** (batch) и отправляет его одним запросом. Пакет закрывается, когда набрался нужный размер (`batch.size`, `batch.num.messages`) или истекло время ожидания `linger.ms`. Пакет — единица всего: сжатия, записи в журнал, репликации и чтения.
-
-| Что | Влияние |
-|---|---|
-| `linger.ms` | сколько ждать, пока наберётся пакет: больше — крупнее пакеты и выше задержка |
-| `batch.size`, `batch.num.messages` | предел размера пакета |
-| `compression.type` | сжатие пакета: меньше сети и диска, больше процессора |
-| `acks` | сколько реплик подтверждают запись ([модуль 07](../07-replication-and-availability/basics.ru.md)) |
-| число партиций | параллелизм записи и чтения |
+**Абсолютные цифры в модуле не переносятся на другое железо:** брокер и клиент работают на одной машине, клиент — один процесс Python. Важны соотношения. Результаты ниже получены на ноутбуке с запущенными фоновыми контейнерами; в других запусках числа различались в разы.
 
 ## Пакетирование
 
-Опыт: 50 000 записей по 1 КБ, четыре настройки по кругу:
+Метод `produce` не отправляет запись сразу: он кладёт её в очередь клиента, а фоновый поток собирает записи одной партиции в **пакет** (batch) и шлёт его одним запросом. Пакет закрывается, когда набрался нужный размер (`batch.size`, `batch.num.messages`) или истекло время ожидания `linger.ms`. Пакет — единица всего: сжатия, записи в журнал, репликации и чтения.
+
+| Настройка | Влияние |
+|---|---|
+| `linger.ms` | сколько ждать, пока наберётся пакет: больше — крупнее пакеты и выше задержка |
+| `batch.size`, `batch.num.messages` | предел размера пакета |
+| `compression.type` | сжатие пакета: меньше сети и диска, больше процессора ([продвинутая теория](advanced.ru.md)) |
+| `acks` | сколько реплик подтверждают запись ([модуль 07](../07-replication-and-availability/basics.ru.md)) |
+| число партиций | параллелизм записи и чтения |
+
+Опыт: по 50 000 записей по 1 КБ, четыре настройки по кругу, лучший из пяти замеров.
+
+`batching.py`:
+
 ```python
-N = 50_000
-fresh("perf")
-send("perf", 20_000)                                        # warm-up
-configs = {"defaults": {}, "linger.ms=0": {"linger.ms": 0}, "linger.ms=50": {"linger.ms": 50},
-           "no batching (1 record per batch)": {"batch.num.messages": 1, "linger.ms": 0}}
-for label, seconds in compare(lambda cfg: send("perf", N, **cfg)[0], configs).items():
-    print(f"{label:<32} {rate(N, seconds)}")
+from perf_utils import compare, fresh_topic, rate, send
+
+COUNT = 50_000
+fresh_topic("perf")
+send("perf", 20_000)  # warm-up: connections, page cache
+configs = {
+    "defaults": {},
+    "linger.ms=0": {"linger.ms": 0},
+    "linger.ms=50": {"linger.ms": 50},
+    "no batching (1 record per batch)": {"batch.num.messages": 1, "linger.ms": 0},
+}
+for label, seconds in compare(lambda config: send("perf", COUNT, **config)[0], configs).items():
+    print(f"{label:<32} {rate(COUNT, seconds)}")
 ```
 
 ```text
-defaults                         295,400 msg/s = 295 MB/s
-linger.ms=0                      231,353 msg/s = 231 MB/s
-linger.ms=50                     297,363 msg/s = 297 MB/s
-no batching (1 record per batch) 8,217 msg/s = 8 MB/s
+defaults                         45,551 msg/s = 46 MB/s
+linger.ms=0                      48,315 msg/s = 48 MB/s
+linger.ms=50                     43,473 msg/s = 43 MB/s
+no batching (1 record per batch) 3,487 msg/s = 3 MB/s
 ```
 
-- **Без пакетирования** (одна запись на пакет) скорость упала в 35 раз: каждая запись платит за отдельный запрос.
-- Разница между `linger.ms` 0, 5 (по умолчанию) и 50 на этом стенде **в пределах шума**: клиент Python не успевает набрать нагрузку, при которой ожидание пакета что-то меняет. На быстром клиенте и сети эффект появляется раньше.
-- Не принимайте решение по таким цифрам: сначала измерьте на своей нагрузке.
+Разбор:
+
+- **Без пакетирования** (одна запись на пакет, последняя строка) скорость упала примерно в 13 раз: каждая запись платит за отдельный запрос.
+- Разница между `linger.ms` 0, 5 (по умолчанию) и 50 **в пределах шума**: клиент Python отправляет записи не так быстро, чтобы ожидание пакета что-то меняло. Пакеты набираются сами, пока клиент занят. На быстром клиенте эффект `linger.ms` заметнее.
+- Не принимайте решения по таким цифрам: сначала измерьте на своей нагрузке.
+
+Рост скорости с размером пакета виден, если ограничить число записей в пакете (`batch.num.messages`), по 30 000 записей, три замера:
+
+```text
+batch.num.messages=1         3,318 msg/s = 3 MB/s
+batch.num.messages=10        10,415 msg/s = 10 MB/s
+batch.num.messages=100       25,365 msg/s = 25 MB/s
+batch.num.messages=10000     36,436 msg/s = 36 MB/s
+```
+
+Скорость растёт с числом записей в пакете, но замедляется: с 1 до 100 прирост в 8 раз, со 100 до 10 000 — только в 1,4 раза. Первые записи пакета окупают накладные расходы запроса, дальше выигрыш мал.
 
 ## Значения по умолчанию у разных клиентов
 
@@ -144,21 +216,33 @@ no batching (1 record per batch) 8,217 msg/s = 8 MB/s
 
 ## Задержка против пропускной способности
 
-`linger.ms` — прямая плата за пакеты. Опыт: по одной записи с паузой, ожидание отчёта о доставке:
+`linger.ms` — прямая плата за пакеты: производитель ждёт, не придёт ли ещё запись. Если записи идут редко, ожидание — чистая потеря времени. Опыт: по одной записи с паузой, ожидание отчёта о доставке каждой.
+
+`latency.py`:
+
 ```python
-def latencies(n, **config):
+import time
+
+from confluent_kafka import Producer
+
+from perf_utils import BOOTSTRAP, PAYLOAD
+
+
+def latencies(count, **config):
     """Per-record latency in ms (produce call to delivery report) for a slow trickle of records."""
     done = []
-    p = Producer({"bootstrap.servers": BOOTSTRAP, **config})
-    for i in range(n):
-        before, t0 = len(done), time.perf_counter()
-        p.produce("perf", PAYLOAD[i], on_delivery=lambda err, msg: done.append((time.perf_counter() - t0) * 1000))
-        while len(done) == before:                          # wait for this record's delivery report
-            p.poll(0.0005)
+    producer = Producer({"bootstrap.servers": BOOTSTRAP, **config})
+    for i in range(count):
+        before, started = len(done), time.perf_counter()
+        producer.produce("perf", PAYLOAD[i],
+                         on_delivery=lambda err, msg: done.append((time.perf_counter() - started) * 1000))
+        while len(done) == before:  # wait for this record's delivery report
+            producer.poll(0.0005)
         time.sleep(0.02)
-    p.flush()
+    producer.flush()
     done.sort()
     return done[len(done) // 2], done[int(len(done) * 0.95)]
+
 
 for linger in (0, 500):
     median, p95 = latencies(20, **{"linger.ms": linger})
@@ -166,11 +250,63 @@ for linger in (0, 500):
 ```
 
 ```text
-linger.ms=0    median   43.8 ms   p95   48.6 ms
-linger.ms=500  median  511.1 ms   p95  516.9 ms
+linger.ms=0    median    2.5 ms   p95   47.0 ms
+linger.ms=500  median  507.6 ms   p95  517.2 ms
 ```
 
-При `linger.ms=500` каждая одиночная запись ждёт полсекунды, пока пакет «созреет». Значение 43,8 мс при `linger.ms=0` — завышенная оценка: в других запусках на этой же машине получалось 1,2 мс (таймеры Windows и фоновая нагрузка), поэтому для малых задержек числа ненадёжны, а разница в сотни миллисекунд — надёжна.
+- При `linger.ms=500` каждая одиночная запись ждёт полсекунды (медиана 507,6 мс), пока пакет «созреет». Это и есть цена пакетирования.
+- Медиана — типичное значение, p95 — значение, которое не превышают 95% записей. Для задержек смотрят именно процентили, а не среднее: редкие медленные записи в среднем теряются.
+- Малые значения (2,5 мс при `linger.ms=0`) ненадёжны: таймеры Windows и фоновая нагрузка вносят разброс (в другом запуске медиана была выше), а разница в сотни миллисекунд устойчива.
+
+## Как измерять
+
+- **Несколько запусков по кругу**, лучший или медиана — как в `compare`.
+- **Прогрев:** первые записи включают установку соединений и холодный кэш.
+- **Измерять узкое место, а не весь стенд.** Клиент на Python, сеть и брокер дают разные пределы: если клиент загружен на 100%, брокер вы не нагружаете.
+- **Метрики сначала.** Без [мониторинга](../09-monitoring/basics.ru.md) (отставание, загрузка брокера) настройка превращается в гадание.
+
+## Когда использовать
+
+Две цели настройки противоположны:
+
+| Цель | Что менять | Цена |
+|---|---|---|
+| Максимум записей в секунду | больше `linger.ms`, крупные пакеты, сжатие | задержка отправки выше |
+| Минимум задержки | `linger.ms=0`, мелкие пакеты | больше запросов на запись, меньше пропускная способность |
+| Надёжность | `acks=all`, идемпотентность ([модуль 05](../05-delivery-semantics/basics.ru.md)) | подтверждения дольше |
+
+Пакетная выгрузка и аналитические события — в сторону пропускной способности. Платёжные подтверждения, интерактивные запросы — в сторону задержки.
+
+| Критерий | Kafka | [RabbitMQ](../../../rabbitmq/modules/10-performance/basics.ru.md) | База данных как очередь |
+|---|---|---|---|
+| Основной выигрыш | пакеты и последовательная запись: сотни тысяч записей в секунду на брокер | низкая задержка для отдельных сообщений | простота, транзакции |
+| Цена пакетирования | задержка на `linger.ms` | подтверждения издателя по сообщениям или пачкам | блокировки и нагрузка на таблицы |
+| Масштаб | партиции и брокеры | очереди и узлы | вертикальный рост |
+
+Сравнительные числа зависят от железа, формата данных и настроек; это ориентиры, а не измерения.
+
+## Попробуйте сами
+
+<details>
+<summary>1. Почему при <code>batch.num.messages=1</code> скорость на порядок ниже?</summary>
+
+Каждая запись уходит отдельным запросом, и на неё приходятся все накладные расходы: заголовок запроса, обработка брокером, отчёт о доставке. В опыте скорость составила около 3 тыс. записей в секунду против десятков тысяч при обычном пакетировании.
+
+</details>
+
+<details>
+<summary>2. Установите <code>linger.ms=500</code> и отправьте одну запись с <code>flush()</code>. Сколько займёт отправка?</summary>
+
+С `flush()` отправка заняла около 14 мс: `flush()` заставляет клиент отправить накопленное, не дожидаясь `linger.ms`. Если же ждать только отчёта о доставке (цикл `poll`, как в `latency.py`), запись ждёт около 505 мс.
+
+</details>
+
+<details>
+<summary>3. Почему для оценки задержки берут p95, а не среднее?</summary>
+
+Среднее скрывает редкие медленные записи: 5% записей с большой задержкой почти не меняют среднего, но пользователи их замечают. Процентиль показывает, какую задержку не превышает заданная доля записей.
+
+</details>
 
 ## Типичные ошибки новичков
 
@@ -179,6 +315,18 @@ linger.ms=500  median  511.1 ms   p95  516.9 ms
 - ❌ Переносить настройки Java-клиента на librdkafka → ✅ сверять значения по умолчанию своего клиента.
 - ❌ Мерить скорость клиента и считать её скоростью брокера → ✅ следить за загрузкой клиента, брокера и сети по отдельности.
 - ❌ Оптимизировать без метрик → ✅ сначала [мониторинг](../09-monitoring/basics.ru.md).
+- ❌ Оценивать задержку по среднему → ✅ смотреть медиану и p95/p99.
+
+## Итоги
+
+- Kafka быстра благодаря последовательной записи, страничному кэшу ОС, пакетам и копированию без лишних шагов.
+- Производитель собирает записи в пакеты; пакет закрывается по размеру или по `linger.ms`.
+- Пакетирование даёт на порядок больше записей в секунду; без него каждая запись платит за отдельный запрос.
+- `linger.ms` — компромисс: больше пропускная способность, но выше задержка одиночной записи.
+- Настройки по умолчанию у Java-клиента и librdkafka различаются; сверяйте свои.
+- Измеряйте по кругу, смотрите процентили и сначала подключите мониторинг.
+
+**Дальше:** скорость есть, но кто угодно может подключиться и читать заказы. Как защитить кластер: шифрование, аутентификация, права доступа? Ответ — в [модуле 11 · Безопасность](../11-security/overview.ru.md). Сжатие, число партиций и параметры выборки потребителя — в [продвинутой теории](advanced.ru.md).
 
 ## Связанные материалы
 

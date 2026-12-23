@@ -15,7 +15,7 @@ updated: 2026-11-24
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решайте сами; подсказки и решения — под спойлерами. Нужны кластер Kafka и воркер Connect в режиме distributed с `connect-file-*.jar` в `plugin.path` (см. [как проверялся код](basics.ru.md#как-проверялся-код)); REST — на `http://localhost:18083`. Решения запускались на Kafka 4.3.1. По окончании удалите контейнер `connect`.
+> Решайте сами; подсказки и решения — под спойлерами. Нужны кластер Kafka и воркер Connect в режиме distributed с `connect-file-*.jar` в `plugin.path` (см. [подготовку](basics.ru.md#подготовка)); REST — на `http://localhost:8083`. Решения запускались на Kafka 4.3.1. По окончании удалите контейнер `connect`.
 
 ## 1. 🟢 Источник
 

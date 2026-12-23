@@ -83,7 +83,7 @@ carol with PLAIN             -> _TRANSPORT: sasl_ssl://localhost:9094/bootstrap:
 
 Клиент проверяет два свойства сертификата брокера: что он выдан доверенным центром и что **имя хоста** совпадает с адресом (проверка имени включена по умолчанию, документация):
 ```python
-probe({**conf("alice", "alice-secret"), "ssl.ca.location": "sec/tls/server.pem"}, "wrong CA file")
+probe({**conf("alice", "alice-secret"), "ssl.ca.location": "conf/server.pem"}, "wrong CA file")
 probe({**conf("alice", "alice-secret"), "bootstrap.servers": "127.0.0.2:9094"}, "host name not in the cert")
 probe({**conf("alice", "alice-secret"), "bootstrap.servers": "127.0.0.2:9094",
        "enable.ssl.certificate.verification": False}, "same, verification off")

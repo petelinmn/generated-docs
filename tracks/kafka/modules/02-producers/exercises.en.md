@@ -39,7 +39,7 @@ See the [basics](basics.en.md#an-explicit-partition).
 
 **Task:** send 20,000 records with `acks=0`, `1` and `all` and print the offset from the report of the first records.
 
-**Expected output:** with `acks=0` the offset is `None`, with `1` and `all` numbers.
+**Expected output:** with `acks=0` some records have the offset `None` (how many changes from run to run), with `1` and `all` all records have numbers.
 
 <details><summary>Hint</summary>
 

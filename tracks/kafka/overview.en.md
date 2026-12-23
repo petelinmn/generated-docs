@@ -26,6 +26,14 @@ Kafka differs from a classic queue broker (see [RabbitMQ](../rabbitmq/overview.e
 
 Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
 
+## How to read the track
+
+The track is written as a textbook: read the modules of [part 1](#part-1-fundamentals) in a row, in roadmap order. Each basics file explains terms at first use and contains complete programs you can run.
+
+- **The running example** is the orders of an online shop. In module 01 they are written into the `orders` topic for the first time, and later modules develop the same example.
+- **Before you start**, bring up the broker (the "Environment" section below) and install `confluent-kafka`; the exact commands are in the "Preparation" of module [01](modules/01-kafka-basics/basics.en.md#preparation).
+- Each module has a "When to use" section with scenarios and a comparison with alternatives, and ends with a summary and a link to the next step.
+
 ## Environment
 
 | What | Tool |

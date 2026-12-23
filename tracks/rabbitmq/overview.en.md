@@ -26,6 +26,14 @@ The classic protocol is AMQP 0-9-1; RabbitMQ also speaks AMQP 1.0, MQTT, STOMP a
 
 Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
 
+## How to read the track
+
+The track is written as a textbook: read the modules of [part 1](#part-1-fundamentals) in order, following the roadmap. Each basic file explains terms at first use and contains complete programs that can be run.
+
+- **The running example** is the orders of an online shop. In module 01 the first order is sent through the broker, and the following modules develop this example: routing, queues, reliability, retries.
+- **Before starting**, bring up the broker (the "Environment" section below) and install `pika`; the exact commands are in the "Preparation" of module [01](modules/01-messaging-basics/basics.en.md#preparation).
+- Each module has a "When to use" section with scenarios and a comparison with alternatives, and ends with a "Summary" and a link to the next step.
+
 ## Environment
 
 | What | Tool |
