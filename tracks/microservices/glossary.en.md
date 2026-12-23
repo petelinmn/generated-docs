@@ -406,3 +406,27 @@ Interaction in which one operation needs many small calls between services. [Mor
 <!-- match: dependency cycle, circular dependency -->
 
 A situation where services depend on each other in a loop, directly or through a chain; it requires coordinated deployment. [More](modules/17-antipatterns/basics.en.md)
+
+## Active-active and active-passive
+
+<!-- match: active-active, active-passive -->
+
+Active-active: regions serve traffic at the same time. Active-passive: one serves, the others are on standby. [More](modules/18-multi-region-and-cost/basics.en.md)
+
+## RPO and RTO
+
+<!-- match: rpo, rto, recovery point objective, recovery time objective -->
+
+RPO is the allowed data loss measured in time; RTO is the allowed recovery time. [More](modules/18-multi-region-and-cost/basics.en.md)
+
+## Data residency
+
+<!-- match: data residency -->
+
+A requirement to store and process data in particular regions or countries. [More](modules/18-multi-region-and-cost/basics.en.md)
+
+## FinOps
+
+<!-- match: finops -->
+
+The practice of managing cloud spending jointly by engineers, finance and the business. [More](modules/18-multi-region-and-cost/basics.en.md)

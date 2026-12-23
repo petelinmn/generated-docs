@@ -406,3 +406,27 @@ TLS, в котором обе стороны предъявляют сертиф
 <!-- match: цикл зависимостей, циклическая зависимость, dependency cycle -->
 
 Ситуация, когда сервисы прямо или через цепочку зависят друг от друга по кругу; требует согласованного развёртывания. [Подробнее](modules/17-antipatterns/basics.ru.md)
+
+## Active-active и active-passive
+
+<!-- match: active-active, active-passive, активный-активный, активный-пассивный -->
+
+Active-active: регионы обслуживают трафик одновременно. Active-passive: один обслуживает, другие в резерве. [Подробнее](modules/18-multi-region-and-cost/basics.ru.md)
+
+## RPO и RTO
+
+<!-- match: rpo, rto, recovery point objective, recovery time objective -->
+
+RPO — допустимая потеря данных по времени; RTO — допустимое время восстановления. [Подробнее](modules/18-multi-region-and-cost/basics.ru.md)
+
+## Резидентность данных
+
+<!-- match: резидентность данных, data residency -->
+
+Требование хранить и обрабатывать данные в определённых регионах или странах. [Подробнее](modules/18-multi-region-and-cost/basics.ru.md)
+
+## FinOps
+
+<!-- match: finops -->
+
+Практика управления облачными расходами совместно инженерами, финансами и бизнесом. [Подробнее](modules/18-multi-region-and-cost/basics.ru.md)
