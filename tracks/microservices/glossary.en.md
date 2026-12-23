@@ -430,3 +430,9 @@ A requirement to store and process data in particular regions or countries. [Mor
 <!-- match: finops -->
 
 The practice of managing cloud spending jointly by engineers, finance and the business. [More](modules/18-multi-region-and-cost/basics.en.md)
+
+## Idempotency key
+
+<!-- match: idempotency key -->
+
+A unique operation identifier by which a repeated request returns the first result without performing the action again. [More](modules/19-case-study/basics.en.md)
