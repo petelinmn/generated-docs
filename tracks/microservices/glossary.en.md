@@ -268,3 +268,33 @@ A replacement of a real dependency in a test: a stub, a fake implementation, a s
 <!-- match: component test, component tests -->
 
 A test of one service as a whole (with real logic) with its external dependencies replaced. [More](modules/11-testing/basics.en.md)
+
+## Rolling update
+
+<!-- match: rolling update, rolling -->
+
+Replacing instances with a new version one by one, with a health check at every step. [More](modules/12-deployment/basics.en.md)
+
+## Blue-green
+
+<!-- match: blue-green, blue green -->
+
+Two identical sets (current and new): traffic is switched over entirely, rollback is switching back. [More](modules/12-deployment/basics.en.md)
+
+## Canary release
+
+<!-- match: canary, canary release -->
+
+Releasing a new version first to a small share of traffic, comparing metrics before a full release. [More](modules/12-deployment/basics.en.md)
+
+## Feature flag
+
+<!-- match: feature flag, feature toggle -->
+
+A condition in code that enables a feature without a new deployment; separates releasing code from enabling a capability. [More](modules/12-deployment/basics.en.md)
+
+## GitOps
+
+<!-- match: gitops -->
+
+An approach: the desired system state is stored in Git and an operator automatically brings the environment to it. [More](modules/12-deployment/basics.en.md)
