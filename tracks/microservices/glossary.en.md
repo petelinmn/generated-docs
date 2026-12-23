@@ -322,3 +322,27 @@ A technique: hide an implementation behind an interface, add a new one and switc
 <!-- match: shadow mode, shadow traffic -->
 
 The new implementation receives the same requests but its result is only compared with the old one and not returned to the user. [More](modules/13-migration/basics.en.md)
+
+## Sidecar
+
+<!-- match: sidecar -->
+
+A helper process running beside a service instance and taking over cross-cutting concerns. [More](modules/14-sidecar-and-service-mesh/basics.en.md)
+
+## Service mesh
+
+<!-- match: service mesh -->
+
+An infrastructure layer of proxies beside services and a common control plane; gives retries, mTLS, metrics and routing without code changes. [More](modules/14-sidecar-and-service-mesh/basics.en.md)
+
+## Data plane and control plane
+
+<!-- match: data plane, control plane -->
+
+The data plane is the proxies through which traffic flows; the control plane hands them policies. [More](modules/14-sidecar-and-service-mesh/basics.en.md)
+
+## Ambassador
+
+<!-- match: ambassador -->
+
+A proxy beside a client that serves its outgoing calls to external services. [More](modules/14-sidecar-and-service-mesh/basics.en.md)
