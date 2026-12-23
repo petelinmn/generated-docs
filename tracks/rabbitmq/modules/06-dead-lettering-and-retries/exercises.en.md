@@ -15,7 +15,7 @@ updated: 2026-12-01
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve on your own; hints and solutions are under spoilers. The solutions were run against a real RabbitMQ 4.4.1 with pika 1.5.0 using the helpers `get` and `show` from the [basic theory](basics.en.md#how-the-code-was-verified). Delete the queues and exchanges you create.
+> Solve on your own; hints and solutions are under spoilers. The solutions ran against RabbitMQ 4.4.2 with pika 1.5.2. The helpers come from [Preparation](basics.en.md#preparation): `from rabbit_utils import channel as ch, get, show`. Delete the queues and exchanges you create.
 
 ## 1. 🟢 A rejected message
 
