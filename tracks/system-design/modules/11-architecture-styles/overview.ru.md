@@ -57,6 +57,7 @@ bus.Subscribe<OrderPlaced>(e => Invoices[e.OrderId] = e.Total);
 
 ## Связанные материалы
 
+- [Микросервисная архитектура](../../../microservices/overview.ru.md) — отдельный трек со всеми паттернами
 - Пререквизиты: [сообщения и события](../08-messaging-and-events/overview.ru.md), [распределённые транзакции](../10-distributed-transactions/overview.ru.md)
 - Внутри приложения: [C#: архитектура](../../../csharp/modules/21-architecture/overview.ru.md)
 - Развёртывание: [Kubernetes: deployments](../../../kubernetes/modules/05-deployments/overview.ru.md)

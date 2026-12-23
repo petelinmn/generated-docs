@@ -57,6 +57,7 @@ bus.Subscribe<OrderPlaced>(e => Invoices[e.OrderId] = e.Total);
 
 ## Related materials
 
+- [Microservices architecture](../../../microservices/overview.en.md) — a separate track with all the patterns
 - Prerequisites: [messaging and events](../08-messaging-and-events/overview.en.md), [distributed transactions](../10-distributed-transactions/overview.en.md)
 - Inside an application: [C#: architecture](../../../csharp/modules/21-architecture/overview.en.md)
 - Deployment: [Kubernetes: deployments](../../../kubernetes/modules/05-deployments/overview.en.md)

@@ -91,6 +91,7 @@ The expert files of all 17 modules have been expanded according to the original 
 
 ## Related tracks
 
+- [Microservices architecture](../microservices/overview.en.md) — a catalog of microservice patterns
 - [C# / .NET](../csharp/overview.en.md) — the language and platform of the examples
 - [Kubernetes](../kubernetes/overview.en.md) — where services run and scale
 - [PostgreSQL](../postgresql/overview.en.md) — relational storage

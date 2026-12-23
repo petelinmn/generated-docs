@@ -1,0 +1,54 @@
+---
+title: "Glossary: microservices"
+lang: en
+track: microservices
+kind: track
+doc: glossary
+slug: microservices
+tags: [microservices, glossary]
+versions: "Python 3.13"
+status: draft
+updated: 2026-12-23
+---
+
+# Glossary: microservices
+
+🌐 [Русский](glossary.ru.md) · **English**
+
+Short explanations of concepts. On the site these words are lightly highlighted in the text, and a click opens the explanation. The highlighting can be turned off with the "Hints" switch in the site header.
+
+## Microservice
+
+<!-- match: microservice, microservices -->
+
+A small service around one business capability: it owns its data, is deployed independently and talks to others over the network. [More](modules/01-what-are-microservices/basics.en.md)
+
+## Monolith
+
+<!-- match: monolith, monoliths, monolithic -->
+
+An application built and deployed as a single unit, usually with one database. [More](modules/01-what-are-microservices/basics.en.md)
+
+## Modular monolith
+
+<!-- match: modular monolith, modular monoliths -->
+
+A monolith with clear module boundaries inside: each module owns its data and talks to others through an explicit interface. [More](modules/01-what-are-microservices/basics.en.md)
+
+## Distributed monolith
+
+<!-- match: distributed monolith, distributed monoliths -->
+
+A system of services that cannot be deployed or changed separately: all the cost of microservices and none of the gains. [More](modules/01-what-are-microservices/advanced.en.md)
+
+## Conway's law
+
+<!-- match: Conway's law, Conway’s law -->
+
+A system's architecture mirrors the communication structure of the organization that builds it. [More](modules/01-what-are-microservices/advanced.en.md)
+
+## Independent deployment
+
+<!-- match: independent deployment, independently deployable, deployed independently -->
+
+The ability to release a new version of one service without touching the others. The main sign of a real microservice. [More](modules/01-what-are-microservices/basics.en.md)

@@ -1623,6 +1623,36 @@
 - [ ] 15-byzantine-faults
 - [ ] 16-testing-distributed-systems
 
+## microservices
+
+### Часть 1. Основы
+
+- [ ] 01-what-are-microservices
+- [ ] 02-decomposition
+- [ ] 03-communication
+- [ ] 04-data-management
+- [ ] 05-gateway-and-discovery
+
+### Часть 2. Продвинутые темы
+
+- [ ] 06-resilience
+- [ ] 07-sagas-and-consistency
+- [ ] 08-event-driven
+- [ ] 09-observability
+- [ ] 10-security
+- [ ] 11-testing
+- [ ] 12-deployment
+
+### Часть 3. Темы для опытных
+
+- [ ] 13-migration
+- [ ] 14-sidecar-and-service-mesh
+- [ ] 15-versioning-and-evolution
+- [ ] 16-organization
+- [ ] 17-antipatterns
+- [ ] 18-multi-region-and-cost
+- [ ] 19-case-study
+
 ## testing
 
 ### Часть 1. Основы

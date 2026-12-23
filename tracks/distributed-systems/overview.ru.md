@@ -61,6 +61,7 @@ updated: 2026-12-15
 
 ## Связанные треки
 
+- [Микросервисная архитектура](../microservices/overview.ru.md) — применение теории к сервисам
 - [Архитектура и system design](../system-design/overview.ru.md) — практика масштабирования
 - [Сети](../networks/overview.ru.md) — ненадёжная сеть как исходная модель
 - [Устройство баз данных](../databases-internals/overview.ru.md) — репликация и транзакции

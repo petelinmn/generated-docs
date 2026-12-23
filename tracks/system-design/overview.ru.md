@@ -91,6 +91,7 @@ System design — это умение превратить требования 
 
 ## Связанные треки
 
+- [Микросервисная архитектура](../microservices/overview.ru.md) — каталог паттернов микросервисов
 - [C# / .NET](../csharp/overview.ru.md) — язык и платформа, на которых написаны примеры
 - [Kubernetes](../kubernetes/overview.ru.md) — где живут и масштабируются сервисы
 - [PostgreSQL](../postgresql/overview.ru.md) — реляционное хранилище

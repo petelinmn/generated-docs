@@ -61,6 +61,7 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are ge
 
 ## Related tracks
 
+- [Microservices architecture](../microservices/overview.en.md) — the theory applied to services
 - [System design](../system-design/overview.en.md) — scaling in practice
 - [Networks](../networks/overview.en.md) — the unreliable network as the starting model
 - [Database internals](../databases-internals/overview.en.md) — replication and transactions
