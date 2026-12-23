@@ -124,3 +124,27 @@ A gateway for a specific kind of client (web, mobile app) that assembles and tri
 <!-- match: service discovery, service registry -->
 
 The mechanism by which clients find the addresses of live instances of a service while they come and go. [More](modules/05-gateway-and-discovery/basics.en.md)
+
+## Circuit breaker
+
+<!-- match: circuit breaker -->
+
+A pattern: after a series of failures calls to a dependency stop for a while and are rejected at once, letting it recover. [More](modules/06-resilience/basics.en.md)
+
+## Bulkhead
+
+<!-- match: bulkhead -->
+
+An isolation pattern: each dependency has its own resource pool, and a failure of one does not exhaust the shared one. [More](modules/06-resilience/basics.en.md)
+
+## Exponential backoff
+
+<!-- match: exponential backoff, backoff, jitter -->
+
+Each next attempt waits twice as long; randomness (jitter) keeps clients from retrying at the same time. [More](modules/06-resilience/basics.en.md)
+
+## Fallback
+
+<!-- match: fallback, substitute answer -->
+
+A substitute answer when a dependency fails: a cached value, a default or a simplified mode. [More](modules/06-resilience/basics.en.md)
