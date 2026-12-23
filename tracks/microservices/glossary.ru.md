@@ -196,3 +196,27 @@ updated: 2026-12-23
 <!-- match: upcasting, upcaster, апкастинг -->
 
 Преобразование старого события в текущую версию схемы при чтении. [Подробнее](modules/08-event-driven/basics.ru.md)
+
+## Correlation id
+
+<!-- match: correlation id, идентификатор корреляции, trace id -->
+
+Идентификатор запроса, который передаётся между сервисами и попадает в каждую запись лога, чтобы связать записи. [Подробнее](modules/09-observability/basics.ru.md)
+
+## Распределённая трассировка
+
+<!-- match: распределённая трассировка, трассировка, tracing, спан, span -->
+
+Запись пути запроса через сервисы в виде дерева спанов с длительностями. [Подробнее](modules/09-observability/basics.ru.md)
+
+## SLO
+
+<!-- match: slo, sli, бюджет ошибок, error budget -->
+
+Цель по качеству сервиса (например, 99,9 % успешных запросов), измеряемая индикатором SLI; допустимая доля ошибок — бюджет ошибок. [Подробнее](modules/09-observability/basics.ru.md)
+
+## Liveness и readiness
+
+<!-- match: liveness, readiness, health check, проверка здоровья -->
+
+Проверки: жив ли процесс (liveness) и готов ли он принимать трафик (readiness). [Подробнее](modules/09-observability/basics.ru.md)

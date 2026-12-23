@@ -1,0 +1,253 @@
+---
+title: "Observability: basics"
+lang: en
+track: microservices
+kind: module
+doc: basics
+slug: 09-observability
+part: 2
+tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
+versions: "Python 3.13"
+status: draft
+updated: 2026-12-23
+---
+
+# Observability: basics
+
+🌐 [Русский](basics.ru.md) · **English**
+
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+When an order checkout request passes through the gateway, orders, stock and payment ([05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)), and a delay or error appears somewhere ([06 · Resilience](../06-resilience/overview.en.md)), the question "where did it break?" needs tools. By the end the reader can:
+
+- join log records from different services with one identifier;
+- read metrics through percentiles rather than the average;
+- read a trace tree and find the slow call;
+- distinguish liveness from readiness and know what an SLO is.
+
+The module relies on service boundaries ([02 · Decomposition](../02-decomposition/overview.en.md)), calls between them ([03 · Service communication](../03-communication/overview.en.md)) and resilience to failures ([06 · Resilience](../06-resilience/overview.en.md)).
+
+## Three signals
+
+An analogy: a doctor examining a patient. The log is the medical history ("at 10:05 a complaint of pain"), the metric is the vital signs ("pulse 80, temperature 37"), the trace is the path of tests through departments. One signal does not give the full picture.
+
+| Signal | Answers the question | Example |
+|---|---|---|
+| log | what exactly happened | "charge started" |
+| metric | how much and how fast | p99 = 1165 ms |
+| trace | where time was spent | `payment.charge` 210 ms |
+
+```mermaid
+flowchart LR
+    R[Request] --> GW[Gateway] --> O[Orders] --> S[Stock]
+    O --> P[Payment]
+    GW -. correlation id .-> O
+    O -. correlation id .-> P
+```
+
+## Correlation id
+
+In a monolith all logs of one request sit in one file, one after another. In microservices the records of different services are interleaved. A **correlation id** is an identifier created at the entry and passed into every call (usually in a header); every log record contains it.
+
+```python
+# Correlation id: one id travels through all services so logs can be joined.
+logs = []
+
+def log(service, cid, msg):
+    logs.append((service, cid, msg))
+
+def payment(cid):
+    log("payment", cid, "charge started")
+
+def orders(cid):
+    log("orders", cid, "order received")
+    payment(cid)                          # the id is passed along with the call
+    log("orders", cid, "order done")
+
+orders("req-1")
+orders("req-2")
+print("all logs   :", len(logs))
+print("for req-1  :")
+for s, c, m in logs:
+    if c == "req-1":
+        print(f"  {s:8} {m}")
+```
+
+Output:
+
+```text
+all logs   : 6
+for req-1  :
+  orders   order received
+  payment  charge started
+  orders   order done
+```
+
+### Walkthrough
+
+- Two requests (`req-1`, `req-2`) produced six records, interleaved between services.
+- Filtering by `req-1` shows the whole history of one request: `order received → charge started → order done`, including the payment service record.
+- This works because `orders` passed `cid` to `payment`. If it is not passed, the payment records are lost for that request: passing the identifier is the main rule.
+
+## Metrics and percentiles
+
+A **metric** is a number that changes over time: request count, error rate, duration. For duration the average misleads: a small share of very slow requests barely moves the average, yet real users suffer.
+
+```python
+# Metrics and percentiles: the average hides the slow tail.
+import random
+random.seed(7)
+lat = [random.uniform(20, 60) for _ in range(980)] + [random.uniform(900, 1500) for _ in range(20)]
+lat.sort()
+
+def pct(p):
+    return lat[int(len(lat) * p / 100) - 1]
+
+print(f"avg  = {sum(lat) / len(lat):6.1f} ms")
+print(f"p50  = {pct(50):6.1f} ms")
+print(f"p99  = {pct(99):6.1f} ms")
+```
+
+Output:
+
+```text
+avg  =   61.4 ms
+p50  =   39.0 ms
+p99  = 1165.2 ms
+```
+
+### Walkthrough
+
+- Of 1000 requests 20 (2 %) are very slow (0.9–1.5 s), the rest fast (20–60 ms).
+- The average of 61.4 ms looks acceptable, the median (p50) of 39 ms even better.
+- p99 = 1165 ms exposes the tail: one in a hundred requests waits over a second. A **percentile** pN is the value not exceeded by N % of requests.
+- p95 in this sample is 58.8 ms and shows no tail: the share of slow requests (2 %) is below 5 %. Which percentile to watch depends on user expectations; for critical paths p99 is used.
+
+## Distributed tracing
+
+**Tracing** (distributed tracing) records the path of one request. The unit is a **span**: one operation with a name, a start and a duration. Spans form a tree: each has a parent.
+
+```python
+# Distributed trace: spans with parent links show where the time went.
+import itertools
+spans = []
+ids = itertools.count(1)
+
+def span(trace, parent, name, start, dur):
+    sid = next(ids)
+    spans.append(dict(trace=trace, id=sid, parent=parent, name=name, start=start, dur=dur))
+    return sid
+
+root = span("t1", None, "POST /orders", 0, 300)
+o = span("t1", root, "orders.create", 5, 280)
+span("t1", o, "stock.reserve", 10, 40)
+span("t1", o, "payment.charge", 60, 210)
+
+def show(parent=None, depth=0):
+    for s in spans:
+        if s["parent"] == parent:
+            print(f"{'  ' * depth}{s['name']:<20} {s['dur']:>4} ms")
+            show(s["id"], depth + 1)
+
+show()
+slow = max((s for s in spans if s["name"] not in ("POST /orders", "orders.create")), key=lambda s: s["dur"])
+print("slowest leaf:", slow["name"])
+```
+
+Output:
+
+```text
+POST /orders          300 ms
+  orders.create         280 ms
+    stock.reserve          40 ms
+    payment.charge        210 ms
+slowest leaf: payment.charge
+```
+
+### Walkthrough
+
+- The root span `POST /orders` took 300 ms. Inside it `orders.create` took 280 ms.
+- Its children: `stock.reserve` 40 ms and `payment.charge` 210 ms. Payment contributes the most (`slowest leaf: payment.charge`).
+- Without tracing the logs would have to be matched by hand. The tree shows at once where the time went and which service to optimise.
+
+## Health checks
+
+The platform must know the state of a process.
+
+- **Liveness**: the process is alive and not hung. On failure it is restarted.
+- **Readiness**: the process is ready to accept requests (warmed its cache, connected to the database). On failure traffic stops being sent to it, but it is not restarted.
+
+Mixing them up is dangerous: if liveness checks an external database, when it fails the platform will start restarting all instances, making the problem worse.
+
+## SLO
+
+An **SLI** (service level indicator) is a measured quality indicator (share of successful requests, p99). An **SLO** (objective) is the target for it, for example "99.9 % of requests succeed over 30 days". The allowed error share (0.1 %) is called the **error budget**. While the budget is not exhausted the team ships new things; when it is exhausted, it stabilises.
+
+## When to use
+
+| Situation | What is needed |
+|---|---|
+| a request goes through several services | correlation id and tracing |
+| "on average all is fine, but people complain" | percentiles |
+| the process hung but the port is open | liveness |
+| the service starts slowly | readiness |
+| meaningful alerts are needed | SLO and error budget |
+
+Comparison of approaches:
+
+| Criterion | Logs only | Logs and metrics | Three signals |
+|---|---|---|---|
+| what happened | yes | yes | yes |
+| trends and thresholds | no | yes | yes |
+| where time is lost in a chain | hard | hard | yes (tracing) |
+| cost | low | medium | higher |
+
+Tooling and the stack are in the [observability track](../../../observability/overview.en.md).
+
+## Try it yourself
+
+1. What remains in the `req-1` logs if `orders` does not pass `cid` to `payment`?
+2. Why did p95 in the metrics model not show the slow tail?
+3. Which span in the trace tree should be optimised first, and why?
+
+<details><summary>Answers</summary>
+
+1. Only the `orders` records: the payment records end up without the identifier and do not pass the filter.
+2. The slow requests are 2 %, and p95 ignores the top 5 %; the tail is visible only from p99.
+3. `payment.charge` (210 ms of 300): it contributes the most to the response time.
+
+</details>
+
+## Common beginner mistakes
+
+- ❌ Not passing the correlation id between services.
+- ❌ Looking only at the average response time.
+- ❌ Alerting on every error instead of on symptoms.
+- ❌ Checking external dependencies in liveness.
+- ❌ Logging passwords and personal data.
+
+## Summary
+
+- Three signals: logs, metrics, traces.
+- A correlation id joins the records of one request across services.
+- The average hides the tail: look at percentiles.
+- A trace is a tree of spans; the slow call is visible.
+- Liveness and readiness differ; quality targets are set by SLOs.
+
+**Next:** how to protect such a system — authentication, authorisation and trust between services — is in module 10 · Security.
+
+## Related materials
+
+- [Previous module: event-driven architecture](../08-event-driven/overview.en.md)
+- Next module: 10 · Security
+- [The observability track](../../../observability/overview.en.md)
+- [Resilience](../06-resilience/overview.en.md)
+
+## Sources
+
+- [OpenTelemetry. Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/)
+- [OpenTelemetry. Traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+- [Google SRE Book. Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
+- [Microsoft. Health Endpoint Monitoring pattern](https://learn.microsoft.com/azure/architecture/patterns/health-endpoint-monitoring)

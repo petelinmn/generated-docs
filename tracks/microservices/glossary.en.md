@@ -196,3 +196,27 @@ A view of data for reads built from an event stream; it can be deleted and rebui
 <!-- match: upcasting, upcaster -->
 
 Converting an old event to the current schema version on read. [More](modules/08-event-driven/basics.en.md)
+
+## Correlation id
+
+<!-- match: correlation id, trace id -->
+
+A request identifier passed between services and written into every log record so the records can be joined. [More](modules/09-observability/basics.en.md)
+
+## Distributed tracing
+
+<!-- match: distributed tracing, tracing, span, spans -->
+
+A record of a request's path through services as a tree of spans with durations. [More](modules/09-observability/basics.en.md)
+
+## SLO
+
+<!-- match: slo, sli, error budget -->
+
+A service quality target (for example 99.9 % successful requests) measured by an indicator, the SLI; the allowed error share is the error budget. [More](modules/09-observability/basics.en.md)
+
+## Liveness and readiness
+
+<!-- match: liveness, readiness, health check, health checks -->
+
+Checks: is the process alive (liveness) and is it ready to accept traffic (readiness). [More](modules/09-observability/basics.en.md)
