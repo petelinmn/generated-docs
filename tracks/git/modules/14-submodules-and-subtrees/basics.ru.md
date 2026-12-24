@@ -9,7 +9,7 @@ part: 3
 tags: [git, submodule, subtree, gitlink, dependencies, monorepo]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Подмодули и subtree: базовая теория
@@ -18,7 +18,24 @@ updated: 2026-12-15
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Примеры проверены на Git 2.53 (контейнер Ubuntu 26.04), «сервером» служит локальный каталог.
+## О чём этот модуль
+
+Проекты редко пишутся с нуля: внутри лежат чужие библиотеки, общие компоненты, шаблоны. Копировать их вручную нельзя — теряются история и возможность обновляться. В [модуле 13](../13-large-repositories/basics.ru.md) репозиторий был большим; здесь — составным. К концу модуля читатель умеет:
+
+- подключать репозиторий как подмодуль и клонировать проект с подмодулями;
+- обновлять подмодуль и фиксировать новую версию в родителе;
+- подключать код через `git subtree`;
+- выбирать между подмодулем и subtree.
+
+## Модель: ссылка или копия
+
+Есть два способа включить чужой код в свой репозиторий. **Подмодуль (submodule)** — **ссылка**: родительский репозиторий хранит адрес чужого репозитория (файл `.gitmodules`) и **хеш коммита** (особая запись типа gitlink, режим `160000`). Сами файлы живут в отдельном репозитории внутри папки. **Subtree** — **копия**: файлы библиотеки становятся обычными файлами вашего репозитория; Git помнит, откуда они взяты, и умеет подтягивать обновления. Аналогия: подмодуль — закладка «см. том 3, страница 40», subtree — ксерокопия страниц в вашей папке.
+
+```mermaid
+flowchart LR
+  P["parent repo"] -->|"gitlink: URL + commit hash"| S["submodule (separate repo)"]
+  P2["parent repo"] -->|"files copied under vendor/lib"| T["subtree (part of the parent's history)"]
+```
 
 ## Добавить подмодуль
 
@@ -90,11 +107,97 @@ $ git submodule status
  5e849434d9ed730e30b4be03d66e1f3f98cf1e28 vendor/lib (heads/main)
 ```
 
+## Сценарий: тот же `vendor/lib` через subtree
+
+Подмодуль хранит ссылку на чужой репозиторий, а `git subtree` копирует файлы библиотеки в ваш репозиторий (с историей или одним сжатым коммитом). Разница видна сразу: свежий клон работает без дополнительных команд и файла `.gitmodules`. Команда `subtree` входит в поставку Git (в составе contrib; в Git для Windows и в большинстве дистрибутивов она доступна).
+
+```bash
+git init -q lib && cd lib
+echo "lib v1" > lib.txt && git add . && git commit -qm "lib v1"
+cd ..
+git init -q app && cd app
+echo app > app.txt && git add . && git commit -qm "app"
+echo "--- subtree: the library's files are copied into the project (squashed into one commit)"
+git subtree add --prefix=vendor/lib ../lib main --squash 2>&1 | tail -1
+ls vendor/lib
+git log --oneline
+echo "--- a fresh clone just works: no extra steps, no .gitmodules"
+cd .. && git clone -q app app-clone && ls app-clone/vendor/lib && ls -a app-clone | grep -c gitmodules
+echo "--- the library moves on; pull the new version into the subtree"
+cd lib && echo "lib v2" > lib.txt && git commit -qam "lib v2" && cd ../app
+git subtree pull --prefix=vendor/lib ../lib main --squash -m "Update lib to v2" 2>&1 | tail -1
+cat vendor/lib/lib.txt
+git log --oneline | head -4
+```
+
+```text
+--- subtree: the library's files are copied into the project (squashed into one commit)
+Added dir 'vendor/lib'
+lib.txt
+8906505 Merge commit '294c8a01b26dce107431b667e1dabf6c4fe51f59' as 'vendor/lib'
+294c8a0 Squashed 'vendor/lib/' content from commit 42831ad
+464c0b1 app
+--- a fresh clone just works: no extra steps, no .gitmodules
+lib.txt
+0
+--- the library moves on; pull the new version into the subtree
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+lib v2
+a6a9f78 Update lib to v2
+bb1f884 Squashed 'vendor/lib/' changes from 42831ad..b869f44
+8906505 Merge commit '294c8a01b26dce107431b667e1dabf6c4fe51f59' as 'vendor/lib'
+294c8a0 Squashed 'vendor/lib/' content from commit 42831ad
+```
+
+### Разбор
+
+- `git subtree add --prefix=vendor/lib ../lib main --squash` берёт состояние библиотеки и сжимает её историю в один коммит (`Squashed 'vendor/lib/' content`), затем добавляет коммит слияния. Файлы `vendor/lib` теперь обычные файлы репозитория.
+- Свежий клон сразу содержит `vendor/lib/lib.txt`, а `.gitmodules` нет (`0`): у коллег нет шага `submodule update --init`.
+- `git subtree pull` приносит новую версию библиотеки: в логе видны сжатый коммит `Squashed 'vendor/lib/' changes from …` и коммит слияния с заданным сообщением.
+- Цена: история библиотеки не разделена с исходным репозиторием, а отправить правки обратно сложнее (`git subtree push`); подмодуль, напротив, точно фиксирует версию и остаётся отдельным репозиторием.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| точно зафиксированная версия внешнего репозитория, которую разрабатывают отдельно | подмодуль | копирование файлов |
+| обновлять библиотеку редко, а клон должен «просто работать» | subtree | подмодуль (лишние шаги для всех) |
+| вы часто правите библиотеку и отправляете правки в её репозиторий | подмодуль | subtree (отправка сложнее) |
+| внешняя зависимость пакетного менеджера (npm, NuGet, pip) | пакетный менеджер | подмодуль или subtree |
+| один большой репозиторий, из которого часть публикуют отдельно | `git subtree split` | подмодуль |
+
+Сравнение с аналогами: Пакетные менеджеры (npm, pip, NuGet, Cargo) решают ту же задачу лучше для обычных библиотек: версия указывается в манифесте, сборка воспроизводима. Подмодули и subtree нужны, когда пакета нет, нужны исходники в репозитории или код общий для нескольких ваших проектов. Подмодуль требует дисциплины (отдельные `push`, `update --init`), subtree проще для коллег, но раздувает историю. Подробнее — в [продвинутой теории](advanced.ru.md).
+
+## Попробуйте сами
+
+1. Почему после обычного `git clone` папка подмодуля пуста?
+2. Что нужно сделать в родителе после `git pull` внутри подмодуля, чтобы коллеги получили новую версию?
+3. В каком случае лучше subtree, а не подмодуль?
+
+<details>
+<summary>Ответы</summary>
+
+1. Родитель хранит только ссылку (URL и хеш коммита); содержимое подмодуля скачивает `git submodule update --init` или `git clone --recurse-submodules`.
+2. `git add vendor/lib` и коммит: новый хеш подмодуля записывается в родителе; коллеги получают его через `git pull` и `git submodule update`.
+3. Когда нужно, чтобы клон работал без дополнительных команд, а библиотеку редко меняют: файлы лежат в обычной истории.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Склонировать проект и удивляться пустой папке → ✅ `--recurse-submodules` или `submodule update --init`.
 - ❌ Закоммитить в родителе новый указатель, но не отправить коммит самого подмодуля → ✅ сначала `push` в подмодуле (поможет `push.recurseSubmodules=check`).
 - ❌ Редактировать файлы подмодуля как обычные → ✅ это отдельный репозиторий: у него свои `status`, `commit`, `push`.
+
+## Итоги
+
+- Подмодуль — ссылка на чужой репозиторий и хеш коммита (`.gitmodules` + gitlink); файлы лежат в отдельном репозитории.
+- Обычный клон оставляет папку подмодуля пустой: нужен `--recurse-submodules` или `submodule update --init`.
+- Обновление подмодуля фиксируется коммитом в родителе: `git add vendor/lib && git commit`.
+- `git subtree` копирует файлы в репозиторий; клон работает без дополнительных шагов.
+- Для обычных библиотек лучше пакетный менеджер.
+
+**Дальше:** как защитить историю и доказать авторство — подписи коммитов и работа с секретами — в [модуле 15](../15-signing-and-security/basics.ru.md).
 
 ## Связанные материалы
 
