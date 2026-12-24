@@ -9,7 +9,7 @@ part: 3
 tags: [cd,gitops,argocd,flux,kustomize,promotion,config-repository]
 versions: "GitHub Actions, kustomize 5.8 (kubectl 1.36), Argo CD 3.6, Flux 2.10, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # GitOps in the pipeline: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [08 · Containers in CI](../08-containers-in-ci/basics.en.md) and [Kubernetes: Kustomize](../../../kubernetes/modules/14-kustomize/basics.en.md). The manifests were rendered with `kubectl kustomize` (kubectl 1.36.1, kustomize 5.8.1) without a cluster; git operations were run in local repositories. No GitOps agent was run in this module — its work is shown in [Kubernetes: GitOps](../../../kubernetes/modules/20-gitops/basics.en.md).
+
+## What this module is about
+
+If a pipeline itself runs `kubectl apply` and keeps access to the cluster the actual state of the cluster is known only to the last run and manual edits remain unnoticed. GitOps inverts the scheme: the desired state lies in Git and an agent inside the cluster constantly pulls it and aligns. The module explains the OpenGitOps principles, the difference between push and pull, two repositories, environments as overlays and the role of CI that only changes the image tag; the through scenario in Python models the reconciliation loop, drift and rollback. It builds on [module 11](../11-deployment-strategies/basics.en.md) (how to roll out) and [module 06](../06-secrets-and-environments/basics.en.md) (CI access to environments — which GitOps reduces); Kubernetes manifests are described in the [Kubernetes track](../../../kubernetes/overview.en.md).
+
+By the end of the module the reader can:
+
+- name the four OpenGitOps principles;
+- compare push and pull deployment;
+- separate application and configuration repositories;
+- perform a rollback as `git revert`.
 
 ## What is GitOps
 
@@ -204,6 +215,120 @@ The `deploy(staging): shop 1.5.0` commit is the only thing CI does. The GitOps a
 - Environments in `staging`, `production` branches instead of directories.
 - Plain-text secrets in the configuration repository — you need Sealed Secrets, SOPS or External Secrets.
 - Write access to the config repository for every developer.
+
+## An analogy: a blueprint and a foreman
+
+A blueprint of a building is kept in an archive (Git) with a history of edits. A foreman (an agent) compares the construction with the blueprint every day and fixes deviations even if someone moved a wall their own way. To change the building the blueprint is edited and not the wall. A rollback is returning the previous edition of the blueprint.
+
+```mermaid
+flowchart LR
+  A[app repo CI] -->|builds image, commits new tag| G[(config repo in Git)]
+  G -->|pulls| AG[agent in the cluster]
+  AG -->|reconcile| K[cluster]
+  K -.drift.-> AG
+```
+
+## A scenario: a reconciliation loop
+
+`render` assembles the state of an environment as "base plus overlay" and substitutes the image. `Git` keeps history and a rollback is a new commit with the old value. `reconcile` compares the desired and actual state, aligns it and returns the list of changes. The script `gitops.py` uses only the standard library (Python 3.13); real agents are Argo CD and Flux:
+
+```python
+import copy
+
+base = {"image": "shop:1.0.0", "replicas": 2, "env": "base"}
+overlays = {"staging": {"env": "staging"}, "production": {"env": "production", "replicas": 5}}
+
+def render(environment, commit_image):
+    """Kustomize-like: base + overlay patch; CI only changes the image tag in the config repo."""
+    state = {**copy.deepcopy(base), **overlays[environment]}
+    state["image"] = commit_image
+    return state
+
+class Git:
+    """The source of truth: an append-only history; a rollback is a new commit."""
+    def __init__(self): self.history = []
+    def commit(self, image): self.history.append(image)
+    def revert(self): self.history.append(self.history[-2])
+    @property
+    def head(self): return self.history[-1]
+
+def reconcile(desired, actual):
+    """The agent compares and aligns; returns the list of changes it made."""
+    changes = [f"{k}: {actual.get(k)} -> {v}" for k, v in desired.items() if actual.get(k) != v]
+    actual.update(desired)
+    return changes
+
+git = Git()
+git.commit("shop:1.0.0")
+cluster = {}
+print("first sync:", reconcile(render("production", git.head), cluster))
+print("in sync   :", reconcile(render("production", git.head), cluster))
+
+cluster["replicas"] = 1                       # someone edited the cluster by hand (drift)
+print("drift fixed:", reconcile(render("production", git.head), cluster))
+
+git.commit("shop:1.1.0")                      # CI committed a new image tag
+print("deploy    :", reconcile(render("production", git.head), cluster))
+git.revert()                                  # rollback = git revert, then the same loop
+print("rollback  :", reconcile(render("production", git.head), cluster), "| history:", git.history)
+
+# Push model for comparison: nothing fixes drift until the next pipeline run.
+push_cluster = render("production", "shop:1.0.0"); push_cluster["replicas"] = 1
+print("push model keeps drift:", push_cluster["replicas"])
+print("staging vs production:", render("staging", "shop:1.0.0")["replicas"], render("production", "shop:1.0.0")["replicas"])
+```
+
+```text
+first sync: ['image: None -> shop:1.0.0', 'replicas: None -> 5', 'env: None -> production']
+in sync   : []
+drift fixed: ['replicas: 1 -> 5']
+deploy    : ['image: shop:1.0.0 -> shop:1.1.0']
+rollback  : ['image: shop:1.1.0 -> shop:1.0.0'] | history: ['shop:1.0.0', 'shop:1.1.0', 'shop:1.0.0']
+push model keeps drift: 1
+staging vs production: 2 5
+```
+
+### Walkthrough
+
+- The first synchronization applied the whole state and the second changed nothing (`[]`): reconciliation is idempotent and it is safe to run constantly.
+- Drift: the manual edit `replicas = 1` was fixed by the agent (`replicas: 1 -> 5`) without a person. In the push model the edit would remain until the next pipeline run (the last lines of output).
+- Rollout and rollback: CI only recorded a new tag in the configuration repository and the agent applied it; the rollback is `git revert`, i.e. one more commit (the history has three records) and the agent returned `shop:1.0.0`. History is not rewritten: it is visible who changed production and when.
+- Overlays: `staging` gets `replicas=2` from the base and `production` overrides it with `5`. The common part is stored once and the differences separately.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| GitOps (pull) | Kubernetes, many environments, audit and rollback matter | one server without an orchestrator: a script or push |
+| push from CI | a simple environment, few environments | the requirement "CI has no access to production" |
+| two repositories | different permissions for code and configuration | a small project: one repository suffices |
+| overlays | environments differ little | environments are fundamentally different |
+
+Comparison: Argo CD and Flux are two popular GitOps agents; Helm and Kustomize describe the manifests themselves. Secrets are stored in Git only encrypted (Sealed Secrets, SOPS) or pulled from an external store ([pipeline security](../14-pipeline-security/basics.en.md)).
+
+## Try it yourself
+
+1. Assign `cluster["image"] = "hack"` and run `reconcile`. What is returned?
+2. Add the value `replicas: 1` to the overlay `staging`. Will `production` change?
+3. What happens if the agent is stopped?
+
+<details>
+<summary>Answers</summary>
+
+1. `['image: hack -> shop:1.0.0']`: the agent returned the image from Git.
+2. No: an overlay is applied only to its own environment and `production` remains with `5`.
+3. The cluster keeps working but stops synchronizing: new commits are not applied and drift is not fixed until the agent returns. That is why the state of the agent is monitored too.
+
+</details>
+
+## Summary
+
+- GitOps: the desired state is in Git and an agent in the cluster pulls and aligns.
+- Pull removes access to the cluster from CI and fixes drift automatically.
+- CI builds an image and only changes the tag in the configuration repository.
+- A rollback is a `git revert` commit and the history stays complete.
+
+**Next:** automation extends capabilities but also the attack surface: what can go wrong in the pipeline itself is in the module [Pipeline security](../14-pipeline-security/basics.en.md).
 
 ## Related materials
 
