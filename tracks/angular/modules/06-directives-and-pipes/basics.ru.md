@@ -9,7 +9,7 @@ part: 1
 tags: [angular, directives, pipes]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 06 · Директивы и пайпы: базовая теория
@@ -18,7 +18,23 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Атрибутные директивы и пайпы.
+## О чём этот модуль
+
+В [модуле 04](../04-component-interaction/basics.ru.md) поведение выносилось в компоненты, а в [модуле 05](../05-dependency-injection/basics.ru.md) — в сервисы. Здесь разобраны два способа расширить сами шаблоны: директивы и каналы. К концу модуля читатель умеет:
+
+- написать атрибутную директиву и менять через `host` классы, атрибуты и события элемента;
+- использовать встроенные каналы форматирования;
+- создать собственный канал и объяснить, почему он «чистый».
+
+## Модель: наклейка и фильтр
+
+**Директива** (directive) — наклейка на элемент: добавляет ему поведение или вид, но не создаёт собственной разметки (в отличие от компонента, у которого есть шаблон). **Канал** (pipe) — фильтр в шаблоне: берёт значение слева от `|`, преобразует и отдаёт результат, например `price | currency`. **Чистый** (pure) канал — тот, что вызывается только при изменении входа: одинаковый вход всегда даёт тот же результат, поэтому повторный вызов не нужен.
+
+```mermaid
+flowchart LR
+  V["order.total"] -->|"| currency"| F["$1,234.50"]
+  E["&lt;p [appStatus]&gt;"] -->|"directive host"| R["class status-new + title"]
+```
 
 ## Атрибутная директива
 
@@ -181,6 +197,126 @@ To fix this, import the "UpperCasePipe" class from "@angular/common" and add it 
 5   template: `{{ 'a' | uppercase }}`,
                         ~~~~~~~~~
 ```
+
+## Сценарий: список заказов со статусами
+
+Директива `appStatus` вешает на любой элемент класс и подсказку по статусу заказа. Канал `orderNo` форматирует номер, а `currency` и `date` — встроенные. Счётчик `calls` показывает, как часто работает чистый канал.
+
+```ts
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { Component, Directive, Pipe, PipeTransform, input, signal } from '@angular/core';
+import { render } from './harness';
+
+type Status = 'new' | 'paid' | 'shipped';
+
+// An attribute directive: adds a class and a title to ANY element
+@Directive({
+  selector: '[appStatus]',
+  host: {
+    '[class]': '"status-" + appStatus()',
+    '[attr.title]': '"Status: " + appStatus()',
+  },
+})
+class StatusDirective {
+  readonly appStatus = input.required<Status>();
+}
+
+// A pipe: pure, so it runs only when its input changes
+let calls = 0;
+@Pipe({ name: 'orderNo' })
+class OrderNoPipe implements PipeTransform {
+  transform(id: number): string {
+    calls += 1;
+    return `#${String(id).padStart(5, '0')}`;
+  }
+}
+
+@Component({
+  selector: 'app-orders',
+  imports: [StatusDirective, OrderNoPipe, CurrencyPipe, DatePipe],
+  template: `
+    @for (order of orders(); track order.id) {
+      <p [appStatus]="order.status">
+        {{ order.id | orderNo }} | {{ order.total | currency: 'USD' }} | {{ order.date | date: 'yyyy-MM-dd' : 'UTC' }}
+      </p>
+    }
+  `,
+})
+class Orders {
+  readonly orders = signal([
+    { id: 7, status: 'new' as Status, total: 1234.5, date: new Date(Date.UTC(2026, 11, 7)) },
+    { id: 42, status: 'shipped' as Status, total: 80, date: new Date(Date.UTC(2026, 11, 9)) },
+  ]);
+}
+
+const fixture = await render(Orders);
+const root = fixture.nativeElement as HTMLElement;
+const show = () =>
+  root.querySelectorAll('p').forEach((p) => console.log(`${p.className} | ${p.title} | ${p.textContent!.trim()}`));
+
+show();
+console.log('transform calls after first render:', calls);
+
+// A change of one field of another order: the id values stay the same
+fixture.componentInstance.orders.update((list) => list.map((o) => (o.id === 7 ? { ...o, status: 'paid' as Status } : o)));
+await fixture.whenStable();
+show();
+console.log('transform calls after the status change:', calls);
+
+```
+
+```text
+status-new | Status: new | #00007 | $1,234.50 | 2026-12-07
+status-shipped | Status: shipped | #00042 | $80.00 | 2026-12-09
+transform calls after first render: 2
+status-paid | Status: paid | #00007 | $1,234.50 | 2026-12-07
+status-shipped | Status: shipped | #00042 | $80.00 | 2026-12-09
+transform calls after the status change: 2
+```
+
+### Разбор
+
+- Директива не создаёт разметку: она меняет существующий `<p>` через `host` — класс `status-new` и атрибут `title` пришли от неё.
+- Встроенные каналы вывели `$1,234.50` и дату `2026-12-07`; параметры канала разделяются двоеточиями.
+- После первого вывода `transform` вызвался дважды, по одному разу на заказ. Смена статуса заказа 7 создала новый объект заказа, но `id` остался прежним, и чистый канал не вызван снова: `calls` не изменился.
+- Класс и подсказка заказа 7 обновились на `status-paid`: директива следует за входом.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| форматировать значение для показа (дата, деньги, регистр) | канал | метод компонента, который вызывается при каждой проверке |
+| добавить поведение любому элементу (подсветка, фокус, подсказка) | атрибутная директива | копия логики в каждом компоненте |
+| элемент с собственной разметкой | компонент | директива |
+| бизнес-расчёт | сервис или `computed` ([модуль 03](../03-signals/basics.ru.md)) | канал |
+| фильтрация большого списка | `computed` в классе | канал `filter` |
+
+Сравнение с аналогами: Директивы Angular ближе всего к пользовательским хукам и обёрткам из [React](../../../react/modules/09-custom-hooks/basics.ru.md), каналы — к функциям форматирования вроде `Intl` и методов [JavaScript](../../../javascript/modules/08-strings-numbers-dates-regex/basics.ru.md). Вместо старых структурных директив `*ngIf` и `*ngFor` используются блоки `@if` и `@for` ([модуль 02](../02-templates/basics.ru.md)).
+
+## Попробуйте сами
+
+1. Что изменится, если в сценарии заменить `track order.id` на `track $index`?
+2. Почему канал `orderNo` нельзя использовать без `imports`?
+3. Как задать директиве событие клика без `HostListener`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Для этого списка вывод не изменится; различие проявится при перестановке или удалении строк: с `$index` Angular привяжет узлы к позициям, а не к заказам.
+2. Каналы в шаблоне подключаются через `imports` компонента; иначе компилятор сообщает `NG8004: No pipe found` (см. раздел «Канал нужно импортировать»).
+3. В `host`: `'(click)': 'метод()'`, как в примере `Once` (раздел «События хоста»).
+
+</details>
+
+## Итоги
+
+- Атрибутная директива добавляет элементу класс, атрибут или обработчик и не имеет своего шаблона.
+- `host` заменяет `HostBinding` и `HostListener`: привязки пишут в метаданных директивы.
+- Встроенные каналы форматируют даты, деньги, числа и объекты; параметры идут после двоеточия.
+- Собственный канал — класс с методом `transform`; чистый канал вызывается только при изменении входа.
+- И директивы, и каналы нужно перечислить в `imports` компонента.
+
+**Дальше:** шаблоны, сервисы и директивы описывают одну страницу. Как перемещаться между страницами, передавать параметры и защищать маршруты — в [модуле 07](../07-routing/basics.ru.md).
 
 ## Связанные материалы
 

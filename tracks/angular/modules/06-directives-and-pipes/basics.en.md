@@ -9,7 +9,7 @@ part: 1
 tags: [angular, directives, pipes]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 06 · Directives and pipes: basics
@@ -18,7 +18,23 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Attribute directives and pipes.
+## What this module is about
+
+In [module 04](../04-component-interaction/basics.en.md) behaviour was moved into components and in [module 05](../05-dependency-injection/basics.en.md) into services. Here two ways to extend the templates themselves are covered: directives and pipes. By the end of the module the reader can:
+
+- write an attribute directive and change the classes, attributes and events of an element through `host`;
+- use the built-in formatting pipes;
+- create a custom pipe and explain why it is “pure”.
+
+## The model: a sticker and a filter
+
+A **directive** is a sticker on an element: it adds behaviour or looks but creates no markup of its own (unlike a component, which has a template). A **pipe** is a filter in a template: it takes the value to the left of `|`, transforms it and returns the result, for example `price | currency`. A **pure** pipe is one that is called only when its input changes: the same input always gives the same result so a repeated call is not needed.
+
+```mermaid
+flowchart LR
+  V["order.total"] -->|"| currency"| F["$1,234.50"]
+  E["&lt;p [appStatus]&gt;"] -->|"directive host"| R["class status-new + title"]
+```
 
 ## An attribute directive
 
@@ -181,6 +197,126 @@ To fix this, import the "UpperCasePipe" class from "@angular/common" and add it 
 5   template: `{{ 'a' | uppercase }}`,
                         ~~~~~~~~~
 ```
+
+## A scenario: a list of orders with statuses
+
+The `appStatus` directive adds a class and a hint by the order status to any element. The `orderNo` pipe formats the number while `currency` and `date` are built in. The `calls` counter shows how often a pure pipe runs.
+
+```ts
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { Component, Directive, Pipe, PipeTransform, input, signal } from '@angular/core';
+import { render } from './harness';
+
+type Status = 'new' | 'paid' | 'shipped';
+
+// An attribute directive: adds a class and a title to ANY element
+@Directive({
+  selector: '[appStatus]',
+  host: {
+    '[class]': '"status-" + appStatus()',
+    '[attr.title]': '"Status: " + appStatus()',
+  },
+})
+class StatusDirective {
+  readonly appStatus = input.required<Status>();
+}
+
+// A pipe: pure, so it runs only when its input changes
+let calls = 0;
+@Pipe({ name: 'orderNo' })
+class OrderNoPipe implements PipeTransform {
+  transform(id: number): string {
+    calls += 1;
+    return `#${String(id).padStart(5, '0')}`;
+  }
+}
+
+@Component({
+  selector: 'app-orders',
+  imports: [StatusDirective, OrderNoPipe, CurrencyPipe, DatePipe],
+  template: `
+    @for (order of orders(); track order.id) {
+      <p [appStatus]="order.status">
+        {{ order.id | orderNo }} | {{ order.total | currency: 'USD' }} | {{ order.date | date: 'yyyy-MM-dd' : 'UTC' }}
+      </p>
+    }
+  `,
+})
+class Orders {
+  readonly orders = signal([
+    { id: 7, status: 'new' as Status, total: 1234.5, date: new Date(Date.UTC(2026, 11, 7)) },
+    { id: 42, status: 'shipped' as Status, total: 80, date: new Date(Date.UTC(2026, 11, 9)) },
+  ]);
+}
+
+const fixture = await render(Orders);
+const root = fixture.nativeElement as HTMLElement;
+const show = () =>
+  root.querySelectorAll('p').forEach((p) => console.log(`${p.className} | ${p.title} | ${p.textContent!.trim()}`));
+
+show();
+console.log('transform calls after first render:', calls);
+
+// A change of one field of another order: the id values stay the same
+fixture.componentInstance.orders.update((list) => list.map((o) => (o.id === 7 ? { ...o, status: 'paid' as Status } : o)));
+await fixture.whenStable();
+show();
+console.log('transform calls after the status change:', calls);
+
+```
+
+```text
+status-new | Status: new | #00007 | $1,234.50 | 2026-12-07
+status-shipped | Status: shipped | #00042 | $80.00 | 2026-12-09
+transform calls after first render: 2
+status-paid | Status: paid | #00007 | $1,234.50 | 2026-12-07
+status-shipped | Status: shipped | #00042 | $80.00 | 2026-12-09
+transform calls after the status change: 2
+```
+
+### Walkthrough
+
+- The directive creates no markup: it changes the existing `<p>` through `host`: the class `status-new` and the `title` attribute came from it.
+- The built-in pipes printed `$1,234.50` and the date `2026-12-07`; pipe parameters are separated by colons.
+- After the first render `transform` ran twice, once per order. The status change of order 7 created a new order object but `id` stayed the same and the pure pipe was not called again: `calls` did not change.
+- The class and the hint of order 7 were updated to `status-paid`: the directive follows its input.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| format a value for display (date, money, case) | a pipe | a component method that is called on every check |
+| add behaviour to any element (highlight, focus, hint) | an attribute directive | a copy of the logic in every component |
+| an element with its own markup | a component | a directive |
+| a business calculation | a service or `computed` ([module 03](../03-signals/basics.en.md)) | a pipe |
+| filtering a large list | `computed` in the class | a `filter` pipe |
+
+Comparison with analogues: Angular directives are closest to custom hooks and wrappers in [React](../../../react/modules/09-custom-hooks/basics.en.md) and pipes to formatting functions such as `Intl` and the methods of [JavaScript](../../../javascript/modules/08-strings-numbers-dates-regex/basics.en.md). Instead of the old structural directives `*ngIf` and `*ngFor` the blocks `@if` and `@for` are used ([module 02](../02-templates/basics.en.md)).
+
+## Try it yourself
+
+1. What changes if `track order.id` is replaced with `track $index` in the scenario?
+2. Why can the `orderNo` pipe not be used without `imports`?
+3. How can a directive be given a click event without `HostListener`?
+
+<details>
+<summary>Answers</summary>
+
+1. For this list the output does not change; the difference shows when rows are reordered or removed: with `$index` Angular binds nodes to positions and not to orders.
+2. Pipes are connected in a template through the component's `imports`; otherwise the compiler reports `NG8004: No pipe found` (see the section “A pipe must be imported”).
+3. In `host`: `'(click)': 'method()'`, as in the `Once` example (section “Host events”).
+
+</details>
+
+## Summary
+
+- An attribute directive adds a class, an attribute or a handler to an element and has no template of its own.
+- `host` replaces `HostBinding` and `HostListener`: bindings are written in the directive's metadata.
+- Built-in pipes format dates, money, numbers and objects; parameters follow a colon.
+- A custom pipe is a class with a `transform` method; a pure pipe is called only when its input changes.
+- Both directives and pipes must be listed in the component's `imports`.
+
+**Next:** templates, services and directives describe one page. How to move between pages, pass parameters and protect routes is in [module 07](../07-routing/basics.en.md).
 
 ## Related materials
 
