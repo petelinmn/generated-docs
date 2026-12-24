@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, cli, bootstrapping]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 01 · Основы и CLI: базовая теория
@@ -18,7 +18,27 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Создаём проект и пишем первые компоненты.
+## О чём этот модуль
+
+Модуль открывает трек: он отвечает на вопрос, из чего состоит приложение на Angular и как его создать. К концу модуля читатель умеет:
+
+- создать проект командой `ng new` и найти в нём точку входа, корневой компонент и настройки;
+- написать компонент с шаблоном, состоянием на сигнале и обработчиком события;
+- вложить один компонент в другой и прочитать ошибку компилятора шаблонов.
+
+Предыдущих модулей нет; для чтения кода нужны основы [TypeScript](../../../typescript/overview.ru.md): классы и декораторы.
+
+## Модель: конструктор из деталей
+
+Приложение Angular собирается как из кубиков: **компонент** (component) — это деталь с тремя частями: класс с состоянием, шаблон разметки и селектор — имя тега, которым деталь вставляют в другие. Корневой компонент `App` стоит в `index.html` как `<app-root>`, а `main.ts` запускает его вызовом `bootstrapApplication`. **Сигнал** (signal) — значение, которое сообщает шаблону, что оно изменилось; подробно — в [модуле 03](../03-signals/basics.ru.md). **Компилятор шаблонов** проверяет разметку до запуска: опечатка в имени свойства или забытый импорт — это ошибка сборки, а не пустая страница.
+
+```mermaid
+flowchart TD
+  M["main.ts: bootstrapApplication(App)"] --> A["App (app-root)"]
+  A --> C["OrderCard (app-order-card)"]
+  C --> B["OrderBadge (app-order-badge)"]
+  I["index.html: &lt;app-root&gt;"] -.-> A
+```
 
 ## Создание проекта
 
@@ -232,6 +252,129 @@ main.ts:5:27 - error TS2339: Property 'nmae' does not exist on type '{ name: str
 5   template: `<p>{{ user().nmae }}</p>`,
                             ~~~~
 ```
+
+## Подготовка и сквозной пример
+
+Сквозной пример трека — заказы интернет-магазина. Примеры запускаются в Node.js: компиляция `ngc` со `strictTemplates` и DOM из `jsdom`. Общий помощник — файл `harness.ts`, он целиком показан ниже: `render` создаёт компонент и ждёт стабилизации, `html` возвращает разметку без служебных комментариев Angular.
+
+`harness.ts`:
+
+```ts
+import { Type } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+export async function render<T>(component: Type<T>): Promise<ComponentFixture<T>> {
+  const fixture = TestBed.createComponent(component);
+  await fixture.whenStable(); // waits for change detection and pending work
+  return fixture;
+}
+
+// The rendered DOM without Angular's comments and style-scoping attributes.
+export function html(fixture: ComponentFixture<unknown>): string {
+  return (fixture.nativeElement as HTMLElement).innerHTML
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/ _ng(content|host)-[\w-]+(="")?/g, '');
+}
+```
+
+Чтобы повторить пример в проекте Angular CLI, `harness.ts` кладут рядом, а код переносят в файл `*.spec.ts`.
+
+## Сценарий: карточка заказа
+
+Карточка заказа состоит из двух компонентов: `OrderBadge` показывает метку «paid», а `OrderCard` выводит номер, количество позиций, сумму и кнопку. Родитель подключает потомка через `imports`.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { render, html } from './harness';
+
+@Component({
+  selector: 'app-order-badge',
+  template: `<span class="badge">paid</span>`,
+})
+class OrderBadge {}
+
+@Component({
+  selector: 'app-order-card',
+  imports: [OrderBadge],
+  template: `
+    <article>
+      <h2>Order #{{ id }}</h2>
+      <p>{{ items() }} items, {{ total() }} $</p>
+      <button (click)="addItem()">Add item</button>
+      <app-order-badge />
+    </article>
+  `,
+})
+class OrderCard {
+  protected readonly id = 1042;
+  protected readonly items = signal(2);
+
+  protected total(): number {
+    return this.items() * 25;
+  }
+
+  protected addItem(): void {
+    this.items.update((n) => n + 1);
+  }
+}
+
+const fixture = await render(OrderCard);
+console.log(html(fixture).replace(/\s+/g, ' ').trim());
+
+const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+button.click();
+button.click();
+await fixture.whenStable();
+console.log(html(fixture).replace(/\s+/g, ' ').trim());
+
+```
+
+```text
+<article><h2>Order #1042</h2><p>2 items, 50 $</p><button>Add item</button><app-order-badge><span class="badge">paid</span></app-order-badge></article>
+<article><h2>Order #1042</h2><p>4 items, 100 $</p><button>Add item</button><app-order-badge><span class="badge">paid</span></app-order-badge></article>
+```
+
+### Разбор
+
+- В первой строке `{{ id }}` напечатало `1042`, а `{{ items() }}` вызвало сигнал и дало `2`: в шаблоне сигнал читают как функцию.
+- `total()` посчитал `2 * 25 = 50`; `<app-order-badge>` заменён разметкой потомка, потому что `OrderBadge` указан в `imports`.
+- Два нажатия вызвали `addItem()` дважды; сигнал стал `4`, и вторая строка показывает `4 items, 100 $`: шаблон обновился сам, без ручной перерисовки.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| большое приложение с кабинетом, формами и маршрутами | Angular: встроенные маршрутизатор, формы, DI, тесты | — |
+| команда из десятков разработчиков, единые правила | Angular: единая структура и `ng`-генераторы | свободная сборка из библиотек |
+| виджет на сайте или статичная страница | веб-компоненты, обычный JavaScript | Angular, слишком тяжёл |
+| приложение на .NET с одним языком на обеих сторонах | [Blazor](../../../blazor/overview.ru.md) | Angular |
+
+Сравнение с аналогами: [React](../../../react/overview.ru.md) — библиотека: маршруты, формы и состояние выбирают отдельно, а Angular поставляет их вместе; шаблоны Angular — отдельный язык разметки, в React разметка — JSX внутри кода. [Blazor](../../../blazor/overview.ru.md) пишут на C# и запускают на WebAssembly или сервере, Angular — на TypeScript. Сравнение подходов — в [обзоре трека](../../overview.ru.md).
+
+## Попробуйте сами
+
+1. Что произойдёт, если убрать `OrderBadge` из `imports` у `OrderCard`?
+2. Что покажет вторая строка вывода, если нажать кнопку три раза?
+3. Где в проекте указано, какой компонент запускается первым?
+
+<details>
+<summary>Ответы</summary>
+
+1. Сборка завершится ошибкой `NG8001: 'app-order-badge' is not a known element` (подобный текст показан выше для `app-badge`): шаблон проверяется до запуска.
+2. `5 items, 125 $`: каждое нажатие добавляет позицию, а `total()` пересчитывается при чтении сигнала.
+3. В `src/main.ts`: `bootstrapApplication(App, appConfig)`; на странице ему соответствует `<app-root>` в `index.html`.
+
+</details>
+
+## Итоги
+
+- Компонент — класс, шаблон и селектор; шаблон выводит значения через `{{ }}` и слушает события через `(click)`.
+- Приложение запускает `bootstrapApplication` из `main.ts`; корень стоит в `index.html` как `<app-root>`.
+- Потомка подключают в `imports` компонента-родителя; иначе компилятор сообщает `NG8001`.
+- Компилятор шаблонов находит опечатки в свойствах и типах ещё на сборке.
+- Проект создаёт `ng new`; `npm start` запускает сервер разработки.
+
+**Дальше:** шаблоны выводят не только значения, но и условия и списки. Как работают привязки, `@if` и `@for`, рассказывает [модуль 02](../02-templates/basics.ru.md).
 
 ## Связанные материалы
 

@@ -9,7 +9,7 @@ part: 1
 tags: [angular, components, cli, bootstrapping]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 01 · Basics and the CLI: basics
@@ -18,7 +18,27 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Create a project and write the first components.
+## What this module is about
+
+This module opens the track: it answers what an Angular application consists of and how to create one. By the end of the module the reader can:
+
+- create a project with `ng new` and find the entry point, the root component and the settings in it;
+- write a component with a template, state on a signal and an event handler;
+- nest one component in another and read a template compiler error.
+
+There are no earlier modules; reading the code needs the basics of [TypeScript](../../../typescript/overview.en.md): classes and decorators.
+
+## The model: a kit of parts
+
+An Angular application is assembled from blocks: a **component** is a part with three pieces: a class with state, a markup template and a selector, the tag name by which the part is inserted into others. The root component `App` stands in `index.html` as `<app-root>` and `main.ts` starts it with a call to `bootstrapApplication`. A **signal** is a value that tells the template it has changed; details are in [module 03](../03-signals/basics.en.md). The **template compiler** checks the markup before running: a typo in a property name or a forgotten import is a build error, not a blank page.
+
+```mermaid
+flowchart TD
+  M["main.ts: bootstrapApplication(App)"] --> A["App (app-root)"]
+  A --> C["OrderCard (app-order-card)"]
+  C --> B["OrderBadge (app-order-badge)"]
+  I["index.html: &lt;app-root&gt;"] -.-> A
+```
 
 ## Creating a project
 
@@ -232,6 +252,129 @@ main.ts:5:27 - error TS2339: Property 'nmae' does not exist on type '{ name: str
 5   template: `<p>{{ user().nmae }}</p>`,
                             ~~~~
 ```
+
+## Preparation and the running example
+
+The running example of the track is the orders of an online shop. Examples run in Node.js: `ngc` compiles with `strictTemplates` and the DOM comes from `jsdom`. The shared helper is the file `harness.ts`, shown in full below: `render` creates a component and waits until it is stable, `html` returns the markup without Angular's service comments.
+
+`harness.ts`:
+
+```ts
+import { Type } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+export async function render<T>(component: Type<T>): Promise<ComponentFixture<T>> {
+  const fixture = TestBed.createComponent(component);
+  await fixture.whenStable(); // waits for change detection and pending work
+  return fixture;
+}
+
+// The rendered DOM without Angular's comments and style-scoping attributes.
+export function html(fixture: ComponentFixture<unknown>): string {
+  return (fixture.nativeElement as HTMLElement).innerHTML
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/ _ng(content|host)-[\w-]+(="")?/g, '');
+}
+```
+
+To repeat an example in an Angular CLI project, `harness.ts` is put next to it and the code is moved into a `*.spec.ts` file.
+
+## A scenario: an order card
+
+An order card consists of two components: `OrderBadge` shows the “paid” label and `OrderCard` prints the number, the item count, the total and a button. The parent connects the child through `imports`.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { render, html } from './harness';
+
+@Component({
+  selector: 'app-order-badge',
+  template: `<span class="badge">paid</span>`,
+})
+class OrderBadge {}
+
+@Component({
+  selector: 'app-order-card',
+  imports: [OrderBadge],
+  template: `
+    <article>
+      <h2>Order #{{ id }}</h2>
+      <p>{{ items() }} items, {{ total() }} $</p>
+      <button (click)="addItem()">Add item</button>
+      <app-order-badge />
+    </article>
+  `,
+})
+class OrderCard {
+  protected readonly id = 1042;
+  protected readonly items = signal(2);
+
+  protected total(): number {
+    return this.items() * 25;
+  }
+
+  protected addItem(): void {
+    this.items.update((n) => n + 1);
+  }
+}
+
+const fixture = await render(OrderCard);
+console.log(html(fixture).replace(/\s+/g, ' ').trim());
+
+const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+button.click();
+button.click();
+await fixture.whenStable();
+console.log(html(fixture).replace(/\s+/g, ' ').trim());
+
+```
+
+```text
+<article><h2>Order #1042</h2><p>2 items, 50 $</p><button>Add item</button><app-order-badge><span class="badge">paid</span></app-order-badge></article>
+<article><h2>Order #1042</h2><p>4 items, 100 $</p><button>Add item</button><app-order-badge><span class="badge">paid</span></app-order-badge></article>
+```
+
+### Walkthrough
+
+- In the first line `{{ id }}` printed `1042` and `{{ items() }}` called the signal and gave `2`: in a template a signal is read as a function.
+- `total()` computed `2 * 25 = 50`; `<app-order-badge>` is replaced by the child's markup because `OrderBadge` is listed in `imports`.
+- Two clicks called `addItem()` twice; the signal became `4` and the second line shows `4 items, 100 $`: the template updated itself without a manual redraw.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a large application with a dashboard, forms and routes | Angular: built-in router, forms, DI, tests | — |
+| a team of dozens of developers, common rules | Angular: one structure and `ng` generators | free assembly from libraries |
+| a widget on a site or a static page | web components, plain JavaScript | Angular, too heavy |
+| an application on .NET with one language on both sides | [Blazor](../../../blazor/overview.en.md) | Angular |
+
+Comparison with analogues: [React](../../../react/overview.en.md) is a library: routes, forms and state are chosen separately while Angular ships them together; Angular templates are a separate markup language while in React markup is JSX inside code. [Blazor](../../../blazor/overview.en.md) is written in C# and runs on WebAssembly or the server, Angular in TypeScript. A comparison of approaches is in the [track overview](../../overview.en.md).
+
+## Try it yourself
+
+1. What happens if `OrderBadge` is removed from the `imports` of `OrderCard`?
+2. What does the second output line show if the button is clicked three times?
+3. Where does the project say which component starts first?
+
+<details>
+<summary>Answers</summary>
+
+1. The build fails with `NG8001: 'app-order-badge' is not a known element` (similar text is shown above for `app-badge`): the template is checked before running.
+2. `5 items, 125 $`: each click adds an item and `total()` is recomputed when the signal is read.
+3. In `src/main.ts`: `bootstrapApplication(App, appConfig)`; on the page it corresponds to `<app-root>` in `index.html`.
+
+</details>
+
+## Summary
+
+- A component is a class, a template and a selector; the template prints values with `{{ }}` and listens to events with `(click)`.
+- The application is started by `bootstrapApplication` in `main.ts`; the root stands in `index.html` as `<app-root>`.
+- A child is connected in the parent's `imports`; otherwise the compiler reports `NG8001`.
+- The template compiler finds typos in properties and types at build time.
+- `ng new` creates the project; `npm start` runs the dev server.
+
+**Next:** templates print not only values but also conditions and lists. How bindings, `@if` and `@for` work is in [module 02](../02-templates/basics.en.md).
 
 ## Related materials
 
