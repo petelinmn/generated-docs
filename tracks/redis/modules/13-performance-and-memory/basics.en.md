@@ -9,7 +9,7 @@ part: 3
 tags: [redis, performance, pipelining, slowlog, memory, scan, benchmark]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Performance and memory: basics
@@ -20,7 +20,32 @@ updated: 2026-12-09
 
 **Prerequisites:** [01 · Redis basics](../01-redis-basics/overview.en.md), [02 · Strings and keys](../02-strings-and-keys/overview.en.md) · **Time:** ~2 h
 
-All outputs were obtained on Redis 8.12.2 (`redis:8`, a container on the same machine) and redis-py 8.2.0.
+
+## What this module is about
+
+Redis executes commands in one thread ([module 01](../01-redis-basics/basics.en.md)): one slow command stops all clients and memory is finite. The module teaches to find what slows things down and to keep memory use under control. By the end of the module the reader can:
+
+- speed up batches of commands with pipelining;
+- iterate keys with `SCAN` and not call `KEYS` on a production server;
+- find slow commands in `SLOWLOG`;
+- read `INFO memory`, `MEMORY USAGE` and limit memory with `maxmemory`.
+
+## The model: one cashier and a line at the window
+
+Each command is a round trip over the network: a request, waiting, an answer. If one goes 2000 times for a single purchase, the time goes into the road and not into the purchases. A **pipeline** sends a batch of commands without waiting for the answers and collects the answers at once. The second rule: there is one cashier and a customer with a heavy cart (`KEYS *` on a million keys) delays everyone. The third: the warehouse (memory) is finite and without a limit it grows until it hits the RAM of the machine.
+
+```mermaid
+flowchart LR
+  subgraph S1["one by one"]
+    A1[client] -->|"SET"| B1[server]
+    B1 -->|"OK"| A1
+    A1 -->|"SET"| B1
+  end
+  subgraph S2["pipeline"]
+    A2[client] -->|"SET x2000"| B2[server]
+    B2 -->|"OK x2000"| A2
+  end
+```
 
 ## Why this matters
 
@@ -150,6 +175,33 @@ In the measurement with `maxmemory 20mb` the error appeared after 18,053 keys of
 | Memory grows | `INFO memory`, `MEMORY USAGE`, `maxmemory` |
 | You want to know throughput | `redis-benchmark` |
 
+## When to use what
+
+| Problem | Tool | Does not suit, better |
+|---|---|---|
+| many independent commands, noticeable network latency | a pipeline, `MGET` / `MSET` | a loop of separate commands |
+| keys must be iterated | `SCAN` | `KEYS` (blocks the server) |
+| it is unclear which commands are slow | `SLOWLOG GET` | guessing |
+| memory grows | `INFO memory`, `MEMORY USAGE`, `maxmemory` | growth without a limit |
+| the next command depends on the answer to the previous one | ordinary commands or a Lua script | a pipeline |
+
+Comparison with analogues: A pipeline is not atomic: atomicity needs `MULTI` / `EXEC` or a script ([module 07](../07-transactions-and-scripting/basics.en.md)). Batch sending of requests to [PostgreSQL](../../../postgresql/overview.en.md) works on the same principle of saving network trips. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What does `SCAN 0 COUNT 10` with a `MATCH` filter do and why can the answer contain fewer than ten keys while the cursor is not `0`?
+2. Set `CONFIG SET maxmemory 1` with the `noeviction` policy. Will `SET`, `GET` and `DEL` work?
+3. What result does `MEMORY USAGE` give for a key with the short string `abc` and why is it more than three bytes?
+
+<details>
+<summary>Answers</summary>
+
+1. `COUNT` is a hint of how many elements to examine per call and not how many to return; the filter is applied after the examination so the answer may be smaller or empty. The iteration ends when the cursor returns to `0`.
+2. The write `SET` returns `OOM command not allowed when used memory > 'maxmemory'.` while `GET` and `DEL` work: with `noeviction` Redis rejects commands that increase memory and allows reading and deleting. After the check restore `CONFIG SET maxmemory 0`.
+3. The value is `32` bytes: the size includes service structures (an object header, the key, pointers) and not only the three bytes of the value.
+
+</details>
+
 ## Common beginner mistakes
 
 - ❌ A loop of thousands of separate commands → ✅ a pipeline.
@@ -157,6 +209,16 @@ In the measurement with `maxmemory 20mb` the error appeared after 18,053 keys of
 - ❌ Leaving `slowlog-log-slower-than 0` → ✅ restore the default.
 - ❌ Not setting `maxmemory` for a cache → ✅ `maxmemory` and an eviction policy.
 - ❌ Reading speed from a single measurement → ✅ repeat measurements and compare ratios.
+
+## Summary
+
+- A pipeline sends a batch of commands in one network trip and speeds them up by an order of magnitude; it is not atomic.
+- `KEYS` blocks the single thread; `SCAN` iterates keys in portions with a cursor until `0` is returned.
+- `SLOWLOG GET` shows commands longer than the `slowlog-log-slower-than` threshold; the threshold `0` is not left on a production server.
+- `INFO memory` shows the overall picture and `MEMORY USAGE key` the size of a key with service data.
+- `maxmemory` limits memory; with `noeviction` writes are rejected with an OOM error while reading and deleting work.
+
+**Next:** how to protect a server with a password, permissions and run Redis safely — in [module 14](../14-security-and-operations/basics.en.md).
 
 ## Related materials
 
