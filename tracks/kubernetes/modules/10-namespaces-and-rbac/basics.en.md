@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 All examples were run in kind (Kubernetes 1.37.0), in the namespaces `learn-10a` and `learn-10b`.
 
+## What this module is about
+
+Different applications and teams live in one cluster. After [module 06](../06-services/basics.en.md) all objects lay in one namespace and were available to the administrator without restrictions. This module introduces boundaries: a namespace separates names, and RBAC (role-based access control) decides who may do what.
+
+By the end of the module the reader can:
+
+- create a namespace and explain which objects live in it and which do not;
+- create a ServiceAccount, a Role and a RoleBinding with the minimum needed rights;
+- check rights with `kubectl auth can-i` and read `Forbidden` messages;
+- understand that a namespace is a boundary of names and rights but not a network security boundary.
+
 ## Why it matters
 
 Different applications and teams live in one cluster. Without separation names clash and anyone can delete someone else's things. A namespace gives a separate name space and a point for limits, and RBAC determines who may perform which actions.
@@ -180,6 +191,100 @@ list secrets own ns: 403
 
 Pods in its own namespace are readable (`200`), a foreign namespace and secrets give `403`: the rights are exactly per the Role. By default every pod gets the token of its ServiceAccount (`default` if another is not set); how to opt out is in [advanced](advanced.en.md#serviceaccount-tokens).
 
+## A scenario: a build bot that may only deploy
+
+A build system must create and update Deployments in the namespace `learn-10a` and nothing else. The manifest `rbac.yaml` creates a ServiceAccount `ci-bot`, a Role `deployer` (group `apps`, resource `deployments`, verbs `get`, `list`, `create`, `patch`) and a RoleBinding:
+
+```yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: ci-bot}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: deployer}
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: ci-bot-deployer}
+subjects:
+  - {kind: ServiceAccount, name: ci-bot, namespace: learn-10a}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: deployer}
+```
+
+Checking on behalf of the bot (`--as` substitutes the subject; `SA=system:serviceaccount:learn-10a:ci-bot`):
+
+```text
+$ kubectl -n learn-10a apply -f rbac.yaml
+serviceaccount/ci-bot created
+role.rbac.authorization.k8s.io/deployer created
+rolebinding.rbac.authorization.k8s.io/ci-bot-deployer created
+$ kubectl -n learn-10a auth can-i create deployments --as=$SA
+yes
+$ kubectl -n learn-10a auth can-i list pods --as=$SA
+no
+$ kubectl -n learn-10a auth can-i delete deployments --as=$SA
+no
+$ kubectl -n learn-10b auth can-i create deployments --as=$SA
+no
+$ kubectl -n learn-10a create deployment web --image=nginx:1.29 --as=$SA
+deployment.apps/web created
+$ kubectl -n learn-10a delete deployment web --as=$SA
+Error from server (Forbidden): deployments.apps "web" is forbidden: User "system:serviceaccount:learn-10a:ci-bot" cannot delete resource "deployments" in API group "apps" in the namespace "learn-10a"
+$ kubectl -n learn-10b create deployment web --image=nginx:1.29 --as=$SA
+error: failed to create deployment: deployments.apps is forbidden: User "system:serviceaccount:learn-10a:ci-bot" cannot create resource "deployments" in API group "apps" in the namespace "learn-10b"
+$ kubectl -n learn-10a get pods --as=$SA
+Error from server (Forbidden): pods is forbidden: User "system:serviceaccount:learn-10a:ci-bot" cannot list resource "pods" in API group "" in the namespace "learn-10a"
+```
+
+### Walkthrough
+
+- Rights are granted by enumeration: `create`, `get`, `list`, `patch` are allowed for Deployments. Anything not in the Role is forbidden, so `delete` answers `Forbidden`.
+- The resource `deployments` belongs to the group `apps`, which is visible in the error text: `deployments.apps`, `API group "apps"`. For `pods` the group is empty (`API group ""`). A forgotten group in a Role is the most common cause of "the rights seem granted but it does not work".
+- The Deployment was created, but the bot cannot read `pods`: controllers create Pods on their own behalf, and the bot's rights to Pods are not needed. A bot that must wait for readiness needs `get`/`list` on `pods` added as a separate rule.
+- A Role works only in its own namespace: in `learn-10b` the same actions are forbidden. For the whole cluster a ClusterRole and a ClusterRoleBinding are needed ([advanced theory](advanced.en.md)).
+- A `Forbidden` message contains the subject, verb, resource, group and namespace, i.e. exactly what must be added to the Role.
+
+## How to choose rights
+
+The principle of least privilege means: a subject is given exactly the verbs and resources without which the task cannot be done. The practical order is this. First determine which API calls the application or person makes: an application usually needs one or two resources, a deployment bot needs Deployments and possibly reading Pods. Then write a Role with these resources and verbs and check the result through `auth can-i --as=…` without running the process itself. If the application fails with `Forbidden`, the message hints at the missing right, and it is added precisely without widening the Role to `*`.
+
+The pattern `verbs: ["*"]` and `resources: ["*"]` grants everything and defeats the point of RBAC: through such a subject any Secret of the namespace can be read and a Pod with an arbitrary ServiceAccount can be created. The `cluster-admin` role is meant for cluster administrators and is not given to applications. Excess rights must be looked for after launch too: `kubectl auth can-i --list --as=<subject>` shows everything allowed and lets you compare the list with real needs.
+
+A Role and a RoleBinding live inside the namespace: deleting a namespace deletes the Role and the RoleBinding within it, so after recreating the environment the rights must be granted again. For repeatability they are kept in the same manifests as the application (more about this approach — [GitOps](../20-gitops/basics.en.md)).
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| separate applications and environments | separate namespaces | unique names, shared quotas, rights |
+| an application needs API access | its own ServiceAccount and a Role | minimum rights |
+| a person needs access to one namespace | a Role and a RoleBinding | rights limited by scope |
+| access to the whole cluster or to nodes | a ClusterRole and a ClusterRoleBinding | nodes and PVs have no namespace |
+| isolate network traffic | NetworkPolicy ([module 17](../17-security/basics.en.md)) | a namespace does not restrict traffic |
+| hard tenant isolation | separate clusters | shared kernel and control plane |
+
+Comparison: in Linux the analogue is users and groups with file permissions ([Linux](../../../linux/overview.en.md)); in clouds — IAM roles. Kubernetes RBAC describes rights over API objects, not over files or cloud resources, so for cloud resources an application also needs a binding of a ServiceAccount to a cloud role.
+
+## Try it yourself
+
+1. Add the verb `delete` to the Role `deployer` and repeat the deletion on behalf of the bot. What changes?
+2. Remove the group `apps` from the Role (`apiGroups: [""]`). What will `auth can-i create deployments` answer?
+3. Check whether the bot can create a Deployment in the namespace `learn-10b`. Why?
+
+<details>
+<summary>Answers</summary>
+
+1. The deletion will pass: the Role is changed in place and the RoleBinding stays, so the rights are picked up without recreating the bot.
+2. `no`: the group `""` has no resource `deployments`, it lives in `apps`.
+3. No (`no`): the RoleBinding was created in `learn-10a`, and the rights apply only there.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Considering a namespace a security boundary → ✅ it is a boundary of names and policies; networking needs NetworkPolicy, running pods needs Pod Security.
@@ -187,6 +292,16 @@ Pods in its own namespace are readable (`200`), a foreign namespace and secrets 
 - ❌ Granting rights on `pods` and being surprised logs are unavailable → ✅ `pods/log` is a separate subresource.
 - ❌ Forgetting `apiGroups` → ✅ `deployments` need the group `apps`, `pods` the empty `""`.
 - ❌ Running applications as the `default` ServiceAccount with extended rights → ✅ a separate ServiceAccount and a narrow role.
+
+## Summary
+
+- A namespace separates names and serves as the scope for rights and quotas; nodes, PVs and namespaces themselves do not belong to one.
+- RBAC only permits: a Role lists verbs and resources, a RoleBinding binds the Role to subjects in a namespace.
+- An application gets its own ServiceAccount with the minimum needed rights.
+- `kubectl auth can-i --as=…` checks rights in advance, and a `Forbidden` message names the missing right.
+- A namespace does not isolate the network: NetworkPolicy is needed for that.
+
+**Next:** rights exist, but Pods can still take a whole node and run blind. [Module 11](../11-probes-and-resources/basics.en.md) introduces health checks and resource limits.
 
 ## Related materials
 
