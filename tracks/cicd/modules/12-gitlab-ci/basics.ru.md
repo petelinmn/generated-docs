@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,gitlab-ci,pipelines,rules,ci-components,review-apps]
 versions: "GitLab CI/CD 19.x, GitLab Runner, python:3.12-slim, docker:29"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # GitLab CI/CD: базовая теория
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Опирается на [03 · Основы GitHub Actions](../03-github-actions-basics/basics.ru.md) и [04 · Сборка и тесты в CI](../04-build-and-test/basics.ru.md). GitLab в этом модуле не запускался: локальный раннер gitlab-ci-local недоступен в среде генерации. Поэтому каждый `.gitlab-ci.yml` проверен по официальной JSON-схеме GitLab (`ci.json` из репозитория gitlab-org/gitlab, тот же файл использует редактор GitLab), а скрипты jobs запущены в тех же образах через `docker run`. Семантика (какие jobs попадут в пайплайн по `rules`) описана по документации GitLab 19.x. Пример — проект `shop` из модуля 04.
+
+## О чём этот модуль
+
+Тот же конвейер можно описать не только в GitHub Actions: GitLab CI/CD — вторая широко используемая система, и её модель отличается. Файл `.gitlab-ci.yml` описывает стадии (stages) и задания (jobs), а их запуск определяют правила `rules` и `workflow:rules`. Модуль объясняет эту модель, переменные, кэш и артефакты; сквозной сценарий на Python воспроизводит правило «первое совпавшее побеждает» и защиту от дублирующихся пайплайнов. Опирается на понятия предыдущих модулей: события и задания ([модуль 03](../03-github-actions-basics/basics.ru.md)), условия ([модуль 05](../05-workflow-syntax/basics.ru.md)), выпуски по тегам ([модуль 10](../10-releases-and-versioning/basics.ru.md)); GitLab Runner аналогичен раннерам из [модуля 01](../01-what-is-cicd/basics.ru.md).
+
+К концу модуля читатель умеет:
+
+- сопоставить термины GitLab CI/CD и GitHub Actions;
+- описать конвейер через stages и jobs;
+- читать `rules` с условием `when`;
+- убрать дублирующиеся пайплайны через `workflow:rules`.
 
 ## Где живёт пайплайн
 
@@ -222,6 +233,121 @@ exit=0
 - Ключ с опечаткой (`artifact:`) — схема и CI Lint ловят, YAML-парсер нет.
 - Инструмент установлен в одном job и ожидается в другом.
 - `when: manual` в `workflow:rules` — там допустимы только `always` и `never`.
+
+## Аналогия: очередь в поликлинике
+
+Приём идёт этапами: регистратура, анализы, врач (stages). В каждом этапе одновременно работают несколько кабинетов (jobs). Регистратура сначала решает, нужен ли вам приём вообще (`workflow:rules`), а потом каждый кабинет по своим правилам решает, принять ли вас; правила читаются сверху вниз до первого совпадения.
+
+```mermaid
+flowchart LR
+  W{workflow:rules} -->|no| X[no pipeline]
+  W -->|yes| S1[stage test: unit, lint]
+  S1 --> S2[stage build: package]
+  S2 --> S3[stage deploy: release manual]
+```
+
+## Сценарий: правила и стадии
+
+`job_added` перебирает правила задания и возвращает `when` первого совпавшего (или `None`, если ничего не совпало либо `when: never`). `WORKFLOW` повторяет четыре правила из документации GitLab, а `JOBS` задаёт три задания. Функция `pipeline` сначала применяет `workflow:rules`, затем собирает задания. Событие в MR-пайплайне передаётся без `CI_COMMIT_BRANCH`, как в настоящем GitLab. Скрипт `rules.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+def eq(var, value): return lambda v: v.get(var) == value
+def has(var):       return lambda v: bool(v.get(var))
+def no(var):        return lambda v: not v.get(var)
+
+def job_added(rules, variables):
+    """First matching rule wins; no match -> the job is not added."""
+    for cond, when in rules:
+        if cond is None or cond(variables):
+            return None if when == "never" else when
+    return None
+
+WORKFLOW = [   # the documented template to avoid duplicate pipelines
+    (eq("CI_PIPELINE_SOURCE", "merge_request_event"), "always"),
+    (lambda v: bool(v.get("CI_COMMIT_BRANCH")) and bool(v.get("CI_OPEN_MERGE_REQUESTS")), "never"),
+    (has("CI_COMMIT_BRANCH"), "always"),
+    (has("CI_COMMIT_TAG"), "always"),
+]
+JOBS = {
+    "test":              [(None, "on_success")],
+    "build-image":       [(eq("CI_COMMIT_BRANCH", "main"), "on_success"), (has("CI_COMMIT_TAG"), "on_success")],
+    "deploy-production": [(has("CI_COMMIT_TAG"), "manual")],
+}
+
+def pipeline(variables, use_workflow=True):
+    if use_workflow and job_added(WORKFLOW, variables) is None:
+        return "no pipeline"
+    return {name: w for name, rules in JOBS.items() if (w := job_added(rules, variables))}
+
+events = {
+    "push to a feature branch (open MR)": {"CI_PIPELINE_SOURCE": "push", "CI_COMMIT_BRANCH": "feature", "CI_OPEN_MERGE_REQUESTS": "1"},
+    "the merge request pipeline":         {"CI_PIPELINE_SOURCE": "merge_request_event"},
+    "push to main":                       {"CI_PIPELINE_SOURCE": "push", "CI_COMMIT_BRANCH": "main"},
+    "tag v1.0.0":                         {"CI_PIPELINE_SOURCE": "push", "CI_COMMIT_TAG": "v1.0.0"},
+}
+for name, v in events.items():
+    print(f"{name}:", pipeline(v))
+print("without workflow:rules, the open-MR push ->", pipeline(events["push to a feature branch (open MR)"], use_workflow=False))
+
+# stages: jobs of one stage run in parallel, stages run in order
+STAGES = ["test", "build", "deploy"]
+JOB_STAGE = {"unit": "test", "lint": "test", "package": "build", "release": "deploy"}
+for s in STAGES:
+    print(f"stage {s}:", sorted(j for j, st in JOB_STAGE.items() if st == s))
+```
+
+```text
+push to a feature branch (open MR): no pipeline
+the merge request pipeline: {'test': 'on_success'}
+push to main: {'test': 'on_success', 'build-image': 'on_success'}
+tag v1.0.0: {'test': 'on_success', 'build-image': 'on_success', 'deploy-production': 'manual'}
+without workflow:rules, the open-MR push -> {'test': 'on_success'}
+stage test: ['lint', 'unit']
+stage build: ['package']
+stage deploy: ['release']
+```
+
+### Разбор
+
+- Дубли: push в ветку с открытым MR не создаёт пайплайн (`no pipeline`), потому что вторая строка `workflow:rules` запрещает его — проверки идут в MR-пайплайне. Без `workflow:rules` та же ветка получила бы ещё один пайплайн (последняя строка вывода показывает, что он создался бы).
+- Условия по заданиям: `build-image` выполняется на `main` и для тегов, `deploy-production` — только для тега и вручную (`manual`). Задание без условия (`test`) входит всегда. Порядок правил важен: сработавшее первым определяет результат.
+- Стадии: `unit` и `lint` относятся к стадии `test` и выполняются параллельно, затем `package`, затем `release`. Это отличие от GitHub: порядок задаётся списком `stages`, а не зависимостями `needs` (хотя `needs` есть и в GitLab).
+
+## Когда что использовать
+
+| GitHub Actions | GitLab CI/CD |
+|---|---|
+| `.github/workflows/*.yml` | `.gitlab-ci.yml` в корне |
+| workflow | pipeline |
+| job, `needs` | job, `stages`, `needs` |
+| `on:` и `if:` | `rules:` и `workflow:rules` |
+| runner | GitLab Runner с executor |
+| `actions/cache`, artifacts | `cache:`, `artifacts:` |
+
+Сравнение: GitLab CI/CD встроен в платформу и включает реестр образов и среды; GitHub Actions сильнее экосистемой готовых действий. Выбор чаще определяет, где хранится код. Синтаксис проверяется до коммита редактором пайплайна и CI Lint.
+
+## Попробуйте сами
+
+1. Поменяйте местами первые два правила `WORKFLOW`. Что станет с MR-пайплайном?
+2. Что получится для тега, если убрать правило `has("CI_COMMIT_TAG")` из `WORKFLOW`?
+3. Чем `when: never` отличается от отсутствия правила?
+
+<details>
+<summary>Ответы</summary>
+
+1. MR-пайплайн сохранится: второе правило требует `CI_COMMIT_BRANCH`, которого в MR-пайплайне нет, поэтому порядок этих двух правил здесь не меняет итог; ошибка порядка проявляется для других событий, где условия пересекаются.
+2. Пайплайн для тега не будет создан: ни одно правило не совпадёт, и выпуск по тегу перестанет работать.
+3. `when: never` явно запрещает и останавливает перебор, а отсутствие совпадения приводит к тому же результату только если нет более поздних правил, которые могут сработать.
+
+</details>
+
+## Итоги
+
+- Пайплайн GitLab описывается в `.gitlab-ci.yml` стадиями и заданиями; задания одной стадии идут параллельно.
+- `rules` читаются по порядку до первого совпадения; `when: never` исключает задание.
+- `workflow:rules` решает, создавать ли пайплайн, и убирает дубли для веток с MR.
+
+**Дальше:** описание конвейера отвечает за сборку и проверку; а как хранить желаемое состояние окружений в Git и применять его автоматически — в модуле [«GitOps»](../13-gitops/basics.ru.md).
 
 ## Связанные материалы
 
