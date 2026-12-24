@@ -22,6 +22,17 @@ updated: 2026-11-23
 
 All examples were run on Node.js 24.15 in an ES module file (strict mode, `"type": "module"`).
 
+## What this module is about
+
+Data almost always enters a program as strings (a form, a CSV file, environment variables, JSON text), while calculations need numbers. The module explains JavaScript value types, the rules of conversion between them and safe ways to read and compare data. From [module 01](../01-environment/basics.en.md) it is known that command-line arguments and values from `.env` arrive as strings; here it turns out what operators do with such strings.
+
+By the end of the module the reader can:
+
+- name the value types and check a type with `typeof` and `Array.isArray`;
+- predict the result of `+`, `-`, `==` and `===` with mixed types;
+- choose between `||` and `??` and use `?.`;
+- safely parse numbers from strings and calculate money in whole cents.
+
 ## Why it matters
 
 Most "strange" results in JavaScript come from implicit type coercion and quirks of numbers. If you know the rules, the behavior becomes predictable, and bugs become rare.
@@ -214,6 +225,109 @@ console.log(o1.n);
 - `o1` and `o2` are references to one object; two literals with identical content are different objects, so `{n:2} === {n:2}` is false.
 - The function received a copy of the reference: changing a field is visible outside (`99`), while reassigning `obj = {n:0}` is not.
 
+## An analogy: luggage and tags
+
+A value is a suitcase and the type is the tag on it. The `+` operator looks at the tags: if one says "string" it joins the contents, and if both say "number" it adds. The `==` operator tries to be polite and re-sticks tags so that suitcases can be compared, and this politeness causes surprises. `===` compares both the tags and the contents, so it can be trusted.
+
+```mermaid
+flowchart LR
+    R["'3' (string from a form)"] -->|"Number()"| N["3 (number)"]
+    N -->|"Number.isInteger"| V["valid qty"]
+    R2["'three'"] -->|"Number()"| NaN["NaN"]
+    NaN -->|"isInteger false"| E["TypeError"]
+```
+
+## A scenario: parsing an order line from a form
+
+An order line came from a form: all fields are strings. First the naive version is shown, then careful parsing with checks and calculation in cents, and at the end several checks on floating-point numbers and on the difference between `||` and `??`. The file `order.js`:
+
+```js
+// A line of an order as it arrives from a web form or a CSV file: every value is a string.
+const raw = { sku: 'A-1', qty: '3', price: '19.99', discount: '0', note: '' };
+
+// Naive version
+const naiveTotal = raw.qty * raw.price - raw.discount;
+const naiveCount = raw.qty + 1;
+console.log('naive total:', naiveTotal, '| qty + 1:', naiveCount);
+console.log('discount || 10:', raw.discount || 10, '| "0" is truthy, so || keeps it');
+
+// Careful version
+function parseLine({ sku, qty, price, discount, note }) {
+  const q = Number(qty);
+  const p = Number(price);
+  const d = Number(discount ?? 0);
+  if (!Number.isInteger(q) || q < 1) throw new TypeError(`bad qty: ${JSON.stringify(qty)}`);
+  if (!Number.isFinite(p) || p < 0) throw new TypeError(`bad price: ${JSON.stringify(price)}`);
+  const cents = Math.round(p * 100) * q - Math.round(d * 100);
+  return { sku, qty: q, totalCents: cents, note: note || null };
+}
+console.log(parseLine(raw));
+
+for (const bad of [{ ...raw, qty: 'three' }, { ...raw, qty: '' }, { ...raw, price: undefined }, { ...raw, qty: '2.5' }]) {
+  try { parseLine(bad); } catch (e) { console.log(e.name + ':', e.message); }
+}
+
+// Floating point money
+console.log('0.1 + 0.2 =', 0.1 + 0.2, '| in cents:', 10 + 20);
+console.log('1.15 * 100 =', 1.15 * 100, '| Math.round:', Math.round(1.15 * 100));
+console.log('Number(""):', Number(''), '| Number(null):', Number(null), '| Number(undefined):', Number(undefined));
+// ?? vs ||
+const cfg = { limit: 0 };
+console.log('limit || 50 =', cfg.limit || 50, '| limit ?? 50 =', cfg.limit ?? 50);
+```
+
+```text
+naive total: 59.97 | qty + 1: 31
+discount || 10: 0 | "0" is truthy, so || keeps it
+{ sku: 'A-1', qty: 3, totalCents: 5997, note: null }
+TypeError: bad qty: "three"
+TypeError: bad qty: ""
+TypeError: bad price: undefined
+TypeError: bad qty: "2.5"
+0.1 + 0.2 = 0.30000000000000004 | in cents: 30
+1.15 * 100 = 114.99999999999999 | Math.round: 115
+Number(""): 0 | Number(null): 0 | Number(undefined): NaN
+limit || 50 = 50 | limit ?? 50 = 0
+```
+
+### Walkthrough
+
+- The naive version "works" for `qty * price` (multiplication converts strings to numbers, `59.97`), but `qty + 1` gives `31`: plus sees a string and joins `"3"` and `1`. The same variable behaves differently depending on the operator.
+- `raw.discount || 10` returned `"0"` because the non-empty string `"0"` is truthy. But after `Number(...)` the value `0` is falsy and `|| 10` would replace a legitimate zero. For defaults `??` is needed: the last line shows `limit || 50 = 50` but `limit ?? 50 = 0`.
+- In `parseLine` each field is checked explicitly. `Number("three")` is `NaN`, `Number("")` is `0` (an empty string becomes zero, so `qty: ""` is rejected by the check `q < 1`, not by the conversion itself), `Number(undefined)` is `NaN`, `Number("2.5")` is `2.5`, and it is rejected by `Number.isInteger`. The `Number.isNaN`/`Number.isFinite` check is more reliable than `x === NaN` (always false).
+- Money is calculated in whole cents: `0.1 + 0.2` equals `0.30000000000000004` because `number` values are binary fractions, and `1.15 * 100` equals `114.99999999999999`. So the price is converted to cents with `Math.round(p * 100)`, and arithmetic runs on integers (`5997` instead of `59.97`).
+- The empty note is turned into `null` through `note || null`: here `||` is appropriate because an empty string should count as absence.
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| string to number | `Number(s)` + the `Number.isFinite` check | strict parsing |
+| an integer from a string | `Number.parseInt(s, 10)` | reads a prefix (`'12px'` → `12`) |
+| a default value | `a ?? b` | does not overwrite `0` and `''` |
+| "empty" includes `''` and `0` | `a \|\| b` | a deliberate choice |
+| comparison | `===` | no conversion |
+| "no value" (`null` or `undefined`) | `x == null` | the only sensible `==` |
+| money | whole minimal units | no rounding errors |
+| exact big numbers | `BigInt` | ([advanced theory](advanced.en.md)) |
+
+Comparison: in statically typed languages (C#, Go) a string does not turn into a number on its own, and `int.Parse` or `strconv.Atoi` return an error; in Python `"5" + 3` raises `TypeError` rather than silently joining ([Python: types](../../../python/modules/02-types-and-data-structures/basics.en.md)). JavaScript chooses to "do something", so the developer writes the checks. [TypeScript](../../../typescript/overview.en.md) catches such errors before running, but does not replace checks of external data: there are no types at run time.
+
+## Try it yourself
+
+1. What will `console.log("10" - 1, "10" + 1, +"10" + 1)` print?
+2. Why will `parseLine({ ...raw, qty: "0x10" })` not throw and what quantity will it give?
+3. Replace `Math.round(p * 100)` with `p * 100` in the scenario and call `parseLine` with the price `"1.15"` and quantity `"1"`. What comes out?
+
+<details>
+<summary>Answers</summary>
+
+1. `9 "101" 11`: minus converts to a number, plus with a string joins, unary `+` turns the string into a number before the addition.
+2. `Number("0x10")` understands hexadecimal notation and returns `16`, and `Number.isInteger(16)` is true. If only decimal numbers are needed, the format is checked with a regular expression before conversion.
+3. It will be `114.99999999999999` instead of `115` cents: the total stops being an integer, and comparison or storing in a database gives errors. Rounding after the multiplication is mandatory.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ `typeof x === 'object'` as an object check → ✅ also account for `null` and `Array.isArray`.
@@ -222,6 +336,16 @@ console.log(o1.n);
 - ❌ `port || 3000` when `0` is valid → ✅ `port ?? 3000`.
 - ❌ Comparing objects with `===` by content → ✅ compare fields or use a dedicated function.
 - ❌ Adding money as fractions `0.1 + 0.2` → ✅ work with integer minimal units.
+
+## Summary
+
+- JavaScript has seven primitive types and objects; `typeof null` equals `"object"`, arrays are checked with `Array.isArray`.
+- `+` joins when a string is present, other arithmetic operators convert to a number; `==` converts types by complex rules, so comparison uses `===`.
+- There are eight falsy values; `??` suits defaults, `||` overwrites `0` and `""`.
+- External data is parsed explicitly: `Number(...)` plus `Number.isFinite`/`isInteger`; money is calculated in whole minimal units.
+- Primitives are copied by value, objects by reference.
+
+**Next:** in the scenario the variables `q`, `p`, `d` are declared with `const` and `raw` is outside the function. Where the function sees `raw` from and how `let`, `const` and `var` work is explained by [module 03](../03-scopes-and-hoisting/basics.en.md).
 
 ## Related materials
 
