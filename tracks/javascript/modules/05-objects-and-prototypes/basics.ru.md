@@ -22,6 +22,17 @@ updated: 2026-11-23
 
 Все примеры выполнены на Node.js 24.15 в файле ES-модуля (строгий режим).
 
+## О чём этот модуль
+
+Почти всё в JavaScript, что не примитив, — объект: товар, заказ, настройки, ответ сервера. Модуль объясняет, как создавать объекты литералами, копировать их, разбирать по частям и как работает цепочка прототипов, из которой берутся унаследованные свойства. Из [модуля 02](../02-types-and-values/basics.ru.md) известно, что объекты передаются по ссылке, а из [модуля 04](../04-functions/basics.ru.md) — что метод получает `this` от вызова; здесь оба факта применяются к описанию товара.
+
+К концу модуля читатель умеет:
+
+- создавать объекты литералами и читать свойства с `?.` и `??`;
+- отличать поверхностное копирование (`{...obj}`) от глубокого (`structuredClone`);
+- разбирать объекты и массивы деструктуризацией;
+- объяснить цепочку прототипов, собственные и унаследованные свойства.
+
 ## Зачем это нужно
 
 Почти всё в JavaScript, кроме примитивов, — объект: массивы, функции, даты, настройки, ответы сервера. Умение создавать, читать, копировать и разбирать объекты нужно в каждой программе.
@@ -192,6 +203,122 @@ delete der.v; console.log(der.v);
 
 После `delete der.v` собственное свойство исчезло, и снова виден прототипный `v`. Подробности и подводные камни — в [продвинутой теории](advanced.ru.md#ловушки-прототипов).
 
+## Аналогия: карточка товара и справочник
+
+Объект — карточка товара: набор полей «имя — значение». Если нужного поля на карточке нет, поиск не заканчивается, а переходит к карточке «по ссылке», которая указана сверху (прототип), и дальше по цепочке, пока не найдётся поле или цепочка не закончится. Копия карточки, сделанная ксероксом (`{...obj}`), копирует только верхний слой: вложенные папки остаются теми же самыми, на которые ссылаются обе карточки.
+
+```mermaid
+flowchart LR
+    M["mug: name, price"] -->|"[[Prototype]]"| P["proto: vat, describe"]
+    P -->|"[[Prototype]]"| O["Object.prototype"]
+    O -->|"[[Prototype]]"| N["null"]
+```
+
+## Сценарий: карточка товара: копирование, разбор и наследование
+
+Файл `product.js` работает с описанием товара: копирует его двумя способами, проверяет порядок ключей, разбирает деструктуризацией, создаёт объект с прототипом и сравнивает собственные и унаследованные свойства, затем показывает дескрипторы и то, что теряет `JSON.stringify`:
+
+```js
+// Objects: literals, copying, destructuring, prototypes.
+const base = { sku: 'A-1', name: 'Mug', price: 1200, tags: ['kitchen'], stock: { eu: 5 } };
+
+// spread makes a SHALLOW copy: nested objects are shared
+const copy = { ...base, price: 1000 };
+copy.tags.push('sale');
+copy.stock.eu = 0;
+console.log(base.price, copy.price, base.tags, base.stock);
+
+// structuredClone copies deeply
+const deep = structuredClone(base);
+deep.tags.push('deep');
+console.log(base.tags, deep.tags);
+
+// key order: integer-like keys first (ascending), then strings in insertion order
+const byId = { b: 1, 10: 'x', a: 2, 2: 'y' };
+console.log(Object.keys(byId));
+
+// destructuring: rename, defaults, rest
+const { sku: id, discount = 0, ...rest } = base;
+console.log(id, discount, Object.keys(rest));
+const [first, , third = 'none'] = ['x', 'y'];
+console.log(first, third);
+
+// own vs inherited properties
+const proto = { vat: 0.2, describe() { return `${this.name} (${this.price})`; } };
+const mug = Object.create(proto, {});
+mug.name = 'Mug'; mug.price = 1200;
+console.log(mug.describe(), mug.vat, Object.hasOwn(mug, 'vat'), 'vat' in mug, Object.keys(mug));
+for (const k in mug) console.log('for...in sees:', k);
+console.log(Object.getPrototypeOf(mug) === proto, Object.getPrototypeOf(proto) === Object.prototype);
+
+// property descriptors and freezing
+const locked = Object.defineProperty({ price: 1 }, 'id', { value: 7, enumerable: false });
+console.log(Object.keys(locked), locked.id, JSON.stringify(locked), Object.getOwnPropertyDescriptor(locked, 'id').writable);
+
+// JSON drops undefined, functions and Dates become strings
+console.log(JSON.stringify({ a: undefined, f() {}, d: new Date(0), n: null, nan: NaN }));
+
+// optional chaining on missing nested data
+const order = { customer: { address: null } };
+console.log(order.customer.address?.city ?? 'unknown city', order.shipping?.method ?? 'pickup');
+```
+
+```text
+1200 1000 [ 'kitchen', 'sale' ] { eu: 0 }
+[ 'kitchen', 'sale' ] [ 'kitchen', 'sale', 'deep' ]
+[ '2', '10', 'b', 'a' ]
+A-1 0 [ 'name', 'price', 'tags', 'stock' ]
+x none
+Mug (1200) 0.2 false true [ 'name', 'price' ]
+for...in sees: name
+for...in sees: price
+for...in sees: vat
+for...in sees: describe
+true true
+[ 'price' ] 7 {"price":1} false
+{"d":"1970-01-01T00:00:00.000Z","n":null,"nan":null}
+unknown city pickup
+```
+
+### Разбор
+
+- `{ ...base, price: 1000 }` создаёт новый объект с новой ценой, и `base.price` остаётся `1200`. Но `tags` и `stock` в копии указывают на те же массив и объект: после `copy.tags.push('sale')` и `copy.stock.eu = 0` изменился оригинал (`[ 'kitchen', 'sale' ]`, `{ eu: 0 }`). Spread копирует только верхний уровень.
+- `structuredClone` копирует глубоко: после `deep.tags.push('deep')` оригинал не изменился. Он не умеет копировать функции (бросает ошибку) и теряет прототипы: для данных годится, для объектов с методами нет.
+- Порядок ключей: целочисленные ключи идут первыми по возрастанию (`'2'`, `'10'`), затем строковые в порядке добавления (`'b'`, `'a'`). Полагаться на порядок для нечисловых ключей можно, для числовых — нет.
+- Деструктуризация `{ sku: id, discount = 0, ...rest }` переименовывает `sku` в `id`, задаёт значение по умолчанию для отсутствующего `discount` и собирает остальные поля в `rest` (без `sku`). Для массива `[first, , third = 'none']` пропуск запятой пропускает элемент, а `third` получает значение по умолчанию, потому что третьего элемента нет.
+- `mug` не содержит `vat` и `describe`, но `mug.vat` равно `0.2`, а `mug.describe()` работает: поиск идёт по цепочке прототипов. `Object.hasOwn(mug, 'vat')` ложно (свойство не собственное), оператор `in` истинен (он ищет и в цепочке), `Object.keys` показывает только собственные перечисляемые свойства, а `for...in` обходит и унаследованные, поэтому он выводит `vat` и `describe`. Для обхода собственных свойств берут `Object.keys`/`Object.entries`.
+- Свойство `id` с `enumerable: false` не попадает ни в `Object.keys`, ни в `JSON.stringify`, хотя читается (`7`). Дескриптор показывает `writable: false` (по умолчанию для `defineProperty` флаги ложны). `JSON.stringify` отбрасывает `undefined` и функции, превращает `Date` в строку ISO, а `NaN` в `null`: обратного преобразования без потерь нет.
+- `order.customer.address?.city` не падает на `null`, а `??` подставляет значение по умолчанию; `order.shipping?.method` безопасен, даже когда `shipping` не существует.
+
+## Когда что использовать
+
+| Задача | Решение | Почему |
+|---|---|---|
+| поверхностная копия | `{ ...obj }`, `Object.assign` | быстро, один уровень |
+| глубокая копия данных | `structuredClone` | вложенные массивы и объекты |
+| проверить собственное свойство | `Object.hasOwn(o, k)` | `in` смотрит и прототипы |
+| обойти свойства | `Object.entries(o)` | только собственные |
+| «словарь» с произвольными ключами | `Map` ([модуль 07](../07-arrays-and-collections/basics.ru.md)) | порядок и любые ключи |
+| общие методы для многих объектов | класс или прототип | один экземпляр метода |
+| сериализация | `JSON.stringify` | зная, что теряется |
+
+Сравнение: в Python объект — словарь атрибутов, а копирование делают `copy.copy` и `copy.deepcopy` ([Python: структуры данных](../../../python/modules/02-types-and-data-structures/basics.ru.md)); в C# для неизменяемых «карточек» есть записи (`record`) с оператором `with`, который делает такую же поверхностную копию. Прототипное наследование JavaScript отличается от классового: объект наследует от другого объекта, а не от класса, хотя синтаксис `class` ([модуль 06](../06-classes/basics.ru.md)) скрывает это.
+
+## Попробуйте сами
+
+1. Что выведет `Object.entries({ b: 1, 1: 2 })`?
+2. Замените в `copy` значение `stock` на `{ ...base.stock }`. Изменится ли `base.stock.eu`?
+3. Что вернёт `mug.hasOwnProperty('describe')` и что `JSON.stringify(mug)`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `[ [ '1', 2 ], [ 'b', 1 ] ]`: целочисленный ключ идёт первым, значения сохраняются.
+2. Нет: теперь `stock` в копии — отдельный объект. Но `tags` по-прежнему общий, пока его тоже не скопировать (`[...base.tags]`).
+3. `false`: `describe` лежит в прототипе. `JSON.stringify(mug)` вернёт `{"name":"Mug","price":1200}` — только собственные перечисляемые свойства.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ `{ ...o }` как глубокая копия → ✅ `structuredClone(o)`.
@@ -200,6 +327,16 @@ delete der.v; console.log(der.v);
 - ❌ Использовать объект как ключ объекта → ✅ `Map`.
 - ❌ Деструктурировать значение, которое может быть `null`, без значения по умолчанию → ✅ `= {}`.
 - ❌ Ждать порядка добавления для числовых ключей → ✅ числовые ключи идут по возрастанию.
+
+## Итоги
+
+- Объект — набор свойств; поиск имени идёт по собственным свойствам и вверх по цепочке прототипов.
+- Spread и `Object.assign` копируют один уровень; для вложенных данных нужен `structuredClone` или явное копирование.
+- Деструктуризация переименовывает, задаёт значения по умолчанию и собирает остаток через `...rest`.
+- Собственные свойства проверяют `Object.hasOwn`, перебирают `Object.entries`; `for...in` захватывает и унаследованные.
+- `JSON.stringify` теряет `undefined`, функции и прототипы.
+
+**Дальше:** в сценарии метод `describe` лежал в прототипе, и `Object.create` пришлось вызывать вручную. Как тот же механизм оформляет синтаксис `class` с конструкторами, приватными полями и наследованием, объясняет [модуль 06](../06-classes/basics.ru.md).
 
 ## Связанные материалы
 

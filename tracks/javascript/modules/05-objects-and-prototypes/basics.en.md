@@ -22,6 +22,17 @@ updated: 2026-11-23
 
 All examples were run on Node.js 24.15 in an ES module file (strict mode).
 
+## What this module is about
+
+Almost everything in JavaScript that is not a primitive is an object: a product, an order, settings, a server response. The module explains how to create objects with literals, copy them, take them apart and how the prototype chain works, from which inherited properties come. From [module 02](../02-types-and-values/basics.en.md) it is known that objects are passed by reference, and from [module 04](../04-functions/basics.en.md) that a method gets `this` from the call; here both facts are applied to describing a product.
+
+By the end of the module the reader can:
+
+- create objects with literals and read properties with `?.` and `??`;
+- tell shallow copying (`{...obj}`) from deep copying (`structuredClone`);
+- take objects and arrays apart with destructuring;
+- explain the prototype chain, own and inherited properties.
+
 ## Why it matters
 
 Almost everything in JavaScript except primitives is an object: arrays, functions, dates, settings, server responses. The ability to create, read, copy and take objects apart is needed in every program.
@@ -192,6 +203,122 @@ delete der.v; console.log(der.v);
 
 After `delete der.v` the own property is gone, and the prototype's `v` is visible again. Details and pitfalls are in the [advanced theory](advanced.en.md#prototype-traps).
 
+## An analogy: a product card and a reference book
+
+An object is a product card: a set of "name — value" fields. If the needed field is not on the card, the search does not end but moves to the card "by reference" indicated at the top (the prototype), and further along the chain until the field is found or the chain ends. A copy of a card made on a photocopier (`{...obj}`) copies only the top layer: the nested folders remain the very same ones to which both cards refer.
+
+```mermaid
+flowchart LR
+    M["mug: name, price"] -->|"[[Prototype]]"| P["proto: vat, describe"]
+    P -->|"[[Prototype]]"| O["Object.prototype"]
+    O -->|"[[Prototype]]"| N["null"]
+```
+
+## A scenario: a product card: copying, taking apart and inheritance
+
+The file `product.js` works with a product description: copies it in two ways, checks the key order, takes it apart with destructuring, creates an object with a prototype and compares own and inherited properties, then shows descriptors and what `JSON.stringify` loses:
+
+```js
+// Objects: literals, copying, destructuring, prototypes.
+const base = { sku: 'A-1', name: 'Mug', price: 1200, tags: ['kitchen'], stock: { eu: 5 } };
+
+// spread makes a SHALLOW copy: nested objects are shared
+const copy = { ...base, price: 1000 };
+copy.tags.push('sale');
+copy.stock.eu = 0;
+console.log(base.price, copy.price, base.tags, base.stock);
+
+// structuredClone copies deeply
+const deep = structuredClone(base);
+deep.tags.push('deep');
+console.log(base.tags, deep.tags);
+
+// key order: integer-like keys first (ascending), then strings in insertion order
+const byId = { b: 1, 10: 'x', a: 2, 2: 'y' };
+console.log(Object.keys(byId));
+
+// destructuring: rename, defaults, rest
+const { sku: id, discount = 0, ...rest } = base;
+console.log(id, discount, Object.keys(rest));
+const [first, , third = 'none'] = ['x', 'y'];
+console.log(first, third);
+
+// own vs inherited properties
+const proto = { vat: 0.2, describe() { return `${this.name} (${this.price})`; } };
+const mug = Object.create(proto, {});
+mug.name = 'Mug'; mug.price = 1200;
+console.log(mug.describe(), mug.vat, Object.hasOwn(mug, 'vat'), 'vat' in mug, Object.keys(mug));
+for (const k in mug) console.log('for...in sees:', k);
+console.log(Object.getPrototypeOf(mug) === proto, Object.getPrototypeOf(proto) === Object.prototype);
+
+// property descriptors and freezing
+const locked = Object.defineProperty({ price: 1 }, 'id', { value: 7, enumerable: false });
+console.log(Object.keys(locked), locked.id, JSON.stringify(locked), Object.getOwnPropertyDescriptor(locked, 'id').writable);
+
+// JSON drops undefined, functions and Dates become strings
+console.log(JSON.stringify({ a: undefined, f() {}, d: new Date(0), n: null, nan: NaN }));
+
+// optional chaining on missing nested data
+const order = { customer: { address: null } };
+console.log(order.customer.address?.city ?? 'unknown city', order.shipping?.method ?? 'pickup');
+```
+
+```text
+1200 1000 [ 'kitchen', 'sale' ] { eu: 0 }
+[ 'kitchen', 'sale' ] [ 'kitchen', 'sale', 'deep' ]
+[ '2', '10', 'b', 'a' ]
+A-1 0 [ 'name', 'price', 'tags', 'stock' ]
+x none
+Mug (1200) 0.2 false true [ 'name', 'price' ]
+for...in sees: name
+for...in sees: price
+for...in sees: vat
+for...in sees: describe
+true true
+[ 'price' ] 7 {"price":1} false
+{"d":"1970-01-01T00:00:00.000Z","n":null,"nan":null}
+unknown city pickup
+```
+
+### Walkthrough
+
+- `{ ...base, price: 1000 }` creates a new object with a new price, and `base.price` stays `1200`. But `tags` and `stock` in the copy point to the same array and object: after `copy.tags.push('sale')` and `copy.stock.eu = 0` the original changed (`[ 'kitchen', 'sale' ]`, `{ eu: 0 }`). Spread copies only the top level.
+- `structuredClone` copies deeply: after `deep.tags.push('deep')` the original did not change. It cannot copy functions (it throws) and loses prototypes: it suits data, not objects with methods.
+- Key order: integer keys come first in ascending order (`'2'`, `'10'`), then string keys in insertion order (`'b'`, `'a'`). The order can be relied on for non-numeric keys but not for numeric ones.
+- Destructuring `{ sku: id, discount = 0, ...rest }` renames `sku` to `id`, sets a default for the absent `discount` and gathers the remaining fields into `rest` (without `sku`). For the array `[first, , third = 'none']` an empty slot skips an element, and `third` gets the default because there is no third element.
+- `mug` contains neither `vat` nor `describe`, but `mug.vat` equals `0.2` and `mug.describe()` works: the search follows the prototype chain. `Object.hasOwn(mug, 'vat')` is false (the property is not own), the `in` operator is true (it also looks in the chain), `Object.keys` shows only own enumerable properties, while `for...in` also walks inherited ones, so it prints `vat` and `describe`. For own properties `Object.keys`/`Object.entries` are used.
+- The property `id` with `enumerable: false` appears neither in `Object.keys` nor in `JSON.stringify`, though it can be read (`7`). The descriptor shows `writable: false` (the flags are false by default for `defineProperty`). `JSON.stringify` drops `undefined` and functions, turns `Date` into an ISO string and `NaN` into `null`: there is no lossless reverse conversion.
+- `order.customer.address?.city` does not fail on `null` and `??` substitutes a default; `order.shipping?.method` is safe even when `shipping` does not exist.
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| a shallow copy | `{ ...obj }`, `Object.assign` | fast, one level |
+| a deep copy of data | `structuredClone` | nested arrays and objects |
+| check an own property | `Object.hasOwn(o, k)` | `in` also looks at prototypes |
+| walk properties | `Object.entries(o)` | own only |
+| a "dictionary" with arbitrary keys | `Map` ([module 07](../07-arrays-and-collections/basics.en.md)) | order and any keys |
+| shared methods for many objects | a class or a prototype | one copy of a method |
+| serialization | `JSON.stringify` | knowing what is lost |
+
+Comparison: in Python an object is a dictionary of attributes and copying is done by `copy.copy` and `copy.deepcopy` ([Python: data structures](../../../python/modules/02-types-and-data-structures/basics.en.md)); in C# there are records (`record`) for immutable "cards" with the `with` operator, which makes the same shallow copy. JavaScript's prototypal inheritance differs from the class-based kind: an object inherits from another object, not from a class, though the `class` syntax ([module 06](../06-classes/basics.en.md)) hides this.
+
+## Try it yourself
+
+1. What will `Object.entries({ b: 1, 1: 2 })` print?
+2. Replace the value of `stock` in `copy` with `{ ...base.stock }`. Will `base.stock.eu` change?
+3. What will `mug.hasOwnProperty('describe')` return and what `JSON.stringify(mug)`?
+
+<details>
+<summary>Answers</summary>
+
+1. `[ [ '1', 2 ], [ 'b', 1 ] ]`: the integer key comes first, values are kept.
+2. No: now `stock` in the copy is a separate object. But `tags` is still shared until it is copied too (`[...base.tags]`).
+3. `false`: `describe` lies in the prototype. `JSON.stringify(mug)` returns `{"name":"Mug","price":1200}` — only own enumerable properties.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ `{ ...o }` as a deep copy → ✅ `structuredClone(o)`.
@@ -200,6 +327,16 @@ After `delete der.v` the own property is gone, and the prototype's `v` is visibl
 - ❌ Using an object as an object key → ✅ `Map`.
 - ❌ Destructuring a value that may be `null` without a default → ✅ `= {}`.
 - ❌ Expecting insertion order for numeric keys → ✅ numeric keys go in ascending order.
+
+## Summary
+
+- An object is a set of properties; name lookup goes through own properties and up the prototype chain.
+- Spread and `Object.assign` copy one level; nested data needs `structuredClone` or explicit copying.
+- Destructuring renames, sets defaults and gathers the rest through `...rest`.
+- Own properties are checked with `Object.hasOwn` and iterated with `Object.entries`; `for...in` also catches inherited ones.
+- `JSON.stringify` loses `undefined`, functions and prototypes.
+
+**Next:** in the scenario the method `describe` lay in the prototype and `Object.create` had to be called by hand. How the same mechanism is dressed up by the `class` syntax with constructors, private fields and inheritance is explained by [module 06](../06-classes/basics.en.md).
 
 ## Related materials
 
