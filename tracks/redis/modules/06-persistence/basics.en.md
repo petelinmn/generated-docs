@@ -9,7 +9,7 @@ part: 2
 tags: [redis, persistence, rdb, aof, save, bgsave]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Persistence: basics
@@ -19,6 +19,28 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [01 · Redis basics](../01-redis-basics/overview.en.md) · **Time:** ~1 h
+
+## What this module is about
+
+The cache from [module 05](../05-caching/basics.en.md) can be lost without harm: it will be filled again. Sessions, queues and counters cannot be lost, and Redis keeps data in memory. The module explains what exactly Redis writes to disk, how it is configured and how much data is lost on a failure. By the end of the module the reader can:
+
+- tell an RDB snapshot from an AOF log and name what each one loses;
+- call `BGSAVE` and read `INFO persistence`;
+- enable AOF and understand why `CONFIG SET` does not survive a restart;
+- choose a persistence setting for a task.
+
+## The model: a photograph and a ship's log
+
+**Persistence** is writing data to disk to survive a restart of the process. Redis offers two mechanisms. **RDB** is a snapshot: once in a while the whole memory is photographed into one file; it restores fast but everything after the last snapshot is lost. **AOF** (append-only file) is a log: every write command is appended to the end of a file; on start the log is replayed. An analogy: a photograph of a warehouse against a log of every operation. Both mechanisms can be enabled.
+
+```mermaid
+flowchart LR
+  W[write commands] --> M[(memory)]
+  M -->|"snapshot every N s"| RDB[dump.rdb]
+  W -->|"append each command"| AOF[appendonlydir]
+  RDB -->|"load on start"| M
+  AOF -->|"replay on start"| M
+```
 
 ## Why it matters
 
@@ -137,6 +159,33 @@ Note one more trap: `CONFIG SET appendonly yes` changes only the running server.
 
 Details of the trade-offs are in the [advanced theory](advanced.en.md).
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a cache that can be filled again | no persistence or RDB | AOF with `always` (extra disk writes) |
+| sessions, counters, a small loss is acceptable | RDB + AOF with `everysec` | RDB alone |
+| nothing acknowledged may be lost | AOF `always` and replication | a single node with RDB |
+| the only copy of important data | a relational database, for example [PostgreSQL](../../../postgresql/overview.en.md) | Redis as the only store |
+| a backup | a copy of the RDB file on another machine | treating `dump.rdb` next to the server as a backup |
+
+Comparison with analogues: A database like [PostgreSQL](../../../postgresql/overview.en.md) writes a write-ahead log before acknowledging and is therefore more reliable by default; Redis trades reliability for speed and the administrator chooses the degree. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Run `CONFIG SET save ""` and then `CONFIG GET save`. What does Redis return and what does it mean for snapshots?
+2. Write a key and run `INFO persistence`, then `BGSAVE` and `INFO persistence` again. How does `rdb_changes_since_last_save` change?
+3. Run `CONFIG SET appendonly yes`, then `docker restart` of the container. What does `CONFIG GET appendonly` show?
+
+<details>
+<summary>Answers</summary>
+
+1. Redis returns `save` and an empty string: automatic snapshots are disabled. A snapshot is still possible manually (`SAVE`, `BGSAVE`) and on a graceful server stop.
+2. The counter shows the number of writes after the last snapshot: after a key it grows by 1 and after `BGSAVE` finishes it is reset to 0. This is the number of writes a failure would lose.
+3. It shows `no`: `CONFIG SET` changes only the running server and the container starts with the same command. To enable AOF always, set it in the configuration or with the argument `redis-server --appendonly yes`. The same restart returned `save` to the defaults (`3600 1 300 100 60 10000`).
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Assuming Redis is durable because it has a `dump.rdb` → ✅ writes since the last snapshot are lost on a crash.
@@ -144,6 +193,16 @@ Details of the trade-offs are in the [advanced theory](advanced.en.md).
 - ❌ Enabling AOF with `CONFIG SET` and forgetting the config file → ✅ set it in the configuration too.
 - ❌ Treating persistence as a backup → ✅ copy the files to another machine; a bad write is persisted as well.
 - ❌ Running in a container without a volume → ✅ mount `/data` so files outlive the container.
+
+## Summary
+
+- RDB is a snapshot of memory in `dump.rdb`: it loads fast but a failure loses writes after the last snapshot.
+- AOF is a log of write commands: with `appendfsync everysec` no more than a second is lost.
+- `BGSAVE` makes a snapshot in a child process, `SAVE` blocks all clients; `INFO persistence` shows the state.
+- `CONFIG SET` does not survive a restart: permanent settings go in the configuration.
+- Persistence is not a backup: files must be copied to another machine.
+
+**Next:** how to execute several commands as one whole and how to run logic on the server side — in [module 07](../07-transactions-and-scripting/basics.en.md).
 
 ## Related materials
 
