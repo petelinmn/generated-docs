@@ -9,7 +9,7 @@ part: 3
 tags: [redis, json, search, secondary-index, full-text-search]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # JSON, search and vectors: basics
@@ -20,7 +20,27 @@ updated: 2026-12-09
 
 **Prerequisites:** [03 · Hashes, lists, sets](../03-hashes-lists-and-sets/overview.en.md) · **Time:** ~2 h
 
-All outputs were obtained on Redis 8.12.2 (`redis:8`) and redis-py 8.2.0.
+
+## What this module is about
+
+The hash from [module 03](../03-hashes-lists-and-sets/basics.en.md) is flat and Redis can be searched only by key. Real data is nested (a user with an address and tags) and must be searched by words, numbers and categories. The module shows JSON documents with changing of parts and a secondary `FT.*` index over hashes. By the end of the module the reader can:
+
+- store a document with `JSON.SET` and change parts by path;
+- read a part of a document and understand why a `$` path returns an array;
+- create an `FT.CREATE` index and search by text, tags and numbers;
+- choose between a hash, JSON and an index.
+
+## The model: a book and a subject index
+
+A **JSON document** is a nested structure (objects, arrays, strings, numbers) any part of which can be addressed by a **path**, for example `$.addr.city`. A **secondary index** is a separate structure that lays fields out by value in advance so as to search by content and not by key. An analogy: a book and a subject index at the end; finding a word in the index is faster than leafing through the whole book but the index takes room and is updated on every edit of the book. A Redis index follows changes of keys with a given prefix by itself.
+
+```mermaid
+flowchart LR
+  W["HSET / JSON.SET p:0 ..."] --> K[(keys with prefix p:)]
+  K -->|"auto-updated"| I["index idx: TEXT, TAG, NUMERIC"]
+  Q["FT.SEARCH idx query"] --> I
+  I -->|"matching keys"| Q
+```
 
 ## Why this matters
 
@@ -182,6 +202,33 @@ The same queries in `redis-cli`: `FT.SEARCH idx "@city:{Paris} @age:[35 +inf]" R
 | Search by several fields, ranges, words | an `FT.*` index over hashes or JSON |
 | Only point reads by key | no index needed |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| read and change parts of a nested document | JSON | a string with JSON (whole rewrite) |
+| fetch a value by key as a whole | a string or a hash | JSON |
+| search by words, tags and ranges | an `FT.*` index | `SCAN` with a filter in the application |
+| only point reads by key | no index needed | an index (memory and writes cost more) |
+| complex analytics and aggregations over big data | [OpenSearch](../../../opensearch/overview.en.md) or [ClickHouse](../../../clickhouse/overview.en.md) | a Redis index |
+
+Comparison with analogues: Redis full-text indexes are close to [OpenSearch](../../../opensearch/overview.en.md) but live in memory and are meant for small fast selections; for large text corpora and analytics a search engine is better. A document JSON resembles [MongoDB](../../../mongodb/overview.en.md) without the query capabilities of a DBMS. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Run `JSON.GET u1 $.missing` for a document without such a field. What is returned?
+2. For the document `{"a":[1,2],"n":1}` run `JSON.NUMINCRBY u1 $.n 4` and `JSON.ARRAPPEND u1 $.a 3`. What does each command return?
+3. In the index from the text run `FT.SEARCH idx cat`. How many documents are found if the texts contain "cats" and "cat"?
+
+<details>
+<summary>Answers</summary>
+
+1. An empty array `[]`: a `$` path always returns an array of matches and there are none.
+2. `[5]` (commands with a `$` path return an array of results) and `[3]`; then `JSON.GET u1 $.a` returns `[[1,2,3]]`.
+3. Two: a word is reduced to its stem (morphology) so "cats" and "cat" match the query `cat`.
+
+</details>
+
 ## Common beginner mistakes
 
 - ❌ Expecting `JSON.GET key $.name` to return just a string → ✅ a path with `$` returns an array.
@@ -189,6 +236,16 @@ The same queries in `redis-cli`: `FT.SEARCH idx "@city:{Paris} @age:[35 +inf]" R
 - ❌ Creating an index without `PREFIX` or with the wrong prefix → ✅ only keys with that prefix are indexed.
 - ❌ Sorting by a field not declared `SORTABLE` → ✅ declare such fields in advance (details in the [advanced level](advanced.en.md)).
 - ❌ Using `FT.SEARCH` as a replacement for `SCAN` over the whole database → ✅ an index is expensive in memory and is for queries by content.
+
+## Summary
+
+- `JSON.SET key $ '{...}'` writes a document; parts are changed by `JSON.NUMINCRBY`, `JSON.ARRAPPEND`, `JSON.STRAPPEND`, `JSON.DEL` by path.
+- A `$` path returns an array of matches and the old path without `$` returns one value; values in commands are passed as JSON.
+- `FT.CREATE` describes which keys to index by prefix and which fields: `TEXT`, `TAG`, `NUMERIC`.
+- The index follows changes of keys with the prefix by itself; sorting is possible by `SORTABLE` fields.
+- An index costs memory and write time: create it only where search is needed and not for reads by key.
+
+**Next:** what to do when Redis is slow or takes too much memory — in [module 13](../13-performance-and-memory/basics.en.md).
 
 ## Related materials
 
