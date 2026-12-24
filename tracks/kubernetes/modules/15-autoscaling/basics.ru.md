@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-15`. Нагрузка создаётся подом, который в цикле шлёт запросы приложению.
 
+## О чём этот модуль
+
+В [модуле 05](../05-deployments/basics.ru.md) число реплик задавалось вручную, а в [модуле 11](../11-probes-and-resources/basics.ru.md) у каждого Pod'а появились `requests`. Нагрузка на сервис меняется в течение суток, и держать максимум реплик постоянно дорого. Этот модуль показывает, как Kubernetes меняет число реплик сам.
+
+К концу модуля читатель умеет:
+
+- объяснить роль metrics-server и откуда берутся данные для `kubectl top` и HPA;
+- создать HorizontalPodAutoscaler (HPA) по загрузке CPU и вычислить ожидаемое число реплик по формуле;
+- распознавать, почему HPA показывает `<unknown>`;
+- отличать горизонтальное масштабирование от вертикального и от добавления узлов.
+
 ## Зачем это нужно
 
 Нагрузка меняется: днём запросов больше, ночью меньше. Держать максимум реплик постоянно дорого, держать минимум опасно. HPA наблюдает за метриками и сам подбирает число реплик между `minReplicas` и `maxReplicas`.
@@ -156,6 +167,102 @@ t=75 replicas=1
 
 Реплики вернулись к 1 примерно через минуту (в этом опыте окно стабилизации уменьшено до 30 секунд — подробнее в [продвинутой теории](advanced.ru.md#скорость-behavior)). По умолчанию вниз масштабирование идёт заметно медленнее.
 
+## Сценарий: HPA без источника метрик
+
+Самая частая проблема первого HPA — `<unknown>` в колонке `TARGETS`. Манифест `hpa.yaml` создаёт Deployment `web` (без `requests`) и HPA на 50% CPU в кластере kind, где metrics-server не установлен:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+          imagePullPolicy: IfNotPresent
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: web}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: web}
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 50}
+```
+
+```text
+$ kubectl -n learn-15 apply -f hpa.yaml
+deployment.apps/web created
+horizontalpodautoscaler.autoscaling/web created
+$ kubectl -n learn-15 get hpa             # after 40 s
+NAME   REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: <unknown>/50%   1         5         1          40s
+$ kubectl -n learn-15 describe hpa web
+Conditions:
+  Type           Status  Reason                   Message
+  ----           ------  ------                   -------
+  AbleToScale    True    SucceededGetScale        the HPA controller was able to get the target's current scale
+  ScalingActive  False   FailedGetResourceMetric  the HPA was unable to compute the replica count: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)
+Events:
+  Warning  FailedGetResourceMetric  10s (x2 over 25s)  horizontal-pod-autoscaler  failed to get cpu utilization: ...
+```
+
+### Разбор
+
+- Объект HPA принят без ошибок и показывает `cpu: <unknown>/50%`: API-сервер проверяет только форму, как и в случае [Ingress без контроллера](../09-ingress-and-gateway-api/basics.ru.md). Значение `<unknown>` означает, что HPA не смог получить текущую загрузку.
+- Условие `AbleToScale=True`: HPA нашёл цель масштабирования (Deployment `web`). Условие `ScalingActive=False` с причиной `FailedGetResourceMetric`: нет метрик. Сообщение называет источник: `pods.metrics.k8s.io` — Metrics API, который предоставляет metrics-server, а его в кластере нет.
+- Число реплик остаётся 1. При недоступных метриках HPA ничего не меняет, поэтому сбой источника метрик не приводит к масштабированию в ноль или до максимума.
+- Вторая причина `<unknown>` относится к самому Deployment: если у контейнера нет `requests.cpu`, проценты считать не от чего. Здесь выполняются обе причины, и исправлять нужно обе: установить metrics-server и добавить `requests` ([модуль 11](../11-probes-and-resources/basics.ru.md)).
+- Диагностику ведут сверху вниз: `kubectl top pods` (есть ли метрики), `kubectl get apiservice v1beta1.metrics.k8s.io` (доступен ли Metrics API), `describe hpa` (какое условие нарушено).
+
+## Какое масштабирование выбрать
+
+Горизонтальное масштабирование (HPA) добавляет реплики и подходит для приложений без состояния, которые делят нагрузку между копиями. Вертикальное (VPA) подбирает `requests` и `limits` одного Pod'а и подходит, если приложение не умеет работать в нескольких копиях, но обычно требует перезапуска Pod'а для применения новых значений. Кластерный автомасштабировщик (Cluster Autoscaler, Karpenter) добавляет узлы, когда Pod'ы остаются `Pending` из-за нехватки ресурсов: HPA без него упирается в ёмкость узлов. Масштабирование по очереди сообщений или внешней метрике даёт KEDA. Эти механизмы дополняют друг друга: типичная цепочка — HPA добавляет реплики, а при нехватке места автомасштабировщик кластера добавляет узел.
+
+## Как HPA принимает решения
+
+HPA — это контроллер, который по умолчанию раз в 15 секунд запрашивает метрики, сравнивает их с целью и вычисляет желаемое число реплик по формуле из предыдущего раздела. Если отклонение от цели невелико (по умолчанию около 10%), число реплик не меняется: так HPA не дёргает Deployment из-за шума. При росте нагрузки он реагирует быстро, при спаде — осторожно: берётся максимум из рекомендаций за окно стабилизации, чтобы короткий провал нагрузки не привёл к сокращению реплик, которые через минуту снова понадобятся.
+
+Практический вывод для выбора цели: значение `averageUtilization` отсчитывается от `requests`, а не от `limits` и не от мощности узла. Если `requests.cpu` занижен, проценты окажутся огромными, и HPA будет держать максимум реплик; если завышен, он не сработает вовремя. Поэтому `requests` подбирают по замерам реальной нагрузки (`kubectl top`), а цель ставят с запасом, как правило около 50–70%, чтобы реплики успевали запуститься до насыщения. Новые реплики готовы не мгновенно: образ, запуск и readiness-проверка ([модуль 11](../11-probes-and-resources/basics.ru.md)) занимают время, в течение которого остальные Pod'ы несут повышенную нагрузку.
+
+## Когда что использовать
+
+| Ситуация | Решение | Почему |
+|---|---|---|
+| веб-сервис с плавно меняющейся нагрузкой | HPA по CPU | реплики подстраиваются сами |
+| обработчик очереди | HPA по внешней метрике или KEDA | CPU плохо отражает длину очереди |
+| приложение в одном экземпляре | VPA или ручной подбор `requests` | реплик не прибавить |
+| Pod'ы `Pending` из-за нехватки места | автомасштабирование узлов | HPA не создаёт узлы |
+| нагрузка известна заранее | ручное число реплик или CronJob-масштабирование | проще и предсказуемее |
+| задача на один запуск | Job ([модуль 12](../12-workloads/basics.ru.md)) | автомасштабирование не нужно |
+
+Сравнение: в облаках аналогами служат группы автомасштабирования виртуальных машин (AWS Auto Scaling Group, Azure VM Scale Sets). Они добавляют машины по метрикам и работают дольше, потому что запускают целую ОС, а HPA запускает контейнеры за секунды, если на узлах есть место.
+
+## Попробуйте сами
+
+1. Примените `hpa.yaml` в кластере без metrics-server. Какое значение покажет `TARGETS` и что окажется в `ScalingActive`?
+2. HPA на 50% CPU видит 150% на двух репликах. Сколько реплик он запросит?
+3. Что произойдёт с числом реплик, если metrics-server перестанет отвечать?
+
+<details>
+<summary>Ответы</summary>
+
+1. `cpu: <unknown>/50%`, `ScalingActive=False` с причиной `FailedGetResourceMetric`.
+2. `ceil(2 × 150 / 50) = 6`, но не больше `maxReplicas`: при `maxReplicas: 5` будет 5.
+3. Останется прежним: без метрик HPA не принимает решений (см. разбор сценария).
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ HPA на Deployment без `requests`:
@@ -171,6 +278,16 @@ nor    Deployment/nor   cpu: <unknown>/50%   1         3         1
 - ❌ HPA без metrics-server → ✅ сначала установить и проверить `kubectl top`.
 - ❌ Ждать мгновенной реакции: в первые минуты события `FailedGetResourceMetric … no metrics returned` — нормальны, пока metrics-server не накопил данные.
 - ❌ Ставить `minReplicas: 0` → ✅ отвергается (см. [продвинутую теорию](advanced.ru.md#ошибки-и-ограничения)).
+
+## Итоги
+
+- HPA меняет число реплик по метрике: `desired = ceil(текущее число × текущее значение / цель)`, в пределах `minReplicas` и `maxReplicas`.
+- Метрики CPU и памяти предоставляет metrics-server; без него и без `requests` HPA показывает `<unknown>` и ничего не меняет.
+- Снижение нагрузки уменьшает реплики медленнее, чем её рост увеличивает: действует окно стабилизации.
+- HPA добавляет реплики, но не узлы: для нехватки места нужен кластерный автомасштабировщик.
+- Причину бездействия HPA читают в `describe hpa`, в условиях и событиях.
+
+**Дальше:** кластер масштабируется, и его нужно наблюдать. [Модуль 16](../16-observability/basics.ru.md) показывает метрики, логи и события.
 
 ## Связанные материалы
 
