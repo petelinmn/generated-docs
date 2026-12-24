@@ -9,7 +9,7 @@ part: 1
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 
 # Основы Git: базовая теория
@@ -20,7 +20,25 @@ updated: 2026-12-14
 
 **Код:** [`examples/01-first-repo.sh`](code/examples/01-first-repo.sh), [`examples/02-three-areas.sh`](code/examples/02-three-areas.sh). Скрипты создают всё во временной папке и убирают за собой, поэтому пути в них могут отличаться от путей в тексте; поведение и вывод те же.
 
-Примеры проверены на Git 2.53. Даты коммитов в стенде зафиксированы; у вас хеши будут другими.
+## О чём этот модуль
+
+Система контроля версий (version control system) хранит историю изменений проекта: кто, когда и что изменил, и позволяет вернуться к любому состоянию. Git — распределённая система: полная история лежит у каждого разработчика. Это первый модуль трека; по нему остальные модули строят работу с ветками, удалёнными репозиториями и историей. К концу модуля читатель умеет:
+
+- создать репозиторий и сделать коммиты;
+- объяснить три области (рабочее дерево, индекс, репозиторий) и читать `git status --short`;
+- смотреть историю и отменять неподготовленные изменения;
+- исключать файлы через `.gitignore` и исправлять случайно добавленные.
+
+## Модель: три области и снимки
+
+Коммит (commit) — снимок всего проекта с сообщением, автором и ссылкой на предыдущий коммит. Git хранит не разницу между версиями, а снимки, соединённые в цепочку. Чтобы собрать снимок, файлы проходят три **области**. **Рабочее дерево (working tree)** — файлы на диске, которые вы правите. **Индекс (index, staging area)** — «подготовленный» следующий снимок: в него `git add` кладёт нужные изменения. **Репозиторий (repository)** — история коммитов в папке `.git`. Аналогия: фотосъёмка. Рабочее дерево — сцена, индекс — кадр, который выбрали, репозиторий — альбом.
+
+```mermaid
+flowchart LR
+  W["working tree"] -->|"git add"| I["index (next snapshot)"]
+  I -->|"git commit"| R["repository (history)"]
+  R -->|"git restore"| W
+```
 
 ## Настройка
 
@@ -115,11 +133,99 @@ $ git restore readme.md          # discard the uncommitted "again"
 
 `HEAD` — текущий коммит, `HEAD~1` — его родитель.
 
+## Сценарий: лог-файл попал в репозиторий
+
+Частая ситуация: файл `app.log` закоммичен, а потом его решили игнорировать. Правило в `.gitignore` на уже отслеживаемый файл не действует: Git продолжает следить за ним, пока файл не убран из индекса.
+
+```bash
+git init -q shop && cd shop
+echo 'order-1' > orders.txt
+echo 'debug=1' > app.log
+git add . && git commit -qm "Add orders and a log by mistake"
+echo '*.log' > .gitignore
+git status --short
+echo "--- the ignore rule does not touch a tracked file"
+echo 'debug=2' >> app.log
+git status --short
+git check-ignore -v app.log || echo "app.log is tracked, so no ignore rule applies"
+echo "--- stop tracking, keep the file"
+git rm --cached -q app.log
+git add .gitignore
+git status --short
+git commit -qm "Stop tracking app.log"
+git status --short
+git check-ignore -v app.log
+git log --oneline --stat
+```
+
+```text
+?? .gitignore
+--- the ignore rule does not touch a tracked file
+ M app.log
+?? .gitignore
+app.log is tracked, so no ignore rule applies
+--- stop tracking, keep the file
+A  .gitignore
+D  app.log
+.gitignore:1:*.log	app.log
+df8080c Stop tracking app.log
+ .gitignore | 1 +
+ app.log    | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+a8667c4 Add orders and a log by mistake
+ app.log    | 1 +
+ orders.txt | 1 +
+ 2 files changed, 2 insertions(+)
+```
+
+### Разбор
+
+- После добавления `.gitignore` статус показывает только `?? .gitignore`. Но после `echo 'debug=2' >> app.log` появляется ` M app.log`: файл по-прежнему отслеживается, правило его не скрывает, а `git check-ignore -v` ничего не находит.
+- `git rm --cached app.log` убирает файл **только из индекса**: на диске он остаётся. Статус показывает `D  app.log` (удалён из индекса) и `A  .gitignore`; после коммита файл становится неотслеживаемым и скрывается правилом.
+- Теперь `git check-ignore -v app.log` указывает правило и строку: `.gitignore:1:*.log`. В истории старые версии `app.log` остаются: если в файле были секреты, одного `rm --cached` недостаточно ([модуль 12](../12-rewriting-history/basics.ru.md)).
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| история изменений кода и текстов | Git | копии папок `v1`, `v2_final` |
+| коммит только части изменений | `git add file` (индекс) | `git commit -a` без просмотра |
+| файлы сборки и логи не нужны в истории | `.gitignore` | удаление вручную перед коммитом |
+| большие бинарные файлы (видео, образы) | Git LFS или хранилище артефактов ([модуль 13](../13-large-repositories/basics.ru.md)) | обычные коммиты |
+| секреты (пароли, ключи) | менеджер секретов и `.gitignore` для локальных файлов | коммит «на время» |
+
+Сравнение с аналогами: Git сравнивают с централизованными системами (SVN, TFS): там история на сервере, а локальный коммит невозможен без сети. В Git коммит локален и мгновенен, а синхронизация с сервером — отдельный шаг ([модуль 03](../03-remotes/basics.ru.md)). Аналоги по назначению — Mercurial и Perforce; практически Git стал стандартом. Плата за гибкость — более сложная модель с индексом и ветками. Подробнее — в [продвинутой теории](advanced.ru.md); основы командной строки — в [модуле о командной строке Linux](../../../linux/modules/03-shell-basics/overview.ru.md).
+
+## Попробуйте сами
+
+1. Что покажет `git status --short` после изменения файла, который уже в индексе, ещё раз?
+2. Почему правило `*.log` в `.gitignore` не скрыло `app.log` в сценарии?
+3. Чем `git restore file` отличается от `git restore --staged file`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `MM file`: одно изменение уже в индексе, второе только в рабочем дереве; `git diff --staged` показывает первое, `git diff` — второе.
+2. Файл уже отслеживался: `.gitignore` действует только на неотслеживаемые файлы. Нужно `git rm --cached app.log` и коммит.
+3. `git restore file` откатывает файл в рабочем дереве к индексу (изменения пропадают); `git restore --staged file` убирает файл из индекса, оставляя изменения на диске.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ `git commit -m "fix"` → ✅ сообщение отвечает, **что и зачем** изменено.
 - ❌ `git add .` не глядя → ✅ сначала `git status`.
 - ❌ `git restore` без раздумий: незакоммиченные правки восстановить нечем.
+
+## Итоги
+
+- Коммит — снимок проекта; история — цепочка коммитов.
+- Три области: рабочее дерево → индекс (`git add`) → репозиторий (`git commit`).
+- `git status --short` показывает две колонки: индекс и рабочее дерево; `git diff` и `git diff --staged` сравнивают соответствующие пары.
+- `.gitignore` скрывает только неотслеживаемые файлы; отслеживаемый убирают `git rm --cached`.
+- `git restore` откатывает изменения в рабочем дереве безвозвратно: проверяйте перед использованием.
+
+**Дальше:** как вести параллельные линии работы — ветки и слияние — в [модуле 02](../02-branching-and-merging/basics.ru.md).
 
 ## Связанные материалы
 

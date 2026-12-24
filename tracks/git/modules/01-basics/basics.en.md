@@ -9,7 +9,7 @@ part: 1
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 
 # Git basics: basics
@@ -20,7 +20,25 @@ updated: 2026-12-14
 
 **Code:** [`examples/01-first-repo.sh`](code/examples/01-first-repo.sh), [`examples/02-three-areas.sh`](code/examples/02-three-areas.sh). The scripts create everything in a temporary folder and clean up after themselves, so paths may differ from the ones in the text; the behavior and output are the same.
 
-The examples were run with Git 2.53. Commit dates on the bench are fixed; your hashes will differ.
+## What this module is about
+
+A version control system keeps the history of a project's changes: who changed what and when and lets you return to any state. Git is a distributed system: the full history lies with every developer. This is the first module of the track; the other modules build work with branches, remote repositories and history on it. By the end of the module the reader can:
+
+- create a repository and make commits;
+- explain the three areas (working tree, index, repository) and read `git status --short`;
+- look at history and undo unstaged changes;
+- exclude files through `.gitignore` and fix accidentally added ones.
+
+## The model: three areas and snapshots
+
+A commit is a snapshot of the whole project with a message, an author and a link to the previous commit. Git stores not the difference between versions but snapshots linked into a chain. To build a snapshot files pass through three **areas**. The **working tree** is the files on disk that you edit. The **index (staging area)** is the "prepared" next snapshot: `git add` puts the needed changes into it. The **repository** is the history of commits in the `.git` folder. An analogy: a photo shoot. The working tree is the scene, the index is the frame that was chosen and the repository is the album.
+
+```mermaid
+flowchart LR
+  W["working tree"] -->|"git add"| I["index (next snapshot)"]
+  I -->|"git commit"| R["repository (history)"]
+  R -->|"git restore"| W
+```
 
 ## Setup
 
@@ -115,11 +133,99 @@ $ git restore readme.md          # discard the uncommitted "again"
 
 `HEAD` is the current commit, `HEAD~1` its parent.
 
+## A scenario: a log file got into the repository
+
+A common situation: `app.log` was committed and later it was decided to ignore it. A rule in `.gitignore` does not apply to an already tracked file: Git keeps tracking it until the file is removed from the index.
+
+```bash
+git init -q shop && cd shop
+echo 'order-1' > orders.txt
+echo 'debug=1' > app.log
+git add . && git commit -qm "Add orders and a log by mistake"
+echo '*.log' > .gitignore
+git status --short
+echo "--- the ignore rule does not touch a tracked file"
+echo 'debug=2' >> app.log
+git status --short
+git check-ignore -v app.log || echo "app.log is tracked, so no ignore rule applies"
+echo "--- stop tracking, keep the file"
+git rm --cached -q app.log
+git add .gitignore
+git status --short
+git commit -qm "Stop tracking app.log"
+git status --short
+git check-ignore -v app.log
+git log --oneline --stat
+```
+
+```text
+?? .gitignore
+--- the ignore rule does not touch a tracked file
+ M app.log
+?? .gitignore
+app.log is tracked, so no ignore rule applies
+--- stop tracking, keep the file
+A  .gitignore
+D  app.log
+.gitignore:1:*.log	app.log
+df8080c Stop tracking app.log
+ .gitignore | 1 +
+ app.log    | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+a8667c4 Add orders and a log by mistake
+ app.log    | 1 +
+ orders.txt | 1 +
+ 2 files changed, 2 insertions(+)
+```
+
+### Walkthrough
+
+- After `.gitignore` is added the status shows only `?? .gitignore`. But after `echo 'debug=2' >> app.log` ` M app.log` appears: the file is still tracked, the rule does not hide it and `git check-ignore -v` finds nothing.
+- `git rm --cached app.log` removes the file **from the index only**: it stays on disk. The status shows `D  app.log` (removed from the index) and `A  .gitignore`; after the commit the file becomes untracked and is hidden by the rule.
+- Now `git check-ignore -v app.log` names the rule and the line: `.gitignore:1:*.log`. Old versions of `app.log` stay in history: if the file held secrets `rm --cached` is not enough ([module 12](../12-rewriting-history/basics.en.md)).
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| history of code and text changes | Git | copies of folders `v1`, `v2_final` |
+| commit only part of the changes | `git add file` (the index) | `git commit -a` without looking |
+| build files and logs are not needed in history | `.gitignore` | deleting by hand before a commit |
+| large binary files (video, images) | Git LFS or an artifact store ([module 13](../13-large-repositories/basics.en.md)) | ordinary commits |
+| secrets (passwords, keys) | a secret manager and `.gitignore` for local files | a commit "for now" |
+
+Comparison with analogues: Git is compared with centralized systems (SVN, TFS): there the history is on the server and a local commit is impossible without a network. In Git a commit is local and instant and synchronization with the server is a separate step ([module 03](../03-remotes/basics.en.md)). Analogues by purpose are Mercurial and Perforce; in practice Git became the standard. The price of flexibility is a more complex model with an index and branches. More in the [advanced theory](advanced.en.md); command-line basics are in the [Linux shell module](../../../linux/modules/03-shell-basics/overview.en.md).
+
+## Try it yourself
+
+1. What does `git status --short` show after a file that is already in the index is changed once more?
+2. Why did the rule `*.log` in `.gitignore` not hide `app.log` in the scenario?
+3. How does `git restore file` differ from `git restore --staged file`?
+
+<details>
+<summary>Answers</summary>
+
+1. `MM file`: one change is already in the index and the second only in the working tree; `git diff --staged` shows the first and `git diff` the second.
+2. The file was already tracked: `.gitignore` acts only on untracked files. `git rm --cached app.log` and a commit are needed.
+3. `git restore file` rolls the file in the working tree back to the index (the changes vanish); `git restore --staged file` removes the file from the index leaving the changes on disk.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ `git commit -m "fix"` → ✅ the message says **what and why** changed.
 - ❌ `git add .` without looking → ✅ run `git status` first.
 - ❌ `git restore` without thinking: there is nothing to recover uncommitted changes from.
+
+## Summary
+
+- A commit is a snapshot of the project; history is a chain of commits.
+- Three areas: working tree → index (`git add`) → repository (`git commit`).
+- `git status --short` shows two columns: the index and the working tree; `git diff` and `git diff --staged` compare the matching pairs.
+- `.gitignore` hides only untracked files; a tracked one is removed with `git rm --cached`.
+- `git restore` discards working tree changes irreversibly: check before using it.
+
+**Next:** how to keep parallel lines of work — branches and merging — in [module 02](../02-branching-and-merging/basics.en.md).
 
 ## Related materials
 
