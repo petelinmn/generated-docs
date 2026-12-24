@@ -9,7 +9,7 @@ part: 3
 tags: [rest, hateoas, http-caching, etag, conditional-requests, richardson-maturity-model, api-versioning, long-running-operations, resource-modeling]
 versions: "Python 3.12+ (examples run on 3.10); HTTP: RFC 9110, RFC 9111"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # REST как архитектурный стиль: основы
@@ -19,6 +19,17 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [HTTP](../../../networks/modules/05-http/overview.ru.md) · **Время:** ~2 ч
+
+## О чём этот модуль
+
+Слово REST часто означает «любой HTTP API», но у него точный смысл: стиль с ограничениями, благодаря которым система масштабируется и десятилетиями развивается, как Веб. Модуль разбирает ограничения Филдинга, модель зрелости Ричардсона, моделирование ресурсов, методы и статус-коды; сквозной сценарий на заказах показывает создание ресурса, условный запрос с `ETag`, идемпотентность `PUT` и `DELETE` и защиту от потерянного обновления. Опирается на принцип «зависимость от абстракций» из [модуля 01](../01-solid/basics.ru.md) и на слои из [модуля 10](../10-architectural-patterns/basics.ru.md): REST-интерфейс — это внешний адаптер над сценариями использования; протокол HTTP описан в [треке «Сети»](../../../networks/modules/05-http/overview.ru.md).
+
+К концу модуля читатель умеет:
+
+- назвать ограничения REST и цену каждого;
+- выбрать метод и статус-код для операции;
+- использовать `ETag` для кэширования и защиты от потерянного обновления;
+- отличить идемпотентные методы от неидемпотентных.
 
 ## Зачем это нужно
 
@@ -222,6 +233,129 @@ server.shutdown()
 - ❌ Хранить сессию на сервере и требовать «липкую» маршрутизацию → ✅ состояние в запросе (токен) или в общем хранилище.
 - ❌ `GET`, который меняет данные → ✅ изменения только через `POST`, `PUT`, `PATCH`, `DELETE`.
 - ❌ Выдумывать нестандартные методы и коды → ✅ использовать стандартные и описывать детали в теле ошибки.
+
+## Аналогия: почтовые ящики
+
+Каждый ящик имеет адрес (ресурс), письмо внутри — представление ресурса, а набор действий у всех ящиков одинаков: посмотреть, положить, заменить, убрать (единый интерфейс). Почтальону не нужно помнить прошлых посетителей — всё нужное написано на конверте (отсутствие состояния). Штамп «не менялось с прошлого раза» позволяет не перечитывать письмо (кэш и `ETag`).
+
+```mermaid
+sequenceDiagram
+    participant C as client
+    participant S as server
+    C->>S: GET /orders/1
+    S-->>C: 200 + ETag "ee00cd5d"
+    C->>S: GET /orders/1 (If-None-Match)
+    S-->>C: 304 Not Modified
+    C->>S: PUT /orders/1 (If-Match stale)
+    S-->>C: 412 Precondition Failed
+```
+
+## Сценарий: ресурс «заказ»
+
+Функция `routes(method, path, headers, body)` — обработчик в чистом виде: принимает запрос и возвращает статус, заголовки и тело. Её можно вызвать напрямую или подключить к серверу `start` из раздела «Подготовка». `POST /orders` создаёт заказ и возвращает `201` с `Location`, `GET` выдаёт `ETag` и отвечает `304` на условный запрос, `PUT` заменяет ресурс целиком и проверяет `If-Match`, `DELETE` удаляет. Скрипт `rest.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import hashlib
+import json
+
+orders = {1: {"id": 1, "total": 40, "status": "new"}}
+next_id = [2]
+
+def etag(order):
+    return '"' + hashlib.sha256(json.dumps(order, sort_keys=True).encode()).hexdigest()[:8] + '"'
+
+def routes(method, path, headers, body):
+    """Pure handler: (method, path, headers, body) -> (status, headers, payload)."""
+    if path == "/orders" and method == "POST":
+        order = {"id": next_id[0], **body, "status": "new"}
+        orders[order["id"]] = order
+        next_id[0] += 1
+        return 201, {"Location": f"/orders/{order['id']}"}, order
+    if path.startswith("/orders/"):
+        oid = int(path.rsplit("/", 1)[1])
+        order = orders.get(oid)
+        if order is None:
+            return 404, {}, {"error": "order not found"}
+        if method == "GET":
+            tag = etag(order)
+            if headers.get("If-None-Match") == tag:
+                return 304, {"ETag": tag}, None          # cache is still valid
+            return 200, {"ETag": tag, "Cache-Control": "max-age=60"}, order
+        if method == "PUT":
+            if headers.get("If-Match") not in (None, etag(order)):
+                return 412, {}, {"error": "changed by someone else"}
+            orders[oid] = {"id": oid, **body}            # replace: repeat gives same state
+            return 200, {"ETag": etag(orders[oid])}, orders[oid]
+        if method == "DELETE":
+            del orders[oid]
+            return 204, {}, None
+    return 405, {"Allow": "GET, POST, PUT, DELETE"}, None
+
+s, h, b = routes("POST", "/orders", {}, {"total": 25})
+print("create:", s, h["Location"])
+s, h1, b = routes("GET", "/orders/1", {}, None)
+print("get:", s, h1)
+s, _, _ = routes("GET", "/orders/1", {"If-None-Match": h1["ETag"]}, None)
+print("revalidate:", s)
+s1 = routes("PUT", "/orders/1", {}, {"total": 50, "status": "paid"})[0]
+s2 = routes("PUT", "/orders/1", {}, {"total": 50, "status": "paid"})[0]
+print("put twice:", s1, s2, "| orders:", len(orders))
+print("stale put:", routes("PUT", "/orders/1", {"If-Match": h1["ETag"]}, {"total": 1})[0])
+print("delete twice:", routes("DELETE", "/orders/1", {}, None)[0], routes("DELETE", "/orders/1", {}, None)[0])
+print("bad method:", routes("PATCH", "/orders", {}, {})[0])
+```
+
+```text
+create: 201 /orders/2
+get: 200 {'ETag': '"ee00cd5d"', 'Cache-Control': 'max-age=60'}
+revalidate: 304
+put twice: 200 200 | orders: 2
+stale put: 412
+delete twice: 204 404
+bad method: 405
+```
+
+### Разбор
+
+- Создание: `POST` вернул `201` и адрес нового ресурса в `Location` (`/orders/2`). Повтор `POST` создал бы ещё один заказ: метод не идемпотентен.
+- Кэш: первый `GET` вернул `200` с `ETag` и `Cache-Control: max-age=60`; повторный запрос с `If-None-Match` получил `304` без тела — клиент использует копию. Тело не передаётся повторно, экономя трафик.
+- Идемпотентность: два одинаковых `PUT` дают `200` и `200` и одинаковое состояние; два `DELETE` — `204` и `404`, но состояние тоже одинаково (ресурса нет). Идемпотентность — свойство итогового состояния, а не кода ответа, поэтому повторять такие запросы после сбоя безопасно.
+- Потерянное обновление: `PUT` с устаревшим `If-Match` отвергнут с `412` — клиент видит, что ресурс изменился, и должен перечитать его. Запрещённый метод даёт `405` с заголовком `Allow`.
+
+## Когда что использовать
+
+| Подход | Подходит | Не подходит, лучше |
+|---|---|---|
+| REST (ресурсы и HTTP) | публичный API, кэширование, много клиентов | действия-команды без ресурса: RPC |
+| RPC (gRPC, JSON-RPC) | внутренние вызовы между сервисами, строгие схемы | публичный API для браузеров и кэшей |
+| GraphQL | клиенту нужны разные срезы данных | простые ресурсы, важно кэширование на HTTP |
+| события и очередь | асинхронные процессы | немедленный ответ на запрос |
+
+Сравнение: на уровне 2 по Ричардсону (ресурсы, методы, коды) работает большинство «REST» API; уровень 3 (гипермедиа) встречается редко. Проектирование API с точки зрения системы — [проектирование API](../../../system-design/modules/05-api-design/overview.ru.md).
+
+## Попробуйте сами
+
+1. Вызовите `POST /orders` дважды с одним телом. Какие идентификаторы получатся?
+2. Отправьте `GET` с `If-None-Match: "x"` (чужой тег). Что вернётся?
+3. Почему `DELETE` второй раз возвращает `404`, но метод всё равно считается идемпотентным?
+
+<details>
+<summary>Ответы</summary>
+
+1. `2` и `3`: каждый `POST` создаёт новый заказ. Для защиты от дублей при повторе клиент присылает ключ идемпотентности.
+2. `200` с телом: тег не совпал, поэтому сервер считает копию устаревшей и отдаёт ресурс полностью.
+3. Идемпотентность определяется состоянием сервера после запроса, а не кодом ответа: после первого и второго `DELETE` ресурса нет.
+
+</details>
+
+## Итоги
+
+- REST — набор ограничений, а не просто «JSON по HTTP»: единый интерфейс, отсутствие состояния, кэш, слои.
+- Метод и статус-код несут смысл: ошибку в теле при `200` не видят кэши и мониторинг.
+- `GET`, `PUT` и `DELETE` идемпотентны, `POST` — нет.
+- `ETag` с `If-None-Match` и `If-Match` даёт кэширование и защиту от потерянного обновления.
+
+**Дальше:** основы REST разобраны; гипермедиа, версионирование API и длительные операции — в [продвинутой теории модуля](advanced.ru.md).
 
 ## Связанные материалы
 

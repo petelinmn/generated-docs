@@ -9,7 +9,7 @@ part: 3
 tags: [rest, hateoas, http-caching, etag, conditional-requests, richardson-maturity-model, api-versioning, long-running-operations, resource-modeling]
 versions: "Python 3.12+ (examples run on 3.10); HTTP: RFC 9110, RFC 9111"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # REST as an architectural style: basics
@@ -19,6 +19,17 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [HTTP](../../../networks/modules/05-http/overview.en.md) · **Time:** ~2 h
+
+## What this module is about
+
+The word REST often means "any HTTP API" but it has a precise meaning: a style with constraints thanks to which a system scales and evolves for decades like the Web. The module analyzes Fielding's constraints, the Richardson maturity model, resource modeling, methods and status codes; the through scenario on orders shows creating a resource, a conditional request with `ETag`, idempotency of `PUT` and `DELETE` and protection from a lost update. It builds on the principle "dependence on abstractions" from [module 01](../01-solid/basics.en.md) and on the layers from [module 10](../10-architectural-patterns/basics.en.md): a REST interface is an outer adapter over use cases; the HTTP protocol is described in the [Networks track](../../../networks/modules/05-http/overview.en.md).
+
+By the end of the module the reader can:
+
+- name the constraints of REST and the price of each;
+- choose a method and a status code for an operation;
+- use `ETag` for caching and protection from a lost update;
+- tell idempotent methods from non-idempotent ones.
 
 ## Why it matters
 
@@ -222,6 +233,129 @@ server.shutdown()
 - ❌ Keeping a session on the server and requiring sticky routing → ✅ state in the request (a token) or in a shared store.
 - ❌ A `GET` that changes data → ✅ changes only through `POST`, `PUT`, `PATCH`, `DELETE`.
 - ❌ Inventing non-standard methods and codes → ✅ use standard ones and describe details in the error body.
+
+## An analogy: post office boxes
+
+Each box has an address (a resource), the letter inside is a representation of the resource and the set of actions is the same for all boxes: look, put in, replace, remove (a uniform interface). The postman does not have to remember previous visitors — everything needed is written on the envelope (statelessness). The stamp "unchanged since last time" allows not rereading the letter (a cache and `ETag`).
+
+```mermaid
+sequenceDiagram
+    participant C as client
+    participant S as server
+    C->>S: GET /orders/1
+    S-->>C: 200 + ETag "ee00cd5d"
+    C->>S: GET /orders/1 (If-None-Match)
+    S-->>C: 304 Not Modified
+    C->>S: PUT /orders/1 (If-Match stale)
+    S-->>C: 412 Precondition Failed
+```
+
+## A scenario: the order resource
+
+The function `routes(method, path, headers, body)` is a handler in a pure form: it accepts a request and returns a status, headers and a body. It can be called directly or connected to the server `start` from the "Preparation" section. `POST /orders` creates an order and returns `201` with `Location`, `GET` gives an `ETag` and answers `304` to a conditional request, `PUT` replaces the resource entirely and checks `If-Match`, `DELETE` deletes. The script `rest.py` uses only the standard library (Python 3.13):
+
+```python
+import hashlib
+import json
+
+orders = {1: {"id": 1, "total": 40, "status": "new"}}
+next_id = [2]
+
+def etag(order):
+    return '"' + hashlib.sha256(json.dumps(order, sort_keys=True).encode()).hexdigest()[:8] + '"'
+
+def routes(method, path, headers, body):
+    """Pure handler: (method, path, headers, body) -> (status, headers, payload)."""
+    if path == "/orders" and method == "POST":
+        order = {"id": next_id[0], **body, "status": "new"}
+        orders[order["id"]] = order
+        next_id[0] += 1
+        return 201, {"Location": f"/orders/{order['id']}"}, order
+    if path.startswith("/orders/"):
+        oid = int(path.rsplit("/", 1)[1])
+        order = orders.get(oid)
+        if order is None:
+            return 404, {}, {"error": "order not found"}
+        if method == "GET":
+            tag = etag(order)
+            if headers.get("If-None-Match") == tag:
+                return 304, {"ETag": tag}, None          # cache is still valid
+            return 200, {"ETag": tag, "Cache-Control": "max-age=60"}, order
+        if method == "PUT":
+            if headers.get("If-Match") not in (None, etag(order)):
+                return 412, {}, {"error": "changed by someone else"}
+            orders[oid] = {"id": oid, **body}            # replace: repeat gives same state
+            return 200, {"ETag": etag(orders[oid])}, orders[oid]
+        if method == "DELETE":
+            del orders[oid]
+            return 204, {}, None
+    return 405, {"Allow": "GET, POST, PUT, DELETE"}, None
+
+s, h, b = routes("POST", "/orders", {}, {"total": 25})
+print("create:", s, h["Location"])
+s, h1, b = routes("GET", "/orders/1", {}, None)
+print("get:", s, h1)
+s, _, _ = routes("GET", "/orders/1", {"If-None-Match": h1["ETag"]}, None)
+print("revalidate:", s)
+s1 = routes("PUT", "/orders/1", {}, {"total": 50, "status": "paid"})[0]
+s2 = routes("PUT", "/orders/1", {}, {"total": 50, "status": "paid"})[0]
+print("put twice:", s1, s2, "| orders:", len(orders))
+print("stale put:", routes("PUT", "/orders/1", {"If-Match": h1["ETag"]}, {"total": 1})[0])
+print("delete twice:", routes("DELETE", "/orders/1", {}, None)[0], routes("DELETE", "/orders/1", {}, None)[0])
+print("bad method:", routes("PATCH", "/orders", {}, {})[0])
+```
+
+```text
+create: 201 /orders/2
+get: 200 {'ETag': '"ee00cd5d"', 'Cache-Control': 'max-age=60'}
+revalidate: 304
+put twice: 200 200 | orders: 2
+stale put: 412
+delete twice: 204 404
+bad method: 405
+```
+
+### Walkthrough
+
+- Creation: `POST` returned `201` and the address of the new resource in `Location` (`/orders/2`). Repeating `POST` would create one more order: the method is not idempotent.
+- Cache: the first `GET` returned `200` with `ETag` and `Cache-Control: max-age=60`; the repeated request with `If-None-Match` received `304` without a body — the client uses its copy. The body is not transferred again, saving traffic.
+- Idempotency: two identical `PUT` give `200` and `200` and the same state; two `DELETE` give `204` and `404` but the state is also the same (the resource is absent). Idempotency is a property of the final state and not of the response code so repeating such requests after a failure is safe.
+- The lost update: `PUT` with a stale `If-Match` is rejected with `412` — the client sees that the resource changed and must reread it. A forbidden method gives `405` with the header `Allow`.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| REST (resources and HTTP) | a public API, caching, many clients | command-like actions without a resource: RPC |
+| RPC (gRPC, JSON-RPC) | internal calls between services, strict schemas | a public API for browsers and caches |
+| GraphQL | the client needs different slices of data | simple resources, HTTP caching matters |
+| events and a queue | asynchronous processes | an immediate answer to a request |
+
+Comparison: at level 2 by Richardson (resources, methods, codes) most "REST" APIs work; level 3 (hypermedia) is rare. Designing an API from the point of view of a system is in [API design](../../../system-design/modules/05-api-design/overview.en.md).
+
+## Try it yourself
+
+1. Call `POST /orders` twice with the same body. Which identifiers result?
+2. Send a `GET` with `If-None-Match: "x"` (a foreign tag). What is returned?
+3. Why does `DELETE` return `404` the second time and the method is still considered idempotent?
+
+<details>
+<summary>Answers</summary>
+
+1. `2` and `3`: each `POST` creates a new order. For protection from duplicates on a repeat the client sends an idempotency key.
+2. `200` with a body: the tag did not match so the server considers the copy stale and returns the resource in full.
+3. Idempotency is defined by the server state after a request and not by the response code: after the first and the second `DELETE` the resource is absent.
+
+</details>
+
+## Summary
+
+- REST is a set of constraints and not just "JSON over HTTP": a uniform interface, statelessness, a cache, layers.
+- A method and a status code carry meaning: an error in the body with `200` is not seen by caches and monitoring.
+- `GET`, `PUT` and `DELETE` are idempotent and `POST` is not.
+- `ETag` with `If-None-Match` and `If-Match` gives caching and protection from a lost update.
+
+**Next:** the basics of REST are analyzed; hypermedia, API versioning and long operations are in the [advanced theory of the module](advanced.en.md).
 
 ## Related materials
 
