@@ -9,7 +9,7 @@ part: 1
 tags: [redis, string, counter, scan, conditional-write, mset]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Strings and keys: basics
@@ -19,6 +19,27 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [01 · Redis basics](../01-redis-basics/overview.en.md) · **Time:** ~1 h
+
+## What this module is about
+
+In [module 01](../01-redis-basics/basics.en.md) strings were written and read one at a time. In a store they are used to build session tokens, view counters, locks and a page cache and here it matters which command makes an update atomic. By the end of the module the reader can:
+
+- write and read several keys in one round trip (`MSET`, `MGET`);
+- change a part of a string (`APPEND`, `GETRANGE`, `SETRANGE`);
+- count integer and fractional counters (`INCRBY`, `INCRBYFLOAT`);
+- write and delete conditionally (`SET ... NX`, `IFEQ`, `DELEX`);
+- iterate over keys safely (`SCAN`) and give them clear names.
+
+## The model: cells with operations inside
+
+A **string** in Redis is a sequence of bytes up to 512 MB: text, a number or binary data. The peculiarity is that many operations are executed **on the server side**: the server itself increases a number or appends text so the application does not need to read a value, change it and write it back risking to lose someone else's update. An analogy: a turnstile counter at a shop entrance that each visitor presses instead of a sheet where everyone rewrites the total.
+
+```mermaid
+flowchart LR
+  A["app: GET n, n+1, SET n (race)"] -.->|"two clients lose an update"| X[wrong total]
+  B["app: INCR n (server side)"] --> OK["atomic: no lost update"]
+  C["SET key v NX EX 10"] --> L["lock: only one writer wins"]
+```
 
 ## Why it matters
 
@@ -143,6 +164,33 @@ The matching conditional delete is `DELEX key IFEQ value` (8.4): it removes the 
 
 The first element is the next cursor (`"12"`), the second is a batch of keys; your cursor and keys will differ. Repeat with the cursor you got until it is `"0"`. From the command line, `redis-cli --scan --pattern 'user:*'` does the loop for you. Patterns use `*` (any characters), `?` (one character) and `[ab]` (one of the listed characters).
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a view counter, a rate limiter | `INCR`, `INCRBY` | reading and writing from the application (a race) |
+| fractional sums (a price) | `INCRBYFLOAT` | whole cents and `INCRBY` if accuracy matters |
+| a simple lock | `SET key owner NX EX 10`, release `DELEX key IFEQ owner` | `DEL` without checking the owner |
+| many keys in one round trip | `MSET`, `MGET` | a loop of single commands |
+| find keys by a pattern | `SCAN` | `KEYS` on a working server |
+
+Comparison with analogues: `INCR` in Redis replaces the transaction `UPDATE counters SET n = n + 1` in [PostgreSQL](../../../postgresql/overview.en.md): the same atomicity but without disk and row locks. For locks between processes inside one application the mechanisms of the language suffice ([Python](../../../python/overview.en.md)); Redis is needed when processes live on different machines.
+
+## Try it yourself
+
+1. Run `INCRBYFLOAT price 10.5` and then `INCR price`. What does the second command return?
+2. Take a lock `SET lock owner1 NX EX 10`, then repeat with `owner2`. Then run `DELEX lock IFEQ owner2` and `DELEX lock IFEQ owner1`. What does each command return?
+3. Write `SET s Hello` and then `SETRANGE s 8 X` and `STRLEN s`. What is the length and what fills the gap?
+
+<details>
+<summary>Answers</summary>
+
+1. `ERR value is not an integer or out of range`: after `INCRBYFLOAT` the value is the string `10.5` and `INCR` works only with integers.
+2. `OK`, then `(nil)` (the second take failed), `0` (a foreign owner deleted nothing) and `1` (the owner released the lock). This way only the one who took the lock releases it.
+3. The length is 9: `SETRANGE` filled the gap between the 5th and 8th bytes with zero bytes and `X` stands at position 8 (checked by running).
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ `GET` then `SET` to change a counter → ✅ `INCR`/`INCRBY`.
@@ -150,6 +198,16 @@ The first element is the next cursor (`"12"`), the second is a batch of keys; yo
 - ❌ Treating `MSETNX` as "write the missing ones" → ✅ it writes all keys or none.
 - ❌ Using `SETNX` and a separate `EXPIRE` for a lock → ✅ one command: `SET key value NX EX seconds`.
 - ❌ Storing huge values (megabytes) in one key → ✅ keep values small; large ones block the server while they are copied.
+
+## Summary
+
+- Many string operations are executed on the server and so are atomic: `INCR`, `INCRBY`, `INCRBYFLOAT`, `APPEND`.
+- `MSET` and `MGET` save round trips; `MSETNX` writes everything or nothing.
+- `SET ... NX`, `IFEQ` and `DELEX ... IFEQ` give a conditional write and a safe lock release.
+- `SCAN` iterates keys in portions while `KEYS` blocks the server.
+- A good key name is hierarchical (`user:42:profile`) and short.
+
+**Next:** one value per key is too little for objects and queues. Hashes, lists and sets — in [module 03](../03-hashes-lists-and-sets/basics.en.md).
 
 ## Related materials
 
