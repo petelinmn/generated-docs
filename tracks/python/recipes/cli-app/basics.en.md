@@ -313,6 +313,8 @@ Third is attention to compatibility. When a utility gets users, command names, f
 
 Finally, documentation. The `--help` text is built from the docstring and `help=`, so command descriptions are written when the function is created. Add a call example to the description: it often explains the purpose faster than a paragraph of text. There is no need to update the help and the README separately by hand: the single source is the code.
 
+When checking a utility it is useful to mentally walk through a new user's scenario: what they will see by typing only the command name, how they learn about the available actions, what happens on a typo in an argument. If the utility answers each of these questions with a clear message and the right exit code, it is ready for use by other people.
+
 ## When to use what
 
 | Task | Solution | Why |
