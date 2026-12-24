@@ -9,7 +9,7 @@ part: 3
 tags: [rust, api-design, idioms, semver, builder]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 20 · Проектирование и идиомы: базовая теория
@@ -18,7 +18,25 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Сигнатуры, преобразования и конструирование.
+## О чём этот модуль
+
+Предыдущие модули дали язык по частям: типы, ошибки, трейты, модули. Идиоматический код — это договорённости, по которым такие части складываются так, чтобы другие разработчики быстро читали интерфейс и не могли его неправильно использовать. К концу модуля читатель умеет:
+
+- выбирать тип параметра: `&str`, `impl AsRef<Path>`, `impl Into<String>`;
+- реализовывать стандартные преобразования `FromStr`, `From`, `Display`;
+- строить объекты через builder и `Default`;
+- защищать инварианты: приватные поля и проверяющий конструктор.
+
+## Модель: интерфейс как договор
+
+Хороший интерфейс отвечает на три вопроса. **Что принимает функция?** Самую общую заимствованную форму (`&str`, `&[T]`) или значение, которое она сохраняет (`impl Into<String>`). **Как создать значение?** Стандартными именами: `FromStr` для `parse`, `From` для `into`, `Default`, builder для многих параметров. **Что гарантирует тип?** Инвариант, который нельзя нарушить снаружи: поле приватно, а единственный способ получить значение — проверяющий конструктор. Тогда проверка выполняется один раз на границе, а внутри системы значение заведомо корректно («parse, don't validate»).
+
+```mermaid
+flowchart LR
+  I["input: text / numbers"] -->|"FromStr / TryFrom / builder"| V["validated type (private field)"]
+  V --> C["core logic: no repeated checks"]
+  I -.->|"invalid"| E["error type: Display + Error"]
+```
 
 ## Параметры функций
 
@@ -239,6 +257,166 @@ help: consider making the field publicly accessible
 ```
 
 Единственный путь к значению — конструктор с проверкой, поэтому остальной код может не проверять повторно.
+
+## Сценарий: строка заказа, которую нельзя создать неверной
+
+Сквозной пример собирает приёмы модуля: поле с инвариантом скрыто, преобразование из текста — через `FromStr`, объект — через builder, ошибки — один тип с `Display` и `Error`.
+
+```rust
+use std::fmt;
+use std::str::FromStr;
+
+mod domain {
+    use super::*;
+
+    // Private field: the only way to get a Quantity is the checking constructor.
+    #[derive(Debug, Clone, Copy, PartialEq)]
+    pub struct Quantity(u32);
+
+    impl Quantity {
+        pub fn get(self) -> u32 { self.0 }
+    }
+
+    #[derive(Debug, PartialEq)]
+    pub enum OrderError {
+        BadQuantity(String),
+        EmptySku,
+    }
+
+    impl fmt::Display for OrderError {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            match self {
+                OrderError::BadQuantity(s) => write!(f, "bad quantity: {s}"),
+                OrderError::EmptySku => write!(f, "sku must not be empty"),
+            }
+        }
+    }
+
+    impl std::error::Error for OrderError {}
+
+    impl FromStr for Quantity {
+        type Err = OrderError;
+
+        fn from_str(s: &str) -> Result<Self, OrderError> {
+            match s.trim().parse::<u32>() {
+                Ok(n) if (1..=100).contains(&n) => Ok(Quantity(n)),
+                _ => Err(OrderError::BadQuantity(s.to_string())),
+            }
+        }
+    }
+
+    #[derive(Debug)]
+    pub struct Line {
+        pub sku: String,
+        pub quantity: Quantity,
+    }
+
+    pub struct LineBuilder {
+        sku: String,
+        quantity: String,
+    }
+
+    impl Line {
+        pub fn builder(sku: impl Into<String>) -> LineBuilder {
+            LineBuilder { sku: sku.into(), quantity: "1".into() }
+        }
+    }
+
+    impl LineBuilder {
+        pub fn quantity(mut self, q: impl Into<String>) -> Self {
+            self.quantity = q.into();
+            self
+        }
+
+        pub fn build(self) -> Result<Line, OrderError> {
+            if self.sku.is_empty() {
+                return Err(OrderError::EmptySku);
+            }
+            Ok(Line { sku: self.sku, quantity: self.quantity.parse()? })
+        }
+    }
+}
+
+use domain::{Line, OrderError};
+
+fn total_units(lines: &[Result<Line, OrderError>]) -> u32 {
+    lines.iter().flatten().map(|l| l.quantity.get()).sum()
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let lines = vec![
+        Line::builder("apple").quantity("3").build(),
+        Line::builder("pear").build(),
+        Line::builder("kiwi").quantity("500").build(),
+        Line::builder("").build(),
+    ];
+    for line in &lines {
+        match line {
+            Ok(l) => println!("ok: {} x{}", l.sku, l.quantity.get()),
+            Err(e) => println!("error: {e}"),
+        }
+    }
+    println!("units: {}", total_units(&lines));
+
+    let first = Line::builder("fig").quantity("2").build()?; // `?` converts into Box<dyn Error>
+    println!("{first:?}");
+    Ok(())
+}
+```
+
+```text
+ok: apple x3
+ok: pear x1
+error: bad quantity: 500
+error: sku must not be empty
+units: 4
+Line { sku: "fig", quantity: Quantity(2) }
+```
+
+### Разбор
+
+- Поле `Quantity` приватное и находится в модуле `domain`: снаружи значение получить можно только через `"3".parse()`, который проверяет диапазон 1–100. Остальной код не проверяет количество повторно.
+- `build` использует `?` на `self.quantity.parse()`: `OrderError` возвращается как есть. В `main` `?` превращает его в `Box<dyn Error>` благодаря реализации `Error` ([модуль 05](../05-error-handling/basics.ru.md)).
+- В выводе `kiwi` с количеством 500 и пустой `sku` дают разные ошибки, а `units: 4` складывает только корректные строки: `flatten` пропускает `Err`.
+- Количество по умолчанию — `"1"`: необязательные значения вынесены в методы builder, обязательный `sku` — в аргумент `builder`.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| параметр только читается | `&str`, `&[T]`, `impl AsRef<Path>` | `&String`, `&Vec<T>` |
+| параметр сохраняется внутри | `impl Into<String>` или владеющий тип | заимствование, которое сразу клонируют |
+| разбор из текста | `FromStr` (+ `parse`) | собственный метод с произвольным именем |
+| много необязательных параметров | builder | конструктор с десятью аргументами |
+| простые данные без инвариантов | `#[derive(Default)]` и `..Default::default()` | builder |
+| значение с ограничением (процент, количество) | приватное поле + конструктор | публичное поле и проверки по всему коду |
+
+Сравнение с аналогами: Те же задачи решают [идиомы Go](../../../golang/modules/19-design-and-idioms/overview.ru.md) (функциональные опции, конструкторы `New…`) и [архитектура C#](../../../csharp/modules/21-architecture/overview.ru.md). Общие принципы — в [внедрении зависимостей](../../../software-design/modules/07-dependency-injection/overview.ru.md) и [проектировании для тестируемости](../../../software-design/modules/14-designing-for-testability/overview.ru.md). Особенность Rust: инвариант защищает система видимости ([модуль 06](../06-modules-and-crates/basics.ru.md)), а типы заменяют проверки во время выполнения. Подробнее — в [продвинутой теории](advanced.ru.md).
+
+## Попробуйте сами
+
+1. Почему сигнатура `fn initials(name: &str)` лучше, чем `fn initials(name: &String)`?
+2. Что произойдёт в сценарии, если сделать поле `Quantity` публичным (`pub u32`)?
+3. Как добавить в builder необязательное поле `note`, не меняя существующие вызовы?
+
+<details>
+<summary>Ответы</summary>
+
+1. `&str` принимает и `&String`, и литерал, и срез; `&String` годится только для `String` и ничего не даёт взамен.
+2. Любой код сможет создать `Quantity(500)` в обход проверки; инвариант 1–100 перестанет гарантироваться, и проверки придётся повторять.
+3. Добавить поле со значением по умолчанию в `LineBuilder` и метод `note(...)`: существующие вызовы `builder(..).build()` продолжат работать, потому что обязательные значения остались в `builder`.
+
+</details>
+
+## Итоги
+
+- Параметр для чтения — самая общая заимствованная форма (`&str`, `&[T]`); для сохранения — `impl Into<…>`.
+- Стандартные трейты `FromStr`, `From`/`Into`, `Display`, `Default` дают знакомые имена и бесплатные методы (`parse`, `into`, `to_string`).
+- Builder собирает объект с необязательными параметрами и проверяет итог в `build`.
+- Инвариант защищают приватным полем и проверяющим конструктором: проверка один раз на границе.
+- Один тип ошибки с `Display` и `Error` работает с `?` и `Box<dyn Error>`.
+
+**Дальше:** что остаётся за пределами основ: продвинутые приёмы и тонкости каждой темы — в [продвинутой теории](advanced.ru.md) и в материалах [модуля 05](../05-error-handling/basics.ru.md), где ошибки разобраны подробнее.
 
 ## Связанные материалы
 

@@ -9,7 +9,7 @@ part: 3
 tags: [rust, api-design, idioms, semver, builder]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 20 · Design and idioms: basics
@@ -18,7 +18,25 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Signatures, conversions and construction.
+## What this module is about
+
+The previous modules gave the language in parts: types, errors, traits, modules. Idiomatic code is the conventions by which such parts fit together so that other developers read the interface quickly and cannot misuse it. By the end of the module the reader can:
+
+- choose a parameter type: `&str`, `impl AsRef<Path>`, `impl Into<String>`;
+- implement the standard conversions `FromStr`, `From`, `Display`;
+- build objects through a builder and `Default`;
+- protect invariants: private fields and a checking constructor.
+
+## The model: an interface as a contract
+
+A good interface answers three questions. **What does the function accept?** The most general borrowed form (`&str`, `&[T]`) or a value it stores (`impl Into<String>`). **How is a value created?** By standard names: `FromStr` for `parse`, `From` for `into`, `Default`, a builder for many parameters. **What does the type guarantee?** An invariant that cannot be broken from outside: the field is private and the only way to get a value is a checking constructor. Then the check is done once at the boundary and inside the system the value is known to be correct ("parse, don't validate").
+
+```mermaid
+flowchart LR
+  I["input: text / numbers"] -->|"FromStr / TryFrom / builder"| V["validated type (private field)"]
+  V --> C["core logic: no repeated checks"]
+  I -.->|"invalid"| E["error type: Display + Error"]
+```
 
 ## Function parameters
 
@@ -239,6 +257,166 @@ help: consider making the field publicly accessible
 ```
 
 The only way to a value is the checking constructor, so the rest of the code need not check again.
+
+## A scenario: an order line that cannot be created invalid
+
+The running example combines the techniques of the module: a field with an invariant is hidden, conversion from text goes through `FromStr`, the object is built through a builder and errors are one type with `Display` and `Error`.
+
+```rust
+use std::fmt;
+use std::str::FromStr;
+
+mod domain {
+    use super::*;
+
+    // Private field: the only way to get a Quantity is the checking constructor.
+    #[derive(Debug, Clone, Copy, PartialEq)]
+    pub struct Quantity(u32);
+
+    impl Quantity {
+        pub fn get(self) -> u32 { self.0 }
+    }
+
+    #[derive(Debug, PartialEq)]
+    pub enum OrderError {
+        BadQuantity(String),
+        EmptySku,
+    }
+
+    impl fmt::Display for OrderError {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            match self {
+                OrderError::BadQuantity(s) => write!(f, "bad quantity: {s}"),
+                OrderError::EmptySku => write!(f, "sku must not be empty"),
+            }
+        }
+    }
+
+    impl std::error::Error for OrderError {}
+
+    impl FromStr for Quantity {
+        type Err = OrderError;
+
+        fn from_str(s: &str) -> Result<Self, OrderError> {
+            match s.trim().parse::<u32>() {
+                Ok(n) if (1..=100).contains(&n) => Ok(Quantity(n)),
+                _ => Err(OrderError::BadQuantity(s.to_string())),
+            }
+        }
+    }
+
+    #[derive(Debug)]
+    pub struct Line {
+        pub sku: String,
+        pub quantity: Quantity,
+    }
+
+    pub struct LineBuilder {
+        sku: String,
+        quantity: String,
+    }
+
+    impl Line {
+        pub fn builder(sku: impl Into<String>) -> LineBuilder {
+            LineBuilder { sku: sku.into(), quantity: "1".into() }
+        }
+    }
+
+    impl LineBuilder {
+        pub fn quantity(mut self, q: impl Into<String>) -> Self {
+            self.quantity = q.into();
+            self
+        }
+
+        pub fn build(self) -> Result<Line, OrderError> {
+            if self.sku.is_empty() {
+                return Err(OrderError::EmptySku);
+            }
+            Ok(Line { sku: self.sku, quantity: self.quantity.parse()? })
+        }
+    }
+}
+
+use domain::{Line, OrderError};
+
+fn total_units(lines: &[Result<Line, OrderError>]) -> u32 {
+    lines.iter().flatten().map(|l| l.quantity.get()).sum()
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let lines = vec![
+        Line::builder("apple").quantity("3").build(),
+        Line::builder("pear").build(),
+        Line::builder("kiwi").quantity("500").build(),
+        Line::builder("").build(),
+    ];
+    for line in &lines {
+        match line {
+            Ok(l) => println!("ok: {} x{}", l.sku, l.quantity.get()),
+            Err(e) => println!("error: {e}"),
+        }
+    }
+    println!("units: {}", total_units(&lines));
+
+    let first = Line::builder("fig").quantity("2").build()?; // `?` converts into Box<dyn Error>
+    println!("{first:?}");
+    Ok(())
+}
+```
+
+```text
+ok: apple x3
+ok: pear x1
+error: bad quantity: 500
+error: sku must not be empty
+units: 4
+Line { sku: "fig", quantity: Quantity(2) }
+```
+
+### Walkthrough
+
+- The `Quantity` field is private and lives in the module `domain`: from outside a value can be obtained only through `"3".parse()` which checks the range 1–100. The rest of the code does not re-check the quantity.
+- `build` uses `?` on `self.quantity.parse()`: `OrderError` is returned as is. In `main` `?` turns it into `Box<dyn Error>` thanks to the `Error` implementation ([module 05](../05-error-handling/basics.en.md)).
+- In the output `kiwi` with quantity 500 and the empty `sku` give different errors and `units: 4` adds only the valid lines: `flatten` skips `Err`.
+- The default quantity is `"1"`: optional values are moved into builder methods and the required `sku` into the `builder` argument.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a parameter is only read | `&str`, `&[T]`, `impl AsRef<Path>` | `&String`, `&Vec<T>` |
+| a parameter is stored inside | `impl Into<String>` or an owning type | a borrow that is cloned right away |
+| parsing from text | `FromStr` (+ `parse`) | your own method with an arbitrary name |
+| many optional parameters | a builder | a constructor with ten arguments |
+| plain data without invariants | `#[derive(Default)]` and `..Default::default()` | a builder |
+| a value with a restriction (percent, quantity) | a private field + a constructor | a public field and checks all over the code |
+
+Comparison with analogues: The same tasks are solved by [Go idioms](../../../golang/modules/19-design-and-idioms/overview.en.md) (functional options, `New…` constructors) and [C# architecture](../../../csharp/modules/21-architecture/overview.en.md). General principles are in [dependency injection](../../../software-design/modules/07-dependency-injection/overview.en.md) and [designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md). The Rust specific: the invariant is protected by the visibility system ([module 06](../06-modules-and-crates/basics.en.md)) and types replace run-time checks. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Why is the signature `fn initials(name: &str)` better than `fn initials(name: &String)`?
+2. What happens in the scenario if the `Quantity` field is made public (`pub u32`)?
+3. How to add an optional field `note` to the builder without changing existing calls?
+
+<details>
+<summary>Answers</summary>
+
+1. `&str` accepts `&String`, a literal and a slice; `&String` fits only a `String` and gives nothing in return.
+2. Any code could create `Quantity(500)` bypassing the check; the invariant 1–100 stops being guaranteed and the checks would have to be repeated.
+3. Add a field with a default value to `LineBuilder` and a method `note(...)`: the existing calls `builder(..).build()` keep working because the required values stayed in `builder`.
+
+</details>
+
+## Summary
+
+- A read parameter takes the most general borrowed form (`&str`, `&[T]`); a stored one takes `impl Into<…>`.
+- The standard traits `FromStr`, `From`/`Into`, `Display`, `Default` give familiar names and free methods (`parse`, `into`, `to_string`).
+- A builder assembles an object with optional parameters and checks the result in `build`.
+- An invariant is protected by a private field and a checking constructor: one check at the boundary.
+- One error type with `Display` and `Error` works with `?` and `Box<dyn Error>`.
+
+**Next:** what remains beyond the basics: advanced techniques and subtleties of each topic — in the [advanced theory](advanced.en.md) and in the materials of [module 05](../05-error-handling/basics.en.md) where errors are covered in more detail.
 
 ## Related materials
 
