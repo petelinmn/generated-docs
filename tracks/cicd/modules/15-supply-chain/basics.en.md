@@ -9,7 +9,7 @@ part: 3
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Supply chain: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [10 · Releases and versioning](../10-releases-and-versioning/basics.en.md) and [14 · Pipeline security](../14-pipeline-security/basics.en.md). The checksums were computed on the wheel of the `learn-calc` package from module 10; BuildKit 0.31 (Docker 29.6) created the SBOM and provenance, a Python script parses them.
+
+## What this module is about
+
+Code reaches a user through a chain of links: dependencies, base images, a build, a registry. Swapping any link breaks trust in the whole result even if your own code is clean. The module explains checksums, an SBOM (a list of components), provenance (the origin of a build) and the SLSA levels; the through scenario in Python shows why one checksum is not enough, how a signature of provenance closes the gap and how an SBOM answers the question "are we affected by a vulnerability". It builds on [module 14](../14-pipeline-security/basics.en.md) (pinning actions by SHA is a particular case of this topic) and [module 08](../08-containers-in-ci/basics.en.md) (images and a registry); the basics of hashes and signatures are in the [Cryptography](../../../cryptography/overview.en.md) track.
+
+By the end of the module the reader can:
+
+- name the links of a supply chain and typical attacks on them;
+- check a file by a checksum and explain the limit of this check;
+- explain what provenance is and why it is signed;
+- use an SBOM to find affected components.
 
 ## What a supply chain is
 
@@ -150,6 +161,119 @@ GitHub-hosted runners with `actions/attest` give provenance signed by the platfo
 - Signing a tag rather than a digest.
 - Attestations exist, but there is no verification at deployment.
 - Secrets in build-args with `provenance: mode=max`.
+
+## An analogy: a food supply chain
+
+An egg passes a farm, a warehouse and a shop. A stamp on the egg (a checksum) shows that it was not swapped on the way but does not say who supplied it — if the stamp was forged together with the egg the deception is not visible. A signed certificate of the farm (provenance) links the egg to the producer. A list of ingredients on the package (an SBOM) allows checking instantly whether the product contains what was recalled.
+
+```mermaid
+flowchart LR
+  S[source commit] --> B[build on runner]
+  B --> A[artifact]
+  B --> P[signed provenance: sha256 + commit + builder]
+  A --> V{verify}
+  P --> V
+  V -->|hash and signature and commit match| OK[trust]
+```
+
+## A scenario: a checksum, a signature and an SBOM
+
+First `verify_checksum` checks a file by `SHA256SUMS`: a swap of the file is detected but if both the file and the sum are swapped the check passes. Then `attest` creates a provenance record (the hash of the artifact, the commit, the builder) and signs it with the builder's key and `verify_attestation` checks the signature, the hash and the expected commit. The signature is modeled via `hmac` from the standard library — this is a simplification: real systems (Sigstore, cosign) use asymmetric keys. Finally an SBOM is a list of components in which a vulnerable one is looked up. The script `chain.py` uses only the standard library (Python 3.13); the vulnerability is fictitious:
+
+```python
+import hashlib
+import hmac
+import json
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+artifact = b"wheel contents v1.5.0"
+published = {"learn_calc-1.5.0.whl": artifact, "SHA256SUMS": sha256(artifact).encode()}
+
+def verify_checksum(files):
+    return sha256(files["learn_calc-1.5.0.whl"]) == files["SHA256SUMS"].decode()
+
+print("untouched:", verify_checksum(published))
+tampered = dict(published, **{"learn_calc-1.5.0.whl": artifact + b"x"})
+print("file changed:", verify_checksum(tampered))
+evil = b"malicious wheel"
+both = dict(published, **{"learn_calc-1.5.0.whl": evil, "SHA256SUMS": sha256(evil).encode()})
+print("file AND checksum replaced:", verify_checksum(both), "<- a checksum alone proves nothing about who made it")
+
+# Provenance signed with a key only the builder holds.
+# HMAC stands in for a signature here: real systems use asymmetric keys (for example Sigstore).
+BUILDER_KEY = b"builder-secret"
+def attest(artifact_bytes, source_commit):
+    body = json.dumps({"sha256": sha256(artifact_bytes), "commit": source_commit, "builder": "ci"}, sort_keys=True)
+    return body, hmac.new(BUILDER_KEY, body.encode(), "sha256").hexdigest()
+def verify_attestation(artifact_bytes, body, signature, expected_commit):
+    good_sig = hmac.compare_digest(signature, hmac.new(BUILDER_KEY, body.encode(), "sha256").hexdigest())
+    data = json.loads(body)
+    return good_sig and data["sha256"] == sha256(artifact_bytes) and data["commit"] == expected_commit
+
+body, sig = attest(artifact, "3f2a9c1")
+print("genuine:", verify_attestation(artifact, body, sig, "3f2a9c1"))
+forged = json.dumps({"sha256": sha256(evil), "commit": "3f2a9c1", "builder": "ci"}, sort_keys=True)
+print("forged provenance for evil file:", verify_attestation(evil, forged, sig, "3f2a9c1"))
+print("built from an unexpected commit:", verify_attestation(artifact, body, sig, "deadbee"))
+
+# SBOM: a list of components makes "are we affected?" a lookup.
+sbom = [("requests", "2.31.0"), ("urllib3", "1.26.5"), ("pytest", "8.3.0")]
+advisories = {("urllib3", "1.26.5"): "CVE-XXXX-0001 (fictional)"}
+print("affected:", [(n, v, advisories[(n, v)]) for n, v in sbom if (n, v) in advisories])
+```
+
+```text
+untouched: True
+file changed: False
+file AND checksum replaced: True <- a checksum alone proves nothing about who made it
+genuine: True
+forged provenance for evil file: False
+built from an unexpected commit: False
+affected: [('urllib3', '1.26.5', 'CVE-XXXX-0001 (fictional)')]
+```
+
+### Walkthrough
+
+- The checksum: a change of the file is detected (`file changed: False`) but when an intruder replaced both the file and `SHA256SUMS` the check returned `True`. A sum answers the question "is this the same file" and not "who created it".
+- Provenance: a genuine record passes; a forged record for a malicious file does not pass because the signature belongs to another record and a new one cannot be created without the builder key (`forged provenance…: False`). The check of the expected commit also catches a build from another source state (`unexpected commit: False`).
+- SBOM: instead of searching all repositories it is enough to look through lists of components. A declared vulnerability in `urllib3 1.26.5` immediately finds the affected project. A list is useful only while it is current so it is created in every build.
+
+## When to use what
+
+| Measure | Suits | Does not suit, better |
+|---|---|---|
+| a checksum | protection from accidental corruption, checking a download | protection from an intruder who can replace the sum too |
+| a signature and provenance | published libraries and images | internal temporary builds |
+| an SBOM | reaction to new vulnerabilities | the only protection measure: scanners are needed |
+| pinned versions and hashes (a lock file) | reproducible builds | quick prototyping |
+
+Comparison: SLSA is a maturity scale of build protection (levels of requirements for provenance and build isolation); Sigstore/cosign sign without managing long-lived keys; SBOM formats are SPDX and CycloneDX. More on limiting rights and pinning is in [pipeline security](../14-pipeline-security/basics.en.md).
+
+## Try it yourself
+
+1. Replace the artifact hash in `body` with another one keeping the old signature. Will the check pass?
+2. Add one more component with a vulnerable version to `sbom`. What will the search return?
+3. Why must the builder key not be stored in the repository?
+
+<details>
+<summary>Answers</summary>
+
+1. No: the signature was computed for the original record and after replacing the body the signature check will not match.
+2. A list of two records: the search returns all matches with known vulnerabilities.
+3. Whoever gets the key can sign any provenance and the check loses meaning. That is why keys are stored in a protected store and better still short-lived signatures without a permanent key are used.
+
+</details>
+
+## Summary
+
+- A supply chain consists of links: dependencies, images, a build, a registry; swapping any breaks trust.
+- A checksum catches corruption but not a swap together with the sum.
+- A signed provenance links an artifact, a commit and a builder.
+- An SBOM turns the question "are we affected" into a search in a list.
+
+**Next:** security also requires build infrastructure: where to run jobs if cloud runners are not enough is in the module [Self-hosted runners](../16-self-hosted-runners/basics.en.md).
 
 ## Related materials
 

@@ -9,7 +9,7 @@ part: 3
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Цепочка поставок: базовая теория
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Опирается на [10 · Релизы и версии](../10-releases-and-versioning/basics.ru.md) и [14 · Безопасность конвейера](../14-pipeline-security/basics.ru.md). Контрольные суммы считались на wheel пакета `learn-calc` из модуля 10; SBOM и provenance создавал BuildKit 0.31 (Docker 29.6), их разбор — скриптом на Python.
+
+## О чём этот модуль
+
+Код доходит до пользователя через цепочку звеньев: зависимости, базовые образы, сборка, реестр. Подмена любого звена ломает доверие ко всему результату, даже если собственный код чист. Модуль объясняет контрольные суммы, SBOM (перечень компонентов), provenance (происхождение сборки) и уровни SLSA; сквозной сценарий на Python показывает, почему одной контрольной суммы мало, как подпись происхождения закрывает пробел и как SBOM отвечает на вопрос «затронуты ли мы уязвимостью». Опирается на [модуль 14](../14-pipeline-security/basics.ru.md) (закрепление действий по SHA — частный случай этой темы) и [модуль 08](../08-containers-in-ci/basics.ru.md) (образы и реестр); основы хэшей и подписей — в треке [«Криптография»](../../../cryptography/overview.ru.md).
+
+К концу модуля читатель умеет:
+
+- назвать звенья цепочки поставок и типичные атаки на них;
+- проверить файл по контрольной сумме и объяснить предел этой проверки;
+- объяснить, что такое provenance и зачем его подписывать;
+- использовать SBOM для поиска затронутых компонентов.
 
 ## Что такое цепочка поставок
 
@@ -150,6 +161,119 @@ GitHub-hosted раннеры с `actions/attest` дают provenance, подпи
 - Подписывают тег, а не дайджест.
 - Attestations есть, а проверки при выкладке нет.
 - Секреты в build-args при `provenance: mode=max`.
+
+## Аналогия: цепочка поставок продуктов
+
+Яйцо проходит ферму, склад, магазин. Штамп на яйце (контрольная сумма) показывает, что оно не подменено по дороге, но не говорит, кто его поставил — если штамп подделали вместе с яйцом, обман не виден. Подписанный сертификат фермы (provenance) связывает яйцо с производителем. Список ингредиентов на упаковке (SBOM) позволяет мгновенно проверить, есть ли в продукте то, что отозвали.
+
+```mermaid
+flowchart LR
+  S[source commit] --> B[build on runner]
+  B --> A[artifact]
+  B --> P[signed provenance: sha256 + commit + builder]
+  A --> V{verify}
+  P --> V
+  V -->|hash and signature and commit match| OK[trust]
+```
+
+## Сценарий: контрольная сумма, подпись и SBOM
+
+Сначала `verify_checksum` проверяет файл по `SHA256SUMS`: замена файла обнаруживается, но если подменены и файл, и сумма, проверка проходит. Затем `attest` создаёт запись о происхождении (хэш артефакта, коммит, сборщик) и подписывает её ключом сборщика, а `verify_attestation` проверяет подпись, хэш и ожидаемый коммит. Подпись смоделирована через `hmac` из стандартной библиотеки — это упрощение: настоящие системы (Sigstore, cosign) используют асимметричные ключи. Наконец, SBOM — список компонентов, в котором ищется уязвимый. Скрипт `chain.py` использует только стандартную библиотеку (Python 3.13); уязвимость вымышленная:
+
+```python
+import hashlib
+import hmac
+import json
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+artifact = b"wheel contents v1.5.0"
+published = {"learn_calc-1.5.0.whl": artifact, "SHA256SUMS": sha256(artifact).encode()}
+
+def verify_checksum(files):
+    return sha256(files["learn_calc-1.5.0.whl"]) == files["SHA256SUMS"].decode()
+
+print("untouched:", verify_checksum(published))
+tampered = dict(published, **{"learn_calc-1.5.0.whl": artifact + b"x"})
+print("file changed:", verify_checksum(tampered))
+evil = b"malicious wheel"
+both = dict(published, **{"learn_calc-1.5.0.whl": evil, "SHA256SUMS": sha256(evil).encode()})
+print("file AND checksum replaced:", verify_checksum(both), "<- a checksum alone proves nothing about who made it")
+
+# Provenance signed with a key only the builder holds.
+# HMAC stands in for a signature here: real systems use asymmetric keys (for example Sigstore).
+BUILDER_KEY = b"builder-secret"
+def attest(artifact_bytes, source_commit):
+    body = json.dumps({"sha256": sha256(artifact_bytes), "commit": source_commit, "builder": "ci"}, sort_keys=True)
+    return body, hmac.new(BUILDER_KEY, body.encode(), "sha256").hexdigest()
+def verify_attestation(artifact_bytes, body, signature, expected_commit):
+    good_sig = hmac.compare_digest(signature, hmac.new(BUILDER_KEY, body.encode(), "sha256").hexdigest())
+    data = json.loads(body)
+    return good_sig and data["sha256"] == sha256(artifact_bytes) and data["commit"] == expected_commit
+
+body, sig = attest(artifact, "3f2a9c1")
+print("genuine:", verify_attestation(artifact, body, sig, "3f2a9c1"))
+forged = json.dumps({"sha256": sha256(evil), "commit": "3f2a9c1", "builder": "ci"}, sort_keys=True)
+print("forged provenance for evil file:", verify_attestation(evil, forged, sig, "3f2a9c1"))
+print("built from an unexpected commit:", verify_attestation(artifact, body, sig, "deadbee"))
+
+# SBOM: a list of components makes "are we affected?" a lookup.
+sbom = [("requests", "2.31.0"), ("urllib3", "1.26.5"), ("pytest", "8.3.0")]
+advisories = {("urllib3", "1.26.5"): "CVE-XXXX-0001 (fictional)"}
+print("affected:", [(n, v, advisories[(n, v)]) for n, v in sbom if (n, v) in advisories])
+```
+
+```text
+untouched: True
+file changed: False
+file AND checksum replaced: True <- a checksum alone proves nothing about who made it
+genuine: True
+forged provenance for evil file: False
+built from an unexpected commit: False
+affected: [('urllib3', '1.26.5', 'CVE-XXXX-0001 (fictional)')]
+```
+
+### Разбор
+
+- Контрольная сумма: изменение файла обнаружено (`file changed: False`), но когда злоумышленник заменил и файл, и `SHA256SUMS`, проверка вернула `True`. Сумма отвечает на вопрос «тот ли это файл», а не «кто его создал».
+- Provenance: подлинная запись проходит; поддельная запись для вредоносного файла не проходит, потому что подпись принадлежит другой записи, а без ключа сборщика новую не создать (`forged provenance…: False`). Проверка ожидаемого коммита ловит и сборку из другого исходного состояния (`unexpected commit: False`).
+- SBOM: вместо поиска по всем репозиториям достаточно просмотреть списки компонентов. Объявленная уязвимость в `urllib3 1.26.5` сразу находит затронутый проект. Список полезен только пока он актуален, поэтому его создают в каждой сборке.
+
+## Когда что использовать
+
+| Мера | Подходит | Не подходит, лучше |
+|---|---|---|
+| контрольная сумма | защита от случайной порчи, проверка загрузки | защита от злоумышленника, который может заменить и сумму |
+| подпись и provenance | публикуемые библиотеки и образы | внутренние временные сборки |
+| SBOM | реакция на новые уязвимости | единственная мера защиты: нужны сканеры |
+| закрепление версий и хэшей (lock-файл) | воспроизводимые сборки | быстрое прототипирование |
+
+Сравнение: SLSA — шкала зрелости защиты сборки (уровни требований к происхождению и изоляции сборки); Sigstore/cosign подписывают без управления долгоживущими ключами; форматы SBOM — SPDX и CycloneDX. Подробнее об ограничении прав и закреплении — [безопасность конвейера](../14-pipeline-security/basics.ru.md).
+
+## Попробуйте сами
+
+1. Подмените в `body` хэш артефакта на другой, оставив прежнюю подпись. Пройдёт ли проверка?
+2. Добавьте в `sbom` ещё один компонент с уязвимой версией. Что вернёт поиск?
+3. Почему ключ сборщика нельзя хранить в репозитории?
+
+<details>
+<summary>Ответы</summary>
+
+1. Нет: подпись вычислена для исходной записи, и после замены тела проверка подписи не совпадёт.
+2. Список из двух записей: поиск возвращает все совпадения с известными уязвимостями.
+3. Кто получил ключ, может подписать любое происхождение, и проверка теряет смысл. Поэтому ключи хранят в защищённом хранилище, а лучше используют короткоживущие подписи без постоянного ключа.
+
+</details>
+
+## Итоги
+
+- Цепочка поставок состоит из звеньев: зависимости, образы, сборка, реестр; подмена любого ломает доверие.
+- Контрольная сумма ловит порчу, но не подмену вместе с суммой.
+- Подписанный provenance связывает артефакт, коммит и сборщика.
+- SBOM превращает вопрос «затронуты ли мы» в поиск по списку.
+
+**Дальше:** безопасность требует и инфраструктуры сборки: где запускать задания, если облачных раннеров недостаточно, — в модуле [«Собственные раннеры»](../16-self-hosted-runners/basics.ru.md).
 
 ## Связанные материалы
 
