@@ -9,7 +9,7 @@ part: 2
 tags: [redis, pubsub, streams, xadd, xread, consumer-groups, xack]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Pub/Sub and streams: basics
@@ -20,7 +20,31 @@ updated: 2026-12-09
 
 **Prerequisites:** [03 · Hashes, lists and sets](../03-hashes-lists-and-sets/overview.en.md) · **Time:** ~2 h
 
-All outputs were obtained on Redis 8.12.2 (`redis:8`).
+
+## What this module is about
+
+The lists from [module 03](../03-hashes-lists-and-sets/basics.en.md) suit simple queues but do not broadcast one message to many and do not remember who read what. The module shows two Redis tools for messaging: Pub/Sub for instant broadcasting without memory and streams for an event log with consumer groups. By the end of the module the reader can:
+
+- publish and subscribe to channels, including by pattern;
+- explain why Pub/Sub can lose messages;
+- write to a stream and read it from any position;
+- read a stream with a consumer group and acknowledge processing.
+
+## The model: a radio and a mailbox with a log
+
+**Pub/Sub** (publish/subscribe) is a radio broadcast: listeners tuned in at the moment of transmission hear it and latecomers do not. A **stream** is a log with numbered entries: entries are stored and can be read from any position and repeatedly. A **consumer group** is several workers that share the entries of a stream so that each entry goes to one of them; Redis remembers what was delivered and what was acknowledged. For comparison with brokers — [Kafka](../../../kafka/overview.en.md) and [RabbitMQ](../../../rabbitmq/overview.en.md).
+
+```mermaid
+flowchart LR
+  P[publisher] -->|"PUBLISH news"| CH((channel))
+  CH --> S1[subscriber 1]
+  CH --> S2[subscriber 2]
+  PR[producer] -->|"XADD jobs"| ST[(stream jobs)]
+  ST -->|"XREADGROUP"| G[group workers]
+  G --> A[alice]
+  G --> B[bob]
+  A -->|"XACK"| ST
+```
 
 ## Why this matters
 
@@ -256,6 +280,33 @@ This is the main loop of reliable processing: `XREADGROUP ... >` → process →
 | A queue with acknowledgement, retries and several workers | a stream + a consumer group |
 | An event log read by many independent consumers and re-read | a stream |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| tell all running nodes "drop the cache" | Pub/Sub | a stream (history is not needed) |
+| a task queue that must not be lost | a stream with a consumer group and `XACK` | Pub/Sub (no storage) |
+| an event log with re-reading | a stream | Pub/Sub |
+| millions of messages per second, days of storage, many independent readers | [Kafka](../../../kafka/overview.en.md) | a Redis stream (limited by memory) |
+| routing, priorities, complex delivery | [RabbitMQ](../../../rabbitmq/overview.en.md) | a Redis stream |
+
+Comparison with analogues: Redis Pub/Sub is the lightest way to broadcast but without guarantees. A Redis stream is comparable to a queue with acknowledgements but lives in memory and has neither the routing of [RabbitMQ](../../../rabbitmq/overview.en.md) nor the storage scale of [Kafka](../../../kafka/overview.en.md). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Publish a message to a channel nobody subscribes to. What does `PUBLISH` return and where does the message end up?
+2. Create a stream with entries `1-0` and `2-0`, a group `g` with id `0`, read both entries with the reader alice and acknowledge `1-0`. How many entries remain in `XPENDING`?
+3. After that run `XREADGROUP GROUP g bob STREAMS q >`. What does bob get and what is `XLEN`?
+
+<details>
+<summary>Answers</summary>
+
+1. `PUBLISH` returns `0` (nobody received it) and the message is stored nowhere: Pub/Sub does not store messages.
+2. One: `2-0` remains in alice's pending list until it is acknowledged (`XPENDING q g` showed `1`).
+3. Nothing (an empty reply): both entries were already delivered to alice and `>` means "not yet delivered". `XLEN` stays 2: an acknowledgement does not delete an entry from the stream, `XTRIM` does.
+
+</details>
+
 ## Common beginner mistakes
 
 - ❌ Using Pub/Sub for jobs that must not be lost → ✅ a stream with a group and `XACK`.
@@ -264,6 +315,16 @@ This is the main loop of reliable processing: `XREADGROUP ... >` → process →
 - ❌ Forgetting `XACK` → ✅ entries pile up in the PEL and are reprocessed after a failure.
 - ❌ Reading with `XREAD` without remembering the ID → ✅ pass the last received ID.
 - ❌ Letting a stream grow without trimming → ✅ limit its length (see the [advanced level](advanced.en.md#limiting-stream-length)).
+
+## Summary
+
+- Pub/Sub sends a message to all subscribers connected now; there is no history, acknowledgement or storage.
+- A stream is a log of entries with ids `time-sequence`; `XADD` appends and `XRANGE` and `XREAD` read from any position.
+- `XREAD BLOCK` waits for new entries; `$` means "only new ones".
+- A consumer group shares entries among workers; `XREADGROUP ... >` delivers new ones and `XACK` acknowledges processing.
+- Unacknowledged entries are visible in `XPENDING`; an entry is removed from a stream only by `XTRIM` or `XDEL`.
+
+**Next:** how Redis copies data to other servers and switches over when the primary fails — in [module 09](../09-replication-and-sentinel/basics.en.md).
 
 ## Related materials
 
