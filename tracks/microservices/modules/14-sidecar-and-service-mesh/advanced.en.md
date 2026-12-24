@@ -84,7 +84,7 @@ The gateway ([05 · Gateway and service discovery](../05-gateway-and-discovery/o
 ## Related materials
 
 - [Previous module: migrating from a monolith](../13-migration/overview.en.md)
-- Next module: 15 · Versioning and contract evolution
+- Next module: [15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)
 - [Resilience](../06-resilience/overview.en.md)
 - [Security](../10-security/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)

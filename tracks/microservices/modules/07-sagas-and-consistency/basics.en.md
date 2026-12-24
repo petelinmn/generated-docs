@@ -244,6 +244,35 @@ after a relay crash and restart: published = 2 (duplicate -> consumer must be id
 - The broker is unavailable: the relay cannot send (`broker down, will retry`), and the record stays unsent. After recovery the event goes out (`published = 1`).
 - If the relay crashed after publishing but before marking "sent", the event is sent again (`published = 2`). This is the "at least once" guarantee, so the consumer must be **idempotent**, for example by storing processed message ids in an inbox table in the same transaction as the result ([03 · Service communication](../03-communication/overview.en.md)).
 
+## A scenario: checkout step by step
+
+Consider an online shop order from the point of view of three services: stock, orders and payment. The customer presses "Pay", and the system must perform a chain of actions, each of which changes data in its own service.
+
+| Step | Service | Action | Compensation |
+|---|---|---|---|
+| 1 | stock | reserve the goods | release the reservation |
+| 2 | orders | create the order in the "awaiting payment" status | mark the order cancelled |
+| 3 | payment | charge the money | refund the money |
+| 4 | orders | confirm the order | — (the last step) |
+
+The order is not accidental. Steps that are easy to undo (a reservation, an order in waiting) come first, then the step with real money. If payment is in the middle and steps that can fail follow it, money would have to be refunded, which is costlier and more unpleasant for the customer. The general rule: irreversible actions are placed as late as possible.
+
+### What the customer and the system see between steps
+
+While the saga runs, the order exists in an intermediate state. That is why an order needs a status ("awaiting payment") rather than "placed" at once: the "My orders" page and the shipping service must tell the finished from the unfinished. If shipping receives an order before payment is confirmed, the goods leave unpaid. So events that start further processes (for example `OrderConfirmed`) are published only at the end of the saga.
+
+### What to do if a service is unavailable in the middle of a saga
+
+A failing step is not the only problem. The payment service may accept a request, charge the money and not manage to answer. The orchestrator does not know what happened: was the payment made or not. Repeating the request without protection risks charging twice. So every step gets an **operation identifier**, and the receiving service remembers the ones already executed: a repeat with the same identifier returns the earlier result ([03 · Service communication](../03-communication/overview.en.md)). It is the combination of retries ([06 · Resilience](../06-resilience/overview.en.md)) and idempotency that makes a saga reliable.
+
+### How to choose between orchestration and choreography for an order
+
+For four steps with compensations both options fit. Choreography is convenient if the process is simple and other subscribers may join (analytics, mailing). Orchestration is convenient if you need to see the state of each order, set timeouts ("payment did not arrive in 15 minutes — cancel the order") and change the order of steps in one place. In practice shops often start with choreography and move to an orchestrator as the number of steps grows.
+
+### What to observe
+
+A running saga needs metrics: how many sagas were started, how many completed successfully, how many were compensated and how many "hung" longer than allowed. A growing number of compensations signals a problem in one of the services; a growing number of hung ones signals lost messages or a failed orchestrator ([09 · Observability](../09-observability/overview.en.md)).
+
 ## When to use
 
 | Situation | Approach |
@@ -296,12 +325,12 @@ The theory of consistency is in [distributed systems](../../../distributed-syste
 - An outbox writes the event in the same transaction, and the relay publishes it "at least once".
 - Consumers and compensations must be idempotent.
 
-**Next:** how to build a whole system on events (event sourcing, CQRS) is in module 08 · Event-driven architecture; how to observe a saga is in module 09 · Observability.
+**Next:** how to build a whole system on events (event sourcing, CQRS) is in module [08 · Event-driven architecture](../08-event-driven/overview.en.md); how to observe a saga is in module [09 · Observability](../09-observability/overview.en.md).
 
 ## Related materials
 
 - [Previous module: resilience](../06-resilience/overview.en.md)
-- Next module: 08 · Event-driven architecture
+- Next module: [08 · Event-driven architecture](../08-event-driven/overview.en.md)
 - [Distributed transactions in system design](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Distributed transactions (theory)](../../../distributed-systems/modules/10-distributed-transactions/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md), [RabbitMQ](../../../rabbitmq/overview.en.md)

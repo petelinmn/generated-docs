@@ -92,7 +92,7 @@ log size : 3
 ## Связанные материалы
 
 - [Предыдущий модуль: саги и согласованность](../07-sagas-and-consistency/overview.ru.md)
-- Следующий модуль: 09 · Наблюдаемость
+- Следующий модуль: [09 · Наблюдаемость](../09-observability/overview.ru.md)
 - [Kafka](../../../kafka/overview.ru.md)
 - [Архитектурные стили в system design](../../../system-design/modules/11-architecture-styles/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

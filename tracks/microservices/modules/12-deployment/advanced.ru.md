@@ -86,7 +86,7 @@ updated: 2026-12-23
 ## Связанные материалы
 
 - [Предыдущий модуль: тестирование](../11-testing/overview.ru.md)
-- Следующий модуль: 13 · Миграция с монолита
+- Следующий модуль: [13 · Миграция с монолита](../13-migration/overview.ru.md)
 - [Kubernetes](../../../kubernetes/overview.ru.md)
 - [Docker](../../../docker/overview.ru.md)
 - [CI/CD](../../../cicd/overview.ru.md)

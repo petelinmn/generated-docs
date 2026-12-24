@@ -76,7 +76,7 @@ single region (eu), asia  : ('eu', 220)
 ## Related materials
 
 - [Previous module: anti-patterns](../17-antipatterns/overview.en.md)
-- Next module: 19 · A whole system walk-through
+- Next module: [19 · A whole system walk-through](../19-case-study/overview.en.md)
 - [Replication in distributed systems](../../../distributed-systems/overview.en.md)
 - [System design](../../../system-design/overview.en.md)
 - [Cloud](../../../cloud/overview.en.md)

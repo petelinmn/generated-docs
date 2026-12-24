@@ -24,7 +24,7 @@ Builds on the [basic](basics.en.md) and [advanced](advanced.en.md) levels.
 
 A rolling update in an orchestrator is governed by two parameters: how many instances may be temporarily added above the needed number (surge) and how many may be temporarily lost (unavailable). The orchestrator creates a new instance, waits for its readiness, then removes the old one. These numbers regulate speed and risk.
 
-**Blue-green and canary** are implemented at the routing level: a load balancer, gateway or service mesh (14 · Sidecar and service mesh) distributes traffic by weights. For a canary the weights change on a schedule, and metric analysis decides whether to continue.
+**Blue-green and canary** are implemented at the routing level: a load balancer, gateway or service mesh ([14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)) distributes traffic by weights. For a canary the weights change on a schedule, and metric analysis decides whether to continue.
 
 **GitOps** rests on a reconciliation loop: the operator compares the desired state from Git with the actual one and removes the difference; manual changes in the cluster are overwritten.
 
@@ -50,7 +50,7 @@ Rolling back code is easy, rolling back data is not. If the new version wrote da
 
 ### Two versions at once
 
-During a release requests can hit both versions. API and event contracts must be backward and forward compatible (15 · Versioning and contract evolution).
+During a release requests can hit both versions. API and event contracts must be backward and forward compatible ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)).
 
 ### A canary without traffic
 
@@ -152,7 +152,7 @@ No: on small traffic the metric difference is statistically invisible; a suffici
 ## Related materials
 
 - [Previous module: testing](../11-testing/overview.en.md)
-- Next module: 13 · Migration from a monolith
+- Next module: [13 · Migration from a monolith](../13-migration/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)
 - [Docker](../../../docker/overview.en.md)
 - [CI/CD](../../../cicd/overview.en.md)

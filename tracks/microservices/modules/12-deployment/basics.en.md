@@ -184,6 +184,52 @@ off    : old checkout | old checkout
 
 **GitOps** is an approach in which the desired state of an environment (image versions, settings) is stored in Git. An operator in the cluster watches the repository and brings the cluster into line. A release is a commit, a rollback is reverting a commit. This gives history, change review and reproducibility.
 
+## A scenario: releasing a new version of the payment service
+
+The payment team has prepared version 2: a new way of computing the fee. Let us follow the version to all users.
+
+### Build and checks
+
+A commit starts the pipeline: build, unit and component tests, contract checks ([11 · Testing](../11-testing/overview.en.md)), image build. The image gets a unique tag (for example the commit hash) and does not change afterwards. Exactly it is rolled out to the test environment.
+
+### Release to a small share of traffic
+
+In production a canary is created: version 2 receives 5 % of requests. The pipeline compares the canary's metrics with the stable version: error share, p99, the business metric "share of successful payments" ([09 · Observability](../09-observability/overview.en.md)). If the difference is within acceptable limits, the share grows: 25 %, 50 %, 100 %. If not, traffic returns to version 1 and the version 2 image stays for analysis.
+
+### Enabling the feature separately
+
+The new fee computation is hidden behind a feature flag. The version 2 code already runs for everyone, but the computation is enabled only for employees. A week later it is enabled for 10 % of customers, then for all. On problems the flag is switched off within seconds without a new rollout.
+
+### Database migration
+
+Version 2 needs a new column `fee_model`. The migration follows expand/contract: the column is added in advance (the old version ignores it), version 2 starts using it, and only after the full release and removal of version 1 are obsolete columns dropped. So both versions work with one database during the release.
+
+### What can go wrong and how it is caught
+
+| Problem | How it is caught | What the system does |
+|---|---|---|
+| the new version does not start | the readiness probe fails | no traffic is sent, the update stops |
+| errors grow after release | canary metric analysis | an automatic rollback |
+| a business logic error with healthy metrics | a business metric (share of payments) | a rollback or flag switch-off |
+| an incompatible migration | a schema compatibility test, the canary | the release stops |
+
+### Rollback
+
+Rolling back code is returning to the previous image, which is fast. Rolling back data is harder: if version 2 wrote data in a new format, version 1 must understand it. So the data format stays compatible during the release, and irreversible changes are postponed to the contract stage.
+
+### Environment state in Git
+
+The image version, the number of replicas and the settings live in a configuration repository. An operator brings the cluster to the state from Git. A release is a commit, a rollback is reverting it, and "who changed the version and when" is visible from the history.
+
+### What to automate first
+
+1. Image build and tests on every commit.
+2. Rolling out to the test environment without manual steps.
+3. Readiness checks and rollback when they fail.
+4. Then the canary and automatic metric analysis.
+
+Manual steps in the release process are the main source of errors: they are removed first.
+
 ## When to use
 
 | Situation | Strategy |
@@ -235,12 +281,12 @@ Platforms: [Kubernetes](../../../kubernetes/overview.en.md), pipelines: [CI/CD](
 - The image is immutable; only configuration differs.
 - GitOps: the desired state is in Git, a release is a commit.
 
-**Next:** how to move from a monolith to such a system gradually is in module 13 · Migration from a monolith.
+**Next:** how to move from a monolith to such a system gradually is in module [13 · Migration from a monolith](../13-migration/overview.en.md).
 
 ## Related materials
 
 - [Previous module: testing](../11-testing/overview.en.md)
-- Next module: 13 · Migration from a monolith
+- Next module: [13 · Migration from a monolith](../13-migration/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)
 - [Docker](../../../docker/overview.en.md)
 - [CI/CD](../../../cicd/overview.en.md)

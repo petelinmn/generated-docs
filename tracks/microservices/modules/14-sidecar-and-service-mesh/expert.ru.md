@@ -153,7 +153,7 @@ Ambassador — прокси клиента для исходящих вызов�
 ## Связанные материалы
 
 - [Предыдущий модуль: миграция с монолита](../13-migration/overview.ru.md)
-- Следующий модуль: 15 · Версионирование и эволюция контрактов
+- Следующий модуль: [15 · Версионирование и эволюция контрактов](../15-versioning-and-evolution/overview.ru.md)
 - [Устойчивость](../06-resilience/overview.ru.md)
 - [Безопасность](../10-security/overview.ru.md)
 - [Kubernetes](../../../kubernetes/overview.ru.md)

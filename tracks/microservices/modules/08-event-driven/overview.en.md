@@ -92,7 +92,7 @@ log size : 3
 ## Related materials
 
 - [Previous module: sagas and consistency](../07-sagas-and-consistency/overview.en.md)
-- Next module: 09 · Observability
+- Next module: [09 · Observability](../09-observability/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md)
 - [Architecture styles in system design](../../../system-design/modules/11-architecture-styles/overview.en.md)
 - [Track glossary](../../glossary.en.md)

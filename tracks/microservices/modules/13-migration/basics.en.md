@@ -162,6 +162,51 @@ switched: 120.0
 
 Data is the hardest part. A typical order: first move the **behaviour** (the service reads the monolith's data through a translation layer), then set up its own storage and synchronise, reconcile the results, switch writes and only then remove the data from the monolith ([04 · Data in microservices](../04-data-management/overview.en.md)). A shared database is not left for long: it is a distributed monolith ([01 · What microservices are](../01-what-are-microservices/overview.en.md)).
 
+## A scenario: extracting reviews from the monolith
+
+A shop runs on a monolith. The team is tired of the fact that any change to the reviews block requires releasing the whole application. It was decided to extract reviews into a separate service. Let us go through the stages.
+
+### Stage 0. Preparation
+
+Before the first service a facade (gateway) in front of the monolith, automated release, logs and metrics are needed ([05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md), [09 · Observability](../09-observability/overview.en.md), [12 · Deployment and releases](../12-deployment/overview.en.md)). Without them the extracted service becomes the first problem rather than a solution. The team also clarifies the boundaries: what belongs to "reviews" — text, rating, moderation, a product's average rating — and which data belongs to reviews alone ([02 · Decomposition](../02-decomposition/overview.en.md)).
+
+### Stage 1. The new service reads the monolith's data
+
+At first the reviews service can only read the monolith's review tables through a translation layer (an anti-corruption layer). The route `GET /reviews` is switched to the new service. Shadow mode compares the answers of the monolith and the service: differences are fixed before the switch. Once the route is switched, rollback is removing the route from the set.
+
+### Stage 2. Writing
+
+Then creating reviews moves to the new service. A data question appears: who holds the source of truth? It is decided that the new service becomes it, and the monolith receives data through events or an API ([04 · Data in microservices](../04-data-management/overview.en.md), [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)). The old tables stay for reading until it is confirmed that everything works.
+
+### Stage 3. Its own storage
+
+The service gets its own database. Old data is copied, new data is written into it. Reconciliation compares counts and content. After a confident reconciliation the writes are switched finally.
+
+### Stage 4. Cleanup
+
+The reviews code is removed from the monolith, the old tables are archived and dropped. Without this cleanup the monolith keeps carrying the costs and the system has to support two paths: this stage is often forgotten.
+
+### What determines success
+
+| Factor | Why it matters |
+|---|---|
+| small steps | each step is released and rolled back separately |
+| shadow mode | differences are found before users |
+| a translation layer | the old model does not leak into the new one |
+| a clear completion date | otherwise the "temporary" monolith stays forever |
+| metrics | it is visible whether things got better (release frequency, change time) |
+
+### Typical traps
+
+- Extracting "by tables": a reference-data service and distributed joins appear.
+- A shared database "for now": coupling remains, independence does not appear ([17 · Anti-patterns](../17-antipatterns/overview.en.md)).
+- Extracting the most tangled part first: the team has no experience yet and the risk is maximal.
+- Not measuring the result: it is unclear whether the migration paid off.
+
+### How to tell the migration should stop
+
+If after extracting a few parts the monolith has stopped hindering (releases are fast, teams are independent), the rest need not be extracted. The aim of the migration is to remove a specific problem, not to turn everything into services. A remaining monolith with clear modules is a normal result.
+
 ## When to use
 
 | Situation | Approach |
@@ -213,12 +258,12 @@ The theory of styles is in [system design](../../../system-design/modules/11-arc
 - Branch by abstraction with shadow mode replaces an implementation safely.
 - Data moves last, with synchronisation and reconciliation.
 
-**Next:** how to move cross-cutting concerns (encryption, retries, telemetry) out of service code is in module 14 · Sidecar and service mesh.
+**Next:** how to move cross-cutting concerns (encryption, retries, telemetry) out of service code is in module [14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md).
 
 ## Related materials
 
 - [Previous module: deployment](../12-deployment/overview.en.md)
-- Next module: 14 · Sidecar and service mesh
+- Next module: [14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)
 - [Decomposition](../02-decomposition/overview.en.md)
 - [Data](../04-data-management/overview.en.md)
 - [Architecture styles in system design](../../../system-design/modules/11-architecture-styles/overview.en.md)

@@ -79,7 +79,7 @@ with real: KeyError 'name'
 ## Related materials
 
 - [Previous module: security](../10-security/overview.en.md)
-- Next module: 12 · Deployment and releases
+- Next module: [12 · Deployment and releases](../12-deployment/overview.en.md)
 - [Software design: testing](../../../software-design/overview.en.md)
 - [Observability](../09-observability/overview.en.md)
 - [Track glossary](../../glossary.en.md)

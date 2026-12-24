@@ -83,7 +83,7 @@ updated: 2026-12-23
 ## Связанные материалы
 
 - [Предыдущий модуль: антипаттерны](../17-antipatterns/overview.ru.md)
-- Следующий модуль: 19 · Разбор системы целиком
+- Следующий модуль: [19 · Разбор системы целиком](../19-case-study/overview.ru.md)
 - [Репликация в распределённых системах](../../../distributed-systems/overview.ru.md)
 - [System design](../../../system-design/overview.ru.md)
 - [Облако](../../../cloud/overview.ru.md)

@@ -146,6 +146,56 @@ active-active x3   compute= 3000 traffic=  200 total= 3200 idle=    0
 
 Data protection laws (for example GDPR) can require keeping citizens' data in a certain jurisdiction. This is **data residency**. Then a user's data is tied to a "home" region and not replicated everywhere, and the model is split by the user's region.
 
+## A scenario: the shop expands to a second continent
+
+The shop runs in one European region. Customers appeared in Asia and complain about slowness: every request goes halfway around the world. At the same time the business asks that the service not stop when a region fails. Let us see how to make the decisions.
+
+### Step 1. Requirements in numbers
+
+Before drawing an architecture we formulate requirements:
+
+- The target latency for Asian customers.
+- The allowed downtime per year (availability).
+- RPO and RTO for different data: for payments loss is unacceptable, for product views losing the last minutes is acceptable.
+- Legal constraints: whether Asian customers' data may be stored in Europe.
+
+Without numbers the argument "is a second region needed" turns into a matter of taste.
+
+### Step 2. What to replicate
+
+Not all data is needed everywhere. The product catalogue is read often and changes rarely: it can be replicated asynchronously and cached near the customer. Carts and sessions are tied to the customer: they are stored in their region. Orders and payments need strict consistency: writes stay in one primary region, or the customer's data is pinned to a home region.
+
+### Step 3. Choosing a model
+
+| Part of the system | Model | Why |
+|---|---|---|
+| catalogue, static content | active-active, a cache nearby | reads, lag is acceptable |
+| carts and sessions | regional | tied to the customer |
+| orders and payments | one primary region for writes or regional ownership | consistency matters more than latency |
+| analytics | asynchronous replication to a central store | latency is not critical |
+
+### Step 4. Routing and failure
+
+Requests go to the nearest healthy region by health checks ([09 · Observability](../09-observability/overview.en.md)). On a region failure traffic moves to the neighbour, which must have enough capacity and data. This must be verified by drills, not assumed.
+
+### Step 5. Cost
+
+We count compute in each region, standby, cross-region traffic, storing copies, extended logs and metrics. We compare with the benefit: how much revenue Asian customers bring, what a loss during downtime costs. If the benefit is small, a cache and several availability zones in one region are enough.
+
+### Step 6. Gradualness
+
+It is better to introduce regions gradually: first a cache and static content near customers, then catalogue reads, then regional customer data, and only in the end writes. Each step gives a latency gain and allows measuring the cost.
+
+### What is most often underestimated
+
+- Shared dependencies: a single authentication provider or database makes the second region useless when the shared part fails.
+- An untested standby: on failure there is not enough capacity and limits.
+- The cost of traffic between regions.
+- The complexity of resolving write conflicts.
+- Legal data placement requirements.
+
+The rule: first requirements and numbers, then the minimal solution, then expansion as the need is confirmed.
+
 ## When to use
 
 | Situation | Approach |
@@ -196,12 +246,12 @@ Comparison of approaches:
 - Cost grows with regions, traffic and idle standby.
 - Data may be tied to a region by law.
 
-**Next:** how to assemble all the patterns into one system, and in which order to introduce them, is in module 19 · A whole system walk-through.
+**Next:** how to assemble all the patterns into one system, and in which order to introduce them, is in module [19 · A whole system walk-through](../19-case-study/overview.en.md).
 
 ## Related materials
 
 - [Previous module: anti-patterns](../17-antipatterns/overview.en.md)
-- Next module: 19 · A whole system walk-through
+- Next module: [19 · A whole system walk-through](../19-case-study/overview.en.md)
 - [Replication in distributed systems](../../../distributed-systems/overview.en.md)
 - [System design](../../../system-design/overview.en.md)
 - [Cloud](../../../cloud/overview.en.md)

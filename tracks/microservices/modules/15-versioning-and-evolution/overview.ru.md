@@ -91,7 +91,7 @@ v3 tolerant -> KeyError 'name'
 ## Связанные материалы
 
 - [Предыдущий модуль: sidecar и service mesh](../14-sidecar-and-service-mesh/overview.ru.md)
-- Следующий модуль: 16 · Организация и владение
+- Следующий модуль: [16 · Организация и владение](../16-organization/overview.ru.md)
 - [Тестирование: контрактные тесты](../11-testing/overview.ru.md)
 - [Событийная архитектура](../08-event-driven/overview.ru.md)
 - [Развёртывание](../12-deployment/overview.ru.md)

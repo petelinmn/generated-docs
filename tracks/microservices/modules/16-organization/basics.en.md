@@ -142,11 +142,62 @@ Output:
 
 - The model is crude: the load per person grows in proportion to the number of services and in inverse proportion to team size. The threshold of 3 is arbitrary.
 - A team of five copes with 2–4 services and is overloaded at 8 and more.
-- If there are more services than the team can hold, services should be merged rather than handed to more foreign teams. This signals that the boundaries are too fine (17 · Anti-patterns).
+- If there are more services than the team can hold, services should be merged rather than handed to more foreign teams. This signals that the boundaries are too fine ([17 · Anti-patterns](../17-antipatterns/overview.en.md)).
 
 ## The platform team
 
 If every team solves deployment, monitoring and security anew, the load grows. A **platform team** is set apart to give the others self-service tools (a service template, a pipeline, observability). It works as a product supplier for other teams, not as a request queue.
+
+## A scenario: a team that waits for others
+
+A shop of five services is developed by three teams: "interface", "backend" and "database". Gift cards must be added. Let us see what happens.
+
+### How work goes with teams by layers
+
+1. The interface team draws a screen and waits for an API. It files a request to the backend team.
+2. The backend team designs the API, but needs new tables. It files a request to the database team.
+3. The database team has a queue two weeks ahead. The migration ships, then the backend writes the logic, then the interface connects.
+4. At every seam there are approvals, waiting and a risk of misunderstanding. Gift cards ship in two months although the work itself would take two weeks.
+
+Nobody is to blame: each team is efficient in its layer. But the feature passes through three queues. This is Conway's law in action: the team structure has determined the structure of the process and of the system.
+
+### How work goes with a feature team
+
+The "Checkout" team owns checkout entirely: the screen, logic and data of its services. Gift cards are one team's task. It changes the interface, the API and the table in one piece of work and releases independently. Approvals are needed only at seams with other contexts (payment, stock), and they are formalised by contracts ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)).
+
+### What a team needs in order to cope
+
+| What | Why |
+|---|---|
+| ownership of services from code to operation | feedback from production returns to the authors |
+| skills within the team: interface, backend, data, operation | no waiting for specialists |
+| a self-service platform | no waiting for a "DevOps" team |
+| clear contracts with neighbours | changes need no meetings |
+| a limited number of services | the load stays manageable |
+
+### How to reorganise gradually
+
+A sharp change of structure is risky. A practical path:
+
+1. Find the functionality that most often needs several teams (from the change history, [02 · Decomposition](../02-decomposition/overview.en.md)).
+2. Assemble a team with the needed skills around it (it may be temporary).
+3. Give the team ownership of the services of that area.
+4. Measure how the time from idea to production and the number of approvals changed.
+5. Repeat for the next area.
+
+### When not to reorganise
+
+If there is one small team, layers and features coincide: there is nothing to separate. If processes work and changes rarely touch several teams, a reorganisation brings costs without benefit. Conway's law is a diagnostic tool, not a reason to change structure for its own sake.
+
+### Signs that team boundaries are drawn wrongly
+
+- Most features need approvals between several teams.
+- Teams often release together and are on call together.
+- Services have no owner, or a service has several owners.
+- A team cannot say who uses its interface.
+- A platform team has turned into a request queue.
+
+Each sign hints where to revisit the ownership boundaries.
 
 ## When to use
 
@@ -199,12 +250,12 @@ Architecture styles are in [system design](../../../system-design/modules/11-arc
 - Team load limits the number of its services.
 - A platform team gives self-service tools.
 
-**Next:** how not to turn microservices into a problem, and which mistakes are most common, is in module 17 · Anti-patterns.
+**Next:** how not to turn microservices into a problem, and which mistakes are most common, is in module [17 · Anti-patterns](../17-antipatterns/overview.en.md).
 
 ## Related materials
 
 - [Previous module: versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)
-- Next module: 17 · Anti-patterns
+- Next module: [17 · Anti-patterns](../17-antipatterns/overview.en.md)
 - [Decomposition](../02-decomposition/overview.en.md)
 - [Migration](../13-migration/overview.en.md)
 - [Architecture styles in system design](../../../system-design/modules/11-architecture-styles/overview.en.md)

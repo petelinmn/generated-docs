@@ -149,7 +149,7 @@ Yes: a "mini-monolith" with many responsibilities hinders teams; boundaries are 
 ## Related materials
 
 - [Previous module: organisation and Conway's law](../16-organization/overview.en.md)
-- Next module: 18 · Multi-region and cost
+- Next module: [18 · Multi-region and cost](../18-multi-region-and-cost/overview.en.md)
 - [What microservices are](../01-what-are-microservices/overview.en.md)
 - [Decomposition](../02-decomposition/overview.en.md)
 - [Data](../04-data-management/overview.en.md)

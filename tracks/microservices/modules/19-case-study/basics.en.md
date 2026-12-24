@@ -198,6 +198,51 @@ startup, 1 team                      -> modular monolith
 - Twelve teams with a clear domain and a platform: microservices, extracted gradually.
 - This is a heuristic: it encodes the questions of the whole track ([01 · What microservices are](../01-what-are-microservices/overview.en.md), [13 · Migration from a monolith](../13-migration/overview.en.md), [16 · Organization and ownership](../16-organization/overview.en.md), [17 · Anti-patterns](../17-antipatterns/overview.en.md)) and does not replace the analysis of a specific situation.
 
+## A scenario: the first twelve months
+
+To see how patterns are introduced over time, let us follow a fictional but typical path of a shop. This illustrates the order of decisions, not a report on a real company.
+
+### Months 1–3: a monolith with modules
+
+One team releases a modular monolith: orders, stock, payment are separate modules with clear interfaces inside. Transactions are ordinary, observability is logs and a few metrics. There are no distributed-system patterns and they are not needed: operations are atomic, there is one release. The team learns to identify boundaries by capability ([02 · Decomposition](../02-decomposition/overview.en.md)).
+
+### Months 4–6: growth and a platform
+
+There are three teams now and releases get in each other's way. The decision is not microservices at once but a platform: automated release, structured logs, metrics with percentiles, on-call ([09 · Observability](../09-observability/overview.en.md), [12 · Deployment and releases](../12-deployment/overview.en.md)). They measure the share of releases with several teams and the time from commit to production. The monolith's modules confirm the boundaries: changes mostly touch one module.
+
+### Months 7–9: the first services
+
+Reviews and mailings are extracted from the monolith: weakly coupled parts ([13 · Migration from a monolith](../13-migration/overview.en.md)). A gateway, a database per service, timeouts and retries and contract tests at the first seams appear ([05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md), [06 · Resilience](../06-resilience/overview.en.md), [11 · Testing](../11-testing/overview.en.md)). The team meets eventual consistency and idempotency for the first time ([03 · Service communication](../03-communication/overview.en.md)).
+
+### Months 10–12: consistency and releases
+
+Checkout touches several services, so a saga with compensations and an outbox are introduced ([07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)). Releases become canary, risky features are hidden behind flags ([12 · Deployment and releases](../12-deployment/overview.en.md)). Event contracts pass compatibility checks ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)). Team boundaries are fitted to services ([16 · Organization and ownership](../16-organization/overview.en.md)).
+
+### What was not introduced and why
+
+| What | Why it is not needed at this stage |
+|---|---|
+| a service mesh | few services and languages, libraries cope ([14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)) |
+| several regions | customers are near, the availability requirement is moderate ([18 · Multi-region and cost](../18-multi-region-and-cost/overview.en.md)) |
+| event sourcing | no domain where history is valuable in itself ([08 · Event-driven architecture](../08-event-driven/overview.en.md)) |
+| extracting the core (orders and payment) | boundaries are still being refined, the risk is maximal |
+
+### Which questions were asked at each step
+
+1. Which problem are we solving now?
+2. What is the simplest technique that solves it?
+3. What must be in place beforehand (a platform, monitoring)?
+4. How will we know it got better?
+5. How to roll back if not?
+
+### Why this path is sustainable
+
+Each step solves a problem already felt, is released in small portions and is accompanied by measurement. The team accumulates experience along with complexity. No patterns appear "for growth" that cost money and give no benefit. And there is no "migration moment": the system evolves continuously ([13 · Migration from a monolith](../13-migration/overview.en.md), [17 · Anti-patterns](../17-antipatterns/overview.en.md)).
+
+### What this path teaches
+
+Microservices are not a goal but a means to remove specific limitations. The path from a monolith to services consists of decisions that can be justified, measured and, if necessary, undone. If at some point the monolith has stopped hindering, further splitting is not required.
+
 ## When to use
 
 | Situation | What to do |

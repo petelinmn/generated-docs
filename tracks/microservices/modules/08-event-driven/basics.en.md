@@ -179,6 +179,37 @@ v2 -> v2: Ada King
 - A version 1 event has one field `name`, version 2 has two fields.
 - `upcast` turns v1 into v2 on read (`v1 -> v2: Ada Lovelace`), while v2 events stay as they are (`v2 -> v2`). The rest of the code sees only the current shape.
 
+## A scenario: order history and reports
+
+An online shop needs two different views of orders. The orders service accepts commands ("add an item", "pay", "cancel") and must check rules strictly: a cancelled order cannot be paid. Analysts and the "My orders" pages need fast queries: totals per customer, a list of orders for a month, statuses. These tasks pull the data model in different directions.
+
+### Why one model is inconvenient
+
+A table optimal for writing (normalised, with constraints) is poor for reports (many joins). A table convenient for reports (denormalised) is poor for checking rules. In a single model a compromise is unavoidable and both tasks suffer. CQRS removes the compromise: writing and reading each get their own model, connected by a stream of events.
+
+### The log as the source of truth
+
+In the module's examples the event log is the only source of truth. Projections are derived: if the "totals per customer" projection turns out wrong, it is fixed in code and rebuilt from the log. For the shop this means an error in discount calculation can be corrected retroactively without losing facts (who paid and when). With an ordinary state table there is no such option: the old value has already been overwritten.
+
+### What events give other services
+
+Log events can be published to other services ([03 · Service communication](../03-communication/overview.en.md)): stock subscribes to `OrderPaid` to start picking; mailing subscribes to send an email. They are published through an outbox ([07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)) so that an event is not lost. It is important to distinguish internal log events from public event contracts: public ones must be stable, internal ones change freely ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)).
+
+### The price of the approach
+
+- **Eventual consistency.** Right after payment the "My orders" page may not yet show the new status. The interface must cope: for example show the command result at once without waiting for the projection.
+- **Log growth.** Events accumulate; long-lived aggregates need snapshots ([08 · Event-driven architecture](../08-event-driven/overview.en.md), advanced level).
+- **Debugging complexity.** To understand the current state the events must be "replayed"; log viewing tools are needed.
+- **Schema changes.** Events are stored for years, so upcasting is needed.
+
+### When event sourcing is excessive
+
+A country reference, user settings, a simple catalogue are data without important history. Storing them in ordinary tables is simpler and cheaper. Event sourcing is justified where the history is itself a value: payments, orders, stock movements, audit.
+
+### How to start small
+
+The whole system need not move to events. A reasonable path: keep ordinary storage but publish events about changes (through an outbox) and build projections for reading. This gives part of the benefits of CQRS without rebuilding storage. Event sourcing is introduced later and only for the aggregates where history is needed.
+
 ## When to use
 
 | Situation | Approach |
@@ -231,12 +262,12 @@ Event exchange between services is [03 · Service communication](../03-communica
 - Reads lag behind writes: this is eventual consistency.
 - Old events are brought to the current schema on read (upcasting).
 
-**Next:** how to observe such a system — logs, metrics, tracing — is in module 09 · Observability.
+**Next:** how to observe such a system — logs, metrics, tracing — is in module [09 · Observability](../09-observability/overview.en.md).
 
 ## Related materials
 
 - [Previous module: sagas and consistency](../07-sagas-and-consistency/overview.en.md)
-- Next module: 09 · Observability
+- Next module: [09 · Observability](../09-observability/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md)
 - [Architecture styles in system design](../../../system-design/modules/11-architecture-styles/overview.en.md)
 

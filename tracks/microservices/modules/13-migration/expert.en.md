@@ -58,7 +58,7 @@ Extracting "by tables" leads to reference-data services and distributed joins ([
 
 ### Organisation
 
-If teams are not restructured around services, the new architecture inherits the links of the old one (Conway's law, 16 · Organization and ownership).
+If teams are not restructured around services, the new architecture inherits the links of the old one (Conway's law, [16 · Organization and ownership](../16-organization/overview.en.md)).
 
 ## Trade-offs and alternatives
 
@@ -148,7 +148,7 @@ No: while the old code and data remain and are maintained, the costs of two syst
 ## Related materials
 
 - [Previous module: deployment](../12-deployment/overview.en.md)
-- Next module: 14 · Sidecar and service mesh
+- Next module: [14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)
 - [Decomposition](../02-decomposition/overview.en.md)
 - [Data](../04-data-management/overview.en.md)
 - [Architecture styles in system design](../../../system-design/modules/11-architecture-styles/overview.en.md)

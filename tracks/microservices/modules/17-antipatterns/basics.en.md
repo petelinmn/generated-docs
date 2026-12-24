@@ -148,6 +148,58 @@ Output:
 | moving "by fashion" | the problem being solved is not named | state a goal and metrics ([01 · What microservices are](../01-what-are-microservices/overview.en.md)) |
 | no observability | the cause of a failure cannot be found | logs, metrics, tracing ([09 · Observability](../09-observability/overview.en.md)) |
 
+## A scenario: auditing a system for anti-patterns
+
+A manager asks to assess whether the shop's system has turned into a distributed monolith. Let us run the audit step by step.
+
+### Step 1. Asking the teams
+
+We ask each team short questions:
+
+- Can you release your service today without warning others?
+- How many services did your last feature touch?
+- Which services read or write your database?
+- Who is on call for your service at night?
+
+Answers "no", "four", "three services" and "we do not know" are warning signs.
+
+### Step 2. Data from repositories and releases
+
+From the release history we count the share of releases touching several services. From the change history we look for services that change together ([02 · Decomposition](../02-decomposition/overview.en.md)). If orders and payment change together in most cases, the boundary is probably drawn wrongly.
+
+### Step 3. Data from traces
+
+From traces ([09 · Observability](../09-observability/overview.en.md)) we look at how many calls a typical scenario has and how deep the chain is. A checkout scenario with fourteen calls and a chain of six services is a candidate for revision: the availability of a chain is the product of the availabilities of its links ([01 · What microservices are](../01-what-are-microservices/overview.en.md)).
+
+### Step 4. Data from infrastructure
+
+We check for shared databases, shared queues without an owner and shared libraries with business logic. We build a dependency graph and look for cycles. We count resources per service: many small services with little useful work are a sign of nanoservices.
+
+### Step 5. Priorities
+
+Not every problem found is worth fixing. Priority criteria:
+
+| Criterion | Question |
+|---|---|
+| pain | how much the problem slows teams and harms users |
+| frequency | how often it shows up |
+| cost of the fix | how much revising boundaries and data costs |
+| risk | whether it can be fixed gradually |
+
+Expensive problems with little pain are postponed, cheap and painful ones are fixed at once.
+
+### Step 6. A plan
+
+For example: merge two nanoservices into one; replace a shared database with events and a data replica; extract the common functionality that creates a cycle; remove a shared business-logic library by turning it into a service.
+
+### What not to do
+
+Do not add infrastructure instead of fixing boundaries: a service mesh, extra caches and retries do not solve coupling. Do not rewrite everything at once: the revision goes in small steps with measurement of the result ([13 · Migration from a monolith](../13-migration/overview.en.md)). Do not look for the guilty: anti-patterns arise from reasonable decisions made under other conditions.
+
+### How not to return to the problems
+
+Fix the principles automatically: a dependency cycle check in the build, a ban on direct access to other services' databases, a limit on call chain length in architecture review, a regular review of joint release metrics. Control at the process level is more reliable than appeals to "remember the boundaries".
+
 ## When to use
 
 | Situation | What to do |
@@ -197,12 +249,12 @@ Comparison of approaches:
 - The cure is revising boundaries and data, not infrastructure.
 - Every splitting step must be backed by a benefit.
 
-**Next:** how to scale a system across several regions and count the cost is in module 18 · Multi-region and cost.
+**Next:** how to scale a system across several regions and count the cost is in module [18 · Multi-region and cost](../18-multi-region-and-cost/overview.en.md).
 
 ## Related materials
 
 - [Previous module: organisation and Conway's law](../16-organization/overview.en.md)
-- Next module: 18 · Multi-region and cost
+- Next module: [18 · Multi-region and cost](../18-multi-region-and-cost/overview.en.md)
 - [What microservices are](../01-what-are-microservices/overview.en.md)
 - [Decomposition](../02-decomposition/overview.en.md)
 - [Data](../04-data-management/overview.en.md)

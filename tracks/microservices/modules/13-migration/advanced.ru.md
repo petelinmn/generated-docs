@@ -84,7 +84,7 @@ updated: 2026-12-23
 ## Связанные материалы
 
 - [Предыдущий модуль: развёртывание](../12-deployment/overview.ru.md)
-- Следующий модуль: 14 · Sidecar и service mesh
+- Следующий модуль: [14 · Sidecar и service mesh](../14-sidecar-and-service-mesh/overview.ru.md)
 - [Декомпозиция](../02-decomposition/overview.ru.md)
 - [Данные](../04-data-management/overview.ru.md)
 - [Архитектурные стили в system design](../../../system-design/modules/11-architecture-styles/overview.ru.md)

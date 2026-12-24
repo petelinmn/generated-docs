@@ -171,11 +171,51 @@ stock -> payment: DENIED
 - Only the defined paths are allowed: `gateway -> orders` and `orders -> payment`.
 - The gateway cannot call payment directly (`DENIED`): the path must go through orders.
 - A compromised `stock` cannot "move sideways" to payment (`DENIED`). The attack surface is limited by rules: the principle of **least privilege**.
-- In real systems such rules are set by the platform or a service mesh (14 · Sidecar and service mesh): the service identity is taken from a certificate, not from a header that is easy to forge.
+- In real systems such rules are set by the platform or a service mesh ([14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)): the service identity is taken from a certificate, not from a header that is easy to forge.
 
 ## Secrets
 
 Database passwords, keys, tokens are **secrets**. They are not kept in the repository, the image or variables visible to everyone. A secret store issues them to a service at start-up, restricts access and allows **rotation** (replacement without stopping). A leaked secret with rotation lives briefly.
+
+## A scenario: a request's path through the defences
+
+Let us follow the request "show my orders" from the client to the data and note where each check happens.
+
+1. **The client signs in** at an identity provider and receives a short-lived access token with claims: who they are (`sub`), roles and an expiry.
+2. **The request arrives at the gateway** with the token. The gateway checks the signature, expiry, issuer and audience. An expired or forged token gets a 401 and goes no further.
+3. **The gateway passes the request to the orders service** over a protected channel (mTLS) and passes the user identity. The orders service checks not only the token but also that the caller is exactly the gateway, not an arbitrary service in the network.
+4. **The orders service checks permissions**: a customer may read only their own orders. Even with a valid token a request for someone else's order is refused.
+5. **The orders service goes to the database**, whose password it receives from the secret vault at start-up, not from code.
+6. **The log**: the request and user identifiers are written to logs, but not the token and not personal data.
+
+### Where the trust boundaries run
+
+Every transition between network components is a boundary that needs its own check. The "entry" check at the gateway protects against external attacks; the check inside the service protects against a compromised neighbour; mTLS protects the channel; the secret vault protects credentials. No check replaces the others.
+
+### Typical attacks and what counters them
+
+| Threat | What helps |
+|---|---|
+| a forged token | signature verification, a fixed algorithm |
+| a stolen token | a short lifetime, passing only over TLS |
+| access to others' data (a substituted identifier in the request) | an owner check in the service |
+| a compromised service roams the network | zero trust, explicit "who may call whom" permissions |
+| a database password leaking from the repository | a secret vault, rotation |
+| interception of traffic between services | mTLS |
+
+### How service security differs from monolith security
+
+In a monolith the permission check is usually one: at the application entry. Internal calls are function calls in one process and cannot be forged from outside. In microservices every internal call goes over the network, so it must be considered potentially untrusted. The number of boundaries grows, and so does the number of checks, hence the need for centralisation (a gateway, a mesh) and for shared token verification libraries ([14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)).
+
+### What a beginner should do first
+
+1. Do not keep secrets in code and images.
+2. Verify tokens at the gateway and permissions in services.
+3. Enable TLS between services (ideally mTLS).
+4. Limit which services may call each other.
+5. Do not write tokens and personal data to logs.
+
+The rest — rotation, token exchange, detailed policies — is added as the system grows.
 
 ## When to use
 
@@ -228,12 +268,12 @@ Identity management and the OAuth 2.0/OIDC protocols are in the [identity track]
 - Permissions are minimal and explicit: deny by default.
 - Secrets are stored and rotated separately.
 
-**Next:** how to verify such a system with tests is in module 11 · Testing.
+**Next:** how to verify such a system with tests is in module [11 · Testing](../11-testing/overview.en.md).
 
 ## Related materials
 
 - [Previous module: observability](../09-observability/overview.en.md)
-- Next module: 11 · Testing
+- Next module: [11 · Testing](../11-testing/overview.en.md)
 - [Identity and access](../../../identity/overview.en.md)
 - [Application security](../../../application-security/overview.en.md)
 - [Infrastructure security](../../../infrastructure-security/overview.en.md)

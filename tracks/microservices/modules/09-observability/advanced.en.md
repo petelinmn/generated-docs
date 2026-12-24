@@ -78,7 +78,7 @@ An alert on "CPU > 80 %" is noisy. It is better to alert when the error budget b
 ## Related materials
 
 - [Previous module: event-driven architecture](../08-event-driven/overview.en.md)
-- Next module: 10 · Security
+- Next module: [10 · Security](../10-security/overview.en.md)
 - [The observability track](../../../observability/overview.en.md)
 - [Resilience](../06-resilience/overview.en.md)
 

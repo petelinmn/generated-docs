@@ -109,6 +109,6 @@ Pyramid, contracts, safe release.
 
 <details><summary>Solution</summary>
 
-Shift the weight into the pyramid: unit and component tests on every service. At the seams introduce consumer-driven contract tests with provider verification in its build and a "can I deploy" check. Keep a few end-to-end tests for the main scenarios, creating data inside the test. Add synthetic checks and a canary release with fast rollback (12 · Deployment and releases) and monitoring ([09 · Observability](../09-observability/overview.en.md)).
+Shift the weight into the pyramid: unit and component tests on every service. At the seams introduce consumer-driven contract tests with provider verification in its build and a "can I deploy" check. Keep a few end-to-end tests for the main scenarios, creating data inside the test. Add synthetic checks and a canary release with fast rollback ([12 · Deployment and releases](../12-deployment/overview.en.md)) and monitoring ([09 · Observability](../09-observability/overview.en.md)).
 
 </details>

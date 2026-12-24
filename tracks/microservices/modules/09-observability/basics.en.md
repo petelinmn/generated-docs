@@ -185,6 +185,42 @@ Mixing them up is dangerous: if liveness checks an external database, when it fa
 
 An **SLI** (service level indicator) is a measured quality indicator (share of successful requests, p99). An **SLO** (objective) is the target for it, for example "99.9 % of requests succeed over 30 days". The allowed error share (0.1 %) is called the **error budget**. While the budget is not exhausted the team ships new things; when it is exhausted, it stabilises.
 
+## A scenario: "checkout is slow"
+
+Support reports: customers complain that checkout sometimes takes several seconds. How to find the cause in a system of a gateway, orders, stock and payment? Let us go through the order of actions: it is the same for most such investigations.
+
+### Step 1. Metrics: where and how much
+
+Open the gateway metrics panel: request rate, error share, duration percentiles ([09 · Observability](../09-observability/overview.en.md), the advanced level describes the RED method). We see that p50 is normal while p99 has grown from a fraction of a second to several seconds. So the problem affects a small share of requests, and that is exactly why "on average all is fine".
+
+### Step 2. Tracing: which call
+
+From the metrics or logs we take the identifier of one slow request and find its trace. The span tree shows that most of the time went into the `payment.charge` call, the other spans are short. The question has narrowed from "the whole system" to "the payment service".
+
+### Step 3. Logs: what exactly happened
+
+By the same identifier (correlation id) we gather the log records of all services. In the payment log we see repeated attempts to call the external payment provider: the first attempt ended in a timeout, the second succeeded. The cause is found: the provider is temporarily slow, and the retry adds the timeout to the latency.
+
+### Step 4. The solution and its check
+
+Options: lower the timeout and add a circuit breaker ([06 · Resilience](../06-resilience/overview.en.md)), switch to asynchronous payment confirmation ([07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)), agree with the provider. Having chosen a solution, we check the effect on the same metrics: p99 must return to normal.
+
+### What it would be without observability
+
+Without a correlation id the logs would have to be matched by time by hand, knowing that server clocks diverge. Without percentiles the problem would not be noticed at all until complaints piled up. Without tracing it would be unclear which of the four services is to blame. Each signal answers its own question, and the investigation goes from general to particular: metrics → traces → logs.
+
+### What to set up in advance
+
+- Correlation id generation at the gateway and passing it into every call, including broker messages.
+- Structured logs with the fields `service`, `trace_id`, `level`.
+- Rate, error and duration metrics for every service.
+- Liveness and readiness checks that differ in meaning.
+- At least one SLO target for the main scenario ("checkout succeeds in 99.9 % of cases").
+
+### What not to overdo
+
+Collecting everything is expensive: storing logs and traces costs money and creates noise. Start with the minimum that answers "what broke and where", and add detail where an investigation hit a lack of data. Metric labels with an unbounded number of values (user identifiers) are not used at all: they overload the store.
+
 ## When to use
 
 | Situation | What is needed |
@@ -236,12 +272,12 @@ Tooling and the stack are in the [observability track](../../../observability/ov
 - A trace is a tree of spans; the slow call is visible.
 - Liveness and readiness differ; quality targets are set by SLOs.
 
-**Next:** how to protect such a system — authentication, authorisation and trust between services — is in module 10 · Security.
+**Next:** how to protect such a system — authentication, authorisation and trust between services — is in module [10 · Security](../10-security/overview.en.md).
 
 ## Related materials
 
 - [Previous module: event-driven architecture](../08-event-driven/overview.en.md)
-- Next module: 10 · Security
+- Next module: [10 · Security](../10-security/overview.en.md)
 - [The observability track](../../../observability/overview.en.md)
 - [Resilience](../06-resilience/overview.en.md)
 

@@ -86,7 +86,7 @@ updated: 2026-12-23
 ## Связанные материалы
 
 - [Предыдущий модуль: версионирование и эволюция контрактов](../15-versioning-and-evolution/overview.ru.md)
-- Следующий модуль: 17 · Антипаттерны
+- Следующий модуль: [17 · Антипаттерны](../17-antipatterns/overview.ru.md)
 - [Декомпозиция](../02-decomposition/overview.ru.md)
 - [Миграция](../13-migration/overview.ru.md)
 - [Архитектурные стили в system design](../../../system-design/modules/11-architecture-styles/overview.ru.md)

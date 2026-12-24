@@ -48,7 +48,7 @@ They are usually combined: the service identity (mTLS) plus the user context (a 
 
 ## mTLS and service identity
 
-Each service gets a certificate (often issued by the platform or a service mesh, 14 · Sidecar and service mesh) with a short life and automatic rotation. The receiver checks that the client is exactly the service allowed to call.
+Each service gets a certificate (often issued by the platform or a service mesh, [14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)) with a short life and automatic rotation. The receiver checks that the client is exactly the service allowed to call.
 
 ## Secrets and rotation
 
@@ -87,7 +87,7 @@ A vault issues short-lived secrets (for example dynamic database credentials). T
 ## Related materials
 
 - [Previous module: observability](../09-observability/overview.en.md)
-- Next module: 11 · Testing
+- Next module: [11 · Testing](../11-testing/overview.en.md)
 - [Identity and access](../../../identity/overview.en.md)
 - [Application security](../../../application-security/overview.en.md)
 - [Infrastructure security](../../../infrastructure-security/overview.en.md)

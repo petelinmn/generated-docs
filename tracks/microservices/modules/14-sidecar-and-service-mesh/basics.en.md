@@ -181,6 +181,50 @@ Output:
 - Every instance gets its own proxy: 200 pods of 50 MB give about 9.8 GB of extra memory.
 - Complexity is added on top: one more layer to configure, upgrade and debug.
 
+## A scenario: a single policy for twenty services
+
+The shop has grown to twenty services in three languages. The security team requires: all traffic between services is encrypted, failed calls are retried at most three times, and every service exposes metrics in a single format. Let us see how this looks without a mesh and with one.
+
+### Without a mesh
+
+Each team plugs in the library of its language. In three languages there are three different libraries with different settings. The requirement "at most three retries" turns into twenty places with settings, and half of the teams skip the update. Half a year later it turns out that in one service retries are disabled altogether, and in another there are ten attempts, and on a payment failure it causes a storm ([06 · Resilience](../06-resilience/overview.en.md)). To enable encryption, all services must be built and released.
+
+### With a mesh
+
+A proxy runs beside every service, and the control plane stores the policy: "mTLS is mandatory", "at most three retries for idempotent calls", "metrics are on". A policy change is one change in the control plane that reaches all proxies without rebuilding services. Observability is uniform: all proxies expose metrics the same way ([09 · Observability](../09-observability/overview.en.md)).
+
+### What stays with services
+
+A mesh does not know the business. It will not understand whether it is safe to repeat a charge request: the service knows that ([03 · Service communication](../03-communication/overview.en.md)). It will not replace the authorisation "a customer reads only their own orders" ([10 · Security](../10-security/overview.en.md)). It will not pass the trace context from an incoming request to an outgoing one. So idempotency, authorisation and context passing remain in services.
+
+### How to choose between a library and a mesh
+
+| Question | Leans to a library | Leans to a mesh |
+|---|---|---|
+| number of services | a few | dozens and more |
+| number of languages | one or two | many |
+| a platform team | none | exists |
+| latency requirements | very strict | moderate |
+| frequency of policy change | rare | frequent |
+
+### What to consider when adopting
+
+- Measure latency and memory before and after on a real service, not by advertised figures.
+- Enable the mesh gradually: first one service or namespace, then the rest.
+- Plan for control plane failure: proxies must keep working with the last configuration.
+- Prepare a proxy upgrade procedure: it requires restarting pods.
+- Prepare diagnostics: the error can be in the application, the proxy, a policy or a certificate.
+
+### A typical sequence
+
+1. Enable metric collection through the proxy (low risk, high value).
+2. Enable mTLS in "permissive" mode (accepts both encrypted and plain traffic).
+3. Switch to "strict" mode when all services are under the mesh.
+4. Add routing, retry and timeout policies.
+5. Use weight-based routing for canary releases ([12 · Deployment and releases](../12-deployment/overview.en.md)).
+
+Such a ladder lowers the risk: each step can be stopped and reverted.
+
 ## When to use
 
 | Situation | Approach |
@@ -233,12 +277,12 @@ The edge gateway is [05 · Gateway and service discovery](../05-gateway-and-disc
 - The price: latency on hops, memory, operational complexity.
 - A mesh is justified with many services and languages.
 
-**Next:** how to evolve APIs and events without breaking consumers is in module 15 · Versioning and contract evolution.
+**Next:** how to evolve APIs and events without breaking consumers is in module [15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md).
 
 ## Related materials
 
 - [Previous module: migrating from a monolith](../13-migration/overview.en.md)
-- Next module: 15 · Versioning and contract evolution
+- Next module: [15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)
 - [Resilience](../06-resilience/overview.en.md)
 - [Security](../10-security/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)

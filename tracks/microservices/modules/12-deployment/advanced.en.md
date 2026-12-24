@@ -86,7 +86,7 @@ Release flags are removed after full enablement: otherwise conditional code accu
 ## Related materials
 
 - [Previous module: testing](../11-testing/overview.en.md)
-- Next module: 13 · Migration from a monolith
+- Next module: [13 · Migration from a monolith](../13-migration/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)
 - [Docker](../../../docker/overview.en.md)
 - [CI/CD](../../../cicd/overview.en.md)

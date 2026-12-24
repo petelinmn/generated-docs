@@ -87,7 +87,7 @@ Contract tests ([11 · Testing](../11-testing/overview.en.md)) record which fiel
 ## Related materials
 
 - [Previous module: sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)
-- Next module: 16 · Organization and ownership
+- Next module: [16 · Organization and ownership](../16-organization/overview.en.md)
 - [Testing: contract tests](../11-testing/overview.en.md)
 - [Event-driven architecture](../08-event-driven/overview.en.md)
 - [Deployment](../12-deployment/overview.en.md)

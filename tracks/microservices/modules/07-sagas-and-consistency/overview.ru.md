@@ -101,7 +101,7 @@ final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
 ## Связанные материалы
 
 - [Предыдущий модуль: устойчивость](../06-resilience/overview.ru.md)
-- Следующий модуль: 08 · Событийная архитектура
+- Следующий модуль: [08 · Событийная архитектура](../08-event-driven/overview.ru.md)
 - [Распределённые транзакции в system design](../../../system-design/modules/10-distributed-transactions/overview.ru.md)
 - [Распределённые транзакции (теория)](../../../distributed-systems/modules/10-distributed-transactions/overview.ru.md)
 - [Kafka](../../../kafka/overview.ru.md), [RabbitMQ](../../../rabbitmq/overview.ru.md)

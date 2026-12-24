@@ -86,7 +86,7 @@ Teams are allowed to propose changes to other teams' services through pull reque
 ## Related materials
 
 - [Previous module: versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)
-- Next module: 17 · Anti-patterns
+- Next module: [17 · Anti-patterns](../17-antipatterns/overview.en.md)
 - [Decomposition](../02-decomposition/overview.en.md)
 - [Migration](../13-migration/overview.en.md)
 - [Architecture styles in system design](../../../system-design/modules/11-architecture-styles/overview.en.md)

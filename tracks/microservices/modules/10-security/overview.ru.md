@@ -99,7 +99,7 @@ print(gateway(forged_body + "." + t.split(".")[1]))
 ## Связанные материалы
 
 - [Предыдущий модуль: наблюдаемость](../09-observability/overview.ru.md)
-- Следующий модуль: 11 · Тестирование
+- Следующий модуль: [11 · Тестирование](../11-testing/overview.ru.md)
 - [Идентификация и доступ](../../../identity/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
 - [Безопасность инфраструктуры](../../../infrastructure-security/overview.ru.md)

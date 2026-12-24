@@ -152,7 +152,7 @@ No: if the database write fails, the event has already gone out and reports some
 ## Related materials
 
 - [Previous module: resilience](../06-resilience/overview.en.md)
-- Next module: 08 · Event-driven architecture
+- Next module: [08 · Event-driven architecture](../08-event-driven/overview.en.md)
 - [Distributed transactions in system design](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Distributed transactions (theory)](../../../distributed-systems/modules/10-distributed-transactions/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md), [RabbitMQ](../../../rabbitmq/overview.en.md)

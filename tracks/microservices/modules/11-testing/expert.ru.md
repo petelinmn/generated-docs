@@ -149,7 +149,7 @@ Stub возвращает заготовленные ответы; mock пров
 ## Связанные материалы
 
 - [Предыдущий модуль: безопасность](../10-security/overview.ru.md)
-- Следующий модуль: 12 · Развёртывание и релизы
+- Следующий модуль: [12 · Развёртывание и релизы](../12-deployment/overview.ru.md)
 - [Software design: тестирование](../../../software-design/overview.ru.md)
 - [Наблюдаемость](../09-observability/overview.ru.md)
 

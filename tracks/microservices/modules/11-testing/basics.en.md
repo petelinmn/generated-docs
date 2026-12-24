@@ -161,6 +161,43 @@ v2: ["missing field 'name'"]
 | integration | work with a real database, broker | seconds |
 | end-to-end | a scenario through the whole system | minutes |
 
+## A scenario: renaming a field in the customers service
+
+The customers team decided to rename the field `name` to `full_name`. Let us see what happens with different testing strategies.
+
+### End-to-end tests only
+
+To notice the breakage the whole environment must be brought up: customers, orders, payment, the gateway. The end-to-end checkout test will fail, but after twenty minutes and with the message "500 error at the gateway". To understand that the renamed field is to blame the developer walks through the logs of several services. Moreover the environment is shared: while someone else rolls out their version, the test fails for a foreign reason. Teams stop trusting red.
+
+### Stubs without contracts
+
+The orders team uses a customer stub written half a year ago. Its tests are green. The customers team releases the change, and their tests are green too. The breakage shows up only in production: orders read `name`, which no longer exists. This is the worst case: the error is found by users.
+
+### Contract tests
+
+The orders team published a contract: "I need `id` and `name`". In the customers service build the contract check fails minutes after the commit with the message "missing field name". The developer immediately sees whom the change affects and chooses the safe path: add `full_name` beside the old field, wait until orders move over, and only then remove `name` ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)). The whole cycle is inside one build, with no shared environment.
+
+### How to distribute effort
+
+| Level | What we check | Approximate share |
+|---|---|---|
+| unit | calculation logic, rules | the majority |
+| component | a service as a whole with neighbours replaced | a noticeable part |
+| contract | every seam between services | one set per seam |
+| end-to-end | 2–5 main scenarios | very few |
+
+### What to check in a contract
+
+A contract describes what the consumer actually uses: fields, their types, response codes, not the provider's whole schema. The narrower the contract, the more freely the provider changes the rest. If the consumer needs only `name`, adding ten new fields does not violate the contract.
+
+### Tests and data
+
+A test creates the data it needs itself and cleans up after. A shared "test database with data" turns tests into a chain of dependencies: one test changes a record, another fails. For assembling data, helpers are used that create a "default" customer and allow overriding the needed fields.
+
+### Why end-to-end tests are still needed
+
+Contracts check message shapes, but not that the system as a whole performs a business scenario: gateway configuration, permissions, the order of saga steps. A few end-to-end tests of the main paths (place an order, pay, cancel) remain as insurance. They are kept few and stable, and when one fails the first check is whether the test is to blame.
+
 ## When to use
 
 | Situation | Approach |
@@ -210,12 +247,12 @@ Comparison of approaches:
 - A contract describes what the consumer needs; the provider changes the rest freely.
 - Component tests check a service as a whole with neighbours replaced.
 
-**Next:** how to release verified services safely is in module 12 · Deployment and releases.
+**Next:** how to release verified services safely is in module [12 · Deployment and releases](../12-deployment/overview.en.md).
 
 ## Related materials
 
 - [Previous module: security](../10-security/overview.en.md)
-- Next module: 12 · Deployment and releases
+- Next module: [12 · Deployment and releases](../12-deployment/overview.en.md)
 - [Software design: testing](../../../software-design/overview.en.md)
 - [Observability](../09-observability/overview.en.md)
 

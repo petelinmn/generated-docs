@@ -38,7 +38,7 @@ The closer a double is to reality (a fake verified by a contract), the lower the
 
 ## Contracts: HTTP and messages
 
-Contracts exist for synchronous calls (request and response) and for messages (the shape of an event). An event consumer records the fields it needs; the provider publishes an event verified against the contract. For event schemas, schema registries with compatibility checks are used (15 · Versioning and contract evolution).
+Contracts exist for synchronous calls (request and response) and for messages (the shape of an event). An event consumer records the fields it needs; the provider publishes an event verified against the contract. For event schemas, schema registries with compatibility checks are used ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)).
 
 ## Test data
 
@@ -46,7 +46,7 @@ Every test creates the data it needs and cleans up. A shared environment with "l
 
 ## Testing in production
 
-Pre-release tests do not cover everything. Complement them with: **synthetic checks** (periodic scenarios on the live system), a **canary release** (the new version on a small share of traffic, 12 · Deployment and releases), **feature flags** and monitoring ([09 · Observability](../09-observability/overview.en.md)). The goal is to notice and roll back quickly.
+Pre-release tests do not cover everything. Complement them with: **synthetic checks** (periodic scenarios on the live system), a **canary release** (the new version on a small share of traffic, [12 · Deployment and releases](../12-deployment/overview.en.md)), **feature flags** and monitoring ([09 · Observability](../09-observability/overview.en.md)). The goal is to notice and roll back quickly.
 
 ## When to use
 
@@ -81,7 +81,7 @@ Pre-release tests do not cover everything. Complement them with: **synthetic che
 ## Related materials
 
 - [Previous module: security](../10-security/overview.en.md)
-- Next module: 12 · Deployment and releases
+- Next module: [12 · Deployment and releases](../12-deployment/overview.en.md)
 - [Software design: testing](../../../software-design/overview.en.md)
 - [Observability](../09-observability/overview.en.md)
 

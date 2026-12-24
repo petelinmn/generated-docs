@@ -149,7 +149,7 @@ updated: 2026-12-23
 ## Связанные материалы
 
 - [Предыдущий модуль: организация и закон Конвея](../16-organization/overview.ru.md)
-- Следующий модуль: 18 · Много регионов и стоимость
+- Следующий модуль: [18 · Много регионов и стоимость](../18-multi-region-and-cost/overview.ru.md)
 - [Что такое микросервисы](../01-what-are-microservices/overview.ru.md)
 - [Декомпозиция](../02-decomposition/overview.ru.md)
 - [Данные](../04-data-management/overview.ru.md)

@@ -173,6 +173,45 @@ If an incompatible change is necessary, a new version is released: in the path (
 
 The order for retiring something old: 1) **announce** it deprecated (documentation, a response header); 2) **measure** usage; 3) contact consumers; 4) **remove** it at zero usage or by a deadline announced in advance.
 
+## A scenario: adding a currency to the payment event
+
+The `OrderPaid` event is published by the payment service and read by three consumers: stock, mailing and analytics. The requirement: add the payment currency. Let us look at how to carry out the change without breaking consumers.
+
+### What makes a change compatible
+
+The new field `currency` is added as **optional** with a default value (for example the shop's main currency). Old consumers do not know the field and ignore it: a tolerant reader. New consumers read the field and, when it is missing (in earlier recorded events), use the default. The change is compatible in both directions.
+
+### What would be incompatible
+
+If `currency` were made required, events already in storage do not conform to it, and old producers stop passing the schema registry check. If `amount` were also renamed to `amount_minor` "for clarity", all three consumers would break at once.
+
+### A step-by-step plan
+
+1. A new version with an optional `currency` is registered in the schema registry. The compatibility check passes.
+2. The payment service starts filling the field. Consumers do not change.
+3. Analytics is updated and starts using `currency`. The other consumers are not affected.
+4. When consumers are ready, the field can be made required in a new event version (if really needed), after making sure all producers fill it.
+
+### If the change is truly incompatible
+
+For example the meaning of the amount must change: from roubles to kopecks. The schema will not notice (the type stays a number). The safe path is a new field `amount_minor` beside the old `amount`, documented deprecation of the old one, measuring who still reads it, and removal at zero usage. An alternative is a new event `OrderPaidV2` and migrating consumers one by one.
+
+### How not to forget the consumers
+
+Consumers you do not know are the main risk. Three practices help:
+
+- **Consumer contract tests** ([11 · Testing](../11-testing/overview.en.md)): the provider sees who reads what.
+- **Usage metrics** of versions and fields: it is visible who still reads the deprecated one.
+- **A service catalogue** with owners ([16 · Organization and ownership](../16-organization/overview.en.md)): there is someone to warn.
+
+### Deadlines and communication
+
+Deprecation is a process with dates: announced, a deadline given, reminded, measured, removed. Without a deadline the deprecated lives forever, and supporting two formats becomes a permanent cost. The deadline depends on consumers: for internal services weeks are enough, for external clients months are needed.
+
+### What to remember
+
+A safe change is an addition. A dangerous one is removal, renaming, a change of type and meaning. Everything dangerous goes through the parallel existence of old and new and is removed only by data on actual usage.
+
 ## When to use
 
 | Situation | Approach |
@@ -222,12 +261,12 @@ Comparison of approaches:
 - A schema registry checks event compatibility before publication.
 - An API version is a last resort; deprecation follows a procedure.
 
-**Next:** how teams and responsibility for services are organised is in module 16 · Organization and ownership.
+**Next:** how teams and responsibility for services are organised is in module [16 · Organization and ownership](../16-organization/overview.en.md).
 
 ## Related materials
 
 - [Previous module: sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)
-- Next module: 16 · Organization and ownership
+- Next module: [16 · Organization and ownership](../16-organization/overview.en.md)
 - [Testing: contract tests](../11-testing/overview.en.md)
 - [Event-driven architecture](../08-event-driven/overview.en.md)
 - [Deployment](../12-deployment/overview.en.md)

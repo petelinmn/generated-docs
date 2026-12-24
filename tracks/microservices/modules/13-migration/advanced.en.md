@@ -84,7 +84,7 @@ For complicated places an interceptor is sometimes placed inside the monolith in
 ## Related materials
 
 - [Previous module: deployment](../12-deployment/overview.en.md)
-- Next module: 14 · Sidecar and service mesh
+- Next module: [14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)
 - [Decomposition](../02-decomposition/overview.en.md)
 - [Data](../04-data-management/overview.en.md)
 - [Architecture styles in system design](../../../system-design/modules/11-architecture-styles/overview.en.md)
