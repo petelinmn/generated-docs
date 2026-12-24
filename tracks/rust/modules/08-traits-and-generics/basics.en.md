@@ -9,7 +9,7 @@ part: 2
 tags: [rust, traits, generics, polymorphism, monomorphization]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 08 · Traits and generics: basics
@@ -18,7 +18,27 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Traits and generics.
+## What this module is about
+
+The structs and enums from [module 03](../03-structs-enums-and-patterns/basics.en.md) describe data while a function often has to work with any type that can do the needed thing. In [module 04](../04-collections-and-strings/basics.en.md) `Vec<T>` was already generic. The module shows traits (common behavior), generic functions and types, bounds and `derive`. By the end of the module the reader can:
+
+- declare a trait with a default implementation and implement it for types;
+- write generic functions and structs with bounds `T: Trait`;
+- choose the way to write bounds: `impl Trait`, `where`;
+- derive standard traits through `#[derive]` and tell static from dynamic dispatch.
+
+## The model: a contract and interchangeable performers
+
+A **trait** is a contract: a set of methods a type must provide. An analogy: a job description; whoever fulfills it can take the position. The implementation is written separately: `impl Shape for Square`. A **generic** is a function or type with a type parameter (`fn largest<T>`); a **bound** is a condition on the parameter: `T: PartialOrd` means "only types that can be compared". The compiler checks bounds inside the generic function and not at the call. Generic code is generated for each type separately (**monomorphization**) and runs without overhead. When types are not known in advance a **trait object** `dyn Trait` is used: the call goes through a table.
+
+```mermaid
+flowchart LR
+  T["trait Shape: area()"]
+  T --> S["impl Shape for Square"]
+  T --> C["impl Shape for Circle"]
+  G["fn total&lt;T: Shape&gt;"] -->|"static: one copy per type"| T
+  D["Vec&lt;Box&lt;dyn Shape&gt;&gt;"] -->|"dynamic: vtable"| T
+```
 
 ## Traits
 
@@ -198,6 +218,108 @@ Version {
 ```
 
 The derived ordering compares fields in declaration order.
+
+## A scenario: static and dynamic dispatch
+
+One trait can be used in two ways. A generic function `T: Shape` works with one type per call and is faster. A trait object `Box<dyn Shape>` lets different types lie in one vector but calls a method through a table.
+
+```rust
+use std::fmt::Display;
+
+trait Shape {
+    fn area(&self) -> f64;
+}
+
+struct Square(f64);
+struct Circle(f64);
+
+impl Shape for Square {
+    fn area(&self) -> f64 { self.0 * self.0 }
+}
+impl Shape for Circle {
+    fn area(&self) -> f64 { std::f64::consts::PI * self.0 * self.0 }
+}
+
+// Static dispatch: the compiler generates a copy of `total_static` per type.
+fn total_static<T: Shape>(items: &[T]) -> f64 {
+    items.iter().map(|s| s.area()).sum()
+}
+
+// Dynamic dispatch: one function, a call through a vtable.
+fn total_dyn(items: &[Box<dyn Shape>]) -> f64 {
+    items.iter().map(|s| s.area()).sum()
+}
+
+fn label(x: impl Display) -> String {
+    format!("[{x}]")
+}
+
+fn main() {
+    println!("{:.2}", total_static(&[Square(1.0), Square(2.0)]));
+    // total_static(&[Square(1.0), Circle(1.0)]) would not compile: one T per call
+
+    let mixed: Vec<Box<dyn Shape>> = vec![Box::new(Square(2.0)), Box::new(Circle(1.0))];
+    println!("{:.2}", total_dyn(&mixed));
+
+    println!("{} {}", label(7), label("seven"));
+    println!(
+        "{} {}",
+        size_of::<&dyn Shape>(),
+        size_of::<&Square>()
+    );
+}
+```
+
+```text
+5.00
+7.14
+[7] [seven]
+16 8
+```
+
+### Walkthrough
+
+- `total_static<T: Shape>` is compiled separately for each type (monomorphization): the call is inlined and fast but one call serves one type `T` so a mixed array `[Square, Circle]` does not compile.
+- `Vec<Box<dyn Shape>>` holds values of different types behind pointers. The `area` call goes through a virtual method table (vtable): slightly slower but the types are chosen at run time. The area is `4.00 + 3.14 = 7.14`.
+- A reference to a trait object `&dyn Shape` is a "fat" pointer of two words: the address of the value and the address of the table (16 bytes) while an ordinary reference `&Square` is 8 (the output `16 8`).
+- `impl Display` in a parameter is a short form of a generic: both a number and a string fit.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| common behavior of different types | a trait | copying methods |
+| a function works with any suitable type | a generic `T: Trait` or `impl Trait` | `dyn Trait` (slower) |
+| different types in one collection | `Vec<Box<dyn Trait>>` | an enum if the set of types is closed |
+| a closed set of variants is known | an `enum` ([module 03](../03-structs-enums-and-patterns/basics.en.md)) | trait objects |
+| comparison, printing, copying, a default value | `#[derive(...)]` | a manual implementation (if no special behavior is needed) |
+
+Comparison with analogues: Rust traits are similar to interfaces in [C#](../../../csharp/modules/05-interfaces-structs-records/overview.en.md) and [Go](../../../golang/modules/04-interfaces/basics.en.md) but are implemented explicitly (`impl Trait for Type`), can have default implementations and are also used as generic bounds. Rust generics are monomorphized like C++ templates and not erased as in Java. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Why does `total_static(&[Square(1.0), Circle(1.0)])` not compile while `total_dyn` with `Vec<Box<dyn Shape>>` works?
+2. What do `size_of::<&dyn Shape>()` and `size_of::<&Square>()` print on a 64-bit platform?
+3. What does the compiler report for `fn largest<T>(a: T, b: T) -> T { if a > b { a } else { b } }`?
+
+<details>
+<summary>Answers</summary>
+
+1. `total_static` has one type parameter `T` per call and the array holds two different types; `Vec<Box<dyn Shape>>` holds pointers to values of any types that implement `Shape` and the method is chosen at run time.
+2. `16` and `8`: a reference to a trait object holds two pointers (to the data and to the vtable) and an ordinary reference holds one.
+3. The error `E0369: binary operation > cannot be applied to type T` with a suggestion to restrict the parameter `T: PartialOrd`: without a bound the compiler does not know the values can be compared.
+
+</details>
+
+## Summary
+
+- A trait is a set of methods that a type implements explicitly; default methods remove repetition.
+- Generics accept bounds (`T: PartialOrd`); a missing bound is found by the compiler inside the function and not at the call.
+- Bounds are written in angle brackets, in `where` or as `impl Trait` (in a parameter a shortcut of a generic and in a return value "some type with the trait").
+- `#[derive(Debug, Clone, PartialEq, PartialOrd, Default, ...)]` generates standard implementations; field order determines comparison.
+- Generics are monomorphized (fast but one type per call) and `dyn Trait` calls through a vtable and allows different types in one collection.
+
+**Next:** how the compiler understands how long references live in generic code — lifetimes — in [module 09](../09-lifetimes/basics.en.md).
 
 ## Related materials
 
