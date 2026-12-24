@@ -9,7 +9,7 @@ part: 3
 tags: [rust, performance, memory-layout, profiling, allocations]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 19 · Performance and memory: basics
@@ -18,7 +18,27 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Build profiles and allocations.
+## What this module is about
+
+Rust is often chosen for speed but speed does not come by itself: it depends on the build mode and the number of memory accesses. In [module 04](../04-collections-and-strings/basics.en.md) a vector and a string already grew dynamically and in [module 11](../11-smart-pointers/basics.en.md) values lay on the heap. By the end of the module the reader can:
+
+- tell the `dev` and `release` profiles apart and know how they differ besides speed;
+- count memory allocations and reduce them: `with_capacity`, buffer reuse, borrowing instead of cloning;
+- measure code correctly: `release`, `black_box`;
+- manage the capacity of a vector.
+
+## The model: two cost items
+
+A program has two main cost items: **processor work** and **memory accesses**. The first depends on the build profile: `dev` compiles quickly but optimizes almost nothing and includes overflow checks; `release` compiles slowly and optimizes. The second depends on the number of heap **allocations**: each allocation is an allocator call and growing a vector by doubling gives a series of reallocations. An analogy: moving house. If the number of boxes (the capacity) is known in advance one truck is enough; otherwise things have to be reloaded several times. The main rule of optimization: measure first, then change.
+
+```mermaid
+flowchart LR
+  P["program"] --> B{"build profile"}
+  B -->|"dev"| D["fast compile, slow code, overflow panics"]
+  B -->|"release"| R["slow compile, fast code, overflow wraps"]
+  P --> A["allocations"]
+  A --> C["with_capacity / reuse / borrow"]
+```
 
 ## dev and release
 
@@ -261,6 +281,97 @@ after clear: len 0 capacity 10000
 after shrink: capacity 0
 [1, 2, 3] [] 0
 ```
+
+## A scenario: measuring in dev and release
+
+Two implementations of a sum of a million numbers: an index loop and an iterator. A measurement in the `dev` profile is misleading: there are no optimizations and the bounds checks and iterator abstractions show at full price. So measure only in `--release`. Absolute values depend on the machine; the ratios between lines matter.
+
+```rust
+use std::hint::black_box;
+use std::time::Instant;
+
+fn sum_loop(values: &[u64]) -> u64 {
+    let mut total = 0;
+    for i in 0..values.len() {
+        total += values[i];
+    }
+    total
+}
+
+fn sum_iter(values: &[u64]) -> u64 {
+    values.iter().sum()
+}
+
+fn time(label: &str, work: impl Fn() -> u64) {
+    let start = Instant::now();
+    let mut result = 0;
+    for _ in 0..20 {
+        result = black_box(work());
+    }
+    // Only the ratio between lines matters: absolute times depend on the machine.
+    println!("{label}: result {result}, {:?}", start.elapsed());
+}
+
+fn main() {
+    let values: Vec<u64> = (0..1_000_000).collect();
+    time("index loop", || sum_loop(black_box(&values)));
+    time("iterator  ", || sum_iter(black_box(&values)));
+}
+```
+
+```console
+$ cargo run -q
+index loop: result 499999500000, 164.1544ms
+iterator  : result 499999500000, 84.4928ms
+$ cargo run -q --release
+index loop: result 499999500000, 17.146ms
+iterator  : result 499999500000, 16.4422ms
+```
+
+### Walkthrough
+
+- The results (`result`) are the same in all runs: optimization does not change the meaning of the program.
+- In `dev` the time is several times larger than in `release` (here about 10 and 5 times); the speed of solutions cannot be compared in `dev`.
+- `black_box` keeps the compiler from replacing the work with a ready answer: without it the computation could vanish in `release` and the measurement would show zero.
+- For serious measurements repetition and statistics (the `criterion` library) and a profiler are used; a single `Instant` is good for an order of magnitude.
+
+## When to use what
+
+| Situation | What to do |
+|---|---|
+| estimate speed | only `cargo run --release`, with `black_box` |
+| the number of elements is known | `Vec::with_capacity(n)` |
+| strings are built in a loop | `write!` into one buffer instead of `format!` at every step |
+| a buffer is needed on every iteration | create it once and call `clear()` |
+| data is needed only for reading | borrow `&str`/`&[T]` instead of `clone()` |
+| code is slow and the cause is unknown | a profiler and not guesses |
+
+Comparison with analogues: Similar materials: [C# performance](../../../csharp/modules/19-performance/overview.en.md), [Go profiling](../../../golang/modules/17-performance-and-profiling/overview.en.md), [Python](../../../python/modules/18-performance/overview.en.md). Rust has no garbage collector so the price of memory is visible in code as explicit allocations and clones and not as pauses. The price is that one has to choose between a clone, a borrow and shared ownership. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Why does a thousand `push` calls into `Vec::new()` give 9 allocations while `with_capacity(1000)` gives one?
+2. What changes in the scenario if `black_box` is removed and the build is `--release`?
+3. How does `buffer.clear()` differ from creating a new `String` on every iteration?
+
+<details>
+<summary>Answers</summary>
+
+1. The vector grows by doubling (4, 8, 16, … 1024 elements): each growth allocates new memory and moves the data; `with_capacity(1000)` allocates the needed amount at once.
+2. The compiler may see that the result is known in advance or unused and remove the computation: the measurement shows almost zero and says nothing about the code.
+3. `clear()` resets the length but keeps the allocated memory; a new `String` calls the allocator every time (100 allocations against 1 in the example).
+
+</details>
+
+## Summary
+
+- `dev` and `release` differ in speed and overflow behavior; measuring is meaningful only in `release`.
+- Growth of a vector by doubling gives a series of allocations; `with_capacity` and `collect` reduce them to one.
+- A clone of every string costs an allocation: borrowing and `write!` into one buffer avoid them.
+- Buffer reuse (`clear()`) keeps the capacity; `shrink_to_fit` frees the excess.
+- Measure first (`black_box`, repetitions, a profiler) and optimize after.
+
+**Next:** how to put everything learned into idiomatic and maintainable code — in [module 20](../20-design-and-idioms/basics.en.md).
 
 ## Related materials
 
