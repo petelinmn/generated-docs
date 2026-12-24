@@ -9,7 +9,7 @@ part: 2
 tags: [testing,pytest,fixtures,parametrize,mocking,unit-testing]
 versions: "Python 3.12+ (examples: 3.15), pytest 9.2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Testing with pytest: basics
@@ -18,7 +18,37 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Builds on [04 · Modules and packages](../04-modules-and-packages/basics.en.md) and [06 · Exceptions](../06-exceptions-and-context-managers/basics.en.md). The examples were run on Python 3.15.2 and pytest 9.2.0; the run time in the output is replaced with `…s`. Installation: `uv add --dev pytest`.
+**Prerequisites:** [04 · Modules and packages](../04-modules-and-packages/basics.en.md), [06 · Exceptions and context managers](../06-exceptions-and-context-managers/basics.en.md) · **Time:** ~2.5 h
+
+## What this module is about
+
+The shop of the previous modules can already count orders, reserve stock and recalculate prices. Every change risks breaking what worked: the discount was fixed — the total shifted; stock was changed — reservation stopped working. Checking all functionality by hand after each edit is slow and unreliable. An automated test is a small program that calls code and compares the result with the expected one; a test suite is run with one command in seconds.
+
+By the end of the module the reader can:
+
+- write tests in pytest and read a failure report;
+- check exceptions and approximate numbers;
+- prepare data through fixtures and temporary files (`tmp_path`);
+- multiply tests through `parametrize` and replace dependencies.
+
+## How a test works
+
+An analogy: a test is a control sample at a factory. The sample has a known correct result; after every change of equipment it is run through the machine and compared. A discrepancy is a signal that something in the machine was broken, on the same day rather than a month later.
+
+Every test follows the scheme "prepare — act — check" (arrange — act — assert):
+
+```mermaid
+flowchart LR
+    A["Arrange: create an order, fill stock"] --> B["Act: call the code under test"]
+    B --> C["Assert: result == expected"]
+```
+
+Definitions:
+
+- **Test** — a `test_*` function in which `assert` checks an expectation; if the condition is false, the test fails.
+- **Fixture** — a function preparing data or an environment for a test.
+- **Fake (mock)** — a simplified replacement for a real dependency (network, time) that makes a test fast and repeatable.
+
 
 ## A first test
 
@@ -343,6 +373,214 @@ With the `src` layout the package is installed into the environment (`uv sync`),
 | `uv run pytest -v` / `-q` | verbose / quiet |
 | `uv run pytest -x` | stop at the first failure |
 
+## A scenario: tests for an order and stock
+
+The shop code (`shop.py`):
+
+```python
+from dataclasses import dataclass, field
+
+
+class OutOfStock(Exception):
+    pass
+
+
+@dataclass
+class Order:
+    items: list[tuple[str, float, int]] = field(default_factory=list)
+    discount_pct: float = 0.0
+
+    def add(self, name: str, price: float, qty: int = 1) -> None:
+        if qty < 1:
+            raise ValueError("qty must be >= 1")
+        self.items.append((name, price, qty))
+
+    def total(self) -> float:
+        raw = sum(p * q for _, p, q in self.items)
+        return round(raw * (1 - self.discount_pct / 100), 2)
+
+
+def reserve(stock: dict[str, int], name: str, qty: int) -> None:
+    if stock.get(name, 0) < qty:
+        raise OutOfStock(name)
+    stock[name] -= qty
+
+
+def price_in(currency: str, amount: float, get_rate) -> float:
+    return round(amount * get_rate(currency), 2)
+```
+
+The tests (`test_shop.py`):
+
+```python
+import pytest
+from shop import Order, OutOfStock, price_in, reserve
+
+
+@pytest.fixture
+def order():
+    o = Order()
+    o.add("mouse", 12.5, 2)
+    o.add("cable", 3.0)
+    return o
+
+
+def test_total_without_discount(order):
+    assert order.total() == 28.0
+
+
+def test_total_with_discount(order):
+    order.discount_pct = 10
+    assert order.total() == 25.2
+
+
+@pytest.mark.parametrize("qty", [0, -1])
+def test_add_rejects_bad_qty(qty):
+    with pytest.raises(ValueError, match="qty"):
+        Order().add("pen", 1.0, qty)
+
+
+def test_reserve_reduces_stock():
+    stock = {"mouse": 5}
+    reserve(stock, "mouse", 2)
+    assert stock == {"mouse": 3}
+
+
+def test_reserve_out_of_stock():
+    stock = {"mouse": 1}
+    with pytest.raises(OutOfStock):
+        reserve(stock, "mouse", 2)
+    assert stock == {"mouse": 1}
+
+
+def test_price_in_uses_rate():
+    fake_rate = lambda currency: {"USD": 1.1}[currency]
+    assert price_in("USD", 100.0, fake_rate) == 110.0
+
+
+def test_price_in_calls_rate_provider():
+    calls = []
+
+    def fake(currency):
+        calls.append(currency)
+        return 2.0
+
+    assert price_in("EUR", 10.0, fake) == 20.0
+    assert calls == ["EUR"]
+```
+
+```console
+$ pytest -v
+test_shop.py::test_total_without_discount PASSED
+test_shop.py::test_total_with_discount PASSED
+test_shop.py::test_add_rejects_bad_qty[0] PASSED
+test_shop.py::test_add_rejects_bad_qty[-1] PASSED
+test_shop.py::test_reserve_reduces_stock PASSED
+test_shop.py::test_reserve_out_of_stock PASSED
+test_shop.py::test_price_in_uses_rate PASSED
+test_shop.py::test_price_in_calls_rate_provider PASSED
+============================== 8 passed in 0.15s ==============================
+```
+
+### Walkthrough
+
+- The `order` fixture is created anew for each test that requests it as a parameter. Tests do not affect each other: a discount changed in one is not visible in another.
+- `parametrize` turns one test into two with identifiers `[0]` and `[-1]`: the output shows which variant failed.
+- `pytest.raises(ValueError, match="qty")` checks both the exception type and the message text (a regular expression).
+- In `test_reserve_out_of_stock` the **immutability** of stock is also checked after the error — the test protects not only against the absence of an error but also against side effects.
+- `price_in` accepts a function for getting the rate: instead of going to the network the test passes a fake. Thanks to this the test is fast, independent of the internet and always gives the same result. The technique is called dependency injection: code receives a dependency as a parameter and so can be tested. The list `calls` allows checking not only the result but also how the dependency was called.
+- Test names describe behaviour (`test_reserve_out_of_stock`), so a failure report makes clear at once what broke.
+
+## Checking side effects: output, logs, environment variables
+
+Not every function returns a value: some print, some write to a log, some read settings from the environment. pytest has built-in fixtures for such cases.
+
+```python
+import logging
+import os
+
+
+def greet(name):
+    print(f"hello, {name}")
+    logging.getLogger("shop").warning("greeted %s", name)
+
+
+def config_dir():
+    return os.environ.get("SHOP_DIR", "/default")
+
+
+def test_prints(capsys):
+    greet("ann")
+    out = capsys.readouterr().out
+    assert out == "hello, ann\n"
+
+
+def test_logs(caplog):
+    with caplog.at_level(logging.WARNING, logger="shop"):
+        greet("bob")
+    assert "greeted bob" in caplog.text
+
+
+def test_env(monkeypatch):
+    monkeypatch.setenv("SHOP_DIR", "/tmp/x")
+    assert config_dir() == "/tmp/x"
+
+
+def test_env_restored():
+    assert config_dir() == "/default"
+```
+
+```console
+$ pytest -q
+....                                                                     [100%]
+4 passed in 0.05s
+```
+
+- `capsys` intercepts everything the test printed; `readouterr()` returns what was accumulated in `.out` and `.err`.
+- `caplog` collects logging records to check that the needed warning was written.
+- `monkeypatch` temporarily changes an environment variable, an object's attribute or a dictionary and **automatically restores** the previous value after the test: so `test_env_restored` sees the original data. `os.environ` must not be changed directly in a test: the change would stay and affect neighbours.
+
+## What and how much to test
+
+There should be as many tests as needed so that at least one fails on a breakage, but not so many that any harmless change breaks dozens. Practical landmarks:
+
+1. For each function — a typical case, boundary values (zero, empty, maximum) and erroneous inputs.
+2. Check behaviour, not construction: a test `total() == 28.0` survives a rewrite of the implementation, while a test that checks which internal methods were called breaks on every refactoring.
+3. One test — one reason to fail. A test with ten `assert`s hides which of them is more important.
+4. A test found failing when fixing a bug is the best: first write a test reproducing the bug, then fix the code, and the error will not return unnoticed.
+5. Tests must be fast and independent of run order, time and network: then they are run on every change.
+
+## When to use what
+
+| Task | Tool | Why |
+|---|---|---|
+| one test with several inputs | `@pytest.mark.parametrize` | do not copy code |
+| shared data for several tests | `@pytest.fixture` | preparation in one place |
+| check an exception | `pytest.raises` | the test fails if there is no error |
+| floating-point numbers | `pytest.approx` | comparison with tolerance |
+| temporary files | `tmp_path` | an isolated directory |
+| an external service, time, randomness | replacing the dependency | the test is fast and repeatable |
+| check logic without an interpreter at hand | a debugging `print` | temporary, not as a test |
+
+Comparison with other languages: pytest uses a plain `assert` and functions, whereas xUnit in C# relies on classes and `Assert.Equal` methods; `parametrize` corresponds to `[Theory]` with `[InlineData]` ([C#: testing](../../../csharp/modules/16-testing-unit/overview.en.md)). Python's built-in `unittest` is similar to xUnit but requires more boilerplate.
+
+## Try it yourself
+
+1. In `test_total_with_discount` replace the expected `25.2` with `25.3` and run the test. How to read the report?
+2. Add a test that a 100 % discount gives a total of `0.0`.
+3. How to check that `price_in` is called exactly once?
+4. What happens to the `order` fixture if it is made `scope="module"` and one test changes `discount_pct`?
+
+<details>
+<summary>Answers</summary>
+
+1. The report shows the `>` line with the failed `assert`, then `E AssertionError: assert 25.2 == 25.3` and `where 25.2 = total()`: the actual value on the left, the expected on the right, below the call that produced it. For floating-point numbers tests use `pytest.approx`.
+2. `order.discount_pct = 100; assert order.total() == 0.0`.
+3. In the fake function count calls (like the list `calls`) and check `len(calls) == 1`.
+4. The fixture is created once for the whole module, and changing `discount_pct` in one test affects later ones — tests lose independence. Shared fixtures must be immutable.
+
+</details>
+
 ## Common mistakes
 
 - A file or function is not named by the pattern (`check_add`) — pytest does not find it.
@@ -350,6 +588,16 @@ With the `src` layout the package is installed into the environment (`uv sync`),
 - `assert` with a tuple: `assert (x, "msg")` is always true — the right form is `assert x, "msg"`.
 - Comparing `float`s with `==`.
 - A test checks the implementation (calls of internal methods), not the behaviour.
+
+## Summary
+
+- A test is a `test_*` function with `assert`; the scheme is "prepare — act — check".
+- pytest finds tests by name and, on failure, shows the expected and actual values.
+- Fixtures prepare data, `parametrize` multiplies a test, `pytest.raises` checks exceptions, `tmp_path` gives a temporary directory.
+- Dependencies (network, time) are passed as a parameter so they can be replaced in tests.
+- Behaviour is tested, not construction; one test — one reason to fail.
+
+**Next:** basic techniques allow checking functions and classes, but real applications need complex scenarios: random input data, asynchronous code, integration with a database. [Module 13](../13-testing-advanced/overview.en.md) covers advanced testing; after it [module 14](../14-asyncio/overview.en.md) starts work with the asynchronous code that such tests verify.
 
 ## Related materials
 
