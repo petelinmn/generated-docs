@@ -9,7 +9,7 @@ part: 2
 tags: [redis, cluster, sharding, hash-slots, hash-tags, moved, crossslot]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Redis Cluster: basics
@@ -20,7 +20,31 @@ updated: 2026-12-09
 
 **Prerequisites:** [09 · Replication and Sentinel](../09-replication-and-sentinel/overview.en.md) · **Time:** ~2 h
 
-All outputs were obtained on Redis 8.12.2 (`redis:8`): six nodes (three masters and three replicas) in a separate Docker network; the addresses in your outputs will differ.
+Addresses in the outputs will differ for the reader: six nodes (three masters and three replicas) run as containers in a separate Docker network.
+
+## What this module is about
+
+The replication from [module 09](../09-replication-and-sentinel/basics.en.md) stores a full copy of the data on every node, so the volume and the write rate are limited by one server. Redis Cluster splits data among several masters. The module explains how keys are distributed over slots, how a client finds the right node and what limitations appear. By the end of the module the reader can:
+
+- compute the slot of a key with `CLUSTER KEYSLOT` and say whose it is;
+- read `CLUSTER INFO` and `CLUSTER NODES`;
+- understand the `MOVED` and `CROSSSLOT` replies;
+- group keys with hash tags and describe the behavior of the cluster on a node failure.
+
+## The model: a card catalog of 16384 drawers
+
+**Sharding** is splitting data between servers where each stores its own part. In Redis Cluster the key space is divided into **16384 slots**; the slot of a key is `CRC16(key) mod 16384`. An analogy: a library with 16384 catalog drawers distributed among three librarians; to find a card one computes the drawer number from the title and goes to whoever holds it. Each master owns a range of slots and has replicas from [module 09](../09-replication-and-sentinel/basics.en.md). Nodes exchange state over the **cluster bus** on a separate port.
+
+```mermaid
+flowchart LR
+  C[client] -->|"foo -> slot 12182"| M3
+  subgraph cluster
+    M1[master 1: slots 0-5460] --- R1[replica]
+    M2[master 2: slots 5461-10922] --- R2[replica]
+    M3[master 3: slots 10923-16383] --- R3[replica]
+  end
+  C -.->|"wrong node: MOVED 12182 host:port"| M1
+```
 
 ## Why this matters
 
@@ -179,6 +203,33 @@ So every master should have at least one replica, preferably on another host.
 | Many multi-key operations, one database | replication + Sentinel |
 | Splitting into shards in the application without Cluster | client-side sharding (harder, no automatic failover) |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| data or writes do not fit in one node | Cluster | replicas and Sentinel |
+| data fits in one node, fault tolerance is needed | replicas + Sentinel | Cluster (extra limitations) |
+| many operations at once over unrelated keys | one node | Cluster (`CROSSSLOT`) |
+| several databases (`SELECT`) are needed | one node | Cluster (database 0 only) |
+| related keys must change together | a shared hash tag `{user:1}` | keys without a tag |
+
+Comparison with analogues: Sharding in [MongoDB](../../../mongodb/overview.en.md) and [Kafka](../../../kafka/overview.en.md) (partitions) solves the same task; Redis distribution is rigid (slots by hash) and the client itself goes to the right node. Sharding in the application is simpler in design but moving data falls on the developer. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What is the slot of the key `foo` and which of three masters with an equal split owns it?
+2. Run `MSET order:1 x order:2 y` in a cluster. What happens and how to fix it?
+3. Are the slots of `user:1` and `{user:1}.name` the same? What does it give?
+
+<details>
+<summary>Answers</summary>
+
+1. Slot 12182 (the calculation `CRC16(foo) mod 16384`, confirmed by `CLUSTER KEYSLOT foo`). With an equal split (0–5460, 5461–10922, 10923–16383) it belongs to the third master; the same answer is given by `MOVED 12182 10.77.0.23:6379`.
+2. The key slots differ (14374 and 2117) so the reply is `CROSSSLOT Keys in request don't hash to the same slot`. The fix: a shared hash tag such as `{order}:1` and `{order}:2`, or two separate commands.
+3. Yes, both slots are 10778: only the part inside the curly braces is hashed. So keys with one tag can be changed by one command, transaction or script.
+
+</details>
+
 ## Common beginner mistakes
 
 - ❌ A cluster of two masters or without replicas → ✅ at least three masters and a replica for each.
@@ -187,6 +238,16 @@ So every master should have at least one replica, preferably on another host.
 - ❌ `SELECT 1` and working with several databases → ✅ one database, prefixes in keys.
 - ❌ A client without cluster support → ✅ a cluster client or `-c` in `redis-cli`.
 - ❌ Assuming `KEYS *` or `DBSIZE` sees the whole cluster → ✅ they work on one node.
+
+## Summary
+
+- Cluster divides the key space into 16384 slots; a key slot is `CRC16(key) mod 16384` and slots belong to masters.
+- A node does not proxy a foreign slot: it replies `MOVED` with an address and the client remembers the slot map.
+- Multi-key commands, transactions and scripts work only for keys of one slot; hash tags `{tag}` group keys.
+- Only database `0` is available; `KEYS` and `DBSIZE` see one node.
+- A master failure is healed by promoting a replica; losing a whole shard stops the cluster (`CLUSTERDOWN`) by default.
+
+**Next:** data structures for approximate counting, geodata and bitmaps — in [module 11](../11-probabilistic-and-special-types/basics.en.md).
 
 ## Related materials
 
