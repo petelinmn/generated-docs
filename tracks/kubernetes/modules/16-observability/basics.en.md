@@ -27,6 +27,17 @@ All examples were run in kind (Kubernetes 1.37.0, three nodes), namespace `learn
 - `multi` — two containers: `app` writes `app line N` to stdout once a second, `side` writes `side-log` to stderr once every two seconds;
 - `crash` — the container prints `boot-<time>` and exits with code 1.
 
+## What this module is about
+
+In [module 04](../04-pods/basics.en.md) Pods started and crashed, and the cause had to be guessed from the status. To work confidently with a cluster one must be able to answer the question "what is happening inside". The module introduces three sources of information about state: container logs, Kubernetes events and metrics.
+
+By the end of the module the reader can:
+
+- read logs of a Pod, of several Pods by labels and of a crashed container;
+- find the causes of a failure in events and in `describe`;
+- act in order when diagnosing: status, events, logs;
+- know where logs live on a node and what happens to them after a Pod is deleted.
+
 ## Why it matters
 
 You cannot "open and look at" an application in a cluster. Three questions come up all the time: what it writes, what is happening to it (restarts, image pull errors) and how it feels over time. `kubectl` is enough for the first two; the third needs metrics (see [advanced theory](advanced.en.md)).
@@ -155,6 +166,103 @@ $ kubectl get --raw /api/v1/nodes/learn-worker/proxy/configz   # kubeletconfig f
 
 After a pod is deleted, its files are removed from the node: log history needs external storage (see [advanced theory](advanced.en.md#log-collection-with-a-node-daemon)).
 
+## A scenario: the orders service does not start
+
+The deployment of the `orders` service ends with an error: it needs the variable `DB_URL`, which is missing from the manifest. The application writes a startup message to stdout and, if the variable is missing, a fatal error to stderr and exits with code 1 (`orders.yaml`):
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: orders}}
+  template:
+    metadata: {labels: {app: orders}}
+    spec:
+      containers:
+        - name: api
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              echo "orders: starting"
+              if [ -z "$DB_URL" ]; then echo "orders: fatal: DB_URL is not set" >&2; exit 1; fi
+              echo "orders: connected to $DB_URL"
+              sleep 3600
+```
+
+Diagnosis goes top to bottom: status, details, events, then logs. After the fix `kubectl set env` is run, which changes the Pod template and starts a rollout:
+
+```text
+$ kubectl -n learn-16 apply -f orders.yaml
+$ kubectl -n learn-16 get pods                # after ~20 s
+NAME                     READY   STATUS   RESTARTS      AGE
+orders-c6fb59459-jvhc5   0/1     Error    2 (19s ago)   21s
+$ kubectl -n learn-16 describe pod -l app=orders | grep -A4 "Last State"
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+$ kubectl -n learn-16 get events --field-selector type=Warning -o custom-columns=REASON:.reason,COUNT:.count,OBJECT:.involvedObject.kind
+REASON    COUNT   OBJECT
+BackOff   5       Pod
+$ kubectl -n learn-16 logs orders-c6fb59459-jvhc5
+orders: starting
+orders: fatal: DB_URL is not set
+$ kubectl -n learn-16 logs orders-c6fb59459-jvhc5 --previous
+unable to retrieve container logs for containerd://0d42279b…
+$ kubectl -n learn-16 set env deploy/orders DB_URL=postgres://db:5432/shop
+deployment.apps/orders env updated
+$ kubectl -n learn-16 rollout status deploy/orders
+deployment "orders" successfully rolled out
+$ kubectl -n learn-16 get pods
+NAME                     READY   STATUS    RESTARTS   AGE
+orders-c6fb59459-56xdn   0/1     Error     2          29s
+orders-d78548b4c-thcnn   1/1     Running   0          2s
+$ kubectl -n learn-16 logs orders-d78548b4c-thcnn
+orders: starting
+orders: connected to postgres://db:5432/shop
+```
+
+### Walkthrough
+
+- The `Error` status with a growing `RESTARTS` and `Exit Code: 1` in `describe` says the container exits by itself and is not killed (for example `OOMKilled`, [module 11](../11-probes-and-resources/basics.en.md)). Exit code 1 is a generic sign of an application error; it does not tell the cause.
+- Events show `BackOff` for the Pod: the kubelet increases pauses between restarts. The event confirms the restart loop but is silent on the cause, because the cause is inside the application.
+- The cause is named by the logs: `DB_URL is not set`. A plain `kubectl logs` returned the output of the last attempt, both lines: `orders: starting` from stdout and `fatal` from stderr, because `logs` shows both streams.
+- The `--previous` flag returned the error `unable to retrieve container logs` in this run although `RESTARTS` was 2 and more. So on a failure a plain `logs` is tried first, and `--previous` is a fallback to repeat after a few seconds. The section on `--previous` below describes the case when it worked.
+- After `set env` a new ReplicaSet (`orders-d78548b4c`) was created, and its Pod became `Running` without restarts, while the old Pod stayed in `Error` until the rollout deleted it ([module 05](../05-deployments/basics.en.md)). The new Pod's logs confirm the fix: `connected to postgres://db:5432/shop`.
+- The order "status → events → logs" saves time: the status narrows the hypotheses, events show the cluster's decisions (scheduling, image pull, restarts), and logs show the application's own decisions.
+
+## When to use what
+
+| Question | Source | Command |
+|---|---|---|
+| what state an object is in | status | `kubectl get`, `describe` |
+| why a Pod does not start or restarts | events | `kubectl get events`, `describe` |
+| what the application is doing | logs | `kubectl logs`, `-l`, `--since` |
+| how many resources are consumed | metrics | `kubectl top` ([module 15](../15-autoscaling/basics.en.md)) |
+| what happened yesterday, on a deleted Pod | centralised logs | Loki, Elasticsearch, a cloud service |
+| trends and alerts | Prometheus and Alertmanager | ([the observability track](../../../observability/overview.en.md)) |
+
+Comparison: on an ordinary server logs are written to files or to `journald` and persist until deleted ([Linux](../../../linux/overview.en.md)). In Kubernetes a Pod's logs live on the node with the container and disappear after its deletion, so for "after the fact" investigations logs are collected into a separate system.
+
+## Try it yourself
+
+1. Fix `DB_URL`, but deliberately skip `set env` and delete the Pod. Will the outcome change and why?
+2. Run `kubectl logs deploy/orders` with two Pods. Which Pod is chosen and what does the command report?
+3. How to get only Warning events?
+
+<details>
+<summary>Answers</summary>
+
+1. No: the Deployment will recreate the Pod from the same template where `DB_URL` is absent, and the loop continues. The template must be fixed.
+2. The command chooses one of the Pods and prints `Found 2 pods, using pod/<name>`; for the logs of all Pods the selector `-l app=orders` is used.
+3. `kubectl get events --field-selector type=Warning`.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Forgetting `-c` in a multi-container pod and not noticing `Defaulted container` → ✅ name the container or use `--all-containers`.
@@ -162,6 +270,16 @@ After a pod is deleted, its files are removed from the node: log history needs e
 - ❌ Looking for the cause of a failure only in logs → ✅ start with `kubectl describe pod` and events.
 - ❌ Relying on events as an archive → ✅ they are short-lived.
 - ❌ Writing logs to files inside the container → ✅ to stdout/stderr.
+
+## Summary
+
+- Diagnosis goes in order: status (`get`), details and events (`describe`, `get events`), logs (`logs`).
+- `kubectl logs` reads stdout and stderr; for several Pods there are `-l`, `--prefix`, `--since`, for several containers `-c` or `--all-containers`.
+- Events explain the cluster's decisions, logs the application's decisions.
+- A Pod's logs disappear with it: history needs centralised collection.
+- `--previous` helps to see the previous attempt but does not always work; a plain `logs` is tried first.
+
+**Next:** the cluster can now be observed, and the next question is how to protect it. [Module 17](../17-security/basics.en.md) introduces Pod security policies, NetworkPolicy and container restrictions.
 
 ## Related materials
 

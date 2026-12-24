@@ -27,6 +27,17 @@ updated: 2026-11-23
 - `multi` — два контейнера: `app` пишет в stdout строки `app line N` раз в секунду, `side` — в stderr строку `side-log` раз в две секунды;
 - `crash` — контейнер печатает `boot-<время>` и завершается с кодом 1.
 
+## О чём этот модуль
+
+В [модуле 04](../04-pods/basics.ru.md) Pod'ы запускались и падали, а причину приходилось угадывать по статусу. Чтобы работать с кластером уверенно, нужно уметь ответить на вопрос «что происходит внутри». Модуль вводит три источника сведений о состоянии: логи контейнеров, события Kubernetes и метрики.
+
+К концу модуля читатель умеет:
+
+- читать логи Pod'а, нескольких Pod'ов по меткам и упавшего контейнера;
+- находить причины сбоя в событиях и в `describe`;
+- действовать по порядку при диагностике: статус, события, логи;
+- знать, где логи лежат на узле и что с ними происходит после удаления Pod'а.
+
 ## Зачем это нужно
 
 Приложение в кластере нельзя «открыть и посмотреть». Три вопроса возникают постоянно: что оно пишет, что с ним происходит (перезапуски, ошибки загрузки образа) и как оно себя чувствует во времени. Для первых двух хватает `kubectl`; для третьего нужны метрики (см. [продвинутую теорию](advanced.ru.md)).
@@ -155,6 +166,103 @@ $ kubectl get --raw /api/v1/nodes/learn-worker/proxy/configz   # поля kubele
 
 После удаления пода его файлы удаляются с ноды: история логов нужна во внешнем хранилище (см. [продвинутую теорию](advanced.ru.md#сбор-логов-демоном-на-ноде)).
 
+## Сценарий: сервис заказов не стартует
+
+Деплой сервиса `orders` завершается ошибкой: ему нужна переменная `DB_URL`, которой нет в манифесте. Приложение пишет в stdout сообщение о старте, а при отсутствии переменной — фатальную ошибку в stderr и завершается с кодом 1 (`orders.yaml`):
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: orders}}
+  template:
+    metadata: {labels: {app: orders}}
+    spec:
+      containers:
+        - name: api
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              echo "orders: starting"
+              if [ -z "$DB_URL" ]; then echo "orders: fatal: DB_URL is not set" >&2; exit 1; fi
+              echo "orders: connected to $DB_URL"
+              sleep 3600
+```
+
+Диагностика идёт сверху вниз: статус, подробности, события, затем логи. После исправления выполняется `kubectl set env`, который меняет шаблон Pod'а и запускает перекат:
+
+```text
+$ kubectl -n learn-16 apply -f orders.yaml
+$ kubectl -n learn-16 get pods                # after ~20 s
+NAME                     READY   STATUS   RESTARTS      AGE
+orders-c6fb59459-jvhc5   0/1     Error    2 (19s ago)   21s
+$ kubectl -n learn-16 describe pod -l app=orders | grep -A4 "Last State"
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+$ kubectl -n learn-16 get events --field-selector type=Warning -o custom-columns=REASON:.reason,COUNT:.count,OBJECT:.involvedObject.kind
+REASON    COUNT   OBJECT
+BackOff   5       Pod
+$ kubectl -n learn-16 logs orders-c6fb59459-jvhc5
+orders: starting
+orders: fatal: DB_URL is not set
+$ kubectl -n learn-16 logs orders-c6fb59459-jvhc5 --previous
+unable to retrieve container logs for containerd://0d42279b…
+$ kubectl -n learn-16 set env deploy/orders DB_URL=postgres://db:5432/shop
+deployment.apps/orders env updated
+$ kubectl -n learn-16 rollout status deploy/orders
+deployment "orders" successfully rolled out
+$ kubectl -n learn-16 get pods
+NAME                     READY   STATUS    RESTARTS   AGE
+orders-c6fb59459-56xdn   0/1     Error     2          29s
+orders-d78548b4c-thcnn   1/1     Running   0          2s
+$ kubectl -n learn-16 logs orders-d78548b4c-thcnn
+orders: starting
+orders: connected to postgres://db:5432/shop
+```
+
+### Разбор
+
+- Статус `Error` с растущим `RESTARTS` и `Exit Code: 1` в `describe` говорит, что контейнер завершается сам, а не убит (например, `OOMKilled`, [модуль 11](../11-probes-and-resources/basics.ru.md)). Код выхода 1 — общий признак ошибки приложения; причину он не сообщает.
+- События показывают `BackOff` для Pod'а: kubelet увеличивает паузы между перезапусками. Событие подтверждает цикл перезапусков, но о причине молчит, потому что причина внутри приложения.
+- Причину называют логи: `DB_URL is not set`. Обычный `kubectl logs` вернул вывод последней попытки, обе строки: `orders: starting` из stdout и `fatal` из stderr, так как `logs` показывает оба потока.
+- Флаг `--previous` в этом прогоне вернул ошибку `unable to retrieve container logs`, хотя `RESTARTS` был 2 и больше. Поэтому при сбое сначала пробуют обычный `logs`, а `--previous` берут как запасной вариант и повторяют через несколько секунд. Раздел о `--previous` ниже описывает случай, когда он сработал.
+- После `set env` создан новый ReplicaSet (`orders-d78548b4c`), и его Pod стал `Running` без перезапусков, а старый Pod остался в `Error`, пока перекат не удалил его ([модуль 05](../05-deployments/basics.ru.md)). Логи нового Pod'а подтверждают исправление: `connected to postgres://db:5432/shop`.
+- Порядок «статус → события → логи» экономит время: статус сужает круг гипотез, события показывают решения кластера (планирование, пулл образа, перезапуски), а логи — решения самого приложения.
+
+## Когда что использовать
+
+| Вопрос | Источник | Команда |
+|---|---|---|
+| в каком состоянии объект | статус | `kubectl get`, `describe` |
+| почему Pod не запускается или перезапускается | события | `kubectl get events`, `describe` |
+| что делает приложение | логи | `kubectl logs`, `-l`, `--since` |
+| сколько ресурсов потребляется | метрики | `kubectl top` ([модуль 15](../15-autoscaling/basics.ru.md)) |
+| что было вчера, на удалённом Pod'е | централизованные логи | Loki, Elasticsearch, облачный сервис |
+| тренды и оповещения | Prometheus и Alertmanager | ([трек наблюдаемости](../../../observability/overview.ru.md)) |
+
+Сравнение: на обычном сервере журналы пишутся в файлы или в `journald`, и они сохраняются, пока их не удалят ([Linux](../../../linux/overview.ru.md)). В Kubernetes логи Pod'а живут на узле вместе с контейнером и исчезают после его удаления, поэтому для расследований «после факта» журналы собирают в отдельную систему.
+
+## Попробуйте сами
+
+1. Исправьте `DB_URL`, но намеренно пропустите `set env` и удалите Pod. Изменится ли исход и почему?
+2. Выполните `kubectl logs deploy/orders` при двух Pod'ах. Какой Pod выбран и что сообщает команда?
+3. Как получить только события типа Warning?
+
+<details>
+<summary>Ответы</summary>
+
+1. Нет: Deployment пересоздаст Pod по тому же шаблону, где `DB_URL` нет, и цикл продолжится. Исправлять нужно шаблон.
+2. Команда выбирает один из Pod'ов и пишет `Found 2 pods, using pod/<имя>`; для логов всех Pod'ов используют селектор `-l app=orders`.
+3. `kubectl get events --field-selector type=Warning`.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Забыть `-c` в поде с несколькими контейнерами и не заметить `Defaulted container` → ✅ явно указывать контейнер или `--all-containers`.
@@ -162,6 +270,16 @@ $ kubectl get --raw /api/v1/nodes/learn-worker/proxy/configz   # поля kubele
 - ❌ Искать причину сбоя только в логах → ✅ сначала `kubectl describe pod` и события.
 - ❌ Рассчитывать на события как на архив → ✅ они недолговечны.
 - ❌ Писать логи в файлы внутри контейнера → ✅ в stdout/stderr.
+
+## Итоги
+
+- Диагностику ведут по порядку: статус (`get`), подробности и события (`describe`, `get events`), логи (`logs`).
+- `kubectl logs` читает stdout и stderr; для нескольких Pod'ов служат `-l`, `--prefix`, `--since`, для нескольких контейнеров — `-c` или `--all-containers`.
+- События объясняют решения кластера, логи — решения приложения.
+- Логи Pod'а исчезают вместе с ним: для истории нужен централизованный сбор.
+- `--previous` помогает увидеть предыдущую попытку, но срабатывает не всегда; сначала пробуют обычный `logs`.
+
+**Дальше:** теперь за кластером можно наблюдать, и следующий вопрос — как его защитить. [Модуль 17](../17-security/basics.ru.md) вводит политики безопасности Pod'ов, NetworkPolicy и ограничения контейнеров.
 
 ## Связанные материалы
 
