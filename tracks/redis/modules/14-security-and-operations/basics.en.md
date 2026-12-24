@@ -9,7 +9,7 @@ part: 3
 tags: [redis, security, acl, authentication, permissions]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Security and operations: basics
@@ -20,7 +20,31 @@ updated: 2026-12-09
 
 **Prerequisites:** [01 · Redis basics](../01-redis-basics/overview.en.md) · **Time:** ~2 h
 
-All outputs were obtained on Redis 8.12.2 (`redis:8`) and redis-py 8.2.0. The examples change permissions in a learning container; do not repeat them on someone else's server.
+The examples change permissions in a learning container; do not repeat them on someone else's server.
+
+## What this module is about
+
+The server from the previous modules accepts any command from anyone who connected to it, which is fine for a learning machine but not for a network. The module shows how to restrict the permissions of Redis users and investigate denials. By the end of the module the reader can:
+
+- read the security state of a fresh server (`ACL WHOAMI`, `ACL LIST`);
+- create a user with permissions for commands, keys and channels with `ACL SETUSER`;
+- distinguish a denial by command from a denial by key;
+- check permissions without executing (`ACL DRYRUN`) and read the `ACL LOG`.
+
+## The model: a pass with a list of doors
+
+An **ACL** (Access Control List) is a set of rules: for each **user** (a name and a password) the **commands**, **keys** and **channels** they may use are listed. An analogy: a building pass that lists floors and offices: "may read and write in the offices `app:*`, may not enter the server room". A fresh server has one user `default` with no password and all permissions: the default rules assume a trusted network. The check runs on every command: first whether there is a right to the command and then to each key and channel.
+
+```mermaid
+flowchart LR
+  C[client] -->|"AUTH app s3cret"| A{user known?}
+  A -->|"no: WRONGPASS"| X[reject]
+  A -->|yes| P{command allowed?}
+  P -->|"no: NOPERM command"| X
+  P -->|yes| K{keys and channels allowed?}
+  K -->|"no: NOPERM key"| X
+  K -->|yes| R[execute]
+```
 
 ## Why this matters
 
@@ -175,6 +199,33 @@ The `default` user cannot be deleted, but it can be changed: give it a password 
 | Generate a strong password | `ACL GENPASS` |
 | Channel encryption | TLS (see the [advanced level](advanced.en.md#tls)) |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| the application works only with its own keys | an ACL user with `~app:*` and without `-@dangerous` | the `default` user for everyone |
+| an administrator needs full access | a separate user with `+@all` and a strong password | a shared password |
+| check whether permissions suffice without executing a command | `ACL DRYRUN` | a test on production data |
+| find out who was denied and why | `ACL LOG` | guessing from application logs |
+| the server is reachable from the internet | a closed network, `bind`, TLS and ACL | an open port 6379 |
+
+Comparison with analogues: Permissions in [PostgreSQL](../../../postgresql/modules/13-security/overview.en.md) are set on tables, rows and columns through `GRANT` and roles; Redis ACLs are simpler: commands (by category), key patterns and channel patterns. For an application with a separate authentication service — [identity](../../../identity/overview.en.md). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Create a user `reader` with the rules `on >pw ~* +@read` and check `ACL DRYRUN reader SET k v`. What does Redis answer?
+2. Run `AUTH reader wrong`. What does Redis answer and can the reply tell whether the user exists?
+3. Run `ACL DELUSER default`. What happens?
+
+<details>
+<summary>Answers</summary>
+
+1. `User reader has no permissions to run the 'set' command`: the category `@read` does not include a write command (`GET k` gives `OK`).
+2. `WRONGPASS invalid username-password pair or user is disabled.`: the message is the same for a wrong password, a nonexistent user and a disabled user so names cannot be enumerated from it.
+3. The error `The 'default' user cannot be removed`: the `default` user can be changed (given a password, disabled) but not deleted.
+
+</details>
+
 ## Common beginner mistakes
 
 - ❌ Leaving `default` without a password on a server reachable from the network → ✅ close the network and create users.
@@ -182,6 +233,16 @@ The `default` user cannot be deleted, but it can be changed: give it a password 
 - ❌ Inventing passwords by hand → ✅ `ACL GENPASS`.
 - ❌ Disabling `default` without checking another administrator → ✅ check the login first.
 - ❌ Treating ACL as protection from the external network → ✅ it is the second layer after network isolation.
+
+## Summary
+
+- A fresh Redis lets anyone in: the `default` user has no password and all permissions.
+- `ACL SETUSER name on >password ~keys &channels +@category -@category` sets permissions for commands, keys and channels.
+- A denial is by command or by key; the error texts differ.
+- `ACL DRYRUN` checks permissions without executing and `ACL LOG` keeps the latest denials with a reason.
+- The `default` user cannot be deleted but can be protected with a password or disabled; the network is closed anyway.
+
+**Next:** how Redis is built inside — encodings, hash tables, the event loop and memory — in [module 15](../15-internals/basics.en.md).
 
 ## Related materials
 
