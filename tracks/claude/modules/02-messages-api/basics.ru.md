@@ -9,7 +9,7 @@ part: 1
 tags: [claude, messages-api, system-prompt, stop-reason, max-tokens, api-errors, anthropic-sdk]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Messages API: основы
@@ -23,6 +23,17 @@ updated: 2026-11-24
 ## Как проверялся код
 
 Ключа API при подготовке материала не было, поэтому код запускался против **локального мок-сервера**: он принимает запросы SDK `anthropic` 2.13.0, сохраняет тело и заголовки и возвращает заранее заданные ответы. Так проверено то, что делает ваш код и SDK: форма запроса, разбор ответа, исключения, повторы, потоковые события. Тексты ответов в выводе (`Paris.` и т. п.) условные: ответы реальных моделей не проверялись.
+
+## О чём этот модуль
+
+Любая интеграция с Claude начинается с вызова Messages API. Он не хранит историю: клиент каждый раз отправляет модель, лимит `max_tokens`, системную инструкцию и все предыдущие сообщения, а в ответ получает список блоков разных типов. Модуль разбирает запрос и ответ, заголовки и версию API, системную инструкцию, диалог и чтение блоков; сквозной сценарий на Python моделирует хранение истории, рост числа входных токенов и безопасное чтение ответа с блоками `thinking`, `text` и `tool_use`. Опирается на [модуль 01](../01-models/basics.ru.md): идентификатор модели и окно контекста определяют, что можно отправить.
+
+К концу модуля читатель умеет:
+
+- составить минимальный запрос и объяснить каждое обязательное поле;
+- вести диалог, храня историю на стороне клиента;
+- читать ответ по типам блоков, а не по `content[0]`;
+- понимать, почему стоимость запроса растёт с историей.
 
 ## Зачем это нужно
 
@@ -191,6 +202,129 @@ SDK **автоматически повторяет** временные сбо�
 - ❌ Система инструкций в сообщении пользователя → ✅ параметр `system`.
 - ❌ Передавать `temperature`/`top_p`/`top_k` в новом коде → ✅ при версии API `2026-10-21` они дают 400 (подробнее в [продвинутой теории](advanced.ru.md)).
 - ❌ Разбирать текст исключения → ✅ типизированные классы SDK и `status_code`.
+
+## Аналогия: переписка с консультантом без памяти
+
+Консультант каждый день приходит на работу, ничего не помня о вчерашнем. Чтобы продолжить разговор, вы кладёте на стол папку с перепиской и прибавляете новое письмо. Чем толще папка, тем дольше он её читает и тем дороже это стоит. Ответ приходит не одной строкой, а набором листов: заметки для себя, текст для вас, заявка на справку у коллеги — читать их нужно по меткам.
+
+```mermaid
+sequenceDiagram
+  participant C as client (holds history)
+  participant A as Messages API (stateless)
+  C->>A: model, max_tokens, system, messages 1..n
+  A-->>C: message: content blocks, stop_reason, usage
+  C->>C: append assistant reply and the next user message
+  C->>A: model, max_tokens, system, messages 1..n+2
+```
+
+## Сценарий: история диалога и чтение блоков
+
+Класс `Conversation` хранит историю и собирает тело запроса; функция `input_tokens` приблизительно считает входные токены (по одному на слово — настоящий подсчёт выполняет API). Функция `reply_text` читает только блоки типа `text`. Правило чередования ролей в `add` — собственное правило сценария, а не утверждение об API (см. отметку «Проверить» ниже в модуле). Сетевых вызовов нет. Скрипт `conv.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import json
+
+def tokens(text: str) -> int:
+    """Rough stand-in for a tokenizer: one token per word (real counts come from the API)."""
+    return len(text.split())
+
+class Conversation:
+    """The API is stateless: the client keeps the history and resends all of it every time."""
+    def __init__(self, system=None):
+        self.system, self.messages = system, []
+
+    def add(self, role, content):
+        if role not in ("user", "assistant"):
+            raise ValueError(f"bad role: {role}")
+        if self.messages and self.messages[-1]["role"] == role:
+            raise ValueError("this client keeps roles alternating (its own rule)")
+        self.messages.append({"role": role, "content": content})
+
+    def request(self, model="claude-sonnet-5-5", max_tokens=1024):
+        body = {"model": model, "max_tokens": max_tokens, "messages": self.messages}
+        if self.system:
+            body["system"] = self.system
+        return body
+
+def input_tokens(body):
+    sys_t = tokens(body.get("system", ""))
+    return sys_t + sum(tokens(m["content"]) if isinstance(m["content"], str)
+                       else sum(tokens(b.get("text", "")) for b in m["content"]) for m in body["messages"])
+
+def reply_text(message):
+    """Read the content blocks by type; never assume content[0] is text."""
+    return " ".join(b["text"] for b in message["content"] if b["type"] == "text")
+
+chat = Conversation(system="You are terse.")
+sizes = []
+for question, answer in (("My name is Alice.", "Hello Alice!"), ("What is the capital of France?", "Paris."), ("What is my name?", "Alice.")):
+    chat.add("user", question)
+    sizes.append(input_tokens(chat.request()))        # what the next request costs as input
+    chat.add("assistant", answer)
+print("input tokens per request:", sizes)
+print("body keys:", sorted(chat.request()))
+try: chat.add("assistant", "again")
+except ValueError as e: print("rejected:", e)
+
+# A reply with several block types: text, a thinking block and a tool call.
+message = {"role": "assistant", "stop_reason": "tool_use", "content": [
+    {"type": "thinking", "thinking": "..."},
+    {"type": "text", "text": "Let me look it up."},
+    {"type": "tool_use", "id": "toolu_1", "name": "get_weather", "input": {"city": "Paris"}}]}
+print("text only:", reply_text(message), "| types:", [b["type"] for b in message["content"]], "| stop_reason:", message["stop_reason"])
+try: print(message["content"][0]["text"])
+except KeyError as e: print("content[0].text breaks:", e)
+print(json.dumps(chat.request())[:70], "...")
+```
+
+```text
+input tokens per request: [7, 15, 20]
+body keys: ['max_tokens', 'messages', 'model', 'system']
+rejected: this client keeps roles alternating (its own rule)
+text only: Let me look it up. | types: ['thinking', 'text', 'tool_use'] | stop_reason: tool_use
+content[0].text breaks: 'text'
+{"model": "claude-sonnet-5-5", "max_tokens": 1024, "messages": [{"role ...
+```
+
+### Разбор
+
+- История: размер входа растёт с каждым шагом — `[7, 15, 20]`, потому что прежние вопросы и ответы отправляются снова. Поэтому в длинном диалоге история становится главной статьёй расходов, и её сокращают или кэшируют ([модуль 05](../05-prompt-caching/basics.ru.md)). В теле запроса присутствуют `model`, `max_tokens`, `messages` и необязательный `system`.
+- Чтение ответа: сообщение содержит три блока — `thinking`, `text` и `tool_use`, а `stop_reason` равен `tool_use`, то есть модель просит выполнить инструмент ([модуль 07](../07-tool-use/basics.ru.md)). `reply_text` собрал только текст, а прямое обращение к `content[0].text` упало с `KeyError`, потому что первым пришёл блок `thinking`. Код, который читает блоки по типам, не ломается, когда в ответе появляются новые виды блоков.
+
+## Когда что использовать
+
+| Решение | Подходит | Не подходит, лучше |
+|---|---|---|
+| хранить историю в клиенте и отправлять целиком | короткие и средние диалоги | очень длинные: сокращение, суммаризация, кэш |
+| системная инструкция в `system` | роль, правила, формат | данные пользователя: сообщения |
+| чтение блоков по типу | любой код, который может получить инструменты и рассуждения | единственный известный тип ответа без инструментов |
+| SDK | типовая интеграция | нестандартная среда: прямые HTTP-запросы с теми же заголовками |
+
+Сравнение: интерфейс чата большинства поставщиков устроен так же — без состояния на сервере и со списком сообщений; различаются названия полей и типы блоков. Для длинных диалогов альтернатива полной отправке — суммаризация старой части и [кэширование префикса](../05-prompt-caching/basics.ru.md).
+
+## Попробуйте сами
+
+1. Добавьте ещё одну пару вопрос-ответ в сценарий. Как изменится список `sizes`?
+2. Уберите `system` из `Conversation`. Что останется в ключах тела?
+3. Как получить вызовы инструментов из `message`, а не текст?
+
+<details>
+<summary>Ответы</summary>
+
+1. Появится ещё одно, большее число: каждый запрос включает все прежние сообщения плюс новое, поэтому рост идёт нарастающим итогом.
+2. `['max_tokens', 'messages', 'model']`: поле `system` необязательно и добавляется только при наличии.
+3. Отобрать блоки с `type == "tool_use"` и взять `name` и `input`; результат инструмента затем отправляют обратно сообщением пользователя (подробно — в модуле о tool use).
+
+</details>
+
+## Итоги
+
+- Messages API не хранит историю: клиент отправляет все сообщения каждый раз.
+- Обязательные поля запроса — `model`, `max_tokens`, `messages`; системная инструкция идёт отдельно в `system`.
+- Ответ — список блоков разных типов; читать нужно по `type`, а не по позиции.
+- Стоимость растёт с длиной истории, поэтому её сокращают или кэшируют.
+
+**Дальше:** запрос отправлен и прочитан; как писать сами инструкции, чтобы ответ получался нужным, — в модуле [«Инженерия промптов»](../03-prompt-engineering/basics.ru.md).
 
 ## Связанные материалы
 

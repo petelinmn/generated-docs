@@ -9,7 +9,7 @@ part: 1
 tags: [claude, messages-api, system-prompt, stop-reason, max-tokens, api-errors, anthropic-sdk]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Messages API: basics
@@ -23,6 +23,17 @@ updated: 2026-11-24
 ## How the code was checked
 
 There was no API key while this material was prepared, so the code was run against a **local mock server**: it accepts requests from the `anthropic` 2.13.0 SDK, saves the body and headers and returns predefined replies. That checks what your code and the SDK do: the shape of the request, parsing of the response, exceptions, retries, streaming events. The reply texts in the output (`Paris.` and the like) are stand-ins: the replies of real models were not checked.
+
+## What this module is about
+
+Any integration with Claude starts with a call to the Messages API. It does not store history: the client sends the model, the `max_tokens` limit, the system prompt and all previous messages each time and gets a list of blocks of different types in the answer. The module analyzes the request and the answer, headers and the API version, the system prompt, a conversation and reading blocks; the through scenario in Python models keeping history, growth of the number of input tokens and safe reading of an answer with the blocks `thinking`, `text` and `tool_use`. It builds on [module 01](../01-models/basics.en.md): the model identifier and the context window determine what can be sent.
+
+By the end of the module the reader can:
+
+- build a minimal request and explain each required field;
+- keep a conversation storing history on the client side;
+- read an answer by block types and not by `content[0]`;
+- understand why the cost of a request grows with history.
 
 ## Why it matters
 
@@ -191,6 +202,129 @@ The SDK **retries** transient failures (network, 429, 5xx) automatically with ex
 - ❌ Instructions in the user's message → ✅ the `system` parameter.
 - ❌ Passing `temperature`/`top_p`/`top_k` in new code → ✅ under API version `2026-10-21` they give a 400 (more in the [advanced theory](advanced.en.md)).
 - ❌ Parsing the exception text → ✅ the SDK's typed classes and `status_code`.
+
+## An analogy: correspondence with a consultant without memory
+
+A consultant comes to work every day remembering nothing about yesterday. To continue the conversation you put on the table a folder with the correspondence and add a new letter. The thicker the folder the longer they read it and the more it costs. The answer comes not as one line but as a set of sheets: notes for themselves, text for you, a request for a reference to a colleague — they must be read by labels.
+
+```mermaid
+sequenceDiagram
+  participant C as client (holds history)
+  participant A as Messages API (stateless)
+  C->>A: model, max_tokens, system, messages 1..n
+  A-->>C: message: content blocks, stop_reason, usage
+  C->>C: append assistant reply and the next user message
+  C->>A: model, max_tokens, system, messages 1..n+2
+```
+
+## A scenario: conversation history and reading blocks
+
+The class `Conversation` stores history and builds the request body; the function `input_tokens` counts input tokens approximately (one per word — real counting is done by the API). The function `reply_text` reads only blocks of the type `text`. The rule of alternating roles in `add` is the script's own rule and not a statement about the API (see the "Verify" note below in the module). There are no network calls. The script `conv.py` uses only the standard library (Python 3.13):
+
+```python
+import json
+
+def tokens(text: str) -> int:
+    """Rough stand-in for a tokenizer: one token per word (real counts come from the API)."""
+    return len(text.split())
+
+class Conversation:
+    """The API is stateless: the client keeps the history and resends all of it every time."""
+    def __init__(self, system=None):
+        self.system, self.messages = system, []
+
+    def add(self, role, content):
+        if role not in ("user", "assistant"):
+            raise ValueError(f"bad role: {role}")
+        if self.messages and self.messages[-1]["role"] == role:
+            raise ValueError("this client keeps roles alternating (its own rule)")
+        self.messages.append({"role": role, "content": content})
+
+    def request(self, model="claude-sonnet-5-5", max_tokens=1024):
+        body = {"model": model, "max_tokens": max_tokens, "messages": self.messages}
+        if self.system:
+            body["system"] = self.system
+        return body
+
+def input_tokens(body):
+    sys_t = tokens(body.get("system", ""))
+    return sys_t + sum(tokens(m["content"]) if isinstance(m["content"], str)
+                       else sum(tokens(b.get("text", "")) for b in m["content"]) for m in body["messages"])
+
+def reply_text(message):
+    """Read the content blocks by type; never assume content[0] is text."""
+    return " ".join(b["text"] for b in message["content"] if b["type"] == "text")
+
+chat = Conversation(system="You are terse.")
+sizes = []
+for question, answer in (("My name is Alice.", "Hello Alice!"), ("What is the capital of France?", "Paris."), ("What is my name?", "Alice.")):
+    chat.add("user", question)
+    sizes.append(input_tokens(chat.request()))        # what the next request costs as input
+    chat.add("assistant", answer)
+print("input tokens per request:", sizes)
+print("body keys:", sorted(chat.request()))
+try: chat.add("assistant", "again")
+except ValueError as e: print("rejected:", e)
+
+# A reply with several block types: text, a thinking block and a tool call.
+message = {"role": "assistant", "stop_reason": "tool_use", "content": [
+    {"type": "thinking", "thinking": "..."},
+    {"type": "text", "text": "Let me look it up."},
+    {"type": "tool_use", "id": "toolu_1", "name": "get_weather", "input": {"city": "Paris"}}]}
+print("text only:", reply_text(message), "| types:", [b["type"] for b in message["content"]], "| stop_reason:", message["stop_reason"])
+try: print(message["content"][0]["text"])
+except KeyError as e: print("content[0].text breaks:", e)
+print(json.dumps(chat.request())[:70], "...")
+```
+
+```text
+input tokens per request: [7, 15, 20]
+body keys: ['max_tokens', 'messages', 'model', 'system']
+rejected: this client keeps roles alternating (its own rule)
+text only: Let me look it up. | types: ['thinking', 'text', 'tool_use'] | stop_reason: tool_use
+content[0].text breaks: 'text'
+{"model": "claude-sonnet-5-5", "max_tokens": 1024, "messages": [{"role ...
+```
+
+### Walkthrough
+
+- History: the size of the input grows with each step — `[7, 15, 20]` — because previous questions and answers are sent again. That is why in a long conversation history becomes the main item of cost and it is shortened or cached ([module 05](../05-prompt-caching/basics.en.md)). The request body has `model`, `max_tokens`, `messages` and the optional `system`.
+- Reading the answer: the message contains three blocks — `thinking`, `text` and `tool_use` — and `stop_reason` is `tool_use` i.e. the model asks to execute a tool ([module 07](../07-tool-use/basics.en.md)). `reply_text` collected only the text while a direct access to `content[0].text` failed with `KeyError` because a `thinking` block came first. Code that reads blocks by type does not break when new kinds of blocks appear in the answer.
+
+## When to use what
+
+| Decision | Suits | Does not suit, better |
+|---|---|---|
+| keep history in the client and send it whole | short and medium conversations | very long ones: shortening, summarization, a cache |
+| the system prompt in `system` | a role, rules, a format | user data: messages |
+| reading blocks by type | any code that may receive tools and reasoning | the only known answer type without tools |
+| an SDK | a typical integration | a non-standard environment: direct HTTP requests with the same headers |
+
+Comparison: the chat interface of most providers works the same way — without state on the server and with a list of messages; field names and block types differ. For long conversations the alternative to full sending is summarization of the old part and [prefix caching](../05-prompt-caching/basics.en.md).
+
+## Try it yourself
+
+1. Add one more question-answer pair to the scenario. How does the list `sizes` change?
+2. Remove `system` from `Conversation`. What remains in the body keys?
+3. How can tool calls be obtained from `message` and not text?
+
+<details>
+<summary>Answers</summary>
+
+1. One more larger number will appear: each request includes all previous messages plus the new one so growth goes as a running total.
+2. `['max_tokens', 'messages', 'model']`: the field `system` is optional and is added only when present.
+3. Select blocks with `type == "tool_use"` and take `name` and `input`; the tool result is then sent back as a user message (in detail — in the module on tool use).
+
+</details>
+
+## Summary
+
+- The Messages API does not store history: the client sends all messages each time.
+- The required fields of a request are `model`, `max_tokens`, `messages`; the system prompt goes separately in `system`.
+- The answer is a list of blocks of different types; read by `type` and not by position.
+- Cost grows with the length of history so it is shortened or cached.
+
+**Next:** the request is sent and read; how to write the instructions themselves so that the answer turns out as needed is in the module [Prompt engineering](../03-prompt-engineering/basics.en.md).
 
 ## Related materials
 
