@@ -9,7 +9,7 @@ part: 3
 tags: [rust, type-system, traits, generics, typestate]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 16 · Advanced type system: basics
@@ -18,7 +18,25 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Dispatch, associated types and newtypes.
+## What this module is about
+
+[Module 08](../08-traits-and-generics/basics.en.md) showed traits and generics. Subtler questions appear in large programs: when to choose a call at compile time or at run time, how to tie a trait to the result type, how not to mix up two numbers with the same representation. By the end of the module the reader can:
+
+- choose between static and dynamic dispatch;
+- declare associated types and tell them from trait parameters;
+- wrap values in a `newtype` for type safety and to get around the orphan rule;
+- encode a state in a type through `PhantomData`.
+
+## The model: types as passes
+
+Rust types guard not only memory but the order of work. A **newtype** is a wrapper with one field: `UserId(u64)` and `OrderId(u64)` are the same in memory but the compiler will not let them be mixed up, like colored passes. An **associated type** is a trait "slot" that the implementation fills (`type Item`): a type has one implementation and one answer. **State in the type (typestate)**: the pass changes after payment and the doors open only with the right one. All these techniques work at compile time and cost nothing at run time. The **orphan rule** forbids implementing a foreign trait for a foreign type so wrappers are needed for that too.
+
+```mermaid
+flowchart LR
+  D["Order&lt;Draft&gt;"] -->|"pay(self)"| P["Order&lt;Paid&gt;"]
+  P -->|"ship(&self)"| S["shipped"]
+  D -.->|"ship: compile error E0599"| X["not allowed"]
+```
 
 ## Static and dynamic dispatch
 
@@ -205,6 +223,135 @@ error[E0117]: only traits defined in the current crate can be implemented for ty
   = note: for more information see https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules
   = note: define and implement a trait or new type instead
 ```
+
+## A scenario: an order that cannot be shipped unpaid
+
+The state of an order can be encoded in the type. Then an ordering error ("ship before payment") is found by the compiler and not by a test. The technique is called typestate; `PhantomData<State>` holds the state type without data.
+
+```rust
+use std::marker::PhantomData;
+
+// Marker types: they carry no data, only the state in the type.
+struct Draft;
+struct Paid;
+
+struct Order<State> {
+    id: u32,
+    total_cents: u64,
+    _state: PhantomData<State>,
+}
+
+impl Order<Draft> {
+    fn new(id: u32, total_cents: u64) -> Self {
+        Order { id, total_cents, _state: PhantomData }
+    }
+
+    // Consumes the draft and returns a paid order: the old value cannot be reused.
+    fn pay(self) -> Order<Paid> {
+        Order { id: self.id, total_cents: self.total_cents, _state: PhantomData }
+    }
+}
+
+impl Order<Paid> {
+    fn ship(&self) -> String {
+        format!("order {} ({} cents) shipped", self.id, self.total_cents)
+    }
+}
+
+fn main() {
+    let draft = Order::new(7, 1999);
+    let paid = draft.pay();
+    println!("{}", paid.ship());
+    println!("{} {}", size_of::<Order<Draft>>(), size_of::<Order<Paid>>());
+}
+```
+
+```text
+order 7 (1999 cents) shipped
+16 16
+```
+
+Shipping a draft does not compile:
+
+```rust
+use std::marker::PhantomData;
+
+struct Draft;
+struct Paid;
+struct Order<State> {
+    _state: PhantomData<State>,
+}
+
+impl Order<Paid> {
+    fn ship(&self) {}
+}
+
+fn main() {
+    let draft: Order<Draft> = Order { _state: PhantomData };
+    draft.ship();
+}
+```
+
+```text
+error[E0599]: no method named `ship` found for struct `Order<Draft>` in the current scope
+  --> main.rs:15:11
+   |
+ 5 | struct Order<State> {
+   | ------------------- method `ship` not found for this struct
+...
+15 |     draft.ship();
+   |           ^^^^ method not found in `Order<Draft>`
+   |
+   = note: the method was found for
+           - `Order<Paid>`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `learn` (bin "learn") due to 1 previous error
+```
+
+### Walkthrough
+
+- `Draft` and `Paid` are empty marker types. `Order<Draft>` and `Order<Paid>` are different types and each has its own methods (`pay` only for a draft and `ship` only for a paid one).
+- `pay(self)` takes ownership ([module 02](../02-ownership-and-borrowing/basics.en.md)): after payment the old `draft` cannot be used and a double payment does not compile.
+- `PhantomData<State>` takes no space: both `size_of` values are 16 (`u32` with alignment and `u64`).
+- The error `E0599` says the method `ship` exists only for `Order<Paid>`: the compiler hints at the needed state.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| different numbers with one representation (id, money, meters) | a `newtype` | bare `u64`, mixed-up arguments |
+| a type has exactly one trait result | an associated type | a trait parameter `Trait<T>` |
+| a type has several implementations of one trait | a trait parameter | an associated type |
+| the order of operations (draft → payment → shipping) | typestate | an `is_paid` flag and run-time checks |
+| a foreign trait for a foreign type | a `newtype` wrapper | a direct implementation (forbidden) |
+
+Comparison with analogues: In [C#](../../../csharp/modules/05-interfaces-structs-records/overview.en.md) safe identifiers are built with a `record struct` and generic constraints through [type parameters](../../../csharp/modules/06-collections-and-generics/overview.en.md) but state in the type is rarer. In Rust these techniques are free: wrappers and `PhantomData` vanish at compilation. The price is more types and boilerplate (`Deref`, `From`). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What does `size_of::<UserId>()` print for `struct UserId(u64)` and why does it matter?
+2. What changes in the scenario if `&self` in `ship` is replaced by `self`?
+3. Why can `impl fmt::Display for Vec<String>` not be written and how to get around it?
+
+<details>
+<summary>Answers</summary>
+
+1. `8`: a wrapper with one field takes as much as the value itself so type safety costs nothing at run time.
+2. `ship` would consume the order and after shipping `paid` could not be used again: this matches the meaning "ship once" more closely.
+3. The orphan rule: neither the trait nor the type is defined in your crate (`E0117`). The way around: a wrapper `struct Csv(Vec<String>)` and `impl Display for Csv`.
+
+</details>
+
+## Summary
+
+- `Box<dyn Trait>` calls through a method table; a generic with `impl Trait` is compiled separately for each type.
+- An associated type (`type Item`) fixes one answer per implementation while a trait parameter allows several.
+- A `newtype` distinguishes values with one representation and gets around the orphan rule for free.
+- The orphan rule: a trait can be implemented only if the trait or the type is yours.
+- `PhantomData` lets a state be encoded in a type and a wrong order of actions caught at compile time.
+
+**Next:** how to shorten repetitive code that generics do not cover — macros — in [module 17](../17-macros/basics.en.md).
 
 ## Related materials
 
