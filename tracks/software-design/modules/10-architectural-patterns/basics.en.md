@@ -8,8 +8,8 @@ slug: 10-architectural-patterns
 part: 2
 tags: [layered-architecture,hexagonal-architecture,onion-architecture,clean-architecture,ports-and-adapters,dependency-rule]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Architectural patterns: basics
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+When business rules import a web framework and a database driver, any library update threatens to edit the logic and tests require running servers. Architectural patterns set the direction of dependencies: from the outer to the inner. The module analyzes layered architecture, ports and adapters (hexagonal), onion and clean architecture and the dependency rule; the through scenario on order payment shows the domain, a port, a use case, two adapters and an automatic check of imports. It builds on dependency inversion from [module 01](../01-solid/basics.en.md), injection from [module 07](../07-dependency-injection/basics.en.md) and the repository from [module 09](../09-data-access-patterns/basics.en.md): a port is an interface and a repository is a typical port.
+
+By the end of the module the reader can:
+
+- draw layers and arrows of dependencies;
+- move the storage interface to the center and implement it outside;
+- replace an adapter without touching the domain and the use case;
+- check the dependency rule automatically.
 
 ## How the code was verified
 
@@ -401,6 +412,141 @@ Python output: `violation: domain.order (domain) imports infrastructure`, then `
 - ❌ A port interface that repeats the API of a concrete library → ✅ a port describes a need of the domain, not a foreign API.
 - ❌ ORM entities as domain objects and an API response at once → ✅ separate the models and use DTOs ([09](../09-data-access-patterns/basics.en.md)).
 - ❌ "Clean" architecture for simple CRUD → ✅ a proportionate structure.
+
+## An analogy: a city and its roads
+
+A town hall does not depend on which road one arrives by: roads adapt to the square and not the square to them. So the center of an application — the rules of the subject area — does not know whether a request came by HTTP or from the console and whether data lie in SQLite or in memory. A port is the parking marking near the town hall and an adapter is a concrete vehicle that drives up to it.
+
+```mermaid
+flowchart LR
+    A[adapters: web, storage] --> U[application: use cases]
+    U --> D[domain]
+    A -.implements.-> P[ports in the center]
+    U --> P
+```
+
+## A scenario: order payment
+
+`Order` is the domain: the rule "payment not less than the sum" lives in `pay`. `OrderStore` is a port that belongs to the center. `PayOrder` is a use case. `MemoryStore` and `LoggingStore` are adapters of one port. At the end the dictionary `SOURCES` imitates modules and the function `violations` parses their imports through `ast` and checks the dependency rule. The script `arch.py` uses only the standard library (Python 3.13):
+
+```python
+import ast
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+# --- domain (center): knows nothing about outer layers ---
+@dataclass
+class Order:
+    id: int
+    total: float
+    paid: bool = False
+    def pay(self, amount):
+        if amount < self.total:
+            raise ValueError("underpayment")
+        self.paid = True
+
+# --- port: what the application needs from the outside (owned by the center) ---
+class OrderStore(ABC):
+    @abstractmethod
+    def load(self, id): ...
+    @abstractmethod
+    def save(self, order): ...
+
+# --- application use case ---
+class PayOrder:
+    def __init__(self, store: OrderStore): self.store = store
+    def __call__(self, id, amount):
+        order = self.store.load(id)
+        order.pay(amount)
+        self.store.save(order)
+        return order.paid
+
+# --- adapters (outside): implement the port ---
+class MemoryStore(OrderStore):
+    def __init__(self, *orders): self.d = {o.id: o for o in orders}
+    def load(self, id): return self.d[id]
+    def save(self, order): self.d[order.id] = order
+class LoggingStore(OrderStore):           # a second adapter, same port
+    def __init__(self, inner, log): self.inner, self.log = inner, log
+    def load(self, id): self.log.append(f"load {id}"); return self.inner.load(id)
+    def save(self, order): self.log.append(f"save {order.id}"); self.inner.save(order)
+
+log = []
+store = LoggingStore(MemoryStore(Order(1, 100.0)), log)
+print("use case:", PayOrder(store)(1, 100.0), log)
+try: PayOrder(MemoryStore(Order(2, 50.0)))(2, 10.0)
+except ValueError as e: print("domain rule:", e)
+
+# --- architecture test: the dependency rule checked automatically ---
+SOURCES = {
+    "domain":      "import dataclasses\nclass Order: ...",
+    "application": "from domain import Order",
+    "adapters":    "from application import PayOrder\nfrom domain import Order",
+    "bad_domain":  "from adapters import MemoryStore",
+}
+ALLOWED = {"domain": set(), "application": {"domain"}, "adapters": {"application", "domain"}}
+def imports(src):
+    out = set()
+    for n in ast.walk(ast.parse(src)):
+        if isinstance(n, ast.ImportFrom): out.add(n.module)
+        if isinstance(n, ast.Import): out.update(a.name for a in n.names)
+    return out
+def violations(layer, src):
+    local = {m for m in imports(src) if m in ALLOWED or m == "adapters"}
+    return sorted(local - ALLOWED[layer])
+for name, layer in (("domain", "domain"), ("application", "application"), ("adapters", "adapters"), ("bad_domain", "domain")):
+    print("check", name, "->", violations(layer, SOURCES[name]) or "ok")
+```
+
+```text
+use case: True ['load 1', 'save 1']
+domain rule: underpayment
+check domain -> ok
+check application -> ok
+check adapters -> ok
+check bad_domain -> ['adapters']
+```
+
+### Walkthrough
+
+- The use case received a `LoggingStore` wrapped around a `MemoryStore` and did not notice the substitution: the payment passed (`True`) and the log showed `load 1`, `save 1`. Adding an adapter required no edits in `PayOrder` and `Order`.
+- The business rule is in the domain: underpayment is rejected (`domain rule: underpayment`) regardless of the storage and the way of calling.
+- The automatic check: `domain` imports nothing from its layers, `application` only the domain, `adapters` the domain and the use cases (`ok`). The module `bad_domain` where the domain imports adapters gives the violation `['adapters']`. This is how the dependency rule is protected from accidental imports in the build and not only in review.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| layered architecture | typical applications with simple logic | a complex domain with several I/O ways |
+| ports and adapters | several interfaces and storages, tests without infrastructure | a prototype or script |
+| onion / clean | complex rules of the subject area | CRUD without logic: layers suffice |
+| the dependency rule + an import test | a team of more than one person | one developer and little code |
+
+Comparison: layered architecture allows the domain to depend on the data layer and ports and adapters invert it. Onion and clean architecture are variations of the same idea with a different number of rings. For a small CRUD this is excessive; for a distributed system see the boundaries between services in [microservices](../../../microservices/overview.en.md).
+
+## Try it yourself
+
+1. Pay an order with a sum larger than the price (`25.0` for `10.0`). What happens and what does it say about the domain?
+2. Call `PayOrder(MemoryStore())(5, 1)` for a missing order. Which exception do you get and why is it a problem?
+3. Add the line `from adapters import MemoryStore` to `SOURCES["application"]`. What will the check print?
+
+<details>
+<summary>Answers</summary>
+
+1. `True` is returned: the rule checks only underpayment and overpayment is accepted. This is a decision of the subject area and not of infrastructure: whether to return change is decided by the domain.
+2. `KeyError: 5` — a detail of the dictionary implementation leaked through the port. A port should define its own error (for example `OrderNotFound`) and adapters throw it, otherwise the use case depends on storage.
+3. `check application -> ['adapters']`: the use case imports an outer layer, which breaks the dependency rule.
+
+</details>
+
+## Summary
+
+- Dependencies point to the center: the domain knows nothing about outer layers.
+- A port belongs to the center and adapters implement it outside and are interchangeable.
+- Errors of a port are part of its contract: storage details must not leak.
+- The dependency rule is checked automatically and not only in review.
+
+**Next:** the structure is defined; how to model the domain itself — entities, aggregates, bounded contexts — is in the module [Domain-driven design](../11-domain-driven-design/basics.en.md).
 
 ## Related materials
 

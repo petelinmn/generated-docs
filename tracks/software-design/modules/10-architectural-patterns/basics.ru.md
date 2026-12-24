@@ -8,8 +8,8 @@ slug: 10-architectural-patterns
 part: 2
 tags: [layered-architecture,hexagonal-architecture,onion-architecture,clean-architecture,ports-and-adapters,dependency-rule]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Архитектурные шаблоны: основы
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Когда бизнес-правила импортируют веб-фреймворк и драйвер базы данных, любое обновление библиотеки грозит правкой логики, а тесты требуют запущенных серверов. Архитектурные паттерны задают направление зависимостей: от внешнего к внутреннему. Модуль разбирает слоистую архитектуру, порты и адаптеры (гексагональную), луковую и чистую архитектуру и правило зависимостей; сквозной сценарий на оплате заказа показывает домен, порт, сценарий использования, два адаптера и автоматическую проверку импортов. Опирается на инверсию зависимостей из [модуля 01](../01-solid/basics.ru.md), внедрение из [модуля 07](../07-dependency-injection/basics.ru.md) и репозиторий из [модуля 09](../09-data-access-patterns/basics.ru.md): порт — это интерфейс, а репозиторий — типичный порт.
+
+К концу модуля читатель умеет:
+
+- нарисовать слои и стрелки зависимостей;
+- вынести интерфейс хранилища в центр и реализовать его снаружи;
+- заменить адаптер, не трогая домен и сценарий;
+- проверить правило зависимостей автоматически.
 
 ## Как проверялся код
 
@@ -401,6 +412,141 @@ check finished
 - ❌ Интерфейс-порт, повторяющий API конкретной библиотеки → ✅ порт описывает потребность домена, а не чужой API.
 - ❌ Сущности ORM как доменные объекты и ответ API одновременно → ✅ разделять модели и использовать DTO ([09](../09-data-access-patterns/basics.ru.md)).
 - ❌ «Чистая» архитектура для простого CRUD → ✅ соразмерная структура.
+
+## Аналогия: город и дороги
+
+Ратуша не зависит от того, по какой дороге к ней приезжают: дороги подстраиваются под площадь, а не площадь под них. Так и центр приложения — правила предметной области — не знает, пришёл запрос по HTTP или из консоли, а данные лежат в SQLite или в памяти. Порт — это разметка парковки у ратуши; адаптер — конкретный транспорт, который к ней подъезжает.
+
+```mermaid
+flowchart LR
+    A[adapters: web, storage] --> U[application: use cases]
+    U --> D[domain]
+    A -.implements.-> P[ports in the center]
+    U --> P
+```
+
+## Сценарий: оплата заказа
+
+`Order` — домен: правило «оплата не меньше суммы» живёт в `pay`. `OrderStore` — порт, принадлежащий центру. `PayOrder` — сценарий использования. `MemoryStore` и `LoggingStore` — адаптеры одного порта. В конце словарь `SOURCES` изображает модули, а функция `violations` разбирает их импорты через `ast` и проверяет правило зависимостей. Скрипт `arch.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import ast
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+# --- domain (center): knows nothing about outer layers ---
+@dataclass
+class Order:
+    id: int
+    total: float
+    paid: bool = False
+    def pay(self, amount):
+        if amount < self.total:
+            raise ValueError("underpayment")
+        self.paid = True
+
+# --- port: what the application needs from the outside (owned by the center) ---
+class OrderStore(ABC):
+    @abstractmethod
+    def load(self, id): ...
+    @abstractmethod
+    def save(self, order): ...
+
+# --- application use case ---
+class PayOrder:
+    def __init__(self, store: OrderStore): self.store = store
+    def __call__(self, id, amount):
+        order = self.store.load(id)
+        order.pay(amount)
+        self.store.save(order)
+        return order.paid
+
+# --- adapters (outside): implement the port ---
+class MemoryStore(OrderStore):
+    def __init__(self, *orders): self.d = {o.id: o for o in orders}
+    def load(self, id): return self.d[id]
+    def save(self, order): self.d[order.id] = order
+class LoggingStore(OrderStore):           # a second adapter, same port
+    def __init__(self, inner, log): self.inner, self.log = inner, log
+    def load(self, id): self.log.append(f"load {id}"); return self.inner.load(id)
+    def save(self, order): self.log.append(f"save {order.id}"); self.inner.save(order)
+
+log = []
+store = LoggingStore(MemoryStore(Order(1, 100.0)), log)
+print("use case:", PayOrder(store)(1, 100.0), log)
+try: PayOrder(MemoryStore(Order(2, 50.0)))(2, 10.0)
+except ValueError as e: print("domain rule:", e)
+
+# --- architecture test: the dependency rule checked automatically ---
+SOURCES = {
+    "domain":      "import dataclasses\nclass Order: ...",
+    "application": "from domain import Order",
+    "adapters":    "from application import PayOrder\nfrom domain import Order",
+    "bad_domain":  "from adapters import MemoryStore",
+}
+ALLOWED = {"domain": set(), "application": {"domain"}, "adapters": {"application", "domain"}}
+def imports(src):
+    out = set()
+    for n in ast.walk(ast.parse(src)):
+        if isinstance(n, ast.ImportFrom): out.add(n.module)
+        if isinstance(n, ast.Import): out.update(a.name for a in n.names)
+    return out
+def violations(layer, src):
+    local = {m for m in imports(src) if m in ALLOWED or m == "adapters"}
+    return sorted(local - ALLOWED[layer])
+for name, layer in (("domain", "domain"), ("application", "application"), ("adapters", "adapters"), ("bad_domain", "domain")):
+    print("check", name, "->", violations(layer, SOURCES[name]) or "ok")
+```
+
+```text
+use case: True ['load 1', 'save 1']
+domain rule: underpayment
+check domain -> ok
+check application -> ok
+check adapters -> ok
+check bad_domain -> ['adapters']
+```
+
+### Разбор
+
+- Сценарий использования получил `LoggingStore`, обёрнутый вокруг `MemoryStore`, и не заметил подмены: оплата прошла (`True`), а журнал показал `load 1`, `save 1`. Добавление адаптера не потребовало правок в `PayOrder` и `Order`.
+- Бизнес-правило находится в домене: недоплата отвергается (`domain rule: underpayment`) независимо от хранилища и способа вызова.
+- Автоматическая проверка: `domain` не импортирует ничего из своих слоёв, `application` — только домен, `adapters` — домен и сценарии (`ok`). Модуль `bad_domain`, где домен импортирует адаптеры, даёт нарушение `['adapters']`. Так правило зависимостей защищается от случайных импортов в сборке, а не только на ревью.
+
+## Когда что использовать
+
+| Подход | Подходит | Не подходит, лучше |
+|---|---|---|
+| слоистая архитектура | типовые приложения с простой логикой | сложный домен с несколькими способами ввода-вывода |
+| порты и адаптеры | несколько интерфейсов и хранилищ, тесты без инфраструктуры | прототип или скрипт |
+| луковая / чистая | сложные правила предметной области | CRUD без логики: достаточно слоёв |
+| правило зависимостей + тест импортов | команда больше одного человека | один разработчик и малый код |
+
+Сравнение: слоистая архитектура допускает зависимость домена от слоя данных, порты и адаптеры её переворачивают. Луковая и чистая архитектура — вариации той же идеи с разным числом колец. Для небольшого CRUD это излишне; для распределённой системы границы между сервисами см. [микросервисы](../../../microservices/overview.ru.md).
+
+## Попробуйте сами
+
+1. Оплатите заказ суммой больше цены (`25.0` при `10.0`). Что произойдёт и что это говорит о домене?
+2. Вызовите `PayOrder(MemoryStore())(5, 1)` для отсутствующего заказа. Какое исключение получите и почему это проблема?
+3. Добавьте в `SOURCES["application"]` строку `from adapters import MemoryStore`. Что выведет проверка?
+
+<details>
+<summary>Ответы</summary>
+
+1. Вернётся `True`: правило проверяет только недоплату, переплата принимается. Это решение предметной области, а не инфраструктуры: нужно ли возвращать сдачу, решает домен.
+2. `KeyError: 5` — деталь реализации словаря просочилась через порт. Порт должен определять собственную ошибку (например, `OrderNotFound`), а адаптеры её выбрасывать, иначе сценарий зависит от хранилища.
+3. `check application -> ['adapters']`: сценарий импортирует внешний слой, что нарушает правило зависимостей.
+
+</details>
+
+## Итоги
+
+- Зависимости направлены к центру: домен ничего не знает о внешних слоях.
+- Порт принадлежит центру, адаптеры реализуют его снаружи и взаимозаменяемы.
+- Ошибки порта часть его контракта: детали хранилища не должны просачиваться.
+- Правило зависимостей проверяется автоматически, а не только на ревью.
+
+**Дальше:** структура определена; как моделировать сам домен — сущности, агрегаты, границы контекстов — в модуле [«Предметно-ориентированное проектирование»](../11-domain-driven-design/basics.ru.md).
 
 ## Связанные материалы
 
