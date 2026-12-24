@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-11`.
 
+## What this module is about
+
+A Pod from [module 04](../04-pods/basics.en.md) is considered healthy while its process is alive and takes as much node resources as it wants. That is not enough: an application may hang, not warm up in time or eat all of a node's memory. The module introduces health checks (probes) and resource requests and limits.
+
+By the end of the module the reader can:
+
+- choose between a liveness, a readiness and a startup probe and explain the kubelet's reaction to each;
+- configure `requests` and `limits` and predict the QoS class;
+- recognise `Pending`, restarts and `OOMKilled` by status and find the cause;
+- avoid a typical mistake: a liveness probe that kills a slowly starting application.
+
 ## Why it matters
 
 A container can be "running" but not working: the application hung, has not warmed up yet, or lost its connection to a database. Without hints Kubernetes sees only that the process is alive. Probes let the kubelet check the application itself. The second question is resources: without a claim the scheduler does not know how much room a pod needs, and without a ceiling one pod can eat the whole node.
@@ -202,6 +213,121 @@ error: Metrics API not available
 
 Installing metrics-server and monitoring are in modules 15 and 16.
 
+## A scenario: a slow start and a memory leak
+
+An application initialises for 20 seconds (in the example it is `sleep 20` and creating the file `/tmp/up`). The manifest `slow.yaml` starts it twice: the Pod `slow-plain` with a liveness probe only and the Pod `slow-startup` with an additional startup probe that allows up to 15 × 3 = 45 seconds for startup:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata: {name: slow-plain}
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      # the app needs 20 s to start, then serves /tmp/up
+      command: ["sh", "-c", "sleep 20; touch /tmp/up; sleep 3600"]
+      livenessProbe:
+        exec: {command: ["cat", "/tmp/up"]}
+        periodSeconds: 3
+        failureThreshold: 2
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: slow-startup}
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sh", "-c", "sleep 20; touch /tmp/up; sleep 3600"]
+      startupProbe:
+        exec: {command: ["cat", "/tmp/up"]}
+        periodSeconds: 3
+        failureThreshold: 15
+      livenessProbe:
+        exec: {command: ["cat", "/tmp/up"]}
+        periodSeconds: 3
+        failureThreshold: 2
+```
+
+The second experiment is a memory leak: `oom.yaml` runs `tail /dev/zero`, which accumulates an endless line in memory, with a limit of 32 MiB:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata: {name: leaky}
+spec:
+  restartPolicy: Never
+  containers:
+    - name: app
+      image: alpine:3.22
+      imagePullPolicy: IfNotPresent
+      # tail buffers a line without newline in memory until the limit is hit
+      command: ["tail", "/dev/zero"]
+      resources:
+        limits: {memory: 32Mi}
+```
+
+```text
+$ kubectl -n learn-s11 apply -f slow.yaml -f oom.yaml
+$ kubectl -n learn-s11 get pods              # after ~40 s
+NAME           READY   STATUS      RESTARTS     AGE
+slow-plain     1/1     Running     1 (4s ago)   41s
+slow-startup   1/1     Running     0            41s
+$ kubectl -n learn-s11 describe pod slow-plain | grep -E "Liveness probe|Killing"
+  Normal   Killing    34s    kubelet  Container app failed liveness probe, will be restarted
+  Warning  Unhealthy  1s (x3 over 37s)  kubelet  Liveness probe failed: cat: can't open '/tmp/up': No such file or directory
+$ kubectl -n learn-s11 get pod leaky
+NAME    READY   STATUS      RESTARTS   AGE
+leaky   0/1     OOMKilled   0          12s
+$ kubectl -n learn-s11 get pod leaky -o jsonpath='{.status.containerStatuses[0].state.terminated.reason} {.status.containerStatuses[0].state.terminated.exitCode}'
+OOMKilled 137
+$ kubectl -n learn-s11 get pods              # after ~80 s
+NAME           READY   STATUS      RESTARTS     AGE
+slow-plain     1/1     Running     2 (6s ago)   79s
+slow-startup   1/1     Running     0            79s
+$ kubectl -n learn-s11 exec slow-startup -- ls /tmp
+up
+```
+
+### Walkthrough
+
+- `slow-plain` restarts: the liveness probe starts immediately (`delay=0s`), the file `/tmp/up` does not exist yet, and after two failures in a row (`failureThreshold: 2`, period 3 seconds) the kubelet kills the container (`Killing … will be restarted`). The new container sleeps 20 seconds again, so the loop never ends: the `RESTARTS` counter grows (1, then 2) and the application never manages to start.
+- `slow-startup` does not restart: until the startup probe passes, liveness is not run. The file appeared at the 20th second, the startup probe passed, and only then did liveness begin to work. `ls /tmp` shows `up`: the application reached readiness.
+- That is why for applications with a long start a startup probe is used instead of a large liveness `initialDelaySeconds`: it gives a time reserve for starting and does not weaken fast hang detection after the start.
+- `leaky` ended with the status `OOMKilled` and code 137 (128 + signal 9): the process exceeded the 32 MiB memory limit and the kernel killed it. This is not a kubelet decision, as with liveness, but the cgroup limit firing.
+- Because of `restartPolicy: Never` there is no restart (`RESTARTS 0`). For a Pod in a Deployment (`Always`) such a leak would look like `OOMKilled` with a growing restart count and `CrashLoopBackOff`.
+
+## When to use what
+
+| Situation | What to configure | Why |
+|---|---|---|
+| an application may hang but recovers by restart | liveness | the kubelet restarts the container |
+| an application temporarily cannot accept requests (warm-up, lost database) | readiness | the Pod leaves the Service without a restart |
+| a long start (JVM, migrations, a big cache) | startup + liveness | liveness does not interfere with starting |
+| a Pod must be placed for sure | `requests` | the scheduler reserves resources |
+| the node must be protected from leaks | memory `limits` | exceeding gives `OOMKilled` instead of a node failure |
+| a critical Pod that must not be evicted | requests equal limits (Guaranteed) | the highest priority under memory pressure |
+
+Comparison: in Docker the analogues are `HEALTHCHECK` and the flags `--memory`, `--cpus` ([Docker](../../../docker/overview.en.md)). The difference is in the reaction: Docker only marks a container `unhealthy`, while Kubernetes itself restarts it (liveness) or removes it from balancing (readiness).
+
+## Try it yourself
+
+1. Reduce `failureThreshold` of the `slow-startup` startup probe to 3. What will happen and why?
+2. Raise the `leaky` memory limit to 256Mi. Will the outcome with `tail /dev/zero` change?
+3. What will `qosClass` be for a Pod with only memory and CPU `limits` and no `requests`?
+
+<details>
+<summary>Answers</summary>
+
+1. The startup probe then gives 3 × 3 = 9 seconds while the start takes 20: after three failures the kubelet kills the container, as in `slow-plain`.
+2. No: `tail` accumulates memory without bound, so the process still hits the limit (later) and is killed with `OOMKilled`.
+3. `Guaranteed`: if only `limits` are set, Kubernetes takes `requests` equal to them and the Pod gets the highest class (see the "QoS classes" section).
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Not setting readiness and considering a pod ready at once → ✅ without readiness a container is `Ready` right after start, even if the application does not yet listen on the port.
@@ -209,6 +335,16 @@ Installing metrics-server and monitoring are in modules 15 and 16.
 - ❌ Not setting requests → ✅ without a claim the scheduler does not know how much is needed, and the pod gets the `BestEffort` class.
 - ❌ Confusing requests with actual consumption → ✅ the scheduler and `describe node` count claims, not load.
 - ❌ Setting `limits` below `requests` → ✅ such a pod is rejected.
+
+## Summary
+
+- Liveness restarts a hung container, readiness takes a Pod off traffic without a restart, startup protects a slow start.
+- An over-strict liveness probe is harmful: it kills an application that simply has not had time to start.
+- `requests` are needed by the scheduler for placement, `limits` cap consumption; exceeding the memory limit gives `OOMKilled` (code 137).
+- The QoS class (Guaranteed, Burstable, BestEffort) determines who is evicted first when the node runs short of memory.
+- `Pending` with `Insufficient cpu` means the request fits no node.
+
+**Next:** so far all Pods were created through a Deployment, but not every workload is "N identical replicas". [Module 12](../12-workloads/basics.en.md) shows StatefulSet, DaemonSet, Job and CronJob.
 
 ## Related materials
 
