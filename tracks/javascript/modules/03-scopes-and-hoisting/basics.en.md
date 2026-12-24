@@ -22,6 +22,17 @@ updated: 2026-11-23
 
 All examples were run on Node.js 24.15 in an ES module file (strict mode).
 
+## What this module is about
+
+A variable should live exactly where it is needed: a scope that is too wide gives accidental name clashes, one that is too narrow gives "not defined" errors. The module explains `let`, `const` and `var`, scopes, hoisting and the temporal dead zone. From [module 02](../02-types-and-values/basics.en.md) it is known that values are primitives and objects; here it turns out how to keep them in named variables and who sees them.
+
+By the end of the module the reader can:
+
+- choose between `const`, `let` and `var`;
+- determine where a variable is visible: in a block, a function or a module;
+- explain hoisting and the error `Cannot access ... before initialization`;
+- predict the result of functions created in a loop.
+
 ## Why it matters
 
 Scope defines where a variable exists and who can see it. A misunderstanding of scopes gives variable "leaks", surprising `undefined`s and the classic closure bugs in loops.
@@ -154,6 +165,130 @@ inner outer
 - `var` allows redeclaration, `let` and `const` do not (`SyntaxError`, the error is seen even before execution).
 - **Shadowing:** the inner `sh` hides the outer one but does not change it.
 
+## An analogy: rooms in a house
+
+A scope is the rooms of a house. A variable declared in a room is visible in it and in all nested rooms, but not in neighbouring ones. The name search goes from inside out: first your own room, then the corridor, then the whole house. `var` is like a thing left in the function's corridor: block closets do not hide it. `let` and `const` stay in the closet where they were declared. Hoisting is like a list of residents compiled before moving in: the names are already on it, but for `let` and `const` the entrance is closed until moving in.
+
+```mermaid
+flowchart TB
+    M["module scope: tiers, cart, tax"] --> F["function total: const tax = 0.1"]
+    M --> B["block if: let scoped"]
+    M --> L["for let j: a new j per iteration"]
+    F -. "lookup goes outward" .-> M
+```
+
+## A scenario: discount rules created in a loop
+
+Free-shipping rules are created in a loop over thresholds and called later, like event handlers. The same loop is written with `var` and with `let`, then `const` with an object, hoisting, the temporal dead zone and shadowing are checked. The file `scopes.js` runs as an ES module (strict mode is on by default):
+
+```js
+// Several "price rules" are created in a loop and used later (as event handlers would be).
+const tiers = [100, 200, 300];
+
+const withVar = [];
+for (var i = 0; i < tiers.length; i++) {
+  withVar.push(() => `rule ${i}: free shipping from ${tiers[i]}`);
+}
+console.log('var:', withVar.map((f) => f()));
+
+const withLet = [];
+for (let j = 0; j < tiers.length; j++) {
+  withLet.push(() => `rule ${j}: free shipping from ${tiers[j]}`);
+}
+console.log('let:', withLet.map((f) => f()));
+console.log('var leaks out of the loop:', typeof i, '| let does not:', typeof j);
+
+// const forbids rebinding, not mutation
+const cart = { items: [], total: 0 };
+cart.items.push({ sku: 'A-1', price: 1999 });
+cart.total += 1999;
+try { cart = { items: [], total: 0 }; } catch (e) { console.log(e.name + ':', e.message); }
+const frozen = Object.freeze({ currency: 'EUR' });
+try { frozen.currency = 'USD'; } catch (e) { console.log(e.name + ':', e.message); } // ES modules are strict
+
+// Hoisting and the temporal dead zone
+console.log('var before declaration:', typeof later, laterVar);
+var laterVar = 1;
+function later() { return 'function declarations are hoisted with their body'; }
+console.log(later());
+try { console.log(price); } catch (e) { console.log(e.name + ':', e.message); }
+let price = 10;
+try { console.log(fnExpr()); } catch (e) { console.log(e.name + ':', e.message); }
+var fnExpr = function () { return 1; };
+
+// Shadowing
+const tax = 0.2;
+function total(net) {
+  const tax = 0.1; // shadows the outer tax inside the function
+  return net * (1 + tax);
+}
+console.log('shadowed:', total(100), '| outer tax:', tax);
+
+if (true) {
+  let scoped = 'visible only inside the block';
+  var visible = 'var ignores the block';
+}
+console.log(typeof scoped, '|', visible);
+```
+
+```text
+var: [
+  'rule 3: free shipping from undefined',
+  'rule 3: free shipping from undefined',
+  'rule 3: free shipping from undefined'
+]
+let: [
+  'rule 0: free shipping from 100',
+  'rule 1: free shipping from 200',
+  'rule 2: free shipping from 300'
+]
+var leaks out of the loop: number | let does not: undefined
+TypeError: Assignment to constant variable.
+TypeError: Cannot assign to read only property 'currency' of object '#<Object>'
+var before declaration: function undefined
+function declarations are hoisted with their body
+ReferenceError: Cannot access 'price' before initialization
+TypeError: fnExpr is not a function
+shadowed: 110.00000000000001 | outer tax: 0.2
+undefined | var ignores the block
+```
+
+### Walkthrough
+
+- A loop with `var i` creates one variable for the whole function (in a module, for the whole file). By the time the closure is called the loop has finished, `i` equals `3`, so all three rules print `rule 3` and `undefined`: `tiers[3]` does not exist. With `let j` each iteration gets its own copy, and the rules show `100`, `200`, `300`.
+- `typeof i` gives `number`: `var` is visible after the loop, while `typeof j` is `undefined` because `j` exists only inside the loop. `typeof` does not throw for an undeclared name, so it is convenient for presence checks.
+- `const` forbids reassignment (`Assignment to constant variable`), but `cart.items.push(...)` and `cart.total += ...` work: the object changes, not the binding. `Object.freeze` can forbid changing the object itself: assignment to a frozen object in strict mode throws `TypeError`, while in ordinary (non-strict) mode it is silently ignored.
+- Hoisting: the name `laterVar` is known before the line with the declaration but equals `undefined`; the function declaration `later` is available entirely (`typeof later` is `function`). The function expression `var fnExpr = function...` hoists like `var`, so a call before the assignment gives `fnExpr is not a function`. The variable `price` is declared with `let`: access before the declaration line gives `ReferenceError: Cannot access 'price' before initialization`, which is the temporal dead zone.
+- Shadowing: `const tax = 0.1` inside the function hides the outer `tax = 0.2`, so `total(100)` equals `110.00000000000001` (the floating-point error from [module 02](../02-types-and-values/basics.en.md)), and the outer `tax` does not change. The `if` block hides `let scoped` (`typeof scoped` is `undefined`) but not `var visible`.
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| the value is not reassigned | `const` | by default |
+| the value changes (a counter, an accumulator) | `let` | an explicit signal of change |
+| `var` | do not use in new code | function scope and hoisting |
+| a closure in a loop | `let` in the `for` header | its own copy per iteration |
+| forbid changing an object | `Object.freeze` | `const` does not do that |
+| global state | a module with `export` | instead of global variables |
+
+Comparison: in C# and Go scope is always block-level, while in Python it is function-level: a `for` loop does not create a new scope and "leaking" of the loop variable is normal there ([Python: functions](../../../python/modules/03-control-flow-and-functions/basics.en.md)). Modern JavaScript with `let` and `const` behaves like C#. Linters (ESLint: `no-var`, `prefer-const`, `no-shadow`) catch almost all the described problems automatically.
+
+## Try it yourself
+
+1. Replace `var i` with `let i` in the loop. What will the first line print?
+2. Keep `var i` but create the rule through a function `(k) => () => ...` called with `i`. What is printed?
+3. What will `console.log(typeof undeclared, undeclared)` print?
+
+<details>
+<summary>Answers</summary>
+
+1. The rules will show `100`, `200`, `300`, as in the `let` version, but the line `typeof i` below becomes `undefined`: the variable stopped being visible after the loop.
+2. Each rule gets its own parameter `k` with the value of `i` at the moment the wrapper is called, and the result is as with `let`: this is how it was written before `let` appeared.
+3. First `typeof undeclared` returns `"undefined"` without an error, but the second argument `undeclared` throws `ReferenceError: undeclared is not defined`: `typeof` is safe, an ordinary read is not.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ `var` in new code → ✅ `const`, and `let` when needed.
@@ -162,6 +297,16 @@ inner outer
 - ❌ Closures in a loop with `var` → ✅ `let` in the loop header.
 - ❌ Calling a function expression before the assignment → ✅ a function declaration or code order.
 - ❌ Declaring the same variable twice → ✅ unique names; `let` and `const` protect you with an error.
+
+## Summary
+
+- `const` by default, `let` for changing values, `var` is not needed in new code.
+- `let` and `const` are visible only in their block; `var` in the whole function.
+- Hoisting gives access to `var` (value `undefined`) and to function declarations before the declaration line; `let` and `const` are unavailable before it (TDZ).
+- `let` in a loop header creates a new variable for each iteration: closures see "their own" copy.
+- `const` protects the binding, not the object; an object needs `Object.freeze`.
+
+**Next:** in the scenario the rules are functions that "remember" the environment where they were created. How functions, parameters and `this` work is explained by [module 04](../04-functions/basics.en.md).
 
 ## Related materials
 
