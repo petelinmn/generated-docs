@@ -9,7 +9,7 @@ part: 2
 tags: [ci,docker,github-actions,buildx,ghcr,service-containers,container-registry]
 versions: "GitHub Actions, docker/build-push-action@v7, setup-buildx-action@v4, login-action@v4, metadata-action@v6, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Контейнеры в CI: базовая теория
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Опирается на [04 · Сборка и тесты в CI](../04-build-and-test/basics.ru.md) и [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.ru.md). Workflow проверены actionlint 1.7.12 и запущены локально через act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). В выводе — строки лога act (`[Workflow/job] | …`): на GitHub лог оформлен иначе, но шаги выполняются те же. Длинные пути сокращены до `…`. В act образ собирается в Docker вашей машины, поэтому в примере выбран драйвер `docker` и тег с префиксом `learn/`; после проверки образ удалён.
+
+## О чём этот модуль
+
+Артефакт современного приложения — часто контейнерный образ: его собирают в CI, помечают тегами и публикуют в реестр, откуда его берут окружения. Без продуманного порядка инструкций сборка тратит минуты на переустановку зависимостей, а без системы тегов непонятно, какой образ развёрнут. Модуль объясняет сборку образа, слои и кэш, теги, публикацию в GitHub Container Registry (GHCR) и контейнеры-службы (service containers) для тестов; сквозной сценарий моделирует кэш слоёв и вычисление тегов на Python. Опирается на [модуль 07](../07-reusable-workflows-and-actions/basics.ru.md) (повторное использование шагов сборки) и на трек [Docker](../../../docker/overview.ru.md): образ, слой, Dockerfile.
+
+К концу модуля читатель умеет:
+
+- расположить инструкции Dockerfile так, чтобы кэш слоёв работал;
+- выбрать теги образа для ветки, коммита и выпуска;
+- объяснить, как образ публикуется в GHCR;
+- назвать назначение service containers.
 
 ## Сборка образа
 
@@ -207,6 +218,120 @@ jobs:
 - ❌ Личный токен для GHCR → ✅ `GITHUB_TOKEN` и `packages: write`.
 - ❌ Тесты стартуют раньше, чем база готова → ✅ health check в `options`.
 - ❌ `localhost` в job-контейнере → ✅ имя метки сервиса.
+
+## Аналогия: слоёный пирог
+
+Образ — слоёный пирог: каждый слой печётся поверх предыдущего. Если изменили верхний слой, нижние остаются готовыми; но если изменили нижний, все слои над ним придётся печь заново. Поэтому редко меняющееся (зависимости) кладут вниз, а часто меняющееся (исходный код) — наверх. Этикетка на коробке (тег) говорит, что внутри: номер выпуска, дата, коммит.
+
+```mermaid
+flowchart TD
+  F[FROM python:3.13-slim] --> R[COPY requirements.txt]
+  R --> P[RUN pip install]
+  P --> S[COPY source]
+  S --> C[CMD]
+  S -.changes often.-> X[only these layers rebuild]
+```
+
+## Сценарий: кэш слоёв и теги
+
+Функция `build` моделирует кэш слоёв Docker: ключ каждой инструкции — хэш предыдущего ключа, текста инструкции и содержимого копируемых файлов, так что изменение сбрасывает кэш этой и всех последующих инструкций. Два Dockerfile различаются порядком: `bad` копирует весь код до установки зависимостей, `good` сначала копирует только `requirements.txt`. Функция `tags` упрощённо повторяет правила `docker/metadata-action`. Скрипт `image.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import hashlib
+
+def h(*parts):
+    return hashlib.sha256("|".join(parts).encode()).hexdigest()[:6]
+
+def build(dockerfile, files, cache):
+    """Each instruction's cache key = hash(previous key, text, content of copied files)."""
+    key, rebuilt = "base", []
+    for instr in dockerfile:
+        content = ""
+        if instr.startswith("COPY"):
+            src = instr.split()[1]
+            content = "".join(files[f] for f in sorted(files) if src == "." or f == src)
+        key = h(key, instr, content)
+        if key not in cache:
+            cache.add(key)
+            rebuilt.append(instr)
+    return rebuilt
+
+bad  = ["FROM python:3.13-slim", "COPY . /app", "RUN pip install -r requirements.txt", "CMD python app.py"]
+good = ["FROM python:3.13-slim", "COPY requirements.txt /app/", "RUN pip install -r requirements.txt", "COPY . /app", "CMD python app.py"]
+files = {"requirements.txt": "flask==3.0\n", "app.py": "print('v1')\n"}
+
+for name, df in (("copy-all-first", bad), ("deps-first", good)):
+    cache = set()
+    first = build(df, files, cache)
+    files["app.py"] = "print('v2')\n"                       # only source code changes
+    second = build(df, files, cache)
+    files["app.py"] = "print('v1')\n"
+    print(f"{name}: first build {len(first)} layers, after code change {len(second)} rebuilt -> {second}")
+
+# Tags in the style of docker/metadata-action (simplified).
+def tags(ref, sha, default_branch="main"):
+    out = [f"sha-{sha[:7]}"]
+    if ref.startswith("refs/tags/v"):
+        v = ref.removeprefix("refs/tags/v")
+        major, minor, _ = v.split(".")
+        out += [v, f"{major}.{minor}", major, "latest"]
+    elif ref == f"refs/heads/{default_branch}":
+        out.append("main")
+    elif ref.startswith("refs/heads/"):
+        out.append(ref.removeprefix("refs/heads/").replace("/", "-"))
+    return out
+sha = "3f2a9c1d77e0b5"
+for ref in ("refs/heads/main", "refs/heads/feature/login", "refs/tags/v1.4.2"):
+    print(ref, "->", tags(ref, sha))
+```
+
+```text
+copy-all-first: first build 4 layers, after code change 3 rebuilt -> ['COPY . /app', 'RUN pip install -r requirements.txt', 'CMD python app.py']
+deps-first: first build 5 layers, after code change 2 rebuilt -> ['COPY . /app', 'CMD python app.py']
+refs/heads/main -> ['sha-3f2a9c1', 'main']
+refs/heads/feature/login -> ['sha-3f2a9c1', 'feature-login']
+refs/tags/v1.4.2 -> ['sha-3f2a9c1', '1.4.2', '1.4', '1', 'latest']
+```
+
+### Разбор
+
+- Кэш: после правки только `app.py` вариант `copy-all-first` пересобирает три слоя, включая долгую установку зависимостей, а `deps-first` — два (`COPY . /app` и `CMD`), потому что слой с `pip install` зависит лишь от `requirements.txt` и берётся из кэша. На реальном проекте это разница между секундами и минутами.
+- Теги: каждая сборка получает неизменяемый тег `sha-<7 символов>`, по которому всегда можно найти исходный коммит. Ветка `main` добавляет подвижный тег `main`, функциональная ветка — безопасное имя `feature-login` (слеш заменён), а тег Git `v1.4.2` даёт `1.4.2`, `1.4`, `1` и `latest`. Подвижные теги удобны, но указывают на разные образы в разное время, поэтому развёртывание ссылается на `sha-…` или на дайджест.
+
+## Когда что использовать
+
+| Приём | Подходит | Не подходит, лучше |
+|---|---|---|
+| зависимости до кода в Dockerfile | любой проект с установкой пакетов | код и зависимости в одном файле без установки |
+| тег `sha-…` | развёртывание и откат | демонстрация: достаточно `latest` |
+| подвижный тег (`1`, `latest`) | потребители хотят «последнюю» версию | продакшен-развёртывание: нужна воспроизводимость |
+| service container | тесты с БД или очередью | чисто юнит-тесты: подмены |
+
+Сравнение: многоступенчатая сборка (multi-stage) уменьшает итоговый образ, а кэш слоёв ускоряет сборку; в CI кэш можно хранить в реестре или в кэше GitHub ([скорость конвейера](../17-performance-and-monorepos/basics.ru.md)). Безопасность образов — в [цепочке поставок](../15-supply-chain/basics.ru.md).
+
+## Попробуйте сами
+
+1. Измените `requirements.txt` в варианте `deps-first`. Сколько слоёв пересоберётся?
+2. Какие теги получит `refs/tags/v2.0.0`?
+3. Почему `latest` нельзя использовать для откатов?
+
+<details>
+<summary>Ответы</summary>
+
+1. Четыре из пяти: изменился `COPY requirements.txt`, и кэш сброшен для него и всех последующих инструкций; `FROM` остаётся в кэше. Порядок слоёв — это порядок зависимости от изменений.
+2. `sha-…`, `2.0.0`, `2.0`, `2` и `latest`.
+3. `latest` движется: после нового выпуска он указывает на другой образ, и «вернуть последний рабочий» невозможно. Откат требует неизменяемого тега или дайджеста.
+
+</details>
+
+## Итоги
+
+- Слои кэшируются по порядку: редко меняющееся кладут вниз, часто меняющееся — вверх.
+- Образ получает неизменяемый тег с хэшем коммита и подвижные теги для удобства.
+- Образ публикуется в реестр (GHCR) после успешных проверок.
+- Service containers дают тестам настоящие БД и очереди.
+
+**Дальше:** образ собран и опубликован; как задать минимальный уровень качества, ниже которого изменение не принимается — линтеры и пороги покрытия — в модуле [«Контроль качества»](../09-quality-gates/basics.ru.md).
 
 ## Связанные материалы
 

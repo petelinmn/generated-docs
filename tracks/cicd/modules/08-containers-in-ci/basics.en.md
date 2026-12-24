@@ -9,7 +9,7 @@ part: 2
 tags: [ci,docker,github-actions,buildx,ghcr,service-containers,container-registry]
 versions: "GitHub Actions, docker/build-push-action@v7, setup-buildx-action@v4, login-action@v4, metadata-action@v6, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Containers in CI: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [04 · Build and test in CI](../04-build-and-test/basics.en.md) and [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md). The workflows were checked with actionlint 1.7.12 and run locally with act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). The output shows act log lines (`[Workflow/job] | …`): on GitHub the log looks different, but the same steps run. Long paths are shortened to `…`. In act the image is built in your machine's Docker, so the example uses the `docker` driver and a tag with the `learn/` prefix; the image was removed after the check.
+
+## What this module is about
+
+The artifact of a modern application is often a container image: it is built in CI, labeled with tags and published to a registry from which environments take it. Without a thought-out order of instructions the build wastes minutes on reinstalling dependencies and without a tag system it is unclear which image is deployed. The module explains image building, layers and a cache, tags, publishing to GitHub Container Registry (GHCR) and service containers for tests; the through scenario models a layer cache and tag computation in Python. It builds on [module 07](../07-reusable-workflows-and-actions/basics.en.md) (reuse of build steps) and on the [Docker](../../../docker/overview.en.md) track: an image, a layer, a Dockerfile.
+
+By the end of the module the reader can:
+
+- arrange Dockerfile instructions so that the layer cache works;
+- choose image tags for a branch, a commit and a release;
+- explain how an image is published to GHCR;
+- name the purpose of service containers.
 
 ## Building an image
 
@@ -207,6 +218,120 @@ jobs:
 - ❌ A personal token for GHCR → ✅ `GITHUB_TOKEN` and `packages: write`.
 - ❌ Tests start before the database is ready → ✅ a health check in `options`.
 - ❌ `localhost` in a job container → ✅ the service label name.
+
+## An analogy: a layer cake
+
+An image is a layer cake: each layer is baked on top of the previous one. If the top layer changed the lower ones remain ready; but if a lower one changed all layers above it have to be baked again. That is why what changes rarely (dependencies) goes at the bottom and what changes often (source code) at the top. The label on the box (a tag) says what is inside: a release number, a date, a commit.
+
+```mermaid
+flowchart TD
+  F[FROM python:3.13-slim] --> R[COPY requirements.txt]
+  R --> P[RUN pip install]
+  P --> S[COPY source]
+  S --> C[CMD]
+  S -.changes often.-> X[only these layers rebuild]
+```
+
+## A scenario: a layer cache and tags
+
+The function `build` models the Docker layer cache: the key of each instruction is a hash of the previous key, the text of the instruction and the content of copied files so a change resets the cache of this and all following instructions. Two Dockerfiles differ in order: `bad` copies the whole code before installing dependencies and `good` first copies only `requirements.txt`. The function `tags` repeats in a simplified way the rules of `docker/metadata-action`. The script `image.py` uses only the standard library (Python 3.13):
+
+```python
+import hashlib
+
+def h(*parts):
+    return hashlib.sha256("|".join(parts).encode()).hexdigest()[:6]
+
+def build(dockerfile, files, cache):
+    """Each instruction's cache key = hash(previous key, text, content of copied files)."""
+    key, rebuilt = "base", []
+    for instr in dockerfile:
+        content = ""
+        if instr.startswith("COPY"):
+            src = instr.split()[1]
+            content = "".join(files[f] for f in sorted(files) if src == "." or f == src)
+        key = h(key, instr, content)
+        if key not in cache:
+            cache.add(key)
+            rebuilt.append(instr)
+    return rebuilt
+
+bad  = ["FROM python:3.13-slim", "COPY . /app", "RUN pip install -r requirements.txt", "CMD python app.py"]
+good = ["FROM python:3.13-slim", "COPY requirements.txt /app/", "RUN pip install -r requirements.txt", "COPY . /app", "CMD python app.py"]
+files = {"requirements.txt": "flask==3.0\n", "app.py": "print('v1')\n"}
+
+for name, df in (("copy-all-first", bad), ("deps-first", good)):
+    cache = set()
+    first = build(df, files, cache)
+    files["app.py"] = "print('v2')\n"                       # only source code changes
+    second = build(df, files, cache)
+    files["app.py"] = "print('v1')\n"
+    print(f"{name}: first build {len(first)} layers, after code change {len(second)} rebuilt -> {second}")
+
+# Tags in the style of docker/metadata-action (simplified).
+def tags(ref, sha, default_branch="main"):
+    out = [f"sha-{sha[:7]}"]
+    if ref.startswith("refs/tags/v"):
+        v = ref.removeprefix("refs/tags/v")
+        major, minor, _ = v.split(".")
+        out += [v, f"{major}.{minor}", major, "latest"]
+    elif ref == f"refs/heads/{default_branch}":
+        out.append("main")
+    elif ref.startswith("refs/heads/"):
+        out.append(ref.removeprefix("refs/heads/").replace("/", "-"))
+    return out
+sha = "3f2a9c1d77e0b5"
+for ref in ("refs/heads/main", "refs/heads/feature/login", "refs/tags/v1.4.2"):
+    print(ref, "->", tags(ref, sha))
+```
+
+```text
+copy-all-first: first build 4 layers, after code change 3 rebuilt -> ['COPY . /app', 'RUN pip install -r requirements.txt', 'CMD python app.py']
+deps-first: first build 5 layers, after code change 2 rebuilt -> ['COPY . /app', 'CMD python app.py']
+refs/heads/main -> ['sha-3f2a9c1', 'main']
+refs/heads/feature/login -> ['sha-3f2a9c1', 'feature-login']
+refs/tags/v1.4.2 -> ['sha-3f2a9c1', '1.4.2', '1.4', '1', 'latest']
+```
+
+### Walkthrough
+
+- The cache: after editing only `app.py` the variant `copy-all-first` rebuilds three layers including the long installation of dependencies and `deps-first` rebuilds two (`COPY . /app` and `CMD`) because the layer with `pip install` depends only on `requirements.txt` and comes from the cache. On a real project this is the difference between seconds and minutes.
+- Tags: each build gets an immutable tag `sha-<7 characters>` which always allows finding the source commit. The branch `main` adds a moving tag `main`, a feature branch a safe name `feature-login` (the slash is replaced) and the Git tag `v1.4.2` gives `1.4.2`, `1.4`, `1` and `latest`. Moving tags are convenient but point at different images at different times so deployment refers to `sha-…` or to a digest.
+
+## When to use what
+
+| Technique | Suits | Does not suit, better |
+|---|---|---|
+| dependencies before code in a Dockerfile | any project with package installation | code and dependencies in one file without installation |
+| the tag `sha-…` | deployment and rollback | a demo: `latest` suffices |
+| a moving tag (`1`, `latest`) | consumers want the "latest" version | production deployment: reproducibility is needed |
+| a service container | tests with a DB or a queue | pure unit tests: doubles |
+
+Comparison: a multi-stage build reduces the final image and the layer cache speeds up building; in CI the cache can be stored in a registry or in the GitHub cache ([pipeline speed](../17-performance-and-monorepos/basics.en.md)). Image security is in the [supply chain](../15-supply-chain/basics.en.md).
+
+## Try it yourself
+
+1. Change `requirements.txt` in the `deps-first` variant. How many layers are rebuilt?
+2. Which tags will `refs/tags/v2.0.0` get?
+3. Why can `latest` not be used for rollbacks?
+
+<details>
+<summary>Answers</summary>
+
+1. Four of five: `COPY requirements.txt` changed and the cache is reset for it and all following instructions; `FROM` stays in the cache. The order of layers is the order of dependence on changes.
+2. `sha-…`, `2.0.0`, `2.0`, `2` and `latest`.
+3. `latest` moves: after a new release it points at another image and "return the last working one" is impossible. A rollback requires an immutable tag or a digest.
+
+</details>
+
+## Summary
+
+- Layers are cached in order: what changes rarely goes down and what changes often goes up.
+- An image gets an immutable tag with a commit hash and moving tags for convenience.
+- An image is published to a registry (GHCR) after successful checks.
+- Service containers give tests real DBs and queues.
+
+**Next:** the image is built and published; how to set a minimum level of quality below which a change is not accepted — linters and coverage thresholds — is in the module [Quality gates](../09-quality-gates/basics.en.md).
 
 ## Related materials
 
