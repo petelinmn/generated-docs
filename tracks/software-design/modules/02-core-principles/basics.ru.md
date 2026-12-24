@@ -8,8 +8,8 @@ slug: 02-core-principles
 part: 1
 tags: [dry,kiss,yagni,law-of-demeter,tell-dont-ask,composition-over-inheritance,coupling,cohesion,grasp]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Базовые принципы: основы
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+[SOLID](../01-solid/basics.ru.md) отвечает на вопрос, как устроены классы. Шесть общих принципов отвечают на вопрос, как писать код вообще: не повторять знание (DRY), не усложнять (KISS), не писать до необходимости (YAGNI), не лезть в чужую структуру (закон Деметры), приказывать объекту вместо расспросов (Tell, Don't Ask) и предпочитать композицию наследованию. Модуль разбирает каждый на плохих и хороших примерах на C# и Python, а в сквозном сценарии на примере заказа показывает, как нарушения проявляются при изменении структуры или правил. Опирается на [модуль 01](../01-solid/basics.ru.md): принципы SOLID и цена изменений; классы и наследование — из [трека Python](../../../python/modules/05-oop/basics.ru.md).
+
+К концу модуля читатель умеет:
+
+- назвать шесть принципов и симптом нарушения каждого;
+- отличить повторение знания от случайного сходства кода;
+- убрать «цепочки через точку» и перенести логику в объект;
+- заменить наследование композицией;
+- понимать, где принципы противоречат друг другу.
 
 ## Как проверялся код
 
@@ -555,6 +567,162 @@ silent rocket:  rocket, ...
 - ❌ Читать цепочки `a.b.c.d` в бизнес-логике → ✅ добавить метод у соседа.
 - ❌ Проверять инвариант в каждом вызывающем коде → ✅ метод объекта, который его охраняет.
 - ❌ Наследоваться ради повторного использования кода → ✅ композиция и делегирование.
+
+## Аналогия: одна страница правил на всю компанию
+
+Если правило «имя из 3–12 букв» написано на двух страницах инструкции, при изменении одной страницы вторую забудут, и сотрудники будут получать противоречивые указания (DRY). Если менеджер, чтобы узнать страну клиента, лезет через его анкету, адрес и справку, любая реорганизация бумаг ломает его работу (закон Деметры); проще спросить у отдела «какая доставка?» (Tell, Don't Ask). Если новый отдел получается наследованием от всех соседних, он тянет лишние обязанности; лучше нанять нужных специалистов и пользоваться ими (композиция).
+
+```mermaid
+flowchart LR
+    DRY[DRY: one rule] --> C[fewer places to change]
+    LoD[Law of Demeter: no dot chains] --> C
+    TDA[Tell, Don't Ask: logic in the object] --> C
+    COI[Composition over inheritance] --> C
+    KISS[KISS and YAGNI] --> S[less code to change]
+    C --> OK[cheap changes]
+    S --> OK
+```
+
+## Сценарий: правило имени, доставка и платёж заказа
+
+Скрипт показывает нарушения и исправления рядом. Правило имени в двух функциях разошлось (`can_register` и `can_rename`), а `valid_name` — единственная версия. Функция `shipping_ask` лезет через заказ, клиента и адрес (нарушение закона Деметры), а метод `OrderTell.shipping_cost` отвечает сам. `mark_paid_ask` проверяет и меняет состояние снаружи, `PayableOrder.pay` защищает инвариант внутри. В конце сравниваются наследование и композиция. Скрипт `principles.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+from dataclasses import dataclass, field
+
+# ---- DRY: one rule, two places, already disagreeing ----
+def can_register(name): return 3 <= len(name) <= 12 and name.isalpha()
+def can_rename(name): return 3 <= len(name) <= 20 and name.isalpha()          # drifted copy
+NAME_MAX = 12
+def valid_name(name): return 3 <= len(name) <= NAME_MAX and name.isalpha()    # one authoritative rule
+
+name = "alexandrathegr"
+print("DRY: copies disagree on", repr(name), "->", can_register(name), can_rename(name), "| single rule:", valid_name(name))
+
+# ---- Law of Demeter + Tell, Don't Ask ----
+@dataclass
+class Address:
+    country: str
+@dataclass
+class Customer:
+    address: Address
+@dataclass
+class Order:
+    customer: Customer
+    total: float
+    paid: bool = False
+    log: list = field(default_factory=list)
+
+def shipping_ask(order):                       # reaches through three objects and decides for them
+    if order.customer.address.country == "DE":
+        return 4.9
+    return 9.9
+
+class OrderTell(Order):
+    def shipping_cost(self):                   # the order answers; callers do not know the structure
+        return 4.9 if self.customer.address.country == "DE" else 9.9
+
+def mark_paid_ask(order):
+    if not order.paid:                         # the caller checks state and mutates it: logic leaks out
+        order.paid = True
+        order.log.append("paid")
+
+class PayableOrder(Order):
+    def pay(self):                             # the object protects its own rule
+        if self.paid:
+            return False
+        self.paid = True
+        self.log.append("paid")
+        return True
+
+o = Order(Customer(Address("DE")), 40.0)
+print("ask:", shipping_ask(o), "| tell:", OrderTell(Customer(Address("DE")), 40.0).shipping_cost())
+
+# the structure changes: Address now lives in `shipping_address`; the Demeter-breaking call fails, the method needs one edit
+@dataclass
+class Customer2:
+    shipping_address: Address
+o2 = Order(Customer2(Address("DE")), 40.0)
+try:
+    shipping_ask(o2)
+except AttributeError as e:
+    print("structure change breaks every caller that reached through it:", e)
+
+p = PayableOrder(Customer(Address("DE")), 40.0)
+print("tell: pay twice ->", p.pay(), p.pay(), "| log:", p.log)
+
+# ---- Composition over inheritance ----
+class Logger:
+    def log(self, m): return f"[log] {m}"
+class Notifier:
+    def send(self, m): return f"[mail] {m}"
+
+class CheckoutInherit(Logger, Notifier):        # an "is-a" that is really "uses": the API leaks both ways
+    pass
+class Checkout:                                 # composition: parts are replaceable and hidden
+    def __init__(self, logger, notifier):
+        self._logger, self._notifier = logger, notifier
+    def run(self): return self._logger.log("checkout"), self._notifier.send("done")
+
+print("inheritance exposes:", sorted(m for m in dir(CheckoutInherit) if not m.startswith("_")))
+print("composition exposes:", sorted(m for m in dir(Checkout) if not m.startswith("_")))
+print("composition run:", Checkout(Logger(), Notifier()).run())
+```
+
+```text
+DRY: copies disagree on 'alexandrathegr' -> False True | single rule: False
+ask: 4.9 | tell: 4.9
+structure change breaks every caller that reached through it: 'Customer2' object has no attribute 'address'
+tell: pay twice -> True False | log: ['paid']
+inheritance exposes: ['log', 'send']
+composition exposes: ['run']
+composition run: ('[log] checkout', '[mail] done')
+```
+
+### Разбор
+
+- DRY: для имени `alexandrathegr` (14 букв) `can_register` отвечает `False`, а `can_rename` — `True`: два экземпляра одного правила разошлись, пока их правили независимо. Единая функция `valid_name` с константой `NAME_MAX` даёт один ответ, и изменение правила — одна правка. DRY касается знания, а не строк: две внешне одинаковые функции с разными причинами изменения повторением не являются.
+- Закон Деметры и Tell, Don't Ask: `shipping_ask` знает, что у заказа есть клиент, а у клиента адрес. Когда структура поменялась (`shipping_address` вместо `address`), упал каждый вызывающий, который шёл по цепочке: `AttributeError`. С методом `shipping_cost` знание структуры сосредоточено в одном месте, и правка при переименовании — одна. Эффект похож на SQL-запрос по таблицам, которые затем переименовали, но в коде вызовы разбросаны.
+- `PayableOrder.pay` сам защищает инвариант «оплачивать можно один раз»: второй вызов вернул `False`, журнал содержит одну запись. Если проверку делают снаружи (`mark_paid_ask`), каждый вызывающий должен не забыть её, и один забывший нарушит правило.
+- Композиция: `CheckoutInherit` через наследование получает публичные `log` и `send` — чужой интерфейс стал частью класса, и клиенты могут вызывать его. `Checkout` с композицией показывает только `run`, а части можно заменить в тесте или при смене канала. Наследование уместно для настоящего отношения «является» и общего контракта.
+- KISS и YAGNI в сценарии не показаны, потому что они о том, чего писать не нужно: не вводить настройку, интерфейс или параметр «на вырост». Конфликт принципов реален: DRY может склеить код, а YAGNI советует подождать, пока повторение подтвердится третьим случаем.
+
+## Когда что использовать
+
+| Принцип | Симптом нарушения | Лекарство |
+|---|---|---|
+| DRY | правило в двух местах расходится | единственный источник знания |
+| KISS | сложное решение для простой задачи | проще: функция вместо иерархии |
+| YAGNI | код «на будущее», который не используется | удалить, добавить по требованию |
+| закон Деметры | длинные цепочки через точку | метод у владельца структуры |
+| Tell, Don't Ask | вызывающий проверяет состояние и меняет его | метод с правилом внутри объекта |
+| композиция | наследование ради повторного использования кода | поле с нужным объектом |
+
+Сравнение: принципы — это те же правила гигиены, что нормализация в базах данных (DRY) и инкапсуляция в объектах (Tell, Don't Ask). Паттерны из следующих модулей ([порождающие](../03-creational-patterns/basics.ru.md), [структурные](../04-structural-patterns/basics.ru.md)) — типовые способы применить эти принципы; чрезмерное же применение разобрано в [анти-паттернах](../12-anti-patterns/basics.ru.md).
+
+## Попробуйте сами
+
+1. Поставьте `NAME_MAX = 20` и проверьте `valid_name("alexandrathegr")`. Что изменится и сколько мест править?
+2. Поменяйте структуру клиента и вызовите `OrderTell(...).shipping_cost()`. Исчезла ли ошибка?
+3. Можно ли заменить логгер в `CheckoutInherit` во время выполнения?
+
+<details>
+<summary>Ответы</summary>
+
+1. `True`: правило изменено одной правкой, а `can_register` и `can_rename` пришлось бы править отдельно.
+2. Нет, `AttributeError` остаётся, но чинить нужно одну строку в методе, а не каждого вызывающего. Принципы не отменяют изменений, они ограничивают число мест, где их делают.
+3. Нет: родитель выбран в определении класса. В композиции `Checkout(FakeLogger(), Notifier())` подменяет часть без правки класса.
+
+</details>
+
+## Итоги
+
+- DRY: одно знание — одно место; KISS и YAGNI: не усложнять и не писать заранее.
+- Закон Деметры и Tell, Don't Ask: не идти через чужую структуру, а просить объект сделать работу.
+- Композиция даёт заменяемые части и скрывает лишний интерфейс.
+- Принципы — эвристики, они могут противоречить друг другу; решает цена изменений.
+
+**Дальше:** типовые решения этих проблем собраны в паттернах проектирования. Первая группа — порождающие, о том, как создавать объекты, — в модуле [«Порождающие паттерны»](../03-creational-patterns/basics.ru.md).
 
 ## Связанные материалы
 

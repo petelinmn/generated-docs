@@ -8,8 +8,8 @@ slug: 02-core-principles
 part: 1
 tags: [dry,kiss,yagni,law-of-demeter,tell-dont-ask,composition-over-inheritance,coupling,cohesion,grasp]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Core principles: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+[SOLID](../01-solid/basics.en.md) answers how classes are arranged. Six general principles answer how to write code at all: not to repeat knowledge (DRY), not to overcomplicate (KISS), not to write before needed (YAGNI), not to reach into another's structure (the Law of Demeter), to command an object instead of questioning it (Tell, Don't Ask) and to prefer composition to inheritance. The module analyzes each on bad and good examples in C# and Python and in a through scenario on the example of an order shows how violations show up when a structure or rules change. It builds on [module 01](../01-solid/basics.en.md): the SOLID principles and the price of changes; classes and inheritance are from the [Python track](../../../python/modules/05-oop/basics.en.md).
+
+By the end of the module the reader can:
+
+- name the six principles and the violation symptom of each;
+- tell repeated knowledge from accidental similarity of code;
+- remove "dot chains" and move logic into an object;
+- replace inheritance with composition;
+- understand where principles conflict with each other.
 
 ## How the code was verified
 
@@ -555,6 +567,162 @@ The "silent rocket duck" appeared without a new class. This is not a ban on inhe
 - ❌ Reading `a.b.c.d` chains in business logic → ✅ add a method to the neighbour.
 - ❌ Checking an invariant in every caller → ✅ a method of the object that guards it.
 - ❌ Inheriting to reuse code → ✅ composition and delegation.
+
+## An analogy: one page of rules for the whole company
+
+If the rule "a name of 3–12 letters" is written on two pages of an instruction, when one page is changed the second will be forgotten and employees will get contradictory instructions (DRY). If a manager reaches through a customer's form, address and certificate to learn the customer's country any reorganization of papers breaks the work (the Law of Demeter); it is simpler to ask the department "what is the delivery?" (Tell, Don't Ask). If a new department is obtained by inheriting from all neighbors it drags extra duties; it is better to hire the needed specialists and use them (composition).
+
+```mermaid
+flowchart LR
+    DRY[DRY: one rule] --> C[fewer places to change]
+    LoD[Law of Demeter: no dot chains] --> C
+    TDA[Tell, Don't Ask: logic in the object] --> C
+    COI[Composition over inheritance] --> C
+    KISS[KISS and YAGNI] --> S[less code to change]
+    C --> OK[cheap changes]
+    S --> OK
+```
+
+## A scenario: a name rule, delivery and an order payment
+
+The script shows violations and fixes side by side. The name rule in two functions drifted apart (`can_register` and `can_rename`) while `valid_name` is the single version. The function `shipping_ask` reaches through the order, the customer and the address (a violation of the Law of Demeter) while the method `OrderTell.shipping_cost` answers by itself. `mark_paid_ask` checks and changes state from outside, `PayableOrder.pay` protects the invariant inside. In the end inheritance and composition are compared. The script `principles.py` uses only the standard library (Python 3.13):
+
+```python
+from dataclasses import dataclass, field
+
+# ---- DRY: one rule, two places, already disagreeing ----
+def can_register(name): return 3 <= len(name) <= 12 and name.isalpha()
+def can_rename(name): return 3 <= len(name) <= 20 and name.isalpha()          # drifted copy
+NAME_MAX = 12
+def valid_name(name): return 3 <= len(name) <= NAME_MAX and name.isalpha()    # one authoritative rule
+
+name = "alexandrathegr"
+print("DRY: copies disagree on", repr(name), "->", can_register(name), can_rename(name), "| single rule:", valid_name(name))
+
+# ---- Law of Demeter + Tell, Don't Ask ----
+@dataclass
+class Address:
+    country: str
+@dataclass
+class Customer:
+    address: Address
+@dataclass
+class Order:
+    customer: Customer
+    total: float
+    paid: bool = False
+    log: list = field(default_factory=list)
+
+def shipping_ask(order):                       # reaches through three objects and decides for them
+    if order.customer.address.country == "DE":
+        return 4.9
+    return 9.9
+
+class OrderTell(Order):
+    def shipping_cost(self):                   # the order answers; callers do not know the structure
+        return 4.9 if self.customer.address.country == "DE" else 9.9
+
+def mark_paid_ask(order):
+    if not order.paid:                         # the caller checks state and mutates it: logic leaks out
+        order.paid = True
+        order.log.append("paid")
+
+class PayableOrder(Order):
+    def pay(self):                             # the object protects its own rule
+        if self.paid:
+            return False
+        self.paid = True
+        self.log.append("paid")
+        return True
+
+o = Order(Customer(Address("DE")), 40.0)
+print("ask:", shipping_ask(o), "| tell:", OrderTell(Customer(Address("DE")), 40.0).shipping_cost())
+
+# the structure changes: Address now lives in `shipping_address`; the Demeter-breaking call fails, the method needs one edit
+@dataclass
+class Customer2:
+    shipping_address: Address
+o2 = Order(Customer2(Address("DE")), 40.0)
+try:
+    shipping_ask(o2)
+except AttributeError as e:
+    print("structure change breaks every caller that reached through it:", e)
+
+p = PayableOrder(Customer(Address("DE")), 40.0)
+print("tell: pay twice ->", p.pay(), p.pay(), "| log:", p.log)
+
+# ---- Composition over inheritance ----
+class Logger:
+    def log(self, m): return f"[log] {m}"
+class Notifier:
+    def send(self, m): return f"[mail] {m}"
+
+class CheckoutInherit(Logger, Notifier):        # an "is-a" that is really "uses": the API leaks both ways
+    pass
+class Checkout:                                 # composition: parts are replaceable and hidden
+    def __init__(self, logger, notifier):
+        self._logger, self._notifier = logger, notifier
+    def run(self): return self._logger.log("checkout"), self._notifier.send("done")
+
+print("inheritance exposes:", sorted(m for m in dir(CheckoutInherit) if not m.startswith("_")))
+print("composition exposes:", sorted(m for m in dir(Checkout) if not m.startswith("_")))
+print("composition run:", Checkout(Logger(), Notifier()).run())
+```
+
+```text
+DRY: copies disagree on 'alexandrathegr' -> False True | single rule: False
+ask: 4.9 | tell: 4.9
+structure change breaks every caller that reached through it: 'Customer2' object has no attribute 'address'
+tell: pay twice -> True False | log: ['paid']
+inheritance exposes: ['log', 'send']
+composition exposes: ['run']
+composition run: ('[log] checkout', '[mail] done')
+```
+
+### Walkthrough
+
+- DRY: for the name `alexandrathegr` (14 letters) `can_register` answers `False` and `can_rename` answers `True`: two copies of one rule drifted apart while being edited independently. The single function `valid_name` with the constant `NAME_MAX` gives one answer and a change of the rule is one edit. DRY is about knowledge and not lines: two outwardly identical functions with different reasons to change are not repetition.
+- The Law of Demeter and Tell, Don't Ask: `shipping_ask` knows that an order has a customer and a customer has an address. When the structure changed (`shipping_address` instead of `address`) every caller that went down the chain fell: `AttributeError`. With the method `shipping_cost` the knowledge of the structure is concentrated in one place and the edit on a rename is one. The effect is similar to a SQL query over tables that were then renamed but in code the calls are scattered.
+- `PayableOrder.pay` itself protects the invariant "it can be paid once": the second call returned `False` and the log has one entry. If the check is made outside (`mark_paid_ask`) every caller must not forget it and one who forgets will break the rule.
+- Composition: `CheckoutInherit` through inheritance gets the public `log` and `send` — a foreign interface became part of the class and clients can call it. `Checkout` with composition shows only `run` and the parts can be replaced in a test or when the channel changes. Inheritance is appropriate for a genuine "is-a" relation and a common contract.
+- KISS and YAGNI are not shown in the scenario because they are about what not to write: not to introduce a setting, an interface or a parameter "for growth". A conflict of principles is real: DRY may glue code together while YAGNI advises waiting until a repetition is confirmed by a third case.
+
+## When to use what
+
+| Principle | Violation symptom | Remedy |
+|---|---|---|
+| DRY | a rule in two places drifts apart | a single source of knowledge |
+| KISS | a complex solution for a simple task | simpler: a function instead of a hierarchy |
+| YAGNI | code "for the future" that is not used | delete, add on demand |
+| the Law of Demeter | long dot chains | a method at the owner of the structure |
+| Tell, Don't Ask | a caller checks state and changes it | a method with the rule inside the object |
+| composition | inheritance for code reuse | a field with the needed object |
+
+Comparison: the principles are the same hygiene rules as normalization in databases (DRY) and encapsulation in objects (Tell, Don't Ask). The patterns of the next modules ([creational](../03-creational-patterns/basics.en.md), [structural](../04-structural-patterns/basics.en.md)) are typical ways to apply these principles; their excessive use is analyzed in [anti-patterns](../12-anti-patterns/basics.en.md).
+
+## Try it yourself
+
+1. Set `NAME_MAX = 20` and check `valid_name("alexandrathegr")`. What changes and how many places must be edited?
+2. Change the customer structure and call `OrderTell(...).shipping_cost()`. Did the error disappear?
+3. Can the logger in `CheckoutInherit` be replaced at run time?
+
+<details>
+<summary>Answers</summary>
+
+1. `True`: the rule was changed by one edit while `can_register` and `can_rename` would have to be edited separately.
+2. No, `AttributeError` remains but one line in the method must be fixed and not every caller. Principles do not cancel changes, they limit the number of places where they are made.
+3. No: the parent is chosen in the class definition. In composition `Checkout(FakeLogger(), Notifier())` replaces a part without editing the class.
+
+</details>
+
+## Summary
+
+- DRY: one piece of knowledge, one place; KISS and YAGNI: do not overcomplicate and do not write in advance.
+- The Law of Demeter and Tell, Don't Ask: do not go through another's structure but ask the object to do the work.
+- Composition gives replaceable parts and hides an extra interface.
+- Principles are heuristics, they may contradict each other; the price of changes decides.
+
+**Next:** typical solutions to these problems are collected in design patterns. The first group is creational, about how to create objects, in the module [Creational patterns](../03-creational-patterns/basics.en.md).
 
 ## Related materials
 
