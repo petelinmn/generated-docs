@@ -9,7 +9,7 @@ part: 1
 tags: [ci,github-actions,matrix,caching,artifacts,test-reports,pytest]
 versions: "GitHub Actions (setup-python@v7, cache@v6, upload-artifact@v7, download-artifact@v8), Python 3.12–3.14, pytest 9.2, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Build and test in CI: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [03 · GitHub Actions basics](../03-github-actions-basics/basics.en.md). The workflows were checked with actionlint 1.7.12 and run locally with act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). The output shows act log lines (`[Workflow/job] | …`): on GitHub the log looks different, but the same steps run. Long paths are shortened to `…`.
+
+## What this module is about
+
+A library checked on only one Python version and one OS breaks for users on others; and installing dependencies on every run wastes minutes. The module shows a typical CI job for a Python project, a version matrix and a dependency cache; the through scenario models matrix expansion (`include`, `exclude`), a cache key by the hash of the dependency file and the behavior of `fail-fast`. It builds on [module 03](../03-github-actions-basics/basics.en.md) (workflow, jobs, steps, runners).
+
+By the end of the module the reader can:
+
+- write a job that installs dependencies and runs tests;
+- set a matrix of versions and OS with exclusions and additions;
+- choose a cache key that changes only when dependencies change;
+- explain what `fail-fast` does.
 
 ## The example project
 
@@ -191,6 +202,123 @@ Without pinned versions today's green run can turn red tomorrow without a single
 - ❌ One artifact name in all matrix jobs → ✅ `report-${{ matrix.python }}`.
 - ❌ Caching the whole `node_modules`/`.venv` under a key without the lock-file hash → ✅ the package manager cache with the hash in the key.
 - ❌ No `timeout-minutes` → ✅ a hang costs up to 6 hours of runner minutes.
+
+## An analogy: testing a product on different stands
+
+A kettle is checked on different sockets and voltages: each combination is a separate stand (a matrix). Not all combinations are needed: for some countries the kettle is not sold (`exclude`) and one experimental stand is added separately (`include`). A prepared set of tools lies in a warehouse (a cache) and is taken as long as the list has not changed.
+
+```mermaid
+flowchart TD
+  M[matrix: os x python] --> J1[ubuntu 3.12]
+  M --> J2[ubuntu 3.13]
+  M --> J3[windows 3.13]
+  J1 --> C{cache key hit?}
+  C -->|yes| R[restore]
+  C -->|no| I[install + save]
+```
+
+## A scenario: a matrix and a cache
+
+`expand` expands a matrix as a Cartesian product, removes combinations from `exclude` and adds `include`. The function `restore_or_install` builds a key from the hash of the dependency file and imitates a cache hit or miss. `run_matrix` shows `fail-fast` in a simplified sequential model: on real GitHub jobs run in parallel and on a failure the others are cancelled. The script `matrix.py` uses only the standard library (Python 3.13):
+
+```python
+import hashlib
+from itertools import product
+
+def expand(matrix, exclude=(), include=()):
+    """Expand a build matrix like GitHub Actions: product, minus exclude, plus include."""
+    keys = list(matrix)
+    jobs = [dict(zip(keys, combo)) for combo in product(*matrix.values())]
+    jobs = [j for j in jobs if not any(all(j.get(k) == v for k, v in e.items()) for e in exclude)]
+    return jobs + list(include)
+
+m = {"os": ["ubuntu", "windows"], "python": ["3.12", "3.13", "3.14"]}
+jobs = expand(m, exclude=[{"os": "windows", "python": "3.12"}], include=[{"os": "ubuntu", "python": "3.15", "experimental": True}])
+print(len(jobs), "jobs:")
+for j in jobs: print(" ", j)
+
+# Cache: the key is a hash of the lock file, so it changes only when dependencies change.
+cache = {}
+def restore_or_install(lockfile_text, os_name):
+    key = f"{os_name}-pip-" + hashlib.sha256(lockfile_text.encode()).hexdigest()[:8]
+    if key in cache:
+        return key, "hit (install skipped)"
+    cache[key] = "installed packages"
+    return key, "miss (install, then save)"
+req = "pytest==8.3.0\npytest-cov==5.0.0\n"
+for text in (req, req, req + "ruff==0.6.0\n"):
+    print(restore_or_install(text, "ubuntu"))
+print("other OS:", restore_or_install(req, "windows"))
+
+# fail-fast: stop the rest of the matrix on first failure (default true)
+def run_matrix(jobs, broken, fail_fast):
+    done, cancelled = [], []
+    failed = False
+    for j in jobs:
+        if failed and fail_fast:
+            cancelled.append((j["os"], j["python"])); continue
+        ok = (j["os"], j["python"]) != broken
+        done.append(((j["os"], j["python"]), "ok" if ok else "FAIL"))
+        failed = failed or not ok
+    return len(done), len(cancelled)
+print("fail-fast true:", run_matrix(jobs, ("ubuntu", "3.13"), True), "| false:", run_matrix(jobs, ("ubuntu", "3.13"), False))
+```
+
+```text
+6 jobs:
+  {'os': 'ubuntu', 'python': '3.12'}
+  {'os': 'ubuntu', 'python': '3.13'}
+  {'os': 'ubuntu', 'python': '3.14'}
+  {'os': 'windows', 'python': '3.13'}
+  {'os': 'windows', 'python': '3.14'}
+  {'os': 'ubuntu', 'python': '3.15', 'experimental': True}
+('ubuntu-pip-962e2145', 'miss (install, then save)')
+('ubuntu-pip-962e2145', 'hit (install skipped)')
+('ubuntu-pip-5dc4a34c', 'miss (install, then save)')
+other OS: ('windows-pip-962e2145', 'miss (install, then save)')
+fail-fast true: (2, 4) | false: (6, 0)
+```
+
+### Walkthrough
+
+- The matrix: 2 OS × 3 versions = 6 combinations, minus the excluded pair `windows`/`3.12` makes 5, plus the added experimental one makes 6 jobs. The `include` entry may add its own fields (`experimental`) that other jobs lack.
+- The cache: the first run is a miss and an install, the second with the same file is a hit (`hit`) and adding `ruff` changes the hash and the key (`5dc4a34c`) so the cache is updated. The key includes the OS: on Windows the same file does not use the Ubuntu cache (`miss`) because binary packages differ.
+- `fail-fast`: when enabled after the first error the other 4 jobs are cancelled (`(2, 4)`), when disabled all 6 are executed (`(6, 0)`). Disabling is useful when the whole list of failures by version is needed.
+
+## When to use what
+
+| Technique | Suits | Does not suit, better |
+|---|---|---|
+| a version matrix | a library for several language versions and OS | an application that runs in one container |
+| `exclude` / `include` | remove the impossible, add the experimental | many exclusions: simplify the matrix |
+| a dependency cache | installation takes noticeable time | dependencies install in seconds |
+| `fail-fast: false` | a full report on the matrix is needed | saving minutes matters more |
+
+Comparison: a cache reduces time but does not guarantee reproducibility; pinned versions (a lock file) and a build container give accuracy and a cache gives speed. More on containers is in [module 08](../08-containers-in-ci/basics.en.md) and on speed in [module 17](../17-performance-and-monorepos/basics.en.md).
+
+## Try it yourself
+
+1. Add `ubuntu`/`3.14` to `exclude` as well. How many jobs remain?
+2. What happens to the cache if the key does not include the hash of the dependency file?
+3. When is `fail-fast: false` justified?
+
+<details>
+<summary>Answers</summary>
+
+1. Five: 6 minus one more combination.
+2. The key does not change when dependencies change so the cache keeps a stale set of packages and the build uses old versions until the cache is cleared.
+3. When one failure does not allow judging the others (different OS, versions): a full list of problematic combinations is needed.
+
+</details>
+
+## Summary
+
+- A matrix checks a project on several OS and versions with one description.
+- `exclude` removes impossible combinations and `include` adds special ones.
+- A cache key is built from the hash of the dependency file and the OS.
+- `fail-fast` cancels the other jobs after the first failure.
+
+**Next:** step syntax has been used minimally so far; expressions, contexts and environment variables are in the module [Workflow syntax](../05-workflow-syntax/basics.en.md).
 
 ## Related materials
 
