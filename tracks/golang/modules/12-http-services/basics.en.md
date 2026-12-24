@@ -9,7 +9,7 @@ part: 2
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 12 · HTTP services: basics
@@ -18,7 +18,27 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Server and client.
+## What this module is about
+
+The data in [module 11](../11-io-and-encoding/basics.en.md) was read from files and strings and more often it arrives over a network. The module shows how to write an HTTP service on the standard library: routes, a JSON API, a client with a timeout, middleware and a stop. The contexts from [module 10](../10-synchronization-and-context/basics.en.md) are needed to cancel requests. By the end of the module the reader can:
+
+- register routes with a method and path parameters (`GET /users/{id}`);
+- write a JSON API handler with the right response codes;
+- create a client with a timeout and close the response body;
+- wrap handlers in middleware and stop the server gracefully.
+
+## The model: a reception desk with handlers
+
+An **HTTP server** accepts requests and for each one calls a **handler** — an object with the method `ServeHTTP(w, r)`: `r` describes the request and the response is written to `w`. A **router (`ServeMux`)** picks a handler by method and path. An analogy: a reception desk in a building: from the request "where to" the administrator sends the visitor to the right office. **Middleware** is a wrapper around a handler that does something common to all (a log, a permission check): `func(http.Handler) http.Handler`. For each request the server starts a separate goroutine from [module 09](../09-goroutines-and-channels/basics.en.md).
+
+```mermaid
+flowchart LR
+  C["client"] -->|"GET /users/42"| S["http.Server"]
+  S --> M1["logging middleware"] --> M2["ServeMux"]
+  M2 -->|"GET /users/{id}"| H1["handler: user"]
+  M2 -->|"no match"| E["404 / 405"]
+  H1 -->|"JSON + status"| C
+```
 
 ## Routing
 
@@ -196,6 +216,112 @@ context: true
 ```
 
 Always close the response body and read it out so the connection is reused. Create the client and its transport once and share them between goroutines.
+
+## A scenario: a real server, middleware and a graceful stop
+
+The examples above called a handler without a network. This program starts a real server on a free port, wraps the handler in middleware (a function "handler → handler"), makes a request and stops the server gracefully.
+
+```go
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"time"
+)
+
+// logging is a middleware: a function from a handler to a handler.
+func logging(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		next.ServeHTTP(w, r)
+		fmt.Println("log:", r.Method, r.URL.Path, time.Since(start) < time.Second)
+	})
+}
+
+func main() {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /hello/{name}", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "hello, %s", r.PathValue("name"))
+	})
+
+	ln, err := net.Listen("tcp", "127.0.0.1:0") // a free port
+	if err != nil {
+		panic(err)
+	}
+	srv := &http.Server{Handler: logging(mux), ReadHeaderTimeout: 5 * time.Second}
+	done := make(chan error, 1)
+	go func() { done <- srv.Serve(ln) }()
+
+	res, err := http.Get("http://" + ln.Addr().String() + "/hello/gopher")
+	if err != nil {
+		panic(err)
+	}
+	body, _ := io.ReadAll(res.Body)
+	res.Body.Close()
+	fmt.Println(res.StatusCode, string(body))
+
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	fmt.Println("shutdown:", srv.Shutdown(ctx)) // waits for in-flight requests
+	fmt.Println("serve returned:", errors.Is(<-done, http.ErrServerClosed))
+}
+```
+
+```text
+log: GET /hello/gopher true
+200 hello, gopher
+shutdown: <nil>
+serve returned: true
+```
+
+### Walkthrough
+
+- `net.Listen` with port `0` picks a free port and the address is taken from `ln.Addr()`: this way tests and examples do not conflict on ports. `srv.Serve(ln)` blocks so it is started in a goroutine.
+- `logging` wraps any `http.Handler`: first `next` is called and then a log line is printed. Middleware chains are built by nesting (`logging(auth(mux))`).
+- The server sets `ReadHeaderTimeout`: without it a slow client can hold a connection forever.
+- `srv.Shutdown(ctx)` stops accepting new connections and waits for current requests to finish; after it `Serve` returns `http.ErrServerClosed` which is a normal result and not an error.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a small JSON API, internal services | `net/http` and `ServeMux` | a heavy framework |
+| logic common to all routes | middleware | copying code into every handler |
+| calling another service | an `http.Client` with `Timeout` or a context | `http.Get` without a deadline |
+| checking a handler without a network | `httptest.NewRecorder` | starting a real server in every test |
+| complex routing, validation, documentation (OpenAPI) | a framework or code generation | manual checking of every field |
+
+Comparison with analogues: Since Go 1.22 the standard router understands the method and path parameters and many services manage without third-party ones. Compared with [ASP.NET Core minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md) and [FastAPI](../../../python/modules/19-web-fastapi/overview.en.md) Go requires parsing the body and writing responses by hand but gives a single binary without a runtime. API principles are in [system design](../../../system-design/modules/05-api-design/overview.en.md). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What does the server return for `DELETE /users/42` if only `GET /users/{id}` is registered?
+2. Why does `client.Get` not return `err` for a 404 response?
+3. What happens without `return` after `writeJSON(... 400 ...)` in a handler?
+
+<details>
+<summary>Answers</summary>
+
+1. `405 Method Not Allowed`: the path is known and the method is not; an unknown path gives `404` (checked in the section on routing).
+2. A 404 response is a correct HTTP response: an error is returned only on a transport failure or a timeout. The status code is checked by hand.
+3. Execution continues and appends a second response: the status is already sent, a second `WriteHeader` is ignored and an extra JSON lands in the body; this is a classic bug.
+
+</details>
+
+## Summary
+
+- A handler is `ServeHTTP(w, r)`; `ServeMux` picks it by method and path and parameters are read through `r.PathValue`.
+- A JSON API sets the `Content-Type` header before `WriteHeader`, limits the body with `MaxBytesReader` and validates input (400, 413, 422).
+- A client always gets a timeout or a context; the response body is closed and read out; a 404 is not an error.
+- Middleware is a function `func(http.Handler) http.Handler`; chains are built by nesting.
+- A server sets `ReadHeaderTimeout`, is stopped with `Shutdown(ctx)` and `ErrServerClosed` is the normal result of `Serve`.
+
+**Next:** how to work with a relational database from Go — `database/sql`, transactions and a connection pool — in [module 13](../13-databases/basics.en.md).
 
 ## Related materials
 

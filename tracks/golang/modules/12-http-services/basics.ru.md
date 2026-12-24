@@ -9,7 +9,7 @@ part: 2
 tags: [golang, http, rest-api, middleware, graceful-shutdown]
 versions: "Go 1.27; net/http"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 12 · HTTP-сервисы: базовая теория
@@ -18,7 +18,27 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Сервер и клиент.
+## О чём этот модуль
+
+Данные из [модуля 11](../11-io-and-encoding/basics.ru.md) читались из файлов и строк, а чаще их присылают по сети. Модуль показывает, как на стандартной библиотеке написать HTTP-сервис: маршруты, JSON-API, клиент с тайм-аутом, middleware и остановку. Контексты из [модуля 10](../10-synchronization-and-context/basics.ru.md) нужны для отмены запросов. К концу модуля читатель умеет:
+
+- регистрировать маршруты с методом и параметрами пути (`GET /users/{id}`);
+- писать обработчик JSON-API с правильными кодами ответов;
+- создавать клиента с тайм-аутом и закрывать тело ответа;
+- оборачивать обработчики в middleware и останавливать сервер плавно.
+
+## Модель: стойка регистрации с обработчиками
+
+**HTTP-сервер** принимает запросы и для каждого вызывает **обработчик (handler)** — объект с методом `ServeHTTP(w, r)`: `r` описывает запрос, в `w` пишется ответ. **Маршрутизатор (`ServeMux`)** выбирает обработчик по методу и пути. Аналогия: стойка регистрации в здании: по запросу «куда» администратор направляет посетителя в нужный кабинет. **Middleware** — обёртка вокруг обработчика, которая делает общее для всех дело (журнал, проверка прав): `func(http.Handler) http.Handler`. Для каждого запроса сервер запускает отдельную горутину из [модуля 09](../09-goroutines-and-channels/basics.ru.md).
+
+```mermaid
+flowchart LR
+  C["client"] -->|"GET /users/42"| S["http.Server"]
+  S --> M1["logging middleware"] --> M2["ServeMux"]
+  M2 -->|"GET /users/{id}"| H1["handler: user"]
+  M2 -->|"no match"| E["404 / 405"]
+  H1 -->|"JSON + status"| C
+```
 
 ## Маршруты
 
@@ -196,6 +216,112 @@ context: true
 ```
 
 Тело ответа всегда закрывайте и дочитывайте: тогда соединение переиспользуется. Клиент и его транспорт создают один раз и разделяют между горутинами.
+
+## Сценарий: настоящий сервер, middleware и плавная остановка
+
+Примеры выше вызывали обработчик без сети. Эта программа поднимает настоящий сервер на свободном порту, оборачивает обработчик в middleware (функцию «обработчик → обработчик»), делает запрос и корректно останавливает сервер.
+
+```go
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"time"
+)
+
+// logging is a middleware: a function from a handler to a handler.
+func logging(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		next.ServeHTTP(w, r)
+		fmt.Println("log:", r.Method, r.URL.Path, time.Since(start) < time.Second)
+	})
+}
+
+func main() {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /hello/{name}", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "hello, %s", r.PathValue("name"))
+	})
+
+	ln, err := net.Listen("tcp", "127.0.0.1:0") // a free port
+	if err != nil {
+		panic(err)
+	}
+	srv := &http.Server{Handler: logging(mux), ReadHeaderTimeout: 5 * time.Second}
+	done := make(chan error, 1)
+	go func() { done <- srv.Serve(ln) }()
+
+	res, err := http.Get("http://" + ln.Addr().String() + "/hello/gopher")
+	if err != nil {
+		panic(err)
+	}
+	body, _ := io.ReadAll(res.Body)
+	res.Body.Close()
+	fmt.Println(res.StatusCode, string(body))
+
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	fmt.Println("shutdown:", srv.Shutdown(ctx)) // waits for in-flight requests
+	fmt.Println("serve returned:", errors.Is(<-done, http.ErrServerClosed))
+}
+```
+
+```text
+log: GET /hello/gopher true
+200 hello, gopher
+shutdown: <nil>
+serve returned: true
+```
+
+### Разбор
+
+- `net.Listen` с портом `0` выбирает свободный порт, адрес берётся из `ln.Addr()`: так тесты и примеры не конфликтуют по портам. `srv.Serve(ln)` блокируется, поэтому запускается в горутине.
+- `logging` оборачивает любой `http.Handler`: сначала вызывается `next`, затем печатается строка журнала. Цепочки middleware строятся вложением (`logging(auth(mux))`).
+- Сервер задаёт `ReadHeaderTimeout`: без него медленный клиент может держать соединение бесконечно.
+- `srv.Shutdown(ctx)` перестаёт принимать новые соединения и ждёт завершения текущих запросов; после него `Serve` возвращает `http.ErrServerClosed`, а это штатный результат, а не ошибка.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| небольшой JSON-API, внутренние сервисы | `net/http` и `ServeMux` | тяжёлый фреймворк |
+| общая логика для всех маршрутов | middleware | копирование кода в каждый обработчик |
+| вызвать чужой сервис | `http.Client` с `Timeout` или контекстом | `http.Get` без срока |
+| проверить обработчик без сети | `httptest.NewRecorder` | запуск реального сервера в каждом тесте |
+| сложная маршрутизация, валидация, документация (OpenAPI) | фреймворк или генерация кода | ручная проверка каждого поля |
+
+Сравнение с аналогами: С версии Go 1.22 стандартный маршрутизатор понимает метод и параметры пути, и многие сервисы обходятся без сторонних. По сравнению с [ASP.NET Core minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.ru.md) и [FastAPI](../../../python/modules/19-web-fastapi/overview.ru.md) Go требует вручную разбирать тело и писать ответы, зато даёт один бинарник без среды выполнения. Принципы API — в [system design](../../../system-design/modules/05-api-design/overview.ru.md). Подробнее — в [продвинутой теории](advanced.ru.md).
+
+## Попробуйте сами
+
+1. Что вернёт сервер на `DELETE /users/42`, если зарегистрирован только `GET /users/{id}`?
+2. Почему `client.Get` на ответ 404 не возвращает `err`?
+3. Что произойдёт без `return` после `writeJSON(... 400 ...)` в обработчике?
+
+<details>
+<summary>Ответы</summary>
+
+1. `405 Method Not Allowed`: путь известен, метод нет; неизвестный путь даёт `404` (проверено в разделе про маршруты).
+2. Ответ 404 — корректный HTTP-ответ: ошибка возвращается только при сбое транспорта или тайм-ауте. Код состояния проверяют сами.
+3. Выполнение пойдёт дальше и дозапишет второй ответ: статус уже отправлен, второй `WriteHeader` игнорируется, в тело попадёт лишний JSON; это классическая ошибка.
+
+</details>
+
+## Итоги
+
+- Обработчик — `ServeHTTP(w, r)`; `ServeMux` выбирает его по методу и пути, параметры читают через `r.PathValue`.
+- JSON-API задаёт заголовок `Content-Type` до `WriteHeader`, ограничивает тело `MaxBytesReader` и проверяет вход (400, 413, 422).
+- У клиента всегда задают тайм-аут или контекст; тело ответа закрывают и дочитывают; код 404 — не ошибка.
+- Middleware — функция `func(http.Handler) http.Handler`; цепочки строятся вложением.
+- У сервера задают `ReadHeaderTimeout`, остановку выполняют `Shutdown(ctx)`, а `ErrServerClosed` — штатный результат `Serve`.
+
+**Дальше:** как работать с реляционной базой данных из Go — `database/sql`, транзакции, пул соединений — в [модуле 13](../13-databases/basics.ru.md).
 
 ## Связанные материалы
 
