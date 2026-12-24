@@ -9,7 +9,7 @@ part: 1
 tags: [git,branching-strategy,pull-request,trunk-based-development,git-tags,semver,conventional-commits,branch-protection]
 versions: "Git 2.53, GitHub (rulesets, branch protection)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Git для CI/CD: базовая теория
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Опирается на [01 · Что такое CI/CD](../01-what-is-cicd/basics.ru.md). Вывод получен в контейнере Ubuntu 26.04 с Git 2.53.0. Чтобы хеши коммитов совпадали при повторе, автор и дата коммитов зафиксированы переменными `GIT_AUTHOR_*`/`GIT_COMMITTER_*` (дата `2026-12-01T10:00:00Z`).
+
+## О чём этот модуль
+
+Конвейер запускается событиями репозитория: коммитом, pull request, тегом. Если ветки и слияния устроены хаотично, конвейер проверяет не то, что попадёт в выпуск. Модуль объясняет ветки, слияние с коммитом слияния, конфликты, pull request как точку проверки и теги как отметки выпусков; сквозной сценарий выполняет эти операции настоящим Git во временном репозитории. Опирается на [модуль 01](../01-what-is-cicd/basics.ru.md) (конвейер и событие, которое его запускает); команды Git подробно описаны в [треке Git](../../../git/overview.ru.md).
+
+К концу модуля читатель умеет:
+
+- работать в отдельной ветке и сливать её в `main` с коммитом слияния;
+- распознать конфликт слияния и отменить слияние;
+- объяснить роль pull request для конвейера;
+- поставить аннотированный тег выпуска.
 
 ## Ветки и коммиты
 
@@ -137,6 +148,130 @@ commit
 - ❌ Ветка живёт неделями → ✅ сливать маленькими частями.
 - ❌ Решать конфликт, не глядя на обе версии → ✅ понять, зачем менялась каждая.
 - ❌ Лёгкие теги для выпусков → ✅ `git tag -a`.
+
+## Аналогия: черновик и чистовик
+
+Статью пишут в черновике, а в журнал отправляют чистовик (`main`). Правки редактора идут в копию, и в чистовик попадают только после проверки (pull request). Если два автора правили одну строку, редактор выбирает вариант вручную (конфликт). Номер выпуска журнала — тег: по нему всегда можно найти, что именно напечатано.
+
+```mermaid
+gitGraph
+  commit id: "init"
+  branch feature/login
+  commit id: "add login"
+  checkout main
+  commit id: "hotfix"
+  merge feature/login
+  commit id: "v1.0.0" tag: "v1.0.0"
+```
+
+## Сценарий: ветка, слияние, конфликт и тег
+
+Скрипт создаёт временный репозиторий и вызывает `git` как внешнюю команду. Сначала ветка `feature/login` и слияние с `main` флагом `--no-ff`. Затем две ветки меняют одну и ту же строку файла, что вызывает конфликт. В конце ставится аннотированный тег. Скрипт `flow.py` использует только стандартную библиотеку Python 3.13 и установленный Git (проверено с Git 2.53 на Windows):
+
+```python
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+def git(cwd, *args, check=True):
+    env = dict(os.environ, GIT_AUTHOR_NAME="dev", GIT_AUTHOR_EMAIL="dev@example.com",
+               GIT_COMMITTER_NAME="dev", GIT_COMMITTER_EMAIL="dev@example.com")
+    r = subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(r.stderr)
+    return r
+
+def commit(d, name, text, msg):
+    Path(d, name).write_text(text)
+    git(d, "add", name)
+    git(d, "commit", "-q", "-m", msg)
+
+with tempfile.TemporaryDirectory() as d:
+    git(d, "init", "-q", "-b", "main")
+    commit(d, "app.txt", "v1\n", "init")
+    git(d, "switch", "-q", "-c", "feature/login")
+    commit(d, "login.txt", "login\n", "add login")
+    git(d, "switch", "-q", "main")
+    commit(d, "app.txt", "v1\nhotfix\n", "hotfix")
+    git(d, "merge", "-q", "--no-ff", "-m", "merge login", "feature/login")
+    log = git(d, "log", "--graph", "--format=%s").stdout
+    print(log.rstrip())
+    parents = git(d, "log", "-1", "--format=%p").stdout.split()
+    print("merge commit parents:", len(parents))
+
+    # a conflict: two branches change the same line
+    git(d, "switch", "-q", "-c", "fix-a"); commit(d, "app.txt", "A\n", "change a")
+    git(d, "switch", "-q", "main"); git(d, "switch", "-q", "-c", "fix-b"); commit(d, "app.txt", "B\n", "change b")
+    git(d, "switch", "-q", "fix-a")
+    r = git(d, "merge", "fix-b", check=False)
+    print("merge exit code:", r.returncode, "|", "CONFLICT" in r.stdout)
+    print("file during conflict:", Path(d, "app.txt").read_text().splitlines())
+    git(d, "merge", "--abort")
+    print("after abort:", Path(d, "app.txt").read_text().strip())
+
+    # tags mark releases
+    git(d, "switch", "-q", "main")
+    git(d, "tag", "-a", "v1.0.0", "-m", "release 1.0.0")
+    print("describe:", git(d, "describe", "--tags").stdout.strip())
+    print("tags:", git(d, "tag").stdout.split())
+```
+
+```text
+*   merge login
+|\  
+| * add login
+* | hotfix
+|/  
+* init
+merge commit parents: 2
+merge exit code: 1 | True
+file during conflict: ['<<<<<<< HEAD', 'A', '=======', 'B', '>>>>>>> fix-b']
+after abort: A
+describe: v1.0.0
+tags: ['v1.0.0']
+```
+
+### Разбор
+
+- Граф показывает ветку `feature/login` и коммит слияния `merge login` с двумя родителями (`merge commit parents: 2`). Так в истории видно, какие изменения пришли одной веткой, и конвейер запускается на результате слияния.
+- Конфликт: `git merge` вернул код `1`, а в файле появились маркеры `<<<<<<<`, `=======`, `>>>>>>>` с обоими вариантами. Git не угадывает: он останавливается и просит человека. Команда `git merge --abort` вернула файл к состоянию до слияния (`after abort: A`).
+- Тег: `git describe` выдал `v1.0.0`, потому что `HEAD` совпадает с тегом. Тег неподвижно указывает на коммит, поэтому по нему конвейер выпуска собирает ровно то, что было отмечено.
+
+## Когда что использовать
+
+| Подход | Подходит | Не подходит, лучше |
+|---|---|---|
+| слияние с `--no-ff` | нужна история веток и единица отката | линейная история важнее: `--squash` или `rebase` |
+| короткие ветки и частые слияния | быстрый CI, мало конфликтов | долгие ветки: конфликты копятся |
+| pull request с обязательными проверками | команда, ревью, защита `main` | личный репозиторий без ревью |
+| аннотированный тег | отметка выпуска, версия | промежуточные пометки: достаточно сообщений коммитов |
+
+Сравнение: стратегии ветвления — trunk-based (короткие ветки и частые слияния в `main`), Git Flow (долгоживущие `develop` и релизные ветки), GitHub Flow (`main` и короткие функциональные ветки). Для CI/CD чаще подходят короткие ветки: конвейер видит маленькие изменения. Детали — в [продвинутой теории модуля](advanced.ru.md).
+
+## Попробуйте сами
+
+1. Попробуйте `git merge --ff-only feature` при разошедшихся ветках. Что произойдёт?
+2. Поставьте тег `v1`, сделайте ещё один коммит и вызовите `git describe --tags`. Что увидите?
+3. Как разрешить конфликт вместо отмены слияния?
+
+<details>
+<summary>Ответы</summary>
+
+1. Команда завершится с ошибкой `fatal: Not possible to fast-forward, aborting.` (код `128`): перемотка невозможна, а `--ff-only` запрещает создавать коммит слияния.
+2. Вывод вида `v1-1-g<хэш>`: один коммит после тега и сокращённый хэш текущего коммита. Так видно, что сборка не равна выпуску.
+3. Открыть файл, оставить нужный вариант и удалить маркеры, затем выполнить `git add` и `git commit`; Git завершит слияние.
+
+</details>
+
+## Итоги
+
+- Конвейер запускается событиями репозитория, поэтому порядок веток определяет, что проверяется.
+- Слияние с `--no-ff` сохраняет единицу изменений и облегчает откат.
+- Конфликт решает человек; слияние можно отменить `git merge --abort`.
+- Аннотированный тег фиксирует выпуск и запускает конвейер выпуска.
+
+**Дальше:** события репозитория описаны; как записать реакцию на них в файле конвейера — в модуле [«GitHub Actions: основы»](../03-github-actions-basics/basics.ru.md).
 
 ## Связанные материалы
 

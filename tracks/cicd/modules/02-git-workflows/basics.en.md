@@ -9,7 +9,7 @@ part: 1
 tags: [git,branching-strategy,pull-request,trunk-based-development,git-tags,semver,conventional-commits,branch-protection]
 versions: "Git 2.53, GitHub (rulesets, branch protection)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Git for CI/CD: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [01 · What is CI/CD](../01-what-is-cicd/basics.en.md). The output was obtained in an Ubuntu 26.04 container with Git 2.53.0. To make commit hashes repeatable, the commit author and date are fixed with the `GIT_AUTHOR_*`/`GIT_COMMITTER_*` variables (date `2026-12-01T10:00:00Z`).
+
+## What this module is about
+
+A pipeline is started by repository events: a commit, a pull request, a tag. If branches and merges are chaotic the pipeline checks not what goes into the release. The module explains branches, a merge with a merge commit, conflicts, a pull request as a check point and tags as release marks; the through scenario performs these operations with a real Git in a temporary repository. It builds on [module 01](../01-what-is-cicd/basics.en.md) (a pipeline and the event that starts it); Git commands are described in detail in the [Git track](../../../git/overview.en.md).
+
+By the end of the module the reader can:
+
+- work in a separate branch and merge it into `main` with a merge commit;
+- recognize a merge conflict and abort a merge;
+- explain the role of a pull request for a pipeline;
+- put an annotated release tag.
 
 ## Branches and commits
 
@@ -137,6 +148,130 @@ commit
 - ❌ A branch lives for weeks → ✅ merge in small parts.
 - ❌ Resolving a conflict without looking at both versions → ✅ understand why each was changed.
 - ❌ Lightweight tags for releases → ✅ `git tag -a`.
+
+## An analogy: a draft and a fair copy
+
+An article is written as a draft and a fair copy (`main`) goes to the journal. An editor's corrections go to a copy and get into the fair copy only after a check (a pull request). If two authors edited one line the editor chooses a version manually (a conflict). The number of a journal issue is a tag: it always allows finding what exactly was printed.
+
+```mermaid
+gitGraph
+  commit id: "init"
+  branch feature/login
+  commit id: "add login"
+  checkout main
+  commit id: "hotfix"
+  merge feature/login
+  commit id: "v1.0.0" tag: "v1.0.0"
+```
+
+## A scenario: a branch, a merge, a conflict and a tag
+
+The script creates a temporary repository and calls `git` as an external command. First the branch `feature/login` and a merge with `main` with the flag `--no-ff`. Then two branches change the same line of a file which causes a conflict. At the end an annotated tag is put. The script `flow.py` uses only the Python 3.13 standard library and an installed Git (checked with Git 2.53 on Windows):
+
+```python
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+def git(cwd, *args, check=True):
+    env = dict(os.environ, GIT_AUTHOR_NAME="dev", GIT_AUTHOR_EMAIL="dev@example.com",
+               GIT_COMMITTER_NAME="dev", GIT_COMMITTER_EMAIL="dev@example.com")
+    r = subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(r.stderr)
+    return r
+
+def commit(d, name, text, msg):
+    Path(d, name).write_text(text)
+    git(d, "add", name)
+    git(d, "commit", "-q", "-m", msg)
+
+with tempfile.TemporaryDirectory() as d:
+    git(d, "init", "-q", "-b", "main")
+    commit(d, "app.txt", "v1\n", "init")
+    git(d, "switch", "-q", "-c", "feature/login")
+    commit(d, "login.txt", "login\n", "add login")
+    git(d, "switch", "-q", "main")
+    commit(d, "app.txt", "v1\nhotfix\n", "hotfix")
+    git(d, "merge", "-q", "--no-ff", "-m", "merge login", "feature/login")
+    log = git(d, "log", "--graph", "--format=%s").stdout
+    print(log.rstrip())
+    parents = git(d, "log", "-1", "--format=%p").stdout.split()
+    print("merge commit parents:", len(parents))
+
+    # a conflict: two branches change the same line
+    git(d, "switch", "-q", "-c", "fix-a"); commit(d, "app.txt", "A\n", "change a")
+    git(d, "switch", "-q", "main"); git(d, "switch", "-q", "-c", "fix-b"); commit(d, "app.txt", "B\n", "change b")
+    git(d, "switch", "-q", "fix-a")
+    r = git(d, "merge", "fix-b", check=False)
+    print("merge exit code:", r.returncode, "|", "CONFLICT" in r.stdout)
+    print("file during conflict:", Path(d, "app.txt").read_text().splitlines())
+    git(d, "merge", "--abort")
+    print("after abort:", Path(d, "app.txt").read_text().strip())
+
+    # tags mark releases
+    git(d, "switch", "-q", "main")
+    git(d, "tag", "-a", "v1.0.0", "-m", "release 1.0.0")
+    print("describe:", git(d, "describe", "--tags").stdout.strip())
+    print("tags:", git(d, "tag").stdout.split())
+```
+
+```text
+*   merge login
+|\  
+| * add login
+* | hotfix
+|/  
+* init
+merge commit parents: 2
+merge exit code: 1 | True
+file during conflict: ['<<<<<<< HEAD', 'A', '=======', 'B', '>>>>>>> fix-b']
+after abort: A
+describe: v1.0.0
+tags: ['v1.0.0']
+```
+
+### Walkthrough
+
+- The graph shows the branch `feature/login` and the merge commit `merge login` with two parents (`merge commit parents: 2`). So the history shows which changes came with one branch and the pipeline starts on the result of the merge.
+- The conflict: `git merge` returned code `1` and markers `<<<<<<<`, `=======`, `>>>>>>>` with both versions appeared in the file. Git does not guess: it stops and asks a person. The command `git merge --abort` returned the file to the state before the merge (`after abort: A`).
+- The tag: `git describe` gave `v1.0.0` because `HEAD` coincides with the tag. A tag points at a commit immovably so the release pipeline builds exactly what was marked.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| a merge with `--no-ff` | branch history and a unit of rollback are needed | a linear history matters more: `--squash` or `rebase` |
+| short branches and frequent merges | fast CI, few conflicts | long branches: conflicts accumulate |
+| a pull request with required checks | a team, review, a protected `main` | a personal repository without review |
+| an annotated tag | a release mark, a version | intermediate marks: commit messages suffice |
+
+Comparison: branching strategies — trunk-based (short branches and frequent merges into `main`), Git Flow (long-lived `develop` and release branches), GitHub Flow (`main` and short feature branches). For CI/CD short branches suit more often: the pipeline sees small changes. Details are in the [advanced theory of the module](advanced.en.md).
+
+## Try it yourself
+
+1. Try `git merge --ff-only feature` with diverged branches. What happens?
+2. Put a tag `v1`, make one more commit and call `git describe --tags`. What do you see?
+3. How can a conflict be resolved instead of aborting the merge?
+
+<details>
+<summary>Answers</summary>
+
+1. The command ends with the error `fatal: Not possible to fast-forward, aborting.` (code `128`): fast-forward is impossible and `--ff-only` forbids creating a merge commit.
+2. Output like `v1-1-g<hash>`: one commit after the tag and the short hash of the current commit. This shows that the build is not equal to the release.
+3. Open the file, keep the needed version and delete the markers, then run `git add` and `git commit`; Git will finish the merge.
+
+</details>
+
+## Summary
+
+- A pipeline is started by repository events so the order of branches determines what is checked.
+- A merge with `--no-ff` keeps a unit of changes and makes rollback easier.
+- A conflict is resolved by a person; a merge can be aborted with `git merge --abort`.
+- An annotated tag fixes a release and starts the release pipeline.
+
+**Next:** repository events are described; how to write the reaction to them in a pipeline file is in the module [GitHub Actions basics](../03-github-actions-basics/basics.en.md).
 
 ## Related materials
 
