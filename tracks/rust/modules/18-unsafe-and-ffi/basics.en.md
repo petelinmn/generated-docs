@@ -9,7 +9,7 @@ part: 3
 tags: [rust, unsafe, ffi, raw-pointers, memory-safety]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 18 · Unsafe and FFI: basics
@@ -18,7 +18,25 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-What `unsafe` permits and how to wrap it in safe code.
+## What this module is about
+
+The ownership and bounds checks from modules [02](../02-ownership-and-borrowing/basics.en.md) and [11](../11-smart-pointers/basics.en.md) are not omniscient: the compiler cannot prove some correct programs and C code has no checks at all. The `unsafe` block lets the author take responsibility. By the end of the module the reader can:
+
+- explain what `unsafe` permits and what it does not turn off;
+- work with raw pointers and write `// SAFETY:` comments;
+- hide `unsafe` behind a safe function like `split_at_mut`;
+- call C functions through `extern "C"` and `CString`.
+
+## The model: manual control in a car with autopilot
+
+Safe Rust is the autopilot: it does not let dangerous actions happen. `unsafe` is a manual mode for short stretches where the driver takes responsibility. The compiler still checks types and borrows inside the block but cannot check five operations: dereferencing a raw pointer, calling an `unsafe` function, accessing a `static mut`, implementing an `unsafe` trait and reading a `union` field. The author's task is to prove correctness and to **confine** `unsafe` to a small function with a safe interface: then the calling code is safe. **Undefined behavior (UB)** is a contract violation after which the compiler may generate any code.
+
+```mermaid
+flowchart TD
+  S["safe code"] --> W["safe wrapper: checks preconditions"]
+  W --> U["unsafe block: small, with // SAFETY:"]
+  U --> R["raw pointers / C functions"]
+```
 
 ## Raw pointers
 
@@ -162,6 +180,99 @@ fn main() {
 ```
 
 The `# Safety` section of the docs lists the caller's obligations.
+
+## A scenario: calling a C library through a safe wrapper
+
+C functions know nothing about Rust checks so every call to them is `unsafe`. The practice: declare the functions once and hide the contract behind a safe function.
+
+```rust
+use std::ffi::{CStr, CString, c_char, c_int};
+
+// Declarations of functions from the C standard library (edition 2024: `unsafe extern`).
+unsafe extern "C" {
+    fn strlen(s: *const c_char) -> usize;
+    fn abs(n: c_int) -> c_int;
+}
+
+// A safe wrapper: the unsafe contract is checked once, here.
+fn c_length(text: &str) -> Result<usize, std::ffi::NulError> {
+    let c_text = CString::new(text)?; // fails if the text contains a NUL byte
+    // SAFETY: `c_text` is a valid NUL-terminated string that lives through the call.
+    Ok(unsafe { strlen(c_text.as_ptr()) })
+}
+
+// A callback C code could call: the C ABI, no name mangling.
+#[unsafe(no_mangle)]
+pub extern "C" fn double_it(n: c_int) -> c_int {
+    n * 2
+}
+
+fn main() {
+    println!("{:?}", c_length("hello"));
+    println!("{}", c_length("a\0b").is_err());
+    // SAFETY: `abs` has no preconditions for this argument.
+    println!("{}", unsafe { abs(-5) });
+    println!("{}", double_it(21));
+
+    let owned = CString::new("round trip").unwrap();
+    // SAFETY: the pointer comes from a live CString and is NUL-terminated.
+    let back = unsafe { CStr::from_ptr(owned.as_ptr()) };
+    println!("{}", back.to_str().unwrap());
+}
+```
+
+```text
+Ok(5)
+true
+5
+42
+round trip
+```
+
+### Walkthrough
+
+- `unsafe extern "C"` declares functions from C (in edition 2024 the word `unsafe` is required). `strlen` or `abs` can be called only in an `unsafe` block.
+- `CString::new` appends the terminating NUL byte and rejects text with a NUL inside: the second call `c_length("a\0b")` is an error and the string never reaches C. So the check of obligations moves into the safe function and the calling code writes no `unsafe`.
+- `#[unsafe(no_mangle)] extern "C"` makes `double_it` available to C under its own name; calling it from Rust is ordinary.
+- `CStr::from_ptr` reads a C string back. The `// SAFETY:` comment before each block explains why the conditions hold: this is accepted practice.
+- If the obligations are broken, for example a pointer beyond the object is dereferenced, undefined behavior (UB) occurs: the program may crash, work with garbage or "work". The behavior is not defined so showing the output of such code is pointless.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| call a C library | `extern "C"` + a safe wrapper | `unsafe` calls all over the code |
+| a data structure that borrows cannot express | a small `unsafe` in a module | ordinary types and `Rc`/`RefCell` (if enough) |
+| a speed-up confirmed by profiling | `get_unchecked` with a proof | premature optimization |
+| two disjoint mutable parts of a slice | `split_at_mut` from `std` | your own implementation |
+| bypassing a borrow error "by eye" | does not suit | redesign the data structure |
+
+Comparison with analogues: In [C#](../../../csharp/modules/12a-span-and-memory/overview.en.md) the analogue is the `unsafe` context and pointers and in [Go](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.en.md) the `unsafe` package. The Rust difference: `unsafe` is an exception confined to a small block with a documented contract and not a mode of the whole program; the rest of the code keeps its guarantees. The price is the author's responsibility: the compiler cannot check `unsafe` (the tool [Miri](https://github.com/rust-lang/miri) helps). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What check does `assert!(mid <= len)` perform in `split_at_mut` and why is the `unsafe` block incorrect without it?
+2. What happens if `unsafe` is removed around the `strlen` call?
+3. Why does `c_length("a\0b")` return an error and not pass the string to C?
+
+<details>
+<summary>Answers</summary>
+
+1. It guarantees that both ranges lie inside the slice: with `mid > len` the second part would go out of bounds and `from_raw_parts_mut` would cause UB.
+2. The compile error `E0133: call to unsafe function is unsafe and requires unsafe block`: the compiler requires explicitly taking responsibility.
+3. `CString::new` rejects a NUL byte inside the text: C would consider the string ended there and would silently truncate it.
+
+</details>
+
+## Summary
+
+- `unsafe` permits five operations but does not turn off type and borrow checking.
+- Creating a raw pointer is safe and dereferencing it is not.
+- A safe wrapper checks preconditions and hides `unsafe`; every block is accompanied by `// SAFETY:`.
+- An `unsafe fn` documents the caller's obligations in a `# Safety` section.
+- FFI: `unsafe extern "C"`, `CString`/`CStr` and `#[unsafe(no_mangle)]`; breaking the contract is UB.
+
+**Next:** how to measure and speed up programs without giving up safety — in [module 19](../19-performance-and-memory/basics.en.md).
 
 ## Related materials
 
