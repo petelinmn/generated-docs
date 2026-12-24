@@ -9,7 +9,7 @@ part: 1
 tags: [service, clusterip, dns, endpointslice, load-balancing, port-forward]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Service and networking: basics
@@ -23,6 +23,17 @@ updated: 2026-12-10
 **Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
 
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-06`: `kubectl create namespace learn-06`.
+
+## What this module is about
+
+[Module 05](../05-deployments/basics.en.md) taught how to run several replicas of an application, but each has its own IP address, and it changes at every Pod replacement. Clients need a permanent address and traffic distribution between live replicas. A Service solves this task.
+
+By the end of the module the reader can:
+
+- describe a Service and link it to Pods through `selector` and `targetPort`;
+- explain how the cluster finds a Service by its DNS name;
+- read an EndpointSlice to understand who stands behind a Service;
+- find the cause when a Service does not answer: a typo in the selector, a wrong port, unready Pods.
 
 ## Why it matters
 
@@ -182,6 +193,105 @@ hello from web-8678fd4948-5tgw5
 
 `port-forward` to a Service picks one of the pods and connects you to it; it is a debugging tool, not a way to publish an application.
 
+## A scenario: a Service does not answer
+
+The shop team deployed a Deployment `web` (2 replicas) and a Service `web`, but a client Pod gets a refusal. The file contains two errors at once: a typo in the Service selector (`webb` instead of `web`) and a wrong `targetPort: 8080` (nginx listens on port 80, named `http` in the Pod):
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec:
+  selector: {app: webb}          # typo
+  ports:
+    - {name: http, port: 80, targetPort: 8080}   # wrong port
+```
+
+Diagnosis goes from the Service to the Pods:
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web
+NAME        ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+web-tv2pv   IPv4          <unset>   <unset>     2s
+$ kubectl -n learn-s06 exec client -- wget -qO- -T 3 http://web
+wget: can't connect to remote host (10.96.48.223): Connection refused
+$ kubectl -n learn-s06 describe svc web | grep -E "Selector|Endpoints|TargetPort"
+Selector:                 app=webb
+TargetPort:               8080/TCP
+Endpoints:
+```
+
+After fixing the selector to `app: web`:
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-tv2pv   IPv4          8080    10.244.0.26,10.244.0.27   13s
+$ kubectl -n learn-s06 exec client -- wget -qO- -T 3 http://web
+wget: can't connect to remote host (10.96.48.223): Connection refused
+```
+
+After fixing the port to `targetPort: http` (by the container port's name):
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web --no-headers
+web-tv2pv   IPv4   80   10.244.0.26,10.244.0.27   1m
+$ kubectl -n learn-s06 exec client -- wget -qO- -T 3 http://web | grep -o "<title>.*</title>"
+<title>Welcome to nginx!</title>
+```
+
+### Walkthrough
+
+- With the typo in the selector the list of addresses is empty (`<unset>`): no Pod matches the selector. The client-side error is `Connection refused`. An empty `ENDPOINTS` is the first sign of a wrong `selector`.
+- After fixing the selector addresses appeared, but the connection is still refused: traffic goes to port 8080, which nobody listens on. This is another cause of the same symptoms: the `PORTS` column says so (`8080`).
+- Specifying `targetPort: http` refers to the port's name in the Pod and spares one from desynchronising numbers: when the container's port changes the Service need not be changed.
+- The diagnosis rule: `get endpointslices` (are there addresses and which ports) → `describe svc` (selector, ports) → `get pods --show-labels` (do labels match) → a call from a Pod in the cluster.
+
+## Unready Pods
+
+A Service sends traffic only to ready Pods. A check: a readiness probe with a non-existent path `/nope` was added to the Deployment. A few seconds later the new Pod is `0/1 Running`, and the address slice marks it with a readiness flag:
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web \
+    -o jsonpath='{range .items[0].endpoints[*]}{.addresses[0]} ready={.conditions.ready}{"\n"}{end}'
+10.244.0.26 ready=true
+10.244.0.27 ready=true
+10.244.0.29 ready=false
+```
+
+Six requests in a row from the client succeeded: the unready Pod `10.244.0.29` got no traffic and the old two replicas kept answering. The old `Endpoints` object shows the same separation with the fields `addresses` and `notReadyAddresses`. So a Pod that failed the readiness check does not break the service — this is the protection on which safe updates rest ([module 11](../11-probes-and-resources/basics.en.md)).
+
+## When to use what
+
+| Task | Type | Why |
+|---|---|---|
+| calls between services inside the cluster | `ClusterIP` (the default) | a stable virtual address and DNS name |
+| access from outside for debugging | `kubectl port-forward` | temporary, no publishing |
+| simple access from outside on a node port | `NodePort` | opens a port on every node |
+| a public address in a cloud | `LoadBalancer` | the cloud creates a balancer |
+| HTTP routing by hosts and paths | Ingress or Gateway API ([module 09](../09-ingress-and-gateway-api/basics.en.md)) | one entry for many services |
+| direct access to each Pod (StatefulSet) | a headless Service (`clusterIP: None`) | DNS returns the Pods' addresses |
+| an external service under an internal name | `ExternalName` | a CNAME to an external address |
+
+Comparison: in Docker Compose services find each other by name in an internal network but live on one host. A Kubernetes Service gives the same at the cluster level and adds balancing and readiness accounting. Cloud load balancers and a service mesh (Istio, Linkerd) are built on top of this model ([microservices track](../../../microservices/overview.en.md)).
+
+## Try it yourself
+
+1. Deliberately make a typo in the Service `selector`. What do `get endpointslices` and the client call show?
+2. Fix the selector but leave the wrong `targetPort`. What is the symptom and where is its cause?
+3. Add a readiness check with a non-existent path to the Deployment. Will the unready Pod receive traffic?
+4. Why does `ping web` from a Pod not work while `wget` works?
+
+<details>
+<summary>Answers</summary>
+
+1. `ENDPOINTS <unset>` and `Connection refused`: no Pod matches the selector.
+2. There are addresses (the `PORTS` column shows `8080`), but the call also gives `Connection refused`: nobody listens on port 8080 in the container. The cause is the wrong `targetPort`.
+3. No: in the address slice it is marked `ready=false`, and requests go only to the two ready Pods.
+4. A ClusterIP is a virtual address: it exists only as redirect rules for the Service's TCP/UDP ports, there is no ICMP reply (ping), and a connection to port 80 is redirected to a Pod.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Calling pods by IP → ✅ use the Service name: a pod's IP changes.
@@ -189,6 +299,16 @@ hello from web-8678fd4948-5tgw5
 - ❌ A typo in `selector` or a wrong `targetPort` → ✅ the connection is refused (`Connection refused`); check `get endpoints`.
 - ❌ Expecting the short name to work from another namespace → ✅ use `service.namespace`.
 - ❌ Exposing an application outside through a ClusterIP → ✅ you need NodePort, LoadBalancer or Ingress.
+
+## Summary
+
+- A Service gives a group of Pods a permanent address and the DNS name `<service>.<namespace>.svc.cluster.local`.
+- Pods are chosen by `selector`; `port` is the Service's port, `targetPort` is the container's port (a number or a name).
+- A Service's list of addresses is an EndpointSlice: an empty list points to a typo in the selector, a foreign port to a wrong `targetPort`.
+- Only ready Pods receive traffic; unready ones are marked `ready=false`.
+- A ClusterIP is visible only inside the cluster; traffic is brought out by NodePort, LoadBalancer or Ingress.
+
+**Next:** applications need settings and secrets that are not baked into the image. [Module 07](../07-config-and-secrets/basics.en.md) shows ConfigMap and Secret and ways to pass them into a Pod.
 
 ## Related materials
 

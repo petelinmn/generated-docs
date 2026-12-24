@@ -9,7 +9,7 @@ part: 1
 tags: [service, clusterip, dns, endpointslice, load-balancing, port-forward]
 versions: "Kubernetes 1.37.0 (kind v0.34, CoreDNS, kube-proxy iptables), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Service и сеть: базовая теория
@@ -23,6 +23,17 @@ updated: 2026-12-10
 **Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
 
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-06`: `kubectl create namespace learn-06`.
+
+## О чём этот модуль
+
+[Модуль 05](../05-deployments/basics.ru.md) научил запускать несколько реплик приложения, но у каждой свой IP-адрес, и он меняется при каждой замене Pod'а. Клиентам нужен постоянный адрес и распределение трафика между живыми репликами. Эту задачу решает Service.
+
+К концу модуля читатель умеет:
+
+- описать Service и связать его с Pod'ами через `selector` и `targetPort`;
+- объяснить, как кластер находит Service по DNS-имени;
+- читать EndpointSlice, чтобы понять, кто стоит за Service;
+- найти причину, если Service не отвечает: опечатка в селекторе, неверный порт, неготовые Pod'ы.
 
 ## Зачем это нужно
 
@@ -182,6 +193,105 @@ hello from web-8678fd4948-5tgw5
 
 `port-forward` на Service выбирает один из подов и соединяет вас с ним; это отладочный инструмент, не способ публикации приложения.
 
+## Сценарий: Service не отвечает
+
+Команда магазина развернула Deployment `web` (2 реплики) и Service `web`, но клиентский Pod получает отказ. Файл содержит две ошибки сразу: в селекторе Service опечатка (`webb` вместо `web`) и неверный `targetPort: 8080` (nginx слушает порт 80, помеченный в Pod'е именем `http`):
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec:
+  selector: {app: webb}          # typo
+  ports:
+    - {name: http, port: 80, targetPort: 8080}   # wrong port
+```
+
+Диагностика идёт от Service к Pod'ам:
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web
+NAME        ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+web-tv2pv   IPv4          <unset>   <unset>     2s
+$ kubectl -n learn-s06 exec client -- wget -qO- -T 3 http://web
+wget: can't connect to remote host (10.96.48.223): Connection refused
+$ kubectl -n learn-s06 describe svc web | grep -E "Selector|Endpoints|TargetPort"
+Selector:                 app=webb
+TargetPort:               8080/TCP
+Endpoints:
+```
+
+После исправления селектора на `app: web`:
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+web-tv2pv   IPv4          8080    10.244.0.26,10.244.0.27   13s
+$ kubectl -n learn-s06 exec client -- wget -qO- -T 3 http://web
+wget: can't connect to remote host (10.96.48.223): Connection refused
+```
+
+После исправления порта на `targetPort: http` (по имени порта контейнера):
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web --no-headers
+web-tv2pv   IPv4   80   10.244.0.26,10.244.0.27   1m
+$ kubectl -n learn-s06 exec client -- wget -qO- -T 3 http://web | grep -o "<title>.*</title>"
+<title>Welcome to nginx!</title>
+```
+
+### Разбор
+
+- С опечаткой в селекторе список адресов пуст (`<unset>`): под селектор не подходит ни один Pod. Ошибка на стороне клиента — `Connection refused`. Пустой `ENDPOINTS` — первый признак неверного `selector`.
+- После исправления селектора адреса появились, но соединение всё ещё отказано: трафик идёт на порт 8080, который никто не слушает. Это другая причина тех же симптомов: об этом говорит колонка `PORTS` (`8080`).
+- Указание `targetPort: http` ссылается на имя порта в Pod'е и избавляет от рассинхронизации номеров: при смене порта контейнера Service менять не нужно.
+- Правило диагностики: `get endpointslices` (есть ли адреса и какие порты) → `describe svc` (селектор, порты) → `get pods --show-labels` (совпадают ли метки) → вызов из Pod'а в кластере.
+
+## Неготовые Pod'ы
+
+Service отправляет трафик только готовым Pod'ам. Проверка: у Deployment добавлена проба готовности с несуществующим путём `/nope`. Через несколько секунд новый Pod `0/1 Running`, а срез адресов отмечает его признаком готовности:
+
+```text
+$ kubectl -n learn-s06 get endpointslices -l kubernetes.io/service-name=web \
+    -o jsonpath='{range .items[0].endpoints[*]}{.addresses[0]} ready={.conditions.ready}{"\n"}{end}'
+10.244.0.26 ready=true
+10.244.0.27 ready=true
+10.244.0.29 ready=false
+```
+
+Шесть запросов подряд от клиента завершились успешно: неготовый Pod `10.244.0.29` трафика не получал, а старые две реплики продолжали отвечать. Старый объект `Endpoints` показывает то же разделение полями `addresses` и `notReadyAddresses`. Поэтому Pod, который не прошёл проверку готовности, не ломает сервис — это защита, на которой держатся безопасные обновления ([модуль 11](../11-probes-and-resources/basics.ru.md)).
+
+## Когда что использовать
+
+| Задача | Тип | Почему |
+|---|---|---|
+| вызовы между сервисами внутри кластера | `ClusterIP` (по умолчанию) | стабильный виртуальный адрес и DNS-имя |
+| доступ снаружи для отладки | `kubectl port-forward` | временно, без публикации |
+| простой доступ снаружи на порт узла | `NodePort` | открывает порт на каждом узле |
+| публичный адрес в облаке | `LoadBalancer` | облако создаёт балансировщик |
+| HTTP-маршрутизация по хостам и путям | Ingress или Gateway API ([модуль 09](../09-ingress-and-gateway-api/basics.ru.md)) | один вход для многих сервисов |
+| прямой доступ к каждому Pod'у (StatefulSet) | headless Service (`clusterIP: None`) | DNS возвращает адреса Pod'ов |
+| внешний сервис под внутренним именем | `ExternalName` | CNAME на внешний адрес |
+
+Сравнение: в Docker Compose сервисы находят друг друга по имени во внутренней сети, но живут на одном хосте. Service в Kubernetes даёт то же на уровне кластера и добавляет балансировку и учёт готовности. Облачные балансировщики и service mesh (Istio, Linkerd) строятся поверх этой модели ([трек microservices](../../../microservices/overview.ru.md)).
+
+## Попробуйте сами
+
+1. Намеренно сделайте опечатку в `selector` Service. Что покажут `get endpointslices` и вызов клиента?
+2. Исправьте селектор, но оставьте неверный `targetPort`. Какой симптом и где его причина?
+3. Добавьте к Deployment проверку готовности с несуществующим путём. Получит ли неготовый Pod трафик?
+4. Почему `ping web` из Pod'а не работает, а `wget` работает?
+
+<details>
+<summary>Ответы</summary>
+
+1. `ENDPOINTS <unset>` и `Connection refused`: под селектор не подходит ни один Pod.
+2. Адреса есть (колонка `PORTS` показывает `8080`), но вызов тоже даёт `Connection refused`: на порту 8080 в контейнере никто не слушает. Причина — неверный `targetPort`.
+3. Нет: в срезе адресов он отмечен `ready=false`, а запросы идут только к двум готовым Pod'ам.
+4. ClusterIP — виртуальный адрес: он существует только как правила перенаправления TCP/UDP-портов Service, ICMP-ответа (ping) нет, а соединение на порт 80 перенаправляется на Pod.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Обращаться к подам по IP → ✅ использовать имя Service: IP пода меняется.
@@ -189,6 +299,16 @@ hello from web-8678fd4948-5tgw5
 - ❌ Опечатка в `selector` или неверный `targetPort` → ✅ соединение отклоняется (`Connection refused`); проверьте `get endpoints`.
 - ❌ Ждать, что короткое имя работает из другого namespace → ✅ использовать `сервис.namespace`.
 - ❌ Выставлять приложение наружу через ClusterIP → ✅ нужен NodePort, LoadBalancer или Ingress.
+
+## Итоги
+
+- Service даёт группе Pod'ов постоянный адрес и DNS-имя `<service>.<namespace>.svc.cluster.local`.
+- Pod'ы выбираются по `selector`; `port` — порт Service, `targetPort` — порт контейнера (число или имя).
+- Список адресов Service — EndpointSlice: пустой список указывает на опечатку в селекторе, чужой порт — на неверный `targetPort`.
+- Трафик получают только готовые Pod'ы; неготовые отмечены `ready=false`.
+- ClusterIP виден только в кластере; наружу трафик выводят NodePort, LoadBalancer или Ingress.
+
+**Дальше:** приложениям нужны настройки и секреты, которые не зашиваются в образ. [Модуль 07](../07-config-and-secrets/basics.ru.md) показывает ConfigMap и Secret и способы передачи их в Pod.
 
 ## Связанные материалы
 
