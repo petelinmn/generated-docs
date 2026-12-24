@@ -9,7 +9,7 @@ part: 2
 tags: [iterator, iterable, for-of, spread, generator, yield, lazy-evaluation]
 versions: "ECMAScript 2025+, Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 # Итераторы и генераторы: основы
@@ -21,6 +21,17 @@ updated: 2026-11-23
 **Пререквизиты:** [07 · Массивы и коллекции](../07-arrays-and-collections/overview.ru.md), [10 · Замыкания и функциональный стиль](../10-closures-and-functional/overview.ru.md) · **Время:** ~2.5 ч
 
 Все примеры запускались на Node.js 24.15; файлы лежат рядом с `package.json` (`{"type": "module"}`).
+
+## О чём этот модуль
+
+Цикл `for...of`, расширение `[...x]`, деструктуризация массивов и `Map` работают с одним общим протоколом — итерацией. Модуль объясняет этот протокол, генераторы (`function*`), ленивые последовательности и вспомогательные методы итераторов на примере постраничного чтения заказов. Массивы, `Map` и `Set` из [модуля 07](../07-arrays-and-collections/basics.ru.md) — готовые итерируемые объекты, а функции из [модуля 10](../10-closures-and-functional/basics.ru.md) строят цепочки; генератор объединяет оба подхода и сохраняет своё состояние между обращениями.
+
+К концу модуля читатель умеет:
+
+- объяснить протокол `Symbol.iterator`, `next()` и `done`;
+- писать генераторы и делегировать другим через `yield*`;
+- читать данные лениво и останавливаться, когда результат найден;
+- делать свой класс итерируемым и использовать `take`, `map`, `filter` итераторов.
 
 ## Зачем это нужно
 
@@ -149,6 +160,149 @@ function* r() { yield 1; return 99; } console.log([...r()]);
 - `take` останавливает бесконечный перебор: `for...of` не доходит до конца.
 - `for...of` и spread **игнорируют** значение `return` (`99` в результат не попало).
 
+## Аналогия: раздача карточек по одной
+
+Обычный массив — стопка карточек на столе: все уже перед глазами и занимают место. Итератор — раздатчик, который выдаёт по одной карточке по запросу и помнит, где остановился. Генератор — раздатчик, которого «приостанавливает» оператор `yield`: он замирает на выдаче и продолжает с того же места, когда у него просят следующую. Если читателю хватило трёх карточек, остальные не достаются из ящика вовсе.
+
+```mermaid
+sequenceDiagram
+    participant C as consumer (find)
+    participant O as orders()
+    participant P as pages()
+    C->>O: next()
+    O->>P: next()
+    P-->>O: page 1 (yield)
+    O-->>C: order 1
+    Note over C,P: ... until the order is found
+    C->>O: return()
+    O->>P: return() runs finally
+```
+
+## Сценарий: постраничное чтение заказов
+
+Генератор `pages(size)` читает «базу» из семи заказов страницами и печатает сообщение при каждом чтении страницы, а `orders` разворачивает страницы в поток заказов. Так видно, сколько данных реально прочитано. Далее: цепочка методов итераторов, одноразовость генератора, ручной протокол, свой итерируемый класс и бесконечный генератор. Файл `pages.js`:
+
+```js
+// Iterators and generators: reading a paginated source lazily.
+const database = Array.from({ length: 7 }, (_, i) => ({ id: i + 1, total: (i + 1) * 100 }));
+let pagesRead = 0;
+
+function* pages(size) {
+  try {
+    for (let from = 0; from < database.length; from += size) {
+      pagesRead++;
+      console.log(`  (read page ${pagesRead})`);
+      yield database.slice(from, from + size);
+    }
+  } finally {
+    console.log('  (cleanup: connection closed)');
+  }
+}
+
+function* orders(size) {
+  for (const page of pages(size)) yield* page;
+}
+
+// lazy: only as many pages are read as needed
+console.log('first big order:', orders(3).find((o) => o.total >= 400));
+console.log('pages read:', pagesRead);
+
+// iterator helpers chain lazily as well
+pagesRead = 0;
+const top = orders(3).filter((o) => o.id % 2 === 1).map((o) => o.total).take(2).toArray();
+console.log('odd ids, first two totals:', top, '| pages read:', pagesRead);
+
+// a generator is single-use
+pagesRead = 0;
+const gen = orders(10);
+console.log([...gen].length, [...gen].length);
+
+// manual protocol
+const it = [10, 20][Symbol.iterator]();
+console.log(it.next(), it.next(), it.next());
+
+// your own iterable
+class DateRange {
+  constructor(from, days) { this.from = from; this.days = days; }
+  *[Symbol.iterator]() {
+    for (let d = 0; d < this.days; d++) yield new Date(this.from + d * 86400000).toISOString().slice(0, 10);
+  }
+}
+console.log([...new DateRange(Date.UTC(2024, 11, 30), 4)], Math.max(...[3, 9, 4]), Array.from(new DateRange(0, 2)));
+
+// infinite sequence + a two-way generator
+function* ids(start = 1) { let n = start; while (true) { const reset = yield n++; if (reset) n = start; } }
+const g = ids(100);
+console.log(g.next().value, g.next().value, g.next(true).value, g.next().value);
+
+// for...of over a Map, a string and an object (not iterable)
+for (const [k, v] of new Map([['a', 1]])) console.log(k, v);
+console.log([...'héé'].length);
+try { for (const x of { a: 1 }) { } } catch (e) { console.log(e.name + ':', e.message); }
+```
+
+```text
+  (read page 1)
+  (read page 2)
+  (cleanup: connection closed)
+first big order: { id: 4, total: 400 }
+pages read: 2
+  (read page 1)
+  (cleanup: connection closed)
+odd ids, first two totals: [ 100, 300 ] | pages read: 1
+  (read page 1)
+  (cleanup: connection closed)
+7 0
+{ value: 10, done: false } { value: 20, done: false } { value: undefined, done: true }
+[ '2024-12-30', '2024-12-31', '2025-01-01', '2025-01-02' ] 9 [ '1970-01-01', '1970-01-02' ]
+100 101 100 101
+a 1
+3
+TypeError: {(intermediate value)} is not iterable
+```
+
+### Разбор
+
+- `orders(3).find(...)` нашёл заказ №4 после чтения двух страниц: третья не прочитана вовсе, а `finally` в `pages` сработал сразу после находки (`cleanup: connection closed`). Когда потребитель прекращает перебор раньше конца (`find`, `take`, `break`), он вызывает у генератора `return()`, и блоки `finally` выполняются. Поэтому генераторы подходят для ресурсов, которые нужно закрыть.
+- Методы `filter`, `map`, `take`, `toArray` на итераторе (Node.js 22+) выстраиваются в ленивую цепочку: чтобы получить два нечётных заказа, прочитана одна страница (`pages read: 1`). Тот же код через массивы `.filter().map().slice(0, 2)` сначала прочитал бы всё.
+- Генератор одноразовый: `[...gen].length` даёт `7`, а второй раз — `0`, потому что итератор уже исчерпан. Итерируемый объект (массив, `Map`, наш `DateRange`) создаёт новый итератор при каждом `for...of`; итератор (результат вызова генератора) нужно создавать заново.
+- Ручной протокол: `[10, 20][Symbol.iterator]()` возвращает итератор, `next()` отдаёт `{ value, done }`, а после конца — `{ value: undefined, done: true }`. Любой объект с методом `[Symbol.iterator]()`, возвращающим такой итератор, итерируем. Класс `DateRange` реализует его генератором `*[Symbol.iterator]()`, после чего работают `...`, `Array.from` и `for...of`.
+- Генератор `ids` бесконечен, но безопасен: значения вычисляются по запросу. `yield` возвращает значение наружу, а аргумент `next(true)` приходит внутрь как результат выражения `yield`: второй `next(true)` сбросил счётчик к `100`. Бесконечный генератор нельзя разворачивать через `[...]`, его ограничивают `take`, `break` или `return`.
+- Строки итерируются по символам Unicode (`[...'héé'].length` равно `3`), а обычный объект не итерируем: `for (const x of { a: 1 })` даёт `TypeError ... is not iterable`. Для объектов берут `Object.entries(obj)`.
+
+## Итераторы в повседневном коде
+
+Протокол итерации стоит за большинством привычных конструкций: `for...of` по массиву, `new Set(iterable)`, `Promise.all(iterable)`, `Object.fromEntries(iterable)`, `Array.from`. Поэтому любой генератор можно передать в эти функции без преобразований. Метод `entries()` у массива и `Map` возвращает итератор пар, а `keys()` и `values()` — итераторы ключей и значений: для них нет смысла делать массив, если нужен только перебор. На практике генераторы чаще всего нужны в трёх местах: чтение больших или постраничных источников, бесконечные счётчики и идентификаторы, обход деревьев через `yield*` (рекурсивный генератор отдаёт узлы по одному, а не собирает весь список).
+
+## Когда что использовать
+
+| Задача | Решение | Почему |
+|---|---|---|
+| данные небольшие, нужен весь список | массив | просто |
+| источник большой или постраничный | генератор | читает по мере надобности |
+| остановиться на первом подходящем | `find`, `take`, `break` над итератором | остальное не читается |
+| свой класс работает в `for...of` | `*[Symbol.iterator]()` | протокол |
+| бесконечная последовательность | генератор с `take` | значения по запросу |
+| асинхронные страницы | `async function*` и `for await` | ([модуль 12](../12-promises-and-async-await/basics.ru.md)) |
+| цепочка `map`/`filter` над итератором | методы итератора (Node.js 22+) | без промежуточных массивов |
+
+Сравнение: генераторы JavaScript похожи на генераторы Python (`yield`, `yield from` ↔ `yield*`) ([Python: итераторы и генераторы](../../../python/modules/07-iterators-and-generators/basics.ru.md)) и на `IEnumerable` с `yield return` в C#. Отличие JavaScript — двусторонний `next(value)` и вызов `return()` при раннем выходе. Для асинхронных потоков данных есть `async function*`, а для потоков в Node.js ([модуль 16](../16-nodejs-files-streams-processes/overview.ru.md)) — `Readable` с тем же протоколом `for await`.
+
+## Попробуйте сами
+
+1. Что выведет `const it = orders(3); it.next(); it.return(); console.log(it.next())`? Напечатается ли `cleanup`?
+2. Что произойдёт, если в `ids` убрать `while (true)` и написать `return n`?
+3. Как сделать итерируемым объект `{ a: 1, b: 2 }` в `for...of`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `{ value: undefined, done: true }`; да, `cleanup` напечатается при `return()`, потому что генератор был приостановлен внутри `try`.
+2. Генератор отдаст одно значение через `return` (оно попадёт в `{ value, done: true }`, но `for...of` и `[...]` значение `return` не показывают), поэтому последовательность станет пустой при переборе.
+3. Перебирать `Object.entries(obj)` или добавить объекту метод `*[Symbol.iterator]() { yield* Object.entries(this); }`.
+
+</details>
+
 ## Ошибки новичков
 
 - ❌ Перебирать обычный объект через `for...of` → ✅ `Object.entries(obj)`.
@@ -156,6 +310,16 @@ function* r() { yield 1; return 99; } console.log([...r()]);
 - ❌ Использовать генератор повторно → ✅ создать новый вызовом функции.
 - ❌ Ждать `yield` из `return` в `for...of` → ✅ использовать `yield`.
 - ❌ Вызывать `new` для генератора → ✅ обычный вызов (`new gen()` — `TypeError`).
+
+## Итоги
+
+- Итерируемый объект имеет `[Symbol.iterator]()`, итератор — `next()` с `{ value, done }`.
+- `for...of`, `...`, `Array.from`, деструктуризация и `Map`/`Set` используют один протокол.
+- Генератор приостанавливается на `yield`, хранит состояние и вычисляет значения лениво; `yield*` делегирует.
+- Ранний выход вызывает `return()` и блоки `finally`; генератор одноразовый.
+- Методы итераторов (`map`, `filter`, `take`, `toArray`) дают ленивые цепочки.
+
+**Дальше:** в сценарии страницы читались синхронно, а настоящая база или сеть отвечают с задержкой. Как ждать результата, не блокируя программу, объясняет [модуль 12](../12-promises-and-async-await/basics.ru.md).
 
 ## Связанные материалы
 
