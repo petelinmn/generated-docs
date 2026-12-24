@@ -24,6 +24,17 @@ updated: 2026-11-22
 
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-09`. Контроллеры ставятся в одноразовый кластер; их установка описана в разделах ниже.
 
+## О чём этот модуль
+
+[Service](../06-services/basics.ru.md) даёт приложению стабильный адрес внутри кластера, но пользователи приходят снаружи, по доменным именам и путям, и им нужен HTTPS. Этот модуль показывает два способа описать «входную дверь» кластера: Ingress и более новый Gateway API.
+
+К концу модуля читатель умеет:
+
+- объяснить, что Ingress и Gateway — только описание, а работу выполняет контроллер;
+- написать правило маршрутизации по имени хоста и пути;
+- подключить TLS-сертификат из Secret ([модуль 07](../07-config-and-secrets/basics.ru.md));
+- различать Ingress и Gateway API, GatewayClass, Gateway и HTTPRoute и выбирать между ними.
+
 ## Зачем это нужно
 
 Чтобы выставить приложение наружу через [Service](../06-services/advanced.ru.md#типы-service), нужен `NodePort` или `LoadBalancer`. Для десятка приложений это десять балансировщиков и десять адресов, а маршрутизировать по домену и пути Service не умеет. Вход (ingress) решает это: один адрес и одна точка терминации TLS, а правила описывают, какой запрос в какой Service идёт.
@@ -228,6 +239,106 @@ $ kubectl -n learn-09 exec client -- wget -S -qO- --header "Host: other.test" ht
 
 `/` → `web-v2`, `/api/` → `web-v1`, чужой `Host` → `404`.
 
+## Сценарий: правило есть, а трафика нет
+
+Главная неочевидная особенность входа в кластер — отсутствие контроллера не приводит к ошибке. В кластере kind без контроллера применяется манифест `ing.yaml`: Deployment и Service `shop` на nginx и Ingress с правилом для хоста `shop.example.test`:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: shop}}
+  template:
+    metadata: {labels: {app: shop}}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+          imagePullPolicy: IfNotPresent
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shop}
+spec:
+  selector: {app: shop}
+  ports: [{port: 80}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: shop}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.example.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: shop, port: {number: 80}}}
+```
+
+```text
+$ kubectl get ingressclass
+No resources found
+$ kubectl -n learn-s09 apply -f ing.yaml
+deployment.apps/shop created
+service/shop created
+ingress.networking.k8s.io/shop created
+$ kubectl -n learn-s09 get ingress
+NAME   CLASS   HOSTS               ADDRESS   PORTS   AGE
+shop   nginx   shop.example.test             80      7s
+$ kubectl -n learn-s09 describe ingress shop
+...
+Rules:
+  Host               Path  Backends
+  ----               ----  --------
+  shop.example.test
+                     /   shop:80 (10.244.0.35:80)
+Annotations:         <none>
+Events:              <none>
+$ kubectl -n learn-s09 apply -f gw.yaml            # a Gateway object
+error: resource mapping not found for name: "web" namespace: "" from "gw.yaml": no matches for kind "Gateway" in version "gateway.networking.k8s.io/v1"
+ensure CRDs are installed first
+```
+
+### Разбор
+
+- `get ingressclass` пуст: в кластере нет ни одного контроллера. Тем не менее API-сервер принял Ingress, поскольку проверяет только форму объекта, а не наличие исполнителя.
+- Колонка `ADDRESS` пуста, а `Events` — `<none>`: ни одного сообщения об ошибке. Пустой адрес и отсутствие событий — единственный признак, что правило никто не исполняет. Контроллер, когда он есть, записывает в эту колонку адрес балансировщика.
+- В `describe` видно, что правило само корректно: путь `/` ведёт на `shop:80`, и Service нашёл Pod (`10.244.0.35:80`). Проблема не в маршруте, а в отсутствии того, кто его исполняет.
+- Объект `Gateway` не принят вовсе: типы Gateway API не входят в Kubernetes и ставятся отдельно как CRD ([модуль 19](../19-crd-and-operators/basics.ru.md)). До установки CRD сообщение `no matches for kind "Gateway"` — ожидаемое.
+- Вывод: при диагностике «снаружи не открывается» сначала проверяют, что контроллер установлен и класс (`ingressClassName`) совпадает с существующим `IngressClass`, и лишь затем правила.
+
+## Когда что использовать
+
+| Задача | Решение | Почему |
+|---|---|---|
+| один сервис, доступ для отладки | `kubectl port-forward` или NodePort | вход настраивать не нужно |
+| несколько сервисов за одним адресом, маршрутизация по хосту и пути | Ingress или Gateway API | один адрес и один TLS |
+| новый проект, роли «платформа» и «команда приложения» | Gateway API | разделение GatewayClass, Gateway и маршрутов |
+| существующий кластер с настроенным Ingress | оставить Ingress | он поддерживается и проще |
+| не HTTP (база, очередь, TCP) | Service типа `LoadBalancer` | Ingress работает с HTTP(S) |
+| публичный адрес в облаке без своего прокси | `LoadBalancer` или облачный шлюз | балансировщик создаёт облако |
+
+Сравнение: Ingress — один объект с правилами и аннотациями конкретного контроллера, поэтому переносимость ограничена. Gateway API разделяет роли: оператор платформы владеет `GatewayClass` и `Gateway`, команды приложений — `HTTPRoute`, а возможности вроде весов и перенаправлений входят в стандарт. Вне Kubernetes ту же роль выполняют обратные прокси: nginx или Caddy на хосте ([модуль о Docker Compose](../../../docker/modules/06-compose/basics.ru.md)).
+
+## Попробуйте сами
+
+1. Примените Ingress в кластере без контроллера. Появится ли ошибка и что будет в колонке `ADDRESS`?
+2. Примените объект `Gateway` до установки CRD. Что сообщит `kubectl`?
+3. Правило Ingress указывает `shop:80`. Как убедиться, что маршрут корректен, не имея контроллера?
+
+<details>
+<summary>Ответы</summary>
+
+1. Ошибки не будет: `ingress.networking.k8s.io/shop created`. `ADDRESS` пуст, событий нет.
+2. `no matches for kind "Gateway" in version "gateway.networking.k8s.io/v1"` и подсказку `ensure CRDs are installed first`.
+3. `kubectl describe ingress shop`: в `Backends` рядом с `shop:80` должен стоять адрес Pod'а (`10.244.0.35:80`). Пустой список означает, что Service не нашёл Pod'ы ([модуль 06](../06-services/basics.ru.md)).
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Создать Ingress или Gateway и ждать трафика без контроллера → ✅ установите контроллер и проверьте `IngressClass`/`GatewayClass`.
@@ -235,6 +346,16 @@ $ kubectl -n learn-09 exec client -- wget -S -qO- --header "Host: other.test" ht
 - ❌ Проверять вход без заголовка `Host` → ✅ правила привязаны к домену: `curl -H 'Host: …'` или `--resolve`.
 - ❌ Считать `Programmed=False` у Gateway в kind поломкой → ✅ нет облачного балансировщика; обращайтесь к ClusterIP или пробросьте порт.
 - ❌ Строить новую систему на ingress-nginx → ✅ проект не поддерживается; выбирайте Gateway API.
+
+## Итоги
+
+- Ingress и Gateway — описание правил; выполняет их контроллер, которого в кластере может не быть.
+- Без контроллера Ingress принимается без ошибки, но `ADDRESS` пуст и трафика нет.
+- Ingress маршрутизирует HTTP(S) по хосту и пути, TLS берёт из Secret.
+- Gateway API разделяет роли (GatewayClass, Gateway, HTTPRoute) и входит в стандарт; его типы ставятся как CRD.
+- ingress-nginx закрыт для развития: для новых проектов выбирают Gateway API или поддерживаемый контроллер.
+
+**Дальше:** кластером пользуются разные команды, и им нужны границы и права. [Модуль 10](../10-namespaces-and-rbac/basics.ru.md) показывает namespace и RBAC.
 
 ## Связанные материалы
 

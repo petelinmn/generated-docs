@@ -24,6 +24,17 @@ updated: 2026-11-22
 
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-09`. The controllers are installed into a disposable cluster; their installation is described in the sections below.
 
+## What this module is about
+
+A [Service](../06-services/basics.en.md) gives an application a stable address inside the cluster, but users come from outside, by domain names and paths, and need HTTPS. This module shows two ways to describe the cluster's "front door": Ingress and the newer Gateway API.
+
+By the end of the module the reader can:
+
+- explain that Ingress and Gateway are only a description and the work is done by a controller;
+- write a routing rule by host name and path;
+- attach a TLS certificate from a Secret ([module 07](../07-config-and-secrets/basics.en.md));
+- tell Ingress and Gateway API, GatewayClass, Gateway and HTTPRoute apart and choose between them.
+
 ## Why it matters
 
 To expose an application outside through a [Service](../06-services/advanced.en.md#service-types) you need a `NodePort` or `LoadBalancer`. For a dozen applications this is ten balancers and ten addresses, and a Service cannot route by domain and path. An entry point (ingress) solves this: one address and one TLS termination point, while the rules describe which request goes to which Service.
@@ -228,6 +239,106 @@ $ kubectl -n learn-09 exec client -- wget -S -qO- --header "Host: other.test" ht
 
 `/` → `web-v2`, `/api/` → `web-v1`, a foreign `Host` → `404`.
 
+## A scenario: a rule exists but there is no traffic
+
+The main non-obvious feature of a cluster entry point is that a missing controller causes no error. In a kind cluster without a controller the manifest `ing.yaml` is applied: a Deployment and a Service `shop` on nginx and an Ingress with a rule for the host `shop.example.test`:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: shop}}
+  template:
+    metadata: {labels: {app: shop}}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+          imagePullPolicy: IfNotPresent
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shop}
+spec:
+  selector: {app: shop}
+  ports: [{port: 80}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: shop}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.example.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: shop, port: {number: 80}}}
+```
+
+```text
+$ kubectl get ingressclass
+No resources found
+$ kubectl -n learn-s09 apply -f ing.yaml
+deployment.apps/shop created
+service/shop created
+ingress.networking.k8s.io/shop created
+$ kubectl -n learn-s09 get ingress
+NAME   CLASS   HOSTS               ADDRESS   PORTS   AGE
+shop   nginx   shop.example.test             80      7s
+$ kubectl -n learn-s09 describe ingress shop
+...
+Rules:
+  Host               Path  Backends
+  ----               ----  --------
+  shop.example.test
+                     /   shop:80 (10.244.0.35:80)
+Annotations:         <none>
+Events:              <none>
+$ kubectl -n learn-s09 apply -f gw.yaml            # a Gateway object
+error: resource mapping not found for name: "web" namespace: "" from "gw.yaml": no matches for kind "Gateway" in version "gateway.networking.k8s.io/v1"
+ensure CRDs are installed first
+```
+
+### Walkthrough
+
+- `get ingressclass` is empty: the cluster has no controller at all. Even so the API server accepted the Ingress, because it checks only the shape of the object, not the presence of an executor.
+- The `ADDRESS` column is empty and `Events` is `<none>`: no error message at all. An empty address and no events are the only sign that nobody executes the rule. A controller, once present, writes the balancer's address into this column.
+- `describe` shows the rule itself is correct: the path `/` leads to `shop:80`, and the Service found a Pod (`10.244.0.35:80`). The problem is not the route but the absence of whoever executes it.
+- The `Gateway` object was not accepted at all: Gateway API types are not part of Kubernetes and are installed separately as CRDs ([module 19](../19-crd-and-operators/basics.en.md)). Before the CRDs are installed the message `no matches for kind "Gateway"` is expected.
+- Conclusion: when diagnosing "does not open from outside", first check that a controller is installed and that the class (`ingressClassName`) matches an existing `IngressClass`, and only then the rules.
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| one service, access for debugging | `kubectl port-forward` or NodePort | no entry point to configure |
+| several services behind one address, routing by host and path | Ingress or Gateway API | one address and one TLS |
+| a new project, roles "platform" and "application team" | Gateway API | GatewayClass, Gateway and routes are separated |
+| an existing cluster with a configured Ingress | keep Ingress | it is supported and simpler |
+| not HTTP (a database, a queue, TCP) | a Service of type `LoadBalancer` | Ingress works with HTTP(S) |
+| a public address in the cloud without own proxy | `LoadBalancer` or a cloud gateway | the cloud creates the balancer |
+
+Comparison: Ingress is one object with rules and annotations of a specific controller, so portability is limited. Gateway API separates roles: the platform operator owns `GatewayClass` and `Gateway`, application teams own `HTTPRoute`, and features such as weights and redirects are part of the standard. Outside Kubernetes the same role is played by reverse proxies: nginx or Caddy on a host ([the Docker Compose module](../../../docker/modules/06-compose/basics.en.md)).
+
+## Try it yourself
+
+1. Apply an Ingress in a cluster without a controller. Will an error appear and what will the `ADDRESS` column show?
+2. Apply a `Gateway` object before the CRDs are installed. What will `kubectl` report?
+3. The Ingress rule points to `shop:80`. How to make sure the route is correct without a controller?
+
+<details>
+<summary>Answers</summary>
+
+1. No error: `ingress.networking.k8s.io/shop created`. `ADDRESS` is empty, there are no events.
+2. `no matches for kind "Gateway" in version "gateway.networking.k8s.io/v1"` and the hint `ensure CRDs are installed first`.
+3. `kubectl describe ingress shop`: in `Backends` next to `shop:80` there must be a Pod address (`10.244.0.35:80`). An empty list means the Service found no Pods ([module 06](../06-services/basics.en.md)).
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Creating an Ingress or Gateway and expecting traffic without a controller → ✅ install a controller and check the `IngressClass`/`GatewayClass`.
@@ -235,6 +346,16 @@ $ kubectl -n learn-09 exec client -- wget -S -qO- --header "Host: other.test" ht
 - ❌ Testing an entry point without the `Host` header → ✅ rules are bound to a domain: `curl -H 'Host: …'` or `--resolve`.
 - ❌ Considering `Programmed=False` on a Gateway in kind a breakage → ✅ there is no cloud balancer; use the ClusterIP or forward a port.
 - ❌ Building a new system on ingress-nginx → ✅ the project is not maintained; choose Gateway API.
+
+## Summary
+
+- Ingress and Gateway are descriptions of rules; a controller executes them, and a cluster may have none.
+- Without a controller an Ingress is accepted without an error, but `ADDRESS` is empty and there is no traffic.
+- Ingress routes HTTP(S) by host and path and takes TLS from a Secret.
+- Gateway API separates roles (GatewayClass, Gateway, HTTPRoute) and is standardised; its types are installed as CRDs.
+- ingress-nginx is retired: new projects choose Gateway API or a maintained controller.
+
+**Next:** different teams use the cluster and need boundaries and permissions. [Module 10](../10-namespaces-and-rbac/basics.en.md) shows namespaces and RBAC.
 
 ## Related materials
 
