@@ -37,7 +37,7 @@ flowchart LR
   E --> R["Rect { w, h }"]
   E --> N["Empty"]
   M["match shape"] -->|"all variants required"| E
-  O["Option<u32>"] --> S["Some(30)"]
+  O["Option&lt;u32&gt;"] --> S["Some(30)"]
   O --> NN["None"]
 ```
 
