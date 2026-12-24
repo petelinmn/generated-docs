@@ -9,7 +9,7 @@ part: 1
 tags: [distributed-systems, failure-models, partial-failure, idempotency, tail-latency, availability, timeout, fallacies-of-distributed-computing]
 versions: "Python 3.14"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Distributed systems fundamentals: basics
@@ -21,6 +21,17 @@ updated: 2026-12-15
 **Prerequisites:** [Networks](../../../networks/overview.en.md) (general idea) · **Time:** ~2 h
 
 A program on one machine either works or crashes as a whole. A distributed system — a set of machines talking over a network — behaves differently: some nodes may work and some not, messages are lost, delayed and duplicated, and what happened often **cannot** be determined. This module explains why this is hard with Python 3.14 simulations (with a fixed random seed, so the numbers are reproducible). Output is copied from runs.
+
+## What this module is about
+
+A program on one machine either works or crashes as a whole. A distributed system — a set of machines talking over a network — behaves differently: some nodes are alive and some not, messages are lost, delayed and duplicated and what happened often cannot be found out. The module explains why this is fundamentally hard and introduces three tools: a timeout as the only signal, idempotency as a way to repeat requests safely and availability arithmetic for chains and replicas. The running example is charging money for an order of an online shop. The prerequisite is a general idea of [networks](../../../networks/overview.en.md): a request and a response go over an unreliable channel. Python basics (classes, dictionaries) are from the [Python track](../../../python/modules/05-oop/basics.en.md).
+
+By the end of the module the reader can:
+
+- list the outcomes of one request and explain why a client cannot tell them apart;
+- explain why repeating a request without idempotency is dangerous;
+- compute the availability of a chain of dependencies and a set of replicas;
+- name the assumption of independent failures and when it is violated.
 
 ## Partial failure
 
@@ -165,6 +176,133 @@ Three services in a chain at 99.9% give only 99.7% (about 1575 minutes of downti
 - A timeout does not say whether the work was done; the solution is idempotent requests.
 - Tail latency grows with fan-out.
 - A chain of dependencies lowers availability, independent replicas raise it.
+
+## An analogy: a letter without a delivery receipt
+
+You sent a registered letter asking to transfer money and got no reply. Three cases are possible: the letter did not arrive, the addressee did what was asked but the reply got lost or they have not yet replied. From outside they are indistinguishable. Sending a second letter "just in case" is dangerous: if the first arrived the money will be transferred twice. The way out is to put a reference number in each letter: the addressee, seeing a repeated number, answers "already done" and does not transfer again.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant N as Network
+    participant S as Server
+    C->>N: pay(30, key)
+    N--xS: request lost (case 1)
+    C->>N: pay(30, key)
+    N->>S: delivered
+    S-->>N: ok
+    N--xC: response lost (case 2)
+    Note over C: timeout in both cases
+    C->>N: retry pay(30, key)
+    N->>S: delivered
+    S-->>C: ok (already done, balance unchanged)
+```
+
+## A scenario: charging money and three outcomes of a call
+
+`Server.pay` charges an amount and, if an idempotency key is passed, remembers the result. The dictionary `FATES` describes the fate of a call: the request is lost, the response is lost, all arrived. The function `call` models the network deterministically (without randomness) so the output is reproducible. The script `ambiguity.py` uses only the standard library (Python 3.13):
+
+```python
+class Server:
+    def __init__(self):
+        self.balance, self.seen = 100, {}
+    def pay(self, amount, key=None):
+        if key is not None and key in self.seen:
+            return self.seen[key]              # answered again, not executed again
+        self.balance -= amount
+        if key is not None:
+            self.seen[key] = "ok"
+        return "ok"
+
+# One call has four possible fates; the client sees only "ok" or "timeout".
+FATES = {
+    "request lost":  dict(req_arrives=False, resp_arrives=False),
+    "response lost": dict(req_arrives=True,  resp_arrives=False),
+    "all fine":      dict(req_arrives=True,  resp_arrives=True),
+}
+
+def call(server, amount, fate, key=None):
+    if not fate["req_arrives"]:
+        return "timeout"
+    result = server.pay(amount, key)
+    return result if fate["resp_arrives"] else "timeout"
+
+print("1. what the client sees vs what happened")
+for name, fate in FATES.items():
+    s = Server()
+    seen = call(s, 30, fate)
+    print(f"  {name:14} client sees {seen:8} server balance {s.balance}")
+
+print("2. retry after a timeout")
+for use_key in (False, True):
+    s = Server()
+    key = "pay-42" if use_key else None
+    fate_first = FATES["response lost"]                 # the worst case: work done, answer lost
+    first = call(s, 30, fate_first, key)
+    second = call(s, 30, FATES["all fine"], key) if first == "timeout" else first
+    print(f"  idempotency key: {str(use_key):5} -> {second}, balance {s.balance} (expected 70)")
+
+print("3. availability of a chain vs redundancy")
+chain = 0.999 ** 3
+replicas = 1 - (1 - 0.99) ** 3
+print(f"  3 services in a chain at 99.9%: {chain:.4%}")
+print(f"  3 independent replicas at 99%:  {replicas:.4%}")
+```
+
+```text
+1. what the client sees vs what happened
+  request lost   client sees timeout  server balance 100
+  response lost  client sees timeout  server balance 70
+  all fine       client sees ok       server balance 70
+2. retry after a timeout
+  idempotency key: False -> ok, balance 40 (expected 70)
+  idempotency key: True  -> ok, balance 70 (expected 70)
+3. availability of a chain vs redundancy
+  3 services in a chain at 99.9%: 99.7003%
+  3 independent replicas at 99%:  99.9999%
+```
+
+### Walkthrough
+
+- Block 1: in two cases the client sees the same thing — `timeout` — but the server state differs: balance 100 (the request is lost) and 70 (the response is lost). From its observation the client cannot know whether the money was charged. This is the main difficulty of distributed systems: a timeout says "I did not receive an answer" and not "the work was not done".
+- Block 2: the worst case — the work is done and the response is lost. The client repeats the request. Without a key the money is charged twice: balance 40 instead of 70. With the key `pay-42` the server found the repeated key, returned the earlier result and did not charge again: balance 70. An operation is called idempotent if repeating it gives the same effect as executing it once; for charging, it is provided by a key which the client generates once per logical operation.
+- Block 3: a chain of three services at 99.9% gives 99.7%: the availability of a chain is lower than any link because all are needed for success (`0.999³`). Three independent replicas at 99% give 99.9999%: the failure of all three is unlikely (`1 − 0.01³`). But "independent" is a strong assumption: a shared rack, a shared update and a shared bug make failures dependent and the gain disappears.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| a retry with an idempotency key | payments, order creation | safe reads: no key is needed |
+| a retry without a key | operations idempotent by nature (`PUT` of a value, a read) | charging, sending a letter: a key is needed |
+| not retrying, showing an error | the action is not critical, a user will repeat | automatic background processes |
+| redundancy (replicas) | high availability is needed | failures are dependent: different zones, versions are needed |
+| a single machine | data fits, downtime is acceptable | availability requirements are higher than one machine gives |
+
+Comparison: on one machine a function call either returned a result or threw an exception; on a network there is a third outcome — "unknown". Idempotency is an analogue of the "exactly once" transaction which a network cannot give by itself: it is imitated by a key and a table of already executed requests ([messaging in system design](../../../system-design/modules/08-messaging-and-events/basics.en.md)).
+
+## Try it yourself
+
+1. Repeat the payment with another key (`pay-43`) instead of `pay-42`. What is the balance?
+2. Compute the availability of a chain of five services at 99.9%.
+3. Compute the availability of three independent replicas at 90%.
+
+<details>
+<summary>Answers</summary>
+
+1. 40: for the server it is a new operation and it is executed a second time. The key must stay constant for one logical operation and be generated by the client once before the first attempt.
+2. `0.999⁵ ≈ 0.995`, that is 99.5%: each link of the chain takes away a share of availability.
+3. `1 − 0.1³ = 0.999`, that is 99.9%: even unreliable replicas together give high availability — on condition that failures are independent.
+
+</details>
+
+## Summary
+
+- A distributed system is distinguished by partial failures and an unreliable network.
+- A timeout does not say whether the work was done; a safe retry requires idempotency.
+- A chain of dependencies lowers availability, independent replicas raise it.
+- Independence of failures is an assumption and not a given.
+
+**Next:** if events on different nodes cannot be ordered by clocks, how to say what happened earlier at all? This is the topic of the module [Time and ordering](../02-time-and-ordering/basics.en.md).
 
 ## Related materials
 
