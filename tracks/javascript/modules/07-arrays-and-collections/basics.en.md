@@ -22,6 +22,17 @@ updated: 2026-11-23
 
 All examples were run on Node.js 24.15 in an ES module file.
 
+## What this module is about
+
+An order consists of a list of lines, and almost all application logic comes down to iterating, filtering, grouping and summing such lists. The module explains array methods, sorting, grouping and the collections `Map` and `Set`. The array elements are objects from [module 05](../05-objects-and-prototypes/basics.en.md), and the functions `map` and `filter` receive callbacks from [module 04](../04-functions/basics.en.md).
+
+By the end of the module the reader can:
+
+- process lists through `map`, `filter`, `reduce`, `find`;
+- sort correctly and tell mutating methods from copying ones;
+- group data and compute totals by key;
+- choose between an array, an object, a `Map` and a `Set`.
+
 ## Why it matters
 
 Lists of data appear in every program: API responses, table rows, events. Arrays and their methods are the main tool for processing them.
@@ -207,6 +218,127 @@ console.log(f(1, 2), Array.prototype.map.call('abc', c => c.toUpperCase()), Arra
 - Arrays are compared by reference; comparing content is element by element (`JSON.stringify` does not work for all values, [module 05](../05-objects-and-prototypes/advanced.en.md#deep-copying)).
 - Array methods work with "array-like" objects (`arguments`, a string, `{ length: 2, 0: ..., 1: ... }`) through `Array.from` or `call`.
 
+## An analogy: a warehouse conveyor
+
+An array is a conveyor belt with numbered cells. `map` passes each item through a machine and puts the result on a new belt, `filter` removes the unneeded, `reduce` dumps everything into one box. The machines do not damage the original belt (unless `sort`, `push`, `splice` are used: they rearrange items on the belt itself). A `Map` is a "key — value" card index with any keys and preserved order, a `Set` is a box of unique items.
+
+```mermaid
+flowchart LR
+    L["lines (4)"] -->|"map qty*price"| T["totals: 900 1200 900 2400"]
+    T -->|"reduce +"| S["5400"]
+    L -->|"Object.groupBy cat"| G["tea: 2, mug: 2"]
+    L -->|"Map sku to qty"| M["B-2:2  A-1:3  C-3:10"]
+```
+
+## A scenario: totals over order lines
+
+Four order lines are processed in `lines.js`: sums, a filter, sorting (with a typical trap), grouping by category, a tally by SKU in a `Map`, unique values in a `Set`, and then several non-obvious places — `NaN`, holes in an array and shared references in a copy:
+
+```js
+// Arrays and collections: processing order lines.
+const lines = [
+  { sku: 'B-2', cat: 'tea', qty: 2, price: 450 },
+  { sku: 'A-1', cat: 'mug', qty: 1, price: 1200 },
+  { sku: 'C-3', cat: 'tea', qty: 10, price: 90 },
+  { sku: 'A-1', cat: 'mug', qty: 2, price: 1200 },
+];
+
+// map / filter / reduce
+const totals = lines.map((l) => l.qty * l.price);
+const big = lines.filter((l) => l.qty * l.price >= 900);
+const sum = totals.reduce((acc, t) => acc + t, 0);
+console.log(totals, big.map((l) => l.sku), sum);
+
+// the default sort converts to strings
+console.log([10, 9, 1, 100].sort(), [10, 9, 1, 100].sort((a, b) => a - b));
+
+// sort mutates; toSorted copies
+const bySku = lines.toSorted((a, b) => a.sku.localeCompare(b.sku));
+console.log(lines[0].sku, bySku[0].sku);
+
+// grouping
+const byCat = Object.groupBy(lines, (l) => l.cat);
+console.log(Object.keys(byCat), byCat.tea.length);
+
+// Map: totals per sku; Set: unique categories
+const perSku = new Map();
+for (const l of lines) perSku.set(l.sku, (perSku.get(l.sku) ?? 0) + l.qty);
+console.log(perSku, [...perSku.entries()].sort((a, b) => b[1] - a[1])[0]);
+console.log(new Set(lines.map((l) => l.cat)), new Set(lines.map((l) => l.sku)).size);
+
+// object keys are strings; Map keys can be anything
+const o = {}; o[1] = 'a'; o['1'] = 'b';
+const m = new Map(); m.set(1, 'a'); m.set('1', 'b');
+console.log(Object.keys(o).length, m.size);
+
+// find vs filter, at, includes with NaN, holes
+console.log(lines.find((l) => l.cat === 'tea').sku, lines.at(-1).sku, [NaN].includes(NaN), [NaN].indexOf(NaN));
+const holes = [1, , 3];
+console.log(holes.length, holes.map((x) => x * 2), 1 in holes);
+
+// mutation during iteration and shallow copies
+const copy = [...lines];
+copy[0].qty = 99;
+console.log(lines[0].qty, copy === lines, [1, 2, 3].at(5), Array.from({ length: 3 }, (_, i) => i * i));
+console.log([[1, [2]], [3]].flat(), [[1, [2]], [3]].flat(Infinity), ['a', 'b'].entries().toArray());
+```
+
+```text
+[ 900, 1200, 900, 2400 ] [ 'B-2', 'A-1', 'C-3', 'A-1' ] 5400
+[ 1, 10, 100, 9 ] [ 1, 9, 10, 100 ]
+B-2 A-1
+[ 'tea', 'mug' ] 2
+Map(3) { 'B-2' => 2, 'A-1' => 3, 'C-3' => 10 } [ 'C-3', 10 ]
+Set(2) { 'tea', 'mug' } 3
+1 2
+B-2 A-1 true -1
+3 [ 2, <1 empty item>, 6 ] false
+99 false undefined [ 0, 1, 4 ]
+[ 1, [ 2 ], 3 ] [ 1, 2, 3 ] [ [ 0, 'a' ], [ 1, 'b' ] ]
+```
+
+### Walkthrough
+
+- `map` returned an array of sums `[900, 1200, 900, 2400]`, `filter` kept lines from 900 and `reduce` with the initial value `0` gave `5400`. The initial value is required: `reduce` without it throws an error on an empty array. All three methods return new values and do not change `lines`.
+- `[10, 9, 1, 100].sort()` gave `[1, 10, 100, 9]`: without a comparison function `sort` converts elements to strings and compares character by character. Numbers need `(a, b) => a - b`. `sort` changes the array in place while `toSorted` returns a copy: `lines[0].sku` stayed `B-2`, `bySku[0].sku` is `A-1`. For strings with a locale `localeCompare` is used.
+- `Object.groupBy` splits an array into an object "category → list" (`tea` and `mug` have two lines each). The method is available in Node.js 21+ and modern browsers; there is `Map.groupBy` for a `Map` result.
+- The `Map` accumulated quantity by SKU: `A-1` occurred twice, total `3`; `get(...) ?? 0` sets the initial value (here exactly `??` is needed, not `||`, see [module 02](../02-types-and-values/basics.en.md)). Sorting `[...perSku.entries()]` picked the most frequent SKU. The `Set` kept two unique categories and three SKUs.
+- Object keys are always strings: `o[1]` and `o["1"]` are one property (`Object.keys(o).length` equals `1`), while in a `Map` a numeric and a string key differ (`size` equals `2`). So `Map` is used for dictionaries with arbitrary keys.
+- `[NaN].includes(NaN)` is true while `indexOf(NaN)` gives `-1`: `includes` uses the "same value" comparison, `indexOf` strict equality. An array with a hole `[1, , 3]` has `length` `3`, `map` visits only existing elements and keeps the hole. `at(-1)` takes the last element, while `[1, 2, 3].at(5)` gives `undefined`.
+- `[...lines]` copies the array but not the objects in it: `copy[0].qty = 99` also changed `lines[0]` (`99`) although `copy === lines` is false. It is the same shallow copying as in [module 05](../05-objects-and-prototypes/basics.en.md).
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| transform each element | `map` | a new array |
+| keep the suitable ones | `filter` | a new array |
+| fold into one value | `reduce` (with an initial value) | a sum, a dictionary |
+| find the first | `find`, `findIndex` | stops at the first |
+| check a condition | `some`, `every` | no extra pass |
+| sort without changing the original | `toSorted` | a copy |
+| group | `Object.groupBy`, `Map.groupBy` | a ready result |
+| a dictionary with any keys | `Map` | keys are not only strings |
+| unique values | `Set` | constant-time lookup |
+| a queue, a stack | `push`/`pop`, `shift` | `shift` is slower on large arrays |
+
+Comparison: chains of `map`/`filter`/`reduce` resemble LINQ in C# and Python generator expressions ([Python: data structures](../../../python/modules/02-types-and-data-structures/basics.en.md)) but run eagerly rather than lazily: each step creates a new array (lazy evaluation is iterators, [module 11](../11-iterators-and-generators/basics.en.md)). For very large data or frequent operations by key `Map` is better, for typed numeric data `Float64Array` and other typed arrays.
+
+## Try it yourself
+
+1. What will `[3, 20, 100].sort()` print? How to get numeric order?
+2. What will `[].reduce((a, b) => a + b)` and `[].reduce((a, b) => a + b, 0)` return?
+3. How to get the total quantity by category (`tea` → 12, `mug` → 3) through `reduce`?
+
+<details>
+<summary>Answers</summary>
+
+1. `[100, 20, 3]`: string comparison puts `"100"` before `"20"`. Numeric order is `sort((a, b) => a - b)`.
+2. The first call throws `TypeError: Reduce of empty array with no initial value`, the second returns `0`.
+3. `lines.reduce((acc, l) => { acc[l.cat] = (acc[l.cat] ?? 0) + l.qty; return acc; }, {})` gives `{ tea: 12, mug: 3 }`.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ `Array(3)` instead of `[3]` or `Array.of(3)` → ✅ remember the holes.
@@ -216,6 +348,16 @@ console.log(f(1, 2), Array.prototype.map.call('abc', c => c.toUpperCase()), Arra
 - ❌ `for...in` over an array → ✅ `for...of`.
 - ❌ Treating `[...arr]` as a deep copy → ✅ `structuredClone`.
 - ❌ Looking for `NaN` through `indexOf` → ✅ `includes`.
+
+## Summary
+
+- `map`, `filter`, `reduce`, `find`, `some`, `every` do not change the source array; `push`, `splice`, `sort`, `reverse` do.
+- `sort` without a comparison function sorts as strings; for a copy there is `toSorted`.
+- `Object.groupBy` and `Map` solve grouping and tallying by key.
+- Object keys are strings, `Map` keys are any values; a `Set` stores unique values.
+- An array copy is shallow: objects inside stay shared.
+
+**Next:** in the scenario the SKU, category and sum are simple values, while prices and dates have to be formatted and parsed. Strings, numbers, dates and regular expressions are covered in [module 08](../08-strings-numbers-dates-regex/basics.en.md).
 
 ## Related materials
 
