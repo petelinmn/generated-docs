@@ -8,8 +8,8 @@ slug: 04-structural-patterns
 part: 1
 tags: [gof,structural-patterns,adapter,bridge,composite,decorator,facade,flyweight,proxy]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Структурные паттерны: основы
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Готовые классы редко подходят друг к другу: у библиотеки платежей другой интерфейс, к вызову нужно добавить журнал и повторы, несколько подсистем хочется скрыть за одним входом. Структурные паттерны решают такие задачи композицией. Модуль разбирает адаптер, мост, компоновщик, декоратор, фасад, приспособленец и заместитель; сквозной сценарий на заказах показывает адаптер платёжного SDK, цепочку декораторов, набор товаров как компоновщик, фасад оформления заказа и ленивый заместитель. Опирается на [модуль 01](../01-solid/basics.ru.md) (открытость для расширения, зависимость от абстракций) и [модуль 02](../02-core-principles/basics.ru.md) (композиция вместо наследования).
+
+К концу модуля читатель умеет:
+
+- выбрать структурный паттерн по задаче;
+- подключить чужой класс через адаптер к собственному интерфейсу;
+- собрать цепочку декораторов и объяснить значение порядка;
+- обращаться к дереву и к листу одинаково (компоновщик);
+- отличить фасад от адаптера и заместителя.
 
 ## Как проверялся код
 
@@ -605,6 +617,172 @@ lru_cache calls: 1
 - ❌ Цеплять декораторы, не думая о порядке → ✅ порядок влияет на результат (см. [продвинутую теорию](advanced.ru.md)).
 - ❌ Делать фасад «божественным объектом» со всей логикой → ✅ фасад только делегирует подсистемам.
 - ❌ Разделять изменяемый объект как Flyweight → ✅ общее состояние неизменяемо.
+
+## Аналогия: розетки и переходники
+
+Вилка из другой страны не подходит к розетке — нужен переходник, не меняющий ни вилку, ни розетку (адаптер). Удлинитель с фильтром и таймером остаётся обычным удлинителем, но добавляет поведение (декоратор). Один выключатель на щитке включает свет во всей квартире (фасад). А охранник на входе пускает к настоящему офису не всех (заместитель).
+
+```mermaid
+flowchart LR
+    C[client] --> I[PaymentGateway]
+    I --> L[Logged decorator]
+    L --> R[Retrying decorator]
+    R --> A[LegacyAdapter]
+    A --> S[LegacySdk]
+```
+
+## Сценарий: платёж и оформление заказа
+
+Интерфейс `PaymentGateway` принадлежит магазину; `LegacySdk` — чужой класс с методом `make_payment(amount_eur, currency)`. `LegacyAdapter` переводит вызов `charge(cents)` в вызов SDK, `Logged` и `Retrying` — декораторы с тем же интерфейсом. `Bundle` и `Item` образуют компоновщик, `Checkout` — фасад над складом, оплатой и доставкой, `LazyReport` — ленивый заместитель. Скрипт `structural.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+
+# Our port: what the shop needs from any payment provider.
+class PaymentGateway(ABC):
+    @abstractmethod
+    def charge(self, cents: int) -> str: ...
+
+# A third-party SDK with an incompatible interface (we cannot change it).
+class LegacySdk:
+    def make_payment(self, amount_eur: float, currency: str = "EUR") -> dict:
+        return {"status": "OK", "amount": amount_eur, "cur": currency}
+
+# Adapter: translate our call into the SDK's call.
+class LegacyAdapter(PaymentGateway):
+    def __init__(self, sdk): self._sdk = sdk
+    def charge(self, cents):
+        r = self._sdk.make_payment(cents / 100)
+        return f"{r['status']}:{r['amount']:.2f}{r['cur']}"
+
+# Decorators: same interface, extra behaviour, stackable.
+class Logged(PaymentGateway):
+    def __init__(self, inner, log): self._inner, self._log = inner, log
+    def charge(self, cents):
+        self._log.append(f"charge {cents}")
+        result = self._inner.charge(cents)
+        self._log.append(f"-> {result}")
+        return result
+
+class Retrying(PaymentGateway):
+    def __init__(self, inner, attempts=3): self._inner, self._attempts = inner, attempts
+    def charge(self, cents):
+        for i in range(1, self._attempts + 1):
+            try:
+                return self._inner.charge(cents)
+            except ConnectionError:
+                if i == self._attempts:
+                    raise
+        raise AssertionError
+
+class Flaky(PaymentGateway):
+    def __init__(self, fail_times): self.calls, self._fail = 0, fail_times
+    def charge(self, cents):
+        self.calls += 1
+        if self.calls <= self._fail:
+            raise ConnectionError("network")
+        return f"OK:{cents}"
+
+log = []
+gateway = Logged(Retrying(LegacyAdapter(LegacySdk())), log)
+print("adapter+decorators:", gateway.charge(1999), "|", log)
+
+flaky = Flaky(fail_times=2)
+print("retry survives 2 failures:", Retrying(flaky).charge(500), "after", flaky.calls, "calls")
+try:
+    Retrying(Flaky(fail_times=5)).charge(500)
+except ConnectionError as e:
+    print("retry gives up:", e)
+
+# Composite: a bundle is priced like a single item.
+class Item:
+    def __init__(self, name, price): self.name, self.price = name, price
+    def total(self): return self.price
+class Bundle:
+    def __init__(self, name, parts, discount=0.0): self.name, self.parts, self.discount = name, parts, discount
+    def total(self): return round(sum(p.total() for p in self.parts) * (1 - self.discount), 2)
+
+kit = Bundle("desk kit", [Item("pen", 1.5), Item("ink", 4.0), Bundle("paper", [Item("a4", 3.0), Item("a5", 2.0)], 0.1)], 0.0)
+print("composite total:", kit.total())
+
+# Facade: one simple call over several subsystems.
+class Stock:
+    def reserve(self, sku): return f"reserved {sku}"
+class Shipping:
+    def book(self, sku): return f"shipment for {sku}"
+class Checkout:
+    def __init__(self, stock, shipping, gateway): self._s, self._sh, self._g = stock, shipping, gateway
+    def buy(self, sku, cents): return [self._s.reserve(sku), self._g.charge(cents), self._sh.book(sku)]
+print("facade:", Checkout(Stock(), Shipping(), Flaky(0)).buy("book-1", 1250))
+
+# Proxy: lazy creation of an expensive object.
+class ExpensiveReport:
+    created = 0
+    def __init__(self): ExpensiveReport.created += 1
+    def render(self): return "report"
+class LazyReport:
+    def __init__(self): self._real = None
+    def render(self):
+        if self._real is None:
+            self._real = ExpensiveReport()
+        return self._real.render()
+lazy = LazyReport()
+print("created before use:", ExpensiveReport.created, "| render:", lazy.render(), lazy.render(), "| created after:", ExpensiveReport.created)
+```
+
+```text
+adapter+decorators: OK:19.99EUR | ['charge 1999', '-> OK:19.99EUR']
+retry survives 2 failures: OK:500 after 3 calls
+retry gives up: network
+composite total: 10.0
+facade: ['reserved book-1', 'OK:1250', 'shipment for book-1']
+created before use: 0 | render: report report | created after: 1
+```
+
+### Разбор
+
+- Адаптер: магазин вызывает `charge(1999)` в центах, SDK получает `19.99` в евро; результат `OK:19.99EUR` собран из ответа SDK. Ни интерфейс магазина, ни чужой класс не менялись — изменение локализовано в `LegacyAdapter`.
+- Декораторы: `Logged` и `Retrying` реализуют тот же `PaymentGateway`, поэтому вкладываются друг в друга. В журнале две записи — вызов и результат. `Retrying` пережил два сбоя (`after 3 calls`) и сдался на пятом (`retry gives up: network`), когда попыток оказалось недостаточно.
+- Компоновщик: `Bundle` считает сумму так же, как `Item`, а вложенный набор «paper» со скидкой 10% входит в общую сумму: 1.5 + 4.0 + (3.0 + 2.0) × 0.9 = 10.0. Клиенту безразлично, лист перед ним или поддерево.
+- Фасад: `buy` — один вызов вместо трёх; порядок «склад → оплата → доставка» известен только фасаду. Подсистемы остаются доступными напрямую. Заместитель: `ExpensiveReport` не создан до первого `render` (`created before use: 0`) и создан один раз после двух вызовов.
+
+## Когда что использовать
+
+| Паттерн | Подходит | Не подходит, лучше |
+|---|---|---|
+| адаптер | чужой интерфейс не совпадает с нужным | можно изменить сам класс |
+| декоратор | поведение добавляется комбинациями | поведение одно: достаточно метода |
+| компоновщик | иерархия «часть — целое» | плоский список |
+| фасад | много подсистем, простой вход | нужен тонкий контроль каждой |
+| заместитель | ленивость, доступ, кэш | поведение объекта нужно изменить, а не перехватить |
+| мост | абстракция и реализация растут независимо | одна реализация |
+| приспособленец | миллионы одинаковых объектов | мало объектов |
+
+Сравнение: адаптер меняет интерфейс, декоратор сохраняет интерфейс и добавляет поведение, заместитель сохраняет интерфейс и контролирует доступ, фасад создаёт новый упрощённый интерфейс. Декораторы можно заменить наследованием, но тогда число подклассов растёт комбинаторно. В Python для функций есть декораторы `@`, а в ASP.NET Core ту же роль играет конвейер middleware.
+
+## Попробуйте сами
+
+1. Поменяйте порядок: `Retrying(Logged(flaky))`, где `flaky` падает дважды. Что окажется в журнале?
+2. `Retrying(Flaky(3))` с `attempts=3`. Что произойдёт и как это исправить?
+3. Чем `Checkout` отличается от `LegacyAdapter`, хотя оба оборачивают другие классы?
+
+<details>
+<summary>Ответы</summary>
+
+1. Журнал будет `['charge 500', 'charge 500', 'charge 500', '-> OK:500']`: теперь `Logged` внутри и фиксирует каждую попытку, а при прежнем порядке — один внешний вызов. Порядок декораторов меняет смысл.
+2. Все три попытки падают и выбрасывается `ConnectionError`. Увеличьте число попыток (`attempts=4` даёт `OK:1`) или исправьте причину сбоя; повторы без ограничения опасны.
+3. Адаптер подгоняет один чужой интерфейс под известный, не добавляя логики; фасад объединяет несколько подсистем и задаёт новый, более простой интерфейс с собственным порядком шагов.
+
+</details>
+
+## Итоги
+
+- Адаптер переводит интерфейс, декоратор добавляет поведение, заместитель контролирует доступ, фасад упрощает вход.
+- Декораторы вкладываются, потому что имеют один интерфейс; порядок меняет результат.
+- Компоновщик даёт одинаковую работу с деревом и листом.
+- Мост и приспособленец решают редкие задачи: независимые иерархии и экономия памяти.
+
+**Дальше:** структуру объектов мы собрали; как они обмениваются сообщениями и делят обязанности во времени — в модуле [«Поведенческие паттерны»](../05-behavioral-patterns-1/basics.ru.md).
 
 ## Связанные материалы
 

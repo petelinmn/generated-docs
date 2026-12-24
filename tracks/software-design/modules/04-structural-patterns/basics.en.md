@@ -8,8 +8,8 @@ slug: 04-structural-patterns
 part: 1
 tags: [gof,structural-patterns,adapter,bridge,composite,decorator,facade,flyweight,proxy]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Structural patterns: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+Ready-made classes rarely fit each other: a payment library has another interface, a call needs a log and retries, several subsystems should be hidden behind one entry. Structural patterns solve such tasks by composition. The module analyzes the adapter, bridge, composite, decorator, facade, flyweight and proxy; the through scenario on orders shows an adapter of a payment SDK, a chain of decorators, a bundle of goods as a composite, a checkout facade and a lazy proxy. It builds on [module 01](../01-solid/basics.en.md) (openness to extension, dependence on abstractions) and [module 02](../02-core-principles/basics.en.md) (composition over inheritance).
+
+By the end of the module the reader can:
+
+- choose a structural pattern for a task;
+- connect a foreign class to your own interface through an adapter;
+- build a chain of decorators and explain why order matters;
+- treat a tree and a leaf the same way (composite);
+- tell a facade from an adapter and a proxy.
 
 ## How the code was verified
 
@@ -605,6 +617,172 @@ Variants of proxy: **virtual** (defers creating an expensive object), **protecti
 - ❌ Chaining decorators without thinking about order → ✅ the order affects the result (see the [advanced theory](advanced.en.md)).
 - ❌ Turning a facade into a "god object" with all the logic → ✅ a facade only delegates to the subsystems.
 - ❌ Sharing a mutable object as a Flyweight → ✅ shared state is immutable.
+
+## An analogy: sockets and plug adapters
+
+A plug from another country does not fit a socket — an adapter is needed that changes neither the plug nor the socket (an adapter). An extension cord with a filter and a timer remains an ordinary extension cord but adds behavior (a decorator). One switch on the panel turns on the light in the whole flat (a facade). And a guard at the entrance lets not everyone to the real office (a proxy).
+
+```mermaid
+flowchart LR
+    C[client] --> I[PaymentGateway]
+    I --> L[Logged decorator]
+    L --> R[Retrying decorator]
+    R --> A[LegacyAdapter]
+    A --> S[LegacySdk]
+```
+
+## A scenario: payment and checkout
+
+`PaymentGateway` belongs to the shop; `LegacySdk` is a foreign class with the method `make_payment(amount_eur, currency)`. `LegacyAdapter` translates the call `charge(cents)` into an SDK call, `Logged` and `Retrying` are decorators with the same interface. `Bundle` and `Item` form a composite, `Checkout` is a facade over stock, payment and shipping, `LazyReport` is a lazy proxy. The script `structural.py` uses only the standard library (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+
+# Our port: what the shop needs from any payment provider.
+class PaymentGateway(ABC):
+    @abstractmethod
+    def charge(self, cents: int) -> str: ...
+
+# A third-party SDK with an incompatible interface (we cannot change it).
+class LegacySdk:
+    def make_payment(self, amount_eur: float, currency: str = "EUR") -> dict:
+        return {"status": "OK", "amount": amount_eur, "cur": currency}
+
+# Adapter: translate our call into the SDK's call.
+class LegacyAdapter(PaymentGateway):
+    def __init__(self, sdk): self._sdk = sdk
+    def charge(self, cents):
+        r = self._sdk.make_payment(cents / 100)
+        return f"{r['status']}:{r['amount']:.2f}{r['cur']}"
+
+# Decorators: same interface, extra behaviour, stackable.
+class Logged(PaymentGateway):
+    def __init__(self, inner, log): self._inner, self._log = inner, log
+    def charge(self, cents):
+        self._log.append(f"charge {cents}")
+        result = self._inner.charge(cents)
+        self._log.append(f"-> {result}")
+        return result
+
+class Retrying(PaymentGateway):
+    def __init__(self, inner, attempts=3): self._inner, self._attempts = inner, attempts
+    def charge(self, cents):
+        for i in range(1, self._attempts + 1):
+            try:
+                return self._inner.charge(cents)
+            except ConnectionError:
+                if i == self._attempts:
+                    raise
+        raise AssertionError
+
+class Flaky(PaymentGateway):
+    def __init__(self, fail_times): self.calls, self._fail = 0, fail_times
+    def charge(self, cents):
+        self.calls += 1
+        if self.calls <= self._fail:
+            raise ConnectionError("network")
+        return f"OK:{cents}"
+
+log = []
+gateway = Logged(Retrying(LegacyAdapter(LegacySdk())), log)
+print("adapter+decorators:", gateway.charge(1999), "|", log)
+
+flaky = Flaky(fail_times=2)
+print("retry survives 2 failures:", Retrying(flaky).charge(500), "after", flaky.calls, "calls")
+try:
+    Retrying(Flaky(fail_times=5)).charge(500)
+except ConnectionError as e:
+    print("retry gives up:", e)
+
+# Composite: a bundle is priced like a single item.
+class Item:
+    def __init__(self, name, price): self.name, self.price = name, price
+    def total(self): return self.price
+class Bundle:
+    def __init__(self, name, parts, discount=0.0): self.name, self.parts, self.discount = name, parts, discount
+    def total(self): return round(sum(p.total() for p in self.parts) * (1 - self.discount), 2)
+
+kit = Bundle("desk kit", [Item("pen", 1.5), Item("ink", 4.0), Bundle("paper", [Item("a4", 3.0), Item("a5", 2.0)], 0.1)], 0.0)
+print("composite total:", kit.total())
+
+# Facade: one simple call over several subsystems.
+class Stock:
+    def reserve(self, sku): return f"reserved {sku}"
+class Shipping:
+    def book(self, sku): return f"shipment for {sku}"
+class Checkout:
+    def __init__(self, stock, shipping, gateway): self._s, self._sh, self._g = stock, shipping, gateway
+    def buy(self, sku, cents): return [self._s.reserve(sku), self._g.charge(cents), self._sh.book(sku)]
+print("facade:", Checkout(Stock(), Shipping(), Flaky(0)).buy("book-1", 1250))
+
+# Proxy: lazy creation of an expensive object.
+class ExpensiveReport:
+    created = 0
+    def __init__(self): ExpensiveReport.created += 1
+    def render(self): return "report"
+class LazyReport:
+    def __init__(self): self._real = None
+    def render(self):
+        if self._real is None:
+            self._real = ExpensiveReport()
+        return self._real.render()
+lazy = LazyReport()
+print("created before use:", ExpensiveReport.created, "| render:", lazy.render(), lazy.render(), "| created after:", ExpensiveReport.created)
+```
+
+```text
+adapter+decorators: OK:19.99EUR | ['charge 1999', '-> OK:19.99EUR']
+retry survives 2 failures: OK:500 after 3 calls
+retry gives up: network
+composite total: 10.0
+facade: ['reserved book-1', 'OK:1250', 'shipment for book-1']
+created before use: 0 | render: report report | created after: 1
+```
+
+### Walkthrough
+
+- The adapter: the shop calls `charge(1999)` in cents, the SDK gets `19.99` in euros; the result `OK:19.99EUR` is built from the SDK answer. Neither the shop interface nor the foreign class was changed — the change is localized in `LegacyAdapter`.
+- The decorators: `Logged` and `Retrying` implement the same `PaymentGateway`, so they nest. The log has two entries — the call and the result. `Retrying` survived two failures (`after 3 calls`) and gave up when attempts ran out (`retry gives up: network`).
+- The composite: `Bundle` computes the total the same way as `Item` and the nested bundle "paper" with a 10% discount enters the total: 1.5 + 4.0 + (3.0 + 2.0) × 0.9 = 10.0. The client does not care whether it faces a leaf or a subtree.
+- The facade: `buy` is one call instead of three; the order "stock → payment → shipping" is known only to the facade. The subsystems remain available directly. The proxy: `ExpensiveReport` is not created before the first `render` (`created before use: 0`) and is created once after two calls.
+
+## When to use what
+
+| Pattern | Suits | Does not suit, better |
+|---|---|---|
+| an adapter | a foreign interface does not match the needed one | the class itself can be changed |
+| a decorator | behavior is added in combinations | one behavior: a method suffices |
+| a composite | a "part — whole" hierarchy | a flat list |
+| a facade | many subsystems, a simple entry | fine control of each is needed |
+| a proxy | laziness, access, cache | the behavior of an object must be changed and not intercepted |
+| a bridge | abstraction and implementation grow independently | one implementation |
+| a flyweight | millions of identical objects | few objects |
+
+Comparison: an adapter changes the interface, a decorator keeps the interface and adds behavior, a proxy keeps the interface and controls access, a facade creates a new simplified interface. Decorators can be replaced by inheritance but then the number of subclasses grows combinatorially. In Python functions have `@` decorators and in ASP.NET Core the same role is played by the middleware pipeline.
+
+## Try it yourself
+
+1. Swap the order: `Retrying(Logged(flaky))` where `flaky` fails twice. What will be in the log?
+2. `Retrying(Flaky(3))` with `attempts=3`. What happens and how to fix it?
+3. How does `Checkout` differ from `LegacyAdapter` although both wrap other classes?
+
+<details>
+<summary>Answers</summary>
+
+1. The log will be `['charge 500', 'charge 500', 'charge 500', '-> OK:500']`: now `Logged` is inside and records each attempt, while with the old order it records one outer call. The order of decorators changes the meaning.
+2. All three attempts fail and `ConnectionError` is thrown. Increase attempts (`attempts=4` gives `OK:1`) or fix the cause of the failure; unlimited retries are dangerous.
+3. An adapter fits one foreign interface to a known one without adding logic; a facade combines several subsystems and defines a new simpler interface with its own order of steps.
+
+</details>
+
+## Summary
+
+- An adapter translates an interface, a decorator adds behavior, a proxy controls access, a facade simplifies the entry.
+- Decorators nest because they share one interface; order changes the result.
+- A composite gives the same handling of a tree and a leaf.
+- The bridge and flyweight solve rare tasks: independent hierarchies and saving memory.
+
+**Next:** the structure of objects is assembled; how they exchange messages and share duties over time is in the module [Behavioral patterns](../05-behavioral-patterns-1/basics.en.md).
 
 ## Related materials
 
