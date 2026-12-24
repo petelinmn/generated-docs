@@ -9,7 +9,7 @@ part: 2
 tags: [redis, transactions, multi-exec, watch, lua, eval]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Transactions and scripting: basics
@@ -19,6 +19,28 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [02 · Strings and keys](../02-strings-and-keys/overview.en.md) · **Time:** ~1.5 h
+
+## What this module is about
+
+A single Redis command is atomic, but "read, decide, write" consists of several commands and another client may squeeze in between them. In [module 02](../02-strings-and-keys/basics.en.md) a lock was released by a conditional `DELEX` command; this module covers the general mechanism. By the end of the module the reader can:
+
+- assemble a group of commands into a `MULTI` / `EXEC` transaction;
+- explain why Redis has no rollback and what happens on an error;
+- protect a read-modify-write with `WATCH`;
+- run atomic logic on the server with a Lua script.
+
+## The model: a checkout line without cutting in
+
+**Atomicity** means an operation is executed entirely and nobody sees an intermediate state. A Redis **transaction** is a queue of commands that the server executes in a row without letting commands of other clients between them. An analogy: a shopper hands the cashier all items as a list and the cashier rings them up without being distracted by others. There is no rollback: if one item is wrong the others are rung up anyway. **Optimistic locking** (`WATCH`) does not forbid others to change data but cancels the transaction if the data changed. A Lua **script** is code that runs inside the server as one command.
+
+```mermaid
+flowchart LR
+  C[client] -->|"MULTI"| Q[queue of commands]
+  Q -->|"EXEC"| S[server runs all in a row]
+  C -->|"WATCH key"| W{key changed by others?}
+  W -->|"yes"| N["EXEC returns nil: retry"]
+  W -->|"no"| S
+```
 
 ## Why it matters
 
@@ -182,6 +204,33 @@ The first call is refused (`0`) because `owner2` is not the owner; the second de
 | Read, then write based on what you read, rarely contended | `WATCH` + `MULTI`/`EXEC`, retry on `nil` |
 | Read, decide, write; heavy contention; a reusable operation | a Lua script or a function |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| several writes in a row without other clients squeezing in | `MULTI` / `EXEC` | separate commands |
+| read, compute, write under rare contention | `WATCH` and a retry on `nil` | `MULTI` without `WATCH` |
+| the same logic under high contention or as a reusable operation | a Lua script or a function | a `WATCH` retry loop |
+| a rollback on a business-rule error | a [database](../../../postgresql/modules/06-transactions/overview.en.md) transaction | `MULTI` (no rollback) |
+| long computations | move into the application | a Lua script (blocks the server) |
+
+Comparison with analogues: A relational database transaction ([PostgreSQL](../../../postgresql/modules/06-transactions/overview.en.md)) is rolled back as a whole and isolates readers; a Redis transaction only excludes interleaving and does not roll back. In exchange it is simpler and faster. Advanced techniques are in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Queue `SET d 1`, then a nonexistent command `FOOBAR`, then call `EXEC`. What happens and is `d` written?
+2. Set `SET s abc`, queue `INCR s` and `SET z 1` in a transaction, run `EXEC`. Is `z` written?
+3. Run `WATCH w`, then in the same connection `SET w 2`, then `MULTI`, `SET w 3`, `EXEC`. Is the transaction executed?
+
+<details>
+<summary>Answers</summary>
+
+1. `EXEC` returns `EXECABORT`: a command rejected at queueing time cancels the whole transaction, `d` is not written (checked in the section on errors).
+2. Yes: `INCR` fails with `value is not an integer or out of range` but `SET z 1` is executed and `GET z` returns `1`. An error at execution time does not stop the other commands.
+3. No: `EXEC` returns `nil`, `GET w` returns `2`. `WATCH` reacts to any change of the watched key, including one made by the same connection before `MULTI`.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Expecting `EXEC` to roll back when one command fails → ✅ the rest still run.
@@ -189,6 +238,16 @@ The first call is refused (`0`) because `owner2` is not the owner; the second de
 - ❌ Forgetting to retry after `nil` from `EXEC` → ✅ loop until it succeeds (with a limit).
 - ❌ Touching keys in a script that are not in `KEYS` → ✅ pass every key in `KEYS`.
 - ❌ Writing long loops in Lua → ✅ scripts block the whole server.
+
+## Summary
+
+- `MULTI` queues commands and `EXEC` executes them in a row without other clients interleaving.
+- There is no rollback: a command rejected at queueing time cancels the whole transaction and one that fails at execution does not stop the others.
+- `WATCH` cancels `EXEC` (reply `nil`) if a watched key changed; the response is to retry.
+- Inside `MULTI` the result of one command cannot be used in the next: such logic needs a script.
+- A Lua script (`EVAL`) runs atomically, keys are passed in `KEYS`, the rest in `ARGV`; long scripts block the server.
+
+**Next:** how to broadcast messages to subscribers and keep an event log with consumer groups — in [module 08](../08-pubsub-and-streams/basics.en.md).
 
 ## Related materials
 
