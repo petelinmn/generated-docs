@@ -9,7 +9,7 @@ part: 1
 tags: [llm,token,tokenization,bpe,next-token-prediction,temperature,sampling,context-window,hallucination]
 versions: "Python 3.12+ (checked on 3.15); no model or provider specifics"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 # How LLMs work: basics
@@ -17,6 +17,18 @@ updated: 2026-12-03
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+A large language model (LLM) is a program that predicts from a text which piece of text most likely comes next and repeats this step by step. That is enough to answer questions, write code and hold a dialogue. The module explains what parts such a process consists of (tokens, probabilities, sampling, the context window) and what practical consequences follow for a developer: cost, length limits, "forgetfulness". The running example of the track is the support chat of an online shop. This is the start of the track; the level of modules 01–08 of the [Python track](../../../python/overview.en.md) (functions, collections, strings) is assumed.
+
+By the end of the module the reader can:
+
+- explain what a token, a logit, a probability and sampling are;
+- estimate the number of tokens and the cost of a request;
+- explain why a model "forgets" the beginning of a long dialogue;
+- understand what temperature does;
+- tell the mechanism from "magic": where a model errs and why.
 
 ## How the code was verified
 
@@ -229,6 +241,141 @@ The first message, where the user gave their name, dropped out, and the model wi
 - ❌ A high temperature for data extraction → ✅ a low one.
 - ❌ Forgetting that the answer also takes the window → ✅ leave a reserve for the answer.
 - ❌ Thinking the model "remembers" past conversations → ✅ it sees only the current context.
+
+## An analogy: autocomplete with a memory of a limited number of words
+
+An LLM is a very powerful autocomplete on a phone keyboard: from the text already typed it suggests a continuation. The difference is in scale: it has "read" a huge part of the internet and takes into account not the last two words but several thousand. But its memory is finite: the context window is the size of the sheet on which the conversation fits. When the sheet is full old entries are erased and the question "what was my order number again?" is left without an answer if the number remained in the erased part.
+
+```mermaid
+flowchart LR
+    T[text] --> K[tokenizer]
+    K --> W{fits the window?}
+    W -->|no| X[drop the oldest turns]
+    X --> M
+    W -->|yes| M[model: logits for each token]
+    M --> P[softmax: probabilities]
+    P --> S[sampling with temperature]
+    S --> O[next token]
+    O -->|append and repeat| W
+```
+
+## A scenario: a support dialogue in a limited window
+
+A toy token counter counts words and punctuation marks while long words cost more. The function `fit_to_window` keeps the system message and the newest turns that fit in a window of 60 tokens; old ones are dropped first. The prices in the example are illustrative. The script `chat.py` works without a network and without an API key (Python 3.13):
+
+```python
+import re
+
+WINDOW = 60          # toy context window, in tokens
+PRICE_PER_MTOK = {"input": 3.00, "output": 15.00}   # illustrative prices, USD per million tokens
+
+
+def count_tokens(text: str) -> int:
+    # a crude stand-in for a real tokenizer: words and punctuation marks are tokens,
+    # long words cost one extra token per 6 characters
+    pieces = re.findall(r"\w+|[^\w\s]", text)
+    return sum(1 + len(p) // 6 for p in pieces)
+
+
+def fit_to_window(messages, window):
+    """Keep the system message and the newest turns that fit; drop the oldest ones first."""
+    system, turns = messages[0], messages[1:]
+    used = count_tokens(system["content"])
+    kept = []
+    for msg in reversed(turns):
+        cost = count_tokens(msg["content"])
+        if used + cost > window:
+            break
+        kept.append(msg)
+        used += cost
+    return [system] + list(reversed(kept)), used
+
+
+def cost_usd(input_tokens: int, output_tokens: int) -> float:
+    return (input_tokens * PRICE_PER_MTOK["input"] + output_tokens * PRICE_PER_MTOK["output"]) / 1_000_000
+
+
+history = [
+    {"role": "system", "content": "You are a support assistant for an online shop. Answer briefly."},
+    {"role": "user", "content": "Where is my order 1042? It was due on Monday."},
+    {"role": "assistant", "content": "Order 1042 left the warehouse on Tuesday and arrives on Friday."},
+    {"role": "user", "content": "Can I change the delivery address to my office in Berlin?"},
+    {"role": "assistant", "content": "Yes, until the parcel reaches the local depot. Send me the new address."},
+    {"role": "user", "content": "Friedrichstrasse 12, 10117 Berlin. And what was my order number again?"},
+]
+
+for msg in history:
+    print(f'{count_tokens(msg["content"]):3d} tokens  {msg["role"]:9} {msg["content"][:48]}')
+
+kept, used = fit_to_window(history, WINDOW)
+print(f"window {WINDOW}: kept {len(kept) - 1} of {len(history) - 1} turns, {used} tokens")
+print("first kept turn:", kept[1]["content"][:40])
+print("lost:", [m["content"][:22] for m in history[1:] if m not in kept])
+
+answer_tokens = 30
+total_in = used
+print(f"cost of one call: ${cost_usd(total_in, answer_tokens):.6f}")
+print(f"cost of a million such calls: ${cost_usd(total_in, answer_tokens) * 1_000_000:,.0f}")
+```
+
+```text
+ 18 tokens  system    You are a support assistant for an online shop. 
+ 13 tokens  user      Where is my order 1042? It was due on Monday.
+ 16 tokens  assistant Order 1042 left the warehouse on Tuesday and arr
+ 17 tokens  user      Can I change the delivery address to my office i
+ 19 tokens  assistant Yes, until the parcel reaches the local depot. S
+ 18 tokens  user      Friedrichstrasse 12, 10117 Berlin. And what was 
+window 60: kept 2 of 5 turns, 55 tokens
+first kept turn: Yes, until the parcel reaches the local 
+lost: ['Where is my order 1042', 'Order 1042 left the wa', 'Can I change the deliv']
+cost of one call: $0.000615
+cost of a million such calls: $615
+```
+
+### Walkthrough
+
+- The first six output lines are the sizes of messages in tokens: from 13 to 19. The system message (18 tokens) goes into every request so its cost is paid on every call. Real tokenizers cut differently (parts of words, spaces) but the principle is the same: the size of a text is measured in tokens and not in characters or words.
+- The line `window 60: kept 2 of 5 turns, 55 tokens` shows the main consequence of a limited window: of five turns two remained and the three oldest are "lost". Among the lost ones is the turn with order number 1042 and the customer's last question is "what was the order number?". The model receives only the surviving turns and will either admit it does not know or invent. The window is not an abstraction: it directly determines what the model "remembers".
+- The strategy "drop the oldest" is simple but blind to importance: the delivery address survived and the order number did not. So in practice history is compressed by summarizing, important facts are kept separately and long sources are loaded on demand ([module 12 "Context engineering"](../12-context-engineering/basics.en.md), [module 07 "RAG"](../07-rag/basics.en.md)).
+- The last two lines show the cost: about `$0.000615` per call and `$615` for a million such calls. The price depends on input and output tokens separately and output ones are more expensive (in the example 15 against 3 dollars per million). Cents per request turn into a budget at scale and a long system message and history are paid again in every call ([module 03 "API"](../03-llm-apis/basics.en.md)).
+
+## When to use what
+
+| Concept | What it is | Practical consequence |
+|---|---|---|
+| a token | a unit of text for a model | cost and limits are counted in tokens |
+| the context window | the maximum of tokens per request | old data must be dropped or compressed |
+| logits → probabilities | scores → a distribution (softmax) | a model chooses from probabilities and does not "know" |
+| temperature | how "sharp" the distribution is | 0 is more stable, higher is more varied |
+| training | predicting the next token on texts | knowledge goes stale, inventions are possible |
+| the system message | permanent instructions | paid for in every call |
+
+Comparison: an ordinary program carries out given rules and gives the same answer to the same input; an LLM gives a probabilistic answer so it cannot be tested like a function — sets of cases and quality evaluation are needed ([module 10 "Evals"](../10-evals/basics.en.md)). A search index finds existing documents while an LLM produces text that may not have existed and so can err in a confident tone. For exact facts a model is combined with search (RAG) and for exact calculations with tools ([module 05](../05-tool-use/basics.en.md)).
+
+## Try it yourself
+
+1. Set `WINDOW = 100` and then `WINDOW = 130`. How many turns are kept and what is lost?
+2. Increase `answer_tokens` from 30 to 300. How does the cost of one call change?
+3. Replace `break` with `continue` in `fit_to_window`. Does the result change for the window 60?
+
+<details>
+<summary>Answers</summary>
+
+1. With 100 tokens 4 of 5 turns are kept (88 tokens) and only the first is lost — but the order number remained in the assistant's answer. With 130 all 5 are kept (101 tokens) with no losses.
+2. The cost grows about 7.6 times: `$0.004665` instead of `$0.000615` per call (`$4,665` instead of `$615` per million) because output tokens are 5 times more expensive than input ones.
+3. No, the result is the same: the newest turn that does not fit stops the selection with `break`; with `continue` older ones are also tried but they do not fit either. On other data `continue` could keep a short old turn after a long newer one, breaking the coherence of the dialogue — so `break` is a conscious choice here.
+
+</details>
+
+## Summary
+
+- An LLM predicts the next token from the text already present and repeats the step until the answer ends.
+- Text is measured in tokens; cost, speed and limits depend on their number.
+- The context window is finite: what did not fit the model does not see and important things have to be preserved deliberately.
+- The answer is chosen from probabilities so it is variable; temperature regulates the spread.
+- A model can err confidently: facts and calculations are verified by external means.
+
+**Next:** the behavior of a model can be steered by the text of the request: how to word instructions, show examples and set the answer format is in the module [Prompt engineering](../02-prompt-engineering/basics.en.md).
 
 ## Related materials
 
