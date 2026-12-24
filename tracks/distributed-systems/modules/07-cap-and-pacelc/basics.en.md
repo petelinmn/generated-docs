@@ -9,7 +9,7 @@ part: 2
 tags: [cap-theorem, pacelc, partition-tolerance, availability, linearizability, latency-consistency-tradeoff, network-partition]
 versions: "Python 3.14"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # CAP and PACELC: basics
@@ -21,6 +21,17 @@ updated: 2026-12-15
 **Prerequisites:** [Consistency models](../06-consistency-models/basics.en.md), [Replication basics](../05-replication-basics/basics.en.md) · **Time:** ~1.5 h
 
 The **CAP theorem** (Brewer, proved by Gilbert and Lynch) is the most quoted and most misunderstood statement about distributed systems. This module formulates it precisely and shows with a Python 3.14 simulation **what** a system chooses during a network partition. Output is copied from runs.
+
+## What this module is about
+
+The shop has one item left and the copies of the stock lie in two regions. Two customers pressed "buy" at the same time each in their own region. One can require the sale to be agreed with the other region (reliable but slow and a refusal when the link is cut) or answer at once from the local copy (fast and always but the item is sold twice). The CAP theorem describes this choice under a partition and PACELC complements it: even without a partition there is a choice between latency and consistency. The module shows both on the example of a stock level. It builds on [module 06](../06-consistency-models/basics.en.md) (linearizability is the "C" in CAP) and [module 05](../05-replication-basics/basics.en.md) (copies and quorums).
+
+By the end of the module the reader can:
+
+- state CAP precisely without "pick two of three";
+- explain the choice between consistency and availability under a partition;
+- explain the PACELC addition: latency against consistency without a partition;
+- classify a system by its behavior (PC/EC, PA/EL) and find the price of a choice.
 
 ## What the theorem says
 
@@ -145,6 +156,106 @@ Replicas in three regions: the near one — 1 ms, the neighboring — 40 ms, the
 - P is not chosen: networks partition.
 - "CP" refuses the minority, "AP" accepts writes with divergence and a risk of loss.
 - PACELC: even without a partition consistency costs latency.
+
+## An analogy: two cashiers with a shared warehouse
+
+Cashiers in two cities sell the last item. If the link works a cashier can call a colleague and check — the sale is correct but the customer waits for the call. If there is no link a cashier has two ways: to refuse the customer ("cannot check") or to sell at their own risk risking selling one item twice. Whether to call even when the link works is a separate question about what to pay with: the customer's time or the risk of an error.
+
+```mermaid
+flowchart TD
+    Q{partition?} -->|yes| P{choose}
+    P -->|C| PC[refuse: consistent, not available]
+    P -->|A| PA[answer locally: available, may diverge]
+    Q -->|no| E{choose}
+    E -->|C| EC[coordinate: consistent, higher latency]
+    E -->|L| EL[answer locally: low latency, may diverge]
+```
+
+## A scenario: the last item in two regions
+
+Two regions store copies of the stock (`stock = 1`); the link between them takes 80 ms and a local answer takes 2 ms. The mode `PC/EC` agrees the sale with the other region before answering and refuses under a partition; the mode `PA/EL` answers from the local copy and replicates later. Each mode is run without a partition and with one: two customers arrive at once. The script `pacelc.py` uses only the standard library (Python 3.13):
+
+```python
+# Two regions hold copies of the stock of one product. A link delay of 80 ms separates them.
+LINK_MS, LOCAL_MS = 80, 2
+
+class Region:
+    def __init__(self, name):
+        self.name, self.stock = name, 1          # one item left in the whole shop
+
+def buy(mode, region, other, partitioned):
+    """Returns (result, latency_ms). mode: 'PC/EC' (consistent) or 'PA/EL' (available, low latency)."""
+    if mode == "PC/EC":
+        if partitioned:
+            return "refused: cannot reach the other region", LOCAL_MS
+        if region.stock > 0 and other.stock > 0:  # coordinate with the other region before answering
+            region.stock -= 1
+            other.stock -= 1
+            return "sold", LOCAL_MS + LINK_MS
+        return "sold out", LOCAL_MS + LINK_MS
+    if region.stock > 0:                          # answer from the local copy, replicate later
+        region.stock -= 1
+        return "sold", LOCAL_MS
+    return "sold out", LOCAL_MS
+
+for mode in ("PC/EC", "PA/EL"):
+    for partitioned in (False, True):
+        eu, us = Region("EU"), Region("US")
+        r1, l1 = buy(mode, eu, us, partitioned)
+        r2, l2 = buy(mode, us, eu, partitioned)   # a second customer in the other region, same moment
+        sold = [r for r in (r1, r2) if r == "sold"]
+        print(f"{mode} partition={str(partitioned):5} EU: {r1} ({l1} ms) | US: {r2} ({l2} ms) | items sold: {len(sold)} of 1")
+```
+
+```text
+PC/EC partition=False EU: sold (82 ms) | US: sold out (82 ms) | items sold: 1 of 1
+PC/EC partition=True  EU: refused: cannot reach the other region (2 ms) | US: refused: cannot reach the other region (2 ms) | items sold: 0 of 1
+PA/EL partition=False EU: sold (2 ms) | US: sold (2 ms) | items sold: 2 of 1
+PA/EL partition=True  EU: sold (2 ms) | US: sold (2 ms) | items sold: 2 of 1
+```
+
+### Walkthrough
+
+- `PC/EC` without a partition: one item was sold, the second customer got `sold out` but both waited 82 ms — the price of consistency without any accident. This is exactly the "E" in PACELC: in the normal mode one chooses between latency (L) and consistency (C).
+- `PC/EC` under a partition: both got a refusal in 2 ms, sold 0 of 1. The data stayed correct but the service is unavailable for writes — a choice of C over A. For payments and stock this is often the right choice: a refusal is unpleasant, a double sale is worse.
+- `PA/EL`: both customers got "sold" in 2 ms both with and without a partition; 2 items were sold with a stock of 1. The service is fast and always available but the copies diverged and the divergence will have to be repaired after the sale: a refund, an apology, a compensation. Hence the conclusion: A is not free, its price is inconsistency.
+- The CAP theorem speaks only about the case with a partition: one cannot keep both linearizability and an answer from every live node. The phrase "pick two of three" is misleading: P is not chosen, partitions happen by themselves. One chooses what to do during a partition and PACELC adds a question about the normal mode.
+
+## When to use what
+
+| Choice | Properties | When |
+|---|---|---|
+| PC/EC | always consistent; refusal under partition; latency | payments, stock, unique names |
+| PA/EL | always answers fast; copies diverge | feeds, counters, carts with compensation |
+| PA/EC | availability under partition, consistency in normal mode | mixed systems |
+| PC/EL | a rare variant | — |
+| one store in one region | no CAP problem, a single point of failure | small systems |
+
+Comparison: in a bank a transfer is checked before confirmation (PC/EC) while a news feed shows what there is (PA/EL). Many systems allow a choice per operation: a read from a local copy, a stock write through agreement (different consistency levels in Cassandra, Cosmos DB, DynamoDB).
+
+## Try it yourself
+
+1. Set `LINK_MS = 200`. What changes in the `PC/EC` mode?
+2. Put 2 items in each region and make three purchases. What happens in `PC/EC` and `PA/EL`?
+3. Which mode to choose for a page view counter?
+
+<details>
+<summary>Answers</summary>
+
+1. The latency becomes 202 ms: the price of consistency grows with the distance between regions and the physical limit of the speed of light cannot be bypassed.
+2. `PC/EC`: `sold, sold, sold out`, stock 0 in both copies. `PA/EL`: three sales, stock 0 and 1 — copies diverge and the third sale went without a check.
+3. `PA/EL`: a small inaccuracy of a counter costs nothing while latency and availability are noticeable to every visitor.
+
+</details>
+
+## Summary
+
+- CAP: under a network partition one cannot have both linearizability and an answer from every live node.
+- P is not chosen; C or A is chosen during a partition.
+- PACELC: without a partition one chooses between latency and consistency.
+- Availability is paid for with inconsistency, consistency with latency and refusals.
+
+**Next:** to agree on values without a single leader and survive node failures a consensus algorithm is needed. It is described in the module [Consensus and Raft](../08-consensus-and-raft/basics.en.md).
 
 ## Related materials
 
