@@ -9,7 +9,7 @@ part: 1
 tags: [angular, dependency-injection, services]
 versions: "Angular 22.3; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 05 · Dependency injection: basics
@@ -18,7 +18,24 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Services and how to get them.
+## What this module is about
+
+In [module 04](../04-component-interaction/basics.en.md) data flowed from the parent to the child. When components need shared state or logic a chain of inputs and outputs is awkward. By the end of the module the reader can:
+
+- declare a service and get it with `inject`;
+- understand where an instance comes from and when it is shared and when its own;
+- replace a dependency in a test.
+
+## The model: a tool store
+
+A **dependency** is an object a class needs to work: a cart store, a server client. Instead of creating it itself the class asks the **injector**, the “store”: `inject(Cart)`. The store knows how to create the object and hands the same instance to everyone who asks. A **provider** is an instruction for the store: “on a request for `Cart` create such an object”. Stores are nested: a component asks its own store, then the parent's and so on up to the root.
+
+```mermaid
+flowchart BT
+  C["Draft: providers [OrderService]"] --> R["root injector: OrderService, TAX_RATE"]
+  H["Header"] --> R
+  P["Product"] --> R
+```
 
 ## A service
 
@@ -196,6 +213,123 @@ console.log(html(fixture));
 ```text
 sunny
 ```
+
+## A scenario: an order service and a tax rate
+
+`OrderService` keeps the order lines and computes the total with tax. The tax is a plain number without a class so it gets an `InjectionToken`. `Header` and `Product` take one shared service while `Draft` declares `providers: [OrderService]` and gets its own instance.
+
+```ts
+import { Component, InjectionToken, inject, Service, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { render, html } from './harness';
+
+// A configuration value has no class, so it gets a token
+const TAX_RATE = new InjectionToken<number>('TAX_RATE', { factory: () => 0.2 });
+
+@Service()
+class OrderService {
+  private readonly tax = inject(TAX_RATE);
+  readonly lines = signal<number[]>([]);
+  add(price: number): void {
+    this.lines.update((l) => [...l, price]);
+  }
+  total(): number {
+    return this.lines().reduce((s, p) => s + p, 0) * (1 + this.tax);
+  }
+}
+
+@Component({ selector: 'app-header', template: `<b>{{ order.total() }}</b>` })
+class Header {
+  protected readonly order = inject(OrderService);
+}
+
+@Component({ selector: 'app-product', template: `<button (click)="order.add(50)">Buy</button>` })
+class Product {
+  protected readonly order = inject(OrderService);
+}
+
+// providers on the component: this component and its children get their OWN instance
+@Component({
+  selector: 'app-draft',
+  providers: [OrderService],
+  template: `<i>{{ order.total() }}</i><button (click)="order.add(10)">Try</button>`,
+})
+class Draft {
+  protected readonly order = inject(OrderService);
+}
+
+@Component({
+  selector: 'app-root',
+  imports: [Header, Product, Draft],
+  template: `<app-header /><app-product /><app-draft />`,
+})
+class App {}
+
+const fixture = await render(App);
+const [buy, draft] = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('button'));
+buy.click();
+draft.click();
+await fixture.whenStable();
+console.log(html(fixture));
+console.log('root total:', TestBed.inject(OrderService).total());
+
+// The same service in a test, with the tax replaced
+TestBed.resetTestingModule();
+TestBed.configureTestingModule({ providers: [{ provide: TAX_RATE, useValue: 0 }] });
+const service = TestBed.inject(OrderService);
+service.add(50);
+console.log('without tax:', service.total());
+
+```
+
+```text
+<app-header><b>60</b></app-header><app-product><button>Buy</button></app-product><app-draft><i>12</i><button>Try</button></app-draft>
+root total: 60
+without tax: 50
+```
+
+### Walkthrough
+
+- `Header` and `Product` call `inject(OrderService)` and get one object: the “Buy” click added 50 and the header shows `60` (`50 * 1.2`).
+- `Draft` declared the service in `providers` so it got a separate instance: the “Try” click added 10 only to it and it shows `12` while the shared total stays `60`.
+- The token `TAX_RATE` is set by a factory with the default `0.2`; the last line shows replacing it: in the test `useValue: 0` removes the tax and the total is `50`.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| shared state of several components (cart, user) | a root service (`@Service()`) | a field in the root component and a chain of inputs |
+| server access logic | a service with `inject(HttpClient)` | requests right in components |
+| configuration without a class | `InjectionToken` | a global constant: it cannot be replaced in a test |
+| a separate instance per component | `providers` in the component | a root service with state “cleaning” |
+| a simple pure function | a plain function | a service |
+
+Comparison with analogues: DI in Angular is built into the framework; in [React](../../../react/modules/08-context-and-reducers/basics.en.md) a similar role is played by context and hooks; the principle is described in the [module on dependency injection](../../../software-design/modules/07-dependency-injection/basics.en.md) and in .NET in [DI and configuration](../../../csharp/modules/13-di-config-logging/basics.en.md). The Angular difference: `inject` works only in an injection context (sections above).
+
+## Try it yourself
+
+1. What does `Header` show if `Product` called `order.add(50)` twice?
+2. What changes if `providers: [OrderService]` is removed from `Draft`?
+3. Why is the `TAX_RATE` token easier to replace in a test than a constant?
+
+<details>
+<summary>Answers</summary>
+
+1. `120` (`100 * 1.2`): both components work with one service and the total grows on every call.
+2. `Draft` starts using the shared service: “Try” adds 10 to the shared list and the header shows `72` (`60 * 1.2`) instead of `60`: the value from `Draft` ends up in the shared total.
+3. The value is taken through `inject(TAX_RATE)` and in a test the provider is replaced with `useValue: 0`. A constant is imported directly and cannot be replaced.
+
+</details>
+
+## Summary
+
+- A service is a class with logic or state; `@Service()` makes it available in the whole application as one instance.
+- Dependencies are taken with `inject`, in a constructor, a field initialiser or a factory, but not in an event handler.
+- A provider in a component creates a separate instance for it and its children.
+- `InjectionToken` is for values without a class: settings, constants.
+- In tests a dependency is replaced with a `useValue` provider.
+
+**Next:** services and components are ready, but how is the behaviour of the markup itself extended? Attribute and structural directives and pipes are in [module 06](../06-directives-and-pipes/basics.en.md).
 
 ## Related materials
 
