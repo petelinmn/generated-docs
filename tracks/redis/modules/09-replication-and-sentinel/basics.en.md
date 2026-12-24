@@ -9,7 +9,7 @@ part: 2
 tags: [redis, replication, replica, sentinel, failover, wait]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Replication and Sentinel: basics
@@ -20,7 +20,32 @@ updated: 2026-12-09
 
 **Prerequisites:** [06 · Persistence](../06-persistence/overview.en.md) · **Time:** ~2 h
 
-All outputs were obtained on Redis 8.12.2 (`redis:8`): a master and two replicas as containers in a separate Docker network (the addresses and names in your outputs will differ).
+Addresses, names and offsets in the outputs will differ for the reader: a master and two replicas run as containers in a separate Docker network.
+
+## What this module is about
+
+The persistence from [module 06](../06-persistence/basics.en.md) keeps data after a restart but while the server is down the application is left without data. Copies on other servers solve both problems: they survive a machine failure and offload reads. The module shows how Redis copies data, what it threatens and how to automate switching over. By the end of the module the reader can:
+
+- bring up a replica with `REPLICAOF` and check the state through `ROLE` and `INFO replication`;
+- explain why replication is asynchronous and what `WAIT` does;
+- tell a full synchronization from a partial one;
+- describe what Sentinel does when the master fails.
+
+## The model: an original and copyists
+
+A **master (primary)** is the server that accepts writes. A **replica** is a copy server: it connects to the master, gets its data and then every write command and only reads itself. An analogy: a scribe writes a book and copyists repeat each line after them with a small delay. **Failover** is a switchover: one of the replicas becomes the new master when the old one is unavailable. **Sentinel** is a separate process that watches the master and carries out this switchover.
+
+```mermaid
+flowchart LR
+  APP[application] -->|"writes"| M[(master)]
+  M -->|"stream of writes"| R1[(replica 1)]
+  M -->|"stream of writes"| R2[(replica 2)]
+  APP -.->|"reads"| R1
+  SN[Sentinel x3] -.->|"watch / failover"| M
+  SN -.-> R1
+  SN -.-> R2
+  APP -.->|"where is the master?"| SN
+```
 
 ## Why this matters
 
@@ -179,6 +204,33 @@ Sentinel does not scale storage: there is still one master with the whole datase
 | Data does not fit one node or writes must go to several nodes | [Cluster](../10-cluster/overview.en.md) |
 | Data must not be lost on failure | `WAIT` + `min-replicas-to-write` and [persistence](../06-persistence/overview.en.md) |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a copy for backup and read offloading | a replica | reading from the master |
+| automatic switchover on failure of one data set | replicas + Sentinel | manual `REPLICAOF NO ONE` |
+| data does not fit in the memory of one node | [Cluster](../10-cluster/basics.en.md) | replicas (hold a full copy) |
+| acknowledged writes must not be lost | `WAIT` + `min-replicas-to-write`, but without a full guarantee | treating replication as synchronous |
+| a read must see a fresh write | reading from the master | reading from a replica (it lags) |
+
+Comparison with analogues: [PostgreSQL](../../../postgresql/modules/11-replication/overview.en.md) replication is similar: streaming, asynchronous by default, the replica only reads. Redis is simpler: there is no synchronous replication with a guarantee and `WAIT` only reports how many replicas received a write. Only [Cluster](../10-cluster/basics.en.md) scales writes.
+
+## Try it yourself
+
+1. Run `SET x 1` on a replica. What does Redis answer and why is it done?
+2. On the master run `SET rep 1` and `WAIT 1 500`, then on the replica `GET rep`. What does each command return?
+3. On the replica run `REPLICAOF NO ONE` and then `SET x 1`. What changed?
+
+<details>
+<summary>Answers</summary>
+
+1. The answer is `READONLY You can't write against a read only replica.`: a write on a replica would not reach the master and the data would diverge.
+2. `WAIT` returns `1` (the number of replicas that acknowledged the write) and `GET rep` on the replica returns `1`.
+3. The server stops being a replica (`ROLE` shows `master`) and accepts writes: `SET` returns `OK`. The link with the former master is broken and the data diverge further.
+
+</details>
+
 ## Common beginner mistakes
 
 - ❌ Writing to a replica with `replica-read-only no` → ✅ the writes are local and will vanish.
@@ -187,6 +239,16 @@ Sentinel does not scale storage: there is still one master with the whole datase
 - ❌ Reading from a replica what must be fresh → ✅ read from the master.
 - ❌ A single Sentinel process → ✅ at least three, on different hosts.
 - ❌ Hardcoding the master's address in the client → ✅ ask Sentinel.
+
+## Summary
+
+- A replica gets all data of the master and then the stream of writes; by default it is read-only.
+- Replication is asynchronous: an acknowledged write may not reach a replica if the master fails; `WAIT` only reports the number of replicas that acknowledged.
+- A short link break is repaired by a partial synchronization from the backlog and a long one needs a full one with a new RDB snapshot.
+- Sentinel watches the master, picks a new replica on failure and tells clients the master's address.
+- Replication does not scale storage: each node holds a full copy of the data.
+
+**Next:** what to do when data does not fit in one server — in [module 10](../10-cluster/basics.en.md).
 
 ## Related materials
 
