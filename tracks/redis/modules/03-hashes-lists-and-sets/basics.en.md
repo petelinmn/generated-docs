@@ -9,7 +9,7 @@ part: 1
 tags: [redis, hash, list, set, queue]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Hashes, lists and sets: basics
@@ -19,6 +19,26 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [02 · Strings and keys](../02-strings-and-keys/overview.en.md) · **Time:** ~1.5 h
+
+## What this module is about
+
+Strings from [module 02](../02-strings-and-keys/basics.en.md) store one value. A customer's cart, a job queue and a list of unique visitors are arranged in a more complex way: they have fields, an order or uniqueness of elements. The module introduces three structures that solve these tasks on the server side. By the end of the module the reader can:
+
+- store an object in a hash and change its fields separately;
+- build a queue and a stack on a list;
+- store unique elements in a set and perform intersection and difference operations over them;
+- choose a structure for a task.
+
+## The model: three kinds of containers
+
+A **hash** is a dictionary "field → value" under one key: like a product card with columns. A **list** is a sequence with fast work at the ends: like a queue at a till. A **set** is a collection of unique elements without order: like a guest list where everyone is written once. In all three cases the server itself changes the structure so changing one field or adding an element is atomic and does not require reading the whole object.
+
+```mermaid
+flowchart LR
+  H["hash cart:7: sku1=3, sku2=1"] -->|HINCRBY| H
+  L["list jobs: a, b, c"] -->|"RPUSH / LPOP"| L
+  S["set visitors: u1, u2"] -->|"SADD (no duplicates)"| S
+```
 
 ## Why it matters
 
@@ -190,6 +210,33 @@ The order of members in a reply is not defined: do not rely on it.
 | Items ordered by a score | sorted set (module 04) |
 | One opaque value | string ([module 02](../02-strings-and-keys/overview.en.md)) |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a cart: product → quantity | a hash, `HINCRBY` | a JSON string: every change rewrites the object |
+| a job queue, the last N events | a list (`RPUSH` + `LPOP`, `LTRIM`) | a set: there is no order |
+| unique visitors, tags, a membership check | a set | a list: duplicates and a slow check |
+| a whole object that rarely changes | a string with a serialized value | a hash: an extra structure |
+| a reliable queue with acknowledgements | a stream ([module 08](../08-pubsub-and-streams/basics.en.md)) | a list: a lost job cannot be returned |
+
+Comparison with analogues: A Redis hash resembles a table row in [PostgreSQL](../../../postgresql/overview.en.md) but without a schema and joins; a list and a set resemble the collections `list` and `set` in [Python](../../../python/overview.en.md) only shared by all processes. For queues with delivery guarantees there are specialized brokers: [RabbitMQ](../../../rabbitmq/overview.en.md) and [Kafka](../../../kafka/overview.en.md).
+
+## Try it yourself
+
+1. Create a cart `HSET cart:7 sku1 2 sku2 1` and then `HINCRBY cart:7 sku1 1`. What does `HINCRBY` return and how many fields are in the cart?
+2. Run `RPUSH jobs a b c` and then `LPOP jobs`. What is left in the list?
+3. Add `u1` to the set `visitors:today` twice. What does each `SADD` return and what is `SCARD`?
+
+<details>
+<summary>Answers</summary>
+
+1. `HINCRBY` returns `3` (the new value of the field) and the cart has 2 fields (`HLEN` is 2).
+2. `LPOP` returns `a` and `b` and `c` remain in the list: `RPUSH` + `LPOP` is a "first in, first out" queue.
+3. The first `SADD` returns `1`, the second `0` (the element was already there) and `SCARD` is `1`: a set does not keep duplicates.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Reading `HGETALL`, changing the object in code, writing it back → ✅ `HSET` or `HINCRBY` on the fields.
@@ -197,6 +244,16 @@ The order of members in a reply is not defined: do not rely on it.
 - ❌ Using a list as a random-access array → ✅ lists are for the ends; use a hash or a sorted set.
 - ❌ `SMEMBERS` or `HGETALL` on a big collection in a hot path → ✅ `SSCAN`/`HSCAN` or a smaller structure.
 - ❌ Calling a command of the wrong family: `HGET` on a string answers `WRONGTYPE Operation against a key holding the wrong kind of value`.
+
+## Summary
+
+- A hash stores an object with fields and `HSET` or `HINCRBY` change them separately.
+- A list is a sequence: `RPUSH` + `LPOP` give a queue and `LPUSH` + `LPOP` a stack; access by index is slow in the middle.
+- A set stores unique elements; `SINTER`, `SUNION` and `SDIFF` are executed on the server.
+- `HGETALL` and `SMEMBERS` on big collections are replaced by `HSCAN` and `SSCAN`.
+- A type is chosen by the operation performed most often.
+
+**Next:** when an order by a score and not by insertion is needed (a leaderboard, a schedule) sorted sets are taken — [module 04](../04-sorted-sets/basics.en.md).
 
 ## Related materials
 
