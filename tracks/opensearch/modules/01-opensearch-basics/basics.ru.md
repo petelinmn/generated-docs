@@ -145,7 +145,7 @@ print([(e["create"]["_id"], e["create"]["status"]) for e in errors])   # [('10',
 
 ## Сценарий: каталог товаров через REST
 
-Скрипт обращается к узлу из [обзора трека](../../overview.ru.md#окружение) (в примере порт 19200; задайте свой адрес переменной `OS`). Функция `call` отправляет JSON-запрос методом и путём; `filter_path` оставляет в ответе только нужные поля. Скрипт создаёт индекс, меняет документ тремя способами, пробует повторное создание, показывает невидимость документа до `refresh`, пишет пакетом с одной ошибкой и сравнивает статус индексов. Результаты получены на OpenSearch 3.10.1:
+Скрипт обращается к узлу из [обзора трека](../../overview.ru.md#окружение) (в примере порт 19200; задайте свой адрес переменной `OSURL`). Функция `call` отправляет JSON-запрос методом и путём; `filter_path` оставляет в ответе только нужные поля. Скрипт создаёт индекс, меняет документ тремя способами, пробует повторное создание, показывает невидимость документа до `refresh`, пишет пакетом с одной ошибкой и сравнивает статус индексов. Результаты получены на OpenSearch 3.10.1:
 
 `crud.sh`:
 
@@ -154,9 +154,9 @@ print([(e["create"]["_id"], e["create"]["status"]) for e in errors])   # [('10',
 # CRUD, refresh, bulk and cluster health on a single OpenSearch node.
 set -u
 exec 2>&1
-OS=${OS:-http://localhost:19200}
+OSURL=${OSURL:-http://localhost:19200}
 J='Content-Type: application/json'
-call() { curl -s -X "$1" "$OS$2" -H "$J" ${3:+-d "$3"}; echo; }   # method path [body]
+call() { curl -s -X "$1" "$OSURL$2" -H "$J" ${3:+-d "$3"}; echo; }   # method path [body]
 
 call DELETE /products >/dev/null; call DELETE /auto >/dev/null
 
@@ -171,7 +171,7 @@ call POST '/products/_update/1?filter_path=result,_version' '{"doc":{"price":14.
 call GET '/products/_doc/1?filter_path=found,_source'
 
 echo "--- create on an existing id"
-curl -s -o /dev/null -w 'HTTP %{http_code}\n' -X PUT "$OS/products/_create/1" -H "$J" -d '{"name":"dup"}'
+curl -s -o /dev/null -w 'HTTP %{http_code}\n' -X PUT "$OSURL/products/_create/1" -H "$J" -d '{"name":"dup"}'
 
 echo "--- search does not see a document before refresh"
 call PUT /products/_settings '{"index":{"refresh_interval":"-1"}}' >/dev/null
@@ -183,13 +183,13 @@ call GET '/products/_count?filter_path=count'
 call PUT /products/_settings '{"index":{"refresh_interval":"1s"}}' >/dev/null
 
 echo "--- bulk: one operation fails, the others pass"
-curl -s -X POST "$OS/_bulk?refresh=true&filter_path=errors,items.*.status" -H 'Content-Type: application/x-ndjson' --data-binary $'{"index":{"_index":"products","_id":"10"}}\n{"name":"Item 10"}\n{"index":{"_index":"products","_id":"11"}}\n{"name":"Item 11"}\n{"create":{"_index":"products","_id":"10"}}\n{"name":"dup"}\n'; echo
+curl -s -X POST "$OSURL/_bulk?refresh=true&filter_path=errors,items.*.status" -H 'Content-Type: application/x-ndjson' --data-binary $'{"index":{"_index":"products","_id":"10"}}\n{"name":"Item 10"}\n{"index":{"_index":"products","_id":"11"}}\n{"name":"Item 11"}\n{"create":{"_index":"products","_id":"10"}}\n{"name":"dup"}\n'; echo
 call GET '/products/_count?filter_path=count'
 
 echo "--- cluster health: explicit index and an auto-created one"
 call PUT '/auto/_doc/1' '{"x":1}' >/dev/null
 sleep 2
-curl -s "$OS/_cat/indices/products,auto?h=index,health,pri,rep&s=index"
+curl -s "$OSURL/_cat/indices/products,auto?h=index,health,pri,rep&s=index"
 call DELETE /products >/dev/null; call DELETE /auto >/dev/null
 ```
 

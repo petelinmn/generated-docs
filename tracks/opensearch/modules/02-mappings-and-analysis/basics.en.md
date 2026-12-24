@@ -122,7 +122,7 @@ You can add a new field. You cannot change the type of an existing one: `mapper 
 
 ## A scenario: how a string becomes terms
 
-The script uses the same `OS` and `call` as in [module 01](../01-opensearch-basics/basics.en.md). It compares three analyzers on one string, shows the mapping chosen by the server for a document with different value types, checks `term` and `match` against a `text` field, tries sorting by `text`, sets a mapping explicitly with the English analyzer and tries to change the type of a field. The results were obtained on OpenSearch 3.10.1:
+The script uses the same `OSURL` and `call` as in [module 01](../01-opensearch-basics/basics.en.md). It compares three analyzers on one string, shows the mapping chosen by the server for a document with different value types, checks `term` and `match` against a `text` field, tries sorting by `text`, sets a mapping explicitly with the English analyzer and tries to change the type of a field. The results were obtained on OpenSearch 3.10.1:
 
 `map.sh`:
 
@@ -131,9 +131,9 @@ The script uses the same `OS` and `call` as in [module 01](../01-opensearch-basi
 # Analyzers, dynamic and explicit mappings, term vs match.
 set -u
 exec 2>&1
-OS=${OS:-http://localhost:19200}
+OSURL=${OSURL:-http://localhost:19200}
 J='Content-Type: application/json'
-call() { curl -s -X "$1" "$OS$2" -H "$J" ${3:+-d "$3"}; echo; }
+call() { curl -s -X "$1" "$OSURL$2" -H "$J" ${3:+-d "$3"}; echo; }
 call DELETE /d >/dev/null; call DELETE /goods >/dev/null
 
 echo "--- analyzers"
@@ -147,14 +147,14 @@ call PUT '/d/_doc/1?refresh=true' '{"title":"Hello World","n":5,"f":1.5,"b":true
 call GET '/d/_mapping?filter_path=d.mappings.properties.title,d.mappings.properties.n,d.mappings.properties.f,d.mappings.properties.day,d.mappings.properties.numstr'
 
 echo "--- term vs match on a text field"
-count() { curl -s "$OS/d/_count?filter_path=count" -H "$J" -d "$1"; echo; }
+count() { curl -s "$OSURL/d/_count?filter_path=count" -H "$J" -d "$1"; echo; }
 echo -n "term title 'Hello World': ";  count '{"query":{"term":{"title":"Hello World"}}}'
 echo -n "term title 'hello': ";        count '{"query":{"term":{"title":"hello"}}}'
 echo -n "term title.keyword exact: ";  count '{"query":{"term":{"title.keyword":"Hello World"}}}'
 echo -n "match title 'WORLD': ";       count '{"query":{"match":{"title":"WORLD"}}}'
 
 echo "--- sorting by a text field"
-curl -s "$OS/d/_search?filter_path=error.reason" -H "$J" -d '{"sort":["title"]}' | grep -o 'Text fields are not optimised[^.]*\.' | head -1
+curl -s "$OSURL/d/_search?filter_path=error.reason" -H "$J" -d '{"sort":["title"]}' | grep -o 'Text fields are not optimised[^.]*\.' | head -1
 
 echo "--- explicit mapping"
 call PUT /goods '{"settings":{"number_of_shards":1,"number_of_replicas":0},"mappings":{"properties":{"name":{"type":"text","analyzer":"english","fields":{"raw":{"type":"keyword"}}},"category":{"type":"keyword"},"price":{"type":"double"}}}}'

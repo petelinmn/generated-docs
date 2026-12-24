@@ -122,7 +122,7 @@ client.indices.create(index="goods", body={"mappings": {"properties": {
 
 ## Сценарий: как строка становится термами
 
-Скрипт использует те же `OS` и `call`, что в [модуле 01](../01-opensearch-basics/basics.ru.md). Он сравнивает три анализатора на одной строке, показывает отображение, выбранное сервером для документа с разными типами значений, проверяет `term` и `match` по полю `text`, пробует сортировку по `text`, задаёт отображение явно с английским анализатором и пытается сменить тип поля. Результаты получены на OpenSearch 3.10.1:
+Скрипт использует те же `OSURL` и `call`, что в [модуле 01](../01-opensearch-basics/basics.ru.md). Он сравнивает три анализатора на одной строке, показывает отображение, выбранное сервером для документа с разными типами значений, проверяет `term` и `match` по полю `text`, пробует сортировку по `text`, задаёт отображение явно с английским анализатором и пытается сменить тип поля. Результаты получены на OpenSearch 3.10.1:
 
 `map.sh`:
 
@@ -131,9 +131,9 @@ client.indices.create(index="goods", body={"mappings": {"properties": {
 # Analyzers, dynamic and explicit mappings, term vs match.
 set -u
 exec 2>&1
-OS=${OS:-http://localhost:19200}
+OSURL=${OSURL:-http://localhost:19200}
 J='Content-Type: application/json'
-call() { curl -s -X "$1" "$OS$2" -H "$J" ${3:+-d "$3"}; echo; }
+call() { curl -s -X "$1" "$OSURL$2" -H "$J" ${3:+-d "$3"}; echo; }
 call DELETE /d >/dev/null; call DELETE /goods >/dev/null
 
 echo "--- analyzers"
@@ -147,14 +147,14 @@ call PUT '/d/_doc/1?refresh=true' '{"title":"Hello World","n":5,"f":1.5,"b":true
 call GET '/d/_mapping?filter_path=d.mappings.properties.title,d.mappings.properties.n,d.mappings.properties.f,d.mappings.properties.day,d.mappings.properties.numstr'
 
 echo "--- term vs match on a text field"
-count() { curl -s "$OS/d/_count?filter_path=count" -H "$J" -d "$1"; echo; }
+count() { curl -s "$OSURL/d/_count?filter_path=count" -H "$J" -d "$1"; echo; }
 echo -n "term title 'Hello World': ";  count '{"query":{"term":{"title":"Hello World"}}}'
 echo -n "term title 'hello': ";        count '{"query":{"term":{"title":"hello"}}}'
 echo -n "term title.keyword exact: ";  count '{"query":{"term":{"title.keyword":"Hello World"}}}'
 echo -n "match title 'WORLD': ";       count '{"query":{"match":{"title":"WORLD"}}}'
 
 echo "--- sorting by a text field"
-curl -s "$OS/d/_search?filter_path=error.reason" -H "$J" -d '{"sort":["title"]}' | grep -o 'Text fields are not optimised[^.]*\.' | head -1
+curl -s "$OSURL/d/_search?filter_path=error.reason" -H "$J" -d '{"sort":["title"]}' | grep -o 'Text fields are not optimised[^.]*\.' | head -1
 
 echo "--- explicit mapping"
 call PUT /goods '{"settings":{"number_of_shards":1,"number_of_replicas":0},"mappings":{"properties":{"name":{"type":"text","analyzer":"english","fields":{"raw":{"type":"keyword"}}},"category":{"type":"keyword"},"price":{"type":"double"}}}}'
