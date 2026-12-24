@@ -8,8 +8,8 @@ slug: 09-data-access-patterns
 part: 2
 tags: [repository,unit-of-work,data-mapper,active-record,service-layer,dto,specification,n-plus-one]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Паттерны доступа к данным: основы
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Когда SQL разбросан по всему коду, смена базы данных или проверка логики без базы превращается в переписывание. Паттерны доступа к данным отделяют бизнес-логику от хранилища. Модуль разбирает репозиторий, единицу работы, преобразователь данных (data mapper), слой служб, DTO и спецификацию; сквозной сценарий на заказах запускает один и тот же код на репозитории в памяти и на SQLite, показывает откат группы изменений и ошибку забытого сохранения. Опирается на инверсию зависимостей из [модуля 01](../01-solid/basics.ru.md) и передачу зависимостей из [модуля 07](../07-dependency-injection/basics.ru.md); база данных и транзакции описаны в треке [PostgreSQL](../../../postgresql/overview.ru.md).
+
+К концу модуля читатель умеет:
+
+- скрыть хранилище за интерфейсом репозитория;
+- подменять базу в тестах репозиторием в памяти;
+- объединить несколько изменений в одну транзакцию;
+- отделить DTO от доменного объекта;
+- собирать условия отбора как объекты.
 
 ## Как проверялся код
 
@@ -559,6 +571,159 @@ book,lamp,cup
 - ❌ Сущность в ответе API → ✅ DTO.
 - ❌ Транзакции в контроллере → ✅ в сервисном слое.
 - ❌ Бизнес-правила в SQL и хранимых процедурах без причины → ✅ правила в домене.
+
+## Аналогия: библиотека и читальный зал
+
+Читатель просит у библиотекаря «книги о Python», а не ходит по складу: библиотекарь — репозиторий, склад скрыт. Выдача и возврат по формуляру проводятся все сразу или не проводятся вовсе (единица работы). Каталожная карточка не равна самой книге — это отображение (data mapper) и краткая форма для читателя (DTO). Заявка «книги за 2020 год на русском» — спецификация, которую можно комбинировать.
+
+```mermaid
+flowchart LR
+    S[OrderService] --> R[OrderRepository]
+    R --> M[InMemoryRepo]
+    R --> Q[SqliteRepo]
+    Q --> DB[(SQLite)]
+```
+
+## Сценарий: репозиторий заказов
+
+`OrderRepository` — абстракция, у неё две реализации: `InMemoryRepo` и `SqliteRepo` (отображение строки в `Order`). Спецификации `big` и `mine` комбинируются в `both`. `place_two` показывает единицу работы через `with conn`. `to_dto` формирует вид для API, а `OrderService.pay` — сценарий поверх репозитория. Скрипт `data.py` использует только стандартную библиотеку, включая `sqlite3` (Python 3.13):
+
+```python
+import sqlite3
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+@dataclass
+class Order:
+    id: int
+    customer: str
+    total: float
+    status: str = "new"
+
+class OrderRepository(ABC):
+    @abstractmethod
+    def add(self, o: Order): ...
+    @abstractmethod
+    def get(self, id: int) -> Order | None: ...
+    @abstractmethod
+    def find(self, spec) -> list: ...
+
+class InMemoryRepo(OrderRepository):
+    def __init__(self): self._d = {}
+    def add(self, o): self._d[o.id] = o
+    def get(self, id): return self._d.get(id)
+    def find(self, spec): return [o for o in self._d.values() if spec(o)]
+
+class SqliteRepo(OrderRepository):          # data mapper: row <-> object
+    def __init__(self, conn): self.c = conn
+    def add(self, o):
+        self.c.execute("INSERT INTO orders VALUES (?,?,?,?)", (o.id, o.customer, o.total, o.status))
+    def get(self, id):
+        r = self.c.execute("SELECT id,customer,total,status FROM orders WHERE id=?", (id,)).fetchone()
+        return Order(*r) if r else None
+    def find(self, spec):
+        rows = self.c.execute("SELECT id,customer,total,status FROM orders").fetchall()
+        return [o for o in (Order(*r) for r in rows) if spec(o)]
+
+# Specifications: conditions as objects that combine.
+big = lambda o: o.total > 100
+mine = lambda o: o.customer == "ann"
+both = lambda o: big(o) and mine(o)
+
+def scenario(repo):
+    repo.add(Order(1, "ann", 50)); repo.add(Order(2, "ann", 500)); repo.add(Order(3, "bob", 900))
+    return repo.get(2).total, [o.id for o in repo.find(both)], repo.get(99)
+
+print("memory:", scenario(InMemoryRepo()))
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE orders(id INTEGER PRIMARY KEY, customer TEXT, total REAL, status TEXT)")
+print("sqlite:", scenario(SqliteRepo(conn)))
+
+# Unit of work: all changes or none.
+def place_two(conn, fail):
+    repo = SqliteRepo(conn)
+    try:
+        with conn:                      # commit on success, rollback on error
+            repo.add(Order(10, "cy", 10))
+            if fail: raise RuntimeError("payment failed")
+            repo.add(Order(11, "cy", 20))
+    except RuntimeError: pass
+    return conn.execute("SELECT COUNT(*) FROM orders WHERE customer='cy'").fetchone()[0]
+print("uow failed:", place_two(conn, True))
+conn.execute("DELETE FROM orders WHERE customer='cy'")
+print("uow ok:", place_two(conn, False))
+
+# DTO: the API shape differs from the domain object.
+def to_dto(o): return {"id": o.id, "total": f"{o.total:.2f}"}
+print("dto:", to_dto(Order(5, "dee", 9.5, "paid")))
+
+# Service layer: one use-case, depends on the repository abstraction.
+class OrderService:
+    def __init__(self, repo): self.repo = repo
+    def pay(self, id):
+        o = self.repo.get(id)
+        if o is None: raise LookupError(f"order {id} not found")
+        o.status = "paid"
+        return o.status
+r = InMemoryRepo(); r.add(Order(1, "a", 1))
+print("service:", OrderService(r).pay(1))
+try: OrderService(r).pay(7)
+except LookupError as e: print("service error:", e)
+```
+
+```text
+memory: (500, [2], None)
+sqlite: (500.0, [2], None)
+uow failed: 0
+uow ok: 2
+dto: {'id': 5, 'total': '9.50'}
+service: paid
+service error: order 7 not found
+```
+
+### Разбор
+
+- Репозиторий: функция `scenario` не знает, где хранятся заказы, и даёт одинаковый результат на памяти и на SQLite (`500` и `500.0` — SQLite хранит число как `REAL`; найден заказ `[2]`, отсутствующий возвращает `None`). Поэтому логику можно тестировать без базы.
+- Единица работы: при сбое «оплаты» добавленный заказ 10 откатился (`uow failed: 0`), при успехе записались оба (`uow ok: 2`). Оператор `with conn` фиксирует транзакцию при выходе без ошибки и откатывает при исключении. Без него частичные изменения остались бы видимыми.
+- DTO: `to_dto` возвращает только `id` и отформатированную сумму `9.50`, а внутренние поля домена наружу не выходят. Слой служб: `pay` загружает заказ, меняет статус и отказывает с понятной ошибкой для отсутствующего (`service error`).
+- Ограничение сценария: `find` читает все строки и фильтрует в Python — для малых данных годится, для больших условие переводят в SQL (спецификация превращается в `WHERE`). Это цена простого примера.
+
+## Когда что использовать
+
+| Паттерн | Подходит | Не подходит, лучше |
+|---|---|---|
+| репозиторий | логика не должна знать о хранилище | простой скрипт с одним запросом |
+| единица работы | несколько изменений должны быть атомарными | одно изменение: транзакция базы |
+| data mapper | модель домена отличается от таблиц | таблица = класс: Active Record |
+| слой служб | несколько точек входа (API, консоль) | единственный обработчик |
+| DTO | форма API отличается от домена | внутренний вызов |
+| спецификация | сложные комбинируемые условия | два простых условия |
+
+Сравнение: ORM (SQLAlchemy, [Entity Framework Core](../../../entity-framework-core/overview.ru.md)) уже реализует единицу работы и data mapper, а `DbSet` во многом играет роль репозитория; вручную написанный репозиторий поверх ORM оправдан границей домена и тестами, но не нужен «просто так». Active Record проще, когда модель совпадает с таблицей.
+
+## Попробуйте сами
+
+1. Измените статус заказа, полученного из `InMemoryRepo`, и снова вызовите `get`. Что вернёт? А для `SqliteRepo`?
+2. Уберите `with conn` в `place_two` и вызовите сбой. Сколько заказов клиента `cy` будет видно?
+3. Почему `find` в `SqliteRepo` плох на миллионе строк и как это исправить?
+
+<details>
+<summary>Ответы</summary>
+
+1. `paid` для памяти: репозиторий отдаёт тот же объект, и изменение видно сразу. Для SQLite — `new`: объект отделён от строки, и нужен явный `save`/`UPDATE`. Поведение репозиториев может различаться, поэтому тесты обязаны проходить на реальном хранилище тоже.
+2. Один: `1` — заказ 10 остался (запись выполнена, транзакция не откатилась). Именно такие частичные изменения и предотвращает единица работы.
+3. Он загружает все строки в память и фильтрует в Python. Условие нужно перевести в SQL (`WHERE total > ? AND customer = ?`) или вынести в метод репозитория, используя индекс.
+
+</details>
+
+## Итоги
+
+- Репозиторий скрывает хранилище за интерфейсом с терминами домена.
+- Единица работы делает группу изменений атомарной.
+- Слой служб описывает сценарии, DTO — форму данных для границы.
+- Реализации репозитория ведут себя по-разному, поэтому нужны тесты на реальной базе.
+
+**Дальше:** отдельные паттерны разобраны; как из них складывается структура всего приложения — слои, гексагональная и чистая архитектура — в модуле [«Архитектурные паттерны»](../10-architectural-patterns/basics.ru.md).
 
 ## Связанные материалы
 

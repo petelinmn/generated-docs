@@ -8,8 +8,8 @@ slug: 09-data-access-patterns
 part: 2
 tags: [repository,unit-of-work,data-mapper,active-record,service-layer,dto,specification,n-plus-one]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Data access patterns: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+When SQL is scattered across the code, changing the database or checking logic without a database turns into rewriting. Data access patterns separate business logic from storage. The module analyzes the repository, unit of work, data mapper, service layer, DTO and specification; the through scenario on orders runs the same code on an in-memory repository and on SQLite, shows rollback of a group of changes and the error of a forgotten save. It builds on dependency inversion from [module 01](../01-solid/basics.en.md) and on passing dependencies from [module 07](../07-dependency-injection/basics.en.md); databases and transactions are described in the [PostgreSQL](../../../postgresql/overview.en.md) track.
+
+By the end of the module the reader can:
+
+- hide storage behind a repository interface;
+- replace the database in tests with an in-memory repository;
+- combine several changes into one transaction;
+- separate a DTO from a domain object;
+- assemble selection conditions as objects.
 
 ## How the code was verified
 
@@ -559,6 +571,159 @@ The second line is the negation: `book,lamp,cup`. In databases specifications ar
 - ❌ An entity in an API response → ✅ a DTO.
 - ❌ Transactions in a controller → ✅ in the service layer.
 - ❌ Business rules in SQL and stored procedures for no reason → ✅ rules in the domain.
+
+## An analogy: a library and a reading room
+
+A reader asks the librarian for "books about Python" and does not walk around the stock: the librarian is a repository and the stock is hidden. Issuing and returning by a form are done all together or not at all (a unit of work). A catalog card is not the book itself — it is a mapping (a data mapper) and a short form for the reader (a DTO). A request "books of 2020 in Russian" is a specification that can be combined.
+
+```mermaid
+flowchart LR
+    S[OrderService] --> R[OrderRepository]
+    R --> M[InMemoryRepo]
+    R --> Q[SqliteRepo]
+    Q --> DB[(SQLite)]
+```
+
+## A scenario: an order repository
+
+`OrderRepository` is an abstraction with two implementations: `InMemoryRepo` and `SqliteRepo` (mapping of a row to `Order`). The specifications `big` and `mine` are combined into `both`. `place_two` shows a unit of work through `with conn`. `to_dto` forms a view for an API and `OrderService.pay` is a scenario over the repository. The script `data.py` uses only the standard library including `sqlite3` (Python 3.13):
+
+```python
+import sqlite3
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+@dataclass
+class Order:
+    id: int
+    customer: str
+    total: float
+    status: str = "new"
+
+class OrderRepository(ABC):
+    @abstractmethod
+    def add(self, o: Order): ...
+    @abstractmethod
+    def get(self, id: int) -> Order | None: ...
+    @abstractmethod
+    def find(self, spec) -> list: ...
+
+class InMemoryRepo(OrderRepository):
+    def __init__(self): self._d = {}
+    def add(self, o): self._d[o.id] = o
+    def get(self, id): return self._d.get(id)
+    def find(self, spec): return [o for o in self._d.values() if spec(o)]
+
+class SqliteRepo(OrderRepository):          # data mapper: row <-> object
+    def __init__(self, conn): self.c = conn
+    def add(self, o):
+        self.c.execute("INSERT INTO orders VALUES (?,?,?,?)", (o.id, o.customer, o.total, o.status))
+    def get(self, id):
+        r = self.c.execute("SELECT id,customer,total,status FROM orders WHERE id=?", (id,)).fetchone()
+        return Order(*r) if r else None
+    def find(self, spec):
+        rows = self.c.execute("SELECT id,customer,total,status FROM orders").fetchall()
+        return [o for o in (Order(*r) for r in rows) if spec(o)]
+
+# Specifications: conditions as objects that combine.
+big = lambda o: o.total > 100
+mine = lambda o: o.customer == "ann"
+both = lambda o: big(o) and mine(o)
+
+def scenario(repo):
+    repo.add(Order(1, "ann", 50)); repo.add(Order(2, "ann", 500)); repo.add(Order(3, "bob", 900))
+    return repo.get(2).total, [o.id for o in repo.find(both)], repo.get(99)
+
+print("memory:", scenario(InMemoryRepo()))
+conn = sqlite3.connect(":memory:")
+conn.execute("CREATE TABLE orders(id INTEGER PRIMARY KEY, customer TEXT, total REAL, status TEXT)")
+print("sqlite:", scenario(SqliteRepo(conn)))
+
+# Unit of work: all changes or none.
+def place_two(conn, fail):
+    repo = SqliteRepo(conn)
+    try:
+        with conn:                      # commit on success, rollback on error
+            repo.add(Order(10, "cy", 10))
+            if fail: raise RuntimeError("payment failed")
+            repo.add(Order(11, "cy", 20))
+    except RuntimeError: pass
+    return conn.execute("SELECT COUNT(*) FROM orders WHERE customer='cy'").fetchone()[0]
+print("uow failed:", place_two(conn, True))
+conn.execute("DELETE FROM orders WHERE customer='cy'")
+print("uow ok:", place_two(conn, False))
+
+# DTO: the API shape differs from the domain object.
+def to_dto(o): return {"id": o.id, "total": f"{o.total:.2f}"}
+print("dto:", to_dto(Order(5, "dee", 9.5, "paid")))
+
+# Service layer: one use-case, depends on the repository abstraction.
+class OrderService:
+    def __init__(self, repo): self.repo = repo
+    def pay(self, id):
+        o = self.repo.get(id)
+        if o is None: raise LookupError(f"order {id} not found")
+        o.status = "paid"
+        return o.status
+r = InMemoryRepo(); r.add(Order(1, "a", 1))
+print("service:", OrderService(r).pay(1))
+try: OrderService(r).pay(7)
+except LookupError as e: print("service error:", e)
+```
+
+```text
+memory: (500, [2], None)
+sqlite: (500.0, [2], None)
+uow failed: 0
+uow ok: 2
+dto: {'id': 5, 'total': '9.50'}
+service: paid
+service error: order 7 not found
+```
+
+### Walkthrough
+
+- The repository: the function `scenario` does not know where orders are stored and gives the same result on memory and on SQLite (`500` and `500.0` — SQLite stores the number as `REAL`; the found order is `[2]` and a missing one returns `None`). So the logic can be tested without a database.
+- The unit of work: on a "payment" failure the added order 10 was rolled back (`uow failed: 0`) and on success both were written (`uow ok: 2`). The statement `with conn` commits the transaction on exit without an error and rolls back on an exception. Without it partial changes would remain visible.
+- The DTO: `to_dto` returns only `id` and the formatted sum `9.50` and internal domain fields do not go outside. The service layer: `pay` loads the order, changes the status and refuses with a clear error for a missing one (`service error`).
+- A limitation of the scenario: `find` reads all rows and filters in Python — fine for small data and for big data the condition is translated into SQL (a specification becomes a `WHERE`). This is the price of a simple example.
+
+## When to use what
+
+| Pattern | Suits | Does not suit, better |
+|---|---|---|
+| a repository | logic must not know about storage | a simple script with one query |
+| a unit of work | several changes must be atomic | one change: a database transaction |
+| a data mapper | the domain model differs from tables | a table = a class: Active Record |
+| a service layer | several entry points (API, console) | a single handler |
+| a DTO | the API shape differs from the domain | an internal call |
+| a specification | complex combinable conditions | two simple conditions |
+
+Comparison: an ORM (SQLAlchemy, [Entity Framework Core](../../../entity-framework-core/overview.en.md)) already implements a unit of work and a data mapper and `DbSet` largely plays the role of a repository; a hand-written repository over an ORM is justified by a domain boundary and tests but is not needed "just because". Active Record is simpler when the model coincides with a table.
+
+## Try it yourself
+
+1. Change the status of an order obtained from `InMemoryRepo` and call `get` again. What does it return? And for `SqliteRepo`?
+2. Remove `with conn` in `place_two` and cause the failure. How many orders of the customer `cy` will be visible?
+3. Why is `find` in `SqliteRepo` bad on a million rows and how can it be fixed?
+
+<details>
+<summary>Answers</summary>
+
+1. `paid` for memory: the repository returns the same object and the change is visible at once. For SQLite — `new`: the object is detached from the row and an explicit `save`/`UPDATE` is needed. Behavior of repositories can differ, so tests must pass on a real storage too.
+2. One: `1` — order 10 remained (the write was done and the transaction was not rolled back). This is exactly the partial change that a unit of work prevents.
+3. It loads all rows into memory and filters in Python. The condition must be translated into SQL (`WHERE total > ? AND customer = ?`) or moved into a repository method using an index.
+
+</details>
+
+## Summary
+
+- A repository hides storage behind an interface in domain terms.
+- A unit of work makes a group of changes atomic.
+- A service layer describes scenarios and a DTO the shape of data for a boundary.
+- Repository implementations behave differently, so tests on a real database are needed.
+
+**Next:** individual patterns are analyzed; how they add up to the structure of a whole application — layers, hexagonal and clean architecture — is in the module [Architectural patterns](../10-architectural-patterns/basics.en.md).
 
 ## Related materials
 
