@@ -9,7 +9,7 @@ part: 1
 tags: [pod, container, lifecycle, restart-policy, crashloopbackoff, logs, events]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Pod: базовая теория
@@ -23,6 +23,17 @@ updated: 2026-12-10
 **Практикум:** все команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
 
 Все примеры выполнены в кластере kind (Kubernetes 1.37.0), namespace `learn-04`: `kubectl create namespace learn-04`.
+
+## О чём этот модуль
+
+В [модуле 03](../03-local-cluster-and-kubectl/basics.ru.md) Pod создавался как готовый пример. Pod — наименьшая единица, которую запускает Kubernetes, и почти любая проблема в кластере (приложение не стартует, перезапускается, не отвечает) проявляется на уровне Pod'а. Модуль учит читать его состояние и диагностировать типичные сбои.
+
+К концу модуля читатель умеет:
+
+- написать манифест Pod'а и объяснить его поля;
+- отличать фазу Pod'а от статуса контейнера и читать события;
+- найти причину падения по логам, событиям и коду завершения;
+- выбрать `restartPolicy` под тип задачи.
 
 ## Зачем это нужно
 
@@ -220,6 +231,112 @@ kubectl delete namespace learn-04     # убрать всё
 
 Остановка занимает до `terminationGracePeriodSeconds` (подробности — в [продвинутой теории](advanced.ru.md#остановка-пода)).
 
+## Сценарий: сервис отчётов падает при запуске
+
+Контейнер `report` должен подключиться к базе по адресу из переменной `DB_URL`. Разработчик забыл её задать. Манифест (имитирует приложение, которое сообщает об ошибке и завершается с кодом 3):
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: report
+  labels:
+    app: shop
+spec:
+  containers:
+    - name: job
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sh", "-c", "echo 'connecting to db...'; echo 'FATAL: DB_URL is not set' >&2; exit 3"]
+```
+
+Через полминуты после `kubectl -n learn-s04 apply -f crash.yaml`:
+
+```text
+$ kubectl -n learn-s04 get pod report
+NAME     READY   STATUS   RESTARTS      AGE
+report   0/1     Error    2 (30s ago)   31s
+$ kubectl -n learn-s04 logs report --previous
+connecting to db...
+FATAL: DB_URL is not set
+$ kubectl -n learn-s04 get pod report -o jsonpath='{.status.containerStatuses[0].lastState.terminated.exitCode} {.status.containerStatuses[0].lastState.terminated.reason} {.status.containerStatuses[0].state.waiting.reason}{"\n"}'
+3 Error CrashLoopBackOff
+$ kubectl -n learn-s04 describe pod report | grep -A5 "Last State"
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    3
+      Started:      Thu, 24 Dec 2026 16:52:29 +0400
+      Finished:     Thu, 24 Dec 2026 16:52:29 +0400
+```
+
+### Разбор
+
+- `RESTARTS` растёт: контейнер завершился с ненулевым кодом, kubelet перезапускает его (политика по умолчанию `Always`), каждый раз с растущей паузой. Статус то `Error` (момент после падения), то `CrashLoopBackOff` (ожидание следующего перезапуска).
+- Причина видна в логах **предыдущего** запуска: `kubectl logs --previous`. Обычный `logs` показывает текущий контейнер, который может быть только что создан и пуст. Сразу после падения `--previous` может ответить `unable to retrieve container logs`: логи завершённого контейнера появляются не мгновенно, достаточно повторить команду через несколько секунд.
+- Код завершения `3` и причина `Error` берутся из `lastState.terminated`: код — договорённость приложения, ноль означает успех, а `137` — убит сигналом (часто из-за нехватки памяти).
+- Диагностика идёт по порядку: `get pod` (что со статусом) → `describe` (события и код) → `logs` (что сказало приложение).
+
+Исправление: переменную нужно передать. Поле `command` у существующего Pod'а менять нельзя ([модуль 03](../03-local-cluster-and-kubectl/basics.ru.md#первый-манифест)), поэтому Pod удаляется и создаётся заново с `env`:
+
+```yaml
+      env:
+        - name: DB_URL
+          value: "postgres://db:5432/shop"
+      command: ["sh", "-c", "test -n \"$DB_URL\" || { echo 'FATAL: DB_URL is not set' >&2; exit 3; }; echo \"connected to $DB_URL\"; sleep 3600"]
+```
+
+```text
+$ kubectl -n learn-s04 get pod report
+NAME     READY   STATUS    RESTARTS   AGE
+report   1/1     Running   0          2s
+$ kubectl -n learn-s04 logs report
+connected to postgres://db:5432/shop
+```
+
+## restartPolicy на практике
+
+Для одноразовых задач перезапуск вреден: «упавшее» задание должно остаться упавшим, чтобы его можно было разобрать. Проверка с `restartPolicy: Never` и командой `exit 3`:
+
+```text
+$ kubectl -n learn-s04 get pod once
+NAME   READY   STATUS   RESTARTS   AGE
+once   0/1     Error    0          8s
+$ kubectl -n learn-s04 get pod once -o jsonpath='{.status.phase}'
+Failed
+```
+
+Перезапусков нет (`RESTARTS 0`), фаза Pod'а — `Failed`: контейнер завершился с ошибкой и kubelet его не трогает. Для долгоживущих сервисов оставляют `Always`; `OnFailure` подходит задачам, которые нужно повторить при ошибке, но не после успеха. Во всех случаях ожидание между перезапусками растёт (10 с, 20 с, 40 с…), чтобы не загружать узел.
+
+## Когда что использовать
+
+| Ситуация | Решение | Почему |
+|---|---|---|
+| долгоживущий сервис | Pod через Deployment, `restartPolicy: Always` | всегда должен работать |
+| одноразовая задача | Job ([модуль 12](../12-workloads/basics.ru.md)), `Never`/`OnFailure` | завершение — норма |
+| быстрый эксперимент | `kubectl run` | один Pod без контроллера |
+| приложение падает при старте | `logs --previous` + `describe` | причина в логах и коде завершения |
+| Pod не запускается вообще | `describe` → События | `ImagePullBackOff`, нехватка ресурсов |
+| Pod «висит» в `Pending` | события планировщика | нет места на узлах |
+
+В продакшене Pod'ы вручную не создают: удалённый Pod без контроллера не вернётся ([модуль 02](../02-architecture/basics.ru.md)). В Docker аналог — `--restart` у `docker run`, но политика действует на уровне одного хоста, а не кластера.
+
+## Попробуйте сами
+
+1. Запустите Pod с `restartPolicy: Never` и командой `exit 3`. Какие `STATUS`, `RESTARTS` и фаза?
+2. Чем `kubectl logs report` отличается от `kubectl logs report --previous`?
+3. Что покажет `kubectl exec report -- sh -c 'echo $DB_URL'` у исправленного Pod'а?
+4. Как удалить Pod немедленно, не дожидаясь корректного завершения?
+
+<details>
+<summary>Ответы</summary>
+
+1. `STATUS Error`, `RESTARTS 0`, фаза `Failed`: перезапусков нет, итог — ошибка.
+2. Первый показывает логи текущего контейнера, второй — предыдущего (завершившегося). При циклическом падении причина обычно в логах предыдущего запуска.
+3. `postgres://db:5432/shop`: переменная окружения задана в манифесте и видна процессам контейнера.
+4. `kubectl delete pod report --grace-period=0 --force` (ответ `pod "report" force deleted ...`). Для обычной работы лучше корректное удаление: приложение успевает завершиться.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Считать, что `Running` значит «приложение работает» → ✅ `Running` значит, что контейнер запущен; готовность к трафику показывает `Ready` и readiness probe ([модуль 11](../../overview.ru.md#часть-2-продвинутые-темы)).
@@ -227,6 +344,16 @@ kubectl delete namespace learn-04     # убрать всё
 - ❌ Запускать задачу «один раз» с политикой `Always` → ✅ для разовых задач `restartPolicy: Never` или `OnFailure` (а лучше Job, модуль 12).
 - ❌ Создавать «голый» под для сервиса → ✅ использовать Deployment: контроллер пересоздаст под после сбоя.
 - ❌ Ждать, что `ports` откроет порт → ✅ `containerPort` лишь документация; доступ задаёт Service.
+
+## Итоги
+
+- Pod — наименьшая единица запуска; диагностика почти всегда начинается с него.
+- Порядок разбора сбоя: `get pod` → `describe` (события, код завершения) → `logs` (при циклических падениях — `--previous`).
+- Фаза Pod'а (`Running`, `Failed`…) и статус контейнера (`CrashLoopBackOff`, `Error`) — разные вещи.
+- `restartPolicy` выбирают по типу задачи: `Always` для сервисов, `Never` и `OnFailure` для заданий.
+- Поля Pod'а, кроме образа, на лету не меняются: Pod пересоздают.
+
+**Дальше:** один Pod никто не восстановит и не масштабирует. [Модуль 05](../05-deployments/basics.ru.md) вводит Deployment: контроллер, который держит нужное число Pod'ов и обновляет их без простоя.
 
 ## Связанные материалы
 

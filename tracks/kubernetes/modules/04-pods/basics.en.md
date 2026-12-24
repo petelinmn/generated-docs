@@ -9,7 +9,7 @@ part: 1
 tags: [pod, container, lifecycle, restart-policy, crashloopbackoff, logs, events]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Pod: basics
@@ -23,6 +23,17 @@ updated: 2026-12-10
 **Practicum:** all commands of the module step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here the commands are only mentioned.
 
 All examples were run in a kind cluster (Kubernetes 1.37.0), namespace `learn-04`: `kubectl create namespace learn-04`.
+
+## What this module is about
+
+In [module 03](../03-local-cluster-and-kubectl/basics.en.md) the Pod was created as a ready example. A Pod is the smallest unit that Kubernetes runs, and almost any problem in a cluster (an application does not start, restarts, does not answer) shows up at the Pod level. The module teaches how to read its state and diagnose typical failures.
+
+By the end of the module the reader can:
+
+- write a Pod manifest and explain its fields;
+- tell a Pod phase from a container status and read events;
+- find the cause of a crash from logs, events and the exit code;
+- choose `restartPolicy` for the type of task.
 
 ## Why it matters
 
@@ -220,6 +231,112 @@ kubectl delete namespace learn-04     # remove everything
 
 Stopping takes up to `terminationGracePeriodSeconds` (details in [advanced](advanced.en.md#pod-termination)).
 
+## A scenario: the reporting service crashes at startup
+
+The container `report` must connect to the database at the address from the variable `DB_URL`. The developer forgot to set it. The manifest (it imitates an application that reports an error and exits with code 3):
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: report
+  labels:
+    app: shop
+spec:
+  containers:
+    - name: job
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sh", "-c", "echo 'connecting to db...'; echo 'FATAL: DB_URL is not set' >&2; exit 3"]
+```
+
+Half a minute after `kubectl -n learn-s04 apply -f crash.yaml`:
+
+```text
+$ kubectl -n learn-s04 get pod report
+NAME     READY   STATUS   RESTARTS      AGE
+report   0/1     Error    2 (30s ago)   31s
+$ kubectl -n learn-s04 logs report --previous
+connecting to db...
+FATAL: DB_URL is not set
+$ kubectl -n learn-s04 get pod report -o jsonpath='{.status.containerStatuses[0].lastState.terminated.exitCode} {.status.containerStatuses[0].lastState.terminated.reason} {.status.containerStatuses[0].state.waiting.reason}{"\n"}'
+3 Error CrashLoopBackOff
+$ kubectl -n learn-s04 describe pod report | grep -A5 "Last State"
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    3
+      Started:      Thu, 24 Dec 2026 16:52:29 +0400
+      Finished:     Thu, 24 Dec 2026 16:52:29 +0400
+```
+
+### Walkthrough
+
+- `RESTARTS` grows: the container exited with a non-zero code, the kubelet restarts it (the default policy is `Always`), each time with a growing pause. The status is either `Error` (the moment after the crash) or `CrashLoopBackOff` (waiting for the next restart).
+- The cause is visible in the logs of the **previous** run: `kubectl logs --previous`. A plain `logs` shows the current container, which may have just been created and be empty. Right after a crash `--previous` may answer `unable to retrieve container logs`: the logs of a finished container do not appear instantly, and it is enough to repeat the command in a few seconds.
+- The exit code `3` and the reason `Error` come from `lastState.terminated`: the code is an application convention, zero means success, and `137` means killed by a signal (often for lack of memory).
+- Diagnosis goes in order: `get pod` (what the status is) → `describe` (events and code) → `logs` (what the application said).
+
+The fix: the variable must be passed. The `command` field of an existing Pod cannot be changed ([module 03](../03-local-cluster-and-kubectl/basics.en.md#the-first-manifest)), so the Pod is deleted and created again with `env`:
+
+```yaml
+      env:
+        - name: DB_URL
+          value: "postgres://db:5432/shop"
+      command: ["sh", "-c", "test -n \"$DB_URL\" || { echo 'FATAL: DB_URL is not set' >&2; exit 3; }; echo \"connected to $DB_URL\"; sleep 3600"]
+```
+
+```text
+$ kubectl -n learn-s04 get pod report
+NAME     READY   STATUS    RESTARTS   AGE
+report   1/1     Running   0          2s
+$ kubectl -n learn-s04 logs report
+connected to postgres://db:5432/shop
+```
+
+## restartPolicy in practice
+
+For one-off tasks a restart is harmful: a "failed" job must stay failed so that it can be examined. A check with `restartPolicy: Never` and the command `exit 3`:
+
+```text
+$ kubectl -n learn-s04 get pod once
+NAME   READY   STATUS   RESTARTS   AGE
+once   0/1     Error    0          8s
+$ kubectl -n learn-s04 get pod once -o jsonpath='{.status.phase}'
+Failed
+```
+
+There are no restarts (`RESTARTS 0`), the Pod's phase is `Failed`: the container exited with an error and the kubelet does not touch it. For long-lived services `Always` is kept; `OnFailure` suits tasks that must be repeated on an error but not after success. In all cases the wait between restarts grows (10 s, 20 s, 40 s…) so as not to load the node.
+
+## When to use what
+
+| Situation | Solution | Why |
+|---|---|---|
+| a long-lived service | a Pod through a Deployment, `restartPolicy: Always` | must always work |
+| a one-off task | a Job ([module 12](../12-workloads/basics.en.md)), `Never`/`OnFailure` | finishing is normal |
+| a quick experiment | `kubectl run` | one Pod without a controller |
+| an application crashes at startup | `logs --previous` + `describe` | the cause is in the logs and the exit code |
+| a Pod does not start at all | `describe` → Events | `ImagePullBackOff`, lack of resources |
+| a Pod "hangs" in `Pending` | scheduler events | no room on the nodes |
+
+In production Pods are not created by hand: a deleted Pod without a controller will not return ([module 02](../02-architecture/basics.en.md)). In Docker the analogue is `--restart` of `docker run`, but the policy acts at the level of one host, not a cluster.
+
+## Try it yourself
+
+1. Run a Pod with `restartPolicy: Never` and the command `exit 3`. What are `STATUS`, `RESTARTS` and the phase?
+2. How does `kubectl logs report` differ from `kubectl logs report --previous`?
+3. What does `kubectl exec report -- sh -c 'echo $DB_URL'` show for the fixed Pod?
+4. How to delete a Pod immediately without waiting for a graceful shutdown?
+
+<details>
+<summary>Answers</summary>
+
+1. `STATUS Error`, `RESTARTS 0`, phase `Failed`: no restarts, the outcome is an error.
+2. The first shows the logs of the current container, the second of the previous (finished) one. With a crash loop the cause is usually in the logs of the previous run.
+3. `postgres://db:5432/shop`: the environment variable is set in the manifest and visible to the container's processes.
+4. `kubectl delete pod report --grace-period=0 --force` (the answer is `pod "report" force deleted ...`). For normal work a graceful deletion is better: the application has time to finish.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Thinking `Running` means "the application works" → ✅ `Running` means the container is started; readiness for traffic is shown by `Ready` and the readiness probe ([module 11](../../overview.en.md#part-2-advanced-topics)).
@@ -227,6 +344,16 @@ Stopping takes up to `terminationGracePeriodSeconds` (details in [advanced](adva
 - ❌ Running a "one-off" task with the `Always` policy → ✅ for one-off tasks `restartPolicy: Never` or `OnFailure` (better, a Job, module 12).
 - ❌ Creating a "bare" pod for a service → ✅ use a Deployment: the controller will recreate the pod after a failure.
 - ❌ Expecting `ports` to open a port → ✅ `containerPort` is only documentation; access is defined by a Service.
+
+## Summary
+
+- A Pod is the smallest unit of running; diagnosis almost always starts with it.
+- The order of analysing a failure: `get pod` → `describe` (events, exit code) → `logs` (with crash loops — `--previous`).
+- A Pod's phase (`Running`, `Failed`…) and a container's status (`CrashLoopBackOff`, `Error`) are different things.
+- `restartPolicy` is chosen by task type: `Always` for services, `Never` and `OnFailure` for jobs.
+- Pod fields other than the image do not change on the fly: the Pod is recreated.
+
+**Next:** nobody restores or scales a single Pod. [Module 05](../05-deployments/basics.en.md) introduces the Deployment: a controller that keeps the needed number of Pods and updates them without downtime.
 
 ## Related materials
 
