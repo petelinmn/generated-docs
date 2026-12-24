@@ -9,7 +9,7 @@ part: 2
 tags: [git, reflog, recovery, bisect, fsck, regression, gc]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Восстановление и bisect: базовая теория
@@ -18,7 +18,26 @@ updated: 2026-12-15
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Примеры проверены на Git 2.53 в контейнере Ubuntu 26.04. Хеши у вас будут другими.
+## О чём этот модуль
+
+Ошибки случаются не только в коде, но и в самом Git: затёртая ветка, неудачный `reset --hard`, «что-то сломалось, а когда — неизвестно». Из [модуля 04](../04-undoing-changes/basics.ru.md) известно, что `reset --hard` разрушителен. Этот модуль показывает, как вернуть потерянное и как быстро найти виновника. К концу модуля читатель умеет:
+
+- читать `git reflog` и возвращать ветки и коммиты после `reset --hard` и `branch -D`;
+- понимать, что нельзя восстановить;
+- искать сломавший коммит бинарным поиском вручную и скриптом (`bisect run`).
+
+## Модель: журнал перемещений и бинарный поиск
+
+**Reflog** — личный журнал: каждый раз, когда `HEAD` или ветка меняют положение (коммит, переключение, `reset`, `rebase`), Git записывает строку. Журнал локальный и хранится ограниченное время (по умолчанию 90 дней для достижимых и 30 для недостижимых записей). Коммиты, на которые больше нет веток, остаются в базе, пока их не удалит сборка мусора, поэтому их можно вернуть по хешу из reflog. **Bisect** — бинарный поиск по истории: известен хороший коммит и плохой, Git берёт середину, вы (или скрипт) говорите, как там, и интервал делится пополам. Для n коммитов нужно около log₂(n) проверок.
+
+```mermaid
+flowchart LR
+  A["bad: reset --hard / branch -D"] --> R["git reflog: HEAD@{n}"]
+  R --> B["git branch name hash / reset --hard HEAD@{n}"]
+  C["tests broke, cause unknown"] --> D["git bisect: good + bad"]
+  D --> E["middle commit: test → good / bad"]
+  E --> D
+```
 
 ## reflog: журнал перемещений
 
@@ -119,11 +138,95 @@ Switched to branch 'main'
 - Коммиты, у которых истёк срок хранения и которые уже собраны `git gc`.
 - Чужие репозитории: свой reflog не покажет, что делал коллега.
 
+## Сценарий: найти сломавший коммит автоматически
+
+Скидка в проекте внезапно стала нулевой. Известно: десять коммитов назад всё работало. Вместо ручного перебора `bisect` делит интервал пополам, а проверку выполняет скрипт: код выхода `0` означает «хороший» коммит, `1` — «плохой». Проверка — одна строка в `check.sh`.
+
+```bash
+git init -q shop && cd shop
+printf '#!/bin/sh\n# exit 0 = the commit is good, 1 = bad\n[ "$(cat discount.txt)" = "10" ]\n' > check.sh
+chmod +x check.sh
+echo 10 > discount.txt && git add . && git commit -qm "Initial: discount 10"
+for i in 1 2 3 4 5 6; do echo "note $i" > note$i.txt; git add .; git commit -qm "Change $i"; done
+echo 0 > discount.txt && git commit -qam "Refactor pricing"
+for i in 7 8; do echo "note $i" > note$i.txt; git add .; git commit -qm "Change $i"; done
+git log --oneline | wc -l
+echo "--- let bisect run the check on every step"
+git bisect start HEAD HEAD~9 >/dev/null
+git bisect run ./check.sh 2>&1 | grep -E "^running|is the first bad commit" | sed 's/^[0-9a-f]* is/<hash> is/'
+git show -s --format='culprit: %s' refs/bisect/bad
+git bisect reset 2>&1 | tail -1
+echo "--- undo the culprit without touching the later commits"
+git revert --no-edit HEAD~2 >/dev/null
+cat discount.txt
+git log --oneline | head -2
+```
+
+```text
+10
+--- let bisect run the check on every step
+running './check.sh'
+running './check.sh'
+running './check.sh'
+running './check.sh'
+<hash> is the first bad commit
+culprit: Refactor pricing
+Switched to branch 'main'
+--- undo the culprit without touching the later commits
+10
+10ab2ed Revert "Refactor pricing"
+978cc82 Change 8
+```
+
+### Разбор
+
+- `git bisect start HEAD HEAD~9` задаёт плохой конец (`HEAD`) и хороший (`HEAD~9`). На десяти коммитах хватило четырёх запусков скрипта: каждый запуск сокращает интервал вдвое (логарифм по основанию 2).
+- `git bisect run ./check.sh` сам переключается между коммитами, запускает проверку и по коду выхода решает, куда двигаться; итог — «first bad commit» («Refactor pricing»).
+- `git bisect reset` возвращает ветку и рабочее дерево в исходное состояние: после поиска нужно обязательно выйти из режима.
+- Найденный коммит отменён через `git revert`: поздние коммиты остались (см. [модуль 04](../04-undoing-changes/basics.ru.md)). Код выхода `125` в скрипте означает «пропустить коммит» (например, он не собирается).
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| вернуть ветку после `branch -D` или `reset --hard` | `git reflog` + `git branch name hash` | искать в `git log` (недостижимое там не видно) |
+| найти коммит, сломавший код, на сотнях коммитов | `git bisect` (лучше `bisect run`) | ручной перебор версий |
+| поломка видна только ручной проверкой | `bisect` с ответами `good`/`bad` | гадать по `git log` |
+| утрачены несохранённые правки | не восстановить; использовать резервные копии IDE | `reflog` (там только коммиты) |
+| нужно узнать, что делал коллега | его репозиторий или журнал сервера | ваш `reflog` |
+
+Сравнение с аналогами: Аналога reflog в SVN нет: удалённая ревизия на сервере потеряна. В Git страховка локальна и работает без сети, но ограничена по времени. `bisect` соответствует «отладке делением пополам» из других сред; автоматизация (`bisect run`) особенно удобна вместе с тестами ([треки о тестировании](../../../python/modules/12-testing-pytest/overview.ru.md)). Подробнее — в [продвинутой теории](advanced.ru.md).
+
+## Попробуйте сами
+
+1. Почему `git log` не показывает коммиты после `branch -D`, а `git reflog` показывает?
+2. Сколько запусков проверки понадобится `bisect` примерно для 1000 коммитов?
+3. Что означает код выхода `125` в скрипте для `git bisect run`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `git log` проходит только по достижимым коммитам, начиная с веток; reflog хранит историю перемещений указателей, включая коммиты, на которые больше нет веток.
+2. Около десяти, потому что 2¹⁰ = 1024: каждый запуск делит интервал пополам.
+3. «Пропустить»: коммит нельзя проверить (например, он не собирается), и `bisect` исключает его из поиска.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Паниковать после `reset --hard` → ✅ `git reflog` и `reset --hard HEAD@{1}`.
 - ❌ Пытаться восстановить по `git log` → ✅ `git log` показывает только достижимое, нужен `reflog`.
 - ❌ Забыть `git bisect reset` → ✅ вы останетесь в отсоединённом состоянии посреди истории.
+
+## Итоги
+
+- `git reflog` — журнал перемещений `HEAD`: из него возвращают ветки (`git branch name hash`) и состояние после `reset --hard` (`HEAD@{1}`).
+- Журнал локальный и срок хранения ограничен; несохранённые правки в нём не появляются.
+- `git bisect` делит интервал между хорошим и плохим коммитом пополам: `git bisect start`, `good`, `bad`.
+- `git bisect run script` автоматизирует поиск: код `0` — хороший, `1`–`127` (кроме `125`) — плохой, `125` — пропустить.
+- После поиска обязательно `git bisect reset`.
+
+**Дальше:** как автоматизировать проверки при каждом коммите — хуки и атрибуты — в [модуле 10](../10-hooks-and-attributes/basics.ru.md).
 
 ## Связанные материалы
 

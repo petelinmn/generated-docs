@@ -9,7 +9,7 @@ part: 2
 tags: [git, reflog, recovery, bisect, fsck, regression, gc]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Recovery and bisect: basics
@@ -18,7 +18,26 @@ updated: 2026-12-15
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-The examples were checked on Git 2.53 in an Ubuntu 26.04 container. Your hashes will differ.
+## What this module is about
+
+Mistakes happen not only in code but in Git itself: a wiped branch, a bad `reset --hard`, "something broke and when is unknown". From [module 04](../04-undoing-changes/basics.en.md) it is known that `reset --hard` is destructive. This module shows how to recover what was lost and how to find the culprit quickly. By the end of the module the reader can:
+
+- read `git reflog` and bring back branches and commits after `reset --hard` and `branch -D`;
+- understand what cannot be recovered;
+- find the breaking commit by binary search by hand and with a script (`bisect run`).
+
+## The model: a movement journal and binary search
+
+**Reflog** is a personal journal: each time `HEAD` or a branch changes position (a commit, a switch, `reset`, `rebase`) Git writes a line. The journal is local and kept for a limited time (by default 90 days for reachable and 30 for unreachable entries). Commits that no branch points to stay in the database until garbage collection removes them so they can be brought back by the hash from the reflog. **Bisect** is a binary search through history: a good commit and a bad commit are known, Git takes the middle, you (or a script) say how it is there and the interval halves. For n commits about log₂(n) checks are needed.
+
+```mermaid
+flowchart LR
+  A["bad: reset --hard / branch -D"] --> R["git reflog: HEAD@{n}"]
+  R --> B["git branch name hash / reset --hard HEAD@{n}"]
+  C["tests broke, cause unknown"] --> D["git bisect: good + bad"]
+  D --> E["middle commit: test → good / bad"]
+  E --> D
+```
 
 ## reflog: the movement journal
 
@@ -119,11 +138,95 @@ The algorithm: a known "good" and a known "bad" commit define an interval; Git c
 - Commits whose retention period has expired and that `git gc` has already collected.
 - Other people's repositories: your reflog will not show what a colleague did.
 
+## A scenario: find the breaking commit automatically
+
+The discount in the project suddenly became zero. It is known that ten commits ago everything worked. Instead of checking by hand `bisect` halves the interval and a script performs the check: exit code `0` means a "good" commit and `1` a "bad" one. The check is a single line in `check.sh`.
+
+```bash
+git init -q shop && cd shop
+printf '#!/bin/sh\n# exit 0 = the commit is good, 1 = bad\n[ "$(cat discount.txt)" = "10" ]\n' > check.sh
+chmod +x check.sh
+echo 10 > discount.txt && git add . && git commit -qm "Initial: discount 10"
+for i in 1 2 3 4 5 6; do echo "note $i" > note$i.txt; git add .; git commit -qm "Change $i"; done
+echo 0 > discount.txt && git commit -qam "Refactor pricing"
+for i in 7 8; do echo "note $i" > note$i.txt; git add .; git commit -qm "Change $i"; done
+git log --oneline | wc -l
+echo "--- let bisect run the check on every step"
+git bisect start HEAD HEAD~9 >/dev/null
+git bisect run ./check.sh 2>&1 | grep -E "^running|is the first bad commit" | sed 's/^[0-9a-f]* is/<hash> is/'
+git show -s --format='culprit: %s' refs/bisect/bad
+git bisect reset 2>&1 | tail -1
+echo "--- undo the culprit without touching the later commits"
+git revert --no-edit HEAD~2 >/dev/null
+cat discount.txt
+git log --oneline | head -2
+```
+
+```text
+10
+--- let bisect run the check on every step
+running './check.sh'
+running './check.sh'
+running './check.sh'
+running './check.sh'
+<hash> is the first bad commit
+culprit: Refactor pricing
+Switched to branch 'main'
+--- undo the culprit without touching the later commits
+10
+10ab2ed Revert "Refactor pricing"
+978cc82 Change 8
+```
+
+### Walkthrough
+
+- `git bisect start HEAD HEAD~9` sets the bad end (`HEAD`) and the good one (`HEAD~9`). With ten commits four script runs were enough: each run halves the interval (a base-2 logarithm).
+- `git bisect run ./check.sh` switches between commits itself, runs the check and decides from the exit code where to go; the result is the "first bad commit" ("Refactor pricing").
+- `git bisect reset` returns the branch and the working tree to the original state: after the search the mode must be left.
+- The found commit is undone through `git revert`: later commits stay (see [module 04](../04-undoing-changes/basics.en.md)). The exit code `125` in a script means "skip this commit" (for example it does not build).
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| bring back a branch after `branch -D` or `reset --hard` | `git reflog` + `git branch name hash` | searching `git log` (unreachable is not visible there) |
+| find the commit that broke code among hundreds of commits | `git bisect` (better `bisect run`) | checking versions by hand |
+| the breakage is visible only by a manual check | `bisect` with answers `good`/`bad` | guessing from `git log` |
+| unsaved edits were lost | cannot be recovered; use IDE backups | `reflog` (it holds only commits) |
+| find out what a colleague did | their repository or the server log | your `reflog` |
+
+Comparison with analogues: SVN has no analogue of reflog: a revision deleted on the server is lost. In Git the safety net is local and works without a network but is limited in time. `bisect` corresponds to debugging by halving from other environments; automation (`bisect run`) is especially convenient with tests ([testing tracks](../../../python/modules/12-testing-pytest/overview.en.md)). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Why does `git log` not show the commits after `branch -D` while `git reflog` does?
+2. How many check runs does `bisect` need for about 1000 commits?
+3. What does exit code `125` mean in a script for `git bisect run`?
+
+<details>
+<summary>Answers</summary>
+
+1. `git log` walks only reachable commits starting from branches; the reflog keeps the history of pointer movements including commits that no branch points to.
+2. About ten because 2¹⁰ = 1024: each run halves the interval.
+3. "Skip": the commit cannot be checked (for example it does not build) and `bisect` excludes it from the search.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Panicking after `reset --hard` → ✅ `git reflog` and `reset --hard HEAD@{1}`.
 - ❌ Trying to recover with `git log` → ✅ `git log` shows only what is reachable, you need `reflog`.
 - ❌ Forgetting `git bisect reset` → ✅ you stay detached in the middle of history.
+
+## Summary
+
+- `git reflog` is the journal of `HEAD` movements: branches are restored from it (`git branch name hash`) and the state after `reset --hard` (`HEAD@{1}`).
+- The journal is local and its retention is limited; unsaved edits do not appear in it.
+- `git bisect` halves the interval between a good and a bad commit: `git bisect start`, `good`, `bad`.
+- `git bisect run script` automates the search: code `0` is good, `1`–`127` (except `125`) is bad and `125` means skip.
+- After the search `git bisect reset` is a must.
+
+**Next:** how to automate checks at every commit — hooks and attributes — in [module 10](../10-hooks-and-attributes/basics.en.md).
 
 ## Related materials
 
