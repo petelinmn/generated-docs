@@ -9,7 +9,7 @@ part: 2
 tags: [rust, closures, iterators, functional]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 10 · Замыкания и итераторы: базовая теория
@@ -18,7 +18,26 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Замыкания и цепочки итераторов.
+## О чём этот модуль
+
+Модули [08](../08-traits-and-generics/basics.ru.md) и [09](../09-lifetimes/basics.ru.md) дали трейты и ссылки; теперь они нужны для передачи поведения. Замыкание (closure) — анонимная функция, которая запоминает окружение. Итератор (iterator) — последовательность, из которой значения берутся по одному. Вместе они заменяют большинство циклов. К концу модуля читатель умеет:
+
+- писать замыкания и понимать, что они захватывают;
+- строить конвейеры `filter` / `map` / `collect`;
+- объяснить, почему итераторы ленивы;
+- различать `Fn`, `FnMut`, `FnOnce` и использовать `move`.
+
+## Модель: конвейер на ленте
+
+**Замыкание** — маленькая функция с «рюкзаком»: захваченными переменными окружения. **Итератор** — конвейерная лента: каждый **адаптер** (`map`, `filter`) добавляет станцию, а **потребитель** (`collect`, `sum`, `find`) запускает ленту. Пока потребителя нет, ничего не происходит (**ленивость**). Элемент проходит все станции по одному и не создаёт промежуточных коллекций, а `find` останавливает ленту, как только ответ найден.
+
+```mermaid
+flowchart LR
+  S["source: iter()"] --> F["filter"] --> M["map"] --> C["consumer: collect / sum / find"]
+  C -.->|"pulls next"| M
+  M -.-> F
+  F -.-> S
+```
 
 ## Замыкания
 
@@ -189,6 +208,124 @@ fn main() {
 {"a": 1, "b": 3}
 {"a", "b"} hi Some([1, 2, 3])
 ```
+
+## Сценарий: три вида замыканий
+
+Замыкание реализует один из трёх трейтов в зависимости от того, что оно делает с захваченными значениями: `Fn` (только читает), `FnMut` (изменяет), `FnOnce` (отдаёт владение, вызывается один раз).
+
+```rust
+fn make_counter() -> impl FnMut() -> u32 {
+    let mut count = 0;
+    // `move` copies `count` into the closure so it outlives the function.
+    move || {
+        count += 1;
+        count
+    }
+}
+
+fn call_twice(mut f: impl FnMut() -> u32) -> (u32, u32) {
+    (f(), f())
+}
+
+fn consume(f: impl FnOnce() -> String) -> String {
+    f()
+}
+
+fn main() {
+    let mut counter = make_counter();
+    println!("{} {}", counter(), counter());
+    println!("{:?}", call_twice(&mut counter));
+
+    let name = String::from("order-17");
+    // Moving `name` out makes the closure FnOnce: it can be called once.
+    let once = move || name;
+    println!("{}", consume(once));
+}
+```
+
+```text
+1 2
+(3, 4)
+order-17
+```
+
+Повторный вызов `FnOnce` не компилируется:
+
+```rust
+fn main() {
+    let name = String::from("order-17");
+    let once = move || name;
+    println!("{}", once());
+    println!("{}", once());
+}
+```
+
+```text
+error[E0382]: use of moved value: `once`
+ --> main.rs:5:20
+  |
+4 |     println!("{}", once());
+  |                    ------ `once` moved due to this call
+5 |     println!("{}", once());
+  |                    ^^^^ value used here after move
+  |
+note: closure cannot be invoked more than once because it moves the variable `name` out of its environment
+ --> main.rs:3:24
+  |
+3 |     let once = move || name;
+  |                        ^^^^
+note: this value implements `FnOnce`, which causes it to be moved when called
+ --> main.rs:4:20
+  |
+4 |     println!("{}", once());
+  |                    ^^^^
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `learn` (bin "learn") due to 1 previous error
+```
+
+### Разбор
+
+- `make_counter` возвращает замыкание, которое изменяет `count`, поэтому оно `FnMut`. Слово `move` переносит `count` внутрь замыкания, иначе оно ссылалось бы на локальную переменную, которая исчезнет при выходе из функции.
+- Первая строка вывода `1 2`: состояние хранится в самом замыкании. `call_twice(&mut counter)` продолжает счёт: `(3, 4)`.
+- `once` возвращает `name`, то есть отдаёт владение: оно `FnOnce`. Вызов `consume(once)` допустим, второй вызов `once()` — ошибка `E0382`: замыкание уже перемещено первым вызовом.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| преобразовать или отфильтровать коллекцию | цепочка итераторов | ручной цикл с `push` (длиннее) |
+| передать поведение: сортировка по ключу, колбэк | замыкание | отдельная функция для одноразовой логики |
+| сложный цикл с несколькими состояниями и `break` | обычный `for` | длинная цепочка, которую трудно читать |
+| побочные эффекты для каждого элемента | `for` или `for_each` | `map` без потребителя (не выполнится) |
+| вернуть замыкание из функции | `impl Fn…` с `move` или `Box<dyn Fn…>` | замыкание, ссылающееся на локальные переменные |
+
+Сравнение с аналогами: Цепочки итераторов аналогичны [LINQ](../../../csharp/modules/07-linq/overview.ru.md) и [итераторам Python](../../../python/modules/07-iterators-and-generators/overview.ru.md): те же `map`/`filter`, та же ленивость. Отличие Rust: цепочка компилируется в такой же код, как ручной цикл (абстракция без накладных расходов), а замыкания описываются трейтами `Fn`/`FnMut`/`FnOnce`, которые отражают права на захваченное. Подробнее — в [продвинутой теории](advanced.ru.md).
+
+## Попробуйте сами
+
+1. Что выведет `let mut c = make_counter(); c(); c(); println!("{}", c());` для счётчика из сценария?
+2. Почему `v.iter().map(|x| println!("{x}"));` ничего не печатает и как это исправить?
+3. Чем отличается `iter()` от `into_iter()` для `Vec<String>`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `3`: состояние `count` хранится в замыкании и растёт при каждом вызове.
+2. `map` — адаптер, он ленив, а потребителя нет; компилятор предупреждает `unused Map that must be used`. Нужен потребитель: `for_each`, `for` или `collect`.
+3. `iter()` выдаёт `&String` и оставляет вектор на месте; `into_iter()` потребляет вектор и выдаёт `String`.
+
+</details>
+
+## Итоги
+
+- Замыкание захватывает окружение; параметры выводятся по первому использованию.
+- Итератор — ленивая последовательность: адаптеры (`map`, `filter`) ничего не делают без потребителя (`collect`, `sum`, `find`).
+- `iter()` даёт `&T`, `iter_mut()` — `&mut T`, `into_iter()` — `T`.
+- `collect` собирает результат в нужный тип: `Vec`, `BTreeMap`, `String`, `Option<Vec<_>>`.
+- `Fn` / `FnMut` / `FnOnce` показывают, что замыкание делает с захваченным; `move` переносит владение внутрь.
+
+**Дальше:** как хранить значения в куче и делить владение — умные указатели `Box`, `Rc` и `RefCell` — в [модуле 11](../11-smart-pointers/basics.ru.md).
 
 ## Связанные материалы
 
