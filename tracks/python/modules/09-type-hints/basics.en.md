@@ -9,7 +9,7 @@ part: 2
 tags: [type-hints,static-typing,mypy,generics,protocols,typing]
 versions: "Python 3.12+ (examples: 3.15), mypy 2.4"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Type hints: basics
@@ -18,7 +18,36 @@ updated: 2026-12-04
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Builds on [05 · OOP](../05-oop/basics.en.md). The examples were run on Python 3.15.2, type checking — mypy 2.4.1 (`uv add --dev mypy`, run `uv run mypy app.py`).
+**Prerequisites:** [05 · OOP](../05-oop/overview.en.md), [08 · Comprehensions and the functional style](../08-comprehensions-and-functional/basics.en.md) · **Time:** ~2.5 h
+
+## What this module is about
+
+The shop code of the previous modules works while the caller passes correct values. The function `total(prices)` expects numbers, but nothing prevents passing a string; `find_user` may return `None`, and the calling code forgets to check, so the error shows only for a customer. Type annotations describe what code accepts and returns, and a static checker finds violations before running.
+
+By the end of the module the reader can:
+
+- annotate variables, parameters and return values with built-in types and classes;
+- explain why annotations are not checked at run time and run a check through mypy;
+- work with `None`, unions (`str | None`), narrowing, `Any` and `object`;
+- describe structures with `TypedDict`, `Literal`, `Callable` and type aliases.
+
+## How annotations work
+
+An analogy: annotations are labels on warehouse boxes ("fragile", "this side up"). The loader (the interpreter) ignores the labels and just carries the boxes. The inspector (mypy) walks through before shipping and checks the labels against the contents and route: an error is found before the parcel reaches the customer.
+
+```mermaid
+flowchart LR
+    C["code with annotations"] --> P["python: runs, ignores annotations"]
+    C --> M["mypy / pyright: checks before running"]
+    M --> E["list of mismatches"]
+```
+
+Definitions:
+
+- **Type hint** — a notation after a colon or `->` describing the expected type.
+- **Type checker** — a program that checks type consistency without running code: mypy, pyright.
+- **Narrowing** — the checker refining a type after a check (`is not None`, `isinstance`).
+
 
 ## Annotation syntax
 
@@ -236,6 +265,201 @@ print(det2([[1, 2], [3, 4]]), UserId.__value__)
 
 The `type` statement (Python 3.12+) creates an alias; it is evaluated lazily, so it allows recursion (`Json`). In older code — `UserId: TypeAlias = int` or just `UserId = int`.
 
+## A scenario: types for order statuses and records
+
+An order passes statuses `new → paid → shipped`. If a status is stored as a string, a typo `"payd"` goes unnoticed. The `Literal` type lists the allowed values, `TypedDict` describes the shape of a dictionary, `Callable` the signature of a function passed in.
+
+```python
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Literal, TypedDict
+
+
+class OrderDict(TypedDict):
+    id: int
+    customer: str
+    total: float
+
+
+Status = Literal["new", "paid", "shipped"]
+
+
+@dataclass
+class Order:
+    id: int
+    status: Status = "new"
+
+
+def advance(order: Order) -> Order:
+    nxt: dict[Status, Status] = {"new": "paid", "paid": "shipped", "shipped": "shipped"}
+    return Order(order.id, nxt[order.status])
+
+
+def apply_discount(price: float, rule: Callable[[float], float]) -> float:
+    return rule(price)
+
+
+def parse_row(row: OrderDict) -> str:
+    return f"{row['id']}:{row['customer']}"
+
+
+print(advance(Order(1)))
+print(apply_discount(100.0, lambda p: p * 0.9))
+print(parse_row({"id": 1, "customer": "ann", "total": 9.5}))
+```
+
+```text
+Order(id=1, status='paid')
+90.0
+1:ann
+```
+
+```console
+$ mypy app.py
+Success: no issues found in 1 source file
+```
+
+Now typical errors — in a separate file `bad.py`:
+
+```python
+from collections.abc import Callable
+from typing import Literal, TypedDict
+
+
+class OrderDict(TypedDict):
+    id: int
+    customer: str
+
+
+Status = Literal["new", "paid", "shipped"]
+
+
+def set_status(s: Status) -> None: ...
+
+
+set_status("done")
+row: OrderDict = {"id": 1, "custmer": "ann"}
+
+
+def apply(price: float, rule: Callable[[float], float]) -> float:
+    return rule(price)
+
+
+apply(10.0, lambda p, q: p)
+x: list[int] = [1, "a"]
+```
+
+```console
+$ mypy bad.py
+bad.py:12: error: Argument 1 to "set_status" has incompatible type "Literal['done']"; expected "Literal['new', 'paid', 'shipped']"  [arg-type]
+bad.py:13: error: Missing key "customer" for TypedDict "OrderDict"  [typeddict-item]
+bad.py:13: error: Extra key "custmer" for TypedDict "OrderDict"  [typeddict-unknown-key]
+bad.py:16: error: Cannot infer type of lambda  [misc]
+bad.py:16: error: Argument 2 to "apply" has incompatible type "Callable[[Any, Any], Any]"; expected "Callable[[float], float]"  [arg-type]
+bad.py:17: error: List item 1 has incompatible type "str"; expected "int"  [list-item]
+Found 6 errors in 1 file (checked 1 source file)
+```
+
+### Walkthrough
+
+- The status `"done"` is not in the `Literal`: the typo is found without running.
+- For `TypedDict` the checker found two problems at once: the key `customer` is missing and the key `custmer` is extra — the classic typo in a field name that a dictionary without annotations would let through.
+- A lambda with two parameters does not fit `Callable[[float], float]` — the function's signature is checked, not only the value's type.
+- `[1, "a"]` violates `list[int]`.
+- At run time `TypedDict` is an ordinary dictionary and `Literal` an ordinary string: only the checker does the checks.
+
+## How to read the checker's output
+
+A mypy message always has the same shape: `file:line: level: description  [code]`. The level is `error` (a mismatch) or `note` (an explanation). The code in brackets helps find the explanation in the documentation and suppress an error precisely. At the end comes a summary: the number of errors and checked files.
+
+To learn which type the checker inferred at a specific place, `reveal_type` serves: only the checker knows this function, it is not needed at run time (it does not exist at run time, so such lines are removed before running).
+
+```python
+def first_word(text: str | None = None) -> str:
+    if text is None:
+        return ""
+    reveal_type(text)
+    return text.split()[0] if text else ""
+
+
+items = [1, 2, 3]
+reveal_type(items)
+prices = {"pen": 1.5}
+reveal_type(prices.get("pen"))
+reveal_type(prices.get("pen", 0.0))
+
+
+def untyped(a, b):
+    return a + b
+
+
+reveal_type(untyped(1, 2))
+```
+
+```console
+$ mypy d.py
+d.py:4: note: Revealed type is "str"
+d.py:8: note: Revealed type is "list[int]"
+d.py:10: note: Revealed type is "float | None"
+d.py:11: note: Revealed type is "float"
+d.py:18: note: Revealed type is "Any"
+Success: no issues found in 1 source file
+```
+
+### Walkthrough
+
+- After the check `text is None` and `return` the parameter's type in the rest of the function is `str`: the checker narrowed `str | None`.
+- For `items = [1, 2, 3]` no annotation is needed: the type `list[int]` is inferred from the value. An annotation is written where inference is impossible or too wide (an empty list `[]`, a `None` value at the start).
+- `prices.get("pen")` returns `float | None` — the key may be absent. With a default value `get("pen", 0.0)` the result is just `float`. Such subtleties catch forgotten `None` checks.
+- A function without annotations (`untyped`) returns `Any`: the checker does not try to guess. So unannotated code "infects" the code that calls it, and errors in it are not found.
+- `Success: no issues found` does not mean there are no errors in the logic — only that the types are consistent.
+
+## What annotations give and what they do not
+
+The benefit shows in three places. First, the editor suggests methods and parameters and highlights typos as you type. Second, refactoring becomes safer: when a field is renamed or a signature changed, the checker shows all places that had to be fixed. Third, annotations serve as documentation that does not go stale without warning: if the description stops matching the code, the check fails.
+
+What they do not give: value checking (`age: int` allows `-5`), protection from incorrect data from outside (JSON from the network arrives as anything — validation libraries such as Pydantic are needed to check it) and program speed-up: the interpreter does not use annotations. So annotations complement tests ([module 12](../12-testing-pytest/overview.en.md)) rather than replace them: tests check behaviour on examples, the checker checks type consistency along all code paths.
+
+## How to introduce annotations gradually
+
+There is no need to annotate the whole project at once. A practical sequence:
+
+1. Annotate the boundaries: public module functions, functions called from several files. The checker often infers small internal functions itself.
+2. Start with new files, then connect old ones: by default mypy skips the bodies of unannotated functions, so the check does not "explode" on old code.
+3. Run the checker in CI together with tests: a type error blocks a merge like a failing test.
+4. Do not suppress errors in bulk. A pinpoint `# type: ignore[code]` with a comment is acceptable, a blanket `Any` is not.
+
+## When to use what
+
+| Task | Tool | Why |
+|---|---|---|
+| a value may be absent | `X \| None` | the checker forces a check |
+| a value from a fixed set | `Literal[...]` or `Enum` | typos are found without running |
+| a dictionary with known keys | `TypedDict` | keys and value types are checked |
+| a record with behaviour | a class or `@dataclass` | attributes are checked, methods exist |
+| accept a function | `Callable[[args], result]` | the signature is checked |
+| the type is unknown in advance | `object` | usable only after narrowing |
+| switch checking off completely at a spot | `Any` | a last resort |
+
+Comparison with other languages: in C# types are checked by the compiler, and a program without correct types does not build; in Python they are optional and checked by a separate program, so "clean" and "dirty" areas coexist. The closest analogue is [TypeScript](../../../typescript/overview.en.md) on top of JavaScript.
+
+## Try it yourself
+
+1. Add the value `"cancelled"` to `Status`. What will mypy say about the dictionary `nxt` in `advance`?
+2. What changes if the field `total` in `OrderDict` is marked optional through `NotRequired[float]`?
+3. Why does `def f(x: float)` accept `f(3)`, but `def g(x: int)` does not accept `g(3.5)`?
+4. How to write a function that accepts only "a function without arguments returning a string"?
+
+<details>
+<summary>Answers</summary>
+
+1. Nothing: mypy does not require a `dict[Status, Status]` to contain all keys of the `Literal`. The error shows at run time — `KeyError: 'cancelled'` on `nxt[order.status]`. For completeness checking `match` with `assert_never` is used.
+2. The key may be omitted: `{"id": 1, "customer": "ann"}` passes the check. Without `NotRequired`, a missing `total` is an error.
+3. In Python's type system `int` is acceptable for `float` (the numeric "tower"), but not the other way: a fractional value cannot be safely passed where an integer is expected.
+4. `Callable[[], str]`: an empty parameter list and the result type.
+
+</details>
+
 ## Common mistakes
 
 - Expecting annotations to check anything at runtime.
@@ -243,6 +467,16 @@ The `type` statement (Python 3.12+) creates an alias; it is evaluated lazily, so
 - `Any` everywhere — checking is effectively off.
 - Not checking `None` in the result of `dict.get`, `re.match`, `find_*`.
 - Writing `List`, `Dict` from `typing` in new code — use `list`, `dict`.
+
+## Summary
+
+- Annotations describe types, but the interpreter does not check them; mypy or pyright does it before running.
+- `X | None` and narrowing through `is not None` and `isinstance` protect against touching `None`.
+- `Literal`, `TypedDict`, `Callable` and type aliases describe allowed values, dictionary shapes and signatures.
+- `object` is safer than `Any`: a value can be used only after narrowing.
+- Annotations are introduced gradually — from module boundaries — and checked in CI.
+
+**Next:** functions that take and return functions are so far described only by the `Callable` type. The [next module](../10-decorators-and-closures/basics.en.md) shows how to wrap functions with decorators, adding behaviour without changing their code.
 
 ## Related materials
 
