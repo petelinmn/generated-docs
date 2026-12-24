@@ -9,7 +9,7 @@ part: 3
 tags: [golang, performance, benchmarking, profiling, pprof, pgo]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 17 · Performance and profiling: basics
@@ -18,7 +18,26 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Benchmarks and a first profile.
+## What this module is about
+
+In [module 15](../15-memory-and-gc/basics.en.md) allocations were counted by hand and in [module 07](../07-testing/basics.en.md) a benchmark was only mentioned. The goal now is to find what exactly slows a program down without guessing. The module shows the working cycle of optimization: measure, look at the profile, fix, measure again. By the end of the module the reader can:
+
+- write benchmarks with `b.Loop()` and read `ns/op`, `B/op`, `allocs/op`;
+- compare results for different input sizes;
+- take a CPU profile through `pprof` and read `flat` and `cum`;
+- check a fix with a repeated benchmark.
+
+## The model: a doctor and not a fortune teller
+
+**Profiling** is measuring where a program spends time or memory. An analogy: before treating, a doctor runs tests and does not guess. A **benchmark** answers "how much does this operation cost" and a **profile** answers "where inside it does the time go". The **CPU profiler (`pprof`)** records the call stack several times a second; the places where it is caught most often are the hot ones. In a report `flat` is time in the function itself and `cum` is together with its callees. The rule: optimize what the profile showed and check at once with a benchmark.
+
+```mermaid
+flowchart LR
+  B["benchmark: ns/op, allocs/op"] --> P["CPU profile: where is the time?"]
+  P --> F["fix the hot spot"]
+  F --> B2["benchmark again: faster?"]
+  B2 -->|"no"| P
+```
 
 ## Benchmarks
 
@@ -181,6 +200,43 @@ goarch: amd64
 BenchmarkEveryTime-12          485697          2991 ns/op        4018 B/op          45 allocs/op
 BenchmarkOnce-12             13483752            83.13 ns/op           0 B/op           0 allocs/op
 ```
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| compare two variants of a function | a `b.Loop()` benchmark and `-benchmem` | manual time measurement |
+| understand where a running program is slow | a `pprof` CPU profile | optimizing by guess |
+| too much memory is allocated | a memory profile `-memprofile` | `allocs/op` alone |
+| make sure the difference is not noise | `-count=10` and `benchstat` | a single run |
+| a doubtful speed-up complicates code | keep the simple code | optimization without measuring |
+
+Comparison with analogues: The built-in `testing` and `pprof` replace third-party profilers from [C#](../../../csharp/modules/19-performance/overview.en.md) and [Python](../../../python/modules/18-performance/overview.en.md): nothing has to be installed and a profile is taken from a test or from code. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Why must `strings.Builder` and `+=` be compared for several sizes and not one?
+2. How does `flat` differ from `cum` in a `pprof -top` report?
+3. How to get a CPU profile of a benchmark?
+
+<details>
+<summary>Answers</summary>
+
+1. The gain of `Builder` grows with size: at `n=10` the difference is 2.4 times in time and at `n=1000` 16 times (181 against 74 ns and 326 against 21 µs); one size cannot show this and on small inputs the gain may not be worth the complication.
+2. `flat` is time in the function itself and `cum` is time with all functions it called; that is why `main.main` has a large `cum` and zero `flat` and the cause is looked for in rows with a large `flat` or along the `cum` branch.
+3. `go test -run '^$' -bench . -cpuprofile cpu.out`: the test creates the file `cpu.out` and leaves the test executable which is passed to `go tool pprof -top <test-file> cpu.out`.
+
+</details>
+
+## Summary
+
+- A `b.Loop()` benchmark chooses the number of repetitions itself; `ns/op`, `B/op`, `allocs/op` are read at several input sizes.
+- A single run is noisy: for a before/after comparison run many times (`-count=10`) and process with `benchstat`.
+- `pprof` shows hot spots: `flat` is the function itself and `cum` is with callees.
+- A typical find is extra work in a loop (here `regexp.MustCompile` on every iteration): moving it out of the loop sped the operation up 36 times (2991 against 83 ns).
+- The optimization cycle: measure, profile, fix, measure again.
+
+**Next:** how to look under the hood: reflection, the `unsafe` package and code generation — in [module 18](../18-reflection-unsafe-and-codegen/basics.en.md).
 
 ## Related materials
 
