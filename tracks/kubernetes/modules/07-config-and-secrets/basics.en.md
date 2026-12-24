@@ -9,7 +9,7 @@ part: 1
 tags: [configmap, secret, environment-variables, volume, base64]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # ConfigMap and Secret: basics
@@ -23,6 +23,17 @@ updated: 2026-12-10
 **Practicum:** all the commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here commands are only mentioned.
 
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-07`: `kubectl create namespace learn-07`.
+
+## What this module is about
+
+An image is built once but runs in different environments where database addresses, log levels and passwords differ. [Module 06](../06-services/basics.en.md) gave the application a stable address, and this module decides how to pass it settings without rebuilding the image and without keeping secrets in code.
+
+By the end of the module the reader can:
+
+- create a ConfigMap and a Secret from values, files and manifests;
+- pass them into a Pod as environment variables and files;
+- explain which methods pick up changes "on the fly" and which do not;
+- understand that a Secret protects by access, not by encryption (base64 is not a cipher).
 
 ## Why it matters
 
@@ -191,6 +202,113 @@ Each key is a file (in fact a symbolic link to `..data/<key>`; the trick is need
 tmpfs on /etc/sec type tmpfs (ro,relatime,size=32736456k,noswap)
 ```
 
+## A scenario: the shop's settings and password
+
+The `shop` application needs a log level, a feature-flag file and a database password. The level and the password are passed as environment variables, the flags are mounted as a file. One manifest `cfg.yaml` creates a ConfigMap, a Secret and a Pod (`stringData` allows writing the password in clear text — the API server itself stores it in `data` as base64):
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: shop-config}
+data:
+  LOG_LEVEL: info
+  feature.flags: |
+    new_checkout=false
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: shop-db}
+type: Opaque
+stringData:
+  DB_PASSWORD: s3cret-pass
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: shop}
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sh", "-c", "sleep 3600"]
+      env:
+        - name: LOG_LEVEL
+          valueFrom: {configMapKeyRef: {name: shop-config, key: LOG_LEVEL}}
+        - name: DB_PASSWORD
+          valueFrom: {secretKeyRef: {name: shop-db, key: DB_PASSWORD}}
+      volumeMounts:
+        - {name: cfg, mountPath: /etc/shop}
+  volumes:
+    - name: cfg
+      configMap: {name: shop-config}
+```
+
+Then the ConfigMap values are changed in the running Pod and a minute later it is checked what the application saw (`show` prints the variable `LOG_LEVEL`, the file `LOG_LEVEL` and the flags file):
+
+```text
+$ kubectl -n learn-s07 apply -f cfg.yaml
+configmap/shop-config created
+secret/shop-db created
+pod/shop created
+$ show
+env: info | file: info | flags: new_checkout=false
+$ kubectl -n learn-s07 patch cm shop-config --type merge -p '{"data":{"LOG_LEVEL":"debug","feature.flags":"new_checkout=true\n"}}'
+$ show        # immediately, and after 15, 30 and 45 seconds
+env: info | file: info | flags: new_checkout=false
+$ show        # after 60 seconds
+env: info | file: debug | flags: new_checkout=true
+$ kubectl -n learn-s07 get secret shop-db -o jsonpath='{.data.DB_PASSWORD}'
+czNjcmV0LXBhc3M=
+$ kubectl -n learn-s07 get secret shop-db -o jsonpath='{.data.DB_PASSWORD}' | base64 -d
+s3cret-pass
+$ kubectl -n learn-s07 describe secret shop-db | tail -3
+DB_PASSWORD:  11 bytes
+```
+
+### Walkthrough
+
+- The environment variable `LOG_LEVEL` stayed `info` after a minute: a process's environment variables are set **once at container start** and do not change. For the application to see the new value the Pod must be recreated (for a Deployment — `kubectl rollout restart`).
+- Files mounted from a ConfigMap were updated: after about a minute `LOG_LEVEL` and `feature.flags` contain the new values. The kubelet periodically syncs mounted volumes, so a delay of up to a minute and more is normal, and the application must be able to re-read the file.
+- In the check the values changed within 60 seconds, but there is no guarantee of the term: the delay depends on the kubelet's sync period and cache.
+- A Secret does not encrypt: the value in `data` is `base64`, and `base64 -d` returns the password. `describe secret` does not show values (only the size), but anyone with the `get` right on the Secret can read them. Protection is built with access rights ([module 10](../10-namespaces-and-rbac/basics.en.md)), etcd encryption and external secret stores.
+- The password in a Pod is available as an environment variable: it is visible through `printenv` to anyone who can run a command in the container and may get into the application's dumps and logs. Mounting a secret as a file is usually safer.
+
+## How to choose a way of passing
+
+Environment variables are simple and supported by any application but are not updated without recreating the Pod and get into an environment dump. Files are updated on the fly, suit large configurations (nginx, flag files) and applications that can re-read configuration on a signal or timer. In practice small values and "startup passwords" are passed as variables, bulky and changeable configurations as files. If an application reads configuration only at startup, a ConfigMap change requires a restart, and the Deployment must be restarted together with the change (for example, with a configuration hash in the Pod template's annotation).
+
+A separate question is what to keep in the cluster at all. ConfigMap and Secret suit environment settings. Application data (orders, users) is kept in a database or volumes ([module 08](../08-storage/basics.en.md)), not in a ConfigMap, whose size is limited to 1 MiB.
+
+## When to use what
+
+| Data | Object | Method | Why |
+|---|---|---|---|
+| a log level, a mode | ConfigMap | an environment variable | simple |
+| a configuration file (nginx.conf) | ConfigMap | a volume file | updated without recreation |
+| a password, token, key | Secret | a file or variable | access is limited by rights |
+| secrets in Git without disclosure | Sealed Secrets, SOPS, External Secrets | an encrypted manifest | no clear text in the repository |
+| secrets with rotation and audit | Vault, a cloud store | an external operator | centralised control |
+| application data | a database or a volume | — | a ConfigMap is limited to 1 MiB |
+
+Comparison: in Docker the analogues are `--env`, `--env-file` and Docker secrets; in the twelve-factor approach configuration lives in the environment ([the configuration recipe in Python](../../../python/recipes/config-management/overview.en.md)). Kubernetes adds separate storage of settings and access rights to them.
+
+## Try it yourself
+
+1. Change `LOG_LEVEL` in the ConfigMap. What value will the environment variable see in the running Pod and when?
+2. After how long will the file in the volume show the new value? Is the term guaranteed?
+3. Decode the Secret's value with a one-line command.
+4. How to make a Pod pick up the new value of a variable?
+
+<details>
+<summary>Answers</summary>
+
+1. The former (`info`), and never, until the Pod is recreated: environment variables are set at container start.
+2. In the check — about a minute (at 45 seconds still the old value, at 60 the new one). The term is not guaranteed: it depends on the kubelet's sync period.
+3. `kubectl get secret shop-db -o jsonpath='{.data.DB_PASSWORD}' | base64 -d` prints `s3cret-pass`.
+4. Recreate the Pod: for a single Pod delete and apply again, for a Deployment `kubectl rollout restart deploy/<name>`.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Considering a Secret encrypted → ✅ it is base64; restrict access with RBAC and encrypt etcd ([expert theory](expert.en.md#encrypting-secrets-in-etcd)).
@@ -198,6 +316,16 @@ tmpfs on /etc/sec type tmpfs (ro,relatime,size=32736456k,noswap)
 - ❌ Storing passwords in a ConfigMap → ✅ passwords and tokens go in a Secret.
 - ❌ Expecting environment variables to update after editing a ConfigMap → ✅ variables are fixed at container start ([advanced](advanced.en.md#updating-values)).
 - ❌ Committing a Secret manifest with `stringData` to Git → ✅ use an external secret store or encryption (Sealed Secrets, SOPS).
+
+## Summary
+
+- A ConfigMap stores non-secret settings, a Secret stores secret ones; both separate configuration from the image.
+- Values get into a Pod as environment variables (fixed at start) or as files (updated in about a minute).
+- A Secret encodes values in base64 but does not encrypt: protection is access rights, etcd encryption and external stores.
+- For applications that read configuration only at startup, a change requires restarting Pods.
+- Large and changeable data is not kept in a ConfigMap: the limit is 1 MiB.
+
+**Next:** Pods are disposable, and data inside them disappears with them. [Module 08](../08-storage/basics.en.md) shows volumes and PersistentVolumeClaim for persistent storage.
 
 ## Related materials
 
