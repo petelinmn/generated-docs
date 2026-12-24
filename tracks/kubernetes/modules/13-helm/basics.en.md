@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 All examples were run in kind (Kubernetes 1.37.0) with Helm 4.3, namespace `learn-13`. Helm is a separate program, not part of kubectl; installation: [documentation](https://helm.sh/docs/intro/install/).
 
+## What this module is about
+
+After modules 05–12 a service consists of dozens of manifests: Deployment, Service, ConfigMap, Secret, Ingress. For each environment they have to be copied and edited by hand. The module shows Helm, a Kubernetes package manager that describes a service once with templates and remembers the installation history.
+
+By the end of the module the reader can:
+
+- explain the concepts chart (a package), release (an installation of a package) and values (parameters);
+- write a minimal chart and see the result of substitution without installing;
+- install, upgrade and roll back a release;
+- get an automatic rollback of a failed upgrade and understand what remains in the history.
+
 ## Why this is needed
 
 The same service lives in different environments: the number of replicas, the image and the resources change. Copying manifests and editing them by hand is inconvenient and risky. Helm describes the service once with templates and substitutes parameters at install time; it also remembers the install history and can roll back.
@@ -206,6 +217,129 @@ TEST SUITE:     web-mini-test
 Phase:          Succeeded
 ```
 
+## A scenario: the prod environment and a failed upgrade
+
+The chart `shop` consists of four files: the description `Chart.yaml`, the default values `values.yaml`, the template `templates/deployment.yaml` and the values file for the production environment `prod.yaml`. The environments differ only in values.
+
+`Chart.yaml`:
+
+```yaml
+apiVersion: v2
+name: shop
+version: 0.1.0
+appVersion: "1.29"
+```
+
+`values.yaml`:
+
+```yaml
+replicaCount: 1
+image:
+  repository: nginx
+  tag: "1.29"
+```
+
+`templates/deployment.yaml`:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-shop
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels: {app: {{ .Release.Name }}-shop}
+  template:
+    metadata:
+      labels: {app: {{ .Release.Name }}-shop}
+    spec:
+      containers:
+        - name: web
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: IfNotPresent
+```
+
+`prod.yaml`:
+
+```yaml
+replicaCount: 2
+```
+
+Installation with a values file, then an upgrade to a non-existent image tag waiting for readiness for 25 seconds (`--wait --timeout 25s`), then the same upgrade with `--rollback-on-failure` (in Helm 3 the flag is called `--atomic`). The output is shortened:
+
+```text
+$ helm -n learn-13 install web shop -f shop/prod.yaml --wait --timeout 60s
+NAME: web
+STATUS: deployed
+REVISION: 1
+$ helm -n learn-13 upgrade web shop -f shop/prod.yaml --set image.tag=9.99.99 --wait --timeout 25s
+Error: UPGRADE FAILED: resource not ready, name: web-shop, kind: Deployment, status: InProgress
+context deadline exceeded
+$ helm -n learn-13 history web
+REVISION  STATUS    DESCRIPTION
+1         deployed  Install complete
+2         failed    Upgrade "web" failed: resource not ready, name: web-shop, kind: Deployment, status: InProgr...
+$ kubectl -n learn-13 get pods
+NAME                       READY   STATUS             RESTARTS   AGE
+web-shop-67d7bd998-4jwx5   0/1     ImagePullBackOff   0          26s
+web-shop-f84f4d667-dcbtz   1/1     Running            0          27s
+web-shop-f84f4d667-vg8ww   1/1     Running            0          27s
+$ helm -n learn-13 upgrade web shop -f shop/prod.yaml --set image.tag=9.99.99 --rollback-on-failure --wait --timeout 25s
+Error: UPGRADE FAILED: release web failed, and has been rolled back due to rollback-on-failure being set: resource not ready, ...
+$ helm -n learn-13 history web
+REVISION  STATUS      DESCRIPTION
+1         superseded  Install complete
+2         failed      Upgrade "web" failed: resource not ready, ...
+3         failed      Upgrade "web" failed: resource not ready, ...
+4         deployed    Rollback to 1
+$ kubectl -n learn-13 get deploy web-shop -o jsonpath='{.spec.replicas} {.spec.template.spec.containers[0].image}'
+2 nginx:1.29
+```
+
+### Walkthrough
+
+- `-f prod.yaml` overrode `replicaCount: 1` from `values.yaml` with 2, while `image.tag` stayed from the defaults. One chart serves different environments with a set of values files; `--set` takes priority over `-f`.
+- The first upgrade did not roll back by itself: Helm waited 25 seconds for readiness, did not get it and declared revision 2 `failed`. But Kubernetes continued the rollout by the Deployment rules ([module 05](../05-deployments/basics.en.md)): two old replicas stayed `Running`, the new one hung in `ImagePullBackOff`. The service did not go down, but the release stayed in the `failed` state and a half-rolled-out Deployment got stuck in the cluster.
+- With `--rollback-on-failure` Helm rolled back itself after the timeout: revision 4 `Rollback to 1` with the status `deployed` appeared. A rollback creates a new revision rather than erasing failed ones: 2 and 3 stay in the history.
+- After the rollback the Deployment returned to `nginx:1.29` with two replicas, i.e. to the values of revision 1, including `prod.yaml`: Helm stores the values of every revision.
+- Diagnosing a failure starts with `kubectl get pods` and `describe`, not with Helm: it only reports that a resource did not become ready.
+
+## How Helm builds the final manifest
+
+The result of an installation is produced in three steps. First Helm merges the values: it takes `values.yaml` from the chart, overlays the `-f` files on it (in the given order, the last one wins) and, on top of everything, `--set`. Then it substitutes the final values into the templates, which gives ordinary Kubernetes manifests, exactly the same as could be written by hand. Finally Helm sends them to the API server and records a revision with the used values in the namespace's Secrets. Because of the last step a rollback returns not only the manifests but also the parameters they were produced with.
+
+Practical rules follow from this model. The defaults in `values.yaml` should give a working minimal installation, and environment files (`prod.yaml`) contain only the differences. Passwords and other secrets are not put into values files in the repository, because values are shown by `helm get values` and are stored in the revision's Secret. Before a rollout it is useful to run `helm lint` and `helm template`: the first catches chart structure errors, the second shows the final manifests, which can be passed to kubeconform or compared with what runs in the cluster.
+
+Helm does not replace understanding the manifests themselves: if a template generated a wrong Deployment, the error shows up in Kubernetes, not in Helm. That is why a chart is first debugged as ordinary manifests and only then turned into a template.
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| the same service in several environments | a Helm chart and values files | one template, values differ |
+| install third-party software (an ingress controller, a database) | a ready chart | version, values and rollback out of the box |
+| a few simple manifests for one environment | `kubectl apply` | no templates needed |
+| edits over others' manifests without templates | Kustomize ([module 14](../14-kustomize/basics.en.md)) | no template language |
+| automatic deployment from Git | Helm + GitOps ([module 20](../20-gitops/basics.en.md)) | the state is described in the repository |
+
+Comparison: in Linux the analogue is a package manager (`apt`, `dnf`): a chart corresponds to a package, a release to an installed package and a chart repository to a package repository ([Linux](../../../linux/overview.en.md)). Unlike OS packages, Helm installs objects into the cluster and keeps the release history in the cluster itself (in Secrets).
+
+## Try it yourself
+
+1. Run `helm template web shop -f shop/prod.yaml` and find the `replicas` value. Is a cluster needed for it?
+2. Override the replica count with `--set replicaCount=3` together with `-f prod.yaml`. Which value wins?
+3. Upgrade the release to the tag `9.99.99` without `--wait`. What status will `helm list` show and why?
+
+<details>
+<summary>Answers</summary>
+
+1. `replicas: 2`; no cluster is needed: `template` only substitutes values and prints the manifests.
+2. 3: `--set` takes priority over `-f`, and the file over the defaults.
+3. `deployed`: without waiting Helm considers the operation successful right after sending the manifests, and the image problem appears later in the Pods.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Editing release objects with `kubectl edit` → ✅ change values or templates and run `helm upgrade`.
@@ -213,6 +347,16 @@ Phase:          Succeeded
 - ❌ Forgetting `-n` and installing a release into the wrong namespace → ✅ always specify the namespace.
 - ❌ Expecting `helm template` to have checked cluster constraints → ✅ it only renders YAML; for a server check use `--dry-run=server`.
 - ❌ Mixing up `version` and `appVersion` → ✅ the first is the chart version, the second is an informational application version.
+
+## Summary
+
+- A chart is a package of templates, a release is its installation in the cluster, values are parameters; a revision stores its own values.
+- `helm template` and `helm lint` check the result without installing.
+- Environments are told apart by values files (`-f`) and `--set`; `--set` has priority.
+- Without `--wait` Helm does not notice startup problems; with `--wait` a failure leaves the release in the `failed` state.
+- `--rollback-on-failure` automatically rolls back a failed upgrade with a new revision.
+
+**Next:** Helm solves the task with templates, but not everyone likes them. [Module 14](../14-kustomize/basics.en.md) shows Kustomize, editing manifests without a template language.
 
 ## Related materials
 
