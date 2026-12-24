@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,self-hosted-runner,ephemeral-runner,arc,kubernetes,autoscaling]
 versions: "GitHub Actions, actions/runner, ARC gha-runner-scale-set 0.15, actionlint 1.7"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Self-hosted runners: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [03 · GitHub Actions basics](../03-github-actions-basics/basics.en.md#jobs-steps-and-runners). Registering a runner needs a repository on GitHub — it is described from the GitHub documentation. Runner selection by labels is modeled with a Python 3.13 script, state between jobs is shown in `python:3.12-slim` containers (Docker 29.6).
+
+## What this module is about
+
+GitHub-hosted runners are convenient but do not suit when a video card, access to an internal network, special data requirements or a large volume of minutes are needed. Then jobs are executed on your own machines — self-hosted runners. The module explains why they are needed, how a runner connects to GitHub, how labels and `runs-on` work and why a persistent runner is more dangerous than a one-off one; the through scenario in Python models choosing a runner by labels and a leak of state between jobs. It builds on [module 03](../03-github-actions-basics/basics.en.md) (a runner as a machine for steps), [module 06](../06-secrets-and-environments/basics.en.md) (secrets that the runner sees) and [module 14](../14-pipeline-security/basics.en.md) (code from a PR on your machine).
+
+By the end of the module the reader can:
+
+- name reasons to use your own runners;
+- explain that a runner connects to GitHub itself over HTTPS;
+- choose `runs-on` values by labels;
+- choose between a persistent and a one-off runner.
 
 ## Why your own runners
 
@@ -147,6 +158,121 @@ On the persistent runner job A left a file and swapped `pip` in `PATH` — job B
 - A persistent runner with administrator rights on the machine.
 - A runner in the same network as production without restrictions.
 - No updates of the OS and the runner itself.
+
+## An analogy: a taxi and your own car fleet
+
+A taxi (hosted runners) comes on call and leaves clean. Your own fleet is needed if you require a truck with a crane or access to a closed territory; in return you are responsible for drivers, fuel and repair. A dispatcher picks a car by requirements ("truck, crane"): these are labels. A car in which the previous passenger's things were left is more dangerous than one washed after every ride.
+
+```mermaid
+sequenceDiagram
+  participant R as Runner (your machine)
+  participant G as GitHub
+  R->>G: HTTPS 443: any job for my labels?
+  G-->>R: job (runs-on: self-hosted, gpu)
+  R->>R: run steps
+  R->>G: logs and result
+```
+
+## A scenario: labels and one-off runners
+
+`pick` chooses an idle runner whose labels include all labels of `runs-on`. The fleet consists of an ordinary Linux runner and a runner with a GPU. If there is no suitable runner or it is busy the job waits in a queue. Then a persistent and a one-off runner are compared: what job B sees after job A. The script `runners.py` uses only the standard library (Python 3.13):
+
+```python
+from dataclasses import dataclass, field
+
+@dataclass
+class Runner:
+    name: str
+    labels: set
+    ephemeral: bool = False
+    workspace: dict = field(default_factory=dict)   # files left on the machine
+    busy: bool = False
+
+def pick(runners, runs_on):
+    """A job runs on an idle runner whose labels include ALL labels of runs-on."""
+    need = set(runs_on)
+    for r in runners:
+        if not r.busy and need <= r.labels:
+            return r
+    return None
+
+fleet = [
+    Runner("linux-1", {"self-hosted", "linux", "x64"}),
+    Runner("gpu-1", {"self-hosted", "linux", "x64", "gpu"}),
+]
+for runs_on in (["self-hosted", "linux"], ["self-hosted", "gpu"], ["self-hosted", "windows"], ["ubuntu-latest"]):
+    r = pick(fleet, runs_on)
+    print(runs_on, "->", r.name if r else "queued: no runner with all these labels")
+
+fleet[1].busy = True
+print("gpu busy:", ["self-hosted", "gpu"], "->", pick(fleet, ["self-hosted", "gpu"]) or "queued")
+
+# Persistent vs ephemeral: what the previous job left behind.
+def run_job(runner, job):
+    if runner.ephemeral:
+        runner.workspace = {}                 # a fresh machine for every job
+    seen = dict(runner.workspace)
+    runner.workspace.update(job["writes"])
+    return seen
+persistent = Runner("p", {"self-hosted"})
+ephemeral = Runner("e", {"self-hosted"}, ephemeral=True)
+a = {"writes": {"token.txt": "secret-from-job-A"}}
+b = {"writes": {}}
+for runner in (persistent, ephemeral):
+    run_job(runner, a)                         # job A runs first and writes a file
+    print(f"{runner.name} ({'ephemeral' if runner.ephemeral else 'persistent'}): job B sees", run_job(runner, b) or "nothing")
+```
+
+```text
+['self-hosted', 'linux'] -> linux-1
+['self-hosted', 'gpu'] -> gpu-1
+['self-hosted', 'windows'] -> queued: no runner with all these labels
+['ubuntu-latest'] -> queued: no runner with all these labels
+gpu busy: ['self-hosted', 'gpu'] -> queued
+p (persistent): job B sees {'token.txt': 'secret-from-job-A'}
+e (ephemeral): job B sees nothing
+```
+
+### Walkthrough
+
+- Labels: `["self-hosted", "linux"]` suits both runners and the first idle one is chosen; `["self-hosted", "gpu"]` suits only `gpu-1`. All labels are needed: `["self-hosted", "windows"]` and `["ubuntu-latest"]` suit nobody and the job stays in the queue — a frequent cause of a "hung" run. When `gpu-1` is busy the job also waits.
+- State: on a persistent runner job B saw the file `token.txt` left by job A (in PR code this may be someone else's token or a malicious script) and on a one-off one nothing because each job gets a clean machine.
+- That is why for public repositories and fork code runners must be one-off and isolated (a container or a virtual machine) and access limited by runner groups.
+
+## When to use what
+
+| Choice | Suits | Does not suit, better |
+|---|---|---|
+| a hosted runner | typical builds, public repositories | GPU, a closed network, strict data requirements |
+| your own persistent runner | trusted code, expensive caches and SDKs | fork code and public PRs |
+| a one-off (ephemeral) runner | anything where isolation matters | very frequent short jobs without automated startup |
+| a runner group | restrict repositories and branches | a single repository |
+
+Comparison: autoscaling (Actions Runner Controller in Kubernetes, on-demand virtual machines) creates one-off runners for each job. Labels are the same technique as `nodeSelector` and `tolerations` in [Kubernetes](../../../kubernetes/overview.en.md): a job describes requirements and a scheduler picks a machine.
+
+## Try it yourself
+
+1. Add `Runner("win-1", {"self-hosted", "windows"})` and repeat the choice for `["self-hosted", "windows"]`. What results?
+2. Make `persistent` one-off and repeat the scenario. What does job B see?
+3. Why can a persistent self-hosted runner not be used in a public repository?
+
+<details>
+<summary>Answers</summary>
+
+1. `win-1` is chosen: a runner with all needed labels appeared and the queue clears.
+2. Nothing: the workspace is cleaned before each job.
+3. Anyone can open a PR with code that will run on your machine in your network and leave anything there (a backdoor, a miner, stolen tokens).
+
+</details>
+
+## Summary
+
+- Your own runners are needed for special hardware, a closed network, volume and data requirements; you pay for support yourself.
+- A runner connects to GitHub itself over HTTPS: no inbound ports are needed.
+- A job runs on a runner whose labels include all labels of `runs-on`; otherwise it waits.
+- Untrusted code needs one-off isolated runners.
+
+**Next:** when runners exist the question of time arises: why a pipeline takes half an hour and how to speed it up is in the module [Performance and monorepos](../17-performance-and-monorepos/basics.en.md).
 
 ## Related materials
 

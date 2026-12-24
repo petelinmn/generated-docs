@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,self-hosted-runner,ephemeral-runner,arc,kubernetes,autoscaling]
 versions: "GitHub Actions, actions/runner, ARC gha-runner-scale-set 0.15, actionlint 1.7"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Self-hosted раннеры: базовая теория
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Опирается на [03 · Основы GitHub Actions](../03-github-actions-basics/basics.ru.md#jobs-steps-и-раннеры). Регистрация раннера требует репозитория на GitHub — она описана по документации GitHub. Выбор раннера по меткам смоделирован скриптом на Python 3.13, состояние между заданиями показано в контейнерах `python:3.12-slim` (Docker 29.6).
+
+## О чём этот модуль
+
+Облачные раннеры GitHub удобны, но не подходят, когда нужны видеокарта, доступ во внутреннюю сеть, особые требования к данным или большой объём минут. Тогда задания выполняют на собственных машинах — self-hosted runners. Модуль объясняет, зачем они нужны, как раннер подключается к GitHub, как работают метки и `runs-on` и чем постоянный раннер опаснее одноразового; сквозной сценарий на Python моделирует выбор раннера по меткам и утечку состояния между заданиями. Опирается на [модуль 03](../03-github-actions-basics/basics.ru.md) (раннер как машина для шагов), [модуль 06](../06-secrets-and-environments/basics.ru.md) (секреты, которые видит раннер) и [модуль 14](../14-pipeline-security/basics.ru.md) (код из PR на вашей машине).
+
+К концу модуля читатель умеет:
+
+- назвать причины использовать собственные раннеры;
+- объяснить, что раннер сам подключается к GitHub по HTTPS;
+- выбрать значения `runs-on` по меткам;
+- выбрать между постоянным и одноразовым раннером.
 
 ## Зачем свои раннеры
 
@@ -147,6 +158,121 @@ pip 25.0.1 from /usr/local/lib/python3.1
 - Постоянный раннер с правами администратора на машине.
 - Раннер в той же сети, что и production, без ограничений.
 - Нет обновлений ОС и самого раннера.
+
+## Аналогия: такси и собственный автопарк
+
+Такси (облачные раннеры) приезжает по вызову и уезжает чистым. Собственный автопарк нужен, если вам требуется грузовик с краном или проезд на закрытую территорию; зато вы отвечаете за водителей, топливо и ремонт. Диспетчер подбирает машину по требованиям («грузовик, кран»): это метки. Машина, на которой остались вещи прошлого пассажира, опаснее той, которую моют после каждой поездки.
+
+```mermaid
+sequenceDiagram
+  participant R as Runner (your machine)
+  participant G as GitHub
+  R->>G: HTTPS 443: any job for my labels?
+  G-->>R: job (runs-on: self-hosted, gpu)
+  R->>R: run steps
+  R->>G: logs and result
+```
+
+## Сценарий: метки и одноразовые раннеры
+
+`pick` выбирает свободный раннер, чьи метки включают все метки `runs-on`. Парк состоит из обычного Linux-раннера и раннера с GPU. Если подходящего раннера нет или он занят, задание стоит в очереди. Затем сравниваются постоянный и одноразовый раннеры: что видит задание B после задания A. Скрипт `runners.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+from dataclasses import dataclass, field
+
+@dataclass
+class Runner:
+    name: str
+    labels: set
+    ephemeral: bool = False
+    workspace: dict = field(default_factory=dict)   # files left on the machine
+    busy: bool = False
+
+def pick(runners, runs_on):
+    """A job runs on an idle runner whose labels include ALL labels of runs-on."""
+    need = set(runs_on)
+    for r in runners:
+        if not r.busy and need <= r.labels:
+            return r
+    return None
+
+fleet = [
+    Runner("linux-1", {"self-hosted", "linux", "x64"}),
+    Runner("gpu-1", {"self-hosted", "linux", "x64", "gpu"}),
+]
+for runs_on in (["self-hosted", "linux"], ["self-hosted", "gpu"], ["self-hosted", "windows"], ["ubuntu-latest"]):
+    r = pick(fleet, runs_on)
+    print(runs_on, "->", r.name if r else "queued: no runner with all these labels")
+
+fleet[1].busy = True
+print("gpu busy:", ["self-hosted", "gpu"], "->", pick(fleet, ["self-hosted", "gpu"]) or "queued")
+
+# Persistent vs ephemeral: what the previous job left behind.
+def run_job(runner, job):
+    if runner.ephemeral:
+        runner.workspace = {}                 # a fresh machine for every job
+    seen = dict(runner.workspace)
+    runner.workspace.update(job["writes"])
+    return seen
+persistent = Runner("p", {"self-hosted"})
+ephemeral = Runner("e", {"self-hosted"}, ephemeral=True)
+a = {"writes": {"token.txt": "secret-from-job-A"}}
+b = {"writes": {}}
+for runner in (persistent, ephemeral):
+    run_job(runner, a)                         # job A runs first and writes a file
+    print(f"{runner.name} ({'ephemeral' if runner.ephemeral else 'persistent'}): job B sees", run_job(runner, b) or "nothing")
+```
+
+```text
+['self-hosted', 'linux'] -> linux-1
+['self-hosted', 'gpu'] -> gpu-1
+['self-hosted', 'windows'] -> queued: no runner with all these labels
+['ubuntu-latest'] -> queued: no runner with all these labels
+gpu busy: ['self-hosted', 'gpu'] -> queued
+p (persistent): job B sees {'token.txt': 'secret-from-job-A'}
+e (ephemeral): job B sees nothing
+```
+
+### Разбор
+
+- Метки: `["self-hosted", "linux"]` подходит обоим раннерам, выбран первый свободный; `["self-hosted", "gpu"]` — только `gpu-1`. Нужны все метки: `["self-hosted", "windows"]` и `["ubuntu-latest"]` никому не подходят, и задание остаётся в очереди — частая причина «зависшего» запуска. Когда `gpu-1` занят, задание тоже ждёт.
+- Состояние: на постоянном раннере задание B увидело файл `token.txt`, оставшийся от задания A (в коде PR это может быть чужой токен или зловредный скрипт), а на одноразовом — ничего, потому что каждое задание получает чистую машину.
+- Поэтому для публичных репозиториев и кода из форков раннеры должны быть одноразовыми и изолированными (контейнер или виртуальная машина), а доступ ограничен группами раннеров.
+
+## Когда что использовать
+
+| Выбор | Подходит | Не подходит, лучше |
+|---|---|---|
+| облачный раннер | типичные сборки, публичные репозитории | GPU, закрытая сеть, строгие требования к данным |
+| собственный постоянный раннер | доверенный код, дорогие кэши и SDK | код из форков и публичных PR |
+| одноразовый (ephemeral) раннер | всё, где важна изоляция | очень частые короткие задания без автоматизации запуска |
+| группа раннеров | ограничить репозитории и ветки | единственный репозиторий |
+
+Сравнение: автомасштабирование (Actions Runner Controller в Kubernetes, виртуальные машины по требованию) создаёт одноразовые раннеры под каждое задание. Метки — тот же приём, что `nodeSelector` и `tolerations` в [Kubernetes](../../../kubernetes/overview.ru.md): задание описывает требования, а планировщик подбирает машину.
+
+## Попробуйте сами
+
+1. Добавьте `Runner("win-1", {"self-hosted", "windows"})` и повторите выбор для `["self-hosted", "windows"]`. Что получится?
+2. Сделайте `persistent` одноразовым и повторите сценарий. Что увидит задание B?
+3. Почему в публичном репозитории нельзя использовать постоянный self-hosted раннер?
+
+<details>
+<summary>Ответы</summary>
+
+1. Выберется `win-1`: появился раннер со всеми нужными метками, и очередь рассосётся.
+2. Ничего: рабочая область очищается перед каждым заданием.
+3. Любой может открыть PR с кодом, который выполнится на вашей машине, в вашей сети и оставит там что угодно (бэкдор, майнер, украденные токены).
+
+</details>
+
+## Итоги
+
+- Свои раннеры нужны для особого оборудования, закрытой сети, объёма и требований к данным; платите вы сами за поддержку.
+- Раннер сам подключается к GitHub по HTTPS: входящие порты не нужны.
+- Задание идёт на раннере, чьи метки включают все метки `runs-on`; иначе оно ждёт.
+- Для недоверенного кода нужны одноразовые изолированные раннеры.
+
+**Дальше:** когда раннеры есть, встаёт вопрос времени: почему конвейер идёт полчаса и как это ускорить — в модуле [«Скорость и монорепозитории»](../17-performance-and-monorepos/basics.ru.md).
 
 ## Связанные материалы
 
