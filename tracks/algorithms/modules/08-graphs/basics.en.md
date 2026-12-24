@@ -182,7 +182,7 @@ ValueError: cycle among: ['compile', 'deploy', 'fetch', 'package', 'test']
 ### Walkthrough
 
 - For each task the number of unfinished dependencies (`waiting`) is counted. Tasks with zero are ready in the queue. After taking a task the algorithm decreases the counters of its dependents; those that became zero are added to the queue. The order in the output: first tasks without dependencies and then the others as they become ready.
-- The time is `O(V + E)`: every task and every dependency is processed once; the graph is stored as adjacency lists ([the section above](#representations)).
+- The time is `O(V + E)`: every task and every dependency is processed once; the graph is stored as adjacency lists ([the section "Representations"](#representations)).
 - If there are fewer tasks in the result than in the input, tasks waiting for each other remain: a cycle. In the example `fetch` waits for `deploy` and `deploy` indirectly waits for `fetch` so the algorithm reports the participants of the cycle.
 - The same idea works in package managers, builders (`make`, Gradle) and task schedulers (Airflow).
 
