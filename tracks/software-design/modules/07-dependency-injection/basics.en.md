@@ -8,8 +8,8 @@ slug: 07-dependency-injection
 part: 2
 tags: [dependency-injection,inversion-of-control,ioc-container,composition-root,service-locator,lifetimes]
 versions: "C# 15 (.NET 11, Microsoft.Extensions.DependencyInjection 11.0.0); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Dependency injection: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+A class that itself creates `SmtpMailer()` and reads `datetime.now()` cannot be checked without real mail and a real clock and replacing a dependency requires editing the class. Dependency injection (DI) solves this: dependencies are passed from outside. The module analyzes constructor injection, the composition root, a container, service lifetimes and the service locator as an anti-pattern; the through scenario on an order service shows a test with substitutes, a simple container and the error of a "captive" dependency. It builds on the dependency inversion principle from [module 01](../01-solid/basics.en.md) and on the creational patterns from [module 03](../03-creational-patterns/basics.en.md): factories and the Singleton, which are replaced here by a container and a lifetime.
+
+By the end of the module the reader can:
+
+- pass dependencies through a constructor and replace them in a test;
+- point to the composition root where the object graph is assembled;
+- tell singleton from transient lifetime;
+- recognize a service locator and explain its harm;
+- find a captive dependency.
 
 ## How the code was verified
 
@@ -414,6 +426,155 @@ The class with a locator **is created without errors** and fails only at the cal
 - ❌ Registering a stateful service as a singleton without thread safety → ✅ choose the right lifetime.
 - ❌ A constructor with seven parameters → ✅ split the class.
 - ❌ Assembling the graph in several places → ✅ one composition root.
+
+## An analogy: assembling a computer
+
+A motherboard does not smelt a processor for itself but accepts any compatible one into a socket (constructor injection). The assembler who picks the parts and inserts them is the composition root. A warehouse that issues a new or an already known part on request is a container. If the board itself goes to the warehouse for a video card when it needs one, that is a service locator: from the look of the board one cannot tell what it needs.
+
+```mermaid
+flowchart TD
+    R[composition root] --> C[container]
+    C --> OS[OrderService]
+    C --> CL[Clock: singleton]
+    C --> M[Mailer: singleton]
+    OS --> CL
+    OS --> M
+```
+
+## A scenario: an order service and a container
+
+`OrderService` receives `Clock` and `Mailer` in its constructor; in a test `FixedClock` and `FakeMailer` take their place. The class `Container` is a minimal container with two lifetimes: `singleton` creates an object once and `transient` on every request. `HiddenService` shows a locator and the last line shows a captive dependency. The script `di.py` uses only the standard library (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+from itertools import count
+
+class Clock(ABC):
+    @abstractmethod
+    def now(self) -> str: ...
+class SystemClock(Clock):
+    def now(self): return "2026-01-01"
+class FixedClock(Clock):
+    def __init__(self, v): self.v = v
+    def now(self): return self.v
+
+class Mailer(ABC):
+    @abstractmethod
+    def send(self, to, text): ...
+class FakeMailer(Mailer):
+    def __init__(self): self.sent = []
+    def send(self, to, text): self.sent.append((to, text))
+
+# Constructor injection: dependencies are visible in the signature.
+class OrderService:
+    def __init__(self, clock: Clock, mailer: Mailer):
+        self._clock, self._mailer = clock, mailer
+    def place(self, user):
+        self._mailer.send(user, f"order placed {self._clock.now()}")
+
+mailer = FakeMailer()
+OrderService(FixedClock("2030-05-05"), mailer).place("ann")
+print("test with fakes:", mailer.sent)
+
+# Composition root + a minimal container with lifetimes.
+class Container:
+    def __init__(self): self._reg = {}; self._singletons = {}
+    def singleton(self, key, factory): self._reg[key] = ("singleton", factory)
+    def transient(self, key, factory): self._reg[key] = ("transient", factory)
+    def get(self, key):
+        kind, factory = self._reg[key]
+        if kind == "transient":
+            return factory(self)
+        if key not in self._singletons:
+            self._singletons[key] = factory(self)
+        return self._singletons[key]
+
+ids = count(1)
+class RequestContext:
+    def __init__(self): self.id = next(ids)
+
+c = Container()
+c.singleton(Clock, lambda c: SystemClock())
+c.singleton(Mailer, lambda c: FakeMailer())
+c.transient(OrderService, lambda c: OrderService(c.get(Clock), c.get(Mailer)))
+c.transient(RequestContext, lambda c: RequestContext())
+a, b = c.get(OrderService), c.get(OrderService)
+print("transient differs:", a is not b, "| singleton shared:", c.get(Mailer) is c.get(Mailer))
+a.place("bob")
+print("shared mailer saw:", c.get(Mailer).sent)
+print("request ids:", c.get(RequestContext).id, c.get(RequestContext).id)
+
+# Service locator: the dependency is hidden inside the method.
+LOCATOR = {}
+class HiddenService:
+    def place(self, user):
+        LOCATOR["mailer"].send(user, "hi")
+try:
+    HiddenService().place("eve")
+except KeyError as e:
+    print("locator fails late:", e)
+try:
+    OrderService()
+except TypeError as e:
+    print("constructor fails early:", str(e)[:60])
+
+# Captive dependency: a singleton holding a per-request object.
+c.singleton("report", lambda c: c.get(RequestContext))
+print("captive ids:", c.get("report").id, c.get("report").id)
+```
+
+```text
+test with fakes: [('ann', 'order placed 2030-05-05')]
+transient differs: True | singleton shared: True
+shared mailer saw: [('bob', 'order placed 2026-01-01')]
+request ids: 1 2
+locator fails late: 'mailer'
+constructor fails early: OrderService.__init__() missing 2 required positional argume
+captive ids: 3 3
+```
+
+### Walkthrough
+
+- The test: the service got a fixed clock and a fake mailer so the result is deterministic (`order placed 2030-05-05`) and the letter is checked without a network. This is the gain of DI.
+- The container and the composition root: all registrations are in one place, `OrderService` is transient (`transient differs: True`) and `Mailer` is a singleton (`singleton shared: True`) so a letter sent through the service is seen in the shared mailbox (`shared mailer saw`). Transient `RequestContext` got different numbers (`1 2`).
+- The locator: `HiddenService()` is created without errors and fails only at the moment of the call (`locator fails late: 'mailer'`) while `OrderService()` without arguments is rejected at once (`constructor fails early`). The constructor shows what the class needs; with a locator the dependency is hidden in the method body.
+- The captive dependency: `report` is registered as a singleton and holds a `RequestContext` designed for one request; both calls return the number `3 3`, i.e. a stale context lives for the whole run of the application. The rule: an object must not live longer than its dependencies.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| constructor injection | required dependencies | optional ones: a parameter with a default |
+| a container | a large object graph | a small program: manual assembly in the root |
+| a singleton | an expensive shared object without request state | the object keeps request data |
+| a transient | a light object with its own state | expensive creation |
+| a service locator | almost never (legacy code) | in all new classes: injection |
+
+Comparison: manual assembly in the root is simpler than a container and suits small applications; ready containers (the built-in one in ASP.NET Core, `dependency-injector` and `punq` in Python) add scopes and graph validation. The factory pattern from [module 03](../03-creational-patterns/basics.en.md) is needed when an object is created during work and not at startup.
+
+## Try it yourself
+
+1. Register `Mailer` as `transient` and check `c.get(Mailer).sent` after `place`. What do you see?
+2. Let `A` require `B` and `B` require `A` (both singletons). What happens on `get("A")`?
+3. How can a test check that the letter was sent exactly once?
+
+<details>
+<summary>Answers</summary>
+
+1. An empty list `[]`: the service got one mailer instance and you asked for another. State that must be shared cannot be transient.
+2. `RecursionError`: a dependency cycle cannot be resolved. The way out is to extract the common part into a third class or pass an event instead of a reference.
+3. Pass a `FakeMailer` and check `len(mailer.sent) == 1`: the fake implementation records the calls.
+
+</details>
+
+## Summary
+
+- Dependencies are passed from outside, usually through a constructor.
+- The object graph is assembled in one place — the composition root.
+- A container manages lifetime: singleton and transient; an object must not outlive its dependencies.
+- A service locator hides dependencies and brings the program down late.
+
+**Next:** code can be assembled and substituted; how to know that it is time to change it and improve it safely is in the module [Code smells and refactoring](../08-code-smells-and-refactoring/basics.en.md).
 
 ## Related materials
 

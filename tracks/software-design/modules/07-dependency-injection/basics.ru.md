@@ -8,8 +8,8 @@ slug: 07-dependency-injection
 part: 2
 tags: [dependency-injection,inversion-of-control,ioc-container,composition-root,service-locator,lifetimes]
 versions: "C# 15 (.NET 11, Microsoft.Extensions.DependencyInjection 11.0.0); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Внедрение зависимостей: основы
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Класс, который сам создаёт `SmtpMailer()` и читает `datetime.now()`, невозможно проверить без настоящей почты и настоящих часов, а замена зависимости требует правки класса. Внедрение зависимостей (dependency injection, DI) решает это: зависимости передаются снаружи. Модуль разбирает внедрение через конструктор, корень композиции, контейнер, время жизни служб и локатор служб как антипаттерн; сквозной сценарий на сервисе заказов показывает тест с подменами, простой контейнер и ошибку «захваченной» зависимости. Опирается на принцип инверсии зависимостей из [модуля 01](../01-solid/basics.ru.md) и на порождающие паттерны из [модуля 03](../03-creational-patterns/basics.ru.md): фабрики и Singleton, которые здесь заменяются контейнером и временем жизни.
+
+К концу модуля читатель умеет:
+
+- передать зависимости через конструктор и подменить их в тесте;
+- указать корень композиции, где собирается граф объектов;
+- различать время жизни singleton и transient;
+- распознать локатор служб и объяснить его вред;
+- найти захваченную зависимость.
 
 ## Как проверялся код
 
@@ -414,6 +426,155 @@ constructor: SignupViaConstructor.__init__() missing 1 required positional argum
 - ❌ Зарегистрировать службу с состоянием как singleton без потокобезопасности → ✅ выбрать подходящее время жизни.
 - ❌ Конструктор с семью параметрами → ✅ разделить класс.
 - ❌ Собирать граф в нескольких местах → ✅ один корень композиции.
+
+## Аналогия: сборка компьютера
+
+Материнская плата не выплавляет себе процессор, а принимает любой совместимый в разъём (внедрение через конструктор). Сборщик, который подбирает детали и вставляет их, — корень композиции. Склад деталей, выдающий новую или уже знакомую деталь по запросу, — контейнер. Если плата сама лезет на склад за видеокартой, когда ей понадобится, — это локатор служб: по виду платы не понять, что ей нужно.
+
+```mermaid
+flowchart TD
+    R[composition root] --> C[container]
+    C --> OS[OrderService]
+    C --> CL[Clock: singleton]
+    C --> M[Mailer: singleton]
+    OS --> CL
+    OS --> M
+```
+
+## Сценарий: сервис заказов и контейнер
+
+`OrderService` получает `Clock` и `Mailer` в конструкторе; в тесте вместо них `FixedClock` и `FakeMailer`. Класс `Container` — минимальный контейнер с двумя временами жизни: `singleton` создаёт объект один раз, `transient` — при каждом запросе. `HiddenService` показывает локатор, а последняя строка — захваченную зависимость. Скрипт `di.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+from itertools import count
+
+class Clock(ABC):
+    @abstractmethod
+    def now(self) -> str: ...
+class SystemClock(Clock):
+    def now(self): return "2026-01-01"
+class FixedClock(Clock):
+    def __init__(self, v): self.v = v
+    def now(self): return self.v
+
+class Mailer(ABC):
+    @abstractmethod
+    def send(self, to, text): ...
+class FakeMailer(Mailer):
+    def __init__(self): self.sent = []
+    def send(self, to, text): self.sent.append((to, text))
+
+# Constructor injection: dependencies are visible in the signature.
+class OrderService:
+    def __init__(self, clock: Clock, mailer: Mailer):
+        self._clock, self._mailer = clock, mailer
+    def place(self, user):
+        self._mailer.send(user, f"order placed {self._clock.now()}")
+
+mailer = FakeMailer()
+OrderService(FixedClock("2030-05-05"), mailer).place("ann")
+print("test with fakes:", mailer.sent)
+
+# Composition root + a minimal container with lifetimes.
+class Container:
+    def __init__(self): self._reg = {}; self._singletons = {}
+    def singleton(self, key, factory): self._reg[key] = ("singleton", factory)
+    def transient(self, key, factory): self._reg[key] = ("transient", factory)
+    def get(self, key):
+        kind, factory = self._reg[key]
+        if kind == "transient":
+            return factory(self)
+        if key not in self._singletons:
+            self._singletons[key] = factory(self)
+        return self._singletons[key]
+
+ids = count(1)
+class RequestContext:
+    def __init__(self): self.id = next(ids)
+
+c = Container()
+c.singleton(Clock, lambda c: SystemClock())
+c.singleton(Mailer, lambda c: FakeMailer())
+c.transient(OrderService, lambda c: OrderService(c.get(Clock), c.get(Mailer)))
+c.transient(RequestContext, lambda c: RequestContext())
+a, b = c.get(OrderService), c.get(OrderService)
+print("transient differs:", a is not b, "| singleton shared:", c.get(Mailer) is c.get(Mailer))
+a.place("bob")
+print("shared mailer saw:", c.get(Mailer).sent)
+print("request ids:", c.get(RequestContext).id, c.get(RequestContext).id)
+
+# Service locator: the dependency is hidden inside the method.
+LOCATOR = {}
+class HiddenService:
+    def place(self, user):
+        LOCATOR["mailer"].send(user, "hi")
+try:
+    HiddenService().place("eve")
+except KeyError as e:
+    print("locator fails late:", e)
+try:
+    OrderService()
+except TypeError as e:
+    print("constructor fails early:", str(e)[:60])
+
+# Captive dependency: a singleton holding a per-request object.
+c.singleton("report", lambda c: c.get(RequestContext))
+print("captive ids:", c.get("report").id, c.get("report").id)
+```
+
+```text
+test with fakes: [('ann', 'order placed 2030-05-05')]
+transient differs: True | singleton shared: True
+shared mailer saw: [('bob', 'order placed 2026-01-01')]
+request ids: 1 2
+locator fails late: 'mailer'
+constructor fails early: OrderService.__init__() missing 2 required positional argume
+captive ids: 3 3
+```
+
+### Разбор
+
+- Тест: сервис получил фиксированные часы и поддельную почту, поэтому результат детерминирован (`order placed 2030-05-05`) и письмо проверяется без сети. Это и есть выигрыш от DI.
+- Контейнер и корень композиции: все регистрации стоят в одном месте, `OrderService` — transient (`transient differs: True`), а `Mailer` — singleton (`singleton shared: True`), поэтому письмо, отправленное через сервис, видно в общем почтовом ящике (`shared mailer saw`). Транзиентные `RequestContext` получили разные номера (`1 2`).
+- Локатор: `HiddenService()` создаётся без ошибок и падает только в момент вызова (`locator fails late: 'mailer'`), а `OrderService()` без аргументов отвергается сразу (`constructor fails early`). По конструктору видно, что нужно классу; у локатора зависимость скрыта в теле метода.
+- Захваченная зависимость: `report` зарегистрирован как singleton и держит `RequestContext`, который задуман на один запрос; оба обращения возвращают номер `3 3`, то есть устаревший контекст живёт всё время работы приложения. Правило: объект не должен жить дольше своих зависимостей.
+
+## Когда что использовать
+
+| Подход | Подходит | Не подходит, лучше |
+|---|---|---|
+| внедрение через конструктор | обязательные зависимости | необязательные: параметр со значением по умолчанию |
+| контейнер | большой граф объектов | маленькая программа: ручная сборка в корне |
+| singleton | дорогой общий объект без состояния запроса | объект хранит данные запроса |
+| transient | лёгкий объект со своим состоянием | дорогое создание |
+| локатор служб | почти никогда (унаследованный код) | во всех новых классах: внедрение |
+
+Сравнение: ручная сборка в корне проще контейнера и годится для небольших приложений; готовые контейнеры (встроенный в ASP.NET Core, `dependency-injector` и `punq` в Python) добавляют области видимости и проверку графа. Паттерн «фабрика» из [модуля 03](../03-creational-patterns/basics.ru.md) нужен, когда объект создаётся по ходу работы, а не при старте.
+
+## Попробуйте сами
+
+1. Зарегистрируйте `Mailer` как `transient` и проверьте `c.get(Mailer).sent` после `place`. Что увидите?
+2. Пусть `A` требует `B`, а `B` требует `A` (оба singleton). Что произойдёт при `get("A")`?
+3. Как в тесте проверить, что письмо ушло ровно один раз?
+
+<details>
+<summary>Ответы</summary>
+
+1. Пустой список `[]`: сервис получил один экземпляр почты, а вы запросили другой. Состояние, которое должно быть общим, нельзя делать transient.
+2. `RecursionError`: цикл зависимостей не разрешается. Выход — выделить общую часть в третий класс или передавать событие вместо ссылки.
+3. Передать `FakeMailer` и проверить `len(mailer.sent) == 1`: поддельная реализация записывает вызовы.
+
+</details>
+
+## Итоги
+
+- Зависимости передаются снаружи, обычно через конструктор.
+- Граф объектов собирается в одном месте — корне композиции.
+- Контейнер управляет временем жизни: singleton и transient; объект не должен жить дольше зависимостей.
+- Локатор служб скрывает зависимости и роняет программу поздно.
+
+**Дальше:** код можно собирать и подменять; как узнать, что он пора менять, и безопасно улучшать — в модуле [«Запахи кода и рефакторинг»](../08-code-smells-and-refactoring/basics.ru.md).
 
 ## Связанные материалы
 
