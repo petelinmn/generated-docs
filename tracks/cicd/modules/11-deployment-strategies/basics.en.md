@@ -9,7 +9,7 @@ part: 2
 tags: [cd,deployment-strategies,blue-green,canary,rolling-update,feature-flags,database-migrations,rollback]
 versions: "GitHub Actions, nginx 1.27, Kubernetes Deployment, Argo Rollouts 1.10, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Deployment strategies: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [06 · Secrets and environments](../06-secrets-and-environments/basics.en.md). The examples ran on Docker 29 with the `nginx:1.27-alpine` and `python:3.12-alpine` images; containers are named `learn-*`, the proxy listens on free port 18111. The output is from real runs.
+
+## What this module is about
+
+A built and checked version must be delivered to users so that the service does not stop and a bad release can be cancelled quickly. The way of delivery is called a deployment strategy. The module distinguishes deployment and release and analyzes recreate, rolling update, blue-green, canary and rollback; the through scenario in Python compares them by downtime, the number of simultaneous versions and the reach of an error. It builds on [module 10](../10-releases-and-versioning/basics.en.md) (a version and a release tag) and [module 08](../08-containers-in-ci/basics.en.md) (the image being deployed); how Kubernetes does this is in the [module on Deployments](../../../kubernetes/modules/05-deployments/advanced.en.md).
+
+By the end of the module the reader can:
+
+- tell deployment from release;
+- name the pros and cons of recreate, rolling, blue-green and canary;
+- choose a strategy by requirements for downtime and risk;
+- explain how automatic rollback uses metrics.
 
 ## Deployment and release
 
@@ -187,6 +198,116 @@ About 10% of requests went to 2.0. If errors grow on the canary, a tenth of requ
 - A manual rollback from memory in the middle of an incident.
 - An incompatible DB migration in the same rollout as the code.
 - Sessions and caches in the memory of one environment: after the switch users are logged out.
+
+## An analogy: replacing lamps in a hall
+
+Recreate is to turn off the light in the whole hall and replace all lamps. Rolling is to replace lamps row by row while the hall remains lit. Blue-green is to build a second hall next to it with new lamps and move people in one transition leaving the old one in case of complaints. Canary is to first let ten people into a new row and ask whether it hurts the eyes.
+
+```mermaid
+flowchart LR
+  subgraph rolling
+    R1[v1 v1 v1 v1] --> R2[v2 v2 v1 v1] --> R3[v2 v2 v2 v2]
+  end
+  subgraph canary
+    C1[10% v2] --> C2[25% v2] --> C3[100% v2]
+    C2 -.errors high.-> CB[roll back to v1]
+  end
+```
+
+## A scenario: four strategies in a model
+
+`recreate` shows a window with zero capacity. `rolling` replaces copies in batches and prints the number of old and new copies after each batch. `blue_green` switches the router as a whole and stays on the old environment if a check fails. `canary` raises the share of traffic in steps and rolls back if the error rate of the new version is above a limit. At the end the number of users affected by the error is compared. The script `strategies.py` uses only the standard library (Python 3.13):
+
+```python
+import random
+
+def recreate(replicas):
+    """Stop all, start all: a window with zero capacity."""
+    return [("old stopped", 0), ("new started", replicas)]
+
+def rolling(replicas, batch=2):
+    """Replace copies in batches; capacity never drops to zero."""
+    pods, steps = ["v1"] * replicas, []
+    for i in range(0, replicas, batch):
+        for j in range(i, min(i + batch, replicas)):
+            pods[j] = "v2"
+        steps.append((pods.count("v1"), pods.count("v2")))
+    return steps
+
+def blue_green(live, new_ok):
+    """Switch the router in one step; the old environment stays for instant rollback."""
+    router = "green" if new_ok else live
+    return router
+
+def canary(observed, limit=0.05, steps=(10, 25, 50, 100)):
+    """Raise the share of traffic step by step; abort when the new version exceeds the error limit."""
+    for share, rate in zip(steps, observed):
+        if rate > limit:
+            return f"rolled back at {share}% (error rate {rate:.0%} > {limit:.0%})"
+    return "promoted to 100%"
+
+print("recreate:", recreate(4))
+print("rolling (v1, v2) after each batch:", rolling(6))
+print("blue-green ok :", blue_green("blue", True), "| failed check:", blue_green("blue", False))
+print("canary healthy:", canary([0.01, 0.01, 0.02, 0.01]))
+print("canary broken :", canary([0.01, 0.20, 0.20, 0.20]))
+
+# How many users would see the bad version?
+random.seed(7)
+def users_hit(strategy_share, n=1000):
+    return sum(random.random() < strategy_share for _ in range(n))
+print("users hitting a bug: all-at-once", users_hit(1.0), "| canary 10%", users_hit(0.10))
+```
+
+```text
+recreate: [('old stopped', 0), ('new started', 4)]
+rolling (v1, v2) after each batch: [(4, 2), (2, 4), (0, 6)]
+blue-green ok : green | failed check: blue
+canary healthy: promoted to 100%
+canary broken : rolled back at 25% (error rate 20% > 5%)
+users hitting a bug: all-at-once 1000 | canary 10% 104
+```
+
+### Walkthrough
+
+- Recreate: between stopping the old ones and starting the new ones the capacity is zero (`old stopped`, 0) — this is downtime. Rolling: after each batch both versions work (`(4, 2)`, `(2, 4)` then `(0, 6)`) but capacity does not fall to zero; while the release goes on the code must work next to the old version (compatibility of API and data schema).
+- Blue-green: if the check succeeds the router switches to `green` and on failure stays on `blue` — rollback equals the reverse switch. The price is twice the resources for the time of the release.
+- Canary: the healthy version reached 100% and when errors grew to 20% the rollback happened at the step of 25% (`rolled back at 25%`). For 1000 requests all at once would affect 1000 users and a 10% canary about 100 (`104`): the reach of a bad release is limited.
+
+## When to use what
+
+| Strategy | Suits | Does not suit, better |
+|---|---|---|
+| recreate | downtime is acceptable, versions are incompatible | a service without maintenance windows |
+| rolling update | most services, versions are compatible | an incompatible data schema: blue-green |
+| blue-green | instant rollback is needed, resources exist | expensive infrastructure, a shared storage with migrations |
+| canary | large traffic, metrics and alerts exist | little traffic: conclusions are statistically weak |
+
+Comparison: feature flags separate release from deployment: code is rolled out disabled and is switched on gradually. Automatic rollback by metrics relies on observability ([the Observability track](../../../observability/overview.en.md)). Declarative management of deployment is in [GitOps](../13-gitops/basics.en.md).
+
+## Try it yourself
+
+1. Call `rolling(6, batch=3)`. Which steps result?
+2. Call `canary([0.01, 0.01, 0.01, 0.2])`. At which step will the rollback occur?
+3. Why is backward compatibility needed for a rolling update?
+
+<details>
+<summary>Answers</summary>
+
+1. `[(3, 3), (0, 6)]`: a larger batch speeds up the release but reduces the capacity reserve more.
+2. At the step 100%: errors grew only on the last one and the bad version had already served half of the traffic. The rarer the checks the later the problem is found.
+3. During the release old and new copies work simultaneously with one database and one API; if the new version breaks the data format the old copies will begin to give errors.
+
+</details>
+
+## Summary
+
+- Deployment is installing a version and release is its availability to users; they can be separated.
+- Recreate is simple but with downtime; rolling does not stop the service but two versions work together.
+- Blue-green gives an instant rollback at the cost of doubled resources.
+- Canary limits the reach of an error and relies on metrics for automatic rollback.
+
+**Next:** the question of how to store the description of the desired state of environments and apply it automatically is solved by the next approach — in the module [GitOps](../13-gitops/basics.en.md); first — [GitLab CI/CD](../12-gitlab-ci/basics.en.md) as a second pipeline system.
 
 ## Related materials
 
