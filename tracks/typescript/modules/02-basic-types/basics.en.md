@@ -9,7 +9,7 @@ part: 1
 tags: [typescript,types,primitives,tuple,any,unknown,never,enum,literal-types]
 versions: "TypeScript 7.0.2, Node.js 24.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Basic types: basics
@@ -19,6 +19,18 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 The examples were checked with `tsc --strict` (TypeScript 7.0.2) and run on Node.js 24.15. The environment is assumed to be set up as in [module 01](../01-environment/overview.en.md).
+
+## What this module is about
+
+A type describes which values are allowed in a variable, a field or a parameter. The module introduces the basic set: primitives, arrays, tuples, literal types, `enum`, `unknown`, `never` and type assertions. All of this comes together in one task of the running example: take an order as JSON text from the outside world and turn it into a typed object. From [module 01](../01-environment/basics.en.md) it is known that types are checked by `tsc` and erased before running; the value types of JavaScript are described in the module [Types and values](../../../javascript/modules/02-types-and-values/basics.en.md).
+
+By the end of the module the reader can:
+
+- annotate variables with primitives, arrays and tuples;
+- describe allowed values with literal types and unions;
+- choose between `any`, `unknown` and `never` and explain the difference;
+- parse outside data safely: `unknown` → check → type;
+- understand that the `as` assertion checks nothing.
 
 ## Primitives and annotations
 
@@ -265,6 +277,151 @@ const n = 5 as string;
 ```text
 snippet.ts(1,11): error TS2352: Conversion of type 'number' to type 'string' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
 ```
+
+## An analogy: a form with ready-made options
+
+A type is a field of a form. In the "age" field a number is written, in the "status" field one of the ready-made options is ticked and in the "size" field exactly two numbers: width and height. `unknown` is a sealed envelope: until it is opened and the contents are checked it cannot be put into the field. `any` is a stamp "accepted without checking": convenient, but the form loses its meaning. `as` is a signature "I confirm": the signature exists but the check does not.
+
+```mermaid
+flowchart LR
+    J[JSON text] --> P[JSON.parse]
+    P --> U[unknown]
+    U -->|typeof, isStatus| N[checked values]
+    N --> O[Order]
+    U -.->|as Order: no check| O
+    S[status: new / paid / shipped] --> L[label: switch + never]
+```
+
+## A scenario: accepting an order from JSON
+
+The function `parseOrder` receives text, parses it into `unknown`, checks the fields and returns an `Order`. The status is described by a literal union, the size by a tuple with named positions, `label` handles all statuses and insures itself with the type `never`. The file `shop.ts` passes `tsc --strict` without errors:
+
+```ts
+type Status = "new" | "paid" | "shipped";
+
+interface Order {
+  id: number;
+  status: Status;
+  tags: string[];
+  size: [width: number, height: number];
+  note?: string;
+}
+
+const STATUSES: readonly Status[] = ["new", "paid", "shipped"];
+
+function isStatus(value: unknown): value is Status {
+  return typeof value === "string" && (STATUSES as readonly string[]).includes(value);
+}
+
+function parseOrder(json: string): Order {
+  const raw: unknown = JSON.parse(json);
+  if (typeof raw !== "object" || raw === null) throw new Error("order must be an object");
+  const o = raw as Record<string, unknown>;
+  if (typeof o.id !== "number") throw new Error("id must be a number");
+  if (!isStatus(o.status)) throw new Error(`bad status: ${String(o.status)}`);
+  const tags = Array.isArray(o.tags) ? o.tags.map(String) : [];
+  return { id: o.id, status: o.status, tags, size: [10, 20] };
+}
+
+function label(status: Status): string {
+  switch (status) {
+    case "new": return "waiting for payment";
+    case "paid": return "packing";
+    case "shipped": return "on the way";
+    default: {
+      const unreachable: never = status;
+      return unreachable;
+    }
+  }
+}
+
+const inputs = [
+  '{"id":1,"status":"paid","tags":["gift",7]}',
+  '{"id":"2","status":"paid"}',
+  '{"id":3,"status":"lost"}',
+];
+for (const text of inputs) {
+  try {
+    const order = parseOrder(text);
+    console.log(order.id, label(order.status), order.tags, order.size);
+  } catch (e) {
+    console.log("rejected:", (e as Error).message);
+  }
+}
+```
+
+```text
+1 packing [ 'gift', '7' ] [ 10, 20 ]
+rejected: id must be a number
+rejected: bad status: lost
+```
+
+### Walkthrough
+
+- `JSON.parse` returns `any`, so the result is put into `unknown` right away: it can be used further only after a check. `typeof raw !== "object" || raw === null` rejects numbers and `null` (in JavaScript `typeof null` is `"object"`). Only after that is the value cast to `Record<string, unknown>`: this is an acceptable assertion because the shape has already been checked.
+- `isStatus` is a predicate function with the result type `value is Status`: if it returned `true` the compiler treats `o.status` as a `Status` value. Thanks to this the `status` field was accepted in `return` without `as`. The second output line `rejected: id must be a number` — the order with `"id":"2"` was rejected, the third — the status `lost` is not in the union.
+- The first output line shows the limits of checking: the element `7` of `tags` became the string `'7'` thanks to `map(String)` and `size` is always `[10, 20]` — the tuple `[width: number, height: number]` sets the shape but not the source of values.
+- In `label` the `default` branch assigns `status` to a variable of type `never`: by that point all three literals are handled and the compiler sees that no values remain. If a fourth variant is added to `Status` and no branch is written, `tsc` reports `Type '"shipped"' is not assignable to type 'never'` (this is the error when a branch is removed) — a forgotten case is found at compile time and not in production.
+
+## Type inference and when to write annotations
+
+The compiler infers a type from the value: `const inferred = 42` gets the literal type `42` for `const` and `number` for `let`. An explicit annotation is needed where inference is impossible or imprecise: function parameters, empty arrays (`const xs: string[] = []`), results that must be narrower than the value. A typical rule: annotate boundaries (parameters and return values of public functions) and leave local variables to inference. The code stays readable and changing the implementation does not require editing dozens of annotations.
+
+## One source for the list of values and the type
+
+In the scenario the list of statuses is written twice: in the type `Status` and in the array `STATUSES`. The duplication can be removed with the `as const` assertion: it fixes the literals and makes the array read-only.
+
+```ts
+const DIRS = ["up", "down"] as const;
+type Dir = (typeof DIRS)[number];   // "up" | "down"
+const d: Dir = "left";
+```
+
+```text
+t4.ts(3,7): error TS2322: Type '"left"' is not assignable to type '"down" | "up"'.
+```
+
+`typeof DIRS` takes the type of the value, `[number]` the element type. Now adding a value to the array widens the type automatically and the check in `isStatus` cannot diverge from the type. Here `as const` is not a false assertion like `as { id: number }`: it narrows the type to what the compiler already knows about the literal.
+
+## When to use what
+
+| Type | Meaning | When to take |
+|---|---|---|
+| `string`, `number`, `boolean`, `bigint` | primitives | ordinary values |
+| `T[]`, `readonly T[]` | a list of same-type elements | collections |
+| `[A, B]` | a tuple: length and types of positions | a key–value pair, coordinates |
+| `"a" \| "b"` | a literal union | a limited set of values |
+| `enum` | named constants that remain in the code | reverse lookup or compatibility is needed |
+| `unknown` | a value of unknown type | outside data before checking |
+| `any` | switching checking off | almost never; migrating old code |
+| `never` | there are no values | exhaustive checks, error functions |
+
+Comparison: a literal union is erased completely and creates no code, while an `enum` turns into a run-time object, so a union is more often taken in new code. The analogue of `unknown` in C# is `object` with an `is` check, in Python `object` and `isinstance` ([Python: types](../../../python/modules/01-environment/basics.en.md)). For parsing outside data with whole schemas validation libraries will be useful later (the module [Errors and validation](../13-errors-and-validation/basics.en.md)).
+
+## Try it yourself
+
+1. Remove the line `case "shipped": ...` from `label`. What error does `tsc` give?
+2. Replace the id check with `const o = JSON.parse('{"id":"2"}') as { id: number }; console.log(o.id + 1);`. What does `tsc` say and what does the program print?
+3. Declare `const size: [number, number] = [10, 20]; size.push(30);`. Will the compiler stop this?
+
+<details>
+<summary>Answers</summary>
+
+1. `error TS2322: Type '"shipped"' is not assignable to type 'never'` on the line with `const unreachable: never = status`: the status `shipped` remained unhandled.
+2. `tsc` is silent (exit code 0) and the program prints `21`: `"2" + 1` is string concatenation. The `as` assertion lied to the compiler and the type `number` does not match the value.
+3. No: `tsc` is silent and the console shows `[ 10, 20, 30 ] 3`. A tuple protects assignment and indexes but `push` is allowed; to forbid it `readonly [number, number]` is needed.
+
+</details>
+
+## Summary
+
+- Primitives, arrays and tuples annotate variables; the type is often inferred.
+- Literal unions restrict the set of values and give an exhaustiveness check through `never`.
+- `unknown` obliges checking a value before use; `any` switches checking off.
+- A predicate function `value is T` links a run-time check with the type.
+- `as` is a promise and not a check: the error will show at run time.
+
+**Next:** in the scenario the `Order` object is described by an interface but the details — optional fields, `readonly`, extension, the difference between `interface` and `type` — the module did not touch. They are in the module [Objects and interfaces](../03-objects-and-interfaces/basics.en.md).
 
 ## Related materials
 
