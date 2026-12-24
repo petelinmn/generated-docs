@@ -9,7 +9,7 @@ part: 3
 tags: [cron, systemd-timers, at, scheduling]
 versions: "Ubuntu 26.04, systemd"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-24
 ---
 
 # Scheduling tasks: basics
@@ -19,6 +19,17 @@ updated: 2026-12-07
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 The output was obtained in an Ubuntu 26.04 container with systemd running. Run such examples in a disposable environment.
+
+## What this module is about
+
+Backups, log rotation, reports and cleanup must run by themselves, on a schedule, without a person. The module shows the classic scheduler cron, the one-off `at` and the place of systemd timers. It builds on [systemd services](../11-systemd/basics.en.md) and [Bash scripts](../09-bash-scripting/basics.en.md): a scheduler launches what already knows how to work without a person.
+
+By the end of the module the reader can:
+
+- write a schedule in five fields and install it through `crontab`;
+- explain why a task that works in a terminal does not work in cron;
+- protect a task from overlapping runs through `flock`;
+- choose between cron, `at` and a systemd timer.
 
 ## The schedule format
 
@@ -102,6 +113,112 @@ written
 ```
 
 The job runs once and disappears from the queue (`atq`); `atrm` removes a pending one.
+
+## An analogy: an alarm clock and a duty officer
+
+Cron is an alarm clock that wakes a duty officer at the right minute and hands them a slip with a command. The officer wakes in an empty room: they have no access to your desk, your settings or your shell, only a minimal set of things. So a command that works in your terminal as usual may not be found by the officer. The alarm clock does not check whether the officer finished the previous task: if it dragged on, it wakes the next one. A systemd timer is a smarter alarm clock that knows about services, the journal and dependencies.
+
+```mermaid
+flowchart LR
+    C["cron (every minute)"] --> E["minimal environment: PATH=/usr/bin:/bin"]
+    E --> J["/bin/sh -c command"]
+    J --> L["log or mail"]
+```
+
+## A scenario: a report that works in a terminal and is silent in cron
+
+The script `shop-report` lies in `/usr/local/bin` and prints `report done` in a terminal. It is scheduled in two ways: by its short name and by its full path. The `PATH` that cron sees is also checked, along with two variants of a long task that works for 90 seconds but starts every minute: unprotected and under `flock -n`. The scenario runs in an Ubuntu 26.04 container with the `cron` package installed (`apt-get install -y cron`), takes two minutes and does not need systemd:
+
+```bash
+printf '#!/bin/sh\necho "report done"\n' > /usr/local/bin/shop-report; chmod +x /usr/local/bin/shop-report
+printf '#!/bin/sh\necho "start $(date +%%S)" >> /lab/$1.log\nsleep 90\n' > /usr/local/bin/slow-job; chmod +x /usr/local/bin/slow-job
+echo "=== interactive"; shop-report
+cat > jobs.cron <<'JOBS'
+* * * * * shop-report >> /lab/bare.log 2>&1
+* * * * * /usr/local/bin/shop-report >> /lab/full.log 2>&1
+* * * * * echo $PATH >> /lab/path.log
+* * * * * /usr/local/bin/slow-job plain
+* * * * * flock -n /lab/slow.lock /usr/local/bin/slow-job locked
+JOBS
+crontab jobs.cron; crontab -l | wc -l
+cron
+echo "=== wait"; sleep 125
+for f in bare full path; do echo "--- $f.log"; cat /lab/$f.log | sort -u; done
+for f in plain locked; do echo "--- $f.log: $(wc -l < /lab/$f.log) starts"; done
+```
+
+```text
+=== interactive
+report done
+5
+=== wait
+--- bare.log
+/bin/sh: 1: shop-report: not found
+--- full.log
+report done
+--- path.log
+/usr/bin:/bin
+--- plain.log: 2 starts
+--- locked.log: 1 starts
+```
+
+### Walkthrough
+
+- In a terminal `shop-report` works because the shell's `PATH` contains `/usr/local/bin`. The line `crontab -l | wc -l` shows `5`: all five jobs were installed by one command `crontab jobs.cron`, and the `cron` daemon picks up the table itself.
+- `bare.log` contains `/bin/sh: 1: shop-report: not found`. Cron runs the command through `/bin/sh -c` with a minimal `PATH`: `path.log` shows `/usr/bin:/bin`, and `/usr/local/bin` is not there. Without `2>&1` this error would not reach the file but go to local mail that nobody usually reads. Hence the practical rule: write full paths in cron (`full.log` contains `report done`) or set `PATH=...` in the first line of the table.
+- The long task `slow-job` works for 90 seconds but starts every minute. Without protection `plain.log` got 2 starts in two minutes: the second began while the first was still working, that is the copies overlapped. Under `flock -n /lab/slow.lock` there is one start in `locked.log`: the second could not take the lock and exited at once. For backups that write the same file, overlap is dangerous.
+- The schedule is checked at installation: a mistake in one field rejects the whole table, so a working table is not broken halfway.
+
+## The schedule: fields, lists and steps
+
+Each of the five fields accepts several notations. An asterisk means "any value", a comma lists values (`0,30` — at minutes 0 and 30), a hyphen sets a range (`9-17`), and `/` sets a step (`*/15` — every 15 units, `10-50/10` — 10, 20, 30, 40, 50). Months and weekdays can be written as names (`mon-fri`). The most common mistake when reading a schedule is mixing the field order: minute first, then hour. The entry `0 30 * * *` means "at hour 30" and is rejected, while the intended `30 0 * * *` runs the task at 00:30.
+
+By default cron sends a job's output to the table owner's local mail. On servers without a mail system it vanishes, so output is redirected to a file (`>> /var/log/shop-report.log 2>&1`) or to the journal through `logger`. The time zone is the system one: a zone change or a clock shift moves the runs, and a job at 02:30 on the night of the shift may be skipped or run twice. For critical tasks the schedule is set in UTC.
+
+Permissions matter too. A user table runs on behalf of its owner, and access to `crontab` can be allowed or denied with the files `/etc/cron.allow` and `/etc/cron.deny`. A script in `cron.daily` must be executable and named without a dot, otherwise `run-parts` skips it ([advanced theory](advanced.en.md)).
+
+## How to check that a job really runs
+
+An installed table does not guarantee that the job ran. The first check is the journal: on systemd systems cron runs are visible in `journalctl -u cron` (the service is called `cron` on Debian and Ubuntu and `crond` on Red Hat), and there is a `CMD (...)` line for every run. The second is the job's own trace: a line with the time in a log, a marker file, an exit code. For critical jobs it is convenient to write a success marker at the end and watch that it does not go stale. The third is a trial run by hand the same way cron does it: `env -i PATH=/usr/bin:/bin /bin/sh -c 'shop-report'` reproduces the cron environment and shows `not found` at once. This finds the problem in seconds, without waiting for the next minute.
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| a periodic user job | `crontab -e` | simple, available everywhere |
+| a system job on behalf of a user | `/etc/cron.d/*` | there is a user field |
+| hourly, daily, weekly without exact time | `/etc/cron.daily` etc. | just a script |
+| a one-off job for later | `at` | runs once |
+| a journal, dependencies, resource limits are needed | a systemd timer | ([advanced theory](advanced.en.md#systemd-timers)) |
+| a laptop that is sometimes off | anacron or `Persistent=true` in a timer | catches up missed runs |
+| a task may drag on | `flock -n` | no overlap |
+
+Comparison: cron is simple and available everywhere but keeps no journal, knows no dependencies and does not catch up missed runs. systemd timers give all of that but need two files (a service and a timer). In Kubernetes the same role is played by a [CronJob](../../../kubernetes/modules/12-workloads/basics.en.md), in Windows by Task Scheduler, in CI by `schedule` in a [workflow](../../../cicd/overview.en.md).
+
+## Try it yourself
+
+1. What does `0 9-17 * * 1-5` mean and what happens if the day of month `1` is added to the line?
+2. How to fix the job `shop-report >> log 2>&1` so that it works in cron?
+3. How does `flock -n` differ from `flock` without `-n`?
+
+<details>
+<summary>Answers</summary>
+
+1. Every hour from 9 to 17 on weekdays, at the start of the hour. If both day of month and day of week are set, the job fires when either matches, that is both on the 1st and on weekdays.
+2. Give the full path `/usr/local/bin/shop-report` or add `PATH=/usr/local/bin:/usr/bin:/bin` as the first line of the table: cron sees only `/usr/bin:/bin`.
+3. `flock -n` exits at once if the lock is taken, while without `-n` it waits for the lock to be released, and the runs line up in a queue.
+
+</details>
+
+## Summary
+
+- A cron schedule has five fields: minute, hour, day of month, month, day of week.
+- Cron runs commands in a minimal environment (`PATH=/usr/bin:/bin`), so jobs use full paths and redirect output (`>> log 2>&1`).
+- Cron does not protect against overlapping runs: long jobs are wrapped in `flock -n`.
+- `at` runs a job once, system jobs lie in `/etc/cron.d` and `/etc/cron.daily`.
+- When a journal, dependencies and catching up missed runs are needed, systemd timers are taken.
+
+**Next:** jobs work, but sometimes the system slows down. [Module 15](../15-performance-troubleshooting/basics.en.md) teaches finding the bottleneck: processor, memory or disk.
 
 ## Related materials
 
