@@ -9,7 +9,7 @@ part: 2
 tags: [rxjs, operators, combination, forkjoin]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 05 · Combining streams: basics
@@ -18,7 +18,26 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Merging, sequencing and combining the latest values.
+## What this module is about
+
+A single stream rarely solves a task: a page is assembled from several requests and a result depends on several filters. The [operators](../03-basic-operators/basics.en.md) and [time](../04-time-operators/basics.en.md) from earlier modules worked with one stream. By the end of the module the reader can:
+
+- combine streams into one (`merge`) or line them up one after another (`concat`);
+- combine latest values (`combineLatest`, `withLatestFrom`), pairs by order (`zip`) and the result of parallel requests (`forkJoin`);
+- pick the fastest source (`race`).
+
+## The model: merging rivers and assembling an order
+
+Combination operators differ in **when** the result is emitted. `merge` is merging rivers: values go as they arrive. `concat` is a queue: the second stream starts after the first completes. `combineLatest` is a scoreboard: it shows the latest values of each source and updates on any change. `zip` is a zipper: the n-th value with the n-th. `forkJoin` is assembling an order: it waits until all sources complete and emits the result once. `withLatestFrom` is a main stream peeking at the latest value of a side one. `race` is a race: the first wins and the others are cancelled.
+
+```mermaid
+flowchart TD
+  A[merge: as values arrive] --> R[result]
+  B[concat: one after another] --> R
+  C[combineLatest: latest of each] --> R
+  D[forkJoin: last of each at the end] --> R
+  E[race: the first wins] --> R
+```
 
 ## How to read the examples
 
@@ -203,6 +222,92 @@ scheduler.run(() => {
 ```
 
 `race` picks the stream that notifies first and unsubscribes from the rest.
+
+## A scenario: a shop page
+
+A page is assembled from several independent sources: profile, cart and offers data load in parallel; the product list depends on two filters; the answer is taken from the cache or the network, whichever is faster. The time is virtual.
+
+```ts
+import { combineLatest, forkJoin, map, merge, of, race, delay, timer } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
+
+const scheduler = new TestScheduler(() => {});
+const now = () => String(scheduler.now()).padStart(4);
+const at = <T>(ms: number, value: T) => timer(ms).pipe(map(() => value));
+
+scheduler.run(() => {
+  // 1. forkJoin: load the page data in parallel, render when ALL parts are ready
+  forkJoin({
+    user: of('Ann').pipe(delay(120)),
+    cart: of(3).pipe(delay(200)),
+    offers: of('spring sale').pipe(delay(80)),
+  }).subscribe((page) => console.log(now(), 'page ready ->', JSON.stringify(page)));
+
+  // 2. combineLatest: a product list depends on two filters; recompute on any change
+  const category$ = merge(at(0, 'books'), at(500, 'music'));
+  const sort$ = merge(at(100, 'price'), at(300, 'rating'));
+  combineLatest([category$, sort$]).subscribe(([c, s]) =>
+    console.log(now(), 'query ->', `${c} sorted by ${s}`));
+
+  // 3. race: take the answer of whoever is faster, the cache or the network
+  const cache$ = at(30, 'from cache');
+  const network$ = at(250, 'from network');
+  race(network$, cache$).subscribe((v) => console.log(now(), 'data ->', v));
+});
+```
+
+```text
+  30 data -> from cache
+ 100 query -> books sorted by price
+ 200 page ready -> {"user":"Ann","cart":3,"offers":"spring sale"}
+ 300 query -> books sorted by rating
+ 500 query -> music sorted by rating
+```
+
+### Walkthrough
+
+- `forkJoin` waits for all sources to complete and emits an object with the last value of each: the page is ready at 200 ms when the slowest part (the cart) arrived. Like `Promise.all` it ends with an error if any source fails.
+- `combineLatest` emits nothing until each source has sent at least one value (the first query is at 100 after `price`) and then emits a new combination on every value of any source: `rating` at 300 and `music` at 500 gave new queries.
+- `race` subscribes to both streams and the cache answered first (30 ms): the rest are unsubscribed and the network answer never arrives.
+- `merge` in the example combines two streams into one to set up the schedule of values "`books` at 0, `music` at 500".
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| values of several events in one handler | `merge` | separate subscriptions |
+| strictly in turn (steps in order) | `concat` | `merge` |
+| a result depends on several changing values (filters, a form) | `combineLatest` | `zip` |
+| several requests, all must be awaited | `forkJoin` | `combineLatest` (emits intermediate ones) |
+| the main stream with the latest value of another | `withLatestFrom` | `combineLatest` (also triggers from the second) |
+| the fastest of sources (cache or network, mirrors) | `race` | `forkJoin` |
+
+Comparison with analogues: `forkJoin` is the analogue of `Promise.all` ([asynchronous JavaScript](../../../javascript/modules/12-promises-and-async-await/basics.en.md)) and `race` of `Promise.race`; `combineLatest` and `merge` have no `Promise` analogues because they work with many values. For single requests `Promise.all` is simpler; streams are needed when values arrive over time. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What does `combineLatest` emit if `sort$` never sends a value?
+2. Why does `forkJoin` not suit an endless stream?
+3. What does `zip` give if one stream emitted three values and the other two?
+
+<details>
+<summary>Answers</summary>
+
+1. Nothing: `combineLatest` waits for at least one value from each source.
+2. `forkJoin` emits the result only when all sources complete; an endless one never completes and there will be no result.
+3. Two pairs: the extra value of the first stream stays without a pair and the stream completes together with the shorter one.
+
+</details>
+
+## Summary
+
+- `merge` passes values as they arrive and `concat` subscribes to the next stream after the previous completes.
+- `combineLatest` emits a combination of the latest values on every new one but only once all have values.
+- `forkJoin` emits the last value of each stream once after all complete (like `Promise.all`).
+- `zip` links values by order and `withLatestFrom` adds the latest value of a side stream to the main one.
+- `race` keeps the fastest source and unsubscribes from the others.
+
+**Next:** how to start a new stream for each value (a request per input) and what to do about request races — in [module 06](../06-higher-order-mapping/basics.en.md).
 
 ## Related materials
 
