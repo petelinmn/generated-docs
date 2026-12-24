@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,releases,semver,conventional-commits,changelog,release-please,trusted-publishing]
 versions: "GitHub Actions, SemVer 2.0.0, Conventional Commits 1.0.0, release-please-action@v5, gh CLI, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Releases and versioning: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [02 · Git for CI/CD](../02-git-workflows/basics.en.md) and [04 · Build and test in CI](../04-build-and-test/basics.en.md). The workflows were checked with actionlint 1.7.12 and run locally with act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). The output shows act log lines (`[Workflow/job] | …`): on GitHub the log looks different, but the same steps run. Long paths are shortened to `…`. The example is a Python package `learn-calc` with tag `v1.4.2`.
+
+## What this module is about
+
+A release is not just "pushing code": it must have a number from which a user understands whether it is safe to update and a description of changes. The module explains semantic versioning (SemVer), tags and a GitHub Release, a release workflow by a tag, Conventional Commits and a changelog; the through scenario in Python picks the next version by commit messages, sorts versions with prereleases and builds a changelog. It builds on [module 02](../02-git-workflows/basics.en.md) (tags), [module 08](../08-containers-in-ci/basics.en.md) (image tags by version) and [module 09](../09-quality-gates/basics.en.md) (only what passed the checks is released).
+
+By the end of the module the reader can:
+
+- choose MAJOR, MINOR or PATCH by the nature of changes;
+- write commit messages in the Conventional Commits format;
+- order versions with prerelease labels (`-rc.1`);
+- explain how a tag starts a release.
 
 ## Why releases
 
@@ -258,6 +269,132 @@ If the team does not write Conventional Commits, there is a second path — GitH
 - `contents: write` for the whole workflow instead of one job.
 - Rewriting a tag after publication: users and caches already have the old content.
 - `chore: …` for a change that breaks the API: the tool publishes a PATCH instead of a MAJOR.
+
+## An analogy: version numbers in a device manual
+
+A number like 2.7.1 is like an edition number of rules: a typo fix (PATCH) does not require rereading the rules, new allowed moves (MINOR) complement them and a change of basic principles (MAJOR) requires relearning. The label "draft" or "candidate" (`-rc.1`) warns that the edition is not final and stands before the final one.
+
+```mermaid
+flowchart LR
+  C[commits since last tag] --> K{highest kind}
+  K -->|breaking| MA[MAJOR + 1]
+  K -->|feat| MI[MINOR + 1]
+  K -->|fix| PA[PATCH + 1]
+  K -->|docs, chore| N[no release]
+  MA --> T[tag vX.Y.Z]
+  MI --> T
+  PA --> T
+  T --> R[release workflow]
+```
+
+## A scenario: the next version and a changelog
+
+`bump` picks the next version by commit messages: a compatibility break (`!` or `BREAKING CHANGE`) gives MAJOR, `feat` gives MINOR, `fix` gives PATCH and documentation and service changes do not require a release. `sort_key` orders versions by SemVer rules including prereleases. `changelog` groups changes. The script `release.py` uses only the standard library (Python 3.13):
+
+```python
+import re
+
+def parse(v):
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?", v)
+    major, minor, patch, pre = m.groups()
+    return int(major), int(minor), int(patch), pre
+
+def bump(version, commits):
+    """Pick the next version from Conventional Commits: breaking > feat > fix."""
+    major, minor, patch, _ = parse(version)
+    kinds = set()
+    for c in commits:
+        head = c.split(":")[0]
+        if head.endswith("!") or "BREAKING CHANGE" in c:
+            kinds.add("major")
+        elif head.startswith("feat"):
+            kinds.add("minor")
+        elif head.startswith("fix"):
+            kinds.add("patch")
+    if "major" in kinds: return f"{major + 1}.0.0"
+    if "minor" in kinds: return f"{major}.{minor + 1}.0"
+    if "patch" in kinds: return f"{major}.{minor}.{patch + 1}"
+    return version                      # docs/chore only: no release
+
+def sort_key(v):
+    major, minor, patch, pre = parse(v)
+    # a prerelease sorts BEFORE the release it precedes; compare identifiers one by one
+    pre_key = (1,) if pre is None else (0, *[(0, int(p), "") if p.isdigit() else (1, 0, p) for p in pre.split(".")])
+    return (major, minor, patch, pre_key)
+
+def changelog(version, commits):
+    groups = {"feat": "Features", "fix": "Fixes"}
+    lines = [f"## {version}"]
+    for kind, title in groups.items():
+        items = [c.split(": ", 1)[1] for c in commits if c.split(":")[0].rstrip("!").startswith(kind)]
+        if items:
+            lines += [f"### {title}"] + [f"- {i}" for i in items]
+    return "\n".join(lines)
+
+print(bump("1.4.2", ["fix: rounding", "docs: typo"]))
+print(bump("1.4.2", ["fix: rounding", "feat: coupons"]))
+print(bump("1.4.2", ["feat!: new totals API", "feat: coupons"]))
+print(bump("1.4.2", ["docs: readme", "chore: bump ci"]))
+order = ["1.10.0", "1.2.0", "1.2.0-rc.1", "1.2.0-beta.2", "1.2.0-beta.11", "1.9.9"]
+print(sorted(order, key=sort_key))
+print("as text:", sorted(order))
+print(changelog("1.5.0", ["feat: coupons", "fix: rounding", "docs: readme"]))
+```
+
+```text
+1.4.3
+1.5.0
+2.0.0
+1.4.2
+['1.2.0-beta.2', '1.2.0-beta.11', '1.2.0-rc.1', '1.2.0', '1.9.9', '1.10.0']
+as text: ['1.10.0', '1.2.0', '1.2.0-beta.11', '1.2.0-beta.2', '1.2.0-rc.1', '1.9.9']
+## 1.5.0
+### Features
+- coupons
+### Fixes
+- rounding
+```
+
+### Walkthrough
+
+- Versions: a fix gives `1.4.3`, adding a feature gives `1.5.0`, an incompatible change gives `2.0.0` (the highest part wins) and only documentation and `chore` leave `1.4.2` and there is nothing to release. When a higher number rises lower ones are reset.
+- Sorting: as strings `1.10.0` would come before `1.2.0` and prereleases after the final one. By the SemVer rules numbers are compared as numbers (`1.2.0` < `1.9.9` < `1.10.0`), `beta.2` < `beta.11` < `rc.1` and all of them are before `1.2.0`.
+- The changelog is built from the same messages: `docs` did not get into the list because it does not affect the user. The Conventional Commits format makes history machine-readable and a release can be automated.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| SemVer | libraries and APIs that have consumers | an application with a release date: CalVer (`2026.12`) |
+| Conventional Commits | automatic versions and a changelog | a team is not ready to follow the format: a manual changelog |
+| a release by a tag | a clear release point and repeat by the tag | continuous deployment of every build |
+| prerelease labels (`-rc.1`) | checking a candidate by users | an internal service with one consumer |
+
+Comparison: SemVer promises compatibility within MAJOR but the decision about what is incompatible is made by a person. Calendar versioning (CalVer) is convenient for applications where the date matters. What and when to roll out to environments is in [deployment strategies](../11-deployment-strategies/basics.en.md).
+
+## Try it yourself
+
+1. Call `bump("1.4.2", ["fix!: drop old field"])`. Which version results?
+2. What does `bump("0.9.0", ["feat: a"])` give and why are `0.x` versions special?
+3. Why is `sorted(["1.10.0", "1.2.0"])` as strings wrong?
+
+<details>
+<summary>Answers</summary>
+
+1. `2.0.0`: an exclamation mark after the type means an incompatible change no matter that the type is `fix`.
+2. `0.10.0`. Formally before `1.0.0` the API is considered unstable and any change may break compatibility so many projects do not follow the scheme strictly.
+3. Strings are compared character by character: `"1.1"` is less than `"1.2"` and `1.10.0` ends up before `1.2.0`. Versions are parsed into numbers.
+
+</details>
+
+## Summary
+
+- SemVer: MAJOR is incompatible, MINOR is a new feature, PATCH is a fix.
+- Conventional Commits make the type of change readable for a machine and allow choosing the version automatically.
+- Versions are compared by numbers and prerelease labels go before the final release.
+- A tag starts the release workflow that builds artifacts and creates a GitHub Release.
+
+**Next:** the version is ready; how to safely deliver it to users without stopping the service is in the module [Deployment strategies](../11-deployment-strategies/basics.en.md).
 
 ## Related materials
 

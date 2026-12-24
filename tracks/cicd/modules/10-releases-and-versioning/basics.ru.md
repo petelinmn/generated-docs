@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,releases,semver,conventional-commits,changelog,release-please,trusted-publishing]
 versions: "GitHub Actions, SemVer 2.0.0, Conventional Commits 1.0.0, release-please-action@v5, gh CLI, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Релизы и версии: базовая теория
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Опирается на [02 · Git для CI/CD](../02-git-workflows/basics.ru.md) и [04 · Сборка и тесты в CI](../04-build-and-test/basics.ru.md). Workflow проверены actionlint 1.7.12 и запущены локально через act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). В выводе — строки лога act (`[Workflow/job] | …`): на GitHub лог оформлен иначе, но шаги выполняются те же. Длинные пути сокращены до `…`. Пример — Python-пакет `learn-calc` с тегом `v1.4.2`.
+
+## О чём этот модуль
+
+Выпуск — это не просто «залить код»: у него должен быть номер, по которому пользователь понимает, безопасно ли обновляться, и описание изменений. Модуль объясняет семантическое версионирование (SemVer), теги и GitHub Release, workflow выпуска по тегу, Conventional Commits и журнал изменений (changelog); сквозной сценарий на Python выбирает следующую версию по сообщениям коммитов, сортирует версии с предварительными выпусками и собирает changelog. Опирается на [модуль 02](../02-git-workflows/basics.ru.md) (теги), [модуль 08](../08-containers-in-ci/basics.ru.md) (теги образов по версии) и [модуль 09](../09-quality-gates/basics.ru.md) (выпускается только то, что прошло проверки).
+
+К концу модуля читатель умеет:
+
+- выбрать MAJOR, MINOR или PATCH по характеру изменений;
+- писать сообщения коммитов в формате Conventional Commits;
+- упорядочивать версии с предварительными метками (`-rc.1`);
+- объяснить, как тег запускает выпуск.
 
 ## Зачем релизы
 
@@ -258,6 +269,132 @@ $ python scripts/changelog.py 1.5.0
 - Права `contents: write` на весь workflow, а не на один job.
 - Перезапись тега после публикации: у пользователей и в кэшах уже старое содержимое.
 - `chore: …` для изменения, которое ломает API: инструмент выпустит PATCH вместо MAJOR.
+
+## Аналогия: номера версий в инструкции к прибору
+
+Номер вида 2.7.1 подобен номеру редакции правил: поправка опечатки (PATCH) не требует перечитывать правила, новые разрешённые приёмы (MINOR) их дополняют, а изменение основных принципов (MAJOR) требует переучиться. Метка «проект» или «кандидат» (`-rc.1`) предупреждает, что редакция ещё не окончательна и стоит раньше итоговой.
+
+```mermaid
+flowchart LR
+  C[commits since last tag] --> K{highest kind}
+  K -->|breaking| MA[MAJOR + 1]
+  K -->|feat| MI[MINOR + 1]
+  K -->|fix| PA[PATCH + 1]
+  K -->|docs, chore| N[no release]
+  MA --> T[tag vX.Y.Z]
+  MI --> T
+  PA --> T
+  T --> R[release workflow]
+```
+
+## Сценарий: следующая версия и changelog
+
+`bump` выбирает следующую версию по сообщениям коммитов: нарушение совместимости (`!` или `BREAKING CHANGE`) даёт MAJOR, `feat` — MINOR, `fix` — PATCH, а документация и служебные изменения выпуска не требуют. `sort_key` упорядочивает версии по правилам SemVer, включая предварительные выпуски. `changelog` группирует изменения. Скрипт `release.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import re
+
+def parse(v):
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?", v)
+    major, minor, patch, pre = m.groups()
+    return int(major), int(minor), int(patch), pre
+
+def bump(version, commits):
+    """Pick the next version from Conventional Commits: breaking > feat > fix."""
+    major, minor, patch, _ = parse(version)
+    kinds = set()
+    for c in commits:
+        head = c.split(":")[0]
+        if head.endswith("!") or "BREAKING CHANGE" in c:
+            kinds.add("major")
+        elif head.startswith("feat"):
+            kinds.add("minor")
+        elif head.startswith("fix"):
+            kinds.add("patch")
+    if "major" in kinds: return f"{major + 1}.0.0"
+    if "minor" in kinds: return f"{major}.{minor + 1}.0"
+    if "patch" in kinds: return f"{major}.{minor}.{patch + 1}"
+    return version                      # docs/chore only: no release
+
+def sort_key(v):
+    major, minor, patch, pre = parse(v)
+    # a prerelease sorts BEFORE the release it precedes; compare identifiers one by one
+    pre_key = (1,) if pre is None else (0, *[(0, int(p), "") if p.isdigit() else (1, 0, p) for p in pre.split(".")])
+    return (major, minor, patch, pre_key)
+
+def changelog(version, commits):
+    groups = {"feat": "Features", "fix": "Fixes"}
+    lines = [f"## {version}"]
+    for kind, title in groups.items():
+        items = [c.split(": ", 1)[1] for c in commits if c.split(":")[0].rstrip("!").startswith(kind)]
+        if items:
+            lines += [f"### {title}"] + [f"- {i}" for i in items]
+    return "\n".join(lines)
+
+print(bump("1.4.2", ["fix: rounding", "docs: typo"]))
+print(bump("1.4.2", ["fix: rounding", "feat: coupons"]))
+print(bump("1.4.2", ["feat!: new totals API", "feat: coupons"]))
+print(bump("1.4.2", ["docs: readme", "chore: bump ci"]))
+order = ["1.10.0", "1.2.0", "1.2.0-rc.1", "1.2.0-beta.2", "1.2.0-beta.11", "1.9.9"]
+print(sorted(order, key=sort_key))
+print("as text:", sorted(order))
+print(changelog("1.5.0", ["feat: coupons", "fix: rounding", "docs: readme"]))
+```
+
+```text
+1.4.3
+1.5.0
+2.0.0
+1.4.2
+['1.2.0-beta.2', '1.2.0-beta.11', '1.2.0-rc.1', '1.2.0', '1.9.9', '1.10.0']
+as text: ['1.10.0', '1.2.0', '1.2.0-beta.11', '1.2.0-beta.2', '1.2.0-rc.1', '1.9.9']
+## 1.5.0
+### Features
+- coupons
+### Fixes
+- rounding
+```
+
+### Разбор
+
+- Версии: исправление даёт `1.4.3`, добавление функции — `1.5.0`, несовместимое изменение — `2.0.0` (старшая часть побеждает), а только документация и `chore` оставляют `1.4.2`, и выпускать нечего. При старшем номере сбрасываются младшие.
+- Сортировка: как строки `1.10.0` оказалась бы раньше `1.2.0`, а предварительные выпуски — после финального. По правилам SemVer числа сравниваются как числа (`1.2.0` < `1.9.9` < `1.10.0`), `beta.2` < `beta.11` < `rc.1`, и все они раньше `1.2.0`.
+- Changelog собран из тех же сообщений: `docs` не попал в список, так как не влияет на пользователя. Формат Conventional Commits делает историю машиночитаемой, и выпуск можно автоматизировать.
+
+## Когда что использовать
+
+| Подход | Подходит | Не подходит, лучше |
+|---|---|---|
+| SemVer | библиотеки и API, у которых есть потребители | приложение с датой выпуска: CalVer (`2026.12`) |
+| Conventional Commits | автоматические версии и changelog | команда не готова соблюдать формат: ручной changelog |
+| выпуск по тегу | чёткая точка выпуска и повтор по тегу | непрерывное развёртывание каждой сборки |
+| предварительные метки (`-rc.1`) | проверка кандидата пользователями | внутренний сервис с одним потребителем |
+
+Сравнение: SemVer обещает совместимость в рамках MAJOR, но решение о том, что считать несовместимым, принимает человек. Календарное версионирование (CalVer) удобно приложениям, где важна дата. Что и когда выкатывать в окружения — в [стратегиях развёртывания](../11-deployment-strategies/basics.ru.md).
+
+## Попробуйте сами
+
+1. Вызовите `bump("1.4.2", ["fix!: drop old field"])`. Какая версия получится?
+2. Что даст `bump("0.9.0", ["feat: a"])` и почему версии `0.x` особые?
+3. Почему `sorted(["1.10.0", "1.2.0"])` как строки неверно?
+
+<details>
+<summary>Ответы</summary>
+
+1. `2.0.0`: восклицательный знак после типа означает несовместимое изменение, неважно, что тип — `fix`.
+2. `0.10.0`. Формально до `1.0.0` API считается нестабильным, и любое изменение может ломать совместимость, поэтому многие проекты не придерживаются схемы строго.
+3. Строки сравниваются посимвольно: `"1.1"` меньше `"1.2"`, и `1.10.0` оказывается раньше `1.2.0`. Версии разбирают на числа.
+
+</details>
+
+## Итоги
+
+- SemVer: MAJOR — несовместимое, MINOR — новая функция, PATCH — исправление.
+- Conventional Commits делают тип изменения читаемым для машины и позволяют выбирать версию автоматически.
+- Версии сравнивают по числам, а предварительные метки идут перед финальным выпуском.
+- Тег запускает workflow выпуска, который собирает артефакты и создаёт GitHub Release.
+
+**Дальше:** версия готова; как безопасно доставить её пользователям, не останавливая сервис, — в модуле [«Стратегии развёртывания»](../11-deployment-strategies/basics.ru.md).
 
 ## Связанные материалы
 
