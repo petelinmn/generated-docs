@@ -9,7 +9,7 @@ part: 2
 tags: [redis, hyperloglog, bitmap, geospatial, bloom-filter, probabilistic]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Probabilistic and special types: basics
@@ -20,7 +20,28 @@ updated: 2026-12-09
 
 **Prerequisites:** [02 · Strings and keys](../02-strings-and-keys/overview.en.md), [04 · Sorted sets](../04-sorted-sets/overview.en.md) · **Time:** ~2 h
 
-All outputs were obtained on Redis 8.12.2 (`redis:8`).
+
+## What this module is about
+
+The sets from [module 03](../03-hashes-lists-and-sets/basics.en.md) count unique elements exactly but store them all: millions of identifiers take hundreds of megabytes. The module shows structures that answer the same questions with almost no memory at the price of a small error, and special techniques over strings and sorted sets. By the end of the module the reader can:
+
+- count unique elements with `PFADD` and `PFCOUNT`;
+- store flags in a bitmap and count them with `BITCOUNT` and `BITOP`;
+- search points by distance with `GEOADD` and `GEOSEARCH`;
+- check "was it seen?" with a Bloom filter and explain its error.
+
+## The model: trading accuracy for memory
+
+A **probabilistic structure** stores not the data itself but its compressed "fingerprint" and therefore answers approximately. **HyperLogLog** estimates the number of distinct elements (error about 0.8%), a **Bloom filter** answers "definitely not" or "maybe yes" and a **bitmap** is a plain string where each bit is a user flag. An analogy: a guard counts visitors by an ink stamp on a palm and not by a list of names: fast and compact but names cannot be recovered from stamps.
+
+```mermaid
+flowchart TB
+  Q{question}
+  Q -->|"how many unique?"| H[HyperLogLog: ~12 KB, error ~0.8%]
+  Q -->|"was it seen?"| B[Bloom filter: no or maybe]
+  Q -->|"which ids are flagged?"| BM[bitmap: 1 bit per id]
+  Q -->|"what is near a point?"| G[GEO: sorted set with geohash]
+```
 
 ## Why this matters
 
@@ -170,6 +191,33 @@ A typical use: check the filter before an expensive database query. If it says "
 | "Seen it?" without storing elements, a "yes" error is acceptable | Bloom filter |
 | "Seen it?" exactly | set |
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| the number of unique visitors per day | HyperLogLog | a `SADD` set (memory grows with the count) |
+| an exact list or exact count of unique elements | a set | HyperLogLog |
+| flags by numeric ids: "was active", AND/OR by days | a bitmap | a set, if ids are sparse and huge |
+| a "was it seen?" check before an expensive query | a Bloom filter | a set with billions of elements |
+| the nearest points to coordinates | `GEOSEARCH` | enumeration with distance calculation in the application |
+
+Comparison with analogues: The same tasks are solved by exact sets and sorted sets ([module 04](../04-sorted-sets/basics.en.md)): they are more precise but memory grows with the element count. In analytical databases ([ClickHouse](../../../clickhouse/overview.en.md)) similar `uniq` functions work on the same principle. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Run `PFADD hh a b c` twice. What does the second call return and what is `PFCOUNT hh`?
+2. Set bits 1, 5, 9, then clear bit 5 with `SETBIT b 5 0`. What does `BITCOUNT` return?
+3. Run `GEOADD g 13.36 91 x`. What does Redis answer and why?
+
+<details>
+<summary>Answers</summary>
+
+1. The second call returns `0` (the estimate did not change) and `PFCOUNT hh` is `3`: HyperLogLog counts distinct elements.
+2. `2`: bits 1 and 9 remain. `SETBIT` returns the previous value of the bit (`1` for the clearing).
+3. The error `invalid longitude,latitude pair`: a latitude is valid only within ±85.05°. The argument order is longitude then latitude; swapped values within valid bounds Redis accepts silently.
+
+</details>
+
 ## Common beginner mistakes
 
 - ❌ Expecting an exact number from `PFCOUNT` → ✅ the error is about 0.8%.
@@ -178,6 +226,16 @@ A typical use: check the filter before an expensive database query. If it says "
 - ❌ Mixing up the order in `GEOADD` → ✅ longitude, then latitude.
 - ❌ Deleting elements from a Bloom filter → ✅ deletion needs a cuckoo filter.
 - ❌ Trusting a Bloom filter "yes" as fact → ✅ a "yes" must be rechecked.
+
+## Summary
+
+- HyperLogLog counts distinct elements with an error of about 0.8% and takes about 12 KB regardless of their number.
+- A bitmap stores one flag per bit; `BITCOUNT` counts ones and `BITOP` combines maps; large offsets allocate a lot of memory.
+- A geo index is a sorted set: `GEOADD` takes longitude then latitude and `GEOSEARCH` searches by radius.
+- A Bloom filter answers "definitely not" or "maybe yes"; there are no false "no" answers.
+- Neither HyperLogLog nor a Bloom filter stores the elements themselves.
+
+**Next:** how to search by document fields and by vectors right inside Redis — in [module 12](../12-json-search-and-vectors/basics.en.md).
 
 ## Related materials
 
