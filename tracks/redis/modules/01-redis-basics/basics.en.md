@@ -9,7 +9,7 @@ part: 1
 tags: [redis, redis-cli, key-value, expiration, data-types]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Redis basics: basics
@@ -19,6 +19,30 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** a terminal, Docker · **Time:** ~1 h
+
+## What this module is about
+
+The module opens the track: Redis is a server that keeps data structures in its memory and working with it comes down to commands like "write under a key" and "read by a key". The task of the module is to learn to start the server, run the first commands and understand how a value in Redis differs from a table row. By the end of the module the reader can:
+
+- start Redis in Docker and work in `redis-cli`;
+- write, read and delete strings and count with atomic counters;
+- tell value types apart and understand the `WRONGTYPE` error;
+- set the lifetime of a key and read `TTL`;
+- choose clear key names and not abuse database numbers.
+
+The running example of the track is an online store: sessions, carts, view counters and a cache of product cards.
+
+## The model: a giant dictionary in memory
+
+**Redis** is a server that stores data in RAM as a dictionary "key → value" where the value can be a string, a list, a hash, a set and other structures. A **key** is the name of a record and a **command** is an action on it (`SET`, `GET`). An analogy: a cloakroom with tags: by the tag (the key) a thing is given out at once and what lies inside (a coat, a bag) is determined by the type of the value. The server executes commands one by one so each command is atomic: two clients will not see "half" of someone else's operation.
+
+```mermaid
+flowchart LR
+  C1[client A] -->|"SET session:42 ..."| S[(Redis: key → value in memory)]
+  C2[client B] -->|"INCR counter"| S
+  S -->|"reply: OK / (integer) 11 / (nil)"| C1
+  S --> TTL["TTL: key disappears when time is out"]
+```
 
 ## Why it matters
 
@@ -164,6 +188,33 @@ OK
 
 Keys are plain strings; the convention is a colon-separated hierarchy: `user:42:profile`, `session:abc123`, `cache:product:7`. A good name says what the key is and which entity it belongs to, and is short, because the name is stored with every key.
 
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a user session, a token, a cache entry | a string with `EX` | a table in a relational database: slower for frequent reads |
+| a view counter, a rate limiter | `INCR` (atomic) | reading and writing from the application: a race |
+| an object with several fields | a hash (module 03) | many separate keys |
+| data that must not be lost | a relational database as the source of truth | Redis alone |
+| complex queries, joins | a relational database ([PostgreSQL](../../../postgresql/overview.en.md)) | Redis: there is no `JOIN` |
+
+Comparison with analogues: an in-process cache (a dictionary in the application, [Python](../../../python/overview.en.md)) is faster but each application instance has its own; Memcached stores only strings without structures and persistence; Redis is shared by all instances and has structures. General caching principles are in [system design](../../../system-design/modules/03-caching/overview.en.md).
+
+## Try it yourself
+
+1. Run `SET score 10` and then `INCRBY score -3`. What does the second command return?
+2. Run `SET a 1 EX 100`, then `SET a 2` and `TTL a`. What does `TTL` show?
+3. Write `SET greeting hi` in database 0, switch with `SELECT 1` and read `GET greeting`. What is returned?
+
+<details>
+<summary>Answers</summary>
+
+1. `(integer) 7`: `INCRBY` accepts a negative number too and the value decreases (checked by running).
+2. `(integer) -1`: a plain `SET` without `EX` replaces the value and **removes** the lifetime. To keep the lifetime `SET ... KEEPTTL` is used.
+3. `(nil)`: database 1 is a separate key space and a write from database 0 is not visible in it.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ `KEYS *` on a real server → ✅ `SCAN` (module 02): `KEYS` visits every key and blocks everyone else.
@@ -171,6 +222,16 @@ Keys are plain strings; the convention is a colon-separated hierarchy: `user:42:
 - ❌ Treating Redis as the only copy of important data → ✅ keep the source of truth in a database; Redis persistence is a safety net, not a guarantee (module 06).
 - ❌ Reading the type from the key name → ✅ check with `TYPE` when unsure; `WRONGTYPE` means a different command is needed.
 - ❌ Opening port 6379 to the internet → ✅ bind to a private interface and set a password or ACL (module 14).
+
+## Summary
+
+- Redis keeps a dictionary "key → value" in memory; commands are executed one by one and are atomic.
+- The main types: a string, a list, a hash, a set, a sorted set and a stream; a command works only with its own type (`WRONGTYPE` otherwise).
+- `SET ... EX` and `EXPIRE` set a lifetime; `TTL` returns seconds, `-1` without a lifetime and `-2` for an absent key; a plain `SET` removes the lifetime.
+- Numbered databases are separate key spaces but one database with good names is better.
+- Redis is a fast shared cache and a store of structures and not a replacement for a database with a source of truth.
+
+**Next:** strings hide more than `SET` and `GET`: bit operations, counters with limits and rules for composing names. About this — [module 02](../02-strings-and-keys/basics.en.md).
 
 ## Related materials
 
