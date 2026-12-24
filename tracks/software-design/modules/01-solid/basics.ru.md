@@ -8,8 +8,8 @@ slug: 01-solid
 part: 1
 tags: [solid,srp,ocp,lsp,isp,dip,design-principles]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # SOLID: основы
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Код живёт дольше, чем кажется, и почти всё время его меняют. Принципы SOLID отвечают на вопрос «что делает изменение дорогим»: класс с несколькими причинами для правки, `switch`, который дописывают на каждый новый вид, наследник, ломающий вызывающего, интерфейс с лишними методами, зависимость от конкретного класса. Модуль разбирает пять принципов на плохих и хороших примерах на C# и Python, а в сквозном сценарии показывает все пять сразу на сервисе оформления заказа: до и после, и что нужно изменить при новом требовании. Сквозной пример трека — заказы интернет-магазина. Нужны классы, наследование и интерфейсы (абстрактные классы) любого языка — например, из [трека Python](../../../python/modules/05-oop/basics.ru.md) или [C#](../../../csharp/overview.ru.md).
+
+К концу модуля читатель умеет:
+
+- назвать пять принципов SOLID и симптом нарушения каждого;
+- разделить класс на части с одной причиной для изменения;
+- добавлять новые виды скидок и каналов без правки существующего кода;
+- подменять зависимости заглушками в тестах;
+- понимать, когда принципы доводят до избыточной сложности.
 
 ## Как проверялся код
 
@@ -722,6 +734,168 @@ fake recorded: bob@example.com: order accepted
 - ❌ Решать задачу LSP проверками типа в вызывающем коде → ✅ исправить иерархию или контракт.
 - ❌ Считать, что DIP — это использование контейнера DI → ✅ главное — направление зависимостей.
 - ❌ Применять все принципы к скрипту на двадцать строк → ✅ принципы нужны там, где код будут менять.
+
+## Аналогия: кухня ресторана
+
+Если один повар одновременно принимает заказы, готовит, считает скидки и звонит клиентам, любое изменение (новая скидка, новый способ связи) требует вмешательства в его работу и рискует испортить остальное. Если у каждого своя роль, а повара взаимозаменяемы по общему «рабочему интерфейсу» (принять ингредиенты, вернуть блюдо), то нового повара можно поставить, не перестраивая кухню. Принципы SOLID — это разделение ролей, договор о том, что можно ожидать от замены, и узкие интерфейсы между ними.
+
+```mermaid
+classDiagram
+    class OrderService {
+        +checkout(items)
+    }
+    class Discount {
+        <<interface>>
+        +apply(total)
+    }
+    class Notifier {
+        <<interface>>
+        +send(total)
+    }
+    OrderService --> Discount
+    OrderService --> Notifier
+    Discount <|-- NoDiscount
+    Discount <|-- VipDiscount
+    Discount <|-- StudentDiscount
+    Notifier <|-- EmailNotifier
+    Notifier <|-- SmsNotifier
+    Notifier <|-- PushNotifier
+```
+
+## Сценарий: оформление заказа до и после
+
+`OrderServiceBefore` считает сумму, применяет скидку по виду клиента и формирует сообщение по каналу: три причины для изменения, два `if` на строках. `OrderService` после разделения получает скидку и уведомитель извне; конкретные `VipDiscount`, `SmsNotifier` реализуют общие интерфейсы. Затем в проект добавляются скидка для студентов и канал push, а в тесте вместо настоящего канала подставляется заглушка. Здесь пример на Python; те же приёмы на C# разобраны в разделах ниже. Скрипт `solid.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+# ---- Before: one class, one switch, concrete dependencies ----
+class OrderServiceBefore:
+    def checkout(self, items, customer_kind, channel):
+        total = sum(q * p for q, p in items)
+        if customer_kind == "regular":
+            total *= 1.0
+        elif customer_kind == "vip":
+            total = round(total * 0.9, 2)
+        else:
+            raise ValueError(customer_kind)
+        if channel == "email":
+            message = f"email: your total is {total:.2f}"
+        elif channel == "sms":
+            message = f"sms: total {total:.2f}"
+        else:
+            raise ValueError(channel)
+        return total, message
+
+# ---- After: each reason to change lives in its own place ----
+class Discount(ABC):
+    @abstractmethod
+    def apply(self, total: float) -> float: ...
+
+class NoDiscount(Discount):
+    def apply(self, total): return total
+
+class VipDiscount(Discount):
+    def apply(self, total): return round(total * 0.9, 2)
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, total: float) -> str: ...
+
+class EmailNotifier(Notifier):
+    def send(self, total): return f"email: your total is {total:.2f}"
+
+class SmsNotifier(Notifier):
+    def send(self, total): return f"sms: total {total:.2f}"
+
+@dataclass
+class OrderService:
+    discount: Discount          # depend on abstractions, injected from outside (D)
+    notifier: Notifier
+    def checkout(self, items):
+        total = self.discount.apply(sum(q * p for q, p in items))
+        return total, self.notifier.send(total)
+
+items = [(2, 12.5), (4, 1.5)]
+print("before:", OrderServiceBefore().checkout(items, "vip", "sms"))
+print("after: ", OrderService(VipDiscount(), SmsNotifier()).checkout(items))
+
+# New requirement: a student discount and a push channel.
+class StudentDiscount(Discount):
+    def apply(self, total): return total * 0.8
+
+class PushNotifier(Notifier):
+    def send(self, total): return f"push: {total:.2f} to pay"
+
+print("new kinds, no edits to OrderService:", OrderService(StudentDiscount(), PushNotifier()).checkout(items))
+
+# Testing without real channels: a fake notifier (L: any Notifier is substitutable).
+class FakeNotifier(Notifier):
+    def __init__(self): self.sent = []
+    def send(self, total):
+        self.sent.append(total); return "ok"
+fake = FakeNotifier()
+OrderService(NoDiscount(), fake).checkout(items)
+print("test double saw:", fake.sent)
+
+# The symptom of the 'before' version: an unknown value fails inside a method that mixes concerns.
+try:
+    OrderServiceBefore().checkout(items, "student", "push")
+except ValueError as e:
+    print("before fails for a new kind:", e)
+```
+
+```text
+before: (27.9, 'sms: total 27.90')
+after:  (27.9, 'sms: total 27.90')
+new kinds, no edits to OrderService: (24.8, 'push: 24.80 to pay')
+test double saw: [31.0]
+before fails for a new kind: student
+```
+
+### Разбор
+
+- Первые две строки показывают, что поведение сохранено: и до, и после для VIP-клиента и канала SMS получается `27.9` и то же сообщение. Рефакторинг не меняет результата, а меняет цену следующих правок.
+- Принцип S (одна причина для изменения): скидки и каналы вынесены из `OrderService`; он только собирает порядок вызовов. Принцип O (открыт для расширения, закрыт для правки): строка «new kinds» — добавление `StudentDiscount` и `PushNotifier` потребовало лишь новых классов, `OrderService` не менялся. В версии «до» тот же запрос закончился ошибкой `student` (последняя строка): пришлось бы править метод и перепроверять все остальные ветки.
+- Принцип D (зависеть от абстракций): `OrderService` знает только интерфейсы `Discount` и `Notifier`, их передают снаружи, поэтому в тесте подставляется `FakeNotifier` — он записал сумму `[31.0]` без отправки писем. Принцип L: любая реализация должна вести себя как договорено; скидка, возвращающая отрицательную сумму или нуль, формально подходит, но ломает ожидания вызывающего (см. «Попробуйте сами»). Принцип I: интерфейсы маленькие — по одному методу, никто не обязан реализовывать лишнее.
+- Цена: вместо одного класса стало семь. Для двух видов скидки и двух каналов «до» проще; выгода появляется, когда виды продолжают добавляться и код нужно тестировать. Принципы — не цель, а способ удешевить ожидаемые изменения.
+
+## Когда что использовать
+
+| Подход | Подходит | Не подходит, лучше |
+|---|---|---|
+| SOLID-разделение | виды правил часто добавляются, код тестируют | два фиксированных варианта, код не меняется |
+| один класс с `if` | прототип, правила не меняются | растёт число видов, пишутся тесты |
+| функции вместо классов (стратегия как функция) | язык поддерживает функции первого класса | нужно состояние и несколько методов |
+| таблица правил (данные) | правила настраивает бизнес | логика сложнее значения |
+| паттерн «Стратегия» ([модуль 06](../06-behavioral-patterns-2/basics.ru.md)) | подмена алгоритма | один алгоритм |
+
+Сравнение: SOLID — не закон, а набор эвристик о цене изменений. Те же идеи в других формулировках: «высокая связность, слабая зацепленность» ([основные принципы](../02-core-principles/basics.ru.md)), внедрение зависимостей ([модуль 07](../07-dependency-injection/basics.ru.md)), а их избыточное применение — в [анти-паттернах](../12-anti-patterns/basics.ru.md).
+
+## Попробуйте сами
+
+1. Создайте `Broken(Discount)` без метода `apply` и создайте объект. Что произойдёт?
+2. Сделайте скидку, возвращающую `-total`, и вызовите `checkout([(1, 10.0)])`. Какой принцип нарушен?
+3. Сколько файлов нужно править для нового канала в версиях «до» и «после»?
+
+<details>
+<summary>Ответы</summary>
+
+1. `TypeError: Can't instantiate abstract class Broken without an implementation for abstract method 'apply'`: интерфейс проверяет контракт при создании объекта, а не посреди заказа.
+2. Вернётся `(-10.0, 'email: your total is -10.00')`: нарушен принцип подстановки Лисков (L). Сигнатура совпала, но контракт «скидка не увеличивает и не делает сумму отрицательной» нарушен; такие условия записывают в документации и проверяют тестами.
+3. «До»: правка существующего метода с `if` (риск для остальных веток). «После»: новый класс-уведомитель и место, где он подключается; `OrderService` не меняется.
+
+</details>
+
+## Итоги
+
+- SOLID — пять эвристик о том, как сделать ожидаемые изменения дешёвыми.
+- Одна причина для изменения на класс, расширение через новые классы, подстановка по контракту, узкие интерфейсы, зависимость от абстракций.
+- Выгода — в тестируемости и в добавлении видов без правки существующего кода.
+- Цена — больше классов; для стабильного кода разделение не нужно.
+
+**Дальше:** SOLID — частная формулировка общих принципов проектирования: связность, зацепление, DRY, KISS, YAGNI. Они разобраны в модуле [«Основные принципы»](../02-core-principles/basics.ru.md).
 
 ## Связанные материалы
 

@@ -8,8 +8,8 @@ slug: 01-solid
 part: 1
 tags: [solid,srp,ocp,lsp,isp,dip,design-principles]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # SOLID: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+Code lives longer than it seems and is changed almost all the time. The SOLID principles answer the question "what makes change expensive": a class with several reasons to change, a `switch` extended for every new kind, a subclass that breaks the caller, an interface with extra methods, a dependency on a concrete class. The module analyzes the five principles on bad and good examples in C# and Python and in a through scenario shows all five at once on an order checkout service: before and after, and what has to change on a new requirement. The running example of the track is the orders of an online shop. Classes, inheritance and interfaces (abstract classes) of any language are the prerequisite — for example from the [Python track](../../../python/modules/05-oop/basics.en.md) or [C#](../../../csharp/overview.en.md).
+
+By the end of the module the reader can:
+
+- name the five SOLID principles and the violation symptom of each;
+- split a class into parts with one reason to change;
+- add new kinds of discounts and channels without editing existing code;
+- replace dependencies with doubles in tests;
+- understand when principles lead to excessive complexity.
 
 ## How the code was verified
 
@@ -722,6 +734,168 @@ Note the difference: **dependency inversion** is a principle (the high level own
 - ❌ Solving an LSP problem with type checks in the caller → ✅ fix the hierarchy or the contract.
 - ❌ Thinking DIP means using a DI container → ✅ the direction of dependencies is what matters.
 - ❌ Applying every principle to a twenty-line script → ✅ principles matter where the code will be changed.
+
+## An analogy: a restaurant kitchen
+
+If one cook at once takes orders, cooks, counts discounts and phones clients any change (a new discount, a new way of contact) requires interfering in their work and risks spoiling the rest. If everyone has their own role and cooks are interchangeable by a common "working interface" (take ingredients, return a dish) then a new cook can be added without rebuilding the kitchen. SOLID principles are the separation of roles, an agreement about what can be expected of a replacement and narrow interfaces between them.
+
+```mermaid
+classDiagram
+    class OrderService {
+        +checkout(items)
+    }
+    class Discount {
+        <<interface>>
+        +apply(total)
+    }
+    class Notifier {
+        <<interface>>
+        +send(total)
+    }
+    OrderService --> Discount
+    OrderService --> Notifier
+    Discount <|-- NoDiscount
+    Discount <|-- VipDiscount
+    Discount <|-- StudentDiscount
+    Notifier <|-- EmailNotifier
+    Notifier <|-- SmsNotifier
+    Notifier <|-- PushNotifier
+```
+
+## A scenario: order checkout before and after
+
+`OrderServiceBefore` computes the total, applies a discount by customer kind and forms a message by channel: three reasons for change, two `if` chains. `OrderService` after the split gets a discount and a notifier from outside; the concrete `VipDiscount`, `SmsNotifier` implement common interfaces. Then a student discount and a push channel are added to the project and in a test a double is substituted for a real channel. The example here is in Python; the same techniques in C# are analyzed in the sections below. The script `solid.py` uses only the standard library (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+# ---- Before: one class, one switch, concrete dependencies ----
+class OrderServiceBefore:
+    def checkout(self, items, customer_kind, channel):
+        total = sum(q * p for q, p in items)
+        if customer_kind == "regular":
+            total *= 1.0
+        elif customer_kind == "vip":
+            total = round(total * 0.9, 2)
+        else:
+            raise ValueError(customer_kind)
+        if channel == "email":
+            message = f"email: your total is {total:.2f}"
+        elif channel == "sms":
+            message = f"sms: total {total:.2f}"
+        else:
+            raise ValueError(channel)
+        return total, message
+
+# ---- After: each reason to change lives in its own place ----
+class Discount(ABC):
+    @abstractmethod
+    def apply(self, total: float) -> float: ...
+
+class NoDiscount(Discount):
+    def apply(self, total): return total
+
+class VipDiscount(Discount):
+    def apply(self, total): return round(total * 0.9, 2)
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, total: float) -> str: ...
+
+class EmailNotifier(Notifier):
+    def send(self, total): return f"email: your total is {total:.2f}"
+
+class SmsNotifier(Notifier):
+    def send(self, total): return f"sms: total {total:.2f}"
+
+@dataclass
+class OrderService:
+    discount: Discount          # depend on abstractions, injected from outside (D)
+    notifier: Notifier
+    def checkout(self, items):
+        total = self.discount.apply(sum(q * p for q, p in items))
+        return total, self.notifier.send(total)
+
+items = [(2, 12.5), (4, 1.5)]
+print("before:", OrderServiceBefore().checkout(items, "vip", "sms"))
+print("after: ", OrderService(VipDiscount(), SmsNotifier()).checkout(items))
+
+# New requirement: a student discount and a push channel.
+class StudentDiscount(Discount):
+    def apply(self, total): return total * 0.8
+
+class PushNotifier(Notifier):
+    def send(self, total): return f"push: {total:.2f} to pay"
+
+print("new kinds, no edits to OrderService:", OrderService(StudentDiscount(), PushNotifier()).checkout(items))
+
+# Testing without real channels: a fake notifier (L: any Notifier is substitutable).
+class FakeNotifier(Notifier):
+    def __init__(self): self.sent = []
+    def send(self, total):
+        self.sent.append(total); return "ok"
+fake = FakeNotifier()
+OrderService(NoDiscount(), fake).checkout(items)
+print("test double saw:", fake.sent)
+
+# The symptom of the 'before' version: an unknown value fails inside a method that mixes concerns.
+try:
+    OrderServiceBefore().checkout(items, "student", "push")
+except ValueError as e:
+    print("before fails for a new kind:", e)
+```
+
+```text
+before: (27.9, 'sms: total 27.90')
+after:  (27.9, 'sms: total 27.90')
+new kinds, no edits to OrderService: (24.8, 'push: 24.80 to pay')
+test double saw: [31.0]
+before fails for a new kind: student
+```
+
+### Walkthrough
+
+- The first two lines show that the behavior is preserved: both before and after for a VIP customer and the SMS channel the result is `27.9` and the same message. A refactoring does not change the result but changes the price of the next edits.
+- The principle S (one reason to change): discounts and channels are moved out of `OrderService`; it only assembles the order of calls. The principle O (open for extension, closed for modification): the line "new kinds" — adding `StudentDiscount` and `PushNotifier` required only new classes and `OrderService` did not change. In the "before" version the same request ended with the error `student` (the last line): the method would have to be edited and all the other branches rechecked.
+- The principle D (depend on abstractions): `OrderService` knows only the interfaces `Discount` and `Notifier`, they are passed from outside, so in a test `FakeNotifier` is substituted — it recorded the total `[31.0]` without sending letters. The principle L: any implementation must behave as agreed; a discount returning a negative total or zero formally fits but breaks the caller's expectations (see "Try it yourself"). The principle I: interfaces are small — one method each, nobody has to implement extras.
+- The price: instead of one class there are seven. For two kinds of discount and two channels "before" is simpler; the benefit appears when kinds keep being added and the code must be tested. Principles are not a goal but a way to make expected changes cheaper.
+
+## When to use what
+
+| Approach | Suits | Does not suit, better |
+|---|---|---|
+| a SOLID split | kinds of rules are added often, code is tested | two fixed variants, code does not change |
+| one class with `if` | a prototype, rules do not change | the number of kinds grows, tests are written |
+| functions instead of classes (a strategy as a function) | the language supports first-class functions | state and several methods are needed |
+| a rules table (data) | business configures rules | logic is more complex than a value |
+| the "Strategy" pattern ([module 06](../06-behavioral-patterns-2/basics.en.md)) | swapping an algorithm | one algorithm |
+
+Comparison: SOLID is not a law but a set of heuristics about the price of changes. The same ideas in other wording: "high cohesion, loose coupling" ([core principles](../02-core-principles/basics.en.md)), dependency injection ([module 07](../07-dependency-injection/basics.en.md)) and their excessive use is in [anti-patterns](../12-anti-patterns/basics.en.md).
+
+## Try it yourself
+
+1. Create `Broken(Discount)` without the method `apply` and create an object. What happens?
+2. Make a discount returning `-total` and call `checkout([(1, 10.0)])`. Which principle is violated?
+3. How many places have to be edited for a new channel in the "before" and "after" versions?
+
+<details>
+<summary>Answers</summary>
+
+1. `TypeError: Can't instantiate abstract class Broken without an implementation for abstract method 'apply'`: the interface checks the contract at object creation and not in the middle of an order.
+2. `(-10.0, 'email: your total is -10.00')` is returned: the Liskov substitution principle (L) is violated. The signature matched but the contract "a discount does not increase and does not make the total negative" is violated; such conditions are written in documentation and checked by tests.
+3. "Before": an edit of the existing method with `if` (a risk for the other branches). "After": a new notifier class and the place where it is connected; `OrderService` does not change.
+
+</details>
+
+## Summary
+
+- SOLID is five heuristics about making expected changes cheap.
+- One reason to change per class, extension through new classes, substitution by contract, narrow interfaces, dependence on abstractions.
+- The benefit is in testability and in adding kinds without editing existing code.
+- The price is more classes; for stable code a split is not needed.
+
+**Next:** SOLID is a particular wording of general design principles: cohesion, coupling, DRY, KISS, YAGNI. They are analyzed in the module [Core principles](../02-core-principles/basics.en.md).
 
 ## Related materials
 
