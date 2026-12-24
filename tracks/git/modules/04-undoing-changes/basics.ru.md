@@ -9,7 +9,7 @@ part: 1
 tags: [git, restore, reset, revert, clean, undo, reflog]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Отмена изменений: базовая теория
@@ -18,7 +18,25 @@ updated: 2026-12-15
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Примеры проверены на Git 2.53 в контейнере Ubuntu 26.04. Хеши в выводе у вас будут другими.
+## О чём этот модуль
+
+Ошибки неизбежны: не тот файл в индексе, неудачный коммит, лишний мусор в папке. Из [модуля 01](../01-basics/basics.ru.md) известны три области и `git restore`; из [модуля 03](../03-remotes/basics.ru.md) — что опубликованную историю нельзя переписывать. К концу модуля читатель умеет:
+
+- определить, где находится изменение, и выбрать команду;
+- вернуть файл (`restore`), передвинуть ветку (`reset`) и отменить коммит без переписывания истории (`revert`);
+- безопасно удалять неотслеживаемые файлы (`clean -n`);
+- отличать команды, после которых данные можно вернуть, от необратимых.
+
+## Модель: три места и три способа вернуться
+
+Изменение может быть в трёх местах: рабочее дерево, индекс или история коммитов. Команда зависит от того, откуда и куда вы возвращаетесь. **`restore`** работает с файлами: копирует версию из индекса или коммита в рабочее дерево (или убирает из индекса). **`reset`** двигает **указатель ветки** назад, а в зависимости от режима трогает и индекс, и рабочее дерево. **`revert`** не двигает ничего назад: он добавляет **новый коммит** с обратным изменением, поэтому история сохраняется. Аналогия: ластик, машина времени и «исправление» поверх.
+
+```mermaid
+flowchart LR
+  W["working tree"] <-->|"restore / add"| I["index"]
+  I <-->|"commit / reset"| H["HEAD (branch)"]
+  H -->|"revert: new commit on top"| H
+```
 
 ## Где находится изменение
 
@@ -131,11 +149,111 @@ Removing tmpdir/
 | Убрать последний локальный коммит и правки | `reset --hard HEAD~1` |
 | Отменить опубликованный коммит | `revert` |
 
+## Сценарий: отменить коммит из середины истории
+
+Акция закончилась, и нужно вернуть цену, не трогая коммиты после неё. `reset` здесь не подходит: он отбросил бы и всё последующее. `revert` создаёт новый коммит с обратным изменением и работает для любого коммита.
+
+```bash
+git init -q shop && cd shop
+printf 'price=100\n' > price.cfg
+printf 'title=Shop\n' > site.cfg
+git add . && git commit -qm "Initial"
+printf 'price=80\n' > price.cfg && git commit -qam "Cut price to 80 (promo)"
+printf 'title=Online Shop\n' > site.cfg && git commit -qam "Rename the site"
+echo 'footer=2026' >> site.cfg && git commit -qam "Add footer"
+git log --oneline
+echo "--- the promo is over: undo the middle commit, keep the later ones"
+git revert --no-edit HEAD~2 | head -1
+cat price.cfg site.cfg
+git log --oneline
+echo "--- forgot a file in the last commit: amend (only before the push)"
+echo 'ok' > checklist.txt
+git add checklist.txt
+git commit -q --amend --no-edit
+git show --stat --oneline HEAD | head -4
+echo "--- reset --hard cannot be undone for edits, but commits live in the reflog"
+git reset -q --hard HEAD~2
+git log --oneline
+git reflog | head -3
+```
+
+```text
+738db92 Add footer
+97abad0 Rename the site
+e7678bb Cut price to 80 (promo)
+c700ae2 Initial
+--- the promo is over: undo the middle commit, keep the later ones
+[main 108b934] Revert "Cut price to 80 (promo)"
+price=100
+title=Online Shop
+footer=2026
+108b934 Revert "Cut price to 80 (promo)"
+738db92 Add footer
+97abad0 Rename the site
+e7678bb Cut price to 80 (promo)
+c700ae2 Initial
+--- forgot a file in the last commit: amend (only before the push)
+7400f43 Revert "Cut price to 80 (promo)"
+ checklist.txt | 1 +
+ price.cfg     | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+--- reset --hard cannot be undone for edits, but commits live in the reflog
+97abad0 Rename the site
+e7678bb Cut price to 80 (promo)
+c700ae2 Initial
+97abad0 HEAD@{0}: reset: moving to HEAD~2
+7400f43 HEAD@{1}: commit (amend): Revert "Cut price to 80 (promo)"
+108b934 HEAD@{2}: revert: Revert "Cut price to 80 (promo)"
+```
+
+### Разбор
+
+- `git revert HEAD~2` отменяет изменение цены: `price.cfg` снова `price=100`, при этом переименование и подвал в `site.cfg` на месте. В истории появился новый коммит `Revert "Cut price to 80 (promo)"`, а старые остались.
+- `git commit --amend --no-edit` дополняет последний коммит забытым файлом без изменения сообщения; хеш коммита меняется, поэтому после `push` так делать нельзя (см. [модуль 03](../03-remotes/basics.ru.md)).
+- `git reset --hard HEAD~2` откатывает ветку и рабочее дерево на два коммита назад. Сами коммиты остались в `git reflog`, поэтому их можно вернуть ([модуль 09](../09-recovery-and-bisect/basics.ru.md)); а вот несохранённые правки в файлах `--hard` уничтожает навсегда.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| вернуть один файл | `git restore file` | `reset --hard` (теряет всё) |
+| убрать файл из индекса | `git restore --staged file` | `git rm` |
+| последний локальный коммит неудачен | `reset --soft HEAD~1` или `commit --amend` | `revert` (лишний коммит) |
+| коммит уже опубликован | `git revert` | `reset` + `push --force` |
+| убрать мусор из папки | `git clean -n`, потом `-fd` | `rm -rf` вслепую |
+
+Сравнение с аналогами: Эти команды покрывают то, что в других системах делают «откат» и «отмена ревизии». В SVN `revert` означает «сбросить локальные правки» (аналог `git restore`), а отмена коммита делается обратным слиянием; в Git `revert` — именно новый обратный коммит. Для истории, которую уже видят другие, безопасен только `revert`; `reset` годится для локальной работы. Подробнее — в [продвинутой теории](advanced.ru.md).
+
+## Попробуйте сами
+
+1. Чем `git reset --soft HEAD~1` отличается от `git reset --hard HEAD~1` по судьбе правок?
+2. Что произойдёт при `git revert HEAD~2`, если позднее коммиты трогали те же строки?
+3. Почему `git clean -fd` нужно запускать только после `git clean -n`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `--soft` двигает только ветку: изменения последнего коммита остаются в индексе; `--hard` двигает ветку, индекс и рабочее дерево, правки пропадают.
+2. Git попытается применить обратное изменение к текущим файлам и при пересечении строк остановится на конфликте; его решают как конфликт слияния, затем `git revert --continue`.
+3. `clean` удаляет неотслеживаемые файлы безвозвратно (их нет в истории); `-n` показывает список, и можно убедиться, что среди них нет нужного.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ `git reset --hard`, «чтобы всё починилось» → ✅ сначала `git status` и `git stash`: `--hard` стирает правки без возможности вернуть.
 - ❌ `reset` на ветке, которую уже забрали коллеги → ✅ используйте `revert`.
 - ❌ `git clean -fd` без `-n` → ✅ сначала посмотрите, что будет удалено.
+
+## Итоги
+
+- Сначала определите, где изменение: рабочее дерево, индекс или история.
+- `restore` возвращает файлы, `reset` двигает ветку (`--soft`/`--mixed`/`--hard`), `revert` создаёт обратный коммит.
+- `revert` безопасен для опубликованной истории; `reset` и `amend` — только для локальной.
+- `reset --hard` и `clean -f` необратимы для несохранённых и неотслеживаемых данных; перед ними `git status`, `git clean -n`.
+- Закоммиченное можно найти в `git reflog`, даже если ветка сдвинута.
+
+**Дальше:** как находить нужные коммиты и сравнивать версии — `log`, `diff`, `show` — в [модуле 05](../05-exploring-history/basics.ru.md).
 
 ## Связанные материалы
 
