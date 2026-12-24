@@ -9,7 +9,7 @@ part: 3
 tags: [dom, query-selector, class-list, dataset, events, bubbling, capturing, event-delegation, fetch, local-storage]
 versions: "WHATWG DOM and HTML Living Standard; checked in Chrome 157 (headless)"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 # Browser: the DOM and events: basics
@@ -19,6 +19,17 @@ updated: 2026-11-23
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [09 · Modules](../09-modules/overview.en.md), [12 · Promises and async/await](../12-promises-and-async-await/overview.en.md) · **Time:** ~3 h
+
+## What this module is about
+
+The browser is the main environment for running JavaScript for interfaces. A page in it is represented by a tree of DOM objects and user actions come as events. The module explains how to find and change elements, handle a click and a form submission, load data through `fetch` and save it in `localStorage`. The script is connected as an ES module ([module 09](../09-modules/basics.en.md)) and uses top-level `await` and `fetch` ([module 12](../12-promises-and-async-await/basics.en.md)); event handlers are functions called through the task queue ([module 13](../13-event-loop-and-concurrency/basics.en.md)).
+
+By the end of the module the reader can:
+
+- find elements through `querySelector` and create them through `createElement`;
+- handle events, understand bubbling and use delegation;
+- tell the safe `textContent` from the dangerous `innerHTML` for foreign data;
+- load data through `fetch` and store them in `localStorage`.
 
 All examples were run in Chrome 157 (headless): the page was served by a local Node.js server, and the script collected the results and sent them back to the server. The code is in `<script type="module">` ([module 09](../09-modules/overview.en.md)); in a browser console it behaves the same way. Objects and arrays in the output are shown in JSON format (as the script collected them); a browser console formats them differently.
 
@@ -197,6 +208,168 @@ storage string {"a":1} null 2
 - The data is available to any script of the page: **do not store secrets**.
 - Cookies (`document.cookie`) are sent to the server with requests; cookies with the `HttpOnly` flag are not visible to JavaScript (in the experiment after the server set `sid`, it was not in `document.cookie`).
 
+## An analogy: a building plan and buttons on walls
+
+The DOM is a building plan: floors, rooms, furniture, every item has a place in the hierarchy. JavaScript is an electrician who finds the needed room on the plan (`querySelector`), rearranges furniture and hangs button handlers. A button press rises from bottom to top: first the button itself reacts, then the room, then the floor (bubbling), so one duty officer on the floor hears presses in all rooms (delegation).
+
+```mermaid
+flowchart TB
+    B["button.add (target)"] -->|"bubbles"| L["ul#products: delegated listener"]
+    L -->|"bubbles"| BODY["body"]
+    BODY --> D["document"]
+```
+
+## A scenario: a product catalog with a cart
+
+A Node.js server serves a page and a product list at `/api/products`. The script on the page builds the list, counts clicks on "Add" buttons with one delegated handler, checks bubbling, form submission without a reload, the difference between `textContent` and `innerHTML`, and `localStorage`. The page was run in Chrome (headless): the script writes results to `<pre id="out">` and the browser prints the resulting DOM (`chrome --headless=new --virtual-time-budget=5000 --dump-dom http://localhost:8765/`). The files `page.html` and `serve.mjs`:
+
+```html
+<!-- page.html -->
+<!doctype html>
+<html>
+<body>
+  <h1 id="title">Shop</h1>
+  <ul id="products"></ul>
+  <form id="search"><input name="q" value="mug"><button>Find</button></form>
+  <p id="cart-count">0</p>
+  <pre id="out"></pre>
+  <script type="module">
+    const out = [];
+    const log = (...a) => out.push(a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
+
+    // 1. load data with fetch and build the list safely
+    const products = await (await fetch('/api/products')).json();
+    const list = document.querySelector('#products');
+    for (const p of products) {
+      const li = document.createElement('li');
+      li.dataset.sku = p.sku;
+      li.textContent = `${p.name} - ${p.price / 100} EUR `;     // text, not HTML
+      const btn = document.createElement('button');
+      btn.textContent = 'Add';
+      btn.className = 'add';
+      li.append(btn);
+      list.append(li);
+    }
+    log('items:', list.children.length, '| first:', list.firstElementChild.dataset.sku);
+
+    // 2. one delegated listener instead of one per button
+    const cart = [];
+    list.addEventListener('click', (event) => {
+      const btn = event.target.closest('button.add');
+      if (!btn) return;
+      cart.push(btn.closest('li').dataset.sku);
+      document.querySelector('#cart-count').textContent = String(cart.length);
+    });
+    list.querySelectorAll('button.add')[1].click();
+    list.querySelectorAll('button.add')[0].click();
+    list.querySelectorAll('button.add')[1].click();
+    log('cart:', cart, '| counter shows', document.querySelector('#cart-count').textContent);
+
+    // 3. new elements need no new listeners
+    const extra = document.createElement('li'); extra.dataset.sku = 'NEW';
+    extra.innerHTML = '<button class="add">Add</button>'; list.append(extra);
+    extra.querySelector('button').click();
+    log('after dynamic item:', cart.length);
+
+    // 4. bubbling and stopPropagation
+    const order = [];
+    document.body.addEventListener('click', () => order.push('body'));
+    list.addEventListener('click', () => order.push('ul'));
+    const first = list.querySelector('button');
+    first.addEventListener('click', () => order.push('button'));
+    first.click();
+    log('bubbling order:', order);
+    first.addEventListener('click', (e) => e.stopPropagation(), { once: true });
+    order.length = 0; first.click(); log('after stopPropagation:', order);
+
+    // 5. form: preventDefault stops navigation
+    const form = document.querySelector('#search');
+    form.addEventListener('submit', (e) => { e.preventDefault(); log('search for', new FormData(form).get('q'), '(page not reloaded)'); });
+    form.requestSubmit();
+
+    // 6. textContent vs innerHTML with untrusted input
+    const evil = '<img src=x onerror="document.title=\'hacked\'">';
+    const a = document.createElement('div'); a.textContent = evil;
+    const b = document.createElement('div'); b.innerHTML = evil;
+    log('textContent children:', a.children.length, '| innerHTML children:', b.children.length, '| element created from text:', b.firstElementChild?.tagName);
+    await new Promise((r) => setTimeout(r, 300));        // give the broken image time to fail
+    log('document.title after innerHTML with untrusted input:', document.title || '(empty)');
+
+    // 7. storage
+    localStorage.setItem('cart', JSON.stringify(cart));
+    log('stored:', localStorage.getItem('cart'), '| parsed length:', JSON.parse(localStorage.getItem('cart')).length, '| missing key:', localStorage.getItem('nope'));
+    log('typeof window:', typeof window);
+    document.querySelector('#out').textContent = out.join('\n');
+  </script>
+</body>
+</html>
+
+// serve.mjs (node serve.mjs)
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+createServer((req, res) => {
+  if (req.url === '/api/products') {
+    res.setHeader('content-type', 'application/json');
+    return res.end(JSON.stringify([{ sku: 'M-1', name: 'Mug', price: 1200 }, { sku: 'T-2', name: 'Tea', price: 450 }]));
+  }
+  if (req.url === '/' ) { res.setHeader('content-type', 'text/html'); return res.end(readFileSync(new URL('./page.html', import.meta.url))); }
+  res.statusCode = 404; res.end();
+}).listen(8765);
+```
+
+```text
+items: 2 | first: M-1
+cart: ["T-2","M-1","T-2"] | counter shows 3
+after dynamic item: 4
+bubbling order: ["button","ul","body"]
+after stopPropagation: ["button"]
+search for mug (page not reloaded)
+textContent children: 0 | innerHTML children: 1 | element created from text: IMG
+document.title after innerHTML with untrusted input: hacked
+stored: ["T-2","M-1","T-2","NEW","M-1"] | parsed length: 5 | missing key: null
+typeof window: object
+```
+
+### Walkthrough
+
+- The list is built from `fetch` data: `createElement` creates nodes, `li.textContent = ...` writes text, `append` inserts. `dataset.sku` ties an element to data through the attribute `data-sku`. So the page gets exactly two list items (`items: 2`, first `M-1`).
+- One handler on `ul` serves all buttons: `event.target.closest('button.add')` finds the clicked button and `closest('li')` its row. Three programmatic clicks added `["T-2","M-1","T-2"]` and the counter showed `3`. The `NEW` button created later started to work without a new handler (`after dynamic item: 4`): this is the main advantage of delegation over a handler on every button.
+- An event bubbles from the target to the root: the order is `["button","ul","body"]`. `e.stopPropagation()` stops the rise and after it only the button itself fired. Stopping bubbling is rarely worth it: it breaks delegation and analytics that listen higher up.
+- A form reloads the page by default; `e.preventDefault()` cancels this action and `new FormData(form).get('q')` reads the field `q` (`mug`). `requestSubmit()` triggers the `submit` event just like a button press, including field validation.
+- The most important thing for security: the string `<img src=x onerror="...">` became harmless text through `textContent` (`children: 0`) but through `innerHTML` it turned into a live `IMG` element (`children: 1`), and after 300 ms its `onerror` handler ran code: `document.title` became `hacked`. This is cross-site scripting (XSS). User and server data is inserted through `textContent` or `createElement`; `innerHTML` is allowed only for trusted markup or after sanitization.
+- `localStorage` stores only strings: an object is serialized with `JSON.stringify` and read with `JSON.parse`; a missing key gives `null`. Data stays between reloads but is available to any script of the page, so secrets (access tokens) are not stored in it ([module 20](../20-security/basics.en.md)).
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| find an element | `querySelector`, `querySelectorAll` | CSS selectors |
+| create an element | `createElement`, `append` | safe |
+| insert foreign text | `textContent` | not parsed as HTML |
+| insert trusted markup | `innerHTML` (after sanitization) | otherwise XSS |
+| many identical elements | delegation on the parent | works for new ones |
+| stop a form reloading the page | `preventDefault` | own handling |
+| data from a server | `fetch` and `await response.json()` | promises |
+| data between visits | `localStorage` (strings) | not for secrets |
+| a complex interface | a component framework | ([React](../../../react/overview.en.md), [Angular](../../../angular/overview.en.md)) |
+
+Comparison: working with the DOM directly, as here, is simple and suits small pages; in large interfaces state and markup diverge and frameworks (React, Angular) solve this by building the DOM from a description of state. The same events exist in client-side C# applications ([Blazor](../../../blazor/overview.en.md)), but there is no direct access to `window` there. Node.js has no DOM: these APIs exist only in the browser (or in emulations like jsdom).
+
+## Try it yourself
+
+1. What happens if `closest('button.add')` is removed from the delegated handler and plain `event.target` is used?
+2. Replace `textContent` with `innerHTML` when outputting the product name from `/api/products`. What is the danger here?
+3. What will `JSON.parse(localStorage.getItem('nope'))` return and why is it not an error?
+
+<details>
+<summary>Answers</summary>
+
+1. A click on text inside a button (or on the `li` row itself) gives a different `target` and the handler can fire not on a button or not fire at all; `closest` finds the nearest button ancestor regardless of where the click landed.
+2. If the name comes from the server with markup (for example from another person's user input) it becomes live HTML and runs a script — XSS. The name has to be inserted as text.
+3. `getItem` returns `null` and `JSON.parse(null)` converts `null` to the string `"null"` and parses it as the JSON value `null`, so the result is `null` without an error; for `undefined` parsing would fail.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Thinking `fetch` rejects on `404` → ✅ check `response.ok`.
@@ -205,6 +378,16 @@ storage string {"a":1} null 2
 - ❌ A listener on each list element → ✅ delegation.
 - ❌ Expecting `removeEventListener` to remove an anonymous function → ✅ keep the reference or use `{ signal }`.
 - ❌ Storing objects in `localStorage` without JSON → ✅ `JSON.stringify`/`parse`.
+
+## Summary
+
+- The DOM is a tree of page objects; elements are found with `querySelector` and created with `createElement`.
+- Events bubble from the target to the root; delegation puts one handler on the parent and works for future elements.
+- Foreign data is inserted through `textContent`; `innerHTML` with an unsanitized string gives XSS.
+- `preventDefault` cancels the default action, `stopPropagation` bubbling.
+- `fetch` returns a promise; `localStorage` stores strings and is not suitable for secrets.
+
+**Next:** in the scenario objects were created by direct calls while the language lets you intercept property reads and writes and describe your own object behaviour. This is metaprogramming (`Proxy`, `Reflect`, symbols), the topic of [module 18](../18-metaprogramming/basics.en.md).
 
 ## Related materials
 
