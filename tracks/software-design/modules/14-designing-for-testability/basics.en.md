@@ -8,8 +8,8 @@ slug: 14-designing-for-testability
 part: 3
 tags: [testability,test-double,seam,pure-function,functional-core,dependency-injection,stub,spy,mock]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Designing for testability: basics
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+A test must be fast and repeatable. Code that reads the current time, a random number, the network or a file gives a different result on each run and its dependency is hidden in the function body. The module shows how to make such dependencies visible — through seams, parameters and interfaces — and how to replace real objects with test doubles; the through scenario on a greeting by the time of day, coupons and a payment gateway shows a stub, a spy and a simulated failure. It builds on dependency injection from [module 07](../07-dependency-injection/basics.en.md) (a parameter or a constructor as a seam) and on refactoring from [module 08](../08-code-smells-and-refactoring/basics.en.md); tests with pytest themselves are described in [testing in Python](../../../python/modules/12-testing-pytest/basics.en.md).
+
+By the end of the module the reader can:
+
+- find a hidden dependency that hinders a test;
+- make a seam: pass a clock or a generator as a parameter;
+- choose a stub, a spy or a simulated failure;
+- understand when a test uses a real dependency by mistake.
 
 ## How the code was verified
 
@@ -164,6 +175,117 @@ The stub `StubMailer(false)` checks the "mail did not go out" branch. The spy se
 - ❌ A double for every dependency, even a simple one → ✅ a double where the dependency is slow or nondeterministic.
 - ❌ Checking how private methods are called → ✅ checking the result and observable effects.
 - ❌ Global state between tests → ✅ a fresh environment for each test.
+
+## An analogy: a simulator instead of an airplane
+
+A pilot is trained on a simulator: the time of day, weather and an engine failure can be set at will and nothing will crash. A real airplane is a real network and real money; a simulator is a test double. A seam is the place where the levers of a simulator are connected instead of the levers of a real airplane.
+
+```mermaid
+flowchart LR
+    T[test] --> C[checkout]
+    C --> G{gateway}
+    G --> S[Stub: canned answer]
+    G --> Y[Spy: records calls]
+    G --> F[Failing: simulates error]
+    G -.production.-> R[real gateway]
+```
+
+## A scenario: time, randomness and a payment gateway
+
+`greet_hidden` reads the clock directly and `greet` accepts a function `now` with a real default value. `pick_coupon` accepts a random number generator. `StubGateway`, `SpyGateway` and `FailingGateway` replace the real `Gateway` which goes to the network. The script `testable.py` uses only the standard library (Python 3.13):
+
+```python
+import random
+from datetime import datetime
+
+# Hidden dependency: result depends on when the test runs.
+def greet_hidden():
+    return "morning" if datetime.now().hour < 12 else "afternoon"
+
+# Seam: the clock is a parameter with a production default.
+def greet(now=datetime.now):
+    return "morning" if now().hour < 12 else "afternoon"
+print("test 9h:", greet(lambda: datetime(2030, 1, 1, 9)), "| 15h:", greet(lambda: datetime(2030, 1, 1, 15)))
+
+# Randomness behind a seam.
+def pick_coupon(rng): return f"SAVE{rng.randint(10, 99)}"
+print("seeded:", pick_coupon(random.Random(1)), pick_coupon(random.Random(1)))
+
+# Test doubles for a payment gateway.
+class Gateway:
+    def charge(self, cents): raise RuntimeError("real network")
+class StubGateway:                 # returns canned answers
+    def charge(self, cents): return "ok"
+class SpyGateway:                  # records calls
+    def __init__(self): self.calls = []
+    def charge(self, cents): self.calls.append(cents); return "ok"
+class FailingGateway:              # simulates a failure
+    def charge(self, cents): raise ConnectionError("down")
+
+def checkout(gateway, cents):
+    try:
+        return gateway.charge(cents)
+    except ConnectionError:
+        return "retry later"
+print("stub:", checkout(StubGateway(), 500))
+spy = SpyGateway(); checkout(spy, 500); checkout(spy, 700)
+print("spy:", spy.calls)
+print("failure path:", checkout(FailingGateway(), 500))
+try: checkout(Gateway(), 500)
+except RuntimeError as e: print("real one in a test:", e)
+```
+
+```text
+test 9h: morning | 15h: afternoon
+seeded: SAVE27 SAVE27
+stub: ok
+spy: [500, 700]
+failure path: retry later
+real one in a test: real network
+```
+
+### Walkthrough
+
+- The seam with a clock: the parameter `now` allows substituting any time in a test so `9` o'clock gives `morning` and `15` gives `afternoon` regardless of when the test is run. In production code the parameter is not passed and `datetime.now` is used.
+- Randomness: two generators with the same seed (`random.Random(1)`) give the same coupon `SAVE27` so the result is reproducible. This is a general technique for anything nondeterministic.
+- The doubles: a stub returns a canned answer (`stub: ok`), a spy remembers calls (`spy: [500, 700]`) and allows checking what exactly was sent and `FailingGateway` triggers the error path that is hard to reproduce with a real network (`failure path: retry later`).
+- The last line (`real one in a test: real network`) shows the price of a mistake: if a real gateway gets into a test the test fails or, worse, goes to a real system. That is why a dependency should be passed explicitly and not created inside.
+
+## When to use what
+
+| Double | What it does | When to take |
+|---|---|---|
+| a stub | returns canned answers | the result of the dependency is needed |
+| a spy | remembers calls | it is needed to check what was sent |
+| a failure simulation | throws an error | checking error handling |
+| a fake | a simplified working implementation, e.g. an in-memory database | behavior is needed but without infrastructure |
+| a real dependency | a real system | an integration test separate from unit tests |
+
+Comparison: ready mocking libraries (`unittest.mock`, `freezegun` for time) are convenient but hide the seam: an explicit parameter is visible to the reader and works without magic. Integration tests with a real database and network are still needed but are run separately and marked.
+
+## Try it yourself
+
+1. Call `greet` with hour `12`. What is returned and why is it important to check?
+2. Create `random.Random(2)` instead of `Random(1)`. Will the coupon change?
+3. How does a spy differ from a stub in a check of `checkout`?
+
+<details>
+<summary>Answers</summary>
+
+1. `afternoon` is returned: the condition `hour < 12` is false on the boundary. Boundary values are the first thing to check and a seam allows setting them exactly.
+2. Yes, `SAVE17` will result: another seed gives another sequence. A seed fixes the result and does not switch randomness off.
+3. A stub answers but remembers nothing: the returned value is checked through it. A spy records calls and allows checking that the sum `500` went to the gateway exactly once.
+
+</details>
+
+## Summary
+
+- A hidden dependency — time, randomness, network, files, global state — hinders a test.
+- A seam is a parameter, a constructor or an interface through which behavior is replaced without editing code.
+- A stub answers, a spy remembers and a failure simulation checks the error path.
+- A test must not accidentally go to a real system.
+
+**Next:** code is designed to be checkable; how to design the interface of a program for other programs — resources, methods and status codes — is in the module [REST architecture](../15-rest-architecture/basics.en.md).
 
 ## Related materials
 
