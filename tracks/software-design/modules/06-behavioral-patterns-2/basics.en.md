@@ -8,8 +8,8 @@ slug: 06-behavioral-patterns-2
 part: 2
 tags: [gof,behavioral-patterns,iterator,chain-of-responsibility,mediator,memento,visitor,interpreter]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Behavioural patterns, part 2: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+The second group of behavioral patterns answers the questions "how to traverse a structure without knowing it", "who will handle a request", "how to remove direct links between components", "how to restore a previous state" and "how to add an operation without changing node classes". The module analyzes the iterator, chain of responsibility, mediator, memento, visitor and interpreter; the through scenario on orders traverses a category tree, checks an order by a chain of checks, links form fields through a mediator, rolls text back with a snapshot, evaluates and prints an expression and parses a simple discount rule. It continues [module 05](../05-behavioral-patterns-1/basics.en.md) (strategy, observer, command, state) and uses the idea of a common interface from [module 04](../04-structural-patterns/basics.en.md).
+
+By the end of the module the reader can:
+
+- traverse a tree with a generator without exposing its structure;
+- build a chain of checks and explain why order matters;
+- gather component interaction rules in a mediator;
+- save and restore state with an immutable snapshot;
+- add a new operation over an expression tree without editing nodes.
 
 ## How the code was verified
 
@@ -511,6 +523,169 @@ The order of links matters: the check of identity goes before the limit check. T
 - ❌ A snapshot that holds a reference to a mutable object → ✅ copy or use immutable data.
 - ❌ Visitor for a set of types that keeps growing → ✅ `match`/`switch` or methods in the types themselves.
 - ❌ Interpreter for a large language → ✅ a parser generator or a ready library.
+
+## An analogy: an airport
+
+Planes do not agree with each other — they speak to the controller and he decides who lands (a mediator). A passenger passes check-in, passport control and screening and any point can stop them (a chain of responsibility). A guide leads through halls without showing the building plan (an iterator). A photo of luggage before departure allows checking later what changed (a memento). An inspector comes to each hall with their own checklist while the halls remain the same (a visitor).
+
+```mermaid
+flowchart LR
+    O[order] --> S[StockCheck]
+    S -->|ok| F[FraudCheck]
+    F -->|ok| A[accepted]
+    S -->|too many| R1[rejected: stock]
+    F -->|too large| R2[rejected: fraud]
+```
+
+## A scenario: order checks and an expression tree
+
+`walk` is a generator traversing a dictionary-tree of categories. `StockCheck` and `FraudCheck` are links of a chain: each either rejects the order or passes it on. `CheckoutForm` is a mediator between `CountrySelect` and `VatField`. `Snapshot` is an immutable snapshot of the editor text. The functions `evaluate` and `show` are two operations over one expression tree; `interpret` parses a rule of the form `amount > 100`. The script `behavioral2.py` uses only the standard library (Python 3.13):
+
+```python
+from dataclasses import dataclass
+
+# Iterator: a generator walks a category tree without exposing its structure.
+tree = {"name": "shop", "children": [
+    {"name": "books", "children": [{"name": "novels", "children": []}]},
+    {"name": "toys", "children": []}]}
+def walk(node, depth=0):
+    yield depth, node["name"]
+    for child in node["children"]:
+        yield from walk(child, depth + 1)
+print("iterator:", list(walk(tree)))
+
+# Chain of responsibility: each handler decides to handle or pass on.
+class Handler:
+    def __init__(self, nxt=None): self.nxt = nxt
+    def handle(self, order):
+        if self.nxt: return self.nxt.handle(order)
+        return "accepted"
+class StockCheck(Handler):
+    def handle(self, order):
+        if order["qty"] > 10: return "rejected: stock"
+        return super().handle(order)
+class FraudCheck(Handler):
+    def handle(self, order):
+        if order["amount"] > 1000: return "rejected: fraud"
+        return super().handle(order)
+chain = StockCheck(FraudCheck())
+for o in ({"qty": 1, "amount": 50}, {"qty": 20, "amount": 5000}, {"qty": 1, "amount": 5000}):
+    print("chain:", chain.handle(o))
+
+# Mediator: components talk to the mediator, not to each other.
+class VatField:
+    def __init__(self): self.visible = False
+class CountrySelect:
+    def __init__(self, mediator): self.mediator, self.value = mediator, ""
+    def choose(self, country):
+        self.value = country
+        self.mediator.changed(self)
+class CheckoutForm:                       # the mediator: all rules in one place
+    def __init__(self):
+        self.vat = VatField()
+        self.country = CountrySelect(self)
+    def changed(self, source):
+        if source is self.country:
+            self.vat.visible = self.country.value in {"DE", "FR"}
+form = CheckoutForm()
+form.country.choose("DE"); shown = form.vat.visible
+form.country.choose("US")
+print("mediator:", shown, form.vat.visible)
+
+# Memento: a snapshot of the state taken without exposing internals.
+@dataclass(frozen=True)
+class Snapshot:
+    text: str
+class Editor:
+    def __init__(self): self.text = ""
+    def save(self): return Snapshot(self.text)
+    def restore(self, s): self.text = s.text
+e = Editor(); e.text = "v1"; snap = e.save(); e.text = "v2"; e.restore(snap)
+print("memento:", e.text)
+
+# Visitor: a new operation over a closed set of node types.
+@dataclass
+class Num: v: float
+@dataclass
+class Add: l: object; r: object
+@dataclass
+class Mul: l: object; r: object
+def evaluate(n):
+    match n:
+        case Num(v): return v
+        case Add(l, r): return evaluate(l) + evaluate(r)
+        case Mul(l, r): return evaluate(l) * evaluate(r)
+def show(n):
+    match n:
+        case Num(v): return str(v)
+        case Add(l, r): return f"({show(l)} + {show(r)})"
+        case Mul(l, r): return f"({show(l)} * {show(r)})"
+expr = Add(Num(2), Mul(Num(3), Num(4)))
+print("visitor:", show(expr), "=", evaluate(expr))
+
+# Interpreter: a tiny discount rule language parsed into the same kind of tree.
+def interpret(rule: str, order: dict) -> bool:
+    field, op, value = rule.split()
+    left = order[field]
+    return {">": left > float(value), "<": left < float(value)}[op]
+print("interpreter:", interpret("amount > 100", {"amount": 150}), interpret("amount < 100", {"amount": 150}))
+```
+
+```text
+iterator: [(0, 'shop'), (1, 'books'), (2, 'novels'), (1, 'toys')]
+chain: accepted
+chain: rejected: stock
+chain: rejected: fraud
+mediator: True False
+memento: v1
+visitor: (2 + (3 * 4)) = 14
+interpreter: True False
+```
+
+### Walkthrough
+
+- The iterator: `walk` yields pairs "depth — name" (`(2, 'novels')`) and the caller does not know that dictionaries are inside. A generator creates values lazily but is traversed once.
+- The chain: the first order passed both links (`accepted`), the second was stopped by `StockCheck` (`rejected: stock`) — it did not reach `FraudCheck`, the third was rejected at the second link (`rejected: fraud`). The order of links is set when the chain is built and affects the reason for rejection.
+- The mediator: fields do not know each other — `CountrySelect` tells `CheckoutForm` and the rule "VAT is visible for DE and FR" lives in one place; after choosing `DE` the field is visible (`True`), after `US` it is not (`False`). The risk: over time a mediator grows into a "god object".
+- The memento: `Snapshot` is immutable, so after `restore` the text returned to `v1`. The visitor: `show` and `evaluate` are two operations over `Add`, `Mul` and `Num` added without editing nodes (`(2 + (3 * 4)) = 14`); in Python pattern matching is natural for this and the classic visitor with `accept` is needed in languages without it. The interpreter: a rule from a string becomes a check; for complex languages ready parsers are used.
+
+## When to use what
+
+| Pattern | Suits | Does not suit, better |
+|---|---|---|
+| an iterator | traversing a collection or a tree | an ordinary list: a `for` loop |
+| a chain of responsibility | several checks, the order changes | order and set are constant: a plain function |
+| a mediator | many "everyone to everyone" links | two components |
+| a memento | undo, snapshots, drafts | the state is huge: store changes (commands) |
+| a visitor | many operations over a stable set of types | the set of types grows often |
+| an interpreter | a small rule language | a complex grammar: a ready parser |
+
+Comparison: a chain of responsibility is similar to the middleware pipeline of web servers (see [ASP.NET Core](../../../aspnet-core/overview.en.md)); a mediator is close to the observer from [module 05](../05-behavioral-patterns-1/basics.en.md) but centralizes rules; a memento complements a command with `undo`. The iterator in Python and C# is built into the language (`for`, `yield`) so a separate class is almost never written.
+
+## Try it yourself
+
+1. Build the chain the other way: `FraudCheck(StockCheck())`. What will the order with `qty=20` and `amount=5000` return?
+2. Call `len(list(g))` twice for one generator `g = walk(tree)`. What results?
+3. Assign `form.country.value = "DE"` directly without `choose`. Will the VAT field become visible?
+
+<details>
+<summary>Answers</summary>
+
+1. `rejected: fraud`: now the fraud check fires first. The order of the chain determines which reason is named.
+2. `4` and `0`: a generator is exhausted in one pass. For another traversal create a new generator with `walk(tree)`.
+3. No, it remains `False`: the rule fires only in `changed` and direct assignment bypasses it. That is why changes to components are made only through methods that notify the mediator.
+
+</details>
+
+## Summary
+
+- An iterator hides the structure of a collection; in modern languages it is a generator.
+- A chain of responsibility splits checks into links and their order affects the result.
+- A mediator centralizes interaction rules but can grow.
+- A memento is an immutable snapshot for rollback.
+- A visitor adds operations over a stable set of types and an interpreter parses a small language.
+
+**Next:** the design patterns are described; how to give objects their dependencies without creating them inside is in the module [Dependency injection](../07-dependency-injection/basics.en.md).
 
 ## Related materials
 
