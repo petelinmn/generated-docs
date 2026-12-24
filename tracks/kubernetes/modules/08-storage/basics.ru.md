@@ -24,6 +24,17 @@ updated: 2026-11-22
 
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-08`: `kubectl create namespace learn-08`. В kind по умолчанию есть StorageClass `standard` с провайдером `rancher.io/local-path`: диски создаются как каталоги на ноде.
 
+## О чём этот модуль
+
+Pod одноразов: при пересоздании файловая система контейнера возвращается к состоянию образа ([модуль 04](../04-pods/basics.ru.md)). Базе заказов и загрузкам пользователей нужно место, которое переживает Pod. Этот модуль объясняет, как Kubernetes отделяет «запрос на диск» от самого диска.
+
+К концу модуля читатель умеет:
+
+- отличать временные тома (`emptyDir`) от постоянных;
+- описать цепочку PersistentVolumeClaim → PersistentVolume → StorageClass;
+- создать PVC, подключить его к Pod'у и убедиться, что данные переживают удаление Pod'а;
+- объяснить, почему PVC бывает `Pending` и что происходит с данными при удалении PVC.
+
 ## Зачем это нужно
 
 Данные внутри контейнера исчезают при его пересоздании: образ неизменяем, а слой для записи удаляется вместе с контейнером ([модуль 01](../01-containers/basics.ru.md#данные-слой-для-записи-и-volume)). Приложениям с состоянием (базы данных, загрузки пользователей) нужно место, которое переживает под.
@@ -161,6 +172,107 @@ $ docker exec learn-control-plane sh -c "ls /var/local-path-provisioner/"
 
 > ⚠️ Политика `Delete` (по умолчанию у динамически выделенных томов) стирает данные вместе с PVC. Для важных данных используйте `Retain` ([продвинутая теория](advanced.ru.md#политика-освобождения-reclaimpolicy)).
 
+## Сценарий: журнал заказов переживает Pod
+
+Сервису заказов нужен файл `/data/orders.log`, который не теряется при замене Pod'а. Манифест `pvc.yaml` объявляет запрос на 100 МиБ (PVC `orders-data`) и Pod `db-1`, который при старте дописывает строку в журнал на смонтированном томе:
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: orders-data}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 100Mi}}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: db-1}
+spec:
+  containers:
+    - name: db
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sh", "-c", "echo order-1001 >> /data/orders.log; sleep 3600"]
+      volumeMounts: [{name: data, mountPath: /data}]
+  volumes:
+    - name: data
+      persistentVolumeClaim: {claimName: orders-data}
+```
+
+Применение, проверка привязки, удаление Pod'а и запуск второго Pod'а (`db-2`, тот же манифест с другим именем и другой строкой) с тем же PVC:
+
+```text
+$ kubectl get sc
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false
+$ kubectl -n learn-s08 apply -f pvc.yaml
+persistentvolumeclaim/orders-data created
+pod/db-1 created
+$ kubectl -n learn-s08 get pvc
+NAME          STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS
+orders-data   Bound    pvc-1c3a8b98-09eb-473f-81fa-5c0b5e402bf3   100Mi      RWO            standard
+$ kubectl -n learn-s08 delete pod db-1 --wait
+$ kubectl -n learn-s08 apply -f pvc.yaml        # db-2 + the same PVC
+persistentvolumeclaim/orders-data unchanged
+pod/db-2 created
+$ kubectl -n learn-s08 exec db-2 -- cat /data/orders.log
+order-1001
+order-1002
+```
+
+### Разбор
+
+- PVC не потребовал создавать диск вручную: в кластере есть StorageClass `standard` по умолчанию (`(default)`), и его provisioner `rancher.io/local-path` создал PV `pvc-1c3a…` нужного размера. Это динамическое выделение (dynamic provisioning).
+- Режим `WaitForFirstConsumer` отложил создание диска до появления Pod'а: PVC стал `Bound` только после запуска `db-1`, когда планировщик уже выбрал узел.
+- `ACCESS MODES RWO` (ReadWriteOnce) означает, что том монтируется на запись одним узлом. Это ограничение уровня узла, а не Pod'а, поэтому реплики Deployment с общим RWO-томом часто не подходят (для баз используют StatefulSet, [модуль 12](../12-workloads/basics.ru.md)).
+- Строка `order-1001` записана первым Pod'ом, `order-1002` — вторым: файл пережил удаление `db-1`, потому что жизнь данных привязана к PVC, а не к Pod'у.
+- `apply` повторно сообщил `unchanged` для PVC: объект уже существует и не менялся, поэтому новый Pod подключился к тому же диску.
+- После `delete pvc` PV исчез (`kubectl get pv` пуст): политика `Delete` StorageClass `standard` удаляет диск вместе с запросом.
+
+### Когда PVC зависает
+
+Частая причина `Pending` — ссылка на несуществующий класс. PVC с `storageClassName: fast-ssd` в этом кластере:
+
+```text
+$ kubectl -n learn-s08 get pvc bad
+NAME   STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS
+bad    Pending                                      fast-ssd
+$ kubectl -n learn-s08 describe pvc bad | tail -2
+  Warning  ProvisioningFailed  3s  persistentvolume-controller  storageclass.storage.k8s.io "fast-ssd" not found
+```
+
+Причина указана в событиях (`Events`) команды `describe`. Это отличается от «нормального» `Pending` при `WaitForFirstConsumer`, где событие сообщает лишь об ожидании первого потребителя. Лечение: создать класс или указать существующий (`kubectl get sc`).
+
+## Когда что использовать
+
+| Задача | Решение | Почему |
+|---|---|---|
+| кеш или рабочий каталог, терять не жалко | `emptyDir` | живёт с Pod'ом, ничего не настраивается |
+| база, загрузки, любые данные, переживающие Pod | PVC с динамическим классом | данные привязаны к PVC |
+| конфигурация и секреты | ConfigMap и Secret ([модуль 07](../07-config-and-secrets/basics.ru.md)) | это не хранилище данных |
+| общий каталог для многих реплик | том с режимом RWX (NFS, облачные файловые системы) | RWO не делится между узлами |
+| состояние базы с репликами | StatefulSet с `volumeClaimTemplates` | у каждой реплики свой PVC |
+| важные данные при удалении PVC | StorageClass с `Retain` и резервные копии | `Delete` стирает диск |
+
+Сравнение: в Docker аналог — именованный том ([модуль о Docker](../../../docker/modules/04-volumes-and-data/basics.ru.md)), но он привязан к одному хосту. В Kubernetes том описывается независимо от узла, и кластер сам выбирает, где его создать и куда подключить. Цена — дополнительные объекты и ограничения режимов доступа.
+
+## Попробуйте сами
+
+1. Удалите Pod `db-1` и создайте его снова с тем же PVC. Сохранится ли `/data/orders.log`?
+2. Создайте PVC со `storageClassName: fast-ssd`. В каком состоянии он окажется и где искать причину?
+3. Удалите PVC после удаления всех Pod'ов. Что случится с PV и данными?
+4. Почему PVC без Pod'а в kind остаётся `Pending`, хотя ошибки нет?
+
+<details>
+<summary>Ответы</summary>
+
+1. Да: после создания второго Pod'а файл содержит обе строки, `order-1001` и `order-1002`.
+2. `Pending`; в `kubectl describe pvc` событие `ProvisioningFailed`: `storageclass.storage.k8s.io "fast-ssd" not found`.
+3. PV исчезает (`kubectl get pv` — `No resources found`), данные удаляются: у StorageClass `standard` политика `Delete`.
+4. Режим `WaitForFirstConsumer`: диск создаётся только после появления Pod'а, которому он нужен.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Хранить данные в `emptyDir` и ждать, что они переживут под → ✅ PVC.
@@ -168,6 +280,16 @@ $ docker exec learn-control-plane sh -c "ls /var/local-path-provisioner/"
 - ❌ Удалять PVC важных данных при политике `Delete` → ✅ перед удалением проверьте `reclaimPolicy` и сделайте резервную копию.
 - ❌ Искать PV в namespace → ✅ PV — объект уровня кластера, namespace у него нет.
 - ❌ Запускать приложение с состоянием как Deployment на несколько реплик с одним PVC → ✅ StatefulSet (модуль 12).
+
+## Итоги
+
+- Данные в контейнере исчезают вместе с ним; постоянные данные хранят на томе, привязанном к PVC.
+- PVC — запрос на диск, PV — сам диск, StorageClass описывает, как его создать; в большинстве кластеров диск создаётся автоматически.
+- Данные переживают Pod, но не PVC: при политике `Delete` удаление PVC стирает диск.
+- `Pending` у PVC — либо ожидание первого Pod'а (`WaitForFirstConsumer`), либо ошибка; причина в `describe`.
+- RWO-том подключается к одному узлу, поэтому для баз с репликами нужен StatefulSet.
+
+**Дальше:** приложение теперь хранит данные и имеет адрес внутри кластера, но снаружи до него не достучаться. [Модуль 09](../09-ingress-and-gateway-api/basics.ru.md) показывает, как открыть HTTP-доступ из внешнего мира.
 
 ## Связанные материалы
 

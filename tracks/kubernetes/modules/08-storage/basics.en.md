@@ -24,6 +24,17 @@ updated: 2026-11-22
 
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-08`: `kubectl create namespace learn-08`. kind has a default StorageClass `standard` with the provisioner `rancher.io/local-path`: disks are created as directories on the node.
 
+## What this module is about
+
+A Pod is disposable: on recreation the container's filesystem returns to the image state ([module 04](../04-pods/basics.en.md)). An orders database and user uploads need a place that outlives a Pod. This module explains how Kubernetes separates a "request for a disk" from the disk itself.
+
+By the end of the module the reader can:
+
+- tell temporary volumes (`emptyDir`) from persistent ones;
+- describe the chain PersistentVolumeClaim → PersistentVolume → StorageClass;
+- create a PVC, attach it to a Pod and confirm that data survives deleting the Pod;
+- explain why a PVC can be `Pending` and what happens to the data when a PVC is deleted.
+
 ## Why it matters
 
 Data inside a container disappears when it is recreated: the image is immutable, and the writable layer is deleted with the container ([module 01](../01-containers/basics.en.md#data-the-writable-layer-and-volumes)). Applications with state (databases, user uploads) need a place that outlives the pod.
@@ -161,6 +172,107 @@ $ docker exec learn-control-plane sh -c "ls /var/local-path-provisioner/"
 
 > ⚠️ The `Delete` policy (the default for dynamically provisioned volumes) wipes the data together with the PVC. For important data use `Retain` ([advanced](advanced.en.md#reclaim-policy-reclaimpolicy)).
 
+## A scenario: the order log survives the Pod
+
+The orders service needs a file `/data/orders.log` that is not lost when the Pod is replaced. The manifest `pvc.yaml` declares a request for 100 MiB (PVC `orders-data`) and a Pod `db-1` that appends a line to the log on the mounted volume at startup:
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: orders-data}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 100Mi}}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: db-1}
+spec:
+  containers:
+    - name: db
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sh", "-c", "echo order-1001 >> /data/orders.log; sleep 3600"]
+      volumeMounts: [{name: data, mountPath: /data}]
+  volumes:
+    - name: data
+      persistentVolumeClaim: {claimName: orders-data}
+```
+
+Applying, checking the binding, deleting the Pod and starting a second Pod (`db-2`, the same manifest with another name and another line) with the same PVC:
+
+```text
+$ kubectl get sc
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false
+$ kubectl -n learn-s08 apply -f pvc.yaml
+persistentvolumeclaim/orders-data created
+pod/db-1 created
+$ kubectl -n learn-s08 get pvc
+NAME          STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS
+orders-data   Bound    pvc-1c3a8b98-09eb-473f-81fa-5c0b5e402bf3   100Mi      RWO            standard
+$ kubectl -n learn-s08 delete pod db-1 --wait
+$ kubectl -n learn-s08 apply -f pvc.yaml        # db-2 + the same PVC
+persistentvolumeclaim/orders-data unchanged
+pod/db-2 created
+$ kubectl -n learn-s08 exec db-2 -- cat /data/orders.log
+order-1001
+order-1002
+```
+
+### Walkthrough
+
+- The PVC did not require creating a disk by hand: the cluster has a default StorageClass `standard` (`(default)`), and its provisioner `rancher.io/local-path` created a PV `pvc-1c3a…` of the requested size. This is dynamic provisioning.
+- The `WaitForFirstConsumer` mode postponed creating the disk until a Pod appeared: the PVC became `Bound` only after `db-1` started, when the scheduler had already chosen a node.
+- `ACCESS MODES RWO` (ReadWriteOnce) means the volume is mounted for writing by one node. This is a node-level limit, not a Pod-level one, so Deployment replicas sharing an RWO volume often do not fit (databases use a StatefulSet, [module 12](../12-workloads/basics.en.md)).
+- The line `order-1001` was written by the first Pod, `order-1002` by the second: the file survived deleting `db-1` because the data's life is tied to the PVC, not to the Pod.
+- `apply` reported `unchanged` for the PVC: the object already exists and did not change, so the new Pod attached to the same disk.
+- After `delete pvc` the PV disappeared (`kubectl get pv` is empty): the `Delete` policy of the `standard` StorageClass removes the disk together with the claim.
+
+### When a PVC hangs
+
+A frequent cause of `Pending` is a reference to a non-existent class. A PVC with `storageClassName: fast-ssd` in this cluster:
+
+```text
+$ kubectl -n learn-s08 get pvc bad
+NAME   STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS
+bad    Pending                                      fast-ssd
+$ kubectl -n learn-s08 describe pvc bad | tail -2
+  Warning  ProvisioningFailed  3s  persistentvolume-controller  storageclass.storage.k8s.io "fast-ssd" not found
+```
+
+The reason is in the `Events` of `describe`. This differs from the "normal" `Pending` under `WaitForFirstConsumer`, where the event only says it is waiting for the first consumer. The cure: create the class or name an existing one (`kubectl get sc`).
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| a cache or a working directory, losing it is fine | `emptyDir` | lives with the Pod, nothing to configure |
+| a database, uploads, any data that outlives a Pod | a PVC with a dynamic class | data is tied to the PVC |
+| configuration and secrets | ConfigMap and Secret ([module 07](../07-config-and-secrets/basics.en.md)) | not a data store |
+| a shared directory for many replicas | an RWX volume (NFS, cloud file systems) | RWO is not shared between nodes |
+| database state with replicas | a StatefulSet with `volumeClaimTemplates` | each replica gets its own PVC |
+| important data when a PVC is deleted | a StorageClass with `Retain` and backups | `Delete` wipes the disk |
+
+Comparison: in Docker the analogue is a named volume ([the Docker module](../../../docker/modules/04-volumes-and-data/basics.en.md)), but it is tied to one host. In Kubernetes a volume is described independently of the node, and the cluster itself chooses where to create it and where to attach it. The price is extra objects and access-mode restrictions.
+
+## Try it yourself
+
+1. Delete the Pod `db-1` and create it again with the same PVC. Will `/data/orders.log` survive?
+2. Create a PVC with `storageClassName: fast-ssd`. What state will it be in and where to look for the reason?
+3. Delete the PVC after deleting all Pods. What happens to the PV and the data?
+4. Why does a PVC without a Pod stay `Pending` in kind although there is no error?
+
+<details>
+<summary>Answers</summary>
+
+1. Yes: after the second Pod is created the file contains both lines, `order-1001` and `order-1002`.
+2. `Pending`; `kubectl describe pvc` shows the event `ProvisioningFailed`: `storageclass.storage.k8s.io "fast-ssd" not found`.
+3. The PV disappears (`kubectl get pv` — `No resources found`), the data is deleted: the `standard` StorageClass has the `Delete` policy.
+4. The `WaitForFirstConsumer` mode: the disk is created only when a Pod that needs it appears.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Keeping data in `emptyDir` and expecting it to outlive the pod → ✅ a PVC.
@@ -168,6 +280,16 @@ $ docker exec learn-control-plane sh -c "ls /var/local-path-provisioner/"
 - ❌ Deleting the PVC of important data under the `Delete` policy → ✅ check `reclaimPolicy` and take a backup before deleting.
 - ❌ Looking for a PV in a namespace → ✅ a PV is a cluster-level object, it has no namespace.
 - ❌ Running a stateful application as a Deployment of several replicas with one PVC → ✅ a StatefulSet (module 12).
+
+## Summary
+
+- Data in a container disappears with it; persistent data is kept on a volume tied to a PVC.
+- A PVC is a request for a disk, a PV is the disk itself, a StorageClass describes how to create it; in most clusters the disk is created automatically.
+- Data survives a Pod but not a PVC: with the `Delete` policy deleting the PVC wipes the disk.
+- A PVC `Pending` is either waiting for the first Pod (`WaitForFirstConsumer`) or an error; the reason is in `describe`.
+- An RWO volume attaches to one node, so databases with replicas need a StatefulSet.
+
+**Next:** the application now stores data and has an address inside the cluster, but cannot be reached from outside. [Module 09](../09-ingress-and-gateway-api/basics.en.md) shows how to open HTTP access from the outside world.
 
 ## Related materials
 
