@@ -9,7 +9,7 @@ part: 1
 tags: [kubernetes, architecture, control-plane, api-server, etcd, scheduler, kubelet, controller]
 versions: "Kubernetes 1.37.0 (kind v0.34, containerd 2.3.4), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Архитектура Kubernetes: базовая теория
@@ -25,6 +25,17 @@ updated: 2026-12-10
 ## Подготовка стенда
 
 Команды модуля повторяются на кластере kind `learn` в namespace `learn-02`. Пошаговая инструкция от пустого терминала до очистки, с комментариями к каждой команде, — в [практикуме](practice.ru.md#часть-0-подготовка): он готовит кластер, namespace и Deployment `web`. В этом файле команды только упоминаются, а выводы показывают результат.
+
+## О чём этот модуль
+
+После [модуля о контейнерах](../01-containers/overview.ru.md) известно, как запустить один контейнер. Модуль отвечает на вопрос, чем кластер Kubernetes отличается от десятков запущенных вручную контейнеров: какие компоненты в нём работают, кто принимает решения и как система сама возвращает желаемое состояние после сбоя.
+
+К концу модуля читатель умеет:
+
+- назвать компоненты кластера и их роли;
+- найти компоненты управляющей плоскости в работающем kind-кластере;
+- проследить по событиям путь от `kubectl create deployment` до запущенного контейнера;
+- объяснить самовосстановление через цепочку владельцев Pod → ReplicaSet → Deployment.
 
 ## Зачем это нужно
 
@@ -176,12 +187,107 @@ web-689b9bdbdd-r4tkv  1/1    Running  3s
 
 Появился новый под `r4tkv` (возраст 3 с): ReplicaSet заметил, что реплик стало меньше желаемых двух, и создал недостающий.
 
+## Сценарий: кто отвечает за каждую реплику
+
+Интернет-магазин запускает два экземпляра сервиса `shop`. Чтобы понять, как кластер поддерживает их число, достаточно создать Deployment во временном пространстве имён `learn-s02` и посмотреть три вещи: цепочку владельцев объектов, узел, на который назначен Pod, и события.
+
+```bash
+kubectl create namespace learn-s02
+kubectl -n learn-s02 create deployment shop --image=nginx:1.29 --replicas=2
+kubectl -n learn-s02 rollout status deploy/shop --timeout=120s
+POD=$(kubectl -n learn-s02 get pod -o name | head -1)
+kubectl -n learn-s02 get $POD -o jsonpath='{.metadata.ownerReferences[0].kind}/{.metadata.ownerReferences[0].name}{"\n"}'
+RS=$(kubectl -n learn-s02 get rs -o name)
+kubectl -n learn-s02 get $RS -o jsonpath='{.metadata.ownerReferences[0].kind}/{.metadata.ownerReferences[0].name}{"\n"}'
+kubectl -n learn-s02 get $POD -o jsonpath='{.spec.nodeName}{"\n"}'
+kubectl -n learn-s02 get events --sort-by=.metadata.creationTimestamp -o custom-columns=REASON:.reason,SOURCE:.reportingComponent,MSG:.message
+```
+
+```text
+deployment "shop" successfully rolled out
+ReplicaSet/shop-bb79654b4
+Deployment/shop
+learn-control-plane
+REASON              SOURCE                  MSG
+Scheduled           default-scheduler       Successfully assigned learn-s02/shop-bb79654b4-mvrt6 to learn-control-plane
+Scheduled           default-scheduler       Successfully assigned learn-s02/shop-bb79654b4-n586s to learn-control-plane
+SuccessfulCreate    replicaset-controller   Created pod: shop-bb79654b4-n586s
+SuccessfulCreate    replicaset-controller   Created pod: shop-bb79654b4-mvrt6
+ScalingReplicaSet   deployment-controller   Scaled up replica set shop-bb79654b4 from 0 to 2
+Pulled              kubelet                 Container image "nginx:1.29" already present on machine
+Created             kubelet                 Created container: nginx
+Started             kubelet                 Started container nginx
+(повтор Pulled/Created/Started для второго пода)
+```
+
+### Разбор
+
+- Pod `shop-bb79654b4-mvrt6` принадлежит ReplicaSet `shop-bb79654b4`, а тот — Deployment `shop`. Эта цепочка `ownerReferences` — основа самовосстановления: контроллер ReplicaSet отвечает за свои Pod'ы, Deployment — за свои ReplicaSet'ы.
+- В колонке `SOURCE` видны разные компоненты: `deployment-controller` создал ReplicaSet, `replicaset-controller` — два Pod'а, `default-scheduler` назначил узел, `kubelet` запустил контейнеры. Каждый занят только своей частью и общается через API-сервер.
+- Порядок строк внутри одной секунды в выводе условный (события сортируются по времени создания с точностью до секунды), поэтому `Scheduled` может оказаться выше `SuccessfulCreate`; логическая последовательность — создание, назначение, запуск.
+- Образ не скачивался (`already present on machine`): он остался на узле после предыдущих модулей, поэтому запуск занял секунды.
+- Узел единственный (`learn-control-plane`): в kind управляющая плоскость и рабочий узел совмещены.
+
+## Контроллер возвращает состояние: два эксперимента
+
+Что произойдёт, если сломать цепочку? Удаление ReplicaSet (`kubectl -n learn-s02 delete rs -l app=shop`) и затем `kubectl -n learn-s02 get rs,pods`:
+
+```text
+replicaset.apps/shop-bb79654b4 2 2
+pod/shop-bb79654b4-qk79x 1/1 Running
+pod/shop-bb79654b4-rn7sz 1/1 Running
+```
+
+ReplicaSet создан заново с тем же именем, а Pod'ы — новые (суффиксы `qk79x`, `rn7sz`, а не прежние): Deployment заметил, что подчинённого объекта нет, и воссоздал его. Это тот же цикл «сравнить желаемое с фактическим и устранить разницу», который повторяется на каждом уровне.
+
+Второй эксперимент: `kubectl -n learn-s02 scale deploy/shop --replicas=0`. Через несколько секунд `kubectl get pods` отвечает `No resources found in learn-s02 namespace.`, а `kubectl get deploy shop` показывает `0/0`. Кластер не «ломается» при нуле реплик: желаемое состояние изменилось, и контроллер привёл факт в соответствие. Очистка: `kubectl delete namespace learn-s02`.
+
+## Когда что использовать
+
+| Ситуация | Решение | Почему |
+|---|---|---|
+| один контейнер на одной машине, отдельный сервис | Docker или Compose ([трек Docker](../../../docker/overview.ru.md)) | кластер избыточен |
+| несколько сервисов на одном хосте | Docker Compose | проще, достаточно для разработки |
+| десятки сервисов, нужны самовосстановление и обновления без простоя | Kubernetes | контроллеры поддерживают желаемое состояние |
+| учёба и проверка манифестов | kind ([модуль 03](../03-local-cluster-and-kubectl/overview.ru.md)) | кластер в контейнерах за минуту |
+| не хочется управлять управляющей плоскостью | управляемый Kubernetes облака | провайдер ведёт API-сервер и etcd |
+| простая задача по расписанию | systemd timer или cron | кластер не нужен |
+
+Сравнение с похожими системами: Docker Swarm проще, но менее распространён; Nomad гибок и не требует контейнеров; для виртуальных машин аналог — оркестраторы облаков. В Kubernetes выигрыш даёт общая модель «объект с желаемым состоянием и контроллер», расширяемая своими ресурсами ([модуль 19](../19-crd-and-operators/overview.ru.md)).
+
+## Попробуйте сами
+
+1. Удалите один Pod деплоймента `shop` и посмотрите, что произойдёт с именами Pod'ов. Почему появился новый, а не вернулся прежний?
+2. Откуда в событиях берётся строка `Scheduled`? Какой компонент её пишет?
+3. Удалите Deployment: `kubectl -n learn-s02 delete deploy shop`. Что станет с ReplicaSet и Pod'ами?
+4. Какая цепочка владельцев у Pod'а, созданного командой `kubectl run solo --image=nginx:1.29`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Появляется Pod с новым суффиксом: Pod — одноразовый объект, ReplicaSet создаёт новый, а не воскрешает удалённый (см. «Самовосстановление» выше).
+2. `default-scheduler`: он выбирает узел и записывает назначение (в колонке `SOURCE` видно имя компонента).
+3. Удаляются и ReplicaSet, и Pod'ы: объекты подчинены владельцу, и сборка мусора удаляет «осиротевшие» зависимые объекты (каскадное удаление по умолчанию).
+4. Владельца нет: Pod создан напрямую, и если его удалить, никто не создаст новый. Именно поэтому в продакшене Pod'ы не создают вручную, а запускают через Deployment.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Считать, что под — виртуальная машина, которую нужно «чинить» → ✅ под одноразовый: его заменяют, а не лечат; постоянные данные хранят вне пода.
 - ❌ Удалять под, надеясь остановить приложение → ✅ контроллер создаст его заново; уменьшайте `replicas` или удаляйте Deployment.
 - ❌ Ожидать мгновенного результата → ✅ изменения асинхронны: после `kubectl apply` кластер приводит состояние к желаемому за секунды; смотрите `kubectl get events`.
 - ❌ Искать запущенные контейнеры командой `docker ps` на своей машине → ✅ в kind ноды — это контейнеры Docker, а поды внутри них идут через containerd; используйте `kubectl`.
+
+## Итоги
+
+- Кластер состоит из управляющей плоскости (API-сервер, etcd, планировщик, менеджер контроллеров) и узлов (kubelet, kube-proxy, среда запуска контейнеров).
+- Все компоненты общаются только через API-сервер, а состояние хранит etcd.
+- Работа идёт по циклу «желаемое состояние → сравнение → исправление»; цепочка владельцев Deployment → ReplicaSet → Pod делает его самовосстанавливающимся.
+- Pod одноразовый: его заменяют, а не чинят.
+- Изменения асинхронны, ход событий виден в `kubectl get events`.
+
+**Дальше:** чтобы всё это пробовать на своей машине, нужен локальный кластер и умение работать с `kubectl`. [Модуль 03](../03-local-cluster-and-kubectl/basics.ru.md) создаёт кластер kind и разбирает основные команды.
 
 ## Связанные материалы
 
