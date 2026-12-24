@@ -9,7 +9,7 @@ part: 1
 tags: [deployment, replicaset, scaling, rollout, rollback, pod-template-hash]
 versions: "Kubernetes 1.37.0 (kind v0.34), kubectl 1.36.1"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Deployment и ReplicaSet: базовая теория
@@ -23,6 +23,17 @@ updated: 2026-12-10
 **Практикум:** все команды по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
 
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-05`: `kubectl create namespace learn-05`.
+
+## О чём этот модуль
+
+[Модуль 04](../04-pods/basics.ru.md) показал: одиночный Pod никто не восстановит и не масштабирует. Deployment решает эту задачу: описывает желаемое число копий приложения и шаблон Pod'а, а контроллер поддерживает это состояние и обновляет версии без остановки сервиса.
+
+К концу модуля читатель умеет:
+
+- описать Deployment и объяснить цепочку Deployment → ReplicaSet → Pod;
+- масштабировать приложение и обновлять образ скользящим обновлением;
+- настроить `maxSurge` и `maxUnavailable` и объяснить их действие на неудачном обновлении;
+- откатить версию и прочитать историю ревизий.
 
 ## Зачем это нужно
 
@@ -159,6 +170,114 @@ kubectl -n learn-05 delete deploy web       # удалит и ReplicaSet, и п�
 kubectl delete namespace learn-05           # убрать всё
 ```
 
+## Сценарий: неудачный релиз магазина
+
+Сервис `shop` работает в трёх репликах. Команда выпускает новую версию, но в теге образа допущена опечатка. Нужно, чтобы покупатели ничего не заметили, а откат занял секунды. Манифест `shop.yaml` (`maxUnavailable: 0` запрещает убирать работающую реплику, пока новая не стала готовой; `readinessProbe` сообщает, когда реплика готова принимать трафик, подробнее — [модуль 11](../11-probes-and-resources/basics.ru.md)):
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.28
+          imagePullPolicy: IfNotPresent
+          readinessProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 2
+```
+
+```text
+$ kubectl -n learn-s05 apply -f shop.yaml
+deployment.apps/shop created
+$ kubectl -n learn-s05 rollout status deploy/shop
+deployment "shop" successfully rolled out
+$ kubectl -n learn-s05 set image deploy/shop nginx=nginx:1.99-nope
+$ kubectl -n learn-s05 rollout status deploy/shop --timeout=5s
+error: timed out waiting for the condition
+$ kubectl -n learn-s05 get pods
+(3 Pod'а 1/1 Running, 1 Pod 0/1 ImagePullBackOff)
+$ kubectl -n learn-s05 get deploy shop
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+shop   3/3     1            3           28s
+$ kubectl -n learn-s05 rollout undo deploy/shop
+deployment.apps/shop rolled back
+$ kubectl -n learn-s05 get deploy shop -o jsonpath='{.spec.template.spec.containers[0].image}'
+nginx:1.28
+```
+
+(строка с `get pods` пересказана: реальный вывод содержит имена Pod'ов и возраст.)
+
+### Разбор
+
+- Новый ReplicaSet создал один Pod, но образа `nginx:1.99-nope` не существует: Pod застрял в `ImagePullBackOff` и не стал готовым. `rollout status` ждёт завершения и по таймауту завершается ошибкой — в CI это сигнал остановить релиз.
+- Благодаря `maxUnavailable: 0` три старых Pod'а остались `Running`: Deployment не убирает рабочую реплику, пока новая не готова. В колонках видно `READY 3/3` и `AVAILABLE 3` при `UP-TO-DATE 1`: сервис полностью доступен, хотя обновление не завершено. Покупатели ничего не заметили.
+- `maxSurge: 1` позволил поднять одну лишнюю реплику сверх трёх (четвёртый Pod — тот самый зависший).
+- `rollout undo` вернул образ `nginx:1.28` и убрал неудачный Pod; три рабочих реплики остались на месте, перезапускать их не пришлось.
+- Без readiness-пробы кластер считал бы новый Pod готовым, как только контейнер запустится; здесь же образ вообще не скачался, и защита сработала бы и без неё. Проба важна для случая, когда контейнер стартует, но приложение внутри не отвечает.
+
+## История ревизий
+
+Каждое изменение шаблона Pod'а создаёт ревизию. После неудачного обновления и отката `kubectl rollout history deploy/shop` показывает ревизии 1 и 2. Особенность отката: ревизия, к которой вернулись, получает **новый номер**. После масштабирования до пяти реплик (`kubectl scale deploy/shop --replicas=5`, статус `5/5`), аннотации причины и ещё одного отката история выглядела так:
+
+```text
+$ kubectl -n learn-s05 annotate deploy/shop kubernetes.io/change-cause="rollback to 1.28"
+$ kubectl -n learn-s05 rollout history deploy/shop
+REVISION  CHANGE-CAUSE
+2         <none>
+3         rollback to 1.28
+```
+
+Ревизия 1 исчезла: она совпала с шаблоном, к которому откатились, и стала ревизией 3. Колонка `CHANGE-CAUSE` заполняется аннотацией `kubernetes.io/change-cause`; без неё в истории `<none>`, и разобраться, что менялось, трудно. Масштабирование (`replicas`) новой ревизии не создаёт: меняется только число копий, а не шаблон.
+
+Осторожно с откатом на конкретную ревизию: `kubectl rollout undo deploy/shop --to-revision=2` вернул образ `nginx:1.99-nope`, потому что ревизия 2 — это и есть неудачная версия. Перед откатом смотрите содержимое ревизии: `kubectl rollout history deploy/shop --revision=2`. Число хранимых ревизий ограничивает `revisionHistoryLimit` (по умолчанию 10).
+
+## Когда что использовать
+
+| Задача | Объект | Почему |
+|---|---|---|
+| сервис без состояния, нужны реплики и обновления | Deployment | скользящее обновление, откат |
+| сервис с устойчивыми именами и дисками | StatefulSet ([модуль 12](../12-workloads/basics.ru.md)) | у каждой реплики своя идентичность |
+| по одному Pod'у на каждом узле | DaemonSet | агенты логов, мониторинг |
+| одноразовая или периодическая задача | Job, CronJob | завершение — норма |
+| нельзя ни секунды простоя | `maxUnavailable: 0` + readiness-проба | старые реплики держатся до готовности новых |
+| старую версию нужно убрать до запуска новой | стратегия `Recreate` | допустим простой, версии несовместимы |
+| один Pod для опыта | `kubectl run` | контроллер не нужен |
+
+Сравнение: в Docker Compose обновление с `docker compose up` пересоздаёт контейнеры с простоем; в Nomad и ECS есть похожие стратегии «синего/зелёного» и скользящих обновлений. Более сложные стратегии (canary с долей трафика) в Kubernetes строят на Service и Ingress ([модуль 09](../09-ingress-and-gateway-api/basics.ru.md)) или на отдельных инструментах.
+
+## Попробуйте сами
+
+1. Увеличьте число реплик до пяти командой `kubectl scale`. Появится ли новая ревизия?
+2. Выполните `kubectl rollout undo deploy/shop --to-revision=2` после отката. На какой образ вернётся Deployment и почему?
+3. Что покажет `kubectl rollout history` после аннотации `kubernetes.io/change-cause`?
+4. Как узнать, какой образ в ревизии, не откатываясь?
+
+<details>
+<summary>Ответы</summary>
+
+1. Нет: `5/5` реплик, но история ревизий не пополнилась (в проверке остались ревизии 2 и 3). Ревизия создаётся только при изменении шаблона Pod'а.
+2. На `nginx:1.99-nope`: ревизия 2 — это неудачное обновление. Откат «к ревизии» возвращает именно её содержимое.
+3. Для текущей ревизии в колонке `CHANGE-CAUSE` появится текст аннотации (в проверке — `rollback to 1.28` у ревизии 3), у остальных останется `<none>`.
+4. `kubectl rollout history deploy/shop --revision=N` печатает шаблон Pod'а ревизии, включая образ.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Править поды вручную или удалять их, чтобы «обновить» → ✅ менять шаблон Deployment: контроллер сам заменит поды.
@@ -166,6 +285,16 @@ kubectl delete namespace learn-05           # убрать всё
 - ❌ Использовать тег `latest` и ждать обновления → ✅ без смены шаблона обновления нет; задавайте уникальные теги образа.
 - ❌ Масштабировать и ждать нового ReplicaSet → ✅ масштабирование не меняет шаблон и ReplicaSet тот же.
 - ❌ Ожидать, что `READY 3/5` сразу после `scale` — ошибка → ✅ поды ещё запускаются; смотрите `rollout status`.
+
+## Итоги
+
+- Deployment описывает желаемое число реплик и шаблон Pod'а; ReplicaSet поддерживает число, Deployment управляет ReplicaSet'ами при обновлениях.
+- Скользящее обновление создаёт новый ReplicaSet и постепенно переносит на него реплики; `maxSurge` и `maxUnavailable` задают темп и запас.
+- Неудачное обновление при `maxUnavailable: 0` не затрагивает рабочие реплики; `rollout status` сообщает о проблеме, `rollout undo` откатывает.
+- Ревизия создаётся при изменении шаблона, а не числа реплик; при откате ревизия получает новый номер.
+- Причины изменений записывают аннотацией `kubernetes.io/change-cause`.
+
+**Дальше:** Pod'ы получают новые IP-адреса при каждой замене, и клиентам нужен стабильный адрес. [Модуль 06](../06-services/basics.ru.md) вводит Service, который даёт постоянное имя и распределяет трафик между репликами.
 
 ## Связанные материалы
 
