@@ -9,7 +9,7 @@ part: 1
 tags: [claude, prompt-engineering, system-prompt, xml-tags, few-shot, output-format, long-context]
 versions: "Claude 5.5 family; рекомендации страницы Prompting best practices на 2026-11"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Prompt engineering: основы
@@ -19,6 +19,17 @@ updated: 2026-11-24
 **Уровни:** [overview](overview.ru.md) · **1. Основы** · [2. Продвинутый](advanced.ru.md) · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [02 · Messages API](../02-messages-api/overview.ru.md) · **Время:** ~1.5 ч
+
+## О чём этот модуль
+
+Качество ответа зависит от формулировки запроса так же, как результат работы исполнителя зависит от постановки задачи. Инженерия промптов — это систематический способ описывать задачу: ясные инструкции, роль, разметка тегами, примеры и формат ответа. Модуль разбирает эти приёмы и порядок данных в длинных запросах; сквозной сценарий на Python собирает промпт с документами и примером, проверяет его простым линтером и разбирает ответ по тегу `<answer>`. Опирается на [модуль 02](../02-messages-api/basics.ru.md): текст промпта попадает в поля `system` и `messages` запроса.
+
+К концу модуля читатель умеет:
+
+- сформулировать задачу с аудиторией, форматом и ограничениями;
+- разделить инструкции, данные и примеры XML-тегами;
+- расположить длинные документы перед вопросом;
+- получать ответ в предсказуемой структуре и разбирать его кодом.
 
 ## Как проверялся код
 
@@ -158,6 +169,124 @@ Revenue grew 12%. | Revenue rose by 12%. | None
 - ❌ «Не используй markdown» → ✅ «пиши связными абзацами».
 - ❌ Вопрос перед огромным документом → ✅ документ, затем вопрос.
 - ❌ Парсить ответ без проверки наличия тега → ✅ обработать `None`.
+
+## Аналогия: постановка задачи подрядчику
+
+Подрядчику, который ничего не знает о проекте, нужно сказать: что сделать, для кого, в каком виде сдать и чего не делать. Документы прикладывают отдельными папками с ярлыками, примеры — отдельной папкой «Образцы», а вопрос формулируют в конце, когда он прочитал всё. Если коллега, прочитав вашу постановку, не понимает, что делать, подрядчик (и модель) тоже не поймёт.
+
+```mermaid
+flowchart TD
+  S[system: role] --> P[prompt]
+  D[documents in tags] --> P
+  E[examples in tags] --> P
+  I[instructions and format] --> P
+  Q[question last] --> P
+  P --> R[reply with tags]
+  R --> X[code parses the answer tag]
+```
+
+## Сценарий: сборка и проверка промпта
+
+`build_prompt` помещает документы в теги, затем пример, инструкцию о формате и вопрос — в конце. `lint` проверяет баланс тегов, порядок «данные, затем вопрос», наличие роли и достаточную подробность. `parse_answer` вытаскивает из ответа содержимое тега `<answer>`. Модель не вызывается: ответ — заготовленная строка. Скрипт `prompts.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import re
+
+def build_prompt(docs, question, examples=()):
+    """Data first, the question last; tags separate instructions, data and examples."""
+    parts = ["<documents>"]
+    for i, (source, text) in enumerate(docs, 1):
+        parts.append(f'<document index="{i}"><source>{source}</source><document_content>{text}</document_content></document>')
+    parts.append("</documents>")
+    for inp, out in examples:
+        parts.append(f"<example><input>{inp}</input><output>{out}</output></example>")
+    parts.append("First quote the relevant passages in <quotes> tags, then answer in <answer> tags.")
+    parts.append(f"Question: {question}")
+    return "\n".join(parts)
+
+def lint(prompt, system=""):
+    problems = []
+    markup = "\n".join(l for l in prompt.splitlines() if l.startswith("<"))   # tag names mentioned in prose are not markup
+    opens = re.findall(r"<([a-z_]+)(?: [^>]*)?>", markup)
+    closes = re.findall(r"</([a-z_]+)>", markup)
+    if sorted(opens) != sorted(closes):
+        problems.append("unbalanced tags")
+    if "documents>" in prompt and prompt.rfind("</documents>") > prompt.rfind("Question:"):
+        problems.append("question comes before the documents (put long data first)")
+    if not system:
+        problems.append("no role in system")
+    if len(prompt.split()) < 12:
+        problems.append("very short prompt: audience, format and constraints are not stated")
+    return problems or ["ok"]
+
+def parse_answer(text):
+    """Pull the structured part out of the reply instead of scraping free text."""
+    m = re.search(r"<answer>(.*?)</answer>", text, re.S)
+    return m.group(1).strip() if m else None
+
+docs = [("a.txt", "Revenue grew 12%."), ("b.txt", "Costs fell 3%.")]
+prompt = build_prompt(docs, "How did revenue change?", examples=[("Revenue fell 1%", "decrease")])
+print(prompt)
+print("lint good:", lint(prompt, system="You are a financial analyst."))
+print("lint bad :", lint("<b>Tell me about revenue", system=""))
+reply = "<quotes>Revenue grew 12%.</quotes>\n<answer>Revenue grew by 12%.</answer>"
+print("parsed:", parse_answer(reply), "| no tag:", parse_answer("Revenue grew by 12%."))
+```
+
+```text
+<documents>
+<document index="1"><source>a.txt</source><document_content>Revenue grew 12%.</document_content></document>
+<document index="2"><source>b.txt</source><document_content>Costs fell 3%.</document_content></document>
+</documents>
+<example><input>Revenue fell 1%</input><output>decrease</output></example>
+First quote the relevant passages in <quotes> tags, then answer in <answer> tags.
+Question: How did revenue change?
+lint good: ['ok']
+lint bad : ['unbalanced tags', 'no role in system', 'very short prompt: audience, format and constraints are not stated']
+parsed: Revenue grew by 12%. | no tag: None
+```
+
+### Разбор
+
+- Структура: документы и пример завернуты в теги с осмысленными именами, поэтому модель различает данные, образец и инструкцию. Вопрос стоит последним, после данных — для длинных документов такой порядок рекомендуется документацией.
+- Линтер: хороший промпт с ролью проходит (`ok`), а короткий «Tell me about revenue» с незакрытым тегом и без роли получает три замечания. Названия тегов в тексте инструкции (`<quotes>`, `<answer>`) не считаются разметкой, поэтому проверяются только строки, начинающиеся с `<`.
+- Разбор ответа: из текста с `<quotes>` и `<answer>` код получил чистое значение; если модель тег не вернула, функция даёт `None` — это сигнал повторить запрос или проверить формат, а не молчаливо использовать полный текст.
+
+## Когда что использовать
+
+| Приём | Подходит | Не подходит, лучше |
+|---|---|---|
+| ясная инструкция с форматом | любая задача | — |
+| роль в `system` | задать тон и область компетенции | подробное описание задачи: сообщение пользователя |
+| XML-теги | смесь инструкций, документов, примеров | короткий однострочный запрос |
+| примеры (few-shot) | нужен точный формат или стиль | задача с простым и очевидным результатом |
+| схема вывода через API ([модуль 04](../04-structured-output/basics.ru.md)) | результат разбирает программа | свободный текст для человека |
+
+Сравнение: промпт описывает желаемое поведение словами, а структурированный вывод и инструменты закрепляют формат механизмом API; вместе они надёжнее. Любое изменение промпта проверяют на наборе примеров ([модуль 14](../14-evals/basics.ru.md)), а не на одном удачном случае. Общие приёмы описаны также в треке [«LLM»](../../../llm/overview.ru.md).
+
+## Попробуйте сами
+
+1. Поменяйте местами документы и вопрос в `build_prompt`. Что скажет линтер?
+2. Передайте `lint(prompt)` без `system`. Что изменится?
+3. Что делать, если `parse_answer` вернул `None`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Появится замечание о том, что вопрос стоит раньше документов: длинные данные должны идти первыми.
+2. К результату добавится `no role in system`.
+3. Повторить запрос или усилить инструкцию о формате; надёжнее перейти на структурированный вывод API, где формат гарантируется схемой.
+
+</details>
+
+## Итоги
+
+- Задачу формулируют так, чтобы её понял посторонний человек: цель, аудитория, формат, ограничения.
+- XML-теги отделяют инструкции, данные и примеры; длинные данные ставят перед вопросом.
+- Примеры задают формат и стиль точнее описаний.
+- Ответ с тегами разбирается кодом; отсутствие тега — сигнал об ошибке.
+
+**Дальше:** теги помогают, но не гарантируют структуру; как потребовать от API ответ строго по схеме — в модуле [«Структурированный вывод»](../04-structured-output/basics.ru.md).
 
 ## Связанные материалы
 

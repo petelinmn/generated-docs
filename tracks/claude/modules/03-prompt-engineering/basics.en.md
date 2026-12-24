@@ -9,7 +9,7 @@ part: 1
 tags: [claude, prompt-engineering, system-prompt, xml-tags, few-shot, output-format, long-context]
 versions: "Claude 5.5 family; recommendations of the Prompting best practices page as of 2026-11"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Prompt engineering: basics
@@ -19,6 +19,17 @@ updated: 2026-11-24
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [02 · Messages API](../02-messages-api/overview.en.md) · **Time:** ~1.5 h
+
+## What this module is about
+
+The quality of an answer depends on the wording of a request just as the result of a performer's work depends on the statement of the task. Prompt engineering is a systematic way to describe a task: clear instructions, a role, tag markup, examples and an answer format. The module analyzes these techniques and the order of data in long requests; the through scenario in Python builds a prompt with documents and an example, checks it with a simple linter and parses the answer by the tag `<answer>`. It builds on [module 02](../02-messages-api/basics.en.md): the text of a prompt goes into the fields `system` and `messages` of a request.
+
+By the end of the module the reader can:
+
+- state a task with an audience, a format and constraints;
+- separate instructions, data and examples with XML tags;
+- place long documents before the question;
+- get an answer in a predictable structure and parse it with code.
 
 ## How the code was checked
 
@@ -158,6 +169,124 @@ Assembling exactly such a prompt is shown above in `build_prompt`: the documents
 - ❌ "Do not use markdown" → ✅ "write in flowing paragraphs".
 - ❌ The question before a huge document → ✅ the document, then the question.
 - ❌ Parsing a reply without checking for the tag → ✅ handle `None`.
+
+## An analogy: a task statement for a contractor
+
+A contractor who knows nothing about the project must be told: what to do, for whom, in what form to deliver and what not to do. Documents are attached as separate folders with labels, examples as a separate folder "Samples" and the question is formulated at the end when they have read everything. If a colleague who has read your statement does not understand what to do the contractor (and the model) will not understand either.
+
+```mermaid
+flowchart TD
+  S[system: role] --> P[prompt]
+  D[documents in tags] --> P
+  E[examples in tags] --> P
+  I[instructions and format] --> P
+  Q[question last] --> P
+  P --> R[reply with tags]
+  R --> X[code parses the answer tag]
+```
+
+## A scenario: building and checking a prompt
+
+`build_prompt` puts documents into tags, then an example, an instruction about the format and the question — at the end. `lint` checks tag balance, the order "data, then question", the presence of a role and sufficient detail. `parse_answer` extracts the content of the tag `<answer>` from an answer. The model is not called: the answer is a prepared string. The script `prompts.py` uses only the standard library (Python 3.13):
+
+```python
+import re
+
+def build_prompt(docs, question, examples=()):
+    """Data first, the question last; tags separate instructions, data and examples."""
+    parts = ["<documents>"]
+    for i, (source, text) in enumerate(docs, 1):
+        parts.append(f'<document index="{i}"><source>{source}</source><document_content>{text}</document_content></document>')
+    parts.append("</documents>")
+    for inp, out in examples:
+        parts.append(f"<example><input>{inp}</input><output>{out}</output></example>")
+    parts.append("First quote the relevant passages in <quotes> tags, then answer in <answer> tags.")
+    parts.append(f"Question: {question}")
+    return "\n".join(parts)
+
+def lint(prompt, system=""):
+    problems = []
+    markup = "\n".join(l for l in prompt.splitlines() if l.startswith("<"))   # tag names mentioned in prose are not markup
+    opens = re.findall(r"<([a-z_]+)(?: [^>]*)?>", markup)
+    closes = re.findall(r"</([a-z_]+)>", markup)
+    if sorted(opens) != sorted(closes):
+        problems.append("unbalanced tags")
+    if "documents>" in prompt and prompt.rfind("</documents>") > prompt.rfind("Question:"):
+        problems.append("question comes before the documents (put long data first)")
+    if not system:
+        problems.append("no role in system")
+    if len(prompt.split()) < 12:
+        problems.append("very short prompt: audience, format and constraints are not stated")
+    return problems or ["ok"]
+
+def parse_answer(text):
+    """Pull the structured part out of the reply instead of scraping free text."""
+    m = re.search(r"<answer>(.*?)</answer>", text, re.S)
+    return m.group(1).strip() if m else None
+
+docs = [("a.txt", "Revenue grew 12%."), ("b.txt", "Costs fell 3%.")]
+prompt = build_prompt(docs, "How did revenue change?", examples=[("Revenue fell 1%", "decrease")])
+print(prompt)
+print("lint good:", lint(prompt, system="You are a financial analyst."))
+print("lint bad :", lint("<b>Tell me about revenue", system=""))
+reply = "<quotes>Revenue grew 12%.</quotes>\n<answer>Revenue grew by 12%.</answer>"
+print("parsed:", parse_answer(reply), "| no tag:", parse_answer("Revenue grew by 12%."))
+```
+
+```text
+<documents>
+<document index="1"><source>a.txt</source><document_content>Revenue grew 12%.</document_content></document>
+<document index="2"><source>b.txt</source><document_content>Costs fell 3%.</document_content></document>
+</documents>
+<example><input>Revenue fell 1%</input><output>decrease</output></example>
+First quote the relevant passages in <quotes> tags, then answer in <answer> tags.
+Question: How did revenue change?
+lint good: ['ok']
+lint bad : ['unbalanced tags', 'no role in system', 'very short prompt: audience, format and constraints are not stated']
+parsed: Revenue grew by 12%. | no tag: None
+```
+
+### Walkthrough
+
+- The structure: documents and an example are wrapped in tags with meaningful names so the model tells data, a sample and an instruction apart. The question stands last after the data — for long documents this order is recommended by the documentation.
+- The linter: a good prompt with a role passes (`ok`) and the short "Tell me about revenue" with an unclosed tag and without a role gets three remarks. Tag names in the text of the instruction (`<quotes>`, `<answer>`) are not counted as markup so only lines starting with `<` are checked.
+- Answer parsing: from a text with `<quotes>` and `<answer>` the code got a clean value; if the model did not return the tag the function gives `None` — a signal to repeat the request or check the format and not to silently use the full text.
+
+## When to use what
+
+| Technique | Suits | Does not suit, better |
+|---|---|---|
+| a clear instruction with a format | any task | — |
+| a role in `system` | set a tone and a field of competence | a detailed task description: a user message |
+| XML tags | a mix of instructions, documents, examples | a short one-line request |
+| examples (few-shot) | an exact format or style is needed | a task with a simple and obvious result |
+| an output schema via the API ([module 04](../04-structured-output/basics.en.md)) | the result is parsed by a program | free text for a person |
+
+Comparison: a prompt describes the desired behavior in words while structured output and tools fix the format by an API mechanism; together they are more reliable. Any change of a prompt is checked on a set of examples ([module 14](../14-evals/basics.en.md)) and not on one lucky case. General techniques are also described in the [LLM](../../../llm/overview.en.md) track.
+
+## Try it yourself
+
+1. Swap the documents and the question in `build_prompt`. What will the linter say?
+2. Pass `lint(prompt)` without `system`. What changes?
+3. What to do if `parse_answer` returned `None`?
+
+<details>
+<summary>Answers</summary>
+
+1. A remark will appear that the question comes before the documents: long data should come first.
+2. `no role in system` will be added to the result.
+3. Repeat the request or strengthen the instruction about the format; it is more reliable to move to the structured output of the API where the format is guaranteed by a schema.
+
+</details>
+
+## Summary
+
+- A task is stated so that an outsider understands it: a goal, an audience, a format, constraints.
+- XML tags separate instructions, data and examples; long data is put before the question.
+- Examples set a format and a style more precisely than descriptions.
+- An answer with tags is parsed by code; the absence of a tag is a signal of an error.
+
+**Next:** tags help but do not guarantee structure; how to require from the API an answer strictly by a schema is in the module [Structured output](../04-structured-output/basics.en.md).
 
 ## Related materials
 
