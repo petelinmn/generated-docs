@@ -9,7 +9,7 @@ part: 2
 tags: [fs, fs-promises, path, process, env, exit-code, error-codes]
 versions: "Node.js 24.15 LTS"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 # Node.js: файлы, потоки, процессы: основы
@@ -21,6 +21,17 @@ updated: 2026-11-23
 **Пререквизиты:** [09 · Модули](../09-modules/overview.ru.md), [12 · Промисы и async/await](../12-promises-and-async-await/overview.ru.md), [14 · Ошибки и отладка](../14-errors-and-debugging/overview.ru.md) · **Время:** ~2.5 ч
 
 Все примеры запускались на Node.js 24.15 (Windows) в папке с `package.json` (`{"type": "module"}`). Пути в выводе приведены к `/`.
+
+## О чём этот модуль
+
+Серверным программам постоянно нужны файлы, большие потоки данных и другие процессы: выгрузить заказы, сжать отчёт, запустить внешнюю утилиту. Модуль объясняет модули `fs`, `path`, потоки (streams), `child_process` и корректное завершение процесса. Операции ввода-вывода асинхронны ([модуль 12](../12-promises-and-async-await/basics.ru.md)) и не блокируют цикл событий ([модуль 13](../13-event-loop-and-concurrency/basics.ru.md)); ошибки файловой системы несут код, как в [модуле 14](../14-errors-and-debugging/basics.ru.md); итерация построчно использует `for await` из [модуля 11](../11-iterators-and-generators/basics.ru.md).
+
+К концу модуля читатель умеет:
+
+- читать и писать файлы через `fs/promises` и обрабатывать ошибки по коду (`ENOENT`);
+- читать большие файлы потоком и строить `pipeline` с преобразованием и сжатием;
+- собирать пути через `path`, не склеивая строки;
+- запускать процессы и завершать программу кодом выхода.
 
 ## Зачем это нужно
 
@@ -112,6 +123,136 @@ a.js js16 a.js
 - `path.posix` и `path.win32` дают поведение конкретной ОС независимо от текущей.
 - В ES-модулях нет `__dirname`: используйте `import.meta.dirname` и `import.meta.filename` ([модуль 09](../09-modules/basics.ru.md)); из `import.meta.url` путь получают через `fileURLToPath`.
 
+## Аналогия: водопровод и канистра
+
+`readFile` — набрать воду в канистру целиком: быстро и просто, но канистра должна вместить всё. Поток (stream) — водопровод: вода идёт порциями (chunk), её можно фильтровать и сжимать по пути (`Transform`, `gzip`), а если принимающая сторона не успевает, кран сам притормаживает (backpressure). Дочерний процесс — отдельный цех, которому передают задание и от которого получают результат и код возврата.
+
+```mermaid
+flowchart LR
+    F["orders.csv"] -->|"createReadStream"| T["Transform: toUpperCase"]
+    T --> G["createGzip"]
+    G --> W["orders.csv.gz"]
+    F -.->|"readline: line by line"| S["sum of qty * price"]
+```
+
+## Сценарий: выгрузка заказов: чтение, сжатие, запуск процесса
+
+Скрипт создаёт временную папку, записывает CSV на 100 000 заказов (около 1,3 МБ), считает итог построчным чтением, сжимает файл через `pipeline`, атомарно записывает отчёт, показывает ошибки файловой системы, пути, запуск дочернего процесса и завершение. Файл `files.js`:
+
+```js
+// Files, streams and processes: exporting orders.
+import { mkdtemp, writeFile, readFile, rename, rm, stat, readdir } from 'node:fs/promises';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { createInterface } from 'node:readline';
+import { pipeline } from 'node:stream/promises';
+import { Transform } from 'node:stream';
+import { createGzip, gunzipSync } from 'node:zlib';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+const dir = await mkdtemp(path.join(tmpdir(), 'orders-'));
+const csv = path.join(dir, 'orders.csv');
+
+// write a file with 100 000 rows
+const rows = Array.from({ length: 100_000 }, (_, i) => `${i + 1},${(i % 5) + 1},${((i % 50) + 1) * 100}`);
+await writeFile(csv, ['id,qty,price', ...rows].join('\n') + '\n', 'utf8');
+console.log('size:', (await stat(csv)).size, 'bytes');
+
+// read line by line without loading the whole file
+let lines = 0, total = 0;
+for await (const line of createInterface({ input: createReadStream(csv), crlfDelay: Infinity })) {
+  if (lines++ === 0) continue; // header
+  const [, qty, price] = line.split(',').map(Number);
+  total += qty * price;
+}
+console.log('rows:', lines - 1, 'total:', total);
+
+// stream pipeline: transform + gzip, with backpressure and error propagation
+const upper = new Transform({ transform(chunk, _enc, cb) { cb(null, chunk.toString().toUpperCase()); } });
+const gz = path.join(dir, 'orders.csv.gz');
+await pipeline(createReadStream(csv), upper, createGzip(), createWriteStream(gz));
+const packed = (await stat(gz)).size;
+console.log('gzip ratio ok:', packed < (await stat(csv)).size / 3, '| first line:', gunzipSync(await readFile(gz)).toString().split('\n')[0]);
+
+// atomic replace: write a temp file, then rename
+const report = path.join(dir, 'report.json');
+await writeFile(report + '.tmp', JSON.stringify({ rows: lines - 1, total }));
+await rename(report + '.tmp', report);
+console.log((await readdir(dir)).sort());
+
+// errors carry a code
+try { await readFile(path.join(dir, 'missing.txt')); } catch (e) { console.log(e.code, e.syscall, path.basename(e.path)); }
+try { await writeFile(path.join(dir, 'no', 'such', 'dir.txt'), 'x'); } catch (e) { console.log(e.code); }
+
+// paths
+console.log(path.posix.join('a', '..', 'b', 'c.txt'), path.extname('x/y.tar.gz'), path.posix.basename('/a/b.txt', '.txt'), path.posix.resolve('/srv', 'shop', '../app'), path.sep);
+
+// child process: run a command and capture the output
+const run = promisify(execFile);
+const { stdout } = await run(process.execPath, ['-e', 'console.log(process.argv.slice(1).join("+"))', 'a', 'b']);
+console.log('child said:', stdout.trim());
+try { await run(process.execPath, ['-e', 'process.exit(3)']); } catch (e) { console.log('child exit code:', e.code); }
+
+await rm(dir, { recursive: true });
+console.log('cleaned:', !(await stat(dir).catch(() => null)));
+process.exitCode = total > 0 ? 0 : 1; // let the process end naturally instead of process.exit()
+```
+
+```text
+size: 1270908 bytes
+rows: 100000 total: 785000000
+gzip ratio ok: true | first line: ID,QTY,PRICE
+[ 'orders.csv', 'orders.csv.gz', 'report.json' ]
+ENOENT open missing.txt
+ENOENT
+b/c.txt .gz b /srv/app \
+child said: a+b
+child exit code: 3
+cleaned: true
+```
+
+### Разбор
+
+- `mkdtemp` создаёт уникальную временную папку, а `writeFile` пишет файл целиком: подходит для небольших данных. `stat` возвращает размер (`1270908` байт). В конце папка удаляется (`rm` с `recursive`), и скрипт проверяет это: `stat(...)` на удалённый путь отклоняется и превращается в `null`.
+- Построчное чтение через `readline` и `for await` держит в памяти одну строку, а не 1,3 МБ: так обрабатывают файлы, которые больше памяти. Итог `rows: 100000`, сумма `785000000` посчитана без загрузки всего файла.
+- `pipeline(читатель, Transform, gzip, писатель)` соединяет потоки, учитывает обратное давление и, главное, закрывает все потоки и передаёт ошибку любого звена в одно `await`; ручное `a.pipe(b).pipe(c)` ошибки не пробрасывает. Файл `.gz` оказался меньше трети исходного, а первая строка после распаковки — `ID,QTY,PRICE` (преобразование в верхний регистр применилось).
+- Отчёт сначала пишется во временный файл, затем `rename` заменяет им настоящий: переименование в пределах одной файловой системы атомарно, поэтому читатель никогда не увидит наполовину записанный `report.json`. В листинге папки остались `orders.csv`, `orders.csv.gz`, `report.json` — временного файла нет.
+- Ошибки файловой системы несут код: `ENOENT` (нет файла или каталога) для чтения несуществующего файла, `ENOENT` и для записи в несуществующий каталог (`fs` каталог сам не создаёт; нужен `mkdir(..., { recursive: true })`). По коду, а не по тексту сообщения решают, что делать (`EACCES` — нет прав, `EEXIST` — уже существует).
+- `path.join` и `path.resolve` собирают пути, не склеивая строки вручную; в сценарии использован `path.posix`, чтобы вывод не зависел от системы, а обычный `path` использует разделитель системы: последнее значение в строке вывода — `path.sep`, прогон был на Windows (`\`), на Linux будет `/`. Расширение `x/y.tar.gz` — только `.gz`.
+- `execFile` запускает другую программу (здесь сам Node.js), передаёт аргументы массивом (без оболочки, поэтому нет внедрения команд), возвращает `stdout`; при ненулевом коде завершения промис отклоняется, а `e.code` равен `3`. `process.exitCode = ...` задаёт код выхода и даёт процессу завершиться естественно; `process.exit()` обрывает его, не дожидаясь записи в потоки.
+
+## Когда что использовать
+
+| Задача | Решение | Почему |
+|---|---|---|
+| небольшой файл | `readFile`, `writeFile` | просто |
+| большой файл, построчная обработка | `readline` + `for await` | постоянная память |
+| цепочка преобразований | `pipeline` | ошибки и закрытие потоков |
+| файл не должен быть виден частично | запись во временный файл и `rename` | атомарность |
+| путь | `path.join`, `path.resolve` | разделители и `..` |
+| вызвать внешнюю программу | `execFile` с массивом аргументов | без оболочки |
+| завершить с кодом | `process.exitCode` | дописывает потоки |
+| вычисления на нескольких ядрах | `worker_threads` | ([модуль 13](../13-event-loop-and-concurrency/basics.ru.md)) |
+
+Сравнение: в Python те же задачи решают `pathlib`, `open` с контекстным менеджером и `subprocess` ([Python: файлы](../../../python/modules/11-files-and-io/basics.ru.md)); в C# — `System.IO`, `Stream` и `Process`. Особенность Node.js — потоки и асинхронный ввод-вывод по умолчанию. Для работы с файлами в [Linux](../../../linux/modules/02-filesystem/basics.ru.md) важны права и владельцы: ошибка `EACCES` соответствует отказу в доступе, о котором там говорится.
+
+## Попробуйте сами
+
+1. Что выведет `await readFile(csv, 'utf8')` для файла в 5 ГБ и как прочитать его безопасно?
+2. Замените `pipeline(...)` на `createReadStream(csv).pipe(createGzip()).pipe(createWriteStream(gz))` и подставьте несуществующий входной файл. Что произойдёт с ошибкой?
+3. Почему нельзя написать `execFile('sh', ['-c', 'ls ' + userInput])`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Операция упадёт с ошибкой (строка длиннее допустимой) или займёт гигабайты памяти. Безопасно — поток: `createReadStream` с `readline` или `pipeline`.
+2. С `.pipe` ошибка читателя не попадёт к `try/catch` вокруг `await`: она станет необработанным событием `error` и может обрушить процесс. `pipeline` собирает ошибку в единый промис.
+3. Строка идёт в оболочку, и ввод вида `; rm -rf ~` выполнится как команда (внедрение команд). Безопасно передавать аргументы массивом без оболочки: `execFile('ls', [userInput])`.
+
+</details>
+
 ## Ошибки файловой системы
 
 ```js
@@ -169,6 +310,16 @@ process.exitCode = 2;   // задать код, не прерывая работ
 - ❌ Проверять `existsSync`, а потом читать → ✅ читать и ловить `ENOENT`.
 - ❌ Считать `process.env.PORT` числом → ✅ `Number(process.env.PORT)`.
 - ❌ Коммитить `.env` с секретами → ✅ `.gitignore`.
+
+## Итоги
+
+- `fs/promises` читает и пишет файлы целиком; большие данные обрабатывают потоками и `readline`.
+- `pipeline` соединяет потоки, учитывает обратное давление и передаёт ошибки в один `await`.
+- Файл заменяют атомарно: временный файл и `rename`; ошибки файловой системы различают по `code`.
+- Пути собирают `path`, внешние программы запускают `execFile` с массивом аргументов.
+- Программу завершают `process.exitCode`, а не `process.exit()`.
+
+**Дальше:** в сценарии скрипт работал с локальными файлами и процессами, а браузер — главная среда для интерфейсов. Как JavaScript работает со страницей: дерево DOM, события и обработчики, объясняет [модуль 17](../17-browser-dom-and-events/basics.ru.md).
 
 ## Связанные материалы
 
