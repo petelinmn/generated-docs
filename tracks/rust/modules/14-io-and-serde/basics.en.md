@@ -9,7 +9,7 @@ part: 2
 tags: [rust, io, files, json, serialization]
 versions: "Rust 1.100; edition 2024; serde 1.0; serde_json 1.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 14 · I/O and serde: basics
@@ -18,7 +18,26 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Files, line-by-line reading and JSON.
+## What this module is about
+
+A program almost always reads data from outside: files, standard input, JSON from another system. Errors were described as `Result` in [module 05](../05-error-handling/basics.en.md); here they come from the operating system and from text parsing. By the end of the module the reader can:
+
+- read and write files through `std::fs`;
+- read line by line from any source through `BufRead`;
+- convert JSON to structs and back with `serde` and `serde_json`;
+- read parse errors and handle arbitrary JSON through `Value`.
+
+## The model: a translator between formats
+
+**Serialization** turns a value into text or bytes and **deserialization** does the opposite. `serde` is a translator with two sides: data structures implement `Serialize` and `Deserialize` (usually through `#[derive]`) and the format (`serde_json` for JSON) knows how to write and read text. Because of this one struct works with different formats. I/O is described by the traits `Read`, `Write` and `BufRead`: a function that takes `impl BufRead` works the same with a file, a network and bytes in a test.
+
+```mermaid
+flowchart LR
+  F["file / stdin / socket"] -->|"Read"| T["text"]
+  T -->|"serde_json::from_str"| S["struct (Deserialize)"]
+  S -->|"serde_json::to_string"| T2["text"]
+  T2 -->|"Write"| F2["file / stdout"]
+```
 
 ## Files
 
@@ -177,6 +196,127 @@ Some(2) None
 Some("b")
 {"count":2,"ok":true}
 ```
+
+## A scenario: loading a settings file
+
+The settings live in JSON. Defaults must be filled in, fields renamed to the JSON convention, typos in keys rejected and one error returned for file problems and format problems. The dependencies are as in the section above.
+
+```rust
+use serde::{Deserialize, Serialize};
+use std::{fs, io};
+
+#[derive(Debug, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct Settings {
+    server_name: String,
+    #[serde(default = "default_port")]
+    port: u16,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    log_file: Option<String>,
+    mode: Mode,
+}
+
+#[derive(Debug, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
+enum Mode {
+    Dev,
+    Prod,
+}
+
+fn default_port() -> u16 {
+    8080
+}
+
+#[derive(Debug)]
+#[allow(dead_code)]
+enum LoadError {
+    Io(io::Error),
+    Json(serde_json::Error),
+}
+
+impl From<io::Error> for LoadError {
+    fn from(e: io::Error) -> Self { LoadError::Io(e) }
+}
+impl From<serde_json::Error> for LoadError {
+    fn from(e: serde_json::Error) -> Self { LoadError::Json(e) }
+}
+
+fn load(path: &str) -> Result<Settings, LoadError> {
+    let text = fs::read_to_string(path)?;
+    Ok(serde_json::from_str(&text)?)
+}
+
+fn main() -> Result<(), LoadError> {
+    let path = "settings.json";
+    fs::write(path, r#"{"serverName": "api", "mode": "dev"}"#)?;
+    let settings = load(path)?;
+    println!("{settings:?}");
+    println!("{}", serde_json::to_string(&settings)?);
+
+    fs::write(path, r#"{"serverName": "api", "mode": "test"}"#)?;
+    println!("{:?}", load(path).unwrap_err());
+
+    fs::write(path, r#"{"serverName": "api", "mode": "dev", "prot": 1}"#)?;
+    println!("{:?}", load(path).unwrap_err());
+
+    fs::remove_file(path)?;
+    println!("{:?}", load(path).unwrap_err());
+    Ok(())
+}
+```
+
+```console
+$ cargo run -q
+Settings { server_name: "api", port: 8080, log_file: None, mode: Dev }
+{"serverName":"api","port":8080,"mode":"dev"}
+Json(Error("unknown variant `test`, expected `dev` or `prod`", line: 1, column: 36))
+Json(Error("unknown field `prot`, expected one of `serverName`, `port`, `logFile`, `mode`", line: 1, column: 43))
+Io(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+```
+
+### Walkthrough
+
+- `rename_all = "camelCase"` binds the field `server_name` to the key `serverName`; `rename_all = "lowercase"` for the enum gives the values `dev` and `prod`.
+- The port is absent from the file so `default = "default_port"` fills in `8080`. `skip_serializing_if` does not write `logFile` while the value is `None`: that field is absent from the printed line.
+- The unknown variant `"test"` and the typo `"prot"` are rejected with a clear message: the second works thanks to `deny_unknown_fields` (without it the typo would be silently ignored).
+- `LoadError` with two `From` implementations lets the `?` operator work with both `io::Error` and `serde_json::Error` ([module 05](../05-error-handling/basics.en.md)). A missing file gives `Io(... NotFound ...)`.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a small file as a whole | `fs::read_to_string` | reading by lines |
+| a large file or stream | `BufReader` + `lines()` | loading into memory whole |
+| a known JSON schema | a struct with `#[derive(Deserialize)]` | `Value` (no type checks) |
+| arbitrary or unknown JSON | `serde_json::Value` | a struct with dozens of `Option` |
+| configuration with defaults | `#[serde(default)]` + `deny_unknown_fields` | manual key parsing |
+
+Comparison with analogues: Analogues: [System.Text.Json in C#](../../../csharp/modules/12c-system-text-json/overview.en.md), [`encoding/json` in Go](../../../golang/modules/11-io-and-encoding/overview.en.md) and `json` in [Python](../../../python/modules/11-files-and-io/overview.en.md). The main difference of `serde`: parsing into a type is checked at compile time and at run time and the serialization code is generated at compile time without reflection. Files in C# are in the [material on streams](../../../csharp/modules/12b-files-and-streams/overview.en.md). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What happens in the scenario if `deny_unknown_fields` is removed and the file has the key `prot`?
+2. How to leave `port` out of the JSON if it equals the default?
+3. Why is a function `total(reader: impl BufRead)` more convenient than `total(path: &str)`?
+
+<details>
+<summary>Answers</summary>
+
+1. The key will be silently ignored and `port` gets the default `8080`: the typo will not be noticed.
+2. Add `#[serde(skip_serializing_if = "is_default_port")]` to the field and a function `fn is_default_port(p: &u16) -> bool { *p == 8080 }`. Now the port has no such attribute so `"port":8080` is present in the output.
+3. It can be tested on bytes in a test and used for a file, a network and `stdin` without changes.
+
+</details>
+
+## Summary
+
+- `fs::read_to_string`/`fs::write` cover simple cases; errors are compared by `kind()`.
+- `BufRead::lines()` reads line by line; a function with `impl BufRead` works with any source.
+- `#[derive(Serialize, Deserialize)]` and `serde_json` turn JSON into structs and back; a missing `Option` becomes `None`.
+- The attributes `rename_all`, `default`, `skip_serializing_if`, `deny_unknown_fields` configure the format without manual code.
+- For an unknown JSON structure there is `Value`; parse errors contain the line and column.
+
+**Next:** how to assemble these parts into a network service — routes, state and handlers — in [module 15](../15-web-services/basics.en.md).
 
 ## Related materials
 
