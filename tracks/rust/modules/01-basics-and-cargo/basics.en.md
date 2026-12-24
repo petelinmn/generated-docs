@@ -9,7 +9,7 @@ part: 1
 tags: [rust, cargo, types, control-flow]
 versions: "Rust 1.100; edition 2024"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 01 · Basics and Cargo: basics
@@ -18,7 +18,26 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-A first project, variables, types and control flow.
+## What this module is about
+
+Rust is a compiled statically typed language that checks memory safety at compile time without a garbage collector. The module opens the track: it shows how to create a project with `cargo`, how to declare variables and types and how the compiler helps find errors. Familiarity with another language such as [Go](../../../golang/modules/01-basics-and-toolchain/basics.en.md) or [C#](../../../csharp/modules/01-dotnet-platform/overview.en.md) helps but is not required. By the end of the module the reader can:
+
+- create a package and run, build and check it through `cargo`;
+- declare variables (`let`, `let mut`, constants) and understand shadowing;
+- choose numeric types and convert them without losing data;
+- write expression functions, loops and `match`.
+
+## The model: a strict editor with good hints
+
+In Rust the compiler is a strict editor: it does not let through a program that may have a data race, use of freed memory or an unhandled case. An analogy: a proofreader who returns the text while there is an error but each time writes exactly what to correct and how. For this the language introduces rules: a variable is **immutable** by default (`let`) and a mutable one is marked `mut`; types are not mixed implicitly; almost everything is an **expression** and returns a value. **Cargo** is the build tool and package manager: `Cargo.toml` describes the package and dependencies and `src/main.rs` holds the code.
+
+```mermaid
+flowchart LR
+  T["Cargo.toml: package, dependencies"] --> C["cargo build / run / check / test"]
+  S["src/main.rs"] --> C
+  C -->|"rustc: types, borrows, exhaustiveness"| B["target/debug or target/release"]
+  C -->|"error[E0384] + help"| S
+```
 
 ## Cargo
 
@@ -274,6 +293,43 @@ zero small medium negative large
 ```
 
 Arms are tried top to bottom. Without `_` the program would not compile: not every case is covered.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| system programs where speed and control of memory are needed | Rust | [Python](../../../python/overview.en.md) (slower) |
+| services and utilities with one binary and no garbage collector | Rust or [Go](../../../golang/overview.en.md) | an interpreted language with dependencies |
+| a quick prototype, a script | [Python](../../../python/overview.en.md) | Rust (strict checking slows the first version) |
+| a guarantee of no races and dangling references in code | Rust (checking at compile time) | C++ without discipline |
+| a team that needs a simple language with quick learning | [Go](../../../golang/overview.en.md) | Rust (a steeper entry threshold) |
+
+Comparison with analogues: Rust gives the same level of speed as C++ but checks memory with the compiler; [Go](../../../golang/modules/01-basics-and-toolchain/basics.en.md) is simpler and uses a garbage collector; [C#](../../../csharp/modules/01-dotnet-platform/overview.en.md) runs on a virtual machine. The price of Rust is longer learning and slower compilation. More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. What does `let x = 5; let x = x * 2; { let x = "inner"; println!("{x}"); } println!("{x}");` print?
+2. What happens with `let a: u8 = "255".parse().unwrap(); a + 1` in debug mode and in `--release`?
+3. How do `i32::from(a)`, `u8::try_from(a)` and `a as u8` differ for `a: i32 = 300`?
+
+<details>
+<summary>Answers</summary>
+
+1. `inner` and then `10`: the inner block shadows `x` only inside itself and the outer `x` after the second `let` is 10 (shadowing creates a new variable).
+2. In debug a panic `attempt to add with overflow`, in `--release` there is no check and the result wraps to `0`; for explicit behavior there are `wrapping_add`, `checked_add` (returns `None`) and `saturating_add`.
+3. `i32::from` is lossless (only widenings are available for `From`), `u8::try_from(300)` is `Err(TryFromIntError(PosOverflow))` and `300 as u8` silently truncates to `44`.
+
+</details>
+
+## Summary
+
+- `cargo new`, `run`, `build`, `check`, `test` are the main working cycle; `cargo check` is faster than a full build.
+- Variables are immutable by default; `mut` allows change and a repeated `let` creates a new variable (shadowing), including of another type.
+- Numeric types are not mixed: `From` is lossless, `TryFrom` is checked and `as` silently truncates and saturates.
+- A block and `if` are expressions and the value of a block is the last expression without a semicolon.
+- `match` must cover all cases; arms are checked top to bottom and `loop` can return a value through `break`.
+
+**Next:** how Rust manages memory without a garbage collector — ownership and borrowing — in [module 02](../02-ownership-and-borrowing/basics.en.md).
 
 ## Related materials
 
