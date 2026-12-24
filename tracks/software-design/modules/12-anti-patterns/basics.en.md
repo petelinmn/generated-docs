@@ -8,8 +8,8 @@ slug: 12-anti-patterns
 part: 3
 tags: [anti-pattern,god-object,anemic-model,service-locator,golden-hammer,over-engineering,inheritance,exception-handling]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Anti-patterns: basics
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+An anti-pattern is a solution that looks reasonable but systematically leads to problems. It is hard to notice because the code works. The module analyzes four frequent cases: the God Object, the anemic model, inheritance for reuse and swallowed exceptions; the through scenario on orders and a stack shows how each of them hides an error and what the fix looks like. It builds on [module 01](../01-solid/basics.en.md) (single responsibility, substitution), [module 02](../02-core-principles/basics.en.md) (composition over inheritance) and [module 11](../11-domain-driven-design/basics.en.md) (a rich domain model).
+
+By the end of the module the reader can:
+
+- recognize a God Object by the number of reasons to change;
+- tell an anemic model from a rich one;
+- choose composition over inheritance for reuse;
+- handle exceptions so that an error is not lost.
 
 ## How the code was verified
 
@@ -316,6 +327,129 @@ explicit: not a number: 'abc'
 - ❌ All rules in `*Service`, an entity as a set of properties → ✅ rules next to the data.
 - ❌ Inheriting from a collection for a few methods → ✅ a collection field inside.
 - ❌ `catch { }` or `except Exception: pass` → ✅ a specific exception and a meaningful reaction.
+
+## An analogy: a house with a crack
+
+A crack in a wall can be painted over and the house looks whole — this is what a swallowed exception looks like. A "universal" box where everything is put quickly becomes a dump (a God Object). A door glued to a wall because "it is simpler" is convenient at first and gets in the way during repair (inheritance for reuse). An anti-pattern is like paint on a crack: the problem did not disappear, it became invisible.
+
+```mermaid
+flowchart TD
+    A[code works] --> B{hides a problem?}
+    B -->|catch Exception, return 0| C[swallowed error]
+    B -->|one class does everything| D[God Object]
+    B -->|data without behavior| E[anemic model]
+    B -->|extends for convenience| F[leaky inheritance]
+```
+
+## A scenario: four anti-patterns next to their fixes
+
+The script shows "bad — good" pairs. `BadStack` inherits `list` and `Stack` contains a list inside. `parse_bad` swallows any exception and `parse_good` replaces it with a clear error with a cause. `anemic_pay` changes the order status without checking the sum and `RichOrder.pay` protects the rule. `GodOrder` counts its responsibilities. The script `anti.py` uses only the standard library (Python 3.13):
+
+```python
+import logging
+
+# 1. Inheritance for reuse: a Stack that "is a" list leaks the whole list API.
+class BadStack(list):
+    def push(self, x): self.append(x)
+    def pop_top(self): return self.pop()
+class Stack:
+    def __init__(self): self._items = []
+    def push(self, x): self._items.append(x)
+    def pop(self): return self._items.pop()
+    def __len__(self): return len(self._items)
+bad, good = BadStack(), Stack()
+for s in (bad, good): s.push(1); s.push(2)
+bad.insert(0, 99)                              # breaks the stack discipline
+print("bad stack sees:", list(bad), "| good has insert:", hasattr(good, "insert"))
+
+# 2. Swallowed exceptions.
+def parse_bad(s):
+    try: return int(s)
+    except Exception: return 0                 # hides the problem
+def parse_good(s):
+    try: return int(s)
+    except ValueError as e:
+        raise ValueError(f"bad quantity {s!r}") from e
+print("swallowed:", parse_bad("abc"), "(looks like a real zero)")
+try: parse_good("abc")
+except ValueError as e: print("explicit:", e, "| cause:", type(e.__cause__).__name__)
+
+# 3. Anemic model vs rich model.
+class AnemicOrder:
+    def __init__(self): self.lines, self.status = [], "new"
+def anemic_pay(o, amount, total):              # rule lives outside, can be skipped
+    o.status = "paid"
+class RichOrder:
+    def __init__(self, total): self.total, self.status = total, "new"
+    def pay(self, amount):
+        if amount < self.total: raise ValueError("underpayment")
+        self.status = "paid"
+a = AnemicOrder(); anemic_pay(a, 1, 100)
+r = RichOrder(100)
+try: r.pay(1)
+except ValueError: pass
+print("anemic status:", a.status, "| rich status:", r.status)
+
+# 4. God object: one class with many reasons to change (counted).
+class GodOrder:
+    def calc_total(self): ...
+    def send_email(self): ...
+    def save_to_db(self): ...
+    def render_pdf(self): ...
+    def audit(self): ...
+reasons = [m for m in vars(GodOrder) if not m.startswith("__")]
+print("god object responsibilities:", len(reasons), reasons)
+```
+
+```text
+bad stack sees: [99, 1, 2] | good has insert: False
+swallowed: 0 (looks like a real zero)
+explicit: bad quantity 'abc' | cause: ValueError
+anemic status: paid | rich status: new
+god object responsibilities: 5 ['calc_total', 'send_email', 'save_to_db', 'render_pdf', 'audit']
+```
+
+### Walkthrough
+
+- Inheritance: `BadStack` inherited `insert` and an insertion at the start broke the stack discipline (`[99, 1, 2]`). `Stack` with composition opens only `push`, `pop` and `len` and there is no extra interface (`good has insert: False`). Inherit for an "is a" relation preserving all properties of the parent (the Liskov principle from [module 01](../01-solid/basics.en.md)).
+- Exceptions: `parse_bad("abc")` returned `0` and the error cannot be told from a real zero. `parse_good` creates a clear message and keeps the original cause (`cause: ValueError`) via `raise ... from e`.
+- The anemic model: `anemic_pay` marked the order paid with a payment of 1 instead of 100 (`anemic status: paid`) because the rule lies outside and may not be called; `RichOrder` rejected the underpayment and the status remained `new`.
+- The God Object: five methods — calculation, mail, database, PDF and audit — are five reasons to change one class. Each responsibility is moved to a separate class and the original remains a coordinator or disappears.
+
+## When to use what
+
+| Anti-pattern | Fix | When acceptable |
+|---|---|---|
+| a God Object | split by responsibility | a short script |
+| an anemic model | move rules into the object | simple data transfer (a DTO) |
+| inheritance for reuse | composition | a true "is a" relation |
+| a swallowed exception | handle, log or re-raise | a deliberate "not critical" recorded in a log |
+
+Comparison: an anti-pattern is not a forbidden technique but a decision with bad consequences in a typical context. An anemic model is acceptable for a DTO ([module 09](../09-data-access-patterns/basics.en.md)) and a short script may be a "God" without harm. The code smells from [module 08](../08-code-smells-and-refactoring/basics.en.md) are symptoms and anti-patterns are persistent causes.
+
+## Try it yourself
+
+1. Check `bad[::-1]` on `BadStack`. What does it show about the interface?
+2. In `except` record the error through `logging.exception` and `raise`. Is logging without `raise` enough?
+3. Is an anemic model always bad?
+
+<details>
+<summary>Answers</summary>
+
+1. The slice works and returned `[3, 2, 1]` on an instance that should be a stack: through inheritance dozens of list methods that do not belong to a stack came out.
+2. The exception will be re-raised (`reraised`) and the caller will know about the failure. Logging without `raise` leaves the program continuing with a wrong state; a record is not enough if work cannot go on.
+3. No: for transferring data between layers (a DTO) logic is not needed. The problem arises when subject area rules are moved to services and can be bypassed.
+
+</details>
+
+## Summary
+
+- An anti-pattern works but hides a problem: its danger is in being unnoticed.
+- Inheritance for reuse exposes extra interface: take composition.
+- A swallowed exception turns a failure into a false result; handle the error or re-raise.
+- Subject area rules are kept in the object and not in services next to the data.
+
+**Next:** bad decisions are named; how to use patterns taking into account the features of a specific language without repeating them literally is in the module [Patterns and language idioms](../13-patterns-and-language-idioms/basics.en.md).
 
 ## Related materials
 

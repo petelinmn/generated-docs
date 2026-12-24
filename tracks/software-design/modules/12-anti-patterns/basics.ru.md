@@ -8,8 +8,8 @@ slug: 12-anti-patterns
 part: 3
 tags: [anti-pattern,god-object,anemic-model,service-locator,golden-hammer,over-engineering,inheritance,exception-handling]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Антипаттерны: основы
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Антипаттерн — решение, которое выглядит разумным, но систематически приводит к проблемам. Его трудно заметить, потому что код работает. Модуль разбирает четыре частых случая: божественный объект, анемичную модель, наследование ради повторного использования и проглоченные исключения; сквозной сценарий на заказах и стеке показывает, как каждый из них прячет ошибку и как выглядит исправление. Опирается на [модуль 01](../01-solid/basics.ru.md) (единственная ответственность, подстановка), [модуль 02](../02-core-principles/basics.ru.md) (композиция вместо наследования) и [модуль 11](../11-domain-driven-design/basics.ru.md) (богатая модель домена).
+
+К концу модуля читатель умеет:
+
+- узнать божественный объект по числу причин для изменения;
+- отличить анемичную модель от богатой;
+- выбрать композицию вместо наследования ради повторного использования;
+- обрабатывать исключения так, чтобы ошибка не терялась.
 
 ## Как проверялся код
 
@@ -316,6 +327,129 @@ explicit: not a number: 'abc'
 - ❌ Все правила в `*Service`, сущность — набор свойств → ✅ правила у данных.
 - ❌ Наследование от коллекции ради нескольких методов → ✅ поле-коллекция внутри.
 - ❌ `catch { }` или `except Exception: pass` → ✅ конкретное исключение и осмысленная реакция.
+
+## Аналогия: дом с трещиной
+
+Трещину в стене можно закрасить, и дом выглядит целым — так выглядит проглоченное исключение. «Универсальный» ящик, куда складывают всё, быстро становится свалкой (божественный объект). Дверь, приклеенная к стене потому, что «так проще», сначала удобна, а при ремонте мешает (наследование ради повторного использования). Антипаттерн подобен краске на трещине: проблема не исчезла, она стала невидимой.
+
+```mermaid
+flowchart TD
+    A[code works] --> B{hides a problem?}
+    B -->|catch Exception, return 0| C[swallowed error]
+    B -->|one class does everything| D[God Object]
+    B -->|data without behavior| E[anemic model]
+    B -->|extends for convenience| F[leaky inheritance]
+```
+
+## Сценарий: четыре антипаттерна рядом с исправлением
+
+Скрипт показывает пары «плохо — хорошо». `BadStack` наследует `list`, а `Stack` содержит список внутри. `parse_bad` глотает любое исключение, `parse_good` заменяет его понятной ошибкой с причиной. `anemic_pay` меняет статус заказа без проверки суммы, `RichOrder.pay` защищает правило. `GodOrder` считает свои обязанности. Скрипт `anti.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import logging
+
+# 1. Inheritance for reuse: a Stack that "is a" list leaks the whole list API.
+class BadStack(list):
+    def push(self, x): self.append(x)
+    def pop_top(self): return self.pop()
+class Stack:
+    def __init__(self): self._items = []
+    def push(self, x): self._items.append(x)
+    def pop(self): return self._items.pop()
+    def __len__(self): return len(self._items)
+bad, good = BadStack(), Stack()
+for s in (bad, good): s.push(1); s.push(2)
+bad.insert(0, 99)                              # breaks the stack discipline
+print("bad stack sees:", list(bad), "| good has insert:", hasattr(good, "insert"))
+
+# 2. Swallowed exceptions.
+def parse_bad(s):
+    try: return int(s)
+    except Exception: return 0                 # hides the problem
+def parse_good(s):
+    try: return int(s)
+    except ValueError as e:
+        raise ValueError(f"bad quantity {s!r}") from e
+print("swallowed:", parse_bad("abc"), "(looks like a real zero)")
+try: parse_good("abc")
+except ValueError as e: print("explicit:", e, "| cause:", type(e.__cause__).__name__)
+
+# 3. Anemic model vs rich model.
+class AnemicOrder:
+    def __init__(self): self.lines, self.status = [], "new"
+def anemic_pay(o, amount, total):              # rule lives outside, can be skipped
+    o.status = "paid"
+class RichOrder:
+    def __init__(self, total): self.total, self.status = total, "new"
+    def pay(self, amount):
+        if amount < self.total: raise ValueError("underpayment")
+        self.status = "paid"
+a = AnemicOrder(); anemic_pay(a, 1, 100)
+r = RichOrder(100)
+try: r.pay(1)
+except ValueError: pass
+print("anemic status:", a.status, "| rich status:", r.status)
+
+# 4. God object: one class with many reasons to change (counted).
+class GodOrder:
+    def calc_total(self): ...
+    def send_email(self): ...
+    def save_to_db(self): ...
+    def render_pdf(self): ...
+    def audit(self): ...
+reasons = [m for m in vars(GodOrder) if not m.startswith("__")]
+print("god object responsibilities:", len(reasons), reasons)
+```
+
+```text
+bad stack sees: [99, 1, 2] | good has insert: False
+swallowed: 0 (looks like a real zero)
+explicit: bad quantity 'abc' | cause: ValueError
+anemic status: paid | rich status: new
+god object responsibilities: 5 ['calc_total', 'send_email', 'save_to_db', 'render_pdf', 'audit']
+```
+
+### Разбор
+
+- Наследование: `BadStack` унаследовал `insert`, и вставка в начало сломала дисциплину стека (`[99, 1, 2]`). `Stack` с композицией открывает только `push`, `pop` и `len`, лишнего интерфейса нет (`good has insert: False`). Наследовать стоит при отношении «является» с сохранением всех свойств родителя (принцип Лисков из [модуля 01](../01-solid/basics.ru.md)).
+- Исключения: `parse_bad("abc")` вернул `0`, и ошибку не отличить от настоящего нуля. `parse_good` создаёт понятное сообщение и сохраняет исходную причину (`cause: ValueError`) через `raise ... from e`.
+- Анемичная модель: `anemic_pay` пометил заказ оплаченным при оплате 1 вместо 100 (`anemic status: paid`), потому что правило лежит снаружи и его можно не вызвать; `RichOrder` отверг недоплату, и статус остался `new`.
+- Божественный объект: пять методов — расчёт, почта, база, PDF и аудит — это пять причин для изменения одного класса. Каждую обязанность выносят в отдельный класс, а исходный остаётся координатором или исчезает.
+
+## Когда что использовать
+
+| Антипаттерн | Исправление | Когда допустимо |
+|---|---|---|
+| божественный объект | разделить по ответственности | короткий скрипт |
+| анемичная модель | перенести правила в объект | простая передача данных (DTO) |
+| наследование ради повторного использования | композиция | настоящее отношение «является» |
+| проглоченное исключение | обработать, записать в журнал или перевыбросить | осознанное «не критично», записанное в журнал |
+
+Сравнение: антипаттерн — не запрещённый приём, а решение с плохими последствиями в типичном контексте. Анемичная модель допустима для DTO ([модуль 09](../09-data-access-patterns/basics.ru.md)), короткий скрипт может быть «божественным» без вреда. Запахи кода из [модуля 08](../08-code-smells-and-refactoring/basics.ru.md) — симптомы, антипаттерны — устойчивые причины.
+
+## Попробуйте сами
+
+1. Проверьте `bad[::-1]` у `BadStack`. Что это показывает об интерфейсе?
+2. В `except` запишите ошибку через `logging.exception` и сделайте `raise`. Достаточно ли записи в журнал без `raise`?
+3. Всегда ли анемичная модель плоха?
+
+<details>
+<summary>Ответы</summary>
+
+1. Срез работает и вернул `[3, 2, 1]` на экземпляре, который должен быть стеком: через наследование наружу вышли десятки методов списка, которые не относятся к стеку.
+2. Исключение будет перевыброшено (`reraised`), и вызывающий узнает о сбое. Запись в журнал без `raise` оставит программу в продолжении работы с неверным состоянием; записи недостаточно, если дальше нельзя продолжать.
+3. Нет: для передачи данных между слоями (DTO) логика не нужна. Проблема возникает, когда правила предметной области вынесены в сервисы и их можно обойти.
+
+</details>
+
+## Итоги
+
+- Антипаттерн работает, но прячет проблему: поэтому его опасность в незаметности.
+- Наследование ради повторного использования раскрывает лишний интерфейс: берите композицию.
+- Проглоченное исключение превращает сбой в ложный результат; ошибку обрабатывают или перевыбрасывают.
+- Правила предметной области держат в объекте, а не в сервисах рядом с данными.
+
+**Дальше:** плохие решения названы; как использовать паттерны с учётом возможностей конкретного языка, не повторяя их дословно, — в модуле [«Паттерны и идиомы языка»](../13-patterns-and-language-idioms/basics.ru.md).
 
 ## Связанные материалы
 
