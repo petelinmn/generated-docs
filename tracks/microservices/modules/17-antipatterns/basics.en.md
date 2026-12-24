@@ -200,6 +200,36 @@ Do not add infrastructure instead of fixing boundaries: a service mesh, extra ca
 
 Fix the principles automatically: a dependency cycle check in the build, a ban on direct access to other services' databases, a limit on call chain length in architecture review, a regular review of joint release metrics. Control at the process level is more reliable than appeals to "remember the boundaries".
 
+## A scenario: how to tell an anti-pattern from a reasonable compromise
+
+Not every shared database and not every synchronous call is a mistake. An anti-pattern is defined not by appearance but by consequences. Let us see how to tell one from the other with examples from the shop.
+
+### Example 1. Two services write to one table
+
+It looks like a shared database. Let us check the consequences: can the table structure be changed without coordinating with the other team? Must the services be released together? Who is responsible for the write rules? If the answer to all questions is "no, approvals are needed", it is an anti-pattern. If the table belongs to one service and the second only reads its view fixed by a contract, it is an acceptable compromise for the duration of a migration.
+
+### Example 2. A chain of four synchronous calls
+
+Four alone is not a diagnosis. We look: what happens when the last link fails? Are there timeouts and fallback behaviour? What share of requests goes through this chain? A rare internal report can tolerate a chain, checkout cannot.
+
+### Example 3. Many small services
+
+Twenty services are not necessarily nanoservices. The sign of trouble is not the number but the ratio of useful work to overhead: every service requires a release, monitoring, on-call, a place in the documentation. If a service does almost nothing and always changes together with a neighbour, it should be merged.
+
+### Diagnostic questions
+
+| Question | Warning answer |
+|---|---|
+| can the service be released independently | no, it must be coordinated with several teams |
+| who owns the data | several services write to one place |
+| what happens when a dependency fails | this service fails too with no fallback behaviour |
+| how many services does a typical change touch | more than two or three |
+| can the service be tested separately | no, a full environment is needed |
+
+### How to make the decision
+
+One warning answer is a reason to look closer, several are a reason to plan a fix. The decision is recorded: what was found, how it harms, what a fix costs, when we return to the question. An acceptable compromise is recorded with a condition for review: this way it does not turn into a permanent problem unnoticed. A missing record is also a signal: if nobody remembers why it was done this way, most likely it is not a decision but an accumulated accident.
+
 ## When to use
 
 | Situation | What to do |

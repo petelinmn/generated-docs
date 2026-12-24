@@ -212,6 +212,44 @@ Deprecation is a process with dates: announced, a deadline given, reminded, meas
 
 A safe change is an addition. A dangerous one is removal, renaming, a change of type and meaning. Everything dangerous goes through the parallel existence of old and new and is removed only by data on actual usage.
 
+## A scenario: how to change an event with ten subscribers
+
+The "order paid" event is read by stock, bonuses, analytics, notifications and six more consumers. The "amount" field (a number) must be replaced by "amount and currency" (an object). If the type is simply changed, all ten break. Let us consider a safe path.
+
+### The principle: add first, remove later
+
+The change is split into phases, in each of which both old and new participants work.
+
+1. **Expand.** We publish the event with both fields: the old "amount" stays, a new "amount with currency" is added. Old consumers read the old field and do not notice the new one if they ignore unknown fields.
+2. **Migrate consumers.** Each team moves to the new field on its own schedule. The sender keeps a list of consumers and tracks who still reads the old field.
+3. **Contract.** When the last consumer has moved, the old field is removed. This phase is a separate release, after checking that nobody uses it.
+
+### The tolerant reader rule
+
+A consumer must ignore fields it does not know and must not fail on missing optional ones. Then the sender can add fields without coordination. If a reader is strict and breaks on an unknown field, any extension becomes an event for the whole organisation.
+
+### When a change is incompatible
+
+Sometimes the meaning of a field changes so that compatibility is impossible: for example, the amount used to be in roubles and is now in kopecks. Then a new version of the event or a new event type is created. The old version is published in parallel during the migration period. The sender bears the cost of publishing two versions, but consumers move without haste.
+
+### What to automate
+
+| Check | Where |
+|---|---|
+| compatibility of the new schema with the previous one | at the sender's build |
+| consumer contracts | in the provider's pipeline |
+| the list of subscribers and the versions they read | a schema registry and metrics |
+| the support period of the old version | a policy and a reminder |
+
+### What not to do
+
+- Change a field's type in place.
+- Reuse a field name with a different meaning.
+- Remove a field without making sure nobody reads it.
+- Assume that all consumers are known: a service the sender does not know about could have become a subscriber.
+
+The answer to "who reads my field" is part of operating an event. Without it any removal remains a bet.
+
 ## When to use
 
 | Situation | Approach |

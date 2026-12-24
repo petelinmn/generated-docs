@@ -221,6 +221,40 @@ Without a correlation id the logs would have to be matched by time by hand, know
 
 Collecting everything is expensive: storing logs and traces costs money and creates noise. Start with the minimum that answers "what broke and where", and add detail where an investigation hit a lack of data. Metric labels with an unbounded number of values (user identifiers) are not used at all: they overload the store.
 
+## A scenario: investigating "orders became slow"
+
+Buyers complain that checkout is slow. Let us show how the three observability signals — metrics, traces and logs — are used together. The order matters: from the general to the particular.
+
+### Step 1. Metrics: what exactly changed
+
+We open the orders service dashboard. We look not at the average response time but at percentiles: the 50th, 95th, 99th. If only the 99th has grown, the problem touches a small share of requests; if the 50th has grown, everyone suffers. We look at the error rate and the number of requests per second: growth of load explains one thing, unchanged load with growing latency another. We find the moment it started and match it with releases and configuration changes.
+
+### Step 2. Traces: where time is lost
+
+We take several slow requests and open their traces. A trace shows the chain of calls with the duration of every segment. If most of the time is taken by the call to stock, we look at stock next. If time is lost between services while the services themselves are fast, the cause is the network, request queues or waiting for a connection.
+
+### Step 3. Logs: why
+
+By the trace identifier we find records in the logs of the problem service. The cause is there: a slow database query, an exhausted connection pool, retries after errors. The trace identifier in every log record is what ties the three signals into one investigation.
+
+### Step 4. Checking the hypothesis and closing
+
+We verify the fix with the same metrics: have the percentiles returned to normal? We write down conclusions: what the cause was, why it was not caught earlier, which signal or alert to add.
+
+### What hinders an investigation
+
+| Problem | Consequence |
+|---|---|
+| only averages | hide the tail of slow requests |
+| no trace identifier in logs | logs cannot be tied to a request |
+| free-form logs | cannot be searched and counted |
+| only some services are traced | the chain breaks |
+| labels with an unbounded number of values | metrics become too expensive |
+
+### Which alerts are useful
+
+Alert on symptoms for the user, not on every internal detail: the checkout error rate above a threshold, the 99th latency percentile above the target, queue lag growing. An alert on processor load without an effect on users wakes the on-call engineer for nothing and teaches people to ignore messages. It is useful to attach to each alert a link to the dashboard and a description of the first steps.
+
 ## When to use
 
 | Situation | What is needed |

@@ -46,7 +46,7 @@ An order event may arrive before the customer replica receives the event about t
 
 ### A transaction across services is impossible
 
-An attempt to update the data of two services "atomically" without a saga leads to partial changes (see 07 · Sagas and consistency). Use a saga, or keep the data in one service if the operation is truly atomic.
+An attempt to update the data of two services "atomically" without a saga leads to partial changes (see [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)). Use a saga, or keep the data in one service if the operation is truly atomic.
 
 ### Secrets in copies
 
@@ -138,8 +138,8 @@ Only if other services' direct access to the schema is closed by permissions and
 ## Related materials
 
 - [Previous module: service communication](../03-communication/overview.en.md)
-- Next module: 05 · Gateway and service discovery
-- Sagas for changes across several services: 07 · Sagas and consistency
+- Next module: [05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)
+- Sagas for changes across several services: [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)
 - [Database internals](../../../databases-internals/overview.en.md)
 - [Distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)

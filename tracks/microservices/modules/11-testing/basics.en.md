@@ -198,6 +198,47 @@ A test creates the data it needs itself and cleans up after. A shared "test data
 
 Contracts check message shapes, but not that the system as a whole performs a business scenario: gateway configuration, permissions, the order of saga steps. A few end-to-end tests of the main paths (place an order, pay, cancel) remain as insurance. They are kept few and stable, and when one fails the first check is whether the test is to blame.
 
+## A scenario: how to build a test suite for a new service
+
+Suppose a team creates a discounts service: it receives a cart and returns the final price. The orders service calls it. Let us see which tests are needed and how many.
+
+### Layer 1. Unit tests inside the service
+
+Discount rules are pure logic without a network or a database. We check boundaries: a discount is not larger than the price, several discounts are applied in a set order, an empty cart. There are many tests, they are fast and run on every change. Most logic errors are caught here.
+
+### Layer 2. Integration tests of the service
+
+We check the service with a real database and a real HTTP layer but without other services: a request arrives, data is saved, the response has the required shape. They are slower than unit tests, so there are fewer. They catch configuration, serialisation and database query errors.
+
+### Layer 3. Contract tests at the seam
+
+Orders is the consumer, discounts the provider. The consumer records expectations: "a request of this shape gets a response with these fields". The provider checks that its real response meets these expectations. If discounts rename a field, the provider check fails before release, not in production. No shared environment with both services is needed.
+
+### Layer 4. A few end-to-end tests
+
+Several scenarios through the whole system: place an order and see the total. They are expensive, slow and brittle, so they cover only the most important paths. Their task is to confirm that the system is assembled correctly, not to look for logic errors.
+
+### Layer 5. Checks in production
+
+A canary release, checking metrics after release and synthetic requests confirm that a change works in the real environment. This is not a replacement for tests but an additional line for what cannot be reproduced in a test environment: real load, real data, real failures.
+
+### Proportions and cost
+
+| Layer | Quantity | Speed | What it catches |
+|---|---|---|---|
+| unit | many | milliseconds | logic |
+| integration | medium | seconds | configuration, database |
+| contract | by number of seams | seconds | interface incompatibility |
+| end-to-end | few | minutes | system assembly errors |
+| in production | continuous | real time | what cannot be reproduced |
+
+### Typical mistakes
+
+- Relying only on end-to-end tests: they are slow, unstable, and on failure it is unclear where the cause is.
+- Replacing neighbours with stubs that nobody verifies: the stub goes stale, tests are green, the system is broken.
+- Not isolating test data: tests affect each other and fail at random.
+- Treating coverage as a goal: a high percentage does not say that important cases are checked.
+
 ## When to use
 
 | Situation | Approach |

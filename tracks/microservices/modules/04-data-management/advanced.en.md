@@ -22,7 +22,7 @@ Builds on the [basics level](basics.en.md): database per service, composition, a
 
 ## CQRS views
 
-Often it is convenient to separate reading from writing: writes go to the owning service, while for reading a separate **view** (read model) is built, optimized for queries (for example a list of orders with customer names, payment and delivery status). The view is filled by events of many services. It is the same replica pattern, but assembled from several sources for a specific screen or report. More in event-driven architecture (08 · Event-driven architecture) and in [CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md).
+Often it is convenient to separate reading from writing: writes go to the owning service, while for reading a separate **view** (read model) is built, optimized for queries (for example a list of orders with customer names, payment and delivery status). The view is filled by events of many services. It is the same replica pattern, but assembled from several sources for a specific screen or report. More in event-driven architecture ([08 · Event-driven architecture](../08-event-driven/overview.en.md)) and in [CQRS](../../../system-design/modules/13-event-sourcing-and-cqrs/overview.en.md).
 
 ## Initial load and reloading a replica
 
@@ -79,8 +79,8 @@ Search across several entities is also implemented as a separate index (for exam
 ## Related materials
 
 - [Previous module: service communication](../03-communication/overview.en.md)
-- Next module: 05 · Gateway and service discovery
-- Sagas for changes across several services: 07 · Sagas and consistency
+- Next module: [05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)
+- Sagas for changes across several services: [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)
 - [Database internals](../../../databases-internals/overview.en.md)
 - [Distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)

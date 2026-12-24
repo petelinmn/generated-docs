@@ -84,8 +84,8 @@ orders report broke: no such column: c.name
 ## Related materials
 
 - [Previous module: service communication](../03-communication/overview.en.md)
-- Next module: 05 · Gateway and service discovery
-- Sagas for changes across several services: 07 · Sagas and consistency
+- Next module: [05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)
+- Sagas for changes across several services: [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)
 - [Database internals](../../../databases-internals/overview.en.md)
 - [Distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)

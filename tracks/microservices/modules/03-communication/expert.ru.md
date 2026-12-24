@@ -140,7 +140,7 @@ updated: 2026-12-23
 ## Связанные материалы
 
 - [Предыдущий модуль: декомпозиция](../02-decomposition/overview.ru.md)
-- Следующий модуль: 04 · Данные в микросервисах
+- Следующий модуль: [04 · Данные в микросервисах](../04-data-management/overview.ru.md)
 - [Коммуникация в распределённых системах](../../../distributed-systems/modules/03-communication/overview.ru.md)
 - [Обмен сообщениями и события](../../../system-design/modules/08-messaging-and-events/overview.ru.md)
 - [Kafka](../../../kafka/overview.ru.md), [RabbitMQ](../../../rabbitmq/overview.ru.md), [gRPC](../../../grpc-and-protobuf/overview.ru.md)

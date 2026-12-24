@@ -105,7 +105,7 @@ after recovery:       queued 0 sent 1
 ## Related materials
 
 - [Previous module: decomposition](../02-decomposition/overview.en.md)
-- Next module: 04 · Data in microservices
+- Next module: [04 · Data in microservices](../04-data-management/overview.en.md)
 - [Communication in distributed systems](../../../distributed-systems/modules/03-communication/overview.en.md)
 - [Messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md), [RabbitMQ](../../../rabbitmq/overview.en.md), [gRPC](../../../grpc-and-protobuf/overview.en.md)

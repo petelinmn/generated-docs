@@ -179,7 +179,7 @@ idempotent consumer: effects = 1000 of 1000
 - With no retries a channel losing 20 % loses 209 messages of 1000 (`lost=209`), but has no duplicates.
 - Three retries remove the loss (`lost=0`) but lead to duplicates: 195 messages were processed twice (the acknowledgement was lost and the sender sent the message again).
 - An **idempotent consumer** remembers the ids of processed messages and skips repeats: the result is exactly 1000 effects out of 1000. Idempotency turns "at least once" into "exactly once" by effect.
-- The conclusion: losses and duplicates are two sides of one problem. Choose "at least once" and make consumers idempotent. The patterns around this (inbox, outbox) are in module 07 · Sagas and consistency.
+- The conclusion: losses and duplicates are two sides of one problem. Choose "at least once" and make consumers idempotent. The patterns around this (inbox, outbox) are in module [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md).
 
 ## Command, event, query
 
@@ -234,12 +234,50 @@ state transfer: calls back = 0
 ### Walk-through
 
 - An **event notification**: on every event the consumer calls the customers service back for an address: 1000 events, 1000 calls back. Asynchrony is gone: the consumer again depends on another service's availability.
-- An **event-carried state transfer**: the address is in the event itself, no calls back. The price is bigger events and consumers keeping copies of data (see 04 · Data in microservices).
+- An **event-carried state transfer**: the address is in the event itself, no calls back. The price is bigger events and consumers keeping copies of data (see [04 · Data in microservices](../04-data-management/overview.en.md)).
 - The rule: if the consumer almost always needs the same data, include it in the event; otherwise use a notification with an identifier.
 
 ## What to do while waiting for an answer
 
-Every synchronous call must have a **timeout**, a limit on waiting. Without it a slow dependency holds the caller's threads and connections, the request queue grows, and one service's failure cascades into the others. A timeout is chosen smaller than the overall request budget: if the user waits two seconds at most and the chain has four calls, each can get only a few hundred milliseconds. What to do when the timeout expires is a business decision: retry, return a fallback value (for example a cached price) or honestly report an error. These techniques are covered in module 06 · Resilience.
+Every synchronous call must have a **timeout**, a limit on waiting. Without it a slow dependency holds the caller's threads and connections, the request queue grows, and one service's failure cascades into the others. A timeout is chosen smaller than the overall request budget: if the user waits two seconds at most and the chain has four calls, each can get only a few hundred milliseconds. What to do when the timeout expires is a business decision: retry, return a fallback value (for example a cached price) or honestly report an error. These techniques are covered in module [06 · Resilience](../06-resilience/overview.en.md).
+
+## How to choose a way to communicate: a line of reasoning
+
+The choice between a synchronous call and a message is not a matter of taste. A sequence of questions helps, and it is useful to go through it for every interaction in the shop example.
+
+### Question 1. Is the answer needed right now
+
+If the user waits for a result on the screen (the price of a product, availability, the cart total), a synchronous call is needed: a request and a response in one connection. If the result is needed later or nobody needs it immediately (a confirmation email, recomputing recommendations, an export to analytics), a message fits: the sender puts it into a queue and moves on.
+
+### Question 2. What happens if the receiver is unavailable
+
+With a synchronous call the sender itself becomes unavailable for this operation or has to wait. It must be decided in advance: show an error, take a value from a cache, use a fallback behaviour? With a message the receiver may be unavailable for hours, messages wait in the queue, but the sender must accept that the result appears later.
+
+### Question 3. How many receivers
+
+If the action is needed by one service, a call or a command into a queue is enough. If several interested parties must learn about an event and the sender need not know them, publishing an event fits: a new subscriber appears without changing the sender.
+
+### Question 4. What happens on a repeat
+
+Any network loses responses: the request arrived but the response did not. The sender repeats the request. If the operation changes state (charge money, create an order), idempotency is needed: a repeat with the same key must not produce a second effect. Without it retries turn from a means of reliability into a source of duplicates.
+
+### Typical pairings in the shop
+
+| Interaction | Choice | Reason |
+|---|---|---|
+| show a price in the catalogue | synchronous call, cache | the answer is needed at once, data is read often |
+| place an order | synchronous call with an idempotency key | the user waits for a result, a repeat must not duplicate the order |
+| notify the buyer | a message in a queue | it can be done later, a failure must not break the order |
+| update analytics | an event | many consumers, the sender does not know them |
+
+### What to avoid
+
+- Long chains of synchronous calls: the availability of a chain equals the product of the availabilities of its links, and latencies add up.
+- Calls without a timeout: a hung receiver occupies the sender's threads and spreads as a cascade of failures.
+- Retries without a limit and without a pause: all clients repeat requests at once to an already overloaded service.
+- Messages without a deduplication key: a broker may deliver a message more than once.
+
+A good habit: for every new interaction write down in one line what happens when the receiver fails, when the response is delayed and when the request is repeated. If one of the questions has no answer, the decision is not ready.
 
 ## When to use
 
@@ -292,12 +330,12 @@ Details of the technologies are in the [gRPC](../../../grpc-and-protobuf/overvie
 - An event with state removes calls back but creates copies of data.
 - The style is chosen by the task: synchronous for users, asynchronous for background and integration.
 
-**Next:** where to keep data with such communication and how to obtain other services' data — in module 04 · Data in microservices; how to protect against call failures — in module 06 · Resilience.
+**Next:** where to keep data with such communication and how to obtain other services' data — in module [04 · Data in microservices](../04-data-management/overview.en.md); how to protect against call failures — in module [06 · Resilience](../06-resilience/overview.en.md).
 
 ## Related materials
 
 - [Previous module: decomposition](../02-decomposition/overview.en.md)
-- Next module: 04 · Data in microservices
+- Next module: [04 · Data in microservices](../04-data-management/overview.en.md)
 - [Communication in distributed systems](../../../distributed-systems/modules/03-communication/overview.en.md)
 - [Messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md), [RabbitMQ](../../../rabbitmq/overview.en.md), [gRPC](../../../grpc-and-protobuf/overview.en.md)

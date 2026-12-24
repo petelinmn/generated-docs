@@ -84,8 +84,8 @@ orders report broke: no such column: c.name
 ## Связанные материалы
 
 - [Предыдущий модуль: взаимодействие сервисов](../03-communication/overview.ru.md)
-- Следующий модуль: 05 · Шлюз и обнаружение сервисов
-- Саги для изменений через несколько сервисов: 07 · Саги и согласованность
+- Следующий модуль: [05 · Шлюз и обнаружение сервисов](../05-gateway-and-discovery/overview.ru.md)
+- Саги для изменений через несколько сервисов: [07 · Саги и согласованность](../07-sagas-and-consistency/overview.ru.md)
 - [Устройство баз данных](../../../databases-internals/overview.ru.md)
 - [Распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md)
 - [Репликация и секционирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)

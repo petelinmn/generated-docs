@@ -85,7 +85,7 @@ orders report broke: no such column: c.name
 - While the schema stays the same the report works (`before`): the join is convenient and fast.
 - The customers team renamed the column `name` to `full_name` in its own release, knowing nothing of the report. The orders report broke (`no such column: c.name`) without a single change in its code.
 - The error showed up in production, not at build time: a link through a schema is invisible to tests until they are made to use another's database.
-- The conclusion: a shared database makes the schema a **public contract** with no versions and no owner. Services stop being independent, which is a distributed monolith ([01 · What microservices are](../01-what-are-microservices/overview.en.md)). The right contract is an API or an event that the owner versions deliberately (15 · Versioning and contract evolution).
+- The conclusion: a shared database makes the schema a **public contract** with no versions and no owner. Services stop being independent, which is a distributed monolith ([01 · What microservices are](../01-what-are-microservices/overview.en.md)). The right contract is an API or an event that the owner versions deliberately ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)).
 
 ## Other services' data, way one: request composition
 
@@ -195,13 +195,49 @@ The second question is what to do when the owner has changed a value and the eve
 | filtering by foreign fields | awkward | free |
 | fits | rare requests, freshness is critical | frequent reads, lag is acceptable |
 
+## A scenario: a report over data of several services
+
+When every service has its own database, the familiar query with a table join is no longer possible. Consider a task: on a buyer's profile page show their recent orders with product names and payment status. Orders live in the orders service, names in the catalogue, payment in the payments service.
+
+### Option 1. Composition through an API
+
+A separate component (a gateway or an aggregator service) makes three requests and assembles the response. It is simple and always gives fresh data. Drawbacks: latency equals the slowest call, and if one service is unavailable it must be decided whether to show the page without part of the data. It fits small volumes and screens with little data.
+
+### Option 2. A copy of the needed fields
+
+The orders service stores the product name at the moment of purchase next to the order. This is not a violation of boundaries but a deliberate decision: in an order the name and price must be exactly what the buyer saw, even if the catalogue later changed. The copy is updated by events, or not updated at all if a historical snapshot is needed.
+
+### Option 3. A read model
+
+A separate service subscribes to events of orders, the catalogue and payments and maintains a ready denormalised table for this screen. A query turns into a read of one table. The price: data lags by the event processing time, and one more store must be maintained and be rebuildable.
+
+### How to choose
+
+| Criterion | Composition | Copy of fields | Read model |
+|---|---|---|---|
+| freshness | maximal | depends on events | with a small lag |
+| latency | sum of calls | like one service | like one table |
+| resilience to failures | low | high | high |
+| complexity | low | medium | high |
+
+One usually starts with composition. If the screen is slow or fails together with a dependency, a copy of fields is added. A read model is introduced where queries are complex, frequent and touch many sources.
+
+### Questions to ask before choosing
+
+1. Who owns the truth of each field: who changes it and who has the right to change it?
+2. How acceptable is stale data: seconds, minutes, hours?
+3. What does the user see if part of the data is unavailable?
+4. Can the copy be restored if it is corrupted or lost?
+
+If the answer to the third question is "an error for the whole page", the decision should be revisited: it is usually better to show the page with a "data temporarily unavailable" mark for some blocks than to refuse entirely.
+
 ## When to use
 
 | Situation | Approach |
 |---|---|
 | a service needs rare, always fresh data of another | a request through the API (with a batch operation) |
 | data is read often, lag is acceptable | a replica on events |
-| a page is assembled from many services | composition at a gateway or BFF (05 · Gateway and service discovery) |
+| a page is assembled from many services | composition at a gateway or BFF ([05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)) |
 | reports over data of many services are needed | a separate store filled by events |
 | not suitable: reading another's database directly | always replace with an API or an event |
 
@@ -237,13 +273,13 @@ Analogues: a monolith with one database (joins and transactions "for free", but 
 - Eventual consistency is the normal price of independence.
 - Replicas are updated by idempotent events.
 
-**Next:** how to hide many services from a client and find their addresses — in module 05 · Gateway and service discovery; how to change data in several services at once — in module 07 · Sagas and consistency.
+**Next:** how to hide many services from a client and find their addresses — in module [05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md); how to change data in several services at once — in module [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md).
 
 ## Related materials
 
 - [Previous module: service communication](../03-communication/overview.en.md)
-- Next module: 05 · Gateway and service discovery
-- Sagas for changes across several services: 07 · Sagas and consistency
+- Next module: [05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)
+- Sagas for changes across several services: [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)
 - [Database internals](../../../databases-internals/overview.en.md)
 - [Distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)

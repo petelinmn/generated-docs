@@ -210,6 +210,43 @@ A country reference, user settings, a simple catalogue are data without importan
 
 The whole system need not move to events. A reasonable path: keep ordinary storage but publish events about changes (through an outbox) and build projections for reading. This gives part of the benefits of CQRS without rebuilding storage. Event sourcing is introduced later and only for the aggregates where history is needed.
 
+## A scenario: adding a new subscriber to an event
+
+The main promise of event-driven architecture is that the sender does not know the receivers. Let us test it with an example: the "order paid" event is already published by the orders service, and stock reads it. Marketing asks to award bonuses for paid orders.
+
+### What needs to be done
+
+1. The marketing team creates its own service or module with a separate consumer group and subscribes to the topic of payment events.
+2. It reads the event schema and takes the needed fields: the order identifier, the buyer, the amount.
+3. It makes the handler idempotent: redelivery of the same event must not award bonuses twice.
+4. It adds metrics: lag from the end of the topic, the number of errors, processing time.
+
+The orders service does not change and is not released again. Stock does not notice the new reader: every consumer group has its own reading position.
+
+### What can go wrong
+
+| Situation | Consequence | What to do |
+|---|---|---|
+| the event arrived twice | double award | a deduplication key, for example the event identifier |
+| events arrived in a different order | a cancellation was processed before the payment | a version or time in the event, a state check |
+| the event lacks a needed field | the subscriber has to ask the sender | extend the event compatibly, do not remove fields |
+| the handler fails on one event | lag grows, everything stands behind a "poison" message | a dead-letter queue and an alert |
+| history from before the subscription is needed | old orders did not get bonuses | reread the topic from the start or load a snapshot |
+
+### An event or a command
+
+If marketing needs the bonuses to be awarded for certain and by this very service, that is already a command, and the sender must know the receiver. An event says "it happened", not "do it". The subscriber is free to react, ignore or react later. Mixing the two notions creates hidden coupling: the orders service starts to depend on someone having handled its event.
+
+### How to assess the maturity of the approach
+
+- A new subscriber connects without changes to the sender.
+- A subscriber survives its own unavailability and catches up with events.
+- Event schemas are versioned and checked for compatibility.
+- A lag indicator is visible for every consumer.
+- There is a procedure to rebuild a derived model from events.
+
+If some of the items are not met, events turn into an inconvenient way to call someone else's code: coupling remains but has become invisible.
+
 ## When to use
 
 | Situation | Approach |

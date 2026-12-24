@@ -28,7 +28,7 @@ Builds on the [basics level](basics.en.md): synchronous and asynchronous exchang
 | gRPC (HTTP/2, protobuf) | compact, strict contract, streams | harder to debug, needs proxy support |
 | GraphQL | the client picks fields | harder to cache and to limit load |
 
-For external clients REST is more common, for calls between one's own services gRPC is often used. Any synchronous call must have a timeout, bounded retries and a failure behavior (06 · Resilience).
+For external clients REST is more common, for calls between one's own services gRPC is often used. Any synchronous call must have a timeout, bounded retries and a failure behavior ([06 · Resilience](../06-resilience/overview.en.md)).
 
 ## Brokers and delivery models
 
@@ -36,7 +36,7 @@ For external clients REST is more common, for calls between one's own services g
 - **Topic (publish-subscribe)**: a message is received by all subscribers; convenient for events.
 - **Event log**: events are stored, a consumer reads from the needed position and can re-read; convenient for recovery and analytics.
 
-The broker becomes a critical component: its unavailability stops the exchange, so it is made redundant, and publishing goes through a transactional outbox (module 07 · Sagas and consistency).
+The broker becomes a critical component: its unavailability stops the exchange, so it is made redundant, and publishing goes through a transactional outbox (module [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)).
 
 ## Message ordering
 
@@ -74,12 +74,12 @@ Sometimes a message needs an answer: the sender specifies a **correlation id** a
 
 - ❌ One topic for everything without keys: no order.
 - ❌ A consumer without retries and a dead letter queue: a "poison" message stops processing.
-- ❌ The same message format without versions: any change breaks consumers (see 15 · Versioning and contract evolution).
+- ❌ The same message format without versions: any change breaks consumers (see [15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)).
 
 ## Related materials
 
 - [Previous module: decomposition](../02-decomposition/overview.en.md)
-- Next module: 04 · Data in microservices
+- Next module: [04 · Data in microservices](../04-data-management/overview.en.md)
 - [Communication in distributed systems](../../../distributed-systems/modules/03-communication/overview.en.md)
 - [Messaging and events](../../../system-design/modules/08-messaging-and-events/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md), [RabbitMQ](../../../rabbitmq/overview.en.md), [gRPC](../../../grpc-and-protobuf/overview.en.md)

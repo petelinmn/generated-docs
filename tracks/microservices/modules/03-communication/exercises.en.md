@@ -70,7 +70,7 @@ Ask: is the result needed at once, is there one executor, do many care.
 <details><summary>Solution</summary>
 
 - Price check: a **synchronous query**, the user waits, the data is needed now.
-- Stock reservation: a **synchronous call or a command**, the result is needed to continue checkout; with an asynchronous variant a saga is needed (07 · Sagas and consistency).
+- Stock reservation: a **synchronous call or a command**, the result is needed to continue checkout; with an asynchronous variant a saga is needed ([07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)).
 - Confirmation e-mail: an **event** `OrderPlaced`, checkout must not depend on mail.
 - Recommendation recalculation: an **event**, many are interested, no urgency.
 - Card payment: a **synchronous query**, the result is needed at once; retries are made with an idempotency key.
