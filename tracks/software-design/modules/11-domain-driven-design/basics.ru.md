@@ -8,8 +8,8 @@ slug: 11-domain-driven-design
 part: 3
 tags: [ddd,domain-driven-design,entity,value-object,aggregate,domain-event,bounded-context,ubiquitous-language]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Предметно-ориентированное проектирование: основы
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+В сложной предметной области код расходится с языком бизнеса: «заказ» в продажах и в доставке — разные вещи, правила «заказ нельзя менять после оформления» разбросаны по контроллерам, а таблицы диктуют классы. Предметно-ориентированное проектирование (domain-driven design, DDD) строит код вокруг модели предметной области. Модуль разбирает сущность и объект-значение, агрегат и инварианты, доменное событие и ограниченный контекст; сквозной сценарий показывает заказ как корень агрегата, событие «заказ оформлен» и перевод клиента между контекстами продаж и доставки. Опирается на инкапсуляцию и «Tell, Don't Ask» из [модуля 02](../02-core-principles/basics.ru.md), репозиторий из [модуля 09](../09-data-access-patterns/basics.ru.md) и границу домена из [модуля 10](../10-architectural-patterns/basics.ru.md).
+
+К концу модуля читатель умеет:
+
+- отличить сущность от объекта-значения;
+- защитить инварианты внутри агрегата;
+- опубликовать доменное событие как факт в прошедшем времени;
+- провести границу контекстов и перевести данные на ней.
 
 ## Как проверялся код
 
@@ -364,6 +375,137 @@ sales sees book for 12; shipping sees book weighing 0.5 kg
 - ❌ Сущность без идентификатора или с равенством по всем полям → ✅ явная идентичность.
 - ❌ Изменяемый объект-значение → ✅ неизменяемый.
 - ❌ DDD «на всякий случай» для CRUD → ✅ только при сложной логике.
+
+## Аналогия: склад и бухгалтерия
+
+Слово «товар» на складе означает коробки на полке, в бухгалтерии — строку с ценой и НДС. Это два контекста, и общий словарь не нужен, нужен переводчик на границе. Сам заказ — как папка с документами: менять её содержимое можно только через секретаря (корень агрегата), который следит, чтобы в ней не оказалось пустого заказа или чужой валюты. Купюра в 5 евро равна любой другой такой же — это значение; клиент с номером 7 остаётся собой, даже сменив адрес — это сущность.
+
+```mermaid
+flowchart LR
+    subgraph Sales
+      O[Order aggregate] --> E[OrderPlaced event]
+    end
+    E --> T[translation at the border]
+    subgraph Shipping
+      S[ShippingCustomer]
+    end
+    T --> S
+```
+
+## Сценарий: оформление заказа
+
+`Money` — объект-значение: неизменяем и сравнивается по значению. `Order` — сущность и корень агрегата: у неё есть идентификатор, строки доступны только через методы, а инварианты (нельзя менять оформленный заказ, нельзя оформить пустой, нельзя смешивать валюты) проверяются внутри. `OrderPlaced` — событие. `SalesCustomer` и `ShippingCustomer` показывают два контекста, а `to_shipping` — перевод на границе. Скрипт `ddd.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+from dataclasses import dataclass, field
+
+@dataclass(frozen=True)
+class Money:                                   # value object: equal by value
+    amount: int; currency: str
+    def __add__(self, o):
+        if o.currency != self.currency:
+            raise ValueError("currency mismatch")
+        return Money(self.amount + o.amount, self.currency)
+
+@dataclass(frozen=True)
+class OrderPlaced:                             # domain event: a fact in the past
+    order_id: int; total: Money
+
+class Order:                                   # aggregate root + entity (identity = id)
+    def __init__(self, id):
+        self.id, self._lines, self.status, self.events = id, [], "draft", []
+    def add_line(self, name, price: Money):
+        if self.status != "draft":
+            raise ValueError("order is not editable")
+        self._lines.append((name, price))      # invariants live inside the aggregate
+    def total(self):
+        t = self._lines[0][1]
+        for _, p in self._lines[1:]:
+            t = t + p
+        return t
+    def place(self):
+        if not self._lines:
+            raise ValueError("empty order")
+        self.status = "placed"
+        self.events.append(OrderPlaced(self.id, self.total()))
+
+print("value equality:", Money(5, "EUR") == Money(5, "EUR"), "| entity identity:", Order(1) is Order(1))
+o = Order(1); o.add_line("pen", Money(250, "EUR")); o.add_line("ink", Money(1000, "EUR"))
+o.place()
+print("events:", o.events)
+for bad in (lambda: o.add_line("late", Money(1, "EUR")), lambda: Order(2).place(), lambda: Money(1, "EUR") + Money(1, "USD")):
+    try: bad()
+    except ValueError as e: print("invariant:", e)
+
+# Bounded contexts: the same word means different things, translated at the border.
+@dataclass
+class SalesCustomer:            # sales cares about discounts
+    id: int; discount: float
+@dataclass
+class ShippingCustomer:         # shipping cares about the address
+    id: int; address: str
+def to_shipping(c: SalesCustomer, addresses: dict) -> ShippingCustomer:
+    return ShippingCustomer(c.id, addresses[c.id])
+print("translated:", to_shipping(SalesCustomer(7, 0.1), {7: "Main St 1"}))
+
+# Handling an event in another context, after the transaction.
+shipments = []
+for e in o.events:
+    shipments.append(f"ship order {e.order_id}")
+print("reaction:", shipments)
+```
+
+```text
+value equality: True | entity identity: False
+events: [OrderPlaced(order_id=1, total=Money(amount=1250, currency='EUR'))]
+invariant: order is not editable
+invariant: empty order
+invariant: currency mismatch
+translated: ShippingCustomer(id=7, address='Main St 1')
+reaction: ['ship order 1']
+```
+
+### Разбор
+
+- Значение и сущность: два `Money(5, "EUR")` равны (`True`), а два `Order(1)` — разные объекты (`False`); сущность отличают по идентификатору, а не по содержимому. Сложение денег разных валют отвергается внутри `Money`.
+- Агрегат: после `place()` правка заказа отвергается (`order is not editable`), пустой заказ не оформляется (`empty order`). Все изменения идут через корень, поэтому инварианты нельзя обойти. В событии `OrderPlaced` итоговая сумма `1250 EUR` — факт, записанный в момент оформления.
+- Контексты: `SalesCustomer` с полем скидки и `ShippingCustomer` с адресом — разные модели одного человека, а `to_shipping` — переводчик на границе. Реакция на событие (`reaction: ['ship order 1']`) выполняется в другом контексте, не связывая его с внутренностями заказа.
+
+## Когда что использовать
+
+| Понятие | Подходит | Не подходит, лучше |
+|---|---|---|
+| сущность | есть идентичность и жизненный цикл | достаточно значения: объект-значение |
+| агрегат | группа объектов с общим инвариантом | независимые данные: отдельные сущности |
+| доменное событие | другим частям нужно знать о факте | единственный потребитель: прямой вызов |
+| ограниченный контекст | один термин значит разное | маленькое приложение с одним словарём |
+| полный DDD | сложная предметная область и эксперт домена | CRUD без правил |
+
+Сравнение: анемичная модель (данные в классах, логика в сервисах) проще, но правила рассыпаются по сервисам; DDD переносит их в агрегаты. Границы контекстов часто становятся границами сервисов — см. [декомпозицию в микросервисах](../../../microservices/overview.ru.md); доставка событий между контекстами с гарантиями — в [распределённых транзакциях](../../../system-design/modules/10-distributed-transactions/basics.ru.md).
+
+## Попробуйте сами
+
+1. Вызовите `place()` дважды у корректного заказа. Сколько событий накопится?
+2. Присвойте `Money(1, "EUR").amount = 3`. Что произойдёт?
+3. Добавьте в `o._lines` строку в другой валюте напрямую. Защищает ли агрегат?
+
+<details>
+<summary>Ответы</summary>
+
+1. Два: повторное оформление не запрещено, и событие дублируется. Инвариант «оформить можно один раз» нужно добавить: `if self.status != "draft": raise ...`.
+2. `FrozenInstanceError`: объект-значение неизменяем; новое значение создаётся новым объектом.
+3. Не защищает: подчёркивание в Python — соглашение, и прямое обращение обходит проверку; ошибка проявится позже в `total()` (`currency mismatch`). Инварианты работают, только если доступ идёт через методы корня.
+
+</details>
+
+## Итоги
+
+- Объект-значение сравнивается по значению и неизменяем, сущность — по идентификатору.
+- Агрегат — граница согласованности: изменения идут через корень, инварианты внутри.
+- Доменное событие — факт в прошедшем времени для остальных частей системы.
+- Ограниченный контекст разделяет значения терминов и требует перевода на границе.
+
+**Дальше:** приёмы моделирования описаны; чего избегать — типичные плохие решения, которые выглядят разумно, — в модуле [«Антипаттерны»](../12-anti-patterns/basics.ru.md).
 
 ## Связанные материалы
 

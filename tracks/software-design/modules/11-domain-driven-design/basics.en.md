@@ -8,8 +8,8 @@ slug: 11-domain-driven-design
 part: 3
 tags: [ddd,domain-driven-design,entity,value-object,aggregate,domain-event,bounded-context,ubiquitous-language]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Domain-driven design: basics
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+In a complex subject area code drifts from the business language: an "order" in sales and in shipping are different things, rules like "an order cannot be changed after placing" are scattered across controllers and tables dictate classes. Domain-driven design (DDD) builds code around the model of the subject area. The module analyzes the entity and the value object, the aggregate and invariants, the domain event and the bounded context; the through scenario shows an order as an aggregate root, the event "order placed" and translation of a customer between the sales and shipping contexts. It builds on encapsulation and "Tell, Don't Ask" from [module 02](../02-core-principles/basics.en.md), the repository from [module 09](../09-data-access-patterns/basics.en.md) and the domain boundary from [module 10](../10-architectural-patterns/basics.en.md).
+
+By the end of the module the reader can:
+
+- tell an entity from a value object;
+- protect invariants inside an aggregate;
+- publish a domain event as a fact in the past tense;
+- draw a context boundary and translate data across it.
 
 ## How the code was verified
 
@@ -364,6 +375,137 @@ The contexts do not share classes: `ShippingCatalog` translates `SalesProduct` i
 - ❌ An entity without an identifier or with equality on all fields → ✅ explicit identity.
 - ❌ A mutable value object → ✅ an immutable one.
 - ❌ DDD "just in case" for CRUD → ✅ only for complex logic.
+
+## An analogy: a warehouse and accounting
+
+The word "goods" in a warehouse means boxes on a shelf and in accounting a line with a price and VAT. These are two contexts; a common dictionary is not needed, a translator at the border is. The order itself is like a folder of documents: its content can be changed only through a clerk (the aggregate root) who watches that it does not contain an empty order or a foreign currency. A 5-euro bill equals any other such bill — it is a value; customer number 7 remains themself even after changing the address — it is an entity.
+
+```mermaid
+flowchart LR
+    subgraph Sales
+      O[Order aggregate] --> E[OrderPlaced event]
+    end
+    E --> T[translation at the border]
+    subgraph Shipping
+      S[ShippingCustomer]
+    end
+    T --> S
+```
+
+## A scenario: placing an order
+
+`Money` is a value object: immutable and compared by value. `Order` is an entity and an aggregate root: it has an identifier, its lines are available only through methods and invariants (a placed order cannot be changed, an empty one cannot be placed, currencies cannot be mixed) are checked inside. `OrderPlaced` is an event. `SalesCustomer` and `ShippingCustomer` show two contexts and `to_shipping` the translation at the border. The script `ddd.py` uses only the standard library (Python 3.13):
+
+```python
+from dataclasses import dataclass, field
+
+@dataclass(frozen=True)
+class Money:                                   # value object: equal by value
+    amount: int; currency: str
+    def __add__(self, o):
+        if o.currency != self.currency:
+            raise ValueError("currency mismatch")
+        return Money(self.amount + o.amount, self.currency)
+
+@dataclass(frozen=True)
+class OrderPlaced:                             # domain event: a fact in the past
+    order_id: int; total: Money
+
+class Order:                                   # aggregate root + entity (identity = id)
+    def __init__(self, id):
+        self.id, self._lines, self.status, self.events = id, [], "draft", []
+    def add_line(self, name, price: Money):
+        if self.status != "draft":
+            raise ValueError("order is not editable")
+        self._lines.append((name, price))      # invariants live inside the aggregate
+    def total(self):
+        t = self._lines[0][1]
+        for _, p in self._lines[1:]:
+            t = t + p
+        return t
+    def place(self):
+        if not self._lines:
+            raise ValueError("empty order")
+        self.status = "placed"
+        self.events.append(OrderPlaced(self.id, self.total()))
+
+print("value equality:", Money(5, "EUR") == Money(5, "EUR"), "| entity identity:", Order(1) is Order(1))
+o = Order(1); o.add_line("pen", Money(250, "EUR")); o.add_line("ink", Money(1000, "EUR"))
+o.place()
+print("events:", o.events)
+for bad in (lambda: o.add_line("late", Money(1, "EUR")), lambda: Order(2).place(), lambda: Money(1, "EUR") + Money(1, "USD")):
+    try: bad()
+    except ValueError as e: print("invariant:", e)
+
+# Bounded contexts: the same word means different things, translated at the border.
+@dataclass
+class SalesCustomer:            # sales cares about discounts
+    id: int; discount: float
+@dataclass
+class ShippingCustomer:         # shipping cares about the address
+    id: int; address: str
+def to_shipping(c: SalesCustomer, addresses: dict) -> ShippingCustomer:
+    return ShippingCustomer(c.id, addresses[c.id])
+print("translated:", to_shipping(SalesCustomer(7, 0.1), {7: "Main St 1"}))
+
+# Handling an event in another context, after the transaction.
+shipments = []
+for e in o.events:
+    shipments.append(f"ship order {e.order_id}")
+print("reaction:", shipments)
+```
+
+```text
+value equality: True | entity identity: False
+events: [OrderPlaced(order_id=1, total=Money(amount=1250, currency='EUR'))]
+invariant: order is not editable
+invariant: empty order
+invariant: currency mismatch
+translated: ShippingCustomer(id=7, address='Main St 1')
+reaction: ['ship order 1']
+```
+
+### Walkthrough
+
+- Value and entity: two `Money(5, "EUR")` are equal (`True`) while two `Order(1)` are different objects (`False`); an entity is distinguished by identifier and not by content. Adding money of different currencies is rejected inside `Money`.
+- The aggregate: after `place()` editing the order is rejected (`order is not editable`), an empty order is not placed (`empty order`). All changes go through the root so invariants cannot be bypassed. In the event `OrderPlaced` the total `1250 EUR` is a fact recorded at the moment of placing.
+- The contexts: `SalesCustomer` with a discount field and `ShippingCustomer` with an address are different models of the same person and `to_shipping` is the translator at the border. The reaction to the event (`reaction: ['ship order 1']`) is executed in another context without tying it to the insides of the order.
+
+## When to use what
+
+| Concept | Suits | Does not suit, better |
+|---|---|---|
+| an entity | has identity and a life cycle | a value suffices: a value object |
+| an aggregate | a group of objects with a common invariant | independent data: separate entities |
+| a domain event | other parts need to know about a fact | a single consumer: a direct call |
+| a bounded context | one term means different things | a small application with one dictionary |
+| full DDD | a complex subject area and a domain expert | CRUD without rules |
+
+Comparison: an anemic model (data in classes, logic in services) is simpler but rules scatter across services; DDD moves them into aggregates. Context boundaries often become service boundaries — see [decomposition in microservices](../../../microservices/overview.en.md); delivery of events between contexts with guarantees is in [distributed transactions](../../../system-design/modules/10-distributed-transactions/basics.en.md).
+
+## Try it yourself
+
+1. Call `place()` twice on a correct order. How many events accumulate?
+2. Assign `Money(1, "EUR").amount = 3`. What happens?
+3. Append a line in another currency to `o._lines` directly. Does the aggregate protect?
+
+<details>
+<summary>Answers</summary>
+
+1. Two: repeated placing is not forbidden and the event is duplicated. The invariant "can be placed once" must be added: `if self.status != "draft": raise ...`.
+2. `FrozenInstanceError`: a value object is immutable; a new value is created as a new object.
+3. It does not: an underscore in Python is a convention and direct access bypasses the check; the error appears later in `total()` (`currency mismatch`). Invariants work only if access goes through the root methods.
+
+</details>
+
+## Summary
+
+- A value object is compared by value and immutable, an entity by identifier.
+- An aggregate is a consistency boundary: changes go through the root and invariants are inside.
+- A domain event is a fact in the past tense for other parts of the system.
+- A bounded context separates meanings of terms and requires translation at the border.
+
+**Next:** modeling techniques are described; what to avoid — typical bad decisions that look reasonable — is in the module [Anti-patterns](../12-anti-patterns/basics.en.md).
 
 ## Related materials
 
