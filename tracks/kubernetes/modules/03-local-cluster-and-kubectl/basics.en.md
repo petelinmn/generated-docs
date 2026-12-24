@@ -9,7 +9,7 @@ part: 1
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, pod, port-forward]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Local cluster and kubectl: basics
@@ -21,6 +21,17 @@ updated: 2026-12-10
 **Prerequisites:** [01 · Containers and Docker](../01-containers/overview.en.md), [02 · Kubernetes architecture](../02-architecture/overview.en.md) · **Time:** ~2 h
 
 **Practicum:** all commands of the module step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md). Here the commands are only mentioned.
+
+## What this module is about
+
+[Module 02](../02-architecture/basics.en.md) described what a cluster consists of. To work with it by hand, one needs a cluster of one's own that is not scary to break, and the command-line tool `kubectl`. The module solves a practical task: bring up a local kind cluster, understand how `kubectl` chooses a cluster and a namespace, and master the everyday cycle "describe an object in a manifest → apply → look → delete".
+
+By the end of the module the reader can:
+
+- create and delete a kind cluster and load a local image into it;
+- switch safely between kubeconfig contexts;
+- describe an object with a manifest and apply it repeatably through `apply`;
+- look at state (`get`, `describe`, `logs`, `port-forward`) and select objects by labels.
 
 ## Why it matters
 
@@ -208,6 +219,110 @@ $ kubectl -n learn-03 get pods -l 'tier in (frontend)'
 No resources found in learn-03 namespace.
 ```
 
+## A scenario: repeatable application of a manifest
+
+An online shop needs a Pod `web` with the label `app=shop`. The manifest is kept in a file and the commands are repeated at every change, so it is important that repeated execution is safe. The file `web.yaml`:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: shop
+    tier: frontend
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.29
+      imagePullPolicy: IfNotPresent
+```
+
+Applying, changing a label and comparing (the namespace `learn-s03` is created with `kubectl create namespace learn-s03`):
+
+```text
+$ kubectl -n learn-s03 apply -f web.yaml
+pod/web created
+$ kubectl -n learn-s03 apply -f web.yaml
+pod/web unchanged
+$ sed -i 's/tier: frontend/tier: edge/' web.yaml
+$ kubectl -n learn-s03 diff -f web.yaml
+-    tier: frontend
++    tier: edge
+$ kubectl -n learn-s03 apply -f web.yaml
+pod/web configured
+$ kubectl -n learn-s03 create -f web.yaml
+Error from server (AlreadyExists): error when creating "web.yaml": pods "web" already exists
+$ kubectl -n learn-s03 get pods -l tier=edge --show-labels
+NAME   READY   STATUS    RESTARTS   AGE   LABELS
+web    1/1     Running   0          9s    app=shop,tier=edge
+```
+
+(in the `diff` output only the changed lines are kept; the `get pods` output is trimmed to the meaningful columns.)
+
+### Walkthrough
+
+- The first `apply` created the object (`created`), the second found no differences (`unchanged`). This very property — idempotence — makes `apply` fit for scripts and CI: the command can be run any number of times.
+- `kubectl diff` shows the difference between the file and the state in the cluster before applying: one label changed. The habit of looking at `diff` before `apply` protects against unexpected edits.
+- The third `apply` returned `configured`: the label was changed on the live Pod without recreation.
+- `create` on an existing object gives `AlreadyExists`: it is not idempotent, so `apply` is used for repeatable actions.
+- The selector `-l tier=edge` found the Pod by the new label. Labels are the basis of all links between objects (a Service selects Pods by them).
+- Without `-n` the command works in the `default` namespace and reports `No resources found in default namespace.`; a search across all namespaces (`kubectl get pods -A -l app=shop`) finds the Pod in `learn-s03`.
+
+## Limits on changing a Pod
+
+Not everything can be changed on the fly. If a container is renamed in the manifest and `apply` is repeated, the API server answers with an error:
+
+```text
+The Pod "web" is invalid: spec: Forbidden: pod updates may not change fields other than `spec.containers[*].image`, `spec.initContainers[*].image`, `spec.activeDeadlineSeconds` ...
+```
+
+For a Pod it is allowed to change the image and a few service fields; the rest requires deleting and recreating. So in real work Pods are not edited but the description of a Deployment is changed, and it recreates the Pods itself ([module 05](../05-deployments/basics.en.md)).
+
+Another technique is a "dry run": `kubectl run probe --image=nginx:1.29 --dry-run=client -o yaml` prints a manifest without creating an object. This gives a YAML blank that is then edited:
+
+```text
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: probe
+  name: probe
+spec:
+  ...
+```
+
+## When to use what
+
+| Task | Solution | Why |
+|---|---|---|
+| a one-off check | imperative commands (`kubectl run`, `create`) | fast, no file |
+| repeatable deployment | `kubectl apply -f` and manifests in Git | idempotent, change history |
+| see what will change | `kubectl diff -f` | the difference is visible before applying |
+| get a YAML blank | `--dry-run=client -o yaml` | does not create an object |
+| a local cluster for learning | kind (this module) | in containers, created in seconds |
+| a cluster with several nodes and a load balancer | minikube, k3d, a cloud | other network and node capabilities |
+| working with several clusters | contexts and `--context` | an explicit choice of target |
+
+Analogues of local clusters: minikube (a virtual machine or a container), k3d (k3s in Docker), Docker Desktop (a built-in cluster, like `docker-desktop` in the list of contexts). kind comes up fastest and is good for tests but does not imitate a cloud load balancer.
+
+## Try it yourself
+
+1. Run `kubectl get pods` without `-n` in the namespace where the Pod was created. What comes back and why?
+2. Run `kubectl apply -f web.yaml` twice. What does the second call write?
+3. Rename the container in the manifest and apply. What does the API server answer?
+4. Delete all the application's Pods with one command by label.
+
+<details>
+<summary>Answers</summary>
+
+1. `No resources found in default namespace.`: without `-n` the namespace from the context is used, `default` by default.
+2. `pod/web unchanged`: `apply` is idempotent.
+3. `The Pod "web" is invalid: spec: Forbidden: pod updates may not change fields other than ...`: a container name cannot be changed, the Pod must be recreated.
+4. `kubectl -n learn-s03 delete pod -l app=shop` prints `pod "web" deleted from learn-s03 namespace`; after that `get pods` writes `No resources found`. Cleanup: `kubectl delete namespace learn-s03`.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Running a command in the wrong cluster → ✅ before dangerous commands check `kubectl config current-context`, use `--context` if needed.
@@ -215,6 +330,16 @@ No resources found in learn-03 namespace.
 - ❌ Expecting an image from local Docker to be visible to the cluster → ✅ `kind load docker-image` and an explicit tag.
 - ❌ Editing an object and running `kubectl create` again → ✅ a repeated `create` gives `AlreadyExists`; use `apply` for repeatability.
 - ❌ Leaving clusters and namespaces after experiments → ✅ `kubectl delete namespace learn-NN`, `kind delete cluster --name …`.
+
+## Summary
+
+- kind brings up a cluster in Docker containers; `kind create cluster`, `kind load docker-image`, `kind delete cluster` are the main commands.
+- `kubectl` takes the address and credentials from kubeconfig; a context determines the cluster, the user and the namespace.
+- Before dangerous commands check `kubectl config current-context`; `-n` and `--context` set the target explicitly.
+- A manifest is applied through `apply` (idempotent), changes are viewed through `diff`; `create` must not be repeated.
+- Labels and selectors (`-l`) link objects; in a Pod only the image changes on the fly.
+
+**Next:** so far the Pod was created as a ready example. [Module 04](../04-pods/basics.en.md) covers the Pod in detail: the manifest, lifecycle phases, events, restarts and `CrashLoopBackOff`.
 
 ## Related materials
 

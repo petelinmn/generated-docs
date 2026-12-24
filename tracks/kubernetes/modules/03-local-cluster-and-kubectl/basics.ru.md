@@ -9,7 +9,7 @@ part: 1
 tags: [kind, kubectl, kubeconfig, context, namespace, manifest, pod, port-forward]
 versions: "kind v0.34 (node image kindest/node:v1.37.0), kubectl 1.36.1, Kubernetes 1.37.0"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Локальный кластер и kubectl: базовая теория
@@ -21,6 +21,17 @@ updated: 2026-12-10
 **Пререквизиты:** [01 · Контейнеры и Docker](../01-containers/overview.ru.md), [02 · Архитектура Kubernetes](../02-architecture/overview.ru.md) · **Время:** ~2 ч
 
 **Практикум:** все команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md). Здесь команды только упоминаются.
+
+## О чём этот модуль
+
+[Модуль 02](../02-architecture/basics.ru.md) описал, из чего состоит кластер. Чтобы работать с ним руками, нужен собственный кластер, который не страшно сломать, и инструмент командной строки `kubectl`. Модуль решает практическую задачу: поднять локальный кластер kind, понять, как `kubectl` выбирает кластер и пространство имён, и освоить повседневный цикл «описать объект в манифесте → применить → посмотреть → удалить».
+
+К концу модуля читатель умеет:
+
+- создать и удалить кластер kind и загрузить в него локальный образ;
+- безопасно переключаться между контекстами kubeconfig;
+- описывать объект манифестом и применять его повторяемо через `apply`;
+- смотреть состояние (`get`, `describe`, `logs`, `port-forward`) и выбирать объекты по меткам.
 
 ## Зачем это нужно
 
@@ -208,6 +219,110 @@ $ kubectl -n learn-03 get pods -l 'tier in (frontend)'
 No resources found in learn-03 namespace.
 ```
 
+## Сценарий: повторяемое применение манифеста
+
+Интернет-магазину нужен Pod `web` с меткой `app=shop`. Манифест хранится в файле, и команды повторяются при каждом изменении, поэтому важно, чтобы повторное выполнение было безопасным. Файл `web.yaml`:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: shop
+    tier: frontend
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.29
+      imagePullPolicy: IfNotPresent
+```
+
+Применение, изменение метки и сравнение (пространство имён `learn-s03` создано командой `kubectl create namespace learn-s03`):
+
+```text
+$ kubectl -n learn-s03 apply -f web.yaml
+pod/web created
+$ kubectl -n learn-s03 apply -f web.yaml
+pod/web unchanged
+$ sed -i 's/tier: frontend/tier: edge/' web.yaml
+$ kubectl -n learn-s03 diff -f web.yaml
+-    tier: frontend
++    tier: edge
+$ kubectl -n learn-s03 apply -f web.yaml
+pod/web configured
+$ kubectl -n learn-s03 create -f web.yaml
+Error from server (AlreadyExists): error when creating "web.yaml": pods "web" already exists
+$ kubectl -n learn-s03 get pods -l tier=edge --show-labels
+NAME   READY   STATUS    RESTARTS   AGE   LABELS
+web    1/1     Running   0          9s    app=shop,tier=edge
+```
+
+(в выводе `diff` оставлены только строки с изменениями; вывод `get pods` сокращён до значимых колонок.)
+
+### Разбор
+
+- Первый `apply` создал объект (`created`), второй не нашёл отличий (`unchanged`). Именно это свойство — идемпотентность — делает `apply` пригодным для скриптов и CI: команду можно выполнять сколько угодно раз.
+- `kubectl diff` показывает разницу между файлом и состоянием в кластере до применения: изменилась одна метка. Привычка смотреть `diff` перед `apply` защищает от неожиданных правок.
+- Третий `apply` вернул `configured`: метка изменена на живом Pod'е без пересоздания.
+- `create` на существующем объекте даёт `AlreadyExists`: он не идемпотентен, поэтому для повторяемых действий используют `apply`.
+- Селектор `-l tier=edge` нашёл Pod по новой метке. Метки — основа всех связей между объектами (Service выбирает Pod'ы по ним).
+- Без `-n` команда работает в пространстве `default` и сообщает `No resources found in default namespace.`; поиск по всем пространствам (`kubectl get pods -A -l app=shop`) находит Pod в `learn-s03`.
+
+## Ограничения изменения Pod'а
+
+Изменить на лету можно не всё. Если в манифесте переименовать контейнер и повторить `apply`, API-сервер отвечает ошибкой:
+
+```text
+The Pod "web" is invalid: spec: Forbidden: pod updates may not change fields other than `spec.containers[*].image`, `spec.initContainers[*].image`, `spec.activeDeadlineSeconds` ...
+```
+
+Для Pod'а допустимо менять образ и несколько служебных полей; остальное требует удаления и пересоздания. Поэтому в реальной работе Pod'ы не правят, а меняют описание Deployment, который сам пересоздаёт Pod'ы ([модуль 05](../05-deployments/basics.ru.md)).
+
+Ещё один приём — «сухой запуск»: `kubectl run probe --image=nginx:1.29 --dry-run=client -o yaml` печатает манифест, не создавая объект. Так получают заготовку YAML, которую затем правят:
+
+```text
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: probe
+  name: probe
+spec:
+  ...
+```
+
+## Когда что использовать
+
+| Задача | Решение | Почему |
+|---|---|---|
+| одноразовая проверка | императивные команды (`kubectl run`, `create`) | быстро, без файла |
+| повторяемое развёртывание | `kubectl apply -f` и манифесты в Git | идемпотентно, история изменений |
+| посмотреть, что изменится | `kubectl diff -f` | видно разницу до применения |
+| получить заготовку YAML | `--dry-run=client -o yaml` | не создаёт объект |
+| локальный кластер для учёбы | kind (этот модуль) | в контейнерах, создаётся за секунды |
+| кластер с несколькими узлами и балансировщиком | minikube, k3d, облако | другие возможности сети и узлов |
+| работа с несколькими кластерами | контексты и `--context` | явный выбор цели |
+
+Аналоги локальных кластеров: minikube (виртуальная машина или контейнер), k3d (k3s в Docker), Docker Desktop (встроенный кластер, как `docker-desktop` в списке контекстов). kind быстрее всех поднимается и хорош для тестов, но не имитирует облачный балансировщик.
+
+## Попробуйте сами
+
+1. Выполните `kubectl get pods` без `-n` в пространстве, где создали Pod. Что вернётся и почему?
+2. Выполните `kubectl apply -f web.yaml` дважды. Что напишет второй вызов?
+3. Переименуйте контейнер в манифесте и примените. Что ответит API-сервер?
+4. Удалите все Pod'ы приложения одной командой по метке.
+
+<details>
+<summary>Ответы</summary>
+
+1. `No resources found in default namespace.`: без `-n` используется пространство из контекста, по умолчанию `default`.
+2. `pod/web unchanged`: `apply` идемпотентен.
+3. `The Pod "web" is invalid: spec: Forbidden: pod updates may not change fields other than ...`: имя контейнера менять нельзя, нужно пересоздавать Pod.
+4. `kubectl -n learn-s03 delete pod -l app=shop` выдаёт `pod "web" deleted from learn-s03 namespace`; после этого `get pods` пишет `No resources found`. Очистка: `kubectl delete namespace learn-s03`.
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Выполнить команду не в том кластере → ✅ перед опасными командами проверяйте `kubectl config current-context`, при необходимости используйте `--context`.
@@ -215,6 +330,16 @@ No resources found in learn-03 namespace.
 - ❌ Ждать, что образ из локального Docker виден кластеру → ✅ `kind load docker-image` и явный тег.
 - ❌ Править объект и делать `kubectl create` повторно → ✅ повторное `create` даст `AlreadyExists`; для повторяемости используйте `apply`.
 - ❌ Оставлять кластеры и namespace-ы после опытов → ✅ `kubectl delete namespace learn-NN`, `kind delete cluster --name …`.
+
+## Итоги
+
+- kind поднимает кластер в контейнерах Docker; `kind create cluster`, `kind load docker-image`, `kind delete cluster` — основные команды.
+- `kubectl` берёт адрес и учётные данные из kubeconfig; контекст определяет кластер, пользователя и пространство имён.
+- Перед опасными командами проверяйте `kubectl config current-context`; `-n` и `--context` задают цель явно.
+- Манифест применяют через `apply` (идемпотентно), изменения смотрят через `diff`; `create` повторять нельзя.
+- Метки и селекторы (`-l`) связывают объекты; в Pod'е на лету меняется только образ.
+
+**Дальше:** до сих пор Pod создавался как готовый пример. [Модуль 04](../04-pods/basics.ru.md) разбирает Pod подробно: манифест, фазы жизненного цикла, события, перезапуски и `CrashLoopBackOff`.
 
 ## Связанные материалы
 
