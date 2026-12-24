@@ -9,7 +9,7 @@ part: 1
 tags: [claude, tool-use, function-calling, tool-choice, parallel-tool-calls, agent-loop]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Tool use: основы
@@ -19,6 +19,18 @@ updated: 2026-11-24
 **Уровни:** [overview](overview.ru.md) · **1. Основы** · [2. Продвинутый](advanced.ru.md) · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [02 · Messages API](../02-messages-api/overview.ru.md) · **Время:** ~1,5 ч
+
+## О чём этот модуль
+
+Модель знает только то, что есть в её обучении и в запросе: она не видит погоду, базу заказов или файловую систему. Tool use позволяет описать функции, которые приложение выполняет по просьбе модели: модель выбирает инструмент и аргументы, приложение выполняет вызов и возвращает результат. Модуль разбирает цикл из четырёх шагов, описание инструмента, параллельные вызовы, ошибки и выбор инструмента; сквозной сценарий на Python запускает этот цикл с заготовленной «моделью», обрабатывает ошибку одного из двух параллельных вызовов и ограничивает число шагов. Опирается на [модуль 02](../02-messages-api/basics.ru.md) (блоки ответа, `stop_reason`) и [модуль 04](../04-structured-output/basics.ru.md) (`input_schema` — тоже JSON Schema); тот же механизм в общем виде описан в треке [«LLM»](../../../llm/modules/05-tool-use/basics.ru.md).
+
+К концу модуля читатель умеет:
+
+- описать инструмент с именем, описанием и схемой параметров;
+- выполнить цикл «запрос — вызов — результат — ответ»;
+- вернуть все результаты параллельных вызовов одним сообщением;
+- сообщать об ошибке инструмента через `is_error`;
+- ограничивать цикл числом шагов.
 
 ## Как проверялся код
 
@@ -164,6 +176,133 @@ I cannot check the weather.
 - ❌ Пропускать упавший вызов → ✅ `tool_result` с `is_error`.
 - ❌ Цикл `while True` → ✅ лимит шагов.
 - ❌ Расплывчатое описание («weather») → ✅ когда применять и что возвращает.
+
+## Аналогия: помощник с телефоном
+
+Помощник сам не знает погоды, но может попросить вас позвонить в справочную. Он говорит: «Узнайте погоду в Париже и в Атлантиде». Вы звоните по обоим номерам, возвращаетесь с двумя записями — «в Париже 15 градусов» и «такого города нет» — и он составляет ответ с учётом обеих. Если помощник начнёт просить звонки бесконечно, вы вправе остановить его после нескольких раз.
+
+```mermaid
+sequenceDiagram
+  participant A as app
+  participant M as model
+  A->>M: messages + tools
+  M-->>A: tool_use t1, t2 (stop_reason = tool_use)
+  A->>A: run both, one fails
+  A->>M: assistant turn + ONE user turn with tool_result t1, t2 (t2 is_error)
+  M-->>A: final text (end_turn)
+```
+
+## Сценарий: цикл с двумя параллельными вызовами
+
+`ScriptedModel` заменяет API: возвращает заготовленные ответы, поэтому сценарий детерминирован и не требует ключа. Функция `ask` реализует цикл: добавляет ответ модели без изменений, выполняет каждый `tool_use`, превращает исключение в `tool_result` с `is_error` и отправляет все результаты одним сообщением; число шагов ограничено. Инструмент `get_weather` для города `Atlantis` намеренно падает. Скрипт `tools.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import re
+
+TOOLS = [{"name": "get_weather", "description": "Get the current weather in a city.",
+          "input_schema": {"type": "object", "properties": {"location": {"type": "string"}}, "required": ["location"]}}]
+
+def valid_tool_name(name):
+    return bool(re.fullmatch(r"[A-Za-z0-9_-]{1,128}", name))
+
+def run_tool(name, args):
+    if name == "get_weather":
+        if args["location"] == "Atlantis":
+            raise LookupError("unknown city")
+        return f"15 degrees in {args['location']}"
+    raise ValueError(f"unknown tool {name}")
+
+class ScriptedModel:
+    """Stands in for the API: returns prepared replies, one per call."""
+    def __init__(self, replies): self.replies, self.calls = list(replies), 0
+    def create(self, messages):
+        self.calls += 1
+        return self.replies.pop(0)
+
+def tool_use(id_, city):
+    return {"type": "tool_use", "id": id_, "name": "get_weather", "input": {"location": city}}
+
+def ask(model, question, max_steps=10):
+    messages = [{"role": "user", "content": question}]
+    for step in range(max_steps):                         # always cap the loop
+        reply = model.create(messages)
+        if reply["stop_reason"] != "tool_use":
+            return reply["content"][0]["text"], messages
+        messages.append({"role": "assistant", "content": reply["content"]})   # unchanged
+        results = []
+        for block in reply["content"]:
+            if block["type"] != "tool_use":
+                continue
+            try:
+                results.append({"type": "tool_result", "tool_use_id": block["id"], "content": run_tool(block["name"], block["input"])})
+            except Exception as e:                        # report the error to the model, do not crash
+                results.append({"type": "tool_result", "tool_use_id": block["id"], "content": str(e), "is_error": True})
+        messages.append({"role": "user", "content": results})                 # ONE message for all results
+    return "stopped: step limit", messages
+
+parallel = ScriptedModel([
+    {"stop_reason": "tool_use", "content": [tool_use("t1", "Paris"), tool_use("t2", "Atlantis")]},
+    {"stop_reason": "end_turn", "content": [{"type": "text", "text": "Paris: 15 degrees; I could not find Atlantis."}]},
+])
+answer, messages = ask(parallel, "Weather in Paris and Atlantis?")
+print("answer:", answer)
+print("API calls:", parallel.calls, "| messages:", [m["role"] for m in messages])
+print("results in one message:", [(r["tool_use_id"], r.get("is_error", False), r["content"]) for r in messages[-1]["content"]])
+
+loop = ScriptedModel([{"stop_reason": "tool_use", "content": [tool_use("t", "Paris")]}] * 3)
+print("endless model:", ask(loop, "?", max_steps=3)[0], "| calls:", loop.calls)
+print("names:", {"get_weather": valid_tool_name("get_weather"), "get weather": valid_tool_name("get weather"), "129 characters": valid_tool_name("x" * 129)})
+```
+
+```text
+answer: Paris: 15 degrees; I could not find Atlantis.
+API calls: 2 | messages: ['user', 'assistant', 'user']
+results in one message: [('t1', False, '15 degrees in Paris'), ('t2', True, 'unknown city')]
+endless model: stopped: step limit | calls: 3
+names: {'get_weather': True, 'get weather': False, '129 characters': False}
+```
+
+### Разбор
+
+- Цикл: за два обращения к модели (`API calls: 2`) в истории накопились три сообщения — вопрос пользователя, ход ассистента с вызовами и сообщение пользователя с результатами. Результаты обоих вызовов лежат в одном сообщении, каждый привязан к своему `tool_use_id`.
+- Ошибка: вызов для `Atlantis` вернул `is_error: True` с текстом `unknown city`, а не оборвал программу. Модель увидела причину и в итоговом ответе честно сказала, что город не найден. Сообщение об ошибке должно подсказывать, что делать дальше, а не просто «ошибка».
+- Предел шагов: «бесконечная» модель, всё время просящая инструмент, остановлена после трёх вызовов (`stopped: step limit`). Без предела цикл может расходовать деньги и время неограниченно. Имена инструментов проверяются по правилу `[A-Za-z0-9_-]{1,128}`.
+
+## Когда что использовать
+
+| Решение | Подходит | Не подходит, лучше |
+|---|---|---|
+| tool use | нужны внешние данные или действия | достаточно текста запроса: просто промпт |
+| параллельные вызовы | независимые вызовы | вызов B зависит от результата A: по шагам |
+| `is_error` с подсказкой | сбой, который модель может обойти | фатальная ошибка: остановить цикл |
+| предел шагов | всегда | — |
+| MCP-сервер ([модуль 08](../08-mcp/basics.ru.md)) | общий набор инструментов для многих клиентов | один инструмент в одном приложении |
+
+Сравнение: инструмент выполняет ваш код, поэтому все его аргументы — недоверенные данные, их проверяют как ввод пользователя ([безопасность, модуль 16](../16-security/basics.ru.md)). Агентный цикл ([модуль 12](../12-agents/basics.ru.md)) — тот же цикл, но с планом и несколькими инструментами и подагентами.
+
+## Попробуйте сами
+
+1. Сделайте `max_steps=1` в первом вызове `ask`. Что вернётся?
+2. Уберите `try/except` вокруг `run_tool`. Что произойдёт на `Atlantis`?
+3. Почему ответ модели добавляется «без изменений»?
+
+<details>
+<summary>Ответы</summary>
+
+1. `stopped: step limit`: за один шаг модель ещё не дала финальный ответ, и цикл остановился.
+2. Исключение `LookupError` прервёт программу, результат для `Paris` потеряется, а модель не получит шанса объяснить сбой пользователю.
+3. Блоки `tool_use` содержат идентификаторы, на которые ссылаются результаты; если изменить или потерять блок, `tool_use_id` перестанет соответствовать, и API отвергнет запрос.
+
+</details>
+
+## Итоги
+
+- Модель просит вызов (`stop_reason == "tool_use"`), приложение выполняет его и возвращает `tool_result`.
+- Результаты всех параллельных вызовов отправляют одним сообщением пользователя.
+- Ошибка инструмента — это `tool_result` с `is_error` и понятным текстом, а не исключение.
+- Цикл всегда ограничивают числом шагов, а аргументы инструмента считают недоверенными.
+
+**Дальше:** инструменты каждый раз описываются в приложении; как вынести их в общий сервер, подключаемый к разным клиентам, — в модуле [«MCP»](../08-mcp/basics.ru.md).
 
 ## Связанные материалы
 

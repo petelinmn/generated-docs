@@ -9,7 +9,7 @@ part: 1
 tags: [claude, tool-use, function-calling, tool-choice, parallel-tool-calls, agent-loop]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Tool use: basics
@@ -19,6 +19,18 @@ updated: 2026-11-24
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [02 · Messages API](../02-messages-api/overview.en.md) · **Time:** ~1.5 h
+
+## What this module is about
+
+A model knows only what is in its training and in the request: it does not see the weather, an order database or a file system. Tool use allows describing functions that the application executes at the model's request: the model chooses a tool and arguments, the application performs the call and returns the result. The module analyzes the four-step loop, a tool definition, parallel calls, errors and choosing a tool; the through scenario in Python runs this loop with a prepared "model", handles the error of one of two parallel calls and limits the number of steps. It builds on [module 02](../02-messages-api/basics.en.md) (answer blocks, `stop_reason`) and [module 04](../04-structured-output/basics.en.md) (`input_schema` is also JSON Schema); the same mechanism in general form is described in the [LLM](../../../llm/modules/05-tool-use/basics.en.md) track.
+
+By the end of the module the reader can:
+
+- define a tool with a name, a description and a parameter schema;
+- run the loop "request — call — result — answer";
+- return all results of parallel calls in one message;
+- report a tool error through `is_error`;
+- limit the loop by a number of steps.
 
 ## How the code was checked
 
@@ -164,6 +176,133 @@ I cannot check the weather.
 - ❌ Skipping a failed call → ✅ `tool_result` with `is_error`.
 - ❌ A `while True` loop → ✅ a step limit.
 - ❌ A vague description ("weather") → ✅ when to use it and what it returns.
+
+## An analogy: an assistant with a phone
+
+An assistant does not know the weather but can ask you to call a hotline. They say: "Find out the weather in Paris and in Atlantis". You call both numbers, come back with two notes — "15 degrees in Paris" and "no such city" — and they compose an answer taking both into account. If the assistant starts asking for calls endlessly you have the right to stop them after a few times.
+
+```mermaid
+sequenceDiagram
+  participant A as app
+  participant M as model
+  A->>M: messages + tools
+  M-->>A: tool_use t1, t2 (stop_reason = tool_use)
+  A->>A: run both, one fails
+  A->>M: assistant turn + ONE user turn with tool_result t1, t2 (t2 is_error)
+  M-->>A: final text (end_turn)
+```
+
+## A scenario: a loop with two parallel calls
+
+`ScriptedModel` replaces the API: it returns prepared answers so the scenario is deterministic and needs no key. The function `ask` implements the loop: it appends the model's reply unchanged, executes each `tool_use`, turns an exception into a `tool_result` with `is_error` and sends all results in one message; the number of steps is limited. The tool `get_weather` fails for the city `Atlantis` on purpose. The script `tools.py` uses only the standard library (Python 3.13):
+
+```python
+import re
+
+TOOLS = [{"name": "get_weather", "description": "Get the current weather in a city.",
+          "input_schema": {"type": "object", "properties": {"location": {"type": "string"}}, "required": ["location"]}}]
+
+def valid_tool_name(name):
+    return bool(re.fullmatch(r"[A-Za-z0-9_-]{1,128}", name))
+
+def run_tool(name, args):
+    if name == "get_weather":
+        if args["location"] == "Atlantis":
+            raise LookupError("unknown city")
+        return f"15 degrees in {args['location']}"
+    raise ValueError(f"unknown tool {name}")
+
+class ScriptedModel:
+    """Stands in for the API: returns prepared replies, one per call."""
+    def __init__(self, replies): self.replies, self.calls = list(replies), 0
+    def create(self, messages):
+        self.calls += 1
+        return self.replies.pop(0)
+
+def tool_use(id_, city):
+    return {"type": "tool_use", "id": id_, "name": "get_weather", "input": {"location": city}}
+
+def ask(model, question, max_steps=10):
+    messages = [{"role": "user", "content": question}]
+    for step in range(max_steps):                         # always cap the loop
+        reply = model.create(messages)
+        if reply["stop_reason"] != "tool_use":
+            return reply["content"][0]["text"], messages
+        messages.append({"role": "assistant", "content": reply["content"]})   # unchanged
+        results = []
+        for block in reply["content"]:
+            if block["type"] != "tool_use":
+                continue
+            try:
+                results.append({"type": "tool_result", "tool_use_id": block["id"], "content": run_tool(block["name"], block["input"])})
+            except Exception as e:                        # report the error to the model, do not crash
+                results.append({"type": "tool_result", "tool_use_id": block["id"], "content": str(e), "is_error": True})
+        messages.append({"role": "user", "content": results})                 # ONE message for all results
+    return "stopped: step limit", messages
+
+parallel = ScriptedModel([
+    {"stop_reason": "tool_use", "content": [tool_use("t1", "Paris"), tool_use("t2", "Atlantis")]},
+    {"stop_reason": "end_turn", "content": [{"type": "text", "text": "Paris: 15 degrees; I could not find Atlantis."}]},
+])
+answer, messages = ask(parallel, "Weather in Paris and Atlantis?")
+print("answer:", answer)
+print("API calls:", parallel.calls, "| messages:", [m["role"] for m in messages])
+print("results in one message:", [(r["tool_use_id"], r.get("is_error", False), r["content"]) for r in messages[-1]["content"]])
+
+loop = ScriptedModel([{"stop_reason": "tool_use", "content": [tool_use("t", "Paris")]}] * 3)
+print("endless model:", ask(loop, "?", max_steps=3)[0], "| calls:", loop.calls)
+print("names:", {"get_weather": valid_tool_name("get_weather"), "get weather": valid_tool_name("get weather"), "129 characters": valid_tool_name("x" * 129)})
+```
+
+```text
+answer: Paris: 15 degrees; I could not find Atlantis.
+API calls: 2 | messages: ['user', 'assistant', 'user']
+results in one message: [('t1', False, '15 degrees in Paris'), ('t2', True, 'unknown city')]
+endless model: stopped: step limit | calls: 3
+names: {'get_weather': True, 'get weather': False, '129 characters': False}
+```
+
+### Walkthrough
+
+- The loop: in two calls to the model (`API calls: 2`) three messages accumulated in the history — the user's question, the assistant turn with calls and the user message with results. The results of both calls are in one message, each bound to its own `tool_use_id`.
+- The error: the call for `Atlantis` returned `is_error: True` with the text `unknown city` and did not break the program. The model saw the reason and honestly said in the final answer that the city was not found. An error message must hint at what to do next and not just "error".
+- The step limit: an "endless" model that keeps asking for a tool was stopped after three calls (`stopped: step limit`). Without a limit the loop can spend money and time without bound. Tool names are checked by the rule `[A-Za-z0-9_-]{1,128}`.
+
+## When to use what
+
+| Decision | Suits | Does not suit, better |
+|---|---|---|
+| tool use | external data or actions are needed | the request text suffices: just a prompt |
+| parallel calls | independent calls | call B depends on the result of A: step by step |
+| `is_error` with a hint | a failure the model can work around | a fatal error: stop the loop |
+| a step limit | always | — |
+| an MCP server ([module 08](../08-mcp/basics.en.md)) | a shared set of tools for many clients | one tool in one application |
+
+Comparison: a tool executes your code so all its arguments are untrusted data and are checked like user input ([security, module 16](../16-security/basics.en.md)). An agent loop ([module 12](../12-agents/basics.en.md)) is the same loop but with a plan and several tools and subagents.
+
+## Try it yourself
+
+1. Make `max_steps=1` in the first call of `ask`. What is returned?
+2. Remove `try/except` around `run_tool`. What happens on `Atlantis`?
+3. Why is the model's reply appended "unchanged"?
+
+<details>
+<summary>Answers</summary>
+
+1. `stopped: step limit`: in one step the model has not yet given a final answer and the loop stopped.
+2. The exception `LookupError` will break the program, the result for `Paris` will be lost and the model will not get a chance to explain the failure to the user.
+3. The `tool_use` blocks contain identifiers to which results refer; if a block is changed or lost the `tool_use_id` stops matching and the API will reject the request.
+
+</details>
+
+## Summary
+
+- The model asks for a call (`stop_reason == "tool_use"`), the application executes it and returns a `tool_result`.
+- The results of all parallel calls are sent in one user message.
+- A tool error is a `tool_result` with `is_error` and a clear text and not an exception.
+- The loop is always limited by a number of steps and tool arguments are treated as untrusted.
+
+**Next:** tools are described in the application every time; how to move them into a shared server connected to different clients is in the module [MCP](../08-mcp/basics.en.md).
 
 ## Related materials
 
