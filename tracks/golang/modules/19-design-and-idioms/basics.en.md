@@ -9,7 +9,7 @@ part: 3
 tags: [golang, project-layout, api-design, dependency-injection, idioms]
 versions: "Go 1.27"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 19 · Design and idioms: basics
@@ -18,7 +18,26 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Project layout and dependencies.
+## What this module is about
+
+The previous modules showed separate language tools. For a real service one must also decide how to lay out code into packages, how to link the parts and how to replace a dependency in a test. The module joins [packages](../06-packages-and-modules/basics.en.md), [interfaces](../04-interfaces/basics.en.md), [errors](../05-errors/basics.en.md) and [tests](../07-testing/basics.en.md) into one project scheme. By the end of the module the reader can:
+
+- lay out a service in folders: `cmd`, `internal/<domain>`;
+- declare an interface on the consumer side and substitute implementations in `main`;
+- write test doubles without libraries;
+- recognize an import cycle and fix a package boundary.
+
+## The model: sockets on the side of the appliance
+
+A **dependency** is what code needs to work: a store, a message sender. If a service creates `PostgresStore` directly there is nothing to replace it with and the logic can be checked only with a real database. The Go idiom: **the consumer declares the interface**, and only with the methods it needs; the implementation comes from outside and everything is assembled in one place, `main` (the **composition root**). An analogy: a standard socket on the side of the appliance: the appliance does not care whose cable is plugged in. Package boundaries follow the domain (`orders`, `billing`) and not the kind of object (`models`, `utils`): otherwise all packages depend on each other in a circle.
+
+```mermaid
+flowchart LR
+  M["cmd/shop/main.go: wiring"] --> S["internal/orders: Service + interface Store"]
+  M --> MEM["internal/memory: Store"]
+  MEM -.->|"implements implicitly"| S
+  T["service_test.go: fake Notifier"] -.-> S
+```
 
 ## A service layout
 
@@ -192,6 +211,104 @@ package learn/a
 ```
 
 A cycle signals a wrong boundary: merge the packages, move the shared part down, or declare an interface at the consumer.
+
+## A scenario: functional options and a useful zero value
+
+A constructor with a dozen parameters is inconvenient and a struct that cannot be used without initialization breaks easily. Two techniques from the standard library and third-party packages solve this.
+
+```go
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"time"
+)
+
+// Server's zero value is not useful, so the constructor sets defaults
+// and accepts options for everything that can be changed.
+type Server struct {
+	addr    string
+	timeout time.Duration
+	retries int
+}
+
+type Option func(*Server)
+
+func WithTimeout(d time.Duration) Option { return func(s *Server) { s.timeout = d } }
+func WithRetries(n int) Option           { return func(s *Server) { s.retries = n } }
+
+func NewServer(addr string, opts ...Option) *Server {
+	s := &Server{addr: addr, timeout: 5 * time.Second, retries: 3}
+	for _, opt := range opts {
+		opt(s)
+	}
+	return s
+}
+
+func (s *Server) String() string {
+	return fmt.Sprintf("%s timeout=%v retries=%d", s.addr, s.timeout, s.retries)
+}
+
+func main() {
+	fmt.Println(NewServer(":8000"))
+	fmt.Println(NewServer(":8000", WithTimeout(time.Second), WithRetries(0)))
+
+	// A type whose zero value is ready to use: no constructor needed.
+	var buf bytes.Buffer
+	buf.WriteString("ready")
+	fmt.Println(buf.String(), buf.Len())
+}
+```
+
+```text
+:8000 timeout=5s retries=3
+:8000 timeout=1s retries=0
+ready 5
+```
+
+### Walkthrough
+
+- `NewServer` sets the defaults and accepts optional settings as a variadic list of options `...Option`. Each option is a function that changes the server: the caller writes only what they want to change and new options are added without breaking existing calls.
+- The method `String()` implements `fmt.Stringer` ([module 04](../04-interfaces/basics.en.md)): `Println` uses it by itself.
+- `bytes.Buffer` works right after the declaration `var buf bytes.Buffer`: the zero value of the type is useful. Such a type needs no constructor and is safe inside other structs; this is what to aim for in design.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| substitute a dependency in a test | a small interface on the consumer side and a few-line fake | a mock-object library |
+| assemble an application | explicit wiring in `main` | a dependency injection container |
+| many optional settings | functional options | a constructor with a dozen parameters |
+| code is needed only in the project | `internal/` | a public package |
+| packages depend on each other in a circle | merge, move the shared part down or an interface on the consumer side | `utils` for everything |
+
+Comparison with analogues: In [C#](../../../csharp/modules/21-architecture/overview.en.md) dependencies are usually injected by a container and the interface is declared next to the implementation; in Go it is customary to assemble by hand in `main` and to declare the interface where it is used. The principles are in [dependency injection](../../../software-design/modules/07-dependency-injection/overview.en.md) and [designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md). More in the [advanced theory](advanced.en.md).
+
+## Try it yourself
+
+1. Why is the interface `Store` declared in the package `orders` and not in `memory`?
+2. What to do if package `a` imports `b` and `b` needs `a`?
+3. What does `NewServer(":8000", WithRetries(0))` give: the value 3 or 0?
+
+<details>
+<summary>Answers</summary>
+
+1. An interface belongs to the consumer: `orders` lists only the methods it needs and does not depend on implementations; `memory` implements it implicitly without importing the interface.
+2. A cycle shows a wrong boundary: merge the packages, move the shared part into a third package below both or declare an interface on the consumer side and remove the import.
+3. `0`: options are applied after the defaults and overwrite them (in the scenario `retries=0`).
+
+</details>
+
+## Summary
+
+- A service is laid out as `cmd/<app>` and `internal/<domain>`; packages are split by domain and not by kind (`models`, `utils`).
+- The consumer declares an interface with only the needed methods; the implementation is substituted in `main`.
+- A test double is a function type or a small struct of a few lines; no mock library is needed.
+- An import cycle points to a wrong package boundary and is fixed by redistributing code.
+- A good type is useful with its zero value; optional settings are passed as functional options.
+
+**Next:** after the basics it is useful to go deeper: the [advanced theory](advanced.en.md) of this module and the general plan of the track are in the [Go overview](../../overview.en.md).
 
 ## Related materials
 
