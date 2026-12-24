@@ -18,8 +18,6 @@ updated: 2026-12-24
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-The three requests to start with, and a first snapshot.
-
 ## What this module is about
 
 The cluster works but how to know it is healthy and what to do if data disappears? In [module 07](../07-cluster-and-shards/basics.en.md) the colours `green`, `yellow` and `red` described the state of shards and replicas were not counted as a backup. The module teaches how to look at the state of a cluster and make backups from which one can really restore. By the end of the module the reader can:
