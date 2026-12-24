@@ -9,7 +9,7 @@ part: 3
 tags: [rxjs, patterns, state-management, memory-leaks]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 12 · Паттерны и подвохи: базовая теория
@@ -18,7 +18,24 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Основные паттерны.
+## О чём этот модуль
+
+Модули 01–11 дали инструменты. Здесь собраны шаблоны, на которых они применяются вместе, и ловушки, из-за которых код на RxJS ломается в продакшене. К концу модуля читатель умеет:
+
+- строить состояние на `scan`, `shareReplay` и `distinctUntilChanged`, а поиск по мере ввода — на `debounceTime` и `switchMap` ([модуль 06](../06-higher-order-mapping/basics.ru.md));
+- закрывать подписки через `takeUntil` в правильном месте и находить утечки;
+- не вкладывать подписки друг в друга и переходить к `Promise` через `firstValueFrom`/`lastValueFrom`.
+
+## Модель: водопровод и краны
+
+Каждая подписка — открытый кран: пока не закрыт, вода течёт. Один забытый кран мелок, но в долгоживущем приложении их накапливаются сотни. **Утечка подписки** — подписка, которая остаётся живой после того, как потребитель уничтожен. Защита — один «главный вентиль»: поток-сигнал уничтожения и `takeUntil` на конце цепочки. Второе правило: поток описывает **что** происходит, поэтому цепочка из операторов с одной подпиской лучше вложенных `subscribe`.
+
+```mermaid
+flowchart LR
+  S[source] --> O["operators..."] --> T["takeUntil(destroy$): LAST"]
+  D["destroy$"] --> T
+  T --> U[subscriber]
+```
 
 ## Состояние
 
@@ -168,6 +185,111 @@ console.log(await firstValueFrom(values$), await lastValueFrom(values$));
 ```text
 1 3
 ```
+
+## Сценарий: утечки подписок
+
+Самая частая проблема в продакшене — подписки, которые не закрыты после ухода компонента. Детектор утечек — обёртка `tracked`, которая считает живые подписки. Три случая показывают место `takeUntil` и мост к `Promise`.
+
+```ts
+import { EMPTY, EmptyError, Observable, Subject, firstValueFrom, interval, map, switchMap, takeUntil } from 'rxjs';
+
+// A stream that counts its live subscriptions: a leak detector
+let alive = 0;
+const tracked = <T>(source$: Observable<T>) =>
+  new Observable<T>((subscriber) => {
+    alive += 1;
+    const inner = source$.subscribe(subscriber);
+    return () => { alive -= 1; inner.unsubscribe(); };
+  });
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const prices$ = tracked(interval(10).pipe(map((i) => 100 + i)));
+const details = (price: number) => tracked(interval(10).pipe(map(() => price)));
+
+// 1. Forgotten unsubscribe: the "component" is gone, the subscription lives on
+const leaked = prices$.subscribe();
+await sleep(35);
+console.log('1. no unsubscribe, alive after destroy:', alive);
+leaked.unsubscribe();
+
+// 2. takeUntil BEFORE switchMap: the outer stream stops, the inner one stays
+const destroyA$ = new Subject<void>();
+const early = prices$.pipe(takeUntil(destroyA$), switchMap(details)).subscribe();
+await sleep(35);
+console.log('2. while shown, alive:', alive);
+destroyA$.next();
+console.log('2. takeUntil too early, alive after destroy:', alive);
+early.unsubscribe();                 // clean up the leaked inner stream before the next case
+
+// 3. takeUntil as the LAST operator closes everything above it
+const destroyB$ = new Subject<void>();
+prices$.pipe(switchMap(details), takeUntil(destroyB$)).subscribe();
+await sleep(35);
+destroyB$.next();
+console.log('3. takeUntil last, alive after destroy:', alive);
+
+// 4. Bridging to a Promise: an empty stream rejects firstValueFrom
+try {
+  await firstValueFrom(EMPTY);
+} catch (error) {
+  console.log('4. firstValueFrom(EMPTY) rejects with', error instanceof EmptyError ? 'EmptyError' : error);
+}
+console.log('4. with a default value:', await firstValueFrom(EMPTY, { defaultValue: 'n/a' }));
+
+```
+
+```text
+1. no unsubscribe, alive after destroy: 1
+2. while shown, alive: 2
+2. takeUntil too early, alive after destroy: 1
+3. takeUntil last, alive after destroy: 0
+4. firstValueFrom(EMPTY) rejects with EmptyError
+4. with a default value: n/a
+```
+
+### Разбор
+
+- Случай 1: без отписки подписка живёт после «уничтожения компонента» и продолжает получать значения: это и есть утечка.
+- Случай 2: `takeUntil` стоит **до** `switchMap`. Сигнал уничтожения закрывает внешний поток, но `switchMap` дожидается завершения внутреннего, и тот остаётся живым (`alive` = 1 после уничтожения); перед следующим случаем его закрывает явная отписка.
+- Случай 3: `takeUntil` стоит **последним** и закрывает всю цепочку выше себя, включая внутренний поток. Счётчик равен 0: ничего не осталось. Правило: `takeUntil` последним в `pipe`.
+- Случай 4: `firstValueFrom` отклоняется `EmptyError`, если поток завершился без значений; `defaultValue` задаёт запасной результат.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| состояние приложения как поток | `scan` + `shareReplay` / `BehaviorSubject` | глобальные переменные |
+| поиск по мере ввода | `debounceTime` + `distinctUntilChanged` + `switchMap` + `catchError` внутри | `mergeMap` (гонка) |
+| закрыть подписки при уничтожении | `takeUntil(destroy$)` последним в `pipe` | ручной список подписок |
+| результат одного значения в `async`-коде | `firstValueFrom`, `lastValueFrom` | `toPromise` (устарел) |
+| одноразовый запрос без композиции | `fetch` и `Promise` | RxJS |
+
+Сравнение с аналогами: Подписки без `takeUntil` проще, но в Angular закрываются автоматически через `async`-pipe, `toSignal` и `takeUntilDestroyed` ([Angular](../../../angular/overview.ru.md)); в React подписку закрывают в очистке эффекта ([React](../../../react/overview.ru.md)). Сигналы и `Promise` проще для одного значения, RxJS нужен для потоков. Подробнее — в [продвинутой теории](advanced.ru.md) и [утечках памяти JavaScript](../../../javascript/modules/19-performance-and-memory/basics.ru.md).
+
+## Попробуйте сами
+
+1. Что выведет строка `2. takeUntil too early`, если убрать вызов `destroyA$.next()`?
+2. Почему вложенный `subscribe` внутри `subscribe` — плохая практика?
+3. Что вернёт `lastValueFrom(EMPTY, { defaultValue: 0 })`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `2`: без сигнала уничтожения живы и внешний, и внутренний потоки.
+2. Внутренняя подписка не отменяется при новом значении и не получает ошибок внешней: возникают гонки и утечки. Нужен `switchMap`/`mergeMap`.
+3. Значение `0`: `EMPTY` завершается без значений, и используется `defaultValue`.
+
+</details>
+
+## Итоги
+
+- Состояние строится из `scan`, `startWith`, `shareReplay`, а изменения — `distinctUntilChanged`.
+- Поиск по мере ввода: `debounceTime`, `distinctUntilChanged`, `switchMap` и `catchError` внутри.
+- `takeUntil(destroy$)` ставится последним в `pipe`: иначе внутренние потоки остаются живыми.
+- Вложенные `subscribe` заменяют на операторы выравнивания.
+- `firstValueFrom` и `lastValueFrom` связывают поток с `Promise`; пустой поток даёт `EmptyError`, если не задан `defaultValue`.
+
+**Дальше:** следующий уровень — [продвинутая теория](advanced.ru.md): внутреннее устройство подписок, горячие и холодные потоки в деталях и приёмы производительности.
 
 ## Связанные материалы
 
