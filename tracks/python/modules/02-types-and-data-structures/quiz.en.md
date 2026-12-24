@@ -28,7 +28,7 @@ updated: 2026-11-25
 <details><summary>Answer</summary>
 
 **B.** `is` checks whether both references point to the same object.
-→ [Basics](basics.en.md#values-and-references)
+→ [Basics](basics.en.md#references-copies-and-identity)
 
 </details>
 

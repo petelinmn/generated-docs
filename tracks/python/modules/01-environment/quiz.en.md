@@ -28,7 +28,7 @@ updated: 2026-11-25
 <details><summary>Answer</summary>
 
 **C.** The `-m` flag finds a module through the import mechanism and runs it.
-→ [Basics](basics.en.md#installation-and-execution)
+→ [Basics](basics.en.md#running-code)
 
 </details>
 
@@ -42,7 +42,7 @@ updated: 2026-11-25
 <details><summary>Answer</summary>
 
 **B.** `uv run` synchronizes project environment state and runs the requested command.
-→ [Basics](basics.en.md#an-uv-project)
+→ [Basics](basics.en.md#uv)
 
 </details>
 
@@ -56,7 +56,7 @@ updated: 2026-11-25
 <details><summary>Answer</summary>
 
 **C.** Declared project metadata and dependencies live in `pyproject.toml`.
-→ [Basics](basics.en.md#an-uv-project)
+→ [Basics](basics.en.md#uv)
 
 </details>
 
@@ -142,7 +142,7 @@ print(sys.prefix == sys.base_prefix)
 <details><summary>Answer</summary>
 
 `pip` probably belongs to another interpreter or virtual environment. Check `sys.executable` and use `uv add rich` or `python -m pip install rich`.
-→ [Expert](expert.en.md#two-python-installations-and-one-pip)
+→ [Expert](expert.en.md#2-two-python-installations-and-one-pip)
 
 </details>
 

@@ -330,7 +330,7 @@ print(total([decimal.Decimal("1.10"), decimal.Decimal("2.20")]), TYPE_CHECKING)
 
 Лениво (PEP 649/749): выражения аннотаций вычисляются при первом обращении к `__annotations__`, поэтому ссылки вперёд работают без кавычек; `annotationlib` даёт форматы VALUE/FORWARDREF/STRING.
 
-→ [expert](expert.ru.md#ленивые-аннотации)
+→ [expert](expert.ru.md#внутреннее-устройство)
 
 </details>
 

@@ -330,7 +330,7 @@ A type that is distinct for the checker on top of an existing one (`UserId` on t
 
 Lazily (PEP 649/749): annotation expressions are evaluated on the first access to `__annotations__`, so forward references work without quotes; `annotationlib` provides the VALUE/FORWARDREF/STRING formats.
 
-→ [expert](expert.en.md#lazy-annotations)
+→ [expert](expert.en.md#internals)
 
 </details>
 

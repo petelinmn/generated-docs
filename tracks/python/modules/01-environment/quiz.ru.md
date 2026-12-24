@@ -28,7 +28,7 @@ updated: 2026-11-25
 <details><summary>Ответ</summary>
 
 **C.** Флаг `-m` находит модуль через механизм импорта и запускает его.
-→ [Базовая теория](basics.ru.md#установка-и-запуск)
+→ [Базовая теория](basics.ru.md#запуск-кода)
 
 </details>
 
@@ -42,7 +42,7 @@ updated: 2026-11-25
 <details><summary>Ответ</summary>
 
 **B.** `uv run` синхронизирует состояние окружения проекта и запускает указанную команду.
-→ [Базовая теория](basics.ru.md#uv-проект)
+→ [Базовая теория](basics.ru.md#uv)
 
 </details>
 
@@ -56,7 +56,7 @@ updated: 2026-11-25
 <details><summary>Ответ</summary>
 
 **C.** Декларируемые метаданные и зависимости проекта находятся в `pyproject.toml`.
-→ [Базовая теория](basics.ru.md#uv-проект)
+→ [Базовая теория](basics.ru.md#uv)
 
 </details>
 
@@ -142,7 +142,7 @@ print(sys.prefix == sys.base_prefix)
 <details><summary>Ответ</summary>
 
 Вероятно, `pip` принадлежит другому интерпретатору или другому virtual environment. Проверьте `sys.executable` для Python и используйте `uv add rich` или `python -m pip install rich`.
-→ [Экспертная теория](expert.ru.md#два-python-и-один-pip)
+→ [Экспертная теория](expert.ru.md#2-два-python-и-один-pip)
 
 </details>
 
