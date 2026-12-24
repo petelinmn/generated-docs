@@ -8,8 +8,8 @@ slug: 03-creational-patterns
 part: 1
 tags: [gof,creational-patterns,singleton,factory-method,abstract-factory,builder,prototype]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Creational patterns: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+Creating an object is also a place where code becomes rigid: `new ConcreteClass()` in ten places ties them to one class, a constructor with eight parameters is unclear and a shared instance quietly links tests. Creational patterns move creation into a separate place. The module analyzes the simple factory, the factory method, the abstract factory, the builder, the prototype and the Singleton and in a through scenario on order reports shows a factory of exporters, a report builder, copying a template and the harm of shared state. It builds on [module 01](../01-solid/basics.en.md) (dependence on abstractions and openness to extension) and [module 02](../02-core-principles/basics.en.md) (composition over inheritance).
+
+By the end of the module the reader can:
+
+- choose a suitable creational pattern for a task;
+- build a factory that refuses an unknown kind and does not create "something";
+- assemble an immutable object with a builder with a check at the end;
+- tell shallow copying from deep copying;
+- explain what is wrong with a Singleton and what replaces it.
 
 ## How the code was verified
 
@@ -595,6 +607,156 @@ After editing the shallow copy the original was "spoiled": the tags and the addr
 - ❌ A builder with no validation at `Build()` → ✅ check the validity rules in one place.
 - ❌ A shallow copy instead of a deep one → ✅ decide explicitly what to copy.
 - ❌ Mixing products of different families → ✅ create everything through one family factory.
+
+## An analogy: ordering in a restaurant
+
+A guest names a dish and not a recipe: "pasta" — the factory itself knows which cook and which ingredients are needed (a factory). A complex order is assembled step by step — a side, a sauce, doneness — and only then handed to the kitchen as a whole (a builder). For similar dishes a ready blank is taken and one detail changed (a prototype). And a single kitchen for the whole city (a Singleton) is convenient until a second restaurant with its own menu arrives.
+
+```mermaid
+flowchart TD
+    N[need an object] --> Q{what is hard?}
+    Q -->|which class| F[factory: by kind or by subclass]
+    Q -->|family of related objects| AF[abstract factory]
+    Q -->|many optional parts| B[builder]
+    Q -->|expensive or complex copy| P[prototype]
+    Q -->|exactly one instance| S[Singleton: prefer injection]
+```
+
+## A scenario: an order report
+
+`make_exporter` is a simple factory: by the string `csv` or `json` it returns an exporter and refuses an unknown kind. `ReportBuilder` assembles an immutable `Report` step by step and checks required fields in `build`. Copying a template shows the difference between `copy.copy` and `copy.deepcopy` for a nested list. In the end the shared state `Config.values` links two "tests" and passing a `Settings` instance isolates them. The script `creational.py` uses only the standard library (Python 3.13):
+
+```python
+import copy
+from dataclasses import dataclass, field
+
+# Simple factory: callers ask for a kind, the factory knows the classes.
+class CsvExporter:
+    def export(self, rows): return "\n".join(",".join(map(str, r)) for r in rows)
+class JsonExporter:
+    def export(self, rows): return "[" + ", ".join(str(list(r)) for r in rows) + "]"
+
+EXPORTERS = {"csv": CsvExporter, "json": JsonExporter}
+def make_exporter(kind):
+    try:
+        return EXPORTERS[kind]()
+    except KeyError:
+        raise ValueError(f"unknown format: {kind}") from None
+
+rows = [(1, "book", 12.5), (2, "pen", 1.5)]
+print(make_exporter("csv").export(rows).replace("\n", " | "))
+print(make_exporter("json").export(rows))
+try:
+    make_exporter("xml")
+except ValueError as e:
+    print("factory rejects:", e)
+
+# Builder: a report with many optional parts, assembled step by step, validated at the end.
+@dataclass(frozen=True)
+class Report:
+    title: str
+    rows: tuple
+    footer: str
+    currency: str
+
+class ReportBuilder:
+    def __init__(self): self._title, self._rows, self._footer, self._currency = None, [], "", "EUR"
+    def title(self, t): self._title = t; return self
+    def row(self, *r): self._rows.append(r); return self
+    def footer(self, f): self._footer = f; return self
+    def currency(self, c): self._currency = c; return self
+    def build(self):
+        if not self._title:
+            raise ValueError("title is required")
+        return Report(self._title, tuple(self._rows), self._footer, self._currency)
+
+r = ReportBuilder().title("Orders").row(1, "book").row(2, "pen").currency("USD").build()
+print(r)
+try:
+    ReportBuilder().row(1, "x").build()
+except ValueError as e:
+    print("builder rejects incomplete:", e)
+
+# Prototype: copy a template and change one field; deep copy protects nested data.
+@dataclass
+class Template:
+    name: str
+    tags: list = field(default_factory=list)
+
+base = Template("order-mail", ["billing"])
+shallow = copy.copy(base); shallow.name = "refund-mail"; shallow.tags.append("refund")
+print("shallow copy shares the list:", base.tags)
+base2 = Template("order-mail", ["billing"])
+deep = copy.deepcopy(base2); deep.tags.append("refund")
+print("deep copy keeps the original:", base2.tags, deep.tags)
+
+# Singleton: a module-level instance is shared state that leaks between tests.
+class Config:
+    values = {"currency": "EUR"}
+def test_one(): Config.values["currency"] = "USD"
+def test_two(): return Config.values["currency"]
+test_one()
+print("test two sees test one's change:", test_two())
+class Settings:
+    def __init__(self, currency="EUR"): self.currency = currency
+print("an injected instance is isolated:", Settings().currency, Settings("USD").currency)
+```
+
+```text
+1,book,12.5 | 2,pen,1.5
+[[1, 'book', 12.5], [2, 'pen', 1.5]]
+factory rejects: unknown format: xml
+Report(title='Orders', rows=((1, 'book'), (2, 'pen')), footer='', currency='USD')
+builder rejects incomplete: title is required
+shallow copy shares the list: ['billing', 'refund']
+deep copy keeps the original: ['billing'] ['billing', 'refund']
+test two sees test one's change: USD
+an injected instance is isolated: EUR USD
+```
+
+### Walkthrough
+
+- The factory: the caller knows neither `CsvExporter` nor `JsonExporter` but names a format; with `xml` a clear error is thrown. A new format is added by one entry in `EXPORTERS` and the calling code does not change (the principle O from [module 01](../01-solid/basics.en.md)). A simple factory is not a GoF pattern but the most common variant.
+- The builder: the chain `title(...).row(...).currency("USD").build()` reads better than a constructor with six positional arguments and the check of the required title is made in one place (`builder rejects incomplete`). The result `Report` is immutable (`frozen=True`): after assembly it cannot be spoiled. The builder itself is mutable and a repeated `build()` after new rows gives more rows — a builder should not be shared between threads.
+- The prototype: the shallow copy `shallow` shares the list `tags` with the original so adding "refund" changed `base` too — a common quiet error. `deepcopy` copies the nested part and the original remains `['billing']`. A prototype is useful when creation is expensive and only a detail differs; immutable data need not be copied.
+- Singleton: `Config.values` is shared mutable state. `test_one` changed the currency and `test_two` saw `USD` although it changed nothing: tests depend on order. If one instance per application is needed it is created in one place and passed to dependents ([dependency injection](../07-dependency-injection/basics.en.md)): `Settings()` and `Settings("USD")` are isolated.
+
+## When to use what
+
+| Pattern | Suits | Does not suit, better |
+|---|---|---|
+| a simple factory | choosing a class by kind | the kind is known and does not change |
+| a factory method | a subclass decides what to create | a single dictionary suffices |
+| an abstract factory | a family of consistent objects | one kind of object |
+| a builder | many optional parts, an immutable result | two or three parameters: named arguments suffice |
+| a prototype | expensive creation, templates | immutable data |
+| a Singleton | genuinely one resource (often injection is better) | any mutable shared state |
+
+Comparison: in languages with named arguments and default values (Python, C# 4+) a builder is often unnecessary; a dependency injection container ([module 07](../07-dependency-injection/basics.en.md)) replaces factories and the Singleton with the "lifetime" of objects. A pattern is a way to solve a problem and not a mandatory element.
+
+## Try it yourself
+
+1. Try to change a field of a finished `Report`: `r.title = "x"`. What happens?
+2. Call `build()` twice adding a row between the calls. How many rows are in the two reports?
+3. How can the format `xml` be added to the factory without editing the calling code?
+
+<details>
+<summary>Answers</summary>
+
+1. `FrozenInstanceError`: `frozen=True` forbids assignment. The immutability of the result is the main value of a builder.
+2. 1 and 2: each `build()` fixes the state at the moment of the call and the builder keeps accumulating rows.
+3. Write a class `XmlExporter` with the method `export` and add `"xml": XmlExporter` to `EXPORTERS`; `make_exporter` and the callers do not change.
+
+</details>
+
+## Summary
+
+- A factory hides the choice of class, a builder complex assembly, a prototype copying a template.
+- A factory must refuse an unknown kind, a builder must check required fields in `build`.
+- Copying nested data requires a deep copy.
+- A Singleton keeps shared state and harms tests; prefer passing an instance.
+
+**Next:** object creation is solved; how to connect objects to each other without multiplying links is in the module [Structural patterns](../04-structural-patterns/basics.en.md).
 
 ## Related materials
 

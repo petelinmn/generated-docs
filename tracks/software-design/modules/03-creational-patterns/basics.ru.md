@@ -8,8 +8,8 @@ slug: 03-creational-patterns
 part: 1
 tags: [gof,creational-patterns,singleton,factory-method,abstract-factory,builder,prototype]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Порождающие паттерны: основы
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Создание объекта — тоже место, где код становится жёстким: `new ConcreteClass()` в десяти местах привязывает их к одному классу, конструктор с восемью параметрами непонятен, а общий экземпляр незаметно связывает тесты. Порождающие паттерны выносят создание в отдельное место. Модуль разбирает простую фабрику, фабричный метод, абстрактную фабрику, строитель, прототип и одиночку (Singleton), а в сквозном сценарии на отчётах заказов показывает фабрику экспортёров, строитель отчёта, копирование шаблона и вред общего состояния. Опирается на [модуль 01](../01-solid/basics.ru.md) (зависимость от абстракций и открытость для расширения) и [модуль 02](../02-core-principles/basics.ru.md) (композиция вместо наследования).
+
+К концу модуля читатель умеет:
+
+- выбрать подходящий порождающий паттерн под задачу;
+- построить фабрику, которая отказывает на неизвестный вид, а не создаёт «что-нибудь»;
+- собрать неизменяемый объект строителем с проверкой в конце;
+- отличить поверхностное копирование от глубокого;
+- объяснить, чем плох Singleton и чем его заменить.
 
 ## Как проверялся код
 
@@ -595,6 +607,156 @@ deep copy tags=[draft,own]
 - ❌ Строитель без проверки при `Build()` → ✅ проверять правила допустимости в одном месте.
 - ❌ Неглубокая копия вместо глубокой → ✅ явно решить, что копировать.
 - ❌ Смешивать продукты разных семейств → ✅ создавать всё через одну фабрику семейства.
+
+## Аналогия: заказ в ресторане
+
+Гость называет блюдо, а не рецепт: «пасту» — фабрика сама знает, какой повар и какие ингредиенты нужны (фабрика). Сложный заказ собирают шаг за шагом — гарнир, соус, степень прожарки — и только потом отдают на кухню целиком (строитель). Для похожих блюд берут готовую заготовку и меняют одну деталь (прототип). А единая кухня на весь город (Singleton) удобна, пока к ней не придёт второй ресторан со своим меню.
+
+```mermaid
+flowchart TD
+    N[need an object] --> Q{what is hard?}
+    Q -->|which class| F[factory: by kind or by subclass]
+    Q -->|family of related objects| AF[abstract factory]
+    Q -->|many optional parts| B[builder]
+    Q -->|expensive or complex copy| P[prototype]
+    Q -->|exactly one instance| S[Singleton: prefer injection]
+```
+
+## Сценарий: отчёт по заказам
+
+`make_exporter` — простая фабрика: по строке `csv` или `json` возвращает экспортёр и отказывает на неизвестный вид. `ReportBuilder` собирает неизменяемый `Report` по шагам и проверяет обязательные поля в `build`. Копирование шаблона показывает разницу между `copy.copy` и `copy.deepcopy` для вложенного списка. В конце общее состояние `Config.values` связывает два «теста», а передача экземпляра `Settings` изолирует их. Скрипт `creational.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import copy
+from dataclasses import dataclass, field
+
+# Simple factory: callers ask for a kind, the factory knows the classes.
+class CsvExporter:
+    def export(self, rows): return "\n".join(",".join(map(str, r)) for r in rows)
+class JsonExporter:
+    def export(self, rows): return "[" + ", ".join(str(list(r)) for r in rows) + "]"
+
+EXPORTERS = {"csv": CsvExporter, "json": JsonExporter}
+def make_exporter(kind):
+    try:
+        return EXPORTERS[kind]()
+    except KeyError:
+        raise ValueError(f"unknown format: {kind}") from None
+
+rows = [(1, "book", 12.5), (2, "pen", 1.5)]
+print(make_exporter("csv").export(rows).replace("\n", " | "))
+print(make_exporter("json").export(rows))
+try:
+    make_exporter("xml")
+except ValueError as e:
+    print("factory rejects:", e)
+
+# Builder: a report with many optional parts, assembled step by step, validated at the end.
+@dataclass(frozen=True)
+class Report:
+    title: str
+    rows: tuple
+    footer: str
+    currency: str
+
+class ReportBuilder:
+    def __init__(self): self._title, self._rows, self._footer, self._currency = None, [], "", "EUR"
+    def title(self, t): self._title = t; return self
+    def row(self, *r): self._rows.append(r); return self
+    def footer(self, f): self._footer = f; return self
+    def currency(self, c): self._currency = c; return self
+    def build(self):
+        if not self._title:
+            raise ValueError("title is required")
+        return Report(self._title, tuple(self._rows), self._footer, self._currency)
+
+r = ReportBuilder().title("Orders").row(1, "book").row(2, "pen").currency("USD").build()
+print(r)
+try:
+    ReportBuilder().row(1, "x").build()
+except ValueError as e:
+    print("builder rejects incomplete:", e)
+
+# Prototype: copy a template and change one field; deep copy protects nested data.
+@dataclass
+class Template:
+    name: str
+    tags: list = field(default_factory=list)
+
+base = Template("order-mail", ["billing"])
+shallow = copy.copy(base); shallow.name = "refund-mail"; shallow.tags.append("refund")
+print("shallow copy shares the list:", base.tags)
+base2 = Template("order-mail", ["billing"])
+deep = copy.deepcopy(base2); deep.tags.append("refund")
+print("deep copy keeps the original:", base2.tags, deep.tags)
+
+# Singleton: a module-level instance is shared state that leaks between tests.
+class Config:
+    values = {"currency": "EUR"}
+def test_one(): Config.values["currency"] = "USD"
+def test_two(): return Config.values["currency"]
+test_one()
+print("test two sees test one's change:", test_two())
+class Settings:
+    def __init__(self, currency="EUR"): self.currency = currency
+print("an injected instance is isolated:", Settings().currency, Settings("USD").currency)
+```
+
+```text
+1,book,12.5 | 2,pen,1.5
+[[1, 'book', 12.5], [2, 'pen', 1.5]]
+factory rejects: unknown format: xml
+Report(title='Orders', rows=((1, 'book'), (2, 'pen')), footer='', currency='USD')
+builder rejects incomplete: title is required
+shallow copy shares the list: ['billing', 'refund']
+deep copy keeps the original: ['billing'] ['billing', 'refund']
+test two sees test one's change: USD
+an injected instance is isolated: EUR USD
+```
+
+### Разбор
+
+- Фабрика: вызывающий не знает ни `CsvExporter`, ни `JsonExporter`, а называет формат; при `xml` выбрасывается понятная ошибка. Новый формат добавляется одной записью в `EXPORTERS`, вызывающий код не меняется (принцип O из [модуля 01](../01-solid/basics.ru.md)). Простая фабрика — не паттерн GoF, но самый частый вариант.
+- Строитель: цепочка `title(...).row(...).currency("USD").build()` читается лучше, чем конструктор с шестью позиционными аргументами, а проверка обязательного заголовка выполняется в одном месте (`builder rejects incomplete`). Результат `Report` неизменяем (`frozen=True`): после сборки его нельзя испортить. Сам строитель изменяем и повторное `build()` после новых строк даст больше строк — строитель не нужно делить между потоками.
+- Прототип: поверхностная копия `shallow` разделяет с оригиналом список `tags`, поэтому добавление «refund» изменило и `base` — частая тихая ошибка. `deepcopy` копирует вложенное, и оригинал остаётся `['billing']`. Прототип полезен, когда создание дорого, а отличается лишь деталь; для неизменяемых данных копировать не нужно.
+- Singleton: `Config.values` — общее изменяемое состояние. `test_one` поменял валюту, и `test_two` увидел `USD`, хотя ничего не менял: тесты зависят от порядка. Если нужен один экземпляр на приложение, его создают в одном месте и передают зависимым ([внедрение зависимостей](../07-dependency-injection/basics.ru.md)): `Settings()` и `Settings("USD")` изолированы.
+
+## Когда что использовать
+
+| Паттерн | Подходит | Не подходит, лучше |
+|---|---|---|
+| простая фабрика | выбор класса по виду | вид известен и не меняется |
+| фабричный метод | подкласс решает, что создавать | достаточно одного словаря |
+| абстрактная фабрика | семейство согласованных объектов | один вид объекта |
+| строитель | много необязательных частей, неизменяемый результат | два-три параметра: достаточно именованных аргументов |
+| прототип | дорогое создание, шаблоны | неизменяемые данные |
+| Singleton | действительно один ресурс (часто лучше внедрение) | любое изменяемое общее состояние |
+
+Сравнение: в языках с именованными аргументами и значениями по умолчанию (Python, C# 4+) строитель часто не нужен; контейнер внедрения зависимостей ([модуль 07](../07-dependency-injection/basics.ru.md)) заменяет фабрики и Singleton «временем жизни» объектов. Паттерн — это способ решить проблему, а не обязательный элемент.
+
+## Попробуйте сами
+
+1. Попробуйте изменить поле у готового `Report`: `r.title = "x"`. Что произойдёт?
+2. Вызовите `build()` дважды, добавив строку между вызовами. Сколько строк в двух отчётах?
+3. Как добавить формат `xml` в фабрику без правки вызывающего кода?
+
+<details>
+<summary>Ответы</summary>
+
+1. `FrozenInstanceError`: `frozen=True` запрещает присваивание. Неизменяемость результата — главная ценность строителя.
+2. 1 и 2: каждый `build()` фиксирует состояние на момент вызова, а строитель продолжает накапливать строки.
+3. Написать класс `XmlExporter` с методом `export` и добавить `"xml": XmlExporter` в `EXPORTERS`; `make_exporter` и вызывающие не меняются.
+
+</details>
+
+## Итоги
+
+- Фабрика прячет выбор класса, строитель — сложную сборку, прототип — копирование шаблона.
+- Фабрика должна отказывать на неизвестный вид, строитель — проверять обязательные поля в `build`.
+- Копирование вложенных данных требует глубокой копии.
+- Singleton хранит общее состояние и вредит тестам; предпочитайте передачу экземпляра.
+
+**Дальше:** создание объектов решено; как объекты соединять между собой, не плодя связей, — в модуле [«Структурные паттерны»](../04-structural-patterns/basics.ru.md).
 
 ## Связанные материалы
 
