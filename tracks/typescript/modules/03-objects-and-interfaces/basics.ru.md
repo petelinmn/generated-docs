@@ -9,7 +9,7 @@ part: 1
 tags: [typescript,interface,type-alias,structural-typing,index-signature,declaration-merging,readonly]
 versions: "TypeScript 7.0.2, Node.js 24.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Объекты и интерфейсы: базовая теория
@@ -19,6 +19,18 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Примеры проверены `tsc --strict` (TypeScript 7.0.2) и запущены на Node.js 24.15.
+
+## О чём этот модуль
+
+Почти всё в прикладном коде — объекты: товар, заказ, пользователь. Модуль учит описывать их форму интерфейсами и псевдонимами типов, расширять описания, понимать, почему компилятор принимает объект «по форме», и использовать словари. Сквозной пример — каталог магазина: товар, цена со скидкой, остатки. Примитивы, литеральные типы и `unknown` разобраны в [модуле 02](../02-basic-types/basics.ru.md); объекты JavaScript — в [модуле «Объекты и прототипы»](../../../javascript/modules/05-objects-and-prototypes/basics.ru.md).
+
+К концу модуля читатель умеет:
+
+- описывать объект интерфейсом с необязательными и `readonly`-полями;
+- выбирать между `interface` и `type` и расширять описания;
+- объяснять структурную типизацию и проверку избыточных свойств;
+- описывать словари индексной сигнатурой и `Record`;
+- описывать функции с полями и конструкторы в интерфейсах.
 
 ## Интерфейсы и необязательные поля
 
@@ -192,6 +204,156 @@ console.log(make(class { constructor(public name: string) {} }));
 3.14 en
 { name: 'x' }
 ```
+
+## Аналогия: розетка и вилка
+
+Интерфейс — розетка: она требует определённые контакты (поля), а откуда пришла вилка, ей безразлично. Подойдёт любая вилка с нужными контактами: от лампы, от зарядки или самодельная. Это структурная типизация: важна форма, а не происхождение. Лишние контакты у вилки не мешают, пока вилка уже готовая (переменная); но если вилку делают прямо у розетки (свежий литерал), лишний контакт считается ошибкой — вероятно, опечатка.
+
+```mermaid
+classDiagram
+    class Priced {
+        priceCents: number
+        discountPercent?: number
+    }
+    class Product {
+        readonly sku: string
+        title: string
+    }
+    class Stocked {
+        stock: number
+    }
+    Priced <|.. Product : fits by shape
+    Product <|-- Stocked : extends
+    Priced <.. Gift : fits by shape
+```
+
+## Сценарий: цена со скидкой для разных источников
+
+Функция `finalPrice` принимает всё, что имеет цену: товар из каталога, подарочную упаковку (экземпляр класса) и котировку партнёра (обычный объект с лишним полем). Затем остатки лежат в словаре, а форматирование денег описано как функция с полем. Файл `catalog.ts` проходит `tsc --strict`:
+
+```ts
+interface Product {
+  readonly sku: string;
+  title: string;
+  priceCents: number;
+  discountPercent?: number;
+}
+
+interface Stocked extends Product {
+  stock: number;
+}
+
+type Priced = { priceCents: number; discountPercent?: number };
+
+function finalPrice(item: Priced): number {
+  const discount = item.discountPercent ?? 0;
+  return Math.round(item.priceCents * (100 - discount) / 100);
+}
+
+class Gift {
+  priceCents: number;
+  wrap: boolean;
+  constructor(priceCents: number, wrap: boolean) {
+    this.priceCents = priceCents;
+    this.wrap = wrap;
+  }
+}
+
+const mug: Stocked = { sku: "M-1", title: "Mug", priceCents: 1200, discountPercent: 25, stock: 4 };
+const gift = new Gift(500, true);
+const quote = { priceCents: 999, source: "partner" };
+
+console.log(finalPrice(mug), finalPrice(gift), finalPrice(quote));
+
+const stockBySku: Record<string, number> = { "M-1": 4 };
+stockBySku["T-2"] = 0;
+const missing = stockBySku["X-9"];
+console.log(Object.keys(stockBySku), missing);
+
+interface PriceFormatter {
+  (cents: number): string;
+  currency: string;
+}
+const money: PriceFormatter = Object.assign(
+  (cents: number) => `${(cents / 100).toFixed(2)} ${money.currency}`,
+  { currency: "EUR" },
+);
+console.log(money(finalPrice(mug)));
+```
+
+```text
+900 500 999
+[ 'M-1', 'T-2' ] undefined
+9.00 EUR
+```
+
+### Разбор
+
+- `Stocked extends Product` получает все поля `Product` плюс `stock`. Функция `finalPrice` объявлена на `Priced` — псевдониме с двумя полями; `mug` подходит, хотя о `Priced` ничего не знает: у него есть `priceCents` и необязательный `discountPercent`. Результат `900` — первая строка вывода: 1200 со скидкой 25%.
+- `Gift` — класс, а `quote` — обычный объект с полем `source`, и оба принимаются: `500` и `999` в выводе. Типы не проверяют происхождение значения. `quote` — переменная, а не свежий литерал, поэтому лишнее поле не ошибка. Если же передать литерал напрямую, `finalPrice({ priceCents: 1, source: "x" })`, компилятор сообщит `TS2353` — «Object literal may only specify known properties».
+- Класс записан с явными полями, а не с `constructor(public ...)`: Node.js, запускающий `.ts`, стирает только типы и отвергает «параметрические свойства» с ошибкой `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`. Подробнее — в [модуле «Классы»](../07-classes/basics.ru.md).
+- `Record<string, number>` разрешает любой строковый ключ. Поэтому `stockBySku["X-9"]` имеет тип `number`, а во время выполнения равен `undefined` (вторая строка вывода). Компилятор доверяет индексной сигнатуре; опция `noUncheckedIndexedAccess` добавляет `| undefined` к результату и заставляет проверять (см. «Попробуйте сами»).
+- `PriceFormatter` — интерфейс с сигнатурой вызова и полем `currency`: значение одновременно функция и объект. `Object.assign` собирает такое значение; в третьей строке вывода `9.00 EUR` валюта берётся из поля.
+
+## Когда лучше `interface`, а когда `type`
+
+Для описания формы объекта оба варианта почти равны, и выбор — вопрос договорённости в команде. Практические различия такие: `interface` можно объявить несколько раз — декларации сливаются (так расширяют типы библиотек), а ошибки при расширении сообщаются сразу в месте конфликта; `type` не сливается, зато выражает объединения, кортежи, условные и вычисляемые типы. Частое правило: для публичных объектных контрактов брать `interface`, для всего остального — `type`; главное — единообразие в проекте. Подробности и подвохи слияния — в [продвинутой теории](advanced.ru.md).
+
+## Необязательное поле: «нет» и «undefined»
+
+Поле `discountPercent?: number` допускает два состояния: свойства нет в объекте или оно есть и равно `undefined`. Для чтения они неразличимы, а для `in` и `Object.keys` различаются:
+
+```ts
+interface P { discountPercent?: number }
+const a: P = { discountPercent: undefined };
+const b: P = {};
+console.log("discountPercent" in a, "discountPercent" in b);
+```
+
+```text
+true false
+```
+
+В обычном режиме `strict` оба объекта допустимы. Опция `exactOptionalPropertyTypes` (она входит в рекомендованный `tsconfig`, созданный `tsc --init`, см. [модуль 01](../01-environment/basics.ru.md)) запрещает присваивать `undefined` явно: `error TS2375: Type '{ discountPercent: undefined; }' is not assignable to type 'P' with 'exactOptionalPropertyTypes: true'`. Это полезно, когда объект сериализуют в JSON: поле с `undefined` и отсутствующее поле ведут себя по-разному в API.
+
+## Когда что использовать
+
+| Задача | Выбор | Почему |
+|---|---|---|
+| форма объекта, которую расширяют | `interface` | `extends`, слияние деклараций, понятные ошибки |
+| объединение, кортеж, функция, вычисляемый тип | `type` | `interface` так не умеет |
+| комбинация нескольких форм | `A & B` | пересечение любых типов |
+| словарь с неизвестными ключами | `Record<string, T>` | индексная сигнатура |
+| ограниченный набор ключей | `Record<"a" \| "b", T>` | проверка полноты |
+| неизменяемое поле | `readonly` | запрещает присваивание |
+| функция с полями | сигнатура вызова | значение — функция и объект |
+
+Сравнение: в C# и Java типы номинальные — совместимость задаёт объявленное имя класса или интерфейса, а в TypeScript — форма, поэтому один интерфейс удовлетворяют несвязанные классы и литералы ([C#: интерфейсы](../../../csharp/overview.ru.md)). В Python близкий аналог — `Protocol` и `TypedDict` ([Python: ООП](../../../python/modules/05-oop/basics.ru.md)). `readonly` в TypeScript — проверка при компиляции: во время выполнения поле меняется, а присвоение через другой тип без `readonly` компилятор пропустит.
+
+## Попробуйте сами
+
+1. Передайте в `finalPrice` литерал напрямую: `finalPrice({ priceCents: 1, source: "x" })`. Что сообщит `tsc`?
+2. Добавьте в `tsc` опцию `--noUncheckedIndexedAccess` и напишите `const v: number = stockBySku["X-9"];`. Что изменится?
+3. Присвойте `Product` с `readonly sku` переменной типа `{ sku: string; title: string }` и измените `sku` через неё. Остановит ли это компилятор?
+
+<details>
+<summary>Ответы</summary>
+
+1. `error TS2353: Object literal may only specify known properties, and 'source' does not exist in type 'Priced'.` — проверка избыточных свойств срабатывает на свежем литерале.
+2. Без опции ошибки нет. С опцией: `error TS2322: Type 'number | undefined' is not assignable to type 'number'`: результат обращения по индексу теперь может быть `undefined`, и его нужно проверить.
+3. Нет: компилятор молчит, и исходный объект меняется (`B`). `readonly` не входит в совместимость типов, поэтому его легко обойти через промежуточный тип.
+
+</details>
+
+## Итоги
+
+- Интерфейс или `type` описывают форму объекта; поля бывают необязательными (`?`) и неизменяемыми (`readonly`).
+- Типизация структурная: подходит любой объект с нужными полями, независимо от класса.
+- Свежий литерал проверяется на лишние поля, переменная — нет.
+- Словарь — `Record<string, T>` или индексная сигнатура; чтение по несуществующему ключу даёт `undefined`, а тип этого не показывает без `noUncheckedIndexedAccess`.
+- Интерфейс может описывать функции со свойствами и конструкторы.
+
+**Дальше:** в сценарии функции принимали и возвращали числа, а вот как описывать параметры по умолчанию, необязательные и остаточные параметры, перегрузки и `this` — в модуле [«Функции»](../04-functions/basics.ru.md).
 
 ## Связанные материалы
 
