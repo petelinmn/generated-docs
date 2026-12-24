@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 All examples were run in kind (Kubernetes 1.37.0, network plugin kindnet), namespaces `learn-17`, `learn-17-other` and `learn-17-psa`.
 
+## What this module is about
+
+The cluster is shared, and by default any Pod can reach any other, and the process in a container runs as root with a wide set of privileges. [Module 10](../10-namespaces-and-rbac/basics.en.md) limited who can manage API objects. This module limits what the Pods themselves do: the network, process rights and admission to a namespace.
+
+By the end of the module the reader can:
+
+- close network access with a NetworkPolicy ("deny all" and allow what is needed);
+- set a `securityContext` with minimal process rights;
+- enable Pod Security Admission in a namespace and understand rejections by their message;
+- bring a manifest to the `restricted` level.
+
 ## Why it matters
 
 A cluster is a shared environment. If one pod is compromised, by default it can reach any other pod, and the process inside runs as root with a wide set of privileges. Basic security hygiene means limiting the network, the process rights and which pods are admitted to a namespace at all.
@@ -174,6 +185,99 @@ pod/plain created
 
 The privileged pod was rejected (`baseline` — `enforce`), the ordinary one was created but with a `restricted` warning (`warn`). The warning shows exactly what to fix.
 
+## A scenario: a namespace at the restricted level
+
+The strictest level is enabled in a namespace: `kubectl label ns learn-17-r pod-security.kubernetes.io/enforce=restricted`. The manifest `secure.yaml` contains two Pods: `plain` without restrictions and `hardened`, in which the process rights are reduced to the minimum:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata: {name: plain}
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: hardened}
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: app
+      image: busybox:1.37
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: ["ALL"]}
+```
+
+```text
+$ kubectl -n learn-17-r apply -f secure.yaml
+pod/hardened created
+Error from server (Forbidden): error when creating "secure.yaml": pods "plain" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "app" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "app" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "app" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "app" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+$ kubectl -n learn-17-r get pods
+NAME       READY   STATUS    RESTARTS   AGE
+hardened   1/1     Running   0          6s
+$ kubectl -n learn-17-r exec hardened -- id
+uid=10001 gid=0(root) groups=0(root)
+$ kubectl -n learn-17-r exec hardened -- touch /x
+touch: /x: Read-only file system
+$ kubectl -n learn-17-r exec hardened -- sh -c 'echo ok > /tmp/x'
+sh: can't create /tmp/x: Read-only file system
+```
+
+### Walkthrough
+
+- `plain` was rejected entirely: the `Forbidden` message lists all violations at once — four items (no privilege escalation, dropped capabilities, running not as root, a seccomp profile) — and for each names which field must be set. This is a ready list of fixes.
+- `hardened` was admitted because it sets all four fields. Thanks to `runAsNonRoot` and `runAsUser: 10001` the process runs as an unprivileged user (`uid=10001`), and `capabilities.drop: ["ALL"]` removes all additional kernel privileges.
+- The group `gid=0(root)` does not mean privileges: the uid is non-zero, so the process has no root rights. This is the default until `runAsGroup` is set.
+- `readOnlyRootFilesystem: true` is not part of the `restricted` requirements but protects additionally: even writing to `/tmp` is impossible. An application that needs a temporary directory mounts an `emptyDir` at `/tmp`.
+- A simplified model: PSA checks Pods at creation time. Pods that already run stay when a level is enabled, and the check fires at the next creation (including a Deployment rollout).
+
+## How to introduce restrictions without downtime
+
+Enabling `enforce` at once on a running namespace is risky: the next Deployment rollout will be rejected if the Pod template violates the level. The safe order has three steps. At the first, the `warn` and `audit` modes of the target level are set: Pods keep running, and on every manifest apply the user gets a warning with a list of violations. At the second, the manifests are fixed by this list: a `securityContext` is added, `emptyDir` is attached for writable directories, images that need root are replaced with ones that have an unprivileged user. At the third, `enforce` is enabled, and now new violations are impossible.
+
+Network policies are introduced just as carefully, because a "deny all" policy cuts off needed traffic too. First describe which applications talk to which (a service diagram and access logs help), then apply the deny and the allows at the same time in one manifest. Policies work only with a network plugin that supports them: in kind it is kindnet, and in other clusters support must be checked separately.
+
+These measures reduce the damage from a compromise but do not replace updating images, checking dependencies and careful secret management ([module 07](../07-config-and-secrets/basics.en.md)).
+
+## When to use what
+
+| Threat | Measure | Where |
+|---|---|---|
+| a compromised Pod walks around the cluster | NetworkPolicy: deny all, allow what is needed | namespace |
+| a process with root rights in a container | `runAsNonRoot`, `capabilities.drop` | `securityContext` |
+| privileged Pods starting | Pod Security Admission `baseline` or `restricted` | namespace labels |
+| writing to the image filesystem | `readOnlyRootFilesystem` and `emptyDir` | `securityContext`, volumes |
+| API access under foreign rights | RBAC and separate ServiceAccounts ([module 10](../10-namespaces-and-rbac/basics.en.md)) | RBAC |
+| custom rules are needed (no `latest`, mandatory labels) | Kyverno or Gatekeeper | admission policies |
+
+Comparison: in Linux the same ideas are implemented by ordinary non-root users, `capabilities`, seccomp and a network firewall ([Linux](../../../linux/overview.en.md)). Kubernetes gathers them into declarative manifest fields and checks them at object creation rather than by the image author's good will. The overall picture of infrastructure security is given by the [infrastructure security track](../../../infrastructure-security/overview.en.md).
+
+## Try it yourself
+
+1. Apply `hardened` with an `emptyDir` mounted at `/tmp`. Will writing a file to `/tmp` work?
+2. Remove the `allowPrivilegeEscalation` field from `hardened`. What will the API server answer?
+3. Why are `runAsNonRoot` and `runAsUser` both set in `hardened`?
+
+<details>
+<summary>Answers</summary>
+
+1. Yes: `echo ok > /tmp/x && cat /tmp/x` prints `ok` because `/tmp` is now a separate writable volume.
+2. A rejection `Forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "app" must set securityContext.allowPrivilegeEscalation=false)`.
+3. `runAsNonRoot` is a check: the Pod does not start if the image runs as root. `runAsUser` is an explicit uid, so an image without a specified user also gets an unprivileged one; an image with the user `root` would not start with `runAsNonRoot` alone.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Assuming the network is "closed by default" without policies → ✅ it is open; `default-deny` closes it.
@@ -181,6 +285,16 @@ The privileged pod was rejected (`baseline` — `enforce`), the ordinary one was
 - ❌ `readOnlyRootFilesystem: true` without an `emptyDir` for `/tmp` → ✅ mount a writable volume.
 - ❌ `runAsNonRoot: true` for an image that runs as root → ✅ set `runAsUser` or take an image without root.
 - ❌ Enabling `enforce: restricted` without checking existing applications → ✅ `warn`/`audit` first.
+
+## Summary
+
+- By default the cluster network is flat: a NetworkPolicy first closes everything, then opens the needed connections.
+- `securityContext` removes excess process rights: not root, no privilege escalation, no extra capabilities, with a seccomp profile.
+- Pod Security Admission applies the levels `privileged`, `baseline`, `restricted` by namespace labels; the rejection message lists the violations.
+- The `restricted` level is achievable for ordinary applications if they do not need root and writing to the root filesystem.
+- The measures complement each other and do not replace RBAC.
+
+**Next:** security is covered, and the scheduler's question remains: which nodes Pods land on. [Module 18](../18-scheduling/basics.en.md) shows node selectors, taints and tolerations.
 
 ## Related materials
 
