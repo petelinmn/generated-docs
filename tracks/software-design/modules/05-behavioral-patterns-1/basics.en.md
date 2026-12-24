@@ -8,8 +8,8 @@ slug: 05-behavioral-patterns-1
 part: 1
 tags: [gof,behavioral-patterns,strategy,observer,command,state,template-method]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Behavioural patterns, part 1: basics
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+## What this module is about
+
+Behavioral patterns describe how objects share duties and exchange messages. Without them the shipping-choice algorithm becomes a chain of `if`, notifications are hard-wired into order placement and order statuses into nested conditions. The module analyzes five patterns: strategy, observer, command, state and template method; the through scenario on orders shows switching delivery on the fly, subscribers to an order event, undoing an action, a table of status transitions and an import skeleton. It builds on [module 01](../01-solid/basics.en.md) (openness to extension, dependence on abstractions) and [module 04](../04-structural-patterns/basics.en.md) (a common interface and nesting of objects).
+
+By the end of the module the reader can:
+
+- replace a chain of conditions with a strategy;
+- notify subscribers without tying the source to them;
+- express an action as an object with undo;
+- describe allowed status transitions by a table;
+- extract the common skeleton of an algorithm with a template method.
 
 ## How the code was verified
 
@@ -465,6 +477,162 @@ In C# the skeleton method is not virtual, so a subclass cannot break the order o
 - ❌ An `Undo` command that "computes the inverse action" when it is ambiguous → ✅ save the previous state and restore it.
 - ❌ A `switch` on the state in every method when there are more than three states → ✅ State or a transition table.
 - ❌ A Template Method with a dozen abstract steps → ✅ keep 2–3 steps and hooks, the rest through Strategy.
+
+## An analogy: a taxi dispatch
+
+A dispatcher picks a way to calculate the price — by the meter or by a tariff (a strategy). Mailing subscribers receive a message without knowing each other (an observer). A ride request is a slip that can be postponed, repeated or cancelled (a command). An order passes the stages "accepted → on the way → finished" and from "finished" there is no return (a state). The order "accept the request → find a car → confirm" is the same for all services and only steps differ (a template method).
+
+```mermaid
+stateDiagram-v2
+    [*] --> new
+    new --> paid: pay
+    new --> cancelled: cancel
+    paid --> shipped: ship
+    paid --> cancelled: cancel
+    shipped --> [*]
+    cancelled --> [*]
+```
+
+## A scenario: shipping cost and the order life cycle
+
+`Standard` and `Express` are shipping strategies with the common interface `Shipping`. `OrderEvents` broadcasts an event to subscribers. `AddItem` is a command with the methods `do` and `undo`. The transitions of `Doc` are in the table `TRANSITIONS`. `Importer.run` is a template method and `CsvImporter` defines the steps. The script `behavioral.py` uses only the standard library (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+
+# Strategy: interchangeable shipping-cost algorithms.
+class Shipping(ABC):
+    @abstractmethod
+    def cost(self, weight_kg: float) -> float: ...
+class Standard(Shipping):
+    def cost(self, w): return 5.0 + 1.0 * w
+class Express(Shipping):
+    def cost(self, w): return 12.0 + 2.5 * w
+class Order:
+    def __init__(self, weight, shipping: Shipping): self.weight, self.shipping = weight, shipping
+    def shipping_cost(self): return self.shipping.cost(self.weight)
+o = Order(2, Standard())
+print("standard:", o.shipping_cost())
+o.shipping = Express()          # swap at runtime
+print("express:", o.shipping_cost())
+
+# Observer: subscribers are told about a fact without being known by the subject.
+class OrderEvents:
+    def __init__(self): self._subs = []
+    def subscribe(self, fn): self._subs.append(fn)
+    def unsubscribe(self, fn): self._subs.remove(fn)
+    def publish(self, order_id):
+        for fn in list(self._subs):      # copy: handlers may unsubscribe
+            fn(order_id)
+events, sent = OrderEvents(), []
+email = lambda oid: sent.append(f"email {oid}")
+audit = lambda oid: sent.append(f"audit {oid}")
+events.subscribe(email); events.subscribe(audit)
+events.publish(1)
+events.unsubscribe(email)
+events.publish(2)
+print("observer:", sent)
+
+# Command: an action as an object that can be queued and undone.
+class Cart:
+    def __init__(self): self.items = []
+class AddItem:
+    def __init__(self, cart, item): self.cart, self.item = cart, item
+    def do(self): self.cart.items.append(self.item)
+    def undo(self): self.cart.items.remove(self.item)
+cart, history = Cart(), []
+for item in ("pen", "ink"):
+    cmd = AddItem(cart, item); cmd.do(); history.append(cmd)
+print("after adds:", cart.items)
+history.pop().undo()
+print("after undo:", cart.items)
+
+# State: allowed transitions live in a table, not in nested ifs.
+TRANSITIONS = {"new": {"pay": "paid", "cancel": "cancelled"},
+               "paid": {"ship": "shipped", "cancel": "cancelled"},
+               "shipped": {}, "cancelled": {}}
+class Doc:
+    def __init__(self): self.state = "new"
+    def apply(self, action):
+        nxt = TRANSITIONS[self.state].get(action)
+        if nxt is None:
+            raise ValueError(f"cannot {action} in state {self.state}")
+        self.state = nxt
+d = Doc(); d.apply("pay"); d.apply("ship")
+print("state:", d.state)
+try: d.apply("cancel")
+except ValueError as e: print("rejected:", e)
+
+# Template method: fixed skeleton, variable steps.
+class Importer(ABC):
+    def run(self, raw):
+        rows = self.parse(raw)
+        good = [r for r in rows if self.valid(r)]
+        return self.save(good)
+    @abstractmethod
+    def parse(self, raw): ...
+    def valid(self, row): return bool(row)
+    def save(self, rows): return len(rows)
+class CsvImporter(Importer):
+    def parse(self, raw): return [l.split(",") for l in raw.splitlines()]
+    def valid(self, row): return len(row) == 2
+print("template:", CsvImporter().run("a,1\nbroken\nb,2"))
+```
+
+```text
+standard: 7.0
+express: 17.0
+observer: ['email 1', 'audit 1', 'audit 2']
+after adds: ['pen', 'ink']
+after undo: ['pen']
+state: shipped
+rejected: cannot cancel in state shipped
+template: 2
+```
+
+### Walkthrough
+
+- The strategy: `Order` knows no formulas; a weight of 2 kg gives `7.0` with standard delivery and `17.0` after switching to `Express` without recreating the order. A new tariff is a new class and not a new `if` branch.
+- The observer: after `unsubscribe(email)` the second event reached only the audit (`audit 2`) and the event source knows nothing about subscribers. The loop runs over a copy of the list (`list(self._subs)`), otherwise a handler that unsubscribed during broadcast would make a neighbor skipped.
+- The command: each action keeps both the application and the undo so `history.pop().undo()` returned the cart to `['pen']`. The history of commands is the basis of undo and an operation log.
+- The state: the path `new → paid → shipped` passes and `cancel` from `shipped` is rejected with a clear message. Allowed transitions are visible in one table. The template method: `run` fixes the order "parse → filter → save" and `CsvImporter` defines `parse` and `valid`; the row `broken` was dropped and 2 were saved.
+
+## When to use what
+
+| Pattern | Suits | Does not suit, better |
+|---|---|---|
+| a strategy | several interchangeable algorithms | one algorithm: just a function |
+| an observer | an unknown number of event receivers | one receiver: a direct call |
+| a command | queue, undo, an action log | the action is simple and not undone |
+| a state | behavior depends on status, many transitions | two statuses: a flag suffices |
+| a template method | a common skeleton, different steps | steps are entirely different: composition |
+
+Comparison: in languages with first-class functions a strategy often reduces to passing a function and an observer to a list of handlers or a language event. For distributed notifications a message broker is used instead of an observer ([system-design](../../../system-design/modules/08-messaging-and-events/basics.en.md)). A template method relies on inheritance and a strategy on composition; prefer the latter by default.
+
+## Try it yourself
+
+1. Remove `list(...)` in `publish` and unsubscribe a handler inside the handler itself. What happens to the neighboring subscriber?
+2. Call `undo` for two commands in a row and then `history.pop()` once more. What results?
+3. How can the status `returned` be added after `shipped`?
+
+<details>
+<summary>Answers</summary>
+
+1. The neighboring handler is skipped: the list changes during traversal and in the checking run after `h1` the second handler `h2` was not called (the log has only `h1`).
+2. After the second undo the cart is empty and the third `history.pop()` on an empty list raises `IndexError`. Before undo, check that the history is not empty.
+3. Add `"returned": {}` to the table and the transition `"return": "returned"` to the state `shipped`; the rest of the code does not change.
+
+</details>
+
+## Summary
+
+- A strategy replaces branching with an object that can be swapped.
+- An observer decouples the source from receivers; iterate subscribers over a copy.
+- A command turns an action into data: a queue, history, undo.
+- A state and a transition table protect from invalid statuses.
+- A template method fixes the order of steps but ties to inheritance.
+
+**Next:** the remaining behavioral patterns — chain of responsibility, mediator, iterator, visitor and others — are in the module [Behavioral patterns, part 2](../06-behavioral-patterns-2/basics.en.md).
 
 ## Related materials
 

@@ -8,8 +8,8 @@ slug: 05-behavioral-patterns-1
 part: 1
 tags: [gof,behavioral-patterns,strategy,observer,command,state,template-method]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Поведенческие паттерны, часть 1: основы
@@ -17,6 +17,18 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Поведенческие паттерны описывают, как объекты делят обязанности и обмениваются сообщениями. Без них алгоритм выбора доставки превращается в цепочку `if`, оповещения жёстко вшиваются в оформление заказа, а статусы заказа — в вложенные условия. Модуль разбирает пять паттернов: стратегию, наблюдателя, команду, состояние и шаблонный метод; сквозной сценарий на заказах показывает смену способа доставки на лету, подписчиков на событие заказа, отмену действия, таблицу переходов статусов и каркас импорта. Опирается на [модуль 01](../01-solid/basics.ru.md) (открытость для расширения, зависимость от абстракций) и [модуль 04](../04-structural-patterns/basics.ru.md) (общий интерфейс и вложение объектов).
+
+К концу модуля читатель умеет:
+
+- заменить цепочку условий стратегией;
+- оповестить подписчиков, не связывая источник с ними;
+- оформить действие объектом с отменой;
+- описать допустимые переходы статусов таблицей;
+- выделить общий каркас алгоритма шаблонным методом.
 
 ## Как проверялся код
 
@@ -465,6 +477,162 @@ CDE
 - ❌ Команда `Undo`, которая «вычисляет обратное действие», когда оно не однозначно → ✅ сохранить предыдущее состояние и восстановить его.
 - ❌ `switch` по состоянию в каждом методе, когда состояний больше трёх → ✅ State или таблица переходов.
 - ❌ Template Method с десятком абстрактных шагов → ✅ оставить 2–3 шага и хуки, остальное — через Strategy.
+
+## Аналогия: диспетчерская такси
+
+Диспетчер выбирает способ расчёта цены — по счётчику или по тарифу (стратегия). Подписчики рассылки получают сообщение, не зная друг о друге (наблюдатель). Заявка на поездку — бумажка, которую можно отложить, повторить или отменить (команда). Заказ проходит этапы «принят → в пути → завершён», и из «завершён» вернуться нельзя (состояние). Порядок «принять заявку → найти машину → подтвердить» един для всех служб, различаются шаги (шаблонный метод).
+
+```mermaid
+stateDiagram-v2
+    [*] --> new
+    new --> paid: pay
+    new --> cancelled: cancel
+    paid --> shipped: ship
+    paid --> cancelled: cancel
+    shipped --> [*]
+    cancelled --> [*]
+```
+
+## Сценарий: стоимость доставки и жизненный цикл заказа
+
+`Standard` и `Express` — стратегии расчёта доставки с общим интерфейсом `Shipping`. `OrderEvents` рассылает событие подписчикам. `AddItem` — команда с методами `do` и `undo`. Переходы `Doc` лежат в таблице `TRANSITIONS`. `Importer.run` — шаблонный метод, а `CsvImporter` задаёт шаги. Скрипт `behavioral.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+from abc import ABC, abstractmethod
+
+# Strategy: interchangeable shipping-cost algorithms.
+class Shipping(ABC):
+    @abstractmethod
+    def cost(self, weight_kg: float) -> float: ...
+class Standard(Shipping):
+    def cost(self, w): return 5.0 + 1.0 * w
+class Express(Shipping):
+    def cost(self, w): return 12.0 + 2.5 * w
+class Order:
+    def __init__(self, weight, shipping: Shipping): self.weight, self.shipping = weight, shipping
+    def shipping_cost(self): return self.shipping.cost(self.weight)
+o = Order(2, Standard())
+print("standard:", o.shipping_cost())
+o.shipping = Express()          # swap at runtime
+print("express:", o.shipping_cost())
+
+# Observer: subscribers are told about a fact without being known by the subject.
+class OrderEvents:
+    def __init__(self): self._subs = []
+    def subscribe(self, fn): self._subs.append(fn)
+    def unsubscribe(self, fn): self._subs.remove(fn)
+    def publish(self, order_id):
+        for fn in list(self._subs):      # copy: handlers may unsubscribe
+            fn(order_id)
+events, sent = OrderEvents(), []
+email = lambda oid: sent.append(f"email {oid}")
+audit = lambda oid: sent.append(f"audit {oid}")
+events.subscribe(email); events.subscribe(audit)
+events.publish(1)
+events.unsubscribe(email)
+events.publish(2)
+print("observer:", sent)
+
+# Command: an action as an object that can be queued and undone.
+class Cart:
+    def __init__(self): self.items = []
+class AddItem:
+    def __init__(self, cart, item): self.cart, self.item = cart, item
+    def do(self): self.cart.items.append(self.item)
+    def undo(self): self.cart.items.remove(self.item)
+cart, history = Cart(), []
+for item in ("pen", "ink"):
+    cmd = AddItem(cart, item); cmd.do(); history.append(cmd)
+print("after adds:", cart.items)
+history.pop().undo()
+print("after undo:", cart.items)
+
+# State: allowed transitions live in a table, not in nested ifs.
+TRANSITIONS = {"new": {"pay": "paid", "cancel": "cancelled"},
+               "paid": {"ship": "shipped", "cancel": "cancelled"},
+               "shipped": {}, "cancelled": {}}
+class Doc:
+    def __init__(self): self.state = "new"
+    def apply(self, action):
+        nxt = TRANSITIONS[self.state].get(action)
+        if nxt is None:
+            raise ValueError(f"cannot {action} in state {self.state}")
+        self.state = nxt
+d = Doc(); d.apply("pay"); d.apply("ship")
+print("state:", d.state)
+try: d.apply("cancel")
+except ValueError as e: print("rejected:", e)
+
+# Template method: fixed skeleton, variable steps.
+class Importer(ABC):
+    def run(self, raw):
+        rows = self.parse(raw)
+        good = [r for r in rows if self.valid(r)]
+        return self.save(good)
+    @abstractmethod
+    def parse(self, raw): ...
+    def valid(self, row): return bool(row)
+    def save(self, rows): return len(rows)
+class CsvImporter(Importer):
+    def parse(self, raw): return [l.split(",") for l in raw.splitlines()]
+    def valid(self, row): return len(row) == 2
+print("template:", CsvImporter().run("a,1\nbroken\nb,2"))
+```
+
+```text
+standard: 7.0
+express: 17.0
+observer: ['email 1', 'audit 1', 'audit 2']
+after adds: ['pen', 'ink']
+after undo: ['pen']
+state: shipped
+rejected: cannot cancel in state shipped
+template: 2
+```
+
+### Разбор
+
+- Стратегия: `Order` не знает формул; вес 2 кг даёт `7.0` при стандартной доставке и `17.0` после подмены на `Express` без пересоздания заказа. Новый тариф — новый класс, а не новая ветка `if`.
+- Наблюдатель: после `unsubscribe(email)` второе событие дошло только до аудита (`audit 2`), источник событий о подписчиках ничего не знает. Цикл идёт по копии списка (`list(self._subs)`), иначе обработчик, отписавшийся внутри рассылки, пропустил бы соседа.
+- Команда: каждое действие хранит и применение, и отмену, поэтому `history.pop().undo()` вернул корзину к `['pen']`. История команд — основа отмены и журнала операций.
+- Состояние: путь `new → paid → shipped` проходит, а `cancel` из `shipped` отклонён с понятным сообщением. Допустимые переходы видны в одной таблице. Шаблонный метод: `run` фиксирует порядок «разобрать → отфильтровать → сохранить», `CsvImporter` задаёт `parse` и `valid`; строка `broken` отброшена, сохранено 2.
+
+## Когда что использовать
+
+| Паттерн | Подходит | Не подходит, лучше |
+|---|---|---|
+| стратегия | несколько взаимозаменяемых алгоритмов | алгоритм один: просто функция |
+| наблюдатель | неизвестное число получателей события | один получатель: прямой вызов |
+| команда | очередь, отмена, журнал действий | действие простое и не откатывается |
+| состояние | поведение зависит от статуса, много переходов | два статуса: достаточно флага |
+| шаблонный метод | общий каркас, разные шаги | шаги разные целиком: композиция |
+
+Сравнение: в языках с функциями первого класса стратегия часто сводится к передаче функции, а наблюдатель — к списку обработчиков или событию языка. Для распределённых оповещений вместо наблюдателя берут брокер сообщений ([system-design](../../../system-design/modules/08-messaging-and-events/basics.ru.md)). Шаблонный метод опирается на наследование, стратегия — на композицию; по умолчанию предпочитайте второе.
+
+## Попробуйте сами
+
+1. Уберите `list(...)` в `publish` и отпишите обработчик внутри самого обработчика. Что произойдёт с соседним подписчиком?
+2. Вызовите `undo` для двух команд подряд, а затем ещё раз `history.pop()`. Что получится?
+3. Как добавить статус `returned` после `shipped`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Соседний обработчик пропускается: список меняется во время обхода, и в проверочном запуске после `h1` второй обработчик `h2` не вызван (в журнале только `h1`).
+2. После второй отмены корзина пуста, а третий `history.pop()` на пустом списке выбрасывает `IndexError`. Перед отменой нужно проверять, что история не пуста.
+3. Добавить в таблицу `"returned": {}` и переход `"return": "returned"` в состояние `shipped`; остальной код не меняется.
+
+</details>
+
+## Итоги
+
+- Стратегия заменяет ветвление объектом, который можно подменить.
+- Наблюдатель развязывает источник и получателей; обходить подписчиков нужно по копии.
+- Команда делает действие данными: очередь, история, отмена.
+- Состояние и таблица переходов защищают от недопустимых статусов.
+- Шаблонный метод фиксирует порядок шагов, но привязывает к наследованию.
+
+**Дальше:** остальные поведенческие паттерны — цепочка обязанностей, посредник, итератор, посетитель и другие — в модуле [«Поведенческие паттерны, часть 2»](../06-behavioral-patterns-2/basics.ru.md).
 
 ## Связанные материалы
 
