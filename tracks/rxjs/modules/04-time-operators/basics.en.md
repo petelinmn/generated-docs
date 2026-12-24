@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, operators, debounce, throttling, timeouts]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 04 · Time operators: basics
@@ -18,7 +18,23 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Pauses, rate limiting and delay.
+## What this module is about
+
+The operators from [module 03](../03-basic-operators/basics.en.md) worked with values and not with the moments of their arrival. Real events — text input, scrolling, server answers — matter exactly by time. By the end of the module the reader can:
+
+- wait for a pause in events (`debounceTime`) and limit the rate (`throttleTime`, `auditTime`);
+- delay values (`delay`, `delayWhen`) and collect them into batches (`bufferTime`, `bufferCount`);
+- set a waiting limit (`timeout`) and test time-dependent code with the virtual clock of `TestScheduler`.
+
+## The model: a traffic light and an elevator
+
+`debounceTime` is an elevator that does not close its doors while people are getting in: it goes only when no one has entered for the given time. `throttleTime` is a turnstile: it lets one through and then is closed for a period. `auditTime` is a turnstile that after the period lets through the last one who waited. **Virtual time** (`TestScheduler.run`) is a clock where "seconds" fly by instantly: a test does not wait for real time.
+
+```mermaid
+flowchart LR
+  K["keys: s, se, sea, sear"] --> D["debounceTime 300: wait for silence"]
+  D --> R["one request: sear"]
+```
 
 ## How to read the examples
 
@@ -183,6 +199,108 @@ scheduler.run(() => {
  750 bufferCount ["e"]
  750 bufferCount complete
 ```
+
+## A scenario: a search box
+
+A user types "search" and the service has to send requests sensibly. The same key presses go through `debounceTime`, `throttleTime` and `auditTime` and a slow answer is limited with `timeout`. The time is virtual (`TestScheduler`): the run is instant and repeatable.
+
+```ts
+import { auditTime, catchError, debounceTime, distinctUntilChanged, map, merge, of, throttleTime, timeout, timer } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
+
+const scheduler = new TestScheduler(() => {});
+const now = () => String(scheduler.now()).padStart(4);
+
+scheduler.run(() => {
+  const at = <T>(ms: number, value: T) => timer(ms).pipe(map(() => value));
+
+  // Keystrokes in a search box: the text after each key press
+  const typing$ = merge(at(0, 's'), at(80, 'se'), at(160, 'sea'), at(240, 'sear'), at(900, 'searc'), at(960, 'search'));
+
+  // Without limiting: one request per key press
+  typing$.subscribe((q) => console.log(now(), 'every key  ->', q));
+
+  // debounceTime: ask only after 300 ms of silence
+  typing$
+    .pipe(debounceTime(300), distinctUntilChanged())
+    .subscribe((q) => console.log(now(), 'debounced  ->', q));
+
+  // throttleTime: at most one value per 500 ms, the first one wins
+  typing$.pipe(throttleTime(500)).subscribe((q) => console.log(now(), 'throttled  ->', q));
+
+  // auditTime: at most one value per 500 ms, the last one in the window wins
+  typing$.pipe(auditTime(500)).subscribe((q) => console.log(now(), 'audited    ->', q));
+
+  // timeout: an answer must arrive within 200 ms
+  at(300, 'slow answer')
+    .pipe(
+      timeout(200),
+      catchError((e) => of(`failed: ${e.name}`)),
+    )
+    .subscribe((v) => console.log(now(), 'request    ->', v));
+});
+```
+
+```text
+   0 every key  -> s
+   0 throttled  -> s
+  80 every key  -> se
+ 160 every key  -> sea
+ 200 request    -> failed: TimeoutError
+ 240 every key  -> sear
+ 500 audited    -> sear
+ 540 debounced  -> sear
+ 900 every key  -> searc
+ 900 throttled  -> searc
+ 960 every key  -> search
+ 960 debounced  -> search
+1400 audited    -> search
+```
+
+### Walkthrough
+
+- Without limiting six requests go out, one per key press. `debounceTime(300)` sent two: `sear` after 300 ms of silence (at 540) and `search` at 960 when the source completed and the pending value was emitted at once. This is the standard solution for search-as-you-type.
+- `throttleTime(500)` passes the first value of a window and ignores the rest until its end; `auditTime(500)` waits for the end of the window and emits the last one. The first suits quick reaction (a button, scrolling), the second the current value (a cursor position).
+- `timeout(200)` raised a `TimeoutError` because the answer came after 300 ms; `catchError` turned it into a fallback value. Without `catchError` the error would reach the subscriber and close the stream.
+- `distinctUntilChanged` after `debounceTime` drops a repeated request for the same text.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| search-as-you-type | `debounceTime` + `distinctUntilChanged` | a request on every key press |
+| scrolling, resizing, a "send" button | `throttleTime` (first value) | `debounceTime` (reacts only after a pause) |
+| periodic recording of the latest value (mouse position) | `auditTime`, `sampleTime` | `throttleTime` |
+| batch sending of events | `bufferTime`, `bufferCount` | a request for every event |
+| a limit on waiting for an answer | `timeout` | endless waiting |
+| testing time-dependent code | `TestScheduler` | real `setTimeout` and `sleep` |
+
+Comparison with analogues: `debounceTime` postpones until a pause (and may emit nothing on a continuous stream) while `throttleTime` and `auditTime` emit regularly; `delay` shifts all values by the same time. In JavaScript without RxJS the same is done by hand with `setTimeout`/`clearTimeout` ([event loop](../../../javascript/modules/13-event-loop-and-concurrency/basics.en.md)); utility libraries (`lodash.debounce`) solve this for functions but not for streams.
+
+## Try it yourself
+
+1. What does the scenario print if `debounceTime(300)` is replaced with `debounceTime(1000)`?
+2. What is the difference between `throttleTime(500)` and `auditTime(500)` for the values `s`, `se`, `sea`?
+3. What happens if `catchError` after `timeout(200)` is removed?
+
+<details>
+<summary>Answers</summary>
+
+1. One value "search" at the end of the input: the pause between the series (660 ms) is shorter than 1000 ms and both series merge into one.
+2. `throttleTime` emits `s` (the first in the window) and `auditTime` emits the last value of the window (`sea`): the first reacts at once, the second gives currency.
+3. The `TimeoutError` reaches the subscriber (in the scenario without an `error` handler that means an unhandled exception) and the stream closes.
+
+</details>
+
+## Summary
+
+- `debounceTime(t)` emits a value after `t` ms of silence; ideal for search-as-you-type.
+- `throttleTime` passes the first value of a window and `auditTime` the last; both limit the rate.
+- `delay` shifts values and `bufferTime` and `bufferCount` collect them into batches.
+- `timeout` turns waiting that is too long into an error handled through `catchError`.
+- `TestScheduler` tests time without real waiting.
+
+**Next:** how to combine several streams into one — in [module 05](../05-combination/basics.en.md).
 
 ## Related materials
 
