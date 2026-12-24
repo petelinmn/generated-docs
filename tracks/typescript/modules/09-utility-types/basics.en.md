@@ -9,7 +9,7 @@ part: 2
 tags: [typescript,utility-types,partial,pick,omit,record,returntype,awaited,noinfer]
 versions: "TypeScript 7.0.2, Node.js 24.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Utility types: basics
@@ -19,6 +19,18 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 The examples were checked with `tsc --strict` (TypeScript 7.0.2) and run on Node.js 24.15. In snippets with type checks the helper `Equal`/`Expect` is used (it is defined in the first two lines of each example): if a type did not match the stated one, the example would not compile.
+
+## What this module is about
+
+In application code the same object appears in several forms: a full product from the database, data for creation (without `id`), a patch for update (all fields optional), a public card (without the cost price). Describing each form by hand means sooner or later getting a discrepancy. Utility types derive the derived types from a single source. The running example is the shop catalog: a product and operations on it. They rely on object description ([module 03](../03-objects-and-interfaces/basics.en.md)) and generics ([module 06](../06-generics/basics.en.md)): a utility type is a generic alias with a built-in name.
+
+By the end of the module the reader can:
+
+- derive types of an object: `Partial`, `Required`, `Readonly`, `Pick`, `Omit`;
+- set dictionaries with a fixed set of keys through `Record`;
+- filter unions: `Exclude`, `Extract`, `NonNullable`;
+- extract types from functions: `Parameters`, `ReturnType`, `Awaited`;
+- know the limitations: `Partial` is shallow, `Omit` does not check keys.
 
 ## Partial, Required, Readonly
 
@@ -220,6 +232,137 @@ console.log(c);
 ```text
 Abc
 ```
+
+## An analogy: a document template and its copies
+
+There is one complete product form. Copies are made from it: for creation a copy without the number (the system issues it), for editing a copy where all fields can be left empty, for publication a copy with the "cost price" field pasted over. A fix to the form automatically reaches the copies because they refer to the original. A field that is not on the form can be pasted over without a warning — this is the `Omit` trap.
+
+```mermaid
+flowchart TD
+    P[Product] -->|Omit id| C[CreateProduct]
+    C -->|Partial| U[UpdateProduct]
+    P -->|Omit costCents| PU[PublicProduct]
+    P -->|Pick id, title| K[ProductCard]
+    F[createProduct] -->|Parameters| A[CreateArgs]
+    F -->|Awaited ReturnType| R[Created]
+```
+
+## A scenario: the forms of one product
+
+The interface `Product` is the single source; `CreateProduct`, `UpdateProduct`, `PublicProduct` and `ProductCard` are derived from it. The functions `createProduct` and `updateProduct` work with these forms and the argument and result types are taken from the function itself. The file `api.ts` passes `tsc --strict` and runs directly (a top-level `await` is allowed in an ESM module):
+
+```ts
+type Category = "mugs" | "tea";
+
+interface Product {
+  id: number;
+  title: string;
+  category: Category;
+  priceCents: number;
+  costCents: number;
+  note?: string;
+}
+
+type CreateProduct = Omit<Product, "id">;
+type UpdateProduct = Partial<CreateProduct>;
+type PublicProduct = Omit<Product, "costCents">;
+type ProductCard = Pick<Product, "id" | "title">;
+
+const db = new Map<number, Product>();
+let nextId = 1;
+
+async function createProduct(input: CreateProduct): Promise<Product> {
+  const product: Product = { id: nextId++, ...input };
+  db.set(product.id, product);
+  return product;
+}
+
+function updateProduct(id: number, patch: UpdateProduct): Product | undefined {
+  const current = db.get(id);
+  if (!current) return undefined;
+  const updated: Product = { ...current, ...patch };
+  db.set(id, updated);
+  return updated;
+}
+
+function toPublic(p: Product): PublicProduct {
+  const { costCents, ...rest } = p;
+  void costCents;
+  return rest;
+}
+
+type CreateArgs = Parameters<typeof createProduct>;
+type Created = Awaited<ReturnType<typeof createProduct>>;
+
+const args: CreateArgs = [{ title: "Mug", category: "mugs", priceCents: 1200, costCents: 700 }];
+const created: Created = await createProduct(...args);
+await createProduct({ title: "Green tea", category: "tea", priceCents: 450, costCents: 200 });
+updateProduct(created.id, { priceCents: 1100 });
+
+const countByCategory: Record<Category, number> = { mugs: 0, tea: 0 };
+for (const p of db.values()) countByCategory[p.category]++;
+
+const cards: ProductCard[] = [...db.values()].map(({ id, title }) => ({ id, title }));
+
+console.log(toPublic(db.get(1)!));
+console.log(countByCategory, cards);
+```
+
+```text
+{ id: 1, title: 'Mug', category: 'mugs', priceCents: 1100 }
+{ mugs: 1, tea: 1 } [ { id: 1, title: 'Mug' }, { id: 2, title: 'Green tea' } ]
+```
+
+### Walkthrough
+
+- `Omit<Product, "id">` removes the field assigned by the system; `Partial<CreateProduct>` makes the other fields optional — this gives a patch. If a new mandatory field appears in `Product` it automatically becomes mandatory in `CreateProduct` and all calling places will show an error: this is the point of a single source.
+- `Parameters<typeof createProduct>` gives a tuple of arguments and `Awaited<ReturnType<typeof createProduct>>` the result type after `await` (`Product`, not `Promise<Product>`). The variable `args` of type `CreateArgs` is spread into the call `createProduct(...args)`. Types stay linked with the function: after changing its signature there is no need to look for copies.
+- `toPublic` removes `costCents` at run time: the destructuring `{ costCents, ...rest }` creates a new object without the field. The type `Omit` only describes the result: without the destructuring the secret field would stay in the data even if the type does not show it. The first output line does not contain `costCents` exactly for this reason; `priceCents: 1100` is the result of `updateProduct`.
+- `Record<Category, number>` requires all keys: a missing `tea` or an extra `books` gives errors `TS2741` and `TS2353` (checked in "Try it yourself"). So adding a category to `Category` forces updating the dictionary `countByCategory` — the output `{ mugs: 1, tea: 1 }`.
+- `ProductCard` (`Pick<Product, "id" | "title">`) describes a "card" for a list. Unlike `Omit`, `Pick` checks that the keys exist: `Pick<Product, "titel">` will not compile.
+
+## When to use what
+
+| Task | Type | Note |
+|---|---|---|
+| all fields optional (a patch) | `Partial<T>` | shallow |
+| all fields required | `Required<T>` | removes `?` |
+| forbid assignment | `Readonly<T>` | top level only |
+| keep part of the fields | `Pick<T, K>` | `K` is checked |
+| remove part of the fields | `Omit<T, K>` | `K` is not checked |
+| a dictionary with a set of keys | `Record<K, V>` | requires all keys |
+| remove variants of a union | `Exclude<T, U>` | |
+| keep variants | `Extract<T, U>` | |
+| remove `null` and `undefined` | `NonNullable<T>` | |
+| arguments, result of a function | `Parameters`, `ReturnType` | |
+| the result after `await` | `Awaited<T>` | |
+
+Comparison: utility types are an alternative to hand-written DTO classes and mappers from C# and Java ([ASP.NET Core](../../../aspnet-core/overview.en.md)): instead of a separate class and conversion a derived type is declared and the data transformation, when needed, is written explicitly like `toPublic`. In Python a similar role is played by `TypedDict` with `total=False` and `Required`/`NotRequired` ([Python: types](../../../python/modules/01-environment/basics.en.md)). When a custom transformation that is not among the built-in ones is needed, a mapped type is written ([the module Mapped types](../11-mapped-and-template-literal-types/basics.en.md)).
+
+## Try it yourself
+
+1. Write `Omit<P, "costCent">` with a typo and `Pick<P, "costCent">`. What does `tsc` say?
+2. Assign to `Partial<P>` a nested object with a missing field: `{ address: { city: "Berlin" } }` where `address: { city: string; zip: string }`. Will there be an error?
+3. For `Record<"mugs" | "tea", number>` write a literal with an extra key `books` and a literal without `tea`. What does `tsc` report?
+
+<details>
+<summary>Answers</summary>
+
+1. For `Omit` there is no error: the type just removes nothing. For `Pick`: `error TS2344: Type '"costCent"' does not satisfy the constraint 'keyof P'.`
+2. Yes: `error TS2741: Property 'zip' is missing in type '{ city: string; }' but required in type '{ city: string; zip: string; }'.` `Partial` acts only on the top level; nested fields need a custom recursive type.
+3. `error TS2353: Object literal may only specify known properties, and 'books' does not exist in type 'Record<Category, number>'` and `error TS2741: Property 'tea' is missing in type '{ mugs: number; }' but required in type 'Record<Category, number>'`.
+
+</details>
+
+## Summary
+
+- Utility types derive derived object forms from one source and a change in the source propagates to all forms.
+- `Partial`, `Required`, `Readonly` change properties; `Pick` and `Omit` select them; `Record` builds a dictionary.
+- `Exclude`, `Extract`, `NonNullable` filter unions; `Parameters`, `ReturnType`, `Awaited` take types from functions.
+- `Omit` does not check keys, `Partial` and `Readonly` are shallow.
+- A type describes data but does not change it: a secret field must also be removed in the code.
+
+**Next:** the scenario has no "if the type is so — then so" inference: `Exclude` and `NonNullable` are built as conditional types inside. How they work and how to write your own is in the module [Conditional types](../10-conditional-types/basics.en.md).
 
 ## Related materials
 

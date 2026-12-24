@@ -9,7 +9,7 @@ part: 2
 tags: [typescript,utility-types,partial,pick,omit,record,returntype,awaited,noinfer]
 versions: "TypeScript 7.0.2, Node.js 24.15"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Служебные типы: базовая теория
@@ -19,6 +19,18 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Примеры проверены `tsc --strict` (TypeScript 7.0.2) и запущены на Node.js 24.15. Во фрагментах с проверкой типов использован помощник `Equal`/`Expect` (он задан в первых двух строках каждого примера): если тип не совпал бы с заявленным, пример не скомпилировался бы.
+
+## О чём этот модуль
+
+В прикладном коде один и тот же объект появляется в нескольких видах: полный товар из базы, данные для создания (без `id`), патч для обновления (все поля необязательны), публичная карточка (без себестоимости). Описывать каждый вид вручную значит рано или поздно получить расхождение. Служебные типы (utility types) выводят производные типы из одного источника. Сквозной пример — каталог магазина: товар и операции над ним. Опираются на описание объектов ([модуль 03](../03-objects-and-interfaces/basics.ru.md)) и обобщения ([модуль 06](../06-generics/basics.ru.md)): служебный тип — это обобщённый псевдоним со встроенным именем.
+
+К концу модуля читатель умеет:
+
+- получать производные типы объекта: `Partial`, `Required`, `Readonly`, `Pick`, `Omit`;
+- задавать словари с фиксированным набором ключей через `Record`;
+- фильтровать объединения: `Exclude`, `Extract`, `NonNullable`;
+- извлекать типы из функций: `Parameters`, `ReturnType`, `Awaited`;
+- знать ограничения: `Partial` поверхностный, `Omit` не проверяет ключи.
 
 ## Partial, Required, Readonly
 
@@ -220,6 +232,137 @@ console.log(c);
 ```text
 Abc
 ```
+
+## Аналогия: шаблон документа и его копии
+
+Есть один полный бланк товара. Из него делают копии: для создания — копия без номера (его выдаёт система), для правки — копия, где все графы можно оставить пустыми, для публикации — копия с заклеенной графой «себестоимость». Исправление бланка автоматически попадает в копии, потому что они ссылаются на оригинал. Заклеить графу, которой нет в бланке, можно без предупреждения — это ловушка `Omit`.
+
+```mermaid
+flowchart TD
+    P[Product] -->|Omit id| C[CreateProduct]
+    C -->|Partial| U[UpdateProduct]
+    P -->|Omit costCents| PU[PublicProduct]
+    P -->|Pick id, title| K[ProductCard]
+    F[createProduct] -->|Parameters| A[CreateArgs]
+    F -->|Awaited ReturnType| R[Created]
+```
+
+## Сценарий: виды одного товара
+
+Интерфейс `Product` — единственный источник; `CreateProduct`, `UpdateProduct`, `PublicProduct` и `ProductCard` выведены из него. Функции `createProduct` и `updateProduct` работают с этими видами, а типы аргументов и результата берутся из самой функции. Файл `api.ts` проходит `tsc --strict` и запускается напрямую (верхнеуровневый `await` допустим в модуле ESM):
+
+```ts
+type Category = "mugs" | "tea";
+
+interface Product {
+  id: number;
+  title: string;
+  category: Category;
+  priceCents: number;
+  costCents: number;
+  note?: string;
+}
+
+type CreateProduct = Omit<Product, "id">;
+type UpdateProduct = Partial<CreateProduct>;
+type PublicProduct = Omit<Product, "costCents">;
+type ProductCard = Pick<Product, "id" | "title">;
+
+const db = new Map<number, Product>();
+let nextId = 1;
+
+async function createProduct(input: CreateProduct): Promise<Product> {
+  const product: Product = { id: nextId++, ...input };
+  db.set(product.id, product);
+  return product;
+}
+
+function updateProduct(id: number, patch: UpdateProduct): Product | undefined {
+  const current = db.get(id);
+  if (!current) return undefined;
+  const updated: Product = { ...current, ...patch };
+  db.set(id, updated);
+  return updated;
+}
+
+function toPublic(p: Product): PublicProduct {
+  const { costCents, ...rest } = p;
+  void costCents;
+  return rest;
+}
+
+type CreateArgs = Parameters<typeof createProduct>;
+type Created = Awaited<ReturnType<typeof createProduct>>;
+
+const args: CreateArgs = [{ title: "Mug", category: "mugs", priceCents: 1200, costCents: 700 }];
+const created: Created = await createProduct(...args);
+await createProduct({ title: "Green tea", category: "tea", priceCents: 450, costCents: 200 });
+updateProduct(created.id, { priceCents: 1100 });
+
+const countByCategory: Record<Category, number> = { mugs: 0, tea: 0 };
+for (const p of db.values()) countByCategory[p.category]++;
+
+const cards: ProductCard[] = [...db.values()].map(({ id, title }) => ({ id, title }));
+
+console.log(toPublic(db.get(1)!));
+console.log(countByCategory, cards);
+```
+
+```text
+{ id: 1, title: 'Mug', category: 'mugs', priceCents: 1100 }
+{ mugs: 1, tea: 1 } [ { id: 1, title: 'Mug' }, { id: 2, title: 'Green tea' } ]
+```
+
+### Разбор
+
+- `Omit<Product, "id">` убирает поле, которое присваивает система; `Partial<CreateProduct>` делает остальные поля необязательными — получился патч. Если в `Product` появится новое обязательное поле, оно автоматически станет обязательным в `CreateProduct`, и все вызывающие места покажут ошибку: в этом смысл единого источника.
+- `Parameters<typeof createProduct>` даёт кортеж аргументов, а `Awaited<ReturnType<typeof createProduct>>` — тип результата после `await` (`Product`, а не `Promise<Product>`). Переменная `args` типа `CreateArgs` разворачивается в вызов `createProduct(...args)`. Типы остаются связанными с функцией: изменив её сигнатуру, не нужно искать копии.
+- `toPublic` убирает `costCents` при выполнении: деструктуризация `{ costCents, ...rest }` создаёт новый объект без поля. Типовой `Omit` лишь описывает результат: без деструктуризации секретное поле осталось бы в данных, даже если тип его не показывает. Первая строка вывода не содержит `costCents` именно поэтому; `priceCents: 1100` — результат `updateProduct`.
+- `Record<Category, number>` требует все ключи: пропуск `tea` или лишний `books` дают ошибки `TS2741` и `TS2353` (проверено в «Попробуйте сами»). Поэтому добавление категории в `Category` заставляет обновить словарь `countByCategory` — вывод `{ mugs: 1, tea: 1 }`.
+- `ProductCard` (`Pick<Product, "id" | "title">`) описывает «карточку» для списка. В отличие от `Omit`, `Pick` проверяет, что ключи существуют: `Pick<Product, "titel">` не скомпилируется.
+
+## Когда что использовать
+
+| Задача | Тип | Заметка |
+|---|---|---|
+| все поля необязательны (патч) | `Partial<T>` | поверхностно |
+| все поля обязательны | `Required<T>` | убирает `?` |
+| запретить присваивание | `Readonly<T>` | только верхний уровень |
+| оставить часть полей | `Pick<T, K>` | `K` проверяется |
+| убрать часть полей | `Omit<T, K>` | `K` не проверяется |
+| словарь с набором ключей | `Record<K, V>` | требует все ключи |
+| убрать варианты из объединения | `Exclude<T, U>` | |
+| оставить варианты | `Extract<T, U>` | |
+| убрать `null` и `undefined` | `NonNullable<T>` | |
+| аргументы, результат функции | `Parameters`, `ReturnType` | |
+| результат после `await` | `Awaited<T>` | |
+
+Сравнение: служебные типы — альтернатива ручным DTO-классам и мапперам из C# и Java ([ASP.NET Core](../../../aspnet-core/overview.ru.md)): вместо отдельного класса и конвертации объявляется производный тип, а преобразование данных при необходимости пишется явно, как `toPublic`. В Python похожую роль играют `TypedDict` с `total=False` и `Required`/`NotRequired` ([Python: типы](../../../python/modules/01-environment/basics.ru.md)). Когда нужна своя трансформация, которой нет среди встроенных, пишут отображаемый тип ([модуль «Отображаемые типы»](../11-mapped-and-template-literal-types/basics.ru.md)).
+
+## Попробуйте сами
+
+1. Напишите `Omit<P, "costCent">` с опечаткой и `Pick<P, "costCent">`. Что скажет `tsc`?
+2. Присвойте `Partial<P>` вложенный объект с недостающим полем: `{ address: { city: "Berlin" } }`, где `address: { city: string; zip: string }`. Будет ли ошибка?
+3. Для `Record<"mugs" | "tea", number>` напишите литерал с лишним ключом `books` и литерал без `tea`. Что сообщит `tsc`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Для `Omit` ошибки нет: тип просто ничего не убирает. Для `Pick`: `error TS2344: Type '"costCent"' does not satisfy the constraint 'keyof P'.`
+2. Да: `error TS2741: Property 'zip' is missing in type '{ city: string; }' but required in type '{ city: string; zip: string; }'.` `Partial` действует только на верхний уровень; для вложенных полей нужен собственный рекурсивный тип.
+3. `error TS2353: Object literal may only specify known properties, and 'books' does not exist in type 'Record<Category, number>'` и `error TS2741: Property 'tea' is missing in type '{ mugs: number; }' but required in type 'Record<Category, number>'`.
+
+</details>
+
+## Итоги
+
+- Служебные типы выводят производные формы объекта из одного источника, и изменение источника распространяется на все формы.
+- `Partial`, `Required`, `Readonly` меняют свойства; `Pick` и `Omit` выбирают их; `Record` строит словарь.
+- `Exclude`, `Extract`, `NonNullable` фильтруют объединения; `Parameters`, `ReturnType`, `Awaited` берут типы из функций.
+- `Omit` не проверяет ключи, `Partial` и `Readonly` поверхностные.
+- Тип описывает данные, но не меняет их: секретное поле нужно убрать и в коде.
+
+**Дальше:** в сценарии нет вывода «если тип такой — то такой»: `Exclude` и `NonNullable` внутри устроены как условные типы. Как они работают и как писать свои — в модуле [«Условные типы»](../10-conditional-types/basics.ru.md).
 
 ## Связанные материалы
 
