@@ -99,13 +99,6 @@ function Parent() {
 
 The child owns nothing: it shows `value` and calls `onIncrement`. When two components need the same data, move it to their closest common parent ("lifting state up").
 
-## Beginner mistakes
-
-- ❌ `props.title = 'x'` → ✅ props are read-only; ask the owner to change the data.
-- ❌ `onClick={onSave()}` → ✅ `onClick={onSave}` or `onClick={() => onSave(id)}`.
-- ❌ One component with ten boolean flags → ✅ pass content or write several components.
-- ❌ Expecting a default for `null` → ✅ defaults cover only `undefined`.
-
 ## Preparation: a DOM to run the examples
 
 Examples with events run in Node so they need a DOM. `jsdom` provides it. The installation and the `setup.ts` file (it is imported on the first line of an example):
@@ -227,6 +220,13 @@ Comparison with analogues: Composition through `children` replaces class inherit
 3. Defaults are substituted only for `undefined`; `null` is an explicit value.
 
 </details>
+
+## Beginner mistakes
+
+- ❌ `props.title = 'x'` → ✅ props are read-only; ask the owner to change the data.
+- ❌ `onClick={onSave()}` → ✅ `onClick={onSave}` or `onClick={() => onSave(id)}`.
+- ❌ One component with ten boolean flags → ✅ pass content or write several components.
+- ❌ Expecting a default for `null` → ✅ defaults cover only `undefined`.
 
 ## Summary
 

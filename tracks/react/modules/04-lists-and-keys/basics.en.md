@@ -84,13 +84,6 @@ return <ul>{visible.map(p => <ProductRow key={p.id} product={p} />)}</ul>;
 
 `toSorted` returns a new array and leaves the original intact.
 
-## Beginner mistakes
-
-- ❌ No `key` → ✅ an id from the data.
-- ❌ `key` on an inner element → ✅ on the element returned by `map`.
-- ❌ Reading `props.key` → ✅ pass a separate prop.
-- ❌ `products.sort(...)` on state or props → ✅ `toSorted` or a copy.
-
 ## A scenario: a note sticks to the wrong product
 
 Each cart row has its own state: a note. “gift” is typed into the first row (“Notebook”) and then that row is removed. The same code runs with an index key and with an id key ([preparation](../02-props-and-composition/basics.en.md)).
@@ -189,6 +182,13 @@ Comparison with analogues: An index as a key is the most frequent source of stra
 3. Pass it another `key` from outside: `<Form key={orderId} />`; when the key changes a new instance with empty state is created.
 
 </details>
+
+## Beginner mistakes
+
+- ❌ No `key` → ✅ an id from the data.
+- ❌ `key` on an inner element → ✅ on the element returned by `map`.
+- ❌ Reading `props.key` → ✅ pass a separate prop.
+- ❌ `products.sort(...)` on state or props → ✅ `toSorted` or a copy.
 
 ## Summary
 

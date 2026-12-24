@@ -115,13 +115,6 @@ function NameForm() {
 
 `preventDefault` cancels the browser's own reaction. `value` together with `onChange` makes the input controlled by state.
 
-## Beginner mistakes
-
-- ❌ `onClick={save()}` → ✅ `onClick={save}`.
-- ❌ A local variable for data on screen → ✅ state.
-- ❌ Forgetting `preventDefault` on submit → ✅ the page reloads otherwise.
-- ❌ Reading the new value right after setting it → ✅ compute it in a variable first.
-
 ## A scenario: a counter and a cart list
 
 Two typical misconceptions about state: “`setCount(count + 1)` three times gives +3” and “an array can be changed in place”. The code runs with `jsdom` ([preparation](../02-props-and-composition/basics.en.md)); the `renders` array counts calls of the component function.
@@ -220,6 +213,13 @@ Comparison with analogues: `useState` is simpler than `useReducer` while the upd
 3. Copy the object: `setItem({ ...item, qty: item.qty + 1 })`; `item.qty` must not be changed in place.
 
 </details>
+
+## Beginner mistakes
+
+- ❌ `onClick={save()}` → ✅ `onClick={save}`.
+- ❌ A local variable for data on screen → ✅ state.
+- ❌ Forgetting `preventDefault` on submit → ✅ the page reloads otherwise.
+- ❌ Reading the new value right after setting it → ✅ compute it in a variable first.
 
 ## Summary
 

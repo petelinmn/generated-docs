@@ -128,13 +128,6 @@ function Product({ name, inStock }: { name: string; inStock: boolean }) {
 
 `map` turns data into elements, each with a stable `key`. For conditions use `? :` or `&&`.
 
-## Beginner mistakes
-
-- ❌ `function button()` used as `<button />` → ✅ capitalise component names.
-- ❌ `class=` → ✅ `className=`.
-- ❌ A list without `key` → ✅ a stable identifier from the data.
-- ❌ Calling a component as `Greeting()` → ✅ use it as `<Greeting />`.
-
 ## A scenario: a product catalog
 
 The online-shop catalog is the running example of the track: the catalog consists of product rows and each row depends on data. The code prints HTML so the result of the components is visible.
@@ -225,6 +218,13 @@ Comparison with analogues: React describes an interface with functions and updat
 3. With the `dangerouslySetInnerHTML` property; it turns escaping off and opens the way to XSS so it is acceptable only with verified and sanitised text.
 
 </details>
+
+## Beginner mistakes
+
+- ❌ `function button()` used as `<button />` → ✅ capitalise component names.
+- ❌ `class=` → ✅ `className=`.
+- ❌ A list without `key` → ✅ a stable identifier from the data.
+- ❌ Calling a component as `Greeting()` → ✅ use it as `<Greeting />`.
 
 ## Summary
 
