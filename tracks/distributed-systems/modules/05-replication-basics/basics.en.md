@@ -9,7 +9,7 @@ part: 1
 tags: [replication, primary-backup, chain-replication, quorum, split-brain, fencing-token, state-machine-replication, read-quorum, write-quorum]
 versions: "Python 3.14"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Replication basics: basics
@@ -21,6 +21,17 @@ updated: 2026-12-15
 **Prerequisites:** [Distributed systems fundamentals](../01-fundamentals/basics.en.md), [Failure detection](../04-failure-detection/basics.en.md) · **Time:** ~2 h
 
 **Replication** is keeping copies of data on several nodes. Why: to survive a node failure (**availability**), to read from the nearest or a less loaded copy (**read speed and scale**). The price: the copies must be **kept in sync**, which is the hard part. The module covers three basic schemes — primary-backup, chain replication and quorums — and the danger of "split brain". Output is copied from Python 3.14 simulations. Real experiments with PostgreSQL replication are in [module 11 of "Database internals"](../../../databases-internals/modules/11-replication/basics.en.md).
+
+## What this module is about
+
+Storing orders on a single node is dangerous: its failure would destroy data and stop the shop. Replication keeps copies on several nodes: to survive a failure, to read from the nearest copy and to spread load. The price is that the copies must stay consistent. The module shows the "leader and followers" scheme in three write acknowledgement modes, the loss of acknowledged writes on leader failure and stale reads from a lagging copy; then quorums that do without a dedicated leader. The running example is the shop order log. It builds on [module 01](../01-fundamentals/basics.en.md) (an acknowledgement of a write can be lost) and [module 04](../04-failure-detection/basics.en.md) (a leader failure is noticed late and with errors).
+
+By the end of the module the reader can:
+
+- compare synchronous, semi-synchronous and asynchronous replication by data loss and latency;
+- explain stale reads from a copy and a way to avoid them;
+- derive the quorum condition `W + R > N` and count how many failures it survives;
+- choose a mode for data loss requirements.
 
 ## Primary-backup (a leader and followers)
 
@@ -147,6 +158,127 @@ With `N=5, W=R=3` and two unavailable replicas each time (different ones) a read
 - Synchronous replication does not lose data but is slower; asynchronous is faster but may lose.
 - Quorums: `W + R > N` guarantees the write and read sets intersect.
 - A majority `W = R = ⌊N/2⌋ + 1` survives the failure of a minority.
+
+## An analogy: a journal copied into several notebooks
+
+A secretary writes orders into a main notebook and copies them into two spare ones. They can tell the client "accepted" right after writing into the main one (fast but if the main one is stolen the last entries vanish), after the first spare (almost safe) or after both (safe but the client waits for the slowest copier). And someone reading a spare notebook may not see what the secretary has just written into the main one.
+
+```mermaid
+flowchart LR
+    C[client] -->|write| P[primary]
+    P -->|replicate| B1[backup 1]
+    P -->|replicate| B2[backup 2]
+    P -.->|ack after: 0 = async, 1 = semi, 2 = sync| C
+    R[reader] -->|may be stale| B2
+```
+
+## A scenario: a leader failure under three acknowledgement modes
+
+`Cluster` contains the leader `P` and two followers; a write is added to the leader's log and delivery to followers is queued. The mode determines how many deliveries the client waits for before the answer "ok": `sync` — two, `semi` — one, `async` — none. Background replication is slower than writing: one delivery manages to happen per write. Then the leader "dies", the follower with the longest log becomes the new leader and it is counted which acknowledged writes disappeared. The script `pb.py` uses only the standard library (Python 3.13):
+
+```python
+class Node:
+    def __init__(self, name):
+        self.name, self.log = name, []
+
+class Cluster:
+    """A primary and two backups. mode: 'sync' (all backups), 'semi' (one backup), 'async' (none)."""
+    def __init__(self, mode):
+        self.mode = mode
+        self.primary, self.backups = Node("P"), [Node("B1"), Node("B2")]
+        self.pending = []                            # (backup, value) deliveries still in flight
+        self.acked = []                              # writes the client was told are done
+
+    def write(self, value, background=True):
+        self.primary.log.append(value)
+        mine = [(b, value) for b in self.backups]
+        self.pending += mine
+        need = {"sync": 2, "semi": 1, "async": 0}[self.mode]
+        for item in mine[:need]:                     # the client waits only for this many deliveries
+            self.pending.remove(item)
+            item[0].log.append(value)
+        self.acked.append(value)                     # now the client gets "ok"
+        if background:
+            self.background()
+
+    def background(self):
+        """Replication in the background is slower than the writes: one delivery per write."""
+        if self.pending:
+            b, v = self.pending.pop(0)
+            b.log.append(v)
+
+    def crash_primary(self):
+        """The primary dies; the backup with the longest log becomes the new primary."""
+        self.pending.clear()                         # in-flight messages from the dead primary are lost
+        return max(self.backups, key=lambda b: len(b.log))
+
+for mode in ("async", "semi", "sync"):
+    c = Cluster(mode)
+    for i in range(1, 6):
+        c.write(f"order-{i}")
+    new_primary = c.crash_primary()
+    lost = [w for w in c.acked if w not in new_primary.log]
+    print(f"{mode:5}: acknowledged {len(c.acked)}, new primary {new_primary.name} has {len(new_primary.log)}, lost {lost}")
+
+# reads from a lagging backup: read-your-writes
+c = Cluster("async")
+c.write("cart: book", background=False)
+stale = c.backups[0].log[-1:] or ["(nothing yet)"]
+print("read from backup right after the write:", stale)
+c.background()
+print("read from backup after replication:", c.backups[0].log[-1:])
+```
+
+```text
+async: acknowledged 5, new primary B1 has 3, lost ['order-4', 'order-5']
+semi : acknowledged 5, new primary B1 has 5, lost []
+sync : acknowledged 5, new primary B1 has 5, lost []
+read from backup right after the write: ['(nothing yet)']
+read from backup after replication: ['cart: book']
+```
+
+### Walkthrough
+
+- `async`: the client was told "accepted" five times but the new leader knows only three writes: `order-4` and `order-5` are lost although they were acknowledged. This is the price of speed: the answer was given before the write was copied even once. For an order log such a loss is unacceptable, for a news feed — acceptable.
+- `semi`: waiting for one follower is enough and there are no losses with a single failure: some follower has all the acknowledged writes and it will be chosen as the new leader (provided that the fullest log is chosen). `sync` loses nothing but a write waits for the slowest follower and the unavailability of one of them stops writing entirely. So in practice a semi-synchronous mode is often taken.
+- The last lines are a read from a follower. Right after the write the follower is still empty (`(nothing yet)`) and after replication it sees the write. A user who has just put an item into the cart and immediately reloaded the page may "lose" it if the read went to a lagging copy. This is a violation of "read-your-writes"; it is treated by reading from the leader for recent writes or by binding the client to a version mark.
+- Quorums (the section below) do without a leader: with `N` replicas a write goes to `W` and a read to `R` and with `W + R > N` any two sets intersect so a read sees the last write. The larger `W`, the fewer failures a write survives (`N − W`), the larger `R` — the fewer a read survives.
+
+## When to use what
+
+| Mode | Loss on leader failure | Write latency | When |
+|---|---|---|---|
+| asynchronous | possible | minimal | feeds, metrics, replicas for analytics |
+| semi-synchronous | none with a single failure | medium | the main option for orders |
+| synchronous | none | maximal, depends on the slowest | strict requirements, close replicas |
+| a quorum `W+R>N` | none with the right `W`, `R` | depends on `W` | no single leader, many regions |
+| a single copy | complete on failure | minimal | a cache, data can be restored |
+
+Comparison: in relational databases these modes are enabled by a setting (for example synchronous replication in PostgreSQL: [replication in "Database internals"](../../../databases-internals/modules/11-replication/basics.en.md)) and leaderless stores like Dynamo use quorums ([module 13](../13-dynamo-and-leaderless/basics.en.md)). The choice is determined by the price of losing the last second of data.
+
+## Try it yourself
+
+1. Make three writes in `async` mode without background delivery (`background=False`) and call `crash_primary()`. What does the new leader get?
+2. Make eight writes in `async` mode with background delivery. How many writes are lost?
+3. How many deliveries does the client wait for in the modes `sync`, `semi`, `async`?
+
+<details>
+<summary>Answers</summary>
+
+1. An empty log `[]`: no write was copied. Speed without replication is a single copy.
+2. Four: the follower received four writes out of eight. The lag grows while background replication is slower than writing.
+3. Two, one and zero: exactly the number of awaited deliveries determines both reliability and write latency.
+
+</details>
+
+## Summary
+
+- Replication gives availability and read scale at the price of copy consistency.
+- The asynchronous mode can lose acknowledged writes; the synchronous one does not but is slower.
+- A read from a lagging copy may not see one's own write.
+- A quorum `W + R > N` guarantees the intersection of a write and a read; a majority survives the failure of a minority.
+
+**Next:** copies can diverge and the "latest value" depends on whom you ask. What guarantees can be given to a reader at all and what they cost is in the module [Consistency models](../06-consistency-models/basics.en.md).
 
 ## Related materials
 
