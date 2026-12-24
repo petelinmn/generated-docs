@@ -8,8 +8,8 @@ slug: 13-patterns-and-language-idioms
 part: 3
 tags: [design-patterns,idioms,first-class-functions,closure,decorator,iterator,generator,pattern-matching,strategy]
 versions: "C# 15 (.NET 11); Python 3.12+ (checked on 3.15)"
-status: verified
-updated: 2026-12-02
+status: draft
+updated: 2026-12-24
 ---
 
 # Паттерны и идиомы языков: основы
@@ -17,6 +17,17 @@ updated: 2026-12-02
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+## О чём этот модуль
+
+Паттерны из книги Gang of Four (GoF) появились для языков без функций первого класса, поэтому описывают всё через классы и интерфейсы. В современных языках многие из них сводятся к функции, замыканию или генератору. Модуль показывает, как выглядят стратегия, декоратор, итератор и команда в идиоматичной форме, и когда класс всё же нужен; сквозной сценарий на скидках и повторных запросах сравнивает классическую и функциональную записи. Опирается на паттерны из модулей [04](../04-structural-patterns/basics.ru.md), [05](../05-behavioral-patterns-1/basics.ru.md) и [06](../06-behavioral-patterns-2/basics.ru.md): здесь те же идеи записываются короче.
+
+К концу модуля читатель умеет:
+
+- заменить класс-стратегию функцией или словарём функций;
+- написать декоратор с параметрами и сохранить имя функции;
+- заменить класс-итератор генератором;
+- назвать случаи, когда класс остаётся лучше функции.
 
 ## Как проверялся код
 
@@ -198,6 +209,138 @@ got 2
 - ❌ Забыть `functools.wraps` в декораторе → ✅ использовать его, чтобы сохранить имя и документацию.
 - ❌ Ждать, что генератор выполнится при создании → ✅ помнить о ленивости.
 - ❌ Переиспользовать исчерпанный генератор → ✅ создавать новый.
+
+## Аналогия: рецепт и рецепт-карточка
+
+Идею «как приготовить суп» можно записать двадцатью страницами с главами и приложениями, а можно одной карточкой. Суть та же, а форма зависит от того, что у повара под рукой. Паттерн — это суть; класс — лишь одна из форм записи.
+
+```mermaid
+flowchart LR
+    P[pattern idea] --> C[class form: interface + classes]
+    P --> F[function form: lambda, closure, generator]
+    C --> U1[state or several methods]
+    F --> U2[one stateless action]
+```
+
+## Сценарий: скидки, повторы и обратный отсчёт
+
+`Discount` и `TenPercent` — классическая стратегия, рядом `lambda` и словарь `RULES` — то же самое функциями. `counted` и `retry` — декораторы: первый считает вызовы, второй повторяет при `ConnectionError`. `CountDown` и `countdown` — итератор классом и генератором. `make_command` возвращает команду как замыкание. Скрипт `idioms.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import functools
+from abc import ABC, abstractmethod
+
+# Strategy: classic class vs a function.
+class Discount(ABC):
+    @abstractmethod
+    def apply(self, price): ...
+class TenPercent(Discount):
+    def apply(self, price): return price * 0.9
+def checkout(price, discount): return discount(price)
+print("class:", checkout(100, TenPercent().apply))
+print("lambda:", checkout(100, lambda p: p - 5))
+RULES = {"ten": lambda p: p * 0.9, "flat": lambda p: p - 5}
+print("by name:", checkout(100, RULES["flat"]))
+
+# Decorator: a higher-order function with a closure.
+def counted(fn):
+    @functools.wraps(fn)
+    def wrapper(*a, **k):
+        wrapper.calls += 1
+        return fn(*a, **k)
+    wrapper.calls = 0
+    return wrapper
+def retry(times):
+    def deco(fn):
+        @functools.wraps(fn)
+        def wrapper(*a, **k):
+            for i in range(times):
+                try: return fn(*a, **k)
+                except ConnectionError:
+                    if i == times - 1: raise
+        return wrapper
+    return deco
+state = {"n": 0}
+@retry(3)
+@counted
+def fetch():
+    state["n"] += 1
+    if state["n"] < 3: raise ConnectionError
+    return "ok"
+print("retry:", fetch(), "| name kept:", fetch.__name__)
+
+# Iterator: a generator instead of a class with __next__.
+class CountDown:
+    def __init__(self, n): self.n = n
+    def __iter__(self): return self
+    def __next__(self):
+        if self.n == 0: raise StopIteration
+        self.n -= 1; return self.n + 1
+def countdown(n):
+    while n:
+        yield n; n -= 1
+print("class vs generator:", list(CountDown(3)), list(countdown(3)))
+g = (x * x for x in range(10**9))                  # lazy: no billion-item list
+print("lazy first three:", [next(g) for _ in range(3)])
+
+# Command as a closure.
+log = []
+def make_command(msg): return lambda: log.append(msg)
+for c in (make_command("a"), make_command("b")): c()
+print("closures:", log)
+```
+
+```text
+class: 90.0
+lambda: 95
+by name: 95
+retry: ok | name kept: fetch
+class vs generator: [3, 2, 1] [3, 2, 1]
+lazy first three: [0, 1, 4]
+closures: ['a', 'b']
+```
+
+### Разбор
+
+- Стратегия: три записи дают тот же вид результата — `checkout` принимает любой вызываемый объект. Класс `TenPercent` понадобился бы, если бы у скидки были состояние или несколько связанных методов; для одной формулы он — лишний шаблонный код. Результат `90.0` у класса и `95` у функции отличается только формулой.
+- Декоратор: `@retry(3)` над `@counted` повторяет вызов, пока не получится (`retry: ok`, две попытки провалились на `ConnectionError`). Благодаря `functools.wraps` имя функции сохранилось (`name kept: fetch`), иначе в журналах и отладчике появилось бы безликое `wrapper`.
+- Итератор: класс и генератор дают одинаковый результат `[3, 2, 1]`, но генератор короче и хранит состояние сам. Генераторное выражение `x * x for x in range(10**9)` не создаёт миллиард элементов — три значения получены лениво (`[0, 1, 4]`). Команда как замыкание: `make_command("a")` запоминает аргумент, поэтому `log` содержит `['a', 'b']`.
+
+## Когда что использовать
+
+| Паттерн | Форма-функция | Когда нужен класс |
+|---|---|---|
+| стратегия | функция, лямбда, словарь | у алгоритма состояние или несколько методов |
+| команда | замыкание | нужна отмена (`undo`) и история |
+| декоратор | функция высшего порядка | нужно хранить состояние между вызовами |
+| итератор | генератор | сложное поведение, несколько методов обхода |
+| посетитель | сопоставление с образцом | набор операций открыт для расширения третьими сторонами |
+
+Сравнение: в Java до появления лямбд и в C# до делегатов классы были единственным способом; в Python, JavaScript и современном C# достаточно функций. Не нужно механически превращать каждый паттерн в функцию: если у объекта есть состояние и несколько операций, класс остаётся ясным. См. также [функции высшего порядка в Python](../../../python/modules/08-comprehensions-and-functional/basics.ru.md).
+
+## Попробуйте сами
+
+1. Уберите `@functools.wraps` у декоратора. Что станет с `fetch.__name__`?
+2. Постройте `fs = [lambda: i for i in range(3)]` и вызовите каждую. Что получите?
+3. Когда `TenPercent` лучше лямбды?
+
+<details>
+<summary>Ответы</summary>
+
+1. Имя заменится на имя внутренней функции (`w` или `wrapper`), строка документации потеряется; отладка и журналы станут менее понятными.
+2. `[2, 2, 2]`: замыкание хранит переменную, а не её значение на момент создания, и все лямбды видят последнее `i`. Исправление — `lambda i=i: i` или `functools.partial`.
+3. Когда у скидки есть состояние (например, лимит применений), несколько связанных методов или нужно проверять тип через `isinstance`; лямбда выражает только одно вычисление.
+
+</details>
+
+## Итоги
+
+- Паттерн — идея, а класс — одна из форм; в языках с функциями первого класса формы короче.
+- Стратегия и команда сводятся к функции или замыканию, декоратор — к функции высшего порядка, итератор — к генератору.
+- Замыкания хранят переменные, а не значения: помните о позднем связывании.
+- Класс нужен, когда есть состояние или несколько связанных операций.
+
+**Дальше:** приёмы внутри программы описаны; как проектировать веб-интерфейс программы по правилам REST — в модуле [«REST-архитектура»](../15-rest-architecture/basics.ru.md), а о том, как писать код, который легко проверять, — в модуле [«Проектирование для тестируемости»](../14-designing-for-testability/basics.ru.md).
 
 ## Связанные материалы
 
