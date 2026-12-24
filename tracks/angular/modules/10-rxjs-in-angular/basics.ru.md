@@ -9,7 +9,7 @@ part: 2
 tags: [angular, rxjs, signals, interop]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 10 · RxJS в Angular: базовая теория
@@ -18,7 +18,25 @@ updated: 2026-12-08
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
-Показываем поток и вовремя отписываемся.
+## О чём этот модуль
+
+В [модуле 08](../08-http/basics.ru.md) запросы возвращали потоки, а в [модуле 03](../03-signals/basics.ru.md) состояние жило в сигналах. Здесь они соединяются: потоки показывают в шаблоне и закрывают подписки вовремя. К концу модуля читатель умеет:
+
+- превращать поток в сигнал через `toSignal` и сигнал в поток через `toObservable`;
+- выводить поток в шаблоне через `async` и знать, почему `as` экономит подписки;
+- закрывать подписки через `takeUntilDestroyed`.
+
+## Модель: переходник между двумя розетками
+
+Сигнал и Observable — два вида «розеток»: у сигнала всегда есть текущее значение, и он удобен шаблону, а Observable — поток значений во времени с операторами `debounceTime`, `switchMap` и другими ([RxJS](../../../rxjs/overview.ru.md)). **Мост** (interop) — переходник между ними: `toSignal` подписывается на поток и хранит последнее значение, `toObservable` посылает изменения сигнала в поток. Подписка закрывается вместе с компонентом: мост берёт `DestroyRef` — «ручку» уничтожения компонента.
+
+```mermaid
+flowchart LR
+  Q["query (signal)"] -->|toObservable| O["debounce, switchMap"]
+  O -->|toSignal| R["results (signal)"]
+  R --> T["template"]
+  D["component destroyed"] -.->|"unsubscribe"| O
+```
 
 ## toSignal
 
@@ -190,6 +208,118 @@ try {
 ```text
 NG0203
 ```
+
+## Сценарий: поиск товаров по мере ввода
+
+Строка поиска хранится в сигнале. Мост `toObservable` превращает его в поток, где работают `debounceTime`, `distinctUntilChanged` и `switchMap` (см. [RxJS](../../../rxjs/modules/06-higher-order-mapping/basics.ru.md)), а `toSignal` возвращает результат в сигнал для шаблона. Сервер заменён функцией с задержкой 30 мс.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged, map, Observable, switchMap, timer } from 'rxjs';
+import { render, html } from './harness';
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const searches: string[] = [];
+
+// A fake server: answers 30 ms after the request
+const searchApi = (query: string): Observable<string[]> => {
+  searches.push(query);
+  return timer(30).pipe(map(() => ['Green tea', 'Black tea', 'Jam'].filter((p) => p.toLowerCase().includes(query))));
+};
+
+@Component({
+  selector: 'app-search',
+  template: `
+    <input (input)="query.set($any($event.target).value)" />
+    <p>{{ results().length }} found: {{ results().join(', ') }}</p>
+  `,
+})
+class Search {
+  protected readonly query = signal('');
+  // signal -> stream -> operators -> signal
+  protected readonly results = toSignal(
+    toObservable(this.query).pipe(
+      debounceTime(50),
+      distinctUntilChanged(),
+      switchMap((q) => (q.length < 2 ? [[]] : searchApi(q))),
+    ),
+    { initialValue: [] as string[] },
+  );
+}
+
+const fixture = await render(Search);
+const input = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+const type = (value: string) => {
+  input.value = value;
+  input.dispatchEvent(new Event('input'));
+};
+
+for (const text of ['t', 'te', 'tea']) {   // fast typing: 10 ms between keys
+  type(text);
+  await sleep(10);
+}
+await sleep(200);                           // the debounce and the answer
+await fixture.whenStable();
+console.log('searches sent:', JSON.stringify(searches));
+console.log(html(fixture).match(/<p>.*<\/p>/)![0]);
+
+fixture.destroy();                          // toSignal unsubscribes with the component
+type('jam');
+await sleep(120);
+console.log('searches after destroy:', JSON.stringify(searches));
+
+```
+
+```text
+searches sent: ["tea"]
+<p>2 found: Green tea, Black tea</p>
+searches after destroy: ["tea"]
+```
+
+### Разбор
+
+- Три нажатия подряд (`t`, `te`, `tea`) с паузами по 10 мс превратились в один запрос `["tea"]`: `debounceTime(50)` ждёт паузы, и промежуточные значения не доходят до сервера.
+- Запрос по `t` не отправлялся и из-за условия `q.length < 2`: короткая строка даёт пустой результат без сервера.
+- `toSignal` положил ответ в `results`, и шаблон вывел `2 found: Green tea, Black tea`.
+- После `fixture.destroy()` подписка закрыта: ввод `jam` не вызвал запроса, а список `searches` остался прежним. Отписывать вручную не пришлось.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| вывести поток в шаблоне | `toSignal` или `async` | ручной `subscribe` с полем |
+| поиск по мере ввода, повторные попытки, объединение потоков | поток с операторами внутри моста | цикл на таймерах |
+| подписка в сервисе или компоненте на события | `takeUntilDestroyed` | список подписок и `ngOnDestroy` |
+| простая производная от сигнала | `computed` ([модуль 03](../03-signals/basics.ru.md)) | мост туда и обратно |
+| одноразовый запрос и ответ | `httpResource` или `HttpClient` с `toSignal` | поток с операторами |
+
+Сравнение с аналогами: Мост нужен только там, где поток действительно необходим: для времени (debounce), отмены (`switchMap`) и объединения. Везде, где достаточно значения, сигнал проще. В [React](../../../react/modules/06-effects/basics.ru.md) отписку возвращают из эффекта, в Angular она привязана к `DestroyRef`. Подробности о операторах — в [RxJS](../../../rxjs/modules/12-patterns-and-pitfalls/basics.ru.md).
+
+## Попробуйте сами
+
+1. Что выведет сценарий, если убрать `debounceTime(50)`?
+2. Почему каждый `| async` в шаблоне — отдельная подписка?
+3. Что случится, если вызвать `takeUntilDestroyed()` без аргумента в обычном методе?
+
+<details>
+<summary>Ответы</summary>
+
+1. Запросов может стать больше: к `tea` добавятся запросы по промежуточным значениям длиной от двух символов (например `te`), а `switchMap` отменит предыдущий запрос, когда придёт следующий. Обращений к серверу станет больше, чем нужно.
+2. `async` подписывается на Observable сам; два `async` — две подписки и два запроса, если поток холодный (см. «`async` в шаблоне»). Результат сохраняют через `as`.
+3. Ошибка `NG0203`: вне контекста внедрения нет `DestroyRef`; нужно передать его явно (разделы «`takeUntilDestroyed`» и «Вне контекста внедрения»).
+
+</details>
+
+## Итоги
+
+- `toSignal` превращает поток в сигнал; нужны `initialValue` или `requireSync`, иначе до первого значения будет `undefined`.
+- `toObservable` отправляет изменения сигнала в поток; значения проходят через проверку изменений, а не синхронно.
+- Каждый `async` — отдельная подписка; результат сохраняют через `as`.
+- `takeUntilDestroyed()` закрывает подписку с компонентом; вне контекста внедрения нужен `DestroyRef`.
+- Поток берут, когда нужны время, отмена или объединение; в остальном хватает сигналов.
+
+**Дальше:** значения собраны, и приложение растёт: как хранить общее состояние, чтобы оно не расползалось по компонентам, — в [модуле 11](../11-state-management/basics.ru.md).
 
 ## Связанные материалы
 
