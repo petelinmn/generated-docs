@@ -120,11 +120,11 @@ A home directory in WSL is a workshop: it holds tools and working materials, and
 
 ```mermaid
 flowchart LR
-    W[Windows] --> WSL[WSL 2: Linux kernel]
-    WSL --> U[Ubuntu distribution]
-    U --> H[Home directory ~: ordinary exercises]
-    U --> D[Docker]
-    D --> C[Disposable container: risky experiments]
+    W["Windows"] --> WSL["WSL 2: Linux kernel"]
+    WSL --> U["Ubuntu distribution"]
+    U --> H["Home directory ~: ordinary exercises"]
+    U --> D["Docker"]
+    D --> C["Disposable container: risky experiments"]
 ```
 
 Three concepts that are confused from day one. A **terminal** is a window that shows text and passes key presses. A **shell** (bash) is a program inside the window that parses typed lines and runs commands. The **kernel** is the part of the system that manages processes, memory, devices and file systems. A distribution is a kernel plus a set of utilities and a package manager. So `uname` (about the kernel) and `/etc/os-release` (about the distribution) answer different questions.
