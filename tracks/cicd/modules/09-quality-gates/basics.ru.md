@@ -9,7 +9,7 @@ part: 2
 tags: [ci,quality-gates,linting,code-coverage,sast,codeql,dependabot,dependency-scanning]
 versions: "GitHub Actions, ruff 0.17.6, pytest-cov 7.1, codeql-action@v4, dependency-review-action@v5, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Quality gates: базовая теория
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 Опирается на [04 · Сборка и тесты в CI](../04-build-and-test/basics.ru.md). Workflow проверены actionlint 1.7.12 и запущены локально через act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). В выводе — строки лога act (`[Workflow/job] | …`): на GitHub лог оформлен иначе, но шаги выполняются те же. Длинные пути сокращены до `…`. Пример — проект `shop` из модуля 04 с намеренными проблемами.
+
+## О чём этот модуль
+
+Зелёный конвейер должен значить больше, чем «код запускается»: стиль, очевидные ошибки и покрытие тестами проверяют автоматически и без споров на ревью. Такая проверка, блокирующая слияние, называется контролем качества (quality gate). Модуль объясняет линтер и форматтер, порог покрытия, порядок проверок в PR и обязательные проверки защищённой ветки; сквозной сценарий реализует маленькие версии этих проверок на Python. Опирается на [модуль 04](../04-build-and-test/basics.ru.md) (задание с тестами) и [модуль 02](../02-git-workflows/basics.ru.md) (защищённая ветка и обязательные проверки).
+
+К концу модуля читатель умеет:
+
+- различать линтер и форматтер;
+- задать порог покрытия и «храповик» (ratchet), не дающий качеству падать;
+- расположить проверки от дешёвых к дорогим;
+- сделать проверку обязательной для слияния.
 
 ## Что такое quality gate
 
@@ -169,6 +180,119 @@ $ act push -W .github/workflows/gates.yml        # run 3
 - ❌ Порог покрытия 100% → ✅ чуть ниже текущего уровня, повышать постепенно.
 - ❌ `ruff format` в CI (меняет файлы и «проходит») → ✅ `ruff format --check`.
 - ❌ Всё в одном job → ✅ отдельные `lint` и `test`: видно, что именно упало.
+
+## Аналогия: контроль на входе в цех
+
+Контролёр на входе проверяет пропуск (быстро), спецодежду (быстро), и только потом отправляет на медосмотр (долго). Если нет пропуска, медосмотр не нужен. Порог — «не меньше 80% инструкций прочитано»; храповик — «не меньше, чем было вчера», чтобы уровень только рос.
+
+```mermaid
+flowchart LR
+  P[PR] --> F[format check: seconds]
+  F --> L[lint: seconds]
+  L --> U[unit tests: minutes]
+  U --> I[integration: long]
+  I --> M[merge allowed]
+```
+
+## Сценарий: три проверки и порядок
+
+`lint_unused_imports` разбирает код через `ast` и находит неиспользуемые импорты — это работа линтера. `format_long_lines` проверяет длину строк — упрощённый форматтер. `coverage_gate` применяет порог и храповик. `pipeline_minutes` сравнивает время до обнаружения ошибки при разном порядке проверок. Скрипт `gates.py` использует только стандартную библиотеку (Python 3.13); реальные проверки выполняют `ruff` и `coverage.py`:
+
+```python
+import ast
+
+SOURCE = (
+    "import os\n"
+    "import sys\n"
+    "\n"
+    "def total(items):\n"
+    "    return sum(items)  # " + "x" * 80 + "\n"
+)
+
+def lint_unused_imports(src):
+    tree = ast.parse(src)
+    imported = {a.asname or a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    return sorted(imported - used)
+
+def format_long_lines(src, limit=88):
+    return [i for i, line in enumerate(src.splitlines(), 1) if len(line) > limit]
+
+def coverage_gate(percent, threshold, baseline=None):
+    if percent < threshold:
+        return f"FAIL: {percent}% < threshold {threshold}%"
+    if baseline is not None and percent < baseline:
+        return f"FAIL: {percent}% fell below the baseline {baseline}% (ratchet)"
+    return "ok"
+
+print("unused imports:", lint_unused_imports(SOURCE))
+print("long lines:", format_long_lines(SOURCE))
+print("coverage 79 / threshold 80:", coverage_gate(79, 80))
+print("coverage 85 / baseline 90 :", coverage_gate(85, 80, baseline=90))
+print("coverage 91 / baseline 90 :", coverage_gate(91, 80, baseline=90))
+
+# Ordering: cheap checks first give feedback sooner and waste fewer minutes.
+def pipeline_minutes(gates, failing):
+    spent = 0
+    for name, minutes in gates:
+        spent += minutes
+        if name == failing:
+            return spent
+    return spent
+slow_first = [("integration", 12), ("tests", 4), ("lint", 1)]
+fast_first = [("lint", 1), ("tests", 4), ("integration", 12)]
+print("lint fails, slow first:", pipeline_minutes(slow_first, "lint"), "min | fast first:", pipeline_minutes(fast_first, "lint"), "min")
+```
+
+```text
+unused imports: ['os', 'sys']
+long lines: [5]
+coverage 79 / threshold 80: FAIL: 79% < threshold 80%
+coverage 85 / baseline 90 : FAIL: 85% fell below the baseline 90% (ratchet)
+coverage 91 / baseline 90 : ok
+lint fails, slow first: 17 min | fast first: 1 min
+```
+
+### Разбор
+
+- Линтер нашёл `os` и `sys`: они импортированы, но не используются. Линтер ищет вероятные ошибки и плохие практики, а форматтер лишь приводит вид к единому: найденная пятая строка длиннее 88 символов.
+- Покрытие: 79% при пороге 80% — отказ. Второй случай интереснее: 85% выше порога 80%, но ниже достигнутых 90% — храповик отклоняет изменение, потому что покрытие упало. Так порог со временем растёт сам, а не остаётся на уровне, выбранном при внедрении.
+- Порядок: если упала проверка `lint`, при порядке «дорогие первыми» до ответа проходит 17 минут (12 + 4 + 1), а при «дешёвые первыми» — одна. Быстрая обратная связь экономит и время разработчика, и ресурсы раннеров.
+
+## Когда что использовать
+
+| Проверка | Подходит | Не подходит, лучше |
+|---|---|---|
+| форматтер в CI (`--check`) | единый стиль без споров | форматирует локально: достаточно хука перед коммитом |
+| линтер | типичные ошибки, неиспользуемые имена | решения о дизайне: ревью людей |
+| порог покрытия | защита от падения тестов | цель «100%»: стимулирует пустые тесты |
+| храповик покрытия | постепенный рост в старом проекте | новый проект с высоким порогом сразу |
+
+Сравнение: покрытие измеряет, какие строки выполнены, а не проверены, поэтому оно дополняет, но не заменяет хорошие тесты; для оценки качества тестов используют мутационное тестирование. Наборы проверок безопасности — в [безопасности конвейера](../14-pipeline-security/basics.ru.md).
+
+## Попробуйте сами
+
+1. Измените порог в `coverage_gate(79, 70)`. Что вернётся?
+2. Уберите импорт `sys` из `SOURCE`. Что найдёт линтер?
+3. Почему «100% покрытия» плохая цель?
+
+<details>
+<summary>Ответы</summary>
+
+1. `ok`: 79% не ниже порога 70%, а храповик не задан.
+2. Только `['os']`.
+3. Покрытие можно набрать тестами без проверок (`assert`): строки выполнены, но ошибки не ловятся. Метрика, ставшая целью, перестаёт отражать качество.
+
+</details>
+
+## Итоги
+
+- Quality gate — автоматическая проверка, блокирующая слияние.
+- Форматтер приводит вид к единому, линтер ищет вероятные ошибки.
+- Порог покрытия защищает от падения, храповик — от медленного ухудшения.
+- Дешёвые проверки идут первыми, чтобы ошибка находилась быстро.
+
+**Дальше:** изменение принято; как пометить версию и выпустить её с понятным номером — в модуле [«Выпуски и версионирование»](../10-releases-and-versioning/basics.ru.md).
 
 ## Связанные материалы
 

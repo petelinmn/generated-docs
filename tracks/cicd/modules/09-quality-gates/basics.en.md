@@ -9,7 +9,7 @@ part: 2
 tags: [ci,quality-gates,linting,code-coverage,sast,codeql,dependabot,dependency-scanning]
 versions: "GitHub Actions, ruff 0.17.6, pytest-cov 7.1, codeql-action@v4, dependency-review-action@v5, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-24
 ---
 
 # Quality gates: basics
@@ -19,6 +19,17 @@ updated: 2026-12-04
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 Builds on [04 · Build and test in CI](../04-build-and-test/basics.en.md). The workflows were checked with actionlint 1.7.12 and run locally with act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). The output shows act log lines (`[Workflow/job] | …`): on GitHub the log looks different, but the same steps run. Long paths are shortened to `…`. The example is the `shop` project from module 04 with deliberate problems.
+
+## What this module is about
+
+A green pipeline must mean more than "the code runs": style, obvious errors and test coverage are checked automatically and without arguments in review. Such a check that blocks a merge is called a quality gate. The module explains a linter and a formatter, a coverage threshold, the order of checks in a PR and required checks of a protected branch; the through scenario implements small versions of these checks in Python. It builds on [module 04](../04-build-and-test/basics.en.md) (a job with tests) and [module 02](../02-git-workflows/basics.en.md) (a protected branch and required checks).
+
+By the end of the module the reader can:
+
+- tell a linter from a formatter;
+- set a coverage threshold and a "ratchet" that does not let quality fall;
+- arrange checks from cheap to expensive;
+- make a check required for merging.
 
 ## What a quality gate is
 
@@ -169,6 +180,119 @@ $ act push -W .github/workflows/gates.yml        # run 3
 - ❌ A 100% coverage threshold → ✅ slightly below the current level, raised gradually.
 - ❌ `ruff format` in CI (changes files and "passes") → ✅ `ruff format --check`.
 - ❌ Everything in one job → ✅ separate `lint` and `test`: you see exactly what failed.
+
+## An analogy: inspection at the entrance of a workshop
+
+An inspector at the entrance checks a pass (quick), work clothes (quick) and only then sends to a medical exam (long). If there is no pass the exam is not needed. A threshold is "not less than 80% of instructions read"; a ratchet is "not less than yesterday" so that the level only grows.
+
+```mermaid
+flowchart LR
+  P[PR] --> F[format check: seconds]
+  F --> L[lint: seconds]
+  L --> U[unit tests: minutes]
+  U --> I[integration: long]
+  I --> M[merge allowed]
+```
+
+## A scenario: three checks and their order
+
+`lint_unused_imports` parses the code through `ast` and finds unused imports — this is the work of a linter. `format_long_lines` checks line length — a simplified formatter. `coverage_gate` applies a threshold and a ratchet. `pipeline_minutes` compares the time to finding an error with a different order of checks. The script `gates.py` uses only the standard library (Python 3.13); real checks are performed by `ruff` and `coverage.py`:
+
+```python
+import ast
+
+SOURCE = (
+    "import os\n"
+    "import sys\n"
+    "\n"
+    "def total(items):\n"
+    "    return sum(items)  # " + "x" * 80 + "\n"
+)
+
+def lint_unused_imports(src):
+    tree = ast.parse(src)
+    imported = {a.asname or a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    return sorted(imported - used)
+
+def format_long_lines(src, limit=88):
+    return [i for i, line in enumerate(src.splitlines(), 1) if len(line) > limit]
+
+def coverage_gate(percent, threshold, baseline=None):
+    if percent < threshold:
+        return f"FAIL: {percent}% < threshold {threshold}%"
+    if baseline is not None and percent < baseline:
+        return f"FAIL: {percent}% fell below the baseline {baseline}% (ratchet)"
+    return "ok"
+
+print("unused imports:", lint_unused_imports(SOURCE))
+print("long lines:", format_long_lines(SOURCE))
+print("coverage 79 / threshold 80:", coverage_gate(79, 80))
+print("coverage 85 / baseline 90 :", coverage_gate(85, 80, baseline=90))
+print("coverage 91 / baseline 90 :", coverage_gate(91, 80, baseline=90))
+
+# Ordering: cheap checks first give feedback sooner and waste fewer minutes.
+def pipeline_minutes(gates, failing):
+    spent = 0
+    for name, minutes in gates:
+        spent += minutes
+        if name == failing:
+            return spent
+    return spent
+slow_first = [("integration", 12), ("tests", 4), ("lint", 1)]
+fast_first = [("lint", 1), ("tests", 4), ("integration", 12)]
+print("lint fails, slow first:", pipeline_minutes(slow_first, "lint"), "min | fast first:", pipeline_minutes(fast_first, "lint"), "min")
+```
+
+```text
+unused imports: ['os', 'sys']
+long lines: [5]
+coverage 79 / threshold 80: FAIL: 79% < threshold 80%
+coverage 85 / baseline 90 : FAIL: 85% fell below the baseline 90% (ratchet)
+coverage 91 / baseline 90 : ok
+lint fails, slow first: 17 min | fast first: 1 min
+```
+
+### Walkthrough
+
+- The linter found `os` and `sys`: they are imported but not used. A linter looks for probable errors and bad practices while a formatter only brings the look to one form: the found fifth line is longer than 88 characters.
+- Coverage: 79% with a threshold of 80% is a failure. The second case is more interesting: 85% is above the threshold of 80% but below the achieved 90% — the ratchet rejects the change because coverage fell. So the threshold grows with time by itself and does not stay at the level chosen at introduction.
+- Order: if the check `lint` failed then with the order "expensive first" 17 minutes pass before the answer (12 + 4 + 1) and with "cheap first" one. Quick feedback saves both the developer's time and runner resources.
+
+## When to use what
+
+| Check | Suits | Does not suit, better |
+|---|---|---|
+| a formatter in CI (`--check`) | one style without arguments | formats locally: a pre-commit hook suffices |
+| a linter | typical errors, unused names | design decisions: human review |
+| a coverage threshold | protection from falling tests | a "100%" goal: it encourages empty tests |
+| a coverage ratchet | gradual growth in an old project | a new project with a high threshold at once |
+
+Comparison: coverage measures which lines were executed and not checked so it complements but does not replace good tests; mutation testing is used to evaluate the quality of tests. Security check sets are in [pipeline security](../14-pipeline-security/basics.en.md).
+
+## Try it yourself
+
+1. Change the threshold in `coverage_gate(79, 70)`. What is returned?
+2. Remove the import `sys` from `SOURCE`. What will the linter find?
+3. Why is "100% coverage" a bad goal?
+
+<details>
+<summary>Answers</summary>
+
+1. `ok`: 79% is not below the threshold of 70% and the ratchet is not set.
+2. Only `['os']`.
+3. Coverage can be gained with tests without checks (`assert`): lines are executed but errors are not caught. A metric that has become a goal stops reflecting quality.
+
+</details>
+
+## Summary
+
+- A quality gate is an automatic check that blocks a merge.
+- A formatter brings the look to one form and a linter looks for probable errors.
+- A coverage threshold protects from a fall and a ratchet from slow worsening.
+- Cheap checks go first so that an error is found quickly.
+
+**Next:** the change is accepted; how to mark a version and release it with a clear number is in the module [Releases and versioning](../10-releases-and-versioning/basics.en.md).
 
 ## Related materials
 
