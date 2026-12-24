@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-12`. The DaemonSet is shown on a 3-node cluster (1 control plane + 2 workers).
 
+## What this module is about
+
+A [Deployment](../05-deployments/basics.en.md) manages identical interchangeable replicas, and [volumes](../08-storage/basics.en.md) keep data apart from Pods. But a database tells its replicas apart, a log agent is needed on every node, and a report runs once and must finish. The module introduces controllers for such workloads.
+
+By the end of the module the reader can:
+
+- choose between Deployment, StatefulSet, DaemonSet, Job and CronJob by the nature of the workload;
+- create a StatefulSet with stable names and a separate PVC for each replica;
+- run a Job with retries and recognise the cause of a failure;
+- read a CronJob schedule and understand what happens when a run is missed.
+
 ## Why this is needed
 
 In a Deployment all replicas are identical and replaceable. But a database must know which replica is the primary, and a log agent must have exactly one copy per node. You need controllers with different guarantees.
@@ -223,6 +234,136 @@ An invalid schedule is rejected immediately:
 The CronJob "badsched" is invalid: spec.schedule: Invalid value: "every minute": expected exactly 5 fields, found 2: [every minute]
 ```
 
+## A scenario: a data store and a report that fails
+
+The manifest `wl.yaml` defines a StatefulSet `db` of two replicas (each appends its own name to the file `/data/id` on its own volume at startup) and a Job `report` whose command always fails. `backoffLimit: 2` limits the number of retries, `ttlSecondsAfterFinished: 60` removes the finished Job after a minute:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata: {name: db}
+spec:
+  clusterIP: None
+  selector: {app: db}
+  ports: [{port: 80}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: db}
+spec:
+  serviceName: db
+  replicas: 2
+  selector: {matchLabels: {app: db}}
+  template:
+    metadata: {labels: {app: db}}
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "echo $(hostname) >> /data/id; sleep 3600"]
+          volumeMounts: [{name: data, mountPath: /data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 50Mi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: report}
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 60
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: report
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "echo building report; exit 1"]
+```
+
+```text
+$ kubectl -n learn-12 apply -f wl.yaml
+service/db created
+statefulset.apps/db created
+job.batch/report created
+$ kubectl -n learn-12 get pods              # after ~45 s
+NAME           READY   STATUS    RESTARTS   AGE
+db-0           1/1     Running   0          45s
+db-1           1/1     Running   0          39s
+report-5d6nm   0/1     Error     0          34s
+report-5qpkt   0/1     Error     0          13s
+report-mbtb6   0/1     Error     0          45s
+$ kubectl -n learn-12 get pvc
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS
+data-db-0   Bound    pvc-27f728fa-…                             50Mi       RWO            standard
+data-db-1   Bound    pvc-dc3825ac-…                             50Mi       RWO            standard
+$ kubectl -n learn-12 get job report
+NAME     STATUS   COMPLETIONS   DURATION   AGE
+report   Failed   0/1           46s        46s
+$ kubectl -n learn-12 get job report -o jsonpath='{.status.conditions[*].reason}'
+BackoffLimitExceeded BackoffLimitExceeded
+$ kubectl -n learn-12 delete pod db-1
+$ kubectl -n learn-12 get pods -l app=db    # after ~12 s
+NAME   READY   STATUS    RESTARTS   AGE
+db-0   1/1     Running   0          90s
+db-1   1/1     Running   0          13s
+$ kubectl -n learn-12 exec db-1 -- cat /data/id
+db-1
+db-1
+$ kubectl -n learn-12 delete sts db
+$ kubectl -n learn-12 get pvc --no-headers | wc -l
+2
+```
+
+### Walkthrough
+
+- StatefulSet replicas are named `db-0`, `db-1`: the names are ordinal, not random like `report-5d6nm`. They start one by one: `db-1` is 6 seconds younger than `db-0` because it starts after `db-0` is ready.
+- Each replica got its own PVC (`data-db-0`, `data-db-1`) from the `volumeClaimTemplates` template. With a Deployment all replicas would share one PVC.
+- After deleting `db-1` the controller created a Pod with the same name (`db-1`, age 13 seconds) and attached the same PVC: the file `/data/id` contains two lines `db-1`, the old one and the new one. A stable identity together with stable storage is the main difference of a StatefulSet.
+- The Job created three Pods (the first run and two retries per `backoffLimit: 2`), all with the status `Error`; then the Job got the state `Failed` with the reason `BackoffLimitExceeded`. This is a result, not a hang: a Job does not repeat runs forever, unlike a Pod under a Deployment.
+- Pods of failed attempts stay: their logs can be read (`building report`). They are deleted with the Job after `ttlSecondsAfterFinished` or manually.
+- Deleting the StatefulSet did not delete the PVCs (2 remain in the output): data is protected from accidental loss and must be released separately.
+
+## How to choose a controller
+
+The choice starts with the question of whether the application tells its replicas apart. If not, a Deployment fits: a Pod can be deleted and replaced with any other. If a replica must keep its name and data (a database node, a message broker with a log on disk), a StatefulSet with a headless Service is needed, which gives each replica its own DNS record like `db-0.db`. If an application must run on every node rather than in a set number of copies, a DaemonSet is taken: when a node is added, a Pod appears on it by itself.
+
+For tasks that end, the choice is made by frequency. A one-off run is a Job, a periodic one is a CronJob. The main risk of a Job is endless retries: `backoffLimit` and `activeDeadlineSeconds` limit their number and total time. The main risk of a CronJob is overlapping runs if the previous one has not finished and missed runs when the controller is down; the behaviour is set by `concurrencyPolicy` and `startingDeadlineSeconds` ([advanced theory](advanced.en.md)).
+
+A typical beginner mistake is to take a StatefulSet "just in case" because the application needs a disk. A disk is also given by a Deployment with one PVC and one replica. A StatefulSet is justified when there are several replicas and each must have its own volume and name. It is harder to operate: updates go one replica at a time, and removing storage requires separate actions.
+
+## When to use what
+
+| Workload | Controller | Why |
+|---|---|---|
+| a stateless web service | Deployment | replicas are interchangeable |
+| a database, a broker, a cluster with identity | StatefulSet | stable names and own PVC |
+| an agent on every node (logs, metrics, network) | DaemonSet | one Pod per node |
+| a one-off task (migration, report) | Job | finishes and is retried until success |
+| a scheduled task | CronJob | creates Jobs by cron |
+| a complex database with replication and backups | an operator ([module 19](../19-crd-and-operators/basics.en.md)) | a StatefulSet cannot do failover itself |
+
+Comparison: on one server the analogues are a systemd service, a systemd timer and cron ([Linux](../../../linux/overview.en.md)). Kubernetes adds placement on suitable nodes, retries on failures and binding a volume to an identity.
+
+## Try it yourself
+
+1. Scale the StatefulSet `db` to 3 replicas. What will the new Pod be called and which PVC will appear?
+2. Set `backoffLimit: 0`. How many Pods will the Job `report` create?
+3. Delete the StatefulSet and create it again from the same manifest. What will `/data/id` of `db-1` contain?
+
+<details>
+<summary>Answers</summary>
+
+1. The Pod `db-2` and the PVC `data-db-2`: the name is formed from the StatefulSet name and the ordinal number.
+2. One: without retries the very first failure exhausts the limit and the Job gets `Failed`.
+3. The lines accumulate: the PVCs remained after deleting the StatefulSet and the new `db-1` attaches to the same `data-db-1`, so the file gets one more `db-1` line.
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Running a database as a Deployment → ✅ StatefulSet: stable names and a separate PVC per replica.
@@ -230,6 +371,16 @@ The CronJob "badsched" is invalid: spec.schedule: Invalid value: "every minute":
 - ❌ Setting `restartPolicy: Always` in a Job → ✅ only `Never` or `OnFailure`.
 - ❌ Expecting an exact moment and exactly one run from a CronJob → ✅ make tasks idempotent.
 - ❌ Deleting a StatefulSet and expecting the data to go → ✅ PVCs remain (by default).
+
+## Summary
+
+- A StatefulSet gives stable names and a separate PVC to each replica; data survives recreating a Pod and even deleting the StatefulSet.
+- A DaemonSet runs one Pod per node, a Job runs a task until successful completion, a CronJob runs a Job on a schedule.
+- A Job limits retries (`backoffLimit`) and after exhaustion gets `Failed` with the reason `BackoffLimitExceeded`.
+- Finished Jobs and Pods of failed attempts are cleaned up manually or through `ttlSecondsAfterFinished`.
+- For complex databases a StatefulSet is not enough: failover and backups are taken over by operators.
+
+**Next:** applications run, but they must still be installed and versioned as dozens of manifests. [Module 13](../13-helm/basics.en.md) shows Helm.
 
 ## Related materials
 
