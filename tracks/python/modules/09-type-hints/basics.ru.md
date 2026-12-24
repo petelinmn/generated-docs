@@ -351,12 +351,12 @@ x: list[int] = [1, "a"]
 
 ```console
 $ mypy bad.py
-bad.py:12: error: Argument 1 to "set_status" has incompatible type "Literal['done']"; expected "Literal['new', 'paid', 'shipped']"  [arg-type]
-bad.py:13: error: Missing key "customer" for TypedDict "OrderDict"  [typeddict-item]
-bad.py:13: error: Extra key "custmer" for TypedDict "OrderDict"  [typeddict-unknown-key]
-bad.py:16: error: Cannot infer type of lambda  [misc]
-bad.py:16: error: Argument 2 to "apply" has incompatible type "Callable[[Any, Any], Any]"; expected "Callable[[float], float]"  [arg-type]
-bad.py:17: error: List item 1 has incompatible type "str"; expected "int"  [list-item]
+bad.py:16: error: Argument 1 to "set_status" has incompatible type "Literal['done']"; expected "Literal['new', 'paid', 'shipped']"  [arg-type]
+bad.py:17: error: Missing key "customer" for TypedDict "OrderDict"  [typeddict-item]
+bad.py:17: error: Extra key "custmer" for TypedDict "OrderDict"  [typeddict-unknown-key]
+bad.py:24: error: Cannot infer type of lambda  [misc]
+bad.py:24: error: Argument 2 to "apply" has incompatible type "Callable[[Any, Any], Any]"; expected "Callable[[float], float]"  [arg-type]
+bad.py:25: error: List item 1 has incompatible type "str"; expected "int"  [list-item]
 Found 6 errors in 1 file (checked 1 source file)
 ```
 
@@ -399,10 +399,10 @@ reveal_type(untyped(1, 2))
 ```console
 $ mypy d.py
 d.py:4: note: Revealed type is "str"
-d.py:8: note: Revealed type is "list[int]"
-d.py:10: note: Revealed type is "float | None"
-d.py:11: note: Revealed type is "float"
-d.py:18: note: Revealed type is "Any"
+d.py:9: note: Revealed type is "list[int]"
+d.py:11: note: Revealed type is "float | None"
+d.py:12: note: Revealed type is "float"
+d.py:19: note: Revealed type is "Any"
 Success: no issues found in 1 source file
 ```
 
