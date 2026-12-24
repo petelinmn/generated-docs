@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 Все примеры выполнены в kind (Kubernetes 1.37.0), namespace `learn-21`: для каждой типовой поломки создан под с нарочно неверной настройкой.
 
+## О чём этот модуль
+
+Предыдущие модули научили создавать объекты, а на практике большую часть времени уходит на вопрос «почему не работает». Модуль собирает приёмы диагностики из [модуля 16](../16-observability/basics.ru.md) (статус, события, логи) в единый порядок действий и разбирает типичные сбои Pod'ов.
+
+К концу модуля читатель умеет:
+
+- идти от статуса Pod'а к причине по фиксированному порядку проверок;
+- читать состояние контейнера (`state`, `lastState`, `reason`, `exitCode`);
+- различать сбои запуска, сбои работы и сбои сети;
+- находить сразу несколько наложенных ошибок, последовательно устраняя каждую.
+
 ## Зачем это нужно
 
 Большая часть времени с Kubernetes уходит не на написание манифестов, а на вопрос «почему не работает». Ответ почти всегда уже есть в кластере: нужно уметь его найти и прочитать.
@@ -130,6 +141,110 @@ $ kubectl -n learn-21 describe pvc nopv | tail -3
 | `OOMKilled` (`137`) | `limits.memory`, утечки памяти |
 | `0/1 Running` | readiness-проба, `describe` ([продвинутая теория](advanced.ru.md#service-без-endpoints)) |
 
+## Сценарий: все Pod'ы Running, а сервис недоступен
+
+Самый коварный класс сбоев — когда статусы зелёные. Манифест `shop.yaml` создаёт Deployment `shop` (nginx, порт 80), клиентский Pod `client` и Service с двумя ошибками сразу: селектор `app: shopp` (опечатка) и `targetPort: 8080`, хотя nginx слушает 80:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: shop}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: shop}}
+  template:
+    metadata: {labels: {app: shop}}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 80}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shop}
+spec:
+  selector: {app: shopp}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: client}
+spec:
+  containers:
+    - {name: c, image: busybox:1.37, imagePullPolicy: IfNotPresent, command: ["sleep", "3600"]}
+```
+
+```text
+$ kubectl -n learn-21 get pods
+client                  1/1   Running
+shop-849777f49c-tvq8f   1/1   Running
+shop-849777f49c-wsv8b   1/1   Running
+$ kubectl -n learn-21 exec client -- wget -q -T 3 -O- http://shop
+wget: can't connect to remote host (10.96.101.122): Connection refused
+$ kubectl -n learn-21 get endpoints shop
+NAME   ENDPOINTS   AGE
+shop   <none>      14s
+$ kubectl -n learn-21 get svc shop -o jsonpath='{.spec.selector}'
+{"app":"shopp"}
+$ kubectl -n learn-21 patch svc shop --type merge -p '{"spec":{"selector":{"app":"shop"}}}'
+service/shop patched
+$ kubectl -n learn-21 get endpoints shop
+NAME   ENDPOINTS                           AGE
+shop   10.244.0.82:8080,10.244.0.83:8080   17s
+$ kubectl -n learn-21 exec client -- wget -q -T 3 -O- http://shop
+wget: can't connect to remote host (10.96.101.122): Connection refused
+$ kubectl -n learn-21 patch svc shop --type json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":80}]'
+service/shop patched
+$ kubectl -n learn-21 get endpoints shop
+NAME   ENDPOINTS                       AGE
+shop   10.244.0.82:80,10.244.0.83:80   20s
+$ kubectl -n learn-21 exec client -- wget -q -T 3 -O- http://shop
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+```
+
+(команда `get endpoints` в этой версии печатает предупреждение об устаревании `v1 Endpoints` в пользу EndpointSlice; предупреждения из вывода убраны.)
+
+### Разбор
+
+- Статусы Pod'ов не помогли: они `Running` и `1/1`, потому что Pod'ы здоровы. Проблема лежит между клиентом и Pod'ами, поэтому первую проверку делают на самом пути: запрос изнутри кластера (`exec client -- wget`) воспроизводит то, что видит настоящий клиент.
+- `Connection refused` сам по себе не называет причину. Следующий вопрос — есть ли у Service адреса: `ENDPOINTS <none>` означает, что селектор не выбрал ни одного готового Pod'а. Сравнение `{{"app":"shopp"}}` с меткой `app: shop` у Pod'ов показывает опечатку.
+- После исправления селектора адреса появились, но с портом `8080`: Service перенаправляет на порт, который Pod не слушает, поэтому `Connection refused` остался. Теперь причина в `targetPort`, и это видно по самому списку адресов (`10.244.0.82:8080`). Исправив его на 80, получаем страницу nginx.
+- Две независимые ошибки скрывали друг друга: исправление первой не дало результата, и кажется, что оно не помогло. Поэтому после каждой правки проверяют результат заново, а не считают, что причина одна.
+- Короткий порядок для сети: клиент → Service (`get svc`, селектор и порты) → адреса (`get endpoints`) → Pod'ы (метки, готовность, порт, который слушает контейнер).
+
+## Когда что использовать
+
+| Симптом | Куда смотреть | Инструмент |
+|---|---|---|
+| Pod не запускается (`Pending`, `ImagePullBackOff`) | события Pod'а | `describe pod` |
+| Pod перезапускается | код выхода и логи | `describe`, `logs` |
+| Pod `Running`, но не готов (`0/1`) | readiness-проверка | `describe`, события |
+| Pod работает, адрес недоступен | Service, адреса, порты | `get endpoints`, `exec ... wget` |
+| внутри Pod'а нет нужных утилит | временный контейнер | `kubectl debug` ([продвинутая теория](advanced.ru.md#kubectl-debug-заглянуть-внутрь)) |
+| проблема в узле или во всём кластере | узлы и компоненты | `get nodes`, `describe node`, [модуль 02](../02-architecture/basics.ru.md) |
+
+Сравнение: на обычном сервере диагностику ведут снизу вверх (процесс, порт, файрвол, маршрут: `ps`, `ss`, `curl`, [Linux](../../../linux/overview.ru.md)). В Kubernetes та же логика, но поверх неё лежит слой объектов: каждый уровень (Pod, Service, адреса) проверяется отдельной командой, а у каждого объекта есть события и статусы, которых у процесса на сервере нет.
+
+## Попробуйте сами
+
+1. Исправьте только `targetPort`, оставив опечатку в селекторе. Что покажут `get endpoints` и `wget`?
+2. Как проверить, что Service выбрал именно эти Pod'ы, не заходя в манифест?
+3. Какой первый шаг, если Pod в `CrashLoopBackOff`?
+
+<details>
+<summary>Ответы</summary>
+
+1. `ENDPOINTS <none>` и `Connection refused`: без адресов порт не имеет значения.
+2. `kubectl get endpoints shop` показывает адреса выбранных Pod'ов, а `kubectl get pods -o wide` — адреса всех Pod'ов для сравнения.
+3. `kubectl logs <pod>` и `describe pod`: код выхода и последнее состояние ([модуль 16](../16-observability/basics.ru.md)).
+
+</details>
+
 ## Ошибки новичка
 
 - ❌ Смотреть только `logs`, когда контейнер ещё не создан → ✅ `describe` и события.
@@ -137,6 +252,16 @@ $ kubectl -n learn-21 describe pvc nopv | tail -3
 - ❌ Путать `ErrImagePull` и `ImagePullBackOff` → ✅ первая — ошибка, вторая — пауза между попытками.
 - ❌ Считать код `137` всегда OOM → ✅ проверить `lastState.reason`.
 - ❌ Искать причину `Pending` в самом приложении → ✅ планировщик и тома.
+
+## Итоги
+
+- Диагностика идёт по порядку: статус, описание и события, логи, вход внутрь, связанные объекты.
+- Статус Pod'а подсказывает первую проверку: `Pending` — планировщик и ресурсы, `ImagePullBackOff` — образ, `CrashLoopBackOff` — логи, `OOMKilled` — лимит памяти.
+- Зелёные статусы Pod'ов не гарантируют работу сети: проверяют Service, список адресов и порты изнутри кластера.
+- Несколько ошибок могут скрывать друг друга: после каждой правки результат проверяют заново.
+- Состояние контейнера (`reason`, `exitCode`, `lastState`) хранится в самом Pod'е и доступно через `describe` и `-o yaml`.
+
+**Дальше:** базовый курс Kubernetes пройден. Продвинутая теория каждого модуля ([advanced](advanced.ru.md)) разбирает внутренние механизмы, а общая картина наблюдаемости, безопасности и доставки продолжается в соседних треках.
 
 ## Связанные материалы
 

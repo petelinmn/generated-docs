@@ -24,6 +24,17 @@ updated: 2026-11-23
 
 All examples were run in kind (Kubernetes 1.37.0), namespace `learn-21`: for each typical failure a pod with a deliberately wrong setup was created.
 
+## What this module is about
+
+The previous modules taught how to create objects, while in practice most of the time goes on the question "why does it not work". The module gathers the diagnostic techniques of [module 16](../16-observability/basics.en.md) (status, events, logs) into a single order of actions and analyses typical Pod failures.
+
+By the end of the module the reader can:
+
+- go from a Pod's status to the cause by a fixed order of checks;
+- read the container state (`state`, `lastState`, `reason`, `exitCode`);
+- tell startup failures, runtime failures and network failures apart;
+- find several overlapping errors by removing each one in turn.
+
 ## Why it matters
 
 Most of the time with Kubernetes goes not on writing manifests but on the question "why does it not work". The answer is almost always already in the cluster: you need to know how to find and read it.
@@ -130,6 +141,110 @@ The pod waits for a PVC, and the PVC names a StorageClass that does not exist. C
 | `OOMKilled` (`137`) | `limits.memory`, memory leaks |
 | `0/1 Running` | the readiness probe, `describe` ([advanced theory](advanced.en.md#a-service-without-endpoints)) |
 
+## A scenario: all Pods are Running but the service is unreachable
+
+The most treacherous class of failures is when the statuses are green. The manifest `shop.yaml` creates a Deployment `shop` (nginx, port 80), a client Pod `client` and a Service with two errors at once: the selector `app: shopp` (a typo) and `targetPort: 8080`, although nginx listens on 80:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: shop}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: shop}}
+  template:
+    metadata: {labels: {app: shop}}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 80}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shop}
+spec:
+  selector: {app: shopp}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: client}
+spec:
+  containers:
+    - {name: c, image: busybox:1.37, imagePullPolicy: IfNotPresent, command: ["sleep", "3600"]}
+```
+
+```text
+$ kubectl -n learn-21 get pods
+client                  1/1   Running
+shop-849777f49c-tvq8f   1/1   Running
+shop-849777f49c-wsv8b   1/1   Running
+$ kubectl -n learn-21 exec client -- wget -q -T 3 -O- http://shop
+wget: can't connect to remote host (10.96.101.122): Connection refused
+$ kubectl -n learn-21 get endpoints shop
+NAME   ENDPOINTS   AGE
+shop   <none>      14s
+$ kubectl -n learn-21 get svc shop -o jsonpath='{.spec.selector}'
+{"app":"shopp"}
+$ kubectl -n learn-21 patch svc shop --type merge -p '{"spec":{"selector":{"app":"shop"}}}'
+service/shop patched
+$ kubectl -n learn-21 get endpoints shop
+NAME   ENDPOINTS                           AGE
+shop   10.244.0.82:8080,10.244.0.83:8080   17s
+$ kubectl -n learn-21 exec client -- wget -q -T 3 -O- http://shop
+wget: can't connect to remote host (10.96.101.122): Connection refused
+$ kubectl -n learn-21 patch svc shop --type json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":80}]'
+service/shop patched
+$ kubectl -n learn-21 get endpoints shop
+NAME   ENDPOINTS                       AGE
+shop   10.244.0.82:80,10.244.0.83:80   20s
+$ kubectl -n learn-21 exec client -- wget -q -T 3 -O- http://shop
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+```
+
+(in this version the `get endpoints` command prints a deprecation warning about `v1 Endpoints` in favour of EndpointSlice; the warnings are removed from the output.)
+
+### Walkthrough
+
+- Pod statuses did not help: they are `Running` and `1/1` because the Pods are healthy. The problem lies between the client and the Pods, so the first check is done on the path itself: a request from inside the cluster (`exec client -- wget`) reproduces what a real client sees.
+- `Connection refused` alone does not name the cause. The next question is whether the Service has addresses: `ENDPOINTS <none>` means the selector chose no ready Pod. Comparing `{{"app":"shopp"}}` with the label `app: shop` on the Pods shows the typo.
+- After fixing the selector the addresses appeared, but with port `8080`: the Service redirects to a port the Pod does not listen on, so `Connection refused` remained. Now the cause is in `targetPort`, and it is visible in the address list itself (`10.244.0.82:8080`). After fixing it to 80 we get the nginx page.
+- Two independent errors hid each other: fixing the first gave no result and it seems it did not help. That is why the result is checked again after every edit rather than assuming there is a single cause.
+- A short order for the network: client → Service (`get svc`, selector and ports) → addresses (`get endpoints`) → Pods (labels, readiness, the port the container listens on).
+
+## When to use what
+
+| Symptom | Where to look | Tool |
+|---|---|---|
+| a Pod does not start (`Pending`, `ImagePullBackOff`) | the Pod's events | `describe pod` |
+| a Pod restarts | exit code and logs | `describe`, `logs` |
+| a Pod is `Running` but not ready (`0/1`) | the readiness probe | `describe`, events |
+| a Pod works, the address is unreachable | Service, addresses, ports | `get endpoints`, `exec ... wget` |
+| the Pod has no needed utilities inside | an ephemeral container | `kubectl debug` ([advanced theory](advanced.en.md#kubectl-debug-looking-inside)) |
+| a problem in a node or the whole cluster | nodes and components | `get nodes`, `describe node`, [module 02](../02-architecture/basics.en.md) |
+
+Comparison: on an ordinary server diagnosis goes bottom-up (a process, a port, a firewall, a route: `ps`, `ss`, `curl`, [Linux](../../../linux/overview.en.md)). In Kubernetes the logic is the same but with a layer of objects on top: each level (Pod, Service, addresses) is checked with a separate command, and every object has events and statuses that a process on a server lacks.
+
+## Try it yourself
+
+1. Fix only `targetPort`, leaving the typo in the selector. What will `get endpoints` and `wget` show?
+2. How to check that the Service chose exactly these Pods without opening the manifest?
+3. What is the first step if a Pod is in `CrashLoopBackOff`?
+
+<details>
+<summary>Answers</summary>
+
+1. `ENDPOINTS <none>` and `Connection refused`: without addresses the port does not matter.
+2. `kubectl get endpoints shop` shows the addresses of the chosen Pods, and `kubectl get pods -o wide` the addresses of all Pods for comparison.
+3. `kubectl logs <pod>` and `describe pod`: the exit code and the last state ([module 16](../16-observability/basics.en.md)).
+
+</details>
+
 ## Beginner mistakes
 
 - ❌ Looking only at `logs` when the container has not been created yet → ✅ `describe` and events.
@@ -137,6 +252,16 @@ The pod waits for a PVC, and the PVC names a StorageClass that does not exist. C
 - ❌ Mixing up `ErrImagePull` and `ImagePullBackOff` → ✅ the first is the error, the second is the pause between attempts.
 - ❌ Taking code `137` always for OOM → ✅ check `lastState.reason`.
 - ❌ Looking for the cause of `Pending` in the application itself → ✅ the scheduler and volumes.
+
+## Summary
+
+- Diagnosis goes in order: status, description and events, logs, going inside, related objects.
+- A Pod's status hints at the first check: `Pending` — the scheduler and resources, `ImagePullBackOff` — the image, `CrashLoopBackOff` — the logs, `OOMKilled` — the memory limit.
+- Green Pod statuses do not guarantee a working network: check the Service, the address list and ports from inside the cluster.
+- Several errors can hide each other: after each fix the result is checked again.
+- The container state (`reason`, `exitCode`, `lastState`) is stored in the Pod itself and available through `describe` and `-o yaml`.
+
+**Next:** the basic Kubernetes course is complete. The advanced theory of each module ([advanced](advanced.en.md)) analyses the internal mechanisms, and the overall picture of observability, security and delivery continues in neighbouring tracks.
 
 ## Related materials
 
