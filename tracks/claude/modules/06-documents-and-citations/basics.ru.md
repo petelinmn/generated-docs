@@ -9,7 +9,7 @@ part: 1
 tags: [claude, pdf, vision, images, citations, files-api, document-block, base64]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Работа с документами и цитаты: основы
@@ -19,6 +19,17 @@ updated: 2026-11-24
 **Уровни:** [overview](overview.ru.md) · **1. Основы** · [2. Продвинутый](advanced.ru.md) · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [02 · Messages API](../02-messages-api/overview.ru.md) · **Время:** ~1.5 ч
+
+## О чём этот модуль
+
+Реальные данные редко приходят чистым текстом: договоры, отчёты, скриншоты, счета. Блоки `document` и `image` передают их модели напрямую, а цитаты (citations) позволяют получить ответ, где у каждого факта указано, откуда он взят. Модуль разбирает блок документа и его источники, лимиты PDF, изображения, Files API и цитаты; сквозной сценарий на Python собирает блоки запроса, проверяет правила (документ перед вопросом, цитаты включены у всех документов) и сверяет каждую цитату с исходным текстом. Опирается на [модуль 02](../02-messages-api/basics.ru.md) (`content` как список блоков), [модуль 03](../03-prompt-engineering/basics.ru.md) (документы перед вопросом) и [модуль 05](../05-prompt-caching/basics.ru.md) (большой документ удобно кэшировать).
+
+К концу модуля читатель умеет:
+
+- передать PDF, текст и изображение блоками запроса;
+- включить цитаты и прочитать блоки с `citations`;
+- проверить, что цитата действительно есть в источнике;
+- назвать ограничения: цитировать можно текст, но не изображения.
 
 ## Как проверялся код
 
@@ -144,6 +155,126 @@ According to the document, the grass is green [My Document: 0-20] and the sky is
 - ❌ Включить цитаты только на части документов → ✅ на всех или ни на одном.
 - ❌ Ждать цитаты вместе с `output_config.format` → ✅ несовместимо (400).
 - ❌ Excel или Word в `document` → ✅ конвертировать в текст или PDF.
+
+## Аналогия: реферат со ссылками на страницы
+
+Хороший реферат подкрепляет каждое утверждение ссылкой «стр. 3, строки 5–8». Читатель может открыть оригинал и проверить. Но ссылка тоже может быть выдумана, поэтому добросовестный рецензент открывает первоисточник и сверяет цитату дословно. Скан без текстового слоя нельзя процитировать: ссылаться не на что.
+
+```mermaid
+flowchart LR
+  D[document blocks: citations enabled] --> Q[question text last]
+  Q --> M[model]
+  M --> R[text blocks with citations]
+  R --> V{cited_text == source[start:end]?}
+  V -->|yes| OK[show with marks]
+  V -->|no| X[reject: forged citation]
+```
+
+## Сценарий: блоки запроса и проверка цитат
+
+`text_doc` и `pdf_doc` создают блоки `document` с текстовым и base64-источником, `build_content` ставит документы перед вопросом и требует одинаковых настроек цитирования. `render` склеивает текстовые блоки ответа, добавляет пометки `[название: начало-конец]` и сверяет каждую цитату с исходным текстом по индексам символов. Ответ модели — заготовленный словарь, формат взят из этого модуля. Скрипт `cites.py` использует только стандартную библиотеку (Python 3.13):
+
+```python
+import base64
+
+def text_doc(data, title, citations=True):
+    return {"type": "document", "source": {"type": "text", "media_type": "text/plain", "data": data},
+            "title": title, "citations": {"enabled": citations}}
+
+def pdf_doc(raw: bytes):
+    # standard_b64encode adds no line breaks, as the API expects
+    return {"type": "document", "source": {"type": "base64", "media_type": "application/pdf",
+                                           "data": base64.standard_b64encode(raw).decode()}}
+
+def build_content(docs, question):
+    kinds = {d.get("citations", {}).get("enabled", False) for d in docs}
+    if len(kinds) > 1:
+        raise ValueError("citations must be enabled on all documents or on none")
+    return [*docs, {"type": "text", "text": question}]          # documents BEFORE the question
+
+def render(blocks, docs):
+    """Join text blocks and append [title: start-end]; verify each citation against the source."""
+    out = []
+    for b in blocks:
+        if b["type"] != "text":
+            continue
+        marks = []
+        for c in b.get("citations", []):
+            source = docs[c["document_index"]]["source"]["data"]
+            if source[c["start_char_index"]:c["end_char_index"]] != c["cited_text"]:
+                raise ValueError(f"citation does not match the source: {c['cited_text']!r}")
+            marks.append(f" [{docs[c['document_index']]['title']}: {c['start_char_index']}-{c['end_char_index']}]")
+        out.append(b["text"] + "".join(marks))
+    return "".join(out)
+
+doc = text_doc("The grass is green. The sky is blue.", "My Document")
+content = build_content([doc], "What color is the grass and sky?")
+print("block types:", [b["type"] for b in content])
+reply = [
+    {"type": "text", "text": "According to the document, the grass is green", "citations": [
+        {"type": "char_location", "cited_text": "The grass is green. ", "document_index": 0, "start_char_index": 0, "end_char_index": 20}]},
+    {"type": "text", "text": " and the sky is blue", "citations": [
+        {"type": "char_location", "cited_text": "The sky is blue.", "document_index": 0, "start_char_index": 20, "end_char_index": 36}]},
+    {"type": "text", "text": "."},
+]
+print(render(reply, [doc]))
+forged = [{"type": "text", "text": "The sky is red", "citations": [
+    {"type": "char_location", "cited_text": "The sky is red.", "document_index": 0, "start_char_index": 20, "end_char_index": 36}]}]
+try: render(forged, [doc])
+except ValueError as e: print("rejected:", e)
+try: build_content([doc, text_doc("x", "Other", citations=False)], "q")
+except ValueError as e: print("rejected:", e)
+print("pdf source keys:", sorted(pdf_doc(b"%PDF-1.4 demo")["source"]), "| newline in base64:", "\n" in pdf_doc(b"x" * 200)["source"]["data"])
+```
+
+```text
+block types: ['document', 'text']
+According to the document, the grass is green [My Document: 0-20] and the sky is blue [My Document: 20-36].
+rejected: citation does not match the source: 'The sky is red.'
+rejected: citations must be enabled on all documents or on none
+pdf source keys: ['data', 'media_type', 'type'] | newline in base64: False
+```
+
+### Разбор
+
+- Запрос: блоки идут в порядке `document`, затем `text` — документ перед вопросом. Для PDF источник `base64` содержит `type`, `media_type` и `data`, и строка не содержит переводов строки, как требует API (`newline in base64: False`).
+- Ответ собран из трёх блоков: два с `citations` и один без. Пометки `[My Document: 0-20]` и `[My Document: 20-36]` указывают диапазоны символов (конец не включается), а проверка `source[start:end] == cited_text` подтвердила обе цитаты.
+- Защита: «цитата» `The sky is red.` по тем же индексам не совпала с источником, поэтому `render` отверг её; смешение документов с включёнными и выключенными цитатами тоже отвергнуто. Проверка цитат не заменяет оценки качества, но ловит явную подделку.
+
+## Когда что использовать
+
+| Источник документа | Подходит | Не подходит, лучше |
+|---|---|---|
+| base64 | небольшой файл у клиента, все платформы | большие файлы, которые нужно переиспользовать: Files API |
+| URL | файл доступен по открытому адресу | закрытый или временный файл |
+| Files API | один файл в нескольких запросах | разовый запрос с небольшим файлом |
+| текстовый источник | уже извлечённый текст | сканы: нужна обработка изображений или OCR |
+
+Сравнение: цитаты проверяют происхождение фрагмента, а не истинность вывода из него. Для поиска по большому корпусу вместо передачи всех документов используют извлечение и ранжирование ([RAG в треке «LLM»](../../../llm/modules/07-rag/basics.ru.md)). Если документ часто используется, его кэшируют ([модуль 05](../05-prompt-caching/basics.ru.md)).
+
+## Попробуйте сами
+
+1. Измените в ответе `end_char_index` второй цитаты на 30. Что скажет `render`?
+2. Передайте два документа, у одного из которых `citations: false`. Что произойдёт?
+3. Можно ли процитировать изображение?
+
+<details>
+<summary>Ответы</summary>
+
+1. Ошибку: срез `source[20:30]` не равен `cited_text`, значит, цитата не подтверждена источником.
+2. `ValueError`: цитаты включают у всех документов запроса или ни у одного.
+3. Нет: цитировать можно текст; изображение или скан без текстового слоя цитировать нельзя, для них извлекают текст отдельно.
+
+</details>
+
+## Итоги
+
+- Документы и изображения передают блоками `document` и `image`; документ ставят перед вопросом.
+- Источник — base64, URL или Files API; лимиты PDF относятся ко всему запросу.
+- Цитаты включают на всех документах: ответ приходит блоками с `citations`.
+- Цитату сверяют с источником по индексам; изображения цитировать нельзя.
+
+**Дальше:** модель отвечает по документам; как дать ей возможность вызывать функции и получать внешние данные — в модуле [«Tool use»](../07-tool-use/basics.ru.md).
 
 ## Связанные материалы
 

@@ -9,7 +9,7 @@ part: 1
 tags: [claude, pdf, vision, images, citations, files-api, document-block, base64]
 versions: "Claude 5.5 family; Messages API, anthropic-version 2026-10-21; Python SDK anthropic 2.13.0"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Working with documents and citations: basics
@@ -19,6 +19,17 @@ updated: 2026-11-24
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [02 · Messages API](../02-messages-api/overview.en.md) · **Time:** ~1.5 h
+
+## What this module is about
+
+Real data rarely arrives as clean text: contracts, reports, screenshots, invoices. The blocks `document` and `image` pass them to the model directly and citations allow getting an answer where each fact has an indication of where it was taken from. The module analyzes the document block and its sources, PDF limits, images, the Files API and citations; the through scenario in Python builds request blocks, checks rules (the document before the question, citations enabled on all documents) and checks each citation against the source text. It builds on [module 02](../02-messages-api/basics.en.md) (`content` as a list of blocks), [module 03](../03-prompt-engineering/basics.en.md) (documents before the question) and [module 05](../05-prompt-caching/basics.en.md) (a big document is convenient to cache).
+
+By the end of the module the reader can:
+
+- pass a PDF, text and an image as request blocks;
+- enable citations and read blocks with `citations`;
+- check that a citation is really in the source;
+- name the limitations: text can be cited but images cannot.
 
 ## How the code was checked
 
@@ -144,6 +155,126 @@ According to the document, the grass is green [My Document: 0-20] and the sky is
 - ❌ Enabling citations on only some documents → ✅ on all or none.
 - ❌ Expecting citations together with `output_config.format` → ✅ incompatible (400).
 - ❌ Excel or Word in `document` → ✅ convert to text or PDF.
+
+## An analogy: an essay with page references
+
+A good essay supports each statement with a reference "p. 3, lines 5–8". The reader can open the original and check. But a reference may also be invented so a conscientious reviewer opens the primary source and checks the quotation verbatim. A scan without a text layer cannot be quoted: there is nothing to refer to.
+
+```mermaid
+flowchart LR
+  D[document blocks: citations enabled] --> Q[question text last]
+  Q --> M[model]
+  M --> R[text blocks with citations]
+  R --> V{cited_text == source[start:end]?}
+  V -->|yes| OK[show with marks]
+  V -->|no| X[reject: forged citation]
+```
+
+## A scenario: request blocks and checking citations
+
+`text_doc` and `pdf_doc` create `document` blocks with a text and a base64 source, `build_content` puts documents before the question and demands identical citation settings. `render` joins the text blocks of the answer, adds marks `[title: start-end]` and checks each citation against the source text by character indexes. The model's answer is a prepared dictionary, the format is taken from this module. The script `cites.py` uses only the standard library (Python 3.13):
+
+```python
+import base64
+
+def text_doc(data, title, citations=True):
+    return {"type": "document", "source": {"type": "text", "media_type": "text/plain", "data": data},
+            "title": title, "citations": {"enabled": citations}}
+
+def pdf_doc(raw: bytes):
+    # standard_b64encode adds no line breaks, as the API expects
+    return {"type": "document", "source": {"type": "base64", "media_type": "application/pdf",
+                                           "data": base64.standard_b64encode(raw).decode()}}
+
+def build_content(docs, question):
+    kinds = {d.get("citations", {}).get("enabled", False) for d in docs}
+    if len(kinds) > 1:
+        raise ValueError("citations must be enabled on all documents or on none")
+    return [*docs, {"type": "text", "text": question}]          # documents BEFORE the question
+
+def render(blocks, docs):
+    """Join text blocks and append [title: start-end]; verify each citation against the source."""
+    out = []
+    for b in blocks:
+        if b["type"] != "text":
+            continue
+        marks = []
+        for c in b.get("citations", []):
+            source = docs[c["document_index"]]["source"]["data"]
+            if source[c["start_char_index"]:c["end_char_index"]] != c["cited_text"]:
+                raise ValueError(f"citation does not match the source: {c['cited_text']!r}")
+            marks.append(f" [{docs[c['document_index']]['title']}: {c['start_char_index']}-{c['end_char_index']}]")
+        out.append(b["text"] + "".join(marks))
+    return "".join(out)
+
+doc = text_doc("The grass is green. The sky is blue.", "My Document")
+content = build_content([doc], "What color is the grass and sky?")
+print("block types:", [b["type"] for b in content])
+reply = [
+    {"type": "text", "text": "According to the document, the grass is green", "citations": [
+        {"type": "char_location", "cited_text": "The grass is green. ", "document_index": 0, "start_char_index": 0, "end_char_index": 20}]},
+    {"type": "text", "text": " and the sky is blue", "citations": [
+        {"type": "char_location", "cited_text": "The sky is blue.", "document_index": 0, "start_char_index": 20, "end_char_index": 36}]},
+    {"type": "text", "text": "."},
+]
+print(render(reply, [doc]))
+forged = [{"type": "text", "text": "The sky is red", "citations": [
+    {"type": "char_location", "cited_text": "The sky is red.", "document_index": 0, "start_char_index": 20, "end_char_index": 36}]}]
+try: render(forged, [doc])
+except ValueError as e: print("rejected:", e)
+try: build_content([doc, text_doc("x", "Other", citations=False)], "q")
+except ValueError as e: print("rejected:", e)
+print("pdf source keys:", sorted(pdf_doc(b"%PDF-1.4 demo")["source"]), "| newline in base64:", "\n" in pdf_doc(b"x" * 200)["source"]["data"])
+```
+
+```text
+block types: ['document', 'text']
+According to the document, the grass is green [My Document: 0-20] and the sky is blue [My Document: 20-36].
+rejected: citation does not match the source: 'The sky is red.'
+rejected: citations must be enabled on all documents or on none
+pdf source keys: ['data', 'media_type', 'type'] | newline in base64: False
+```
+
+### Walkthrough
+
+- The request: blocks go in the order `document`, then `text` — the document before the question. For a PDF the `base64` source contains `type`, `media_type` and `data` and the string has no line breaks as the API requires (`newline in base64: False`).
+- The answer is assembled from three blocks: two with `citations` and one without. The marks `[My Document: 0-20]` and `[My Document: 20-36]` show character ranges (the end is exclusive) and the check `source[start:end] == cited_text` confirmed both citations.
+- Protection: the "citation" `The sky is red.` at the same indexes did not match the source so `render` rejected it; mixing documents with enabled and disabled citations was rejected too. Checking citations does not replace quality evaluation but catches an obvious forgery.
+
+## When to use what
+
+| Document source | Suits | Does not suit, better |
+|---|---|---|
+| base64 | a small file at the client, all platforms | big files that must be reused: the Files API |
+| URL | the file is available at an open address | a closed or temporary file |
+| the Files API | one file in several requests | a one-off request with a small file |
+| a text source | text already extracted | scans: image processing or OCR is needed |
+
+Comparison: citations check the origin of a fragment and not the truth of a conclusion from it. For search in a big corpus instead of passing all documents retrieval and ranking are used ([RAG in the LLM track](../../../llm/modules/07-rag/basics.en.md)). If a document is used often it is cached ([module 05](../05-prompt-caching/basics.en.md)).
+
+## Try it yourself
+
+1. Change `end_char_index` of the second citation in the answer to 30. What will `render` say?
+2. Pass two documents one of which has `citations: false`. What happens?
+3. Can an image be cited?
+
+<details>
+<summary>Answers</summary>
+
+1. An error: the slice `source[20:30]` does not equal `cited_text` so the citation is not confirmed by the source.
+2. `ValueError`: citations are enabled on all documents of a request or on none.
+3. No: text can be cited; an image or a scan without a text layer cannot be cited and text is extracted for them separately.
+
+</details>
+
+## Summary
+
+- Documents and images are passed as blocks `document` and `image`; the document is put before the question.
+- The source is base64, a URL or the Files API; PDF limits apply to the whole request.
+- Citations are enabled on all documents: the answer comes in blocks with `citations`.
+- A citation is checked against the source by indexes; images cannot be cited.
+
+**Next:** the model answers by documents; how to give it the ability to call functions and get external data is in the module [Tool use](../07-tool-use/basics.en.md).
 
 ## Related materials
 
