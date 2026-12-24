@@ -9,7 +9,7 @@ part: 1
 tags: [rxjs, observables, creation-functions, events]
 versions: "RxJS 7.8; TypeScript 6.0"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # 02 · Creating streams: basics
@@ -18,7 +18,26 @@ updated: 2026-12-08
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
-Values, events and timers.
+## What this module is about
+
+In [module 01](../01-observables-and-subscriptions/basics.en.md) a stream was created by hand with `new Observable`. In practice the sources already exist: arrays, `Promise`s, events and timers. RxJS has creation functions for them. By the end of the module the reader can:
+
+- create streams from values (`of`, `from`, `range`), events (`fromEvent`) and timers (`interval`, `timer`);
+- postpone work until subscription with `defer` and not confuse it with `from(promise)`;
+- use `EMPTY`, `NEVER` and `throwError` as stubs for tests and branching.
+
+## The model: a stream factory
+
+Creation functions are "sockets" for different sources: an array, a `Promise` and a DOM event turn into the same `Observable` interface and are then handled by the same operators. It matters to tell a **cold** source that starts work on subscription (`of`, `from(array)`, `interval`, `defer`) from a **hot** one that works independently of subscribers (`fromEvent`, `Promise`): events that pass without a subscriber are lost and a `Promise` is already running at creation.
+
+```mermaid
+flowchart LR
+  V["values: of, from(array), range"] --> O[Observable]
+  P["Promise, async generator: from"] --> O
+  E["events: fromEvent"] --> O
+  T["time: interval, timer"] --> O
+  D["lazy factory: defer"] --> O
+```
 
 ## of and from
 
@@ -165,6 +184,111 @@ range next 6
 range next 7
 range complete
 ```
+
+## A scenario: a price request and warehouse events
+
+Two typical traps when creating streams: `from(promise)` does not postpone work and `fromEvent` does not remember past events. The solutions are `defer` and subscribing before the first event.
+
+```ts
+import { defer, from, fromEvent, merge, map, take } from 'rxjs';
+import { EventEmitter } from 'node:events';
+
+let requests = 0;
+async function fetchPrice(): Promise<number> {
+  requests += 1;
+  console.log(`  request #${requests} sent`);
+  return 100 + requests;
+}
+
+// from(promise): the request is sent now, at creation
+const eager$ = from(fetchPrice());
+console.log('eager$ created, requests =', requests);
+
+// defer: the request is sent on every subscription
+const lazy$ = defer(() => fetchPrice());
+console.log('lazy$ created, requests =', requests);
+
+eager$.subscribe((p) => console.log('eager a:', p));
+eager$.subscribe((p) => console.log('eager b:', p));
+lazy$.subscribe((p) => console.log('lazy a:', p));
+lazy$.subscribe((p) => console.log('lazy b:', p));
+
+setTimeout(() => {
+  console.log('requests in total:', requests);
+
+  // fromEvent: wrap an event source; unsubscribe removes the listener
+  const bus = new EventEmitter();
+  const orders$ = fromEvent(bus, 'order').pipe(map((id) => `order ${id}`), take(2));
+  const alerts$ = fromEvent(bus, 'alert');
+  merge(orders$, alerts$).subscribe((v) => console.log('event:', v));
+  bus.emit('order', 1);
+  bus.emit('alert', 'low stock');
+  bus.emit('order', 2);              // take(2) completes orders$ here
+  bus.emit('order', 3);              // ignored: nobody listens to "order" any more
+  console.log('listeners left:', bus.listenerCount('order'), bus.listenerCount('alert'));
+}, 10);
+```
+
+```text
+  request #1 sent
+eager$ created, requests = 1
+lazy$ created, requests = 1
+  request #2 sent
+  request #3 sent
+eager a: 101
+eager b: 101
+lazy a: 102
+lazy b: 103
+requests in total: 3
+event: order 1
+event: low stock
+event: order 2
+listeners left: 0 1
+```
+
+### Walkthrough
+
+- The `Promise` is already running by the time of `from(fetchPrice())`: request #1 was sent before any subscription and both subscribers of `eager$` get the same value 101. A subscription cannot repeat the request.
+- `defer(() => fetchPrice())` calls the factory on each subscription: two subscribers give requests #2 and #3 with values 102 and 103. Three requests in total and not four as one might expect.
+- `fromEvent` attaches a listener on subscription and removes it on unsubscribe: `take(2)` completed the orders stream and the `order` listener disappeared (`listeners left: 0 1`) while order #3 was lost. An event without listeners is not kept: the source is "hot".
+- `merge` combines several streams into one: more in [module 05](../05-combination/basics.en.md).
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| several known values | `of`, `from([...])` | `new Observable` by hand |
+| wrapping a `Promise` or an async iterator | `from(...)` (or `defer` if laziness is needed) | `from(promise)` when the request must repeat |
+| wrapping a DOM event or `EventEmitter` | `fromEvent` | a manual `addEventListener` without unsubscribing |
+| periodic ticks, a delayed value | `interval`, `timer` | a manual `setInterval` |
+| an empty, "eternal" or error stream (tests, branches) | `EMPTY`, `NEVER`, `throwError` | `of()` without values |
+
+Comparison with analogues: `from(promise)` is cheaper but the request has already been sent and does not repeat; `defer(() => promise)` repeats the work on each subscription. `fromEvent` saves from forgotten `removeEventListener` calls and `addEventListener` is simpler when no operator is needed. Some frameworks have their own wrappers for events (for example [Angular](../../../angular/overview.en.md) `output`/signals).
+
+## Try it yourself
+
+1. How many requests will the scenario make if `defer(() => fetchPrice())` is replaced with `from(fetchPrice())`?
+2. What does `of([1, 2, 3])` print and how does it differ from `from([1, 2, 3])`?
+3. Why does `NEVER.subscribe(...)` print nothing and when is that useful?
+
+<details>
+<summary>Answers</summary>
+
+1. The request fires at creation and subscriptions get one result: one request in total instead of two for `lazy$`.
+2. One value: the array itself; `from` unrolls it into three values (1, 2, 3).
+3. `NEVER` emits neither values nor `complete`; it is useful in tests and as a "stub" when a branch must not complete.
+
+</details>
+
+## Summary
+
+- `of` emits the passed values and `from` unrolls an array, a string, a `Promise` or an iterator.
+- `from(promise)` is not lazy: the request is already sent; `defer` postpones the work until subscription and repeats it.
+- `fromEvent` attaches a listener on subscription and removes it on unsubscribe; events without subscribers are lost.
+- `interval(p)` emits the first value after `p` and `timer(d, p)` after `d` and then every `p`.
+- `EMPTY`, `NEVER` and `throwError` are stubs for completion, silence and an error.
+
+**Next:** how to transform, filter and accumulate stream values with operators — in [module 03](../03-basic-operators/basics.en.md).
 
 ## Related materials
 
