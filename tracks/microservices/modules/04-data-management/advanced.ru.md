@@ -9,7 +9,7 @@ part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Данные в микросервисах: продвинутая теория
@@ -45,6 +45,46 @@ updated: 2026-12-23
 ## Поиск и нормализация
 
 Поиск по нескольким сущностям также реализуют отдельным индексом (например, [OpenSearch](../../../opensearch/overview.ru.md)), который наполняется событиями. Данные в индексе денормализованы под запросы; это допустимо, потому что индекс — производная копия, а не источник истины.
+
+## Сверка копии с источником
+
+События теряются и обрабатываются с ошибками, поэтому копия чужих данных рано или поздно расходится. Сверка сравнивает ключи и версии и чинит только различия.
+
+```python
+# Reconciliation: find where a local copy drifted from the source of truth.
+source = {"p1": (3, 100), "p2": (5, 250), "p3": (1, 70)}   # id: (version, price)
+replica = {"p1": (3, 100), "p2": (4, 200), "p4": (2, 10)}
+
+def reconcile(source, replica):
+    stale = sorted(k for k in source.keys() & replica.keys() if source[k][0] > replica[k][0])
+    missing = sorted(source.keys() - replica.keys())
+    extra = sorted(replica.keys() - source.keys())
+    return stale, missing, extra
+
+stale, missing, extra = reconcile(source, replica)
+print("stale  :", stale)
+print("missing:", missing)
+print("extra  :", extra)
+
+for key in stale + missing:
+    replica[key] = source[key]
+for key in extra:
+    del replica[key]
+print("after repair:", reconcile(source, replica))
+```
+
+Вывод:
+
+```text
+stale  : ['p2']
+missing: ['p3']
+extra  : ['p4']
+after repair: ([], [], [])
+```
+
+Найдены три вида расхождений: устаревшая запись, пропущенная и лишняя — оставшаяся после удаления в источнике. Сравнение по версиям дёшево: вместо всей записи передаются ключ и номер. Для больших таблиц сверяют суммы по диапазонам ключей и спускаются только в разошедшиеся.
+
+Данные меняются и во время сверки, поэтому исправление применяют с тем же правилом, что и события: не заменять версию более старой. Число найденных расхождений — метрика: если оно не падает до нуля, в доставке есть постоянная ошибка, и сверка её только маскирует.
 
 ## Когда использовать
 

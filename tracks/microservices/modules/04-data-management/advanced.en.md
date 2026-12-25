@@ -9,7 +9,7 @@ part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Data in microservices: advanced
@@ -45,6 +45,46 @@ Reports over data of several services are built not with live joins but in a sep
 ## Search and denormalization
 
 Search across several entities is also implemented as a separate index (for example [OpenSearch](../../../opensearch/overview.en.md)) filled by events. Data in the index is denormalized for queries; that is acceptable because the index is a derived copy, not a source of truth.
+
+## Reconciling a copy with the source
+
+Events get lost and processed with errors, so a copy of someone else's data diverges sooner or later. Reconciliation compares keys and versions and repairs only the differences.
+
+```python
+# Reconciliation: find where a local copy drifted from the source of truth.
+source = {"p1": (3, 100), "p2": (5, 250), "p3": (1, 70)}   # id: (version, price)
+replica = {"p1": (3, 100), "p2": (4, 200), "p4": (2, 10)}
+
+def reconcile(source, replica):
+    stale = sorted(k for k in source.keys() & replica.keys() if source[k][0] > replica[k][0])
+    missing = sorted(source.keys() - replica.keys())
+    extra = sorted(replica.keys() - source.keys())
+    return stale, missing, extra
+
+stale, missing, extra = reconcile(source, replica)
+print("stale  :", stale)
+print("missing:", missing)
+print("extra  :", extra)
+
+for key in stale + missing:
+    replica[key] = source[key]
+for key in extra:
+    del replica[key]
+print("after repair:", reconcile(source, replica))
+```
+
+Output:
+
+```text
+stale  : ['p2']
+missing: ['p3']
+extra  : ['p4']
+after repair: ([], [], [])
+```
+
+Three kinds of divergence are found: a stale record, a missing one and an extra one, left after deletion at the source. Comparing versions is cheap: a key and a number travel instead of the whole record. For large tables, sums over key ranges are compared and only the differing ranges are opened.
+
+Data changes during reconciliation too, so a fix follows the same rule as events: never replace a version with an older one. The number of differences found is a metric: if it does not fall to zero, delivery has a permanent bug that reconciliation only hides.
 
 ## When to use
 
