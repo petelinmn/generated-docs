@@ -8,8 +8,8 @@ slug: 05-indexes
 part: 2
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Индексы: экспертная теория
@@ -26,6 +26,21 @@ updated: 2026-11-26
 - **HOT updates.** Если `UPDATE` не меняет ни одной колонки, на которую ссылается какой-либо индекс (суммирующие индексы, в ядре это только BRIN, не в счёт), и новая версия помещается на той же странице, новые записи в индексах не нужны. Пониженный `fillfactor` таблицы оставляет для этого место.
 - **Сопровождение B-tree.** `fillfactor` индекса по умолчанию 90. Дедупликация (`deduplicate_items`, по умолчанию включена) компактно хранит повторяющиеся ключи; для индексов с колонками `INCLUDE` она не применяется.
 - **О версиях.** В PostgreSQL 18 появился skip scan для B-tree, смягчающий правило первой колонки. Утверждения об этом правиле здесь проверены на 17.
+
+## HOT-обновления на цифрах
+
+Таблица из 1000 строк с `fillfactor = 70`, два одинаковых по объёму обновления по 100 строк: до и после появления индекса на изменяемый столбец `note`.
+
+```sql
+SELECT n_tup_upd, n_tup_hot_upd FROM pg_stat_user_tables WHERE relname = 'h';
+```
+
+| Обновление | `n_tup_upd` | `n_tup_hot_upd` |
+|---|---|---|
+| `note` не входит в индексы | 100 | 56 |
+| после `CREATE INDEX ON h (note)` | 200 | 56 |
+
+В первом обновлении 56 новых версий поместились на своих страницах и не потребовали записей в индексах. Во втором HOT-обновлений не добавилось ни одного: каждая новая версия пишется во все индексы таблицы. Счётчики обновляются с небольшой задержкой.
 
 ## Справочник
 
@@ -223,6 +238,14 @@ B-tree (по умолчанию), Hash, GiST, SP-GiST, GIN и BRIN. `bloom` — 
 
 </details>
 
+## Чек-лист code review
+
+- Новый индекс привязан к конкретному запросу, и план это подтверждает.
+- Порядок столбцов: сначала равенство, затем диапазон или сортировка.
+- Нет дубликата или префикса уже существующего индекса без причины.
+- Индекс на часто обновляемый столбец оправдан: он отключает HOT для этих обновлений.
+- На рабочей таблице индекс строится `CONCURRENTLY` с проверкой `indisvalid`.
+
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
@@ -236,3 +259,4 @@ B-tree (по умолчанию), Hash, GiST, SP-GiST, GIN и BRIN. `bloom` — 
 - [PostgreSQL 17: CREATE INDEX](https://www.postgresql.org/docs/17/sql-createindex.html)
 - [PostgreSQL 17: heap-only tuples](https://www.postgresql.org/docs/17/storage-hot.html)
 - [PostgreSQL 18: release notes](https://www.postgresql.org/docs/18/release-18.html)
+- [PostgreSQL 17: cumulative statistics](https://www.postgresql.org/docs/17/monitoring-stats.html)

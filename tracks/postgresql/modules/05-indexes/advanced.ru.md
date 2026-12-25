@@ -8,8 +8,8 @@ slug: 05-indexes
 part: 2
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Индексы: продвинутая теория
@@ -133,6 +133,32 @@ WHERE i.indrelid = 'dup'::regclass;
 
 Недействительный индекс запросы не используют, но на запись он тратит время. Удалите его и повторите или используйте `REINDEX INDEX CONCURRENTLY`.
 
+## Направление сортировки в составном индексе
+
+B-tree читается в обе стороны, поэтому индекс по `(x, y)` отдаёт и `ORDER BY x, y`, и `ORDER BY x DESC, y DESC`. Разные направления одним проходом не получить:
+
+```text
+ORDER BY x, y           -> Index Only Scan using s_xy
+ORDER BY x DESC, y DESC -> Index Only Scan Backward using s_xy
+ORDER BY x, y DESC      -> Incremental Sort (Presorted Key: x) над Index Only Scan
+```
+
+Для частого смешанного порядка индекс объявляют так же: `(x, y DESC)`.
+
+## Лишние индексы
+
+Два одинаковых индекса сервер создать не запрещает, а платить за запись приходится дважды. Найти точные дубликаты:
+
+```sql
+SELECT indrelid::regclass AS tbl, array_agg(indexrelid::regclass ORDER BY indexrelid) AS same
+FROM pg_index
+GROUP BY indrelid, indkey, indclass, indoption, indpred::text, indexprs::text
+HAVING count(*) > 1;
+-- h | {h_a,h_a2}
+```
+
+Неиспользуемые индексы показывает `idx_scan = 0` в `pg_stat_user_indexes`. Перед удалением проверяют, что статистика накоплена за весь цикл нагрузки (включая месячные отчёты), что индекс не обслуживает ограничение уникальности и что на репликах он тоже не нужен: счётчики у каждого сервера свои.
+
 ## Лучшие практики
 
 - Начинайте с медленного запроса и проектируйте индекс под него.
@@ -157,3 +183,4 @@ WHERE i.indrelid = 'dup'::regclass;
 - [PostgreSQL 17: составные индексы](https://www.postgresql.org/docs/17/indexes-multicolumn.html)
 - [PostgreSQL 17: index-only scans](https://www.postgresql.org/docs/17/indexes-index-only-scans.html)
 - [PostgreSQL 17: CREATE INDEX](https://www.postgresql.org/docs/17/sql-createindex.html)
+- [PostgreSQL 17: indexes and ORDER BY](https://www.postgresql.org/docs/17/indexes-ordering.html)

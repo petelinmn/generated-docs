@@ -8,8 +8,8 @@ slug: 05-indexes
 part: 2
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Indexes: advanced
@@ -133,6 +133,32 @@ WHERE i.indrelid = 'dup'::regclass;
 
 An invalid index is not used by queries but still costs writes. Drop it and retry, or use `REINDEX INDEX CONCURRENTLY`.
 
+## Sort direction in a composite index
+
+A B-tree is read in both directions, so an index on `(x, y)` serves both `ORDER BY x, y` and `ORDER BY x DESC, y DESC`. Mixed directions cannot be obtained in one pass:
+
+```text
+ORDER BY x, y           -> Index Only Scan using s_xy
+ORDER BY x DESC, y DESC -> Index Only Scan Backward using s_xy
+ORDER BY x, y DESC      -> Incremental Sort (Presorted Key: x) over Index Only Scan
+```
+
+For a frequent mixed order the index is declared the same way: `(x, y DESC)`.
+
+## Redundant indexes
+
+The server does not forbid creating two identical indexes, and writes pay for both. To find exact duplicates:
+
+```sql
+SELECT indrelid::regclass AS tbl, array_agg(indexrelid::regclass ORDER BY indexrelid) AS same
+FROM pg_index
+GROUP BY indrelid, indkey, indclass, indoption, indpred::text, indexprs::text
+HAVING count(*) > 1;
+-- h | {h_a,h_a2}
+```
+
+Unused indexes show `idx_scan = 0` in `pg_stat_user_indexes`. Before dropping one, check that the statistics cover the whole load cycle (including monthly reports), that the index does not serve a uniqueness constraint and that replicas do not need it either: every server has its own counters.
+
 ## Best practices
 
 - Start from the slow query, then design the index.
@@ -157,3 +183,4 @@ An invalid index is not used by queries but still costs writes. Drop it and retr
 - [PostgreSQL 17: multicolumn indexes](https://www.postgresql.org/docs/17/indexes-multicolumn.html)
 - [PostgreSQL 17: index-only scans](https://www.postgresql.org/docs/17/indexes-index-only-scans.html)
 - [PostgreSQL 17: CREATE INDEX](https://www.postgresql.org/docs/17/sql-createindex.html)
+- [PostgreSQL 17: indexes and ORDER BY](https://www.postgresql.org/docs/17/indexes-ordering.html)

@@ -8,8 +8,8 @@ slug: 05-indexes
 part: 2
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Indexes: expert
@@ -26,6 +26,21 @@ A table (heap) is a set of 8 kB pages with row versions in no particular order. 
 - **HOT updates.** If an `UPDATE` changes no column referenced by any index (summarizing indexes, in core only BRIN, do not count) and the new version fits on the same page, no new index entries are needed. A lower table `fillfactor` leaves room for this.
 - **B-tree maintenance.** The default index `fillfactor` is 90. Deduplication (`deduplicate_items`, on by default) stores repeated keys compactly; it is not used for indexes with `INCLUDE` columns.
 - **Version note.** PostgreSQL 18 added B-tree skip scan, which relaxes the leading-column rule. The statements about the rule here are checked on 17.
+
+## HOT updates in numbers
+
+A table of 1000 rows with `fillfactor = 70`, two updates of the same size, 100 rows each: before and after an index appears on the updated column `note`.
+
+```sql
+SELECT n_tup_upd, n_tup_hot_upd FROM pg_stat_user_tables WHERE relname = 'h';
+```
+
+| Update | `n_tup_upd` | `n_tup_hot_upd` |
+|---|---|---|
+| `note` is in no index | 100 | 56 |
+| after `CREATE INDEX ON h (note)` | 200 | 56 |
+
+In the first update 56 new versions fit on their own pages and needed no index entries. The second one added no HOT updates at all: every new version is written to all indexes of the table. The counters are updated with a small delay.
 
 ## Reference
 
@@ -223,6 +238,14 @@ PostgreSQL 18 added B-tree skip scan, so a multicolumn index can help in more ca
 
 </details>
 
+## Code review checklist
+
+- A new index is tied to a particular query, and the plan confirms it.
+- Column order: equality first, then range or sorting.
+- There is no duplicate or prefix of an existing index without a reason.
+- An index on a frequently updated column is justified: it turns HOT off for those updates.
+- On a live table the index is built `CONCURRENTLY` and `indisvalid` is checked.
+
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
@@ -236,3 +259,4 @@ PostgreSQL 18 added B-tree skip scan, so a multicolumn index can help in more ca
 - [PostgreSQL 17: CREATE INDEX](https://www.postgresql.org/docs/17/sql-createindex.html)
 - [PostgreSQL 17: heap-only tuples](https://www.postgresql.org/docs/17/storage-hot.html)
 - [PostgreSQL 18: release notes](https://www.postgresql.org/docs/18/release-18.html)
+- [PostgreSQL 17: cumulative statistics](https://www.postgresql.org/docs/17/monitoring-stats.html)
