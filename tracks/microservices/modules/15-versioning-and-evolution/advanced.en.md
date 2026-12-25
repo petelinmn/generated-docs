@@ -9,7 +9,7 @@ part: 3
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Versioning and contract evolution: advanced
@@ -53,6 +53,50 @@ Deprecation signals: a note in the documentation, a `Deprecation`/`Sunset` heade
 ## Consumer-driven contracts
 
 Contract tests ([11 · Testing](../11-testing/overview.en.md)) record which fields consumers actually use. The provider checks a change against them and sees who it affects before release.
+
+## Compatibility in both directions
+
+During a gradual rollout and when reading old messages two questions matter: will a new reader read an old message, and will an old reader read a new one. The model answers them for a schema of field names and defaults.
+
+```python
+# Can a new schema and an old one read each other's messages?
+def can_read(reader, writer):
+    """reader and writer: field -> default value, or REQUIRED."""
+    return [f for f, default in reader.items() if f not in writer and default is REQUIRED]
+
+REQUIRED = object()
+v1 = {"id": REQUIRED, "total": REQUIRED}
+changes = {
+    "add optional field": {**v1, "note": ""},
+    "add required field": {**v1, "currency": REQUIRED},
+    "remove field": {"id": REQUIRED},
+    "rename field": {"id": REQUIRED, "amount": REQUIRED},
+}
+
+print(f"{'change':<20}{'new reads old':<16}{'old reads new'}")
+for name, v2 in changes.items():
+    backward = "yes" if not can_read(v2, v1) else "no"
+    forward = "yes" if not can_read(v1, v2) else "no"
+    print(f"{name:<20}{backward:<16}{forward}")
+```
+
+Output:
+
+```text
+change              new reads old   old reads new
+add optional field  yes             yes
+add required field  no              yes
+remove field        yes             no
+rename field        no              no
+```
+
+| Compatible | What it lets you deploy first |
+|---|---|
+| new reads old (backward) | consumers |
+| old reads new (forward) | the producer |
+| both ways (full) | any order |
+
+A rename is incompatible both ways: for a reader it is the removal of one field and the addition of another. It is done by adding the new field, writing both for a while and removing the old one. Real formats have their own rules (in Protocol Buffers a field is identified by number, not name), so the check is left to a schema registry or a linter of your format.
 
 ## When to use
 

@@ -9,7 +9,7 @@ part: 3
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Версионирование и эволюция контрактов: продвинутая теория
@@ -53,6 +53,50 @@ updated: 2026-12-23
 ## Потребитель-ориентированные контракты
 
 Контрактные тесты ([11 · Тестирование](../11-testing/overview.ru.md)) фиксируют, какие поля реально используют потребители. Поставщик проверяет изменение против них и видит, кого оно затронет, до выпуска.
+
+## Совместимость в обе стороны
+
+При поэтапной выкладке и при чтении старых сообщений важны два вопроса: прочитает ли новый читатель старое сообщение и прочитает ли старый читатель новое. Модель отвечает на них для схемы из имён полей и значений по умолчанию.
+
+```python
+# Can a new schema and an old one read each other's messages?
+def can_read(reader, writer):
+    """reader and writer: field -> default value, or REQUIRED."""
+    return [f for f, default in reader.items() if f not in writer and default is REQUIRED]
+
+REQUIRED = object()
+v1 = {"id": REQUIRED, "total": REQUIRED}
+changes = {
+    "add optional field": {**v1, "note": ""},
+    "add required field": {**v1, "currency": REQUIRED},
+    "remove field": {"id": REQUIRED},
+    "rename field": {"id": REQUIRED, "amount": REQUIRED},
+}
+
+print(f"{'change':<20}{'new reads old':<16}{'old reads new'}")
+for name, v2 in changes.items():
+    backward = "yes" if not can_read(v2, v1) else "no"
+    forward = "yes" if not can_read(v1, v2) else "no"
+    print(f"{name:<20}{backward:<16}{forward}")
+```
+
+Вывод:
+
+```text
+change              new reads old   old reads new
+add optional field  yes             yes
+add required field  no              yes
+remove field        yes             no
+rename field        no              no
+```
+
+| Совместимо | Что это позволяет выкладывать первым |
+|---|---|
+| новый читает старое (backward) | потребителей |
+| старый читает новое (forward) | поставщика |
+| в обе стороны (full) | в любом порядке |
+
+Переименование несовместимо в обе стороны: для читателя это удаление одного поля и добавление другого. Его делают через добавление нового поля, период записи обоих и удаление старого. Реальные форматы имеют свои правила (в Protocol Buffers поле определяется номером, а не именем), поэтому проверку поручают реестру схем или линтеру своего формата.
 
 ## Когда использовать
 
