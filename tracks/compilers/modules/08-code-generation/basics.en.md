@@ -9,7 +9,7 @@ part: 3
 tags: [code-generation, instruction-selection, register-allocation, liveness-analysis, linear-scan, graph-coloring, calling-convention, llvm]
 versions: "Python 3.12+ (examples run on 3.14); llvmlite 0.50 (LLVM 22.1)"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Code Generation: Basics
@@ -19,6 +19,24 @@ updated: 2026-12-10
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [intermediate representation](../07-intermediate-representation/basics.en.md), [CPU and instructions](../../../computer-architecture/modules/03-cpu-and-instructions/overview.en.md) · **Time:** ~2 h
+
+## What this module is about
+
+[Module 07](../07-intermediate-representation/basics.en.md) brought the program to three-address code. Now it has to be expressed with the instructions of a processor that has its own instruction set and a limited number of registers. The prerequisites are the intermediate representation and the [structure of a processor](../../../computer-architecture/modules/03-cpu-and-instructions/overview.en.md). By the end of the module the reader can:
+
+- name the tasks of a code generator: instruction selection, register allocation, emission;
+- generate code for a toy register machine from IR;
+- explain live intervals and spilling to memory;
+- run the result in a simulator and compare the cost of variants.
+
+## The model: translating for an executor with few hands
+
+A **code generator** (backend) turns IR into the instructions of a specific processor. IR has any number of temporaries, while the processor has only a few **registers** — fast cells inside the processor. The analogy is a cook with four burners and an arbitrarily big kitchen: while a dish is cooking, the pot stands on a burner (a register), everything else is put on shelves (memory); moving to a shelf and back takes time. The main tasks: **instruction selection** (which processor instructions express an IR operation), **register allocation** (which value lives where) and **emission** of code with a function prologue and epilogue. A value is alive from the moment it is computed to the last read: while it is alive it occupies a register. When there are more live values than registers, some are **spilled** to memory and the code gets extra store and load instructions.
+
+```mermaid
+flowchart LR
+  IR["IR<br/>(unlimited variables)"] --> S["instruction selection"] --> R["register allocation<br/>(K of them)"] --> E["emission<br/>(prologue, instructions, epilogue)"] --> M["machine code"]
+```
 
 ## What the back end does
 
@@ -90,7 +108,6 @@ class Lowering:
             self.statements(node[2])
             self.code += [("jump", start), ("label", end)]
 
-
 def lower(program):
     lowering = Lowering()
     lowering.statements(program)
@@ -130,7 +147,6 @@ ALU = {"add": operator.add, "sub": operator.sub, "mul": operator.mul,
        "sll": lambda a, b: a << b}
 MNEMONIC = {"+": "add", "-": "sub", "*": "mul", "%": "rem", "<": "slt", "==": "seq"}
 
-
 def run(asm, memory=None):
     """Execute target code; return printed values and cost counters."""
     regs, mem = {}, dict(memory or {})
@@ -167,7 +183,6 @@ def run(asm, memory=None):
         else:
             raise ValueError(f"unknown instruction {ins}")
     return out, cost
-
 
 def show(asm):
     lines = []
@@ -217,7 +232,6 @@ def select_naive(ir):
             asm.append(ins)                       # labels pass through
     return asm
 
-
 ir = lower([("assign", "x", ("*", ("+", ("var", "a"), ("var", "b")), ("-", ("var", "a"), ("num", 1)))),
             ("print", ("var", "x"))])
 asm = select_naive(ir)
@@ -253,7 +267,6 @@ Most processors have instructions with a constant inside (an immediate operand):
 IMMEDIATE = {"+": "addi", "-": "subi", "*": "muli", "<": "slti"}
 COMMUTATIVE = {"+", "*", "=="}
 
-
 def select(ir):
     """Like select_naive, but a constant operand goes into the instruction itself."""
     asm = []
@@ -276,7 +289,6 @@ def select(ir):
             asm.append((MNEMONIC[op], "r0", "r0", "r1"))
         asm.append(("st", "r0", dst))
     return asm
-
 
 asm = select(ir)
 print(show(asm))
@@ -358,6 +370,125 @@ The sum of squares from 0 to 9 is 285. Constant patterns saved 10 instructions, 
 - ❌ Forgetting that scratch registers get overwritten → ✅ a value in `r0` lives only until the next IR instruction; everything long-lived is kept in memory.
 - ❌ Judging code by its instruction count → ✅ a memory access costs more than arithmetic.
 - ❌ Confusing an immediate operand with an address → ✅ `addi r0, r0, 1` adds the number 1, while `ld r0, [x]` reads slot `x`.
+
+## Preparation for the scenario
+
+Python 3.12 or newer is needed; the example runs with `python app.py` and needs no libraries. The number of registers of x86-64 and ARM64 is given from the architecture documentation.
+
+## A scenario: register allocation and spilling values to memory
+
+The expression `(a + b) * (c + d) + (a - b) * (c - d)` is written as seven three-address instructions with four input values. For each value a **live interval** is computed: from the position where it appeared to the last read. Then the linear scan algorithm hands out `K` registers: when none is free, the value that will be needed the longest is spilled to memory (the stack). The number of spilled values is counted for `K = 2, 3, 4, 6`.
+
+`app.py`:
+
+```python
+# result = (a + b) * (c + d) + (a - b) * (c - d), as three-address code
+CODE = [
+    ("t0", "+", "a", "b"),
+    ("t1", "+", "c", "d"),
+    ("t2", "*", "t0", "t1"),
+    ("t3", "-", "a", "b"),
+    ("t4", "-", "c", "d"),
+    ("t5", "*", "t3", "t4"),
+    ("result", "+", "t2", "t5"),
+]
+INPUTS = ["a", "b", "c", "d"]            # live on entry
+
+def live_intervals(code):
+    """For every value: (first position where it exists, last position where it is read)."""
+    start = {name: -1 for name in INPUTS}
+    end = {}
+    for pos, (dst, _, x, y) in enumerate(code):
+        start.setdefault(dst, pos)
+        for operand in (x, y):
+            end[operand] = pos
+    end[code[-1][0]] = len(code)          # the result is needed after the block
+    return {name: (start[name], end[name]) for name in start}
+
+def linear_scan(intervals, registers):
+    """Give registers in order of start; when none is free, spill the interval that ends last."""
+    free, active, where, spills = list(range(registers)), [], {}, 0
+    for name, (s, e) in sorted(intervals.items(), key=lambda kv: kv[1][0]):
+        for old in [x for x in active if intervals[x][1] <= s]:       # intervals that already ended
+            active.remove(old)
+            free.append(where[old])
+        if free:
+            where[name] = free.pop(0)
+            active.append(name)
+        else:
+            victim = max(active + [name], key=lambda x: intervals[x][1])
+            spills += 1
+            if victim == name:
+                where[name] = "stack"
+            else:
+                where[name], where[victim] = where[victim], "stack"
+                active.remove(victim)
+                active.append(name)
+    return where, spills
+
+intervals = live_intervals(CODE)
+print("live intervals:", intervals)
+pressure = max(sum(1 for s, e in intervals.values() if s <= p < e) for p in range(len(CODE)))
+print("registers needed at the busiest point:", pressure)
+
+for k in (2, 3, 4, 6):
+    where, spills = linear_scan(intervals, k)
+    print(f"{k} registers: {spills} spilled -> {sorted(n for n, w in where.items() if w == 'stack')}")
+```
+
+```text
+live intervals: {'a': (-1, 3), 'b': (-1, 3), 'c': (-1, 4), 'd': (-1, 4), 't0': (0, 2), 't1': (1, 2), 't2': (2, 6), 't3': (3, 5), 't4': (4, 5), 't5': (5, 6), 'result': (6, 7)}
+registers needed at the busiest point: 6
+2 registers: 5 spilled -> ['a', 'b', 'c', 'd', 't2']
+3 registers: 3 spilled -> ['a', 'c', 'd']
+4 registers: 2 spilled -> ['c', 'd']
+6 registers: 0 spilled -> []
+```
+
+### Walkthrough
+
+- The live intervals show how many values are alive at once: `a` and `b` are needed until position 3 (they also compute `t3`), `c` and `d` until 4, `t2` lives from position 2 to the end. At the busiest point (position 2) six values are alive: `a`, `b`, `c`, `d`, `t0`, `t1`. This is the lower bound on the number of registers without spilling.
+- With six registers there is no spilling. With four, two values are spilled (`c`, `d`), with three — three (`a`, `c`, `d`), with two — five: each spill means extra instructions for storing to and loading from memory, and memory is two orders of magnitude slower than a register ([memory hierarchy](../../../computer-architecture/modules/05-memory-hierarchy/basics.en.md)).
+- The value needed the farthest away is spilled: it occupies a register the longest, and spilling it frees space for those needed sooner. This is the Poletto–Sarkar heuristic; for some programs it is not optimal, but it works in linear time, so JIT compilers use it.
+- Instruction selection and register allocation together determine code quality. The number of registers is a property of the processor: x86-64 has 16 general-purpose ones, ARM64 has 31.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| fast JIT compilation | linear-scan register allocation | graph coloring: more expensive at compile time |
+| maximum code quality (AOT) | graph coloring, sophisticated instruction selection | the simple “everything in memory” |
+| a simple teaching compiler | “all variables in memory” + templates | an optimising generator: excessive |
+| several target processors | a common IR + a separate backend | rewriting the compiler for each |
+| a machine with very few registers | spilling and a stack model | assuming registers will suffice |
+| embedded systems (microcontrollers) | a generator for a specific instruction set | a universal generator |
+
+Comparison with analogues: In [Rust](../../../rust/overview.en.md) and many other languages code generation is done by LLVM; [Go](../../../golang/overview.en.md) uses its own backend. Virtual machines ([module 06](../06-bytecode-and-vm/overview.en.md)) get by without register allocation: stack bytecode keeps values on the stack. The number of registers and the instruction set are determined by the [processor architecture](../../../computer-architecture/modules/03-cpu-and-instructions/overview.en.md); an assembly program is exactly what comes out of the backend, as the [module on assembly and calls](../../../computer-architecture/modules/04-assembly-and-calls/overview.en.md) shows. The optimisations from [module 07](../07-intermediate-representation/overview.en.md) reduce the number of live values and thereby the number of spills.
+
+## Try it yourself
+
+1. Put the order `[CODE[0], CODE[3], CODE[1], CODE[4], CODE[2], CODE[5], CODE[6]]` into `CODE` (both operations on `a` and `b` first). Does the pressure change?
+2. Set `K = 5`. How many values are spilled?
+3. What happens with `K = 1`?
+
+<details>
+<summary>Answers</summary>
+
+1. The pressure drops to 5 values and there are fewer spills: at `K = 4` one instead of two, at `K = 3` two instead of three, at `K = 2` four instead of five. The order of instructions changes the lifetimes of values: `a` and `b` are freed sooner. Instruction scheduling and register allocation influence each other.
+2. One value: with five registers one place is missing at the busiest point (six values are alive there). A register added beyond what is needed gives no gain, and every missing one adds a spill.
+3. 7 of the 11 values are spilled: one register holds one value at a time and most of them live in memory; the code is loaded with memory accesses. This models machines with very few registers where the generator has to keep everything on the stack.
+
+</details>
+
+## Summary
+
+- The backend turns IR into processor instructions: instruction selection, register allocation, emission.
+- A value is alive from computation to the last read; simultaneously live values occupy registers.
+- If there are more live values than registers, some are spilled to memory: the code is slower by each load and store.
+- Linear scan is fast, graph coloring is more precise; a JIT prefers the former, AOT the latter.
+- The order of instructions affects the number of spills: shortening the lifetimes of values saves registers.
+
+**Next:** what happens to the program after launch: memory, garbage collection and function calls is in [module 09](../09-runtime-and-gc/basics.en.md).
 
 ## Related materials
 
