@@ -68,3 +68,28 @@ public class SolutionsTests
     [Fact]
     public void Top_k() => Assert.Equal(["c", "a"], Exercises.TopK([("a", 5), ("b", 1), ("c", 9)], 2));
 }
+
+public class FreshTests
+{
+    [Fact]
+    public void A_recent_phrase_can_overtake_an_old_one()
+    {
+        var top = FreshSuggestions.Merge(
+            [new("cat food", 900), new("car rental", 800)],
+            [new("cat video", 100), new("car rental", 5)],
+            boost: 10, size: 2);
+
+        Assert.Equal(["cat video", "cat food"], top);
+    }
+
+    [Fact]
+    public void Composed_and_decomposed_text_is_one_fresh_phrase()
+    {
+        var composed = "caf\u00e9";
+        var decomposed = "cafe\u0301";
+
+        Assert.NotEqual(composed, decomposed);
+        Assert.Equal(FreshSuggestions.Canonical(composed), FreshSuggestions.Canonical(decomposed));
+        Assert.Single(FreshSuggestions.Merge([new(composed, 1)], [new(decomposed, 1)], 1, 10));
+    }
+}
