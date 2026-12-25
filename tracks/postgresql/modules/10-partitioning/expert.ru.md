@@ -8,8 +8,8 @@ slug: 10-partitioning
 part: 3
 tags: [partitioning, partition-pruning, retention, ddl]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Секционирование: экспертная теория
@@ -389,6 +389,14 @@ DETAIL:  Partition key of the failing row contains (a, b) = (2, 5).
 Нет, в отличие от `CHECK` и `NOT NULL`.
 
 </details>
+
+## Чек-лист code review
+
+- Ключ секционирования присутствует в условиях основных запросов.
+- `PRIMARY KEY` и `UNIQUE` совместимы с ключом секционирования.
+- Секции на будущие периоды создаются автоматически, а `DEFAULT` пуста и отслеживается.
+- `ATTACH` выполняется с заранее проверенным `CHECK`, `DETACH` на рабочей таблице — `CONCURRENTLY`.
+- Есть расписание `ANALYZE` родительской таблицы.
 
 ## Шпаргалка
 

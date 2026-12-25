@@ -8,8 +8,8 @@ slug: 10-partitioning
 part: 3
 tags: [partitioning, partition-pruning, retention, ddl]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Partitioning: expert
@@ -389,6 +389,14 @@ There is no hard limit. The planner handles a few thousand if pruning leaves few
 No, unlike `CHECK` and `NOT NULL`.
 
 </details>
+
+## Code review checklist
+
+- The partition key is present in the conditions of the main queries.
+- `PRIMARY KEY` and `UNIQUE` are compatible with the partition key.
+- Partitions for future periods are created automatically, and `DEFAULT` is empty and monitored.
+- `ATTACH` is done with a `CHECK` validated in advance, `DETACH` on a live table with `CONCURRENTLY`.
+- There is a schedule for `ANALYZE` of the parent table.
 
 ## Cheat sheet
 
