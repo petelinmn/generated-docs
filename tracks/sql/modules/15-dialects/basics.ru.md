@@ -9,7 +9,7 @@ part: 3
 tags: [sql-dialects, portability, postgresql, sql-server, sqlite, mysql, t-sql, standard-sql, null-ordering, upsert]
 versions: "PostgreSQL 17.5, SQL Server 2025 (17.0), SQLite 3.50.4, SQL:2023"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Диалекты SQL: базовая теория
@@ -20,9 +20,29 @@ updated: 2026-12-15
 
 **Пререквизиты:** любые базовые модули трека · **Время:** ~2 ч
 
-Единый стандарт SQL (ISO/IEC 9075) существует, но каждая СУБД реализует его частично и добавляет своё. Весь трек использует PostgreSQL; этот модуль сравнивает его с двумя другими СУБД, которые удалось **запустить**: Microsoft SQL Server 2025 (T-SQL) и SQLite 3.50.4. Для обоих сравнений приведён реальный вывод. Для MySQL и Oracle — сводка по документации, помеченная как непроверенная запуском.
+## О чём этот модуль
 
-Условные обозначения блоков: сначала запрос PostgreSQL, затем SQL Server, затем SQLite. Сообщения SQL Server выполнены с `SET LANGUAGE us_english`, имя сервера в сообщениях заменено на `localhost`. Таблицы в SQL Server — временные (`#t`), в SQLite — в памяти.
+Весь трек написан на PostgreSQL, но на работе встречаются и другие СУБД, и приложение нередко сначала пишут на SQLite, а потом переносят. К концу модуля читатель умеет:
+
+- отличать стандарт SQL от диалекта и находить в запросе непереносимые места;
+- переводить пагинацию, склейку строк, `NULL`-порядок и деление между PostgreSQL, SQL Server и SQLite;
+- избегать ловушек, из-за которых одинаковый запрос даёт разный результат.
+
+## Модель: язык и говоры
+
+**Стандарт SQL** (ISO/IEC 9075) — как литературный язык, а **диалект** (dialect) — как говор: ядро общее (`SELECT`, `JOIN`, `GROUP BY`), но каждая СУБД реализует стандарт частично и добавляет свои возможности. Различия делятся на три типа: **синтаксис** (`LIMIT` или `TOP`), **семантика** (как сравниваются строки и где в сортировке стоит `NULL`) и **типы и функции** (булев тип, работа с датами). Первые различия обычно сразу видны по ошибке, вторые тихо меняют результат.
+
+```mermaid
+flowchart TB
+  S["SQL standard (shared core)"] --> P["PostgreSQL"]
+  S --> M["SQL Server (T-SQL)"]
+  S --> L["SQLite"]
+  S --> O["MySQL / Oracle"]
+```
+
+## Подготовка
+
+Сравнение идёт между PostgreSQL 17 (основная СУБД трека), Microsoft SQL Server 2025 и SQLite 3.50.4. Для PostgreSQL и SQLite приведены реальные результаты запусков; SQLite запускается из Python (`import sqlite3`, база в памяти). Таблицы SQL Server в разделах временные (`#t`), имя сервера в сообщениях заменено на `localhost`. Для MySQL и Oracle даётся только сводка по документации, помеченная как не проверенная запуском.
 
 ## Версии
 
@@ -327,6 +347,127 @@ eq pad
 ```
 
 > Для SQL Server результат зависит от collation сервера/базы: здесь использован сервер с настройками по умолчанию.
+
+## Сценарий: одна задача на двух диалектах
+
+Склад с автоматическими номерами, обновлением при конфликте, проверкой типов, склейкой строк и арифметикой месяцев. Задача решена в PostgreSQL 17 (`psql`) и SQLite 3.50.4; результаты SQLite выводит скрипт на Python (модуль `sqlite3`) в виде «столбцы|значения».
+
+### PostgreSQL
+
+```text
+-- 1. Auto-numbered keys and upsert
+CREATE TABLE stock (id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY, item text UNIQUE NOT NULL, qty int NOT NULL);
+CREATE TABLE
+INSERT INTO stock (item, qty) VALUES ('pen', 10), ('book', 5);
+INSERT 0 2
+INSERT INTO stock (item, qty) VALUES ('pen', 3) ON CONFLICT (item) DO UPDATE SET qty = stock.qty + EXCLUDED.qty;
+INSERT 0 1
+SELECT id, item, qty FROM stock ORDER BY id;
+ id | item | qty 
+----+------+-----
+  1 | pen  |  13
+  2 | book |   5
+(2 rows)
+
+-- 2. A strict type check
+INSERT INTO stock (item, qty) VALUES ('lamp', 'many');
+ERROR:  invalid input syntax for type integer: "many"
+LINE 1: INSERT INTO stock (item, qty) VALUES ('lamp', 'many');
+                                                      ^
+-- 3. String aggregation
+SELECT string_agg(item, ', ' ORDER BY item) AS items FROM stock;
+   items   
+-----------
+ book, pen
+(1 row)
+
+-- 4. Month arithmetic at the end of a month
+SELECT DATE '2026-01-31' + INTERVAL '1 month' AS next_month, DATE '2026-01-31' + 7 AS plus_week;
+     next_month      | plus_week  
+---------------------+------------
+ 2026-02-28 00:00:00 | 2026-02-07
+(1 row)
+```
+
+### SQLite
+
+```text
+sqlite> CREATE TABLE stock (id INTEGER PRIMARY KEY AUTOINCREMENT, item TEXT UNIQUE NOT NULL, qty INTEGER NOT NULL);
+sqlite> INSERT INTO stock (item, qty) VALUES ('pen', 10), ('book', 5);
+sqlite> INSERT INTO stock (item, qty) VALUES ('pen', 3) ON CONFLICT (item) DO UPDATE SET qty = qty + excluded.qty;
+sqlite> SELECT id, item, qty FROM stock ORDER BY id;
+id|item|qty
+1|pen|13
+2|book|5
+sqlite> INSERT INTO stock (item, qty) VALUES ('lamp', 'many');
+sqlite> SELECT id, item, qty, typeof(qty) AS t FROM stock WHERE item = 'lamp';
+id|item|qty|t
+4|lamp|many|text
+sqlite> SELECT group_concat(item, ', ') AS items FROM (SELECT item FROM stock ORDER BY item);
+items
+book, lamp, pen
+sqlite> SELECT date('2026-01-31', '+1 month') AS next_month, date('2026-01-31', '+7 days') AS plus_week;
+next_month|plus_week
+2026-03-03|2026-02-07
+```
+
+### Разбор
+
+- Ключи и upsert: PostgreSQL использует `GENERATED ALWAYS AS IDENTITY` и `ON CONFLICT ... DO UPDATE SET qty = stock.qty + EXCLUDED.qty`; SQLite — `INTEGER PRIMARY KEY AUTOINCREMENT` и `qty = qty + excluded.qty`. Результат одинаков: у `pen` стало 13. В SQLite у `lamp` номер 4, а не 3: попытка вставки `pen` израсходовала значение 3.
+- Типы: PostgreSQL отклонил `'many'` для столбца `integer`. SQLite принял строку в столбец `INTEGER` и сохранил её как `text`: это следствие «гибкой» типизации SQLite (аффинность типов), строгие таблицы включаются отдельно (`STRICT`).
+- Склейка строк: `string_agg(item, ', ' ORDER BY item)` в PostgreSQL и `group_concat(item, ', ')` в SQLite; порядок в SQLite задан подзапросом с `ORDER BY`, но стандарт его не гарантирует. Так как в SQLite уже есть `lamp`, список длиннее.
+- Месяцы: `31 января + 1 месяц` PostgreSQL округляет до последнего дня февраля (`2026-02-28`), а SQLite нормализует несуществующую дату `2026-02-31` в `2026-03-03`. Одинаковые на вид выражения дают разные даты.
+
+## Когда что использовать
+
+| Ситуация | Подходит | Не подходит, лучше |
+|---|---|---|
+| приложение работает с одной СУБД | её диалект и расширения целиком | принудительная «переносимость» |
+| нужна смена СУБД в будущем | стандартные конструкции, ORM, тесты на целевой СУБД | десятки нестандартных функций в SQL |
+| прототип, тесты без сервера | SQLite | SQLite в тестах как замена PostgreSQL: поведение разное |
+| пагинация | `FETCH FIRST n ROWS ONLY` (стандарт) | `LIMIT` или `TOP`, если нужна переносимость |
+| склейка с `NULL` | `concat` или `coalesce` | `||` / `+` без защиты от `NULL` |
+| сортировка с `NULL` | явное `NULLS FIRST/LAST` (PostgreSQL, SQLite) | расчёт на порядок по умолчанию |
+| строгость типов | PostgreSQL или SQLite `STRICT` | обычные таблицы SQLite |
+
+Сравнение с аналогами: Таблица основных различий (PostgreSQL, SQL Server, SQLite проверены запуском в разделах и сценарии; MySQL и Oracle — по документации):
+
+| Возможность | PostgreSQL | SQL Server | SQLite | MySQL / Oracle |
+|---|---|---|---|---|
+| первые N строк | `LIMIT`, `FETCH FIRST` | `TOP`, `OFFSET … FETCH` | `LIMIT` | MySQL: `LIMIT`; Oracle: `FETCH FIRST` ⚠️ |
+| склейка строк | `\|\|`, `concat` | `+`, `CONCAT` | `\|\|` | MySQL: `CONCAT`; Oracle: `\|\|` ⚠️ |
+| `NULL` в `ORDER BY ASC` | в конце | в начале | в начале | MySQL: в начале; Oracle: в конце ⚠️ |
+| `1/0` | ошибка | ошибка | `NULL` | MySQL: `NULL` ⚠️ |
+| регистр в `=` | различает | не различает по умолчанию | различает | MySQL: не различает по умолчанию ⚠️ |
+
+> ⚠️ Проверить: ячейки для MySQL и Oracle записаны по документации и не проверены запуском.
+
+Подробнее об отдельных СУБД — в треках [PostgreSQL](../../../postgresql/overview.ru.md), [SQL Server](../../../mssql/overview.ru.md) и [Oracle](../../../oracle/overview.ru.md). Диалект запросов к документным базам совсем иной, см. [MongoDB](../../../mongodb/overview.ru.md).
+
+## Попробуйте сами
+
+1. Как получить первые 5 строк в SQL Server и в PostgreSQL?
+2. Почему `'a' || NULL` в PostgreSQL даёт `NULL`, а `concat('a', NULL)` — `a`?
+3. К чему приведёт замена PostgreSQL на SQLite в тестах приложения?
+
+<details>
+<summary>Ответы</summary>
+
+1. SQL Server: `SELECT TOP 5 ...` или `OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY` (нужен `ORDER BY`); PostgreSQL: `LIMIT 5` или `FETCH FIRST 5 ROWS ONLY` (раздел «Пагинация»).
+2. Оператор `||` при любом `NULL`-операнде возвращает `NULL`, а функция `concat` пропускает `NULL` (раздел «Склейка и NULL»).
+3. Поведение расходится: SQLite хранит строку в столбце `INTEGER` без ошибки и по-другому считает месяцы; тесты могут проходить там, где PostgreSQL отклонит данные (сценарий).
+
+</details>
+
+## Итоги
+
+- Ядро SQL общее, различия — в синтаксисе, семантике и типах.
+- `LIMIT`, `TOP` и `FETCH FIRST` решают одну задачу; из них переносим только стандартный `FETCH FIRST`.
+- Одинаковые на вид запросы расходятся по `NULL`: склейка, порядок сортировки, деление на ноль.
+- SQLite по умолчанию мягко типизирован, PostgreSQL — строго.
+- Тестировать нужно на той СУБД, которая работает в проде.
+
+**Дальше:** остаётся вопрос, как всё это вызывается из программы: подключение, параметры и защита от инъекций — в [модуле 16](../16-sql-in-applications/basics.ru.md).
 
 ## Связанные материалы
 
