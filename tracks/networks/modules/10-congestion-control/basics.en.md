@@ -9,7 +9,7 @@ part: 1
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Congestion control: basics
@@ -19,6 +19,26 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [TCP and UDP](../03-tcp-and-udp/overview.en.md), [IP and routing](../02-ip-and-routing/overview.en.md) · **Time:** ~1.5 h
+
+## What this module is about
+
+[Module 03](../03-tcp-and-udp/basics.en.md) showed that TCP repeats lost segments, and [module 01](../01-layers-and-model/basics.en.md) that speed depends on latency and bandwidth. The question remains how much data a sender may keep in the network without knowing its state. By the end of the module the reader can:
+
+- explain the receive window, the congestion window and their roles;
+- compute the bandwidth-delay product;
+- describe slow start and AIMD (the “sawtooth”);
+- understand why short transfers do not use the channel fully.
+
+## The model: a stream of water in a pipe
+
+A sender does not know how loaded the network is, so it limits itself. The **receive window** limits the amount of unacknowledged data by what the receiver is ready to take. The **congestion window** (cwnd) is the sender's own estimate of how much the network can bear. The minimum of the two is actually sent. The analogy is a pipe: its capacity equals the width (bandwidth) multiplied by the length (latency) — this is the **BDP**. If less is poured in, the channel idles; if more, the water (packets) accumulates in the router queue and is finally lost. The sender looks for the boundary by trial: **slow start** doubles the window each round until the threshold or a loss; then **congestion avoidance** grows by a segment per round, and on a loss halves the window: **AIMD** (additive increase, multiplicative decrease). The result is a “sawtooth”.
+
+```mermaid
+flowchart LR
+  A["slow start<br/>window x2 per round"] -->|threshold| B["growth by 1 per round"]
+  B -->|loss: queue overflow| C["window / 2"]
+  C --> B
+```
 
 ## Why it matters
 
@@ -41,7 +61,6 @@ For a link to be full, exactly as much data must be "flying" as the path holds: 
 def bdp_bytes(bits_per_second, rtt_seconds):
     """Bandwidth-delay product: how many bytes must be in flight to fill the path."""
     return bits_per_second / 8 * rtt_seconds
-
 
 link, rtt = 100e6, 0.050                      # 100 Mbit/s, 50 ms round trip
 print(f"BDP: {bdp_bytes(link, rtt):.0f} bytes")
@@ -66,7 +85,6 @@ While the sender has no information about the network, it starts with a small wi
 ```python
 MSS = 1460                                    # typical payload of one segment in bytes
 
-
 def rounds_to_send(total_bytes, initial_window):
     """Slow start: cwnd (in segments) doubles every round trip; no loss, no limits."""
     cwnd, sent, rounds = initial_window, 0, 0
@@ -75,7 +93,6 @@ def rounds_to_send(total_bytes, initial_window):
         cwnd *= 2
         rounds += 1
     return rounds
-
 
 for size in (10_000, 100_000, 1_000_000):
     print(size, rounds_to_send(size, 10), rounds_to_send(size, 3))    # IW10 (RFC 6928) vs IW3
@@ -108,7 +125,6 @@ def reno(capacity, rounds, initial=10):
             cwnd += 1                         # congestion avoidance: +1 segment per RTT
     return history
 
-
 print(reno(capacity=64, rounds=40))
 ```
 
@@ -130,6 +146,117 @@ The window doubles (10, 20, 40, 80), at 80 it exceeds the capacity of 64, on the
 - ❌ Expecting a short request to speed up to link rate → ✅ it ends while still in slow start.
 - ❌ Confusing `rwnd` and `cwnd` → ✅ the first is announced by the receiver, the second computed by the sender.
 - ❌ Treating every loss as a sign of congestion → ✅ on wireless links losses can be random, but classic algorithms still reset the window.
+
+## Preparation for the scenario
+
+Python 3.12 or newer is needed; no libraries are required. Run: `python app.py`. The numbers come from a model, not from a real network; real implementations (CUBIC, BBR) grow the window differently.
+
+## A scenario: why a short download does not use the whole channel speed
+
+A sender with an algorithm in the spirit of TCP Reno transfers a file through a bottleneck: a 20 Mbit/s channel, RTT 50 ms, a router queue of 20 segments. The model computes the congestion window (cwnd) by rounds: doubling in slow start, then growth by 1 per round, on queue overflow a loss and a halving. For files from 100 KB to 100 MB it is measured what share of the channel can be used. The model is simplified: losses happen only on queue overflow, and the duration of a round is not less than RTT and the transmission time of the burst.
+
+`app.py`:
+
+```python
+MSS = 1460                     # bytes per segment
+RTT = 0.05                     # s, propagation round trip
+LINK = 20e6                    # bit/s bottleneck
+BDP = int(LINK * RTT / 8 / MSS)  # segments that fit "in the pipe"
+QUEUE = 20                     # extra segments the router can buffer
+
+def transfer(size_bytes, init_cwnd=10, ssthresh=64):
+    """Reno-like sender. Returns (seconds, rounds, losses, window per round)."""
+    segments = -(-size_bytes // MSS)
+    cwnd, sent, elapsed, rounds, losses, trace = init_cwnd, 0, 0.0, 0, 0, []
+    while sent < segments:
+        burst = min(cwnd, segments - sent)
+        sent += burst
+        rounds += 1
+        trace.append(cwnd)
+        # a round lasts one RTT, or longer when the burst needs more time on the link
+        elapsed += max(RTT, burst * MSS * 8 / LINK)
+        if cwnd > BDP + QUEUE:                        # the queue overflows: a loss
+            losses += 1
+            ssthresh = max(cwnd // 2, 2)
+            cwnd = ssthresh                           # multiplicative decrease
+        elif cwnd < ssthresh:
+            cwnd = min(cwnd * 2, ssthresh)            # slow start: double per round
+        else:
+            cwnd += 1                                 # additive increase
+    return elapsed, rounds, losses, trace
+
+print("BDP:", BDP, "segments =", BDP * MSS, "bytes in flight to fill the link")
+for label, size in (("100 KB", 100_000), ("1 MB", 1_000_000), ("10 MB", 10_000_000),
+                    ("100 MB", 100_000_000)):
+    seconds, rounds, losses, trace = transfer(size)
+    bps = size * 8 / seconds
+    print(f"{label:7} {seconds:6.2f} s, {bps / 1e6:5.1f} Mbit/s "
+          f"({bps / LINK:4.0%} of the link), losses {losses}")
+
+seconds, rounds, losses, trace = transfer(10_000_000)
+print("window for the first 12 rounds:", trace[:12])
+print("sawtooth visible (window drops after a loss):",
+      any(b < a for a, b in zip(trace, trace[1:])))
+
+print("initial window 10 vs 1, 100 KB:",
+      f"{transfer(100_000, init_cwnd=10)[0]:.2f} s vs {transfer(100_000, init_cwnd=1)[0]:.2f} s")
+```
+
+```text
+BDP: 85 segments = 124100 bytes in flight to fill the link
+100 KB    0.15 s,   5.3 Mbit/s ( 27% of the link), losses 0
+1 MB      0.65 s,  12.3 Mbit/s ( 62% of the link), losses 0
+10 MB     4.60 s,  17.4 Mbit/s ( 87% of the link), losses 1
+100 MB   45.19 s,  17.7 Mbit/s ( 89% of the link), losses 16
+window for the first 12 rounds: [10, 20, 40, 64, 65, 66, 67, 68, 69, 70, 71, 72]
+sawtooth visible (window drops after a loss): True
+initial window 10 vs 1, 100 KB: 0.15 s vs 0.35 s
+```
+
+### Walkthrough
+
+- To fill the channel the network must hold 85 segments (124,100 bytes) — this is the **bandwidth-delay product** (BDP). The sender starts with a window of 10 segments and cannot occupy the channel at once.
+- A 100 KB file fit in 3 rounds and used 27% of the channel: most of the time went into ramp-up, not into transmission. For 1 MB — 62%, for 10 MB — 87%, for 100 MB — 89%. The shorter the transfer, the more it depends on RTT rather than on the width of the channel.
+- The window first doubles (`10, 20, 40, 64`) up to the slow start threshold, then grows by 1 per round. When the window exceeds the BDP plus the queue, segments are lost and the window is halved — the “sawtooth” (`sawtooth visible: True`). The average window is below the maximum, so even a long transfer does not fill the channel at 100%.
+- An initial window of 10 segments instead of one shortened the load of 100 KB from 0.35 to 0.15 s: short transfers gain from a larger starting window.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| short requests and responses | a large initial window, reusing a connection | a new connection for each request |
+| large downloads | let the window grow, parallel streams are not needed | dozens of parallel connections |
+| channels with a large BDP (satellite, intercontinental) | buffer tuning, BBR | default values |
+| streaming video, calls | UDP/QUIC with own rate control | TCP without adaptation |
+| congested routers | a small queue with active management | giant buffers (latency grows) |
+| diagnosing “slow with a fast channel” | measure RTT, losses and the window | changing the plan |
+
+Comparison with analogues: Reno and its descendant CUBIC react to a loss: they grow until they lose a packet. BBR estimates bandwidth and latency directly and therefore works better on networks with random losses. Large buffers in routers raise utilisation but increase latency (bufferbloat), small ones do the opposite. QUIC ([module 07](../07-http2-http3/overview.en.md)) implements congestion control in user space. Balancers and CDNs ([module 11](../11-load-balancing-and-cdn/overview.en.md)) bring the server closer to the user, reducing RTT and speeding up window growth.
+
+## Try it yourself
+
+1. Set `QUEUE = 0`. How do utilisation of the channel for 100 MB and the number of losses change?
+2. Increase the channel to 100 Mbit/s (recompute `BDP`). How long does 10 MB take and what share of the channel is used?
+3. Set the initial window to 1. How does the load of 100 KB change?
+
+<details>
+<summary>Answers</summary>
+
+1. Utilisation falls to 75% with 24 losses (instead of 89% and 16): the queue does not smooth bursts, and the window is cut more often. A large queue (200) gives 99% and one loss, but at the price of latency.
+2. 3.65 s and 22% of the channel: the BDP grows to 428 segments, and the transfer ends in the ramp-up phase without reaching the plateau. A wide channel helps a short transfer little.
+3. 0.35 s instead of 0.15 s (7 rounds instead of 3): slow start begins with 1, 2, 4, 8, 16, 32, 64 segments.
+
+</details>
+
+## Summary
+
+- The sender is limited by the minimum of the receive window and the congestion window.
+- BDP is how much data must be in flight to fill the channel.
+- Slow start doubles the window per round, AIMD grows by 1 and halves on a loss.
+- Short transfers are limited by RTT and ramp-up, not by the width of the channel.
+- Reducing RTT (a CDN, reusing connections) is more useful than widening the channel.
+
+**Next:** how to distribute requests among servers and bring data closer to the user is in [module 11](../11-load-balancing-and-cdn/basics.en.md).
 
 ## Related materials
 
