@@ -120,20 +120,7 @@ INSERT INTO users (email) VALUES ('ADA@example.com');   -- INSERT 0 1
 
 Such a rule cannot be written as a table constraint (`UNIQUE` in `CREATE TABLE`), only as an index. A foreign key cannot reference such an index.
 
-## An index without stopping writes
-
-A plain `CREATE INDEX` blocks writes to the table while it builds. `CREATE INDEX CONCURRENTLY` does not block writes, but takes longer, cannot run inside a transaction and leaves an invalid index behind when it fails:
-
-```sql
-CREATE UNIQUE INDEX CONCURRENTLY t_id ON t (id);   -- id has duplicates
--- ERROR:  could not create unique index "t_id"
--- DETAIL:  Key (id)=(1) is duplicated.
-SELECT indexrelid::regclass, indisvalid FROM pg_index WHERE indrelid = 't'::regclass;
--- t_id | f
-DROP INDEX t_id;
-```
-
-Such an index is not used by queries but is still updated on writes, so it is dropped and built again. A migration repeated with `IF NOT EXISTS` sees the existing name and skips the build.
+An index on a live table is built with `CREATE INDEX CONCURRENTLY`: the build and the check of its result are covered in [module 05](../05-indexes/advanced.en.md).
 
 ## Frequent mistakes
 

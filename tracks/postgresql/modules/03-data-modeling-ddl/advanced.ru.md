@@ -120,20 +120,7 @@ INSERT INTO users (email) VALUES ('ADA@example.com');   -- INSERT 0 1
 
 Ограничением таблицы (`UNIQUE` в `CREATE TABLE`) такое правило записать нельзя, только индексом. На такой индекс не может ссылаться внешний ключ.
 
-## Индекс без остановки записи
-
-Обычный `CREATE INDEX` блокирует запись в таблицу, пока строится. `CREATE INDEX CONCURRENTLY` записи не мешает, но работает дольше, не выполняется внутри транзакции и при неудаче оставляет за собой недействительный индекс:
-
-```sql
-CREATE UNIQUE INDEX CONCURRENTLY t_id ON t (id);   -- id has duplicates
--- ERROR:  could not create unique index "t_id"
--- DETAIL:  Key (id)=(1) is duplicated.
-SELECT indexrelid::regclass, indisvalid FROM pg_index WHERE indrelid = 't'::regclass;
--- t_id | f
-DROP INDEX t_id;
-```
-
-Такой индекс не используется запросами, но продолжает обновляться при записи, поэтому его удаляют и строят заново. Миграция, повторённая с `IF NOT EXISTS`, увидит существующее имя и пропустит построение.
+Индекс на рабочей таблице строят `CREATE INDEX CONCURRENTLY`: построение и проверка результата разобраны в [модуле 05](../05-indexes/advanced.ru.md).
 
 ## Частые ошибки
 
