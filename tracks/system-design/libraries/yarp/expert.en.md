@@ -9,7 +9,7 @@ part: 2
 tags: [yarp, reverse-proxy, api-gateway, load-balancing, aspnet-core]
 versions: "YARP 2.3.0, .NET 11"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-25
 ---
 
 # YARP: expert
@@ -225,6 +225,15 @@ Match conditions and a cluster.
 
 </details>
 
+
+## Code review checklist
+
+- [ ] Configuration is validated before it is applied, and a broken one does not replace a working one.
+- [ ] Client headers the backend trusts (`X-Forwarded-*`, user identity) are overwritten at the proxy.
+- [ ] Timeouts and request size limits are set.
+- [ ] Health checks do not take all nodes out at once because of a shared dependency.
+- [ ] A route that requires sign-in has an authorisation policy.
+- [ ] Retries are not applied to non-idempotent requests.
 
 ## Related materials
 
