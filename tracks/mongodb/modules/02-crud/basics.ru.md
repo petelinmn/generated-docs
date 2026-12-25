@@ -107,7 +107,7 @@ db.users.countDocuments()
 Заказы и счётчик посещений. Эксперимент показывает, как читать результат операции (`matchedCount`, `modifiedCount`, `upsertedCount`), чем `$addToSet` отличается от `$push`, что делает `upsert` и как `findOneAndUpdate` атомарно находит и меняет документ. Результаты печатает функция `print`.
 
 ```javascript
-db.orders.insertMany([{ _id: 101, status: "new", total: 40, items: ["pen"] }, { _id: 102, status: "new", total: 15, items: [] }]).insertedCount
+db.orders.insertMany([{ _id: 101, status: "new", total: 40, items: ["pen"] }, { _id: 102, status: "new", total: 15, items: [] }])
 
 db.orders.updateOne({ _id: 101 }, { $set: { status: "paid" } })
 
@@ -139,7 +139,8 @@ db.orders.find({}, { _id: 1, status: 1 }).toArray()
 ```
 
 ```text
-db.orders.insertMany([{ _id: 101, status: "new", total: 40, items: ["pen"] }, { _id: 102, status: "new", total: 15, items: [] }]).insertedCount
+db.orders.insertMany([{ _id: 101, status: "new", total: 40, items: ["pen"] }, { _id: 102, status: "new", total: 15, items: [] }])
+{ acknowledged: true, insertedIds: { '0': 101, '1': 102 } }
 db.orders.updateOne({ _id: 101 }, { $set: { status: "paid" } })
 {
   acknowledged: true,
