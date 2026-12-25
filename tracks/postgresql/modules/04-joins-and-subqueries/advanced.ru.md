@@ -8,8 +8,8 @@ slug: 04-joins-and-subqueries
 part: 1
 tags: [join, subquery, cte, lateral, set-operations]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Соединения и подзапросы: продвинутая теория
@@ -122,6 +122,44 @@ SELECT id, is_cycle, path FROM walk;
 
 `INTERSECT ALL` и `EXCEPT ALL` сохраняют дубликаты по количеству. Запросы должны возвращать одинаковое число колонок совместимых типов.
 
+## Вложенный результат одним запросом
+
+Приложению часто нужен покупатель вместе со списком заказов. Обычное соединение повторяет покупателя в каждой строке; `jsonb_agg` собирает дочерние строки в один массив:
+
+```sql
+SELECT c.name,
+       coalesce(jsonb_agg(jsonb_build_object('id', o.id, 'amount', o.amount) ORDER BY o.id)
+                FILTER (WHERE o.id IS NOT NULL), '[]') AS orders
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id ORDER BY c.id;
+```
+
+```text
+ name |                           orders
+------+------------------------------------------------------------
+ Ann  | [{"id": 10, "amount": 50.00}, {"id": 11, "amount": 70.00}]
+ Bob  | [{"id": 12, "amount": 20.00}]
+ Eve  | []
+```
+
+Без `FILTER` покупатель без заказов получил бы массив с одним объектом из `null`. `coalesce` превращает `NULL` в пустой массив.
+
+## Сверка двух наборов через FULL JOIN
+
+`FULL JOIN` с условием «одна из сторон пуста» показывает расхождения в обе стороны сразу:
+
+```sql
+SELECT c.id AS customer, o.id AS order_id
+FROM customers c FULL JOIN orders o ON o.customer_id = c.id
+WHERE c.id IS NULL OR o.id IS NULL
+ORDER BY 1, 2;
+-- 3 | NULL    (customer without orders)
+-- NULL | 13   (order without a customer)
+```
+
+Проверять нужно столбцы, которые не бывают `NULL` в самих таблицах, иначе настоящий `NULL` неотличим от отсутствующей пары.
+
 ## Лучшие практики
 
 - Указывайте псевдоним таблицы у каждой колонки.
@@ -145,3 +183,4 @@ SELECT id, is_cycle, path FROM walk;
 - [PostgreSQL 17: табличные выражения и соединения](https://www.postgresql.org/docs/17/queries-table-expressions.html)
 - [PostgreSQL 17: запросы WITH](https://www.postgresql.org/docs/17/queries-with.html)
 - [PostgreSQL 17: выражения с подзапросами](https://www.postgresql.org/docs/17/functions-subquery.html)
+- [PostgreSQL 17: aggregate functions](https://www.postgresql.org/docs/17/functions-aggregate.html)

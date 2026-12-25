@@ -8,8 +8,8 @@ slug: 04-joins-and-subqueries
 part: 1
 tags: [join, subquery, cte, lateral, set-operations]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Joins and subqueries: expert
@@ -75,6 +75,17 @@ SELECT (SELECT count(*) FROM gone)   AS deleted,
        (SELECT count(*) FROM orders) AS visible_in_same_statement;
 -- 1 | 4   (the next statement already sees 3 rows)
 ```
+
+## Memory of a hash join
+
+A hash join keeps its hash table in memory within `work_mem` multiplied by `hash_mem_multiplier`. If it does not fit, the data is split into batches and part of it goes to temporary files. Joining two tables of 100,000 rows:
+
+```text
+default work_mem:       Buckets: 131072  Batches: 1   Memory Usage: 4540kB
+SET work_mem = '64kB':  Buckets: 4096    Batches: 64  Memory Usage: 89kB
+```
+
+`Batches` greater than `1` in `EXPLAIN (ANALYZE)` means disk work. `work_mem` is better raised for a particular session or query (`SET LOCAL`): it is a limit for every plan node in every connection, not for the whole server.
 
 ## Reference
 
@@ -255,6 +266,14 @@ No. Data-modifying statements in `WITH` run exactly once and to completion.
 
 </details>
 
+## Code review checklist
+
+- Conditions on the optional side of a `LEFT JOIN` are in `ON`, not in `WHERE`.
+- Two "one-to-many" relations are not joined in one query before an aggregate.
+- Absence of related rows is checked with `NOT EXISTS`, not `NOT IN`.
+- A scalar subquery is guaranteed to return at most one row.
+- A recursive query is protected against cycles (`CYCLE` or a depth limit).
+
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
@@ -267,3 +286,4 @@ No. Data-modifying statements in `WITH` run exactly once and to completion.
 - [PostgreSQL 17: subquery expressions](https://www.postgresql.org/docs/17/functions-subquery.html)
 - [PostgreSQL 17: planner and join strategies](https://www.postgresql.org/docs/17/planner-optimizer.html)
 - [PostgreSQL 17: query planning settings](https://www.postgresql.org/docs/17/runtime-config-query.html)
+- [PostgreSQL 17: resource consumption](https://www.postgresql.org/docs/17/runtime-config-resource.html)

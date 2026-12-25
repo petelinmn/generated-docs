@@ -8,8 +8,8 @@ slug: 04-joins-and-subqueries
 part: 1
 tags: [join, subquery, cte, lateral, set-operations]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Соединения и подзапросы: экспертная теория
@@ -75,6 +75,17 @@ SELECT (SELECT count(*) FROM gone)   AS deleted,
        (SELECT count(*) FROM orders) AS visible_in_same_statement;
 -- 1 | 4   (the next statement already sees 3 rows)
 ```
+
+## Память hash join
+
+Hash join держит хеш-таблицу в памяти в пределах `work_mem`, умноженного на `hash_mem_multiplier`. Если она не помещается, данные делятся на пакеты (batches) и часть пишется во временные файлы. Соединение двух таблиц по 100 000 строк:
+
+```text
+work_mem по умолчанию:  Buckets: 131072  Batches: 1   Memory Usage: 4540kB
+SET work_mem = '64kB':  Buckets: 4096    Batches: 64  Memory Usage: 89kB
+```
+
+`Batches` больше `1` в `EXPLAIN (ANALYZE)` означает работу с диском. Увеличивать `work_mem` стоит для конкретного сеанса или запроса (`SET LOCAL`): это лимит на каждый узел плана в каждом соединении, а не на весь сервер.
 
 ## Справочник
 
@@ -255,6 +266,14 @@ Nested loop, hash join, merge join. Hash join требует условия ра
 
 </details>
 
+## Чек-лист code review
+
+- Условия на необязательную сторону `LEFT JOIN` стоят в `ON`, а не в `WHERE`.
+- Две связи «один ко многим» не соединяются в одном запросе перед агрегатом.
+- Отсутствие связанных строк проверяется через `NOT EXISTS`, а не `NOT IN`.
+- Скалярный подзапрос гарантированно возвращает не больше одной строки.
+- Рекурсивный запрос защищён от циклов (`CYCLE` или ограничение глубины).
+
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
@@ -267,3 +286,4 @@ Nested loop, hash join, merge join. Hash join требует условия ра
 - [PostgreSQL 17: выражения с подзапросами](https://www.postgresql.org/docs/17/functions-subquery.html)
 - [PostgreSQL 17: планировщик и стратегии соединения](https://www.postgresql.org/docs/17/planner-optimizer.html)
 - [PostgreSQL 17: настройки планирования запросов](https://www.postgresql.org/docs/17/runtime-config-query.html)
+- [PostgreSQL 17: resource consumption](https://www.postgresql.org/docs/17/runtime-config-resource.html)

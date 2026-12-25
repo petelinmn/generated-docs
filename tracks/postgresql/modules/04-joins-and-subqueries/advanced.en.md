@@ -8,8 +8,8 @@ slug: 04-joins-and-subqueries
 part: 1
 tags: [join, subquery, cte, lateral, set-operations]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Joins and subqueries: advanced
@@ -122,6 +122,44 @@ SELECT id, is_cycle, path FROM walk;
 
 `INTERSECT ALL` and `EXCEPT ALL` keep duplicates by count. The queries must return the same number of columns with compatible types.
 
+## A nested result in one query
+
+An application often needs a customer together with a list of orders. A plain join repeats the customer on every row; `jsonb_agg` gathers the child rows into one array:
+
+```sql
+SELECT c.name,
+       coalesce(jsonb_agg(jsonb_build_object('id', o.id, 'amount', o.amount) ORDER BY o.id)
+                FILTER (WHERE o.id IS NOT NULL), '[]') AS orders
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id ORDER BY c.id;
+```
+
+```text
+ name |                           orders
+------+------------------------------------------------------------
+ Ann  | [{"id": 10, "amount": 50.00}, {"id": 11, "amount": 70.00}]
+ Bob  | [{"id": 12, "amount": 20.00}]
+ Eve  | []
+```
+
+Without `FILTER` a customer without orders would get an array with one object made of `null`. `coalesce` turns `NULL` into an empty array.
+
+## Reconciling two sets with FULL JOIN
+
+`FULL JOIN` with the condition "one of the sides is empty" shows discrepancies in both directions at once:
+
+```sql
+SELECT c.id AS customer, o.id AS order_id
+FROM customers c FULL JOIN orders o ON o.customer_id = c.id
+WHERE c.id IS NULL OR o.id IS NULL
+ORDER BY 1, 2;
+-- 3 | NULL    (customer without orders)
+-- NULL | 13   (order without a customer)
+```
+
+The checked columns must be ones that are never `NULL` in the tables themselves, otherwise a real `NULL` is indistinguishable from a missing match.
+
 ## Best practices
 
 - Qualify every column with a table alias.
@@ -145,3 +183,4 @@ SELECT id, is_cycle, path FROM walk;
 - [PostgreSQL 17: table expressions and joins](https://www.postgresql.org/docs/17/queries-table-expressions.html)
 - [PostgreSQL 17: WITH queries](https://www.postgresql.org/docs/17/queries-with.html)
 - [PostgreSQL 17: subquery expressions](https://www.postgresql.org/docs/17/functions-subquery.html)
+- [PostgreSQL 17: aggregate functions](https://www.postgresql.org/docs/17/functions-aggregate.html)
