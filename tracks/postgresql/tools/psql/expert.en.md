@@ -8,8 +8,8 @@ slug: psql
 part: 1
 tags: [psql,cli,scripting]
 versions: "PostgreSQL 17"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # psql: expert
@@ -122,6 +122,14 @@ So personal settings do not change behaviour.
 Start with `-E` (`--echo-hidden`).
 
 </details>
+
+## Code review checklist
+
+- The script runs with `-X -v ON_ERROR_STOP=1`, related changes with `-1`.
+- Values are substituted with `:'var'` and `:"var"`, not a bare `:var`.
+- The password is neither on the command line nor in the repository.
+- `\copy` and `COPY` are not confused: it is clear on which side the file is.
+- The calling script checks the exit code.
 
 ## Cheat sheet
 

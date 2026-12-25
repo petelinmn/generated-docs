@@ -8,8 +8,8 @@ slug: psql
 part: 1
 tags: [psql,cli,scripting]
 versions: "PostgreSQL 17"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # psql: экспертная теория
@@ -122,6 +122,14 @@ CREATE TABLE
 Запустить с `-E` (`--echo-hidden`).
 
 </details>
+
+## Чек-лист code review
+
+- Скрипт запускается с `-X -v ON_ERROR_STOP=1`, связанные изменения — с `-1`.
+- Значения подставляются через `:'var'` и `:"var"`, а не голым `:var`.
+- Пароля нет в командной строке и в репозитории.
+- `\copy` и `COPY` не перепутаны: понятно, на чьей стороне файл.
+- Код возврата проверяется вызывающим скриптом.
 
 ## Шпаргалка
 
