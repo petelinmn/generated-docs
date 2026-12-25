@@ -9,7 +9,7 @@ part: 1
 tags: [networking, http, rest, status-codes, headers, caching, cookies, cors, keep-alive]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # HTTP: базовая теория
@@ -19,6 +19,29 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [TCP и UDP](../03-tcp-and-udp/overview.ru.md), [DNS](../04-dns/overview.ru.md) · **Время:** ~1,5 ч
+
+## О чём этот модуль
+
+[Модуль 03](../03-tcp-and-udp/basics.ru.md) дал надёжный поток байтов, [модуль 04](../04-dns/basics.ru.md) — адрес сервера по имени. HTTP — протокол прикладного уровня, который задаёт, что именно пересылать по этому потоку. К концу модуля читатель умеет:
+
+- разобрать структуру запроса и ответа HTTP/1.1;
+- выбирать метод и код статуса и понимать идемпотентность;
+- пользоваться заголовками кэширования и условными запросами;
+- читать URL и cookie.
+
+## Модель: заказ в ресторане по бланку
+
+**HTTP** — текстовый протокол «запрос — ответ». Аналогия — бланк заказа: в запросе указано **что сделать** (метод: `GET` — получить, `POST` — создать, `PUT` — заменить, `DELETE` — удалить), **над чем** (путь в URL) и дополнительные сведения (**заголовки**: тип содержимого, язык, авторизация); в ответе — **код статуса** (`2xx` — успех, `3xx` — перенаправление, `4xx` — ошибка клиента, `5xx` — ошибка сервера), заголовки и тело. Сервер не помнит предыдущие запросы (протокол **без состояния**): состояние передаётся явно, например через **cookie**. Метод называется **идемпотентным**, если повтор даёт тот же результат, что одно выполнение: `GET`, `PUT`, `DELETE` — да, `POST` — нет, и это определяет, что можно безопасно повторять после таймаута.
+
+```mermaid
+sequenceDiagram
+  participant C as Клиент
+  participant S as Сервер
+  C->>S: GET /orders/1
+  S-->>C: 200 OK + ETag "a1b2" + тело
+  C->>S: GET /orders/1 + If-None-Match "a1b2"
+  S-->>C: 304 Not Modified (без тела)
+```
 
 ## Зачем это нужно
 
@@ -33,7 +56,6 @@ import socket
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -47,7 +69,6 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
-
 
 server = HTTPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -96,7 +117,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 orders = []          # POST appends a new order each time
 profile = {}         # PUT replaces the same resource
 
-
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -116,7 +136,6 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
-
 
 server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -141,10 +160,8 @@ server.shutdown()
 ```python
 import base64
 
-
 def status_class(code):
     return {1: "informational", 2: "success", 3: "redirect", 4: "client error", 5: "server error"}[code // 100]
-
 
 print([(c, status_class(c)) for c in (101, 200, 204, 301, 304, 404, 429, 503)])
 
@@ -227,6 +244,170 @@ Set-Cookie: sid=abc123; HttpOnly; Max-Age=3600; Path=/; SameSite=Lax
 - ❌ Считать `401` и `403` одним и тем же → ✅ `401` — «не представился», `403` — «известен, но нельзя».
 - ❌ Хранить секреты в URL → ✅ URL попадают в журналы и историю; секреты передают в заголовках или теле.
 - ❌ Повторять `POST` после таймаута без защиты → ✅ ключ идемпотентности или `PUT`.
+
+## Подготовка к сценарию
+
+Нужен Python 3.12 или новее; библиотеки не требуются (`http.server`, `http.client`). Запуск: `python app.py`. Порт выбирает ядро; соединение клиента закрывается перед остановкой сервера.
+
+## Сценарий: API заказов с кэшированием и повтором запросов
+
+Небольшой HTTP-сервер хранит заказы в памяти и поддерживает `GET`, `POST`, `PUT`, `DELETE`. Клиент проверяет два свойства протокола, важных для надёжных интеграций: условные запросы с `ETag` (клиент не скачивает заново неизменившийся ответ) и поведение методов при повторе после таймаута (`POST` создаёт дубликаты, `PUT` — нет). Сервер и клиент работают в одном процессе на loopback.
+
+`app.py`:
+
+```python
+import hashlib
+import http.client
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+ORDERS = {1: {"item": "book", "qty": 1}}
+NEXT_ID = [2]
+
+class Api(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def reply(self, status, body=b"", headers=()):
+        self.send_response(status)
+        for k, v in headers:
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if body and self.command != "HEAD":
+            self.wfile.write(body)
+
+    def order_id(self):
+        try:
+            return int(self.path.rsplit("/", 1)[1])
+        except ValueError:
+            return None
+
+    def read_json(self):
+        return json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+
+    def do_GET(self):
+        oid = self.order_id()
+        if self.path.startswith("/orders/") and oid in ORDERS:
+            body = json.dumps(ORDERS[oid], sort_keys=True).encode()
+            etag = '"' + hashlib.sha256(body).hexdigest()[:8] + '"'
+            if self.headers.get("If-None-Match") == etag:
+                return self.reply(304, headers=[("ETag", etag)])
+            return self.reply(200, body, [("Content-Type", "application/json"),
+                                          ("ETag", etag), ("Cache-Control", "max-age=60")])
+        self.reply(404)
+
+    def do_POST(self):                      # not idempotent: every call creates
+        if self.path != "/orders":
+            return self.reply(404)
+        oid = NEXT_ID[0]
+        NEXT_ID[0] += 1
+        ORDERS[oid] = self.read_json()
+        self.reply(201, headers=[("Location", f"/orders/{oid}")])
+
+    def do_PUT(self):                       # idempotent: same call, same result
+        oid = self.order_id()
+        existed = oid in ORDERS
+        ORDERS[oid] = self.read_json()
+        self.reply(204 if existed else 201)
+
+    def do_DELETE(self):
+        self.reply(204 if ORDERS.pop(self.order_id(), None) is not None else 404)
+
+    def log_message(self, *args):
+        pass
+
+server = HTTPServer(("127.0.0.1", 0), Api)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+conn = http.client.HTTPConnection("127.0.0.1", server.server_port)
+
+def call(method, path, body=None, headers=None):
+    data = json.dumps(body) if body is not None else None
+    conn.request(method, path, data, headers or {})
+    r = conn.getresponse()
+    return r.status, r.read(), r
+
+status, body, r = call("GET", "/orders/1")
+etag = r.getheader("ETag")
+print("GET:", status, body.decode(), "| Cache-Control:", r.getheader("Cache-Control"))
+status, body, _ = call("GET", "/orders/1", headers={"If-None-Match": etag})
+print("GET with If-None-Match:", status, "body bytes:", len(body))
+print("GET unknown:", call("GET", "/orders/99")[0])
+
+# a client retries after a timeout: POST duplicates, PUT does not
+for _ in range(2):
+    call("POST", "/orders", {"item": "pen", "qty": 3})
+posted = [k for k, v in ORDERS.items() if v["item"] == "pen"]
+print("two POST retries created", len(posted), "orders")
+for _ in range(2):
+    print("PUT retry:", call("PUT", "/orders/50", {"item": "ink", "qty": 1})[0])
+print("orders with item ink:", sum(1 for v in ORDERS.values() if v["item"] == "ink"))
+
+# the cached copy becomes stale when the resource changes
+call("PUT", "/orders/1", {"item": "book", "qty": 2})
+status, body, _ = call("GET", "/orders/1", headers={"If-None-Match": etag})
+print("after update, old ETag:", status, body.decode())
+print("DELETE twice:", call("DELETE", "/orders/50")[0], call("DELETE", "/orders/50")[0])
+conn.close()
+server.shutdown()
+```
+
+```text
+GET: 200 {"item": "book", "qty": 1} | Cache-Control: max-age=60
+GET with If-None-Match: 304 body bytes: 0
+GET unknown: 404
+two POST retries created 2 orders
+PUT retry: 201
+PUT retry: 204
+orders with item ink: 1
+after update, old ETag: 200 {"item": "book", "qty": 2}
+DELETE twice: 204 404
+```
+
+### Разбор
+
+- Первый `GET` возвращает `200`, тело JSON и два заголовка: `ETag` — отпечаток версии ресурса, `Cache-Control: max-age=60` — разрешение хранить ответ минуту без обращения к серверу.
+- Повторный `GET` с `If-None-Match: <ETag>` получает `304 Not Modified` без тела (`body bytes: 0`): клиент использует свою копию, сеть экономит передачу данных. Неизвестный заказ — `404`.
+- Два повтора `POST /orders` создали два заказа: метод не идемпотентен, и клиент, не получивший ответ, не знает, выполнилось ли первое обращение. Два повтора `PUT /orders/50` дали `201` (создан) и `204` (уже был, заменён) и один заказ `ink`: идемпотентный метод безопасно повторять. Для `POST` тот же эффект даёт ключ идемпотентности, который клиент присылает в заголовке.
+- После изменения заказа старый `ETag` перестал совпадать, поэтому сервер ответил `200` с новым телом: условный запрос не вернёт устаревшее. Повтор `DELETE` даёт `204`, затем `404`: метод идемпотентен по состоянию (заказа нет), но статус ответа различается.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| публичный API, веб-страницы | HTTP: универсальный и поддерживается везде | собственный протокол |
+| неизменяемые данные, часто читаемые | `Cache-Control` и `ETag`, [CDN](../11-load-balancing-and-cdn/overview.ru.md) | запрос полного ответа каждый раз |
+| повтор запроса после таймаута | идемпотентные методы (`PUT`, `DELETE`) или ключ идемпотентности для `POST` | слепой повтор `POST` |
+| постоянный двусторонний поток событий | WebSocket, SSE ([модуль 09](../09-realtime-and-rpc/overview.ru.md)) | опрос раз в секунду |
+| много мелких запросов | HTTP/2 и HTTP/3 ([модуль 07](../07-http2-http3/overview.ru.md)) | HTTP/1.1 без keep-alive |
+| защита передачи | HTTPS ([модуль 06](../06-tls/overview.ru.md)) | HTTP по открытой сети |
+
+Сравнение с аналогами: HTTP/1.1 — текст, одно соединение обслуживает запросы по очереди; HTTP/2 мультиплексирует запросы бинарно, HTTP/3 переносит их на QUIC. REST-API — договорённость о том, как использовать методы и статусы; gRPC и GraphQL используют HTTP как транспорт, но задают свои форматы ([модуль 09](../09-realtime-and-rpc/overview.ru.md)). Для проверки безопасности веб-приложений см. [безопасность приложений](../../../application-security/overview.ru.md).
+
+## Попробуйте сами
+
+1. Отправьте `GET /orders/1` без `If-None-Match`. Какой статус и сколько байт тела?
+2. Выполните `PUT /orders/1` с тем же содержимым, что уже хранится, и повторите `GET` со старым `ETag`. Какой статус?
+3. Замените в повторах `PUT /orders/50` на `POST /orders`. Сколько заказов `ink` будет?
+
+<details>
+<summary>Ответы</summary>
+
+1. `200` и полное тело (26 байт): без условного заголовка сервер не знает, что у клиента уже есть копия.
+2. `304`: `ETag` вычисляется от содержимого, а оно не изменилось, поэтому отпечаток тот же. Запись без изменений не обесценивает кэш.
+3. Два: каждый `POST` создаёт новый заказ. Идемпотентность — свойство метода и реализации сервера, а не клиента.
+
+</details>
+
+## Итоги
+
+- Запрос состоит из метода, пути, заголовков и необязательного тела; ответ — из кода статуса, заголовков и тела.
+- Метод определяет смысл и идемпотентность: повторять безопасно `GET`, `PUT`, `DELETE`.
+- Класс статуса сообщает, кто виноват: 4xx — клиент, 5xx — сервер.
+- `ETag` и `If-None-Match` позволяют не скачивать неизменившийся ответ (`304`); `Cache-Control` разрешает хранить ответ.
+- HTTP не хранит состояние: сессия передаётся cookie или токеном.
+
+**Дальше:** как защитить этот обмен шифрованием — TLS в [модуле 06](../06-tls/basics.ru.md).
 
 ## Связанные материалы
 
