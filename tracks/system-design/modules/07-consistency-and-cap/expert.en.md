@@ -8,8 +8,8 @@ slug: 07-consistency-and-cap
 part: 2
 tags: [system-design, consistency, cap-theorem, isolation-levels, mvcc, write-skew, crdt]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-11-27
+status: draft
+updated: 2026-12-25
 ---
 
 # Consistency and CAP: expert
@@ -292,6 +292,15 @@ No: during a network partition a linearizable system cannot answer everyone.
 Different read versioning settings, for example `READ_COMMITTED_SNAPSHOT`.
 
 </details>
+
+## Code review checklist
+
+- [ ] The required consistency guarantee is named for every operation.
+- [ ] The isolation level is chosen explicitly; the anomalies it allows do not break invariants.
+- [ ] On a serialisation error the whole transaction is retried, not only `COMMIT`.
+- [ ] A retried transaction has no external side effects inside.
+- [ ] A compound operation on shared data is atomic, not a separate check and write.
+- [ ] Uniqueness is enforced by a constraint, not by a preliminary lookup.
 
 ## Related materials
 
