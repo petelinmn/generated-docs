@@ -86,3 +86,27 @@ public class SolutionsTests
     [Fact]
     public void Fare() => Assert.Equal(1_500, Exercises.FareCents(5, 10, 200, 100, 30, 1.5m));
 }
+
+public class GeohashTests
+{
+    [Fact]
+    public void Encodes_a_known_point()
+    {
+        Assert.Equal("u4pruydqqvj", Geohash.Encode(57.64911, 10.40744, 11));
+    }
+
+    [Fact]
+    public void A_shorter_hash_is_a_prefix_of_a_longer_one()
+    {
+        Assert.StartsWith(Geohash.Encode(55.75, 37.62, 5), Geohash.Encode(55.75, 37.62, 8));
+    }
+
+    [Fact]
+    public void Close_points_across_a_border_may_share_no_prefix()
+    {
+        var west = Geohash.Encode(51.5, -0.0001, 6);
+        var east = Geohash.Encode(51.5, 0.0001, 6);
+
+        Assert.NotEqual(west[0], east[0]);
+    }
+}

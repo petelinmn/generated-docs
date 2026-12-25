@@ -9,7 +9,7 @@ part: 3
 tags: [ride-hailing,geospatial,grid-index,dispatch,real-time,system-design]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-01
+updated: 2026-12-25
 ---
 
 # Сервис такси: продвинутая теория
@@ -86,6 +86,41 @@ public sealed class Dispatcher(TimeProvider clock, TimeSpan offerTime)
 
 Аэропорт или стадион собирают много водителей в одной клетке: клетки делают меньше там, где плотно, а регион разносят по нескольким узлам.
 
+## Жизненный цикл поездки
+
+```mermaid
+stateDiagram-v2
+  [*] --> searching
+  searching --> assigned : accept
+  searching --> cancelled : cancel or timeout
+  assigned --> searching : driver cancels
+  assigned --> cancelled : rider cancels
+  assigned --> started : pickup
+  started --> completed : dropoff
+```
+
+Каждый переход — условное обновление: оно срабатывает только из ожидаемого состояния. Частичный уникальный индекс запрещает водителю две активные поездки, даже если диспетчеров несколько:
+
+```sql
+CREATE UNIQUE INDEX one_active_ride_per_driver ON rides (driver_id)
+  WHERE state IN ('assigned', 'started');
+
+UPDATE rides SET state = 'assigned', driver_id = 'ann' WHERE id = 1 AND state = 'searching';  -- UPDATE 1
+UPDATE rides SET state = 'assigned', driver_id = 'bob' WHERE id = 1 AND state = 'searching';  -- UPDATE 0
+UPDATE rides SET state = 'assigned', driver_id = 'ann' WHERE id = 2 AND state = 'searching';
+-- ERROR:  duplicate key value violates unique constraint "one_active_ride_per_driver"
+```
+
+`UPDATE 0` значит «поездку уже забрали или отменили», а ошибка уникальности — «водитель занят». Обе ситуации штатные.
+
+## Поток положения
+
+- Соединение водителя постоянное (WebSocket, gRPC или MQTT): открывать его заново раз в 4 секунды дорого.
+- Обновление несёт время устройства или номер: запоздавшее не должно вернуть машину назад.
+- Запись с TTL в несколько интервалов: пропавший водитель исчезает из поиска сам.
+- Пассажиру шлют положение только его водителя.
+- История пишется пакетами в отдельный поток; точная геолокация — персональные данные со сроком хранения и ограниченным доступом.
+
 ## Частые ошибки
 
 - ❌ Отправлять заказ сразу всем: гонка и раздражение.
@@ -95,3 +130,4 @@ public sealed class Dispatcher(TimeProvider clock, TimeSpan offerTime)
 ## Источники
 
 - [Competing Consumers](https://learn.microsoft.com/azure/architecture/patterns/competing-consumers)
+- [Partial indexes (PostgreSQL)](https://www.postgresql.org/docs/17/indexes-partial.html)
