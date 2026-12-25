@@ -9,7 +9,7 @@ part: 1
 tags: [networking, http2, http3, quic, hpack, multiplexing, head-of-line-blocking, udp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # HTTP/2, HTTP/3 и QUIC: базовая теория
@@ -19,6 +19,33 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [HTTP](../05-http/overview.ru.md), [TLS и сертификаты](../06-tls/overview.ru.md) · **Время:** ~2 ч
+
+## О чём этот модуль
+
+[Модуль 05](../05-http/basics.ru.md) показал HTTP/1.1, где ответы идут по очереди, а [модуль 03](../03-tcp-and-udp/basics.ru.md) и [модуль 06](../06-tls/basics.ru.md) — цену соединения. HTTP/2 и HTTP/3 решают задачу «много мелких запросов» иначе. К концу модуля читатель умеет:
+
+- объяснить мультиплексирование и потоки HTTP/2;
+- описать кадры и сжатие заголовков (HPACK);
+- объяснить, чем HTTP/3 на QUIC отличается и от какой блокировки избавляет;
+- понимать, как клиент выбирает версию.
+
+## Модель: одна дорога против многополосной
+
+В HTTP/1.1 запросы по соединению идут по очереди, как машины на одной полосе: медленный ответ задерживает следующие. Браузеры открывали по шесть соединений на хост — по шесть «дорог», и каждая требует рукопожатий. **HTTP/2** разделяет одно соединение на **потоки** (streams): запросы и ответы режутся на **кадры** (frames), которые перемежаются на одном TCP-соединении (**мультиплексирование**), а заголовки сжимаются (**HPACK**). Но под HTTP/2 лежит один поток байтов TCP: потеря пакета останавливает все потоки (**head-of-line blocking** на уровне TCP). **HTTP/3** переносит потоки на **QUIC** — транспорт поверх UDP, где каждый поток доставляется независимо, а шифрование (TLS 1.3) встроено в рукопожатие. Версия выбирается при установлении соединения: HTTP/2 через ALPN в TLS ([модуль 06](../06-tls/basics.ru.md)), HTTP/3 через заголовок `Alt-Svc`.
+
+```mermaid
+flowchart LR
+  subgraph H1["HTTP/1.1"]
+    A1["соединение 1: запрос, запрос, ..."]
+    A2["соединение 2: запрос, запрос, ..."]
+  end
+  subgraph H2["HTTP/2"]
+    B["одно TCP: потоки 1..20 кадрами"]
+  end
+  subgraph H3["HTTP/3"]
+    C["одно QUIC: независимые потоки 1..20"]
+  end
+```
 
 ## Зачем это нужно
 
@@ -33,7 +60,6 @@ def http1_order(responses):
     """One response after another on a connection: a long first response blocks the rest."""
     return [(name, i) for name, size in responses for i in range(size)]
 
-
 def http2_order(responses):
     """Frames of different streams interleave round-robin on one connection."""
     remaining = {name: size for name, size in responses}
@@ -46,13 +72,11 @@ def http2_order(responses):
         i += 1
     return order
 
-
 def finish_times(order):
     done = {}
     for position, (name, _) in enumerate(order, start=1):
         done[name] = position                               # time = number of frames sent so far
     return done
-
 
 responses = [("big.js", 6), ("small.css", 2), ("icon.png", 1)]
 print(finish_times(http1_order(responses)))
@@ -76,11 +100,9 @@ import struct
 PREFACE = b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n"           # the client sends this first on every HTTP/2 connection
 FRAME_TYPES = {0: "DATA", 1: "HEADERS", 3: "RST_STREAM", 4: "SETTINGS", 6: "PING", 7: "GOAWAY", 8: "WINDOW_UPDATE"}
 
-
 def pack_frame(ftype, flags, stream_id, payload=b""):
     # 24-bit length, 8-bit type, 8-bit flags, 1 reserved bit + 31-bit stream id
     return len(payload).to_bytes(3, "big") + struct.pack("!BBI", ftype, flags, stream_id) + payload
-
 
 def parse_frames(data):
     pos, frames = 0, []
@@ -90,7 +112,6 @@ def parse_frames(data):
         frames.append((FRAME_TYPES.get(ftype, ftype), flags, stream_id & 0x7FFFFFFF, data[pos + 9:pos + 9 + length]))
         pos += 9 + length
     return frames
-
 
 settings = struct.pack("!HI", 0x3, 100)                 # SETTINGS_MAX_CONCURRENT_STREAMS = 100
 wire = (pack_frame(4, 0, 0, settings)                    # SETTINGS (stream 0 = the connection itself)
@@ -117,7 +138,6 @@ for frame in parse_frames(wire):
 ```python
 STATIC = {2: (":method", "GET"), 4: (":path", "/"), 7: (":scheme", "https")}   # a few static table entries
 
-
 class Encoder:
     """Minimal HPACK encoder without Huffman coding: static-table hits, literals, a dynamic table."""
 
@@ -142,7 +162,6 @@ class Encoder:
                 out += b"\x40" + bytes([len(name)]) + name.encode() + bytes([len(value)]) + value.encode()
                 self.dynamic.append((name, value))
         return out
-
 
 enc = Encoder()
 request = [(":method", "GET"), (":path", "/"), (":scheme", "https"), ("custom-key", "custom-header")]
@@ -170,7 +189,6 @@ def setup_rtts(stack):
     """Round trips before the first byte of an HTTP request can be sent (the TCP handshake counts as one)."""
     return {"TCP + TLS 1.2": 1 + 2, "TCP + TLS 1.3": 1 + 1, "QUIC": 1, "QUIC 0-RTT (resumption)": 0}[stack]
 
-
 rtt_ms = 80
 for stack in ("TCP + TLS 1.2", "TCP + TLS 1.3", "QUIC", "QUIC 0-RTT (resumption)"):
     print(f"{stack:26} {setup_rtts(stack)} RTT = {setup_rtts(stack) * rtt_ms} ms")
@@ -195,6 +213,116 @@ TCP с TLS 1.3 тратит две задержки, QUIC — одну (тран
 - ❌ Сохранять обходы HTTP/1.1 (склейка файлов, много доменов) без проверки → ✅ при мультиплексировании они часто вредят.
 - ❌ Считать, что QUIC «просто быстрый UDP» → ✅ в нём есть собственная надёжность, управление потоком и перегрузкой.
 - ❌ Открыть только UDP 443 для HTTP/3 и закрыть TCP 443 → ✅ нужен запасной путь по TCP.
+
+## Подготовка к сценарию
+
+Нужен Python 3.12 или новее; библиотеки не требуются. Запуск: `python app.py`. Все значения времени — модельные миллисекунды; потери, окно перегрузки и пропускная способность в модели не учитываются ([модуль 10](../10-congestion-control/basics.ru.md)).
+
+## Сценарий: загрузка страницы из 20 ресурсов по HTTP/1.1, HTTP/2 и HTTP/3
+
+Страница состоит из 20 небольших ресурсов; RTT равен 50 мс, передача одного ресурса — 1 мс. Модель считает время завершения каждого ресурса при разных версиях протокола: HTTP/1.1 (шесть соединений, в каждом запросы идут по очереди), HTTP/2 (одно соединение, все запросы сразу), HTTP/3 (одно QUIC-соединение, с возобновлением 0-RTT и без). Затем теряется один пакет ресурса 7. Это арифметическая модель без сети: она показывает порядок величин и механизм, но не заменяет измерений.
+
+`app.py`:
+
+```python
+RTT = 50          # ms, round-trip time
+TX = 1            # ms to transmit one small resource
+N = 20            # resources on the page
+TCP_TLS = 2 * RTT  # TCP handshake + TLS 1.3 handshake
+QUIC = 1 * RTT     # QUIC combines transport and TLS in one round trip
+
+def http11(conns=6):
+    """Each connection serves its requests one after another."""
+    done = []
+    for i in range(N):
+        wave = i // conns
+        done.append(TCP_TLS + (wave + 1) * (RTT + TX))
+    return done
+
+def http2():
+    """One connection, all requests sent at once, answers interleaved."""
+    return [TCP_TLS + RTT + (i + 1) * TX for i in range(N)]
+
+def http3(zero_rtt=False):
+    setup = 0 if zero_rtt else QUIC
+    return [setup + RTT + (i + 1) * TX for i in range(N)]
+
+def with_loss(done, lost_stream, blocks_others):
+    """One packet of `lost_stream` is lost; retransmission costs one RTT."""
+    out = list(done)
+    for i in range(N):
+        if i == lost_stream or (blocks_others and i > lost_stream):
+            out[i] += RTT
+    return out
+
+def report(name, done):
+    print(f"{name:34} page {max(done):4} ms, average resource {sum(done) / N:6.1f} ms")
+
+report("HTTP/1.1, 6 connections", http11())
+report("HTTP/1.1, 1 connection", http11(conns=1))
+report("HTTP/2, one TCP connection", http2())
+report("HTTP/3, one QUIC connection", http3())
+report("HTTP/3, 0-RTT resumption", http3(zero_rtt=True))
+print("--- one packet of resource 7 is lost ---")
+report("HTTP/2 (TCP blocks all behind)", with_loss(http2(), 7, True))
+report("HTTP/3 (only stream 7 waits)", with_loss(http3(), 7, False))
+```
+
+```text
+HTTP/1.1, 6 connections            page  304 ms, average resource  212.2 ms
+HTTP/1.1, 1 connection             page 1120 ms, average resource  635.5 ms
+HTTP/2, one TCP connection         page  170 ms, average resource  160.5 ms
+HTTP/3, one QUIC connection        page  120 ms, average resource  110.5 ms
+HTTP/3, 0-RTT resumption           page   70 ms, average resource   60.5 ms
+--- one packet of resource 7 is lost ---
+HTTP/2 (TCP blocks all behind)     page  220 ms, average resource  193.0 ms
+HTTP/3 (only stream 7 waits)       page  158 ms, average resource  113.0 ms
+```
+
+### Разбор
+
+- HTTP/1.1 с шестью соединениями загружает страницу за 304 мс: 100 мс на установление TCP и TLS и четыре «волны» по 51 мс, потому что 20 запросов делятся на 6 соединений. С одним соединением запросы идут строго по очереди: 1120 мс.
+- HTTP/2 отправляет все запросы сразу по одному соединению: 100 + 50 + 20 = 170 мс. Выигрыш — в отсутствии очередей и в одном рукопожатии вместо шести.
+- HTTP/3 экономит ещё один обмен, потому что QUIC совмещает транспортное и криптографическое рукопожатие: 120 мс; при возобновлении с данными в первом пакете (0-RTT) — 70 мс.
+- Потеря одного пакета ресурса 7: в HTTP/2 все данные за ним в одном потоке TCP ждут повторной передачи, и все ресурсы 7–19 получают +50 мс (страница — 220 мс, среднее — 193 мс). В HTTP/3 потоки независимы: ждёт только ресурс 7 (страница — 158 мс, среднее — 113 мс). Это блокировка в начале очереди на уровне транспорта (head-of-line blocking), которую HTTP/3 устраняет.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| страница с десятками ресурсов | HTTP/2 или HTTP/3 | HTTP/1.1 с шестью соединениями |
+| сети с потерями, мобильные клиенты | HTTP/3: потеря не блокирует соседние потоки | HTTP/2 по TCP |
+| много повторных подключений | HTTP/3 с 0-RTT, долгие соединения | рукопожатие на каждый запрос |
+| простой внутренний сервис, отладка curl | HTTP/1.1 | HTTP/2: сложнее читать вручную |
+| большие загрузки одного файла | любая версия, решает канал и [управление перегрузкой](../10-congestion-control/overview.ru.md) | рассчитывать на ускорение от версии |
+| межсервисный RPC | HTTP/2 (gRPC, [модуль 09](../09-realtime-and-rpc/overview.ru.md)) | текстовый HTTP/1.1 |
+
+Сравнение с аналогами: HTTP/2 сохраняет семантику HTTP/1.1 (методы, статусы, заголовки) и меняет только способ передачи, поэтому приложение почти не меняется. Старые приёмы под HTTP/1.1 — объединение файлов, домены-шарды — при HTTP/2 теряют смысл и иногда вредят. QUIC работает в пользовательском пространстве, а потому развивается быстрее, но нагружает процессор сильнее, а UDP иногда блокируют сетевые устройства, поэтому клиент держит запасной путь на TCP. Балансировщики и CDN ([модуль 11](../11-load-balancing-and-cdn/overview.ru.md)) обычно завершают HTTP/3 на границе.
+
+## Попробуйте сами
+
+1. Установите `RTT = 20`. Каково время страницы в HTTP/2 и в HTTP/1.1 с шестью соединениями?
+2. Разрешите HTTP/1.1 двадцать соединений. Каково время страницы и почему этого мало на практике?
+3. Пусть теряется последний ресурс (индекс 19). Как изменятся время страницы и среднее в HTTP/2?
+
+<details>
+<summary>Ответы</summary>
+
+1. HTTP/2: 40 + 20 + 20 = 80 мс; HTTP/1.1: 40 + 4 · 21 = 124 мс. С уменьшением RTT выигрыш от мультиплексирования сохраняется, но абсолютные числа падают.
+2. 100 + 51 = 151 мс: всё параллельно. Но двадцать соединений — это двадцать рукопожатий TLS и нагрузка на сервер, а браузеры ограничивают число соединений на хост.
+3. Ждёт только сам последний ресурс (+50 мс): страница — 220 мс, как и раньше, а среднее — около 163 мс вместо 193. Потеря ранних пакетов вредит больше, чем поздних, потому что за ними идёт больше потоков.
+
+</details>
+
+## Итоги
+
+- HTTP/2 мультиплексирует потоки по одному соединению и сжимает заголовки; семантика HTTP остаётся прежней.
+- Одно TCP-соединение под HTTP/2 означает блокировку всех потоков при потере пакета.
+- HTTP/3 использует QUIC: потоки независимы, рукопожатие совмещено с TLS 1.3, возможен 0-RTT.
+- Версия выбирается при установлении соединения: ALPN для HTTP/2, `Alt-Svc` для HTTP/3.
+- Выигрыш наибольший для страниц со множеством мелких ресурсов и сетей с потерями.
+
+**Дальше:** как открыть двустороннюю связь и вызывать функции удалённо — WebSocket, SSE и RPC в [модуле 09](../09-realtime-and-rpc/basics.ru.md); перед этим — прикладной интерфейс сокетов в [модуле 08](../08-sockets/basics.ru.md).
 
 ## Связанные материалы
 
