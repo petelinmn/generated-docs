@@ -8,8 +8,8 @@ slug: 06-transactions
 part: 2
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Транзакции: продвинутая теория
@@ -145,6 +145,32 @@ COMMIT;           -- rolls back              COMMIT;
 
 Через `deadlock_timeout` (по умолчанию 1 с) ожидающий процесс проверяет, нет ли цикла, и PostgreSQL прерывает одну из транзакций. Какую именно, предсказать трудно; в этом прогоне это была A.
 
+## Очередь заданий на таблице
+
+`FOR UPDATE SKIP LOCKED` позволяет нескольким исполнителям разбирать одну таблицу без ожидания друг друга. Один оператор выбирает задание и удаляет его:
+
+```sql
+BEGIN;
+DELETE FROM jobs
+WHERE id = (SELECT id FROM jobs ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1)
+RETURNING *;
+-- do the work, then COMMIT; a failure and ROLLBACK returns the job to the queue
+COMMIT;
+```
+
+Пока первый исполнитель держит задание 1, второй получает задание 2. Если исполнитель упал, транзакция откатывается и строка снова доступна. Длинная работа внутри такой транзакции задерживает очистку старых версий строк, поэтому для долгих заданий строку помечают «взято в работу» и фиксируют сразу.
+
+## Advisory lock: замок без строки
+
+Прикладная блокировка защищает то, чего нет в таблице: например, «ночной отчёт запускается в одном экземпляре».
+
+```text
+сеанс A:  SELECT pg_try_advisory_xact_lock(42);  -- t
+сеанс B:  SELECT pg_try_advisory_xact_lock(42);  -- f, пока A не завершил транзакцию
+```
+
+Число `42` — договорённость приложения, сервер не знает, что оно означает. Вариант `_xact_` снимается в конце транзакции; сеансовый `pg_advisory_lock` живёт до явного снятия или конца соединения и при пуле соединений легко «утекает».
+
 ## Лучшие практики
 
 - Держите транзакции короткими; медленную работу делайте вне их.
@@ -167,3 +193,4 @@ COMMIT;           -- rolls back              COMMIT;
 
 - [PostgreSQL 17: изоляция транзакций](https://www.postgresql.org/docs/17/transaction-iso.html)
 - [PostgreSQL 17: явные блокировки](https://www.postgresql.org/docs/17/explicit-locking.html)
+- [PostgreSQL 17: advisory locks](https://www.postgresql.org/docs/17/explicit-locking.html#ADVISORY-LOCKS)

@@ -8,8 +8,8 @@ slug: 06-transactions
 part: 2
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Transactions: expert
@@ -40,6 +40,25 @@ Transaction identifiers are 32-bit and wrap around. `VACUUM` freezes old rows so
 ### Serializable
 
 Serializable runs on snapshots as Repeatable Read does and additionally tracks read/write dependencies. When a dangerous pattern appears, one transaction is cancelled with `40001`. It does not block as strict locking would, but it requires retries. The documentation advises: declare `READ ONLY` where possible, limit active connections with a pool, avoid "idle in transaction", and drop explicit locks that are no longer needed.
+
+## Who blocks whom
+
+The `pg_blocking_pids` function links a waiting session to the one holding it:
+
+```sql
+SELECT a.wait_event_type, a.query AS blocked, b.state AS blocker_state, b.query AS blocker_query
+FROM pg_stat_activity a
+JOIN LATERAL unnest(pg_blocking_pids(a.pid)) AS p(pid) ON true
+JOIN pg_stat_activity b ON b.pid = p.pid;
+```
+
+```text
+ wait_event_type |                blocked                 | blocker_state |    blocker_query
+-----------------+----------------------------------------+---------------+---------------------
+ Lock            | UPDATE jobs SET payload='x' WHERE id=1 | active        | SELECT pg_sleep(4);
+```
+
+`blocker_query` is the last statement of the blocking session, not the one that took the lock: the row lock is held by an earlier `DELETE` of the same transaction. The state `idle in transaction` on the blocker means the server is waiting for the client.
 
 ## Reference
 
@@ -228,6 +247,14 @@ A lock on an application-chosen number; the database attaches no meaning to it. 
 
 </details>
 
+## Code review checklist
+
+- There are no network calls or waiting for a user inside a transaction.
+- "Read, compute, write" is protected: an atomic `UPDATE`, `FOR UPDATE`, a row version or Serializable.
+- The whole transaction is retried on `40001` and `40P01`.
+- Rows are locked in the same order everywhere.
+- A rule that spans several rows does not rely on Read Committed or Repeatable Read without a lock (write skew).
+
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
@@ -242,3 +269,4 @@ A lock on an application-chosen number; the database attaches no meaning to it. 
 - [PostgreSQL 17: client connection defaults](https://www.postgresql.org/docs/17/runtime-config-client.html)
 - [PostgreSQL 17: lock management settings](https://www.postgresql.org/docs/17/runtime-config-locks.html)
 - [PostgreSQL 17: sequence functions](https://www.postgresql.org/docs/17/functions-sequence.html)
+- [PostgreSQL 17: system information functions](https://www.postgresql.org/docs/17/functions-info.html)

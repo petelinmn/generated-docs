@@ -8,8 +8,8 @@ slug: 06-transactions
 part: 2
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Транзакции: экспертная теория
@@ -40,6 +40,25 @@ SELECT xmin, xmax, ctid, balance FROM accounts WHERE id = 1;   -- 791 | 0 | (0,3
 ### Serializable
 
 Serializable работает на снимках, как Repeatable Read, и дополнительно отслеживает зависимости чтения и записи. Когда возникает опасная картина, одна транзакция отменяется с кодом `40001`. Он не блокирует так, как строгие блокировки, но требует повторов. Документация советует: объявлять `READ ONLY`, где можно, ограничивать число активных соединений пулом, не допускать «idle in transaction» и убирать ставшие ненужными явные блокировки.
+
+## Кто кого блокирует
+
+Функция `pg_blocking_pids` связывает ожидающий сеанс с тем, кто его держит:
+
+```sql
+SELECT a.wait_event_type, a.query AS blocked, b.state AS blocker_state, b.query AS blocker_query
+FROM pg_stat_activity a
+JOIN LATERAL unnest(pg_blocking_pids(a.pid)) AS p(pid) ON true
+JOIN pg_stat_activity b ON b.pid = p.pid;
+```
+
+```text
+ wait_event_type |                blocked                 | blocker_state |    blocker_query
+-----------------+----------------------------------------+---------------+---------------------
+ Lock            | UPDATE jobs SET payload='x' WHERE id=1 | active        | SELECT pg_sleep(4);
+```
+
+`blocker_query` — последний оператор блокирующего сеанса, а не тот, что взял блокировку: замок на строку держит более ранний `DELETE` той же транзакции. Состояние `idle in transaction` у блокирующего означает, что сервер ждёт клиента.
 
 ## Справочник
 
@@ -228,6 +247,14 @@ Read Committed.
 
 </details>
 
+## Чек-лист code review
+
+- Внутри транзакции нет сетевых вызовов и ожидания пользователя.
+- «Прочитать, посчитать, записать» защищено: атомарный `UPDATE`, `FOR UPDATE`, версия строки или Serializable.
+- Транзакция повторяется целиком при `40001` и `40P01`.
+- Строки блокируются везде в одном порядке.
+- Правило, затрагивающее несколько строк, не опирается на Read Committed или Repeatable Read без блокировки (write skew).
+
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
@@ -242,3 +269,4 @@ Read Committed.
 - [PostgreSQL 17: настройки клиентских соединений](https://www.postgresql.org/docs/17/runtime-config-client.html)
 - [PostgreSQL 17: настройки блокировок](https://www.postgresql.org/docs/17/runtime-config-locks.html)
 - [PostgreSQL 17: функции последовательностей](https://www.postgresql.org/docs/17/functions-sequence.html)
+- [PostgreSQL 17: system information functions](https://www.postgresql.org/docs/17/functions-info.html)

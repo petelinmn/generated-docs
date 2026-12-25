@@ -8,8 +8,8 @@ slug: 06-transactions
 part: 2
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Transactions: advanced
@@ -145,6 +145,32 @@ COMMIT;           -- rolls back              COMMIT;
 
 After `deadlock_timeout` (1 s by default) a waiting process checks for a cycle and PostgreSQL aborts one of the transactions. Which one is hard to predict; in this run it was A.
 
+## A job queue on a table
+
+`FOR UPDATE SKIP LOCKED` lets several workers drain one table without waiting for each other. A single statement picks a job and deletes it:
+
+```sql
+BEGIN;
+DELETE FROM jobs
+WHERE id = (SELECT id FROM jobs ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1)
+RETURNING *;
+-- do the work, then COMMIT; a failure and ROLLBACK returns the job to the queue
+COMMIT;
+```
+
+While the first worker holds job 1, the second gets job 2. If a worker crashes, the transaction rolls back and the row is available again. Long work inside such a transaction delays the cleanup of old row versions, so for long jobs the row is marked "taken" and committed right away.
+
+## Advisory lock: a lock without a row
+
+An application lock protects something that is not in a table: for example, "the nightly report runs in one instance".
+
+```text
+session A:  SELECT pg_try_advisory_xact_lock(42);  -- t
+session B:  SELECT pg_try_advisory_xact_lock(42);  -- f until A finishes its transaction
+```
+
+The number `42` is an agreement of the application, the server does not know what it means. The `_xact_` variant is released at the end of the transaction; the session-level `pg_advisory_lock` lives until explicit release or the end of the connection and easily leaks with a connection pool.
+
 ## Best practices
 
 - Keep transactions short; do slow work outside them.
@@ -167,3 +193,4 @@ After `deadlock_timeout` (1 s by default) a waiting process checks for a cycle a
 
 - [PostgreSQL 17: transaction isolation](https://www.postgresql.org/docs/17/transaction-iso.html)
 - [PostgreSQL 17: explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html)
+- [PostgreSQL 17: advisory locks](https://www.postgresql.org/docs/17/explicit-locking.html#ADVISORY-LOCKS)
