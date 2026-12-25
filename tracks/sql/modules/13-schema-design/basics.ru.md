@@ -9,7 +9,7 @@ part: 3
 tags: [schema-design, normalization, denormalization, surrogate-key, many-to-many, soft-delete, temporal-data, jsonb, multi-tenancy, foreign-key]
 versions: "PostgreSQL 17.5, SQL:2023"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # Проектирование схемы: базовая теория
@@ -20,7 +20,28 @@ updated: 2026-12-15
 
 **Пререквизиты:** [DDL и ограничения](../06-ddl-and-constraints/basics.ru.md), [реляционная модель](../01-relational-model/basics.ru.md) · **Время:** ~2 ч
 
-PostgreSQL 17.5, вывод скопирован из запуска. Проектирование схемы — это выбор таблиц, ключей и ограничений так, чтобы факт хранился **в одном месте**, а недопустимые состояния были невозможны.
+## О чём этот модуль
+
+В [модуле 06](../06-ddl-and-constraints/basics.ru.md) ограничения изучались по одному, а в [модуле 01](../01-relational-model/basics.ru.md) — реляционная модель. Теперь они собираются в схему. К концу модуля читатель умеет:
+
+- находить в плоской таблице аномалии обновления, вставки и удаления;
+- разбивать данные на таблицы, связывать их ключами и оформлять связь «многие ко многим»;
+- переносить правила предметной области в ограничения схемы.
+
+## Модель: каждый факт в одном месте
+
+**Проектирование схемы** — выбор таблиц, ключей и ограничений так, чтобы каждый факт хранился в **одном месте**, а недопустимые состояния были невозможны. Аналогия — картотека библиотеки: адрес читателя записан в одной карточке читателя, а в карточках выдачи стоит только номер читателя; при переезде исправляют одну карточку. Процесс разбиения плоской таблицы на связанные называется **нормализацией** (normalization). Исключение — осознанное дублирование исторического факта (цена на момент заказа).
+
+```mermaid
+erDiagram
+  CUSTOMERS ||--o{ ORDERS : places
+  ORDERS ||--|{ ORDER_ITEMS : contains
+  PRODUCTS ||--o{ ORDER_ITEMS : "is in"
+```
+
+## Подготовка
+
+Все примеры выполняются подряд в пустой базе данных PostgreSQL 17 через `psql`: таблицы создаются в самих примерах, дополнительной подготовки не нужно. Таблицы сценария (`accounts`, `plans`, `subscriptions`) отдельные и с таблицами разделов не пересекаются.
 
 ## Проблема плоской таблицы
 
@@ -164,6 +185,157 @@ DETAIL:  Key (student_id, course_id)=(1, 10) already exists.
 | Время | `created_at`, `updated_at`, `deleted_at` (`timestamptz`) |
 | Логические | `is_active`, `has_...` или просто `active` |
 | Ограничения и индексы | явные имена: `orders_customer_id_fkey`, `accounts_email_active` |
+
+## Сценарий: подписки и правила в самой схеме
+
+Три приёма, которые переносят правила предметной области из приложения в схему: уникальность только среди «живых» записей при мягком удалении, справочник с внешним ключом и запрет пересекающихся периодов. Для запрета пересечений нужно расширение `btree_gist`.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+-- 1. Soft delete: an email must be unique only among live accounts
+CREATE TABLE accounts (
+  id         int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email      text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  deleted_at timestamptz
+);
+CREATE UNIQUE INDEX accounts_email_live ON accounts (lower(email)) WHERE deleted_at IS NULL;
+INSERT INTO accounts (email) VALUES ('ann@x.com');
+INSERT INTO accounts (email) VALUES ('ANN@x.com');
+UPDATE accounts SET deleted_at = now() WHERE email = 'ann@x.com';
+INSERT INTO accounts (email) VALUES ('ann@x.com');
+SELECT id, email, deleted_at IS NOT NULL AS deleted FROM accounts ORDER BY id;
+
+-- 2. A fixed set of values and a business rule in the schema
+CREATE TABLE plans (code text PRIMARY KEY, monthly_price numeric(8,2) NOT NULL CHECK (monthly_price >= 0));
+INSERT INTO plans VALUES ('free', 0), ('pro', 9.90);
+CREATE TABLE subscriptions (
+  id         int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  account_id int NOT NULL REFERENCES accounts(id),
+  plan       text NOT NULL REFERENCES plans(code),
+  period     daterange NOT NULL,
+  EXCLUDE USING gist (account_id WITH =, period WITH &&)
+);
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'free', '[2026-01-01,2026-03-01)');
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'pro', '[2026-02-01,2026-04-01)');
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'pro', '[2026-03-01,2026-04-01)');
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'gold', '[2026-05-01,2026-06-01)');
+
+-- 3. The schema answers the question without application code
+SELECT a.email, s.plan, lower(s.period) AS starts, upper(s.period) AS ends
+FROM subscriptions s JOIN accounts a ON a.id = s.account_id
+WHERE s.period @> DATE '2026-03-15'
+ORDER BY s.id;
+```
+
+```text
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE EXTENSION
+-- 1. Soft delete: an email must be unique only among live accounts
+CREATE TABLE accounts (
+  id         int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email      text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  deleted_at timestamptz
+);
+CREATE TABLE
+CREATE UNIQUE INDEX accounts_email_live ON accounts (lower(email)) WHERE deleted_at IS NULL;
+CREATE INDEX
+INSERT INTO accounts (email) VALUES ('ann@x.com');
+INSERT 0 1
+INSERT INTO accounts (email) VALUES ('ANN@x.com');
+ERROR:  duplicate key value violates unique constraint "accounts_email_live"
+DETAIL:  Key (lower(email))=(ann@x.com) already exists.
+UPDATE accounts SET deleted_at = now() WHERE email = 'ann@x.com';
+UPDATE 1
+INSERT INTO accounts (email) VALUES ('ann@x.com');
+INSERT 0 1
+SELECT id, email, deleted_at IS NOT NULL AS deleted FROM accounts ORDER BY id;
+ id |   email   | deleted 
+----+-----------+---------
+  1 | ann@x.com | t
+  3 | ann@x.com | f
+(2 rows)
+
+-- 2. A fixed set of values and a business rule in the schema
+CREATE TABLE plans (code text PRIMARY KEY, monthly_price numeric(8,2) NOT NULL CHECK (monthly_price >= 0));
+CREATE TABLE
+INSERT INTO plans VALUES ('free', 0), ('pro', 9.90);
+INSERT 0 2
+CREATE TABLE subscriptions (
+  id         int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  account_id int NOT NULL REFERENCES accounts(id),
+  plan       text NOT NULL REFERENCES plans(code),
+  period     daterange NOT NULL,
+  EXCLUDE USING gist (account_id WITH =, period WITH &&)
+);
+CREATE TABLE
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'free', '[2026-01-01,2026-03-01)');
+INSERT 0 1
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'pro', '[2026-02-01,2026-04-01)');
+ERROR:  conflicting key value violates exclusion constraint "subscriptions_account_id_period_excl"
+DETAIL:  Key (account_id, period)=(3, [2026-02-01,2026-04-01)) conflicts with existing key (account_id, period)=(3, [2026-01-01,2026-03-01)).
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'pro', '[2026-03-01,2026-04-01)');
+INSERT 0 1
+INSERT INTO subscriptions (account_id, plan, period) VALUES (3, 'gold', '[2026-05-01,2026-06-01)');
+ERROR:  insert or update on table "subscriptions" violates foreign key constraint "subscriptions_plan_fkey"
+DETAIL:  Key (plan)=(gold) is not present in table "plans".
+-- 3. The schema answers the question without application code
+SELECT a.email, s.plan, lower(s.period) AS starts, upper(s.period) AS ends
+FROM subscriptions s JOIN accounts a ON a.id = s.account_id
+WHERE s.period @> DATE '2026-03-15'
+ORDER BY s.id;
+   email   | plan |   starts   |    ends    
+-----------+------+------------+------------
+ ann@x.com | pro  | 2026-03-01 | 2026-04-01
+(1 row)
+```
+
+### Разбор
+
+- Раздел 1: частичный уникальный индекс `WHERE deleted_at IS NULL` по `lower(email)` отклонил `ANN@x.com` как дубликат живой записи, а после мягкого удаления тот же адрес зарегистрировался снова. Идентификатор 2 пропущен: неудавшаяся вставка израсходовала значение последовательности, и пропуски в идентификаторах — норма.
+- Раздел 2: первая подписка добавлена. Вторая пересекается с ней по датам, и исключающее ограничение (`EXCLUDE USING gist`) отклонило её с сообщением `conflicting key value violates exclusion constraint`. Подписка, начинающаяся 1 марта, не пересекается: верхняя граница `)` исключается, а нижняя `[` включается. Тариф `gold` отклонён внешним ключом на справочник `plans`.
+- Раздел 3: оператор `@>` («содержит») отвечает на вопрос «какая подписка действует 15 марта» без приложения: подходит только `pro`.
+
+## Когда что использовать
+
+| Ситуация | Подходит | Не подходит, лучше |
+|---|---|---|
+| данные меняются, нужна согласованность | нормализованная схема (3НФ) | одна плоская таблица |
+| исторический факт (цена в заказе, адрес доставки) | копия значения в строке заказа | ссылка на изменяемый справочник |
+| связь «многие ко многим» | таблица связи с составным ключом | массив идентификаторов в столбце |
+| фиксированный набор значений | справочник с внешним ключом или `CHECK` | произвольный текст без проверки |
+| «мягкое» удаление | частичный уникальный индекс по живым строкам | обычный `UNIQUE`: запретит повторную регистрацию |
+| правило «периоды не пересекаются» | `EXCLUDE USING gist` | проверка в приложении: гонки |
+| аналитика, чтение важнее записи | денормализованная витрина (см. [расширенные запросы](../14-advanced-queries/basics.ru.md)) | нормализация до предела |
+
+Сравнение с аналогами: Нормализованная схема — выбор по умолчанию для транзакционных систем. В документных базах ([MongoDB](../../../mongodb/overview.ru.md)) данные чаще вкладывают в один документ и дублируют: чтение быстрее, но обновление дубликатов ложится на приложение. Для аналитики схему намеренно денормализуют (звезда, широкие таблицы; см. [ClickHouse](../../../clickhouse/overview.ru.md)). Нормальные формы подробно разобраны в [модуле 01](../01-relational-model/advanced.ru.md), типы и ограничения — в [модуле 06](../06-ddl-and-constraints/basics.ru.md). ORM ([модуль 16](../16-sql-in-applications/basics.ru.md)) генерирует схему по классам, но решение о ключах и ограничениях остаётся за разработчиком.
+
+## Попробуйте сами
+
+1. Почему обычный `UNIQUE (email)` мешает мягкому удалению аккаунтов?
+2. Зачем в `order_items` хранится `unit_price`, если цена есть в `products`?
+3. Какой объект нужен для связи «многие ко многим» и где хранится оценка студента за курс?
+
+<details>
+<summary>Ответы</summary>
+
+1. Удалённая строка остаётся в таблице и занимает адрес навсегда; частичный уникальный индекс `WHERE deleted_at IS NULL` проверяет только живые строки (раздел 1 сценария).
+2. Это снимок цены на момент заказа: итог старых заказов не должен меняться вместе со справочником (раздел «Нормализация»).
+3. Таблица связи с составным первичным ключом; оценка — её столбец, потому что описывает пару «студент — курс» (раздел «Многие ко многим»).
+
+</details>
+
+## Итоги
+
+- Плоская таблица порождает аномалии обновления, вставки и удаления; нормализация хранит каждый факт один раз.
+- Таблицы связываются первичными и внешними ключами; ограничения не дают сохранить неверные данные.
+- Связь «многие ко многим» оформляется таблицей связи с составным ключом.
+- Историческое значение (цена в заказе) копируется намеренно.
+- Правила предметной области (уникальность живых строк, непересекающиеся периоды) выражаются ограничениями и индексами.
+
+**Дальше:** схема готова, но запросы бывают сложнее соединений и группировок. Продвинутые приёмы — в [модуле 14](../14-advanced-queries/basics.ru.md).
 
 ## Связанные материалы
 
