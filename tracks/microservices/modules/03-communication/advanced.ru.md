@@ -9,7 +9,7 @@ part: 1
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Взаимодействие сервисов: продвинутая теория
@@ -45,6 +45,47 @@ updated: 2026-12-23
 ## Паттерн «запрос-ответ поверх сообщений»
 
 Иногда сообщению нужен ответ: отправитель указывает **идентификатор корреляции** и адрес очереди ответов. Это сочетает развязку во времени и ожидание результата, но возвращает связь по времени: если ответ нужен немедленно, проще синхронный вызов.
+
+## Порядок внутри ключа: проверка на модели
+
+Общий порядок всех сообщений почти никогда не нужен, а порядок событий одного заказа нужен. Модель раскладывает события трёх заказов по двум разделам двумя способами; второй потребитель работает быстрее первого.
+
+```python
+# Order inside one key: the partition is chosen by the order id.
+import zlib
+
+events = [(order, step) for step in ("created", "paid", "shipped") for order in ("A", "B", "C")]
+
+def deliver(partition_of):
+    queues = [[], []]
+    for n, (order, step) in enumerate(events):
+        queues[partition_of(n, order)].append((order, step))
+    # The second consumer is faster, so its whole queue is processed first.
+    return queues[1] + queues[0]
+
+def broken_orders(processed):
+    seen = {}
+    for order, step in processed:
+        seen.setdefault(order, []).append(step)
+    return sorted(o for o, steps in seen.items() if steps != ["created", "paid", "shipped"])
+
+round_robin = deliver(lambda n, order: n % 2)
+by_key = deliver(lambda n, order: zlib.crc32(order.encode()) % 2)
+
+print("round robin, broken:", broken_orders(round_robin))
+print("by order id, broken:", broken_orders(by_key))
+```
+
+Вывод:
+
+```text
+round robin, broken: ['A', 'B', 'C']
+by order id, broken: []
+```
+
+При раздаче по кругу события одного заказа расходятся по разным потребителям, и «оплачен» обрабатывается раньше «создан» — сломаны все три заказа. Когда раздел выбирается по идентификатору заказа, порядок сохраняется при любой скорости потребителей. Хэш взят устойчивый (`crc32`): встроенный `hash` строк в Python различается между запусками.
+
+Порядок по ключу теряется и по другим причинам: изменение числа разделов меняет соответствие ключей, а отложенный повтор одного сообщения пропускает вперёд следующие.
 
 ## Когда использовать
 
