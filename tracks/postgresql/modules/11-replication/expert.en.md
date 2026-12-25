@@ -8,8 +8,8 @@ slug: 11-replication
 part: 3
 tags: [replication,wal,logical-replication,failover]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Replication: expert
@@ -231,6 +231,15 @@ Two nodes accept writes at once; fencing is required.
 Not in core; external tools provide it.
 
 </details>
+
+## Code review checklist
+
+- The application does not read from a replica what it has just written without accounting for the lag.
+- Every slot has an owner, monitoring and a `max_slot_wal_keep_size` limit.
+- With logical replication a schema change goes to the subscriber first.
+- Replicated tables have a replica identity.
+- With synchronous replication there are at least two candidates.
+- The failover plan says how the old primary is fenced off.
 
 ## Cheat sheet
 

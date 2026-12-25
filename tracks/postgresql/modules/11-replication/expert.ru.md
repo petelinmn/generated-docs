@@ -8,8 +8,8 @@ slug: 11-replication
 part: 3
 tags: [replication,wal,logical-replication,failover]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Репликация: экспертная теория
@@ -231,6 +231,15 @@ DETAIL:  Column used in the publication WHERE expression is not part of the repl
 В ядре нет; используют внешние средства.
 
 </details>
+
+## Чек-лист code review
+
+- Приложение не читает с реплики то, что только что записало, без учёта отставания.
+- У каждого слота есть владелец, мониторинг и предел `max_slot_wal_keep_size`.
+- Изменение схемы при логической репликации идёт сначала на подписчика.
+- У реплицируемых таблиц есть replica identity.
+- При синхронной репликации есть не меньше двух кандидатов.
+- В плане переключения описано, как изолируется старый primary.
 
 ## Шпаргалка
 
