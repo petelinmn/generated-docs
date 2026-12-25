@@ -9,7 +9,7 @@ part: 3
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Migrating from a monolith: advanced
@@ -50,6 +50,56 @@ Real requests are duplicated to the new implementation, the results are compared
 ## The "interception" pattern
 
 For complicated places an interceptor is sometimes placed inside the monolith instead of a facade in front of it: via events or the monolith's database. It is a temporary measure; it grows into debt if not removed.
+
+## Shadow comparison as a model
+
+Before switching, the new code receives the same requests as the old one, while the old one still answers.
+
+```python
+# Shadow mode: the old code answers, the new one is only compared with it.
+def old_total(items, coupon):
+    total = sum(items)
+    if coupon and total >= 100:         # a rule nobody wrote down
+        total -= total * 10 // 100
+    return total
+
+def new_total(items, coupon):
+    total = sum(items)
+    if coupon:
+        total -= total * 10 // 100
+    return total
+
+mismatches = []
+
+def handle(request):
+    answer = old_total(*request)
+    try:
+        candidate = new_total(*request)
+        if candidate != answer:
+            mismatches.append((request, answer, candidate))
+    except Exception as error:          # the new code must not break the request
+        mismatches.append((request, answer, repr(error)))
+    return answer
+
+requests = [([60, 70], True), ([30, 20], True), ([200], False), ([99], True), ([100], True)]
+for r in requests:
+    handle(r)
+print(f"compared {len(requests)}, differ {len(mismatches)}")
+for request, old, new in mismatches:
+    print(f"  items={request[0]} coupon={request[1]}: old={old} new={new}")
+```
+
+Output:
+
+```text
+compared 5, differ 2
+  items=[30, 20] coupon=True: old=50 new=45
+  items=[99] coupon=True: old=99 new=90
+```
+
+The differences uncovered a rule written down nowhere: the discount applies only from 100. The request with exactly 100 matched, so that is the boundary. An error in the new code is caught: the shadow path must not affect the answer.
+
+The shadow call runs asynchronously so as not to add latency, and without side effects: in this mode the new code sends no emails, takes no money and writes nothing. The comparison is normalised — item order, time and generated identifiers always differ. Every difference is examined: sometimes it is the old code that is wrong, and whether to carry the bug over or fix it is a business decision.
 
 ## When to use
 

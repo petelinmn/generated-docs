@@ -9,7 +9,7 @@ part: 3
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Миграция с монолита: продвинутая теория
@@ -50,6 +50,56 @@ updated: 2026-12-23
 ## Паттерн «перехват»
 
 Для сложных мест вместо фасада перед монолитом иногда ставят перехватчик внутри: через события или базу монолита. Это временная мера; она растёт в долг, если не удалить.
+
+## Теневое сравнение на модели
+
+Перед переключением новый код получает те же запросы, что и старый, но отвечает по-прежнему старый.
+
+```python
+# Shadow mode: the old code answers, the new one is only compared with it.
+def old_total(items, coupon):
+    total = sum(items)
+    if coupon and total >= 100:         # a rule nobody wrote down
+        total -= total * 10 // 100
+    return total
+
+def new_total(items, coupon):
+    total = sum(items)
+    if coupon:
+        total -= total * 10 // 100
+    return total
+
+mismatches = []
+
+def handle(request):
+    answer = old_total(*request)
+    try:
+        candidate = new_total(*request)
+        if candidate != answer:
+            mismatches.append((request, answer, candidate))
+    except Exception as error:          # the new code must not break the request
+        mismatches.append((request, answer, repr(error)))
+    return answer
+
+requests = [([60, 70], True), ([30, 20], True), ([200], False), ([99], True), ([100], True)]
+for r in requests:
+    handle(r)
+print(f"compared {len(requests)}, differ {len(mismatches)}")
+for request, old, new in mismatches:
+    print(f"  items={request[0]} coupon={request[1]}: old={old} new={new}")
+```
+
+Вывод:
+
+```text
+compared 5, differ 2
+  items=[30, 20] coupon=True: old=50 new=45
+  items=[99] coupon=True: old=99 new=90
+```
+
+Расхождения нашли правило, которого нет ни в одном описании: скидка действует только от 100. Запрос с суммой ровно 100 совпал, поэтому граница именно такая. Ошибка нового кода перехватывается: теневой путь не должен влиять на ответ.
+
+Теневой вызов выполняют асинхронно, чтобы не добавлять задержку, и без побочных эффектов: письма, списания и записи новый код в этом режиме не делает. Сравнение нормализуют — порядок элементов, время, сгенерированные идентификаторы различаются всегда. Каждое расхождение разбирают: иногда ошибается как раз старый код, и это решение бизнеса — переносить ошибку или исправлять.
 
 ## Когда использовать
 
