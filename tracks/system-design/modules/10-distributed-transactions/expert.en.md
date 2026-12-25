@@ -9,7 +9,7 @@ part: 2
 tags: [system-design, distributed-transactions, two-phase-commit, saga, outbox, inbox, idempotency]
 versions: ".NET 11, C# 15; Microsoft.Data.Sqlite 11.0.0"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Distributed transactions: expert
@@ -260,6 +260,15 @@ Lower latency and query load, at the price of extra infrastructure.
 It usually needs a distributed transaction, which is off by default and not available everywhere; an outbox or a saga is more often needed.
 
 </details>
+
+## Code review checklist
+
+- [ ] Saga state is saved before the next step and survives a restart.
+- [ ] Every step and compensation is idempotent.
+- [ ] A failed compensation does not stop the others and is visible to an operator.
+- [ ] Irreversible actions come after the point where the saga can still be cancelled.
+- [ ] The outbox is marked sent after publishing; parallel relays do not take the same rows.
+- [ ] A process change is compatible with instances already running.
 
 ## Related materials
 
