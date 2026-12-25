@@ -9,7 +9,7 @@ part: 3
 tags: [system-design, disaster-recovery, multi-region, failover, rpo-rto, backups, crdt]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Multi-region and recovery: expert
@@ -256,6 +256,15 @@ Actual RTO and RPO, deviations and fixes with owners.
 No: the system and its dependencies change.
 
 </details>
+
+## Code review checklist
+
+- [ ] Time is stored and transferred with an offset or in UTC.
+- [ ] Data modified in several regions has a chosen and tested conflict resolution rule.
+- [ ] The standby region does not depend on services of the primary one.
+- [ ] RPO and RTO are verified by drills, including a restore from backup.
+- [ ] Clients reconnect and resolve the name again instead of keeping the old address.
+- [ ] A failback procedure is described.
 
 ## Related materials
 
