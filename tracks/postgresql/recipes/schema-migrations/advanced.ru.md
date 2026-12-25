@@ -8,8 +8,8 @@ slug: schema-migrations
 part: 2
 tags: [schema-migrations,ddl,locks,zero-downtime]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Миграции схемы: для production
@@ -60,6 +60,39 @@ ALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE USING INDEX users_email_
 ```
 
 `CONCURRENTLY` нельзя выполнить внутри транзакции: такую миграцию помечают в инструменте как нетранзакционную.
+
+## Внешний ключ без долгой блокировки
+
+Как и `CHECK`, внешний ключ добавляют в два шага. `NOT VALID` сразу проверяет новые строки, а старые — позже:
+
+```sql
+ALTER TABLE o ADD CONSTRAINT o_c_fk FOREIGN KEY (c_id) REFERENCES c NOT VALID;
+INSERT INTO o VALUES (3, 98);            -- ERROR: Key (c_id)=(98) is not present
+ALTER TABLE o VALIDATE CONSTRAINT o_c_fk; -- ERROR: Key (c_id)=(99) is not present
+DELETE FROM o WHERE id = 2;               -- fix the old bad row
+ALTER TABLE o VALIDATE CONSTRAINT o_c_fk; -- ALTER TABLE
+```
+
+Провал `VALIDATE` не удаляет ограничение: новые строки по-прежнему защищены, и проверку повторяют после исправления данных.
+
+## Повтор по lock_timeout
+
+`lock_timeout` прерывает миграцию, а не ждёт замок. Без повтора развёртывание упадёт из-за одного долгого запроса:
+
+```bash
+for i in 1 2 3 4 5; do
+  psql -X -q -v ON_ERROR_STOP=1 -f migration.sql && break
+  sleep 0.5
+done
+```
+
+```text
+ERROR:  canceling statement due to lock timeout
+ERROR:  canceling statement due to lock timeout
+(the third attempt succeeded)
+```
+
+В начале `migration.sql` стоит `SET lock_timeout = '200ms';`. Повторять можно только миграцию из одной транзакции или идемпотентную. После последней неудачной попытки скрипт должен завершиться с ошибкой.
 
 ## Частые ошибки
 

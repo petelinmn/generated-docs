@@ -8,8 +8,8 @@ slug: schema-migrations
 part: 2
 tags: [schema-migrations,ddl,locks,zero-downtime]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Schema migrations: scale and edge cases
@@ -90,6 +90,14 @@ An invalid index that must be dropped.
 Expand/contract over several releases.
 
 </details>
+
+## Code review checklist
+
+- The migration is compatible with the previous version of the application.
+- `lock_timeout` is set, there is a retry and a clear failure after it.
+- Data is moved in batches, not with one `UPDATE`.
+- Constraints are added with `NOT VALID`, indexes with `CONCURRENTLY` outside a transaction.
+- Already applied migrations are not changed.
 
 ## Related materials
 

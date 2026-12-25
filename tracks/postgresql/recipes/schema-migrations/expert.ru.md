@@ -8,8 +8,8 @@ slug: schema-migrations
 part: 2
 tags: [schema-migrations,ddl,locks,zero-downtime]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Миграции схемы: масштаб и краевые случаи
@@ -90,6 +90,14 @@ COMMIT;
 Expand/contract в несколько релизов.
 
 </details>
+
+## Чек-лист code review
+
+- Миграция совместима с предыдущей версией приложения.
+- Задан `lock_timeout`, есть повтор и понятный провал после него.
+- Данные переносятся порциями, а не одним `UPDATE`.
+- Ограничения добавляются через `NOT VALID`, индексы — `CONCURRENTLY` вне транзакции.
+- Уже применённые миграции не изменены.
 
 ## Связанные материалы
 
