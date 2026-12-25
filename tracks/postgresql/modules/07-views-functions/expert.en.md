@@ -8,8 +8,8 @@ slug: 07-views-functions
 part: 2
 tags: [view, materialized-view, plpgsql, stored-procedure, trigger]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Views and functions: expert
@@ -48,6 +48,18 @@ RESET ROLE;
 ```
 
 For `SECURITY DEFINER` set `search_path` to schemas untrusted users cannot write to, with `pg_temp` last, and `REVOKE EXECUTE ... FROM PUBLIC` before granting it to whoever needs it.
+
+## Trigger firing order
+
+Several triggers of the same timing and level fire in alphabetical order of their names, not in creation order. The `b_second` trigger is created before `a_first`, each appends its letter:
+
+```sql
+CREATE TRIGGER b_second BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION add('B');
+CREATE TRIGGER a_first  BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION add('A');
+INSERT INTO t VALUES ('>') RETURNING v;   -- >AB
+```
+
+A `BEFORE` trigger receives the row already changed by the previous ones. If the order matters, it is fixed with name prefixes (`a_`, `b_`) or the logic is merged into one function.
 
 ## Reference
 
@@ -257,6 +269,14 @@ Results may be computed once and reused, so stale values appear.
 The same columns in the same order and types; new columns only at the end.
 
 </details>
+
+## Code review checklist
+
+- The volatility of a function (`IMMUTABLE`, `STABLE`, `VOLATILE`) matches what it reads and changes.
+- `SECURITY DEFINER` comes with `SET search_path` and `REVOKE EXECUTE ... FROM PUBLIC`.
+- Dynamic SQL is built with `format` using `%I` and `%L`, or with `USING`.
+- A trigger does not do what a constraint or a generated column can express, and does not depend on name order implicitly.
+- A materialized view has a refresh schedule and a unique index for `CONCURRENTLY`.
 
 ## Related materials
 

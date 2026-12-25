@@ -8,8 +8,8 @@ slug: 07-views-functions
 part: 2
 tags: [view, materialized-view, plpgsql, stored-procedure, trigger]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Представления и функции: экспертная теория
@@ -48,6 +48,18 @@ RESET ROLE;
 ```
 
 Для `SECURITY DEFINER` задавайте `search_path` из схем, куда недоверенные пользователи не могут писать, с `pg_temp` в конце, и делайте `REVOKE EXECUTE ... FROM PUBLIC` перед выдачей права тем, кому оно нужно.
+
+## Порядок срабатывания триггеров
+
+Несколько триггеров одного момента и уровня выполняются по алфавиту имён, а не в порядке создания. Триггер `b_second` создан раньше `a_first`, каждый дописывает свою букву:
+
+```sql
+CREATE TRIGGER b_second BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION add('B');
+CREATE TRIGGER a_first  BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION add('A');
+INSERT INTO t VALUES ('>') RETURNING v;   -- >AB
+```
+
+`BEFORE`-триггер получает строку, уже изменённую предыдущими. Если порядок важен, его фиксируют префиксами в именах (`a_`, `b_`) либо объединяют логику в одной функции.
 
 ## Справочник
 
@@ -257,6 +269,14 @@ SELECT f_strict(NULL), f_loose(NULL);   -- NULL | 1, one notice only
 Те же колонки в том же порядке и с теми же типами; новые — только в конец.
 
 </details>
+
+## Чек-лист code review
+
+- Изменчивость функции (`IMMUTABLE`, `STABLE`, `VOLATILE`) соответствует тому, что она читает и меняет.
+- `SECURITY DEFINER` идёт вместе с `SET search_path` и `REVOKE EXECUTE ... FROM PUBLIC`.
+- Динамический SQL строится через `format` с `%I` и `%L` или `USING`.
+- Триггер не делает того, что выражается ограничением или вычисляемым столбцом, и не зависит от порядка имён неявно.
+- У материализованного представления есть расписание обновления и уникальный индекс для `CONCURRENTLY`.
 
 ## Связанные материалы
 
