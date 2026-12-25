@@ -8,8 +8,8 @@ slug: 12-backups-and-recovery
 part: 3
 tags: [backup,pg-dump,pg-basebackup,point-in-time-recovery,wal]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Backups: expert
@@ -209,6 +209,14 @@ WAL piles up in `pg_wal`; when the disk fills, the server stops.
 Less volume; lose any link of the chain and you cannot restore.
 
 </details>
+
+## Code review checklist
+
+- Restoring from a backup is tested regularly, not only creating it.
+- The backup includes roles and tablespaces (`pg_dumpall --globals-only`), not only the database.
+- Backups are stored apart from the database server and protected from deletion by the same account.
+- The acceptable data loss and recovery time are defined, and the backup method meets them.
+- The restore script stops at the first error and writes into an empty database.
 
 ## Cheat sheet
 
