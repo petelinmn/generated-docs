@@ -9,7 +9,7 @@ part: 1
 tags: [interpreter, tree-walking, environment, scope, closure, visitor, evaluation, runtime-error]
 versions: "Python 3.12+ (examples run on 3.10)"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Интерпретатор по дереву: основы
@@ -19,6 +19,27 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [парсинг](../03-parsing/basics.ru.md) · **Время:** ~2 ч
+
+## О чём этот модуль
+
+[Модуль 03](../03-parsing/basics.ru.md) строил дерево программы. Здесь это дерево выполняется напрямую: интерпретатор обходит узлы и вычисляет значения. Пререквизит — разбор дерева и рекурсия. К концу модуля читатель умеет:
+
+- написать интерпретатор по дереву: выражения, переменные, ветвления и циклы;
+- устроить окружения (области видимости) и объяснить замыкания;
+- сообщать об ошибках времени выполнения в терминах языка;
+- защитить интерпретатор от бесконечного цикла и объяснить, чем обход дерева уступает компиляции.
+
+## Модель: чтение рецепта по шагам
+
+**Интерпретатор обхода дерева** (tree-walking interpreter) выполняет программу, рекурсивно вычисляя узлы AST: число даёт значение, сложение вычисляет обе ветви и складывает результаты, `if` вычисляет условие и выбирает ветвь. Аналогия — повар, который читает рецепт строка за строкой и сразу готовит, ничего не заучивая заранее. Значения переменных хранятся в **окружении** (environment) — таблице «имя → значение»; для вложенных областей видимости окружения образуют цепочку, где поиск имени идёт от внутреннего окружения к внешнему. **Замыкание** (closure) — функция вместе с окружением, в котором она создана. Такой интерпретатор — самый простой способ дать языку жизнь, но каждый узел заново разбирается при каждом выполнении, поэтому он медленнее байт-кода.
+
+```mermaid
+flowchart TD
+  P["программа (AST)"] --> E["evaluate(node, env)"]
+  E -->|число| V["значение"]
+  E -->|имя| L["поиск в цепочке окружений"]
+  E -->|операция| R["вычислить обе ветви<br/>и применить"]
+```
 
 ## Подготовка
 
@@ -31,17 +52,14 @@ updated: 2026-12-09
 import re
 from typing import NamedTuple
 
-
 class Token(NamedTuple):
     kind: str
     text: str
     line: int
     col: int
 
-
 class LexError(Exception):
     pass
-
 
 KEYWORDS = {"let", "if", "else", "while", "print"}
 TOKEN_SPEC = [                                   # the ORDER matters: the first alternative that matches wins
@@ -56,7 +74,6 @@ TOKEN_SPEC = [                                   # the ORDER matters: the first 
     ("MISMATCH", r"."),
 ]
 MASTER = re.compile("|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPEC))
-
 
 def tokenize(source):
     """Generate tokens lazily, tracking line and column (both start at 1)."""
@@ -87,27 +104,22 @@ def tokenize(source):
 ```python
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class Num:
     value: object
-
 
 @dataclass(frozen=True)
 class Str:
     value: str
 
-
 @dataclass(frozen=True)
 class Var:
     name: str
-
 
 @dataclass(frozen=True)
 class Unary:
     op: str
     operand: object
-
 
 @dataclass(frozen=True)
 class Binary:
@@ -115,29 +127,24 @@ class Binary:
     left: object
     right: object
 
-
 @dataclass(frozen=True)
 class Call:
     func: str
     args: tuple
-
 
 @dataclass(frozen=True)
 class Let:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Assign:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Print:
     value: object
-
 
 @dataclass(frozen=True)
 class If:
@@ -145,20 +152,16 @@ class If:
     then: tuple
     otherwise: tuple
 
-
 @dataclass(frozen=True)
 class While:
     cond: object
     body: tuple
 
-
 class ParseError(Exception):
     pass
 
-
 PRECEDENCE = {"==": 1, "!=": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, "*": 3, "/": 3, "%": 3}
 STATEMENT_START = {"let", "print", "if", "while"}
-
 
 class Parser:
     """Recursive descent for statements, precedence climbing for expressions."""
@@ -297,7 +300,6 @@ class Parser:
                 return
             self.advance()
 
-
 def parse_expression(source):
     parser = Parser(source)
     expression = parser.expression()
@@ -305,10 +307,8 @@ def parse_expression(source):
         parser.error("expected the end of the expression")
     return expression
 
-
 def parse_program(source, recover=False):
     return Parser(source).program(recover)
-
 
 def sexp(node):
     """A compact S-expression view of an AST, for printing."""
@@ -355,7 +355,6 @@ def sexp(node):
 class RuntimeErr(Exception):
     pass
 
-
 class Env:
     """One scope: a dict of variables plus a link to the enclosing scope."""
 
@@ -382,13 +381,10 @@ class Env:
     def assign(self, name, value):
         self.lookup(name).vars[name] = value
 
-
 BUILTINS = {"abs": (1, abs), "max": (2, max), "min": (2, min), "len": (1, len)}
-
 
 def show(value):
     return {True: "true", False: "false"}.get(value, str(value)) if isinstance(value, bool) else str(value)
-
 
 class Interpreter:
     def __init__(self, max_steps=100_000):
@@ -482,7 +478,6 @@ class Interpreter:
         if len(node.args) != arity:
             raise RuntimeErr(f"{node.func}() takes {arity} argument(s), got {len(node.args)}")
         return function(*[self.evaluate(arg, env) for arg in node.args])
-
 
 def run(source, **options):
     return Interpreter(**options).run(source)
@@ -611,6 +606,133 @@ step limit exceeded (infinite loop?)
 - ❌ Исключения хост-языка видны пользователю → ✅ перехватывайте и превращайте в ошибки языка.
 - ❌ Выполнять программу, не проверив типы операндов → ✅ проверять в `apply`.
 - ❌ Печатать прямо в `print` → ✅ накапливать вывод, чтобы можно было тестировать.
+
+## Сценарий: обход дерева и компиляция в замыкания
+
+Тот же интерпретатор выражений в двух вариантах. Обход дерева (`evaluate`) при каждом вычислении снова смотрит на вид узла. Компиляция в замыкания (`compile_tree`) один раз превращает дерево в вложенные функции, и вычисление сводится к их вызову. Результаты сравниваются, измеряется выигрыш, показывается ошибка неопределённой переменной и предел рекурсии для очень глубокого дерева. Скрипт самодостаточен и не использует интерпретатор мини-языка из этого модуля.
+
+`app.py`:
+
+```python
+import time
+
+# An expression tree as nested tuples: ("num", 3), ("var", "x"), ("+", left, right), ("*", left, right)
+tree = ("+", ("*", ("var", "x"), ("num", 3)), ("+", ("var", "y"), ("num", 1)))
+
+# 1. Tree walking: every evaluation re-reads the tree and dispatches on the node kind
+def evaluate(node, env):
+    kind = node[0]
+    if kind == "num":
+        return node[1]
+    if kind == "var":
+        return env[node[1]]
+    left, right = evaluate(node[1], env), evaluate(node[2], env)
+    return left + right if kind == "+" else left * right
+
+# 2. Closure compilation: dispatch happens once, evaluation only calls prepared functions
+def compile_tree(node):
+    kind = node[0]
+    if kind == "num":
+        value = node[1]
+        return lambda env: value
+    if kind == "var":
+        name = node[1]
+        return lambda env: env[name]
+    left, right = compile_tree(node[1]), compile_tree(node[2])
+    if kind == "+":
+        return lambda env: left(env) + right(env)
+    return lambda env: left(env) * right(env)
+
+run = compile_tree(tree)
+env = {"x": 4, "y": 10}
+print("tree walk:", evaluate(tree, env), "| closures:", run(env))
+
+# 3. A runtime error carries the failing node, not a Python traceback of the host
+def safe_evaluate(node, env):
+    try:
+        return evaluate(node, env)
+    except KeyError as error:
+        return f"undefined variable {error.args[0]!r}"
+
+print(safe_evaluate(tree, {"x": 1}))
+
+# 4. The same program run many times: compare the two strategies
+def best_time(fn, repeats=5, loops=20000):
+    times = []
+    for _ in range(repeats):
+        start = time.perf_counter()
+        for i in range(loops):
+            fn(i)
+        times.append(time.perf_counter() - start)
+    return min(times)
+
+walk = best_time(lambda i: evaluate(tree, {"x": i, "y": 2}))
+closure = best_time(lambda i: run({"x": i, "y": 2}))
+print("results agree for 1000 inputs:", all(evaluate(tree, {"x": i, "y": 2}) == run({"x": i, "y": 2}) for i in range(1000)))
+print("closures at least 1.2x faster than tree walking:", walk > 1.2 * closure)
+
+# 5. Recursion depth is the limit of a tree walker: a very deep tree fails in the host
+deep = ("num", 1)
+for _ in range(5000):
+    deep = ("+", deep, ("num", 1))
+try:
+    evaluate(deep, {})
+except RecursionError:
+    print("depth 5000: RecursionError in the host interpreter")
+```
+
+```text
+tree walk: 23 | closures: 23
+undefined variable 'y'
+results agree for 1000 inputs: True
+closures at least 1.2x faster than tree walking: True
+depth 5000: RecursionError in the host interpreter
+```
+
+### Разбор
+
+- Оба способа вычисляют `x * 3 + (y + 1)` при `x = 4`, `y = 10` одинаково: 23. Вся разница — когда выполняется «разбор вида узла»: при каждом вычислении (обход дерева) или один раз при подготовке (замыкания).
+- Результаты совпали на 1000 входах, а замыкания оказались минимум в 1,2 раза быстрее: цепочка `if kind == ...` выполняется один раз, при построении, а при вычислении остаются лишь вызовы подготовленных функций. На практике выигрыш бывает больше, и по этой идее устроены компиляторы выражений в байт-код и JIT: работа, зависящая только от программы, делается заранее.
+- Неопределённая переменная превращается в понятное сообщение `undefined variable 'y'`: интерпретатор перехватывает ошибку хоста и сообщает о ней в терминах языка. Без этого пользователь увидел бы `KeyError` и стек вызовов самого интерпретатора.
+- Для дерева глубиной 5000 `evaluate` падает с `RecursionError`: обход использует стек вызовов хоста, и глубина программы ограничена глубиной стека хоста. Это базовое ограничение рекурсивного интерпретатора; обход с явным стеком или байт-код ([модуль 06](../06-bytecode-and-vm/basics.ru.md)) его снимают.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| язык правил, конфигурация с выражениями | интерпретатор обхода дерева | компилятор в машинный код |
+| прототип нового языка | обход дерева: самое короткое решение | сразу виртуальная машина |
+| скорость выполнения важна | байт-код ([модуль 06](../06-bytecode-and-vm/overview.ru.md)), JIT | обход дерева |
+| очень глубокая рекурсия в программе | явный стек вызовов | рекурсия хоста: упрётся в предел |
+| выражения, выполняемые многократно | компиляция в замыкания | повторный разбор дерева |
+| пользовательский код с недоверием | интерпретатор с лимитом шагов | `eval` хоста |
+
+Сравнение с аналогами: Обход дерева — основа первых версий многих языков (Ruby до 1.9, ранний JavaScript); потом их заменили [виртуальные машины с байт-кодом](../06-bytecode-and-vm/overview.ru.md) и JIT ради скорости. Компиляция в замыкания — промежуточный вариант: сохраняет простоту, но убирает повторный разбор узлов. В [Python](../../../python/overview.ru.md) встроенные `eval` и `exec` компилируют в байт-код, а не обходят дерево. Окружения и замыкания знакомы по [JavaScript](../../../javascript/overview.ru.md), где область видимости — цепочка окружений. Безопасность интерпретатора пользовательского кода (лимиты шагов и памяти) рассматривается в [безопасности приложений](../../../application-security/overview.ru.md).
+
+## Попробуйте сами
+
+1. Замените дерево на `("+", ("num", 2), ("num", 3))`. Какие значения вернут оба способа?
+2. Измените `loops` в `best_time` с 20000 на 200000. Изменится ли отношение времён?
+3. Уменьшите глубину `deep` до 500. Что произойдёт?
+
+<details>
+<summary>Ответы</summary>
+
+1. Оба вернут 5: константное выражение вычисляется одинаково. Разница между способами проявляется только на повторных вычислениях и зависит от размера дерева.
+2. Абсолютное время вырастет примерно в 10 раз, а отношение останется практически тем же: обе стратегии масштабируются линейно по числу запусков. Измерение стоит повторять и брать минимум, чтобы шум не искажал сравнение.
+3. `RecursionError` не возникнет: глубина 500 укладывается в лимит стека Python (по умолчанию 1000 кадров), и `evaluate` вернёт 501. Предел зависит от хоста и настроек, поэтому в промышленных интерпретаторах стек вызовов программы хранится отдельно от стека хоста.
+
+</details>
+
+## Итоги
+
+- Интерпретатор обхода дерева вычисляет узлы AST рекурсивно: число даёт значение, операция вычисляет операнды и применяет себя.
+- Переменные живут в окружениях; вложенные области видимости образуют цепочку, замыкание хранит окружение создания функции.
+- Ошибки времени выполнения нужно перехватывать и сообщать в терминах языка, а не стека хоста.
+- Цикл в программе требует лимита шагов, иначе интерпретатор можно зациклить.
+- Обход дерева прост, но повторно разбирает узлы и ограничен стеком хоста; замыкания и байт-код убирают эти издержки.
+
+**Дальше:** как отловить ошибки ещё до выполнения, проверив имена и типы, — в [модуле 05](../05-semantic-analysis-and-types/basics.ru.md).
 
 ## Связанные материалы
 

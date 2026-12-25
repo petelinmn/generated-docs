@@ -9,7 +9,7 @@ part: 1
 tags: [interpreter, tree-walking, environment, scope, closure, visitor, evaluation, runtime-error]
 versions: "Python 3.12+ (examples run on 3.10)"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Tree-Walking Interpreter: Basics
@@ -19,6 +19,27 @@ updated: 2026-12-09
 **Levels:** [overview](overview.en.md) · **1. Basic** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [parsing](../03-parsing/basics.en.md) · **Time:** ~2 h
+
+## What this module is about
+
+[Module 03](../03-parsing/basics.en.md) built the program tree. Here this tree is executed directly: the interpreter walks the nodes and computes values. The prerequisite is parsing into a tree and recursion. By the end of the module the reader can:
+
+- write a tree-based interpreter: expressions, variables, branching and loops;
+- arrange environments (scopes) and explain closures;
+- report runtime errors in terms of the language;
+- protect the interpreter from an infinite loop and explain how tree walking loses to compilation.
+
+## The model: reading a recipe step by step
+
+A **tree-walking interpreter** executes a program by recursively evaluating AST nodes: a number gives a value, an addition evaluates both branches and adds the results, an `if` evaluates the condition and chooses a branch. The analogy is a cook who reads a recipe line by line and cooks at once, memorising nothing in advance. Variable values are stored in an **environment** — a table “name → value”; for nested scopes environments form a chain where a name lookup goes from the inner environment to the outer one. A **closure** is a function together with the environment in which it was created. Such an interpreter is the simplest way to bring a language to life, but each node is parsed anew on every execution, so it is slower than bytecode.
+
+```mermaid
+flowchart TD
+  P["program (AST)"] --> E["evaluate(node, env)"]
+  E -->|number| V["value"]
+  E -->|name| L["lookup in the environment chain"]
+  E -->|operation| R["evaluate both branches<br/>and apply"]
+```
 
 ## Setup
 
@@ -31,17 +52,14 @@ The interpreter works on the tree from the [previous module](../03-parsing/basic
 import re
 from typing import NamedTuple
 
-
 class Token(NamedTuple):
     kind: str
     text: str
     line: int
     col: int
 
-
 class LexError(Exception):
     pass
-
 
 KEYWORDS = {"let", "if", "else", "while", "print"}
 TOKEN_SPEC = [                                   # the ORDER matters: the first alternative that matches wins
@@ -56,7 +74,6 @@ TOKEN_SPEC = [                                   # the ORDER matters: the first 
     ("MISMATCH", r"."),
 ]
 MASTER = re.compile("|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPEC))
-
 
 def tokenize(source):
     """Generate tokens lazily, tracking line and column (both start at 1)."""
@@ -87,27 +104,22 @@ def tokenize(source):
 ```python
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class Num:
     value: object
-
 
 @dataclass(frozen=True)
 class Str:
     value: str
 
-
 @dataclass(frozen=True)
 class Var:
     name: str
-
 
 @dataclass(frozen=True)
 class Unary:
     op: str
     operand: object
-
 
 @dataclass(frozen=True)
 class Binary:
@@ -115,29 +127,24 @@ class Binary:
     left: object
     right: object
 
-
 @dataclass(frozen=True)
 class Call:
     func: str
     args: tuple
-
 
 @dataclass(frozen=True)
 class Let:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Assign:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Print:
     value: object
-
 
 @dataclass(frozen=True)
 class If:
@@ -145,20 +152,16 @@ class If:
     then: tuple
     otherwise: tuple
 
-
 @dataclass(frozen=True)
 class While:
     cond: object
     body: tuple
 
-
 class ParseError(Exception):
     pass
 
-
 PRECEDENCE = {"==": 1, "!=": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, "*": 3, "/": 3, "%": 3}
 STATEMENT_START = {"let", "print", "if", "while"}
-
 
 class Parser:
     """Recursive descent for statements, precedence climbing for expressions."""
@@ -297,7 +300,6 @@ class Parser:
                 return
             self.advance()
 
-
 def parse_expression(source):
     parser = Parser(source)
     expression = parser.expression()
@@ -305,10 +307,8 @@ def parse_expression(source):
         parser.error("expected the end of the expression")
     return expression
 
-
 def parse_program(source, recover=False):
     return Parser(source).program(recover)
-
 
 def sexp(node):
     """A compact S-expression view of an AST, for printing."""
@@ -355,7 +355,6 @@ Variables live in an **environment** — a dictionary with a link to the outer e
 class RuntimeErr(Exception):
     pass
 
-
 class Env:
     """One scope: a dict of variables plus a link to the enclosing scope."""
 
@@ -382,13 +381,10 @@ class Env:
     def assign(self, name, value):
         self.lookup(name).vars[name] = value
 
-
 BUILTINS = {"abs": (1, abs), "max": (2, max), "min": (2, min), "len": (1, len)}
-
 
 def show(value):
     return {True: "true", False: "false"}.get(value, str(value)) if isinstance(value, bool) else str(value)
-
 
 class Interpreter:
     def __init__(self, max_steps=100_000):
@@ -482,7 +478,6 @@ class Interpreter:
         if len(node.args) != arity:
             raise RuntimeErr(f"{node.func}() takes {arity} argument(s), got {len(node.args)}")
         return function(*[self.evaluate(arg, env) for arg in node.args])
-
 
 def run(source, **options):
     return Interpreter(**options).run(source)
@@ -611,6 +606,133 @@ The limit counts loop iterations; a program with 1000 iterations fits the limit 
 - ❌ Host-language exceptions visible to the user → ✅ catch them and turn them into language errors.
 - ❌ Executing without checking operand types → ✅ check in `apply`.
 - ❌ Printing directly inside `print` → ✅ accumulate the output so it can be tested.
+
+## A scenario: tree walking and closure compilation
+
+The same expression interpreter in two variants. Tree walking (`evaluate`) looks at the node kind again at every evaluation. Closure compilation (`compile_tree`) turns the tree into nested functions once, and evaluation comes down to calling them. The results are compared, the gain is measured, an undefined variable error and the recursion limit for a very deep tree are shown. The script is self-contained and does not use the mini-language interpreter of this module.
+
+`app.py`:
+
+```python
+import time
+
+# An expression tree as nested tuples: ("num", 3), ("var", "x"), ("+", left, right), ("*", left, right)
+tree = ("+", ("*", ("var", "x"), ("num", 3)), ("+", ("var", "y"), ("num", 1)))
+
+# 1. Tree walking: every evaluation re-reads the tree and dispatches on the node kind
+def evaluate(node, env):
+    kind = node[0]
+    if kind == "num":
+        return node[1]
+    if kind == "var":
+        return env[node[1]]
+    left, right = evaluate(node[1], env), evaluate(node[2], env)
+    return left + right if kind == "+" else left * right
+
+# 2. Closure compilation: dispatch happens once, evaluation only calls prepared functions
+def compile_tree(node):
+    kind = node[0]
+    if kind == "num":
+        value = node[1]
+        return lambda env: value
+    if kind == "var":
+        name = node[1]
+        return lambda env: env[name]
+    left, right = compile_tree(node[1]), compile_tree(node[2])
+    if kind == "+":
+        return lambda env: left(env) + right(env)
+    return lambda env: left(env) * right(env)
+
+run = compile_tree(tree)
+env = {"x": 4, "y": 10}
+print("tree walk:", evaluate(tree, env), "| closures:", run(env))
+
+# 3. A runtime error carries the failing node, not a Python traceback of the host
+def safe_evaluate(node, env):
+    try:
+        return evaluate(node, env)
+    except KeyError as error:
+        return f"undefined variable {error.args[0]!r}"
+
+print(safe_evaluate(tree, {"x": 1}))
+
+# 4. The same program run many times: compare the two strategies
+def best_time(fn, repeats=5, loops=20000):
+    times = []
+    for _ in range(repeats):
+        start = time.perf_counter()
+        for i in range(loops):
+            fn(i)
+        times.append(time.perf_counter() - start)
+    return min(times)
+
+walk = best_time(lambda i: evaluate(tree, {"x": i, "y": 2}))
+closure = best_time(lambda i: run({"x": i, "y": 2}))
+print("results agree for 1000 inputs:", all(evaluate(tree, {"x": i, "y": 2}) == run({"x": i, "y": 2}) for i in range(1000)))
+print("closures at least 1.2x faster than tree walking:", walk > 1.2 * closure)
+
+# 5. Recursion depth is the limit of a tree walker: a very deep tree fails in the host
+deep = ("num", 1)
+for _ in range(5000):
+    deep = ("+", deep, ("num", 1))
+try:
+    evaluate(deep, {})
+except RecursionError:
+    print("depth 5000: RecursionError in the host interpreter")
+```
+
+```text
+tree walk: 23 | closures: 23
+undefined variable 'y'
+results agree for 1000 inputs: True
+closures at least 1.2x faster than tree walking: True
+depth 5000: RecursionError in the host interpreter
+```
+
+### Walkthrough
+
+- Both ways evaluate `x * 3 + (y + 1)` at `x = 4`, `y = 10` identically: 23. The whole difference is when the “node kind dispatch” happens: at every evaluation (tree walking) or once during preparation (closures).
+- The results matched on 1000 inputs, and the closures were at least 1.2 times faster: the chain `if kind == ...` is executed once, at build time, and evaluation leaves only calls of prepared functions. In practice the gain can be bigger, and expression compilers to bytecode and JITs are built on this idea: work that depends only on the program is done in advance.
+- An undefined variable turns into a clear message `undefined variable 'y'`: the interpreter intercepts a host error and reports it in terms of the language. Otherwise the user would see a `KeyError` and the call stack of the interpreter itself.
+- For a tree of depth 5000 `evaluate` fails with `RecursionError`: the walk uses the host call stack and the depth of a program is limited by the depth of the host stack. This is the basic limitation of a recursive interpreter; a walk with an explicit stack or bytecode ([module 06](../06-bytecode-and-vm/basics.en.md)) removes it.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| a rule language, configuration with expressions | a tree-walking interpreter | a compiler to machine code |
+| a prototype of a new language | tree walking: the shortest solution | a virtual machine right away |
+| execution speed matters | bytecode ([module 06](../06-bytecode-and-vm/overview.en.md)), JIT | tree walking |
+| very deep recursion in the program | an explicit call stack | host recursion: hits the limit |
+| expressions executed many times | compilation to closures | re-walking the tree |
+| distrusted user code | an interpreter with a step limit | the host's `eval` |
+
+Comparison with analogues: Tree walking is the basis of the first versions of many languages (Ruby before 1.9, early JavaScript); later they were replaced by [bytecode virtual machines](../06-bytecode-and-vm/overview.en.md) and JITs for speed. Closure compilation is an intermediate option: it keeps simplicity but removes the repeated parsing of nodes. In [Python](../../../python/overview.en.md) the built-in `eval` and `exec` compile to bytecode instead of walking a tree. Environments and closures are familiar from [JavaScript](../../../javascript/overview.en.md), where a scope is a chain of environments. The safety of an interpreter for user code (limits on steps and memory) is covered in [application security](../../../application-security/overview.en.md).
+
+## Try it yourself
+
+1. Replace the tree with `("+", ("num", 2), ("num", 3))`. What values do both ways return?
+2. Change `loops` in `best_time` from 20000 to 200000. Does the ratio of times change?
+3. Reduce the depth of `deep` to 500. What happens?
+
+<details>
+<summary>Answers</summary>
+
+1. Both return 5: a constant expression is evaluated identically. The difference between the ways shows only on repeated evaluations and depends on the tree size.
+2. The absolute time grows about 10 times and the ratio stays practically the same: both strategies scale linearly with the number of runs. A measurement should be repeated and the minimum taken so that noise does not distort the comparison.
+3. No `RecursionError` occurs: depth 500 fits the Python stack limit (1000 frames by default) and `evaluate` returns 501. The limit depends on the host and its settings, so industrial interpreters keep the program's call stack separate from the host stack.
+
+</details>
+
+## Summary
+
+- A tree-walking interpreter evaluates AST nodes recursively: a number gives a value, an operation evaluates operands and applies itself.
+- Variables live in environments; nested scopes form a chain, a closure stores the environment where the function was created.
+- Runtime errors must be intercepted and reported in terms of the language, not of the host stack.
+- A loop in a program needs a step limit, otherwise the interpreter can be made to hang.
+- Tree walking is simple but re-parses nodes and is bounded by the host stack; closures and bytecode remove these costs.
+
+**Next:** how to catch errors before execution by checking names and types is in [module 05](../05-semantic-analysis-and-types/basics.en.md).
 
 ## Related materials
 
