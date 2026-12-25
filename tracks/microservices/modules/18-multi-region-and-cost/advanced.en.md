@@ -9,7 +9,7 @@ part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Multiple regions and cost: advanced
@@ -49,6 +49,38 @@ A region failure cannot be verified on paper alone. Drills (game days, chaos tes
 ## FinOps
 
 **FinOps** is the practice of managing cloud costs. Typical levers: right-sizing, automatic scaling, committing capacity for a long term, shutting down unused things, cutting cross-region traffic, tiered data storage, limiting the volume of logs and metrics ([09 · Observability](../09-observability/overview.en.md)). Costs are allocated to services and teams so that the owner sees the price of their decision.
+
+## What a second region gives, in numbers
+
+An availability calculation over 30 days with 99.9% for one region, in four variants.
+
+```python
+# Availability of regions in numbers: what a second region gives and what it depends on.
+def downtime_minutes(availability):
+    return (1 - availability) * 30 * 24 * 60
+
+region = 0.999
+parallel = 1 - (1 - region) ** 2                 # independent failures
+with_shared = parallel * 0.999                   # one shared global dependency
+with_failover = region + (1 - region) * region * 0.9   # the switch works 9 times of 10
+
+for name, value in [("one region", region), ("two independent", parallel),
+                    ("two, switch 90%", with_failover), ("two, shared dep", with_shared)]:
+    print(f"{name:<17}{value:.4%}  {downtime_minutes(value):6.2f} min/month")
+```
+
+Output:
+
+```text
+one region       99.9000%   43.20 min/month
+two independent  99.9999%    0.04 min/month
+two, switch 90%  99.9899%    4.36 min/month
+two, shared dep  99.8999%   43.24 min/month
+```
+
+Two independent regions with an instant switch give almost no downtime — that is the ideal. If the switch succeeds 9 times out of 10, downtime grows to 4.36 minutes. One shared dependency with 99.9% availability (names, identity, configuration) cancels the gain: 43.24 minutes against 43.20 for one region.
+
+The calculation assumes independent failures, and rolling one bug out to both regions is not independent; the switching time itself is not counted either. So money goes first into having no shared dependencies and a rehearsed switch, and only then into capacity of the second region.
 
 ## When to use
 

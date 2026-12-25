@@ -9,7 +9,7 @@ part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Несколько регионов и стоимость: продвинутая теория
@@ -49,6 +49,38 @@ updated: 2026-12-23
 ## FinOps
 
 **FinOps** — практика управления облачными расходами. Типичные рычаги: подбор размеров (right-sizing), автоматическое масштабирование, резервирование мощности на долгий срок, выключение неиспользуемого, сокращение трафика между регионами, хранение данных по уровням, ограничение объёма логов и метрик ([09 · Наблюдаемость](../09-observability/overview.ru.md)). Затраты распределяют по сервисам и командам, чтобы владелец видел цену своего решения.
+
+## Что даёт второй регион в числах
+
+Расчёт доступности за 30 дней при 99,9 % у одного региона в четырёх вариантах.
+
+```python
+# Availability of regions in numbers: what a second region gives and what it depends on.
+def downtime_minutes(availability):
+    return (1 - availability) * 30 * 24 * 60
+
+region = 0.999
+parallel = 1 - (1 - region) ** 2                 # independent failures
+with_shared = parallel * 0.999                   # one shared global dependency
+with_failover = region + (1 - region) * region * 0.9   # the switch works 9 times of 10
+
+for name, value in [("one region", region), ("two independent", parallel),
+                    ("two, switch 90%", with_failover), ("two, shared dep", with_shared)]:
+    print(f"{name:<17}{value:.4%}  {downtime_minutes(value):6.2f} min/month")
+```
+
+Вывод:
+
+```text
+one region       99.9000%   43.20 min/month
+two independent  99.9999%    0.04 min/month
+two, switch 90%  99.9899%    4.36 min/month
+two, shared dep  99.8999%   43.24 min/month
+```
+
+Два независимых региона с мгновенным переключением дают почти нулевой простой — это идеал. Если переключение удаётся 9 раз из 10, простой вырастает до 4,36 минуты. Одна общая зависимость с доступностью 99,9 % (сервис имён, удостоверений, конфигурации) сводит выигрыш к нулю: 43,24 минуты против 43,20 у одного региона.
+
+Расчёт предполагает независимые отказы, а выкладка одной ошибки в оба региона независимой не является; время самого переключения здесь тоже не учтено. Поэтому деньги идут сначала в отсутствие общих зависимостей и в отрепетированное переключение, а потом в мощности второго региона.
 
 ## Когда использовать
 
