@@ -8,8 +8,8 @@ slug: 05-api-design
 part: 1
 tags: [system-design, api-design, rest, grpc, idempotency, optimistic-concurrency, keyset-pagination, problem-details]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # API design: expert
@@ -330,6 +330,16 @@ Business rules and object level authorization.
 No: a client that always expected it will break.
 
 </details>
+
+## Code review checklist
+
+- [ ] A contract change does not break old clients: new request fields are optional.
+- [ ] A missing field is distinguished from a default value where that matters.
+- [ ] Modifying operations accept an idempotency key or are safe to repeat.
+- [ ] A concurrent modification is detected (version, `ETag`) rather than overwritten.
+- [ ] Lists are limited in size and the cursor is opaque to the client.
+- [ ] Errors share one format and reveal no internals.
+- [ ] A signature is verified over the original body bytes.
 
 ## Related materials
 
