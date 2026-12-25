@@ -9,7 +9,7 @@ part: 2
 tags: [alphabet, formal-language, dfa, nfa, regular-expressions, finite-automata]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Finite automata and regular languages: basics
@@ -20,7 +20,31 @@ updated: 2026-12-09
 
 **Prerequisites:** [02 · Sets, relations, functions](../02-sets-relations-functions/overview.en.md) · **Time:** ~3 h
 
-All examples were run on Python 3.15 (3.12+ works).
+## What this module is about
+
+[Module 02](../02-sets-relations-functions/basics.en.md) defined sets and functions, [module 04](../04-graph-theory/basics.en.md) directed graphs. A finite automaton is a graph whose arcs are labelled with symbols. From this module on the track moves from mathematics to computation: which tasks can be solved by a machine with limited memory. By the end of the module the reader can:
+
+- define a language and build a DFA with a transition table;
+- explain how an NFA differs from a DFA and why they recognise the same languages;
+- connect automata with regular expressions;
+- understand why an automaton has no counter and where the regular expression “explosion” comes from.
+
+## The model: a machine with limited memory
+
+An **alphabet** is a finite set of symbols, a **string** is a sequence of them, a **language** is a set of strings. A **finite automaton** reads a string symbol by symbol keeping only the current **state** from a finite set. The analogy is a turnstile: it “remembers” only whether it is open or closed; how many people have passed it does not know. An automaton accepts a string if after the last symbol it is in one of the **accepting** states. A **deterministic** one (DFA) has exactly one transition per symbol in each state; a **nondeterministic** one (NFA) allows several transitions or none and accepts a string if at least one accepting path exists. The languages recognised by such automata are called **regular**; the languages of **regular expressions** are among them.
+
+```mermaid
+stateDiagram-v2
+  [*] --> locked
+  locked --> unlocked: coin
+  locked --> locked: push
+  unlocked --> unlocked: coin
+  unlocked --> locked: push
+```
+
+## Preparation
+
+Python 3.12 or newer is needed; the example runs with `python app.py` and needs no libraries. The last line compares times instead of printing seconds: absolute values depend on the machine.
 
 ## Why this matters
 
@@ -131,6 +155,133 @@ To test a whole string use `re.fullmatch`: `re.match` checks only the beginning 
 - ❌ Assuming an automaton has a counter → ✅ it has only states; it cannot count to an arbitrary `n`.
 - ❌ Confusing "substring" and "whole string" in a regular expression → ✅ `fullmatch` or `^…$`.
 - ❌ Not thinking about the empty string → ✅ decide whether `ε` is accepted.
+
+## A scenario: a turnstile, number scanning and a regex “explosion”
+
+An automaton is a table “state, symbol → state”. The first example is a turnstile, the second scans a number `-?\d+(\.\d+)?`: a missing transition in the table means a trap state, and the result is compared with the regular expression from `re`. The third shows a practical conclusion of the theory: the regular expression `(a+)+$` in a backtracking engine on the string `aaaa…ab` tries exponentially many splits, while an automaton for the same language makes one step per symbol.
+
+`app.py`:
+
+```python
+import re
+import time
+
+# 1. A turnstile: states, input symbols, transition table
+TURNSTILE = {
+    ("locked", "coin"): "unlocked",
+    ("locked", "push"): "locked",
+    ("unlocked", "coin"): "unlocked",
+    ("unlocked", "push"): "locked",
+}
+
+def run(table, start, symbols):
+    state, trace = start, [start]
+    for symbol in symbols:
+        state = table[(state, symbol)]
+        trace.append(state)
+    return trace
+
+print(" -> ".join(run(TURNSTILE, "locked", ["push", "coin", "coin", "push", "push"])))
+
+# 2. A number scanner as a DFA: -?digits(.digits)?  with an explicit trap state
+def classify(ch):
+    return "digit" if ch.isdigit() else ch if ch in "-." else "other"
+
+NUMBER = {
+    ("start", "-"): "sign", ("start", "digit"): "int",
+    ("sign", "digit"): "int",
+    ("int", "digit"): "int", ("int", "."): "dot",
+    ("dot", "digit"): "frac",
+    ("frac", "digit"): "frac",
+}
+
+def is_number(text):
+    state = "start"
+    for ch in text:
+        state = NUMBER.get((state, classify(ch)), "trap")      # missing transition -> trap
+        if state == "trap":
+            return False
+    return state in {"int", "frac"}
+
+for text in ("42", "-7.5", "3.", "--1", "1.2.3", ""):
+    print(repr(text), is_number(text), bool(re.fullmatch(r"-?\d+(\.\d+)?", text)))
+
+# 3. The same language, two engines: backtracking can blow up, a DFA cannot
+ONLY_A = {("start", "a"): "ok", ("ok", "a"): "ok"}          # language a+ : (a+)+$ accepts the same strings
+
+def dfa_accepts(text):
+    state = "start"
+    for ch in text:
+        state = ONLY_A.get((state, ch), "trap")
+        if state == "trap":
+            return False
+    return state == "ok"
+
+def regex_seconds(n):
+    began = time.perf_counter()
+    re.match(r"(a+)+$", "a" * n + "b")                      # fails, but only after trying every split
+    return time.perf_counter() - began
+
+print("DFA, 50000 letters and a b:", dfa_accepts("a" * 50000 + "b"), "| 50000 letters:", dfa_accepts("a" * 50000))
+print("regex time grows at least 3x when n grows by 2:", regex_seconds(24) > 3 * regex_seconds(22))
+```
+
+```text
+locked -> locked -> unlocked -> unlocked -> locked -> locked
+'42' True True
+'-7.5' True True
+'3.' False False
+'--1' False False
+'1.2.3' False False
+'' False False
+DFA, 50000 letters and a b: False | 50000 letters: True
+regex time grows at least 3x when n grows by 2: True
+```
+
+### Walkthrough
+
+- The turnstile: `locked → locked → unlocked → unlocked → locked → locked`. The sequence `push, coin, coin, push, push` shows that the state keeps everything the automaton needs to know about the past: open or closed; how many coins there were does not matter.
+- The number scanner: `42` and `-7.5` are accepted, `3.` (no digit after the dot), `--1` (a repeated sign), `1.2.3` (a second dot) and the empty string are not. For every string the automaton's result matches `re.fullmatch`: this is one regular language written in two ways. The states `int` and `frac` are accepting, `dot` and `sign` are not, because a string cannot end correctly in them.
+- The missing pairs in the `NUMBER` table are not a mistake: `.get(..., "trap")` sends the automaton into a trap from which there is no exit. A complete DFA is defined on every symbol in every state; the trap makes this explicit.
+- The automaton for `a+` processes 50000 letters and a `b` in one pass and returns `False`, and for 50000 letters it returns `True`. The regular expression `(a+)+$` on `aaa…ab` tries the splits of the string into groups because of the nested repeat; when `n` grows by just 2 the time grows at least threefold. For regular languages such an “explosion” is not necessary: the language admits a linear automaton and a bad engine simply chose a bad way.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| format validation (number, date, identifier) | a regular expression or an automaton | manual character parsing with flags |
+| lexical analysis, tokens | an automaton (scanner generators) | parsing nested brackets: a stack is needed |
+| protocols and states (turnstile, session, order) | an explicit finite automaton | a scatter of boolean flags |
+| searching a pattern in a stream | an automaton: one pass, constant memory | storing the whole stream and searching |
+| balanced brackets, `aⁿbⁿ` | a context-free grammar ([module 07](../07-context-free-languages/overview.en.md)) | a regular expression: the languages are not regular |
+| untrusted expressions from a user | an engine with linear time | a backtracking engine |
+
+Comparison with analogues: Automata underlie [lexical analysis](../../../compilers/modules/02-lexing/overview.en.md) in compilers and regular expressions in [JavaScript](../../../javascript/modules/08-strings-numbers-dates-regex/overview.en.md) and [Python](../../../python/overview.en.md). There are two kinds of engines: backtracking ones (Perl, Python, JavaScript) support backreferences but allow exponential time; automaton-based ones (Go `regexp`, RE2, Rust `regex`) guarantee linear time but lack some features. Finite automata for business process states are applied in [software design](../../../software-design/overview.en.md) (the State pattern), protocols ([networks](../../../networks/overview.en.md)) and workflows. More powerful models are pushdown automata and Turing machines ([module 08](../08-turing-machines/overview.en.md)).
+
+## Try it yourself
+
+1. Allow the sign `+` in `is_number`. What changes are needed in the table and in `classify`?
+2. Replace `NUMBER.get((state, classify(ch)), "trap")` with `NUMBER[(state, classify(ch))]` and check `--1`. What happens?
+3. Replace `(a+)+$` with `a+$` in the last line. How will the time grow?
+
+<details>
+<summary>Answers</summary>
+
+1. `classify` must return `+` as a separate class (`ch if ch in "-+."`), and the entry `("start", "+"): "sign"` must be added to the table. The result: `+5` is accepted, `+-5` is not. Extending the language comes down to adding table rows.
+2. A `KeyError: ('sign', '-')` is raised: there is no transition and the table cannot answer “no”. Without a trap the automaton stays partial; an explicit trap state makes it complete.
+3. The time becomes linear in the string length: `a+$` has no nested repeat and on failure the engine tries only `n` lengths of the match, not exponentially many splits. The cause of the “explosion” is not the language itself but the ambiguity of the expression `(a+)+`.
+
+</details>
+
+## Summary
+
+- An automaton keeps only the current state from a finite set; it has no counter and no stack.
+- A DFA is defined by a transition table; a missing transition means a trap.
+- An NFA accepts if an accepting path exists; it can be simulated with a set of current states.
+- DFAs, NFAs and regular expressions describe one class — regular languages.
+- Backtracking regular expressions can run exponentially long; an automaton for the same language reads the string in one pass.
+
+**Next:** what to do when a language needs memory, for example for nested brackets, is in [module 07](../07-context-free-languages/basics.en.md).
 
 ## Related materials
 
