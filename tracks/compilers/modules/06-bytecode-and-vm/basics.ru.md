@@ -9,7 +9,7 @@ part: 2
 tags: [bytecode, virtual-machine, stack-machine, register-machine, disassembler, jump, opcode, compiler]
 versions: "Python 3.12+ (examples run on 3.10)"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Байт-код и виртуальная машина: основы
@@ -19,6 +19,24 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [парсинг](../03-parsing/basics.ru.md), [интерпретатор по дереву](../04-tree-walking-interpreter/basics.ru.md) · **Время:** ~2 ч
+
+## О чём этот модуль
+
+[Модуль 04](../04-tree-walking-interpreter/basics.ru.md) выполнял дерево рекурсивно, и каждый узел разбирался заново. Здесь дерево переводится в плоский список команд для виртуальной машины. Пререквизиты — разбор и интерпретатор по дереву. К концу модуля читатель умеет:
+
+- объяснить, что такое байт-код и стековая машина;
+- перевести выражения, условия и циклы в команды с переходами;
+- написать цикл выполнения виртуальной машины;
+- сравнить виртуальную машину с обходом дерева по скорости и по устройству.
+
+## Модель: калькулятор с лентой команд
+
+**Байт-код** (bytecode) — компактный набор простых команд для воображаемого процессора, **виртуальной машины** (VM). **Стековая машина** держит значения на стеке: `PUSH 3` кладёт число, `ADD` снимает два верхних значения и кладёт сумму. Аналогия — калькулятор с обратной польской записью: чтобы посчитать `2 + 3 * 4`, вводят `2 3 4 * +`; порядок команд сам определяет порядок вычисления, а скобки не нужны. Команда перехода `JUMP` меняет **счётчик команд** (program counter): так получаются условия и циклы без вложенной структуры. **Компилятор** обходит дерево один раз и порождает список команд; **виртуальная машина** читает его в цикле «взять команду, выполнить, сдвинуть счётчик» и не разбирает узлы дерева. Поэтому такая схема быстрее обхода дерева и не упирается в стек хоста.
+
+```mermaid
+flowchart LR
+  T["AST"] --> C["компилятор<br/>(один обход)"] --> B["байт-код<br/>PUSH, ADD, JUMP..."] --> V["виртуальная машина<br/>цикл: fetch, execute"]
+```
 
 ## Подготовка
 
@@ -31,17 +49,14 @@ updated: 2026-12-09
 import re
 from typing import NamedTuple
 
-
 class Token(NamedTuple):
     kind: str
     text: str
     line: int
     col: int
 
-
 class LexError(Exception):
     pass
-
 
 KEYWORDS = {"let", "if", "else", "while", "print"}
 TOKEN_SPEC = [                                   # the ORDER matters: the first alternative that matches wins
@@ -56,7 +71,6 @@ TOKEN_SPEC = [                                   # the ORDER matters: the first 
     ("MISMATCH", r"."),
 ]
 MASTER = re.compile("|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPEC))
-
 
 def tokenize(source):
     """Generate tokens lazily, tracking line and column (both start at 1)."""
@@ -87,27 +101,22 @@ def tokenize(source):
 ```python
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class Num:
     value: object
-
 
 @dataclass(frozen=True)
 class Str:
     value: str
 
-
 @dataclass(frozen=True)
 class Var:
     name: str
-
 
 @dataclass(frozen=True)
 class Unary:
     op: str
     operand: object
-
 
 @dataclass(frozen=True)
 class Binary:
@@ -115,29 +124,24 @@ class Binary:
     left: object
     right: object
 
-
 @dataclass(frozen=True)
 class Call:
     func: str
     args: tuple
-
 
 @dataclass(frozen=True)
 class Let:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Assign:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Print:
     value: object
-
 
 @dataclass(frozen=True)
 class If:
@@ -145,20 +149,16 @@ class If:
     then: tuple
     otherwise: tuple
 
-
 @dataclass(frozen=True)
 class While:
     cond: object
     body: tuple
 
-
 class ParseError(Exception):
     pass
 
-
 PRECEDENCE = {"==": 1, "!=": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, "*": 3, "/": 3, "%": 3}
 STATEMENT_START = {"let", "print", "if", "while"}
-
 
 class Parser:
     """Recursive descent for statements, precedence climbing for expressions."""
@@ -297,7 +297,6 @@ class Parser:
                 return
             self.advance()
 
-
 def parse_expression(source):
     parser = Parser(source)
     expression = parser.expression()
@@ -305,10 +304,8 @@ def parse_expression(source):
         parser.error("expected the end of the expression")
     return expression
 
-
 def parse_program(source, recover=False):
     return Parser(source).program(recover)
-
 
 def sexp(node):
     """A compact S-expression view of an AST, for printing."""
@@ -371,15 +368,12 @@ def sexp(node):
 class CompileError(Exception):
     pass
 
-
 class VMError(Exception):
     pass
-
 
 BINARY = {"+": "ADD", "-": "SUB", "*": "MUL", "/": "DIV", "%": "MOD",
           "<": "LT", ">": "GT", "<=": "LE", ">=": "GE", "==": "EQ", "!=": "NE"}
 BUILTINS = {"abs": (1, abs), "max": (2, max), "min": (2, min), "len": (1, len)}
-
 
 class Compiler:
     """AST -> flat list of (opcode, argument) for a stack machine. Variables become numbered slots."""
@@ -471,23 +465,18 @@ class Compiler:
                 self.expression(arg)
             self.emit("CALL", (node.func, len(node.args)))
 
-
 def compile_source(source):
     return Compiler().compile_program(parse_program(source))
-
 
 def disassemble(code):
     return "\n".join(f"{i:04d} {op:<14}{'' if arg is None else repr(arg)}".rstrip() for i, (op, arg) in enumerate(code))
 
-
 def show(value):
     return {True: "true", False: "false"}.get(value, str(value)) if isinstance(value, bool) else str(value)
-
 
 ARITHMETIC = {"ADD": lambda a, b: a + b, "SUB": lambda a, b: a - b, "MUL": lambda a, b: a * b,
               "LT": lambda a, b: a < b, "GT": lambda a, b: a > b, "LE": lambda a, b: a <= b,
               "GE": lambda a, b: a >= b, "EQ": lambda a, b: a == b, "NE": lambda a, b: a != b}
-
 
 def run(code, max_steps=100_000):
     stack, slots, output, ip, steps = [], {}, [], 0, 0
@@ -671,6 +660,135 @@ run: step limit exceeded
 - ❌ Выражение-инструкция оставляет значение на стеке → ✅ сбрасывать неиспользуемое значение (см. [экспертную теорию](expert.ru.md)).
 - ❌ Хранить имена переменных в байт-коде → ✅ слоты, посчитанные на этапе компиляции.
 - ❌ Не ограничивать число шагов → ✅ счётчик для защиты от зависаний.
+
+## Подготовка к сценарию
+
+Нужен CPython 3.12 или новее; пример запускается командой `python app.py` и не требует библиотек. Названия команд CPython в последней части меняются между версиями.
+
+## Сценарий: виртуальная машина с переходами и цикл в CPython
+
+Стековая виртуальная машина на 8 команд: `PUSH`, `LOAD`, `STORE`, `ADD`, `LT`, `JUMP_IF_FALSE`, `JUMP`, `HALT`. Программа `total = 0; i = 1; while i < 5: total += i; i += 1` записана в байт-код вручную: условие цикла в позициях 4–7, тело в 8–15, возврат к условию — `JUMP 4`. Машина считает выполненные команды и ограничена лимитом шагов. В конце показаны команды, в которые CPython компилирует такой же цикл.
+
+`app.py`:
+
+```python
+import dis
+
+# A stack machine: instructions are (opcode, argument) pairs, the stack holds values
+def run(code, variables=None, limit=10_000):
+    stack, pc, steps = [], 0, 0
+    variables = dict(variables or {})
+    while True:
+        op, arg = code[pc]
+        pc += 1
+        steps += 1
+        if steps > limit:
+            raise RuntimeError("step limit exceeded")
+        if op == "PUSH":
+            stack.append(arg)
+        elif op == "LOAD":
+            stack.append(variables[arg])
+        elif op == "STORE":
+            variables[arg] = stack.pop()
+        elif op == "ADD":
+            b, a = stack.pop(), stack.pop(); stack.append(a + b)
+        elif op == "LT":
+            b, a = stack.pop(), stack.pop(); stack.append(a < b)
+        elif op == "JUMP_IF_FALSE":
+            if not stack.pop():
+                pc = arg
+        elif op == "JUMP":
+            pc = arg
+        elif op == "HALT":
+            return variables, steps
+
+# total = 0; i = 1; while i < 5: total = total + i; i = i + 1
+program = [
+    ("PUSH", 0), ("STORE", "total"),          # 0, 1
+    ("PUSH", 1), ("STORE", "i"),              # 2, 3
+    ("LOAD", "i"), ("PUSH", 5), ("LT", None),  # 4, 5, 6   loop condition
+    ("JUMP_IF_FALSE", 17),                    # 7         leave the loop
+    ("LOAD", "total"), ("LOAD", "i"), ("ADD", None), ("STORE", "total"),   # 8-11
+    ("LOAD", "i"), ("PUSH", 1), ("ADD", None), ("STORE", "i"),             # 12-15
+    ("JUMP", 4),                              # 16        back to the condition
+    ("HALT", None),                           # 17
+]
+variables, steps = run(program)
+print("variables:", variables, "| instructions executed:", steps)
+
+# Jumps make loops; without a limit a wrong jump target never ends
+broken = list(program)
+broken[16] = ("JUMP", 2)             # jumps back past the initialisation: i is reset every time
+try:
+    run(broken)
+except RuntimeError as error:
+    print("broken program:", error)
+
+# CPython does the same with its own opcodes (names differ between versions)
+def loop(n):
+    total = 0
+    i = 1
+    while i < n:
+        total += i
+        i += 1
+    return total
+
+names = [ins.opname for ins in dis.get_instructions(loop)]
+print("CPython opcodes of the loop:", sorted(set(names)))
+print("backward jump present:", any(ins.opname.startswith("JUMP_BACKWARD") for ins in dis.get_instructions(loop)))
+```
+
+```text
+variables: {'total': 10, 'i': 5} | instructions executed: 61
+broken program: step limit exceeded
+CPython opcodes of the loop: ['BINARY_OP', 'COMPARE_OP', 'JUMP_BACKWARD', 'LOAD_CONST', 'LOAD_FAST', 'LOAD_FAST_LOAD_FAST', 'POP_JUMP_IF_FALSE', 'RESUME', 'RETURN_VALUE', 'STORE_FAST']
+backward jump present: True
+```
+
+### Разбор
+
+- Результат `total = 10, i = 5`: сумма `1 + 2 + 3 + 4`. Выполнено 61 команда: 4 на инициализацию, по 13 на каждую из четырёх итераций (позиции 4–16), 4 на последнюю проверку условия и `HALT`. Число команд — мера работы машины, не зависящая от скорости компьютера.
+- Цикл получается из двух переходов: `JUMP_IF_FALSE 17` выходит из цикла, когда условие ложно, а `JUMP 4` возвращает к проверке условия. Дерево с вложенными узлами превратилось в плоский список, где «структуру» задают адреса переходов.
+- Если заменить цель возврата на `JUMP 2` (перед инициализацией `i`), переменная `i` сбрасывается на каждой итерации, цикл не завершается, и сработал лимит шагов: `step limit exceeded`. Лимит нужен любой виртуальной машине, выполняющей чужой код.
+- CPython компилирует цикл в набор из `LOAD_FAST`, `STORE_FAST`, `COMPARE_OP`, `BINARY_OP`, `POP_JUMP_IF_FALSE` и `JUMP_BACKWARD`: та же схема с условным выходом и обратным переходом, но со специальными командами для локальных переменных (индекс в массиве вместо поиска по имени). Названия зависят от версии.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| язык, который выполняют многократно | байт-код и VM | обход дерева на каждом запуске |
+| переносимость между платформами | байт-код: один формат на всех | машинный код под каждую |
+| быстрый старт, сжатое хранение программы | байт-код (файл `.pyc`, `.class`) | исходный текст с разбором при запуске |
+| максимальная скорость | JIT поверх байт-кода или AOT в машинный код | интерпретация байт-кода |
+| выполнение чужого кода | VM с лимитами шагов и памяти | выполнение в основном процессе |
+| простой язык правил | обход дерева | отдельная VM: избыточно |
+
+Сравнение с аналогами: Байт-код — выбор [Python](../../../python/overview.ru.md) (CPython), Java, [C#](../../../csharp/overview.ru.md) (IL), [Go](../../../golang/overview.ru.md) компилирует сразу в машинный код. Сравнение виртуальных машин: стековые (JVM, CPython) проще в компиляторе, регистровые (Lua, Dalvik) выполняют меньше команд, но каждая длиннее. Устройство процессора в [архитектуре компьютера](../../../computer-architecture/modules/03-cpu-and-instructions/overview.ru.md) повторяется здесь: счётчик команд, выбор-выполнение, переходы. Дальше байт-код улучшают [промежуточное представление](../07-intermediate-representation/overview.ru.md) и [JIT](../10-jit/overview.ru.md).
+
+## Попробуйте сами
+
+1. Замените `PUSH 5` на `PUSH 11` в условии. Чему равны `total` и число выполненных команд?
+2. Замените `JUMP_IF_FALSE 17` на `JUMP_IF_FALSE 16`. Что произойдёт?
+3. Добавьте в `run` команду `SUB` (вычитание). Какой порядок снятия значений нужен и почему?
+
+<details>
+<summary>Ответы</summary>
+
+1. `total = 55` (сумма 1…10), выполнено 139 команд: 4 инициализация, 10 итераций по 13, 4 последняя проверка, 1 `HALT`. Число команд растёт линейно с числом итераций.
+2. Выход из цикла попадёт на `JUMP 4`, и машина вернётся к проверке условия: цикл не закончится, пока не сработает лимит шагов. Неверная цель перехода — типичная ошибка компилятора; ей и нужны проверки правильности байт-кода.
+3. Сначала снимается правый операнд, потом левый (`b, a = pop(), pop()`; результат `a - b`), как у `ADD` и `LT` в примере: правый операнд лежит выше на стеке. Если порядок перепутан, вычитание даёт противоположный знак, а сложение этого не заметит.
+
+</details>
+
+## Итоги
+
+- Байт-код — плоский список простых команд для виртуальной машины; стековая машина держит значения на стеке.
+- Компилятор обходит дерево один раз и порождает команды; виртуальная машина работает в цикле «взять, выполнить, сдвинуть счётчик».
+- Условия и циклы выражаются командами перехода по адресу, а не вложенностью.
+- Лимит шагов защищает машину от бесконечных циклов и неверных переходов.
+- Байт-код быстрее обхода дерева, компактен и переносим.
+
+**Дальше:** как улучшать код между деревом и машиной — в [модуле 07](../07-intermediate-representation/basics.ru.md).
 
 ## Связанные материалы
 
