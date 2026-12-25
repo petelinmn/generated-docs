@@ -9,7 +9,7 @@ part: 3
 tags: [system-design, consensus, raft, leader-election, distributed-lock, fencing-token, logical-clocks]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Consensus and coordination: expert
@@ -267,6 +267,15 @@ To bound the size and let lagging and new nodes catch up quickly.
 No: one member answers such a read and may lag.
 
 </details>
+
+## Code review checklist
+
+- [ ] A distributed lock has an expiry, and the protected resource checks a fencing token.
+- [ ] Durations are measured with a monotonic clock.
+- [ ] `lock` and `SemaphoreSlim` are not used as protection between processes.
+- [ ] Event order is not derived from the wall clocks of different nodes.
+- [ ] The code does not rely on the lock release ever running.
+- [ ] A ready consensus mechanism is used, not a home-made one.
 
 ## Related materials
 
