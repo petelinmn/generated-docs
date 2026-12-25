@@ -8,8 +8,8 @@ slug: 08-json-and-operators
 part: 2
 tags: [jsonb, json, jsonpath, gin, operators]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # JSON и операторы: экспертная теория
@@ -49,6 +49,38 @@ SELECT JSON_VALUE('{"p":"15"}'::jsonb, '$.p' RETURNING int),   -- 15
        JSON_QUERY('{"t":[1,2]}'::jsonb, '$.t'),                -- [1, 2]
        JSON_EXISTS('{"a":1}'::jsonb, '$.a');                   -- t
 ```
+
+## Статистика: планировщик не видит внутрь документа
+
+`ANALYZE` собирает статистику по столбцам, а не по ключам `jsonb`. В таблице из 100 000 строк, где у всех `status = 'done'`:
+
+```text
+EXPLAIN SELECT * FROM d WHERE body ->> 'status' = 'done';   -- rows=500
+EXPLAIN SELECT * FROM d WHERE status = 'done';              -- rows=100000
+```
+
+Ошибка в 200 раз влияет на выбор соединений и индексов в большом запросе. Статистику по выражению создают явно:
+
+```sql
+CREATE STATISTICS d_status ON (body ->> 'status') FROM d;
+ANALYZE d;
+EXPLAIN SELECT * FROM d WHERE body ->> 'status' = 'done';   -- rows=100000
+```
+
+Индекс по тому же выражению тоже даёт статистику. Вычисляемый столбец даёт её вместе с типом и именем.
+
+## Цена изменения одного ключа
+
+Большой документ хранится в TOAST-таблице. Изменение одного числа внутри него записывает новое значение целиком:
+
+```sql
+SELECT pg_column_size(body) FROM big;                                        -- 16036
+SELECT pg_relation_size((SELECT reltoastrelid FROM pg_class WHERE relname='big'));  -- 24576
+UPDATE big SET body = jsonb_set(body, '{n}', '2');
+SELECT pg_relation_size((SELECT reltoastrelid FROM pg_class WHERE relname='big'));  -- 40960
+```
+
+Счётчики и статусы, меняющиеся часто, выносят из документа в обычные столбцы: тогда неизменённое TOAST-значение не переписывается.
 
 ## Справочник
 
@@ -206,6 +238,14 @@ Lax (по умолчанию) подстраивается под структу
 
 </details>
 
+## Чек-лист code review
+
+- Поля, по которым фильтруют и соединяют, вынесены в столбцы или вычисляемые столбцы.
+- Форма документа проверена ограничением, и оно учитывает отсутствие ключа.
+- Индекс соответствует оператору запроса (`@>` — GIN, `->>` — B-tree по выражению).
+- Часто меняющиеся значения не лежат внутри большого документа.
+- `jsonb_set` не получает SQL `NULL` на место значения.
+
 ## Связанные материалы
 
 - [Продвинутая теория](advanced.ru.md)
@@ -217,3 +257,4 @@ Lax (по умолчанию) подстраивается под структу
 - [PostgreSQL 17: функции и операторы JSON](https://www.postgresql.org/docs/17/functions-json.html)
 - [PostgreSQL 17: TOAST](https://www.postgresql.org/docs/17/storage-toast.html)
 - [PostgreSQL 17: список изменений](https://www.postgresql.org/docs/17/release-17.html)
+- [PostgreSQL 17: CREATE STATISTICS](https://www.postgresql.org/docs/17/sql-createstatistics.html)

@@ -8,8 +8,8 @@ slug: 08-json-and-operators
 part: 2
 tags: [jsonb, json, jsonpath, gin, operators]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # JSON and operators: expert
@@ -49,6 +49,38 @@ SELECT JSON_VALUE('{"p":"15"}'::jsonb, '$.p' RETURNING int),   -- 15
        JSON_QUERY('{"t":[1,2]}'::jsonb, '$.t'),                -- [1, 2]
        JSON_EXISTS('{"a":1}'::jsonb, '$.a');                   -- t
 ```
+
+## Statistics: the planner does not see inside a document
+
+`ANALYZE` collects statistics for columns, not for `jsonb` keys. In a table of 100,000 rows where every row has `status = 'done'`:
+
+```text
+EXPLAIN SELECT * FROM d WHERE body ->> 'status' = 'done';   -- rows=500
+EXPLAIN SELECT * FROM d WHERE status = 'done';              -- rows=100000
+```
+
+A 200-fold error affects the choice of joins and indexes in a large query. Statistics on an expression are created explicitly:
+
+```sql
+CREATE STATISTICS d_status ON (body ->> 'status') FROM d;
+ANALYZE d;
+EXPLAIN SELECT * FROM d WHERE body ->> 'status' = 'done';   -- rows=100000
+```
+
+An index on the same expression also provides statistics. A generated column provides them together with a type and a name.
+
+## The price of changing one key
+
+A large document is stored in the TOAST table. Changing one number inside it writes a new value in full:
+
+```sql
+SELECT pg_column_size(body) FROM big;                                        -- 16036
+SELECT pg_relation_size((SELECT reltoastrelid FROM pg_class WHERE relname='big'));  -- 24576
+UPDATE big SET body = jsonb_set(body, '{n}', '2');
+SELECT pg_relation_size((SELECT reltoastrelid FROM pg_class WHERE relname='big'));  -- 40960
+```
+
+Frequently changing counters and statuses are moved out of the document into ordinary columns: then the unchanged TOAST value is not rewritten.
 
 ## Reference
 
@@ -206,6 +238,14 @@ When it is filtered, joined, sorted or constrained regularly.
 
 </details>
 
+## Code review checklist
+
+- Fields used in filters and joins are moved to columns or generated columns.
+- The shape of the document is checked by a constraint that accounts for a missing key.
+- The index matches the query operator (`@>` — GIN, `->>` — a B-tree on the expression).
+- Frequently changing values do not live inside a large document.
+- `jsonb_set` does not receive an SQL `NULL` as the value.
+
 ## Related materials
 
 - [Advanced theory](advanced.en.md)
@@ -217,3 +257,4 @@ When it is filtered, joined, sorted or constrained regularly.
 - [PostgreSQL 17: JSON functions and operators](https://www.postgresql.org/docs/17/functions-json.html)
 - [PostgreSQL 17: TOAST](https://www.postgresql.org/docs/17/storage-toast.html)
 - [PostgreSQL 17: release notes](https://www.postgresql.org/docs/17/release-17.html)
+- [PostgreSQL 17: CREATE STATISTICS](https://www.postgresql.org/docs/17/sql-createstatistics.html)
