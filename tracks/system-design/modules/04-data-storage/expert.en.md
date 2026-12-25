@@ -8,8 +8,8 @@ slug: 04-data-storage
 part: 1
 tags: [system-design, data-modeling, database-index, b-tree, lsm-tree, query-plan, nosql]
 versions: ".NET 11, C# 15; Microsoft.Data.Sqlite 11.0.0"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Data storage: expert
@@ -284,6 +284,15 @@ Local is cheaper to write, global is cheaper to read by a non-key field.
 No, that is a false positive. A bug would be "no" for an existing key.
 
 </details>
+
+## Code review checklist
+
+- [ ] The index matches the query: column order, conditions and sorting are checked against the execution plan.
+- [ ] No function is applied to a column in `WHERE` without an expression index.
+- [ ] Invariants are enforced by database constraints, not only by checks in code.
+- [ ] Transactions are short: no network calls or waiting for a user inside.
+- [ ] Every copy of data has a source of truth and a way to rebuild it.
+- [ ] A schema change is compatible with the previous application version.
 
 ## Related materials
 
