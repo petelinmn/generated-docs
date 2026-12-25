@@ -9,7 +9,7 @@ part: 3
 tags: [system-design, event-sourcing, cqrs, events, projection, snapshot, upcasting]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Event sourcing and CQRS: expert
@@ -258,6 +258,15 @@ The ciphertext and everything stored in the clear, including projections and log
 No: the key can be restored from an old backup too.
 
 </details>
+
+## Code review checklist
+
+- [ ] An event names a fact that happened and does not change once written.
+- [ ] Appending checks the expected stream version; on conflict the decision is made again.
+- [ ] Old event shapes are readable by the new code.
+- [ ] Serialisation keeps all fields of the concrete type.
+- [ ] A projection is idempotent, its position is saved with the model, and rebuilding causes no side effects.
+- [ ] Personal data is kept out of events or encrypted with a key that can be deleted.
 
 ## Related materials
 
