@@ -9,7 +9,7 @@ part: 2
 tags: [url-shortener, caching, redirect, rate-limiting, minimal-api]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1; Microsoft.Data.Sqlite 11.0.0"
 status: draft
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 # URL shortener: expert
@@ -164,6 +164,15 @@ Up to 90, because counters are in each instance.
 Phishing, malware, loops, mass creation, scanning for private links.
 
 </details>
+
+## Code review checklist
+
+- [ ] The target URL is validated: only the needed schemes are allowed, internal addresses are unreachable.
+- [ ] Code uniqueness is enforced by a database constraint and collisions are handled.
+- [ ] Expiry and blocking are checked on every redirect, even when answering from cache.
+- [ ] Click counting neither delays nor breaks the redirect.
+- [ ] The redirect status is chosen with browser caching in mind.
+- [ ] Link creation is rate limited.
 
 ## Related materials
 
