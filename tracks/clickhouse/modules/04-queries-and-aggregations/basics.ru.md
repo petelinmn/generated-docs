@@ -9,7 +9,7 @@ part: 1
 tags: [clickhouse, aggregations, combinators, window-functions, arrays, funnel, approximate-algorithms]
 versions: "ClickHouse 26.8 LTS"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # Запросы и агрегации: базовая теория
@@ -19,6 +19,30 @@ updated: 2026-12-08
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** SQL: `SELECT`, `GROUP BY`; [основы ClickHouse](../01-clickhouse-basics/basics.ru.md) · **Время:** ~1 ч
+
+## О чём этот модуль
+
+Таблицы из [модуля 03](../03-mergetree-and-primary-key/basics.ru.md) читаются запросами SQL, но в ClickHouse они богаче привычного: есть функции, которых нет в других базах. К концу модуля читатель умеет:
+
+- группировать и считать агрегаты, в том числе условные (`sumIf`) и приближённые (`uniq`, `quantile`);
+- брать значение «из лучшей строки» через `argMax` и топ-N на группу через `LIMIT BY`;
+- строить интервалы с заполнением пропусков и накопительные итоги.
+
+## Модель: агрегат с суффиксом
+
+**Агрегатная функция** сворачивает много значений группы в одно (`sum`, `count`). Аналогия — подсчёт голосов: бюллетени сортируются по участкам, и каждый участок выдаёт одно число. В ClickHouse поведение функции меняет **комбинатор** — суффикс: `If` добавляет условие, `Distinct` убирает повторы, `OrNull` возвращает `NULL` для пустого набора. Для больших данных точный ответ часто дорог, поэтому есть **приближённые** функции (`uniq`, `quantile`): они используют фиксированную память и ошибаются на доли процента.
+
+```mermaid
+flowchart LR
+  R["rows"] --> G["GROUP BY keys"]
+  G --> A["aggregate function + combinator"]
+  A --> T["one row per group"]
+  T --> L["LIMIT n BY / WITH FILL / window"]
+```
+
+## Подготовка
+
+Нужен сервер ClickHouse 26.8 и `clickhouse-client` из [обзора трека](../../overview.ru.md). Примеры выполняются в отдельной базе, блоки одного документа идут по порядку и используют ранее созданные таблицы.
 
 ## Группировка
 
@@ -173,6 +197,164 @@ Totals:
 - Соединять таблицу с собой ради последней записи вместо `argMax`.
 - Принять строку итогов за группу с пустым названием.
 - Выбирать колонку, которой нет ни в `GROUP BY`, ни под агрегатом.
+
+## Сценарий: отчёты по просмотрам страниц
+
+В таблице `views` 200 000 просмотров за три дня. Отчёты: пользователи за день (точно и приближённо), задержки по страницам с квантилями, две самые популярные страницы каждого дня, интервалы по 6 часов с заполнением пропусков и накопительный итог оконной функцией.
+
+```sql
+CREATE TABLE views (ts DateTime, page LowCardinality(String), user_id UInt32, ms UInt32)
+ENGINE = MergeTree ORDER BY (toDate(ts), page);
+
+INSERT INTO views
+SELECT toDateTime('2026-12-01 00:00:00') + (number * 7) % 259200,
+       ['/home', '/price', '/docs', '/blog'][1 + (number % 3 = 0) + (number % 11 = 0) * 2],
+       cityHash64(number) % 300000,
+       50 + (number * 37) % 400
+FROM numbers(200000);
+
+SELECT toDate(ts) AS day, count() AS views, uniqExact(user_id) AS users_exact, uniq(user_id) AS users_approx
+FROM views
+GROUP BY day
+ORDER BY day;
+
+SELECT page, round(avg(ms)) AS avg_ms, quantile(0.5)(ms) AS p50, quantile(0.95)(ms) AS p95
+FROM views
+GROUP BY page
+ORDER BY page;
+
+SELECT toDate(ts) AS day, page, count() AS views
+FROM views
+GROUP BY day, page
+ORDER BY day, views DESC
+LIMIT 2 BY day;
+
+SELECT toStartOfInterval(ts, INTERVAL 6 HOUR) AS slot, count() AS views
+FROM views
+WHERE toDate(ts) = '2026-12-02' AND toHour(ts) NOT BETWEEN 6 AND 11
+GROUP BY slot
+ORDER BY slot WITH FILL STEP toIntervalHour(6);
+
+SELECT day, views, sum(views) OVER (ORDER BY day) AS running_total
+FROM (SELECT toDate(ts) AS day, count() AS views FROM views GROUP BY day)
+ORDER BY day;
+```
+
+```text
+CREATE TABLE views (ts DateTime, page LowCardinality(String), user_id UInt32, ms UInt32)
+ENGINE = MergeTree ORDER BY (toDate(ts), page);
+
+INSERT INTO views
+SELECT toDateTime('2026-12-01 00:00:00') + (number * 7) % 259200,
+       ['/home', '/price', '/docs', '/blog'][1 + (number % 3 = 0) + (number % 11 = 0) * 2],
+       cityHash64(number) % 300000,
+       50 + (number * 37) % 400
+FROM numbers(200000);
+
+SELECT toDate(ts) AS day, count() AS views, uniqExact(user_id) AS users_exact, uniq(user_id) AS users_approx
+FROM views
+GROUP BY day
+ORDER BY day;
+   ┌────────day─┬─views─┬─users_exact─┬─users_approx─┐
+1. │ 2026-12-01 │ 74057 │       65580 │        65478 │
+2. │ 2026-12-02 │ 64228 │       57800 │        57800 │
+3. │ 2026-12-03 │ 61715 │       55860 │        55859 │
+   └────────────┴───────┴─────────────┴──────────────┘
+
+SELECT page, round(avg(ms)) AS avg_ms, quantile(0.5)(ms) AS p50, quantile(0.95)(ms) AS p95
+FROM views
+GROUP BY page
+ORDER BY page;
+   ┌─page───┬─avg_ms─┬─p50─┬───────────────p95─┐
+1. │ /blog  │    249 │ 249 │               429 │
+2. │ /docs  │    249 │ 250 │               429 │
+3. │ /home  │    250 │ 252 │ 428.4499999999998 │
+4. │ /price │    250 │ 251 │               430 │
+   └────────┴────────┴─────┴───────────────────┘
+
+SELECT toDate(ts) AS day, page, count() AS views
+FROM views
+GROUP BY day, page
+ORDER BY day, views DESC
+LIMIT 2 BY day;
+   ┌────────day─┬─page───┬─views─┐
+1. │ 2026-12-01 │ /home  │ 44882 │
+2. │ 2026-12-01 │ /price │ 22441 │
+3. │ 2026-12-02 │ /home  │ 38926 │
+4. │ 2026-12-02 │ /price │ 19464 │
+5. │ 2026-12-03 │ /home  │ 37404 │
+6. │ 2026-12-03 │ /price │ 18701 │
+   └────────────┴────────┴───────┘
+
+SELECT toStartOfInterval(ts, INTERVAL 6 HOUR) AS slot, count() AS views
+FROM views
+WHERE toDate(ts) = '2026-12-02' AND toHour(ts) NOT BETWEEN 6 AND 11
+GROUP BY slot
+ORDER BY slot WITH FILL STEP toIntervalHour(6);
+   ┌────────────────slot─┬─views─┐
+1. │ 2026-12-02 00:00:00 │ 17943 │
+2. │ 2026-12-02 06:00:00 │     0 │
+3. │ 2026-12-02 12:00:00 │ 15429 │
+4. │ 2026-12-02 18:00:00 │ 15428 │
+   └─────────────────────┴───────┘
+
+SELECT day, views, sum(views) OVER (ORDER BY day) AS running_total
+FROM (SELECT toDate(ts) AS day, count() AS views FROM views GROUP BY day)
+ORDER BY day;
+   ┌────────day─┬─views─┬─running_total─┐
+1. │ 2026-12-01 │ 74057 │         74057 │
+2. │ 2026-12-02 │ 64228 │        138285 │
+3. │ 2026-12-03 │ 61715 │        200000 │
+   └────────────┴───────┴───────────────┘
+```
+
+### Разбор
+
+- `uniqExact` считает точно, `uniq` — приближённо с малой памятью: за первый день 65 580 против 65 478 (расхождение около 0,15 %). Для отчётов, где допустима такая погрешность, `uniq` быстрее и экономнее.
+- `quantile(0.5)` и `quantile(0.95)` дают медиану и 95-й процентиль задержки; они тоже приближённые, поэтому в хвосте встречаются значения вида `428.4499…`.
+- `LIMIT 2 BY day` оставляет по две строки на каждый день: в сочетании с `ORDER BY day, views DESC` получаются две самые популярные страницы дня (`/home` и `/price`).
+- В запросе по интервалам часы 6–11 отброшены условием, но `WITH FILL STEP toIntervalHour(6)` добавил строку `06:00:00` с нулём: график не получает «дыр».
+- Оконная функция `sum(views) OVER (ORDER BY day)` считает накопительный итог: после третьего дня он равен 200 000, то есть всем строкам таблицы.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| точное число уникальных значений | `uniqExact` | `uniq`: приближённо |
+| число уникальных для дашборда на миллиарды строк | `uniq` | `uniqExact`: дороже по памяти |
+| условный подсчёт в одном проходе | `countIf`, `sumIf` | несколько запросов или `CASE` |
+| последнее значение на пользователя | `argMax(value, ts)` | самосоединение таблицы |
+| топ-N в каждой группе | `LIMIT n BY` | оконная функция с номером строки (дольше) |
+| график с пропусками | `WITH FILL` | ручное создание календаря |
+
+Сравнение с аналогами: По сравнению с [PostgreSQL](../../../postgresql/overview.ru.md) в ClickHouse больше агрегатов и приближённых вариантов, нет `FILTER (WHERE …)`: вместо него комбинатор `If`. Оконные функции есть и в обеих базах, но ClickHouse лучше справляется с агрегацией больших объёмов. Приближённый подсчёт уникальных значений знаком и по HyperLogLog в [Redis](../../../redis/overview.ru.md) и [OpenSearch](../../../opensearch/overview.ru.md); у ClickHouse `uniq` использует другой алгоритм (адаптивная выборка хэшей), а HyperLogLog доступен как `uniqHLL12`; [документация](https://clickhouse.com/docs/sql-reference/aggregate-functions) перечисляет остальные функции.
+
+> ⚠️ Проверить: в PostgreSQL синтаксис `FILTER (WHERE …)` существует; точность `uniq` в других версиях ClickHouse не проверялась.
+
+## Попробуйте сами
+
+1. Чем `uniq` отличается от `uniqExact` по результату и по затратам?
+2. Что делает `LIMIT 2 BY day` в запросе с `ORDER BY day, views DESC`?
+3. Зачем нужен `WITH FILL` в запросе по интервалам?
+
+<details>
+<summary>Ответы</summary>
+
+1. `uniq` приближённый и использует мало памяти, `uniqExact` точный и дороже; в сценарии 65 478 против 65 580.
+2. Оставляет по две первых строки каждого дня: две самые популярные страницы (сценарий).
+3. Добавляет пропущенные интервалы с нулями, чтобы ряд был непрерывным (сценарий: строка `06:00:00`).
+
+</details>
+
+## Итоги
+
+- Агрегаты расширяются комбинаторами: `If`, `Distinct`, `OrNull`, `State`/`Merge`.
+- Приближённые функции (`uniq`, `quantile`) быстрее и экономнее точных.
+- `argMax`/`argMin` заменяют самосоединение при поиске значения из лучшей строки.
+- `LIMIT n BY`, `WITH TOTALS`, `ROLLUP` и `WITH FILL` решают типовые задачи отчётов.
+- Столбец вне `GROUP BY` должен быть агрегирован.
+
+**Дальше:** как данные попадают в таблицу быстро и без мелких частей — в [модуле 05](../05-inserting-data/basics.ru.md).
 
 ## Связанные материалы
 
