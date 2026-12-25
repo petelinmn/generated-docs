@@ -9,7 +9,7 @@ part: 1
 tags: [compiler, interpreter, pipeline, ast, bytecode, jit, aot, transpiler, lexer, parser]
 versions: "Python 3.12+ (examples run on 3.10)"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Конвейер компилятора и интерпретаторы: основы
@@ -19,6 +19,28 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** уверенное программирование, рекурсия · **Время:** ~1,5 ч
+
+## О чём этот модуль
+
+Трек посвящён тому, как исходный текст превращается в работающую программу. Модуль открывает его: он предполагает уверенное программирование и понимание рекурсии. К концу модуля читатель умеет:
+
+- назвать стадии конвейера: лексер, парсер, анализ, генерация кода, выполнение;
+- отличать компилятор от интерпретатора, JIT и транспилятора;
+- увидеть каждую стадию на настоящем интерпретаторе (токены, дерево, байт-код);
+- определить по тексту ошибки, на какой стадии она возникла.
+
+## Модель: конвейер преобразований
+
+**Компилятор** переводит программу из одной формы в другую, а **интерпретатор** выполняет её. Аналогия — перевод книги: переводчик (компилятор) сначала переводит всю книгу, и результат читают отдельно, а синхронный переводчик (интерпретатор) переводит речь по ходу. Между «текст» и «выполнение» лежит цепочка стадий, и каждая принимает результат предыдущей: **лексер** (lexer) режет текст на **токены** (слова языка); **парсер** (parser) собирает токены в **дерево** (AST, abstract syntax tree), отражающее структуру; **анализ** проверяет смысл (имена, типы); **генерация кода** превращает дерево в **байт-код** (команды виртуальной машины) или машинный код; **виртуальная машина** или процессор выполняет его. Почти любая система сочетает подходы: CPython компилирует в байт-код и интерпретирует его, а Java добавляет **JIT** (just-in-time, компиляцию «на лету» горячих участков в машинный код).
+
+```mermaid
+flowchart LR
+  S["исходный текст"] --> L["лексер<br/>токены"] --> P["парсер<br/>AST"] --> A["анализ<br/>имена, типы"] --> G["генерация<br/>байт-код"] --> V["виртуальная<br/>машина"]
+```
+
+## Подготовка
+
+Нужен CPython 3.12 или новее (вывод показан для 3.13); пример запускается командой `python app.py` и не требует библиотек. Вывод `dis` меняется между версиями.
 
 ## Что такое компилятор и интерпретатор
 
@@ -47,7 +69,6 @@ updated: 2026-12-09
 ```python
 import re
 
-
 def lex(text):
     """Source text -> list of tokens (numbers and one-character operators)."""
     tokens = []
@@ -57,7 +78,6 @@ def lex(text):
         elif op:
             tokens.append(("OP", op))
     return tokens
-
 
 def parse(tokens):
     """Tokens -> AST. Precedence comes from the grammar levels: expr -> term -> factor."""
@@ -97,9 +117,7 @@ def parse(tokens):
 
     return expr()
 
-
 OPS = {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b, "/": lambda a, b: a // b}
-
 
 def evaluate(node):
     """Tree-walking interpreter: walks the AST every time it runs."""
@@ -108,7 +126,6 @@ def evaluate(node):
     if node[0] == "neg":
         return -evaluate(node[1])
     return OPS[node[1]](evaluate(node[2]), evaluate(node[3]))
-
 
 def compile_stack(node, code=None):
     """AST -> flat list of stack-machine instructions (post-order traversal)."""
@@ -123,7 +140,6 @@ def compile_stack(node, code=None):
         compile_stack(node[3], code)
         code.append(("BIN", node[1]))
     return code
-
 
 def run_vm(code):
     """A stack virtual machine: one loop over the instructions."""
@@ -173,7 +189,6 @@ def left_to_right(tokens):
         result = OPS[tokens[i][1]](result, tokens[i + 1][1])
     return result
 
-
 tokens = lex("2 + 3 * 4")
 print("naive:", left_to_right(tokens), "| grammar-based:", evaluate(parse(tokens)))
 ```
@@ -191,12 +206,10 @@ naive: 20 | grammar-based: 14
 ```python
 parses = 0
 
-
 def parse_counted(tokens):
     global parses
     parses += 1
     return parse(tokens)
-
 
 source, runs = "2 + 3 * (4 - 1)", 1000
 
@@ -250,6 +263,118 @@ Module(body=[Assign(targets=[Name(id='x', ctx=Store())], value=BinOp(left=Consta
 - ❌ Вычислять выражение слева направо без грамматики → ✅ приоритет задаёт структура парсера.
 - ❌ Писать разбор регулярными выражениями для вложенных конструкций → ✅ скобки требуют рекурсии (см. [контекстно-свободные языки](../../../theory-of-computation/modules/07-context-free-languages/overview.ru.md)).
 - ❌ Смешивать «быстро компилируется» и «быстро выполняется» → ✅ это независимые свойства.
+
+## Сценарий: конвейер настоящего CPython на одной строке
+
+Выражение `total = price * 3 + 2` проходит через четыре стадии стандартного интерпретатора CPython 3.13, и скрипт показывает результат каждой: токены (`tokenize`), абстрактное синтаксическое дерево (`ast`), байт-код (`dis`) и выполнение в виртуальной машине (`exec`). Затем три строки с ошибками показывают, на какой стадии обнаруживается каждая.
+
+`app.py`:
+
+```python
+import ast
+import dis
+import io
+import tokenize
+
+source = "total = price * 3 + 2"
+
+# Stage 1: lexing -> tokens
+tokens = [t.string for t in tokenize.generate_tokens(io.StringIO(source).readline) if t.string.strip()]
+print("tokens:", tokens)
+
+# Stage 2: parsing -> abstract syntax tree
+tree = ast.parse(source)
+print(ast.dump(tree.body[0], indent=2))
+
+# Stage 3: code generation -> bytecode of the virtual machine
+code = compile(tree, "<demo>", "exec")
+dis.dis(code)
+
+# Stage 4: execution in the virtual machine
+namespace = {"price": 5}
+exec(code, namespace)
+print("total =", namespace["total"])
+
+# Where an error appears tells which stage found it
+for text in ("total = price * ", "total = missing + 1", "total = 1 / 0"):
+    try:
+        exec(compile(text, "<demo>", "exec"), {})
+    except Exception as error:
+        print(f"{text!r:24} -> {type(error).__name__}: {error}")
+```
+
+```text
+tokens: ['total', '=', 'price', '*', '3', '+', '2']
+Assign(
+  targets=[
+    Name(id='total', ctx=Store())],
+  value=BinOp(
+    left=BinOp(
+      left=Name(id='price', ctx=Load()),
+      op=Mult(),
+      right=Constant(value=3)),
+    op=Add(),
+    right=Constant(value=2)))
+  0           RESUME                   0
+
+  1           LOAD_NAME                0 (price)
+              LOAD_CONST               0 (3)
+              BINARY_OP                5 (*)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              STORE_NAME               1 (total)
+              RETURN_CONST             2 (None)
+total = 17
+'total = price * '       -> SyntaxError: invalid syntax (<demo>, line 1)
+'total = missing + 1'    -> NameError: name 'missing' is not defined
+'total = 1 / 0'          -> ZeroDivisionError: division by zero
+```
+
+### Разбор
+
+- Лексер разбил строку на 7 токенов: `total`, `=`, `price`, `*`, `3`, `+`, `2`. Пробелы исчезли, а каждый токен получил тип (имя, оператор, число). Дальше программа — последовательность токенов, а не текст.
+- Дерево `Assign(targets=[Name('total')], value=BinOp(BinOp(price * 3) + 2))` показывает приоритет: умножение вложено в сложение, потому что оно связывает сильнее. Скобок в тексте не было, структура возникла из грамматики.
+- Байт-код — линейный список команд стековой машины: `LOAD_NAME price`, `LOAD_CONST 3`, `BINARY_OP *`, `LOAD_CONST 2`, `BINARY_OP +`, `STORE_NAME total`. Дерево «выпрямилось» в порядок вычисления: оба операнда кладутся на стек, затем операция снимает их и кладёт результат. Номера команд и названия зависят от версии CPython; идея неизменна.
+- Результат `total = 17` для `price = 5`: `5 * 3 + 2`.
+- Ошибка в синтаксисе (`price * ` без правого операнда) обнаружена при `compile`, до того как что-то выполнилось: это стадия разбора. `NameError` на неизвестное имя и `ZeroDivisionError` возникают только при выполнении: компилятор не знает значений. По тексту ошибки видно, какой стадии она принадлежит.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| быстрые итерации, скрипты, REPL | интерпретатор (Python, JavaScript) | компиляция с долгой сборкой |
+| максимальная скорость и малая память | AOT-компиляция в машинный код (Rust, Go, C) | интерпретатор |
+| переносимость между платформами | байт-код и виртуальная машина (Java, C#) | машинный код под каждую платформу |
+| язык поверх существующей платформы | транспилятор (TypeScript → JavaScript) | собственный генератор машинного кода |
+| встроить язык правил в продукт | небольшой интерпретатор дерева | полноценный компилятор |
+| выполнять пользовательский код безопасно | интерпретатор с ограничениями, песочница | `eval` в основном процессе |
+
+Сравнение с аналогами: [Python](../../../python/overview.ru.md) — интерпретатор поверх байт-кода; [Go](../../../golang/overview.ru.md) и [Rust](../../../rust/overview.ru.md) компилируются заранее (AOT, ahead-of-time) в машинный код; [C#](../../../csharp/overview.ru.md) и Java — в байт-код с JIT; [TypeScript](../../../typescript/overview.ru.md) транслируется в JavaScript. Для сравнения по критериям: время запуска (интерпретатор быстрее стартует), скорость в установившемся режиме (AOT и JIT быстрее), переносимость (байт-код выигрывает), диагностика ошибок (компиляция ловит часть ошибок до запуска). Теоретические основы — автоматы и грамматики в [теории вычислений](../../../theory-of-computation/modules/07-context-free-languages/overview.ru.md); исполнение машинного кода — [архитектура компьютера](../../../computer-architecture/overview.ru.md).
+
+## Попробуйте сами
+
+1. Замените исходную строку на `total = price * (3 + 2)`. Как изменится дерево и байт-код?
+2. Передайте в `exec` пространство имён без `price`. На какой стадии возникнет ошибка?
+3. Добавьте в список ошибок строку `total = price *` (без пробела в конце). Изменится ли тип ошибки?
+
+<details>
+<summary>Ответы</summary>
+
+1. Дерево получит вложенный `BinOp(3 + 2)` внутри умножения, но в байт-коде вместо двух команд `LOAD_CONST` и сложения будет одна константа `5`: компилятор вычислил `3 + 2` заранее (свёртка констант). Получается `LOAD_NAME price; LOAD_CONST 5; BINARY_OP *; STORE_NAME total`.
+2. Ошибка `NameError` возникнет при выполнении, а не при `compile`: компиляция прошла бы успешно, так как синтаксис верный. Имена проверяются, когда виртуальная машина доходит до `LOAD_NAME`.
+3. Тип не изменится: останется `SyntaxError`. Пробел в конце не влияет на разбор, а выражение обрывается после `*` в любом случае. Ошибка находится на стадии парсера и сообщает позицию.
+
+</details>
+
+## Итоги
+
+- Конвейер: лексер → парсер → анализ → генерация кода → выполнение; каждая стадия принимает результат предыдущей.
+- Компилятор переводит программу, интерпретатор выполняет; на практике системы совмещают обе роли (байт-код, JIT).
+- AST отражает структуру программы и приоритет операций; байт-код — линейный порядок их выполнения.
+- Синтаксические ошибки находятся до запуска, ошибки значений и имён — при выполнении.
+- Выбор между интерпретатором, AOT и JIT — компромисс между скоростью старта, скоростью работы и переносимостью.
+
+**Дальше:** как лексер превращает поток символов в токены — в [модуле 02](../02-lexing/basics.ru.md).
 
 ## Связанные материалы
 
