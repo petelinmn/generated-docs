@@ -9,7 +9,7 @@ part: 3
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Microservices anti-patterns: expert
@@ -71,8 +71,6 @@ Neither is better in itself. A modular monolith is often optimal; microservices 
 | start with a monolith, split as needed | lowers the risk of a boundary mistake | redistribution later |
 
 The trade-off: **independence versus costs**. A service's size is determined by capability and team boundaries, not by the wish to make it "as small as possible".
-
-## Interview questions
 
 ## Anti-pattern checklist
 

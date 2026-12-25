@@ -9,7 +9,7 @@ part: 3
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Versioning and contract evolution: expert
@@ -74,8 +74,6 @@ During a release ([12 · Deployment and releases](../12-deployment/overview.en.m
 | a coordinated release of everyone | simple | independence is lost |
 
 The trade-off: **freedom to change versus the cost of supporting the old**. Compatible evolution plus contract tests is cheaper than versions.
-
-## Interview questions
 
 ## Contract evolution checklist
 

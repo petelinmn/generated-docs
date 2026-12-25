@@ -9,7 +9,7 @@ part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Multiple regions and cost: expert
@@ -76,8 +76,6 @@ Replicating personal data to another region may violate residency requirements. 
 | regional data ownership | residency, low latency | complicated cross-region operations |
 
 The trade-off: **latency, consistency, availability and cost**. Start with several zones and add regions when the requirement really appears.
-
-## Interview questions
 
 ## Multi-region and cost checklist
 

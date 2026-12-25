@@ -9,7 +9,7 @@ part: 2
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Testing microservices: expert
@@ -71,8 +71,6 @@ A full copy of production is expensive and diverges from the original. It is bet
 | tests in production | real conditions | risk to users, needs observability |
 
 The trade-off: **realism versus speed and stability**. The pyramid plus contracts plus a safe release.
-
-## Interview questions
 
 ## Microservices testing checklist
 

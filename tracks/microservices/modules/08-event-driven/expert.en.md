@@ -9,7 +9,7 @@ part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Event-driven architecture: expert
@@ -70,8 +70,6 @@ The log has no foreign keys: an event can reference a non-existent entity. Check
 | event exchange without storage | loose coupling | no history or rebuild |
 
 The trade-off: **history and flexibility versus simplicity**. It is better to start with an ordinary model and choose event sourcing selectively for aggregates where history is valuable.
-
-## Interview questions
 
 ## Event-driven architecture checklist
 

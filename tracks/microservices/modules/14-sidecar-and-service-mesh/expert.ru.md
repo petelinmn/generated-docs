@@ -9,7 +9,7 @@ part: 3
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Sidecar и service mesh: экспертная теория
@@ -75,8 +75,6 @@ updated: 2026-12-23
 | только шлюз | просто | нет политики между сервисами |
 
 Компромисс: **централизованное управление против цены и сложности**. Mesh окупается при многих сервисах и командах.
-
-## Вопросы с собеседований
 
 ## Чек-лист service mesh
 

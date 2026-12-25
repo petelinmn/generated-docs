@@ -9,7 +9,7 @@ part: 2
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Deploying microservices: expert
@@ -74,8 +74,6 @@ Manual edits in the cluster are not reflected in Git; the next sync overwrites t
 | feature flag | instant switch-off | conditional code, flag bookkeeping |
 
 The trade-off: **speed and simplicity versus safety**. The riskier the change, the more gradual the release.
-
-## Interview questions
 
 ## Deployment checklist
 

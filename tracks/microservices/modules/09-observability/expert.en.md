@@ -9,7 +9,7 @@ part: 2
 tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Observability: expert
@@ -70,8 +70,6 @@ A metrics agent, an overflowing buffer or an unavailable backend must not break 
 | detailed traces | the cause per request | expensive |
 
 The trade-off: **completeness of data versus cost and noise**. In practice: metrics always, structured logs, sampled traces.
-
-## Interview questions
 
 ## Observability checklist
 

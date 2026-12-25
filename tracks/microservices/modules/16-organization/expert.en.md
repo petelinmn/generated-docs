@@ -9,7 +9,7 @@ part: 3
 tags: [conways-law, team-topologies, ownership, cognitive-load, platform-team, organization]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Organisation and Conway's law: expert
@@ -75,8 +75,6 @@ Counting services per team does not replace understanding the real load: service
 | shared code ownership | flexibility | blurred responsibility |
 
 The trade-off: **specialisation versus independence**. The choice depends on the number of teams and the frequency of cross-team changes.
-
-## Interview questions
 
 ## Organisation checklist
 

@@ -9,7 +9,7 @@ part: 3
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Sidecar and service mesh: expert
@@ -75,8 +75,6 @@ Versions of the proxy and the control plane must be compatible; a mass sidecar u
 | gateway only | simple | no service-to-service policy |
 
 The trade-off: **centralised control versus price and complexity**. A mesh pays off with many services and teams.
-
-## Interview questions
 
 ## Service mesh checklist
 

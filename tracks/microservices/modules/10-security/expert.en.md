@@ -9,7 +9,7 @@ part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Microservices security: expert
@@ -71,8 +71,6 @@ An expired certificate stops communication between services. Automatic rotation 
 | opaque tokens with introspection | instant revocation | a request to the issuing server |
 
 The trade-off: **security versus complexity and latency**. The foundation: verification at the entry, authorisation in services, mTLS and a secret vault.
-
-## Interview questions
 
 ## Microservices security checklist
 

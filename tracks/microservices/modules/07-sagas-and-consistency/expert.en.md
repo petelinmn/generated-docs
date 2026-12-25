@@ -9,7 +9,7 @@ part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Sagas and consistency: expert
@@ -74,8 +74,6 @@ One process publishes everything sequentially. Scaling: several relays split by 
 | eventual consistency without a saga | maximum independence | only fits if errors are harmless |
 
 The trade-off: **consistency versus independence and availability**. The cheapest way is not to cut what must be atomic.
-
-## Interview questions
 
 ## Saga review checklist
 

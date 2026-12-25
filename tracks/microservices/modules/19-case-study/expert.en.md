@@ -9,7 +9,7 @@ part: 3
 tags: [case-study, architecture, saga, outbox, idempotency, modular-monolith]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # A whole-system walkthrough: expert
@@ -75,8 +75,6 @@ Versions of platforms and tools change. The behaviour of real systems (cloud gat
 | serverless functions | zero administration | limits, platform lock-in |
 
 The trade-off: **independence and scale versus complexity**. The right answer almost always begins with the question "which problem are we solving" ([01 · What microservices are](../01-what-are-microservices/overview.en.md)).
-
-## Interview questions
 
 ## Final architecture checklist
 

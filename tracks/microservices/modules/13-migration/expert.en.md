@@ -9,7 +9,7 @@ part: 3
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Migrating from a monolith: expert
@@ -70,8 +70,6 @@ If teams are not restructured around services, the new architecture inherits the
 | keep the monolith | no migration cost | scaling and team limits remain |
 
 The trade-off: **migration speed versus risk and continuity**. The choice begins with the question whether microservices are needed at all.
-
-## Interview questions
 
 ## Migration checklist
 
