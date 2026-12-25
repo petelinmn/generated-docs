@@ -8,8 +8,8 @@ slug: 01-postgresql-basics
 part: 1
 tags: [architecture, catalogs, processes, connections, postgres]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Основы PostgreSQL: экспертная теория
@@ -48,6 +48,59 @@ updated: 2026-11-30
 
 Файлы таблиц лежат в каталоге данных (в этом образе `/var/lib/postgresql/data`), путь вида `base/<OID базы>/<номер файла>` возвращает `pg_relation_filepath('app.users')`.
 
+## Путь запроса
+
+Backend проводит SQL-команду через несколько этапов, и по тексту ошибки видно, на каком она остановилась.
+
+```mermaid
+flowchart LR
+    P[разбор синтаксиса] --> A[анализ имён и типов] --> R[переписывание правилами] --> O[планировщик] --> E[исполнитель]
+```
+
+| Этап | Что происходит | Пример |
+|---|---|---|
+| разбор (parse) | проверяется только синтаксис, каталоги не читаются | `ERROR:  syntax error at or near "FRO"` |
+| анализ | имена ищутся в каталогах, определяются типы | `ERROR:  column "nope" does not exist` |
+| переписывание (rewrite) | представления заменяются их запросами | условие из представления попадает в план |
+| планирование | выбирается самый дешёвый план по статистике | видно в `EXPLAIN` |
+| выполнение | план читает и меняет строки | |
+
+Переписывание заметно на представлении `CREATE VIEW v AS SELECT id FROM t WHERE id > 10`:
+
+```text
+EXPLAIN (COSTS OFF) SELECT * FROM v WHERE id = 42;
+               QUERY PLAN
+-----------------------------------------
+ Index Only Scan using t_pkey on t
+   Index Cond: ((id > 10) AND (id = 42))
+```
+
+В плане нет `v`: остались таблица и оба условия. `PREPARE` выполняет разбор, анализ и переписывание один раз, а `EXECUTE` переиспользует результат. Планы разбирает [модуль 09](../09-performance-explain/overview.ru.md).
+
+## Таблица на диске
+
+Таблица — это несколько файлов («форков») из страниц по 8 КБ. Для таблицы из 10 000 строк после `VACUUM`:
+
+| Файл | Размер, байт | Содержимое |
+|---|---|---|
+| основной | 1417216 | строки: 173 страницы |
+| `_fsm` | 24576 | карта свободного места |
+| `_vm` | 8192 | карта видимости |
+
+Индекс первичного ключа — отдельный объект со своими файлами (245760 байт). Длинные значения выносятся в связанную TOAST-таблицу, здесь `pg_toast.pg_toast_16395`.
+
+Имя файла не является OID таблицы навсегда: команды, переписывающие таблицу, создают новый файл.
+
+```text
+SELECT pg_relation_filepath('t');   -- base/16384/16395
+ALTER TABLE t ADD COLUMN extra int;
+SELECT pg_relation_filepath('t');   -- base/16384/16395
+TRUNCATE t;
+SELECT pg_relation_filepath('t');   -- base/16384/16402
+```
+
+Добавление столбца без значения по умолчанию файл не трогает, а `TRUNCATE` выдаёт новый пустой. Числа у другого кластера будут своими.
+
 ## Справочник
 
 ### Значения по умолчанию на стенде
@@ -60,8 +113,8 @@ updated: 2026-11-30
 | `password_encryption` | scram-sha-256 | |
 | `listen_addresses` | `*` (задано образом; в исходниках сервера — `localhost`) | |
 | `search_path` | `"$user", public` | `user` |
-| `work_mem` | | `user` |
-| `log_statement` | | `superuser` |
+| `work_mem` | 4MB | `user` |
+| `log_statement` | none | `superuser` |
 
 Контекст из `pg_settings` говорит, как применить изменение: `postmaster` — нужен перезапуск; `sighup` — достаточно перечитать конфигурацию (`SELECT pg_reload_conf()`); `superuser` и `user` — можно менять `SET` в сеансе (первое — с привилегиями).
 
@@ -207,6 +260,15 @@ SQLite подходит встроенному приложению без се�
 
 </details>
 
+## Чек-лист code review
+
+- Миграции и скрипты запускаются с `ON_ERROR_STOP=1`, связанные изменения — в одной транзакции.
+- Объекты названы с явной схемой, имена без кавычек и короче 63 байт.
+- Приложение подключается отдельной ролью, а не `postgres`.
+- Пароль не попадает в репозиторий, командную строку и логи.
+- Размер пула соединений всех экземпляров приложения в сумме укладывается в `max_connections`.
+- Изменение параметра сопровождается указанием, нужен ли перезапуск (`pg_settings.context`).
+
 ## Связанные материалы
 
 - [Квиз](quiz.ru.md) и [упражнения](exercises.ru.md)
@@ -218,3 +280,5 @@ SQLite подходит встроенному приложению без се�
 - [PostgreSQL 17: write-ahead logging](https://www.postgresql.org/docs/17/wal-intro.html)
 - [PostgreSQL 17: setting parameters](https://www.postgresql.org/docs/17/config-setting.html)
 - [PostgreSQL 17: connection settings](https://www.postgresql.org/docs/17/runtime-config-connection.html)
+- [PostgreSQL 17: the path of a query](https://www.postgresql.org/docs/17/query-path.html)
+- [PostgreSQL 17: database file layout](https://www.postgresql.org/docs/17/storage-file-layout.html)

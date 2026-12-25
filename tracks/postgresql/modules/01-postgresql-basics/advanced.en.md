@@ -8,8 +8,8 @@ slug: 01-postgresql-basics
 part: 1
 tags: [search-path, identifiers, ddl-transactions, information-schema, pg-catalog]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # PostgreSQL basics: advanced theory
@@ -110,6 +110,60 @@ SELECT relname, relkind FROM pg_class WHERE relnamespace = 'app'::regnamespace O
 
 `information_schema` holds portable views from the SQL standard; `pg_catalog` holds the complete PostgreSQL-specific information (`r` is a table, `S` a sequence, `i` an index). One `CREATE TABLE` created three objects.
 
+## psql in scripts
+
+By default `psql` keeps executing a file after an error and exits with code `0`. A two-line script:
+
+```sql
+SELECT 1/0;
+SELECT 2 AS still_running;
+```
+
+```text
+$ psql -X -f bad.sql
+psql:/tmp/bad.sql:1: ERROR:  division by zero
+ still_running
+---------------
+             2
+(1 row)
+$ echo $?
+0
+$ psql -X -v ON_ERROR_STOP=1 -f bad.sql
+psql:/tmp/bad.sql:1: ERROR:  division by zero
+$ echo $?
+3
+```
+
+Code `3` means an error in a script with `ON_ERROR_STOP` on, so CI or a migration stops there. The `-1` flag (`--single-transaction`) wraps the whole file in one transaction: if the second command fails, the table created by the first one does not remain either. `-X` skips the personal `~/.psqlrc`, so the script behaves the same for everyone.
+
+| Task | How |
+|---|---|
+| output for another program | `-At` — unaligned, no headers; `-F,` sets the separator |
+| pass a value | `-v name=...` and `:'name'` in the text: `psql` escapes the quotes itself |
+| run generated commands | `\gexec` — every cell of the result is executed as SQL |
+| a file on the client side | `\copy` reads and writes on the client machine, `COPY` on the server |
+| is the server ready | `pg_isready`: code `0` — accepting connections, `2` — no response |
+
+`:'name'` substitutes the value as a string literal and works in text from a file or stdin, but not in `-c`:
+
+```text
+$ echo "SELECT :'name' AS name;" | psql -X -v name="O'Brien"
+  name
+---------
+ O'Brien
+(1 row)
+```
+
+`\gexec` helps when one command has to be repeated for every object:
+
+```sql
+SELECT format('ANALYZE %I.%I', schemaname, tablename) FROM pg_tables WHERE schemaname='s' ORDER BY 1 \gexec
+-- ANALYZE
+-- ANALYZE
+```
+
+`%I` in `format` escapes an identifier, so a table with a quoted name does not break the command.
+
 ## Best practices
 
 - A separate database or schema and a separate role for the application; do not work as `postgres`.
@@ -134,3 +188,5 @@ SELECT relname, relkind FROM pg_class WHERE relnamespace = 'app'::regnamespace O
 - [PostgreSQL 17: lexical structure](https://www.postgresql.org/docs/17/sql-syntax-lexical.html)
 - [PostgreSQL 17: identity columns](https://www.postgresql.org/docs/17/ddl-identity-columns.html)
 - [PostgreSQL 17: transactions](https://www.postgresql.org/docs/17/tutorial-transactions.html)
+- [PostgreSQL 17: psql](https://www.postgresql.org/docs/17/app-psql.html)
+- [PostgreSQL 17: pg_isready](https://www.postgresql.org/docs/17/app-pg-isready.html)

@@ -8,8 +8,8 @@ slug: 01-postgresql-basics
 part: 1
 tags: [search-path, identifiers, ddl-transactions, information-schema, pg-catalog]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Основы PostgreSQL: продвинутая теория
@@ -110,6 +110,60 @@ SELECT relname, relkind FROM pg_class WHERE relnamespace = 'app'::regnamespace O
 
 `information_schema` — переносимые представления из стандарта SQL; `pg_catalog` — полные сведения именно PostgreSQL (`r` — таблица, `S` — последовательность, `i` — индекс). Видно, что одна команда `CREATE TABLE` создала три объекта.
 
+## psql в скриптах
+
+По умолчанию `psql` после ошибки продолжает выполнять файл и завершается с кодом `0`. Скрипт из двух строк:
+
+```sql
+SELECT 1/0;
+SELECT 2 AS still_running;
+```
+
+```text
+$ psql -X -f bad.sql
+psql:/tmp/bad.sql:1: ERROR:  division by zero
+ still_running
+---------------
+             2
+(1 row)
+$ echo $?
+0
+$ psql -X -v ON_ERROR_STOP=1 -f bad.sql
+psql:/tmp/bad.sql:1: ERROR:  division by zero
+$ echo $?
+3
+```
+
+Код `3` означает ошибку в скрипте при включённом `ON_ERROR_STOP`, и CI или миграция на нём остановятся. Флаг `-1` (`--single-transaction`) оборачивает весь файл в одну транзакцию: если вторая команда упала, созданная первой таблица тоже не останется. `-X` отключает личный `~/.psqlrc`, чтобы скрипт вёл себя одинаково у всех.
+
+| Задача | Как |
+|---|---|
+| вывод для другой программы | `-At` — без выравнивания и заголовков; `-F,` задаёт разделитель |
+| передать значение | `-v name=...` и `:'name'` в тексте: `psql` сам экранирует кавычки |
+| выполнить сгенерированные команды | `\gexec` — каждая ячейка результата выполняется как SQL |
+| файл на стороне клиента | `\copy` читает и пишет на машине клиента, `COPY` — на сервере |
+| готов ли сервер | `pg_isready`: код `0` — принимает соединения, `2` — не отвечает |
+
+`:'name'` подставляет значение строковым литералом и работает в тексте из файла или stdin, но не в `-c`:
+
+```text
+$ echo "SELECT :'name' AS name;" | psql -X -v name="O'Brien"
+  name
+---------
+ O'Brien
+(1 row)
+```
+
+`\gexec` полезен, когда одну команду нужно повторить для каждого объекта:
+
+```sql
+SELECT format('ANALYZE %I.%I', schemaname, tablename) FROM pg_tables WHERE schemaname='s' ORDER BY 1 \gexec
+-- ANALYZE
+-- ANALYZE
+```
+
+`%I` в `format` экранирует идентификатор, поэтому таблица с именем в кавычках не сломает команду.
+
 ## Лучшие практики
 
 - Отдельная база или схема и отдельная роль для приложения; не работать под `postgres`.
@@ -134,3 +188,5 @@ SELECT relname, relkind FROM pg_class WHERE relnamespace = 'app'::regnamespace O
 - [PostgreSQL 17: lexical structure](https://www.postgresql.org/docs/17/sql-syntax-lexical.html)
 - [PostgreSQL 17: identity columns](https://www.postgresql.org/docs/17/ddl-identity-columns.html)
 - [PostgreSQL 17: transactions](https://www.postgresql.org/docs/17/tutorial-transactions.html)
+- [PostgreSQL 17: psql](https://www.postgresql.org/docs/17/app-psql.html)
+- [PostgreSQL 17: pg_isready](https://www.postgresql.org/docs/17/app-pg-isready.html)

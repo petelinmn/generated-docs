@@ -8,8 +8,8 @@ slug: 01-postgresql-basics
 part: 1
 tags: [architecture, catalogs, processes, connections, postgres]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # PostgreSQL basics: expert theory
@@ -48,6 +48,59 @@ Because every connection costs a process, thousands of direct connections are ex
 
 Table files live in the data directory (`/var/lib/postgresql/data` in this image); `pg_relation_filepath('app.users')` returns a path of the form `base/<database OID>/<file number>`.
 
+## The path of a query
+
+A backend takes an SQL command through several stages, and the error text shows where it stopped.
+
+```mermaid
+flowchart LR
+    P[syntax parsing] --> A[analysis of names and types] --> R[rewriting by rules] --> O[planner] --> E[executor]
+```
+
+| Stage | What happens | Example |
+|---|---|---|
+| parse | only the syntax is checked, catalogs are not read | `ERROR:  syntax error at or near "FRO"` |
+| analysis | names are looked up in the catalogs, types are determined | `ERROR:  column "nope" does not exist` |
+| rewrite | views are replaced by their queries | the condition of a view ends up in the plan |
+| planning | the cheapest plan is chosen using statistics | visible in `EXPLAIN` |
+| execution | the plan reads and changes rows | |
+
+Rewriting is visible with the view `CREATE VIEW v AS SELECT id FROM t WHERE id > 10`:
+
+```text
+EXPLAIN (COSTS OFF) SELECT * FROM v WHERE id = 42;
+               QUERY PLAN
+-----------------------------------------
+ Index Only Scan using t_pkey on t
+   Index Cond: ((id > 10) AND (id = 42))
+```
+
+There is no `v` in the plan: only the table and both conditions remain. `PREPARE` does parsing, analysis and rewriting once, and `EXECUTE` reuses the result. Plans are covered in [module 09](../09-performance-explain/overview.en.md).
+
+## A table on disk
+
+A table is several files ("forks") made of 8 KB pages. For a table of 10,000 rows after `VACUUM`:
+
+| File | Size, bytes | Content |
+|---|---|---|
+| main | 1417216 | rows: 173 pages |
+| `_fsm` | 24576 | free space map |
+| `_vm` | 8192 | visibility map |
+
+The primary key index is a separate object with its own files (245760 bytes). Long values are moved to an associated TOAST table, here `pg_toast.pg_toast_16395`.
+
+The file name does not stay equal to the table OID forever: commands that rewrite a table create a new file.
+
+```text
+SELECT pg_relation_filepath('t');   -- base/16384/16395
+ALTER TABLE t ADD COLUMN extra int;
+SELECT pg_relation_filepath('t');   -- base/16384/16395
+TRUNCATE t;
+SELECT pg_relation_filepath('t');   -- base/16384/16402
+```
+
+Adding a column without a default does not touch the file, while `TRUNCATE` assigns a new empty one. Another cluster will have its own numbers.
+
 ## Reference
 
 ### Defaults on the sandbox
@@ -60,8 +113,8 @@ Table files live in the data directory (`/var/lib/postgresql/data` in this image
 | `password_encryption` | scram-sha-256 | |
 | `listen_addresses` | `*` (set by the image; the server's built-in default is `localhost`) | |
 | `search_path` | `"$user", public` | `user` |
-| `work_mem` | | `user` |
-| `log_statement` | | `superuser` |
+| `work_mem` | 4MB | `user` |
+| `log_statement` | none | `superuser` |
 
 The context column of `pg_settings` tells how a change is applied: `postmaster` needs a restart; `sighup` only needs a configuration reload (`SELECT pg_reload_conf()`); `superuser` and `user` can be changed with `SET` in a session (the former needs privileges).
 
@@ -207,6 +260,15 @@ From `pg_settings.context`: `postmaster` requires a restart.
 
 </details>
 
+## Code review checklist
+
+- Migrations and scripts run with `ON_ERROR_STOP=1`, related changes in one transaction.
+- Objects are schema-qualified, names are unquoted and shorter than 63 bytes.
+- The application connects with its own role, not `postgres`.
+- The password does not get into the repository, the command line or logs.
+- The connection pools of all application instances fit into `max_connections` together.
+- A parameter change states whether a restart is needed (`pg_settings.context`).
+
 ## Related materials
 
 - [Quiz](quiz.en.md) and [exercises](exercises.en.md)
@@ -218,3 +280,5 @@ From `pg_settings.context`: `postmaster` requires a restart.
 - [PostgreSQL 17: write-ahead logging](https://www.postgresql.org/docs/17/wal-intro.html)
 - [PostgreSQL 17: setting parameters](https://www.postgresql.org/docs/17/config-setting.html)
 - [PostgreSQL 17: connection settings](https://www.postgresql.org/docs/17/runtime-config-connection.html)
+- [PostgreSQL 17: the path of a query](https://www.postgresql.org/docs/17/query-path.html)
+- [PostgreSQL 17: database file layout](https://www.postgresql.org/docs/17/storage-file-layout.html)
