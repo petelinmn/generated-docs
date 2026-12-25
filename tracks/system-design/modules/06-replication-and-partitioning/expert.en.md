@@ -8,8 +8,8 @@ slug: 06-replication-and-partitioning
 part: 2
 tags: [system-design, replication, partitioning, shard, quorum, replication-lag, version-vector]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Replication and partitioning: expert
@@ -320,6 +320,16 @@ To move load in small whole portions without recomputing keys.
 No: you need the first 60 from every shard.
 
 </details>
+
+## Code review checklist
+
+- [ ] It is stated which reads tolerate replica lag; read-your-writes does not suffer from it.
+- [ ] The partition key is present in hot queries.
+- [ ] No key takes a disproportionate share of the load, or there is a plan for it.
+- [ ] The partition number comes from a stable hash and is non-negative.
+- [ ] Leader failover is protected against two leaders.
+- [ ] Conflicts are not resolved by node clocks where losing a write is unacceptable.
+- [ ] A failed write response is not taken as proof that it was not applied.
 
 ## Related materials
 
