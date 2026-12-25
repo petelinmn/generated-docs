@@ -8,8 +8,8 @@ slug: pg-dump
 part: 2
 tags: [pg-dump,pg-restore,backup]
 versions: "PostgreSQL 17"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # pg_dump: expert
@@ -83,6 +83,14 @@ Directory only.
 Yes, a snapshot as of its start.
 
 </details>
+
+## Code review checklist
+
+- The exit code is checked, a failed dump does not replace the previous one.
+- Roles and global objects are dumped separately.
+- Restoring is tested into an empty database, stopping at the first error.
+- The `pg_dump` version is not older than the server version.
+- The backup file with data and password hashes is protected from outsiders.
 
 ## Cheat sheet
 
