@@ -8,8 +8,8 @@ slug: 03-caching
 part: 1
 tags: [system-design, caching, cache-aside, cache-invalidation, cache-stampede, lru-cache, hybrid-cache]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Caching: expert
@@ -335,6 +335,16 @@ To put related keys into one slot. A tag that is too broad gathers everything on
 A cold cache: all misses hit the database at once. Warming, a gradual rollout and load limiting are needed.
 
 </details>
+
+## Code review checklist
+
+- [ ] For every key it is clear how it goes stale: an expiry, explicit removal or a version.
+- [ ] The key contains everything the value depends on: user, tenant, language, format version.
+- [ ] Simultaneous misses on one key do not start many identical loads.
+- [ ] The cache size is limited and lifetimes are spread with jitter.
+- [ ] An object taken from an in-memory cache is not mutated by the caller.
+- [ ] Personal responses do not reach a shared cache.
+- [ ] A cache failure neither takes the service down nor throws the whole load at the database.
 
 ## Related materials
 
