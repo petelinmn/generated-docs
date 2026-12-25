@@ -9,7 +9,7 @@ part: 3
 tags: [runtime, garbage-collection, reference-counting, mark-and-sweep, copying-gc, generational-gc, write-barrier, tri-color-marking, weak-reference]
 versions: "Python 3.12+ (examples run on CPython 3.14.11)"
 status: draft
-updated: 2026-12-10
+updated: 2026-12-24
 ---
 
 # Runtime and Garbage Collection: Basics
@@ -19,6 +19,26 @@ updated: 2026-12-10
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [code generation](../08-code-generation/basics.en.md), [OS: memory management](../../../operating-systems/modules/06-memory-management/overview.en.md) · **Time:** ~1.5 h
+
+## What this module is about
+
+[Module 08](../08-code-generation/basics.en.md) brought the program to machine instructions. But it runs together with the runtime, which is responsible for memory. The prerequisites are code generation and [memory management in the OS](../../../operating-systems/modules/06-memory-management/overview.en.md). By the end of the module the reader can:
+
+- explain what the runtime includes and how the stack differs from the heap;
+- describe reference counting and why cycles break it;
+- explain reachability and the mark-and-sweep algorithm;
+- tell a leak in a garbage-collected language from a lost object.
+
+## The model: cleaning a shared office
+
+The **runtime** is a library that the compiler calls implicitly: it allocates memory for objects, frees it, stores type information and handles exceptions and threads. The analogy is cleaning a shared office: each employee (function) takes resources (memory) but forgets to return them. There are two solutions: everyone cleans up after themselves (in C — `free`; mistakes lead to leaks and use of freed memory) or a cleaner (the **garbage collector**, GC) itself decides what is no longer needed. **Reference counting** stores for each object the number of references to it and frees it when it falls to zero; a cycle of two objects holds each other and such a counter never reaches zero. **Reachability**: an object is needed as long as it can be reached from the **roots** (variables on the stack, globals). **Mark-and-sweep** marks all reachable objects and frees the rest.
+
+```mermaid
+flowchart LR
+  R["roots<br/>(stack, globals)"] --> A["object A"] --> B["object B"]
+  X["object X"] <--> Y["object Y"]
+  R -.-x X
+```
 
 ## What the runtime does
 
@@ -89,7 +109,6 @@ class Resource:
     def __del__(self):
         print(f"freed {self.name}")
 
-
 r = Resource("a")
 print("before del")
 del r
@@ -151,7 +170,6 @@ class Heap:
         self.objects[self.next_id] = list(refs)
         return self.next_id
 
-
 def mark_sweep(heap):
     marked, stack = set(), list(heap.roots)
     while stack:                                   # mark: everything reachable from roots
@@ -163,7 +181,6 @@ def mark_sweep(heap):
     for obj in garbage:                            # sweep: the rest is unreachable
         del heap.objects[obj]
     return garbage
-
 
 heap = Heap()
 leaf = heap.new()
@@ -202,6 +219,114 @@ The cycle `3 ↔ 4` was collected together with the lonely object `5`: cycles ar
 - ❌ Thinking GC rules out leaks → ✅ an object in a global dictionary or cache is reachable and will never be collected.
 - ❌ Closing resources in `__del__` or a finalizer → ✅ use `with`, `using`, `try/finally`: the timing of finalization is not guaranteed.
 - ❌ Confusing the stack and the heap with the data structures of the same names → ✅ these are memory areas: the stack of call frames and the area for objects with arbitrary lifetimes.
+
+## Preparation for the scenario
+
+CPython 3.13 is needed (the thresholds and behaviour of the collector depend on the version); the example runs with `python app.py` and needs no libraries.
+
+## A scenario: reference counting, a cycle and a leak in real CPython
+
+Four observations on the live CPython 3.13 runtime. An object's reference count grows with each name and falls on `del`; a weak reference (`weakref`) lets one check whether an object is alive without keeping it. Two objects referring to each other survive the deletion of their names until the cycle collector (`gc.collect`) finds them. The threshold of the collector for the young generation shows how often it fires. Finally, a cache that is only added to stays full after collection: reachable objects are not touched by the collector.
+
+`app.py`:
+
+```python
+import gc
+import sys
+import weakref
+
+class Node:
+    def __init__(self, name):
+        self.name = name
+        self.other = None
+
+# 1. Reference counting: an object dies the moment the last reference disappears
+a = Node("a")
+probe = weakref.ref(a)                 # a weak reference does not keep the object alive
+print("refs to a (one name + the argument of getrefcount):", sys.getrefcount(a))
+b = a
+print("after b = a:", sys.getrefcount(a))
+del a, b
+print("alive after deleting both names:", probe() is not None)
+
+# 2. A cycle keeps counts above zero although nobody can reach the objects
+gc.disable()                           # make the demonstration deterministic
+x, y = Node("x"), Node("y")
+x.other, y.other = y, x
+px, py = weakref.ref(x), weakref.ref(y)
+del x, y
+print("cycle alive after del:", px() is not None and py() is not None)
+unreachable = gc.collect()
+print("collector found:", unreachable > 0, "| cycle alive after collect:", px() is not None)
+gc.enable()
+
+# 3. Generations: young objects are collected most often
+print("thresholds (gen0, gen1, gen2):", gc.get_threshold())
+
+# 4. A real leak is a reachable object nobody needs: a cache that only grows
+cache = {}
+def handle(request_id):
+    cache[request_id] = bytearray(1000)   # never removed
+for i in range(1000):
+    handle(i)
+gc.collect()
+print("items still in the cache after gc.collect():", len(cache))
+```
+
+```text
+refs to a (one name + the argument of getrefcount): 2
+after b = a: 3
+alive after deleting both names: False
+cycle alive after del: True
+collector found: True | cycle alive after collect: False
+thresholds (gen0, gen1, gen2): (2000, 10, 10)
+items still in the cache after gc.collect(): 1000
+```
+
+### Walkthrough
+
+- The counter shows 2 for one name: one reference is the name `a`, the other is the argument of the `getrefcount` call itself. After `b = a` — 3. When both names are deleted (`del a, b`) the counter falls to zero and the object is freed immediately: the weak reference already returns `None`.
+- Two nodes `x` and `y` refer to each other. After `del x, y` they cannot be reached from outside, but each has a counter of 1 (a reference from the other), so reference counting does not free them: `cycle alive after del: True`. The cycle collector finds objects unreachable from the roots (the idea of [mark-and-sweep](#reachability-and-mark-and-sweep)) and frees them: after `gc.collect()` the weak references are empty. The collector is disabled during the experiment so that it does not fire by itself at an inconvenient moment.
+- The threshold `(2000, 10, 10)` means: a collection of the young generation starts when the number of created minus freed objects exceeds 2000; older generations are collected less often, each 10 times. The idea of generations: most objects die young, so they are checked more often. The threshold values depend on the CPython version (in 3.12 the young-generation threshold was 700).
+- The cache of 1000 buffers stayed full after `gc.collect()`: the objects are reachable from the dictionary and the collector frees only unreachable ones. This is a real memory leak in managed languages — a forgotten reference, not a lost object. It is cured by limiting the cache size or by weak references.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| application programs, fast development | a garbage collector | manual memory management |
+| strict latency requirements, an OS kernel, embedded systems | manual management or ownership (Rust) | a collector with pauses |
+| a limited set of objects, predictable freeing | reference counting | a tracing collector |
+| an object graph with cycles | a tracing collector (mark-and-sweep) | reference counting without cycle detection |
+| a cache that must not hold objects | weak references | an ordinary dictionary |
+| very many short-lived objects | a generational collector | collecting the whole heap every time |
+
+Comparison with analogues: [C#](../../../csharp/overview.en.md), Java and [Go](../../../golang/overview.en.md) use a tracing generational collector; [Python](../../../python/overview.en.md) combines reference counting with a cycle collector; [Rust](../../../rust/overview.en.md) gets by without a collector thanks to the ownership system, determining lifetimes at compile time. Compared by criteria: predictability of freeing (reference counting and Rust are better), pauses (reference counting and Rust have none, tracing has pauses), overhead (tracing is cheaper on graphs with cycles). Virtual memory and the pages on which the heap is built are described in [operating systems](../../../operating-systems/modules/07-virtual-memory/overview.en.md), and the influence of object layout on the cache in the [memory hierarchy](../../../computer-architecture/modules/05-memory-hierarchy/overview.en.md).
+
+## Try it yourself
+
+1. Add a third reference: `c = a` before `del a, b`. What does `getrefcount(a)` show and when does the object die?
+2. Break the cycle by hand (`x.other = None`) before `del x, y` and repeat the experiment. Does the pair survive?
+3. Replace the dictionary `cache` with `weakref.WeakValueDictionary` and store `Node` instances in it. What remains after the external references are deleted?
+
+<details>
+<summary>Answers</summary>
+
+1. `getrefcount` shows one more (4 instead of 3) with three names plus the argument, and the object dies when the last name disappears (`del c`). Reference counting frees the object at once, without waiting for the collector.
+2. The pair dies right after `del x, y` without `gc.collect()`: the cycle is broken, the counters fell to zero. With no cycle reference counting copes by itself. The cycle collector is needed precisely for closed chains.
+3. After the external references are deleted the dictionary becomes empty: it does not hold the values and the instances are freed by reference counting. For a cache this is convenient: it does not bloat memory. One must take into account that entries disappear at any moment.
+
+</details>
+
+## Summary
+
+- The runtime allocates and frees memory, stores types and handles exceptions; the stack holds call frames, the heap long-lived objects.
+- Reference counting frees an object at once but cannot cope with cycles; they need a tracing collector.
+- An object is needed while it is reachable from the roots; mark-and-sweep marks the reachable and frees the rest.
+- Generations speed up collection: most objects die young and are checked more often.
+- A leak in a managed language is a reachable but unneeded object (a growing cache, a forgotten handler), not a lost one.
+
+**Next:** how the runtime speeds up a program by compiling hot places while it runs is in [module 10](../10-jit/basics.en.md).
 
 ## Related materials
 
