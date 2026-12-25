@@ -9,7 +9,7 @@ part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Событийно-ориентированная архитектура: продвинутая теория
@@ -46,6 +46,64 @@ updated: 2026-12-23
 ## Перестройка проекций
 
 Новая проекция создаётся прогоном журнала с начала. Для больших журналов это долго, поэтому строят новую проекцию рядом со старой и переключают чтение, когда она догонит.
+
+## Проекция, переживающая повторы и старые версии
+
+Модель чтения строится из журнала, в котором лежат события разных лет, а доставка может повторяться. Проекции нужны две вещи: позиция и преобразование старой формы при чтении (upcasting).
+
+```python
+# A projection that survives redelivery and reads old event versions.
+def upcast(event):
+    if event["version"] == 1:               # v1 had no currency
+        event = {**event, "version": 2, "currency": "EUR"}
+    return event
+
+class Totals:
+    def __init__(self):
+        self.position, self.by_currency = 0, {}
+
+    def apply(self, position, event):
+        if position <= self.position:       # already applied
+            return False
+        event = upcast(event)
+        total = self.by_currency.get(event["currency"], 0)
+        self.by_currency[event["currency"]] = total + event["amount"]
+        self.position = position            # saved together with the data
+        return True
+
+log = [
+    {"version": 1, "amount": 100},
+    {"version": 2, "amount": 50, "currency": "USD"},
+    {"version": 2, "amount": 30, "currency": "EUR"},
+]
+
+view = Totals()
+for position, event in [(1, log[0]), (2, log[1]), (2, log[1]), (3, log[2])]:
+    print(position, "applied" if view.apply(position, event) else "skipped")
+print("view   :", view.by_currency)
+
+rebuilt = Totals()
+for position, event in enumerate(log, start=1):
+    rebuilt.apply(position, event)
+print("rebuilt:", rebuilt.by_currency)
+print("stored v1 event is unchanged:", log[0])
+```
+
+Вывод:
+
+```text
+1 applied
+2 applied
+2 skipped
+3 applied
+view   : {'EUR': 130, 'USD': 50}
+rebuilt: {'EUR': 130, 'USD': 50}
+stored v1 event is unchanged: {'version': 1, 'amount': 100}
+```
+
+Повтор позиции 2 пропущен, поэтому сумма не удвоилась. Событие первой версии получило валюту при чтении, а в журнале осталось прежним. Перестроенная с нуля модель совпала с накопленной — это и есть проверка, которую стоит держать в тестах: если они расходятся, проекция зависит от чего-то, кроме журнала.
+
+Позиция сохраняется в той же транзакции, что и данные модели. Иначе падение между двумя записями даст пропуск или двойной учёт. Значение по умолчанию в upcaster (`EUR`) — это утверждение о прошлом: оно должно быть правдой для всех старых событий.
 
 ## Когда использовать
 
