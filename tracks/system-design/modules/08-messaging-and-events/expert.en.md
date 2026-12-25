@@ -8,8 +8,8 @@ slug: 08-messaging-and-events
 part: 2
 tags: [system-design, message-broker, events, delivery-semantics, idempotency, backpressure, poison-message]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-11-27
+status: draft
+updated: 2026-12-25
 ---
 
 # Messaging and events: expert
@@ -273,6 +273,16 @@ It is dropped, or goes to a dead-letter exchange if one is configured.
 By default dead lettering in quorum queues is at-most-once; at-least-once needs extra settings.
 
 </details>
+
+## Code review checklist
+
+- [ ] A database write and an event publication cannot diverge on a crash between them (outbox).
+- [ ] The handler is idempotent: redelivery does not change the result.
+- [ ] The acknowledgement is sent after processing, not on receipt.
+- [ ] Ordering relies on the partition key and retries do not break it unnoticed.
+- [ ] Attempts are limited, with dead letters and a way to process them.
+- [ ] Queues are bounded and the overflow behaviour is chosen explicitly.
+- [ ] The message schema changes compatibly with old readers.
 
 ## Related materials
 
