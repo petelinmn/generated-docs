@@ -137,3 +137,57 @@ public class SolutionsTests
         Assert.False(Exercises.IsGenuine(secret, "amount=99", signature));
     }
 }
+
+public class WebhookTests
+{
+    private static readonly byte[] Secret = "test-secret"u8.ToArray();
+    private static readonly DateTimeOffset Now = DateTimeOffset.FromUnixTimeSeconds(1_800_000_000);
+    private static readonly TimeSpan Tolerance = TimeSpan.FromMinutes(5);
+    private const string Body = """{"id":"evt_1","state":"succeeded"}""";
+
+    private static bool Check(long sent, string body, string signature) =>
+        WebhookSignature.IsValid(Secret, sent, body, signature, Now, Tolerance);
+
+    [Fact]
+    public void A_fresh_signed_message_is_accepted()
+    {
+        var sent = Now.ToUnixTimeSeconds();
+
+        Assert.True(Check(sent, Body, WebhookSignature.Sign(Secret, sent, Body)));
+    }
+
+    [Fact]
+    public void A_changed_body_or_an_old_message_is_refused()
+    {
+        var sent = Now.ToUnixTimeSeconds();
+        var old = sent - 3_600;
+
+        Assert.False(Check(sent, Body.Replace("succeeded", "failed"), WebhookSignature.Sign(Secret, sent, Body)));
+        Assert.False(Check(old, Body, WebhookSignature.Sign(Secret, old, Body)));
+    }
+}
+
+public class RefundTests
+{
+    [Fact]
+    public void Refunds_never_exceed_the_captured_amount()
+    {
+        var refunds = new Refunds(1_000);
+
+        Assert.True(refunds.TryRequest("r1", 700));
+        Assert.True(refunds.TryRequest("r1", 700));       // a retry reserves nothing new
+        Assert.False(refunds.TryRequest("r2", 400));
+        Assert.Equal(700, refunds.RefundedCents);
+    }
+
+    [Fact]
+    public void A_rejected_refund_frees_the_amount()
+    {
+        var refunds = new Refunds(1_000);
+        refunds.TryRequest("r1", 700);
+
+        refunds.Rejected("r1");
+
+        Assert.True(refunds.TryRequest("r2", 1_000));
+    }
+}
