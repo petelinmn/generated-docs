@@ -8,8 +8,8 @@ slug: psycopg
 part: 1
 tags: [psycopg,python,postgresql,connection-pool,sql-injection]
 versions: "psycopg 3.3.9, psycopg-pool 3.3.3, PostgreSQL 17"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # psycopg: экспертная теория
@@ -204,6 +204,14 @@ Item(id=0, name='n0')
 По классу из `psycopg.errors` или `sqlstate`, а не по тексту.
 
 </details>
+
+## Чек-лист code review
+
+- Значения передаются параметрами, имена — через `psycopg.sql`.
+- Транзакции имеют явные границы, соединение не остаётся `idle in transaction`.
+- Соединения берутся из пула и возвращаются, второе не берётся, пока держится первое.
+- Большие выборки читаются серверным курсором, массовая запись идёт через `COPY`.
+- Ошибки различаются по классу или `sqlstate`, а не по тексту сообщения.
 
 ## Шпаргалка
 

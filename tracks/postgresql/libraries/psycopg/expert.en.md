@@ -8,8 +8,8 @@ slug: psycopg
 part: 1
 tags: [psycopg,python,postgresql,connection-pool,sql-injection]
 versions: "psycopg 3.3.9, psycopg-pool 3.3.3, PostgreSQL 17"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # psycopg: expert
@@ -204,6 +204,14 @@ Connections are expensive; all pools together must fit in `max_connections`.
 By the class in `psycopg.errors` or `sqlstate`, not by message text.
 
 </details>
+
+## Code review checklist
+
+- Values are passed as parameters, names through `psycopg.sql`.
+- Transactions have explicit boundaries, the connection does not stay `idle in transaction`.
+- Connections are taken from a pool and returned, a second one is not taken while the first is held.
+- Large results are read with a server-side cursor, bulk writes use `COPY`.
+- Errors are distinguished by class or `sqlstate`, not by message text.
 
 ## Cheat sheet
 
