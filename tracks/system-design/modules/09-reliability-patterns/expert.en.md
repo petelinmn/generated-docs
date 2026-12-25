@@ -9,7 +9,7 @@ part: 2
 tags: [system-design, resilience, retry, circuit-breaker, bulkhead, rate-limiting, load-shedding]
 versions: ".NET 11, C# 15; Polly.Core 8.9.1; System.Threading.RateLimiting 11.0.0"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Reliability patterns: expert
@@ -293,6 +293,16 @@ A measurable steady state, a hypothesis, a bounded blast radius and a way to sto
 A user will flip between variants. A stable bucket per user is needed.
 
 </details>
+
+## Code review checklist
+
+- [ ] Every external call has a timeout, and the `CancellationToken` reaches the call itself.
+- [ ] Only transient errors are retried, and only operations that are safe to repeat.
+- [ ] Retries have a pause, jitter and a total time budget.
+- [ ] Different dependencies have separate circuit breakers and pools.
+- [ ] Default settings are checked against the real request rate.
+- [ ] Behaviour on a dependency failure is defined: refusal, fallback or degradation.
+- [ ] Fault injection is switched off outside an experiment.
 
 ## Related materials
 
