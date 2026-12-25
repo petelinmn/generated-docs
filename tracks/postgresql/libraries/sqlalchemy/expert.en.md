@@ -8,8 +8,8 @@ slug: sqlalchemy
 part: 2
 tags: [sqlalchemy,orm,python,n-plus-one,unit-of-work]
 versions: "SQLAlchemy 2.1.9, psycopg 3.3.9, PostgreSQL 17"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # SQLAlchemy: expert
@@ -234,6 +234,14 @@ No: one session per thread or task.
 Test a connection before handing it out and replace a dead one.
 
 </details>
+
+## Code review checklist
+
+- Every relationship read in a loop has a chosen loading strategy.
+- A session lives no longer than a request and is not shared between threads or tasks.
+- ORM objects do not leave the session unloaded.
+- Constraints exist in the database, not only ORM cascades and checks.
+- Values in `text()` are passed as parameters.
 
 ## Cheat sheet
 
