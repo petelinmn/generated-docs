@@ -108,7 +108,7 @@ expired         : expired
 edited payload  : bad signature
 ```
 
-All refusals have different causes, and checking the signature alone catches none of the audience or expiry ones: the token "for another API" is signed correctly. The service chooses the algorithm, not the token header, otherwise `none` switches validation off. `compare_digest` compares signatures in constant time.
+The refusals have different causes, and checking the signature alone would not catch all of them: the token "for another API" and the expired one are signed correctly. The service chooses the algorithm, not the token header, otherwise `none` switches validation off. `compare_digest` compares signatures in constant time.
 
 In a real system the signature is asymmetric (RS256, ES256): services get only public keys and cannot issue tokens, and keys are picked by the `kid` identifier from the issuer's set. Validation is not written by hand — a maintained library is used; the model shows what exactly it must be told to check.
 
