@@ -8,8 +8,8 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [foreign-key, constraints, dependencies, catalog, migrations]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Schema design and DDL: expert theory
@@ -47,6 +47,38 @@ WHERE attrelid = 'products'::regclass AND attname = 'active';   -- t
 ```
 
 A volatile default such as `clock_timestamp()` requires a rewrite.
+
+## Locks and rewrites in ALTER TABLE
+
+The lock level taken by a command is visible in `pg_locks` while the transaction is open:
+
+```sql
+BEGIN;
+ALTER TABLE t ADD COLUMN note text;
+SELECT mode FROM pg_locks WHERE relation = 't'::regclass AND pid = pg_backend_pid();
+ROLLBACK;
+```
+
+| Command | Mode | Reads | Writes |
+|---|---|---|---|
+| `ADD COLUMN` | `AccessExclusiveLock` | wait | wait |
+| `ADD CONSTRAINT ... CHECK ... NOT VALID` | `AccessExclusiveLock` | wait | wait |
+| `VALIDATE CONSTRAINT` | `ShareUpdateExclusiveLock` | proceed | proceed |
+| `CREATE INDEX` | `ShareLock` | proceed | wait |
+
+The first two commands take the strictest mode but hold it briefly: they do not read the rows. The danger is not the duration of the work but waiting for the lock and the queue behind it.
+
+The second part of the cost is a table rewrite. It shows as a change of the file:
+
+```sql
+SELECT pg_relation_filenode('t');                 -- 16433
+ALTER TABLE t ALTER COLUMN code TYPE varchar(20);  -- was varchar(10)
+SELECT pg_relation_filenode('t');                 -- 16433
+ALTER TABLE t ALTER COLUMN id TYPE bigint;        -- was int
+SELECT pg_relation_filenode('t');                 -- 16447
+```
+
+Increasing the length of a `varchar` changes only the catalog, while `int` → `bigint` rewrites the table and all its indexes under `AccessExclusiveLock`. That is why the type of a growing key is chosen in advance.
 
 ## Reference
 
@@ -284,6 +316,15 @@ So that an `ALTER` waiting for its lock does not stall the queue behind it.
 
 </details>
 
+## Code review checklist
+
+- Every domain rule is expressed by a constraint, not only by a check in the application.
+- Foreign keys are indexed where they are used in joins or parent deletes.
+- `ON DELETE CASCADE` is set only on rows that make no sense without the parent.
+- A migration sets `lock_timeout`, and constraints on large tables are added with `NOT VALID`.
+- There is no type change that rewrites a large table without a plan.
+- Indexes on live tables are built `CONCURRENTLY`, and `indisvalid` is checked afterwards.
+
 ## Related materials
 
 - [Quiz](quiz.en.md) and [exercises](exercises.en.md)
@@ -296,3 +337,4 @@ So that an `ALTER` waiting for its lock does not stall the queue behind it.
 - [PostgreSQL 17: ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
 - [PostgreSQL 17: date/time types](https://www.postgresql.org/docs/17/datatype-datetime.html)
 - [PostgreSQL 17: btree_gist](https://www.postgresql.org/docs/17/btree-gist.html)
+- [PostgreSQL 17: explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html)

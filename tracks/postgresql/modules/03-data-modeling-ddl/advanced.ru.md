@@ -8,8 +8,8 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [normalization, enum, generated-column, migrations, on-delete]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Проектирование схемы и DDL: продвинутая теория
@@ -103,6 +103,38 @@ ALTER TABLE products VALIDATE CONSTRAINT price_max;
 
 Первый шаг не проверяет старые строки и быстр; второй проверяет их под более слабой блокировкой.
 
+## Уникальность только среди живых строк
+
+При мягком удалении (soft delete) строка не удаляется, а помечается датой в `deleted_at`. Обычный `UNIQUE (email)` тогда не даст зарегистрироваться повторно. **Частичный уникальный индекс** проверяет только строки, подходящие под `WHERE`, а индекс по выражению заодно делает сравнение нечувствительным к регистру:
+
+```sql
+CREATE UNIQUE INDEX users_email_live ON users (lower(email)) WHERE deleted_at IS NULL;
+
+INSERT INTO users (email) VALUES ('ada@example.com');
+INSERT INTO users (email) VALUES ('ADA@example.com');
+-- ERROR:  duplicate key value violates unique constraint "users_email_live"
+-- DETAIL:  Key (lower(email))=(ada@example.com) already exists.
+UPDATE users SET deleted_at = now();
+INSERT INTO users (email) VALUES ('ADA@example.com');   -- INSERT 0 1
+```
+
+Ограничением таблицы (`UNIQUE` в `CREATE TABLE`) такое правило записать нельзя, только индексом. На такой индекс не может ссылаться внешний ключ.
+
+## Индекс без остановки записи
+
+Обычный `CREATE INDEX` блокирует запись в таблицу, пока строится. `CREATE INDEX CONCURRENTLY` записи не мешает, но работает дольше, не выполняется внутри транзакции и при неудаче оставляет за собой недействительный индекс:
+
+```sql
+CREATE UNIQUE INDEX CONCURRENTLY t_id ON t (id);   -- id has duplicates
+-- ERROR:  could not create unique index "t_id"
+-- DETAIL:  Key (id)=(1) is duplicated.
+SELECT indexrelid::regclass, indisvalid FROM pg_index WHERE indrelid = 't'::regclass;
+-- t_id | f
+DROP INDEX t_id;
+```
+
+Такой индекс не используется запросами, но продолжает обновляться при записи, поэтому его удаляют и строят заново. Миграция, повторённая с `IF NOT EXISTS`, увидит существующее имя и пропустит построение.
+
 ## Частые ошибки
 
 - ❌ `CASCADE` везде → ✅ только там, где дочерние строки не имеют смысла без родителя.
@@ -120,3 +152,5 @@ ALTER TABLE products VALIDATE CONSTRAINT price_max;
 - [PostgreSQL 17: generated columns](https://www.postgresql.org/docs/17/ddl-generated-columns.html)
 - [PostgreSQL 17: enumerated types](https://www.postgresql.org/docs/17/datatype-enum.html)
 - [PostgreSQL 17: ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
+- [PostgreSQL 17: partial indexes](https://www.postgresql.org/docs/17/indexes-partial.html)
+- [PostgreSQL 17: CREATE INDEX](https://www.postgresql.org/docs/17/sql-createindex.html)

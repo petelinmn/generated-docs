@@ -8,8 +8,8 @@ slug: 03-data-modeling-ddl
 part: 1
 tags: [foreign-key, constraints, dependencies, catalog, migrations]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Проектирование схемы и DDL: экспертная теория
@@ -47,6 +47,38 @@ WHERE attrelid = 'products'::regclass AND attname = 'active';   -- t
 ```
 
 Изменяющееся (volatile) значение, например `clock_timestamp()`, потребует перезаписи.
+
+## Блокировки и перезапись при ALTER TABLE
+
+Уровень блокировки, взятой командой, виден в `pg_locks`, пока транзакция открыта:
+
+```sql
+BEGIN;
+ALTER TABLE t ADD COLUMN note text;
+SELECT mode FROM pg_locks WHERE relation = 't'::regclass AND pid = pg_backend_pid();
+ROLLBACK;
+```
+
+| Команда | Режим | Чтение | Запись |
+|---|---|---|---|
+| `ADD COLUMN` | `AccessExclusiveLock` | ждёт | ждёт |
+| `ADD CONSTRAINT ... CHECK ... NOT VALID` | `AccessExclusiveLock` | ждёт | ждёт |
+| `VALIDATE CONSTRAINT` | `ShareUpdateExclusiveLock` | идёт | идёт |
+| `CREATE INDEX` | `ShareLock` | идёт | ждёт |
+
+Первые две команды берут самый строгий режим, но держат его недолго: строки они не читают. Опасна не длительность самой работы, а ожидание блокировки и очередь за ним.
+
+Вторая часть цены — перезапись таблицы. Её видно по смене файла:
+
+```sql
+SELECT pg_relation_filenode('t');                 -- 16433
+ALTER TABLE t ALTER COLUMN code TYPE varchar(20);  -- was varchar(10)
+SELECT pg_relation_filenode('t');                 -- 16433
+ALTER TABLE t ALTER COLUMN id TYPE bigint;        -- was int
+SELECT pg_relation_filenode('t');                 -- 16447
+```
+
+Увеличение длины `varchar` меняет только каталог, а `int` → `bigint` переписывает таблицу и все её индексы под `AccessExclusiveLock`. Поэтому тип растущего ключа выбирают заранее.
 
 ## Справочник
 
@@ -284,6 +316,15 @@ Exclusion constraint по диапазону с `&&`; с номером комн
 
 </details>
 
+## Чек-лист code review
+
+- Каждое правило предметной области выражено ограничением, а не только проверкой в приложении.
+- У внешних ключей есть индекс там, где по ним соединяют или удаляют родителя.
+- `ON DELETE CASCADE` стоит только на строках, не имеющих смысла без родителя.
+- Миграция задаёт `lock_timeout`, а ограничения на больших таблицах добавляются через `NOT VALID`.
+- Нет изменения типа, переписывающего большую таблицу, без плана.
+- Индексы на рабочих таблицах строятся `CONCURRENTLY`, и после этого проверяется `indisvalid`.
+
 ## Связанные материалы
 
 - [Квиз](quiz.ru.md) и [упражнения](exercises.ru.md)
@@ -296,3 +337,4 @@ Exclusion constraint по диапазону с `&&`; с номером комн
 - [PostgreSQL 17: ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html)
 - [PostgreSQL 17: date/time types](https://www.postgresql.org/docs/17/datatype-datetime.html)
 - [PostgreSQL 17: btree_gist](https://www.postgresql.org/docs/17/btree-gist.html)
+- [PostgreSQL 17: explicit locking](https://www.postgresql.org/docs/17/explicit-locking.html)
