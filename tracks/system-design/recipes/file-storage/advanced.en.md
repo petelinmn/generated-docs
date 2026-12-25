@@ -9,7 +9,7 @@ part: 3
 tags: [file-storage,chunking,deduplication,object-storage,sync,system-design]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 # File storage: advanced
@@ -92,6 +92,31 @@ The client keeps a change log cursor and asks for everything after it; a notific
 ## Garbage collection
 
 Unreferenced chunks are deleted in the background. The danger: a chunk is uploaded but its version not yet committed, so recent chunks are left alone.
+
+## The sync client algorithm
+
+For every file the client remembers the last synchronised version and its hashes. Comparing with it shows who changed:
+
+| Locally | On the server | Action |
+|---|---|---|
+| unchanged | changed | download |
+| changed | unchanged | upload with `baseVersion` |
+| changed | changed differently | conflict: keep both copies |
+| changed the same way | changed the same way | only update the remembered version |
+| deleted | unchanged | delete on the server |
+| deleted | changed | keep the file: a change outweighs a deletion |
+
+Without the remembered version "the file was deleted here" cannot be told from "the file appeared there".
+
+A deletion on the server is a tombstone record in the change log, not a row disappearing: otherwise a device that was offline never learns of the deletion and uploads the file back.
+
+Renaming and moving must change only metadata: a file has a permanent identifier, and the path is its property.
+
+## Sharing and quotas
+
+- Permissions are checked when every download link is issued, not only when the file list is shown.
+- `GET /chunks/{hash}` without a permission check gives the content to anyone who knows the hash: a chunk is requested in the context of a file the caller may access.
+- A quota counts the logical size of the user's files: deduplication saves space for the service but must not change the numbers when a stranger deletes their copy.
 
 ## Common mistakes
 

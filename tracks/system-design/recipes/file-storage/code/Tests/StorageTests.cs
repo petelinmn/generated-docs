@@ -98,3 +98,43 @@ public class SolutionsTests
         Assert.False(Exercises.Verify(key, "/a", expires, signature, expires.AddSeconds(1)));
     }
 }
+
+public class ContentDefinedTests
+{
+    private static byte[] File()
+    {
+        var bytes = new byte[100_000];
+        new Random(1).NextBytes(bytes);
+        return bytes;
+    }
+
+    private static int Changed(IEnumerable<byte[]> before, IEnumerable<byte[]> after)
+    {
+        var known = before.Select(c => ChunkStore.Hash(c)).ToHashSet();
+        return after.Count(c => !known.Contains(ChunkStore.Hash(c)));
+    }
+
+    [Fact]
+    public void The_chunks_restore_the_file_and_respect_the_limits()
+    {
+        var file = File();
+
+        var chunks = ContentDefinedChunker.Split(file);
+
+        Assert.Equal(file, chunks.SelectMany(c => c).ToArray());
+        Assert.All(chunks.SkipLast(1), c => Assert.InRange(c.Length, 64, 1024));
+    }
+
+    [Fact]
+    public void A_byte_inserted_at_the_start_changes_only_the_first_chunks()
+    {
+        var file = File();
+        byte[] edited = [7, .. file];
+
+        var fixedSize = Changed(ChunkStore.Split(file, 256), ChunkStore.Split(edited, 256));
+        var contentDefined = Changed(ContentDefinedChunker.Split(file), ContentDefinedChunker.Split(edited));
+
+        Assert.Equal(391, fixedSize);             // every fixed chunk is new
+        Assert.InRange(contentDefined, 1, 3);
+    }
+}
