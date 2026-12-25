@@ -9,7 +9,7 @@ part: 1
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Декомпозиция: продвинутая теория
@@ -75,6 +75,40 @@ updated: 2026-12-23
 | сервис не может работать без «справочника» на каждый запрос | нужна копия данных или события |
 | название сервиса — существительное без глагола («Адреса») | наносервис без операций |
 | «общий» сервис, зависимый от всех | свалка общей логики |
+
+## Проверка границ по истории изменений
+
+Неудачный разрез виден по задачам, которые приходится делать сразу в нескольких сервисах. Из системы задач или коммитов берут, какие сервисы затронула каждая задача, и считают пары.
+
+```python
+# Co-change: services that are changed by the same tasks are not really separate.
+from collections import Counter
+from itertools import combinations
+
+tasks = [
+    {"orders", "pricing"}, {"orders", "pricing"}, {"catalog"}, {"orders", "pricing"},
+    {"shipping"}, {"orders"}, {"catalog", "search"}, {"orders", "pricing"},
+    {"shipping"}, {"catalog"},
+]
+
+single = Counter(s for task in tasks for s in task)
+pairs = Counter(p for task in tasks for p in combinations(sorted(task), 2))
+
+for (a, b), together in pairs.most_common():
+    share = together / min(single[a], single[b])
+    print(f"{a} + {b}: {together} tasks together, {share:.0%} of the rarer one")
+```
+
+Вывод:
+
+```text
+orders + pricing: 4 tasks together, 100% of the rarer one
+catalog + search: 1 tasks together, 100% of the rarer one
+```
+
+`orders` и `pricing` менялись вместе во всех четырёх задачах, где участвовал `pricing`: это кандидаты на объединение или на перенос части поведения через границу. Вторая строка показывает ловушку того же расчёта: 100 % по одной задаче ничего не значит. Поэтому смотрят и долю, и абсолютное число за несколько месяцев.
+
+Высокая доля — повод для разбора, а не приговор. Разовая сквозная переделка или общее требование (новое поле в заказе, нужное всем) дают такую же картину без ошибки в границах.
 
 ## Когда использовать
 

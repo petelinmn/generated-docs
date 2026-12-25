@@ -9,7 +9,7 @@ part: 1
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Decomposition: advanced
@@ -75,6 +75,40 @@ Start with large contexts ("macroservices") and divide further only by measurabl
 | a service cannot work without a "directory" on each request | a copy of data or events are needed |
 | a service name is a noun without a verb ("Addresses") | a nano-service without operations |
 | a "common" service that everyone depends on | a dump of shared logic |
+
+## Checking boundaries against change history
+
+A bad cut shows in tasks that have to be done in several services at once. Take from the tracker or commits which services each task touched and count the pairs.
+
+```python
+# Co-change: services that are changed by the same tasks are not really separate.
+from collections import Counter
+from itertools import combinations
+
+tasks = [
+    {"orders", "pricing"}, {"orders", "pricing"}, {"catalog"}, {"orders", "pricing"},
+    {"shipping"}, {"orders"}, {"catalog", "search"}, {"orders", "pricing"},
+    {"shipping"}, {"catalog"},
+]
+
+single = Counter(s for task in tasks for s in task)
+pairs = Counter(p for task in tasks for p in combinations(sorted(task), 2))
+
+for (a, b), together in pairs.most_common():
+    share = together / min(single[a], single[b])
+    print(f"{a} + {b}: {together} tasks together, {share:.0%} of the rarer one")
+```
+
+Output:
+
+```text
+orders + pricing: 4 tasks together, 100% of the rarer one
+catalog + search: 1 tasks together, 100% of the rarer one
+```
+
+`orders` and `pricing` changed together in all four tasks that involved `pricing`: they are candidates for merging or for moving part of the behaviour across the boundary. The second line shows the trap of the same calculation: 100% over one task means nothing. So look at both the share and the absolute number over several months.
+
+A high share is a reason to investigate, not a verdict. A one-off cross-cutting rework or a common requirement (a new order field everyone needs) gives the same picture without a boundary mistake.
 
 ## When to use
 
