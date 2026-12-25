@@ -9,7 +9,7 @@ part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Gateway and service discovery: advanced
@@ -50,6 +50,42 @@ A gateway is a point of failure and a bottleneck, so:
 ## Gateway and service mesh
 
 A gateway manages **north-south** traffic (client → system), a service mesh manages **east-west** traffic (service → service). They complement and do not replace each other: the gateway deals with external clients and their policies, the mesh with encryption, retries and metrics between services.
+
+## A stale address list as a model
+
+A client that balances by itself keeps a copy of the instance list, and for a while after an instance stops it is wrong.
+
+```python
+# A cached list of instances goes stale: a retry on another instance hides it.
+alive = {"a", "b", "c"}
+cache = sorted(alive)
+alive.remove("b")                     # "b" stopped, the client does not know yet
+
+def call(n, retry):
+    first = cache[n % len(cache)]
+    if first in alive:
+        return True
+    return retry and cache[(n + 1) % len(cache)] in alive
+
+for retry in (False, True):
+    failed = sum(not call(n, retry) for n in range(300))
+    print(f"stale list, retry={retry}: {failed} of 300 failed")
+
+cache = sorted(alive)                 # the list is refreshed
+print("after refresh:", sum(not call(n, False) for n in range(300)), "of 300 failed")
+```
+
+Output:
+
+```text
+stale list, retry=False: 100 of 300 failed
+stale list, retry=True: 0 of 300 failed
+after refresh: 0 of 300 failed
+```
+
+Without a retry every third request is lost — the share of the stopped instance. One retry on the next address hides the failure completely while that address is alive. Refreshing the list removes the wasted attempts too.
+
+Hence the order of stopping an instance: first tell the registry and start failing the readiness check, wait longer than clients cache the list, and only then exit. A retry is safe only if the request did not reach the service or the operation is idempotent: a refused connection guarantees that, a response timeout does not.
 
 ## When to use
 
