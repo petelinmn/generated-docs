@@ -9,7 +9,7 @@ part: 2
 tags: [semantic-analysis, symbol-table, type-checking, type-inference, unification, constant-folding, scope, static-typing]
 versions: "Python 3.12+ (examples run on 3.10)"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Семантический анализ и типы: основы
@@ -19,6 +19,27 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [парсинг](../03-parsing/basics.ru.md), [интерпретатор](../04-tree-walking-interpreter/basics.ru.md) · **Время:** ~2 ч
+
+## О чём этот модуль
+
+[Модуль 04](../04-tree-walking-interpreter/basics.ru.md) выполнял дерево и замечал ошибки только по ходу выполнения. Здесь добавляется проход между разбором и выполнением, который находит ошибки заранее. Пререквизиты — дерево программы и интерпретатор. К концу модуля читатель умеет:
+
+- объяснить, что проверяет семантический анализ и чем он отличается от разбора;
+- построить таблицу символов с областями видимости;
+- написать проверку типов выражений по дереву;
+- сообщать о нескольких ошибках сразу с позицией.
+
+## Модель: проверка чертежа до стройки
+
+**Семантический анализ** (semantic analysis) проверяет то, что нельзя выразить грамматикой: объявлено ли имя, подходят ли типы операндов, верно ли число аргументов у функции. Аналогия — проверка чертежа перед стройкой: орфография и структура (парсер) в порядке, но смысл (стена не стоит на воздухе) требует отдельной проверки. Главная структура — **таблица символов** (symbol table): для каждой **области видимости** (scope) она хранит объявленные имена и их свойства (тип, является ли параметром). **Типы** — классы значений («целое», «строка»), а **проверка типов** (type checking) вычисляет тип каждого выражения снизу вверх по дереву: тип операции получают из типов операндов. Ошибка, найденная здесь, не доходит до выполнения. **Статическая** проверка делается до запуска, **динамическая** — во время; языки комбинируют обе.
+
+```mermaid
+flowchart LR
+  T["AST"] --> S["таблица символов<br/>области видимости"]
+  S --> C["проверка типов<br/>снизу вверх"]
+  C -->|ошибки| E["сообщения с позицией"]
+  C -->|верно| G["дальше: генерация кода"]
+```
 
 ## Подготовка
 
@@ -31,17 +52,14 @@ updated: 2026-12-09
 import re
 from typing import NamedTuple
 
-
 class Token(NamedTuple):
     kind: str
     text: str
     line: int
     col: int
 
-
 class LexError(Exception):
     pass
-
 
 KEYWORDS = {"let", "if", "else", "while", "print"}
 TOKEN_SPEC = [                                   # the ORDER matters: the first alternative that matches wins
@@ -56,7 +74,6 @@ TOKEN_SPEC = [                                   # the ORDER matters: the first 
     ("MISMATCH", r"."),
 ]
 MASTER = re.compile("|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPEC))
-
 
 def tokenize(source):
     """Generate tokens lazily, tracking line and column (both start at 1)."""
@@ -87,27 +104,22 @@ def tokenize(source):
 ```python
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class Num:
     value: object
-
 
 @dataclass(frozen=True)
 class Str:
     value: str
 
-
 @dataclass(frozen=True)
 class Var:
     name: str
-
 
 @dataclass(frozen=True)
 class Unary:
     op: str
     operand: object
-
 
 @dataclass(frozen=True)
 class Binary:
@@ -115,29 +127,24 @@ class Binary:
     left: object
     right: object
 
-
 @dataclass(frozen=True)
 class Call:
     func: str
     args: tuple
-
 
 @dataclass(frozen=True)
 class Let:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Assign:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Print:
     value: object
-
 
 @dataclass(frozen=True)
 class If:
@@ -145,20 +152,16 @@ class If:
     then: tuple
     otherwise: tuple
 
-
 @dataclass(frozen=True)
 class While:
     cond: object
     body: tuple
 
-
 class ParseError(Exception):
     pass
 
-
 PRECEDENCE = {"==": 1, "!=": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, "*": 3, "/": 3, "%": 3}
 STATEMENT_START = {"let", "print", "if", "while"}
-
 
 class Parser:
     """Recursive descent for statements, precedence climbing for expressions."""
@@ -297,7 +300,6 @@ class Parser:
                 return
             self.advance()
 
-
 def parse_expression(source):
     parser = Parser(source)
     expression = parser.expression()
@@ -305,10 +307,8 @@ def parse_expression(source):
         parser.error("expected the end of the expression")
     return expression
 
-
 def parse_program(source, recover=False):
     return Parser(source).program(recover)
-
 
 def sexp(node):
     """A compact S-expression view of an AST, for printing."""
@@ -376,7 +376,6 @@ def sexp(node):
 
 ```python
 NUMERIC = ("int", "float")
-
 
 class Checker:
     """Semantic pass: resolves names through scopes and infers a static type for every expression."""
@@ -487,7 +486,6 @@ class Checker:
             return self.error(f"{node.func}() needs numbers, got {', '.join(types)}")
         return "float" if "float" in types else "int"
 
-
 def check(source):
     checker = Checker()
     for statement in parse_program(source):
@@ -590,6 +588,123 @@ print(symbols)
 - ❌ Одна таблица на всю программу → ✅ стек областей.
 - ❌ Молча приводить типы → ✅ явные правила допустимых преобразований.
 - ❌ Смешивать проверку и выполнение → ✅ отдельный проход до запуска.
+
+## Сценарий: таблица символов и проверка типов до запуска
+
+Два опыта. Модуль `symtable` показывает таблицу символов, которую CPython строит перед генерацией кода: для каждой области видимости видно, какие имена локальные, параметры, глобальные и свободные (захваченные из внешней функции). Затем небольшой проверщик типов вычисляет тип выражения по дереву и находит ошибки, не выполняя программу: неизвестное имя и сложение строки с числом. Скрипт самодостаточен.
+
+`app.py`:
+
+```python
+import ast
+import symtable
+
+# 1. The compiler's symbol table: which names are local, global, free (captured)
+SOURCE = '''\
+rate = 0.2
+
+def make_price(base):
+    discount = 10
+    def final(qty):
+        return (base - discount) * qty * (1 + rate)
+    return final
+'''
+table = symtable.symtable(SOURCE, "<demo>", "exec")
+
+def show(scope, indent=0):
+    pad = " " * indent
+    kinds = {
+        "local": [s.get_name() for s in scope.get_symbols() if s.is_local() and not s.is_parameter()],
+        "param": [s.get_name() for s in scope.get_symbols() if s.is_parameter()],
+        "global": [s.get_name() for s in scope.get_symbols() if s.is_global()],
+        "free": [s.get_name() for s in scope.get_symbols() if s.is_free()],
+    }
+    print(f"{pad}{scope.get_name()}:", {k: v for k, v in kinds.items() if v})
+    for child in scope.get_children():
+        show(child, indent + 2)
+
+show(table)
+
+# 2. A tiny type checker: types of expressions are computed from the tree before running
+def type_of(node, env):
+    if isinstance(node, ast.Constant):
+        return type(node.value).__name__
+    if isinstance(node, ast.Name):
+        if node.id not in env:
+            raise NameError(f"line {node.lineno}: unknown name {node.id!r}")
+        return env[node.id]
+    if isinstance(node, ast.BinOp):
+        left, right = type_of(node.left, env), type_of(node.right, env)
+        numeric = {"int", "float"}
+        if left in numeric and right in numeric:
+            return "float" if "float" in (left, right) else "int"
+        if left == right == "str" and isinstance(node.op, ast.Add):
+            return "str"
+        raise TypeError(f"line {node.lineno}: cannot apply {type(node.op).__name__} to {left} and {right}")
+    raise NotImplementedError(type(node).__name__)
+
+env = {"price": "float", "qty": "int", "label": "str"}
+for text in ("price * qty + 1", "label + label", "label + qty", "price * discount"):
+    try:
+        print(f"{text:18} -> {type_of(ast.parse(text, mode='eval').body, env)}")
+    except (TypeError, NameError) as error:
+        print(f"{text:18} -> {type(error).__name__}: {error}")
+```
+
+```text
+top: {'local': ['rate', 'make_price'], 'global': ['rate', 'make_price']}
+  make_price: {'local': ['discount', 'final'], 'param': ['base']}
+    final: {'param': ['qty'], 'global': ['rate'], 'free': ['base', 'discount']}
+price * qty + 1    -> float
+label + label      -> str
+label + qty        -> TypeError: line 1: cannot apply Add to str and int
+price * discount   -> NameError: line 1: unknown name 'discount'
+```
+
+### Разбор
+
+- Для модуля (`top`) имена `rate` и `make_price` помечены и как локальные, и как глобальные: на уровне модуля это одно и то же пространство. В `make_price` локальны `discount` и `final`, а `base` — параметр.
+- В функции `final` параметр `qty` локален, `rate` — глобальное имя (найдено в модуле), а `base` и `discount` — **свободные** переменные: они не определены в `final`, а захвачены из `make_price`. Анализ областей видимости заранее решает, где живёт каждое имя, поэтому код `final` знает, что `base` лежит в «ячейке» внешней функции. Так получаются замыкания.
+- `price * qty + 1` получает тип `float`: `float * int` даёт `float`, и прибавление `int` не меняет его. `label + label` — `str`. Выражение `label + qty` отвергается с `TypeError: cannot apply Add to str and int` и номером строки, а `price * discount` — с `NameError: unknown name 'discount'`; ни одно из них не было выполнено.
+- Выводы проверяются по таблице типов окружения `env`: проверщик знает типы имён заранее, поэтому задача сводится к вычислению типов по структуре дерева снизу вверх.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| поймать опечатку в имени до запуска | статический анализ имён | узнать об ошибке в продакшене |
+| защита от несовместимых типов | статическая проверка типов (Rust, C#, TypeScript) | только модульные тесты |
+| гибкость и быстрый прототип | динамические типы с проверкой во время выполнения | жёсткая типизация |
+| постепенное внедрение типов в большой проект | подсказки типов и анализатор (mypy, pyright) | переписать всё на статический язык |
+| подсказки редактора, рефакторинг | анализ таблицы символов | поиск по тексту |
+| проверка входных данных от пользователя | проверка во время выполнения | статические типы: они не видят данных |
+
+Сравнение с аналогами: [Rust](../../../rust/overview.ru.md), [Go](../../../golang/overview.ru.md) и [C#](../../../csharp/overview.ru.md) проверяют типы при компиляции, а [Python](../../../python/overview.ru.md) и JavaScript — при выполнении; [TypeScript](../../../typescript/overview.ru.md) добавляет статические типы к динамическому языку и стирает их при трансляции. Сравнение по критериям: ошибки находятся раньше (статика), гибкость и краткость выше (динамика), оптимизации компилятора богаче при известных типах (статика). Выводимые типы (вывод типов, type inference) сочетают оба подхода: аннотации не нужны, проверка остаётся. Теоретическая основа — [логика и доказательства](../../../theory-of-computation/modules/01-logic-and-proofs/overview.ru.md): тип — утверждение о значении, проверка — доказательство.
+
+## Попробуйте сами
+
+1. Уберите `discount` из `final`: замените `(base - discount)` на `base`. Какие переменные станут свободными?
+2. Проверьте `qty / qty` в `type_of`. Какой тип вернёт проверщик и верно ли это?
+3. Проверьте `label * qty`. Что вернёт проверщик и что делает Python?
+
+<details>
+<summary>Ответы</summary>
+
+1. Свободной останется только `base`: `discount` перестанет использоваться в `final` и в `make_price` станет обычной локальной переменной, не захваченной вложенной функцией. Анализ областей находит захваты автоматически.
+2. Проверщик вернёт `int`, но настоящий результат — `float`: `4 / 2` даёт `2.0`. Правило ошибочно: оно не различает операторы. Исправление — вернуть `float` для `ast.Div`. Ошибка в правилах типов не находит проблему, а скрывает её.
+3. Проверщик выдаст `TypeError`, потому что правила разрешают `str + str`, а не `str * int`; Python при этом выполнит `label * qty` и повторит строку. Проверщик строже языка: он отвергает корректную программу. Такие «ложные тревоги» — цена упрощённых правил.
+
+</details>
+
+## Итоги
+
+- Семантический анализ проверяет смысл: объявленность имён, совместимость типов, число аргументов.
+- Таблица символов хранит объявленные имена по областям видимости; свободные переменные — основа замыканий.
+- Типы выражений вычисляются по дереву снизу вверх; ошибка находится до выполнения.
+- Правила типов могут быть ошибочны в обе стороны: пропускать плохую программу или отвергать хорошую.
+- Статическая проверка раньше находит ошибки, динамическая гибче; языки сочетают обе.
+
+**Дальше:** как выполнять программу быстрее, переведя дерево в плоский байт-код, — в [модуле 06](../06-bytecode-and-vm/basics.ru.md).
 
 ## Связанные материалы
 
