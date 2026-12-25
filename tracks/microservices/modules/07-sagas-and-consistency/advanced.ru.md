@@ -9,7 +9,7 @@ part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Саги и согласованность: продвинутая теория
@@ -50,6 +50,61 @@ updated: 2026-12-23
 ## Оркестратор как конечный автомат
 
 Оркестратор удобно моделировать конечным автоматом: состояния («ожидает резерва», «ожидает оплаты»), события и переходы. Состояние сохраняется после каждого перехода, поэтому оркестратор можно перезапустить и продолжить. Для сложных процессов используют готовые движки (например, Temporal, Camunda), которые берут на себя хранение состояния и повторы.
+
+## Отсутствие изоляции и семантическая блокировка
+
+Локальные транзакции саги видны всем сразу, а решение, принятое по чужим незавершённым данным, может оказаться неверным. Модель: кредитный лимит 100, две саги по 80.
+
+```python
+# A saga has no isolation: a semantic lock hides unfinished work from others.
+class Credit:
+    def __init__(self, limit):
+        self.limit, self.spent, self.pending = limit, 0, 0
+
+    def free_naive(self):
+        return self.limit - self.spent
+
+    def reserve(self, amount):
+        if amount > self.limit - self.spent - self.pending:
+            return False
+        self.pending += amount
+        return True
+
+    def confirm(self, amount):
+        self.pending -= amount
+        self.spent += amount
+
+    def cancel(self, amount):
+        self.pending -= amount
+
+# Two sagas check the limit first and write only at the end.
+credit = Credit(100)
+first_ok, second_ok = credit.free_naive() >= 80, credit.free_naive() >= 80
+credit.spent += 80 * first_ok + 80 * second_ok
+print("check then write: spent", credit.spent, "of", credit.limit)
+
+credit = Credit(100)
+print("saga 1 reserves 80:", credit.reserve(80))
+print("saga 2 reserves 80:", credit.reserve(80))
+credit.cancel(80)                           # saga 1 fails and compensates
+print("saga 2 retries    :", credit.reserve(80))
+credit.confirm(80)
+print("spent", credit.spent, "pending", credit.pending)
+```
+
+Вывод:
+
+```text
+check then write: spent 160 of 100
+saga 1 reserves 80: True
+saga 2 reserves 80: False
+saga 2 retries    : True
+spent 80 pending 0
+```
+
+Когда саги сначала проверяют лимит, а записывают в конце, обе видят свободные 100 и тратят 160. Семантическая блокировка записывает намерение сразу: сумма `pending` уже недоступна другим, но ещё не потрачена. Вторая сага получает отказ; после компенсации первой тот же резерв проходит.
+
+В настоящей системе проверка и увеличение `pending` — один условный `UPDATE`. Нужно решить и что делает отклонённая сага: отказывает сразу, ждёт или повторяет позже, ведь причина отказа может исчезнуть через секунду.
 
 ## Когда использовать
 

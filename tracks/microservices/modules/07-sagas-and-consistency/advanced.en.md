@@ -9,7 +9,7 @@ part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Sagas and consistency: advanced
@@ -50,6 +50,61 @@ A saga can get stuck: the orchestrator crashed, a message was lost. Store the sa
 ## The orchestrator as a state machine
 
 An orchestrator is conveniently modelled as a finite state machine: states ("awaiting reservation", "awaiting payment"), events and transitions. The state is saved after every transition, so the orchestrator can be restarted and continue. For complex processes ready-made engines (for example Temporal, Camunda) are used: they take over state storage and retries.
+
+## No isolation and the semantic lock
+
+A saga's local transactions are visible to everyone at once, and a decision made on someone else's unfinished data may turn out wrong. The model: a credit limit of 100 and two sagas of 80.
+
+```python
+# A saga has no isolation: a semantic lock hides unfinished work from others.
+class Credit:
+    def __init__(self, limit):
+        self.limit, self.spent, self.pending = limit, 0, 0
+
+    def free_naive(self):
+        return self.limit - self.spent
+
+    def reserve(self, amount):
+        if amount > self.limit - self.spent - self.pending:
+            return False
+        self.pending += amount
+        return True
+
+    def confirm(self, amount):
+        self.pending -= amount
+        self.spent += amount
+
+    def cancel(self, amount):
+        self.pending -= amount
+
+# Two sagas check the limit first and write only at the end.
+credit = Credit(100)
+first_ok, second_ok = credit.free_naive() >= 80, credit.free_naive() >= 80
+credit.spent += 80 * first_ok + 80 * second_ok
+print("check then write: spent", credit.spent, "of", credit.limit)
+
+credit = Credit(100)
+print("saga 1 reserves 80:", credit.reserve(80))
+print("saga 2 reserves 80:", credit.reserve(80))
+credit.cancel(80)                           # saga 1 fails and compensates
+print("saga 2 retries    :", credit.reserve(80))
+credit.confirm(80)
+print("spent", credit.spent, "pending", credit.pending)
+```
+
+Output:
+
+```text
+check then write: spent 160 of 100
+saga 1 reserves 80: True
+saga 2 reserves 80: False
+saga 2 retries    : True
+spent 80 pending 0
+```
+
+When sagas check the limit first and write at the end, both see 100 free and spend 160. A semantic lock records the intent at once: the `pending` amount is already unavailable to others but not yet spent. The second saga is refused; after the first one compensates, the same reservation succeeds.
+
+In a real system the check and the increase of `pending` are one conditional `UPDATE`. You also have to decide what the refused saga does: fail at once, wait or retry later, since the reason for the refusal may vanish a second later.
 
 ## When to use
 
