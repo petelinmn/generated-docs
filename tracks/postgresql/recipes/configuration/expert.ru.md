@@ -8,8 +8,8 @@ slug: configuration
 part: 3
 tags: [configuration,connection-string,roles,security,secrets]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Безопасная конфигурация: масштаб и краевые случаи
@@ -49,6 +49,23 @@ print(conninfo.conninfo_to_dict(
 
 Такой словарь содержит пароль — не пишите его в лог.
 
+## Настройки роли и SET ROLE
+
+`ALTER ROLE ... SET` действует при входе под этой ролью, но не при переключении на неё:
+
+```sql
+ALTER ROLE app SET statement_timeout = '5s';
+SET ROLE app;
+SHOW statement_timeout;   -- 0
+```
+
+```text
+$ psql -U app -c 'SHOW statement_timeout'
+ 5s
+```
+
+Уже открытые соединения тоже не получают новое значение: пул нужно пересоздать. Проверять настройку следует под самой ролью приложения и в новом соединении.
+
 ## Вопросы с собеседований
 
 **1. Где хранить пароль?**
@@ -82,6 +99,14 @@ print(conninfo.conninfo_to_dict(
 Идентификацию сессий в представлениях и логах.
 
 </details>
+
+## Чек-лист code review
+
+- Пароль приходит из окружения или хранилища секретов и не попадает в лог вместе со строкой подключения.
+- Для удалённого сервера задан `sslmode=verify-full`.
+- Заданы `connect_timeout`, `application_name` и таймауты на роли.
+- Роль приложения отделена от роли миграций.
+- Размер пула всех экземпляров укладывается в лимит соединений.
 
 ## Связанные материалы
 

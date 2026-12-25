@@ -8,8 +8,8 @@ slug: configuration
 part: 3
 tags: [configuration,connection-string,roles,security,secrets]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Safe configuration: scale and edge cases
@@ -49,6 +49,23 @@ print(conninfo.conninfo_to_dict(
 
 That dictionary contains the password: do not log it.
 
+## Role settings and SET ROLE
+
+`ALTER ROLE ... SET` applies when logging in as that role, not when switching to it:
+
+```sql
+ALTER ROLE app SET statement_timeout = '5s';
+SET ROLE app;
+SHOW statement_timeout;   -- 0
+```
+
+```text
+$ psql -U app -c 'SHOW statement_timeout'
+ 5s
+```
+
+Connections that are already open do not get the new value either: the pool has to be recreated. A setting should be checked under the application role itself and in a new connection.
+
 ## Interview questions
 
 **1. Where do you keep the password?**
@@ -82,6 +99,14 @@ No, the password is checked on connect.
 Identification of sessions in views and logs.
 
 </details>
+
+## Code review checklist
+
+- The password comes from the environment or a secret store and is not logged with the connection string.
+- `sslmode=verify-full` is set for a remote server.
+- `connect_timeout`, `application_name` and role-level timeouts are set.
+- The application role is separate from the migration role.
+- The pool size of all instances fits into the connection limit.
 
 ## Related materials
 
