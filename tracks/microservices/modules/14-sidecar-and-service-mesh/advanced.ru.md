@@ -9,7 +9,7 @@ part: 3
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Sidecar и service mesh: продвинутая теория
@@ -50,6 +50,47 @@ updated: 2026-12-23
 ## Mesh и шлюз
 
 Шлюз ([05 · Шлюз и обнаружение сервисов](../05-gateway-and-discovery/overview.ru.md)) обрабатывает трафик «север–юг» (извне к системе), mesh — «восток–запад» (между сервисами). Они дополняют друг друга.
+
+## Исключение сбоящих экземпляров
+
+Прокси видит ответы каждого экземпляра и может перестать слать запросы тому, кто подряд отвечает ошибками (outlier detection).
+
+```python
+# Outlier ejection: a proxy stops sending requests to an instance that keeps failing.
+def run(eject_after, max_ejected):
+    failures = {"a": 0, "b": 0, "c": 0}
+    ejected, errors, turn = set(), 0, 0
+    for _ in range(300):
+        pool = [i for i in failures if i not in ejected]
+        instance = pool[turn % len(pool)]
+        turn += 1
+        if instance in broken:
+            errors += 1
+            failures[instance] += 1
+            if failures[instance] >= eject_after and len(ejected) < max_ejected:
+                ejected.add(instance)
+        else:
+            failures[instance] = 0      # only consecutive failures count
+    return errors, sorted(ejected)
+
+broken = {"b"}
+print("no ejection    :", run(eject_after=10**9, max_ejected=0))
+print("eject after 5  :", run(eject_after=5, max_ejected=1))
+broken = {"a", "b", "c"}                # a shared dependency is down
+print("all fail, cap 2:", run(eject_after=5, max_ejected=2))
+```
+
+Вывод:
+
+```text
+no ejection    : (100, [])
+eject after 5  : (5, ['b'])
+all fail, cap 2: (300, ['a', 'c'])
+```
+
+Без исключения ошибается каждый третий запрос. С исключением после пяти ошибок подряд пользователи видят только эти пять. Последняя строка — случай, когда сломана общая зависимость: исключение не помогает, все 300 запросов неудачны, а нагрузка сосредоточилась на одном экземпляре. Поэтому долю исключённых ограничивают.
+
+Настоящие прокси возвращают экземпляр в пул через некоторое время и увеличивают паузу при повторном исключении; в модели этого нет. Названия настроек и значения по умолчанию различаются между mesh, их берут из документации своего.
 
 ## Когда использовать
 
