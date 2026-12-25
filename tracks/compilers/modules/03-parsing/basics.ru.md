@@ -9,7 +9,7 @@ part: 1
 tags: [parser, grammar, recursive-descent, pratt-parser, ast, ll1, error-recovery, ebnf, precedence]
 versions: "Python 3.12+ (examples run on 3.10)"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Синтаксический анализ: основы
@@ -19,6 +19,32 @@ updated: 2026-12-09
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [лексический анализ](../02-lexing/overview.ru.md), рекурсия · **Время:** ~2 ч
+
+## О чём этот модуль
+
+[Модуль 02](../02-lexing/basics.ru.md) превращал текст в токены; здесь из токенов строится дерево программы. Пререквизиты — токены и рекурсия. К концу модуля читатель умеет:
+
+- записать грамматику в нотации EBNF;
+- написать парсер рекурсивным спуском: один метод на правило;
+- получить приоритет и ассоциативность операций из структуры грамматики;
+- сообщать о синтаксических ошибках и восстанавливаться после них.
+
+## Модель: правила как функции
+
+**Парсер** (parser) проверяет, что токены складываются в допустимую программу по **грамматике** — набору правил вида «выражение — это слагаемое, за которым следуют `+` или `-` и слагаемое», и строит **дерево** (AST): внутренние узлы — операции и конструкции, листья — числа и имена. Аналогия — разбор предложения по членам: подлежащее, сказуемое, дополнение; структура фразы важнее порядка слов. В **рекурсивном спуске** каждому правилу грамматики соответствует функция, которая читает токены и вызывает функции вложенных правил: вложенность скобок получается сама, потому что вызовы функций вложены так же. Приоритет операций кодируется **уровнями правил**: правило сложения вызывает правило умножения, поэтому умножение оказывается ниже в дереве и вычисляется раньше. Ассоциативность задаётся циклом (влево) или рекурсией (вправо).
+
+```mermaid
+flowchart TD
+  E["expr: 1 + 2 * 3"] --> A["Add"]
+  A --> N1["1"]
+  A --> M["Mult"]
+  M --> N2["2"]
+  M --> N3["3"]
+```
+
+## Подготовка
+
+Нужен Python 3.12 или новее (формулировки сообщений об ошибках меняются между версиями); пример запускается командой `python app.py` и не требует библиотек.
 
 ## Грамматика
 
@@ -52,17 +78,14 @@ primary    = NUMBER | STRING | IDENT [ "(" [ expr { "," expr } ] ")" ] | "(" exp
 import re
 from typing import NamedTuple
 
-
 class Token(NamedTuple):
     kind: str
     text: str
     line: int
     col: int
 
-
 class LexError(Exception):
     pass
-
 
 KEYWORDS = {"let", "if", "else", "while", "print"}
 TOKEN_SPEC = [                                   # the ORDER matters: the first alternative that matches wins
@@ -77,7 +100,6 @@ TOKEN_SPEC = [                                   # the ORDER matters: the first 
     ("MISMATCH", r"."),
 ]
 MASTER = re.compile("|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPEC))
-
 
 def tokenize(source):
     """Generate tokens lazily, tracking line and column (both start at 1)."""
@@ -107,27 +129,22 @@ def tokenize(source):
 ```python
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class Num:
     value: object
-
 
 @dataclass(frozen=True)
 class Str:
     value: str
 
-
 @dataclass(frozen=True)
 class Var:
     name: str
-
 
 @dataclass(frozen=True)
 class Unary:
     op: str
     operand: object
-
 
 @dataclass(frozen=True)
 class Binary:
@@ -135,29 +152,24 @@ class Binary:
     left: object
     right: object
 
-
 @dataclass(frozen=True)
 class Call:
     func: str
     args: tuple
-
 
 @dataclass(frozen=True)
 class Let:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Assign:
     name: str
     value: object
 
-
 @dataclass(frozen=True)
 class Print:
     value: object
-
 
 @dataclass(frozen=True)
 class If:
@@ -165,20 +177,16 @@ class If:
     then: tuple
     otherwise: tuple
 
-
 @dataclass(frozen=True)
 class While:
     cond: object
     body: tuple
 
-
 class ParseError(Exception):
     pass
 
-
 PRECEDENCE = {"==": 1, "!=": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "+": 2, "-": 2, "*": 3, "/": 3, "%": 3}
 STATEMENT_START = {"let", "print", "if", "while"}
-
 
 class Parser:
     """Recursive descent for statements, precedence climbing for expressions."""
@@ -317,7 +325,6 @@ class Parser:
                 return
             self.advance()
 
-
 def parse_expression(source):
     parser = Parser(source)
     expression = parser.expression()
@@ -325,10 +332,8 @@ def parse_expression(source):
         parser.error("expected the end of the expression")
     return expression
 
-
 def parse_program(source, recover=False):
     return Parser(source).program(recover)
-
 
 def sexp(node):
     """A compact S-expression view of an AST, for printing."""
@@ -467,6 +472,130 @@ error: 5:5: expected a name but found '='
 - ❌ Сообщения вида «синтаксическая ошибка» без позиции → ✅ строка, столбец, ожидаемое и найденное.
 - ❌ Описывать грамматику с левой рекурсией для рекурсивного спуска → ✅ заменять циклом (см. [продвинутую теорию](advanced.ru.md)).
 - ❌ Хранить скобки и точки с запятой в AST → ✅ только суть программы.
+
+## Сценарий: дерево разбора как основа инструментов
+
+Настоящий парсер Python (`ast`) показывает, как грамматика закрепляет приоритет и ассоциативность: функция `shape` печатает дерево скобками. Затем дерево используется как основа инструмента: обход `NodeVisitor` находит все вызовы `eval` с позицией, а текстовый поиск на том же файле даёт лишние строки. В конце три синтаксические ошибки показывают сообщения парсера.
+
+`app.py`:
+
+```python
+import ast
+
+def shape(node):
+    """A compact bracketed form of an expression tree."""
+    if isinstance(node, ast.BinOp):
+        return f"({shape(node.left)} {type(node.op).__name__} {shape(node.right)})"
+    if isinstance(node, ast.UnaryOp):
+        return f"({type(node.op).__name__} {shape(node.operand)})"
+    if isinstance(node, ast.Compare):
+        parts = [shape(node.left)]
+        for op, right in zip(node.ops, node.comparators):
+            parts += [type(op).__name__, shape(right)]
+        return "(" + " ".join(parts) + ")"
+    if isinstance(node, ast.IfExp):
+        return f"(if {shape(node.test)} then {shape(node.body)} else {shape(node.orelse)})"
+    if isinstance(node, ast.Constant):
+        return repr(node.value)
+    if isinstance(node, ast.Name):
+        return node.id
+    return type(node).__name__
+
+# 1. The grammar fixes precedence and associativity
+for text in ("1 + 2 * 3", "8 - 3 - 2", "2 ** 3 ** 2", "-2 ** 2", "1 < 2 < 3", "a if b else c if d else e"):
+    print(f"{text:28} {shape(ast.parse(text, mode='eval').body)}")
+
+# 2. The tree makes tools simple: a linter that finds dangerous calls
+SOURCE = '''\
+def handler(request):
+    # never use eval on user input
+    value = eval(request.body)
+    total = evaluate_total(value)
+    return [eval(x) for x in request.items]
+'''
+
+class Finder(ast.NodeVisitor):
+    def __init__(self):
+        self.found = []
+
+    def visit_Call(self, node):
+        if isinstance(node.func, ast.Name) and node.func.id == "eval":
+            self.found.append((node.lineno, node.col_offset))
+        self.generic_visit(node)       # keep descending: calls can be nested anywhere
+
+finder = Finder()
+finder.visit(ast.parse(SOURCE))
+print("eval calls at (line, col):", finder.found)
+print("text search finds:", [i for i, l in enumerate(SOURCE.splitlines(), 1) if "eval" in l])
+
+# 3. Errors in the grammar are reported with a position
+for bad in ("if x:\nprint(1)", "f(1, 2", "x = = 3"):
+    try:
+        ast.parse(bad)
+    except SyntaxError as error:
+        print(f"{error.msg} (line {error.lineno})")
+```
+
+```text
+1 + 2 * 3                    (1 Add (2 Mult 3))
+8 - 3 - 2                    ((8 Sub 3) Sub 2)
+2 ** 3 ** 2                  (2 Pow (3 Pow 2))
+-2 ** 2                      (USub (2 Pow 2))
+1 < 2 < 3                    (1 Lt 2 Lt 3)
+a if b else c if d else e    (if b then a else (if d then c else e))
+eval calls at (line, col): [(3, 12), (5, 12)]
+text search finds: [2, 3, 4, 5]
+expected an indented block after 'if' statement on line 1 (line 2)
+'(' was never closed (line 1)
+invalid syntax (line 1)
+```
+
+### Разбор
+
+- `1 + 2 * 3` → `(1 Add (2 Mult 3))`: умножение в глубине дерева, потому что в грамматике оно разобрано раньше сложения. `8 - 3 - 2` → `((8 Sub 3) Sub 2)`: вычитание левоассоциативно. `2 ** 3 ** 2` → `(2 Pow (3 Pow 2))`: возведение в степень правоассоциативно, поэтому результат 512, а не 64. Разные правила записаны разной формой грамматики, а не особым кодом проверки.
+- `-2 ** 2` → `(USub (2 Pow 2))`: минус применяется после степени, поэтому значение −4. Если бы унарный минус стоял глубже, получилось бы 4. Такое поведение — следствие места правила для унарных операций в грамматике.
+- `1 < 2 < 3` разобрано одним узлом сравнения с двумя операторами `(1 Lt 2 Lt 3)`, а не как `(1 < 2) < 3`: в Python цепочка означает `1 < 2 and 2 < 3`. Грамматика языка содержит конструкции, которых нет в «обычной» арифметике.
+- Тернарный оператор `a if b else c if d else e` ветвится вправо: `(if b then a else (if d then c else e))`.
+- Обход дерева нашёл ровно два вызова `eval` в позициях (3, 12) и (5, 12), включая вызов внутри генератора списка; текстовый поиск вернул 4 строки, потому что слово есть в комментарии и в имени `evaluate_total`. Инструменты на основе дерева различают вызов, комментарий и часть имени.
+- Сообщения об ошибках содержат позицию и причину: `'(' was never closed`, `expected an indented block after 'if' statement on line 1`. Современные парсеры стремятся к понятным сообщениям, а не к «invalid syntax» везде.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| небольшой язык, конфигурация, DSL | рекурсивный спуск вручную | генератор парсеров: избыточно |
+| сложный язык с левой рекурсией | LR-парсер, генератор (yacc, ANTLR) | рекурсивный спуск без доработки |
+| выражения с множеством приоритетов | парсинг по приоритетам (Pratt) | десяток вложенных правил |
+| инструмент над кодом (линтер, рефакторинг) | готовый AST (`ast`, Roslyn, Tree-sitter) | регулярные выражения по тексту |
+| формат с глубокой вложенностью (JSON, XML) | готовая библиотека | свой парсер |
+| понятные сообщения об ошибках | ручной парсер, восстановление после ошибок | «invalid syntax» везде |
+
+Сравнение с аналогами: Грамматики из [теории вычислений](../../../theory-of-computation/modules/07-context-free-languages/overview.ru.md) — то же, что EBNF здесь: контекстно-свободные правила и дерево разбора. Рекурсивный спуск сопоставим с рекурсивными функциями из [алгоритмов](../../../algorithms/modules/04-recursion-and-binary-search/overview.ru.md). Готовые деревья используют линтеры и форматировщики [Python](../../../python/overview.ru.md), а в [TypeScript](../../../typescript/overview.ru.md) компилятор отдаёт AST через API. Альтернативы ручному парсеру: генераторы (ANTLR, yacc), комбинаторы парсеров и PEG; они короче в описании, но дают менее точные сообщения об ошибках.
+
+## Попробуйте сами
+
+1. Добавьте в `shape`-тест выражение `not a == b`. Какое дерево получится?
+2. Проверьте `ast.parse('a = 1 if x else 2 if y else 3')`. К какой стороне ветвится условное выражение?
+3. Уберите `self.generic_visit(node)` из `visit_Call` и добавьте в `SOURCE` строку `x = log(eval(y))`. Что найдёт `Finder`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Получится `(Not (a Eq b))`: оператор `not` слабее сравнения, поэтому `a == b` собирается первым. Это следствие уровней правил: сравнение лежит глубже логического отрицания. Для вывода понадобится ветка `ast.UnaryOp` в `shape`, которая у `not` печатает `Not`.
+2. Вправо: `2 if y else 3` целиком становится веткой `else` внешнего выражения, как в примере `a if b else c if d else e` из сценария. Правая ассоциативность тернарного оператора выражена структурой грамматики.
+3. Вызов `log(...)` не `eval`, поэтому `visit_Call` на нём не продолжает обход, и вложенный `eval(y)` остаётся ненайденным; прежние два вызова находятся, так как до них дошёл обход через другие узлы. `NodeVisitor` спускается к потомкам только через `generic_visit`, его нужно вызывать явно.
+
+</details>
+
+## Итоги
+
+- Парсер превращает токены в дерево по грамматике; запись грамматики в EBNF переводится в код почти один к одному.
+- В рекурсивном спуске каждое правило — функция; вложенность выражений даёт сама рекурсия.
+- Приоритет задают уровнями правил, ассоциативность — циклом (влево) или рекурсией (вправо).
+- Дерево — основа инструментов: линтеры, форматировщики и рефакторинг работают по AST, а не по тексту.
+- Хороший парсер сообщает позицию и причину ошибки и умеет продолжить разбор после неё.
+
+**Дальше:** как выполнить построенное дерево напрямую — в [модуле 04](../04-tree-walking-interpreter/basics.ru.md).
 
 ## Связанные материалы
 
