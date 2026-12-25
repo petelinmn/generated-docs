@@ -8,8 +8,8 @@ slug: 01-dotnet-platform
 part: 1
 tags: [dotnet, dotnet-cli, sdk, runtime, clr, jit, native-aot, msbuild, nuget, file-based-apps]
 versions: ".NET 11 (SDK 11.0.100, runtime 11.0.0), C# 15"
-status: verified
-updated: 2026-11-20
+status: draft
+updated: 2026-12-25
 ---
 
 # The .NET platform and dotnet CLI: expert
@@ -94,6 +94,49 @@ For this method the IL is the same in Debug and Release — a test checks it in 
 
 In the original design of tiered compilation (.NET Core 2.1), a method moved to the second tier after **30 calls**. Call counting started after a startup delay of **100 ms** so as not to slow down app startup. The mechanism has evolved since then (ReadyToRun code, dynamic PGO), so the exact thresholds are an implementation detail, not a contract. The idea is what matters: the runtime spends optimization effort only on code that is actually hot.
 
+### On-stack replacement
+
+Call counting does not help a method that is called once and spins in a loop for a long time: there is no second call at which the code could be swapped. **OSR** (on-stack replacement) solves this: the runtime counts loop iterations and moves the method to optimized code while it is running.
+
+```csharp
+#:property PublishAot=false
+long sum = 0;
+for (int i = 0; i < 100_000_000; i++) sum += i % 7;
+Console.WriteLine(sum);
+```
+
+The `DOTNET_JitDisasmSummary=1` variable prints what the JIT compiled and how. Build with `dotnet build osr.cs -c Release -o out`, run `dotnet out/osr.dll` (runtime 11.0.1, Linux x64):
+
+```text
+   1: JIT compiled Program:<Main>$(System.String[]) [Instrumented Tier0, IL size=33, code size=173]
+   2: JIT compiled Program:<Main>$(System.String[]) [Tier1-OSR @0x12 with Synthesized PGO, IL size=33, code size=89]
+299999995
+```
+
+One method is compiled twice: first fast code with counters, then optimized code starting at the loop (`@0x12` is an IL offset). With `DOTNET_TieredCompilation=0` there is a single line:
+
+```text
+   1: JIT compiled Program:<Main>$(System.String[]) [FullOpts, IL size=33, code size=66]
+```
+
+## Assembly loading: AssemblyLoadContext
+
+Assemblies are loaded into a **load context** (`AssemblyLoadContext`). Ordinary code lives in the `Default` context. Plugins need separate contexts: each has its own dependency versions, and a collectible context can be removed together with its code.
+
+A type is defined not only by its name and file but also by its context. The same assembly loaded twice gives two different types:
+
+```csharp
+var context = new AssemblyLoadContext("plugin", isCollectible: true);
+Assembly copy = context.LoadFromAssemblyPath(typeof(PluginMarker).Assembly.Location);
+Type original = typeof(PluginMarker);
+Type loaded = copy.GetType(original.FullName!)!;
+object instance = Activator.CreateInstance(loaded)!;
+
+return (original.FullName == loaded.FullName, original == loaded, instance is PluginMarker);
+```
+
+The result is `(True, False, False)`: the name matches, but the types differ and the cast does not work. This is how the seemingly absurd error "cannot cast `Foo` to `Foo`" appears. That is why interfaces shared with a plugin are loaded only into `Default`. Code: [Ex06_LoadContext.cs](code/Examples/Ex06_LoadContext.cs).
+
 ## The trap: PublishAot in file-based apps
 
 A file-based app is not just "a project without a file". Converting it with `dotnet project convert` shows which properties are set implicitly:
@@ -136,6 +179,52 @@ Both `RuntimeFeature` flags are `False`, while `JitInfo` shows that the JIT is w
 - if a file-based app uses `Reflection.Emit` or other dynamic code generation, add `#:property PublishAot=false`.
 
 Code: [aot-check.cs](code/FileBasedApp/aot-check.cs), test: [FileBasedAppTests.cs](code/Tests/FileBasedAppTests.cs).
+
+## MSBuild evaluation order
+
+Properties are evaluated top to bottom, and the last assignment wins. Files are imported in this order:
+
+```mermaid
+flowchart LR
+    A["Directory.Build.props"] --> B[".csproj properties"] --> C["SDK targets"] --> D["Directory.Build.targets"]
+```
+
+Properties from the command line (`-p:Name=value`) are global: assignments in files do not change them.
+
+This leads to a trap: in `Directory.Build.props` the properties from the `.csproj` are not set yet. A condition on `TargetFramework` there silently fails. The project sets `TargetFramework=net11.0` and `Who=project`:
+
+```xml
+<!-- Directory.Build.props -->
+<Project>
+  <PropertyGroup>
+    <FromProps Condition="'$(TargetFramework)' == 'net11.0'">matched</FromProps>
+    <Who>props</Who>
+  </PropertyGroup>
+</Project>
+
+<!-- Directory.Build.targets -->
+<Project>
+  <PropertyGroup>
+    <FromTargets Condition="'$(TargetFramework)' == 'net11.0'">matched</FromTargets>
+  </PropertyGroup>
+</Project>
+```
+
+```text
+> dotnet build -getProperty:Who,FromProps,FromTargets
+{
+  "Properties": {
+    "Who": "project",
+    "FromProps": "",
+    "FromTargets": "matched"
+  }
+}
+
+> dotnet build -getProperty:Who -p:Who=cli
+cli
+```
+
+`FromProps` is empty, `Who` is overwritten by the project. Defaults that a project may change go into `.props`; everything that depends on project properties goes into `.targets`.
 
 ## Reference
 
@@ -432,6 +521,15 @@ It takes the lowest version that satisfies all constraints. If the project refer
 
 </details>
 
+## Code review checklist
+
+- The SDK is pinned in `global.json`, and `rollForward` does not block patches without a reason.
+- Shared properties live in `Directory.Build.props`; conditions on project properties live in `Directory.Build.targets`.
+- Package versions are defined in one place; a direct bump of a transitive dependency is explained.
+- `NU19xx` and trimming/AOT warnings are not suppressed with `NoWarn` without a reason.
+- The publishing mode (framework-dependent, self-contained, AOT) matches where the application runs.
+- Performance is measured in Release after warm-up, not in Debug.
+
 ## Cheat sheet
 
 | Task | Command |
@@ -473,3 +571,5 @@ It takes the lowest version that satisfies all constraints. If the project refer
 - [Auditing NuGet packages](https://learn.microsoft.com/nuget/concepts/auditing-packages)
 - [.NET tools](https://learn.microsoft.com/dotnet/core/tools/global-tools)
 - [global.json](https://learn.microsoft.com/dotnet/core/tools/global-json)
+- [AssemblyLoadContext](https://learn.microsoft.com/dotnet/core/dependency-loading/understanding-assemblyloadcontext)
+- [On-stack replacement: design](https://github.com/dotnet/runtime/blob/main/docs/design/features/OnStackReplacement.md)

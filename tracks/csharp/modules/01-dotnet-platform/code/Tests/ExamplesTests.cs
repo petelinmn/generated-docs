@@ -77,3 +77,16 @@ public class Ex05_IlInspectorTests
         Assert.Equal("0203582A", IlInspector.AddIlAsHex());
     }
 }
+
+public class Ex06_LoadContextTests
+{
+    [Fact]
+    public void LoadContext_SameAssemblyTwice_GivesDistinctTypes()
+    {
+        var (sameName, sameType, castable) = LoadContextDemo.LoadTwice();
+
+        Assert.True(sameName);
+        Assert.False(sameType);
+        Assert.False(castable);
+    }
+}

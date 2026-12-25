@@ -8,8 +8,8 @@ slug: 01-dotnet-platform
 part: 1
 tags: [dotnet, dotnet-cli, sdk, runtime, clr, jit, native-aot, msbuild, nuget, file-based-apps]
 versions: ".NET 11 (SDK 11.0.100, runtime 11.0.0), C# 15"
-status: verified
-updated: 2026-11-20
+status: draft
+updated: 2026-12-25
 ---
 
 # Платформа .NET и dotnet CLI: продвинутая теория
@@ -99,6 +99,35 @@ public static class ExecutionModel
 
 В обычном проекте (тесты этого модуля) результат — `Dynamic code is supported`. Код: [Ex04_ExecutionModel.cs](code/Examples/Ex04_ExecutionModel.cs).
 
+## Что происходит при dotnet build
+
+`dotnet build` запускает MSBuild, а тот выполняет цепочку шагов:
+
+1. **Restore** разрешает зависимости и записывает их в `obj/project.assets.json`: какие пакеты, каких версий и какие файлы из них нужны.
+2. **Вычисление проекта** (evaluation): MSBuild читает `.csproj`, файлы SDK и `Directory.Build.*` и получает значения всех свойств и списки файлов.
+3. **Выполнение целей** (targets): цель — именованный шаг сборки. Компилятор вызывает цель `CoreCompile`.
+4. **Копирование результата** в `bin/<конфигурация>/<TFM>/`.
+
+Для библиотеки с одним файлом в `bin/Debug/net11.0` лежат три файла: `Eval.dll` (IL и метаданные), `Eval.pdb` (отладочные символы) и `Eval.deps.json` (список зависимостей).
+
+### Инкрементальная сборка
+
+Цель пропускается, если её выходные файлы новее входных. Повторная сборка без изменений с подробным выводом (`dotnet build -v:n`) показывает:
+
+```text
+Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
+```
+
+Если после переключения веток или правки свойств сборка ведёт себя странно, `dotnet build --no-incremental` выполняет все цели заново. Что именно делала сборка, показывает двоичный лог: `dotnet build -bl`.
+
+### Значения свойств без угадывания
+
+Итоговое значение свойства можно спросить у MSBuild, не читая файлы SDK:
+
+```bash
+dotnet build -getProperty:TargetFramework,Nullable,OutputType
+```
+
 ## Публикация
 
 | Режим | Команда | Что получается |
@@ -171,3 +200,5 @@ public static class ExecutionModel
 - [Релизы и поддержка .NET](https://learn.microsoft.com/dotnet/core/releases-and-support)
 - [dotnet test и Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/unit-testing-with-dotnet-test)
 - [Версия языка C#](https://learn.microsoft.com/dotnet/csharp/language-reference/configure-language-version)
+- [Порядок импортов MSBuild](https://learn.microsoft.com/visualstudio/msbuild/customize-by-directory)
+- [Инкрементальная сборка](https://learn.microsoft.com/visualstudio/msbuild/incremental-builds)

@@ -8,8 +8,8 @@ slug: 01-dotnet-platform
 part: 1
 tags: [dotnet, dotnet-cli, sdk, runtime, clr, jit, native-aot, msbuild, nuget, file-based-apps]
 versions: ".NET 11 (SDK 11.0.100, runtime 11.0.0), C# 15"
-status: verified
-updated: 2026-11-20
+status: draft
+updated: 2026-12-25
 ---
 
 # The .NET platform and dotnet CLI: advanced
@@ -99,6 +99,35 @@ public static class ExecutionModel
 
 In a regular project (this module's tests) the result is `Dynamic code is supported`. Code: [Ex04_ExecutionModel.cs](code/Examples/Ex04_ExecutionModel.cs).
 
+## What happens during dotnet build
+
+`dotnet build` starts MSBuild, which runs a chain of steps:
+
+1. **Restore** resolves dependencies and writes them to `obj/project.assets.json`: which packages, which versions and which of their files are needed.
+2. **Evaluation**: MSBuild reads the `.csproj`, the SDK files and `Directory.Build.*` and computes all properties and file lists.
+3. **Targets execution**: a target is a named build step. The compiler is called by the `CoreCompile` target.
+4. **Copying the output** to `bin/<configuration>/<TFM>/`.
+
+For a library with one file, `bin/Debug/net11.0` holds three files: `Eval.dll` (IL and metadata), `Eval.pdb` (debug symbols) and `Eval.deps.json` (the dependency list).
+
+### Incremental build
+
+A target is skipped when its outputs are newer than its inputs. A second build without changes, with detailed output (`dotnet build -v:n`), shows:
+
+```text
+Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
+```
+
+If the build behaves strangely after switching branches or editing properties, `dotnet build --no-incremental` runs all targets again. A binary log shows what the build actually did: `dotnet build -bl`.
+
+### Property values without guessing
+
+MSBuild can report the final value of a property, so there is no need to read the SDK files:
+
+```bash
+dotnet build -getProperty:TargetFramework,Nullable,OutputType
+```
+
 ## Publishing
 
 | Mode | Command | What you get |
@@ -171,3 +200,5 @@ It is needed because xUnit v3 runs on Microsoft.Testing.Platform (MTP), and the 
 - [.NET releases and support](https://learn.microsoft.com/dotnet/core/releases-and-support)
 - [dotnet test and Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/unit-testing-with-dotnet-test)
 - [C# language version](https://learn.microsoft.com/dotnet/csharp/language-reference/configure-language-version)
+- [MSBuild import order](https://learn.microsoft.com/visualstudio/msbuild/customize-by-directory)
+- [Incremental builds](https://learn.microsoft.com/visualstudio/msbuild/incremental-builds)

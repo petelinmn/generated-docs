@@ -8,8 +8,8 @@ slug: 01-dotnet-platform
 part: 1
 tags: [dotnet, dotnet-cli, sdk, runtime, clr, jit, native-aot, msbuild, nuget, file-based-apps]
 versions: ".NET 11 (SDK 11.0.100, runtime 11.0.0), C# 15"
-status: verified
-updated: 2026-11-20
+status: draft
+updated: 2026-12-25
 ---
 
 # Платформа .NET и dotnet CLI: экспертная теория
@@ -94,6 +94,49 @@ public static class IlInspector
 
 В исходном дизайне многоуровневой компиляции (.NET Core 2.1) метод переходил на второй уровень после **30 вызовов**. Подсчёт вызовов начинался после стартовой задержки в **100 мс**, чтобы не мешать запуску приложения. С тех пор механизм развивался (ReadyToRun-код, динамический PGO), поэтому конкретные пороги — деталь реализации, а не контракт. Важно понимать идею: runtime тратит ресурсы на оптимизацию только того кода, который реально горячий.
 
+### On-stack replacement
+
+Подсчёт вызовов не помогает методу, который вызван один раз и долго крутится в цикле: второго вызова, на котором можно подменить код, не будет. Это решает **OSR** (on-stack replacement): runtime считает итерации цикла и переводит метод на оптимизированный код прямо во время выполнения.
+
+```csharp
+#:property PublishAot=false
+long sum = 0;
+for (int i = 0; i < 100_000_000; i++) sum += i % 7;
+Console.WriteLine(sum);
+```
+
+Переменная `DOTNET_JitDisasmSummary=1` печатает, что и как компилировал JIT. Сборка `dotnet build osr.cs -c Release -o out`, запуск `dotnet out/osr.dll` (runtime 11.0.1, Linux x64):
+
+```text
+   1: JIT compiled Program:<Main>$(System.String[]) [Instrumented Tier0, IL size=33, code size=173]
+   2: JIT compiled Program:<Main>$(System.String[]) [Tier1-OSR @0x12 with Synthesized PGO, IL size=33, code size=89]
+299999995
+```
+
+Один метод скомпилирован дважды: сначала быстрый код со счётчиками, затем оптимизированный, начиная с цикла (`@0x12` — смещение в IL). С `DOTNET_TieredCompilation=0` строка одна:
+
+```text
+   1: JIT compiled Program:<Main>$(System.String[]) [FullOpts, IL size=33, code size=66]
+```
+
+## Загрузка сборок: AssemblyLoadContext
+
+Сборки загружаются в **контекст загрузки** (`AssemblyLoadContext`). Обычный код живёт в контексте `Default`. Отдельные контексты нужны плагинам: у каждого свои версии зависимостей, а выгружаемый (collectible) контекст можно удалить вместе с кодом.
+
+Тип определяется не только именем и файлом, но и контекстом. Одна и та же сборка, загруженная дважды, даёт два разных типа:
+
+```csharp
+var context = new AssemblyLoadContext("plugin", isCollectible: true);
+Assembly copy = context.LoadFromAssemblyPath(typeof(PluginMarker).Assembly.Location);
+Type original = typeof(PluginMarker);
+Type loaded = copy.GetType(original.FullName!)!;
+object instance = Activator.CreateInstance(loaded)!;
+
+return (original.FullName == loaded.FullName, original == loaded, instance is PluginMarker);
+```
+
+Результат — `(True, False, False)`: имя совпадает, но типы разные, и приведение не работает. Так возникает на вид абсурдная ошибка «невозможно привести `Foo` к `Foo`». Поэтому общие с плагином интерфейсы загружают только в `Default`. Код: [Ex06_LoadContext.cs](code/Examples/Ex06_LoadContext.cs).
+
 ## Ловушка: PublishAot в file-based apps
 
 File-based app не просто «проект без файла». Если сконвертировать его командой `dotnet project convert`, видно, какие свойства задаются неявно:
@@ -136,6 +179,52 @@ JIT compiled during first call: 1
 - если file-based app использует `Reflection.Emit` или другую динамическую генерацию кода, добавь `#:property PublishAot=false`.
 
 Код: [aot-check.cs](code/FileBasedApp/aot-check.cs), тест: [FileBasedAppTests.cs](code/Tests/FileBasedAppTests.cs).
+
+## Порядок вычисления MSBuild
+
+Свойства вычисляются сверху вниз, и последнее присваивание побеждает. Файлы подключаются в таком порядке:
+
+```mermaid
+flowchart LR
+    A["Directory.Build.props"] --> B["свойства .csproj"] --> C["targets из SDK"] --> D["Directory.Build.targets"]
+```
+
+Свойства из командной строки (`-p:Имя=значение`) — глобальные: присваивания в файлах их не меняют.
+
+Отсюда ловушка: в `Directory.Build.props` свойства из `.csproj` ещё не заданы. Условие по `TargetFramework` там молча не срабатывает. Проект задаёт `TargetFramework=net11.0` и `Who=project`:
+
+```xml
+<!-- Directory.Build.props -->
+<Project>
+  <PropertyGroup>
+    <FromProps Condition="'$(TargetFramework)' == 'net11.0'">matched</FromProps>
+    <Who>props</Who>
+  </PropertyGroup>
+</Project>
+
+<!-- Directory.Build.targets -->
+<Project>
+  <PropertyGroup>
+    <FromTargets Condition="'$(TargetFramework)' == 'net11.0'">matched</FromTargets>
+  </PropertyGroup>
+</Project>
+```
+
+```text
+> dotnet build -getProperty:Who,FromProps,FromTargets
+{
+  "Properties": {
+    "Who": "project",
+    "FromProps": "",
+    "FromTargets": "matched"
+  }
+}
+
+> dotnet build -getProperty:Who -p:Who=cli
+cli
+```
+
+`FromProps` пуст, `Who` перезаписан проектом. Значения по умолчанию, которые проект может изменить, кладут в `.props`; всё, что зависит от свойств проекта, — в `.targets`.
 
 ## Справочник
 
@@ -432,6 +521,15 @@ File-based app неявно получает `PublishAot=true`, и SDK запи�
 
 </details>
 
+## Чек-лист code review
+
+- SDK зафиксирован в `global.json`, а `rollForward` не запрещает патчи без причины.
+- Общие свойства лежат в `Directory.Build.props`; условия по свойствам проекта — в `Directory.Build.targets`.
+- Версии пакетов заданы в одном месте; прямое повышение транзитивной зависимости объяснено.
+- Предупреждения `NU19xx` и trimming/AOT не подавлены через `NoWarn` без причины.
+- Способ публикации (framework-dependent, self-contained, AOT) соответствует тому, где приложение запускается.
+- Замеры производительности сделаны в Release после прогрева, а не в Debug.
+
 ## Шпаргалка
 
 | Задача | Команда |
@@ -473,3 +571,5 @@ File-based app неявно получает `PublishAot=true`, и SDK запи�
 - [Аудит уязвимостей NuGet](https://learn.microsoft.com/nuget/concepts/auditing-packages)
 - [Инструменты .NET](https://learn.microsoft.com/dotnet/core/tools/global-tools)
 - [global.json](https://learn.microsoft.com/dotnet/core/tools/global-json)
+- [AssemblyLoadContext](https://learn.microsoft.com/dotnet/core/dependency-loading/understanding-assemblyloadcontext)
+- [On-stack replacement: дизайн](https://github.com/dotnet/runtime/blob/main/docs/design/features/OnStackReplacement.md)
