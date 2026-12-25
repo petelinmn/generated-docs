@@ -9,7 +9,7 @@ part: 1
 tags: [ddl, constraints, primary-key, foreign-key, check, data-types, alter-table, identity]
 versions: "PostgreSQL 17.5, SQL:2023"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # DDL and constraints: basics
@@ -20,7 +20,24 @@ updated: 2026-12-15
 
 **Prerequisites:** [Relational model](../01-relational-model/basics.en.md) · **Time:** ~2 h
 
-PostgreSQL 17.5, output copied from a run. **DDL** (Data Definition Language) describes structure: tables, types, constraints. Constraints are rules the database checks itself, independently of the application.
+## What this module is about
+
+In [module 05](../05-data-modification/basics.en.md) data changed in ready tables. Now it is covered how tables are created and how constraints protect data while an application is not working with them. By the end of the module the reader can:
+
+- describe a table with `CREATE TABLE`, types and defaults;
+- choose a type: `numeric` for money, `timestamptz` for moments of time, `text` for strings;
+- set `PRIMARY KEY`, `UNIQUE`, `NOT NULL`, `CHECK`, `FOREIGN KEY` and delete actions;
+- change the structure of a live table with `ALTER TABLE`.
+
+## The model: house rules
+
+**DDL** (Data Definition Language) is the commands that describe structure: tables, types, constraints. A table is a card template: for each field a type (what can be written), a default and rules are given. Constraints are house rules: the database checks them itself on any write from any application, script or manual command so they are more reliable than checks in code. A foreign key additionally decides the fate of related rows on delete: `RESTRICT` forbids, `CASCADE` deletes the children and `SET NULL` nulls the reference.
+
+```mermaid
+flowchart TD
+  C["shop_customers: PK, UNIQUE email"] -->|"FK, ON DELETE RESTRICT"| O["shop_orders: CHECK status, CHECK total > 0"]
+  O -->|"FK, ON DELETE CASCADE"| L["shop_order_lines: PK (order_id, line_no), CHECK qty > 0"]
+```
 
 ## CREATE TABLE
 
@@ -399,6 +416,164 @@ DROP TABLE IF EXISTS nothere;
 ```text
 NOTICE:  table "nothere" does not exist, skipping
 ```
+
+## A scenario: an orders schema with named constraints
+
+Three tables describe customers, orders and order lines. Every rule has a name so an error message shows at once what was violated. At the end the structure of a live table is changed with `ALTER TABLE`.
+
+```sql
+-- The orders schema with named constraints
+CREATE TABLE shop_customers (
+  id    int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email text NOT NULL,
+  CONSTRAINT shop_customers_email_key UNIQUE (email)
+);
+CREATE TABLE shop_orders (
+  id          int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id int NOT NULL REFERENCES shop_customers(id) ON DELETE RESTRICT,
+  status      text NOT NULL DEFAULT 'new',
+  total       numeric(10,2) NOT NULL,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT shop_orders_status_valid CHECK (status IN ('new', 'paid', 'shipped')),
+  CONSTRAINT shop_orders_total_positive CHECK (total > 0)
+);
+CREATE TABLE shop_order_lines (
+  order_id int NOT NULL REFERENCES shop_orders(id) ON DELETE CASCADE,
+  line_no  int NOT NULL,
+  qty      int NOT NULL CHECK (qty > 0),
+  PRIMARY KEY (order_id, line_no)
+);
+
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 120.00);
+INSERT INTO shop_order_lines VALUES (1, 1, 2), (1, 2, 1);
+
+-- 1. Each rule rejects its own violation
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+INSERT INTO shop_orders (customer_id, total, status) VALUES (1, 10, 'lost');
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 0);
+INSERT INTO shop_orders (customer_id, total) VALUES (99, 10);
+
+-- 2. Foreign-key actions: RESTRICT on the customer, CASCADE on the lines
+DELETE FROM shop_customers WHERE id = 1;
+DELETE FROM shop_orders WHERE id = 1;
+SELECT count(*) AS lines_left FROM shop_order_lines;
+
+-- 3. A change of the structure of a live table
+ALTER TABLE shop_customers ADD COLUMN vip boolean NOT NULL DEFAULT false;
+SELECT id, email, vip FROM shop_customers;
+```
+
+```text
+-- The orders schema with named constraints
+CREATE TABLE shop_customers (
+  id    int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email text NOT NULL,
+  CONSTRAINT shop_customers_email_key UNIQUE (email)
+);
+CREATE TABLE
+CREATE TABLE shop_orders (
+  id          int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id int NOT NULL REFERENCES shop_customers(id) ON DELETE RESTRICT,
+  status      text NOT NULL DEFAULT 'new',
+  total       numeric(10,2) NOT NULL,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT shop_orders_status_valid CHECK (status IN ('new', 'paid', 'shipped')),
+  CONSTRAINT shop_orders_total_positive CHECK (total > 0)
+);
+CREATE TABLE
+CREATE TABLE shop_order_lines (
+  order_id int NOT NULL REFERENCES shop_orders(id) ON DELETE CASCADE,
+  line_no  int NOT NULL,
+  qty      int NOT NULL CHECK (qty > 0),
+  PRIMARY KEY (order_id, line_no)
+);
+CREATE TABLE
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+INSERT 0 1
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 120.00);
+INSERT 0 1
+INSERT INTO shop_order_lines VALUES (1, 1, 2), (1, 2, 1);
+INSERT 0 2
+-- 1. Each rule rejects its own violation
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+ERROR:  duplicate key value violates unique constraint "shop_customers_email_key"
+DETAIL:  Key (email)=(anna@example.com) already exists.
+INSERT INTO shop_orders (customer_id, total, status) VALUES (1, 10, 'lost');
+ERROR:  new row for relation "shop_orders" violates check constraint "shop_orders_status_valid"
+DETAIL:  Failing row contains (2, 1, lost, 10.00, 2026-12-25 11:19:30.314802+00).
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 0);
+ERROR:  new row for relation "shop_orders" violates check constraint "shop_orders_total_positive"
+DETAIL:  Failing row contains (3, 1, new, 0.00, 2026-12-25 11:19:30.31523+00).
+INSERT INTO shop_orders (customer_id, total) VALUES (99, 10);
+ERROR:  insert or update on table "shop_orders" violates foreign key constraint "shop_orders_customer_id_fkey"
+DETAIL:  Key (customer_id)=(99) is not present in table "shop_customers".
+-- 2. Foreign-key actions: RESTRICT on the customer, CASCADE on the lines
+DELETE FROM shop_customers WHERE id = 1;
+ERROR:  update or delete on table "shop_customers" violates foreign key constraint "shop_orders_customer_id_fkey" on table "shop_orders"
+DETAIL:  Key (id)=(1) is still referenced from table "shop_orders".
+DELETE FROM shop_orders WHERE id = 1;
+DELETE 1
+SELECT count(*) AS lines_left FROM shop_order_lines;
+ lines_left 
+------------
+          0
+(1 row)
+
+-- 3. A change of the structure of a live table
+ALTER TABLE shop_customers ADD COLUMN vip boolean NOT NULL DEFAULT false;
+ALTER TABLE
+SELECT id, email, vip FROM shop_customers;
+ id |      email       | vip 
+----+------------------+-----
+  1 | anna@example.com | f
+(1 row)
+```
+
+### Walkthrough
+
+- Query 1: each violation gives an error with its own name: `shop_customers_email_key` (a repeated email), `shop_orders_status_valid` (an invalid status), `shop_orders_total_positive` (a sum of 0) and `shop_orders_customer_id_fkey` (there is no customer 99). Named constraints are read in a log without guessing.
+- Query 2: `ON DELETE RESTRICT` did not allow deleting a customer who has orders. The order was deleted and with it by `ON DELETE CASCADE` both lines disappeared (`lines_left` = 0).
+- Query 3: `ADD COLUMN ... NOT NULL DEFAULT false` added a column to a table with data: the existing row got the default value so the `NOT NULL` constraint is not violated.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| money and exact fractions | `numeric(p, s)` | `float`: rounding errors |
+| a moment of time | `timestamptz` | `timestamp` without a zone, a string |
+| allowed values from a short list | `CHECK (status IN (...))` or `enum` | arbitrary text |
+| a link between tables | `FOREIGN KEY` | a check only in the application |
+| deleting a parent together with children | `ON DELETE CASCADE` | manual deletion in several queries |
+| forbidding deleting a parent with children | `ON DELETE RESTRICT` (default `NO ACTION`) | `CASCADE` for important data |
+| a schema that changes often and unpredictably | a document database or `jsonb` | dozens of optional columns |
+
+Comparison with analogues: Constraints in the database are checked always while checks in an application ([EF Core](../../../entity-framework-core/overview.en.md), [Python](../../../python/overview.en.md)) can be bypassed by another client or a bug; so rules are duplicated in both places and the main ones are left in the database. Types differ between DBMSs: `timestamptz` and `text` are specific to PostgreSQL ([dialects](../15-dialects/basics.en.md)). A good schema is the subject of the [design module](../13-schema-design/basics.en.md).
+
+## Try it yourself
+
+1. What happens if the customer with id 1 is deleted after their order is deleted in the scenario?
+2. Why is `numeric` chosen for money and not `float8`?
+3. How does `PRIMARY KEY` differ from `UNIQUE`?
+
+<details>
+<summary>Answers</summary>
+
+1. The deletion succeeds: there are no referring orders and `RESTRICT` blocks nothing.
+2. `float8` is binary approximate: `0.1 + 0.2 = 0.30000000000000004` and comparison with `0.3` is false; `numeric` stores decimal fractions exactly (section “Data types”).
+3. `PRIMARY KEY` = `UNIQUE` + `NOT NULL` and there is one per table; `UNIQUE` allows `NULL` (several) and may be multiple.
+
+</details>
+
+## Summary
+
+- `CREATE TABLE` sets columns, types, defaults and constraints.
+- Money is stored in `numeric` and moments of time in `timestamptz`; integer overflow is an error.
+- `PRIMARY KEY`, `UNIQUE`, `NOT NULL`, `CHECK`, `FOREIGN KEY` protect data independently of the application; constraints are given names.
+- The foreign key action on delete is chosen explicitly: `RESTRICT`, `CASCADE`, `SET NULL`.
+- `ALTER TABLE` changes a live table: a new `NOT NULL` column needs a default.
+
+**Next:** the schema is ready but queries often need to be built from the results of other queries. Subqueries and common table expressions are in [module 07](../07-subqueries-and-cte/basics.en.md).
 
 ## Related materials
 

@@ -9,7 +9,7 @@ part: 1
 tags: [ddl, constraints, primary-key, foreign-key, check, data-types, alter-table, identity]
 versions: "PostgreSQL 17.5, SQL:2023"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 # DDL и ограничения: базовая теория
@@ -20,7 +20,24 @@ updated: 2026-12-15
 
 **Пререквизиты:** [Реляционная модель](../01-relational-model/basics.ru.md) · **Время:** ~2 ч
 
-PostgreSQL 17.5, вывод скопирован из запуска. **DDL** (Data Definition Language) описывает структуру: таблицы, типы, ограничения. Ограничения — это правила, которые база проверяет сама, независимо от приложения.
+## О чём этот модуль
+
+В [модуле 05](../05-data-modification/basics.ru.md) данные менялись в готовых таблицах. Теперь разберём, как таблицы создаются и как ограничения защищают данные, пока приложение с ними не работает. К концу модуля читатель умеет:
+
+- описывать таблицу через `CREATE TABLE` с типами и значениями по умолчанию;
+- выбирать тип: `numeric` для денег, `timestamptz` для моментов времени, `text` для строк;
+- задавать `PRIMARY KEY`, `UNIQUE`, `NOT NULL`, `CHECK`, `FOREIGN KEY` и действия при удалении;
+- менять структуру живой таблицы через `ALTER TABLE`.
+
+## Модель: правила дома
+
+**DDL** (Data Definition Language) — команды, которые описывают структуру: таблицы, типы, ограничения. Таблица — шаблон карточки: для каждой графы указан тип (что можно записать), значение по умолчанию и правила. Ограничения — правила внутреннего распорядка: их проверяет сама база при любой записи, из любого приложения, скрипта или ручной команды, поэтому они надёжнее проверок в коде. Внешний ключ дополнительно решает судьбу связанных строк при удалении: `RESTRICT` запрещает, `CASCADE` удаляет подчинённые, `SET NULL` обнуляет ссылку.
+
+```mermaid
+flowchart TD
+  C["shop_customers: PK, UNIQUE email"] -->|"FK, ON DELETE RESTRICT"| O["shop_orders: CHECK status, CHECK total > 0"]
+  O -->|"FK, ON DELETE CASCADE"| L["shop_order_lines: PK (order_id, line_no), CHECK qty > 0"]
+```
 
 ## CREATE TABLE
 
@@ -399,6 +416,164 @@ DROP TABLE IF EXISTS nothere;
 ```text
 NOTICE:  table "nothere" does not exist, skipping
 ```
+
+## Сценарий: схема заказов с именованными ограничениями
+
+Три таблицы описывают клиентов, заказы и строки заказа. У каждого правила есть имя, поэтому сообщение об ошибке сразу показывает, что нарушено. В конце структура живой таблицы меняется через `ALTER TABLE`.
+
+```sql
+-- The orders schema with named constraints
+CREATE TABLE shop_customers (
+  id    int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email text NOT NULL,
+  CONSTRAINT shop_customers_email_key UNIQUE (email)
+);
+CREATE TABLE shop_orders (
+  id          int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id int NOT NULL REFERENCES shop_customers(id) ON DELETE RESTRICT,
+  status      text NOT NULL DEFAULT 'new',
+  total       numeric(10,2) NOT NULL,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT shop_orders_status_valid CHECK (status IN ('new', 'paid', 'shipped')),
+  CONSTRAINT shop_orders_total_positive CHECK (total > 0)
+);
+CREATE TABLE shop_order_lines (
+  order_id int NOT NULL REFERENCES shop_orders(id) ON DELETE CASCADE,
+  line_no  int NOT NULL,
+  qty      int NOT NULL CHECK (qty > 0),
+  PRIMARY KEY (order_id, line_no)
+);
+
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 120.00);
+INSERT INTO shop_order_lines VALUES (1, 1, 2), (1, 2, 1);
+
+-- 1. Each rule rejects its own violation
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+INSERT INTO shop_orders (customer_id, total, status) VALUES (1, 10, 'lost');
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 0);
+INSERT INTO shop_orders (customer_id, total) VALUES (99, 10);
+
+-- 2. Foreign-key actions: RESTRICT on the customer, CASCADE on the lines
+DELETE FROM shop_customers WHERE id = 1;
+DELETE FROM shop_orders WHERE id = 1;
+SELECT count(*) AS lines_left FROM shop_order_lines;
+
+-- 3. A change of the structure of a live table
+ALTER TABLE shop_customers ADD COLUMN vip boolean NOT NULL DEFAULT false;
+SELECT id, email, vip FROM shop_customers;
+```
+
+```text
+-- The orders schema with named constraints
+CREATE TABLE shop_customers (
+  id    int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email text NOT NULL,
+  CONSTRAINT shop_customers_email_key UNIQUE (email)
+);
+CREATE TABLE
+CREATE TABLE shop_orders (
+  id          int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id int NOT NULL REFERENCES shop_customers(id) ON DELETE RESTRICT,
+  status      text NOT NULL DEFAULT 'new',
+  total       numeric(10,2) NOT NULL,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT shop_orders_status_valid CHECK (status IN ('new', 'paid', 'shipped')),
+  CONSTRAINT shop_orders_total_positive CHECK (total > 0)
+);
+CREATE TABLE
+CREATE TABLE shop_order_lines (
+  order_id int NOT NULL REFERENCES shop_orders(id) ON DELETE CASCADE,
+  line_no  int NOT NULL,
+  qty      int NOT NULL CHECK (qty > 0),
+  PRIMARY KEY (order_id, line_no)
+);
+CREATE TABLE
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+INSERT 0 1
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 120.00);
+INSERT 0 1
+INSERT INTO shop_order_lines VALUES (1, 1, 2), (1, 2, 1);
+INSERT 0 2
+-- 1. Each rule rejects its own violation
+INSERT INTO shop_customers (email) VALUES ('anna@example.com');
+ERROR:  duplicate key value violates unique constraint "shop_customers_email_key"
+DETAIL:  Key (email)=(anna@example.com) already exists.
+INSERT INTO shop_orders (customer_id, total, status) VALUES (1, 10, 'lost');
+ERROR:  new row for relation "shop_orders" violates check constraint "shop_orders_status_valid"
+DETAIL:  Failing row contains (2, 1, lost, 10.00, 2026-12-25 11:19:30.314802+00).
+INSERT INTO shop_orders (customer_id, total) VALUES (1, 0);
+ERROR:  new row for relation "shop_orders" violates check constraint "shop_orders_total_positive"
+DETAIL:  Failing row contains (3, 1, new, 0.00, 2026-12-25 11:19:30.31523+00).
+INSERT INTO shop_orders (customer_id, total) VALUES (99, 10);
+ERROR:  insert or update on table "shop_orders" violates foreign key constraint "shop_orders_customer_id_fkey"
+DETAIL:  Key (customer_id)=(99) is not present in table "shop_customers".
+-- 2. Foreign-key actions: RESTRICT on the customer, CASCADE on the lines
+DELETE FROM shop_customers WHERE id = 1;
+ERROR:  update or delete on table "shop_customers" violates foreign key constraint "shop_orders_customer_id_fkey" on table "shop_orders"
+DETAIL:  Key (id)=(1) is still referenced from table "shop_orders".
+DELETE FROM shop_orders WHERE id = 1;
+DELETE 1
+SELECT count(*) AS lines_left FROM shop_order_lines;
+ lines_left 
+------------
+          0
+(1 row)
+
+-- 3. A change of the structure of a live table
+ALTER TABLE shop_customers ADD COLUMN vip boolean NOT NULL DEFAULT false;
+ALTER TABLE
+SELECT id, email, vip FROM shop_customers;
+ id |      email       | vip 
+----+------------------+-----
+  1 | anna@example.com | f
+(1 row)
+```
+
+### Разбор
+
+- Запрос 1: каждое нарушение даёт ошибку со своим именем: `shop_customers_email_key` (повтор почты), `shop_orders_status_valid` (недопустимый статус), `shop_orders_total_positive` (сумма 0) и `shop_orders_customer_id_fkey` (клиента 99 нет). Именованные ограничения читаются в журнале без догадок.
+- Запрос 2: `ON DELETE RESTRICT` не позволил удалить клиента, у которого есть заказы. Заказ удалился, а вместе с ним по `ON DELETE CASCADE` исчезли обе строки (`lines_left` = 0).
+- Запрос 3: `ADD COLUMN ... NOT NULL DEFAULT false` добавил столбец в таблицу с данными: существующая строка получила значение по умолчанию, поэтому ограничение `NOT NULL` не нарушено.
+
+## Когда что использовать
+
+| Задача | Подходит | Не подходит, лучше |
+|---|---|---|
+| деньги и точные дроби | `numeric(p, s)` | `float`: ошибки округления |
+| момент времени | `timestamptz` | `timestamp` без зоны, строка |
+| допустимые значения из короткого списка | `CHECK (status IN (...))` или `enum` | произвольный текст |
+| связь между таблицами | `FOREIGN KEY` | проверка только в приложении |
+| удаление родителя вместе с подчинёнными | `ON DELETE CASCADE` | ручное удаление в нескольких запросах |
+| запретить удалять родителя с детьми | `ON DELETE RESTRICT` (по умолчанию `NO ACTION`) | `CASCADE` для важных данных |
+| менять схему часто и непредсказуемо | документная база или `jsonb` | десятки необязательных столбцов |
+
+Сравнение с аналогами: Ограничения в базе проверяются всегда, а проверки в приложении ([EF Core](../../../entity-framework-core/overview.ru.md), [Python](../../../python/overview.ru.md)) можно обойти другим клиентом или ошибкой; поэтому правила дублируют в обоих местах, а в базе оставляют основные. Типы различаются между СУБД: `timestamptz` и `text` специфичны для PostgreSQL ([диалекты](../15-dialects/basics.ru.md)). Хорошая схема — предмет [модуля о проектировании](../13-schema-design/basics.ru.md).
+
+## Попробуйте сами
+
+1. Что произойдёт, если в сценарии удалить клиента с id 1 после удаления его заказа?
+2. Почему для денег выбирают `numeric`, а не `float8`?
+3. Чем `PRIMARY KEY` отличается от `UNIQUE`?
+
+<details>
+<summary>Ответы</summary>
+
+1. Удаление пройдёт: ссылающихся заказов нет, и `RESTRICT` ничего не блокирует.
+2. `float8` двоично приближённый: `0.1 + 0.2 = 0.30000000000000004`, и сравнение с `0.3` ложно; `numeric` хранит десятичные дроби точно (раздел «Типы данных»).
+3. `PRIMARY KEY` = `UNIQUE` + `NOT NULL`, и он один на таблицу; `UNIQUE` допускает `NULL` (несколько) и может быть многократным.
+
+</details>
+
+## Итоги
+
+- `CREATE TABLE` задаёт столбцы, типы, значения по умолчанию и ограничения.
+- Деньги хранят в `numeric`, моменты времени — в `timestamptz`; переполнение целого — ошибка.
+- `PRIMARY KEY`, `UNIQUE`, `NOT NULL`, `CHECK`, `FOREIGN KEY` защищают данные независимо от приложения; ограничениям дают имена.
+- Действие внешнего ключа при удалении выбирают явно: `RESTRICT`, `CASCADE`, `SET NULL`.
+- `ALTER TABLE` меняет живую таблицу: новый `NOT NULL`-столбец требует значения по умолчанию.
+
+**Дальше:** схема готова, но запросы часто нужно строить из результатов других запросов. Подзапросы и общие табличные выражения — в [модуле 07](../07-subqueries-and-cte/basics.ru.md).
 
 ## Связанные материалы
 
