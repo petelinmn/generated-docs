@@ -80,3 +80,29 @@ public class SolutionsTests
     [Fact]
     public void Origin_traffic() => Assert.Equal(0.75, Exercises.OriginTbps(15, 0.95), 3);
 }
+
+public class PlaylistTests
+{
+    [Fact]
+    public void The_master_playlist_lists_qualities_from_the_lightest()
+    {
+        var master = HlsPlaylists.Master(
+            [new("1080p", 5_000_000, 1920, 1080), new("360p", 800_000, 640, 360)]);
+
+        Assert.Equal(
+            "#EXTM3U\n" +
+            "#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n" +
+            "#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080\n1080p/index.m3u8\n",
+            master);
+    }
+
+    [Fact]
+    public void The_media_playlist_is_closed_and_uses_a_decimal_point()
+    {
+        var media = HlsPlaylists.Media([6, 2.5]);
+
+        Assert.Contains("#EXT-X-TARGETDURATION:6\n", media);
+        Assert.Contains("#EXTINF:2.500,\n1.ts\n", media);
+        Assert.EndsWith("#EXT-X-ENDLIST\n", media);
+    }
+}
