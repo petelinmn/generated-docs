@@ -9,7 +9,7 @@ part: 2
 tags: [notifications,idempotency,retry,backoff,queue,system-design]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 # Сервис уведомлений: продвинутая теория
@@ -144,6 +144,51 @@ public sealed class PriorityQueues(int transactionalShare = 4)
 
 [Ex04_Priority.cs](code/Examples/Ex04_Priority.cs)
 
+## Тихие часы в часовом поясе пользователя
+
+Отложенному сообщению нужно не только решение «подождать», но и время отправки:
+
+```csharp
+public static class QuietHours
+{
+    // Returns "now" outside the quiet range, otherwise the moment the range ends.
+    public static DateTimeOffset NextAllowed(
+        DateTimeOffset now, TimeZoneInfo zone, TimeOnly from, TimeOnly to)
+    {
+        var local = TimeZoneInfo.ConvertTime(now, zone);
+        var time = TimeOnly.FromDateTime(local.DateTime);
+        if (!time.IsBetween(from, to)) return now;
+
+        var day = DateOnly.FromDateTime(local.DateTime);
+        if (time >= to) day = day.AddDays(1);          // the range crosses midnight
+        var end = day.ToDateTime(to);
+
+        // On the night the clocks jump forward this local time may not exist.
+        while (zone.IsInvalidTime(end)) end = end.AddMinutes(30);
+
+        return new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(end, zone), TimeSpan.Zero);
+    }
+}
+```
+
+[Ex05_QuietHours.cs](code/Examples/Ex05_QuietHours.cs)
+
+Хранят идентификатор пояса (`Europe/Berlin`), а не смещение: смещение меняется дважды в год. В ночь перевода вперёд конца диапазона может не существовать — пример сдвигает его вперёд. Отправлять всё отложенное ровно в 8:00 — значит создать пик; к времени добавляют небольшой случайный разброс.
+
+Перед фактической отправкой настройки и срок жизни проверяют снова: за ночь пользователь мог отписаться.
+
+## Шаблоны
+
+- Сервисы передают имя шаблона и данные, а не готовый текст: перевод и оформление меняются без их выкладки.
+- Шаблон версионируется, уведомление хранит версию: повтор отправит то же самое.
+- Отсутствующая переменная — ошибка приёма, а не письмо с `{name}`.
+- Значения пользователя в HTML-письме экранируются.
+- В SMS длина влияет на цену: кириллица кодируется UCS-2, и в одну часть входит 70 символов вместо 160.
+
+## Ответы провайдеров
+
+«Принято провайдером» не значит «доставлено». Итог приходит позже уведомлением: статусы `sent`, `delivered`, `bounced`. Адрес, отклонённый постоянно, и жалобу на спам заносят в список подавления: повторные отправки портят репутацию отправителя.
+
 ## Частые ошибки
 
 - ❌ Повторять без паузы и без предела.
@@ -158,3 +203,4 @@ public sealed class PriorityQueues(int transactionalShare = 4)
 
 - [Retry pattern](https://learn.microsoft.com/azure/architecture/patterns/retry)
 - [Priority Queue pattern](https://learn.microsoft.com/azure/architecture/patterns/priority-queue)
+- [TimeZoneInfo.IsInvalidTime](https://learn.microsoft.com/dotnet/api/system.timezoneinfo.isinvalidtime)

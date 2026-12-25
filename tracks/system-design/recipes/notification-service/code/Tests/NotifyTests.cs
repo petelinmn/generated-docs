@@ -152,3 +152,36 @@ public class SolutionsTests
     public void Worker_estimate() =>
         Assert.Equal(300, Exercises.WorkersNeeded(1_000, TimeSpan.FromMilliseconds(200)));
 }
+
+public class QuietHoursTests
+{
+    private static readonly TimeZoneInfo Berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
+
+    private static DateTimeOffset Utc(int month, int day, int hour, int minute = 0) =>
+        new(2026, month, day, hour, minute, 0, TimeSpan.Zero);
+
+    private static DateTimeOffset Next(DateTimeOffset now, int from = 22, int to = 8) =>
+        QuietHours.NextAllowed(now, Berlin, new(from, 0), new(to, 0));
+
+    [Fact]
+    public void Outside_the_range_the_message_goes_now()
+    {
+        Assert.Equal(Utc(1, 10, 12), Next(Utc(1, 10, 12)));
+    }
+
+    [Fact]
+    public void The_end_of_the_range_is_in_the_users_zone()
+    {
+        Assert.Equal(Utc(1, 11, 7), Next(Utc(1, 10, 22)));   // winter: UTC+1
+        Assert.Equal(Utc(7, 11, 6), Next(Utc(7, 10, 22)));   // summer: UTC+2
+    }
+
+    [Fact]
+    public void An_end_that_does_not_exist_moves_forward()
+    {
+        // 29 March 2026: in Berlin the clocks jump from 02:00 to 03:00.
+        var next = Next(Utc(3, 29, 0, 30), from: 22, to: 2);
+
+        Assert.Equal(Utc(3, 29, 1), next);
+    }
+}
