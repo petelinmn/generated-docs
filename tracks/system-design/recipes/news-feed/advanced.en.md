@@ -9,7 +9,7 @@ part: 2
 tags: [news-feed,fan-out,pagination,caching,system-design]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 # News feed: advanced
@@ -106,6 +106,22 @@ Publishing answers right after storing the post and the event; fan-out is asynch
 | inbox memory | cap the length, do not build for long-inactive users |
 | a hot post | cache the post body separately |
 | `posts` grows | shard by `author_id` or by time |
+
+## The feed cache
+
+An inbox holds only identifiers: the texts are fetched by a separate batched request and cached. Editing or deleting a post changes one record, not millions of copies.
+
+| Decision | What it gives | What to mind |
+|---|---|---|
+| the inbox is a list in memory (say a sorted set in Redis) | the first page in one call | trim to a few hundred records |
+| pages beyond the limit | assembled by a pull query | they are rarely needed |
+| inactive readers | no feed is built | on return it is assembled once and then maintained by push |
+
+For 10 million readers with 500 identifiers of 16 bytes that is about 80 GB of raw data; storage structures multiply the number several times.
+
+## Following and unfollowing
+
+After a follow the inbox is back-filled with the author's latest posts by a background job. After an unfollow the records are not cleaned urgently: reads filter by current follows, blocks and deletions. Because of the filter a page may come out shorter than the limit, so take extra.
 
 ## Common mistakes
 

@@ -118,3 +118,34 @@ public class SolutionsTests
         Assert.Equal([1L], visible.Select(p => p.Id));
     }
 }
+
+public class RankedPageTests
+{
+    private static readonly Ranked[] Posts = [new(1, 50), new(2, 70), new(3, 50), new(4, 50), new(5, 10)];
+
+    [Fact]
+    public void Equal_scores_are_neither_skipped_nor_repeated()
+    {
+        var seen = new List<long>();
+        Ranked? cursor = null;
+        do
+        {
+            var page = RankedPages.Page(Posts, limit: 2, cursor);
+            seen.AddRange(page.Items.Select(p => p.Id));
+            cursor = page.Next;
+        } while (cursor is not null);
+
+        Assert.Equal([2, 4, 3, 1, 5], seen);
+    }
+
+    [Fact]
+    public void A_score_that_changes_between_pages_repeats_a_post()
+    {
+        var first = RankedPages.Page(Posts, limit: 2);
+        var changed = Posts.Select(p => p.Id == 2 ? p with { Score = 20 } : p);
+
+        var second = RankedPages.Page(changed, limit: 4, first.Next);
+
+        Assert.Contains(2L, second.Items.Select(p => p.Id));   // already shown on the first page
+    }
+}
