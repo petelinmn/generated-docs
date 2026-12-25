@@ -9,7 +9,7 @@ part: 3
 tags: [system-design, observability, distributed-tracing, metrics, slo, histogram, sampling]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Telemetry 11.0.1"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Observability and SLOs: expert
@@ -258,6 +258,16 @@ The first shows counter and metric values, the second records events and an exec
 Confirm from other locations first: the problem may be the location itself or the path from it.
 
 </details>
+
+## Code review checklist
+
+- [ ] The result of `StartActivity` is checked for `null`.
+- [ ] `Meter` and `ActivitySource` are created once per component.
+- [ ] Metric tags have a bounded set of values.
+- [ ] Trace context is propagated over HTTP and messages.
+- [ ] No secrets or personal data reach the logs; errors are not dropped by sampling.
+- [ ] A new critical path has rate, error and duration metrics.
+- [ ] An alert has a runbook and fires on a symptom users notice.
 
 ## Related materials
 
