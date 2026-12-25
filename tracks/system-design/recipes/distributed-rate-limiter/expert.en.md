@@ -9,7 +9,7 @@ part: 2
 tags: [rate-limiting, redis, token-bucket, lua, distributed-systems]
 versions: ".NET 11, C# 15; StackExchange.Redis 3.4.35; Redis 8"
 status: draft
-updated: 2026-11-27
+updated: 2026-12-25
 ---
 
 # Distributed rate limiter: expert
@@ -171,6 +171,16 @@ Unknown: the command may still run.
 At the gateway for coarse limits, in the service for business quotas.
 
 </details>
+
+## Code review checklist
+
+- [ ] The check and the deduction happen atomically in one script.
+- [ ] Time comes from the store, not from application instances.
+- [ ] Every key has an expiry.
+- [ ] The client identifier used in the key cannot be forged with a header.
+- [ ] The behaviour when the store fails is chosen and tested.
+- [ ] A refusal answers `429` with `Retry-After`.
+- [ ] The Redis connection is shared by the application and the wait has a timeout.
 
 ## Related materials
 
