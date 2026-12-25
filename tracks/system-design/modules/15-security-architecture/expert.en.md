@@ -9,7 +9,7 @@ part: 3
 tags: [system-design, security, threat-modeling, authorization, password-hashing, hmac, ssrf]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Security architecture: expert
@@ -284,6 +284,16 @@ Data is encrypted with a data key, and that key with a key from a KMS.
 No: a signature speaks of origin and integrity, not of the absence of vulnerabilities.
 
 </details>
+
+## Code review checklist
+
+- [ ] Permissions are checked per object, not only that the user is signed in.
+- [ ] Data queries are scoped to the tenant, and the tenant is part of the cache key.
+- [ ] User-supplied paths and URLs are checked by parsing, not by a string prefix comparison.
+- [ ] A token is fully validated: signature, issuer, audience, expiry; an ID token is not accepted instead of an access token.
+- [ ] Secrets are not in code or logs and can be rotated without a deployment.
+- [ ] The request body is bound to a DTO with allowed fields only.
+- [ ] An error response reveals no details.
 
 ## Related materials
 
