@@ -113,3 +113,28 @@ public class SolutionsTests
     public void Storage_estimate() =>
         Assert.Equal(21.9, Exercises.TerabytesPerYear(1_000_000_000, 20, 3), 1);
 }
+
+public class ReconnectTests
+{
+    [Fact]
+    public void Delays_stay_under_a_ceiling_that_grows_up_to_the_cap()
+    {
+        var random = new Random(1);
+
+        for (var attempt = 0; attempt < 20; attempt++)
+        {
+            var delay = ReconnectDelay.For(attempt, random);
+            Assert.InRange(delay.TotalSeconds, 0, Math.Min(60, Math.Pow(2, attempt)));
+        }
+    }
+
+    [Fact]
+    public void Clients_of_the_same_attempt_are_spread_out()
+    {
+        var random = new Random(1);
+
+        var delays = Enumerable.Range(0, 1_000).Select(_ => ReconnectDelay.For(5, random).TotalSeconds).ToList();
+
+        Assert.InRange(delays.Count(d => d < 16), 400, 600);   // the ceiling is 32 s
+    }
+}

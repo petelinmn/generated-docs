@@ -9,7 +9,7 @@ part: 3
 tags: [chat,websocket,ordering,presence,idempotency,system-design]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 # Messenger: advanced
@@ -96,6 +96,44 @@ Instead of a mark per message there is one number per member: "read up to N". Th
 
 A small group: deliver to every member. A huge channel: do not copy, send a notification and serve messages on demand, the same trade-off as in the [news feed](../news-feed/overview.en.md).
 
+## Reconnecting without a wave
+
+When a gateway dies, thousands of clients lose their connection at once. If all retry after one second, the neighbouring nodes get a spike and may fall next. The pause grows exponentially, and a random point under the ceiling is taken (full jitter):
+
+```csharp
+public static class ReconnectDelay
+{
+    // "Full jitter": a random point between zero and the exponential ceiling.
+    // The random source is a parameter so that the behaviour can be tested.
+    public static TimeSpan For(int attempt, Random random, double baseSeconds = 1, double capSeconds = 60)
+    {
+        var ceiling = Math.Min(capSeconds, baseSeconds * Math.Pow(2, attempt));
+        return TimeSpan.FromSeconds(random.NextDouble() * ceiling);
+    }
+}
+```
+
+[Ex05_Reconnect.cs](code/Examples/Ex05_Reconnect.cs)
+
+After a successful connection the attempt counter is reset, and the client first sends `sync` for its chats. A planned gateway stop (a deployment) is just as gradual: connections are closed in portions, not all at once.
+
+## Delivery to an offline recipient
+
+The message is already stored, so a push notification is only a reason to open the application, not the means of delivery: it may be lost, late or switched off. The content is fetched with `sync`.
+
+| Situation | What to send |
+|---|---|
+| a live connection on at least one device | the message over the connection; push to the others by setting |
+| no connections | a push with the unread count |
+| many messages in a row | one combined notification per chat |
+| the chat is muted | nothing, only the counter |
+
+Push tokens go stale: the service answering "the token is invalid" means it must be deleted. Sending is the job of a [notification service](../notification-service/advanced.en.md).
+
+## Files and pictures
+
+Only a link goes over the connection: the file is uploaded straight to object storage, as in [file storage](../file-storage/overview.en.md), and a message with its identifier is sent. Otherwise a large file occupies the channel and delays other messages of the same connection. The right to download is checked by chat membership.
+
 ## Common mistakes
 
 - ❌ Delivering before storing.
@@ -109,3 +147,4 @@ A small group: deliver to every member. A huge channel: do not copy, send a noti
 ## Sources
 
 - [SignalR scale-out](https://learn.microsoft.com/aspnet/core/signalr/scale)
+- [Exponential Backoff And Jitter (AWS)](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)

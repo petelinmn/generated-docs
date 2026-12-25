@@ -9,7 +9,7 @@ part: 3
 tags: [chat,websocket,ordering,presence,idempotency,system-design]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 # Messenger: expert
@@ -61,6 +61,28 @@ One partition owner or a database transaction must assign the number of a chat. 
 
 Pin a chat to a home region that assigns order; users elsewhere pay latency but the order stays single.
 
+## Sizing the gateways
+
+Say one node holds 100,000 connections and a connection with its buffers takes 30 KB: about 3 GB. The 20 million connections of the estimate need 200 nodes, and about 300 with a reserve for losing one zone of three. Both numbers are assumptions, to be measured by a load test with your protocol and buffer sizes.
+
+Presence signals are a load too: 20 million connections every 30 seconds is 670,000 per second, more than the messages themselves. So presence is kept in memory with a TTL, and status changes are sent only to those currently looking at the person.
+
+## Storing messages
+
+The load is appending to the end of a chat and reading the last N. The key `(chat_id, seq)` makes both a read of adjacent rows. A relational database sharded by `chat_id` and wide-column stores (Cassandra, ScyllaDB) fit. In a long-lived large chat the partition grows without bound, so a bucket is added to the partition key: `(chat_id, seq / 100000)`. Old messages move to cheap storage.
+
+## End-to-end encryption
+
+| What | How it changes |
+|---|---|
+| content | the server stores and forwards only ciphertext |
+| several devices | each has its own key, a message is encrypted for each |
+| groups | a shared sender key, changed when a member leaves |
+| a new device | sees no history without a key transfer |
+| search and moderation | only on the device or on a user's report |
+
+Metadata — who, to whom and when — stays visible to the server. Do not invent a cryptographic protocol: take a proven one (Signal, MLS).
+
 ## Interview questions
 
 **1. Why does the server assign the number?**
@@ -102,6 +124,55 @@ A `clientId` unique per chat.
 The server cannot read text: no server-side content search or moderation, and key management becomes part of the design.
 
 </details>
+
+**6. A trick: can delivery "exactly once" be guaranteed?**
+
+<details><summary>Answer</summary>
+
+Not over a network. Delivery is "at least once", and repeats are dropped by number and `clientId`: the user sees the message once.
+
+</details>
+
+**7. A member was removed from a group while their device was offline. What does `sync` give them?**
+
+<details><summary>Answer</summary>
+
+Only what they were entitled to: permissions are checked at read time, by the range of numbers of their membership.
+
+</details>
+
+**8. What if a number was issued but the record was not saved?**
+
+<details><summary>Answer</summary>
+
+A hole remains in the numbering, and the client waits for the missing one. Issue the number in the same transaction as the record, or let the client learn from the `sync` answer that the number does not exist.
+
+</details>
+
+**9. How are unread messages counted in a group of 1000?**
+
+<details><summary>Answer</summary>
+
+The chat's last number minus the member's "read" mark, with no write per member for every message.
+
+</details>
+
+**10. What should be monitored?**
+
+<details><summary>Answer</summary>
+
+Time from acceptance to delivery, connections and reconnections per node, the lag of delivery queues, the share of `sync` calls with a large gap.
+
+</details>
+
+## Code review checklist
+
+- [ ] A message is stored before `ack` is sent and before delivery.
+- [ ] A retry with the same `clientId` creates no duplicate.
+- [ ] Order follows the server number, not device time.
+- [ ] Chat membership is checked on sending, reading and downloading attachments.
+- [ ] Reconnection uses a growing pause with randomness.
+- [ ] A slow recipient does not accumulate an unbounded buffer on the gateway.
 
 ## Related materials
 
