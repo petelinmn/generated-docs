@@ -9,7 +9,7 @@ part: 2
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Deploying microservices: advanced
@@ -52,6 +52,65 @@ A typical path: build → unit and contract tests ([11 · Testing](../11-testing
 | permission | long | a feature only for a paid plan |
 
 Release flags are removed after full enablement: otherwise conditional code accumulates.
+
+## Expand/contract step by step on SQLite
+
+Renaming a column during a gradual rollout requires old and new code to work at the same time. The model runs both versions after every migration step.
+
+```python
+# Expand / contract: rename a column while old and new code run together.
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")
+
+def old_code():
+    db.execute("INSERT INTO users (name) VALUES ('old')")
+    db.execute("SELECT name FROM users").fetchall()
+
+def new_code():
+    db.execute("INSERT INTO users (full_name) VALUES ('new')")
+    db.execute("SELECT full_name FROM users").fetchall()
+
+def status(step):
+    result = []
+    for label, code in (("old", old_code), ("new", new_code)):
+        try:
+            code()
+            result.append(f"{label}=ok")
+        except sqlite3.OperationalError:
+            result.append(f"{label}=FAIL")
+    print(f"{step:<22}", *result)
+
+status("before")
+db.execute("ALTER TABLE users ADD COLUMN full_name TEXT")
+# Triggers keep the two columns equal whichever code writes.
+db.execute("""CREATE TRIGGER fill_new AFTER INSERT ON users WHEN NEW.full_name IS NULL
+              BEGIN UPDATE users SET full_name = NEW.name WHERE id = NEW.id; END""")
+db.execute("""CREATE TRIGGER fill_old AFTER INSERT ON users WHEN NEW.name IS NULL
+              BEGIN UPDATE users SET name = NEW.full_name WHERE id = NEW.id; END""")
+db.execute("UPDATE users SET full_name = name WHERE full_name IS NULL")
+status("expanded")
+print("rows out of sync:",
+      db.execute("SELECT count(*) FROM users WHERE name IS NOT full_name").fetchone()[0])
+db.execute("DROP TRIGGER fill_new")
+db.execute("DROP TRIGGER fill_old")
+db.execute("ALTER TABLE users DROP COLUMN name")
+status("contracted")
+```
+
+Output:
+
+```text
+before                 old=ok new=FAIL
+expanded               old=ok new=ok
+rows out of sync: 0
+contracted             old=FAIL new=ok
+```
+
+Before expanding the new code fails, after contracting the old one does, and in between both work: that is the window for rollout and rollback. Triggers copy the value whichever code writes. The example covers only inserts; updates need the same triggers.
+
+On a large table a backfill with one `UPDATE` locks rows for long, so it is done in portions. The contract step is a separate release, made once you are sure the old version runs nowhere, including background jobs and reports.
 
 ## When to use
 

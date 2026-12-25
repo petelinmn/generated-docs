@@ -9,7 +9,7 @@ part: 2
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Развёртывание микросервисов: продвинутая теория
@@ -52,6 +52,65 @@ updated: 2026-12-23
 | права | долгий | функция только для платного тарифа |
 
 Выключатели выпуска удаляют после полного включения: иначе накапливается условный код.
+
+## Expand/contract по шагам на SQLite
+
+Переименование колонки при поэтапной выкладке требует, чтобы старый и новый код работали одновременно. Модель прогоняет обе версии после каждого шага миграции.
+
+```python
+# Expand / contract: rename a column while old and new code run together.
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")
+
+def old_code():
+    db.execute("INSERT INTO users (name) VALUES ('old')")
+    db.execute("SELECT name FROM users").fetchall()
+
+def new_code():
+    db.execute("INSERT INTO users (full_name) VALUES ('new')")
+    db.execute("SELECT full_name FROM users").fetchall()
+
+def status(step):
+    result = []
+    for label, code in (("old", old_code), ("new", new_code)):
+        try:
+            code()
+            result.append(f"{label}=ok")
+        except sqlite3.OperationalError:
+            result.append(f"{label}=FAIL")
+    print(f"{step:<22}", *result)
+
+status("before")
+db.execute("ALTER TABLE users ADD COLUMN full_name TEXT")
+# Triggers keep the two columns equal whichever code writes.
+db.execute("""CREATE TRIGGER fill_new AFTER INSERT ON users WHEN NEW.full_name IS NULL
+              BEGIN UPDATE users SET full_name = NEW.name WHERE id = NEW.id; END""")
+db.execute("""CREATE TRIGGER fill_old AFTER INSERT ON users WHEN NEW.name IS NULL
+              BEGIN UPDATE users SET name = NEW.full_name WHERE id = NEW.id; END""")
+db.execute("UPDATE users SET full_name = name WHERE full_name IS NULL")
+status("expanded")
+print("rows out of sync:",
+      db.execute("SELECT count(*) FROM users WHERE name IS NOT full_name").fetchone()[0])
+db.execute("DROP TRIGGER fill_new")
+db.execute("DROP TRIGGER fill_old")
+db.execute("ALTER TABLE users DROP COLUMN name")
+status("contracted")
+```
+
+Вывод:
+
+```text
+before                 old=ok new=FAIL
+expanded               old=ok new=ok
+rows out of sync: 0
+contracted             old=FAIL new=ok
+```
+
+До расширения новый код не работает, после сжатия не работает старый, а между ними работают оба: выкладку и откат делают именно в этом промежутке. Триггеры копируют значение, какой бы код ни писал. Пример покрывает только вставку; для обновлений нужны такие же триггеры.
+
+На большой таблице заполнение одним `UPDATE` надолго блокирует строки, поэтому его делают порциями. Шаг сжатия выполняют отдельным выпуском, когда убедились, что старая версия нигде не работает, включая фоновые задачи и отчёты.
 
 ## Когда использовать
 
