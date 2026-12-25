@@ -8,8 +8,8 @@ slug: 09-performance-explain
 part: 2
 tags: [explain, query-plan, statistics, vacuum, performance]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Производительность и EXPLAIN: экспертная теория
@@ -329,6 +329,15 @@ EXPLAIN (COSTS OFF) SELECT * FROM codes WHERE code::int = 42;   -- Seq Scan, Fil
 `EXPLAIN ANALYZE` автоматически включает `BUFFERS`.
 
 </details>
+
+## Чек-лист code review
+
+- К изменению запроса приложен `EXPLAIN (ANALYZE, BUFFERS)` на объёме данных, близком к рабочему.
+- Сравниваются ожидаемые и фактические строки, а не только время.
+- Колонка в условии не приведена к другому типу и не обёрнута в функцию без соответствующего индекса.
+- `work_mem` не поднят глобально ради одного запроса.
+- Изменение не порождает массового обновления или удаления без плана очистки (`VACUUM`, порции).
+- Настройки вида `enable_*` не попали в рабочий код.
 
 ## Связанные материалы
 

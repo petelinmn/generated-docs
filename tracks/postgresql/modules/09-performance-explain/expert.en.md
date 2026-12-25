@@ -8,8 +8,8 @@ slug: 09-performance-explain
 part: 2
 tags: [explain, query-plan, statistics, vacuum, performance]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Performance and EXPLAIN: expert
@@ -329,6 +329,15 @@ The worker pool was busy; the leader did all the work alone.
 `EXPLAIN ANALYZE` includes `BUFFERS` automatically.
 
 </details>
+
+## Code review checklist
+
+- A query change comes with `EXPLAIN (ANALYZE, BUFFERS)` on a data volume close to production.
+- Estimated and actual rows are compared, not only the time.
+- A column in a condition is not cast to another type or wrapped in a function without a matching index.
+- `work_mem` is not raised globally for the sake of one query.
+- The change does not cause a mass update or delete without a cleanup plan (`VACUUM`, batches).
+- `enable_*` settings did not get into production code.
 
 ## Related materials
 
