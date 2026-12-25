@@ -8,8 +8,8 @@ slug: 02-sql-queries
 part: 1
 tags: [null, distinct, case, unions, window-functions]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # SQL queries: advanced theory
@@ -111,6 +111,64 @@ FROM orders ORDER BY customer, id;
 
 `rank` leaves gaps after ties (1, 1, 3), `dense_rank` does not (1, 1, 2), `row_number` always tells rows apart. `lag` and `lead` read neighbouring rows of the window.
 
+## Patterns: LIKE and regular expressions
+
+In `LIKE` the `_` sign means any single character and `%` any string. To search for them literally a backslash is needed, otherwise a search for `a_b` also finds `axb`. POSIX regular expressions use the `~` (case-sensitive) and `~*` (case-insensitive) operators:
+
+```sql
+SELECT 'a_b' LIKE 'a_b' AS self, 'axb' LIKE 'a_b' AS any_char, 'axb' LIKE 'a\_b' AS escaped;   -- t | t | f
+SELECT customer FROM orders WHERE customer ~* '^(a|g)' GROUP BY customer ORDER BY 1;            -- Ada, Grace
+```
+
+User text is escaped before it is put into a `LIKE` pattern: otherwise a `%` in the input becomes "everything".
+
+## Dates: half-open intervals
+
+`BETWEEN` includes both bounds, and a date without time compared with a `timestamp` means midnight. Everything that happened on January 31 after 00:00 falls out of "January":
+
+```sql
+SELECT TIMESTAMP '2026-01-31 15:00' BETWEEN '2026-01-01' AND '2026-01-31' AS between_,
+       TIMESTAMP '2026-01-31 15:00' >= '2026-01-01'
+   AND TIMESTAMP '2026-01-31 15:00' <  '2026-02-01' AS half_open;                              -- f | t
+```
+
+The reliable form is "not earlier than the start, strictly earlier than the start of the next period": `>= start AND < end`.
+
+### Periods without rows
+
+`GROUP BY` does not create a group for a month with no orders. `generate_series` builds the calendar, and orders are joined to it:
+
+```sql
+SELECT m::date AS month, count(o.id) AS orders, coalesce(sum(o.amount),0) AS revenue
+FROM generate_series(DATE '2026-01-01', DATE '2026-04-01', INTERVAL '1 month') AS m
+LEFT JOIN orders o ON o.created >= m AND o.created < m + INTERVAL '1 month' AND o.status = 'paid'
+GROUP BY m ORDER BY m;
+```
+
+```text
+   month    | orders | revenue
+------------+--------+---------
+ 2026-01-01 |      2 |   65.00
+ 2026-02-01 |      1 |   90.00
+ 2026-03-01 |      0 |       0
+ 2026-04-01 |      0 |       0
+```
+
+`count(o.id)`, not `count(*)`: an empty month still has one calendar row, and `count(*)` would give `1`. The status condition is in `ON`: in `WHERE` it would drop the empty months.
+
+## Keyset pagination over several columns
+
+If the order is defined by two columns, "the rows after the last one" is written as a row comparison:
+
+```sql
+SELECT id, created FROM orders
+WHERE (created, id) > (DATE '2026-02-01', 3)
+ORDER BY created, id LIMIT 2;
+-- 4 2026-02-03 | 5 2026-02-10
+```
+
+It is shorter and more precise than `created > d OR (created = d AND id > n)`, and matches one composite [index](../05-indexes/overview.en.md) on `(created, id)`.
+
 ## Frequent mistakes
 
 - ❌ `ORDER BY amount DESC` expecting the largest amount first while `NULL`s exist → ✅ `NULLS LAST`.
@@ -129,3 +187,4 @@ FROM orders ORDER BY customer, id;
 - [PostgreSQL 17: combining queries](https://www.postgresql.org/docs/17/queries-union.html)
 - [PostgreSQL 17: window functions tutorial](https://www.postgresql.org/docs/17/tutorial-window.html)
 - [PostgreSQL 17: conditional expressions](https://www.postgresql.org/docs/17/functions-conditional.html)
+- [PostgreSQL 17: pattern matching](https://www.postgresql.org/docs/17/functions-matching.html)

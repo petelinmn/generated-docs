@@ -8,8 +8,8 @@ slug: 02-sql-queries
 part: 1
 tags: [query-lifecycle, planner, logical-order, null, window-functions]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # SQL-запросы: экспертная теория
@@ -48,6 +48,38 @@ SELECT customer, sum(amount) FROM orders WHERE status='paid' GROUP BY customer O
 ```
 
 План зависит от объёма данных и статистики.
+
+## Упорядоченные агрегаты
+
+Порядок значений внутри агрегата задаётся в его скобках и не зависит от `ORDER BY` запроса:
+
+```sql
+SELECT customer,
+       string_agg(id::text, ',' ORDER BY amount DESC NULLS LAST, id) AS ids,
+       array_agg(status ORDER BY id) AS statuses
+FROM orders GROUP BY customer ORDER BY customer;
+```
+
+```text
+ customer | ids |    statuses
+----------+-----+-----------------
+ Ada      | 2,1 | {paid,paid}
+ Grace    | 5,6 | {paid,canceled}
+ Linus    | 3,4 | {new,new}
+```
+
+Медиана, перцентили и мода — агрегаты с `WITHIN GROUP`:
+
+```sql
+SELECT round(avg(amount),2) AS avg,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY amount) AS median,
+       percentile_disc(0.5) WITHIN GROUP (ORDER BY amount) AS median_disc,
+       mode() WITHIN GROUP (ORDER BY amount) AS mode
+FROM orders;
+-- 51.00 | 40 | 40.00 | 90.00
+```
+
+`percentile_cont` интерполирует между соседними значениями и возвращает `double precision` (или `interval`), `percentile_disc` берёт существующее значение исходного типа. `NULL` оба пропускают. Средняя `51.00` выше медианы из-за двух крупных заказов.
 
 ## Справочник
 
@@ -263,6 +295,15 @@ SELECT id FROM orders WHERE row_number() OVER () = 1;
 
 </details>
 
+## Чек-лист code review
+
+- У запроса с `LIMIT` есть `ORDER BY`, однозначный до последней строки.
+- Фильтры по времени записаны полуоткрытым интервалом.
+- `NOT IN` не получает подзапрос, способный вернуть `NULL`: такой запрос не вернёт ни строки.
+- Значения пользователя передаются параметрами, а в `LIKE` дополнительно экранируются.
+- Нет `SELECT *` там, где код зависит от набора и порядка столбцов.
+- `DISTINCT` не прячет размножение строк соединением.
+
 ## Связанные материалы
 
 - [Квиз](quiz.ru.md) и [упражнения](exercises.ru.md)
@@ -273,3 +314,4 @@ SELECT id FROM orders WHERE row_number() OVER () = 1;
 - [PostgreSQL 17: SELECT](https://www.postgresql.org/docs/17/sql-select.html)
 - [PostgreSQL 17: table expressions, grouping sets](https://www.postgresql.org/docs/17/queries-table-expressions.html)
 - [PostgreSQL 17: window function calls](https://www.postgresql.org/docs/17/sql-expressions.html)
+- [PostgreSQL 17: aggregate functions](https://www.postgresql.org/docs/17/functions-aggregate.html)

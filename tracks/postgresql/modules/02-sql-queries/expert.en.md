@@ -8,8 +8,8 @@ slug: 02-sql-queries
 part: 1
 tags: [query-lifecycle, planner, logical-order, null, window-functions]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # SQL queries: expert theory
@@ -48,6 +48,38 @@ SELECT customer, sum(amount) FROM orders WHERE status='paid' GROUP BY customer O
 ```
 
 The plan depends on data volume and statistics.
+
+## Ordered aggregates
+
+The order of values inside an aggregate is set within its parentheses and does not depend on the `ORDER BY` of the query:
+
+```sql
+SELECT customer,
+       string_agg(id::text, ',' ORDER BY amount DESC NULLS LAST, id) AS ids,
+       array_agg(status ORDER BY id) AS statuses
+FROM orders GROUP BY customer ORDER BY customer;
+```
+
+```text
+ customer | ids |    statuses
+----------+-----+-----------------
+ Ada      | 2,1 | {paid,paid}
+ Grace    | 5,6 | {paid,canceled}
+ Linus    | 3,4 | {new,new}
+```
+
+Median, percentiles and mode are aggregates with `WITHIN GROUP`:
+
+```sql
+SELECT round(avg(amount),2) AS avg,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY amount) AS median,
+       percentile_disc(0.5) WITHIN GROUP (ORDER BY amount) AS median_disc,
+       mode() WITHIN GROUP (ORDER BY amount) AS mode
+FROM orders;
+-- 51.00 | 40 | 40.00 | 90.00
+```
+
+`percentile_cont` interpolates between neighboring values and returns `double precision` (or `interval`), `percentile_disc` picks an existing value of the original type. Both skip `NULL`. The average `51.00` is above the median because of two large orders.
 
 ## Reference
 
@@ -263,6 +295,15 @@ First; change it with `NULLS LAST`.
 
 </details>
 
+## Code review checklist
+
+- A query with `LIMIT` has an `ORDER BY` that is unambiguous down to the last row.
+- Time filters are written as half-open intervals.
+- `NOT IN` does not receive a subquery that can return `NULL`: such a query returns no rows.
+- User values are passed as parameters, and are additionally escaped in `LIKE`.
+- There is no `SELECT *` where code depends on the set and order of columns.
+- `DISTINCT` does not hide row multiplication by a join.
+
 ## Related materials
 
 - [Quiz](quiz.en.md) and [exercises](exercises.en.md)
@@ -273,3 +314,4 @@ First; change it with `NULLS LAST`.
 - [PostgreSQL 17: SELECT](https://www.postgresql.org/docs/17/sql-select.html)
 - [PostgreSQL 17: table expressions, grouping sets](https://www.postgresql.org/docs/17/queries-table-expressions.html)
 - [PostgreSQL 17: window function calls](https://www.postgresql.org/docs/17/sql-expressions.html)
+- [PostgreSQL 17: aggregate functions](https://www.postgresql.org/docs/17/functions-aggregate.html)
