@@ -114,3 +114,23 @@ public class SolutionsTests
     public void Lock_order_does_not_depend_on_the_request_order() =>
         Assert.Equal(Exercises.LockOrder(["B2", "A1"]), Exercises.LockOrder(["A1", "B2", "A1"]));
 }
+
+public class HeartbeatTests
+{
+    private readonly FakeTimeProvider _clock = new();
+
+    [Fact]
+    public void A_silent_buyer_gives_up_the_slot_to_the_next_one()
+    {
+        var room = new ExpiringWaitingRoom(_clock, capacity: 1, TimeSpan.FromSeconds(30));
+        Assert.Equal(0, room.Heartbeat("ann"));
+        Assert.Equal(1, room.Heartbeat("bob"));
+
+        _clock.Advance(TimeSpan.FromSeconds(20));
+        Assert.Equal(1, room.Heartbeat("bob"));           // ann is silent, but not long enough
+        _clock.Advance(TimeSpan.FromSeconds(10));
+
+        Assert.Equal(0, room.Heartbeat("bob"));
+        Assert.Equal(1, room.Heartbeat("ann"));           // coming back means queueing again
+    }
+}

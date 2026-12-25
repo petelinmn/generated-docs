@@ -9,7 +9,7 @@ part: 3
 tags: [booking,concurrency,optimistic-locking,waiting-room,holds,system-design]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-30
+updated: 2026-12-25
 ---
 
 # Бронирование билетов: продвинутая теория
@@ -111,6 +111,67 @@ public sealed class WaitingRoom(int capacity)
 
 Впускают столько, сколько выдержит бронирование. Обновление страницы не меняет место в очереди. Покупателя, который ушёл молча, нужно выселять по таймауту.
 
+## Удержание в SQL
+
+В базе «проверить и занять» — это один `UPDATE` с условием. Число изменённых строк говорит, достались ли все места:
+
+```sql
+UPDATE seats SET state = 'held', holder = 'ann', hold_expires_at = now() + interval '10 minutes'
+WHERE event_id = 1 AND seat_id IN ('A1', 'A2')
+  AND (state = 'free' OR (state = 'held' AND hold_expires_at <= now()));
+-- UPDATE 2 -> commit; fewer rows than requested -> rollback
+```
+
+Если после этого второй покупатель просит `A2` и `A3`, команда меняет одну строку вместо двух, и транзакцию откатывают — `A3` остаётся свободным. При одновременных запросах на уровне `READ COMMITTED` второй `UPDATE` ждёт фиксации первого и заново проверяет `WHERE` на новой версии строки, поэтому одно место не достаётся двоим. Два запроса на пересекающиеся наборы мест могут взаимно заблокироваться: PostgreSQL прервёт одну транзакцию с ошибкой, и её повторяют или сообщают «место занято».
+
+`now()` здесь — часы базы, одни для всех экземпляров сервиса.
+
+## Ушедшие из очереди
+
+Страница в очереди периодически подаёт сигнал (heartbeat). Кто молчит дольше порога, освобождает своё место:
+
+```csharp
+public sealed class ExpiringWaitingRoom(TimeProvider clock, int capacity, TimeSpan silence)
+{
+    private readonly Lock _gate = new();
+    private readonly Dictionary<string, DateTimeOffset> _inside = [];
+    private readonly List<(string User, DateTimeOffset Seen)> _queue = [];
+
+    // The page calls this periodically. Returns 0 when admitted, otherwise the position.
+    public int Heartbeat(string user)
+    {
+        lock (_gate)
+        {
+            var now = clock.GetUtcNow();
+            foreach (var gone in _inside.Where(p => now - p.Value >= silence).Select(p => p.Key).ToList())
+                _inside.Remove(gone);
+            _queue.RemoveAll(q => now - q.Seen >= silence);
+
+            var position = _queue.FindIndex(q => q.User == user);
+            if (_inside.ContainsKey(user)) _inside[user] = now;
+            else if (position >= 0) _queue[position] = (user, now);
+            else _queue.Add((user, now));
+
+            while (_inside.Count < capacity && _queue.Count > 0)
+            {
+                _inside[_queue[0].User] = _queue[0].Seen;
+                _queue.RemoveAt(0);
+            }
+
+            return _inside.ContainsKey(user) ? 0 : _queue.FindIndex(q => q.User == user) + 1;
+        }
+    }
+}
+```
+
+[Ex04_ExpiringWaitingRoom.cs](code/Examples/Ex04_ExpiringWaitingRoom.cs)
+
+Порог берут в несколько интервалов сигнала: браузеры замедляют таймеры в фоновых вкладках, и слишком строгий порог выгонит того, кто просто переключился на почту.
+
+## Пропуск после очереди
+
+Если впущенный получает только «проходите», скрипт обратится к API бронирования напрямую. Очередь выдаёт подписанный пропуск с пользователем, мероприятием и сроком действия, а `POST /holds` проверяет его. Подписывают так же, как [уведомления платёжной системы](../payment-system/advanced.ru.md), или берут готовый JWT.
+
 ## Частые ошибки
 
 - ❌ Продавать по данным кэша.
@@ -121,3 +182,5 @@ public sealed class WaitingRoom(int capacity)
 
 - [Explicit Locking (PostgreSQL)](https://www.postgresql.org/docs/17/explicit-locking.html)
 - [Queue-Based Load Leveling](https://learn.microsoft.com/azure/architecture/patterns/queue-based-load-leveling)
+- [Transaction Isolation: Read Committed (PostgreSQL)](https://www.postgresql.org/docs/17/transaction-iso.html)
+- [Deadlocks (PostgreSQL)](https://www.postgresql.org/docs/17/explicit-locking.html#LOCKING-DEADLOCKS)
