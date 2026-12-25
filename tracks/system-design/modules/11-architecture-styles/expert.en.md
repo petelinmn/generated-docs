@@ -9,7 +9,7 @@ part: 2
 tags: [system-design, architecture, modular-monolith, microservices, fitness-function, adr]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-25
 ---
 
 # Architecture styles: expert
@@ -290,6 +290,15 @@ It gives secured communication, telemetry and traffic management; it knows no bu
 Retries multiply; choose one layer.
 
 </details>
+
+## Code review checklist
+
+- [ ] Dependencies follow the agreed rules, and CI checks them.
+- [ ] A module does not read another module's tables behind its contract.
+- [ ] The change adds no synchronous call to a long chain without a timeout and a failure plan.
+- [ ] Asynchronous handlers return `Task`, not `async void`.
+- [ ] During a gradual migration only one implementation performs side effects.
+- [ ] A significant architecture decision is recorded with its reasons.
 
 ## Related materials
 
