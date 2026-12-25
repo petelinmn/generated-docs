@@ -8,8 +8,8 @@ slug: pagination
 part: 2
 tags: [pagination,keyset-pagination,indexes]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Pagination: scale and edge cases
@@ -59,6 +59,27 @@ SELECT reltuples::bigint AS estimate FROM pg_class WHERE relname = 'posts';
 
 This is an estimate from statistics, not an exact number, and it ignores `WHERE`.
 
+## Mixed directions: a predicate with a bound
+
+For the order `created_at, id DESC` the condition is written so that the first comparison becomes an index bound:
+
+```sql
+SELECT * FROM posts
+WHERE created_at >= '2026-01-12 00:00+00'
+  AND (created_at > '2026-01-12 00:00+00' OR id < 47520)
+ORDER BY created_at, id DESC
+LIMIT 20;
+```
+
+```text
+ Index Scan using posts_mixed on posts
+   Index Cond: (created_at >= '2026-01-12 00:00:00+00')
+   Filter: ((created_at > '2026-01-12 00:00:00+00') OR (id < 47520))
+   Rows Removed by Filter: 3
+```
+
+The `(created_at, id DESC)` index starts reading at the needed minute, and the filter discards only the already shown rows of that minute.
+
 ## Alternatives
 
 | Method | When |
@@ -101,6 +122,14 @@ No: you cannot hold a transaction across requests.
 A row comparison with `NULL` is not true.
 
 </details>
+
+## Code review checklist
+
+- The sort order ends with a unique column, and the key columns are `NOT NULL`.
+- The index matches the equality filters and the sort order.
+- The cursor is validated and passed as parameters.
+- The page size is limited by the server.
+- An exact `count(*)` is not computed on every request without need.
 
 ## Related materials
 

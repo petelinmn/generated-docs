@@ -8,8 +8,8 @@ slug: pagination
 part: 2
 tags: [pagination,keyset-pagination,indexes]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Пагинация: масштаб и краевые случаи
@@ -59,6 +59,27 @@ SELECT reltuples::bigint AS estimate FROM pg_class WHERE relname = 'posts';
 
 Это оценка из статистики, а не точное число, и без учёта `WHERE`.
 
+## Разные направления: предикат с границей
+
+Для порядка `created_at, id DESC` условие записывают так, чтобы первое сравнение стало границей индекса:
+
+```sql
+SELECT * FROM posts
+WHERE created_at >= '2026-01-12 00:00+00'
+  AND (created_at > '2026-01-12 00:00+00' OR id < 47520)
+ORDER BY created_at, id DESC
+LIMIT 20;
+```
+
+```text
+ Index Scan using posts_mixed on posts
+   Index Cond: (created_at >= '2026-01-12 00:00:00+00')
+   Filter: ((created_at > '2026-01-12 00:00:00+00') OR (id < 47520))
+   Rows Removed by Filter: 3
+```
+
+Индекс `(created_at, id DESC)` начинает чтение с нужной минуты, а фильтр отбрасывает лишь уже показанные строки этой минуты.
+
 ## Альтернативы
 
 | Способ | Когда |
@@ -101,6 +122,14 @@ SELECT reltuples::bigint AS estimate FROM pg_class WHERE relname = 'posts';
 Строковое сравнение с `NULL` не истинно.
 
 </details>
+
+## Чек-лист code review
+
+- Сортировка заканчивается уникальным столбцом, а столбцы ключа — `NOT NULL`.
+- Индекс совпадает с фильтрами по равенству и порядком сортировки.
+- Курсор проверяется и передаётся параметрами.
+- Размер страницы ограничен сервером.
+- Точный `count(*)` не считается на каждый запрос без необходимости.
 
 ## Связанные материалы
 

@@ -8,8 +8,8 @@ slug: pagination
 part: 2
 tags: [pagination,keyset-pagination,indexes]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Pagination: production
@@ -76,6 +76,19 @@ ROLLBACK;
 - Validate decoded values and pass them as parameters.
 - Cap the page size on the server.
 - To know whether there is a next page, ask for `limit + 1`.
+
+## Keyset together with a filter
+
+An index on the sort key does not help the filter: the server walks it and discards other rows. 20 posts of one author out of 100:
+
+```text
+index (created_at DESC, id DESC):
+  Index Scan   Filter: (author = 7)   Rows Removed by Filter: 1974
+index (author, created_at DESC, id DESC):
+  Index Only Scan   Index Cond: (author = 7)
+```
+
+Equality filter columns go to the start of the index, followed by the sort key. Every frequently used set of filters needs its own index, so the API limits the set of filters.
 
 ## Common mistakes
 

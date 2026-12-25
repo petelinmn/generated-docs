@@ -8,8 +8,8 @@ slug: pagination
 part: 2
 tags: [pagination,keyset-pagination,indexes]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Пагинация: для production
@@ -76,6 +76,19 @@ ROLLBACK;
 - Проверяйте декодированные значения и передавайте их параметрами.
 - Ограничивайте размер страницы на сервере.
 - Для «есть ли следующая» запрашивайте `limit + 1`.
+
+## Keyset вместе с фильтром
+
+Индекс по сортировке не помогает фильтру: сервер идёт по нему и отбрасывает чужие строки. 20 записей одного автора из 100:
+
+```text
+индекс (created_at DESC, id DESC):
+  Index Scan   Filter: (author = 7)   Rows Removed by Filter: 1974
+индекс (author, created_at DESC, id DESC):
+  Index Only Scan   Index Cond: (author = 7)
+```
+
+Столбцы фильтра по равенству ставят в начало индекса, за ними — ключ сортировки. Каждый часто используемый набор фильтров требует своего индекса, поэтому набор фильтров в API ограничивают.
 
 ## Частые ошибки
 
