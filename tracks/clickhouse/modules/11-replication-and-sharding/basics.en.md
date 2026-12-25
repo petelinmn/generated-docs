@@ -9,7 +9,7 @@ part: 3
 tags: [clickhouse, replication, sharding, clickhouse-keeper, distributed-table, quorum]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 # Replication and sharding: basics
@@ -20,7 +20,17 @@ updated: 2026-12-08
 
 **Prerequisites:** [MergeTree](../03-mergetree-and-primary-key/basics.en.md), Docker · **Time:** ~1 h
 
-## Two axes of scaling
+## What this module is about
+
+One server from [module 01](../01-clickhouse-basics/basics.en.md) is limited by its disk and failure. The module explains how to make copies of data and spread data over servers. By the end of the module the reader can:
+
+- tell a replica from a shard and know why Keeper is needed;
+- create replicated tables with `ON CLUSTER`;
+- build a `Distributed` table over shards.
+
+## The model: two axes of scaling
+
+A **replica** is a full copy of the data on another server: it gives fault tolerance and spreads reads. A **shard** is a part of the data: it gives capacity and speed. The analogy is a library: copies of one book in two buildings (replicas) and different volumes in different buildings (shards). Replicas agree on changes through **Keeper**, a coordination service (ClickHouse Keeper, compatible with ZooKeeper): it keeps a shared operation log and every replica applies it itself. A **cluster** in the configuration is a named list of nodes; `ON CLUSTER` runs DDL on all nodes of the list and a `Distributed` table assembles a query from shards.
 
 ```mermaid
 flowchart LR
@@ -34,7 +44,9 @@ flowchart LR
   K -.- S2
 ```
 
-Replicas within a shard are identical: fault tolerance and read distribution. Data differs between shards: capacity and speed.
+## Preparation
+
+Docker and two ClickHouse 26.8 servers in a shared network are needed; the start commands and configuration files are in the section “The learning setup”. The `ON CLUSTER` queries in the examples run after `SET distributed_ddl_output_mode = 'none'`: the setting removes the per-node status table from the output. Stopping a server (`docker stop`) is safe only on a throwaway setup.
 
 ## The learning setup
 
@@ -192,6 +204,95 @@ The rows are spread by the remainder of `user_id`: even ones on the first shard,
 - Confusing the local table with `Distributed`: the former sees only its shard.
 - Using `MergeTree` instead of `ReplicatedMergeTree` and expecting copies.
 - Running a single Keeper in production.
+
+## A scenario: a replica failure and catching up
+
+On the two-node cluster `learn_replicas` a replicated table is created, the second replica is stopped, three more rows are inserted into the first one and then the second one is started and catches up. The queries run on the node shown in the prompt (`ch1>` or `ch2>`), the Docker commands in an ordinary terminal (`$`).
+
+```text
+ch1> CREATE DATABASE shop ON CLUSTER learn_replicas;
+
+ch1> CREATE TABLE shop.events ON CLUSTER learn_replicas (id UInt32, v String)
+     ENGINE = ReplicatedMergeTree ORDER BY id;
+
+ch1> INSERT INTO shop.events VALUES (1, 'a'), (2, 'b');
+
+ch2> SYSTEM SYNC REPLICA shop.events;
+ch2> SELECT hostName() AS node, count() AS rows FROM shop.events;
+   ┌─node──────┬─rows─┐
+1. │ learn-ch2 │    2 │
+   └───────────┴──────┘
+
+$ docker stop learn-chr2
+learn-chr2
+
+ch1> INSERT INTO shop.events VALUES (3, 'c'), (4, 'd'), (5, 'e');
+
+ch1> SELECT replica_name, total_replicas, active_replicas, queue_size, inserts_in_queue
+     FROM system.replicas WHERE database = 'shop' AND table = 'events';
+   ┌─replica_name─┬─total_replicas─┬─active_replicas─┬─queue_size─┬─inserts_in_queue─┐
+1. │ ch1          │              2 │               1 │          0 │                0 │
+   └──────────────┴────────────────┴─────────────────┴────────────┴──────────────────┘
+
+$ docker start learn-chr2
+learn-chr2
+
+ch2> SYSTEM SYNC REPLICA shop.events;
+ch2> SELECT hostName() AS node, count() AS rows FROM shop.events;
+   ┌─node──────┬─rows─┐
+1. │ learn-ch2 │    5 │
+   └───────────┴──────┘
+
+ch1> SELECT replica_name, total_replicas, active_replicas, queue_size
+     FROM system.replicas WHERE database = 'shop' AND table = 'events';
+   ┌─replica_name─┬─total_replicas─┬─active_replicas─┬─queue_size─┐
+1. │ ch1          │              2 │               2 │          0 │
+   └──────────────┴────────────────┴─────────────────┴────────────┘
+```
+
+### Walkthrough
+
+- The database and the table were created with one `ON CLUSTER` command on both nodes; the two rows inserted on `ch1` appeared on `ch2` after `SYSTEM SYNC REPLICA`.
+- While `learn-chr2` is stopped the insert on `ch1` succeeds: the table is available while at least one replica is alive. `system.replicas` shows `total_replicas = 2` but `active_replicas = 1`: the server knows that the second replica does not answer.
+- After `docker start` the second replica read the log from Keeper and downloaded the missing parts: `SYSTEM SYNC REPLICA` waited for it to finish and `ch2` has 5 rows. At the end `active_replicas = 2` and the queue is empty.
+- Replicas do not copy data from each other on a schedule: the shared operation log lies in Keeper and every replica applies it itself. So Keeper is a critical dependency of the cluster.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| surviving a server failure | replicas (`ReplicatedMergeTree`) | one server |
+| more data than fits on one server | shards and `Distributed` | vertical growth is not endless |
+| a learning setup | one Keeper inside a server | one Keeper in production |
+| cloud | a managed service | your own cluster without operating experience |
+| small data | one server and backups | a cluster because it is fashionable |
+
+Comparison with analogues: Replication in ClickHouse is asynchronous and multi-master: any replica accepts a write and the log in Keeper brings the others into line. In [PostgreSQL](../../../postgresql/overview.en.md) streaming replication has one primary for writes and read replicas. Data sharding in [MongoDB](../../../mongodb/overview.en.md) is built with `mongos` and a shard key; in ClickHouse it is a `Distributed` table and a distribution key. General notions of quorum and agreement are in the [distributed systems](../../../distributed-systems/overview.en.md) track.
+
+## Try it yourself
+
+1. What will `system.replicas` show if the second replica is stopped?
+2. How does a replica differ from a shard?
+3. What happens when the same block is inserted into a replicated table again?
+
+<details>
+<summary>Answers</summary>
+
+1. `total_replicas = 2`, `active_replicas = 1` (scenario).
+2. A replica is a copy of the same data, a shard is a part of the data (model).
+3. The block is dropped: replicated tables deduplicate blocks (section “A replicated table”).
+
+</details>
+
+## Summary
+
+- Replicas copy data for fault tolerance, shards split data for capacity.
+- Keeper holds the shared operation log of replicas and is a critical dependency.
+- `ON CLUSTER` runs DDL on all nodes of the cluster.
+- A `Distributed` table assembles the data of shards and spreads inserts by a key.
+- A returning replica catches up with the first one from the log.
+
+**Next:** how to operate a server: users, privileges, backups and monitoring is in [module 12](../12-operations-and-security/basics.en.md).
 
 ## Related materials
 
