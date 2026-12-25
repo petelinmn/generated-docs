@@ -8,8 +8,8 @@ slug: 02-scalability-and-load-balancing
 part: 1
 tags: [system-design, scaling, scale-out, load-balancing, consistent-hashing, yarp]
 versions: ".NET 11, C# 15; Yarp.ReverseProxy 2.3.0"
-status: verified
-updated: 2026-11-26
+status: draft
+updated: 2026-12-25
 ---
 
 # Scaling and load balancing: expert
@@ -323,6 +323,15 @@ The stabilization window (300 seconds by default) protects against oscillation.
 The resolver may be returning a single address (for example a service's virtual address) instead of the instance addresses.
 
 </details>
+
+## Code review checklist
+
+- [ ] An instance holds no state without which the next request cannot be served on another node.
+- [ ] Node selection does not rely on string `GetHashCode`: it differs between runs.
+- [ ] Liveness and readiness checks are separate; a shared dependency does not remove every node from balancing at once.
+- [ ] On shutdown a node stops taking new requests and waits for those in progress.
+- [ ] Retries happen at one level and are limited in number.
+- [ ] Long-lived connections do not cause skew after nodes are added.
 
 ## Related materials
 
