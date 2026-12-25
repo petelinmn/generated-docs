@@ -9,7 +9,7 @@ part: 3
 tags: [turing-machine, tape, transition-table, decidable-language, recognizable-language, computability]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Turing machines and computability: basics
@@ -20,7 +20,28 @@ updated: 2026-12-09
 
 **Prerequisites:** [06 · Finite automata](../06-finite-automata/overview.en.md), [07 · Context-free languages](../07-context-free-languages/overview.en.md) · **Time:** ~3 h
 
-All examples were run on Python 3.15 (3.12+ works).
+## What this module is about
+
+[Module 06](../06-finite-automata/basics.en.md) and [module 07](../07-context-free-languages/basics.en.md) showed two limits: an automaton without memory cannot count, a pushdown automaton cannot compare three counters. Here the Turing machine is introduced — a model of computation without artificial memory limits. By the end of the module the reader can:
+
+- describe the structure of a Turing machine and write its transition table;
+- run a machine in a simulator and count steps;
+- distinguish decidable and semi-decidable languages;
+- explain the Church–Turing thesis and why “will a program halt” cannot be learned in general.
+
+## The model: an infinite tape and a head
+
+A **Turing machine** (TM) is the simplest model of any computation: a **tape** of infinite length made of cells with symbols, a **head** that at any moment looks at one cell, and a finite **transition table**: “in state `q`, seeing symbol `s`, write `w`, move left or right and go to state `q'`”. The analogy is a person with a pencil, an eraser and an infinite notebook following an instruction of a few steps: they remember nothing but the step number, and the notebook serves as memory. A machine **halts** when it reaches the accepting state and may never halt. A language is **decidable** if there is a machine that always halts with the correct answer; it is **semi-decidable** if a machine is guaranteed to halt only on strings of the language. The Church–Turing thesis states that any computation that can be carried out by an algorithm can be carried out by such a machine.
+
+```mermaid
+flowchart LR
+  T["tape: ... _ a a b b c c _ ..."] --- H["head<br/>state q"]
+  H --> R["transition table<br/>(q, symbol) → (q', write, L/R)"]
+```
+
+## Preparation
+
+Python 3.12 or newer is needed; the example runs with `python app.py` and needs no libraries.
 
 ## Why this matters
 
@@ -101,6 +122,115 @@ Every decidable language is semi-decidable. The converse is false: such language
 - ❌ Assuming every TM halts → ✅ looping forever is exactly the main difficulty.
 - ❌ Confusing decidability and semi-decidability → ✅ the first requires halting on all inputs.
 - ❌ Considering the Church–Turing thesis a proved theorem → ✅ it is a statement about the match between a formal model and intuition.
+
+## A scenario: a Turing machine for aⁿbⁿcⁿ and an endless run
+
+The simulator `run_tm` takes a transition table and a tape and returns `accept`, `reject` or `unknown` with the number of steps; a missing rule means rejection. The machine for the language `aⁿbⁿcⁿ` (n ≥ 1) works in rounds: it marks one `a` with `X`, one `b` with `Y`, one `c` with `Z` and returns to the start; when the `a`s are used up it checks that only `Y` and `Z` remain. Then the growth of the number of steps is measured, a machine that never halts is run, and the same simulator executes another table — incrementing a binary number.
+
+`app.py`:
+
+```python
+def run_tm(delta, tape, start="q0", accept="accept", blank="_", max_steps=100_000):
+    """Return ('accept' | 'reject' | 'unknown', steps). A missing rule means reject."""
+    cells, head, state, steps = dict(enumerate(tape)), 0, start, 0
+    while state != accept:
+        if steps >= max_steps:
+            return "unknown", steps            # the simulator cannot decide halting
+        rule = delta.get((state, cells.get(head, blank)))
+        if rule is None:
+            return "reject", steps
+        state, write, move = rule
+        cells[head] = write
+        head += 1 if move == "R" else -1
+        steps += 1
+    return "accept", steps
+
+# a^n b^n c^n: mark one a (X), one b (Y), one c (Z) per round, then check that nothing is left
+anbncn = {
+    ("q0", "a"): ("q1", "X", "R"), ("q0", "Y"): ("q4", "Y", "R"),
+    ("q1", "a"): ("q1", "a", "R"), ("q1", "Y"): ("q1", "Y", "R"), ("q1", "b"): ("q2", "Y", "R"),
+    ("q2", "b"): ("q2", "b", "R"), ("q2", "Z"): ("q2", "Z", "R"), ("q2", "c"): ("q3", "Z", "L"),
+    ("q3", "a"): ("q3", "a", "L"), ("q3", "b"): ("q3", "b", "L"), ("q3", "Y"): ("q3", "Y", "L"),
+    ("q3", "Z"): ("q3", "Z", "L"), ("q3", "X"): ("q0", "X", "R"),
+    ("q4", "Y"): ("q4", "Y", "R"), ("q4", "Z"): ("q4", "Z", "R"), ("q4", "_"): ("accept", "_", "R"),
+}
+for word in ("", "abc", "aabbcc", "aabbc", "abcabc", "acb"):
+    print(f"{word!r:10}", run_tm(anbncn, word))
+
+# The steps grow roughly with n squared: every round walks across the whole tape
+for n in (5, 10, 20, 40):
+    print(n, run_tm(anbncn, "a" * n + "b" * n + "c" * n)[1])
+
+# A machine that moves right forever: only the step limit stops the simulator
+runaway = {("q0", "_"): ("q0", "_", "R")}
+print("runaway:", run_tm(runaway, "", max_steps=1000))
+
+# A machine is just a table: the same simulator runs any table, which is what a universal machine does
+increment = {
+    ("q0", "0"): ("q0", "0", "R"), ("q0", "1"): ("q0", "1", "R"), ("q0", "_"): ("q1", "_", "L"),
+    ("q1", "1"): ("q1", "0", "L"), ("q1", "0"): ("accept", "1", "R"), ("q1", "_"): ("accept", "1", "R"),
+}
+print("increment 1011:", run_tm(increment, "1011"))
+```
+
+```text
+''         ('reject', 0)
+'abc'      ('accept', 8)
+'aabbcc'   ('accept', 23)
+'aabbc'    ('reject', 13)
+'abcabc'   ('reject', 7)
+'acb'      ('reject', 1)
+5 116
+10 431
+20 1661
+40 6521
+runaway: ('unknown', 1000)
+increment 1011: ('accept', 8)
+```
+
+### Walkthrough
+
+- `aabbcc` is accepted in 23 steps, `abc` in 8; `aabbc` (the last `c` is missing), `abcabc` (the order of letters is broken) and `acb` are rejected. The empty string is rejected: state `q0` has no rule for a blank cell, so the language is `aⁿbⁿcⁿ` with `n ≥ 1`. A language recognised by neither a finite automaton nor a pushdown automaton is recognised by a simple table of 16 rules: the tape serves as unbounded memory and the marks `X`, `Y`, `Z` replace counters.
+- The number of steps for `n = 5, 10, 20, 40` is 116, 431, 1661, 6521: when `n` doubles it grows about fourfold. Each round walks across the tape and back, there are `n` rounds, so the steps are of order `n²` (about `4n²`; for `n = 80` it is 25841). Running time depends on the input length: the [complexity theory](../09-complexity-classes/overview.en.md) is built on this.
+- The machine `runaway` moves right on any cell and never halts; the simulator returns `unknown` after 1000 steps. It cannot answer “will loop” — only “did not make it”: there is no general way to learn from the table whether a machine halts (the halting problem).
+- The same `run_tm` executes another table and gives `increment 1011: ('accept', 8)`, that is 1100: the simulator is a program that takes a “program” as data. This is the idea of the universal Turing machine, the prototype of a stored-program computer.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| determine what is computable at all | the TM model, the Church–Turing thesis | primitive models with limited memory |
+| prove that a task is undecidable | a reduction to the halting problem | trying tests |
+| estimate computation time in general | the number of TM steps → complexity classes | measuring on a specific machine |
+| actually running programs | an ordinary computer and a programming language | writing transition tables by hand |
+| format or lexeme validation | a finite automaton | a TM: excessive |
+
+Comparison with analogues: The Turing machine is a model for proofs, not for practice: it computes the same as any programming language ([Python](../../../python/overview.en.md), [Rust](../../../rust/overview.en.md)) but is deliberately slower. Equivalent models are the lambda calculus, recursive functions and the register machine; all of them compute one and the same class of functions. Compared with a [finite automaton](../06-finite-automata/overview.en.md) and a [pushdown one](../07-context-free-languages/overview.en.md): the TM adds unbounded memory with arbitrary access along the tape and the possibility of never halting. A stored-program computer ([architecture](../../../computer-architecture/modules/03-cpu-and-instructions/overview.en.md)) is an implementation of the idea of the universal machine; the only difference is the limited memory. The consequences of undecidability for practice are in the [advanced level](advanced.en.md) and [module 09](../09-complexity-classes/overview.en.md).
+
+## Try it yourself
+
+1. Add the rule `("q0", "_"): ("accept", "_", "R")` to `anbncn`. What language does the machine recognise now and how many steps on the empty string?
+2. Run the machine on `n = 80` and compare with `4n²`. What does the ratio show?
+3. Set `max_steps=10` for `runaway`. What does the simulator return?
+
+<details>
+<summary>Answers</summary>
+
+1. The machine accepts `aⁿbⁿcⁿ` for `n ≥ 0`, including the empty string; on it the machine makes 1 step and accepts. One rule is enough: the language changed while the structure of the machine stayed.
+2. The result is 25841 steps against `4n² = 25600`: the number of steps is close to `4n²`, that is it grows quadratically. Quadratic growth is a property of this machine and this algorithm of “one mark per round”.
+3. The simulator returns `('unknown', 10)`: the step limit is exhausted. The simulator cannot answer “will not halt”; it only knows that in 10 steps the machine did not finish.
+
+</details>
+
+## Summary
+
+- A Turing machine consists of an infinite tape, a head, a finite set of states and a transition table.
+- The tape serves as unbounded memory: a TM recognises `aⁿbⁿcⁿ`, out of reach for a finite and a pushdown automaton.
+- The number of steps depends on the input length; the complexity theory is built on this.
+- A language is decidable if a machine always halts with the correct answer and semi-decidable if it halts only on accepted strings.
+- The Church–Turing thesis links “algorithm” with the TM; in general it cannot be learned whether a machine halts.
+
+**Next:** how to measure the cost of computation and which tasks count as “easy” and “hard” is in [module 09](../09-complexity-classes/basics.en.md).
 
 ## Related materials
 
