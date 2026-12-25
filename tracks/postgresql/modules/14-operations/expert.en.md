@@ -8,8 +8,8 @@ slug: 14-operations
 part: 3
 tags: [operations,configuration,monitoring,vacuum,extensions]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Operations: expert
@@ -202,6 +202,14 @@ Long transactions or slots hold the horizon; thresholds are too high; updates ou
 The timeout, WAL volume, the `CHECKPOINT` command, some maintenance operations.
 
 </details>
+
+## Code review checklist
+
+- For a changed parameter it is stated whether a restart is needed, and the applied value is checked.
+- `statement_timeout`, `lock_timeout` and `idle_in_transaction_session_timeout` are set for application roles.
+- The connections of all instances, pool included, fit into `max_connections`.
+- Autovacuum is not disabled, large frequently changed tables have their own thresholds.
+- There are alerts on long transactions, dead rows, inactive slots and free space.
 
 ## Cheat sheet
 

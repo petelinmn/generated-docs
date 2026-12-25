@@ -8,8 +8,8 @@ slug: 14-operations
 part: 3
 tags: [operations,configuration,monitoring,vacuum,extensions]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Эксплуатация: экспертная теория
@@ -202,6 +202,14 @@ SELECT pg_reload_conf();
 Таймаут, объём WAL, команда `CHECKPOINT`, некоторые служебные операции.
 
 </details>
+
+## Чек-лист code review
+
+- Для изменённого параметра указано, нужен ли перезапуск, и проверено, что значение применилось.
+- Заданы `statement_timeout`, `lock_timeout` и `idle_in_transaction_session_timeout` для ролей приложения.
+- Число соединений всех экземпляров с учётом пула укладывается в `max_connections`.
+- Autovacuum не отключён, для крупных таблиц с частыми изменениями заданы свои пороги.
+- Есть оповещения о долгих транзакциях, мёртвых строках, неактивных слотах и свободном месте.
 
 ## Шпаргалка
 
