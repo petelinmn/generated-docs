@@ -8,8 +8,8 @@ slug: 13-security
 part: 3
 tags: [security,roles,privileges,row-level-security,tls,sql-injection]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Безопасность: экспертная теория
@@ -254,6 +254,14 @@ DETAIL:  privileges for schema shop
 Да: ошибка дубликата сообщает, что скрытая строка существует.
 
 </details>
+
+## Чек-лист code review
+
+- Приложение не подключается суперпользователем или владельцем таблиц.
+- Значения передаются параметрами, идентификаторы в динамическом SQL — через `%I`.
+- Политики RLS проверены под обычной ролью, включая представления и `SECURITY DEFINER`.
+- Новым объектам права выданы явно, у `PUBLIC` нет лишнего.
+- В `pg_hba.conf` нет `trust` для сетевых подключений, пароли — `scram-sha-256`, соединения идут по TLS.
 
 ## Шпаргалка
 

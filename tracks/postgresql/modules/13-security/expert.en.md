@@ -8,8 +8,8 @@ slug: 13-security
 part: 3
 tags: [security,roles,privileges,row-level-security,tls,sql-injection]
 versions: "PostgreSQL 17+"
-status: verified
-updated: 2026-11-30
+status: draft
+updated: 2026-12-25
 ---
 
 # Security: expert
@@ -254,6 +254,14 @@ Yes, if its owner bypasses policies and `security_invoker` is not set.
 Yes: a duplicate error shows that a hidden row exists.
 
 </details>
+
+## Code review checklist
+
+- The application does not connect as a superuser or the table owner.
+- Values are passed as parameters, identifiers in dynamic SQL through `%I`.
+- RLS policies are tested under an ordinary role, including views and `SECURITY DEFINER`.
+- Privileges on new objects are granted explicitly, `PUBLIC` has nothing extra.
+- `pg_hba.conf` has no `trust` for network connections, passwords are `scram-sha-256`, connections use TLS.
 
 ## Cheat sheet
 
