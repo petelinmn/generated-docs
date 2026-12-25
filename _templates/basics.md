@@ -22,7 +22,7 @@ updated: YYYY-MM-DD
 **Prerequisites:** … · **Time:** ~N h <!-- ru: **Пререквизиты:** … · **Время:** ~N ч -->
 
 <!-- Level 1: a textbook chapter for someone who sees the technology for the first time
-     (CLAUDE.md §4, "Трек читается как учебник"). 1500–3000 words.
+     (CLAUDE.md §4, "Трек читается как учебник"). 1500–3000 words as a guide, not a quota: no padding.
      Problem → analogy and diagram → complete runnable example → walk through the output.
      Every new term is explained at first use in the track; terms from earlier modules are linked.
      Use the track's running example domain (named in the track overview).

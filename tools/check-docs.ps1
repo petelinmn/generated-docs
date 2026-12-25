@@ -145,7 +145,7 @@ foreach ($f in $files) {
     # A textbook chapter, not a summary (CLAUDE.md §4): a short basics is reported, but does not fail the check.
     if ($rel -match '^tracks[\\/].+[\\/]basics\.ru\.md$') {
         $words = ($doc.Prose -join ' ' -split '\s+' | Where-Object { $_ -match '\w' }).Count
-        if ($words -lt 1200) { $warnings.Add("$rel : basics has $words words of prose (textbook chapter: 1500-3000)") }
+        if ($words -lt 1200) { $warnings.Add("$rel : basics has $words words of prose (guide: 1500-3000; check it is not just notes, do not pad)") }
     }
     if ($openDetails -gt 0) { $problems.Add("$rel : $openDetails <details> not closed") }
     if ($strayClose) { $problems.Add("$rel : </details> without an opening <details>") }
