@@ -9,7 +9,7 @@ part: 1
 tags: [combinatorics, permutations, combinations, binomial, probability, conditional-probability, expectation]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Combinatorics and probability: basics
@@ -20,7 +20,29 @@ updated: 2026-12-09
 
 **Prerequisites:** [02 · Sets, relations, functions](../02-sets-relations-functions/overview.en.md) · **Time:** ~3 h
 
-All examples were run on Python 3.15 (3.12+ will do). Fractions use `fractions.Fraction` so that the result is exact.
+## What this module is about
+
+In [module 02](../02-sets-relations-functions/basics.en.md) sets and functions described the structure of data. Here the task is different: to count how many variants a task has and to estimate how often an event happens. By the end of the module the reader can:
+
+- count variants with the sum and product rules, permutations, arrangements and combinations;
+- compute the probability of events and conditional probability;
+- find the expected value and use it to estimate the number of attempts;
+- estimate the size of a brute-force search and the probability of a collision.
+
+## The model: counting variants as an answer to “how many” and “how often”
+
+**Combinatorics** answers the question “how many variants exist”, **probability** — “how often will it happen”. The link is simple: if all **outcomes** are equally likely, the probability of an event is the share of favourable outcomes `P(A) = |A| / |S|`, and every probability task reduces to counting. The analogy is dice and a deck of cards: to know the chances, the combinations must be counted. The main rules: sum (a choice among non-overlapping groups), product (independent steps multiply), arrangements (order matters), combinations (order does not matter). The **expected value** is the average weighted by probabilities; the **conditional probability** `P(A|B)` is the probability of `A` given that `B` has already happened.
+
+```mermaid
+flowchart LR
+  C["counting variants<br/>sum, product,<br/>permutations, combinations"] --> P["probability<br/>share of favourable"]
+  P --> U["conditional probability<br/>and independence"]
+  P --> E["expected value<br/>average over probabilities"]
+```
+
+## Preparation
+
+Python 3.12 or newer is needed; the example runs with `python app.py` and needs no libraries. `fractions.Fraction` is used for exact fractions and logarithms from `math` for large `n`.
 
 ## Why this matters
 
@@ -142,6 +164,105 @@ One die gives `7/2` on average, the sum of two gives `7`: the expectation of a s
 - ❌ Adding probabilities of overlapping events → ✅ subtract the intersection.
 - ❌ Treating "mutually exclusive" and "independent" as the same → ✅ mutually exclusive events with non-zero probability are dependent.
 - ❌ Computing probabilities in `float` where precision is needed → ✅ `Fraction`.
+
+## A scenario: brute-force size, hash collisions and rare events
+
+Four practical questions answered by combinatorics and probability. How many passwords must be tried with an alphabet of 62 symbols at 10⁹ guesses per second? What is the probability that among `n` keys two have the same hash (the birthday paradox)? How many attempts are needed on average until the first success? How far can an alarm be trusted for a rare event? The product in the collision probability is computed through logarithms so that large `n` does not slow the calculation.
+
+`app.py`:
+
+```python
+import math
+from fractions import Fraction
+
+# 1. Size of a brute-force search
+alphabet = 62                      # a-z, A-Z, 0-9
+for length in (6, 8, 10):
+    space = alphabet ** length
+    seconds = space / 10**9        # 10^9 guesses per second
+    print(f"length {length:2}: {space:.3e} passwords, {seconds:,.0f} s = {seconds / 86400:,.1f} days")
+
+# 2. Birthday paradox: probability of at least one hash collision
+def collision_probability(n, buckets):
+    """1 - prod((buckets - i) / buckets); logs keep large n fast and accurate."""
+    log_no_collision = sum(math.log1p(-i / buckets) for i in range(n))
+    return -math.expm1(log_no_collision)
+
+for n in (10, 23, 57):
+    print(f"{n:2} people, 365 days: {collision_probability(n, 365):.3f}")
+print("1000 keys in 2**32 buckets:", f"{collision_probability(1000, 2**32):.6f}")
+print("77000 keys in 2**32 buckets:", f"{collision_probability(77000, 2**32):.3f}")
+
+# 3. Expected number of attempts until the first success is 1/p
+p = Fraction(1, 6)
+expected = sum(k * (1 - p) ** (k - 1) * p for k in range(1, 400))
+print("expected rolls until a six:", round(float(expected), 6), "= 1/p =", 1 / p)
+
+# 4. Conditional probability: a rare event and a good test
+prevalence = Fraction(1, 1000)       # P(bug)
+sensitivity = Fraction(99, 100)      # P(alarm | bug)
+false_alarm = Fraction(5, 100)       # P(alarm | no bug)
+p_alarm = sensitivity * prevalence + false_alarm * (1 - prevalence)
+p_bug_given_alarm = sensitivity * prevalence / p_alarm
+print("P(bug | alarm) =", f"{float(p_bug_given_alarm):.4f}")
+```
+
+```text
+length  6: 5.680e+10 passwords, 57 s = 0.0 days
+length  8: 2.183e+14 passwords, 218,340 s = 2.5 days
+length 10: 8.393e+17 passwords, 839,299,366 s = 9,714.1 days
+10 people, 365 days: 0.117
+23 people, 365 days: 0.507
+57 people, 365 days: 0.990
+1000 keys in 2**32 buckets: 0.000116
+77000 keys in 2**32 buckets: 0.499
+expected rolls until a six: 6.0 = 1/p = 6
+P(bug | alarm) = 0.0194
+```
+
+### Walkthrough
+
+- The number of passwords `62ˡ` grows as a power of the length: 6 symbols — 5.68·10¹⁰ (57 seconds at 10⁹ guesses per second), 8 symbols — 2.18·10¹⁴ (about 2.5 days), 10 symbols — 8.39·10¹⁷ (about 9700 days, around 27 years). Each extra symbol multiplies the work by 62: the product rule.
+- The birthday paradox: with 23 people the probability of a shared birthday is already 0.507, with 57 it is 0.990. With 2³² hash buckets (4.3 billion), 1000 keys give a collision with probability 0.000116, but with 77000 keys the probability is about 0.5. The threshold is of order √N, not N: so short hashes and random identifiers collide much earlier than it seems.
+- The expected number of rolls until the first six is 6 = 1/p: the expected number of attempts until success equals the inverse of the success probability (the geometric distribution).
+- A test with 99 % sensitivity and 5 % false alarms at a bug rate of 1 in 1000 gives `P(bug | alarm) = 0.0194`: only about 2 % of alarms are real, because the bug is rare and false alarms among the 999 healthy cases outnumber the real ones. This is Bayes' formula; it is forgotten when tuning alerts and medical tests.
+
+## When to use what
+
+| Task | Suits | Does not suit, better |
+|---|---|---|
+| estimating the size of a search (passwords, states) | the product rule, powers | a run “let's see how long it takes” |
+| probability of hash or identifier collisions | the birthday paradox, √N | the linear estimate `n / N` |
+| average number of attempts, average cost | the expected value | the worst case where average load matters |
+| assessing the reliability of a test or an alert | Bayes' formula | equating “99 % accuracy” with “99 % of alarms are real” |
+| outcomes are not equally likely | weighted probabilities, distributions | dividing by the number of outcomes |
+
+Comparison with analogues: Estimating the size of a search is the basis of [complexity analysis](../../../algorithms/modules/01-complexity-analysis/overview.en.md) and [cryptography](../../../cryptography/overview.en.md): the strength of a password or key is the size of the search space. Probabilistic structures (the Bloom filter, hash tables) count the probability of collisions, and [probability in networks and distributed systems](../../../distributed-systems/overview.en.md) determines failure rates. Formulas give an exact closed-form answer, while [tests with random inputs](../../../testing/overview.en.md) and Monte Carlo simulation give an approximate one when a formula is hard to derive. The expected value underlies estimates of average time ([hash tables](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.en.md), quicksort).
+
+## Try it yourself
+
+1. Change the alphabet in the scenario to 36 symbols (lowercase letters and digits) and the length to 8. How many seconds of search?
+2. Find the number of keys at which the collision probability in 2¹⁶ buckets first reaches 0.5.
+3. Put the bug rate 1 in 10 instead of 1 in 1000. How does `P(bug | alarm)` change?
+
+<details>
+<summary>Answers</summary>
+
+1. 36⁸ = 2.82·10¹², that is about 2821 seconds (around 47 minutes): a smaller alphabet shortens the search thousands of times compared with 62⁸. Length matters more than alphabet size: each extra symbol multiplies by the alphabet size.
+2. About √(2·ln 2 · 65536) ≈ 301 keys: at 302 the probability is 0.5007, at 301 it is 0.4984. By order of magnitude the threshold is √N, not N/2 = 32768.
+3. The probability rises to 0.6875: the more frequent the event, the bigger the share of real alarms. The credibility of a signal depends not only on the accuracy of the test but also on how often the sought event occurs.
+
+</details>
+
+## Summary
+
+- The number of variants is counted with the sum and product rules; order matters — arrangements, does not matter — combinations.
+- With equally likely outcomes the probability is the share of favourable outcomes; `Fraction` is used for exact answers.
+- Conditional probability and Bayes' formula explain why an alarm for a rare event is more often false.
+- The expected value is a weighted average; the number of attempts until success with probability `p` is `1/p`.
+- The search space grows as a power, collisions appear at about `√N` elements.
+
+**Next:** how to model relations between objects and find paths is in [module 04](../04-graph-theory/basics.en.md).
 
 ## Related materials
 
