@@ -9,7 +9,7 @@ part: 3
 tags: [orleans, actor-model, virtual-actors, distributed-systems, concurrency]
 versions: "Orleans 10.4.2, .NET 11"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-25
 ---
 
 # Orleans: экспертная теория
@@ -238,6 +238,15 @@ on the grain scheduler: after await True, after ConfigureAwait(false) False
 
 </details>
 
+
+## Чек-лист code review
+
+- [ ] Внутри grain нет блокирующих вызовов (`.Result`, `.Wait()`, `Thread.Sleep`).
+- [ ] Нет циклов вызовов между grain'ами, ведущих к взаимной блокировке.
+- [ ] Состояние записывается явно, а ошибка записи обрабатывается.
+- [ ] Для действий, которые должны пережить деактивацию, используется напоминание, а не таймер.
+- [ ] Повтор вызова после таймаута безопасен.
+- [ ] Нет одного grain'а, через который проходит вся нагрузка.
 
 ## Связанные материалы
 

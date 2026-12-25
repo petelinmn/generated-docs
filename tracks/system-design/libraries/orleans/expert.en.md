@@ -9,7 +9,7 @@ part: 3
 tags: [orleans, actor-model, virtual-actors, distributed-systems, concurrency]
 versions: "Orleans 10.4.2, .NET 11"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-25
 ---
 
 # Orleans: expert
@@ -238,6 +238,15 @@ It blocks a silo thread.
 
 </details>
 
+
+## Code review checklist
+
+- [ ] A grain makes no blocking calls (`.Result`, `.Wait()`, `Thread.Sleep`).
+- [ ] There are no call cycles between grains that lead to deadlock.
+- [ ] State is written explicitly and a write failure is handled.
+- [ ] Actions that must survive deactivation use a reminder, not a timer.
+- [ ] Repeating a call after a timeout is safe.
+- [ ] No single grain carries the whole load.
 
 ## Related materials
 
