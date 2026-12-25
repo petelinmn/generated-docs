@@ -9,7 +9,7 @@ part: 2
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Тестирование микросервисов: продвинутая теория
@@ -47,6 +47,47 @@ updated: 2026-12-23
 ## Тестирование в промышленной среде
 
 Предпродажные тесты не покрывают всё. Дополняют: **синтетические проверки** (периодические сценарии на живой системе), **канареечный выпуск** (новая версия на малой доле трафика, [12 · Развёртывание и релизы](../12-deployment/overview.ru.md)), **выключатели функций** и мониторинг ([09 · Наблюдаемость](../09-observability/overview.ru.md)). Цель — быстро заметить и откатить.
+
+## Контракт от потребителя на модели
+
+Каждый потребитель записывает только то, что читает, а поставщик проверяет свой ответ по всем таким записям в своём конвейере.
+
+```python
+# Consumer-driven contract: each consumer states only the fields it reads.
+contracts = {
+    "billing": {"id": str, "total": int},
+    "shipping": {"id": str, "address": str},
+}
+
+def check(response):
+    problems = []
+    for consumer, fields in contracts.items():
+        for name, kind in fields.items():
+            if name not in response:
+                problems.append(f"{consumer}: missing {name}")
+            elif not isinstance(response[name], kind):
+                problems.append(f"{consumer}: {name} is {type(response[name]).__name__}")
+    return problems
+
+current = {"id": "o-1", "total": 500, "address": "Main st. 1"}
+print("current        :", check(current))
+print("new field      :", check({**current, "note": "gift"}))
+print("total as string:", check({**current, "total": "5.00"}))
+print("address renamed:", check({"id": "o-1", "total": 500, "shipTo": "Main st. 1"}))
+```
+
+Вывод:
+
+```text
+current        : []
+new field      : []
+total as string: ['billing: total is str']
+address renamed: ['shipping: missing address']
+```
+
+Новое поле никого не ломает, а смена типа и переименование указывают, чей именно ожидаемый формат нарушен. Поле, которого нет ни в одном контракте, можно менять свободно — но только если контракты записали все потребители.
+
+Модель проверяет наличие и тип. Смысл она не видит: если `total` начнут присылать в копейках вместо рублей, проверка пройдёт. Настоящие инструменты (например, Pact) дополнительно записывают примеры запросов и состояния поставщика и хранят, какая версия с какой проверена.
 
 ## Когда использовать
 
