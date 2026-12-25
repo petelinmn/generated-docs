@@ -9,7 +9,7 @@ part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
 versions: "Python 3.13"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Устойчивость: продвинутая теория
@@ -48,6 +48,57 @@ updated: 2026-12-23
 ## Хеджированные запросы
 
 Для снижения хвостовой задержки читающие запросы отправляют второй экземпляр, если первый не ответил за p95, и берут первый ответ. Это тоже повтор, поэтому допустимо только для идемпотентных запросов и ограничено бюджетом.
+
+## Усиление повторов и бюджет в цифрах
+
+Три попытки на каждом уровне цепочки выглядят безобидно, пока зависимость в самом низу работает. Модель считает вызовы при полном отказе и сравнивает с бюджетом, при котором повторов не больше 10 % от числа запросов.
+
+```python
+# Retries multiply through layers; a retry budget caps the extra load.
+def calls_at_bottom(layers, attempts):
+    if layers == 0:
+        return 1
+    return sum(calls_at_bottom(layers - 1, attempts) for _ in range(attempts))
+
+for layers in (1, 2, 3):
+    print(f"layers={layers}: one request -> {calls_at_bottom(layers, 3)} calls when all fail")
+
+class RetryBudget:
+    def __init__(self, ratio):
+        self.ratio, self.requests, self.retries = ratio, 0, 0
+
+    def request(self):
+        self.requests += 1
+
+    def try_retry(self):
+        if self.retries + 1 > self.requests * self.ratio:
+            return False
+        self.retries += 1
+        return True
+
+budget, calls = RetryBudget(0.1), 0
+for _ in range(1000):                       # the dependency is down
+    budget.request()
+    calls += 1
+    for _ in range(2):
+        if not budget.try_retry():
+            break
+        calls += 1
+print(f"with a 10% budget: 1000 requests -> {calls} calls instead of 3000")
+```
+
+Вывод:
+
+```text
+layers=1: one request -> 3 calls when all fail
+layers=2: one request -> 9 calls when all fail
+layers=3: one request -> 27 calls when all fail
+with a 10% budget: 1000 requests -> 1100 calls instead of 3000
+```
+
+Нагрузка растёт как произведение: 3 × 3 × 3 = 27 вызовов на один запрос пользователя, причём в момент, когда зависимости хуже всего. Бюджет ограничивает добавку долей от обычного трафика: 1100 вызовов вместо 3000 на одном уровне. Одиночные сбои при этом по-прежнему повторяются, потому что бюджет на них не расходуется целиком.
+
+Настоящие реализации считают бюджет в скользящем окне и добавляют небольшой минимум повторов, чтобы сервис с редкими запросами не остался совсем без них.
 
 ## Когда использовать
 
