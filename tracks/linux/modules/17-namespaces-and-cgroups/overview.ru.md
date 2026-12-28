@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [namespaces, cgroups, containers, isolation]
 versions: "Ubuntu 26.04, util-linux, cgroup v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Namespaces и cgroups
@@ -53,6 +53,7 @@ $ unshare --pid --fork --mount-proc ps -o pid,comm
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | что изолируют namespaces и ограничивают cgroups |
 | [2. Продвинутая теория](advanced.ru.md) | unshare, nsenter, лимиты cgroup v2, user namespaces |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

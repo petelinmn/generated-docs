@@ -9,7 +9,7 @@ part: 2
 tags: [linux,bash,shell-scripting,set-e,pipefail,trap,shellcheck,getopts,quoting]
 versions: "Ubuntu 26.04 LTS, GNU bash 5.3.9, ShellCheck 0.11.0"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Bash scripting: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [shell basics](../03-shell-basics/basics.en.md). The output was obtained in a `ubuntu:26.04` container: GNU bash 5.3.9, ShellCheck 0.11.0 (`apt-get install -y shellcheck`). Scripts were run as `bash name.sh` in the `/lab` directory.
 

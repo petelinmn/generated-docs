@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,networking,ip,ss,dns,curl,nftables,firewall,routing]
 versions: "Ubuntu 26.04 LTS, iproute2 6.19, curl 8.18, nftables 1.1.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Networking
@@ -57,6 +57,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | addresses, routes, DNS, `ping`, `curl` |
 | [2. Advanced theory](advanced.en.md) | `ss`, ports, nftables, routing |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

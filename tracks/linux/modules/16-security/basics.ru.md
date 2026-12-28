@@ -9,7 +9,7 @@ part: 3
 tags: [security, hardening, sudo, apparmor, selinux, fail2ban]
 versions: "Ubuntu 26.04, sudo, fail2ban"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Безопасность: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Команды выполнялись от root в одноразовом контейнере Ubuntu 26.04. Не меняйте настройки входа на удалённом сервере, не держа открытой вторую сессию.
 

@@ -9,7 +9,7 @@ part: 3
 tags: [cron, systemd-timers, at, scheduling]
 versions: "Ubuntu 26.04, systemd"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Scheduling tasks: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 The output was obtained in an Ubuntu 26.04 container with systemd running. Run such examples in a disposable environment.
 

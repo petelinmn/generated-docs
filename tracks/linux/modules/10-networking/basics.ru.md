@@ -9,7 +9,7 @@ part: 2
 tags: [linux,networking,ip,ss,dns,curl,nftables,firewall,routing]
 versions: "Ubuntu 26.04 LTS, iproute2 6.19, curl 8.18, nftables 1.1.6"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Сеть: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [основы shell](../03-shell-basics/basics.ru.md). Вывод получен в контейнере `ubuntu:26.04` (iproute2 6.19, iputils 20250605, curl 8.18, BIND `dig` 9.20, nftables 1.1.6, netcat-openbsd), запущенном с `--cap-add NET_ADMIN`. Адреса шлюза и контейнера в выводе заменены на `GW` и `IP` там, где они зависят от машины.
 

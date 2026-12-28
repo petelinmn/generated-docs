@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Диски и файловые системы
@@ -58,6 +58,7 @@ $ df -h /mnt/data | tail -1 | awk '{print $2, $3, $4, $5, $6}'
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | `df`, `du`, разделы, `mkfs`, `mount` |
 | [2. Продвинутая теория](advanced.ru.md) | `fstab`, проверка ext4, tmpfs, LVM |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

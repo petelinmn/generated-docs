@@ -9,7 +9,7 @@ part: 2
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Диски и файловые системы: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [файловую систему](../02-filesystem/basics.ru.md). Вывод получен в одноразовом контейнере Ubuntu 26.04 (e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31). «Диски» — обычные файлы, подключённые как loop-устройства:
 

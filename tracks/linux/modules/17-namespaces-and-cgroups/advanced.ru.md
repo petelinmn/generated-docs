@@ -9,7 +9,7 @@ part: 3
 tags: [namespaces, cgroups, containers, isolation]
 versions: "Ubuntu 26.04, util-linux, cgroup v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Namespaces и cgroups: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-07
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md).
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,networking,ip,ss,dns,curl,nftables,firewall,routing]
 versions: "Ubuntu 26.04 LTS, iproute2 6.19, curl 8.18, nftables 1.1.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Сеть
@@ -57,6 +57,7 @@ eth0@if443       UP             172.17.0.2/16
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | адреса, маршруты, DNS, `ping`, `curl` |
 | [2. Продвинутая теория](advanced.ru.md) | `ss`, порты, nftables, маршрутизация |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

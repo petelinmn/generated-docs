@@ -9,7 +9,7 @@ part: 3
 tags: [namespaces, cgroups, containers, isolation]
 versions: "Ubuntu 26.04, util-linux, cgroup v2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Namespaces and cgroups: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 The examples were run in a privileged disposable Ubuntu 26.04 container: `unshare` and writing to cgroups need root. Do not repeat the cgroup experiments on a working machine.
 

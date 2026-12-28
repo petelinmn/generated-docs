@@ -9,7 +9,7 @@ part: 1
 tags: [linux,text-processing,grep,sed,awk,jq,pipes,xargs]
 versions: "Ubuntu 26.04 LTS, GNU grep 3.12, GNU sed 4.9, mawk 1.3.4, uutils coreutils 0.10, jq 1.8.1"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Обработка текста: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [основы shell](../03-shell-basics/basics.ru.md). Вывод получен в контейнере `ubuntu:26.04`: GNU grep 3.12, GNU sed 4.9, **mawk** 1.3.4 (это `awk` по умолчанию), `sort`/`cut`/`uniq` из uutils coreutils 0.10, jq 1.8.1 (`apt-get install -y jq`).
 

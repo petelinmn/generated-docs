@@ -9,7 +9,7 @@ part: 2
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Storage and disks: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-03
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basics](basics.en.md). Same lab; `$L` is the loop device with ext4 from the basics.
 

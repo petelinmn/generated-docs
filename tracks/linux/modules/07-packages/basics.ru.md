@@ -9,7 +9,7 @@ part: 1
 tags: [linux,packages,apt,dpkg,dnf,rpm,repositories,package-manager]
 versions: "Ubuntu 26.04 LTS (apt 3.2.1), Fedora 45 (dnf5 5.4.6.0)"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Пакеты: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [файловую систему](../02-filesystem/basics.ru.md). Вывод получен в контейнерах `ubuntu:26.04` (apt 3.2.1) и `fedora:latest` (Fedora 45, dnf5 5.4.6.0, rpm). Под root; `apt-get update` выполнен заранее.
 

@@ -9,7 +9,7 @@ part: 1
 tags: [linux,processes,signals,kill,ps,jobs,nice,proc,trap]
 versions: "Ubuntu 26.04 LTS, bash 5.3, procps-ng 4.0.4, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Processes and signals: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-03
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basics](basics.en.md). The output is from real runs (see the conditions in the basic theory).
 

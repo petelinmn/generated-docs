@@ -9,7 +9,7 @@ part: 2
 tags: [linux,systemd,systemctl,journalctl,unit-file,systemd-timer,service]
 versions: "Ubuntu 26.04 LTS, systemd 259"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # systemd: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-03
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [основы](basics.ru.md). Вывод — из реальных запусков в той же среде.
 

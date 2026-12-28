@@ -9,7 +9,7 @@ part: 1
 tags: [linux,users,groups,sudo,sudoers,passwd,shadow,useradd,uid]
 versions: "Ubuntu 26.04 LTS, shadow (useradd), sudo-rs 0.2.13"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Пользователи и группы: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [файлы и права](../04-files-and-permissions/basics.ru.md). Вывод получен в контейнере `ubuntu:26.04` под root (пакеты `sudo` и `passwd`). В этом выпуске `sudo` — это **sudo-rs** 0.2.13 (реализация на Rust), поэтому часть сообщений отличается от классического sudo.
 

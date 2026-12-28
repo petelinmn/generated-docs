@@ -9,7 +9,7 @@ part: 2
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Диски и файловые системы: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-03
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [основы](basics.ru.md). Стенд тот же; `$L` — loop-устройство с ext4 из основ.
 

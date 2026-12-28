@@ -9,7 +9,7 @@ part: 2
 tags: [linux,systemd,systemctl,journalctl,unit-file,systemd-timer,service]
 versions: "Ubuntu 26.04 LTS, systemd 259"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # systemd: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [processes](../06-processes/basics.en.md) and [users](../08-users-and-groups/basics.en.md). The output was obtained in a container with real systemd 259 (Ubuntu 26.04). An ordinary container does not run systemd, so the environment was built like this:
 

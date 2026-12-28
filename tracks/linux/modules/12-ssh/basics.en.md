@@ -9,7 +9,7 @@ part: 2
 tags: [linux,ssh,ssh-keys,ssh-config,ssh-tunnel,scp,rsync,sshd]
 versions: "Ubuntu 26.04 LTS, OpenSSH 10.2p1, rsync"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # SSH: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [users](../08-users-and-groups/basics.en.md) and [networking](../10-networking/basics.en.md). The output was obtained on two Ubuntu 26.04 containers with OpenSSH 10.2p1: a server `server` (user `ann`) and a client `client` (user `me`) on a shared network:
 

@@ -9,7 +9,7 @@ part: 1
 tags: [linux, wsl, distribution, terminal, shell, setup]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 status: draft
-updated: 2026-11-25
+updated: 2026-12-28
 ---
 
 # Подготовка окружения: продвинутый уровень
@@ -17,6 +17,8 @@ updated: 2026-11-25
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Основы](basics.ru.md) · **2. Продвинутый** · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 ## Управление дистрибутивами
 

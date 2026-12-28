@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [namespaces, cgroups, containers, isolation]
 versions: "Ubuntu 26.04, util-linux, cgroup v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Namespaces and cgroups
@@ -53,6 +53,7 @@ $ unshare --pid --fork --mount-proc ps -o pid,comm
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | what namespaces isolate and cgroups limit |
 | [2. Advanced theory](advanced.en.md) | unshare, nsenter, cgroup v2 limits, user namespaces |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

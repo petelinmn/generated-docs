@@ -9,7 +9,7 @@ part: 1
 tags: [linux,packages,apt,dpkg,dnf,rpm,repositories,package-manager]
 versions: "Ubuntu 26.04 LTS (apt 3.2.1), Fedora 45 (dnf5 5.4.6.0)"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Packages: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [filesystem](../02-filesystem/basics.en.md). The output was obtained in `ubuntu:26.04` (apt 3.2.1) and `fedora:latest` (Fedora 45, dnf5 5.4.6.0, rpm) containers. As root; `apt-get update` was run beforehand.
 

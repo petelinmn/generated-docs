@@ -9,7 +9,7 @@ part: 2
 tags: [linux,ssh,ssh-keys,ssh-config,ssh-tunnel,scp,rsync,sshd]
 versions: "Ubuntu 26.04 LTS, OpenSSH 10.2p1, rsync"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # SSH: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [пользователей](../08-users-and-groups/basics.ru.md) и [сеть](../10-networking/basics.ru.md). Вывод получен на двух контейнерах Ubuntu 26.04 с OpenSSH 10.2p1: сервер `server` (пользователь `ann`) и клиент `client` (пользователь `me`) в общей сети:
 

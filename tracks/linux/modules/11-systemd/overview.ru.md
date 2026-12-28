@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,systemd,systemctl,journalctl,unit-file,systemd-timer,service]
 versions: "Ubuntu 26.04 LTS, systemd 259"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # systemd и журнал
@@ -60,6 +60,7 @@ hello-app started, GREETING=hi
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | unit-файл сервиса, `systemctl`, `journalctl` |
 | [2. Продвинутая теория](advanced.ru.md) | перезапуск, drop-in, таймеры, `systemd-analyze` |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

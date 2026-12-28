@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,systemd,systemctl,journalctl,unit-file,systemd-timer,service]
 versions: "Ubuntu 26.04 LTS, systemd 259"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # systemd and the journal
@@ -60,6 +60,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | a service unit file, `systemctl`, `journalctl` |
 | [2. Advanced theory](advanced.en.md) | restart, drop-ins, timers, `systemd-analyze` |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

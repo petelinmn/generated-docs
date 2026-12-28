@@ -10,7 +10,7 @@ tags: [linux, filesystem, fhs, inode, hard-link, symlink, path]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-11-26
+updated: 2026-12-28
 ---
 
 # Linux filesystem
@@ -57,6 +57,7 @@ total 8
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Fundamentals](basics.en.md) | FHS, paths, operations, file types, inodes and links |
 | [2. Advanced theory](advanced.en.md) | relative links, version switching, `du`/`df`, `find` |
 | [3. Expert theory](expert.en.md) | path resolution, timestamps, deleted open files, gotchas, questions |

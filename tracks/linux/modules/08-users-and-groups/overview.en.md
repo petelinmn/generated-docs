@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,users,groups,sudo,sudoers,passwd,shadow,useradd,uid]
 versions: "Ubuntu 26.04 LTS, shadow (useradd), sudo-rs 0.2.13"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Users and groups
@@ -57,6 +57,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | UID and GID, `/etc/passwd`, `useradd`, groups |
 | [2. Advanced theory](advanced.en.md) | `sudo`, `sudoers`, `su`, locking, system users |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

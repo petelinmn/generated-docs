@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,processes,signals,kill,ps,jobs,nice,proc,trap]
 versions: "Ubuntu 26.04 LTS, bash 5.3, procps-ng 4.0.4, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Процессы и сигналы
@@ -58,6 +58,7 @@ exit=143
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | процесс, PID, ps, kill, jobs |
 | [2. Продвинутая теория](advanced.ru.md) | сигналы, trap, nice, /proc |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

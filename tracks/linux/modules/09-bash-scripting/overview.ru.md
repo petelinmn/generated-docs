@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,bash,shell-scripting,set-e,pipefail,trap,shellcheck,getopts,quoting]
 versions: "Ubuntu 26.04 LTS, GNU bash 5.3.9, ShellCheck 0.11.0"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Bash-скрипты
@@ -58,6 +58,7 @@ echo "hello, $name"
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | переменные, условия, циклы, функции, аргументы |
 | [2. Продвинутая теория](advanced.ru.md) | `set -euo pipefail`, `trap`, `getopts`, shellcheck |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

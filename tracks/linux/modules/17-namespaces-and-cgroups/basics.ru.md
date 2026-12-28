@@ -9,7 +9,7 @@ part: 3
 tags: [namespaces, cgroups, containers, isolation]
 versions: "Ubuntu 26.04, util-linux, cgroup v2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Namespaces и cgroups: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Примеры выполнялись в привилегированном одноразовом контейнере Ubuntu 26.04: `unshare` и запись в cgroups требуют root. Не повторяйте эксперименты с cgroups на рабочей машине.
 

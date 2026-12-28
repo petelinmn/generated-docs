@@ -9,7 +9,7 @@ part: 3
 tags: [performance, load-average, strace, lsof, troubleshooting]
 versions: "Ubuntu 26.04, procps, sysstat"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Performance and troubleshooting: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 The output was obtained in an Ubuntu 26.04 container. Inside a container `nproc`, `free` and load average reflect the host (or its VM), not the container's limits.
 

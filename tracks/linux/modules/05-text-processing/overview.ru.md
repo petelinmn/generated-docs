@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,text-processing,grep,sed,awk,jq,pipes,xargs]
 versions: "Ubuntu 26.04 LTS, GNU grep 3.12, GNU sed 4.9, mawk 1.3.4, uutils coreutils 0.10, jq 1.8.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Обработка текста
@@ -58,6 +58,7 @@ $ cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -1
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | grep, cut, sort, uniq, пайпы |
 | [2. Продвинутая теория](advanced.ru.md) | sed, awk, xargs, jq |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,packages,apt,dpkg,dnf,rpm,repositories,package-manager]
 versions: "Ubuntu 26.04 LTS (apt 3.2.1), Fedora 45 (dnf5 5.4.6.0)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Packages
@@ -58,6 +58,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | apt, dpkg, install and remove |
 | [2. Advanced theory](advanced.en.md) | dnf and rpm, versions, repositories |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

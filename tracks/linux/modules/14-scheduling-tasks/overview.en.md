@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cron, systemd-timers, at, scheduling]
 versions: "Ubuntu 26.04, systemd"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Scheduling tasks
@@ -56,6 +56,7 @@ $ wc -l < /lab/tick.log
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | cron and crontab, the schedule format, at |
 | [2. Advanced theory](advanced.en.md) | systemd timers, the cron environment, locking, missed runs |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

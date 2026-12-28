@@ -10,7 +10,7 @@ tags: [linux, bash, shell, redirection, pipeline, quoting, exit-status]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Shell basics
@@ -51,6 +51,7 @@ sort fruit | uniq -c | sort -rn | head -n 2
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Fundamentals](basics.en.md) | commands, help, history, streams, pipes, statuses, quoting |
 | [2. Advanced theory](advanced.en.md) | redirection order, `pipefail`, environment, `PATH`, startup files |
 | [3. Expert theory](expert.en.md) | expansion order, reference, gotchas, interview questions |

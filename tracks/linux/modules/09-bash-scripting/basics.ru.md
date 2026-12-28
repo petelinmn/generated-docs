@@ -9,7 +9,7 @@ part: 2
 tags: [linux,bash,shell-scripting,set-e,pipefail,trap,shellcheck,getopts,quoting]
 versions: "Ubuntu 26.04 LTS, GNU bash 5.3.9, ShellCheck 0.11.0"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Bash-скрипты: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [основы shell](../03-shell-basics/basics.ru.md). Вывод получен в контейнере `ubuntu:26.04`: GNU bash 5.3.9, ShellCheck 0.11.0 (`apt-get install -y shellcheck`). Скрипты запускались как `bash имя.sh` в каталоге `/lab`.
 

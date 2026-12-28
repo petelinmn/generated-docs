@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,processes,signals,kill,ps,jobs,nice,proc,trap]
 versions: "Ubuntu 26.04 LTS, bash 5.3, procps-ng 4.0.4, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Processes and signals
@@ -58,6 +58,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | process, PID, ps, kill, jobs |
 | [2. Advanced theory](advanced.en.md) | signals, trap, nice, /proc |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

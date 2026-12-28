@@ -9,7 +9,7 @@ part: 3
 tags: [boot, grub, initramfs, kernel-modules, sysctl]
 versions: "Ubuntu 26.04, systemd"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Boot and kernel: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 A container has no kernel of its own and does not boot: the commands below were run in an Ubuntu 26.04 container under Docker Desktop and show the kernel of its virtual machine. The GRUB and UEFI stages are described from the documentation.
 

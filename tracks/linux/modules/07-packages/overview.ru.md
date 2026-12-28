@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,packages,apt,dpkg,dnf,rpm,repositories,package-manager]
 versions: "Ubuntu 26.04 LTS (apt 3.2.1), Fedora 45 (dnf5 5.4.6.0)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Пакеты
@@ -58,6 +58,7 @@ tree: /usr/bin/tree
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | apt, dpkg, установка и удаление |
 | [2. Продвинутая теория](advanced.ru.md) | dnf и rpm, версии, репозитории |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

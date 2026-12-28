@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,users,groups,sudo,sudoers,passwd,shadow,useradd,uid]
 versions: "Ubuntu 26.04 LTS, shadow (useradd), sudo-rs 0.2.13"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Пользователи и группы
@@ -57,6 +57,7 @@ uid=1001(ann) gid=1001(ann) groups=1001(ann)
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | UID и GID, `/etc/passwd`, `useradd`, группы |
 | [2. Продвинутая теория](advanced.ru.md) | `sudo`, `sudoers`, `su`, блокировка, системные пользователи |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

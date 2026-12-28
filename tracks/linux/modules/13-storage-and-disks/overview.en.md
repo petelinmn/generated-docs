@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Storage and disks
@@ -58,6 +58,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | `df`, `du`, partitions, `mkfs`, `mount` |
 | [2. Advanced theory](advanced.en.md) | `fstab`, checking ext4, tmpfs, LVM |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

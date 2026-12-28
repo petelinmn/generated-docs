@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [boot, grub, initramfs, kernel-modules, sysctl]
 versions: "Ubuntu 26.04, systemd"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Boot and kernel
@@ -59,6 +59,7 @@ $ sysctl -a 2>/dev/null | wc -l
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | boot stages, kernel parameters, modules |
 | [2. Advanced theory](advanced.en.md) | GRUB, initramfs, sysctl, boot troubleshooting |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

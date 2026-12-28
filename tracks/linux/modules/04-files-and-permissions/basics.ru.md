@@ -9,7 +9,7 @@ part: 1
 tags: [linux, file-permissions, chmod, umask, acl, setuid]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Файлы и права: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [файловая система](../02-filesystem/basics.ru.md), [shell](../03-shell-basics/basics.ru.md) · **Время:** ~2 ч
 

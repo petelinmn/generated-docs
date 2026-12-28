@@ -9,7 +9,7 @@ part: 1
 tags: [linux, file-permissions, chmod, umask, acl, setuid]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, uutils coreutils 0.10"
 status: draft
-updated: 2026-11-27
+updated: 2026-12-28
 ---
 
 # Files and permissions: advanced
@@ -17,6 +17,8 @@ updated: 2026-11-27
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 The examples use the setup from [basics](basics.en.md#reading-permissions).
 

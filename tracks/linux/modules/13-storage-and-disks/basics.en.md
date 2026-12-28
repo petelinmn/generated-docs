@@ -9,7 +9,7 @@ part: 2
 tags: [linux,filesystem,mount,fstab,lvm,inode,ext4,disk-usage]
 versions: "Ubuntu 26.04 LTS, e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Storage and disks: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [filesystem](../02-filesystem/basics.en.md). The output was obtained in a disposable Ubuntu 26.04 container (e2fsprogs 1.47.2, util-linux 2.41.3, LVM 2.03.31). The "disks" are ordinary files attached as loop devices:
 

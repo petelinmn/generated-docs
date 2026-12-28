@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux, file-permissions, chmod, umask, acl, setuid]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, uutils coreutils 0.10"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Files and permissions
@@ -55,6 +55,7 @@ stat -c '%A %a %n' script.sh
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | reading permissions, `chmod`, `chown`, directories |
 | [2. Advanced](advanced.en.md) | `umask`, special bits, ACLs |
 | [3. Expert](expert.en.md) | reference, gotchas, interview questions |

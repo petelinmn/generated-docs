@@ -9,7 +9,7 @@ part: 1
 tags: [linux, wsl, distribution, terminal, shell, setup]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 status: draft
-updated: 2026-11-25
+updated: 2026-12-28
 ---
 
 # Environment setup: advanced
@@ -17,6 +17,8 @@ updated: 2026-11-25
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 ## Managing distributions
 

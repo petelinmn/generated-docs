@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [security, hardening, sudo, apparmor, selinux, fail2ban]
 versions: "Ubuntu 26.04, sudo, fail2ban"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Security
@@ -61,6 +61,7 @@ User deploy may run the following commands on c6761c18b661:
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | least privilege, sudo, updates, a firewall |
 | [2. Advanced theory](advanced.en.md) | sudoers, SUID, AppArmor and SELinux, auditing, fail2ban |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

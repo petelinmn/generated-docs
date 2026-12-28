@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [performance, load-average, strace, lsof, troubleshooting]
 versions: "Ubuntu 26.04, procps, sysstat"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Производительность и диагностика
@@ -62,6 +62,7 @@ stopped
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | load average, CPU, память, диск |
 | [2. Продвинутая теория](advanced.ru.md) | vmstat, iostat, strace, lsof, метод поиска причины |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

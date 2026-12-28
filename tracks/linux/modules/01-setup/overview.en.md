@@ -10,7 +10,7 @@ tags: [linux, wsl, distribution, terminal, shell, setup]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Environment setup
@@ -47,6 +47,7 @@ wsl -l -v
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Fundamentals](basics.en.md) | installation, vocabulary, first commands, where to experiment |
 | [2. Advanced theory](advanced.en.md) | managing distributions, configuration, Windows and Linux files |
 | [3. Expert theory](expert.en.md) | how WSL 2 works, reference, gotchas, interview questions |

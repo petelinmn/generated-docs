@@ -9,7 +9,7 @@ part: 1
 tags: [linux, filesystem, fhs, inode, hard-link, symlink, path]
 versions: "Ubuntu 26.04 LTS, Bash 5.3, WSL 2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Linux filesystem: fundamentals
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [environment setup](../01-setup/basics.en.md) · **Time:** ~2 h
 

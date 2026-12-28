@@ -9,7 +9,7 @@ part: 2
 tags: [linux,networking,ip,ss,dns,curl,nftables,firewall,routing]
 versions: "Ubuntu 26.04 LTS, iproute2 6.19, curl 8.18, nftables 1.1.6"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Networking: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [shell basics](../03-shell-basics/basics.en.md). The output was obtained in a `ubuntu:26.04` container (iproute2 6.19, iputils 20250605, curl 8.18, BIND `dig` 9.20, nftables 1.1.6, netcat-openbsd) started with `--cap-add NET_ADMIN`. Gateway and container addresses in the output are replaced with `GW` and `IP` where they depend on the machine.
 

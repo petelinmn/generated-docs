@@ -9,7 +9,7 @@ part: 3
 tags: [security, hardening, sudo, apparmor, selinux, fail2ban]
 versions: "Ubuntu 26.04, sudo, fail2ban"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Security: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-07
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basics](basics.en.md). Ubuntu 26.04 in a container; AppArmor, SELinux and auditd need support from the host kernel.
 

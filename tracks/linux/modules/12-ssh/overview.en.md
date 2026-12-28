@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [linux,ssh,ssh-keys,ssh-config,ssh-tunnel,scp,rsync,sshd]
 versions: "Ubuntu 26.04 LTS, OpenSSH 10.2p1, rsync"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # SSH
@@ -59,6 +59,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | keys, the first connection, `~/.ssh/config` |
 | [2. Advanced theory](advanced.en.md) | tunnels, `scp`, `rsync`, the agent, server settings |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |
