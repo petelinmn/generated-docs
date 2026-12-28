@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [agents, tool-use, sandbox, path-traversal, human-in-the-loop]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Агент с инструментами
@@ -68,3 +68,4 @@ for _ in range(max_steps):
 - [16 · Безопасность](../../modules/16-security/overview.ru.md)
 - [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)
 - [Агент с инструментами на Claude](../../../claude/recipes/tool-agent/overview.ru.md)
+- [Harness engineering](../../modules/12a-harness-engineering/overview.ru.md)

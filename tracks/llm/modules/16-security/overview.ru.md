@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,security,prompt-injection,owasp,guardrails,excessive-agency]
 versions: "Python 3.15; provider-neutral, stubbed model; OWASP Top 10 for LLM Applications 2025"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Безопасность LLM
@@ -89,3 +89,4 @@ LEAK: sk-demo-123
 - [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
 - [Рецепт: свой MCP-сервер](../../recipes/mcp-server/overview.ru.md)
 - Безопасность приложений: [Основы безопасности и модель угроз](../../../application-security/modules/01-security-basics/overview.ru.md), [Инъекции](../../../application-security/modules/02-injection/overview.ru.md), [SSRF](../../../application-security/modules/06-ssrf/overview.ru.md)
+- [08a · Agentic RAG](../08a-agentic-rag/overview.ru.md), [12a · Harness engineering](../12a-harness-engineering/overview.ru.md)

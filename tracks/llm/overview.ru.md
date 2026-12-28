@@ -9,7 +9,7 @@ tags: [llm, ai]
 versions: ""
 default_level: 4
 status: draft
-updated: 2026-11-20
+updated: 2026-12-28
 ---
 
 # LLM
@@ -52,10 +52,12 @@ updated: 2026-11-20
 
 - [07 · RAG](modules/07-rag/overview.ru.md) — чанкинг, индексация, retrieval, reranking, оценка качества
 - [08 · Агенты](modules/08-agents/overview.ru.md) — агентный цикл, планирование, память, multi-agent паттерны
+- [08a · Agentic RAG](modules/08a-agentic-rag/overview.ru.md) — поиск под управлением модели: маршрутизация, многошаговый поиск, самопроверка найденного
 - [09 · Model Context Protocol](modules/09-mcp/overview.ru.md) — серверы и клиенты, инструменты и ресурсы, свой MCP-сервер
 - [10 · Оценка качества (evals)](modules/10-evals/overview.ru.md) — датасеты, метрики, LLM-as-judge, регрессионное тестирование промптов
 - [11 · Локальные модели](modules/11-local-models/overview.ru.md) — Ollama, llama.cpp, квантизация, open-weight модели
 - [12 · Контекст-инжиниринг](modules/12-context-engineering/overview.ru.md) — управление контекстом, кэширование промптов, сжатие, длинные диалоги
+- [12a · Harness engineering](modules/12a-harness-engineering/overview.ru.md) — обвязка агента: направляющие и датчики, долгие задачи, права и проверки
 
 ### Часть 3. Темы для опытных
 

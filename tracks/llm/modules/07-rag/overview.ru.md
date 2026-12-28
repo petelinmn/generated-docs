@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,rag,retrieval,chunking,reranking,citations,evals]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy lexical retrieval"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # RAG
@@ -113,3 +113,4 @@ Question: How many days for refunds?
 - [Qdrant](../../libraries/qdrant/overview.ru.md)
 - [pgvector](../../libraries/pgvector/overview.ru.md)
 - [Рецепт: RAG по документации](../../recipes/rag-over-docs/overview.ru.md)
+- Дальше: [08a · Agentic RAG](../08a-agentic-rag/overview.ru.md)

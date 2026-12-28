@@ -10,7 +10,7 @@ tags: [claude, claude-code, claude-md, memory, context]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # CLAUDE.md и память
@@ -64,3 +64,4 @@ See @docs/conventions.md
 - [11 · Skills и hooks](../11-skills-and-hooks/overview.ru.md)
 - [13 · Компактизация и длинный контекст](../13-long-context/overview.ru.md)
 - [Рецепт: автоматизация репозитория](../../recipes/claude-code-workflow/overview.ru.md)
+- [Harness engineering](../../../llm/modules/12a-harness-engineering/overview.ru.md)

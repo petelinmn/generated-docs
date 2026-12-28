@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rag, retrieval, chunking, embeddings, citations]
 versions: "sentence-transformers 6.3.0, all-MiniLM-L6-v2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # RAG over documentation
@@ -66,3 +66,4 @@ question -> embedding -> top k -> prompt with sources -> answer with citations
 - [sentence-transformers](../../libraries/sentence-transformers/overview.en.md)
 - [Qdrant](../../libraries/qdrant/overview.en.md)
 - [RAG with Claude](../../../claude/recipes/rag-with-claude/overview.en.md)
+- [Agentic RAG](../../modules/08a-agentic-rag/overview.en.md)

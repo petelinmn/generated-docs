@@ -10,7 +10,7 @@ tags: [claude, claude-code, claude-md, memory, context]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # CLAUDE.md and memory
@@ -64,3 +64,4 @@ For lasting project facts and conventions. Say one-off instructions in chat; set
 - [11 · Skills and hooks](../11-skills-and-hooks/overview.en.md)
 - [13 · Compaction and long context](../13-long-context/overview.en.md)
 - [Recipe: repository automation](../../recipes/claude-code-workflow/overview.en.md)
+- [Harness engineering](../../../llm/modules/12a-harness-engineering/overview.en.md)

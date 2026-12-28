@@ -10,7 +10,7 @@ tags: [claude, claude-code, skills, hooks, automation]
 versions: "Claude Code 2.1.332"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Skills и hooks
@@ -62,3 +62,4 @@ Skill — для повторяемой процедуры; hook — для то
 - [12 · Агенты](../12-agents/overview.ru.md)
 - [Claude Code как инструмент](../../libraries/claude-code/overview.ru.md)
 - [Рецепт: автоматизация репозитория](../../recipes/claude-code-workflow/overview.ru.md)
+- [Harness engineering](../../../llm/modules/12a-harness-engineering/overview.ru.md)

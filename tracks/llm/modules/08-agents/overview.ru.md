@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,agent,agent-loop,planning,memory,multi-agent,guardrails]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, scripted model"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Агенты
@@ -101,3 +101,4 @@ observations: ['price=40, qty=3', '120']
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)
 - [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
+- Дальше: [08a · Agentic RAG](../08a-agentic-rag/overview.ru.md), [12a · Harness engineering](../12a-harness-engineering/overview.ru.md)

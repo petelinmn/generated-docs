@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [agents, agent-framework, tool-use, state-machine, human-in-the-loop]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Агентные фреймворки
@@ -67,3 +67,4 @@ for _ in range(max_steps):
 - [05 · Tool use](../../modules/05-tool-use/overview.ru.md)
 - [Агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
 - [Claude Agent SDK](../../../claude/libraries/agent-sdk/overview.ru.md)
+- [Harness engineering](../../modules/12a-harness-engineering/overview.ru.md)

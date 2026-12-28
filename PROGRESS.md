@@ -458,10 +458,12 @@
 
 - [ ] 07-rag
 - [ ] 08-agents
+- [ ] 08a-agentic-rag
 - [ ] 09-mcp
 - [ ] 10-evals
 - [ ] 11-local-models
 - [ ] 12-context-engineering
+- [ ] 12a-harness-engineering
 
 ### Часть 3. Темы для опытных
 

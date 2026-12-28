@@ -8,7 +8,7 @@ slug: llm
 tags: [llm, glossary]
 versions: ""
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Glossary: LLM
@@ -196,3 +196,22 @@ Data contains instructions the model mistakes for commands. [More](modules/16-se
 <!-- match: jailbreak, jailbreaks -->
 
 A technique for bypassing a model's safety restrictions. [More](modules/16-security/basics.en.md)
+
+## Agentic RAG
+
+<!-- match: agentic rag -->
+
+RAG in which the model decides whether to search, where, what to ask and whether to search again. [More](modules/08a-agentic-rag/basics.en.md)
+
+## Agent harness
+
+<!-- match: harness, harnesses, harness engineering -->
+
+Everything in an agent except the model: instructions, tools, sandbox, loop, permissions, checks, memory. Harness engineering is its design. [More](modules/12a-harness-engineering/basics.en.md)
+
+## Guides and sensors
+
+<!-- match: guides and sensors, sensor, sensors -->
+<!-- in: modules/12a-harness-engineering -->
+
+Parts of a harness: guides act before the agent's step, sensors check the result after it. [More](modules/12a-harness-engineering/basics.en.md)

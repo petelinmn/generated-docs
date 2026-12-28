@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,security,prompt-injection,owasp,guardrails,excessive-agency]
 versions: "Python 3.15; provider-neutral, stubbed model; OWASP Top 10 for LLM Applications 2025"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # LLM security
@@ -89,3 +89,4 @@ The stub obediently follows the last instruction, so the secret leaked. Real mod
 - [Recipe: an agent with tools](../../recipes/agent-with-tools/overview.en.md)
 - [Recipe: your own MCP server](../../recipes/mcp-server/overview.en.md)
 - Application security: [Security basics and threat modelling](../../../application-security/modules/01-security-basics/overview.en.md), [Injection](../../../application-security/modules/02-injection/overview.en.md), [SSRF](../../../application-security/modules/06-ssrf/overview.en.md)
+- [08a · Agentic RAG](../08a-agentic-rag/overview.en.md), [12a · Harness engineering](../12a-harness-engineering/overview.en.md)

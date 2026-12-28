@@ -8,7 +8,7 @@ slug: llm
 tags: [llm, glossary]
 versions: ""
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Словарь терминов: LLM
@@ -196,3 +196,22 @@ updated: 2026-12-09
 <!-- match: jailbreak, jailbreaks, джейлбрейк, джейлбрейки -->
 
 Приём, обходящий ограничения безопасности модели. [Подробнее](modules/16-security/basics.ru.md)
+
+## Agentic RAG
+
+<!-- match: agentic rag, агентный rag -->
+
+RAG, в котором модель сама решает, искать ли, где, что спросить и повторить ли поиск. [Подробнее](modules/08a-agentic-rag/basics.ru.md)
+
+## Обвязка агента
+
+<!-- match: harness, harness engineering, обвязка, обвязки, обвязке, обвязку, обвязкой -->
+
+Всё в агенте, кроме модели: инструкции, инструменты, песочница, цикл, права, проверки, память. Harness engineering — её проектирование. [Подробнее](modules/12a-harness-engineering/basics.ru.md)
+
+## Направляющие и датчики
+
+<!-- match: направляющие, направляющая, направляющей, датчики, датчик, датчика, датчиков -->
+<!-- in: modules/12a-harness-engineering -->
+
+Средства обвязки: направляющие действуют до шага агента, датчики проверяют результат после. [Подробнее](modules/12a-harness-engineering/basics.ru.md)

@@ -9,7 +9,7 @@ tags: [llm, ai]
 versions: ""
 default_level: 4
 status: draft
-updated: 2026-11-20
+updated: 2026-12-28
 ---
 
 # LLM
@@ -52,10 +52,12 @@ Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail
 
 - [07 · RAG](modules/07-rag/overview.en.md) — chunking, indexing, retrieval, reranking, quality evaluation
 - [08 · Agents](modules/08-agents/overview.en.md) — the agent loop, planning, memory, multi-agent patterns
+- [08a · Agentic RAG](modules/08a-agentic-rag/overview.en.md) — retrieval controlled by the model: routing, multi-step search, checking the results
 - [09 · Model Context Protocol](modules/09-mcp/overview.en.md) — servers and clients, tools and resources, your own MCP server
 - [10 · Quality evaluation (evals)](modules/10-evals/overview.en.md) — datasets, metrics, LLM-as-judge, regression testing of prompts
 - [11 · Local models](modules/11-local-models/overview.en.md) — Ollama, llama.cpp, quantization, open-weight models
 - [12 · Context engineering](modules/12-context-engineering/overview.en.md) — context management, prompt caching, compaction, long conversations
+- [12a · Harness engineering](modules/12a-harness-engineering/overview.en.md) — the agent's harness: guides and sensors, long tasks, permissions and checks
 
 ### Part 3. Expert topics
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,rag,retrieval,chunking,reranking,citations,evals]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, toy lexical retrieval"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # RAG
@@ -113,3 +113,4 @@ The simplest lexical search returned `d1` and `d2`; for a query with no matches 
 - [Qdrant](../../libraries/qdrant/overview.en.md)
 - [pgvector](../../libraries/pgvector/overview.en.md)
 - [Recipe: RAG over documentation](../../recipes/rag-over-docs/overview.en.md)
+- Next: [08a · Agentic RAG](../08a-agentic-rag/overview.en.md)

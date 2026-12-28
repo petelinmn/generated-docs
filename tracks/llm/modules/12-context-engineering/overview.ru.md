@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,context-engineering,context-window,prompt-caching,summarization,token-budget]
 versions: "Python 3.12+ (checked on 3.15); stdlib only"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Контекст-инжиниринг
@@ -86,3 +86,4 @@ print(allocate(1000, 500, parts))
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [07 · RAG](../07-rag/overview.ru.md), [08 · Агенты](../08-agents/overview.ru.md)
 - В треке Claude: [Кэширование промптов](../../../claude/modules/05-prompt-caching/overview.ru.md), [Длинный контекст](../../../claude/modules/13-long-context/overview.ru.md)
 - [Рецепт: чат-бот с историей](../../recipes/chat-with-history/overview.ru.md)
+- Дальше: [12a · Harness engineering](../12a-harness-engineering/overview.ru.md), [08a · Agentic RAG](../08a-agentic-rag/overview.ru.md)

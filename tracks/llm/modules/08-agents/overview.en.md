@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [llm,agent,agent-loop,planning,memory,multi-agent,guardrails]
 versions: "Python 3.12+ (checked on 3.15); stdlib only, scripted model"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Agents
@@ -101,3 +101,4 @@ The stub planner picks steps by the accumulated observations; the loop ends with
 - Security: [16 · LLM security](../16-security/overview.en.md)
 - [Agent frameworks](../../libraries/agent-frameworks/overview.en.md)
 - [Recipe: an agent with tools](../../recipes/agent-with-tools/overview.en.md)
+- Next: [08a · Agentic RAG](../08a-agentic-rag/overview.en.md), [12a · Harness engineering](../12a-harness-engineering/overview.en.md)
