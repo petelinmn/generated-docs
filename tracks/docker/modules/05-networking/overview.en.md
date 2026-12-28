@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,networking,bridge,dns,port-publishing,network-none]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Docker networking
@@ -63,6 +63,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | bridge, DNS by name, `-p`, `none` |
 | [2. Advanced theory](advanced.en.md) | aliases, several networks, binding a port to an interface |
 | [3. Expert theory](expert.en.md) | drivers, reference, internals, gotchas, interview questions |

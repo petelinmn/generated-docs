@@ -9,7 +9,7 @@ part: 1
 tags: [docker,volumes,bind-mount,tmpfs,persistence,storage]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Тома и данные: основы
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [модуль 01](../01-containers-and-docker/advanced.ru.md#эфемерность-и-чистка). Вывод — из реальных запусков. Путь `$PWD/work4` в примерах — папка на хосте; на Windows в Git Bash использован путь вида `C:/…`.
 

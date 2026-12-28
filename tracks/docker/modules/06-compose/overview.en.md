@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,compose-file,services,multi-container]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Docker Compose
@@ -77,6 +77,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | the file, `up`/`down`, the project's network and volumes |
 | [2. Advanced theory](advanced.en.md) | variables, `healthcheck` and `depends_on`, profiles, override files |
 | [3. Expert theory](expert.en.md) | key reference, internals, gotchas, interview questions |

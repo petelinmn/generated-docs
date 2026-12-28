@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,dockerfile,build-cache,entrypoint,cmd,dockerignore,pid1]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Dockerfile
@@ -67,6 +67,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | instructions, `build`, cache, `ENTRYPOINT` and `CMD` |
 | [2. Advanced theory](advanced.en.md) | `.dockerignore`, instruction forms, PID 1 and signals, `--init` |
 | [3. Expert theory](expert.en.md) | instruction reference, BuildKit, gotchas, interview questions |

@@ -9,7 +9,7 @@ part: 1
 tags: [docker,docker-compose,compose-file,services,multi-container]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Docker Compose: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-03
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basics](basics.en.md). The fragments below were not run as a full project; the syntax follows the Compose Specification reference.
 

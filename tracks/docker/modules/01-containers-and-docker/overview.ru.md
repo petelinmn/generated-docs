@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,containers,namespaces,cgroups,docker-run,container-lifecycle]
 versions: "Docker Engine 29.6 (checked on Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Контейнеры и Docker
@@ -57,6 +57,7 @@ Docker скачал образ (если его не было), создал к�
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | `run`, `ps`, `exec`, `logs`, порты, жизненный цикл |
 | [2. Продвинутая теория](advanced.ru.md) | лимиты ресурсов, политики перезапуска, коды выхода, чистка |
 | [3. Экспертная теория](expert.ru.md) | namespaces и cgroups, справочник флагов, подвохи, вопросы с собеседований |

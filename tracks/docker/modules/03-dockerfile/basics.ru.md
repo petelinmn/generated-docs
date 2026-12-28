@@ -9,7 +9,7 @@ part: 1
 tags: [docker,dockerfile,build-cache,entrypoint,cmd,dockerignore,pid1]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Dockerfile: основы
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [модуль 02](../02-images-and-registries/basics.ru.md). Вывод — из реальных сборок (Docker Engine 29.6, BuildKit). Рабочая папка содержит `app.py`, `requirements.txt` и `Dockerfile`; `app.py` печатает свои аргументы.
 

@@ -9,7 +9,7 @@ part: 1
 tags: [docker,volumes,bind-mount,tmpfs,persistence,storage]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Volumes and data: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [module 01](../01-containers-and-docker/advanced.en.md#ephemerality-and-cleanup). Output is from real runs. `$PWD/work4` in the examples is a folder on the host; on Windows in Git Bash a path like `C:/…` was used.
 

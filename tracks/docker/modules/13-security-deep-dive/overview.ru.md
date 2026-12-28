@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,security,seccomp,no-new-privileges,pids-limit,least-privilege,docker-socket,threat-model]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Безопасность Docker: углублённо
@@ -59,6 +59,7 @@ Seccomp:	2
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | модель угроз, `no-new-privileges`, seccomp, лимит процессов |
 | [2. Продвинутая теория](advanced.ru.md) | порты и пользователи, `docker.sock`, секреты, цепочка поставки |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутренние механизмы, подвохи, вопросы с собеседований |

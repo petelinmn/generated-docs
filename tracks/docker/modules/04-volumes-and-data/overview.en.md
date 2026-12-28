@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,volumes,bind-mount,tmpfs,persistence,storage]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Volumes and data
@@ -59,6 +59,7 @@ The data outlived both containers. Details are in the [basic theory](basics.en.m
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | volumes, bind mount, tmpfs, `:ro` |
 | [2. Advanced theory](advanced.en.md) | `--mount`, backups, permissions, sharing between containers |
 | [3. Expert theory](expert.en.md) | drivers, reference, gotchas, interview questions |

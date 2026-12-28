@@ -9,7 +9,7 @@ part: 2
 tags: [docker,registry,image-tags,semver,build-cache,ci,github-actions,ghcr]
 versions: "Docker Engine 29.6, Buildx, Distribution registry 2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Registries and CI: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [module 02](../02-images-and-registries/basics.en.md). Output is from real runs with a local `registry:2` on port 15000.
 

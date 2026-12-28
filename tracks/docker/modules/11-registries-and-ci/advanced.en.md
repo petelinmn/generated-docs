@@ -9,7 +9,7 @@ part: 2
 tags: [docker,registry,image-tags,semver,build-cache,ci,github-actions,ghcr]
 versions: "Docker Engine 29.6, Buildx, Distribution registry 2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Registries and CI: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basics](basics.en.md).
 

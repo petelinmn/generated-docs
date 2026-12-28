@@ -9,7 +9,7 @@ part: 1
 tags: [docker,containers,namespaces,cgroups,docker-run,container-lifecycle]
 versions: "Docker Engine 29.6 (checked on Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Containers and Docker: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-03
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basics](basics.en.md). Output is from real runs on Docker Engine 29.6 (cgroup v2).
 

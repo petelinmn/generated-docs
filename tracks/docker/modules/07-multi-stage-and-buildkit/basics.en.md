@@ -9,7 +9,7 @@ part: 2
 tags: [docker,multi-stage,buildkit,build-secrets,cache-mount,scratch]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Multi-stage builds: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [module 03](../03-dockerfile/basics.en.md). Output is from real builds (Docker Engine 29.6, BuildKit). The source `hello.c`:
 

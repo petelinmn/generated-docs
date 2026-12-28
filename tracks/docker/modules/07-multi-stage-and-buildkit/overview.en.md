@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,multi-stage,buildkit,build-secrets,cache-mount,scratch]
 versions: "Docker Engine 29.6, BuildKit, Dockerfile syntax 1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Multi-stage builds and BuildKit
@@ -66,6 +66,7 @@ The two-stage image weighs a fraction of a megabyte against 62.6 MB for the sing
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | stages, `COPY --from`, `scratch`, `--target` |
 | [2. Advanced theory](advanced.en.md) | build secrets, cache mounts, parallelism |
 | [3. Expert theory](expert.en.md) | reference, BuildKit internals, gotchas, interview questions |

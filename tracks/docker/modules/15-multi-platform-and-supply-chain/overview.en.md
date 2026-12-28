@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,multi-platform,buildx,qemu,sbom,provenance,attestation,supply-chain,manifest-list]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2), buildx"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Multi-platform and supply chain
@@ -58,6 +58,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | platforms, `--platform`, emulation |
 | [2. Advanced theory](advanced.en.md) | build and publish, the index, attestations |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

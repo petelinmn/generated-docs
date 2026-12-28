@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,env-file,healthcheck,logging,ulimit,docker-update,labels]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Runtime configuration
@@ -58,6 +58,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | variables, `--env-file`, health checks |
 | [2. Advanced theory](advanced.en.md) | logs, limits, `docker update`, labels |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

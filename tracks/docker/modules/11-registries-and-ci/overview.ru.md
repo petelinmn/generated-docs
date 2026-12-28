@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,registry,image-tags,semver,build-cache,ci,github-actions,ghcr]
 versions: "Docker Engine 29.6, Buildx, Distribution registry 2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Реестры и CI
@@ -61,6 +61,7 @@ sha256:50b37e2178bb...
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | теги, push нескольких тегов, дайджест, API реестра |
 | [2. Продвинутая теория](advanced.ru.md) | кэш сборки в реестре, CI-конвейер, права и очистка |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

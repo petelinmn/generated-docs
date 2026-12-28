@@ -9,7 +9,7 @@ part: 2
 tags: [docker,image-size,non-root,read-only,capabilities,hardening,least-privilege]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Image optimization and security: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [module 03](../03-dockerfile/basics.en.md). Output is from real runs.
 

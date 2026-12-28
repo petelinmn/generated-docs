@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,env-file,healthcheck,logging,ulimit,docker-update,labels]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Конфигурация во время выполнения
@@ -58,6 +58,7 @@ A=[fromhost]
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | переменные, `--env-file`, проверка здоровья |
 | [2. Продвинутая теория](advanced.ru.md) | логи, лимиты, `docker update`, метки |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

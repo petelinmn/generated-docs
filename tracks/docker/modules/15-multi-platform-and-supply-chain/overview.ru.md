@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,multi-platform,buildx,qemu,sbom,provenance,attestation,supply-chain,manifest-list]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2), buildx"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Мультиплатформенность и цепочка поставки
@@ -58,6 +58,7 @@ x86_64
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | платформы, `--platform`, эмуляция |
 | [2. Продвинутая теория](advanced.ru.md) | сборка и публикация, индекс, аттестации |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

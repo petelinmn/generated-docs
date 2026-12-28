@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,registry,image-tags,semver,build-cache,ci,github-actions,ghcr]
 versions: "Docker Engine 29.6, Buildx, Distribution registry 2"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Registries and CI
@@ -61,6 +61,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | tags, pushing several tags, digest, registry API |
 | [2. Advanced theory](advanced.en.md) | build cache in a registry, a CI pipeline, permissions and cleanup |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

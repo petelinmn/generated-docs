@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,containers,namespaces,cgroups,docker-run,container-lifecycle]
 versions: "Docker Engine 29.6 (checked on Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Containers and Docker
@@ -57,6 +57,7 @@ Docker pulled the image (if it was missing), created a container, ran the comman
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | `run`, `ps`, `exec`, `logs`, ports, lifecycle |
 | [2. Advanced theory](advanced.en.md) | resource limits, restart policies, exit codes, cleanup |
 | [3. Expert theory](expert.en.md) | namespaces and cgroups, flag reference, gotchas, interview questions |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,image-size,non-root,read-only,capabilities,hardening,least-privilege]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Оптимизация и безопасность образов
@@ -62,6 +62,7 @@ uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | размер образов, `USER`, `--read-only` |
 | [2. Продвинутая теория](advanced.ru.md) | capabilities, `no-new-privileges`, сканирование, секреты |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

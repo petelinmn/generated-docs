@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,troubleshooting,debugging,docker-logs,docker-inspect,oom,exit-codes,docker-events]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Docker troubleshooting
@@ -59,6 +59,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | status, logs, exit code, `exec` |
 | [2. Advanced theory](advanced.en.md) | OOM, conflicts, events, disk space |
 | [3. Expert theory](expert.en.md) | command reference, a checklist, gotchas, interview questions |

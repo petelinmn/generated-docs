@@ -9,7 +9,7 @@ part: 1
 tags: [docker,docker-compose,compose-file,services,multi-container]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Docker Compose: основы
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на модули [04](../04-volumes-and-data/basics.ru.md) и [05](../05-networking/basics.ru.md). Версия: Docker Compose 5.3. Вывод — из реального запуска; строки прогресса («Creating», «Starting») убраны, оставлены итоговые состояния.
 

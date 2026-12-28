@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,internals,namespaces,cgroups,overlayfs,runc,containerd,oci]
 versions: "Docker Engine 29.6 (containerd image store, runc, cgroup v2)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Внутреннее устройство Docker
@@ -61,6 +61,7 @@ overlay
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | компоненты, namespaces, cgroups, overlayfs на практике |
 | [2. Продвинутая теория](advanced.ru.md) | общие namespace, `unshare`, жизненный цикл запуска |
 | [3. Экспертная теория](expert.ru.md) | справочник, OCI, подвохи, вопросы с собеседований |

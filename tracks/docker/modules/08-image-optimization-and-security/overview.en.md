@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,image-size,non-root,read-only,capabilities,hardening,least-privilege]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Image optimization and security
@@ -62,6 +62,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | image size, `USER`, `--read-only` |
 | [2. Advanced theory](advanced.en.md) | capabilities, `no-new-privileges`, scanning, secrets |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

@@ -9,7 +9,7 @@ part: 2
 tags: [docker,docker-compose,healthcheck,profiles,env-file,override]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Compose на практике: основы
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [модуль 06](../06-compose/basics.ru.md). Вывод — из реального запуска (Docker Compose 5.3).
 

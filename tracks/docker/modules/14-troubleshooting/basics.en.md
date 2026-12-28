@@ -9,7 +9,7 @@ part: 3
 tags: [docker,troubleshooting,debugging,docker-logs,docker-inspect,oom,exit-codes,docker-events]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Docker troubleshooting: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [module 01](../01-containers-and-docker/advanced.en.md#exit-codes). Output is from real runs.
 

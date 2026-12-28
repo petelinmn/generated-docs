@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,internals,namespaces,cgroups,overlayfs,runc,containerd,oci]
 versions: "Docker Engine 29.6 (containerd image store, runc, cgroup v2)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Docker internals
@@ -61,6 +61,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | components, namespaces, cgroups, overlayfs in practice |
 | [2. Advanced theory](advanced.en.md) | shared namespaces, `unshare`, the start-up lifecycle |
 | [3. Expert theory](expert.en.md) | reference, OCI, gotchas, interview questions |

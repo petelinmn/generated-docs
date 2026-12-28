@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,images,layers,tags,digest,registry,docker-pull,docker-push]
 versions: "Docker Engine 29.6 (containerd image store), Docker Registry 2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Images and registries
@@ -55,6 +55,7 @@ The `alpine:3.20` image has one layer. Details are in the [basic theory](basics.
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | layers, tags, digests, `pull`, `push`, a local registry |
 | [2. Advanced theory](advanced.en.md) | pinning by digest, `save`/`load`, `commit`, cleanup |
 | [3. Expert theory](expert.en.md) | image format, manifest, reference, gotchas, interview questions |

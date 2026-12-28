@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,compose-file,services,multi-container]
 versions: "Docker Compose 5.3, Compose Specification, Docker Engine 29.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Docker Compose
@@ -77,6 +77,7 @@ hello from compose
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | файл, `up`/`down`, сеть и тома проекта |
 | [2. Продвинутая теория](advanced.ru.md) | переменные, `healthcheck` и `depends_on`, профили, override-файлы |
 | [3. Экспертная теория](expert.ru.md) | справочник ключей, внутреннее устройство, подвохи, вопросы с собеседований |

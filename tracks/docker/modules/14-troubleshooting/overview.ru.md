@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,troubleshooting,debugging,docker-logs,docker-inspect,oom,exit-codes,docker-events]
 versions: "Docker Engine 29.6"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Диагностика проблем Docker
@@ -59,6 +59,7 @@ status=exited exit=137 oom=true
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | статус, логи, код выхода, `exec` |
 | [2. Продвинутая теория](advanced.ru.md) | OOM, конфликты, события, место на диске |
 | [3. Экспертная теория](expert.ru.md) | справочник команд, чек-лист, подвохи, вопросы с собеседований |

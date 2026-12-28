@@ -9,7 +9,7 @@ part: 1
 tags: [docker,images,layers,tags,digest,registry,docker-pull,docker-push]
 versions: "Docker Engine 29.6 (containerd image store), Docker Registry 2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Образы и реестры: основы
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [модуль 01](../01-containers-and-docker/basics.ru.md). Вывод — из реальных запусков (Docker Engine 29.6, хранилище образов containerd).
 

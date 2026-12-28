@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,networking,bridge,dns,port-publishing,network-none]
 versions: "Docker Engine 29.6 (Docker Desktop, WSL2)"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Сети Docker
@@ -63,6 +63,7 @@ $ docker run --rm --network learn-net alpine:3.20 wget -qO- http://learn-w1 | he
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | bridge, DNS по имени, `-p`, `none` |
 | [2. Продвинутая теория](advanced.ru.md) | псевдонимы, несколько сетей, привязка порта к интерфейсу |
 | [3. Экспертная теория](expert.ru.md) | драйверы, справочник, внутреннее устройство, подвохи, вопросы с собеседований |
