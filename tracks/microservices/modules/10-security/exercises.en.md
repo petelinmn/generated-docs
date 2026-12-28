@@ -7,9 +7,9 @@ doc: exercises
 slug: 10-security
 part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Microservices security
@@ -20,77 +20,60 @@ updated: 2026-12-23
 
 ## 1. 🟢 Deny by default
 
-**Task:** Implement `allowed(role, action)` from a table: `admin` may do everything, `customer` only `read`. Anything not in the table is denied.
+**Task:** Define role rules: `admin` may do everything, `customer` only read. Everything not in the rule table is denied. Decide `admin delete`, `customer read`, `customer delete`, `guest read`.
 
-**Expected result:**
-
-admin delete: True, customer read: True, customer delete: False, guest read: False
+**Expected result:** allowed, allowed, denied, denied.
 
 <details><summary>Hint</summary>
 
-Keep a dict of role -> set of actions; for an unknown role return an empty set.
+Think about which set of actions a role absent from the table gets.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-RULES = {"admin": {"read", "write", "delete"}, "customer": {"read"}}
+| Role | Allowed actions |
+|---|---|
+| `admin` | read, write, delete |
+| `customer` | read |
+| any other | empty set |
 
-def allowed(role, action):
-    return action in RULES.get(role, set())
+| Request | Decision |
+|---|---|
+| `admin delete` | allowed |
+| `customer read` | allowed |
+| `customer delete` | denied |
+| `guest read` | denied |
 
-print("admin delete:", allowed("admin", "delete"), end=", ")
-print("customer read:", allowed("customer", "read"), end=", ")
-print("customer delete:", allowed("customer", "delete"), end=", ")
-print("guest read:", allowed("guest", "read"))
-```
-
-```text
-admin delete: True, customer read: True, customer delete: False, guest read: False
-```
-
-An unknown role gets an empty set of rights: deny by default.
+An unknown role gets an empty set of rights: this is deny by default.
 
 </details>
+
 
 ## 2. 🟡 Checking expiry and audience
 
-**Task:** Extend token validation: after the signature check `exp` (in seconds) and `aud`. For an expired and a foreign token print the reason.
+**Task:** The order service (audience `orders`) has already verified the signature. The current time is 1000. Decide what to do with three tokens: `exp=2000, aud=orders`; `exp=500, aud=orders`; `exp=2000, aud=payment`. Name the rejection reason and how to make the expiry check testable.
 
-**Expected result:**
-
-ok | expired | wrong audience
+**Expected result:** accept; reject as expired; reject as wrong audience.
 
 <details><summary>Hint</summary>
 
-Compare `exp` with the current time `now` (pass it as a parameter) and `aud` with the expected audience.
+`exp` is compared with the current time, `aud` with the name of the service itself.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-def check(claims, now, audience):
-    if claims["exp"] <= now:
-        return "expired"
-    if claims["aud"] != audience:
-        return "wrong audience"
-    return "ok"
+| Token | `exp` > 1000 | `aud` = `orders` | Decision |
+|---|---|---|---|
+| `exp=2000, aud=orders` | yes | yes | accept |
+| `exp=500, aud=orders` | no | yes | reject: expired |
+| `exp=2000, aud=payment` | yes | no | reject: wrong audience |
 
-now = 1000
-print(check({"exp": 2000, "aud": "orders"}, now, "orders"), end=" | ")
-print(check({"exp": 500, "aud": "orders"}, now, "orders"), end=" | ")
-print(check({"exp": 2000, "aud": "payment"}, now, "orders"))
-```
-
-```text
-ok | expired | wrong audience
-```
-
-The current time is passed as a parameter: the check is deterministic and easy to test.
+To keep the expiry check testable, the current time is passed to it as a parameter (or through a replaceable clock) instead of being read inside: then the same test always gives the same result. In practice a small clock skew between servers (tens of seconds) is tolerated.
 
 </details>
+
 
 ## 3. 🔴 What to put in a token
 

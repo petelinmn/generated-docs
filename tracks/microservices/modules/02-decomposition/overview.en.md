@@ -8,9 +8,9 @@ slug: 02-decomposition
 part: 1
 levels: [1, 2, 3, 4]
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Decomposition
@@ -33,38 +33,17 @@ Decomposition is the choice of boundaries between services. A good boundary foll
 
 ## Minimal example
 
-```python
-from itertools import combinations
-from collections import Counter
+Twelve changes in a quarter; for each pair of services count how often they changed together:
 
-# Which services were changed by each pull request in the last quarter?
-CHANGES = [
-    {"orders", "payment"}, {"orders", "payment"}, {"orders", "payment", "stock"},
-    {"catalog"}, {"catalog"}, {"catalog", "search"}, {"orders", "payment"},
-    {"shipping"}, {"shipping"}, {"stock"}, {"orders", "payment"}, {"catalog"},
-]
+| Pair | Changes together | Share of the changes of the smaller one |
+|---|---|---|
+| orders + payment | 5 | 100% |
+| orders + stock | 1 | 50% |
+| payment + stock | 1 | 50% |
+| catalog + search | 1 | 100% |
 
-together = Counter()
-alone = Counter()
-for change in CHANGES:
-    for s in change:
-        alone[s] += 1
-    for pair in combinations(sorted(change), 2):
-        together[pair] += 1
+`orders` and `payment` only change together: the boundary between them is in question. The last row rests on a single change and proves nothing.
 
-for (a, b), n in together.most_common():
-    share = n / min(alone[a], alone[b])
-    print(f"{a}+{b}: changed together {n} times, {share:.0%} of the changes of the smaller one")
-```
-
-Output:
-
-```text
-orders+payment: changed together 5 times, 100% of the changes of the smaller one
-orders+stock: changed together 1 times, 50% of the changes of the smaller one
-payment+stock: changed together 1 times, 50% of the changes of the smaller one
-catalog+search: changed together 1 times, 100% of the changes of the smaller one
-```
 
 ## When to use and when not
 
@@ -76,7 +55,7 @@ catalog+search: changed together 1 times, 100% of the changes of the smaller one
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | boundary analysis on models, bounded contexts, change coupling |
+| [1. Basics](basics.en.md) | boundary analysis by operations, bounded contexts, change coupling |
 | [2. Advanced](advanced.en.md) | strategic DDD, context map, subdomains, relationship patterns between contexts |
 | [3. Expert](expert.en.md) | size criteria, reversibility of decisions, gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

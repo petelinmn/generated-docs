@@ -7,9 +7,9 @@ doc: quiz
 slug: 08-event-driven
 part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Квиз: Событийно-ориентированная архитектура

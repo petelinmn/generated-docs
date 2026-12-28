@@ -7,9 +7,9 @@ doc: basics
 slug: 05-gateway-and-discovery
 part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Gateway and service discovery: basics
@@ -57,142 +57,98 @@ A gateway is infrastructure, not a place for business logic. As soon as rules li
 
 ## BFF: a gateway per client
 
-Different clients need different data. A web order page needs the full set: composition, customer, history. A mobile app on a slow network needs only status, total and delivery date. A **BFF** (backend for frontend) is a separate gateway for each kind of client, assembling data exactly for its screens.
+Different clients need different data. A web order page needs the full set: contents, customer, history. A mobile app on a slow network needs only the status, the total and the delivery date. A **BFF** (backend for frontend) is a separate gateway for each client type that assembles data for its screens.
 
-```python
-# One gateway, two clients: a generic API versus a backend-for-frontend (BFF).
-ORDER = {"id": 7, "status": "paid", "lines": [{"sku": "book", "qty": 2, "price": 20.0}], "audit": "x" * 200,
-         "customer": {"name": "Ada", "address": "10 Downing St", "history": list(range(50))}}
-calls = 0
-def orders_api(oid):  global calls; calls += 1; return ORDER
-def delivery_api(oid): global calls; calls += 1; return {"eta": "2026-12-30"}
-
-def web_bff(oid):
-    order, delivery = orders_api(oid), delivery_api(oid)
-    return {"id": order["id"], "status": order["status"], "lines": order["lines"],
-            "customer": order["customer"], "eta": delivery["eta"]}
-
-def mobile_bff(oid):
-    order, delivery = orders_api(oid), delivery_api(oid)
-    total = sum(l["qty"] * l["price"] for l in order["lines"])
-    return {"id": order["id"], "status": order["status"], "total": total, "eta": delivery["eta"]}
-
-for name, bff in (("web", web_bff), ("mobile", mobile_bff)):
-    calls = 0
-    body = bff(7)
-    print(f"{name:7} backend calls={calls}, fields={sorted(body)}, size={len(str(body))} chars")
+```mermaid
+sequenceDiagram
+    participant W as Web
+    participant WB as Web BFF
+    participant MB as Mobile BFF
+    participant O as Orders
+    participant D as Delivery
+    W->>WB: order 7
+    WB->>O: order data
+    WB->>D: delivery date
+    WB-->>W: id, status, lines, customer, eta
+    Note over MB,D: for the mobile app
+    MB->>O: order data
+    MB->>D: delivery date
+    Note over MB: computes the total, drops the rest
 ```
 
-Output:
+| BFF | Calls to services | Response fields |
+|---|---|---|
+| web | 2 | `id`, `status`, `lines`, `customer`, `eta` |
+| mobile | 2 | `id`, `status`, `total`, `eta` |
 
-```text
-web     backend calls=2, fields=['customer', 'eta', 'id', 'lines', 'status'], size=361 chars
-mobile  backend calls=2, fields=['eta', 'id', 'status', 'total'], size=63 chars
-```
 
 ### Walk-through
 
-- Both BFFs call two services (`backend calls=2`): orders and delivery. Assembling the answer is done by the BFF, not by the client.
-- The web variant returns five fields (361 characters), including the customer profile and the order composition.
-- The mobile variant returns four fields and an already computed `total` (63 characters): six times less data for a slow network.
-- A shared gateway for all clients has to return the maximum or grow complicated with "which fields are needed" parameters. A BFF is simpler: each belongs to the client's team, and it changes it together with the interface.
-- The risk of BFFs is duplicated logic between them; shared logic is moved into services below, not into a library between gateways.
+- Both BFFs call two services: orders and delivery. Assembling the answer is the BFF's job, not the client's.
+- The web variant returns the customer profile and the order lines.
+- The mobile variant returns a computed total instead of order lines: the response is several times smaller, which matters on a slow network.
+- A single gateway for all clients has to return the maximum or grow "which fields" parameters. A BFF is simpler: each belongs to the client's team, which changes it together with the UI.
+- The risk of BFFs is duplicated logic between them; common parts are pushed into services below, not into a library shared by gateways.
+
 
 ## Service discovery
 
-Service instances keep changing: scaling adds new ones, restarts change addresses, failures remove old ones. An address hard-coded in configuration soon becomes stale. **Service discovery** solves "where does service X live now": on start, instances register in a **registry** (service registry), and clients ask the registry for the addresses of live instances.
+Service instances keep changing: scaling adds new ones, restarts change addresses, failures remove old ones. An address hard-coded in configuration goes stale quickly. **Service discovery** answers "where is service X now": instances register in a **service registry** at startup, and clients ask it for the addresses of live instances.
 
-```python
-import itertools
+| Time | Event | Registry records (expire at) | What a lookup of `orders` returns |
+|---|---|---|---|
+| 0 | three instances registered, TTL 10 | .1 (10), .2 (10), .3 (10) | .1, .2, .3 |
+| 5 | .2 crashed and stopped renewing | unchanged | .1, .2, .3 |
+| 8 | .1 and .3 renewed | .1 (18), .2 (10), .3 (18) | .1, .2, .3 |
+| 12 | .2 expired | .1 (18), .3 (18) | .1, .3 |
 
-class Registry:
-    """Service registry: instances register with a time-to-live and must renew it."""
-    def __init__(self, ttl=10): self.ttl = ttl; self.now = 0; self.items = {}
-    def register(self, service, address): self.items[(service, address)] = self.now + self.ttl
-    def renew(self, service, address): self.register(service, address)
-    def lookup(self, service):
-        return sorted(a for (s, a), exp in self.items.items() if s == service and exp > self.now)
+The client alternates requests between the returned addresses: .1, .3, .1, .3, .1.
 
-reg = Registry(ttl=10)
-for addr in ("10.0.0.1", "10.0.0.2", "10.0.0.3"):
-    reg.register("orders", addr)
-print("t=0  instances:", reg.lookup("orders"))
-
-reg.now = 8
-reg.renew("orders", "10.0.0.1"); reg.renew("orders", "10.0.0.3")   # .2 stopped renewing (crashed)
-reg.now = 12
-print("t=12 instances:", reg.lookup("orders"))
-
-# Client-side load balancing: rotate over what the registry returns.
-rr = itertools.cycle(reg.lookup("orders"))
-print("requests go to:", [next(rr) for _ in range(5)])
-```
-
-Output:
-
-```text
-t=0  instances: ['10.0.0.1', '10.0.0.2', '10.0.0.3']
-t=12 instances: ['10.0.0.1', '10.0.0.3']
-requests go to: ['10.0.0.1', '10.0.0.3', '10.0.0.1', '10.0.0.3', '10.0.0.1']
-```
 
 ### Walk-through
 
-- At `t=0` three `orders` instances are registered.
-- Every record has a **time to live** (TTL, 10 units): the instance must renew it periodically (heartbeat). By moment 8 only `.1` and `.3` renewed: `.2` "crashed" and did not.
-- At `t=12` the record of `.2` expired, and the registry does not return it (`['10.0.0.1', '10.0.0.3']`). Without human intervention the dead instance dropped out.
-- The client, having the list, **balances** requests among the live ones: round robin (`.1`, `.3`, `.1`, …). This is called client-side balancing.
-- The registry is a critical component: its unavailability must not stop work. Clients cache the last list they received, and the registry is run as a cluster.
+- Every record has a **time to live** (TTL): the instance has to renew it periodically (heartbeat). A crashed instance does not.
+- Between the crash and the expiry (from 5 to 10) the registry still returns the dead address: this is the window where retries help.
+- The dead instance disappeared from the results without human action.
+- Having the list, the client **balances** requests between live instances. This is called client-side load balancing.
+- The registry is a critical component: its unavailability must not stop work. Clients cache the last list, and the registry runs as a cluster.
 
-In Kubernetes this role is played by a Service and DNS: the orchestrator watches instance health and updates the list of addresses, and the client needs only the service name ([Kubernetes](../../../kubernetes/overview.en.md)).
+In Kubernetes this role is taken by Service and DNS: the orchestrator watches instance health and updates the address list, and the client only needs the service name ([Kubernetes](../../../kubernetes/overview.en.md)).
+
 
 ## Load balancing
 
-When there are several instances, one must decide who takes the next request.
+With several instances you have to decide who takes the next request.
 
 | Strategy | How it works | Weak spot |
 |---|---|---|
-| round robin | instances in turn | ignores different speed and load |
-| least loaded | the request goes to whoever frees first | needs load accounting |
-| random | a random instance | possible uneven skew |
-| by key hash | the same key goes to the same instance | unevenness with unequal keys |
+| round-robin | instances in turn | ignores different speed and load |
+| least-loaded | the one that frees first gets the request | needs load tracking |
+| random | a random instance | can become skewed |
+| key hashing | the same key goes to the same instance | uneven with uneven keys |
 
-```python
-import random
+Three instances, a request arrives every 2.2 ms on average. Two need 3 ms per request, the third 12 ms:
 
-def simulate(policy, requests=3000, seed=2):
-    """Three instances, one is 4x slower. Each request takes `cost` ms on its instance."""
-    rnd = random.Random(seed)
-    speed = {"a": 1.0, "b": 1.0, "c": 4.0}        # c is slow
-    free_at = {k: 0.0 for k in speed}             # when the instance becomes free
-    names = list(speed); rr = 0; total_wait = 0.0; t = 0.0
-    for _ in range(requests):
-        t += rnd.expovariate(1 / 2.2)             # arrival
-        if policy == "round-robin":
-            pick = names[rr % 3]; rr += 1
-        else:                                      # least-loaded: the instance that frees first
-            pick = min(names, key=lambda k: free_at[k])
-        start = max(t, free_at[pick])
-        total_wait += start - t
-        free_at[pick] = start + 3.0 * speed[pick]
-    return total_wait / requests
-
-for p in ("round-robin", "least-loaded"):
-    print(f"{p:13} average wait in queue: {simulate(p):8.1f} ms")
+```mermaid
+flowchart LR
+    R["stream: a request every 2.2 ms"] --> LB[round-robin balancer]
+    LB -->|"every 6.6 ms"| A["a: 3 ms, idle half the time"]
+    LB -->|"every 6.6 ms"| B["b: 3 ms, idle half the time"]
+    LB -->|"every 6.6 ms"| C["c: 12 ms, cannot keep up: the queue grows"]
 ```
 
-Output:
+| Instance under round-robin | A request arrives every | Processes in | Queue |
+|---|---|---|---|
+| a, b | 6.6 ms | 3 ms | does not build up |
+| c | 6.6 ms | 12 ms | grows without bound |
 
-```text
-round-robin   average wait in queue:    894.2 ms
-least-loaded  average wait in queue:      0.7 ms
-```
 
 ### Walk-through
 
-- One of three instances is four times slower than the others. With round robin it gets a third of the requests that it cannot process: the queue grows, and the average wait is about 894 ms.
-- With least loaded the slow instance gets fewer requests, and the wait is under a millisecond (0.7 ms).
-- The conclusion: round robin is good for equal instances and short requests; with inequality, load-aware balancing is better. Health checks complement the balancer: an instance that fails a check is taken out of rotation.
+- Under round-robin the slow instance gets a third of the requests, which it cannot process in time: its queue grows and the average wait of the whole system reaches hundreds of milliseconds.
+- Under least-loaded the slow instance gets fewer requests, as many as it can handle, and the wait stays near zero: the total capacity is more than enough.
+- Conclusion: round-robin suits identical instances and short requests; with unequal ones it is better to account for load. Health checks complement the balancer: an instance that fails them is taken out of rotation.
+
 
 ## Configuration
 
@@ -221,17 +177,18 @@ More on API design is in [system design](../../../system-design/modules/05-api-d
 
 ## Try it yourself
 
-1. In the registry model stop renewing for `.1` too. Which addresses does `lookup` return at moment 12 and what do clients get?
-2. Add a third client (a partner) to `bff` who needs only `id` and `status`. How many calls to services does it make?
-3. In `balance` make the slow instance three times slower (`3.0`) instead of four. How does the average wait change with round robin?
+1. In the registry example `.1` stops renewing too. Which addresses does a lookup return at time 12 and what do clients get?
+2. A third BFF appears, for a partner who needs only `id` and `status`. How many service calls does it need?
+3. The slow instance needs 9 ms per request instead of 12. Does round-robin become stable?
 
 <details><summary>Answers</summary>
 
-1. One address `10.0.0.3` remains: all requests go to it, and it may not cope: losing instances increases the load on the remaining ones.
-2. It still calls orders, but does not have to call delivery: one call is enough. A BFF calls only what its client needs.
-3. The average wait with round robin falls to about 395 ms (instead of 894), but stays huge: the slow instance needs 9 ms per request while about one request arrives for it every 6.6 ms, so it is still overloaded. Least loaded gives 0.6 ms. Inequality of instances makes round robin unstable while the speed of any instance is below its share of the flow.
+1. Only `.3` remains: all requests go to it and it may not cope — losing instances raises the load on the rest.
+2. One: the orders service is enough, delivery is not needed. A BFF calls only what its client needs.
+3. No: requests reach it every 6.6 ms and it takes 9 ms, so the queue still grows. It becomes stable only when the processing time is below the arrival interval.
 
 </details>
+
 
 ## Common beginner mistakes
 

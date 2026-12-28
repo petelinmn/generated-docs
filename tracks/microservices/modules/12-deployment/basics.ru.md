@@ -7,9 +7,9 @@ doc: basics
 slug: 12-deployment
 part: 2
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Развёртывание микросервисов: базовая теория
@@ -44,47 +44,20 @@ flowchart LR
     C -. проверка здоровья провалена .-> H[остановка и откат]
 ```
 
-```python
-# Rolling update with a health gate vs replacing everything at once.
-import random
-random.seed(3)
+Пример: 10 экземпляров, новая версия проваливает половину своих запросов.
 
-def handle(version):
-    return version != "v2-bad" or random.random() > 0.5      # the bad build fails half of the requests
+| Стратегия | Заменено до остановки | Доля запросов на новую версию | Ожидаемая доля ошибок по всей системе |
+|---|---|---|---|
+| все сразу | 10 из 10 | 100 % | 50 % |
+| по одному с проверкой, порог 5 % | 2 из 10, затем остановка | 20 % на втором шаге | около 10 % на этом шаге |
 
-def deploy(gate, instances=10, per_step=20):
-    versions = ["v1"] * instances
-    failed = total = 0
-    for step in range(1, instances + 1):
-        # replace one instance per step (all-at-once: all of them in the first step)
-        upto = step if gate else instances
-        for i in range(upto):
-            versions[i] = "v2-bad"
-        for _ in range(per_step):
-            total += 1
-            failed += not handle(random.choice(versions))
-        if gate and failed / total > 0.05:
-            return f"gated rolling : halted after {step}/{instances} instances, failed {failed}/{total}"
-        if not gate and step == 1:
-            break
-    return f"all at once   : replaced {instances}/{instances}, failed {failed}/{total}"
-
-print(deploy(gate=False))
-print(deploy(gate=True))
-```
-
-Вывод:
-
-```text
-all at once   : replaced 10/10, failed 13/20
-gated rolling : halted after 2/10 instances, failed 6/40
-```
 
 ### Разбор
 
-- «Всё сразу» заменило все 10 экземпляров плохой версией: 13 из 20 запросов провалились. Откат возможен, но пользователи уже пострадали.
-- Плавное обновление с проверкой остановилось после замены 2 из 10 экземпляров: провалилось 6 из 40 запросов. Остальные 8 экземпляров остались на рабочей версии.
-- Условие остановки — доля ошибок выше 5 %. Без проверки здоровья плавное обновление не защищает: оно просто медленнее катит плохую версию.
+- «Всё сразу» заменяет все экземпляры плохой версией: проваливается половина запросов. Откат возможен, но пользователи уже пострадали.
+- Плавное обновление с проверкой останавливается после двух экземпляров из десяти. Остальные 8 остаются на рабочей версии.
+- Условие остановки — доля ошибок выше порога (здесь 5 %). Без проверки здоровья плавное обновление не защищает: оно просто медленнее катит плохую версию.
+
 
 ## Blue-green
 
@@ -103,82 +76,58 @@ flowchart LR
 
 **Канарейка** (canary) направляет на новую версию малую долю трафика (например, 5 %) и сравнивает метрики с стабильной версией. Если всё хорошо, долю наращивают; если плохо, возвращают.
 
-```python
-# Canary: send a small share of traffic to the new version and compare error rates.
-import random
-random.seed(11)
-
-def request(version):
-    fail_rate = {"stable": 0.01, "canary": 0.20}[version]       # the canary build is faulty
-    return random.random() > fail_rate
-
-def run(share, n=1000):
-    stats = {"stable": [0, 0], "canary": [0, 0]}                # [requests, failures]
-    for _ in range(n):
-        v = "canary" if random.random() < share else "stable"
-        stats[v][0] += 1
-        stats[v][1] += not request(v)
-    return stats
-
-stats = run(share=0.05)
-for v, (r, f) in stats.items():
-    print(f"{v:7} requests={r:4} failures={f:3} rate={f / r:.1%}")
-total_fail = sum(f for _, f in stats.values())
-print(f"users affected by the faulty build: {stats['canary'][1]} of 1000 requests (total failures {total_fail})")
+```mermaid
+flowchart LR
+    U[1000 запросов] --> R{Маршрутизатор}
+    R -->|95 %| S["стабильная v1<br/>ошибок около 1 %"]
+    R -->|5 %| C["канарейка v2<br/>ошибок около 20 %"]
+    S --> M[сравнение метрик]
+    C --> M
+    M -->|канарейка хуже| B[вернуть трафик на v1]
+    M -->|не хуже| G[увеличить долю]
 ```
 
-Вывод:
+| Доля канарейки | Запросов на v2 из 1000 | Из них с ошибкой (около 20 %) |
+|---|---|---|
+| 5 % | около 50 | около 10 |
+| 50 % | около 500 | около 100 |
+| 100 % | 1000 | около 200 |
 
-```text
-stable  requests= 955 failures=  3 rate=0.3%
-canary  requests=  45 failures=  7 rate=15.6%
-users affected by the faulty build: 7 of 1000 requests (total failures 10)
-```
 
 ### Разбор
 
-- Канарейка получила 45 из 1000 запросов (около 5 %); у неё 15,6 % ошибок против 0,3 % у стабильной версии.
-- Разница очевидна по метрикам, а пострадали только 7 запросов из 1000. При выкате на всех плохая версия затронула бы десятки процентов трафика.
+- При доле 5 % канарейка получает около 50 запросов из 1000; доля ошибок на ней в десятки раз выше, чем на стабильной версии.
+- Разница очевидна по метрикам, а пострадавших около десяти из тысячи. При выкате на всех плохая версия затронула бы пятую часть трафика.
 - Ограничение: канарейка требует наблюдаемости ([09 · Наблюдаемость](../09-observability/overview.ru.md)) и достаточного трафика, чтобы разница стала заметной.
+
 
 ## Выключатель функции
 
 Иногда проблему лучше не откатывать развёртыванием. **Выключатель функции** (feature flag) — условие в коде, которое включает функцию без нового развёртывания. Код с новой возможностью выкатывают «выключенным», потом включают для тестировщиков, затем для всех. При проблемах функцию выключают сразу.
 
-```python
-# Feature flag: deploy the code dark, turn the feature on for a group without a new deployment.
-flags = {"new_checkout": {"enabled": False, "users": set()}}
-
-def checkout(user):
-    f = flags["new_checkout"]
-    if f["enabled"] or user in f["users"]:
-        return "new checkout"
-    return "old checkout"
-
-print("before :", checkout("ada"), "|", checkout("bob"))
-flags["new_checkout"]["users"].add("ada")             # internal tester only
-print("tester :", checkout("ada"), "|", checkout("bob"))
-flags["new_checkout"]["enabled"] = True               # open for everyone
-print("all    :", checkout("ada"), "|", checkout("bob"))
-flags["new_checkout"].update(enabled=False, users=set())   # instant "rollback" without redeploy
-print("off    :", checkout("ada"), "|", checkout("bob"))
+```mermaid
+stateDiagram-v2
+    [*] --> Выключена: код выкачен
+    Выключена --> Тестировщики: добавить ada в список
+    Тестировщики --> ДляВсех: включить общий флаг
+    ДляВсех --> Выключена: сбросить флаг и список
 ```
 
-Вывод:
+| Состояние | Что видит `ada` (тестировщик) | Что видит `bob` |
+|---|---|---|
+| выключена | старое оформление | старое оформление |
+| только тестировщики | новое | старое |
+| для всех | новое | новое |
+| выключена снова | старое | старое |
 
-```text
-before : old checkout | old checkout
-tester : new checkout | old checkout
-all    : new checkout | new checkout
-off    : old checkout | old checkout
-```
 
 ### Разбор
 
-- Сначала новое оформление заказа выключено у всех (`before`).
-- Для тестировщика `ada` включено, у `bob` нет (`tester`), затем включено для всех (`all`).
-- Выключение сбрасывает и включение для отдельных пользователей (`off`: у `ada` тоже старое). Если сбросить только общий флаг, список тестировщиков продолжит работать: выключатель должен выключать полностью.
+- Сначала новое оформление заказа выключено у всех.
+- Затем включено для тестировщика `ada`, а у `bob` нет; потом включено для всех.
+- Выключение должно сбрасывать и включение для отдельных пользователей. Если сбросить только общий флаг, список тестировщиков продолжит работать: выключатель должен выключать полностью.
 - Развёртывание кода и включение возможности разделены: выпуск перестаёт быть событием риска.
+
 
 ## GitOps
 
@@ -253,17 +202,18 @@ off    : old checkout | old checkout
 
 ## Попробуйте сами
 
-1. В модели канарейки увеличьте долю до 50 %. Сколько запросов пострадает?
-2. В модели выключателя после `off` сбросьте только `enabled`, но не `users`. Что увидит `ada`?
+1. В примере с канарейкой увеличили долю до 50 %. Сколько запросов из 1000 пострадает?
+2. В примере с выключателем сбросили только общий флаг, но не список тестировщиков. Что увидит `ada`?
 3. Сколько экземпляров нужно на время выпуска в blue-green, если сервис работает на 10?
 
 <details><summary>Ответы</summary>
 
-1. 91 из 1000 запросов (против 7 при 5 %): чем больше доля, тем больше ущерб от плохой версии.
-2. Старого оформления не будет: `ada` по-прежнему видит новое, потому что список тестировщиков остался. Выключатель должен сбрасывать всё.
+1. Около 100 (против 10 при 5 %): чем больше доля, тем больше ущерб от плохой версии.
+2. Новое оформление: список тестировщиков остался. Выключатель должен сбрасывать всё.
 3. Около 20: два полных комплекта (текущий и новый) на время переключения.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

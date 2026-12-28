@@ -7,9 +7,9 @@ doc: expert
 slug: 16-organization
 part: 3
 tags: [conways-law, team-topologies, ownership, cognitive-load, platform-team, organization]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Organisation and Conway's law: expert
@@ -84,7 +84,7 @@ The trade-off: **specialisation versus independence**. The choice depends on the
 4. The team's load (number of services, incidents) is measured and bounded.
 5. Team boundaries match bounded contexts.
 6. There is a self-service platform, not a request queue.
-7. Agreements between teams are formalised as contracts ([[15]]).
+7. Agreements between teams are formalised as contracts ([15 · Versioning and contract evolution](../15-versioning-and-evolution/overview.en.md)).
 
 ## Interview questions
 

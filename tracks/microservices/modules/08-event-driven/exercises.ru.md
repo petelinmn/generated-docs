@@ -7,9 +7,9 @@ doc: exercises
 slug: 08-event-driven
 part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Событийно-ориентированная архитектура
@@ -20,11 +20,9 @@ updated: 2026-12-23
 
 ## 1. 🟢 Состояние из событий
 
-**Задача:** Реализуйте свёртку журнала событий для счёта: события `Deposited(amount)` и `Withdrawn(amount)`. Выведите баланс.
+**Задача:** В журнале счёта два события: `Deposited(100)` и `Withdrawn(30)`. Задайте правило свёртки для каждого вида события и вычислите баланс по шагам.
 
-**Ожидаемый результат:**
-
-balance = 70
+**Ожидаемый результат:** баланс 70.
 
 <details><summary>Подсказка</summary>
 
@@ -34,66 +32,52 @@ balance = 70
 
 <details><summary>Решение</summary>
 
-```python
-events = [("Deposited", 100), ("Withdrawn", 30)]
+Правила: `Deposited(x)` прибавляет `x` к балансу, `Withdrawn(x)` вычитает.
 
-def apply(balance, event):
-    kind, amount = event
-    return balance + amount if kind == "Deposited" else balance - amount
-
-balance = 0
-for e in events:
-    balance = apply(balance, e)
-print("balance =", balance)
-```
-
-```text
-balance = 70
-```
+| Шаг | Событие | Баланс |
+|---|---|---|
+| 0 | — | 0 |
+| 1 | `Deposited(100)` | 100 |
+| 2 | `Withdrawn(30)` | 70 |
 
 Баланс не хранится, а вычисляется из журнала.
 
 </details>
 
+
 ## 2. 🟡 Оптимистичная блокировка
 
-**Задача:** Реализуйте добавление события с проверкой ожидаемой версии: при несовпадении версии выбрасывайте ошибку.
+**Задача:** Два писателя прочитали пустой журнал заказа (версия 0) и оба добавляют событие. Спроектируйте добавление с проверкой ожидаемой версии так, чтобы вторая запись была отклонена.
 
-**Ожидаемый результат:**
-
-ok, rejected: expected version 0, actual 1
+**Ожидаемый результат:** первая запись принята, вторая отклонена: ожидалась версия 0, фактическая — 1.
 
 <details><summary>Подсказка</summary>
 
-Версия — длина журнала; сравните её с ожидаемой перед добавлением.
+Версия — длина журнала агрегата; сравнение и добавление должны быть одной операцией.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-log = []
-
-def append(event, expected_version):
-    if len(log) != expected_version:
-        raise ValueError(f"expected version {expected_version}, actual {len(log)}")
-    log.append(event)
-
-append("OrderPlaced", 0)
-print("ok", end=", ")
-try:
-    append("OrderPlaced", 0)          # a concurrent writer with a stale version
-except ValueError as e:
-    print("rejected:", e)
+```mermaid
+sequenceDiagram
+    participant A as Писатель A
+    participant L as Журнал заказа
+    participant B as Писатель B
+    A->>L: прочитать
+    L-->>A: версия 0
+    B->>L: прочитать
+    L-->>B: версия 0
+    A->>L: добавить, ожидаю 0
+    L-->>A: принято, версия 1
+    B->>L: добавить, ожидаю 0
+    L-->>B: отклонено, фактическая версия 1
 ```
 
-```text
-ok, rejected: expected version 0, actual 1
-```
-
-Вторая запись использовала устаревшую версию и отклонена: параллельное изменение не потеряно.
+В базе это уникальный ключ по паре «идентификатор агрегата, номер события»: вторая вставка с тем же номером нарушает ключ. Отклонённый писатель заново читает журнал, перепроверяет правила на новом состоянии и повторяет команду или отказывает.
 
 </details>
+
 
 ## 3. 🔴 Выбор подхода
 

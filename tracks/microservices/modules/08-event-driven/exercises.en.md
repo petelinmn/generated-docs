@@ -7,9 +7,9 @@ doc: exercises
 slug: 08-event-driven
 part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Event-driven architecture
@@ -20,80 +20,64 @@ updated: 2026-12-23
 
 ## 1. 🟢 State from events
 
-**Task:** Implement a fold over an event log for an account: events `Deposited(amount)` and `Withdrawn(amount)`. Print the balance.
+**Task:** An account log holds two events: `Deposited(100)` and `Withdrawn(30)`. Define the fold rule for each event kind and compute the balance step by step.
 
-**Expected result:**
-
-balance = 70
+**Expected result:** balance 70.
 
 <details><summary>Hint</summary>
 
-Start from zero and apply events in order.
+Start from zero and apply the events in order.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-events = [("Deposited", 100), ("Withdrawn", 30)]
+Rules: `Deposited(x)` adds `x` to the balance, `Withdrawn(x)` subtracts it.
 
-def apply(balance, event):
-    kind, amount = event
-    return balance + amount if kind == "Deposited" else balance - amount
+| Step | Event | Balance |
+|---|---|---|
+| 0 | — | 0 |
+| 1 | `Deposited(100)` | 100 |
+| 2 | `Withdrawn(30)` | 70 |
 
-balance = 0
-for e in events:
-    balance = apply(balance, e)
-print("balance =", balance)
-```
-
-```text
-balance = 70
-```
-
-The balance is not stored but computed from the log.
+The balance is not stored, it is computed from the log.
 
 </details>
+
 
 ## 2. 🟡 Optimistic locking
 
-**Task:** Implement appending an event with an expected-version check: raise an error when the version does not match.
+**Task:** Two writers have read an empty order log (version 0) and both append an event. Design the append with an expected-version check so that the second write is rejected.
 
-**Expected result:**
-
-ok, rejected: expected version 0, actual 1
+**Expected result:** the first write is accepted, the second rejected: expected version 0, actual 1.
 
 <details><summary>Hint</summary>
 
-The version is the log length; compare it with the expected one before appending.
+The version is the length of the aggregate's log; the comparison and the append must be one operation.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-log = []
-
-def append(event, expected_version):
-    if len(log) != expected_version:
-        raise ValueError(f"expected version {expected_version}, actual {len(log)}")
-    log.append(event)
-
-append("OrderPlaced", 0)
-print("ok", end=", ")
-try:
-    append("OrderPlaced", 0)          # a concurrent writer with a stale version
-except ValueError as e:
-    print("rejected:", e)
+```mermaid
+sequenceDiagram
+    participant A as Writer A
+    participant L as Order log
+    participant B as Writer B
+    A->>L: read
+    L-->>A: version 0
+    B->>L: read
+    L-->>B: version 0
+    A->>L: append, expecting 0
+    L-->>A: accepted, version 1
+    B->>L: append, expecting 0
+    L-->>B: rejected, actual version 1
 ```
 
-```text
-ok, rejected: expected version 0, actual 1
-```
-
-The second write used a stale version and was rejected: the concurrent change is not lost.
+In a database this is a unique key on the pair "aggregate id, event number": the second insert with the same number violates the key. The rejected writer reads the log again, rechecks the rules on the new state and retries the command or refuses.
 
 </details>
+
 
 ## 3. 🔴 Choosing an approach
 

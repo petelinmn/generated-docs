@@ -7,9 +7,9 @@ doc: advanced
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Resilience: advanced
@@ -51,54 +51,30 @@ To reduce tail latency, read requests are sent to a second instance if the first
 
 ## Retry amplification and the budget in numbers
 
-Three attempts at every level of a chain look harmless while the dependency at the bottom works. The model counts calls during a total outage and compares them with a budget that allows retries of no more than 10% of requests.
+Three attempts at every level of a chain look harmless while the dependency at the bottom works. When it fails completely, the calls multiply:
 
-```python
-# Retries multiply through layers; a retry budget caps the extra load.
-def calls_at_bottom(layers, attempts):
-    if layers == 0:
-        return 1
-    return sum(calls_at_bottom(layers - 1, attempts) for _ in range(attempts))
-
-for layers in (1, 2, 3):
-    print(f"layers={layers}: one request -> {calls_at_bottom(layers, 3)} calls when all fail")
-
-class RetryBudget:
-    def __init__(self, ratio):
-        self.ratio, self.requests, self.retries = ratio, 0, 0
-
-    def request(self):
-        self.requests += 1
-
-    def try_retry(self):
-        if self.retries + 1 > self.requests * self.ratio:
-            return False
-        self.retries += 1
-        return True
-
-budget, calls = RetryBudget(0.1), 0
-for _ in range(1000):                       # the dependency is down
-    budget.request()
-    calls += 1
-    for _ in range(2):
-        if not budget.try_retry():
-            break
-        calls += 1
-print(f"with a 10% budget: 1000 requests -> {calls} calls instead of 3000")
+```mermaid
+flowchart LR
+    U["1 user request"] -->|3 attempts| A[service A]
+    A -->|"3 for each: 9"| B[service B]
+    B -->|"3 for each: 27"| C["failed C"]
 ```
 
-Output:
+| Levels with three attempts | Calls at the bottom per request |
+|---|---|
+| 1 | 3 |
+| 2 | 9 |
+| 3 | 27 |
 
-```text
-layers=1: one request -> 3 calls when all fail
-layers=2: one request -> 9 calls when all fail
-layers=3: one request -> 27 calls when all fail
-with a 10% budget: 1000 requests -> 1100 calls instead of 3000
-```
+A retry budget limits the extra load to a share of ordinary traffic. At one level, with the dependency down and 1,000 requests:
 
-The load grows as a product: 3 × 3 × 3 = 27 calls for one user request, exactly when the dependency is at its worst. A budget limits the addition to a share of normal traffic: 1100 calls instead of 3000 at one level. Isolated failures are still retried, because they do not use up the whole budget.
+| Policy | Calls to the dependency |
+|---|---|
+| three attempts, no budget | 3,000 |
+| 10% retry budget | 1,100 |
 
-Real implementations count the budget over a sliding window and add a small minimum of retries, so that a service with rare requests is not left without them.
+The load grows as a product, and does so when the dependency is at its worst. Single failures are still retried under a budget because it is not used up on them. Real implementations count the budget in a sliding window and add a small minimum of retries so that a service with rare requests is not left without any.
+
 
 ## When to use
 

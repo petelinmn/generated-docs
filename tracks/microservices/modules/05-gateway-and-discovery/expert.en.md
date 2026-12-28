@@ -7,9 +7,9 @@ doc: expert
 slug: 05-gateway-and-discovery
 part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Gateway and service discovery: expert
@@ -22,7 +22,7 @@ Builds on the [basics](basics.en.md) and [advanced](advanced.en.md) levels.
 
 ## Under the hood: why round robin breaks with unequal instances
 
-An instance's queue is stable if the arrival rate is below the processing rate. With round robin every instance gets an equal share of the flow regardless of power: the slow one has a processing rate below the arrival rate, and its queue grows without bound (in the model the average wait is about 894 ms against 0.7 ms). A load-based strategy directs requests where they will be freed sooner, and the queue stays short. A side effect: a load-based strategy needs fresh load data, and stale data can send everyone to one instance (a "herd effect").
+An instance's queue is stable if the arrival rate is below the processing rate. With round robin every instance gets an equal share of the flow regardless of power: the slow one has a processing rate below the arrival rate, and its queue grows without bound (in the basics example this is the slow instance). A load-based strategy directs requests where they will be freed sooner, and the queue stays short. A side effect: a load-based strategy needs fresh load data, and stale data can send everyone to one instance (a "herd effect").
 
 ## Reference
 

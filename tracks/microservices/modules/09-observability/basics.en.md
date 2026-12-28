@@ -7,9 +7,9 @@ doc: basics
 slug: 09-observability
 part: 2
 tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Observability: basics
@@ -49,128 +49,101 @@ flowchart LR
 
 ## Correlation id
 
-In a monolith all logs of one request sit in one file, one after another. In microservices the records of different services are interleaved. A **correlation id** is an identifier created at the entry and passed into every call (usually in a header); every log record contains it.
+In a monolith all log lines of one request sit together in one file. In microservices lines from different services are interleaved. A **correlation id** is an identifier created at the entry and passed with every call (usually in a header); every log line carries it.
 
-```python
-# Correlation id: one id travels through all services so logs can be joined.
-logs = []
-
-def log(service, cid, msg):
-    logs.append((service, cid, msg))
-
-def payment(cid):
-    log("payment", cid, "charge started")
-
-def orders(cid):
-    log("orders", cid, "order received")
-    payment(cid)                          # the id is passed along with the call
-    log("orders", cid, "order done")
-
-orders("req-1")
-orders("req-2")
-print("all logs   :", len(logs))
-print("for req-1  :")
-for s, c, m in logs:
-    if c == "req-1":
-        print(f"  {s:8} {m}")
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant O as Orders
+    participant P as Payment
+    C->>O: request (id req-1 created)
+    Note over O: log req-1: order received
+    O->>P: charge (req-1)
+    Note over P: log req-1: charge started
+    P-->>O: done
+    Note over O: log req-1: order done
 ```
 
-Output:
+The shared log after two requests, `req-1` and `req-2`:
 
-```text
-all logs   : 6
-for req-1  :
-  orders   order received
-  payment  charge started
-  orders   order done
-```
+| # | Service | id | Message |
+|---|---|---|---|
+| 1 | orders | req-1 | order received |
+| 2 | orders | req-2 | order received |
+| 3 | payment | req-1 | charge started |
+| 4 | payment | req-2 | charge started |
+| 5 | orders | req-1 | order done |
+| 6 | orders | req-2 | order done |
+
 
 ### Walkthrough
 
-- Two requests (`req-1`, `req-2`) produced six records, interleaved between services.
-- Filtering by `req-1` shows the whole history of one request: `order received → charge started → order done`, including the payment service record.
-- This works because `orders` passed `cid` to `payment`. If it is not passed, the payment records are lost for that request: passing the identifier is the main rule.
+- Two requests (`req-1`, `req-2`) produced six lines interleaved between services.
+- Filtering by `req-1` (rows 1, 3, 5) shows the whole story of one request: `order received → charge started → order done`, including the payment service's line.
+- It works because the order service passed the id on to payment. Without that, the payment lines are lost for this request: passing the id on is the main rule.
+
 
 ## Metrics and percentiles
 
-A **metric** is a number that changes over time: request count, error rate, duration. For duration the average misleads: a small share of very slow requests barely moves the average, yet real users suffer.
+A **metric** is a number that changes over time: request count, error rate, duration. For durations the average misleads: a small share of very slow requests barely moves it, but real users suffer.
 
-```python
-# Metrics and percentiles: the average hides the slow tail.
-import random
-random.seed(7)
-lat = [random.uniform(20, 60) for _ in range(980)] + [random.uniform(900, 1500) for _ in range(20)]
-lat.sort()
+Example: 1000 requests, 980 of them fast (20–60 ms) and 20 very slow (0.9–1.5 s).
 
-def pct(p):
-    return lat[int(len(lat) * p / 100) - 1]
-
-print(f"avg  = {sum(lat) / len(lat):6.1f} ms")
-print(f"p50  = {pct(50):6.1f} ms")
-print(f"p99  = {pct(99):6.1f} ms")
+```mermaid
+flowchart LR
+    A["980 requests<br/>20–60 ms"] --- B["20 requests<br/>900–1500 ms"]
+    B -.-> T["tail: 2% of requests"]
 ```
 
-Output:
+| Indicator | Approximate value | What it shows |
+|---|---|---|
+| average | about 60 ms | looks acceptable |
+| p50 (median) | about 40 ms | even better |
+| p95 | about 60 ms | the tail is invisible |
+| p99 | over 1 s | the tail shows |
 
-```text
-avg  =   61.4 ms
-p50  =   39.0 ms
-p99  = 1165.2 ms
-```
 
 ### Walkthrough
 
-- Of 1000 requests 20 (2 %) are very slow (0.9–1.5 s), the rest fast (20–60 ms).
-- The average of 61.4 ms looks acceptable, the median (p50) of 39 ms even better.
-- p99 = 1165 ms exposes the tail: one in a hundred requests waits over a second. A **percentile** pN is the value not exceeded by N % of requests.
-- p95 in this sample is 58.8 ms and shows no tail: the share of slow requests (2 %) is below 5 %. Which percentile to watch depends on user expectations; for critical paths p99 is used.
+- Of 1000 requests 20 (2%) are very slow, the rest fast.
+- The average and the median look acceptable.
+- A p99 above a second shows the tail: one request in a hundred waits that long. A **percentile** pN is the value that N% of requests do not exceed.
+- p95 does not show the tail: the share of slow requests (2%) is below 5%. Which percentile to watch depends on user expectations; critical paths use p99.
+
 
 ## Distributed tracing
 
-**Tracing** (distributed tracing) records the path of one request. The unit is a **span**: one operation with a name, a start and a duration. Spans form a tree: each has a parent.
+**Distributed tracing** records the path of one request. The unit is a **span**: one operation with a name, a start and a duration. Spans form a tree: each has a parent.
 
-```python
-# Distributed trace: spans with parent links show where the time went.
-import itertools
-spans = []
-ids = itertools.count(1)
-
-def span(trace, parent, name, start, dur):
-    sid = next(ids)
-    spans.append(dict(trace=trace, id=sid, parent=parent, name=name, start=start, dur=dur))
-    return sid
-
-root = span("t1", None, "POST /orders", 0, 300)
-o = span("t1", root, "orders.create", 5, 280)
-span("t1", o, "stock.reserve", 10, 40)
-span("t1", o, "payment.charge", 60, 210)
-
-def show(parent=None, depth=0):
-    for s in spans:
-        if s["parent"] == parent:
-            print(f"{'  ' * depth}{s['name']:<20} {s['dur']:>4} ms")
-            show(s["id"], depth + 1)
-
-show()
-slow = max((s for s in spans if s["name"] not in ("POST /orders", "orders.create")), key=lambda s: s["dur"])
-print("slowest leaf:", slow["name"])
+```mermaid
+gantt
+    title Trace of POST /orders, ms
+    dateFormat x
+    axisFormat %L
+    section gateway
+    POST /orders 300 ms :0, 300
+    section orders
+    orders.create 280 ms :5, 285
+    section stock
+    stock.reserve 40 ms :10, 50
+    section payment
+    payment.charge 210 ms :60, 270
 ```
 
-Output:
+| Span | Parent | Start, ms | Duration, ms |
+|---|---|---|---|
+| `POST /orders` | — | 0 | 300 |
+| `orders.create` | `POST /orders` | 5 | 280 |
+| `stock.reserve` | `orders.create` | 10 | 40 |
+| `payment.charge` | `orders.create` | 60 | 210 |
 
-```text
-POST /orders          300 ms
-  orders.create         280 ms
-    stock.reserve          40 ms
-    payment.charge        210 ms
-slowest leaf: payment.charge
-```
 
 ### Walkthrough
 
 - The root span `POST /orders` took 300 ms. Inside it `orders.create` took 280 ms.
-- Its children: `stock.reserve` 40 ms and `payment.charge` 210 ms. Payment contributes the most (`slowest leaf: payment.charge`).
-- Without tracing the logs would have to be matched by hand. The tree shows at once where the time went and which service to optimise.
+- The children: `stock.reserve` 40 ms and `payment.charge` 210 ms. Payment contributes most.
+- Without tracing you would match logs by hand. The tree shows at once where the time went and which service to optimise.
+
 
 ## Health checks
 
@@ -278,17 +251,18 @@ Tooling and the stack are in the [observability track](../../../observability/ov
 
 ## Try it yourself
 
-1. What remains in the `req-1` logs if `orders` does not pass `cid` to `payment`?
-2. Why did p95 in the metrics model not show the slow tail?
-3. Which span in the trace tree should be optimised first, and why?
+1. What remains in the logs of `req-1` if the order service does not pass the id on to payment?
+2. Why did p95 in the metrics example not show the slow tail?
+3. Which span in the trace tree should be optimised first and why?
 
 <details><summary>Answers</summary>
 
-1. Only the `orders` records: the payment records end up without the identifier and do not pass the filter.
-2. The slow requests are 2 %, and p95 ignores the top 5 %; the tail is visible only from p99.
-3. `payment.charge` (210 ms of 300): it contributes the most to the response time.
+1. Only the `orders` lines: the payment lines have no id and do not match the filter.
+2. Slow requests are 2%, and p95 ignores the top 5%; the tail shows only at p99.
+3. `payment.charge` (210 of 300 ms): it contributes most to the response time.
 
 </details>
+
 
 ## Common beginner mistakes
 

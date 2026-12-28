@@ -7,9 +7,9 @@ doc: quiz
 slug: 16-organization
 part: 3
 tags: [conways-law, team-topologies, ownership, cognitive-load, platform-team, organization]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Organisation and Conway's law

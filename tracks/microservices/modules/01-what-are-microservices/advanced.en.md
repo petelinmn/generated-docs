@@ -7,9 +7,9 @@ doc: advanced
 slug: 01-what-are-microservices
 part: 1
 tags: [microservices, conway-law, distributed-monolith, fallacies, decision]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # What microservices are: advanced
@@ -37,78 +37,42 @@ A practical rule often called **monolith first**: start with a monolith (prefera
 
 ## The distributed monolith
 
-A **distributed monolith** is the worst outcome: the system is cut into services, but they stay tightly coupled. One cannot be deployed without the others, a change in one breaks others, yet the price of the network is paid in full. Signs:
+A **distributed monolith** is the worst outcome: the system is cut into services, but they stay tightly coupled. One cannot be deployed without the others and a change in one breaks the rest, yet the price of the network is paid in full. Signs:
 
-- releases are coordinated between teams ("we roll out on Friday, all together");
+- releases are coordinated between teams ("we all ship on Friday");
 - several services read one database or the same tables;
 - long chains of synchronous calls and cycles between services;
-- a shared library with business logic that must be updated everywhere at once;
+- a shared library with business logic that has to be updated everywhere at once;
 - changing a field in one API requires edits in ten places.
 
-Some signs can be found automatically from the graph of synchronous calls. The model looks for a cycle and measures the longest chain:
+Some signs are visible on the graph of synchronous calls: cycles and the length of the longest chain.
 
-```python
-"""Architecture review in code: sync call chains and cycles in a service graph."""
-from functools import lru_cache
-
-# service -> services it calls synchronously
-GOOD = {"gateway": ["orders", "catalog"], "orders": [], "catalog": [], "shipping": []}
-BAD = {
-    "gateway": ["orders"],
-    "orders": ["stock", "payment", "customers"],
-    "stock": ["catalog"],
-    "payment": ["customers"],
-    "customers": ["orders"],   # cycle: orders -> customers -> orders
-    "catalog": [],
-}
-
-def find_cycle(graph):
-    state = {}
-    def visit(node, path):
-        state[node] = "open"
-        for nxt in graph[node]:
-            if state.get(nxt) == "open":
-                return path + [node, nxt]
-            if nxt not in state and (c := visit(nxt, path + [node])):
-                return c
-        state[node] = "done"
-        return None
-    for n in graph:
-        if n not in state and (c := visit(n, [])):
-            return c
-    return None
-
-def longest_chain(graph):
-    @lru_cache(None)
-    def depth(n): return 1 + max((depth(m) for m in graph[n]), default=0)
-    return max(depth(n) for n in graph)
-
-for name, g in (("GOOD", GOOD), ("BAD", BAD)):
-    cycle = find_cycle(g)
-    if cycle:
-        print(name, "cycle:", " -> ".join(cycle[cycle.index(cycle[-1]):]))
-    else:
-        print(name, "longest sync chain:", longest_chain(g))
-
-FIXED = {**BAD, "customers": []}   # customers no longer calls orders
-print("FIXED longest sync chain:", longest_chain(FIXED))
+```mermaid
+flowchart LR
+    G[gateway] --> O[orders]
+    O --> S[stock]
+    O --> P[payment]
+    O --> C[customers]
+    P --> C
+    C -->|closes the cycle| O
+    S --> K[catalog]
 ```
 
-Output:
+| Graph | What is visible | Longest chain |
+|---|---|---|
+| the gateway calls orders and catalog, no further calls | no cycles | 2 services |
+| the diagram | cycle `orders → payment → customers → orders` | undefined: a cycle |
+| the diagram without the `customers → orders` call | no cycles | 4 services: gateway → orders → stock → catalog |
 
-```text
-GOOD longest sync chain: 2
-BAD cycle: orders -> payment -> customers -> orders
-FIXED longest sync chain: 4
-```
 
 ### Walk-through
 
-- `GOOD`: a graph without cycles, the longest chain is 2 calls (`gateway → orders`). Any service can be restarted without bringing up the others in a loop.
-- `BAD`: the cycle `orders → payment → customers → orders` is found. A cycle means none of the three services can be started, tested or deployed without the other two: it is one component cut by the network.
-- `FIXED`: after removing the back dependency `customers → orders` there is no cycle, but the chain `gateway → orders → stock → catalog` still has four links: the availability and latency from the basics level are multiplied by four. The next step is to remove synchronous calls where acceptable and replace them with events (see communication).
+- With no cycles and a two-link chain, any service can be restarted without bringing up the others in a circle.
+- The cycle `orders → payment → customers → orders` means that none of the three services can be started, tested or deployed without the other two: it is one component cut by the network.
+- After removing the reverse dependency there is no cycle, but the chain still has four links: delays add up and availabilities multiply. The next step is to remove synchronous calls where acceptable and replace them with events ([communication](../03-communication/overview.en.md)).
 
-The model is small, but a real check works the same way: from tracing or configuration data a graph is built and cycles, depth and "stars" (services almost everyone depends on) are searched.
+In a real system the graph is built from tracing data or configuration and searched for cycles, depth and "stars" — services that almost everything depends on.
+
 
 ## Conway's law
 
@@ -164,17 +128,18 @@ For many products a modular monolith is the end point, not a stage. It gives mos
 
 ## Try it yourself
 
-1. Add the edge `catalog → gateway` to `BAD`. What does `find_cycle` find?
-2. What simple threshold on `longest_chain` would you put in CI, and why that one?
-3. Three teams: "interface", "logic", "data". What architecture does Conway's law predict?
+1. A "catalog → gateway" call is added to the graph from the distributed monolith section. What changes?
+2. What limit on synchronous chain length would you set and why that one?
+3. Three teams: "UI", "logic", "data". Which architecture does Conway's law predict?
 
 <details><summary>Answers</summary>
 
-1. A new cycle `gateway → orders → stock → catalog → gateway`: the search returns the first path it finds. The traversal order decides which cycle is shown, so after a fix the check must be rerun until no cycle remains.
-2. For example 3–4: more means availability and latency are multiplied; the threshold is chosen from the latency and availability budget (from the basics level: 5 links at 99.9 % give 99.5 %).
-3. Horizontal layers: an interface service, a logic service, a data service. Any business change touches all three teams, which is a distributed monolith.
+1. A second cycle appears: `gateway → orders → stock → catalog → gateway`. A check usually reports one cycle at a time, so after a fix it is repeated until no cycles remain.
+2. For example 3–4: longer means availability and latency degrade noticeably. The limit is chosen from the budget: 5 links at 99.9% give 99.5%.
+3. Horizontal layers: a UI service, a logic service, a data service. Any business change touches all three teams, which is a distributed monolith.
 
 </details>
+
 
 ## Common mistakes
 

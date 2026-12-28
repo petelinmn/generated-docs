@@ -7,9 +7,9 @@ doc: exercises
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Устойчивость
@@ -20,92 +20,57 @@ updated: 2026-12-23
 
 ## 1. 🟢 Повтор с задержкой
 
-**Задача:** Реализуйте вызов с повторами: до трёх попыток, задержки 0,1; 0,2; 0,4 секунды (имитируйте паузу накоплением времени, а не `sleep`).
-
-**Ожидаемый результат:**
-
-attempts=3 waited=0.3 result=ok
+**Задача:** нарисуйте вызов с тремя повторами и задержками 0,1; 0,2; 0,4 с для зависимости, которая отказывает в первых двух попытках. Сколько будет попыток и сколько времени уйдёт на паузы?
 
 <details><summary>Подсказка</summary>
 
-Считайте накопленное время ожидания и возвращайте результат первой удачной попытки.
+Пауза делается только после неудачной попытки.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-def call_with_backoff(fn, retries=3, base=0.1):
-    waited = 0.0
-    for attempt in range(1 + retries):
-        try:
-            return fn(attempt), attempt + 1, round(waited, 2)
-        except ConnectionError:
-            waited += base * 2 ** attempt
-    raise ConnectionError("gave up")
-
-def flaky(attempt):
-    if attempt < 2:
-        raise ConnectionError("down")   # the first two attempts fail
-    return "ok"
-
-result, attempts, waited = call_with_backoff(flaky)
-print(f"attempts={attempts} waited={waited} result={result}")
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant S as Зависимость
+    C->>S: попытка 1
+    S--xC: отказ
+    Note over C: пауза 0,1 с
+    C->>S: попытка 2
+    S--xC: отказ
+    Note over C: пауза 0,2 с
+    C->>S: попытка 3
+    S-->>C: ok
 ```
 
-```text
-attempts=3 waited=0.3 result=ok
-```
-
-Первые две попытки неудачны (ждём 0,1 и 0,2), третья удаётся. Реальный код вместо накопления вызывает `time.sleep` с jitter.
+Три попытки, 0,3 с пауз; четвёртая не понадобилась. В реальной системе паузы берут со случайным разбросом (jitter).
 
 </details>
+
 
 ## 2. 🟡 Порог по доле отказов
 
-**Задача:** Измените circuit breaker так, чтобы он размыкался не после N отказов подряд, а когда доля отказов в последних 10 вызовах не меньше 50 % (и вызовов не меньше 10).
-
-**Ожидаемый результат:**
-
-state=open after 5 failures of 10
+**Задача:** спроектируйте выключатель, который размыкается не после N отказов подряд, а когда в последних 10 вызовах отказов не меньше половины. Что произойдёт, если результаты строго чередуются: успех, отказ, успех, отказ…?
 
 <details><summary>Подсказка</summary>
 
-Храните окно из последних результатов (`collections.deque(maxlen=10)`).
+Нужно окно из последних результатов и два условия: окно заполнено и доля отказов достигла порога.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-from collections import deque
+| Условие | Действие |
+|---|---|
+| вызовов в окне меньше 10 | не размыкать: выборка мала |
+| отказов меньше 5 из 10 | оставаться закрытым |
+| отказов 5 и больше из 10 | открыться |
 
-class RateBreaker:
-    def __init__(self, window=10, threshold=0.5):
-        self.results = deque(maxlen=window)
-        self.window, self.threshold, self.state = window, threshold, "closed"
-
-    def record(self, ok):
-        self.results.append(ok)
-        if len(self.results) == self.window:
-            failures = self.results.count(False)
-            if failures / self.window >= self.threshold:
-                self.state = "open"
-        return self.state
-
-b = RateBreaker()
-for ok in [True, False] * 5:
-    state = b.record(ok)
-print(f"state={state} after {b.results.count(False)} failures of {b.window}")
-```
-
-```text
-state=open after 5 failures of 10
-```
-
-Доля в окне устойчивее к единичным сбоям, чем счётчик подряд идущих отказов, особенно при большом трафике.
+При чередовании после десятого вызова в окне 5 отказов из 10, и выключатель откроется. Счётчик «подряд идущих отказов» в этом случае не сработал бы никогда: он обнуляется каждым успехом. Доля в окне устойчивее, особенно при большом трафике.
 
 </details>
+
 
 ## 3. 🔴 Бюджет таймаутов
 

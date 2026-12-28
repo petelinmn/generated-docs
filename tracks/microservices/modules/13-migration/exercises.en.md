@@ -7,9 +7,9 @@ doc: exercises
 slug: 13-migration
 part: 3
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Migrating from a monolith
@@ -20,73 +20,67 @@ updated: 2026-12-23
 
 ## 1. 🟢 A percentage facade
 
-**Task:** Implement a facade that sends a given percentage of requests to the new service (by a hash of the user identifier) and the rest to the monolith. For 1000 users and 10 % print the number of requests to the new service.
+**Task:** The facade must send 10% of users to the new service and the rest to the monolith. Define a routing rule such that the same user always reaches the same handler, and describe how the share grows.
 
-**Expected result:**
-
-new service: 108 of 1000
+**Expected result:** the route is determined by the user id; on rollback everyone returns to the monolith.
 
 <details><summary>Hint</summary>
 
-Use md5 of the identifier modulo 100.
+You need a stable user bucket from 0 to 99.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-import hashlib
-
-def route(user_id, percent):
-    bucket = int(hashlib.md5(user_id.encode()).hexdigest(), 16) % 100
-    return "new" if bucket < percent else "monolith"
-
-users = [f"user{i}" for i in range(1000)]
-n = sum(route(u, 10) == "new" for u in users)
-print(f"new service: {n} of {len(users)}")
+```mermaid
+flowchart LR
+    R[Request] --> H["bucket = stable hash of id mod 100"]
+    H --> D{bucket < share?}
+    D -->|yes| N[New service]
+    D -->|no| M[Monolith]
 ```
 
-```text
-new service: 108 of 1000
-```
+| Share | User in bucket 5 | User in bucket 40 |
+|---|---|---|
+| 0% (rollback) | monolith | monolith |
+| 10% | new | monolith |
+| 50% | new | new |
 
-The same user always lands on the same handler, so behaviour does not "flicker".
+The share grows in steps (1, 10, 50, 100%), comparing errors and latency at each. A random choice on every request would make the behaviour flicker.
 
 </details>
+
 
 ## 2. 🟡 A translation layer
 
-**Task:** Write `from_legacy(row)` for the row `{"ORD_ST": "P", "AMT_C": 2599}`: status `P` is paid, `N` is new; the amount in cents is converted to a number with two decimals.
+**Task:** The monolith returns the row `ORD_ST: "P", AMT_C: 2599`: status `P` is paid, `N` is new, the amount is in cents. Describe the mapping into the new service's model and the behaviour on an unknown status code.
 
-**Expected result:**
-
-paid 25.99
+**Expected result:** status `paid`, amount 25.99.
 
 <details><summary>Hint</summary>
 
-A status mapping dict and division by 100.
+Make a mapping table for each field.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-STATUS = {"P": "paid", "N": "new"}
+| Monolith field | Rule | New model field | Example |
+|---|---|---|---|
+| `ORD_ST` | `P` → `paid`, `N` → `new` | `status` | `paid` |
+| `AMT_C` | cents ÷ 100, two decimals, decimal type | `amount` | `25.99` |
 
-def from_legacy(row):
-    return STATUS[row["ORD_ST"]], row["AMT_C"] / 100
-
-status, amount = from_legacy({"ORD_ST": "P", "AMT_C": 2599})
-print(status, amount)
+```mermaid
+flowchart TD
+    R[monolith row] --> S{status code known?}
+    S -->|yes| O[new service model]
+    S -->|no| E[explicit error and a log entry]
 ```
 
-```text
-paid 25.99
-```
-
-The knowledge of codes and scale is in one place.
+An unknown code is not replaced with a default: that would silently corrupt data. The knowledge of codes and scale lives in one place.
 
 </details>
+
 
 ## 3. 🔴 A migration plan
 

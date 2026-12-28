@@ -8,9 +8,9 @@ slug: 10-security
 part: 2
 levels: [1, 2, 3, 4]
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Microservices security
@@ -33,52 +33,31 @@ Microservices have many boundaries: between the client and the gateway, between 
 
 ## Minimal example
 
-```python
-# Token validation at the edge and identity propagation to internal services.
-import hmac, hashlib, json, base64
+The gateway verifies the token signature once and passes the identity on; a modified token does not get through.
 
-SECRET = b"demo-secret"          # demo only: real systems use asymmetric keys from an identity provider
-
-def b64(b): return base64.urlsafe_b64encode(b).decode().rstrip("=")
-def unb64(s): return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
-
-def issue(claims):
-    body = b64(json.dumps(claims).encode())
-    sig = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    return f"{body}.{sig}"
-
-def verify(token):
-    body, sig = token.split(".")
-    good = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    if not hmac.compare_digest(sig, good):
-        raise PermissionError("bad signature")
-    return json.loads(unb64(body))
-
-def orders_service(user):                         # trusts the identity passed by the gateway
-    return f"orders for {user['sub']} (role={user['role']})"
-
-def gateway(token):
-    try:
-        user = verify(token)                      # authenticate once, at the edge
-    except PermissionError as e:
-        return f"401 {e}"
-    return "200 " + orders_service(user)
-
-t = issue({"sub": "ada", "role": "customer"})
-print(gateway(t))
-tampered = issue({"sub": "ada", "role": "customer"}).split(".")[0] + "." + "AAAA"
-print(gateway(tampered))
-forged_body = b64(json.dumps({"sub": "ada", "role": "admin"}).encode())
-print(gateway(forged_body + "." + t.split(".")[1]))
+```mermaid
+sequenceDiagram
+    participant I as Token issuer
+    participant C as Client
+    participant G as Gateway
+    participant O as Orders
+    C->>I: sign in
+    I-->>C: token: sub=ada, role=customer + signature
+    C->>G: request with the token
+    G->>G: verify the signature
+    G->>O: request from ada (customer)
+    O-->>G: ada's orders
+    G-->>C: 200
+    C->>G: token with the role changed to admin
+    G-->>C: 401, signature mismatch
 ```
 
-Output:
+| What reached the gateway | Signature matches the content | Response |
+|---|---|---|
+| the issued token | yes | 200, ada's orders |
+| same content, signature replaced | no | 401 |
+| role `customer` replaced with `admin`, old signature | no | 401 |
 
-```text
-200 orders for ada (role=customer)
-401 bad signature
-401 bad signature
-```
 
 ## When to use and when not
 
@@ -91,7 +70,7 @@ Output:
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | token, signature check, authorisation, zero trust on models |
+| [1. Basics](basics.en.md) | token, signature check, authorisation, zero trust on diagrams |
 | [2. Advanced](advanced.en.md) | OAuth2/OIDC, JWT, service-to-service, mTLS, secrets |
 | [3. Expert](expert.en.md) | threats, rotation, JWT gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

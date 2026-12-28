@@ -7,9 +7,9 @@ doc: basics
 slug: 10-security
 part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Microservices security: basics
@@ -47,131 +47,98 @@ flowchart LR
 
 ## A signed token
 
-After sign-in the client receives a **token**: a string with claims about them (`sub` is who, `role` is the role) and a signature. The signature is created by the issuing server with a key; any change to the content breaks it. A common format is **JWT** (JSON Web Token).
+After signing in the client receives a **token** — a string with claims about them (`sub` is who, `role` is the role) and a signature. The issuer creates the signature with a key; any change to the content breaks it. A common format is **JWT** (JSON Web Token).
 
-```python
-# Token validation at the edge and identity propagation to internal services.
-import hmac, hashlib, json, base64
-
-SECRET = b"demo-secret"          # demo only: real systems use asymmetric keys from an identity provider
-
-def b64(b): return base64.urlsafe_b64encode(b).decode().rstrip("=")
-def unb64(s): return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
-
-def issue(claims):
-    body = b64(json.dumps(claims).encode())
-    sig = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    return f"{body}.{sig}"
-
-def verify(token):
-    body, sig = token.split(".")
-    good = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    if not hmac.compare_digest(sig, good):
-        raise PermissionError("bad signature")
-    return json.loads(unb64(body))
-
-def orders_service(user):                         # trusts the identity passed by the gateway
-    return f"orders for {user['sub']} (role={user['role']})"
-
-def gateway(token):
-    try:
-        user = verify(token)                      # authenticate once, at the edge
-    except PermissionError as e:
-        return f"401 {e}"
-    return "200 " + orders_service(user)
-
-t = issue({"sub": "ada", "role": "customer"})
-print(gateway(t))
-tampered = issue({"sub": "ada", "role": "customer"}).split(".")[0] + "." + "AAAA"
-print(gateway(tampered))
-forged_body = b64(json.dumps({"sub": "ada", "role": "admin"}).encode())
-print(gateway(forged_body + "." + t.split(".")[1]))
+```mermaid
+sequenceDiagram
+    participant I as Token issuer
+    participant C as Client
+    participant G as Gateway
+    participant O as Orders
+    C->>I: sign in
+    I-->>C: token: sub=ada, role=customer + signature
+    C->>G: request with the token
+    G->>G: verify the signature
+    G->>O: request from ada (customer)
+    O-->>G: ada's orders
+    G-->>C: 200
+    C->>G: token with the role changed to admin
+    G-->>C: 401, signature mismatch
 ```
 
-Output:
+| What reached the gateway | Signature matches the content | Response |
+|---|---|---|
+| the issued token | yes | 200, ada's orders |
+| same content, signature replaced | no | 401 |
+| role `customer` replaced with `admin`, old signature | no | 401 |
 
-```text
-200 orders for ada (role=customer)
-401 bad signature
-401 bad signature
-```
 
 ### Walkthrough
 
-- A correct token passes: `200 orders for ada (role=customer)`. The gateway checked the signature once and passed a ready identity to `orders_service`.
-- The first forgery replaced the signature (`401 bad signature`).
-- The second changed the content: role `customer` to `admin`, with the signature left from the old body. The check found a mismatch (`401 bad signature`). This is the point of a signature: content cannot be changed unnoticed.
-- In the example the signature is a shared secret (HMAC) only for clarity. In real systems tokens are signed by an identity provider (with an asymmetric key), and services verify the signature with the public key and cannot issue tokens themselves.
-- Signatures are compared by a constant-time function (`compare_digest`) so that the check time does not leak information about the signature.
+- A correct token passes: the gateway verifies the signature once and hands the order service a ready identity.
+- A replaced signature is detected at once.
+- Changing the content (role `customer` to `admin`) while keeping the signature produces a mismatch. That is the point of a signature: content cannot be changed unnoticed.
+- Tokens are signed by the identity provider with an asymmetric key, and services verify with the public key and cannot issue tokens themselves. A shared secret (HMAC) lacks this property: whoever can verify can also issue.
+- Signatures are compared with a constant-time function so that the check's duration leaks nothing about the signature.
+
 
 ## Authorisation in each service
 
-The gateway knows general rules but not whose order is requested. Only the orders service can decide whether `bob` may read `ada`'s order.
+The gateway knows the general rules but not whose order is requested. Only the order service can decide whether `bob` may read `ada`'s order.
 
-```python
-# Authorization per service: the service checks the permission itself, not only the gateway.
-def can(user, action, resource):
-    if user["role"] == "admin":
-        return True
-    if action == "read" and resource["owner"] == user["sub"]:
-        return True
-    return False
-
-order = {"id": 1, "owner": "ada"}
-for user in ({"sub": "ada", "role": "customer"}, {"sub": "bob", "role": "customer"}, {"sub": "eve", "role": "admin"}):
-    print(f"{user['sub']:4} read order 1 -> {can(user, 'read', order)}")
-print("bob  delete order 1 ->", can({"sub": "bob", "role": "customer"}, "delete", order))
+```mermaid
+flowchart TD
+    Q[User, action, order] --> A{role admin?}
+    A -->|yes| Y[allow]
+    A -->|no| B{action read<br/>and user is the owner?}
+    B -->|yes| Y
+    B -->|no| N[deny]
 ```
 
-Output:
+Order 1 belongs to `ada`:
 
-```text
-ada  read order 1 -> True
-bob  read order 1 -> False
-eve  read order 1 -> True
-bob  delete order 1 -> False
-```
+| Who | Role | Action | Decision |
+|---|---|---|---|
+| ada | customer | read | allowed: owner |
+| bob | customer | read | denied |
+| eve | admin | read | allowed: role |
+| bob | customer | delete | denied |
+
 
 ### Walkthrough
 
-- The owner reads their own order (`ada ... True`), another customer cannot (`bob ... False`), an administrator can.
-- Deletion is forbidden for a customer, even the owner: the rule lists explicitly what is allowed, and everything else is denied (**deny by default**).
-- If you rely only on the gateway, a call to a service bypassing the gateway (from a compromised neighbour) passes without a check.
+- The owner reads their own order, another customer cannot, an administrator can.
+- A customer may not delete, even the owner: the rule lists explicitly what is allowed and everything else is denied (**deny by default**).
+- Relying on the gateway alone, a call that bypasses it (from a compromised neighbour) goes through unchecked.
+
 
 ## Zero trust
 
-The old idea: everyone inside the network is ours. If an attacker gets into one service, they roam freely among the others. **Zero trust** considers the internal network unsafe: every call is authenticated and authorised. Services identify each other by certificates; traffic is encrypted. A protocol with certificates on both sides is called **mTLS** (mutual TLS).
+The old idea: everyone inside the network is one of ours. An attacker who got into one service then roams freely. **Zero trust** treats the internal network as unsafe: every call is authenticated and authorized. Services prove their identity to each other with certificates; traffic is encrypted. The protocol with certificates on both sides is called **mTLS** (mutual TLS).
 
-```python
-# Zero trust inside the network: a service accepts calls only from allowed callers (mTLS identity model).
-ALLOW = {"payment": {"orders"}, "stock": {"orders"}, "orders": {"gateway"}}
-
-def call(caller, callee):
-    if caller not in ALLOW.get(callee, set()):
-        return f"{caller} -> {callee}: DENIED"
-    return f"{caller} -> {callee}: ok"
-
-print(call("gateway", "orders"))
-print(call("orders", "payment"))
-print(call("gateway", "payment"))       # skipping orders
-print(call("stock", "payment"))         # a compromised service moving sideways
+```mermaid
+flowchart LR
+    GW[gateway] -->|allowed| O[orders]
+    O -->|allowed| P[payment]
+    O -->|allowed| S[stock]
+    GW -. denied .-> P
+    S -. denied .-> P
 ```
 
-Output:
+| Callee | Allowed callers |
+|---|---|
+| `orders` | `gateway` |
+| `payment` | `orders` |
+| `stock` | `orders` |
 
-```text
-gateway -> orders: ok
-orders -> payment: ok
-gateway -> payment: DENIED
-stock -> payment: DENIED
-```
 
 ### Walkthrough
 
-- Only the defined paths are allowed: `gateway -> orders` and `orders -> payment`.
-- The gateway cannot call payment directly (`DENIED`): the path must go through orders.
-- A compromised `stock` cannot "move sideways" to payment (`DENIED`). The attack surface is limited by rules: the principle of **least privilege**.
-- In real systems such rules are set by the platform or a service mesh ([14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)): the service identity is taken from a certificate, not from a header that is easy to forge.
+- Only the listed paths are allowed, such as `gateway → orders` and `orders → payment`.
+- The gateway cannot call payment directly: the path must go through orders.
+- A compromised `stock` cannot move sideways to payment. The rules limit the attack surface: the principle of **least privilege**.
+- Such rules are set by the platform or a service mesh ([14 · Sidecar and service mesh](../14-sidecar-and-service-mesh/overview.en.md)): the service identity comes from a certificate, not from a header that is easy to forge.
+
 
 ## Secrets
 
@@ -240,17 +207,18 @@ Identity management and the OAuth 2.0/OIDC protocols are in the [identity track]
 
 ## Try it yourself
 
-1. What happens if the owner check is removed from `can`, leaving only the role?
-2. Add a `shipping` call to `payment` to the permissions. How does the output change?
-3. Why can a signature not be replaced by simply encrypting the token content?
+1. What happens if the owner check is removed from the authorization rules and only the role remains?
+2. Add `shipping` to the allowed callers of `payment`. What changes in the zero trust diagram?
+3. Why can a signature not be replaced by simply encrypting the token's content?
 
 <details><summary>Answers</summary>
 
-1. A customer without the administrator role cannot read anything at all, not even their own orders, because the ownership rule is gone.
-2. The `shipping -> payment` call becomes allowed (`ok`), the other paths stay denied: the rules are explicit.
-3. Encryption hides the content but guarantees neither its integrity nor its origin; a signature proves that the token was issued by the key holder and not modified.
+1. A customer without the admin role can read nothing at all, not even their own orders, because the ownership rule is gone.
+2. An allowed `shipping → payment` arrow appears, the other paths stay as they were: the rules are explicit.
+3. Encryption hides the content but does not guarantee its integrity or origin; a signature is what proves the token was issued by the key holder and not changed.
 
 </details>
+
 
 ## Common beginner mistakes
 

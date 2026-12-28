@@ -8,9 +8,9 @@ slug: 12-deployment
 part: 2
 levels: [1, 2, 3, 4]
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Deploying microservices
@@ -33,41 +33,21 @@ Independent deployment is the main promise of microservices and also the main so
 
 ## Minimal example
 
-```python
-# Rolling update with a health gate vs replacing everything at once.
-import random
-random.seed(3)
+A rolling update with a health check against replacing every instance at once.
 
-def handle(version):
-    return version != "v2-bad" or random.random() > 0.5      # the bad build fails half of the requests
-
-def deploy(gate, instances=10, per_step=20):
-    versions = ["v1"] * instances
-    failed = total = 0
-    for step in range(1, instances + 1):
-        # replace one instance per step (all-at-once: all of them in the first step)
-        upto = step if gate else instances
-        for i in range(upto):
-            versions[i] = "v2-bad"
-        for _ in range(per_step):
-            total += 1
-            failed += not handle(random.choice(versions))
-        if gate and failed / total > 0.05:
-            return f"gated rolling : halted after {step}/{instances} instances, failed {failed}/{total}"
-        if not gate and step == 1:
-            break
-    return f"all at once   : replaced {instances}/{instances}, failed {failed}/{total}"
-
-print(deploy(gate=False))
-print(deploy(gate=True))
+```mermaid
+flowchart LR
+    A[10 × v1] --> B[9 × v1 + 1 × v2] --> C[8 × v1 + 2 × v2] --> D[... 10 × v2]
+    C -. health check failed .-> H[halt and roll back]
 ```
 
-Output:
+Example: 10 instances, and the new version fails half of its requests.
 
-```text
-all at once   : replaced 10/10, failed 13/20
-gated rolling : halted after 2/10 instances, failed 6/40
-```
+| Strategy | Replaced before stopping | Share of requests on the new version | Expected error rate across the system |
+|---|---|---|---|
+| all at once | 10 of 10 | 100% | 50% |
+| one by one with a check, threshold 5% | 2 of 10, then halt | 20% at the second step | about 10% at that step |
+
 
 ## When to use and when not
 
@@ -80,7 +60,7 @@ gated rolling : halted after 2/10 instances, failed 6/40
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | rolling update, canary, feature flag on models |
+| [1. Basics](basics.en.md) | rolling update, canary, feature flag on diagrams |
 | [2. Advanced](advanced.en.md) | blue-green, database migrations (expand/contract), GitOps, pipelines |
 | [3. Expert](expert.en.md) | rollback and data, gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

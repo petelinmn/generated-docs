@@ -7,9 +7,9 @@ doc: exercises
 slug: 03-communication
 part: 1
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Взаимодействие сервисов
@@ -20,42 +20,30 @@ updated: 2026-12-23
 
 ## 1. 🟢 Идемпотентный потребитель
 
-**Задача:** Допишите обработчик, который при повторной доставке одного идентификатора сообщения не повторяет эффект.
-
-**Ожидаемый результат:**
-
-3 effects from 5 deliveries
+**Задача:** потребителю доставлены пять сообщений с идентификаторами `a`, `b`, `a`, `c`, `b`. Сколько эффектов должно получиться и как должен быть устроен обработчик?
 
 <details><summary>Подсказка</summary>
 
-Храните множество уже обработанных идентификаторов.
+Потребитель должен помнить, что уже обработал.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-processed, effects = set(), 0
+Три эффекта из пяти доставок.
 
-def handle(message_id: str) -> None:
-    global effects
-    if message_id in processed:
-        return
-    processed.add(message_id)
-    effects += 1
+| Доставка | Уже обработан? | Действие |
+|---|---|---|
+| `a` | нет | выполнить, запомнить |
+| `b` | нет | выполнить, запомнить |
+| `a` | да | пропустить |
+| `c` | нет | выполнить, запомнить |
+| `b` | да | пропустить |
 
-for mid in ["a", "b", "a", "c", "b"]:
-    handle(mid)
-print(effects, "effects from 5 deliveries")
-```
-
-```text
-3 effects from 5 deliveries
-```
-
-В реальной системе множество хранится в базе и обновляется в той же транзакции, что и результат.
+В реальной системе список обработанных идентификаторов хранят в базе и обновляют в той же транзакции, что и результат.
 
 </details>
+
 
 ## 2. 🟡 Выбор стиля
 

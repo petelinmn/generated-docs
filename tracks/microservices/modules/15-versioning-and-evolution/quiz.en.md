@@ -7,9 +7,9 @@ doc: quiz
 slug: 15-versioning-and-evolution
 part: 3
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Versioning and contract evolution

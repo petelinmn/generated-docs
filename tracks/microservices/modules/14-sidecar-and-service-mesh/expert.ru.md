@@ -7,9 +7,9 @@ doc: expert
 slug: 14-sidecar-and-service-mesh
 part: 3
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Sidecar и service mesh: экспертная теория

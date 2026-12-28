@@ -7,9 +7,9 @@ doc: exercises
 slug: 04-data-management
 part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Data in microservices
@@ -20,81 +20,59 @@ updated: 2026-12-23
 
 ## 1. 🟢 Batch composition
 
-**Task:** Implement a function that gets customer names for a list of orders with one `get_many` call and returns pairs (order, name).
-
-**Expected result:**
-
-[(1, 'Ada'), (2, 'Linus'), (3, 'Ada')] calls = 1
+**Task:** there are three orders: No. 1 and No. 3 belong to customer 1, No. 2 to customer 2. Draw the exchange between the orders and customers services that gets the names in one call, and the composition result.
 
 <details><summary>Hint</summary>
 
-Collect the set of unique `customer_id`, call `get_many` once and map.
+First collect the set of unique customer ids.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-CUSTOMERS = {1: "Ada", 2: "Linus"}
-calls = 0
-
-def get_many(ids):
-    global calls
-    calls += 1
-    return {i: CUSTOMERS[i] for i in ids}
-
-def compose(orders):
-    names = get_many({o["customer_id"] for o in orders})
-    return [(o["id"], names[o["customer_id"]]) for o in orders]
-
-orders = [{"id": 1, "customer_id": 1}, {"id": 2, "customer_id": 2}, {"id": 3, "customer_id": 1}]
-print(compose(orders), "calls =", calls)
+```mermaid
+sequenceDiagram
+    participant O as Orders
+    participant C as Customers
+    O->>C: names for 1 and 2
+    C-->>O: 1 = Ada, 2 = Linus
+    Note over O: match with the orders
 ```
 
-```text
-[(1, 'Ada'), (2, 'Linus'), (3, 'Ada')] calls = 1
-```
+| Order | Customer |
+|---|---|
+| 1 | Ada |
+| 2 | Linus |
+| 3 | Ada |
 
-The size of the set depends on the number of unique customers, but not on the number of orders.
+One call. The number of unique customers affects only the size of the set; the number of calls does not depend on the number of orders.
 
 </details>
+
 
 ## 2. 🟡 Replica version
 
-**Task:** Protect the replica from stale events: an event is applied only if its version is higher than the current one.
-
-**Expected result:**
-
-after old event: Ada Lovelace (v2)
+**Task:** the replica holds the name `Ada` at version 1. Events arrive: "Ada Lovelace, version 2", then a late "Ada, version 1". Which rule protects the replica and what ends up in it?
 
 <details><summary>Hint</summary>
 
-Store a version number with the name and compare.
+Keep the version number with the name and compare.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-replica = {"id": 1, "name": "Ada", "version": 1}
+The rule: an event is applied only if its version is higher than the current one.
 
-def apply(event):
-    if event["version"] <= replica["version"]:
-        return
-    replica["name"], replica["version"] = event["name"], event["version"]
+| Event | Current version | Apply? | Replica after |
+|---|---|---|---|
+| Ada Lovelace, v2 | 1 | yes | Ada Lovelace, v2 |
+| Ada, v1 | 2 | no | Ada Lovelace, v2 |
 
-apply({"name": "Ada Lovelace", "version": 2})
-apply({"name": "Ada", "version": 1})          # a late, stale event
-print("after old event:", replica["name"], f"(v{replica['version']})")
-```
-
-```text
-after old event: Ada Lovelace (v2)
-```
-
-A version makes the update safe against both repeats and reordering.
+The version makes the update resistant both to repeats and to reordering.
 
 </details>
+
 
 ## 3. 🔴 Choose how to get data
 

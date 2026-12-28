@@ -7,9 +7,9 @@ doc: basics
 slug: 15-versioning-and-evolution
 part: 3
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Versioning and contract evolution: basics
@@ -40,130 +40,79 @@ A **contract** is the format of a request and response, an event, error codes. C
 
 ## Tolerant reader
 
-A **tolerant reader** is a consumer rule: read only the needed fields and ignore unknown ones. Then the provider adding fields does not break it.
+**Tolerant reader** is a consumer rule: read only the fields you need and ignore unknown ones. Then fields added by the provider do not break it.
 
-```python
-# Tolerant reader: a consumer that ignores unknown fields survives additive changes.
-import json
+| Provider response | Change | Strict reader (allows only `id`, `name`) | Tolerant reader (takes `name`) |
+|---|---|---|---|
+| `id`, `name` | original | reads | reads |
+| `id`, `name`, `vip` | field added | rejects: unknown field | reads |
+| `id`, `full_name` | rename | rejects | rejects: no `name` |
 
-def strict(payload):                       # breaks on any new field
-    allowed = {"id", "name"}
-    data = json.loads(payload)
-    extra = set(data) - allowed
-    if extra:
-        raise ValueError(f"unexpected fields: {sorted(extra)}")
-    return data["name"]
-
-def tolerant(payload):                     # reads only what it needs
-    return json.loads(payload)["name"]
-
-v1 = '{"id": 1, "name": "Ada"}'
-v2 = '{"id": 1, "name": "Ada", "vip": true}'     # additive change
-v3 = '{"id": 1, "full_name": "Ada"}'             # breaking: rename
-
-for label, payload in (("v1", v1), ("v2", v2), ("v3", v3)):
-    for reader in (strict, tolerant):
-        try:
-            result = reader(payload)
-        except (ValueError, KeyError) as e:
-            result = f"{type(e).__name__} {e}"
-        print(f"{label} {reader.__name__:8} -> {result}")
-```
-
-Output:
-
-```text
-v1 strict   -> Ada
-v1 tolerant -> Ada
-v2 strict   -> ValueError unexpected fields: ['vip']
-v2 tolerant -> Ada
-v3 strict   -> ValueError unexpected fields: ['full_name']
-v3 tolerant -> KeyError 'name'
-```
 
 ### Walkthrough
 
-- The strict reader fails on the new field `vip` (`v2 strict -> ValueError`) although the change is compatible. The tolerant reader reads `name` and does not notice `vip`.
-- The rename (`v3`) breaks both: the tolerant one gets `KeyError 'name'` because the needed field vanished. Tolerance protects against additions, not against removals and renames.
-- Conclusion: the consumer tolerates extras, the provider does not remove what is needed.
+- The strict reader fails on the new field `vip` although the change is compatible. The tolerant reader reads `name` and does not notice `vip`.
+- A rename breaks both: the needed field is gone. Tolerance protects against additions, not against removals and renames.
+- The conclusion: the consumer tolerates extras, the provider does not remove what is needed.
+
 
 ## Renaming through a parallel field
 
-A rename is done safely in several steps (the "expand / contract" idea, [12 · Deployment and releases](../12-deployment/overview.en.md)): first **add** the new field beside the old one, move consumers over, and only then **remove** the old one.
+A rename is done safely in several steps (the expand / contract idea, [12 · Deployment and releases](../12-deployment/overview.en.md)): first the new field is **added** next to the old one, consumers move over, and only then the old one is **removed**.
 
-```python
-# Expand/contract for an API field: serve both names during the migration window.
-def response(customer, version):
-    base = {"id": customer["id"], "full_name": customer["name"]}
-    if version == "1":
-        base["name"] = customer["name"]        # deprecated alias, kept for old consumers
-    return base
-
-c = {"id": 1, "name": "Ada Lovelace"}
-print("v1 consumer sees:", response(c, "1"))
-print("v2 consumer sees:", response(c, "2"))
-
-usage = {"1": 3, "2": 97}                       # share of calls per version, from metrics
-print("calls still on v1:", f"{usage['1']}%", "->", "safe to remove" if usage["1"] == 0 else "keep alias")
+```mermaid
+flowchart LR
+    A["name only"] --> B["full_name and name<br/>(name deprecated)"]
+    B --> C{no calls left on<br/>the old version?}
+    C -->|no| B
+    C -->|yes| D["full_name only"]
 ```
 
-Output:
+| Consumer | What it receives during the transition |
+|---|---|
+| version 1 | `id`, `full_name`, `name` (deprecated copy) |
+| version 2 | `id`, `full_name` |
 
-```text
-v1 consumer sees: {'id': 1, 'full_name': 'Ada Lovelace', 'name': 'Ada Lovelace'}
-v2 consumer sees: {'id': 1, 'full_name': 'Ada Lovelace'}
-calls still on v1: 3% -> keep alias
-```
+| Share of version 1 calls in the metrics | Decision |
+|---|---|
+| 3% | keep `name` |
+| 0% | `name` can be removed |
+
 
 ### Walkthrough
 
 - A version 1 consumer sees both fields: `full_name` and the deprecated `name`. A version 2 consumer sees only `full_name`.
-- While 3 % of calls still use version 1, `name` cannot be removed (`keep alias`). The decision is made from usage metrics ([09 · Observability](../09-observability/overview.en.md)), not by feel.
-- When the share reaches zero, the field can be removed: old consumers will not suffer.
+- While there are version 1 calls, `name` must not be removed. The decision rests on usage metrics ([09 · Observability](../09-observability/overview.en.md)), not on a feeling.
+- When the share reaches zero the field can go: old consumers will not suffer.
+
 
 ## Event schema compatibility
 
 Events are stored and read for years ([08 · Event-driven architecture](../08-event-driven/overview.en.md)). A schema registry checks a change before publication.
 
-```python
-# Event schema compatibility check: a registry rejects incompatible changes.
-def compatible(old, new):
-    """Full compatibility for independent releases: old and new code can read each other's data."""
-    old_f, new_f = old["fields"], new["fields"]
-    problems = []
-    for name, spec in new_f.items():
-        if name not in old_f and spec.get("required"):
-            problems.append(f"new required field '{name}'")
-    for name, spec in old_f.items():
-        if name not in new_f:
-            problems.append(f"removed field '{name}'")
-        elif new_f[name]["type"] != spec["type"]:
-            problems.append(f"type of '{name}' changed")
-    return problems or ["ok"]
-
-v1 = {"fields": {"id": {"type": "int", "required": True}, "amount": {"type": "int", "required": True}}}
-v2 = {"fields": {**v1["fields"], "coupon": {"type": "str", "required": False}}}
-v3 = {"fields": {**v1["fields"], "currency": {"type": "str", "required": True}}}
-v4 = {"fields": {"id": v1["fields"]["id"]}}
-print("v1->v2 add optional  :", compatible(v1, v2))
-print("v1->v3 add required  :", compatible(v1, v3))
-print("v1->v4 remove field  :", compatible(v1, v4))
+```mermaid
+flowchart LR
+    N[New schema] --> R{Registry: compatible<br/>with the previous one?}
+    R -->|yes| P[publication allowed]
+    R -->|no| X[build fails]
 ```
 
-Output:
+The original schema: `id` (integer, required), `amount` (integer, required).
 
-```text
-v1->v2 add optional  : ['ok']
-v1->v3 add required  : ["new required field 'currency'"]
-v1->v4 remove field  : ["removed field 'amount'"]
-```
+| Change | Check result |
+|---|---|
+| add optional `coupon` | accepted |
+| add required `currency` | rejected: new required field |
+| remove `amount` | rejected: field removed |
+
 
 ### Walkthrough
 
-- Adding an optional field (`coupon`) is allowed: `ok`.
-- A new **required** field (`currency`) violates compatibility: old data does not contain it.
-- Removing a field (`amount`) also violates it: consumers of the old schema expect it.
+- Adding an optional field (`coupon`) is fine.
+- A new **required** field (`currency`) breaks compatibility: old data does not contain it.
+- Removing a field (`amount`) breaks it too: consumers of the old schema expect it.
 - The check runs in the provider's build: an incompatible change never reaches publication.
+
 
 ## API versioning
 
@@ -271,17 +220,18 @@ Comparison of approaches:
 
 ## Try it yourself
 
-1. In the tolerant reader model add one more field `tags` to the response. What does the tolerant reader return?
-2. In the parallel field model set the version 1 share to 0. What does the output show?
-3. In the schema model change the type of `amount` from `int` to `str`. What does the check return?
+1. In the tolerant reader example one more field, `tags`, is added to the response. What does the tolerant reader return?
+2. The share of version 1 calls fell to 0. What changes in the decision about `name`?
+3. In the schema the type of `amount` is changed from integer to string. What does the registry check say?
 
 <details><summary>Answers</summary>
 
-1. The same `Ada`: extra fields are ignored.
-2. `calls still on v1: 0% -> safe to remove`: the old field can be removed.
-3. `type of 'amount' changed`: a type change is incompatible.
+1. The same `name` value: extra fields are ignored.
+2. The old field can be removed.
+3. It rejects it: a type change is incompatible.
 
 </details>
+
 
 ## Common beginner mistakes
 

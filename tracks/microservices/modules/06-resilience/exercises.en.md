@@ -7,9 +7,9 @@ doc: exercises
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Resilience
@@ -20,92 +20,57 @@ updated: 2026-12-23
 
 ## 1. 🟢 A retry with backoff
 
-**Task:** Implement a call with retries: up to three attempts, delays of 0.1, 0.2 and 0.4 seconds (simulate the pause by accumulating time rather than `sleep`).
-
-**Expected result:**
-
-attempts=3 waited=0.3 result=ok
+**Task:** draw a call with three retries and delays of 0.1, 0.2, 0.4 s for a dependency that fails the first two attempts. How many attempts are there and how long is spent in pauses?
 
 <details><summary>Hint</summary>
 
-Count the accumulated waiting time and return the result of the first successful attempt.
+A pause happens only after a failed attempt.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-def call_with_backoff(fn, retries=3, base=0.1):
-    waited = 0.0
-    for attempt in range(1 + retries):
-        try:
-            return fn(attempt), attempt + 1, round(waited, 2)
-        except ConnectionError:
-            waited += base * 2 ** attempt
-    raise ConnectionError("gave up")
-
-def flaky(attempt):
-    if attempt < 2:
-        raise ConnectionError("down")   # the first two attempts fail
-    return "ok"
-
-result, attempts, waited = call_with_backoff(flaky)
-print(f"attempts={attempts} waited={waited} result={result}")
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Dependency
+    C->>S: attempt 1
+    S--xC: failure
+    Note over C: pause 0.1 s
+    C->>S: attempt 2
+    S--xC: failure
+    Note over C: pause 0.2 s
+    C->>S: attempt 3
+    S-->>C: ok
 ```
 
-```text
-attempts=3 waited=0.3 result=ok
-```
-
-The first two attempts fail (we wait 0.1 and 0.2), the third succeeds. Real code calls `time.sleep` with jitter instead of accumulating.
+Three attempts, 0.3 s of pauses; the fourth is not needed. A real system adds random spread (jitter) to the pauses.
 
 </details>
+
 
 ## 2. 🟡 A threshold by failure share
 
-**Task:** Change the circuit breaker so that it opens not after N failures in a row but when the failure share in the last 10 calls is at least 50 % (and there are at least 10 calls).
-
-**Expected result:**
-
-state=open after 5 failures of 10
+**Task:** design a breaker that opens not after N failures in a row but when at least half of the last 10 calls failed. What happens if the results strictly alternate: success, failure, success, failure…?
 
 <details><summary>Hint</summary>
 
-Keep a window of the last results (`collections.deque(maxlen=10)`).
+You need a window of the latest results and two conditions: the window is full and the failure share reached the threshold.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-from collections import deque
+| Condition | Action |
+|---|---|
+| fewer than 10 calls in the window | do not open: the sample is small |
+| fewer than 5 failures of 10 | stay closed |
+| 5 or more failures of 10 | open |
 
-class RateBreaker:
-    def __init__(self, window=10, threshold=0.5):
-        self.results = deque(maxlen=window)
-        self.window, self.threshold, self.state = window, threshold, "closed"
-
-    def record(self, ok):
-        self.results.append(ok)
-        if len(self.results) == self.window:
-            failures = self.results.count(False)
-            if failures / self.window >= self.threshold:
-                self.state = "open"
-        return self.state
-
-b = RateBreaker()
-for ok in [True, False] * 5:
-    state = b.record(ok)
-print(f"state={state} after {b.results.count(False)} failures of {b.window}")
-```
-
-```text
-state=open after 5 failures of 10
-```
-
-A share in a window is more robust to single failures than a count of consecutive ones, especially at high traffic.
+With alternation, after the tenth call the window holds 5 failures of 10 and the breaker opens. A "consecutive failures" counter would never fire here: every success resets it. A share over a window is more robust, especially under heavy traffic.
 
 </details>
+
 
 ## 3. 🔴 A timeout budget
 

@@ -7,9 +7,9 @@ doc: basics
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Resilience: basics
@@ -37,208 +37,125 @@ Rules of choice: the timeout is smaller than the overall request budget (if the 
 
 ## Retry: cures random failures
 
-Many failures are short: a lost packet, an instance restart. A **retry** is a second attempt of the same call.
+Many failures are short-lived: a lost packet, an instance restart. A **retry** is a second attempt of the same call. What retries give when the dependency fails 30% of calls and the failures are independent:
 
-```python
-import random
+| Retries | Share of successful requests | Calls per request on average |
+|---|---|---|
+| 0 | 70% | 1.00 |
+| 1 | 91% | 1.30 |
+| 3 | 99.2% | 1.42 |
 
-def call_with_retries(p_fail, retries, rnd):
-    for attempt in range(1 + retries):
-        if rnd.random() >= p_fail:
-            return True, attempt + 1
-    return False, 1 + retries
+And when the dependency is completely down:
 
-rnd = random.Random(1)
-for retries in (0, 1, 3):
-    results = [call_with_retries(0.3, retries, rnd) for _ in range(10_000)]
-    ok = sum(r[0] for r in results) / len(results)
-    attempts = sum(r[1] for r in results) / len(results)
-    print(f"retries={retries}: success {ok:.1%}, attempts per request {attempts:.2f}")
-
-# When the dependency is completely down, retries only multiply the load.
-rnd = random.Random(1)
-total = sum(call_with_retries(1.0, 3, rnd)[1] for _ in range(1000))
-print("dependency down, 1000 requests with 3 retries ->", total, "calls hit the dependency")
+```mermaid
+flowchart LR
+    R["1,000 requests"] -->|"each: 1 attempt + 3 retries"| D["failed service: 4,000 calls"]
 ```
 
-Output:
-
-```text
-retries=0: success 69.8%, attempts per request 1.00
-retries=1: success 91.1%, attempts per request 1.30
-retries=3: success 99.2%, attempts per request 1.42
-dependency down, 1000 requests with 3 retries -> 4000 calls hit the dependency
-```
 
 ### Walk-through
 
-- With no retries and 30 % failures, 69.8 % of requests succeed. One retry raises success to 91.1 %, three retries to 99.2 %. Theory confirms it: with independent failures the probability of failure falls as `0.3^(retries+1)`.
-- The price: the average number of calls grows from 1.00 to 1.42: the load on the dependency grows by only 42 %, because most requests succeed at the first attempt.
-- The last line shows the other side. If the dependency is **completely unavailable**, each of the 1000 requests makes four calls, and the failed service receives 4000 calls instead of 1000. The load grows fourfold exactly when the service needs peace. This is a **retry storm**.
-- The conclusion: a retry helps with short failures and hurts with long ones. To avoid amplifying a failure, retries are limited by the number of attempts, made with growing delay and complemented by a circuit breaker.
+- With independent failures the probability of failure drops as `0.3^(retries+1)`: one retry raises success from 70% to 91%.
+- The price is small: the load on the dependency grows only by 42%, because most requests succeed on the first attempt.
+- The flip side: if the dependency is **completely down**, the load grows fourfold exactly when the service needs rest. This is a **retry storm**.
+- Conclusion: retries help with short failures and harm with long ones. To avoid amplifying a failure, they are limited in number, spaced with growing delays and complemented by a circuit breaker.
+
 
 ## Exponential backoff and jitter
 
-Retrying at once is pointless: the dependency has not had time to recover. **Exponential backoff** grows the pause before each next attempt: 0.1 s, 0.2 s, 0.4 s and so on up to a limit. But if many clients failed at the same moment, they will retry at the same moments, creating peaks. Randomness, **jitter**, spreads retries over time.
+Retrying immediately is pointless: the dependency has not recovered yet. **Exponential backoff** grows the pause before every next attempt up to a set cap. But if many clients failed at the same moment, they will retry at the same moments, creating peaks. Randomness — **jitter** — spreads retries over time: the pause is random between zero and the current cap.
 
-```python
-import random
+| Attempt | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| without jitter, s | 0.1 | 0.2 | 0.4 | 0.8 | 1.6 | 3.2 | 5.0 (cap) |
+| with jitter, s | 0…0.1 | 0…0.2 | 0…0.4 | 0…0.8 | 0…1.6 | 0…3.2 | 0…5.0 |
 
-def backoff_delays(attempts, base=0.1, cap=5.0, jitter=True, seed=3):
-    rnd = random.Random(seed)
-    out = []
-    for n in range(attempts):
-        ceiling = min(cap, base * 2 ** n)
-        out.append(round(rnd.uniform(0, ceiling) if jitter else ceiling, 2))
-    return out
-
-print("exponential:        ", backoff_delays(7, jitter=False))
-print("with full jitter:   ", backoff_delays(7, jitter=True))
-
-# Why jitter: 1000 clients that failed at the same moment retry at the same moments
-def busiest_second(jitter, clients=1000, seed=4):
-    rnd = random.Random(seed)
-    hits = {}
-    for _ in range(clients):
-        delay = rnd.uniform(0, 1.0) if jitter else 1.0   # first retry after ~1 s
-        hits[int(delay * 10)] = hits.get(int(delay * 10), 0) + 1
-    return max(hits.values())
-print("peak retries in one 100 ms slot, no jitter:", busiest_second(False))
-print("peak retries in one 100 ms slot, jitter:   ", busiest_second(True))
+```mermaid
+flowchart TB
+    subgraph N["without jitter: 1,000 clients failed at the same moment"]
+        A["after 1 s all 1,000 retries arrive in one 100 ms slot"]
+    end
+    subgraph J["with jitter from 0 to 1 s"]
+        B["about 100 retries in each of ten 100 ms slots"]
+    end
 ```
 
-Output:
-
-```text
-exponential:         [0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0]
-with full jitter:    [0.02, 0.11, 0.15, 0.48, 1.0, 0.21, 0.07]
-peak retries in one 100 ms slot, no jitter: 1000
-peak retries in one 100 ms slot, jitter:    120
-```
 
 ### Walk-through
 
-- The `exponential` line: pauses double and hit the limit of 5 seconds (the last element).
-- The `with full jitter` line: each pause is random from zero to the current ceiling, so different clients wait differently.
-- The retry peak: without jitter all 1000 clients arrive in the same 100-millisecond slot (1000); with jitter the busiest slot gets about 120. The load on the recovering dependency is smoothed nearly eight times.
+- The pauses double and hit the cap: there is no point waiting indefinitely.
+- With jitter different clients wait differently, so their retries do not coincide.
+- Without jitter all 1,000 clients arrive at the same moment; with jitter the load on the recovering dependency is smoothed by about an order of magnitude.
+
 
 ## Circuit breaker: stop hitting the failed one
 
-A **circuit breaker** is a component that after a series of failures stops calling the dependency and returns an error at once. It works like a fuse in an electrical panel. Three states:
+A **circuit breaker** is a component that, after a series of failures, stops calling the dependency and returns an error at once. It works like a fuse in an electrical panel. Three states:
 
 ```mermaid
 stateDiagram-v2
     [*] --> Closed
     Closed --> Open: N failures in a row
-    Open --> HalfOpen: the pause passed
-    HalfOpen --> Closed: a trial call succeeded
-    HalfOpen --> Open: a trial call failed
+    Open --> HalfOpen: the pause has passed
+    HalfOpen --> Closed: the trial call succeeded
+    HalfOpen --> Open: the trial call failed
 ```
 
-- **closed**: calls go as usual, failures are counted;
-- **open**: calls do not go, an immediate "fast fail"; the dependency rests;
-- **half-open**: after a pause a trial call is let through: success closes the breaker, failure opens it again.
+- **closed**: calls go through as usual, failures are counted;
+- **open**: calls do not go through, they "fail fast"; the dependency rests;
+- **half-open**: after a pause one trial call is let through: success closes the breaker, failure opens it again.
 
-```python
-class CircuitBreaker:
-    """closed -> open after N failures; open -> half-open after a pause; half-open -> closed on success."""
-    def __init__(self, threshold=3, pause=10):
-        self.threshold, self.pause = threshold, pause
-        self.state, self.failures, self.opened_at, self.now = "closed", 0, 0, 0
+A trace: threshold of 3 failures, pause of 10 units, one call per time unit, the dependency recovers at time 20.
 
-    def call(self, fn):
-        if self.state == "open":
-            if self.now - self.opened_at < self.pause:
-                raise RuntimeError("circuit open: failing fast")
-            self.state = "half-open"
-        try:
-            result = fn()
-        except ConnectionError:
-            self.failures += 1
-            if self.state == "half-open" or self.failures >= self.threshold:
-                self.state, self.opened_at = "open", self.now
-            raise
-        self.failures, self.state = 0, "closed"
-        return result
+| Time | State after the call | What happened |
+|---|---|---|
+| 0, 1 | closed | the call failed, failures are counted |
+| 2 | open | the third failure opened the breaker |
+| 3–11 | open | fail fast, the dependency is not called |
+| 12 | open | the pause passed: the trial call failed |
+| 13–21 | open | fail fast, although the dependency is alive from time 20 |
+| 22 | closed | the trial call succeeded |
+| 23–25 | closed | everything works |
 
-healthy = False
-dependency_calls = 0
-def dependency():
-    global dependency_calls
-    dependency_calls += 1
-    if not healthy: raise ConnectionError("down")
-    return "ok"
-
-cb = CircuitBreaker()
-log = []
-for t in range(0, 26):
-    cb.now = t
-    if t == 20: healthy = True
-    try:
-        cb.call(dependency); outcome = "ok"
-    except ConnectionError: outcome = "fail"
-    except RuntimeError: outcome = "fast-fail"
-    log.append((t, cb.state, outcome))
-for t, state, outcome in log:
-    if t in (0, 1, 2, 3, 12, 13, 21, 22, 23):
-        print(f"t={t:>2} state={state:<9} {outcome}")
-print("calls that reached the dependency:", dependency_calls, "of", len(log))
-```
-
-Output:
-
-```text
-t= 0 state=closed    fail
-t= 1 state=closed    fail
-t= 2 state=open      fail
-t= 3 state=open      fast-fail
-t=12 state=open      fail
-t=13 state=open      fast-fail
-t=21 state=open      fast-fail
-t=22 state=closed    ok
-t=23 state=closed    ok
-calls that reached the dependency: 8 of 26
-```
 
 ### Walk-through
 
-- At `t=0` and `t=1` the calls fail, the breaker is closed and counts failures. The third failure (`t=2`) opens it.
-- At `t=3` the call does not reach the dependency: `fast-fail`. The answer is instant, threads are not busy, the dependency is not loaded.
-- At `t=12` the pause has passed: the breaker is half-open and makes a trial call, which fails again (the dependency has not recovered), and the breaker opens again for a new pause.
-- The dependency recovered at `t=20`, but until the pause ends calls are still rejected (`t=21`: `fast-fail`).
-- At `t=22` the trial call succeeded, the breaker closed, and everything works after that (`ok`).
-- The result: only 8 calls of 26 reached the dependency (`calls that reached the dependency`), the rest were rejected instantly.
+- The third failure opens the breaker; before that it only counts.
+- In the open state the answer is instant, threads are not held and the dependency gets no load.
+- The trial call after the pause fails, so the breaker opens again for a new pause.
+- The dependency recovered at unit 20, but calls are still rejected until the pause ends: that is the price of the pause.
+- Of 26 calls only 8 reached the dependency; the rest were rejected instantly.
+
 
 ## Bulkhead
 
-A ship is divided by bulkheads so that a hole floods one compartment, not the whole vessel. A **bulkhead** is resource isolation: each dependency has its own pool of threads or connections. Then a slow service occupies only its own threads.
+A ship is divided by bulkheads so that a breach floods one compartment, not the whole vessel. A **bulkhead** isolates resources: each dependency has its own pool of threads or connections. A slow service then occupies only its own threads.
 
-```python
-# Bulkhead: a slow dependency must not use up the threads that fast calls need.
-def run(pool_for_slow, total_threads=10, slow_calls=30, fast_calls=30):
-    """Each slow call holds a thread for the whole period; fast calls need a free thread."""
-    slow_capacity = pool_for_slow if pool_for_slow is not None else total_threads
-    slow_running = min(slow_calls, slow_capacity)           # slow calls grab threads first
-    free_for_fast = total_threads - slow_running
-    return min(fast_calls, free_for_fast), fast_calls
+A pool of 10 threads, 30 calls to a slow dependency and 30 fast calls arrive at once:
 
-for name, limit in (("shared pool, no bulkhead", None), ("bulkhead: slow gets 4 threads", 4)):
-    served, total = run(limit)
-    print(f"{name:30}: fast calls served {served}/{total}")
+```mermaid
+flowchart TB
+    subgraph A["shared pool: 10 threads"]
+        A1["all 10 held by slow calls"] --> A2["fast calls served: 0"]
+    end
+    subgraph B["bulkhead: the slow dependency gets at most 4"]
+        B1["4 threads: slow"]
+        B2["6 threads: fast"]
+    end
 ```
 
-Output:
+| Setup | Fast calls served at once |
+|---|---|
+| shared pool | 0 of 30 |
+| at most 4 threads for the slow dependency | 6 of 30, the rest wait their turn |
 
-```text
-shared pool, no bulkhead      : fast calls served 0/30
-bulkhead: slow gets 4 threads : fast calls served 6/30
-```
 
 ### Walk-through
 
-- A shared pool of 10 threads: 30 calls to the slow dependency grab all 10, and the fast calls get none (`0/30`). The service has effectively fallen, although the fast dependencies are healthy.
-- With a bulkhead the slow dependency gets at most 4 threads, the other 6 are available to fast calls (`6/30` served at once, the rest wait their turn, but the system is alive).
-- The price is inefficient use: some threads stand idle when one dependency peaks. Pool sizes are chosen by load.
+- With a shared pool the slow dependency grabs all threads: the service is effectively down although the fast dependencies are healthy.
+- With a bulkhead fast calls always keep their share and the system stays alive.
+- The price is less efficient use: some threads idle when one dependency peaks. Pool sizes are tuned to the load.
+
 
 ## Fallback: a substitute answer
 
@@ -273,17 +190,18 @@ More on reliability is in [system design](../../../system-design/modules/09-reli
 
 ## Try it yourself
 
-1. In the retry model set 50 % failures and 2 retries. What is the success share?
-2. In the breaker model set the threshold to 5 instead of 3. How many calls reach the dependency?
+1. The dependency fails half of the calls, with two retries. What is the success share?
+2. In the breaker trace the pause is cut from 10 to 5 units. What changes for the dependency and for users?
 3. Why is it dangerous to retry a card payment without an idempotency key?
 
 <details><summary>Answers</summary>
 
-1. About 87.5 %: failure is possible only if all three attempts fail, which is `0.5^3 = 12.5 %`. Running the model gives 87.4 %.
-2. Also 8 of 26: threshold 5 opens later (five failures), but the trial call after the pause and the following successful calls even out the total. With a pause of 5 instead of 10 there are 10: we probe more often, with more load on the dependency.
-3. If the answer was lost but the payment went through, a retry charges the money twice. An idempotency key lets the server recognize the repeat and return the result of the first attempt.
+1. 87.5%: failure requires all three attempts to fail, which is `0.5^3 = 12.5%`.
+2. Trial calls become more frequent: the dependency gets more calls while it is down, but the breaker closes sooner after recovery.
+3. If the answer was lost but the payment went through, a retry charges twice. An idempotency key lets the server recognise the repeat and return the result of the first attempt.
 
 </details>
+
 
 ## Common beginner mistakes
 

@@ -7,9 +7,9 @@ doc: basics
 slug: 04-data-management
 part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Данные в микросервисах: базовая теория
@@ -47,136 +47,84 @@ flowchart LR
 
 Допустим, сервис заказов строит отчёт соединением собственной таблицы `orders` с таблицей `customers`, которой владеет сервис клиентов.
 
-```python
-import sqlite3
-
-# Shared database: the orders service reads the customers table directly.
-db = sqlite3.connect(":memory:")
-db.executescript("""
-    CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);
-    CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total REAL);
-    INSERT INTO customers VALUES (1, 'Ada'), (2, 'Linus');
-    INSERT INTO orders VALUES (10, 1, 40.0), (11, 2, 15.0);
-""")
-
-def orders_report(conn):
-    return conn.execute(
-        "SELECT o.id, c.name, o.total FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id").fetchall()
-
-print("before:", orders_report(db))
-
-# The customers team renames a column in its own release...
-db.execute("ALTER TABLE customers RENAME COLUMN name TO full_name")
-try:
-    orders_report(db)
-except sqlite3.OperationalError as e:
-    print("orders report broke:", e)
+```mermaid
+sequenceDiagram
+    participant C as Команда клиентов
+    participant DB as Общая база
+    participant O as Отчёт заказов
+    O->>DB: SELECT ... JOIN customers (поле name)
+    DB-->>O: строки с именами
+    C->>DB: переименовать name в full_name (релиз клиентов)
+    O->>DB: тот же запрос
+    DB-->>O: ошибка: такого столбца нет
 ```
 
-Вывод:
-
-```text
-before: [(10, 'Ada', 40.0), (11, 'Linus', 15.0)]
-orders report broke: no such column: c.name
-```
 
 ### Разбор
 
-- Пока схема не меняется, отчёт работает (`before`): соединение удобно и быстро.
-- Команда клиентов в своём релизе переименовала столбец `name` в `full_name`, ничего не зная об отчёте. Отчёт заказов сломался (`no such column: c.name`) без единого изменения в его коде.
+- Пока схема не меняется, отчёт работает: соединение удобно и быстро.
+- Команда клиентов в своём релизе переименовала столбец, ничего не зная об отчёте. Отчёт заказов сломался без единого изменения в его коде.
 - Ошибка проявилась в продакшене, а не при сборке: связь через схему невидима для тестов, пока их не заставят использовать чужую базу.
 - Вывод: общая база делает схему **публичным контрактом** без версий и владельца. Сервисы перестают быть независимыми, это распределённый монолит ([01 · Что такое микросервисы](../01-what-are-microservices/overview.ru.md)). Правильный контракт — API или событие, которое владелец версионирует осознанно ([15 · Версионирование и эволюция контрактов](../15-versioning-and-evolution/overview.ru.md)).
 
+
 ## Чужие данные: способ первый, композиция запросов
 
-Если заказам нужны имена клиентов, а таблицы лежат в разных базах, соединение невозможно. **API composition** — компонент (шлюз или сам сервис) делает запросы к владельцам и объединяет результаты в памяти.
+Если заказам нужны имена клиентов, а таблицы лежат в разных базах, соединение невозможно. **API composition** — компонент (шлюз или сам сервис) делает запросы к владельцам и объединяет результаты в памяти. Список из десяти заказов трёх клиентов можно собрать двумя способами:
 
-```python
-# API composition: the orders list needs customer names owned by another service.
-ORDERS = [{"id": i, "customer_id": i % 3} for i in range(1, 11)]
-CUSTOMERS = {0: "Ada", 1: "Linus", 2: "Grace"}
-calls = 0
-
-def customer_api_get(customer_id):
-    global calls
-    calls += 1
-    return CUSTOMERS[customer_id]
-
-def customer_api_get_many(ids):
-    global calls
-    calls += 1
-    return {i: CUSTOMERS[i] for i in ids}
-
-def compose_naive():
-    return [(o["id"], customer_api_get(o["customer_id"])) for o in ORDERS]
-
-def compose_batched():
-    names = customer_api_get_many({o["customer_id"] for o in ORDERS})
-    return [(o["id"], names[o["customer_id"]]) for o in ORDERS]
-
-compose_naive();   print("naive:   calls =", calls); calls = 0
-compose_batched(); print("batched: calls =", calls)
+```mermaid
+sequenceDiagram
+    participant O as Заказы
+    participant C as Клиенты
+    Note over O,C: наивно
+    loop для каждого из 10 заказов
+        O->>C: имя клиента N
+        C-->>O: имя
+    end
+    Note over O,C: пакетом
+    O->>C: имена клиентов 0, 1, 2
+    C-->>O: три имени
 ```
 
-Вывод:
+| Способ | Вызовов на 10 заказов |
+|---|---|
+| по одному на заказ | 10 |
+| один пакетный запрос | 1 |
 
-```text
-naive:   calls = 10
-batched: calls = 1
-```
 
 ### Разбор
 
-- Наивная композиция: для десяти заказов — десять запросов к сервису клиентов (`calls = 10`). Это проблема «N+1», знакомая по базам, но каждый вызов теперь сетевой: задержки и риск отказа умножаются ([01 · Что такое микросервисы](../01-what-are-microservices/overview.ru.md)).
-- Пакетный запрос: один вызов `get_many` с набором уникальных идентификаторов (`calls = 1`). Сервис-владелец должен предоставить такую операцию.
+- Наивная композиция — это проблема «N+1», знакомая по базам, но каждый вызов теперь сетевой: задержки и риск отказа умножаются ([01 · Что такое микросервисы](../01-what-are-microservices/overview.ru.md)).
+- Пакетный запрос передаёт набор уникальных идентификаторов одним вызовом. Сервис-владелец должен предоставить такую операцию.
 - Ограничения композиции: ответ зависит от доступности всех сервисов, фильтрация и сортировка по чужим полям неудобны (нельзя «отсортировать заказы по имени клиента» без загрузки всего), а результат собирается заново на каждый запрос.
+
 
 ## Чужие данные: способ второй, реплика на событиях
 
 Если данные нужны часто, сервис хранит у себя **реплику** нужных полей и обновляет её по событиям владельца. Чтение становится локальным: быстрым и независимым от доступности владельца.
 
-```python
-from collections import deque
-
-# A local replica of customer names, updated by events: fast reads, eventually consistent.
-class CustomersService:
-    def __init__(self, bus): self.names = {1: "Ada"}; self.bus = bus
-    def rename(self, cid, name):
-        self.names[cid] = name
-        self.bus.append({"type": "CustomerRenamed", "id": cid, "name": name})
-
-class OrdersService:
-    def __init__(self): self.replica = {1: "Ada"}
-    def apply(self, event):
-        if event["type"] == "CustomerRenamed": self.replica[event["id"]] = event["name"]
-    def show(self, cid): return self.replica[cid]
-
-bus = deque()
-customers, orders = CustomersService(bus), OrdersService()
-customers.rename(1, "Ada Lovelace")
-print("right after rename: orders sees", orders.show(1))   # event not applied yet
-while bus: orders.apply(bus.popleft())
-print("after events applied: orders sees", orders.show(1))
-
-# Applying the same event twice is harmless: the update is idempotent.
-orders.apply({"type": "CustomerRenamed", "id": 1, "name": "Ada Lovelace"})
-print("after duplicate:      orders sees", orders.show(1))
+```mermaid
+sequenceDiagram
+    participant C as Клиенты
+    participant B as Шина событий
+    participant O as Заказы (реплика)
+    C->>C: переименовать: Ada → Ada Lovelace
+    C->>B: CustomerRenamed
+    Note over O: читают реплику и видят «Ada»
+    B->>O: CustomerRenamed
+    O->>O: имя = Ada Lovelace
+    B->>O: CustomerRenamed (дубликат)
+    O->>O: имя = Ada Lovelace (без изменений)
 ```
 
-Вывод:
-
-```text
-right after rename: orders sees Ada
-after events applied: orders sees Ada Lovelace
-after duplicate:      orders sees Ada Lovelace
-```
 
 ### Разбор
 
-- Сразу после переименования заказы видят старое имя (`Ada`): событие ещё в шине. Это **итоговая согласованность**: реплика отстаёт и затем догоняет.
-- После обработки событий реплика обновилась (`Ada Lovelace`).
+- Сразу после переименования заказы видят старое имя: событие ещё в шине. Это **итоговая согласованность**: реплика отстаёт и затем догоняет.
+- После обработки события реплика обновилась.
 - Повторная доставка того же события безвредна: обновление «записать значение» идемпотентно ([03 · Взаимодействие сервисов](../03-communication/overview.ru.md)).
-- Цена реплики: данные хранятся дважды, возможно отставание, нужно решить, что делать, если событие потеряно или реплика с нуля (первичная загрузка). Выигрыш: чтение без сетевого вызова и независимость от доступности клиентов.
+- Цена реплики: данные хранятся дважды, возможно отставание, нужно решить, что делать, если событие потеряно или реплика создаётся с нуля (первичная загрузка). Выигрыш: чтение без сетевого вызова и независимость от доступности клиентов.
+
 
 ## Что именно копировать в реплику
 
@@ -245,17 +193,18 @@ after duplicate:      orders sees Ada Lovelace
 
 ## Попробуйте сами
 
-1. В модели композиции добавьте ещё 20 заказов с теми же тремя клиентами. Сколько вызовов у пакетной версии?
-2. В модели реплики не применяйте события. Что увидят заказы после переименования и сколько это продлится?
+1. В сценарии композиции заказов стало 30, клиентов по-прежнему три. Сколько вызовов у пакетной и наивной версий?
+2. Событие о переименовании так и не обработано. Что увидят заказы и сколько это продлится?
 3. Почему обновление реплики вида «увеличить счётчик на 1» опаснее, чем «записать значение»?
 
 <details><summary>Ответы</summary>
 
-1. Один вызов: пакетный запрос берёт множество уникальных клиентов (три), а число заказов на него не влияет. Наивная версия сделает 30 вызовов.
-2. Старое имя `Ada`, и неограниченно долго: пока события не обработаны, реплика не меняется. Поэтому нужно следить за отставанием и иметь способ перезагрузить реплику.
+1. Пакетная — один вызов: он берёт множество уникальных клиентов (три), число заказов на него не влияет. Наивная сделает 30 вызовов.
+2. Старое имя `Ada`, и неограниченно долго: пока событие не обработано, реплика не меняется. Поэтому нужно следить за отставанием и иметь способ перезагрузить реплику.
 3. «Увеличить на 1» не идемпотентно: повторная доставка события изменит результат. «Записать значение» при повторе даёт то же состояние.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

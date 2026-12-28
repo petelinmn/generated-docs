@@ -7,9 +7,9 @@ doc: advanced
 slug: 03-communication
 part: 1
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Service communication: advanced
@@ -46,46 +46,31 @@ Order is guaranteed only within one queue or partition. Events of one order need
 
 Sometimes a message needs an answer: the sender specifies a **correlation id** and the address of a reply queue. This combines decoupling in time with waiting for a result, but returns coupling in time: if the answer is needed at once, a synchronous call is simpler.
 
-## Order within a key: a model
+## Order within a key: an example
 
-A global order of all messages is almost never needed, but the order of one order's events is. The model spreads the events of three orders over two partitions in two ways; the second consumer works faster than the first.
+A total order of all messages is almost never needed, but the order of one order's events is. Events of three orders (A, B, C) are spread over two partitions, each with its own consumer; the second is faster than the first.
 
-```python
-# Order inside one key: the partition is chosen by the order id.
-import zlib
-
-events = [(order, step) for step in ("created", "paid", "shipped") for order in ("A", "B", "C")]
-
-def deliver(partition_of):
-    queues = [[], []]
-    for n, (order, step) in enumerate(events):
-        queues[partition_of(n, order)].append((order, step))
-    # The second consumer is faster, so its whole queue is processed first.
-    return queues[1] + queues[0]
-
-def broken_orders(processed):
-    seen = {}
-    for order, step in processed:
-        seen.setdefault(order, []).append(step)
-    return sorted(o for o, steps in seen.items() if steps != ["created", "paid", "shipped"])
-
-round_robin = deliver(lambda n, order: n % 2)
-by_key = deliver(lambda n, order: zlib.crc32(order.encode()) % 2)
-
-print("round robin, broken:", broken_orders(round_robin))
-print("by order id, broken:", broken_orders(by_key))
+```mermaid
+flowchart TB
+    subgraph RR["round robin"]
+        P1["partition 1: A created, C created, B paid, ..."] --> C1[slow]
+        P2["partition 2: B created, A paid, C paid, ..."] --> C2[fast]
+    end
+    subgraph K["by order id"]
+        Q1["partition 1: all events of A and C in order"] --> D1[slow]
+        Q2["partition 2: all events of B in order"] --> D2[fast]
+    end
 ```
 
-Output:
+| Distribution | Orders with broken order |
+|---|---|
+| round robin | all three |
+| by order id | none |
 
-```text
-round robin, broken: ['A', 'B', 'C']
-by order id, broken: []
-```
+With round robin the events of one order go to different consumers, and "paid" is processed before "created". When the partition is chosen by the order id, the order is kept whatever the speed of the consumers. The function choosing the partition must give the same result in every instance and after a restart.
 
-With round robin the events of one order go to different consumers, and "paid" is processed before "created" — all three orders are broken. When the partition is chosen by the order identifier, the order holds at any consumer speed. A stable hash (`crc32`) is used: the built-in `hash` of strings differs between Python runs.
+Order within a key is lost for other reasons too: changing the number of partitions changes the key mapping, and a delayed retry of one message lets the following ones overtake it.
 
-Order by key is also lost for other reasons: changing the number of partitions changes where keys go, and a delayed retry of one message lets the following ones pass.
 
 ## When to use
 

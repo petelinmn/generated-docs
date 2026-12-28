@@ -7,9 +7,9 @@ doc: quiz
 slug: 03-communication
 part: 1
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Service communication

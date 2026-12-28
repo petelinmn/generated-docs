@@ -7,9 +7,9 @@ doc: exercises
 slug: 04-data-management
 part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Данные в микросервисах
@@ -20,52 +20,39 @@ updated: 2026-12-23
 
 ## 1. 🟢 Пакетная композиция
 
-**Задача:** Реализуйте функцию, которая для списка заказов за один вызов `get_many` получает имена клиентов и возвращает пары (заказ, имя).
-
-**Ожидаемый результат:**
-
-[(1, 'Ada'), (2, 'Linus'), (3, 'Ada')] calls = 1
+**Задача:** есть три заказа: №1 и №3 клиента 1, №2 клиента 2. Нарисуйте обмен между сервисами заказов и клиентов, при котором имена получаются одним вызовом, и результат композиции.
 
 <details><summary>Подсказка</summary>
 
-Соберите множество уникальных `customer_id`, вызовите `get_many` один раз и сопоставьте.
+Сначала соберите множество уникальных идентификаторов клиентов.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-CUSTOMERS = {1: "Ada", 2: "Linus"}
-calls = 0
-
-def get_many(ids):
-    global calls
-    calls += 1
-    return {i: CUSTOMERS[i] for i in ids}
-
-def compose(orders):
-    names = get_many({o["customer_id"] for o in orders})
-    return [(o["id"], names[o["customer_id"]]) for o in orders]
-
-orders = [{"id": 1, "customer_id": 1}, {"id": 2, "customer_id": 2}, {"id": 3, "customer_id": 1}]
-print(compose(orders), "calls =", calls)
+```mermaid
+sequenceDiagram
+    participant O as Заказы
+    participant C as Клиенты
+    O->>C: имена для 1 и 2
+    C-->>O: 1 = Ada, 2 = Linus
+    Note over O: сопоставить с заказами
 ```
 
-```text
-[(1, 'Ada'), (2, 'Linus'), (3, 'Ada')] calls = 1
-```
+| Заказ | Клиент |
+|---|---|
+| 1 | Ada |
+| 2 | Linus |
+| 3 | Ada |
 
-Число вызовов зависит от числа уникальных клиентов только в размере набора, но не от числа заказов.
+Вызов один. От числа уникальных клиентов зависит только размер набора, от числа заказов число вызовов не зависит.
 
 </details>
 
+
 ## 2. 🟡 Версия реплики
 
-**Задача:** Защитите реплику от устаревших событий: событие применяется, только если его версия выше текущей.
-
-**Ожидаемый результат:**
-
-after old event: Ada Lovelace (v2)
+**Задача:** в реплике имя `Ada` версии 1. Приходят события: «Ada Lovelace, версия 2», затем запоздавшее «Ada, версия 1». Какое правило защитит реплику и что в ней окажется?
 
 <details><summary>Подсказка</summary>
 
@@ -75,26 +62,17 @@ after old event: Ada Lovelace (v2)
 
 <details><summary>Решение</summary>
 
-```python
-replica = {"id": 1, "name": "Ada", "version": 1}
+Правило: событие применяется, только если его версия выше текущей.
 
-def apply(event):
-    if event["version"] <= replica["version"]:
-        return
-    replica["name"], replica["version"] = event["name"], event["version"]
-
-apply({"name": "Ada Lovelace", "version": 2})
-apply({"name": "Ada", "version": 1})          # a late, stale event
-print("after old event:", replica["name"], f"(v{replica['version']})")
-```
-
-```text
-after old event: Ada Lovelace (v2)
-```
+| Событие | Текущая версия | Применить? | Реплика после |
+|---|---|---|---|
+| Ada Lovelace, v2 | 1 | да | Ada Lovelace, v2 |
+| Ada, v1 | 2 | нет | Ada Lovelace, v2 |
 
 Версия делает обновление устойчивым и к повтору, и к нарушению порядка.
 
 </details>
+
 
 ## 3. 🔴 Выбрать способ получения данных
 

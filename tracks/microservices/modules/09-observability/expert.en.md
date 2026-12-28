@@ -7,9 +7,9 @@ doc: expert
 slug: 09-observability
 part: 2
 tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Observability: expert

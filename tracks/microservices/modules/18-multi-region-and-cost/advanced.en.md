@@ -7,9 +7,9 @@ doc: advanced
 slug: 18-multi-region-and-cost
 part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Multiple regions and cost: advanced
@@ -52,35 +52,27 @@ A region failure cannot be verified on paper alone. Drills (game days, chaos tes
 
 ## What a second region gives, in numbers
 
-An availability calculation over 30 days with 99.9% for one region, in four variants.
+Availability over 30 days with one region at 99.9%, in four variants.
 
-```python
-# Availability of regions in numbers: what a second region gives and what it depends on.
-def downtime_minutes(availability):
-    return (1 - availability) * 30 * 24 * 60
-
-region = 0.999
-parallel = 1 - (1 - region) ** 2                 # independent failures
-with_shared = parallel * 0.999                   # one shared global dependency
-with_failover = region + (1 - region) * region * 0.9   # the switch works 9 times of 10
-
-for name, value in [("one region", region), ("two independent", parallel),
-                    ("two, switch 90%", with_failover), ("two, shared dep", with_shared)]:
-    print(f"{name:<17}{value:.4%}  {downtime_minutes(value):6.2f} min/month")
+```mermaid
+flowchart TD
+    D[region load balancer] --> A[region 1<br/>99.9%]
+    D --> B[region 2<br/>99.9%]
+    A --> S[shared dependency<br/>99.9%]
+    B --> S
 ```
 
-Output:
+| Variant | Availability | Downtime per month |
+|---|---|---|
+| one region | 99.9000% | 43.20 min |
+| two independent, the switch always works | 99.9999% | 0.04 min |
+| two, the switch works 90% of the time | 99.9899% | 4.36 min |
+| two, but with a shared 99.9% dependency | 99.8999% | 43.24 min |
 
-```text
-one region       99.9000%   43.20 min/month
-two independent  99.9999%    0.04 min/month
-two, switch 90%  99.9899%    4.36 min/month
-two, shared dep  99.8999%   43.24 min/month
-```
+Two independent regions with an instant switch give almost no downtime — the ideal. If the switch works 9 times out of 10, downtime grows to 4.36 minutes. One shared dependency at 99.9% (a name, identity or configuration service) reduces the gain to nothing: 43.24 minutes against 43.20 for one region.
 
-Two independent regions with an instant switch give almost no downtime — that is the ideal. If the switch succeeds 9 times out of 10, downtime grows to 4.36 minutes. One shared dependency with 99.9% availability (names, identity, configuration) cancels the gain: 43.24 minutes against 43.20 for one region.
+The calculation assumes independent failures, and rolling one bug out to both regions is not independent; the duration of the switch itself is not counted either. So money goes first into removing shared dependencies and rehearsing the switch, and only then into the second region's capacity.
 
-The calculation assumes independent failures, and rolling one bug out to both regions is not independent; the switching time itself is not counted either. So money goes first into having no shared dependencies and a rehearsed switch, and only then into capacity of the second region.
 
 ## When to use
 

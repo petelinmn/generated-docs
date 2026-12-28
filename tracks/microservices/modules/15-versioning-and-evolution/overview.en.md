@@ -8,9 +8,9 @@ slug: 15-versioning-and-evolution
 part: 3
 levels: [1, 2, 3, 4]
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Versioning and contract evolution
@@ -33,44 +33,14 @@ Services are released independently, so their interfaces must change without bre
 
 ## Minimal example
 
-```python
-# Tolerant reader: a consumer that ignores unknown fields survives additive changes.
-import json
+The same provider responses seen by a strict and a tolerant reader.
 
-def strict(payload):                       # breaks on any new field
-    allowed = {"id", "name"}
-    data = json.loads(payload)
-    extra = set(data) - allowed
-    if extra:
-        raise ValueError(f"unexpected fields: {sorted(extra)}")
-    return data["name"]
+| Provider response | Change | Strict reader (allows only `id`, `name`) | Tolerant reader (takes `name`) |
+|---|---|---|---|
+| `id`, `name` | original | reads | reads |
+| `id`, `name`, `vip` | field added | rejects: unknown field | reads |
+| `id`, `full_name` | rename | rejects | rejects: no `name` |
 
-def tolerant(payload):                     # reads only what it needs
-    return json.loads(payload)["name"]
-
-v1 = '{"id": 1, "name": "Ada"}'
-v2 = '{"id": 1, "name": "Ada", "vip": true}'     # additive change
-v3 = '{"id": 1, "full_name": "Ada"}'             # breaking: rename
-
-for label, payload in (("v1", v1), ("v2", v2), ("v3", v3)):
-    for reader in (strict, tolerant):
-        try:
-            result = reader(payload)
-        except (ValueError, KeyError) as e:
-            result = f"{type(e).__name__} {e}"
-        print(f"{label} {reader.__name__:8} -> {result}")
-```
-
-Output:
-
-```text
-v1 strict   -> Ada
-v1 tolerant -> Ada
-v2 strict   -> ValueError unexpected fields: ['vip']
-v2 tolerant -> Ada
-v3 strict   -> ValueError unexpected fields: ['full_name']
-v3 tolerant -> KeyError 'name'
-```
 
 ## When to use and when not
 
@@ -83,7 +53,7 @@ v3 tolerant -> KeyError 'name'
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | compatible changes, tolerant reader, parallel field, schema checks on models |
+| [1. Basics](basics.en.md) | compatible changes, tolerant reader, parallel field, schema checks by example |
 | [2. Advanced](advanced.en.md) | kinds of compatibility, API versioning, events, deprecation |
 | [3. Expert](expert.en.md) | evolution gotchas, storage and migrations, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

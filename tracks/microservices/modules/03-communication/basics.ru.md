@@ -7,9 +7,9 @@ doc: basics
 slug: 03-communication
 part: 1
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Взаимодействие сервисов: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-23
 
 ## О чём этот модуль
 
-После выбора границ ([02 · Декомпозиция](../02-decomposition/overview.ru.md)) сервисам нужно общаться: операции, которые пересекают границу, неизбежны. Модуль разбирает два стиля общения, синхронный и асинхронный, показывает на моделях, чем они различаются в сбоях, и учит выбирать стиль под задачу.
+После выбора границ ([02 · Декомпозиция](../02-decomposition/overview.ru.md)) сервисам нужно общаться: операции, которые пересекают границу, неизбежны. Модуль разбирает два стиля общения, синхронный и асинхронный, показывает по шагам, чем они различаются в сбоях, и учит выбирать стиль под задачу.
 
 Из прошлых модулей нужны цена сети ([01 · Что такое микросервисы](../01-what-are-microservices/overview.ru.md)): задержки и недоступность перемножаются, и границы сервисов ([02 · Декомпозиция](../02-decomposition/overview.ru.md)). К концу модуля читатель умеет:
 
@@ -57,67 +57,42 @@ flowchart LR
 
 Заказ должен отправить письмо подтверждения. В первом варианте письмо отправляется внутри запроса, во втором заказ публикует сообщение в очередь, а отправку делает отдельный потребитель.
 
-```python
-from collections import deque
-
-class Mailer:
-    def __init__(self): self.up = True; self.sent = []
-    def send(self, to):
-        if not self.up: raise ConnectionError("mailer is down")
-        self.sent.append(to)
-
-def place_order_sync(order_id, mailer):
-    # the confirmation e-mail is part of the request
-    mailer.send(f"customer-of-{order_id}")
-    return f"order {order_id} placed"
-
-class Broker:
-    def __init__(self): self.queue = deque()
-    def publish(self, msg): self.queue.append(msg)
-
-def place_order_async(order_id, broker):
-    broker.publish({"type": "OrderPlaced", "order_id": order_id})
-    return f"order {order_id} placed"
-
-def deliver(broker, mailer):
-    while broker.queue:
-        msg = broker.queue[0]
-        try:
-            mailer.send(f"customer-of-{msg['order_id']}")
-        except ConnectionError:
-            return                      # keep the message, try again later
-        broker.queue.popleft()
-
-mailer, broker = Mailer(), Broker()
-mailer.up = False
-try:
-    print(place_order_sync(1, mailer))
-except ConnectionError as e:
-    print("sync:  order failed:", e)
-print("async:", place_order_async(2, broker), "| queued:", len(broker.queue))
-deliver(broker, mailer)
-print("while mailer is down: queued", len(broker.queue), "sent", len(mailer.sent))
-mailer.up = True
-deliver(broker, mailer)
-print("after recovery:       queued", len(broker.queue), "sent", len(mailer.sent))
+```mermaid
+sequenceDiagram
+    participant C as Покупатель
+    participant O as Заказы
+    participant Q as Очередь
+    participant M as Почта (недоступна)
+    Note over C,M: синхронно
+    C->>O: оформить заказ 1
+    O->>M: отправить письмо
+    M-->>O: ошибка
+    O-->>C: заказ не оформлен
+    Note over C,M: асинхронно
+    C->>O: оформить заказ 2
+    O->>Q: событие OrderPlaced
+    O-->>C: заказ оформлен
+    Q->>M: доставить
+    M-->>Q: ошибка, сообщение остаётся
+    Note over M: почта восстановилась
+    Q->>M: доставить
+    M-->>Q: подтверждение, сообщение удалено
 ```
 
-Вывод:
+| Момент | В очереди | Писем отправлено |
+|---|---|---|
+| почта недоступна, заказ 2 оформлен | 1 | 0 |
+| после восстановления | 0 | 1 |
 
-```text
-sync:  order failed: mailer is down
-async: order 2 placed | queued: 1
-while mailer is down: queued 1 sent 0
-after recovery:       queued 0 sent 1
-```
 
 ### Разбор
 
 - Синхронный вариант: почтовый сервис недоступен, и **заказ не оформлен**, хотя к заказу письмо отношения не имеет. Доступность оформления заказа теперь не выше доступности почты.
-- Асинхронный вариант: заказ оформлен (`order 2 placed`), сообщение лежит в очереди (`queued: 1`).
-- Пока почта недоступна, сообщение остаётся в очереди (`queued 1 sent 0`): потребитель не удаляет его, пока отправка не удалась.
-- После восстановления сообщение доставлено (`queued 0 sent 1`). Пользователь получил письмо с задержкой, но заказ не пострадал.
+- Асинхронный вариант: заказ оформлен, сообщение лежит в очереди.
+- Пока почта недоступна, потребитель не удаляет сообщение: его удаляют только после удачной отправки.
+- После восстановления письмо доставлено с задержкой, а заказ не пострадал.
 - Цена асинхронности: письмо может прийти позже, а ошибку отправки заказ не увидит. Для письма это допустимо, для проверки платёжной карты — нет.
+
 
 ## Гарантии доставки и дубликаты
 
@@ -129,57 +104,36 @@ after recovery:       queued 0 sent 1
 | не менее одного раза (at-least-once) | повторять, пока не придёт подтверждение | дубликаты |
 | ровно один раз (exactly-once) | на практике: «не менее раза» плюс идемпотентная обработка | сложность и накладные расходы |
 
-```python
-import random
-
-def run(retries: int, loss: float, seed=5, messages=1000):
-    """The channel loses messages or acknowledgements; the sender retries until acked."""
-    rnd = random.Random(seed)
-    delivered = {}          # message id -> how many times the consumer processed it
-    for mid in range(messages):
-        for _ in range(1 + retries):
-            if rnd.random() >= loss:                 # message reaches the consumer
-                delivered[mid] = delivered.get(mid, 0) + 1
-                if rnd.random() >= loss:             # ack reaches the sender
-                    break
-    lost = messages - len(delivered)
-    dup = sum(1 for n in delivered.values() if n > 1)
-    return lost, dup
-
-for retries in (0, 3):
-    lost, dup = run(retries, 0.2)
-    kind = "at-most-once " if retries == 0 else "at-least-once"
-    print(f"{kind} retries={retries}: lost={lost}, duplicated={dup}")
-
-# An idempotent consumer remembers processed ids, so duplicates do no harm.
-rnd = random.Random(5)
-processed, effects = set(), 0
-def handle(mid):
-    global effects
-    if mid in processed: return
-    processed.add(mid); effects += 1
-for mid in range(1000):
-    for _ in range(4):
-        if rnd.random() >= 0.2:
-            handle(mid)
-            if rnd.random() >= 0.2: break
-print("idempotent consumer: effects =", effects, "of 1000")
+```mermaid
+sequenceDiagram
+    participant S as Отправитель
+    participant C as Потребитель
+    S--xC: сообщение m1 потерялось
+    Note over S: нет подтверждения, повтор
+    S->>C: m1 (повтор)
+    C->>C: обработал, запомнил m1
+    C--xS: подтверждение потерялось
+    Note over S: нет подтверждения, повтор
+    S->>C: m1 (ещё раз)
+    C->>C: m1 уже был, эффект не повторяется
+    C-->>S: подтверждение
 ```
 
-Вывод:
+Оценка для канала, теряющего 20 % сообщений и подтверждений, на 1000 сообщений:
 
-```text
-at-most-once  retries=0: lost=209, duplicated=0
-at-least-once retries=3: lost=0, duplicated=195
-idempotent consumer: effects = 1000 of 1000
-```
+| Режим | Ожидаемо потеряно | Ожидаемо обработано дважды и более |
+|---|---|---|
+| без повторов | около 200 | 0 |
+| до трёх повторов | около 2 | около 190 |
+
 
 ### Разбор
 
-- Без повторов канал с потерей 20 % теряет 209 сообщений из 1000 (`lost=209`), зато дубликатов нет.
-- Три повтора устраняют потери (`lost=0`), но приводят к дубликатам: 195 сообщений обработаны дважды (подтверждение потерялось, и отправитель отправил сообщение снова).
-- **Идемпотентный потребитель** запоминает идентификаторы обработанных сообщений и пропускает повторные: результат — ровно 1000 эффектов из 1000. Идемпотентность превращает «не менее раза» в «ровно один раз» по эффекту.
+- Без повторов теряется примерно каждое пятое сообщение, зато дубликатов нет.
+- Повторы почти убирают потери (все четыре попытки не доходят с вероятностью `0,2^4 ≈ 0,16 %`), но приводят к дубликатам: подтверждение теряется, и отправитель отправляет сообщение снова.
+- **Идемпотентный потребитель** запоминает идентификаторы обработанных сообщений и пропускает повторные: число эффектов равно числу доставленных сообщений. Идемпотентность превращает «не менее раза» в «ровно один раз» по эффекту.
 - Вывод: потери и дубликаты — две стороны одной проблемы. Выбирают «не менее раза» и делают потребителей идемпотентными. Паттерны вокруг этого (inbox, outbox) — в модуле [07 · Саги и согласованность](../07-sagas-and-consistency/overview.ru.md).
+
 
 ## Команда, событие, запрос
 
@@ -195,41 +149,27 @@ idempotent consumer: effects = 1000 of 1000
 
 ## Что положить в событие
 
-Событие `OrderPlaced` можно сделать «лёгким» (только идентификаторы) или «с состоянием» (с нужными данными).
+Событие `OrderPlaced` можно сделать «лёгким» (только идентификаторы) или «с состоянием» (с нужными данными). Потребителю нужен адрес почты клиента:
 
-```python
-# Event notification vs event-carried state transfer: how many calls does the consumer make back?
-CUSTOMERS = {7: {"name": "Ada", "email": "ada@example.com"}}
-calls_back = 0
-
-def customer_api(customer_id):
-    global calls_back
-    calls_back += 1
-    return CUSTOMERS[customer_id]
-
-def on_notification(event):                 # event carries only ids
-    customer = customer_api(event["customer_id"])
-    return customer["email"]
-
-def on_state_transfer(event):               # event carries what the consumer needs
-    return event["customer_email"]
-
-n = 1000
-for _ in range(n):
-    on_notification({"type": "OrderPlaced", "order_id": 1, "customer_id": 7})
-print("notification:   calls back =", calls_back)
-calls_back = 0
-for _ in range(n):
-    on_state_transfer({"type": "OrderPlaced", "order_id": 1, "customer_id": 7, "customer_email": "ada@example.com"})
-print("state transfer: calls back =", calls_back)
+```mermaid
+sequenceDiagram
+    participant O as Заказы
+    participant N as Уведомления
+    participant C as Клиенты
+    Note over O,C: событие-уведомление
+    O->>N: OrderPlaced (order_id, customer_id)
+    N->>C: дай email клиента
+    C-->>N: email
+    Note over O,C: событие с состоянием
+    O->>N: OrderPlaced (order_id, customer_id, customer_email)
+    Note over N: вызывать никого не нужно
 ```
 
-Вывод:
+| Вариант | Обратных вызовов на 1000 событий |
+|---|---|
+| уведомление | 1000 |
+| с состоянием | 0 |
 
-```text
-notification:   calls back = 1000
-state transfer: calls back = 0
-```
 
 ### Разбор
 
@@ -302,17 +242,18 @@ state transfer: calls back = 0
 
 ## Попробуйте сами
 
-1. В модели доставки поставьте потерю `0.5`. Что произойдёт с потерями и дубликатами при трёх повторах?
-2. Измените `deliver` так, чтобы сообщение удалялось из очереди до отправки. Что случится при недоступной почте?
-3. В `eventstate` добавьте в событие-уведомление ещё одно нужное потребителю поле (`name`). Сколько вызовов назад?
+1. Канал теряет уже не 20 %, а половину сообщений и подтверждений, повторов по-прежнему три. Что произойдёт с потерями и дубликатами?
+2. Потребитель стал удалять сообщение из очереди до отправки письма. Что случится при недоступной почте?
+3. В событие-уведомление добавили ещё одно нужное потребителю поле — имя, но не адрес. Сколько будет обратных вызовов?
 
 <details><summary>Ответы</summary>
 
-1. Потери вырастут до 65 сообщений из 1000 (все четыре попытки не дошли, вероятность около 6 %), а дубликатов станет 330: подтверждение теряется в половине случаев. Без повторов потерь было бы 525 и ни одного дубликата. Чем хуже канал, тем нужнее идемпотентность.
-2. Сообщение будет потеряно: удалили до подтверждённой отправки, а отправка не удалась. Удалять нужно после успеха (как сделано в примере).
-3. Число вызовов назад не изменится (1000): одно поле не делает уведомление «тяжёлым». Вызов назад нужен как раз потому, что данных в событии нет; как только их добавляют в событие, вызовы исчезают.
+1. Потери вырастут до примерно 6 % (`0,5^4`), а дубликаты станут обычным делом: подтверждение теряется в половине случаев. Без повторов терялась бы половина сообщений, но дубликатов не было бы. Чем хуже канал, тем нужнее идемпотентность.
+2. Сообщение будет потеряно: его удалили до удачной отправки, а отправка не удалась. Удалять нужно после успеха.
+3. Столько же: по одному на событие. Вызов нужен, пока в событии нет хотя бы одного требуемого поля.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

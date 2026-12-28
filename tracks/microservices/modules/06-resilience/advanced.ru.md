@@ -7,9 +7,9 @@ doc: advanced
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Устойчивость: продвинутая теория
@@ -51,54 +51,30 @@ updated: 2026-12-25
 
 ## Усиление повторов и бюджет в цифрах
 
-Три попытки на каждом уровне цепочки выглядят безобидно, пока зависимость в самом низу работает. Модель считает вызовы при полном отказе и сравнивает с бюджетом, при котором повторов не больше 10 % от числа запросов.
+Три попытки на каждом уровне цепочки выглядят безобидно, пока зависимость в самом низу работает. При полном отказе вызовы перемножаются:
 
-```python
-# Retries multiply through layers; a retry budget caps the extra load.
-def calls_at_bottom(layers, attempts):
-    if layers == 0:
-        return 1
-    return sum(calls_at_bottom(layers - 1, attempts) for _ in range(attempts))
-
-for layers in (1, 2, 3):
-    print(f"layers={layers}: one request -> {calls_at_bottom(layers, 3)} calls when all fail")
-
-class RetryBudget:
-    def __init__(self, ratio):
-        self.ratio, self.requests, self.retries = ratio, 0, 0
-
-    def request(self):
-        self.requests += 1
-
-    def try_retry(self):
-        if self.retries + 1 > self.requests * self.ratio:
-            return False
-        self.retries += 1
-        return True
-
-budget, calls = RetryBudget(0.1), 0
-for _ in range(1000):                       # the dependency is down
-    budget.request()
-    calls += 1
-    for _ in range(2):
-        if not budget.try_retry():
-            break
-        calls += 1
-print(f"with a 10% budget: 1000 requests -> {calls} calls instead of 3000")
+```mermaid
+flowchart LR
+    U["1 запрос пользователя"] -->|3 попытки| A[сервис A]
+    A -->|"3 на каждую: 9"| B[сервис B]
+    B -->|"3 на каждую: 27"| C["упавший C"]
 ```
 
-Вывод:
+| Уровней с тремя попытками | Вызовов внизу на один запрос |
+|---|---|
+| 1 | 3 |
+| 2 | 9 |
+| 3 | 27 |
 
-```text
-layers=1: one request -> 3 calls when all fail
-layers=2: one request -> 9 calls when all fail
-layers=3: one request -> 27 calls when all fail
-with a 10% budget: 1000 requests -> 1100 calls instead of 3000
-```
+Бюджет повторов ограничивает добавку долей от обычного трафика. На одном уровне при недоступной зависимости и 1000 запросов:
 
-Нагрузка растёт как произведение: 3 × 3 × 3 = 27 вызовов на один запрос пользователя, причём в момент, когда зависимости хуже всего. Бюджет ограничивает добавку долей от обычного трафика: 1100 вызовов вместо 3000 на одном уровне. Одиночные сбои при этом по-прежнему повторяются, потому что бюджет на них не расходуется целиком.
+| Политика | Обращений к зависимости |
+|---|---|
+| три попытки без бюджета | 3000 |
+| бюджет 10 % повторов | 1100 |
 
-Настоящие реализации считают бюджет в скользящем окне и добавляют небольшой минимум повторов, чтобы сервис с редкими запросами не остался совсем без них.
+Нагрузка растёт как произведение, причём в момент, когда зависимости хуже всего. Одиночные сбои при бюджете по-прежнему повторяются, потому что он на них не расходуется целиком. Настоящие реализации считают бюджет в скользящем окне и добавляют небольшой минимум повторов, чтобы сервис с редкими запросами не остался совсем без них.
+
 
 ## Когда использовать
 

@@ -7,9 +7,9 @@ doc: basics
 slug: 14-sidecar-and-service-mesh
 part: 3
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Sidecar and service mesh: basics
@@ -36,12 +36,12 @@ All services need the same things: retries, timeouts, encryption, metrics, routi
 
 ## Sidecar
 
-A **sidecar** (literally a motorcycle sidecar) is a separate process beside a service instance (in the same pod, [Kubernetes](../../../kubernetes/overview.en.md)). It intercepts the service's incoming and outgoing traffic and performs cross-cutting tasks. The service talks only to the local proxy.
+A **sidecar** (as in a motorcycle sidecar) is a separate process next to a service instance (in the same pod, [Kubernetes](../../../kubernetes/overview.en.md)). It intercepts the service's incoming and outgoing traffic and handles cross-cutting tasks. The service talks only to its local proxy.
 
 ```mermaid
 flowchart LR
     subgraph Pod A
-      A[Orders service] --> SA[Sidecar]
+      A[Order service] --> SA[Sidecar]
     end
     subgraph Pod B
       SB[Sidecar] --> B[Payment service]
@@ -49,137 +49,95 @@ flowchart LR
     SA -->|mTLS, retries, metrics| SB
 ```
 
-```python
-# Sidecar: a proxy next to the service handles retries and telemetry, so the service code stays plain.
-import random
-random.seed(5)
+A call to a payment service that sometimes fails temporarily; the proxy retries up to three times.
 
-class Payment:                              # business code: knows nothing about retries or metrics
-    def __init__(self): self.calls = 0
-    def charge(self, amount):
-        self.calls += 1
-        if random.random() < 0.4:
-            raise ConnectionError("temporary failure")
-        return f"charged {amount}"
-
-class Sidecar:                              # cross-cutting concerns live here
-    def __init__(self, target, retries=3):
-        self.target, self.retries = target, retries
-        self.metrics = {"requests": 0, "retries": 0, "errors": 0}
-    def call(self, method, *args):
-        self.metrics["requests"] += 1
-        for attempt in range(self.retries + 1):
-            try:
-                return getattr(self.target, method)(*args)
-            except ConnectionError:
-                if attempt < self.retries:
-                    self.metrics["retries"] += 1
-        self.metrics["errors"] += 1
-        return "failed"
-
-svc = Payment()
-proxy = Sidecar(svc)
-results = [proxy.call("charge", 10) for _ in range(20)]
-print("ok:", sum(r.startswith("charged") for r in results), "of 20")
-print("sidecar metrics:", proxy.metrics)
-print("service saw calls:", svc.calls)
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Sidecar
+    participant P as Payment
+    C->>S: charge 10
+    S->>P: attempt 1
+    P--xS: temporary failure
+    S->>P: attempt 2
+    P-->>S: charged 10
+    Note over S: metrics: requests 1, retries 1, errors 0
+    S-->>C: charged 10
 ```
 
-Output:
+| What is visible | To the client | To the payment service | To the proxy metrics |
+|---|---|---|---|
+| success on the first attempt | 1 response | 1 call | a request |
+| one failure, then success | 1 response | 2 calls | a request and a retry |
+| all four attempts fail | an error | 4 calls | a request, 3 retries, an error |
 
-```text
-ok: 20 of 20
-sidecar metrics: {'requests': 20, 'retries': 12, 'errors': 0}
-service saw calls: 32
-```
 
 ### Walkthrough
 
-- The `Payment` service contains only business logic and sometimes fails (`temporary failure`).
-- The `Sidecar` retries a call up to three times and counts metrics. All 20 calls succeeded although the service saw 32 calls: 12 of them are retries (`retries: 12`).
-- The payment code did not change: retries and metrics are moved outside. If the retry policy changes, payment need not be rebuilt.
-- The flip side: retries multiply the load on the service (32 calls instead of 20): the retry-storm rules from module [06 · Resilience](../06-resilience/overview.en.md) apply to the proxy as well.
+- The payment service holds business logic only and sometimes fails temporarily.
+- The proxy retries the call and counts metrics: the client gets one successful response although the service saw several calls.
+- The payment code does not change: retries and metrics live outside it. Changing the retry policy does not require rebuilding payment.
+- The flip side: retries multiply the load on the service. With 40% failures and three retries, 20 client requests turn into about 32 calls: the retry storm rules from [06 · Resilience](../06-resilience/overview.en.md) apply to the proxy too.
+
 
 ## Service mesh
 
-One sidecar is a pattern. When such proxies stand beside all services and a common component manages them, the result is a **service mesh**. It consists of two parts:
+One sidecar is a pattern. When every service has such a proxy and a common component manages them, you get a **service mesh**. It has two parts:
 
-- the **data plane**: the proxies beside services, through which all traffic flows;
-- the **control plane**: a component that knows all proxies and hands them policies.
+- the **data plane**: the proxies next to the services, all traffic goes through them;
+- the **control plane**: the component that knows all proxies and hands them policies.
 
-```python
-# Service mesh control plane: one policy change reaches every sidecar without redeploying services.
-class Sidecar:
-    def __init__(self, name): self.name, self.policy = name, {"retries": 1, "mtls": False}
-    def apply(self, policy): self.policy = {**self.policy, **policy}
-
-class ControlPlane:
-    def __init__(self): self.proxies = []
-    def register(self, proxy): self.proxies.append(proxy)
-    def push(self, policy):
-        for p in self.proxies:
-            p.apply(policy)
-
-cp = ControlPlane()
-fleet = [Sidecar(n) for n in ("orders", "stock", "payment", "shipping")]
-for s in fleet:
-    cp.register(s)
-print("before:", [(s.name, s.policy["mtls"], s.policy["retries"]) for s in fleet][:2], "...")
-cp.push({"mtls": True})                      # enable mTLS everywhere
-cp.push({"retries": 3})
-print("after :", [(s.name, s.policy["mtls"], s.policy["retries"]) for s in fleet][:2], "...")
-print("all mtls:", all(s.policy["mtls"] for s in fleet), "| proxies updated:", len(fleet))
+```mermaid
+flowchart TB
+    CP[Control plane<br/>policy: mTLS, retries]
+    CP -.-> P1[orders proxy]
+    CP -.-> P2[stock proxy]
+    CP -.-> P3[payment proxy]
+    CP -.-> P4[shipping proxy]
+    P1 -->|traffic| P2
+    P1 -->|traffic| P3
+    P1 -->|traffic| P4
 ```
 
-Output:
+| Moment | mTLS on all four proxies | Retries |
+|---|---|---|
+| before the change | off | 1 |
+| one policy change in the control plane | on | 3 |
 
-```text
-before: [('orders', False, 1), ('stock', False, 1)] ...
-after : [('orders', True, 3), ('stock', True, 3)] ...
-all mtls: True | proxies updated: 4
-```
 
 ### Walkthrough
 
 - At first the proxies have no mTLS and one retry.
-- A single call to the control plane (`push`) enabled mTLS and set three retries on all four proxies (`proxies updated: 4`). The services were neither rebuilt nor restarted.
-- This is the main benefit of a mesh: the security and traffic policy changes centrally. Implementation examples: Istio, Linkerd.
+- One change in the control plane turns on mTLS and sets three retries on every proxy. The services are not rebuilt or restarted.
+- That is the main benefit of a mesh: security and traffic policy changes centrally. Example implementations: Istio, Linkerd.
+
 
 ## The price
 
 A mesh is not free.
 
-```python
-# The price of a sidecar: every call passes two extra proxies (client side and server side).
-PROXY_MS = 1.5          # assumed added latency per proxy hop, measure it in your own mesh
-APP_MS = 20             # time spent in the service itself
+Assumptions for the calculation: 20 ms of work in each service, 1.5 ms per proxy (measure these in your own mesh), a chain of sequential calls.
 
-def chain_latency(services, mesh):
-    hops = services - 1                      # calls between services
-    network = hops * (2 * PROXY_MS if mesh else 0)
-    return services * APP_MS + network
-
-for n in (2, 5, 10):
-    plain, meshed = chain_latency(n, False), chain_latency(n, True)
-    print(f"{n:2} services: without mesh {plain:5.1f} ms, with mesh {meshed:5.1f} ms (+{meshed - plain:.1f})")
-sidecars, mem = 200, 50
-print(f"{sidecars} pods x {mem} MB sidecar = {sidecars * mem / 1024:.1f} GB extra memory")
+```mermaid
+flowchart LR
+    A[Service A] --> PA[proxy A<br/>+1.5 ms] --> PB[proxy B<br/>+1.5 ms] --> B[Service B]
 ```
 
-Output:
+| Services in the chain | Without mesh | With mesh | Added |
+|---|---|---|---|
+| 2 | 40 ms | 43 ms | 3 ms |
+| 5 | 100 ms | 112 ms | 12 ms |
+| 10 | 200 ms | 227 ms | 27 ms |
 
-```text
- 2 services: without mesh  40.0 ms, with mesh  43.0 ms (+3.0)
- 5 services: without mesh 100.0 ms, with mesh 112.0 ms (+12.0)
-10 services: without mesh 200.0 ms, with mesh 227.0 ms (+27.0)
-200 pods x 50 MB sidecar = 9.8 GB extra memory
-```
+Memory: 200 pods × 50 MB per proxy is about 9.8 GB extra.
+
 
 ### Walkthrough
 
-- Each call between services passes two extra proxies (on the client and server sides). Assuming 1.5 ms per proxy, a chain of 10 services gets +27 ms (from 200 to 227 ms). The latency values are assumed: in a real mesh they are measured.
-- Every instance gets its own proxy: 200 pods of 50 MB give about 9.8 GB of extra memory.
-- Complexity is added on top: one more layer to configure, upgrade and debug.
+- Every call between services passes two extra proxies (client side and server side). Assuming 1.5 ms per proxy, a chain of 10 services gets +27 ms. The latency values are assumptions: measure them in a real mesh.
+- Every instance gets its own proxy: 200 pods mean gigabytes of extra memory.
+- Complexity adds to that: one more layer to configure, upgrade and debug.
+
 
 ## A scenario: a single policy for twenty services
 
@@ -249,17 +207,18 @@ The edge gateway is [05 · Gateway and service discovery](../05-gateway-and-disc
 
 ## Try it yourself
 
-1. In the sidecar model set `retries=0`. How many calls end in success?
-2. Why does the latency in the price model grow by 3 ms for two services and by 27 ms for ten?
-3. What changes in the `push` mechanism if a fifth proxy is added after the broadcast?
+1. In the sidecar example retries are turned off. What does the client see when 40% of service calls fail?
+2. Why does the latency in the price calculation grow by 3 ms for two services and by 27 ms for ten?
+3. A new, fifth proxy appears after the policy was pushed. What should happen?
 
 <details><summary>Answers</summary>
 
-1. 14 of 20: without retries the service errors reach the client (6 errors); the service receives exactly 20 calls.
-2. There is one fewer hop between services than services (1 and 9), and each adds two proxies of 1.5 ms: 3 and 27 ms.
-3. It gets the policy only after the next `push` (or on registration): the control plane must hand the policy to newly registered proxies.
+1. Every failure reaches the client: on average 4 requests in 10 fail, but the service receives exactly as many calls as there were requests.
+2. There is one hop fewer than there are services (1 and 9), and each adds two proxies of 1.5 ms: 3 and 27 ms.
+3. The control plane must give it the current policy when it connects, not only on the next change.
 
 </details>
+
 
 ## Common beginner mistakes
 

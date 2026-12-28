@@ -7,9 +7,9 @@ doc: quiz
 slug: 02-decomposition
 part: 1
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Decomposition
@@ -48,7 +48,7 @@ updated: 2026-12-23
 
 </details>
 
-## 3. 🟢 In the shop model the cut by entities gave 12 services. How many of the eight operations were inside one service?
+## 3. 🟢 In the shop example the cut by entities gave 12 services. How many of the eight operations were inside one service?
 
 - A) 0
 - B) 4
@@ -157,7 +157,7 @@ updated: 2026-12-23
 
 <details><summary>Answer</summary>
 
-Moving one entity affects many operations: in the model moving `price` from the catalog to sales raised the average number of services per operation from 1.75 to 2.00 and cut internal operations from 4 to 2. The assessment is made on the whole set at once.
+Moving one entity affects many operations: in the example moving `price` from the catalog to sales raised the average number of services per operation from 1.75 to 2.00 and cut internal operations from 4 to 2. The assessment is made on the whole set at once.
 
 → [Expert](expert.en.md)
 

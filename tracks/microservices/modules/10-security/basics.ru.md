@@ -7,9 +7,9 @@ doc: basics
 slug: 10-security
 part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Безопасность микросервисов: базовая теория
@@ -23,7 +23,7 @@ updated: 2026-12-23
 В монолите защита — на входе приложения. В микросервисах запрос проходит цепочку сервисов ([05 · Шлюз и обнаружение сервисов](../05-gateway-and-discovery/overview.ru.md), [03 · Взаимодействие сервисов](../03-communication/overview.ru.md)), и вопрос «кто это и что ему можно?» возникает в каждом. Модуль объясняет, как установить личность один раз, передать её дальше и не доверять внутренней сети. К концу модуля читатель умеет:
 
 - объяснить различие аутентификации и авторизации;
-- проверить подписанный токен и увидеть, как ловится подделка;
+- объяснить, как проверка подписанного токена ловит подделку;
 - проверять права в сервисе, а не только на шлюзе;
 - описать нулевое доверие и роль mTLS.
 
@@ -49,129 +49,96 @@ flowchart LR
 
 После входа клиент получает **токен** — строку с утверждениями о нём (`sub` — кто, `role` — роль) и подписью. Подпись создаёт сервер выдачи ключом; любое изменение содержимого ломает подпись. Распространённый формат — **JWT** (JSON Web Token).
 
-```python
-# Token validation at the edge and identity propagation to internal services.
-import hmac, hashlib, json, base64
-
-SECRET = b"demo-secret"          # demo only: real systems use asymmetric keys from an identity provider
-
-def b64(b): return base64.urlsafe_b64encode(b).decode().rstrip("=")
-def unb64(s): return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
-
-def issue(claims):
-    body = b64(json.dumps(claims).encode())
-    sig = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    return f"{body}.{sig}"
-
-def verify(token):
-    body, sig = token.split(".")
-    good = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    if not hmac.compare_digest(sig, good):
-        raise PermissionError("bad signature")
-    return json.loads(unb64(body))
-
-def orders_service(user):                         # trusts the identity passed by the gateway
-    return f"orders for {user['sub']} (role={user['role']})"
-
-def gateway(token):
-    try:
-        user = verify(token)                      # authenticate once, at the edge
-    except PermissionError as e:
-        return f"401 {e}"
-    return "200 " + orders_service(user)
-
-t = issue({"sub": "ada", "role": "customer"})
-print(gateway(t))
-tampered = issue({"sub": "ada", "role": "customer"}).split(".")[0] + "." + "AAAA"
-print(gateway(tampered))
-forged_body = b64(json.dumps({"sub": "ada", "role": "admin"}).encode())
-print(gateway(forged_body + "." + t.split(".")[1]))
+```mermaid
+sequenceDiagram
+    participant I as Сервер выдачи
+    participant C as Клиент
+    participant G as Шлюз
+    participant O as Заказы
+    C->>I: вход
+    I-->>C: токен: sub=ada, role=customer + подпись
+    C->>G: запрос с токеном
+    G->>G: проверить подпись
+    G->>O: запрос от ada (customer)
+    O-->>G: заказы ada
+    G-->>C: 200
+    C->>G: токен с изменённой ролью admin
+    G-->>C: 401, подпись не совпала
 ```
 
-Вывод:
+| Что пришло на шлюз | Подпись соответствует содержимому | Ответ |
+|---|---|---|
+| выданный токен | да | 200, заказы ada |
+| содержимое то же, подпись заменена | нет | 401 |
+| роль `customer` заменена на `admin`, подпись прежняя | нет | 401 |
 
-```text
-200 orders for ada (role=customer)
-401 bad signature
-401 bad signature
-```
 
 ### Разбор
 
-- Корректный токен прошёл проверку: `200 orders for ada (role=customer)`. Шлюз проверил подпись один раз и передал в `orders_service` готовое удостоверение.
-- Первая подделка заменила подпись (`401 bad signature`).
-- Вторая изменила содержимое: роль `customer` на `admin`, подпись осталась от старого тела. Проверка нашла несоответствие (`401 bad signature`). Это и есть смысл подписи: содержимое нельзя изменить незаметно.
-- В примере подпись — общий секрет (HMAC) только для наглядности. В реальных системах токены подписывает провайдер идентификации (асимметричным ключом), а сервисы проверяют подпись открытым ключом и не могут сами выпускать токены.
-- Сравнение подписей выполняется функцией постоянного времени (`compare_digest`), чтобы время проверки не выдавало информацию о подписи.
+- Корректный токен проходит проверку: шлюз проверяет подпись один раз и передаёт сервису заказов готовое удостоверение.
+- Замена подписи обнаруживается сразу.
+- Изменение содержимого (роль `customer` на `admin`) при прежней подписи даёт несоответствие. Это и есть смысл подписи: содержимое нельзя изменить незаметно.
+- Подписывает токены провайдер идентификации асимметричным ключом, а сервисы проверяют подпись открытым ключом и не могут сами выпускать токены. Общий секрет (HMAC) этого свойства не даёт: тот, кто проверяет, может и выпускать.
+- Сравнение подписей выполняют функцией постоянного времени, чтобы время проверки не выдавало информацию о подписи.
+
 
 ## Авторизация в каждом сервисе
 
 Шлюз знает общие правила, но не знает, чей заказ запрашивают. Только сервис заказов может решить, можно ли `bob` читать заказ `ada`.
 
-```python
-# Authorization per service: the service checks the permission itself, not only the gateway.
-def can(user, action, resource):
-    if user["role"] == "admin":
-        return True
-    if action == "read" and resource["owner"] == user["sub"]:
-        return True
-    return False
-
-order = {"id": 1, "owner": "ada"}
-for user in ({"sub": "ada", "role": "customer"}, {"sub": "bob", "role": "customer"}, {"sub": "eve", "role": "admin"}):
-    print(f"{user['sub']:4} read order 1 -> {can(user, 'read', order)}")
-print("bob  delete order 1 ->", can({"sub": "bob", "role": "customer"}, "delete", order))
+```mermaid
+flowchart TD
+    Q[Пользователь, действие, заказ] --> A{роль admin?}
+    A -->|да| Y[разрешить]
+    A -->|нет| B{действие read<br/>и пользователь - владелец?}
+    B -->|да| Y
+    B -->|нет| N[запретить]
 ```
 
-Вывод:
+Заказ 1 принадлежит `ada`:
 
-```text
-ada  read order 1 -> True
-bob  read order 1 -> False
-eve  read order 1 -> True
-bob  delete order 1 -> False
-```
+| Кто | Роль | Действие | Решение |
+|---|---|---|---|
+| ada | customer | read | разрешено: владелец |
+| bob | customer | read | запрещено |
+| eve | admin | read | разрешено: роль |
+| bob | customer | delete | запрещено |
+
 
 ### Разбор
 
-- Владелец читает свой заказ (`ada ... True`), чужой клиент — нет (`bob ... False`), администратор — да.
+- Владелец читает свой заказ, чужой клиент — нет, администратор — да.
 - Удаление запрещено клиенту, даже владельцу: правило явно перечисляет, что можно, всё остальное запрещено (**запрет по умолчанию**).
 - Если полагаться только на шлюз, обращение к сервису в обход шлюза (из скомпрометированного соседа) пройдёт без проверки.
+
 
 ## Нулевое доверие
 
 Старая идея: внутри сети все свои. Если злоумышленник проник в один сервис, он свободно ходит по остальным. **Нулевое доверие** (zero trust) считает внутреннюю сеть небезопасной: каждый вызов аутентифицируется и авторизуется. Сервисы удостоверяют друг друга сертификатами; трафик шифруется. Протокол с сертификатами обеих сторон называют **mTLS** (mutual TLS).
 
-```python
-# Zero trust inside the network: a service accepts calls only from allowed callers (mTLS identity model).
-ALLOW = {"payment": {"orders"}, "stock": {"orders"}, "orders": {"gateway"}}
-
-def call(caller, callee):
-    if caller not in ALLOW.get(callee, set()):
-        return f"{caller} -> {callee}: DENIED"
-    return f"{caller} -> {callee}: ok"
-
-print(call("gateway", "orders"))
-print(call("orders", "payment"))
-print(call("gateway", "payment"))       # skipping orders
-print(call("stock", "payment"))         # a compromised service moving sideways
+```mermaid
+flowchart LR
+    GW[gateway] -->|разрешено| O[orders]
+    O -->|разрешено| P[payment]
+    O -->|разрешено| S[stock]
+    GW -. отказ .-> P
+    S -. отказ .-> P
 ```
 
-Вывод:
+| Вызываемый | Кому разрешено |
+|---|---|
+| `orders` | `gateway` |
+| `payment` | `orders` |
+| `stock` | `orders` |
 
-```text
-gateway -> orders: ok
-orders -> payment: ok
-gateway -> payment: DENIED
-stock -> payment: DENIED
-```
 
 ### Разбор
 
-- Разрешены только заданные пути: `gateway -> orders` и `orders -> payment`.
-- Шлюз не может обратиться к оплате напрямую (`DENIED`): путь обязан идти через заказы.
-- Скомпрометированный `stock` не может «ходить вбок» к оплате (`DENIED`). Поверхность атаки ограничена правилами: принцип **минимальных привилегий**.
-- В реальных системах такие правила задают платформа или сервис-меш ([14 · Sidecar и service mesh](../14-sidecar-and-service-mesh/overview.ru.md)): идентичность сервиса берётся из сертификата, а не из заголовка, который легко подделать.
+- Разрешены только заданные пути, например `gateway → orders` и `orders → payment`.
+- Шлюз не может обратиться к оплате напрямую: путь обязан идти через заказы.
+- Скомпрометированный `stock` не может «ходить вбок» к оплате. Поверхность атаки ограничена правилами: принцип **минимальных привилегий**.
+- Такие правила задают платформа или сервис-меш ([14 · Sidecar и service mesh](../14-sidecar-and-service-mesh/overview.ru.md)): идентичность сервиса берётся из сертификата, а не из заголовка, который легко подделать.
+
 
 ## Секреты
 
@@ -240,17 +207,18 @@ stock -> payment: DENIED
 
 ## Попробуйте сами
 
-1. Что произойдёт, если в `can` убрать проверку владельца и оставить только роль?
-2. Добавьте в разрешения `shipping` вызов `payment`. Как изменится вывод?
+1. Что произойдёт, если из правил авторизации убрать проверку владельца и оставить только роль?
+2. Добавьте в разрешения `payment` вызывающего `shipping`. Что изменится на диаграмме нулевого доверия?
 3. Почему подпись нельзя заменить простым шифрованием содержимого токена?
 
 <details><summary>Ответы</summary>
 
 1. Клиент без роли администратора не сможет читать вообще ничего: даже собственные заказы, потому что правило владения исчезло.
-2. Вызов `shipping -> payment` станет разрешён (`ok`), остальные пути останутся запрещёнными: правила явные.
+2. Появится разрешённая стрелка `shipping → payment`, остальные пути останутся прежними: правила явные.
 3. Шифрование скрывает содержимое, но не гарантирует его неизменность и источник; подпись именно доказывает, что токен выдан владельцем ключа и не изменён.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

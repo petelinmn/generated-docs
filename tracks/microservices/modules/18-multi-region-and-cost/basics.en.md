@@ -7,9 +7,9 @@ doc: basics
 slug: 18-multi-region-and-cost
 part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Multiple regions and cost: basics
@@ -31,41 +31,33 @@ The module relies on resilience ([06 · Resilience](../06-resilience/overview.en
 
 ## Latency and resilience
 
-An analogy: a chain of shops. With one shop, residents of another city have a long drive, and closing the shop leaves everyone without purchases. Several shops in different cities solve both problems, but cost more to maintain.
+An analogy: a chain of shops. With one shop, people in another city have far to go, and closing it leaves everyone without shopping. Several shops in different cities solve both problems but cost more to run.
 
-A **region** is a separate geographic site of a cloud with its own data centres. The speed of light limits latency: between continents it is measured in hundreds of milliseconds.
+A **region** is a separate geographic cloud site with its own data centres. The speed of light limits latency: between continents it is measured in hundreds of milliseconds.
 
-```python
-# Multi-region latency and failover: nearest region wins; when it fails, users pay a latency penalty.
-RTT_MS = {("eu", "eu"): 10, ("eu", "us"): 110, ("eu", "asia"): 220, ("us", "us"): 10, ("us", "eu"): 110, ("us", "asia"): 180,
-          ("asia", "asia"): 10, ("asia", "eu"): 220, ("asia", "us"): 180}
-
-def serve(user_region, regions_up):
-    best = min(regions_up, key=lambda r: RTT_MS[(user_region, r)])
-    return best, RTT_MS[(user_region, best)]
-
-print("all regions up, asia user:", serve("asia", ["eu", "us", "asia"]))
-print("asia down, asia user      :", serve("asia", ["eu", "us"]))
-print("only eu left, us user     :", serve("us", ["eu"]))
-print("single region (eu), asia  :", serve("asia", ["eu"]))
+```mermaid
+flowchart LR
+    A[user in Asia] -->|10 ms| RA[asia region]
+    A -.->|180 ms| RU[us region]
+    A -.->|220 ms| RE[eu region]
 ```
 
-Output:
+| Situation | Served by | Network round trip |
+|---|---|---|
+| all regions up, a user in Asia | `asia` | 10 ms |
+| `asia` failed, a user in Asia | `us` | 180 ms |
+| only `eu` left, a user in the US | `eu` | 110 ms |
+| a single `eu` region, a user in Asia | `eu` | 220 ms |
 
-```text
-all regions up, asia user: ('asia', 10)
-asia down, asia user      : ('us', 180)
-only eu left, us user     : ('eu', 110)
-single region (eu), asia  : ('eu', 220)
-```
 
 ### Walkthrough
 
-- While all regions work, a user from Asia is served by the nearest region (`asia`, 10 ms).
-- If the `asia` region failed, traffic goes to the nearest of the rest (`us`, 180 ms): the service is available but slower.
-- If only `eu` remains, a US user gets 110 ms.
-- A single `eu` region always gives an Asian user 220 ms, and its failure would stop the service.
-- The latency values are conventional; real ones depend on distance and the network.
+- While all regions work, a user in Asia is served by the nearest one (`asia`, 10 ms).
+- If `asia` fails, the traffic goes to the nearest of the rest (`us`, 180 ms): the service is available but slower.
+- If only `eu` is left, an American user gets 110 ms.
+- A single `eu` region gives an Asian user 220 ms all the time, and its failure would stop the service.
+- The latencies are illustrative; real ones depend on distance and the network.
+
 
 ## Placement models
 
@@ -77,70 +69,69 @@ single region (eu), asia  : ('eu', 220)
 
 ## Data replication
 
-For a region to accept traffic, it must have the data. It is replicated from region to region.
+For a region to take traffic it must have the data. It is replicated from region to region.
 
-```python
-# Cross-region replication: asynchronous replication is fast but can lose the last writes on failover.
-def failover(writes_per_sec, replication_lag_s):
-    lost = writes_per_sec * replication_lag_s       # writes not yet replicated when the primary dies
-    return lost
-
-for lag in (0.05, 1, 5):
-    print(f"lag {lag:4}s at 200 writes/s -> up to {failover(200, lag):6.0f} writes lost on failover (RPO)")
-print("synchronous replication: 0 lost, but every write waits for the remote region (+110 ms RTT)")
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Primary region
+    participant R as Second region
+    Note over C,R: asynchronous replication
+    C->>P: write
+    P-->>C: confirmed
+    P-)R: copy, later
+    Note over P: the region fails, the copy never arrived - the write is lost
+    Note over C,R: synchronous replication
+    C->>P: write
+    P->>R: copy
+    R-->>P: written
+    P-->>C: confirmed (+110 ms)
 ```
 
-Output:
+At 200 writes per second asynchronous replication loses at most this many writes on failure:
 
-```text
-lag 0.05s at 200 writes/s -> up to     10 writes lost on failover (RPO)
-lag    1s at 200 writes/s -> up to    200 writes lost on failover (RPO)
-lag    5s at 200 writes/s -> up to   1000 writes lost on failover (RPO)
-synchronous replication: 0 lost, but every write waits for the remote region (+110 ms RTT)
-```
+| Copy lag | Writes at risk |
+|---|---|
+| 0.05 s | up to 10 |
+| 1 s | up to 200 |
+| 5 s | up to 1000 |
+| synchronous replication | 0, but every write waits for the remote region |
+
 
 ### Walkthrough
 
 - **Asynchronous replication**: a write is acknowledged at once, the copy lags by `lag`. If the primary region fails, the latest writes within the lag are lost. At 200 writes per second and a 1 s lag up to 200 writes are lost, at 5 s up to 1000. The allowed loss measured in time is called the **RPO** (recovery point objective).
-- **Synchronous replication**: a write is acknowledged after it is written to the remote region. There is no loss, but each write waits for the remote region (+110 ms in the model).
+- **Synchronous replication**: a write is acknowledged after it is written to the remote region. There is no loss, but each write waits for the remote region (+110 ms in the example).
 - The choice depends on the data: payment records usually need zero loss, feeds and caches tolerate lag ([04 · Data in microservices](../04-data-management/overview.en.md)).
 - **RTO** (recovery time objective) is the allowed recovery time after a failure.
 
 ## Cost
 
-Several regions cost more: more compute, traffic between regions, standby.
+Several regions cost more: more compute, traffic between regions, standby capacity.
 
-```python
-# Cost model: replicas, cross-region traffic and idle standby capacity add up.
-NODE_COST = 100        # assumed monthly cost of one node
-TRAFFIC_GB_COST = 0.02 # assumed cost of 1 GB of cross-region traffic
+A rough calculation: a node costs 100 a month, cross-region traffic 0.02 per GB, 10 nodes in each region, 5000 GB replicated to each additional region.
 
-def monthly(regions, nodes_per_region, replicated_gb, active_active=True):
-    nodes = regions * nodes_per_region
-    idle_share = 0 if active_active else (regions - 1) / regions
-    compute = nodes * NODE_COST
-    traffic = replicated_gb * (regions - 1) * TRAFFIC_GB_COST
-    return compute, traffic, compute * idle_share
-
-for label, regions, active in (("single region", 1, True), ("active-passive x2", 2, False), ("active-active x3", 3, True)):
-    compute, traffic, idle = monthly(regions, 10, 5000, active)
-    print(f"{label:18} compute={compute:5.0f} traffic={traffic:5.0f} total={compute + traffic:5.0f} idle={idle:5.0f}")
+```mermaid
+flowchart LR
+    T[cost] --> C[nodes in all regions]
+    T --> R[replication traffic]
+    C --> I[including idle standby]
 ```
 
-Output:
+| Configuration | Compute | Traffic | Total | Of which idle |
+|---|---|---|---|---|
+| one region | 1000 | 0 | 1000 | 0 |
+| active-passive, 2 regions | 2000 | 100 | 2100 | 1000 |
+| active-active, 3 regions | 3000 | 200 | 3200 | 0 |
 
-```text
-single region      compute= 1000 traffic=    0 total= 1000 idle=    0
-active-passive x2  compute= 2000 traffic=  100 total= 2100 idle= 1000
-active-active x3   compute= 3000 traffic=  200 total= 3200 idle=    0
-```
 
 ### Walkthrough
 
-- The values are conventional (100 per node, 0.02 per GB), but the structure is right.
-- Two active-passive regions cost twice as much in compute, and half of the capacity sits idle as a standby (`idle=1000`).
-- Three active-active regions cost three times as much, but the load is used everywhere and there is no idle standby. The price is replication traffic and the complexity of consistency.
-- The main conclusion: multi-region is justified by availability and latency requirements, not "just in case".
+- The values are illustrative, but the structure holds.
+- Two active-passive regions cost twice as much in compute, and half the capacity sits idle as standby.
+- Three active-active regions cost three times as much, but the capacity is used everywhere and no standby sits idle. The price is replication traffic and harder consistency.
+- The main conclusion: multi-region is justified by availability and latency requirements, not done "just in case".
+
 
 ## Data and the law
 
@@ -218,17 +209,18 @@ Comparison of approaches:
 
 ## Try it yourself
 
-1. In the latency model disable the `asia` region but let the user live in `us`. What results?
-2. In the replication model set a lag of 0.5 s. How many writes can be lost?
-3. In the cost model set 5 nodes per region. How much does the active-passive configuration cost?
+1. In the latency example the `asia` region has failed and the user lives in the US. What latency do they get?
+2. The copy lags by 0.5 s with 200 writes per second. How many writes can be lost?
+3. In the cost calculation each region has 5 nodes instead of 10, with the same replication volume. What does active-passive cost?
 
 <details><summary>Answers</summary>
 
-1. `('us', 10)`: the user is served by their own region, the failure of `asia` does not affect them.
+1. 10 ms: the user is served by their own region, the `asia` failure does not concern them.
 2. Up to 100 writes (200 × 0.5).
-3. Compute 1000 and traffic 100, 1100 in total: two sites of 5 nodes at 100 each and replication of 5000 GB at 0.02.
+3. Compute 1000 and traffic 100, 1100 in total: two sites of 5 nodes at 100 each and 5000 GB replicated at 0.02.
 
 </details>
+
 
 ## Common beginner mistakes
 

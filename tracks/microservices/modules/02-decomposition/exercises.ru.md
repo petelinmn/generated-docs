@@ -7,9 +7,9 @@ doc: exercises
 slug: 02-decomposition
 part: 1
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Декомпозиция
@@ -20,73 +20,50 @@ updated: 2026-12-23
 
 ## 1. 🟢 Оценить разрез
 
-**Задача:** Добавьте в модель из базового уровня операцию `refund` с сущностями `{"order", "payment", "stock_item"}` и посчитайте, сколько сервисов она затрагивает при разрезе по возможностям.
-
-**Ожидаемый результат:**
-
-3
+**Задача:** в магазине появилась операция «возврат денег за заказ», которая затрагивает заказ, платёж и остаток на складе. Сколько сервисов она задействует при разрезе по возможностям из базового уровня и что из этого следует?
 
 <details><summary>Подсказка</summary>
 
-Сопоставьте каждую сущность сервису по таблице `BY_CAPABILITY` и посчитайте уникальные значения.
+Сопоставьте каждую сущность сервису и посчитайте разные сервисы.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-BY_CAPABILITY = {"order": "sales", "payment": "billing", "stock_item": "warehouse"}
-refund = {"order", "payment", "stock_item"}
-print(len({BY_CAPABILITY[e] for e in refund}))
-```
+| Сущность | Сервис |
+|---|---|
+| заказ | продажи |
+| платёж | биллинг |
+| остаток | склад |
 
-```text
-3
-```
-
-Возврат затрагивает продажи, биллинг и склад: это ещё одна операция-цепочка, поэтому для неё нужна сага (07 · Саги и согласованность).
+Три сервиса. Это ещё одна операция-цепочка, поэтому для неё нужна сага ([07 · Саги и согласованность](../07-sagas-and-consistency/overview.ru.md)).
 
 </details>
+
 
 ## 2. 🟡 Порог для change coupling
 
-**Задача:** Расширьте расчёт из базового уровня: игнорируйте пары, у которых меньше пяти совместных изменений.
-
-**Ожидаемый результат:**
-
-orders+payment: 5 together, 100%
+**Задача:** за квартал были такие изменения: шесть раз вместе менялись orders и payment (в одном из них ещё и stock), один раз только catalog, один раз catalog вместе с search. Какие пары останутся, если учитывать только те, что менялись вместе не меньше пяти раз?
 
 <details><summary>Подсказка</summary>
 
-Отфильтруйте `together.most_common()` по `n >= 5` перед печатью.
+Сначала выпишите все пары с числом совместных изменений, потом примените порог.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-from collections import Counter
-from itertools import combinations
+| Пара | Вместе | Проходит порог |
+|---|---|---|
+| orders + payment | 6 | да, 100 % |
+| orders + stock | 1 | нет |
+| payment + stock | 1 | нет |
+| catalog + search | 1 | нет |
 
-CHANGES = [{"orders", "payment"}] * 5 + [{"orders", "payment", "stock"}, {"catalog"}, {"catalog", "search"}]
-together, alone = Counter(), Counter()
-for change in CHANGES:
-    alone.update(change)
-    together.update(combinations(sorted(change), 2))
-
-MIN_CHANGES = 5
-for (a, b), n in together.most_common():
-    if n >= MIN_CHANGES:
-        print(f"{a}+{b}: {n} together, {n / min(alone[a], alone[b]):.0%}")
-```
-
-```text
-orders+payment: 6 together, 100%
-```
-
-Порог отсекает единичные совпадения (`catalog+search`, `orders+stock`): остаются закономерности.
+Порог отсекает единичные совпадения: остаются закономерности.
 
 </details>
+
 
 ## 3. 🔴 Определить контексты
 

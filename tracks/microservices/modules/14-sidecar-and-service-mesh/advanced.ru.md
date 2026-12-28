@@ -7,9 +7,9 @@ doc: advanced
 slug: 14-sidecar-and-service-mesh
 part: 3
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Sidecar и service mesh: продвинутая теория
@@ -55,42 +55,26 @@ updated: 2026-12-25
 
 Прокси видит ответы каждого экземпляра и может перестать слать запросы тому, кто подряд отвечает ошибками (outlier detection).
 
-```python
-# Outlier ejection: a proxy stops sending requests to an instance that keeps failing.
-def run(eject_after, max_ejected):
-    failures = {"a": 0, "b": 0, "c": 0}
-    ejected, errors, turn = set(), 0, 0
-    for _ in range(300):
-        pool = [i for i in failures if i not in ejected]
-        instance = pool[turn % len(pool)]
-        turn += 1
-        if instance in broken:
-            errors += 1
-            failures[instance] += 1
-            if failures[instance] >= eject_after and len(ejected) < max_ejected:
-                ejected.add(instance)
-        else:
-            failures[instance] = 0      # only consecutive failures count
-    return errors, sorted(ejected)
-
-broken = {"b"}
-print("no ejection    :", run(eject_after=10**9, max_ejected=0))
-print("eject after 5  :", run(eject_after=5, max_ejected=1))
-broken = {"a", "b", "c"}                # a shared dependency is down
-print("all fail, cap 2:", run(eject_after=5, max_ejected=2))
+```mermaid
+stateDiagram-v2
+    [*] --> ВПуле
+    ВПуле --> Исключён: N ошибок подряд и лимит исключений не достигнут
+    ВПуле --> ВПуле: успех обнуляет счётчик ошибок
+    Исключён --> ВПуле: прошло время исключения
 ```
 
-Вывод:
+Пример: три экземпляра `a`, `b`, `c`, запросы идут по кругу, всего 300; порог — 5 ошибок подряд.
 
-```text
-no ejection    : (100, [])
-eject after 5  : (5, ['b'])
-all fail, cap 2: (300, ['a', 'c'])
-```
+| Ситуация | Неудачных запросов | Исключены |
+|---|---|---|
+| `b` сломан, исключения нет | 100 | никто |
+| `b` сломан, исключение включено | 5 | `b` |
+| сломаны все три, лимит — 2 экземпляра | 300 | два, нагрузка на оставшемся |
 
-Без исключения ошибается каждый третий запрос. С исключением после пяти ошибок подряд пользователи видят только эти пять. Последняя строка — случай, когда сломана общая зависимость: исключение не помогает, все 300 запросов неудачны, а нагрузка сосредоточилась на одном экземпляре. Поэтому долю исключённых ограничивают.
+Без исключения ошибается каждый третий запрос. С исключением пользователи видят только пять ошибок. Последняя строка — случай, когда сломана общая зависимость: исключение не помогает, все запросы неудачны, а нагрузка сосредоточилась на одном экземпляре. Поэтому долю исключённых ограничивают.
 
-Настоящие прокси возвращают экземпляр в пул через некоторое время и увеличивают паузу при повторном исключении; в модели этого нет. Названия настроек и значения по умолчанию различаются между mesh, их берут из документации своего.
+Прокси возвращают экземпляр в пул через некоторое время и увеличивают паузу при повторном исключении. Названия настроек и значения по умолчанию различаются между mesh, их берут из документации своего.
+
 
 ## Когда использовать
 

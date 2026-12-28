@@ -7,9 +7,9 @@ doc: advanced
 slug: 04-data-management
 part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Data in microservices: advanced
@@ -48,43 +48,26 @@ Search across several entities is also implemented as a separate index (for exam
 
 ## Reconciling a copy with the source
 
-Events get lost and processed with errors, so a copy of someone else's data diverges sooner or later. Reconciliation compares keys and versions and repairs only the differences.
+Events get lost and are processed with errors, so a copy of another service's data drifts sooner or later. Reconciliation compares keys and versions and repairs only the differences.
 
-```python
-# Reconciliation: find where a local copy drifted from the source of truth.
-source = {"p1": (3, 100), "p2": (5, 250), "p3": (1, 70)}   # id: (version, price)
-replica = {"p1": (3, 100), "p2": (4, 200), "p4": (2, 10)}
+| Key | Source (version, price) | Copy (version, price) | Diagnosis | Action |
+|---|---|---|---|---|
+| p1 | 3, 100 | 3, 100 | matches | nothing |
+| p2 | 5, 250 | 4, 200 | stale | overwrite |
+| p3 | 1, 70 | none | missing | add |
+| p4 | none | 2, 10 | extra (deleted at the source) | delete |
 
-def reconcile(source, replica):
-    stale = sorted(k for k in source.keys() & replica.keys() if source[k][0] > replica[k][0])
-    missing = sorted(source.keys() - replica.keys())
-    extra = sorted(replica.keys() - source.keys())
-    return stale, missing, extra
-
-stale, missing, extra = reconcile(source, replica)
-print("stale  :", stale)
-print("missing:", missing)
-print("extra  :", extra)
-
-for key in stale + missing:
-    replica[key] = source[key]
-for key in extra:
-    del replica[key]
-print("after repair:", reconcile(source, replica))
+```mermaid
+flowchart LR
+    A[get source keys and versions] --> B[compare with the copy]
+    B --> C[repair only the differences]
+    C --> D[reconcile again: 0 differences]
 ```
 
-Output:
+Comparing versions is cheap: a key and a number are sent instead of the whole record. For large tables, checksums over key ranges are compared and only the differing ones are descended into.
 
-```text
-stale  : ['p2']
-missing: ['p3']
-extra  : ['p4']
-after repair: ([], [], [])
-```
+Data changes during reconciliation too, so a repair follows the same rule as events: never replace a version with an older one. The number of differences found is a metric: if it does not drop to zero, delivery has a permanent error and reconciliation only hides it.
 
-Three kinds of divergence are found: a stale record, a missing one and an extra one, left after deletion at the source. Comparing versions is cheap: a key and a number travel instead of the whole record. For large tables, sums over key ranges are compared and only the differing ranges are opened.
-
-Data changes during reconciliation too, so a fix follows the same rule as events: never replace a version with an older one. The number of differences found is a metric: if it does not fall to zero, delivery has a permanent bug that reconciliation only hides.
 
 ## When to use
 

@@ -8,9 +8,9 @@ slug: 14-sidecar-and-service-mesh
 part: 3
 levels: [1, 2, 3, 4]
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Sidecar и service mesh
@@ -33,49 +33,28 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Sidecar: a proxy next to the service handles retries and telemetry, so the service code stays plain.
-import random
-random.seed(5)
+Прокси рядом с сервисом берёт на себя повторы и метрики, а код сервиса остаётся простым.
 
-class Payment:                              # business code: knows nothing about retries or metrics
-    def __init__(self): self.calls = 0
-    def charge(self, amount):
-        self.calls += 1
-        if random.random() < 0.4:
-            raise ConnectionError("temporary failure")
-        return f"charged {amount}"
-
-class Sidecar:                              # cross-cutting concerns live here
-    def __init__(self, target, retries=3):
-        self.target, self.retries = target, retries
-        self.metrics = {"requests": 0, "retries": 0, "errors": 0}
-    def call(self, method, *args):
-        self.metrics["requests"] += 1
-        for attempt in range(self.retries + 1):
-            try:
-                return getattr(self.target, method)(*args)
-            except ConnectionError:
-                if attempt < self.retries:
-                    self.metrics["retries"] += 1
-        self.metrics["errors"] += 1
-        return "failed"
-
-svc = Payment()
-proxy = Sidecar(svc)
-results = [proxy.call("charge", 10) for _ in range(20)]
-print("ok:", sum(r.startswith("charged") for r in results), "of 20")
-print("sidecar metrics:", proxy.metrics)
-print("service saw calls:", svc.calls)
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant S as Sidecar
+    participant P as Оплата
+    C->>S: списать 10
+    S->>P: попытка 1
+    P--xS: временный сбой
+    S->>P: попытка 2
+    P-->>S: списано 10
+    Note over S: метрики: запросов 1, повторов 1, ошибок 0
+    S-->>C: списано 10
 ```
 
-Вывод:
+| Что видно | Клиенту | Сервису оплаты | Метрикам прокси |
+|---|---|---|---|
+| успех с первой попытки | 1 ответ | 1 вызов | запрос |
+| один сбой, затем успех | 1 ответ | 2 вызова | запрос и повтор |
+| все четыре попытки неудачны | ошибка | 4 вызова | запрос, 3 повтора, ошибка |
 
-```text
-ok: 20 of 20
-sidecar metrics: {'requests': 20, 'retries': 12, 'errors': 0}
-service saw calls: 32
-```
 
 ## Когда применять, а когда нет
 
@@ -88,7 +67,7 @@ service saw calls: 32
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | sidecar и плоскость управления на моделях, цена прокси |
+| [1. Базовая](basics.ru.md) | sidecar и плоскость управления на схемах, цена прокси |
 | [2. Продвинутая](advanced.ru.md) | ambassador, прокси без sidecar (ambient), сравнение с библиотекой, маршрутизация |
 | [3. Экспертная](expert.ru.md) | подвохи mesh, эксплуатация, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

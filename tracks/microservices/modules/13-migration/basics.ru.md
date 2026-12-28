@@ -7,9 +7,9 @@ doc: basics
 slug: 13-migration
 part: 3
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Миграция с монолита: базовая теория
@@ -46,117 +46,69 @@ flowchart LR
     F -->|/reviews| N[Новый сервис отзывов]
 ```
 
-```python
-# Strangler fig: a facade routes each route to the monolith or to a new service; migration is incremental.
-def monolith(path):
-    return f"monolith handled {path}"
+| Шаг | Что перенесено | `/reviews` обслуживает | `/orders` обслуживает |
+|---|---|---|---|
+| до миграции | ничего | монолит | монолит |
+| переключили маршрут | `/reviews` | новый сервис | монолит |
+| откат | ничего | монолит | монолит |
 
-def new_reviews(path):
-    return f"reviews-service handled {path}"
-
-MIGRATED = set()
-
-def facade(path):
-    handler = new_reviews if path in MIGRATED else monolith
-    return handler(path)
-
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.add("/reviews")                 # switch one route, the rest stays untouched
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.discard("/reviews")             # rollback is removing the route from the set
-print(facade("/reviews"))
-```
-
-Вывод:
-
-```text
-monolith handled /reviews
-monolith handled /orders
-reviews-service handled /reviews
-monolith handled /orders
-monolith handled /reviews
-```
 
 ### Разбор
 
-- Пока `MIGRATED` пуст, оба маршрута обслуживает монолит.
-- Добавили `/reviews` в набор: этот маршрут пошёл в новый сервис, а `/orders` остался в монолите. Остальной код не менялся.
-- Откат — удаление маршрута из набора: `/reviews` снова обслуживает монолит. Переключение и откат мгновенные.
+- Пока ничего не перенесено, оба маршрута обслуживает монолит.
+- Переключение `/reviews` отправляет этот маршрут в новый сервис, а `/orders` остаётся в монолите. Остальное не меняется.
+- Откат — возврат маршрута: `/reviews` снова обслуживает монолит. Переключение и откат мгновенные.
 - Порядок выбора: сначала часть с чёткими границами, которая часто меняется или требует масштабирования ([02 · Декомпозиция](../02-decomposition/overview.ru.md)); не самая запутанная.
+
 
 ## Anti-corruption layer
 
 Старая система использует свою модель: странные имена полей, коды статусов. Если новый сервис начнёт использовать их напрямую, старые понятия «просочатся» и испортят новую модель. **Anti-corruption layer** (слой защиты от повреждения) — переводчик на границе: единственное место, знающее старый формат.
 
-```python
-# Anti-corruption layer: translate the legacy model into the new bounded context's own model.
-legacy_row = {"CUST_NM": "LOVELACE, ADA", "CUST_STAT": "A", "CR_LMT_X100": 150000}
-
-class Customer:                           # the new service's clean model
-    def __init__(self, name, active, credit_limit):
-        self.name, self.active, self.credit_limit = name, active, credit_limit
-
-def from_legacy(row):                     # the only place that knows the legacy format
-    last, first = [p.strip().title() for p in row["CUST_NM"].split(",")]
-    return Customer(f"{first} {last}", row["CUST_STAT"] == "A", row["CR_LMT_X100"] / 100)
-
-c = from_legacy(legacy_row)
-print(c.name, c.active, c.credit_limit)
+```mermaid
+flowchart LR
+    M[(Монолит)] -->|строка в старом формате| T[Слой-переводчик]
+    T -->|модель Customer| S[Новый сервис]
 ```
 
-Вывод:
+| Поле монолита | Значение | Поле новой модели | Значение |
+|---|---|---|---|
+| `CUST_NM` | `"LOVELACE, ADA"` | `name` | `Ada Lovelace` |
+| `CUST_STAT` | `"A"` | `active` | да |
+| `CR_LMT_X100` | `150000` | `credit_limit` | `1500.00` |
 
-```text
-Ada Lovelace True 1500.0
-```
 
 ### Разбор
 
-- Из строки монолита (`CUST_NM: "LOVELACE, ADA"`, `CUST_STAT: "A"`, `CR_LMT_X100: 150000`) слой собрал чистую модель: `Ada Lovelace`, активен, лимит `1500.0`.
-- Всё знание старого формата (порядок имени, код статуса, масштаб ×100) сосредоточено в `from_legacy`. Новый сервис работает только с `Customer`.
+- Из строки монолита слой собирает чистую модель: имя `Ada Lovelace`, активен, лимит 1500.
+- Всё знание старого формата (порядок имени, код статуса, масштаб ×100) сосредоточено в слое. Новый сервис работает только со своей моделью.
 - Когда монолит исчезнет, переписывается только слой, а не весь сервис. Это и есть защита границы ограниченного контекста ([02 · Декомпозиция](../02-decomposition/overview.ru.md)).
+
 
 ## Ветвление по абстракции
 
 Нужно заменить модуль внутри монолита, не создавая долгоживущей ветки. **Ветвление по абстракции** (branch by abstraction): 1) выделить интерфейс; 2) спрятать за ним старую реализацию; 3) добавить новую (например, вызов нового сервиса); 4) переключить; 5) удалить старую.
 
-```python
-# Branch by abstraction: hide the old implementation behind an interface, then swap it.
-class OldTax:
-    def tax(self, amount): return round(amount * 0.20, 2)
-
-class NewTaxService:                      # stands for a call to the extracted service
-    def tax(self, amount): return round(amount * 0.20, 2)
-
-class Compare:                            # shadow mode: both run, differences are logged, the old result is returned
-    def __init__(self, old, new): self.old, self.new, self.diffs = old, new, 0
-    def tax(self, amount):
-        a, b = self.old.tax(amount), self.new.tax(amount)
-        if a != b: self.diffs += 1
-        return a
-
-def invoice(tax_calc, amount):
-    return amount + tax_calc.tax(amount)
-
-shadow = Compare(OldTax(), NewTaxService())
-print([invoice(shadow, x) for x in (100, 250.5)], "diffs:", shadow.diffs)
-print("switched:", invoice(NewTaxService(), 100))
+```mermaid
+flowchart LR
+    I[Выставление счёта] --> A{{интерфейс расчёта налога}}
+    A --> C[Сравнение: теневой режим]
+    C -->|ответ пользователю| O[Старый расчёт]
+    C -.->|только сравнить| N[Новый сервис налогов]
 ```
 
-Вывод:
+| Счёт | Старый расчёт, итог | Новый расчёт, итог | Расхождение | Ответ пользователю |
+|---|---|---|---|---|
+| 100 | 120.00 | 120.00 | нет | 120.00 |
+| 250.50 | 300.60 | 300.60 | нет | 300.60 |
 
-```text
-[120.0, 300.6] diffs: 0
-switched: 120.0
-```
 
 ### Разбор
 
-- `invoice` зависит только от интерфейса `tax`, поэтому реализацию можно менять.
-- В **теневом режиме** (`Compare`) выполняются обе реализации, пользователю возвращается результат старой, а расхождения считаются. Здесь `diffs: 0`: новая считает так же, можно переключаться.
-- После переключения (`switched: 120.0`) работает новая реализация. Теневой режим даёт уверенность до переключения и обнаруживает скрытые правила старой системы.
+- Выставление счёта зависит только от интерфейса расчёта налога, поэтому реализацию можно менять.
+- В **теневом режиме** выполняются обе реализации, пользователю возвращается результат старой, а расхождения считаются. Расхождений нет: новая считает так же, можно переключаться.
+- После переключения работает новая реализация. Теневой режим даёт уверенность до переключения и обнаруживает скрытые правила старой системы.
+
 
 ## Данные
 
@@ -230,17 +182,18 @@ switched: 120.0
 
 ## Попробуйте сами
 
-1. В модели теневого режима измените ставку нового налога на 0,21. Что покажут расхождения и что получит пользователь?
+1. В теневом режиме новый расчёт использует ставку налога 21 % вместо 20 %. Что покажет сравнение и что получит пользователь?
 2. Что произойдёт при откате маршрута в strangler fig?
 3. Где в anti-corruption layer должна быть логика разбора старого формата?
 
 <details><summary>Ответы</summary>
 
-1. `diffs: 2`: оба вызова разошлись. Пользователю при этом возвращается результат старой реализации (`[120.0, 300.6]`), а после переключения получил бы `121.0`: ошибка найдена до выпуска.
-2. Маршрут удаляется из набора, и фасад снова направляет его в монолит: откат мгновенный.
-3. Только в слое-переводчике (`from_legacy`): остальной код не знает о старом формате.
+1. Расхождение на обоих счетах (121.00 против 120.00 и 303.11 против 300.60). Пользователю возвращается результат старой реализации, поэтому ошибка найдена до того, как кто-то её увидел.
+2. Фасад снова направляет маршрут в монолит: откат мгновенный.
+3. Только в слое-переводчике: остальной код не знает о старом формате.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

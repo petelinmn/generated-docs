@@ -7,9 +7,9 @@ doc: quiz
 slug: 10-security
 part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Microservices security

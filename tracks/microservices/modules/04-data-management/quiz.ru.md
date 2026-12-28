@@ -7,9 +7,9 @@ doc: quiz
 slug: 04-data-management
 part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Квиз: Данные в микросервисах
@@ -33,7 +33,7 @@ updated: 2026-12-23
 
 </details>
 
-## 2. 🟢 Что сломалось в опыте с общей базой?
+## 2. 🟢 Что сломалось в примере с общей базой?
 
 - A) Сеть
 - B) Отчёт заказов, когда клиенты переименовали столбец

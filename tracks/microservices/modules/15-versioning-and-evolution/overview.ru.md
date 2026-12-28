@@ -8,9 +8,9 @@ slug: 15-versioning-and-evolution
 part: 3
 levels: [1, 2, 3, 4]
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Версионирование и эволюция контрактов
@@ -33,44 +33,14 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Tolerant reader: a consumer that ignores unknown fields survives additive changes.
-import json
+Один и тот же ответ поставщика для строгого и терпимого читателя.
 
-def strict(payload):                       # breaks on any new field
-    allowed = {"id", "name"}
-    data = json.loads(payload)
-    extra = set(data) - allowed
-    if extra:
-        raise ValueError(f"unexpected fields: {sorted(extra)}")
-    return data["name"]
+| Ответ поставщика | Изменение | Строгий читатель (разрешает только `id`, `name`) | Терпимый читатель (берёт `name`) |
+|---|---|---|---|
+| `id`, `name` | исходный | читает | читает |
+| `id`, `name`, `vip` | добавлено поле | отказ: неизвестное поле | читает |
+| `id`, `full_name` | переименование | отказ | отказ: нет `name` |
 
-def tolerant(payload):                     # reads only what it needs
-    return json.loads(payload)["name"]
-
-v1 = '{"id": 1, "name": "Ada"}'
-v2 = '{"id": 1, "name": "Ada", "vip": true}'     # additive change
-v3 = '{"id": 1, "full_name": "Ada"}'             # breaking: rename
-
-for label, payload in (("v1", v1), ("v2", v2), ("v3", v3)):
-    for reader in (strict, tolerant):
-        try:
-            result = reader(payload)
-        except (ValueError, KeyError) as e:
-            result = f"{type(e).__name__} {e}"
-        print(f"{label} {reader.__name__:8} -> {result}")
-```
-
-Вывод:
-
-```text
-v1 strict   -> Ada
-v1 tolerant -> Ada
-v2 strict   -> ValueError unexpected fields: ['vip']
-v2 tolerant -> Ada
-v3 strict   -> ValueError unexpected fields: ['full_name']
-v3 tolerant -> KeyError 'name'
-```
 
 ## Когда применять, а когда нет
 
@@ -83,7 +53,7 @@ v3 tolerant -> KeyError 'name'
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | совместимые изменения, tolerant reader, параллельное поле, проверка схем на моделях |
+| [1. Базовая](basics.ru.md) | совместимые изменения, tolerant reader, параллельное поле, проверка схем на примерах |
 | [2. Продвинутая](advanced.ru.md) | виды совместимости, версионирование API, события, устаревание |
 | [3. Экспертная](expert.ru.md) | подвохи эволюции, хранилища и миграции, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

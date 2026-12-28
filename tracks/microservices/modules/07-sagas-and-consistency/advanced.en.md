@@ -7,9 +7,9 @@ doc: advanced
 slug: 07-sagas-and-consistency
 part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Sagas and consistency: advanced
@@ -53,58 +53,44 @@ An orchestrator is conveniently modelled as a finite state machine: states ("awa
 
 ## No isolation and the semantic lock
 
-A saga's local transactions are visible to everyone at once, and a decision made on someone else's unfinished data may turn out wrong. The model: a credit limit of 100 and two sagas of 80.
+A saga's local transactions are visible to everyone at once, and a decision made on someone else's unfinished data can turn out wrong. Example: a credit limit of 100 and two sagas of 80 each.
 
-```python
-# A saga has no isolation: a semantic lock hides unfinished work from others.
-class Credit:
-    def __init__(self, limit):
-        self.limit, self.spent, self.pending = limit, 0, 0
-
-    def free_naive(self):
-        return self.limit - self.spent
-
-    def reserve(self, amount):
-        if amount > self.limit - self.spent - self.pending:
-            return False
-        self.pending += amount
-        return True
-
-    def confirm(self, amount):
-        self.pending -= amount
-        self.spent += amount
-
-    def cancel(self, amount):
-        self.pending -= amount
-
-# Two sagas check the limit first and write only at the end.
-credit = Credit(100)
-first_ok, second_ok = credit.free_naive() >= 80, credit.free_naive() >= 80
-credit.spent += 80 * first_ok + 80 * second_ok
-print("check then write: spent", credit.spent, "of", credit.limit)
-
-credit = Credit(100)
-print("saga 1 reserves 80:", credit.reserve(80))
-print("saga 2 reserves 80:", credit.reserve(80))
-credit.cancel(80)                           # saga 1 fails and compensates
-print("saga 2 retries    :", credit.reserve(80))
-credit.confirm(80)
-print("spent", credit.spent, "pending", credit.pending)
+```mermaid
+sequenceDiagram
+    participant A as Saga 1
+    participant C as Credit limit 100
+    participant B as Saga 2
+    Note over A,B: check now, write later
+    A->>C: is 80 free?
+    C-->>A: yes, 100 is free
+    B->>C: is 80 free?
+    C-->>B: yes, 100 is free
+    A->>C: spend 80
+    B->>C: spend 80
+    Note over C: spent 160 of 100
+    Note over A,B: semantic lock
+    A->>C: reserve 80 (pending)
+    C-->>A: accepted
+    B->>C: reserve 80
+    C-->>B: declined, 20 is free
+    A->>C: compensation: cancel the reservation
+    B->>C: retry reserving 80
+    C-->>B: accepted
+    B->>C: confirm 80
+    Note over C: spent 80, pending 0
 ```
 
-Output:
+When sagas check the limit first and write at the end, both see 100 free and spend 160. A semantic lock records the intent at once: the `pending` amount is already unavailable to others but not yet spent. The second saga is declined; after the first one compensates, the same reservation goes through.
 
-```text
-check then write: spent 160 of 100
-saga 1 reserves 80: True
-saga 2 reserves 80: False
-saga 2 retries    : True
-spent 80 pending 0
-```
+| Operation | What happens to the limit |
+|---|---|
+| free | `limit − spent − pending` |
+| reserve | increases `pending` if enough is free |
+| confirm | moves the amount from `pending` to `spent` |
+| cancel (compensation) | removes the amount from `pending` |
 
-When sagas check the limit first and write at the end, both see 100 free and spend 160. A semantic lock records the intent at once: the `pending` amount is already unavailable to others but not yet spent. The second saga is refused; after the first one compensates, the same reservation succeeds.
+In a real system the check and the increase of `pending` are one conditional `UPDATE`. You also have to decide what a declined saga does: fail at once, wait or retry later, since the reason for the refusal may disappear a second later.
 
-In a real system the check and the increase of `pending` are one conditional `UPDATE`. You also have to decide what the refused saga does: fail at once, wait or retry later, since the reason for the refusal may vanish a second later.
 
 ## When to use
 

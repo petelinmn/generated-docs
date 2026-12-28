@@ -7,9 +7,9 @@ doc: exercises
 slug: 11-testing
 part: 2
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Testing microservices
@@ -20,82 +20,72 @@ updated: 2026-12-23
 
 ## 1. 🟢 A contract on fields
 
-**Task:** Write `verify(response, needs)` returning a list of violations: missing fields and fields of the wrong type.
+**Task:** The consumer needs `id` (integer) and `name` (string). Find the violations for two responses: `id: 1, name: "Ada", extra: 1` and `id: 1, full_name: "Ada"`. State the verification rules.
 
-**Expected result:**
-
-[] ['missing field name']
+**Expected result:** the first has no violations, the second is missing the field `name`.
 
 <details><summary>Hint</summary>
 
-Walk over the needs dict and check the field exists and isinstance.
+Walk over the fields of the contract, not of the response.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-def verify(response, needs):
-    problems = []
-    for field, typ in needs.items():
-        if field not in response:
-            problems.append(f"missing field {field}")
-        elif not isinstance(response[field], typ):
-            problems.append(f"wrong type {field}")
-    return problems
-
-needs = {"id": int, "name": str}
-print(verify({"id": 1, "name": "Ada", "extra": 1}, needs), verify({"id": 1, "full_name": "Ada"}, needs))
+```mermaid
+flowchart TD
+    F[for each field in the contract] --> A{present in the response?}
+    A -->|no| M[violation: field missing]
+    A -->|yes| B{type matches?}
+    B -->|no| W[violation: wrong type]
+    B -->|yes| OK[field accepted]
 ```
 
-```text
-[] ['missing field name']
-```
+| Response | `id` | `name` | Violations |
+|---|---|---|---|
+| `id, name, extra` | accepted | accepted | none |
+| `id, full_name` | accepted | missing | no field `name` |
 
 An extra field does not violate the contract, a missing needed one does.
 
 </details>
 
+
 ## 2. 🟡 A fake instead of a stub
 
-**Task:** Implement an in-memory fake customer repository and use it in the greeting function.
+**Task:** A greeting test needs a customer service: a customer is added and then fetched by id. Compare a stub and a fake for this dependency and pick the right one.
 
-**Expected result:**
-
-Hello, Ada
+**Expected result:** a fake is chosen; after adding the customer `Ada` the greeting is `Hello, Ada`.
 
 <details><summary>Hint</summary>
 
-Keep the customers in a dict and implement a `get` method.
+Think about whether the double must remember what was written into it.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-class FakeCustomers:
-    def __init__(self):
-        self._data = {}
-    def add(self, cid, name):
-        self._data[cid] = {"id": cid, "name": name}
-    def get(self, cid):
-        return self._data[cid]
-
-def greeting(customers, cid):
-    return "Hello, " + customers.get(cid)["name"]
-
-repo = FakeCustomers()
-repo.add(1, "Ada")
-print(greeting(repo, 1))
+```mermaid
+sequenceDiagram
+    participant T as Test
+    participant F as Fake: customers in memory
+    participant G as Greeting
+    T->>F: add 1, Ada
+    T->>G: greet 1
+    G->>F: get 1
+    F-->>G: id 1, name Ada
+    G-->>T: Hello, Ada
 ```
 
-```text
-Hello, Ada
-```
+| Double | How it answers | Fits here |
+|---|---|---|
+| stub | always with a canned value | does not link the add and the read |
+| fake | with a simplified working implementation that keeps state | yes |
 
-The fake works as a real simplified implementation rather than returning a hard-coded value.
+A fake behaves like a real simplified implementation instead of returning a hard-coded value. It too is verified against the same contract as the real service, otherwise it goes stale.
 
 </details>
+
 
 ## 3. 🔴 A testing strategy
 

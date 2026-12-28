@@ -7,9 +7,9 @@ doc: expert
 slug: 18-multi-region-and-cost
 part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Multiple regions and cost: expert

@@ -8,9 +8,9 @@ slug: 05-gateway-and-discovery
 part: 1
 levels: [1, 2, 3, 4]
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Шлюз и обнаружение сервисов
@@ -33,39 +33,17 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-import itertools
+Реестр хранит записи с временем жизни; мёртвый экземпляр перестаёт продлевать свою и исчезает из выдачи.
 
-class Registry:
-    """Service registry: instances register with a time-to-live and must renew it."""
-    def __init__(self, ttl=10): self.ttl = ttl; self.now = 0; self.items = {}
-    def register(self, service, address): self.items[(service, address)] = self.now + self.ttl
-    def renew(self, service, address): self.register(service, address)
-    def lookup(self, service):
-        return sorted(a for (s, a), exp in self.items.items() if s == service and exp > self.now)
+| Время | Событие | Записи в реестре (истекают в) | Что вернёт поиск `orders` |
+|---|---|---|---|
+| 0 | три экземпляра зарегистрировались, TTL 10 | .1 (10), .2 (10), .3 (10) | .1, .2, .3 |
+| 5 | .2 упал и перестал продлевать | без изменений | .1, .2, .3 |
+| 8 | .1 и .3 прислали продление | .1 (18), .2 (10), .3 (18) | .1, .2, .3 |
+| 12 | срок .2 истёк | .1 (18), .3 (18) | .1, .3 |
 
-reg = Registry(ttl=10)
-for addr in ("10.0.0.1", "10.0.0.2", "10.0.0.3"):
-    reg.register("orders", addr)
-print("t=0  instances:", reg.lookup("orders"))
+Клиент чередует запросы между полученными адресами: .1, .3, .1, .3, .1.
 
-reg.now = 8
-reg.renew("orders", "10.0.0.1"); reg.renew("orders", "10.0.0.3")   # .2 stopped renewing (crashed)
-reg.now = 12
-print("t=12 instances:", reg.lookup("orders"))
-
-# Client-side load balancing: rotate over what the registry returns.
-rr = itertools.cycle(reg.lookup("orders"))
-print("requests go to:", [next(rr) for _ in range(5)])
-```
-
-Вывод:
-
-```text
-t=0  instances: ['10.0.0.1', '10.0.0.2', '10.0.0.3']
-t=12 instances: ['10.0.0.1', '10.0.0.3']
-requests go to: ['10.0.0.1', '10.0.0.3', '10.0.0.1', '10.0.0.3', '10.0.0.1']
-```
 
 ## Когда применять, а когда нет
 
@@ -77,7 +55,7 @@ requests go to: ['10.0.0.1', '10.0.0.3', '10.0.0.1', '10.0.0.3', '10.0.0.1']
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | шлюз, BFF, реестр и балансировка на моделях |
+| [1. Базовая](basics.ru.md) | шлюз, BFF, реестр и балансировка по шагам |
 | [2. Продвинутая](advanced.ru.md) | паттерны шлюза, обнаружение на стороне клиента и сервера, конфигурация |
 | [3. Экспертная](expert.ru.md) | отказы шлюза и реестра, подвохи, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

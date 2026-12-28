@@ -7,9 +7,9 @@ doc: exercises
 slug: 05-gateway-and-discovery
 part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Gateway and service discovery
@@ -20,86 +20,57 @@ updated: 2026-12-23
 
 ## 1. 🟢 A registry with TTL
 
-**Task:** Implement a registry where a record disappears if it is not renewed within `ttl` time units.
-
-**Expected result:**
-
-['a', 'b']  then  ['b']
+**Task:** the registry removes a record if it is not renewed within 10 time units. Instances `a` and `b` registered at time 0, at time 8 only `b` renewed. What does a lookup return at times 0, 12 and 20?
 
 <details><summary>Hint</summary>
 
-Store an expiry moment for every record and compare it to the current time.
+For each record work out when it expires.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-class Registry:
-    def __init__(self, ttl):
-        self.ttl, self.now, self.expiry = ttl, 0, {}
-    def register(self, addr):
-        self.expiry[addr] = self.now + self.ttl
-    def alive(self):
-        return sorted(a for a, e in self.expiry.items() if e > self.now)
+| Instance | Expires after renewals |
+|---|---|
+| `a` | 10 |
+| `b` | 18 |
 
-r = Registry(ttl=10)
-r.register("a"); r.register("b")
-print(r.alive())
-r.now = 8
-r.register("b")           # only "b" renews
-r.now = 12
-print(r.alive())
-```
-
-```text
-['a', 'b']
-['b']
-```
-
-The record `a` expired at moment 10 and is no longer returned; `b` is renewed until 18.
+| Time | Lookup result |
+|---|---|
+| 0 | a, b |
+| 12 | b |
+| 20 | empty |
 
 </details>
+
 
 ## 2. 🟡 A BFF for a partner
 
-**Task:** Add a BFF for a partner who needs only `id` and `status`. How many calls to services does it need?
-
-**Expected result:**
-
-{'id': 7, 'status': 'paid'} calls = 1
+**Task:** design a BFF response for a partner who needs only the order number and status. Draw the exchange and say how many service calls are needed.
 
 <details><summary>Hint</summary>
 
-One call to the orders service is enough, delivery is not needed.
+Is delivery needed?
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-ORDER = {"id": 7, "status": "paid", "lines": [], "customer": {}}
-calls = 0
-
-def orders_api(oid):
-    global calls
-    calls += 1
-    return ORDER
-
-def partner_bff(oid):
-    order = orders_api(oid)
-    return {"id": order["id"], "status": order["status"]}
-
-print(partner_bff(7), "calls =", calls)
+```mermaid
+sequenceDiagram
+    participant P as Partner
+    participant B as Partner BFF
+    participant O as Orders
+    P->>B: order 7
+    B->>O: order 7
+    O-->>B: full order data
+    B-->>P: id = 7, status = paid
 ```
 
-```text
-{'id': 7, 'status': 'paid'} calls = 1
-```
-
-A BFF calls only the services whose data its client needs.
+One call. A BFF calls only the services whose data its client needs and returns only the needed fields: the partner does not see the rest.
 
 </details>
+
 
 ## 3. 🔴 Health checks
 

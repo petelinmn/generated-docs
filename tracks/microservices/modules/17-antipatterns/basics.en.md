@@ -7,9 +7,9 @@ doc: basics
 slug: 17-antipatterns
 part: 3
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Microservices anti-patterns: basics
@@ -31,109 +31,84 @@ The module relies on the definition of microservices ([01 · What microservices 
 
 ## The distributed monolith
 
-The main anti-pattern: the system is split into services over the network, but the services **cannot be deployed independently**: they share a database, have cyclic dependencies or a common release. The result is a monolith with the costs of a network.
+The main antipattern: the system is split into networked services, but the services **cannot be deployed independently**: they have a shared database, cyclic dependencies or a shared release. You get a monolith with network costs.
 
-```python
-# Distributed monolith detector: a dependency cycle or a shared database means services deploy together.
-deps = {"orders": {"payment", "stock"}, "payment": {"customers"}, "customers": {"orders"}, "stock": set()}
-shared_db = {"orders": "db1", "payment": "db1", "stock": "db2", "customers": "db3"}
-
-def cycles(deps):
-    found = set()
-    def dfs(node, path):
-        for nxt in deps.get(node, ()):
-            if nxt in path:
-                cyc = path[path.index(nxt):] + [nxt]
-                found.add(tuple(cyc))
-            else:
-                dfs(nxt, path + [nxt])
-    for n in deps:
-        dfs(n, [n])
-    return {tuple(sorted(set(c))) for c in found}
-
-print("cycles:", [" ".join(c) for c in cycles(deps)])
-by_db = {}
-for svc, db in shared_db.items():
-    by_db.setdefault(db, []).append(svc)
-print("shared databases:", {db: s for db, s in by_db.items() if len(s) > 1})
+```mermaid
+flowchart LR
+    O[orders] --> P[payment]
+    O --> S[stock]
+    P --> C[customers]
+    C --> O
+    O --- DB1[(db1)]
+    P --- DB1
+    S --- DB2[(db2)]
+    C --- DB3[(db3)]
 ```
 
-Output:
+| Sign in the diagram | Where | What it threatens |
+|---|---|---|
+| dependency cycle | `orders → payment → customers → orders` | none of the three can be released alone |
+| shared database | `db1` for `orders` and `payment` | a schema change needs a coordinated release |
 
-```text
-cycles: ['customers orders payment']
-shared databases: {'db1': ['orders', 'payment']}
-```
 
 ### Walkthrough
 
-- A cycle `orders → payment → customers → orders` is found: one service cannot be released without the others because each depends on the rest.
-- The `orders` and `payment` services use one database (`db1`): a schema change affects both and requires a coordinated release.
-- Signs of a distributed monolith: coordinated releases, a shared data schema, dependency cycles. They are cured by revising boundaries ([02 · Decomposition](../02-decomposition/overview.en.md)) and data ([04 · Data in microservices](../04-data-management/overview.en.md)), not by adding infrastructure.
+- The cycle `orders → payment → customers → orders`: none of these services can be released without the others, since each depends on them.
+- `orders` and `payment` use one database (`db1`): a schema change touches both and needs a coordinated release.
+- Signs of a distributed monolith: coordinated releases, a shared data schema, dependency cycles. They are cured by revisiting boundaries ([02 · Decomposition](../02-decomposition/overview.en.md)) and data ([04 · Data in microservices](../04-data-management/overview.en.md)), not by adding infrastructure.
+
 
 ## Chattiness
 
-If a single scenario needs many small calls, latency and the probability of failure accumulate.
+If one scenario needs many small calls, latency and the chance of failure add up.
 
-```python
-# Chatty services: one screen needs many small calls; latency adds up and availability drops.
-CALL_MS = 15          # assumed round-trip per call
-AVAIL = 0.999         # availability of each service
+Assumptions: one call takes 15 ms, each service is 99.9% available.
 
-def screen(calls_in_sequence, parallel_groups=1):
-    latency = calls_in_sequence * CALL_MS / parallel_groups
-    availability = AVAIL ** calls_in_sequence
-    return latency, availability
-
-for label, calls, groups in (("nano services, sequential", 12, 1), ("nano services, parallel", 12, 4), ("coarser services", 3, 1)):
-    ms, av = screen(calls, groups)
-    print(f"{label:27} calls={calls:2} latency={ms:5.1f} ms availability={av:.4%}")
+```mermaid
+flowchart LR
+    U[screen] --> A[12 small calls]
+    U2[screen] --> B[3 larger calls]
 ```
 
-Output:
+| Variant | Calls | Latency | Availability |
+|---|---|---|---|
+| nano services, sequential | 12 | 180 ms | about 98.81% |
+| nano services, four parallel groups | 12 | 45 ms | about 98.81% |
+| coarser services, sequential | 3 | 45 ms | about 99.70% |
 
-```text
-nano services, sequential   calls=12 latency=180.0 ms availability=98.8066%
-nano services, parallel     calls=12 latency= 45.0 ms availability=98.8066%
-coarser services            calls= 3 latency= 45.0 ms availability=99.7003%
-```
 
 ### Walkthrough
 
-- Twelve sequential calls give 180 ms of latency and 98.81 % availability (each dependency 99.9 %), as in the chain calculation of module [01 · What microservices are](../01-what-are-microservices/overview.en.md).
-- Parallel calls (4 groups) bring the latency back to 45 ms, but availability stays the same: all 12 dependencies are still needed.
-- Merging services to 3 calls improves both latency (45 ms) and availability (99.70 %). The latency per call is an assumption (15 ms): in a real system it is measured ([09 · Observability](../09-observability/overview.en.md)).
-- Treatment: merge services that are always called together, use aggregation ([04 · Data in microservices](../04-data-management/overview.en.md)) or asynchronous data replication.
+- Twelve sequential calls give 180 ms of latency and 98.81% availability (each dependency 99.9%), as in the chain calculation of [01 · What are microservices](../01-what-are-microservices/overview.en.md).
+- Parallel calls (4 groups) bring latency back to 45 ms, but availability stays the same: all 12 dependencies are still needed.
+- Coarsening the services to 3 calls improves both latency (45 ms) and availability (99.70%). The latency per call is an assumption: measure it in a real system ([09 · Observability](../09-observability/overview.en.md)).
+- The cure: merge services that are always called together, use aggregation ([04 · Data in microservices](../04-data-management/overview.en.md)) or asynchronous data replication.
+
 
 ## Services that are too small
 
-The extreme: a service per entity or function ("nanoservices"). Each service means deployment, observability, on-call, security and fixed resources.
+The other extreme: a service per entity or function (nano services). Each service means deployment, observability, on-call, security and fixed resources.
 
-```python
-# Cost of splitting: the same useful work, split into more services, pays the fixed overhead more times.
-OVERHEAD_MB = 150          # assumed per instance: runtime + sidecar + agents
-USEFUL_MB = 2000           # memory the actual business logic needs in total
-INSTANCES = 2              # replicas per service
+A rough calculation: 2 instances per service, 150 MB of fixed overhead per instance (runtime, sidecar, agents), the business logic itself needs 2 GB per replica of the whole system.
 
-for services in (5, 20, 100):
-    overhead = services * INSTANCES * OVERHEAD_MB
-    total = USEFUL_MB * INSTANCES + overhead
-    print(f"{services:3} services: total {total / 1024:5.1f} GB, overhead share {overhead / total:4.0%}")
+```mermaid
+flowchart LR
+    W[useful memory: 4 GB<br/>independent of the split] --- O[overhead:<br/>services × 2 × 150 MB]
 ```
 
-Output:
+| Services | Total memory | Share of overhead |
+|---|---|---|
+| 5 | 5.4 GB | 27% |
+| 20 | 9.8 GB | 60% |
+| 100 | 33.2 GB | 88% |
 
-```text
-  5 services: total   5.4 GB, overhead share  27%
- 20 services: total   9.8 GB, overhead share  60%
-100 services: total  33.2 GB, overhead share  88%
-```
 
 ### Walkthrough
 
-- The useful work (2 GB per replica) is the same. Five services spend 27 % of resources on fixed costs, twenty spend 60 %, a hundred 88 %.
-- The overhead values (150 MB per instance) are conventional, but the pattern is general: the more services, the larger the share that goes into overhead.
-- Besides resources, organisational costs grow: more interfaces, agreements and on-call duties ([16 · Organization and ownership](../16-organization/overview.en.md)).
+- The useful work (2 GB per replica) is the same. Five services spend 27% of resources on fixed overhead, twenty 60%, a hundred 88%.
+- The overhead figure (150 MB per instance) is arbitrary, but the pattern is general: the more services, the larger the share that goes to overhead.
+- Besides resources, organizational costs grow: more interfaces, approvals and on-call duty ([16 · Organization and ownership](../16-organization/overview.en.md)).
+
 
 ## A catalogue of typical mistakes
 
@@ -251,17 +226,18 @@ Comparison of approaches:
 
 ## Try it yourself
 
-1. In the chattiness model raise each dependency's availability to 99.99 %. What is the availability of 12 calls?
-2. In the distributed monolith model remove the `customers → orders` dependency. What does the cycle check show?
-3. In the cost model set one replica instead of two. Does the overhead share change?
+1. In the chattiness calculation the availability of each dependency is raised to 99.99%. What is the availability of 12 calls?
+2. The dependency `customers → orders` is removed from the distributed monolith diagram. What signs of coupling remain?
+3. In the cost calculation one replica is used instead of two, and the business logic then needs half the memory too. Does the overhead share change?
 
 <details><summary>Answers</summary>
 
-1. 99.88 %: with 12 dependencies losses accumulate, although less than at 99.9 %.
-2. `cycles: []`: the cycle is gone, but the shared database `db1` of `orders` and `payment` remains a sign of coupling.
-3. The overhead share does not change (27 %, 60 %, 88 %), the total halves: overhead is proportional to the number of instances, like the useful work.
+1. About 99.88%: with 12 dependencies the losses add up, though less than at 99.9%.
+2. The cycle disappears, but the shared database `db1` of `orders` and `payment` remains.
+3. No (27%, 60%, 88%); the total halves: both overhead and useful memory are proportional to the number of replicas.
 
 </details>
+
 
 ## Common beginner mistakes
 

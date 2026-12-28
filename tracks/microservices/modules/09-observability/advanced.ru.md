@@ -7,9 +7,9 @@ doc: advanced
 slug: 09-observability
 part: 2
 tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Наблюдаемость: продвинутая теория
@@ -47,58 +47,34 @@ updated: 2026-12-25
 
 ## Объединение гистограмм и скорость расхода бюджета
 
-Экземпляры отдают не готовые перцентили, а гистограммы: корзины с одинаковыми границами складываются. Та же модель считает скорость расхода бюджета ошибок (burn rate) в двух окнах.
+Экземпляры отдают не готовые перцентили, а **гистограммы**: число значений в корзинах с одинаковыми границами. Такие корзины можно складывать. Пример: у одного экземпляра 990 запросов по 40 мс, у другого 10 запросов по 2 с; границы корзин — 0,05, 0,1, 0,25, 0,5, 1 и 2,5 с.
 
-```python
-# Percentiles of two instances: merge histograms, do not average percentiles.
-BOUNDS = [0.05, 0.1, 0.25, 0.5, 1, 2.5]     # seconds
-
-def histogram(values):
-    counts = [0] * len(BOUNDS)
-    for v in values:
-        counts[next(i for i, b in enumerate(BOUNDS) if v <= b)] += 1
-    return counts
-
-def quantile(counts, q):
-    need, running = q * sum(counts), 0
-    for bound, count in zip(BOUNDS, counts):
-        running += count
-        if running >= need:
-            return bound
-
-fast = histogram([0.04] * 990)
-slow = histogram([2.0] * 10)
-merged = [a + b for a, b in zip(fast, slow)]
-print("p99 fast:", quantile(fast, 0.99), " p99 slow:", quantile(slow, 0.99))
-print("average of p99:", (quantile(fast, 0.99) + quantile(slow, 0.99)) / 2)
-print("merged p99    :", quantile(merged, 0.99), " merged p99.9:", quantile(merged, 0.999))
-
-# Burn rate: how fast the error budget is spent. Page only if both windows agree.
-def burn_rate(errors, total, slo=0.999):
-    return (errors / total) / (1 - slo)
-
-def page(long_window, short_window, threshold=14.4):
-    return burn_rate(*long_window) > threshold and burn_rate(*short_window) > threshold
-
-print("ongoing outage :", page((2_000, 100_000), (200, 10_000)))
-print("already over   :", page((2_000, 100_000), (5, 10_000)))
-print("short blip     :", page((300, 100_000), (300, 10_000)))
+```mermaid
+flowchart LR
+    A["экземпляр A<br/>≤0,05 с: 990"] --> M["сумма корзин<br/>≤0,05 с: 990<br/>≤2,5 с: 10"]
+    B["экземпляр B<br/>≤2,5 с: 10"] --> M
+    M --> P["p99 = 0,05 с<br/>p99.9 = 2,5 с"]
 ```
 
-Вывод:
+| Расчёт | p99 |
+|---|---|
+| экземпляр A | 0,05 с |
+| экземпляр B | 2,5 с |
+| среднее двух p99 | 1,275 с — такой задержки не было ни у одного запроса |
+| объединённая гистограмма | 0,05 с; медленный экземпляр виден только на p99.9 |
 
-```text
-p99 fast: 0.05  p99 slow: 2.5
-average of p99: 1.275
-merged p99    : 0.05  merged p99.9: 2.5
-ongoing outage : True
-already over   : False
-short blip     : False
-```
+Медленные запросы составляют 1 % всех. Перцентиль из гистограммы известен с точностью до границы корзины, поэтому границы ставят около порога SLO.
 
-Среднее двух p99 равно 1,275 с — такой задержки не было ни у одного запроса. По объединённой гистограмме p99 равен 0,05 с, а медленный экземпляр виден только на p99.9: 1 % всех запросов. Результат известен с точностью до границы корзины, поэтому границы ставят около порога SLO.
+**Скорость расхода бюджета** (burn rate) — отношение доли ошибок к допустимой: при SLO 99,9 % допустимо 0,1 %. Оповещение срабатывает, только если порог превышен сразу в двух окнах, длинном и коротком. При пороге 14,4:
 
-Burn rate 1 означает, что бюджет кончится ровно к концу периода SLO; 14,4 за час — что израсходовано 2 % месячного бюджета. Длинное окно отсекает короткие всплески, а короткое быстро снимает оповещение, когда авария закончилась: в модели срабатывает только продолжающийся сбой.
+| Ситуация | Ошибки в длинном окне | Ошибки в коротком окне | Burn rate | Оповещение |
+|---|---|---|---|---|
+| сбой продолжается | 2 % | 2 % | 20 и 20 | да |
+| сбой уже закончился | 2 % | 0,05 % | 20 и 0,5 | нет |
+| короткий всплеск | 0,3 % | 3 % | 3 и 30 | нет |
+
+Burn rate 1 означает, что бюджет кончится ровно к концу периода SLO; 14,4 за час — что израсходовано 2 % месячного бюджета. Длинное окно отсекает короткие всплески, а короткое быстро снимает оповещение, когда авария закончилась.
+
 
 ## Когда использовать
 

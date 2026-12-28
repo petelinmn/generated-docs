@@ -7,9 +7,9 @@ doc: basics
 slug: 03-communication
 part: 1
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Service communication: basics
@@ -20,7 +20,7 @@ updated: 2026-12-23
 
 ## What this module is about
 
-After choosing boundaries ([02 · Decomposition](../02-decomposition/overview.en.md)) services have to talk: operations that cross a boundary are unavoidable. The module covers two styles of communication, synchronous and asynchronous, shows on models how they differ in failures, and teaches choosing a style for a task.
+After choosing boundaries ([02 · Decomposition](../02-decomposition/overview.en.md)) services have to talk: operations that cross a boundary are unavoidable. The module covers two styles of communication, synchronous and asynchronous, shows step by step how they differ in failures, and teaches choosing a style for a task.
 
 Two things from earlier modules are needed: the price of the network ([01 · What microservices are](../01-what-are-microservices/overview.en.md)), where delays and unavailability multiply, and service boundaries ([02 · Decomposition](../02-decomposition/overview.en.md)). By the end of the module the reader can:
 
@@ -55,131 +55,85 @@ flowchart LR
 
 ## Experiment: what happens when a dependency is unavailable
 
-An order must send a confirmation e-mail. In the first variant the e-mail is sent inside the request; in the second the order publishes a message to a queue and a separate consumer sends it.
+An order has to send a confirmation e-mail. In the first variant the e-mail is sent inside the request, in the second the order publishes a message to a queue and a separate consumer does the sending.
 
-```python
-from collections import deque
-
-class Mailer:
-    def __init__(self): self.up = True; self.sent = []
-    def send(self, to):
-        if not self.up: raise ConnectionError("mailer is down")
-        self.sent.append(to)
-
-def place_order_sync(order_id, mailer):
-    # the confirmation e-mail is part of the request
-    mailer.send(f"customer-of-{order_id}")
-    return f"order {order_id} placed"
-
-class Broker:
-    def __init__(self): self.queue = deque()
-    def publish(self, msg): self.queue.append(msg)
-
-def place_order_async(order_id, broker):
-    broker.publish({"type": "OrderPlaced", "order_id": order_id})
-    return f"order {order_id} placed"
-
-def deliver(broker, mailer):
-    while broker.queue:
-        msg = broker.queue[0]
-        try:
-            mailer.send(f"customer-of-{msg['order_id']}")
-        except ConnectionError:
-            return                      # keep the message, try again later
-        broker.queue.popleft()
-
-mailer, broker = Mailer(), Broker()
-mailer.up = False
-try:
-    print(place_order_sync(1, mailer))
-except ConnectionError as e:
-    print("sync:  order failed:", e)
-print("async:", place_order_async(2, broker), "| queued:", len(broker.queue))
-deliver(broker, mailer)
-print("while mailer is down: queued", len(broker.queue), "sent", len(mailer.sent))
-mailer.up = True
-deliver(broker, mailer)
-print("after recovery:       queued", len(broker.queue), "sent", len(mailer.sent))
+```mermaid
+sequenceDiagram
+    participant C as Customer
+    participant O as Orders
+    participant Q as Queue
+    participant M as Mail (down)
+    Note over C,M: synchronous
+    C->>O: place order 1
+    O->>M: send e-mail
+    M-->>O: error
+    O-->>C: order not placed
+    Note over C,M: asynchronous
+    C->>O: place order 2
+    O->>Q: OrderPlaced event
+    O-->>C: order placed
+    Q->>M: deliver
+    M-->>Q: error, the message stays
+    Note over M: mail is back
+    Q->>M: deliver
+    M-->>Q: acknowledged, message removed
 ```
 
-Output:
+| Moment | In the queue | E-mails sent |
+|---|---|---|
+| mail is down, order 2 placed | 1 | 0 |
+| after recovery | 0 | 1 |
 
-```text
-sync:  order failed: mailer is down
-async: order 2 placed | queued: 1
-while mailer is down: queued 1 sent 0
-after recovery:       queued 0 sent 1
-```
 
 ### Walk-through
 
-- The synchronous variant: the mail service is unavailable and the **order is not placed**, although the e-mail has nothing to do with the order. The availability of order placement is now no higher than the availability of mail.
-- The asynchronous variant: the order is placed (`order 2 placed`), the message waits in the queue (`queued: 1`).
-- While mail is unavailable the message stays in the queue (`queued 1 sent 0`): the consumer does not delete it until sending succeeds.
-- After recovery the message is delivered (`queued 0 sent 1`). The user got the e-mail late, but the order did not suffer.
-- The price of asynchrony: the e-mail may come later, and the order does not see the sending error. That is acceptable for an e-mail, not for checking a payment card.
+- Synchronous variant: the mail service is down and **the order is not placed**, although the e-mail has nothing to do with the order. Order placement is now no more available than mail.
+- Asynchronous variant: the order is placed, the message waits in the queue.
+- While mail is down the consumer does not remove the message: it is removed only after a successful send.
+- After recovery the e-mail is delivered late, and the order was not affected.
+- The price of asynchrony: the e-mail may arrive later and the order will not see a sending error. For an e-mail that is acceptable, for a payment card check it is not.
+
 
 ## Delivery guarantees and duplicates
 
-Asynchronous exchange runs into the question: what to do if a message or its acknowledgement is lost? Three options:
+Asynchronous exchange runs into a question: what if the message or the acknowledgement is lost? Three options:
 
-| Guarantee | How it works | What it pays |
+| Guarantee | How it works | The price |
 |---|---|---|
-| at most once | send and forget | messages are lost |
-| at least once | retry until acknowledged | duplicates |
-| exactly once | in practice: "at least once" plus idempotent processing | complexity and overhead |
+| at-most-once | send and forget | messages are lost |
+| at-least-once | retry until an acknowledgement arrives | duplicates |
+| exactly-once | in practice: at-least-once plus idempotent processing | complexity and overhead |
 
-```python
-import random
-
-def run(retries: int, loss: float, seed=5, messages=1000):
-    """The channel loses messages or acknowledgements; the sender retries until acked."""
-    rnd = random.Random(seed)
-    delivered = {}          # message id -> how many times the consumer processed it
-    for mid in range(messages):
-        for _ in range(1 + retries):
-            if rnd.random() >= loss:                 # message reaches the consumer
-                delivered[mid] = delivered.get(mid, 0) + 1
-                if rnd.random() >= loss:             # ack reaches the sender
-                    break
-    lost = messages - len(delivered)
-    dup = sum(1 for n in delivered.values() if n > 1)
-    return lost, dup
-
-for retries in (0, 3):
-    lost, dup = run(retries, 0.2)
-    kind = "at-most-once " if retries == 0 else "at-least-once"
-    print(f"{kind} retries={retries}: lost={lost}, duplicated={dup}")
-
-# An idempotent consumer remembers processed ids, so duplicates do no harm.
-rnd = random.Random(5)
-processed, effects = set(), 0
-def handle(mid):
-    global effects
-    if mid in processed: return
-    processed.add(mid); effects += 1
-for mid in range(1000):
-    for _ in range(4):
-        if rnd.random() >= 0.2:
-            handle(mid)
-            if rnd.random() >= 0.2: break
-print("idempotent consumer: effects =", effects, "of 1000")
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant C as Consumer
+    S--xC: message m1 is lost
+    Note over S: no acknowledgement, retry
+    S->>C: m1 (retry)
+    C->>C: processed, remembered m1
+    C--xS: acknowledgement is lost
+    Note over S: no acknowledgement, retry
+    S->>C: m1 (once more)
+    C->>C: m1 already seen, no second effect
+    C-->>S: acknowledgement
 ```
 
-Output:
+An estimate for a channel losing 20% of messages and acknowledgements, over 1,000 messages:
 
-```text
-at-most-once  retries=0: lost=209, duplicated=0
-at-least-once retries=3: lost=0, duplicated=195
-idempotent consumer: effects = 1000 of 1000
-```
+| Mode | Expected lost | Expected processed twice or more |
+|---|---|---|
+| no retries | about 200 | 0 |
+| up to three retries | about 2 | about 190 |
+
 
 ### Walk-through
 
-- With no retries a channel losing 20 % loses 209 messages of 1000 (`lost=209`), but has no duplicates.
-- Three retries remove the loss (`lost=0`) but lead to duplicates: 195 messages were processed twice (the acknowledgement was lost and the sender sent the message again).
-- An **idempotent consumer** remembers the ids of processed messages and skips repeats: the result is exactly 1000 effects out of 1000. Idempotency turns "at least once" into "exactly once" by effect.
-- The conclusion: losses and duplicates are two sides of one problem. Choose "at least once" and make consumers idempotent. The patterns around this (inbox, outbox) are in module [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md).
+- Without retries about every fifth message is lost, but there are no duplicates.
+- Retries almost remove the losses (all four attempts fail with probability `0.2^4 ≈ 0.16%`) but cause duplicates: the acknowledgement is lost and the sender sends the message again.
+- An **idempotent consumer** remembers the ids of processed messages and skips repeats: the number of effects equals the number of delivered messages. Idempotency turns at-least-once into exactly-once in effect.
+- Conclusion: losses and duplicates are two sides of one problem. Choose at-least-once and make consumers idempotent. The patterns around this (inbox, outbox) are in module [07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md).
+
 
 ## Command, event, query
 
@@ -195,41 +149,27 @@ An event describes a **fact in the past tense**; the sender does not know who su
 
 ## What to put into an event
 
-The event `OrderPlaced` can be "light" (identifiers only) or "with state" (with the needed data).
+The `OrderPlaced` event can be "thin" (ids only) or "with state" (with the needed data). The consumer needs the customer's e-mail address:
 
-```python
-# Event notification vs event-carried state transfer: how many calls does the consumer make back?
-CUSTOMERS = {7: {"name": "Ada", "email": "ada@example.com"}}
-calls_back = 0
-
-def customer_api(customer_id):
-    global calls_back
-    calls_back += 1
-    return CUSTOMERS[customer_id]
-
-def on_notification(event):                 # event carries only ids
-    customer = customer_api(event["customer_id"])
-    return customer["email"]
-
-def on_state_transfer(event):               # event carries what the consumer needs
-    return event["customer_email"]
-
-n = 1000
-for _ in range(n):
-    on_notification({"type": "OrderPlaced", "order_id": 1, "customer_id": 7})
-print("notification:   calls back =", calls_back)
-calls_back = 0
-for _ in range(n):
-    on_state_transfer({"type": "OrderPlaced", "order_id": 1, "customer_id": 7, "customer_email": "ada@example.com"})
-print("state transfer: calls back =", calls_back)
+```mermaid
+sequenceDiagram
+    participant O as Orders
+    participant N as Notifications
+    participant C as Customers
+    Note over O,C: event notification
+    O->>N: OrderPlaced (order_id, customer_id)
+    N->>C: give me the customer's email
+    C-->>N: email
+    Note over O,C: event-carried state
+    O->>N: OrderPlaced (order_id, customer_id, customer_email)
+    Note over N: nobody has to be called
 ```
 
-Output:
+| Variant | Calls back per 1,000 events |
+|---|---|
+| notification | 1,000 |
+| with state | 0 |
 
-```text
-notification:   calls back = 1000
-state transfer: calls back = 0
-```
 
 ### Walk-through
 
@@ -302,17 +242,18 @@ Details of the technologies are in the [gRPC](../../../grpc-and-protobuf/overvie
 
 ## Try it yourself
 
-1. In the delivery model set the loss to `0.5`. What happens to losses and duplicates with three retries?
-2. Change `deliver` so that a message is removed from the queue before sending. What happens when mail is unavailable?
-3. In `eventstate` add another field the consumer needs (`name`) to the notification event. How many calls back are there?
+1. The channel now loses half of the messages and acknowledgements, not 20%, with the same three retries. What happens to losses and duplicates?
+2. The consumer starts removing the message from the queue before sending the e-mail. What happens when mail is down?
+3. One more field the consumer needs, the name but not the address, is added to the notification event. How many calls back will there be?
 
 <details><summary>Answers</summary>
 
-1. Losses grow to 65 messages out of 1000 (all four attempts failed, a probability of about 6 %), and duplicates become 330: the acknowledgement is lost in half of the cases. With no retries there would be 525 losses and no duplicates. The worse the channel, the more idempotency is needed.
-2. The message is lost: it was removed before a confirmed send, and the send failed. Removal must come after success (as in the example).
-3. The number of calls back does not change (1000): one field does not make a notification "heavy". The call back is needed precisely because the event holds no data; as soon as the data is put into the event, the calls disappear.
+1. Losses grow to about 6% (`0.5^4`), and duplicates become ordinary: the acknowledgement is lost half of the time. Without retries half of the messages would be lost but there would be no duplicates. The worse the channel, the more idempotency is needed.
+2. The message is lost: it was removed before a successful send, and the send failed. Remove it after success.
+3. The same: one per event. A call is needed as long as at least one required field is missing from the event.
 
 </details>
+
 
 ## Common beginner mistakes
 

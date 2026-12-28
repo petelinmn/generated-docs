@@ -7,9 +7,9 @@ doc: exercises
 slug: 17-antipatterns
 part: 3
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Microservices anti-patterns
@@ -20,11 +20,9 @@ updated: 2026-12-23
 
 ## 1. 🟢 Chain availability
 
-**Task:** Compute the availability of a chain of 8 sequential calls, each 99.9 % available, and of 2 calls.
+**Task:** Compute the availability of a chain of 8 sequential calls, each 99.9% available, and of 2 calls.
 
-**Expected result:**
-
-8 calls: 99.20%, 2 calls: 99.80%
+**Expected result:** about 99.20% and 99.80%.
 
 <details><summary>Hint</summary>
 
@@ -34,50 +32,49 @@ Multiply the availabilities.
 
 <details><summary>Solution</summary>
 
-```python
-a = 0.999
-print(f"8 calls: {a ** 8:.2%}, 2 calls: {a ** 2:.2%}")
+```mermaid
+flowchart LR
+    A[link 99.9%] --> B[link 99.9%] --> C[... n links in total]
 ```
 
-```text
-8 calls: 99.20%, 2 calls: 99.80%
-```
+| Links | Calculation | Availability | Downtime in 30 days |
+|---|---|---|---|
+| 2 | 0.999² | 99.80% | about 1.4 hours |
+| 8 | 0.999⁸ | 99.20% | about 5.7 hours |
 
-Every added dependency multiplies availability: merging services reduces the number of links in the chain.
+Every added dependency multiplies availability: coarser services mean fewer links in the chain. The calculation assumes independent failures.
 
 </details>
 
+
 ## 2. 🟡 Finding a shared database
 
-**Task:** Given a dict "service → database", print the databases used by more than one service.
+**Task:** Services and their databases: `orders` uses `db1`, `payment` uses `db1`, `stock` uses `db2`. Find the databases used by more than one service and plan the split.
 
-**Expected result:**
-
-{'db1': ['orders', 'payment']}
+**Expected result:** `db1` is shared by `orders` and `payment`.
 
 <details><summary>Hint</summary>
 
-Group services by database.
+Group services by database, then decide who owns each table.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-dbs = {"orders": "db1", "payment": "db1", "stock": "db2"}
-by_db = {}
-for svc, db in dbs.items():
-    by_db.setdefault(db, []).append(svc)
-print({db: svcs for db, svcs in by_db.items() if len(svcs) > 1})
+| Database | Services | Verdict |
+|---|---|---|
+| `db1` | `orders`, `payment` | shared |
+| `db2` | `stock` | its own |
+
+```mermaid
+flowchart LR
+    A[decide the owner<br/>of each table] --> B[replace foreign reads<br/>with API or events] --> C[remove foreign writes] --> D[split the databases]
 ```
 
-```text
-{'db1': ['orders', 'payment']}
-```
-
-Such databases are candidates for separation: a database per service ([04 · Data in microservices](../04-data-management/overview.en.md)).
+Such databases are candidates for splitting: a database per service ([04 · Data in microservices](../04-data-management/overview.en.md)). If it turns out the services keep needing one shared transaction, the boundary is wrong and it is better to merge them.
 
 </details>
+
 
 ## 3. 🔴 Diagnosis
 

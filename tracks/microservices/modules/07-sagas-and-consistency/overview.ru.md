@@ -8,9 +8,9 @@ slug: 07-sagas-and-consistency
 part: 2
 levels: [1, 2, 3, 4]
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Саги и согласованность
@@ -33,54 +33,25 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-class SagaFailed(Exception): pass
+Заказ из трёх шагов, в котором третий шаг отклонён. Компенсируются только выполненные шаги, в обратном порядке.
 
-def run_saga(steps, log):
-    """steps: list of (name, action, compensation). On failure undo completed steps in reverse order."""
-    done = []
-    for name, action, compensate in steps:
-        try:
-            action()
-            log.append(f"do   {name}")
-            done.append((name, compensate))
-        except Exception as e:
-            log.append(f"FAIL {name}: {e}")
-            for done_name, comp in reversed(done):
-                comp()
-                log.append(f"undo {done_name}")
-            raise SagaFailed(name) from e
-    return "completed"
-
-state = {"stock": 5, "order": None, "paid": False}
-def reserve():   state["stock"] -= 1
-def release():   state["stock"] += 1
-def create():    state["order"] = "created"
-def cancel():    state["order"] = "cancelled"
-def charge():    raise RuntimeError("card declined")
-def refund():    state["paid"] = False
-
-steps = [("reserve stock", reserve, release), ("create order", create, cancel), ("charge card", charge, refund)]
-log = []
-try:
-    run_saga(steps, log)
-except SagaFailed as e:
-    print("saga failed at:", e)
-print("\n".join(log))
-print("final state:", state)
+```mermaid
+sequenceDiagram
+    participant O as Оркестратор саги
+    participant S as Склад
+    participant Z as Заказы
+    participant P as Оплата
+    O->>S: зарезервировать товар
+    S-->>O: готово (остаток 5 → 4)
+    O->>Z: создать заказ
+    Z-->>O: создан
+    O->>P: списать деньги
+    P-->>O: карта отклонена
+    O->>Z: компенсация: отменить заказ
+    O->>S: компенсация: освободить резерв
+    Note over S,P: остаток 5, заказ отменён, не оплачен
 ```
 
-Вывод:
-
-```text
-saga failed at: charge card
-do   reserve stock
-do   create order
-FAIL charge card: card declined
-undo create order
-undo reserve stock
-final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
-```
 
 ## Когда применять, а когда нет
 
@@ -93,7 +64,7 @@ final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | сага с компенсациями, outbox и идемпотентность на моделях |
+| [1. Базовая](basics.ru.md) | сага с компенсациями, outbox и идемпотентность по шагам |
 | [2. Продвинутая](advanced.ru.md) | хореография и оркестрация, inbox, изоляция, зависшие саги |
 | [3. Экспертная](expert.ru.md) | сбои компенсаций, семантические блокировки, подвохи, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

@@ -7,9 +7,9 @@ doc: advanced
 slug: 18-multi-region-and-cost
 part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Несколько регионов и стоимость: продвинутая теория
@@ -54,33 +54,25 @@ updated: 2026-12-25
 
 Расчёт доступности за 30 дней при 99,9 % у одного региона в четырёх вариантах.
 
-```python
-# Availability of regions in numbers: what a second region gives and what it depends on.
-def downtime_minutes(availability):
-    return (1 - availability) * 30 * 24 * 60
-
-region = 0.999
-parallel = 1 - (1 - region) ** 2                 # independent failures
-with_shared = parallel * 0.999                   # one shared global dependency
-with_failover = region + (1 - region) * region * 0.9   # the switch works 9 times of 10
-
-for name, value in [("one region", region), ("two independent", parallel),
-                    ("two, switch 90%", with_failover), ("two, shared dep", with_shared)]:
-    print(f"{name:<17}{value:.4%}  {downtime_minutes(value):6.2f} min/month")
+```mermaid
+flowchart TD
+    D[балансировщик регионов] --> A[регион 1<br/>99,9 %]
+    D --> B[регион 2<br/>99,9 %]
+    A --> S[общая зависимость<br/>99,9 %]
+    B --> S
 ```
 
-Вывод:
-
-```text
-one region       99.9000%   43.20 min/month
-two independent  99.9999%    0.04 min/month
-two, switch 90%  99.9899%    4.36 min/month
-two, shared dep  99.8999%   43.24 min/month
-```
+| Вариант | Доступность | Простой в месяц |
+|---|---|---|
+| один регион | 99,9000 % | 43,20 мин |
+| два независимых, переключение всегда удаётся | 99,9999 % | 0,04 мин |
+| два, переключение удаётся в 90 % случаев | 99,9899 % | 4,36 мин |
+| два, но с общей зависимостью 99,9 % | 99,8999 % | 43,24 мин |
 
 Два независимых региона с мгновенным переключением дают почти нулевой простой — это идеал. Если переключение удаётся 9 раз из 10, простой вырастает до 4,36 минуты. Одна общая зависимость с доступностью 99,9 % (сервис имён, удостоверений, конфигурации) сводит выигрыш к нулю: 43,24 минуты против 43,20 у одного региона.
 
 Расчёт предполагает независимые отказы, а выкладка одной ошибки в оба региона независимой не является; время самого переключения здесь тоже не учтено. Поэтому деньги идут сначала в отсутствие общих зависимостей и в отрепетированное переключение, а потом в мощности второго региона.
+
 
 ## Когда использовать
 

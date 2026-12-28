@@ -8,9 +8,9 @@ slug: 18-multi-region-and-cost
 part: 3
 levels: [1, 2, 3, 4]
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Multiple regions and cost
@@ -33,29 +33,22 @@ One region is a single point of failure and a long latency for remote users. Sev
 
 ## Minimal example
 
-```python
-# Multi-region latency and failover: nearest region wins; when it fails, users pay a latency penalty.
-RTT_MS = {("eu", "eu"): 10, ("eu", "us"): 110, ("eu", "asia"): 220, ("us", "us"): 10, ("us", "eu"): 110, ("us", "asia"): 180,
-          ("asia", "asia"): 10, ("asia", "eu"): 220, ("asia", "us"): 180}
+Latency to the nearest live region: with everything up and during failures.
 
-def serve(user_region, regions_up):
-    best = min(regions_up, key=lambda r: RTT_MS[(user_region, r)])
-    return best, RTT_MS[(user_region, best)]
-
-print("all regions up, asia user:", serve("asia", ["eu", "us", "asia"]))
-print("asia down, asia user      :", serve("asia", ["eu", "us"]))
-print("only eu left, us user     :", serve("us", ["eu"]))
-print("single region (eu), asia  :", serve("asia", ["eu"]))
+```mermaid
+flowchart LR
+    A[user in Asia] -->|10 ms| RA[asia region]
+    A -.->|180 ms| RU[us region]
+    A -.->|220 ms| RE[eu region]
 ```
 
-Output:
+| Situation | Served by | Network round trip |
+|---|---|---|
+| all regions up, a user in Asia | `asia` | 10 ms |
+| `asia` failed, a user in Asia | `us` | 180 ms |
+| only `eu` left, a user in the US | `eu` | 110 ms |
+| a single `eu` region, a user in Asia | `eu` | 220 ms |
 
-```text
-all regions up, asia user: ('asia', 10)
-asia down, asia user      : ('us', 180)
-only eu left, us user     : ('eu', 110)
-single region (eu), asia  : ('eu', 220)
-```
 
 ## When to use and when not
 
@@ -68,7 +61,7 @@ single region (eu), asia  : ('eu', 220)
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | latency and resilience, replication, cost on models |
+| [1. Basics](basics.en.md) | latency and resilience, replication, cost in calculations |
 | [2. Advanced](advanced.en.md) | active-active and active-passive, routing, consistency, data residency, FinOps |
 | [3. Expert](expert.en.md) | gotchas, split brain, traffic cost, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

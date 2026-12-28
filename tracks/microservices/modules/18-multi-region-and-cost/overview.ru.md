@@ -8,9 +8,9 @@ slug: 18-multi-region-and-cost
 part: 3
 levels: [1, 2, 3, 4]
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Несколько регионов и стоимость
@@ -33,29 +33,22 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Multi-region latency and failover: nearest region wins; when it fails, users pay a latency penalty.
-RTT_MS = {("eu", "eu"): 10, ("eu", "us"): 110, ("eu", "asia"): 220, ("us", "us"): 10, ("us", "eu"): 110, ("us", "asia"): 180,
-          ("asia", "asia"): 10, ("asia", "eu"): 220, ("asia", "us"): 180}
+Задержка до ближайшего живого региона: пока все работают и при отказах.
 
-def serve(user_region, regions_up):
-    best = min(regions_up, key=lambda r: RTT_MS[(user_region, r)])
-    return best, RTT_MS[(user_region, best)]
-
-print("all regions up, asia user:", serve("asia", ["eu", "us", "asia"]))
-print("asia down, asia user      :", serve("asia", ["eu", "us"]))
-print("only eu left, us user     :", serve("us", ["eu"]))
-print("single region (eu), asia  :", serve("asia", ["eu"]))
+```mermaid
+flowchart LR
+    A[пользователь в Азии] -->|10 мс| RA[регион asia]
+    A -.->|180 мс| RU[регион us]
+    A -.->|220 мс| RE[регион eu]
 ```
 
-Вывод:
+| Ситуация | Кто обслуживает | Задержка сети (туда и обратно) |
+|---|---|---|
+| все регионы работают, пользователь из Азии | `asia` | 10 мс |
+| `asia` отказал, пользователь из Азии | `us` | 180 мс |
+| остался только `eu`, пользователь из США | `eu` | 110 мс |
+| единственный регион `eu`, пользователь из Азии | `eu` | 220 мс |
 
-```text
-all regions up, asia user: ('asia', 10)
-asia down, asia user      : ('us', 180)
-only eu left, us user     : ('eu', 110)
-single region (eu), asia  : ('eu', 220)
-```
 
 ## Когда применять, а когда нет
 
@@ -68,7 +61,7 @@ single region (eu), asia  : ('eu', 220)
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | задержка и отказоустойчивость, репликация, стоимость на моделях |
+| [1. Базовая](basics.ru.md) | задержка и отказоустойчивость, репликация, стоимость в расчётах |
 | [2. Продвинутая](advanced.ru.md) | active-active и active-passive, маршрутизация, согласованность, резидентность данных, FinOps |
 | [3. Экспертная](expert.ru.md) | подвохи, расщепление мозга, стоимость трафика, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

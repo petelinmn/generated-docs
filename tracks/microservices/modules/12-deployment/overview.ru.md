@@ -8,9 +8,9 @@ slug: 12-deployment
 part: 2
 levels: [1, 2, 3, 4]
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Развёртывание микросервисов
@@ -33,41 +33,21 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Rolling update with a health gate vs replacing everything at once.
-import random
-random.seed(3)
+Плавное обновление с проверкой здоровья против замены всех экземпляров сразу.
 
-def handle(version):
-    return version != "v2-bad" or random.random() > 0.5      # the bad build fails half of the requests
-
-def deploy(gate, instances=10, per_step=20):
-    versions = ["v1"] * instances
-    failed = total = 0
-    for step in range(1, instances + 1):
-        # replace one instance per step (all-at-once: all of them in the first step)
-        upto = step if gate else instances
-        for i in range(upto):
-            versions[i] = "v2-bad"
-        for _ in range(per_step):
-            total += 1
-            failed += not handle(random.choice(versions))
-        if gate and failed / total > 0.05:
-            return f"gated rolling : halted after {step}/{instances} instances, failed {failed}/{total}"
-        if not gate and step == 1:
-            break
-    return f"all at once   : replaced {instances}/{instances}, failed {failed}/{total}"
-
-print(deploy(gate=False))
-print(deploy(gate=True))
+```mermaid
+flowchart LR
+    A[10 × v1] --> B[9 × v1 + 1 × v2] --> C[8 × v1 + 2 × v2] --> D[... 10 × v2]
+    C -. проверка здоровья провалена .-> H[остановка и откат]
 ```
 
-Вывод:
+Пример: 10 экземпляров, новая версия проваливает половину своих запросов.
 
-```text
-all at once   : replaced 10/10, failed 13/20
-gated rolling : halted after 2/10 instances, failed 6/40
-```
+| Стратегия | Заменено до остановки | Доля запросов на новую версию | Ожидаемая доля ошибок по всей системе |
+|---|---|---|---|
+| все сразу | 10 из 10 | 100 % | 50 % |
+| по одному с проверкой, порог 5 % | 2 из 10, затем остановка | 20 % на втором шаге | около 10 % на этом шаге |
+
 
 ## Когда применять, а когда нет
 
@@ -80,7 +60,7 @@ gated rolling : halted after 2/10 instances, failed 6/40
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | плавное обновление, канарейка, выключатель функции на моделях |
+| [1. Базовая](basics.ru.md) | плавное обновление, канарейка, выключатель функции на схемах |
 | [2. Продвинутая](advanced.ru.md) | blue-green, миграции базы (expand/contract), GitOps, конвейеры |
 | [3. Экспертная](expert.ru.md) | откат и данные, подвохи, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

@@ -7,9 +7,9 @@ doc: expert
 slug: 02-decomposition
 part: 1
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Decomposition: expert
@@ -28,7 +28,7 @@ A boundary is stable if three conditions hold:
 2. **Low external coupling**: the contract is narrow and changes rarely.
 3. **Fit with the organization**: the boundary has an owner who can change it without anyone else's permission.
 
-The first two are measurable: internal cohesion is the share of operations inside the service (in the basics model: 4 of 8), external coupling is the number of operations across the boundary and joint changes. The third is checked with the question "who can change this service without coordination".
+The first two are measurable: internal cohesion is the share of operations inside the service (in the basics example: 4 of 8), external coupling is the number of operations across the boundary and joint changes. The third is checked with the question "who can change this service without coordination".
 
 ## Reference
 
@@ -88,7 +88,7 @@ The basic trade-off: **an early cut is cheap to fix but probably wrong; a late o
 
 <details><summary>1. How is a cut by business capability better than a cut by entities?</summary>
 
-Capabilities are stable and combine data and behavior: most operations stay inside one service. A cut by entities gives nano-services, and each operation becomes a chain of calls (in the model: no operation inside one service versus 4 of 8).
+Capabilities are stable and combine data and behavior: most operations stay inside one service. A cut by entities gives nano-services, and each operation becomes a chain of calls (in the example: no operation inside one service versus 4 of 8).
 
 </details>
 

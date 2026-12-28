@@ -8,7 +8,7 @@ slug: 01-what-are-microservices
 part: 1
 tags: [microservices, availability, coupling, exercises]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: что такое микросервисы
@@ -19,103 +19,57 @@ updated: 2026-12-23
 
 ## 1. 🟢 Длина цепочки под цель по доступности
 
-**Задача:** напишите функцию `max_chain(target, per_service)`, которая возвращает наибольшее число последовательно вызываемых сервисов, при котором доступность цепочки не ниже `target`. Проверьте на парах `(0.999, 0.9995)`, `(0.995, 0.999)`, `(0.99, 0.999)`.
-
-**Ожидаемый результат:**
-
-```text
-2
-5
-10
-```
+**Задача:** сколько последовательно вызываемых сервисов можно поставить в цепочку, чтобы её доступность была не ниже цели? Решите для пар «цель / доступность сервиса»: 99,9 % / 99,95 %; 99,5 % / 99,9 %; 99 % / 99,9 %.
 
 <details><summary>Подсказка</summary>
 
-Доступность цепочки из `n` сервисов — `per_service ** n`. Нужно найти наибольшее `n`, для которого она не меньше `target`: решите неравенство с логарифмами.
+Доступность цепочки из `n` сервисов — `a ^ n`. Нужно наибольшее `n`, для которого она не меньше цели: решите неравенство с логарифмами.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-import math
+Из `a ^ n ≥ цель` следует `n ≤ ln(цель) / ln(a)`; берётся целая часть.
 
-def max_chain(target: float, per_service: float) -> int:
-    """Longest chain of sequential services that still meets the target availability."""
-    return math.floor(math.log(target) / math.log(per_service) + 1e-9)
-
-print(max_chain(0.999, 0.9995))
-print(max_chain(0.995, 0.999))
-print(max_chain(0.99, 0.999))
-```
-
-Вывод:
-
-```text
-2
-5
-10
-```
-
-Неравенство `per_service^n ≥ target` даёт `n ≤ ln(target) / ln(per_service)`; берётся целая часть. Добавка `1e-9` защищает от ошибки округления, когда результат ровно целое число.
+| Цель | Сервис | Ответ |
+|---|---|---|
+| 99,9 % | 99,95 % | 2 |
+| 99,5 % | 99,9 % | 5 |
+| 99 % | 99,9 % | 10 |
 
 </details>
+
 
 ## 2. 🟡 Найти «звёзды» графа
 
 **Задача:** по графу синхронных вызовов найдите сервисы, от которых зависит больше всего других. Такие сервисы — точки отказа и узкие места.
 
-**Ожидаемый результат** для графа из решения:
-
-```text
-customers 3
-catalog 2
-orders 1
-stock 1
-payment 1
+```mermaid
+flowchart LR
+    gateway --> orders & catalog & customers
+    orders --> stock & payment & customers
+    stock --> catalog
+    payment --> customers
 ```
 
 <details><summary>Подсказка</summary>
 
-Сложите все списки зависимостей и посчитайте, сколько раз встречается каждый сервис. Подойдёт `collections.Counter`.
+Посчитайте для каждого сервиса входящие стрелки.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-from collections import Counter
+| Сервис | Сколько сервисов его вызывают |
+|---|---|
+| customers | 3 |
+| catalog | 2 |
+| orders, stock, payment | 1 |
 
-GRAPH = {
-    "gateway": ["orders", "catalog", "customers"],
-    "orders": ["stock", "payment", "customers"],
-    "stock": ["catalog"],
-    "payment": ["customers"],
-    "customers": [],
-    "catalog": [],
-}
-
-def dependents(graph):
-    """How many services call each service directly."""
-    return Counter(dep for deps in graph.values() for dep in deps)
-
-for name, count in dependents(GRAPH).most_common():
-    print(name, count)
-```
-
-Вывод:
-
-```text
-customers 3
-catalog 2
-orders 1
-stock 1
-payment 1
-```
-
-Сервис `customers` вызывают три других: его недоступность затронет всех. Это кандидат на кэш данных у потребителей или на разделение на «чтение» и «изменение» (подробнее в модуле о данных).
+Недоступность `customers` затронет сразу трёх потребителей. Это кандидат на копию нужных данных у потребителей или на разделение «чтения» и «изменения» ([управление данными](../04-data-management/overview.ru.md)).
 
 </details>
+
 
 ## 3. 🔴 Классифицировать связанность
 

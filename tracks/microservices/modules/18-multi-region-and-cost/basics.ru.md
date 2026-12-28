@@ -7,9 +7,9 @@ doc: basics
 slug: 18-multi-region-and-cost
 part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Несколько регионов и стоимость: базовая теория
@@ -35,29 +35,20 @@ updated: 2026-12-23
 
 **Регион** — отдельная географическая площадка облака с собственными дата-центрами. Скорость света ограничивает задержку: между континентами она измеряется сотнями миллисекунд.
 
-```python
-# Multi-region latency and failover: nearest region wins; when it fails, users pay a latency penalty.
-RTT_MS = {("eu", "eu"): 10, ("eu", "us"): 110, ("eu", "asia"): 220, ("us", "us"): 10, ("us", "eu"): 110, ("us", "asia"): 180,
-          ("asia", "asia"): 10, ("asia", "eu"): 220, ("asia", "us"): 180}
-
-def serve(user_region, regions_up):
-    best = min(regions_up, key=lambda r: RTT_MS[(user_region, r)])
-    return best, RTT_MS[(user_region, best)]
-
-print("all regions up, asia user:", serve("asia", ["eu", "us", "asia"]))
-print("asia down, asia user      :", serve("asia", ["eu", "us"]))
-print("only eu left, us user     :", serve("us", ["eu"]))
-print("single region (eu), asia  :", serve("asia", ["eu"]))
+```mermaid
+flowchart LR
+    A[пользователь в Азии] -->|10 мс| RA[регион asia]
+    A -.->|180 мс| RU[регион us]
+    A -.->|220 мс| RE[регион eu]
 ```
 
-Вывод:
+| Ситуация | Кто обслуживает | Задержка сети (туда и обратно) |
+|---|---|---|
+| все регионы работают, пользователь из Азии | `asia` | 10 мс |
+| `asia` отказал, пользователь из Азии | `us` | 180 мс |
+| остался только `eu`, пользователь из США | `eu` | 110 мс |
+| единственный регион `eu`, пользователь из Азии | `eu` | 220 мс |
 
-```text
-all regions up, asia user: ('asia', 10)
-asia down, asia user      : ('us', 180)
-only eu left, us user     : ('eu', 110)
-single region (eu), asia  : ('eu', 220)
-```
 
 ### Разбор
 
@@ -66,6 +57,7 @@ single region (eu), asia  : ('eu', 220)
 - Если остался только `eu`, американский пользователь получает 110 мс.
 - Единственный регион `eu` даёт азиатскому пользователю 220 мс всегда, а его отказ остановил бы сервис.
 - Значения задержек условные; реальные зависят от расстояния и сети.
+
 
 ## Модели размещения
 
@@ -79,30 +71,37 @@ single region (eu), asia  : ('eu', 220)
 
 Чтобы регион мог принять трафик, в нём должны быть данные. Их реплицируют из региона в регион.
 
-```python
-# Cross-region replication: asynchronous replication is fast but can lose the last writes on failover.
-def failover(writes_per_sec, replication_lag_s):
-    lost = writes_per_sec * replication_lag_s       # writes not yet replicated when the primary dies
-    return lost
-
-for lag in (0.05, 1, 5):
-    print(f"lag {lag:4}s at 200 writes/s -> up to {failover(200, lag):6.0f} writes lost on failover (RPO)")
-print("synchronous replication: 0 lost, but every write waits for the remote region (+110 ms RTT)")
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant P as Основной регион
+    participant R as Второй регион
+    Note over C,R: асинхронная репликация
+    C->>P: записать
+    P-->>C: подтверждено
+    P-)R: копия, позже
+    Note over P: регион отказал, копия не дошла - запись потеряна
+    Note over C,R: синхронная репликация
+    C->>P: записать
+    P->>R: копия
+    R-->>P: записано
+    P-->>C: подтверждено (+110 мс)
 ```
 
-Вывод:
+При 200 записях в секунду асинхронная репликация теряет при отказе не больше стольких записей:
 
-```text
-lag 0.05s at 200 writes/s -> up to     10 writes lost on failover (RPO)
-lag    1s at 200 writes/s -> up to    200 writes lost on failover (RPO)
-lag    5s at 200 writes/s -> up to   1000 writes lost on failover (RPO)
-synchronous replication: 0 lost, but every write waits for the remote region (+110 ms RTT)
-```
+| Отставание копии | Записей под угрозой |
+|---|---|
+| 0,05 с | до 10 |
+| 1 с | до 200 |
+| 5 с | до 1000 |
+| синхронная репликация | 0, но каждая запись ждёт удалённый регион |
+
 
 ### Разбор
 
 - **Асинхронная репликация**: запись подтверждается сразу, копия отстаёт на `lag`. Если основной регион отказал, последние записи в пределах отставания теряются. При 200 записях в секунду и отставании 1 с теряется до 200 записей, при 5 с — до 1000. Допустимая потеря по времени называется **RPO** (recovery point objective).
-- **Синхронная репликация**: запись подтверждается после записи в удалённый регион. Потерь нет, но каждая запись ждёт удалённый регион (+110 мс в модели).
+- **Синхронная репликация**: запись подтверждается после записи в удалённый регион. Потерь нет, но каждая запись ждёт удалённый регион (+110 мс в примере).
 - Выбор зависит от данных: платёжные записи обычно требуют нулевой потери, ленты и кэши допускают отставание ([04 · Данные в микросервисах](../04-data-management/overview.ru.md)).
 - **RTO** (recovery time objective) — допустимое время восстановления после отказа.
 
@@ -110,37 +109,29 @@ synchronous replication: 0 lost, but every write waits for the remote region (+1
 
 Несколько регионов стоят дороже: больше вычислительных ресурсов, трафик между регионами, резерв.
 
-```python
-# Cost model: replicas, cross-region traffic and idle standby capacity add up.
-NODE_COST = 100        # assumed monthly cost of one node
-TRAFFIC_GB_COST = 0.02 # assumed cost of 1 GB of cross-region traffic
+Условный расчёт: узел стоит 100 в месяц, межрегиональный трафик — 0,02 за ГБ, в каждом регионе 10 узлов, реплицируется 5000 ГБ в каждый дополнительный регион.
 
-def monthly(regions, nodes_per_region, replicated_gb, active_active=True):
-    nodes = regions * nodes_per_region
-    idle_share = 0 if active_active else (regions - 1) / regions
-    compute = nodes * NODE_COST
-    traffic = replicated_gb * (regions - 1) * TRAFFIC_GB_COST
-    return compute, traffic, compute * idle_share
-
-for label, regions, active in (("single region", 1, True), ("active-passive x2", 2, False), ("active-active x3", 3, True)):
-    compute, traffic, idle = monthly(regions, 10, 5000, active)
-    print(f"{label:18} compute={compute:5.0f} traffic={traffic:5.0f} total={compute + traffic:5.0f} idle={idle:5.0f}")
+```mermaid
+flowchart LR
+    T[стоимость] --> C[узлы во всех регионах]
+    T --> R[трафик репликации]
+    C --> I[в том числе простаивающий резерв]
 ```
 
-Вывод:
+| Конфигурация | Вычисления | Трафик | Итого | Из них простаивает |
+|---|---|---|---|---|
+| один регион | 1000 | 0 | 1000 | 0 |
+| active-passive, 2 региона | 2000 | 100 | 2100 | 1000 |
+| active-active, 3 региона | 3000 | 200 | 3200 | 0 |
 
-```text
-single region      compute= 1000 traffic=    0 total= 1000 idle=    0
-active-passive x2  compute= 2000 traffic=  100 total= 2100 idle= 1000
-active-active x3   compute= 3000 traffic=  200 total= 3200 idle=    0
-```
 
 ### Разбор
 
-- Значения условные (100 за узел, 0,02 за ГБ), но структура верна.
-- Два региона active-passive стоят вдвое больше по вычислениям, и половина мощности простаивает как резерв (`idle=1000`).
+- Значения условные, но структура верна.
+- Два региона active-passive стоят вдвое больше по вычислениям, и половина мощности простаивает как резерв.
 - Три региона active-active стоят втрое больше, зато нагрузка используется везде, а простоя резерва нет. Платой становятся трафик репликации и сложность согласованности.
 - Основной вывод: многорегиональность оправдана требованиями доступности и задержки, а не «на всякий случай».
+
 
 ## Данные и закон
 
@@ -218,17 +209,18 @@ active-active x3   compute= 3000 traffic=  200 total= 3200 idle=    0
 
 ## Попробуйте сами
 
-1. В модели задержки отключите регион `asia`, но пусть пользователь живёт в `us`. Что получится?
-2. В модели репликации поставьте отставание 0,5 с. Сколько записей может потеряться?
-3. В модели стоимости поставьте 5 узлов на регион. Сколько стоит конфигурация active-passive?
+1. В примере с задержкой отказал регион `asia`, а пользователь живёт в США. Какую задержку он получит?
+2. Отставание копии — 0,5 с, записей 200 в секунду. Сколько их может потеряться?
+3. В расчёте стоимости в каждом регионе 5 узлов вместо 10, объём репликации тот же. Сколько стоит конфигурация active-passive?
 
 <details><summary>Ответы</summary>
 
-1. `('us', 10)`: пользователя обслуживает его собственный регион, отказ `asia` его не касается.
+1. 10 мс: пользователя обслуживает его собственный регион, отказ `asia` его не касается.
 2. До 100 записей (200 × 0,5).
 3. Вычисления 1000 и трафик 100, итого 1100: две площадки по 5 узлов по 100 и репликация 5000 ГБ по 0,02.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

@@ -8,9 +8,9 @@ slug: 17-antipatterns
 part: 3
 levels: [1, 2, 3, 4]
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Microservices anti-patterns
@@ -33,37 +33,25 @@ Most microservices failures repeat: a distributed monolith, "nano" services, cha
 
 ## Minimal example
 
-```python
-# Distributed monolith detector: a dependency cycle or a shared database means services deploy together.
-deps = {"orders": {"payment", "stock"}, "payment": {"customers"}, "customers": {"orders"}, "stock": set()}
-shared_db = {"orders": "db1", "payment": "db1", "stock": "db2", "customers": "db3"}
+A diagram of dependencies and databases showing two signs of a distributed monolith.
 
-def cycles(deps):
-    found = set()
-    def dfs(node, path):
-        for nxt in deps.get(node, ()):
-            if nxt in path:
-                cyc = path[path.index(nxt):] + [nxt]
-                found.add(tuple(cyc))
-            else:
-                dfs(nxt, path + [nxt])
-    for n in deps:
-        dfs(n, [n])
-    return {tuple(sorted(set(c))) for c in found}
-
-print("cycles:", [" ".join(c) for c in cycles(deps)])
-by_db = {}
-for svc, db in shared_db.items():
-    by_db.setdefault(db, []).append(svc)
-print("shared databases:", {db: s for db, s in by_db.items() if len(s) > 1})
+```mermaid
+flowchart LR
+    O[orders] --> P[payment]
+    O --> S[stock]
+    P --> C[customers]
+    C --> O
+    O --- DB1[(db1)]
+    P --- DB1
+    S --- DB2[(db2)]
+    C --- DB3[(db3)]
 ```
 
-Output:
+| Sign in the diagram | Where | What it threatens |
+|---|---|---|
+| dependency cycle | `orders → payment → customers → orders` | none of the three can be released alone |
+| shared database | `db1` for `orders` and `payment` | a schema change needs a coordinated release |
 
-```text
-cycles: ['customers orders payment']
-shared databases: {'db1': ['orders', 'payment']}
-```
 
 ## When to use and when not
 
@@ -76,7 +64,7 @@ shared databases: {'db1': ['orders', 'payment']}
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | a distributed monolith, chattiness, the cost of splitting on models |
+| [1. Basics](basics.en.md) | a distributed monolith, chattiness, the cost of splitting in calculations |
 | [2. Advanced](advanced.en.md) | a catalogue of anti-patterns, signs, treatment |
 | [3. Expert](expert.en.md) | diagnosis, metrics, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

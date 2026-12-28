@@ -7,9 +7,9 @@ doc: basics
 slug: 08-event-driven
 part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Event-driven architecture: basics
@@ -39,145 +39,79 @@ An analogy: a bank statement. A statement does not store "balance 70" but lists 
 
 ## Event sourcing
 
-In the usual model the current state is stored and overwritten. **Event sourcing** stores not the state but an event log; the state is obtained by a **fold**: events are applied in order to an empty state.
+The usual model stores the current state and overwrites it. **Event sourcing** stores not the state but a log of events; the state is obtained by a **fold**: events are applied in order to an empty state.
 
 ```mermaid
 flowchart LR
-    E1[OrderPlaced] --> E2[ItemAdded] --> E3[OrderPaid]
-    E1 & E2 & E3 --> S[Current state]
+    E1[1. OrderPlaced: book ×1] --> E2[2. ItemAdded: pen ×2] --> E3[3. OrderPaid]
 ```
 
-```python
-# Event sourcing: state is a fold over an append-only event log.
-events = []
+| Events applied | Status | Items |
+|---|---|---|
+| 0 | no order | — |
+| 1 | `placed` | book ×1 |
+| 2 | `placed` | book ×1, pen ×2 |
+| 3 | `paid` | book ×1, pen ×2 |
 
-def append(kind, **data):
-    events.append({"seq": len(events) + 1, "kind": kind, **data})
-
-def apply(state, e):
-    if e["kind"] == "OrderPlaced":
-        return {"status": "placed", "items": dict(e["items"])}
-    if e["kind"] == "ItemAdded":
-        items = dict(state["items"])
-        items[e["sku"]] = items.get(e["sku"], 0) + e["qty"]
-        return {**state, "items": items}
-    if e["kind"] == "OrderPaid":
-        return {**state, "status": "paid"}
-    return state
-
-def replay(upto=None):
-    state = {}
-    for e in events[:upto]:
-        state = apply(state, e)
-    return state
-
-append("OrderPlaced", items={"book": 1})
-append("ItemAdded", sku="pen", qty=2)
-append("OrderPaid")
-print("now      :", replay())
-print("after 2  :", replay(2))
-print("log size :", len(events))
-```
-
-Output:
-
-```text
-now      : {'status': 'paid', 'items': {'book': 1, 'pen': 2}}
-after 2  : {'status': 'placed', 'items': {'book': 1, 'pen': 2}}
-log size : 3
-```
 
 ### Walkthrough
 
-- `now` is the state after all three events: the order is paid and holds a book and two pens.
-- `after 2` is the state after two events: the status is still `placed`. Time travel comes for free: just apply not all of the events.
-- The log is only appended to (`append`), events do not change. Fixing a mistake is a new event, not an edit of the old one.
-- The `apply` function is pure: from a state and an event it produces a new state. Hence the fold is deterministic.
+- The last table row is the state after all three events: the order is paid and holds a book and two pens.
+- The row with two events is the state at that moment: the status is still `placed`. Time travel comes for free: just apply fewer events.
+- The log is append-only, events never change. A mistake is fixed by a new event, not by editing an old one.
+- The fold function is pure: a state and an event give a new state. So the result is deterministic.
 
-What this gives: a full audit (who changed what), the ability to debug (replay), building any new views from past events. The price: the log grows, and "current state" queries need a fold or a projection.
+What this gives: a full audit (who changed what), debugging by replay, and any new view built from past events. The price: the log grows, and "current state" queries need a fold or a projection.
+
 
 ## CQRS and projections
 
 Reading the log for every query is inconvenient. **CQRS** (command query responsibility segregation) separates the **write model**, which accepts commands and appends events, from the **read model**, optimised for queries. The read model is built by a **projection**: a process that reads events and updates a convenient table.
 
-```python
-# CQRS: a write model appends events, a read model is a projection built from them.
-log = []
-read_model = {}      # customer -> total spent (denormalised for queries)
-checkpoint = 0       # how many events the projection has consumed
-
-def command_pay(order_id, customer, amount):
-    log.append({"kind": "OrderPaid", "order": order_id, "customer": customer, "amount": amount})
-
-def project():
-    global checkpoint
-    while checkpoint < len(log):
-        e = log[checkpoint]
-        if e["kind"] == "OrderPaid":
-            read_model[e["customer"]] = read_model.get(e["customer"], 0) + e["amount"]
-        checkpoint += 1
-
-command_pay(1, "ada", 30)
-command_pay(2, "ada", 20)
-command_pay(3, "bob", 10)
-print("before projection:", read_model)
-project()
-print("after projection :", read_model)
-
-# Rebuild from scratch: a projection is disposable.
-read_model.clear(); checkpoint = 0
-project()
-print("rebuilt          :", read_model)
+```mermaid
+flowchart LR
+    C[Command: pay] --> W[Write model] --> L[(Event log)]
+    L --> P[Projection<br/>keeps a checkpoint]
+    P --> R[(Totals by customer)]
+    Q[Query] --> R
 ```
 
-Output:
+Three `OrderPaid` events: order 1 (ada, 30), order 2 (ada, 20), order 3 (bob, 10).
 
-```text
-before projection: {}
-after projection : {'ada': 50, 'bob': 10}
-rebuilt          : {'ada': 50, 'bob': 10}
-```
+| Moment | checkpoint | Read model |
+|---|---|---|
+| commands done, the projection has not run yet | 0 | empty |
+| the projection has read the log | 3 | ada: 50, bob: 10 |
+| the model is deleted, checkpoint reset | 0 | empty |
+| the projection has read the log again | 3 | ada: 50, bob: 10 |
+
 
 ### Walkthrough
 
-- After the commands the log is full but the read model is empty (`before projection: {}`): the projection has not run yet. This is **eventual consistency**: reads lag behind writes.
-- After `project()` the model holds totals per customer (`ada: 50`, `bob: 10`).
-- The `checkpoint` position remembers how many events are already processed: the projection continues from where it stopped, not from the start.
-- A projection can be deleted and built again (`rebuilt` equals the original): it is derived from the log. So adding a new view for a new query is easy: run a projection over the old events.
+- After the commands the log is filled but the read model is empty: the projection has not run yet. That is **eventual consistency**: reads lag behind writes.
+- After the projection the model holds totals by customer (`ada: 50`, `bob: 10`).
+- The `checkpoint` position remembers how many events were processed: the projection resumes where it stopped, not from the start.
+- A projection can be deleted and rebuilt with the same result: it is derived from the log. So adding a new view for a new query is easy: run the projection over the old events.
+
 
 ## Events change: versions
 
-An event is stored for years while code changes. If `first` and `last` appeared instead of `name`, old events cannot be rewritten (the log is immutable). So an old event is converted to the current shape on read: **upcasting**.
+An event is stored for years while the code changes. If `name` was replaced by `first` and `last`, old events cannot be rewritten (the log is immutable). So an old event is converted to the current shape when read: **upcasting**.
 
-```python
-# Event schema evolution: an upcaster converts old events to the current shape on read.
-stored = [
-    {"v": 1, "kind": "CustomerRenamed", "name": "Ada Lovelace"},          # old: one field
-    {"v": 2, "kind": "CustomerRenamed", "first": "Ada", "last": "King"},  # new: two fields
-]
-
-def upcast(e):
-    if e["kind"] == "CustomerRenamed" and e["v"] == 1:
-        first, _, last = e["name"].partition(" ")
-        return {"v": 2, "kind": e["kind"], "first": first, "last": last}
-    return e
-
-for e in stored:
-    u = upcast(e)
-    print(f"v{e['v']} -> v{u['v']}: {u['first']} {u['last']}")
+```mermaid
+flowchart LR
+    S1["v1 in the log<br/>name: Ada Lovelace"] --> U{upcaster}
+    S2["v2 in the log<br/>first: Ada, last: King"] --> U
+    U --> A["v2 shape<br/>first: Ada, last: Lovelace"]
+    U --> B["v2 shape<br/>first: Ada, last: King"]
 ```
 
-Output:
-
-```text
-v1 -> v2: Ada Lovelace
-v2 -> v2: Ada King
-```
 
 ### Walkthrough
 
-- A version 1 event has one field `name`, version 2 has two fields.
-- `upcast` turns v1 into v2 on read (`v1 -> v2: Ada Lovelace`), while v2 events stay as they are (`v2 -> v2`). The rest of the code sees only the current shape.
+- A version 1 event has one field, `name`; a version 2 event has two.
+- The upcaster turns v1 into v2 on read, while v2 events stay as they are. The rest of the code sees only the current shape, and nothing changes in the log.
+
 
 ## A scenario: order history and reports
 
@@ -271,17 +205,18 @@ Event exchange between services is [03 · Service communication](../03-communica
 
 ## Try it yourself
 
-1. In the event sourcing model add an `ItemAdded` event for `book` with 3 more units. How many books are in the state?
-2. What happens to the CQRS projection if `project()` is called twice in a row?
-3. What happens if `upcast` does not handle version 1?
+1. Add one more `ItemAdded` after the third event in the event sourcing trace: 3 more of `book`. How many books are in the state?
+2. What happens to the CQRS projection if it runs twice in a row with no new events?
+3. What happens if the upcaster does not handle version 1?
 
 <details><summary>Answers</summary>
 
-1. Four: `1 + 3`. The fold adds the quantities of the same item.
+1. Four: `1 + 3`. The fold adds up quantities of the same item.
 2. Nothing new: `checkpoint` already equals the log length, so events are not processed again.
-3. Code that expects `first`/`last` fails on a v1 event (`KeyError`): the old event has only `name`.
+3. Code expecting `first` and `last` fails on a v1 event: the old event has only `name`.
 
 </details>
+
 
 ## Common beginner mistakes
 

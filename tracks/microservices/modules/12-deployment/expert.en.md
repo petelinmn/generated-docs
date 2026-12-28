@@ -7,9 +7,9 @@ doc: expert
 slug: 12-deployment
 part: 2
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Deploying microservices: expert

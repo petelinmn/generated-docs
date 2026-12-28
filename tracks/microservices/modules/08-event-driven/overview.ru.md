@@ -8,9 +8,9 @@ slug: 08-event-driven
 part: 2
 levels: [1, 2, 3, 4]
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Событийно-ориентированная архитектура
@@ -33,45 +33,20 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Event sourcing: state is a fold over an append-only event log.
-events = []
+Журнал заказа и состояние после каждого события.
 
-def append(kind, **data):
-    events.append({"seq": len(events) + 1, "kind": kind, **data})
-
-def apply(state, e):
-    if e["kind"] == "OrderPlaced":
-        return {"status": "placed", "items": dict(e["items"])}
-    if e["kind"] == "ItemAdded":
-        items = dict(state["items"])
-        items[e["sku"]] = items.get(e["sku"], 0) + e["qty"]
-        return {**state, "items": items}
-    if e["kind"] == "OrderPaid":
-        return {**state, "status": "paid"}
-    return state
-
-def replay(upto=None):
-    state = {}
-    for e in events[:upto]:
-        state = apply(state, e)
-    return state
-
-append("OrderPlaced", items={"book": 1})
-append("ItemAdded", sku="pen", qty=2)
-append("OrderPaid")
-print("now      :", replay())
-print("after 2  :", replay(2))
-print("log size :", len(events))
+```mermaid
+flowchart LR
+    E1[1. OrderPlaced: book ×1] --> E2[2. ItemAdded: pen ×2] --> E3[3. OrderPaid]
 ```
 
-Вывод:
+| Применено событий | Статус | Состав |
+|---|---|---|
+| 0 | заказа нет | — |
+| 1 | `placed` | book ×1 |
+| 2 | `placed` | book ×1, pen ×2 |
+| 3 | `paid` | book ×1, pen ×2 |
 
-```text
-now      : {'status': 'paid', 'items': {'book': 1, 'pen': 2}}
-after 2  : {'status': 'placed', 'items': {'book': 1, 'pen': 2}}
-log size : 3
-```
 
 ## Когда применять, а когда нет
 
@@ -84,7 +59,7 @@ log size : 3
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | событие и команда, event sourcing, CQRS-проекция на моделях |
+| [1. Базовая](basics.ru.md) | событие и команда, event sourcing, CQRS-проекция по шагам |
 | [2. Продвинутая](advanced.ru.md) | снимки, версии событий, идемпотентные проекции, типы событий |
 | [3. Экспертная](expert.ru.md) | подвохи, GDPR и удаление, перестройка, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

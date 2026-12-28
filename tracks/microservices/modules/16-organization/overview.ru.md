@@ -8,9 +8,9 @@ slug: 16-organization
 part: 3
 levels: [1, 2, 3, 4]
 tags: [conways-law, team-topologies, ownership, cognitive-load, platform-team, organization]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Организация и закон Конвея
@@ -29,38 +29,29 @@ updated: 2026-12-23
 - Команды по слоям (UI, логика, база) создают передачи работы между ними; команды по функциональности — нет.
 - Когнитивная нагрузка команды ограничивает число сервисов, которыми она владеет.
 - Платформенная команда даёт внутренние инструменты, а не принимает чужую работу.
-- Границы владения должны совпадать с ограниченными контекстами ([[02]]).
+- Границы владения должны совпадать с ограниченными контекстами ([02 · Декомпозиция](../02-decomposition/overview.ru.md)).
 
 ## Минимальный пример
 
-```python
-# Conway's law: the system copies the communication structure of the teams that build it.
-features = ["gift cards", "split payments", "stock alerts", "faster delivery"]
+Одни и те же функции при двух устройствах команд.
 
-# Every feature needs UI, business logic and data changes.
-layers = ("web", "backend", "db")
-
-def handoffs_layered():
-    # layered teams: each feature crosses every layer team
-    return {f: len(layers) for f in features}
-
-def handoffs_feature_teams():
-    # feature teams: one team owns UI, logic and data of its area
-    return {f: 1 for f in features}
-
-layered, owned = handoffs_layered(), handoffs_feature_teams()
-print("teams touched per feature, layered teams :", layered)
-print("teams touched per feature, feature teams :", owned)
-print("handoffs between teams for these 4 features:", sum(layered.values()) - len(features), "vs", sum(owned.values()) - len(features))
+```mermaid
+flowchart LR
+    subgraph Команды по слоям
+      F1[функция] --> W[web] --> B[backend] --> D[db]
+    end
+    subgraph Команда по функциональности
+      F2[функция] --> T[одна команда:<br/>экран, логика, данные]
+    end
 ```
 
-Вывод:
+Четыре функции: подарочные карты, раздельная оплата, оповещения о наличии, быстрая доставка; каждой нужны интерфейс, логика и данные.
 
-```text
-teams touched per feature, layered teams : {'gift cards': 3, 'split payments': 3, 'stock alerts': 3, 'faster delivery': 3}
-teams touched per feature, feature teams : {'gift cards': 1, 'split payments': 1, 'stock alerts': 1, 'faster delivery': 1}
-handoffs between teams for these 4 features: 8 vs 0
-```
+| Устройство команд | Команд на функцию | Передач между командами на четыре функции |
+|---|---|---|
+| по слоям | 3 | 8 |
+| по функциональности | 1 | 0 |
+
 
 ## Когда применять, а когда нет
 
@@ -73,7 +64,7 @@ handoffs between teams for these 4 features: 8 vs 0
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | закон Конвея, команды по функциональности, нагрузка на команду на моделях |
+| [1. Базовая](basics.ru.md) | закон Конвея, команды по функциональности, нагрузка на команду в расчётах |
 | [2. Продвинутая](advanced.ru.md) | Team Topologies, платформенная команда, владение и дежурства |
 | [3. Экспертная](expert.ru.md) | подвохи реорганизации, анти-шаблоны, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

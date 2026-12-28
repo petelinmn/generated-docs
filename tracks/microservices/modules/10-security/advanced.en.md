@@ -7,9 +7,9 @@ doc: advanced
 slug: 10-security
 part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Microservices security: advanced
@@ -56,61 +56,37 @@ A vault issues short-lived secrets (for example dynamic database credentials). T
 
 ## Token validation step by step
 
-Every service validates a token itself. The model signs tokens with a shared secret so that the standard library is enough.
+Each service checks the token itself. A signature alone is not enough; the order of checks is this.
 
-```python
-# What a service must check in a token (HS256 only to keep the model self-contained).
-import base64, hashlib, hmac, json
-
-KEY = b"demo-key"
-
-def encode(data):
-    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-def decode(text):
-    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
-
-def sign(claims, alg="HS256"):
-    body = encode(json.dumps({"alg": alg}).encode()) + "." + encode(json.dumps(claims).encode())
-    mac = hmac.new(KEY, body.encode(), hashlib.sha256).digest() if alg == "HS256" else b""
-    return body + "." + encode(mac)
-
-def validate(token, now):
-    header, payload, signature = token.split(".")
-    if json.loads(decode(header))["alg"] != "HS256":     # the service decides, not the token
-        return "bad algorithm"
-    expected = hmac.new(KEY, f"{header}.{payload}".encode(), hashlib.sha256).digest()
-    if not hmac.compare_digest(expected, decode(signature)):
-        return "bad signature"
-    claims = json.loads(decode(payload))
-    if claims["iss"] != "auth": return "wrong issuer"
-    if claims["aud"] != "orders": return "wrong audience"
-    if claims["exp"] <= now: return "expired"
-    return "ok"
-
-good = {"iss": "auth", "aud": "orders", "exp": 2000, "sub": "ann"}
-print("good token      :", validate(sign(good), now=1000))
-print("alg none        :", validate(sign(good, alg="none"), now=1000))
-print("for another API :", validate(sign({**good, "aud": "billing"}), now=1000))
-print("expired         :", validate(sign(good), now=3000))
-h, _, s = sign(good).split(".")
-forged = encode(json.dumps({**good, "sub": "root"}).encode())
-print("edited payload  :", validate(f"{h}.{forged}.{s}", now=1000))
+```mermaid
+flowchart TD
+    T[Token] --> A{algorithm the one<br/>the service expects?}
+    A -->|no| R1[reject: algorithm]
+    A -->|yes| S{signature valid?}
+    S -->|no| R2[reject: signature]
+    S -->|yes| I{issuer iss correct?}
+    I -->|no| R3[reject: issuer]
+    I -->|yes| U{audience aud is this service?}
+    U -->|no| R4[reject: audience]
+    U -->|yes| E{exp not passed?}
+    E -->|no| R5[reject: expired]
+    E -->|yes| OK[accept]
 ```
 
-Output:
+An example for the order service (expects issuer `auth` and audience `orders`):
 
-```text
-good token      : ok
-alg none        : bad algorithm
-for another API : wrong audience
-expired         : expired
-edited payload  : bad signature
-```
+| Token | Signature valid | Decision |
+|---|---|---|
+| issued for `orders`, not expired | yes | accept |
+| header says algorithm `none`, no signature | no | reject: algorithm |
+| issued for `billing` | yes | reject: audience |
+| expired | yes | reject: expired |
+| `sub` replaced with `root` | no | reject: signature |
 
-The refusals have different causes, and checking the signature alone would not catch all of them: the token "for another API" and the expired one are signed correctly. The service chooses the algorithm, not the token header, otherwise `none` switches validation off. `compare_digest` compares signatures in constant time.
+The reasons differ, and checking the signature alone would not catch all of them: the token "for another API" and the expired one are signed correctly. The service sets the algorithm, not the token header, otherwise `none` switches the check off. Signatures are compared in constant time.
 
-In a real system the signature is asymmetric (RS256, ES256): services get only public keys and cannot issue tokens, and keys are picked by the `kid` identifier from the issuer's set. Validation is not written by hand — a maintained library is used; the model shows what exactly it must be told to check.
+In a real system the signature is asymmetric (RS256, ES256): services get only public keys and cannot issue tokens, and keys are picked by the `kid` identifier from the issuer's set. Validation is not written by hand — use a maintained library and tell it explicitly what to check.
+
 
 ## When to use
 

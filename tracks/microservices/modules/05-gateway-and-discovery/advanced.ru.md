@@ -7,9 +7,9 @@ doc: advanced
 slug: 05-gateway-and-discovery
 part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Шлюз и обнаружение сервисов: продвинутая теория
@@ -51,41 +51,31 @@ updated: 2026-12-25
 
 Шлюз управляет **северным** трафиком (клиент → система), сервис-меш — **восточным** (сервис → сервис). Они дополняют друг друга и не заменяют: шлюз занимается внешними клиентами и их политиками, меш — шифрованием, повторами и метриками между сервисами.
 
-## Устаревший список адресов на модели
+## Устаревший список адресов: пример
 
-Клиент, балансирующий сам, держит копию списка экземпляров, и какое-то время после остановки экземпляра она неверна.
+Клиент, балансирующий сам, держит копию списка экземпляров, и какое-то время после остановки экземпляра она неверна. В списке три адреса, экземпляр `b` уже остановлен:
 
-```python
-# A cached list of instances goes stale: a retry on another instance hides it.
-alive = {"a", "b", "c"}
-cache = sorted(alive)
-alive.remove("b")                     # "b" stopped, the client does not know yet
-
-def call(n, retry):
-    first = cache[n % len(cache)]
-    if first in alive:
-        return True
-    return retry and cache[(n + 1) % len(cache)] in alive
-
-for retry in (False, True):
-    failed = sum(not call(n, retry) for n in range(300))
-    print(f"stale list, retry={retry}: {failed} of 300 failed")
-
-cache = sorted(alive)                 # the list is refreshed
-print("after refresh:", sum(not call(n, False) for n in range(300)), "of 300 failed")
+```mermaid
+sequenceDiagram
+    participant C as Клиент (кэш: a, b, c)
+    participant B as b (остановлен)
+    participant N as c
+    C->>B: запрос
+    B--xC: соединение отклонено
+    C->>N: повтор на следующий адрес
+    N-->>C: ответ
 ```
 
-Вывод:
-
-```text
-stale list, retry=False: 100 of 300 failed
-stale list, retry=True: 0 of 300 failed
-after refresh: 0 of 300 failed
-```
+| Состояние клиента | Неудачных из 300 запросов |
+|---|---|
+| список устарел, повторов нет | 100 |
+| список устарел, один повтор | 0 |
+| список обновлён | 0 |
 
 Без повтора теряется каждый третий запрос — доля остановленного экземпляра. Один повтор на следующий адрес скрывает отказ полностью, пока второй адрес жив. Обновление списка убирает и лишние попытки.
 
 Отсюда порядок остановки экземпляра: сначала сообщить реестру и перестать проходить проверку готовности, подождать дольше, чем живёт кэш клиентов, и только потом закрываться. Повтор безопасен, только если запрос не дошёл до сервиса или операция идемпотентна: отказ в соединении это гарантирует, таймаут ответа — нет.
+
 
 ## Когда использовать
 

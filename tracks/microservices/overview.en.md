@@ -6,10 +6,10 @@ kind: track
 doc: overview
 slug: microservices
 tags: [microservices, architecture, patterns, distributed-systems, saga, api-gateway]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 default_level: 4
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Microservices architecture
@@ -24,16 +24,15 @@ Microservices are a way to build a system from small services, each responsible 
 
 ## How to read the track
 
-Read the modules in order: part one explains why and how to cut a system and how services talk; part two covers the patterns microservices cannot live without in production; part three covers migration, organization and dangerous spots. The **running example** is an online shop: orders, stock, payment, shipping. The same shop first lives as a monolith, then is cut into services, and every pattern solves a concrete problem of this system. The examples in the texts are Python models in a single process: the network, failures and delays are simulated, so everything runs without infrastructure.
+Read the modules in order: part one explains why and how to cut a system and how services talk; part two covers the patterns microservices cannot live without in production; part three covers migration, organization and dangerous spots. The **running example** is an online shop: orders, stock, payment, shipping. The same shop first lives as a monolith, then is cut into services, and every pattern solves a concrete problem of this system. The track is theoretical: instead of code there are diagrams, tables and step-by-step traces, so there is nothing to install or run.
 
 ## Environment
 
 | What | Tool |
 |---|---|
-| Example language | Python 3.13: models of services and the network in one process, `sqlite3` from the standard library |
+| Examples | diagrams, tables and step-by-step traces |
 | Real systems | [Docker](../docker/overview.en.md) and [Kubernetes](../kubernetes/overview.en.md), linked from the deployment modules |
-| Module code | levels 1–4 without `code/`; examples inside the documents |
-| Run an example | save the block to a file and run `py -3 file.py` (Windows) or `python3 file.py` |
+| Module code | no source code and no `code/` folder |
 
 ## Roadmap
 

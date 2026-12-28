@@ -8,9 +8,9 @@ slug: 02-decomposition
 part: 1
 levels: [1, 2, 3, 4]
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Декомпозиция
@@ -33,38 +33,17 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-from itertools import combinations
-from collections import Counter
+Двенадцать изменений за квартал; для каждой пары сервисов считается, как часто они менялись вместе:
 
-# Which services were changed by each pull request in the last quarter?
-CHANGES = [
-    {"orders", "payment"}, {"orders", "payment"}, {"orders", "payment", "stock"},
-    {"catalog"}, {"catalog"}, {"catalog", "search"}, {"orders", "payment"},
-    {"shipping"}, {"shipping"}, {"stock"}, {"orders", "payment"}, {"catalog"},
-]
+| Пара | Изменений вместе | Доля изменений меньшего из двух |
+|---|---|---|
+| orders + payment | 5 | 100 % |
+| orders + stock | 1 | 50 % |
+| payment + stock | 1 | 50 % |
+| catalog + search | 1 | 100 % |
 
-together = Counter()
-alone = Counter()
-for change in CHANGES:
-    for s in change:
-        alone[s] += 1
-    for pair in combinations(sorted(change), 2):
-        together[pair] += 1
+`orders` и `payment` меняются только вместе: граница между ними под вопросом. Последняя строка построена на одном изменении и ничего не доказывает.
 
-for (a, b), n in together.most_common():
-    share = n / min(alone[a], alone[b])
-    print(f"{a}+{b}: changed together {n} times, {share:.0%} of the changes of the smaller one")
-```
-
-Вывод:
-
-```text
-orders+payment: changed together 5 times, 100% of the changes of the smaller one
-orders+stock: changed together 1 times, 50% of the changes of the smaller one
-payment+stock: changed together 1 times, 50% of the changes of the smaller one
-catalog+search: changed together 1 times, 100% of the changes of the smaller one
-```
 
 ## Когда применять, а когда нет
 
@@ -76,7 +55,7 @@ catalog+search: changed together 1 times, 100% of the changes of the smaller one
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | анализ границ на модели, ограниченные контексты, change coupling |
+| [1. Базовая](basics.ru.md) | анализ границ по операциям, ограниченные контексты, change coupling |
 | [2. Продвинутая](advanced.ru.md) | стратегический DDD, карта контекстов, поддомены, паттерны отношений между контекстами |
 | [3. Экспертная](expert.ru.md) | критерии размера, обратимость решений, подвохи, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

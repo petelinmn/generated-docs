@@ -7,9 +7,9 @@ doc: exercises
 slug: 15-versioning-and-evolution
 part: 3
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Versioning and contract evolution
@@ -20,67 +20,68 @@ updated: 2026-12-23
 
 ## 1. 🟢 Tolerant reading
 
-**Task:** Write a function that returns `name` from JSON and ignores other fields; for a missing field return `None`.
+**Task:** The consumer needs only `name`. State the reading rules for two responses: `id: 1, name: "Ada", vip: true` and `id: 1, full_name: "Ada"`. What if the field is missing?
 
-**Expected result:**
-
-Ada None
+**Expected result:** `Ada` is read from the first response, the second has no value.
 
 <details><summary>Hint</summary>
 
-Use `dict.get`.
+Read only your own field and decide explicitly what its absence means.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-import json
-
-def read_name(payload):
-    return json.loads(payload).get("name")
-
-print(read_name('{"id": 1, "name": "Ada", "vip": true}'), read_name('{"id": 1, "full_name": "Ada"}'))
+```mermaid
+flowchart TD
+    R[provider response] --> A{field name present?}
+    A -->|yes| V[take the value, ignore other fields]
+    A -->|no| M[no value: the consumer decides]
 ```
 
-```text
-Ada None
-```
+| Response | Result |
+|---|---|
+| `id, name, vip` | `Ada`; `vip` ignored |
+| `id, full_name` | no value |
 
-The extra field `vip` is ignored. A missing field gives `None`: the consumer decides how to proceed.
+The consumer handles the absence deliberately: a default where it makes sense, otherwise an explicit error and a metric. A silently substituted empty string would hide the rename.
 
 </details>
+
 
 ## 2. 🟡 The removal decision
 
-**Task:** Given a dict of field usage by client `{"web": 0, "mobile": 4, "partner": 0}`, write a function returning the list of clients to warn before removal.
+**Task:** Usage of a deprecated field by client over a week: `web` 0 calls, `mobile` 4, `partner` 0. Whom do you warn before removal and when may the field be removed? Is one week of observation enough?
 
-**Expected result:**
-
-['mobile']
+**Expected result:** warn `mobile`; remove after everyone has had zero for an agreed period.
 
 <details><summary>Hint</summary>
 
-Select clients with non-zero usage.
+Think about clients that call rarely.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-def to_notify(usage):
-    return [client for client, calls in usage.items() if calls > 0]
-
-print(to_notify({"web": 0, "mobile": 4, "partner": 0}))
+```mermaid
+flowchart TD
+    A{any clients still calling?} -->|yes| N[warn them, set a date]
+    N --> A
+    A -->|no| B{observation period passed?}
+    B -->|no| W[wait]
+    B -->|yes| D[remove the field]
 ```
 
-```text
-['mobile']
-```
+| Client | Calls | Action |
+|---|---|---|
+| `web` | 0 | nothing |
+| `mobile` | 4 | warn and help to migrate |
+| `partner` | 0 | check for rare jobs |
 
-Removal is possible when the list is empty.
+One week may not be enough: monthly reports and yearly exports call rarely. The observation period is no shorter than the longest such cycle.
 
 </details>
+
 
 ## 3. 🔴 A change of units
 

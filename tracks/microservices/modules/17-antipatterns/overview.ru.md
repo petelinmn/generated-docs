@@ -8,9 +8,9 @@ slug: 17-antipatterns
 part: 3
 levels: [1, 2, 3, 4]
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Антипаттерны микросервисов
@@ -33,37 +33,25 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Distributed monolith detector: a dependency cycle or a shared database means services deploy together.
-deps = {"orders": {"payment", "stock"}, "payment": {"customers"}, "customers": {"orders"}, "stock": set()}
-shared_db = {"orders": "db1", "payment": "db1", "stock": "db2", "customers": "db3"}
+Схема зависимостей и баз, на которой видны два признака распределённого монолита.
 
-def cycles(deps):
-    found = set()
-    def dfs(node, path):
-        for nxt in deps.get(node, ()):
-            if nxt in path:
-                cyc = path[path.index(nxt):] + [nxt]
-                found.add(tuple(cyc))
-            else:
-                dfs(nxt, path + [nxt])
-    for n in deps:
-        dfs(n, [n])
-    return {tuple(sorted(set(c))) for c in found}
-
-print("cycles:", [" ".join(c) for c in cycles(deps)])
-by_db = {}
-for svc, db in shared_db.items():
-    by_db.setdefault(db, []).append(svc)
-print("shared databases:", {db: s for db, s in by_db.items() if len(s) > 1})
+```mermaid
+flowchart LR
+    O[orders] --> P[payment]
+    O --> S[stock]
+    P --> C[customers]
+    C --> O
+    O --- DB1[(db1)]
+    P --- DB1
+    S --- DB2[(db2)]
+    C --- DB3[(db3)]
 ```
 
-Вывод:
+| Признак на схеме | Где | Чем грозит |
+|---|---|---|
+| цикл зависимостей | `orders → payment → customers → orders` | ни один из трёх нельзя выпустить отдельно |
+| общая база | `db1` у `orders` и `payment` | изменение схемы требует согласованного выпуска |
 
-```text
-cycles: ['customers orders payment']
-shared databases: {'db1': ['orders', 'payment']}
-```
 
 ## Когда применять, а когда нет
 
@@ -76,7 +64,7 @@ shared databases: {'db1': ['orders', 'payment']}
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | распределённый монолит, болтливость, стоимость дробления на моделях |
+| [1. Базовая](basics.ru.md) | распределённый монолит, болтливость, стоимость дробления в расчётах |
 | [2. Продвинутая](advanced.ru.md) | каталог антипаттернов, признаки, лечение |
 | [3. Экспертная](expert.ru.md) | диагностика, метрики, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

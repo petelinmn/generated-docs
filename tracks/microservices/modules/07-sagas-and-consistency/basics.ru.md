@@ -7,9 +7,9 @@ doc: basics
 slug: 07-sagas-and-consistency
 part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Саги и согласованность: базовая теория
@@ -24,7 +24,7 @@ updated: 2026-12-23
 
 Из прошлых модулей нужны база на сервис ([04 · Данные в микросервисах](../04-data-management/overview.ru.md)), асинхронные сообщения и идемпотентность ([03 · Взаимодействие сервисов](../03-communication/overview.ru.md)) и устойчивость вызовов ([06 · Устойчивость](../06-resilience/overview.ru.md)). К концу модуля читатель умеет:
 
-- описать сагу, шаги и компенсации и выполнить её на модели;
+- описать сагу, шаги и компенсации и проследить её по шагам;
 - объяснить, чем хореография отличается от оркестрации;
 - использовать transactional outbox, чтобы не терять события, и понимать, почему нужны идемпотентные потребители.
 
@@ -45,62 +45,25 @@ flowchart LR
     CB --> CA[освободить резерв]
 ```
 
-```python
-class SagaFailed(Exception): pass
+Трасса заказа, в котором карта отклонена (остаток до саги — 5):
 
-def run_saga(steps, log):
-    """steps: list of (name, action, compensation). On failure undo completed steps in reverse order."""
-    done = []
-    for name, action, compensate in steps:
-        try:
-            action()
-            log.append(f"do   {name}")
-            done.append((name, compensate))
-        except Exception as e:
-            log.append(f"FAIL {name}: {e}")
-            for done_name, comp in reversed(done):
-                comp()
-                log.append(f"undo {done_name}")
-            raise SagaFailed(name) from e
-    return "completed"
+| № | Действие | Остаток | Заказ |
+|---|---|---|---|
+| 1 | резерв склада | 4 | нет |
+| 2 | создать заказ | 4 | создан |
+| 3 | списать оплату: карта отклонена | 4 | создан |
+| 4 | компенсация: отменить заказ | 4 | отменён |
+| 5 | компенсация: освободить резерв | 5 | отменён |
 
-state = {"stock": 5, "order": None, "paid": False}
-def reserve():   state["stock"] -= 1
-def release():   state["stock"] += 1
-def create():    state["order"] = "created"
-def cancel():    state["order"] = "cancelled"
-def charge():    raise RuntimeError("card declined")
-def refund():    state["paid"] = False
-
-steps = [("reserve stock", reserve, release), ("create order", create, cancel), ("charge card", charge, refund)]
-log = []
-try:
-    run_saga(steps, log)
-except SagaFailed as e:
-    print("saga failed at:", e)
-print("\n".join(log))
-print("final state:", state)
-```
-
-Вывод:
-
-```text
-saga failed at: charge card
-do   reserve stock
-do   create order
-FAIL charge card: card declined
-undo create order
-undo reserve stock
-final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
-```
 
 ### Разбор
 
-- Выполнены два шага (`do reserve stock`, `do create order`), третий упал (`FAIL charge card: card declined`).
-- Затем компенсации в обратном порядке: сначала `undo create order`, потом `undo reserve stock`. Порядок обратный, потому что шаги могли зависеть друг от друга.
-- Итоговое состояние: остаток 5 (резерв возвращён), заказ `cancelled`. Заказ не исчез: компенсация — **новое бизнес-действие** (отмена), а не откат. Пока сага шла, в системе были видимые промежуточные состояния (резерв без оплаты).
+- Выполнены два шага, третий упал.
+- Компенсации идут в обратном порядке: сначала отмена заказа, потом освобождение резерва. Порядок обратный, потому что шаги могли зависеть друг от друга.
+- Остаток вернулся к 5, но заказ не исчез, а стал отменённым: компенсация — **новое бизнес-действие**, а не откат. Пока сага шла, в системе были видимые промежуточные состояния (резерв без оплаты).
 - Отличие от транзакции базы: у транзакции нет «видимого» промежутка, у саги есть. Поэтому в бизнесе нужны статусы вроде «ожидает оплаты» и защита от параллельных операций над той же сущностью.
 - Компенсация сама может не удаться, поэтому она должна быть идемпотентной и повторяться до успеха.
+
 
 ## Хореография и оркестрация
 
@@ -108,59 +71,45 @@ final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
 
 **Хореография** (choreography): центра нет, каждый сервис слушает события и публикует свои.
 
-```python
-# Choreography: no coordinator, services react to each other's events.
-from collections import defaultdict
-
-CARD_OK = True
-handlers = defaultdict(list)
-log = []
-def on(event):
-    def deco(fn): handlers[event].append(fn); return fn
-    return deco
-def publish(event, **data):
-    log.append(event)
-    for h in handlers[event]: h(**data)
-
-@on("OrderPlaced")
-def stock_reserve(order_id):
-    publish("StockReserved", order_id=order_id)
-
-@on("StockReserved")
-def billing_charge(order_id):
-    publish("PaymentTaken" if CARD_OK else "PaymentFailed", order_id=order_id)
-
-@on("PaymentFailed")
-def stock_release(order_id):
-    publish("StockReleased", order_id=order_id)
-
-@on("PaymentTaken")
-def shipping_start(order_id):
-    publish("ShipmentCreated", order_id=order_id)
-
-publish("OrderPlaced", order_id=1)
-print("happy path:", " -> ".join(log)); log.clear()
-
-CARD_OK = False                      # the card is declined
-publish("OrderPlaced", order_id=2)
-print("card declined:", " -> ".join(log))
+```mermaid
+flowchart LR
+    O[OrderPlaced] -->|склад| S[StockReserved]
+    S -->|биллинг: карта принята| P[PaymentTaken]
+    P -->|доставка| SH[ShipmentCreated]
+    S -->|биллинг: карта отклонена| F[PaymentFailed]
+    F -->|склад| R[StockReleased]
 ```
 
-Вывод:
+| Заказ | Цепочка событий |
+|---|---|
+| успешный | `OrderPlaced → StockReserved → PaymentTaken → ShipmentCreated` |
+| карта отклонена | `OrderPlaced → StockReserved → PaymentFailed → StockReleased` |
 
-```text
-happy path: OrderPlaced -> StockReserved -> PaymentTaken -> ShipmentCreated
-card declined: OrderPlaced -> StockReserved -> PaymentFailed -> StockReleased
-```
 
 ### Разбор
 
-- Счастливый путь: `OrderPlaced → StockReserved → PaymentTaken → ShipmentCreated`. Никто не вызывал другого напрямую: каждый сервис реагировал на событие.
-- Отказ оплаты: `PaymentFailed → StockReleased`. Компенсация (освободить резерв) запускается событием, а не координатором.
+- Никто не вызывал другого напрямую: каждый сервис реагировал на событие.
+- Компенсация (освободить резерв) запускается событием `PaymentFailed`, а не координатором.
 - Плюс: сервисы слабо связаны, добавить подписчика (например, аналитику) можно без изменений остальных.
 - Минус: логика саги размазана по обработчикам, и по логам трудно понять, где шаг и что будет дальше. С ростом числа шагов хореография превращается в «спагетти из событий».
 
-**Оркестрация** (orchestration): центральный компонент, **оркестратор**, знает шаги, посылает команды и решает, что делать при отказе (как `run_saga` выше). Плюс: весь процесс в одном месте, легко менять и наблюдать. Минус: оркестратор — ещё один компонент, и важно не вложить в него бизнес-правила сервисов.
+**Оркестрация** (orchestration): центральный компонент, **оркестратор**, знает шаги, посылает команды и решает, что делать при отказе.
+
+```mermaid
+sequenceDiagram
+    participant O as Оркестратор
+    participant S as Склад
+    participant Z as Заказы
+    participant P as Оплата
+    O->>S: зарезервировать
+    O->>Z: создать заказ
+    O->>P: списать деньги
+    P-->>O: отказ
+    O->>Z: отменить заказ
+    O->>S: освободить резерв
+```
+
+Плюс: весь процесс в одном месте, легко менять и наблюдать. Минус: оркестратор — ещё один компонент, и важно не вложить в него бизнес-правила сервисов.
 
 | Критерий | Хореография | Оркестрация |
 |---|---|---|
@@ -170,79 +119,47 @@ card declined: OrderPlaced -> StockReserved -> PaymentFailed -> StockReleased
 | риск | цикл событий, «спагетти» | оркестратор-«бог» |
 | изменения процесса | в нескольких сервисах | в оркестраторе |
 
+
 ## Надёжная публикация событий: outbox
 
 Сага опирается на события, но как гарантировать, что событие опубликовано, если сервис записал изменения в базу? Наивно: записать в базу, затем отправить в брокер. Между этими двумя действиями процесс может упасть, а брокер — быть недоступен.
 
-```python
-import sqlite3
-
-def make_db():
-    db = sqlite3.connect(":memory:")
-    db.executescript("""
-        CREATE TABLE orders (id INTEGER PRIMARY KEY, status TEXT);
-        CREATE TABLE outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT, sent INTEGER DEFAULT 0);
-    """)
-    return db
-
-class Broker:
-    def __init__(self): self.up = True; self.messages = []
-    def publish(self, msg):
-        if not self.up: raise ConnectionError("broker down")
-        self.messages.append(msg)
-
-# 1. Dual write: save the order, then publish. A crash in between loses the event.
-db, broker = make_db(), Broker()
-db.execute("INSERT INTO orders VALUES (1, 'placed')"); db.commit()
-broker.up = False
-try:
-    broker.publish("OrderPlaced:1")
-except ConnectionError:
-    pass
-print("dual write: order saved =", db.execute("SELECT COUNT(*) FROM orders").fetchone()[0],
-      "| events published =", len(broker.messages), "(event lost)")
-
-# 2. Outbox: the event is written in the same transaction as the order; a relay publishes it later.
-db, broker = make_db(), Broker()
-with db:
-    db.execute("INSERT INTO orders VALUES (1, 'placed')")
-    db.execute("INSERT INTO outbox (event) VALUES ('OrderPlaced:1')")
-broker.up = False
-
-def relay():
-    for row_id, event in db.execute("SELECT id, event FROM outbox WHERE sent = 0").fetchall():
-        try:
-            broker.publish(event)
-        except ConnectionError:
-            return "broker down, will retry"
-        db.execute("UPDATE outbox SET sent = 1 WHERE id = ?", (row_id,)); db.commit()
-    return "relayed"
-
-print("outbox, broker down:", relay(), "| published =", len(broker.messages))
-broker.up = True
-print("outbox, broker up:  ", relay(), "| published =", len(broker.messages))
-
-# The relay may crash after publishing but before marking 'sent': the event is published twice.
-db.execute("UPDATE outbox SET sent = 0"); db.commit()
-relay()
-print("after a relay crash and restart: published =", len(broker.messages), "(duplicate -> consumer must be idempotent)")
+```mermaid
+sequenceDiagram
+    participant S as Сервис заказов
+    participant DB as База
+    participant R as Ретранслятор
+    participant B as Брокер
+    Note over S,B: двойная запись
+    S->>DB: сохранить заказ
+    S--xB: опубликовать (брокер недоступен)
+    Note over B: событие потеряно
+    Note over S,B: outbox
+    S->>DB: в одной транзакции: заказ + запись в outbox
+    R->>DB: прочитать неотправленные
+    R--xB: брокер недоступен, повторить позже
+    R->>B: опубликовать
+    Note over R: падает, не успев пометить «отправлено»
+    R->>DB: после перезапуска снова читает запись
+    R->>B: опубликовать ещё раз (дубликат)
+    R->>DB: пометить «отправлено»
 ```
 
-Вывод:
+| Вариант | Заказ сохранён | Событий в брокере |
+|---|---|---|
+| двойная запись, брокер недоступен | да | 0 — потеряно |
+| outbox, брокер недоступен | да | 0, запись ждёт |
+| outbox, брокер восстановился | да | 1 |
+| ретранслятор упал после публикации | да | 2 — дубликат |
 
-```text
-dual write: order saved = 1 | events published = 0 (event lost)
-outbox, broker down: broker down, will retry | published = 0
-outbox, broker up:   relayed | published = 1
-after a relay crash and restart: published = 2 (duplicate -> consumer must be idempotent)
-```
 
 ### Разбор
 
-- **Двойная запись**: заказ сохранён (`order saved = 1`), но публикация не удалась, событие потеряно (`events published = 0`). Данные в базе есть, а остальные сервисы ничего не узнают.
-- **Transactional outbox**: событие записывается в таблицу `outbox` той же транзакцией, что и заказ: оба результата либо сохраняются, либо нет. Отдельный процесс (ретранслятор, relay) читает непромаркированные записи и публикует их.
-- Брокер недоступен — ретранслятор не может отправить (`broker down, will retry`), запись остаётся неотправленной. После восстановления событие уходит (`published = 1`).
-- Если ретранслятор упал после публикации, но до пометки «отправлено», событие уйдёт повторно (`published = 2`). Это гарантия «не менее одного раза», поэтому потребитель обязан быть **идемпотентным**, например хранить идентификаторы обработанных сообщений в таблице входящих (inbox) в одной транзакции с результатом ([03 · Взаимодействие сервисов](../03-communication/overview.ru.md)).
+- **Двойная запись**: данные в базе есть, а остальные сервисы ничего не узнают.
+- **Transactional outbox**: событие записывается в таблицу `outbox` той же транзакцией, что и заказ: оба результата либо сохраняются, либо нет. Отдельный процесс (ретранслятор, relay) читает неотправленные записи и публикует их.
+- Пока брокер недоступен, запись остаётся неотправленной и уходит после восстановления.
+- Если ретранслятор упал после публикации, но до пометки «отправлено», событие уйдёт повторно. Это гарантия «не менее одного раза», поэтому потребитель обязан быть **идемпотентным**, например хранить идентификаторы обработанных сообщений в таблице входящих (inbox) в одной транзакции с результатом ([03 · Взаимодействие сервисов](../03-communication/overview.ru.md)).
+
 
 ## Сценарий: оформление заказа шаг за шагом
 
@@ -297,17 +214,18 @@ after a relay crash and restart: published = 2 (duplicate -> consumer must be id
 
 ## Попробуйте сами
 
-1. В модели саги сделайте так, чтобы падал второй шаг (`create order`). Какие компенсации выполнятся?
-2. Что произойдёт с событием, если ретранслятор сначала пометит запись «отправлено», а потом опубликует и упадёт между ними?
-3. Добавьте в хореографии подписчика, который считает метрики по `PaymentTaken`. Нужно ли менять остальные сервисы?
+1. В саге оформления заказа упал второй шаг — создание заказа. Какие компенсации выполнятся?
+2. Что произойдёт с событием, если ретранслятор сначала пометит запись «отправлено», а потом опубликует и упадёт между этими действиями?
+3. В хореографию добавили подписчика, который считает метрики по `PaymentTaken`. Нужно ли менять остальные сервисы?
 
 <details><summary>Ответы</summary>
 
-1. Только `undo reserve stock`: компенсируются лишь выполненные шаги, а упавший шаг и последующие не выполнялись.
+1. Только освобождение резерва: компенсируются лишь выполненные шаги, а упавший шаг и последующие не выполнялись.
 2. Событие потеряется: запись уже помечена, а публикации не было. Поэтому порядок такой: сначала публикация, затем пометка (с риском дубликата, который гасит идемпотентный потребитель).
 3. Нет: подписчик просто слушает событие. Это достоинство хореографии.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

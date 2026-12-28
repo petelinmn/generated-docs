@@ -7,9 +7,9 @@ doc: advanced
 slug: 11-testing
 part: 2
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Тестирование микросервисов: продвинутая теория
@@ -48,46 +48,32 @@ updated: 2026-12-25
 
 Предпродажные тесты не покрывают всё. Дополняют: **синтетические проверки** (периодические сценарии на живой системе), **канареечный выпуск** (новая версия на малой доле трафика, [12 · Развёртывание и релизы](../12-deployment/overview.ru.md)), **выключатели функций** и мониторинг ([09 · Наблюдаемость](../09-observability/overview.ru.md)). Цель — быстро заметить и откатить.
 
-## Контракт от потребителя на модели
+## Контракт от потребителя: пример
 
 Каждый потребитель записывает только то, что читает, а поставщик проверяет свой ответ по всем таким записям в своём конвейере.
 
-```python
-# Consumer-driven contract: each consumer states only the fields it reads.
-contracts = {
-    "billing": {"id": str, "total": int},
-    "shipping": {"id": str, "address": str},
-}
-
-def check(response):
-    problems = []
-    for consumer, fields in contracts.items():
-        for name, kind in fields.items():
-            if name not in response:
-                problems.append(f"{consumer}: missing {name}")
-            elif not isinstance(response[name], kind):
-                problems.append(f"{consumer}: {name} is {type(response[name]).__name__}")
-    return problems
-
-current = {"id": "o-1", "total": 500, "address": "Main st. 1"}
-print("current        :", check(current))
-print("new field      :", check({**current, "note": "gift"}))
-print("total as string:", check({**current, "total": "5.00"}))
-print("address renamed:", check({"id": "o-1", "total": 500, "shipTo": "Main st. 1"}))
+```mermaid
+flowchart LR
+    B["контракт billing<br/>id: строка, total: целое"] --> V{проверка в конвейере<br/>поставщика}
+    S["контракт shipping<br/>id: строка, address: строка"] --> V
+    R[новый ответ поставщика] --> V
+    V -->|все выполнены| OK[выпуск]
+    V -->|есть нарушение| X[сборка падает,<br/>названы потребитель и поле]
 ```
 
-Вывод:
+Текущий ответ: `id: "o-1"`, `total: 500`, `address: "Main st. 1"`.
 
-```text
-current        : []
-new field      : []
-total as string: ['billing: total is str']
-address renamed: ['shipping: missing address']
-```
+| Изменение ответа | Нарушения |
+|---|---|
+| без изменений | нет |
+| добавлено поле `note` | нет |
+| `total` стал строкой `"5.00"` | billing: неверный тип `total` |
+| `address` переименован в `shipTo` | shipping: нет поля `address` |
 
 Новое поле никого не ломает, а смена типа и переименование указывают, чей именно ожидаемый формат нарушен. Поле, которого нет ни в одном контракте, можно менять свободно — но только если контракты записали все потребители.
 
-Модель проверяет наличие и тип. Смысл она не видит: если `total` начнут присылать в копейках вместо рублей, проверка пройдёт. Настоящие инструменты (например, Pact) дополнительно записывают примеры запросов и состояния поставщика и хранят, какая версия с какой проверена.
+Наличие и тип поля не говорят о смысле: если `total` начнут присылать в копейках вместо рублей, такая проверка пройдёт. Инструменты (например, Pact) дополнительно записывают примеры запросов и состояния поставщика и хранят, какая версия с какой проверена.
+
 
 ## Когда использовать
 

@@ -7,9 +7,9 @@ doc: basics
 slug: 16-organization
 part: 3
 tags: [conways-law, team-topologies, ownership, cognitive-load, platform-team, organization]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Организация и закон Конвея: базовая теория
@@ -34,78 +34,60 @@ updated: 2026-12-23
 
 Как следствие, если команды разделены по слоям (интерфейс, серверная часть, база данных), система окажется разделена по слоям, а каждая функциональность потребует работы всех команд.
 
-```python
-# Conway's law: the system copies the communication structure of the teams that build it.
-features = ["gift cards", "split payments", "stock alerts", "faster delivery"]
-
-# Every feature needs UI, business logic and data changes.
-layers = ("web", "backend", "db")
-
-def handoffs_layered():
-    # layered teams: each feature crosses every layer team
-    return {f: len(layers) for f in features}
-
-def handoffs_feature_teams():
-    # feature teams: one team owns UI, logic and data of its area
-    return {f: 1 for f in features}
-
-layered, owned = handoffs_layered(), handoffs_feature_teams()
-print("teams touched per feature, layered teams :", layered)
-print("teams touched per feature, feature teams :", owned)
-print("handoffs between teams for these 4 features:", sum(layered.values()) - len(features), "vs", sum(owned.values()) - len(features))
+```mermaid
+flowchart LR
+    subgraph Команды по слоям
+      F1[функция] --> W[web] --> B[backend] --> D[db]
+    end
+    subgraph Команда по функциональности
+      F2[функция] --> T[одна команда:<br/>экран, логика, данные]
+    end
 ```
 
-Вывод:
+Четыре функции: подарочные карты, раздельная оплата, оповещения о наличии, быстрая доставка; каждой нужны интерфейс, логика и данные.
 
-```text
-teams touched per feature, layered teams : {'gift cards': 3, 'split payments': 3, 'stock alerts': 3, 'faster delivery': 3}
-teams touched per feature, feature teams : {'gift cards': 1, 'split payments': 1, 'stock alerts': 1, 'faster delivery': 1}
-handoffs between teams for these 4 features: 8 vs 0
-```
+| Устройство команд | Команд на функцию | Передач между командами на четыре функции |
+|---|---|---|
+| по слоям | 3 | 8 |
+| по функциональности | 1 | 0 |
+
 
 ### Разбор
 
-- Команды по слоям: каждая из четырёх функций затрагивает три команды (`web`, `backend`, `db`). Между командами нужны передачи работы: 8 передач на эти четыре функции.
+- Команды по слоям: каждая из четырёх функций затрагивает три команды (`web`, `backend`, `db`). Между командами нужны передачи работы: по две на функцию, всего 8.
 - Команды по функциональности (feature teams): каждая команда владеет интерфейсом, логикой и данными своей области; передач нет.
-- Модель задаёт структуру, а не измеряет реальные сроки. В жизни передачи означают ожидание, согласования и очереди, поэтому независимость сервисов теряется.
+- Таблица описывает структуру, а не измеряет сроки. В жизни передачи означают ожидание, согласования и очереди, поэтому независимость сервисов теряется.
+
 
 ## Обратный манёвр Конвея
 
 Если структура организации определяет структуру системы, то можно действовать в обратном порядке: сначала **спроектировать команды**, чтобы получить нужную архитектуру. Это называют **обратным манёвром Конвея** (inverse Conway maneuver). Границы команд выбирают по бизнес-возможностям и ограниченным контекстам ([02 · Декомпозиция](../02-decomposition/overview.ru.md)).
 
-```python
-# Inverse Conway: design the team structure to get the architecture you want.
-changes = [
-    {"feature": "gift cards",       "touches": {"orders", "payment"}},
-    {"feature": "faster delivery",  "touches": {"shipping"}},
-    {"feature": "stock alerts",     "touches": {"stock"}},
-    {"feature": "split payments",   "touches": {"orders", "payment", "shipping"}},
-]
+| Функция | Какие сервисы меняются | Команд: по команде на сервис | Команд: по домену |
+|---|---|---|---|
+| подарочные карты | заказы, оплата | 2 | 1 |
+| быстрая доставка | доставка | 1 | 1 |
+| оповещения о наличии | склад | 1 | 1 |
+| раздельная оплата | заказы, оплата, доставка | 3 | 2 |
+| **межкомандных функций** | | **2** | **1** |
 
-def teams_needed(changes, ownership):
-    return {c["feature"]: len({ownership[s] for s in c["touches"]}) for c in changes}
-
-by_layer   = {"orders": "backend", "payment": "backend", "shipping": "backend", "stock": "backend"}
-by_service = {"orders": "orders-team", "payment": "payment-team", "shipping": "shipping-team", "stock": "stock-team"}
-by_domain  = {"orders": "checkout-team", "payment": "checkout-team", "shipping": "fulfilment-team", "stock": "fulfilment-team"}
-
-for name, own in (("by service", by_service), ("by domain ", by_domain)):
-    res = teams_needed(changes, own)
-    print(name, res, "cross-team changes:", sum(v > 1 for v in res.values()))
+```mermaid
+flowchart LR
+    subgraph checkout
+      O[заказы] --- P[оплата]
+    end
+    subgraph fulfilment
+      S[доставка] --- K[склад]
+    end
 ```
 
-Вывод:
-
-```text
-by service {'gift cards': 2, 'faster delivery': 1, 'stock alerts': 1, 'split payments': 3} cross-team changes: 2
-by domain  {'gift cards': 1, 'faster delivery': 1, 'stock alerts': 1, 'split payments': 2} cross-team changes: 1
-```
 
 ### Разбор
 
-- Типичные изменения затрагивают разные сервисы. При владении «по сервисам» функция «gift cards» требует двух команд, «split payments» — трёх: две межкомандные функции из четырёх.
-- Если сгруппировать сервисы по домену (заказы и оплата — «checkout», доставка и склад — «fulfilment»), межкомандных функций становится одна: «split payments» всё ещё затрагивает обе области.
+- Типичные изменения затрагивают разные сервисы. При владении «по сервисам» подарочные карты требуют двух команд, раздельная оплата — трёх: две межкомандные функции из четырёх.
+- Если сгруппировать сервисы по домену (заказы и оплата — `checkout`, доставка и склад — `fulfilment`), межкомандная функция остаётся одна: раздельная оплата всё ещё затрагивает обе области.
 - Вывод: границы владения выбирают так, чтобы типичные изменения укладывались в одну команду. Остаточные межкомандные изменения решают контрактами и договорённостями ([15 · Версионирование и эволюция контрактов](../15-versioning-and-evolution/overview.ru.md)).
+
 
 ## Владение «от кода до эксплуатации»
 
@@ -115,34 +97,29 @@ by domain  {'gift cards': 1, 'faster delivery': 1, 'stock alerts': 1, 'split pay
 
 Команда способна вместить ограниченный объём. Чем больше сервисов она поддерживает, тем больше инцидентов, изменений и знаний.
 
-```python
-# Cognitive load: how many services one team can own before it drowns.
-def load(team_size, services, incidents_per_service=0.5, change_per_service=2):
-    # a crude model: load = work per service / people, flagged above a threshold
-    work = services * (incidents_per_service + change_per_service)
-    return work / team_size
+Условный расчёт: поддержка одного сервиса — это 0,5 инцидента и 2 изменения за период, в команде 5 человек, порог перегрузки — 3 единицы работы на человека.
 
-TEAM = 5
-for services in (2, 4, 8, 16):
-    l = load(team_size=TEAM, services=services)
-    status = "ok" if l <= 3 else "overloaded"
-    print(f"{services:2} services, team of {TEAM}: load {l:4.1f} per person -> {status}")
+```mermaid
+flowchart LR
+    S[число сервисов × 2,5 работы] --> D[разделить на число людей] --> C{не больше 3?}
+    C -->|да| OK[посильно]
+    C -->|нет| X[перегрузка]
 ```
 
-Вывод:
+| Сервисов | Работы всего | На человека | Оценка |
+|---|---|---|---|
+| 2 | 5 | 1,0 | посильно |
+| 4 | 10 | 2,0 | посильно |
+| 8 | 20 | 4,0 | перегрузка |
+| 16 | 40 | 8,0 | перегрузка |
 
-```text
- 2 services, team of 5: load  1.0 per person -> ok
- 4 services, team of 5: load  2.0 per person -> ok
- 8 services, team of 5: load  4.0 per person -> overloaded
-16 services, team of 5: load  8.0 per person -> overloaded
-```
 
 ### Разбор
 
-- Модель грубая: нагрузка на человека растёт пропорционально числу сервисов и обратно пропорциональна размеру команды. Порог 3 взят условно.
+- Расчёт грубый: нагрузка на человека растёт пропорционально числу сервисов и обратно пропорциональна размеру команды. Коэффициенты и порог взяты условно.
 - Команда из пяти человек справляется с 2–4 сервисами и перегружена на 8 и больше.
 - Если сервисов больше, чем команда способна держать, нужно объединить сервисы, а не раздавать их большему числу чужих команд. Это сигнал, что границы слишком мелкие ([17 · Антипаттерны](../17-antipatterns/overview.ru.md)).
+
 
 ## Платформенная команда
 
@@ -222,17 +199,18 @@ for services in (2, 4, 8, 16):
 
 ## Попробуйте сами
 
-1. В модели нагрузки поставьте команду из 10 человек. Сколько сервисов она выдержит при том же пороге?
-2. В модели владения переведите оплату в «fulfilment». Сколько станет межкомандных функций?
-3. Добавьте в модель закона Конвея пятую функцию. Сколько передач будет при командах по слоям?
+1. В расчёте нагрузки взяли команду из 10 человек. Сколько сервисов она выдержит при том же пороге?
+2. В таблице владения перевели оплату в `fulfilment`. Сколько станет межкомандных функций?
+3. К четырём функциям добавили пятую. Сколько передач будет при командах по слоям?
 
 <details><summary>Ответы</summary>
 
-1. До 8 сервисов (нагрузка 2,0 — в норме); на 16 сервисах нагрузка 4,0 и команда перегружена.
-2. Две: «gift cards» (заказы в checkout, оплата в fulfilment) и «split payments» остаются межкомандными, поэтому выигрыша от перегруппировки нет. Границы нужно выбирать по тому, что реально меняется вместе.
-3. Десять передач: пять функций по три команды дают 15 касаний минус пять функций.
+1. До 12: 12 × 2,5 / 10 = 3,0. На 16 сервисах нагрузка 4,0 и команда перегружена.
+2. Две: подарочные карты (заказы в `checkout`, оплата в `fulfilment`) и раздельная оплата остаются межкомандными, поэтому такая перегруппировка только ухудшает дело. Границы нужно выбирать по тому, что реально меняется вместе.
+3. Десять: пять функций по три команды дают 15 касаний, из них передач на пять меньше.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

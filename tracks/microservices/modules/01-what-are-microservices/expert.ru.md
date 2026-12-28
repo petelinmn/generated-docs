@@ -7,9 +7,9 @@ doc: expert
 slug: 01-what-are-microservices
 part: 1
 tags: [microservices, coupling, tail-latency, retry-storm, interview, architecture-review]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Что такое микросервисы: экспертная теория
@@ -57,47 +57,30 @@ updated: 2026-12-23
 
 Если сервис отвечает быстрее порога в 99 % случаев (p99), то при одном вызове медленный ответ — 1 %. Но страница, собранная из ста параллельных вызовов, замедляется, когда медленным оказывается хотя бы один.
 
-```python
-"""Numbers behind two expert-level claims: communication paths and tail latency."""
-import random
+| Параллельных вызовов | Вероятность хотя бы одного медленного: `1 − 0,99ⁿ` |
+|---|---|
+| 1 | 1,0 % |
+| 10 | 9,6 % |
+| 100 | 63,4 % |
 
-for n in (5, 10, 50):
-    print(f"{n:>3} people: {n * (n - 1) // 2:>4} communication paths")
+| Людей или сервисов | Возможных связей: `n(n−1)/2` |
+|---|---|
+| 5 | 10 |
+| 10 | 45 |
+| 50 | 1225 |
 
-for calls in (1, 10, 100):
-    print(f"{calls:>3} parallel calls: P(at least one slower than its p99) = {1 - 0.99 ** calls:.1%}")
-
-random.seed(3)
-def slow_share(calls, trials=50_000):
-    return sum(any(random.random() < 0.01 for _ in range(calls)) for _ in range(trials)) / trials
-print("simulated, 100 calls:", f"{slow_share(100):.1%}")
-
-# Retries without budget: a failing dependency multiplies the load
-for retries in (0, 2, 3):
-    print(f"{retries} retries per call at 100% failure: load x{1 + retries}")
-```
-
-Вывод:
-
-```text
-  5 people:   10 communication paths
- 10 people:   45 communication paths
- 50 people: 1225 communication paths
-  1 parallel calls: P(at least one slower than its p99) = 1.0%
- 10 parallel calls: P(at least one slower than its p99) = 9.6%
-100 parallel calls: P(at least one slower than its p99) = 63.4%
-simulated, 100 calls: 63.5%
-0 retries per call at 100% failure: load x1
-2 retries per call at 100% failure: load x3
-3 retries per call at 100% failure: load x4
+```mermaid
+flowchart LR
+    A[сервис] -->|"1 запрос + 3 повтора = 4"| B["отказавшая зависимость"]
 ```
 
 Разбор:
 
-- Для 10 вызовов вероятность хотя бы одного медленного — `9,6 %`, для 100 — `63,4 %` (моделирование дало `63,5 %`). То есть «редкий» p99 одного сервиса становится обычным для запроса, затрагивающего много сервисов.
+- «Редкий» p99 одного сервиса становится обычным для запроса, затрагивающего много сервисов.
 - Люди считают по среднему и p50, а страдают от p99 и p999: поэтому бюджеты задержек ставят на хвосты, а запросы дробят аккуратно.
-- Формула Брукса для каналов общения: их `n(n−1)/2`; от 5 людей (10 каналов) до 50 (1225) связей растёт на два порядка. Те же числа применимы к сервисам: полный граф связей даёт квадратичный рост.
-- Повторы без бюджета умножают нагрузку на уже отказавший сервис: при трёх повторах поток запросов к нему вырастает в четыре раза, и «шторм повторов» добивает то, что могло восстановиться (см. устойчивость).
+- Число связей растёт квадратично — это верно и для людей (формула Брукса), и для сервисов в полном графе.
+- Повторы без бюджета умножают нагрузку на уже отказавший сервис: при трёх повторах поток запросов к нему вырастает в четыре раза, и «шторм повторов» добивает то, что могло восстановиться ([устойчивость](../06-resilience/overview.ru.md)).
+
 
 ### «Мы же разделили базу» — но не данные
 

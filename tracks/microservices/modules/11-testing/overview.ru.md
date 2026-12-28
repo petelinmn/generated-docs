@@ -8,9 +8,9 @@ slug: 11-testing
 part: 2
 levels: [1, 2, 3, 4]
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Тестирование микросервисов
@@ -33,32 +33,22 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Why mocks drift: a hand-written fake keeps passing after the real provider changes.
-class RealCustomers:                      # provider v2: field renamed to full_name
-    def get(self, cid):
-        return {"id": cid, "full_name": "Ada Lovelace"}
+Ручная заглушка продолжает «проходить», когда поставщик уже изменился.
 
-class FakeCustomers:                      # consumer's stale assumption
-    def get(self, cid):
-        return {"id": cid, "name": "Ada Lovelace"}
-
-def greeting(customers, cid):
-    return "Hello, " + customers.get(cid)["name"]
-
-print("with fake:", greeting(FakeCustomers(), 1))
-try:
-    print("with real:", greeting(RealCustomers(), 1))
-except KeyError as e:
-    print("with real: KeyError", e)
+```mermaid
+sequenceDiagram
+    participant T as Тест заказов
+    participant F as Заглушка клиентов
+    participant R as Настоящий сервис клиентов v2
+    T->>F: получить клиента 1
+    F-->>T: name: Ada Lovelace
+    Note over T: тест зелёный
+    Note over R: поле переименовано в full_name
+    T->>R: тот же запрос в настоящей системе
+    R-->>T: full_name: Ada Lovelace
+    Note over T: поля name нет, приветствие не строится
 ```
 
-Вывод:
-
-```text
-with fake: Hello, Ada Lovelace
-with real: KeyError 'name'
-```
 
 ## Когда применять, а когда нет
 
@@ -71,7 +61,7 @@ with real: KeyError 'name'
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | пирамида, дрейф заглушек, контрактный тест на моделях |
+| [1. Базовая](basics.ru.md) | пирамида, дрейф заглушек, контрактный тест на схемах |
 | [2. Продвинутая](advanced.ru.md) | компонентные тесты, виды контрактов, тестовые двойники, тесты в промышленной среде |
 | [3. Экспертная](expert.ru.md) | хрупкость сквозных тестов, данные, подвохи, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

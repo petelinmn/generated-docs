@@ -7,9 +7,9 @@ doc: basics
 slug: 09-observability
 part: 2
 tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Наблюдаемость: базовая теория
@@ -51,126 +51,99 @@ flowchart LR
 
 В монолите все логи одного запроса в одном файле подряд. В микросервисах записи разных сервисов перемешаны. **Correlation id** — идентификатор, который создаётся на входе и передаётся в каждый вызов (обычно заголовком); каждая запись лога его содержит.
 
-```python
-# Correlation id: one id travels through all services so logs can be joined.
-logs = []
-
-def log(service, cid, msg):
-    logs.append((service, cid, msg))
-
-def payment(cid):
-    log("payment", cid, "charge started")
-
-def orders(cid):
-    log("orders", cid, "order received")
-    payment(cid)                          # the id is passed along with the call
-    log("orders", cid, "order done")
-
-orders("req-1")
-orders("req-2")
-print("all logs   :", len(logs))
-print("for req-1  :")
-for s, c, m in logs:
-    if c == "req-1":
-        print(f"  {s:8} {m}")
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant O as Заказы
+    participant P as Оплата
+    C->>O: запрос (создан id req-1)
+    Note over O: log req-1: order received
+    O->>P: списать (req-1)
+    Note over P: log req-1: charge started
+    P-->>O: готово
+    Note over O: log req-1: order done
 ```
 
-Вывод:
+Общий журнал после двух запросов, `req-1` и `req-2`:
 
-```text
-all logs   : 6
-for req-1  :
-  orders   order received
-  payment  charge started
-  orders   order done
-```
+| № | Сервис | id | Сообщение |
+|---|---|---|---|
+| 1 | orders | req-1 | order received |
+| 2 | orders | req-2 | order received |
+| 3 | payment | req-1 | charge started |
+| 4 | payment | req-2 | charge started |
+| 5 | orders | req-1 | order done |
+| 6 | orders | req-2 | order done |
+
 
 ### Разбор
 
-- Две заявки (`req-1`, `req-2`) дали шесть записей, перемешанных между сервисами.
-- Фильтр по `req-1` показывает всю историю одного запроса: `order received → charge started → order done`, включая запись сервиса оплаты.
-- Это работает, потому что `orders` передал `cid` в `payment`. Если не передать, записи оплаты потеряются для этого запроса: именно передача идентификатора — главное правило.
+- Два запроса (`req-1`, `req-2`) дали шесть записей, перемешанных между сервисами.
+- Фильтр по `req-1` (строки 1, 3, 5) показывает всю историю одного запроса: `order received → charge started → order done`, включая запись сервиса оплаты.
+- Это работает, потому что сервис заказов передал идентификатор в оплату. Если не передать, записи оплаты потеряются для этого запроса: именно передача идентификатора — главное правило.
+
 
 ## Метрики и перцентили
 
 **Метрика** — число, меняющееся во времени: количество запросов, доля ошибок, длительность. Для длительности среднее вводит в заблуждение: небольшая доля очень медленных запросов почти не меняет среднее, но реальные пользователи страдают.
 
-```python
-# Metrics and percentiles: the average hides the slow tail.
-import random
-random.seed(7)
-lat = [random.uniform(20, 60) for _ in range(980)] + [random.uniform(900, 1500) for _ in range(20)]
-lat.sort()
+Пример: 1000 запросов, из них 980 быстрых (20–60 мс) и 20 очень медленных (0,9–1,5 с).
 
-def pct(p):
-    return lat[int(len(lat) * p / 100) - 1]
-
-print(f"avg  = {sum(lat) / len(lat):6.1f} ms")
-print(f"p50  = {pct(50):6.1f} ms")
-print(f"p99  = {pct(99):6.1f} ms")
+```mermaid
+flowchart LR
+    A["980 запросов<br/>20–60 мс"] --- B["20 запросов<br/>900–1500 мс"]
+    B -.-> T["хвост: 2 % запросов"]
 ```
 
-Вывод:
+| Показатель | Примерное значение | Что видно |
+|---|---|---|
+| среднее | около 60 мс | выглядит приемлемо |
+| p50 (медиана) | около 40 мс | ещё лучше |
+| p95 | около 60 мс | хвоста не видно |
+| p99 | больше 1 с | хвост виден |
 
-```text
-avg  =   61.4 ms
-p50  =   39.0 ms
-p99  = 1165.2 ms
-```
 
 ### Разбор
 
-- Из 1000 запросов 20 (2 %) очень медленные (0,9–1,5 с), остальные быстрые (20–60 мс).
-- Среднее 61,4 мс выглядит приемлемо, медиана (p50) 39 мс — ещё лучше.
-- p99 = 1165 мс показывает хвост: один из ста запросов ждёт больше секунды. **Перцентиль** pN — значение, не превышаемое N % запросов.
-- p95 в этой выборке равно 58,8 мс и хвоста не показывает: доля медленных (2 %) меньше 5 %. Какой перцентиль смотреть, зависит от ожиданий пользователей; для критичных путей берут p99.
+- Из 1000 запросов 20 (2 %) очень медленные, остальные быстрые.
+- Среднее и медиана выглядят приемлемо.
+- p99 больше секунды показывает хвост: один из ста запросов ждёт так долго. **Перцентиль** pN — значение, не превышаемое N % запросов.
+- p95 хвоста не показывает: доля медленных (2 %) меньше 5 %. Какой перцентиль смотреть, зависит от ожиданий пользователей; для критичных путей берут p99.
+
 
 ## Распределённая трассировка
 
 **Трассировка** (distributed tracing) записывает путь одного запроса. Единица — **спан** (span): одна операция с названием, началом и длительностью. Спаны образуют дерево: у каждого есть родитель.
 
-```python
-# Distributed trace: spans with parent links show where the time went.
-import itertools
-spans = []
-ids = itertools.count(1)
-
-def span(trace, parent, name, start, dur):
-    sid = next(ids)
-    spans.append(dict(trace=trace, id=sid, parent=parent, name=name, start=start, dur=dur))
-    return sid
-
-root = span("t1", None, "POST /orders", 0, 300)
-o = span("t1", root, "orders.create", 5, 280)
-span("t1", o, "stock.reserve", 10, 40)
-span("t1", o, "payment.charge", 60, 210)
-
-def show(parent=None, depth=0):
-    for s in spans:
-        if s["parent"] == parent:
-            print(f"{'  ' * depth}{s['name']:<20} {s['dur']:>4} ms")
-            show(s["id"], depth + 1)
-
-show()
-slow = max((s for s in spans if s["name"] not in ("POST /orders", "orders.create")), key=lambda s: s["dur"])
-print("slowest leaf:", slow["name"])
+```mermaid
+gantt
+    title Трасса запроса POST /orders, мс
+    dateFormat x
+    axisFormat %L
+    section шлюз
+    POST /orders 300 мс :0, 300
+    section заказы
+    orders.create 280 мс :5, 285
+    section склад
+    stock.reserve 40 мс :10, 50
+    section оплата
+    payment.charge 210 мс :60, 270
 ```
 
-Вывод:
+| Спан | Родитель | Начало, мс | Длительность, мс |
+|---|---|---|---|
+| `POST /orders` | — | 0 | 300 |
+| `orders.create` | `POST /orders` | 5 | 280 |
+| `stock.reserve` | `orders.create` | 10 | 40 |
+| `payment.charge` | `orders.create` | 60 | 210 |
 
-```text
-POST /orders          300 ms
-  orders.create         280 ms
-    stock.reserve          40 ms
-    payment.charge        210 ms
-slowest leaf: payment.charge
-```
 
 ### Разбор
 
 - Корневой спан `POST /orders` занял 300 мс. Внутри него `orders.create` — 280 мс.
-- Дочерние: `stock.reserve` 40 мс и `payment.charge` 210 мс. Наибольший вклад даёт оплата (`slowest leaf: payment.charge`).
+- Дочерние: `stock.reserve` 40 мс и `payment.charge` 210 мс. Наибольший вклад даёт оплата.
 - Без трассировки пришлось бы сопоставлять логи вручную. Дерево сразу показывает, куда ушло время и какой сервис оптимизировать.
+
 
 ## Проверки здоровья
 
@@ -278,8 +251,8 @@ slowest leaf: payment.charge
 
 ## Попробуйте сами
 
-1. Что останется в логах `req-1`, если `orders` не передаст `cid` в `payment`?
-2. Почему p95 в модели метрик не показал медленный хвост?
+1. Что останется в логах `req-1`, если сервис заказов не передаст идентификатор в оплату?
+2. Почему p95 в примере с метриками не показал медленный хвост?
 3. Какой спан в дереве трассировки стоит оптимизировать первым и почему?
 
 <details><summary>Ответы</summary>
@@ -289,6 +262,7 @@ slowest leaf: payment.charge
 3. `payment.charge` (210 мс из 300): он даёт наибольший вклад во время ответа.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

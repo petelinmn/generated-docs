@@ -8,9 +8,9 @@ slug: 16-organization
 part: 3
 levels: [1, 2, 3, 4]
 tags: [conways-law, team-topologies, ownership, cognitive-load, platform-team, organization]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Organisation and Conway's law
@@ -29,38 +29,29 @@ Microservices are not only a technology decision but an organisational one. Conw
 - Teams by layers (UI, logic, database) create handoffs between them; teams by feature do not.
 - A team's cognitive load limits the number of services it owns.
 - A platform team provides internal tools rather than taking over other people's work.
-- Ownership boundaries must match bounded contexts ([[02]]).
+- Ownership boundaries must match bounded contexts ([02 · Decomposition](../02-decomposition/overview.en.md)).
 
 ## Minimal example
 
-```python
-# Conway's law: the system copies the communication structure of the teams that build it.
-features = ["gift cards", "split payments", "stock alerts", "faster delivery"]
+The same features under two team structures.
 
-# Every feature needs UI, business logic and data changes.
-layers = ("web", "backend", "db")
-
-def handoffs_layered():
-    # layered teams: each feature crosses every layer team
-    return {f: len(layers) for f in features}
-
-def handoffs_feature_teams():
-    # feature teams: one team owns UI, logic and data of its area
-    return {f: 1 for f in features}
-
-layered, owned = handoffs_layered(), handoffs_feature_teams()
-print("teams touched per feature, layered teams :", layered)
-print("teams touched per feature, feature teams :", owned)
-print("handoffs between teams for these 4 features:", sum(layered.values()) - len(features), "vs", sum(owned.values()) - len(features))
+```mermaid
+flowchart LR
+    subgraph Layer teams
+      F1[feature] --> W[web] --> B[backend] --> D[db]
+    end
+    subgraph Feature team
+      F2[feature] --> T[one team:<br/>screen, logic, data]
+    end
 ```
 
-Output:
+Four features: gift cards, split payments, stock alerts, faster delivery; each needs UI, logic and data.
 
-```text
-teams touched per feature, layered teams : {'gift cards': 3, 'split payments': 3, 'stock alerts': 3, 'faster delivery': 3}
-teams touched per feature, feature teams : {'gift cards': 1, 'split payments': 1, 'stock alerts': 1, 'faster delivery': 1}
-handoffs between teams for these 4 features: 8 vs 0
-```
+| Team structure | Teams per feature | Handoffs between teams for four features |
+|---|---|---|
+| by layer | 3 | 8 |
+| by feature | 1 | 0 |
+
 
 ## When to use and when not
 
@@ -73,7 +64,7 @@ handoffs between teams for these 4 features: 8 vs 0
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | Conway's law, feature teams, team load on models |
+| [1. Basics](basics.en.md) | Conway's law, feature teams, team load in calculations |
 | [2. Advanced](advanced.en.md) | Team Topologies, the platform team, ownership and on-call |
 | [3. Expert](expert.en.md) | reorganisation gotchas, anti-patterns, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

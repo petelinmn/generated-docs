@@ -7,9 +7,9 @@ doc: exercises
 slug: 11-testing
 part: 2
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Тестирование микросервисов
@@ -20,82 +20,72 @@ updated: 2026-12-23
 
 ## 1. 🟢 Контракт на поля
 
-**Задача:** Напишите `verify(response, needs)`, возвращающую список нарушений: отсутствующие поля и поля неверного типа.
+**Задача:** Потребителю нужны `id` (целое) и `name` (строка). Определите нарушения для двух ответов: `id: 1, name: "Ada", extra: 1` и `id: 1, full_name: "Ada"`. Сформулируйте правила проверки.
 
-**Ожидаемый результат:**
-
-[] ['missing field name']
+**Ожидаемый результат:** у первого нарушений нет, у второго — отсутствует поле `name`.
 
 <details><summary>Подсказка</summary>
 
-Пройдите по словарю needs и проверьте наличие поля и isinstance.
+Идите по полям контракта, а не по полям ответа.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-def verify(response, needs):
-    problems = []
-    for field, typ in needs.items():
-        if field not in response:
-            problems.append(f"missing field {field}")
-        elif not isinstance(response[field], typ):
-            problems.append(f"wrong type {field}")
-    return problems
-
-needs = {"id": int, "name": str}
-print(verify({"id": 1, "name": "Ada", "extra": 1}, needs), verify({"id": 1, "full_name": "Ada"}, needs))
+```mermaid
+flowchart TD
+    F[для каждого поля контракта] --> A{есть в ответе?}
+    A -->|нет| M[нарушение: нет поля]
+    A -->|да| B{тип совпадает?}
+    B -->|нет| W[нарушение: неверный тип]
+    B -->|да| OK[поле принято]
 ```
 
-```text
-[] ['missing field name']
-```
+| Ответ | `id` | `name` | Нарушения |
+|---|---|---|---|
+| `id, name, extra` | принято | принято | нет |
+| `id, full_name` | принято | отсутствует | нет поля `name` |
 
 Лишнее поле не нарушает контракт, пропавшее нужное — нарушает.
 
 </details>
 
+
 ## 2. 🟡 Fake вместо stub
 
-**Задача:** Реализуйте fake-репозиторий клиентов в памяти и используйте его в функции приветствия.
+**Задача:** Тесту приветствия нужен сервис клиентов: клиента добавляют и затем получают по идентификатору. Сравните stub и fake для этой зависимости и выберите подходящий.
 
-**Ожидаемый результат:**
-
-Hello, Ada
+**Ожидаемый результат:** выбран fake; после добавления клиента `Ada` приветствие — `Hello, Ada`.
 
 <details><summary>Подсказка</summary>
 
-Сохраните клиентов в словаре и реализуйте метод `get`.
+Подумайте, должен ли двойник помнить то, что в него записали.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-class FakeCustomers:
-    def __init__(self):
-        self._data = {}
-    def add(self, cid, name):
-        self._data[cid] = {"id": cid, "name": name}
-    def get(self, cid):
-        return self._data[cid]
-
-def greeting(customers, cid):
-    return "Hello, " + customers.get(cid)["name"]
-
-repo = FakeCustomers()
-repo.add(1, "Ada")
-print(greeting(repo, 1))
+```mermaid
+sequenceDiagram
+    participant T as Тест
+    participant F as Fake: клиенты в памяти
+    participant G as Приветствие
+    T->>F: добавить 1, Ada
+    T->>G: поприветствовать 1
+    G->>F: получить 1
+    F-->>G: id 1, name Ada
+    G-->>T: Hello, Ada
 ```
 
-```text
-Hello, Ada
-```
+| Двойник | Как отвечает | Подходит здесь |
+|---|---|---|
+| stub | всегда заготовленным значением | не связывает добавление и чтение |
+| fake | упрощённой рабочей реализацией с памятью | да |
 
-Fake работает как настоящая упрощённая реализация, а не возвращает жёстко заданное значение.
+Fake работает как настоящая упрощённая реализация, а не возвращает жёстко заданное значение. Его тоже проверяют тем же контрактом, что и настоящий сервис, иначе он устареет.
 
 </details>
+
 
 ## 3. 🔴 Стратегия тестирования
 

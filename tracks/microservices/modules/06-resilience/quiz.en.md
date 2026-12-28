@@ -7,9 +7,9 @@ doc: quiz
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Resilience
@@ -33,7 +33,7 @@ updated: 2026-12-23
 
 </details>
 
-## 2. 🟢 With 30 % failures and one retry the success share in the model was about…
+## 2. 🟢 With 30 % failures and one retry the success share is about…
 
 - A) 70 %
 - B) 91 %

@@ -7,9 +7,9 @@ doc: basics
 slug: 19-case-study
 part: 3
 tags: [case-study, architecture, saga, outbox, idempotency, modular-monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Разбор целой системы: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-23
 
 ## О чём этот модуль
 
-Предыдущие модули разбирали паттерны по одному. В реальной системе они работают вместе: сага без идемпотентности создаст дубликаты, события без outbox потеряются, сервисы без наблюдаемости неуправляемы. Модуль собирает их в одной модели заказа и показывает порядок введения. К концу модуля читатель умеет:
+Предыдущие модули разбирали паттерны по одному. В реальной системе они работают вместе: сага без идемпотентности создаст дубликаты, события без outbox потеряются, сервисы без наблюдаемости неуправляемы. Модуль собирает их на пути одного заказа и показывает порядок введения. К концу модуля читатель умеет:
 
 - проследить путь запроса через систему и назвать паттерн, закрывающий каждый риск;
 - ввести паттерны в разумном порядке;
@@ -42,93 +42,56 @@ flowchart LR
     B --> R[Проекция: чтение заказов]
 ```
 
-Ниже тот же путь в одной модели.
+Ниже — трасса того же пути: все паттерны в работе.
 
-```python
-# End to end: gateway -> orders saga (stock, payment) with idempotency key, outbox events and a read model.
-import itertools
-
-stock = {"book": 3}
-payments, orders, outbox, seen_keys, logs = {}, {}, [], {}, []
-order_ids = itertools.count(1)
-CARD_OK = True
-
-def log(cid, msg): logs.append(f"[{cid}] {msg}")
-
-def reserve(sku, cid):
-    if stock[sku] <= 0:
-        raise RuntimeError("out of stock")
-    stock[sku] -= 1; log(cid, "stock reserved")
-
-def release(sku, cid):
-    stock[sku] += 1; log(cid, "stock released (compensation)")
-
-def charge(oid, cid):
-    if not CARD_OK:
-        raise RuntimeError("card declined")
-    payments[oid] = "paid"; log(cid, "payment taken")
-
-def place_order(sku, idem_key):
-    if idem_key in seen_keys:                          # idempotency: a retry returns the first result
-        return seen_keys[idem_key]
-    oid = next(order_ids)
-    cid = f"req-{oid}"                                  # correlation id, passed to every step
-    try:
-        reserve(sku, cid)
-        try:
-            charge(oid, cid)
-        except RuntimeError:
-            release(sku, cid)                          # saga compensation
-            raise
-        orders[oid] = "confirmed"
-        outbox.append({"event": "OrderConfirmed", "order": oid})   # same unit of work as the state change
-        result = f"order {oid} confirmed"
-    except RuntimeError as e:
-        orders[oid] = "rejected"
-        result = f"order {oid} rejected: {e}"
-    seen_keys[idem_key] = result
-    return result
-
-print(place_order("book", "k1"))
-print(place_order("book", "k1"), "(retry, same key)")
-CARD_OK = False
-print(place_order("book", "k2"))
-CARD_OK = True
-print(place_order("book", "k3"))
-print(place_order("book", "k4"))
-print(place_order("book", "k5"))
-print("stock:", stock, "| orders:", orders)
-read_model = {}                                        # projection built from the outbox events
-for e in outbox:
-    read_model[e["order"]] = "confirmed"
-print("events published:", len(outbox), "| read model:", read_model)
-print("log lines for req-2 (the declined one):")
-print("\n".join("  " + l for l in logs if l.startswith("[req-2]")))
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant O as Заказы: сага
+    participant S as Склад
+    participant P as Оплата
+    participant B as Брокер
+    participant R as Проекция заказов
+    C->>O: заказать книгу, ключ k2
+    Note over O: ключ новый, correlation id req-2
+    O->>S: резерв (req-2)
+    S-->>O: готово
+    O->>P: списать (req-2)
+    P-->>O: карта отклонена
+    O->>S: компенсация: освободить (req-2)
+    O-->>C: заказ 2 отклонён
+    C->>O: заказать книгу, ключ k3
+    O->>S: резерв (req-3)
+    O->>P: списать (req-3)
+    P-->>O: оплачено
+    O->>O: заказ и событие в outbox
+    O-->>C: заказ 3 подтверждён
+    O-)B: OrderConfirmed
+    B-)R: обновить модель чтения
 ```
 
-Вывод:
+Шесть запросов подряд, на складе вначале 3 книги:
 
-```text
-order 1 confirmed
-order 1 confirmed (retry, same key)
-order 2 rejected: card declined
-order 3 confirmed
-order 4 confirmed
-order 5 rejected: out of stock
-stock: {'book': 0} | orders: {1: 'confirmed', 2: 'rejected', 3: 'confirmed', 4: 'confirmed', 5: 'rejected'}
-events published: 3 | read model: {1: 'confirmed', 3: 'confirmed', 4: 'confirmed'}
-log lines for req-2 (the declined one):
-  [req-2] stock reserved
-  [req-2] stock released (compensation)
-```
+| Запрос | Ключ | Что произошло | Ответ | Остаток |
+|---|---|---|---|---|
+| 1 | `k1` | резерв, оплата | заказ 1 подтверждён | 2 |
+| 2 | `k1` (повтор) | ключ уже известен | тот же ответ: заказ 1 | 2 |
+| 3 | `k2` | карта отклонена, компенсация | заказ 2 отклонён | 2 |
+| 4 | `k3` | резерв, оплата | заказ 3 подтверждён | 1 |
+| 5 | `k4` | резерв, оплата | заказ 4 подтверждён | 0 |
+| 6 | `k5` | товара нет, оплата не вызывалась | заказ 5 отклонён | 0 |
+
+Итог: в outbox три события (заказы 1, 3, 4), в модели чтения те же три подтверждённых заказа.
+
 
 ### Разбор
 
-- **Заказ 1** прошёл: резерв, оплата, подтверждение. **Повторный запрос с тем же ключом** вернул прежний результат (`order 1 confirmed`) и не создал второй заказ: это идемпотентность ([03 · Взаимодействие сервисов](../03-communication/overview.ru.md)).
-- **Заказ 2**: карта отклонена. Склад резервирован, оплата не прошла, срабатывает компенсация `stock released` ([07 · Саги и согласованность](../07-sagas-and-consistency/overview.ru.md)); заказ отклонён, остаток возвращён.
-- **Заказы 3 и 4** подтверждены, склад опустел (`book: 0`). **Заказ 5** отклонён: нет товара. Резерв сделан до оплаты, поэтому оплата не списывается за товар, которого нет.
-- Подтверждённые заказы записали события в `outbox` в том же действии, что и состояние (3 события). Проекция построила модель чтения из событий (`read model`): чтение отстаёт от записи, но его можно перестроить ([08 · Событийная архитектура](../08-event-driven/overview.ru.md)).
-- Строки лога по `req-2` показывают всю историю одного запроса по сквозному идентификатору ([09 · Наблюдаемость](../09-observability/overview.ru.md)). Для брокера и сервисов то же значение передаётся в заголовках.
+- **Заказ 1** прошёл: резерв, оплата, подтверждение. **Повторный запрос с тем же ключом** вернул прежний результат и не создал второй заказ: это идемпотентность ([03 · Взаимодействие сервисов](../03-communication/overview.ru.md)).
+- **Заказ 2**: карта отклонена. Склад резервирован, оплата не прошла, срабатывает компенсация — освобождение резерва ([07 · Саги и согласованность](../07-sagas-and-consistency/overview.ru.md)); заказ отклонён, остаток возвращён.
+- **Заказы 3 и 4** подтверждены, склад опустел. **Заказ 5** отклонён: нет товара. Резерв делается до оплаты, поэтому деньги не списываются за товар, которого нет.
+- Подтверждённые заказы записывают события в `outbox` в той же транзакции, что и состояние (3 события). Проекция строит модель чтения из событий: чтение отстаёт от записи, но его можно перестроить ([08 · Событийная архитектура](../08-event-driven/overview.ru.md)).
+- Сквозной идентификатор (`req-2` и другие) передаётся в каждый вызов и попадает в каждую запись лога, поэтому всю историю одного запроса можно собрать одним фильтром ([09 · Наблюдаемость](../09-observability/overview.ru.md)). Для брокера и сервисов то же значение передаётся в заголовках.
+
 
 ## Какой паттерн закрывает какой риск
 
@@ -160,35 +123,25 @@ log lines for req-2 (the declined one):
 
 ## Нужны ли микросервисы
 
-```python
-# A decision helper: a heuristic, not a law. It encodes the questions from the whole track.
-def recommend(teams, independent_releases_needed, boundaries_clear, can_operate):
-    if teams <= 1 or not independent_releases_needed:
-        return "modular monolith"
-    if not boundaries_clear:
-        return "modular monolith first; find boundaries, then extract"
-    if not can_operate:
-        return "build the platform first (CI/CD, observability, on-call), then extract"
-    return "microservices, extracted gradually (strangler fig)"
+Вопросы всего трека складываются в порядок решения. Это эвристика, а не закон.
 
-cases = {
-    "startup, 1 team":                   (1, False, False, False),
-    "5 teams, unclear domain":           (5, True,  False, True),
-    "5 teams, clear domain, no platform":(5, True,  True,  False),
-    "12 teams, clear domain, platform":  (12, True, True,  True),
-}
-for name, args in cases.items():
-    print(f"{name:36} -> {recommend(*args)}")
+```mermaid
+flowchart TD
+    A{команд больше одной и нужны<br/>независимые релизы?} -->|нет| M[модульный монолит]
+    A -->|да| B{границы ясны?}
+    B -->|нет| F[сначала модульный монолит:<br/>найти границы, потом выделять]
+    B -->|да| C{есть платформа и эксплуатация?}
+    C -->|нет| P[сначала платформа: CI/CD,<br/>наблюдаемость, дежурства]
+    C -->|да| S[микросервисы,<br/>извлекаемые постепенно]
 ```
 
-Вывод:
+| Ситуация | Рекомендация |
+|---|---|
+| стартап, одна команда | модульный монолит |
+| пять команд, область неясна | модульный монолит, искать границы |
+| пять команд, область ясна, платформы нет | сначала платформа |
+| двенадцать команд, область ясна, платформа есть | микросервисы постепенно (strangler fig) |
 
-```text
-startup, 1 team                      -> modular monolith
-5 teams, unclear domain              -> modular monolith first; find boundaries, then extract
-5 teams, clear domain, no platform   -> build the platform first (CI/CD, observability, on-call), then extract
-12 teams, clear domain, platform     -> microservices, extracted gradually (strangler fig)
-```
 
 ### Разбор
 
@@ -197,6 +150,7 @@ startup, 1 team                      -> modular monolith
 - Пять команд с ясной областью, но без платформы: сначала платформа (выпуск, наблюдаемость, дежурства), и только потом сервисы.
 - Двенадцать команд с ясной областью и платформой: микросервисы, извлекаемые постепенно.
 - Это эвристика: она кодирует вопросы всего трека ([01 · Что такое микросервисы](../01-what-are-microservices/overview.ru.md), [13 · Миграция с монолита](../13-migration/overview.ru.md), [16 · Организация и владение](../16-organization/overview.ru.md), [17 · Антипаттерны](../17-antipatterns/overview.ru.md)), а не заменяет анализ конкретной ситуации.
+
 
 ## Сценарий: первые двенадцать месяцев
 
@@ -264,17 +218,18 @@ startup, 1 team                      -> modular monolith
 
 ## Попробуйте сами
 
-1. В сквозной модели отправьте повторный запрос с новым ключом (`k1-retry`). Что произойдёт со складом и событиями?
-2. В модели «Нужны ли микросервисы» поставьте 8 команд, ясную область, платформу есть, но независимые релизы не нужны. Какая рекомендация?
-3. Что изменится в логе заказа 2, если оплата пройдёт?
+1. В трассе заказа клиент повторил первый запрос, но с новым ключом (`k1-retry`). Что произойдёт со складом и событиями?
+2. В схеме выбора архитектуры: 8 команд, область ясна, платформа есть, но независимые релизы не нужны. Какая рекомендация?
+3. Что изменится в трассе заказа 2, если оплата пройдёт?
 
 <details><summary>Ответы</summary>
 
-1. Создаётся второй заказ (`order 2 confirmed`), склад уменьшается до 1, событий два: без одного и того же ключа система не отличает повтор от нового заказа. Поэтому ключ должен создавать клиент и повторно отправлять неизменным.
-2. `modular monolith`: независимые релизы не нужны, значит нет потребности платить за распределённость.
-3. Строки компенсации (`stock released`) не появятся: будут `stock reserved` и `payment taken`.
+1. Создаётся второй заказ, склад уменьшается ещё на единицу, появляется второе событие: без одного и того же ключа система не отличает повтор от нового заказа. Поэтому ключ должен создавать клиент и повторно отправлять неизменным.
+2. Модульный монолит: независимые релизы не нужны, значит нет потребности платить за распределённость.
+3. Компенсации не будет: после списания появятся запись события в outbox и подтверждение заказа.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

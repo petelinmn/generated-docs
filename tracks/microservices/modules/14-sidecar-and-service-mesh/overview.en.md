@@ -8,9 +8,9 @@ slug: 14-sidecar-and-service-mesh
 part: 3
 levels: [1, 2, 3, 4]
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Sidecar and service mesh
@@ -33,49 +33,28 @@ Retries, encryption, metrics and routing are needed by every service. Writing th
 
 ## Minimal example
 
-```python
-# Sidecar: a proxy next to the service handles retries and telemetry, so the service code stays plain.
-import random
-random.seed(5)
+A proxy next to the service takes over retries and metrics while the service code stays plain.
 
-class Payment:                              # business code: knows nothing about retries or metrics
-    def __init__(self): self.calls = 0
-    def charge(self, amount):
-        self.calls += 1
-        if random.random() < 0.4:
-            raise ConnectionError("temporary failure")
-        return f"charged {amount}"
-
-class Sidecar:                              # cross-cutting concerns live here
-    def __init__(self, target, retries=3):
-        self.target, self.retries = target, retries
-        self.metrics = {"requests": 0, "retries": 0, "errors": 0}
-    def call(self, method, *args):
-        self.metrics["requests"] += 1
-        for attempt in range(self.retries + 1):
-            try:
-                return getattr(self.target, method)(*args)
-            except ConnectionError:
-                if attempt < self.retries:
-                    self.metrics["retries"] += 1
-        self.metrics["errors"] += 1
-        return "failed"
-
-svc = Payment()
-proxy = Sidecar(svc)
-results = [proxy.call("charge", 10) for _ in range(20)]
-print("ok:", sum(r.startswith("charged") for r in results), "of 20")
-print("sidecar metrics:", proxy.metrics)
-print("service saw calls:", svc.calls)
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Sidecar
+    participant P as Payment
+    C->>S: charge 10
+    S->>P: attempt 1
+    P--xS: temporary failure
+    S->>P: attempt 2
+    P-->>S: charged 10
+    Note over S: metrics: requests 1, retries 1, errors 0
+    S-->>C: charged 10
 ```
 
-Output:
+| What is visible | To the client | To the payment service | To the proxy metrics |
+|---|---|---|---|
+| success on the first attempt | 1 response | 1 call | a request |
+| one failure, then success | 1 response | 2 calls | a request and a retry |
+| all four attempts fail | an error | 4 calls | a request, 3 retries, an error |
 
-```text
-ok: 20 of 20
-sidecar metrics: {'requests': 20, 'retries': 12, 'errors': 0}
-service saw calls: 32
-```
 
 ## When to use and when not
 
@@ -88,7 +67,7 @@ service saw calls: 32
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | sidecar and the control plane on models, the price of a proxy |
+| [1. Basics](basics.en.md) | sidecar and the control plane on diagrams, the price of a proxy |
 | [2. Advanced](advanced.en.md) | ambassador, proxies without a sidecar (ambient), comparison with a library, routing |
 | [3. Expert](expert.en.md) | mesh gotchas, operation, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

@@ -8,9 +8,9 @@ slug: 09-observability
 part: 2
 levels: [1, 2, 3, 4]
 tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Наблюдаемость
@@ -33,39 +33,34 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Correlation id: one id travels through all services so logs can be joined.
-logs = []
+Один идентификатор, переданный из сервиса заказов в оплату, связывает их записи.
 
-def log(service, cid, msg):
-    logs.append((service, cid, msg))
-
-def payment(cid):
-    log("payment", cid, "charge started")
-
-def orders(cid):
-    log("orders", cid, "order received")
-    payment(cid)                          # the id is passed along with the call
-    log("orders", cid, "order done")
-
-orders("req-1")
-orders("req-2")
-print("all logs   :", len(logs))
-print("for req-1  :")
-for s, c, m in logs:
-    if c == "req-1":
-        print(f"  {s:8} {m}")
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant O as Заказы
+    participant P as Оплата
+    C->>O: запрос (создан id req-1)
+    Note over O: log req-1: order received
+    O->>P: списать (req-1)
+    Note over P: log req-1: charge started
+    P-->>O: готово
+    Note over O: log req-1: order done
 ```
 
-Вывод:
+Общий журнал после двух запросов, `req-1` и `req-2`:
 
-```text
-all logs   : 6
-for req-1  :
-  orders   order received
-  payment  charge started
-  orders   order done
-```
+| № | Сервис | id | Сообщение |
+|---|---|---|---|
+| 1 | orders | req-1 | order received |
+| 2 | orders | req-2 | order received |
+| 3 | payment | req-1 | charge started |
+| 4 | payment | req-2 | charge started |
+| 5 | orders | req-1 | order done |
+| 6 | orders | req-2 | order done |
+
+Фильтр по `req-1` оставляет строки 1, 3 и 5 — всю историю одного запроса в двух сервисах.
+
 
 ## Когда применять, а когда нет
 
@@ -78,7 +73,7 @@ for req-1  :
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | correlation id, метрики и перцентили, трассировка на моделях |
+| [1. Базовая](basics.ru.md) | correlation id, метрики и перцентили, трассировка по шагам |
 | [2. Продвинутая](advanced.ru.md) | структурные логи, RED/USE, SLO и бюджет ошибок, health checks, семплирование |
 | [3. Экспертная](expert.ru.md) | подвохи кардинальности, стоимость, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

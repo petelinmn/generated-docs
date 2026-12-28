@@ -8,9 +8,9 @@ slug: 04-data-management
 part: 1
 levels: [1, 2, 3, 4]
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Data in microservices
@@ -33,38 +33,20 @@ The rule of microservices: each service has its own data, and nobody except the 
 
 ## Minimal example
 
-```python
-import sqlite3
+The orders report joins its own table with another service's table in a shared database:
 
-# Shared database: the orders service reads the customers table directly.
-db = sqlite3.connect(":memory:")
-db.executescript("""
-    CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);
-    CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total REAL);
-    INSERT INTO customers VALUES (1, 'Ada'), (2, 'Linus');
-    INSERT INTO orders VALUES (10, 1, 40.0), (11, 2, 15.0);
-""")
-
-def orders_report(conn):
-    return conn.execute(
-        "SELECT o.id, c.name, o.total FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id").fetchall()
-
-print("before:", orders_report(db))
-
-# The customers team renames a column in its own release...
-db.execute("ALTER TABLE customers RENAME COLUMN name TO full_name")
-try:
-    orders_report(db)
-except sqlite3.OperationalError as e:
-    print("orders report broke:", e)
+```mermaid
+sequenceDiagram
+    participant C as Customers team
+    participant DB as Shared database
+    participant O as Orders report
+    O->>DB: SELECT ... JOIN customers (column name)
+    DB-->>O: rows with names
+    C->>DB: rename name to full_name (customers release)
+    O->>DB: the same query
+    DB-->>O: error: no such column
 ```
 
-Output:
-
-```text
-before: [(10, 'Ada', 40.0), (11, 'Linus', 15.0)]
-orders report broke: no such column: c.name
-```
 
 ## When to use and when not
 

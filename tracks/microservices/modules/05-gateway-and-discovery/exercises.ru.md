@@ -7,9 +7,9 @@ doc: exercises
 slug: 05-gateway-and-discovery
 part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Шлюз и обнаружение сервисов
@@ -20,86 +20,57 @@ updated: 2026-12-23
 
 ## 1. 🟢 Реестр с TTL
 
-**Задача:** Реализуйте реестр, где запись исчезает, если её не продлили за `ttl` единиц времени.
-
-**Ожидаемый результат:**
-
-['a', 'b']  then  ['b']
+**Задача:** реестр удаляет запись, если её не продлили за 10 единиц времени. Экземпляры `a` и `b` зарегистрировались в момент 0, в момент 8 продлил только `b`. Что вернёт поиск в моменты 0, 12 и 20?
 
 <details><summary>Подсказка</summary>
 
-Храните для каждой записи момент истечения и сравнивайте с текущим временем.
+Для каждой записи посчитайте момент истечения.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-class Registry:
-    def __init__(self, ttl):
-        self.ttl, self.now, self.expiry = ttl, 0, {}
-    def register(self, addr):
-        self.expiry[addr] = self.now + self.ttl
-    def alive(self):
-        return sorted(a for a, e in self.expiry.items() if e > self.now)
+| Экземпляр | Истекает после продлений |
+|---|---|
+| `a` | 10 |
+| `b` | 18 |
 
-r = Registry(ttl=10)
-r.register("a"); r.register("b")
-print(r.alive())
-r.now = 8
-r.register("b")           # only "b" renews
-r.now = 12
-print(r.alive())
-```
-
-```text
-['a', 'b']
-['b']
-```
-
-Запись `a` истекла в момент 10 и больше не возвращается; `b` продлена до 18.
+| Момент | Результат поиска |
+|---|---|
+| 0 | a, b |
+| 12 | b |
+| 20 | пусто |
 
 </details>
+
 
 ## 2. 🟡 BFF для партнёра
 
-**Задача:** Добавьте BFF для партнёра, которому нужны только `id` и `status`. Сколько обращений к сервисам ему нужно?
-
-**Ожидаемый результат:**
-
-{'id': 7, 'status': 'paid'} calls = 1
+**Задача:** спроектируйте ответ BFF для партнёра, которому нужны только номер и статус заказа. Нарисуйте обмен и скажите, сколько обращений к сервисам нужно.
 
 <details><summary>Подсказка</summary>
 
-Достаточно одного вызова сервиса заказов, доставка не нужна.
+Нужна ли доставка?
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-ORDER = {"id": 7, "status": "paid", "lines": [], "customer": {}}
-calls = 0
-
-def orders_api(oid):
-    global calls
-    calls += 1
-    return ORDER
-
-def partner_bff(oid):
-    order = orders_api(oid)
-    return {"id": order["id"], "status": order["status"]}
-
-print(partner_bff(7), "calls =", calls)
+```mermaid
+sequenceDiagram
+    participant P as Партнёр
+    participant B as BFF партнёра
+    participant O as Заказы
+    P->>B: заказ 7
+    B->>O: заказ 7
+    O-->>B: полные данные заказа
+    B-->>P: id = 7, status = paid
 ```
 
-```text
-{'id': 7, 'status': 'paid'} calls = 1
-```
-
-BFF вызывает только те сервисы, чьи данные нужны его клиенту.
+Одно обращение. BFF вызывает только те сервисы, чьи данные нужны его клиенту, и отдаёт только нужные поля: лишнее партнёру не видно.
 
 </details>
+
 
 ## 3. 🔴 Проверки здоровья
 

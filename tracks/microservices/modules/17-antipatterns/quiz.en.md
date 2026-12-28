@@ -7,9 +7,9 @@ doc: quiz
 slug: 17-antipatterns
 part: 3
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Microservices anti-patterns

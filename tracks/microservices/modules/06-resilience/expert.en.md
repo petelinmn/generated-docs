@@ -7,9 +7,9 @@ doc: expert
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Resilience: expert
@@ -90,13 +90,13 @@ It keeps a hung dependency from holding the caller's threads and connections and
 
 <details><summary>2. When are retries harmful?</summary>
 
-In a long unavailability of the dependency: retries multiply load (in the model 1000 requests with three retries gave 4000 calls). They are also harmful for non-idempotent operations without a key.
+In a long unavailability of the dependency: retries multiply load (1,000 requests with three retries give 4,000 calls). They are also harmful for non-idempotent operations without a key.
 
 </details>
 
 <details><summary>3. Why is jitter needed?</summary>
 
-Without it clients that failed at once retry at once and create peaks. Randomness spreads the retries (in the model the peak fell from 1000 to about 120).
+Without it clients that failed at once retry at once and create peaks. Randomness spreads the retries (of 1,000 simultaneous retries about a hundred fall into one slot).
 
 </details>
 

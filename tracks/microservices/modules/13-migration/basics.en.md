@@ -7,9 +7,9 @@ doc: basics
 slug: 13-migration
 part: 3
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Migrating from a monolith: basics
@@ -37,7 +37,7 @@ The big rewrite suffers because: value appears only at the end, two years of def
 
 ## Strangler fig
 
-The name comes from the strangler fig tree, which wraps a tree and gradually replaces it. **Strangler fig**: a **facade** (a gateway, [05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)) is placed in front of the monolith. It routes requests either to the monolith or to a new service. A capability is moved along a route and the route is switched.
+The name comes from the strangler fig, which wraps a tree and gradually replaces it. **Strangler fig**: a **facade** (gateway, [05 · Gateway and service discovery](../05-gateway-and-discovery/overview.en.md)) is put in front of the monolith. It sends requests either to the monolith or to a new service. A capability is moved route by route and the route is switched.
 
 ```mermaid
 flowchart LR
@@ -46,117 +46,69 @@ flowchart LR
     F -->|/reviews| N[New reviews service]
 ```
 
-```python
-# Strangler fig: a facade routes each route to the monolith or to a new service; migration is incremental.
-def monolith(path):
-    return f"monolith handled {path}"
+| Step | Migrated | `/reviews` served by | `/orders` served by |
+|---|---|---|---|
+| before the migration | nothing | monolith | monolith |
+| route switched | `/reviews` | new service | monolith |
+| rollback | nothing | monolith | monolith |
 
-def new_reviews(path):
-    return f"reviews-service handled {path}"
-
-MIGRATED = set()
-
-def facade(path):
-    handler = new_reviews if path in MIGRATED else monolith
-    return handler(path)
-
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.add("/reviews")                 # switch one route, the rest stays untouched
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.discard("/reviews")             # rollback is removing the route from the set
-print(facade("/reviews"))
-```
-
-Output:
-
-```text
-monolith handled /reviews
-monolith handled /orders
-reviews-service handled /reviews
-monolith handled /orders
-monolith handled /reviews
-```
 
 ### Walkthrough
 
-- While `MIGRATED` is empty, the monolith serves both routes.
-- `/reviews` was added to the set: this route went to the new service, while `/orders` stayed in the monolith. The rest of the code did not change.
-- Rollback is removing the route from the set: `/reviews` is served by the monolith again. Switching and rollback are instant.
-- Order of choice: first a part with clear boundaries that changes often or needs scaling ([02 · Decomposition](../02-decomposition/overview.en.md)); not the most tangled one.
+- While nothing is migrated the monolith serves both routes.
+- Switching `/reviews` sends that route to the new service while `/orders` stays in the monolith. Nothing else changes.
+- Rollback is switching the route back: the monolith serves `/reviews` again. Switching and rolling back are instant.
+- The order of choice: first a part with clear boundaries that changes often or needs scaling ([02 · Decomposition](../02-decomposition/overview.en.md)), not the most tangled one.
+
 
 ## Anti-corruption layer
 
-The old system uses its own model: strange field names, status codes. If a new service uses them directly, the old concepts "leak" and spoil the new model. An **anti-corruption layer** is a translator at the boundary: the only place that knows the old format.
+The old system uses its own model: odd field names, status codes. If the new service uses them directly, the old concepts leak in and spoil the new model. The **anti-corruption layer** is a translator at the boundary: the only place that knows the old format.
 
-```python
-# Anti-corruption layer: translate the legacy model into the new bounded context's own model.
-legacy_row = {"CUST_NM": "LOVELACE, ADA", "CUST_STAT": "A", "CR_LMT_X100": 150000}
-
-class Customer:                           # the new service's clean model
-    def __init__(self, name, active, credit_limit):
-        self.name, self.active, self.credit_limit = name, active, credit_limit
-
-def from_legacy(row):                     # the only place that knows the legacy format
-    last, first = [p.strip().title() for p in row["CUST_NM"].split(",")]
-    return Customer(f"{first} {last}", row["CUST_STAT"] == "A", row["CR_LMT_X100"] / 100)
-
-c = from_legacy(legacy_row)
-print(c.name, c.active, c.credit_limit)
+```mermaid
+flowchart LR
+    M[(Monolith)] -->|row in the old format| T[Translation layer]
+    T -->|Customer model| S[New service]
 ```
 
-Output:
+| Monolith field | Value | New model field | Value |
+|---|---|---|---|
+| `CUST_NM` | `"LOVELACE, ADA"` | `name` | `Ada Lovelace` |
+| `CUST_STAT` | `"A"` | `active` | yes |
+| `CR_LMT_X100` | `150000` | `credit_limit` | `1500.00` |
 
-```text
-Ada Lovelace True 1500.0
-```
 
 ### Walkthrough
 
-- From a monolith row (`CUST_NM: "LOVELACE, ADA"`, `CUST_STAT: "A"`, `CR_LMT_X100: 150000`) the layer built a clean model: `Ada Lovelace`, active, limit `1500.0`.
-- All knowledge of the old format (name order, status code, ×100 scale) is concentrated in `from_legacy`. The new service works only with `Customer`.
-- When the monolith disappears, only the layer is rewritten, not the whole service. This is the protection of a bounded context boundary ([02 · Decomposition](../02-decomposition/overview.en.md)).
+- From the monolith's row the layer builds a clean model: name `Ada Lovelace`, active, limit 1500.
+- All knowledge of the old format (name order, status code, ×100 scale) lives in the layer. The new service works only with its own model.
+- When the monolith is gone only the layer is rewritten, not the whole service. That is how the bounded context's boundary is protected ([02 · Decomposition](../02-decomposition/overview.en.md)).
+
 
 ## Branch by abstraction
 
-A module inside the monolith must be replaced without creating a long-lived branch. **Branch by abstraction**: 1) extract an interface; 2) hide the old implementation behind it; 3) add a new one (for example a call to the new service); 4) switch; 5) delete the old one.
+A module inside the monolith has to be replaced without a long-lived branch. **Branch by abstraction**: 1) extract an interface; 2) hide the old implementation behind it; 3) add a new one (say, a call to a new service); 4) switch; 5) delete the old one.
 
-```python
-# Branch by abstraction: hide the old implementation behind an interface, then swap it.
-class OldTax:
-    def tax(self, amount): return round(amount * 0.20, 2)
-
-class NewTaxService:                      # stands for a call to the extracted service
-    def tax(self, amount): return round(amount * 0.20, 2)
-
-class Compare:                            # shadow mode: both run, differences are logged, the old result is returned
-    def __init__(self, old, new): self.old, self.new, self.diffs = old, new, 0
-    def tax(self, amount):
-        a, b = self.old.tax(amount), self.new.tax(amount)
-        if a != b: self.diffs += 1
-        return a
-
-def invoice(tax_calc, amount):
-    return amount + tax_calc.tax(amount)
-
-shadow = Compare(OldTax(), NewTaxService())
-print([invoice(shadow, x) for x in (100, 250.5)], "diffs:", shadow.diffs)
-print("switched:", invoice(NewTaxService(), 100))
+```mermaid
+flowchart LR
+    I[Invoicing] --> A{{tax calculation interface}}
+    A --> C[Comparison: shadow mode]
+    C -->|answer to the user| O[Old calculation]
+    C -.->|compare only| N[New tax service]
 ```
 
-Output:
+| Invoice | Old calculation, total | New calculation, total | Difference | Answer to the user |
+|---|---|---|---|---|
+| 100 | 120.00 | 120.00 | none | 120.00 |
+| 250.50 | 300.60 | 300.60 | none | 300.60 |
 
-```text
-[120.0, 300.6] diffs: 0
-switched: 120.0
-```
 
 ### Walkthrough
 
-- `invoice` depends only on the `tax` interface, so the implementation can change.
-- In **shadow mode** (`Compare`) both implementations run, the old result is returned to the user, and differences are counted. Here `diffs: 0`: the new one computes the same, so switching is safe.
-- After switching (`switched: 120.0`) the new implementation runs. Shadow mode gives confidence before the switch and uncovers hidden rules of the old system.
+- Invoicing depends only on the tax calculation interface, so the implementation can be changed.
+- In **shadow mode** both implementations run, the user gets the old one's result, and differences are counted. There are none: the new one computes the same, so it is safe to switch.
+- After the switch the new implementation works. Shadow mode gives confidence before the switch and uncovers the old system's hidden rules.
+
 
 ## Data
 
@@ -230,17 +182,18 @@ The theory of styles is in [system design](../../../system-design/modules/11-arc
 
 ## Try it yourself
 
-1. In the shadow-mode model change the new tax rate to 0.21. What will the differences show and what does the user get?
-2. What happens on rolling back a route in strangler fig?
-3. Where in an anti-corruption layer must the old-format parsing logic live?
+1. In shadow mode the new calculation uses a 21% tax rate instead of 20%. What does the comparison show and what does the user get?
+2. What happens when a route is rolled back in the strangler fig?
+3. Where in the anti-corruption layer should the parsing of the old format live?
 
 <details><summary>Answers</summary>
 
-1. `diffs: 2`: both calls diverged. The user still gets the old implementation's result (`[120.0, 300.6]`), and after switching would have received `121.0`: the error is found before release.
-2. The route is removed from the set and the facade sends it to the monolith again: rollback is instant.
-3. Only in the translating layer (`from_legacy`): the rest of the code does not know the old format.
+1. A difference on both invoices (121.00 against 120.00 and 303.11 against 300.60). The user gets the old implementation's result, so the error is found before anyone sees it.
+2. The facade sends the route to the monolith again: rollback is instant.
+3. Only in the translation layer: the rest of the code does not know the old format.
 
 </details>
+
 
 ## Common beginner mistakes
 

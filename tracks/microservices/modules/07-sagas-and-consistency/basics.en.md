@@ -7,9 +7,9 @@ doc: basics
 slug: 07-sagas-and-consistency
 part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Sagas and consistency: basics
@@ -24,7 +24,7 @@ In a monolith, placing an order is one transaction: all or nothing ([01 · What 
 
 The module relies on database per service ([04 · Data in microservices](../04-data-management/overview.en.md)), asynchronous messages and idempotency ([03 · Service communication](../03-communication/overview.en.md)) and call resilience ([06 · Resilience](../06-resilience/overview.en.md)). By the end the reader can:
 
-- describe a saga, its steps and compensations, and run one on a model;
+- describe a saga, its steps and compensations, and trace one step by step;
 - explain how choreography differs from orchestration;
 - use a transactional outbox so events are not lost, and understand why idempotent consumers are needed.
 
@@ -36,7 +36,7 @@ Formally one can use **two-phase commit**: the coordinator asks all participants
 
 ## A saga: steps and compensations
 
-A **saga** is a sequence of local transactions, one in each service. If a step fails, **compensations** are executed: actions that undo the results of earlier steps, in reverse order.
+A **saga** is a sequence of local transactions, one in each service. If a step fails, **compensations** run: actions that undo the result of the previous steps, in reverse order.
 
 ```mermaid
 flowchart LR
@@ -45,62 +45,25 @@ flowchart LR
     CB --> CA[release reservation]
 ```
 
-```python
-class SagaFailed(Exception): pass
+A trace of an order whose card is declined (stock before the saga is 5):
 
-def run_saga(steps, log):
-    """steps: list of (name, action, compensation). On failure undo completed steps in reverse order."""
-    done = []
-    for name, action, compensate in steps:
-        try:
-            action()
-            log.append(f"do   {name}")
-            done.append((name, compensate))
-        except Exception as e:
-            log.append(f"FAIL {name}: {e}")
-            for done_name, comp in reversed(done):
-                comp()
-                log.append(f"undo {done_name}")
-            raise SagaFailed(name) from e
-    return "completed"
+| # | Action | Stock | Order |
+|---|---|---|---|
+| 1 | reserve stock | 4 | none |
+| 2 | create order | 4 | created |
+| 3 | charge payment: card declined | 4 | created |
+| 4 | compensation: cancel order | 4 | cancelled |
+| 5 | compensation: release reservation | 5 | cancelled |
 
-state = {"stock": 5, "order": None, "paid": False}
-def reserve():   state["stock"] -= 1
-def release():   state["stock"] += 1
-def create():    state["order"] = "created"
-def cancel():    state["order"] = "cancelled"
-def charge():    raise RuntimeError("card declined")
-def refund():    state["paid"] = False
-
-steps = [("reserve stock", reserve, release), ("create order", create, cancel), ("charge card", charge, refund)]
-log = []
-try:
-    run_saga(steps, log)
-except SagaFailed as e:
-    print("saga failed at:", e)
-print("\n".join(log))
-print("final state:", state)
-```
-
-Output:
-
-```text
-saga failed at: charge card
-do   reserve stock
-do   create order
-FAIL charge card: card declined
-undo create order
-undo reserve stock
-final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
-```
 
 ### Walkthrough
 
-- Two steps ran (`do reserve stock`, `do create order`), the third failed (`FAIL charge card: card declined`).
-- Then the compensations in reverse order: first `undo create order`, then `undo reserve stock`. The order is reversed because steps may depend on each other.
-- Final state: stock 5 (the reservation is returned), order `cancelled`. The order did not vanish: a compensation is a **new business action** (cancellation), not a rollback. While the saga ran, the system had visible intermediate states (a reservation without payment).
-- Difference from a database transaction: a transaction has no "visible" gap, a saga does. Hence the business needs statuses such as "awaiting payment" and protection from parallel operations on the same entity.
-- A compensation can itself fail, so it must be idempotent and retried until it succeeds.
+- Two steps were done, the third failed.
+- Compensations run in reverse order: first cancel the order, then release the reservation. The order is reversed because steps may depend on each other.
+- The stock is back to 5, but the order did not disappear, it became cancelled: a compensation is a **new business action**, not a rollback. While the saga ran, intermediate states were visible in the system (a reservation without payment).
+- The difference from a database transaction: a transaction has no visible interval, a saga does. So the business needs statuses like "awaiting payment" and protection from concurrent operations on the same entity.
+- A compensation can fail too, so it must be idempotent and retried until it succeeds.
+
 
 ## Choreography and orchestration
 
@@ -108,141 +71,95 @@ A saga can be coordinated in two ways.
 
 **Choreography**: there is no centre, each service listens to events and publishes its own.
 
-```python
-# Choreography: no coordinator, services react to each other's events.
-from collections import defaultdict
-
-CARD_OK = True
-handlers = defaultdict(list)
-log = []
-def on(event):
-    def deco(fn): handlers[event].append(fn); return fn
-    return deco
-def publish(event, **data):
-    log.append(event)
-    for h in handlers[event]: h(**data)
-
-@on("OrderPlaced")
-def stock_reserve(order_id):
-    publish("StockReserved", order_id=order_id)
-
-@on("StockReserved")
-def billing_charge(order_id):
-    publish("PaymentTaken" if CARD_OK else "PaymentFailed", order_id=order_id)
-
-@on("PaymentFailed")
-def stock_release(order_id):
-    publish("StockReleased", order_id=order_id)
-
-@on("PaymentTaken")
-def shipping_start(order_id):
-    publish("ShipmentCreated", order_id=order_id)
-
-publish("OrderPlaced", order_id=1)
-print("happy path:", " -> ".join(log)); log.clear()
-
-CARD_OK = False                      # the card is declined
-publish("OrderPlaced", order_id=2)
-print("card declined:", " -> ".join(log))
+```mermaid
+flowchart LR
+    O[OrderPlaced] -->|stock| S[StockReserved]
+    S -->|billing: card accepted| P[PaymentTaken]
+    P -->|delivery| SH[ShipmentCreated]
+    S -->|billing: card declined| F[PaymentFailed]
+    F -->|stock| R[StockReleased]
 ```
 
-Output:
+| Order | Chain of events |
+|---|---|
+| successful | `OrderPlaced → StockReserved → PaymentTaken → ShipmentCreated` |
+| card declined | `OrderPlaced → StockReserved → PaymentFailed → StockReleased` |
 
-```text
-happy path: OrderPlaced -> StockReserved -> PaymentTaken -> ShipmentCreated
-card declined: OrderPlaced -> StockReserved -> PaymentFailed -> StockReleased
-```
 
 ### Walkthrough
 
-- Happy path: `OrderPlaced → StockReserved → PaymentTaken → ShipmentCreated`. Nobody called another service directly: each service reacted to an event.
-- Payment failure: `PaymentFailed → StockReleased`. The compensation (release the reservation) is triggered by an event, not by a coordinator.
-- Plus: services are loosely coupled, and a subscriber (say, analytics) can be added without changing the others.
-- Minus: the saga logic is spread over handlers, and from the logs it is hard to tell which step is current and what comes next. As steps grow, choreography turns into "event spaghetti".
+- Nobody called another service directly: each reacted to an event.
+- The compensation (release the reservation) is triggered by the `PaymentFailed` event, not by a coordinator.
+- Plus: services are loosely coupled, a subscriber (analytics, say) can be added without changing the others.
+- Minus: the saga logic is spread over handlers, and the logs hardly show which step it is at and what comes next. As the number of steps grows, choreography turns into "event spaghetti".
 
-**Orchestration**: a central component, the **orchestrator**, knows the steps, sends commands and decides what to do on failure (like `run_saga` above). Plus: the whole process is in one place, easy to change and observe. Minus: the orchestrator is one more component, and it is important not to put the services' business rules into it.
+**Orchestration**: a central component, the **orchestrator**, knows the steps, sends commands and decides what to do on failure.
+
+```mermaid
+sequenceDiagram
+    participant O as Orchestrator
+    participant S as Stock
+    participant Z as Orders
+    participant P as Payment
+    O->>S: reserve
+    O->>Z: create order
+    O->>P: charge
+    P-->>O: declined
+    O->>Z: cancel order
+    O->>S: release reservation
+```
+
+Plus: the whole process is in one place, easy to change and observe. Minus: the orchestrator is one more component, and the services' business rules must not leak into it.
 
 | Criterion | Choreography | Orchestration |
 |---|---|---|
-| service coupling | loose | services are coupled to the orchestrator |
-| process visibility | spread across services | in one place |
+| coupling of services | loose | services depend on the orchestrator |
+| process visibility | spread over services | in one place |
 | number of steps | suits 2–4 | suits long processes |
-| risk | event cycles, "spaghetti" | a "god" orchestrator |
-| process changes | in several services | in the orchestrator |
+| risk | event cycle, "spaghetti" | a "god" orchestrator |
+| changing the process | in several services | in the orchestrator |
+
 
 ## Reliable event publication: outbox
 
-A saga relies on events, but how do you guarantee that an event is published once the service has written its changes to the database? Naively: write to the database, then send to the broker. Between these two actions the process can crash, or the broker can be unavailable.
+A saga relies on events, but how do you guarantee that the event is published once the service has written its changes to the database? The naive way: write to the database, then send to the broker. Between these two actions the process can crash and the broker can be down.
 
-```python
-import sqlite3
-
-def make_db():
-    db = sqlite3.connect(":memory:")
-    db.executescript("""
-        CREATE TABLE orders (id INTEGER PRIMARY KEY, status TEXT);
-        CREATE TABLE outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT, sent INTEGER DEFAULT 0);
-    """)
-    return db
-
-class Broker:
-    def __init__(self): self.up = True; self.messages = []
-    def publish(self, msg):
-        if not self.up: raise ConnectionError("broker down")
-        self.messages.append(msg)
-
-# 1. Dual write: save the order, then publish. A crash in between loses the event.
-db, broker = make_db(), Broker()
-db.execute("INSERT INTO orders VALUES (1, 'placed')"); db.commit()
-broker.up = False
-try:
-    broker.publish("OrderPlaced:1")
-except ConnectionError:
-    pass
-print("dual write: order saved =", db.execute("SELECT COUNT(*) FROM orders").fetchone()[0],
-      "| events published =", len(broker.messages), "(event lost)")
-
-# 2. Outbox: the event is written in the same transaction as the order; a relay publishes it later.
-db, broker = make_db(), Broker()
-with db:
-    db.execute("INSERT INTO orders VALUES (1, 'placed')")
-    db.execute("INSERT INTO outbox (event) VALUES ('OrderPlaced:1')")
-broker.up = False
-
-def relay():
-    for row_id, event in db.execute("SELECT id, event FROM outbox WHERE sent = 0").fetchall():
-        try:
-            broker.publish(event)
-        except ConnectionError:
-            return "broker down, will retry"
-        db.execute("UPDATE outbox SET sent = 1 WHERE id = ?", (row_id,)); db.commit()
-    return "relayed"
-
-print("outbox, broker down:", relay(), "| published =", len(broker.messages))
-broker.up = True
-print("outbox, broker up:  ", relay(), "| published =", len(broker.messages))
-
-# The relay may crash after publishing but before marking 'sent': the event is published twice.
-db.execute("UPDATE outbox SET sent = 0"); db.commit()
-relay()
-print("after a relay crash and restart: published =", len(broker.messages), "(duplicate -> consumer must be idempotent)")
+```mermaid
+sequenceDiagram
+    participant S as Order service
+    participant DB as Database
+    participant R as Relay
+    participant B as Broker
+    Note over S,B: dual write
+    S->>DB: save the order
+    S--xB: publish (broker down)
+    Note over B: the event is lost
+    Note over S,B: outbox
+    S->>DB: in one transaction: order + outbox row
+    R->>DB: read unsent rows
+    R--xB: broker down, retry later
+    R->>B: publish
+    Note over R: crashes before marking "sent"
+    R->>DB: after restart reads the row again
+    R->>B: publish once more (duplicate)
+    R->>DB: mark "sent"
 ```
 
-Output:
+| Variant | Order saved | Events in the broker |
+|---|---|---|
+| dual write, broker down | yes | 0 — lost |
+| outbox, broker down | yes | 0, the row waits |
+| outbox, broker back | yes | 1 |
+| relay crashed after publishing | yes | 2 — a duplicate |
 
-```text
-dual write: order saved = 1 | events published = 0 (event lost)
-outbox, broker down: broker down, will retry | published = 0
-outbox, broker up:   relayed | published = 1
-after a relay crash and restart: published = 2 (duplicate -> consumer must be idempotent)
-```
 
 ### Walkthrough
 
-- **Dual write**: the order is saved (`order saved = 1`), but publication failed and the event is lost (`events published = 0`). The data is in the database, but the other services learn nothing.
-- **Transactional outbox**: the event is written to the `outbox` table in the same transaction as the order: both results are either saved or not. A separate process (the relay) reads unmarked records and publishes them.
-- The broker is unavailable: the relay cannot send (`broker down, will retry`), and the record stays unsent. After recovery the event goes out (`published = 1`).
-- If the relay crashed after publishing but before marking "sent", the event is sent again (`published = 2`). This is the "at least once" guarantee, so the consumer must be **idempotent**, for example by storing processed message ids in an inbox table in the same transaction as the result ([03 · Service communication](../03-communication/overview.en.md)).
+- **Dual write**: the data is in the database, but the other services learn nothing.
+- **Transactional outbox**: the event is written to an `outbox` table in the same transaction as the order: both are saved or neither. A separate process, the relay, reads unsent rows and publishes them.
+- While the broker is down the row stays unsent and goes out after recovery.
+- If the relay crashed after publishing but before marking "sent", the event goes out again. This is at-least-once delivery, so the consumer must be **idempotent**, for example by keeping the ids of processed messages in an inbox table in one transaction with the result ([03 · Communication](../03-communication/overview.en.md)).
+
 
 ## A scenario: checkout step by step
 
@@ -297,17 +214,18 @@ The theory of consistency is in [distributed systems](../../../distributed-syste
 
 ## Try it yourself
 
-1. In the saga model make the second step (`create order`) fail. Which compensations run?
-2. What happens to an event if the relay first marks the record "sent" and then publishes and crashes between the two?
-3. In the choreography add a subscriber that computes metrics from `PaymentTaken`. Do the other services need to change?
+1. In the order saga the second step, creating the order, failed. Which compensations run?
+2. What happens to the event if the relay first marks the row "sent" and then publishes and crashes between the two?
+3. A subscriber that counts metrics on `PaymentTaken` is added to the choreography. Do other services have to change?
 
 <details><summary>Answers</summary>
 
-1. Only `undo reserve stock`: only completed steps are compensated; the failed step and the following ones did not run.
-2. The event is lost: the record is already marked, but nothing was published. Hence the order is: publish first, then mark (with the risk of a duplicate, which an idempotent consumer absorbs).
-3. No: the subscriber simply listens to the event. This is a strength of choreography.
+1. Only releasing the reservation: only completed steps are compensated, the failed step and those after it never ran.
+2. The event is lost: the row is already marked but nothing was published. So the order is publish first, then mark (with the risk of a duplicate, absorbed by an idempotent consumer).
+3. No: the subscriber just listens to the event. That is a strength of choreography.
 
 </details>
+
 
 ## Common beginner mistakes
 

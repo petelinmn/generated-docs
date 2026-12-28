@@ -7,9 +7,9 @@ doc: exercises
 slug: 16-organization
 part: 3
 tags: [conways-law, team-topologies, ownership, cognitive-load, platform-team, organization]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Organisation and Conway's law
@@ -20,11 +20,9 @@ updated: 2026-12-23
 
 ## 1. 🟢 Handoffs
 
-**Task:** For 5 features and three layers (one team per layer) count the handoffs between teams if every feature touches all layers; compare with teams by feature.
+**Task:** There are 5 features and three layers, each layer with its own team. Count the handoffs between teams if every feature touches all layers, and compare with feature teams.
 
-**Expected result:**
-
-handoffs: 10 vs 0
+**Expected result:** 10 handoffs against 0.
 
 <details><summary>Hint</summary>
 
@@ -34,51 +32,54 @@ Handoffs per feature are one fewer than the number of teams.
 
 <details><summary>Solution</summary>
 
-```python
-features, layers = 5, 3
-layered = features * (layers - 1)      # each feature crosses every layer team
-owned = features * 0                   # one team owns the whole feature
-print(f"handoffs: {layered} vs {owned}")
+```mermaid
+flowchart LR
+    F[feature] --> A[UI team] -->|handoff 1| B[backend team] -->|handoff 2| C[database team]
 ```
 
-```text
-handoffs: 10 vs 0
-```
+| Structure | Teams per feature | Handoffs per feature | Handoffs for 5 features |
+|---|---|---|---|
+| by layer | 3 | 2 | 10 |
+| by feature | 1 | 0 | 0 |
 
-With layered teams each feature passes through three teams, that is two handoffs.
+Each handoff is a queue and an approval.
 
 </details>
 
+
 ## 2. 🟡 The load limit
 
-**Task:** Write `max_services(team_size, per_service=2.5, limit=3)` returning the largest number of services at which the load per person does not exceed the threshold. Check for a team of 5.
+**Task:** Keeping a service costs 2.5 units of work, and no more than 3 per person is acceptable. Derive the rule for how many services a team can hold and apply it to a team of 5. What if it has 8 services?
 
-**Expected result:**
-
-6
+**Expected result:** no more than 6 services.
 
 <details><summary>Hint</summary>
 
-load = services * per_service / team_size; solve the inequality.
+The load per person is services × 2.5 / team size.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-def max_services(team_size, per_service=2.5, limit=3):
-    return int(limit * team_size // per_service)
+From `services × 2.5 / people ≤ 3` it follows that there are at most `3 × people / 2.5` services, rounded down. For five people that is 6.
 
-print(max_services(5))
+| Services | Load per person | Assessment |
+|---|---|---|
+| 6 | 3.0 | at the limit |
+| 7 | 3.5 | overloaded |
+| 8 | 4.0 | overloaded |
+
+```mermaid
+flowchart TD
+    X[8 services for a team of 5] --> A{do services change together?}
+    A -->|yes| M[merge them]
+    A -->|no| T[hand some to another team<br/>or lower the cost with a platform]
 ```
 
-```text
-6
-```
-
-With 6 services the load is 6 × 2.5 / 5 = 3.0; a seventh would overload the team. The numbers are conventional: real load is measured by incidents and changes.
+The numbers are arbitrary: real load is measured from incidents and changes.
 
 </details>
+
 
 ## 3. 🔴 Team boundaries
 

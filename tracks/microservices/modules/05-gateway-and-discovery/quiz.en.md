@@ -7,9 +7,9 @@ doc: quiz
 slug: 05-gateway-and-discovery
 part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: Gateway and service discovery
@@ -138,7 +138,7 @@ updated: 2026-12-23
 
 </details>
 
-## 9. 🔴 Why did round robin give a wait of about 894 ms with three instances in the model?
+## 9. 🔴 Three instances, one four times slower. Why does the wait grow to hundreds of milliseconds under round-robin?
 
 - A) The network is slow
 - B) The slow instance gets a third of the flow and cannot cope, its queue grows

@@ -7,9 +7,9 @@ doc: advanced
 slug: 19-case-study
 part: 3
 tags: [case-study, architecture, saga, outbox, idempotency, modular-monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # A whole-system walkthrough: advanced

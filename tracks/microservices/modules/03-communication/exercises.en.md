@@ -7,9 +7,9 @@ doc: exercises
 slug: 03-communication
 part: 1
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Service communication
@@ -20,42 +20,30 @@ updated: 2026-12-23
 
 ## 1. 🟢 An idempotent consumer
 
-**Task:** Complete a handler that does not repeat the effect when the same message id is delivered again.
-
-**Expected result:**
-
-3 effects from 5 deliveries
+**Task:** a consumer receives five messages with ids `a`, `b`, `a`, `c`, `b`. How many effects should there be and how should the handler work?
 
 <details><summary>Hint</summary>
 
-Keep a set of already processed ids.
+The consumer has to remember what it has already processed.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-processed, effects = set(), 0
+Three effects from five deliveries.
 
-def handle(message_id: str) -> None:
-    global effects
-    if message_id in processed:
-        return
-    processed.add(message_id)
-    effects += 1
+| Delivery | Already processed? | Action |
+|---|---|---|
+| `a` | no | run, remember |
+| `b` | no | run, remember |
+| `a` | yes | skip |
+| `c` | no | run, remember |
+| `b` | yes | skip |
 
-for mid in ["a", "b", "a", "c", "b"]:
-    handle(mid)
-print(effects, "effects from 5 deliveries")
-```
-
-```text
-3 effects from 5 deliveries
-```
-
-In a real system the set is stored in the database and updated in the same transaction as the result.
+In a real system the list of processed ids is stored in a database and updated in the same transaction as the result.
 
 </details>
+
 
 ## 2. 🟡 Choosing a style
 

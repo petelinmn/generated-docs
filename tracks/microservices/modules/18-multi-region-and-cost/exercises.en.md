@@ -7,9 +7,9 @@ doc: exercises
 slug: 18-multi-region-and-cost
 part: 3
 tags: [multi-region, replication, rpo-rto, active-active, finops, data-residency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Multiple regions and cost
@@ -20,11 +20,9 @@ updated: 2026-12-23
 
 ## 1. 🟢 Loss on failure
 
-**Task:** For a replication lag of 2 seconds and 150 writes per second compute the possible loss of writes when the primary region fails.
+**Task:** Replication lag is 2 seconds and the write rate 150 writes per second. How many writes can be lost when the primary region fails, and what does it mean for payment data?
 
-**Expected result:**
-
-up to 300 writes lost
+**Expected result:** up to 300 writes.
 
 <details><summary>Hint</summary>
 
@@ -34,51 +32,48 @@ Multiply the write rate by the lag.
 
 <details><summary>Solution</summary>
 
-```python
-rate, lag = 150, 2
-print(f"up to {rate * lag} writes lost")
+```mermaid
+flowchart LR
+    W[150 writes per second] --> L[2 s lag] --> X[up to 300 writes never reached the copy]
 ```
 
-```text
-up to 300 writes lost
-```
-
-This value is an RPO estimate in writes. For payment data it must be zero, so synchronous replication is applied there.
+`150 × 2 = 300`. This is an RPO estimate in writes. For payment data the loss must be zero, so synchronous replication is used there, paid for with latency on every write. Lag grows under load, so the estimate uses the worst measured value and a metric watches it.
 
 </details>
 
+
 ## 2. 🟡 The nearest live region
 
-**Task:** Implement choosing the nearest live region from a latency table. For a user in `us` with `us` down and `eu`, `asia` alive print the chosen region.
+**Task:** Latencies from the US: 110 ms to `eu`, 180 ms to `asia`. Describe the region selection rule and say where a US user goes when `us` fails. What else must be checked before switching?
 
-**Expected result:**
-
-eu
+**Expected result:** to `eu`.
 
 <details><summary>Hint</summary>
 
-Among live regions take the minimum by latency.
+Take the minimum latency among live regions, but latency alone is not enough.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-RTT = {("us", "eu"): 110, ("us", "asia"): 180}
-
-def pick(user, alive):
-    return min(alive, key=lambda r: RTT[(user, r)])
-
-print(pick("us", ["eu", "asia"]))
+```mermaid
+flowchart TD
+    A[live regions by health checks] --> B[keep those with capacity and the user's data]
+    B --> C[take the lowest latency]
+    C --> D{is there one?}
+    D -->|no| E[degraded mode]
 ```
 
-```text
-eu
-```
+| Region | State | Latency from the US | Chosen |
+|---|---|---|---|
+| `us` | failed | — | no |
+| `eu` | alive | 110 ms | yes |
+| `asia` | alive | 180 ms | no |
 
-Of the two live regions `eu` is closer to `us` (110 ms against 180).
+Before switching, check spare capacity and quotas, replica lag and data residency requirements: the law may forbid serving the user in another jurisdiction.
 
 </details>
+
 
 ## 3. 🔴 Is a second region needed
 

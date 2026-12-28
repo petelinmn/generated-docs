@@ -8,7 +8,7 @@ slug: 01-what-are-microservices
 part: 1
 tags: [microservices, monolith, quiz]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Quiz: what microservices are
@@ -87,13 +87,16 @@ updated: 2026-12-23
 
 </details>
 
-## 6. 🟡 What does the code print?
+## 6. 🟡 A chain of calls
 
-```python
-GRAPH = {"a": ["b"], "b": ["c"], "c": []}
-depth = lambda n: 1 + max((depth(m) for m in GRAPH[n]), default=0)
-print(depth("a"))
+Service `a` calls `b` synchronously, and `b` calls `c` synchronously.
+
+```mermaid
+flowchart LR
+    a --> b --> c
 ```
+
+How many links does the latency of a request to `a` add up over?
 
 - A) 1
 - B) 2
@@ -102,14 +105,12 @@ print(depth("a"))
 
 <details><summary>Answer</summary>
 
-```text
-3
-```
+**C.** The chain `a → b → c` is three services: all three must be available and their delays add up.
 
-**C.** The depth of the chain `a → b → c` is three nodes: `depth(c)=1`, `depth(b)=2`, `depth(a)=3`. The same metric is called `longest_chain` in the module and shows how much latency and the risk of unavailability grow.
 → [Advanced](advanced.en.md)
 
 </details>
+
 
 ## 7. 🟡 What does Conway's law predict for three teams "interface", "logic", "data"?
 
@@ -148,7 +149,7 @@ print(depth("a"))
 
 <details><summary>Answer</summary>
 
-**C.** `1 − 0.99^100 ≈ 0.634`. The simulation in the expert level gave 63.5 %. A forgets the number of calls, B is the value for 10 calls.
+**C.** `1 − 0.99^100 ≈ 0.634`. A forgets the number of calls, B is the value for 10 calls.
 → [Expert](expert.en.md)
 
 </details>

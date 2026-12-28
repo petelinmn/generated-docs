@@ -7,9 +7,9 @@ doc: basics
 slug: 08-event-driven
 part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Событийно-ориентированная архитектура: базовая теория
@@ -43,141 +43,75 @@ updated: 2026-12-23
 
 ```mermaid
 flowchart LR
-    E1[OrderPlaced] --> E2[ItemAdded] --> E3[OrderPaid]
-    E1 & E2 & E3 --> S[Текущее состояние]
+    E1[1. OrderPlaced: book ×1] --> E2[2. ItemAdded: pen ×2] --> E3[3. OrderPaid]
 ```
 
-```python
-# Event sourcing: state is a fold over an append-only event log.
-events = []
+| Применено событий | Статус | Состав |
+|---|---|---|
+| 0 | заказа нет | — |
+| 1 | `placed` | book ×1 |
+| 2 | `placed` | book ×1, pen ×2 |
+| 3 | `paid` | book ×1, pen ×2 |
 
-def append(kind, **data):
-    events.append({"seq": len(events) + 1, "kind": kind, **data})
-
-def apply(state, e):
-    if e["kind"] == "OrderPlaced":
-        return {"status": "placed", "items": dict(e["items"])}
-    if e["kind"] == "ItemAdded":
-        items = dict(state["items"])
-        items[e["sku"]] = items.get(e["sku"], 0) + e["qty"]
-        return {**state, "items": items}
-    if e["kind"] == "OrderPaid":
-        return {**state, "status": "paid"}
-    return state
-
-def replay(upto=None):
-    state = {}
-    for e in events[:upto]:
-        state = apply(state, e)
-    return state
-
-append("OrderPlaced", items={"book": 1})
-append("ItemAdded", sku="pen", qty=2)
-append("OrderPaid")
-print("now      :", replay())
-print("after 2  :", replay(2))
-print("log size :", len(events))
-```
-
-Вывод:
-
-```text
-now      : {'status': 'paid', 'items': {'book': 1, 'pen': 2}}
-after 2  : {'status': 'placed', 'items': {'book': 1, 'pen': 2}}
-log size : 3
-```
 
 ### Разбор
 
-- `now` — состояние после всех трёх событий: заказ оплачен, в нём книга и две ручки.
-- `after 2` — состояние на момент после двух событий: статус ещё `placed`. Перемотка во времени получилась бесплатно: достаточно применить не все события.
-- Журнал только дополняется (`append`), события не меняются. Исправление ошибки — новое событие, а не правка старого.
-- Функция `apply` чистая: из состояния и события получается новое состояние. Поэтому свёртка детерминирована.
+- Последняя строка таблицы — состояние после всех трёх событий: заказ оплачен, в нём книга и две ручки.
+- Строка с двумя событиями — состояние на тот момент: статус ещё `placed`. Перемотка во времени получается бесплатно: достаточно применить не все события.
+- Журнал только дополняется, события не меняются. Исправление ошибки — новое событие, а не правка старого.
+- Функция свёртки чистая: из состояния и события получается новое состояние. Поэтому результат детерминирован.
 
 Что это даёт: полный аудит (кто и что менял), возможность отладки (воспроизвести), построение любых новых представлений из прошлых событий. Цена: журнал растёт, запросы «текущее состояние» требуют свёртки или проекции.
+
 
 ## CQRS и проекции
 
 Читать журнал для каждого запроса неудобно. **CQRS** (command query responsibility segregation) разделяет **модель записи**, которая принимает команды и добавляет события, и **модель чтения**, оптимизированную под запросы. Модель чтения строит **проекция**: процесс, который читает события и обновляет удобную таблицу.
 
-```python
-# CQRS: a write model appends events, a read model is a projection built from them.
-log = []
-read_model = {}      # customer -> total spent (denormalised for queries)
-checkpoint = 0       # how many events the projection has consumed
-
-def command_pay(order_id, customer, amount):
-    log.append({"kind": "OrderPaid", "order": order_id, "customer": customer, "amount": amount})
-
-def project():
-    global checkpoint
-    while checkpoint < len(log):
-        e = log[checkpoint]
-        if e["kind"] == "OrderPaid":
-            read_model[e["customer"]] = read_model.get(e["customer"], 0) + e["amount"]
-        checkpoint += 1
-
-command_pay(1, "ada", 30)
-command_pay(2, "ada", 20)
-command_pay(3, "bob", 10)
-print("before projection:", read_model)
-project()
-print("after projection :", read_model)
-
-# Rebuild from scratch: a projection is disposable.
-read_model.clear(); checkpoint = 0
-project()
-print("rebuilt          :", read_model)
+```mermaid
+flowchart LR
+    C[Команда: оплатить] --> W[Модель записи] --> L[(Журнал событий)]
+    L --> P[Проекция<br/>хранит checkpoint]
+    P --> R[(Сумма по клиентам)]
+    Q[Запрос] --> R
 ```
 
-Вывод:
+Три события `OrderPaid`: заказ 1 (ada, 30), заказ 2 (ada, 20), заказ 3 (bob, 10).
 
-```text
-before projection: {}
-after projection : {'ada': 50, 'bob': 10}
-rebuilt          : {'ada': 50, 'bob': 10}
-```
+| Момент | checkpoint | Модель чтения |
+|---|---|---|
+| команды выполнены, проекция ещё не работала | 0 | пусто |
+| проекция прочитала журнал | 3 | ada: 50, bob: 10 |
+| модель удалена, checkpoint сброшен | 0 | пусто |
+| проекция прочитала журнал заново | 3 | ada: 50, bob: 10 |
+
 
 ### Разбор
 
-- После команд журнал заполнен, но модель чтения пуста (`before projection: {}`): проекция ещё не выполнилась. Это и есть **итоговая согласованность**: чтение отстаёт от записи.
-- После `project()` модель содержит суммы по клиентам (`ada: 50`, `bob: 10`).
+- После команд журнал заполнен, но модель чтения пуста: проекция ещё не выполнилась. Это и есть **итоговая согласованность**: чтение отстаёт от записи.
+- После проекции модель содержит суммы по клиентам (`ada: 50`, `bob: 10`).
 - Позиция `checkpoint` запоминает, сколько событий уже обработано: проекция продолжает с места остановки, а не с начала.
-- Проекцию можно удалить и построить заново (`rebuilt` совпала с исходной): она производна от журнала. Поэтому легко добавить новое представление для нового запроса: достаточно выполнить проекцию над старыми событиями.
+- Проекцию можно удалить и построить заново с тем же результатом: она производна от журнала. Поэтому легко добавить новое представление для нового запроса: достаточно выполнить проекцию над старыми событиями.
+
 
 ## События меняются: версии
 
 Событие хранится годами, а код меняется. Если вместо `name` появилось `first` и `last`, старые события нельзя переписать (журнал неизменяем). Поэтому при чтении старое событие преобразуют к текущей форме: **upcasting**.
 
-```python
-# Event schema evolution: an upcaster converts old events to the current shape on read.
-stored = [
-    {"v": 1, "kind": "CustomerRenamed", "name": "Ada Lovelace"},          # old: one field
-    {"v": 2, "kind": "CustomerRenamed", "first": "Ada", "last": "King"},  # new: two fields
-]
-
-def upcast(e):
-    if e["kind"] == "CustomerRenamed" and e["v"] == 1:
-        first, _, last = e["name"].partition(" ")
-        return {"v": 2, "kind": e["kind"], "first": first, "last": last}
-    return e
-
-for e in stored:
-    u = upcast(e)
-    print(f"v{e['v']} -> v{u['v']}: {u['first']} {u['last']}")
+```mermaid
+flowchart LR
+    S1["v1 в журнале<br/>name: Ada Lovelace"] --> U{upcaster}
+    S2["v2 в журнале<br/>first: Ada, last: King"] --> U
+    U --> A["форма v2<br/>first: Ada, last: Lovelace"]
+    U --> B["форма v2<br/>first: Ada, last: King"]
 ```
 
-Вывод:
-
-```text
-v1 -> v2: Ada Lovelace
-v2 -> v2: Ada King
-```
 
 ### Разбор
 
 - Событие версии 1 содержит одно поле `name`, версии 2 — два поля.
-- `upcast` превращает v1 в v2 при чтении (`v1 -> v2: Ada Lovelace`), а события v2 остаются как есть (`v2 -> v2`). Остальной код видит только текущую форму.
+- Upcaster превращает v1 в v2 при чтении, а события v2 остаются как есть. Остальной код видит только текущую форму, а в журнале ничего не меняется.
+
 
 ## Сценарий: история заказа и отчёты
 
@@ -271,17 +205,18 @@ v2 -> v2: Ada King
 
 ## Попробуйте сами
 
-1. В модели event sourcing добавьте событие `ItemAdded` для `book` ещё на 3 штуки. Сколько книг в состоянии?
-2. Что произойдёт с проекцией из CQRS, если вызвать `project()` дважды подряд?
-3. Что случится, если в `upcast` не обработать версию 1?
+1. В трассу event sourcing добавьте после третьего события ещё один `ItemAdded`: `book` на 3 штуки. Сколько книг в состоянии?
+2. Что произойдёт с проекцией из CQRS, если запустить её дважды подряд без новых событий?
+3. Что случится, если upcaster не обрабатывает версию 1?
 
 <details><summary>Ответы</summary>
 
 1. Четыре: `1 + 3`. Свёртка складывает количества одного товара.
 2. Ничего нового: `checkpoint` уже равен длине журнала, поэтому события не обрабатываются повторно.
-3. Код, ожидающий `first`/`last`, упадёт на событии v1 (`KeyError`): в старом событии есть только `name`.
+3. Код, ожидающий `first` и `last`, откажет на событии v1: в старом событии есть только `name`.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

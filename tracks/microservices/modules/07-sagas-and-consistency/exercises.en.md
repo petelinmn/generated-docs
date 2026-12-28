@@ -7,9 +7,9 @@ doc: exercises
 slug: 07-sagas-and-consistency
 part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Sagas and consistency
@@ -20,91 +20,77 @@ updated: 2026-12-23
 
 ## 1. 🟢 An idempotent compensation
 
-**Task:** Make releasing a reservation idempotent: a repeated call with the same reservation id must not increase the stock.
+**Task:** The "release reservation" compensation can arrive again. Before it the stock is 4 and there is one active reservation, `r1`. Design the release so that a repeated call with the same id does not increase the stock.
 
-**Expected result:**
-
-stock after two releases: 5
+**Expected result:** after two `release r1` calls the stock is 5.
 
 <details><summary>Hint</summary>
 
-Keep a set of reservations that were already released.
+The service must remember the state of each reservation, not just the stock.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-stock = 4
-reservations = {"r1"}     # active reservations
-released = set()
+A reservation has an id and a status, and the stock changes only together with a status transition.
 
-def release(reservation_id):
-    global stock
-    if reservation_id in released or reservation_id not in reservations:
-        return
-    released.add(reservation_id)
-    stock += 1
-
-release("r1")
-release("r1")             # a repeated compensation
-print("stock after two releases:", stock)
+```mermaid
+stateDiagram-v2
+    [*] --> Active: reserve, stock −1
+    Active --> Released: release, stock +1
+    Released --> Released: repeated release, nothing changes
 ```
 
-```text
-stock after two releases: 5
-```
+| Call | Status of `r1` before | Action | Stock |
+|---|---|---|---|
+| `release r1` | active | release | 4 → 5 |
+| `release r1` | released | nothing | 5 |
+| `release r9` | does not exist | nothing (and log it) | 5 |
 
-A repeated call does nothing, so the compensation can safely be retried until it succeeds.
+The status change and the stock increase run in one transaction, and the condition "only from status active" is part of the update statement itself. Then the compensation can be retried until it succeeds.
 
 </details>
 
-## 2. 🟡 An inbox on SQLite
 
-**Task:** Implement a consumer with an `inbox` table: a message is processed once, a repeat is ignored.
+## 2. 🟡 An inbox in the database
 
-**Expected result:**
+**Task:** Design a consumer with an `inbox` table: a message crediting 100 is delivered twice with the same id `m1`, and the balance must grow once.
 
-balance = 100 (processed 1 of 2 deliveries)
+**Expected result:** balance 100, 1 of 2 deliveries processed. Explain what happens if the service crashes in the middle of processing.
 
 <details><summary>Hint</summary>
 
-Insert the id into `inbox` with `INSERT OR IGNORE` and check the number of changed rows in the same transaction as the result.
+Recording the id and changing the balance must be saved together or not at all.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-import sqlite3
-
-db = sqlite3.connect(":memory:")
-db.executescript("""
-    CREATE TABLE inbox (message_id TEXT PRIMARY KEY);
-    CREATE TABLE accounts (id INTEGER PRIMARY KEY, balance INTEGER);
-    INSERT INTO accounts VALUES (1, 0);
-""")
-
-def handle(message_id, amount):
-    with db:                                       # one transaction
-        cur = db.execute("INSERT OR IGNORE INTO inbox VALUES (?)", (message_id,))
-        if cur.rowcount == 0:
-            return False                           # already processed
-        db.execute("UPDATE accounts SET balance = balance + ? WHERE id = 1", (amount,))
-        return True
-
-processed = sum(handle("m1", 100) for _ in range(2))   # the same message delivered twice
-balance = db.execute("SELECT balance FROM accounts").fetchone()[0]
-print(f"balance = {balance} (processed {processed} of 2 deliveries)")
+```mermaid
+sequenceDiagram
+    participant B as Broker
+    participant C as Consumer
+    participant DB as Database
+    B->>C: m1: credit 100
+    C->>DB: BEGIN, insert m1 into inbox, balance +100, COMMIT
+    C-->>B: acknowledgement lost
+    B->>C: m1 again
+    C->>DB: BEGIN, insert m1 into inbox
+    DB-->>C: this key already exists
+    C->>DB: change nothing
+    C-->>B: acknowledge
+    Note over DB: balance 100
 ```
 
-```text
-balance = 100 (processed 1 of 2 deliveries)
-```
+| Where the consumer crashed | What is in the database | What redelivery does |
+|---|---|---|
+| before `COMMIT` | neither the `inbox` row nor the credit | processed again |
+| after `COMMIT`, before the acknowledgement | both the row and the credit | recognised as a repeat |
 
-The `inbox` record and the balance change are in one transaction: either both happen or neither.
+The id is the primary key of `inbox`, so the database itself rejects the repeat, not a "read first, then write" check.
 
 </details>
+
 
 ## 3. 🔴 Choreography or orchestration
 

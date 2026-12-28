@@ -7,9 +7,9 @@ doc: advanced
 slug: 13-migration
 part: 3
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Migrating from a monolith: advanced
@@ -51,55 +51,40 @@ Real requests are duplicated to the new implementation, the results are compared
 
 For complicated places an interceptor is sometimes placed inside the monolith instead of a facade in front of it: via events or the monolith's database. It is a temporary measure; it grows into debt if not removed.
 
-## Shadow comparison as a model
+## Shadow comparison: an example
 
-Before switching, the new code receives the same requests as the old one, while the old one still answers.
+Before switching, the new code receives the same requests as the old one, but the old one still answers.
 
-```python
-# Shadow mode: the old code answers, the new one is only compared with it.
-def old_total(items, coupon):
-    total = sum(items)
-    if coupon and total >= 100:         # a rule nobody wrote down
-        total -= total * 10 // 100
-    return total
-
-def new_total(items, coupon):
-    total = sum(items)
-    if coupon:
-        total -= total * 10 // 100
-    return total
-
-mismatches = []
-
-def handle(request):
-    answer = old_total(*request)
-    try:
-        candidate = new_total(*request)
-        if candidate != answer:
-            mismatches.append((request, answer, candidate))
-    except Exception as error:          # the new code must not break the request
-        mismatches.append((request, answer, repr(error)))
-    return answer
-
-requests = [([60, 70], True), ([30, 20], True), ([200], False), ([99], True), ([100], True)]
-for r in requests:
-    handle(r)
-print(f"compared {len(requests)}, differ {len(mismatches)}")
-for request, old, new in mismatches:
-    print(f"  items={request[0]} coupon={request[1]}: old={old} new={new}")
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant F as Facade
+    participant O as Old calculation
+    participant N as New calculation
+    participant L as Mismatch log
+    C->>F: request
+    F->>O: compute
+    O-->>F: result
+    F-->>C: the old result
+    F-)N: the same request, asynchronously
+    N-->>F: result or error
+    F->>L: record if different
 ```
 
-Output:
+Example: an order total with a 10% coupon. The old code has a rule written down nowhere, and the new code does not know it.
 
-```text
-compared 5, differ 2
-  items=[30, 20] coupon=True: old=50 new=45
-  items=[99] coupon=True: old=99 new=90
-```
+| Items | Coupon | Old | New | Mismatch |
+|---|---|---|---|---|
+| 60 + 70 | yes | 117 | 117 | no |
+| 30 + 20 | yes | 50 | 45 | yes |
+| 200 | no | 200 | 200 | no |
+| 99 | yes | 99 | 90 | yes |
+| 100 | yes | 90 | 90 | no |
 
-The differences uncovered a rule written down nowhere: the discount applies only from 100. The request with exactly 100 matched, so that is the boundary. An error in the new code is caught: the shadow path must not affect the answer.
+The mismatches show that the discount applies only from 100. A request of exactly 100 matched, so that is the boundary. An error in the new code is caught: the shadow path must not affect the answer.
 
-The shadow call runs asynchronously so as not to add latency, and without side effects: in this mode the new code sends no emails, takes no money and writes nothing. The comparison is normalised — item order, time and generated identifiers always differ. Every difference is examined: sometimes it is the old code that is wrong, and whether to carry the bug over or fix it is a business decision.
+The shadow call is made asynchronously so as not to add latency, and without side effects: in this mode the new code sends no emails, charges nothing and writes nothing. The comparison is normalised — element order, time and generated ids always differ. Each mismatch is investigated: sometimes it is the old code that is wrong, and whether to carry the bug over or fix it is a business decision.
+
 
 ## When to use
 

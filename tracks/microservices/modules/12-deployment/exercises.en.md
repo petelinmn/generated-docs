@@ -7,9 +7,9 @@ doc: exercises
 slug: 12-deployment
 part: 2
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Deploying microservices
@@ -20,71 +20,70 @@ updated: 2026-12-23
 
 ## 1. 🟢 A stop condition
 
-**Task:** Implement `should_halt(failures, total, threshold)`: stop the release if the error share is above the threshold. Check 6 of 40 and 1 of 40 at a 5 % threshold.
+**Task:** A release is halted if the error rate is above a 5% threshold. Decide for two observations: 6 errors out of 40 requests and 1 error out of 40. What if there have been no requests yet?
 
-**Expected result:**
-
-True False
+**Expected result:** halt in the first case, continue in the second.
 
 <details><summary>Hint</summary>
 
-Compare failures / total with the threshold.
+Compare the ratio of errors to requests with the threshold.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-def should_halt(failures, total, threshold):
-    return total > 0 and failures / total > threshold
-
-print(should_halt(6, 40, 0.05), should_halt(1, 40, 0.05))
+```mermaid
+flowchart TD
+    A{any requests?} -->|no| W[wait: no sample]
+    A -->|yes| B{errors / requests > 5%?}
+    B -->|yes| H[halt and roll back]
+    B -->|no| C[next step]
 ```
 
-```text
-True False
-```
+| Observation | Error rate | Decision |
+|---|---|---|
+| 6 of 40 | 15% | halt |
+| 1 of 40 | 2.5% | continue |
+| 0 of 0 | undefined | wait for data |
 
-6 of 40 is 15 % and stops the release, 1 of 40 is 2.5 % and does not.
+On a small sample one or two random failures already exceed the threshold, so a minimum number of requests before a decision is also set.
 
 </details>
+
 
 ## 2. 🟡 A percentage flag
 
-**Task:** Implement enabling a feature for a share of users: stably (one user always in the same group) by an identifier hash.
+**Task:** Design enabling a feature for 30% of users so that the same user always falls into the same group, also after a service restart and on another instance. What happens to the enabled ones when the share is raised to 50%?
 
-**Expected result:**
-
-enabled for 303 of 1000 users at 30%
+**Expected result:** the group depends only on the id; users enabled at 30% stay enabled at 50%.
 
 <details><summary>Hint</summary>
 
-Take a stable hash (md5 of the identifier) modulo 100 and compare with the percentage.
+You need a value computed from the id the same way everywhere.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-import hashlib
-
-def enabled(user_id, percent):
-    # stable: the same user always gets the same bucket
-    bucket = int(hashlib.md5(user_id.encode()).hexdigest(), 16) % 100
-    return bucket < percent
-
-users = [f"user{i}" for i in range(1000)]
-n = sum(enabled(u, 30) for u in users)
-print(f"enabled for {n} of {len(users)} users at 30%")
+```mermaid
+flowchart LR
+    U["user id<br/>+ feature name"] --> H[stable hash]
+    H --> B["bucket = hash mod 100"]
+    B --> D{bucket < percent?}
+    D -->|yes| ON[feature on]
+    D -->|no| OFF[off]
 ```
 
-```text
-enabled for 303 of 1000 users at 30%
-```
+| User's bucket | 30% | 50% |
+|---|---|---|
+| 10 | on | on |
+| 40 | off | on |
+| 70 | off | off |
 
-The computation depends only on the identifier, so a user does not "flicker" between variants; the enabled share is close to 30 %.
+A random choice on every request would make a user flicker between variants. The hash must be stable across processes; a language's built-in hash may give different values after a restart. The feature name is added so that the same people are not first in every experiment. On a large audience the share of enabled users is close to the target but not exactly equal.
 
 </details>
+
 
 ## 3. 🔴 Renaming a column
 

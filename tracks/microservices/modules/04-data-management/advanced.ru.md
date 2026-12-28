@@ -7,9 +7,9 @@ doc: advanced
 slug: 04-data-management
 part: 1
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Данные в микросервисах: продвинутая теория
@@ -50,41 +50,24 @@ updated: 2026-12-25
 
 События теряются и обрабатываются с ошибками, поэтому копия чужих данных рано или поздно расходится. Сверка сравнивает ключи и версии и чинит только различия.
 
-```python
-# Reconciliation: find where a local copy drifted from the source of truth.
-source = {"p1": (3, 100), "p2": (5, 250), "p3": (1, 70)}   # id: (version, price)
-replica = {"p1": (3, 100), "p2": (4, 200), "p4": (2, 10)}
+| Ключ | Источник (версия, цена) | Копия (версия, цена) | Диагноз | Действие |
+|---|---|---|---|---|
+| p1 | 3, 100 | 3, 100 | совпадает | ничего |
+| p2 | 5, 250 | 4, 200 | устарела | перезаписать |
+| p3 | 1, 70 | нет | пропущена | добавить |
+| p4 | нет | 2, 10 | лишняя (удалена в источнике) | удалить |
 
-def reconcile(source, replica):
-    stale = sorted(k for k in source.keys() & replica.keys() if source[k][0] > replica[k][0])
-    missing = sorted(source.keys() - replica.keys())
-    extra = sorted(replica.keys() - source.keys())
-    return stale, missing, extra
-
-stale, missing, extra = reconcile(source, replica)
-print("stale  :", stale)
-print("missing:", missing)
-print("extra  :", extra)
-
-for key in stale + missing:
-    replica[key] = source[key]
-for key in extra:
-    del replica[key]
-print("after repair:", reconcile(source, replica))
+```mermaid
+flowchart LR
+    A[получить ключи и версии источника] --> B[сравнить с копией]
+    B --> C[исправить только различия]
+    C --> D[повторная сверка: расхождений 0]
 ```
 
-Вывод:
-
-```text
-stale  : ['p2']
-missing: ['p3']
-extra  : ['p4']
-after repair: ([], [], [])
-```
-
-Найдены три вида расхождений: устаревшая запись, пропущенная и лишняя — оставшаяся после удаления в источнике. Сравнение по версиям дёшево: вместо всей записи передаются ключ и номер. Для больших таблиц сверяют суммы по диапазонам ключей и спускаются только в разошедшиеся.
+Сравнение по версиям дёшево: вместо всей записи передаются ключ и номер. Для больших таблиц сверяют суммы по диапазонам ключей и спускаются только в разошедшиеся.
 
 Данные меняются и во время сверки, поэтому исправление применяют с тем же правилом, что и события: не заменять версию более старой. Число найденных расхождений — метрика: если оно не падает до нуля, в доставке есть постоянная ошибка, и сверка её только маскирует.
+
 
 ## Когда использовать
 

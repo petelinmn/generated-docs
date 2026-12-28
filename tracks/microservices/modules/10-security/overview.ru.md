@@ -8,9 +8,9 @@ slug: 10-security
 part: 2
 levels: [1, 2, 3, 4]
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Безопасность микросервисов
@@ -33,52 +33,31 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Token validation at the edge and identity propagation to internal services.
-import hmac, hashlib, json, base64
+Шлюз проверяет подпись токена один раз и передаёт удостоверение дальше; изменённый токен не проходит.
 
-SECRET = b"demo-secret"          # demo only: real systems use asymmetric keys from an identity provider
-
-def b64(b): return base64.urlsafe_b64encode(b).decode().rstrip("=")
-def unb64(s): return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
-
-def issue(claims):
-    body = b64(json.dumps(claims).encode())
-    sig = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    return f"{body}.{sig}"
-
-def verify(token):
-    body, sig = token.split(".")
-    good = b64(hmac.new(SECRET, body.encode(), hashlib.sha256).digest())
-    if not hmac.compare_digest(sig, good):
-        raise PermissionError("bad signature")
-    return json.loads(unb64(body))
-
-def orders_service(user):                         # trusts the identity passed by the gateway
-    return f"orders for {user['sub']} (role={user['role']})"
-
-def gateway(token):
-    try:
-        user = verify(token)                      # authenticate once, at the edge
-    except PermissionError as e:
-        return f"401 {e}"
-    return "200 " + orders_service(user)
-
-t = issue({"sub": "ada", "role": "customer"})
-print(gateway(t))
-tampered = issue({"sub": "ada", "role": "customer"}).split(".")[0] + "." + "AAAA"
-print(gateway(tampered))
-forged_body = b64(json.dumps({"sub": "ada", "role": "admin"}).encode())
-print(gateway(forged_body + "." + t.split(".")[1]))
+```mermaid
+sequenceDiagram
+    participant I as Сервер выдачи
+    participant C as Клиент
+    participant G as Шлюз
+    participant O as Заказы
+    C->>I: вход
+    I-->>C: токен: sub=ada, role=customer + подпись
+    C->>G: запрос с токеном
+    G->>G: проверить подпись
+    G->>O: запрос от ada (customer)
+    O-->>G: заказы ada
+    G-->>C: 200
+    C->>G: токен с изменённой ролью admin
+    G-->>C: 401, подпись не совпала
 ```
 
-Вывод:
+| Что пришло на шлюз | Подпись соответствует содержимому | Ответ |
+|---|---|---|
+| выданный токен | да | 200, заказы ada |
+| содержимое то же, подпись заменена | нет | 401 |
+| роль `customer` заменена на `admin`, подпись прежняя | нет | 401 |
 
-```text
-200 orders for ada (role=customer)
-401 bad signature
-401 bad signature
-```
 
 ## Когда применять, а когда нет
 
@@ -91,7 +70,7 @@ print(gateway(forged_body + "." + t.split(".")[1]))
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | токен, проверка подписи, авторизация, нулевое доверие на моделях |
+| [1. Базовая](basics.ru.md) | токен, проверка подписи, авторизация, нулевое доверие на схемах |
 | [2. Продвинутая](advanced.ru.md) | OAuth2/OIDC, JWT, service-to-service, mTLS, секреты |
 | [3. Экспертная](expert.ru.md) | угрозы, ротация, подвохи JWT, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

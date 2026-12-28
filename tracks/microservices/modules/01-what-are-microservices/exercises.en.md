@@ -8,7 +8,7 @@ slug: 01-what-are-microservices
 part: 1
 tags: [microservices, availability, coupling, exercises]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: what microservices are
@@ -19,103 +19,57 @@ updated: 2026-12-23
 
 ## 1. 🟢 Chain length for an availability target
 
-**Task:** write a function `max_chain(target, per_service)` that returns the largest number of sequentially called services at which the chain availability is not lower than `target`. Check it on the pairs `(0.999, 0.9995)`, `(0.995, 0.999)`, `(0.99, 0.999)`.
-
-**Expected result:**
-
-```text
-2
-5
-10
-```
+**Task:** how many services called in sequence can a chain have while its availability stays at or above the target? Solve for the pairs "target / service availability": 99.9% / 99.95%; 99.5% / 99.9%; 99% / 99.9%.
 
 <details><summary>Hint</summary>
 
-The availability of a chain of `n` services is `per_service ** n`. Find the largest `n` for which it is at least `target`: solve the inequality with logarithms.
+The availability of a chain of `n` services is `a ^ n`. You need the largest `n` for which it is not below the target: solve the inequality with logarithms.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-import math
+From `a ^ n ≥ target` follows `n ≤ ln(target) / ln(a)`; take the integer part.
 
-def max_chain(target: float, per_service: float) -> int:
-    """Longest chain of sequential services that still meets the target availability."""
-    return math.floor(math.log(target) / math.log(per_service) + 1e-9)
-
-print(max_chain(0.999, 0.9995))
-print(max_chain(0.995, 0.999))
-print(max_chain(0.99, 0.999))
-```
-
-Output:
-
-```text
-2
-5
-10
-```
-
-The inequality `per_service^n ≥ target` gives `n ≤ ln(target) / ln(per_service)`; the integer part is taken. The `1e-9` addend protects against rounding error when the result is exactly an integer.
+| Target | Service | Answer |
+|---|---|---|
+| 99.9% | 99.95% | 2 |
+| 99.5% | 99.9% | 5 |
+| 99% | 99.9% | 10 |
 
 </details>
+
 
 ## 2. 🟡 Find the "stars" of a graph
 
-**Task:** given a graph of synchronous calls, find the services that the most other services depend on. Such services are points of failure and bottlenecks.
+**Task:** from the graph of synchronous calls find the services that the most others depend on. Such services are points of failure and bottlenecks.
 
-**Expected result** for the graph in the solution:
-
-```text
-customers 3
-catalog 2
-orders 1
-stock 1
-payment 1
+```mermaid
+flowchart LR
+    gateway --> orders & catalog & customers
+    orders --> stock & payment & customers
+    stock --> catalog
+    payment --> customers
 ```
 
 <details><summary>Hint</summary>
 
-Concatenate all dependency lists and count how many times each service occurs. `collections.Counter` fits.
+Count the incoming arrows for each service.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-from collections import Counter
+| Service | How many services call it |
+|---|---|
+| customers | 3 |
+| catalog | 2 |
+| orders, stock, payment | 1 |
 
-GRAPH = {
-    "gateway": ["orders", "catalog", "customers"],
-    "orders": ["stock", "payment", "customers"],
-    "stock": ["catalog"],
-    "payment": ["customers"],
-    "customers": [],
-    "catalog": [],
-}
-
-def dependents(graph):
-    """How many services call each service directly."""
-    return Counter(dep for deps in graph.values() for dep in deps)
-
-for name, count in dependents(GRAPH).most_common():
-    print(name, count)
-```
-
-Output:
-
-```text
-customers 3
-catalog 2
-orders 1
-stock 1
-payment 1
-```
-
-The `customers` service is called by three others: its unavailability affects everyone. It is a candidate for caching data at consumers or for splitting into "read" and "write" parts (more in the data module).
+An outage of `customers` hits three consumers at once. It is a candidate for a copy of the needed data at the consumers or for splitting reads from writes ([data management](../04-data-management/overview.en.md)).
 
 </details>
+
 
 ## 3. 🔴 Classify the coupling
 

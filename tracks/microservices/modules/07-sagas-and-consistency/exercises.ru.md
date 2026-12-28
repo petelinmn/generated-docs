@@ -7,9 +7,9 @@ doc: exercises
 slug: 07-sagas-and-consistency
 part: 2
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Саги и согласованность
@@ -20,91 +20,77 @@ updated: 2026-12-23
 
 ## 1. 🟢 Идемпотентная компенсация
 
-**Задача:** Сделайте освобождение резерва идемпотентным: повторный вызов с тем же идентификатором резерва не должен увеличивать остаток.
+**Задача:** Компенсация «освободить резерв» может прийти повторно. До неё остаток равен 4, активный резерв один — `r1`. Спроектируйте освобождение так, чтобы повторный вызов с тем же идентификатором не увеличивал остаток.
 
-**Ожидаемый результат:**
-
-stock after two releases: 5
+**Ожидаемый результат:** после двух вызовов `release r1` остаток равен 5.
 
 <details><summary>Подсказка</summary>
 
-Храните множество уже освобождённых резервов.
+Сервис должен помнить состояние каждого резерва, а не только остаток.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-stock = 4
-reservations = {"r1"}     # active reservations
-released = set()
+У резерва есть идентификатор и статус, а остаток меняется только вместе с переходом статуса.
 
-def release(reservation_id):
-    global stock
-    if reservation_id in released or reservation_id not in reservations:
-        return
-    released.add(reservation_id)
-    stock += 1
-
-release("r1")
-release("r1")             # a repeated compensation
-print("stock after two releases:", stock)
+```mermaid
+stateDiagram-v2
+    [*] --> Активен: резерв, остаток −1
+    Активен --> Освобождён: release, остаток +1
+    Освобождён --> Освобождён: повторный release, ничего не меняется
 ```
 
-```text
-stock after two releases: 5
-```
+| Вызов | Статус `r1` до | Действие | Остаток |
+|---|---|---|---|
+| `release r1` | активен | освободить | 4 → 5 |
+| `release r1` | освобождён | ничего | 5 |
+| `release r9` | нет такого | ничего (и записать в лог) | 5 |
 
-Повторный вызов ничего не делает, поэтому компенсацию можно безопасно повторять до успеха.
+Смена статуса и увеличение остатка выполняются в одной транзакции, а условие «только из статуса „активен“» стоит в самом запросе на изменение. Тогда компенсацию можно повторять до успеха.
 
 </details>
 
-## 2. 🟡 Inbox на SQLite
 
-**Задача:** Реализуйте потребителя с таблицей `inbox`: сообщение обрабатывается один раз, повтор игнорируется.
+## 2. 🟡 Inbox в базе
 
-**Ожидаемый результат:**
+**Задача:** Спроектируйте потребителя с таблицей `inbox`: сообщение о зачислении 100 доставлено дважды с одним идентификатором `m1`, а баланс должен вырасти один раз.
 
-balance = 100 (processed 1 of 2 deliveries)
+**Ожидаемый результат:** баланс 100, обработана 1 из 2 доставок. Объясните, что будет, если сервис упадёт посреди обработки.
 
 <details><summary>Подсказка</summary>
 
-Вставьте идентификатор в `inbox` с `INSERT OR IGNORE` и проверьте число изменённых строк в одной транзакции с результатом.
+Запись идентификатора и изменение баланса должны либо сохраниться вместе, либо не сохраниться вовсе.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-import sqlite3
-
-db = sqlite3.connect(":memory:")
-db.executescript("""
-    CREATE TABLE inbox (message_id TEXT PRIMARY KEY);
-    CREATE TABLE accounts (id INTEGER PRIMARY KEY, balance INTEGER);
-    INSERT INTO accounts VALUES (1, 0);
-""")
-
-def handle(message_id, amount):
-    with db:                                       # one transaction
-        cur = db.execute("INSERT OR IGNORE INTO inbox VALUES (?)", (message_id,))
-        if cur.rowcount == 0:
-            return False                           # already processed
-        db.execute("UPDATE accounts SET balance = balance + ? WHERE id = 1", (amount,))
-        return True
-
-processed = sum(handle("m1", 100) for _ in range(2))   # the same message delivered twice
-balance = db.execute("SELECT balance FROM accounts").fetchone()[0]
-print(f"balance = {balance} (processed {processed} of 2 deliveries)")
+```mermaid
+sequenceDiagram
+    participant B as Брокер
+    participant C as Потребитель
+    participant DB as База
+    B->>C: m1: зачислить 100
+    C->>DB: BEGIN, вставить m1 в inbox, баланс +100, COMMIT
+    C-->>B: подтверждение потеряно
+    B->>C: m1 повторно
+    C->>DB: BEGIN, вставить m1 в inbox
+    DB-->>C: такой ключ уже есть
+    C->>DB: ничего не менять
+    C-->>B: подтвердить
+    Note over DB: баланс 100
 ```
 
-```text
-balance = 100 (processed 1 of 2 deliveries)
-```
+| Где упал потребитель | Что в базе | Что даёт повторная доставка |
+|---|---|---|
+| до `COMMIT` | ни записи в `inbox`, ни зачисления | обрабатывается заново |
+| после `COMMIT`, до подтверждения | и запись, и зачисление | распознаётся как повтор |
 
-Запись в `inbox` и изменение баланса идут в одной транзакции: либо оба, либо ни одного.
+Идентификатор — первичный ключ `inbox`, поэтому повтор отсекает сама база, а не проверка «сначала прочитать, потом записать».
 
 </details>
+
 
 ## 3. 🔴 Хореография или оркестрация
 

@@ -7,9 +7,9 @@ doc: advanced
 slug: 09-observability
 part: 2
 tags: [observability, logging, metrics, tracing, correlation-id, slo, health-check]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Observability: advanced
@@ -47,58 +47,34 @@ An alert on "CPU > 80 %" is noisy. It is better to alert when the error budget b
 
 ## Merging histograms and the burn rate
 
-Instances report histograms, not ready percentiles: buckets with the same bounds add up. The same model computes the error budget burn rate over two windows.
+Instances expose not ready-made percentiles but **histograms**: counts of values in buckets with identical bounds. Such buckets can be added. Example: one instance served 990 requests of 40 ms, another 10 requests of 2 s; the bucket bounds are 0.05, 0.1, 0.25, 0.5, 1 and 2.5 s.
 
-```python
-# Percentiles of two instances: merge histograms, do not average percentiles.
-BOUNDS = [0.05, 0.1, 0.25, 0.5, 1, 2.5]     # seconds
-
-def histogram(values):
-    counts = [0] * len(BOUNDS)
-    for v in values:
-        counts[next(i for i, b in enumerate(BOUNDS) if v <= b)] += 1
-    return counts
-
-def quantile(counts, q):
-    need, running = q * sum(counts), 0
-    for bound, count in zip(BOUNDS, counts):
-        running += count
-        if running >= need:
-            return bound
-
-fast = histogram([0.04] * 990)
-slow = histogram([2.0] * 10)
-merged = [a + b for a, b in zip(fast, slow)]
-print("p99 fast:", quantile(fast, 0.99), " p99 slow:", quantile(slow, 0.99))
-print("average of p99:", (quantile(fast, 0.99) + quantile(slow, 0.99)) / 2)
-print("merged p99    :", quantile(merged, 0.99), " merged p99.9:", quantile(merged, 0.999))
-
-# Burn rate: how fast the error budget is spent. Page only if both windows agree.
-def burn_rate(errors, total, slo=0.999):
-    return (errors / total) / (1 - slo)
-
-def page(long_window, short_window, threshold=14.4):
-    return burn_rate(*long_window) > threshold and burn_rate(*short_window) > threshold
-
-print("ongoing outage :", page((2_000, 100_000), (200, 10_000)))
-print("already over   :", page((2_000, 100_000), (5, 10_000)))
-print("short blip     :", page((300, 100_000), (300, 10_000)))
+```mermaid
+flowchart LR
+    A["instance A<br/>≤0.05 s: 990"] --> M["sum of buckets<br/>≤0.05 s: 990<br/>≤2.5 s: 10"]
+    B["instance B<br/>≤2.5 s: 10"] --> M
+    M --> P["p99 = 0.05 s<br/>p99.9 = 2.5 s"]
 ```
 
-Output:
+| Calculation | p99 |
+|---|---|
+| instance A | 0.05 s |
+| instance B | 2.5 s |
+| average of the two p99 | 1.275 s — no request had such a latency |
+| merged histogram | 0.05 s; the slow instance shows only at p99.9 |
 
-```text
-p99 fast: 0.05  p99 slow: 2.5
-average of p99: 1.275
-merged p99    : 0.05  merged p99.9: 2.5
-ongoing outage : True
-already over   : False
-short blip     : False
-```
+Slow requests are 1% of the total. A percentile from a histogram is known only up to the bucket bound, so bounds are placed around the SLO threshold.
 
-The average of the two p99 values is 1.275 s — no request had such a latency. By the merged histogram p99 is 0.05 s, and the slow instance shows only at p99.9: it has 1% of all requests. The result is known to the precision of a bucket bound, so bounds are placed around the SLO threshold.
+**Burn rate** is the ratio of the error rate to the allowed one: with an SLO of 99.9%, 0.1% is allowed. The alert fires only if the threshold is exceeded in two windows at once, a long and a short one. With a threshold of 14.4:
 
-A burn rate of 1 means the budget runs out exactly at the end of the SLO period; 14.4 over an hour means 2% of a monthly budget is spent. The long window cuts off short spikes, and the short one quickly clears the alert once the incident is over: in the model only the ongoing outage fires.
+| Situation | Errors in the long window | Errors in the short window | Burn rate | Alert |
+|---|---|---|---|---|
+| the outage is ongoing | 2% | 2% | 20 and 20 | yes |
+| the outage is over | 2% | 0.05% | 20 and 0.5 | no |
+| a short blip | 0.3% | 3% | 3 and 30 | no |
+
+A burn rate of 1 means the budget runs out exactly at the end of the SLO period; 14.4 over an hour means 2% of a monthly budget is gone. The long window filters out short spikes, and the short one quickly clears the alert once the outage is over.
+
 
 ## When to use
 

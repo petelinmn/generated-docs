@@ -7,9 +7,9 @@ doc: advanced
 slug: 15-versioning-and-evolution
 part: 3
 tags: [api-versioning, schema-evolution, backward-compatibility, tolerant-reader, deprecation, schema-registry]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Versioning and contract evolution: advanced
@@ -56,47 +56,31 @@ Contract tests ([11 · Testing](../11-testing/overview.en.md)) record which fiel
 
 ## Compatibility in both directions
 
-During a gradual rollout and when reading old messages two questions matter: will a new reader read an old message, and will an old reader read a new one. The model answers them for a schema of field names and defaults.
+During a gradual rollout and when reading old messages two questions matter: can a new reader read an old message, and can an old reader read a new one.
 
-```python
-# Can a new schema and an old one read each other's messages?
-def can_read(reader, writer):
-    """reader and writer: field -> default value, or REQUIRED."""
-    return [f for f, default in reader.items() if f not in writer and default is REQUIRED]
-
-REQUIRED = object()
-v1 = {"id": REQUIRED, "total": REQUIRED}
-changes = {
-    "add optional field": {**v1, "note": ""},
-    "add required field": {**v1, "currency": REQUIRED},
-    "remove field": {"id": REQUIRED},
-    "rename field": {"id": REQUIRED, "amount": REQUIRED},
-}
-
-print(f"{'change':<20}{'new reads old':<16}{'old reads new'}")
-for name, v2 in changes.items():
-    backward = "yes" if not can_read(v2, v1) else "no"
-    forward = "yes" if not can_read(v1, v2) else "no"
-    print(f"{name:<20}{backward:<16}{forward}")
+```mermaid
+flowchart LR
+    W1[writer with the old schema] -->|backward| R2[reader with the new schema]
+    W2[writer with the new schema] -->|forward| R1[reader with the old schema]
 ```
 
-Output:
+The rule: a reader cannot read a message if it needs a required field the writer does not send. The original schema has required `id` and `total`.
 
-```text
-change              new reads old   old reads new
-add optional field  yes             yes
-add required field  no              yes
-remove field        yes             no
-rename field        no              no
-```
+| Change | New reads old | Old reads new |
+|---|---|---|
+| add an optional field | yes | yes |
+| add a required field | no | yes |
+| remove a field | yes | no |
+| rename a field | no | no |
 
-| Compatible | What it lets you deploy first |
+| Compatible | What it lets you roll out first |
 |---|---|
 | new reads old (backward) | consumers |
 | old reads new (forward) | the producer |
-| both ways (full) | any order |
+| both directions (full) | any order |
 
-A rename is incompatible both ways: for a reader it is the removal of one field and the addition of another. It is done by adding the new field, writing both for a while and removing the old one. Real formats have their own rules (in Protocol Buffers a field is identified by number, not name), so the check is left to a schema registry or a linter of your format.
+A rename is incompatible both ways: for a reader it is removing one field and adding another. It is done by adding the new field, writing both for a period and removing the old one. Real formats have their own rules (in Protocol Buffers a field is identified by its number, not its name), so the check is left to a schema registry or a linter for your format.
+
 
 ## When to use
 

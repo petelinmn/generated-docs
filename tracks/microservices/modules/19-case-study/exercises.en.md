@@ -7,9 +7,9 @@ doc: exercises
 slug: 19-case-study
 part: 3
 tags: [case-study, architecture, saga, outbox, idempotency, modular-monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: A whole-system walkthrough
@@ -20,95 +20,72 @@ updated: 2026-12-23
 
 ## 1. 🟢 An idempotent request
 
-**Task:** Implement `handle(key, amount)` that changes the balance once per key. Call it twice with one key and once with another; print the balance.
+**Task:** The balance is 0. Three top-up requests arrive: key `a` for 10, key `a` for 10 again, key `b` for 5. Design the handling so that the repeat does not change the balance, and give the result.
 
-**Expected result:**
-
-balance = 15
+**Expected result:** balance 15.
 
 <details><summary>Hint</summary>
 
-Keep executed keys in a dict and return the stored result.
+The service must remember processed keys together with the response.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-balance = 0
-done = {}
-
-def handle(key, amount):
-    global balance
-    if key in done:
-        return done[key]
-    balance += amount
-    done[key] = balance
-    return balance
-
-handle("a", 10)
-handle("a", 10)        # a retry with the same key
-handle("b", 5)
-print("balance =", balance)
+```mermaid
+flowchart TD
+    R[request with a key] --> K{key already processed?}
+    K -->|yes| O[return the stored response]
+    K -->|no| T["one transaction:<br/>change the balance, store key and response"]
 ```
 
-```text
-balance = 15
-```
+| Request | Key known | Balance after | Response |
+|---|---|---|---|
+| `a`, 10 | no | 10 | 10 |
+| `a`, 10 again | yes | 10 | 10 (stored) |
+| `b`, 5 | no | 15 | 15 |
 
-The repeat with key `a` returned the earlier result and did not change the balance.
+The key and the change are saved together, and the database guarantees the key's uniqueness: otherwise two simultaneous repeats would both pass the check.
 
 </details>
+
 
 ## 2. 🟡 A two-step saga
 
-**Task:** Implement a saga: steps `reserve` and `charge`; if `charge` fails, `release` runs. Print the log when payment fails.
+**Task:** A two-step saga: reserve and charge, the reservation has a compensation. Describe the action log when the charge is declined, and explain why nothing is compensated for the charge here.
 
-**Expected result:**
-
-['reserve', 'charge failed', 'release']
+**Expected result:** reserve, charge declined, reservation released.
 
 <details><summary>Hint</summary>
 
-A try/except around the second step, the compensation in the handler.
+Only completed steps are compensated.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-def run(charge_ok):
-    log = []
-
-    def reserve():
-        log.append("reserve")
-
-    def charge():
-        if not charge_ok:
-            log.append("charge failed")
-            raise RuntimeError("card declined")
-        log.append("charge")
-
-    def release():
-        log.append("release")        # compensation of the completed step
-
-    reserve()
-    try:
-        charge()
-    except RuntimeError:
-        release()
-    return log
-
-print(run(False))
+```mermaid
+sequenceDiagram
+    participant O as Orchestrator
+    participant S as Stock
+    participant P as Payment
+    O->>S: reserve
+    S-->>O: done
+    O->>P: charge
+    P-->>O: declined
+    O->>S: release the reservation
 ```
 
-```text
-['reserve', 'charge failed', 'release']
-```
+| # | Saga log entry |
+|---|---|
+| 1 | reservation done |
+| 2 | charge declined |
+| 3 | reservation released |
 
-Only completed steps are compensated: the reservation is released, the payment did not happen.
+Only completed steps are compensated: no money was taken, so there is nothing to return. A different case is when the payment response never arrives: the outcome is then unknown and is established by the idempotency key before compensating.
 
 </details>
+
 
 ## 3. 🔴 Choosing an architecture
 

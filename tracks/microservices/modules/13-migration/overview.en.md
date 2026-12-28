@@ -8,9 +8,9 @@ slug: 13-migration
 part: 3
 levels: [1, 2, 3, 4]
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Migrating from a monolith
@@ -33,38 +33,21 @@ Rewriting a monolith from scratch and switching over in a single day almost alwa
 
 ## Minimal example
 
-```python
-# Strangler fig: a facade routes each route to the monolith or to a new service; migration is incremental.
-def monolith(path):
-    return f"monolith handled {path}"
+The facade switches one route to a new service and returns it just as easily.
 
-def new_reviews(path):
-    return f"reviews-service handled {path}"
-
-MIGRATED = set()
-
-def facade(path):
-    handler = new_reviews if path in MIGRATED else monolith
-    return handler(path)
-
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.add("/reviews")                 # switch one route, the rest stays untouched
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.discard("/reviews")             # rollback is removing the route from the set
-print(facade("/reviews"))
+```mermaid
+flowchart LR
+    U[Clients] --> F{Facade}
+    F -->|/orders| M[Monolith]
+    F -->|/reviews| N[New reviews service]
 ```
 
-Output:
+| Step | Migrated | `/reviews` served by | `/orders` served by |
+|---|---|---|---|
+| before the migration | nothing | monolith | monolith |
+| route switched | `/reviews` | new service | monolith |
+| rollback | nothing | monolith | monolith |
 
-```text
-monolith handled /reviews
-monolith handled /orders
-reviews-service handled /reviews
-monolith handled /orders
-monolith handled /reviews
-```
 
 ## When to use and when not
 
@@ -77,7 +60,7 @@ monolith handled /reviews
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | strangler fig, anti-corruption layer, branch by abstraction on models |
+| [1. Basics](basics.en.md) | strangler fig, anti-corruption layer, branch by abstraction on diagrams |
 | [2. Advanced](advanced.en.md) | extracting data, shadow mode, choosing the order, dual writes |
 | [3. Expert](expert.en.md) | migration gotchas, the organisational side, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

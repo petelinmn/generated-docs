@@ -7,9 +7,9 @@ doc: advanced
 slug: 17-antipatterns
 part: 3
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Антипаттерны микросервисов: продвинутая теория
@@ -58,54 +58,25 @@ updated: 2026-12-25
 
 ## Поиск циклов и длинных цепочек по трассам
 
-Трассы знают, кто кого вызывает на самом деле, в отличие от диаграммы. Из них строят граф и проверяют его автоматически.
+Трассы знают, кто кого вызывает на самом деле, в отличие от диаграммы, нарисованной при проектировании. Из них строят граф вызовов и ищут в нём циклы и длинные синхронные цепочки.
 
-```python
-# Find dependency cycles and long synchronous chains in a call graph from traces.
-calls = {
-    "gateway": ["orders"],
-    "orders": ["pricing", "stock"],
-    "pricing": ["customers"],
-    "customers": ["orders"],            # closes a cycle
-    "stock": [],
-}
-
-def cycles(graph):
-    found = set()
-    def walk(node, path):
-        if node in path:
-            loop = path[path.index(node):]
-            start = loop.index(min(loop))
-            found.add(tuple(loop[start:] + loop[:start]))
-            return
-        for child in graph[node]:
-            walk(child, path + [node])
-    for node in graph:
-        walk(node, [])
-    return sorted(found)
-
-def longest_chain(graph, node, seen=()):
-    chains = [longest_chain(graph, c, seen + (node,)) for c in graph[node] if c not in seen]
-    return [node] + max(chains, key=len, default=[])
-
-for loop in cycles(calls):
-    print("cycle:", " -> ".join(loop + loop[:1]))
-chain = longest_chain(calls, "gateway")
-print("longest chain:", " -> ".join(chain))
-print(f"availability at 99.9% per service: {0.999 ** len(chain):.2%}")
+```mermaid
+flowchart LR
+    G[gateway] --> O[orders]
+    O --> PR[pricing]
+    O --> S[stock]
+    PR --> C[customers]
+    C --> O
 ```
 
-Вывод:
+| Находка в графе | Значение |
+|---|---|
+| цикл `customers → orders → pricing → customers` | три сервиса нельзя ни выложить, ни запустить по отдельности |
+| самая длинная цепочка `gateway → orders → pricing → customers` | четыре синхронных звена |
+| доступность цепочки при 99,9 % на звено | не лучше 99,60 % — если отказы независимы и нет повторов и запасных ответов |
 
-```text
-cycle: customers -> orders -> pricing -> customers
-longest chain: gateway -> orders -> pricing -> customers
-availability at 99.9% per service: 99.60%
-```
+Такую проверку удобно запускать по расписанию и сравнивать граф с разрешённым списком связей: новая стрелка становится заметной в день появления, а не после инцидента. Трассы показывают только выполнявшиеся пути, поэтому редкий вызов может не попасть в граф при семплировании.
 
-Цикл `customers → orders → pricing → customers` означает, что эти три сервиса нельзя ни выложить, ни запустить по отдельности. Цепочка из четырёх синхронных вызовов при доступности каждого 99,9 % даёт не лучше 99,60 % — если отказы независимы и нет повторов и запасных ответов.
-
-Такую проверку удобно запускать по расписанию и сравнивать с разрешённым списком связей: новая стрелка становится заметной в день появления, а не после инцидента. Трассы показывают только выполнявшиеся пути, поэтому редкий вызов может не попасть в граф при семплировании.
 
 ## Когда использовать
 

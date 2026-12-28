@@ -7,9 +7,9 @@ doc: basics
 slug: 19-case-study
 part: 3
 tags: [case-study, architecture, saga, outbox, idempotency, modular-monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # A whole-system walkthrough: basics
@@ -30,105 +30,68 @@ The module relies on the whole track: boundaries ([02 · Decomposition](../02-de
 
 ## The online shop system
 
-The track's running example is an online shop: orders, stock, payment, shipping ([01 · What microservices are](../01-what-are-microservices/overview.en.md)). Boundaries are drawn by capability ([02 · Decomposition](../02-decomposition/overview.en.md)): "checkout", "stock", "payment". A request goes like this:
+The track's running example is an online shop: orders, stock, payment, delivery ([01 · What are microservices](../01-what-are-microservices/overview.en.md)). Boundaries follow capabilities ([02 · Decomposition](../02-decomposition/overview.en.md)): checkout, stock, payment. A request goes like this:
 
 ```mermaid
 flowchart LR
     C[Client] --> GW[Gateway: authentication, idempotency key]
     GW --> O[Orders: saga]
-    O --> S[Stock: reservation]
+    O --> S[Stock: reserve]
     O --> P[Payment: charge]
     O -->|outbox| B[(Event broker)]
     B --> R[Projection: order reads]
 ```
 
-Below is the same path in one model.
+Below is a trace of the same path with all the patterns at work.
 
-```python
-# End to end: gateway -> orders saga (stock, payment) with idempotency key, outbox events and a read model.
-import itertools
-
-stock = {"book": 3}
-payments, orders, outbox, seen_keys, logs = {}, {}, [], {}, []
-order_ids = itertools.count(1)
-CARD_OK = True
-
-def log(cid, msg): logs.append(f"[{cid}] {msg}")
-
-def reserve(sku, cid):
-    if stock[sku] <= 0:
-        raise RuntimeError("out of stock")
-    stock[sku] -= 1; log(cid, "stock reserved")
-
-def release(sku, cid):
-    stock[sku] += 1; log(cid, "stock released (compensation)")
-
-def charge(oid, cid):
-    if not CARD_OK:
-        raise RuntimeError("card declined")
-    payments[oid] = "paid"; log(cid, "payment taken")
-
-def place_order(sku, idem_key):
-    if idem_key in seen_keys:                          # idempotency: a retry returns the first result
-        return seen_keys[idem_key]
-    oid = next(order_ids)
-    cid = f"req-{oid}"                                  # correlation id, passed to every step
-    try:
-        reserve(sku, cid)
-        try:
-            charge(oid, cid)
-        except RuntimeError:
-            release(sku, cid)                          # saga compensation
-            raise
-        orders[oid] = "confirmed"
-        outbox.append({"event": "OrderConfirmed", "order": oid})   # same unit of work as the state change
-        result = f"order {oid} confirmed"
-    except RuntimeError as e:
-        orders[oid] = "rejected"
-        result = f"order {oid} rejected: {e}"
-    seen_keys[idem_key] = result
-    return result
-
-print(place_order("book", "k1"))
-print(place_order("book", "k1"), "(retry, same key)")
-CARD_OK = False
-print(place_order("book", "k2"))
-CARD_OK = True
-print(place_order("book", "k3"))
-print(place_order("book", "k4"))
-print(place_order("book", "k5"))
-print("stock:", stock, "| orders:", orders)
-read_model = {}                                        # projection built from the outbox events
-for e in outbox:
-    read_model[e["order"]] = "confirmed"
-print("events published:", len(outbox), "| read model:", read_model)
-print("log lines for req-2 (the declined one):")
-print("\n".join("  " + l for l in logs if l.startswith("[req-2]")))
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant O as Orders: saga
+    participant S as Stock
+    participant P as Payment
+    participant B as Broker
+    participant R as Order projection
+    C->>O: order a book, key k2
+    Note over O: the key is new, correlation id req-2
+    O->>S: reserve (req-2)
+    S-->>O: done
+    O->>P: charge (req-2)
+    P-->>O: card declined
+    O->>S: compensation: release (req-2)
+    O-->>C: order 2 rejected
+    C->>O: order a book, key k3
+    O->>S: reserve (req-3)
+    O->>P: charge (req-3)
+    P-->>O: paid
+    O->>O: order and event into the outbox
+    O-->>C: order 3 confirmed
+    O-)B: OrderConfirmed
+    B-)R: update the read model
 ```
 
-Output:
+Six requests in a row, with 3 books in stock at the start:
 
-```text
-order 1 confirmed
-order 1 confirmed (retry, same key)
-order 2 rejected: card declined
-order 3 confirmed
-order 4 confirmed
-order 5 rejected: out of stock
-stock: {'book': 0} | orders: {1: 'confirmed', 2: 'rejected', 3: 'confirmed', 4: 'confirmed', 5: 'rejected'}
-events published: 3 | read model: {1: 'confirmed', 3: 'confirmed', 4: 'confirmed'}
-log lines for req-2 (the declined one):
-  [req-2] stock reserved
-  [req-2] stock released (compensation)
-```
+| Request | Key | What happened | Response | Stock |
+|---|---|---|---|---|
+| 1 | `k1` | reserve, charge | order 1 confirmed | 2 |
+| 2 | `k1` (retry) | the key is already known | the same response: order 1 | 2 |
+| 3 | `k2` | card declined, compensation | order 2 rejected | 2 |
+| 4 | `k3` | reserve, charge | order 3 confirmed | 1 |
+| 5 | `k4` | reserve, charge | order 4 confirmed | 0 |
+| 6 | `k5` | out of stock, payment not called | order 5 rejected | 0 |
+
+The result: three events in the outbox (orders 1, 3, 4) and the same three confirmed orders in the read model.
+
 
 ### Walkthrough
 
-- **Order 1** went through: reservation, payment, confirmation. **A repeated request with the same key** returned the earlier result (`order 1 confirmed`) and did not create a second order: this is idempotency ([03 · Service communication](../03-communication/overview.en.md)).
-- **Order 2**: the card was declined. Stock was reserved, payment failed, the compensation `stock released` runs ([07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)); the order is rejected, the stock is returned.
-- **Orders 3 and 4** were confirmed, the stock ran out (`book: 0`). **Order 5** was rejected: no goods. The reservation is made before payment, so payment is not charged for goods that do not exist.
-- The confirmed orders wrote events to the `outbox` in the same action as the state (3 events). The projection built a read model from the events (`read model`): reads lag behind writes, but can be rebuilt ([08 · Event-driven architecture](../08-event-driven/overview.en.md)).
-- The log lines for `req-2` show the whole history of one request by the end-to-end identifier ([09 · Observability](../09-observability/overview.en.md)). For the broker and services the same value is passed in headers.
+- **Order 1** went through: reserve, charge, confirm. **A repeated request with the same key** returned the earlier result and did not create a second order: that is idempotency ([03 · Communication](../03-communication/overview.en.md)).
+- **Order 2**: the card was declined. Stock was reserved and payment failed, so the compensation releases the reservation ([07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)); the order is rejected and the stock returned.
+- **Orders 3 and 4** were confirmed and the stock ran out. **Order 5** was rejected: no goods. Stock is reserved before payment, so no money is taken for goods that do not exist.
+- Confirmed orders write events to the `outbox` in the same transaction as the state (3 events). The projection builds a read model from the events: reads lag behind writes but can be rebuilt ([08 · Event-driven architecture](../08-event-driven/overview.en.md)).
+- The end-to-end identifier (`req-2` and so on) is passed with every call and lands in every log line, so the whole story of one request is gathered with one filter ([09 · Observability](../09-observability/overview.en.md)). Brokers and services carry the same value in headers.
+
 
 ## Which pattern closes which risk
 
@@ -160,43 +123,34 @@ Each next step is justified only by a problem that has appeared and that it solv
 
 ## Are microservices needed
 
-```python
-# A decision helper: a heuristic, not a law. It encodes the questions from the whole track.
-def recommend(teams, independent_releases_needed, boundaries_clear, can_operate):
-    if teams <= 1 or not independent_releases_needed:
-        return "modular monolith"
-    if not boundaries_clear:
-        return "modular monolith first; find boundaries, then extract"
-    if not can_operate:
-        return "build the platform first (CI/CD, observability, on-call), then extract"
-    return "microservices, extracted gradually (strangler fig)"
+The questions of the whole track form an order of decisions. It is a heuristic, not a law.
 
-cases = {
-    "startup, 1 team":                   (1, False, False, False),
-    "5 teams, unclear domain":           (5, True,  False, True),
-    "5 teams, clear domain, no platform":(5, True,  True,  False),
-    "12 teams, clear domain, platform":  (12, True, True,  True),
-}
-for name, args in cases.items():
-    print(f"{name:36} -> {recommend(*args)}")
+```mermaid
+flowchart TD
+    A{more than one team and<br/>independent releases needed?} -->|no| M[modular monolith]
+    A -->|yes| B{boundaries clear?}
+    B -->|no| F[modular monolith first:<br/>find boundaries, then extract]
+    B -->|yes| C{platform and operations in place?}
+    C -->|no| P[platform first: CI/CD,<br/>observability, on-call]
+    C -->|yes| S[microservices,<br/>extracted gradually]
 ```
 
-Output:
+| Situation | Recommendation |
+|---|---|
+| a startup, one team | modular monolith |
+| five teams, unclear domain | modular monolith, look for boundaries |
+| five teams, clear domain, no platform | platform first |
+| twelve teams, clear domain, a platform | microservices gradually (strangler fig) |
 
-```text
-startup, 1 team                      -> modular monolith
-5 teams, unclear domain              -> modular monolith first; find boundaries, then extract
-5 teams, clear domain, no platform   -> build the platform first (CI/CD, observability, on-call), then extract
-12 teams, clear domain, platform     -> microservices, extracted gradually (strangler fig)
-```
 
 ### Walkthrough
 
 - A startup with one team stays on a modular monolith.
-- Five teams with an unclear domain: first look for boundaries inside the monolith, then extract.
-- Five teams with a clear domain but no platform: first the platform (release, observability, on-call), and only then services.
+- Five teams with an unclear domain: first find boundaries inside the monolith, then extract.
+- Five teams with a clear domain but no platform: the platform first (delivery, observability, on-call), only then services.
 - Twelve teams with a clear domain and a platform: microservices, extracted gradually.
-- This is a heuristic: it encodes the questions of the whole track ([01 · What microservices are](../01-what-are-microservices/overview.en.md), [13 · Migration from a monolith](../13-migration/overview.en.md), [16 · Organization and ownership](../16-organization/overview.en.md), [17 · Anti-patterns](../17-antipatterns/overview.en.md)) and does not replace the analysis of a specific situation.
+- This is a heuristic: it encodes the questions of the whole track ([01 · What are microservices](../01-what-are-microservices/overview.en.md), [13 · Migration from a monolith](../13-migration/overview.en.md), [16 · Organization and ownership](../16-organization/overview.en.md), [17 · Antipatterns](../17-antipatterns/overview.en.md)) and does not replace analysing the particular situation.
+
 
 ## A scenario: the first twelve months
 
@@ -264,17 +218,18 @@ Comparison of architecture approaches:
 
 ## Try it yourself
 
-1. In the end-to-end model send a repeated request with a new key (`k1-retry`). What happens to the stock and the events?
-2. In the "Are microservices needed" model set 8 teams, a clear domain, a platform exists, but independent releases are not needed. What is the recommendation?
-3. What changes in the log of order 2 if payment succeeds?
+1. In the order trace the client repeats the first request but with a new key (`k1-retry`). What happens to the stock and the events?
+2. In the architecture decision diagram: 8 teams, a clear domain, a platform, but independent releases are not needed. What is the recommendation?
+3. What changes in the trace of order 2 if the payment succeeds?
 
 <details><summary>Answers</summary>
 
-1. A second order is created (`order 2 confirmed`), the stock drops to 1, there are two events: without the same key the system cannot tell a repeat from a new order. So the key must be created by the client and resent unchanged.
-2. `modular monolith`: independent releases are not needed, so there is no need to pay for distribution.
-3. The compensation line (`stock released`) will not appear: there will be `stock reserved` and `payment taken`.
+1. A second order is created, the stock drops by one more, a second event appears: without the same key the system cannot tell a retry from a new order. So the client must create the key and resend it unchanged.
+2. A modular monolith: independent releases are not needed, so there is no reason to pay for distribution.
+3. There is no compensation: after the charge come the event in the outbox and the order confirmation.
 
 </details>
+
 
 ## Common beginner mistakes
 

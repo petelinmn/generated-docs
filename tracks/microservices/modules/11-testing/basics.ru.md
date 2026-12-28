@@ -7,9 +7,9 @@ doc: basics
 slug: 11-testing
 part: 2
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Тестирование микросервисов: базовая теория
@@ -24,7 +24,7 @@ updated: 2026-12-23
 
 - распределять тесты по пирамиде;
 - объяснить, почему ручные заглушки «стареют»;
-- написать контрактный тест потребителя и проверить поставщика.
+- составить контракт потребителя и объяснить, как проверяется поставщик.
 
 Из прошлых модулей нужны границы сервисов ([02 · Декомпозиция](../02-decomposition/overview.ru.md)), вызовы между ними ([03 · Взаимодействие сервисов](../03-communication/overview.ru.md)) и необходимость независимых выпусков ([01 · Что такое микросервисы](../01-what-are-microservices/overview.ru.md)).
 
@@ -40,30 +40,13 @@ flowchart TB
     E --- I --- U
 ```
 
-```python
-# Test pyramid: many fast unit tests, fewer integration tests, a few end-to-end ones.
-tests = [("unit", 0.002)] * 200 + [("integration", 0.3)] * 30 + [("e2e", 12.0)] * 6
-total = {}
-count = {}
-for kind, t in tests:
-    total[kind] = total.get(kind, 0) + t
-    count[kind] = count.get(kind, 0) + 1
-for kind in ("unit", "integration", "e2e"):
-    print(f"{kind:12} count={count[kind]:3}  time={total[kind]:6.1f}s")
-print(f"total time = {sum(total.values()):.1f}s")
-inverted = [("unit", 0.002)] * 6 + [("e2e", 12.0)] * 200
-print(f"inverted pyramid time = {sum(t for _, t in inverted):.1f}s")
-```
+Пример расчёта: модульный тест идёт 0,002 с, интеграционный — 0,3 с, сквозной — 12 с.
 
-Вывод:
+| Набор | Модульные | Интеграционные | Сквозные | Всего |
+|---|---|---|---|---|
+| пирамида: 200 + 30 + 6 | 0,4 с | 9 с | 72 с | 81,4 с |
+| «перевёрнутая»: 6 + 0 + 200 | 0,012 с | 0 с | 2400 с | около 2400 с |
 
-```text
-unit         count=200  time=   0.4s
-integration  count= 30  time=   9.0s
-e2e          count=  6  time=  72.0s
-total time = 81.4s
-inverted pyramid time = 2400.0s
-```
 
 ### Разбор
 
@@ -72,84 +55,59 @@ inverted pyramid time = 2400.0s
 - «Перевёрнутая пирамида» (200 сквозных и 6 модульных) даёт 2400 с, то есть 40 минут на каждый коммит: обратная связь теряется.
 - Модульные тесты проверяют логику сервиса; интеграционные — работу с базой и брокером; сквозные — несколько главных сценариев через всю систему.
 
+
 ## Заглушки стареют
 
 Чтобы тестировать сервис заказов без сервиса клиентов, используют **тестовый двойник** (test double): заглушку, подменяющую зависимость. Опасность: заглушка пишется потребителем по памяти и не меняется вместе с поставщиком.
 
-```python
-# Why mocks drift: a hand-written fake keeps passing after the real provider changes.
-class RealCustomers:                      # provider v2: field renamed to full_name
-    def get(self, cid):
-        return {"id": cid, "full_name": "Ada Lovelace"}
-
-class FakeCustomers:                      # consumer's stale assumption
-    def get(self, cid):
-        return {"id": cid, "name": "Ada Lovelace"}
-
-def greeting(customers, cid):
-    return "Hello, " + customers.get(cid)["name"]
-
-print("with fake:", greeting(FakeCustomers(), 1))
-try:
-    print("with real:", greeting(RealCustomers(), 1))
-except KeyError as e:
-    print("with real: KeyError", e)
+```mermaid
+sequenceDiagram
+    participant T as Тест заказов
+    participant F as Заглушка клиентов
+    participant R as Настоящий сервис клиентов v2
+    T->>F: получить клиента 1
+    F-->>T: name: Ada Lovelace
+    Note over T: тест зелёный
+    Note over R: поле переименовано в full_name
+    T->>R: тот же запрос в настоящей системе
+    R-->>T: full_name: Ada Lovelace
+    Note over T: поля name нет, приветствие не строится
 ```
 
-Вывод:
-
-```text
-with fake: Hello, Ada Lovelace
-with real: KeyError 'name'
-```
 
 ### Разбор
 
 - Поставщик переименовал поле `name` в `full_name`. Заглушка потребителя об этом не знает и продолжает возвращать `name`.
-- Тест с заглушкой проходит (`with fake: Hello, Ada Lovelace`), а настоящая интеграция падает (`KeyError 'name'`). Тесты зелёные, система сломана: ложное чувство безопасности.
+- Тест с заглушкой проходит, а настоящая интеграция ломается. Тесты зелёные, система сломана: ложное чувство безопасности.
 - Лекарство — проверять заглушку против реального поставщика. Этим занимаются контрактные тесты.
+
 
 ## Контрактные тесты
 
 **Контрактный тест** (contract test) фиксирует ожидания: потребитель описывает, что ему нужно (какие поля и типы); контракт хранится рядом с кодом; поставщик в своей сборке проверяется против контрактов всех потребителей. Подход называют **consumer-driven contracts**.
 
-```python
-# Consumer-driven contract: the consumer states what it needs; the provider is verified against it.
-CONTRACT = {"endpoint": "get_customer", "needs": {"id": int, "name": str}}
-
-def verify(provider, contract):
-    response = getattr(provider, contract["endpoint"])(1)
-    problems = []
-    for field, typ in contract["needs"].items():
-        if field not in response:
-            problems.append(f"missing field '{field}'")
-        elif not isinstance(response[field], typ):
-            problems.append(f"field '{field}' is not {typ.__name__}")
-    return problems or ["ok"]
-
-class ProviderV1:
-    def get_customer(self, cid): return {"id": cid, "name": "Ada", "vip": True}   # extra field is fine
-
-class ProviderV2:
-    def get_customer(self, cid): return {"id": cid, "full_name": "Ada"}           # breaking rename
-
-print("v1:", verify(ProviderV1(), CONTRACT))
-print("v2:", verify(ProviderV2(), CONTRACT))
+```mermaid
+flowchart LR
+    C[Потребитель: заказы] -->|публикует| K["контракт get_customer<br/>id: целое, name: строка"]
+    K --> B[Сборка поставщика]
+    P[Ответ поставщика] --> B
+    B -->|совпадает| OK[выпуск разрешён]
+    B -->|не совпадает| X[сборка падает]
 ```
 
-Вывод:
+| Ответ поставщика | Результат проверки |
+|---|---|
+| v1: `id`, `name`, `vip` | выполнен |
+| v2: `id`, `full_name` | нарушен: нет поля `name` |
 
-```text
-v1: ['ok']
-v2: ["missing field 'name'"]
-```
 
 ### Разбор
 
 - Контракт говорит: потребителю нужны `id` (целое) и `name` (строка).
-- Поставщик v1 возвращает ещё поле `vip`: лишнее поле контракт не нарушает, результат `ok`.
-- Поставщик v2 переименовал `name`: проверка находит нарушение (`missing field 'name'`) в сборке поставщика, до выпуска. Поломка поймана без запуска всей системы.
+- Поставщик v1 возвращает ещё поле `vip`: лишнее поле контракт не нарушает.
+- Поставщик v2 переименовал `name`: проверка находит нарушение в сборке поставщика, до выпуска. Поломка поймана без запуска всей системы.
 - Контракт описывает только то, что реально использует потребитель. Поставщик волен менять всё остальное.
+
 
 ## Другие виды тестов
 
@@ -261,16 +219,17 @@ v2: ["missing field 'name'"]
 ## Попробуйте сами
 
 1. Добавьте в контракт поле `vip` (булево). Что покажет проверка для v1 и v2?
-2. В модели пирамиды увеличьте число сквозных тестов с 6 до 10. Каково общее время?
-3. Исправьте заглушку в модели дрейфа на `full_name`. Пройдёт ли тест потребителя?
+2. В расчёте пирамиды увеличьте число сквозных тестов с 6 до 10. Каково общее время?
+3. Заглушку в примере со старением исправили на `full_name`, а код заказов не трогали. Пройдёт ли тест потребителя?
 
 <details><summary>Ответы</summary>
 
-1. Для v1 `ok` (поле есть), для v2 два замечания: нет `name` и нет `vip`.
+1. Для v1 нарушений нет (поле есть), для v2 два замечания: нет `name` и нет `vip`.
 2. 10 × 12 с = 120 с; всего 0,4 + 9 + 120 = 129,4 с.
-3. Нет: потребитель по-прежнему читает `name`, получит `KeyError`. Тест выявит, что потребитель нужно обновить: это польза проверки против реальной формы.
+3. Нет: потребитель по-прежнему читает `name`. Тест покажет, что потребителя нужно обновить: это польза проверки против реальной формы.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

@@ -7,9 +7,9 @@ doc: exercises
 slug: 10-security
 part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Упражнения: Безопасность микросервисов
@@ -20,77 +20,60 @@ updated: 2026-12-23
 
 ## 1. 🟢 Запрет по умолчанию
 
-**Задача:** Реализуйте функцию `allowed(role, action)` по таблице: `admin` может всё, `customer` только `read`. Всё, чего нет в таблице, запрещено.
+**Задача:** Задайте правила по ролям: `admin` может всё, `customer` только читать. Всё, чего нет в таблице правил, запрещено. Определите решение для `admin delete`, `customer read`, `customer delete`, `guest read`.
 
-**Ожидаемый результат:**
-
-admin delete: True, customer read: True, customer delete: False, guest read: False
+**Ожидаемый результат:** разрешено, разрешено, запрещено, запрещено.
 
 <details><summary>Подсказка</summary>
 
-Храните словарь роль -> множество действий; для неизвестной роли возвращайте пустое множество.
+Подумайте, какой набор действий получает роль, которой нет в таблице.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-RULES = {"admin": {"read", "write", "delete"}, "customer": {"read"}}
+| Роль | Разрешённые действия |
+|---|---|
+| `admin` | read, write, delete |
+| `customer` | read |
+| любая другая | пустой набор |
 
-def allowed(role, action):
-    return action in RULES.get(role, set())
+| Запрос | Решение |
+|---|---|
+| `admin delete` | разрешено |
+| `customer read` | разрешено |
+| `customer delete` | запрещено |
+| `guest read` | запрещено |
 
-print("admin delete:", allowed("admin", "delete"), end=", ")
-print("customer read:", allowed("customer", "read"), end=", ")
-print("customer delete:", allowed("customer", "delete"), end=", ")
-print("guest read:", allowed("guest", "read"))
-```
-
-```text
-admin delete: True, customer read: True, customer delete: False, guest read: False
-```
-
-Неизвестная роль получает пустое множество прав: запрет по умолчанию.
+Неизвестная роль получает пустое множество прав: это и есть запрет по умолчанию.
 
 </details>
+
 
 ## 2. 🟡 Проверка срока и аудитории
 
-**Задача:** Расширьте проверку токена: после подписи проверяйте `exp` (в секундах) и `aud`. Для просроченного и чужого токена выведите причину.
+**Задача:** Сервис заказов (аудитория `orders`) уже проверил подпись. Сейчас время 1000. Решите, что делать с тремя токенами: `exp=2000, aud=orders`; `exp=500, aud=orders`; `exp=2000, aud=payment`. Укажите причину отказа и как сделать проверку срока тестируемой.
 
-**Ожидаемый результат:**
-
-ok | expired | wrong audience
+**Ожидаемый результат:** принять; отказ — просрочен; отказ — чужая аудитория.
 
 <details><summary>Подсказка</summary>
 
-Сравните `exp` с текущим временем `now` (передайте его параметром) и `aud` с ожидаемой аудиторией.
+`exp` сравнивают с текущим временем, `aud` — с именем самого сервиса.
 
 </details>
 
 <details><summary>Решение</summary>
 
-```python
-def check(claims, now, audience):
-    if claims["exp"] <= now:
-        return "expired"
-    if claims["aud"] != audience:
-        return "wrong audience"
-    return "ok"
+| Токен | `exp` > 1000 | `aud` = `orders` | Решение |
+|---|---|---|---|
+| `exp=2000, aud=orders` | да | да | принять |
+| `exp=500, aud=orders` | нет | да | отказ: просрочен |
+| `exp=2000, aud=payment` | да | нет | отказ: чужая аудитория |
 
-now = 1000
-print(check({"exp": 2000, "aud": "orders"}, now, "orders"), end=" | ")
-print(check({"exp": 500, "aud": "orders"}, now, "orders"), end=" | ")
-print(check({"exp": 2000, "aud": "payment"}, now, "orders"))
-```
-
-```text
-ok | expired | wrong audience
-```
-
-Текущее время передаётся параметром: проверка детерминирована и легко тестируется.
+Чтобы проверка срока тестировалась, текущее время передают ей как параметр (или через подменяемые часы), а не читают внутри: тогда один и тот же тест всегда даёт один результат. На практике допускают небольшое расхождение часов между серверами (десятки секунд).
 
 </details>
+
 
 ## 3. 🔴 Что хранить в токене
 

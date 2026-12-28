@@ -7,9 +7,9 @@ doc: expert
 slug: 01-what-are-microservices
 part: 1
 tags: [microservices, coupling, tail-latency, retry-storm, interview, architecture-review]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # What microservices are: expert
@@ -55,49 +55,32 @@ The asymmetry: **moving boundaries inside a monolith is cheap, between services 
 
 ### Tail latency accumulates
 
-If a service answers faster than a threshold in 99 % of cases (p99), then with one call a slow answer is 1 %. But a page assembled from a hundred parallel calls is slow when at least one of them turns out slow.
+If a service answers faster than a threshold in 99% of cases (p99), a single call is slow 1% of the time. But a page assembled from a hundred parallel calls slows down when at least one is slow.
 
-```python
-"""Numbers behind two expert-level claims: communication paths and tail latency."""
-import random
+| Parallel calls | Probability of at least one slow: `1 − 0.99ⁿ` |
+|---|---|
+| 1 | 1.0% |
+| 10 | 9.6% |
+| 100 | 63.4% |
 
-for n in (5, 10, 50):
-    print(f"{n:>3} people: {n * (n - 1) // 2:>4} communication paths")
+| People or services | Possible links: `n(n−1)/2` |
+|---|---|
+| 5 | 10 |
+| 10 | 45 |
+| 50 | 1,225 |
 
-for calls in (1, 10, 100):
-    print(f"{calls:>3} parallel calls: P(at least one slower than its p99) = {1 - 0.99 ** calls:.1%}")
-
-random.seed(3)
-def slow_share(calls, trials=50_000):
-    return sum(any(random.random() < 0.01 for _ in range(calls)) for _ in range(trials)) / trials
-print("simulated, 100 calls:", f"{slow_share(100):.1%}")
-
-# Retries without budget: a failing dependency multiplies the load
-for retries in (0, 2, 3):
-    print(f"{retries} retries per call at 100% failure: load x{1 + retries}")
-```
-
-Output:
-
-```text
-  5 people:   10 communication paths
- 10 people:   45 communication paths
- 50 people: 1225 communication paths
-  1 parallel calls: P(at least one slower than its p99) = 1.0%
- 10 parallel calls: P(at least one slower than its p99) = 9.6%
-100 parallel calls: P(at least one slower than its p99) = 63.4%
-simulated, 100 calls: 63.5%
-0 retries per call at 100% failure: load x1
-2 retries per call at 100% failure: load x3
-3 retries per call at 100% failure: load x4
+```mermaid
+flowchart LR
+    A[service] -->|"1 request + 3 retries = 4"| B["failed dependency"]
 ```
 
 Walk-through:
 
-- For 10 calls the probability of at least one slow is `9.6 %`, for 100 it is `63.4 %` (a simulation gave `63.5 %`). So a "rare" p99 of one service becomes ordinary for a request that touches many services.
-- People reason by the average and p50 but suffer from p99 and p999: that is why latency budgets target the tails and requests are fanned out carefully.
-- Brooks' formula for communication channels: there are `n(n−1)/2` of them; from 5 people (10 channels) to 50 (1225) the links grow by two orders of magnitude. The same numbers apply to services: a full graph of links grows quadratically.
-- Retries without a budget multiply the load on an already failing service: with three retries the stream of requests to it grows fourfold, and a "retry storm" finishes off what could have recovered (see resilience).
+- The "rare" p99 of one service becomes ordinary for a request that touches many services.
+- People count by the average and p50 but suffer from p99 and p999: that is why latency budgets are set on the tails and requests are split carefully.
+- The number of links grows quadratically — true both for people (Brooks's formula) and for services in a complete graph.
+- Retries without a budget multiply the load on an already failed service: with three retries the request stream to it grows fourfold, and a "retry storm" finishes off what could have recovered ([resilience](../06-resilience/overview.en.md)).
+
 
 ### "We split the database" — but not the data
 

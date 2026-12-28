@@ -7,9 +7,9 @@ doc: basics
 slug: 11-testing
 part: 2
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Testing microservices: basics
@@ -30,126 +30,84 @@ The module relies on service boundaries ([02 · Decomposition](../02-decompositi
 
 ## The test pyramid
 
-An analogy: quality control at a factory. Every part is checked quickly and cheaply on a machine (unit tests), assemblies on a bench (integration), the finished car on a track (end-to-end). Few go on the track: it is long and expensive.
+An analogy: quality control at a factory. Each part is checked quickly and cheaply at the machine (unit tests), assemblies on a test bench (integration), the finished car on a track (end-to-end). Few things go to the track: it is slow and expensive.
 
 ```mermaid
 flowchart TB
     E[End-to-end: few, slow]
-    I[Integration and component: medium]
+    I[Integration and component: some]
     U[Unit: many, fast]
     E --- I --- U
 ```
 
-```python
-# Test pyramid: many fast unit tests, fewer integration tests, a few end-to-end ones.
-tests = [("unit", 0.002)] * 200 + [("integration", 0.3)] * 30 + [("e2e", 12.0)] * 6
-total = {}
-count = {}
-for kind, t in tests:
-    total[kind] = total.get(kind, 0) + t
-    count[kind] = count.get(kind, 0) + 1
-for kind in ("unit", "integration", "e2e"):
-    print(f"{kind:12} count={count[kind]:3}  time={total[kind]:6.1f}s")
-print(f"total time = {sum(total.values()):.1f}s")
-inverted = [("unit", 0.002)] * 6 + [("e2e", 12.0)] * 200
-print(f"inverted pyramid time = {sum(t for _, t in inverted):.1f}s")
-```
+A sample calculation: a unit test takes 0.002 s, an integration test 0.3 s, an end-to-end test 12 s.
 
-Output:
+| Suite | Unit | Integration | End-to-end | Total |
+|---|---|---|---|---|
+| pyramid: 200 + 30 + 6 | 0.4 s | 9 s | 72 s | 81.4 s |
+| "inverted": 6 + 0 + 200 | 0.012 s | 0 s | 2400 s | about 2400 s |
 
-```text
-unit         count=200  time=   0.4s
-integration  count= 30  time=   9.0s
-e2e          count=  6  time=  72.0s
-total time = 81.4s
-inverted pyramid time = 2400.0s
-```
 
 ### Walkthrough
 
 - 200 unit tests take 0.4 s, 30 integration tests 9 s, 6 end-to-end tests 72 s: 81.4 s in total.
-- End-to-end tests are 3 % by count but almost 90 % of the time. Hence there are few of them.
-- An "inverted pyramid" (200 end-to-end and 6 unit tests) takes 2400 s, 40 minutes per commit: feedback is lost.
-- Unit tests check service logic; integration tests check work with a database and a broker; end-to-end tests check a few main scenarios through the whole system.
+- End-to-end tests are 3% by count but almost 90% of the time. So there are few of them.
+- The "inverted pyramid" (200 end-to-end and 6 unit) gives 2400 s, 40 minutes on every commit: the feedback is lost.
+- Unit tests check a service's logic; integration tests its work with the database and broker; end-to-end tests a few main scenarios through the whole system.
+
 
 ## Stubs age
 
-To test the orders service without the customers service a **test double** is used: a stub replacing the dependency. The danger: the stub is written by the consumer from memory and does not change along with the provider.
+To test the order service without the customer service you use a **test double**: a fake that stands in for the dependency. The danger: the consumer writes the fake from memory and it does not change with the provider.
 
-```python
-# Why mocks drift: a hand-written fake keeps passing after the real provider changes.
-class RealCustomers:                      # provider v2: field renamed to full_name
-    def get(self, cid):
-        return {"id": cid, "full_name": "Ada Lovelace"}
-
-class FakeCustomers:                      # consumer's stale assumption
-    def get(self, cid):
-        return {"id": cid, "name": "Ada Lovelace"}
-
-def greeting(customers, cid):
-    return "Hello, " + customers.get(cid)["name"]
-
-print("with fake:", greeting(FakeCustomers(), 1))
-try:
-    print("with real:", greeting(RealCustomers(), 1))
-except KeyError as e:
-    print("with real: KeyError", e)
+```mermaid
+sequenceDiagram
+    participant T as Orders test
+    participant F as Customers fake
+    participant R as Real customers service v2
+    T->>F: get customer 1
+    F-->>T: name: Ada Lovelace
+    Note over T: the test is green
+    Note over R: the field was renamed to full_name
+    T->>R: the same request in the real system
+    R-->>T: full_name: Ada Lovelace
+    Note over T: no name field, the greeting cannot be built
 ```
 
-Output:
-
-```text
-with fake: Hello, Ada Lovelace
-with real: KeyError 'name'
-```
 
 ### Walkthrough
 
-- The provider renamed the field `name` to `full_name`. The consumer's stub does not know and keeps returning `name`.
-- The test with the stub passes (`with fake: Hello, Ada Lovelace`), while the real integration fails (`KeyError 'name'`). The tests are green, the system is broken: a false sense of safety.
-- The cure is to verify the stub against the real provider. This is what contract tests do.
+- The provider renamed the field `name` to `full_name`. The consumer's fake does not know and keeps returning `name`.
+- The test with the fake passes while the real integration breaks. Tests green, system broken: a false sense of safety.
+- The cure is to check the fake against the real provider. That is what contract tests do.
+
 
 ## Contract tests
 
-A **contract test** records expectations: the consumer describes what it needs (which fields and types); the contract is stored next to the code; the provider is verified in its own build against the contracts of all consumers. The approach is called **consumer-driven contracts**.
+A **contract test** records expectations: the consumer describes what it needs (which fields and types); the contract lives next to the code; the provider is verified in its own build against the contracts of all consumers. The approach is called **consumer-driven contracts**.
 
-```python
-# Consumer-driven contract: the consumer states what it needs; the provider is verified against it.
-CONTRACT = {"endpoint": "get_customer", "needs": {"id": int, "name": str}}
-
-def verify(provider, contract):
-    response = getattr(provider, contract["endpoint"])(1)
-    problems = []
-    for field, typ in contract["needs"].items():
-        if field not in response:
-            problems.append(f"missing field '{field}'")
-        elif not isinstance(response[field], typ):
-            problems.append(f"field '{field}' is not {typ.__name__}")
-    return problems or ["ok"]
-
-class ProviderV1:
-    def get_customer(self, cid): return {"id": cid, "name": "Ada", "vip": True}   # extra field is fine
-
-class ProviderV2:
-    def get_customer(self, cid): return {"id": cid, "full_name": "Ada"}           # breaking rename
-
-print("v1:", verify(ProviderV1(), CONTRACT))
-print("v2:", verify(ProviderV2(), CONTRACT))
+```mermaid
+flowchart LR
+    C[Consumer: orders] -->|publishes| K["contract get_customer<br/>id: integer, name: string"]
+    K --> B[Provider build]
+    P[Provider response] --> B
+    B -->|matches| OK[release allowed]
+    B -->|does not match| X[build fails]
 ```
 
-Output:
+| Provider response | Verification result |
+|---|---|
+| v1: `id`, `name`, `vip` | satisfied |
+| v2: `id`, `full_name` | violated: field `name` is missing |
 
-```text
-v1: ['ok']
-v2: ["missing field 'name'"]
-```
 
 ### Walkthrough
 
 - The contract says: the consumer needs `id` (integer) and `name` (string).
-- Provider v1 also returns a `vip` field: an extra field does not violate the contract, the result is `ok`.
-- Provider v2 renamed `name`: the check finds the violation (`missing field 'name'`) in the provider's build, before release. The breakage is caught without running the whole system.
+- Provider v1 also returns a `vip` field: an extra field does not violate the contract.
+- Provider v2 renamed `name`: verification finds the violation in the provider's build, before release. The breakage is caught without running the whole system.
 - The contract describes only what the consumer actually uses. The provider is free to change everything else.
+
 
 ## Other kinds of tests
 
@@ -260,17 +218,18 @@ Comparison of approaches:
 
 ## Try it yourself
 
-1. Add a `vip` field (boolean) to the contract. What will the check show for v1 and v2?
-2. In the pyramid model raise the number of end-to-end tests from 6 to 10. What is the total time?
-3. Fix the stub in the drift model to `full_name`. Will the consumer test pass?
+1. Add a `vip` field (boolean) to the contract. What will verification show for v1 and v2?
+2. In the pyramid calculation raise the number of end-to-end tests from 6 to 10. What is the total time?
+3. In the drift example the fake was fixed to `full_name` but the order code was not touched. Will the consumer's test pass?
 
 <details><summary>Answers</summary>
 
-1. For v1 `ok` (the field exists), for v2 two findings: no `name` and no `vip`.
-2. 10 × 12 s = 120 s; in total 0.4 + 9 + 120 = 129.4 s.
-3. No: the consumer still reads `name` and gets a `KeyError`. The test reveals that the consumer must be updated: that is the value of checking against the real shape.
+1. No violations for v1 (the field is there), two for v2: `name` and `vip` are missing.
+2. 10 × 12 s = 120 s; 0.4 + 9 + 120 = 129.4 s in total.
+3. No: the consumer still reads `name`. The test shows that the consumer has to be updated: that is the benefit of testing against the real shape.
 
 </details>
+
 
 ## Common beginner mistakes
 

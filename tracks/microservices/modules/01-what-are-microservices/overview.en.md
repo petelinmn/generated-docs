@@ -8,9 +8,9 @@ slug: 01-what-are-microservices
 part: 1
 levels: [1, 2, 3, 4]
 tags: [microservices, monolith, modular-monolith, independent-deployment, distributed-monolith, conway-law]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # What microservices are
@@ -33,14 +33,15 @@ Microservices are small services built around business capabilities that own the
 
 ## Minimal example
 
-```python
-chain = 0.999 ** 5
-print(f"{chain:.4%}")
+An order passes through five services in a chain, each 99.9% available:
+
+```mermaid
+flowchart LR
+    A[gateway] --> B[orders] --> C[stock] --> D[payment] --> E[delivery]
 ```
 
-```text
-99.5010%
-```
+The request succeeds only when all five are available: `0.999^5 ≈ 99.50%`, which is about five times the downtime of a single service.
+
 
 ## When to use and when not
 
@@ -53,7 +54,7 @@ print(f"{chain:.4%}")
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | three ways to organize, the price of the network on models, the gain, when to choose |
+| [1. Basics](basics.en.md) | three ways to organize, the price of the network step by step, the gain, when to choose |
 | [2. Advanced](advanced.en.md) | questions before deciding, the distributed monolith, Conway's law, cost |
 | [3. Expert](expert.en.md) | kinds of coupling, reference, tail latency, review checklist, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

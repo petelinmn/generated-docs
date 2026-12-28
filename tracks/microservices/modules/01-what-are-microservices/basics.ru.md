@@ -7,9 +7,9 @@ doc: basics
 slug: 01-what-are-microservices
 part: 1
 tags: [microservices, monolith, modular-monolith, independent-deployment, distribution-cost]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Что такое микросервисы: базовая теория
@@ -29,7 +29,7 @@ updated: 2026-12-23
 К концу модуля читатель умеет:
 
 - отличить монолит, модульный монолит и микросервисы по трём признакам: единица развёртывания, владение данными, способ общения;
-- показать на запускаемых моделях, что именно теряется при выходе за границу процесса: транзакцию, доступность, скорость;
+- показать по шагам, что именно теряется при выходе за границу процесса: транзакцию, доступность, скорость;
 - назвать условия, при которых микросервисы окупаются, и условия, при которых лучше модульный монолит.
 
 **Сквозной пример трека** — интернет-магазин: заказы, склад, оплата, доставка. В этом модуле он живёт монолитом, а затем разрезается на три сервиса.
@@ -75,168 +75,79 @@ flowchart TB
 
 ## Что даёт монолит: одна транзакция
 
-Начнём с магазина-монолита. Заказ — это три действия: списать товар со склада, создать запись заказа, провести оплату. В одной программе с одной базой все три действия выполняются в **транзакции**: либо все, либо ни одно. Пример использует `sqlite3` из стандартной библиотеки.
-
-```python
-"""Monolith: one transaction covers stock, payment and order."""
-import sqlite3
-
-def setup() -> sqlite3.Connection:
-    db = sqlite3.connect(":memory:")
-    db.executescript("""
-        CREATE TABLE stock (sku TEXT PRIMARY KEY, qty INTEGER CHECK (qty >= 0));
-        CREATE TABLE payments (order_id INTEGER, amount REAL);
-        CREATE TABLE orders (id INTEGER PRIMARY KEY, sku TEXT, qty INTEGER);
-        INSERT INTO stock VALUES ('book', 5);
-    """)
-    return db
-
-def place_order(db, sku, qty, amount, card_ok):
-    with db:  # one transaction: commit on success, rollback on any exception
-        db.execute("UPDATE stock SET qty = qty - ? WHERE sku = ?", (qty, sku))
-        cur = db.execute("INSERT INTO orders (sku, qty) VALUES (?, ?)", (sku, qty))
-        if not card_ok:
-            raise RuntimeError("card declined")
-        db.execute("INSERT INTO payments VALUES (?, ?)", (cur.lastrowid, amount))
-
-db = setup()
-place_order(db, "book", 2, 40.0, card_ok=True)
-try:
-    place_order(db, "book", 1, 20.0, card_ok=False)
-except RuntimeError as e:
-    print("error:", e)
-print("stock:", db.execute("SELECT qty FROM stock").fetchone()[0])
-print("orders:", db.execute("SELECT COUNT(*) FROM orders").fetchone()[0])
-print("payments:", db.execute("SELECT COUNT(*) FROM payments").fetchone()[0])
-try:
-    place_order(db, "book", 9, 1.0, card_ok=True)
-except sqlite3.IntegrityError as e:
-    print("error:", e)
-print("stock:", db.execute("SELECT qty FROM stock").fetchone()[0])
-```
-
-Вывод:
+Начнём с магазина-монолита. Заказ — это три действия: списать товар со склада, создать запись заказа, провести оплату. В одной программе с одной базой все три действия выполняются в **транзакции**: либо все, либо ни одно. Два заказа при остатке 5 книг:
 
 ```text
-error: card declined
-stock: 3
-orders: 1
-payments: 1
-error: CHECK constraint failed: qty >= 0
-stock: 3
+order 1: 2 books, card accepted
+  BEGIN -> stock 5 -> 3, order row added, payment row added -> COMMIT
+order 2: 1 book, card declined
+  BEGIN -> stock 3 -> 2, order row added, payment fails     -> ROLLBACK
+  state after: stock 3, orders 1, payments 1
+order 3: 9 books
+  BEGIN -> stock would become -6, the database rejects it   -> ROLLBACK
+  state after: stock 3
 ```
+
 
 ### Разбор
 
-- Заказ с отклонённой картой (`card declined`): внутри `with db:` склад уже уменьшился и заказ записан, но исключение откатывает транзакцию целиком. Поэтому `stock: 3` (было 5, продан один успешный заказ на 2 штуки), `orders: 1`, `payments: 1`: следов неудавшегося заказа нет.
-- Попытка заказать 9 штук нарушает ограничение `qty >= 0`: база сама отвергает операцию, и снова остаток `3`.
-- Программисту не пришлось писать код «отмены»: атомарность предоставила база. Это скрытое удобство монолита и первое, что исчезает при разрезании.
+- Во втором заказе склад уже уменьшился и заказ записан, но ошибка оплаты откатывает транзакцию целиком: следов неудавшегося заказа нет.
+- Третий заказ нарушает ограничение «остаток не меньше нуля»: база сама отвергает операцию.
+- Код «отмены» писать не пришлось: атомарность предоставила база. Это скрытое удобство монолита и первое, что исчезает при разрезании.
+
 
 ## Что отнимает сеть: транзакция, доступность, скорость
 
-Теперь тот же магазин, где склад, заказы и оплата — отдельные сервисы с отдельными данными. Вызовы между ними идут по сети, общей транзакции нет.
+Теперь тот же магазин, где склад, заказы и оплата — отдельные сервисы с отдельными данными. Вызовы между ними идут по сети, общей транзакции нет. Заказ одной книги, карта отклонена:
 
-```python
-"""Microservices: each service owns its data; no shared transaction."""
-class StockService:
-    def __init__(self): self.qty = {"book": 5}
-    def reserve(self, sku, n): self.qty[sku] -= n
-    def release(self, sku, n): self.qty[sku] += n
-
-class OrderService:
-    def __init__(self): self.orders = []
-    def create(self, sku, n): self.orders.append((sku, n)); return len(self.orders)
-
-class PaymentService:
-    def __init__(self): self.payments = []
-    def charge(self, order_id, amount, card_ok):
-        if not card_ok:
-            raise RuntimeError("card declined")
-        self.payments.append((order_id, amount))
-
-stock, orders, payments = StockService(), OrderService(), PaymentService()
-
-def place_order(sku, n, amount, card_ok, compensate=False):
-    stock.reserve(sku, n)                      # call 1: committed in the stock service
-    order_id = orders.create(sku, n)           # call 2: committed in the order service
-    try:
-        payments.charge(order_id, amount, card_ok)   # call 3: fails
-    except RuntimeError:
-        if compensate:                         # undo is now our job
-            orders.orders.pop()
-            stock.release(sku, n)
-        raise
-
-try:
-    place_order("book", 1, 20.0, card_ok=False)
-except RuntimeError as e:
-    print("error:", e)
-print("without compensation: stock", stock.qty["book"], "orders", len(orders.orders), "payments", len(payments.payments))
-try:
-    place_order("book", 1, 20.0, card_ok=False, compensate=True)
-except RuntimeError:
-    pass
-print("with compensation:    stock", stock.qty["book"], "orders", len(orders.orders), "payments", len(payments.payments))
+```mermaid
+sequenceDiagram
+    participant O as Заказы
+    participant S as Склад
+    participant P as Оплата
+    O->>S: зарезервировать 1 книгу
+    S-->>O: ок (зафиксировано: остаток 5 → 4)
+    O->>O: создать заказ (зафиксировано)
+    O->>P: списать деньги
+    P-->>O: карта отклонена
+    Note over O,S: общего отката нет: резерв и заказ остались
+    O->>S: компенсация: снять резерв
+    O->>O: компенсация: отменить заказ
 ```
 
-Вывод:
+| Вариант | Остаток | Заказы | Платежи |
+|---|---|---|---|
+| без компенсаций | 4 | 1 | 0 |
+| с компенсациями | 5 | 0 | 0 |
 
-```text
-error: card declined
-without compensation: stock 4 orders 1 payments 0
-with compensation:    stock 4 orders 1 payments 0
-```
 
 ### Разбор
 
-- После первого заказа с отказом оплаты: `stock 4`, `orders 1`, `payments 0`. Склад уменьшил остаток, сервис заказов записал заказ, оплата не прошла, и откатить это одним вызовом нельзя: каждый сервис зафиксировал свою часть сам. Остался «заказ без оплаты» и товар в резерве.
-- Второй заказ с `compensate=True` вручную возвращает остаток и убирает заказ, поэтому числа не изменились относительно первого прогона (`4`, `1`, `0`): утечка от первого заказа остаётся, второй вреда не добавил. Такие явные «отмены» называют **компенсациями**, а их оркестрацию — сагой. Компенсацию тоже можно не выполнить: сервис склада может быть недоступен в момент отката.
+- Без компенсаций остаётся «заказ без оплаты» и книга в резерве: каждый сервис зафиксировал свою часть сам, и одним вызовом это не откатить.
+- Явные отменяющие действия называют **компенсациями**, а цепочку шагов с ними — сагой ([модуль 07](../07-sagas-and-consistency/overview.ru.md)). Компенсацию тоже можно не выполнить: сервис склада может быть недоступен в момент отката, поэтому её повторяют до успеха.
 
-Вторая потеря — доступность. Если для обработки запроса нужно последовательно вызвать N сервисов, и каждый доступен на 99,9 %, запрос успешен только когда доступны все.
+Вторая потеря — доступность. Если для запроса нужно последовательно вызвать несколько сервисов и каждый доступен на 99,9 %, запрос успешен, только когда доступны все.
 
-```python
-"""The price of a network call: availability and latency add up along a chain."""
-import random
-
-def chain_availability(per_service: float, length: int) -> float:
-    return per_service ** length
-
-for n in (1, 3, 5, 10, 20):
-    a = chain_availability(0.999, n)
-    print(f"{n:>2} services in a chain: {a:.4%} available, ~{(1 - a) * 365 * 24 * 60:.0f} min/year down")
-
-random.seed(7)
-def simulate(length, p_ok, requests=100_000):
-    ok = sum(all(random.random() < p_ok for _ in range(length)) for _ in range(requests))
-    return ok / requests
-print("simulated, 5 services:", f"{simulate(5, 0.999):.3%}")
-
-IN_PROCESS_MS, NETWORK_MS = 0.001, 2.0
-for calls in (1, 5, 10):
-    print(f"{calls:>2} sequential calls: in-process {calls * IN_PROCESS_MS:.3f} ms, over network {calls * NETWORK_MS:.1f} ms")
+```mermaid
+flowchart LR
+    R[запрос] --> A["сервис 1<br/>99,9 %"] --> B["сервис 2<br/>99,9 %"] --> C["сервис 3<br/>99,9 %"] --> OK["успех<br/>≈ 99,7 %"]
 ```
 
-Вывод:
+| Сервисов в цепочке | Доступность | Простой в год, около | Задержка вызовов в процессе / по сети |
+|---|---|---|---|
+| 1 | 99,90 % | 526 мин | 0,001 / 2 мс |
+| 5 | 99,50 % | 2600 мин | 0,005 / 10 мс |
+| 10 | 99,00 % | 5200 мин | 0,01 / 20 мс |
+| 20 | 98,02 % | 10 400 мин | 0,02 / 40 мс |
 
-```text
- 1 services in a chain: 99.9000% available, ~526 min/year down
- 3 services in a chain: 99.7003% available, ~1575 min/year down
- 5 services in a chain: 99.5010% available, ~2623 min/year down
-10 services in a chain: 99.0045% available, ~5232 min/year down
-20 services in a chain: 98.0189% available, ~10413 min/year down
-simulated, 5 services: 99.502%
- 1 sequential calls: in-process 0.001 ms, over network 2.0 ms
- 5 sequential calls: in-process 0.005 ms, over network 10.0 ms
-10 sequential calls: in-process 0.010 ms, over network 20.0 ms
-```
 
 ### Разбор
 
-- Доступность цепочки — произведение доступностей: `0,999^5 ≈ 99,50 %`, то есть около 2600 минут простоя в год вместо 526 у одного сервиса. Моделирование на 100 000 запросов дало `99,502 %`, расчёт подтверждён.
-- Двадцать сервисов в цепочке опускают систему ниже 98 %. Сервисы по отдельности «надёжны», но система в целом — нет.
-- Скорость: вызов функции стоит микросекунды, сетевой вызов — миллисекунды (в модели 2 мс), и при последовательной цепочке задержки складываются: десять вызовов дают 20 мс против 0,01 мс. Реальные задержки зависят от сети и сериализации; важна разница на порядки и то, что она накапливается.
+- Доступность цепочки — произведение доступностей: `0,999^5 ≈ 99,50 %`. Двадцать сервисов опускают систему ниже 99 % и почти до 98 %: по отдельности сервисы «надёжны», а система в целом — нет.
+- Вызов функции стоит микросекунды, сетевой вызов — миллисекунды (в таблице принято 2 мс), и в последовательной цепочке задержки складываются. Реальные значения зависят от сети и сериализации; важна разница на порядки и то, что она накапливается.
 
-Вывод из трёх опытов: микросервисы **добавляют** сложность, а не убирают её. Они переносят сложность из кода в сеть и в организацию.
+Вывод из обоих примеров: микросервисы **добавляют** сложность, а не убирают её. Они переносят сложность из кода в сеть и в организацию.
+
 
 ## Что дают микросервисы
 
@@ -278,57 +189,31 @@ simulated, 5 services: 99.502%
 
 Часто лучший ход — не выбирать между крайностями, а сделать монолит с границами микросервисов: модули владеют своими таблицами и общаются через интерфейсы. Тогда, если один модуль «созреет» для выделения, граница уже готова.
 
-```python
-"""A modular monolith: modules talk through public interfaces and own their tables."""
-import sqlite3
-
-class Catalog:
-    """Module 'catalog': owns table catalog_items, exposes price()."""
-    def __init__(self, db):
-        self._db = db
-        db.execute("CREATE TABLE catalog_items (sku TEXT PRIMARY KEY, price REAL)")
-        db.execute("INSERT INTO catalog_items VALUES ('book', 20.0)")
-    def price(self, sku: str) -> float:
-        return self._db.execute("SELECT price FROM catalog_items WHERE sku=?", (sku,)).fetchone()[0]
-
-class Orders:
-    """Module 'orders': owns table orders_lines, calls Catalog only through its interface."""
-    def __init__(self, db, catalog: Catalog):
-        self._db, self._catalog = db, catalog
-        db.execute("CREATE TABLE orders_lines (sku TEXT, qty INTEGER, unit_price REAL)")
-    def add_line(self, sku, qty):
-        self._db.execute("INSERT INTO orders_lines VALUES (?,?,?)", (sku, qty, self._catalog.price(sku)))
-    def total(self) -> float:
-        return self._db.execute("SELECT SUM(qty*unit_price) FROM orders_lines").fetchone()[0]
-
-db = sqlite3.connect(":memory:")
-orders = Orders(db, Catalog(db))
-orders.add_line("book", 3)
-print("total:", orders.total())
-# Later, 'catalog' can move to its own process: only Catalog.price() has to become a network call.
+```mermaid
+flowchart LR
+    subgraph P["один процесс"]
+        O["модуль «Заказы»<br/>таблица orders_lines"] -->|"price(sku)"| C["модуль «Каталог»<br/>таблица catalog_items"]
+    end
+    O -. "нельзя: читать catalog_items напрямую" .-> C
 ```
 
-Вывод:
+Модуль заказов не читает таблицу каталога: цену он получает через операцию `price(sku)` из открытого интерфейса. Если каталог станет сервисом, изменится только реализация этой операции (она станет сетевым вызовом, со всеми последствиями из предыдущего раздела), а модуль заказов останется прежним. Такой разрез заранее дёшев в монолите и очень дорог постфактум.
 
-```text
-total: 60.0
-```
-
-Модуль `Orders` не читает таблицу `catalog_items`: цену он получает вызовом `Catalog.price()`. Если каталог станет сервисом, изменится только реализация этого метода (он станет сетевым вызовом, со всеми последствиями из предыдущего раздела), а `Orders` останется прежним. Такой «разрез заранее» дешёв в монолите и очень дорог постфактум.
 
 ## Попробуйте сами
 
-1. В `ex3.py` измените доступность сервиса на `0.99`. Сколько процентов даст цепочка из пяти сервисов?
-2. В `ex2.py` добавьте четвёртый шаг (сервис доставки) после оплаты, который тоже может отказать. Что нужно откатывать теперь?
-3. В `ex5.py` попробуйте в `Orders.total` прочитать `catalog_items` напрямую. Что сломается при выделении каталога в сервис?
+1. Доступность каждого из пяти сервисов в цепочке — 99 %. Сколько даст цепочка?
+2. В сценарий заказа добавили четвёртый шаг после оплаты — оформление доставки, которое тоже может отказать. Что теперь нужно отменять?
+3. Модуль заказов решил читать таблицу `catalog_items` напрямую. Что сломается при выделении каталога в сервис?
 
 <details><summary>Ответы</summary>
 
-1. `0.99 ** 5 ≈ 95,1 %`: почти 18 дней простоя в год. Каждая «девятка» на сервис очень важна.
+1. `0,99 ^ 5 ≈ 95,1 %`: почти 18 дней простоя в год. Каждая «девятка» на сервис очень важна.
 2. Отказ доставки требует отменить оплату (возврат), заказ и резерв на складе: компенсаций становится три, и их порядок важен. Чем длиннее цепочка, тем сложнее; это одна из причин держать операцию внутри одного сервиса, где возможно.
-3. Прямое чтение таблицы чужого модуля создаёт скрытую связь через данные: после выделения каталога такой запрос нельзя выполнить, потому что таблицы в этой базе уже нет. Придётся переписывать `Orders`. Именно поэтому модули общаются только через интерфейсы.
+3. Прямое чтение чужой таблицы создаёт скрытую связь через данные: после выделения каталога такой запрос нельзя выполнить, потому что таблицы в этой базе уже нет. Придётся переписывать модуль заказов. Поэтому модули общаются только через интерфейсы.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

@@ -7,9 +7,9 @@ doc: advanced
 slug: 17-antipatterns
 part: 3
 tags: [anti-patterns, distributed-monolith, nanoservices, chatty-services, shared-database, microservice-premium]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Microservices anti-patterns: advanced
@@ -58,54 +58,25 @@ Builds on the [basics](basics.en.md): the distributed monolith, chattiness, the 
 
 ## Finding cycles and long chains in traces
 
-Unlike a diagram, traces know who really calls whom. A graph is built from them and checked automatically.
+Traces know who actually calls whom, unlike the diagram drawn at design time. A call graph is built from them and searched for cycles and long synchronous chains.
 
-```python
-# Find dependency cycles and long synchronous chains in a call graph from traces.
-calls = {
-    "gateway": ["orders"],
-    "orders": ["pricing", "stock"],
-    "pricing": ["customers"],
-    "customers": ["orders"],            # closes a cycle
-    "stock": [],
-}
-
-def cycles(graph):
-    found = set()
-    def walk(node, path):
-        if node in path:
-            loop = path[path.index(node):]
-            start = loop.index(min(loop))
-            found.add(tuple(loop[start:] + loop[:start]))
-            return
-        for child in graph[node]:
-            walk(child, path + [node])
-    for node in graph:
-        walk(node, [])
-    return sorted(found)
-
-def longest_chain(graph, node, seen=()):
-    chains = [longest_chain(graph, c, seen + (node,)) for c in graph[node] if c not in seen]
-    return [node] + max(chains, key=len, default=[])
-
-for loop in cycles(calls):
-    print("cycle:", " -> ".join(loop + loop[:1]))
-chain = longest_chain(calls, "gateway")
-print("longest chain:", " -> ".join(chain))
-print(f"availability at 99.9% per service: {0.999 ** len(chain):.2%}")
+```mermaid
+flowchart LR
+    G[gateway] --> O[orders]
+    O --> PR[pricing]
+    O --> S[stock]
+    PR --> C[customers]
+    C --> O
 ```
 
-Output:
+| Finding in the graph | Meaning |
+|---|---|
+| cycle `customers → orders → pricing → customers` | three services that cannot be deployed or started separately |
+| longest chain `gateway → orders → pricing → customers` | four synchronous links |
+| chain availability at 99.9% per link | at best 99.60% — if failures are independent and there are no retries or fallbacks |
 
-```text
-cycle: customers -> orders -> pricing -> customers
-longest chain: gateway -> orders -> pricing -> customers
-availability at 99.9% per service: 99.60%
-```
+Such a check is worth running on a schedule, comparing the graph with an allowed list of links: a new arrow is noticed the day it appears, not after an incident. Traces show only paths that ran, so a rare call may be missing from the graph under sampling.
 
-The cycle `customers → orders → pricing → customers` means that these three services can be neither deployed nor started separately. A chain of four synchronous calls with 99.9% availability each gives no better than 99.60% — if failures are independent and there are no retries or fallbacks.
-
-Such a check is convenient to run on a schedule and compare with a list of allowed links: a new arrow is noticed the day it appears, not after an incident. Traces show only paths that were executed, so under sampling a rare call may miss the graph.
 
 ## When to use
 

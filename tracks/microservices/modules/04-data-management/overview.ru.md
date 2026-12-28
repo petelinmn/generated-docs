@@ -8,9 +8,9 @@ slug: 04-data-management
 part: 1
 levels: [1, 2, 3, 4]
 tags: [data, database-per-service, api-composition, replication, eventual-consistency, cqrs]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Данные в микросервисах
@@ -33,38 +33,20 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-import sqlite3
+Отчёт заказов соединяет свою таблицу с чужой в общей базе:
 
-# Shared database: the orders service reads the customers table directly.
-db = sqlite3.connect(":memory:")
-db.executescript("""
-    CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);
-    CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total REAL);
-    INSERT INTO customers VALUES (1, 'Ada'), (2, 'Linus');
-    INSERT INTO orders VALUES (10, 1, 40.0), (11, 2, 15.0);
-""")
-
-def orders_report(conn):
-    return conn.execute(
-        "SELECT o.id, c.name, o.total FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id").fetchall()
-
-print("before:", orders_report(db))
-
-# The customers team renames a column in its own release...
-db.execute("ALTER TABLE customers RENAME COLUMN name TO full_name")
-try:
-    orders_report(db)
-except sqlite3.OperationalError as e:
-    print("orders report broke:", e)
+```mermaid
+sequenceDiagram
+    participant C as Команда клиентов
+    participant DB as Общая база
+    participant O as Отчёт заказов
+    O->>DB: SELECT ... JOIN customers (поле name)
+    DB-->>O: строки с именами
+    C->>DB: переименовать name в full_name (релиз клиентов)
+    O->>DB: тот же запрос
+    DB-->>O: ошибка: такого столбца нет
 ```
 
-Вывод:
-
-```text
-before: [(10, 'Ada', 40.0), (11, 'Linus', 15.0)]
-orders report broke: no such column: c.name
-```
 
 ## Когда применять, а когда нет
 

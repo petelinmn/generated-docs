@@ -7,9 +7,9 @@ doc: basics
 slug: 01-what-are-microservices
 part: 1
 tags: [microservices, monolith, modular-monolith, independent-deployment, distribution-cost]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # What microservices are: basics
@@ -29,7 +29,7 @@ Two earlier materials are needed: [architecture styles](../../../system-design/m
 By the end of the module the reader can:
 
 - tell a monolith, a modular monolith and microservices apart by three signs: the unit of deployment, data ownership and the way parts communicate;
-- show on runnable models what exactly is lost when leaving the process boundary: the transaction, availability and speed;
+- show on step-by-step traces what exactly is lost when leaving the process boundary: the transaction, availability and speed;
 - name the conditions under which microservices pay off and the conditions under which a modular monolith is better.
 
 **The running example of the track** is an online shop: orders, stock, payment, shipping. In this module it lives as a monolith and is then cut into three services.
@@ -75,168 +75,79 @@ A **microservice** is a small service built around one business capability that 
 
 ## What the monolith gives: one transaction
 
-Start with the monolith shop. An order is three actions: take the goods from stock, create the order record, process the payment. In one program with one database all three run in a **transaction**: all or none. The example uses `sqlite3` from the standard library.
-
-```python
-"""Monolith: one transaction covers stock, payment and order."""
-import sqlite3
-
-def setup() -> sqlite3.Connection:
-    db = sqlite3.connect(":memory:")
-    db.executescript("""
-        CREATE TABLE stock (sku TEXT PRIMARY KEY, qty INTEGER CHECK (qty >= 0));
-        CREATE TABLE payments (order_id INTEGER, amount REAL);
-        CREATE TABLE orders (id INTEGER PRIMARY KEY, sku TEXT, qty INTEGER);
-        INSERT INTO stock VALUES ('book', 5);
-    """)
-    return db
-
-def place_order(db, sku, qty, amount, card_ok):
-    with db:  # one transaction: commit on success, rollback on any exception
-        db.execute("UPDATE stock SET qty = qty - ? WHERE sku = ?", (qty, sku))
-        cur = db.execute("INSERT INTO orders (sku, qty) VALUES (?, ?)", (sku, qty))
-        if not card_ok:
-            raise RuntimeError("card declined")
-        db.execute("INSERT INTO payments VALUES (?, ?)", (cur.lastrowid, amount))
-
-db = setup()
-place_order(db, "book", 2, 40.0, card_ok=True)
-try:
-    place_order(db, "book", 1, 20.0, card_ok=False)
-except RuntimeError as e:
-    print("error:", e)
-print("stock:", db.execute("SELECT qty FROM stock").fetchone()[0])
-print("orders:", db.execute("SELECT COUNT(*) FROM orders").fetchone()[0])
-print("payments:", db.execute("SELECT COUNT(*) FROM payments").fetchone()[0])
-try:
-    place_order(db, "book", 9, 1.0, card_ok=True)
-except sqlite3.IntegrityError as e:
-    print("error:", e)
-print("stock:", db.execute("SELECT qty FROM stock").fetchone()[0])
-```
-
-Output:
+Start with the shop as a monolith. An order is three actions: take the item from stock, create the order record, charge the payment. In one program with one database all three run in a **transaction**: either all or none. Three orders with 5 books in stock:
 
 ```text
-error: card declined
-stock: 3
-orders: 1
-payments: 1
-error: CHECK constraint failed: qty >= 0
-stock: 3
+order 1: 2 books, card accepted
+  BEGIN -> stock 5 -> 3, order row added, payment row added -> COMMIT
+order 2: 1 book, card declined
+  BEGIN -> stock 3 -> 2, order row added, payment fails     -> ROLLBACK
+  state after: stock 3, orders 1, payments 1
+order 3: 9 books
+  BEGIN -> stock would become -6, the database rejects it   -> ROLLBACK
+  state after: stock 3
 ```
+
 
 ### Walk-through
 
-- The order with a declined card (`card declined`): inside `with db:` the stock has already decreased and the order is written, but the exception rolls the whole transaction back. Hence `stock: 3` (it was 5, one successful order of 2 items was sold), `orders: 1`, `payments: 1`: the failed order left no traces.
-- An attempt to order 9 items violates the `qty >= 0` constraint: the database itself rejects the operation, and the stock is again `3`.
-- The programmer did not have to write "undo" code: the database provided atomicity. This is the hidden convenience of a monolith and the first thing that disappears when cutting.
+- In the second order the stock was already reduced and the order recorded, but the payment error rolls back the whole transaction: no trace of the failed order remains.
+- The third order breaks the rule "stock is not below zero": the database itself rejects the operation.
+- No "undo" code had to be written: the database provided atomicity. This is the hidden convenience of a monolith and the first thing lost when it is cut apart.
+
 
 ## What the network takes away: transaction, availability, speed
 
-Now the same shop where stock, orders and payment are separate services with separate data. Calls between them go over the network, and there is no shared transaction.
+Now the same shop where stock, orders and payment are separate services with separate data. Calls between them go over the network and there is no shared transaction. An order for one book, the card is declined:
 
-```python
-"""Microservices: each service owns its data; no shared transaction."""
-class StockService:
-    def __init__(self): self.qty = {"book": 5}
-    def reserve(self, sku, n): self.qty[sku] -= n
-    def release(self, sku, n): self.qty[sku] += n
-
-class OrderService:
-    def __init__(self): self.orders = []
-    def create(self, sku, n): self.orders.append((sku, n)); return len(self.orders)
-
-class PaymentService:
-    def __init__(self): self.payments = []
-    def charge(self, order_id, amount, card_ok):
-        if not card_ok:
-            raise RuntimeError("card declined")
-        self.payments.append((order_id, amount))
-
-stock, orders, payments = StockService(), OrderService(), PaymentService()
-
-def place_order(sku, n, amount, card_ok, compensate=False):
-    stock.reserve(sku, n)                      # call 1: committed in the stock service
-    order_id = orders.create(sku, n)           # call 2: committed in the order service
-    try:
-        payments.charge(order_id, amount, card_ok)   # call 3: fails
-    except RuntimeError:
-        if compensate:                         # undo is now our job
-            orders.orders.pop()
-            stock.release(sku, n)
-        raise
-
-try:
-    place_order("book", 1, 20.0, card_ok=False)
-except RuntimeError as e:
-    print("error:", e)
-print("without compensation: stock", stock.qty["book"], "orders", len(orders.orders), "payments", len(payments.payments))
-try:
-    place_order("book", 1, 20.0, card_ok=False, compensate=True)
-except RuntimeError:
-    pass
-print("with compensation:    stock", stock.qty["book"], "orders", len(orders.orders), "payments", len(payments.payments))
+```mermaid
+sequenceDiagram
+    participant O as Orders
+    participant S as Stock
+    participant P as Payment
+    O->>S: reserve 1 book
+    S-->>O: ok (committed: stock 5 → 4)
+    O->>O: create order (committed)
+    O->>P: charge
+    P-->>O: card declined
+    Note over O,S: no shared rollback: reservation and order remain
+    O->>S: compensation: release reservation
+    O->>O: compensation: cancel order
 ```
 
-Output:
+| Variant | Stock | Orders | Payments |
+|---|---|---|---|
+| without compensations | 4 | 1 | 0 |
+| with compensations | 5 | 0 | 0 |
 
-```text
-error: card declined
-without compensation: stock 4 orders 1 payments 0
-with compensation:    stock 4 orders 1 payments 0
-```
 
 ### Walk-through
 
-- After the first order with a payment failure: `stock 4`, `orders 1`, `payments 0`. The stock service decreased the quantity, the order service recorded the order, the payment failed, and this cannot be rolled back with one call: each service committed its own part. An "order without payment" and goods held in reserve are left.
-- The second order with `compensate=True` returns the quantity and removes the order by hand, so the numbers did not change compared with the first run (`4`, `1`, `0`): the leak from the first order remains, and the second added no damage. Such explicit "undo" steps are called **compensations**, and their orchestration is a saga. A compensation can also fail: the stock service may be unavailable at the moment of the rollback.
+- Without compensations an "order without payment" and a reserved book remain: each service committed its own part, and no single call rolls it back.
+- Explicit undo actions are called **compensations**, and a chain of steps with them is a saga ([module 07](../07-sagas-and-consistency/overview.en.md)). A compensation can fail too: the stock service may be down at the moment of rollback, so it is retried until it succeeds.
 
-The second loss is availability. If handling a request requires calling N services in sequence and each is 99.9 % available, the request succeeds only when all of them are available.
+The second loss is availability. If a request has to call several services in sequence and each is available 99.9%, the request succeeds only when all of them are.
 
-```python
-"""The price of a network call: availability and latency add up along a chain."""
-import random
-
-def chain_availability(per_service: float, length: int) -> float:
-    return per_service ** length
-
-for n in (1, 3, 5, 10, 20):
-    a = chain_availability(0.999, n)
-    print(f"{n:>2} services in a chain: {a:.4%} available, ~{(1 - a) * 365 * 24 * 60:.0f} min/year down")
-
-random.seed(7)
-def simulate(length, p_ok, requests=100_000):
-    ok = sum(all(random.random() < p_ok for _ in range(length)) for _ in range(requests))
-    return ok / requests
-print("simulated, 5 services:", f"{simulate(5, 0.999):.3%}")
-
-IN_PROCESS_MS, NETWORK_MS = 0.001, 2.0
-for calls in (1, 5, 10):
-    print(f"{calls:>2} sequential calls: in-process {calls * IN_PROCESS_MS:.3f} ms, over network {calls * NETWORK_MS:.1f} ms")
+```mermaid
+flowchart LR
+    R[request] --> A["service 1<br/>99.9%"] --> B["service 2<br/>99.9%"] --> C["service 3<br/>99.9%"] --> OK["success<br/>≈ 99.7%"]
 ```
 
-Output:
+| Services in the chain | Availability | Downtime per year, about | Call latency in process / over network |
+|---|---|---|---|
+| 1 | 99.90% | 526 min | 0.001 / 2 ms |
+| 5 | 99.50% | 2,600 min | 0.005 / 10 ms |
+| 10 | 99.00% | 5,200 min | 0.01 / 20 ms |
+| 20 | 98.02% | 10,400 min | 0.02 / 40 ms |
 
-```text
- 1 services in a chain: 99.9000% available, ~526 min/year down
- 3 services in a chain: 99.7003% available, ~1575 min/year down
- 5 services in a chain: 99.5010% available, ~2623 min/year down
-10 services in a chain: 99.0045% available, ~5232 min/year down
-20 services in a chain: 98.0189% available, ~10413 min/year down
-simulated, 5 services: 99.502%
- 1 sequential calls: in-process 0.001 ms, over network 2.0 ms
- 5 sequential calls: in-process 0.005 ms, over network 10.0 ms
-10 sequential calls: in-process 0.010 ms, over network 20.0 ms
-```
 
 ### Walk-through
 
-- The availability of a chain is the product of availabilities: `0.999^5 ≈ 99.50 %`, about 2600 minutes of downtime a year instead of 526 for one service. A simulation of 100,000 requests gave `99.502 %`, confirming the calculation.
-- Twenty services in a chain push the system below 98 %. Each service is "reliable" on its own, but the system as a whole is not.
-- Speed: a function call costs microseconds, a network call milliseconds (2 ms in the model), and in a sequential chain the delays add up: ten calls give 20 ms against 0.01 ms. Real delays depend on the network and serialization; what matters is the difference of orders of magnitude and that it accumulates.
+- The availability of a chain is the product of availabilities: `0.999^5 ≈ 99.50%`. Twenty services push the system below 99% and close to 98%: each service is "reliable", the system as a whole is not.
+- A function call costs microseconds, a network call milliseconds (2 ms is assumed in the table), and in a sequential chain the delays add up. Real values depend on the network and serialisation; what matters is the orders-of-magnitude gap and that it accumulates.
 
-The conclusion from the three experiments: microservices **add** complexity, they do not remove it. They move complexity from the code into the network and the organization.
+The conclusion from both examples: microservices **add** complexity rather than remove it. They move it from the code into the network and the organisation.
+
 
 ## What microservices give
 
@@ -276,59 +187,33 @@ Styles, their boundaries and transitions are covered in more detail in the [syst
 
 ## A modular monolith as an honest alternative
 
-Often the best move is not to choose between extremes but to build a monolith with microservice boundaries: modules own their tables and communicate through interfaces. Then, when one module "matures" for extraction, the boundary is already there.
+Often the best move is not to choose between the extremes but to build a monolith with microservice boundaries: modules own their tables and talk through interfaces. Then, when one module is "ripe" for extraction, the boundary is already there.
 
-```python
-"""A modular monolith: modules talk through public interfaces and own their tables."""
-import sqlite3
-
-class Catalog:
-    """Module 'catalog': owns table catalog_items, exposes price()."""
-    def __init__(self, db):
-        self._db = db
-        db.execute("CREATE TABLE catalog_items (sku TEXT PRIMARY KEY, price REAL)")
-        db.execute("INSERT INTO catalog_items VALUES ('book', 20.0)")
-    def price(self, sku: str) -> float:
-        return self._db.execute("SELECT price FROM catalog_items WHERE sku=?", (sku,)).fetchone()[0]
-
-class Orders:
-    """Module 'orders': owns table orders_lines, calls Catalog only through its interface."""
-    def __init__(self, db, catalog: Catalog):
-        self._db, self._catalog = db, catalog
-        db.execute("CREATE TABLE orders_lines (sku TEXT, qty INTEGER, unit_price REAL)")
-    def add_line(self, sku, qty):
-        self._db.execute("INSERT INTO orders_lines VALUES (?,?,?)", (sku, qty, self._catalog.price(sku)))
-    def total(self) -> float:
-        return self._db.execute("SELECT SUM(qty*unit_price) FROM orders_lines").fetchone()[0]
-
-db = sqlite3.connect(":memory:")
-orders = Orders(db, Catalog(db))
-orders.add_line("book", 3)
-print("total:", orders.total())
-# Later, 'catalog' can move to its own process: only Catalog.price() has to become a network call.
+```mermaid
+flowchart LR
+    subgraph P["one process"]
+        O["Orders module<br/>table orders_lines"] -->|"price(sku)"| C["Catalog module<br/>table catalog_items"]
+    end
+    O -. "forbidden: reading catalog_items directly" .-> C
 ```
 
-Output:
+The orders module does not read the catalog table: it gets the price through the `price(sku)` operation of the public interface. If the catalog becomes a service, only the implementation of this operation changes (it becomes a network call, with all the consequences from the previous section), and the orders module stays as it was. Cutting in advance is cheap in a monolith and very expensive afterwards.
 
-```text
-total: 60.0
-```
-
-The `Orders` module does not read the `catalog_items` table: it gets the price by calling `Catalog.price()`. If the catalog becomes a service, only the implementation of this method changes (it becomes a network call, with all the consequences from the previous section), while `Orders` stays the same. Such a "cut in advance" is cheap in a monolith and very expensive afterwards.
 
 ## Try it yourself
 
-1. In `ex3.py` change the service availability to `0.99`. What percentage does a chain of five services give?
-2. In `ex2.py` add a fourth step (a shipping service) after payment that can also fail. What must be rolled back now?
-3. In `ex5.py` try reading `catalog_items` directly in `Orders.total`. What breaks when the catalog is extracted into a service?
+1. Each of five services in a chain is 99% available. What does the chain give?
+2. A fourth step is added to the order scenario after payment — arranging delivery, which can fail too. What has to be undone now?
+3. The orders module starts reading the `catalog_items` table directly. What breaks when the catalog is extracted into a service?
 
 <details><summary>Answers</summary>
 
-1. `0.99 ** 5 ≈ 95.1 %`: almost 18 days of downtime a year. Every "nine" per service matters a lot.
-2. A shipping failure requires cancelling the payment (a refund), the order and the stock reservation: there are now three compensations, and their order matters. The longer the chain, the harder it is; this is one reason to keep an operation inside one service where possible.
-3. Reading another module's table directly creates a hidden coupling through data: after the catalog is extracted such a query cannot run, because the table is no longer in this database. `Orders` would have to be rewritten. That is why modules communicate only through interfaces.
+1. `0.99 ^ 5 ≈ 95.1%`: almost 18 days of downtime a year. Every "nine" per service matters a lot.
+2. A delivery failure requires undoing the payment (a refund), the order and the stock reservation: there are now three compensations, and their order matters. The longer the chain, the harder it gets; that is one reason to keep an operation inside one service where possible.
+3. Reading another module's table creates a hidden coupling through data: once the catalog is extracted such a query cannot run, because the table is no longer in this database. The orders module has to be rewritten. That is why modules talk only through interfaces.
 
 </details>
+
 
 ## Common beginner mistakes
 

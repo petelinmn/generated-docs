@@ -7,9 +7,9 @@ doc: exercises
 slug: 02-decomposition
 part: 1
 tags: [decomposition, bounded-context, business-capability, ddd, change-coupling]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Exercises: Decomposition
@@ -20,73 +20,50 @@ updated: 2026-12-23
 
 ## 1. 🟢 Assess a cut
 
-**Task:** Add an operation `refund` with the entities `{"order", "payment", "stock_item"}` to the basics model and count how many services it touches under the capability cut.
-
-**Expected result:**
-
-3
+**Task:** the shop gets a "refund an order" operation that touches the order, the payment and the stock level. How many services does it involve under the capability cut from the basics, and what follows?
 
 <details><summary>Hint</summary>
 
-Map each entity to a service using the `BY_CAPABILITY` table and count the unique values.
+Map each entity to a service and count the distinct services.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-BY_CAPABILITY = {"order": "sales", "payment": "billing", "stock_item": "warehouse"}
-refund = {"order", "payment", "stock_item"}
-print(len({BY_CAPABILITY[e] for e in refund}))
-```
+| Entity | Service |
+|---|---|
+| order | sales |
+| payment | billing |
+| stock level | warehouse |
 
-```text
-3
-```
-
-A refund touches sales, billing and the warehouse: one more chain operation, so it needs a saga (07 · Sagas and consistency).
+Three services. This is one more chain operation, so it needs a saga ([07 · Sagas and consistency](../07-sagas-and-consistency/overview.en.md)).
 
 </details>
+
 
 ## 2. 🟡 A threshold for change coupling
 
-**Task:** Extend the calculation from the basics level: ignore pairs with fewer than five joint changes.
-
-**Expected result:**
-
-orders+payment: 5 together, 100%
+**Task:** the quarter had these changes: orders and payment changed together six times (once together with stock), catalog alone once, catalog together with search once. Which pairs remain if only those changed together at least five times count?
 
 <details><summary>Hint</summary>
 
-Filter `together.most_common()` by `n >= 5` before printing.
+First list all pairs with the number of joint changes, then apply the threshold.
 
 </details>
 
 <details><summary>Solution</summary>
 
-```python
-from collections import Counter
-from itertools import combinations
+| Pair | Together | Passes the threshold |
+|---|---|---|
+| orders + payment | 6 | yes, 100% |
+| orders + stock | 1 | no |
+| payment + stock | 1 | no |
+| catalog + search | 1 | no |
 
-CHANGES = [{"orders", "payment"}] * 5 + [{"orders", "payment", "stock"}, {"catalog"}, {"catalog", "search"}]
-together, alone = Counter(), Counter()
-for change in CHANGES:
-    alone.update(change)
-    together.update(combinations(sorted(change), 2))
-
-MIN_CHANGES = 5
-for (a, b), n in together.most_common():
-    if n >= MIN_CHANGES:
-        print(f"{a}+{b}: {n} together, {n / min(alone[a], alone[b]):.0%}")
-```
-
-```text
-orders+payment: 6 together, 100%
-```
-
-The threshold cuts off single coincidences (`catalog+search`, `orders+stock`): only regularities remain.
+The threshold cuts off one-off coincidences: what remains are patterns.
 
 </details>
+
 
 ## 3. 🔴 Identify contexts
 

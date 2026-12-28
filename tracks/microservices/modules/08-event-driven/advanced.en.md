@@ -7,9 +7,9 @@ doc: advanced
 slug: 08-event-driven
 part: 2
 tags: [event-sourcing, cqrs, projection, event-driven, upcasting, snapshot]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Event-driven architecture: advanced
@@ -49,61 +49,29 @@ A new projection is created by replaying the log from the start. For large logs 
 
 ## A projection that survives redelivery and old versions
 
-A read model is built from a log holding events of different years, and delivery may repeat. A projection needs two things: a position and a conversion of the old shape on read (upcasting).
+A read model is built from a log that holds events from different years, and delivery can repeat. A projection needs two things: a position and conversion of the old shape on read (upcasting).
 
-```python
-# A projection that survives redelivery and reads old event versions.
-def upcast(event):
-    if event["version"] == 1:               # v1 had no currency
-        event = {**event, "version": 2, "currency": "EUR"}
-    return event
-
-class Totals:
-    def __init__(self):
-        self.position, self.by_currency = 0, {}
-
-    def apply(self, position, event):
-        if position <= self.position:       # already applied
-            return False
-        event = upcast(event)
-        total = self.by_currency.get(event["currency"], 0)
-        self.by_currency[event["currency"]] = total + event["amount"]
-        self.position = position            # saved together with the data
-        return True
-
-log = [
-    {"version": 1, "amount": 100},
-    {"version": 2, "amount": 50, "currency": "USD"},
-    {"version": 2, "amount": 30, "currency": "EUR"},
-]
-
-view = Totals()
-for position, event in [(1, log[0]), (2, log[1]), (2, log[1]), (3, log[2])]:
-    print(position, "applied" if view.apply(position, event) else "skipped")
-print("view   :", view.by_currency)
-
-rebuilt = Totals()
-for position, event in enumerate(log, start=1):
-    rebuilt.apply(position, event)
-print("rebuilt:", rebuilt.by_currency)
-print("stored v1 event is unchanged:", log[0])
+```mermaid
+flowchart TD
+    E[Event at position N] --> C{N not greater than<br/>the saved position?}
+    C -->|yes| S[skip: already counted]
+    C -->|no| U[upcast to the current version]
+    U --> T["one transaction:<br/>update totals and position = N"]
 ```
 
-Output:
+The log holds three events: #1 is version 1, amount 100 with no currency; #2 is 50 USD; #3 is 30 EUR. Event #2 is delivered twice.
 
-```text
-1 applied
-2 applied
-2 skipped
-3 applied
-view   : {'EUR': 130, 'USD': 50}
-rebuilt: {'EUR': 130, 'USD': 50}
-stored v1 event is unchanged: {'version': 1, 'amount': 100}
-```
+| Delivery | Position before | Action | Totals after |
+|---|---|---|---|
+| #1 | 0 | applied, currency `EUR` added on read | EUR 100 |
+| #2 | 1 | applied | EUR 100, USD 50 |
+| #2 again | 2 | skipped | EUR 100, USD 50 |
+| #3 | 2 | applied | EUR 130, USD 50 |
 
-The repeat of position 2 was skipped, so the sum was not doubled. The version-one event received a currency on read and stayed as it was in the log. The model rebuilt from scratch matched the accumulated one — this is the check worth keeping in tests: if they differ, the projection depends on something besides the log.
+The repeat of position 2 was skipped, so the total was not doubled. The version 1 event got its currency on read while the log kept it unchanged. A model rebuilt from scratch must match the accumulated one — a check worth keeping in tests: if they differ, the projection depends on something besides the log.
 
-The position is saved in the same transaction as the model's data. Otherwise a crash between two writes gives a gap or double counting. The default in the upcaster (`EUR`) is a statement about the past: it must be true for all old events.
+The position is saved in the same transaction as the model data. Otherwise a crash between two writes causes a gap or double counting. The default in the upcaster (`EUR`) is a statement about the past: it must be true for all old events.
+
 
 ## When to use
 

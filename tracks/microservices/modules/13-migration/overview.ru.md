@@ -8,9 +8,9 @@ slug: 13-migration
 part: 3
 levels: [1, 2, 3, 4]
 tags: [migration, strangler-fig, anti-corruption-layer, branch-by-abstraction, shadow-mode, monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Миграция с монолита
@@ -33,38 +33,21 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-# Strangler fig: a facade routes each route to the monolith or to a new service; migration is incremental.
-def monolith(path):
-    return f"monolith handled {path}"
+Фасад переключает один маршрут на новый сервис и так же легко возвращает его.
 
-def new_reviews(path):
-    return f"reviews-service handled {path}"
-
-MIGRATED = set()
-
-def facade(path):
-    handler = new_reviews if path in MIGRATED else monolith
-    return handler(path)
-
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.add("/reviews")                 # switch one route, the rest stays untouched
-print(facade("/reviews"))
-print(facade("/orders"))
-MIGRATED.discard("/reviews")             # rollback is removing the route from the set
-print(facade("/reviews"))
+```mermaid
+flowchart LR
+    U[Клиенты] --> F{Фасад}
+    F -->|/orders| M[Монолит]
+    F -->|/reviews| N[Новый сервис отзывов]
 ```
 
-Вывод:
+| Шаг | Что перенесено | `/reviews` обслуживает | `/orders` обслуживает |
+|---|---|---|---|
+| до миграции | ничего | монолит | монолит |
+| переключили маршрут | `/reviews` | новый сервис | монолит |
+| откат | ничего | монолит | монолит |
 
-```text
-monolith handled /reviews
-monolith handled /orders
-reviews-service handled /reviews
-monolith handled /orders
-monolith handled /reviews
-```
 
 ## Когда применять, а когда нет
 
@@ -77,7 +60,7 @@ monolith handled /reviews
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | strangler fig, anti-corruption layer, ветвление по абстракции на моделях |
+| [1. Базовая](basics.ru.md) | strangler fig, anti-corruption layer, ветвление по абстракции на схемах |
 | [2. Продвинутая](advanced.ru.md) | вынос данных, теневой режим, выбор порядка, дублирование записи |
 | [3. Экспертная](expert.ru.md) | подвохи миграции, организационная часть, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

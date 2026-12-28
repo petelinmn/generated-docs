@@ -7,9 +7,9 @@ doc: advanced
 slug: 14-sidecar-and-service-mesh
 part: 3
 tags: [sidecar, service-mesh, ambassador, control-plane, mtls, istio]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Sidecar and service mesh: advanced
@@ -53,44 +53,28 @@ The gateway ([05 · Gateway and service discovery](../05-gateway-and-discovery/o
 
 ## Ejecting failing instances
 
-A proxy sees every instance's responses and can stop sending requests to one that keeps answering with errors (outlier detection).
+A proxy sees each instance's responses and can stop sending requests to one that keeps returning errors (outlier detection).
 
-```python
-# Outlier ejection: a proxy stops sending requests to an instance that keeps failing.
-def run(eject_after, max_ejected):
-    failures = {"a": 0, "b": 0, "c": 0}
-    ejected, errors, turn = set(), 0, 0
-    for _ in range(300):
-        pool = [i for i in failures if i not in ejected]
-        instance = pool[turn % len(pool)]
-        turn += 1
-        if instance in broken:
-            errors += 1
-            failures[instance] += 1
-            if failures[instance] >= eject_after and len(ejected) < max_ejected:
-                ejected.add(instance)
-        else:
-            failures[instance] = 0      # only consecutive failures count
-    return errors, sorted(ejected)
-
-broken = {"b"}
-print("no ejection    :", run(eject_after=10**9, max_ejected=0))
-print("eject after 5  :", run(eject_after=5, max_ejected=1))
-broken = {"a", "b", "c"}                # a shared dependency is down
-print("all fail, cap 2:", run(eject_after=5, max_ejected=2))
+```mermaid
+stateDiagram-v2
+    [*] --> InPool
+    InPool --> Ejected: N errors in a row and the ejection cap not reached
+    InPool --> InPool: a success resets the error counter
+    Ejected --> InPool: ejection time passed
 ```
 
-Output:
+Example: three instances `a`, `b`, `c`, requests go round robin, 300 in total; the threshold is 5 errors in a row.
 
-```text
-no ejection    : (100, [])
-eject after 5  : (5, ['b'])
-all fail, cap 2: (300, ['a', 'c'])
-```
+| Situation | Failed requests | Ejected |
+|---|---|---|
+| `b` is broken, no ejection | 100 | nobody |
+| `b` is broken, ejection on | 5 | `b` |
+| all three broken, cap of 2 instances | 300 | two, the load is on the remaining one |
 
-Without ejection every third request fails. With ejection after five consecutive errors users see only those five. The last line is the case of a broken shared dependency: ejection does not help, all 300 requests fail and the load has concentrated on one instance. That is why the share of ejected instances is capped.
+Without ejection every third request fails. With ejection users see only five errors. The last row is the case of a broken shared dependency: ejection does not help, every request fails, and the load has concentrated on one instance. That is why the ejected share is capped.
 
-Real proxies return an instance to the pool after a while and lengthen the pause on repeated ejection; the model does not. Setting names and defaults differ between meshes, so take them from the documentation of yours.
+Proxies return an instance to the pool after a while and lengthen the pause on repeated ejection. Setting names and defaults differ between meshes; take them from your mesh's documentation.
+
 
 ## When to use
 

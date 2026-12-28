@@ -7,9 +7,9 @@ doc: advanced
 slug: 05-gateway-and-discovery
 part: 1
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Gateway and service discovery: advanced
@@ -51,41 +51,31 @@ A gateway is a point of failure and a bottleneck, so:
 
 A gateway manages **north-south** traffic (client → system), a service mesh manages **east-west** traffic (service → service). They complement and do not replace each other: the gateway deals with external clients and their policies, the mesh with encryption, retries and metrics between services.
 
-## A stale address list as a model
+## A stale address list: an example
 
-A client that balances by itself keeps a copy of the instance list, and for a while after an instance stops it is wrong.
+A client that balances by itself keeps a copy of the instance list, and for some time after an instance stops that copy is wrong. The list has three addresses, instance `b` has already stopped:
 
-```python
-# A cached list of instances goes stale: a retry on another instance hides it.
-alive = {"a", "b", "c"}
-cache = sorted(alive)
-alive.remove("b")                     # "b" stopped, the client does not know yet
-
-def call(n, retry):
-    first = cache[n % len(cache)]
-    if first in alive:
-        return True
-    return retry and cache[(n + 1) % len(cache)] in alive
-
-for retry in (False, True):
-    failed = sum(not call(n, retry) for n in range(300))
-    print(f"stale list, retry={retry}: {failed} of 300 failed")
-
-cache = sorted(alive)                 # the list is refreshed
-print("after refresh:", sum(not call(n, False) for n in range(300)), "of 300 failed")
+```mermaid
+sequenceDiagram
+    participant C as Client (cache: a, b, c)
+    participant B as b (stopped)
+    participant N as c
+    C->>B: request
+    B--xC: connection refused
+    C->>N: retry on the next address
+    N-->>C: response
 ```
 
-Output:
+| Client state | Failed out of 300 requests |
+|---|---|
+| stale list, no retry | 100 |
+| stale list, one retry | 0 |
+| refreshed list | 0 |
 
-```text
-stale list, retry=False: 100 of 300 failed
-stale list, retry=True: 0 of 300 failed
-after refresh: 0 of 300 failed
-```
+Without a retry every third request is lost — the share of the stopped instance. One retry to the next address hides the failure completely while a second address is alive. Refreshing the list removes the wasted attempts too.
 
-Without a retry every third request is lost — the share of the stopped instance. One retry on the next address hides the failure completely while that address is alive. Refreshing the list removes the wasted attempts too.
+Hence the order of stopping an instance: first tell the registry and start failing the readiness check, wait longer than the clients' cache lives, and only then shut down. A retry is safe only if the request never reached the service or the operation is idempotent: a refused connection guarantees that, a response timeout does not.
 
-Hence the order of stopping an instance: first tell the registry and start failing the readiness check, wait longer than clients cache the list, and only then exit. A retry is safe only if the request did not reach the service or the operation is idempotent: a refused connection guarantees that, a response timeout does not.
 
 ## When to use
 

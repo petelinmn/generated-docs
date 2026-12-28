@@ -8,9 +8,9 @@ slug: 06-resilience
 part: 2
 levels: [1, 2, 3, 4]
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Устойчивость
@@ -33,36 +33,19 @@ updated: 2026-12-23
 
 ## Минимальный пример
 
-```python
-import random
+Что дают повторы, когда зависимость отказывает в 30 % вызовов, и что они делают, когда она недоступна совсем:
 
-def call_with_retries(p_fail, retries, rnd):
-    for attempt in range(1 + retries):
-        if rnd.random() >= p_fail:
-            return True, attempt + 1
-    return False, 1 + retries
+| Повторов | Доля успешных запросов | Обращений на запрос |
+|---|---|---|
+| 0 | 70 % | 1,00 |
+| 1 | 91 % | 1,30 |
+| 3 | 99,2 % | 1,42 |
 
-rnd = random.Random(1)
-for retries in (0, 1, 3):
-    results = [call_with_retries(0.3, retries, rnd) for _ in range(10_000)]
-    ok = sum(r[0] for r in results) / len(results)
-    attempts = sum(r[1] for r in results) / len(results)
-    print(f"retries={retries}: success {ok:.1%}, attempts per request {attempts:.2f}")
-
-# When the dependency is completely down, retries only multiply the load.
-rnd = random.Random(1)
-total = sum(call_with_retries(1.0, 3, rnd)[1] for _ in range(1000))
-print("dependency down, 1000 requests with 3 retries ->", total, "calls hit the dependency")
+```mermaid
+flowchart LR
+    R["1000 запросов × 4 попытки"] --> D["упавший сервис: 4000 обращений"]
 ```
 
-Вывод:
-
-```text
-retries=0: success 69.8%, attempts per request 1.00
-retries=1: success 91.1%, attempts per request 1.30
-retries=3: success 99.2%, attempts per request 1.42
-dependency down, 1000 requests with 3 retries -> 4000 calls hit the dependency
-```
 
 ## Когда применять, а когда нет
 
@@ -76,7 +59,7 @@ dependency down, 1000 requests with 3 retries -> 4000 calls hit the dependency
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | таймаут, повтор, circuit breaker, bulkhead на моделях |
+| [1. Базовая](basics.ru.md) | таймаут, повтор, circuit breaker, bulkhead по шагам |
 | [2. Продвинутая](advanced.ru.md) | порядок паттернов, ограничение нагрузки, fallback, бюджет повторов |
 | [3. Экспертная](expert.ru.md) | шторм повторов, метастабильные сбои, подвохи, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

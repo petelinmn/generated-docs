@@ -8,9 +8,9 @@ slug: 03-communication
 part: 1
 levels: [1, 2, 3, 4]
 tags: [communication, synchronous, asynchronous, idempotency, delivery-guarantees, events]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Service communication
@@ -33,59 +33,35 @@ Services talk synchronously (request and response: REST, gRPC) or asynchronously
 
 ## Minimal example
 
-```python
-from collections import deque
+An order sends a confirmation e-mail while the mail service is down:
 
-class Mailer:
-    def __init__(self): self.up = True; self.sent = []
-    def send(self, to):
-        if not self.up: raise ConnectionError("mailer is down")
-        self.sent.append(to)
-
-def place_order_sync(order_id, mailer):
-    # the confirmation e-mail is part of the request
-    mailer.send(f"customer-of-{order_id}")
-    return f"order {order_id} placed"
-
-class Broker:
-    def __init__(self): self.queue = deque()
-    def publish(self, msg): self.queue.append(msg)
-
-def place_order_async(order_id, broker):
-    broker.publish({"type": "OrderPlaced", "order_id": order_id})
-    return f"order {order_id} placed"
-
-def deliver(broker, mailer):
-    while broker.queue:
-        msg = broker.queue[0]
-        try:
-            mailer.send(f"customer-of-{msg['order_id']}")
-        except ConnectionError:
-            return                      # keep the message, try again later
-        broker.queue.popleft()
-
-mailer, broker = Mailer(), Broker()
-mailer.up = False
-try:
-    print(place_order_sync(1, mailer))
-except ConnectionError as e:
-    print("sync:  order failed:", e)
-print("async:", place_order_async(2, broker), "| queued:", len(broker.queue))
-deliver(broker, mailer)
-print("while mailer is down: queued", len(broker.queue), "sent", len(mailer.sent))
-mailer.up = True
-deliver(broker, mailer)
-print("after recovery:       queued", len(broker.queue), "sent", len(mailer.sent))
+```mermaid
+sequenceDiagram
+    participant C as Customer
+    participant O as Orders
+    participant Q as Queue
+    participant M as Mail (down)
+    Note over C,M: synchronous
+    C->>O: place order 1
+    O->>M: send e-mail
+    M-->>O: error
+    O-->>C: order not placed
+    Note over C,M: asynchronous
+    C->>O: place order 2
+    O->>Q: OrderPlaced event
+    O-->>C: order placed
+    Q->>M: deliver
+    M-->>Q: error, the message stays
+    Note over M: mail is back
+    Q->>M: deliver
+    M-->>Q: acknowledged, message removed
 ```
 
-Output:
+| Moment | In the queue | E-mails sent |
+|---|---|---|
+| mail is down, order 2 placed | 1 | 0 |
+| after recovery | 0 | 1 |
 
-```text
-sync:  order failed: mailer is down
-async: order 2 placed | queued: 1
-while mailer is down: queued 1 sent 0
-after recovery:       queued 0 sent 1
-```
 
 ## When to use and when not
 
@@ -97,7 +73,7 @@ after recovery:       queued 0 sent 1
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | synchronous and asynchronous exchange on models, delivery, idempotency |
+| [1. Basics](basics.en.md) | synchronous and asynchronous exchange step by step, delivery, idempotency |
 | [2. Advanced](advanced.en.md) | commands, events and queries; brokers, RPC, protocol versions |
 | [3. Expert](expert.en.md) | delivery semantics, ordering, gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

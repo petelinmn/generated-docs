@@ -8,9 +8,9 @@ slug: 06-resilience
 part: 2
 levels: [1, 2, 3, 4]
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Resilience
@@ -33,36 +33,19 @@ In a distributed system a call can fail, hang or answer slowly, and that is norm
 
 ## Minimal example
 
-```python
-import random
+What retries give when the dependency fails 30% of calls, and what they do when it is completely down:
 
-def call_with_retries(p_fail, retries, rnd):
-    for attempt in range(1 + retries):
-        if rnd.random() >= p_fail:
-            return True, attempt + 1
-    return False, 1 + retries
+| Retries | Share of successful requests | Calls per request |
+|---|---|---|
+| 0 | 70% | 1.00 |
+| 1 | 91% | 1.30 |
+| 3 | 99.2% | 1.42 |
 
-rnd = random.Random(1)
-for retries in (0, 1, 3):
-    results = [call_with_retries(0.3, retries, rnd) for _ in range(10_000)]
-    ok = sum(r[0] for r in results) / len(results)
-    attempts = sum(r[1] for r in results) / len(results)
-    print(f"retries={retries}: success {ok:.1%}, attempts per request {attempts:.2f}")
-
-# When the dependency is completely down, retries only multiply the load.
-rnd = random.Random(1)
-total = sum(call_with_retries(1.0, 3, rnd)[1] for _ in range(1000))
-print("dependency down, 1000 requests with 3 retries ->", total, "calls hit the dependency")
+```mermaid
+flowchart LR
+    R["1,000 requests × 4 attempts"] --> D["failed service: 4,000 calls"]
 ```
 
-Output:
-
-```text
-retries=0: success 69.8%, attempts per request 1.00
-retries=1: success 91.1%, attempts per request 1.30
-retries=3: success 99.2%, attempts per request 1.42
-dependency down, 1000 requests with 3 retries -> 4000 calls hit the dependency
-```
 
 ## When to use and when not
 
@@ -76,7 +59,7 @@ dependency down, 1000 requests with 3 retries -> 4000 calls hit the dependency
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | timeout, retry, circuit breaker, bulkhead on models |
+| [1. Basics](basics.en.md) | timeout, retry, circuit breaker, bulkhead on diagrams |
 | [2. Advanced](advanced.en.md) | order of patterns, load limiting, fallback, retry budget |
 | [3. Expert](expert.en.md) | retry storm, metastable failures, gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

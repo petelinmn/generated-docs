@@ -7,9 +7,9 @@ doc: basics
 slug: 12-deployment
 part: 2
 tags: [deployment, rolling-update, blue-green, canary, feature-flag, gitops, expand-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Deploying microservices: basics
@@ -34,57 +34,30 @@ Each service is built into a **container image** ([Docker](../../../docker/overv
 
 ## Rolling update
 
-An analogy: repairing metro escalators one at a time. The others keep working, and if a repair goes badly it is stopped.
+An analogy: repairing metro escalators one at a time. The others keep working, and if the repair goes badly it is stopped.
 
-A **rolling update** replaces instances with the new version one by one; after each step it checks health and, if it got worse, stops.
+A **rolling update** replaces instances with the new version one by one; after each step it checks health and stops if it got worse.
 
 ```mermaid
 flowchart LR
     A[10 × v1] --> B[9 × v1 + 1 × v2] --> C[8 × v1 + 2 × v2] --> D[... 10 × v2]
-    C -. health check failed .-> H[stop and roll back]
+    C -. health check failed .-> H[halt and roll back]
 ```
 
-```python
-# Rolling update with a health gate vs replacing everything at once.
-import random
-random.seed(3)
+Example: 10 instances, and the new version fails half of its requests.
 
-def handle(version):
-    return version != "v2-bad" or random.random() > 0.5      # the bad build fails half of the requests
+| Strategy | Replaced before stopping | Share of requests on the new version | Expected error rate across the system |
+|---|---|---|---|
+| all at once | 10 of 10 | 100% | 50% |
+| one by one with a check, threshold 5% | 2 of 10, then halt | 20% at the second step | about 10% at that step |
 
-def deploy(gate, instances=10, per_step=20):
-    versions = ["v1"] * instances
-    failed = total = 0
-    for step in range(1, instances + 1):
-        # replace one instance per step (all-at-once: all of them in the first step)
-        upto = step if gate else instances
-        for i in range(upto):
-            versions[i] = "v2-bad"
-        for _ in range(per_step):
-            total += 1
-            failed += not handle(random.choice(versions))
-        if gate and failed / total > 0.05:
-            return f"gated rolling : halted after {step}/{instances} instances, failed {failed}/{total}"
-        if not gate and step == 1:
-            break
-    return f"all at once   : replaced {instances}/{instances}, failed {failed}/{total}"
-
-print(deploy(gate=False))
-print(deploy(gate=True))
-```
-
-Output:
-
-```text
-all at once   : replaced 10/10, failed 13/20
-gated rolling : halted after 2/10 instances, failed 6/40
-```
 
 ### Walkthrough
 
-- "All at once" replaced all 10 instances with the bad version: 13 of 20 requests failed. Rollback is possible but users are already hurt.
-- The rolling update with a check stopped after 2 of 10 instances were replaced: 6 of 40 requests failed. The other 8 instances stayed on the working version.
-- The stop condition is an error share above 5 %. Without a health check a rolling update does not protect: it merely rolls out the bad version more slowly.
+- "All at once" replaces every instance with the bad version: half of the requests fail. Rollback is possible, but users are already hurt.
+- A rolling update with a check halts after two instances of ten. The other 8 stay on the working version.
+- The halt condition is an error rate above a threshold (5% here). Without a health check a rolling update gives no protection: it just ships the bad version more slowly.
+
 
 ## Blue-green
 
@@ -101,84 +74,60 @@ Pros: instant switching and rollback, checking before traffic. Cons: a double se
 
 ## Canary release
 
-A **canary** directs a small share of traffic (say 5 %) to the new version and compares metrics with the stable version. If all is well, the share is increased; if not, it is returned.
+A **canary** sends a small share of traffic (say 5%) to the new version and compares its metrics with the stable one. If all is well the share grows, if not the traffic goes back.
 
-```python
-# Canary: send a small share of traffic to the new version and compare error rates.
-import random
-random.seed(11)
-
-def request(version):
-    fail_rate = {"stable": 0.01, "canary": 0.20}[version]       # the canary build is faulty
-    return random.random() > fail_rate
-
-def run(share, n=1000):
-    stats = {"stable": [0, 0], "canary": [0, 0]}                # [requests, failures]
-    for _ in range(n):
-        v = "canary" if random.random() < share else "stable"
-        stats[v][0] += 1
-        stats[v][1] += not request(v)
-    return stats
-
-stats = run(share=0.05)
-for v, (r, f) in stats.items():
-    print(f"{v:7} requests={r:4} failures={f:3} rate={f / r:.1%}")
-total_fail = sum(f for _, f in stats.values())
-print(f"users affected by the faulty build: {stats['canary'][1]} of 1000 requests (total failures {total_fail})")
+```mermaid
+flowchart LR
+    U[1000 requests] --> R{Router}
+    R -->|95%| S["stable v1<br/>about 1% errors"]
+    R -->|5%| C["canary v2<br/>about 20% errors"]
+    S --> M[compare metrics]
+    C --> M
+    M -->|canary is worse| B[return traffic to v1]
+    M -->|not worse| G[increase the share]
 ```
 
-Output:
+| Canary share | Requests to v2 out of 1000 | Of them failing (about 20%) |
+|---|---|---|
+| 5% | about 50 | about 10 |
+| 50% | about 500 | about 100 |
+| 100% | 1000 | about 200 |
 
-```text
-stable  requests= 955 failures=  3 rate=0.3%
-canary  requests=  45 failures=  7 rate=15.6%
-users affected by the faulty build: 7 of 1000 requests (total failures 10)
-```
 
 ### Walkthrough
 
-- The canary received 45 of 1000 requests (about 5 %); it has 15.6 % errors against 0.3 % on the stable version.
-- The difference is obvious in the metrics, while only 7 requests of 1000 suffered. Rolled out to everyone, the bad version would have affected tens of percent of traffic.
-- A limitation: a canary needs observability ([09 · Observability](../09-observability/overview.en.md)) and enough traffic for the difference to become visible.
+- At a 5% share the canary gets about 50 requests of 1000; its error rate is many times higher than the stable version's.
+- The difference is obvious in the metrics, and about ten requests in a thousand are affected. Rolled out to everyone, the bad version would hit a fifth of the traffic.
+- The limit: a canary needs observability ([09 · Observability](../09-observability/overview.en.md)) and enough traffic for the difference to show.
+
 
 ## Feature flag
 
-Sometimes a problem is better not rolled back by a deployment. A **feature flag** is a condition in code that enables a feature without a new deployment. The code with the new capability is rolled out "off", then enabled for testers, then for everyone. On problems the feature is switched off at once.
+Sometimes a problem is better not rolled back by a deployment. A **feature flag** is a condition in the code that turns a feature on without a new deployment. Code with the new capability is shipped switched off, then turned on for testers, then for everyone. On trouble the feature is switched off at once.
 
-```python
-# Feature flag: deploy the code dark, turn the feature on for a group without a new deployment.
-flags = {"new_checkout": {"enabled": False, "users": set()}}
-
-def checkout(user):
-    f = flags["new_checkout"]
-    if f["enabled"] or user in f["users"]:
-        return "new checkout"
-    return "old checkout"
-
-print("before :", checkout("ada"), "|", checkout("bob"))
-flags["new_checkout"]["users"].add("ada")             # internal tester only
-print("tester :", checkout("ada"), "|", checkout("bob"))
-flags["new_checkout"]["enabled"] = True               # open for everyone
-print("all    :", checkout("ada"), "|", checkout("bob"))
-flags["new_checkout"].update(enabled=False, users=set())   # instant "rollback" without redeploy
-print("off    :", checkout("ada"), "|", checkout("bob"))
+```mermaid
+stateDiagram-v2
+    [*] --> Off: code is deployed
+    Off --> Testers: add ada to the list
+    Testers --> Everyone: turn on the global flag
+    Everyone --> Off: reset the flag and the list
 ```
 
-Output:
+| State | What `ada` (a tester) sees | What `bob` sees |
+|---|---|---|
+| off | old checkout | old checkout |
+| testers only | new | old |
+| everyone | new | new |
+| off again | old | old |
 
-```text
-before : old checkout | old checkout
-tester : new checkout | old checkout
-all    : new checkout | new checkout
-off    : old checkout | old checkout
-```
 
 ### Walkthrough
 
-- At first the new checkout is off for everyone (`before`).
-- It is on for the tester `ada` and off for `bob` (`tester`), then on for everyone (`all`).
-- Switching off also clears the enablement for individual users (`off`: `ada` also gets the old one). If only the general flag is reset, the testers list keeps working: a kill switch must switch off completely.
-- Deploying code and enabling a capability are separate: a release stops being a risk event.
+- At first the new checkout is off for everyone.
+- Then it is on for the tester `ada` but not for `bob`; then on for everyone.
+- Switching off must also reset per-user enablement. If only the global flag is reset, the tester list keeps working: a flag must switch off completely.
+- Deploying code and enabling a capability are separated: a release stops being a risk event.
+
 
 ## GitOps
 
@@ -253,17 +202,18 @@ Platforms: [Kubernetes](../../../kubernetes/overview.en.md), pipelines: [CI/CD](
 
 ## Try it yourself
 
-1. In the canary model raise the share to 50 %. How many requests suffer?
-2. In the flag model after `off` reset only `enabled`, not `users`. What will `ada` see?
-3. How many instances are needed during a release in blue-green if the service runs on 10?
+1. In the canary example the share is raised to 50%. How many requests of 1000 are affected?
+2. In the flag example only the global flag is reset, not the tester list. What does `ada` see?
+3. How many instances are needed during a blue-green release if the service runs on 10?
 
 <details><summary>Answers</summary>
 
-1. 91 of 1000 requests (against 7 at 5 %): the larger the share, the greater the damage from a bad version.
-2. The old checkout will not appear: `ada` still sees the new one because the testers list remained. A kill switch must reset everything.
+1. About 100 (against 10 at 5%): the larger the share, the larger the damage from a bad version.
+2. The new checkout: the tester list is still there. A flag must reset everything.
 3. About 20: two full sets (current and new) during the switch.
 
 </details>
+
 
 ## Common beginner mistakes
 

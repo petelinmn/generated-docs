@@ -8,9 +8,9 @@ slug: 07-sagas-and-consistency
 part: 2
 levels: [1, 2, 3, 4]
 tags: [saga, outbox, inbox, compensation, choreography, orchestration, idempotency]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Sagas and consistency
@@ -33,54 +33,25 @@ An operation that changes data in several services cannot be one transaction. A 
 
 ## Minimal example
 
-```python
-class SagaFailed(Exception): pass
+An order of three steps in which the third is declined. Only completed steps are compensated, in reverse order.
 
-def run_saga(steps, log):
-    """steps: list of (name, action, compensation). On failure undo completed steps in reverse order."""
-    done = []
-    for name, action, compensate in steps:
-        try:
-            action()
-            log.append(f"do   {name}")
-            done.append((name, compensate))
-        except Exception as e:
-            log.append(f"FAIL {name}: {e}")
-            for done_name, comp in reversed(done):
-                comp()
-                log.append(f"undo {done_name}")
-            raise SagaFailed(name) from e
-    return "completed"
-
-state = {"stock": 5, "order": None, "paid": False}
-def reserve():   state["stock"] -= 1
-def release():   state["stock"] += 1
-def create():    state["order"] = "created"
-def cancel():    state["order"] = "cancelled"
-def charge():    raise RuntimeError("card declined")
-def refund():    state["paid"] = False
-
-steps = [("reserve stock", reserve, release), ("create order", create, cancel), ("charge card", charge, refund)]
-log = []
-try:
-    run_saga(steps, log)
-except SagaFailed as e:
-    print("saga failed at:", e)
-print("\n".join(log))
-print("final state:", state)
+```mermaid
+sequenceDiagram
+    participant O as Saga orchestrator
+    participant S as Stock
+    participant Z as Orders
+    participant P as Payment
+    O->>S: reserve the item
+    S-->>O: done (stock 5 → 4)
+    O->>Z: create the order
+    Z-->>O: created
+    O->>P: charge
+    P-->>O: card declined
+    O->>Z: compensation: cancel the order
+    O->>S: compensation: release the reservation
+    Note over S,P: stock 5, order cancelled, not paid
 ```
 
-Output:
-
-```text
-saga failed at: charge card
-do   reserve stock
-do   create order
-FAIL charge card: card declined
-undo create order
-undo reserve stock
-final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
-```
 
 ## When to use and when not
 
@@ -93,7 +64,7 @@ final state: {'stock': 5, 'order': 'cancelled', 'paid': False}
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | a saga with compensations, outbox and idempotency on models |
+| [1. Basics](basics.en.md) | a saga with compensations, outbox and idempotency step by step |
 | [2. Advanced](advanced.en.md) | choreography and orchestration, inbox, isolation, stuck sagas |
 | [3. Expert](expert.en.md) | compensation failures, semantic locks, gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

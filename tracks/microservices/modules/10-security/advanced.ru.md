@@ -7,9 +7,9 @@ doc: advanced
 slug: 10-security
 part: 2
 tags: [security, authentication, authorization, jwt, zero-trust, mtls, secrets]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Безопасность микросервисов: продвинутая теория
@@ -56,61 +56,37 @@ updated: 2026-12-25
 
 ## Проверка токена по шагам
 
-Каждый сервис проверяет токен сам. Модель подписывает токены общим секретом, чтобы обойтись стандартной библиотекой.
+Каждый сервис проверяет токен сам. Одной подписи мало: порядок проверок такой.
 
-```python
-# What a service must check in a token (HS256 only to keep the model self-contained).
-import base64, hashlib, hmac, json
-
-KEY = b"demo-key"
-
-def encode(data):
-    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-def decode(text):
-    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
-
-def sign(claims, alg="HS256"):
-    body = encode(json.dumps({"alg": alg}).encode()) + "." + encode(json.dumps(claims).encode())
-    mac = hmac.new(KEY, body.encode(), hashlib.sha256).digest() if alg == "HS256" else b""
-    return body + "." + encode(mac)
-
-def validate(token, now):
-    header, payload, signature = token.split(".")
-    if json.loads(decode(header))["alg"] != "HS256":     # the service decides, not the token
-        return "bad algorithm"
-    expected = hmac.new(KEY, f"{header}.{payload}".encode(), hashlib.sha256).digest()
-    if not hmac.compare_digest(expected, decode(signature)):
-        return "bad signature"
-    claims = json.loads(decode(payload))
-    if claims["iss"] != "auth": return "wrong issuer"
-    if claims["aud"] != "orders": return "wrong audience"
-    if claims["exp"] <= now: return "expired"
-    return "ok"
-
-good = {"iss": "auth", "aud": "orders", "exp": 2000, "sub": "ann"}
-print("good token      :", validate(sign(good), now=1000))
-print("alg none        :", validate(sign(good, alg="none"), now=1000))
-print("for another API :", validate(sign({**good, "aud": "billing"}), now=1000))
-print("expired         :", validate(sign(good), now=3000))
-h, _, s = sign(good).split(".")
-forged = encode(json.dumps({**good, "sub": "root"}).encode())
-print("edited payload  :", validate(f"{h}.{forged}.{s}", now=1000))
+```mermaid
+flowchart TD
+    T[Токен] --> A{алгоритм тот,<br/>что ждёт сервис?}
+    A -->|нет| R1[отказ: алгоритм]
+    A -->|да| S{подпись верна?}
+    S -->|нет| R2[отказ: подпись]
+    S -->|да| I{издатель iss тот?}
+    I -->|нет| R3[отказ: издатель]
+    I -->|да| U{аудитория aud - этот сервис?}
+    U -->|нет| R4[отказ: аудитория]
+    U -->|да| E{срок exp не истёк?}
+    E -->|нет| R5[отказ: просрочен]
+    E -->|да| OK[принять]
 ```
 
-Вывод:
+Пример для сервиса заказов (ожидает издателя `auth` и аудиторию `orders`):
 
-```text
-good token      : ok
-alg none        : bad algorithm
-for another API : wrong audience
-expired         : expired
-edited payload  : bad signature
-```
+| Токен | Подпись верна | Решение |
+|---|---|---|
+| выдан для `orders`, не просрочен | да | принять |
+| в заголовке алгоритм `none`, подписи нет | нет | отказ: алгоритм |
+| выдан для `billing` | да | отказ: аудитория |
+| срок истёк | да | отказ: просрочен |
+| `sub` заменён на `root` | нет | отказ: подпись |
 
-Причины отказов разные, и проверка одной только подписи поймала бы не все: токены «для другого API» и просроченный подписаны правильно. Алгоритм задаёт сервис, а не заголовок токена, иначе `none` отключает проверку. `compare_digest` сравнивает подписи за постоянное время.
+Причины отказов разные, и проверка одной только подписи поймала бы не все: токены «для другого API» и просроченный подписаны правильно. Алгоритм задаёт сервис, а не заголовок токена, иначе `none` отключает проверку. Подписи сравнивают за постоянное время.
 
-В рабочей системе подпись асимметричная (RS256, ES256): сервисы получают только открытые ключи и не могут выпускать токены, а ключи берутся по идентификатору `kid` из набора издателя. Проверку не пишут вручную — берут поддерживаемую библиотеку; модель показывает, что именно ей нужно велеть проверять.
+В рабочей системе подпись асимметричная (RS256, ES256): сервисы получают только открытые ключи и не могут выпускать токены, а ключи берутся по идентификатору `kid` из набора издателя. Проверку не пишут вручную — берут поддерживаемую библиотеку и явно задают ей, что проверять.
+
 
 ## Когда использовать
 

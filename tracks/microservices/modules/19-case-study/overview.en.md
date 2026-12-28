@@ -8,9 +8,9 @@ slug: 19-case-study
 part: 3
 levels: [1, 2, 3, 4]
 tags: [case-study, architecture, saga, outbox, idempotency, modular-monolith]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # A whole-system walkthrough
@@ -33,83 +33,47 @@ The final module assembles the track's patterns into one online shop system: bou
 
 ## Minimal example
 
-```python
-# End to end: gateway -> orders saga (stock, payment) with idempotency key, outbox events and a read model.
-import itertools
+The path of an order showing idempotency, a saga with compensation, the outbox and a projection.
 
-stock = {"book": 3}
-payments, orders, outbox, seen_keys, logs = {}, {}, [], {}, []
-order_ids = itertools.count(1)
-CARD_OK = True
-
-def log(cid, msg): logs.append(f"[{cid}] {msg}")
-
-def reserve(sku, cid):
-    if stock[sku] <= 0:
-        raise RuntimeError("out of stock")
-    stock[sku] -= 1; log(cid, "stock reserved")
-
-def release(sku, cid):
-    stock[sku] += 1; log(cid, "stock released (compensation)")
-
-def charge(oid, cid):
-    if not CARD_OK:
-        raise RuntimeError("card declined")
-    payments[oid] = "paid"; log(cid, "payment taken")
-
-def place_order(sku, idem_key):
-    if idem_key in seen_keys:                          # idempotency: a retry returns the first result
-        return seen_keys[idem_key]
-    oid = next(order_ids)
-    cid = f"req-{oid}"                                  # correlation id, passed to every step
-    try:
-        reserve(sku, cid)
-        try:
-            charge(oid, cid)
-        except RuntimeError:
-            release(sku, cid)                          # saga compensation
-            raise
-        orders[oid] = "confirmed"
-        outbox.append({"event": "OrderConfirmed", "order": oid})   # same unit of work as the state change
-        result = f"order {oid} confirmed"
-    except RuntimeError as e:
-        orders[oid] = "rejected"
-        result = f"order {oid} rejected: {e}"
-    seen_keys[idem_key] = result
-    return result
-
-print(place_order("book", "k1"))
-print(place_order("book", "k1"), "(retry, same key)")
-CARD_OK = False
-print(place_order("book", "k2"))
-CARD_OK = True
-print(place_order("book", "k3"))
-print(place_order("book", "k4"))
-print(place_order("book", "k5"))
-print("stock:", stock, "| orders:", orders)
-read_model = {}                                        # projection built from the outbox events
-for e in outbox:
-    read_model[e["order"]] = "confirmed"
-print("events published:", len(outbox), "| read model:", read_model)
-print("log lines for req-2 (the declined one):")
-print("\n".join("  " + l for l in logs if l.startswith("[req-2]")))
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant O as Orders: saga
+    participant S as Stock
+    participant P as Payment
+    participant B as Broker
+    participant R as Order projection
+    C->>O: order a book, key k2
+    Note over O: the key is new, correlation id req-2
+    O->>S: reserve (req-2)
+    S-->>O: done
+    O->>P: charge (req-2)
+    P-->>O: card declined
+    O->>S: compensation: release (req-2)
+    O-->>C: order 2 rejected
+    C->>O: order a book, key k3
+    O->>S: reserve (req-3)
+    O->>P: charge (req-3)
+    P-->>O: paid
+    O->>O: order and event into the outbox
+    O-->>C: order 3 confirmed
+    O-)B: OrderConfirmed
+    B-)R: update the read model
 ```
 
-Output:
+Six requests in a row, with 3 books in stock at the start:
 
-```text
-order 1 confirmed
-order 1 confirmed (retry, same key)
-order 2 rejected: card declined
-order 3 confirmed
-order 4 confirmed
-order 5 rejected: out of stock
-stock: {'book': 0} | orders: {1: 'confirmed', 2: 'rejected', 3: 'confirmed', 4: 'confirmed', 5: 'rejected'}
-events published: 3 | read model: {1: 'confirmed', 3: 'confirmed', 4: 'confirmed'}
-log lines for req-2 (the declined one):
-  [req-2] stock reserved
-  [req-2] stock released (compensation)
-```
+| Request | Key | What happened | Response | Stock |
+|---|---|---|---|---|
+| 1 | `k1` | reserve, charge | order 1 confirmed | 2 |
+| 2 | `k1` (retry) | the key is already known | the same response: order 1 | 2 |
+| 3 | `k2` | card declined, compensation | order 2 rejected | 2 |
+| 4 | `k3` | reserve, charge | order 3 confirmed | 1 |
+| 5 | `k4` | reserve, charge | order 4 confirmed | 0 |
+| 6 | `k5` | out of stock, payment not called | order 5 rejected | 0 |
+
+The result: three events in the outbox (orders 1, 3, 4) and the same three confirmed orders in the read model.
+
 
 ## When to use and when not
 

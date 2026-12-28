@@ -8,9 +8,9 @@ slug: 05-gateway-and-discovery
 part: 1
 levels: [1, 2, 3, 4]
 tags: [api-gateway, bff, service-discovery, load-balancing, health-checks]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Gateway and service discovery
@@ -33,39 +33,17 @@ A client should not have to know dozens of services and their addresses. An API 
 
 ## Minimal example
 
-```python
-import itertools
+The registry keeps records with a time to live; a dead instance stops renewing its record and disappears from the results.
 
-class Registry:
-    """Service registry: instances register with a time-to-live and must renew it."""
-    def __init__(self, ttl=10): self.ttl = ttl; self.now = 0; self.items = {}
-    def register(self, service, address): self.items[(service, address)] = self.now + self.ttl
-    def renew(self, service, address): self.register(service, address)
-    def lookup(self, service):
-        return sorted(a for (s, a), exp in self.items.items() if s == service and exp > self.now)
+| Time | Event | Registry records (expire at) | What a lookup of `orders` returns |
+|---|---|---|---|
+| 0 | three instances registered, TTL 10 | .1 (10), .2 (10), .3 (10) | .1, .2, .3 |
+| 5 | .2 crashed and stopped renewing | unchanged | .1, .2, .3 |
+| 8 | .1 and .3 renewed | .1 (18), .2 (10), .3 (18) | .1, .2, .3 |
+| 12 | .2 expired | .1 (18), .3 (18) | .1, .3 |
 
-reg = Registry(ttl=10)
-for addr in ("10.0.0.1", "10.0.0.2", "10.0.0.3"):
-    reg.register("orders", addr)
-print("t=0  instances:", reg.lookup("orders"))
+The client alternates requests between the returned addresses: .1, .3, .1, .3, .1.
 
-reg.now = 8
-reg.renew("orders", "10.0.0.1"); reg.renew("orders", "10.0.0.3")   # .2 stopped renewing (crashed)
-reg.now = 12
-print("t=12 instances:", reg.lookup("orders"))
-
-# Client-side load balancing: rotate over what the registry returns.
-rr = itertools.cycle(reg.lookup("orders"))
-print("requests go to:", [next(rr) for _ in range(5)])
-```
-
-Output:
-
-```text
-t=0  instances: ['10.0.0.1', '10.0.0.2', '10.0.0.3']
-t=12 instances: ['10.0.0.1', '10.0.0.3']
-requests go to: ['10.0.0.1', '10.0.0.3', '10.0.0.1', '10.0.0.3', '10.0.0.1']
-```
 
 ## When to use and when not
 
@@ -77,7 +55,7 @@ requests go to: ['10.0.0.1', '10.0.0.3', '10.0.0.1', '10.0.0.3', '10.0.0.1']
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | a gateway, BFF, registry and balancing on models |
+| [1. Basics](basics.en.md) | a gateway, BFF, registry and balancing on diagrams |
 | [2. Advanced](advanced.en.md) | gateway patterns, client-side and server-side discovery, configuration |
 | [3. Expert](expert.en.md) | gateway and registry failures, gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

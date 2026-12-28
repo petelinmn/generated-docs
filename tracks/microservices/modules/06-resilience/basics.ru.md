@@ -7,9 +7,9 @@ doc: basics
 slug: 06-resilience
 part: 2
 tags: [resilience, timeout, retry, circuit-breaker, bulkhead, fallback, backoff]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Устойчивость: базовая теория
@@ -37,90 +37,56 @@ updated: 2026-12-23
 
 ## Повтор: лечит случайные сбои
 
-Многие сбои кратковременны: потерянный пакет, перезапуск экземпляра. **Повтор** (retry) — вторая попытка того же вызова.
+Многие сбои кратковременны: потерянный пакет, перезапуск экземпляра. **Повтор** (retry) — вторая попытка того же вызова. Что дают повторы, когда зависимость отказывает в 30 % вызовов и отказы независимы:
 
-```python
-import random
+| Повторов | Доля успешных запросов | Обращений на один запрос в среднем |
+|---|---|---|
+| 0 | 70 % | 1,00 |
+| 1 | 91 % | 1,30 |
+| 3 | 99,2 % | 1,42 |
 
-def call_with_retries(p_fail, retries, rnd):
-    for attempt in range(1 + retries):
-        if rnd.random() >= p_fail:
-            return True, attempt + 1
-    return False, 1 + retries
+А когда зависимость недоступна полностью:
 
-rnd = random.Random(1)
-for retries in (0, 1, 3):
-    results = [call_with_retries(0.3, retries, rnd) for _ in range(10_000)]
-    ok = sum(r[0] for r in results) / len(results)
-    attempts = sum(r[1] for r in results) / len(results)
-    print(f"retries={retries}: success {ok:.1%}, attempts per request {attempts:.2f}")
-
-# When the dependency is completely down, retries only multiply the load.
-rnd = random.Random(1)
-total = sum(call_with_retries(1.0, 3, rnd)[1] for _ in range(1000))
-print("dependency down, 1000 requests with 3 retries ->", total, "calls hit the dependency")
+```mermaid
+flowchart LR
+    R["1000 запросов"] -->|"каждый: 1 попытка + 3 повтора"| D["упавший сервис: 4000 обращений"]
 ```
 
-Вывод:
-
-```text
-retries=0: success 69.8%, attempts per request 1.00
-retries=1: success 91.1%, attempts per request 1.30
-retries=3: success 99.2%, attempts per request 1.42
-dependency down, 1000 requests with 3 retries -> 4000 calls hit the dependency
-```
 
 ### Разбор
 
-- Без повторов при 30 % отказов успешно 69,8 % запросов. Один повтор поднимает успех до 91,1 %, три повтора — до 99,2 %. Теория это подтверждает: при независимых отказах вероятность неудачи падает как `0,3^(повторы+1)`.
-- Цена: среднее число обращений растёт с 1,00 до 1,42: нагрузка на зависимость вырастает лишь на 42 %, потому что большинство запросов удаётся с первой попытки.
-- Последняя строка показывает обратную сторону. Если зависимость **полностью недоступна**, каждый из 1000 запросов делает четыре обращения, и на упавший сервис приходится 4000 вызовов вместо 1000. Нагрузка вырастает вчетверо ровно тогда, когда сервису нужен покой. Это **шторм повторов** (retry storm).
+- При независимых отказах вероятность неудачи падает как `0,3^(повторы+1)`: один повтор поднимает успех с 70 % до 91 %.
+- Цена мала: нагрузка на зависимость вырастает лишь на 42 %, потому что большинство запросов удаётся с первой попытки.
+- Обратная сторона: если зависимость **полностью недоступна**, нагрузка вырастает вчетверо ровно тогда, когда сервису нужен покой. Это **шторм повторов** (retry storm).
 - Вывод: повтор полезен при коротких сбоях и вреден при длительных. Чтобы не усиливать сбой, повторы ограничивают числом попыток, делают с растущей задержкой и дополняют circuit breaker.
+
 
 ## Экспоненциальная задержка и jitter
 
-Повторять сразу же бессмысленно: зависимость ещё не успела восстановиться. **Экспоненциальная задержка** (exponential backoff) растит паузу перед каждой следующей попыткой: 0,1 с, 0,2 с, 0,4 с и так далее до предела. Но если много клиентов потерпели сбой в один момент, они и повторят в одни и те же моменты, создавая пики. Случайность — **jitter** — разбрасывает повторы по времени.
+Повторять сразу же бессмысленно: зависимость ещё не успела восстановиться. **Экспоненциальная задержка** (exponential backoff) растит паузу перед каждой следующей попыткой до заданного предела. Но если много клиентов потерпели сбой в один момент, они и повторят в одни и те же моменты, создавая пики. Случайность — **jitter** — разбрасывает повторы по времени: пауза берётся случайной от нуля до текущего предела.
 
-```python
-import random
+| Попытка | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| без jitter, с | 0,1 | 0,2 | 0,4 | 0,8 | 1,6 | 3,2 | 5,0 (предел) |
+| с jitter, с | 0…0,1 | 0…0,2 | 0…0,4 | 0…0,8 | 0…1,6 | 0…3,2 | 0…5,0 |
 
-def backoff_delays(attempts, base=0.1, cap=5.0, jitter=True, seed=3):
-    rnd = random.Random(seed)
-    out = []
-    for n in range(attempts):
-        ceiling = min(cap, base * 2 ** n)
-        out.append(round(rnd.uniform(0, ceiling) if jitter else ceiling, 2))
-    return out
-
-print("exponential:        ", backoff_delays(7, jitter=False))
-print("with full jitter:   ", backoff_delays(7, jitter=True))
-
-# Why jitter: 1000 clients that failed at the same moment retry at the same moments
-def busiest_second(jitter, clients=1000, seed=4):
-    rnd = random.Random(seed)
-    hits = {}
-    for _ in range(clients):
-        delay = rnd.uniform(0, 1.0) if jitter else 1.0   # first retry after ~1 s
-        hits[int(delay * 10)] = hits.get(int(delay * 10), 0) + 1
-    return max(hits.values())
-print("peak retries in one 100 ms slot, no jitter:", busiest_second(False))
-print("peak retries in one 100 ms slot, jitter:   ", busiest_second(True))
+```mermaid
+flowchart TB
+    subgraph N["без jitter: 1000 клиентов отказали одновременно"]
+        A["через 1 с все 1000 повторов приходят в один интервал 100 мс"]
+    end
+    subgraph J["с jitter от 0 до 1 с"]
+        B["около 100 повторов в каждый из десяти интервалов по 100 мс"]
+    end
 ```
 
-Вывод:
-
-```text
-exponential:         [0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0]
-with full jitter:    [0.02, 0.11, 0.15, 0.48, 1.0, 0.21, 0.07]
-peak retries in one 100 ms slot, no jitter: 1000
-peak retries in one 100 ms slot, jitter:    120
-```
 
 ### Разбор
 
-- Строка `exponential`: паузы удваиваются и упираются в предел 5 секунд (последний элемент).
-- Строка `with full jitter`: каждая пауза случайна от нуля до текущего предела, поэтому разные клиенты ждут по-разному.
-- Пик повторов: без jitter все 1000 клиентов приходят в один и тот же 100-миллисекундный интервал (1000), с jitter самый загруженный интервал получает около 120. Нагрузка на восстанавливающуюся зависимость сглажена почти в восемь раз.
+- Паузы удваиваются и упираются в предел: ждать бесконечно долго незачем.
+- С jitter разные клиенты ждут по-разному, поэтому их повторы не совпадают.
+- Без jitter все 1000 клиентов приходят в один и тот же момент; с jitter нагрузка на восстанавливающуюся зависимость сглажена примерно на порядок.
+
 
 ## Circuit breaker: перестать бить по упавшему
 
@@ -139,106 +105,57 @@ stateDiagram-v2
 - **открыт**: вызовы не идут, сразу «быстрый отказ»; зависимость отдыхает;
 - **полуоткрыт**: после паузы пропускается пробный вызов: успех закрывает выключатель, неудача снова открывает.
 
-```python
-class CircuitBreaker:
-    """closed -> open after N failures; open -> half-open after a pause; half-open -> closed on success."""
-    def __init__(self, threshold=3, pause=10):
-        self.threshold, self.pause = threshold, pause
-        self.state, self.failures, self.opened_at, self.now = "closed", 0, 0, 0
+Трасса: порог 3 отказа, пауза 10 единиц, один вызов в каждую единицу времени, зависимость восстанавливается в момент 20.
 
-    def call(self, fn):
-        if self.state == "open":
-            if self.now - self.opened_at < self.pause:
-                raise RuntimeError("circuit open: failing fast")
-            self.state = "half-open"
-        try:
-            result = fn()
-        except ConnectionError:
-            self.failures += 1
-            if self.state == "half-open" or self.failures >= self.threshold:
-                self.state, self.opened_at = "open", self.now
-            raise
-        self.failures, self.state = 0, "closed"
-        return result
+| Время | Состояние после вызова | Что произошло |
+|---|---|---|
+| 0, 1 | закрыт | вызов неудачен, отказы считаются |
+| 2 | открыт | третий отказ открыл выключатель |
+| 3–11 | открыт | быстрый отказ, зависимость не вызывается |
+| 12 | открыт | пауза прошла: пробный вызов неудачен |
+| 13–21 | открыт | быстрый отказ, хотя с момента 20 зависимость уже жива |
+| 22 | закрыт | пробный вызов удался |
+| 23–25 | закрыт | всё работает |
 
-healthy = False
-dependency_calls = 0
-def dependency():
-    global dependency_calls
-    dependency_calls += 1
-    if not healthy: raise ConnectionError("down")
-    return "ok"
-
-cb = CircuitBreaker()
-log = []
-for t in range(0, 26):
-    cb.now = t
-    if t == 20: healthy = True
-    try:
-        cb.call(dependency); outcome = "ok"
-    except ConnectionError: outcome = "fail"
-    except RuntimeError: outcome = "fast-fail"
-    log.append((t, cb.state, outcome))
-for t, state, outcome in log:
-    if t in (0, 1, 2, 3, 12, 13, 21, 22, 23):
-        print(f"t={t:>2} state={state:<9} {outcome}")
-print("calls that reached the dependency:", dependency_calls, "of", len(log))
-```
-
-Вывод:
-
-```text
-t= 0 state=closed    fail
-t= 1 state=closed    fail
-t= 2 state=open      fail
-t= 3 state=open      fast-fail
-t=12 state=open      fail
-t=13 state=open      fast-fail
-t=21 state=open      fast-fail
-t=22 state=closed    ok
-t=23 state=closed    ok
-calls that reached the dependency: 8 of 26
-```
 
 ### Разбор
 
-- На `t=0` и `t=1` вызовы терпят неудачу, выключатель закрыт и считает отказы. Третья неудача (`t=2`) открывает его.
-- На `t=3` вызов не доходит до зависимости: `fast-fail`. Ответ мгновенный, потоки не заняты, зависимости не нагружена.
-- На `t=12` прошла пауза: выключатель полуоткрыт и делает пробный вызов, он снова неудачен (зависимость ещё не восстановлена), и выключатель открывается снова на новую паузу.
-- Зависимость восстановилась на `t=20`, но до конца паузы вызовы всё ещё отклоняются (`t=21`: `fast-fail`).
-- На `t=22` пробный вызов удался, выключатель закрылся, дальше всё работает (`ok`).
-- Итог: до зависимости дошли только 8 вызовов из 26 (`calls that reached the dependency`), остальные были отклонены мгновенно.
+- Третья неудача открывает выключатель; до неё он только считает.
+- В открытом состоянии ответ мгновенный, потоки не заняты, зависимость не нагружена.
+- Пробный вызов после паузы неудачен — выключатель открывается снова на новую паузу.
+- Зависимость восстановилась на 20-й единице, но до конца паузы вызовы всё ещё отклоняются: это цена паузы.
+- Из 26 вызовов до зависимости дошли только 8, остальные отклонены мгновенно.
+
 
 ## Bulkhead: переборки
 
 Корабль делят переборками, чтобы пробоина затопила один отсек, а не всё судно. **Bulkhead** — изоляция ресурсов: у каждой зависимости свой пул потоков или соединений. Тогда медленный сервис занимает только свои потоки.
 
-```python
-# Bulkhead: a slow dependency must not use up the threads that fast calls need.
-def run(pool_for_slow, total_threads=10, slow_calls=30, fast_calls=30):
-    """Each slow call holds a thread for the whole period; fast calls need a free thread."""
-    slow_capacity = pool_for_slow if pool_for_slow is not None else total_threads
-    slow_running = min(slow_calls, slow_capacity)           # slow calls grab threads first
-    free_for_fast = total_threads - slow_running
-    return min(fast_calls, free_for_fast), fast_calls
+Пул из 10 потоков, одновременно пришли 30 вызовов к медленной зависимости и 30 быстрых:
 
-for name, limit in (("shared pool, no bulkhead", None), ("bulkhead: slow gets 4 threads", 4)):
-    served, total = run(limit)
-    print(f"{name:30}: fast calls served {served}/{total}")
+```mermaid
+flowchart TB
+    subgraph A["общий пул: 10 потоков"]
+        A1["все 10 заняты медленными вызовами"] --> A2["быстрых обслуживается: 0"]
+    end
+    subgraph B["bulkhead: медленной зависимости не больше 4"]
+        B1["4 потока: медленные"]
+        B2["6 потоков: быстрые"]
+    end
 ```
 
-Вывод:
+| Устройство | Быстрых вызовов обслуживается сразу |
+|---|---|
+| общий пул | 0 из 30 |
+| медленной зависимости не больше 4 потоков | 6 из 30, остальные ждут своей очереди |
 
-```text
-shared pool, no bulkhead      : fast calls served 0/30
-bulkhead: slow gets 4 threads : fast calls served 6/30
-```
 
 ### Разбор
 
-- Общий пул из 10 потоков: 30 вызовов к медленной зависимости захватывают все 10, быстрым вызовам не достаётся ни одного (`0/30`). Сервис фактически упал, хотя быстрые зависимости здоровы.
-- С bulkhead медленная зависимость получает не более 4 потоков, остальные 6 доступны быстрым вызовам (`6/30` обслужены одновременно, остальные ждут своей очереди, но система жива).
+- С общим пулом медленная зависимость захватывает все потоки: сервис фактически упал, хотя быстрые зависимости здоровы.
+- С bulkhead быстрым вызовам всегда остаётся своя доля, и система жива.
 - Платой служит неэффективное использование: часть потоков простаивает, когда у одной зависимости пик. Размеры пулов подбирают по нагрузке.
+
 
 ## Fallback: запасной ответ
 
@@ -273,17 +190,18 @@ bulkhead: slow gets 4 threads : fast calls served 6/30
 
 ## Попробуйте сами
 
-1. В модели повторов поставьте 50 % отказов и 2 повтора. Какой будет доля успеха?
-2. В модели breaker поставьте порог 5 вместо 3. Сколько вызовов дойдёт до зависимости?
+1. Зависимость отказывает в половине вызовов, повторов два. Какой будет доля успеха?
+2. В трассе выключателя паузу сократили с 10 до 5 единиц. Что изменится для зависимости и для пользователей?
 3. Почему повторять оплату картой без ключа идемпотентности опасно?
 
 <details><summary>Ответы</summary>
 
-1. Около 87,5 %: неудача возможна, только если все три попытки не удались, это `0,5^3 = 12,5 %`. Запуск модели даёт 87,4 %.
-2. Тоже 8 из 26: порог 5 открывается позже (пять неудач), но пробный вызов после паузы и последующие успешные вызовы выравнивают итог. При паузе 5 вместо 10 их будет 10: чаще пробуем, больше нагрузки на зависимость.
+1. 87,5 %: неудача возможна, только если все три попытки не удались, это `0,5^3 = 12,5 %`.
+2. Пробные вызовы станут чаще: зависимость получит больше обращений, пока лежит, зато после восстановления выключатель закроется раньше.
 3. Если ответ потерялся, а оплата уже прошла, повтор спишет деньги дважды. Ключ идемпотентности позволяет серверу распознать повтор и вернуть результат первой попытки.
 
 </details>
+
 
 ## Типичные ошибки новичков
 

@@ -8,9 +8,9 @@ slug: 11-testing
 part: 2
 levels: [1, 2, 3, 4]
 tags: [testing, contract-testing, test-pyramid, component-test, test-double, consumer-driven-contract]
-versions: "Python 3.13"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Testing microservices
@@ -33,32 +33,22 @@ In microservices the main risk is not a bug inside a service but incompatibility
 
 ## Minimal example
 
-```python
-# Why mocks drift: a hand-written fake keeps passing after the real provider changes.
-class RealCustomers:                      # provider v2: field renamed to full_name
-    def get(self, cid):
-        return {"id": cid, "full_name": "Ada Lovelace"}
+A hand-written fake keeps passing after the provider has changed.
 
-class FakeCustomers:                      # consumer's stale assumption
-    def get(self, cid):
-        return {"id": cid, "name": "Ada Lovelace"}
-
-def greeting(customers, cid):
-    return "Hello, " + customers.get(cid)["name"]
-
-print("with fake:", greeting(FakeCustomers(), 1))
-try:
-    print("with real:", greeting(RealCustomers(), 1))
-except KeyError as e:
-    print("with real: KeyError", e)
+```mermaid
+sequenceDiagram
+    participant T as Orders test
+    participant F as Customers fake
+    participant R as Real customers service v2
+    T->>F: get customer 1
+    F-->>T: name: Ada Lovelace
+    Note over T: the test is green
+    Note over R: the field was renamed to full_name
+    T->>R: the same request in the real system
+    R-->>T: full_name: Ada Lovelace
+    Note over T: no name field, the greeting cannot be built
 ```
 
-Output:
-
-```text
-with fake: Hello, Ada Lovelace
-with real: KeyError 'name'
-```
 
 ## When to use and when not
 
@@ -71,7 +61,7 @@ with real: KeyError 'name'
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | pyramid, stub drift, a contract test on models |
+| [1. Basics](basics.en.md) | pyramid, stub drift, a contract test on diagrams |
 | [2. Advanced](advanced.en.md) | component tests, kinds of contracts, test doubles, tests in production |
 | [3. Expert](expert.en.md) | end-to-end brittleness, data, gotchas, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
