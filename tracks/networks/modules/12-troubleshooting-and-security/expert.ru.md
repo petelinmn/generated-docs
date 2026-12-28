@@ -9,7 +9,7 @@ part: 3
 tags: [networking, troubleshooting, icmp, ping, traceroute, tcpdump, firewall, vpn, syn-flood, mtu, rate-limiting]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Диагностика и сетевая безопасность: экспертная теория
@@ -129,59 +129,23 @@ print(hex(checksum(data)))
 
 ### 1. `ping` и порт — независимые вещи
 
-```python
-# What the firewall of each host lets through
-HOSTS = {
-    "web-1": {"icmp": True, "tcp": {443}},
-    "web-2": {"icmp": False, "tcp": {443}},       # ICMP filtered, the service works
-    "web-3": {"icmp": True, "tcp": set()},        # answers ping, the port is blocked
-}
-
-for name, rules in HOSTS.items():
-    ping = "ok" if rules["icmp"] else "no reply"
-    connect = "ok" if 443 in rules["tcp"] else "timeout"
-    print(f"{name}: ping {ping:8} | tcp/443 {connect}")
-```
-
-```text
-web-1: ping ok       | tcp/443 ok
-web-2: ping no reply | tcp/443 ok
-web-3: ping ok       | tcp/443 timeout
-```
+| Узел | `ping` | TCP 443 |
+|---|---|---|
+| `web-1` | отвечает | открыт |
+| `web-2` (ICMP фильтруется) | нет ответа | открыт |
+| `web-3` (порт закрыт экраном) | отвечает | тайм-аут |
 
 `web-2` не отвечает на ping, но служба работает; `web-3` отвечает на ping, но порт закрыт. Проверяйте тот протокол, который нужен.
 
 ### 2. «Чёрная дыра» MTU
 
-```python
-PATH_MTU = 1400
+MTU пути — 1400 байт, пакеты отправляются с битом DF:
 
-
-def send(size, icmp_allowed, df=True):
-    """Returns what the sender learns about a packet of `size` bytes with the Don't Fragment bit set."""
-    if size <= PATH_MTU:
-        return "delivered"
-    if df and icmp_allowed:
-        return f"ICMP 'fragmentation needed', next-hop MTU {PATH_MTU}"
-    return "silently lost"                          # a black hole: the sender never learns why
-
-
-for icmp_allowed in (True, False):
-    print("ICMP allowed:" if icmp_allowed else "ICMP blocked:")
-    for size in (1500, 1400, 100):
-        print(f"  {size:5} bytes -> {send(size, icmp_allowed)}")
-```
-
-```text
-ICMP allowed:
-   1500 bytes -> ICMP 'fragmentation needed', next-hop MTU 1400
-   1400 bytes -> delivered
-    100 bytes -> delivered
-ICMP blocked:
-   1500 bytes -> silently lost
-   1400 bytes -> delivered
-    100 bytes -> delivered
-```
+| Размер пакета | ICMP пропускается | ICMP блокируется |
+|---|---|---|
+| 1500 | приходит ICMP «нужна фрагментация», MTU 1400 | молча теряется |
+| 1400 | доставлен | доставлен |
+| 100 | доставлен | доставлен |
 
 Малые пакеты (рукопожатие, запросы) проходят, а большие (ответы, загрузки) пропадают: соединение устанавливается, но «зависает» на передаче данных. Признак: работает `ping`, но не работает HTTPS или загрузка файла. Выход: пропускать ICMP «нужна фрагментация», подгонять MSS (ограничение размера сегмента TCP) на границе туннеля.
 

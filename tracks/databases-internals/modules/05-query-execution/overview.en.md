@@ -8,9 +8,9 @@ slug: 05-query-execution
 part: 1
 levels: [1, 2, 3, 4]
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Query execution
@@ -28,28 +28,18 @@ A query goes through parse, analyze, rewrite, plan and execute. A plan is a tree
 - Volcano: `open`/`next`/`close`, rows are requested from the bottom up one at a time.
 - Laziness: `LIMIT` stops the pipeline (9 rows of a million).
 - Blocking operators (`Sort`, hash table build, `HashAgg`) read all input.
-- Scan cost = pages × 1.0 + rows × 0.01 (verified).
+- Scan cost = pages × 1.0 + rows × 0.01.
 - Vectorization and JIT lower the per-row overhead.
 
 ## Minimal example
 
-```python
-def scan(rows):
-    for r in rows:
-        yield r
-
-def limit(it, n):
-    for i, r in enumerate(it):
-        if i >= n:
-            return
-        yield r
-
-print(list(limit(scan(range(10**9)), 3)))   # lazy: a billion rows are never created
-```
+The query `SELECT ... LIMIT 3` over a table of a billion rows:
 
 ```text
-[0, 1, 2]
+Limit 3            pulls three rows and stops
+  └─ Seq Scan      returns them one by one; the other rows are not read
 ```
+
 
 ## When to use and when not to
 

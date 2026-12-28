@@ -8,9 +8,9 @@ slug: 10-distributed-transactions
 part: 2
 levels: [1, 2, 3, 4]
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Распределённые транзакции
@@ -19,7 +19,7 @@ updated: 2026-12-15
 
 ## Коротко
 
-2PC даёт атомарную фиксацию, но блокируется при падении координатора (проверено: три участника застряли в prepared); 3PC при разделении сети расходится (commit против abort). Сага заменяет блокировки компенсациями в обратном порядке, но без изоляции. Outbox + идемпотентный потребитель: 19 дубликатов на шине, 0 потерь, 200 из 200 обработано.
+2PC даёт атомарную фиксацию, но блокируется при падении координатора (пример: три участника застряли в prepared); 3PC при разделении сети расходится (commit против abort). Сага заменяет блокировки компенсациями в обратном порядке, но без изоляции. Outbox + идемпотентный потребитель: 19 дубликатов на шине, 0 потерь, 200 из 200 обработано.
 
 ## Ключевые идеи
 
@@ -33,14 +33,24 @@ updated: 2026-12-15
 
 ## Минимальный пример
 
-```python
-parts = [Participant(f"P{i}", f) for i, f in enumerate([True, False, True])]
-print(two_pc(parts), [p.state for p in parts])
+Один голос «нет» откатывает всех:
+
+```mermaid
+sequenceDiagram
+    participant C as Координатор
+    participant P0
+    participant P1
+    participant P2
+    C->>P0: prepare
+    P0-->>C: да
+    C->>P1: prepare
+    P1-->>C: нет
+    C->>P2: prepare
+    P2-->>C: да
+    C->>P0: abort
+    C->>P2: abort
 ```
 
-```text
-abort ['aborted', 'aborted', 'aborted']
-```
 
 ## Когда применять, а когда нет
 

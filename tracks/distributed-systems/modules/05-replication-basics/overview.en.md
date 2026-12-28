@@ -8,9 +8,9 @@ slug: 05-replication-basics
 part: 1
 levels: [1, 2, 3, 4]
 tags: [replication, primary-backup, chain-replication, quorum, split-brain, fencing-token, state-machine-replication, read-quorum, write-quorum]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Replication basics
@@ -19,7 +19,7 @@ updated: 2026-12-15
 
 ## In a nutshell
 
-Replication gives availability and read scale at the price of keeping copies in sync. Primary-backup is synchronous (no loss, slower) or asynchronous; a chain reads from the tail; quorums with `W + R > N` guarantee that a read sees the last write (verified by brute force and simulation). Split brain is cured by epochs and fencing tokens.
+Replication gives availability and read scale at the price of keeping copies in sync. Primary-backup is synchronous (no loss, slower) or asynchronous; a chain reads from the tail; quorums with `W + R > N` guarantee that a read sees the last write (a consequence of set intersection). Split brain is cured by epochs and fencing tokens.
 
 ## Key ideas
 
@@ -33,13 +33,19 @@ Replication gives availability and read scale at the price of keeping copies in 
 
 ## Minimal example
 
-```python
-print(stale_read_rate(3, 2, 2), stale_read_rate(3, 1, 1))
+Three replicas, a read right after a write:
+
+| Setting | `W + R > N` | Share of stale reads |
+|---|---|---|
+| W = 2, R = 2 | yes | 0 |
+| W = 1, R = 1 | no | 67% |
+
+```mermaid
+flowchart LR
+    W[write] --> A[(r1)] & B[(r2)]
+    R[read] --> B & C[(r3)]
 ```
 
-```text
-0.0 0.6692
-```
 
 ## When to use and when not to
 

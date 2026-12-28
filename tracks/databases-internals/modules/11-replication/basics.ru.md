@@ -7,9 +7,9 @@ doc: basics
 slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Репликация: базовая теория
@@ -20,60 +20,46 @@ updated: 2026-12-15
 
 **Пререквизиты:** [WAL и восстановление](../04-wal-and-recovery/basics.ru.md), [Транзакции и ACID](../06-transactions-and-acid/basics.ru.md) · **Время:** ~2 ч
 
-**Репликация** (replication) — хранение копий одних и тех же данных на нескольких серверах. Зачем: пережить отказ сервера (доступность), раздать чтение на несколько машин (масштабирование чтения), приблизить данные к пользователям (задержка), снять нагрузку с основной базы (отчёты, резервные копии). Цена — копии расходятся, пока изменения доезжают до них. Модуль строит простую модель репликации на Python 3.14 и затем запускает настоящую репликацию PostgreSQL 17.5: основной сервер на порту 55432 и реплику на 55433. Вывод скопирован из запуска.
+**Репликация** (replication) — хранение копий одних и тех же данных на нескольких серверах. Зачем: пережить отказ сервера (доступность), раздать чтение на несколько машин (масштабирование чтения), приблизить данные к пользователям (задержка), снять нагрузку с основной базы (отчёты, резервные копии). Цена — копии расходятся, пока изменения доезжают до них. Модуль разбирает отставание реплик по шагам и затем запускает настоящую репликацию PostgreSQL 17.5: основной сервер на порту 55432 и реплику на 55433.
 
 ## Ведущий и ведомые
 
 Самая распространённая схема — **ведущий–ведомые** (leader–follower, primary–replica): все записи идут на **ведущий** (primary), он добавляет их в журнал ([WAL](../04-wal-and-recovery/basics.ru.md)) и отправляет журнал **ведомым** (replicas, standbys); ведомые применяют записи в том же порядке. Читать можно с любой копии, писать — только на ведущий.
 
-## Модель: отставание
+## Отставание реплик
 
-Модель: ведущий и несколько реплик, у каждой своя задержка доставки журнала (в условных тактах).
+Пусть есть ведущий и две реплики, у каждой своя задержка доставки журнала (в условных тактах): у реплики 0 — 3 такта, у реплики 1 — 6. Клиент записывает `x = v1` в момент `t = 0` и `x = v2` в `t = 10`.
 
-```python
-class Cluster:
-    """One primary and several replicas. Every write is appended to the primary log and shipped to each replica after its delay."""
-    def __init__(self, delays, sync=0):
-        self.delays, self.sync, self.log = delays, sync, []       # log: (time, key, value)
-
-    def write(self, t, key, value):
-        self.log.append((t, key, value))
-        arrivals = sorted(t + dl for dl in self.delays)
-        return t if self.sync == 0 else arrivals[self.sync - 1]   # time when the client gets the acknowledgement
-
-    def read(self, i, t, key):
-        """What replica i shows at time t: the last shipped value of the key."""
-        shown = [v for (wt, k, v) in self.log if k == key and wt + self.delays[i] <= t]
-        return shown[-1] if shown else None
-
-    def survivors(self, crash_t):
-        """Failover: the replica that received the most entries before the primary crashed becomes the new primary."""
-        got = [sum(1 for (wt, _, _) in self.log if wt + dl <= crash_t) for dl in self.delays]
-        best = max(range(len(got)), key=lambda i: got[i])
-        return best, got[best]
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant P as Ведущий
+    participant R0 as Реплика 0 (+3)
+    participant R1 as Реплика 1 (+6)
+    C->>P: t=0: x = v1
+    P-->>C: подтверждено (t=0)
+    C->>R0: t=1: читать x
+    R0-->>C: пусто
+    P-)R0: v1 доехала (t=3)
+    P-)R1: v1 доехала (t=6)
+    C->>P: t=10: x = v2
+    P-)R0: v2 доехала (t=13)
+    C->>R0: t=13: читать x
+    R0-->>C: v2
+    C->>R1: t=13: читать x
+    R1-->>C: v1
+    P-)R1: v2 доехала (t=16)
 ```
 
-```python
-# (class Cluster from above)
-c = Cluster(delays=[3, 6])                       # replica 0 lags by 3 ticks, replica 1 by 6
-ack = c.write(0, "x", "v1")
-print("write acknowledged at t =", ack)
-print("read at t=1 (replica 0):", c.read(0, 1, "x"), " <- read-your-writes broken")
-print("read at t=3 (replica 0):", c.read(0, 3, "x"))
-c.write(10, "x", "v2")
-print("t=13: replica 0 ->", c.read(0, 13, "x"), "| replica 1 ->", c.read(1, 13, "x"))
-print("a client that asks replica 0 and then replica 1 sees:", c.read(0, 13, "x"), "then", c.read(1, 13, "x"), " <- time goes backwards")
-```
+| Момент чтения | Реплика 0 | Реплика 1 |
+|---|---|---|
+| `t = 1` | пусто | пусто |
+| `t = 3` | `v1` | пусто |
+| `t = 13` | `v2` | `v1` |
+| `t = 16` | `v2` | `v2` |
 
-```text
-write acknowledged at t = 0
-read at t=1 (replica 0): None  <- read-your-writes broken
-read at t=3 (replica 0): v1
-t=13: replica 0 -> v2 | replica 1 -> v1
-a client that asks replica 0 and then replica 1 sees: v2 then v1  <- time goes backwards
-```
+Запись подтверждена клиенту в момент `t = 0` (ведущий не ждёт реплик), но реплика 0 в `t = 1` ещё пуста и показывает значение только с `t = 3`. Это нарушение **«чтения собственных записей»** (read-your-writes): клиент записал и не видит своей записи. Вторая проблема — **монотонность чтения**: если клиент в `t = 13` сначала спрашивает быструю реплику (`v2`), а затем медленную (`v1`), для него время идёт назад. Обе аномалии — следствие **асинхронной** репликации: данные доезжают с отставанием, **лагом** (replication lag).
 
-Запись подтверждена клиенту в момент `t = 0` (ведущий не ждёт реплик), но реплика с задержкой 3 такта показывает `None` в `t = 1` и значение только в `t = 3`. Это нарушение **«чтения собственных записей»** (read-your-writes): клиент записал и не видит своей записи. Вторая проблема — **монотонность чтения**: если клиент сначала спрашивает быструю реплику (`v2`), а затем медленную (`v1`), для него время идёт назад. Обе аномалии — следствие **асинхронной** репликации: данные доезжают с отставанием, **лагом** (replication lag).
 
 ## Физическая репликация PostgreSQL
 

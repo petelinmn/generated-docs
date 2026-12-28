@@ -7,9 +7,9 @@ doc: basics
 slug: 08-locking-and-isolation
 part: 2
 tags: [locks, two-phase-locking, deadlock, write-skew, ssi, select-for-update, skip-locked, advisory-locks, lock-modes, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Блокировки и изоляция: базовая теория
@@ -20,79 +20,43 @@ updated: 2026-12-15
 
 **Пререквизиты:** [MVCC](../07-mvcc/basics.ru.md), [Транзакции и ACID](../06-transactions-and-acid/basics.ru.md) · **Время:** ~2 ч
 
-Версии строк ([MVCC](../07-mvcc/basics.ru.md)) избавляют читателей от ожидания, но писатели по-прежнему должны договариваться, кто меняет строку. Для этого служат **блокировки** (locks). Модуль строит менеджер блокировок на Python 3.14, затем исследует блокировки PostgreSQL 17.5 и показывает, как защититься от аномалий, которые изоляция снимков пропускает. Вывод скопирован из запуска.
+Версии строк ([MVCC](../07-mvcc/basics.ru.md)) избавляют читателей от ожидания, но писатели по-прежнему должны договариваться, кто меняет строку. Для этого служат **блокировки** (locks). Модуль разбирает, как работает менеджер блокировок, исследует блокировки PostgreSQL 17.5 и показывает, как защититься от аномалий, которые изоляция снимков пропускает.
 
 ## Два режима: разделяемая и исключительная
 
 - **Разделяемая** (shared, S) блокировка нужна для чтения: её могут держать сразу несколько транзакций.
 - **Исключительная** (exclusive, X) нужна для записи: пока она есть, никто другой не получит ни S, ни X.
 
-Совместимы только S с S. Менеджер блокировок в модели:
+| Держится \ запрошено | S | X |
+|---|---|---|
+| S | совместимы | ждать |
+| X | ждать | ждать |
 
-```python
-COMPAT = {("S", "S"): True, ("S", "X"): False, ("X", "S"): False, ("X", "X"): False}
+Менеджер блокировок ведёт для каждого элемента список держателей, а для ждущих — кого они ждут (граф ожиданий).
 
-class LockManager:
-    """Shared (S) and exclusive (X) locks per item; waiting transactions form a wait-for graph."""
-    def __init__(self):
-        self.held = {}       # item -> {tx: mode}
-        self.waits = {}      # tx -> set of transactions it waits for
-
-    def request(self, tx, item, mode):
-        holders = self.held.setdefault(item, {})
-        blockers = {t for t, m in holders.items() if t != tx and not COMPAT[(m, mode)]}
-        if blockers:
-            self.waits[tx] = blockers
-            return False                                     # the caller must wait
-        self.waits.pop(tx, None)
-        holders[tx] = "X" if "X" in (mode, holders.get(tx)) else "S"   # S -> X upgrade when alone
-        return True
-
-    def release_all(self, tx):
-        """Strict 2PL: locks are released only at commit/abort."""
-        for holders in self.held.values():
-            holders.pop(tx, None)
-        self.waits.pop(tx, None)
-
-    def find_deadlock(self):
-        """Return a cycle in the wait-for graph as a list of transactions, or None."""
-        def dfs(node, path):
-            if node in path:
-                return path[path.index(node):]
-            for nxt in sorted(self.waits.get(node, ())):
-                cycle = dfs(nxt, path + [node])
-                if cycle:
-                    return cycle
-            return None
-        for start in sorted(self.waits):
-            cycle = dfs(start, [])
-            if cycle:
-                return cycle
-        return None
+```mermaid
+sequenceDiagram
+    participant T1
+    participant T2
+    participant L as Менеджер блокировок (x)
+    participant T3
+    T1->>L: S(x)
+    L-->>T1: выдана
+    T2->>L: S(x)
+    L-->>T2: выдана (читатели совместимы)
+    T3->>L: X(x)
+    Note over T3,L: ждёт T1 и T2
+    T1->>L: COMMIT, освободить
+    T2->>L: COMMIT, освободить
+    L-->>T3: X(x) выдана
 ```
 
-```python
-# (class LockManager from above)
-lm = LockManager()
-print("T1 S(x):", lm.request("T1", "x", "S"))
-print("T2 S(x):", lm.request("T2", "x", "S"), "  <- readers share")
-print("T3 X(x):", lm.request("T3", "x", "X"), " <- a writer waits for both readers; waits-for:", sorted(lm.waits["T3"]))
-lm.release_all("T1"); lm.release_all("T2")                       # commit of the readers
-print("T3 X(x) again:", lm.request("T3", "x", "X"))
-```
+Два читателя получили S одновременно, писатель X ждёт обоих. Когда читатели зафиксировались и освободили блокировки, писатель получил доступ.
 
-```text
-T1 S(x): True
-T2 S(x): True   <- readers share
-T3 X(x): False  <- a writer waits for both readers; waits-for: ['T1', 'T2']
-T3 X(x) again: True
-```
-
-Два читателя получили S одновременно, писатель X ждёт обоих (`waits-for: ['T1', 'T2']`). Когда читатели зафиксировались и освободили блокировки, писатель получил доступ.
 
 ## Двухфазная блокировка
 
-Правило **двухфазной блокировки** (two-phase locking, 2PL): транзакция сначала только берёт блокировки (фаза роста), затем только отпускает (фаза сжатия); взяв после освобождения новую блокировку, она нарушила бы правило. Строгий вариант (**strict 2PL**), как в модели `release_all`, держит все блокировки до `COMMIT`/`ROLLBACK`: никто не прочитает незафиксированное. 2PL гарантирует сериализуемость, но платит ожиданиями: читатели и писатели блокируют друг друга. Поэтому PostgreSQL для чтения использует снимки ([модуль 07](../07-mvcc/basics.ru.md)), а блокировки оставляет для записи и явных запросов.
+Правило **двухфазной блокировки** (two-phase locking, 2PL): транзакция сначала только берёт блокировки (фаза роста), затем только отпускает (фаза сжатия); взяв после освобождения новую блокировку, она нарушила бы правило. Строгий вариант (**strict 2PL**), как в примере выше, держит все блокировки до `COMMIT`/`ROLLBACK`: никто не прочитает незафиксированное. 2PL гарантирует сериализуемость, но платит ожиданиями: читатели и писатели блокируют друг друга. Поэтому PostgreSQL для чтения использует снимки ([модуль 07](../07-mvcc/basics.ru.md)), а блокировки оставляет для записи и явных запросов.
 
 ## Блокировки строк: `FOR UPDATE`
 

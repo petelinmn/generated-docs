@@ -8,18 +8,18 @@ slug: 13-distributed-transactions
 part: 3
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: distributed transactions
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and database tasks; answers are under spoilers.
 
 ## 1. Voting with a refusal
 
-Add a participant to the 2PC model that does not answer (a timeout) and show that the decision is "abort".
+In 2PC one participant does not answer (a timeout). What decision does the coordinator take and why?
 
 <details><summary>Hint</summary>
 
@@ -29,13 +29,13 @@ No answer counts as a "no" vote.
 
 <details><summary>Solution</summary>
 
-`prepare()` of such a participant raises `TimeoutError`; the coordinator catches the exception and counts a "no" vote — the decision is `ABORTED`, all participants abort.
+After the timeout the coordinator counts a "no" vote: the decision is `ABORT` and all participants abort. This is safe because without unanimity nobody could have committed.
 
 </details>
 
 ## 2. Coordinator recovery
 
-Add a decision log to the coordinator. Show how after a restart it finishes the transaction if the decision was recorded and aborts if not.
+The coordinator has a decision log. What does it do after a restart if the decision is recorded, and what if not?
 
 <details><summary>Hint</summary>
 
@@ -51,7 +51,7 @@ No record → send `ABORTED` to all (presumed abort); a record exists → send t
 
 ## 3. A transfer via a saga
 
-Implement a transfer between accounts in two shards as a saga: debit, credit, compensations. What do others see between the steps?
+Design a transfer between accounts in two shards as a saga: debit, credit, compensations. What do others see between the steps?
 
 <details><summary>Hint</summary>
 

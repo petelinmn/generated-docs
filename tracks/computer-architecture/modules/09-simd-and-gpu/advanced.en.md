@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, simd, vectorization, gpu, data-parallelism]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # SIMD and GPU: advanced
@@ -22,84 +22,47 @@ updated: 2026-12-08
 
 All lanes perform both actions and a mask picks the result.
 
-```python
-values = [3, -1, 4, -5]
-mask = [v < 0 for v in values]                        # all lanes evaluate the condition
-negated = [-v for v in values]                        # all lanes compute the branch
-result = [n if m else v for v, n, m in zip(values, negated, mask)]    # blend
-print(mask, result)
-```
+Negating the negative numbers:
 
-```text
-[False, True, False, True] [3, 1, 4, 5]
-```
+| Step | Lane 0 | Lane 1 | Lane 2 | Lane 3 |
+|---|---|---|---|---|
+| values | 3 | −1 | 4 | −5 |
+| mask "below zero" | no | yes | no | yes |
+| negated values | −3 | 1 | −4 | 5 |
+| selection by the mask | 3 | 1 | 4 | 5 |
 
 ## The GPU model
 
 A kernel program runs for every element; threads are bundled into groups that share an instruction.
 
-```python
-def launch(kernel, size, group):
-    for start in range(0, size, group):              # groups are independent
-        for local in range(group):
-            if start + local < size:
-                kernel(start + local)                 # every thread runs the same code
-
-data = [1, 2, 3, 4, 5]
-out = [0] * len(data)
-
-def square(i):
-    out[i] = data[i] ** 2
-
-launch(square, len(data), group=4)
-print(out)
+```mermaid
+flowchart TD
+    k["kernel: out[i] = data[i] * data[i]"] --> g1["group 1: threads i = 0, 1, 2, 3"]
+    k --> g2["group 2: thread i = 4, the other slots are empty"]
 ```
 
-```text
-[1, 4, 9, 16, 25]
-```
+`data` = 1, 2, 3, 4, 5 gives 1, 4, 9, 16, 25. The groups are independent of each other.
 
 ## Thread divergence
 
 If threads of a group take different branches, the branches run one after another.
 
-```python
-def utilization(flags):
-    useful = work = 0
-    for taken in (True, False):                       # both paths run one after another
-        active = [f == taken for f in flags]
-        if any(active):
-            useful += sum(active)
-            work += len(flags)
-    return useful / work
-
-print(utilization([True] * 32), utilization([True, False] * 16))
-```
-
-```text
-1.0 0.5
-```
+| A group of 32 threads | Passes | Share of useful work |
+|---|---|---|
+| all on one branch | 1 | 100% |
+| threads alternate between two branches | 2 | 50% |
 
 ## When to offload
 
-The model's numbers are illustrative, the conclusion general: for small sizes launch and transfer cost more than computing.
+The conclusion is general: for small sizes launch and transfer cost more than computing.
 
-```python
-def seconds(n, cpu_ns=1.0, gpu_ns=0.01, transfer_ns_per_item=0.5, launch_us=10):
-    cpu = n * cpu_ns * 1e-9
-    gpu = launch_us * 1e-6 + n * (gpu_ns + transfer_ns_per_item) * 1e-9
-    return cpu, gpu
+Illustrative prices: 1 ns per element on the CPU, 0.01 ns on the GPU, 0.5 ns to transfer an element and 10 µs to launch.
 
-for n in (1_000, 100_000, 10_000_000):
-    cpu, gpu = seconds(n)
-    print(n, "gpu" if gpu < cpu else "cpu")
-```
-
-```text
-1000 cpu
-100000 gpu
-10000000 gpu
-```
+| Elements | CPU | GPU | Cheaper |
+|---|---|---|---|
+| 1000 | 1 µs | about 10.5 µs | CPU |
+| 100,000 | 100 µs | about 61 µs | GPU |
+| 10,000,000 | 10 ms | about 5.1 ms | GPU |
 
 ## Best practices
 

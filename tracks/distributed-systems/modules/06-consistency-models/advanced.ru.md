@@ -7,9 +7,9 @@ doc: advanced
 slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Модели согласованности: продвинутая теория
@@ -28,7 +28,7 @@ graph TD
   P --> E["Итоговая согласованность"]
 ```
 
-Стрелка «→» означает «сильнее»: линеаризуемая система удовлетворяет и всем нижестоящим моделям. Проверено выше: H2 и H3 последовательно согласованы, но не линеаризуемы.
+Стрелка «→» означает «сильнее»: линеаризуемая система удовлетворяет и всем нижестоящим моделям. Пример: H2 и H3 последовательно согласованы, но не линеаризуемы.
 
 ## Сессионные гарантии
 

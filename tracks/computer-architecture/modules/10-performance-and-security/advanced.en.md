@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, profiling, benchmarking, spectre, side-channel]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Performance measurement and hardware vulnerabilities: advanced
@@ -35,38 +35,22 @@ print(mean(latencies), median(latencies), quantiles(latencies, n=100)[98])
 
 ## Where to optimize
 
-```python
-profile = {"parse": 0.15, "query": 0.70, "render": 0.15}
+The program's time: parsing 15%, the query 70%, rendering 15%. By Amdahl's law the overall speedup is 1 / (1 − p + p / k), where p is the share of a part and k is how many times it is accelerated:
 
-def overall(part, factor):
-    return round(1 / (1 - profile[part] + profile[part] / factor), 2)
-
-print(overall("parse", 10), overall("query", 2))
-```
-
-```text
-1.16 1.54
-```
+| What is accelerated | Calculation | The program is faster by |
+|---|---|---|
+| parsing 10 times | 1 / (0.85 + 0.015) | 1.16× |
+| the query 2 times | 1 / (0.30 + 0.35) | 1.54× |
 
 ## Hardware counters
 
 On Linux `perf stat` reports cycles, instructions, cache and branch misses. An example of the derived metrics:
 
-```python
-cycles, instructions = 8_000_000, 4_000_000
-branches, branch_misses = 800_000, 80_000
-references, cache_misses = 1_000_000, 200_000
-
-print("IPC", instructions / cycles)
-print("branch miss %", 100 * branch_misses / branches)
-print("cache miss %", 100 * cache_misses / references)
-```
-
-```text
-IPC 0.5
-branch miss % 10.0
-cache miss % 20.0
-```
+| Counters | Metric | Value |
+|---|---|---|
+| 4,000,000 instructions in 8,000,000 cycles | IPC, instructions per cycle | 0.5 |
+| 80,000 mispredictions out of 800,000 branches | branch misprediction rate | 10% |
+| 200,000 misses out of 1,000,000 cache references | miss rate | 20% |
 
 ## Constant time
 

@@ -195,14 +195,15 @@ code/
 | identity | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; примеры на C# и Python, провайдер — Keycloak в контейнере; уровни 1–4 без `code/` | xUnit v3; тесты с живым Keycloak пропускаются без него | `dotnet test` |
 | infrastructure-security | как csharp по структуре, но уровни 1–4 без `code/`: примеры в md проверены запуском в scratchpad и WSL2 (Python, OpenSSL, `unshare`/`capsh`, kubeconform); Docker, кластер, облако и Vault не запускаются — такие места помечены `⚠️ Проверить` | — (проверка запуском в md) | — |
 | sql | уровни 1–4 без `code/`: примеры в md проверены запуском на PostgreSQL 17.5 (psql, в том числе несколько сессий для транзакций), в модуле диалектов — также SQL Server 2025 и SQLite, клиентские примеры — Python (`sqlite3`); MySQL и Oracle не запускаются — такие места помечены `⚠️ Проверить` | — (проверка запуском в md) | — |
-| databases-internals | уровни 1–4 без `code/`: модели на Python 3.14 и эксперименты на PostgreSQL 17.5 (pageinspect, pg_walinspect, pgstattuple, репликация, FDW, подготовленные транзакции) проверены запуском в md; RocksDB, InnoDB, SQL Server, Spanner и др. описаны по документации и помечены `⚠️ Проверить` | — (проверка запуском в md) | — |
-| distributed-systems | уровни 1–4 без `code/`: модели узлов и сети на Python 3.14 в одном процессе, проверены запуском в md; поведение реальных систем описано по статьям и документации и помечено `⚠️ Проверить` | — (проверка запуском в md) | — |
+| databases-internals | уровни 1–4 без `code/`: в модулях 01–14 нет кода на Python — схемы, трассы по шагам и расчёты; SQL-опыты на PostgreSQL 17.5 (pageinspect, pg_walinspect, pgstattuple, репликация, FDW, подготовленные транзакции) и SQLite проверены запуском в md; модуль 15 (проект своего хранилища) — с кодом на Python 3.14; RocksDB, InnoDB, SQL Server, Spanner и др. описаны по документации и помечены `⚠️ Проверить` | — (проверка запуском в md) |
+| distributed-systems | теоретический трек (§1): исходного кода нет — диаграммы, трассы по шагам, таблицы и расчёты, изредка псевдокод; уровни 1–4 без `code/`; поведение реальных систем описано по статьям и документации и помечено `⚠️ Проверить` | — (запускать нечего; расчёты в таблицах сверяются вручную) | — |
 | microservices | чисто теоретический трек (§1): исходного кода нет — диаграммы, таблицы и трассы по шагам; уровни 1–4 без `code/`; поведение реальных платформ (Kubernetes, Istio, облачные шлюзы) описано по документации и помечено `⚠️ Проверить` | — (запускать нечего; расчёты в таблицах сверяются вручную) | — |
 | cloud | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; пакеты `Azure.*`, эмулятор Azurite; уровни 1–4 без `code/` | xUnit v3; тесты с эмулятором пропускаются, если он не запущен | `dotnet test` |
 | golang | модуль `go.mod` в `code/`, `examples/exNN_name/main.go`, `solutions/`; тесты `*_test.go` рядом с проверяемым пакетом; уровни 1–4 без `code/` | стандартный `testing` | `go test ./...` |
 | rust | пакет Cargo в `code/`: `examples/exNN_name.rs`, решения в `src/` (библиотека), `tests/*.rs`; уровни 1–4 без `code/` | встроенные `#[test]` | `cargo test` |
 | software-design | без `code/` (`default_level` 4): примеры в md на C# и Python проверяются запуском во временных проектах (.NET 11, Python 3.12+); `code/` появляется только при уровнях 5–6 | xUnit v3 (C#) и pytest (Python) для уровня 6 | `dotnet test` / `uv run pytest` |
-| algorithms, computer-architecture, operating-systems, networks, theory-of-computation, compilers | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
+| algorithms | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
+| computer-architecture, operating-systems, networks, theory-of-computation, compilers | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/`; в теории нет игрушечных симуляций — вместо них схемы и таблицы; алгоритмы, поведение настоящих систем, квизы и упражнения остаются с кодом | pytest | `uv run pytest` |
 | cryptography | как python: `pyproject.toml` (библиотека `cryptography`), `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
 | application-security | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; примеры в md на C# и Python; уровни 1–4 без `code/` | xUnit v3 (`xunit.v3`) | `dotnet test` |
 | git | уровни 1–4 без `code/`: примеры — команды в md, проверенные во временном репозитории; с уровня 5 — `examples/NN-name.sh`, `solutions/`, `tests/*.bats` | bats | `bats tests` |
@@ -307,7 +308,7 @@ part: 2                   # часть дорожной карты: 1 | 2 | 3
 tags: [asyncio, event-loop, coroutine]
 versions: "Python 3.13"
 status: draft             # draft | verified
-updated: 2026-11-20
+updated: 2026-12-28
 ---
 ```
 

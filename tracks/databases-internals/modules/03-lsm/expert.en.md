@@ -7,9 +7,9 @@ doc: expert
 slug: 03-lsm
 part: 1
 tags: [lsm-tree, memtable, sstable, compaction, bloom-filter, tombstone, write-amplification, read-amplification, rocksdb]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # LSM trees: expert
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 ## Under the hood
 
-> ⚠️ Verify: this section describes real engines (RocksDB, LevelDB, Cassandra) from their documentation; they were not run in this environment, only the Python models were verified.
+> ⚠️ Verify: this section describes real engines (RocksDB, LevelDB, Cassandra) from their documentation; the figures on compaction policies and filters come from calculations on a simplified model and were not measured in these engines.
 
 **The memtable.** In LevelDB and RocksDB the memtable is a skip list that allows reads during writes. A full memtable becomes immutable and is flushed by a background thread while writing continues into a new one.
 
@@ -40,15 +40,15 @@ updated: 2026-12-15
 
 ## Reference
 
-| Concept | What it is | Verified |
+| Concept | What it is | Where covered |
 |---|---|---|
-| memtable | a sorted in-memory structure | model |
-| SSTable | an immutable sorted file | model |
-| tombstone | a deletion marker record | model |
+| memtable | a sorted in-memory structure | calculation |
+| SSTable | an immutable sorted file | calculation |
+| tombstone | a deletion marker record | calculation |
 | Bloom filter, 10 bits/key | false positives 0.8% | measured |
 | Bloom filter, 16 bits/key | false positives 0.04% | measured |
-| Size-tiered | 3.6–4.7 rewrites per key, 4–10 sets | model |
-| Leveling | 8.5–12.3 rewrites, 2 sets | model |
+| Size-tiered | 3.6–4.7 rewrites per key, 4–10 sets | calculation |
+| Leveling | 8.5–12.3 rewrites, 2 sets | calculation |
 | Write stall | writes stop when compaction lags | documentation |
 | Leveled in RocksDB | level 0 overlaps, below does not, ×10 per level | documentation |
 
@@ -56,7 +56,7 @@ updated: 2026-12-15
 
 ### Gotcha 1. A deleted key still lies on disk
 
-After `delete` the old value stayed in the first table until a merge removed it (verified on the model).
+After `delete` the old value stayed in the first table until a merge removed it.
 
 ### Gotcha 2. A Bloom filter does not help ranges
 
@@ -64,11 +64,11 @@ It answers only about an exact key; a range needs a merge of all intersecting ta
 
 ### Gotcha 3. Without filters, reading a missing key is expensive
 
-Twenty tables — 20,000 searches per thousand lookups against 180 with filters (verified).
+Twenty tables — 20,000 searches per thousand lookups against 180 with filters.
 
 ### Gotcha 4. Leveling rewrites data more often
 
-8.5–12.3 times against 3.6–4.7 for size-tiered (on the model): the price for fewer files.
+8.5–12.3 times against 3.6–4.7 for size-tiered (in the worked example): the price for fewer files.
 
 ### Gotcha 5. A tombstone cannot be dropped early
 
@@ -105,11 +105,11 @@ An immutable file with sorted keys; created by flushing a memtable or by merging
 
 </details>
 
-**3. (Trick) (Trick) Does `delete` free space at once?**
+**3. (Trick) Does `delete` free space at once?**
 
 <details><summary>Answer</summary>
 
-No: a tombstone is written, and the value and the tombstone disappear on merging (verified: 4 of 6 records left).
+No: a tombstone is written, and the value and the tombstone disappear on merging (4 of 6 records left).
 
 </details>
 
@@ -125,11 +125,11 @@ The memtable, then SSTables from newest to oldest; the first version found (or t
 
 <details><summary>Answer</summary>
 
-Answers "definitely not" or "maybe"; no false negatives (verified), false positives at about 0.8% with 10 bits/key.
+Answers "definitely not" or "maybe"; no false negatives, false positives at about 0.8% with 10 bits/key.
 
 </details>
 
-**6. (Trick) (Trick) Does a Bloom filter help a range query?**
+**6. (Trick) Does a Bloom filter help a range query?**
 
 <details><summary>Answer</summary>
 
@@ -149,11 +149,11 @@ Size-tiered merges tables of similar size: less writing, more files; leveling ke
 
 <details><summary>Answer</summary>
 
-The ratio of the volume written to disk to the volume written by the application (3.6–12.3 in the model).
+The ratio of the volume written to disk to the volume written by the application (3.6–12.3 in the worked calculation).
 
 </details>
 
-**9. (Trick) (Trick) Why can't a tombstone be removed on any merge?**
+**9. (Trick) Why can't a tombstone be removed on any merge?**
 
 <details><summary>Answer</summary>
 

@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, process, thread, context-switch, coroutine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Процессы и потоки: базовая теория
@@ -90,25 +90,19 @@ print(child.stdout.strip(), value)
 
 ## Состояния
 
-```python
-TRANSITIONS = {
-    ("new", "admit"): "ready", ("ready", "dispatch"): "running", ("running", "preempt"): "ready",
-    ("running", "wait"): "blocked", ("blocked", "wakeup"): "ready", ("running", "exit"): "terminated",
-}
-
-def run(events):
-    state, path = "new", ["new"]
-    for e in events:
-        state = TRANSITIONS[state, e]
-        path.append(state)
-    return " -> ".join(path)
-
-print(run(["admit", "dispatch", "wait", "wakeup", "dispatch", "exit"]))
+```mermaid
+stateDiagram-v2
+    [*] --> new
+    new --> ready: admit
+    ready --> running: dispatch
+    running --> ready: preempt
+    running --> blocked: wait
+    blocked --> ready: wakeup
+    running --> terminated: exit
+    terminated --> [*]
 ```
 
-```text
-new -> ready -> running -> blocked -> ready -> running -> terminated
-```
+Типичный путь процесса, один раз ждавшего ввода-вывода: `new → ready → running → blocked → ready → running → terminated`. Из `blocked` нельзя попасть сразу в `running`: после пробуждения процесс снова встаёт в очередь готовых.
 
 ## Ошибки новичка
 

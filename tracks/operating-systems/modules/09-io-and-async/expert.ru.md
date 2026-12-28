@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, non-blocking-io, epoll, io-uring, iocp, event-loop]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Ввод-вывод и асинхронность: экспертная теория
@@ -24,26 +24,12 @@ updated: 2026-12-08
 
 **io_uring:** два кольцевых буфера, общих с ядром — очередь заявок и очередь результатов; пачку операций можно отдать одним вызовом.
 
-```python
-from collections import deque
-
-submission, completion = deque(), deque()
-
-def submit(*requests):
-    submission.extend(requests)
-
-def kernel_process():                       # one entry into the kernel handles a whole batch
-    while submission:
-        op, value = submission.popleft()
-        completion.append((op, value * 2))
-
-submit(("read", 1), ("read", 2), ("write", 3))
-kernel_process()
-print(list(completion))
-```
-
-```text
-[('read', 2), ('read', 4), ('write', 6)]
+```mermaid
+flowchart LR
+    P["программа"] -->|"заявки: read, read, write"| SQ["очередь заявок (SQ)"]
+    SQ -->|один вход в ядро на пачку| K["ядро выполняет"]
+    K --> CQ["очередь результатов (CQ)"]
+    CQ -->|забрать результаты| P
 ```
 
 **IOCP** в Windows — модель завершения: программа запускает операцию и получает уведомление из порта завершения. Её использует и цикл событий asyncio по умолчанию в Windows (Proactor).
@@ -116,26 +102,12 @@ b'HELLOWO' b'RLD'
 
 ### Edge-triggered требует дочитывать
 
-```python
-def notifications(arrivals, reads_per_event, mode):
-    buffered, events = 0, 0
-    for amount in arrivals:
-        buffered += amount
-        if mode == "edge":
-            events += 1                                   # only when new data arrives
-            buffered -= min(buffered, reads_per_event)
-        else:
-            while buffered:                               # as long as data remains
-                events += 1
-                buffered -= min(buffered, reads_per_event)
-    return events, buffered
+Пришло 10 байт, за одно уведомление программа читает 4:
 
-print(notifications([10], 4, "level"), notifications([10], 4, "edge"))
-```
-
-```text
-(3, 0) (1, 6)
-```
+| Режим | Уведомлений | Прочитано | Осталось в буфере |
+|---|---|---|---|
+| по уровню (level-triggered) | 3: пока данные есть | 10 | 0 |
+| по фронту (edge-triggered) | 1: только при поступлении новых данных | 4 | 6 |
 
 В режиме фронта остаток в буфере не вызовет нового уведомления: читать нужно до `EAGAIN`.
 

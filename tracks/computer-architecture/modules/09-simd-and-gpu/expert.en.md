@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, simd, vectorization, gpu, data-parallelism]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # SIMD and GPU: expert
@@ -24,20 +24,17 @@ updated: 2026-12-08
 
 A **tree reduction** turns `n` sequential additions into `log n` parallel steps.
 
-```python
-def parallel_sum(values):
-    steps = 0
-    while len(values) > 1:
-        values = [sum(values[i:i + 2]) for i in range(0, len(values), 2)]    # independent pairs
-        steps += 1
-    return values[0], steps
-
-print(parallel_sum(list(range(1024))))
+```mermaid
+flowchart BT
+    a1["a1"] --> s1["a1 + a2"]
+    a2["a2"] --> s1
+    a3["a3"] --> s2["a3 + a4"]
+    a4["a4"] --> s2
+    s1 --> t["total"]
+    s2 --> t
 ```
 
-```text
-(523776, 10)
-```
+The additions of one tier are independent. 1024 numbers need 10 tiers instead of 1023 sequential additions.
 
 ## Reference
 
@@ -60,24 +57,12 @@ print(parallel_sum(list(range(1024))))
 
 ### A chained dependency
 
-```python
-def add_prefix(a, width):
-    a = a[:]
-    for i in range(0, len(a) - 1, width):
-        chunk = a[i:i + width]                         # all lanes read before anyone writes
-        for j, v in enumerate(chunk):
-            if i + j + 1 < len(a):
-                a[i + j + 1] += v
-    return a
+The loop `a[i + 1] += a[i]` over the array 1, 1, 1, 1, 1:
 
-print(add_prefix([1, 1, 1, 1, 1], 1))
-print(add_prefix([1, 1, 1, 1, 1], 4))
-```
-
-```text
-[1, 2, 3, 4, 5]
-[1, 2, 2, 2, 2]
-```
+| Execution | What each addition reads | Result |
+|---|---|---|
+| one element at a time | the neighbour's already updated value | 1, 2, 3, 4, 5 |
+| 4 lanes at once | the old values, read before any write | 1, 2, 2, 2, 2 |
 
 Vector execution reads old values and gives a different answer — so a compiler will not vectorize such a loop.
 

@@ -7,9 +7,9 @@ doc: advanced
 slug: 14-other-index-structures
 part: 3
 tags: [hash-index, gin, gist, brin, bitmap-index, inverted-index, full-text-search, r-tree, trigram, exclusion-constraint, bloom-filter]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Other index structures: advanced
@@ -95,48 +95,25 @@ Without an index — `Seq Scan`; with `gin_trgm_ops` — `Bitmap Index Scan on w
 
 ## GiST: a tree for "generalized" queries
 
-**GiST** (Generalized Search Tree) is a framework of a balanced tree in which the data type itself defines how to merge values into a node's "bounding region" and how to test for intersection. This is how ranges, geometry and nearest neighbors are indexed. The classic example is the **R-tree**: nodes store the bounding rectangles of child nodes, and a query enters only the subtrees whose rectangle intersects the query. A simplified model is a uniform grid:
+**GiST** (Generalized Search Tree) is a framework of a balanced tree in which the data type itself defines how to merge values into a node's "bounding region" and how to test for intersection. This is how ranges, geometry and nearest neighbors are indexed. The classic example is the **R-tree**: nodes store the bounding rectangles of child nodes, and a query enters only the subtrees whose rectangle intersects the query.
 
-```python
-import random
-random.seed(2)
-points = [(random.uniform(0, 1000), random.uniform(0, 1000)) for _ in range(100_000)]
-
-class Grid:
-    """A uniform grid: a very simple spatial index. A query visits only the cells that overlap the rectangle."""
-    def __init__(self, points, cell=50):
-        self.cell, self.cells = cell, {}
-        for p in points:
-            self.cells.setdefault((int(p[0] // cell), int(p[1] // cell)), []).append(p)
-
-    def query(self, x1, y1, x2, y2):
-        c, found, visited = self.cell, [], 0
-        for cx in range(int(x1 // c), int(x2 // c) + 1):
-            for cy in range(int(y1 // c), int(y2 // c) + 1):
-                for p in self.cells.get((cx, cy), []):
-                    visited += 1
-                    if x1 <= p[0] <= x2 and y1 <= p[1] <= y2:
-                        found.append(p)
-        return found, visited
+```mermaid
+flowchart TD
+    Root["root: rectangle of the whole area"] --> A["subtree A: lower left rectangle"]
+    Root --> B["subtree B: upper right rectangle"]
+    Q["query: square (100,100)-(150,150)"] -.->|overlaps only A| A
+    A --> P["check the points of A's leaves"]
+    B -.->|no overlap: skip| X["not read"]
 ```
 
-```python
-# (points, Grid from above)
-grid = Grid(points)
-found, visited = grid.query(100, 100, 150, 150)
-scan = [p for p in points if 100 <= p[0] <= 150 and 100 <= p[1] <= 150]
-print("grid : points returned =", len(found), " points examined =", visited)
-print("scan : points returned =", len(scan), " points examined =", len(points))
-print("same answer:", sorted(found) == sorted(scan))
-```
+The same principle on the simplest spatial index, a uniform grid with a 50 by 50 cell for 100,000 points on a 1000 by 1000 square:
 
-```text
-grid : points returned = 272  points examined = 981
-scan : points returned = 272  points examined = 100000
-same answer: True
-```
+| Way | Points examined | Found |
+|---|---|---|
+| full scan | 100,000 | 272 |
+| grid: the 4 cells overlapping the square | 981 | 272 |
 
-A 50×50 area query examined 981 of 100,000 points and returned the same 272 as a full scan. An R-tree does the same with adaptive, nested rectangles, so it does not suffer from uneven data. In PostgreSQL:
+A query over a 50×50 area examined under 1% of the points and returned the same as a full scan. An R-tree does the same with adaptive nested rectangles, so it does not suffer from uneven data. In PostgreSQL:
 
 ```sql
 CREATE TABLE places (id int, p point);

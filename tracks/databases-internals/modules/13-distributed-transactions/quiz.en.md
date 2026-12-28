@@ -8,7 +8,7 @@ slug: 13-distributed-transactions
 part: 3
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Quiz: distributed transactions
@@ -115,7 +115,7 @@ updated: 2026-12-15
 
 </details>
 
-## 8. 🟡 What delay does commit wait have in the TrueTime model?
+## 8. 🟡 What delay does commit wait have in the TrueTime example?
 
 - A) none
 - B) ≈ ε/2

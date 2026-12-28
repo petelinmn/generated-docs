@@ -7,9 +7,9 @@ doc: expert
 slug: 04-wal-and-recovery
 part: 1
 tags: [wal, write-ahead-log, crash-recovery, checkpoint, aries, fsync, full-page-writes, group-commit, lsn, steal-no-force]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # WAL and recovery: expert
@@ -36,7 +36,7 @@ updated: 2026-12-15
 
 ## Reference
 
-| Parameter | Default (verified) | Purpose |
+| Parameter | Default | Purpose |
 |---|---|---|
 | `wal_level` | `replica` | how much information the log holds |
 | `fsync` | `on` | flush the log to disk |
@@ -51,15 +51,15 @@ updated: 2026-12-15
 
 ### Gotcha 1. `COMMIT` returned — is the data on disk?
 
-Only in the log and only if `fsync` and `synchronous_commit` are on; data pages may be written later (verified: row 3 after the checkpoint was restored from the log).
+Only in the log and only if `fsync` and `synchronous_commit` are on; data pages may be written later (row 3 after the checkpoint was restored from the log).
 
 ### Gotcha 2. The first change after a checkpoint is expensive
 
-600 bytes against 112 for the second (verified): frequent checkpoints inflate the log.
+600 bytes against 112 for the second: frequent checkpoints inflate the log.
 
 ### Gotcha 3. Uncommitted rows vanish without a rollback
 
-In PostgreSQL their versions remain but are invisible; recovery only replays the log (verified: `never committed` vanished).
+In PostgreSQL their versions remain but are invisible; recovery only replays the log (`never committed` vanished).
 
 ### Gotcha 4. Without `fsync` — fast and dangerous
 
@@ -104,11 +104,11 @@ The no-force policy: it is enough to flush the log (a sequential write), pages a
 
 <details><summary>Answer</summary>
 
-Steal — a dirty page may go to disk before `COMMIT`; then after a crash the changes of unfinished transactions must be rolled back (verified on the model: `C` returned to 0).
+Steal — a dirty page may go to disk before `COMMIT`; then after a crash the changes of unfinished transactions must be rolled back (in the walkthrough of the basics `C` returns to 0).
 
 </details>
 
-**4. (Trick) (Trick) Does recovery survive a crash during recovery?**
+**4. (Trick) Does recovery survive a crash during recovery?**
 
 <details><summary>Answer</summary>
 
@@ -132,7 +132,7 @@ An image of the whole page in the log on the first change after a checkpoint: pr
 
 </details>
 
-**7. (Trick) (Trick) Why is undo not needed in PostgreSQL recovery?**
+**7. (Trick) Why is undo not needed in PostgreSQL recovery?**
 
 <details><summary>Answer</summary>
 
@@ -156,7 +156,7 @@ Parallel transactions share one log `fsync`: measured 1,128 against 26,230 commi
 
 </details>
 
-**10. (Trick) (Trick) What does `invalid record length ... got 0` in the log after a crash mean?**
+**10. (Trick) What does `invalid record length ... got 0` in the log after a crash mean?**
 
 <details><summary>Answer</summary>
 

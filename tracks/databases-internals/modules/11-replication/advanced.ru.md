@@ -7,9 +7,9 @@ doc: advanced
 slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Репликация: продвинутая теория
@@ -20,29 +20,29 @@ updated: 2026-12-15
 
 ## Потеря данных при отказе: асинхронная против синхронной
 
-Модель с двумя репликами (задержки 2 и 5 тактов), запись на каждом такте, ведущий умирает в момент `t = 9`. Новым ведущим становится реплика, получившая больше записей. Сколько **подтверждённых клиенту** записей потеряно?
+Две реплики с задержками 2 и 5 тактов, запись на каждом такте с `t = 0` по `t = 9`, ведущий умирает в момент `t = 9`. Новым ведущим становится реплика, получившая больше записей, — здесь быстрая. Сколько **подтверждённых клиенту** записей потеряно?
 
-```python
-# (class Cluster from above)
-for sync in (0, 1):
-    c = Cluster(delays=[2, 5], sync=sync)
-    acked = [(t, c.write(t, "x", t)) for t in range(0, 10)]               # a write every tick
-    crash = 9                                                              # the primary dies at t = 9
-    new_primary, have = c.survivors(crash)
-    confirmed = [t for t, ack in acked if ack <= crash]                    # writes the clients were told are safe
-    lost = [t for t in confirmed if sum(1 for (wt, _, _) in c.log if wt == t and wt + c.delays[new_primary] <= crash) == 0]
-    print(f"sync={sync}: acknowledged before the crash: {len(confirmed)}, the new primary has {have} entries, acknowledged writes lost: {len(lost)}",
-          "| latency of a write:", acked[0][1] - acked[0][0])
+| Режим | Когда подтверждается запись | Подтверждено до отказа | Есть у нового ведущего | Потеряно подтверждённых | Задержка записи |
+|---|---|---|---|---|---|
+| асинхронный | сразу, в `t` | 10 (`t` = 0…9) | 8 (`t` = 0…7) | **2** (`t` = 8, 9) | 0 |
+| синхронный, одна реплика | после получения быстрой репликой, в `t + 2` | 8 (`t` = 0…7) | 8 | 0 | 2 такта |
+
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant P as Ведущий
+    participant R as Быстрая реплика (+2)
+    C->>P: t=8: запись
+    P-->>C: асинхронно: «готово» сразу
+    Note over P: t=9: ведущий умирает
+    P--xR: запись не доехала (нужно t=10)
+    Note over R: становится ведущим без этой записи
 ```
 
-```text
-sync=0: acknowledged before the crash: 10, the new primary has 8 entries, acknowledged writes lost: 2 | latency of a write: 0
-sync=1: acknowledged before the crash: 8, the new primary has 8 entries, acknowledged writes lost: 0 | latency of a write: 2
-```
-
-При асинхронной репликации (`sync=0`) подтверждение приходит сразу (задержка записи 0), клиентам подтверждены 10 записей, а у нового ведущего только 8: **две подтверждённые записи потеряны**. При синхронной (`sync=1`, подтверждение после получения одной репликой) запись подтверждается на 2 такта позже, зато подтверждённых 8 и потерянных нет. Компромисс «скорость против сохранности» — основа выбора режима. Промежуточный вариант — **кворум**: ждать подтверждения от нескольких реплик из нескольких (в PostgreSQL — `ANY 1 (replica1, replica2)` или `FIRST 2 (...)` в `synchronous_standby_names`).
+При асинхронной репликации клиентам подтверждены 10 записей, а у нового ведущего только 8: две подтверждённые записи потеряны. При синхронной запись подтверждается на 2 такта позже, зато подтверждённых потерь нет: записи `t` = 8 и 9 клиент не получил как выполненные. Компромисс «скорость против сохранности» — основа выбора режима. Промежуточный вариант — **кворум**: ждать подтверждения от нескольких реплик из нескольких (в PostgreSQL — `ANY 1 (replica1, replica2)` или `FIRST 2 (...)` в `synchronous_standby_names`).
 
 > ⚠️ Проверить: синтаксис `ANY`/`FIRST` в `synchronous_standby_names` приведён по документации PostgreSQL 17 («Synchronous Replication»); в среде проверена одна синхронная реплика.
+
 
 ## Логическая репликация
 

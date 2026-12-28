@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, scheduling, round-robin, mlfq, priority-inversion]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # CPU scheduling: advanced
@@ -98,21 +98,15 @@ print(fair({"a": 2, "b": 1, "c": 1}, 400))
 
 ## Lottery scheduling
 
-```python
-import random
+Process `a` has 75 tickets and `b` has 25. On every tick a ticket is drawn at random and its owner gets the processor:
 
-rng = random.Random(0)
-tickets = {"a": 75, "b": 25}
-wins = {"a": 0, "b": 0}
-for _ in range(10_000):
-    winner = rng.choices(list(tickets), weights=tickets.values())[0]
-    wins[winner] += 1
-print(abs(wins["a"] / 10_000 - 0.75) < 0.02)
+```mermaid
+flowchart LR
+    R["a random ticket of 100"] -->|"1–75"| A["a runs"]
+    R -->|"76–100"| B["b runs"]
 ```
 
-```text
-True
-```
+Over a few ticks the shares deviate from the set ones, over many they converge to them: with 10,000 draws the share of `a` differs from 75% by less than 2 percentage points.
 
 ## Best practices
 

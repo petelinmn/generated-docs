@@ -8,14 +8,14 @@ slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Упражнения: модели согласованности
 
 🌐 **Русский** · [English](exercises.en.md)
 
-Решения в виде кода — под спойлерами; запускайте их сами.
+Задачи на проектирование и разбор; ответы — под спойлерами.
 
 ## 1. Новая история
 
@@ -35,7 +35,7 @@ updated: 2026-12-15
 
 ## 2. Read-your-writes
 
-Реализуйте клиента, который запоминает версию своей последней записи и читает только с реплик, у которых версия не меньше.
+Спроектируйте клиента, который запоминает версию своей последней записи и читает только с реплик, у которых версия не меньше.
 
 <details><summary>Подсказка</summary>
 
@@ -45,7 +45,7 @@ updated: 2026-12-15
 
 <details><summary>Решение</summary>
 
-`read(): ищем реплику с version >= my_version; иначе ждём или читаем с ведущего`. Это даёт RYW без полной линеаризуемости.
+При чтении искать реплику с версией не меньше своей; если такой нет — ждать или читать с ведущего. Это даёт RYW без полной линеаризуемости.
 
 </details>
 

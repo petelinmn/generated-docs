@@ -9,7 +9,7 @@ part: 2
 tags: [networking, load-balancing, reverse-proxy, cdn, anycast, consistent-hashing, health-checks, l4-l7, caching]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Балансировка, прокси и CDN: продвинутая теория
@@ -68,18 +68,15 @@ adding a 4th server moves 25% of keys with a ring, 75% with hash mod N
 
 Кроме проверок активных (балансировщик сам опрашивает), бывают **пассивные**: сервер временно исключают после нескольких ошибок в реальных запросах. Перед выключением сервера для обновления его **сливают** (connection draining): новых запросов не отправляют, а текущим дают завершиться:
 
-```python
-# a connection-draining model: stop sending NEW requests, let the running ones finish
-active, pool = {"a": 3, "b": 2}, {"a", "b"}
-pool.discard("a")                                # a is being drained
-print("new requests go to:", sorted(pool), "| a still serves", active["a"], "requests")
-active["a"] = 0
-print("a can be stopped:", active["a"] == 0)
-```
-
-```text
-new requests go to: ['b'] | a still serves 3 requests
-a can be stopped: True
+```mermaid
+sequenceDiagram
+    participant L as Балансировщик
+    participant A as Сервер a (3 запроса в работе)
+    participant B as Сервер b
+    Note over L,A: a выведен из пула (draining)
+    L->>B: все новые запросы
+    A-->>L: ответы на 3 начатых запроса
+    Note over A: запросов не осталось: можно останавливать
 ```
 
 Слив нужен и при масштабировании вниз; без него пользователи видят обрывы. Для долгих соединений (WebSocket) задают предельное время слива.
@@ -155,28 +152,14 @@ hit ratio 50%
 - **DNS-направление:** авторитетный DNS отвечает разными адресами в зависимости от места клиента или запроса ([DNS](../04-dns/overview.ru.md)); точность ограничена тем, что DNS видит адрес резолвера, а не клиента.
 - **Anycast:** один и тот же IP-адрес анонсируется из многих мест, и маршрутизация ([IP и маршрутизация](../02-ip-and-routing/overview.ru.md)) направляет клиента по кратчайшему пути. Если узел перестаёт анонсировать адрес, трафик переходит к следующему:
 
-```python
-# one IP address announced from several sites; routers pick the shortest path (here: fewest hops)
-hops_from = {
-    "Yerevan": {"Frankfurt": 4, "Singapore": 9, "Virginia": 8},
-    "Tokyo": {"Frankfurt": 9, "Singapore": 5, "Virginia": 10},
-    "Boston": {"Frankfurt": 7, "Singapore": 12, "Virginia": 3},
-}
-for client, sites in hops_from.items():
-    print(client, "->", min(sites, key=sites.get))
+Расстояние — число переходов до узлов с одним и тем же адресом:
 
-# if a site stops announcing the address, traffic shifts to the next closest one
-down = dict(hops_from["Yerevan"])
-del down["Frankfurt"]
-print("Yerevan, Frankfurt down ->", min(down, key=down.get))
-```
-
-```text
-Yerevan -> Frankfurt
-Tokyo -> Singapore
-Boston -> Virginia
-Yerevan, Frankfurt down -> Virginia
-```
+| Клиент | Франкфурт | Сингапур | Вирджиния | Куда попадает |
+|---|---|---|---|---|
+| Ереван | 4 | 9 | 8 | Франкфурт |
+| Токио | 9 | 5 | 10 | Сингапур |
+| Бостон | 7 | 12 | 3 | Вирджиния |
+| Ереван, Франкфурт отключён | — | 9 | 8 | Вирджиния |
 
 Anycast удобен для DNS и CDN, а с TCP требует осторожности: при смене маршрута посреди соединения пакеты могут попасть на другой узел, поэтому долгие соединения иногда привязывают другими средствами.
 

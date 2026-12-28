@@ -7,9 +7,9 @@ doc: expert
 slug: 13-distributed-transactions
 part: 3
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed transactions: expert
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**2PC failure analysis.** A participant fails before voting: the coordinator did not get a "yes" and aborts. A participant fails after "yes": on restart it knows from its log that it is prepared and asks the coordinator for the decision (verified: PostgreSQL's prepared transactions survive a crash restart). The coordinator fails before writing the decision: participants in `PREPARED` block; after recovery the coordinator reads its log: no decision record — abort, a record — resend. A coordinator failure **together with** a participant that knew the decision leaves the others without an answer (verified on the model: all in `PREPARED`).
+**2PC failure analysis.** A participant fails before voting: the coordinator did not get a "yes" and aborts. A participant fails after "yes": on restart it knows from its log that it is prepared and asks the coordinator for the decision (PostgreSQL's prepared transactions survive a crash restart). The coordinator fails before writing the decision: participants in `PREPARED` block; after recovery the coordinator reads its log: no decision record — abort, a record — resend. A coordinator failure **together with** a participant that knew the decision leaves the others without an answer (all stay in `PREPARED`).
 
 **Optimizations.** "Presumed abort": the absence of a transaction record in the coordinator's log means abort, so aborts are cheaper. "Presumed commit" makes commits cheaper. A participant that only read can leave the protocol at the prepare phase. ⚠️ From literature.
 
@@ -32,9 +32,9 @@ updated: 2026-12-15
 
 **XA.** The X/Open XA standard defines an interface between a transaction manager and resource managers (databases, queues) for 2PC; Java: JTA. PostgreSQL supports it through `PREPARE TRANSACTION`. ⚠️ From documentation.
 
-**Prepared transactions in PostgreSQL.** The parameter `max_prepared_transactions` is 0 by default (verified). A prepared transaction keeps holding locks (verified: the waiting `UPDATE`) and, like any long transaction, hinders cleanup of row versions ([module 07](../07-mvcc/expert.en.md)); lost ones must be found in `pg_prepared_xacts` and finished manually. ⚠️ The cleanup part is from documentation.
+**Prepared transactions in PostgreSQL.** The parameter `max_prepared_transactions` is 0 by default. A prepared transaction keeps holding locks (the waiting `UPDATE`) and, like any long transaction, hinders cleanup of row versions ([module 07](../07-mvcc/expert.en.md)); lost ones must be found in `pg_prepared_xacts` and finished manually. ⚠️ The cleanup part is from documentation.
 
-> ⚠️ Verify: 2PC optimizations, Paxos Commit, the internals of Spanner/Percolator/CockroachDB, XA and the effect on cleanup are described from literature and documentation (Corbett et al., 2012; Thomson et al., 2012; Gray and Lamport, 2006); the 2PC, saga, outbox, commit wait and Calvin models, as well as `PREPARE TRANSACTION` with locks and a crash restart in PostgreSQL, were verified by running.
+> ⚠️ Verify: 2PC optimizations, Paxos Commit, the internals of Spanner/Percolator/CockroachDB, XA and the effect on cleanup are described from literature and documentation (Corbett et al., 2012; Thomson et al., 2012; Gray and Lamport, 2006); `PREPARE TRANSACTION` with locks and a crash restart in PostgreSQL, were verified by running.
 
 ## Reference
 
@@ -50,11 +50,11 @@ updated: 2026-12-15
 | `COMMIT PREPARED 'gid'` | commit the prepared one |
 | `ROLLBACK PREPARED 'gid'` | abort the prepared one |
 | `pg_prepared_xacts` | the list of prepared transactions |
-| `max_prepared_transactions` | the limit; 0 by default (verified) |
+| `max_prepared_transactions` | the limit; 0 by default |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
-| `ε` in the TrueTime model | 7 ms |
+| `ε` in the TrueTime example | 7 ms |
 | commit wait | ≈ 2ε (acknowledged at 1015 instead of 1000) |
 | Calvin: three replicas | the same state `{'a': 30, 'b': 20, 'c': 100}` |
 | outbox | `deliver()` called 2 times, the consumer kept 1 event |
@@ -67,7 +67,7 @@ A third session waited until the shards took the decision (verified, twice).
 
 ### Gotcha 2. Prepared transactions survive a restart
 
-After `pg_ctl stop -m immediate` both stayed, and so did the lock (verified); they must be finished explicitly.
+After `pg_ctl stop -m immediate` both stayed, and so did the lock; they must be finished explicitly.
 
 ### Gotcha 3. 2PC is off by default
 
@@ -79,11 +79,11 @@ Between steps the intermediate state is visible to others; compensations must be
 
 ### Gotcha 5. "Exactly once" does not exist without idempotency
 
-"At least once" delivery called `deliver()` twice and the consumer filtered the duplicate by key (verified).
+"At least once" delivery sends the event twice if a crash happens before it is marked; the consumer drops the duplicate by key.
 
 ### Gotcha 6. Clocks drift
 
-Without waiting T2 got a timestamp smaller than T1's (1001 < 1014) although it started later (verified).
+Without waiting T2 got a timestamp smaller than T1's (1001 < 1014) although it started later.
 
 ## Code review checklist
 
@@ -112,7 +112,7 @@ Voting ("can you commit?", a promise on disk), then a decision (commit on unanim
 
 </details>
 
-**3. (Trick) (Trick) Why is 2PC called blocking?**
+**3. (Trick) Why is 2PC called blocking?**
 
 <details><summary>Answer</summary>
 
@@ -128,11 +128,11 @@ Writes the transaction to disk, detaches it from the session and holds locks unt
 
 </details>
 
-**5. (Trick) (Trick) What happens to a prepared transaction on a crash restart?**
+**5. (Trick) What happens to a prepared transaction on a crash restart?**
 
 <details><summary>Answer</summary>
 
-It stays along with its locks (verified); the external coordinator finishes it.
+It stays along with its locks; the external coordinator finishes it.
 
 </details>
 
@@ -160,7 +160,7 @@ The commit acknowledgement is delayed until the timestamp is surely in the past 
 
 </details>
 
-**9. (Trick) (Trick) Why did T2 get a timestamp smaller than T1 without waiting?**
+**9. (Trick) Why did T2 get a timestamp smaller than T1 without waiting?**
 
 <details><summary>Answer</summary>
 

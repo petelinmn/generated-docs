@@ -8,7 +8,7 @@ slug: 01-fundamentals
 part: 1
 tags: [distributed-systems, failure-models, partial-failure, idempotency, tail-latency, availability, timeout, fallacies-of-distributed-computing]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Quiz: distributed systems fundamentals
@@ -40,7 +40,7 @@ updated: 2026-12-15
 
 <details><summary>Answer</summary>
 
-**D.** 1000 withdrawals instead of 1107. See [basics](basics.en.md).
+**D.** 1000 withdrawals instead of about 1111. See [basics](basics.en.md).
 → [Basics](basics.en.md)
 
 </details>
@@ -82,7 +82,7 @@ updated: 2026-12-15
 
 <details><summary>Answer</summary>
 
-**C.** 150 ms → 1.3%, 800 ms → 0. See [advanced](advanced.en.md).
+**C.** A short timeout (150 ms) gives about 1% false suspicions, 800 ms practically none. See [advanced](advanced.en.md).
 → [Advanced](advanced.en.md)
 
 </details>

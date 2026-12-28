@@ -7,9 +7,9 @@ doc: advanced
 slug: 12-partitioning-and-sharding
 part: 3
 tags: [partitioning, sharding, partition-pruning, consistent-hashing, hash-partitioning, range-partitioning, shard-key, scatter-gather, postgres-fdw, hotspot]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Партиционирование и шардирование: продвинутая теория
@@ -26,96 +26,59 @@ updated: 2026-12-15
 - **По хешу**: шард = `hash(ключ) mod N`. Нагрузка ровная, но порядок потерян.
 - **Каталог** (directory): отдельная таблица «ключ → шард»; гибко, но каталог становится узким местом.
 
-Сравним диапазонный и хеш-способы на 10 000 самых новых строк при монотонно растущих ключах и на диапазонном запросе:
-
-```python
-import hashlib, bisect
-
-def h(key):
-    """A stable 64-bit hash (Python's built-in hash() is randomized per process)."""
-    return int.from_bytes(hashlib.sha256(str(key).encode()).digest()[:8], "big")
-
-def mod_shard(key, n):
-    return h(key) % n
-
-class Ring:
-    """Consistent hashing: nodes (with virtual nodes) are points on a ring; a key goes to the next point clockwise."""
-    def __init__(self, nodes, vnodes=100):
-        self.points = sorted((h(f"{node}#{v}"), node) for node in nodes for v in range(vnodes))
-        self.keys = [p for p, _ in self.points]
-
-    def shard(self, key):
-        i = bisect.bisect(self.keys, h(key)) % len(self.points)
-        return self.points[i][1]
+```mermaid
+flowchart TD
+    K["ключ id"] --> R{"способ"}
+    R -->|диапазон| A["0–24999 → шард 0<br/>25000–49999 → шард 1<br/>50000–74999 → шард 2<br/>75000–99999 → шард 3"]
+    R -->|хеш| B["hash(id) mod 4 → шард"]
+    R -->|каталог| C["таблица «id → шард»"]
 ```
 
-```python
-# (h, mod_shard from above)
-from collections import Counter
-N = 4
-bounds = [25_000, 50_000, 75_000]                       # range sharding of ids 0..99_999 into 4 ranges
-def range_shard(k): return bisect.bisect(bounds, k)
-recent = range(90_000, 100_000)                         # the newest 10 000 rows: monotonically growing keys
-print("range sharding, newest keys :", dict(sorted(Counter(range_shard(k) for k in recent).items())))
-print("hash  sharding, newest keys :", dict(sorted(Counter(mod_shard(k, N) for k in recent).items())))
-print("range scan of ids 40000..40099 touches shards:", sorted({range_shard(k) for k in range(40_000, 40_100)}))
-print("hash  scan of ids 40000..40099 touches shards:", sorted({mod_shard(k, N) for k in range(40_000, 40_100)}))
-```
+Диапазонный и хеш-способы на ключах `0…99999` и четырёх шардах:
 
-```text
-range sharding, newest keys : {3: 10000}
-hash  sharding, newest keys : {0: 2440, 1: 2544, 2: 2549, 3: 2467}
-range scan of ids 40000..40099 touches shards: [1]
-hash  scan of ids 40000..40099 touches shards: [0, 1, 2, 3]
-```
+| Нагрузка | Диапазонное шардирование | Хеш-шардирование |
+|---|---|---|
+| 10 000 самых новых ключей (`90000…99999`) | шард 3: 10 000 | шарды 0–3: 2440, 2544, 2549, 2467 |
+| диапазонный запрос `40000…40099` | опрашивается шард 1 | опрашиваются все 4 шарда |
 
-Диапазонное шардирование отправило все новые записи в **один** шард (шард 3 получил все 10 000): это горячая точка, остальные простаивают. Хеш разложил записи почти поровну. Зато диапазонный запрос `40000..40099` у диапазонного шардирования ушёл к одному шарду, а у хеш-шардирования — ко всем четырём. Выбор зависит от нагрузки: если много диапазонных запросов — диапазон (с мерами против горячих точек, например приставкой-«солью»), если точечных чтений и записей — хеш.
+Диапазонное шардирование отправило все новые записи в **один** шард: это горячая точка, остальные простаивают. Хеш разложил записи почти поровну. Зато диапазонный запрос у диапазонного шардирования ушёл к одному шарду, а у хеш-шардирования — ко всем четырём. Выбор зависит от нагрузки: если много диапазонных запросов — диапазон (с мерами против горячих точек, например приставкой-«солью»), если точечных чтений и записей — хеш.
+
 
 ## Добавление узла: `mod N` против кольца
 
-Схема `hash(key) mod N` ломается при изменении `N`: почти все ключи меняют шард.
+Схема `hash(key) mod N` ломается при изменении `N`: почти все ключи меняют шард. Ключ с хешем 22 при 4 узлах лежит на узле `22 mod 4 = 2`, при 5 — на узле `22 mod 5 = 2`; ключ с хешем 23 переезжает с 3 на 3; а ключ с хешем 24 — с 0 на 4. Остаток совпадает лишь у небольшой части хешей (на каждые 20 подряд — у 4).
 
-```python
-# (h, mod_shard, Ring from above)
-keys = list(range(100_000))
-before = {k: mod_shard(k, 4) for k in keys}
-after = {k: mod_shard(k, 5) for k in keys}
-print("mod N: keys that change shard when 4 -> 5 nodes:", sum(before[k] != after[k] for k in keys) / len(keys))
-r4, r5 = Ring(["n0", "n1", "n2", "n3"]), Ring(["n0", "n1", "n2", "n3", "n4"])
-moved = sum(r4.shard(k) != r5.shard(k) for k in keys) / len(keys)
-print("ring  : keys that change shard when 4 -> 5 nodes:", round(moved, 3), "(ideal 1/5 = 0.2)")
-only_new = all(r5.shard(k) == "n4" for k in keys if r4.shard(k) != r5.shard(k))
-print("every moved key went to the new node:", only_new)
+**Согласованное хеширование** (consistent hashing) размещает узлы и ключи на кольце хеш-значений: ключ принадлежит следующему узлу по часовой стрелке. Добавленный узел забирает только соседний участок.
+
+```mermaid
+flowchart LR
+    N0(("n0")) -->|"ключи участка → n1"| N1(("n1"))
+    N1 -->|"ключи участка → n4"| N4(("n4, новый"))
+    N4 -->|"ключи участка → n2"| N2(("n2"))
+    N2 -->|"ключи участка → n3"| N3(("n3"))
+    N3 -->|"ключи участка → n0"| N0
 ```
 
-```text
-mod N: keys that change shard when 4 -> 5 nodes: 0.7965
-ring  : keys that change shard when 4 -> 5 nodes: 0.194 (ideal 1/5 = 0.2)
-every moved key went to the new node: True
-```
+До появления `n4` весь участок от `n1` до `n2` принадлежал `n2`; после его появления часть участка до `n4` переходит новому узлу, остальные границы не меняются. На 100 000 ключей при переходе с 4 узлов на 5:
 
-При переходе с 4 узлов на 5 по `mod N` **79,7%** ключей переезжают — почти все данные пришлось бы перетасовать. **Согласованное хеширование** (consistent hashing) размещает узлы и ключи на кольце хеш-значений: ключ принадлежит следующему узлу по часовой стрелке. Добавленный узел забирает только соседние участки: переехало **19,4%** (идеал — 1/5 = 20%), причём все ключи ушли на новый узел. Остальные узлы данных друг другу не отдают.
+| Схема | Доля переехавших ключей | Куда переехали |
+|---|---|---|
+| `hash mod N` | 79,7% | на любой узел |
+| кольцо | 19,4% (идеал — 1/5 = 20%) | только на новый |
 
-Простое кольцо неравномерно: один узел может получить большую долю. Решение — **виртуальные узлы** (virtual nodes): каждый физический узел занимает на кольце много точек:
+При `mod N` пришлось бы перетасовать почти все данные; при кольце остальные узлы данных друг другу не отдают.
 
-```python
-# (h, Ring from above)
-from collections import Counter
-keys = range(100_000)
-for vn in (1, 10, 100, 1000):
-    ring = Ring([f"n{i}" for i in range(5)], vnodes=vn)
-    load = Counter(ring.shard(k) for k in keys)
-    print(f"virtual nodes per node: {vn:>4}   max/min load: {max(load.values()) / min(load.values()):.2f}")
-```
+Простое кольцо неравномерно: один узел может получить большую долю. Решение — **виртуальные узлы** (virtual nodes): каждый физический узел занимает на кольце много точек. Для 5 узлов и 100 000 ключей:
 
-```text
-virtual nodes per node:    1   max/min load: 4.40
-virtual nodes per node:   10   max/min load: 1.79
-virtual nodes per node:  100   max/min load: 1.36
-virtual nodes per node: 1000   max/min load: 1.05
-```
+| Виртуальных узлов на узел | Отношение самой и наименее загруженного |
+|---|---|
+| 1 | 4,40 |
+| 10 | 1,79 |
+| 100 | 1,36 |
+| 1000 | 1,05 |
 
-Отношение самой и наименее загруженного узла падает с 4,40 при одной точке на узел до 1,05 при тысяче. Расплата — больше метаданных кольца. Подход использует Dynamo и основанные на нём системы.
+Расплата — больше метаданных кольца. Подход использует Dynamo и основанные на нём системы.
+
 
 ## Шардирование через `postgres_fdw`
 
@@ -195,44 +158,24 @@ EXPLAIN (COSTS OFF) SELECT name FROM users WHERE name = 'user42';
 
 ## Разослать и собрать
 
-Запрос без ключа шардирования выполняется по схеме **«разослать–собрать»** (scatter–gather): координатор отправляет его на все шарды и объединяет ответы. Для `ORDER BY ... LIMIT n` каждый шард возвращает только свои `n` лучших строк, а координатор выбирает из них итоговые `n`:
+Запрос без ключа шардирования выполняется по схеме **«разослать–собрать»** (scatter–gather): координатор отправляет его на все шарды и объединяет ответы. Для `ORDER BY ... LIMIT n` каждый шард возвращает только свои `n` лучших строк, а координатор выбирает из них итоговые `n`. Топ‑5 из 10 000 строк на четырёх шардах:
 
-```python
-import heapq, random
-random.seed(3)
-N_SHARDS = 4
-shards = [[] for _ in range(N_SHARDS)]
-for uid in range(10_000):
-    shards[h(uid) % N_SHARDS].append({"id": uid, "score": random.randint(0, 1_000_000)})
-
-def get_by_id(uid):
-    """The shard key is known: one shard is asked."""
-    s = h(uid) % N_SHARDS
-    return next(r for r in shards[s] if r["id"] == uid), 1
-
-def top_n(n):
-    """ORDER BY score DESC LIMIT n has no shard key: scatter to every shard, gather and merge."""
-    partial = [heapq.nlargest(n, rows, key=lambda r: r["score"]) for rows in shards]      # each shard returns only n rows
-    return heapq.nlargest(n, [r for part in partial for r in part], key=lambda r: r["score"]), N_SHARDS, sum(len(p) for p in partial)
+```mermaid
+sequenceDiagram
+    participant C as Координатор
+    participant S as Шарды 0–3
+    C->>S: ORDER BY score DESC LIMIT 5 (всем четырём)
+    S-->>C: по 5 строк от каждого, всего 20
+    Note over C: слить и взять 5 лучших
 ```
 
-```python
-# (h, shards, get_by_id, top_n from above)
-row, touched = get_by_id(4242)
-print("lookup by id: shards asked =", touched)
-best, touched, rows_moved = top_n(5)
-print("top 5 by score: shards asked =", touched, " rows sent to the coordinator =", rows_moved, "of", sum(len(s) for s in shards))
-everything = sorted((r for s in shards for r in s), key=lambda r: -r["score"])[:5]
-print("matches the answer of a single database:", best == everything)
-```
+| Запрос | Опрошено шардов | Строк пришло координатору |
+|---|---|---|
+| поиск по `id` (ключ шардирования) | 1 | 1 |
+| топ‑5 по `score` | 4 | 20 из 10 000 |
 
-```text
-lookup by id: shards asked = 1
-top 5 by score: shards asked = 4  rows sent to the coordinator = 20 of 10000
-matches the answer of a single database: True
-```
+Результат совпадает с ответом единой базы: строка из общего топ‑5 обязательно входит в топ‑5 своего шарда. Чем меньше данных шарды возвращают, тем дешевле сбор: поэтому агрегаты и `LIMIT` стараются выполнять на шардах.
 
-Поиск по `id` обратился к одному шарду. Топ‑5 обратился ко всем четырём, но координатору пришло только 20 строк из 10 000, а результат совпал с ответом единой базы. Чем меньше данных шарды возвращают, тем дешевле сбор: поэтому агрегаты и `LIMIT` стараются выполнять на шардах.
 
 ## Что сложнее на нескольких серверах
 

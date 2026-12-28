@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, scheduling, round-robin, mlfq, priority-inversion]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Планирование процессора: базовая теория
@@ -103,19 +103,13 @@ for q in (1, 4, 100):
 
 ## Цена переключений
 
-```python
-def efficiency(quantum_ms, switch_ms=0.01):
-    return round(quantum_ms / (quantum_ms + switch_ms), 4)
+Доля полезной работы равна `квант / (квант + переключение)`. При переключении за 0,01 мс:
 
-for q in (0.01, 1, 10):
-    print(q, efficiency(q))
-```
-
-```text
-0.01 0.5
-1 0.9901
-10 0.999
-```
+| Квант | Полезная работа |
+|---|---|
+| 0,01 мс | 50% |
+| 1 мс | 99,01% |
+| 10 мс | 99,9% |
 
 ## Ошибки новичка
 

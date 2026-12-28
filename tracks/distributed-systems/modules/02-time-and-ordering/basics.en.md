@@ -7,9 +7,9 @@ doc: basics
 slug: 02-time-and-ordering
 part: 1
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Time and ordering of events: basics
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Prerequisites:** [Distributed systems fundamentals](../01-fundamentals/basics.en.md) · **Time:** ~2 h
 
-On one machine a single time counter defines "earlier" and "later". In a distributed system each machine has its own clock, and the clocks diverge. How then do we know what happened first? The module shows why physical clocks cannot be trusted for event order and introduces logical clocks in Python 3.14. Output is copied from runs.
+On one machine a single time counter defines "earlier" and "later". In a distributed system each machine has its own clock, and the clocks diverge. How then do we know what happened first? The module shows why physical clocks cannot be trusted for event order and introduces logical clocks.
 
 ## What this module is about
 
@@ -35,37 +35,25 @@ By the end of the module the reader can:
 
 ## Physical clocks and their offset
 
-The clocks of different machines differ (skew) and "run away" (drift); synchronization with the [NTP](https://www.rfc-editor.org/rfc/rfc5905) protocol gives a precision on the order of milliseconds, but not zero, and may step time back. If we pick the "last write" by timestamps (last-write-wins, LWW), data is lost:
+The clocks of different machines differ (skew) and "run away" (drift); synchronization with the [NTP](https://www.rfc-editor.org/rfc/rfc5905) protocol gives a precision on the order of milliseconds, but not zero, and may step time back. If we pick the "last write" by timestamps (last-write-wins, LWW), data is lost. Let node A's clock run 50 ms ahead:
 
-```python
-class Node:
-    """A node whose clock is off by `skew` milliseconds from true time."""
-    def __init__(self, name, skew):
-        self.name, self.skew = name, skew
-    def now(self, true_time):
-        return true_time + self.skew
-
-store = {}                                           # key -> (timestamp, value): last-write-wins by timestamp
-def lww_write(key, value, ts):
-    if key not in store or ts > store[key][0]:
-        store[key] = (ts, value)
+```mermaid
+sequenceDiagram
+    participant A as Node A, clock +50 ms
+    participant S as Store (LWW)
+    participant B as Node B, exact clock
+    A->>S: true time 1000, stamp 1050
+    B->>S: true time 1020, stamp 1020
+    Note over S: 1020 is less than 1050: B's write is dropped
 ```
 
-```python
-# (Node, store, lww_write from above)
-a, b = Node("A", skew=+50), Node("B", skew=0)        # A's clock runs 50 ms ahead
-lww_write("x", "from A (true time 1000)", a.now(1000))
-lww_write("x", "from B (true time 1020, later)", b.now(1020))
-print("stored:", store["x"])
-print("the later write in real time was lost:", store["x"][1].startswith("from A"))
-```
+| Write | True time | Node's clock stamp | Fate |
+|---|---|---|---|
+| from A | 1000 | 1050 | kept |
+| from B (later) | 1020 | 1020 | lost |
 
-```text
-stored: (1050, 'from A (true time 1000)')
-the later write in real time was lost: True
-```
+Node B wrote its value **later**, but A's stamp is larger, and the store kept the **earlier** write: the later one is lost. Physical clocks give no reliable order of events across machines.
 
-Node A with a clock 50 ms ahead wrote a value at true time 1000, node B — **later**, at 1020. But A's timestamp (1050) is greater than B's (1020), and the store kept the **earlier** write: the later write is lost. Physical clocks do not give a reliable event order across machines.
 
 ## The "happened-before" relation
 
@@ -81,101 +69,65 @@ If neither `a → b` nor `b → a`, the events are **concurrent**: they could no
 
 Each process keeps a counter: it increments it on every event, sends it with a message, and on receipt takes `max(own, received) + 1`.
 
-```python
-class Lamport:
-    """Lamport logical clock: tick on every local event; on receive take max(local, message) + 1."""
-    def __init__(self): self.t = 0
-    def local(self):
-        self.t += 1
-        return self.t
-    def send(self):
-        return self.local()                          # the message carries the timestamp of the send event
-    def receive(self, msg_t):
-        self.t = max(self.t, msg_t) + 1
-        return self.t
+```mermaid
+sequenceDiagram
+    participant P
+    participant Q
+    participant R
+    Note over P: a, stamp 1
+    P->>Q: message, stamp 2
+    Note over Q: b = max(0, 2) + 1 = 3
+    Note over R: c1…c4, stamps 1, 2, 3, 4
 ```
 
-```python
-# (Lamport from above)
-p, q, r = Lamport(), Lamport(), Lamport()
-a1 = p.local()                       # event a on P
-m  = p.send()                        # P sends a message to Q
-b1 = q.receive(m)                    # Q receives it: a -> b
-c1 = r.local(); c2 = r.local(); c3 = r.local(); c4 = r.local()      # R does four unrelated local events
-print("a (P) =", a1, " send =", m, " receive on Q =", b1)
-print("R's events:", c1, c2, c3, c4)
-print("a happened before b, and L(a) < L(b):", a1 < b1)
-print("c4 (R) has a larger stamp than b (Q), but they are concurrent:", c4 > b1)
-```
+| Pair of events | Causal link | Stamps |
+|---|---|---|
+| `a` (P) and `b` (Q) | `a → b` | 1 < 3 |
+| `c4` (R) and `b` (Q) | concurrent | 4 > 3 |
 
-```text
-a (P) = 1  send = 2  receive on Q = 3
-R's events: 1 2 3 4
-a happened before b, and L(a) < L(b): True
-c4 (R) has a larger stamp than b (Q), but they are concurrent: True
-```
+Event `a` on P got 1, the send 2, the receipt on Q 3: `a → b` and `L(a) < L(b)`. But the converse is false: event `c4` on R has stamp 4, larger than that of `b` (3), although they are **concurrent**. The rule: `a → b` implies `L(a) < L(b)`, but `L(a) < L(b)` does **not** imply `a → b`.
 
-Event `a` on P got 1, the send — 2, the receipt on Q — 3: `a → b` and `L(a) < L(b)`. But the converse is false: event `c4` on R has stamp 4, greater than `b`'s (3), although they are **concurrent**. The rule: `a → b` implies `L(a) < L(b)`, but `L(a) < L(b)` does **not** imply `a → b`.
+To get a **total order**, ties are broken by the process id: events stamped (3, P), (3, Q), (1, R), (2, P), (2, Q) are ordered as (1, R), (2, P), (2, Q), (3, P), (3, Q).
 
-To get a **total order**, ties are broken by process id:
+Such an order is consistent with causality but orders concurrent events arbitrarily (more in [module 08](../08-consensus-and-raft/overview.en.md)).
 
-```python
-events = [(3, "P"), (3, "Q"), (1, "R"), (2, "P"), (2, "Q")]   # (Lamport stamp, process id)
-print(sorted(events))
-```
-
-```text
-[(1, 'R'), (2, 'P'), (2, 'Q'), (3, 'P'), (3, 'Q')]
-```
-
-Such an order is consistent with causality but arbitrarily orders concurrent events (more in [module 08](../08-consensus-and-raft/overview.en.md)).
 
 ## Vector clocks
 
-To **recognize** concurrency each process keeps a vector of counters — one per process:
+To **detect** concurrency each process keeps a vector of counters — one per process. The rules:
 
-```python
-class VClock:
-    """Vector clock: one counter per process. v1 happened-before v2 iff v1 <= v2 componentwise and v1 != v2."""
-    def __init__(self, pid, n):
-        self.pid, self.v = pid, [0] * n
-    def local(self):
-        self.v[self.pid] += 1
-        return tuple(self.v)
-    def receive(self, other):
-        self.v = [max(a, b) for a, b in zip(self.v, other)]
-        return self.local()
+1. a local event increments the process's own element;
+2. a message carries the sender's vector;
+3. the receiver takes the element-wise maximum of its own and the received vector and increments its own element.
 
-def compare(x, y):
-    le, ge = all(a <= b for a, b in zip(x, y)), all(a >= b for a, b in zip(x, y))
-    return "equal" if le and ge else "before" if le else "after" if ge else "concurrent"
+```mermaid
+sequenceDiagram
+    participant P
+    participant Q
+    participant R
+    Note over P: a = (1,0,0)
+    P->>Q: message (2,0,0)
+    Note over Q: b = (2,1,0)
+    Note over R: c = (0,0,1)
 ```
 
-```python
-# (VClock, compare from above)
-P, Q, R = VClock(0, 3), VClock(1, 3), VClock(2, 3)
-a = P.local()                        # (1,0,0)
-send = P.local()                     # (2,0,0)  P sends to Q
-b = Q.receive(send)                  # (2,1,0)
-c = R.local()                        # (0,0,1)  unrelated event on R
-print("a    =", a)
-print("b    =", b)
-print("c    =", c)
-print("a vs b:", compare(a, b))
-print("b vs c:", compare(b, c))
-print("c vs a:", compare(c, a))
-```
+Comparing two vectors:
 
-```text
-a    = (1, 0, 0)
-b    = (2, 1, 0)
-c    = (0, 0, 1)
-a vs b: before
-b vs c: concurrent
-c vs a: concurrent
-```
+| Condition over all elements | Verdict |
+|---|---|
+| equal | the same event |
+| `x ≤ y` and they differ | `x` happened **before** `y` |
+| `x ≥ y` and they differ | `x` happened **after** `y` |
+| `x` is larger somewhere, `y` elsewhere | **concurrent** |
 
-`a = (1,0,0)` and `b = (2,1,0)`: `a ≤ b` componentwise, so `a` is **before** `b`. And `b = (2,1,0)` and `c = (0,0,1)` are incomparable — the events are **concurrent**. A vector lets you detect a conflict (two concurrent writes to one key) instead of silently picking one.
+| Pair | Vectors | Verdict |
+|---|---|---|
+| `a`, `b` | (1,0,0) and (2,1,0) | `a` before `b` |
+| `b`, `c` | (2,1,0) and (0,0,1) | concurrent |
+| `c`, `a` | (0,0,1) and (1,0,0) | concurrent |
+
+`a = (1,0,0)` and `b = (2,1,0)`: `a ≤ b` component-wise, so `a` is **before** `b`. But `b = (2,1,0)` and `c = (0,0,1)` are incomparable — the events are **concurrent**. A vector lets you detect a conflict (two concurrent writes of one key) instead of silently picking one.
+
 
 ## Key points
 
@@ -199,73 +151,37 @@ flowchart TD
 
 ## A scenario: a cart on two devices
 
-`Replica` stores a set of items and a vector clock: one counter per replica which grows on each local edit. `compare` compares two vectors. `sync_lww` picks a cart by a timestamp, `sync_vector` by vectors: it takes a newer cart whole and merges concurrent edits. The laptop clock is two seconds behind so its later edit gets a smaller stamp. The script `cart.py` uses only the standard library (Python 3.13):
+Each cart replica holds a set of items and a vector clock: one counter per replica which grows on every local edit. The phone and the laptop edit the cart while offline; the laptop's clock is two seconds behind, so its later edit gets a smaller stamp.
 
-```python
-def compare(x, y):
-    le, ge = all(a <= b for a, b in zip(x, y)), all(a >= b for a, b in zip(x, y))
-    return "equal" if le and ge else "before" if le else "after" if ge else "concurrent"
-
-class Replica:
-    """A cart replica: items plus a vector clock (one counter per replica)."""
-    def __init__(self, idx, n=2):
-        self.idx, self.items, self.clock = idx, set(), [0] * n
-    def add(self, item):
-        self.items.add(item)
-        self.clock[self.idx] += 1
-    def state(self):
-        return set(self.items), tuple(self.clock)
-
-def sync_lww(a_ts, b_ts, a, b):
-    """Last-write-wins by wall-clock time: the whole cart of the newer timestamp replaces the other."""
-    return a if a_ts > b_ts else b
-
-def sync_vector(a, b):
-    """Compare vector clocks: take the newer cart, or merge when the edits are concurrent."""
-    (ia, ca), (ib, cb) = a.state(), b.state()
-    verdict = compare(ca, cb)
-    if verdict in ("equal", "after"):
-        return ia, verdict
-    if verdict == "before":
-        return ib, verdict
-    return ia | ib, verdict                      # concurrent: keep both edits
-
-phone, laptop = Replica(0), Replica(1)
-phone.add("book")                                # an edit on the phone ...
-laptop.add("pen")                                # ... and an edit on the laptop, while offline
-print("phone :", phone.state())
-print("laptop:", laptop.state())
-
-# the laptop's clock is 2 seconds behind, so its later edit has the smaller timestamp
-winner = sync_lww(a_ts=1002.0, b_ts=1000.5, a=phone.state()[0], b=laptop.state()[0])
-print("LWW keeps:", sorted(winner), "-> the pen is lost")
-
-merged, verdict = sync_vector(phone, laptop)
-print("vector clocks say:", verdict, "-> merged cart:", sorted(merged))
-
-# after the merge both replicas continue from the merged state
-joined = [max(a, b) for a, b in zip(phone.clock, laptop.clock)]
-for r in (phone, laptop):                        # separate copies: replicas must not share state
-    r.items, r.clock = set(merged), list(joined)
-laptop.add("ink")
-print("later edit:", sync_vector(phone, laptop)[1], "->", sorted(sync_vector(phone, laptop)[0]))
+```mermaid
+sequenceDiagram
+    participant T as Phone
+    participant L as Laptop
+    Note over T: +book, vector (1,0), stamp 1002.0
+    Note over L: +pen, vector (0,1), stamp 1000.5
+    T->>L: synchronisation
+    Note over T,L: by vectors: concurrent, merge<br/>both: book + pen, vector (1,1)
+    Note over L: +ink, vector (1,2)
+    L->>T: synchronisation
+    Note over T: (1,1) before (1,2): take whole book, pen, ink
 ```
 
-```text
-phone : ({'book'}, (1, 0))
-laptop: ({'pen'}, (0, 1))
-LWW keeps: ['book'] -> the pen is lost
-vector clocks say: concurrent -> merged cart: ['book', 'pen']
-later edit: before -> ['book', 'ink', 'pen']
-```
+Two ways to choose the cart at the first synchronisation:
+
+| Way | What it compares | Resulting cart |
+|---|---|---|
+| by stamp (LWW) | 1002.0 > 1000.5 | book: the pen is lost |
+| by vectors | (1,0) and (0,1) are incomparable | book, pen |
+
 
 ### Walkthrough
 
-- Before synchronization the phone has the state `({book}, (1, 0))` and the laptop `({pen}, (0, 1))`. Each replica increased only its own counter: they did not see each other's edits.
-- `LWW keeps: ['book']`: the laptop edited later in real time but its clock is behind, the stamp 1000.5 is smaller than 1002.0 and the cart is replaced whole by the phone's. The pen is lost without an error and without a trace. This is not a rare case: clock skews of milliseconds and seconds are normal and any "the larger stamp wins" policy loses data.
-- The vectors `(1, 0)` and `(0, 1)` are incomparable: neither is smaller than the other componentwise and `compare` returns `concurrent`. This is not a "tie in time" but an established fact: the edits did not know about each other. The server knows there is a conflict and merges the sets: `[book, pen]`.
-- After the merge both replicas get copies of the merged state and the merged vector (copies and not shared objects: otherwise an edit of one would "fix" the other and the conflict would not be detected). The edit `ink` on the laptop gave `before` for the phone: now the phone simply lags behind and the laptop state is taken whole.
-- Lamport clocks give less: `a → b` implies `L(a) < L(b)` but not conversely so they cannot tell concurrent events from ordered ones. Vector clocks can but cost one counter per participant. The choice between them is a compromise between the size of a stamp and precision.
+- Before synchronisation the phone's state is `({book}, (1, 0))`, the laptop's `({pen}, (0, 1))`. Each replica incremented only its own counter: they had not seen each other's edits.
+- LWW: the laptop edited later in real time, but its clock lags, the stamp 1000.5 is less than 1002.0, and the whole cart is replaced by the phone's. The pen is lost without an error and without a trace. This is not a rare case: clock offsets of milliseconds and seconds are usual, and any "the larger stamp wins" policy loses data.
+- The vectors `(1, 0)` and `(0, 1)` are incomparable: neither is component-wise smaller than the other. This is not a "tie in time" but an established fact: the edits did not know about each other. The system knows there is a conflict and merges the sets: book and pen.
+- After the merge both replicas get copies of the merged state and the merged vector. The `ink` edit on the laptop puts the phone in the "before" position: the phone is simply behind, and the laptop's state is taken whole.
+- Lamport clocks give less: `a → b` implies `L(a) < L(b)`, but not the converse, so they cannot tell concurrent events from ordered ones. Vector clocks can, but cost one counter per participant. The choice between them is a trade-off between stamp size and precision.
+
 
 ## When to use what
 
@@ -281,18 +197,19 @@ Comparison: vector clocks are the same as branches in Git. If one history contai
 
 ## Try it yourself
 
-1. Call `sync_vector` for two fresh replicas without edits. What is returned?
-2. Add an item only to the first replica and compare `sync_vector(a, b)` and `sync_vector(b, a)`.
-3. Remove "book" on the phone (take it out of the set and increase the counter) and add "pen" on the laptop, then synchronize. What is in the cart?
+1. Two fresh replicas with no edits synchronise. What does comparing their vectors show?
+2. Add an item to the first replica only and compare the vectors in the order "first, second" and "second, first".
+3. Delete "book" on the phone (remove it from the set and increment the counter), add "pen" on the laptop, and synchronise. What is in the cart?
 
 <details>
 <summary>Answers</summary>
 
-1. `(set(), 'equal')`: the vectors are equal and there is no difference.
-2. `after` and `before`: the result depends on the order of arguments and in both cases the edit with the larger vector is taken.
-3. `{book, pen}` with the verdict `concurrent`: a union brings back the removed item. Removals need deletion marks or a CRDT ([module 11](../11-crdt/basics.en.md)).
+1. The vectors are equal, `(0,0)`: no differences, the cart is empty.
+2. "After" and "before": the verdict depends on the order of comparison, and in both cases the edit with the larger vector is taken.
+3. `{book, pen}`, because the edits are concurrent: the union brings the deleted item back (given that the laptop already had "book"). Deletions need tombstones or a CRDT ([module 11](../11-crdt/basics.en.md)).
 
 </details>
+
 
 ## Summary
 

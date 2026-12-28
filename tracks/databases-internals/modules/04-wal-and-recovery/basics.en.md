@@ -7,9 +7,9 @@ doc: basics
 slug: 04-wal-and-recovery
 part: 1
 tags: [wal, write-ahead-log, crash-recovery, checkpoint, aries, fsync, full-page-writes, group-commit, lsn, steal-no-force]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # WAL and recovery: basics
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Prerequisites:** [storage and pages](../01-storage-and-pages/basics.en.md), [B-trees](../02-btree/basics.en.md) · **Time:** ~2 h
 
-A database changes pages in memory and flushes them to disk later. If power is lost in the middle of a change, the data is in an undefined state: some pages are written, some are not, and `COMMIT` may already have returned "success". The **write-ahead log** (WAL) solves this. The module builds a recovery model in Python 3.14 and shows real WAL records and crash recovery on PostgreSQL 17.5. Output is copied from a run.
+A database changes pages in memory and flushes them to disk later. If power is lost in the middle of a change, the data is in an undefined state: some pages are written, some are not, and `COMMIT` may already have returned "success". The **write-ahead log** (WAL) solves this. The module walks through recovery step by step and shows real WAL records and crash recovery on PostgreSQL 17.5.
 
 ## The log rule
 
@@ -31,214 +31,136 @@ Two buffer pool policies define what recovery must be able to do:
 - **steal** — a dirty page may reach disk before its transaction's `COMMIT` (the pool has to be freed); so after a crash the disk holds changes of unfinished transactions, and they must be **rolled back** (undo);
 - **no-force** — `COMMIT` does not force pages to be written; so after a crash the disk lacks changes of committed transactions, and they must be **repeated** (redo).
 
-## The model
+## Writing and recovery step by step
 
-```python
-import json
+Four things take part, two of which survive a crash.
 
-class ToyDB:
-    """Pages on 'disk', a buffer in memory, a log. Policy: STEAL (dirty pages may reach disk
-    before commit) and NO-FORCE (a commit does not write pages, only the log)."""
-    def __init__(self):
-        self.disk = {}            # page_id -> (value, page_lsn)   durable
-        self.log_disk = []        # flushed log records            durable
-        self.log_tail = []        # log records still in memory    lost on a crash
-        self.buf = {}             # page_id -> [value, page_lsn, dirty]   lost on a crash
-        self.lsn = 0
-        self.active = set()
+| Where | What is there | Survives a crash |
+|---|---|---|
+| disk: pages | value and `page_lsn` | yes |
+| disk: log | flushed records | yes |
+| memory: buffer | changed pages | no |
+| memory: log tail | records not yet flushed | no |
 
-    def _append(self, rec):
-        self.lsn += 1
-        rec["lsn"] = self.lsn
-        self.log_tail.append(rec)
-        return self.lsn
+Two policies apply: **steal** (a changed page may reach disk before `COMMIT`) and **no-force** (`COMMIT` does not write pages, it only flushes the log).
 
-    def flush_log(self):
-        self.log_disk += self.log_tail
-        self.log_tail = []
-
-    def _page(self, pid):
-        if pid not in self.buf:
-            v, l = self.disk.get(pid, (0, 0))
-            self.buf[pid] = [v, l, False]
-        return self.buf[pid]
-
-    def begin(self, tx):
-        self.active.add(tx)
-        self._append({"type": "begin", "tx": tx})
-
-    def write(self, tx, pid, new):
-        page = self._page(pid)
-        lsn = self._append({"type": "update", "tx": tx, "page": pid, "old": page[0], "new": new})
-        page[0], page[1], page[2] = new, lsn, True      # pageLSN remembers the last change
-
-    def commit(self, tx):
-        self._append({"type": "commit", "tx": tx})
-        self.flush_log()                                # WAL rule: the commit record is durable first
-        self.active.discard(tx)
-
-    def steal(self, pid):
-        """The buffer manager evicts a dirty page: the log up to its pageLSN must be flushed first."""
-        value, lsn, _ = self.buf[pid]
-        self.flush_log()
-        self.disk[pid] = (value, lsn)
-        del self.buf[pid]
-
-    def crash(self):
-        self.buf, self.log_tail, self.active = {}, [], set()   # memory is gone
-
-    def recover(self):
-        log = self.log_disk
-        committed = {r["tx"] for r in log if r["type"] == "commit"}
-        started = {r["tx"] for r in log if r["type"] == "begin"}
-        losers = started - committed
-        redone = undone = 0
-        for r in log:                                   # REDO: repeat history, only where needed
-            if r["type"] == "update":
-                v, l = self.disk.get(r["page"], (0, 0))
-                if l < r["lsn"]:
-                    self.disk[r["page"]] = (r["new"], r["lsn"])
-                    redone += 1
-        for r in reversed(log):                         # UNDO: roll losers back, newest first
-            if r["type"] == "update" and r["tx"] in losers:
-                self.disk[r["page"]] = (r["old"], self.disk[r["page"]][1])
-                undone += 1
-        return sorted(committed), sorted(losers), redone, undone
+```mermaid
+sequenceDiagram
+    participant T as Transaction
+    participant M as Memory
+    participant L as Log on disk
+    participant D as Pages on disk
+    T->>M: change the page + a record in the log tail
+    T->>L: COMMIT: flush the log
+    L-->>T: success
+    M-->>L: before evicting a page flush the log up to its pageLSN
+    M->>D: the page is written later
 ```
 
-Each log record has a number `lsn` (log sequence number), and a page stores `page_lsn` — the number of the last record that changed it. This is needed so that recovery repeats only what has not been applied yet.
+Every log record has a number `lsn` (log sequence number), and a page stores `page_lsn` — the number of the last record that changed it. This is needed to redo at recovery only what has not been applied yet. A change record holds both the old and the new value.
+
+Recovery takes two passes:
+
+1. **redo** — from the start of the log: apply the change if the page's `page_lsn` is less than the record number;
+2. **undo** — from the end: restore the old values for transactions that have a `begin` but no `commit`.
+
 
 ## A committed transaction survives a crash
 
-T1 commits, T2 does not. The pages of neither reached the disk:
+T1 changes pages `A` and `B` and commits, T2 changes `C` and does not commit. No page has reached disk.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100); db.write("T1", "B", 200); db.commit("T1")
-db.begin("T2"); db.write("T2", "C", 999)            # T2 never commits
-print("disk before crash:", db.disk, " log on disk:", len(db.log_disk), " log in memory:", len(db.log_tail))
-db.crash()
-print("after the crash, nothing in memory; disk:", db.disk)
-committed, losers, redone, undone = db.recover()
-print("committed:", committed, "losers:", losers, "redo applied:", redone, "undo applied:", undone)
-print("disk after recovery:", db.disk)
-```
+| `lsn` | Record | Where at the crash |
+|---|---|---|
+| 1 | begin T1 | log on disk |
+| 2 | T1: A, 0 → 100 | log on disk |
+| 3 | T1: B, 0 → 200 | log on disk |
+| 4 | commit T1 | log on disk |
+| 5 | begin T2 | memory only |
+| 6 | T2: C, 0 → 999 | memory only |
 
-```text
-disk before crash: {}  log on disk: 4  log in memory: 2
-after the crash, nothing in memory; disk: {}
-committed: ['T1'] losers: [] redo applied: 2 undo applied: 0
-disk after recovery: {'A': (100, 2), 'B': (200, 3)}
-```
+| Stage | Disk: pages |
+|---|---|
+| before the crash | empty |
+| after redo (2 changes) | A = 100 (`lsn` 2), B = 200 (`lsn` 3) |
+| after undo (nothing) | the same |
 
-After the crash memory is empty and the disk has nothing. Recovery reads the log: T1 is committed, so both of its changes are **repeated** (redo 2); T2 has no `commit` record, and its change did not reach the log on disk either — it was lost with memory, there is nothing to roll back. The data of the committed transaction is fully restored.
+After the crash the memory is empty and there are no pages on disk. Recovery reads the log: T1 committed, so both its changes are **redone**. The records of T2 never reached the log on disk and were lost with the memory — there is nothing to roll back. The data of the committed transaction is restored in full.
+
 
 ## An unfinished transaction is rolled back
 
-Now T2's page did reach the disk (steal), while T2 itself did not commit:
+Now the page of T2 did reach disk (steal), but T2 itself did not commit.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100); db.commit("T1")
-db.begin("T2"); db.write("T2", "C", 999)
-db.steal("C")                                       # STEAL: the uncommitted value reaches the disk
-print("disk before crash:", db.disk)
-db.crash()
-committed, losers, redone, undone = db.recover()
-print("redo applied:", redone, "undo applied:", undone)
-print("disk after recovery:", db.disk)
-```
+| Step | Disk: pages | Log on disk |
+|---|---|---|
+| T1: A = 100, `commit` | — | `lsn` 1–3 |
+| T2: C = 999, page `C` is evicted | C = 999 (`lsn` 5) | `lsn` 1–5: the log is flushed **before** the page |
+| crash and redo: A is missing on disk | C = 999, A = 100 | |
+| undo of the loser T2 | C = 0, A = 100 | |
 
-```text
-disk before crash: {'C': (999, 5)}
-redo applied: 1 undo applied: 1
-disk after recovery: {'C': (0, 5), 'A': (100, 2)}
-```
+The disk held `C = 999` from an uncommitted transaction. Recovery redid the changes of T1 and **rolled back** T2: `C` returned to `0`. That is why a log record stores not only the new value but the old one too. Before the page is written the log is flushed — otherwise there would be nothing to roll back with (the rule "log before data").
 
-The disk held `C = 999` from an uncommitted transaction. Recovery repeated the changes (redo 1: T1) and **rolled back** T2 (undo 1): `C` returned to `0`. This is why a log record stores not only the new but also the old value. Note that before writing the page `steal` flushes the log — otherwise there would be nothing to roll back with (the rule "log before data").
 
 ## Repeatable any number of times
 
-If the server crashes during recovery, it runs again — with the same result:
+If the server crashes during recovery, recovery runs again and gives the same result.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100); db.commit("T1")
-db.crash()
-print("recovery 1:", db.recover()[2:], db.disk)
-print("recovery 2:", db.recover()[2:], db.disk)       # a crash during recovery: do it again
+```mermaid
+flowchart LR
+    R1["recovery 1: redo A"] --> X["crash"]
+    X --> R2["recovery 2"]
+    R2 --> C{"page_lsn ≥ record lsn?"}
+    C -->|yes| S["skip"]
+    C -->|no| A["apply"]
 ```
 
-```text
-recovery 1: (1, 0) {'A': (100, 2)}
-recovery 2: (0, 0) {'A': (100, 2)}
-```
+| Recovery run | Changes applied | Disk |
+|---|---|---|
+| first | 1 | A = 100 |
+| second | 0 | A = 100 |
 
-The first recovery repeated one change, the second saw that the page's `page_lsn` already equals the record number and did nothing. This property is called the **idempotence** of recovery.
+The second recovery saw that the page's `page_lsn` already equals the record number and did nothing. This property is called the **idempotence** of recovery.
+
 
 ## The uncommitted vanishes
 
-The log on disk holds only what was flushed. Records left in memory are lost in a crash:
+The log on disk holds only what has been flushed. Records left in memory are lost in a crash.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100)
-db.crash()                                          # the commit was never requested: the log tail is lost
-print("log on disk:", db.log_disk)
-print("recover:", db.recover(), db.disk)
-```
+| Step | Log on disk | Disk: pages |
+|---|---|---|
+| T1 changes `A`, `COMMIT` not called | empty | empty |
+| crash and recovery | empty | empty |
 
-```text
-log on disk: []
-recover: ([], [], 0, 0) {}
-```
+A transaction that did not get to `COMMIT` left no trace. That is as it should be: the client got no confirmation.
 
-A transaction that did not manage to `COMMIT` left no traces. As it should be: the client got no confirmation.
 
 ## The price: fsync
 
-Writing to a file does not yet mean durability: the operating system holds data in its cache. `fsync` forces it to flush data to the device and wait for confirmation. Measure three ways to write 300 records of 100 bytes:
+Writing to a file does not yet mean durability: the operating system keeps the data in a cache. `fsync` makes it flush the data to the device and wait for confirmation.
 
-```python
-import os, time, tempfile
-path = os.path.join(tempfile.mkdtemp(), "wal.bin")
-rec = b"x" * 100
-N = 300
-
-def run(mode):
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
-    t = time.perf_counter()
-    if mode == "fsync every commit":
-        for _ in range(N):
-            os.write(fd, rec); os.fsync(fd)
-    elif mode == "group of 30 commits":
-        for i in range(N):
-            os.write(fd, rec)
-            if i % 30 == 29:
-                os.fsync(fd)
-    else:                                            # no fsync at all
-        for _ in range(N):
-            os.write(fd, rec)
-    elapsed = time.perf_counter() - t
-    os.close(fd)
-    return elapsed
-
-res = {m: run(m) for m in ("fsync every commit", "group of 30 commits", "no fsync")}
-for m, s in res.items():
-    print(f"{m:<20} {s * 1000:8.1f} ms  ({N / s:>9,.0f} commits/s)")
+```mermaid
+sequenceDiagram
+    participant A as Application
+    participant C as OS cache
+    participant D as Disk
+    A->>C: write
+    C-->>A: done (the data is still in memory)
+    A->>C: fsync
+    C->>D: write to the device
+    D-->>C: confirmation
+    C-->>A: done (the data is durable)
 ```
 
-```text
-fsync every commit      266.0 ms  (    1,128 commits/s)
-group of 30 commits      11.4 ms  (   26,230 commits/s)
-no fsync                  1.3 ms  (  239,177 commits/s)
-```
+An example measurement: 300 records of 100 bytes into one file on one machine.
 
-`fsync` on every commit limits speed by the number of disk synchronizations (about 1100 per second on this run), `fsync` per group of 30 commits is more than 20 times faster, no `fsync` is faster still, but data is unprotected. Combining other commits into one `fsync` is called **group commit**: real databases work this way while writing transactions wait for a common synchronization. Numbers depend on the disk and machine; the ratio is what matters.
+| Way | Time | Commits per second |
+|---|---|---|
+| `fsync` on every commit | 266 ms | ~1100 |
+| `fsync` per group of 30 commits | 11 ms | ~26,000 |
+| no `fsync` | 1.3 ms | ~240,000 |
+
+`fsync` on every commit limits the speed to the number of disk syncs, `fsync` per group of 30 commits is more than 20 times faster, without `fsync` it is faster still but the data is not protected. Combining the commits of others into one `fsync` is called **group commit**: real databases work this way while writing transactions wait for a shared sync. The numbers depend on the disk and the machine; the ratio matters.
+
 
 ## WAL in PostgreSQL
 

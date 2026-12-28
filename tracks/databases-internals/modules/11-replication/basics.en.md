@@ -7,9 +7,9 @@ doc: basics
 slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Replication: basics
@@ -20,60 +20,46 @@ updated: 2026-12-15
 
 **Prerequisites:** [WAL and recovery](../04-wal-and-recovery/basics.en.md), [Transactions and ACID](../06-transactions-and-acid/basics.en.md) · **Time:** ~2 h
 
-**Replication** is keeping copies of the same data on several servers. Why: to survive a server failure (availability), to spread reads over several machines (read scaling), to bring data closer to users (latency), to take load off the primary database (reports, backups). The price is that copies diverge while changes are on their way. The module builds a simple replication model in Python 3.14 and then runs real PostgreSQL 17.5 replication: a primary on port 55432 and a replica on 55433. Output is copied from a run.
+**Replication** is keeping copies of the same data on several servers. Why: to survive a server failure (availability), to spread reads over several machines (read scaling), to bring data closer to users (latency), to take load off the primary database (reports, backups). The price is that copies diverge while changes are on their way. The module walks through replica lag step by step and then runs real PostgreSQL 17.5 replication: a primary on port 55432 and a replica on 55433.
 
 ## Leader and followers
 
 The most common scheme is **leader–follower** (primary–replica): all writes go to the **leader** (primary), which appends them to the log ([WAL](../04-wal-and-recovery/basics.en.md)) and sends the log to the **followers** (replicas, standbys); followers apply the records in the same order. Reads can go to any copy, writes only to the leader.
 
-## A model: lag
+## Replica lag
 
-A model: a leader and several replicas, each with its own log delivery delay (in abstract ticks).
+Take a primary and two replicas, each with its own delay of log delivery (in abstract ticks): replica 0 lags by 3 ticks, replica 1 by 6. A client writes `x = v1` at `t = 0` and `x = v2` at `t = 10`.
 
-```python
-class Cluster:
-    """One primary and several replicas. Every write is appended to the primary log and shipped to each replica after its delay."""
-    def __init__(self, delays, sync=0):
-        self.delays, self.sync, self.log = delays, sync, []       # log: (time, key, value)
-
-    def write(self, t, key, value):
-        self.log.append((t, key, value))
-        arrivals = sorted(t + dl for dl in self.delays)
-        return t if self.sync == 0 else arrivals[self.sync - 1]   # time when the client gets the acknowledgement
-
-    def read(self, i, t, key):
-        """What replica i shows at time t: the last shipped value of the key."""
-        shown = [v for (wt, k, v) in self.log if k == key and wt + self.delays[i] <= t]
-        return shown[-1] if shown else None
-
-    def survivors(self, crash_t):
-        """Failover: the replica that received the most entries before the primary crashed becomes the new primary."""
-        got = [sum(1 for (wt, _, _) in self.log if wt + dl <= crash_t) for dl in self.delays]
-        best = max(range(len(got)), key=lambda i: got[i])
-        return best, got[best]
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Primary
+    participant R0 as Replica 0 (+3)
+    participant R1 as Replica 1 (+6)
+    C->>P: t=0: x = v1
+    P-->>C: acknowledged (t=0)
+    C->>R0: t=1: read x
+    R0-->>C: empty
+    P-)R0: v1 arrived (t=3)
+    P-)R1: v1 arrived (t=6)
+    C->>P: t=10: x = v2
+    P-)R0: v2 arrived (t=13)
+    C->>R0: t=13: read x
+    R0-->>C: v2
+    C->>R1: t=13: read x
+    R1-->>C: v1
+    P-)R1: v2 arrived (t=16)
 ```
 
-```python
-# (class Cluster from above)
-c = Cluster(delays=[3, 6])                       # replica 0 lags by 3 ticks, replica 1 by 6
-ack = c.write(0, "x", "v1")
-print("write acknowledged at t =", ack)
-print("read at t=1 (replica 0):", c.read(0, 1, "x"), " <- read-your-writes broken")
-print("read at t=3 (replica 0):", c.read(0, 3, "x"))
-c.write(10, "x", "v2")
-print("t=13: replica 0 ->", c.read(0, 13, "x"), "| replica 1 ->", c.read(1, 13, "x"))
-print("a client that asks replica 0 and then replica 1 sees:", c.read(0, 13, "x"), "then", c.read(1, 13, "x"), " <- time goes backwards")
-```
+| Moment of the read | Replica 0 | Replica 1 |
+|---|---|---|
+| `t = 1` | empty | empty |
+| `t = 3` | `v1` | empty |
+| `t = 13` | `v2` | `v1` |
+| `t = 16` | `v2` | `v2` |
 
-```text
-write acknowledged at t = 0
-read at t=1 (replica 0): None  <- read-your-writes broken
-read at t=3 (replica 0): v1
-t=13: replica 0 -> v2 | replica 1 -> v1
-a client that asks replica 0 and then replica 1 sees: v2 then v1  <- time goes backwards
-```
+The write was acknowledged to the client at `t = 0` (the primary does not wait for replicas), but replica 0 is still empty at `t = 1` and shows the value only from `t = 3`. This breaks **read-your-writes**: the client wrote and does not see its own write. The second problem is **monotonic reads**: if the client at `t = 13` asks the fast replica first (`v2`) and then the slow one (`v1`), time goes backwards for it. Both anomalies follow from **asynchronous** replication: the data arrives with a delay, the **replication lag**.
 
-The write is acknowledged to the client at `t = 0` (the leader does not wait for replicas), but a replica with a delay of 3 ticks shows `None` at `t = 1` and the value only at `t = 3`. This breaks **read-your-writes**: the client wrote and does not see its own write. The second problem is **monotonic reads**: if a client first asks the fast replica (`v2`) and then the slow one (`v1`), time goes backwards for it. Both anomalies are a consequence of **asynchronous** replication: data arrives late, with **replication lag**.
 
 ## PostgreSQL physical replication
 

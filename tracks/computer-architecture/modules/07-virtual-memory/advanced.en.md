@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, virtual-memory, page-table, tlb, interrupts, dma]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Virtual memory and I/O: advanced
@@ -22,94 +22,54 @@ updated: 2026-12-08
 
 In x86-64 with 4 levels a 48-bit address splits into four 9-bit indices and a 12-bit offset.
 
-```python
-def indices(va):
-    offset = va & 0xFFF
-    return [(va >> shift) & 0x1FF for shift in (39, 30, 21, 12)], offset
+The address `0x00007F1234567ABC` split into parts:
 
-print(indices(0x00007F1234567ABC))
+| Level 1 (bits 47–39) | Level 2 (bits 38–30) | Level 3 (bits 29–21) | Level 4 (bits 20–12) | Offset (bits 11–0) |
+|---|---|---|---|---|
+| 254 | 72 | 418 | 359 | 2748 |
+
+```mermaid
+flowchart LR
+    r["level 1 table"] -->|"read 1"| t2["level 2 table"]
+    t2 -->|"read 2"| t3["level 3 table"]
+    t3 -->|"read 3"| t4["level 4 table"]
+    t4 -->|"read 4"| f["frame 42"]
 ```
 
-```text
-([254, 72, 418, 359], 2748)
-```
-
-```python
-def make_table():
-    return {}
-
-def map_page(root, va, frame):
-    node = root
-    for shift in (39, 30, 21):
-        node = node.setdefault(va >> shift & 0x1FF, make_table())
-    node[va >> 12 & 0x1FF] = frame
-
-def walk(root, va):
-    node, reads = root, 0
-    for shift in (39, 30, 21, 12):
-        node = node[va >> shift & 0x1FF]
-        reads += 1
-    return node * 4096 + (va & 0xFFF), reads
-
-root = make_table()
-map_page(root, 0x400000, 42)
-print(walk(root, 0x400123))
-```
-
-```text
-(172323, 4)
-```
+If virtual address `0x400000` is mapped to frame 42, then address `0x400123` translates to 42 × 4096 + `0x123` = 172,323, and the translation costs four memory reads. Lower-level tables exist only for the ranges that have mappings.
 
 ## TLB
 
 Without a translation cache every access would cost four more. Huge pages cover far more memory with the same number of TLB entries.
 
-```python
-from collections import OrderedDict
+A 64-entry TLB with LRU, the program walks 256 pages of 4 KiB (1 MiB) four times:
 
-def tlb_hit_rate(addresses, entries=64, page=4096):
-    tlb, hits = OrderedDict(), 0
-    for a in addresses:
-        n = a // page
-        if n in tlb:
-            hits += 1
-            tlb.move_to_end(n)
-        else:
-            tlb[n] = True
-            if len(tlb) > entries:
-                tlb.popitem(last=False)
-    return round(hits / len(addresses), 3)
-
-scan = [i * 4096 for i in range(256)] * 4                 # touch 256 pages repeatedly (1 MiB)
-print(tlb_hit_rate(scan), tlb_hit_rate(scan, page=2 * 1024 * 1024))
-```
-
-```text
-0.0 0.999
-```
+| Page size | TLB entries needed | Hit rate |
+|---|---|---|
+| 4 KiB | 256, more than the capacity: an entry is evicted before it is used again | 0% |
+| 2 MiB | 1 | 99.9% |
 
 ## Page replacement
 
 When frames run out, some page is evicted. FIFO exhibits Belady's anomaly: more memory, more faults.
 
-```python
-def run(references, frames):
-    memory, faults = [], 0
-    for page in references:
-        if page not in memory:
-            faults += 1
-            if len(memory) == frames:
-                memory.pop(0)                  # FIFO replacement
-            memory.append(page)
-    return faults
+FIFO, page references 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5. A cell shows the frames after the reference, from the oldest page to the newest; `*` marks a fault.
 
-refs = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
-print(run(refs, 3), run(refs, 4))
-```
-
-```text
-9 10
-```
+| Reference | 3 frames | 4 frames |
+|---|---|---|
+| 1 | 1 `*` | 1 `*` |
+| 2 | 1 2 `*` | 1 2 `*` |
+| 3 | 1 2 3 `*` | 1 2 3 `*` |
+| 4 | 2 3 4 `*` | 1 2 3 4 `*` |
+| 1 | 3 4 1 `*` | 1 2 3 4 |
+| 2 | 4 1 2 `*` | 1 2 3 4 |
+| 5 | 1 2 5 `*` | 2 3 4 5 `*` |
+| 1 | 1 2 5 | 3 4 5 1 `*` |
+| 2 | 1 2 5 | 4 5 1 2 `*` |
+| 3 | 2 5 3 `*` | 5 1 2 3 `*` |
+| 4 | 5 3 4 `*` | 1 2 3 4 `*` |
+| 5 | 5 3 4 | 2 3 4 5 `*` |
+| total faults | 9 | 10 |
 
 ## Best practices
 

@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, virtualization, hypervisor, containers, namespaces, cgroups]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Virtualization and containers: basics
@@ -57,75 +57,39 @@ One physical server is shared by many systems: isolated, movable between machine
 
 The guest believes it runs on hardware. Ordinary instructions execute directly, while privileged ones hand control to the hypervisor (VM exit).
 
-```python
-class Hypervisor:
-    def __init__(self):
-        self.virtual_cr3 = {}                          # per-guest copy of privileged state
-        self.exits = 0
-
-    def run(self, guest, instructions):
-        for op, arg in instructions:
-            if op in ("load_cr3", "halt"):             # privileged: trap and emulate
-                self.exits += 1
-                if op == "load_cr3":
-                    self.virtual_cr3[guest] = arg
-            # everything else runs directly on the CPU
-        return self.exits
-
-h = Hypervisor()
-program = [("add", 1), ("load_cr3", 100), ("add", 2), ("halt", None)]
-print(h.run("vm1", program), h.virtual_cr3)
+```mermaid
+sequenceDiagram
+    participant G as Guest vm1
+    participant CPU as Processor
+    participant H as Hypervisor
+    G->>CPU: add 1 (runs directly)
+    G->>H: load_cr3 100: VM exit
+    H->>H: save the guest's virtual CR3
+    H-->>G: continue
+    G->>CPU: add 2 (directly)
+    G->>H: halt: VM exit
 ```
 
-```text
-2 {'vm1': 100}
-```
+Two of the four instructions are privileged: two exits to the hypervisor.
 
 ## Container: what is visible
 
 A PID namespace gives processes their own numbering.
 
-```python
-class PidNamespace:
-    def __init__(self):
-        self.next, self.inside = 1, {}
-
-    def spawn(self, host_pid):
-        self.inside[self.next] = host_pid
-        self.next += 1
-        return self.next - 1
-
-a, b = PidNamespace(), PidNamespace()
-print(a.spawn(4021), a.spawn(4022), b.spawn(5100))
-print(a.inside, b.inside)
-```
-
-```text
-1 2 1
-{1: 4021, 2: 4022} {1: 5100}
-```
+| Process | PID on the host | PID inside container A | PID inside container B |
+|---|---|---|---|
+| first in A | 4021 | 1 | not visible |
+| second in A | 4022 | 2 | not visible |
+| first in B | 5100 | not visible | 1 |
 
 ## Container: how much
 
-```python
-class CGroup:
-    def __init__(self, memory_max, cpu_quota, period=100_000):
-        self.memory_max, self.used = memory_max, 0
-        self.cpus = cpu_quota / period
+A group has a memory limit of 100 units and a CPU quota of 50,000 µs per period of 100,000 µs, that is half a processor:
 
-    def charge(self, size):
-        if self.used + size > self.memory_max:
-            return "OOM"
-        self.used += size
-        return "ok"
-
-g = CGroup(memory_max=100, cpu_quota=50_000)
-print(g.charge(60), g.charge(60), g.cpus)
-```
-
-```text
-ok OOM 0.5
-```
+| Memory request | Used after | Result |
+|---|---|---|
+| 60 | 60 | allocated |
+| 60 more | 120 > 100 | OOM: a process in the group is killed |
 
 ## Beginner mistakes
 
@@ -157,8 +121,8 @@ same kernel in both containers: yes
 
 ### Walkthrough
 
-- Inside the container the shell got PID 1 and `/proc` shows only three processes, the shell itself and the two commands of the pipeline: the PID namespace hides the other processes of the host. This is what the `PidNamespace` class above models.
-- Without limits `memory.max` is `max`: there is no limit. With the flags `--memory=64m --cpus=0.5` the cgroup files contain `67108864` (64 MiB in bytes) and `50000 100000`: processes may use 50,000 µs of every 100,000, that is half a processor. Docker only wrote the numbers and the kernel enforces the limits, as in the `CGroup` model.
+- Inside the container the shell got PID 1 and `/proc` shows only three processes, the shell itself and the two commands of the pipeline: the PID namespace hides the other processes of the host. This is the numbering from the table about PID namespaces above.
+- Without limits `memory.max` is `max`: there is no limit. With the flags `--memory=64m --cpus=0.5` the cgroup files contain `67108864` (64 MiB in bytes) and `50000 100000`: processes may use 50,000 µs of every 100,000, that is half a processor. Docker only wrote the numbers and the kernel enforces the limits, as in the table of group limits above.
 - A program trying to occupy and touch 200 MiB under a limit of 64 MiB got `SIGKILL` from the kernel (the OOM killer): the exit code 137 = 128 + 9. Without touching pages the limit would not have fired as [module 06](../06-memory-management/basics.en.md) showed: resident memory is counted.
 - Two containers run on one kernel (`uname -r` is the same): a container is isolated processes and not a separate OS. A virtual machine would have its own kernel.
 

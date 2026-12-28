@@ -8,7 +8,7 @@ slug: 12-partitioning-and-hashing
 part: 3
 tags: [partitioning, sharding, consistent-hashing, rendezvous-hashing, virtual-nodes, rebalancing, hot-key, range-partitioning]
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Quiz: partitioning and hashing
@@ -40,7 +40,7 @@ updated: 2026-12-16
 
 <details><summary>Answer</summary>
 
-**C.** The model gave 80.3%. About 20% is the ring and rendezvous.
+**C.** The remainders of division by 4 and by 5 coincide for only a fifth of the keys, so about 80% move. About 20% is the ring and rendezvous.
 → [Basics](basics.en.md)
 
 </details>
@@ -54,7 +54,7 @@ updated: 2026-12-16
 
 <details><summary>Answer</summary>
 
-**D.** Verified: 0 moves to any other node.
+**D.** A new node takes only the arcs before its points; nothing is shuffled between the old nodes.
 → [Basics](basics.en.md)
 
 </details>
@@ -110,7 +110,7 @@ updated: 2026-12-16
 
 <details><summary>Answer</summary>
 
-**D.** Verified: 1000 writes into one partition. Scans are in fact efficient.
+**D.** Fresh keys are greater than all earlier ones and land in the last range. Scans are in fact efficient.
 → [Advanced](advanced.en.md)
 
 </details>

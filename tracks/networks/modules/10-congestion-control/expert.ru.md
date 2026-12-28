@@ -9,7 +9,7 @@ part: 3
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Управление перегрузкой: экспертная теория
@@ -61,26 +61,11 @@ updated: 2026-12-09
 
 ### Окно, а не канал
 
-```python
-def required_window(bits_per_second, rtt):
-    """Bytes in flight needed to keep the path full."""
-    return bits_per_second / 8 * rtt
-
-
-def max_throughput_mbps(window_bytes, rtt):
-    return window_bytes * 8 / rtt / 1e6
-
-
-print(required_window(1e9, 0.080))                       # 1 Gbit/s, 80 ms (transcontinental)
-print(round(max_throughput_mbps(65535, 0.080), 1))        # the classic 64 KB window
-print(round(max_throughput_mbps(65535 << 7, 0.080)))      # window scale 7 (RFC 7323): x128
-```
-
-```text
-10000000.0
-6.6
-839
-```
+| Путь: 1 Гбит/с, RTT 80 мс | Значение |
+|---|---|
+| нужно байт в полёте | 10 000 000 |
+| скорость при окне 65 535 байт | 6,6 Мбит/с |
+| скорость с масштабированием окна ×128 (RFC 7323) | 839 Мбит/с |
 
 Окно 65 535 байт при RTT 80 мс даёт только 6,6 Мбит/с. С масштабированием окна (множитель 2^7) тот же путь даёт 839 Мбит/с. Чтобы заполнить канал 1 Гбит/с с RTT 80 мс, нужно 10 МБ в полёте.
 
@@ -116,26 +101,13 @@ print(transfer_rounds(10_000_000, rwnd=40))
 
 ### Правило буфера
 
-```python
-def utilization(bdp, buffer):
-    """Average link utilization of one Reno flow in steady state.
-    The window saws between capacity/2 and capacity, capacity = bdp + buffer (in segments)."""
-    capacity = bdp + buffer
-    low, high = capacity // 2, capacity
-    windows = range(low, high + 1)
-    return sum(min(w, bdp) for w in windows) / len(windows) / bdp
+Окно одного потока Reno «пилит» между половиной и полной вместимостью пути `BDP + буфер`; при BDP = 100 сегментов:
 
-
-bdp = 100
-for buffer in (0, 50, 100):
-    print(f"buffer = {buffer:>3} segments: {utilization(bdp, buffer):.0%}")
-```
-
-```text
-buffer =   0 segments: 75%
-buffer =  50 segments: 96%
-buffer = 100 segments: 100%
-```
+| Буфер узкого места | Средняя загрузка канала |
+|---|---|
+| 0 сегментов | 75% |
+| 50 сегментов | 96% |
+| 100 сегментов | 100% |
 
 Если буфер узкого места равен нулю, один поток Reno использует канал на 75%; при буфере 50 сегментов (полбуфера BDP) — 96%; при буфере, равном BDP, — 100%. Отсюда классическое правило «буфер = BDP», но для большого числа потоков буфер можно уменьшить.
 

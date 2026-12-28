@@ -7,9 +7,9 @@ doc: expert
 slug: 07-cap-and-pacelc
 part: 2
 tags: [cap-theorem, pacelc, partition-tolerance, availability, linearizability, latency-consistency-tradeoff, network-partition]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # CAP and PACELC: expert
@@ -28,11 +28,11 @@ updated: 2026-12-15
 
 **Harvest and yield.** Brewer's refinement: instead of "answer or not" a system may answer **partially** (less complete data, harvest) or reject some requests (yield). It is a way to degrade gradually. ⚠️ From literature.
 
-**What was verified.** On the model: CP accepts 50/50 on the majority side and 0/50 on the minority side; AP — 50/50 on both; after the merge in AP a write acknowledged to a client is absent from the final state; the write latency equals the `W`-th fastest answer (1, 40, 120 ms).
+**What the models show.** CP accepts 50/50 on the majority side and 0/50 on the minority side; AP — 50/50 on both; after the merge in AP a write acknowledged to a client is absent from the final state; the write latency equals the `W`-th fastest answer (1, 40, 120 ms).
 
 **Criticism of "CP/AP".** Many systems are strictly neither: linearizable stores have windows of minority unavailability on a partition, while "AP" systems give linearizability on individual operations (⚠️ from literature: Kleppmann, "Please stop calling databases CP or AP").
 
-> ⚠️ Verify: the CAP proof sketch, exact definitions, harvest/yield, the PACELC classification and the criticism of CP/AP are described from literature; the CP and AP models with a partition and the quorum latency calculation were verified by running.
+> ⚠️ Verify: the CAP proof sketch, exact definitions, harvest/yield, the PACELC classification and the criticism of CP/AP are described from literature; the CP and AP models with a partition and the quorum latency calculation are worked through in the basics.
 
 ## Reference
 
@@ -60,11 +60,11 @@ P cannot be chosen: the C/A choice arises only on a partition.
 
 ### Gotcha 2. CP refuses only the minority
 
-The majority accepted 50 of 50 (verified).
+The majority accepted 50 of 50.
 
 ### Gotcha 3. AP may lose an acknowledged write
 
-`x1` was acknowledged, the final is `y1` (verified).
+`x1` was acknowledged, the final is `y1`.
 
 ### Gotcha 4. A is not about low latency
 
@@ -72,7 +72,7 @@ In the theorem — any answer in finite time; speed is PACELC.
 
 ### Gotcha 5. Consistency costs latency without a partition
 
-W=1 — 1 ms, W=2 — 40 ms, W=3 — 120 ms (verified).
+W=1 — 1 ms, W=2 — 40 ms, W=3 — 120 ms.
 
 ### Gotcha 6. A product is not just CP or AP
 
@@ -97,7 +97,7 @@ During a network partition one cannot provide both linearizability and availabil
 
 </details>
 
-**2. (Trick) (Trick) Can one "choose" CA?**
+**2. (Trick) Can one "choose" CA?**
 
 <details><summary>Answer</summary>
 
@@ -121,7 +121,7 @@ Accepts writes on both sides; merges after restoration, a loss is possible.
 
 </details>
 
-**5. (Trick) (Trick) Does A in CAP mean "a fast answer"?**
+**5. (Trick) Does A in CAP mean "a fast answer"?**
 
 <details><summary>Answer</summary>
 
@@ -153,7 +153,7 @@ Keep conflicting versions or use convergent types (CRDTs).
 
 </details>
 
-**9. (Trick) (Trick) Why can't you just call a store "AP"?**
+**9. (Trick) Why can't you just call a store "AP"?**
 
 <details><summary>Answer</summary>
 
@@ -204,4 +204,3 @@ PACELC: Partition → A/C; Else → Latency/Consistency; the W-th fastest replic
 - Abadi. Consistency Tradeoffs in Modern Distributed Database System Design, IEEE Computer 2012
 - Kleppmann. Please stop calling databases CP or AP (martin.kleppmann.com, 2015)
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 9 (O'Reilly)
-- Python: sorted

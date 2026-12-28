@@ -7,9 +7,9 @@ doc: expert
 slug: 08-locking-and-isolation
 part: 2
 tags: [locks, two-phase-locking, deadlock, write-skew, ssi, select-for-update, skip-locked, advisory-locks, lock-modes, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Locking and isolation: expert
@@ -20,9 +20,9 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**Granularity and intentions.** One can lock a database, table, page or row. Fine granularity raises concurrency but costs memory and time. To coordinate locks at different levels **intention locks** (IS/IX) are used: a transaction about to lock a row first marks the table "locks will exist inside". A request to lock the whole table is then checked quickly against the table without scanning rows. In PostgreSQL the table locks (`ROW SHARE`, `ROW EXCLUSIVE`, …) play this role, and rows are locked in `xmax` (verified: `pg_locks` shows no rows, only `RowExclusiveLock` on the table and index).
+**Granularity and intentions.** One can lock a database, table, page or row. Fine granularity raises concurrency but costs memory and time. To coordinate locks at different levels **intention locks** (IS/IX) are used: a transaction about to lock a row first marks the table "locks will exist inside". A request to lock the whole table is then checked quickly against the table without scanning rows. In PostgreSQL the table locks (`ROW SHARE`, `ROW EXCLUSIVE`, …) play this role, and rows are locked in `xmax` (`pg_locks` shows no rows, only `RowExclusiveLock` on the table and index).
 
-**Table lock modes.** Eight modes from the weak `ACCESS SHARE` (`SELECT`) to `ACCESS EXCLUSIVE` (`ALTER TABLE`, `DROP`, `VACUUM FULL`, `TRUNCATE`). `ROW EXCLUSIVE` is taken by `INSERT`/`UPDATE`/`DELETE`; it is compatible with itself, so writers of different rows do not interfere. `SHARE` (index creation) is incompatible with `ROW EXCLUSIVE`: while an index is being built, writes wait. `ACCESS EXCLUSIVE` is incompatible with everything, including `SELECT` (verified: a waiting `ALTER` also queued a later `SELECT`).
+**Table lock modes.** Eight modes from the weak `ACCESS SHARE` (`SELECT`) to `ACCESS EXCLUSIVE` (`ALTER TABLE`, `DROP`, `VACUUM FULL`, `TRUNCATE`). `ROW EXCLUSIVE` is taken by `INSERT`/`UPDATE`/`DELETE`; it is compatible with itself, so writers of different rows do not interfere. `SHARE` (index creation) is incompatible with `ROW EXCLUSIVE`: while an index is being built, writes wait. `ACCESS EXCLUSIVE` is incompatible with everything, including `SELECT` (a waiting `ALTER` also queued a later `SELECT`).
 
 **Row lock modes.** Four: `FOR UPDATE` (the strongest), `FOR NO KEY UPDATE` (taken by a plain `UPDATE` that does not change a key), `FOR SHARE`, `FOR KEY SHARE` (taken by foreign key checks). The last one allows updating non-key columns of the parent row while it is referenced.
 
@@ -36,25 +36,25 @@ updated: 2026-12-15
 
 **Escalation.** Some DBMSs replace many fine locks with one coarse lock (lock escalation, SQL Server) to save memory; the cost is lost concurrency. In PostgreSQL row locks take no lock manager memory and there is no escalation.
 
-> ⚠️ Verify: table and row lock modes, SIREAD locks, InnoDB next-key locks and SQL Server escalation are described from documentation and literature (PostgreSQL documentation; Cahill et al., 2008); the lock manager model, `pg_locks`, the `ALTER` queue, the deadlock, write skew at `REPEATABLE READ`/`SERIALIZABLE`, `FOR UPDATE`, `SKIP LOCKED`/`NOWAIT` and advisory locks were verified by running.
+> ⚠️ Verify: table and row lock modes, SIREAD locks, InnoDB next-key locks and SQL Server escalation are described from documentation and literature (PostgreSQL documentation; Cahill et al., 2008); `pg_locks`, the `ALTER` queue, the deadlock, write skew at `REPEATABLE READ`/`SERIALIZABLE`, `FOR UPDATE`, `SKIP LOCKED`/`NOWAIT` and advisory locks were verified by running.
 
 ## Reference
 
 | Table mode | Taken by | Incompatible with |
 |---|---|---|
-| `ACCESS SHARE` | `SELECT` | only `ACCESS EXCLUSIVE` (verified) |
+| `ACCESS SHARE` | `SELECT` | only `ACCESS EXCLUSIVE` |
 | `ROW EXCLUSIVE` | `INSERT`/`UPDATE`/`DELETE` (verified in `pg_locks`) | `SHARE` and stronger |
 | `SHARE` | `CREATE INDEX` | `ROW EXCLUSIVE` and up |
-| `ACCESS EXCLUSIVE` | `ALTER TABLE`, `DROP`, `TRUNCATE`, `VACUUM FULL` | everything (verified: a waiting `ALTER` blocks `SELECT`) |
+| `ACCESS EXCLUSIVE` | `ALTER TABLE`, `DROP`, `TRUNCATE`, `VACUUM FULL` | everything (a waiting `ALTER` blocks `SELECT`) |
 
 | Row lock | Taken by |
 |---|---|
 | `FOR UPDATE` | an explicit query, `DELETE`, `UPDATE` of a key |
 | `FOR NO KEY UPDATE` | a plain `UPDATE` |
 | `FOR SHARE` / `FOR KEY SHARE` | an explicit query / a foreign key check |
-| `SKIP LOCKED` / `NOWAIT` | skip busy rows / an immediate error (verified) |
+| `SKIP LOCKED` / `NOWAIT` | skip busy rows / an immediate error |
 
-| Setting | Default (verified) |
+| Setting | Default |
 |---|---|
 | `deadlock_timeout` | 1s |
 | `lock_timeout` | 0 (no limit) |
@@ -63,22 +63,22 @@ updated: 2026-12-15
 | Problem | What protects |
 |---|---|
 | lost update | `FOR UPDATE`, `REPEATABLE READ` (an error), an optimistic version |
-| write skew | `SERIALIZABLE` (verified), `FOR UPDATE` on the rows checked (verified), constraints |
+| write skew | `SERIALIZABLE`, `FOR UPDATE` on the rows checked, constraints |
 | deadlock | a single lock order, short transactions, a retry |
 
 ## Gotchas
 
 ### Gotcha 1. A reader queues behind `ALTER`
 
-A `SELECT`, compatible with the holder, waits for the `ALTER TABLE` ahead of it (verified).
+A `SELECT`, compatible with the holder, waits for the `ALTER TABLE` ahead of it.
 
 ### Gotcha 2. Row locks are not in `pg_locks`
 
-After an `UPDATE` of three rows `pg_locks` shows only the table, the index and the transaction id (verified).
+After an `UPDATE` of three rows `pg_locks` shows only the table, the index and the transaction id.
 
 ### Gotcha 3. `REPEATABLE READ` does not protect against write skew
 
-The number on call became 0 (verified); `SERIALIZABLE` or a lock protects.
+The number on call became 0; `SERIALIZABLE` or a lock protects.
 
 ### Gotcha 4. `SERIALIZABLE` without a retry is a bug
 
@@ -90,7 +90,7 @@ Existing rows are locked; an insert of a new matching row passes (a phantom).
 
 ### Gotcha 6. Different lock order
 
-Two transactions walking the rows in opposite order gave `deadlock detected` (verified).
+Two transactions walking the rows in opposite order gave `deadlock detected`.
 
 ## Code review checklist
 
@@ -120,7 +120,7 @@ A transaction only acquires locks and releases them all at the end; nobody sees 
 
 </details>
 
-**3. (Trick) (Trick) How many entries in `pg_locks` does an `UPDATE` of three rows create?**
+**3. (Trick) How many entries in `pg_locks` does an `UPDATE` of three rows create?**
 
 <details><summary>Answer</summary>
 
@@ -136,7 +136,7 @@ To skip locked rows: queue workers take different jobs without waiting.
 
 </details>
 
-**5. (Trick) (Trick) Why does a `SELECT` wait although locks do not obstruct readers?**
+**5. (Trick) Why does a `SELECT` wait although locks do not obstruct readers?**
 
 <details><summary>Answer</summary>
 
@@ -168,7 +168,7 @@ The transactions wrote different rows — no write conflict; snapshot isolation 
 
 </details>
 
-**9. (Trick) (Trick) What happened at `SERIALIZABLE` in the second example?**
+**9. (Trick) What happened at `SERIALIZABLE` in the second example?**
 
 <details><summary>Answer</summary>
 

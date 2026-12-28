@@ -7,9 +7,9 @@ doc: basics
 slug: 02-btree
 part: 1
 tags: [btree, b-plus-tree, index, page-split, leaf-density, deduplication, amcheck, fan-out, uuid-keys]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # B-деревья: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Пререквизиты:** [хранение и страницы](../01-storage-and-pages/basics.ru.md), [SQL: индексы](../../../sql/modules/10-indexes/basics.ru.md) · **Время:** ~2 ч
 
-B-дерево — структура данных, на которой построены почти все индексы реляционных баз. Модуль объясняет, почему дерево широкое и невысокое, как работают поиск, обход диапазона и вставка с разделением страниц. Структура реализована на Python 3.14, а реальные страницы индекса показаны на PostgreSQL 17.5 (`pageinspect`, `pgstattuple`, `amcheck`). Вывод скопирован из запуска.
+B-дерево — структура данных, на которой построены почти все индексы реляционных баз. Модуль объясняет, почему дерево широкое и невысокое, как работают поиск, обход диапазона и вставка с разделением страниц. Структура разобрана на схемах, а реальные страницы индекса показаны на PostgreSQL 17.5 (`pageinspect`, `pgstattuple`, `amcheck`).
 
 ## Зачем нужно дерево
 
@@ -28,24 +28,16 @@ B-дерево — структура данных, на которой пост
 
 **B-дерево** делает узел равным странице: в нём сотни ключей и сотни ссылок на дочерние узлы. Дерево получается широким и низким: миллиард ключей лежит в 4–5 уровнях.
 
-```python
-import math
-# height of a B-tree with a given fan-out: levels = ceil(log_fanout(rows))
-for rows in (1_000, 1_000_000, 1_000_000_000):
-    for fan in (100, 400):
-        print(f"rows={rows:>13,}  fan-out={fan:>3}  levels={math.ceil(math.log(rows, fan))}")
-```
+Высота — это `ceil(log_fanout(rows))`, где fan-out — число детей узла:
 
-```text
-rows=        1,000  fan-out=100  levels=2
-rows=        1,000  fan-out=400  levels=2
-rows=    1,000,000  fan-out=100  levels=3
-rows=    1,000,000  fan-out=400  levels=3
-rows=1,000,000,000  fan-out=100  levels=5
-rows=1,000,000,000  fan-out=400  levels=4
-```
+| Строк | Уровней при fan-out 100 | Уровней при fan-out 400 |
+|---|---|---|
+| 1000 | 2 | 2 |
+| 1 000 000 | 3 | 3 |
+| 1 000 000 000 | 5 | 4 |
 
-Высота — это `ceil(log_fanout(rows))`, где fan-out — число детей узла. Рост данных в 1000 раз добавляет один-два уровня.
+Рост данных в 1000 раз добавляет один-два уровня.
+
 
 ## B+-дерево
 
@@ -55,134 +47,49 @@ rows=1,000,000,000  fan-out=400  levels=4
 - **листья** хранят ключи и значения (в индексе — адреса строк таблицы);
 - листья **связаны в список** (`next`): диапазон читается движением вдоль листьев, без подъёма к корню.
 
-Реализация на Python (порядок `order` — максимальное число ключей в узле):
-
-```python
-class Node:
-    def __init__(self, leaf):
-        self.leaf = leaf
-        self.keys = []          # separator keys (inner) or real keys (leaf)
-        self.kids = []          # children (inner) or values (leaf)
-        self.next = None        # right sibling of a leaf: range scans follow it
-
-class BPlusTree:
-    def __init__(self, order=4):
-        self.order = order      # max keys per node
-        self.root = Node(leaf=True)
-        self.splits = 0
-
-    def _find_leaf(self, key):
-        node, path = self.root, []
-        while not node.leaf:
-            i = sum(1 for k in node.keys if key >= k)   # child to descend into
-            path.append((node, i))
-            node = node.kids[i]
-        return node, path
-
-    def search(self, key):
-        leaf, _ = self._find_leaf(key)
-        return leaf.kids[leaf.keys.index(key)] if key in leaf.keys else None
-
-    def range(self, lo, hi):
-        leaf, _ = self._find_leaf(lo)
-        while leaf:
-            for k, v in zip(leaf.keys, leaf.kids):
-                if k > hi:
-                    return
-                if k >= lo:
-                    yield k, v
-            leaf = leaf.next                            # walk along the leaf level
-
-    def insert(self, key, value):
-        leaf, path = self._find_leaf(key)
-        i = sum(1 for k in leaf.keys if k < key)
-        leaf.keys.insert(i, key)
-        leaf.kids.insert(i, value)
-        node = leaf
-        while len(node.keys) > self.order:              # overflow: split in half
-            self.splits += 1
-            mid = len(node.keys) // 2
-            right = Node(node.leaf)
-            if node.leaf:
-                right.keys, right.kids = node.keys[mid:], node.kids[mid:]
-                node.keys, node.kids = node.keys[:mid], node.kids[:mid]
-                right.next, node.next = node.next, right
-                sep = right.keys[0]                     # copied up: the key stays in the leaf
-            else:
-                sep = node.keys[mid]                    # moved up
-                right.keys, right.kids = node.keys[mid + 1:], node.kids[mid + 1:]
-                node.keys, node.kids = node.keys[:mid], node.kids[:mid + 1]
-            if not path:                                # the root split: the tree grows by one level
-                root = Node(leaf=False)
-                root.keys, root.kids = [sep], [node, right]
-                self.root = root
-                return
-            parent, pos = path.pop()
-            parent.keys.insert(pos, sep)
-            parent.kids.insert(pos + 1, right)
-            node = parent
-
-    def height(self):
-        h, node = 1, self.root
-        while not node.leaf:
-            node, h = node.kids[0], h + 1
-        return h
-
-    def leaves(self):
-        node = self.root
-        while not node.leaf:
-            node = node.kids[0]
-        while node:
-            yield node
-            node = node.next
-
-    def dump(self):
-        level = [self.root]
-        while level:
-            print("  ".join("[" + " ".join(map(str, n.keys)) + "]" for n in level))
-            level = [c for n in level if not n.leaf for c in n.kids]
+```mermaid
+flowchart TD
+    R["корень: 5 · 10 · 17 · 25"] --> L1["1 3"]
+    R --> L2["5 6 7"]
+    R --> L3["10 12"]
+    R --> L4["17 20"]
+    R --> L5["25 30 40"]
+    L1 -.->|next| L2
+    L2 -.->|next| L3
+    L3 -.->|next| L4
+    L4 -.->|next| L5
 ```
+
+В этой схеме узел вмещает не больше четырёх ключей (порядок `order = 4`). Ключ меньше 5 лежит в первом листе, от 5 до 9 — во втором и так далее: разделитель равен наименьшему ключу правого поддерева.
+
 
 ## Поиск и диапазон
 
-Поиск спускается от корня к листу, выбирая ребёнка по разделителям: в каждом узле нужно сравнить ключ с одним узлом, а не со всем набором данных. Диапазон находит первый лист и идёт по цепочке `next`:
+Поиск спускается от корня к листу, выбирая ребёнка по разделителям: в каждом узле нужно сравнить ключ с одним узлом, а не со всем набором данных. Диапазон находит первый лист и идёт по цепочке `next`.
 
-```python
-# (class BPlusTree from above)
-t = BPlusTree(order=4)
-for k in range(1, 41):
-    t.insert(k, k * 10)
-print("search 17:", t.search(17), " search 99:", t.search(99))
-print("range 14..22:", [k for k, _ in t.range(14, 22)])
-```
+| Запрос к дереву из схемы выше | Путь | Результат |
+|---|---|---|
+| найти 12 | корень → лист `10 12` (10 ≤ 12 < 17) | найден |
+| найти 99 | корень → лист `25 30 40` | ключа нет |
+| диапазон 6–20 | корень → лист `5 6 7`, затем по `next`: `10 12`, `17 20` | 6, 7, 10, 12, 17, 20 |
 
-```text
-search 17: 170  search 99: None
-range 14..22: [14, 15, 16, 17, 18, 19, 20, 21, 22]
-```
 
 ## Вставка и разделение
 
 Новый ключ вставляется в нужный лист. Если лист переполнился, он **делится пополам**, а средний ключ поднимается в родителя. Если переполнился и родитель, деление идёт вверх; когда делится корень, дерево **вырастает на один уровень**. Дерево всегда растёт от корня, поэтому все листья остаются на одной глубине.
 
-Вставим двенадцать ключей в дерево с `order = 4`:
+Вставим двенадцать ключей в дерево с `order = 4`: 10, 20, 5, 6, 12, 30, 7, 17, 3, 25, 40, 1.
 
-```python
-# (class BPlusTree from above)
-t = BPlusTree(order=4)
-for k in [10, 20, 5, 6, 12, 30, 7, 17, 3, 25, 40, 1]:
-    t.insert(k, f"row{k}")
-t.dump()
-print("height:", t.height(), "splits:", t.splits)
-```
+| Вставка | Что переполнилось | Разделители корня | Листья после деления |
+|---|---|---|---|
+| 10, 20, 5, 6 | — | нет корня | `5 6 10 20` |
+| 12 | единственный лист | `10` | `5 6` · `10 12 20` |
+| 17 (после 30 и 7) | правый лист | `10 17` | `5 6 7` · `10 12` · `17 20 30` |
+| 40 (после 3 и 25) | правый лист | `10 17 25` | `3 5 6 7` · `10 12` · `17 20` · `25 30 40` |
+| 1 | левый лист | `5 10 17 25` | `1 3` · `5 6 7` · `10 12` · `17 20` · `25 30 40` |
 
-```text
-[5 10 17 25]
-[1 3]  [5 6 7]  [10 12]  [17 20]  [25 30 40]
-height: 2 splits: 4
-```
+Четыре деления превратили один лист в пять листьев, а корень стал внутренним узлом; высота равна 2. Слева направо ключи по-прежнему отсортированы, поэтому обход листьев даёт отсортированный результат.
 
-Первая строка — корень с разделителями `5 10 17 25`, вторая — листья. Четыре деления превратили один лист в пять листьев, а корень стал внутренним узлом. Слева направо ключи по-прежнему отсортированы, поэтому обход листьев даёт отсортированный результат.
 
 ## Индекс в PostgreSQL
 

@@ -8,9 +8,9 @@ slug: 02-time-and-ordering
 part: 1
 levels: [1, 2, 3, 4]
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Time and ordering of events
@@ -33,15 +33,21 @@ Physical clocks of different machines diverge, so timestamps cannot reliably ord
 
 ## Minimal example
 
-```python
-P, Q, R = VClock(0, 3), VClock(1, 3), VClock(2, 3)
-a = P.local(); send = P.local(); b = Q.receive(send); c = R.local()
-print(compare(a, b), compare(b, c))
+Three events on three nodes: `a` on P, then P sends a message to Q (its receipt is `b`), while `c` on R happens independently.
+
+```mermaid
+sequenceDiagram
+    participant P
+    participant Q
+    participant R
+    Note over P: a = (1,0,0)
+    P->>Q: message (2,0,0)
+    Note over Q: b = (2,1,0)
+    Note over R: c = (0,0,1)
 ```
 
-```text
-before concurrent
-```
+`a` happened before `b` (no element is larger), while `b` and `c` are concurrent: the vectors are incomparable.
+
 
 ## When to use and when not to
 

@@ -8,38 +8,38 @@ slug: 02-time-and-ordering
 part: 1
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: time and ordering of events
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. A property test of Lamport clocks
 
-Generate random histories with messages and check: if `a → b`, then `L(a) < L(b)`.
+Explain why in any history with messages `a → b` implies `L(a) < L(b)`, and construct a counterexample to the converse.
 
 <details><summary>Hint</summary>
 
-Build the happened-before graph and compare.
+Go through the three rules of the happened-before definition one by one.
 
 </details>
 
 <details><summary>Solution</summary>
 
-For each pair of reachable events in the graph check the inequality; pairs `L(a) < L(b)` without a path are counterexamples, and they exist.
+Every step of a path increases the stamp: the next event of a process by 1, a receipt takes the maximum plus 1; by transitivity the inequality holds. A counterexample to the converse: two processes without messages, stamps 1 and 2.
 
 </details>
 
 ## 2. Key versioning
 
-Store a key's value with a vector and on concurrent writes keep both ("siblings"). Implement merging.
+Store a key's value with a vector and on concurrent writes keep both ("siblings"). Describe the merge rules.
 
 <details><summary>Hint</summary>
 
-`compare` decides: replace or add.
+The verdict of the vector comparison decides: replace or add.
 
 </details>
 
@@ -51,7 +51,7 @@ If the new vector is `after` the old ones — replace; if `concurrent` — add a
 
 ## 3. HLC and a jump forward
 
-What happens if one node has a clock an hour ahead? Simulate and propose a safeguard.
+What happens if one node has a clock an hour ahead? Trace it step by step and propose a safeguard.
 
 <details><summary>Hint</summary>
 

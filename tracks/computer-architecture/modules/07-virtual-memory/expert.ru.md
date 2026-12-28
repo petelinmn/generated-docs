@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, virtual-memory, page-table, tlb, interrupts, dma]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Виртуальная память и ввод-вывод: экспертная теория
@@ -22,58 +22,28 @@ updated: 2026-12-08
 
 **Прерывания.** Устройство сигнализирует, процессор между инструкциями сохраняет состояние и вызывает обработчик из таблицы векторов. Таймерное прерывание позволяет ОС отбирать процессор.
 
-```python
-pending, log = [], []
-
-def device_finishes(name):
-    pending.append(name)                    # raises an interrupt line
-
-def cpu_step(instruction):
-    log.append(instruction)
-    while pending:                          # checked between instructions
-        log.append(f"irq:{pending.pop(0)}")
-
-cpu_step("a")
-device_finishes("disk")
-cpu_step("b")
-cpu_step("c")
-print(log)
-```
-
-```text
-['a', 'b', 'irq:disk', 'c']
+```mermaid
+sequenceDiagram
+    participant D as Диск
+    participant C as Процессор
+    participant H as Обработчик
+    Note over C: инструкция a
+    D->>C: прерывание во время инструкции b
+    Note over C: b доводится до конца
+    C->>H: состояние сохранено, вызов по таблице векторов
+    H-->>C: возврат
+    Note over C: инструкция c
 ```
 
 **DMA.** Контроллер переносит блоки между устройством и памятью сам; IOMMU переводит адреса устройств и ограничивает их доступ.
 
 **Copy-on-write.** При `fork` копируются только таблицы, физические страницы общие до первой записи.
 
-```python
-class Space:
-    def __init__(self, pages):
-        self.pages = pages                       # page -> [content, reference count]
-
-    def fork(self):
-        for frame in self.pages.values():
-            frame[1] += 1
-        return Space(dict(self.pages))            # share frames, copy only the table
-
-    def write(self, n, value):
-        frame = self.pages[n]
-        if frame[1] > 1:                          # copy on first write
-            frame[1] -= 1
-            frame = self.pages[n] = [frame[0], 1]
-        frame[0] = value
-
-parent = Space({0: ["A", 1], 1: ["B", 1]})
-child = parent.fork()
-child.write(0, "Z")
-print(parent.pages[0][0], child.pages[0][0], parent.pages[1] is child.pages[1])
-```
-
-```text
-A Z True
-```
+| Шаг | Страница 0 у родителя | Страница 0 у потомка | Страница 1 |
+|---|---|---|---|
+| до `fork` | `A`, 1 ссылка | — | `B`, 1 ссылка |
+| после `fork` | общий фрейм `A`, 2 ссылки | тот же фрейм | общий фрейм `B`, 2 ссылки |
+| потомок пишет `Z` | `A`, 1 ссылка | новый фрейм `Z`, 1 ссылка | по-прежнему общий |
 
 ## Справочник
 
@@ -98,26 +68,11 @@ A Z True
 
 ### Устаревшая запись TLB
 
-```python
-page_table, tlb = {1: 10}, {}
-
-def lookup(page):
-    if page not in tlb:
-        tlb[page] = page_table[page]
-    return tlb[page]
-
-print(lookup(1))
-page_table[1] = 99
-print(lookup(1))                 # still the old frame
-tlb.pop(1)                        # TLB invalidation
-print(lookup(1))
-```
-
-```text
-10
-10
-99
-```
+| Шаг | Таблица страниц: страница 1 | TLB: страница 1 | Что получает процессор |
+|---|---|---|---|
+| первое обращение | фрейм 10 | пусто, затем 10 | 10 |
+| ОС меняет отображение | фрейм 99 | 10 | 10, старый фрейм |
+| инвалидация TLB и новое обращение | фрейм 99 | пусто, затем 99 | 99 |
 
 ОС обязана инвалидировать TLB, в том числе на других ядрах (TLB shootdown), и это дорого.
 
@@ -138,19 +93,10 @@ big.close()
 
 ### Опрос не всегда плох
 
-```python
-def polling(ready_after):
-    checks = 0
-    while checks < ready_after:          # the CPU does nothing else meanwhile
-        checks += 1
-    return checks
-
-print(polling(1_000_000))
-```
-
-```text
-1000000
-```
+| Способ | Что делает процессор, пока устройство работает | Когда выгоден |
+|---|---|---|
+| опрос | проверяет готовность в цикле и ничего другого не делает | устройство отвечает быстрее, чем обходится вход в обработчик |
+| прерывание | выполняет другую работу | ожидание долгое или события редкие |
 
 Для очень быстрых устройств опрос дешевле прерываний — так делают высокопроизводительные сетевые стеки.
 

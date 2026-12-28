@@ -9,7 +9,7 @@ part: 3
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Congestion control: expert theory
@@ -61,26 +61,11 @@ updated: 2026-12-09
 
 ### The window, not the link
 
-```python
-def required_window(bits_per_second, rtt):
-    """Bytes in flight needed to keep the path full."""
-    return bits_per_second / 8 * rtt
-
-
-def max_throughput_mbps(window_bytes, rtt):
-    return window_bytes * 8 / rtt / 1e6
-
-
-print(required_window(1e9, 0.080))                       # 1 Gbit/s, 80 ms (transcontinental)
-print(round(max_throughput_mbps(65535, 0.080), 1))        # the classic 64 KB window
-print(round(max_throughput_mbps(65535 << 7, 0.080)))      # window scale 7 (RFC 7323): x128
-```
-
-```text
-10000000.0
-6.6
-839
-```
+| Path: 1 Gbit/s, RTT 80 ms | Value |
+|---|---|
+| bytes needed in flight | 10,000,000 |
+| rate with a 65,535-byte window | 6.6 Mbit/s |
+| rate with window scaling ×128 (RFC 7323) | 839 Mbit/s |
 
 A 65,535-byte window at an 80 ms RTT gives only 6.6 Mbit/s. With window scaling (a factor of 2^7) the same path gives 839 Mbit/s. To fill a 1 Gbit/s link with an 80 ms RTT you need 10 MB in flight.
 
@@ -116,26 +101,13 @@ Transferring 1 MB takes 13 RTTs, 10 MB takes 73, and if the receiver limits the 
 
 ### The buffer rule
 
-```python
-def utilization(bdp, buffer):
-    """Average link utilization of one Reno flow in steady state.
-    The window saws between capacity/2 and capacity, capacity = bdp + buffer (in segments)."""
-    capacity = bdp + buffer
-    low, high = capacity // 2, capacity
-    windows = range(low, high + 1)
-    return sum(min(w, bdp) for w in windows) / len(windows) / bdp
+The window of one Reno flow saws between half and the full capacity of the path, `BDP + buffer`; with BDP = 100 segments:
 
-
-bdp = 100
-for buffer in (0, 50, 100):
-    print(f"buffer = {buffer:>3} segments: {utilization(bdp, buffer):.0%}")
-```
-
-```text
-buffer =   0 segments: 75%
-buffer =  50 segments: 96%
-buffer = 100 segments: 100%
-```
+| Bottleneck buffer | Average link utilization |
+|---|---|
+| 0 segments | 75% |
+| 50 segments | 96% |
+| 100 segments | 100% |
 
 If the bottleneck buffer is zero, one Reno flow uses 75% of the link; with a buffer of 50 segments (half the BDP) 96%; with a buffer equal to the BDP 100%. Hence the classic rule "buffer = BDP", but with a large number of flows the buffer can be smaller.
 

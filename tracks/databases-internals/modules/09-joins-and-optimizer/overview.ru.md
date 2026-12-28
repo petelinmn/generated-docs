@@ -8,9 +8,9 @@ slug: 09-joins-and-optimizer
 part: 2
 levels: [1, 2, 3, 4]
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Соединения и оптимизатор
@@ -33,16 +33,11 @@ updated: 2026-12-15
 
 ## Минимальный пример
 
-```python
-R = [(i, i % 500) for i in range(2000)]
-S = [(k, f"s{k}") for k in range(500)]
-out, cmp = hash_join(R, S, 1, 0)
-print(len(out), cmp)
-```
+| 2000 строк и 500 строк, соединение по ключу | Сравнений и поисков |
+|---|---|
+| Вложенные циклы | 1 000 000 |
+| Хеш-соединение | 2 500 |
 
-```text
-2000 2500
-```
 
 ## Когда применять, а когда нет
 
@@ -54,7 +49,7 @@ print(len(out), cmp)
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | три алгоритма соединения в Python, выбор алгоритма в PostgreSQL, избирательность и путь доступа, `pg_stats` |
+| [1. Базовая](basics.ru.md) | три алгоритма соединения, выбор алгоритма в PostgreSQL, избирательность и путь доступа, `pg_stats` |
 | [2. Продвинутая](advanced.ru.md) | ошибки оценки на связанных столбцах, расширенная статистика, перебор порядков, динамическое программирование, `join_collapse_limit` |
 | [3. Экспертная](expert.ru.md) | устройство хеш-соединения и параметризованных путей, GEQO, сравнение оптимизаторов, код-ревью, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

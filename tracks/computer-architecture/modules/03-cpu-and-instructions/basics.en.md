@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, cpu, instruction-set, risc-v, x86-64, arm64]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # CPU and instruction sets: basics
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Preparation
 
-Ordinary Python 3.12 or newer is needed; the example runs with `python app.py`.
+The code fragments need Python 3.12 or newer.
 
 ## Why it matters
 
@@ -52,33 +52,23 @@ Every program ends up as simple commands: load, add, compare, jump. Understandin
 
 Instructions are a list, `pc` points to the next one, a jump simply changes `pc`.
 
-```python
-def run(program):
-    registers = {"r0": 0, "r1": 0, "r2": 0}
-    pc = steps = 0
-    while pc < len(program):
-        op, *args = program[pc]               # fetch and decode
-        pc += 1
-        steps += 1
-        if op == "li":                        # execute
-            registers[args[0]] = args[1]
-        elif op == "add":
-            registers[args[0]] = registers[args[1]] + registers[args[2]]
-        elif op == "addi":
-            registers[args[0]] = registers[args[1]] + args[2]
-        elif op == "bne" and registers[args[0]] != registers[args[1]]:
-            pc = args[2]
-    return registers, steps
+The program sums the numbers 1…10:
 
-# sum 1..10
-program = [("li", "r0", 0), ("li", "r1", 1), ("li", "r2", 11),
-           ("add", "r0", "r0", "r1"), ("addi", "r1", "r1", 1), ("bne", "r1", "r2", 3)]
-print(run(program))
+| Address | Instruction | Action |
+|---|---|---|
+| 0 | `li r0, 0` | sum = 0 |
+| 1 | `li r1, 1` | counter = 1 |
+| 2 | `li r2, 11` | limit |
+| 3 | `add r0, r0, r1` | sum += counter |
+| 4 | `addi r1, r1, 1` | counter += 1 |
+| 5 | `bne r1, r2, 3` | if counter ≠ limit, `pc = 3` |
+
+```mermaid
+flowchart LR
+    F["fetch the instruction at pc"] --> D["decode"] --> E["execute"] --> P["pc += 1 or jump"] --> F
 ```
 
-```text
-({'r0': 55, 'r1': 11, 'r2': 11}, 33)
-```
+33 instructions are executed in total (3 initial ones and 10 loop passes of 3); at the end `r0 = 55`, `r1 = 11`.
 
 ## Registers and memory
 
@@ -106,67 +96,31 @@ True little 64
 
 A toy processor with 16-bit instructions: an assembler turns text into machine words and the fetch-decode-execute loop adds five numbers from memory. Loads and stores cost three cycles and the other instructions one. From the results the average cycles per instruction (CPI) and the time at different frequencies are computed.
 
-`app.py`:
+A training 16-bit instruction: an opcode (4 bits) and three fields `a`, `b`, `c` of 4 bits each. Codes: `li` = 0, `add` = 1, `addi` = 2, `load` = 3, `store` = 4, `bne` = 5, `halt` = 6. A memory access costs 3 cycles, everything else 1. The program adds five numbers `10, 20, 30, 40, 50` from memory and writes the sum into the sixth cell:
 
-```python
-from collections import Counter
-
-OPCODES = {"li": 0, "add": 1, "addi": 2, "load": 3, "store": 4, "bne": 5, "halt": 6}
-NAMES = {v: k for k, v in OPCODES.items()}
-CYCLES = {"load": 3, "store": 3}                 # memory is slower than registers; the rest takes 1 cycle
-
-def assemble(program):
-    """16-bit instruction: opcode (4 bits) | a (4 bits) | b (4 bits) | c (4 bits). Immediates are 0..15."""
-    return [OPCODES[op] << 12 | a << 8 | b << 4 | c for op, a, b, c in program]
-
-def run(words, memory):
-    reg, pc, mix, cycles = [0] * 8, 0, Counter(), 0
-    while True:
-        word = words[pc]                                          # fetch
-        op, a, b, c = NAMES[word >> 12], word >> 8 & 15, word >> 4 & 15, word & 15   # decode
-        pc += 1
-        mix[op] += 1
-        cycles += CYCLES.get(op, 1)
-        if op == "li":      reg[a] = b
-        elif op == "add":   reg[a] = reg[b] + reg[c]
-        elif op == "addi":  reg[a] = reg[b] + c
-        elif op == "load":  reg[a] = memory[reg[b] + c]
-        elif op == "store": memory[reg[b] + c] = reg[a]
-        elif op == "bne":   pc = c if reg[a] != reg[b] else pc
-        elif op == "halt":  return reg, mix, cycles
-
-# sum of memory[0..4] into memory[5]
-program = [("li", 0, 0, 0),        # r0 = 0     (sum)
-           ("li", 1, 0, 0),        # r1 = 0     (index)
-           ("li", 2, 5, 0),        # r2 = 5     (length)
-           ("load", 3, 1, 0),      # r3 = memory[r1]
-           ("add", 0, 0, 3),       # r0 += r3
-           ("addi", 1, 1, 1),      # r1 += 1
-           ("bne", 1, 2, 3),       # loop while r1 != r2
-           ("li", 4, 5, 0),        # r4 = 5     (address of the result)
-           ("store", 0, 4, 0),     # memory[5] = r0
-           ("halt", 0, 0, 0)]
-words = assemble(program)
-print("machine code:", " ".join(f"{w:04x}" for w in words))
-
-memory = [10, 20, 30, 40, 50, 0]
-registers, mix, cycles = run(words, memory)
-instructions = sum(mix.values())
-print("result in memory:", memory[5])
-print("instruction mix:", dict(mix))
-print(f"instructions={instructions} cycles={cycles} CPI={cycles / instructions:.2f}")
-for ghz in (1, 3):
-    print(f"time at {ghz} GHz: {cycles / (ghz * 1e9) * 1e9:.1f} ns")
-```
+| Address | Assembly | Machine word |
+|---|---|---|
+| 0 | `li r0, 0` | `0000` |
+| 1 | `li r1, 0` | `0100` |
+| 2 | `li r2, 5` | `0250` |
+| 3 | `load r3, r1` | `3310` |
+| 4 | `add r0, r0, r3` | `1003` |
+| 5 | `addi r1, r1, 1` | `2111` |
+| 6 | `bne r1, r2, 3` | `5123` |
+| 7 | `li r4, 5` | `0450` |
+| 8 | `store r0, r4` | `4040` |
+| 9 | `halt` | `6000` |
 
 ```text
-machine code: 0000 0100 0250 3310 1003 2111 5123 0450 4040 6000
 result in memory: 150
 instruction mix: {'li': 4, 'load': 5, 'add': 5, 'addi': 5, 'bne': 5, 'store': 1, 'halt': 1}
 instructions=26 cycles=38 CPI=1.46
-time at 1 GHz: 38.0 ns
-time at 3 GHz: 12.7 ns
 ```
+
+| Frequency | Time of 38 cycles |
+|---|---|
+| 1 GHz | 38.0 ns |
+| 3 GHz | 12.7 ns |
 
 ### Walkthrough
 

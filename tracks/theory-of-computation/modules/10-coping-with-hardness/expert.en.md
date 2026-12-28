@@ -9,7 +9,7 @@ part: 3
 tags: [apx, inapproximability, w-hierarchy, eth, cdcl, held-karp, unique-games, interview]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Coping with hard problems: expert
@@ -153,14 +153,13 @@ The optimum 34.11 matched the brute force. At `n = 8` the formula `n²·2ⁿ` is
 
 ### 4. FPT versus XP: where the parameter stands
 
-```python
-import math
-print([(k, math.comb(2000, k), 2**k * 2000) for k in (3, 5, 10)])
-```
+For `n = 2000`:
 
-```text
-[(3, 1331334000, 16000), (5, 265335665000400, 64000), (10, 275898785946005613288829800, 2048000)]
-```
+| `k` | Enumerating the subsets `C(n, k)` | Search tree `2ᵏ·n` |
+|---|---|---|
+| 3 | about 1.3·10⁹ | 16,000 |
+| 5 | about 2.7·10¹⁴ | 64,000 |
+| 10 | about 2.8·10²⁶ | 2,048,000 |
 
 Enumerating `C(n, k)` subsets is `n^k`: the parameter in the exponent, class XP. A search tree `2ᵏ·n` is FPT. At `k = 10` the difference is about 3·10²⁶ against 2·10⁶. But when `k` is of the order of `n`, the exponential `2ᵏ` ruins FPT anyway: it is useful **when the parameter is small**.
 

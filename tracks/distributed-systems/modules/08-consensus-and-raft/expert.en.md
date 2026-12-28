@@ -7,9 +7,9 @@ doc: expert
 slug: 08-consensus-and-raft
 part: 2
 tags: [consensus, raft, leader-election, log-replication, flp-impossibility, quorum, term, replicated-state-machine, split-vote]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Consensus and Raft: expert
@@ -20,23 +20,24 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**FLP.** In the asynchronous model (no delay bounds) with one possible stop failure there is no deterministic consensus algorithm that always terminates: there is always an execution in which the system stays "undecided". Workarounds: partial synchrony (timeouts), randomness, failure detectors (◇S, [module 04](../04-failure-detection/expert.en.md)). Verified on the model: with identical timeouts no leader was chosen in 400 ticks in any of 200 runs (the symmetry is not broken), with random ones it was. ⚠️ The theorem's wording is from literature.
+**FLP.** In the asynchronous model (no delay bounds) with one possible stop failure there is no deterministic consensus algorithm that always terminates: there is always an execution in which the system stays "undecided". Workarounds: partial synchrony (timeouts), randomness, failure detectors (◇S, [module 04](../04-failure-detection/expert.en.md)). An example of the same effect: with identical timeouts the symmetry is not broken and no leader is elected. ⚠️ The theorem's wording is from literature.
 
-**Safety and liveness.** Safety (nothing bad) — agreement, never violated at any delays; liveness (something good) — a leader and progress, depend on timing. Raft always chooses safety. ⚠️ From literature.
+**Safety and liveness.** Safety (nothing bad) is agreement, never violated under any delays; liveness (something good) is a leader and progress, which depend on timing. Raft always chooses safety. ⚠️ From literature.
 
-**The rule for committing entries of earlier terms.** A leader does not commit an earlier-term entry merely by the number of copies: otherwise a scenario is possible (figure 8 of the paper) in which a "committed" entry is then overwritten by a leader of another term. An entry of the **current** term is committed, and preceding ones are committed along with it. In code: `self.log[n - 1][0] == self.term`. ⚠️ From the paper, not demonstrated.
+**The commit rule for earlier terms.** A leader does not commit an earlier-term entry merely by counting copies: otherwise a scenario is possible (figure 8 of the paper) in which a "committed" entry is later overwritten by a leader of another term. An entry of the **current** term is committed, and the preceding ones are committed with it. ⚠️ From the paper.
 
-**Log and matching.** `AppendEntries` contains `prev_index` and `prev_term`; a follower refuses if it lacks them; the leader decreases `next_index` and retries (in code: `next_i[src] − 1`). After matching, the follower's conflicting tail is **deleted** (`del self.log[idx - 1:]`): verified in the partition (the entry `lost-write` disappeared at the old leader).
+**Log and matching.** `AppendEntries` contains `prev_index` and `prev_term`; a follower refuses if it lacks them; the leader decreases `next_index` and retries. After matching, the follower's conflicting tail is **deleted**: this is how `lost-write` disappears at the old leader after a partition.
 
-**Persisting state.** Before answering an RPC a node must persist `current_term`, `voted_for` and the log to disk ([`fsync`](../../../databases-internals/modules/15-toy-database/expert.en.md)): otherwise after a restart it would vote again or forget acknowledged entries. The model has none of this (⚠️ a simplification).
+**Persisting state.** Before answering an RPC a node must persist `current_term`, `voted_for` and the log to disk ([`fsync`](../../../databases-internals/modules/15-toy-database/expert.en.md)): otherwise after a restart it votes again or forgets acknowledged entries.
 
-**Reads.** A read from the leader without a check may return a stale value if the leader has already been deposed. Solutions: an empty log entry and waiting for its commit (read index), a leader lease by clocks (depends on clocks), a read through the log. ⚠️ From literature.
+**Reads.** A read from the leader without a check may return a stale value if the leader has already been deposed. Solutions: append an empty entry and wait for it to commit (read index), a clock-based leader lease (depends on clocks), reading through the log. ⚠️ From literature.
 
-**Membership change and snapshots.** Joint consensus or adding one node at a time; log snapshots bound its growth. ⚠️ From the paper.
+**Membership changes and snapshots.** Joint consensus or adding one node at a time; log snapshots limit its growth. ⚠️ From the paper.
 
-**Raft and Paxos.** Both are equivalent in safety; Raft is more rigidly structured (a strong leader, a log without holes) and easier to implement; Multi-Paxos allows holes and concurrent proposals ([module 09](../09-paxos-and-relatives/overview.en.md)). ⚠️ From literature.
+**Raft and Paxos.** Both are equivalent in safety; Raft structures more strictly (a strong leader, a log without holes) and is easier to implement; Multi-Paxos allows holes and concurrent proposals ([module 09](../09-paxos-and-relatives/overview.en.md)). ⚠️ From literature.
 
-> ⚠️ Verify: the wording of FLP, the rule for committing earlier-term entries, membership changes, snapshots, reads and the comparison with Paxos are described from literature; leader election and change, replication, quorum and the loss of an uncommitted entry on the model, and the role of random timeouts were verified by running.
+> ⚠️ Verify: the wording of FLP, the rule for committing earlier-term entries, membership changes, snapshots, reads and the comparison with Paxos are described from literature; leader election and change, replication, quorum and the loss of an uncommitted entry are worked through on a model.
+
 
 ## Reference
 
@@ -51,7 +52,7 @@ updated: 2026-12-15
 | candidate → leader | the votes of a majority |
 | any → follower | saw a larger term |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | first leader | node 2, term 1 |
 | after the leader's failure | node 1, term 2 |
@@ -64,19 +65,19 @@ updated: 2026-12-15
 
 ### Gotcha 1. Identical timeouts — endless elections
 
-0 of 200 runs chose a leader (verified).
+0 of 200 runs chose a leader.
 
 ### Gotcha 2. A leader ≠ a commit
 
-Without a majority an entry sits in the log but `commit = 1` (verified).
+Without a majority an entry sits in the log but `commit = 1`.
 
 ### Gotcha 3. An uncommitted entry may vanish
 
-`lost-write` was overwritten by `kept-write` (verified).
+`lost-write` was overwritten by `kept-write`.
 
 ### Gotcha 4. The old leader does not know it is deposed
 
-It accepted a write in the minority until it saw a larger term (verified).
+It accepted a write in the minority until it saw a larger term.
 
 ### Gotcha 5. State must be persisted to disk
 
@@ -113,7 +114,7 @@ In an asynchronous system with one possible failure there is no deterministic co
 
 </details>
 
-**3. (Trick) (Trick) If FLP forbids it, how do Raft and Paxos work?**
+**3. (Trick) If FLP forbids it, how do Raft and Paxos work?**
 
 <details><summary>Answer</summary>
 
@@ -133,11 +134,11 @@ A monotonic epoch number; at most one leader per term; a larger term deposes a l
 
 <details><summary>Answer</summary>
 
-So candidates do not appear simultaneously and split votes; with identical ones — endless elections (verified).
+So candidates do not appear simultaneously and split votes; with identical ones — endless elections.
 
 </details>
 
-**6. (Trick) (Trick) When is an entry considered committed?**
+**6. (Trick) When is an entry considered committed?**
 
 <details><summary>Answer</summary>
 
@@ -161,7 +162,7 @@ It was not committed and was overwritten by the new leader's log; it was never a
 
 </details>
 
-**9. (Trick) (Trick) Can a node vote twice in one term?**
+**9. (Trick) Can a node vote twice in one term?**
 
 <details><summary>Answer</summary>
 

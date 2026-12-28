@@ -9,7 +9,7 @@ part: 3
 tags: [networking, load-balancing, reverse-proxy, cdn, anycast, consistent-hashing, health-checks, l4-l7, caching]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Load balancing, proxies and CDN: expert theory
@@ -161,18 +161,15 @@ Without coalescing the origin got 20 requests, with it — one. CDNs implement t
 
 Abruptly switching a server off drops current requests. The right sequence: remove it from the pool for new requests, wait for current ones to finish, stop it:
 
-```python
-# a connection-draining model: stop sending NEW requests, let the running ones finish
-active, pool = {"a": 3, "b": 2}, {"a", "b"}
-pool.discard("a")                                # a is being drained
-print("new requests go to:", sorted(pool), "| a still serves", active["a"], "requests")
-active["a"] = 0
-print("a can be stopped:", active["a"] == 0)
-```
-
-```text
-new requests go to: ['b'] | a still serves 3 requests
-a can be stopped: True
+```mermaid
+sequenceDiagram
+    participant L as Load balancer
+    participant A as Server a (3 requests in flight)
+    participant B as Server b
+    Note over L,A: a is taken out of the pool (draining)
+    L->>B: all new requests
+    A-->>L: responses to the 3 started requests
+    Note over A: nothing left: it can be stopped
 ```
 
 ### 4. Stickiness breaks evenness

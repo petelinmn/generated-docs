@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, kernel, system-call, user-space]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # What an operating system does: advanced
@@ -22,61 +22,29 @@ updated: 2026-12-08
 
 Privileged operations in user mode raise a fault. A system call switches mode and transfers control to an address chosen by the kernel.
 
-```python
-class CPU:
-    mode = "user"
-
-    def privileged(self, what):
-        if self.mode != "kernel":
-            return f"fault: {what} is not allowed in user mode"
-        return f"{what} done"
-
-    def trap(self, what):                   # the only way into the kernel
-        self.mode = "kernel"
-        try:
-            return self.privileged(what)
-        finally:
-            self.mode = "user"
-
-cpu = CPU()
-print(cpu.privileged("disable interrupts"))
-print(cpu.trap("disable interrupts"), "/", cpu.mode)
-```
-
-```text
-fault: disable interrupts is not allowed in user mode
-disable interrupts done / user
+```mermaid
+sequenceDiagram
+    participant P as Program (user mode)
+    participant K as Kernel (kernel mode)
+    P->>P: disable interrupts directly
+    Note over P: the processor raises a fault: the instruction is forbidden
+    P->>K: system call (trap)
+    Note over K: mode switched, the entry address is set by the kernel
+    K->>K: check and perform
+    K-->>P: result, user mode again
 ```
 
 ## Checks in the kernel
 
-A model: the kernel does not trust the caller and checks permissions itself.
+The kernel does not trust the caller and checks permissions itself on every call.
 
-```python
-class Kernel:
-    def __init__(self):
-        self.files = {"/etc/motd": ("root", b"welcome"), "/etc/shadow": ("root", b"secret")}
-        self.public = {"/etc/motd"}
-
-    def syscall(self, user, name, path):
-        if name != "read":
-            return "ENOSYS"
-        if path not in self.files:
-            return "ENOENT"
-        owner, data = self.files[path]
-        if user != owner and path not in self.public:      # the kernel checks, not the caller
-            return "EACCES"
-        return data
-
-k = Kernel()
-print(k.syscall("ann", "read", "/etc/motd"), k.syscall("ann", "read", "/etc/shadow"))
-print(k.syscall("root", "read", "/etc/shadow"), k.syscall("ann", "reboot", ""))
-```
-
-```text
-b'welcome' EACCES
-b'secret' ENOSYS
-```
+| Call | What the kernel checks | Result |
+|---|---|---|
+| `ann` reads `/etc/motd` | the file exists, reading is allowed to everyone | the data |
+| `ann` reads `/etc/shadow` | the file belongs to `root`, no permission | `EACCES` |
+| `root` reads `/etc/shadow` | the owner | the data |
+| `ann` calls an unknown operation | there is no such call | `ENOSYS` |
+| reading a path that does not exist | there is no file | `ENOENT` |
 
 ## Buffering
 
@@ -113,17 +81,17 @@ print(unbuffered, Device.calls)
 
 A monolithic kernel (Linux) keeps drivers and file systems inside. A microkernel moves them into processes: stronger isolation but more transitions.
 
-```python
-def boundary_crossings(design, operations):
-    per_operation = {"monolithic": 1, "microkernel": 4}      # app->kernel vs app->kernel->server->kernel->app
-    return per_operation[design] * operations
-
-print(boundary_crossings("monolithic", 1000), boundary_crossings("microkernel", 1000))
+```mermaid
+flowchart LR
+    subgraph M["Monolithic kernel: 1 kernel crossing per operation"]
+        A1["program"] --> K1["kernel: file system and driver"]
+    end
+    subgraph U["Microkernel: 4 crossings"]
+        A2["program"] --> K2["kernel"] --> S["server process"] --> K3["kernel"] --> A3["program"]
+    end
 ```
 
-```text
-1000 4000
-```
+For 1000 operations that is 1000 crossings against 4000.
 
 ## Best practices
 

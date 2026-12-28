@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Управление перегрузкой
@@ -35,25 +35,12 @@ updated: 2026-12-09
 
 Сколько байтов должно быть в полёте, чтобы заполнить канал 100 Мбит/с с задержкой 50 мс, и что даёт окно 64 КБ:
 
-```python
-def bdp_bytes(bits_per_second, rtt_seconds):
-    """Bandwidth-delay product: how many bytes must be in flight to fill the path."""
-    return bits_per_second / 8 * rtt_seconds
+`BDP = 100 Мбит/с / 8 × 0,050 с = 625 000` байт. Скорость не превышает `окно / RTT`:
 
-
-link, rtt = 100e6, 0.050                      # 100 Mbit/s, 50 ms round trip
-print(f"BDP: {bdp_bytes(link, rtt):.0f} bytes")
-
-# throughput is capped by window / RTT, whatever the link speed is
-for window in (65535, 625000):
-    print(f"window {window:>6} B -> {window * 8 / rtt / 1e6:6.1f} Mbit/s")
-```
-
-```text
-BDP: 625000 bytes
-window  65535 B ->   10.5 Mbit/s
-window 625000 B ->  100.0 Mbit/s
-```
+| Окно, байт | Скорость |
+|---|---|
+| 65 535 | 10,5 Мбит/с |
+| 625 000 | 100 Мбит/с |
 
 ## Когда использовать и когда нет
 

@@ -8,9 +8,9 @@ slug: 01-fundamentals
 part: 1
 levels: [1, 2, 3, 4]
 tags: [distributed-systems, failure-models, partial-failure, idempotency, tail-latency, availability, timeout, fallacies-of-distributed-computing]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed systems fundamentals
@@ -24,8 +24,8 @@ A distributed system is machines talking over an unreliable network. Partial fai
 ## Key ideas
 
 - Partial failure: part of the system works, part does not, nondeterministically.
-- A timeout cannot tell a lost request from a lost response (96 of 200 timeouts — the work was done).
-- A retry without idempotency duplicates work (1107 withdrawals instead of 1000).
+- A timeout cannot tell a lost request from a lost response (with 10% loss the work was done in nearly half of the timeouts).
+- A retry without idempotency duplicates work (about 1111 withdrawals instead of 1000).
 - Tail latency: at a fan-out of 100, 63% of requests are slow.
 - The availability of a chain is lower than any link; replicas raise it.
 - A timeout is a trade-off between false alarms and detection speed.
@@ -33,16 +33,22 @@ A distributed system is machines talking over an unreliable network. Partial fai
 
 ## Minimal example
 
-```python
-rng = random.Random(7)
-server = Server()
-results = [call(server, 1, rng) for _ in range(1000)]
-print(results.count("timeout"), server.executed)
+Two cases the client cannot tell apart.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C--xS: withdraw (request lost)
+    Note over C: timeout, not done
+    C->>S: withdraw
+    Note over S: withdrawn
+    S--xC: response lost
+    Note over C: timeout, done
 ```
 
-```text
-200 896
-```
+With 10% loss in each direction 1000 calls give about 190 timeouts, and in about 90 of them the money has already been taken.
+
 
 ## When to use and when not to
 

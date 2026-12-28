@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, access-control, least-privilege, sandbox, memory-protection]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # OS protection and security: advanced
@@ -22,65 +22,34 @@ updated: 2026-12-08
 
 DAC: the owner hands out rights. MAC: the system sets rules the owner cannot override. A Bell–LaPadula style label example:
 
-```python
-LEVELS = {"public": 0, "internal": 1, "secret": 2}
+Levels: `public` < `internal` < `secret`. The rules are "no read up" and "no write down":
 
-def read_ok(subject, obj):
-    return LEVELS[subject] >= LEVELS[obj]          # no read up
-
-def write_ok(subject, obj):
-    return LEVELS[subject] <= LEVELS[obj]          # no write down
-
-print(read_ok("secret", "public"), write_ok("secret", "public"), write_ok("public", "secret"))
-```
-
-```text
-True False True
-```
+| Subject | Object | Read | Write |
+|---|---|---|---|
+| `secret` | `public` | yes | no |
+| `public` | `secret` | no | yes |
 
 ## Privileges
 
 Do the privileged step first, then drop rights.
 
-```python
-class Process:
-    def __init__(self):
-        self.privileges = {"bind_low_port", "read_all", "change_user"}
-
-    def drop(self, *keep):
-        self.privileges &= set(keep)           # privileges can only shrink
-
-p = Process()
-socket = "bound :80" if "bind_low_port" in p.privileges else None
-p.drop()                                        # do the privileged step first, then give it all up
-print(socket, p.privileges)
+```mermaid
+flowchart LR
+    S["start with privileges: port below 1024, read everything, change user"] --> B["bind port 80"] --> D["drop all privileges"] --> W["serve requests without rights"]
 ```
 
-```text
-bound :80 set()
-```
+The set of privileges can only shrink: after dropping they cannot be regained, while the open socket keeps working.
 
 ## Sandboxing
 
 A process is allowed only the system calls it needs.
 
-```python
-ALLOWED = {"read", "write", "exit"}
+`read`, `write`, `exit` are allowed:
 
-def run(syscalls):
-    for call in syscalls:
-        if call not in ALLOWED:
-            return f"killed on {call}"
-    return "exited normally"
-
-print(run(["read", "write", "exit"]))
-print(run(["read", "execve", "exit"]))
-```
-
-```text
-exited normally
-killed on execve
-```
+| Calls of the process | Result |
+|---|---|
+| `read`, `write`, `exit` | normal exit |
+| `read`, `execve`, … | the process is killed on `execve` |
 
 ## Secrets
 

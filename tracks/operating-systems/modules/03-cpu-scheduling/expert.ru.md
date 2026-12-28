@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, scheduling, round-robin, mlfq, priority-inversion]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Планирование процессора: экспертная теория
@@ -59,44 +59,38 @@ True
 
 ### Инверсия приоритетов
 
-```python
-def timeline(inheritance):
-    low_left, medium_left, clock = 3, 10, 0        # low holds a lock that high needs
-    while low_left:
-        if medium_left and not inheritance:
-            medium_left -= 1                       # medium preempts the lock holder
-        else:
-            low_left -= 1
-        clock += 1
-    return clock                                   # when high can finally run
+Низкоприоритетной задаче осталось 3 такта работы под замком, средней — 10 тактов без замка, высокоприоритетная ждёт замок:
 
-print(timeline(False), timeline(True))
-```
+| Режим | Кто выполняется по тактам | Высокая получает замок |
+|---|---|---|
+| без наследования | средняя (такты 1–10), затем низкая (11–13) | после 13 тактов |
+| с наследованием приоритета | низкая (такты 1–3) | после 3 тактов |
 
-```text
-13 3
+```mermaid
+sequenceDiagram
+    participant L as Низкая (держит замок)
+    participant M as Средняя
+    participant H as Высокая
+    H->>L: ждёт замок
+    M->>L: вытесняет на 10 тактов
+    L->>L: 3 такта под замком
+    L-->>H: замок свободен (такт 13)
 ```
 
 Высокоприоритетная задача ждёт замок низкоприоритетной, а ту вытесняет средняя. Лечится наследованием приоритета; известный случай — марсоход Pathfinder.
 
 ### Голодание и старение
 
-```python
-def run(aging):
-    low = {"priority": 1, "waited": 0}
-    for tick in range(100):
-        effective = low["priority"] + (low["waited"] // 10 if aging else 0)
-        if effective > 5:                      # a stream of priority-5 jobs never stops
-            return tick
-        low["waited"] += 1
-    return "starved"
+Задача с приоритетом 1 ждёт, а поток задач с приоритетом 5 не кончается. Выполнится она, только когда её приоритет станет больше 5. Со старением приоритет растёт на 1 за каждые 10 тактов ожидания:
 
-print(run(False), run(True))
-```
+| Тактов ожидания | Приоритет без старения | Приоритет со старением |
+|---|---|---|
+| 0 | 1 | 1 |
+| 20 | 1 | 3 |
+| 40 | 1 | 5 |
+| 50 | 1 | 6: задача выбрана |
 
-```text
-starved 50
-```
+Без старения задача не выполнится никогда: это **голодание**.
 
 ### Load average — не загрузка CPU
 

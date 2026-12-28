@@ -9,7 +9,7 @@ part: 1
 tags: [networking, ipv4, ipv6, cidr, subnet, routing, nat, arp, icmp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # IP, subnets and routing: advanced
@@ -71,37 +71,15 @@ Detailed ranges are in the [expert theory](expert.en.md).
 
 **NAT** (network address translation) rewrites the address and port of packets at the network border. The most common form is **PAT** (port address translation, also masquerade): many private addresses share one public address and differ by port.
 
-```python
-class Nat:
-    """Source NAT: maps (private ip, port) to (public ip, public port)."""
-    def __init__(self, public_ip, first_port=40000):
-        self.public_ip, self.next_port = public_ip, first_port
-        self.out, self.back = {}, {}
+A NAT with the public address `203.0.113.5` hands out external ports starting from 40000:
 
-    def outbound(self, src_ip, src_port):
-        key = (src_ip, src_port)
-        if key not in self.out:
-            self.out[key] = (self.public_ip, self.next_port)
-            self.back[self.next_port] = key
-            self.next_port += 1
-        return self.out[key]
-
-    def inbound(self, dst_port):
-        return self.back.get(dst_port)       # None: no mapping, packet is dropped
-
-nat = Nat("203.0.113.5")
-print(nat.outbound("192.168.1.10", 51000))
-print(nat.outbound("192.168.1.11", 51000))
-print(nat.outbound("192.168.1.10", 51000))
-print(nat.inbound(40001), nat.inbound(45555))
-```
-
-```text
-('203.0.113.5', 40000)
-('203.0.113.5', 40001)
-('203.0.113.5', 40000)
-('192.168.1.11', 51000) None
-```
+| Event | NAT table after it | What happens to the packet |
+|---|---|---|
+| outgoing from `192.168.1.10:51000` | 40000 → `.10:51000` | leaves as `203.0.113.5:40000` |
+| outgoing from `192.168.1.11:51000` | 40001 → `.11:51000` added | leaves as `203.0.113.5:40001` |
+| again from `192.168.1.10:51000` | unchanged | the same port 40000 |
+| incoming to port 40001 | — | delivered to `192.168.1.11:51000` |
+| incoming to port 45555 | no entry | dropped |
 
 The identical ports of two machines (51000) got different external ports. An inbound packet without a table entry is dropped — which is why you cannot simply connect from the internet to a machine behind NAT (port forwarding or NAT traversal is needed). NAT breaks end-to-end addressing; IPv6 was designed so that NAT is not required.
 
@@ -109,20 +87,13 @@ The identical ports of two machines (51000) got different external ports. An inb
 
 If a packet does not fit into the link MTU, IPv4 may fragment it. The data size in a fragment (except the last) is a multiple of 8 bytes. For 4000 bytes of data at an MTU of 1500:
 
-```python
-payload, mtu = 4000, 1500
-per = (mtu - 20) // 8 * 8          # data per fragment, multiple of 8
-off, frags = 0, []
-while off < payload:
-    n = min(per, payload - off)
-    frags.append((off, n, off + n < payload))   # (offset, size, more fragments)
-    off += n
-print(per, frags)
-```
+The data of one fragment takes `1500 − 20 = 1480` bytes:
 
-```text
-1480 [(0, 1480, True), (1480, 1480, True), (2960, 1040, False)]
-```
+| Fragment | Offset | Data, bytes | "More fragments" flag |
+|---|---|---|---|
+| 1 | 0 | 1480 | yes |
+| 2 | 1480 | 1480 | yes |
+| 3 | 2960 | 1040 | no |
 
 Losing one fragment loses the whole packet, and firewalls often block fragments. So **Path MTU Discovery** (PMTUD) is used: the sender sets the DF ("don't fragment") bit, and a router with a smaller MTU returns an ICMP "Fragmentation needed" with the allowed size. If ICMP is filtered, the connection "hangs" on large packets — the classic "ping works but the page does not load". In IPv6 routers never fragment: only the sender does.
 

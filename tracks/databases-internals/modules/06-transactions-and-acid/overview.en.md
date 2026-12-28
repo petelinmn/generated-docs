@@ -8,9 +8,9 @@ slug: 06-transactions-and-acid
 part: 2
 levels: [1, 2, 3, 4]
 tags: [transactions, acid, atomicity, isolation, serializability, snapshot-isolation, write-skew, savepoint, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Transactions and ACID

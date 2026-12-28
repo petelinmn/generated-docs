@@ -9,7 +9,7 @@ part: 2
 tags: [networking, http, rest, status-codes, headers, caching, cookies, cors, keep-alive]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # HTTP: продвинутая теория
@@ -299,31 +299,22 @@ HTTPError 307
 
 Браузер по политике одного источника (same-origin policy) не даёт странице с одного источника читать ответы другого. **CORS** (Cross-Origin Resource Sharing) — способ, которым сервер разрешает это через заголовки. Для «непростых» запросов (например, `PUT` или `Authorization`) браузер сначала отправляет **preflight** — запрос `OPTIONS` с вопросом, что разрешено.
 
-```python
-ALLOWED = {"https://app.example.test"}
+Разрешён один источник — `https://app.example.test`:
 
+| Запрос | Заголовки ответа |
+|---|---|
+| `GET` с разрешённого источника | `Access-Control-Allow-Origin: https://app.example.test`, `Vary: Origin` |
+| любой с `https://evil.example.test` | CORS-заголовков нет: браузер не отдаст странице ответ |
+| preflight `OPTIONS` с разрешённого | те же и `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers`, `Access-Control-Max-Age: 600` |
 
-def cors_headers(origin, method):
-    """Headers the server sends back; an empty dict means the browser will block the response."""
-    if origin not in ALLOWED:
-        return {}
-    headers = {"Access-Control-Allow-Origin": origin, "Vary": "Origin"}
-    if method == "OPTIONS":                          # preflight request
-        headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE"
-        headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
-        headers["Access-Control-Max-Age"] = "600"
-    return headers
-
-
-print(cors_headers("https://app.example.test", "GET"))
-print(cors_headers("https://evil.example.test", "GET"))
-print(sorted(cors_headers("https://app.example.test", "OPTIONS")))
-```
-
-```text
-{'Access-Control-Allow-Origin': 'https://app.example.test', 'Vary': 'Origin'}
-{}
-['Access-Control-Allow-Headers', 'Access-Control-Allow-Methods', 'Access-Control-Allow-Origin', 'Access-Control-Max-Age', 'Vary']
+```mermaid
+sequenceDiagram
+    participant B as Браузер (app.example.test)
+    participant S as API
+    B->>S: OPTIONS (preflight): Origin, метод PUT
+    S-->>B: разрешённые источник, методы, заголовки
+    B->>S: PUT
+    S-->>B: ответ с Access-Control-Allow-Origin
 ```
 
 CORS защищает пользователя в браузере, а не сервер: запрос `curl` ему не подчиняется. Не отражай любой `Origin` без проверки и не сочетай `Access-Control-Allow-Origin: *` с учётными данными.

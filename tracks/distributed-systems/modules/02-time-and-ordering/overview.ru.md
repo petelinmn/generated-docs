@@ -8,9 +8,9 @@ slug: 02-time-and-ordering
 part: 1
 levels: [1, 2, 3, 4]
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Время и порядок событий
@@ -33,15 +33,21 @@ updated: 2026-12-15
 
 ## Минимальный пример
 
-```python
-P, Q, R = VClock(0, 3), VClock(1, 3), VClock(2, 3)
-a = P.local(); send = P.local(); b = Q.receive(send); c = R.local()
-print(compare(a, b), compare(b, c))
+Три события на трёх узлах: `a` на P, затем P отправляет сообщение Q (получение — `b`), а `c` на R происходит независимо.
+
+```mermaid
+sequenceDiagram
+    participant P
+    participant Q
+    participant R
+    Note over P: a = (1,0,0)
+    P->>Q: сообщение (2,0,0)
+    Note over Q: b = (2,1,0)
+    Note over R: c = (0,0,1)
 ```
 
-```text
-before concurrent
-```
+`a` произошло до `b` (каждый элемент не больше), а `b` и `c` конкурентны: векторы несравнимы.
+
 
 ## Когда применять, а когда нет
 

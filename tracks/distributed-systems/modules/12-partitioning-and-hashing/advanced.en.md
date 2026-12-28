@@ -7,9 +7,9 @@ doc: advanced
 slug: 12-partitioning-and-hashing
 part: 3
 tags: [partitioning, sharding, consistent-hashing, rendezvous-hashing, virtual-nodes, rebalancing, hot-key, range-partitioning]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Partitioning and hashing: advanced theory
@@ -20,50 +20,46 @@ updated: 2026-12-16
 
 ## Hot keys
 
-Hashing spreads **keys**, not **load**. If 30% of requests go to one key, its owner is overloaded under any scheme.
+Hashing distributes **keys**, not **load**. If 30% of requests go to one key, its owner is overloaded under any scheme.
 
-```python
-import random
-rng = random.Random(7)
-traffic = ["user:42" if rng.random() < 0.3 else rng.choice(keys) for _ in range(20_000)]
-
-def node_load(requests):
-    return Counter(hrw_owner(k, five) for k in requests)
-
-plain = node_load(traffic)
-print("plain, max/avg:", round(max(plain.values()) / 4000, 2))
-salted = node_load([f"{k}/{rng.randrange(10)}" if k == "user:42" else k for k in traffic])
-print("hot key split into 10 sub-keys, max/avg:", round(max(salted.values()) / 4000, 2))
+```mermaid
+flowchart TD
+    subgraph plain["one key user:42"]
+        P["30% of requests"] --> N1["one node"]
+    end
+    subgraph split["key split: user:42/0 … user:42/9"]
+        S["30% of requests"] --> M1["node A"]
+        S --> M2["node B"]
+        S --> M3["other nodes"]
+    end
 ```
 
-```text
-plain, max/avg: 2.2
-hot key split into 10 sub-keys, max/avg: 1.14
-```
+| 20,000 requests over 5 nodes, 30% to `user:42` | max/avg |
+|---|---|
+| no splitting | 2.2 |
+| the hot key split into 10 sub-keys | 1.14 |
 
-Splitting the key into 10 sub-keys evened the load, but a read must now collect all sub-keys and a write must pick one. This suits counters and feeds, not a value that is read and overwritten as a whole.
+Splitting the key into 10 sub-keys evened out the load, but a read now has to collect all sub-keys and a write has to pick one. This suits counters and feeds but not a value that is read and overwritten as a whole.
+
 
 ## Range partitioning
 
-```python
-def range_partition(key, bounds):
-    return bisect.bisect_right(bounds, key)
+The keys are the dates of December 2026, the partition boundaries are December 8, 16 and 23.
 
-days = [f"2026-12-{d:02d}" for d in range(1, 31)]
-bounds = ["2026-12-08", "2026-12-16", "2026-12-23"]
-today = Counter(range_partition("2026-12-30", bounds) for _ in range(1000))
-print("writes of today go to partitions:", dict(today))
-print("a scan of 2026-12-09..12-12 touches partitions:", sorted({range_partition(d, bounds) for d in days[8:12]}))
-print("with hashing it touches:", sorted({h(d) % 4 for d in days[8:12]}))
-```
+| Partition | Date range |
+|---|---|
+| 0 | before 2026-12-08 |
+| 1 | from 2026-12-08 to 2026-12-16 |
+| 2 | from 2026-12-16 to 2026-12-23 |
+| 3 | from 2026-12-23 |
 
-```text
-writes of today go to partitions: {3: 1000}
-a scan of 2026-12-09..12-12 touches partitions: [1]
-with hashing it touches: [1, 3]
-```
+| Operation | By ranges | By hash of the date (4 partitions) |
+|---|---|---|
+| 1000 writes for December 30 | all 1000 into partition 3 | all into one partition: one key |
+| a scan of December 9–12 | partition 1 | partitions 1 and 3 |
 
-Ranges read neighbouring keys from one partition, but a time key sends all writes to the last one. The remedy is a compound key: a spreading part first (a device id, for example), then time.
+Ranges read neighbouring keys from one partition, but a time key sends all writes into the last one. The remedy is a compound key: first a distributing part (for example a device identifier), then time.
+
 
 ## Rebalancing
 

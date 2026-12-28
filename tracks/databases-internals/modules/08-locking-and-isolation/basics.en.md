@@ -7,9 +7,9 @@ doc: basics
 slug: 08-locking-and-isolation
 part: 2
 tags: [locks, two-phase-locking, deadlock, write-skew, ssi, select-for-update, skip-locked, advisory-locks, lock-modes, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Locking and isolation: basics
@@ -20,79 +20,43 @@ updated: 2026-12-15
 
 **Prerequisites:** [MVCC](../07-mvcc/basics.en.md), [Transactions and ACID](../06-transactions-and-acid/basics.en.md) · **Time:** ~2 h
 
-Row versions ([MVCC](../07-mvcc/basics.en.md)) free readers from waiting, but writers must still agree on who changes a row. That is what **locks** are for. The module builds a lock manager in Python 3.14, then explores PostgreSQL 17.5 locks and shows how to protect against the anomalies that snapshot isolation lets through. Output is copied from a run.
+Row versions ([MVCC](../07-mvcc/basics.en.md)) free readers from waiting, but writers must still agree on who changes a row. That is what **locks** are for. The module explains how a lock manager works, explores PostgreSQL 17.5 locks and shows how to protect against the anomalies that snapshot isolation lets through.
 
 ## Two modes: shared and exclusive
 
-- A **shared** (S) lock is for reading: several transactions can hold it at once.
-- An **exclusive** (X) lock is for writing: while it exists nobody else gets S or X.
+- A **shared** (S) lock is needed for reading: several transactions may hold it at once.
+- An **exclusive** (X) lock is needed for writing: while it exists nobody else gets either S or X.
 
-Only S with S is compatible. The lock manager in the model:
+| Held \ requested | S | X |
+|---|---|---|
+| S | compatible | wait |
+| X | wait | wait |
 
-```python
-COMPAT = {("S", "S"): True, ("S", "X"): False, ("X", "S"): False, ("X", "X"): False}
+The lock manager keeps the list of holders for every item and, for those waiting, whom they wait for (the wait-for graph).
 
-class LockManager:
-    """Shared (S) and exclusive (X) locks per item; waiting transactions form a wait-for graph."""
-    def __init__(self):
-        self.held = {}       # item -> {tx: mode}
-        self.waits = {}      # tx -> set of transactions it waits for
-
-    def request(self, tx, item, mode):
-        holders = self.held.setdefault(item, {})
-        blockers = {t for t, m in holders.items() if t != tx and not COMPAT[(m, mode)]}
-        if blockers:
-            self.waits[tx] = blockers
-            return False                                     # the caller must wait
-        self.waits.pop(tx, None)
-        holders[tx] = "X" if "X" in (mode, holders.get(tx)) else "S"   # S -> X upgrade when alone
-        return True
-
-    def release_all(self, tx):
-        """Strict 2PL: locks are released only at commit/abort."""
-        for holders in self.held.values():
-            holders.pop(tx, None)
-        self.waits.pop(tx, None)
-
-    def find_deadlock(self):
-        """Return a cycle in the wait-for graph as a list of transactions, or None."""
-        def dfs(node, path):
-            if node in path:
-                return path[path.index(node):]
-            for nxt in sorted(self.waits.get(node, ())):
-                cycle = dfs(nxt, path + [node])
-                if cycle:
-                    return cycle
-            return None
-        for start in sorted(self.waits):
-            cycle = dfs(start, [])
-            if cycle:
-                return cycle
-        return None
+```mermaid
+sequenceDiagram
+    participant T1
+    participant T2
+    participant L as Lock manager (x)
+    participant T3
+    T1->>L: S(x)
+    L-->>T1: granted
+    T2->>L: S(x)
+    L-->>T2: granted (readers are compatible)
+    T3->>L: X(x)
+    Note over T3,L: waits for T1 and T2
+    T1->>L: COMMIT, release
+    T2->>L: COMMIT, release
+    L-->>T3: X(x) granted
 ```
 
-```python
-# (class LockManager from above)
-lm = LockManager()
-print("T1 S(x):", lm.request("T1", "x", "S"))
-print("T2 S(x):", lm.request("T2", "x", "S"), "  <- readers share")
-print("T3 X(x):", lm.request("T3", "x", "X"), " <- a writer waits for both readers; waits-for:", sorted(lm.waits["T3"]))
-lm.release_all("T1"); lm.release_all("T2")                       # commit of the readers
-print("T3 X(x) again:", lm.request("T3", "x", "X"))
-```
+The two readers got S at once, the writer X waits for both. When the readers committed and released their locks, the writer got access.
 
-```text
-T1 S(x): True
-T2 S(x): True   <- readers share
-T3 X(x): False  <- a writer waits for both readers; waits-for: ['T1', 'T2']
-T3 X(x) again: True
-```
-
-Two readers got S at the same time, the writer's X waits for both (`waits-for: ['T1', 'T2']`). After the readers committed and released their locks, the writer got access.
 
 ## Two-phase locking
 
-The rule of **two-phase locking** (2PL): a transaction first only acquires locks (the growing phase), then only releases them (the shrinking phase); acquiring a new lock after a release would break the rule. The strict variant (**strict 2PL**), as in the model's `release_all`, holds all locks until `COMMIT`/`ROLLBACK`: nobody reads uncommitted data. 2PL guarantees serializability but pays with waits: readers and writers block each other. So PostgreSQL uses snapshots for reading ([module 07](../07-mvcc/basics.en.md)) and keeps locks for writing and explicit requests.
+The rule of **two-phase locking** (2PL): a transaction first only acquires locks (the growing phase), then only releases them (the shrinking phase); acquiring a new lock after a release would break the rule. The strict variant (**strict 2PL**), as in the model's the example above, holds all locks until `COMMIT`/`ROLLBACK`: nobody reads uncommitted data. 2PL guarantees serializability but pays with waits: readers and writers block each other. So PostgreSQL uses snapshots for reading ([module 07](../07-mvcc/basics.en.md)) and keeps locks for writing and explicit requests.
 
 ## Row locks: `FOR UPDATE`
 

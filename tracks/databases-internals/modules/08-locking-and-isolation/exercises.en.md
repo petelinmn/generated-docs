@@ -8,18 +8,18 @@ slug: 08-locking-and-isolation
 part: 2
 tags: [locks, two-phase-locking, deadlock, write-skew, ssi, select-for-update, skip-locked, advisory-locks, lock-modes, isolation-levels]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: locking and isolation
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. Lock order
 
-Write a transfer function between two accounts so that a deadlock is impossible for transfers in both directions.
+Design a transfer between two accounts so that a deadlock is impossible for transfers in both directions.
 
 <details><summary>Hint</summary>
 
@@ -65,9 +65,9 @@ The condition `WHERE id = ? AND version = ?` and `SET version = version + 1`.
 
 </details>
 
-## 4. Model: lock upgrade
+## 4. Lock upgrade
 
-In the `LockManager` model two transactions first take S on `x`, then both request X. What happens and what is it called?
+Two transactions first take S on `x`, then both request X. What happens and what is it called?
 
 <details><summary>Hint</summary>
 
@@ -77,6 +77,6 @@ Each waits for the other to release S.
 
 <details><summary>Solution</summary>
 
-Each waits for the other: `find_deadlock` returns a cycle. This is a deadlock from a lock upgrade; it can be avoided by taking X at once (`FOR UPDATE`).
+Each waits for the other: the wait-for graph has a cycle. This is a deadlock from a lock upgrade; it can be avoided by taking X at once (`FOR UPDATE`).
 
 </details>

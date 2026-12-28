@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, scheduling, round-robin, mlfq, priority-inversion]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # CPU scheduling: expert
@@ -59,44 +59,38 @@ True
 
 ### Priority inversion
 
-```python
-def timeline(inheritance):
-    low_left, medium_left, clock = 3, 10, 0        # low holds a lock that high needs
-    while low_left:
-        if medium_left and not inheritance:
-            medium_left -= 1                       # medium preempts the lock holder
-        else:
-            low_left -= 1
-        clock += 1
-    return clock                                   # when high can finally run
+The low-priority task has 3 ticks of work left under the lock, the medium one 10 ticks without a lock, the high-priority one waits for the lock:
 
-print(timeline(False), timeline(True))
-```
+| Mode | Who runs tick by tick | High gets the lock |
+|---|---|---|
+| without inheritance | medium (ticks 1–10), then low (11–13) | after 13 ticks |
+| with priority inheritance | low (ticks 1–3) | after 3 ticks |
 
-```text
-13 3
+```mermaid
+sequenceDiagram
+    participant L as Low (holds the lock)
+    participant M as Medium
+    participant H as High
+    H->>L: waits for the lock
+    M->>L: preempts for 10 ticks
+    L->>L: 3 ticks under the lock
+    L-->>H: the lock is free (tick 13)
 ```
 
 A high-priority task waits for a low one's lock while a medium one preempts the holder. Priority inheritance fixes it; the Mars Pathfinder is the famous case.
 
 ### Starvation and aging
 
-```python
-def run(aging):
-    low = {"priority": 1, "waited": 0}
-    for tick in range(100):
-        effective = low["priority"] + (low["waited"] // 10 if aging else 0)
-        if effective > 5:                      # a stream of priority-5 jobs never stops
-            return tick
-        low["waited"] += 1
-    return "starved"
+A task with priority 1 waits while the stream of priority-5 tasks never ends. It runs only when its priority exceeds 5. With aging the priority grows by 1 for every 10 ticks of waiting:
 
-print(run(False), run(True))
-```
+| Ticks waited | Priority without aging | Priority with aging |
+|---|---|---|
+| 0 | 1 | 1 |
+| 20 | 1 | 3 |
+| 40 | 1 | 5 |
+| 50 | 1 | 6: the task is picked |
 
-```text
-starved 50
-```
+Without aging the task never runs: this is **starvation**.
 
 ### Load average is not CPU utilization
 

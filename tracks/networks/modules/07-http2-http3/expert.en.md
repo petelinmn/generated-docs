@@ -9,7 +9,7 @@ part: 3
 tags: [networking, http2, http3, quic, hpack, multiplexing, head-of-line-blocking, udp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # HTTP/2, HTTP/3 and QUIC: expert theory
@@ -93,26 +93,12 @@ After the handshake, packets with a short header (1-RTT) are used.
 
 On a model with one loss and with two: HTTP/2 over TCP delays other streams, while with QUIC only the affected stream suffers:
 
-```python
-def completion(lost, in_order, rtt=100):
-    """Six packets arrive one per ms (streams A, B, C round-robin); lost packets arrive rtt later."""
-    stream_of = {1: "A", 2: "B", 3: "C", 4: "A", 5: "B", 6: "C"}
-    arrival = {n: n + rtt if n in lost else n for n in stream_of}
-    done = {}
-    for n, stream in stream_of.items():
-        earlier = [m for m in stream_of if m < n and (in_order or stream_of[m] == stream)]
-        done[stream] = max(done.get(stream, 0), arrival[n], *(arrival[m] for m in earlier))
-    return done
-
-
-for lost in ({2}, {2, 5}):
-    print(sorted(lost), "TCP:", completion(lost, True), "QUIC:", completion(lost, False))
-```
-
-```text
-[2] TCP: {'A': 102, 'B': 102, 'C': 102} QUIC: {'A': 4, 'B': 102, 'C': 6}
-[2, 5] TCP: {'A': 102, 'B': 105, 'C': 105} QUIC: {'A': 4, 'B': 105, 'C': 6}
-```
+| Packets lost | Transport | A done | B | C |
+|---|---|---|---|---|
+| 2 | TCP | 102 | 102 | 102 |
+| 2 | QUIC | 4 | 102 | 6 |
+| 2 and 5 | TCP | 102 | 105 | 105 |
+| 2 and 5 | QUIC | 4 | 105 | 6 |
 
 Packets 2 and 5 are lost, both from stream B. With TCP stream A (packets 1 and 4) finishes only after the first retransmission (102), and C after the second (105). With QUIC, A (4) and C (6) are not affected at all, only B waits (105).
 

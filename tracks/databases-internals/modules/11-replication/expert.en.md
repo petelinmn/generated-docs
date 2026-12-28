@@ -7,9 +7,9 @@ doc: expert
 slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Replication: expert
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**Log shipping.** On the primary a `walsender` process reads the log and sends it over a replication connection, on the replica a `walreceiver` process writes what it receives into its own log, and the recovery process applies the records (as in crash recovery, [module 04](../04-wal-and-recovery/expert.en.md)). Log positions are LSNs: `sent`, `write`, `flush`, `replay`; lag is measured between them (verified: the received and applied positions diverge when replay is paused).
+**Log shipping.** On the primary a `walsender` process reads the log and sends it over a replication connection, on the replica a `walreceiver` process writes what it receives into its own log, and the recovery process applies the records (as in crash recovery, [module 04](../04-wal-and-recovery/expert.en.md)). Log positions are LSNs: `sent`, `write`, `flush`, `replay`; lag is measured between them (the received and applied positions diverge when replay is paused).
 
 **Timelines.** After a replica is promoted a new timeline begins (its number is part of the log file name: `00000002…`, verified). The old primary, if it keeps writing, diverges from the new history; to return it as a replica without a full copy, `pg_rewind` is used. ⚠️ From documentation.
 
@@ -34,7 +34,7 @@ updated: 2026-12-15
 
 **Other DBMSs.** MySQL replicates the binary change log (statement/row-based) with global transaction identifiers (GTID); SQL Server — availability groups (Always On) and the log; Redis and MongoDB have their own leader–follower schemes. Multi-leader and leaderless replication (Dynamo, Cassandra) allow writes to several nodes at the price of conflict resolution ([distributed systems](../../../distributed-systems/overview.en.md)).
 
-> ⚠️ Verify: pg_rewind, recovery conflicts, cascading replication, logical replication limits, MySQL, SQL Server, Redis and MongoDB implementations are described from documentation and literature (Kleppmann, 2017; PostgreSQL documentation); the lag and loss models, physical replication, replay pause, `synchronous_commit` (`on` and `remote_apply`), logical replication, `test_decoding` and replica promotion were verified by running.
+> ⚠️ Verify: pg_rewind, recovery conflicts, cascading replication, logical replication limits, MySQL, SQL Server, Redis and MongoDB implementations are described from documentation and literature (Kleppmann, 2017; PostgreSQL documentation); physical replication, replay pause, `synchronous_commit` (`on` and `remote_apply`), logical replication, `test_decoding` and replica promotion were verified by running.
 
 ## Reference
 
@@ -46,7 +46,7 @@ updated: 2026-12-15
 | `on` | the log written to the replica's disk | yes: does not wait for apply |
 | `remote_apply` | apply on the replica | yes: hung until resume |
 
-| Setting | Value (verified) |
+| Setting | Value |
 |---|---|
 | `wal_level` (in this environment) | logical |
 | `max_wal_senders` | 10 |
@@ -67,11 +67,11 @@ updated: 2026-12-15
 
 ### Gotcha 1. An acknowledged write may vanish
 
-With asynchronous replication in the model 2 of 10 acknowledged writes were lost (verified).
+With asynchronous replication the acknowledged writes that have not reached the replica are lost: 2 of 10 in the worked example.
 
 ### Gotcha 2. `synchronous_commit = on` does not wait for apply
 
-The commit returned while apply was paused; the write cannot be read on the replica at once. Only `remote_apply` waits for apply (verified).
+The commit returned while apply was paused; the write cannot be read on the replica at once. Only `remote_apply` waits for apply.
 
 ### Gotcha 3. A replica does not protect against a mistake
 
@@ -87,7 +87,7 @@ After promotion the old primary kept its own history (5 rows against 6, verified
 
 ### Gotcha 6. DDL is not replicated logically
 
-Subscriber tables must be created by hand before subscribing (verified: `docs` was created in the subscriber database).
+Subscriber tables must be created by hand before subscribing (`docs` was created in the subscriber database).
 
 ## Code review checklist
 
@@ -116,11 +116,11 @@ Asynchronous acknowledges the commit at once, synchronous after the replica's co
 
 </details>
 
-**3. (Trick) (Trick) Does a client see its own write when reading from a replica?**
+**3. (Trick) Does a client see its own write when reading from a replica?**
 
 <details><summary>Answer</summary>
 
-Not necessarily: with lag the replica shows the old value (in the model `None` at `t=1`); reading from the primary or waiting for the LSN is needed.
+Not necessarily: with lag the replica shows the old value (the replica may not have received the write yet); reading from the primary or waiting for the LSN is needed.
 
 </details>
 
@@ -132,7 +132,7 @@ Not seeing time go backwards when switching between replicas; pinning a user to 
 
 </details>
 
-**5. (Trick) (Trick) How does `synchronous_commit = on` differ from `remote_apply`?**
+**5. (Trick) How does `synchronous_commit = on` differ from `remote_apply`?**
 
 <details><summary>Answer</summary>
 
@@ -164,7 +164,7 @@ The number of a history branch; promoting a replica starts a new one (`00000002`
 
 </details>
 
-**9. (Trick) (Trick) Does a replica protect against an accidental `DELETE`?**
+**9. (Trick) Does a replica protect against an accidental `DELETE`?**
 
 <details><summary>Answer</summary>
 

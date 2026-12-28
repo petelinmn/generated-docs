@@ -8,7 +8,7 @@ slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Quiz: replication
@@ -73,7 +73,7 @@ updated: 2026-12-15
 
 </details>
 
-## 5. 🟡 How many acknowledged writes were lost in the model with asynchronous replication?
+## 5. 🟡 How many acknowledged writes were lost in the worked example with asynchronous replication?
 
 - A) 0
 - B) 2
@@ -87,7 +87,7 @@ updated: 2026-12-15
 
 </details>
 
-## 6. 🟡 What does synchronous replication pay in the model?
+## 6. 🟡 What does synchronous replication pay in the worked example?
 
 - A) data loss
 - B) nothing

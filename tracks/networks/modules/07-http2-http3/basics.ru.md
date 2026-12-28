@@ -9,7 +9,7 @@ part: 1
 tags: [networking, http2, http3, quic, hpack, multiplexing, head-of-line-blocking, udp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # HTTP/2, HTTP/3 и QUIC: базовая теория
@@ -55,38 +55,12 @@ flowchart LR
 
 В HTTP/2 каждый запрос и ответ — это **поток** (stream) со своим номером; данные потока режутся на **кадры**, а кадры разных потоков идут по одному соединению вперемешку. Модель с тремя ресурсами: один большой, один средний и один маленький. Время измеряется числом отправленных кадров:
 
-```python
-def http1_order(responses):
-    """One response after another on a connection: a long first response blocks the rest."""
-    return [(name, i) for name, size in responses for i in range(size)]
+Размеры в кадрах: `big.js` — 6, `small.css` — 2, `icon.png` — 1.
 
-def http2_order(responses):
-    """Frames of different streams interleave round-robin on one connection."""
-    remaining = {name: size for name, size in responses}
-    order, i = [], 0
-    while any(remaining.values()):
-        for name, _ in responses:
-            if remaining[name]:
-                order.append((name, i))
-                remaining[name] -= 1
-        i += 1
-    return order
-
-def finish_times(order):
-    done = {}
-    for position, (name, _) in enumerate(order, start=1):
-        done[name] = position                               # time = number of frames sent so far
-    return done
-
-responses = [("big.js", 6), ("small.css", 2), ("icon.png", 1)]
-print(finish_times(http1_order(responses)))
-print(finish_times(http2_order(responses)))
-```
-
-```text
-{'big.js': 6, 'small.css': 8, 'icon.png': 9}
-{'big.js': 9, 'small.css': 5, 'icon.png': 3}
-```
+| Порядок на соединении | Кадры по очереди | `big.js` готов на кадре | `small.css` | `icon.png` |
+|---|---|---|---|---|
+| HTTP/1.1: ответы друг за другом | b b b b b b s s i | 6 | 8 | 9 |
+| HTTP/2: кадры потоков вперемешку | b s i b s b b b b | 9 | 5 | 3 |
 
 В HTTP/1.1 маленькая иконка дожидается завершения двух других и приходит последней (9), в HTTP/2 — третьей (3). Общее время передачи не меняется, зато небольшие ответы больше не ждут больших.
 
@@ -184,22 +158,12 @@ True 29 4 828487be
 
 Сколько круговых задержек (RTT) проходит до отправки первого байта запроса:
 
-```python
-def setup_rtts(stack):
-    """Round trips before the first byte of an HTTP request can be sent (the TCP handshake counts as one)."""
-    return {"TCP + TLS 1.2": 1 + 2, "TCP + TLS 1.3": 1 + 1, "QUIC": 1, "QUIC 0-RTT (resumption)": 0}[stack]
-
-rtt_ms = 80
-for stack in ("TCP + TLS 1.2", "TCP + TLS 1.3", "QUIC", "QUIC 0-RTT (resumption)"):
-    print(f"{stack:26} {setup_rtts(stack)} RTT = {setup_rtts(stack) * rtt_ms} ms")
-```
-
-```text
-TCP + TLS 1.2              3 RTT = 240 ms
-TCP + TLS 1.3              2 RTT = 160 ms
-QUIC                       1 RTT = 80 ms
-QUIC 0-RTT (resumption)    0 RTT = 0 ms
-```
+| Стек | RTT до запроса | При RTT 80 мс |
+|---|---|---|
+| TCP + TLS 1.2 | 3 | 240 мс |
+| TCP + TLS 1.3 | 2 | 160 мс |
+| QUIC | 1 | 80 мс |
+| QUIC 0-RTT (возобновление) | 0 | 0 мс |
 
 TCP с TLS 1.3 тратит две задержки, QUIC — одну (транспорт и шифрование договариваются вместе), а при возобновлении сессии данные можно отправить сразу (0-RTT, с оговорками про повторное воспроизведение, см. [TLS](../06-tls/advanced.ru.md)).
 
@@ -214,70 +178,25 @@ TCP с TLS 1.3 тратит две задержки, QUIC — одну (тран
 - ❌ Считать, что QUIC «просто быстрый UDP» → ✅ в нём есть собственная надёжность, управление потоком и перегрузкой.
 - ❌ Открыть только UDP 443 для HTTP/3 и закрыть TCP 443 → ✅ нужен запасной путь по TCP.
 
-## Подготовка к сценарию
+## Исходные данные сценария
 
-Нужен Python 3.12 или новее; библиотеки не требуются. Запуск: `python app.py`. Все значения времени — модельные миллисекунды; потери, окно перегрузки и пропускная способность в модели не учитываются ([модуль 10](../10-congestion-control/basics.ru.md)).
+Все значения времени — модельные миллисекунды; потери, окно перегрузки и пропускная способность в модели не учитываются ([модуль 10](../10-congestion-control/basics.ru.md)).
 
 ## Сценарий: загрузка страницы из 20 ресурсов по HTTP/1.1, HTTP/2 и HTTP/3
 
 Страница состоит из 20 небольших ресурсов; RTT равен 50 мс, передача одного ресурса — 1 мс. Модель считает время завершения каждого ресурса при разных версиях протокола: HTTP/1.1 (шесть соединений, в каждом запросы идут по очереди), HTTP/2 (одно соединение, все запросы сразу), HTTP/3 (одно QUIC-соединение, с возобновлением 0-RTT и без). Затем теряется один пакет ресурса 7. Это арифметическая модель без сети: она показывает порядок величин и механизм, но не заменяет измерений.
 
-`app.py`:
+Расчётная модель: RTT 50 мс, 20 маленьких ресурсов по 1 мс передачи каждый. TCP с TLS 1.3 тратит 2 RTT на установку, QUIC — 1. В HTTP/1.1 каждое соединение обслуживает запросы по очереди; в HTTP/2 и HTTP/3 все запросы уходят сразу по одному соединению. В опыте с потерей теряется один пакет ресурса 7, повтор стоит один RTT.
 
-```python
-RTT = 50          # ms, round-trip time
-TX = 1            # ms to transmit one small resource
-N = 20            # resources on the page
-TCP_TLS = 2 * RTT  # TCP handshake + TLS 1.3 handshake
-QUIC = 1 * RTT     # QUIC combines transport and TLS in one round trip
-
-def http11(conns=6):
-    """Each connection serves its requests one after another."""
-    done = []
-    for i in range(N):
-        wave = i // conns
-        done.append(TCP_TLS + (wave + 1) * (RTT + TX))
-    return done
-
-def http2():
-    """One connection, all requests sent at once, answers interleaved."""
-    return [TCP_TLS + RTT + (i + 1) * TX for i in range(N)]
-
-def http3(zero_rtt=False):
-    setup = 0 if zero_rtt else QUIC
-    return [setup + RTT + (i + 1) * TX for i in range(N)]
-
-def with_loss(done, lost_stream, blocks_others):
-    """One packet of `lost_stream` is lost; retransmission costs one RTT."""
-    out = list(done)
-    for i in range(N):
-        if i == lost_stream or (blocks_others and i > lost_stream):
-            out[i] += RTT
-    return out
-
-def report(name, done):
-    print(f"{name:34} page {max(done):4} ms, average resource {sum(done) / N:6.1f} ms")
-
-report("HTTP/1.1, 6 connections", http11())
-report("HTTP/1.1, 1 connection", http11(conns=1))
-report("HTTP/2, one TCP connection", http2())
-report("HTTP/3, one QUIC connection", http3())
-report("HTTP/3, 0-RTT resumption", http3(zero_rtt=True))
-print("--- one packet of resource 7 is lost ---")
-report("HTTP/2 (TCP blocks all behind)", with_loss(http2(), 7, True))
-report("HTTP/3 (only stream 7 waits)", with_loss(http3(), 7, False))
-```
-
-```text
-HTTP/1.1, 6 connections            page  304 ms, average resource  212.2 ms
-HTTP/1.1, 1 connection             page 1120 ms, average resource  635.5 ms
-HTTP/2, one TCP connection         page  170 ms, average resource  160.5 ms
-HTTP/3, one QUIC connection        page  120 ms, average resource  110.5 ms
-HTTP/3, 0-RTT resumption           page   70 ms, average resource   60.5 ms
---- one packet of resource 7 is lost ---
-HTTP/2 (TCP blocks all behind)     page  220 ms, average resource  193.0 ms
-HTTP/3 (only stream 7 waits)       page  158 ms, average resource  113.0 ms
-```
+| Вариант | Страница | Ресурс в среднем |
+|---|---|---|
+| HTTP/1.1, 6 соединений | 304 мс | 212,2 мс |
+| HTTP/1.1, 1 соединение | 1120 мс | 635,5 мс |
+| HTTP/2, одно соединение TCP | 170 мс | 160,5 мс |
+| HTTP/3, одно соединение QUIC | 120 мс | 110,5 мс |
+| HTTP/3, возобновление 0-RTT | 70 мс | 60,5 мс |
+| **потеря пакета:** HTTP/2 (TCP держит всё следующее) | 220 мс | 193,0 мс |
+| **потеря пакета:** HTTP/3 (ждёт только поток 7) | 158 мс | 113,0 мс |
 
 ### Разбор
 

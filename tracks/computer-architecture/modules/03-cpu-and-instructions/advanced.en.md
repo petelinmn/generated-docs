@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, cpu, instruction-set, risc-v, x86-64, arm64]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # CPU and instruction sets: advanced
@@ -58,65 +58,43 @@ print(decode(0x407302B3)["funct7"])           # 0x20 turns add into sub
 
 A stack machine takes operands from a stack — this is how Python, JVM and .NET IL bytecode work.
 
-```python
-def stack_machine(code):
-    stack = []
-    for op in code:
-        if isinstance(op, int):
-            stack.append(op)
-        else:
-            b, a = stack.pop(), stack.pop()
-            stack.append(a + b if op == "add" else a * b)
-    return stack[0]
+Computing `(2 + 3) × 4`:
 
-print(stack_machine([2, 3, "add", 4, "mul"]))
-```
-
-```text
-20
-```
+| Command | Stack after it |
+|---|---|
+| push 2 | 2 |
+| push 3 | 2, 3 |
+| add | 5 |
+| push 4 | 5, 4 |
+| mul | 20 |
 
 ## The performance equation
 
-```python
-def cpu_time(instructions, cpi, ghz):
-    return instructions * cpi / (ghz * 1e9)
+`time = instructions × CPI / frequency`:
 
-print(cpu_time(3e9, 1.0, 3.0))
-print(cpu_time(3e9, 0.5, 3.0))
-print(cpu_time(6e9, 0.4, 3.0))        # more instructions can still be faster
-```
+| Instructions | CPI | Frequency | Time |
+|---|---|---|---|
+| 3·10⁹ | 1.0 | 3 GHz | 1.0 s |
+| 3·10⁹ | 0.5 | 3 GHz | 0.5 s |
+| 6·10⁹ | 0.4 | 3 GHz | 0.8 s: more instructions and still faster than the first row |
 
-```text
-1.0
-0.5
-0.8
-```
-
-```python
-mix = {"alu": (0.5, 1), "load": (0.3, 4), "branch": (0.2, 2)}     # share, cycles
-cpi = sum(share * cycles for share, cycles in mix.values())
-print(round(cpi, 2))
-```
-
-```text
-2.1
-```
+| Instruction type | Share | Cycles | Contribution to CPI |
+|---|---|---|---|
+| ALU | 0.5 | 1 | 0.5 |
+| load | 0.3 | 4 | 1.2 |
+| branch | 0.2 | 2 | 0.4 |
+| **total** | 1.0 | | **2.1** |
 
 ## Amdahl's law
 
 Speeding up part of a program is limited by the share of the rest.
 
-```python
-def speedup(fraction, factor):
-    return 1 / ((1 - fraction) + fraction / factor)
+`speedup = 1 / ((1 − p) + p / k)`. If 80% of the program is accelerated:
 
-print(round(speedup(0.8, 4), 2), round(speedup(0.8, 1_000_000), 2))
-```
-
-```text
-2.5 5.0
-```
+| How many times that part is faster | Speedup of the whole program |
+|---|---|
+| 4 | 2.5 |
+| 1,000,000 | 5.0 (the limit `1 / 0.2`) |
 
 ## Best practices
 

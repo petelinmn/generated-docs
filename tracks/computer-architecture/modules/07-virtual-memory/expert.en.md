@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, virtual-memory, page-table, tlb, interrupts, dma]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Virtual memory and I/O: expert
@@ -22,58 +22,28 @@ updated: 2026-12-08
 
 **Interrupts.** A device signals, the processor saves state between instructions and calls a handler from the vector table. The timer interrupt lets the OS preempt.
 
-```python
-pending, log = [], []
-
-def device_finishes(name):
-    pending.append(name)                    # raises an interrupt line
-
-def cpu_step(instruction):
-    log.append(instruction)
-    while pending:                          # checked between instructions
-        log.append(f"irq:{pending.pop(0)}")
-
-cpu_step("a")
-device_finishes("disk")
-cpu_step("b")
-cpu_step("c")
-print(log)
-```
-
-```text
-['a', 'b', 'irq:disk', 'c']
+```mermaid
+sequenceDiagram
+    participant D as Disk
+    participant C as CPU
+    participant H as Handler
+    Note over C: instruction a
+    D->>C: interrupt during instruction b
+    Note over C: b is completed
+    C->>H: state saved, call through the vector table
+    H-->>C: return
+    Note over C: instruction c
 ```
 
 **DMA.** A controller moves blocks between a device and memory itself; the IOMMU translates device addresses and restricts their access.
 
 **Copy-on-write.** On `fork` only the tables are copied; physical pages are shared until the first write.
 
-```python
-class Space:
-    def __init__(self, pages):
-        self.pages = pages                       # page -> [content, reference count]
-
-    def fork(self):
-        for frame in self.pages.values():
-            frame[1] += 1
-        return Space(dict(self.pages))            # share frames, copy only the table
-
-    def write(self, n, value):
-        frame = self.pages[n]
-        if frame[1] > 1:                          # copy on first write
-            frame[1] -= 1
-            frame = self.pages[n] = [frame[0], 1]
-        frame[0] = value
-
-parent = Space({0: ["A", 1], 1: ["B", 1]})
-child = parent.fork()
-child.write(0, "Z")
-print(parent.pages[0][0], child.pages[0][0], parent.pages[1] is child.pages[1])
-```
-
-```text
-A Z True
-```
+| Step | Page 0 in the parent | Page 0 in the child | Page 1 |
+|---|---|---|---|
+| before `fork` | `A`, 1 reference | — | `B`, 1 reference |
+| after `fork` | shared frame `A`, 2 references | the same frame | shared frame `B`, 2 references |
+| the child writes `Z` | `A`, 1 reference | new frame `Z`, 1 reference | still shared |
 
 ## Reference
 
@@ -98,26 +68,11 @@ x86-64 pages: 4 KiB, 2 MiB, 1 GiB. Five-level tables extend virtual addresses to
 
 ### A stale TLB entry
 
-```python
-page_table, tlb = {1: 10}, {}
-
-def lookup(page):
-    if page not in tlb:
-        tlb[page] = page_table[page]
-    return tlb[page]
-
-print(lookup(1))
-page_table[1] = 99
-print(lookup(1))                 # still the old frame
-tlb.pop(1)                        # TLB invalidation
-print(lookup(1))
-```
-
-```text
-10
-10
-99
-```
+| Step | Page table: page 1 | TLB: page 1 | What the CPU gets |
+|---|---|---|---|
+| first access | frame 10 | empty, then 10 | 10 |
+| the OS changes the mapping | frame 99 | 10 | 10, the old frame |
+| TLB invalidation and a new access | frame 99 | empty, then 99 | 99 |
 
 The OS must invalidate the TLB, including on other cores (TLB shootdown), and that is expensive.
 
@@ -138,19 +93,10 @@ big.close()
 
 ### Polling is not always bad
 
-```python
-def polling(ready_after):
-    checks = 0
-    while checks < ready_after:          # the CPU does nothing else meanwhile
-        checks += 1
-    return checks
-
-print(polling(1_000_000))
-```
-
-```text
-1000000
-```
+| Method | What the CPU does while the device works | When it pays off |
+|---|---|---|
+| polling | checks readiness in a loop and does nothing else | the device answers faster than it takes to enter a handler |
+| interrupt | does other work | the wait is long or events are rare |
 
 For very fast devices polling is cheaper than interrupts — high-performance network stacks do this.
 

@@ -8,18 +8,18 @@ slug: 03-communication
 part: 1
 tags: [rpc, timeout, retry, exponential-backoff, jitter, circuit-breaker, load-shedding, retry-storm, delivery-semantics, idempotency, deadline]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: communication
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. A retry budget
 
-Add a token bucket to the client: retries are allowed while their share is ≤ 10% of requests. Check on the simulation with a burst.
+Design a token bucket for the client: retries are allowed while their share is ≤ 10% of requests. Work out what changes during a burst.
 
 <details><summary>Hint</summary>
 
@@ -45,29 +45,29 @@ Compare `now` with `deadline` on dequeue.
 
 <details><summary>Solution</summary>
 
-`if now > deadline: skip` without spending a slot: wasted work falls from 18,400 to hundreds.
+If `now > deadline`, the request is skipped without spending a slot: wasted work falls from 18,400 to hundreds.
 
 </details>
 
 ## 3. A breaker with a window
 
-Change the breaker: open at an error share ≥ 50% over the last 20 calls instead of 3 in a row.
+Change the breaker's rule: open at an error share ≥ 50% over the last 20 calls instead of 3 in a row.
 
 <details><summary>Hint</summary>
 
-`collections.deque(maxlen=20)`.
+A history of the last 20 outcomes is needed: a ring buffer.
 
 </details>
 
 <details><summary>Solution</summary>
 
-Keep results in a `deque(maxlen=20)`; compute the share after each call; false triggers are rarer than with "3 in a row".
+Keep the last 20 results; compute the share after each call; false triggers are rarer than with "3 in a row".
 
 </details>
 
 ## 4. A hedged request
 
-Simulate two replicas with a long latency tail and hedging at p95: how did p99 change?
+Analyse two replicas with a long latency tail and hedging at p95: how did p99 change?
 
 <details><summary>Hint</summary>
 

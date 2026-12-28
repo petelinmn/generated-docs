@@ -7,9 +7,9 @@ doc: expert
 slug: 09-paxos-and-relatives
 part: 2
 tags: [paxos, multi-paxos, viewstamped-replication, zab, consensus, proposer, acceptor, ballot, flexible-paxos, livelock]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Paxos and relatives: expert
@@ -20,13 +20,13 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**The safety invariant.** Lamport states it as P2c: if a proposal `(n, v)` is issued, then there is a majority of acceptors such that either none of them accepted a proposal numbered below `n`, or `v` is the value of the highest-numbered proposal below `n` accepted by any of them. Phase 1 gathers exactly this information, and the rule "take the value with the highest number" implements P2c. Verified: removing it gives 3000 of 3000 schedules with two chosen values. ⚠️ The wording is from the paper.
+**The safety invariant.** Lamport states it as P2c: if a proposal `(n, v)` is issued, then there is a majority of acceptors such that either none of them accepted a proposal numbered below `n`, or `v` is the value of the highest-numbered proposal below `n` accepted by any of them. Phase 1 gathers exactly this information, and the rule "take the value with the highest number" implements P2c. In the model, removing it gives 3000 of 3000 schedules with two chosen values. ⚠️ The wording is from the paper.
 
-**Persisting a promise and an acceptance.** An acceptor must persist `promised`, `accepted_n`, `accepted_v` before replying; otherwise after a restart it will break its promise and safety is lost. The model keeps everything in memory (⚠️ a simplification, [module 15 of "Database internals"](../../../databases-internals/modules/15-toy-database/expert.en.md)).
+**Persisting a promise and an acceptance.** An acceptor must persist `promised`, `accepted_n`, `accepted_v` before replying; otherwise after a restart it will break its promise and safety is lost. Durable writes are covered in [module 15 of "Database internals"](../../../databases-internals/modules/15-toy-database/expert.en.md).
 
-**Uniqueness of numbers.** `n = pid + k·N` (verified in code): numbers of different proposers do not coincide; without uniqueness two proposals with the same number could accept different values. ⚠️ From literature.
+**Uniqueness of numbers.** `n = pid + k·N` (this is how the model builds numbers): numbers of different proposers do not coincide; without uniqueness two proposals with the same number could accept different values. ⚠️ From literature.
 
-**Liveness and the leader.** Paxos does not terminate under an endless duel (verified on the "evil" schedule); a stable leading proposer (in Multi-Paxos) removes the duel in normal operation, and leader choice relies on a failure detector ([module 04](../04-failure-detection/expert.en.md)).
+**Liveness and the leader.** Paxos does not terminate under an endless duel (the "evil" schedule is an example); a stable leading proposer (in Multi-Paxos) removes the duel in normal operation, and leader choice relies on a failure detector ([module 04](../04-failure-detection/expert.en.md)).
 
 **Flexible Paxos.** It is enough for the quorums of **phase 1** and **phase 2** to intersect, not for each to be a majority: phase 2 (frequent) can be small and phase 1 (rare, leader change) large. ⚠️ From literature.
 
@@ -38,7 +38,7 @@ updated: 2026-12-15
 
 **Verification.** For consensus protocols it is customary to write formal specifications (TLA+) and check them by model checking ([module 16](../16-testing-distributed-systems/overview.en.md)); the random schedules in this module are a simplified version.
 
-> ⚠️ Verify: the wording of P2c, Flexible Paxos, Fast Paxos, EPaxos, VR and Zab are described from literature; single-decree Paxos on the model, safety on 3000 schedules, the broken variant, dueling proposers and the majority threshold were verified by running.
+> ⚠️ Verify: the wording of P2c, Flexible Paxos, Fast Paxos, EPaxos, VR and Zab are described from literature; single-decree Paxos, safety on random schedules, the broken variant, the duel and the majority threshold are worked through on a model.
 
 ## Reference
 
@@ -49,7 +49,7 @@ updated: 2026-12-15
 | `accept(n, v)` | proposer → acceptors | "accept `v` with number `n`" |
 | `accepted` | acceptor → | a confirmation |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | the second proposer wanted `B` | accepted `A` |
 | 5, 4, 3 live of 5 | a decision is made |
@@ -63,19 +63,19 @@ updated: 2026-12-15
 
 ### Gotcha 1. The "take the accepted" rule is mandatory
 
-Without it 3000 of 3000 schedules choose two values (verified).
+Without it 3000 of 3000 schedules choose two values.
 
 ### Gotcha 2. The second proposer adopts another's value
 
-Wanted `B`, decided `A` (verified).
+Wanted `B`, decided `A`.
 
 ### Gotcha 3. Paxos is safe but does not always terminate
 
-The "evil" schedule: no decision in 40 steps (verified).
+The "evil" schedule: no decision in 40 steps.
 
 ### Gotcha 4. A minority alive — no decision
 
-2 of 5 alive: `None` (verified).
+2 of 5 alive: no decision.
 
 ### Gotcha 5. Numbers must be unique
 
@@ -112,7 +112,7 @@ Prepare: a promise and the return of what is accepted; Accept: propose a value (
 
 </details>
 
-**3. (Trick) (Trick) What happens if the "take the accepted value" rule is removed?**
+**3. (Trick) What happens if the "take the accepted value" rule is removed?**
 
 <details><summary>Answer</summary>
 
@@ -128,7 +128,7 @@ So acceptors can strictly order proposals; `pid + k·N`.
 
 </details>
 
-**5. (Trick) (Trick) Does Paxos guarantee termination?**
+**5. (Trick) Does Paxos guarantee termination?**
 
 <details><summary>Answer</summary>
 
@@ -140,7 +140,7 @@ No (FLP): a duel of proposers can last forever; random delays and a leader help.
 
 <details><summary>Answer</summary>
 
-A majority — 3 (verified: with 2 alive there is no decision).
+A majority — 3 (with 2 alive there is no decision).
 
 </details>
 
@@ -160,7 +160,7 @@ A strong leader, a log without holes, strict election rules; the same safety. �
 
 </details>
 
-**9. (Trick) (Trick) Why must an acceptor write its promise to disk?**
+**9. (Trick) Why must an acceptor write its promise to disk?**
 
 <details><summary>Answer</summary>
 

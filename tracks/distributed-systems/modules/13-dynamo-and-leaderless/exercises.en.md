@@ -8,14 +8,14 @@ slug: 13-dynamo-and-leaderless
 part: 3
 tags: [leaderless, dynamo, quorum, sloppy-quorum, hinted-handoff, read-repair, anti-entropy, merkle-tree, tombstone]
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Exercises: leaderless systems
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Code solutions are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. Quorum overlap
 
@@ -35,11 +35,11 @@ For N=5 list the overlapping (W, R) pairs that minimize W+R.
 
 ## 2. A lost hint
 
-What happens if node `D` loses its data before `handoff`? Check on the model.
+In the scenario with hints node `D` loses its data before the handoff. What happens?
 
 <details><summary>Hint</summary>
 
-Clear `nodes["D"].hints` before the handoff.
+Trace who else holds this write.
 
 </details>
 

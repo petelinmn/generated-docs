@@ -7,9 +7,9 @@ doc: advanced
 slug: 08-locking-and-isolation
 part: 2
 tags: [locks, two-phase-locking, deadlock, write-skew, ssi, select-for-update, skip-locked, advisory-locks, lock-modes, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Locking and isolation: advanced
@@ -20,30 +20,22 @@ updated: 2026-12-15
 
 ## Deadlock
 
-If transaction T1 waits for a lock held by T2 and T2 waits for a lock held by T1, neither will ever continue: this is a **deadlock**. The manager builds a **wait-for graph** and looks for a cycle in it:
+If transaction T1 waits for a lock held by T2 and T2 waits for a lock of T1, they will never continue: this is a **deadlock**. The manager builds a **wait-for graph** and looks for a cycle in it.
 
-```python
-# (class LockManager from above)
-lm = LockManager()
-lm.request("T1", "a", "X")
-lm.request("T2", "b", "X")
-print("T1 X(b):", lm.request("T1", "b", "X"))      # T1 waits for T2
-print("deadlock?", lm.find_deadlock())
-print("T2 X(a):", lm.request("T2", "a", "X"))      # T2 waits for T1: a cycle
-print("deadlock?", lm.find_deadlock())
-lm.release_all("T2")                                # the victim is aborted, its locks are freed
-print("T1 X(b) retry:", lm.request("T1", "b", "X"), " deadlock?", lm.find_deadlock())
+| Step | Request | Answer | Wait-for graph |
+|---|---|---|---|
+| 1 | T1: X(a), T2: X(b) | granted | empty |
+| 2 | T1: X(b) | wait | T1 → T2, no cycle |
+| 3 | T2: X(a) | wait | T1 → T2 → T1: **a cycle** |
+| 4 | T2 is aborted, its locks are released | T1 gets X(b) | empty |
+
+```mermaid
+flowchart LR
+    T1((T1)) -->|waits for b| T2((T2))
+    T2 -->|waits for a| T1
 ```
 
-```text
-T1 X(b): False
-deadlock? None
-T2 X(a): False
-deadlock? ['T1', 'T2']
-T1 X(b) retry: True  deadlock? None
-```
-
-After the first request T1 waits for T2 but there is no cycle. When T2 requested T1's lock, the graph closed: the cycle `['T1', 'T2']`. One transaction (the victim) is aborted, its locks are released and the other continues. In PostgreSQL the same between two sessions:
+One transaction of the cycle (the victim) is aborted, its locks are released and the other continues. In PostgreSQL the same between two sessions:
 
 ```text
 S1> BEGIN;

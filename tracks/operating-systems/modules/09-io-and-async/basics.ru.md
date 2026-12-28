@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, non-blocking-io, epoll, io-uring, iocp, event-loop]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Ввод-вывод и асинхронность: базовая теория
@@ -48,16 +48,12 @@ flowchart LR
 
 Сервер, тратящий по потоку на каждое медленное соединение, быстро упирается в память и планировщик.
 
-```python
-def threads_needed(requests_per_second, wait_seconds):
-    return requests_per_second * wait_seconds        # Little's law: concurrency = rate x time
+По закону Литтла одновременно обслуживаемых запросов столько, сколько приходит за секунду, умноженное на время ожидания:
 
-print(threads_needed(1000, 0.05), threads_needed(1000, 2.0))
-```
-
-```text
-50.0 2000.0
-```
+| Запросов в секунду | Ожидание на запрос | Потоков нужно (по одному на запрос) |
+|---|---|---|
+| 1000 | 50 мс | 50 |
+| 1000 | 2 с | 2000 |
 
 ## Неблокирующий режим
 

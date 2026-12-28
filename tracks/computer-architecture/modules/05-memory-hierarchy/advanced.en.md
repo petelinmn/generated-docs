@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, cache, memory-hierarchy, locality, false-sharing]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Memory hierarchy and caches: advanced
@@ -22,88 +22,36 @@ updated: 2026-12-08
 
 The low bits are the offset within a line, the next ones the set index, the rest the tag.
 
-```python
-def split(address, line=64, sets=64):
-    offset = address % line
-    index = address // line % sets
-    tag = address // line // sets
-    return tag, index, offset
+For 64-byte lines and 64 sets:
 
-print(split(0x12345))
-print(split(0x12345 + 64 * 64))      # same set, different tag
-```
+| Address | Tag | Set | Offset in the line |
+|---|---|---|---|
+| `0x12345` | 18 | 13 | 5 |
+| `0x13345` (64 × 64 bytes further) | 19 | 13 | 5 |
 
-```text
-(18, 13, 5)
-(19, 13, 5)
-```
+Both addresses compete for the same set and differ only in the tag.
 
 ## Conflict misses
 
 Two addresses in one set evict each other in a direct-mapped cache although it is nearly empty.
 
-```python
-from collections import OrderedDict
+A 4096-byte cache, alternating accesses to addresses 0 and 4096 (200 accesses), both mapping to set 0:
 
-def hit_rate(addresses, ways, size=4096, line=64):
-    sets = [OrderedDict() for _ in range(size // line // ways)]
-    hits = 0
-    for a in addresses:
-        tag = a // line
-        s = sets[tag % len(sets)]
-        if tag in s:
-            hits += 1
-            s.move_to_end(tag)
-        else:
-            if len(s) == ways:
-                s.popitem(last=False)
-            s[tag] = True
-    return round(hits / len(addresses), 2)
-
-alternating = [0, 4096] * 100                 # two addresses that map to the same set
-print(hit_rate(alternating, ways=1), hit_rate(alternating, ways=2))
-```
-
-```text
-0.0 0.99
-```
+| Associativity | What happens | Hit rate |
+|---|---|---|
+| direct-mapped | each address evicts the other | 0% |
+| 2-way | both lines fit into the set | 99% |
 
 ## Blocking
 
 Processing a matrix in squares that fit in cache cuts misses sharply.
 
-```python
-from collections import OrderedDict
+Transposing a 128 × 128 matrix of 4-byte numbers, a cache of 64 lines of 64 bytes, both arrays aligned to a line boundary:
 
-def misses(addresses, lines=64, line=64):
-    cache, count = OrderedDict(), 0
-    for a in addresses:
-        tag = a // line
-        if tag in cache:
-            cache.move_to_end(tag)
-        else:
-            count += 1
-            cache[tag] = True
-            if len(cache) > lines:
-                cache.popitem(last=False)
-    return count
-
-N, B = 128, 16
-def transpose(order):
-    out = []
-    for r, c in order:
-        out += [(r * N + c) * 4, 100_000 + (c * N + r) * 4]      # read src[r][c], write dst[c][r]
-    return out
-
-plain = ((r, c) for r in range(N) for c in range(N))
-blocked = ((r, c) for br in range(0, N, B) for bc in range(0, N, B)
-           for r in range(br, br + B) for c in range(bc, bc + B))
-print(misses(transpose(plain)) > 4 * misses(transpose(blocked)))
-```
-
-```text
-True
-```
+| Order | Working set | Read misses | Write misses | Total |
+|---|---|---|---|---|
+| a whole row at a time | 128 destination lines per row, which do not fit | 1024 | 16,384 | 17,408 |
+| 16 × 16 blocks | 16 source lines + 16 destination lines | 1024 | 1024 | 2048 |
 
 ## Writes
 

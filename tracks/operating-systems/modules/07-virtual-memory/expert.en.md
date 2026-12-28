@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, virtual-memory, page-replacement, thrashing, copy-on-write, mmap]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Virtual memory: expert
@@ -94,16 +94,12 @@ One large pass evicts hot pages — which is why real systems distinguish one-of
 
 ### First touch costs a fault
 
-```python
-def first_touch_faults(size_pages, stride):
-    return len({i for i in range(0, size_pages, stride)})
+| Walk over an array of 1000 pages | Faults on the first pass |
+|---|---|
+| every page | 1000 |
+| every tenth | 100 |
 
-print(first_touch_faults(1000, 1), first_touch_faults(1000, 10))
-```
-
-```text
-1000 100
-```
+A fault happens on the first touch of a page, not when the memory is allocated.
 
 Latency-sensitive programs pre-fault memory.
 

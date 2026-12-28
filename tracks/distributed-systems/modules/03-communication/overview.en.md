@@ -8,9 +8,9 @@ slug: 03-communication
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rpc, timeout, retry, exponential-backoff, jitter, circuit-breaker, load-shedding, retry-storm, delivery-semantics, idempotency, deadline]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Communication
@@ -33,17 +33,19 @@ A remote call may end with an unknown outcome. You need timeouts from measuremen
 
 ## Minimal example
 
-```python
-for policy in ("none", "immediate", "backoff+shed"):
-    r = simulate(policy)
-    print(policy, r["succeeded"], r["requests"])
+A server with spare capacity survives a short burst if clients do not amplify it with retries.
+
+| Client and server policy (model) | Served of 16,800 |
+|---|---|
+| no retries | 15,600 |
+| immediate retries | 1,400 |
+| backoff with jitter and shedding stale requests | 16,800 |
+
+```mermaid
+flowchart LR
+    B[burst] --> O[overload] --> T[timeouts] --> R[retries] --> O
 ```
 
-```text
-none 15600 16800
-immediate 1400 16800
-backoff+shed 16800 16800
-```
 
 ## When to use and when not to
 

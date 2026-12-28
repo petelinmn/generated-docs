@@ -8,9 +8,9 @@ slug: 14-spanner-and-newsql
 part: 3
 levels: [1, 2, 3, 4]
 tags: [spanner, newsql, truetime, commit-wait, external-consistency, distributed-sql, snapshot-isolation, two-phase-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Spanner и NewSQL
@@ -32,13 +32,13 @@ NewSQL (distributed SQL) соединяет SQL и транзакции с го�
 
 ## Минимальный пример
 
-```python
-print(commit(1000, +5), commit(1002, -4))
-```
+Две фиксации с часами, спешащими на 5 мс и отстающими на 4 мс:
 
-```text
-1005 998
-```
+| Транзакция | Истинное время | Метка | Порядок по меткам |
+|---|---|---|---|
+| `T1` | 1000 | 1005 | вторая |
+| `T2` (после `T1`) | 1002 | 998 | первая |
+
 
 ## Когда применять, а когда нет
 

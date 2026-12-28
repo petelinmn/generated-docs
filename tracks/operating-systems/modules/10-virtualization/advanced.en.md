@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, virtualization, hypervisor, containers, namespaces, cgroups]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Virtualization and containers: advanced
@@ -22,32 +22,20 @@ updated: 2026-12-08
 
 Intel VT-x and AMD-V add a guest mode with trapping, and EPT/NPT a second level of page tables.
 
-```python
-guest_table = {0: 5, 1: 9}                # guest virtual page -> guest physical page
-host_table = {5: 40, 9: 12}               # guest physical page -> host physical page
-
-def translate(page):
-    return host_table[guest_table[page]]  # hardware walks both tables
-
-print(translate(0), translate(1))
+```mermaid
+flowchart LR
+    V["guest virtual page 0"] -->|"guest table"| P["guest 'physical' page 5"]
+    P -->|"host table (EPT/NPT)"| H["host physical page 40"]
 ```
 
-```text
-40 12
-```
+Hardware walks both levels: guest page 0 ends up in host page 40, and page 1 through guest page 9 in page 12.
 
 On a TLB miss walking two four-level tables takes noticeably more memory references:
 
-```python
-def walk_references(guest_levels, host_levels):
-    return (guest_levels + 1) * (host_levels + 1) - 1
-
-print(walk_references(4, 0), walk_references(4, 4))
-```
-
-```text
-4 24
-```
+| Page table levels of the guest | Of the host | Memory accesses per TLB miss |
+|---|---|---|
+| 4 | — (no virtualization) | 4 |
+| 4 | 4 | (4 + 1) × (4 + 1) − 1 = 24 |
 
 ## Paravirtualization
 
@@ -57,39 +45,25 @@ The guest gets hypervisor-aware drivers (such as virtio): less emulation and few
 
 An image is a stack of read-only layers plus a thin writable one.
 
-```python
-from collections import ChainMap
-
-base = {"/bin/sh": "shell", "/etc/os": "debian"}
-app = {"/app/main.py": "print()"}
-writable = {}
-fs = ChainMap(writable, app, base)           # lower layers are read-only
-
-fs["/etc/os"] = "patched"                    # copy-on-write into the top layer
-print(fs["/etc/os"], base["/etc/os"], list(writable))
+```mermaid
+flowchart TB
+    W["writable layer: /etc/os = patched"] --> A["application layer (read only): /app/main.py"]
+    A --> B["base layer (read only): /bin/sh, /etc/os = debian"]
 ```
 
-```text
-patched debian ['/etc/os']
-```
+A read takes the file from the topmost layer that has it. Changing `/etc/os` copies the file into the writable layer (copy-on-write); the base layer keeps the old content.
 
 ## CPU quotas
 
 Once the quota is spent the process waits for the next period.
 
-```python
-def wall_time(cpu_ms, quota_ms, period_ms=100):
-    full, rest = divmod(cpu_ms, quota_ms)
-    if rest == 0:
-        full, rest = full - 1, quota_ms
-    return full * period_ms + rest
+A period of 100 ms:
 
-print(wall_time(50, 100), wall_time(150, 100), wall_time(150, 50))
-```
-
-```text
-50 150 250
-```
+| CPU time needed | Quota per period | Wall-clock time |
+|---|---|---|
+| 50 ms | 100 ms | 50 ms |
+| 150 ms | 100 ms | 150 ms |
+| 150 ms | 50 ms | 250 ms: two full periods and 50 ms more |
 
 ## Best practices
 

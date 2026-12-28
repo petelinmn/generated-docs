@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, cache, memory-hierarchy, locality, false-sharing]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Иерархия памяти и кеши: продвинутая теория
@@ -22,88 +22,36 @@ updated: 2026-12-08
 
 Младшие биты — смещение в линии, следующие — номер набора, остальное — тег.
 
-```python
-def split(address, line=64, sets=64):
-    offset = address % line
-    index = address // line % sets
-    tag = address // line // sets
-    return tag, index, offset
+Для линий по 64 байта и 64 наборов:
 
-print(split(0x12345))
-print(split(0x12345 + 64 * 64))      # same set, different tag
-```
+| Адрес | Тег | Набор | Смещение в линии |
+|---|---|---|---|
+| `0x12345` | 18 | 13 | 5 |
+| `0x13345` (на 64 × 64 байт дальше) | 19 | 13 | 5 |
 
-```text
-(18, 13, 5)
-(19, 13, 5)
-```
+Оба адреса претендуют на один набор и различаются только тегом.
 
 ## Конфликтные промахи
 
 Два адреса из одного набора вытесняют друг друга при прямом отображении, хотя кеш почти пуст.
 
-```python
-from collections import OrderedDict
+Кеш 4096 байт, поочерёдные обращения к адресам 0 и 4096 (200 обращений), оба попадают в набор 0:
 
-def hit_rate(addresses, ways, size=4096, line=64):
-    sets = [OrderedDict() for _ in range(size // line // ways)]
-    hits = 0
-    for a in addresses:
-        tag = a // line
-        s = sets[tag % len(sets)]
-        if tag in s:
-            hits += 1
-            s.move_to_end(tag)
-        else:
-            if len(s) == ways:
-                s.popitem(last=False)
-            s[tag] = True
-    return round(hits / len(addresses), 2)
-
-alternating = [0, 4096] * 100                 # two addresses that map to the same set
-print(hit_rate(alternating, ways=1), hit_rate(alternating, ways=2))
-```
-
-```text
-0.0 0.99
-```
+| Ассоциативность | Что происходит | Доля попаданий |
+|---|---|---|
+| прямое отображение | каждый адрес вытесняет другой | 0% |
+| 2-путевой | обе линии помещаются в набор | 99% |
 
 ## Блочный обход
 
 Обработка матрицы квадратами, помещающимися в кеш, резко сокращает промахи.
 
-```python
-from collections import OrderedDict
+Транспонирование матрицы 128 × 128 из 4-байтовых чисел, кеш из 64 линий по 64 байта, оба массива выровнены по границе линии:
 
-def misses(addresses, lines=64, line=64):
-    cache, count = OrderedDict(), 0
-    for a in addresses:
-        tag = a // line
-        if tag in cache:
-            cache.move_to_end(tag)
-        else:
-            count += 1
-            cache[tag] = True
-            if len(cache) > lines:
-                cache.popitem(last=False)
-    return count
-
-N, B = 128, 16
-def transpose(order):
-    out = []
-    for r, c in order:
-        out += [(r * N + c) * 4, 100_000 + (c * N + r) * 4]      # read src[r][c], write dst[c][r]
-    return out
-
-plain = ((r, c) for r in range(N) for c in range(N))
-blocked = ((r, c) for br in range(0, N, B) for bc in range(0, N, B)
-           for r in range(br, br + B) for c in range(bc, bc + B))
-print(misses(transpose(plain)) > 4 * misses(transpose(blocked)))
-```
-
-```text
-True
-```
+| Порядок | Рабочий набор | Промахи чтения | Промахи записи | Всего |
+|---|---|---|---|---|
+| строка целиком | 128 линий приёмника на строку, в кеш не помещаются | 1024 | 16 384 | 17 408 |
+| блоками 16 × 16 | 16 линий источника + 16 линий приёмника | 1024 | 1024 | 2048 |
 
 ## Запись
 

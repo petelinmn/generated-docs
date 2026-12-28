@@ -8,7 +8,7 @@ slug: 01-storage-and-pages
 part: 1
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Квиз: хранение и страницы
@@ -138,7 +138,7 @@ updated: 2026-12-15
 
 <details><summary>Ответ</summary>
 
-**B.** Проверено `PRAGMA page_size`.
+**B.** Значение по умолчанию; проверяется `PRAGMA page_size`.
 → [Продвинутая](advanced.ru.md)
 
 </details>

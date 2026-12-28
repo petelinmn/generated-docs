@@ -7,9 +7,9 @@ doc: advanced
 slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Replication: advanced
@@ -20,29 +20,29 @@ updated: 2026-12-15
 
 ## Data loss on failure: asynchronous versus synchronous
 
-A model with two replicas (delays 2 and 5 ticks), a write at every tick, the leader dies at `t = 9`. The replica that received more entries becomes the new leader. How many writes **acknowledged to the client** are lost?
+Two replicas with delays of 2 and 5 ticks, a write on every tick from `t = 0` to `t = 9`, the primary dies at `t = 9`. The replica that received more entries — the fast one here — becomes the new primary. How many writes **acknowledged to clients** are lost?
 
-```python
-# (class Cluster from above)
-for sync in (0, 1):
-    c = Cluster(delays=[2, 5], sync=sync)
-    acked = [(t, c.write(t, "x", t)) for t in range(0, 10)]               # a write every tick
-    crash = 9                                                              # the primary dies at t = 9
-    new_primary, have = c.survivors(crash)
-    confirmed = [t for t, ack in acked if ack <= crash]                    # writes the clients were told are safe
-    lost = [t for t in confirmed if sum(1 for (wt, _, _) in c.log if wt == t and wt + c.delays[new_primary] <= crash) == 0]
-    print(f"sync={sync}: acknowledged before the crash: {len(confirmed)}, the new primary has {have} entries, acknowledged writes lost: {len(lost)}",
-          "| latency of a write:", acked[0][1] - acked[0][0])
+| Mode | When a write is acknowledged | Acknowledged before the crash | The new primary has | Acknowledged writes lost | Latency of a write |
+|---|---|---|---|---|---|
+| asynchronous | at once, at `t` | 10 (`t` = 0…9) | 8 (`t` = 0…7) | **2** (`t` = 8, 9) | 0 |
+| synchronous, one replica | after the fast replica received it, at `t + 2` | 8 (`t` = 0…7) | 8 | 0 | 2 ticks |
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Primary
+    participant R as Fast replica (+2)
+    C->>P: t=8: write
+    P-->>C: asynchronous: "done" at once
+    Note over P: t=9: the primary dies
+    P--xR: the write has not arrived (needs t=10)
+    Note over R: becomes the primary without this write
 ```
 
-```text
-sync=0: acknowledged before the crash: 10, the new primary has 8 entries, acknowledged writes lost: 2 | latency of a write: 0
-sync=1: acknowledged before the crash: 8, the new primary has 8 entries, acknowledged writes lost: 0 | latency of a write: 2
-```
+With asynchronous replication 10 writes were acknowledged to clients but the new primary has only 8: two acknowledged writes are lost. With synchronous replication a write is acknowledged 2 ticks later, but no acknowledged write is lost: the client never got the writes at `t` = 8 and 9 as done. The trade-off "speed against durability" is the basis for choosing the mode. A middle option is a **quorum**: wait for acknowledgements from several replicas out of several (in PostgreSQL, `ANY 1 (replica1, replica2)` or `FIRST 2 (...)` in `synchronous_standby_names`).
 
-With asynchronous replication (`sync=0`) the acknowledgement comes at once (write latency 0), clients were told 10 writes are safe, and the new leader has only 8: **two acknowledged writes are lost**. With synchronous (`sync=1`, acknowledgement after one replica has received it) a write is acknowledged 2 ticks later, but 8 are acknowledged and none are lost. The compromise "speed versus safety" is the basis for choosing the mode. A middle variant is a **quorum**: wait for confirmation from several replicas out of several (in PostgreSQL — `ANY 1 (replica1, replica2)` or `FIRST 2 (...)` in `synchronous_standby_names`).
+> ⚠️ Verify: the syntax of `ANY`/`FIRST` in `synchronous_standby_names` is given from the PostgreSQL 17 documentation ("Synchronous Replication"); one synchronous replica was tested in this environment.
 
-> ⚠️ Verify: the `ANY`/`FIRST` syntax in `synchronous_standby_names` is given from the PostgreSQL 17 documentation ("Synchronous Replication"); one synchronous replica was verified in this environment.
 
 ## Logical replication
 

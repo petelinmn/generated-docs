@@ -7,9 +7,9 @@ doc: expert
 slug: 16-testing-distributed-systems
 part: 3
 tags: [testing, linearizability, jepsen, deterministic-simulation, fault-injection, model-checking, tla-plus, idempotency]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Testing distributed systems: expert theory
@@ -30,7 +30,7 @@ updated: 2026-12-16
 
 **Limits of the methods.** A model checks the design, not the code; simulation checks the code but only with a substituted environment; Jepsen checks the assembled system but without completeness.
 
-> ⚠️ Verify: Jepsen, TLA+, FoundationDB and fault injection tools are described from documentation and papers; the linearizability check, simulation, shrinking, state search and the review example were verified by running.
+> ⚠️ Verify: Jepsen, TLA+, FoundationDB and fault injection tools are described from documentation and papers; the linearizability check, simulation, shrinking and state search are explained on small models.
 
 ## Reference
 
@@ -76,55 +76,49 @@ The atomic variant passed the search, but the implementation may not be atomic.
 
 ## Code review example
 
-A payment handler called from a queue with at-least-once delivery. The race is reproduced without threads or `sleep`: generators alternate round-robin, so the result is the same on every run.
-
-```python
-def handler(db, key, amount):
-    if key in db["processed"]:               # check ...
-        return
-    yield                                    # ... another worker may run here (an await, a network call)
-    db["balance"] += amount                  # ... then act
-    db["processed"].add(key)
-
-def race(make):
-    db = {"balance": 0, "processed": set()}
-    workers = [make(db, "pay-1", 50), make(db, "pay-1", 50)]   # the same message delivered twice
-    while workers:
-        for w in list(workers):              # deterministic round-robin instead of threads and sleep()
-            if next(w, "done") == "done":
-                workers.remove(w)
-    return db["balance"]
-
-print("balance:", race(handler))
-```
+A payment handler called from a queue with at-least-once delivery (pseudocode):
 
 ```text
-balance: 100
+handle(key, amount):
+    if key in processed:          # check
+        return
+    ...                           # await / network call: another worker may run here
+    balance += amount             # act
+    add key to processed
+```
+
+One and the same message `pay-1` for 50 is delivered twice, to two handlers:
+
+```mermaid
+sequenceDiagram
+    participant A as Handler A
+    participant D as Database
+    participant B as Handler B
+    A->>D: is pay-1 processed? no
+    B->>D: is pay-1 processed? no
+    A->>D: balance +50, record pay-1
+    B->>D: balance +50, record pay-1
+    Note over D: balance 100 instead of 50
 ```
 
 Reviewer comments:
 
-1. The `key in processed` check and the write are separated by a switching point: both workers pass the check.
+1. The check `key in processed` and the write are separated by a switch point: both handlers pass the check.
 2. Deduplication must be atomic with the effect: a unique constraint on the key in the same transaction.
-3. A test is needed for a concurrent redelivery specifically, not for two sequential ones.
-4. A test based on `sleep` and real threads would be flaky: the test must control the schedule.
+3. A test is needed for concurrent redelivery specifically, not for two sequential ones.
+4. A test with `sleep` and real threads would be flaky: the test must control the schedule — interleave the steps of the handlers in a given order.
 
-The fixed version:
-
-```python
-def handler_fixed(db, key, amount):
-    yield
-    # one atomic step: in a real database, a unique constraint on the key inside the same transaction
-    if key not in db["processed"]:
-        db["processed"].add(key)
-        db["balance"] += amount
-
-print("balance:", race(handler_fixed))
-```
+The fixed version — inserting the key under a unique constraint and the effect in one transaction (the final balance is 50):
 
 ```text
-balance: 50
+handle(key, amount):
+    begin transaction
+        insert key into processed     # unique constraint: the second insert fails
+        if the insert failed: rollback and return
+        balance += amount
+    commit
 ```
+
 
 ## Interview questions
 

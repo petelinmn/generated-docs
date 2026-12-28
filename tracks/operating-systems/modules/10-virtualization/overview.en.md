@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, operating-systems, virtualization, hypervisor, containers, namespaces, cgroups]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Virtualization and containers
@@ -32,29 +32,20 @@ Virtualization creates the illusion of a separate computer. A hypervisor runs vi
 
 ## Minimal example
 
-```python
-class Hypervisor:
-    def __init__(self):
-        self.virtual_cr3 = {}                          # per-guest copy of privileged state
-        self.exits = 0
-
-    def run(self, guest, instructions):
-        for op, arg in instructions:
-            if op in ("load_cr3", "halt"):             # privileged: trap and emulate
-                self.exits += 1
-                if op == "load_cr3":
-                    self.virtual_cr3[guest] = arg
-            # everything else runs directly on the CPU
-        return self.exits
-
-h = Hypervisor()
-program = [("add", 1), ("load_cr3", 100), ("add", 2), ("halt", None)]
-print(h.run("vm1", program), h.virtual_cr3)
+```mermaid
+sequenceDiagram
+    participant G as Guest vm1
+    participant CPU as Processor
+    participant H as Hypervisor
+    G->>CPU: add 1 (runs directly)
+    G->>H: load_cr3 100: VM exit
+    H->>H: save the guest's virtual CR3
+    H-->>G: continue
+    G->>CPU: add 2 (directly)
+    G->>H: halt: VM exit
 ```
 
-```text
-2 {'vm1': 100}
-```
+Two of the four instructions are privileged: two exits to the hypervisor.
 
 ## When to use and when not
 

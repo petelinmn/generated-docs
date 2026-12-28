@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, virtual-memory, page-replacement, thrashing, copy-on-write, mmap]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Virtual memory: basics
@@ -50,28 +50,16 @@ Programs reserve more virtual memory than they use, and in total often more than
 
 ## On demand
 
-```python
-class Space:
-    def __init__(self, size):
-        self.size, self.resident, self.faults = size, {}, 0
+A process reserved 1,000,000 pages and touched pages 0, 1, 1 and 500:
 
-    def read(self, page):
-        if page >= self.size:
-            raise MemoryError("segfault")
-        if page not in self.resident:
-            self.faults += 1
-            self.resident[page] = 0           # zero-filled on first touch
-        return self.resident[page]
+| Access | What happens | Pages in memory | Faults |
+|---|---|---|---|
+| 0 | fault: the kernel allocates a zeroed page | 1 | 1 |
+| 1 | fault | 2 | 2 |
+| 1 | the page is already in memory | 2 | 2 |
+| 500 | fault | 3 | 3 |
 
-s = Space(1_000_000)
-for p in (0, 1, 1, 500):
-    s.read(p)
-print(s.size, len(s.resident), s.faults)
-```
-
-```text
-1000000 3 3
-```
+Of a million reserved pages three take physical memory.
 
 ## Replacement policies
 
@@ -112,19 +100,13 @@ optimal 9
 
 Even rare faults that read the disk dominate the average (numbers are illustrative).
 
-```python
-def effective_ns(fault_rate, memory_ns=100, fault_ns=8_000_000):
-    return (1 - fault_rate) * memory_ns + fault_rate * fault_ns
+The average access time is `(1 − p) × 100 ns + p × 8,000,000 ns`, where `p` is the share of faults:
 
-for p in (0, 0.000001, 0.001):
-    print(p, round(effective_ns(p)))
-```
-
-```text
-0 100
-1e-06 108
-0.001 8100
-```
+| Share of faults | Average access time |
+|---|---|
+| 0 | 100 ns |
+| 0.000001 (one in a million) | 108 ns |
+| 0.001 (one in a thousand) | ≈ 8,100 ns |
 
 ## Beginner mistakes
 
@@ -203,7 +185,7 @@ page faults for 1000 touched pages: 1000
 - An address splits into the page number and the offset in it: `5000 = 1 × 4096 + 904`, page 1 lies in frame 3 so the physical address is `3 × 4096 + 904 = 13192`. The offset is carried over unchanged.
 - Of five accesses two (`5100` and `5004`) hit page 1 that was already in the **TLB**, a small cache of translations in the processor: the page table did not have to be walked. The other three accesses missed and filled the cache.
 - On the classic sequence of 12 accesses FIFO with 3 frames makes 9 faults and with 4 frames 10: more memory made the result worse (Belady's anomaly). LRU has no such effect because it does not depend on the load order.
-- The kernel counted 1000 minor page faults for 1000 touched pages: one per page as in the `Space` model above.
+- The kernel counted 1000 minor page faults for 1000 touched pages: one per page as in the worked example above.
 
 ## When to use what
 

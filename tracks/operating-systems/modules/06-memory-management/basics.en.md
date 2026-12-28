@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, memory-allocator, fragmentation, segmentation, memory-leak]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Memory management: basics
@@ -80,14 +80,13 @@ worst 300
 
 ## Fragmentation
 
-```python
-holes = {0: 30, 100: 30, 200: 30}
-print(sum(holes.values()), "free, but largest block is", max(holes.values()))
-```
+Three free regions of 30 units each:
 
 ```text
-90 free, but largest block is 30
+[ 30 free ][ used ][ 30 free ][ used ][ 30 free ]
 ```
+
+90 units are free in total, but the largest contiguous block is 30: a request for 40 fails.
 
 ## Coalescing
 

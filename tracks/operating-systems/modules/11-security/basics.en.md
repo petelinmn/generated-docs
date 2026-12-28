@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, access-control, least-privilege, sandbox, memory-protection]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # OS protection and security: basics
@@ -76,19 +76,13 @@ True True False
 
 ## Roles
 
-```python
-roles = {"viewer": {"read"}, "editor": {"read", "write"}, "admin": {"read", "write", "delete"}}
-users = {"ann": ["editor"], "bob": ["viewer"]}
+| Role | Actions | Who has it |
+|---|---|---|
+| `viewer` | read | `bob` |
+| `editor` | read, write | `ann` |
+| `admin` | read, write, delete | — |
 
-def can(user, action):
-    return any(action in roles[r] for r in users.get(user, []))      # default deny
-
-print(can("ann", "write"), can("bob", "write"), can("eve", "read"))
-```
-
-```text
-True False False
-```
+`ann` may write, `bob` may not, and the unknown user `eve` may do nothing: access is denied by default.
 
 ## Do not mix data and commands
 

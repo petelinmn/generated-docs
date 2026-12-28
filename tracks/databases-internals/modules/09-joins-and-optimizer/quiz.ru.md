@@ -8,7 +8,7 @@ slug: 09-joins-and-optimizer
 part: 2
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Квиз: соединения и оптимизатор
@@ -115,7 +115,7 @@ updated: 2026-12-15
 
 </details>
 
-## 8. 🟡 Какой план оказался лучше левоглубокого в модели?
+## 8. 🟡 Какой план оказался лучше левоглубокого в разобранном примере?
 
 - A) любой левоглубокий
 - B) без соединений

@@ -8,7 +8,7 @@ slug: 02-time-and-ordering
 part: 1
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Квиз: время и порядок событий
@@ -143,7 +143,7 @@ updated: 2026-12-15
 
 </details>
 
-## 10. 🔴 Что получится при `compare((2,1,0), (0,0,1))`?
+## 10. 🔴 Что даст сравнение векторов `(2,1,0)` и `(0,0,1)`?
 
 - A) before
 - B) after

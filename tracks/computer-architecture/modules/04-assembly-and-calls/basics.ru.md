@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, assembly, call-stack, calling-convention, abi]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Ассемблер и вызовы функций: базовая теория
@@ -41,7 +41,7 @@ flowchart TB
 
 ## Подготовка
 
-Нужен обычный Python 3.12 или новее; пример запускается командой `python app.py`. Фрагмент на C и ассемблере показан для чтения и не компилируется.
+Для фрагментов кода нужен Python 3.12 или новее. Фрагмент на C и ассемблере показан для чтения и не компилируется.
 
 ## Зачем это нужно
 
@@ -75,50 +75,28 @@ sum:
 
 Тот же порядок действий на Python, где переходы заменены метками:
 
-```python
-def sum_like_asm(a):
-    eax, rcx, label = 0, 0, "check"
-    while True:
-        if label == "check":
-            label = "body" if rcx < len(a) else "ret"
-        elif label == "body":
-            eax += a[rcx]
-            rcx += 1
-            label = "check"
-        else:
-            return eax
+Тот же порядок действий по шагам для массива `[1, 2, 3, 4]`: переходы заменяют структуру цикла.
 
-print(sum_like_asm([1, 2, 3, 4]))
-```
-
-```text
-10
+```mermaid
+flowchart TD
+    I["eax = 0, rcx = 0"] --> C{"check: rcx < 4 ?"}
+    C -->|да| B["body: eax += a[rcx], rcx += 1"]
+    B --> C
+    C -->|нет| R["ret: eax = 10"]
 ```
 
 ## Стек вызовов
 
 Каждый вызов добавляет кадр, возврат его снимает. Последний вызванный возвращается первым.
 
-```python
-stack = []
-
-def factorial(n, depth=0):
-    stack.append(f"factorial(n={n})")           # a new frame is pushed
-    if n == 1:
-        print(*stack, sep=" -> ")
-        result = 1
-    else:
-        result = n * factorial(n - 1, depth + 1)
-    stack.pop()                                  # the frame is popped on return
-    return result
-
-print(factorial(3))
-```
-
-```text
-factorial(n=3) -> factorial(n=2) -> factorial(n=1)
-6
-```
+| Шаг | Стек (верх справа) |
+|---|---|
+| вызов `factorial(3)` | `factorial(3)` |
+| вызов `factorial(2)` | `factorial(3)`, `factorial(2)` |
+| вызов `factorial(1)` | `factorial(3)`, `factorial(2)`, `factorial(1)` |
+| возврат 1 | `factorial(3)`, `factorial(2)` |
+| возврат 2 | `factorial(3)` |
+| возврат 6 | пусто |
 
 ## Трассировка
 
@@ -165,73 +143,35 @@ RecursionError: the interpreter stops before the real stack overflows
 
 К модели процессора из [модуля 03](../03-cpu-and-instructions/basics.ru.md) добавлены стек и команды `call`, `ret`, `push`, `pop`. Рекурсивный факториал написан на ассемблере: перед рекурсивным вызовом `n` сохраняется в стек, а адрес возврата кладёт сама команда `call`. Стек ограничен, и на большом аргументе происходит переполнение.
 
-`app.py`:
+Учебный процессор с регистрами `r0`, `r1` и стеком; `call` кладёт на стек адрес возврата, `ret` снимает его:
 
-```python
-PROGRAM = [
-    ("li", "r0", 5),            # 0  argument
-    ("call", "fact"),           # 1
-    ("halt",),                  # 2
-    ("fact:",),                 # 3  r0 = n; returns n! in r0
-    ("li", "r1", 1),            # 4
-    ("beq", "r0", "r1", "base"),# 5
-    ("push", "r0"),             # 6  save n (it will be needed after the call)
-    ("addi", "r0", "r0", -1),   # 7
-    ("call", "fact"),           # 8
-    ("pop", "r1"),              # 9  restore n
-    ("mul", "r0", "r0", "r1"),  # 10
-    ("ret",),                   # 11
-    ("base:",),                 # 12
-    ("ret",),                   # 13 r0 is already 1
-]
+| Адрес | Инструкция | Зачем |
+|---|---|---|
+| 0 | `li r0, 4` | аргумент |
+| 1 | `call fact` | вызов |
+| 2 | `halt` | результат в `r0` |
+| `fact` | `li r1, 1` | |
+| | `beq r0, r1, base` | базовый случай |
+| | `push r0` | сохранить `n`: он понадобится после вызова |
+| | `addi r0, r0, -1` | |
+| | `call fact` | рекурсия |
+| | `pop r1` | вернуть `n` |
+| | `mul r0, r0, r1` | |
+| | `ret` | |
+| `base` | `ret` | в `r0` уже 1 |
 
-def run(program, n, stack_limit):
-    labels, code = {}, []
-    for ins in program:                                 # resolve labels
-        if ins[0].endswith(":"):
-            labels[ins[0][:-1]] = len(code)
-        else:
-            code.append(ins)
-    reg, stack, pc, deepest, snapshot = {"r0": n, "r1": 0}, [], 0, 0, None
-    code[0] = ("li", "r0", n)
-    while True:
-        op, *a = code[pc]
-        pc += 1
-        if op == "li":     reg[a[0]] = a[1]
-        elif op == "addi": reg[a[0]] = reg[a[1]] + a[2]
-        elif op == "mul":  reg[a[0]] = reg[a[1]] * reg[a[2]]
-        elif op == "beq" and reg[a[0]] == reg[a[1]]: pc = labels[a[2]]
-        elif op == "push": stack.append(reg[a[0]])
-        elif op == "pop":  reg[a[0]] = stack.pop()
-        elif op == "call": stack.append(("ret", pc)); pc = labels[a[0]]    # the return address goes on the stack
-        elif op == "ret":  pc = stack.pop()[1]
-        elif op == "halt": return reg["r0"], deepest, snapshot
-        if len(stack) > stack_limit:
-            raise RuntimeError(f"stack overflow at depth {len(stack)}")
-        if len(stack) > deepest:
-            deepest, snapshot = len(stack), list(stack)
+Стек в самой глубокой точке при `n = 4` (верх справа): `ret→2, 4, ret→8, 3, ret→8, 2, ret→8` — по два слова на уровень, всего 7.
 
-result, deepest, snapshot = run(PROGRAM, 4, stack_limit=64)
-print("4! =", result, "| deepest stack:", deepest)
-print("stack at the deepest point (top is last):", snapshot)
-try:
-    run(PROGRAM, 40, stack_limit=64)
-except RuntimeError as error:
-    print("40!:", error)
-print("20! =", run(PROGRAM, 20, stack_limit=64)[0])
-```
-
-```text
-4! = 24 | deepest stack: 7
-stack at the deepest point (top is last): [('ret', 2), 4, ('ret', 8), 3, ('ret', 8), 2, ('ret', 8)]
-40!: stack overflow at depth 65
-20! = 2432902008176640000
-```
+| Вызов | Результат |
+|---|---|
+| `n = 4`, предел стека 64 | 24, наибольшая глубина 7 |
+| `n = 20` | 2432902008176640000 |
+| `n = 40` | переполнение стека на глубине 65 |
 
 ### Разбор
 
 - `call` кладёт в стек адрес следующей команды и переходит к функции, `ret` снимает адрес со стека и возвращается: так функция знает, куда вернуться, сколько бы раз её ни вызывали.
-- Снимок стека на самой глубокой точке для `4!` показывает чередование: адреса возврата (`('ret', 2)` — в `main`, `('ret', 8)` — внутрь `fact`) и сохранённые значения `n` (`4`, `3`, `2`); всего 7 слов. Каждый вызов `fact` оставляет на стеке кадр: адрес возврата и сохранённый регистр.
+- Снимок стека на самой глубокой точке для `4!` показывает чередование: адреса возврата (`ret→2` — в `main`, `ret→8` — внутрь `fact`) и сохранённые значения `n` (`4`, `3`, `2`); всего 7 слов. Каждый вызов `fact` оставляет на стеке кадр: адрес возврата и сохранённый регистр.
 - `fact` пишет и снимает значения симметрично: поэтому `ret` находит именно свой адрес. Если бы `push` не имел пары `pop`, `ret` вернулся бы по случайному числу — так выглядит повреждение стека.
 - Для `40!` потребовалось бы 79 слов, и на 65-м лимит 64 слова был превышен, и вместо результата возникла ошибка переполнения стека: рекурсия без нижней границы или слишком глубокая тратит память стека. В настоящем процессоре стек ограничен размером в несколько мегабайт, а исчерпание заканчивается аварийным завершением.
 - `20!` вычисляется на глубине в 39 слов, лимит не нарушен.

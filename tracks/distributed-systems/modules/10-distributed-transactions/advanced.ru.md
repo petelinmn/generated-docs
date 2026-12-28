@@ -7,9 +7,9 @@ doc: advanced
 slug: 10-distributed-transactions
 part: 2
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Распределённые транзакции: продвинутая теория
@@ -22,29 +22,26 @@ updated: 2026-12-15
 
 **Трёхфазная фиксация** добавляет фазу «предфиксации» (pre-commit), чтобы участники при падении координатора могли решить сами: если кто-то видел pre-commit — фиксировать, иначе — откатывать.
 
-```python
-def termination_3pc(states):
-    """3PC recovery by a group of participants that cannot reach the coordinator."""
-    if "precommitted" in states: return "commit"
-    return "abort"                                                          # nobody saw a pre-commit, so nobody could have committed
+Координатор успел отправить pre-commit только участнику P0, после чего сеть разделилась на `{P0}` и `{P1, P2}`:
 
-# the coordinator sent pre-commit to P0 only, then the network split {P0} | {P1, P2}
-left, right = termination_3pc(["precommitted"]), termination_3pc(["uncertain", "uncertain"])
-print("group {P0}:", left)
-print("group {P1, P2}:", right)
-print("split-brain:", left != right)
-# without a partition (a real crash) every group sees the same or consistent states
-print("crash only, everyone sees all states:", termination_3pc(["precommitted", "uncertain", "uncertain"]))
+```mermaid
+flowchart LR
+    subgraph L["группа P0"]
+      P0["P0: видел pre-commit"] --> C[commit]
+    end
+    subgraph R["группа P1, P2"]
+      P1["P1, P2: не видели"] --> A[abort]
+    end
+    L -. разрыв .- R
 ```
 
-```text
-group {P0}: commit
-group {P1, P2}: abort
-split-brain: True
-crash only, everyone sees all states: commit
-```
+| Ситуация | Что видит группа | Решение | Согласие |
+|---|---|---|---|
+| только падение координатора | все состояния участников | commit у всех | сохраняется |
+| разделение сети | `{P0}`: pre-commit; `{P1, P2}`: нет | commit и abort | **нарушено** |
 
-При чистом падении правило работает. Но при **разделении сети**, когда pre-commit получил только P0, группа `{P0}` фиксирует, а группа `{P1, P2}` откатывает: **рассогласование**. 3PC не блокируется ценой потери безопасности при разделениях, поэтому на практике почти не применяется. Настоящее решение — **консенсус для решения о фиксации** (Paxos Commit, транзакции Spanner поверх Paxos/Raft; ⚠️ по литературе, [модуль 14](../14-spanner-and-newsql/overview.ru.md)): координатор перестаёт быть единой точкой отказа.
+При чистом падении правило работает. Но при **разделении сети** группы приходят к разным решениям: **рассогласование**. 3PC не блокируется ценой потери безопасности при разделениях, поэтому на практике почти не применяется. Настоящее решение — **консенсус для решения о фиксации** (Paxos Commit, транзакции Spanner поверх Paxos/Raft; ⚠️ по литературе, [модуль 14](../14-spanner-and-newsql/overview.ru.md)): координатор перестаёт быть единой точкой отказа.
+
 
 ## Компенсации: что считать откатом
 

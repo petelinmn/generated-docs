@@ -7,9 +7,9 @@ doc: expert
 slug: 14-spanner-and-newsql
 part: 3
 tags: [spanner, newsql, truetime, commit-wait, external-consistency, distributed-sql, snapshot-isolation, two-phase-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Spanner and NewSQL: expert theory
@@ -30,7 +30,7 @@ updated: 2026-12-16
 
 **Interleaving and locality.** Related rows (an order and its items) can be kept in one range so that the transaction stays in one group.
 
-> ⚠️ Verify: everything about real systems is described from papers and documentation, not by running; the models of clock skew, commit wait, snapshot reads, quorum latency and transaction retry were verified.
+> ⚠️ Verify: everything about real systems is described from papers and documentation; the figures on order violations and latencies come from a computational model and were not measured in these systems.
 
 ## Reference
 

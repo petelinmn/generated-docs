@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, operating-systems, virtualization, hypervisor, containers, namespaces, cgroups]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Виртуализация и контейнеры
@@ -32,29 +32,20 @@ updated: 2026-12-08
 
 ## Минимальный пример
 
-```python
-class Hypervisor:
-    def __init__(self):
-        self.virtual_cr3 = {}                          # per-guest copy of privileged state
-        self.exits = 0
-
-    def run(self, guest, instructions):
-        for op, arg in instructions:
-            if op in ("load_cr3", "halt"):             # privileged: trap and emulate
-                self.exits += 1
-                if op == "load_cr3":
-                    self.virtual_cr3[guest] = arg
-            # everything else runs directly on the CPU
-        return self.exits
-
-h = Hypervisor()
-program = [("add", 1), ("load_cr3", 100), ("add", 2), ("halt", None)]
-print(h.run("vm1", program), h.virtual_cr3)
+```mermaid
+sequenceDiagram
+    participant G as Гость vm1
+    participant CPU as Процессор
+    participant H as Гипервизор
+    G->>CPU: add 1 (выполняется напрямую)
+    G->>H: load_cr3 100: VM exit
+    H->>H: сохранить виртуальный CR3 гостя
+    H-->>G: продолжить
+    G->>CPU: add 2 (напрямую)
+    G->>H: halt: VM exit
 ```
 
-```text
-2 {'vm1': 100}
-```
+Из четырёх инструкций две привилегированные — два выхода в гипервизор.
 
 ## Когда применять, а когда нет
 

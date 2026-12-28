@@ -7,9 +7,9 @@ doc: basics
 slug: 13-distributed-transactions
 part: 3
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Распределённые транзакции: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Пререквизиты:** [Транзакции и ACID](../06-transactions-and-acid/basics.ru.md), [Репликация](../11-replication/basics.ru.md), [Партиционирование и шардирование](../12-partitioning-and-sharding/basics.ru.md) · **Время:** ~2 ч
 
-Транзакция в одной базе атомарна благодаря журналу ([модуль 04](../04-wal-and-recovery/basics.ru.md)). Но что, если один перевод затрагивает **два** сервера (два шарда, [модуль 12](../12-partitioning-and-sharding/basics.ru.md))? Списание на первом и зачисление на втором должны либо произойти оба, либо ни одно, а серверы могут отказывать независимо. Это задача **атомарной фиксации** (atomic commit). Модуль строит классический протокол двухфазной фиксации (two-phase commit, 2PC) на Python 3.14, запускает его в PostgreSQL 17.5 (`PREPARE TRANSACTION`) и показывает, почему он «блокирующий». Вывод скопирован из запуска.
+Транзакция в одной базе атомарна благодаря журналу ([модуль 04](../04-wal-and-recovery/basics.ru.md)). Но что, если один перевод затрагивает **два** сервера (два шарда, [модуль 12](../12-partitioning-and-sharding/basics.ru.md))? Списание на первом и зачисление на втором должны либо произойти оба, либо ни одно, а серверы могут отказывать независимо. Это задача **атомарной фиксации** (atomic commit). Модуль разбирает классический протокол двухфазной фиксации (two-phase commit, 2PC), запускает его в PostgreSQL 17.5 (`PREPARE TRANSACTION`) и показывает, почему он «блокирующий».
 
 ## Двухфазная фиксация
 
@@ -29,46 +29,39 @@ updated: 2026-12-15
 1. **Фаза подготовки** (prepare, голосование): координатор спрашивает каждого участника «можешь зафиксировать?». Участник, ответивший «да», **записывает обещание в журнал на диск** и с этого момента не вправе передумать: он ждёт решения.
 2. **Фаза фиксации**: если все ответили «да» — координатор записывает решение «фиксировать» в свой журнал и рассылает его; если хоть один «нет» (или не ответил) — «отменить».
 
-```python
-class Participant:
-    def __init__(self, name, can_commit=True):
-        self.name, self.can_commit, self.state = name, can_commit, "INIT"
-
-    def prepare(self):
-        """Phase 1: promise to commit if asked (the promise is logged on disk before the vote is sent)."""
-        self.state = "PREPARED" if self.can_commit else "ABORTED"
-        return self.can_commit
-
-    def decide(self, decision):
-        self.state = decision                               # "COMMITTED" or "ABORTED"
-
-def two_phase_commit(participants, crash_before_decision=False):
-    votes = [p.prepare() for p in participants]             # phase 1: ask everyone
-    decision = "COMMITTED" if all(votes) else "ABORTED"     # unanimity required
-    if crash_before_decision:
-        return None                                         # the coordinator dies before telling anyone
-    for p in participants:                                  # phase 2: tell everyone
-        p.decide(decision)
-    return decision
+```mermaid
+sequenceDiagram
+    participant C as Координатор
+    participant A as db0
+    participant B as db1
+    C->>A: PREPARE
+    C->>B: PREPARE
+    Note over A,B: обещание записано на диск
+    A-->>C: да
+    B-->>C: да
+    Note over C: решение COMMIT записано в журнал
+    C->>A: COMMIT
+    C->>B: COMMIT
 ```
 
-```python
-# (Participant and two_phase_commit from above)
-for title, flags, crash in (("all vote yes", [True, True, True], False),
-                            ("one votes no", [True, False, True], False),
-                            ("coordinator crashes after the votes", [True, True, True], True)):
-    ps = [Participant(f"db{i}", ok) for i, ok in enumerate(flags)]
-    result = two_phase_commit(ps, crash_before_decision=crash)
-    print(f"{title:38} -> decision: {result},  states: {[p.state for p in ps]}")
-```
-
-```text
-all vote yes                           -> decision: COMMITTED,  states: ['COMMITTED', 'COMMITTED', 'COMMITTED']
-one votes no                           -> decision: ABORTED,  states: ['ABORTED', 'ABORTED', 'ABORTED']
-coordinator crashes after the votes    -> decision: None,  states: ['PREPARED', 'PREPARED', 'PREPARED']
-```
+| Сценарий | Голоса | Решение | Состояния участников |
+|---|---|---|---|
+| все согласны | да, да, да | `COMMIT` | все `COMMITTED` |
+| один отказал | да, нет, да | `ABORT` | все `ABORTED` |
+| координатор умер после голосования | да, да, да | не сообщено | все `PREPARED` |
 
 В первых двух сценариях всё предсказуемо: единогласие даёт фиксацию, один отказ — отмену у всех. В третьем координатор «умер» после голосования, не сообщив решения: все участники остались в состоянии `PREPARED` — они проголосовали «да» и **не могут ни зафиксировать, ни отменить**, пока не узнают решение. Это главный недостаток 2PC: **блокировка** (blocking).
+
+```mermaid
+stateDiagram-v2
+    [*] --> INIT
+    INIT --> PREPARED: проголосовал «да»
+    INIT --> ABORTED: проголосовал «нет»
+    PREPARED --> COMMITTED: пришло COMMIT
+    PREPARED --> ABORTED: пришло ABORT
+    note right of PREPARED: без решения выйти нельзя
+```
+
 
 ## 2PC в PostgreSQL: `PREPARE TRANSACTION`
 

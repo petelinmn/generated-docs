@@ -9,7 +9,7 @@ part: 1
 tags: [networking, dns, resolver, ttl, caching, recursion, record-types]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # DNS: базовая теория
@@ -66,48 +66,21 @@ sequenceDiagram
 
 Упрощённая модель иерархии: каждый сервер либо отвечает, либо отсылает резолвер на нижестоящий:
 
-```python
-# Toy DNS hierarchy: each server either answers or refers the resolver to a lower level.
-SERVERS = {
-    "root":        {"test.": ("referral", "tld-test")},
-    "tld-test":    {"example.test.": ("referral", "ns-example")},
-    "ns-example":  {"www.example.test.": ("answer", "203.0.113.7"),
-                    "mail.example.test.": ("answer", "203.0.113.9")},
-}
-
-def iterative_resolve(name, start="root"):
-    name = name if name.endswith(".") else name + "."
-    server, trace = start, []
-    while True:
-        table = SERVERS[server]
-        if name in table:
-            kind, value = table[name]
-        else:
-            match = [z for z in table if name.endswith("." + z) or name == z]
-            if not match:
-                trace.append(f"{server}: NXDOMAIN")
-                return None, trace
-            kind, value = table[max(match, key=len)]
-        if kind == "answer":
-            trace.append(f"{server}: {value}")
-            return value, trace
-        trace.append(f"{server}: refer to {value}")
-        server = value
-
-ip, trace = iterative_resolve("www.example.test")
-print(ip)
-for step in trace:
-    print(step)
-print(iterative_resolve("ghost.example.test")[1][-1])
+```mermaid
+sequenceDiagram
+    participant C as Резолвер
+    participant R as root
+    participant T as tld-test
+    participant N as ns-example
+    C->>R: www.example.test?
+    R-->>C: спросите tld-test
+    C->>T: www.example.test?
+    T-->>C: спросите ns-example
+    C->>N: www.example.test?
+    N-->>C: 203.0.113.7
 ```
 
-```text
-203.0.113.7
-root: refer to tld-test
-tld-test: refer to ns-example
-ns-example: 203.0.113.7
-ns-example: NXDOMAIN
-```
+Запрос несуществующего имени `ghost.example.test` проходит тот же путь, и на последнем шаге `ns-example` отвечает «такого имени нет».
 
 Адрес `203.0.113.7` взят из диапазона для документации. Имя, которого нет в зоне, даёт ответ **NXDOMAIN** («такого имени не существует»).
 
@@ -177,35 +150,15 @@ print(len(q), q.hex())
 
 В каждой записи есть **TTL** (time to live) — сколько секунд ответ можно хранить. Пока TTL не истёк, резолвер отвечает из кеша, не обращаясь к авторитетным серверам:
 
-```python
-class Resolver:
-    """Caching resolver with a fake clock: answers are reused until their TTL expires."""
-    def __init__(self, upstream):
-        self.upstream, self.cache, self.now, self.upstream_calls = upstream, {}, 0, 0
+Запись с TTL 300 с:
 
-    def resolve(self, name):
-        hit = self.cache.get(name)
-        if hit and hit[1] > self.now:
-            return hit[0]
-        ip, ttl = self.upstream[name]
-        self.upstream_calls += 1
-        self.cache[name] = (ip, self.now + ttl)
-        return ip
-
-r = Resolver({"www.example.test": ("203.0.113.7", 300)})
-for t in (0, 100, 299, 300, 301):
-    r.now = t
-    r.resolve("www.example.test")
-    print(t, r.upstream_calls)
-```
-
-```text
-0 1
-100 1
-299 1
-300 2
-301 2
-```
+| Время, с | Откуда ответ | Обращений к авторитетному серверу всего |
+|---|---|---|
+| 0 | авторитетный сервер | 1 |
+| 100 | кеш | 1 |
+| 299 | кеш | 1 |
+| 300 | TTL истёк: авторитетный сервер | 2 |
+| 301 | кеш | 2 |
 
 С момента 0 до 299 с резолвер обращался к авторитетному серверу один раз; на 300-й секунде TTL истёк, и запрос ушёл снова. Поэтому после смены адреса часть клиентов ещё до TTL секунд видит старый.
 
@@ -215,92 +168,42 @@ for t in (0, 100, 299, 300, 301):
 - ❌ Путать «имя не существует» (NXDOMAIN) и «сервер не ответил» → ✅ это разные ситуации с разными причинами.
 - ❌ Думать, что `ping` и DNS — одно и то же → ✅ `ping` использует DNS только для получения адреса.
 
-## Подготовка к сценарию
+## Исходные данные сценария
 
-Нужен Python 3.12 или новее; библиотеки не требуются. Запуск: `python app.py`. Классы `Authoritative` и `Resolver` — модель; настоящие запросы можно сделать командами `nslookup` и `dig`.
+Сценарий считает поведение кеша; настоящие запросы можно сделать командами `nslookup` и `dig`.
 
 ## Сценарий: смена адреса сервера и TTL
 
 Магазин `shop.test` переезжает на новый сервер, и запись меняет адрес с `10.0.0.1` на `10.0.0.2`. Кэширующий резолвер хранит ответ столько секунд, сколько указано в TTL записи; клиент за кэшем спрашивает адрес каждую секунду. Модель работает на условных часах (секунды), без сети. Измеряется, через сколько секунд после смены клиент увидит новый адрес и сколько запросов придётся обработать авторитетному серверу.
 
-`app.py`:
+Расчётная модель: авторитетный сервер считает запросы, резолвер кеширует ответы (и отрицательные — на 30 с), клиент спрашивает кеш каждую секунду. Адрес меняется в момент `t = 4000` с.
 
-```python
-class Authoritative:
-    """The owner's name server: records with their TTL; counts queries."""
-    def __init__(self, records):
-        self.records = records            # name -> (ip, ttl)
-        self.queries = 0
+| Обращения | Запросов к авторитетному серверу |
+|---|---|
+| четыре в пределах TTL (0, 5, 10, 59 с при TTL 60) | 1 |
+| ещё одно после истечения TTL | 2 |
+| два запроса несуществующего имени подряд | 1 дополнительный (отрицательный кеш) |
 
-    def ask(self, name):
-        self.queries += 1
-        return self.records.get(name)     # None means NXDOMAIN
-
-class Resolver:
-    """A caching recursive resolver driven by a simulated clock."""
-    NEGATIVE_TTL = 30
-
-    def __init__(self, upstream):
-        self.upstream = upstream
-        self.cache = {}                   # name -> (answer, expires_at)
-
-    def resolve(self, name, now):
-        hit = self.cache.get(name)
-        if hit and now < hit[1]:
-            return hit[0]
-        answer = self.upstream.ask(name)
-        ttl = answer[1] if answer else self.NEGATIVE_TTL
-        self.cache[name] = (answer[0] if answer else None, now + ttl)
-        return answer[0] if answer else None
-
-def migrate(ttl, lower_at=None, lower_to=30, change_at=4000):
-    """Seconds between the address change and the moment a client sees it.
-
-    A client asks the cache every second; the owner optionally lowers the TTL
-    at `lower_at` and changes the address at `change_at`.
-    """
-    ns = Authoritative({"shop.test.": ("10.0.0.1", ttl)})
-    resolver = Resolver(ns)
-    for now in range(0, 20_000):
-        if now == lower_at:
-            ns.records["shop.test."] = ("10.0.0.1", lower_to)
-        if now == change_at:
-            ip, current_ttl = ns.records["shop.test."]
-            ns.records["shop.test."] = ("10.0.0.2", current_ttl)
-        if resolver.resolve("shop.test.", now) == "10.0.0.2":
-            return now - change_at, ns.queries
-
-# 1. a cache absorbs repeated questions
-ns = Authoritative({"shop.test.": ("10.0.0.1", 60)})
-r = Resolver(ns)
-answers = [r.resolve("shop.test.", t) for t in (0, 5, 10, 59)]
-print("4 lookups inside the TTL ->", ns.queries, "upstream query")
-r.resolve("shop.test.", 60)
-print("after the TTL expires    ->", ns.queries, "upstream queries")
-
-# 2. a name that does not exist is cached too
-print("unknown name:", r.resolve("nope.test.", 100), r.resolve("nope.test.", 110), "->",
-      ns.queries - 2, "extra upstream query (negative cache)")
-
-# 3. changing an address: the cached TTL is the delay clients experience
-cases = (("TTL 3600, no preparation", 3600, None),
-         ("TTL 3600, lowered to 30 at t=0", 3600, 0),
-         ("TTL 3600, lowered to 30 too late (t=3900)", 3600, 3900),
-         ("TTL 60 all the time", 60, None))
-for label, ttl, lower_at in cases:
-    delay, queries = migrate(ttl, lower_at, lower_to=30)
-    print(f"{label:44} new address after {delay:5} s, upstream queries: {queries}")
+```mermaid
+sequenceDiagram
+    participant C as Клиенты
+    participant R as Резолвер (кеш)
+    participant A as Авторитетный сервер
+    R->>A: t=3600: TTL истёк, спросить снова
+    A-->>R: 10.0.0.1, TTL 3600
+    Note over A: t=4000: адрес меняется на 10.0.0.2
+    C->>R: t=4000…7199: адрес?
+    R-->>C: 10.0.0.1 (из кеша)
+    R->>A: t=7200: TTL истёк
+    A-->>R: 10.0.0.2
 ```
 
-```text
-4 lookups inside the TTL -> 1 upstream query
-after the TTL expires    -> 2 upstream queries
-unknown name: None None -> 1 extra upstream query (negative cache)
-TTL 3600, no preparation                     new address after  3200 s, upstream queries: 3
-TTL 3600, lowered to 30 at t=0               new address after    20 s, upstream queries: 135
-TTL 3600, lowered to 30 too late (t=3900)    new address after  3200 s, upstream queries: 3
-TTL 60 all the time                          new address after    20 s, upstream queries: 68
-```
+| Подготовка к смене адреса | Клиенты видят новый адрес через | Запросов к авторитетному серверу |
+|---|---|---|
+| TTL 3600, без подготовки | 3200 с | 3 |
+| TTL 3600, снижен до 30 в `t = 0` | 20 с | 135 |
+| TTL 3600, снижен до 30 слишком поздно (`t = 3900`) | 3200 с | 3 |
+| TTL 60 всегда | 20 с | 68 |
 
 ### Разбор
 

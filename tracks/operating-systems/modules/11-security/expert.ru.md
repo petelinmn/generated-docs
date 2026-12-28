@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, access-control, least-privilege, sandbox, memory-protection]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Защита и безопасность ОС: экспертная теория
@@ -48,17 +48,12 @@ updated: 2026-12-08
 
 ### Права владельца не «наследуют» права остальных
 
-```python
-def mode_check(mode, is_owner):
-    bits = mode >> 6 if is_owner else mode
-    return bool(bits & 4)
+Режим `0o044`: читать может группа и остальные, но не владелец.
 
-print(mode_check(0o044, is_owner=True), mode_check(0o044, is_owner=False))
-```
-
-```text
-False True
-```
+| Кто | Проверяемые биты | Чтение |
+|---|---|---|
+| владелец | только биты владельца: `---` | запрещено |
+| посторонний | биты остальных: `r--` | разрешено |
 
 ### Переменные окружения наследуются
 
@@ -79,21 +74,18 @@ s3cret None
 
 ### Запутавшийся посредник
 
-```python
-FILES = {"/home/ann/report": "ann", "/etc/passwd": "root"}
-
-def backup_service(requester, path, check_requester):
-    if check_requester and FILES[path] != requester:
-        return "denied"
-    return f"copied {path}"                 # the service itself may read everything
-
-print(backup_service("ann", "/etc/passwd", False))
-print(backup_service("ann", "/etc/passwd", True))
-```
-
-```text
-copied /etc/passwd
-denied
+```mermaid
+sequenceDiagram
+    participant A as ann
+    participant S as Сервис копирования (читает всё)
+    participant F as /etc/passwd (владелец root)
+    A->>S: скопируй /etc/passwd
+    alt проверяются права сервиса
+        S->>F: читать: сервису можно
+        S-->>A: копия чужого файла
+    else проверяются права того, кто просит
+        S-->>A: отказано
+    end
 ```
 
 Привилегированный сервис должен проверять права того, кто просит, а не свои.

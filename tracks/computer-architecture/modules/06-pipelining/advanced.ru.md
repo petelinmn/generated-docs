@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, pipeline, branch-prediction, out-of-order, speculation]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Конвейер и предсказание переходов: продвинутая теория
@@ -22,64 +22,49 @@ updated: 2026-12-08
 
 Чтобы не ждать, процессор угадывает направление. Двухбитный счётчик не меняет мнение из-за одного исключения.
 
-```python
-def accuracy(outcomes, bits):
-    state, top, correct = 0, (1 << bits) - 1, 0
-    for taken in outcomes:
-        correct += (state > top // 2) == taken
-        state = min(top, state + 1) if taken else max(0, state - 1)
-    return round(correct / len(outcomes), 3)
-
-loop = ([True] * 9 + [False]) * 100           # a 10-iteration loop run 100 times
-print(accuracy(loop, 1), accuracy(loop, 2))
+```mermaid
+stateDiagram-v2
+    state "00: не выполнится, уверенно" as s0
+    state "01: не выполнится, слабо" as s1
+    state "10: выполнится, слабо" as s2
+    state "11: выполнится, уверенно" as s3
+    s0 --> s1: выполнился
+    s1 --> s2: выполнился
+    s2 --> s3: выполнился
+    s3 --> s2: не выполнился
+    s2 --> s1: не выполнился
+    s1 --> s0: не выполнился
 ```
 
-```text
-0.8 0.898
-```
+Цикл из 10 итераций, запущенный 100 раз:
+
+| Предсказатель | Ошибок на один запуск цикла | Точность |
+|---|---|---|
+| однобитный | 2: на выходе и на первой итерации следующего запуска | 80% |
+| двухбитный | 1: только на выходе | около 90% |
 
 ## Предсказуемые и случайные данные
 
 Тот же код на отсортированных данных почти не ошибается.
 
-```python
-import random
+Переход `x >= 128` по 20 000 случайных значений от 0 до 255, двухбитный счётчик:
 
-def accuracy(outcomes):
-    state, correct = 0, 0
-    for taken in outcomes:
-        correct += (state >= 2) == taken
-        state = min(3, state + 1) if taken else max(0, state - 1)
-    return correct / len(outcomes)
-
-rng = random.Random(1)
-data = [rng.randrange(256) for _ in range(20_000)]
-print(accuracy([x >= 128 for x in data]) < 0.6)
-print(accuracy([x >= 128 for x in sorted(data)]) > 0.99)
-```
-
-```text
-True
-True
-```
+| Данные | Как выглядят исходы | Точность |
+|---|---|---|
+| в случайном порядке | без закономерности | ниже 60% |
+| отсортированы | длинная серия «нет», затем длинная серия «да» | выше 99% |
 
 ## Цена ошибки
 
 Штраф — порядка 10–20 тактов на современных процессорах.
 
-```python
-def cpi(base, branch_share, miss_rate, penalty):
-    return base + branch_share * miss_rate * penalty
+CPI = базовый CPI + доля переходов × доля ошибок × штраф. При базовом CPI 1, доле переходов 20% и штрафе 15 тактов:
 
-for miss in (0.02, 0.10, 0.50):
-    print(miss, round(cpi(1.0, 0.2, miss, 15), 2))
-```
-
-```text
-0.02 1.06
-0.1 1.3
-0.5 2.5
-```
+| Доля неверных предсказаний | Расчёт | CPI |
+|---|---|---|
+| 2% | 1 + 0,2 × 0,02 × 15 | 1,06 |
+| 10% | 1 + 0,2 × 0,10 × 15 | 1,30 |
+| 50% | 1 + 0,2 × 0,50 × 15 | 2,50 |
 
 ## Без переходов
 

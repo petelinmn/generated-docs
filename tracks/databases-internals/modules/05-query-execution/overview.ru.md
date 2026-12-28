@@ -8,9 +8,9 @@ slug: 05-query-execution
 part: 1
 levels: [1, 2, 3, 4]
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Выполнение запросов
@@ -28,28 +28,18 @@ updated: 2026-12-15
 - Volcano: `open`/`next`/`close`, строки запрашиваются снизу вверх по одной.
 - Ленивость: `LIMIT` останавливает конвейер (9 строк из миллиона).
 - Блокирующие операторы (`Sort`, построение хеш-таблицы, `HashAgg`) читают весь вход.
-- Стоимость сканирования = страницы × 1,0 + строки × 0,01 (проверено).
+- Стоимость сканирования = страницы × 1,0 + строки × 0,01.
 - Векторизация и JIT снижают накладные расходы на строку.
 
 ## Минимальный пример
 
-```python
-def scan(rows):
-    for r in rows:
-        yield r
-
-def limit(it, n):
-    for i, r in enumerate(it):
-        if i >= n:
-            return
-        yield r
-
-print(list(limit(scan(range(10**9)), 3)))   # lazy: a billion rows are never created
-```
+Запрос `SELECT ... LIMIT 3` по таблице из миллиарда строк:
 
 ```text
-[0, 1, 2]
+Limit 3            запрашивает три строки и останавливается
+  └─ Seq Scan      отдаёт по одной; остальные строки не читаются
 ```
+
 
 ## Когда применять, а когда нет
 

@@ -8,9 +8,9 @@ slug: 07-cap-and-pacelc
 part: 2
 levels: [1, 2, 3, 4]
 tags: [cap-theorem, pacelc, partition-tolerance, availability, linearizability, latency-consistency-tradeoff, network-partition]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # CAP and PACELC
@@ -33,16 +33,14 @@ During a network partition linearizability (C) and availability (A) cannot both 
 
 ## Minimal example
 
-```python
-c = Cluster("CP")
-print(c.write(list("ABC"), "x1"))
-print(c.write(list("DE"), "y1"))
+The network splits into `{A,B,C}` and `{D,E}`, the store requires a majority (CP mode):
+
+```mermaid
+flowchart LR
+    K1[write x1] --> M["A, B, C: accepted"]
+    K2[write y1] --> N["D, E: rejected, 2 of 5"]
 ```
 
-```text
-accepted by ABC
-REJECTED (only 2 of 5 reachable)
-```
 
 ## When to use and when not to
 
@@ -54,7 +52,7 @@ REJECTED (only 2 of 5 reachable)
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | the CAP statement, a CP and AP simulation, PACELC and latency |
+| [1. Basics](basics.en.md) | the CAP statement, CP and AP models, PACELC and latency |
 | [2. Advanced](advanced.en.md) | misconceptions, losses in AP, four PACELC combinations, the price of consistency |
 | [3. Expert](expert.en.md) | the proof of CAP, partial partitions, asymmetric partitions, harvest and yield, code review, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

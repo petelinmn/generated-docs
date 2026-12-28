@@ -8,9 +8,9 @@ slug: 09-joins-and-optimizer
 part: 2
 levels: [1, 2, 3, 4]
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Joins and the optimizer
@@ -33,16 +33,11 @@ Joins run with three algorithms: nested loop, hash and merge; the optimizer choo
 
 ## Minimal example
 
-```python
-R = [(i, i % 500) for i in range(2000)]
-S = [(k, f"s{k}") for k in range(500)]
-out, cmp = hash_join(R, S, 1, 0)
-print(len(out), cmp)
-```
+| 2000 rows and 500 rows joined by a key | Comparisons and lookups |
+|---|---|
+| Nested loop | 1,000,000 |
+| Hash join | 2,500 |
 
-```text
-2000 2500
-```
 
 ## When to use and when not to
 
@@ -54,7 +49,7 @@ print(len(out), cmp)
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | three join algorithms in Python, algorithm choice in PostgreSQL, selectivity and the access path, `pg_stats` |
+| [1. Basics](basics.en.md) | three join algorithms, algorithm choice in PostgreSQL, selectivity and the access path, `pg_stats` |
 | [2. Advanced](advanced.en.md) | estimation errors on correlated columns, extended statistics, order enumeration, dynamic programming, `join_collapse_limit` |
 | [3. Expert](expert.en.md) | the hash join and parameterized path internals, GEQO, optimizer comparison, code review, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

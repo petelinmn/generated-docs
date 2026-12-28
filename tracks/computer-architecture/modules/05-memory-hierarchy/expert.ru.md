@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, cache, memory-hierarchy, locality, false-sharing]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Иерархия памяти и кеши: экспертная теория
@@ -24,49 +24,21 @@ updated: 2026-12-08
 
 **Ложное разделение.** Когерентность работает на уровне линий: если два ядра пишут разные переменные в одной линии, она постоянно переходит между кешами.
 
-```python
-def invalidations(offset_a, offset_b, writes=1000, line=64):
-    same_line = offset_a // line == offset_b // line
-    owner, count = None, 0
-    for i in range(writes):
-        core = i % 2                                   # two cores write in turn
-        if same_line and owner not in (None, core):
-            count += 1                                 # the line bounces between caches
-        owner = core
-    return count
+Два ядра по очереди делают 1000 записей, каждое в свою переменную:
 
-print(invalidations(0, 8), invalidations(0, 64))
-```
-
-```text
-999 0
-```
+| Смещения переменных | Линия | Переходов линии между кешами |
+|---|---|---|
+| 0 и 8 | одна | 999 |
+| 0 и 64 | разные | 0 |
 
 **LRU не всегда хорош:** цикл чуть длиннее ёмкости даёт промах на каждом обращении.
 
-```python
-from collections import OrderedDict
+Кеш на 4 элемента с LRU, цикл повторяется 10 раз:
 
-def lru_misses(sequence, capacity):
-    cache, misses = OrderedDict(), 0
-    for x in sequence:
-        if x in cache:
-            cache.move_to_end(x)
-        else:
-            misses += 1
-            cache[x] = True
-            if len(cache) > capacity:
-                cache.popitem(last=False)
-    return misses
-
-loop4 = list(range(4)) * 10
-loop5 = list(range(5)) * 10
-print(lru_misses(loop4, 4), lru_misses(loop5, 4))
-```
-
-```text
-4 50
-```
+| Цикл | Обращений | Промахов |
+|---|---|---|
+| 4 разных элемента | 40 | 4 |
+| 5 разных элементов | 50 | 50: каждый раз вытеснен именно тот элемент, который понадобится следующим |
 
 ## Справочник
 

@@ -7,9 +7,9 @@ doc: basics
 slug: 06-transactions-and-acid
 part: 2
 tags: [transactions, acid, atomicity, isolation, serializability, snapshot-isolation, write-skew, savepoint, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Transactions and ACID: basics
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Prerequisites:** [SQL: transactions and isolation](../../../sql/modules/12-transactions-and-isolation/basics.en.md), [WAL and recovery](../04-wal-and-recovery/basics.en.md) · **Time:** ~2 h
 
-A **transaction** is a group of operations that the database runs as a single unit. Its properties are summed up by **ACID**: Atomicity, Consistency, Isolation, Durability. The module takes each property through real PostgreSQL 17.5 and SQLite 3.50.4 examples and then builds a serializability check in Python 3.14. Output is copied from a run.
+A **transaction** is a group of operations that the database runs as a single unit. Its properties are summed up by **ACID**: Atomicity, Consistency, Isolation, Durability. The module takes each property through real PostgreSQL 17.5 and SQLite 3.50.4 examples and then explains a serializability check.
 
 ## Atomicity: all or nothing
 
@@ -137,35 +137,33 @@ Committed data does not vanish on a crash: `COMMIT` returns only after the log i
 
 ## SQLite: the simplest case
 
-SQLite stores the database in one file and allows **one writer** for the whole database. Let us check:
+SQLite keeps the database in one file and allows **one writer** for the whole database. Two connections, a wait timeout of 0.2 s, the table `t` holds the row `(1, 0)`:
 
-```python
-import sqlite3, os, tempfile
-p = os.path.join(tempfile.mkdtemp(), "t.db")
-a = sqlite3.connect(p, timeout=0.2, isolation_level=None)
-b = sqlite3.connect(p, timeout=0.2, isolation_level=None)
-a.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, v INT)")
-a.execute("INSERT INTO t VALUES (1, 0)")
-a.execute("BEGIN IMMEDIATE")                       # a takes the write lock for the whole database
-a.execute("UPDATE t SET v = 1 WHERE id = 1")
-try:
-    b.execute("BEGIN IMMEDIATE")
-except sqlite3.OperationalError as e:
-    print("second writer:", e)
-print("reader sees v =", b.execute("SELECT v FROM t WHERE id = 1").fetchone()[0], "(a has not committed)")
-a.execute("COMMIT")
-print("after commit, reader sees v =", b.execute("SELECT v FROM t WHERE id = 1").fetchone()[0])
-print("journal_mode:", a.execute("PRAGMA journal_mode").fetchone()[0], " synchronous:", a.execute("PRAGMA synchronous").fetchone()[0])
+```sql
+-- connection A
+BEGIN IMMEDIATE;                        -- takes the write lock for the whole database
+UPDATE t SET v = 1 WHERE id = 1;
+-- connection B, while A has not committed
+BEGIN IMMEDIATE;                        -- fails
+SELECT v FROM t WHERE id = 1;           -- still allowed
+-- connection A
+COMMIT;
+-- connection B
+SELECT v FROM t WHERE id = 1;
+PRAGMA journal_mode;
+PRAGMA synchronous;
 ```
 
 ```text
-second writer: database is locked
-reader sees v = 0 (a has not committed)
-after commit, reader sees v = 1
-journal_mode: delete  synchronous: 2
+B: BEGIN IMMEDIATE  -> database is locked
+B: SELECT           -> 0      (A has not committed)
+B: SELECT           -> 1      (after COMMIT)
+B: journal_mode     -> delete
+B: synchronous      -> 2
 ```
 
-The second writer immediately got `database is locked` (timeout 0.2 s), and the reader saw the value before the commit: 0, and after the commit: 1. The default journal mode is `delete` (rollback journal), `synchronous = 2` (`FULL`): disk writes are durable. The simplicity is paid for in write concurrency.
+The second writer got `database is locked`, while the reader saw the value before the commit: 0, after the commit 1. The default journal mode is `delete` (a rollback journal), `synchronous = 2` (`FULL`): writing to disk is reliable. The simplicity is paid for with write concurrency.
+
 
 ## Key points
 

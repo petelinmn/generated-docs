@@ -7,9 +7,9 @@ doc: basics
 slug: 10-columnar-storage
 part: 2
 tags: [columnar-storage, row-store, column-store, compression, run-length-encoding, dictionary-encoding, late-materialization, olap, oltp, delta-encoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Columnar storage: basics
@@ -20,90 +20,41 @@ updated: 2026-12-15
 
 **Prerequisites:** [Storage and pages](../01-storage-and-pages/basics.en.md), [Query execution](../05-query-execution/basics.en.md) · **Time:** ~2 h
 
-Everything discussed so far was **row storage** (row store): the values of one row lie together, rows follow one another on pages ([module 01](../01-storage-and-pages/basics.en.md)). That suits transactional queries ("fetch a whole order", "update one row") but is inefficient for analytics ("sum one column over a billion rows"). **Column storage** (column store) keeps each column separately. The module shows the difference on a Python 3.14 model and on real PostgreSQL 17.5 pages. Output is copied from a run.
+Everything discussed so far was **row storage** (row store): the values of one row lie together, rows follow one another on pages ([module 01](../01-storage-and-pages/basics.en.md)). That suits transactional queries ("fetch a whole order", "update one row") but is inefficient for analytics ("sum one column over a billion rows"). **Column storage** (column store) keeps each column separately. The module shows the difference by arithmetic and on real PostgreSQL 17.5 pages.
 
 ## Two layouts
 
 | | Row | Column |
 |---|---|---|
 | Order | `(id₁, a₁, b₁), (id₂, a₂, b₂), …` | `id₁, id₂, …`, then `a₁, a₂, …`, then `b₁, b₂, …` |
-| Read a whole row | one place | one value from each column |
+| Read a whole row | one place | one value from every column |
 | Sum one column | all columns are read | one column is read |
 | Compression | values of different types in a row — worse | values of one type in a row — better |
 | Insert a row | one write | a write into every column |
 
-Let us compare on a model: 1,000,000 rows of 8 columns, the query `SELECT sum(c3)`:
-
-```python
-import time
-from array import array
-
-N, COLS = 1_000_000, 8
-rows = [tuple(i * (c + 1) for c in range(COLS)) for i in range(N)]            # row store: one tuple per row
-cols = [array("q", (i * (c + 1) for i in range(N))) for c in range(COLS)]     # column store: one array per column
-
-def best_of(fn, n=3):
-    t = []
-    for _ in range(n):
-        t0 = time.perf_counter(); r = fn(); t.append(time.perf_counter() - t0)
-    return r, min(t)
-
-r1, t_row = best_of(lambda: sum(r[3] for r in rows))        # SELECT sum(col3): walks every row
-r2, t_col = best_of(lambda: sum(cols[3]))                   # reads one contiguous array
-assert r1 == r2
-print("bytes the query needs :", N * 8, " bytes the row layout drags through the cache:", N * COLS * 8)
-print(f"row store    : {t_row * 1000:7.1f} ms")
-print(f"column store : {t_col * 1000:7.1f} ms   ({t_row / t_col:.0f}x faster)")
+```mermaid
+flowchart TB
+    subgraph ROW["Row layout"]
+        direction LR
+        r1["1, 10, x"] --- r2["2, 20, y"] --- r3["3, 30, z"]
+    end
+    subgraph COL["Column layout"]
+        direction LR
+        c1["1, 2, 3"] --- c2["10, 20, 30"] --- c3["x, y, z"]
+    end
 ```
 
-```python
-import time
-from array import array
+The arithmetic for 1,000,000 rows of 8 columns, 8 bytes per value:
 
-N, COLS = 1_000_000, 8
-rows = [tuple(i * (c + 1) for c in range(COLS)) for i in range(N)]            # row store: one tuple per row
-cols = [array("q", (i * (c + 1) for i in range(N))) for c in range(COLS)]     # column store: one array per column
+| Query | Column layout reads | Row layout reads |
+|---|---|---|
+| `SELECT sum(c3)` (1 column, all rows) | 8,000,000 bytes, one contiguous array | 64,000,000 bytes |
+| `SELECT * WHERE id = 42` (all columns, 1 row) | 64 bytes in 8 different places | 64 bytes in one place |
 
-def best_of(fn, n=3):
-    t = []
-    for _ in range(n):
-        t0 = time.perf_counter(); r = fn(); t.append(time.perf_counter() - t0)
-    return r, min(t)
+For the sum over a column the row layout walks all one million tuples and takes one value from each: it has to read 8 times more than needed. The gain of the column layout grows with the number of columns.
 
-r1, t_row = best_of(lambda: sum(r[3] for r in rows))        # SELECT sum(col3): walks every row
-r2, t_col = best_of(lambda: sum(cols[3]))                   # reads one contiguous array
-assert r1 == r2
-print("bytes the query needs :", N * 8, " bytes the row layout drags through the cache:", N * COLS * 8)
-print(f"row store    : {t_row * 1000:7.1f} ms")
-print(f"column store : {t_col * 1000:7.1f} ms   ({t_row / t_col:.0f}x faster)")
-```
+The opposite case is fetching a whole row by key: in the column layout this means going to eight different arrays, which is costlier than one contiguous tuple. That is why OLTP systems store rows and analytical (OLAP) systems store columns.
 
-```text
-bytes the query needs : 8000000  bytes the row layout drags through the cache: 64000000
-row store    :    29.5 ms
-column store :     6.8 ms   (4x faster)
-```
-
-In the row layout the query walks all million tuples and takes one element from each; in the column layout it reads one contiguous array. Here the difference is about 4× in time (the number depends on the machine and language: in a database where values lie in compact blocks, the gain grows with the number of columns). The amount of data to read differs by 8×: 8 MB versus 64 MB.
-
-The opposite situation is fetching a whole row by key:
-
-```python
-N, COLS = 1_000_000, 8
-queries = {
-    "SELECT sum(c3)             (1 column, all rows)": (N * 8,          N * COLS * 8),
-    "SELECT * WHERE id = 42     (all columns, 1 row)": (COLS * 8,       COLS * 8),
-}
-for name, (col_bytes, row_bytes) in queries.items():
-    print(f"{name}: column layout reads {col_bytes:>10,} B in {'8 places' if col_bytes == 64 else '1 array'}, row layout reads {row_bytes:>10,} B")
-```
-
-```text
-SELECT sum(c3)             (1 column, all rows): column layout reads  8,000,000 B in 1 array, row layout reads 64,000,000 B
-SELECT * WHERE id = 42     (all columns, 1 row): column layout reads         64 B in 8 places, row layout reads         64 B
-```
-
-In the column layout this needs eight different arrays, and that is costlier than one contiguous tuple. So OLTP systems store rows, and analytical (OLAP) ones — columns.
 
 ## Row storage reads extra
 

@@ -8,28 +8,28 @@ slug: 04-wal-and-recovery
 part: 1
 tags: [wal, write-ahead-log, crash-recovery, checkpoint, aries, fsync, full-page-writes, group-commit, lsn, steal-no-force]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: wAL and recovery
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Analysis, calculation and database tasks; answers are under spoilers.
 
 ## 1. The crash point
 
-In the `ToyDB` model insert a crash between the log append and the log flush (`flush_log`) in `commit` and show that the transaction is not committed.
+A crash happens after the `commit` record is added to the log tail but before the log is flushed to disk. What happens to the transaction after recovery and what did the client get?
 
 <details><summary>Hint</summary>
 
-Call `crash()` before `flush_log()`.
+What of the memory survives a crash?
 
 </details>
 
 <details><summary>Solution</summary>
 
-The `commit` record stays in `log_tail` and is lost, after `recover()` the transaction is among the losers or absent, and its changes are rolled back. The client got no confirmation — everything is consistent.
+The `commit` record stays in memory and is lost. After recovery the transaction is either listed as unfinished (if some of its records were already on disk) or not visible at all, and its changes are rolled back. The client got no confirmation — everything is consistent.
 
 </details>
 
@@ -51,7 +51,7 @@ Multiply and add.
 
 ## 3. Idempotence
 
-Change `recover()` to ignore `page_lsn` and show a case where repeated application gives a wrong result (for example a record "increment by 1").
+Suppose recovery ignores `page_lsn`. Give an example of a log record for which repeated application gives a wrong result.
 
 <details><summary>Hint</summary>
 

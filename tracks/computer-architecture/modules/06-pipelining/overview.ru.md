@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, computer-architecture, pipeline, branch-prediction, out-of-order, speculation]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Конвейер и предсказание переходов
@@ -32,23 +32,15 @@ updated: 2026-12-08
 
 ## Минимальный пример
 
-```python
-STAGES = ["IF", "ID", "EX", "MEM", "WB"]
+Шаг конвейера — такт. Три инструкции проходят пять стадий со сдвигом на такт:
 
-def diagram(names):
-    for i, name in enumerate(names):
-        print(f"{name:<4}", "    " * i + "".join(f"{s:<4}" for s in STAGES).rstrip())
+| Инструкция | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| `i1` | IF | ID | EX | MEM | WB | | |
+| `i2` | | IF | ID | EX | MEM | WB | |
+| `i3` | | | IF | ID | EX | MEM | WB |
 
-diagram(["i1", "i2", "i3"])
-print("cycles:", len(STAGES) + 3 - 1, "instead of", len(STAGES) * 3)
-```
-
-```text
-i1   IF  ID  EX  MEM WB
-i2       IF  ID  EX  MEM WB
-i3           IF  ID  EX  MEM WB
-cycles: 7 instead of 15
-```
+Всего 7 тактов вместо 15 при выполнении по одной.
 
 ## Когда применять, а когда нет
 

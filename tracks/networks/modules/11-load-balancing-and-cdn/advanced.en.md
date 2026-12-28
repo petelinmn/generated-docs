@@ -9,7 +9,7 @@ part: 2
 tags: [networking, load-balancing, reverse-proxy, cdn, anycast, consistent-hashing, health-checks, l4-l7, caching]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Load balancing, proxies and CDN: advanced theory
@@ -68,18 +68,15 @@ When the fourth server was added, the ring moved 25% of the keys (exactly as man
 
 Besides active checks (the balancer polls itself) there are **passive** ones: a server is temporarily excluded after several errors in real requests. Before switching a server off for an update it is **drained** (connection draining): no new requests are sent, and current ones are allowed to finish:
 
-```python
-# a connection-draining model: stop sending NEW requests, let the running ones finish
-active, pool = {"a": 3, "b": 2}, {"a", "b"}
-pool.discard("a")                                # a is being drained
-print("new requests go to:", sorted(pool), "| a still serves", active["a"], "requests")
-active["a"] = 0
-print("a can be stopped:", active["a"] == 0)
-```
-
-```text
-new requests go to: ['b'] | a still serves 3 requests
-a can be stopped: True
+```mermaid
+sequenceDiagram
+    participant L as Load balancer
+    participant A as Server a (3 requests in flight)
+    participant B as Server b
+    Note over L,A: a is taken out of the pool (draining)
+    L->>B: all new requests
+    A-->>L: responses to the 3 started requests
+    Note over A: nothing left: it can be stopped
 ```
 
 Draining is needed for scaling down as well; without it users see dropped requests. For long-lived connections (WebSocket) a maximum drain time is set.
@@ -155,28 +152,14 @@ Of six requests three were served from the cache; the request for `/a.css` at ti
 - **DNS steering:** the authoritative DNS answers with different addresses depending on the location of the client or request ([DNS](../04-dns/overview.en.md)); accuracy is limited because DNS sees the resolver address, not the client's.
 - **Anycast:** the same IP address is announced from many places and routing ([IP and routing](../02-ip-and-routing/overview.en.md)) sends the client along the shortest path. If a node stops announcing the address, traffic moves to the next one:
 
-```python
-# one IP address announced from several sites; routers pick the shortest path (here: fewest hops)
-hops_from = {
-    "Yerevan": {"Frankfurt": 4, "Singapore": 9, "Virginia": 8},
-    "Tokyo": {"Frankfurt": 9, "Singapore": 5, "Virginia": 10},
-    "Boston": {"Frankfurt": 7, "Singapore": 12, "Virginia": 3},
-}
-for client, sites in hops_from.items():
-    print(client, "->", min(sites, key=sites.get))
+The distance is the number of hops to the sites announcing the same address:
 
-# if a site stops announcing the address, traffic shifts to the next closest one
-down = dict(hops_from["Yerevan"])
-del down["Frankfurt"]
-print("Yerevan, Frankfurt down ->", min(down, key=down.get))
-```
-
-```text
-Yerevan -> Frankfurt
-Tokyo -> Singapore
-Boston -> Virginia
-Yerevan, Frankfurt down -> Virginia
-```
+| Client | Frankfurt | Singapore | Virginia | Where it goes |
+|---|---|---|---|---|
+| Yerevan | 4 | 9 | 8 | Frankfurt |
+| Tokyo | 9 | 5 | 10 | Singapore |
+| Boston | 7 | 12 | 3 | Virginia |
+| Yerevan, Frankfurt down | — | 9 | 8 | Virginia |
 
 Anycast is convenient for DNS and CDN, but with TCP it needs care: if the route changes in the middle of a connection, packets may reach another node, so long connections are sometimes pinned by other means.
 

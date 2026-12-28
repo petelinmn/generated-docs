@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, virtual-memory, page-replacement, thrashing, copy-on-write, mmap]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Virtual memory: advanced
@@ -62,42 +62,23 @@ print(working_set_sizes([1, 2, 1, 2, 1, 3, 4, 5, 3, 4], window=4))
 
 One page too many in a loop and every access faults.
 
-```python
-def fault_rate(working_set, frames, rounds=100):
-    memory, faults, total = [], 0, 0
-    for _ in range(rounds):
-        for page in range(working_set):
-            total += 1
-            if page in memory:
-                memory.remove(page)
-            else:
-                faults += 1
-                if len(memory) == frames:
-                    memory.pop(0)
-            memory.append(page)
-    return round(faults / total, 2)
+A program walks a set of pages in a cycle, 100 rounds, LRU replacement, 10 frames:
 
-print(fault_rate(10, 10), fault_rate(11, 10))
-```
-
-```text
-0.01 1.0
-```
+| Pages in the set | What happens | Share of faults |
+|---|---|---|
+| 10 | everything fits, faults only in the first round | 0.01 |
+| 11 | every time the evicted page is exactly the one needed next | 1.00 |
 
 ## Dirty pages
 
-```python
-frames, dirty, writes = [1, 2, 3], {2}, 0
-
-for page in frames:
-    if page in dirty:            # only modified pages must be written out before reuse
-        writes += 1
-print(writes, "of", len(frames))
+```mermaid
+flowchart LR
+    V["a frame is chosen for eviction"] --> D{"is the dirty bit set?"}
+    D -->|yes| W["write to disk, then reuse"]
+    D -->|no| R["reuse at once"]
 ```
 
-```text
-1 of 3
-```
+If one of three evicted pages was modified, only that one is written to disk.
 
 ## Best practices
 

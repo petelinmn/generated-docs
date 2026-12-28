@@ -9,7 +9,7 @@ part: 1
 tags: [networking, http2, http3, quic, hpack, multiplexing, head-of-line-blocking, udp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # HTTP/2, HTTP/3 and QUIC: basics
@@ -55,38 +55,12 @@ A modern page consists of dozens of resources. [HTTP/1.1](../05-http/basics.en.m
 
 In HTTP/2 every request and response is a **stream** with its own number; a stream's data is cut into **frames**, and frames of different streams travel over one connection interleaved. A model with three resources: a large, a medium and a small one. Time is measured by the number of frames sent:
 
-```python
-def http1_order(responses):
-    """One response after another on a connection: a long first response blocks the rest."""
-    return [(name, i) for name, size in responses for i in range(size)]
+Sizes in frames: `big.js` is 6, `small.css` 2, `icon.png` 1.
 
-def http2_order(responses):
-    """Frames of different streams interleave round-robin on one connection."""
-    remaining = {name: size for name, size in responses}
-    order, i = [], 0
-    while any(remaining.values()):
-        for name, _ in responses:
-            if remaining[name]:
-                order.append((name, i))
-                remaining[name] -= 1
-        i += 1
-    return order
-
-def finish_times(order):
-    done = {}
-    for position, (name, _) in enumerate(order, start=1):
-        done[name] = position                               # time = number of frames sent so far
-    return done
-
-responses = [("big.js", 6), ("small.css", 2), ("icon.png", 1)]
-print(finish_times(http1_order(responses)))
-print(finish_times(http2_order(responses)))
-```
-
-```text
-{'big.js': 6, 'small.css': 8, 'icon.png': 9}
-{'big.js': 9, 'small.css': 5, 'icon.png': 3}
-```
+| Order on the connection | Frames in turn | `big.js` done at frame | `small.css` | `icon.png` |
+|---|---|---|---|---|
+| HTTP/1.1: responses one after another | b b b b b b s s i | 6 | 8 | 9 |
+| HTTP/2: frames of streams interleaved | b s i b s b b b b | 9 | 5 | 3 |
 
 In HTTP/1.1 the small icon waits for the other two to finish and arrives last (9), in HTTP/2 it arrives third (3). The total transfer time does not change, but small responses no longer wait for large ones.
 
@@ -184,22 +158,12 @@ HTTP/2 multiplexing runs into TCP: it is one ordered byte stream, and a lost seg
 
 How many round trips (RTT) pass before the first byte of a request can be sent:
 
-```python
-def setup_rtts(stack):
-    """Round trips before the first byte of an HTTP request can be sent (the TCP handshake counts as one)."""
-    return {"TCP + TLS 1.2": 1 + 2, "TCP + TLS 1.3": 1 + 1, "QUIC": 1, "QUIC 0-RTT (resumption)": 0}[stack]
-
-rtt_ms = 80
-for stack in ("TCP + TLS 1.2", "TCP + TLS 1.3", "QUIC", "QUIC 0-RTT (resumption)"):
-    print(f"{stack:26} {setup_rtts(stack)} RTT = {setup_rtts(stack) * rtt_ms} ms")
-```
-
-```text
-TCP + TLS 1.2              3 RTT = 240 ms
-TCP + TLS 1.3              2 RTT = 160 ms
-QUIC                       1 RTT = 80 ms
-QUIC 0-RTT (resumption)    0 RTT = 0 ms
-```
+| Stack | RTT before the request | At RTT 80 ms |
+|---|---|---|
+| TCP + TLS 1.2 | 3 | 240 ms |
+| TCP + TLS 1.3 | 2 | 160 ms |
+| QUIC | 1 | 80 ms |
+| QUIC 0-RTT (resumption) | 0 | 0 ms |
 
 TCP with TLS 1.3 spends two round trips, QUIC one (transport and encryption are agreed together), and on session resumption data can be sent immediately (0-RTT, with the replay caveats, see [TLS](../06-tls/advanced.en.md)).
 
@@ -214,70 +178,25 @@ The HTTP version is negotiated through [ALPN](../06-tls/advanced.en.md) (`h2`, `
 - ❌ Thinking QUIC is "just fast UDP" → ✅ it has its own reliability, flow control and congestion control.
 - ❌ Opening only UDP 443 for HTTP/3 and closing TCP 443 → ✅ a fallback path over TCP is needed.
 
-## Preparation for the scenario
+## Input data of the scenario
 
-Python 3.12 or newer is needed; no libraries are required. Run: `python app.py`. All time values are model milliseconds; losses, the congestion window and bandwidth are not accounted for in the model ([module 10](../10-congestion-control/basics.en.md)).
+All time values are model milliseconds; losses, the congestion window and bandwidth are not accounted for in the model ([module 10](../10-congestion-control/basics.en.md)).
 
 ## A scenario: loading a page of 20 resources over HTTP/1.1, HTTP/2 and HTTP/3
 
 A page consists of 20 small resources; RTT is 50 ms, transferring one resource takes 1 ms. The model counts the completion time of each resource for different protocol versions: HTTP/1.1 (six connections, requests in turn in each), HTTP/2 (one connection, all requests at once), HTTP/3 (one QUIC connection, with and without 0-RTT resumption). Then one packet of resource 7 is lost. This is an arithmetic model without a network: it shows orders of magnitude and the mechanism but does not replace measurements.
 
-`app.py`:
+The calculation model: RTT 50 ms, 20 small resources taking 1 ms of transfer each. TCP with TLS 1.3 spends 2 RTT on setup, QUIC 1. In HTTP/1.1 each connection serves its requests one after another; in HTTP/2 and HTTP/3 all requests are sent at once over one connection. In the loss experiment one packet of resource 7 is lost and the retransmission costs one RTT.
 
-```python
-RTT = 50          # ms, round-trip time
-TX = 1            # ms to transmit one small resource
-N = 20            # resources on the page
-TCP_TLS = 2 * RTT  # TCP handshake + TLS 1.3 handshake
-QUIC = 1 * RTT     # QUIC combines transport and TLS in one round trip
-
-def http11(conns=6):
-    """Each connection serves its requests one after another."""
-    done = []
-    for i in range(N):
-        wave = i // conns
-        done.append(TCP_TLS + (wave + 1) * (RTT + TX))
-    return done
-
-def http2():
-    """One connection, all requests sent at once, answers interleaved."""
-    return [TCP_TLS + RTT + (i + 1) * TX for i in range(N)]
-
-def http3(zero_rtt=False):
-    setup = 0 if zero_rtt else QUIC
-    return [setup + RTT + (i + 1) * TX for i in range(N)]
-
-def with_loss(done, lost_stream, blocks_others):
-    """One packet of `lost_stream` is lost; retransmission costs one RTT."""
-    out = list(done)
-    for i in range(N):
-        if i == lost_stream or (blocks_others and i > lost_stream):
-            out[i] += RTT
-    return out
-
-def report(name, done):
-    print(f"{name:34} page {max(done):4} ms, average resource {sum(done) / N:6.1f} ms")
-
-report("HTTP/1.1, 6 connections", http11())
-report("HTTP/1.1, 1 connection", http11(conns=1))
-report("HTTP/2, one TCP connection", http2())
-report("HTTP/3, one QUIC connection", http3())
-report("HTTP/3, 0-RTT resumption", http3(zero_rtt=True))
-print("--- one packet of resource 7 is lost ---")
-report("HTTP/2 (TCP blocks all behind)", with_loss(http2(), 7, True))
-report("HTTP/3 (only stream 7 waits)", with_loss(http3(), 7, False))
-```
-
-```text
-HTTP/1.1, 6 connections            page  304 ms, average resource  212.2 ms
-HTTP/1.1, 1 connection             page 1120 ms, average resource  635.5 ms
-HTTP/2, one TCP connection         page  170 ms, average resource  160.5 ms
-HTTP/3, one QUIC connection        page  120 ms, average resource  110.5 ms
-HTTP/3, 0-RTT resumption           page   70 ms, average resource   60.5 ms
---- one packet of resource 7 is lost ---
-HTTP/2 (TCP blocks all behind)     page  220 ms, average resource  193.0 ms
-HTTP/3 (only stream 7 waits)       page  158 ms, average resource  113.0 ms
-```
+| Variant | Page | Average resource |
+|---|---|---|
+| HTTP/1.1, 6 connections | 304 ms | 212.2 ms |
+| HTTP/1.1, 1 connection | 1120 ms | 635.5 ms |
+| HTTP/2, one TCP connection | 170 ms | 160.5 ms |
+| HTTP/3, one QUIC connection | 120 ms | 110.5 ms |
+| HTTP/3, 0-RTT resumption | 70 ms | 60.5 ms |
+| **packet loss:** HTTP/2 (TCP holds everything behind) | 220 ms | 193.0 ms |
+| **packet loss:** HTTP/3 (only stream 7 waits) | 158 ms | 113.0 ms |
 
 ### Walkthrough
 

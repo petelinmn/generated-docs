@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, assembly, call-stack, calling-convention, abi]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Assembly and function calls: expert
@@ -46,22 +46,14 @@ Remaining arguments go on the stack. The stack pointer is preserved in all cases
 
 ### A buffer overflow overwrites the return address
 
-```python
-memory = bytearray(16)
-memory[8:16] = (0x401000).to_bytes(8, "little")       # saved return address
-
-def unsafe_copy(data):
-    memory[0:len(data)] = data                         # no length check: buffer is only 8 bytes
-
-unsafe_copy(b"A" * 8 + (0xDEADBEEF).to_bytes(8, "little"))
-print(hex(int.from_bytes(memory[8:16], "little")))
-```
-
 ```text
-0xdeadbeef
+address   0                7 8               15
+          [ buffer, 8 bytes ][ return address  ]   0x401000
+copy 16 bytes without a length check:
+          [ 41 41 41 41 ... ][ 0xDEADBEEF      ]   the return address is replaced
 ```
 
-This is a model on a `bytearray`. Real systems use stack canaries, non-executable data, ASLR and shadow stacks.
+This is a sketch. Real systems use stack canaries, non-executable data, ASLR and shadow stacks.
 
 ### Tail recursion is not free everywhere
 
@@ -83,16 +75,10 @@ CPython does not eliminate tail calls into loops
 
 ### A table instead of a chain
 
-```python
-def classify(n):
-    return {0: "zero", 1: "one", 2: "two", 3: "three"}.get(n, "many")      # a lookup instead of a chain
-
-print(classify(2), classify(9))
-```
-
-```text
-two many
-```
+| `n` | Chain of comparisons | Table |
+|---|---|---|
+| 2 | checks 0, 1, 2 | one jump by index: `two` |
+| 9 | checks 0, 1, 2, 3 | out of range: `many` |
 
 Compilers do the same for dense `switch` statements.
 

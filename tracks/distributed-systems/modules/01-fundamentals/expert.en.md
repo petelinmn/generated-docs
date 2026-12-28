@@ -7,9 +7,9 @@ doc: expert
 slug: 01-fundamentals
 part: 1
 tags: [distributed-systems, failure-models, partial-failure, idempotency, tail-latency, availability, timeout, fallacies-of-distributed-computing]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed systems fundamentals: expert
@@ -26,13 +26,13 @@ updated: 2026-12-15
 
 **A taxonomy of failures.** crash-stop — crashed and never returned; crash-recovery — returned with its old disk (after recovery it remembers durable state); omission — loses some incoming/outgoing messages; timing — replies too late; Byzantine — any behavior. Each next model includes the previous ones; a protocol that tolerates Byzantine failures tolerates the others, but costs more.
 
-**Delivery semantics.** "At most once": no retries, loss is possible; "at least once": retries, duplicates are possible (A2); "exactly once" is achieved as at-least-once plus idempotent processing (verified A2: 1000 of 1000).
+**Delivery semantics.** "At most once": no retries, loss is possible; "at least once": retries, duplicates are possible; "exactly once" is achieved as at-least-once plus idempotent processing.
 
-**Tail latency and fighting it.** With a fan-out of n the share of slow requests is 1 − (1 − p)ⁿ (verified: 63%). Techniques: hedging (a repeated request to another replica after a short wait), a time limit with a partial result, load-aware balancing. ⚠️ From literature (Dean, Barroso, 2013).
+**Tail latency and fighting it.** With a fan-out of n the share of slow requests is 1 − (1 − p)ⁿ (63% for p = 1% and n = 100). Techniques: hedging (a repeated request to another replica after a short wait), a time limit with a partial result, load-aware balancing. ⚠️ From literature (Dean, Barroso, 2013).
 
 **Dependent failures.** The formula for parallel replicas assumes independence; common causes (power, network, deployment, the same code) break it, and the actual availability is lower than the computed one. ⚠️ Reasoning, not measured.
 
-> ⚠️ Verify: the two generals problem, the Chandra–Toueg detectors, tail latency techniques and the eight fallacies are described from literature; the lossy message model, retries with idempotency, request fan-out, availability and the timeout trade-off were verified by running.
+> ⚠️ Verify: the two generals problem, the Chandra–Toueg detectors, tail latency techniques and the eight fallacies are described from literature; the numbers for losses, retries, fan-out and availability are calculated.
 
 ## Reference
 
@@ -50,10 +50,10 @@ updated: 2026-12-15
 | at-least-once | yes | possible | no |
 | exactly-once | yes + idempotency | processed once | no |
 
-| Indicator | Value (verified) |
+| Indicator | Value (calculated) |
 |---|---|
-| timeouts where the work was done | 96 of 200 |
-| withdrawals with naive retries | 1107 instead of 1000 |
+| timeouts where the work was done | about 90 of 190 (10% loss) |
+| withdrawals with naive retries | about 1111 instead of 1000 |
 | slow requests at a fan-out of 100 | 63% |
 | availability of a chain of three 99.9% | 99.7% |
 | three 99% replicas | 99.9999% |
@@ -62,19 +62,19 @@ updated: 2026-12-15
 
 ### Gotcha 1. A timeout ≠ a failure
 
-In 96 of 200 timeouts the work was done (verified).
+In nearly half of the timeouts (about 90 of 190 with 10% loss) the work was done.
 
 ### Gotcha 2. A retry without idempotency corrupts data
 
-1107 withdrawals and a balance of −107 (verified).
+About 1111 withdrawals instead of 1000 and a balance of about −111.
 
 ### Gotcha 3. Fan-out amplifies rare delays
 
-1% per call → 63% per request of 100 calls (verified).
+1% per call → 63% per request of 100 calls.
 
 ### Gotcha 4. A chain is worse than a link
 
-Three at 99.9% give 99.7% (verified).
+Three at 99.9% give 99.7%.
 
 ### Gotcha 5. Redundancy assumes independence
 
@@ -82,7 +82,7 @@ A common cause of failure turns three replicas into one. ⚠️ Reasoning.
 
 ### Gotcha 6. A short timeout is noisy
 
-150 ms gave 1.3% false suspicions per heartbeat, 800 ms — zero (verified).
+With rare delays of about 600 ms a 150 ms timeout raises a false suspicion on about 1% of heartbeats, an 800 ms one practically never.
 
 ## Code review checklist
 
@@ -107,15 +107,15 @@ Part of the system failed and part works; failures are nondeterministic and not 
 
 <details><summary>Answer</summary>
 
-In both cases there is no answer; only the timeout is visible. In the simulation the work was done in 96 of 200 timeouts.
+In both cases there is no answer; only the timeout is visible. With 10% loss in each direction the work was done in nearly half of the timeouts.
 
 </details>
 
-**3. (Trick) (Trick) Does retrying a request solve the problem of losses?**
+**3. (Trick) Does retrying a request solve the problem of losses?**
 
 <details><summary>Answer</summary>
 
-No: without idempotency a retry duplicates work (1107 instead of 1000).
+No: without idempotency a retry duplicates work (about 1111 withdrawals instead of 1000).
 
 </details>
 
@@ -135,7 +135,7 @@ The latency of high percentiles (p99); with call fan-out it determines the reque
 
 </details>
 
-**6. (Trick) (Trick) If each call is slow only 1% of the time, how many requests are slow with 100 calls?**
+**6. (Trick) If each call is slow only 1% of the time, how many requests are slow with 100 calls?**
 
 <details><summary>Answer</summary>
 
@@ -159,7 +159,7 @@ In crash-stop the node never returns; in crash-recovery it returns and remembers
 
 </details>
 
-**9. (Trick) (Trick) Can one reliably detect in the asynchronous model that a node crashed?**
+**9. (Trick) Can one reliably detect in the asynchronous model that a node crashed?**
 
 <details><summary>Answer</summary>
 
@@ -209,5 +209,4 @@ models: crash-stop / crash-recovery / omission / Byzantine; synchronous / asynch
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 8 (O'Reilly)
 - Dean, Barroso. The Tail at Scale, Communications of the ACM, 2013
 - Chandra, Toueg. Unreliable Failure Detectors for Reliable Distributed Systems, JACM 1996
-- Python: random
 - Lamport. Distribution (email, 1987)

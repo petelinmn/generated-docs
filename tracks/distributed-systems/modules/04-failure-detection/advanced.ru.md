@@ -7,9 +7,9 @@ doc: advanced
 slug: 04-failure-detection
 part: 1
 tags: [failure-detector, heartbeat, phi-accrual, gossip, swim, membership, completeness, accuracy, suspicion]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Обнаружение сбоев: продвинутая теория
@@ -22,80 +22,50 @@ updated: 2026-12-15
 
 Центральный монитор — единая точка отказа и узкое место. Альтернатива — **gossip** («эпидемическое» распространение): в каждом раунде каждый узел, знающий новость, сообщает её случайному узлу.
 
-```python
-import random
-
-def gossip_rounds(n, fanout=1, seed=0):
-    """Push gossip: every informed node tells `fanout` random nodes per round. Returns rounds until everyone knows."""
-    rng, informed, rounds = random.Random(seed), {0}, 0
-    while len(informed) < n:
-        for _ in list(informed):
-            for _ in range(fanout):
-                informed.add(rng.randrange(n))
-        rounds += 1
-    return rounds
+```mermaid
+flowchart LR
+    R0["раунд 0: знает 1"] --> R1["раунд 1: 2"] --> R2["раунд 2: около 4"] --> RM["середина: знающих всё больше"] --> RE["конец: добираются последние,<br/>частые повторы"]
 ```
 
-```python
-# (gossip_rounds from above)
-import math
-for n in (10, 100, 1_000, 10_000, 100_000):
-    avg = sum(gossip_rounds(n, seed=s) for s in range(5)) / 5
-    print(f"nodes {n:>7}: rounds to inform everyone = {avg:5.1f}   (log2 n = {math.log2(n):4.1f})")
-```
+Среднее число раундов в модели (узлы выбираются равновероятно, среднее по 5 прогонам):
 
-```text
-nodes      10: rounds to inform everyone =   6.0   (log2 n =  3.3)
-nodes     100: rounds to inform everyone =  12.4   (log2 n =  6.6)
-nodes    1000: rounds to inform everyone =  17.6   (log2 n = 10.0)
-nodes   10000: rounds to inform everyone =  24.0   (log2 n = 13.3)
-nodes  100000: rounds to inform everyone =  28.6   (log2 n = 16.6)
-```
+| Узлов | Раундов до всех | log₂ n |
+|---|---|---|
+| 10 | 6,0 | 3,3 |
+| 100 | 12,4 | 6,6 |
+| 1 000 | 17,6 | 10,0 |
+| 10 000 | 24,0 | 13,3 |
+| 100 000 | 28,6 | 16,6 |
 
-Число раундов растёт **логарифмически** с размером кластера: 10 узлов — 6 раундов, 1000 — 17,6, 100 000 — 28,6. Нагрузка на узел постоянна (одно сообщение за раунд), поэтому gossip масштабируется. Цена — вероятностная доставка и избыточные сообщения (узел может узнать новость несколько раз).
+Число раундов растёт **логарифмически** с размером кластера (для push-рассылки оно близко к log₂ n + ln n): при росте кластера в 10 000 раз раундов становится меньше чем в пять раз больше. Нагрузка на узел постоянна (одно сообщение за раунд), поэтому gossip масштабируется. Цена — вероятностная доставка и избыточные сообщения (узел может узнать новость несколько раз).
+
 
 ## SWIM: опрос с помощниками
 
 Протокол **SWIM** строит членство на опросе: в каждый период узел выбирает случайного участника и посылает ему `ping`. Если ответа нет, он **не** объявляет узел мёртвым сразу, а просит `k` случайных помощников опросить цель (**косвенный опрос**). Только если и они не получили ответа, цель становится **подозреваемой** (suspect), и лишь после ещё одного таймаута — исключается.
 
-```python
-import random
-
-def probe(rng, loss, indirect):
-    """One SWIM period: ping the target directly; if no ack, ask `indirect` other members to ping it for us.
-    The target is ALIVE; every message (ping, ack, and each hop of an indirect probe) is lost with probability `loss`."""
-    def msg(): return rng.random() >= loss
-    if msg() and msg():                                                # ping + ack
-        return True
-    for _ in range(indirect):
-        if msg() and msg() and msg() and msg():                        # me -> helper -> target -> helper -> me
-            return True
-    return False                                                       # no evidence of life: the target becomes "suspect"
-
-def false_suspicion_rate(loss, indirect, trials=200_000, seed=5):
-    rng = random.Random(seed)
-    return sum(not probe(rng, loss, indirect) for _ in range(trials)) / trials
+```mermaid
+sequenceDiagram
+    participant M as Я
+    participant H as Помощник
+    participant T as Цель
+    M-xT: ping (потерян)
+    M->>H: ping-req: опроси цель
+    H->>T: ping
+    T-->>H: ack
+    H-->>M: цель жива
 ```
 
-```python
-# (probe, false_suspicion_rate from above)
-for loss in (0.05, 0.10, 0.20):
-    row = "  ".join(f"k={k}: {false_suspicion_rate(loss, k):.4f}" for k in (0, 1, 3, 5))
-    print(f"message loss {loss:.0%}:  {row}")
-```
+Пусть цель жива, а каждое сообщение теряется с вероятностью `p`. Прямой опрос (2 сообщения) проваливается с вероятностью `1 − (1−p)²`, путь через помощника (4 сообщения) — `1 − (1−p)⁴`. Живой узел **подозревается ошибочно**, когда провалились все пути: `(1 − (1−p)²) · (1 − (1−p)⁴)ᵏ`.
 
-```text
-message loss 5%:  k=0: 0.0975  k=1: 0.0180  k=3: 0.0007  k=5: 0.0000
-message loss 10%:  k=0: 0.1904  k=1: 0.0657  k=3: 0.0078  k=5: 0.0009
-message loss 20%:  k=0: 0.3594  k=1: 0.2126  k=3: 0.0740  k=5: 0.0256
-```
-
-Цель всегда жива; сообщения теряются с вероятностью `loss`. Таблица показывает долю периодов, в которых живой узел **подозревается ошибочно**:
-
-- при потере 10%: только прямой опрос (`k=0`) даёт 19% ложных подозрений, три помощника (`k=3`) — 0,78%, пять — 0,09%;
-- при потере 20%: 36%, 7,4% и 2,6%.
+| Потери | k = 0 | k = 1 | k = 3 | k = 5 |
+|---|---|---|---|---|
+| 5% | 9,8% | 1,8% | 0,06% | менее 0,01% |
+| 10% | 19% | 6,5% | 0,77% | 0,09% |
+| 20% | 36% | 21% | 7,4% | 2,6% |
 
 Косвенный опрос различает «сбой на пути между мной и целью» и «цель умерла»: если путь через другого узла работает, цель жива. Подозрение не фатально: узел может **опровергнуть** его, увеличив свой счётчик «инкарнации» (⚠️ по литературе).
+
 
 ## Сравнение подходов
 
@@ -125,5 +95,4 @@ message loss 20%:  k=0: 0.3594  k=1: 0.2126  k=3: 0.0740  k=5: 0.0256
 - Hayashibara et al. The φ Accrual Failure Detector, SRDS 2004
 - Das, Gupta, Motivala. SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol, DSN 2002
 - Demers et al. Epidemic Algorithms for Replicated Database Maintenance, PODC 1987
-- Python: statistics.NormalDist
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 8 (O'Reilly)

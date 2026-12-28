@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, virtual-memory, page-table, tlb, interrupts, dma]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Виртуальная память и ввод-вывод: базовая теория
@@ -51,27 +51,12 @@ flowchart LR
 
 Номер страницы заменяется номером физического фрейма, смещение остаётся.
 
-```python
-PAGE = 4096
-page_table = {0: 7, 1: 3, 5: 9}                     # virtual page -> physical frame
+Страницы по 4096 байт, таблица страниц отображает виртуальные страницы 0, 1 и 5 на фреймы 7, 3 и 9:
 
-def translate(address):
-    page, offset = divmod(address, PAGE)
-    if page not in page_table:
-        raise LookupError(f"page fault on page {page}")
-    return page_table[page] * PAGE + offset
-
-print(hex(translate(0x1234)))
-try:
-    translate(0x2000)
-except LookupError as e:
-    print(e)
-```
-
-```text
-0x3234
-page fault on page 2
-```
+| Виртуальный адрес | Страница | Смещение | Фрейм | Результат |
+|---|---|---|---|---|
+| `0x1234` | 1 | `0x234` | 3 | физический адрес `0x3234` |
+| `0x2000` | 2 | `0x000` | нет записи | отказ страницы (page fault) |
 
 ## Page fault
 

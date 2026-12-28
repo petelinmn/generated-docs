@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, file-system, inode, journaling, fsync]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # File systems: basics
@@ -52,24 +52,13 @@ A device can only read and write blocks. Names, directories, permissions and cra
 
 A model: a directory is a "name → inode number" table, and a path is resolved component by component.
 
-```python
-inodes = {1: {"type": "dir", "entries": {"home": 2}},
-          2: {"type": "dir", "entries": {"notes.txt": 3}},
-          3: {"type": "file", "data": b"hello", "links": 1}}
-
-def resolve(path, root=1):
-    inode = root
-    for name in path.strip("/").split("/"):
-        inode = inodes[inode]["entries"][name]        # a directory maps names to inode numbers
-    return inode
-
-number = resolve("/home/notes.txt")
-print(number, inodes[number]["data"])
+```mermaid
+flowchart LR
+    I1["inode 1: directory /<br/>home → 2"] -->|home| I2["inode 2: directory<br/>notes.txt → 3"]
+    I2 -->|notes.txt| I3["inode 3: file<br/>links: 1, data: hello"]
 ```
 
-```text
-3 b'hello'
-```
+The path `/home/notes.txt` is resolved component by component: `home` is looked up in the root (inode 2), then `notes.txt` in it (inode 3). The name is stored in the directory, not in the inode itself.
 
 ## Working from code
 

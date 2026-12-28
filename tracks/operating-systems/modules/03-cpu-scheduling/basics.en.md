@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, scheduling, round-robin, mlfq, priority-inversion]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # CPU scheduling: basics
@@ -103,19 +103,13 @@ for q in (1, 4, 100):
 
 ## Switching cost
 
-```python
-def efficiency(quantum_ms, switch_ms=0.01):
-    return round(quantum_ms / (quantum_ms + switch_ms), 4)
+The share of useful work is `quantum / (quantum + switch)`. With a switch taking 0.01 ms:
 
-for q in (0.01, 1, 10):
-    print(q, efficiency(q))
-```
-
-```text
-0.01 0.5
-1 0.9901
-10 0.999
-```
+| Quantum | Useful work |
+|---|---|
+| 0.01 ms | 50% |
+| 1 ms | 99.01% |
+| 10 ms | 99.9% |
 
 ## Beginner mistakes
 

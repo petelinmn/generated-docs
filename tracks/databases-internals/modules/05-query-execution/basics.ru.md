@@ -7,9 +7,9 @@ doc: basics
 slug: 05-query-execution
 part: 1
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Выполнение запросов: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Пререквизиты:** [SQL: SELECT](../../../sql/modules/02-select/basics.ru.md), [SQL: планы запросов](../../../sql/modules/11-query-plans/basics.ru.md) · **Время:** ~2 ч
 
-SQL говорит, **что** получить, но не **как**. Между текстом запроса и результатом лежит конвейер, который разбирает запрос, выбирает способ выполнения и запускает дерево операторов. Модуль разбирает этот путь, реализует классическую модель выполнения (Volcano) на Python 3.14 и сверяет её с реальными планами PostgreSQL 17.5. Вывод скопирован из запуска.
+SQL говорит, **что** получить, но не **как**. Между текстом запроса и результатом лежит конвейер, который разбирает запрос, выбирает способ выполнения и запускает дерево операторов. Модуль разбирает этот путь, разбирает классическую модель выполнения (Volcano) и сверяет её с реальными планами PostgreSQL 17.5.
 
 ## Путь запроса
 
@@ -34,159 +34,94 @@ SQL говорит, **что** получить, но не **как**. Межд�
 
 ## Модель Volcano: операторы с `next()`
 
-Самая распространённая модель выполнения — **итераторная** (Volcano, Graefe, 1994). У каждого оператора три метода: `open()`, `next()` и `close()`. `next()` возвращает следующую строку или `None`. Оператор не хранит результат целиком: он **запрашивает** строки у дочернего оператора по одной, когда они нужны (pull-модель).
+Самая распространённая модель выполнения — **итераторная** (Volcano, Graefe, 1994). У каждого оператора три метода: `open()`, `next()` и `close()`. `next()` возвращает следующую строку или «строк больше нет». Оператор не хранит результат целиком: он **запрашивает** строки у дочернего оператора по одной, когда они нужны (pull-модель).
 
-```python
-class Op:
-    """An operator of the Volcano model: open() / next() / close(). next() returns a row or None."""
-    def open(self): pass
-    def close(self): pass
-    def __iter__(self):
-        self.open()
-        while (row := self.next()) is not None:
-            yield row
-        self.close()
+| Оператор | Что делает на `next()` | Копит ли строки |
+|---|---|---|
+| Scan | отдаёт следующую строку таблицы | нет |
+| Filter | запрашивает строки у дочернего, пока не найдёт подходящую | нет |
+| Project | берёт строку и оставляет нужные столбцы | нет |
+| Limit | после `n` строк перестаёт запрашивать | нет |
+| Sort | сначала забирает весь вход, потом отдаёт по одной | весь вход |
+| HashJoin | сначала строит хеш-таблицу по одной стороне, потом идёт по второй | сторона build |
+| HashAgg | сначала читает весь вход в группы | группы |
 
-class Scan(Op):
-    def __init__(self, rows):
-        self.rows, self.pos, self.read = rows, 0, 0
-    def open(self): self.pos = 0
-    def next(self):
-        if self.pos >= len(self.rows):
-            return None
-        self.pos += 1; self.read += 1
-        return self.rows[self.pos - 1]
+Запрос «имена пользователей из страны 1» — это `Project(Filter(Scan(users)))`:
 
-class Filter(Op):
-    def __init__(self, child, pred): self.child, self.pred = child, pred
-    def open(self): self.child.open()
-    def next(self):
-        while (row := self.child.next()) is not None:
-            if self.pred(row):
-                return row
-        return None
-
-class Project(Op):
-    def __init__(self, child, fn): self.child, self.fn = child, fn
-    def open(self): self.child.open()
-    def next(self):
-        row = self.child.next()
-        return None if row is None else self.fn(row)
-
-class Limit(Op):
-    def __init__(self, child, n): self.child, self.n, self.sent = child, n, 0
-    def open(self): self.child.open(); self.sent = 0
-    def next(self):
-        if self.sent >= self.n:
-            return None                       # stop pulling: the subtree is never asked for more
-        row = self.child.next()
-        if row is not None:
-            self.sent += 1
-        return row
-
-class Sort(Op):
-    """A blocking operator: it must consume ALL of its input before returning the first row."""
-    def __init__(self, child, key): self.child, self.key, self.out = child, key, None
-    def open(self): self.child.open(); self.out = None
-    def next(self):
-        if self.out is None:
-            rows = []
-            while (r := self.child.next()) is not None:
-                rows.append(r)
-            self.out = iter(sorted(rows, key=self.key))
-        return next(self.out, None)
-
-class HashJoin(Op):
-    def __init__(self, build, probe, bkey, pkey):
-        self.build, self.probe, self.bkey, self.pkey = build, probe, bkey, pkey
-        self.table, self.pending = None, []
-    def open(self): self.build.open(); self.probe.open(); self.table = None; self.pending = []
-    def next(self):
-        if self.table is None:                         # build phase: the whole build side
-            self.table = {}
-            while (r := self.build.next()) is not None:
-                self.table.setdefault(self.bkey(r), []).append(r)
-        while not self.pending:
-            p = self.probe.next()
-            if p is None:
-                return None
-            self.pending = [b + p for b in self.table.get(self.pkey(p), [])][::-1]
-        return self.pending.pop()
-
-class HashAgg(Op):
-    def __init__(self, child, key, fn, init): self.child, self.key, self.fn, self.init, self.out = child, key, fn, init, None
-    def open(self): self.child.open(); self.out = None
-    def next(self):
-        if self.out is None:
-            acc = {}
-            while (r := self.child.next()) is not None:
-                k = self.key(r)
-                acc[k] = self.fn(acc.get(k, self.init), r)
-            self.out = iter(sorted(acc.items()))
-        return next(self.out, None)
-```
-
-Запрос «имена пользователей из страны 1» — это `Project(Filter(Scan(...)))`:
-
-```python
-# (operators from above)
-users = [(i, f"user{i}", i % 3) for i in range(1, 11)]          # (id, name, country_id)
-plan = Project(Filter(Scan(users), lambda r: r[2] == 1), lambda r: (r[0], r[1]))
-print(list(plan))
-```
-
-```text
-[(1, 'user1'), (4, 'user4'), (7, 'user7'), (10, 'user10')]
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant P as Project
+    participant F as Filter (country = 1)
+    participant S as Scan users
+    C->>P: next()
+    P->>F: next()
+    F->>S: next()
+    S-->>F: (1, user1, 1)
+    F-->>P: подходит
+    P-->>C: (1, user1)
+    C->>P: next()
+    P->>F: next()
+    F->>S: next()
+    S-->>F: (2, user2, 2) — не подходит
+    F->>S: next()
+    S-->>F: (3, user3, 0) — не подходит
+    F->>S: next()
+    S-->>F: (4, user4, 1)
+    F-->>P: подходит
+    P-->>C: (4, user4)
 ```
 
 Корень запрашивает строку у `Project`, тот — у `Filter`, а тот — у `Scan`. Строка движется вверх по дереву, не накапливаясь. Каждый оператор — маленький и не знает, что ниже: это делает набор операторов расширяемым.
 
+
 ## Ленивость и ранняя остановка
 
-Раз строки запрашиваются по одной, `LIMIT` может остановить всю цепочку:
+Раз строки запрашиваются по одной, `LIMIT` может остановить всю цепочку. Таблица из миллиона строк с номерами 0–999 999:
 
-```python
-# (operators from above)
-rows = [(i,) for i in range(1_000_000)]
-scan = Scan(rows)
-plan = Limit(Filter(scan, lambda r: r[0] % 2 == 0), 5)
-print(list(plan))
-print("rows read from the scan:", scan.read, "of", len(rows))
-scan2 = Scan(rows)
-plan2 = Limit(Sort(scan2, key=lambda r: -r[0]), 5)
-print(list(plan2))
-print("rows read from the scan under a Sort:", scan2.read, "of", len(rows))
+```mermaid
+flowchart BT
+    subgraph A["без сортировки"]
+        S1[Scan] --> F1["Filter: чётные"] --> L1["Limit 5"]
+    end
+    subgraph B["с сортировкой по убыванию"]
+        S2[Scan] --> O2["Sort"] --> L2["Limit 5"]
+    end
 ```
 
-```text
-[(0,), (2,), (4,), (6,), (8,)]
-rows read from the scan: 9 of 1000000
-[(999999,), (999998,), (999997,), (999996,), (999995,)]
-rows read from the scan under a Sort: 1000000 of 1000000
-```
+| План | Результат | Прочитано строк из таблицы |
+|---|---|---|
+| Limit 5 над Filter | 0, 2, 4, 6, 8 | 9 |
+| Limit 5 над Sort | 999999 … 999995 | 1 000 000 |
 
-Первый запрос прочитал из миллиона строк только девять: пять чётных чисел набрались, и `Limit` перестал запрашивать. Во втором запросе под `Limit` стоит `Sort` — **блокирующий оператор**: чтобы выдать первую строку, он обязан получить **весь** вход, и таблица была прочитана целиком. Поэтому `ORDER BY ... LIMIT` без подходящего индекса дорог.
+Первый запрос прочитал из миллиона строк только девять: пять чётных чисел набрались, и `Limit` перестал запрашивать. Во втором под `Limit` стоит `Sort` — **блокирующий оператор**: чтобы выдать первую строку, он обязан получить **весь** вход, и таблица прочитана целиком. Поэтому `ORDER BY ... LIMIT` без подходящего индекса дорог.
+
 
 ## Соединение и агрегация
 
-`HashJoin` строит хеш-таблицу по одной стороне (build), затем читает вторую (probe) и находит совпадения. `HashAgg` группирует строки:
+`HashJoin` строит хеш-таблицу по одной стороне (build), затем читает вторую (probe) и находит совпадения. `HashAgg` группирует строки.
 
-```python
-# (operators from above)
-users = [(1, "ann", 10), (2, "bob", 20), (3, "eve", 10), (4, "dan", 30)]    # (id, name, country_id)
-countries = [(10, "NL"), (20, "FR"), (40, "DE")]                           # (id, code)
-join = HashJoin(Scan(countries), Scan(users), bkey=lambda c: c[0], pkey=lambda u: u[2])
-print(list(Project(join, lambda r: (r[3], r[1]))))
-agg = HashAgg(Scan(users), key=lambda u: u[2], fn=lambda acc, u: acc + 1, init=0)
-print(list(agg))
+| users (id, имя, страна) | countries (id, код) |
+|---|---|
+| 1, ann, 10 | 10, NL |
+| 2, bob, 20 | 20, FR |
+| 3, eve, 10 | 40, DE |
+| 4, dan, 30 | |
+
+```mermaid
+flowchart BT
+    C["Scan countries"] -->|build| J["HashJoin по id страны"]
+    U["Scan users"] -->|probe| J
+    J --> P["Project имя, код"]
+    U2["Scan users"] --> G["HashAgg: count по стране"]
 ```
 
-```text
-[('ann', 'NL'), ('bob', 'FR'), ('eve', 'NL')]
-[(10, 2), (20, 1), (30, 1)]
-```
+| Результат соединения | Результат агрегации (страна, количество) |
+|---|---|
+| ann NL, bob FR, eve NL | 10 — 2, 20 — 1, 30 — 1 |
 
 Страна 30 отсутствует в справочнике, поэтому `dan` из результата соединения пропал (внутреннее соединение), а агрегат посчитал всех: две строки в группе 10.
+
 
 ## Тот же план в PostgreSQL
 

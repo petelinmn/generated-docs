@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, multicore, cache-coherence, memory-model, atomics]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Многоядерность и модели памяти: базовая теория
@@ -42,7 +42,7 @@ flowchart TB
 
 ## Подготовка
 
-Нужен Python 3.12 или новее; пример запускается командой `python app.py` и не требует библиотек. Это упрощённая модель протокола, а не описание конкретного процессора. Примеры с потоками из этого модуля запускаются в обычном Python на любой ОС.
+Для примеров с потоками нужен Python 3.12 или новее, ОС любая.
 
 ## Зачем это нужно
 
@@ -52,30 +52,16 @@ flowchart TB
 
 Увеличение счётчика — это чтение, сложение и запись. Переберём все чередования двух потоков: в четырёх из шести обновление теряется.
 
-```python
-from itertools import combinations
+Поток A и поток B делают по два шага: читают счётчик (вначале 0), затем записывают прочитанное плюс один.
 
-def run(order):
-    shared, local = 0, {}
-    steps = {"A": 0, "B": 0}
-    for thread in order:
-        if steps[thread] == 0:
-            local[thread] = shared           # load
-        else:
-            shared = local[thread] + 1       # add and store
-        steps[thread] += 1
-    return shared
-
-results = {}
-for positions in combinations(range(4), 2):           # which of the 4 steps belong to A
-    order = "".join("A" if i in positions else "B" for i in range(4))
-    results[order] = run(order)
-print(results)
-```
-
-```text
-{'AABB': 2, 'ABAB': 1, 'ABBA': 1, 'BAAB': 1, 'BABA': 1, 'BBAA': 2}
-```
+| Порядок шагов | Итоговое значение |
+|---|---|
+| `AABB` | 2 |
+| `ABAB` | 1 |
+| `ABBA` | 1 |
+| `BAAB` | 1 |
+| `BABA` | 1 |
+| `BBAA` | 2 |
 
 ## Блокировка
 
@@ -136,63 +122,17 @@ print(out)
 
 ## Сценарий: согласованность кешей двух ядер
 
-Модель двух ядер с собственными кешами и общей шиной использует протокол «запись с инвалидацией» (упрощённый MESI без состояния E): линия в кеше бывает `M` (изменена, единственная копия), `S` (общая) или `I` (недействительна). Два ядра по очереди увеличивают каждое свой счётчик 1000 раз. В первом опыте счётчики лежат в одной 64-байтовой линии, во втором — в разных.
+Два ядра с собственными кешами и общей шиной используют протокол «запись с инвалидацией» (упрощённый MESI без состояния E): линия в кеше бывает `M` (изменена, единственная копия), `S` (общая) или `I` (недействительна). Два ядра по очереди увеличивают каждое свой счётчик 1000 раз. В первом опыте счётчики лежат в одной 64-байтовой линии, во втором — в разных.
 
-`app.py`:
+| Расположение счётчиков | Инвалидаций |
+|---|---|
+| в 8 байтах друг от друга, одна линия | 1999 |
+| в 64 байтах, разные линии | 0 |
 
-```python
-LINE = 64
-
-class Core:
-    def __init__(self, name):
-        self.name, self.lines = name, {}      # line number -> "M" | "S" | "I"
-
-class Bus:
-    """Write-invalidate coherence (simplified MESI without the E state)."""
-    def __init__(self, n):
-        self.cores = [Core(i) for i in range(n)]
-        self.invalidations = self.transfers = 0
-
-    def read(self, core, address):
-        line = address // LINE
-        if self.cores[core].lines.get(line, "I") != "I":
-            return                                      # hit
-        for other in self.cores:
-            if other is not self.cores[core] and other.lines.get(line) == "M":
-                other.lines[line] = "S"                 # owner writes back, shares
-                self.transfers += 1
-        self.cores[core].lines[line] = "S"
-
-    def write(self, core, address):
-        line = address // LINE
-        if self.cores[core].lines.get(line) == "M":
-            return                                      # already exclusive owner
-        for other in self.cores:
-            if other is not self.cores[core] and other.lines.get(line, "I") != "I":
-                other.lines[line] = "I"                 # invalidate copies
-                self.invalidations += 1
-        self.cores[core].lines[line] = "M"
-
-def ping_pong(addr_a, addr_b, rounds=1000):
-    bus = Bus(2)
-    for _ in range(rounds):
-        bus.write(0, addr_a)        # core 0 updates its counter
-        bus.write(1, addr_b)        # core 1 updates its counter
-    return bus.invalidations
-
-print("counters 8 bytes apart (same line): ", ping_pong(0, 8))
-print("counters 64 bytes apart (own lines):", ping_pong(0, 64))
-
-bus = Bus(2)
-bus.write(0, 0); bus.read(1, 0)
-print("after write on core 0 and read on core 1:", [c.lines for c in bus.cores], "transfers:", bus.transfers)
-```
-
-```text
-counters 8 bytes apart (same line):  1999
-counters 64 bytes apart (own lines): 0
-after write on core 0 and read on core 1: [{0: 'S'}, {0: 'S'}] transfers: 1
-```
+| Шаг для одной линии | Ядро 0 | Ядро 1 |
+|---|---|---|
+| ядро 0 записывает | Modified | Invalid |
+| ядро 1 читает: владелец записывает линию обратно и передаёт её | Shared | Shared |
 
 ### Разбор
 
@@ -215,7 +155,7 @@ after write on core 0 and read on core 1: [{0: 'S'}, {0: 'S'}] transfers: 1
 ## Попробуйте сами
 
 1. Поставьте счётчики на расстоянии 56 байт (адреса 0 и 56). Сколько инвалидаций получится?
-2. Добавьте в `ping_pong` третье ядро с таким же счётчиком в той же линии. Как изменится число инвалидаций на раунд?
+2. Добавьте третье ядро с таким же счётчиком в той же линии. Как изменится число инвалидаций на раунд?
 3. Уберите `with lock:` из примера с блокировкой и запустите несколько раз. Почему итог может быть и верным?
 
 <details>

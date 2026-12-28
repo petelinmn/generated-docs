@@ -7,9 +7,9 @@ doc: expert
 slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Consistency models: expert
@@ -22,17 +22,17 @@ updated: 2026-12-15
 
 **Serializability and linearizability.** Serializability is a property of **transactions** over several objects: the result equals some serial order, **without** real-time requirements. Linearizability is a property of operations on a **single object** with real time. **Strict serializability** combines both: the order of transactions is compatible with real time (Spanner promises it, [module 14](../14-spanner-and-newsql/overview.en.md)). Database isolation levels ([module 08 of "Database internals"](../../../databases-internals/modules/08-locking-and-isolation/expert.en.md)) are a separate axis that does not coincide with replication models. ⚠️ From literature.
 
-**Checking linearizability.** The problem of checking a history is NP-complete (⚠️ from literature: Gibbons, Korach); the order brute force in this module suits only a few operations; real checkers (Knossos, Porcupine) use search with pruning. Verified: the five histories differ across models as in the table.
+**Checking linearizability.** The problem of checking a history is NP-complete (⚠️ from literature: Gibbons, Korach); brute force over orders suits only a few operations; real checkers (Knossos, Porcupine) use search with pruning.
 
 **What "sequential" means.** In histories H2/H3 all operations can be assigned a common order that takes only each process's order into account. The property is **not composable**: a set of sequentially consistent objects together may not be; linearizability is composable (local). ⚠️ From literature (Herlihy, Wing, 1990).
 
-**Causal consistency and metadata.** For causal delivery a replica stores (or receives with an update) dependencies; an update is not applied until its dependencies are applied (verified: the reply was held back until the photo). Metadata grows with the number of clients or replicas; in practice it is bounded (⚠️ from literature).
+**Causal consistency and metadata.** For causal delivery a replica stores (or receives with an update) dependencies; an update is not applied until its dependencies are applied (in the photo example the reply is held back). Metadata grows with the number of clients or replicas; in practice it is bounded (⚠️ from literature).
 
-**Eventual consistency is not a single guarantee.** "They will converge" without a merge rule may mean any value (verified: 779 divergences without a rule, 0 with LWW). Strong eventual consistency requires replicas that received the same set of updates to be in the same state: CRDTs provide this ([module 11](../11-crdt/expert.en.md)). ⚠️ From literature.
+**Eventual consistency is not a single guarantee.** "They will converge" without a merge rule may mean any value (without a rule replicas may diverge for good, with LWW they converge). Strong eventual consistency requires replicas that received the same set of updates to be in the same state: CRDTs provide this ([module 11](../11-crdt/expert.en.md)). ⚠️ From literature.
 
 **Names in products.** In database settings identical names often mean different things ("strong", "session", "bounded staleness"); check the documentation and verify with histories. ⚠️ Reasoning, products were not run.
 
-> ⚠️ Verify: the NP-completeness of checking, composability, Spanner's strict serializability and the metadata of causal consistency are described from literature; the definitions of linearizability and sequential consistency on five histories, causal delivery and replica divergence were verified by running.
+> ⚠️ Verify: the NP-completeness of checking, composability, Spanner's strict serializability and the metadata of causal consistency are described from literature; the definitions are worked through on five histories, causal delivery and replica divergence on diagrams.
 
 ## Reference
 
@@ -41,40 +41,35 @@ updated: 2026-12-15
 | H1 a read sees a completed write | yes | yes |
 | H2 a stale read | no | yes |
 | H3 new, then old | no | yes |
-| H4 one process's writes in a different order | no | no |
+| H4 one process's writes in another order | no | no |
 | H5 a read during a write | yes | yes |
 
 | Model | Order | Available under a partition |
 |---|---|---|
 | linearizability | total, with real time | no (for the minority) |
-| sequential | total, per process | no |
-| causal | a causal partial order | yes |
-| session | for a single client | yes |
+| sequential | total, by process | no |
+| causal | causal partial | yes |
+| session | for one client | yes |
 | eventual | none | yes |
 
-| Indicator | Value (verified) |
-|---|---|
-| a reply without the photo without causal delivery | visible |
-| replica divergence, last-arrival | 779 of 1000 |
-| replica divergence, LWW by timestamp | 0 of 1000 |
 
 ## Gotchas
 
 ### Gotcha 1. A stale read is allowed under sequential consistency
 
-H2 is not linearizable but sequentially consistent (verified).
+H2 is not linearizable but sequentially consistent.
 
 ### Gotcha 2. "New, then old" between clients
 
-H3: two readers see values in the reverse order (verified).
+H3: two readers see values in the reverse order.
 
 ### Gotcha 3. A reply without the question
 
-Without causal delivery a reader sees the reply with no photo (verified).
+Without causal delivery a reader sees the reply with no photo.
 
 ### Gotcha 4. Eventual consistency without a merge rule diverges
 
-779 of 1000 runs (verified).
+Replicas that received updates in different orders diverge for good.
 
 ### Gotcha 5. Serializability ≠ linearizability
 
@@ -111,7 +106,7 @@ The order takes into account only each process's operation sequence, real time i
 
 </details>
 
-**3. (Trick) (Trick) Can a history be sequentially consistent but not linearizable?**
+**3. (Trick) Can a history be sequentially consistent but not linearizable?**
 
 <details><summary>Answer</summary>
 
@@ -135,11 +130,11 @@ Holds the update until its dependencies are applied (the reply waits for the pho
 
 </details>
 
-**6. (Trick) (Trick) Does eventual consistency guarantee which value replicas converge to?**
+**6. (Trick) Does eventual consistency guarantee which value replicas converge to?**
 
 <details><summary>Answer</summary>
 
-No; a merge rule is needed: without it 779 of 1000 runs diverge forever.
+No; a merge rule is needed: without it replicas may diverge for good.
 
 </details>
 
@@ -159,7 +154,7 @@ Causal. ⚠️ From literature.
 
 </details>
 
-**9. (Trick) (Trick) Are serializability and linearizability the same?**
+**9. (Trick) Are serializability and linearizability the same?**
 
 <details><summary>Answer</summary>
 

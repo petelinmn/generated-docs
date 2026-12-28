@@ -8,9 +8,9 @@ slug: 15-byzantine-faults
 part: 3
 levels: [1, 2, 3, 4]
 tags: [byzantine-faults, bft, pbft, quorum, consensus, blockchain, proof-of-work, message-authentication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Византийские сбои
@@ -32,13 +32,13 @@ updated: 2026-12-16
 
 ## Минимальный пример
 
-```python
-print(majority(["attack", "retreat", "attack"]), majority(["attack", "retreat", "retreat"]))
-```
+Три узла, `C` говорит `A` «атака», а `B` — «отход»:
 
-```text
-attack retreat
-```
+| Узел | Голоса, которые он видит | Решение |
+|---|---|---|
+| `A` | атака, отход, атака | атака |
+| `B` | атака, отход, отход | отход |
+
 
 ## Когда применять, а когда нет
 

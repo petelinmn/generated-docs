@@ -7,9 +7,9 @@ doc: advanced
 slug: 08-locking-and-isolation
 part: 2
 tags: [locks, two-phase-locking, deadlock, write-skew, ssi, select-for-update, skip-locked, advisory-locks, lock-modes, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Блокировки и изоляция: продвинутая теория
@@ -20,30 +20,22 @@ updated: 2026-12-15
 
 ## Взаимная блокировка
 
-Если транзакция T1 ждёт блокировку, которую держит T2, а T2 ждёт блокировку T1, они никогда не продолжат: это **взаимная блокировка** (deadlock). Менеджер строит **граф ожиданий** (wait-for graph) и ищет в нём цикл:
+Если транзакция T1 ждёт блокировку, которую держит T2, а T2 ждёт блокировку T1, они никогда не продолжат: это **взаимная блокировка** (deadlock). Менеджер строит **граф ожиданий** (wait-for graph) и ищет в нём цикл.
 
-```python
-# (class LockManager from above)
-lm = LockManager()
-lm.request("T1", "a", "X")
-lm.request("T2", "b", "X")
-print("T1 X(b):", lm.request("T1", "b", "X"))      # T1 waits for T2
-print("deadlock?", lm.find_deadlock())
-print("T2 X(a):", lm.request("T2", "a", "X"))      # T2 waits for T1: a cycle
-print("deadlock?", lm.find_deadlock())
-lm.release_all("T2")                                # the victim is aborted, its locks are freed
-print("T1 X(b) retry:", lm.request("T1", "b", "X"), " deadlock?", lm.find_deadlock())
+| Шаг | Запрос | Ответ | Граф ожиданий |
+|---|---|---|---|
+| 1 | T1: X(a), T2: X(b) | выданы | пуст |
+| 2 | T1: X(b) | ждать | T1 → T2, цикла нет |
+| 3 | T2: X(a) | ждать | T1 → T2 → T1: **цикл** |
+| 4 | T2 отменена, блокировки освобождены | T1 получает X(b) | пуст |
+
+```mermaid
+flowchart LR
+    T1((T1)) -->|ждёт b| T2((T2))
+    T2 -->|ждёт a| T1
 ```
 
-```text
-T1 X(b): False
-deadlock? None
-T2 X(a): False
-deadlock? ['T1', 'T2']
-T1 X(b) retry: True  deadlock? None
-```
-
-После первого запроса T1 ждёт T2, но цикла нет. Когда T2 запросила блокировку T1, граф замкнулся: цикл `['T1', 'T2']`. Одну транзакцию (жертву) отменяют, её блокировки освобождаются, и вторая продолжает. В PostgreSQL то же самое между двумя сеансами:
+Одну транзакцию из цикла (жертву) отменяют, её блокировки освобождаются, и вторая продолжает. В PostgreSQL то же самое между двумя сеансами:
 
 ```text
 S1> BEGIN;

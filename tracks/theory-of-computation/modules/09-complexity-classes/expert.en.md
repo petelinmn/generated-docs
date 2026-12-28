@@ -9,7 +9,7 @@ part: 3
 tags: [pspace, exptime, co-np, np-hard, savitch-theorem, ladner-theorem, polynomial-hierarchy, relativization, interview]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Complexity classes: expert
@@ -113,14 +113,12 @@ For every 10 extra bits the number of steps is multiplied by about 32 (`2⁵`): 
 
 ### 2. The number of traveling-salesman routes
 
-```python
-import math
-print([math.factorial(n - 1) // 2 for n in (5, 10, 15, 20)])
-```
-
-```text
-[12, 181440, 43589145600, 60822550204416000]
-```
+| Cities `n` | Distinct cycles `(n − 1)!/2` |
+|---|---|
+| 5 | 12 |
+| 10 | 181,440 |
+| 15 | about 4.4·10¹⁰ |
+| 20 | about 6.1·10¹⁶ |
 
 There are `(n − 1)!/2` distinct cycles through `n` cities. For 20 cities that is 6·10¹⁶, so enumeration is impossible; exact methods (the Held–Karp dynamic programming in `O(n²·2ⁿ)`, branch and bound) cope with tens or hundreds of cities, and heuristics with millions ([module 10](../10-coping-with-hardness/overview.en.md)).
 

@@ -8,9 +8,9 @@ slug: 09-paxos-and-relatives
 part: 2
 levels: [1, 2, 3, 4]
 tags: [paxos, multi-paxos, viewstamped-replication, zab, consensus, proposer, acceptor, ballot, flexible-paxos, livelock]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Paxos and relatives
@@ -19,7 +19,7 @@ updated: 2026-12-15
 
 ## In a nutshell
 
-Paxos chooses a value in two phases: prepare (a promise and the return of what was already accepted) and accept; the key safety rule is to take the accepted value with the highest number. Verified: 0 violations in 3000 schedules, 3000 of 3000 without the rule; liveness is not guaranteed (dueling proposers). Multi-Paxos, VR, Zab and Raft are equivalent in safety.
+Paxos chooses a value in two phases: prepare (a promise and the return of what was already accepted) and accept; the key safety rule is to take the accepted value with the highest number. In the model: 0 violations in 3000 schedules, 3000 of 3000 without the rule; liveness is not guaranteed (dueling proposers). Multi-Paxos, VR, Zab and Raft are equivalent in safety.
 
 ## Key ideas
 
@@ -33,19 +33,18 @@ Paxos chooses a value in two phases: prepare (a promise and the return of what w
 
 ## Minimal example
 
-```python
-rng = random.Random(0)
-acc = [Acceptor() for _ in range(5)]
-p1 = Proposer(1, "A", 2)
-while not p1.decided: p1.step(acc, rng)
-p2 = Proposer(2, "B", 2)
-while not p2.decided: p2.step(acc, rng)
-print(p1.decided, p2.decided)
+```mermaid
+sequenceDiagram
+    participant P1 as Proposer 1: A
+    participant Acc as 5 acceptors
+    participant P2 as Proposer 2: B
+    P1->>Acc: prepare(1), accept(1, A)
+    Note over Acc: A is chosen
+    P2->>Acc: prepare(2)
+    Acc-->>P2: already accepted (1, A)
+    P2->>Acc: accept(2, A)
 ```
 
-```text
-(1, 'A') (2, 'A')
-```
 
 ## When to use and when not to
 

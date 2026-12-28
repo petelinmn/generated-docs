@@ -8,44 +8,44 @@ slug: 03-lsm
 part: 1
 tags: [lsm-tree, memtable, sstable, compaction, bloom-filter, tombstone, write-amplification, read-amplification, rocksdb]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: lSM trees
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Calculation and design tasks; answers are under spoilers.
 
 ## 1. Your own filter
 
-Change `Bloom` to use a fixed number of hash functions (2) and measure the false positive rate at 10 bits per key. Does it match the optimal `k`?
+A filter uses only two hash functions instead of the optimal number. Estimate the false positive rate at 10 bits per key and compare it with the optimal `k`.
 
 <details><summary>Hint</summary>
 
-Set `self.k = 2`.
+Substitute `k = 2` and `m/n = 10` into the formula.
 
 </details>
 
 <details><summary>Solution</summary>
 
-The optimal `k = 7` gives about 0.8%, while `k = 2` gives noticeably more (about 3.3% by the formula `(1 − e^(−kn/m))^k`). Verify by running.
+The optimal `k = 7` gives about 0.8%, while `k = 2` gives noticeably more (about 3.3% by the formula `(1 − e^(−kn/m))^k`).
 
 </details>
 
 ## 2. A range over an LSM
 
-Add a `range(lo, hi)` method to `LSM` that combines the memtable and all tables and returns the current pairs without tombstones.
+Describe an algorithm for a range query `[lo, hi]` that combines the memtable and all tables and returns the current pairs without tombstones.
 
 <details><summary>Hint</summary>
 
-Go through the tables from old to new, updating a dict.
+For every key only the newest version matters.
 
 </details>
 
 <details><summary>Solution</summary>
 
-`merged = {}; for t in self.tables: merged.update(zip(t.keys, t.vals)); merged.update(self.mem); return sorted((k, v) for k, v in merged.items() if lo <= k <= hi and v is not TOMBSTONE)`. A real engine uses a k-way merge of streams instead of a dict.
+All sources are sorted by key, so they are combined by a k-way merge: in each one find the first position not less than `lo`, then at every step take the smallest key among the current positions. If a key is in several sources the newest wins (the memtable, then tables from new to old) and the other positions are skipped. A tombstone in the winning version means the key is not in the answer. The merge ends when the keys exceed `hi`.
 
 </details>
 

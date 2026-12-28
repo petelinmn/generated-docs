@@ -8,14 +8,14 @@ slug: 12-partitioning-and-sharding
 part: 3
 tags: [partitioning, sharding, partition-pruning, consistent-hashing, hash-partitioning, range-partitioning, shard-key, scatter-gather, postgres-fdw, hotspot]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: partitioning and sharding
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and database tasks; answers are under spoilers.
 
 ## 1. List partitions
 
@@ -35,11 +35,11 @@ Create a table partitioned by a list of countries (`PARTITION BY LIST (country)`
 
 ## 2. Rendezvous hashing
 
-Implement rendezvous hashing and compare the share of moved keys when a node is added with the ring's result.
+How is a node chosen in rendezvous hashing, and what share of keys moves when a node is added, compared with the ring?
 
 <details><summary>Hint</summary>
 
-The node for a key is `max(nodes, key=lambda n: h(f"{key}:{n}"))`.
+The node for a key is the one with the largest value of `hash(key, node)`.
 
 </details>
 
@@ -51,7 +51,7 @@ The node for a key is `max(nodes, key=lambda n: h(f"{key}:{n}"))`.
 
 ## 3. A salt for a hotspot
 
-Modify range sharding so that new writes with growing keys spread over 4 shards and explain what happens to reads.
+Change range sharding so that new writes with growing keys spread over 4 shards and explain what happens to reads.
 
 <details><summary>Hint</summary>
 

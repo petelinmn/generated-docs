@@ -8,7 +8,7 @@ slug: 09-joins-and-optimizer
 part: 2
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Quiz: joins and the optimizer
@@ -115,7 +115,7 @@ updated: 2026-12-15
 
 </details>
 
-## 8. 🟡 Which plan turned out better than the left-deep one in the model?
+## 8. 🟡 Which plan turned out better than the left-deep one in the worked example?
 
 - A) any left-deep
 - B) without joins

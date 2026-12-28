@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, computer-architecture, cpu, instruction-set, risc-v, x86-64, arm64]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # CPU and instruction sets
@@ -32,33 +32,23 @@ A processor repeatedly fetches an instruction from memory, decodes and executes 
 
 ## Minimal example
 
-```python
-def run(program):
-    registers = {"r0": 0, "r1": 0, "r2": 0}
-    pc = steps = 0
-    while pc < len(program):
-        op, *args = program[pc]               # fetch and decode
-        pc += 1
-        steps += 1
-        if op == "li":                        # execute
-            registers[args[0]] = args[1]
-        elif op == "add":
-            registers[args[0]] = registers[args[1]] + registers[args[2]]
-        elif op == "addi":
-            registers[args[0]] = registers[args[1]] + args[2]
-        elif op == "bne" and registers[args[0]] != registers[args[1]]:
-            pc = args[2]
-    return registers, steps
+The program sums the numbers 1…10:
 
-# sum 1..10
-program = [("li", "r0", 0), ("li", "r1", 1), ("li", "r2", 11),
-           ("add", "r0", "r0", "r1"), ("addi", "r1", "r1", 1), ("bne", "r1", "r2", 3)]
-print(run(program))
+| Address | Instruction | Action |
+|---|---|---|
+| 0 | `li r0, 0` | sum = 0 |
+| 1 | `li r1, 1` | counter = 1 |
+| 2 | `li r2, 11` | limit |
+| 3 | `add r0, r0, r1` | sum += counter |
+| 4 | `addi r1, r1, 1` | counter += 1 |
+| 5 | `bne r1, r2, 3` | if counter ≠ limit, `pc = 3` |
+
+```mermaid
+flowchart LR
+    F["fetch the instruction at pc"] --> D["decode"] --> E["execute"] --> P["pc += 1 or jump"] --> F
 ```
 
-```text
-({'r0': 55, 'r1': 11, 'r2': 11}, 33)
-```
+33 instructions are executed in total (3 initial ones and 10 loop passes of 3); at the end `r0 = 55`, `r1 = 11`.
 
 ## When to use and when not
 

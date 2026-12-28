@@ -8,9 +8,9 @@ slug: 10-distributed-transactions
 part: 2
 levels: [1, 2, 3, 4]
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed transactions
@@ -19,7 +19,7 @@ updated: 2026-12-15
 
 ## In a nutshell
 
-2PC gives atomic commit but blocks when the coordinator crashes (verified: three participants stuck in prepared); 3PC diverges under a partition (commit versus abort). A saga replaces locks with compensations in reverse order, but without isolation. Outbox + an idempotent consumer: 19 duplicates on the bus, 0 lost, 200 of 200 processed.
+2PC gives atomic commit but blocks when the coordinator crashes (example: three participants stuck in prepared); 3PC diverges under a partition (commit versus abort). A saga replaces locks with compensations in reverse order, but without isolation. Outbox + an idempotent consumer: 19 duplicates on the bus, 0 lost, 200 of 200 processed.
 
 ## Key ideas
 
@@ -33,14 +33,24 @@ updated: 2026-12-15
 
 ## Minimal example
 
-```python
-parts = [Participant(f"P{i}", f) for i, f in enumerate([True, False, True])]
-print(two_pc(parts), [p.state for p in parts])
+One "no" vote aborts everyone:
+
+```mermaid
+sequenceDiagram
+    participant C as Coordinator
+    participant P0
+    participant P1
+    participant P2
+    C->>P0: prepare
+    P0-->>C: yes
+    C->>P1: prepare
+    P1-->>C: no
+    C->>P2: prepare
+    P2-->>C: yes
+    C->>P0: abort
+    C->>P2: abort
 ```
 
-```text
-abort ['aborted', 'aborted', 'aborted']
-```
 
 ## When to use and when not to
 

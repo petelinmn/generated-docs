@@ -7,9 +7,9 @@ doc: basics
 slug: 14-other-index-structures
 part: 3
 tags: [hash-index, gin, gist, brin, bitmap-index, inverted-index, full-text-search, r-tree, trigram, exclusion-constraint, bloom-filter]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Other index structures: basics
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Prerequisites:** [B-trees](../02-btree/basics.en.md) · **Time:** ~2 h
 
-A B-tree answers "equal", "greater" and "between" over an ordered key well. But there are questions it answers badly: "does the array contain this value?", "which documents contain the word?", "which points lie in a rectangle?", "which rows lie close together in the file?". Other index structures were invented for them. This module shows the idea of each, a small model in Python 3.14 and a check in PostgreSQL 17.5. Output is copied from runs.
+A B-tree answers "equal", "greater" and "between" over an ordered key well. But there are questions it answers badly: "does the array contain this value?", "which documents contain the word?", "which points lie in a rectangle?", "which rows lie close together in the file?". Other index structures were invented for them. This module shows the idea of each, a worked example and a check in PostgreSQL 17.5.
 
 ## The hash index
 
@@ -94,91 +94,54 @@ SELECT version, ntuples, ffactor, bsize, maxbucket FROM hash_metapage_info(get_r
 
 ## Bitmaps
 
-For columns with **few distinct values** (status, region) you can store a bit mask per value: bit `i` is 1 if row `i` has this value. `AND`/`OR` conditions over several columns turn into bitwise operations on the masks:
+For columns with **few distinct values** (status, region) one can keep a bit mask per value: bit `i` is 1 if row `i` has the value. `AND`/`OR` conditions over several columns become bitwise operations on the masks. Eight rows:
 
-```python
-import random
-random.seed(1)
-N = 100_000
-status = [random.choice(["new", "paid", "shipped", "returned"]) for _ in range(N)]
-region = [random.choice(["eu", "us", "asia"]) for _ in range(N)]
+| Row | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| `status` | paid | new | paid | returned | paid | new | shipped | paid |
+| `region` | eu | eu | us | eu | eu | asia | eu | us |
+| mask `status = paid` | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 1 |
+| mask `region = eu` | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| `AND` | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
-def build_bitmaps(column):
-    """One bitmap (a Python int used as a bit set) per distinct value: bit i is 1 if row i has the value."""
-    bitmaps = {}
-    for i, v in enumerate(column):
-        bitmaps[v] = bitmaps.get(v, 0) | (1 << i)
-    return bitmaps
+`status = 'paid' AND region = 'eu'` is one bitwise `AND` of two masks: rows 0 and 4 match. `status IN ('new', 'returned')` is a bitwise `OR` of the masks `new` and `returned`. The mask of a value takes about N/8 bytes: for 100,000 rows about 12,500 bytes, and the processor handles 64 rows in one operation.
 
-b_status, b_region = build_bitmaps(status), build_bitmaps(region)
+```mermaid
+flowchart LR
+    A["mask status=paid"] --> AND["AND"]
+    B["mask region=eu"] --> AND
+    AND --> R["row numbers: 0, 4"]
+    R --> H["read these table rows"]
 ```
 
-```python
-# (build_bitmaps, b_status, b_region, status, region, N from above)
-hits = b_status["paid"] & b_region["eu"]               # WHERE status = 'paid' AND region = 'eu': one AND of two bitmaps
-print("rows matched via bitmap AND:", hits.bit_count())
-print("rows matched via full scan :", sum(1 for s, r in zip(status, region) if s == "paid" and r == "eu"))
-either = b_status["new"] | b_status["returned"]        # OR is a bitwise OR
-print("status IN (new, returned)  :", either.bit_count())
-print("bitmap size of one value   :", b_status["paid"].bit_length() // 8, "bytes  (N/8 =", N // 8, ")")
-```
+Such **bitmap indexes** are used in analytical DBMSs (Oracle, and as compressed bitmaps in column systems, see [module 10](../10-columnar-storage/basics.en.md)). PostgreSQL does not store bitmap indexes, but it builds bitmaps **at execution time** (`Bitmap Index Scan` → `Bitmap Heap Scan`) to combine several indexes and to read table pages in order.
 
-```text
-rows matched via bitmap AND: 8467
-rows matched via full scan : 8467
-status IN (new, returned)  : 50222
-bitmap size of one value   : 12499 bytes  (N/8 = 12500 )
-```
-
-`status = 'paid' AND region = 'eu'` is solved by one bitwise `AND` of two masks and gives the same result (8467 rows) as a full scan. A value's mask takes about N/8 bytes. Such **bitmap indexes** are used in analytic DBMSs (Oracle, and compressed bitmaps in columnar systems, see [module 10](../10-columnar-storage/basics.en.md)). PostgreSQL has no bitmap indexes, but builds bitmaps **at run time** (`Bitmap Index Scan` → `Bitmap Heap Scan`) to combine several indexes and to read table pages in order.
 
 ## The inverted index and GIN
 
 Full-text search and arrays need an **inverted index**: for each **term** a sorted list of documents (a posting list) is stored.
 
-```python
-import re
-docs = {
-    1: "the quick brown fox jumps over the lazy dog",
-    2: "a quick brown dog outpaces a quick fox",
-    3: "the lazy cat sleeps all day",
-    4: "foxes are quick and dogs are lazy",
-}
-def tokens(text):
-    return re.findall(r"[a-z]+", text.lower())
+| Document | Text |
+|---|---|
+| 1 | the quick brown fox jumps over the lazy dog |
+| 2 | a quick brown dog outpaces a quick fox |
+| 3 | the lazy cat sleeps all day |
+| 4 | foxes are quick and dogs are lazy |
 
-index = {}                                              # term -> sorted list of document ids (a posting list)
-for doc_id, text in docs.items():
-    for term in set(tokens(text)):
-        index.setdefault(term, []).append(doc_id)
+| Term | Posting list |
+|---|---|
+| `quick` | 1, 2, 4 |
+| `lazy` | 1, 3, 4 |
+| `fox` | 1, 2 |
 
-def search_all(*terms):
-    """AND query: intersect the posting lists, starting from the shortest one."""
-    lists = sorted((index.get(t, []) for t in terms), key=len)
-    result = set(lists[0])
-    for lst in lists[1:]:
-        result &= set(lst)
-    return sorted(result)
+```mermaid
+flowchart LR
+    Q["quick: 1, 2, 4"] --> I["intersection"]
+    L["lazy: 1, 3, 4"] --> I
+    I --> R["documents 1 and 4"]
 ```
 
-```python
-# (docs, index, search_all from above)
-print("posting list of 'quick':", index["quick"])
-print("posting list of 'lazy' :", index["lazy"])
-print("quick AND lazy         :", search_all("quick", "lazy"))
-print("quick AND fox          :", search_all("quick", "fox"))
-print("number of distinct terms:", len(index))
-```
-
-```text
-posting list of 'quick': [1, 2, 4]
-posting list of 'lazy' : [1, 3, 4]
-quick AND lazy         : [1, 4]
-quick AND fox          : [1, 2]
-number of distinct terms: 18
-```
-
-The query "`quick` and `lazy`" is the intersection of two short lists: documents 1 and 4. There is no need to scan all documents. PostgreSQL implements this idea as **GIN** (Generalized Inverted Index): an index over composite values — arrays, `jsonb`, `tsvector` — where a "term" is an element of the value.
+The query "`quick` and `lazy`" is the intersection of two short lists: documents 1 and 4; it pays to start with the shortest. There is no need to walk all documents. `fox` and `foxes` are different terms here: reducing words to stems is the job of full-text search. PostgreSQL implements this idea as **GIN** (Generalized Inverted Index): an index over composite values — arrays, `jsonb`, `tsvector` — where a "term" is an element of the value.
 
 ```sql
 CREATE TABLE posts (id serial PRIMARY KEY, tags text[], body text);

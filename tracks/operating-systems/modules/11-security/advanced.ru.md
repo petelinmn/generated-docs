@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, access-control, least-privilege, sandbox, memory-protection]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Защита и безопасность ОС: продвинутая теория
@@ -22,65 +22,34 @@ updated: 2026-12-08
 
 DAC: владелец сам раздаёт права. MAC: правила задаёт система, и владелец их не обходит. Пример меток по модели Белла — Лападулы:
 
-```python
-LEVELS = {"public": 0, "internal": 1, "secret": 2}
+Уровни: `public` < `internal` < `secret`. Правила — «не читать выше» и «не писать ниже»:
 
-def read_ok(subject, obj):
-    return LEVELS[subject] >= LEVELS[obj]          # no read up
-
-def write_ok(subject, obj):
-    return LEVELS[subject] <= LEVELS[obj]          # no write down
-
-print(read_ok("secret", "public"), write_ok("secret", "public"), write_ok("public", "secret"))
-```
-
-```text
-True False True
-```
+| Субъект | Объект | Читать | Писать |
+|---|---|---|---|
+| `secret` | `public` | да | нет |
+| `public` | `secret` | нет | да |
 
 ## Привилегии
 
 Привилегированное действие выполняют в начале, затем права сбрасывают.
 
-```python
-class Process:
-    def __init__(self):
-        self.privileges = {"bind_low_port", "read_all", "change_user"}
-
-    def drop(self, *keep):
-        self.privileges &= set(keep)           # privileges can only shrink
-
-p = Process()
-socket = "bound :80" if "bind_low_port" in p.privileges else None
-p.drop()                                        # do the privileged step first, then give it all up
-print(socket, p.privileges)
+```mermaid
+flowchart LR
+    S["старт с привилегиями: порт ниже 1024, чтение всего, смена пользователя"] --> B["занять порт 80"] --> D["сбросить все привилегии"] --> W["обслуживать запросы без прав"]
 ```
 
-```text
-bound :80 set()
-```
+Набор привилегий может только уменьшаться: после сброса вернуть их нельзя, а открытый сокет остаётся рабочим.
 
 ## Песочница
 
 Процессу разрешают только нужные системные вызовы.
 
-```python
-ALLOWED = {"read", "write", "exit"}
+Разрешены `read`, `write`, `exit`:
 
-def run(syscalls):
-    for call in syscalls:
-        if call not in ALLOWED:
-            return f"killed on {call}"
-    return "exited normally"
-
-print(run(["read", "write", "exit"]))
-print(run(["read", "execve", "exit"]))
-```
-
-```text
-exited normally
-killed on execve
-```
+| Вызовы процесса | Результат |
+|---|---|
+| `read`, `write`, `exit` | обычное завершение |
+| `read`, `execve`, … | процесс убит на `execve` |
 
 ## Секреты
 

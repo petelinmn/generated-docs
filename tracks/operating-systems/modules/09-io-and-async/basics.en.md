@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, non-blocking-io, epoll, io-uring, iocp, event-loop]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # I/O and asynchrony: basics
@@ -48,16 +48,12 @@ Ordinary Python 3.12 or newer is needed; the example uses only loopback (`127.0.
 
 A server spending a thread per slow connection soon hits memory and scheduler limits.
 
-```python
-def threads_needed(requests_per_second, wait_seconds):
-    return requests_per_second * wait_seconds        # Little's law: concurrency = rate x time
+By Little's law the number of requests in service at once is the arrival rate per second multiplied by the waiting time:
 
-print(threads_needed(1000, 0.05), threads_needed(1000, 2.0))
-```
-
-```text
-50.0 2000.0
-```
+| Requests per second | Waiting per request | Threads needed (one per request) |
+|---|---|---|
+| 1000 | 50 ms | 50 |
+| 1000 | 2 s | 2000 |
 
 ## Non-blocking mode
 

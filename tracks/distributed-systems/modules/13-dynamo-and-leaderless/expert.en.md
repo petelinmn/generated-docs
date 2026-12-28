@@ -7,9 +7,9 @@ doc: expert
 slug: 13-dynamo-and-leaderless
 part: 3
 tags: [leaderless, dynamo, quorum, sloppy-quorum, hinted-handoff, read-repair, anti-entropy, merkle-tree, tombstone]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Leaderless systems: expert theory
@@ -30,7 +30,7 @@ updated: 2026-12-16
 
 **Lightweight transactions.** Where a condition must be checked (compare-and-set), such systems run consensus per key (Paxos in Cassandra). ⚠️ From literature.
 
-> ⚠️ Verify: Cassandra behaviour, speculative retry and lightweight transactions are described from documentation and literature; the models of sloppy quorum, handoff, read repair, Merkle trees and tombstones were verified by running.
+> ⚠️ Verify: Cassandra behaviour, speculative retry and lightweight transactions are described from documentation and literature; sloppy quorum, handoff, read repair, Merkle trees and tombstones are explained on a simplified model.
 
 ## Reference
 
@@ -50,7 +50,7 @@ The write was accepted and the read from `B` and `C` returned nothing.
 
 ### Gotcha 2. A failed write is not rolled back
 
-With fewer than `W` acknowledgements the client gets an error, but some replicas already hold the value. In the model the strict write `v1` returned `False` while node `A` stored it.
+With fewer than `W` acknowledgements the client gets an error, but some replicas already hold the value. In the scenario of the basics the strict write of `v1` failed, yet node `A` stores it.
 
 ### Gotcha 3. Deletion without a tombstone does not work
 
@@ -127,7 +127,7 @@ The former fixes on reads, the latter in the background, including what is never
 
 <details><summary>Answer</summary>
 
-Hashes are compared; the descent goes only into differing branches (verified: 21 comparisons for 1024 keys).
+Hashes are compared; the descent goes only into differing branches (21 comparisons for 1024 keys).
 
 </details>
 

@@ -8,7 +8,7 @@ slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Quiz: consistency models
@@ -68,7 +68,7 @@ updated: 2026-12-15
 
 <details><summary>Answer</summary>
 
-**C.** 779 of 1000. See [basics](basics.en.md).
+**C.** Without a merge rule the delivery order decides the result on each replica. See [basics](basics.en.md).
 → [Basics](basics.en.md)
 
 </details>

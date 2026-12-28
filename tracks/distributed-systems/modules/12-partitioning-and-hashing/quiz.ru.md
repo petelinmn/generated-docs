@@ -8,7 +8,7 @@ slug: 12-partitioning-and-hashing
 part: 3
 tags: [partitioning, sharding, consistent-hashing, rendezvous-hashing, virtual-nodes, rebalancing, hot-key, range-partitioning]
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Квиз: секционирование и хеширование
@@ -40,7 +40,7 @@ updated: 2026-12-16
 
 <details><summary>Ответ</summary>
 
-**C.** Модель дала 80.3%. Около 20% — это кольцо и rendezvous.
+**C.** Остатки от деления на 4 и на 5 совпадают лишь у пятой части ключей, поэтому переезжает около 80%. Около 20% — это кольцо и rendezvous.
 → [Базовая](basics.ru.md)
 
 </details>
@@ -54,7 +54,7 @@ updated: 2026-12-16
 
 <details><summary>Ответ</summary>
 
-**D.** Проверено: 0 переездов мимо нового узла.
+**D.** Новый узел забирает только участки перед своими точками; между старыми узлами ничего не перекладывается.
 → [Базовая](basics.ru.md)
 
 </details>
@@ -110,7 +110,7 @@ updated: 2026-12-16
 
 <details><summary>Ответ</summary>
 
-**D.** Проверено: 1000 записей в одну секцию. Сканы как раз эффективны.
+**D.** Свежие ключи больше всех прежних и попадают в последний диапазон. Сканы как раз эффективны.
 → [Продвинутая](advanced.ru.md)
 
 </details>

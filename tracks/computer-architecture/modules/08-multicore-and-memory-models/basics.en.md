@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, multicore, cache-coherence, memory-model, atomics]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Multicore and memory models: basics
@@ -42,7 +42,7 @@ flowchart TB
 
 ## Preparation
 
-Python 3.12 or newer is needed; the example runs with `python app.py` and needs no libraries. This is a simplified protocol model, not a description of a particular processor. The thread examples of this module run in ordinary Python on any OS.
+The examples with threads need Python 3.12 or newer on any OS.
 
 ## Why it matters
 
@@ -52,30 +52,16 @@ Performance now grows mainly with core count, so programs have to share data bet
 
 Incrementing a counter is a read, an add and a write. Enumerate all interleavings of two threads: in four of six an update is lost.
 
-```python
-from itertools import combinations
+Thread A and thread B take two steps each: read the counter (initially 0), then write what was read plus one.
 
-def run(order):
-    shared, local = 0, {}
-    steps = {"A": 0, "B": 0}
-    for thread in order:
-        if steps[thread] == 0:
-            local[thread] = shared           # load
-        else:
-            shared = local[thread] + 1       # add and store
-        steps[thread] += 1
-    return shared
-
-results = {}
-for positions in combinations(range(4), 2):           # which of the 4 steps belong to A
-    order = "".join("A" if i in positions else "B" for i in range(4))
-    results[order] = run(order)
-print(results)
-```
-
-```text
-{'AABB': 2, 'ABAB': 1, 'ABBA': 1, 'BAAB': 1, 'BABA': 1, 'BBAA': 2}
-```
+| Order of steps | Final value |
+|---|---|
+| `AABB` | 2 |
+| `ABAB` | 1 |
+| `ABBA` | 1 |
+| `BAAB` | 1 |
+| `BABA` | 1 |
+| `BBAA` | 2 |
 
 ## A lock
 
@@ -136,63 +122,17 @@ print(out)
 
 ## A scenario: cache coherence of two cores
 
-A model of two cores with their own caches and a shared bus uses a write-invalidate protocol (a simplified MESI without the E state): a cache line is `M` (modified, the only copy), `S` (shared) or `I` (invalid). Two cores alternately increment each its own counter 1000 times. In the first experiment the counters lie in one 64-byte line, in the second in different lines.
+Two cores with their own caches and a shared bus use a write-invalidate protocol (a simplified MESI without the E state): a cache line is `M` (modified, the only copy), `S` (shared) or `I` (invalid). Two cores alternately increment each its own counter 1000 times. In the first experiment the counters lie in one 64-byte line, in the second in different lines.
 
-`app.py`:
+| Placement of the counters | Invalidations |
+|---|---|
+| 8 bytes apart, one line | 1999 |
+| 64 bytes apart, different lines | 0 |
 
-```python
-LINE = 64
-
-class Core:
-    def __init__(self, name):
-        self.name, self.lines = name, {}      # line number -> "M" | "S" | "I"
-
-class Bus:
-    """Write-invalidate coherence (simplified MESI without the E state)."""
-    def __init__(self, n):
-        self.cores = [Core(i) for i in range(n)]
-        self.invalidations = self.transfers = 0
-
-    def read(self, core, address):
-        line = address // LINE
-        if self.cores[core].lines.get(line, "I") != "I":
-            return                                      # hit
-        for other in self.cores:
-            if other is not self.cores[core] and other.lines.get(line) == "M":
-                other.lines[line] = "S"                 # owner writes back, shares
-                self.transfers += 1
-        self.cores[core].lines[line] = "S"
-
-    def write(self, core, address):
-        line = address // LINE
-        if self.cores[core].lines.get(line) == "M":
-            return                                      # already exclusive owner
-        for other in self.cores:
-            if other is not self.cores[core] and other.lines.get(line, "I") != "I":
-                other.lines[line] = "I"                 # invalidate copies
-                self.invalidations += 1
-        self.cores[core].lines[line] = "M"
-
-def ping_pong(addr_a, addr_b, rounds=1000):
-    bus = Bus(2)
-    for _ in range(rounds):
-        bus.write(0, addr_a)        # core 0 updates its counter
-        bus.write(1, addr_b)        # core 1 updates its counter
-    return bus.invalidations
-
-print("counters 8 bytes apart (same line): ", ping_pong(0, 8))
-print("counters 64 bytes apart (own lines):", ping_pong(0, 64))
-
-bus = Bus(2)
-bus.write(0, 0); bus.read(1, 0)
-print("after write on core 0 and read on core 1:", [c.lines for c in bus.cores], "transfers:", bus.transfers)
-```
-
-```text
-counters 8 bytes apart (same line):  1999
-counters 64 bytes apart (own lines): 0
-after write on core 0 and read on core 1: [{0: 'S'}, {0: 'S'}] transfers: 1
-```
+| Step for one line | Core 0 | Core 1 |
+|---|---|---|
+| core 0 writes | Modified | Invalid |
+| core 1 reads: the owner writes the line back and hands it over | Shared | Shared |
 
 ### Walkthrough
 
@@ -215,7 +155,7 @@ Comparison with analogues: OS-level synchronisation mechanisms — locks, semaph
 ## Try it yourself
 
 1. Put the counters 56 bytes apart (addresses 0 and 56). How many invalidations result?
-2. Add a third core to `ping_pong` with the same counter in the same line. How does the number of invalidations per round change?
+2. Add a third core with the same counter in the same line. How does the number of invalidations per round change?
 3. Remove `with lock:` from the lock example and run it several times. Why can the result still be correct?
 
 <details>

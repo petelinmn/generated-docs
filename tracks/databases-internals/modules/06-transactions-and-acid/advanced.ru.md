@@ -7,9 +7,9 @@ doc: advanced
 slug: 06-transactions-and-acid
 part: 2
 tags: [transactions, acid, atomicity, isolation, serializability, snapshot-isolation, write-skew, savepoint, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Транзакции и ACID: продвинутая теория
@@ -24,51 +24,25 @@ updated: 2026-12-15
 
 Две операции **конфликтуют**, если они из разных транзакций, работают с одним элементом и хотя бы одна из них — запись. Строим **граф предшествования**: ребро `Ti → Tj`, если операция `Ti` конфликтует с более поздней операцией `Tj`. Расписание сериализуемо по конфликтам тогда и только тогда, когда в графе **нет цикла**; порядок транзакций даёт топологическая сортировка.
 
-```python
-def precedence_graph(schedule):
-    """schedule: list of (tx, op, item). Edge Ti -> Tj if an op of Ti conflicts with a LATER op of Tj."""
-    edges = set()
-    for i, (t1, op1, x1) in enumerate(schedule):
-        for t2, op2, x2 in schedule[i + 1:]:
-            if t1 != t2 and x1 == x2 and "w" in (op1, op2):     # same item, at least one write
-                edges.add((t1, t2))
-    return edges
+Пять расписаний; запись `r1(x)` значит «T1 читает x», `w2(y)` — «T2 пишет y»:
 
-def serial_order(txs, edges):
-    """Topological sort: returns an equivalent serial order, or None if the graph has a cycle."""
-    order, left = [], set(txs)
-    while left:
-        free = [t for t in sorted(left) if not any(b == t and a in left for a, b in edges)]
-        if not free:
-            return None
-        order.append(free[0]); left.discard(free[0])
-    return order
+| Расписание | Операции | Рёбра | Вердикт |
+|---|---|---|---|
+| последовательное | `r1(x) w1(x) r2(x) w2(x)` | T1→T2 | сериализуемо: T1, T2 |
+| безопасное чередование | `r1(x) r2(y) w1(x) w2(y)` | нет | сериализуемо |
+| потерянное обновление | `r1(x) r2(x) w1(x) w2(x)` | T1→T2, T2→T1 | цикл |
+| перекос записи | `r1(x) r1(y) r2(x) r2(y) w1(x) w2(y)` | T1→T2, T2→T1 | цикл |
+| грязное чтение | `w1(x) r2(x) w2(y) r1(y)` | T1→T2, T2→T1 | цикл |
 
-def check(name, schedule):
-    txs = sorted({t for t, _, _ in schedule})
-    edges = precedence_graph(schedule)
-    order = serial_order(txs, edges)
-    print(f"{name}: edges={sorted(edges)} -> " + (f"serializable as {order}" if order else "NOT serializable (cycle)"))
-
-```
-
-Проверим пять расписаний:
-
-```python
-# (functions from above)
-check("serial        ", [("T1","r","x"),("T1","w","x"),("T2","r","x"),("T2","w","x")])
-check("interleaved ok", [("T1","r","x"),("T2","r","y"),("T1","w","x"),("T2","w","y")])
-check("lost update   ", [("T1","r","x"),("T2","r","x"),("T1","w","x"),("T2","w","x")])
-check("write skew    ", [("T1","r","x"),("T1","r","y"),("T2","r","x"),("T2","r","y"),("T1","w","x"),("T2","w","y")])
-check("dirty read    ", [("T1","w","x"),("T2","r","x"),("T2","w","y"),("T1","r","y")])
-```
-
-```text
-serial        : edges=[('T1', 'T2')] -> serializable as ['T1', 'T2']
-interleaved ok: edges=[] -> serializable as ['T1', 'T2']
-lost update   : edges=[('T1', 'T2'), ('T2', 'T1')] -> NOT serializable (cycle)
-write skew    : edges=[('T1', 'T2'), ('T2', 'T1')] -> NOT serializable (cycle)
-dirty read    : edges=[('T1', 'T2'), ('T2', 'T1')] -> NOT serializable (cycle)
+```mermaid
+flowchart LR
+    subgraph ok["сериализуемо"]
+        A1((T1)) -->|x| A2((T2))
+    end
+    subgraph bad["цикл"]
+        B1((T1)) -->|x| B2((T2))
+        B2 -->|x| B1
+    end
 ```
 
 - «Последовательное» и «безопасное чередование» (транзакции трогают разные элементы) сериализуемы.
@@ -76,32 +50,14 @@ dirty read    : edges=[('T1', 'T2'), ('T2', 'T1')] -> NOT serializable (cycle)
 - **Перекос записи** (write skew): обе читают `x` и `y`, затем каждая пишет своё — цикл.
 - «Грязное чтение» (`w1(x) r2(x) …`): цикл, потому что `T2` увидел то, что `T1` ещё не завершил.
 
-Какая доля всех чередований корректна? Для двух транзакций по три операции:
+Какая доля всех чередований корректна? Для двух транзакций по три операции — `r1(x) w1(x) w1(y)` и `r2(x) w2(x) r2(y)`:
 
-```python
-import itertools
-# how many interleavings of two 3-operation transactions exist, and how many are conflict-serializable
-def schedules(a, b):
-    n = len(a) + len(b)
-    for pos in itertools.combinations(range(n), len(a)):
-        sa, sb, out = iter(a), iter(b), []
-        for i in range(n):
-            out.append(next(sa) if i in pos else next(sb))
-        yield out
-T1 = [("T1","r","x"),("T1","w","x"),("T1","w","y")]
-T2 = [("T2","r","x"),("T2","w","x"),("T2","r","y")]
-def cycle(s):
-    e = {(a, b) for i, (a, o1, x1) in enumerate(s) for b, o2, x2 in s[i+1:] if a != b and x1 == x2 and "w" in (o1, o2)}
-    return ("T1", "T2") in e and ("T2", "T1") in e
-all_s = list(schedules(T1, T2))
-print("interleavings:", len(all_s), " serializable:", sum(not cycle(s) for s in all_s))
-```
-
-```text
-interleavings: 20  serializable: 6
-```
+| Всего чередований | Сериализуемы по конфликтам |
+|---|---|
+| C(6,3) = 20 | 6 |
 
 Из 20 возможных чередований сериализуемы по конфликтам только 6. Остальные база обязана предотвратить блокировками, версиями строк или отменой одной из транзакций.
+
 
 ## Аномалии
 
@@ -174,22 +130,21 @@ S2> SELECT id FROM acc ORDER BY id;
 
 ## Как повторять отменённые транзакции
 
-Отказ сериализации — штатная ситуация, а не ошибка: приложение должно перехватить код `40001` (и `40P01` — взаимоблокировка) и **повторить всю транзакцию** с начала, потому что при повторе она может увидеть другое состояние:
+Отказ сериализации — штатная ситуация, а не ошибка: приложение должно перехватить код `40001` (и `40P01` — взаимоблокировка) и **повторить всю транзакцию** с начала, потому что при повторе она может увидеть другое состояние.
 
-```python
-def run_in_tx(conn, work, retries=5):
-    for attempt in range(retries):
-        try:
-            with conn.transaction():
-                return work(conn)          # the whole unit of work is retried
-        except SerializationFailure:       # SQLSTATE 40001
-            continue
-    raise RuntimeError("too many retries")
+```mermaid
+flowchart TD
+    B["BEGIN"] --> W["вся работа транзакции, включая чтения"]
+    W --> C{"COMMIT"}
+    C -->|успех| D["готово"]
+    C -->|40001 или 40P01| R{"остались попытки?"}
+    R -->|да| P["пауза со случайным разбросом"]
+    P --> B
+    R -->|нет| F["вернуть ошибку"]
 ```
 
 Повтор безопасен только если вся работа внутри транзакции повторяема: без внешних побочных эффектов (письма, платежи) внутри неё.
 
-> ⚠️ Проверить: фрагмент иллюстрирует схему повтора и не запускался (нужен драйвер с исключением `SerializationFailure`, например `psycopg`, который не установлен).
 
 ## Связанные материалы
 

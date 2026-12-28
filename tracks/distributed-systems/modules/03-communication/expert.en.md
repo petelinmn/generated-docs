@@ -7,9 +7,9 @@ doc: expert
 slug: 03-communication
 part: 1
 tags: [rpc, timeout, retry, exponential-backoff, jitter, circuit-breaker, load-shedding, retry-storm, delivery-semantics, idempotency, deadline]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Communication: expert
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**A metastable failure.** A system has a stable "good" state and a stable "bad" one: a short trigger (a burst) moves it into the bad one, where feedback (retries, queues of stale work) sustains the overload after the trigger is gone. Verified on the model: after a burst of 800 requests immediate retries gave 1400 successes of 16,800 and the queue did not drain. ⚠️ From literature (Bronson et al., 2021).
+**A metastable failure.** A system has a stable "good" state and a stable "bad" one: a short trigger (a burst) moves it into the bad one, where feedback (retries, queues of stale work) sustains the overload after the trigger is gone. In the model, after a burst of 800 requests immediate retries gave 1400 successes of 16,800 and the queue did not drain. ⚠️ From literature (Bronson et al., 2021).
 
 **A retry budget.** Limit the share of retries to the total number of requests (for example ≤ 10%) with a token bucket: in a mass failure the budget runs out fast and retries stop. Retry at **one** level of the stack, not at each (otherwise exponential: 3 retries at 3 levels — 27 attempts). ⚠️ From literature.
 
@@ -28,15 +28,15 @@ updated: 2026-12-15
 
 **Hedging.** Send a duplicate request to another replica if no answer arrived by p95; it reduces the tail at the cost of ~5% extra load; applicable only to idempotent calls. ⚠️ From literature.
 
-**An idempotency key.** The client generates a unique key per logical operation (not per attempt); the server stores the result by key for at least as long as the client may retry; a request with the same key and a different body is an error. Verified: deduplication by key gave 1000 withdrawals of 1000 ([module 01](../01-fundamentals/expert.en.md)).
+**An idempotency key.** The client generates a unique key per logical operation (not per attempt); the server stores the result by key for at least as long as the client may retry; a request with the same key and a different body is an error. Calculation: deduplication by key gives 1000 withdrawals of 1000 ([module 01](../01-fundamentals/expert.en.md)).
 
-**The breaker.** Parameters: an error threshold, a window, the time to the probe call, the number of probes. States `closed → open → half-open` (verified). A breaker protects both the client (threads) and the service (load); there must be one **per** dependency.
+**The breaker.** Parameters: an error threshold, a window, the time to the probe call, the number of probes. States `closed → open → half-open`. A breaker protects both the client (threads) and the service (load); there must be one **per** dependency.
 
 **Backpressure.** A slow consumer tells the producer to slow down (bounded queues, windows) instead of accumulating an unbounded buffer. ⚠️ From literature.
 
 **Transport.** HTTP/gRPC distinguish error codes that are safe to retry (for example "unavailable") from unsafe ones ("already exists"); concrete codes and retry policies depend on the library. ⚠️ From documentation, not run.
 
-> ⚠️ Verify: metastability, retry budgets, LIFO, hedging, backpressure and gRPC retry policies are described from literature and documentation; the queue model (a retry storm and shedding of stale requests), backoff with jitter and the breaker were verified by running.
+> ⚠️ Verify: metastability, retry budgets, LIFO, hedging, backpressure and gRPC retry policies are described from literature and documentation; the retry storm, backoff with jitter and the breaker are traced on a model in the advanced part.
 
 ## Reference
 
@@ -67,19 +67,19 @@ updated: 2026-12-15
 
 ### Gotcha 1. Retries kill an overloaded service
 
-Immediate retries: 1400 successes of 16,800 (verified).
+Immediate retries: 1400 successes of 16,800.
 
 ### Gotcha 2. Backoff alone is not enough
 
-With backoff+jitter also 1400: the server spent slots on stale requests (verified).
+With backoff+jitter also 1400: the server spent slots on stale requests.
 
 ### Gotcha 3. The server does not know the client gave up
 
-18,400 units of work wasted without shedding (verified).
+18,400 units of work wasted without shedding.
 
 ### Gotcha 4. Without jitter clients synchronize
 
-1 distinct retry time for 1000 clients against 101 with jitter (verified).
+1 distinct retry time for 1000 clients against 101 with jitter.
 
 ### Gotcha 5. Retries at each level multiply
 
@@ -87,7 +87,7 @@ With backoff+jitter also 1400: the server spent slots on stale requests (verifie
 
 ### Gotcha 6. A breaker needs a probe call
 
-Probe call 6 failed and returned the open state (verified).
+Probe call 6 failed and returned the open state.
 
 ## Code review checklist
 
@@ -116,7 +116,7 @@ At-least-once plus idempotent processing (deduplication by key).
 
 </details>
 
-**3. (Trick) (Trick) Does a retry always raise reliability?**
+**3. (Trick) Does a retry always raise reliability?**
 
 <details><summary>Answer</summary>
 
@@ -140,7 +140,7 @@ It spreads clients' retries so they do not return at once (101 distinct moments 
 
 </details>
 
-**6. (Trick) (Trick) Why did backoff without shedding not help?**
+**6. (Trick) Why did backoff without shedding not help?**
 
 <details><summary>Answer</summary>
 
@@ -164,7 +164,7 @@ The absolute time until which the answer is needed; passed along the chain so as
 
 </details>
 
-**9. (Trick) (Trick) How many attempts with 3 retries at each of 3 levels?**
+**9. (Trick) How many attempts with 3 retries at each of 3 levels?**
 
 <details><summary>Answer</summary>
 
@@ -216,4 +216,3 @@ without shedding retries → a metastable failure; breaker: closed → open → 
 - Birrell, Nelson. Implementing Remote Procedure Calls, ACM TOCS 1984
 - Bronson et al. Metastable Failures in Distributed Systems, HotOS 2021
 - gRPC documentation: Deadlines
-- Python: random

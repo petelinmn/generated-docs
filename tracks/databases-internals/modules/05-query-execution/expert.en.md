@@ -7,9 +7,9 @@ doc: expert
 slug: 05-query-execution
 part: 1
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Query execution: expert
@@ -47,7 +47,7 @@ updated: 2026-12-15
 | Hash aggregate | yes | `HashAggregate` |
 | Nested loop | no | `Nested Loop` (+ `Materialize` for repeats) |
 
-| Formula | Default (verified) |
+| Formula | Default |
 |---|---|
 | Full scan | `pages × 1.0 + rows × 0.01` |
 | + a per-row condition | `+ rows × 0.0025` |
@@ -58,7 +58,7 @@ updated: 2026-12-15
 
 ### Gotcha 1. `ORDER BY ... LIMIT` reads everything
 
-Without an index `Seq Scan` returned 100,000 rows for five (verified); with an index — five.
+Without an index `Seq Scan` returned 100,000 rows for five; with an index — five.
 
 ### Gotcha 2. Cost is not time
 
@@ -66,7 +66,7 @@ Without an index `Seq Scan` returned 100,000 rows for five (verified); with an i
 
 ### Gotcha 3. A view has no plan
 
-`EXPLAIN` of a query on a view shows the table underneath (verified).
+`EXPLAIN` of a query on a view shows the table underneath.
 
 ### Gotcha 4. A blocking operator eats memory
 
@@ -107,11 +107,11 @@ An iterator pull model: an operator has `open`/`next`/`close`, rows are requeste
 
 </details>
 
-**3. (Trick) (Trick) How many rows will `SELECT * FROM t WHERE ... LIMIT 5` read?**
+**3. (Trick) How many rows will `SELECT * FROM t WHERE ... LIMIT 5` read?**
 
 <details><summary>Answer</summary>
 
-Exactly as many as needed for five matches: laziness stops the scan (9 of a million on the model, 13 in PostgreSQL).
+Exactly as many as needed for five matches: laziness stops the scan (9 of a million in the worked example, 13 in PostgreSQL).
 
 </details>
 
@@ -139,7 +139,7 @@ Exactly as many as needed for five matches: laziness stops the scan (9 of a mill
 
 </details>
 
-**7. (Trick) (Trick) Does a view have its own plan?**
+**7. (Trick) Does a view have its own plan?**
 
 <details><summary>Answer</summary>
 
@@ -151,7 +151,7 @@ No: at the rewrite stage it is substituted into the query and the plan is built 
 
 <details><summary>Answer</summary>
 
-An operator processes a batch of rows per call: less overhead (5.2× on the model) and better CPU cache use.
+An operator processes a batch of rows per call: less overhead (about 5× in the worked example) and better CPU cache use.
 
 </details>
 
@@ -163,7 +163,7 @@ Remembers the inner side's rows so as not to recompute them for every outer row 
 
 </details>
 
-**10. (Trick) (Trick) Why can't cost 1636 be taken as seconds?**
+**10. (Trick) Why can't cost 1636 be taken as seconds?**
 
 <details><summary>Answer</summary>
 

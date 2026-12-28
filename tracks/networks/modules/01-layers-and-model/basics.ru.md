@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, networking, osi, tcp-ip, encapsulation, latency, bandwidth]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Уровни и модели: базовая теория
@@ -110,20 +110,11 @@ b'ping' 127.0.0.1 True
 
 Грубая оценка: `время = число_обменов × RTT + размер × 8 / пропускная_способность`.
 
-```python
-def transfer_time(size_bytes, bandwidth_bps, rtt_s, round_trips=1):
-    return round_trips * rtt_s + size_bytes * 8 / bandwidth_bps
-
-print(f"{transfer_time(1_000_000, 100e6, 0.05):.3f}")   # 1 MB, 100 Mbit/s, RTT 50 ms
-print(f"{transfer_time(1_000, 100e6, 0.05):.4f}")       # 1 KB
-print(f"{transfer_time(1_000_000, 1000e6, 0.05):.3f}")  # 1 MB, 1 Gbit/s
-```
-
-```text
-0.130
-0.0501
-0.058
-```
+| Запрос (RTT 50 мс, один обмен) | Задержка | Передача | Итого |
+|---|---|---|---|
+| 1 МБ, 100 Мбит/с | 0,050 с | 0,080 с | 0,130 с |
+| 1 КБ, 100 Мбит/с | 0,050 с | 0,00008 с | 0,0501 с |
+| 1 МБ, 1 Гбит/с | 0,050 с | 0,008 с | 0,058 с |
 
 Для 1 КБ почти всё время — задержка (0,05 из 0,0501 с), поэтому более быстрый канал ему не поможет. Для 1 МБ рост пропускной способности в 10 раз сократил время с 0,130 до 0,058 с, но не в 10 раз: RTT остался.
 
@@ -133,68 +124,44 @@ print(f"{transfer_time(1_000_000, 1000e6, 0.05):.3f}")  # 1 MB, 1 Gbit/s
 - ❌ Лечить медленный ответ ростом пропускной способности, когда виновата задержка → ✅ сначала понять, что именно ограничивает.
 - ❌ Считать, что порядок байтов в заголовках такой же, как в процессоре → ✅ в сети используется big-endian (`!` в `struct`).
 
-## Подготовка к сценарию
+## Исходные данные сценария
 
-Нужен Python 3.12 или новее; библиотеки не требуются. Запуск: `python app.py`. Размеры заголовков взяты для Ethernet, IPv4 без опций и TCP без опций.
+Размеры заголовков взяты для Ethernet, IPv4 без опций и TCP без опций.
 
 ## Сценарий: почему страница открывается медленно
 
 Пользователь жалуется на медленную загрузку. Модель считает время получения объекта как сумму шагов: поиск адреса (DNS), установка TCP-соединения, согласование TLS, запрос с ответом и передача данных с учётом заголовков кадров. Сравниваются четыре сети (RTT 100 и 20 мс, 20 и 200 Мбит/с) для страницы 500 КБ и ответа API в 2 КБ. Модель упрощена: она не учитывает медленный старт TCP ([модуль 10](../10-congestion-control/basics.ru.md)) и потери.
 
-`app.py`:
+Модель расчёта: на каждый кадр приходится 54 байта заголовков (Ethernet 14, IPv4 20, TCP 20), в кадре до 1460 байт данных. Время загрузки одного объекта складывается из обменов RTT на DNS, TCP и TLS (для TLS 1.3 — один), самого запроса и передачи байтов. Повторно используемое соединение пропускает первые три.
 
-```python
-HEADERS = {"Ethernet": 14, "IPv4": 20, "TCP": 20}      # bytes per frame
-OVERHEAD = sum(HEADERS.values())
-MSS = 1460                                              # payload per frame on Ethernet
-
-def frames_needed(size):
-    return -(-size // MSS)
-
-def wire_bytes(size):
-    return size + frames_needed(size) * OVERHEAD
-
-def load_time(size, bandwidth_bps, rtt_s, tls_rtts=1, connection_open=False):
-    """Seconds to fetch one object: DNS + TCP + TLS handshakes, request, body."""
-    setup = 0 if connection_open else rtt_s * (1 + 1 + tls_rtts)
-    return setup + rtt_s + wire_bytes(size) * 8 / bandwidth_bps
-
-print("frames for 1 MB:", frames_needed(1_000_000), "| wire bytes:", wire_bytes(1_000_000))
-print("payload share, 10-byte message:", f"{10 / (10 + OVERHEAD):.0%}",
-      "| 1460-byte:", f"{MSS / (MSS + OVERHEAD):.1%}")
-
-PAGE = 500_000          # a 500 KB page
-cases = {
-    "100 ms RTT, 20 Mbit/s": (20e6, 0.100),
-    "100 ms RTT, 200 Mbit/s": (200e6, 0.100),
-    "20 ms RTT, 20 Mbit/s": (20e6, 0.020),
-    "20 ms RTT, 200 Mbit/s": (200e6, 0.020),
-}
-for name, (bw, rtt) in cases.items():
-    print(f"{name:24} -> {load_time(PAGE, bw, rtt):.3f} s")
-
-SMALL = 2_000           # a 2 KB API response
-for name, (bw, rtt) in cases.items():
-    print(f"{name:24} small -> {load_time(SMALL, bw, rtt):.3f} s")
-
-print("reused connection, 100 ms:", f"{load_time(SMALL, 20e6, 0.100, connection_open=True):.3f} s")
-print("TLS 1.2 (2 round trips), 100 ms:", f"{load_time(SMALL, 20e6, 0.100, tls_rtts=2):.3f} s")
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant D as DNS
+    participant S as Сервер
+    C->>D: имя (1 RTT)
+    C->>S: TCP-рукопожатие (1 RTT)
+    C->>S: TLS 1.3 (1 RTT)
+    C->>S: запрос (1 RTT)
+    S-->>C: тело: байты на проводе × 8 / пропускная способность
 ```
 
 ```text
 frames for 1 MB: 685 | wire bytes: 1036990
 payload share, 10-byte message: 16% | 1460-byte: 96.4%
-100 ms RTT, 20 Mbit/s    -> 0.607 s
-100 ms RTT, 200 Mbit/s   -> 0.421 s
-20 ms RTT, 20 Mbit/s     -> 0.287 s
-20 ms RTT, 200 Mbit/s    -> 0.101 s
-100 ms RTT, 20 Mbit/s    small -> 0.401 s
-100 ms RTT, 200 Mbit/s   small -> 0.400 s
-20 ms RTT, 20 Mbit/s     small -> 0.081 s
-20 ms RTT, 200 Mbit/s    small -> 0.080 s
-reused connection, 100 ms: 0.101 s
-TLS 1.2 (2 round trips), 100 ms: 0.501 s
 ```
+
+| Условия | Страница 500 КБ | Ответ API 2 КБ |
+|---|---|---|
+| RTT 100 мс, 20 Мбит/с | 0,607 с | 0,401 с |
+| RTT 100 мс, 200 Мбит/с | 0,421 с | 0,400 с |
+| RTT 20 мс, 20 Мбит/с | 0,287 с | 0,081 с |
+| RTT 20 мс, 200 Мбит/с | 0,101 с | 0,080 с |
+
+| Ответ 2 КБ при RTT 100 мс, 20 Мбит/с | Время |
+|---|---|
+| соединение уже открыто | 0,101 с |
+| TLS 1.2 (два обмена) | 0,501 с |
 
 ### Разбор
 
@@ -218,9 +185,9 @@ TLS 1.2 (2 round trips), 100 ms: 0.501 s
 
 ## Попробуйте сами
 
-1. Включите TLS 1.2 (`tls_rtts=2`) для ответа API при RTT 100 мс и 200 Мбит/с. Сколько займёт загрузка?
+1. Замените TLS 1.3 на TLS 1.2 для ответа API при RTT 100 мс и 200 Мбит/с. Сколько займёт загрузка?
 2. Загрузите 5 МБ при RTT 20 мс. Сколько займёт загрузка при канале 200 Мбит/с и 2 Гбит/с?
-3. Для страницы 500 КБ при RTT 100 мс и 20 Мбит/с включите `connection_open=True`. Сколько времени сэкономлено?
+3. Для страницы 500 КБ при RTT 100 мс и 20 Мбит/с используйте уже открытое соединение. Сколько времени сэкономлено?
 
 <details>
 <summary>Ответы</summary>

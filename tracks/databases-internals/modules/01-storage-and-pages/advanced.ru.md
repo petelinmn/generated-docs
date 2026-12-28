@@ -7,9 +7,9 @@ doc: advanced
 slug: 01-storage-and-pages
 part: 1
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Хранение и страницы: продвинутая теория
@@ -129,63 +129,26 @@ SELECT pg_relation_size('docs_c') AS heap_bytes, pg_relation_size(reltoastrelid)
 
 ## Вытеснение в PostgreSQL: clock-sweep
 
-Чистый LRU требует перестановки списка при каждом обращении — это дорого при тысячах одновременных запросов. PostgreSQL использует приближение — **clock-sweep**: у каждого кадра счётчик обращений (до 5), «стрелка» ходит по кругу, уменьшает счётчики и вытесняет первый кадр с нулём. Модель:
+Чистый LRU требует перестановки списка при каждом обращении — это дорого при тысячах одновременных запросов. PostgreSQL использует приближение — **clock-sweep**: у каждого кадра счётчик обращений (до 5), «стрелка» ходит по кругу, уменьшает счётчики и вытесняет первый кадр с нулём.
 
-```python
-class ClockPool:
-    """Clock-sweep: a usage counter per frame; the hand decrements it until it finds 0."""
-    def __init__(self, frames, max_usage=5):
-        self.frames = frames
-        self.max_usage = max_usage
-        self.page = [None] * frames
-        self.usage = [0] * frames
-        self.where = {}
-        self.hand = 0
-        self.hits = self.misses = 0
-
-    def get(self, page_id):
-        i = self.where.get(page_id)
-        if i is not None:
-            self.usage[i] = min(self.usage[i] + 1, self.max_usage)
-            self.hits += 1
-            return
-        self.misses += 1
-        while self.page[self.hand] is not None and self.usage[self.hand] > 0:
-            self.usage[self.hand] -= 1                  # give the frame another chance
-            self.hand = (self.hand + 1) % self.frames
-        victim = self.hand
-        if self.page[victim] is not None:
-            del self.where[self.page[victim]]
-        self.page[victim], self.usage[victim], self.where[page_id] = page_id, 1, victim
-        self.hand = (self.hand + 1) % self.frames
-
-    def ratio(self):
-        return self.hits / (self.hits + self.misses)
+```mermaid
+flowchart TD
+    M["промах: нужен кадр"] --> H["кадр под стрелкой"]
+    H --> Z{"счётчик = 0?"}
+    Z -->|нет| D["уменьшить счётчик, сдвинуть стрелку"]
+    D --> H
+    Z -->|да| V["вытеснить, загрузить страницу со счётчиком 1, сдвинуть стрелку"]
 ```
 
-На той же нагрузке (300 страниц сканирования):
+На той же нагрузке, что в базовой теории (пул 200 кадров, прогрев горячими страницами, сканирование 300 страниц, затем 5000 горячих чтений):
 
-```python
-# (class ClockPool from above)
-import random
-random.seed(1)
-hot = list(range(100))
-pool = ClockPool(frames=200)
-for _ in range(20_000):
-    pool.get(random.choice(hot))
-for p in range(100_000, 100_300):
-    pool.get(p)
-pool.hits = pool.misses = 0
-for _ in range(5_000):
-    pool.get(random.choice(hot))
-print("disk reads for 5000 hot reads after a scan, clock-sweep:", pool.misses)
-```
+| Политика | Чтений с диска после сканирования |
+|---|---|
+| LRU | 100 |
+| clock-sweep | 0 |
 
-```text
-disk reads for 5000 hot reads after a scan, clock-sweep: 0
-```
+Горячие страницы с высоким счётчиком пережили сканирование. Страницы сканирования приходят со счётчиком 1 и первыми уходят. У clock-sweep есть предел: если сканирование длиннее, чем несколько оборотов стрелки, горячие страницы тоже вытесняются.
 
-Горячие страницы с высоким счётчиком пережили сканирование: ни одного обращения к диску, тогда как LRU с тем же числом кадров перечитал все 100 страниц. Страницы сканирования приходят со счётчиком 1 и первыми уходят. У clock-sweep есть предел: если сканирование длиннее, чем несколько оборотов стрелки, горячие страницы тоже вытесняются.
 
 ## Защита от сканирования: кольцевой буфер
 
@@ -248,23 +211,24 @@ SELECT (SELECT setting FROM pg_settings WHERE name='block_size') AS block_size, 
 
 ## Сравнение: SQLite
 
-SQLite хранит всю базу в одном файле, который тоже состоит из страниц, но их размер по умолчанию — 4 КБ:
+SQLite хранит всю базу в одном файле, который тоже состоит из страниц, но их размер по умолчанию — 4 КБ (SQLite 3.50.4):
 
-```python
-import sqlite3
-c = sqlite3.connect(":memory:")
-print("sqlite", sqlite3.sqlite_version, "page_size", c.execute("PRAGMA page_size").fetchone()[0])
-c.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, s TEXT)")
-c.executemany("INSERT INTO t (s) VALUES (?)", [("x" * 100,) for _ in range(1000)])
-print("pages", c.execute("PRAGMA page_count").fetchone()[0], "bytes", c.execute("PRAGMA page_count").fetchone()[0] * 4096)
+```sql
+CREATE TABLE t (id INTEGER PRIMARY KEY, s TEXT);
+INSERT INTO t (s)
+WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 1000)
+SELECT substr(replace(hex(zeroblob(100)), '00', 'x'), 1, 100) FROM n;   -- 1000 rows of 100 characters
+PRAGMA page_size;
+PRAGMA page_count;
 ```
 
 ```text
-sqlite 3.50.4 page_size 4096
-pages 30 bytes 122880
+4096
+30
 ```
 
 30 страниц по 4096 байт ≈ 120 КБ для тысячи строк: страница меньше, строк в ней меньше, число страниц больше. Размер страницы — компромисс: большая страница лучше для последовательного чтения и сжатия, маленькая — для точечных обновлений и меньшего объёма записи.
+
 
 ## Связанные материалы
 

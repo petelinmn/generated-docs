@@ -8,9 +8,9 @@ slug: 04-wal-and-recovery
 part: 1
 levels: [1, 2, 3, 4]
 tags: [wal, write-ahead-log, crash-recovery, checkpoint, aries, fsync, full-page-writes, group-commit, lsn, steal-no-force]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # WAL and recovery
@@ -33,16 +33,12 @@ The write-ahead log (WAL) guarantees that committed transactions survive a crash
 
 ## Minimal example
 
-```python
-log = []
-log.append(("update", "A", 100))   # 1. the log record first
-log.append(("commit",))              # 2. the commit record; fsync here makes it durable
-print(len(log), "records before any data page is written")
-```
+| Step | What became durable |
+|---|---|
+| 1. the record of the change `A = 100` went to the log tail | nothing |
+| 2. the `commit` record, then `fsync` of the log | the transaction |
+| 3. the page with `A` is written later | the page (no longer required for safety) |
 
-```text
-2 records before any data page is written
-```
 
 ## When to use and when not to
 
@@ -54,7 +50,7 @@ print(len(log), "records before any data page is written")
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | the log rule, steal/no-force, redo and undo on a model, idempotence |
+| [1. Basics](basics.en.md) | the log rule, steal/no-force, redo and undo step by step, idempotence |
 | [2. Advanced](advanced.en.md) | `fsync`, group commit, PostgreSQL WAL records, crash recovery |
 | [3. Expert](expert.en.md) | checkpoints, full-page images, asynchronous commit, ARIES, PITR |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

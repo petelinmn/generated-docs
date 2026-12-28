@@ -7,9 +7,9 @@ doc: expert
 slug: 16-testing-distributed-systems
 part: 3
 tags: [testing, linearizability, jepsen, deterministic-simulation, fault-injection, model-checking, tla-plus, idempotency]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Тестирование распределённых систем: экспертная теория
@@ -30,7 +30,7 @@ updated: 2026-12-16
 
 **Границы методов.** Модель проверяет дизайн, а не код; симуляция — код, но только при подменённом окружении; Jepsen — собранную систему, но без полноты.
 
-> ⚠️ Проверить: Jepsen, TLA+, FoundationDB и инструменты инъекции сбоев описаны по документации и статьям; запуском проверены проверка линеаризуемости, симуляция, сокращение, перебор состояний и пример ревью.
+> ⚠️ Проверить: Jepsen, TLA+, FoundationDB и инструменты инъекции сбоев описаны по документации и статьям; проверка линеаризуемости, симуляция, сокращение и перебор состояний разобраны на маленьких моделях.
 
 ## Справочник
 
@@ -76,30 +76,29 @@ updated: 2026-12-16
 
 ## Пример code review
 
-Обработчик платежа, вызываемый из очереди с доставкой «хотя бы раз». Гонка воспроизведена без потоков и `sleep`: генераторы чередуются по кругу, поэтому результат одинаков при каждом запуске.
-
-```python
-def handler(db, key, amount):
-    if key in db["processed"]:               # check ...
-        return
-    yield                                    # ... another worker may run here (an await, a network call)
-    db["balance"] += amount                  # ... then act
-    db["processed"].add(key)
-
-def race(make):
-    db = {"balance": 0, "processed": set()}
-    workers = [make(db, "pay-1", 50), make(db, "pay-1", 50)]   # the same message delivered twice
-    while workers:
-        for w in list(workers):              # deterministic round-robin instead of threads and sleep()
-            if next(w, "done") == "done":
-                workers.remove(w)
-    return db["balance"]
-
-print("balance:", race(handler))
-```
+Обработчик платежа, вызываемый из очереди с доставкой «хотя бы раз» (псевдокод):
 
 ```text
-balance: 100
+handle(key, amount):
+    if key in processed:          # check
+        return
+    ...                           # await / network call: another worker may run here
+    balance += amount             # act
+    add key to processed
+```
+
+Одно и то же сообщение `pay-1` на 50 доставлено дважды двум обработчикам:
+
+```mermaid
+sequenceDiagram
+    participant A as Обработчик A
+    participant D as База
+    participant B as Обработчик B
+    A->>D: pay-1 обработан? нет
+    B->>D: pay-1 обработан? нет
+    A->>D: баланс +50, записать pay-1
+    B->>D: баланс +50, записать pay-1
+    Note over D: баланс 100 вместо 50
 ```
 
 Замечания ревьюера:
@@ -107,24 +106,19 @@ balance: 100
 1. Проверка `key in processed` и запись разделены точкой переключения: два обработчика проходят проверку оба.
 2. Дедупликация должна быть атомарна с эффектом: уникальное ограничение на ключ в той же транзакции.
 3. Нужен тест именно на конкурентную повторную доставку, а не на две последовательные.
-4. Тест на `sleep` и реальных потоках был бы нестабилен: расписанием должен управлять тест.
+4. Тест на `sleep` и реальных потоках был бы нестабилен: расписанием должен управлять тест — чередовать шаги обработчиков в заданном порядке.
 
-Исправленный вариант:
-
-```python
-def handler_fixed(db, key, amount):
-    yield
-    # one atomic step: in a real database, a unique constraint on the key inside the same transaction
-    if key not in db["processed"]:
-        db["processed"].add(key)
-        db["balance"] += amount
-
-print("balance:", race(handler_fixed))
-```
+Исправленный вариант — вставка ключа с уникальным ограничением и эффект в одной транзакции (баланс в итоге 50):
 
 ```text
-balance: 50
+handle(key, amount):
+    begin transaction
+        insert key into processed     # unique constraint: the second insert fails
+        if the insert failed: rollback and return
+        balance += amount
+    commit
 ```
+
 
 ## Вопросы с собеседований
 

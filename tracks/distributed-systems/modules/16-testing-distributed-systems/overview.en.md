@@ -8,9 +8,9 @@ slug: 16-testing-distributed-systems
 part: 3
 levels: [1, 2, 3, 4]
 tags: [testing, linearizability, jepsen, deterministic-simulation, fault-injection, model-checking, tla-plus, idempotency]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Testing distributed systems
@@ -32,13 +32,14 @@ Bugs of distributed systems show up under rare combinations of failures, so you 
 
 ## Minimal example
 
-```python
-print(linearizable([(0, 2, "w", 1), (3, 4, "r", 1), (5, 6, "r", None)]))
-```
+| Operation | Interval | Result |
+|---|---|---|
+| write 1 | 0–2 | ok |
+| read | 3–4 | 1 |
+| read | 5–6 | empty |
 
-```text
-False
-```
+The history is not linearizable: the old value was read after the new one had already been visible.
+
 
 ## When to use and when not to
 

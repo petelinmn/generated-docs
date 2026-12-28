@@ -7,9 +7,9 @@ doc: advanced
 slug: 02-btree
 part: 1
 tags: [btree, b-plus-tree, index, page-split, leaf-density, deduplication, amcheck, fan-out, uuid-keys]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # B-деревья: продвинутая теория
@@ -20,31 +20,20 @@ updated: 2026-12-15
 
 ## Порядок вставки определяет заполнение
 
-Деление пополам даёт разное заполнение листьев в зависимости от порядка ключей. Сравним на модели: 50 000 ключей с `order = 100`, сначала по возрастанию, потом в случайном порядке:
+Деление пополам даёт разное заполнение листьев в зависимости от порядка ключей. 50 000 ключей в дереве с `order = 100`, вставленные по возрастанию и в случайном порядке:
 
-```python
-# (class BPlusTree from above)
-import random
-def fill(keys, order=100):
-    t = BPlusTree(order)
-    for k in keys:
-        t.insert(k, None)
-    leaves = list(t.leaves())
-    used = sum(len(n.keys) for n in leaves) / (len(leaves) * order)
-    return t, len(leaves), used
-
-n = 50_000
-t1, l1, u1 = fill(range(n))
-keys = list(range(n)); random.seed(7); random.shuffle(keys)
-t2, l2, u2 = fill(keys)
-print(f"sequential inserts: {l1} leaves, {u1:.0%} full, height {t1.height()}")
-print(f"random inserts:     {l2} leaves, {u2:.0%} full, height {t2.height()}")
+```mermaid
+flowchart LR
+    A["ключи по возрастанию"] --> B["всегда делится самый правый лист"]
+    B --> C["левая половина больше не пополняется: 50%"]
+    D["случайные ключи"] --> E["делятся разные листья"]
+    E --> F["обе половины пополняются: около 70%"]
 ```
 
-```text
-sequential inserts: 999 leaves, 50% full, height 3
-random inserts:     704 leaves, 71% full, height 3
-```
+| Порядок вставки | Листьев | Заполнение | Высота |
+|---|---|---|---|
+| по возрастанию | 999 | 50% | 3 |
+| случайный | 704 | 71% | 3 |
 
 При возрастающих ключах каждый новый ключ попадает в самый правый лист, и после деления левая половина остаётся полупустой навсегда: заполнение 50%. При случайных ключах листья заполняются неравномерно, в среднем около 71% (теория даёт ln 2 ≈ 69%). Возрастающий ключ получается вдвое «дороже» по размеру, если делить строго пополам.
 

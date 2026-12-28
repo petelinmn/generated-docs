@@ -7,9 +7,9 @@ doc: advanced
 slug: 03-lsm
 part: 1
 tags: [lsm-tree, memtable, sstable, compaction, bloom-filter, tombstone, write-amplification, read-amplification, rocksdb]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # LSM trees: advanced
@@ -26,79 +26,28 @@ Merging decides how many times data is rewritten (write amplification) and how m
 
 **Leveling**: each level is one sorted set, level i is `ratio` times bigger than the previous; an overfull level is poured into the next. Few files, but data is rewritten at every pour.
 
-A model of both policies with unique keys (the code is in the blocks below):
+Both policies on one workload: unique keys, a memtable of 100 keys, a growth factor of 4.
 
-```python
-import random
-
-def tiered(n_keys, memtable=100, fan=4):
-    """Size-tiered: when `fan` runs of the same size exist, merge them into one bigger run."""
-    runs, written = [], 0            # runs: list of sizes
-    inserted = 0
-    while inserted < n_keys:
-        runs.append(memtable); written += memtable; inserted += memtable
-        while True:
-            for size in sorted(set(runs)):
-                if runs.count(size) >= fan:
-                    for _ in range(fan):
-                        runs.remove(size)
-                    runs.append(size * fan); written += size * fan
-                    break
-            else:
-                break
-    return written / inserted, len(runs)
-
-def leveling(n_keys, memtable=100, ratio=4):
-    """Leveling: every level holds ONE sorted run; a full level is merged into the next one."""
-    levels, written, inserted = [], 0, 0         # levels[i]: size of the run (unique keys, no overwrites)
-    while inserted < n_keys:
-        inserted += memtable
-        carry = memtable                         # a flushed memtable enters level 1
-        i = 0
-        while True:
-            if i == len(levels):
-                levels.append(0)
-            levels[i] += carry                   # merge the carry into the run of level i
-            written += levels[i]                 # the whole run is rewritten
-            if levels[i] <= memtable * ratio ** (i + 1):
-                break
-            carry, levels[i] = levels[i], 0      # level i is full: push it down entirely
-            i += 1
-    return written / inserted, levels
+```mermaid
+flowchart TD
+    subgraph T["size-tiered"]
+        T1["4 runs of 100"] --> T2["1 run of 400"]
+        T2 --> T3["4 runs of 400 → 1600"]
+    end
+    subgraph L["leveling"]
+        L1["level 1: up to 400"] -->|full| L2["level 2: up to 1600"]
+        L2 -->|full| L3["level 3: up to 6400"]
+    end
 ```
 
-```python
-# (functions tiered and leveling from above)
-for n in (10_000, 100_000):
-    wa, runs = tiered(n)
-    print(f"tiered   n={n:>7,}: write amplification {wa:.1f}, runs left {runs}")
-for n in (10_000, 100_000):
-    wa, sizes = leveling(n)
-    print(f"leveling n={n:>7,}: write amplification {wa:.1f}, runs left {sum(1 for x in sizes if x)}")
-```
+| Policy | Keys | Write amplification | Runs left |
+|---|---|---|---|
+| size-tiered | 10,000 | 3.6 | 4 |
+| size-tiered | 100,000 | 4.7 | 10 |
+| leveling | 10,000 | 8.5 | 2 |
+| leveling | 100,000 | 12.3 | 2 |
 
-```text
-tiered   n= 10,000: write amplification 3.6, runs left 4
-tiered   n=100,000: write amplification 4.7, runs left 10
-leveling n= 10,000: write amplification 8.5, runs left 2
-leveling n=100,000: write amplification 12.3, runs left 2
-```
-
-Size-tiered rewrote each key 3.6–4.7 times on average, leveling 8.5–12.3 times, and this number grows with depth. But after merging leveling has 2 sets to check on a read, whereas size-tiered has 4–10. The estimate for size-tiered `1 + log_fan(n / memtable)`:
-
-```python
-import math
-# tiered: each key is rewritten once per merge level -> about log_fan(n / memtable) times
-for n in (10_000, 100_000):
-    print(n, "tiered estimate:", round(1 + math.log(n / 100, 4), 1))
-```
-
-```text
-10000 tiered estimate: 4.3
-100000 tiered estimate: 6.0
-```
-
-agrees in order of magnitude with the measurement (4.3 and 6.0 against 3.6 and 4.7: the last merges have not happened yet). This is the trade-off described by the **RUM conjecture**: optimizing writes (write), reads (read) and space (space) at once cannot give the best in all three.
+Size-tiered rewrote every key 3.6–4.7 times on average, leveling 8.5–12.3 times, and that number grows with depth. In return, after merging leveling leaves 2 runs to check on a read and size-tiered 4–10. The estimate for size-tiered `1 + log_fan(n / memtable)` gives 4.3 and 6.0 — the same order of magnitude as in the table (the table is lower because the last merges have not happened yet). This is the trade-off described by the **RUM conjecture**: optimizing writes, reads and space, one cannot get the best of all three at once.
 
 | Policy | Write (data rewriting) | Read (files per key) | Space |
 |---|---|---|---|
@@ -119,7 +68,7 @@ A range query reads a sorted fragment from each table and combines them with a *
 
 ## Tombstones and space
 
-A tombstone must be kept while older tables may hold the value being deleted: removing it earlier would "resurrect" the old record. In the model (`compact(drop_tombstones=True)`) tombstones are removed on merging all tables at once. In real engines a tombstone can be dropped only on merging into the lowest level, where nothing older exists. So a mass delete does not free space immediately and also slows reads: a query has to skip tombstones.
+A tombstone must be kept while older tables may hold the value being deleted: removing it earlier would "resurrect" the old record. In the model tombstones are removed on merging all tables at once. In real engines a tombstone can be dropped only on merging into the lowest level, where nothing older exists. So a mass delete does not free space immediately and also slows reads: a query has to skip tombstones.
 
 ## Comparison with a B-tree
 

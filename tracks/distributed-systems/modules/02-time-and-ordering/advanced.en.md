@@ -7,9 +7,9 @@ doc: advanced
 slug: 02-time-and-ordering
 part: 1
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Time and ordering of events: advanced
@@ -20,60 +20,29 @@ updated: 2026-12-15
 
 ## Hybrid logical clocks
 
-Lamport and vector clocks have no relation to "wall" time: you cannot ask them "what was an hour ago". Physical clocks do, but are unreliable. A **hybrid logical clock** (HLC) stores a pair `(wall, counter)`: `wall` is the maximum of physical time and seen timestamps, `counter` breaks ties. The timestamp stays close to physical time and **never goes backwards**.
+Lamport and vector clocks are not tied to wall-clock time: you cannot ask them "what happened an hour ago". Physical clocks are tied but unreliable. **Hybrid logical clocks** (HLC) keep a pair `(wall, counter)`: `wall` is the maximum of physical time and the stamps seen, `counter` breaks ties. The stamp stays close to physical time and **never goes backwards**.
 
-```python
-class HLC:
-    """Hybrid logical clock: (wall, counter). Stays close to physical time but never goes backwards."""
-    def __init__(self, physical):
-        self.physical, self.wall, self.counter = physical, 0, 0     # physical() returns milliseconds
-    def now(self):                                                   # a local or send event
-        pt = self.physical()
-        if pt > self.wall:
-            self.wall, self.counter = pt, 0
-        else:
-            self.counter += 1
-        return (self.wall, self.counter)
-    def receive(self, remote):
-        pt, (rw, rc) = self.physical(), remote
-        new_wall = max(self.wall, rw, pt)
-        if new_wall == self.wall == rw:
-            self.counter = max(self.counter, rc) + 1
-        elif new_wall == self.wall:
-            self.counter += 1
-        elif new_wall == rw:
-            self.counter = rc + 1
-        else:
-            self.counter = 0
-        self.wall = new_wall
-        return (self.wall, self.counter)
-```
+The update rules (`pt` is the node's physical clock, `(rw, rc)` the stamp from a message):
 
-```python
-# (HLC from above)
-clock = {"t": 1000}
-h = HLC(lambda: clock["t"])
-print("t=1000:", h.now(), h.now())                 # two events in the same millisecond: counter breaks the tie
-clock["t"] = 1005
-print("t=1005:", h.now())
-clock["t"] = 990                                   # the physical clock is stepped BACK (NTP correction)
-print("t= 990:", h.now(), " <- still increasing")
-other = HLC(lambda: 2000)                          # another node whose clock is far ahead
-msg = other.now()
-print("received from the fast node:", h.receive(msg))
-clock["t"] = 1010
-print("t=1010:", h.now(), " <- stays ahead of the message")
-```
+| Event | New `wall` | New `counter` |
+|---|---|---|
+| local or send, `pt > wall` | `pt` | 0 |
+| local or send, otherwise | the old one | old + 1 |
+| receive: the maximum of `wall`, `rw`, `pt` is taken | that maximum | if it equals both the old `wall` and `rw`: max(counter, rc) + 1; only the old one: counter + 1; only `rw`: rc + 1; otherwise 0 |
 
-```text
-t=1000: (1000, 0) (1000, 1)
-t=1005: (1005, 0)
-t= 990: (1005, 1)  <- still increasing
-received from the fast node: (2000, 1)
-t=1010: (2000, 2)  <- stays ahead of the message
-```
+A trace of one node:
 
-Two events within one millisecond are told apart by the counter: `(1000, 0)` and `(1000, 1)`. When the physical clock stepped **back** (990), the timestamp did not decrease: `(1005, 1)`. On receiving a message from a node whose clock ran ahead (2000), the HLC caught up — `(2000, 1)` — and the next local timestamp `(2000, 2)` stayed greater although the physical time 1010 is less. This is how CockroachDB and other systems work (⚠️ from literature).
+| Step | `pt` | Stamp | Why |
+|---|---|---|---|
+| event | 1000 | (1000, 0) | physical time moved forward |
+| event in the same millisecond | 1000 | (1000, 1) | the counter breaks the tie |
+| event | 1005 | (1005, 0) | a new time |
+| the clock is stepped back (NTP correction) | 990 | (1005, 1) | the stamp does not decrease |
+| (2000, 0) received from a fast node | 990 | (2000, 1) | `wall` caught up with the message |
+| event | 1010 | (2000, 2) | the stamp stays ahead of the message |
+
+Two writes in one millisecond are distinguished by the counter. When the physical clock stepped **back**, the stamp did not decrease. On receiving a message from a node whose clock ran ahead, the HLC caught up with it, and the next local stamp stayed larger although the physical time 1010 is smaller. Hybrid clocks are used, for example, by CockroachDB (⚠️ from literature).
+
 
 ## Comparing clocks
 

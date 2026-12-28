@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, assembly, call-stack, calling-convention, abi]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Assembly and function calls: advanced
@@ -22,66 +22,25 @@ updated: 2026-12-08
 
 On RISC architectures `call` puts the return address in a register. A function that calls another must first save it on the stack.
 
-```python
-def run(program, entry):
-    memory, sp, pc = {}, 1000, entry
-    regs = {"a0": 5, "ra": -1}
-    while pc != -1:
-        op, *args = program[pc]
-        pc += 1
-        if op == "push":
-            sp -= 8
-            memory[sp] = regs[args[0]]
-        elif op == "pop":
-            regs[args[0]] = memory[sp]
-            sp += 8
-        elif op == "call":
-            regs["ra"], pc = pc, args[0]
-        elif op == "ret":
-            pc = regs["ra"]
-        elif op == "double":
-            regs["a0"] *= 2
-        elif op == "addi":
-            regs["a0"] += args[0]
-    return regs["a0"], sp
-
-program = [
-    ("push", "ra"), ("call", 5), ("addi", 1), ("pop", "ra"), ("ret",),   # main
-    ("double",), ("ret",),                                                # leaf
-]
-print(run(program, 0))
-```
-
-```text
-(11, 1000)
+```mermaid
+sequenceDiagram
+    participant M as main
+    participant L as leaf (doubles a0)
+    Note over M: a0 = 5, sp = 1000
+    M->>M: push ra (sp = 992)
+    M->>L: call: ra = address of the next instruction
+    L-->>M: ret via ra, a0 = 10
+    M->>M: addi 1: a0 = 11
+    M->>M: pop ra (sp = 1000)
+    M->>M: ret
 ```
 
 ## What if it is not saved
 
-```python
-def run(save_ra):
-    program = [("save",) if save_ra else ("nop",), ("call", 5), ("nop",),
-               ("restore",) if save_ra else ("nop",), ("ret",), ("ret",)]
-    pc, ra, saved, steps = 0, -1, None, 0
-    while pc != -1 and steps < 20:
-        op, *args = program[pc]
-        pc, steps = pc + 1, steps + 1
-        if op == "save":
-            saved = ra
-        elif op == "restore":
-            ra = saved
-        elif op == "call":
-            ra, pc = pc, args[0]
-        elif op == "ret":
-            pc = ra
-    return "returned" if pc == -1 else "stuck in a loop"
-
-print(run(True), "/", run(False))
-```
-
-```text
-returned / stuck in a loop
-```
+| Variant | `ra` after the nested call | How the outer `ret` ends |
+|---|---|---|
+| `ra` saved and restored | the caller's address | returns |
+| `ra` not saved | an address inside the function itself | jumps back into itself: an endless loop |
 
 ## Who saves what
 
@@ -91,16 +50,12 @@ Registers are split into caller-saved and callee-saved. A function may freely cl
 
 Common ABIs require the stack pointer to be a multiple of 16 at a call.
 
-```python
-def frame_size(local_bytes, align=16):
-    return (local_bytes + align - 1) // align * align
-
-print([frame_size(n) for n in (1, 16, 17, 40)])
-```
-
-```text
-[16, 16, 32, 48]
-```
+| Bytes needed for locals | Frame size |
+|---|---|
+| 1 | 16 |
+| 16 | 16 |
+| 17 | 32 |
+| 40 | 48 |
 
 ## Best practices
 

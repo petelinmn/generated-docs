@@ -8,18 +8,18 @@ slug: 08-consensus-and-raft
 part: 2
 tags: [consensus, raft, leader-election, log-replication, flp-impossibility, quorum, term, replicated-state-machine, split-vote]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: consensus and Raft
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. Voting safety
 
-Show on the model that a node with a lagging log does not win elections: stop two nodes, let the leader write, bring back the lagging one.
+Show with a trace that a node with a lagging log does not win elections: two nodes are stopped, the leader writes new entries, the lagging one returns.
 
 <details><summary>Hint</summary>
 
@@ -35,7 +35,7 @@ The lagging one does not get a majority of votes until it catches up; a node wit
 
 ## 2. Snapshots
 
-Add a snapshot: when the log exceeds 100, replace the prefix up to `commit` with the state machine's state. What changes in `AppendEntries`?
+Design snapshots: when the log exceeds 100, the prefix up to `commit` is replaced with the state machine's state. What changes in `AppendEntries`?
 
 <details><summary>Hint</summary>
 
@@ -51,7 +51,7 @@ A separate snapshot transfer (`InstallSnapshot`) is needed if `next_index` point
 
 ## 3. Reading through the log
 
-Implement a linearizable read: the leader appends an empty entry and answers after it commits.
+Explain why a read is linearizable if the leader appends an empty entry and answers after it commits.
 
 <details><summary>Hint</summary>
 

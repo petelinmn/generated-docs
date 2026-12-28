@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, memory-allocator, fragmentation, segmentation, memory-leak]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Управление памятью: базовая теория
@@ -80,14 +80,13 @@ worst 300
 
 ## Фрагментация
 
-```python
-holes = {0: 30, 100: 30, 200: 30}
-print(sum(holes.values()), "free, but largest block is", max(holes.values()))
-```
+Три свободных участка по 30 единиц:
 
 ```text
-90 free, but largest block is 30
+[ 30 free ][ used ][ 30 free ][ used ][ 30 free ]
 ```
+
+Свободно всего 90, но самый большой непрерывный блок — 30: запрос на 40 не выполнится.
 
 ## Склейка
 

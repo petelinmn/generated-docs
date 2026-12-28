@@ -8,9 +8,9 @@ slug: 13-distributed-transactions
 part: 3
 levels: [1, 2, 3, 4]
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Распределённые транзакции
@@ -25,7 +25,7 @@ updated: 2026-12-15
 
 - 2PC: фаза подготовки (голосование) и фаза решения; единогласие даёт фиксацию.
 - Участник после «да» не вправе передумать: при отказе координатора он блокируется.
-- `PREPARE TRANSACTION` держит блокировки и переживает аварийный перезапуск (проверено).
+- `PREPARE TRANSACTION` держит блокировки и переживает аварийный перезапуск.
 - Сага: компенсации в обратном порядке; изоляции нет.
 - Outbox: событие в той же локальной транзакции; доставка «хотя бы раз» + идемпотентный потребитель.
 - Spanner: ожидание фиксации ≈ 2ε даёт внешнюю согласованность.
@@ -57,7 +57,7 @@ COMMIT PREPARED
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | двухфазная фиксация на Python, `PREPARE TRANSACTION`, блокировки и перезапуск, `pg_prepared_xacts` |
+| [1. Базовая](basics.ru.md) | двухфазная фиксация по шагам, `PREPARE TRANSACTION`, блокировки и перезапуск, `pg_prepared_xacts` |
 | [2. Продвинутая](advanced.ru.md) | сага, outbox, идемпотентность, TrueTime и ожидание фиксации, Calvin, сравнение подходов |
 | [3. Экспертная](expert.ru.md) | анализ отказов 2PC, 2PC и консенсус, Percolator, XA, код-ревью, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

@@ -9,7 +9,7 @@ part: 1
 tags: [networking, ipv4, ipv6, cidr, subnet, routing, nat, arp, icmp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # IP, подсети и маршрутизация: продвинутая теория
@@ -71,37 +71,15 @@ print(ipaddress.ip_address("::ffff:192.0.2.1").ipv4_mapped)
 
 **NAT** (network address translation) подменяет адрес и порт пакетов на границе сети. Самая частая форма — **PAT** (port address translation, он же masquerade): много частных адресов делят один публичный, различаясь по порту.
 
-```python
-class Nat:
-    """Source NAT: maps (private ip, port) to (public ip, public port)."""
-    def __init__(self, public_ip, first_port=40000):
-        self.public_ip, self.next_port = public_ip, first_port
-        self.out, self.back = {}, {}
+NAT с публичным адресом `203.0.113.5` раздаёт внешние порты начиная с 40000:
 
-    def outbound(self, src_ip, src_port):
-        key = (src_ip, src_port)
-        if key not in self.out:
-            self.out[key] = (self.public_ip, self.next_port)
-            self.back[self.next_port] = key
-            self.next_port += 1
-        return self.out[key]
-
-    def inbound(self, dst_port):
-        return self.back.get(dst_port)       # None: no mapping, packet is dropped
-
-nat = Nat("203.0.113.5")
-print(nat.outbound("192.168.1.10", 51000))
-print(nat.outbound("192.168.1.11", 51000))
-print(nat.outbound("192.168.1.10", 51000))
-print(nat.inbound(40001), nat.inbound(45555))
-```
-
-```text
-('203.0.113.5', 40000)
-('203.0.113.5', 40001)
-('203.0.113.5', 40000)
-('192.168.1.11', 51000) None
-```
+| Событие | Таблица NAT после него | Что происходит с пакетом |
+|---|---|---|
+| исходящий от `192.168.1.10:51000` | 40000 → `.10:51000` | уходит с `203.0.113.5:40000` |
+| исходящий от `192.168.1.11:51000` | добавлено 40001 → `.11:51000` | уходит с `203.0.113.5:40001` |
+| снова от `192.168.1.10:51000` | без изменений | тот же порт 40000 |
+| входящий на порт 40001 | — | доставляется `192.168.1.11:51000` |
+| входящий на порт 45555 | записи нет | отбрасывается |
 
 Одинаковые порты двух машин (51000) получили разные внешние порты. Входящий пакет без записи в таблице отбрасывается — поэтому из интернета нельзя просто так подключиться к машине за NAT (нужны проброс портов или обход NAT). NAT ломает сквозную адресацию; IPv6 создан, чтобы NAT не требовался.
 
@@ -109,20 +87,13 @@ print(nat.inbound(40001), nat.inbound(45555))
 
 Если пакет не помещается в MTU канала, IPv4 может его фрагментировать. Размер данных в фрагменте (кроме последнего) кратен 8 байтам. Для 4000 байт данных при MTU 1500:
 
-```python
-payload, mtu = 4000, 1500
-per = (mtu - 20) // 8 * 8          # data per fragment, multiple of 8
-off, frags = 0, []
-while off < payload:
-    n = min(per, payload - off)
-    frags.append((off, n, off + n < payload))   # (offset, size, more fragments)
-    off += n
-print(per, frags)
-```
+На данные одного фрагмента приходится `1500 − 20 = 1480` байт:
 
-```text
-1480 [(0, 1480, True), (1480, 1480, True), (2960, 1040, False)]
-```
+| Фрагмент | Смещение | Данных, байт | Флаг «есть ещё» |
+|---|---|---|---|
+| 1 | 0 | 1480 | да |
+| 2 | 1480 | 1480 | да |
+| 3 | 2960 | 1040 | нет |
 
 Потеря одного фрагмента ведёт к потере всего пакета, а межсетевые экраны часто блокируют фрагменты. Поэтому применяют **Path MTU Discovery** (PMTUD): отправитель ставит бит DF («не фрагментировать»), а маршрутизатор с меньшим MTU возвращает ICMP «Fragmentation needed» с допустимым размером. Если ICMP фильтруется, соединение «зависает» на больших пакетах — классическая проблема «ping проходит, а страница не грузится». Для IPv6 маршрутизаторы вообще не фрагментируют: только отправитель.
 

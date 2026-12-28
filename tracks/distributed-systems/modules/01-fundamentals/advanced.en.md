@@ -7,9 +7,9 @@ doc: advanced
 slug: 01-fundamentals
 part: 1
 tags: [distributed-systems, failure-models, partial-failure, idempotency, tail-latency, availability, timeout, fallacies-of-distributed-computing]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed systems fundamentals: advanced
@@ -20,38 +20,31 @@ updated: 2026-12-15
 
 ## A timeout: a trade-off between false alarms and speed
 
-The only way to suspect a node's failure is to not hear from it for a reasonable time. But "reasonable" is a trade-off: a short timeout notices a real failure fast but takes a merely slow node (a garbage collector pause, overload, a lost packet) for dead. A long timeout rarely errs but notices a real failure late.
+The only way to suspect a node has failed is to hear nothing from it for a reasonable time. But "reasonable" is a trade-off: a short timeout notices a real failure quickly but takes a merely slow node for dead (a garbage collector pause, overload, a lost packet). A long timeout rarely errs but is slow to notice a real failure.
 
-```python
-import random
-
-def simulate(timeout_ms, crash_at=None, n=100_000, seed=3):
-    """Heartbeats arrive every 100 ms. Network delay ~ exponential(mean 10 ms); 1% of beats are held up ~600 ms (GC pause, queue).
-    The monitor suspects the node when the gap since the last beat exceeds the timeout."""
-    rng, false_alarms, last_arrival = random.Random(seed), 0, 0.0
-    for i in range(1, n + 1):
-        delay = rng.expovariate(1 / 10) + (600 if rng.random() < 0.01 else 0)
-        arrival = i * 100 + delay
-        if arrival - last_arrival > timeout_ms:
-            false_alarms += 1                                       # the node was alive, but the monitor gave up on it
-        last_arrival = max(last_arrival, arrival)
-    return false_alarms / n
+```mermaid
+sequenceDiagram
+    participant N as Node
+    participant M as Monitor
+    N->>M: heartbeat, delay 10 ms
+    N->>M: heartbeat, delay 10 ms
+    Note over N: garbage collector pause
+    Note over M: gap exceeds the timeout: suspicion
+    N-->>M: heartbeat, delay 600 ms
+    Note over M: the node was alive: a false alarm
 ```
 
-```python
-# (simulate from above)
-for t in (150, 300, 800, 2000):
-    print(f"timeout {t:>4} ms: false suspicions per heartbeat = {simulate(t):.4f}   crash is noticed after >= {t} ms")
-```
+Example: a heartbeat every 100 ms, a network delay of 10 ms on average, and 1% of messages delayed by about 600 ms.
 
-```text
-timeout  150 ms: false suspicions per heartbeat = 0.0132   crash is noticed after >= 150 ms
-timeout  300 ms: false suspicions per heartbeat = 0.0102   crash is noticed after >= 300 ms
-timeout  800 ms: false suspicions per heartbeat = 0.0000   crash is noticed after >= 800 ms
-timeout 2000 ms: false suspicions per heartbeat = 0.0000   crash is noticed after >= 2000 ms
-```
+| Timeout | False suspicions per heartbeat | A crash is noticed no sooner than after |
+|---|---|---|
+| 150 ms | slightly over 1%: almost every delayed message | 150 ms |
+| 300 ms | about 1% | 300 ms |
+| 800 ms | practically none | 800 ms |
+| 2000 ms | practically none | 2000 ms |
 
-The model: a heartbeat every 100 ms, a network delay of 10 ms on average, and 1% of messages delayed by about 600 ms. A timeout of 150 ms gives 1.3% false suspicions per heartbeat, 300 ms — 1%, and 800 ms or more — zero; but a real failure will be noticed only after 800 and 2000 ms respectively. There is no perfectly reliable "ideal" detector: [module 04](../04-failure-detection/basics.en.md) shows how to adapt the timeout to observed delays.
+While the timeout is below the rare delay (600 ms), every delayed message raises a suspicion. A timeout above it removes false alarms, but a real failure is noticed later. There is no fully reliable "perfect" detector: [module 04](../04-failure-detection/basics.en.md) shows how to adapt the timeout to observed delays.
+
 
 ## System models
 
@@ -109,5 +102,4 @@ Every solution pays for being distributed:
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 8 (O'Reilly)
 - Dean, Barroso. The Tail at Scale, Communications of the ACM, 2013
 - Chandra, Toueg. Unreliable Failure Detectors for Reliable Distributed Systems, JACM 1996
-- Python: random
 - Lamport. Distribution (email, 1987)

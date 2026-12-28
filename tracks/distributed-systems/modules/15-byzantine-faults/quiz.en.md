@@ -8,7 +8,7 @@ slug: 15-byzantine-faults
 part: 3
 tags: [byzantine-faults, bft, pbft, quorum, consensus, blockchain, proof-of-work, message-authentication]
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Quiz: byzantine faults
@@ -87,7 +87,7 @@ updated: 2026-12-16
 
 </details>
 
-## 6. 🟡 What did the splitting leader achieve in the model?
+## 6. 🟡 What happened when a PBFT leader sent three different values to three replicas?
 
 - A) everyone decided x
 - B) everyone decided differently

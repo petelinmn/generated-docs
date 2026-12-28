@@ -24,11 +24,13 @@ A distributed system is a set of machines that communicate over a network and ac
 
 ## Environment
 
-| What | Tool |
+The track is theoretical: there is nothing to install or run.
+
+| What | How it is covered |
 |---|---|
-| Example language | Python 3.14: simulations of nodes and the network in one process |
-| Real systems | Kafka and etcd containers for observation |
-| Module code | levels 1–4 without `code/`; examples inside the documents |
+| Algorithms and protocols | diagrams, step-by-step traces, tables and calculations; pseudocode only where the idea cannot be conveyed without it |
+| Real systems | from papers and documentation, such places are marked ⚠️ |
+| Exercises | design and analysis tasks, answers under spoilers |
 
 ## Roadmap
 

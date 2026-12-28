@@ -8,9 +8,9 @@ slug: 13-distributed-transactions
 part: 3
 levels: [1, 2, 3, 4]
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed transactions
@@ -25,7 +25,7 @@ Atomic commit across several servers is solved by two-phase commit: voting, then
 
 - 2PC: the prepare phase (voting) and the decision phase; unanimity gives a commit.
 - A participant after "yes" may not change its mind: if the coordinator fails it blocks.
-- `PREPARE TRANSACTION` holds locks and survives a crash restart (verified).
+- `PREPARE TRANSACTION` holds locks and survives a crash restart.
 - A saga: compensations in reverse order; no isolation.
 - Outbox: the event in the same local transaction; "at least once" delivery + an idempotent consumer.
 - Spanner: a commit wait of ≈ 2ε gives external consistency.
@@ -57,7 +57,7 @@ COMMIT PREPARED
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | two-phase commit in Python, `PREPARE TRANSACTION`, locks and restart, `pg_prepared_xacts` |
+| [1. Basics](basics.en.md) | two-phase commit step by step, `PREPARE TRANSACTION`, locks and restart, `pg_prepared_xacts` |
 | [2. Advanced](advanced.en.md) | saga, outbox, idempotency, TrueTime and commit wait, Calvin, comparison of approaches |
 | [3. Expert](expert.en.md) | 2PC failure analysis, 2PC and consensus, Percolator, XA, code review, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

@@ -6,7 +6,7 @@ kind: track
 doc: glossary
 slug: databases-internals
 tags: [databases-internals, glossary]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
 updated: 2026-12-15
 ---

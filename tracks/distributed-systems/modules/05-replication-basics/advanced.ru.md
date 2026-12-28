@@ -7,9 +7,9 @@ doc: advanced
 slug: 05-replication-basics
 part: 1
 tags: [replication, primary-backup, chain-replication, quorum, split-brain, fencing-token, state-machine-replication, read-quorum, write-quorum]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Основы репликации: продвинутая теория
@@ -22,82 +22,46 @@ updated: 2026-12-15
 
 В **цепочечной репликации** (chain replication) реплики выстроены в цепь: запись входит в **голову** (head), проходит по цепи и подтверждается **хвостом** (tail); читают с хвоста. Хвост видит только записи, принятые всеми, поэтому чтение с него **сильно согласовано**; нагрузка записи распределена по цепи, а ведущий не рассылает данные всем.
 
-```python
-class ChainNode:
-    def __init__(self, name): self.name, self.log = name, []
-
-class Chain:
-    """Chain replication: writes enter at the head and flow to the tail; the tail acknowledges; reads go to the tail."""
-    def __init__(self, names): self.nodes = [ChainNode(n) for n in names]
-
-    def write(self, value):
-        for node in self.nodes:                                    # head -> ... -> tail
-            node.log.append(value)
-        return "ack from " + self.nodes[-1].name
-
-    def read(self):
-        return self.nodes[-1].log[-1] if self.nodes[-1].log else None
-
-    def fail(self, name):
-        i = [n.name for n in self.nodes].index(name)
-        removed = self.nodes.pop(i)                                # the chain is re-linked around the failed node
-        return removed.name
+```mermaid
+flowchart LR
+    C[клиент] -->|запись| H[голова] --> M[средний] --> T[хвост]
+    T -->|подтверждение| C
+    R[читатель] -->|чтение| T
 ```
 
-```python
-# (Chain from above)
-c = Chain(["head", "mid", "tail"])
-print(c.write("a"), "|", c.write("b"), "| read:", c.read())
-print("failed:", c.fail("mid"), "| chain is now", [n.name for n in c.nodes], "| read:", c.read())
-print(c.write("c"), "| read:", c.read())
-c.fail("tail")
-print("tail failed; new tail =", c.nodes[-1].name, "| read:", c.read(), "| log:", c.nodes[-1].log)
-```
+| Отказ | Что делает цепь | Что сохраняется |
+|---|---|---|
+| средний узел | соседи соединяются напрямую: голова → хвост | записи `a`, `b` на месте, чтение возвращает `b` |
+| хвост | новым хвостом становится предыдущий узел | у него полный журнал `a`, `b`, `c` |
+| голова | следующий узел объявляется головой | всё, что уже прошло дальше головы |
 
-```text
-ack from tail | ack from tail | read: b
-failed: mid | chain is now ['head', 'tail'] | read: b
-ack from tail | read: c
-tail failed; new tail = head | read: c | log: ['a', 'b', 'c']
-```
+В настоящей цепочке запись находится «в полёте» между узлами, и при отказе звена соседи досылают недостающее; координатор (отдельная служба) решает, кто в цепи. ⚠️ по литературе (van Renesse, Schneider, 2004).
 
-После отказа среднего узла цепь замкнулась вокруг него (`head → tail`), записи `a`, `b` не потеряны, чтение вернуло `b`. После отказа хвоста новым хвостом стал голова, у которого полный журнал `['a', 'b', 'c']`. Модель упрощена: в настоящей цепочке запись находится «в полёте» между узлами, и при отказе звена соседи досылают недостающее; координатор (отдельная служба) решает, кто в цепи. ⚠️ по литературе (van Renesse, Schneider, 2004).
 
 ## Расщепление мозга и токены ограждения
 
 Если [детектор](../04-failure-detection/basics.ru.md) ошибся или узел «заснул» (пауза), могут появиться **два ведущих**, оба принимающие записи: **расщепление мозга** (split brain). Защита — **эпоха** (epoch, term, fencing token): каждый новый ведущий получает большее число, а хранилище отвергает записи со старой эпохой.
 
-```python
-class Storage:
-    """A storage that remembers the highest epoch (fencing token) it has seen and rejects writes from older epochs."""
-    def __init__(self, fencing): self.data, self.max_epoch, self.fencing = [], 0, fencing
-    def write(self, epoch, value):
-        if self.fencing and epoch < self.max_epoch:
-            return "REJECTED (stale epoch %d < %d)" % (epoch, self.max_epoch)
-        self.max_epoch = max(self.max_epoch, epoch)
-        self.data.append((epoch, value))
-        return "ok"
+```mermaid
+sequenceDiagram
+    participant O as Старый ведущий, эпоха 1
+    participant N as Новый ведущий, эпоха 2
+    participant S as Хранилище
+    O->>S: запись (эпоха 1): принята
+    Note over O: пауза
+    N->>S: запись (эпоха 2): принята
+    Note over O: проснулся, считает себя ведущим
+    O->>S: запись (эпоха 1)
+    S-->>O: с ограждением отвергнута: 1 < 2
 ```
 
-```python
-# (Storage from above)
-for fencing in (False, True):
-    s = Storage(fencing)
-    print("fencing" if fencing else "no fencing", "->",
-          s.write(1, "old primary, before its pause"),
-          "|", s.write(2, "new primary elected"),
-          "|", s.write(1, "old primary wakes up, still thinks it leads"))
-    print("   stored:", s.data)
-```
+| Ограждение | Что в хранилище после трёх записей |
+|---|---|
+| нет | эпохи 1, 2, 1: запись старого ведущего смешалась с данными нового |
+| есть | эпохи 1, 2: запоздавшая запись отклонена |
 
-```text
-no fencing -> ok | ok | ok
-   stored: [(1, 'old primary, before its pause'), (2, 'new primary elected'), (1, 'old primary wakes up, still thinks it leads')]
-fencing -> ok | ok | REJECTED (stale epoch 1 < 2)
-   stored: [(1, 'old primary, before its pause'), (2, 'new primary elected')]
-```
+Эпоха — основа выбора лидера в [Raft](../08-consensus-and-raft/overview.ru.md) (там она называется term).
 
-Без ограждения запись «проснувшегося» старого ведущего **принята** и смешалась с данными нового. С ограждением она отклонена: `REJECTED (stale epoch 1 < 2)`. Эпоха — основа выбора лидера в [Raft](../08-consensus-and-raft/overview.ru.md) (там она называется term).
 
 ## Сравнение схем
 
@@ -131,4 +95,3 @@ fencing -> ok | ok | REJECTED (stale epoch 1 < 2)
 - Schneider. Implementing Fault-Tolerant Services Using the State Machine Approach, ACM Computing Surveys 1990
 - DeCandia et al. Dynamo: Amazon's Highly Available Key-value Store, SOSP 2007
 - Martin Kleppmann. Designing Data-Intensive Applications, chapters 5 and 8 (O'Reilly)
-- Python: itertools.combinations

@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: databases-internals
 tags: [databases-internals, storage-engine, btree, lsm-tree, mvcc, wal]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 default_level: 4
 status: draft
 updated: 2026-12-28
@@ -26,9 +26,9 @@ The track explains how databases work inside: how data lies on disk, how indexes
 
 | What | Tool |
 |---|---|
-| Example language | Python 3.14: small models of the data structures |
+| Examples | diagrams, step-by-step traces and arithmetic; SQL and SQLite where the behaviour of a real DBMS matters. Executable code is only in the project of module 15 (Python) |
 | Observing a real database | PostgreSQL in a container (`pageinspect`, `EXPLAIN`) |
-| Module code | levels 1–4 without `code/`; examples inside the documents |
+| The `code/` folder | not used at levels 1–4; everything is inside the documents |
 
 ## Roadmap
 

@@ -7,9 +7,9 @@ doc: advanced
 slug: 15-byzantine-faults
 part: 3
 tags: [byzantine-faults, bft, pbft, quorum, consensus, blockchain, proof-of-work, message-authentication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Byzantine faults: advanced theory
@@ -24,85 +24,53 @@ updated: 2026-12-16
 
 | Phase | What happens | Why |
 |---|---|---|
-| pre-prepare | the leader assigns the request a number and broadcasts it | ordering |
+| pre-prepare | the leader assigns a number to the request and sends it out | ordering |
 | prepare | replicas confirm to each other that they saw it | at most one value per number |
-| commit | replicas confirm they collected a prepare quorum | the decision survives a leader change |
+| commit | replicas confirm that they collected a prepare quorum | the decision survives a change of leader |
 
-```python
-def pbft(n, f, proposals):
-    """proposals: what the (possibly lying) primary sends to each replica. f replicas vote for everything."""
-    q = 2 * f + 1
-    honest = list(proposals)
-    decided = {}
-    prepared = {}
-    for r in honest:
-        v = proposals[r]
-        votes = sum(proposals[o] == v for o in honest) + f      # honest PREPAREs for v + faulty ones
-        prepared[r] = v if votes >= q else None
-    for r in honest:
-        v = prepared[r]
-        commits = sum(prepared[o] == v for o in honest) + f
-        decided[r] = v if v is not None and commits >= q else None
-    return decided
-
-print("honest primary: ", pbft(4, 1, {1: "x", 2: "x", 3: "x"}))
-print("lying primary:  ", pbft(4, 1, {1: "x", 2: "x", 3: "y"}))
-print("split in half:  ", pbft(4, 1, {1: "x", 2: "y", 3: "z"}))
+```mermaid
+sequenceDiagram
+    participant Cl as Client
+    participant P as Leader (R0)
+    participant R1
+    participant R2
+    participant R3 as R3 (faulty)
+    Cl->>P: request x
+    P->>R1: pre-prepare x
+    P->>R2: pre-prepare x
+    P->>R3: pre-prepare x
+    Note over P,R3: prepare — all to all, a quorum of 2f+1 is needed
+    Note over P,R3: commit — all to all, a quorum of 2f+1 is needed
+    R1-->>Cl: reply
+    R2-->>Cl: reply
 ```
 
-```text
-honest primary:  {1: 'x', 2: 'x', 3: 'x'}
-lying primary:   {1: 'x', 2: 'x', 3: None}
-split in half:   {1: None, 2: None, 3: None}
-```
+What three honest replicas decide with `n = 4`, `f = 1`, a quorum of 3, when the faulty one votes for everything:
 
-An honest leader: everyone decides `x`. A lying leader: those who got the majority decide `x`, the third replica decides nothing (it catches up later). If the leader splits everyone, nobody decides: safety holds, and a **view change** will pick a new leader. The model is simplified: no view change, sequence numbers or delays.
+| The leader sent | Replica 1 | Replica 2 | Replica 3 |
+|---|---|---|---|
+| `x`, `x`, `x` (honest) | `x` | `x` | `x` |
+| `x`, `x`, `y` | `x` | `x` | no decision |
+| `x`, `y`, `z` | no decision | no decision | no decision |
 
-Now shrink the quorum to `f+1`:
+With an honest leader everyone decides `x`. With a lying leader those who got the majority decide `x`, the third replica decides nothing (it catches up later). If the leader split everyone, nobody decides: safety is preserved and a **view change** picks a new leader. The walkthrough is simplified: no view change, numbers or delays.
 
-```python
-def pbft_small_quorum(proposals, q, f=1):
-    out = {}
-    for r, v in proposals.items():
-        votes = sum(p == v for p in proposals.values()) + f
-        out[r] = v if votes >= q else None
-    return out
+With a quorum of `f + 1 = 2` the same thing falls apart. The leader sent `x`, `x`, `y`: replicas 1 and 2 collect three votes each for `x`, while replica 3 has two votes for `y` (its own and the faulty node's) and decides too. Honest replicas accepted different values.
 
-print("quorum f+1:", pbft_small_quorum({1: "x", 2: "x", 3: "y"}, q=2))
-```
-
-```text
-quorum f+1: {1: 'x', 2: 'x', 3: 'y'}
-```
-
-Honest replicas accepted different values.
 
 ## What signatures and MACs give
 
-```python
-import hmac, hashlib
+Real BFT uses public-key signatures or a MAC per pair of nodes. The signed data includes the view number, the request number, the value and the phase type.
 
-KEYS = {"A": b"key-a", "B": b"key-b"}        # real BFT uses public-key signatures or per-pair MACs
+| What arrived with the tag of node `A` for `view=1 seq=7 value=x` | Check |
+|---|---|
+| the same message | passes |
+| the value altered: `value=y` | fails |
+| replayed in another view: `view=2` | fails |
+| `A` itself signed both `value=x` and `value=y` | both pass |
 
-def sign(node, msg):
-    return hmac.new(KEYS[node], msg.encode(), hashlib.sha256).hexdigest()[:16]
+An altered message or one replayed in another view fails the check because the view number is part of the signed data. But a traitor can still sign two different messages — that is a provable lie, noticed by comparing messages. More on [MACs](../../../cryptography/modules/02-hashes-and-mac/basics.en.md) and [signatures](../../../cryptography/modules/06-digital-signatures/basics.en.md).
 
-def verify(node, msg, tag):
-    return hmac.compare_digest(sign(node, msg), tag)
-
-tag = sign("A", "view=1 seq=7 value=x")
-print("original:", verify("A", "view=1 seq=7 value=x", tag))
-print("altered: ", verify("A", "view=1 seq=7 value=y", tag))
-print("replayed in another view:", verify("A", "view=2 seq=7 value=x", tag))
-```
-
-```text
-original: True
-altered:  False
-replayed in another view: False
-```
-
-A message altered or replayed in another view fails verification because the view number is part of the signed data. But a traitor can still sign two different messages — a provable lie, noticed by comparing messages. More on [MACs](../../../cryptography/modules/02-hashes-and-mac/basics.en.md) and [signatures](../../../cryptography/modules/06-digital-signatures/basics.en.md).
 
 ## The price
 
@@ -110,46 +78,18 @@ The prepare and commit phases are all-to-all, `O(n²)` messages, so classic PBFT
 
 ## Blockchains: an overview
 
-In an open network nobody registers participants, and one adversary can create thousands of identities (a **Sybil attack**). A vote is therefore tied to a resource: **proof of work** (computation) or **proof of stake** (a deposit).
+In an open network nobody registers participants and one adversary can create thousands of identities (**Sybil attack**). A vote is therefore tied to a resource: **proof of work** (computation) or **proof of stake** (a deposit).
 
-```python
-def block_hash(prev, data, nonce):
-    return hashlib.sha256(f"{prev}|{data}|{nonce}".encode()).hexdigest()
+Every block holds the hash of the previous one; in proof of work a miner searches for a `nonce` such that the block hash starts with a given number of zeros.
 
-def mine(prev, data, zeros=4):
-    nonce = 0
-    while not block_hash(prev, data, nonce).startswith("0" * zeros):
-        nonce += 1
-    return nonce, block_hash(prev, data, nonce)
-
-def build(items):
-    chain, prev = [], "genesis"
-    for d in items:
-        nonce, hsh = mine(prev, d)
-        chain.append((prev, d, nonce, hsh)); prev = hsh
-    return chain
-
-def valid(chain):
-    prev = "genesis"
-    for p, d, nonce, hsh in chain:
-        if p != prev or block_hash(p, d, nonce) != hsh or not hsh.startswith("0000"):
-            return False
-        prev = hsh
-    return True
-
-chain = build(["a->b 5", "b->c 2", "c->a 1"])
-print("valid:", valid(chain))
-p, d, nonce, hsh = chain[0]
-chain[0] = (p, "a->b 500", nonce, hsh)
-print("after editing block 0:", valid(chain))
+```mermaid
+flowchart LR
+    B0["block 0: a→b 5, nonce, hash0"] --> B1["block 1: prev = hash0, hash1"] --> B2["block 2: prev = hash1, hash2"]
+    X["edit of block 0: a→b 500"] -.->|hash0 changes| B1
 ```
 
-```text
-valid: True
-after editing block 0: False
-```
+The chain of hashes makes a change of the past visible: to hide an edit one has to redo the work of this and all following blocks. Finality in proof of work is **probabilistic** — a block is the safer the deeper it is; in BFT protocols with a quorum it is deterministic. ⚠️ From literature.
 
-A hash chain makes changing the past visible: to hide an edit one must redo the work of that and all later blocks. Finality under proof of work is **probabilistic** — the deeper a block, the safer; in quorum-based BFT protocols it is deterministic. ⚠️ From literature.
 
 ## Related materials
 

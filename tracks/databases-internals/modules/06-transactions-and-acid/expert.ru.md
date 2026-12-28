@@ -7,9 +7,9 @@ doc: expert
 slug: 06-transactions-and-acid
 part: 2
 tags: [transactions, acid, atomicity, isolation, serializability, snapshot-isolation, write-skew, savepoint, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Транзакции и ACID: экспертная теория
@@ -32,7 +32,7 @@ updated: 2026-12-15
 
 **DDL внутри транзакции.** PostgreSQL выполняет большинство DDL транзакционно (создание таблицы можно откатить); во многих других СУБД DDL фиксируется неявно.
 
-> ⚠️ Проверить: внутреннее устройство 2PL, SSI и сложность view serializability описано по документации и литературе (Bernstein, Hadzilacos, Goodman; Berenson и др.); запуском проверены модели графа предшествования и поведение PostgreSQL/SQLite из примеров.
+> ⚠️ Проверить: внутреннее устройство 2PL, SSI и сложность view serializability описано по документации и литературе (Bernstein, Hadzilacos, Goodman; Berenson и др.); поведение PostgreSQL и SQLite из примеров проверено запуском.
 
 ## Справочник
 
@@ -52,8 +52,8 @@ updated: 2026-12-15
 
 | СУБД | Умолчание | Заметки |
 |---|---|---|
-| PostgreSQL 17 | `READ COMMITTED` (проверено) | `READ UNCOMMITTED` = `READ COMMITTED` (проверено); `REPEATABLE READ` — изоляция снимков; `SERIALIZABLE` — SSI |
-| SQLite | сериализуемая (один писатель) | `BEGIN IMMEDIATE` берёт блокировку записи (проверено) |
+| PostgreSQL 17 | `READ COMMITTED` | `READ UNCOMMITTED` = `READ COMMITTED`; `REPEATABLE READ` — изоляция снимков; `SERIALIZABLE` — SSI |
+| SQLite | сериализуемая (один писатель) | `BEGIN IMMEDIATE` берёт блокировку записи |
 | MySQL (InnoDB) | `REPEATABLE READ` | ⚠️ Проверить: не запускалось |
 | SQL Server | `READ COMMITTED` | ⚠️ Проверить: блокировочный по умолчанию; снимки включаются настройками; не запускалось |
 | Oracle | `READ COMMITTED` | ⚠️ Проверить: нет `REPEATABLE READ`; не запускалось |
@@ -62,7 +62,7 @@ updated: 2026-12-15
 
 ### Подвох 1. Ошибка прерывает всю транзакцию
 
-После ошибки в PostgreSQL следующие команды дают `current transaction is aborted`; `COMMIT` работает как `ROLLBACK` (проверено). Нужен `SAVEPOINT`, чтобы продолжить.
+После ошибки в PostgreSQL следующие команды дают `current transaction is aborted`; `COMMIT` работает как `ROLLBACK`. Нужен `SAVEPOINT`, чтобы продолжить.
 
 ### Подвох 2. `READ UNCOMMITTED` не читает «грязное»
 
@@ -70,11 +70,11 @@ updated: 2026-12-15
 
 ### Подвох 3. Снимок не обновляется
 
-На `REPEATABLE READ` строка S1, зафиксированная после снимка, остаётся невидимой до конца транзакции (проверено).
+На `REPEATABLE READ` строка S1, зафиксированная после снимка, остаётся невидимой до конца транзакции.
 
 ### Подвох 4. Перекос записи проходит на изоляции снимков
 
-Две транзакции, читающие общее и пишущие разное, не конфликтуют по записи; граф предшествования с циклом (проверено моделью).
+Две транзакции, читающие общее и пишущие разное, не конфликтуют по записи; граф предшествования с циклом.
 
 ### Подвох 5. Согласованность — не только ограничения
 
@@ -103,7 +103,7 @@ Atomicity (всё или ничего), Consistency (инварианты), Isol
 
 </details>
 
-**2. (Подвох) (Подвох) Что делает `COMMIT` в прерванной транзакции PostgreSQL?**
+**2. (Подвох) Что делает `COMMIT` в прерванной транзакции PostgreSQL?**
 
 <details><summary>Ответ</summary>
 
@@ -127,7 +127,7 @@ Atomicity (всё или ничего), Consistency (инварианты), Isol
 
 </details>
 
-**5. (Подвох) (Подвох) Видит ли `READ UNCOMMITTED` в PostgreSQL незафиксированные данные?**
+**5. (Подвох) Видит ли `READ UNCOMMITTED` в PostgreSQL незафиксированные данные?**
 
 <details><summary>Ответ</summary>
 
@@ -155,7 +155,7 @@ Atomicity (всё или ничего), Consistency (инварианты), Isol
 
 <details><summary>Ответ</summary>
 
-6 (проверено перебором).
+6.
 
 </details>
 
@@ -167,7 +167,7 @@ Atomicity (всё или ничего), Consistency (инварианты), Isol
 
 </details>
 
-**10. (Подвох) (Подвох) Что такое перекос записи и сможет ли `REPEATABLE READ` в PostgreSQL его предотвратить?**
+**10. (Подвох) Что такое перекос записи и сможет ли `REPEATABLE READ` в PostgreSQL его предотвратить?**
 
 <details><summary>Ответ</summary>
 

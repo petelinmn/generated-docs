@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, multicore, cache-coherence, memory-model, atomics]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Multicore and memory models: advanced
@@ -22,74 +22,30 @@ updated: 2026-12-08
 
 Each copy of a line is Modified, Exclusive, Shared or Invalid. A write invalidates other copies.
 
-```python
-class Line:
-    def __init__(self, cores):
-        self.state = ["I"] * cores
+One line and three cores:
 
-    def read(self, core):
-        if self.state[core] == "I":
-            others = [i for i, s in enumerate(self.state) if s != "I"]
-            for i in others:
-                self.state[i] = "S"                      # a modified copy is written back
-            self.state[core] = "S" if others else "E"
-        return self.state[:]
-
-    def write(self, core):
-        self.state = ["I"] * len(self.state)             # invalidate all other copies
-        self.state[core] = "M"
-        return self.state[:]
-
-line = Line(3)
-print(line.read(0))
-print(line.read(1))
-print(line.write(1))
-print(line.read(2))
-```
-
-```text
-['E', 'I', 'I']
-['S', 'S', 'I']
-['I', 'M', 'I']
-['I', 'S', 'S']
-```
+| Action | Core 0 | Core 1 | Core 2 |
+|---|---|---|---|
+| core 0 reads | E | I | I |
+| core 1 reads | S | S | I |
+| core 1 writes | I | M | I |
+| core 2 reads | I | S | S |
 
 ## Reordering
 
 The classic test: each thread writes its variable and reads the other's. Under sequential consistency two zeros are impossible; on real hardware, where a load may pass a store, they are possible.
 
-```python
-from itertools import permutations
+Initially `x = 0` and `y = 0`.
 
-T1 = [("store", "x"), ("load", "y", "r1")]
-T2 = [("store", "y"), ("load", "x", "r2")]
+| Thread 1 | Thread 2 |
+|---|---|
+| `x = 1` | `y = 1` |
+| `r1 = y` | `r2 = x` |
 
-def run(order):
-    memory, regs = {"x": 0, "y": 0}, {}
-    for op in order:
-        if op[0] == "store":
-            memory[op[1]] = 1
-        else:
-            regs[op[2]] = memory[op[1]]
-    return regs["r1"], regs["r2"]
-
-def outcomes(t1_orders, t2_orders):
-    seen = set()
-    for a in t1_orders:
-        for b in t2_orders:
-            for mix in set(permutations([0, 0, 1, 1])):
-                queues = [list(a), list(b)]
-                seen.add(run([queues[i].pop(0) for i in mix]))
-    return sorted(seen)
-
-print(outcomes([T1], [T2]))                                  # sequential consistency
-print(outcomes([T1, T1[::-1]], [T2, T2[::-1]]))              # a load may pass an earlier store
-```
-
-```text
-[(0, 1), (1, 0), (1, 1)]
-[(0, 0), (0, 1), (1, 0), (1, 1)]
-```
+| Model | Possible pairs `(r1, r2)` |
+|---|---|
+| sequential consistency | (0, 1), (1, 0), (1, 1) |
+| a load may pass an earlier store | (0, 0), (0, 1), (1, 0), (1, 1) |
 
 ## Compare and swap
 

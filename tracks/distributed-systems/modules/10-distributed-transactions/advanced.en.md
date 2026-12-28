@@ -7,9 +7,9 @@ doc: advanced
 slug: 10-distributed-transactions
 part: 2
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed transactions: advanced
@@ -20,31 +20,28 @@ updated: 2026-12-15
 
 ## 3PC and why it does not save us
 
-**Three-phase commit** adds a "pre-commit" phase so that on a coordinator crash the participants can decide themselves: if anyone saw a pre-commit — commit, otherwise — abort.
+**Three-phase commit** adds a pre-commit phase so that participants can decide on their own when the coordinator crashes: if someone saw pre-commit, commit; otherwise abort.
 
-```python
-def termination_3pc(states):
-    """3PC recovery by a group of participants that cannot reach the coordinator."""
-    if "precommitted" in states: return "commit"
-    return "abort"                                                          # nobody saw a pre-commit, so nobody could have committed
+The coordinator managed to send pre-commit only to participant P0, after which the network split into `{P0}` and `{P1, P2}`:
 
-# the coordinator sent pre-commit to P0 only, then the network split {P0} | {P1, P2}
-left, right = termination_3pc(["precommitted"]), termination_3pc(["uncertain", "uncertain"])
-print("group {P0}:", left)
-print("group {P1, P2}:", right)
-print("split-brain:", left != right)
-# without a partition (a real crash) every group sees the same or consistent states
-print("crash only, everyone sees all states:", termination_3pc(["precommitted", "uncertain", "uncertain"]))
+```mermaid
+flowchart LR
+    subgraph L["group P0"]
+      P0["P0: saw pre-commit"] --> C[commit]
+    end
+    subgraph R["group P1, P2"]
+      P1["P1, P2: did not see it"] --> A[abort]
+    end
+    L -. partition .- R
 ```
 
-```text
-group {P0}: commit
-group {P1, P2}: abort
-split-brain: True
-crash only, everyone sees all states: commit
-```
+| Situation | What a group sees | Decision | Agreement |
+|---|---|---|---|
+| only the coordinator crashes | all participants' states | commit everywhere | kept |
+| a network partition | `{P0}`: pre-commit; `{P1, P2}`: none | commit and abort | **broken** |
 
-On a clean crash the rule works. But under a **network partition**, when only P0 received the pre-commit, the group `{P0}` commits while the group `{P1, P2}` aborts: **disagreement**. 3PC avoids blocking at the price of safety under partitions, which is why it is hardly used in practice. The real solution is **consensus for the commit decision** (Paxos Commit, Spanner transactions over Paxos/Raft; ⚠️ from literature, [module 14](../14-spanner-and-newsql/overview.en.md)): the coordinator stops being a single point of failure.
+With a clean crash the rule works. But under a **network partition** the groups reach different decisions: **inconsistency**. 3PC does not block at the price of losing safety under partitions, so it is hardly used in practice. The real solution is **consensus on the commit decision** (Paxos Commit, Spanner transactions over Paxos/Raft; ⚠️ from literature, [module 14](../14-spanner-and-newsql/overview.en.md)): the coordinator stops being a single point of failure.
+
 
 ## Compensations: what counts as a rollback
 

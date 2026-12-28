@@ -7,9 +7,9 @@ doc: basics
 slug: 10-distributed-transactions
 part: 2
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Distributed transactions: basics
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Prerequisites:** [Consensus and Raft](../08-consensus-and-raft/basics.en.md), [Replication basics](../05-replication-basics/basics.en.md) · **Time:** ~3 h
 
-A transaction touching **several nodes** must end identically everywhere: either all applied the changes or none did. This is the **atomic commit** problem. The physical 2PC mechanisms in databases (`PREPARE TRANSACTION`, TrueTime, Calvin) are covered in ["Database internals"](../../../databases-internals/modules/13-distributed-transactions/basics.en.md); here — protocol models and service-level approaches. Output is copied from Python 3.14 runs.
+A transaction touching **several nodes** must end identically everywhere: either all applied the changes or none did. This is the **atomic commit** problem. The physical 2PC mechanisms in databases (`PREPARE TRANSACTION`, TrueTime, Calvin) are covered in ["Database internals"](../../../databases-internals/modules/13-distributed-transactions/basics.en.md); here — protocol models and service-level approaches.
 
 ## What this module is about
 
@@ -35,198 +35,97 @@ By the end of the module the reader can:
 
 ## Two-phase commit (2PC)
 
-A coordinator asks all participants "can you commit?" (phase 1, voting), and only if **all** answered "yes" sends "commit" (phase 2). A "yes" vote is a **promise**: the participant can no longer roll back on its own.
+A coordinator asks all participants "can you commit?" (phase 1, voting), and only if **all** answered "yes" does it send "commit" (phase 2). A "yes" vote is a **promise**: the participant can no longer abort on its own.
 
-```python
-class Participant:
-    def __init__(self, name, can_commit=True):
-        self.name, self.can_commit, self.state = name, can_commit, "init"   # init -> prepared -> committed | aborted
-    def prepare(self):
-        self.state = "prepared" if self.can_commit else "aborted"           # a "yes" vote is a promise: no way back without the coordinator
-        return self.can_commit
-    def decide(self, commit):
-        self.state = "committed" if commit else "aborted"
-
-def two_pc(parts, crash_before_decision=False):
-    votes = [p.prepare() for p in parts]                                    # phase 1: voting
-    if crash_before_decision:
-        return None                                                         # the coordinator dies holding the decision
-    decision = all(votes)
-    for p in parts: p.decide(decision)                                      # phase 2: decision
-    return "commit" if decision else "abort"
+```mermaid
+sequenceDiagram
+    participant C as Coordinator
+    participant P as Participants P0, P1, P2
+    C->>P: phase 1: prepare
+    P-->>C: "yes" or "no" votes
+    alt all "yes"
+        C->>P: phase 2: commit
+    else at least one "no"
+        C->>P: phase 2: abort
+    end
 ```
 
-```python
-class Participant:
-    def __init__(self, name, can_commit=True):
-        self.name, self.can_commit, self.state = name, can_commit, "init"   # init -> prepared -> committed | aborted
-    def prepare(self):
-        self.state = "prepared" if self.can_commit else "aborted"           # a "yes" vote is a promise: no way back without the coordinator
-        return self.can_commit
-    def decide(self, commit):
-        self.state = "committed" if commit else "aborted"
+| Votes | Decision | Participant states |
+|---|---|---|
+| yes, yes, yes | commit | all `committed` |
+| yes, no, yes | abort | all `aborted` |
 
-def two_pc(parts, crash_before_decision=False):
-    votes = [p.prepare() for p in parts]                                    # phase 1: voting
-    if crash_before_decision:
-        return None                                                         # the coordinator dies holding the decision
-    decision = all(votes)
-    for p in parts: p.decide(decision)                                      # phase 2: decision
-    return "commit" if decision else "abort"
+If everyone votes "yes" the commit happens everywhere; one "no" aborts everywhere. Atomicity is achieved.
 
-for label, flags in (("all vote yes", [True, True, True]), ("one votes no", [True, False, True])):
-    parts = [Participant(f"P{i}", f) for i, f in enumerate(flags)]
-    print(f"{label:13} ->", two_pc(parts), [p.state for p in parts])
-```
-
-```text
-all vote yes  -> commit ['committed', 'committed', 'committed']
-one votes no  -> abort ['aborted', 'aborted', 'aborted']
-```
-
-If all vote "yes" — commit everywhere; one "no" — abort everywhere. Atomicity is achieved.
 
 ## The weak spot: a coordinator crash
 
-```python
-class Participant:
-    def __init__(self, name, can_commit=True):
-        self.name, self.can_commit, self.state = name, can_commit, "init"   # init -> prepared -> committed | aborted
-    def prepare(self):
-        self.state = "prepared" if self.can_commit else "aborted"           # a "yes" vote is a promise: no way back without the coordinator
-        return self.can_commit
-    def decide(self, commit):
-        self.state = "committed" if commit else "aborted"
+The coordinator may crash between voting and the decision. A participant that did not get the decision asks the others (the termination protocol):
 
-def two_pc(parts, crash_before_decision=False):
-    votes = [p.prepare() for p in parts]                                    # phase 1: voting
-    if crash_before_decision:
-        return None                                                         # the coordinator dies holding the decision
-    decision = all(votes)
-    for p in parts: p.decide(decision)                                      # phase 2: decision
-    return "commit" if decision else "abort"
-
-parts = [Participant(f"P{i}") for i in range(3)]
-print("coordinator crashed before the decision:", two_pc(parts, crash_before_decision=True))
-print("states:", [p.state for p in parts])
-
-def ask_peers(me, peers):
-    """What a participant can conclude by asking the others (the termination protocol)."""
-    states = {p.state for p in peers}
-    if "committed" in states: return "commit"
-    if "aborted" in states or "init" in states: return "abort"             # someone has not promised anything, or already aborted
-    return "BLOCKED"                                                        # everybody is prepared: only the coordinator knows
-
-print("P0 asks peers (all prepared):", ask_peers(parts[0], parts[1:]))
-parts2 = [Participant(f"P{i}") for i in range(3)]
-parts2[0].prepare(); parts2[1].prepare()                                    # the coordinator died before asking P2
-print("P0 asks peers (P2 never voted):", ask_peers(parts2[0], parts2[1:]))
+```mermaid
+flowchart TD
+    Q[a prepared participant asks peers] --> A{anyone committed?}
+    A -->|yes| C[commit]
+    A -->|no| B{anyone aborted<br/>or not voted yet?}
+    B -->|yes| R[abort]
+    B -->|no, all prepared| X[blocked:<br/>only the coordinator knew the decision]
 ```
 
-```text
-coordinator crashed before the decision: None
-states: ['prepared', 'prepared', 'prepared']
-P0 asks peers (all prepared): BLOCKED
-P0 asks peers (P2 never voted): abort
-```
+| What P0 sees | P0's conclusion |
+|---|---|
+| all participants `prepared` | **blocked** |
+| P2 had not voted yet | abort: without its vote there could be no commit |
 
-The coordinator died between voting and the decision: all three participants are `prepared`. After asking each other, P0 **cannot decide**: only the coordinator knew the decision. The participant is **blocked** — it holds locks until the coordinator returns. But if someone has not voted yet (P2), a decision is possible — abort. This is why 2PC is called a **blocking** protocol.
+When all three participants are `prepared`, P0 **cannot decide**: only the coordinator knew the decision. The participant is **blocked** — it holds its locks until the coordinator returns. That is why 2PC is called a **blocking** protocol.
+
 
 ## Sagas: transactions without locks
 
-In microservices long locks across services are unacceptable. A **saga** is a chain of local transactions, each with a **compensation** (an undo in business terms). On failure the compensations of completed steps run **in reverse order**.
+In microservices long locks across services are unacceptable. A **saga** is a chain of local transactions, each with a **compensation** (an undo by meaning). On an error the compensations of the completed steps run **in reverse order**.
 
-```python
-def run_saga(steps, fail_at=None):
-    """steps: list of (name, action, compensation). Compensations run in reverse order on failure."""
-    log, done = [], []
-    for i, (name, action, comp) in enumerate(steps):
-        if i == fail_at:
-            log.append(f"{name}: FAILED")
-            for n, c in reversed(done):
-                log.append(f"compensate {n}")
-                c()
-            return "rolled back", log
-        action(); log.append(f"{name}: ok"); done.append((name, comp))
-    return "completed", log
+```mermaid
+flowchart LR
+    S1[reserve stock] --> S2[charge card] --> S3[ship]
+    S3 -->|failure| C2[refund] --> C1[release stock]
 ```
 
-```python
-def run_saga(steps, fail_at=None):
-    """steps: list of (name, action, compensation). Compensations run in reverse order on failure."""
-    log, done = [], []
-    for i, (name, action, comp) in enumerate(steps):
-        if i == fail_at:
-            log.append(f"{name}: FAILED")
-            for n, c in reversed(done):
-                log.append(f"compensate {n}")
-                c()
-            return "rolled back", log
-        action(); log.append(f"{name}: ok"); done.append((name, comp))
-    return "completed", log
+| Run | Steps | Stock | Paid | Shipped |
+|---|---|---|---|---|
+| no failures | reserve, charge, ship | 9 | 50 | 1 |
+| failure at shipping | reserve, charge, **failure**, refund, release | 10 | 0 | 0 |
 
-state = {"stock": 10, "paid": 0, "shipped": 0}
-steps = [
-    ("reserve stock", lambda: state.update(stock=state["stock"] - 1), lambda: state.update(stock=state["stock"] + 1)),
-    ("charge card",   lambda: state.update(paid=state["paid"] + 50),  lambda: state.update(paid=state["paid"] - 50)),
-    ("ship",          lambda: state.update(shipped=1),                lambda: state.update(shipped=0)),
-]
-for fail_at in (None, 2):
-    state.update(stock=10, paid=0, shipped=0)
-    result, log = run_saga(steps, fail_at)
-    print(result, "|", "; ".join(log))
-    print("   state:", state)
-```
+The initial state: 10 in stock, 0 paid. On the failure the saga undid the payment and the reservation: the state returned to the initial one. But **intermediate states are visible** between steps (no isolation), and a compensation is not a rollback: money taken is returned by a new operation.
 
-```text
-completed | reserve stock: ok; charge card: ok; ship: ok
-   state: {'stock': 9, 'paid': 50, 'shipped': 1}
-rolled back | reserve stock: ok; charge card: ok; ship: FAILED; compensate charge card; compensate reserve stock
-   state: {'stock': 10, 'paid': 0, 'shipped': 0}
-```
-
-When the saga failed at `ship`, it undid the payment and the reservation: the state returned to the original. But between steps **intermediate states are visible** (no isolation), and a compensation is not a rollback: charged money is returned by a new operation.
 
 ## Outbox: reliable event publishing
 
-How to atomically write an order **and** send an event? A write to the DB and to the broker are two systems; there is no shared transaction. The **transactional outbox** pattern: the event is written to a table of the same DB in **one local transaction** with the order, and a separate "relay" publishes it to the broker and marks it sent.
+How to write an order **and** send an event atomically? The database and the broker are two systems with no common transaction. The **transactional outbox** pattern: the event is written to a table of the same database in **one local transaction** with the order, and a separate relay publishes it to the broker and marks it as sent.
 
-```python
-import random
-def run(crash_prob, seed, orders=200):
-    rng = random.Random(seed)
-    db_orders, outbox, bus = [], [], []
-    for oid in range(orders):                                               # one local transaction writes the order AND the event
-        db_orders.append(oid); outbox.append({"id": oid, "sent": False})
-    restarts = 0
-    while not all(r["sent"] for r in outbox):                              # the relay may crash and start over
-        restarts += 1
-        for row in outbox:
-            if row["sent"]: continue
-            bus.append(row["id"])                                           # publish...
-            if rng.random() < crash_prob: break                             # ...crash BEFORE marking as sent
-            row["sent"] = True
-    processed, seen = [], set()
-    for oid in bus:                                                         # an idempotent consumer
-        if oid in seen: continue
-        seen.add(oid); processed.append(oid)
-    return len(db_orders), len(bus), len(processed), len(set(processed)), restarts
-
-orders, delivered, processed, distinct, restarts = run(0.05, 1)
-print("relay runs (restarts included):", restarts)
-print(f"orders {orders}, messages on the bus {delivered}, processed after dedup {processed}, distinct {distinct}")
-print("duplicates on the bus:", delivered - orders)
-print("lost orders:", orders - distinct)
+```mermaid
+flowchart LR
+    subgraph "one database transaction"
+      O[(orders)]
+      B[(outbox)]
+    end
+    S[service] --> O & B
+    R[relay] -->|reads unsent| B
+    R -->|1. publishes| M[[broker]]
+    R -->|2. marks sent| B
+    M --> C[deduplicating consumer]
 ```
 
-```text
-relay runs (restarts included): 20
-orders 200, messages on the bus 219, processed after dedup 200, distinct 200
-duplicates on the bus: 19
-lost orders: 0
-```
+If the relay crashes between steps 1 and 2, after a restart it publishes the event again. A model: 200 orders, the relay crashes with a 5% probability after publishing.
 
-The relay crashed and restarted 20 times: 19 duplicates reached the bus, but **no order was lost**, and after deduplication by the consumer (idempotency) exactly 200 were processed. The guarantee is "at least once" + an idempotent consumer, not "exactly once".
+| Indicator | Value in the run |
+|---|---|
+| relay runs | 20 |
+| messages on the bus | 219 |
+| duplicates among them | 19 |
+| orders lost | 0 |
+| processed after deduplication | 200 |
+
+**Not a single order is lost**, and after deduplication by the consumer (idempotency) exactly 200 are processed. The guarantee is "at least once" plus an idempotent consumer, not "exactly once".
+
 
 ## Key points
 
@@ -255,91 +154,41 @@ sequenceDiagram
 
 ## A scenario: a checkout saga and an outbox
 
-Part 1: the function `saga` executes the steps in order and on a failure of one compensates the already done ones in reverse order. The order `o-1` passes, for `o-2` shipping fails. Part 2: `place_order` writes an order and an event in one local transaction, then the process "falls" before publishing; `relay` publishes unsent events and a simulated failure before the "sent" mark gives a duplicate. The consumer remembers the identifiers of processed events. The script `checkout.py` uses only the standard library (Python 3.13):
+**Part 1: a saga.** Three services: payment, stock, shipping. Order `o-1` goes through, for `o-2` shipping fails.
 
-```python
-class Service:
-    def __init__(self, name, fail_on=None):
-        self.name, self.fail_on, self.state = name, fail_on, {}
-    def do(self, order):
-        if self.fail_on == order:
-            raise RuntimeError(f"{self.name} failed for {order}")
-        self.state[order] = "done"
-    def undo(self, order):
-        self.state[order] = "compensated"
+| Service | `o-1` | `o-2` |
+|---|---|---|
+| payment | done | compensated (second) |
+| stock | done | compensated (first) |
+| shipping | done | failed, no record |
 
-def saga(order, steps):
-    """Run the steps in order; if one fails, compensate the finished ones in reverse order."""
-    done = []
-    for s in steps:
-        try:
-            s.do(order)
-            done.append(s)
-        except RuntimeError as e:
-            for d in reversed(done):
-                d.undo(order)
-            return f"{order}: aborted ({e}); compensated {[d.name for d in reversed(done)]}"
-    return f"{order}: completed"
+**Part 2: outbox.** Order `o-3` and the event are written in one local transaction, then the process crashes before publishing.
 
-print("1. saga: the third step fails")
-payment, stock, shipping = Service("payment"), Service("stock"), Service("shipping", fail_on="o-2")
-for o in ("o-1", "o-2"):
-    print(" ", saga(o, [payment, stock, shipping]))
-print("  states:", {s.name: s.state for s in (payment, stock, shipping)})
-
-print("2. outbox: the order and the event are written in ONE local transaction")
-db = {"orders": [], "outbox": []}
-def place_order(order, crash_after_commit=False):
-    db["orders"].append(order)
-    db["outbox"].append({"id": f"evt-{order}", "type": "OrderPlaced", "sent": False})   # same transaction
-    if crash_after_commit:
-        raise SystemExit("crash after commit, before publishing")
-
-broker, delivered = [], 0
-def relay():
-    """Publishes unsent events; a crash between publish and mark-as-sent causes a duplicate (at-least-once)."""
-    for e in db["outbox"]:
-        if not e["sent"]:
-            broker.append(e["id"])
-            e["sent"] = True
-
-try:
-    place_order("o-3", crash_after_commit=True)
-except SystemExit as e:
-    print("  ", e)
-print("  order stored:", db["orders"], "| event waiting in the outbox:", [e["id"] for e in db["outbox"] if not e["sent"]])
-relay()
-db["outbox"][0]["sent"] = False                      # simulate: crash before mark-as-sent -> will be sent again
-relay()
-print("  broker received:", broker)
-
-processed, effects = set(), []
-for evt in broker:                                   # an idempotent consumer
-    if evt in processed:
-        continue
-    processed.add(evt)
-    effects.append(evt)
-print("  consumer applied each event once:", effects)
+```mermaid
+sequenceDiagram
+    participant S as Service
+    participant D as Database
+    participant R as Relay
+    participant B as Broker
+    participant C as Consumer
+    S->>D: order o-3 and event evt-o-3 (one transaction)
+    Note over S: crash before publishing
+    R->>D: there is an unsent event
+    R->>B: evt-o-3
+    Note over R: failure before marking "sent"
+    R->>B: evt-o-3 again
+    B->>C: evt-o-3, evt-o-3
+    Note over C: the second time the id is already known: skip
 ```
 
-```text
-1. saga: the third step fails
-  o-1: completed
-  o-2: aborted (shipping failed for o-2); compensated ['stock', 'payment']
-  states: {'payment': {'o-1': 'done', 'o-2': 'compensated'}, 'stock': {'o-1': 'done', 'o-2': 'compensated'}, 'shipping': {'o-1': 'done'}}
-2. outbox: the order and the event are written in ONE local transaction
-   crash after commit, before publishing
-  order stored: ['o-3'] | event waiting in the outbox: ['evt-o-3']
-  broker received: ['evt-o-3', 'evt-o-3']
-  consumer applied each event once: ['evt-o-3']
-```
 
 ### Walkthrough
 
-- The saga: the order `o-1` was done by all three steps. For `o-2` shipping failed and the saga cancelled stock and payment in reverse order (`compensated ['stock', 'payment']`). The final states show `compensated` for `o-2` in payment and stock and no record in shipping. There is no common lock: while the saga ran another request could see "paid but not shipped". This intermediate result is the price of a saga against 2PC where everything is frozen until the decision.
-- A compensation is not a rollback: a refund is a new operation which itself can fail so it is made idempotent and repeated until success. Some actions cannot be compensated (a sent letter) and they are put at the end of a saga.
-- Outbox: the order and the event are written by one local transaction so they cannot diverge. The process fell before publishing but the event stayed in the "box" (`event waiting in the outbox`) and will be published after a restart. Without this scheme an order could be saved without an event or an event without an order.
-- Publishing gives "at least once": the event came to the broker twice. A consumer with a table of processed identifiers applied it once. This is how the "exactly once" effect is composed of retries and idempotency (see [module 03](../03-communication/basics.en.md)).
+- Saga: order `o-1` completed all three steps. For `o-2` shipping failed, and the saga undid stock and payment in reverse order. There is no global lock: while the saga was running another request could see "paid but not shipped". This intermediate result is the price of a saga compared with 2PC, where everything is frozen until the decision.
+- A compensation is not a rollback: a refund is a new operation that may itself fail, so it is made idempotent and retried until success. Some actions cannot be compensated (a sent letter), and they are put at the end of the saga.
+- Outbox: the order and the event are written in one local transaction, so they cannot diverge. The process crashed before publishing, but the event stayed in the outbox and will be published after a restart. Without this scheme an order could be saved without an event or an event without an order.
+- Publishing gives "at least once": the event reached the broker twice. A consumer with a table of processed ids applied it once. This is how the "exactly once" effect is built from retries and idempotency (see [module 03](../03-communication/basics.en.md)).
+
 
 ## When to use what
 
@@ -355,18 +204,19 @@ Comparison: 2PC is "all or nobody while the coordinator is alive", a saga is "al
 
 ## Try it yourself
 
-1. Make payment (the first step) fail. What is compensated?
-2. Remove the `processed` check from the consumer. How many effects result?
-3. Why can one not simply publish the event in the handler after the database write?
+1. Payment (the first step of the saga) fails. What is compensated?
+2. The consumer does not check the ids of processed events. How many effects appear in part 2?
+3. Why can one not simply publish the event inside the handler, after writing to the database?
 
 <details>
 <summary>Answers</summary>
 
-1. Nothing: the list of done steps is empty, `compensated []`. A failure of the first step needs no rollback.
-2. Two identical effects: a repeated delivery is applied twice (for example two letters to the customer).
-3. The process may fall between the write and publishing: the order is saved, there is no event and nobody will learn about it. Writing the event in the same transaction removes this gap.
+1. Nothing: the list of completed steps is empty. A failure of the first step needs no rollback.
+2. Two identical effects: a redelivered event is applied twice (for example two letters to the customer).
+3. The process may crash between the write and the publication: the order is saved, there is no event, and nobody learns about it. Writing the event in the same transaction removes this gap.
 
 </details>
+
 
 ## Summary
 

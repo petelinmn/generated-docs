@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, profiling, benchmarking, spectre, side-channel]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Измерение производительности и аппаратные уязвимости: экспертная теория
@@ -22,32 +22,21 @@ updated: 2026-12-08
 
 **Flush+Reload.** Атакующий вытесняет строки общей памяти, даёт жертве поработать и измеряет, какая строка читается быстро — значит, её трогали.
 
-**Spectre v1.** Предсказатель обучают считать проверку границ истинной; затем спекулятивно читается чужой байт и кодируется в кеш. Ниже — упрощённая модель на Python, не настоящая атака.
+**Spectre v1.** Предсказатель обучают считать проверку границ истинной; затем спекулятивно читается чужой байт и кодируется в кеш. Ниже — упрощённая схема атаки.
 
-```python
-import random
-
-SECRET = b"K3Y"
-public = bytes(16)
-memory = public + SECRET
-cache = set()
-
-def victim(index, speculate):
-    if index < len(public):                    # the bounds check
-        return
-    if speculate:                              # the CPU guessed "in bounds" and ran ahead
-        cache.add(memory[index])               # touches a line chosen by the secret byte
-
-def attacker(index):
-    cache.clear()                              # flush
-    victim(index, speculate=True)
-    return next(v for v in range(256) if v in cache)      # reload: which line is fast?
-
-print(bytes(attacker(len(public) + i) for i in range(len(SECRET))))
-```
-
-```text
-b'K3Y'
+```mermaid
+sequenceDiagram
+    participant A as Атакующий
+    participant P as Процессор
+    participant C as Кеш
+    A->>P: вызовы с допустимым индексом обучают предсказатель
+    A->>C: вытеснить линии пробного массива
+    A->>P: вызов с индексом за границей массива
+    P->>P: спекулятивно читает чужой байт
+    P->>C: загружает линию, номер которой равен значению байта
+    Note over P: проверка границ отменяет результат, линия в кеше остаётся
+    A->>C: измерить время доступа к каждой линии
+    C-->>A: быстрая линия выдаёт значение байта
 ```
 
 **Meltdown** использовал то, что на уязвимых процессорах проверка прав доступа действовала позже спекулятивного чтения, позволяя читать память ядра. Защита — разделение таблиц страниц ядра и пользователя (KPTI).
@@ -89,21 +78,12 @@ True False
 
 ### Скоординированное упущение
 
-```python
-def measured(stall_at, stall_ms, interval=10, n=100):
-    closed_loop = [stall_ms if i == stall_at else 1 for i in range(n)]     # waits, then sends the next
-    open_loop = closed_loop[:]
-    for k in range(1, stall_ms // interval):
-        if stall_at + k < n:
-            open_loop[stall_at + k] = stall_ms - k * interval              # requests that should have been sent
-    return sum(x > 100 for x in closed_loop), sum(x > 100 for x in open_loop)
+Сервер отвечает за 1 мс, запросы должны уходить каждые 10 мс, всего 100; на 50-м сервер зависает на 400 мс.
 
-print(measured(50, 400))
-```
-
-```text
-(1, 30)
-```
+| Как устроен генератор нагрузки | Запросов с задержкой больше 100 мс |
+|---|---|
+| ждёт ответа перед следующим запросом | 1 |
+| отправляет по расписанию и считает задержку от запланированного момента | 30 |
 
 Генератор, ждущий ответа перед следующим запросом, не отправляет запросы во время зависания и приукрашивает задержки.
 

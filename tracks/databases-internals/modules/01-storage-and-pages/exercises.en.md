@@ -8,14 +8,14 @@ slug: 01-storage-and-pages
 part: 1
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: storage and pages
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Calculation tasks and checks in a database; answers are under spoilers.
 
 ## 1. Estimate the page count
 
@@ -29,39 +29,39 @@ How many bytes does a row take together with its slot?
 
 <details><summary>Solution</summary>
 
-Row: 24 + 100 = 124 bytes (aligned to 8 — 128), plus a 4-byte slot → 132. Per page: (8192 − 24) / 132 ≈ 61 rows. Pages: 1,000,000 / 61 ≈ 16,400, about 128 MB. The model gave 78 rows per 8 KB page because it has no 24-byte row header.
+Row: 24 + 100 = 124 bytes (aligned to 8 — 128), plus a 4-byte slot → 132. Per page: (8192 − 24) / 132 ≈ 61 rows. Pages: 1,000,000 / 61 ≈ 16,400, about 128 MB. The example of the basics gave 78 rows per 8 KB page because it has no 24-byte row header.
 
 </details>
 
 ## 2. Compacting a page
 
-Add a `free_total()` method to the `SlottedPage` model that returns total free space including the "holes" of deleted rows, and show that after `delete` it is larger than `free_space()`.
+For the page of the basics derive a formula for the total free space including the "holes" of deleted rows and compare it with the contiguous free space after deleting slot 1.
 
 <details><summary>Hint</summary>
 
-The sum of the lengths of live rows.
+Only the sum of the lengths of live rows and the number of slots are needed.
 
 </details>
 
 <details><summary>Solution</summary>
 
-`def free_total(self): return self.size - self.HEADER - self.SLOT * len(self.slots) - sum(s[1] for s in self.slots if s)`. After deleting slot 1 from the example the result is larger than `free_space()` by the length of the removed row; `compact()` makes them equal.
+Total free space = page size − header − 4 × number of slots − sum of the lengths of live rows. After deleting slot 1: `8192 − 8 − 12 − (5 + 7) = 8160` bytes against 8149 contiguous — the difference equals the length of the removed row (11). Compaction makes the two numbers equal.
 
 </details>
 
 ## 3. Hit ratio
 
-Change the `LRUPool` model so that it counts evictions, and find at what number of frames the hit ratio on the 90/10 workload from the example exceeds 95%.
+For the 90/10 workload of the basics (100 hot and 9900 cold pages) estimate at what number of frames the hit ratio exceeds 95%.
 
 <details><summary>Hint</summary>
 
-Try pool sizes in steps of 50.
+The hot pages are already in the pool; what do the other frames give?
 
 </details>
 
 <details><summary>Solution</summary>
 
-Add an `evictions` counter in the `popitem` branch. Trying `frames` from 100 to 2000 shows the hit ratio grows slowly once the pool already holds the hot set: further growth comes only from cold pages.
+The hot pages give 90% of hits. The other frames hold cold pages, and the chance of a hit on a cold read is about the share of cold pages in the pool: `0.9 + 0.1 × (F − 100) / 9900`. To get 95% half of the cold pages must be held — about 5000 frames. This is a rough estimate, but the conclusion holds: once the hot set is in the pool the hit ratio grows slowly.
 
 </details>
 

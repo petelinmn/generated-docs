@@ -7,9 +7,9 @@ doc: basics
 slug: 07-mvcc
 part: 2
 tags: [mvcc, row-versions, snapshot, vacuum, dead-tuples, hot-update, bloat, xid-wraparound, visibility]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # MVCC: basics
@@ -20,126 +20,71 @@ updated: 2026-12-15
 
 **Prerequisites:** [Transactions and ACID](../06-transactions-and-acid/basics.en.md), [Storage and pages](../01-storage-and-pages/basics.en.md) · **Time:** ~2 h
 
-**MVCC** (multi-version concurrency control) solves one problem: readers must not wait for writers, nor writers for readers. Instead of one copy of a row the database keeps several **versions**; each transaction sees the version that was current at the moment of its snapshot. The module builds a small MVCC store in Python 3.14 and then finds the same mechanisms in PostgreSQL 17.5 pages. Output is copied from a run.
+**MVCC** (multi-version concurrency control) solves one problem: readers must not wait for writers, nor writers for readers. Instead of one copy of a row the database keeps several **versions**; each transaction sees the version that was current at the moment of its snapshot. The module walks through these rules step by step and then finds the same mechanisms in PostgreSQL 17.5 pages.
 
-## Row versions in a model
+## Row versions and snapshot
 
-A version is a triple `(xmin, xmax, value)`: `xmin` is the transaction that created the version, `xmax` the transaction that deleted or replaced it (`None` if the version is alive). A transaction starts with a **snapshot**: the set of already committed transactions. A version is visible if its creator committed before the snapshot (or is the transaction itself) and the deleter did not.
+A version is a triple `(xmin, xmax, value)`: `xmin` is the transaction that created the version, `xmax` the transaction that deleted or replaced it (empty while the version is alive). A transaction starts with a **snapshot**: the set of already committed transactions. A version is visible if its creator committed before the snapshot (or is the transaction itself) and the deleting one did not.
 
-```python
-class Conflict(Exception):
-    pass
-
-class Store:
-    """A toy MVCC store: every key has a chain of versions (xmin, xmax, value)."""
-    def __init__(self):
-        self.versions = {}          # key -> list of [xmin, xmax, value]
-        self.committed = set()      # ids of committed transactions
-        self.aborted = set()
-        self.active = {}            # xid -> snapshot (frozenset of xids committed at start)
-        self.next_xid = 1
-
-    def begin(self):
-        xid = self.next_xid; self.next_xid += 1
-        self.active[xid] = frozenset(self.committed)
-        return xid
-
-    def _sees(self, xid, v):
-        snap, (xmin, xmax, _) = self.active[xid], v
-        made = xmin == xid or xmin in snap                     # creator is me or was committed before my snapshot
-        gone = xmax is not None and (xmax == xid or xmax in snap)   # deleter is me or was committed before my snapshot
-        return made and not gone
-
-    def read(self, xid, key):
-        for v in self.versions.get(key, []):
-            if self._sees(xid, v):
-                return v[2]
-        return None
-
-    def write(self, xid, key, value):
-        for v in self.versions.get(key, []):
-            if self._sees(xid, v):
-                if v[1] is not None and v[1] != xid and v[1] not in self.aborted:
-                    raise Conflict(f"tx{xid}: row already updated by tx{v[1]}")
-                v[1] = xid                                       # mark the old version as deleted by me
-                break
-        self.versions.setdefault(key, []).append([xid, None, value])
-
-    def commit(self, xid):
-        self.committed.add(xid); del self.active[xid]
-
-    def abort(self, xid):
-        self.aborted.add(xid); del self.active[xid]
-
-    def vacuum(self):
-        """Drop versions nobody can see: deleted by a committed tx that every active snapshot already sees, or created by an aborted tx."""
-        removed = 0
-        for key, chain in self.versions.items():
-            keep = []
-            for v in chain:
-                dead = v[0] in self.aborted or (v[1] in self.committed and all(v[1] in s for s in self.active.values()))
-                removed += dead
-                if not dead:
-                    keep.append(v)
-            self.versions[key] = keep
-        return removed
-
-    def dump(self, key):
-        return [tuple(v) for v in self.versions[key]]
+```mermaid
+flowchart TD
+    V["version (xmin, xmax)"] --> M{"is xmin me or committed before my snapshot?"}
+    M -->|no| H["not visible"]
+    M -->|yes| D{"is xmax set and is it me or committed before the snapshot?"}
+    D -->|yes| H
+    D -->|no| S["visible"]
 ```
 
-A reader that started before the writer committed keeps seeing the old value:
+A reader that started before the writer committed keeps seeing the old value. Transaction 1 wrote `x = 100` and committed:
 
-```python
-# (class Store from above)
-db = Store()
-t0 = db.begin(); db.write(t0, "x", 100); db.commit(t0)
-
-reader = db.begin()
-writer = db.begin()
-db.write(writer, "x", 90)
-print("reader before commit:", db.read(reader, "x"))
-db.commit(writer)
-print("reader after commit :", db.read(reader, "x"), "(snapshot is fixed)")
-newcomer = db.begin()
-print("new transaction     :", db.read(newcomer, "x"))
-print("version chain (xmin, xmax, value):", db.dump("x"))
+```mermaid
+sequenceDiagram
+    participant R as Reader (tx2)
+    participant DB as Store
+    participant W as Writer (tx3)
+    R->>DB: BEGIN, snapshot {1}
+    W->>DB: BEGIN
+    W->>DB: x = 90
+    R->>DB: read x
+    DB-->>R: 100
+    W->>DB: COMMIT
+    R->>DB: read x
+    DB-->>R: 100 (the snapshot has not changed)
+    Note over DB: a new transaction will see 90
 ```
 
-```text
-reader before commit: 100
-reader after commit : 100 (snapshot is fixed)
-new transaction     : 90
-version chain (xmin, xmax, value): [(1, 3, 100), (3, None, 90)]
-```
+| Version | `xmin` | `xmax` | Value | Visible to tx2 | Visible to a new transaction |
+|---|---|---|---|---|---|
+| old | 1 | 3 | 100 | yes | no |
+| new | 3 | — | 90 | no | yes |
 
-An update does not change the row in place: it closes the old version (`xmax = 3`) and adds a new one. The reader (transaction 2) sees `100` even after the writer's commit, the newcomer sees `90`. Nobody waited for anybody.
+An update does not change the row in place: it closes the old version (`xmax = 3`) and adds a new one. Nobody waited for anybody.
+
 
 ## Two writers conflict
 
-If two transactions change the same row, one of them must lose. The rule "first updater wins": the second one finds that the version it needs was already closed by another transaction.
+If two transactions change one row, one of them must lose. The rule "first updater wins": the second one finds that the version it needs is already closed by another transaction.
 
-```python
-# (class Store from above)
-db = Store()
-t0 = db.begin(); db.write(t0, "x", 100); db.commit(t0)
-
-a, b = db.begin(), db.begin()
-db.write(a, "x", 90); db.commit(a)
-try:
-    db.write(b, "x", 80)                 # b works on an old snapshot, but the row has been changed since
-except Conflict as e:
-    print("conflict:", e)
-db.abort(b)
-print("chain:", db.dump("x"))
+```mermaid
+sequenceDiagram
+    participant A as tx2
+    participant DB as Store (x = 100, created by tx1)
+    participant B as tx3
+    A->>DB: BEGIN
+    B->>DB: BEGIN
+    A->>DB: x = 90, COMMIT
+    B->>DB: x = 80
+    DB-->>B: conflict: the row was already updated by tx2
+    B->>DB: ROLLBACK
 ```
 
-```text
-conflict: tx3: row already updated by tx2
-chain: [(1, 2, 100), (2, None, 90)]
-```
+| Version | `xmin` | `xmax` | Value |
+|---|---|---|---|
+| original | 1 | 2 | 100 |
+| after tx2 | 2 | — | 90 |
 
-Transaction 3 worked on an old snapshot but the row had changed meanwhile, so its write is rejected. Aborting the second transaction leaves the version chain tidy: the old version closed by the first one, the new one alive.
+Transaction 3 worked on an old snapshot but the row had changed, and its write is rejected. Rolling back the second transaction leaves the version chain in order: the old one is closed by the first, the new one is alive.
+
 
 ## The same versions in PostgreSQL
 

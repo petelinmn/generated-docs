@@ -7,9 +7,9 @@ doc: advanced
 slug: 12-partitioning-and-hashing
 part: 3
 tags: [partitioning, sharding, consistent-hashing, rendezvous-hashing, virtual-nodes, rebalancing, hot-key, range-partitioning]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Секционирование и хеширование: продвинутая теория
@@ -22,48 +22,44 @@ updated: 2026-12-16
 
 Хеширование распределяет **ключи**, а не **нагрузку**. Если 30% запросов идут к одному ключу, его владелец перегружен при любой схеме.
 
-```python
-import random
-rng = random.Random(7)
-traffic = ["user:42" if rng.random() < 0.3 else rng.choice(keys) for _ in range(20_000)]
-
-def node_load(requests):
-    return Counter(hrw_owner(k, five) for k in requests)
-
-plain = node_load(traffic)
-print("plain, max/avg:", round(max(plain.values()) / 4000, 2))
-salted = node_load([f"{k}/{rng.randrange(10)}" if k == "user:42" else k for k in traffic])
-print("hot key split into 10 sub-keys, max/avg:", round(max(salted.values()) / 4000, 2))
+```mermaid
+flowchart TD
+    subgraph plain["один ключ user:42"]
+        P["30% запросов"] --> N1["один узел"]
+    end
+    subgraph split["ключ разбит: user:42/0 … user:42/9"]
+        S["30% запросов"] --> M1["узел A"]
+        S --> M2["узел B"]
+        S --> M3["другие узлы"]
+    end
 ```
 
-```text
-plain, max/avg: 2.2
-hot key split into 10 sub-keys, max/avg: 1.14
-```
+| 20 000 запросов на 5 узлов, 30% — к `user:42` | max/avg |
+|---|---|
+| без разбиения | 2.2 |
+| горячий ключ разбит на 10 подключей | 1.14 |
 
 Разбиение ключа на 10 подключей выровняло нагрузку, но чтение теперь должно собрать все подключи, а запись — выбрать один. Это годится для счётчиков и лент, но не для значения, которое читают и перезаписывают целиком.
 
+
 ## Секционирование по диапазонам
 
-```python
-def range_partition(key, bounds):
-    return bisect.bisect_right(bounds, key)
+Ключи — даты декабря 2026, границы секций — 8, 16 и 23 декабря.
 
-days = [f"2026-12-{d:02d}" for d in range(1, 31)]
-bounds = ["2026-12-08", "2026-12-16", "2026-12-23"]
-today = Counter(range_partition("2026-12-30", bounds) for _ in range(1000))
-print("writes of today go to partitions:", dict(today))
-print("a scan of 2026-12-09..12-12 touches partitions:", sorted({range_partition(d, bounds) for d in days[8:12]}))
-print("with hashing it touches:", sorted({h(d) % 4 for d in days[8:12]}))
-```
+| Секция | Диапазон дат |
+|---|---|
+| 0 | до 2026-12-08 |
+| 1 | с 2026-12-08 до 2026-12-16 |
+| 2 | с 2026-12-16 до 2026-12-23 |
+| 3 | с 2026-12-23 |
 
-```text
-writes of today go to partitions: {3: 1000}
-a scan of 2026-12-09..12-12 touches partitions: [1]
-with hashing it touches: [1, 3]
-```
+| Операция | По диапазонам | По хешу даты (4 секции) |
+|---|---|---|
+| 1000 записей за 30 декабря | все 1000 в секцию 3 | все в одну секцию: ключ один |
+| скан 9–12 декабря | секция 1 | секции 1 и 3 |
 
 Диапазоны читают соседние ключи из одной секции, но ключ-время направляет всю запись в последнюю. Средство — составной ключ: сначала распределяющая часть (например, идентификатор устройства), затем время.
+
 
 ## Перебалансировка
 

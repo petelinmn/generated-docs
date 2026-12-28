@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, computer-architecture, simd, vectorization, gpu, data-parallelism]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # SIMD и GPU
@@ -32,21 +32,14 @@ SIMD выполняет одну инструкцию сразу над неск
 
 ## Минимальный пример
 
-```python
-def simd_add(a, b, width=4):
-    result, instructions = [], 0
-    for i in range(0, len(a), width):
-        result += [x + y for x, y in zip(a[i:i + width], b[i:i + width])]   # one instruction, many lanes
-        instructions += 1
-    return result, instructions
+Сложение двух массивов по 8 элементов: `a` = 0…7, `b` — восемь десяток.
 
-a, b = list(range(8)), [10] * 8
-print(simd_add(a, b, 1)[1], simd_add(a, b, 4)[1], simd_add(a, b, 4)[0])
-```
+| Дорожек | Инструкций сложения | Что складывает одна инструкция |
+|---|---|---|
+| 1 | 8 | одну пару |
+| 4 | 2 | четыре пары: (0, 10), (1, 10), (2, 10), (3, 10) |
 
-```text
-8 2 [10, 11, 12, 13, 14, 15, 16, 17]
-```
+Результат в обоих случаях один: 10, 11, …, 17.
 
 ## Когда применять, а когда нет
 

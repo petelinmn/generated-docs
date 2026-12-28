@@ -8,9 +8,9 @@ slug: 03-communication
 part: 1
 levels: [1, 2, 3, 4]
 tags: [rpc, timeout, retry, exponential-backoff, jitter, circuit-breaker, load-shedding, retry-storm, delivery-semantics, idempotency, deadline]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Коммуникация
@@ -33,17 +33,19 @@ updated: 2026-12-15
 
 ## Минимальный пример
 
-```python
-for policy in ("none", "immediate", "backoff+shed"):
-    r = simulate(policy)
-    print(policy, r["succeeded"], r["requests"])
+Сервер с запасом мощности переживает короткий всплеск, если клиенты не усиливают его повторами.
+
+| Политика клиента и сервера (модель) | Выполнено из 16 800 |
+|---|---|
+| без повторов | 15 600 |
+| немедленные повторы | 1 400 |
+| пауза с разбросом и сброс устаревших запросов | 16 800 |
+
+```mermaid
+flowchart LR
+    B[всплеск] --> O[перегрузка] --> T[таймауты] --> R[повторы] --> O
 ```
 
-```text
-none 15600 16800
-immediate 1400 16800
-backoff+shed 16800 16800
-```
 
 ## Когда применять, а когда нет
 

@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, logic-gates, adder, flip-flop, finite-state-machine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Digital logic: advanced
@@ -22,88 +22,44 @@ updated: 2026-12-08
 
 A multiplexer picks one input according to a control signal; a decoder activates exactly one output by number.
 
-```python
-def mux(select, a, b):
-    return (a & (1 - select)) | (b & select)
+| Multiplexer: control, inputs a, b | Output |
+|---|---|
+| 0; a = 1, b = 0 | 1 (input `a`) |
+| 1; a = 1, b = 0 | 0 (input `b`) |
 
-def decoder(x1, x0):
-    return [int((x1, x0) == (hi, lo)) for hi in (0, 1) for lo in (0, 1)]
-
-print(mux(0, 1, 0), mux(1, 1, 0))
-print(decoder(1, 0))
-```
-
-```text
-1 0
-[0, 0, 1, 0]
-```
+A 2-bit decoder with input `10` turns on exactly the third of four outputs: `0 0 1 0`.
 
 ## Arithmetic logic unit
 
 The ALU performs the selected operation and sets flags. Subtraction is addition of the inverse plus one.
 
-```python
-def alu(op, a, b, width=8):
-    mask = (1 << width) - 1
-    result = {"add": a + b, "sub": a + (~b & mask) + 1, "and": a & b, "or": a | b}[op]
-    out = result & mask
-    flags = {"zero": out == 0, "carry": result > mask, "negative": bool(out >> (width - 1))}
-    return out, flags
-
-print(alu("add", 200, 100))
-print(alu("sub", 5, 5))
-```
-
-```text
-(44, {'zero': False, 'carry': True, 'negative': False})
-(0, {'zero': True, 'carry': True, 'negative': False})
-```
+| Operation (8 bits) | Result | zero | carry | negative |
+|---|---|---|---|---|
+| `add` 200, 100 | 44 | no | yes | no |
+| `sub` 5, 5 | 0 | yes | yes | no |
 
 ## Latch
 
 Two NOR gates fed back into each other store a bit: that is memory.
 
-```python
-def nor(a, b):
-    return int(not (a or b))
-
-def sr_latch(s, r, q=0):
-    not_q = 1 - q
-    for _ in range(4):                  # let the feedback settle
-        q = nor(r, not_q)
-        not_q = nor(s, q)
-    return q
-
-q = sr_latch(s=1, r=0)
-print(q, sr_latch(0, 0, q), sr_latch(0, 1, q), sr_latch(0, 0, 0))
-```
-
-```text
-1 1 0 0
-```
+| Step | S | R | Q |
+|---|---|---|---|
+| set | 1 | 0 | 1 |
+| hold | 0 | 0 | 1 |
+| reset | 0 | 1 | 0 |
+| hold after reset | 0 | 0 | 0 |
 
 ## Flip-flop and register
 
 A flip-flop changes only on a clock edge, so all state updates at the same moment.
 
-```python
-class Register:
-    def __init__(self):
-        self.value, self._previous_clock = 0, 0
-
-    def tick(self, clock, data):
-        if clock and not self._previous_clock:      # rising edge only
-            self.value = data
-        self._previous_clock = clock
-        return self.value
-
-r = Register()
-print([r.tick(c, d) for c, d in [(0, 5), (1, 5), (1, 9), (0, 9), (1, 9)]])
-```
-
-```text
-[0, 5, 5, 5, 9]
-```
+| Moment | Clock | Data on the input | Register value |
+|---|---|---|---|
+| 1 | 0 | 5 | 0 |
+| 2 | 1 (edge) | 5 | 5 |
+| 3 | 1 | 9 | 5: a level, not an edge |
+| 4 | 0 | 9 | 5 |
+| 5 | 1 (edge) | 9 | 9 |
 
 ## Best practices
 

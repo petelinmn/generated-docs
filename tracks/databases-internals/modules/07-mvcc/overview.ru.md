@@ -8,9 +8,9 @@ slug: 07-mvcc
 part: 2
 levels: [1, 2, 3, 4]
 tags: [mvcc, row-versions, snapshot, vacuum, dead-tuples, hot-update, bloat, xid-wraparound, visibility]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # MVCC
@@ -24,7 +24,7 @@ MVCC хранит несколько версий строки: обновлен
 ## Ключевые идеи
 
 - Версия строки: `(xmin, xmax, значение)`; обновление не меняет строку на месте.
-- Снимок решает, какие версии видны; читатели не ждут писателей (проверено).
+- Снимок решает, какие версии видны; читатели не ждут писателей.
 - Два писателя одной строки: `READ COMMITTED` — ждёт и применяет к новой версии (85); `REPEATABLE READ` — ошибка сериализации.
 - Мёртвые версии занимают место: обновление всех строк удвоило таблицу.
 - `VACUUM` не возвращает место ОС, `VACUUM FULL` возвращает, но блокирует.
@@ -33,17 +33,11 @@ MVCC хранит несколько версий строки: обновлен
 
 ## Минимальный пример
 
-```python
-db = Store()
-t = db.begin(); db.write(t, "x", 100); db.commit(t)
-reader, writer = db.begin(), db.begin()
-db.write(writer, "x", 90); db.commit(writer)
-print(db.read(reader, "x"), db.read(db.begin(), "x"))   # old snapshot vs new one
-```
+| Шаг | Читатель (начал раньше) | Писатель | Новая транзакция |
+|---|---|---|---|
+| `x = 100` зафиксировано | — | — | — |
+| писатель: `x = 90`, `COMMIT` | видит 100 | зафиксирован | видит 90 |
 
-```text
-100 90
-```
 
 ## Когда применять, а когда нет
 

@@ -7,9 +7,9 @@ doc: advanced
 slug: 06-transactions-and-acid
 part: 2
 tags: [transactions, acid, atomicity, isolation, serializability, snapshot-isolation, write-skew, savepoint, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Transactions and ACID: advanced
@@ -20,88 +20,44 @@ updated: 2026-12-15
 
 ## What a "correct" interleaving is
 
-When transactions run in parallel, their operations interleave. An interleaving (a schedule) is correct if the result equals running the transactions **one at a time** in some order. This property is called **serializability**. The most practical criterion is **conflict serializability**.
+When transactions run in parallel their operations interleave. An interleaving (schedule) is considered correct if the result is the same as running the transactions **one at a time** in some order. This property is called **serializability**. The most practical criterion is **conflict serializability**.
 
-Two operations **conflict** if they belong to different transactions, touch the same item and at least one is a write. We build a **precedence graph**: an edge `Ti → Tj` if an operation of `Ti` conflicts with a later operation of `Tj`. A schedule is conflict-serializable if and only if the graph has **no cycle**; a topological sort gives the order of transactions.
+Two operations **conflict** if they belong to different transactions, work with the same item and at least one of them is a write. Build the **precedence graph**: an edge `Ti → Tj` if an operation of `Ti` conflicts with a later operation of `Tj`. A schedule is conflict serializable exactly when the graph has **no cycle**; a topological sort gives the order of the transactions.
 
-```python
-def precedence_graph(schedule):
-    """schedule: list of (tx, op, item). Edge Ti -> Tj if an op of Ti conflicts with a LATER op of Tj."""
-    edges = set()
-    for i, (t1, op1, x1) in enumerate(schedule):
-        for t2, op2, x2 in schedule[i + 1:]:
-            if t1 != t2 and x1 == x2 and "w" in (op1, op2):     # same item, at least one write
-                edges.add((t1, t2))
-    return edges
+Five schedules; `r1(x)` means "T1 reads x", `w2(y)` means "T2 writes y":
 
-def serial_order(txs, edges):
-    """Topological sort: returns an equivalent serial order, or None if the graph has a cycle."""
-    order, left = [], set(txs)
-    while left:
-        free = [t for t in sorted(left) if not any(b == t and a in left for a, b in edges)]
-        if not free:
-            return None
-        order.append(free[0]); left.discard(free[0])
-    return order
+| Schedule | Operations | Edges | Verdict |
+|---|---|---|---|
+| serial | `r1(x) w1(x) r2(x) w2(x)` | T1→T2 | serializable: T1, T2 |
+| a safe interleaving | `r1(x) r2(y) w1(x) w2(y)` | none | serializable |
+| lost update | `r1(x) r2(x) w1(x) w2(x)` | T1→T2, T2→T1 | cycle |
+| write skew | `r1(x) r1(y) r2(x) r2(y) w1(x) w2(y)` | T1→T2, T2→T1 | cycle |
+| dirty read | `w1(x) r2(x) w2(y) r1(y)` | T1→T2, T2→T1 | cycle |
 
-def check(name, schedule):
-    txs = sorted({t for t, _, _ in schedule})
-    edges = precedence_graph(schedule)
-    order = serial_order(txs, edges)
-    print(f"{name}: edges={sorted(edges)} -> " + (f"serializable as {order}" if order else "NOT serializable (cycle)"))
-
+```mermaid
+flowchart LR
+    subgraph ok["serializable"]
+        A1((T1)) -->|x| A2((T2))
+    end
+    subgraph bad["cycle"]
+        B1((T1)) -->|x| B2((T2))
+        B2 -->|x| B1
+    end
 ```
 
-Let us check five schedules:
-
-```python
-# (functions from above)
-check("serial        ", [("T1","r","x"),("T1","w","x"),("T2","r","x"),("T2","w","x")])
-check("interleaved ok", [("T1","r","x"),("T2","r","y"),("T1","w","x"),("T2","w","y")])
-check("lost update   ", [("T1","r","x"),("T2","r","x"),("T1","w","x"),("T2","w","x")])
-check("write skew    ", [("T1","r","x"),("T1","r","y"),("T2","r","x"),("T2","r","y"),("T1","w","x"),("T2","w","y")])
-check("dirty read    ", [("T1","w","x"),("T2","r","x"),("T2","w","y"),("T1","r","y")])
-```
-
-```text
-serial        : edges=[('T1', 'T2')] -> serializable as ['T1', 'T2']
-interleaved ok: edges=[] -> serializable as ['T1', 'T2']
-lost update   : edges=[('T1', 'T2'), ('T2', 'T1')] -> NOT serializable (cycle)
-write skew    : edges=[('T1', 'T2'), ('T2', 'T1')] -> NOT serializable (cycle)
-dirty read    : edges=[('T1', 'T2'), ('T2', 'T1')] -> NOT serializable (cycle)
-```
-
-- The "serial" one and the "safe interleaving" (transactions touch different items) are serializable.
+- "Serial" and "a safe interleaving" (the transactions touch different items) are serializable.
 - **Lost update**: both transactions read `x`, then both write — a cycle, with both edges `T1→T2` and `T2→T1`.
 - **Write skew**: both read `x` and `y`, then each writes its own item — a cycle.
-- "Dirty read" (`w1(x) r2(x) …`): a cycle, because `T2` saw what `T1` had not finished.
+- "Dirty read" (`w1(x) r2(x) …`): a cycle because `T2` saw what `T1` had not finished.
 
-What share of all interleavings is correct? For two transactions of three operations:
+What share of all interleavings is correct? For two transactions of three operations each, `r1(x) w1(x) w1(y)` and `r2(x) w2(x) r2(y)`:
 
-```python
-import itertools
-# how many interleavings of two 3-operation transactions exist, and how many are conflict-serializable
-def schedules(a, b):
-    n = len(a) + len(b)
-    for pos in itertools.combinations(range(n), len(a)):
-        sa, sb, out = iter(a), iter(b), []
-        for i in range(n):
-            out.append(next(sa) if i in pos else next(sb))
-        yield out
-T1 = [("T1","r","x"),("T1","w","x"),("T1","w","y")]
-T2 = [("T2","r","x"),("T2","w","x"),("T2","r","y")]
-def cycle(s):
-    e = {(a, b) for i, (a, o1, x1) in enumerate(s) for b, o2, x2 in s[i+1:] if a != b and x1 == x2 and "w" in (o1, o2)}
-    return ("T1", "T2") in e and ("T2", "T1") in e
-all_s = list(schedules(T1, T2))
-print("interleavings:", len(all_s), " serializable:", sum(not cycle(s) for s in all_s))
-```
+| All interleavings | Conflict serializable |
+|---|---|
+| C(6,3) = 20 | 6 |
 
-```text
-interleavings: 20  serializable: 6
-```
+Of the 20 possible interleavings only 6 are conflict serializable. The database must prevent the rest with locks, row versions or by aborting one of the transactions.
 
-Of 20 possible interleavings only 6 are conflict-serializable. The database must prevent the rest with locks, row versions or by aborting one of the transactions.
 
 ## Anomalies
 
@@ -174,22 +130,21 @@ S2> SELECT id FROM acc ORDER BY id;
 
 ## Retrying aborted transactions
 
-A serialization failure is a normal situation, not a bug: the application must catch code `40001` (and `40P01` — deadlock) and **retry the whole transaction** from the start, because on retry it may see a different state:
+A serialization failure is a normal situation, not a bug: the application must catch the code `40001` (and `40P01`, a deadlock) and **retry the whole transaction** from the start, because on a retry it may see a different state.
 
-```python
-def run_in_tx(conn, work, retries=5):
-    for attempt in range(retries):
-        try:
-            with conn.transaction():
-                return work(conn)          # the whole unit of work is retried
-        except SerializationFailure:       # SQLSTATE 40001
-            continue
-    raise RuntimeError("too many retries")
+```mermaid
+flowchart TD
+    B["BEGIN"] --> W["all the work of the transaction, reads included"]
+    W --> C{"COMMIT"}
+    C -->|success| D["done"]
+    C -->|40001 or 40P01| R{"attempts left?"}
+    R -->|yes| P["a pause with random jitter"]
+    P --> B
+    R -->|no| F["return the error"]
 ```
 
-A retry is safe only if everything inside the transaction is repeatable: no external side effects (emails, payments) inside it.
+A retry is safe only if all the work inside the transaction is repeatable: no external side effects (emails, payments) inside it.
 
-> ⚠️ Verify: the snippet illustrates the retry scheme and was not run (it needs a driver with a `SerializationFailure` exception, such as `psycopg`, which is not installed).
 
 ## Related materials
 

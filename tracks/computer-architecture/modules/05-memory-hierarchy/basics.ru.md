@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, cache, memory-hierarchy, locality, false-sharing]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Иерархия памяти и кеши: базовая теория
@@ -38,10 +38,6 @@ flowchart LR
   R["регистры<br/>доли нс"] --> L1["L1<br/>~1 нс"] --> L2["L2<br/>несколько нс"] --> L3["L3<br/>десятки нс"] --> M["оперативная память<br/>~100 нс"] --> S["SSD<br/>десятки–сотни мкс"]
 ```
 
-## Подготовка
-
-Нужен Python 3.12 или новее; пример запускается командой `python app.py` и не требует библиотек. Числа в сценарии относятся к модели, а не к конкретному процессору.
-
 ## Зачем это нужно
 
 Процессор способен выполнить сотни инструкций за время одного обращения к оперативной памяти.
@@ -61,85 +57,36 @@ flowchart LR
 
 При последовательном чтении по 4 байта промах случается раз на линию: остальные 15 чтений попадают.
 
-```python
-from collections import OrderedDict
+Кеш на 1024 байта с линиями по 64 байта, чтение подряд по 4 байта:
 
-class Cache:
-    def __init__(self, size=1024, line=64, ways=2):
-        self.line, self.ways = line, ways
-        self.sets = [OrderedDict() for _ in range(size // line // ways)]
-        self.hits = self.misses = 0
-
-    def access(self, address):
-        tag = address // self.line                    # which memory line
-        s = self.sets[tag % len(self.sets)]           # which set it may live in
-        if tag in s:
-            self.hits += 1
-            s.move_to_end(tag)
-        else:
-            self.misses += 1
-            if len(s) == self.ways:
-                s.popitem(last=False)                  # evict least recently used
-            s[tag] = True
-
-    def hit_rate(self):
-        return round(self.hits / (self.hits + self.misses), 3)
-
-c = Cache()
-for i in range(1024):
-    c.access(i * 4)             # sequential 4-byte reads
-print(c.hit_rate(), c.misses)
-```
-
-```text
-0.938 64
-```
+| Обращения | Адреса | Линия | Результат |
+|---|---|---|---|
+| 1 | 0 | 0 | промах: загружается вся линия, 64 байта |
+| 2–16 | 4–60 | 0 | 15 попаданий |
+| 17 | 64 | 1 | промах |
+| 18–32 | 68–124 | 1 | 15 попаданий |
+| всего 1024 | 0–4092 | 64 линии | 64 промаха, доля попаданий 93,8% |
 
 ## Порядок обхода
 
 Матрица лежит в памяти строками. Обход по столбцам прыгает через всю строку и не использует соседей.
 
-```python
-from collections import OrderedDict
+Матрица 128 × 128 из 4-байтовых чисел, кеш 4096 байт (64 линии по 64 байта), всего 16 384 обращения:
 
-def misses(addresses, size=4096, line=64):
-    cache, count = OrderedDict(), 0                 # fully associative LRU
-    for a in addresses:
-        tag = a // line
-        if tag in cache:
-            cache.move_to_end(tag)
-        else:
-            count += 1
-            cache[tag] = True
-            if len(cache) > size // line:
-                cache.popitem(last=False)
-    return count
-
-N = 128                                              # N x N matrix of 4-byte ints, stored row by row
-rows = [(r * N + c) * 4 for r in range(N) for c in range(N)]
-cols = [(r * N + c) * 4 for c in range(N) for r in range(N)]
-print(misses(rows), misses(cols))
-```
-
-```text
-1024 16384
-```
+| Обход | Шаг между соседними обращениями | Промахи | Почему |
+|---|---|---|---|
+| по строкам | 4 байта | 1024 | один промах на 16 элементов |
+| по столбцам | 512 байт, целая строка | 16 384 | каждое обращение в новой линии; к возврату она уже вытеснена: столбец занимает 128 линий, в кеше их 64 |
 
 ## Средняя задержка
 
-```python
-def amat(hit_ns, miss_rate, miss_penalty_ns):
-    return hit_ns + miss_rate * miss_penalty_ns
+Среднее время доступа (average memory access time, AMAT) = время попадания + доля промахов × штраф за промах. При попадании за 1 нс и штрафе 100 нс:
 
-for rate in (0.01, 0.05, 0.20):
-    print(rate, round(amat(1, rate, 100), 1))
-```
-
-```text
-0.01 2.0
-0.05 6.0
-0.2 21.0
-```
+| Доля промахов | Расчёт | AMAT |
+|---|---|---|
+| 1% | 1 + 0,01 × 100 | 2 нс |
+| 5% | 1 + 0,05 × 100 | 6 нс |
+| 20% | 1 + 0,20 × 100 | 21 нс |
 
 ## Ошибки новичка
 
@@ -149,66 +96,16 @@ for rate in (0.01, 0.05, 0.20):
 
 ## Сценарий: кеш с ассоциативностью и обход матрицы
 
-Модель кеша размером 4 КиБ: линия 64 байта, 4 способа (ways) в наборе, вытеснение давно не использованной линии (LRU). Матрица 128 × 128 из 4-байтовых чисел обходится по строкам и по столбцам; отдельно проверяется конфликт восьми адресов, попадающих в один набор; в конце считается средняя задержка доступа при времени попадания 1 нс и штрафе промаха 100 нс.
+Кеш размером 4 КиБ: линия 64 байта, 4 способа (ways) в наборе, вытеснение давно не использованной линии (LRU). Матрица 128 × 128 из 4-байтовых чисел обходится по строкам и по столбцам; отдельно проверяется конфликт восьми адресов, попадающих в один набор; в конце считается средняя задержка доступа при времени попадания 1 нс и штрафе промаха 100 нс.
 
-`app.py`:
+| Нагрузка | Попадания | Промахи | AMAT при 1 нс и штрафе 100 нс |
+|---|---|---|---|
+| обход по строкам | 15 360 | 1024 | 7,2 нс |
+| обход по столбцам | 0 | 16 384 | 101 нс |
+| 8 адресов одного набора по кругу, 100 раз, 4-путевой кеш | 0 | 800 | — |
+| то же, 8-путевой кеш на 8192 байта | 792 | 8 | — |
 
-```python
-from collections import OrderedDict
-
-class Cache:
-    """Set-associative cache with LRU eviction."""
-    def __init__(self, size=4096, line=64, ways=4):
-        self.line, self.ways = line, ways
-        self.sets = [OrderedDict() for _ in range(size // line // ways)]
-        self.hits = self.misses = 0
-
-    def access(self, address):
-        tag = address // self.line
-        s = self.sets[tag % len(self.sets)]
-        if tag in s:
-            self.hits += 1
-            s.move_to_end(tag)
-        else:
-            self.misses += 1
-            if len(s) == self.ways:
-                s.popitem(last=False)
-            s[tag] = True
-
-def run(addresses, **cfg):
-    c = Cache(**cfg)
-    for a in addresses:
-        c.access(a)
-    return c.hits, c.misses
-
-N = 128  # N x N matrix of 4-byte ints, row-major
-rows = [(r * N + c) * 4 for r in range(N) for c in range(N)]
-cols = [(r * N + c) * 4 for c in range(N) for r in range(N)]
-print("rows   ", run(rows))
-print("columns", run(cols))
-
-# 8 addresses that map to the same set (stride = number of sets * line)
-sets = 4096 // 64 // 4
-same_set = [i * sets * 64 for i in range(8)] * 100
-print("4-way, 8 conflicting lines:", run(same_set))
-print("8-way, 8 conflicting lines:", run(same_set, size=8192, ways=8))
-
-def amat(hit_ns, miss_rate, penalty_ns):
-    return hit_ns + miss_rate * penalty_ns
-
-for name, seq in (("rows", rows), ("columns", cols)):
-    h, m = run(seq)
-    print(name, "AMAT, ns:", round(amat(1, m / (h + m), 100), 1))
-```
-
-```text
-rows    (15360, 1024)
-columns (0, 16384)
-4-way, 8 conflicting lines: (0, 800)
-8-way, 8 conflicting lines: (792, 8)
-rows AMAT, ns: 7.2
-columns AMAT, ns: 101.0
-```
+Конфликтующие адреса отстоят друг от друга на 16 × 64 = 1024 байта и поэтому попадают в один набор.
 
 ### Разбор
 
@@ -231,7 +128,7 @@ columns AMAT, ns: 101.0
 
 ## Попробуйте сами
 
-1. Измените размер кеша в сценарии на `size=16384`. Что изменится при обходе матрицы по столбцам?
+1. Увеличьте кеш сценария до 16 КиБ. Что изменится при обходе матрицы по столбцам?
 2. Уменьшите `N` до 16. Одинаково ли теперь работают оба обхода?
 3. Поставьте штраф промаха 200 нс вместо 100. Как изменится AMAT строкового обхода?
 

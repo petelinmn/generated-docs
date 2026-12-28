@@ -7,9 +7,9 @@ doc: advanced
 slug: 07-cap-and-pacelc
 part: 2
 tags: [cap-theorem, pacelc, partition-tolerance, availability, linearizability, latency-consistency-tradeoff, network-partition]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # CAP и PACELC: продвинутая теория
@@ -27,7 +27,7 @@ updated: 2026-12-15
 | «A — это низкая задержка» | A в теореме: каждый запрос к живому узлу получает ответ (даже очень медленный) |
 | «Система либо CP, либо AP» | выбор бывает **по операциям**: чтения одно, записи другое; зависит от настроек |
 | «AP значит, что данные потеряны» | не всегда: при сходящихся типах данных ([CRDT](../11-crdt/overview.ru.md)) потери нет |
-| «CP значит, что система недоступна» | недоступно **меньшинство** во время разрыва; большинство работает (проверено: 50 из 50) |
+| «CP значит, что система недоступна» | недоступно **меньшинство** во время разрыва; большинство работает (50 из 50) |
 
 ## Расчёт: что именно теряется в AP
 
@@ -42,7 +42,7 @@ updated: 2026-12-15
 | PC/EL | согласованность | задержка | редко |
 | PC/EC | согласованность | согласованность | Spanner-подобные системы |
 
-Классификация конкретных продуктов зависит от настроек и версии; ⚠️ она приведена по литературе и не проверялась запуском.
+Классификация конкретных продуктов зависит от настроек и версии; ⚠️ она приведена по литературе и документации.
 
 ## Цена согласованности без разрыва
 
@@ -67,4 +67,3 @@ updated: 2026-12-15
 - Abadi. Consistency Tradeoffs in Modern Distributed Database System Design, IEEE Computer 2012
 - Kleppmann. Please stop calling databases CP or AP (martin.kleppmann.com, 2015)
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 9 (O'Reilly)
-- Python: sorted

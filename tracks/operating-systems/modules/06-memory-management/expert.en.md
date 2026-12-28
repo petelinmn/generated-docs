@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, memory-allocator, fragmentation, segmentation, memory-leak]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Memory management: expert
@@ -100,20 +100,14 @@ print(len(registry))
 
 ### Double free
 
-```python
-free_list = [1, 2, 3]
+| Step | Free list |
+|---|---|
+| start | 1, 2, 3 |
+| `release(9)` | 1, 2, 3, 9 |
+| `release(9)` again | 1, 2, 3, 9, 9 |
+| two allocations | both get 9 |
 
-def release(block):
-    free_list.append(block)
-
-release(9)
-release(9)                                      # double free
-print(free_list.pop(), free_list.pop())         # two owners get the same block
-```
-
-```text
-9 9
-```
+Two owners get the same block and corrupt each other's data.
 
 ### Objects larger than data
 

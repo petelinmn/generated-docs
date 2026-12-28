@@ -7,9 +7,9 @@ doc: advanced
 slug: 10-columnar-storage
 part: 2
 tags: [columnar-storage, row-store, column-store, compression, run-length-encoding, dictionary-encoding, late-materialization, olap, oltp, delta-encoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Columnar storage: advanced
@@ -20,148 +20,72 @@ updated: 2026-12-15
 
 ## Compression: the strength of the column layout
 
-A column consists of values of one type, often similar to one another, and so it compresses much better than a row. Classic encodings:
+A column consists of values of one type, often similar to each other, and therefore compresses much better than a row. The classic encodings:
 
-- **Run-length encoding** (RLE): consecutive equal values are replaced by a pair "value, repeat count".
-- **Dictionary encoding**: distinct values are collected into a dictionary and the column stores short numbers.
-- **Delta encoding**: the first value is stored along with differences of neighbors — they are small and pack into a few bits.
+- **Run-length encoding** (RLE): consecutive equal values are replaced with a pair "value, number of repeats".
+- **Dictionary encoding**: the distinct values are collected into a dictionary and the column stores short numbers.
+- **Delta encoding**: the first value and the differences of neighbours are stored — they are small and packed into a few bits.
 
-```python
-import math, zlib, struct, random
+| Encoding | Source values | What is stored |
+|---|---|---|
+| RLE | `a a a b b c a a` | `(a,3) (b,2) (c,1) (a,2)` |
+| Dictionary | `NL DE NL FR DE` | dictionary `DE, FR, NL`; codes `2 0 2 1 0`, 2 bits each |
+| Delta | `100 102 103 103 107` | `100`, then the differences `2 1 0 4`, 4 bits each with a sign |
 
-def rle(values):
-    out = []
-    for v in values:
-        if out and out[-1][0] == v:
-            out[-1][1] += 1
-        else:
-            out.append([v, 1])
-    return out
+For 100,000 values (strings of a fixed width of 8 bytes, RLE at 12 bytes per run; the sizes of the encoded variants are estimates by these rules, not finished files; `zlib` is the actual compression of the raw column):
 
-def dictionary(values):
-    d = sorted(set(values)); index = {v: i for i, v in enumerate(d)}
-    bits = max(1, math.ceil(math.log2(len(d))))
-    return d, [index[v] for v in values], bits
+| Column | Raw | RLE | Dictionary or delta | `zlib` |
+|---|---|---|---|---|
+| `status`: 4 values, **sorted** | 800,000 | 48 (4 runs) | 25,040 | 4,323 |
+| `country`: 8 values, **unsorted** | 800,000 | 1,050,072 (87,506 runs) | 37,550 | 65,637 |
+| `ts`: increasing timestamps | 800,000 | — | 37,508 (delta, 3 bits per value) | 151,716 |
 
-def delta(values):
-    ds = [values[0]] + [b - a for a, b in zip(values, values[1:])]
-    bits = max(1, max(abs(x) for x in ds[1:]).bit_length() + 1)         # +1 sign bit
-    return ds, bits
+- **`status`**: RLE gave only 4 runs, ≈ 48 bytes against 800,000. A sorted column shrinks more than 16,000 times.
+- **`country`**: RLE turned out **worse** than raw data: the runs are short. A dictionary with 3-bit codes gives 37,550 bytes — 21 times smaller than raw.
+- **`ts`**: the differences take 3 bits against 64, ≈ 37,508 bytes instead of 800,000.
 
-def raw_bytes(values, fmt="q"):
-    return struct.pack(f"<{len(values)}{fmt}", *values)
+```mermaid
+flowchart TD
+    A{"Is the column sorted with few values?"} -->|yes| R["RLE"]
+    A -->|no| B{"Few distinct values?"}
+    B -->|yes| D["dictionary"]
+    B -->|no| C{"Are neighbouring values close?"}
+    C -->|yes| E["delta + bit-packing"]
+    C -->|no| G["general block compression"]
 ```
 
-How they work on small data:
+The choice of encoding depends on the data, and the order of rows affects compression. That is why column databases let you choose a sort key: sorting by a low-cardinality column turns it into a few long runs. A nice property of encoded data: many operations work without decompression (for example, a filter by a dictionary code compares numbers, not strings).
 
-```python
-# (functions from above)
-vals = ["a", "a", "a", "b", "b", "c", "a", "a"]
-runs = rle(vals)
-print(runs)
-print("decoded:", [v for v, n in runs for _ in range(n)] == vals)
-d_, codes, bits = dictionary(["NL", "DE", "NL", "FR", "DE"])
-print(d_, codes, "bits per code:", bits)
-print(delta([100, 102, 103, 103, 107]))
-```
-
-```text
-[['a', 3], ['b', 2], ['c', 1], ['a', 2]]
-decoded: True
-['DE', 'FR', 'NL'] [2, 0, 2, 1, 0] bits per code: 2
-([100, 2, 1, 0, 4], 4)
-```
-
-And now on 100,000 values, compared with plain `zlib` over the "raw" column (the sizes of the encoded variants are estimates by the formulas in the code, not ready files):
-
-```python
-# (functions from above)
-random.seed(7)
-N = 100_000
-status = sorted(random.choice(["new", "paid", "shipped", "returned"]) for _ in range(N))   # sorted, 4 values
-country = [random.choice(["NL", "DE", "FR", "US", "GB", "PL", "SE", "ES"]) for _ in range(N)]   # unsorted, 8 values
-ts = [1_700_000_000 + i * 2 + random.randint(0, 1) for i in range(N)]                    # increasing timestamps
-
-raw_s = "".join(s.ljust(8) for s in status).encode()                  # fixed-width text, 8 bytes per value
-print("status  raw:", len(raw_s), " rle:", len(rle(status)) * 12, " dictionary:", N * dictionary(status)[2] // 8 + 40, " zlib(raw):", len(zlib.compress(raw_s)))
-raw_c = "".join(s.ljust(8) for s in country).encode()
-dc = dictionary(country)
-print("country raw:", len(raw_c), " rle:", len(rle(country)) * 12, " dictionary:", N * dc[2] // 8 + 50, " zlib(raw):", len(zlib.compress(raw_c)))
-ds, bits = delta(ts)
-print("ts      raw:", N * 8, " delta+bitpack:", N * bits // 8 + 8, f"({bits} bits per value)", " zlib(raw):", len(zlib.compress(raw_bytes(ts))))
-print("rle runs in status:", len(rle(status)), " in country:", len(rle(country)))
-```
-
-```text
-status  raw: 800000  rle: 48  dictionary: 25040  zlib(raw): 4323
-country raw: 800000  rle: 1050072  dictionary: 37550  zlib(raw): 65637
-ts      raw: 800000  delta+bitpack: 37508 (3 bits per value)  zlib(raw): 151716
-rle runs in status: 4  in country: 87506
-```
-
-- **`status`** (4 values, the column is **sorted**): RLE gave only 4 runs, ≈ 48 bytes against 800,000. A sorted column compresses by more than 16,000 times.
-- **`country`** (8 values, **not sorted**): RLE turned out **worse** than raw data (1,050,072 bytes, 87,506 runs): the runs are short. A dictionary with 3-bit codes gives 37,550 bytes — 21 times less than raw.
-- **`ts`** (increasing timestamps): differences take 3 bits instead of 64, ≈ 37,508 bytes instead of 800,000.
-
-The conclusion: the choice of encoding depends on the data, and row order affects compression. That is why column databases let you choose a sort key: sorting by a low-cardinality column turns it into a few long runs. A nice property of encoded data: many operations work without decompression (for example a filter by dictionary code compares numbers, not strings).
 
 ## Late materialization
 
-The query `SELECT sum(price * qty) WHERE country = 'NL'` touches three columns. One can assemble rows at once (early materialization) or filter by one column and fetch the others only for matching positions (late materialization):
+The query `SELECT sum(price * qty) WHERE country = 'NL'` touches three columns. One can assemble rows at once (early materialization) or filter one column and fetch the others only for the matching positions (late materialization):
 
-```python
-import random
-random.seed(1)
-N = 200_000
-country = [random.choice(["NL", "DE", "FR", "US", "GB", "PL", "SE", "ES"]) for _ in range(N)]
-price = [random.randint(1, 100) for _ in range(N)]
-qty = [random.randint(1, 5) for _ in range(N)]
+| Position | `country` | `price` | `qty` |
+|---|---|---|---|
+| 0 | NL | 10 | 2 |
+| 1 | DE | 40 | 1 |
+| 2 | FR | 15 | 3 |
+| 3 | NL | 25 | 4 |
 
-# SELECT sum(price * qty) WHERE country = 'NL'
-# early materialization: build whole rows first, then filter (touches every column of every row)
-touched_early = 0
-total_early = 0
-for i in range(N):
-    row = (country[i], price[i], qty[i]); touched_early += 3
-    if row[0] == "NL":
-        total_early += row[1] * row[2]
-
-# late materialization: filter one column into a selection vector, fetch the others only for the survivors
-sel = [i for i, c in enumerate(country) if c == "NL"]; touched_late = N
-total_late = sum(price[i] * qty[i] for i in sel); touched_late += 2 * len(sel)
-assert total_early == total_late
-print("matching rows:", len(sel), " values read, early:", touched_early, " late:", touched_late)
+```mermaid
+flowchart LR
+    F["filter by country"] --> S["selection vector: 0, 3"]
+    S --> P["price[0], price[3]"]
+    S --> Q["qty[0], qty[3]"]
+    P --> A["sum = 10·2 + 25·4 = 120"]
+    Q --> A
 ```
 
-```python
-import random
-random.seed(1)
-N = 200_000
-country = [random.choice(["NL", "DE", "FR", "US", "GB", "PL", "SE", "ES"]) for _ in range(N)]
-price = [random.randint(1, 100) for _ in range(N)]
-qty = [random.randint(1, 5) for _ in range(N)]
+The early variant reads all 12 values, the late one 8: the whole `country` and two values for each of the two matching positions. For 200,000 rows with eight countries:
 
-# SELECT sum(price * qty) WHERE country = 'NL'
-# early materialization: build whole rows first, then filter (touches every column of every row)
-touched_early = 0
-total_early = 0
-for i in range(N):
-    row = (country[i], price[i], qty[i]); touched_early += 3
-    if row[0] == "NL":
-        total_early += row[1] * row[2]
+| Variant | Values read | Matching rows |
+|---|---|---|
+| early materialization | 600,000 (3 × 200,000) | 24,919 |
+| late materialization | 249,838 (200,000 + 2 × 24,919) | 24,919 |
 
-# late materialization: filter one column into a selection vector, fetch the others only for the survivors
-sel = [i for i, c in enumerate(country) if c == "NL"]; touched_late = N
-total_late = sum(price[i] * qty[i] for i in sel); touched_late += 2 * len(sel)
-assert total_early == total_late
-print("matching rows:", len(sel), " values read, early:", touched_early, " late:", touched_late)
-```
+The result of the filter is kept as a **selection vector** — a list of row numbers; the following operators work with this list. The more selective the condition, the greater the saving.
 
-```text
-matching rows: 24919  values read, early: 600000  late: 249838
-```
-
-24,919 rows of 200,000 matched. The early variant read 600,000 values (3 × 200,000), the late one 249,838: the whole `country` and two values for each matching position. The result of a filter is stored as a **selection vector** — a list of row numbers; subsequent operators work with this list. The more selective the condition, the bigger the saving.
 
 ## Vectorized execution
 
@@ -170,10 +94,10 @@ Columns are convenient to process in **batches**: an operator receives an array 
 ## The price of the column layout
 
 - **Writes**. Inserting one row is a write into every column. So column databases accept data in **batches** and write immutable blocks, while changes and deletions are handled later by merging blocks (as in an [LSM tree](../03-lsm/basics.en.md)).
-- **Point queries**. Fetching a whole row is costlier than in a row database (verified by counting on the model).
+- **Point queries**. Fetching a whole row is costlier than in a row database (the arithmetic is in the basics).
 - **Updates**. Changing one value in a compressed block requires rebuilding the block.
 
-> ⚠️ Verify: statements about how specific systems (ClickHouse, Parquet, Vertica and others) accept data, store blocks and handle changes are based on documentation and literature (Stonebraker et al., 2005; Abadi et al., 2008); in this module only the models and PostgreSQL pages were verified by running.
+> ⚠️ Verify: statements about how specific systems (ClickHouse, Parquet, Vertica and others) accept data, store blocks and handle changes are based on documentation and literature (Stonebraker et al., 2005; Abadi et al., 2008); in this module only the PostgreSQL pages and `zlib` compression were verified by running.
 
 ## Hybrids and choice
 

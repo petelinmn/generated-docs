@@ -8,9 +8,9 @@ slug: 14-spanner-and-newsql
 part: 3
 levels: [1, 2, 3, 4]
 tags: [spanner, newsql, truetime, commit-wait, external-consistency, distributed-sql, snapshot-isolation, two-phase-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Spanner and NewSQL
@@ -32,13 +32,13 @@ NewSQL (distributed SQL) combines SQL and transactions with horizontal scaling: 
 
 ## Minimal example
 
-```python
-print(commit(1000, +5), commit(1002, -4))
-```
+Two commits with a clock 5 ms fast and a clock 4 ms slow:
 
-```text
-1005 998
-```
+| Transaction | True time | Timestamp | Order by timestamps |
+|---|---|---|---|
+| `T1` | 1000 | 1005 | second |
+| `T2` (after `T1`) | 1002 | 998 | first |
+
 
 ## When to use and when not to
 

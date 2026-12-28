@@ -9,7 +9,7 @@ part: 1
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Congestion control: basics
@@ -57,24 +57,12 @@ No more than `min(cwnd, rwnd)` bytes may be in flight. Data goes out one window 
 
 For a link to be full, exactly as much data must be "flying" as the path holds: **BDP = bandwidth × RTT**. If the window is smaller than the BDP, the sender idles waiting for acknowledgments, and the rate is set by the window, not by the link:
 
-```python
-def bdp_bytes(bits_per_second, rtt_seconds):
-    """Bandwidth-delay product: how many bytes must be in flight to fill the path."""
-    return bits_per_second / 8 * rtt_seconds
+`BDP = 100 Mbit/s / 8 × 0.050 s = 625,000` bytes. The rate does not exceed `window / RTT`:
 
-link, rtt = 100e6, 0.050                      # 100 Mbit/s, 50 ms round trip
-print(f"BDP: {bdp_bytes(link, rtt):.0f} bytes")
-
-# throughput is capped by window / RTT, whatever the link speed is
-for window in (65535, 625000):
-    print(f"window {window:>6} B -> {window * 8 / rtt / 1e6:6.1f} Mbit/s")
-```
-
-```text
-BDP: 625000 bytes
-window  65535 B ->   10.5 Mbit/s
-window 625000 B ->  100.0 Mbit/s
-```
+| Window, bytes | Rate |
+|---|---|
+| 65,535 | 10.5 Mbit/s |
+| 625,000 | 100 Mbit/s |
 
 For a 100 Mbit/s link with a 50 ms RTT, 625,000 bytes must be in flight. The classic window of 65,535 bytes (the maximum without window scaling, RFC 7323) gives only 10.5 Mbit/s — on any link.
 
@@ -82,27 +70,11 @@ For a 100 Mbit/s link with a 50 ms RTT, 625,000 bytes must be in flight. The cla
 
 While the sender has no information about the network, it starts with a small window (in modern systems the initial window is 10 segments, RFC 6928) and **doubles** it every RTT: each acknowledgment increases `cwnd` by a segment. The name "slow" is historical: compared with sending the whole window at once it is careful, but the growth is exponential. How many round trips are needed to transfer data of different sizes with initial windows of 10 and 3 segments (a segment is 1460 bytes):
 
-```python
-MSS = 1460                                    # typical payload of one segment in bytes
-
-def rounds_to_send(total_bytes, initial_window):
-    """Slow start: cwnd (in segments) doubles every round trip; no loss, no limits."""
-    cwnd, sent, rounds = initial_window, 0, 0
-    while sent < total_bytes:
-        sent += cwnd * MSS
-        cwnd *= 2
-        rounds += 1
-    return rounds
-
-for size in (10_000, 100_000, 1_000_000):
-    print(size, rounds_to_send(size, 10), rounds_to_send(size, 3))    # IW10 (RFC 6928) vs IW3
-```
-
-```text
-10000 1 2
-100000 3 5
-1000000 7 8
-```
+| Transfer size | RTTs with an initial window of 10 | RTTs with an initial window of 3 |
+|---|---|---|
+| 10,000 bytes | 1 | 2 |
+| 100,000 bytes | 3 | 5 |
+| 1,000,000 bytes | 7 | 8 |
 
 A 100 KB file goes in 3 RTTs with an initial window of 10 and in 5 with 3. An important conclusion follows: short transfers (web pages, API replies) pass almost entirely in slow start, and their time is determined by the number of RTTs, not by bandwidth.
 

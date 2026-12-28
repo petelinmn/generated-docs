@@ -7,9 +7,9 @@ doc: basics
 slug: 07-mvcc
 part: 2
 tags: [mvcc, row-versions, snapshot, vacuum, dead-tuples, hot-update, bloat, xid-wraparound, visibility]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # MVCC: базовая теория
@@ -20,126 +20,71 @@ updated: 2026-12-15
 
 **Пререквизиты:** [Транзакции и ACID](../06-transactions-and-acid/basics.ru.md), [Хранение и страницы](../01-storage-and-pages/basics.ru.md) · **Время:** ~2 ч
 
-**MVCC** (multi-version concurrency control, многоверсионное управление параллельным доступом) решает задачу: читатели не должны ждать писателей, а писатели — читателей. Вместо одной копии строки база хранит несколько **версий**; каждая транзакция видит ту версию, которая была актуальна на момент её снимка. Модуль строит маленькое MVCC-хранилище на Python 3.14, затем находит те же механизмы в страницах PostgreSQL 17.5. Вывод скопирован из запуска.
+**MVCC** (multi-version concurrency control, многоверсионное управление параллельным доступом) решает задачу: читатели не должны ждать писателей, а писатели — читателей. Вместо одной копии строки база хранит несколько **версий**; каждая транзакция видит ту версию, которая была актуальна на момент её снимка. Модуль разбирает эти правила по шагам, затем находит те же механизмы в страницах PostgreSQL 17.5.
 
-## Версии строк в модели
+## Версии строк и снимок
 
-Версия — это тройка `(xmin, xmax, значение)`: `xmin` — транзакция, создавшая версию, `xmax` — транзакция, которая её удалила или заменила (`None`, если версия жива). Транзакция начинает с **снимка**: множества уже зафиксированных транзакций. Версия видна, если создатель зафиксирован до снимка (или это сама транзакция), а удалившая транзакция — нет.
+Версия — это тройка `(xmin, xmax, значение)`: `xmin` — транзакция, создавшая версию, `xmax` — транзакция, которая её удалила или заменила (пусто, если версия жива). Транзакция начинает с **снимка**: множества уже зафиксированных транзакций. Версия видна, если создатель зафиксирован до снимка (или это сама транзакция), а удалившая транзакция — нет.
 
-```python
-class Conflict(Exception):
-    pass
-
-class Store:
-    """A toy MVCC store: every key has a chain of versions (xmin, xmax, value)."""
-    def __init__(self):
-        self.versions = {}          # key -> list of [xmin, xmax, value]
-        self.committed = set()      # ids of committed transactions
-        self.aborted = set()
-        self.active = {}            # xid -> snapshot (frozenset of xids committed at start)
-        self.next_xid = 1
-
-    def begin(self):
-        xid = self.next_xid; self.next_xid += 1
-        self.active[xid] = frozenset(self.committed)
-        return xid
-
-    def _sees(self, xid, v):
-        snap, (xmin, xmax, _) = self.active[xid], v
-        made = xmin == xid or xmin in snap                     # creator is me or was committed before my snapshot
-        gone = xmax is not None and (xmax == xid or xmax in snap)   # deleter is me or was committed before my snapshot
-        return made and not gone
-
-    def read(self, xid, key):
-        for v in self.versions.get(key, []):
-            if self._sees(xid, v):
-                return v[2]
-        return None
-
-    def write(self, xid, key, value):
-        for v in self.versions.get(key, []):
-            if self._sees(xid, v):
-                if v[1] is not None and v[1] != xid and v[1] not in self.aborted:
-                    raise Conflict(f"tx{xid}: row already updated by tx{v[1]}")
-                v[1] = xid                                       # mark the old version as deleted by me
-                break
-        self.versions.setdefault(key, []).append([xid, None, value])
-
-    def commit(self, xid):
-        self.committed.add(xid); del self.active[xid]
-
-    def abort(self, xid):
-        self.aborted.add(xid); del self.active[xid]
-
-    def vacuum(self):
-        """Drop versions nobody can see: deleted by a committed tx that every active snapshot already sees, or created by an aborted tx."""
-        removed = 0
-        for key, chain in self.versions.items():
-            keep = []
-            for v in chain:
-                dead = v[0] in self.aborted or (v[1] in self.committed and all(v[1] in s for s in self.active.values()))
-                removed += dead
-                if not dead:
-                    keep.append(v)
-            self.versions[key] = keep
-        return removed
-
-    def dump(self, key):
-        return [tuple(v) for v in self.versions[key]]
+```mermaid
+flowchart TD
+    V["версия (xmin, xmax)"] --> M{"xmin — это я или зафиксирован до моего снимка?"}
+    M -->|нет| H["не видна"]
+    M -->|да| D{"xmax задан и это я или зафиксирован до снимка?"}
+    D -->|да| H
+    D -->|нет| S["видна"]
 ```
 
-Читатель, начавший до фиксации писателя, продолжает видеть старое значение:
+Читатель, начавший до фиксации писателя, продолжает видеть старое значение. Транзакция 1 записала `x = 100` и зафиксировалась:
 
-```python
-# (class Store from above)
-db = Store()
-t0 = db.begin(); db.write(t0, "x", 100); db.commit(t0)
-
-reader = db.begin()
-writer = db.begin()
-db.write(writer, "x", 90)
-print("reader before commit:", db.read(reader, "x"))
-db.commit(writer)
-print("reader after commit :", db.read(reader, "x"), "(snapshot is fixed)")
-newcomer = db.begin()
-print("new transaction     :", db.read(newcomer, "x"))
-print("version chain (xmin, xmax, value):", db.dump("x"))
+```mermaid
+sequenceDiagram
+    participant R as Читатель (tx2)
+    participant DB as Хранилище
+    participant W as Писатель (tx3)
+    R->>DB: BEGIN, снимок {1}
+    W->>DB: BEGIN
+    W->>DB: x = 90
+    R->>DB: читать x
+    DB-->>R: 100
+    W->>DB: COMMIT
+    R->>DB: читать x
+    DB-->>R: 100 (снимок не изменился)
+    Note over DB: новая транзакция увидит 90
 ```
 
-```text
-reader before commit: 100
-reader after commit : 100 (snapshot is fixed)
-new transaction     : 90
-version chain (xmin, xmax, value): [(1, 3, 100), (3, None, 90)]
-```
+| Версия | `xmin` | `xmax` | Значение | Видна tx2 | Видна новой транзакции |
+|---|---|---|---|---|---|
+| старая | 1 | 3 | 100 | да | нет |
+| новая | 3 | — | 90 | нет | да |
 
-Обновление не меняет строку на месте: оно закрывает старую версию (`xmax = 3`) и добавляет новую. Читатель (транзакция 2) видит `100` и после коммита писателя, новичок — `90`. Никто никого не ждал.
+Обновление не меняет строку на месте: оно закрывает старую версию (`xmax = 3`) и добавляет новую. Никто никого не ждал.
+
 
 ## Конфликт двух писателей
 
 Если две транзакции меняют одну строку, одна из них должна проиграть. Правило «побеждает первый» (first updater wins): вторая обнаруживает, что нужная ей версия уже закрыта другой транзакцией.
 
-```python
-# (class Store from above)
-db = Store()
-t0 = db.begin(); db.write(t0, "x", 100); db.commit(t0)
-
-a, b = db.begin(), db.begin()
-db.write(a, "x", 90); db.commit(a)
-try:
-    db.write(b, "x", 80)                 # b works on an old snapshot, but the row has been changed since
-except Conflict as e:
-    print("conflict:", e)
-db.abort(b)
-print("chain:", db.dump("x"))
+```mermaid
+sequenceDiagram
+    participant A as tx2
+    participant DB as Хранилище (x = 100, создана tx1)
+    participant B as tx3
+    A->>DB: BEGIN
+    B->>DB: BEGIN
+    A->>DB: x = 90, COMMIT
+    B->>DB: x = 80
+    DB-->>B: конфликт: строка уже изменена tx2
+    B->>DB: ROLLBACK
 ```
 
-```text
-conflict: tx3: row already updated by tx2
-chain: [(1, 2, 100), (2, None, 90)]
-```
+| Версия | `xmin` | `xmax` | Значение |
+|---|---|---|---|
+| исходная | 1 | 2 | 100 |
+| после tx2 | 2 | — | 90 |
 
 Транзакция 3 работала на старом снимке, но строка успела измениться, и её запись отклонена. Откат второй транзакции оставляет цепочку версий в порядке: старая закрыта первой, новая жива.
+
 
 ## Те же версии в PostgreSQL
 

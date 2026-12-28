@@ -8,9 +8,9 @@ slug: 14-other-index-structures
 part: 3
 levels: [1, 2, 3, 4]
 tags: [hash-index, gin, gist, brin, bitmap-index, inverted-index, full-text-search, r-tree, trigram, exclusion-constraint, bloom-filter]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Other index structures
@@ -19,7 +19,7 @@ updated: 2026-12-15
 
 ## In a nutshell
 
-A B-tree does not answer every question. A hash index is equality only; a bitmap is a mask per value for columns with few values; GIN is an inverted index for arrays, `jsonb` and full-text search; GiST and the R-tree are for ranges, geometry and nearest neighbors; BRIN is a tiny index over the bounds of page ranges; bloom is equality over arbitrary subsets of columns. Everything is verified on Python models and in PostgreSQL 17.5.
+A B-tree does not answer every question. A hash index is equality only; a bitmap is a mask per value for columns with few values; GIN is an inverted index for arrays, `jsonb` and full-text search; GiST and the R-tree are for ranges, geometry and nearest neighbors; BRIN is a tiny index over the bounds of page ranges; bloom is equality over arbitrary subsets of columns. The behavior of the indexes is verified in PostgreSQL 17.5.
 
 ## Key ideas
 

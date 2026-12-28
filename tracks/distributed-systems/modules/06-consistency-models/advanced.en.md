@@ -7,9 +7,9 @@ doc: advanced
 slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Consistency models: advanced
@@ -28,7 +28,7 @@ graph TD
   P --> E["Eventual consistency"]
 ```
 
-The arrow "→" means "stronger": a linearizable system satisfies all models below it. Verified above: H2 and H3 are sequentially consistent but not linearizable.
+The arrow "→" means "stronger": a linearizable system satisfies all models below it. Example: H2 and H3 are sequentially consistent but not linearizable.
 
 ## Session guarantees
 

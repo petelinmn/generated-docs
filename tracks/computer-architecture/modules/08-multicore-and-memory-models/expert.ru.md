@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, multicore, cache-coherence, memory-model, atomics]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Многоядерность и модели памяти: экспертная теория
@@ -56,41 +56,22 @@ True
 
 ### Проблема ABA
 
-```python
-stack = ["B", "A"]                     # top is "A"
-old_top, old_next = stack[-1], stack[-2]
-
-# another thread: pops A, pops B, pushes A back
-stack.pop(); stack.pop(); stack.append("A")
-
-if stack[-1] == old_top:              # CAS on the top value succeeds
-    stack[-1] = old_next              # and installs a node that was already removed
-print(stack)
-```
-
-```text
-['B']
-```
+| Шаг | Кто | Стек, вершина справа |
+|---|---|---|
+| поток 1 запоминает вершину `A` и следующий за ней `B` | поток 1 | `B A` |
+| снимает `A`, снимает `B`, кладёт `A` обратно | поток 2 | `A` |
+| CAS видит на вершине `A` и ставит вместо неё `B` | поток 1 | `B`, хотя этот узел уже удалён |
 
 CAS видит то же значение и не замечает промежуточных изменений. Помогают счётчики версий или сборщик мусора.
 
 ### Спинлок гоняет линию
 
-```python
-def bus_traffic(waiters, spins, test_first):
-    writes = 0
-    for _ in range(spins):
-        for _ in range(waiters):
-            if not test_first:
-                writes += 1            # every attempt is a write: invalidates other copies
-    return writes
+Три ожидающих потока, по 100 проверок занятого замка:
 
-print(bus_traffic(3, 100, False), bus_traffic(3, 100, True))
-```
-
-```text
-300 0
-```
+| Способ ожидания | Записей в линию замка |
+|---|---|
+| каждая попытка — атомарный захват | 300, каждая инвалидирует копии в других ядрах |
+| сначала чтение, захват только свободного замка | 0, пока замок занят |
 
 Сначала читать, и лишь увидев свободный замок, пытаться захватить (test-and-test-and-set).
 

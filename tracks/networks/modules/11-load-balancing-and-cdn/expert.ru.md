@@ -9,7 +9,7 @@ part: 3
 tags: [networking, load-balancing, reverse-proxy, cdn, anycast, consistent-hashing, health-checks, l4-l7, caching]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Балансировка, прокси и CDN: экспертная теория
@@ -161,18 +161,15 @@ origin calls with coalescing: 1
 
 Резкое выключение сервера обрывает текущие запросы. Правильная последовательность: убрать из пула новых запросов, дождаться завершения текущих, остановить:
 
-```python
-# a connection-draining model: stop sending NEW requests, let the running ones finish
-active, pool = {"a": 3, "b": 2}, {"a", "b"}
-pool.discard("a")                                # a is being drained
-print("new requests go to:", sorted(pool), "| a still serves", active["a"], "requests")
-active["a"] = 0
-print("a can be stopped:", active["a"] == 0)
-```
-
-```text
-new requests go to: ['b'] | a still serves 3 requests
-a can be stopped: True
+```mermaid
+sequenceDiagram
+    participant L as Балансировщик
+    participant A as Сервер a (3 запроса в работе)
+    participant B as Сервер b
+    Note over L,A: a выведен из пула (draining)
+    L->>B: все новые запросы
+    A-->>L: ответы на 3 начатых запроса
+    Note over A: запросов не осталось: можно останавливать
 ```
 
 ### 4. Липкость ломает равномерность

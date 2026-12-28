@@ -8,9 +8,9 @@ slug: 12-partitioning-and-sharding
 part: 3
 levels: [1, 2, 3, 4]
 tags: [partitioning, sharding, partition-pruning, consistent-hashing, hash-partitioning, range-partitioning, shard-key, scatter-gather, postgres-fdw, hotspot]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Партиционирование и шардирование

@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, virtual-memory, page-replacement, thrashing, copy-on-write, mmap]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Виртуальная память: продвинутая теория
@@ -62,42 +62,23 @@ print(working_set_sizes([1, 2, 1, 2, 1, 3, 4, 5, 3, 4], window=4))
 
 Одна лишняя страница в цикле — и промахивается каждое обращение.
 
-```python
-def fault_rate(working_set, frames, rounds=100):
-    memory, faults, total = [], 0, 0
-    for _ in range(rounds):
-        for page in range(working_set):
-            total += 1
-            if page in memory:
-                memory.remove(page)
-            else:
-                faults += 1
-                if len(memory) == frames:
-                    memory.pop(0)
-            memory.append(page)
-    return round(faults / total, 2)
+Программа по кругу обходит набор страниц, 100 кругов, замещение LRU, 10 кадров:
 
-print(fault_rate(10, 10), fault_rate(11, 10))
-```
-
-```text
-0.01 1.0
-```
+| Страниц в наборе | Что происходит | Доля промахов |
+|---|---|---|
+| 10 | всё помещается, промахи только на первом круге | 0,01 |
+| 11 | каждый раз вытесняется именно та страница, что понадобится следующей | 1,00 |
 
 ## Грязные страницы
 
-```python
-frames, dirty, writes = [1, 2, 3], {2}, 0
-
-for page in frames:
-    if page in dirty:            # only modified pages must be written out before reuse
-        writes += 1
-print(writes, "of", len(frames))
+```mermaid
+flowchart LR
+    V["кадр выбран для вытеснения"] --> D{"бит dirty установлен?"}
+    D -->|да| W["записать на диск, затем переиспользовать"]
+    D -->|нет| R["переиспользовать сразу"]
 ```
 
-```text
-1 of 3
-```
+Если из трёх вытесняемых страниц изменена одна, на диск пишется только она.
 
 ## Лучшие практики
 

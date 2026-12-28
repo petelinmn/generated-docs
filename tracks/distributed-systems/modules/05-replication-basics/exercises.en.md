@@ -8,18 +8,18 @@ slug: 05-replication-basics
 part: 1
 tags: [replication, primary-backup, chain-replication, quorum, split-brain, fencing-token, state-machine-replication, read-quorum, write-quorum]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: replication basics
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. Freshness under failures
 
-Change `QuorumStore` so that a write reaches `W` replicas but the others are written after the acknowledgment. Show a read anomaly.
+A write is acknowledged after `W` replicas and reaches the others later. Show a read anomaly.
 
 <details><summary>Hint</summary>
 
@@ -35,7 +35,7 @@ With `W + R > N` a read still sees the acknowledged write, but an unacknowledged
 
 ## 2. Read repair
 
-Add a repair to `read()`: write the newest version to the lagging ones among the asked replicas. How did the share of stale reads at `W=1, R=2` change?
+Add read repair: write the newest version to the lagging ones among the asked replicas. How did the share of stale reads at `W=1, R=2` change?
 
 <details><summary>Hint</summary>
 
@@ -51,7 +51,7 @@ Over time the number of lagging replicas falls and the share of stale reads decr
 
 ## 3. Chain reconfiguration
 
-Implement the head failing: what must the coordinator do so that clients write to the new head?
+The head of a chain has failed: what must the coordinator do so that clients write to the new head?
 
 <details><summary>Hint</summary>
 

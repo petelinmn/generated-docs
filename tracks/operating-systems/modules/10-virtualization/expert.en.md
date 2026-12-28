@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, virtualization, hypervisor, containers, namespaces, cgroups]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Virtualization and containers: expert
@@ -61,18 +61,12 @@ True True
 
 ### Deletion does not remove from a layer
 
-```python
-lower = {"secret.key": "abc123"}
-upper = {}
-upper["secret.key"] = None                 # a "whiteout" marks deletion
+| Layer | Entry for `secret.key` | What the container sees |
+|---|---|---|
+| lower | content `abc123` | — |
+| upper | a deletion mark (whiteout) | no file |
 
-visible = {k: v for k, v in {**lower, **upper}.items() if v is not None}
-print(visible, lower)
-```
-
-```text
-{} {'secret.key': 'abc123'}
-```
+The file is invisible but its content stays in the lower layer.
 
 A secret added in one image layer and deleted in the next is still in the image.
 

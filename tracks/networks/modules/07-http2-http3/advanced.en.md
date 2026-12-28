@@ -9,7 +9,7 @@ part: 2
 tags: [networking, http2, http3, quic, hpack, multiplexing, head-of-line-blocking, udp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # HTTP/2, HTTP/3 and QUIC: advanced theory
@@ -72,40 +72,14 @@ HTTP/2 has its own flow control on top of TCP: each receiver says how many bytes
 
 HTTP/2 removed head-of-line blocking at the HTTP level, but it remained at the TCP level: bytes are delivered to the application strictly in order, so the loss of one segment holds all streams until retransmission. A model: six packets of three streams go one per millisecond, packet 3 is lost and arrives 100 ms later (the RTT):
 
-```python
-RTT = 100          # ms; a lost packet is retransmitted one RTT later
-LOST = {3}         # packet number 3 is lost once
+| Packet (stream) | 1 (A) | 2 (B) | 3 (C) | 4 (A) | 5 (B) | 6 (C) |
+|---|---|---|---|---|---|---|
+| arrives at millisecond | 1 | 2 | 103 (resent) | 4 | 5 | 6 |
 
-
-def deliveries(per_stream_order):
-    """Packets 1..6 arrive one per ms, round-robin over streams A, B, C (A: 1,4  B: 2,5  C: 3,6).
-
-    A transport that delivers strictly in order (TCP) releases a packet only after all earlier ones;
-    one with independent streams (QUIC) releases it as soon as the earlier packets *of its own stream* are there.
-    """
-    stream_of = {1: "A", 2: "B", 3: "C", 4: "A", 5: "B", 6: "C"}
-    arrival = {n: (n + RTT if n in LOST else n) for n in stream_of}   # the lost packet is resent and arrives late
-    result = {}
-    for n in stream_of:
-        if per_stream_order:
-            blockers = [m for m in stream_of if m < n and stream_of[m] == stream_of[n]]
-        else:
-            blockers = [m for m in stream_of if m < n]
-        result[n] = max([arrival[n]] + [arrival[m] for m in blockers])
-    done = {}
-    for n, t in result.items():
-        done[stream_of[n]] = max(done.get(stream_of[n], 0), t)
-    return done
-
-
-print("TCP (one ordered byte stream):", deliveries(per_stream_order=False))
-print("QUIC (independent streams):   ", deliveries(per_stream_order=True))
-```
-
-```text
-TCP (one ordered byte stream): {'A': 103, 'B': 103, 'C': 103}
-QUIC (independent streams):    {'A': 4, 'B': 5, 'C': 103}
-```
+| Transport | Stream A done | B | C |
+|---|---|---|---|
+| TCP: one ordered byte stream | 103 | 103 | 103 |
+| QUIC: independent streams | 4 | 5 | 103 |
 
 For TCP all three streams finish only after the retransmission (103). In QUIC streams A and B do not depend on the lost packet of stream C and finish right away. The higher the loss (mobile networks, Wi-Fi), the more noticeable the difference; on a stable wired network the gain is small.
 

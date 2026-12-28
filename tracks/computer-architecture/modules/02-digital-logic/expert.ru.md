@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, logic-gates, adder, flip-flop, finite-state-machine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Цифровая логика: экспертная теория
@@ -22,41 +22,24 @@ updated: 2026-12-08
 
 **Перенос — узкое место.** В сумматоре с последовательным переносом старший бит ждёт все младшие. Схемы с опережающим переносом вычисляют переносы из сигналов «порождает» и «пропускает», уменьшая глубину.
 
-```python
-def carries(x, y, width=4):
-    g = [x >> i & y >> i & 1 for i in range(width)]            # generate
-    p = [(x >> i | y >> i) & 1 for i in range(width)]          # propagate
-    c = [0]
-    for i in range(width):
-        c.append(g[i] | (p[i] & c[i]))
-    return c
-
-print(carries(0b1111, 0b0001))
-```
-
-```text
-[0, 1, 1, 1, 1]
-```
+Разряд **порождает** перенос, если оба бита равны 1, и **пропускает** входящий, если хотя бы один равен 1: `c[i+1] = g[i] OR (p[i] AND c[i])`. Для `1111 + 0001` разряд 0 порождает перенос, остальные его пропускают: переносы равны 0, 1, 1, 1, 1.
 
 **Конечный автомат** = регистр состояния + комбинационная логика переходов. Так устроено управляющее устройство процессора.
 
-```python
-TABLE = {("idle", "1"): "got1", ("got1", "0"): "got10", ("got10", "1"): "got1"}
+Автомат, находящий последовательность `101` (с перекрытиями):
 
-def detect_101(bits):
-    state, found = "idle", []
-    for i, b in enumerate(bits):
-        if state == "got10" and b == "1":
-            found.append(i - 2)
-        state = TABLE.get((state, b), "got1" if b == "1" else "idle")
-    return found
-
-print(detect_101("1101011"))
+```mermaid
+stateDiagram-v2
+    [*] --> idle
+    idle --> got1: 1
+    idle --> idle: 0
+    got1 --> got10: 0
+    got1 --> got1: 1
+    got10 --> got1: 1 (найдено 101)
+    got10 --> idle: 0
 ```
 
-```text
-[1, 3]
-```
+В строке `1101011` совпадения начинаются с позиций 1 и 3.
 
 ## Справочник
 
@@ -77,69 +60,39 @@ print(detect_101("1101011"))
 | триггер, регистр | последовательностный | хранение |
 | счётчик | последовательностный | номер следующей инструкции |
 
-```python
-from itertools import product
-
-print(all((not (a and b)) == ((not a) or (not b)) for a, b in product([False, True], repeat=2)))
-print(all((a ^ b ^ b) == a for a, b in product(range(16), repeat=2)))
-```
-
-```text
-True
-True
-```
+| Тождество | Что даёт |
+|---|---|
+| `NOT (a AND b) = (NOT a) OR (NOT b)` | закон де Моргана: замена вентилей |
+| `a XOR b XOR b = a` | повторный XOR восстанавливает значение |
 
 ## Подвохи
 
 ### Кратковременные ложные значения
 
-```python
-def signal_over_time(a_changes_to):
-    not_a_old = 1 - (1 - a_changes_to)       # the inverter still shows the old value
-    transient = a_changes_to | not_a_old
-    settled = a_changes_to | (1 - a_changes_to)
-    return transient, settled
+Схема `a OR NOT a` всегда должна давать 1. Инвертор переключается с задержкой:
 
-print(signal_over_time(0), "-> a short 0 appears on a circuit that should always output 1")
-```
+| Переход `a` | Сразу после переключения | После установления |
+|---|---|---|
+| 1 → 0 | `a = 0`, инвертор ещё даёт 0: выход **0** | выход 1 |
 
-```text
-(0, 1) -> a short 0 appears on a circuit that should always output 1
-```
+На выходе появляется короткий ложный нуль.
 
 ### Перенос и переполнение — не одно и то же
 
-```python
-def overflow(a, b, width=8):
-    mask, sign = (1 << width) - 1, 1 << (width - 1)
-    r = (a + b) & mask
-    return {"result": r, "carry": a + b > mask, "signed_overflow": bool(~(a ^ b) & (a ^ r) & sign)}
-
-print(overflow(127, 1))
-print(overflow(255, 1))
-```
-
-```text
-{'result': 128, 'carry': False, 'signed_overflow': True}
-{'result': 0, 'carry': True, 'signed_overflow': False}
-```
+| Сложение (8 бит) | Результат | Перенос (без знака) | Переполнение (со знаком) |
+|---|---|---|---|
+| 127 + 1 | 128 (как знаковое −128) | нет | да |
+| 255 + 1 | 0 | да | нет |
 
 ### Задержка ограничивает частоту
 
-```python
-def ripple_delay(width, gate_ps=10):
-    return (2 * width + 1) * gate_ps       # roughly two gate levels per bit
+При грубой оценке в два уровня вентилей на разряд и 10 пс на вентиль задержка равна `(2 × ширина + 1) × 10` пс:
 
-for width in (8, 32, 64):
-    ps = ripple_delay(width)
-    print(width, ps, "ps ->", round(1000 / ps, 2), "GHz max")
-```
-
-```text
-8 170 ps -> 5.88 GHz max
-32 650 ps -> 1.54 GHz max
-64 1290 ps -> 0.78 GHz max
-```
+| Ширина сумматора | Задержка | Предел частоты |
+|---|---|---|
+| 8 бит | 170 пс | 5,88 ГГц |
+| 32 бита | 650 пс | 1,54 ГГц |
+| 64 бита | 1290 пс | 0,78 ГГц |
 
 Числа условны: реальные задержки зависят от технологии.
 

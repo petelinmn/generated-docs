@@ -7,9 +7,9 @@ doc: basics
 slug: 13-distributed-transactions
 part: 3
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed transactions: basics
@@ -20,55 +20,48 @@ updated: 2026-12-15
 
 **Prerequisites:** [Transactions and ACID](../06-transactions-and-acid/basics.en.md), [Replication](../11-replication/basics.en.md), [Partitioning and sharding](../12-partitioning-and-sharding/basics.en.md) · **Time:** ~2 h
 
-A transaction in one database is atomic thanks to the log ([module 04](../04-wal-and-recovery/basics.en.md)). But what if one transfer touches **two** servers (two shards, [module 12](../12-partitioning-and-sharding/basics.en.md))? The debit on the first and the credit on the second must either both happen or neither, while servers may fail independently. This is the **atomic commit** problem. The module builds the classic two-phase commit (2PC) protocol in Python 3.14, runs it in PostgreSQL 17.5 (`PREPARE TRANSACTION`) and shows why it is "blocking". Output is copied from a run.
+A transaction in one database is atomic thanks to the log ([module 04](../04-wal-and-recovery/basics.en.md)). But what if one transfer touches **two** servers (two shards, [module 12](../12-partitioning-and-sharding/basics.en.md))? The debit on the first and the credit on the second must either both happen or neither, while servers may fail independently. This is the **atomic commit** problem. The module walks through the classic two-phase commit (2PC) protocol, runs it in PostgreSQL 17.5 (`PREPARE TRANSACTION`) and shows why it is "blocking".
 
 ## Two-phase commit
 
 The protocol has a **coordinator** and **participants**:
 
-1. **The prepare phase** (voting): the coordinator asks each participant "can you commit?". A participant that answered "yes" **writes the promise to the log on disk** and from that moment may not change its mind: it waits for the decision.
-2. **The commit phase**: if all answered "yes" — the coordinator writes the decision "commit" into its own log and sends it; if at least one said "no" (or did not answer) — "abort".
+1. **Prepare phase** (voting): the coordinator asks each participant "can you commit?". A participant that answers "yes" **writes the promise to its log on disk** and from that moment may not change its mind: it waits for the decision.
+2. **Commit phase**: if all answered "yes", the coordinator writes the decision "commit" into its log and sends it; if at least one said "no" (or did not answer) — "abort".
 
-```python
-class Participant:
-    def __init__(self, name, can_commit=True):
-        self.name, self.can_commit, self.state = name, can_commit, "INIT"
-
-    def prepare(self):
-        """Phase 1: promise to commit if asked (the promise is logged on disk before the vote is sent)."""
-        self.state = "PREPARED" if self.can_commit else "ABORTED"
-        return self.can_commit
-
-    def decide(self, decision):
-        self.state = decision                               # "COMMITTED" or "ABORTED"
-
-def two_phase_commit(participants, crash_before_decision=False):
-    votes = [p.prepare() for p in participants]             # phase 1: ask everyone
-    decision = "COMMITTED" if all(votes) else "ABORTED"     # unanimity required
-    if crash_before_decision:
-        return None                                         # the coordinator dies before telling anyone
-    for p in participants:                                  # phase 2: tell everyone
-        p.decide(decision)
-    return decision
+```mermaid
+sequenceDiagram
+    participant C as Coordinator
+    participant A as db0
+    participant B as db1
+    C->>A: PREPARE
+    C->>B: PREPARE
+    Note over A,B: the promise is on disk
+    A-->>C: yes
+    B-->>C: yes
+    Note over C: the COMMIT decision is in the log
+    C->>A: COMMIT
+    C->>B: COMMIT
 ```
 
-```python
-# (Participant and two_phase_commit from above)
-for title, flags, crash in (("all vote yes", [True, True, True], False),
-                            ("one votes no", [True, False, True], False),
-                            ("coordinator crashes after the votes", [True, True, True], True)):
-    ps = [Participant(f"db{i}", ok) for i, ok in enumerate(flags)]
-    result = two_phase_commit(ps, crash_before_decision=crash)
-    print(f"{title:38} -> decision: {result},  states: {[p.state for p in ps]}")
+| Scenario | Votes | Decision | States of participants |
+|---|---|---|---|
+| all agree | yes, yes, yes | `COMMIT` | all `COMMITTED` |
+| one refused | yes, no, yes | `ABORT` | all `ABORTED` |
+| the coordinator died after the votes | yes, yes, yes | not told | all `PREPARED` |
+
+In the first two scenarios everything is predictable: unanimity gives a commit, one refusal aborts everywhere. In the third the coordinator "died" after voting without telling the decision: all participants stayed `PREPARED` — they voted "yes" and **can neither commit nor abort** until they learn the decision. This is the main drawback of 2PC: **blocking**.
+
+```mermaid
+stateDiagram-v2
+    [*] --> INIT
+    INIT --> PREPARED: voted "yes"
+    INIT --> ABORTED: voted "no"
+    PREPARED --> COMMITTED: COMMIT arrived
+    PREPARED --> ABORTED: ABORT arrived
+    note right of PREPARED: cannot leave without the decision
 ```
 
-```text
-all vote yes                           -> decision: COMMITTED,  states: ['COMMITTED', 'COMMITTED', 'COMMITTED']
-one votes no                           -> decision: ABORTED,  states: ['ABORTED', 'ABORTED', 'ABORTED']
-coordinator crashes after the votes    -> decision: None,  states: ['PREPARED', 'PREPARED', 'PREPARED']
-```
-
-The first two scenarios are predictable: unanimity gives a commit, one refusal gives an abort for everyone. In the third the coordinator "died" after voting without announcing the decision: all participants stayed in the `PREPARED` state — they voted "yes" and **can neither commit nor abort** until they learn the decision. This is the main drawback of 2PC: **blocking**.
 
 ## 2PC in PostgreSQL: `PREPARE TRANSACTION`
 

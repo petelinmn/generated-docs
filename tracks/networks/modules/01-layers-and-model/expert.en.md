@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, networking, osi, tcp-ip, encapsulation, latency, bandwidth]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Layers and models: expert
@@ -130,25 +130,13 @@ Odd-length data is padded with a zero when summing, so `b"abc"` and `b"abc\x00"`
 
 ### A gigabit is not a gigabyte
 
-```python
-print(125 * 0.949)
-```
-
-```text
-118.625
-```
+The share of data in a full frame is 94.9%, so `125 MB/s × 0.949 ≈ 118.6 MB/s`.
 
 A 1 Gbit/s link is 125 MB/s on the wire; after TCP, IP and Ethernet headers the useful rate is about 118.6 MB/s.
 
 ### Latency matters more than width for small exchanges
 
-```python
-print(f"{0.05 + 1000 * 8 / 1e9:.6f}")   # 1 KB over 1 Gbit/s, RTT 50 ms
-```
-
-```text
-0.050008
-```
+`time = RTT + size × 8 / rate = 0.05 + 1000 × 8 / 10⁹ = 0.050008` s.
 
 Sending 1 KB over a gigabit link with a 50 ms RTT takes 0.050008 s: serialization is 8 µs of 50 008.
 

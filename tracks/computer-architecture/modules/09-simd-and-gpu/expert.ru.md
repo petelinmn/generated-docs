@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, simd, vectorization, gpu, data-parallelism]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # SIMD и GPU: экспертная теория
@@ -24,20 +24,17 @@ updated: 2026-12-08
 
 **Редукция деревом** превращает `n` последовательных сложений в `log n` параллельных шагов.
 
-```python
-def parallel_sum(values):
-    steps = 0
-    while len(values) > 1:
-        values = [sum(values[i:i + 2]) for i in range(0, len(values), 2)]    # independent pairs
-        steps += 1
-    return values[0], steps
-
-print(parallel_sum(list(range(1024))))
+```mermaid
+flowchart BT
+    a1["a1"] --> s1["a1 + a2"]
+    a2["a2"] --> s1
+    a3["a3"] --> s2["a3 + a4"]
+    a4["a4"] --> s2
+    s1 --> t["общая сумма"]
+    s2 --> t
 ```
 
-```text
-(523776, 10)
-```
+Сложения одного яруса независимы. Для 1024 чисел нужно 10 ярусов вместо 1023 последовательных сложений.
 
 ## Справочник
 
@@ -60,24 +57,12 @@ print(parallel_sum(list(range(1024))))
 
 ### Зависимость по цепочке
 
-```python
-def add_prefix(a, width):
-    a = a[:]
-    for i in range(0, len(a) - 1, width):
-        chunk = a[i:i + width]                         # all lanes read before anyone writes
-        for j, v in enumerate(chunk):
-            if i + j + 1 < len(a):
-                a[i + j + 1] += v
-    return a
+Цикл `a[i + 1] += a[i]` по массиву 1, 1, 1, 1, 1:
 
-print(add_prefix([1, 1, 1, 1, 1], 1))
-print(add_prefix([1, 1, 1, 1, 1], 4))
-```
-
-```text
-[1, 2, 3, 4, 5]
-[1, 2, 2, 2, 2]
-```
+| Выполнение | Что читает каждое сложение | Результат |
+|---|---|---|
+| по одному элементу | уже обновлённое значение соседа | 1, 2, 3, 4, 5 |
+| по 4 дорожки сразу | старые значения, прочитанные до записи | 1, 2, 2, 2, 2 |
 
 Векторное выполнение читает старые значения и даёт другой ответ — поэтому компилятор такой цикл не векторизует.
 

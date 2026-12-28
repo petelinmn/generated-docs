@@ -8,9 +8,9 @@ slug: 07-mvcc
 part: 2
 levels: [1, 2, 3, 4]
 tags: [mvcc, row-versions, snapshot, vacuum, dead-tuples, hot-update, bloat, xid-wraparound, visibility]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # MVCC
@@ -24,7 +24,7 @@ MVCC keeps several versions of a row: an update closes the old version (`xmax`) 
 ## Key ideas
 
 - A row version is `(xmin, xmax, value)`; an update does not change the row in place.
-- A snapshot decides which versions are visible; readers do not wait for writers (verified).
+- A snapshot decides which versions are visible; readers do not wait for writers.
 - Two writers of one row: `READ COMMITTED` waits and applies to the new version (85); `REPEATABLE READ` gives a serialization error.
 - Dead versions take space: updating all rows doubled the table.
 - `VACUUM` does not return space to the OS, `VACUUM FULL` does but locks.
@@ -33,17 +33,11 @@ MVCC keeps several versions of a row: an update closes the old version (`xmax`) 
 
 ## Minimal example
 
-```python
-db = Store()
-t = db.begin(); db.write(t, "x", 100); db.commit(t)
-reader, writer = db.begin(), db.begin()
-db.write(writer, "x", 90); db.commit(writer)
-print(db.read(reader, "x"), db.read(db.begin(), "x"))   # old snapshot vs new one
-```
+| Step | Reader (started earlier) | Writer | New transaction |
+|---|---|---|---|
+| `x = 100` committed | — | — | — |
+| writer: `x = 90`, `COMMIT` | sees 100 | committed | sees 90 |
 
-```text
-100 90
-```
 
 ## When to use and when not to
 

@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, logic-gates, adder, flip-flop, finite-state-machine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Цифровая логика: базовая теория
@@ -41,10 +41,6 @@ flowchart LR
   FA --> CO["carry out → next adder"]
 ```
 
-## Подготовка
-
-Нужен обычный Python 3.12 или новее; пример запускается командой `python app.py`.
-
 ## Зачем это нужно
 
 Это нижний уровень абстракции, который ещё удобно понимать программисту: транзисторы образуют вентили, вентили — всё остальное.
@@ -53,52 +49,35 @@ flowchart LR
 
 Все основные операции выражаются через NAND (не-И).
 
-```python
-def NAND(a, b): return 1 - (a & b)
-def NOT(a):     return NAND(a, a)
-def AND(a, b):  return NOT(NAND(a, b))
-def OR(a, b):   return NAND(NOT(a), NOT(b))
-def XOR(a, b):  return AND(OR(a, b), NAND(a, b))
+| Вентиль | Выражение через NAND |
+|---|---|
+| NOT a | NAND(a, a) |
+| a AND b | NOT NAND(a, b) |
+| a OR b | NAND(NOT a, NOT b) |
+| a XOR b | AND(OR(a, b), NAND(a, b)) |
 
-print("a b AND OR XOR")
-for a in (0, 1):
-    for b in (0, 1):
-        print(a, b, AND(a, b), " ", OR(a, b), "", XOR(a, b))
-```
-
-```text
-a b AND OR XOR
-0 0 0   0  0
-0 1 0   1  1
-1 0 0   1  1
-1 1 1   1  0
-```
+| a | b | AND | OR | XOR |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 | 0 |
 
 ## Сумматор
 
 Полный сумматор складывает два бита и перенос. Цепочка из восьми складывает байты; перенос из старшего разряда — это флаг переноса.
 
-```python
-def full_adder(a, b, carry):
-    s = a ^ b ^ carry
-    carry_out = (a & b) | (carry & (a ^ b))
-    return s, carry_out
+Один разряд: `сумма = a XOR b XOR перенос`, `новый перенос = (a AND b) OR (перенос AND (a XOR b))`.
 
-def ripple_add(x, y, width=8):
-    carry, result = 0, 0
-    for i in range(width):                     # carry ripples from bit to bit
-        s, carry = full_adder(x >> i & 1, y >> i & 1, carry)
-        result |= s << i
-    return result, carry
-
-print(ripple_add(100, 55))
-print(ripple_add(200, 100))
+```mermaid
+flowchart LR
+    A0["разряд 0"] -->|перенос| A1["разряд 1"] -->|перенос| A2["разряд 2"] -->|"…"| A7["разряд 7"] -->|перенос| CF["флаг переноса"]
 ```
 
-```text
-(155, 0)
-(44, 1)
-```
+| Сложение восьмибитных чисел | Результат (8 бит) | Флаг переноса |
+|---|---|---|
+| 100 + 55 | 155 | 0 |
+| 200 + 100 | 44 | 1 |
 
 ## Ошибки новичка
 
@@ -108,69 +87,39 @@ print(ripple_add(200, 100))
 
 ## Сценарий: арифметико-логическое устройство и бит памяти из вентилей NAND
 
-Все операции строятся из единственной функции `NAND`, а счётчик показывает, сколько вентилей понадобилось. Четырёхбитное устройство складывает и вычитает (вычитание — прибавление дополнительного кода), а два перекрёстно соединённых вентиля образуют защёлку, которая помнит бит.
+Все операции строятся из единственной функции `NAND`. Четырёхбитное устройство складывает и вычитает (вычитание — прибавление дополнительного кода), а два перекрёстно соединённых вентиля образуют защёлку, которая помнит бит.
 
-`app.py`:
+Четырёхбитное АЛУ складывает и вычитает одной и той же схемой: `x − y = x + NOT(y) + 1`. При вычитании биты `y` инвертируются вентилем XOR, а на вход переноса младшего разряда подаётся 1.
 
-```python
-nand_calls = 0
-
-def NAND(a, b):
-    global nand_calls
-    nand_calls += 1
-    return 1 - (a & b)
-
-def NOT(a): return NAND(a, a)
-def AND(a, b): return NOT(NAND(a, b))
-def OR(a, b): return NAND(NOT(a), NOT(b))
-def XOR(a, b): return AND(OR(a, b), NAND(a, b))
-
-def full_adder(a, b, carry):
-    partial = XOR(a, b)
-    return XOR(partial, carry), OR(AND(a, b), AND(carry, partial))
-
-def alu(x, y, subtract, width=4):
-    """Adds, or subtracts through two's complement: x - y = x + NOT(y) + 1."""
-    carry, result = subtract, 0
-    for i in range(width):
-        y_bit = XOR(y >> i & 1, subtract)            # invert y when subtracting
-        s, carry = full_adder(x >> i & 1, y_bit, carry)
-        result |= s << i
-    return result, carry
-
-for x, y, sub in ((5, 3, 0), (5, 3, 1), (3, 5, 1)):
-    nand_calls = 0
-    result, carry = alu(x, y, sub)
-    print(f"{x} {'-' if sub else '+'} {y} = {result:2} (binary {result:04b}), carry out {carry}, NAND gates used: {nand_calls}")
-
-# memory from gates: an SR latch built of two cross-coupled NAND gates holds one bit
-def latch(set_n, reset_n, q=0, q_n=1):
-    for _ in range(4):                               # let the feedback settle
-        q, q_n = NAND(set_n, q_n), NAND(reset_n, q)
-    return q, q_n
-
-state = latch(0, 1)                                  # set (active low)
-print("after set:", state)
-state = latch(1, 1, *state)                          # both inactive: the bit is remembered
-print("hold:     ", state)
-state = latch(1, 0, *state)                          # reset
-print("after reset:", state)
+```mermaid
+flowchart LR
+    Y["y"] --> X["XOR с сигналом вычитания"]
+    S["сигнал вычитания"] --> X
+    S -->|входной перенос| ADD["цепочка полных сумматоров"]
+    X --> ADD
+    Xin["x"] --> ADD
+    ADD --> R["результат и флаг переноса"]
 ```
 
-```text
-5 + 3 =  8 (binary 1000), carry out 0, NAND gates used: 100
-5 - 3 =  2 (binary 0010), carry out 1, NAND gates used: 100
-3 - 5 = 14 (binary 1110), carry out 0, NAND gates used: 100
-after set: (1, 0)
-hold:      (1, 0)
-after reset: (0, 1)
-```
+| Операция | Результат (4 бита) | Перенос | Вентилей NAND |
+|---|---|---|---|
+| 5 + 3 | 8 (`1000`) | 0 | 100 |
+| 5 − 3 | 2 (`0010`) | 1 | 100 |
+| 3 − 5 | 14 (`1110`) | 0 | 100 |
+
+Память получается из тех же вентилей: **SR-защёлка** — два NAND, каждый из которых получает на вход выход другого. Входы активны при нуле.
+
+| Шаг | `set_n` | `reset_n` | (Q, не Q) |
+|---|---|---|---|
+| установить | 0 | 1 | (1, 0) |
+| хранить | 1 | 1 | (1, 0): бит запомнен |
+| сбросить | 1 | 0 | (0, 1) |
 
 ### Разбор
 
 - `5 + 3 = 8`, `5 − 3 = 2`: вычитание выполнено тем же сумматором, только второй операнд инвертирован, а входной перенос равен 1 — правило «дополнительный код = инверсия + 1» из [модуля 01](../01-data-representation/basics.ru.md). Отдельная схема вычитания не нужна.
 - `3 − 5` даёт `14` (`1110`) с нулевым переносом: в 4 битах это −2 в дополнительном коде. Перенос из старшего бита при вычитании равен 1, если заимствования не было (`5 − 3`), и 0, если было (`3 − 5`).
-- На каждую операцию ушло по 100 вентилей `NAND`: по 25 на разряд (инвертор операнда и полный сумматор). Счётчик показывает масштаб: сложение четырёх бит — сотня элементов.
+- На каждую операцию ушло по 100 вентилей `NAND`: по 25 на разряд (инвертор операнда и полный сумматор). Это даёт представление о масштабе: сложение четырёх бит — сотня элементов.
 - Защёлка из двух вентилей запоминает бит: после установки (`set`) выход `1`, при отпущенных входах (`hold`) он остаётся, после сброса (`reset`) становится `0`. Так из вентилей получается память (триггеры), а из них — регистры.
 
 ## Когда что использовать
@@ -187,7 +136,7 @@ after reset: (0, 1)
 
 ## Попробуйте сами
 
-1. Сколько вентилей `NAND` нужно для `NOT` и для `AND` в модели сценария?
+1. Сколько вентилей `NAND` нужно для `NOT` и для `AND`?
 2. Как вычитание выполняется тем же сумматором?
 3. Чем защёлка отличается от комбинационной схемы?
 

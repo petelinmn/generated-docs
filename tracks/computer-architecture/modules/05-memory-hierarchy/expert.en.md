@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, cache, memory-hierarchy, locality, false-sharing]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Memory hierarchy and caches: expert
@@ -24,49 +24,21 @@ updated: 2026-12-08
 
 **False sharing.** Coherence works per line: if two cores write different variables in one line, it keeps bouncing between their caches.
 
-```python
-def invalidations(offset_a, offset_b, writes=1000, line=64):
-    same_line = offset_a // line == offset_b // line
-    owner, count = None, 0
-    for i in range(writes):
-        core = i % 2                                   # two cores write in turn
-        if same_line and owner not in (None, core):
-            count += 1                                 # the line bounces between caches
-        owner = core
-    return count
+Two cores take turns making 1000 writes, each to its own variable:
 
-print(invalidations(0, 8), invalidations(0, 64))
-```
-
-```text
-999 0
-```
+| Variable offsets | Line | Line transfers between caches |
+|---|---|---|
+| 0 and 8 | the same | 999 |
+| 0 and 64 | different | 0 |
 
 **LRU is not always good:** a loop slightly longer than capacity misses on every access.
 
-```python
-from collections import OrderedDict
+A 4-entry LRU cache, the loop repeats 10 times:
 
-def lru_misses(sequence, capacity):
-    cache, misses = OrderedDict(), 0
-    for x in sequence:
-        if x in cache:
-            cache.move_to_end(x)
-        else:
-            misses += 1
-            cache[x] = True
-            if len(cache) > capacity:
-                cache.popitem(last=False)
-    return misses
-
-loop4 = list(range(4)) * 10
-loop5 = list(range(5)) * 10
-print(lru_misses(loop4, 4), lru_misses(loop5, 4))
-```
-
-```text
-4 50
-```
+| Loop | Accesses | Misses |
+|---|---|---|
+| 4 distinct elements | 40 | 4 |
+| 5 distinct elements | 50 | 50: the element needed next is always the one just evicted |
 
 ## Reference
 

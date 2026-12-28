@@ -8,7 +8,7 @@ slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Квиз: модели согласованности
@@ -68,7 +68,7 @@ updated: 2026-12-15
 
 <details><summary>Ответ</summary>
 
-**C.** 779 из 1000. См. [basics](basics.ru.md).
+**C.** Без правила слияния порядок доставки определяет результат на каждой реплике. См. [basics](basics.ru.md).
 → [Базовая](basics.ru.md)
 
 </details>

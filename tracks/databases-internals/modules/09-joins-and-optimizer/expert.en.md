@@ -7,9 +7,9 @@ doc: expert
 slug: 09-joins-and-optimizer
 part: 2
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Joins and the optimizer: expert
@@ -36,11 +36,11 @@ updated: 2026-12-15
 
 **Other optimizers.** Many DBMSs (SQL Server, Oracle, MySQL) also use cost estimation and statistics; they differ in supported hints, adaptive plans (re-optimization by actual row counts) and plan caching. In columnar and MPP systems the cost accounts for data transfer between nodes.
 
-> ⚠️ Verify: the hash join internals (batches), join types, GEQO and the features of other DBMSs are described from documentation and literature (Selinger et al., 1979; Leis et al., 2015); the join and dynamic programming models, algorithm choice, selectivity, extended statistics and `join_collapse_limit` were verified by running.
+> ⚠️ Verify: the hash join internals (batches), join types, GEQO and the features of other DBMSs are described from documentation and literature (Selinger et al., 1979; Leis et al., 2015); algorithm choice, selectivity, extended statistics and `join_collapse_limit` were verified by running.
 
 ## Reference
 
-| Parameter | Default (verified) |
+| Parameter | Default |
 |---|---|
 | `join_collapse_limit` | 8 |
 | `from_collapse_limit` | 8 |
@@ -49,7 +49,7 @@ updated: 2026-12-15
 
 | Extended statistics | What it stores |
 |---|---|
-| `dependencies` | functional dependencies between columns (verified: estimate 8 → 400) |
+| `dependencies` | functional dependencies between columns (estimate 8 → 400) |
 | `ndistinct` | the number of distinct value combinations |
 | `mcv` | frequent value combinations and their frequencies |
 
@@ -69,7 +69,7 @@ updated: 2026-12-15
 
 ### Gotcha 1. Independence of conditions
 
-`city = 7 AND zip = 1007`: an estimate of 8 against 400 actual, because `zip` is determined by `city` (verified).
+`city = 7 AND zip = 1007`: an estimate of 8 against 400 actual, because `zip` is determined by `city`.
 
 ### Gotcha 2. Estimates change between `ANALYZE` runs
 
@@ -81,11 +81,11 @@ Statistics come from a sample: the estimate for `status = 'new'` was 1860, 2107 
 
 ### Gotcha 4. Explicit `JOIN` order with `join_collapse_limit = 1`
 
-A bad order raised the cost from 726 to 4659 (verified).
+A bad order raised the cost from 726 to 4659.
 
 ### Gotcha 5. An index is not always faster
 
-A condition selecting 99% of the rows is read by `Seq Scan`, not by the index (verified).
+A condition selecting 99% of the rows is read by `Seq Scan`, not by the index.
 
 ### Gotcha 6. A parallel plan is not an error
 
@@ -115,11 +115,11 @@ Nested loop (few outer rows, an index), hash (equality, large inputs), merge (so
 
 <details><summary>Answer</summary>
 
-1,000,000 versus ~2500 (verified).
+1,000,000 versus ~2500.
 
 </details>
 
-**3. (Trick) (Trick) Is an index always faster than a full scan?**
+**3. (Trick) Is an index always faster than a full scan?**
 
 <details><summary>Answer</summary>
 
@@ -143,7 +143,7 @@ A negative one is a row share: ≈ 10% of rows are distinct, about 20,100 values
 
 </details>
 
-**6. (Trick) (Trick) Why is the estimate for `city = 7 AND zip = 1007` 8, not 400?**
+**6. (Trick) Why is the estimate for `city = 7 AND zip = 1007` 8, not 400?**
 
 <details><summary>Answer</summary>
 
@@ -175,7 +175,7 @@ For each subset of tables the best join method is remembered; large subsets are 
 
 </details>
 
-**10. (Trick) (Trick) Is the best plan always left-deep?**
+**10. (Trick) Is the best plan always left-deep?**
 
 <details><summary>Answer</summary>
 

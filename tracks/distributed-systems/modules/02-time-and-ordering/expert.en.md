@@ -7,9 +7,9 @@ doc: expert
 slug: 02-time-and-ordering
 part: 1
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Time and ordering of events: expert
@@ -24,9 +24,9 @@ updated: 2026-12-15
 
 **Leap seconds.** Leap seconds introduce jumps (⚠️ from documentation).
 
-**Lamport clocks.** The condition: `a → b ⇒ L(a) < L(b)` (verified: 1 < 3). The converse is false (verified: `c4` = 4 > `b` = 3 while concurrent). The total order `(L, pid)` is consistent with causality — Lamport's mutual exclusion and the whole idea of a replicated state machine are built on it ([module 08](../08-consensus-and-raft/expert.en.md)).
+**Lamport clocks.** The condition: `a → b ⇒ L(a) < L(b)` (1 < 3). The converse is false (`c4` = 4 > `b` = 3 while concurrent). The total order `(L, pid)` is consistent with causality — Lamport's mutual exclusion and the whole idea of a replicated state machine are built on it ([module 08](../08-consensus-and-raft/expert.en.md)).
 
-**Vector clocks.** The condition: `a → b ⇔ V(a) < V(b)` (componentwise, strict). They distinguish `before`, `after`, `concurrent`, `equal` (verified). The size is O(n) in the number of processes; leaderless systems use **version vectors** per replica, not per client, and truncation of old entries (risking false concurrency). ⚠️ From literature.
+**Vector clocks.** The condition: `a → b ⇔ V(a) < V(b)` (componentwise, strict). They distinguish `before`, `after`, `concurrent`, `equal`. The size is O(n) in the number of processes; leaderless systems use **version vectors** per replica, not per client, and truncation of old entries (risking false concurrency). ⚠️ From literature.
 
 **Hybrid clocks.** The invariant: the timestamp does not decrease and `wall` does not lag the node's physical time; the divergence is bounded by the clock uncertainty (⚠️ from literature: Kulkarni et al., 2014). Verified: a step back of the physical clock did not decrease the timestamp; receiving a message from the "future" pulled `wall` up.
 
@@ -34,7 +34,7 @@ updated: 2026-12-15
 
 **Causality and delivery order.** Causal message delivery holds a message until all those it depends on have been delivered (by a vector). ⚠️ Described from literature.
 
-> ⚠️ Verify: drift and NTP characteristics, leap seconds, vector truncation, the properties of HLC and TrueTime are described from literature and standards; the loss of a write under LWW, Lamport clocks, vector clocks and the HLC were verified on models by running.
+> ⚠️ Verify: drift and NTP characteristics, leap seconds, vector truncation, the properties of HLC and TrueTime are described from literature and standards; the examples with LWW, Lamport clocks, vector clocks and the HLC are traced step by step above.
 
 ## Reference
 
@@ -53,7 +53,7 @@ updated: 2026-12-15
 | `equal` | `x = y` |
 | `concurrent` | otherwise |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | LWW: node A is 50 ms ahead | B's later write is lost |
 | Lamport: `a`, `b`, `c4` | 1, 3, 4 |
@@ -64,23 +64,23 @@ updated: 2026-12-15
 
 ### Gotcha 1. LWW loses writes
 
-A node with a clock ahead "wins" over a later write (verified).
+A node with a clock ahead "wins" over a later write.
 
 ### Gotcha 2. A smaller Lamport stamp does not mean "earlier"
 
-`c4` = 4 is greater than `b` = 3, but the events are concurrent (verified).
+`c4` = 4 is greater than `b` = 3, but the events are concurrent.
 
 ### Gotcha 3. Concurrent events are incomparable
 
-`compare(b, c)` returned `concurrent` (verified).
+The vectors `b = (2,1,0)` and `c = (0,0,1)` give the verdict `concurrent`.
 
 ### Gotcha 4. Physical clocks go backwards
 
-After the step 1005 → 990 the HLC gave `(1005, 1)`, not 990 (verified).
+After the step 1005 → 990 the HLC gave `(1005, 1)`, not 990.
 
 ### Gotcha 5. A timestamp from the "future" pulls the HLC up
 
-A node with a clock of 2000 made `wall` 2000 (verified); a strongly advanced clock harms everyone.
+A node with a clock of 2000 made `wall` 2000; a strongly advanced clock harms everyone.
 
 ### Gotcha 6. Vectors grow
 
@@ -101,7 +101,7 @@ The size is O(n) in processes; truncation risks false concurrency. ⚠️ From l
 
 <details><summary>Answer</summary>
 
-Clocks diverge: a node with a clock ahead stamps a value greater than a later write on another node (verified).
+Clocks diverge: a node with a clock ahead stamps a value greater than a later write on another node.
 
 </details>
 
@@ -113,11 +113,11 @@ Causal reachability: one process in order, send → receive, transitivity.
 
 </details>
 
-**3. (Trick) (Trick) If `L(a) < L(b)`, is `a → b`?**
+**3. (Trick) If `L(a) < L(b)`, is `a → b`?**
 
 <details><summary>Answer</summary>
 
-No: events may be concurrent (verified: 4 > 3).
+No: events may be concurrent (4 > 3).
 
 </details>
 
@@ -145,11 +145,11 @@ They recognize concurrency: `a → b ⇔ V(a) < V(b)`; the cost is O(n) memory.
 
 </details>
 
-**7. (Trick) (Trick) What does `compare((2,1,0), (0,0,1))` return?**
+**7. (Trick) What does comparing the vectors `(2,1,0)` and `(0,0,1)` give?**
 
 <details><summary>Answer</summary>
 
-`concurrent`: neither vector is componentwise ≤ the other (verified).
+`concurrent`: neither vector is componentwise ≤ the other.
 
 </details>
 
@@ -161,11 +161,11 @@ A pair `(wall, counter)`: the maximum of physical time and seen stamps plus a co
 
 </details>
 
-**9. (Trick) (Trick) What happens to an HLC if the physical clock steps back?**
+**9. (Trick) What happens to an HLC if the physical clock steps back?**
 
 <details><summary>Answer</summary>
 
-The timestamp will not decrease: `wall` stays, the counter grows (verified).
+The timestamp will not decrease: `wall` stays, the counter grows.
 
 </details>
 

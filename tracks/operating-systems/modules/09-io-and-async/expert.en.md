@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, non-blocking-io, epoll, io-uring, iocp, event-loop]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # I/O and asynchrony: expert
@@ -24,26 +24,12 @@ updated: 2026-12-08
 
 **io_uring:** two ring buffers shared with the kernel — a submission queue and a completion queue; a batch of operations can be submitted with one call.
 
-```python
-from collections import deque
-
-submission, completion = deque(), deque()
-
-def submit(*requests):
-    submission.extend(requests)
-
-def kernel_process():                       # one entry into the kernel handles a whole batch
-    while submission:
-        op, value = submission.popleft()
-        completion.append((op, value * 2))
-
-submit(("read", 1), ("read", 2), ("write", 3))
-kernel_process()
-print(list(completion))
-```
-
-```text
-[('read', 2), ('read', 4), ('write', 6)]
+```mermaid
+flowchart LR
+    P["program"] -->|"submissions: read, read, write"| SQ["submission queue (SQ)"]
+    SQ -->|one kernel entry per batch| K["the kernel executes"]
+    K --> CQ["completion queue (CQ)"]
+    CQ -->|collect results| P
 ```
 
 **IOCP** on Windows is completion-based: the program starts an operation and is notified through a completion port. The default asyncio event loop on Windows (Proactor) uses it.
@@ -116,26 +102,12 @@ b'HELLOWO' b'RLD'
 
 ### Edge-triggered requires draining
 
-```python
-def notifications(arrivals, reads_per_event, mode):
-    buffered, events = 0, 0
-    for amount in arrivals:
-        buffered += amount
-        if mode == "edge":
-            events += 1                                   # only when new data arrives
-            buffered -= min(buffered, reads_per_event)
-        else:
-            while buffered:                               # as long as data remains
-                events += 1
-                buffered -= min(buffered, reads_per_event)
-    return events, buffered
+10 bytes arrived, the program reads 4 per notification:
 
-print(notifications([10], 4, "level"), notifications([10], 4, "edge"))
-```
-
-```text
-(3, 0) (1, 6)
-```
+| Mode | Notifications | Read | Left in the buffer |
+|---|---|---|---|
+| level-triggered | 3: while there is data | 10 | 0 |
+| edge-triggered | 1: only when new data arrives | 4 | 6 |
 
 In edge mode leftover data triggers no new notification: read until `EAGAIN`.
 

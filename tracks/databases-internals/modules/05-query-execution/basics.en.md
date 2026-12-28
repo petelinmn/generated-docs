@@ -7,9 +7,9 @@ doc: basics
 slug: 05-query-execution
 part: 1
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Query execution: basics
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Prerequisites:** [SQL: SELECT](../../../sql/modules/02-select/basics.en.md), [SQL: query plans](../../../sql/modules/11-query-plans/basics.en.md) · **Time:** ~2 h
 
-SQL says **what** to get but not **how**. Between the query text and the result there is a pipeline that parses the query, chooses a way to execute it and runs a tree of operators. The module walks through this path, implements the classic execution model (Volcano) in Python 3.14 and checks it against real PostgreSQL 17.5 plans. Output is copied from a run.
+SQL says **what** to get but not **how**. Between the query text and the result there is a pipeline that parses the query, chooses a way to execute it and runs a tree of operators. The module walks through this path, explains the classic execution model (Volcano) and checks it against real PostgreSQL 17.5 plans.
 
 ## The path of a query
 
@@ -34,159 +34,94 @@ A plan is a **tree of operators**: leaves read tables and indexes, inner nodes f
 
 ## The Volcano model: operators with `next()`
 
-The most common execution model is the **iterator** one (Volcano, Graefe, 1994). Each operator has three methods: `open()`, `next()` and `close()`. `next()` returns the next row or `None`. An operator does not store a whole result: it **requests** rows from its child one at a time when needed (a pull model).
+The most common execution model is the **iterator** model (Volcano, Graefe, 1994). Every operator has three methods: `open()`, `next()` and `close()`. `next()` returns the next row or "no more rows". An operator does not hold the whole result: it **pulls** rows from its child one at a time, when they are needed (the pull model).
 
-```python
-class Op:
-    """An operator of the Volcano model: open() / next() / close(). next() returns a row or None."""
-    def open(self): pass
-    def close(self): pass
-    def __iter__(self):
-        self.open()
-        while (row := self.next()) is not None:
-            yield row
-        self.close()
+| Operator | What it does on `next()` | Accumulates rows |
+|---|---|---|
+| Scan | returns the next row of the table | no |
+| Filter | pulls rows from the child until a matching one is found | no |
+| Project | takes a row and keeps the needed columns | no |
+| Limit | stops pulling after `n` rows | no |
+| Sort | first takes the whole input, then returns rows one by one | the whole input |
+| HashJoin | first builds a hash table over one side, then goes over the other | the build side |
+| HashAgg | first reads the whole input into groups | the groups |
 
-class Scan(Op):
-    def __init__(self, rows):
-        self.rows, self.pos, self.read = rows, 0, 0
-    def open(self): self.pos = 0
-    def next(self):
-        if self.pos >= len(self.rows):
-            return None
-        self.pos += 1; self.read += 1
-        return self.rows[self.pos - 1]
+The query "names of users from country 1" is `Project(Filter(Scan(users)))`:
 
-class Filter(Op):
-    def __init__(self, child, pred): self.child, self.pred = child, pred
-    def open(self): self.child.open()
-    def next(self):
-        while (row := self.child.next()) is not None:
-            if self.pred(row):
-                return row
-        return None
-
-class Project(Op):
-    def __init__(self, child, fn): self.child, self.fn = child, fn
-    def open(self): self.child.open()
-    def next(self):
-        row = self.child.next()
-        return None if row is None else self.fn(row)
-
-class Limit(Op):
-    def __init__(self, child, n): self.child, self.n, self.sent = child, n, 0
-    def open(self): self.child.open(); self.sent = 0
-    def next(self):
-        if self.sent >= self.n:
-            return None                       # stop pulling: the subtree is never asked for more
-        row = self.child.next()
-        if row is not None:
-            self.sent += 1
-        return row
-
-class Sort(Op):
-    """A blocking operator: it must consume ALL of its input before returning the first row."""
-    def __init__(self, child, key): self.child, self.key, self.out = child, key, None
-    def open(self): self.child.open(); self.out = None
-    def next(self):
-        if self.out is None:
-            rows = []
-            while (r := self.child.next()) is not None:
-                rows.append(r)
-            self.out = iter(sorted(rows, key=self.key))
-        return next(self.out, None)
-
-class HashJoin(Op):
-    def __init__(self, build, probe, bkey, pkey):
-        self.build, self.probe, self.bkey, self.pkey = build, probe, bkey, pkey
-        self.table, self.pending = None, []
-    def open(self): self.build.open(); self.probe.open(); self.table = None; self.pending = []
-    def next(self):
-        if self.table is None:                         # build phase: the whole build side
-            self.table = {}
-            while (r := self.build.next()) is not None:
-                self.table.setdefault(self.bkey(r), []).append(r)
-        while not self.pending:
-            p = self.probe.next()
-            if p is None:
-                return None
-            self.pending = [b + p for b in self.table.get(self.pkey(p), [])][::-1]
-        return self.pending.pop()
-
-class HashAgg(Op):
-    def __init__(self, child, key, fn, init): self.child, self.key, self.fn, self.init, self.out = child, key, fn, init, None
-    def open(self): self.child.open(); self.out = None
-    def next(self):
-        if self.out is None:
-            acc = {}
-            while (r := self.child.next()) is not None:
-                k = self.key(r)
-                acc[k] = self.fn(acc.get(k, self.init), r)
-            self.out = iter(sorted(acc.items()))
-        return next(self.out, None)
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Project
+    participant F as Filter (country = 1)
+    participant S as Scan users
+    C->>P: next()
+    P->>F: next()
+    F->>S: next()
+    S-->>F: (1, user1, 1)
+    F-->>P: matches
+    P-->>C: (1, user1)
+    C->>P: next()
+    P->>F: next()
+    F->>S: next()
+    S-->>F: (2, user2, 2) — no match
+    F->>S: next()
+    S-->>F: (3, user3, 0) — no match
+    F->>S: next()
+    S-->>F: (4, user4, 1)
+    F-->>P: matches
+    P-->>C: (4, user4)
 ```
 
-The query "names of users from country 1" is `Project(Filter(Scan(...)))`:
+The root asks `Project` for a row, it asks `Filter`, and that asks `Scan`. A row moves up the tree without accumulating. Every operator is small and does not know what is below it: this makes the set of operators extensible.
 
-```python
-# (operators from above)
-users = [(i, f"user{i}", i % 3) for i in range(1, 11)]          # (id, name, country_id)
-plan = Project(Filter(Scan(users), lambda r: r[2] == 1), lambda r: (r[0], r[1]))
-print(list(plan))
-```
-
-```text
-[(1, 'user1'), (4, 'user4'), (7, 'user7'), (10, 'user10')]
-```
-
-The root asks `Project` for a row, which asks `Filter`, which asks `Scan`. A row moves up the tree without accumulating. Each operator is small and does not know what lies below: this makes the set of operators extensible.
 
 ## Laziness and early stop
 
-Since rows are requested one at a time, `LIMIT` can stop the whole chain:
+Since rows are pulled one at a time, `LIMIT` can stop the whole chain. A table of a million rows numbered 0–999,999:
 
-```python
-# (operators from above)
-rows = [(i,) for i in range(1_000_000)]
-scan = Scan(rows)
-plan = Limit(Filter(scan, lambda r: r[0] % 2 == 0), 5)
-print(list(plan))
-print("rows read from the scan:", scan.read, "of", len(rows))
-scan2 = Scan(rows)
-plan2 = Limit(Sort(scan2, key=lambda r: -r[0]), 5)
-print(list(plan2))
-print("rows read from the scan under a Sort:", scan2.read, "of", len(rows))
+```mermaid
+flowchart BT
+    subgraph A["without sorting"]
+        S1[Scan] --> F1["Filter: even"] --> L1["Limit 5"]
+    end
+    subgraph B["with a descending sort"]
+        S2[Scan] --> O2["Sort"] --> L2["Limit 5"]
+    end
 ```
 
-```text
-[(0,), (2,), (4,), (6,), (8,)]
-rows read from the scan: 9 of 1000000
-[(999999,), (999998,), (999997,), (999996,), (999995,)]
-rows read from the scan under a Sort: 1000000 of 1000000
-```
+| Plan | Result | Rows read from the table |
+|---|---|---|
+| Limit 5 over Filter | 0, 2, 4, 6, 8 | 9 |
+| Limit 5 over Sort | 999999 … 999995 | 1,000,000 |
 
-The first query read only nine of a million rows: five even numbers were collected and `Limit` stopped asking. In the second query a `Sort` sits under `Limit` — a **blocking operator**: to produce the first row it must receive **all** its input, and the table was read entirely. This is why `ORDER BY ... LIMIT` without a suitable index is expensive.
+The first query read only nine rows of a million: five even numbers were collected and `Limit` stopped pulling. In the second there is a `Sort` under `Limit`, a **blocking operator**: to return the first row it must get the **whole** input, and the table was read in full. That is why `ORDER BY ... LIMIT` without a suitable index is expensive.
+
 
 ## Join and aggregation
 
-`HashJoin` builds a hash table on one side (build), then reads the other (probe) and finds matches. `HashAgg` groups rows:
+`HashJoin` builds a hash table over one side (build), then reads the other (probe) and finds matches. `HashAgg` groups rows.
 
-```python
-# (operators from above)
-users = [(1, "ann", 10), (2, "bob", 20), (3, "eve", 10), (4, "dan", 30)]    # (id, name, country_id)
-countries = [(10, "NL"), (20, "FR"), (40, "DE")]                           # (id, code)
-join = HashJoin(Scan(countries), Scan(users), bkey=lambda c: c[0], pkey=lambda u: u[2])
-print(list(Project(join, lambda r: (r[3], r[1]))))
-agg = HashAgg(Scan(users), key=lambda u: u[2], fn=lambda acc, u: acc + 1, init=0)
-print(list(agg))
+| users (id, name, country) | countries (id, code) |
+|---|---|
+| 1, ann, 10 | 10, NL |
+| 2, bob, 20 | 20, FR |
+| 3, eve, 10 | 40, DE |
+| 4, dan, 30 | |
+
+```mermaid
+flowchart BT
+    C["Scan countries"] -->|build| J["HashJoin by country id"]
+    U["Scan users"] -->|probe| J
+    J --> P["Project name, code"]
+    U2["Scan users"] --> G["HashAgg: count by country"]
 ```
 
-```text
-[('ann', 'NL'), ('bob', 'FR'), ('eve', 'NL')]
-[(10, 2), (20, 1), (30, 1)]
-```
+| Join result | Aggregation result (country, count) |
+|---|---|
+| ann NL, bob FR, eve NL | 10 — 2, 20 — 1, 30 — 1 |
 
-Country 30 is missing in the reference table, so `dan` vanished from the join result (an inner join), while the aggregate counted everyone: two rows in group 10.
+Country 30 is missing from the reference table, so `dan` disappeared from the join result (an inner join), while the aggregate counted everyone: two rows in group 10.
+
 
 ## The same plan in PostgreSQL
 

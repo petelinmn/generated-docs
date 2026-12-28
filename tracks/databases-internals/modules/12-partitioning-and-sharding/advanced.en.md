@@ -7,9 +7,9 @@ doc: advanced
 slug: 12-partitioning-and-sharding
 part: 3
 tags: [partitioning, sharding, partition-pruning, consistent-hashing, hash-partitioning, range-partitioning, shard-key, scatter-gather, postgres-fdw, hotspot]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Partitioning and sharding: advanced
@@ -23,99 +23,62 @@ updated: 2026-12-15
 The shard is chosen by the **shard key**. The main ways:
 
 - **By range**: a shard gets an interval of values. Range queries are fast (one shard is read), but **hotspots** are possible.
-- **By hash**: shard = `hash(key) mod N`. The load is even, but order is lost.
-- **Directory**: a separate "key → shard" table; flexible, but the directory becomes a bottleneck.
+- **By hash**: shard = `hash(key) mod N`. The load is even but the order is lost.
+- **Directory**: a separate table "key → shard"; flexible, but the directory becomes a bottleneck.
 
-Let us compare range and hash on the 10,000 newest rows with monotonically growing keys and on a range query:
-
-```python
-import hashlib, bisect
-
-def h(key):
-    """A stable 64-bit hash (Python's built-in hash() is randomized per process)."""
-    return int.from_bytes(hashlib.sha256(str(key).encode()).digest()[:8], "big")
-
-def mod_shard(key, n):
-    return h(key) % n
-
-class Ring:
-    """Consistent hashing: nodes (with virtual nodes) are points on a ring; a key goes to the next point clockwise."""
-    def __init__(self, nodes, vnodes=100):
-        self.points = sorted((h(f"{node}#{v}"), node) for node in nodes for v in range(vnodes))
-        self.keys = [p for p, _ in self.points]
-
-    def shard(self, key):
-        i = bisect.bisect(self.keys, h(key)) % len(self.points)
-        return self.points[i][1]
+```mermaid
+flowchart TD
+    K["key id"] --> R{"way"}
+    R -->|range| A["0–24999 → shard 0<br/>25000–49999 → shard 1<br/>50000–74999 → shard 2<br/>75000–99999 → shard 3"]
+    R -->|hash| B["hash(id) mod 4 → shard"]
+    R -->|directory| C["table id → shard"]
 ```
 
-```python
-# (h, mod_shard from above)
-from collections import Counter
-N = 4
-bounds = [25_000, 50_000, 75_000]                       # range sharding of ids 0..99_999 into 4 ranges
-def range_shard(k): return bisect.bisect(bounds, k)
-recent = range(90_000, 100_000)                         # the newest 10 000 rows: monotonically growing keys
-print("range sharding, newest keys :", dict(sorted(Counter(range_shard(k) for k in recent).items())))
-print("hash  sharding, newest keys :", dict(sorted(Counter(mod_shard(k, N) for k in recent).items())))
-print("range scan of ids 40000..40099 touches shards:", sorted({range_shard(k) for k in range(40_000, 40_100)}))
-print("hash  scan of ids 40000..40099 touches shards:", sorted({mod_shard(k, N) for k in range(40_000, 40_100)}))
-```
+The range and hash ways on keys `0…99999` and four shards:
 
-```text
-range sharding, newest keys : {3: 10000}
-hash  sharding, newest keys : {0: 2440, 1: 2544, 2: 2549, 3: 2467}
-range scan of ids 40000..40099 touches shards: [1]
-hash  scan of ids 40000..40099 touches shards: [0, 1, 2, 3]
-```
+| Load | Range sharding | Hash sharding |
+|---|---|---|
+| the 10,000 newest keys (`90000…99999`) | shard 3: 10,000 | shards 0–3: 2440, 2544, 2549, 2467 |
+| range query `40000…40099` | shard 1 is asked | all 4 shards are asked |
 
-Range sharding sent all new writes to **one** shard (shard 3 got all 10,000): a hotspot, the rest idle. Hash spread the writes almost evenly. On the other hand the range query `40000..40099` went to one shard with range sharding and to all four with hash sharding. The choice depends on the workload: with many range queries — range (with measures against hotspots, for example a "salt" prefix), with point reads and writes — hash.
+Range sharding sent all new writes to **one** shard: a hotspot while the others idle. The hash spread the writes almost evenly. But the range query went to one shard with range sharding and to all four with hash sharding. The choice depends on the load: many range queries — range (with measures against hotspots such as a "salt" prefix), point reads and writes — hash.
+
 
 ## Adding a node: `mod N` versus a ring
 
-The scheme `hash(key) mod N` breaks when `N` changes: almost all keys change shard.
+The scheme `hash(key) mod N` breaks when `N` changes: almost all keys change shard. A key with hash 22 lives on node `22 mod 4 = 2` with 4 nodes and on node `22 mod 5 = 2` with 5; a key with hash 23 stays at 3; but a key with hash 24 moves from 0 to 4. The remainders coincide only for a small part of hashes (4 of every 20 consecutive ones).
 
-```python
-# (h, mod_shard, Ring from above)
-keys = list(range(100_000))
-before = {k: mod_shard(k, 4) for k in keys}
-after = {k: mod_shard(k, 5) for k in keys}
-print("mod N: keys that change shard when 4 -> 5 nodes:", sum(before[k] != after[k] for k in keys) / len(keys))
-r4, r5 = Ring(["n0", "n1", "n2", "n3"]), Ring(["n0", "n1", "n2", "n3", "n4"])
-moved = sum(r4.shard(k) != r5.shard(k) for k in keys) / len(keys)
-print("ring  : keys that change shard when 4 -> 5 nodes:", round(moved, 3), "(ideal 1/5 = 0.2)")
-only_new = all(r5.shard(k) == "n4" for k in keys if r4.shard(k) != r5.shard(k))
-print("every moved key went to the new node:", only_new)
+**Consistent hashing** places nodes and keys on a ring of hash values: a key belongs to the next node clockwise. An added node takes only the neighbouring arc.
+
+```mermaid
+flowchart LR
+    N0(("n0")) -->|"keys of the arc → n1"| N1(("n1"))
+    N1 -->|"keys of the arc → n4"| N4(("n4, new"))
+    N4 -->|"keys of the arc → n2"| N2(("n2"))
+    N2 -->|"keys of the arc → n3"| N3(("n3"))
+    N3 -->|"keys of the arc → n0"| N0
 ```
 
-```text
-mod N: keys that change shard when 4 -> 5 nodes: 0.7965
-ring  : keys that change shard when 4 -> 5 nodes: 0.194 (ideal 1/5 = 0.2)
-every moved key went to the new node: True
-```
+Before `n4` appeared the whole arc from `n1` to `n2` belonged to `n2`; after it the part of the arc up to `n4` goes to the new node and the other boundaries do not change. For 100,000 keys going from 4 nodes to 5:
 
-Going from 4 nodes to 5, **79.7%** of keys move under `mod N` — nearly all the data would have to be reshuffled. **Consistent hashing** places nodes and keys on a ring of hash values: a key belongs to the next node clockwise. The added node takes only neighboring segments: **19.4%** moved (the ideal is 1/5 = 20%), and all the keys went to the new node. The other nodes do not give data to each other.
+| Scheme | Share of keys that move | Where they move |
+|---|---|---|
+| `hash mod N` | 79.7% | to any node |
+| ring | 19.4% (ideal 1/5 = 20%) | only to the new one |
 
-A plain ring is uneven: one node may get a large share. The solution is **virtual nodes**: each physical node occupies many points on the ring:
+With `mod N` almost all the data would have to be reshuffled; with a ring the other nodes give no data to each other.
 
-```python
-# (h, Ring from above)
-from collections import Counter
-keys = range(100_000)
-for vn in (1, 10, 100, 1000):
-    ring = Ring([f"n{i}" for i in range(5)], vnodes=vn)
-    load = Counter(ring.shard(k) for k in keys)
-    print(f"virtual nodes per node: {vn:>4}   max/min load: {max(load.values()) / min(load.values()):.2f}")
-```
+A plain ring is uneven: one node may get a large share. The solution is **virtual nodes**: each physical node takes many points on the ring. For 5 nodes and 100,000 keys:
 
-```text
-virtual nodes per node:    1   max/min load: 4.40
-virtual nodes per node:   10   max/min load: 1.79
-virtual nodes per node:  100   max/min load: 1.36
-virtual nodes per node: 1000   max/min load: 1.05
-```
+| Virtual nodes per node | Ratio of the most to the least loaded |
+|---|---|
+| 1 | 4.40 |
+| 10 | 1.79 |
+| 100 | 1.36 |
+| 1000 | 1.05 |
 
-The ratio of the most to the least loaded node falls from 4.40 with one point per node to 1.05 with a thousand. The price is more ring metadata. The approach is used by Dynamo and systems based on it.
+The price is more ring metadata. The approach is used by Dynamo and the systems built on it.
+
 
 ## Sharding via `postgres_fdw`
 
@@ -195,44 +158,24 @@ An `Append` over both shards: the query went to all. The result is the same (the
 
 ## Scatter and gather
 
-A query without the shard key runs by the **scatter–gather** scheme: the coordinator sends it to all shards and merges the answers. For `ORDER BY ... LIMIT n` each shard returns only its own `n` best rows, and the coordinator picks the final `n` from them:
+A query without the shard key runs by **scatter–gather**: the coordinator sends it to every shard and merges the answers. For `ORDER BY ... LIMIT n` every shard returns only its own `n` best rows and the coordinator picks the final `n` from them. Top 5 of 10,000 rows on four shards:
 
-```python
-import heapq, random
-random.seed(3)
-N_SHARDS = 4
-shards = [[] for _ in range(N_SHARDS)]
-for uid in range(10_000):
-    shards[h(uid) % N_SHARDS].append({"id": uid, "score": random.randint(0, 1_000_000)})
-
-def get_by_id(uid):
-    """The shard key is known: one shard is asked."""
-    s = h(uid) % N_SHARDS
-    return next(r for r in shards[s] if r["id"] == uid), 1
-
-def top_n(n):
-    """ORDER BY score DESC LIMIT n has no shard key: scatter to every shard, gather and merge."""
-    partial = [heapq.nlargest(n, rows, key=lambda r: r["score"]) for rows in shards]      # each shard returns only n rows
-    return heapq.nlargest(n, [r for part in partial for r in part], key=lambda r: r["score"]), N_SHARDS, sum(len(p) for p in partial)
+```mermaid
+sequenceDiagram
+    participant C as Coordinator
+    participant S as Shards 0–3
+    C->>S: ORDER BY score DESC LIMIT 5 (to all four)
+    S-->>C: 5 rows from each, 20 in total
+    Note over C: merge and take the 5 best
 ```
 
-```python
-# (h, shards, get_by_id, top_n from above)
-row, touched = get_by_id(4242)
-print("lookup by id: shards asked =", touched)
-best, touched, rows_moved = top_n(5)
-print("top 5 by score: shards asked =", touched, " rows sent to the coordinator =", rows_moved, "of", sum(len(s) for s in shards))
-everything = sorted((r for s in shards for r in s), key=lambda r: -r["score"])[:5]
-print("matches the answer of a single database:", best == everything)
-```
+| Query | Shards asked | Rows sent to the coordinator |
+|---|---|---|
+| lookup by `id` (the shard key) | 1 | 1 |
+| top 5 by `score` | 4 | 20 of 10,000 |
 
-```text
-lookup by id: shards asked = 1
-top 5 by score: shards asked = 4  rows sent to the coordinator = 20 of 10000
-matches the answer of a single database: True
-```
+The result matches the answer of a single database: a row of the overall top 5 is necessarily in the top 5 of its shard. The less data the shards return, the cheaper the gathering: that is why aggregates and `LIMIT` are pushed to the shards.
 
-A lookup by `id` asked one shard. The top 5 asked all four, but the coordinator received only 20 rows of 10,000 and the result matched the answer of a single database. The less data shards return, the cheaper the gather: so aggregates and `LIMIT` are pushed down to the shards.
 
 ## What is harder across several servers
 

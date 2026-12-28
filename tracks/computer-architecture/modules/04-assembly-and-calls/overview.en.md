@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, computer-architecture, assembly, call-stack, calling-convention, abi]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Assembly and function calls
@@ -32,26 +32,14 @@ Assembly is machine instructions in readable form. Branches and loops become com
 
 ## Minimal example
 
-```python
-stack = []
-
-def factorial(n, depth=0):
-    stack.append(f"factorial(n={n})")           # a new frame is pushed
-    if n == 1:
-        print(*stack, sep=" -> ")
-        result = 1
-    else:
-        result = n * factorial(n - 1, depth + 1)
-    stack.pop()                                  # the frame is popped on return
-    return result
-
-print(factorial(3))
-```
-
-```text
-factorial(n=3) -> factorial(n=2) -> factorial(n=1)
-6
-```
+| Step | Stack (top on the right) |
+|---|---|
+| call `factorial(3)` | `factorial(3)` |
+| call `factorial(2)` | `factorial(3)`, `factorial(2)` |
+| call `factorial(1)` | `factorial(3)`, `factorial(2)`, `factorial(1)` |
+| return 1 | `factorial(3)`, `factorial(2)` |
+| return 2 | `factorial(3)` |
+| return 6 | empty |
 
 ## When to use and when not
 

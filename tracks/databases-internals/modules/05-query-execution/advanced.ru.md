@@ -7,9 +7,9 @@ doc: advanced
 slug: 05-query-execution
 part: 1
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Выполнение запросов: продвинутая теория
@@ -70,122 +70,27 @@ SELECT u.id, c.code FROM users u JOIN countries c ON c.id = u.country_id WHERE u
 
 ## Кортеж против вектора
 
-Модель Volcano вызывает `next()` для **каждой строки** на **каждом операторе**: миллионы вызовов функций, плохая работа с кешем процессора. Альтернатива — **векторизованное выполнение**: оператор обрабатывает пачку из тысячи строк за вызов (MonetDB/X100, колоночные базы, [модуль 10](../10-columnar-storage/basics.ru.md)). Сравним на модели один и тот же фильтр:
+Модель Volcano вызывает `next()` для **каждой строки** на **каждом операторе**: миллионы вызовов функций, плохая работа с кешем процессора. Альтернатива — **векторизованное выполнение**: оператор обрабатывает пачку из тысячи строк за вызов (MonetDB/X100, колоночные базы, [модуль 10](../10-columnar-storage/basics.ru.md)).
 
-```python
-class Op:
-    """An operator of the Volcano model: open() / next() / close(). next() returns a row or None."""
-    def open(self): pass
-    def close(self): pass
-    def __iter__(self):
-        self.open()
-        while (row := self.next()) is not None:
-            yield row
-        self.close()
-
-class Scan(Op):
-    def __init__(self, rows):
-        self.rows, self.pos, self.read = rows, 0, 0
-    def open(self): self.pos = 0
-    def next(self):
-        if self.pos >= len(self.rows):
-            return None
-        self.pos += 1; self.read += 1
-        return self.rows[self.pos - 1]
-
-class Filter(Op):
-    def __init__(self, child, pred): self.child, self.pred = child, pred
-    def open(self): self.child.open()
-    def next(self):
-        while (row := self.child.next()) is not None:
-            if self.pred(row):
-                return row
-        return None
-
-class Project(Op):
-    def __init__(self, child, fn): self.child, self.fn = child, fn
-    def open(self): self.child.open()
-    def next(self):
-        row = self.child.next()
-        return None if row is None else self.fn(row)
-
-class Limit(Op):
-    def __init__(self, child, n): self.child, self.n, self.sent = child, n, 0
-    def open(self): self.child.open(); self.sent = 0
-    def next(self):
-        if self.sent >= self.n:
-            return None                       # stop pulling: the subtree is never asked for more
-        row = self.child.next()
-        if row is not None:
-            self.sent += 1
-        return row
-
-class Sort(Op):
-    """A blocking operator: it must consume ALL of its input before returning the first row."""
-    def __init__(self, child, key): self.child, self.key, self.out = child, key, None
-    def open(self): self.child.open(); self.out = None
-    def next(self):
-        if self.out is None:
-            rows = []
-            while (r := self.child.next()) is not None:
-                rows.append(r)
-            self.out = iter(sorted(rows, key=self.key))
-        return next(self.out, None)
-
-class HashJoin(Op):
-    def __init__(self, build, probe, bkey, pkey):
-        self.build, self.probe, self.bkey, self.pkey = build, probe, bkey, pkey
-        self.table, self.pending = None, []
-    def open(self): self.build.open(); self.probe.open(); self.table = None; self.pending = []
-    def next(self):
-        if self.table is None:                         # build phase: the whole build side
-            self.table = {}
-            while (r := self.build.next()) is not None:
-                self.table.setdefault(self.bkey(r), []).append(r)
-        while not self.pending:
-            p = self.probe.next()
-            if p is None:
-                return None
-            self.pending = [b + p for b in self.table.get(self.pkey(p), [])][::-1]
-        return self.pending.pop()
-
-class HashAgg(Op):
-    def __init__(self, child, key, fn, init): self.child, self.key, self.fn, self.init, self.out = child, key, fn, init, None
-    def open(self): self.child.open(); self.out = None
-    def next(self):
-        if self.out is None:
-            acc = {}
-            while (r := self.child.next()) is not None:
-                k = self.key(r)
-                acc[k] = self.fn(acc.get(k, self.init), r)
-            self.out = iter(sorted(acc.items()))
-        return next(self.out, None)
-
-import time
-N = 300_000
-rows = [(i, i % 10) for i in range(N)]
-t = time.perf_counter()
-plan = Project(Filter(Scan(rows), lambda r: r[1] == 3), lambda r: r[0])
-n_tuple = sum(1 for _ in plan)
-t_tuple = time.perf_counter() - t
-
-t = time.perf_counter()
-BATCH = 1024                                              # a vectorized model: a batch per call
-n_vec = 0
-for i in range(0, N, BATCH):
-    batch = rows[i:i + BATCH]
-    n_vec += len([r[0] for r in batch if r[1] == 3])
-t_vec = time.perf_counter() - t
-print(f"tuple at a time: {n_tuple} rows in {t_tuple * 1000:.0f} ms")
-print(f"batch of {BATCH}:    {n_vec} rows in {t_vec * 1000:.0f} ms  ({t_tuple / t_vec:.1f}x faster)")
+```mermaid
+flowchart LR
+    subgraph T["по кортежу"]
+        T1["next() → 1 строка"] --> T2["проверка условия"] --> T3["next() → 1 строка"]
+    end
+    subgraph V["по вектору"]
+        V1["next() → 1024 строки"] --> V2["плотный цикл по пачке"]
+    end
 ```
 
-```text
-tuple at a time: 30000 rows in 51 ms
-batch of 1024:    30000 rows in 11 ms  (4.8x faster)
-```
+Пример измерения на интерпретируемом прототипе: фильтр по 300 000 строк, проходит каждая десятая.
 
-Пакетная обработка быстрее в несколько раз: накладные расходы вызова делятся на размер пачки, а внутри пачки цикл простой. Числа зависят от машины; важен порядок разницы. Третий подход — **компиляция запроса в машинный код** (data-centric, HyPer; в PostgreSQL — JIT, включён по умолчанию, `jit = on`): конвейер превращается в один цикл без вызовов `next()`.
+| Способ | Вызовов на уровень | Время |
+|---|---|---|
+| по одной строке | ~300 000 | 51 мс |
+| пачками по 1024 | ~300 | 11 мс |
+
+Пакетная обработка быстрее в несколько раз: накладные расходы вызова делятся на размер пачки, а внутри пачки цикл простой. Числа зависят от машины и языка; важен порядок разницы. Третий подход — **компиляция запроса в машинный код** (data-centric, HyPer; в PostgreSQL — JIT, включён по умолчанию, `jit = on`): конвейер превращается в один цикл без вызовов `next()`.
+
 
 ## Параметры планировщика
 

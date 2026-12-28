@@ -9,7 +9,7 @@ part: 3
 tags: [networking, http2, http3, quic, hpack, multiplexing, head-of-line-blocking, udp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # HTTP/2, HTTP/3 и QUIC: экспертная теория
@@ -93,26 +93,12 @@ sequenceDiagram
 
 На модели с одной и с двумя потерями: HTTP/2 поверх TCP задерживает чужие потоки, у QUIC страдает только затронутый поток:
 
-```python
-def completion(lost, in_order, rtt=100):
-    """Six packets arrive one per ms (streams A, B, C round-robin); lost packets arrive rtt later."""
-    stream_of = {1: "A", 2: "B", 3: "C", 4: "A", 5: "B", 6: "C"}
-    arrival = {n: n + rtt if n in lost else n for n in stream_of}
-    done = {}
-    for n, stream in stream_of.items():
-        earlier = [m for m in stream_of if m < n and (in_order or stream_of[m] == stream)]
-        done[stream] = max(done.get(stream, 0), arrival[n], *(arrival[m] for m in earlier))
-    return done
-
-
-for lost in ({2}, {2, 5}):
-    print(sorted(lost), "TCP:", completion(lost, True), "QUIC:", completion(lost, False))
-```
-
-```text
-[2] TCP: {'A': 102, 'B': 102, 'C': 102} QUIC: {'A': 4, 'B': 102, 'C': 6}
-[2, 5] TCP: {'A': 102, 'B': 105, 'C': 105} QUIC: {'A': 4, 'B': 105, 'C': 6}
-```
+| Потеряны пакеты | Транспорт | A завершён | B | C |
+|---|---|---|---|---|
+| 2 | TCP | 102 | 102 | 102 |
+| 2 | QUIC | 4 | 102 | 6 |
+| 2 и 5 | TCP | 102 | 105 | 105 |
+| 2 и 5 | QUIC | 4 | 105 | 6 |
 
 Теряются пакеты 2 и 5, оба из потока B. У TCP поток A (пакеты 1 и 4) завершается только после первой повторной передачи (102), а C — после второй (105). У QUIC A (4) и C (6) не задеты вовсе, ждёт только B (105).
 

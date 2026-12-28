@@ -7,9 +7,9 @@ doc: basics
 slug: 12-partitioning-and-sharding
 part: 3
 tags: [partitioning, sharding, partition-pruning, consistent-hashing, hash-partitioning, range-partitioning, shard-key, scatter-gather, postgres-fdw, hotspot]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Partitioning and sharding: basics
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Prerequisites:** [Storage and pages](../01-storage-and-pages/basics.en.md), [Replication](../11-replication/basics.en.md) · **Time:** ~2 h
 
-Replication ([module 11](../11-replication/basics.en.md)) stores **copies** of the same data. When there is more data than fits on one server, or one machine lacks throughput, data is **split**: each piece is stored separately. If the pieces live in one database it is **partitioning**; if on different servers — **sharding**. The module shows both on PostgreSQL 17.5 and examines splitting strategies in Python 3.14. Output is copied from a run.
+Replication ([module 11](../11-replication/basics.en.md)) stores **copies** of the same data. When there is more data than fits on one server, or one machine lacks throughput, data is **split**: each piece is stored separately. If the pieces live in one database it is **partitioning**; if on different servers — **sharding**. The module shows both on PostgreSQL 17.5 and examines splitting strategies.
 
 ## Partitions in PostgreSQL
 

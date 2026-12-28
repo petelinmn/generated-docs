@@ -8,7 +8,7 @@ slug: 14-spanner-and-newsql
 part: 3
 tags: [spanner, newsql, truetime, commit-wait, external-consistency, distributed-sql, snapshot-isolation, two-phase-commit]
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Quiz: spanner and NewSQL
@@ -68,7 +68,7 @@ updated: 2026-12-16
 
 <details><summary>Answer</summary>
 
-**C.** Model: 998 against 1005.
+**C.** In the example of the basics, 998 against 1005.
 → [Basics](basics.en.md)
 
 </details>

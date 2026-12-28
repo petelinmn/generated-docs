@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, file-system, inode, journaling, fsync]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Файловые системы: продвинутая теория
@@ -57,36 +57,19 @@ b'v2' ['config']
 
 Сначала намерение записывается в журнал и фиксируется, потом изменяются сами блоки. После сбоя незафиксированное отбрасывается, зафиксированное повторяется.
 
-```python
-class Disk:
-    def __init__(self):
-        self.blocks, self.journal = {"a": 100, "b": 0}, []
+Перевод 30 с блока `a` (100) на блок `b` (0):
 
-    def transfer(self, amount, crash_at=None):
-        new = {"a": self.blocks["a"] - amount, "b": self.blocks["b"] + amount}
-        self.journal.append(("txn", new))
-        if crash_at == "before_commit": return
-        self.journal.append(("commit",))
-        if crash_at == "after_commit": return
-        self.blocks.update(new)
-        self.journal.clear()
-
-    def recover(self):
-        if self.journal and self.journal[-1] == ("commit",):
-            self.blocks.update(self.journal[0][1])        # redo
-        self.journal.clear()                               # otherwise discard
-        return self.blocks
-
-for point in ("before_commit", "after_commit"):
-    d = Disk()
-    d.transfer(30, crash_at=point)
-    print(point, d.recover())
+```mermaid
+flowchart LR
+    J["записать намерение в журнал: a=70, b=30"] --> C["записать commit"] --> B["изменить блоки"] --> E["очистить журнал"]
 ```
 
-```text
-before_commit {'a': 100, 'b': 0}
-after_commit {'a': 70, 'b': 30}
-```
+| Где случился сбой | Что в журнале | Восстановление | Блоки после него |
+|---|---|---|---|
+| до commit | намерение без commit | отбросить | a=100, b=0 |
+| после commit, до изменения блоков | намерение и commit | повторить запись | a=70, b=30 |
+
+Ни в одном случае не остаётся состояние «списано, но не зачислено».
 
 ## Лучшие практики
 

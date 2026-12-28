@@ -9,7 +9,7 @@ part: 1
 tags: [networking, ipv4, ipv6, cidr, subnet, routing, nat, arp, icmp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # IP, subnets and routing: basics
@@ -150,26 +150,21 @@ The route `0.0.0.0/0` is the **default route**: it matches everything but is the
 - **ICMP** (Internet Control Message Protocol) reports errors ("host unreachable", "time exceeded") and serves `ping` (echo request and echo reply).
 - **TTL** (time to live) is a counter in the IP header. Each router decreases it by 1; at zero the packet is dropped and an ICMP "time exceeded" goes back to the sender. `traceroute` relies on this: it sends packets with TTL 1, 2, 3… and learns the path from the replies.
 
-```python
-route = ["r1", "r2", "r3", "dest"]
-
-def send(ttl):
-    for hop in route:
-        ttl -= 1
-        if hop == "dest":
-            return "reply from dest"
-        if ttl == 0:
-            return f"time exceeded from {hop}"
-
-for ttl in (1, 2, 3, 4):
-    print(ttl, send(ttl))
-```
-
-```text
-1 time exceeded from r1
-2 time exceeded from r2
-3 time exceeded from r3
-4 reply from dest
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant R1 as r1
+    participant R2 as r2
+    participant R3 as r3
+    participant D as Destination
+    S->>R1: TTL=1
+    R1-->>S: ICMP "time exceeded" from r1
+    S->>R2: TTL=2 (via r1)
+    R2-->>S: ICMP "time exceeded" from r2
+    S->>R3: TTL=3 (via r1, r2)
+    R3-->>S: ICMP "time exceeded" from r3
+    S->>D: TTL=4 (via r1, r2, r3)
+    D-->>S: reply from the destination
 ```
 
 ## Beginner mistakes

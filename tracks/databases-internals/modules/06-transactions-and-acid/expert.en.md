@@ -7,9 +7,9 @@ doc: expert
 slug: 06-transactions-and-acid
 part: 2
 tags: [transactions, acid, atomicity, isolation, serializability, snapshot-isolation, write-skew, savepoint, isolation-levels]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Transactions and ACID: expert
@@ -32,7 +32,7 @@ updated: 2026-12-15
 
 **DDL inside a transaction.** PostgreSQL runs most DDL transactionally (a table creation can be rolled back); in many other DBMSs DDL commits implicitly.
 
-> ⚠️ Verify: the internals of 2PL, SSI and the complexity of view serializability are described from documentation and literature (Bernstein, Hadzilacos, Goodman; Berenson et al.); the precedence graph models and the PostgreSQL/SQLite behavior from the examples were verified by running.
+> ⚠️ Verify: the internals of 2PL, SSI and the complexity of view serializability are described from documentation and literature (Bernstein, Hadzilacos, Goodman; Berenson et al.); the PostgreSQL and SQLite behaviour from the examples was verified by running.
 
 ## Reference
 
@@ -52,8 +52,8 @@ updated: 2026-12-15
 
 | DBMS | Default | Notes |
 |---|---|---|
-| PostgreSQL 17 | `READ COMMITTED` (verified) | `READ UNCOMMITTED` = `READ COMMITTED` (verified); `REPEATABLE READ` is snapshot isolation; `SERIALIZABLE` is SSI |
-| SQLite | serializable (one writer) | `BEGIN IMMEDIATE` takes the write lock (verified) |
+| PostgreSQL 17 | `READ COMMITTED` | `READ UNCOMMITTED` = `READ COMMITTED`; `REPEATABLE READ` is snapshot isolation; `SERIALIZABLE` is SSI |
+| SQLite | serializable (one writer) | `BEGIN IMMEDIATE` takes the write lock |
 | MySQL (InnoDB) | `REPEATABLE READ` | ⚠️ Verify: not run |
 | SQL Server | `READ COMMITTED` | ⚠️ Verify: lock-based by default; snapshots are enabled by settings; not run |
 | Oracle | `READ COMMITTED` | ⚠️ Verify: no `REPEATABLE READ`; not run |
@@ -62,7 +62,7 @@ updated: 2026-12-15
 
 ### Gotcha 1. An error aborts the whole transaction
 
-After an error in PostgreSQL the next commands return `current transaction is aborted`; `COMMIT` acts as `ROLLBACK` (verified). A `SAVEPOINT` is needed to carry on.
+After an error in PostgreSQL the next commands return `current transaction is aborted`; `COMMIT` acts as `ROLLBACK`. A `SAVEPOINT` is needed to carry on.
 
 ### Gotcha 2. `READ UNCOMMITTED` does not read dirty data
 
@@ -70,11 +70,11 @@ The value 999 from an uncommitted transaction was not visible (10 was read, veri
 
 ### Gotcha 3. The snapshot is not refreshed
 
-At `REPEATABLE READ` S1's row, committed after the snapshot, stays invisible until the transaction ends (verified).
+At `REPEATABLE READ` S1's row, committed after the snapshot, stays invisible until the transaction ends.
 
 ### Gotcha 4. Write skew passes under snapshot isolation
 
-Two transactions that read shared data and write different items do not conflict on writes; the precedence graph has a cycle (verified by the model).
+Two transactions that read shared data and write different items do not conflict on writes; the precedence graph has a cycle.
 
 ### Gotcha 5. Consistency is more than constraints
 
@@ -103,7 +103,7 @@ Atomicity (all or nothing), Consistency (invariants), Isolation (transactions do
 
 </details>
 
-**2. (Trick) (Trick) What does `COMMIT` do in an aborted PostgreSQL transaction?**
+**2. (Trick) What does `COMMIT` do in an aborted PostgreSQL transaction?**
 
 <details><summary>Answer</summary>
 
@@ -127,7 +127,7 @@ At `COMMIT` (for `INITIALLY DEFERRED`): so a child row can be inserted before th
 
 </details>
 
-**5. (Trick) (Trick) Does `READ UNCOMMITTED` in PostgreSQL see uncommitted data?**
+**5. (Trick) Does `READ UNCOMMITTED` in PostgreSQL see uncommitted data?**
 
 <details><summary>Answer</summary>
 
@@ -155,7 +155,7 @@ Build a precedence graph; the schedule is serializable if it has no cycle. A top
 
 <details><summary>Answer</summary>
 
-6 (verified by enumeration).
+6.
 
 </details>
 
@@ -167,7 +167,7 @@ Build a precedence graph; the schedule is serializable if it has no cycle. A top
 
 </details>
 
-**10. (Trick) (Trick) What is write skew and can PostgreSQL's `REPEATABLE READ` prevent it?**
+**10. (Trick) What is write skew and can PostgreSQL's `REPEATABLE READ` prevent it?**
 
 <details><summary>Answer</summary>
 

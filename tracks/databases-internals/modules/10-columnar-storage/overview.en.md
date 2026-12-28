@@ -8,9 +8,9 @@ slug: 10-columnar-storage
 part: 2
 levels: [1, 2, 3, 4]
 tags: [columnar-storage, row-store, column-store, compression, run-length-encoding, dictionary-encoding, late-materialization, olap, oltp, delta-encoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Columnar storage
@@ -33,16 +33,11 @@ Column storage keeps each column separately: an analytical query reads only the 
 
 ## Minimal example
 
-```python
-from array import array
-rows = [(i, i * 2, i * 3) for i in range(5)]
-cols = [array("q", (r[c] for r in rows)) for c in range(3)]
-print(sum(r[1] for r in rows), sum(cols[1]))   # same result, different data touched
-```
+| | Row layout | Column layout |
+|---|---|---|
+| Data of 3 rows | `(0,0,0) (1,2,3) (2,4,6)` | `0 1 2`, `0 2 4`, `0 3 6` |
+| Sum of the second column | 6; all 9 values are read | 6; 3 values are read |
 
-```text
-20 20
-```
 
 ## When to use and when not to
 

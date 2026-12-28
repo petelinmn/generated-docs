@@ -7,9 +7,9 @@ doc: basics
 slug: 04-failure-detection
 part: 1
 tags: [failure-detector, heartbeat, phi-accrual, gossip, swim, membership, completeness, accuracy, suspicion]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Failure detection: basics
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Prerequisites:** [Distributed systems fundamentals](../01-fundamentals/basics.en.md), [Communication](../03-communication/basics.en.md) · **Time:** ~2 h
 
-To replace a crashed node, re-elect a leader or redistribute data, a system must **notice** a failure. But [in a network without guarantees](../01-fundamentals/basics.en.md) a crashed node is indistinguishable from a slow one. A **failure detector** is a component that produces **suspicions**: "node N may be unreachable". The module shows how they work and err, with Python 3.14 simulations (a random generator with a fixed seed, so the numbers are reproducible). Output is copied from runs.
+To replace a crashed node, re-elect a leader or redistribute data, a system must **notice** a failure. But [in a network without guarantees](../01-fundamentals/basics.en.md) a crashed node is indistinguishable from a slow one. A **failure detector** is a component that produces **suspicions**: "node N may be unreachable". The module shows how they work and err.
 
 ## What this module is about
 
@@ -48,65 +48,31 @@ The simplest detector: a node sends a **heartbeat** once per period, a monitor s
 
 ## An adaptive detector: φ accrual
 
-An **accrual detector** (φ accrual) does not output "alive/dead" but computes a number φ — how **unlikely** it is that the silence is still normal, judging by the history of intervals between heartbeats: `φ = −log₁₀ P(the interval is still normal)`. The application chooses the threshold itself (φ = 8 means an error probability of 10⁻⁸ in the model). In a normal-distribution model the φ threshold is an adaptive timeout `μ + σ·z`: it grows in a noisy network and shrinks in a calm one.
+An **accrual detector** (φ accrual) does not report "alive/dead" but computes a number φ — how **unlikely** it is that the silence is still normal, judging by the history of intervals between heartbeats: `φ = −log₁₀ P(the interval is still normal)`. The application chooses the threshold itself (φ = 8 means an error probability of 10⁻⁸ in the model). In a model with a normal distribution the φ threshold is an adaptive timeout `μ + σ·z`: it grows in a noisy network and shrinks in a calm one.
 
-```python
-import random
-from statistics import NormalDist, mean, stdev
-
-def heartbeat_gaps(n, jitter_ms, seed):
-    """Intervals between heartbeat arrivals: 100 ms period, normal jitter, 1% of beats delayed by an extra 150 ms."""
-    rng = random.Random(seed)
-    return [max(1.0, 100 + rng.gauss(0, jitter_ms) + (150 if rng.random() < 0.01 else 0)) for _ in range(n)]
-
-def fixed_threshold(_history, timeout_ms):
-    return timeout_ms
-
-def phi_threshold(history, phi):
-    """Phi accrual: suspect when P(a gap this long is still normal) < 10**-phi. For a normal model that is a quantile."""
-    mu, sigma = mean(history), max(stdev(history), 1.0)
-    return NormalDist(mu, sigma).inv_cdf(1 - 10 ** -phi)
-
-def evaluate(gaps, threshold_fn, param, window=100):
-    """False alarms while the node is alive; and how long after the last heartbeat a real crash would be noticed."""
-    false_alarms, history = 0, list(gaps[:window])
-    for gap in gaps[window:]:
-        if gap > threshold_fn(history, param):
-            false_alarms += 1                                          # the node was alive, the detector gave up on it
-        history = (history + [gap])[-window:]
-    return false_alarms, threshold_fn(history, param)                  # the second number: time to detect a crash now
+```mermaid
+flowchart LR
+    H[history of intervals<br/>between heartbeats] --> S[mean μ and spread σ]
+    S --> T["waiting threshold μ + σ·z(φ)"]
+    T --> D{silence longer than the threshold?}
+    D -->|yes| X[suspicion]
+    D -->|no| H
 ```
 
-```python
-# (heartbeat_gaps, fixed_threshold, phi_threshold, evaluate from above)
-for name, jitter in (("calm network   (jitter 5 ms) ", 5), ("noisy network  (jitter 40 ms)", 40)):
-    gaps = heartbeat_gaps(20_000, jitter, seed=11)
-    print(name)
-    for label, fn, param in (("fixed 250 ms ", fixed_threshold, 250), ("fixed 500 ms ", fixed_threshold, 500),
-                             ("phi = 4      ", phi_threshold, 4), ("phi = 8      ", phi_threshold, 8)):
-        fa, detect = evaluate(gaps, fn, param)
-        print(f"   {label}: false alarms {fa:>4} of {len(gaps)}   crash noticed after about {detect:6.0f} ms")
-```
+The model: a heartbeat every 100 ms, normal jitter, and 1% of heartbeats delayed by a further 150 ms. 20,000 heartbeats of a live node in total, so any suspicion is a false alarm.
 
-```text
-calm network   (jitter 5 ms)
-   fixed 250 ms : false alarms  102 of 20000   crash noticed after about    250 ms
-   fixed 500 ms : false alarms    0 of 20000   crash noticed after about    500 ms
-   phi = 4      : false alarms  211 of 20000   crash noticed after about    160 ms
-   phi = 8      : false alarms  193 of 20000   crash noticed after about    190 ms
-noisy network  (jitter 40 ms)
-   fixed 250 ms : false alarms  103 of 20000   crash noticed after about    250 ms
-   fixed 500 ms : false alarms    0 of 20000   crash noticed after about    500 ms
-   phi = 4      : false alarms   91 of 20000   crash noticed after about    272 ms
-   phi = 8      : false alarms    5 of 20000   crash noticed after about    357 ms
-```
+| Detector | Calm network (jitter 5 ms): false alarms / failure noticed after | Noisy network (jitter 40 ms): false alarms / failure noticed after |
+|---|---|---|
+| fixed 250 ms | 102 / 250 ms | 103 / 250 ms |
+| fixed 500 ms | 0 / 500 ms | 0 / 500 ms |
+| φ = 4 | 211 / about 160 ms | 91 / about 270 ms |
+| φ = 8 | 193 / about 190 ms | 5 / about 360 ms |
 
-The model: a heartbeat every 100 ms, normal jitter, and 1% of heartbeats delayed by another 150 ms.
+- **Noisy network**: φ = 8 gives only 5 false alarms of 20,000 and notices a failure in about 360 ms, while a fixed 250 ms gives 103 false alarms and a safe 500 ms notices a failure only after 500 ms.
+- **Calm network**: the φ = 8 threshold falls to about 190 ms and a failure is noticed sooner than with 250 or 500 ms. But here the detector gives **193 false alarms**: 1% of delays of 150 ms is not a normal distribution, and the model underestimates the tail (see [expert](expert.en.md)).
 
-- **A noisy network** (jitter 40 ms): φ = 8 gives only 5 false alarms of 20,000 and notices a failure after about 357 ms, whereas a fixed 250 ms gives 103 false alarms, and a safe 500 ms notices a failure only after 500 ms.
-- **A calm network** (jitter 5 ms): the φ = 8 threshold drops to ~190 ms and a failure is noticed faster than with 250 or 500 ms. But the detector has **193 false alarms** here: 1% of delays of 150 ms is not a normal distribution, and the model underestimates the "tail" (see [expert](expert.en.md)).
+The lesson: an adaptive threshold adjusts to the network better, but its assumptions about the distribution may not hold.
 
-The lesson: an adaptive threshold adapts better to the network, but its assumptions about the distribution may not hold.
 
 ## Key points
 
@@ -137,76 +103,39 @@ sequenceDiagram
 
 ## A scenario: a slow leader and a fencing token
 
-The leader `A` sends a heartbeat every 100 ms. At 1000 ms it freezes (garbage collection, disk overload or a real failure). The monitor suspects `A` if there is no heartbeat for longer than the timeout and makes `B` the leader with a new token (the number of the leadership "epoch"). `Storage` accepts writes and with fencing on rejects a write with a token smaller than one already seen. Four runs: a real failure, a slow node without fencing, with fencing and with a longer timeout. The script `detect.py` uses only the standard library (Python 3.13):
+Leader `A` sends a heartbeat every 100 ms. The last heartbeat before the pause is at 1000 ms, after which it freezes (garbage collection, an overloaded disk or a real failure). A monitor checks every 100 ms and suspects `A` if there is no heartbeat for longer than the timeout; it then appoints `B` leader with a new token (the number of the leadership epoch). With fencing on, the storage rejects a write whose token is lower than one already seen.
 
-```python
-class Storage:
-    """A storage that can reject writes with an outdated fencing token."""
-    def __init__(self, fencing):
-        self.fencing, self.max_token, self.log = fencing, 0, []
-    def write(self, who, token, value):
-        if self.fencing and token < self.max_token:
-            self.log.append(f"  REJECTED {who} (token {token} < {self.max_token})")
-            return False
-        self.max_token = max(self.max_token, token)
-        self.log.append(f"  accepted {who} (token {token}): {value}")
-        return True
-
-def simulate(pause_ms, timeout_ms, fencing):
-    """Leader A sends a heartbeat every 100 ms; at t=1000 it freezes for pause_ms (a GC pause or a crash).
-    A monitor suspects A when no heartbeat arrives for timeout_ms and promotes B with a new token."""
-    storage = Storage(fencing)
-    token_a, token_b = 1, None
-    storage.write("A", token_a, "write #1")
-    last_beat, b_promoted_at = 1000, None
-    for t in range(1000, 4000, 100):
-        a_alive = not (1000 < t < 1000 + pause_ms)           # A is frozen in (1000, 1000 + pause)
-        if a_alive:
-            last_beat = t
-        if b_promoted_at is None and t - last_beat > timeout_ms:
-            token_b, b_promoted_at = 2, t                    # the monitor suspects A and promotes B
-            storage.write("B", token_b, "write #2")
-    if pause_ms < 3000 and b_promoted_at:                    # A wakes up and does not know it was replaced
-        storage.write("A", token_a, "write #3 (stale leader)")
-    return b_promoted_at, storage.log
-
-for title, pause, timeout, fencing in [
-    ("real crash, timeout 300 ms (A never returns)", 99999, 300, False),
-    ("slow node (pause 800 ms), timeout 300 ms, no fencing", 800, 300, False),
-    ("slow node (pause 800 ms), timeout 300 ms, with fencing", 800, 300, True),
-    ("slow node (pause 800 ms), timeout 1000 ms, no fencing", 800, 1000, False),
-]:
-    promoted, log = simulate(pause, timeout, fencing)
-    print(f"{title}\n  B promoted at t={promoted}")
-    print("\n".join(log))
+```mermaid
+sequenceDiagram
+    participant A as A, token 1
+    participant B as B, token 2
+    participant S as Storage
+    A->>S: write 1 (token 1): accepted
+    Note over A: pause 800 ms
+    Note over B: timeout 300 ms expired: B appointed
+    B->>S: write 2 (token 2): accepted
+    Note over A: woke up
+    A->>S: write 3 (token 1)
+    S-->>A: accepted without fencing, rejected with it
 ```
 
-```text
-real crash, timeout 300 ms (A never returns)
-  B promoted at t=1400
-  accepted A (token 1): write #1
-  accepted B (token 2): write #2
-slow node (pause 800 ms), timeout 300 ms, no fencing
-  B promoted at t=1400
-  accepted A (token 1): write #1
-  accepted B (token 2): write #2
-  accepted A (token 1): write #3 (stale leader)
-slow node (pause 800 ms), timeout 300 ms, with fencing
-  B promoted at t=1400
-  accepted A (token 1): write #1
-  accepted B (token 2): write #2
-  REJECTED A (token 1 < 2)
-slow node (pause 800 ms), timeout 1000 ms, no fencing
-  B promoted at t=None
-  accepted A (token 1): write #1
-```
+Four runs:
+
+| Run | What happens to A | Timeout | Fencing | B appointed | Write 3 by the old leader |
+|---|---|---|---|---|---|
+| 1 | a real failure | 300 ms | no | at 1400 ms | does not happen |
+| 2 | pause of 800 ms | 300 ms | no | at 1400 ms | **accepted** |
+| 3 | pause of 800 ms | 300 ms | yes | at 1400 ms | rejected: 1 < 2 |
+| 4 | pause of 800 ms | 1000 ms | no | not appointed | not needed: A stayed leader |
+
 
 ### Walkthrough
 
-- Run 1 is a real failure: `B` is appointed at 1400 ms (the freeze from 1000 ms plus the timeout of 300 ms with a check step of 100 ms) and the writes of `A` and `B` go in order. This is the speed a short timeout wants: the shorter it is the faster a failed node is replaced.
-- Run 2 has the same timeout but `A` only freezes for 800 ms. The monitor was wrong: `B` is appointed at 1400 ms and in the end the awakened `A` writes `write #3 (stale leader)` without checks. Two nodes considered themselves leaders and the stale one overwrote new data: this is split-brain. The monitor is not to blame: it could not tell a pause from a failure.
-- Run 3 has the same conditions but the store checks the token: the write of `A` with token 1 is rejected because token 2 was already seen (`REJECTED A (token 1 < 2)`). The mistaken suspicion remains but the harm from it is removed: correctness is ensured by a check on the resource side and not by detector accuracy. The token must be issued by a reliable coordinator ([consensus](../08-consensus-and-raft/basics.en.md)), otherwise two monitors will issue the same number.
-- Run 4 has the timeout of 1000 ms: no replacement happened (`B promoted at t=None`) and `A` came back and continued. There is no false alarm but with a real failure the replacement would also come only after a second or more (see "Try it yourself"). A long timeout buys accuracy at the price of speed.
+- Run 1 is a real failure: `B` is appointed at 1400 ms (frozen from 1000 ms plus a 300 ms timeout, with a 100 ms check step), the writes of `A` and `B` go in order. This is the speed a short timeout aims at: the shorter it is, the sooner a fallen node is replaced.
+- Run 2 has the same timeout, but `A` only freezes for 800 ms. The monitor was wrong: `B` is appointed, and the woken `A` writes over it with no checks. Two nodes considered themselves leader, and the stale one overwrote new data: this is split-brain. The monitor is not to blame: it could not tell a pause from a failure.
+- Run 3 has the same conditions, but the storage checks the token: `A`'s write with token 1 is rejected because token 2 has been seen. The mistaken suspicion remains, but its harm is removed: correctness comes from the check at the resource, not from the detector's accuracy. The token must be issued by a reliable coordinator ([consensus](../08-consensus-and-raft/basics.en.md)), otherwise two monitors would issue the same number.
+- Run 4 has a 1000 ms timeout: no replacement happened, `A` returned and carried on. There is no false alarm, but with a real failure the replacement would come only after more than a second (see "Try it yourself"). A long timeout buys accuracy at the price of speed.
+
 
 ## When to use what
 
@@ -222,18 +151,19 @@ Comparison: a fencing token is an analogue of optimistic locking in a database (
 
 ## Try it yourself
 
-1. Run `simulate(800, 600, False)`. When is `B` appointed and does the stale leader write?
-2. Run `simulate(99999, 1000, False)`. How long is the downtime with a real failure?
-3. Turn fencing on for a real failure: `simulate(99999, 300, True)`. What changes?
+1. A pause of 800 ms, a timeout of 600 ms, no fencing. When is `B` appointed, and does the stale leader write?
+2. A real failure, a timeout of 1000 ms. How long is the outage?
+3. Fencing is on during a real failure with a timeout of 300 ms. What changes?
 
 <details>
 <summary>Answers</summary>
 
-1. `B` is appointed at 1700 ms; `A` wakes at 1800 and writes the stale value — even at a doubled timeout a pause of 800 ms leads to a split. A timeout does not remove the need for a token.
-2. The replacement at 2100 ms that is 1100 ms of downtime after the freeze at 1000 ms: safety was bought at the price of availability.
-3. Nothing: the log is the same because `A` does not return. Fencing costs nothing in the normal mode and saves only under a false suspicion.
+1. `B` is appointed at 1700 ms; `A` wakes at 1800 ms and writes a stale value — even with twice the timeout an 800 ms pause leads to split-brain. A timeout does not remove the need for a token.
+2. The replacement is at 2100 ms, that is 1100 ms of outage after freezing at 1000 ms: safety is bought with availability.
+3. Nothing: the write log is the same because `A` does not return. Fencing costs nothing in normal operation and helps only under a false suspicion.
 
 </details>
+
 
 ## Summary
 
@@ -254,5 +184,4 @@ Comparison: a fencing token is an analogue of optimistic locking in a database (
 - Hayashibara et al. The φ Accrual Failure Detector, SRDS 2004
 - Das, Gupta, Motivala. SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol, DSN 2002
 - Demers et al. Epidemic Algorithms for Replicated Database Maintenance, PODC 1987
-- Python: statistics.NormalDist
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 8 (O'Reilly)

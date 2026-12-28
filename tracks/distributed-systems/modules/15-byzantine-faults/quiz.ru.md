@@ -8,7 +8,7 @@ slug: 15-byzantine-faults
 part: 3
 tags: [byzantine-faults, bft, pbft, quorum, consensus, blockchain, proof-of-work, message-authentication]
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Квиз: византийские сбои
@@ -87,7 +87,7 @@ updated: 2026-12-16
 
 </details>
 
-## 6. 🟡 Что в модели сделал расколовший лидер?
+## 6. 🟡 Что произошло, когда лидер PBFT разослал трём репликам три разных значения?
 
 - A) все приняли x
 - B) все приняли разное

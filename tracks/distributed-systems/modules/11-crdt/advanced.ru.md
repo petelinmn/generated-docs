@@ -7,9 +7,9 @@ doc: advanced
 slug: 11-crdt
 part: 2
 tags: [crdt, conflict-resolution, last-write-wins, or-set, g-counter, operational-transformation, eventual-consistency, replication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # CRDT и разрешение конфликтов: продвинутая теория
@@ -22,60 +22,28 @@ updated: 2026-12-16
 
 Состояния CRDT образуют **полурешётку** (join-semilattice): слияние берёт наименьшую верхнюю границу. Достаточно трёх свойств — тогда порядок, повторы и группировка сообщений не влияют на результат.
 
-```python
-import random
-
-def merge(x, y):
-    return {k: max(x.get(k, 0), y.get(k, 0)) for k in x.keys() | y.keys()}
-
-def add_merge(x, y):             # looks reasonable, is NOT a CRDT merge
-    return {k: x.get(k, 0) + y.get(k, 0) for k in x.keys() | y.keys()}
-
-def laws(m, trials=1000, seed=1):
-    rng = random.Random(seed)
-    def state():
-        return {k: rng.randint(1, 9) for k in rng.sample("abc", rng.randint(1, 3))}
-    bad = {"commutative": 0, "associative": 0, "idempotent": 0}
-    for _ in range(trials):
-        x, y, z = state(), state(), state()
-        bad["commutative"] += m(x, y) != m(y, x)
-        bad["associative"] += m(m(x, y), z) != m(x, m(y, z))
-        bad["idempotent"] += m(x, x) != x
-    return bad
-
-print("max:", laws(merge))
-print("sum:", laws(add_merge))
-```
-
-```text
-max: {'commutative': 0, 'associative': 0, 'idempotent': 0}
-sum: {'commutative': 0, 'associative': 0, 'idempotent': 1000}
-```
+| Свойство | Формула | `max` по слотам | сложение по слотам |
+|---|---|---|---|
+| коммутативность | m(x, y) = m(y, x) | выполняется | выполняется |
+| ассоциативность | m(m(x, y), z) = m(x, m(y, z)) | выполняется | выполняется |
+| идемпотентность | m(x, x) = x | выполняется | **нарушена** |
 
 Сложение коммутативно и ассоциативно, но не идемпотентно: повторная доставка меняет состояние. Что это значит на практике:
 
-```python
-def deliver(m, updates, seed):
-    rng = random.Random(seed)
-    msgs = updates + rng.sample(updates, 3)          # duplicates
-    rng.shuffle(msgs)                                # reordering
-    state = {}
-    for u in msgs:
-        state = m(state, u)
-    return state
-
-updates = [{"a": 1}, {"a": 2}, {"b": 1}, {"c": 5}, {"b": 3}]
-for name, m in (("max", merge), ("sum", add_merge)):
-    results = {tuple(sorted(deliver(m, updates, s).items())) for s in range(200)}
-    print(name, "distinct final states:", len(results))
+```mermaid
+flowchart LR
+    U["одни и те же обновления"] --> D["перестановки и дубликаты"]
+    D -->|max| S1[всегда одно состояние]
+    D -->|сложение| S2[итог зависит от того,<br/>что продублировано]
 ```
 
-```text
-max distinct final states: 1
-sum distinct final states: 10
-```
+Модель: пять обновлений, три из них продублированы, порядок случайный, 200 прогонов.
 
-200 случайных порядков с дубликатами: `max` даёт одно состояние, сложение — 10.
+| Слияние | Разных итоговых состояний |
+|---|---|
+| `max` | 1 |
+| сложение | 10 |
+
 
 ## State-based и operation-based
 
@@ -89,32 +57,27 @@ sum distinct final states: 10
 
 ## PN-Counter и инварианты
 
-```python
-class PNCounter:
-    def __init__(self, me):
-        self.p, self.n = GCounter(me), GCounter(me)
-    def inc(self): self.p.inc()
-    def dec(self): self.n.inc()
-    def merge(self, o):
-        self.p.merge(o.p); self.n.merge(o.n)
-    def value(self): return self.p.value() - self.n.value()
+PN-Counter — два G-Counter: `P` для прибавлений и `N` для убавлений; значение равно `P − N`, слияние — по каждому отдельно.
 
-a, b = PNCounter("a"), PNCounter("b")
-a.inc(); b.merge(a)              # stock is 1 on both replicas
-a.dec(); b.dec()                 # both sell the last item while partitioned
-a.merge(b); b.merge(a)
-print("stock:", a.value(), b.value())
-```
-
-```text
-stock: -1 -1
+```mermaid
+sequenceDiagram
+    participant A as Магазин a
+    participant B as Магазин b
+    Note over A,B: остаток 1 на обеих
+    Note over A,B: разрыв связи
+    Note over A: продал: остаток 0
+    Note over B: продал: остаток 0
+    A->>B: слияние
+    B->>A: слияние
+    Note over A,B: остаток −1 на обеих
 ```
 
 Обе реплики сошлись — на `-1`. Каждая проверяла остаток локально и была права. CRDT гарантирует **одинаковый** результат, а не **допустимый**. Инвариант между репликами требует координации: [консенсуса](../08-consensus-and-raft/basics.ru.md), транзакции или заранее разделённой квоты (escrow).
 
+
 ## Операционные преобразования
 
-Для совместного редактирования текста исторически применяют **операционные преобразования** (operational transformation, OT): конкурентную операцию сдвигают с учётом уже применённой (если кто-то вставил символ левее, позиция удаления увеличивается на 1). Sequence CRDT (RGA, Yjs, Automerge) вместо этого дают каждому символу постоянный идентификатор. ⚠️ по литературе; запуском не проверялось.
+Для совместного редактирования текста исторически применяют **операционные преобразования** (operational transformation, OT): конкурентную операцию сдвигают с учётом уже применённой (если кто-то вставил символ левее, позиция удаления увеличивается на 1). Sequence CRDT (RGA, Yjs, Automerge) вместо этого дают каждому символу постоянный идентификатор. ⚠️ по литературе.
 
 ## Как выбрать стратегию конфликтов
 

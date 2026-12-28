@@ -7,9 +7,9 @@ doc: basics
 slug: 09-paxos-and-relatives
 part: 2
 tags: [paxos, multi-paxos, viewstamped-replication, zab, consensus, proposer, acceptor, ballot, flexible-paxos, livelock]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Paxos и родственные протоколы: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Пререквизиты:** [Консенсус и Raft](../08-consensus-and-raft/basics.ru.md) · **Время:** ~3 ч
 
-**Paxos** (Лэмпорт) — первый практичный алгоритм консенсуса и основа множества систем (Chubby, Spanner, Cassandra для легковесных транзакций — ⚠️ по литературе). Он славится сложностью понимания, хотя ядро — две простые фазы. Модуль реализует **однозначный Paxos** (single-decree: выбрать **одно** значение) на Python 3.14 и проверяет его безопасность 3000 случайными расписаниями с потерями сообщений. Вывод скопирован из запусков.
+**Paxos** (Лэмпорт) — первый практичный алгоритм консенсуса и основа множества систем (Chubby, Spanner, Cassandra для легковесных транзакций — ⚠️ по литературе). Он славится сложностью понимания, хотя ядро — две простые фазы. Модуль разбирает **однозначный Paxos** (single-decree: выбрать **одно** значение) и показывает, как его безопасность проверяют случайными расписаниями с потерями сообщений.
 
 ## О чём этот модуль
 
@@ -37,7 +37,7 @@ updated: 2026-12-24
 
 - **Предлагающий** (proposer) хочет, чтобы выбрали его значение.
 - **Принимающие** (acceptors) хранят состояние; значение **выбрано**, когда его приняло большинство принимающих.
-- Обучающиеся (learners) узнают результат (в коде — проверка `chosen_values`).
+- Обучающиеся (learners) узнают результат.
 
 У каждого предложения — **уникальный номер** `n` (больший номер побеждает).
 
@@ -45,101 +45,43 @@ updated: 2026-12-24
 
 **Фаза 2 (accept).** Если ответило большинство, предлагающий выбирает значение: **если среди ответов есть уже принятое значение — берёт значение с наибольшим номером**, иначе своё. Шлёт `accept(n, v)`; принимающий принимает, если не давал обещания для большего номера. Значение выбрано, когда принято большинством.
 
+```mermaid
+flowchart TD
+    P["prepare(n)"] --> Q{обещания<br/>от большинства?}
+    Q -->|нет| R[взять больший номер] --> P
+    Q -->|да| V{кто-то уже<br/>принял значение?}
+    V -->|да| V1[v = принятое с наибольшим номером]
+    V -->|нет| V2[v = своё]
+    V1 & V2 --> A["accept(n, v)"] --> M{приняло<br/>большинство?}
+    M -->|да| D[значение выбрано]
+    M -->|нет| R
+```
+
 Правило «взять уже принятое значение» — суть безопасности Paxos: **выбранное значение никогда не меняется**.
 
-```python
-import random
+Трасса на пяти принимающих:
 
-class Acceptor:
-    def __init__(self): self.promised, self.accepted_n, self.accepted_v = 0, 0, None
-    def prepare(self, n):                                           # phase 1b
-        if n > self.promised:
-            self.promised = n
-            return ("promise", self.accepted_n, self.accepted_v)    # tells the proposer what it has already accepted
-        return None
-    def accept(self, n, v):                                         # phase 2b
-        if n >= self.promised:
-            self.promised, self.accepted_n, self.accepted_v = n, n, v
-            return True
-        return False
+| Шаг | Что происходит | Состояние принимающих |
+|---|---|---|
+| предлагающий 1 хочет `A` | фаза 1 с номером 1: принятых значений нет; фаза 2: `accept(1, A)` | у всех пяти `(1, A)` |
+| предлагающий 2 хочет `B` | фаза 1 с номером 2 возвращает `(1, A)`: он обязан взять `A` | у всех пяти `(2, A)` |
 
-class Proposer:
-    def __init__(self, pid, value, n_proposers):
-        self.pid, self.value, self.step_n, self.k = pid, value, n_proposers, pid
-        self.phase, self.n, self.v, self.decided = 1, pid, None, None
-    def next_round(self):
-        self.n += self.step_n                                       # proposal numbers are unique: pid + k * n_proposers
-        self.phase = 1
+Первый предлагающий выбрал `A`. Второй хотел `B`, но в фазе 1 узнал, что `A` уже принято, и **принял именно его**. Итог: выбрано единственное значение `A`.
 
-    def step(self, acceptors, rng, reach=1.0):
-        quorum = len(acceptors) // 2 + 1
-        ok = [a for a in acceptors if rng.random() < reach]         # the acceptors this message exchange reaches
-        if self.phase == 1:
-            promises = [r for r in (a.prepare(self.n) for a in ok) if r]
-            if len(promises) >= quorum:
-                best = max(promises, key=lambda r: r[1])            # the value with the highest accepted proposal number...
-                self.v = best[2] if best[1] > 0 else self.value     # ...MUST be adopted; only otherwise use our own
-                self.phase = 2
-            else:
-                self.next_round()
-        else:
-            acks = sum(a.accept(self.n, self.v) for a in ok)
-            if acks >= quorum: self.decided = (self.n, self.v)
-            else: self.next_round()
-
-def chosen_values(acceptors):
-    """A value is chosen when a majority of acceptors have accepted the same proposal number."""
-    quorum, by_n = len(acceptors) // 2 + 1, {}
-    for a in acceptors:
-        if a.accepted_n: by_n.setdefault(a.accepted_n, []).append(a.accepted_v)
-    return {vs[0] for n, vs in by_n.items() if len(vs) >= quorum}
-```
-
-```python
-# (Acceptor, Proposer, chosen_values from above)
-rng = random.Random(0)
-acc = [Acceptor() for _ in range(5)]
-p1 = Proposer(1, "A", 2)
-while not p1.decided: p1.step(acc, rng)
-print("proposer 1 proposes 'A' ->", "decided", p1.decided, "| acceptors hold:", [(a.accepted_n, a.accepted_v) for a in acc])
-p2 = Proposer(2, "B", 2)                                            # a later proposer wants 'B'
-while not p2.decided: p2.step(acc, rng)
-print("proposer 2 proposes 'B' ->", "decided", p2.decided, "  (it had to adopt the chosen value)")
-print("values chosen overall:", chosen_values(acc))
-```
-
-```text
-proposer 1 proposes 'A' -> decided (1, 'A') | acceptors hold: [(1, 'A'), (1, 'A'), (1, 'A'), (1, 'A'), (1, 'A')]
-proposer 2 proposes 'B' -> decided (2, 'A')   (it had to adopt the chosen value)
-values chosen overall: {'A'}
-```
-
-Первый предлагающий выбрал `'A'`: все пять принимающих хранят `(1, 'A')`. Второй предлагающий хотел `'B'`, но в фазе 1 узнал, что `'A'` уже принято, и **принял именно его** (`decided (2, 'A')`). Итог: выбрано единственное значение `{'A'}`.
 
 ## Сколько принимающих нужно
 
-```python
-# (Acceptor, Proposer from above)
-class Dead(Acceptor):
-    def prepare(self, n): return None
-    def accept(self, n, v): return False
+Пять принимающих, часть не отвечает:
 
-for alive in (5, 4, 3, 2):
-    group = [Acceptor() for _ in range(alive)] + [Dead() for _ in range(5 - alive)]
-    q = Proposer(1, "A", 1)
-    for _ in range(30):
-        if not q.decided: q.step(group, random.Random(1))
-    print(f"{alive} of 5 acceptors alive: decided = {q.decided}")
-```
+| Живых из 5 | Обещаний на `prepare` | Решение |
+|---|---|---|
+| 5 | 5 | принято |
+| 4 | 4 | принято |
+| 3 | 3 | принято |
+| 2 | 2 | **не принято** |
 
-```text
-5 of 5 acceptors alive: decided = (1, 'A')
-4 of 5 acceptors alive: decided = (1, 'A')
-3 of 5 acceptors alive: decided = (1, 'A')
-2 of 5 acceptors alive: decided = None
-```
+При 2 живых большинство (3 из 5) недоступно: предлагающий может повторять сколько угодно с большими номерами. Paxos переживает отказ **меньшинства**, как и Raft.
 
-При 5, 4 и 3 живых из 5 решение принято, при **2 живых — нет**: большинство (3 из 5) недоступно. Paxos переживает отказ **меньшинства**, как и Raft.
 
 ## Что запомнить
 
@@ -165,93 +107,46 @@ sequenceDiagram
 
 ## Сценарий: четыре сценария выбора значения
 
-`Acceptor` хранит три числа: обещанный номер, номер и значение принятого. `phase1` рассылает `prepare(n)` и собирает обещания, `choose_value` применяет правило безопасности (взять значение с наибольшим принятым номером, иначе своё), `phase2` рассылает `accept(n, v)`. Значение выбрано, когда его приняли большинство хранителей из трёх. Сценарии идут по порядку, а перемежение сообщений задано вручную, чтобы вывод был воспроизводим. Скрипт `paxos.py` использует только стандартную библиотеку (Python 3.13):
+Три хранителя `X`, `Y`, `Z`; каждый помнит обещанный номер и принятую пару (номер, значение). Значение выбрано, когда его приняли два из трёх.
 
-```python
-class Acceptor:
-    def __init__(self, name):
-        self.name, self.promised, self.acc_n, self.acc_v = name, 0, 0, None
-    def prepare(self, n):
-        if n > self.promised:
-            self.promised = n
-            return ("promise", self.acc_n, self.acc_v)
-        return None
-    def accept(self, n, v):
-        if n >= self.promised:
-            self.promised, self.acc_n, self.acc_v = n, n, v
-            return True
-        return False
+**Сценарий 1: один предлагающий.** `prepare(1)` — три обещания, принятых значений нет; `accept(1, blue)` принят тремя. Выбран `blue`.
 
-def phase1(n, acceptors):
-    replies = [(a, a.prepare(n)) for a in acceptors]
-    return [(a, r) for a, r in replies if r]
+**Сценарий 2: второй приходит после выбора.** `B` хотел `green`, но на `prepare(2)` узнал о принятом `blue` и предлагает `blue`. Выбран по-прежнему `blue`.
 
-def choose_value(promises, own):
-    """Safety rule: adopt the value with the highest accepted number, otherwise use your own."""
-    accepted = [(r[1], r[2]) for _, r in promises if r[2] is not None]
-    return max(accepted)[1] if accepted else own
+**Сценарий 3: дуэль.** `prepare` от `B` вклинился между фазами `A`.
 
-def phase2(n, v, promises):
-    return sum(a.accept(n, v) for a, _ in promises)
-
-def chosen(acceptors):
-    values = [a.acc_v for a in acceptors if a.acc_v is not None]
-    return [v for v in set(values) if values.count(v) >= len(acceptors) // 2 + 1]
-
-def fresh():
-    return [Acceptor(c) for c in "XYZ"]
-
-print("1. one proposer, no competition")
-acc = fresh()
-p = phase1(1, acc)
-v = choose_value(p, "blue")
-print("  prepare(1) promises:", len(p), "| accept(1, %s) accepted by:" % v, phase2(1, v, p), "| chosen:", chosen(acc))
-
-print("2. a second proposer arrives AFTER the value was chosen")
-p2 = phase1(2, acc)
-v2 = choose_value(p2, "green")
-print("  B wanted green, adopts:", v2, "| accepted by:", phase2(2, v2, p2), "| chosen:", chosen(acc))
-
-print("3. duelling proposers: B's prepare lands between A's phases")
-acc = fresh()
-pa = phase1(1, acc)
-pb = phase1(2, acc)                                  # B overtakes: acceptors now promise 2
-print("  A accept(1, blue) accepted by:", phase2(1, choose_value(pa, "blue"), pa), "-> A must retry with a higher number")
-vb = choose_value(pb, "green")
-print("  B accept(2, %s) accepted by:" % vb, phase2(2, vb, pb), "| chosen:", chosen(acc))
-
-print("4. A's accept reached only X before A crashed; B talks to Y and Z only")
-acc = fresh()
-pa = phase1(1, acc)
-acc[0].accept(1, "blue")                             # blue is accepted by 1 of 3: not chosen
-pb = phase1(2, acc[1:])
-vb = choose_value(pb, "green")
-print("  B sees accepted values:", [r[2] for _, r in pb], "-> proposes", vb, "| accepted by:", phase2(2, vb, pb))
-print("  chosen now:", chosen(acc), "| X still holds", (acc[0].acc_n, acc[0].acc_v))
-pc = phase1(3, acc[:2])                              # a later proposer asks X and Y
-print("  a later proposer sees:", [(r[1], r[2]) for _, r in pc], "-> must adopt", choose_value(pc, "red"))
+```mermaid
+sequenceDiagram
+    participant A
+    participant H as X, Y, Z
+    participant B
+    A->>H: prepare(1)
+    H-->>A: обещания
+    B->>H: prepare(2)
+    H-->>B: обещания
+    A->>H: accept(1, blue)
+    H-->>A: отказ у всех: обещан номер 2
+    B->>H: accept(2, green)
+    H-->>B: принято тремя
 ```
 
-```text
-1. one proposer, no competition
-  prepare(1) promises: 3 | accept(1, blue) accepted by: 3 | chosen: ['blue']
-2. a second proposer arrives AFTER the value was chosen
-  B wanted green, adopts: blue | accepted by: 3 | chosen: ['blue']
-3. duelling proposers: B's prepare lands between A's phases
-  A accept(1, blue) accepted by: 0 -> A must retry with a higher number
-  B accept(2, green) accepted by: 3 | chosen: ['green']
-4. A's accept reached only X before A crashed; B talks to Y and Z only
-  B sees accepted values: [None, None] -> proposes green | accepted by: 2
-  chosen now: ['green'] | X still holds (1, 'blue')
-  a later proposer sees: [(1, 'blue'), (2, 'green')] -> must adopt green
-```
+**Сценарий 4: `accept` дошёл только до `X`, и `A` упал.** `B` общается лишь с `Y` и `Z`.
+
+| Шаг | X | Y | Z | Выбрано |
+|---|---|---|---|---|
+| `accept(1, blue)` дошёл только до X | (1, blue) | — | — | нет |
+| `B`: `prepare(2)` к Y и Z не находит принятых значений | (1, blue) | — | — | нет |
+| `B`: `accept(2, green)` к Y и Z | (1, blue) | (2, green) | (2, green) | `green` |
+| `C`: `prepare(3)` к X и Y видит (1, blue) и (2, green) | | | | `C` обязан взять `green` |
+
 
 ### Разбор
 
 - Сценарий 1: один предлагающий, три обещания, три принятия, выбран `blue`. Это «счастливый путь» с двумя обменами сообщениями.
 - Сценарий 2: `B` пришёл позже и хотел `green`, но хранители в ответе на `prepare(2)` сообщили, что уже приняли `blue`. По правилу `B` обязан предложить `blue` и сам помогает довести его до конца: выбранное значение не меняется, сколько бы предлагающих ни пришло. В этом и состоит безопасность.
-- Сценарий 3: `prepare(2)` от `B` вклинился между фазами `A`, и хранители пообещали номер 2. Когда `A` отправил `accept(1, blue)`, все отказали (`accepted by: 0`): `A` должен повторить с большим номером. `B` довёл `green` до принятия. Если бы `A` и `B` продолжали перебивать друг друга, ни одно значение не было бы выбрано: это живая блокировка (livelock). Поэтому практичные реализации выбирают одного лидера-предлагающего, и это ведёт к Multi-Paxos и Raft.
+- Сценарий 3: `prepare(2)` от `B` вклинился между фазами `A`, и хранители пообещали номер 2. Когда `A` отправил `accept(1, blue)`, все отказали: `A` должен повторить с большим номером. `B` довёл `green` до принятия. Если бы `A` и `B` продолжали перебивать друг друга, ни одно значение не было бы выбрано: это живая блокировка (livelock). Поэтому практичные реализации выбирают одного лидера-предлагающего, и это ведёт к Multi-Paxos и Raft.
 - Сценарий 4 самый тонкий: `blue` принят только одним хранителем и поэтому не выбран. `B`, достучавшись до двух других, ничего не увидел и предложил `green`, получил большинство — выбран `green`. Хранитель `X` всё ещё держит `(1, blue)`, но следующий предлагающий, спросив `X` и `Y`, видит `(1, blue)` и `(2, green)` и берёт значение с наибольшим номером — `green`. Принятое меньшинством значение может исчезнуть, выбранное большинством — нет.
+
 
 ## Когда что использовать
 

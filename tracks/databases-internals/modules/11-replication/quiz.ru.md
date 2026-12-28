@@ -8,7 +8,7 @@ slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Квиз: репликация
@@ -73,7 +73,7 @@ updated: 2026-12-15
 
 </details>
 
-## 5. 🟡 Сколько подтверждённых записей потеряно в модели при асинхронной репликации?
+## 5. 🟡 Сколько подтверждённых записей потеряно в разобранном примере при асинхронной репликации?
 
 - A) 0
 - B) 2
@@ -87,7 +87,7 @@ updated: 2026-12-15
 
 </details>
 
-## 6. 🟡 Чем платит синхронная репликация в модели?
+## 6. 🟡 Чем платит синхронная репликация в разобранном примере?
 
 - A) потерей данных
 - B) ничем

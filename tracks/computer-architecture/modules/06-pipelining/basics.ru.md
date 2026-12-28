@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, pipeline, branch-prediction, out-of-order, speculation]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Конвейер и предсказание переходов: базовая теория
@@ -37,10 +37,6 @@ flowchart LR
   IF["IF<br/>выборка"] --> ID["ID<br/>декодирование"] --> EX["EX<br/>выполнение"] --> MEM["MEM<br/>память"] --> WB["WB<br/>запись"]
 ```
 
-## Подготовка
-
-Нужен Python 3.12 или новее; пример запускается командой `python app.py` и не требует библиотек. Значения штрафа и число стадий — параметры модели, у реальных процессоров они другие.
-
 ## Зачем это нужно
 
 Если ждать полного окончания инструкции, большая часть схем простаивает. Конвейер загружает их все сразу.
@@ -49,69 +45,39 @@ flowchart LR
 
 Классическая схема: выборка (IF), декодирование (ID), выполнение (EX), доступ к памяти (MEM), запись результата (WB).
 
-```python
-STAGES = ["IF", "ID", "EX", "MEM", "WB"]
+Шаг конвейера — такт. Три инструкции проходят пять стадий со сдвигом на такт:
 
-def diagram(names):
-    for i, name in enumerate(names):
-        print(f"{name:<4}", "    " * i + "".join(f"{s:<4}" for s in STAGES).rstrip())
+| Инструкция | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| `i1` | IF | ID | EX | MEM | WB | | |
+| `i2` | | IF | ID | EX | MEM | WB | |
+| `i3` | | | IF | ID | EX | MEM | WB |
 
-diagram(["i1", "i2", "i3"])
-print("cycles:", len(STAGES) + 3 - 1, "instead of", len(STAGES) * 3)
-```
-
-```text
-i1   IF  ID  EX  MEM WB
-i2       IF  ID  EX  MEM WB
-i3           IF  ID  EX  MEM WB
-cycles: 7 instead of 15
-```
+Всего 7 тактов вместо 15 при выполнении по одной.
 
 ## Конфликты по данным
 
 Если инструкции нужен ещё не готовый результат, конвейер ждёт. Пересылка передаёт его прямо из АЛУ, не дожидаясь записи в регистр.
 
-```python
-def stalls(program, forwarding):
-    ready, cycle, total = {}, 0, 0                # register -> first cycle its value can be used
-    for op, dest, *sources in program:
-        start = max([cycle] + [ready.get(s, 0) for s in sources])
-        total += start - cycle
-        delay = (2 if op == "load" else 1) if forwarding else 3
-        ready[dest] = start + delay
-        cycle = start + 1
-    return total
+Программа: `load r1`, затем `add r2 = r1 + r1`, затем `add r3 = r2 + r1`. Простои в тактах:
 
-program = [("load", "r1"), ("add", "r2", "r1", "r1"), ("add", "r3", "r2", "r1")]
-print(stalls(program, forwarding=False), stalls(program, forwarding=True))
-```
-
-```text
-4 1
-```
+| Зависимость | Без пересылки | С пересылкой |
+|---|---|---|
+| `load r1` → `add r2` | 2 | 1 |
+| `add r2` → `add r3` | 2 | 0 |
+| всего | 4 | 1 |
 
 ## Перестановка инструкций
 
 Компилятор может поставить между загрузкой и использованием что-то независимое.
 
-```python
-def stalls(program):
-    ready, cycle, total = {}, 0, 0
-    for op, dest, *sources in program:
-        start = max([cycle] + [ready.get(s, 0) for s in sources])
-        total += start - cycle
-        ready[dest] = start + (2 if op == "load" else 1)
-        cycle = start + 1
-    return total
-
-naive = [("load", "r1"), ("add", "r3", "r1", "r1"), ("load", "r2"), ("add", "r4", "r2", "r2")]
-scheduled = [naive[0], naive[2], naive[1], naive[3]]
-print(stalls(naive), stalls(scheduled))
-```
-
-```text
-2 0
-```
+| Позиция | Исходный порядок | После перестановки |
+|---|---|---|
+| 1 | `load r1` | `load r1` |
+| 2 | `add r3 = r1 + r1` | `load r2` |
+| 3 | `load r2` | `add r3 = r1 + r1` |
+| 4 | `add r4 = r2 + r2` | `add r4 = r2 + r2` |
+| тактов простоя (с пересылкой) | 2 | 0 |
 
 ## Ошибки новичка
 
@@ -121,61 +87,18 @@ print(stalls(naive), stalls(scheduled))
 
 ## Сценарий: стоимость конвейера и ошибок предсказания переходов
 
-Модель считает такты пятистадийного конвейера: заполнение занимает 4 такта, затем завершается по одной команде за такт. Условный переход вынуждает процессор гадать, куда пойдёт программа; ошибка стоит 3 такта сброса конвейера. Сравниваются два предсказателя: «переход никогда не выполняется» и двухбитный счётчик с насыщением. Проверяются два потока исходов: цикл (99 раз «выполнен», затем выход, 10 повторов) и ветвление, зависящее от данных без закономерности (1000 исходов фиксированной псевдослучайной последовательности).
+Считаются такты пятистадийного конвейера: заполнение занимает 4 такта, затем завершается по одной команде за такт. Условный переход вынуждает процессор гадать, куда пойдёт программа; ошибка стоит 3 такта сброса конвейера. Сравниваются два предсказателя: «переход никогда не выполняется» и двухбитный счётчик с насыщением. Проверяются два потока исходов: цикл (99 раз «выполнен», затем выход, 10 повторов) и ветвление, зависящее от данных без закономерности (1000 исходов фиксированной псевдослучайной последовательности).
 
-`app.py`:
+На итерацию приходится 4 инструкции, всего 4000. «Шумным» в таблице назван переход без закономерности.
 
-```python
-STAGES = 5
+| Переход | Предсказатель | Ошибок из 1000 | Тактов | CPI |
+|---|---|---|---|---|
+| цикл | всегда «не выполнится» | 990 | 6974 | 1,744 |
+| цикл | двухбитный счётчик | 12 | 4040 | 1,010 |
+| шумный | всегда «не выполнится» | 494 | 5486 | 1,371 |
+| шумный | двухбитный счётчик | 503 | 5513 | 1,378 |
 
-def cycles(n, stall_cycles=0, flush_cycles=0):
-    """Ideal pipeline: fill takes STAGES-1 cycles, then one instruction per cycle."""
-    return STAGES - 1 + n + stall_cycles + flush_cycles
-
-class TwoBit:
-    """2-bit saturating counter: 0,1 predict not taken; 2,3 predict taken."""
-    def __init__(self):
-        self.state = 0
-    def predict(self):
-        return self.state >= 2
-    def update(self, taken):
-        self.state = min(3, self.state + 1) if taken else max(0, self.state - 1)
-
-def mispredicts(outcomes, predictor=None):
-    wrong = 0
-    for taken in outcomes:
-        guess = predictor.predict() if predictor else False
-        wrong += guess != taken
-        if predictor:
-            predictor.update(taken)
-    return wrong
-
-# Loop branch: taken 99 times, then falls out; the loop runs 10 times
-loop = ([True] * 99 + [False]) * 10
-# Data-dependent branch with no pattern (fixed pseudo-random sequence)
-x, noisy = 12345, []
-for _ in range(1000):
-    x = (x * 1103515245 + 12345) % 2**31
-    noisy.append(bool(x >> 16 & 1))
-
-PENALTY = 3  # cycles lost per misprediction
-for name, outcomes in (("loop", loop), ("noisy", noisy)):
-    for label, p in (("always not taken", None), ("2-bit counter", TwoBit())):
-        w = mispredicts(outcomes, p)
-        n = len(outcomes) * 4          # 4 instructions per iteration
-        c = cycles(n, flush_cycles=w * PENALTY)
-        print(f"{name:5} {label:16} wrong={w:4} cycles={c} CPI={c / n:.3f}")
-
-print("no pipeline, 1000 instructions:", 5 * 1000, "cycles; pipeline:", cycles(1000))
-```
-
-```text
-loop  always not taken wrong= 990 cycles=6974 CPI=1.744
-loop  2-bit counter    wrong=  12 cycles=4040 CPI=1.010
-noisy always not taken wrong= 494 cycles=5486 CPI=1.371
-noisy 2-bit counter    wrong= 503 cycles=5513 CPI=1.378
-no pipeline, 1000 instructions: 5000 cycles; pipeline: 1004
-```
+CPI (cycles per instruction) — тактов на инструкцию. Для сравнения: 1000 инструкций без конвейера занимают 5000 тактов, с конвейером без простоев — 1004.
 
 ### Разбор
 
@@ -197,9 +120,9 @@ no pipeline, 1000 instructions: 5000 cycles; pipeline: 1004
 
 ## Попробуйте сами
 
-1. Поставьте `PENALTY = 15`. Как изменится CPI цикла с предсказателем «никогда»?
-2. Замените цикл на `[True] * 9 + [False]` повторённый 100 раз. Сколько ошибок будет у двухбитного счётчика?
-3. Увеличьте число стадий `STAGES` до 20 при тех же командах. Что станет с временем заполнения и почему глубокий конвейер любит предсказуемые переходы?
+1. Пусть штраф равен 15 тактам. Как изменится CPI цикла с предсказателем «никогда»?
+2. Пусть цикл выполняет переход 9 раз, на десятый — нет, и запускается 100 раз. Сколько ошибок будет у двухбитного счётчика?
+3. Увеличьте число стадий до 20 при тех же командах. Что станет с временем заполнения и почему глубокий конвейер любит предсказуемые переходы?
 
 <details>
 <summary>Ответы</summary>

@@ -8,9 +8,9 @@ slug: 11-crdt
 part: 2
 levels: [1, 2, 3, 4]
 tags: [crdt, conflict-resolution, last-write-wins, or-set, g-counter, operational-transformation, eventual-consistency, replication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # CRDT и разрешение конфликтов
@@ -32,16 +32,14 @@ CRDT — тип данных, реплики которого сходятся �
 
 ## Минимальный пример
 
-```python
-a, b = GCounter("a"), GCounter("b")
-a.inc(); a.inc(); b.inc()
-a.merge(b); b.merge(a)
-print(a.value(), b.value())
+Два счётчика лайков после обмена состояниями:
+
+```mermaid
+flowchart LR
+    A["a: {a: 2}"] --> M["слияние max:<br/>{a: 2, b: 1} = 3"]
+    B["b: {b: 1}"] --> M
 ```
 
-```text
-3 3
-```
 
 ## Когда применять, а когда нет
 

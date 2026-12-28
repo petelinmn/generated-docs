@@ -7,9 +7,9 @@ doc: expert
 slug: 15-byzantine-faults
 part: 3
 tags: [byzantine-faults, bft, pbft, quorum, consensus, blockchain, proof-of-work, message-authentication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Византийские сбои: экспертная теория
@@ -30,7 +30,7 @@ updated: 2026-12-16
 
 **Где не нужен BFT.** В датацентре одной организации обычно выбирают crash-fault консенсус и защищаются от порчи данных контрольными суммами, а от взлома — контролем доступа.
 
-> ⚠️ Проверить: HotStuff, proof of stake и нижние границы описаны по статьям; запуском проверены equivocation, пересечение кворумов, упрощённый PBFT, MAC и цепочка хешей.
+> ⚠️ Проверить: HotStuff, proof of stake и нижние границы описаны по статьям; equivocation, пересечение кворумов, PBFT, подписи и цепочка хешей разобраны в упрощённом виде.
 
 ## Справочник
 
@@ -95,7 +95,7 @@ updated: 2026-12-16
 
 <details><summary>Ответ</summary>
 
-Кворумы не пересекаются по честному узлу (проверено при n=3).
+Кворумы не пересекаются по честному узлу (при n=3).
 
 </details>
 

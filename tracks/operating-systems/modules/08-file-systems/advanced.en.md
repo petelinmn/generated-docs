@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, file-system, inode, journaling, fsync]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # File systems: advanced
@@ -57,36 +57,19 @@ b'v2' ['config']
 
 The intent is first written to a journal and committed, then the blocks themselves change. After a crash uncommitted work is discarded and committed work replayed.
 
-```python
-class Disk:
-    def __init__(self):
-        self.blocks, self.journal = {"a": 100, "b": 0}, []
+A transfer of 30 from block `a` (100) to block `b` (0):
 
-    def transfer(self, amount, crash_at=None):
-        new = {"a": self.blocks["a"] - amount, "b": self.blocks["b"] + amount}
-        self.journal.append(("txn", new))
-        if crash_at == "before_commit": return
-        self.journal.append(("commit",))
-        if crash_at == "after_commit": return
-        self.blocks.update(new)
-        self.journal.clear()
-
-    def recover(self):
-        if self.journal and self.journal[-1] == ("commit",):
-            self.blocks.update(self.journal[0][1])        # redo
-        self.journal.clear()                               # otherwise discard
-        return self.blocks
-
-for point in ("before_commit", "after_commit"):
-    d = Disk()
-    d.transfer(30, crash_at=point)
-    print(point, d.recover())
+```mermaid
+flowchart LR
+    J["write the intention to the journal: a=70, b=30"] --> C["write commit"] --> B["change the blocks"] --> E["clear the journal"]
 ```
 
-```text
-before_commit {'a': 100, 'b': 0}
-after_commit {'a': 70, 'b': 30}
-```
+| Where the crash happened | What the journal holds | Recovery | Blocks after it |
+|---|---|---|---|
+| before commit | an intention without commit | discard | a=100, b=0 |
+| after commit, before the blocks changed | the intention and commit | redo the write | a=70, b=30 |
+
+In neither case is the state "debited but not credited" left.
 
 ## Best practices
 

@@ -8,14 +8,14 @@ slug: 10-distributed-transactions
 part: 2
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: distributed transactions
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. Abort by a vote
 
@@ -23,13 +23,13 @@ Show that one "no" vote aborts everyone even if the rest are prepared.
 
 <details><summary>Hint</summary>
 
-Use `Participant(name, can_commit=False)`.
+Recall the coordinator's decision rule.
 
 </details>
 
 <details><summary>Solution</summary>
 
-`two_pc` returns `abort`, all states `aborted`.
+The coordinator decides abort, all states are `aborted`: a commit needs a "yes" from everyone.
 
 </details>
 
@@ -39,7 +39,7 @@ Give a participant a timeout: after it, in `prepared`, it asks its peers. When c
 
 <details><summary>Hint</summary>
 
-Use `ask_peers`.
+Recall the termination protocol: asking peers.
 
 </details>
 
@@ -51,7 +51,7 @@ Only if someone is `committed`/`aborted`/`init`; if all are `prepared` — block
 
 ## 3. A saga with two failures
 
-Make a compensation able to fail too; how to handle it?
+A compensation can fail too; how to handle it?
 
 <details><summary>Hint</summary>
 
@@ -67,7 +67,7 @@ Compensations are idempotent and retried until success; the saga log is stored d
 
 ## 4. Inbox
 
-Give the consumer a `seen` table in the same transaction as the effect.
+Design a table of processed ids for the consumer in the same transaction as the effect.
 
 <details><summary>Hint</summary>
 

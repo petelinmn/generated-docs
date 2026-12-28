@@ -8,9 +8,9 @@ slug: 02-btree
 part: 1
 levels: [1, 2, 3, 4]
 tags: [btree, b-plus-tree, index, page-split, leaf-density, deduplication, amcheck, fan-out, uuid-keys]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # B-деревья
@@ -33,14 +33,12 @@ B-дерево — широкое и невысокое дерево, где у�
 
 ## Минимальный пример
 
-```python
-import math
-print(math.ceil(math.log(1_000_000_000, 400)))   # levels for a billion keys at fan-out 400
-```
+Уровней для миллиарда ключей при fan-out 400:
 
 ```text
-4
+ceil(log_400(1 000 000 000)) = 4
 ```
+
 
 ## Когда применять, а когда нет
 

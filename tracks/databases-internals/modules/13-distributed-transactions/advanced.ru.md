@@ -7,9 +7,9 @@ doc: advanced
 slug: 13-distributed-transactions
 part: 3
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Распределённые транзакции: продвинутая теория
@@ -20,170 +20,115 @@ updated: 2026-12-15
 
 ## Альтернатива: сага
 
-2PC дорог: он блокирует, требует, чтобы все участники поддерживали подготовку, и долго держит блокировки. **Сага** (saga) обходится без общей атомарной фиксации: длинная операция разбивается на **локальные транзакции**, и для каждой есть **компенсирующее действие**, отменяющее её смысл. Если шаг не удался, выполненные шаги компенсируются в обратном порядке:
+2PC дорог: он блокирует, требует, чтобы все участники поддерживали подготовку, и долго держит блокировки. **Сага** (saga) обходится без общей атомарной фиксации: длинная операция разбивается на **локальные транзакции**, и для каждой есть **компенсирующее действие**, отменяющее её смысл. Если шаг не удался, выполненные шаги компенсируются в обратном порядке. Заказ: на складе 5 единиц, отправка посылки не удалась.
 
-```python
-def saga(steps, fail_at=None):
-    """Each step is (name, action, compensation). On a failure, completed steps are undone in reverse order."""
-    done, log = [], []
-    for i, (name, action, compensate) in enumerate(steps):
-        if i == fail_at:
-            log.append(f"{name}: FAILED")
-            for done_name, comp in reversed(done):
-                comp(); log.append(f"compensate {done_name}")
-            return "rolled back", log
-        action(); log.append(f"{name}: ok"); done.append((name, compensate))
-    return "completed", log
+```mermaid
+flowchart LR
+    A["резерв товара"] --> B["списание денег"] --> C["отправка посылки"]
+    C -->|ошибка| B2["вернуть деньги"] --> A2["снять резерв"]
 ```
 
-```python
-# (saga from above)
-state = {"stock": 5, "paid": 0, "shipped": 0}
-steps = [
-    ("reserve stock", lambda: state.update(stock=state["stock"] - 1), lambda: state.update(stock=state["stock"] + 1)),
-    ("charge card",   lambda: state.update(paid=state["paid"] + 1),   lambda: state.update(paid=state["paid"] - 1)),
-    ("ship parcel",   lambda: state.update(shipped=1),                lambda: state.update(shipped=0)),
-]
-print(saga(steps, fail_at=None), state)
-state.update(stock=5, paid=0, shipped=0)
-result, log = saga(steps, fail_at=2)                   # shipping fails
-print(result); print(*log, sep="\n"); print("state after compensation:", state)
-```
+| Шаг | Действие | Склад | Списаний | Отправлено |
+|---|---|---|---|---|
+| 0 | начало | 5 | 0 | 0 |
+| 1 | резерв товара | 4 | 0 | 0 |
+| 2 | списание денег | 4 | 1 | 0 |
+| 3 | отправка посылки: **ошибка** | 4 | 1 | 0 |
+| 4 | компенсация списания | 4 | 0 | 0 |
+| 5 | компенсация резерва | 5 | 0 | 0 |
 
-```text
-('completed', ['reserve stock: ok', 'charge card: ok', 'ship parcel: ok']) {'stock': 4, 'paid': 1, 'shipped': 1}
-rolled back
-reserve stock: ok
-charge card: ok
-ship parcel: FAILED
-compensate charge card
-compensate reserve stock
-state after compensation: {'stock': 5, 'paid': 0, 'shipped': 0}
-```
+В успешном случае выполняются все три шага (склад 4, списаний 1, отправлено 1). Когда отправка не удалась, выполняются компенсации в обратном порядке, и состояние возвращается к исходному. Но между шагами **промежуточное состояние видно** другим (деньги уже списаны, товар зарезервирован), то есть сага не изолирована: изоляцию приходится обеспечивать самому (например, блокировками уровня приложения или статусами «в процессе»). Компенсация должна быть возможна и идемпотентна.
 
-В успешном случае все три шага выполнены. Когда отправка посылки не удалась (`ship parcel: FAILED`), выполнены компенсации списания (`compensate charge card`) и резерва (`compensate reserve stock`), и состояние вернулось к исходному. Но между шагами **промежуточное состояние видно** другим (деньги уже списаны, товар зарезервирован), то есть сага не изолирована: изоляцию приходится обеспечивать самому (например, блокировками уровня приложения или статусами «в процессе»). Компенсация должна быть возможна и идемпотентна.
 
 ## Согласованная доставка событий: паттерн outbox
 
 Часто нужно изменить базу и отправить сообщение в другую систему (очередь, [Kafka](../../../kafka/overview.ru.md)). «Сохранить и отправить» двумя действиями ненадёжно: сбой между ними теряет или дублирует событие. **Outbox**: событие записывается **в ту же локальную транзакцию**, что и данные, а отдельный процесс доставляет его потребителю и помечает отправленным. Доставка выполняется «хотя бы один раз» (at-least-once), а потребитель делает обработку **идемпотентной** (по ключу):
 
-```python
-import sqlite3
-db = sqlite3.connect(":memory:")
-db.executescript("""
+```sql
 CREATE TABLE orders (id INTEGER PRIMARY KEY, item TEXT);
-CREATE TABLE outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT UNIQUE, payload TEXT, sent INTEGER DEFAULT 0);
-""")
-with db:                                                   # ONE local transaction: the order and the event commit together
-    db.execute("INSERT INTO orders VALUES (1, 'book')")
-    db.execute("INSERT INTO outbox (key, payload) VALUES ('order-1-created', 'order 1 created')")
-
-received, calls = [], 0                                    # the consumer (another system)
-def deliver(key, payload):
-    global calls
-    calls += 1
-    if key not in {k for k, _ in received}:                # idempotent consumer: duplicates are ignored
-        received.append((key, payload))
-
-def relay(crash_after_send=False):
-    for oid, key, payload in db.execute("SELECT id, key, payload FROM outbox WHERE sent = 0").fetchall():
-        deliver(key, payload)
-        if crash_after_send:
-            return                                         # crash before marking as sent -> the event will be sent again
-        with db:
-            db.execute("UPDATE outbox SET sent = 1 WHERE id = ?", (oid,))
-
-relay(crash_after_send=True)                               # first attempt: delivered, but not marked
-relay()                                                    # retry: delivered again (at-least-once)
-print("outbox rows:", db.execute("SELECT key, sent FROM outbox").fetchall())
-print("deliver() calls:", calls, " events the consumer kept:", len(received))
+CREATE TABLE outbox (id INTEGER PRIMARY KEY, key TEXT UNIQUE, payload TEXT, sent INTEGER DEFAULT 0);
+-- ONE local transaction: the order and the event commit together
+BEGIN;
+INSERT INTO orders VALUES (1, 'book');
+INSERT INTO outbox (key, payload) VALUES ('order-1-created', 'order 1 created');
+COMMIT;
+-- the relay process: read unsent events, deliver, mark
+SELECT id, key, payload FROM outbox WHERE sent = 0;
+UPDATE outbox SET sent = 1 WHERE id = 1;
 ```
 
-```text
-outbox rows: [('order-1-created', 1)]
-deliver() calls: 2  events the consumer kept: 1
+```mermaid
+sequenceDiagram
+    participant DB as База (outbox)
+    participant R as Доставщик
+    participant C as Потребитель
+    R->>DB: прочитать неотправленные
+    DB-->>R: order-1-created
+    R->>C: доставить
+    Note over C: ключ новый: обработать
+    Note over R: сбой до пометки sent
+    R->>DB: прочитать неотправленные
+    DB-->>R: order-1-created (всё ещё sent = 0)
+    R->>C: доставить повторно
+    Note over C: ключ уже был: пропустить
+    R->>DB: sent = 1
 ```
 
-Первая попытка доставки «упала» после отправки, до пометки; вторая отправила то же событие ещё раз (`deliver() calls: 2`), но потребитель по ключу сохранил его один раз. Гарантия «ровно один раз» на практике — это «хотя бы один раз» плюс идемпотентность.
+Событие доставлено дважды, а обработано один раз. Гарантия «ровно один раз» на практике — это «хотя бы один раз» плюс идемпотентность.
+
 
 ## Время и порядок: Spanner
 
-Если транзакции на разных серверах нужно упорядочить по времени, возникает проблема часов: они расходятся. Google Spanner использует **TrueTime** — API времени, который возвращает не одно значение, а **интервал** `[earliest, latest]` с гарантией, что настоящее время внутри. Метка фиксации выбирается как `latest`, а затем сервер **ждёт** (commit wait), пока эта метка не окажется заведомо в прошлом:
+Если транзакции на разных серверах нужно упорядочить по времени, возникает проблема часов: они расходятся. Google Spanner использует **TrueTime** — API времени, который возвращает не одно значение, а **интервал** `[earliest, latest]` с гарантией, что настоящее время внутри. Метка фиксации выбирается как `latest`, а затем сервер **ждёт** (commit wait), пока эта метка не окажется заведомо в прошлом, то есть пока `earliest` не станет больше неё.
 
-```python
-EPS = 7                                   # clock uncertainty, ms
+Худший случай при погрешности ε = 7 мс: часы узла A спешат на ε, узла B отстают на ε. T1 фиксируется на A в настоящий момент 1000, T2 начинается на B через 1 мс после подтверждения T1.
 
-class Node:
-    def __init__(self, skew):
-        self.skew = skew                  # the node's clock error, |skew| <= EPS
-    def now(self, real):
-        c = real + self.skew
-        return (c - EPS, c + EPS)         # TrueTime-style interval [earliest, latest]
+| | Без ожидания | С ожиданием |
+|---|---|---|
+| метка T1 (`latest` на A) | 1014 | 1014 |
+| T1 подтверждена (настоящее время) | 1000 | 1015 |
+| T2 начата | 1001 | 1016 |
+| метка T2 (`latest` на B) | 1001 | 1016 |
+| порядок меток совпал с реальным | нет: 1001 < 1014 | да |
 
-def commit(node, real, wait):
-    """Pick the commit timestamp s = latest; with commit wait, hold the acknowledgement until s is surely in the past."""
-    s = node.now(real)[1]
-    if wait:
-        while node.now(real)[0] <= s:     # TT.after(s) is false
-            real += 1
-    return s, real                        # (timestamp, real time of the acknowledgement)
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant A as Узел A (+ε)
+    participant B as Узел B (−ε)
+    C->>A: фиксировать T1 (время 1000)
+    Note over A: s1 = 1014, ждать, пока earliest > 1014
+    A-->>C: T1 готова (время 1015)
+    C->>B: фиксировать T2 (время 1016)
+    Note over B: s2 = 1016 > s1
 ```
 
-```python
-# (EPS, Node, commit from above)
-a, b = Node(skew=+EPS), Node(skew=-EPS)             # the worst case: A runs fast, B runs slow
-for wait in (False, True):
-    s1, ack = commit(a, real=1000, wait=wait)         # T1 commits on A
-    s2, _ = commit(b, real=ack + 1, wait=wait)        # T2 starts on B after T1 was acknowledged
-    print(f"commit wait={wait!s:5}: ts1={s1}, ts2={s2}, T1 acknowledged at {ack}, T2 ordered after T1: {s2 > s1}")
-```
+Без ожидания транзакция T2, начавшаяся **после** подтверждения T1, получила метку меньше, чем у T1: порядок нарушен. С ожиданием T1 подтверждается позже (через ≈ 2ε), и метка T2 гарантированно больше. Цена — задержка коммита порядка 2ε; выигрыш — **внешняя согласованность** (external consistency): порядок по меткам совпадает с порядком по реальному времени. Точность часов (GPS и атомные часы) уменьшает ε, поэтому задержка невелика.
 
-```text
-commit wait=False: ts1=1014, ts2=1001, T1 acknowledged at 1000, T2 ordered after T1: False
-commit wait=True : ts1=1014, ts2=1016, T1 acknowledged at 1015, T2 ordered after T1: True
-```
-
-Худший случай: часы узла A спешат на ε, узла B отстают на ε. Без ожидания транзакция T2, начавшаяся **после** подтверждения T1, получила метку 1001 — **меньше**, чем у T1 (1014): порядок нарушен. С ожиданием T1 подтверждается позже (в момент 1015, то есть через ≈ 2ε), и метка T2 (1016) гарантированно больше. Цена — задержка коммита порядка 2ε; выигрыш — **внешняя согласованность** (external consistency): порядок по меткам совпадает с порядком по реальному времени. Точность часов (GPS и атомные часы) уменьшает ε, поэтому задержка невелика.
 
 ## Детерминированные транзакции: Calvin
 
-Другая идея: не согласовывать результат, а согласовать **порядок**. **Секвенсор** (sequencer) один раз упорядочивает транзакции в журнал; каждая реплика применяет журнал одинаково, а транзакции **детерминированы** (результат зависит только от состояния и самой транзакции), поэтому все копии приходят к одному результату без 2PC:
+Другая идея: не согласовывать результат, а согласовать **порядок**. **Секвенсор** (sequencer) один раз упорядочивает транзакции в журнал; каждая реплика применяет журнал одинаково, а транзакции **детерминированы** (результат зависит только от состояния и самой транзакции), поэтому все копии приходят к одному результату без 2PC. Перевод выполняется, если на счёте хватает денег; начальные балансы `a = 100`, `b = 50`, `c = 0`:
 
-```python
-def apply(state, txn):
-    """Deterministic transaction: the outcome depends only on the state and the transaction itself."""
-    src, dst, amount = txn
-    if state[src] >= amount:
-        state[src] -= amount; state[dst] += amount
-        return "commit"
-    return "abort"
+| Шаг в журнале | Транзакция | Результат | `a` | `b` | `c` |
+|---|---|---|---|---|---|
+| 1 | `a → b`, 70 | commit | 30 | 120 | 0 |
+| 2 | `a → c`, 50 | abort: у `a` только 30 | 30 | 120 | 0 |
+| 3 | `b → c`, 100 | commit | 30 | 20 | 100 |
 
-def run_replica(ordered_log):
-    state = {"a": 100, "b": 50, "c": 0}
-    outcomes = [apply(state, t) for t in ordered_log]
-    return state, outcomes
+```mermaid
+flowchart LR
+    T["транзакции"] --> S["секвенсор: журнал 1, 2, 3"]
+    S --> R0["реплика 0"]
+    S --> R1["реплика 1"]
+    S --> R2["реплика 2"]
+    R0 --> Q["a=30, b=20, c=100"]
+    R1 --> Q
+    R2 --> Q
 ```
 
-```python
-# (apply and run_replica from above)
-log = [("a", "b", 70), ("a", "c", 50), ("b", "c", 100)]          # the order is fixed once, by the sequencer
-results = [run_replica(log) for _ in range(3)]                    # three replicas apply the same log
-for i, (state, outcomes) in enumerate(results):
-    print(f"replica {i}: {state}  {outcomes}")
-print("all replicas identical:", all(r == results[0] for r in results))
-swapped = run_replica([log[1], log[0], log[2]])
-print("another order gives:    ", swapped)
-```
+Три реплики применяют один журнал и получают одинаковое состояние; решения «зафиксировать/отменить» тоже совпадают. Если поменять местами первые две транзакции, результат другой: `a → c` проходит, а `a → b` и `b → c` отменяются (`a = 50`, `b = 50`, `c = 50`). Значит, порядок — это и есть то, о чём нужно договориться. Цена: транзакция должна быть известна заранее целиком (без интерактивных диалогов).
 
-```text
-replica 0: {'a': 30, 'b': 20, 'c': 100}  ['commit', 'abort', 'commit']
-replica 1: {'a': 30, 'b': 20, 'c': 100}  ['commit', 'abort', 'commit']
-replica 2: {'a': 30, 'b': 20, 'c': 100}  ['commit', 'abort', 'commit']
-all replicas identical: True
-another order gives:     ({'a': 50, 'b': 50, 'c': 50}, ['commit', 'abort', 'abort'])
-```
-
-Три реплики применили один журнал и получили одинаковое состояние; решения «зафиксировать/отменить» (перевод `a→c` на 50 отменён, так как у `a` осталось 30) тоже совпали. Другой порядок даёт другой результат (`{'a': 50, 'b': 50, 'c': 50}`): значит, порядок — это и есть то, о чём нужно договориться. Цена: транзакция должна быть известна заранее целиком (без интерактивных диалогов).
 
 ## Сравнение подходов
 

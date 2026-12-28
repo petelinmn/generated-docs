@@ -7,9 +7,9 @@ doc: expert
 slug: 05-replication-basics
 part: 1
 tags: [replication, primary-backup, chain-replication, quorum, split-brain, fencing-token, state-machine-replication, read-quorum, write-quorum]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Replication basics: expert
@@ -24,17 +24,17 @@ updated: 2026-12-15
 
 **Sloppy quorum.** When the "home" replicas are unavailable, neighbors accept the write with a later handoff (hinted handoff): availability grows, but the intersection guarantee is lost. ⚠️ From literature (DeCandia et al., 2007).
 
-**Leader selection.** A leader must be chosen so that there is exactly one with the newest epoch; in practice through consensus or a coordinator (ZooKeeper, etcd) ([module 08](../08-consensus-and-raft/expert.en.md)). Verified on the model: an epoch rejects the old leader's write.
+**Leader selection.** A leader must be chosen so that there is exactly one with the newest epoch; in practice through consensus or a coordinator (ZooKeeper, etcd) ([module 08](../08-consensus-and-raft/expert.en.md)). In the model, an epoch rejects the old leader's write.
 
 **The chain.** The advantage: write throughput is not limited by one leader's network card. Disadvantages: write latency grows with the chain length; one slow node slows everyone. Variants (CRAQ) allow reading from any node, marking "dirty" versions. ⚠️ From literature.
 
 **Acknowledging a write.** What "acknowledged" means is defined by the scheme: for primary-backup it is application by backups (sync) or only locally (async); for a quorum — `W` replicas; for a chain — the tail. An acknowledged write must not be lost under permitted failures.
 
-**Cluster size.** `N = 2f + 1` replicas survive `f` failures with a majority quorum (verified for N = 5, f = 2: 1000 reads of 1000 with two unavailable replicas).
+**Cluster size.** `N = 2f + 1` replicas survive `f` failures with a majority quorum (with N = 5, f = 2 a read sees the last write with any two replicas unavailable).
 
 **Reading your own write.** A client that wrote to the leader and read from a lagging replica will not see its own write (read-your-writes); solutions are to read from the leader after a write or pass a version stamp ([module 06](../06-consistency-models/overview.en.md)). ⚠️ From literature.
 
-> ⚠️ Verify: linearizability and quorums, sloppy quorum, CRAQ, leader selection and read-your-writes are described from literature; the shares of stale reads under different W/R, the brute-force intersection check, reads under failures, the chain and fencing tokens were verified on models by running.
+> ⚠️ Verify: linearizability and quorums, sloppy quorum, CRAQ, leader selection and read-your-writes are described from literature; the shares of stale reads are computed by formula, the chain and fencing tokens are worked through on models.
 
 ## Reference
 
@@ -48,7 +48,7 @@ updated: 2026-12-15
 | 5 | 2 | 2 | no | 3 | 3 |
 | 5 | 3 | 2 | no | 2 | 3 |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | stale reads `N=3, W=R=1` | 67% |
 | stale reads `N=3, W=R=2` | 0 |
@@ -60,7 +60,7 @@ updated: 2026-12-15
 
 ### Gotcha 1. `W + R = N` is not enough
 
-There is no intersection: 33% stale reads (verified).
+There is no intersection: 33% stale reads.
 
 ### Gotcha 2. A quorum is not linearizability
 
@@ -68,11 +68,11 @@ There is no intersection: 33% stale reads (verified).
 
 ### Gotcha 3. Without fencing an old leader corrupts data
 
-A write of epoch 1 was accepted after epoch 2 (verified).
+A write of epoch 1 was accepted after epoch 2.
 
 ### Gotcha 4. A write is rejected when there are too few live
 
-With `W = 3` and 2 live a write is not accepted (verified).
+With `W = 3` and 2 live a write is not accepted.
 
 ### Gotcha 5. Asynchronous replication loses data
 
@@ -109,7 +109,7 @@ Synchronous acknowledges after backups applied (no loss, slower); asynchronous a
 
 </details>
 
-**3. (Trick) (Trick) Does `W + R = N` guarantee a fresh read?**
+**3. (Trick) Does `W + R = N` guarantee a fresh read?**
 
 <details><summary>Answer</summary>
 
@@ -133,7 +133,7 @@ Two subsets of sizes W and R of N elements with W + R > N share an element (the 
 
 </details>
 
-**6. (Trick) (Trick) What happens on a write with W = 3 if 2 replicas are live?**
+**6. (Trick) What happens on a write with W = 3 if 2 replicas are live?**
 
 <details><summary>Answer</summary>
 
@@ -157,7 +157,7 @@ Two nodes simultaneously consider themselves leaders and accept writes.
 
 </details>
 
-**9. (Trick) (Trick) Why is a failure detector not enough to protect against two leaders?**
+**9. (Trick) Why is a failure detector not enough to protect against two leaders?**
 
 <details><summary>Answer</summary>
 
@@ -169,7 +169,7 @@ It gives suspicions and errs; an "awakened" old leader does not know about the c
 
 <details><summary>Answer</summary>
 
-A monotonic epoch number; storage rejects writes with a smaller number (verified).
+A monotonic epoch number; storage rejects writes with a smaller number.
 
 </details>
 
@@ -208,4 +208,3 @@ chain: head → tail, reads from the tail; split brain is cured by an epoch/fenc
 - Schneider. Implementing Fault-Tolerant Services Using the State Machine Approach, ACM Computing Surveys 1990
 - DeCandia et al. Dynamo: Amazon's Highly Available Key-value Store, SOSP 2007
 - Martin Kleppmann. Designing Data-Intensive Applications, chapters 5 and 8 (O'Reilly)
-- Python: itertools.combinations

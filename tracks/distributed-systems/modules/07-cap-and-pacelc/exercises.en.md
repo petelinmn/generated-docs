@@ -8,18 +8,18 @@ slug: 07-cap-and-pacelc
 part: 2
 tags: [cap-theorem, pacelc, partition-tolerance, availability, linearizability, latency-consistency-tradeoff, network-partition]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: cAP and PACELC
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. Your own partition
 
-Change `Cluster`: split the network into `{A,B}`, `{C}`, `{D,E}`. Which side accepts a write in CP?
+In the model from the basics the network splits into `{A,B}`, `{C}`, `{D,E}`. Which side accepts a write in CP?
 
 <details><summary>Hint</summary>
 
@@ -35,7 +35,7 @@ None: no side has 3 nodes — the whole system is unavailable for writes but con
 
 ## 2. Versions instead of LWW
 
-Change `heal()` in AP: keep both versions (siblings) instead of choosing a winner.
+Redesign the merge in AP mode: keep both versions (siblings) instead of choosing a winner.
 
 <details><summary>Hint</summary>
 
@@ -51,7 +51,7 @@ The result is `[x1, y1]`: nothing is lost but the client must resolve the confli
 
 ## 3. Reading on a partition
 
-Add a read operation to CP: what does a minority node return?
+A read operation is added to CP mode: what does a minority node return?
 
 <details><summary>Hint</summary>
 

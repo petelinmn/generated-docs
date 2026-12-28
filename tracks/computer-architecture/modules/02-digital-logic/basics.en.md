@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, logic-gates, adder, flip-flop, finite-state-machine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Digital logic: basics
@@ -41,10 +41,6 @@ flowchart LR
   FA --> CO["carry out → next adder"]
 ```
 
-## Preparation
-
-Ordinary Python 3.12 or newer is needed; the example runs with `python app.py`.
-
 ## Why it matters
 
 This is the lowest abstraction level a programmer can still comfortably follow: transistors form gates, gates form everything else.
@@ -53,52 +49,35 @@ This is the lowest abstraction level a programmer can still comfortably follow: 
 
 All basic operations can be expressed through NAND (not-AND).
 
-```python
-def NAND(a, b): return 1 - (a & b)
-def NOT(a):     return NAND(a, a)
-def AND(a, b):  return NOT(NAND(a, b))
-def OR(a, b):   return NAND(NOT(a), NOT(b))
-def XOR(a, b):  return AND(OR(a, b), NAND(a, b))
+| Gate | Built from NAND |
+|---|---|
+| NOT a | NAND(a, a) |
+| a AND b | NOT NAND(a, b) |
+| a OR b | NAND(NOT a, NOT b) |
+| a XOR b | AND(OR(a, b), NAND(a, b)) |
 
-print("a b AND OR XOR")
-for a in (0, 1):
-    for b in (0, 1):
-        print(a, b, AND(a, b), " ", OR(a, b), "", XOR(a, b))
-```
-
-```text
-a b AND OR XOR
-0 0 0   0  0
-0 1 0   1  1
-1 0 0   1  1
-1 1 1   1  0
-```
+| a | b | AND | OR | XOR |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 | 0 |
 
 ## The adder
 
 A full adder sums two bits and a carry. A chain of eight adds bytes; the carry out of the top bit is the carry flag.
 
-```python
-def full_adder(a, b, carry):
-    s = a ^ b ^ carry
-    carry_out = (a & b) | (carry & (a ^ b))
-    return s, carry_out
+One bit position: `sum = a XOR b XOR carry`, `new carry = (a AND b) OR (carry AND (a XOR b))`.
 
-def ripple_add(x, y, width=8):
-    carry, result = 0, 0
-    for i in range(width):                     # carry ripples from bit to bit
-        s, carry = full_adder(x >> i & 1, y >> i & 1, carry)
-        result |= s << i
-    return result, carry
-
-print(ripple_add(100, 55))
-print(ripple_add(200, 100))
+```mermaid
+flowchart LR
+    A0["bit 0"] -->|carry| A1["bit 1"] -->|carry| A2["bit 2"] -->|"…"| A7["bit 7"] -->|carry| CF["carry flag"]
 ```
 
-```text
-(155, 0)
-(44, 1)
-```
+| Adding eight-bit numbers | Result (8 bits) | Carry flag |
+|---|---|---|
+| 100 + 55 | 155 | 0 |
+| 200 + 100 | 44 | 1 |
 
 ## Beginner mistakes
 
@@ -108,69 +87,39 @@ print(ripple_add(200, 100))
 
 ## A scenario: an arithmetic-logic unit and a memory bit built from NAND gates
 
-All operations are built from the single function `NAND` and a counter shows how many gates were needed. A four-bit unit adds and subtracts (subtraction is adding the two's complement) and two cross-coupled gates form a latch that remembers a bit.
+All operations are built from the single function `NAND`. A four-bit unit adds and subtracts (subtraction is adding the two's complement) and two cross-coupled gates form a latch that remembers a bit.
 
-`app.py`:
+A four-bit ALU adds and subtracts with the same circuit: `x − y = x + NOT(y) + 1`. For subtraction the bits of `y` are inverted by an XOR gate and 1 is fed into the carry input of the lowest bit.
 
-```python
-nand_calls = 0
-
-def NAND(a, b):
-    global nand_calls
-    nand_calls += 1
-    return 1 - (a & b)
-
-def NOT(a): return NAND(a, a)
-def AND(a, b): return NOT(NAND(a, b))
-def OR(a, b): return NAND(NOT(a), NOT(b))
-def XOR(a, b): return AND(OR(a, b), NAND(a, b))
-
-def full_adder(a, b, carry):
-    partial = XOR(a, b)
-    return XOR(partial, carry), OR(AND(a, b), AND(carry, partial))
-
-def alu(x, y, subtract, width=4):
-    """Adds, or subtracts through two's complement: x - y = x + NOT(y) + 1."""
-    carry, result = subtract, 0
-    for i in range(width):
-        y_bit = XOR(y >> i & 1, subtract)            # invert y when subtracting
-        s, carry = full_adder(x >> i & 1, y_bit, carry)
-        result |= s << i
-    return result, carry
-
-for x, y, sub in ((5, 3, 0), (5, 3, 1), (3, 5, 1)):
-    nand_calls = 0
-    result, carry = alu(x, y, sub)
-    print(f"{x} {'-' if sub else '+'} {y} = {result:2} (binary {result:04b}), carry out {carry}, NAND gates used: {nand_calls}")
-
-# memory from gates: an SR latch built of two cross-coupled NAND gates holds one bit
-def latch(set_n, reset_n, q=0, q_n=1):
-    for _ in range(4):                               # let the feedback settle
-        q, q_n = NAND(set_n, q_n), NAND(reset_n, q)
-    return q, q_n
-
-state = latch(0, 1)                                  # set (active low)
-print("after set:", state)
-state = latch(1, 1, *state)                          # both inactive: the bit is remembered
-print("hold:     ", state)
-state = latch(1, 0, *state)                          # reset
-print("after reset:", state)
+```mermaid
+flowchart LR
+    Y["y"] --> X["XOR with the subtract signal"]
+    S["subtract signal"] --> X
+    S -->|carry in| ADD["chain of full adders"]
+    X --> ADD
+    Xin["x"] --> ADD
+    ADD --> R["result and carry flag"]
 ```
 
-```text
-5 + 3 =  8 (binary 1000), carry out 0, NAND gates used: 100
-5 - 3 =  2 (binary 0010), carry out 1, NAND gates used: 100
-3 - 5 = 14 (binary 1110), carry out 0, NAND gates used: 100
-after set: (1, 0)
-hold:      (1, 0)
-after reset: (0, 1)
-```
+| Operation | Result (4 bits) | Carry | NAND gates |
+|---|---|---|---|
+| 5 + 3 | 8 (`1000`) | 0 | 100 |
+| 5 − 3 | 2 (`0010`) | 1 | 100 |
+| 3 − 5 | 14 (`1110`) | 0 | 100 |
+
+Memory is made of the same gates: an **SR latch** is two NANDs, each taking the output of the other as input. The inputs are active at zero.
+
+| Step | `set_n` | `reset_n` | (Q, not Q) |
+|---|---|---|---|
+| set | 0 | 1 | (1, 0) |
+| hold | 1 | 1 | (1, 0): the bit is remembered |
+| reset | 1 | 0 | (0, 1) |
 
 ### Walkthrough
 
 - `5 + 3 = 8`, `5 − 3 = 2`: subtraction is done by the same adder, only the second operand is inverted and the carry in is 1: the rule “two's complement = inversion + 1” from [module 01](../01-data-representation/basics.en.md). A separate subtraction circuit is not needed.
 - `3 − 5` gives `14` (`1110`) with a zero carry: in 4 bits this is −2 in two's complement. The carry out of the top bit in a subtraction is 1 if there was no borrow (`5 − 3`) and 0 if there was (`3 − 5`).
-- Each operation used 100 `NAND` gates: 25 per bit (the operand inverter and a full adder). The counter shows the scale: adding four bits is a hundred elements.
+- Each operation used 100 `NAND` gates: 25 per bit (the operand inverter and a full adder). This gives an idea of the scale: adding four bits is a hundred elements.
 - A latch of two gates remembers a bit: after set the output is `1`, with inputs released (`hold`) it stays and after reset it becomes `0`. This is how memory (flip-flops) is made from gates and registers from them.
 
 ## When to use what
@@ -187,7 +136,7 @@ Comparison with analogues: A ripple carry in a chain of adders is simple but slo
 
 ## Try it yourself
 
-1. How many `NAND` gates do `NOT` and `AND` need in the scenario model?
+1. How many `NAND` gates do `NOT` and `AND` need?
 2. How is subtraction done by the same adder?
 3. How does a latch differ from a combinational circuit?
 

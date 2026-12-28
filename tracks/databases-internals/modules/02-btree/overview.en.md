@@ -8,9 +8,9 @@ slug: 02-btree
 part: 1
 levels: [1, 2, 3, 4]
 tags: [btree, b-plus-tree, index, page-split, leaf-density, deduplication, amcheck, fan-out, uuid-keys]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # B-trees
@@ -33,14 +33,12 @@ A B-tree is a wide, shallow tree where a node equals a page: hundreds of keys pe
 
 ## Minimal example
 
-```python
-import math
-print(math.ceil(math.log(1_000_000_000, 400)))   # levels for a billion keys at fan-out 400
-```
+Levels for a billion keys at fan-out 400:
 
 ```text
-4
+ceil(log_400(1,000,000,000)) = 4
 ```
+
 
 ## When to use and when not to
 

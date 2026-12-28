@@ -9,7 +9,7 @@ part: 3
 tags: [polynomial-time, exponential-time, complexity-class-p, complexity-class-np, certificate, verifier]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Complexity classes: basics
@@ -51,25 +51,15 @@ From the [computability module](../08-turing-machines/overview.en.md) we know th
 
 The running time of an algorithm is measured by the number of steps as a function of the input size `n`. **Polynomial** time is `O(n)`, `O(n²)`, `O(n³)`: as the input grows, the time grows moderately. **Exponential** time is `O(2ⁿ)`, `O(n!)`: each extra element doubles (or multiplies) the work.
 
-```python
-import math
+| `n` | `n²` | `2ⁿ` | Time of `2ⁿ` at a billion operations per second |
+|---|---|---|---|
+| 10 | 100 | 1024 | about 1 µs |
+| 20 | 400 | about 10⁶ | about 1 ms |
+| 30 | 900 | about 10⁹ | about 1 s |
+| 50 | 2500 | about 1.1·10¹⁵ | about 13 days |
+| 60 | 3600 | about 1.15·10¹⁸ | about 36.6 years |
 
-for n in (10, 20, 30, 50, 60):
-    secs = 2**n / 1e9          # at 10^9 operations per second
-    print(n, n**2, 2**n, f"{secs:.3g}s", f"{secs / 3600 / 24 / 365:.3g}y" if secs > 3.15e7 else "")
-print(math.factorial(20), math.factorial(19))
-```
-
-```text
-10 100 1024 1.02e-06s 
-20 400 1048576 0.00105s 
-30 900 1073741824 1.07s 
-50 2500 1125899906842624 1.13e+06s 
-60 3600 1152921504606846976 1.15e+09s 36.6y
-2432902008176640000 121645100408832000
-```
-
-The columns are `n`, `n²`, `2ⁿ` and the time at a billion operations per second; the last line is `20!` and `19!`: enumerating permutations grows even faster. A quadratic algorithm on `n = 60` is 3600 operations, an exponential one — 36 years. Buying a computer 1000 times faster adds only about 10 to the maximum `n` for an exponential algorithm (`2¹⁰ ≈ 1000`).
+Enumerating permutations grows even faster: `19!` is about 1.2·10¹⁷, `20!` about 2.4·10¹⁸. A quadratic algorithm on `n = 60` is 3600 operations, an exponential one — 36 years. Buying a computer 1000 times faster adds only about 10 to the maximum `n` for an exponential algorithm (`2¹⁰ ≈ 1000`).
 
 ## The class P
 

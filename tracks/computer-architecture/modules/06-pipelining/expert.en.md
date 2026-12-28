@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, pipeline, branch-prediction, out-of-order, speculation]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Pipelining and branch prediction: expert
@@ -24,25 +24,13 @@ updated: 2026-12-08
 
 **Out-of-order execution:** instructions start when their operands are ready and retire strictly in program order through the reorder buffer.
 
-```python
-def schedule(program, width=2):
-    done, cycle, pending, order = set(), 0, list(program), []
-    while pending:
-        ready = [i for i in pending if all(s in done for s in i[2])][:width]
-        for instr in ready:
-            pending.remove(instr)
-        order.append([i[0] for i in ready])
-        done.update(i[1] for i in ready)
-        cycle += 1
-    return order
-
-program = [("a", "r1", []), ("b", "r2", ["r1"]), ("c", "r3", []), ("d", "r4", ["r3"])]
-print(schedule(program))
+```mermaid
+flowchart LR
+    a["a: writes r1"] --> b["b: reads r1"]
+    c["c: writes r3"] --> d["d: reads r3"]
 ```
 
-```text
-[['a', 'c'], ['b', 'd']]
-```
+A processor issuing up to two instructions per cycle runs `a` and `c` in the first cycle and `b` and `d` in the second, although the program lists them as `a`, `b`, `c`, `d`.
 
 **Speculation.** Instructions after a predicted branch execute early; on a miss their results are discarded, but traces remain in the cache — hence Spectre-class attacks.
 
@@ -66,16 +54,12 @@ print(schedule(program))
 
 ### A dependency chain
 
-```python
-def cycles(n, chains, latency=4):
-    return (n // chains) * latency           # one result per latency in each independent chain
+1000 additions with a latency of 4 cycles:
 
-print(cycles(1000, 1), cycles(1000, 4))
-```
-
-```text
-4000 1000
-```
+| Independent chains | Additions per chain | Cycles |
+|---|---|---|
+| 1 | 1000 | about 4000 |
+| 4 | 250 | about 1000 |
 
 Summing into one accumulator waits for the previous add; several accumulators use parallel units.
 

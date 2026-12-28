@@ -7,9 +7,9 @@ doc: advanced
 slug: 09-joins-and-optimizer
 part: 2
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Соединения и оптимизатор: продвинутая теория
@@ -56,98 +56,51 @@ EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF) SELECT * FROM customers WHERE city = 
 
 ## Число возможных порядков соединений
 
-Для запроса из `n` таблиц порядок соединений даёт огромное число планов. Пусть цепочка `A–B–C–D–E` с заданными размерами и избирательностями соединений. Оценим размер результата любого подмножества таблиц и стоимость плана как сумму размеров промежуточных результатов (метрика `C_out`):
+Для запроса из `n` таблиц порядок соединений даёт огромное число планов. Пусть есть цепочка `A–B–C–D–E`:
 
-```python
-import itertools
+| Таблица | Строк | Соединение | Избирательность |
+|---|---|---|---|
+| A | 1 000 | A–B | 1/100 000 |
+| B | 100 000 | B–C | 1/50 |
+| C | 50 | C–D | 1/50 |
+| D | 20 000 | D–E | 1/10 |
+| E | 10 | — | — |
 
-# cardinalities and join selectivities of a chain query A - B - C - D - E
-card = {"A": 1000, "B": 100000, "C": 50, "D": 20000, "E": 10}
-sel = {("A", "B"): 1 / 100000, ("B", "C"): 1 / 50, ("C", "D"): 1 / 50, ("D", "E"): 1 / 10}
+Размер результата для набора таблиц — произведение их кардинальностей на избирательности соединений внутри набора. Стоимость плана — сумма размеров всех промежуточных результатов (метрика `C_out`). Два левоглубоких порядка:
 
-def size(rels):
-    """Estimated rows after joining the set: product of cardinalities times the selectivities inside the set."""
-    n = 1.0
-    for r in rels:
-        n *= card[r]
-    for (a, b), s in sel.items():
-        if a in rels and b in rels:
-            n *= s
-    return n
+| Порядок | Размеры промежуточных результатов по шагам | `C_out` |
+|---|---|---|
+| A, B, C, D, E | 1 000 → 1 000 → 400 000 → 400 000 | 802 000 |
+| C, B, D, E, A | 100 000 → 40 000 000 → 40 000 000 → 400 000 | 80 500 000 |
 
-def cost(order):
-    """C_out: the sum of the sizes of all intermediate results of a left-deep plan."""
-    return sum(size(frozenset(order[:i])) for i in range(2, len(order) + 1))
+Всего перестановок пяти таблиц 120, из них без перекрёстных произведений (следующая таблица связана предикатом хотя бы с одной присоединённой) — 16. Лучший из них `ABCDE`, худший `CBDEA`: разница в 100 раз. Порядок решает.
 
-def connected(order):
-    return all(any(tuple(sorted((order[i], p))) in sel or (p, order[i]) in sel for p in order[:i]) for i in range(1, len(order)))
+Для больших `n` перебирать всё нельзя: используется динамическое программирование по подмножествам (метод System R, Selinger, 1979). Для каждого набора таблиц запоминается лучший способ его соединить, большие наборы строятся из меньших.
+
+```mermaid
+flowchart TD
+    R["результат: 400 000 строк"] --> DE["D x E: 20 000"]
+    R --> ABC["C x (A x B): 1 000"]
+    DE --> D["D"]
+    DE --> E["E"]
+    ABC --> C["C"]
+    ABC --> AB["A x B: 1 000"]
+    AB --> A["A"]
+    AB --> B["B"]
 ```
 
-Переберём все порядки без перекрёстных произведений (когда следующая таблица не связана предикатом ни с одной из уже присоединённых):
+Это **«кустистое»** (bushy) дерево, где соединяются два промежуточных результата: `C_out` = 20 000 + 1 000 + 1 000 + 400 000 = 422 000. Оно почти вдвое дешевле лучшего левоглубокого порядка (802 000), который присоединяет по одной таблице. Однако число планов растёт стремительно:
 
-```python
-# (card, sel, size, cost, connected from above)
-orders = [o for o in itertools.permutations(card) if connected(o)]
-costs = sorted((cost(o), "".join(o)) for o in orders)
-print("orders without cross products:", len(orders), "of", len(list(itertools.permutations(card))))
-print("best :", costs[0][1], f"{costs[0][0]:,.0f}")
-print("worst:", costs[-1][1], f"{costs[-1][0]:,.0f}")
-print("ratio worst/best: %.0f" % (costs[-1][0] / costs[0][0]))
-```
+| `n` | Левоглубоких порядков (`n!`) | Всех бинарных деревьев (`(2n−2)!/(n−1)!`) |
+|---|---|---|
+| 4 | 24 | 120 |
+| 6 | 720 | 30 240 |
+| 8 | 40 320 | 17 297 280 |
+| 10 | 3 628 800 | 17 643 225 600 |
+| 12 | 479 001 600 | 28 158 588 057 600 |
 
-```text
-orders without cross products: 16 of 120
-best : ABCDE 802,000
-worst: CBDEA 80,500,000
-ratio worst/best: 100
-```
+При 12 таблицах левоглубоких порядков 479 млн, а всех бинарных деревьев — 28 триллионов. Поэтому оптимизатор использует динамическое программирование только до порога, а для больших запросов — приближённый **генетический алгоритм** (GEQO).
 
-Из 120 перестановок осталось 16 связных; лучший порядок `ABCDE` в 100 раз дешевле худшего `CBDEA`. Порядок решает. Для больших `n` перебирать нельзя: используется динамическое программирование по подмножествам (метод System R, Selinger, 1979). Для каждого подмножества таблиц запоминают лучший способ его соединить и строят большие подмножества из малых:
-
-```python
-def best_plan(rels):
-    """Selinger-style dynamic programming over subsets (bushy trees allowed): best[S] = cheapest way to join S."""
-    best = {frozenset([r]): (0.0, r) for r in rels}
-    for k in range(2, len(rels) + 1):
-        for subset in map(frozenset, itertools.combinations(rels, k)):
-            for i in range(1, k // 2 + 1):
-                for left in map(frozenset, itertools.combinations(sorted(subset), i)):
-                    right = subset - left
-                    if left not in best or right not in best:
-                        continue
-                    if not any((a in left and b in right) or (a in right and b in left) for a, b in sel):
-                        continue                           # no join predicate: skip a cross product
-                    c = best[left][0] + best[right][0] + size(subset)
-                    if subset not in best or c < best[subset][0]:
-                        best[subset] = (c, f"({best[left][1]} x {best[right][1]})")
-    return best[frozenset(rels)]
-```
-
-```python
-# (card, sel, size from above, plus best_plan)
-import math
-c, plan = best_plan(list(card))
-print(f"DP plan: {plan}   cost {c:,.0f}")
-for n in range(4, 13):
-    left_deep = math.factorial(n)
-    bushy = math.factorial(2 * (n - 1)) // math.factorial(n - 1)
-    print(f"n={n:>2}: left-deep orders {left_deep:>12,}   all binary trees {bushy:>20,}")
-```
-
-```text
-DP plan: ((D x E) x (C x (A x B)))   cost 422,000
-n= 4: left-deep orders           24   all binary trees                  120
-n= 5: left-deep orders          120   all binary trees                1,680
-n= 6: left-deep orders          720   all binary trees               30,240
-n= 7: left-deep orders        5,040   all binary trees              665,280
-n= 8: left-deep orders       40,320   all binary trees           17,297,280
-n= 9: left-deep orders      362,880   all binary trees          518,918,400
-n=10: left-deep orders    3,628,800   all binary trees       17,643,225,600
-n=11: left-deep orders   39,916,800   all binary trees      670,442,572,800
-n=12: left-deep orders  479,001,600   all binary trees   28,158,588,057,600
-```
-
-Динамическое программирование нашло план `((D x E) x (C x (A x B)))` стоимостью 422 000 — это **«кустистое»** (bushy) дерево, где соединяются два промежуточных результата. Оно вдвое лучше лучшего левоглубокого порядка (802 000), который строит цепочку, присоединяя по одной таблице. Однако число планов растёт стремительно: при 12 таблицах левоглубоких порядков 479 млн, а всех бинарных деревьев — 28 триллионов. Поэтому оптимизатор использует динамическое программирование только до порога, а для больших запросов — приближённый **генетический алгоритм** (GEQO).
 
 ## Порядок соединений в PostgreSQL
 

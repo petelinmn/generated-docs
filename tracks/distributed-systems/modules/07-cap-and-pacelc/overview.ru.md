@@ -8,9 +8,9 @@ slug: 07-cap-and-pacelc
 part: 2
 levels: [1, 2, 3, 4]
 tags: [cap-theorem, pacelc, partition-tolerance, availability, linearizability, latency-consistency-tradeoff, network-partition]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # CAP и PACELC
@@ -33,16 +33,14 @@ updated: 2026-12-15
 
 ## Минимальный пример
 
-```python
-c = Cluster("CP")
-print(c.write(list("ABC"), "x1"))
-print(c.write(list("DE"), "y1"))
+Сеть разделилась на `{A,B,C}` и `{D,E}`, хранилище требует большинства (режим CP):
+
+```mermaid
+flowchart LR
+    K1[запись x1] --> M["A, B, C: принята"]
+    K2[запись y1] --> N["D, E: отклонена, 2 из 5"]
 ```
 
-```text
-accepted by ABC
-REJECTED (only 2 of 5 reachable)
-```
 
 ## Когда применять, а когда нет
 
@@ -54,7 +52,7 @@ REJECTED (only 2 of 5 reachable)
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | формулировка CAP, симуляция CP и AP, PACELC и задержка |
+| [1. Базовая](basics.ru.md) | формулировка CAP, модели CP и AP, PACELC и задержка |
 | [2. Продвинутая](advanced.ru.md) | заблуждения, потери в AP, четыре комбинации PACELC, цена согласованности |
 | [3. Экспертная](expert.ru.md) | доказательство CAP, частичные разрывы, различие асимметричных разрывов, harvest и yield, код-ревью, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

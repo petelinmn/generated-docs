@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, computer-architecture, logic-gates, adder, flip-flop, finite-state-machine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Digital logic
@@ -32,26 +32,19 @@ A processor is built from simple elements — gates implementing logic functions
 
 ## Minimal example
 
-```python
-def NAND(a, b): return 1 - (a & b)
-def NOT(a):     return NAND(a, a)
-def AND(a, b):  return NOT(NAND(a, b))
-def OR(a, b):   return NAND(NOT(a), NOT(b))
-def XOR(a, b):  return AND(OR(a, b), NAND(a, b))
+| Gate | Built from NAND |
+|---|---|
+| NOT a | NAND(a, a) |
+| a AND b | NOT NAND(a, b) |
+| a OR b | NAND(NOT a, NOT b) |
+| a XOR b | AND(OR(a, b), NAND(a, b)) |
 
-print("a b AND OR XOR")
-for a in (0, 1):
-    for b in (0, 1):
-        print(a, b, AND(a, b), " ", OR(a, b), "", XOR(a, b))
-```
-
-```text
-a b AND OR XOR
-0 0 0   0  0
-0 1 0   1  1
-1 0 0   1  1
-1 1 1   1  0
-```
+| a | b | AND | OR | XOR |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 | 0 |
 
 ## When to use and when not
 

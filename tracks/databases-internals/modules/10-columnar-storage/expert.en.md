@@ -7,9 +7,9 @@ doc: expert
 slug: 10-columnar-storage
 part: 2
 tags: [columnar-storage, row-store, column-store, compression, run-length-encoding, dictionary-encoding, late-materialization, olap, oltp, delta-encoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Columnar storage: expert
@@ -24,7 +24,7 @@ updated: 2026-12-15
 
 **A sparse index and the sort key.** Column tables are ordered by a sort key, and the index stores one entry per group of rows (in ClickHouse a granule, 8192 rows by default), not per row. For point lookups it is coarser than a B-tree but takes negligible memory and suits ranges well.
 
-**Encodings.** Besides the verified RLE, dictionary and delta, bit-packing with SIMD, delta-of-delta and XOR for floating-point values (time series) are used, and on top a general block compression algorithm (LZ4, ZSTD). Encoding versus general compression: an encoding uses the structure of values, general compression catches the rest; together they give the best result.
+**Encodings.** Besides RLE, dictionary and delta, bit-packing with SIMD, delta-of-delta and XOR for floating-point values (time series) are used, and on top a general block compression algorithm (LZ4, ZSTD). Encoding versus general compression: an encoding uses the structure of values, general compression catches the rest; together they give the best result.
 
 **Working with compressed data.** A filter by a dictionary value compares codes without decoding; aggregates over an RLE run are computed from the repeat count (the sum of a run = value × length). The later data is decompressed, the less work there is.
 
@@ -34,23 +34,23 @@ updated: 2026-12-15
 
 **HTAP.** Systems that combine transactions and analytics keep row and column representations of the same data and synchronize them; the price is complexity and the freshness lag of columns.
 
-> ⚠️ Verify: zone maps, ClickHouse granules, Parquet/ORC encodings and formats, handling deletes and HTAP are described from documentation and literature (Parquet, ClickHouse, Stonebraker et al.); the layout models, RLE, dictionary, delta, late materialization and PostgreSQL pages were verified by running.
+> ⚠️ Verify: zone maps, ClickHouse granules, Parquet/ORC encodings and formats, handling deletes and HTAP are described from documentation and literature (Parquet, ClickHouse, Stonebraker et al.); the PostgreSQL pages were verified by running; encoding sizes and counts of values read come from arithmetic.
 
 ## Reference
 
 | Encoding | Best for | Bad for |
 |---|---|---|
-| RLE | sorted low-cardinality columns (verified: 4 runs for 100,000 values) | unsorted ones (verified: 87,506 runs, more than raw data) |
+| RLE | sorted low-cardinality columns (4 runs for 100,000 values) | unsorted ones (87,506 runs, more than raw data) |
 | Dictionary | few distinct values (3 bits per value at 8 values) | almost all values unique |
 | Delta | monotonic series: time, identifiers (3 bits instead of 64) | random values |
 | Bit-packing | small integers | large values |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | pages of `wide` / `narrow` (300,000 rows) | 3410 / 1328 |
 | pages at `Index Only Scan` on `c3` | 253 |
 | row size of `wide` | 88 bytes (24 header + 64 data) |
-| model: 8 columns, `sum(c3)` | 8 MB versus 64 MB |
+| arithmetic: 8 columns, `sum(c3)` | 8 MB versus 64 MB |
 | late versus early materialization | 249,838 versus 600,000 values |
 
 | System | Layout | Notes |
@@ -64,15 +64,15 @@ updated: 2026-12-15
 
 ### Gotcha 1. RLE on an unsorted column
 
-Gave 87,506 runs and 1,050,072 bytes against 800,000 raw: the runs are short and the encoding lost (verified).
+Gave 87,506 runs and 1,050,072 bytes against 800,000 raw: the runs are short and the encoding lost.
 
 ### Gotcha 2. `SELECT *` in a column database
 
-Reads all columns and cancels the advantage; the model showed 8 MB versus 64 MB only when one column is chosen.
+Reads all columns and cancels the advantage; there is 8 MB versus 64 MB only when one column is chosen.
 
 ### Gotcha 3. A narrow row still has a 24-byte header
 
-A row of 56 bytes of values took 88 bytes: the header and alignment (verified).
+A row of 56 bytes of values took 88 bytes: the header and alignment.
 
 ### Gotcha 4. A covering index is not free
 
@@ -84,7 +84,7 @@ A whole row is assembled from N arrays (model: 8 places against one tuple).
 
 ### Gotcha 6. Time depends on the machine
 
-The 4× gain on the Python model does not transfer to a database: the volume of data read matters more (8 MB versus 64 MB).
+The arithmetic "8 MB against 64 MB" is about the volume of data read, not about time: the speed-up in a database depends on compression, the cache and the number of columns in the query.
 
 ## Code review checklist
 
@@ -113,11 +113,11 @@ A page is read whole: 3410 pages of the wide one against 1328 of the narrow.
 
 </details>
 
-**3. (Trick) (Trick) How many bytes does a row of an `int` and seven `bigint`s take?**
+**3. (Trick) How many bytes does a row of an `int` and seven `bigint`s take?**
 
 <details><summary>Answer</summary>
 
-88: a 24-byte header + 4 `int` + 4 alignment + 56 values (verified), not 60.
+88: a 24-byte header + 4 `int` + 4 alignment + 56 values, not 60.
 
 </details>
 
@@ -129,7 +129,7 @@ Replacing a run of equal values with a pair "value, length".
 
 </details>
 
-**5. (Trick) (Trick) Does RLE always compress?**
+**5. (Trick) Does RLE always compress?**
 
 <details><summary>Answer</summary>
 

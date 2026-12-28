@@ -8,7 +8,7 @@ slug: 01-fundamentals
 part: 1
 tags: [distributed-systems, failure-models, partial-failure, idempotency, tail-latency, availability, timeout, fallacies-of-distributed-computing]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Квиз: основы распределённых систем
@@ -40,7 +40,7 @@ updated: 2026-12-15
 
 <details><summary>Ответ</summary>
 
-**D.** 1000 списаний вместо 1107. См. [basics](basics.ru.md).
+**D.** 1000 списаний вместо примерно 1111. См. [basics](basics.ru.md).
 → [Базовая](basics.ru.md)
 
 </details>
@@ -82,7 +82,7 @@ updated: 2026-12-15
 
 <details><summary>Ответ</summary>
 
-**C.** 150 мс → 1,3%, 800 мс → 0. См. [advanced](advanced.ru.md).
+**C.** Короткий таймаут (150 мс) — около 1% ложных подозрений, 800 мс — практически ни одного. См. [advanced](advanced.ru.md).
 → [Продвинутая](advanced.ru.md)
 
 </details>

@@ -8,9 +8,9 @@ slug: 04-wal-and-recovery
 part: 1
 levels: [1, 2, 3, 4]
 tags: [wal, write-ahead-log, crash-recovery, checkpoint, aries, fsync, full-page-writes, group-commit, lsn, steal-no-force]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # WAL и восстановление
@@ -33,16 +33,12 @@ updated: 2026-12-15
 
 ## Минимальный пример
 
-```python
-log = []
-log.append(("update", "A", 100))   # 1. the log record first
-log.append(("commit",))              # 2. the commit record; fsync here makes it durable
-print(len(log), "records before any data page is written")
-```
+| Шаг | Что стало долговечным |
+|---|---|
+| 1. запись об изменении `A = 100` попала в хвост журнала | ничего |
+| 2. запись `commit`, затем `fsync` журнала | транзакция |
+| 3. страница с `A` записана позже | страница (уже не обязательно для сохранности) |
 
-```text
-2 records before any data page is written
-```
 
 ## Когда применять, а когда нет
 
@@ -54,7 +50,7 @@ print(len(log), "records before any data page is written")
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | правило журнала, steal/no-force, redo и undo на модели, идемпотентность |
+| [1. Базовая](basics.ru.md) | правило журнала, steal/no-force, redo и undo по шагам, идемпотентность |
 | [2. Продвинутая](advanced.ru.md) | `fsync`, групповой коммит, записи WAL PostgreSQL, восстановление после аварии |
 | [3. Экспертная](expert.ru.md) | контрольные точки, полные образы страниц, асинхронный коммит, ARIES, PITR |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

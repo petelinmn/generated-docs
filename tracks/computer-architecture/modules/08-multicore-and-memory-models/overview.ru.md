@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, computer-architecture, multicore, cache-coherence, memory-model, atomics]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Многоядерность и модели памяти
@@ -32,30 +32,16 @@ updated: 2026-12-08
 
 ## Минимальный пример
 
-```python
-from itertools import combinations
+Поток A и поток B делают по два шага: читают счётчик (вначале 0), затем записывают прочитанное плюс один.
 
-def run(order):
-    shared, local = 0, {}
-    steps = {"A": 0, "B": 0}
-    for thread in order:
-        if steps[thread] == 0:
-            local[thread] = shared           # load
-        else:
-            shared = local[thread] + 1       # add and store
-        steps[thread] += 1
-    return shared
-
-results = {}
-for positions in combinations(range(4), 2):           # which of the 4 steps belong to A
-    order = "".join("A" if i in positions else "B" for i in range(4))
-    results[order] = run(order)
-print(results)
-```
-
-```text
-{'AABB': 2, 'ABAB': 1, 'ABBA': 1, 'BAAB': 1, 'BABA': 1, 'BBAA': 2}
-```
+| Порядок шагов | Итоговое значение |
+|---|---|
+| `AABB` | 2 |
+| `ABAB` | 1 |
+| `ABBA` | 1 |
+| `BAAB` | 1 |
+| `BABA` | 1 |
+| `BBAA` | 2 |
 
 ## Когда применять, а когда нет
 

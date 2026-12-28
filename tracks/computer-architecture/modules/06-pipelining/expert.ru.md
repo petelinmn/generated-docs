@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, pipeline, branch-prediction, out-of-order, speculation]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Конвейер и предсказание переходов: экспертная теория
@@ -24,25 +24,13 @@ updated: 2026-12-08
 
 **Внеочередное выполнение:** инструкции запускаются, когда готовы операнды, а фиксируются строго по порядку программы через буфер переупорядочивания.
 
-```python
-def schedule(program, width=2):
-    done, cycle, pending, order = set(), 0, list(program), []
-    while pending:
-        ready = [i for i in pending if all(s in done for s in i[2])][:width]
-        for instr in ready:
-            pending.remove(instr)
-        order.append([i[0] for i in ready])
-        done.update(i[1] for i in ready)
-        cycle += 1
-    return order
-
-program = [("a", "r1", []), ("b", "r2", ["r1"]), ("c", "r3", []), ("d", "r4", ["r3"])]
-print(schedule(program))
+```mermaid
+flowchart LR
+    a["a: пишет r1"] --> b["b: читает r1"]
+    c["c: пишет r3"] --> d["d: читает r3"]
 ```
 
-```text
-[['a', 'c'], ['b', 'd']]
-```
+Процессор, запускающий до двух инструкций за такт, выполняет `a` и `c` в первом такте, `b` и `d` — во втором, хотя в программе они стоят в порядке `a`, `b`, `c`, `d`.
 
 **Спекуляция.** Инструкции после предсказанного перехода выполняются заранее; при ошибке их результаты отбрасываются, но следы в кеше остаются — отсюда атаки класса Spectre.
 
@@ -66,16 +54,12 @@ print(schedule(program))
 
 ### Цепочка зависимостей
 
-```python
-def cycles(n, chains, latency=4):
-    return (n // chains) * latency           # one result per latency in each independent chain
+1000 сложений с задержкой 4 такта:
 
-print(cycles(1000, 1), cycles(1000, 4))
-```
-
-```text
-4000 1000
-```
+| Независимых цепочек | Сложений в цепочке | Тактов |
+|---|---|---|
+| 1 | 1000 | около 4000 |
+| 4 | 250 | около 1000 |
 
 Сумма в один аккумулятор ждёт предыдущего сложения; несколько аккумуляторов используют параллельные блоки.
 

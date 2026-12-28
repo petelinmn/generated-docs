@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, scheduling, round-robin, mlfq, priority-inversion]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Планирование процессора: продвинутая теория
@@ -98,21 +98,15 @@ print(fair({"a": 2, "b": 1, "c": 1}, 400))
 
 ## Лотерея
 
-```python
-import random
+У процесса `a` 75 билетов, у `b` 25. На каждом такте случайно выбирается билет, и процессор получает его владелец:
 
-rng = random.Random(0)
-tickets = {"a": 75, "b": 25}
-wins = {"a": 0, "b": 0}
-for _ in range(10_000):
-    winner = rng.choices(list(tickets), weights=tickets.values())[0]
-    wins[winner] += 1
-print(abs(wins["a"] / 10_000 - 0.75) < 0.02)
+```mermaid
+flowchart LR
+    R["случайный билет из 100"] -->|"1–75"| A["выполняется a"]
+    R -->|"76–100"| B["выполняется b"]
 ```
 
-```text
-True
-```
+На малом числе тактов доли отклоняются от заданных, а на больших сходятся к ним: при 10 000 розыгрышей доля `a` отличается от 75% меньше чем на 2 процентных пункта.
 
 ## Лучшие практики
 

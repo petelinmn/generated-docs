@@ -7,9 +7,9 @@ doc: advanced
 slug: 01-storage-and-pages
 part: 1
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Storage and pages: advanced
@@ -129,63 +129,26 @@ Repeating text of 40,000 characters compressed to 479 bytes and fit right into t
 
 ## Eviction in PostgreSQL: clock-sweep
 
-Pure LRU needs a list reshuffle on every access — expensive with thousands of concurrent queries. PostgreSQL uses an approximation — **clock-sweep**: each frame has an access counter (up to 5), a "hand" goes round, decrements the counters and evicts the first frame with zero. A model:
+Pure LRU needs a list reordering on every access, which is expensive with thousands of concurrent requests. PostgreSQL uses an approximation, **clock-sweep**: every frame has a usage counter (up to 5), a "hand" goes round, decrements the counters and evicts the first frame with zero.
 
-```python
-class ClockPool:
-    """Clock-sweep: a usage counter per frame; the hand decrements it until it finds 0."""
-    def __init__(self, frames, max_usage=5):
-        self.frames = frames
-        self.max_usage = max_usage
-        self.page = [None] * frames
-        self.usage = [0] * frames
-        self.where = {}
-        self.hand = 0
-        self.hits = self.misses = 0
-
-    def get(self, page_id):
-        i = self.where.get(page_id)
-        if i is not None:
-            self.usage[i] = min(self.usage[i] + 1, self.max_usage)
-            self.hits += 1
-            return
-        self.misses += 1
-        while self.page[self.hand] is not None and self.usage[self.hand] > 0:
-            self.usage[self.hand] -= 1                  # give the frame another chance
-            self.hand = (self.hand + 1) % self.frames
-        victim = self.hand
-        if self.page[victim] is not None:
-            del self.where[self.page[victim]]
-        self.page[victim], self.usage[victim], self.where[page_id] = page_id, 1, victim
-        self.hand = (self.hand + 1) % self.frames
-
-    def ratio(self):
-        return self.hits / (self.hits + self.misses)
+```mermaid
+flowchart TD
+    M["miss: a frame is needed"] --> H["the frame under the hand"]
+    H --> Z{"counter = 0?"}
+    Z -->|no| D["decrement the counter, move the hand"]
+    D --> H
+    Z -->|yes| V["evict, load the page with counter 1, move the hand"]
 ```
 
-On the same workload (a 300-page scan):
+On the same workload as in the basics (a pool of 200 frames, warm-up with hot pages, a scan of 300 pages, then 5000 hot reads):
 
-```python
-# (class ClockPool from above)
-import random
-random.seed(1)
-hot = list(range(100))
-pool = ClockPool(frames=200)
-for _ in range(20_000):
-    pool.get(random.choice(hot))
-for p in range(100_000, 100_300):
-    pool.get(p)
-pool.hits = pool.misses = 0
-for _ in range(5_000):
-    pool.get(random.choice(hot))
-print("disk reads for 5000 hot reads after a scan, clock-sweep:", pool.misses)
-```
+| Policy | Disk reads after the scan |
+|---|---|
+| LRU | 100 |
+| clock-sweep | 0 |
 
-```text
-disk reads for 5000 hot reads after a scan, clock-sweep: 0
-```
+The hot pages with a high counter survived the scan. The scan pages arrive with counter 1 and leave first. Clock-sweep has a limit: if a scan is longer than several turns of the hand, the hot pages are evicted too.
 
-Hot pages with a high counter survived the scan: no disk reads, whereas LRU with the same number of frames re-read all 100 pages. Scan pages arrive with counter 1 and leave first. Clock-sweep has a limit: if a scan is longer than several rounds of the hand, hot pages are evicted too.
 
 ## Scan protection: the ring buffer
 
@@ -248,23 +211,24 @@ In PostgreSQL checksums are enabled at cluster initialization (`initdb --data-ch
 
 ## Comparison: SQLite
 
-SQLite stores the whole database in one file, which also consists of pages, but their default size is 4 KB:
+SQLite keeps the whole database in one file, which also consists of pages, but their default size is 4 KB (SQLite 3.50.4):
 
-```python
-import sqlite3
-c = sqlite3.connect(":memory:")
-print("sqlite", sqlite3.sqlite_version, "page_size", c.execute("PRAGMA page_size").fetchone()[0])
-c.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, s TEXT)")
-c.executemany("INSERT INTO t (s) VALUES (?)", [("x" * 100,) for _ in range(1000)])
-print("pages", c.execute("PRAGMA page_count").fetchone()[0], "bytes", c.execute("PRAGMA page_count").fetchone()[0] * 4096)
+```sql
+CREATE TABLE t (id INTEGER PRIMARY KEY, s TEXT);
+INSERT INTO t (s)
+WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 1000)
+SELECT substr(replace(hex(zeroblob(100)), '00', 'x'), 1, 100) FROM n;   -- 1000 rows of 100 characters
+PRAGMA page_size;
+PRAGMA page_count;
 ```
 
 ```text
-sqlite 3.50.4 page_size 4096
-pages 30 bytes 122880
+4096
+30
 ```
 
-30 pages of 4096 bytes ≈ 120 KB for a thousand rows: the page is smaller, fewer rows fit, more pages. Page size is a trade-off: a large page is better for sequential reads and compression, a small one for point updates and less write volume.
+30 pages of 4096 bytes ≈ 120 KB for a thousand rows: a smaller page holds fewer rows and there are more pages. The page size is a trade-off: a large page is better for sequential reading and compression, a small one for point updates and less write volume.
+
 
 ## Related materials
 

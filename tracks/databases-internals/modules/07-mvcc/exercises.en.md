@@ -8,28 +8,28 @@ slug: 07-mvcc
 part: 2
 tags: [mvcc, row-versions, snapshot, vacuum, dead-tuples, hot-update, bloat, xid-wraparound, visibility]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: mVCC
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Analysis and database tasks; answers are under spoilers.
 
-## 1. Rollback in the model
+## 1. An aborted transaction
 
-In the `Store` model a transaction that wrote a value and aborted must not leave a visible version. Check this and show that `vacuum` removes it.
+A transaction wrote a value and aborted. Why will nobody see this version by the visibility rules, and when does cleanup remove it?
 
 <details><summary>Hint</summary>
 
-`abort` adds the `xid` to `aborted`; the creator's visibility is checked against the snapshot.
+The creator's visibility is checked against the set of committed transactions.
 
 </details>
 
 <details><summary>Solution</summary>
 
-The creator of an aborted transaction is in no snapshot, so the version is invisible; `vacuum` treats versions of aborted transactions as dead (`v[0] in self.aborted`) and removes them.
+An aborted transaction never gets into the set of committed ones, so it is in no snapshot and the version is invisible. Cleanup treats such a version as dead at once, without waiting for old readers.
 
 </details>
 

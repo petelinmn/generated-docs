@@ -8,18 +8,18 @@ slug: 05-query-execution
 part: 1
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: query execution
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design, calculation and database tasks; answers are under spoilers.
 
 ## 1. A Distinct operator
 
-Add a `Distinct` operator to the model that returns each row once. Is it blocking or not?
+How does a `Distinct` operator that returns each row once work in the iterator model? Is it blocking or not?
 
 <details><summary>Hint</summary>
 
@@ -29,13 +29,13 @@ A set of already seen rows is enough.
 
 <details><summary>Solution</summary>
 
-`next()`: `while (r := child.next()) is not None: if r not in seen: seen.add(r); return r`. Not blocking (streaming): it returns a row at once but keeps a set that grows.
+On every `next()` the operator pulls rows from the child until it gets one that is not in the set of rows already returned, adds it to the set and returns it. Not blocking (streaming): it returns a row at once but keeps a set that grows.
 
 </details>
 
 ## 2. Merge join
 
-Implement `MergeJoin` for two sorted inputs. What are the input requirements?
+Describe the `MergeJoin` algorithm for two sorted inputs. What are the input requirements?
 
 <details><summary>Hint</summary>
 

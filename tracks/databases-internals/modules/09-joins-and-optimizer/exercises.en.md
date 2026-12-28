@@ -8,44 +8,44 @@ slug: 09-joins-and-optimizer
 part: 2
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: joins and the optimizer
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Analysis and database tasks; answers are under spoilers.
 
-## 1. Left join in the model
+## 1. Left join
 
-Add a left join mode to `hash_join`: left rows without a match must stay (with `None` in place of the right part).
+What has to change in the hash join to make it a left join: left rows without a match stay, with `NULL` in place of the right part?
 
 <details><summary>Hint</summary>
 
-If `table.get(key)` is empty, add a row with `None`.
+What happens in the probe phase if the key is not in the hash table?
 
 </details>
 
 <details><summary>Solution</summary>
 
-`matches = table.get(r[rk])`; `out += [r + s for s in matches] if matches else [r + (None,) * len(S[0])]` — every left row has at least one output row.
+In the probe phase: if there are no matches, the left row is still emitted, padded with `NULL`. Every left row has at least one output row.
 
 </details>
 
 ## 2. Your own estimates
 
-Change the selectivities in `sel` so that the best join order becomes `CBDEA`. Check `best_plan`.
+In the chain from the section on join orders (level 2 of this module) the selectivity of `B–C` becomes 1/100,000. Which left-deep order is now the cheapest, and what does `CBDEA` cost?
 
 <details><summary>Hint</summary>
 
-Make the `B–C` join very selective.
+Compute the size of `B ⋈ C`, then of `A ⋈ B ⋈ C`.
 
 </details>
 
 <details><summary>Solution</summary>
 
-For example `sel[("B", "C")] = 1 / 100000`: the pair `B ⋈ C` gives a small result and is best joined first; `best_plan` will show which tree became the best.
+The cheapest are `BCADE` and `CBADE`, `C_out` = 450.5 (steps: 50 → 0.5 → 200 → 200): the pair `B ⋈ C` of 50 rows is best joined first. `CBDEA` costs 40,250 (50 → 20,000 → 20,000 → 200).
 
 </details>
 

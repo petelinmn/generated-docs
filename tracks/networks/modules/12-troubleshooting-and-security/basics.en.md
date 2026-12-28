@@ -9,7 +9,7 @@ part: 1
 tags: [networking, troubleshooting, icmp, ping, traceroute, tcpdump, firewall, vpn, syn-flood, mtu, rate-limiting]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Troubleshooting and network security: basics
@@ -102,22 +102,24 @@ The message in hexadecimal: type `08`, code `00`, checksum `06fa`, identifier `1
 
 The IP header has a **TTL** (time to live) field: every router decrements it by one, and at zero it discards the packet and sends the sender an ICMP "time exceeded" (type 11). `traceroute` sends probe packets with TTL 1, 2, 3… and learns the routers on the path from the replies; when the packet reaches the destination, the destination answers itself. In place of a router that does not answer such messages an asterisk is printed. The model from the [overview](overview.en.md) shows exactly this logic:
 
-```python
-# A path of routers; None is a router that does not send ICMP "time exceeded".
-PATH = ["192.168.0.1", "10.1.0.1", None, "198.51.100.1"]
-DESTINATION = "198.51.100.77"
-
-def send_probe(ttl):
-    """Every router decrements the TTL; the one that sees it reach 0 drops the packet and reports."""
-    for router in PATH:
-        ttl -= 1
-        if ttl == 0:
-            return ("time-exceeded", router)
-    return ("echo-reply", DESTINATION)
-
-for ttl in range(1, 6):
-    kind, who = send_probe(ttl)
-    print(ttl, who or "*", kind if who else "(no answer)")
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant R1 as 192.168.0.1
+    participant R2 as 10.1.0.1
+    participant R3 as router without ICMP
+    participant R4 as 198.51.100.1
+    participant D as 198.51.100.77
+    S->>R1: TTL=1
+    R1-->>S: time exceeded
+    S->>R2: TTL=2
+    R2-->>S: time exceeded
+    S->>R3: TTL=3
+    Note over R3,S: dropped silently: * in the output
+    S->>R4: TTL=4
+    R4-->>S: time exceeded
+    S->>D: TTL=5
+    D-->>S: echo reply
 ```
 
 ```text

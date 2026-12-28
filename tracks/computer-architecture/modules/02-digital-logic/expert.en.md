@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, logic-gates, adder, flip-flop, finite-state-machine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Digital logic: expert
@@ -22,41 +22,24 @@ updated: 2026-12-08
 
 **The carry is the bottleneck.** In a ripple-carry adder the top bit waits for all lower ones. Carry-lookahead circuits derive carries from "generate" and "propagate" signals, reducing depth.
 
-```python
-def carries(x, y, width=4):
-    g = [x >> i & y >> i & 1 for i in range(width)]            # generate
-    p = [(x >> i | y >> i) & 1 for i in range(width)]          # propagate
-    c = [0]
-    for i in range(width):
-        c.append(g[i] | (p[i] & c[i]))
-    return c
-
-print(carries(0b1111, 0b0001))
-```
-
-```text
-[0, 1, 1, 1, 1]
-```
+A position **generates** a carry if both bits are 1 and **propagates** the incoming one if at least one is 1: `c[i+1] = g[i] OR (p[i] AND c[i])`. For `1111 + 0001` position 0 generates a carry and the others propagate it: the carries are 0, 1, 1, 1, 1.
 
 A **finite state machine** = a state register + combinational transition logic. A processor's control unit is built this way.
 
-```python
-TABLE = {("idle", "1"): "got1", ("got1", "0"): "got10", ("got10", "1"): "got1"}
+An automaton that finds the sequence `101` (with overlaps):
 
-def detect_101(bits):
-    state, found = "idle", []
-    for i, b in enumerate(bits):
-        if state == "got10" and b == "1":
-            found.append(i - 2)
-        state = TABLE.get((state, b), "got1" if b == "1" else "idle")
-    return found
-
-print(detect_101("1101011"))
+```mermaid
+stateDiagram-v2
+    [*] --> idle
+    idle --> got1: 1
+    idle --> idle: 0
+    got1 --> got10: 0
+    got1 --> got1: 1
+    got10 --> got1: 1 (101 found)
+    got10 --> idle: 0
 ```
 
-```text
-[1, 3]
-```
+In the string `1101011` the matches start at positions 1 and 3.
 
 ## Reference
 
@@ -77,69 +60,39 @@ print(detect_101("1101011"))
 | flip-flop, register | sequential | storage |
 | counter | sequential | next instruction number |
 
-```python
-from itertools import product
-
-print(all((not (a and b)) == ((not a) or (not b)) for a, b in product([False, True], repeat=2)))
-print(all((a ^ b ^ b) == a for a, b in product(range(16), repeat=2)))
-```
-
-```text
-True
-True
-```
+| Identity | What it gives |
+|---|---|
+| `NOT (a AND b) = (NOT a) OR (NOT b)` | De Morgan's law: swapping gates |
+| `a XOR b XOR b = a` | a repeated XOR restores the value |
 
 ## Gotchas
 
 ### Transient glitches
 
-```python
-def signal_over_time(a_changes_to):
-    not_a_old = 1 - (1 - a_changes_to)       # the inverter still shows the old value
-    transient = a_changes_to | not_a_old
-    settled = a_changes_to | (1 - a_changes_to)
-    return transient, settled
+The circuit `a OR NOT a` should always give 1. The inverter switches with a delay:
 
-print(signal_over_time(0), "-> a short 0 appears on a circuit that should always output 1")
-```
+| Change of `a` | Right after the switch | After settling |
+|---|---|---|
+| 1 → 0 | `a = 0`, the inverter still gives 0: output **0** | output 1 |
 
-```text
-(0, 1) -> a short 0 appears on a circuit that should always output 1
-```
+A short false zero appears on the output.
 
 ### Carry is not overflow
 
-```python
-def overflow(a, b, width=8):
-    mask, sign = (1 << width) - 1, 1 << (width - 1)
-    r = (a + b) & mask
-    return {"result": r, "carry": a + b > mask, "signed_overflow": bool(~(a ^ b) & (a ^ r) & sign)}
-
-print(overflow(127, 1))
-print(overflow(255, 1))
-```
-
-```text
-{'result': 128, 'carry': False, 'signed_overflow': True}
-{'result': 0, 'carry': True, 'signed_overflow': False}
-```
+| Addition (8 bits) | Result | Carry (unsigned) | Overflow (signed) |
+|---|---|---|---|
+| 127 + 1 | 128 (as signed, −128) | no | yes |
+| 255 + 1 | 0 | yes | no |
 
 ### Delay limits frequency
 
-```python
-def ripple_delay(width, gate_ps=10):
-    return (2 * width + 1) * gate_ps       # roughly two gate levels per bit
+With a rough estimate of two gate levels per bit and 10 ps per gate the delay is `(2 × width + 1) × 10` ps:
 
-for width in (8, 32, 64):
-    ps = ripple_delay(width)
-    print(width, ps, "ps ->", round(1000 / ps, 2), "GHz max")
-```
-
-```text
-8 170 ps -> 5.88 GHz max
-32 650 ps -> 1.54 GHz max
-64 1290 ps -> 0.78 GHz max
-```
+| Adder width | Delay | Frequency limit |
+|---|---|---|
+| 8 bits | 170 ps | 5.88 GHz |
+| 32 bits | 650 ps | 1.54 GHz |
+| 64 bits | 1290 ps | 0.78 GHz |
 
 The numbers are illustrative: real delays depend on the technology.
 

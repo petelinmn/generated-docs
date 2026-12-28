@@ -7,9 +7,9 @@ doc: basics
 slug: 04-wal-and-recovery
 part: 1
 tags: [wal, write-ahead-log, crash-recovery, checkpoint, aries, fsync, full-page-writes, group-commit, lsn, steal-no-force]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # WAL и восстановление: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Пререквизиты:** [хранение и страницы](../01-storage-and-pages/basics.ru.md), [B-деревья](../02-btree/basics.ru.md) · **Время:** ~2 ч
 
-База данных изменяет страницы в памяти, а на диск их сбрасывает позже. Если питание пропадёт посреди изменения, данные окажутся в неопределённом состоянии: часть страниц записана, часть нет, а `COMMIT` уже мог вернуть «успех». **Журнал предзаписи** (write-ahead log, WAL) решает эту задачу. Модуль строит модель восстановления на Python 3.14 и показывает реальные записи WAL и восстановление после аварии на PostgreSQL 17.5. Вывод скопирован из запуска.
+База данных изменяет страницы в памяти, а на диск их сбрасывает позже. Если питание пропадёт посреди изменения, данные окажутся в неопределённом состоянии: часть страниц записана, часть нет, а `COMMIT` уже мог вернуть «успех». **Журнал предзаписи** (write-ahead log, WAL) решает эту задачу. Модуль разбирает восстановление по шагам и показывает реальные записи WAL и восстановление после аварии на PostgreSQL 17.5.
 
 ## Правило журнала
 
@@ -31,214 +31,136 @@ updated: 2026-12-15
 - **steal** — грязная страница может попасть на диск до `COMMIT` её транзакции (пул нужно освобождать); значит, при сбое на диске окажутся изменения незавершённых транзакций, и их нужно **откатить** (undo);
 - **no-force** — `COMMIT` не заставляет записывать страницы; значит, при сбое на диске нет изменений зафиксированных транзакций, и их нужно **повторить** (redo).
 
-## Модель
+## Запись и восстановление по шагам
 
-```python
-import json
+В разборе участвуют четыре вещи, две из которых переживают сбой.
 
-class ToyDB:
-    """Pages on 'disk', a buffer in memory, a log. Policy: STEAL (dirty pages may reach disk
-    before commit) and NO-FORCE (a commit does not write pages, only the log)."""
-    def __init__(self):
-        self.disk = {}            # page_id -> (value, page_lsn)   durable
-        self.log_disk = []        # flushed log records            durable
-        self.log_tail = []        # log records still in memory    lost on a crash
-        self.buf = {}             # page_id -> [value, page_lsn, dirty]   lost on a crash
-        self.lsn = 0
-        self.active = set()
+| Где | Что лежит | Переживает сбой |
+|---|---|---|
+| диск: страницы | значение и `page_lsn` | да |
+| диск: журнал | сброшенные записи | да |
+| память: буфер | изменённые страницы | нет |
+| память: хвост журнала | ещё не сброшенные записи | нет |
 
-    def _append(self, rec):
-        self.lsn += 1
-        rec["lsn"] = self.lsn
-        self.log_tail.append(rec)
-        return self.lsn
+Действуют две политики: **steal** (изменённая страница может попасть на диск до `COMMIT`) и **no-force** (`COMMIT` не пишет страницы, а только сбрасывает журнал).
 
-    def flush_log(self):
-        self.log_disk += self.log_tail
-        self.log_tail = []
-
-    def _page(self, pid):
-        if pid not in self.buf:
-            v, l = self.disk.get(pid, (0, 0))
-            self.buf[pid] = [v, l, False]
-        return self.buf[pid]
-
-    def begin(self, tx):
-        self.active.add(tx)
-        self._append({"type": "begin", "tx": tx})
-
-    def write(self, tx, pid, new):
-        page = self._page(pid)
-        lsn = self._append({"type": "update", "tx": tx, "page": pid, "old": page[0], "new": new})
-        page[0], page[1], page[2] = new, lsn, True      # pageLSN remembers the last change
-
-    def commit(self, tx):
-        self._append({"type": "commit", "tx": tx})
-        self.flush_log()                                # WAL rule: the commit record is durable first
-        self.active.discard(tx)
-
-    def steal(self, pid):
-        """The buffer manager evicts a dirty page: the log up to its pageLSN must be flushed first."""
-        value, lsn, _ = self.buf[pid]
-        self.flush_log()
-        self.disk[pid] = (value, lsn)
-        del self.buf[pid]
-
-    def crash(self):
-        self.buf, self.log_tail, self.active = {}, [], set()   # memory is gone
-
-    def recover(self):
-        log = self.log_disk
-        committed = {r["tx"] for r in log if r["type"] == "commit"}
-        started = {r["tx"] for r in log if r["type"] == "begin"}
-        losers = started - committed
-        redone = undone = 0
-        for r in log:                                   # REDO: repeat history, only where needed
-            if r["type"] == "update":
-                v, l = self.disk.get(r["page"], (0, 0))
-                if l < r["lsn"]:
-                    self.disk[r["page"]] = (r["new"], r["lsn"])
-                    redone += 1
-        for r in reversed(log):                         # UNDO: roll losers back, newest first
-            if r["type"] == "update" and r["tx"] in losers:
-                self.disk[r["page"]] = (r["old"], self.disk[r["page"]][1])
-                undone += 1
-        return sorted(committed), sorted(losers), redone, undone
+```mermaid
+sequenceDiagram
+    participant T as Транзакция
+    participant M as Память
+    participant L as Журнал на диске
+    participant D as Страницы на диске
+    T->>M: изменить страницу + запись в хвост журнала
+    T->>L: COMMIT: сбросить журнал
+    L-->>T: успех
+    M-->>L: перед вытеснением страницы сбросить журнал до её pageLSN
+    M->>D: страница пишется позже
 ```
 
-У каждой записи журнала есть номер `lsn` (log sequence number), а страница хранит `page_lsn` — номер последней записи, изменившей её. Это нужно, чтобы при восстановлении повторять только то, что ещё не применено.
+У каждой записи журнала есть номер `lsn` (log sequence number), а страница хранит `page_lsn` — номер последней записи, изменившей её. Это нужно, чтобы при восстановлении повторять только то, что ещё не применено. Запись об изменении хранит и старое, и новое значение.
+
+Восстановление идёт в два прохода:
+
+1. **redo** — от начала журнала: применить изменение, если `page_lsn` страницы меньше номера записи;
+2. **undo** — с конца: вернуть старые значения для транзакций, у которых есть `begin`, но нет `commit`.
+
 
 ## Зафиксированная транзакция переживает сбой
 
-T1 фиксируется, T2 — нет. Страницы ни одной из них на диск не попали:
+T1 меняет страницы `A` и `B` и фиксируется, T2 меняет `C` и не фиксируется. Ни одна страница на диск не попала.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100); db.write("T1", "B", 200); db.commit("T1")
-db.begin("T2"); db.write("T2", "C", 999)            # T2 never commits
-print("disk before crash:", db.disk, " log on disk:", len(db.log_disk), " log in memory:", len(db.log_tail))
-db.crash()
-print("after the crash, nothing in memory; disk:", db.disk)
-committed, losers, redone, undone = db.recover()
-print("committed:", committed, "losers:", losers, "redo applied:", redone, "undo applied:", undone)
-print("disk after recovery:", db.disk)
-```
+| `lsn` | Запись | Где в момент сбоя |
+|---|---|---|
+| 1 | begin T1 | журнал на диске |
+| 2 | T1: A, 0 → 100 | журнал на диске |
+| 3 | T1: B, 0 → 200 | журнал на диске |
+| 4 | commit T1 | журнал на диске |
+| 5 | begin T2 | только память |
+| 6 | T2: C, 0 → 999 | только память |
 
-```text
-disk before crash: {}  log on disk: 4  log in memory: 2
-after the crash, nothing in memory; disk: {}
-committed: ['T1'] losers: [] redo applied: 2 undo applied: 0
-disk after recovery: {'A': (100, 2), 'B': (200, 3)}
-```
+| Этап | Диск: страницы |
+|---|---|
+| перед сбоем | пусто |
+| после redo (2 изменения) | A = 100 (`lsn` 2), B = 200 (`lsn` 3) |
+| после undo (нечего) | то же |
 
-После сбоя память пуста, а на диске — ничего. Восстановление читает журнал: T1 зафиксирована, поэтому оба её изменения **повторены** (redo 2), у T2 нет записи `commit`, но и её изменение не успело попасть в журнал на диске — потеряны вместе с памятью, откатывать нечего. Данные зафиксированной транзакции восстановлены целиком.
+После сбоя память пуста, а на диске страниц нет. Восстановление читает журнал: T1 зафиксирована, поэтому оба её изменения **повторены**. Записи T2 не попали в журнал на диске и пропали вместе с памятью — откатывать нечего. Данные зафиксированной транзакции восстановлены целиком.
+
 
 ## Незавершённая транзакция откатывается
 
-Теперь страница T2 всё же попала на диск (steal), а сама T2 — нет:
+Теперь страница T2 всё же попала на диск (steal), а сама T2 — нет.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100); db.commit("T1")
-db.begin("T2"); db.write("T2", "C", 999)
-db.steal("C")                                       # STEAL: the uncommitted value reaches the disk
-print("disk before crash:", db.disk)
-db.crash()
-committed, losers, redone, undone = db.recover()
-print("redo applied:", redone, "undo applied:", undone)
-print("disk after recovery:", db.disk)
-```
+| Шаг | Диск: страницы | Журнал на диске |
+|---|---|---|
+| T1: A = 100, `commit` | — | `lsn` 1–3 |
+| T2: C = 999, страница `C` вытесняется | C = 999 (`lsn` 5) | `lsn` 1–5: журнал сброшен **раньше** страницы |
+| сбой и redo: A отсутствует на диске | C = 999, A = 100 | |
+| undo проигравшей T2 | C = 0, A = 100 | |
 
-```text
-disk before crash: {'C': (999, 5)}
-redo applied: 1 undo applied: 1
-disk after recovery: {'C': (0, 5), 'A': (100, 2)}
-```
+На диске лежало `C = 999` от незафиксированной транзакции. Восстановление повторило изменения T1 и **откатило** T2: `C` вернулось к `0`. Поэтому в записи журнала хранится не только новое, но и старое значение. Перед записью страницы журнал сбрасывается — иначе откатывать было бы нечем (правило «журнал раньше данных»).
 
-На диске лежало `C = 999` от незафиксированной транзакции. Восстановление повторило изменения (redo 1: T1) и **откатило** T2 (undo 1): `C` вернулось к `0`. Поэтому в записи журнала хранится не только новое, но и старое значение. Обратите внимание: перед записью страницы `steal` сбрасывает журнал — иначе откатывать было бы нечем (правило «журнал раньше данных»).
 
 ## Повторять можно сколько угодно
 
-Если сервер упадёт во время восстановления, оно выполнится заново — результат тот же:
+Если сервер упадёт во время восстановления, оно выполнится заново, и результат будет тем же.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100); db.commit("T1")
-db.crash()
-print("recovery 1:", db.recover()[2:], db.disk)
-print("recovery 2:", db.recover()[2:], db.disk)       # a crash during recovery: do it again
+```mermaid
+flowchart LR
+    R1["восстановление 1: redo A"] --> X["сбой"]
+    X --> R2["восстановление 2"]
+    R2 --> C{"page_lsn ≥ lsn записи?"}
+    C -->|да| S["пропустить"]
+    C -->|нет| A["применить"]
 ```
 
-```text
-recovery 1: (1, 0) {'A': (100, 2)}
-recovery 2: (0, 0) {'A': (100, 2)}
-```
+| Запуск восстановления | Применено изменений | Диск |
+|---|---|---|
+| первый | 1 | A = 100 |
+| второй | 0 | A = 100 |
 
-Первое восстановление повторило одно изменение, второе увидело, что `page_lsn` страницы уже равен номеру записи, и ничего не сделало. Такое свойство называется **идемпотентностью** восстановления.
+Второе восстановление увидело, что `page_lsn` страницы уже равен номеру записи, и ничего не сделало. Такое свойство называется **идемпотентностью** восстановления.
+
 
 ## Незафиксированное исчезает
 
-Журнал на диске содержит только то, что сбросили. Записи, оставшиеся в памяти, при сбое теряются:
+Журнал на диске содержит только то, что сбросили. Записи, оставшиеся в памяти, при сбое теряются.
 
-```python
-# (class ToyDB from above)
-db = ToyDB()
-db.begin("T1"); db.write("T1", "A", 100)
-db.crash()                                          # the commit was never requested: the log tail is lost
-print("log on disk:", db.log_disk)
-print("recover:", db.recover(), db.disk)
-```
-
-```text
-log on disk: []
-recover: ([], [], 0, 0) {}
-```
+| Шаг | Журнал на диске | Диск: страницы |
+|---|---|---|
+| T1 меняет `A`, `COMMIT` не вызывался | пусто | пусто |
+| сбой и восстановление | пусто | пусто |
 
 Транзакция, не успевшая сделать `COMMIT`, не оставила следов. Так и должно быть: клиент не получал подтверждения.
 
+
 ## Цена: fsync
 
-Запись в файл ещё не означает долговечность: операционная система держит данные в кеше. `fsync` заставляет её сбросить данные на устройство и ждать подтверждения. Измерим три способа записи 300 записей по 100 байт:
+Запись в файл ещё не означает долговечность: операционная система держит данные в кеше. `fsync` заставляет её сбросить данные на устройство и ждать подтверждения.
 
-```python
-import os, time, tempfile
-path = os.path.join(tempfile.mkdtemp(), "wal.bin")
-rec = b"x" * 100
-N = 300
-
-def run(mode):
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
-    t = time.perf_counter()
-    if mode == "fsync every commit":
-        for _ in range(N):
-            os.write(fd, rec); os.fsync(fd)
-    elif mode == "group of 30 commits":
-        for i in range(N):
-            os.write(fd, rec)
-            if i % 30 == 29:
-                os.fsync(fd)
-    else:                                            # no fsync at all
-        for _ in range(N):
-            os.write(fd, rec)
-    elapsed = time.perf_counter() - t
-    os.close(fd)
-    return elapsed
-
-res = {m: run(m) for m in ("fsync every commit", "group of 30 commits", "no fsync")}
-for m, s in res.items():
-    print(f"{m:<20} {s * 1000:8.1f} ms  ({N / s:>9,.0f} commits/s)")
+```mermaid
+sequenceDiagram
+    participant A as Приложение
+    participant C as Кеш ОС
+    participant D as Диск
+    A->>C: write
+    C-->>A: готово (данные ещё в памяти)
+    A->>C: fsync
+    C->>D: запись на устройство
+    D-->>C: подтверждение
+    C-->>A: готово (данные долговечны)
 ```
 
-```text
-fsync every commit      266.0 ms  (    1,128 commits/s)
-group of 30 commits      11.4 ms  (   26,230 commits/s)
-no fsync                  1.3 ms  (  239,177 commits/s)
-```
+Пример измерения: 300 записей по 100 байт в один файл на одной машине.
 
-`fsync` на каждый коммит ограничивает скорость числом синхронизаций диска (на этом запуске ~1100 в секунду), `fsync` на группу из 30 коммитов — более чем в 20 раз быстрее, без `fsync` — быстрее ещё, но данные не защищены. Объединение чужих коммитов в один `fsync` называется **групповым коммитом** (group commit): так работают реальные базы, пока записывающие транзакции ждут общей синхронизации. Числа зависят от диска и машины; важно отношение.
+| Способ | Время | Коммитов в секунду |
+|---|---|---|
+| `fsync` на каждый коммит | 266 мс | ~1100 |
+| `fsync` на группу из 30 коммитов | 11 мс | ~26 000 |
+| без `fsync` | 1,3 мс | ~240 000 |
+
+`fsync` на каждый коммит ограничивает скорость числом синхронизаций диска, `fsync` на группу из 30 коммитов — более чем в 20 раз быстрее, без `fsync` — быстрее ещё, но данные не защищены. Объединение чужих коммитов в один `fsync` называется **групповым коммитом** (group commit): так работают реальные базы, пока записывающие транзакции ждут общей синхронизации. Числа зависят от диска и машины; важно отношение.
+
 
 ## WAL в PostgreSQL
 

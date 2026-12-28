@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, assembly, call-stack, calling-convention, abi]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Assembly and function calls: basics
@@ -41,7 +41,7 @@ flowchart TB
 
 ## Preparation
 
-Ordinary Python 3.12 or newer is needed; the example runs with `python app.py`. The C and assembly fragment is shown for reading and is not compiled.
+The code fragments need Python 3.12 or newer. The C and assembly fragment is shown for reading and is not compiled.
 
 ## Why it matters
 
@@ -75,50 +75,28 @@ sum:
 
 The same order of actions in Python, with labels in place of jumps:
 
-```python
-def sum_like_asm(a):
-    eax, rcx, label = 0, 0, "check"
-    while True:
-        if label == "check":
-            label = "body" if rcx < len(a) else "ret"
-        elif label == "body":
-            eax += a[rcx]
-            rcx += 1
-            label = "check"
-        else:
-            return eax
+The same order of actions step by step for the array `[1, 2, 3, 4]`: jumps replace the loop structure.
 
-print(sum_like_asm([1, 2, 3, 4]))
-```
-
-```text
-10
+```mermaid
+flowchart TD
+    I["eax = 0, rcx = 0"] --> C{"check: rcx < 4 ?"}
+    C -->|yes| B["body: eax += a[rcx], rcx += 1"]
+    B --> C
+    C -->|no| R["ret: eax = 10"]
 ```
 
 ## The call stack
 
 Each call pushes a frame, each return pops it. The last called returns first.
 
-```python
-stack = []
-
-def factorial(n, depth=0):
-    stack.append(f"factorial(n={n})")           # a new frame is pushed
-    if n == 1:
-        print(*stack, sep=" -> ")
-        result = 1
-    else:
-        result = n * factorial(n - 1, depth + 1)
-    stack.pop()                                  # the frame is popped on return
-    return result
-
-print(factorial(3))
-```
-
-```text
-factorial(n=3) -> factorial(n=2) -> factorial(n=1)
-6
-```
+| Step | Stack (top on the right) |
+|---|---|
+| call `factorial(3)` | `factorial(3)` |
+| call `factorial(2)` | `factorial(3)`, `factorial(2)` |
+| call `factorial(1)` | `factorial(3)`, `factorial(2)`, `factorial(1)` |
+| return 1 | `factorial(3)`, `factorial(2)` |
+| return 2 | `factorial(3)` |
+| return 6 | empty |
 
 ## Stack trace
 
@@ -165,73 +143,35 @@ RecursionError: the interpreter stops before the real stack overflows
 
 A stack and the instructions `call`, `ret`, `push`, `pop` are added to the processor model of [module 03](../03-cpu-and-instructions/basics.en.md). A recursive factorial is written in assembly: before the recursive call `n` is saved on the stack and the return address is pushed by the `call` instruction itself. The stack is limited and a big argument overflows it.
 
-`app.py`:
+A training processor with registers `r0`, `r1` and a stack; `call` pushes the return address onto the stack, `ret` pops it:
 
-```python
-PROGRAM = [
-    ("li", "r0", 5),            # 0  argument
-    ("call", "fact"),           # 1
-    ("halt",),                  # 2
-    ("fact:",),                 # 3  r0 = n; returns n! in r0
-    ("li", "r1", 1),            # 4
-    ("beq", "r0", "r1", "base"),# 5
-    ("push", "r0"),             # 6  save n (it will be needed after the call)
-    ("addi", "r0", "r0", -1),   # 7
-    ("call", "fact"),           # 8
-    ("pop", "r1"),              # 9  restore n
-    ("mul", "r0", "r0", "r1"),  # 10
-    ("ret",),                   # 11
-    ("base:",),                 # 12
-    ("ret",),                   # 13 r0 is already 1
-]
+| Address | Instruction | Why |
+|---|---|---|
+| 0 | `li r0, 4` | the argument |
+| 1 | `call fact` | the call |
+| 2 | `halt` | the result is in `r0` |
+| `fact` | `li r1, 1` | |
+| | `beq r0, r1, base` | the base case |
+| | `push r0` | save `n`: it is needed after the call |
+| | `addi r0, r0, -1` | |
+| | `call fact` | recursion |
+| | `pop r1` | restore `n` |
+| | `mul r0, r0, r1` | |
+| | `ret` | |
+| `base` | `ret` | `r0` already holds 1 |
 
-def run(program, n, stack_limit):
-    labels, code = {}, []
-    for ins in program:                                 # resolve labels
-        if ins[0].endswith(":"):
-            labels[ins[0][:-1]] = len(code)
-        else:
-            code.append(ins)
-    reg, stack, pc, deepest, snapshot = {"r0": n, "r1": 0}, [], 0, 0, None
-    code[0] = ("li", "r0", n)
-    while True:
-        op, *a = code[pc]
-        pc += 1
-        if op == "li":     reg[a[0]] = a[1]
-        elif op == "addi": reg[a[0]] = reg[a[1]] + a[2]
-        elif op == "mul":  reg[a[0]] = reg[a[1]] * reg[a[2]]
-        elif op == "beq" and reg[a[0]] == reg[a[1]]: pc = labels[a[2]]
-        elif op == "push": stack.append(reg[a[0]])
-        elif op == "pop":  reg[a[0]] = stack.pop()
-        elif op == "call": stack.append(("ret", pc)); pc = labels[a[0]]    # the return address goes on the stack
-        elif op == "ret":  pc = stack.pop()[1]
-        elif op == "halt": return reg["r0"], deepest, snapshot
-        if len(stack) > stack_limit:
-            raise RuntimeError(f"stack overflow at depth {len(stack)}")
-        if len(stack) > deepest:
-            deepest, snapshot = len(stack), list(stack)
+The stack at the deepest point for `n = 4` (top on the right): `ret→2, 4, ret→8, 3, ret→8, 2, ret→8` — two words per level, 7 in total.
 
-result, deepest, snapshot = run(PROGRAM, 4, stack_limit=64)
-print("4! =", result, "| deepest stack:", deepest)
-print("stack at the deepest point (top is last):", snapshot)
-try:
-    run(PROGRAM, 40, stack_limit=64)
-except RuntimeError as error:
-    print("40!:", error)
-print("20! =", run(PROGRAM, 20, stack_limit=64)[0])
-```
-
-```text
-4! = 24 | deepest stack: 7
-stack at the deepest point (top is last): [('ret', 2), 4, ('ret', 8), 3, ('ret', 8), 2, ('ret', 8)]
-40!: stack overflow at depth 65
-20! = 2432902008176640000
-```
+| Call | Result |
+|---|---|
+| `n = 4`, stack limit 64 | 24, the greatest depth is 7 |
+| `n = 20` | 2432902008176640000 |
+| `n = 40` | stack overflow at depth 65 |
 
 ### Walkthrough
 
 - `call` pushes the address of the next instruction and jumps to the function, `ret` pops the address and returns: this is how a function knows where to return however many times it is called.
-- The snapshot of the stack at the deepest point for `4!` shows the alternation: return addresses (`('ret', 2)` into `main`, `('ret', 8)` into `fact`) and saved values of `n` (`4`, `3`, `2`); 7 words in all. Every `fact` call leaves a frame on the stack: a return address and a saved register.
+- The snapshot of the stack at the deepest point for `4!` shows the alternation: return addresses (`ret→2` into `main`, `ret→8` into `fact`) and saved values of `n` (`4`, `3`, `2`); 7 words in all. Every `fact` call leaves a frame on the stack: a return address and a saved register.
 - `fact` pushes and pops values symmetrically: so `ret` finds exactly its address. If a `push` had no `pop` pair, `ret` would return to a random number: this is what stack corruption looks like.
 - For `40!` 79 words would be needed and at the 65th the limit of 64 words was exceeded and instead of a result a stack overflow error occurred: unbounded or too deep recursion burns the stack memory. In a real processor the stack is limited to a few megabytes and exhaustion ends in an abnormal termination.
 - `20!` is computed at a depth of 39 words, the limit is not exceeded.

@@ -8,9 +8,9 @@ slug: 06-consistency-models
 part: 2
 levels: [1, 2, 3, 4]
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Consistency models
@@ -19,28 +19,35 @@ updated: 2026-12-15
 
 ## In a nutshell
 
-A consistency model defines what a reader of replicated data may see. Linearizability is "one copy" with real time; sequential — only process order; causal — the order of causes and effects; eventual — they will converge some day. The weaker the model, the more available the system. The definitions were verified with a brute-force history checker in Python.
+A consistency model defines what a reader of replicated data may see. Linearizability is "one copy" with real time; sequential — only process order; causal — the order of causes and effects; eventual — they will converge some day. The weaker the model, the more available the system. The models are worked through on short operation histories.
 
 ## Key ideas
 
 - Linearizability: a total order that respects real time, with legal reads.
 - Sequential: process order without real time (H2, H3 are acceptable).
 - Causal: causally related operations are seen in one order (a reply after the photo).
-- Eventual: convergence needs a merge rule (779 of 1000 divergences without one).
+- Eventual: convergence needs a merge rule (without one replicas may diverge for good).
 - Session guarantees: read-your-writes, monotonic reads/writes, writes-follow-reads.
 - Causal is the strongest model available under a partition.
 - Choosing a model is a trade-off of availability, latency and logic complexity.
 
 ## Minimal example
 
-```python
-h = [Op("P1","w",1,0,2), Op("P2","r",0,3,4)]       # a stale read
-print(linearizable(h), sequentially_consistent(h))
+A stale read: the write has completed, and a read started later returned the old value.
+
+```mermaid
+sequenceDiagram
+    participant P1
+    participant S as Register (0)
+    participant P2
+    P1->>S: w(1)
+    S-->>P1: ok
+    P2->>S: r
+    S-->>P2: 0
 ```
 
-```text
-False True
-```
+Such a history is sequentially consistent but not linearizable.
+
 
 ## When to use and when not to
 

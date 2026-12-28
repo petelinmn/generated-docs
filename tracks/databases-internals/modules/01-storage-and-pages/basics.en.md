@@ -7,9 +7,9 @@ doc: basics
 slug: 01-storage-and-pages
 part: 1
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Storage and pages: basics
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Prerequisites:** [SQL: the relational model](../../../sql/modules/01-relational-model/basics.en.md), [operating systems](../../../operating-systems/overview.en.md) · **Time:** ~2 h
 
-A table in SQL is a set of rows, but on disk there are no "rows in a table": there are files made of fixed-size **pages**. This module shows how a page and a file are laid out, why a buffer pool exists, and what happens on `DELETE`. Structure models are written in Python 3.14, real pages are shown on PostgreSQL 17.5 through the `pageinspect` extension. All output is copied from a run.
+A table in SQL is a set of rows, but on disk there are no "rows in a table": there are files made of fixed-size **pages**. This module shows how a page and a file are laid out, why a buffer pool exists, and what happens on `DELETE`. Real pages are shown on PostgreSQL 17.5 through the `pageinspect` extension.
 
 ## Why pages
 
@@ -30,100 +30,36 @@ A table file is a sequence of pages: page 0, page 1 and so on. Such a file is ca
 
 ## The slotted page
 
-Rows of different lengths must fit into 8 KB so that they can be found, deleted and moved inside the page. The standard solution is the **slotted page**:
+Rows of different length have to be packed into 8 KB so that they can be found, deleted and moved within the page. The standard solution is the **slotted page**:
 
-- at the start of the page there is a header and a **slot array** (line pointers), each storing a row's offset and length;
-- the rows themselves (tuples) are written **from the end** of the page toward the start;
-- free space is between the slot array and the rows.
+- at the start of the page there are a header and an **array of slots** (line pointers), each holding the offset and length of a row;
+- the rows themselves (tuples) are written **from the end** of the page towards the start;
+- the free space is between the slot array and the rows.
 
-A row address is a slot number, not an offset: a row can be moved inside the page (compacted) and outside references to it do not change. A Python model:
+The address of a row is the slot number, not the offset: a row can be moved within the page (compacted) and external references to it do not change.
 
-```python
-import struct
-
-class SlottedPage:
-    """A toy 8 KB page: slot array grows from the front, tuples grow from the end."""
-    HEADER = 8          # lower (2 bytes), upper (2 bytes), slot count (2), flags (2)
-    SLOT = 4            # offset (2 bytes) + length (2 bytes)
-
-    def __init__(self, size=8192):
-        self.size = size
-        self.buf = bytearray(size)
-        self.lower = self.HEADER
-        self.upper = size
-        self.slots = []                     # (offset, length) or None for a dead slot
-
-    def free_space(self):
-        return self.upper - self.lower
-
-    def insert(self, data: bytes):
-        need = len(data) + self.SLOT
-        if need > self.free_space():
-            return None                     # the caller must use another page
-        self.upper -= len(data)
-        self.buf[self.upper:self.upper + len(data)] = data
-        self.slots.append((self.upper, len(data)))
-        self.lower += self.SLOT
-        return len(self.slots) - 1          # slot number: a stable address inside the page
-
-    def read(self, slot):
-        off, ln = self.slots[slot]
-        return bytes(self.buf[off:off + ln])
-
-    def delete(self, slot):
-        self.slots[slot] = None             # the bytes stay: only the slot dies
-
-    def compact(self):
-        """Move live tuples to the end of the page; slot numbers do not change."""
-        live = [(i, self.read(i)) for i, s in enumerate(self.slots) if s]
-        self.upper = self.size
-        for i, data in live:
-            self.upper -= len(data)
-            self.buf[self.upper:self.upper + len(data)] = data
-            self.slots[i] = (self.upper, len(data))
+```mermaid
+flowchart LR
+    H["header"] --- S0["slot 0"] --- S1["slot 1"] --- S2["slot 2"] --- F["free space"] --- T2["row 2"] --- T1["row 1"] --- T0["row 0"]
+    S0 -.-> T0
+    S1 -.-> T1
+    S2 -.-> T2
 ```
 
-Insert, delete and compaction:
+An example on an 8 KB page with an 8-byte header and a 4-byte slot. The rows `alpha` (5 bytes), `bravo-bravo` (11) and `charlie` (7) are inserted, then the second is deleted and the page is compacted. A slot is written as "(offset, length)":
 
-```python
-# (class SlottedPage from above)
-page = SlottedPage()
-for word in [b"alpha", b"bravo-bravo", b"charlie"]:
-    print("slot", page.insert(word), "free", page.free_space())
-page.delete(1)
-print("after delete: free", page.free_space(), "slots", page.slots)
-page.compact()
-print("after compact: free", page.free_space(), "slots", page.slots)
-print("slot 2 still reads:", page.read(2))
-```
+| Step | Free, bytes | Slots 0, 1, 2 |
+|---|---|---|
+| insert `alpha` | 8175 | (8187, 5) |
+| insert `bravo-bravo` | 8160 | (8187, 5), (8176, 11) |
+| insert `charlie` | 8149 | (8187, 5), (8176, 11), (8169, 7) |
+| delete slot 1 | 8149 | (8187, 5), dead, (8169, 7) |
+| compaction | 8160 | (8187, 5), dead, (8180, 7) |
 
-```text
-slot 0 free 8175
-slot 1 free 8160
-slot 2 free 8149
-after delete: free 8149 slots [(8187, 5), None, (8169, 7)]
-after compact: free 8160 slots [(8187, 5), None, (8180, 7)]
-slot 2 still reads: b'charlie'
-```
+The deletion added no free space: only the slot entry was removed and the bytes stayed. The space came back only with compaction, and the number of slot 2 was preserved: `charlie` is still found by it. Slot 1 stays "dead" and can be reused.
 
-After `delete` free space did not grow: only the slot entry was cleared, the bytes stayed. Space returned only at compaction (`compact`), and slot number 2 survived: a reader still finds `charlie`. Slot 1 stays "dead" and can be reused.
+How many rows fit on a page depends on their length and the overhead. For 100-byte rows each takes 104 (row and slot): `(8192 − 8) / 104` gives 78 rows and 72 free bytes.
 
-How many rows fit into a page depends on their length and overhead:
-
-```python
-# (class SlottedPage from above)
-page = SlottedPage()
-n = 0
-while page.insert(b"x" * 100) is not None:
-    n += 1
-print("100-byte rows per 8 KB page:", n, "free bytes left:", page.free_space())
-```
-
-```text
-100-byte rows per 8 KB page: 78 free bytes left: 72
-```
-
-78 rows of 100 bytes, because each row adds a 4-byte slot and the header takes 8 bytes.
 
 ## A real PostgreSQL page
 
@@ -269,83 +205,47 @@ SELECT (ctid::text::point)[0]::int AS page, count(*) AS rows FROM t2 GROUP BY 1 
 
 ## The buffer pool
 
-Reading a page from disk every time is slow. The **buffer pool** is a memory area of a fixed number of **frames**, each holding one page. The algorithm is simple: the requested page is already in the pool — a **hit**, otherwise — a **miss**: the page is read from disk and, if there are no free frames, one of the existing pages is evicted.
+Reading a page from disk every time is slow. The **buffer pool** is a memory area of a fixed number of **frames**, each holding one page. The algorithm is simple: the requested page is already in the pool — a **hit**, otherwise a **miss**: the page is read from disk and, if there are no free frames, one of the present pages is evicted.
 
-The classic eviction policy is LRU (least recently used): the page not accessed for the longest time leaves. A model:
+The classic eviction policy is LRU (least recently used): the page not accessed for the longest time goes out.
 
-```python
-from collections import OrderedDict
-
-class LRUPool:
-    def __init__(self, frames):
-        self.frames, self.cache = frames, OrderedDict()
-        self.hits = self.misses = 0
-
-    def get(self, page_id):
-        if page_id in self.cache:
-            self.cache.move_to_end(page_id)         # most recently used goes to the end
-            self.hits += 1
-        else:
-            self.misses += 1                        # a disk read
-            if len(self.cache) >= self.frames:
-                self.cache.popitem(last=False)      # evict the least recently used page
-            self.cache[page_id] = True
-
-    def ratio(self):
-        return self.hits / (self.hits + self.misses)
+```mermaid
+flowchart TD
+    Q["page request"] --> I{"is it in the pool?"}
+    I -->|yes| H["hit: move to the recent end"]
+    I -->|no| F{"is there a free frame?"}
+    F -->|no| E["evict the least recently used"]
+    F -->|yes| R["read from disk into the frame"]
+    E --> R
 ```
 
-A workload where 100 "hot" pages get 90% of reads and the other pages are scattered:
+The workload: a pool of 200 frames, 50,000 reads, 100 "hot" pages get 90% of them, the other 9900 pages are read uniformly. The hit ratio is 89.8%: the pool keeps all the hot pages and almost every read of a cold page is a miss. That is the gain of a cache: a pool of 200 pages (1.6 MB) served 90% of the reads.
 
-```python
-# (class LRUPool from above)
-import random
-random.seed(1)
-hot = list(range(100))                               # 100 hot pages get 90% of the reads
-cold = list(range(100, 10_000))
-pool = LRUPool(frames=200)
-for _ in range(50_000):
-    pool.get(random.choice(hot) if random.random() < 0.9 else random.choice(cold))
-print(f"hit ratio with a hot set: {pool.ratio():.1%}")
-```
-
-```text
-hit ratio with a hot set: 89.8%
-```
-
-About 90% hits: a 200-frame pool holds all hot pages, and each read of a cold page is a miss. This is the payoff of a cache: a pool of 200 pages (1.6 MB) served 90% of reads.
 
 ## A scan breaks the cache
 
-One full read of a large table (a seq scan) passes hundreds of pages that will not be needed again through the pool and evicts the hot ones:
+A single full read of a big table (a seq scan) passes through the pool hundreds of pages that will not be needed again and evicts the hot ones.
 
-```python
-# (class LRUPool from above)
-import random
-random.seed(1)
-hot = list(range(100))
-pool = LRUPool(frames=200)
-def workload(scan):
-    for _ in range(20_000):
-        pool.get(random.choice(hot))
-    if scan:
-        for p in range(100_000, 100_000 + 300):    # one table scan of 300 pages
-            pool.get(p)
-    pool.hits = pool.misses = 0
-    for _ in range(5_000):
-        pool.get(random.choice(hot))
-    return pool.misses
-print("disk reads for 5000 hot reads, no scan:     ", workload(False))
-pool = LRUPool(frames=200)
-print("disk reads for 5000 hot reads, after a scan:", workload(True))
+```mermaid
+sequenceDiagram
+    participant Q as Queries
+    participant P as LRU pool (200 frames)
+    participant D as Disk
+    Q->>P: 20,000 reads of hot pages
+    Q->>P: a scan of 300 pages
+    P->>D: 300 reads
+    Note over P: all 100 hot pages evicted
+    Q->>P: 5000 reads of hot pages
+    P->>D: 100 reads again
 ```
 
-```text
-disk reads for 5000 hot reads, no scan:      0
-disk reads for 5000 hot reads, after a scan: 100
-```
+| 5000 hot reads after warm-up | Disk accesses |
+|---|---|
+| without a scan | 0 |
+| after a scan of 300 pages | 100 |
 
-Before the scan, 5000 hot reads did not touch the disk once. After a scan of 300 pages the 200-frame pool evicted **all** 100 hot pages, and each had to be read again. Real DBMSs defend against this (see the advanced level).
+A scan of 300 pages evicted **all** 100 hot pages from a pool of 200 frames, and each had to be read again. Real database systems protect themselves against this (see the advanced level).
+
 
 ## Takeaways
 

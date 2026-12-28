@@ -7,9 +7,9 @@ doc: advanced
 slug: 14-spanner-and-newsql
 part: 3
 tags: [spanner, newsql, truetime, commit-wait, external-consistency, distributed-sql, snapshot-isolation, two-phase-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Spanner and NewSQL: advanced theory
@@ -20,100 +20,66 @@ updated: 2026-12-16
 
 ## Snapshot reads
 
-All changes of a transaction get **one** timestamp, and old versions are kept ([MVCC](../../../databases-internals/modules/07-mvcc/basics.en.md)). A read "as of `t`" sees a consistent state without locks.
+All changes of a transaction get **one** timestamp and the old versions are kept ([MVCC](../../../databases-internals/modules/07-mvcc/basics.en.md)). A read "as of `t`" sees a consistent state without locks. A transfer of 30 with timestamp 20:
 
-```python
-class Versioned:
-    def __init__(self):
-        self.versions = {}                   # key -> [(commit_ts, value)], ascending
-    def write(self, ts, **changes):
-        for k, v in changes.items():
-            self.versions.setdefault(k, []).append((ts, v))
-    def read(self, key, ts):
-        return [v for t, v in self.versions[key] if t <= ts][-1]
+| Versions | alice | bob |
+|---|---|---|
+| ts 10 | 100 | 0 |
+| ts 20 | 70 | 30 |
 
-db = Versioned()
-db.write(10, alice=100, bob=0)
-db.write(20, alice=70, bob=30)               # a transfer: both rows get ONE commit timestamp
-for ts in (15, 20, 25):
-    a, b = db.read("alice", ts), db.read("bob", ts)
-    print(f"snapshot at {ts}: alice={a} bob={b} total={a + b}")
-```
-
-```text
-snapshot at 15: alice=100 bob=0 total=100
-snapshot at 20: alice=70 bob=30 total=100
-snapshot at 25: alice=70 bob=30 total=100
-```
+| Snapshot at | alice | bob | sum |
+|---|---|---|---|
+| 15 | 100 | 0 | 100 |
+| 20 | 70 | 30 | 100 |
+| 25 | 70 | 30 | 100 |
 
 The sum holds at any timestamp: the transfer is visible as a whole or not at all. Such reads can run on the nearest replica if it has already caught up to `t` (Spanner calls this safe time ⚠️).
 
+
 ## The price of commit across geography
 
-Latency is set by the distance to a majority of replicas.
+Latency is defined by the distance to a majority of replicas: the group leader waits for the fastest followers that together with it make a majority. Illustrative RTTs: eu–us 90 ms, eu–asia 160, us–asia 110, eu–eu2 10.
 
-```python
-def quorum_rtt(leader, replicas, rtt):
-    """Time until a Paxos group leader has a majority (itself plus the fastest followers)."""
-    others = sorted(rtt[frozenset((leader, r))] for r in replicas if r != leader)
-    return others[len(replicas) // 2 - 1]
-
-rtt = {frozenset(p): ms for p, ms in {("eu", "us"): 90, ("eu", "asia"): 160, ("us", "asia"): 110,
-                                      ("eu", "eu2"): 10, ("eu2", "us"): 95, ("eu2", "asia"): 165}.items()}
-for name, group in (("3 regions", ["eu", "us", "asia"]), ("2 close + 1 far", ["eu", "eu2", "us"])):
-    q = quorum_rtt("eu", group, rtt)
-    print(f"{name:16} one-group commit ~{q} ms, two-group 2PC (prepare + commit record) ~{2 * q} ms")
+```mermaid
+flowchart LR
+    subgraph far["3 regions"]
+        L1["eu (leader)"] -->|90| U1[us]
+        L1 -.->|160| A1[asia]
+    end
+    subgraph near["2 close + 1 far"]
+        L2["eu (leader)"] -->|10| E2[eu2]
+        L2 -.->|90| U2[us]
+    end
 ```
 
-```text
-3 regions        one-group commit ~90 ms, two-group 2PC (prepare + commit record) ~180 ms
-2 close + 1 far  one-group commit ~10 ms, two-group 2PC (prepare + commit record) ~20 ms
-```
+| Replica placement | Commit in one group | 2PC over two groups (prepare + commit record) |
+|---|---|---|
+| eu, us, asia | ~90 ms | ~180 ms |
+| eu, eu2, us | ~10 ms | ~20 ms |
 
-Two close replicas and one far one give fast commits, but losing the region with two replicas leaves the group without a majority. 2PC adds another replication round. The numbers in the model are made-up RTTs; real systems merge and parallelize rounds (parallel commits in CockroachDB, for example ⚠️). On choosing, see [PACELC](../07-cap-and-pacelc/basics.en.md).
+Two close replicas and one far one give a fast commit, but losing the region with two replicas deprives the group of a majority. 2PC adds one more round of replication. Real systems combine and parallelize the rounds (for example parallel commits in CockroachDB ⚠️). The way to choose is [PACELC](../07-cap-and-pacelc/basics.en.md).
+
 
 ## Retrying transactions
 
-Under serializable isolation the system may abort a transaction because of a conflict. The application must retry the **whole** transaction, reads included.
+Under serializable isolation the system is entitled to abort a transaction because of a conflict. The application must retry the **whole** transaction, reads included.
 
-```python
-class Conflict(Exception):
-    pass
-
-class Store:
-    def __init__(self):
-        self.value, self.version = 0, 0
-    def read(self):
-        return self.value, self.version
-    def commit(self, new, seen_version):
-        if seen_version != self.version:
-            raise Conflict
-        self.value, self.version = new, self.version + 1
-
-def transfer(store, interfere, attempts=3):
-    for attempt in range(1, attempts + 1):
-        value, version = store.read()        # the whole read-modify-write is inside the loop
-        interfere(attempt)
-        try:
-            store.commit(value + 10, version)
-            return attempt
-        except Conflict:
-            continue
-    raise Conflict
-
-s = Store()
-def other(attempt):
-    if attempt == 1:
-        s.commit(s.value + 1, s.version)     # a concurrent transaction wins the first round
-
-print("committed on attempt", transfer(s, other), "value:", s.value)
+```mermaid
+sequenceDiagram
+    participant A as Transaction A (+10)
+    participant S as Store
+    participant B as Transaction B (+1)
+    A->>S: read: value 0, version 0
+    B->>S: commit: value 1, version 1
+    A->>S: commit "10", had read version 0
+    S-->>A: conflict
+    A->>S: retry — read: value 1, version 1
+    A->>S: commit "11", had read version 1
+    S-->>A: success on the second attempt
 ```
 
-```text
-committed on attempt 2 value: 11
-```
+The competitor changed the value during the first attempt; the second read it anew and did not lose its change. Retrying only the write of "10" would overwrite the change of `B`. External effects (emails, payments) inside such a loop are repeated — they are moved out through an [outbox](../10-distributed-transactions/basics.en.md).
 
-A competitor changed the value during the first attempt; the second read again and did not lose that change. External effects (emails, payments) inside such a loop would repeat — take them out through an [outbox](../10-distributed-transactions/basics.en.md).
 
 ## Without atomic clocks
 

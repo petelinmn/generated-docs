@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, memory-allocator, fragmentation, segmentation, memory-leak]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Управление памятью: экспертная теория
@@ -100,20 +100,14 @@ print(len(registry))
 
 ### Двойное освобождение
 
-```python
-free_list = [1, 2, 3]
+| Шаг | Список свободных блоков |
+|---|---|
+| начало | 1, 2, 3 |
+| `release(9)` | 1, 2, 3, 9 |
+| `release(9)` ещё раз | 1, 2, 3, 9, 9 |
+| два запроса блока | оба получают 9 |
 
-def release(block):
-    free_list.append(block)
-
-release(9)
-release(9)                                      # double free
-print(free_list.pop(), free_list.pop())         # two owners get the same block
-```
-
-```text
-9 9
-```
+Два владельца получают один и тот же блок и портят данные друг друга.
 
 ### Объекты крупнее данных
 

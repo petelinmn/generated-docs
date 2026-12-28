@@ -8,14 +8,14 @@ slug: 02-btree
 part: 1
 tags: [btree, b-plus-tree, index, page-split, leaf-density, deduplication, amcheck, fan-out, uuid-keys]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: b-trees
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Calculation tasks and checks in a database; answers are under spoilers.
 
 ## 1. Tree height
 
@@ -23,29 +23,29 @@ How many levels does a B-tree need for 50 million keys at fan-out 250? And for 2
 
 <details><summary>Hint</summary>
 
-`ceil(log(n, fanout))`.
+The height is `ceil(log_fanout(n))`.
 
 </details>
 
 <details><summary>Solution</summary>
 
-`math.ceil(math.log(50e6, 250))` = 4; `math.ceil(math.log(20e9, 250))` = 5. Data grew 400-fold and there is one more level.
+For 50 million: `250³ ≈ 15.6·10⁶ < 50·10⁶ ≤ 250⁴`, 4 levels; for 20 billion: `250⁴ ≈ 3.9·10⁹ < 20·10⁹ ≤ 250⁵`, 5 levels. Data grew 400-fold and there is one more level.
 
 </details>
 
-## 2. Delete in the model
+## 2. Deletion without rebalancing
 
-Add a `delete(key)` method to `BPlusTree` that removes a key from a leaf without rebalancing, and show that `search` no longer finds it and `range` skips it.
+Key 6 is deleted from the tree of the picture in the basics without rebalancing. What changes and what do a search for 6 and the range 5–10 return?
 
 <details><summary>Hint</summary>
 
-Find the leaf and remove the element from `keys` and `kids` by index.
+Do the root separators need to change?
 
 </details>
 
 <details><summary>Solution</summary>
 
-`leaf, _ = self._find_leaf(key); i = leaf.keys.index(key); del leaf.keys[i]; del leaf.kids[i]`. Leaves may become half empty — real DBMSs leave that to `VACUUM`.
+The search goes down to the leaf `5 6 7` and removes the key with its value: `5 7` remains. The separators do not change. A search for 6 finds nothing, the range 5–10 returns 5, 7, 10. Leaves may become half empty; real database systems leave the cleanup for later (`VACUUM` in PostgreSQL).
 
 </details>
 

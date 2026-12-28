@@ -7,9 +7,9 @@ doc: basics
 slug: 11-crdt
 part: 2
 tags: [crdt, conflict-resolution, last-write-wins, or-set, g-counter, operational-transformation, eventual-consistency, replication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # CRDT и разрешение конфликтов: базовая теория
@@ -20,11 +20,11 @@ updated: 2026-12-24
 
 **Пререквизиты:** [Модели согласованности](../06-consistency-models/basics.ru.md), [Время и порядок событий](../02-time-and-ordering/basics.ru.md) · **Время:** ~3 ч
 
-Если реплики принимают записи **независимо** (без лидера или в нескольких датацентрах), они неизбежно получат **конкурентные** изменения. Их нужно слить так, чтобы все реплики пришли к одному состоянию. **CRDT** (conflict-free replicated data type) — структура данных, в которую это слияние встроено. Вывод скопирован из запуска на Python 3.14. Блоки кода выполняются по порядку в одном файле: следующий использует определения предыдущих.
+Если реплики принимают записи **независимо** (без лидера или в нескольких датацентрах), они неизбежно получат **конкурентные** изменения. Их нужно слить так, чтобы все реплики пришли к одному состоянию. **CRDT** (conflict-free replicated data type) — структура данных, в которую это слияние встроено.
 
 ## О чём этот модуль
 
-В [модуле 02](../02-time-and-ordering/basics.ru.md) корзина на двух устройствах потеряла бы товар при политике «последняя запись побеждает», а векторные часы только обнаруживали конфликт, оставляя слияние программе. CRDT (conflict-free replicated data type) — структура данных, у которой слияние устроено так, что любые копии независимо от порядка и числа обменов сходятся к одному состоянию без координации. Модуль показывает такое слияние на корзине (множество с удалением) и на счётчике лайков, объясняет три свойства слияния и цену: служебные метки, которые накапливаются. Сквозной пример — корзина на трёх устройствах без связи. Опирается на [модуль 02](../02-time-and-ordering/basics.ru.md) (одновременные правки) и [модуль 06](../06-consistency-models/basics.ru.md) (согласованность в конечном счёте); множества и словари — из [трека Python](../../../python/modules/08-comprehensions-and-functional/basics.ru.md).
+В [модуле 02](../02-time-and-ordering/basics.ru.md) корзина на двух устройствах потеряла бы товар при политике «последняя запись побеждает», а векторные часы только обнаруживали конфликт, оставляя слияние программе. CRDT (conflict-free replicated data type) — структура данных, у которой слияние устроено так, что любые копии независимо от порядка и числа обменов сходятся к одному состоянию без координации. Модуль показывает такое слияние на корзине (множество с удалением) и на счётчике лайков, объясняет три свойства слияния и цену: служебные метки, которые накапливаются. Сквозной пример — корзина на трёх устройствах без связи. Опирается на [модуль 02](../02-time-and-ordering/basics.ru.md) (одновременные правки) и [модуль 06](../06-consistency-models/basics.ru.md) (согласованность в конечном счёте).
 
 К концу модуля читатель умеет:
 
@@ -37,90 +37,77 @@ updated: 2026-12-24
 
 Обычное число слить нельзя: если обе реплики прибавили к нему, `max` потеряет приращение, а сложение посчитает общее прошлое дважды. **G-Counter** (grow-only counter) хранит отдельный слот на каждую реплику.
 
-```python
-class GCounter:
-    def __init__(self, me):
-        self.me, self.counts = me, {}
-    def inc(self, n=1):
-        self.counts[self.me] = self.counts.get(self.me, 0) + n       # a replica only grows its own slot
-    def merge(self, other):
-        for k, v in other.counts.items():
-            self.counts[k] = max(self.counts.get(k, 0), v)           # max: repeating a merge changes nothing
-    def value(self):
-        return sum(self.counts.values())
+| Правило | Что делает |
+|---|---|
+| приращение | реплика растит только свой слот |
+| слияние | по каждому слоту берётся максимум |
+| значение | сумма слотов |
 
-a, b = GCounter("a"), GCounter("b")
-a.inc(); a.inc(); b.inc()                                            # concurrent increments
-a.merge(b); b.merge(a); a.merge(b)                                   # repeated merge on purpose
-print(a.value(), b.value(), sorted(a.counts.items()))
-```
-
-```text
-3 3 [('a', 2), ('b', 1)]
+```mermaid
+sequenceDiagram
+    participant A as Реплика a
+    participant B as Реплика b
+    Note over A: +1, +1: {a: 2}
+    Note over B: +1: {b: 1}
+    A->>B: {a: 2}
+    B->>A: {a: 2, b: 1}
+    A->>B: {a: 2, b: 1} повторно
+    Note over A,B: у обеих {a: 2, b: 1}, значение 3
 ```
 
 Обе реплики видят 3, хотя слияние выполнялось повторно: максимум по слоту не меняется от повтора.
 
+
 ## Last-writer-wins и его цена
 
-**LWW-регистр** (last-writer-wins) хранит значение с меткой времени и оставляет значение с большей меткой. Идентификатор реплики разрывает ничьи, чтобы все выбрали одно и то же.
+**LWW-регистр** (last-writer-wins) хранит значение с меткой времени и при слиянии оставляет значение с большей меткой. Идентификатор реплики разрывает ничьи, чтобы все выбрали одно и то же: сравниваются тройки (метка, реплика, значение).
 
-```python
-def lww(x, y):
-    """Last-writer-wins register: (timestamp, replica, value); the replica id breaks ties."""
-    return max(x, y)
+| Запись | Метка | Когда сделана на самом деле |
+|---|---|---|
+| a: «cart: book» | 105 (часы спешат) | раньше |
+| b: «cart: book, pen» | 101 | **позже** |
 
-first = (105, "a", "cart: book")        # replica a has a clock that runs ahead
-second = (101, "b", "cart: book, pen")  # written LATER in real time, on a slower clock
-print(lww(first, second)[2])
-print(lww(second, first)[2])
-```
-
-```text
-cart: book
-cart: book
+```mermaid
+flowchart LR
+    A["(105, a, book)"] --> M{большая метка}
+    B["(101, b, book, pen)"] --> M
+    M --> R["book: на обеих репликах, в любом порядке слияния"]
 ```
 
 Реплики сошлись — но на **старом** значении: у реплики `a` часы спешат, и запись `b`, сделанная позже, пропала без ошибки. Про часы см. [время и порядок](../02-time-and-ordering/basics.ru.md).
+
 
 ## Множество с удалением: OR-Set
 
 С множеством сложнее: что сильнее, конкурентные «добавить» и «удалить»? **OR-Set** (observed-remove set) отвечает: удаление действует только на те добавления, которые реплика **видела**. Каждое добавление получает уникальный тег.
 
-```python
-class ORSet:
-    """Observed-remove set: every add gets a unique tag; remove deletes only the tags it has seen."""
-    def __init__(self, me):
-        self.me, self.n, self.adds, self.removed = me, 0, set(), set()
-    def add(self, x):
-        self.n += 1
-        self.adds.add((x, f"{self.me}{self.n}"))
-    def remove(self, x):
-        self.removed |= {t for e, t in self.adds if e == x}
-    def merge(self, o):
-        self.adds |= o.adds
-        self.removed |= o.removed
-    def value(self):
-        return sorted({e for e, t in self.adds if t not in self.removed})
+| Операция | Что меняется в состоянии |
+|---|---|
+| добавить `x` | в `adds` появляется пара (x, новый тег) |
+| удалить `x` | в `removed` переносятся все **видимые** теги `x` |
+| слияние | объединение `adds` и объединение `removed` |
+| значение | элементы, у которых есть хотя бы один неудалённый тег |
 
-a, b = ORSet("a"), ORSet("b")
-a.add("milk"); b.merge(a)
-a.remove("milk")                 # a removes what it has seen
-b.add("milk")                    # b adds again concurrently
-a.merge(b); b.merge(a)
-print("concurrent add vs remove:", a.value(), b.value())
-a.remove("milk"); b.merge(a)
-print("after a remove that saw both tags:", a.value(), b.value())
-print("metadata kept:", len(a.adds), "add tags,", len(a.removed), "tombstones, value size", len(a.value()))
+```mermaid
+sequenceDiagram
+    participant A as Реплика a
+    participant B as Реплика b
+    Note over A: add milk, тег a1
+    A->>B: слияние
+    Note over A: remove milk: удалён a1
+    Note over B: add milk, тег b1
+    B->>A: слияние
+    A->>B: слияние
+    Note over A,B: milk есть: тег b1 удаление не видело
 ```
 
-```text
-concurrent add vs remove: ['milk'] ['milk']
-after a remove that saw both tags: [] []
-metadata kept: 2 add tags, 2 tombstones, value size 0
-```
+| Шаг | Значение | Что хранится |
+|---|---|---|
+| конкурентные remove и add | milk | теги a1, b1; удалён a1 |
+| remove после того, как реплика видела оба тега | пусто | 2 тега добавлений и 2 надгробия |
 
 Конкурентное добавление пережило удаление (семантика add-wins). Обратите внимание на последнюю строку: значение пустое, а теги и надгробия (tombstones) остались.
+
 
 ## Что запомнить
 
@@ -145,95 +132,39 @@ flowchart LR
 
 ## Сценарий: корзина на трёх устройствах
 
-`ORSet` хранит добавления с уникальными метками (`p1`, `l1`, ...) и множество удалённых меток; удаление касается только тех меток, которые реплика видела. `PNCounter` — два растущих счётчика (прибавления и убавления). Телефон добавляет книгу и ручку, ноутбук — книгу и чернила, планшет получает данные телефона и убирает ручку. Затем проверяются порядок слияния (все шесть перестановок), повторное слияние, конфликт добавления и удаления и счётчик с убавлением. Скрипт `crdt.py` использует только стандартную библиотеку (Python 3.13):
+Три устройства правят одну корзину без связи: телефон добавляет книгу и ручку, ноутбук — книгу и чернила, планшет получает данные телефона и убирает ручку.
 
-```python
-from itertools import permutations
-
-class ORSet:
-    """Observed-remove set: every add gets a unique tag; remove deletes only the tags it has seen."""
-    def __init__(self, me):
-        self.me, self.n, self.adds, self.removed = me, 0, set(), set()
-    def add(self, x):
-        self.n += 1
-        self.adds.add((x, f"{self.me}{self.n}"))
-    def remove(self, x):
-        self.removed |= {t for e, t in self.adds if e == x}
-    def merge(self, o):
-        self.adds |= o.adds
-        self.removed |= o.removed
-    def value(self):
-        return sorted({e for e, t in self.adds if t not in self.removed})
-    def copy(self):
-        c = ORSet(self.me)
-        c.n, c.adds, c.removed = self.n, set(self.adds), set(self.removed)
-        return c
-
-class PNCounter:
-    """Counter that supports decrements: two grow-only maps, one for increments, one for decrements."""
-    def __init__(self, me):
-        self.me, self.p, self.n = me, {}, {}
-    def inc(self, k=1): self.p[self.me] = self.p.get(self.me, 0) + k
-    def dec(self, k=1): self.n[self.me] = self.n.get(self.me, 0) + k
-    def merge(self, o):
-        for mine, theirs in ((self.p, o.p), (self.n, o.n)):
-            for r, v in theirs.items():
-                mine[r] = max(mine.get(r, 0), v)
-    def value(self): return sum(self.p.values()) - sum(self.n.values())
-
-# three devices edit the same cart while offline
-phone, laptop, tablet = ORSet("p"), ORSet("l"), ORSet("t")
-phone.add("book"); phone.add("pen")
-laptop.add("book")                                   # the same product added independently
-tablet.merge(phone); tablet.remove("pen")             # the tablet saw the pen and removed it
-laptop.add("ink")
-
-print("1. every merge order gives the same cart")
-results = set()
-for order in permutations([phone, laptop, tablet]):
-    r = ORSet("server")
-    for replica in order:
-        r.merge(replica)
-    results.add(tuple(r.value()))
-print("  distinct results over 6 orders:", results)
-
-print("2. merging twice changes nothing (idempotent)")
-r = ORSet("server"); [r.merge(x) for x in (phone, laptop, tablet)]
-before = r.value(); [r.merge(x) for x in (phone, laptop, tablet)]
-print("  same after repeating:", before == r.value(), before)
-
-print("3. a concurrent add survives a remove that did not see it")
-a, b = ORSet("a"), ORSet("b")
-a.add("pen"); b.merge(a)
-a.remove("pen"); b.add("pen")
-a.merge(b); b.merge(a)
-print("  pen present on both:", a.value(), b.value())
-
-print("4. counter with decrements (likes)")
-x, y = PNCounter("x"), PNCounter("y")
-x.inc(5); y.inc(3); y.dec(1); x.dec(2)
-x.merge(y); y.merge(x); x.merge(y)
-print("  value:", x.value(), y.value())
+```mermaid
+flowchart TD
+    P["телефон: book p1, pen p2"] --> S[слияние]
+    L["ноутбук: book l1, ink l2"] --> S
+    T["планшет: видел p1, p2; удалил p2"] --> S
+    S --> R["book (p1, l1), ink (l2); pen удалена"]
 ```
 
-```text
-1. every merge order gives the same cart
-  distinct results over 6 orders: {('book', 'ink')}
-2. merging twice changes nothing (idempotent)
-  same after repeating: True ['book', 'ink']
-3. a concurrent add survives a remove that did not see it
-  pen present on both: ['pen'] ['pen']
-4. counter with decrements (likes)
-  value: 5 5
-```
+| Проверка | Что получается |
+|---|---|
+| все шесть порядков слияния трёх реплик | один результат: book, ink |
+| повторное слияние тех же реплик | ничего не меняется |
+| `a` удалил ручку, а `b` одновременно добавил её снова | ручка есть на обеих |
+
+Счётчик с убавлением (**PN-Counter**, лайки) — два растущих счётчика: прибавления и убавления.
+
+| Реплика | Прибавила | Убавила |
+|---|---|---|
+| x | 5 | 2 |
+| y | 3 | 1 |
+| после слияния на обеих | 8 | 3 → значение 5 |
+
 
 ### Разбор
 
-- Блок 1: из шести порядков слияния получился один результат — `book`, `ink`. Книга есть, потому что устройства добавили её независимо (две метки: `p1` и `l1`), а ручки нет: планшет видел метку `p2` и её удалил. Результат не зависит от порядка (коммутативность, ассоциативность), поэтому серверу не нужно упорядочивать приходящие обновления.
-- Блок 2: повторное слияние тех же реплик ничего не меняет (идемпотентность): объединение множеств не растёт от повторов. Это важно, потому что сеть может доставить обновление дважды, и учёт «обработано ли уже» не нужен.
-- Блок 3: `a` удалил ручку, которую видел, а `b` одновременно добавил новую (с другой меткой). После слияния ручка осталась на обеих репликах: «добавление побеждает». Это сознательный выбор семантики: пользователь, добавивший товар, не хочет, чтобы его правку затёрло чужое удаление. Для других задач выбирают обратное.
-- Блок 4: счётчик с убавлениями собран из двух растущих (`inc` — одна карта, `dec` — другая) и берёт максимум по каждой реплике: итог `5 + 3 − 1 − 2 = 5` на обеих копиях. Простое число слить нельзя: максимум терял бы прибавления, а сумма считала бы общее прошлое дважды.
+- Порядки слияния: из шести порядков получился один результат — book, ink. Книга есть, потому что устройства добавили её независимо (две метки: `p1` и `l1`), а ручки нет: планшет видел метку `p2` и её удалил. Результат не зависит от порядка (коммутативность, ассоциативность), поэтому серверу не нужно упорядочивать приходящие обновления.
+- Повторное слияние тех же реплик ничего не меняет (идемпотентность): объединение множеств не растёт от повторов. Это важно, потому что сеть может доставить обновление дважды, и учёт «обработано ли уже» не нужен.
+- Конфликт добавления и удаления: `a` удалил ручку, которую видел, а `b` одновременно добавил новую (с другой меткой). После слияния ручка осталась на обеих репликах: «добавление побеждает». Это сознательный выбор семантики: пользователь, добавивший товар, не хочет, чтобы его правку затёрло чужое удаление. Для других задач выбирают обратное.
+- Счётчик с убавлениями собран из двух растущих (прибавления — одна карта, убавления — другая) и берёт максимум по каждой реплике: итог `5 + 3 − 1 − 2 = 5` на обеих копиях. Простое число слить нельзя: максимум терял бы прибавления, а сумма считала бы общее прошлое дважды.
 - Цена: метки и «надгробия» (удалённые метки) копятся даже после удаления товара, поэтому в промышленных CRDT их периодически очищают, когда все реплики подтвердили получение. Кроме того, не любую операцию можно сделать CRDT: «баланс не меньше нуля» требует координации.
+
 
 ## Когда что использовать
 
@@ -249,18 +180,19 @@ print("  value:", x.value(), y.value())
 
 ## Попробуйте сами
 
-1. Пусть планшет, не получив данных телефона, удаляет «book». Исчезнет ли книга после слияния?
-2. Добавьте ручку заново после удаления на одной реплике. Что будет в корзине?
-3. Что вернёт `PNCounter("c")` после одного `dec()`?
+1. Планшет, не получив данных телефона, удаляет «book». Исчезнет ли книга после слияния?
+2. Ручку удалили на одной реплике и там же добавили заново. Что будет в корзине?
+3. Какое значение у нового PN-Counter после одного убавления?
 
 <details>
 <summary>Ответы</summary>
 
-1. Нет: у планшета нет меток книги, его удаление пусто, и `value()` по-прежнему показывает `book`. Нельзя удалить то, чего не видел.
-2. `['pen']`: новое добавление получает новую метку, а удалены только старые.
+1. Нет: у планшета нет меток книги, его удаление пусто, и значение по-прежнему содержит book. Нельзя удалить то, чего не видел.
+2. Ручка есть: новое добавление получает новую метку, а удалены только старые.
 3. `-1`: счётчик допускает отрицательные значения; ограничение «не ниже нуля» в него встроить нельзя без координации.
 
 </details>
+
 
 ## Итоги
 

@@ -7,9 +7,9 @@ doc: expert
 slug: 15-byzantine-faults
 part: 3
 tags: [byzantine-faults, bft, pbft, quorum, consensus, blockchain, proof-of-work, message-authentication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Byzantine faults: expert theory
@@ -30,7 +30,7 @@ updated: 2026-12-16
 
 **Where BFT is not needed.** Inside one organization's datacenter people usually choose crash-fault consensus and guard against data corruption with checksums and against compromise with access control.
 
-> ⚠️ Verify: HotStuff, proof of stake and lower bounds are described from papers; equivocation, quorum intersection, the simplified PBFT, MAC and the hash chain were verified by running.
+> ⚠️ Verify: HotStuff, proof of stake and lower bounds are described from papers; equivocation, quorum intersection, PBFT, signatures and the hash chain are explained in a simplified form.
 
 ## Reference
 
@@ -95,7 +95,7 @@ Arbitrary, including malicious and contradictory, behaviour of a node.
 
 <details><summary>Answer</summary>
 
-Quorums do not intersect in an honest node (verified for n=3).
+Quorums do not intersect in an honest node (for n=3).
 
 </details>
 

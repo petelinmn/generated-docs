@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, assembly, call-stack, calling-convention, abi]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Ассемблер и вызовы функций: экспертная теория
@@ -46,22 +46,14 @@ updated: 2026-12-08
 
 ### Переполнение буфера затирает адрес возврата
 
-```python
-memory = bytearray(16)
-memory[8:16] = (0x401000).to_bytes(8, "little")       # saved return address
-
-def unsafe_copy(data):
-    memory[0:len(data)] = data                         # no length check: buffer is only 8 bytes
-
-unsafe_copy(b"A" * 8 + (0xDEADBEEF).to_bytes(8, "little"))
-print(hex(int.from_bytes(memory[8:16], "little")))
-```
-
 ```text
-0xdeadbeef
+address   0                7 8               15
+          [ buffer, 8 bytes ][ return address  ]   0x401000
+copy 16 bytes without a length check:
+          [ 41 41 41 41 ... ][ 0xDEADBEEF      ]   the return address is replaced
 ```
 
-Это модель на `bytearray`. В реальности защищают канарейки стека, запрет исполнения данных, ASLR и теневые стеки.
+Это схема. В реальности защищают канарейки стека, запрет исполнения данных, ASLR и теневые стеки.
 
 ### Хвостовая рекурсия не бесплатна везде
 
@@ -83,16 +75,10 @@ CPython does not eliminate tail calls into loops
 
 ### Таблица вместо цепочки
 
-```python
-def classify(n):
-    return {0: "zero", 1: "one", 2: "two", 3: "three"}.get(n, "many")      # a lookup instead of a chain
-
-print(classify(2), classify(9))
-```
-
-```text
-two many
-```
+| `n` | Цепочка сравнений | Таблица |
+|---|---|---|
+| 2 | проверки 0, 1, 2 | один переход по индексу: `two` |
+| 9 | проверки 0, 1, 2, 3 | вне диапазона: `many` |
 
 Компиляторы делают то же самое для плотных `switch`.
 

@@ -8,18 +8,18 @@ slug: 14-other-index-structures
 part: 3
 tags: [hash-index, gin, gist, brin, bitmap-index, inverted-index, full-text-search, r-tree, trigram, exclusion-constraint, bloom-filter]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: other index structures
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and database tasks; answers are under spoilers.
 
 ## 1. Bitmaps
 
-Build bitmap indexes over three columns and solve `A AND (B OR C)` with bitwise operations. Compare with a full scan.
+Build masks for three conditions A, B and C over eight rows and solve `A AND (B OR C)` with bitwise operations. How do you check the answer?
 
 <details><summary>Hint</summary>
 
@@ -29,13 +29,13 @@ Build bitmap indexes over three columns and solve `A AND (B OR C)` with bitwise 
 
 <details><summary>Solution</summary>
 
-`hits = bm_a[x] & (bm_b[y] | bm_c[z])`; the check is a sum over rows with the same conditions; `hits.bit_count()` matches.
+First the `OR` of masks B and C, then `AND` with mask A. To check, walk the rows and apply the same condition: the set of row numbers matches.
 
 </details>
 
 ## 2. An inverted index with phrases
 
-Extend the index with word positions and implement phrase search for "quick brown".
+How would you extend the inverted index with word positions to find the phrase "quick brown"?
 
 <details><summary>Hint</summary>
 

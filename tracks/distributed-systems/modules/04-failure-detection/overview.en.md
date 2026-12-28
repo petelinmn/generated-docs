@@ -8,9 +8,9 @@ slug: 04-failure-detection
 part: 1
 levels: [1, 2, 3, 4]
 tags: [failure-detector, heartbeat, phi-accrual, gossip, swim, membership, completeness, accuracy, suspicion]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Failure detection
@@ -33,14 +33,18 @@ A failure detector gives suspicions, not knowledge: completeness (a failure is n
 
 ## Minimal example
 
-```python
-gaps = heartbeat_gaps(20_000, 40, seed=11)
-print(evaluate(gaps, fixed_threshold, 250)[0], evaluate(gaps, phi_threshold, 8)[0])
+A noisy network, 20,000 heartbeats of a live node (the model from the basics):
+
+| Detector | False alarms |
+|---|---|
+| fixed timeout 250 ms | 103 |
+| φ = 8 | 5 |
+
+```mermaid
+flowchart LR
+    H[heartbeats] --> D[detector] --> S[suspicion] --> A[action with a fencing token]
 ```
 
-```text
-103 5
-```
 
 ## When to use and when not to
 

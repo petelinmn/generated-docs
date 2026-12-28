@@ -8,9 +8,9 @@ slug: 13-dynamo-and-leaderless
 part: 3
 levels: [1, 2, 3, 4]
 tags: [leaderless, dynamo, quorum, sloppy-quorum, hinted-handoff, read-repair, anti-entropy, merkle-tree, tombstone]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Leaderless systems
@@ -32,14 +32,13 @@ In leaderless (Dynamo-style) systems a client or a coordinator writes to several
 
 ## Minimal example
 
-```python
-nodes["B"].up = nodes["C"].up = False
-print(write("k", 1, "v1"), write("k", 2, "v2", sloppy=True))
-```
+`N = 3`, `W = 2`, home nodes `B` and `C` are unreachable:
 
-```text
-False True
-```
+| Mode | Write |
+|---|---|
+| strict quorum | rejected: only `A` is reachable |
+| sloppy quorum | accepted: spare nodes with hints answer instead of `B` and `C` |
+
 
 ## When to use and when not to
 

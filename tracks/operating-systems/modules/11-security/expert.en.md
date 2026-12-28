@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, access-control, least-privilege, sandbox, memory-protection]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # OS protection and security: expert
@@ -48,17 +48,12 @@ updated: 2026-12-08
 
 ### The owner does not inherit others' rights
 
-```python
-def mode_check(mode, is_owner):
-    bits = mode >> 6 if is_owner else mode
-    return bool(bits & 4)
+Mode `0o044`: the group and others may read, the owner may not.
 
-print(mode_check(0o044, is_owner=True), mode_check(0o044, is_owner=False))
-```
-
-```text
-False True
-```
+| Who | Bits checked | Read |
+|---|---|---|
+| the owner | the owner bits only: `---` | denied |
+| a stranger | the others bits: `r--` | allowed |
 
 ### Environment variables are inherited
 
@@ -79,21 +74,18 @@ s3cret None
 
 ### The confused deputy
 
-```python
-FILES = {"/home/ann/report": "ann", "/etc/passwd": "root"}
-
-def backup_service(requester, path, check_requester):
-    if check_requester and FILES[path] != requester:
-        return "denied"
-    return f"copied {path}"                 # the service itself may read everything
-
-print(backup_service("ann", "/etc/passwd", False))
-print(backup_service("ann", "/etc/passwd", True))
-```
-
-```text
-copied /etc/passwd
-denied
+```mermaid
+sequenceDiagram
+    participant A as ann
+    participant S as Backup service (reads everything)
+    participant F as /etc/passwd (owned by root)
+    A->>S: copy /etc/passwd
+    alt the service's rights are checked
+        S->>F: read: the service may
+        S-->>A: a copy of someone else's file
+    else the requester's rights are checked
+        S-->>A: denied
+    end
 ```
 
 A privileged service must check the requester's rights, not its own.

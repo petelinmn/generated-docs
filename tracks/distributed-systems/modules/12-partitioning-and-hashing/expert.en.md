@@ -7,9 +7,9 @@ doc: expert
 slug: 12-partitioning-and-hashing
 part: 3
 tags: [partitioning, sharding, consistent-hashing, rendezvous-hashing, virtual-nodes, rebalancing, hot-key, range-partitioning]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Partitioning and hashing: expert theory
@@ -30,11 +30,11 @@ updated: 2026-12-16
 
 **Weighted nodes.** On a ring the weight is the number of vnodes; in rendezvous it is a correction of the score.
 
-> ⚠️ Verify: the concrete systems, jump hash, Maglev and bounded loads are described from literature; mod N, the ring, vnodes, rendezvous, the hot key and ranges were verified by running.
+> ⚠️ Verify: the concrete systems, jump hash, Maglev and bounded loads are described from literature; the figures in the tables are results of a computational model, not measurements of a particular system.
 
 ## Reference
 
-| Scheme | Moved at 4→5 (verified) | Memory | Lookup | Range queries |
+| Scheme | Moved at 4→5 | Memory | Lookup | Range queries |
 |---|---|---|---|---|
 | hash mod N | 80.3% | none | O(1) | no |
 | consistent hashing | 22.0% | ring | O(log) | no |
@@ -43,9 +43,9 @@ updated: 2026-12-16
 
 ## Gotchas
 
-### Gotcha 1. The built-in hash() will not do
+### Gotcha 1. A process-dependent hash
 
-In Python the hash of a string depends on the process: two nodes would assign one key to different owners. A stable function is needed.
+In some languages the built-in string hash differs between processes: two nodes would assign one key to different owners. A stable function is needed.
 
 ### Gotcha 2. Few vnodes mean skew
 
@@ -86,7 +86,7 @@ Partitions split data for capacity and writes; replicas copy it for availability
 
 <details><summary>Answer</summary>
 
-When N changes most keys move (verified: 80.3%).
+When N changes most keys move (80.3%).
 
 </details>
 

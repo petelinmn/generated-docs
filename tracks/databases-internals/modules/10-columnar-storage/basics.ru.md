@@ -7,9 +7,9 @@ doc: basics
 slug: 10-columnar-storage
 part: 2
 tags: [columnar-storage, row-store, column-store, compression, run-length-encoding, dictionary-encoding, late-materialization, olap, oltp, delta-encoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Колоночное хранение: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Пререквизиты:** [Хранение и страницы](../01-storage-and-pages/basics.ru.md), [Выполнение запросов](../05-query-execution/basics.ru.md) · **Время:** ~2 ч
 
-Всё, что мы разбирали до сих пор, — **строчное хранение** (row store): значения одной строки лежат рядом, строки — друг за другом на страницах ([модуль 01](../01-storage-and-pages/basics.ru.md)). Это удобно для транзакционных запросов («достать заказ целиком», «обновить одну строку»), но неэффективно для аналитики («сумма по одному столбцу от миллиарда строк»). **Колоночное хранение** (column store) хранит каждый столбец отдельно. Модуль показывает разницу на модели Python 3.14 и на реальных страницах PostgreSQL 17.5. Вывод скопирован из запуска.
+Всё, что мы разбирали до сих пор, — **строчное хранение** (row store): значения одной строки лежат рядом, строки — друг за другом на страницах ([модуль 01](../01-storage-and-pages/basics.ru.md)). Это удобно для транзакционных запросов («достать заказ целиком», «обновить одну строку»), но неэффективно для аналитики («сумма по одному столбцу от миллиарда строк»). **Колоночное хранение** (column store) хранит каждый столбец отдельно. Модуль показывает разницу расчётом и на реальных страницах PostgreSQL 17.5.
 
 ## Две раскладки
 
@@ -32,78 +32,29 @@ updated: 2026-12-15
 | Сжатие | значения разных типов подряд — хуже | однотипные значения подряд — лучше |
 | Вставка строки | одна запись | запись в каждый столбец |
 
-Сравним на модели: 1 000 000 строк по 8 столбцов, запрос `SELECT sum(c3)`:
-
-```python
-import time
-from array import array
-
-N, COLS = 1_000_000, 8
-rows = [tuple(i * (c + 1) for c in range(COLS)) for i in range(N)]            # row store: one tuple per row
-cols = [array("q", (i * (c + 1) for i in range(N))) for c in range(COLS)]     # column store: one array per column
-
-def best_of(fn, n=3):
-    t = []
-    for _ in range(n):
-        t0 = time.perf_counter(); r = fn(); t.append(time.perf_counter() - t0)
-    return r, min(t)
-
-r1, t_row = best_of(lambda: sum(r[3] for r in rows))        # SELECT sum(col3): walks every row
-r2, t_col = best_of(lambda: sum(cols[3]))                   # reads one contiguous array
-assert r1 == r2
-print("bytes the query needs :", N * 8, " bytes the row layout drags through the cache:", N * COLS * 8)
-print(f"row store    : {t_row * 1000:7.1f} ms")
-print(f"column store : {t_col * 1000:7.1f} ms   ({t_row / t_col:.0f}x faster)")
+```mermaid
+flowchart TB
+    subgraph ROW["Строчная раскладка"]
+        direction LR
+        r1["1, 10, x"] --- r2["2, 20, y"] --- r3["3, 30, z"]
+    end
+    subgraph COL["Колоночная раскладка"]
+        direction LR
+        c1["1, 2, 3"] --- c2["10, 20, 30"] --- c3["x, y, z"]
+    end
 ```
 
-```python
-import time
-from array import array
+Расчёт для 1 000 000 строк по 8 столбцов, каждое значение 8 байт:
 
-N, COLS = 1_000_000, 8
-rows = [tuple(i * (c + 1) for c in range(COLS)) for i in range(N)]            # row store: one tuple per row
-cols = [array("q", (i * (c + 1) for i in range(N))) for c in range(COLS)]     # column store: one array per column
+| Запрос | Колоночная читает | Строчная читает |
+|---|---|---|
+| `SELECT sum(c3)` (1 столбец, все строки) | 8 000 000 байт, один непрерывный массив | 64 000 000 байт |
+| `SELECT * WHERE id = 42` (все столбцы, 1 строка) | 64 байта в 8 разных местах | 64 байта в одном месте |
 
-def best_of(fn, n=3):
-    t = []
-    for _ in range(n):
-        t0 = time.perf_counter(); r = fn(); t.append(time.perf_counter() - t0)
-    return r, min(t)
+Для суммы по столбцу строчная раскладка проходит по всем миллиону кортежей и берёт из каждого одно значение: читать приходится в 8 раз больше нужного. Выигрыш колоночной растёт вместе с числом столбцов.
 
-r1, t_row = best_of(lambda: sum(r[3] for r in rows))        # SELECT sum(col3): walks every row
-r2, t_col = best_of(lambda: sum(cols[3]))                   # reads one contiguous array
-assert r1 == r2
-print("bytes the query needs :", N * 8, " bytes the row layout drags through the cache:", N * COLS * 8)
-print(f"row store    : {t_row * 1000:7.1f} ms")
-print(f"column store : {t_col * 1000:7.1f} ms   ({t_row / t_col:.0f}x faster)")
-```
+Обратная ситуация — достать целую строку по ключу: в колоночной раскладке для этого нужно обратиться к восьми разным массивам, и это дороже, чем один непрерывный кортеж. Поэтому OLTP-системы хранят строки, а аналитические (OLAP) — столбцы.
 
-```text
-bytes the query needs : 8000000  bytes the row layout drags through the cache: 64000000
-row store    :    29.5 ms
-column store :     6.8 ms   (4x faster)
-```
-
-В строчной раскладке запрос проходит по всем миллиону кортежей и достаёт из каждого один элемент; в колоночной читает один непрерывный массив. Здесь разница около 4× по времени (число зависит от машины и языка: в базе данных, где значения лежат компактными блоками, выигрыш растёт вместе с числом столбцов). Объём данных, который нужно прочитать, отличается в 8 раз: 8 МБ против 64 МБ.
-
-Обратная ситуация — достать целую строку по ключу:
-
-```python
-N, COLS = 1_000_000, 8
-queries = {
-    "SELECT sum(c3)             (1 column, all rows)": (N * 8,          N * COLS * 8),
-    "SELECT * WHERE id = 42     (all columns, 1 row)": (COLS * 8,       COLS * 8),
-}
-for name, (col_bytes, row_bytes) in queries.items():
-    print(f"{name}: column layout reads {col_bytes:>10,} B in {'8 places' if col_bytes == 64 else '1 array'}, row layout reads {row_bytes:>10,} B")
-```
-
-```text
-SELECT sum(c3)             (1 column, all rows): column layout reads  8,000,000 B in 1 array, row layout reads 64,000,000 B
-SELECT * WHERE id = 42     (all columns, 1 row): column layout reads         64 B in 8 places, row layout reads         64 B
-```
-
-В колоночной раскладке для этого нужно обратиться к восьми разным массивам, и это дороже, чем один непрерывный кортеж. Поэтому OLTP-системы хранят строки, а аналитические (OLAP) — столбцы.
 
 ## Строчное хранение читает лишнее
 

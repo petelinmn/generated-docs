@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, cpu, instruction-set, risc-v, x86-64, arm64]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Процессор и система команд: экспертная теория
@@ -74,21 +74,10 @@ print(struct.calcsize("@ic"), struct.calcsize("@cic"))
 
 ### Регистр, в который нельзя записать
 
-```python
-registers = [0] * 32
-
-def write(index, value):
-    if index != 0:              # x0 is hard-wired to zero in RISC-V
-        registers[index] = value
-
-write(0, 42)
-write(1, 42)
-print(registers[0], registers[1])
-```
-
-```text
-0 42
-```
+| Действие в RISC-V | `x0` | `x1` |
+|---|---|---|
+| записать 42 в `x0` | 0: запись игнорируется | — |
+| записать 42 в `x1` | 0 | 42 |
 
 ### Знаковые и беззнаковые переходы
 

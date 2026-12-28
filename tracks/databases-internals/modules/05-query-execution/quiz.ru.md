@@ -8,7 +8,7 @@ slug: 05-query-execution
 part: 1
 tags: [query-execution, volcano-model, iterator-model, explain, operators, cost-model, vectorized-execution, pipeline-breaker, query-plan]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Квиз: выполнение запросов
@@ -110,7 +110,7 @@ updated: 2026-12-15
 
 <details><summary>Ответ</summary>
 
-**A.** 5,2× на модели.
+**A.** около 5× в разобранном примере.
 → [Продвинутая](advanced.ru.md)
 
 </details>

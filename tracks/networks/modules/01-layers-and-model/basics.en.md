@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, networking, osi, tcp-ip, encapsulation, latency, bandwidth]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Layers and models: basics
@@ -110,20 +110,11 @@ b'ping' 127.0.0.1 True
 
 A rough estimate: `time = exchanges × RTT + size × 8 / bandwidth`.
 
-```python
-def transfer_time(size_bytes, bandwidth_bps, rtt_s, round_trips=1):
-    return round_trips * rtt_s + size_bytes * 8 / bandwidth_bps
-
-print(f"{transfer_time(1_000_000, 100e6, 0.05):.3f}")   # 1 MB, 100 Mbit/s, RTT 50 ms
-print(f"{transfer_time(1_000, 100e6, 0.05):.4f}")       # 1 KB
-print(f"{transfer_time(1_000_000, 1000e6, 0.05):.3f}")  # 1 MB, 1 Gbit/s
-```
-
-```text
-0.130
-0.0501
-0.058
-```
+| Request (RTT 50 ms, one round trip) | Latency | Transfer | Total |
+|---|---|---|---|
+| 1 MB, 100 Mbit/s | 0.050 s | 0.080 s | 0.130 s |
+| 1 KB, 100 Mbit/s | 0.050 s | 0.00008 s | 0.0501 s |
+| 1 MB, 1 Gbit/s | 0.050 s | 0.008 s | 0.058 s |
 
 For 1 KB almost all the time is latency (0.05 of 0.0501 s), so a faster link will not help it. For 1 MB a 10× bandwidth increase cut the time from 0.130 to 0.058 s, but not by 10×: the RTT stayed.
 
@@ -133,68 +124,44 @@ For 1 KB almost all the time is latency (0.05 of 0.0501 s), so a faster link wil
 - ❌ Treating slow responses with more bandwidth when latency is the culprit → ✅ first find out what is actually limiting.
 - ❌ Assuming header byte order matches the CPU → ✅ the network uses big-endian (`!` in `struct`).
 
-## Preparation for the scenario
+## Input data of the scenario
 
-Python 3.12 or newer is needed; no libraries are required. Run: `python app.py`. Header sizes are taken for Ethernet, IPv4 without options and TCP without options.
+Header sizes are taken for Ethernet, IPv4 without options and TCP without options.
 
 ## A scenario: why a page opens slowly
 
 A user complains about slow loading. The model counts the time to get an object as a sum of steps: address lookup (DNS), TCP connection setup, TLS negotiation, a request with a response and data transfer with the frame headers. Four networks (RTT 100 and 20 ms, 20 and 200 Mbit/s) are compared for a 500 KB page and a 2 KB API response. The model is simplified: it ignores TCP slow start ([module 10](../10-congestion-control/basics.en.md)) and losses.
 
-`app.py`:
+The calculation model: every frame carries 54 bytes of headers (Ethernet 14, IPv4 20, TCP 20) and up to 1460 bytes of data. The time to load one object is made of round trips for DNS, TCP and TLS (one for TLS 1.3), the request itself and the transfer of the bytes. A reused connection skips the first three.
 
-```python
-HEADERS = {"Ethernet": 14, "IPv4": 20, "TCP": 20}      # bytes per frame
-OVERHEAD = sum(HEADERS.values())
-MSS = 1460                                              # payload per frame on Ethernet
-
-def frames_needed(size):
-    return -(-size // MSS)
-
-def wire_bytes(size):
-    return size + frames_needed(size) * OVERHEAD
-
-def load_time(size, bandwidth_bps, rtt_s, tls_rtts=1, connection_open=False):
-    """Seconds to fetch one object: DNS + TCP + TLS handshakes, request, body."""
-    setup = 0 if connection_open else rtt_s * (1 + 1 + tls_rtts)
-    return setup + rtt_s + wire_bytes(size) * 8 / bandwidth_bps
-
-print("frames for 1 MB:", frames_needed(1_000_000), "| wire bytes:", wire_bytes(1_000_000))
-print("payload share, 10-byte message:", f"{10 / (10 + OVERHEAD):.0%}",
-      "| 1460-byte:", f"{MSS / (MSS + OVERHEAD):.1%}")
-
-PAGE = 500_000          # a 500 KB page
-cases = {
-    "100 ms RTT, 20 Mbit/s": (20e6, 0.100),
-    "100 ms RTT, 200 Mbit/s": (200e6, 0.100),
-    "20 ms RTT, 20 Mbit/s": (20e6, 0.020),
-    "20 ms RTT, 200 Mbit/s": (200e6, 0.020),
-}
-for name, (bw, rtt) in cases.items():
-    print(f"{name:24} -> {load_time(PAGE, bw, rtt):.3f} s")
-
-SMALL = 2_000           # a 2 KB API response
-for name, (bw, rtt) in cases.items():
-    print(f"{name:24} small -> {load_time(SMALL, bw, rtt):.3f} s")
-
-print("reused connection, 100 ms:", f"{load_time(SMALL, 20e6, 0.100, connection_open=True):.3f} s")
-print("TLS 1.2 (2 round trips), 100 ms:", f"{load_time(SMALL, 20e6, 0.100, tls_rtts=2):.3f} s")
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant D as DNS
+    participant S as Server
+    C->>D: name (1 RTT)
+    C->>S: TCP handshake (1 RTT)
+    C->>S: TLS 1.3 (1 RTT)
+    C->>S: request (1 RTT)
+    S-->>C: body: bytes on the wire × 8 / bandwidth
 ```
 
 ```text
 frames for 1 MB: 685 | wire bytes: 1036990
 payload share, 10-byte message: 16% | 1460-byte: 96.4%
-100 ms RTT, 20 Mbit/s    -> 0.607 s
-100 ms RTT, 200 Mbit/s   -> 0.421 s
-20 ms RTT, 20 Mbit/s     -> 0.287 s
-20 ms RTT, 200 Mbit/s    -> 0.101 s
-100 ms RTT, 20 Mbit/s    small -> 0.401 s
-100 ms RTT, 200 Mbit/s   small -> 0.400 s
-20 ms RTT, 20 Mbit/s     small -> 0.081 s
-20 ms RTT, 200 Mbit/s    small -> 0.080 s
-reused connection, 100 ms: 0.101 s
-TLS 1.2 (2 round trips), 100 ms: 0.501 s
 ```
+
+| Conditions | 500 KB page | 2 KB API response |
+|---|---|---|
+| RTT 100 ms, 20 Mbit/s | 0.607 s | 0.401 s |
+| RTT 100 ms, 200 Mbit/s | 0.421 s | 0.400 s |
+| RTT 20 ms, 20 Mbit/s | 0.287 s | 0.081 s |
+| RTT 20 ms, 200 Mbit/s | 0.101 s | 0.080 s |
+
+| 2 KB response at RTT 100 ms, 20 Mbit/s | Time |
+|---|---|
+| the connection is already open | 0.101 s |
+| TLS 1.2 (two round trips) | 0.501 s |
 
 ### Walkthrough
 
@@ -218,9 +185,9 @@ Comparison with analogues: The seven-layer OSI model splits the same tasks in mo
 
 ## Try it yourself
 
-1. Turn on TLS 1.2 (`tls_rtts=2`) for the API response at RTT 100 ms and 200 Mbit/s. How long does loading take?
+1. Replace TLS 1.3 with TLS 1.2 for the API response at RTT 100 ms and 200 Mbit/s. How long does loading take?
 2. Load 5 MB at RTT 20 ms. How long does loading take with a 200 Mbit/s and a 2 Gbit/s channel?
-3. For a 500 KB page at RTT 100 ms and 20 Mbit/s turn on `connection_open=True`. How much time is saved?
+3. For a 500 KB page at RTT 100 ms and 20 Mbit/s use an already open connection. How much time is saved?
 
 <details>
 <summary>Answers</summary>

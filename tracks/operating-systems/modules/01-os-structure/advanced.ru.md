@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, kernel, system-call, user-space]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Что делает операционная система: продвинутая теория
@@ -22,61 +22,29 @@ updated: 2026-12-08
 
 Привилегированные операции в пользовательском режиме вызывают исключение. Системный вызов переключает режим и передаёт управление по адресу, заданному ядром.
 
-```python
-class CPU:
-    mode = "user"
-
-    def privileged(self, what):
-        if self.mode != "kernel":
-            return f"fault: {what} is not allowed in user mode"
-        return f"{what} done"
-
-    def trap(self, what):                   # the only way into the kernel
-        self.mode = "kernel"
-        try:
-            return self.privileged(what)
-        finally:
-            self.mode = "user"
-
-cpu = CPU()
-print(cpu.privileged("disable interrupts"))
-print(cpu.trap("disable interrupts"), "/", cpu.mode)
-```
-
-```text
-fault: disable interrupts is not allowed in user mode
-disable interrupts done / user
+```mermaid
+sequenceDiagram
+    participant P as Программа (пользовательский режим)
+    participant K as Ядро (режим ядра)
+    P->>P: выключить прерывания напрямую
+    Note over P: процессор вызывает исключение: команда запрещена
+    P->>K: системный вызов (ловушка)
+    Note over K: режим переключён, адрес входа задан ядром
+    K->>K: проверить и выполнить
+    K-->>P: результат, режим снова пользовательский
 ```
 
 ## Проверки в ядре
 
-Модель: ядро не доверяет вызывающему и само проверяет права.
+Ядро не доверяет вызывающему и само проверяет права при каждом вызове.
 
-```python
-class Kernel:
-    def __init__(self):
-        self.files = {"/etc/motd": ("root", b"welcome"), "/etc/shadow": ("root", b"secret")}
-        self.public = {"/etc/motd"}
-
-    def syscall(self, user, name, path):
-        if name != "read":
-            return "ENOSYS"
-        if path not in self.files:
-            return "ENOENT"
-        owner, data = self.files[path]
-        if user != owner and path not in self.public:      # the kernel checks, not the caller
-            return "EACCES"
-        return data
-
-k = Kernel()
-print(k.syscall("ann", "read", "/etc/motd"), k.syscall("ann", "read", "/etc/shadow"))
-print(k.syscall("root", "read", "/etc/shadow"), k.syscall("ann", "reboot", ""))
-```
-
-```text
-b'welcome' EACCES
-b'secret' ENOSYS
-```
+| Вызов | Что проверяет ядро | Результат |
+|---|---|---|
+| `ann` читает `/etc/motd` | файл есть, читать разрешено всем | данные |
+| `ann` читает `/etc/shadow` | файл принадлежит `root`, права нет | `EACCES` |
+| `root` читает `/etc/shadow` | владелец | данные |
+| `ann` вызывает неизвестную операцию | такого вызова нет | `ENOSYS` |
+| чтение несуществующего пути | файла нет | `ENOENT` |
 
 ## Буферизация
 
@@ -113,17 +81,17 @@ print(unbuffered, Device.calls)
 
 Монолитное ядро (Linux) держит драйверы и файловые системы внутри себя. Микроядро выносит их в процессы: надёжнее изоляция, но больше переходов.
 
-```python
-def boundary_crossings(design, operations):
-    per_operation = {"monolithic": 1, "microkernel": 4}      # app->kernel vs app->kernel->server->kernel->app
-    return per_operation[design] * operations
-
-print(boundary_crossings("monolithic", 1000), boundary_crossings("microkernel", 1000))
+```mermaid
+flowchart LR
+    subgraph M["Монолитное ядро: 1 переход в ядро на операцию"]
+        A1["программа"] --> K1["ядро: файловая система и драйвер"]
+    end
+    subgraph U["Микроядро: 4 перехода"]
+        A2["программа"] --> K2["ядро"] --> S["процесс-сервер"] --> K3["ядро"] --> A3["программа"]
+    end
 ```
 
-```text
-1000 4000
-```
+На 1000 операций это 1000 переходов против 4000.
 
 ## Лучшие практики
 

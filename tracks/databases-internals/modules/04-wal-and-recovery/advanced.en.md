@@ -7,9 +7,9 @@ doc: advanced
 slug: 04-wal-and-recovery
 part: 1
 tags: [wal, write-ahead-log, crash-recovery, checkpoint, aries, fsync, full-page-writes, group-commit, lsn, steal-no-force]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # WAL and recovery: advanced
@@ -102,7 +102,7 @@ The classic ARIES algorithm (used with variations in SQL Server, InnoDB, DB2) ma
 2. **Redo** — **repeats history**: applies all records that are not on the pages (`page_lsn < lsn` of the record), including those of unfinished transactions;
 3. **Undo** — rolls back the losing transactions, and each rollback is also written to the log (compensation log records, CLR), so that a crash in the middle of a rollback does not cause a repeated rollback.
 
-Our model repeats this structure in simplified form (analysis builds the `losers` set, then redo and undo). The principle "repeat everything, then roll back the losers" allows row-level locking to work: pages may contain changes of different transactions.
+The walkthrough in the basics repeats this structure in simplified form (analysis finds the unfinished transactions, then redo and undo). The principle "repeat everything, then roll back the losers" allows row-level locking to work: pages may contain changes of different transactions.
 
 ## PostgreSQL: redo without undo
 

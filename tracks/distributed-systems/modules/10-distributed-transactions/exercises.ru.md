@@ -8,14 +8,14 @@ slug: 10-distributed-transactions
 part: 2
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Упражнения: распределённые транзакции
 
 🌐 **Русский** · [English](exercises.en.md)
 
-Решения в виде кода — под спойлерами; запускайте их сами.
+Задачи на проектирование и разбор; ответы — под спойлерами.
 
 ## 1. Откат по голосу
 
@@ -23,13 +23,13 @@ updated: 2026-12-15
 
 <details><summary>Подсказка</summary>
 
-Используйте `Participant(name, can_commit=False)`.
+Вспомните правило решения координатора.
 
 </details>
 
 <details><summary>Решение</summary>
 
-`two_pc` вернёт `abort`, все состояния `aborted`.
+Решение координатора — abort, все состояния `aborted`: фиксация требует «да» от каждого.
 
 </details>
 
@@ -39,7 +39,7 @@ updated: 2026-12-15
 
 <details><summary>Подсказка</summary>
 
-Используйте `ask_peers`.
+Вспомните протокол завершения: опрос пиров.
 
 </details>
 
@@ -51,7 +51,7 @@ updated: 2026-12-15
 
 ## 3. Сага с двумя сбоями
 
-Сделайте так, чтобы компенсация тоже могла упасть; как это обработать?
+Компенсация тоже может упасть; как это обработать?
 
 <details><summary>Подсказка</summary>
 
@@ -67,7 +67,7 @@ updated: 2026-12-15
 
 ## 4. Inbox
 
-Добавьте потребителю таблицу `seen` в той же транзакции, что и эффект.
+Спроектируйте для потребителя таблицу обработанных идентификаторов в той же транзакции, что и эффект.
 
 <details><summary>Подсказка</summary>
 

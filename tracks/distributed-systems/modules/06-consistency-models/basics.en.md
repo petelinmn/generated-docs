@@ -7,9 +7,9 @@ doc: basics
 slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Consistency models: basics
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Prerequisites:** [Replication basics](../05-replication-basics/basics.en.md), [Time and ordering](../02-time-and-ordering/basics.en.md) · **Time:** ~2 h
 
-When data is replicated and clients work in parallel we must agree on **what exactly a reader may see**. These agreements are **consistency models**. They form a hierarchy: the stronger the model, the easier it is for a programmer to reason, but the more expensive (latency, unavailability under failures). The module gives definitions and **checks** them in Python 3.14: it writes a linearizability check by brute force over orders. Output is copied from runs.
+When data is replicated and clients work in parallel we must agree on **what exactly a reader may see**. These agreements are **consistency models**. They form a hierarchy: the stronger the model, the easier it is for a programmer to reason, but the more expensive (latency, unavailability under failures). The module gives definitions and works through them on short operation histories.
 
 ## What this module is about
 
@@ -42,143 +42,82 @@ By the end of the module the reader can:
 
 ## Sequential consistency
 
-**Sequential consistency** is weaker: a total order is needed that preserves only **each process's own operation order**; real time is ignored. Everyone sees the same order, but it may "lag" behind real time.
+**Sequential consistency** is weaker: a common order is needed that keeps only **each process's own order of operations**; real time is not taken into account. Everyone sees the same order, but it may lag behind real time.
 
-Let us check both models on small histories (`w` operations write a value, `r` operations are reads that returned a value; the register starts at 0):
-
-```python
-from itertools import permutations
-from collections import namedtuple
-
-Op = namedtuple("Op", "proc kind value start end")     # kind: "w" (write value) or "r" (read that returned value)
-
-def legal(order):
-    """A register that starts at 0: every read must return the last written value."""
-    current = 0
-    for op in order:
-        if op.kind == "w":
-            current = op.value
-        elif op.value != current:
-            return False
-    return True
-
-def linearizable(history):
-    """Is there a total order that (1) respects real time: a finished before b started => a before b, and (2) is legal?"""
-    for order in permutations(history):
-        pos = {id(op): i for i, op in enumerate(order)}
-        if all(pos[id(a)] < pos[id(b)] for a in history for b in history if a.end < b.start) and legal(order):
-            return True
-    return False
-
-def sequentially_consistent(history):
-    """Is there a total order that keeps each process's own program order (but ignores real time) and is legal?"""
-    for order in permutations(history):
-        pos = {id(op): i for i, op in enumerate(order)}
-        ok = all(pos[id(a)] < pos[id(b)] for a in history for b in history if a.proc == b.proc and a.start < b.start)
-        if ok and legal(order):
-            return True
-    return False
+```mermaid
+flowchart TD
+    H[history of operations] --> P{is there a common order<br/>where every read returns<br/>the last write?}
+    P -->|no| N[not consistent]
+    P -->|yes, keeping each process's order| S[sequentially consistent]
+    S --> R{does that order never reorder<br/>non-overlapping operations?}
+    R -->|yes| L[linearizable]
+    R -->|no| S2[sequential only]
 ```
 
-```python
-# (Op, linearizable, sequentially_consistent from above)
-histories = {
-  "H1 read sees a completed write      ": [Op("P1","w",1,0,2), Op("P2","r",1,3,4)],
-  "H2 stale read after write completed ": [Op("P1","w",1,0,2), Op("P2","r",0,3,4)],
-  "H3 new value then old value (2 readers)": [Op("P1","w",1,0,1), Op("P2","r",1,2,3), Op("P3","r",0,4,5)],
-  "H4 reader sees writes out of order  ": [Op("P1","w",1,0,1), Op("P1","w",2,2,3), Op("P2","r",2,4,5), Op("P2","r",1,6,7)],
-  "H5 read overlaps the write          ": [Op("P1","w",1,0,5), Op("P2","r",0,1,2), Op("P3","r",1,3,4)],
-}
-print(f"{'history':42} linearizable  sequentially consistent")
-for name, h in histories.items():
-    print(f"{name:42} {str(linearizable(h)):12}  {sequentially_consistent(h)}")
-```
+Five small histories. `w(1)` is a write of a value, `r→1` a read that returned it; the brackets give the operation's time interval; the register starts at 0.
 
-```text
-history                                    linearizable  sequentially consistent
-H1 read sees a completed write             True          True
-H2 stale read after write completed        False         True
-H3 new value then old value (2 readers)    False         True
-H4 reader sees writes out of order         False         False
-H5 read overlaps the write                 True          True
-```
+| History | Operations | Linearizable | Sequentially consistent |
+|---|---|---|---|
+| H1: a read sees a completed write | P1: `w(1)` [0,2]; P2: `r→1` [3,4] | yes | yes |
+| H2: a stale read after a write | P1: `w(1)` [0,2]; P2: `r→0` [3,4] | no | yes |
+| H3: new, then old | P1: `w(1)` [0,1]; P2: `r→1` [2,3]; P3: `r→0` [4,5] | no | yes |
+| H4: writes seen out of order | P1: `w(1)` [0,1], `w(2)` [2,3]; P2: `r→2` [4,5], `r→1` [6,7] | no | no |
+| H5: reads during a long write | P1: `w(1)` [0,5]; P2: `r→0` [1,2]; P3: `r→1` [3,4] | yes | yes |
 
-- **H1**: a read that started after a write finished sees it — acceptable everywhere.
-- **H2** is a **stale read**: the write of `1` finished at time 2, and a read that started at 3 returned 0. Not linearizable (real time is violated), but sequentially consistent: one can consider that the read "happened earlier" than the write.
-- **H3** is "new, then old": P2 saw `1`, and P3 **after that** saw `0`. Not linearizable, but sequentially consistent.
-- **H4**: P1 wrote `1`, then `2`, and P2 read `2`, then `1`. The order of one process's writes is violated: neither linearizable nor sequentially consistent.
-- **H5**: a read of `0` and a read of `1` during a long write — acceptable: an operation "happens" somewhere inside its interval.
+- **H1**: a read that started after the write completed sees it — allowed everywhere.
+- **H2** is a **stale read**: the write of `1` completed at time 2, and a read started at 3 returned 0. Not linearizable (real time is violated) but sequentially consistent: one may consider that the read "happened before" the write.
+- **H3** is "new, then old": P2 saw `1`, and P3 saw `0` **after that**. Not linearizable but sequentially consistent.
+- **H4**: P1 wrote `1` then `2`, and P2 read `2` then `1`. The order of one process's writes is broken: **not** sequentially consistent either.
+- **H5**: reading `0` and reading `1` during a long write is allowed: the operation "happens" somewhere inside its interval.
+
 
 ## Causal consistency
 
-**Causal consistency** requires only that **causally related** operations ([happened-before](../02-time-and-ordering/basics.en.md)) are seen in the same order; concurrent ones may be seen in different orders. The classic example: a reply to a photo must not be visible before the photo itself.
+**Causal consistency** only requires that **causally related** operations (["happened before"](../02-time-and-ordering/basics.en.md)) are seen in one order; concurrent ones may be seen in different orders. The classic example: a reply to a photo must not be visible before the photo itself.
 
-```python
-class Replica:
-    """Applies updates (key, value, deps). With causal=True an update is held back until everything it depends on is applied."""
-    def __init__(self, causal):
-        self.causal, self.applied, self.store, self.pending, self.log = causal, set(), {}, [], []
-
-    def receive(self, upd):
-        uid, key, value, deps = upd
-        if self.causal and not set(deps) <= self.applied:
-            self.pending.append(upd)                                  # not yet: its cause has not arrived
-            return
-        self._apply(upd)
-        progress = True
-        while progress:                                               # maybe held-back updates became deliverable
-            progress = False
-            for p in list(self.pending):
-                if set(p[3]) <= self.applied:
-                    self.pending.remove(p); self._apply(p); progress = True
-
-    def _apply(self, upd):
-        uid, key, value, deps = upd
-        self.applied.add(uid); self.store[key] = value; self.log.append(uid)
-
-    def read(self, key):
-        return self.store.get(key, 0)
+```mermaid
+sequenceDiagram
+    participant A as Photo author
+    participant B as Commenter
+    participant R as Reader's replica
+    A->>B: photo (x)
+    B--)R: reply "nice photo!" (depends on the photo)
+    Note over R: no photo yet
+    A--)R: photo
+    Note over R: now apply the photo, then the reply
 ```
 
-```python
-# (Replica from above)
-post  = ("post",  "x", "photo uploaded", [])
-reply = ("reply", "y", "nice photo!", ["post"])          # the reply was written after its author read the post
-for causal in (False, True):
-    r = Replica(causal)
-    r.receive(reply)                                      # the network delivers the reply FIRST
-    seen_y, seen_x = r.read("y"), r.read("x")             # a reader looks now
-    r.receive(post)
-    print(f"causal delivery={causal!s:5}: reader sees reply={seen_y!r}, photo={seen_x!r}   final={r.read('x')!r}, {r.read('y')!r}")
-```
+The network delivered the reply to the replica before the photo. What a reader sees between the two deliveries:
 
-```text
-causal delivery=False: reader sees reply='nice photo!', photo=0   final='photo uploaded', 'nice photo!'
-causal delivery=True : reader sees reply=0, photo=0   final='photo uploaded', 'nice photo!'
-```
+| Replica | Reply | Photo |
+|---|---|---|
+| applies everything at once | visible | missing |
+| causal delivery | held back, not visible | missing |
 
-The network delivered the reply to the replica before the photo. Without causal delivery the reader saw the reply `'nice photo!'` with no photo (`0`). With causal delivery the replica **held back** the reply until the write it depends on arrived; the reader did not see "a reply without a photo". In the end both replicas came to the same state.
+Without causal delivery the reader sees a reply with no photo. With it the replica **holds back** an update until everything it depends on has arrived. In the end both replicas reach the same state.
+
 
 ## Eventual consistency
 
-**Eventual consistency**: if new writes stop, all replicas will **eventually** come to one value. This is a very weak guarantee: it says nothing about what is visible in between and about **which** value they converge to. Convergence needs a conflict resolution rule:
+**Eventual consistency**: if new writes stop, all replicas will **eventually** reach the same value. It is a very weak guarantee: it says nothing about what is visible in the meantime or about **which** value they converge to. Convergence needs a conflict resolution rule.
 
-```python
-# (converge from above)
-for strategy in ("last-arrival", "timestamp (LWW)"):
-    diverged = 0
-    for seed in range(1000):
-        s = converge("last-arrival" if strategy == "last-arrival" else "lww", seed)
-        diverged += len(set(s)) > 1
-    print(f"{strategy:16}: replicas disagree after all messages arrived in {diverged} of 1000 runs")
+```mermaid
+sequenceDiagram
+    participant R1 as Replica 1
+    participant R2 as Replica 2
+    Note over R1: receives x=A, then x=B
+    Note over R2: receives x=B, then x=A
+    Note over R1,R2: "apply the last to arrive": B and A, diverged for good
+    Note over R1,R2: "the larger stamp wins" (B's is larger): B and B
 ```
 
-```text
-last-arrival    : replicas disagree after all messages arrived in 779 of 1000 runs
-timestamp (LWW) : replicas disagree after all messages arrived in 0 of 1000 runs
-```
+| Rule | Does the result depend on delivery order | Do the replicas converge |
+|---|---|---|
+| apply the last to arrive | yes | not necessarily |
+| last by timestamp wins (LWW) | no | yes |
 
-If replicas simply apply the last arriving write, with different delivery orders they **diverge** in 779 of 1000 runs — forever. The rule "the last by timestamp wins" (LWW) makes the result independent of order: 0 divergences. But LWW can [lose a write](../02-time-and-ordering/basics.en.md); convergence without loss is given by [CRDTs](../11-crdt/overview.en.md).
+If replicas simply apply the last write to arrive, then with different delivery orders they **diverge** for good. The LWW rule makes the result independent of the order. But LWW may [lose a write](../02-time-and-ordering/basics.en.md); convergence without loss is given by [CRDTs](../11-crdt/overview.en.md).
+
 
 ## Key points
 
@@ -201,88 +140,32 @@ flowchart TD
 
 ## A scenario: an avatar and a lagging copy
 
-`Store` imitates a leader and a follower with a lag of one write. The function `run` conducts the same session — writing an avatar, a read, another write, a read, synchronization — under three read policies: from any copy, always from the leader and "by version token" (the session remembers the maximum version it wrote or read and goes to the leader if the follower is behind it). The script `session.py` uses only the standard library (Python 3.13):
+There is a leader and a follower lagging one write behind. The same session — write an avatar, read, write again, read, synchronise, read — is run under three policies: read from any copy, always from the leader, or "by a version token" (the session remembers the highest version it wrote or read and goes to the leader if the follower is behind it).
 
-```python
-class Replica:
-    def __init__(self, name):
-        self.name, self.version, self.value = name, 0, "empty"
-    def apply(self, version, value):
-        if version > self.version:
-            self.version, self.value = version, value
-
-class Store:
-    """The leader accepts writes; the follower receives them after `lag` more writes (replication lag)."""
-    def __init__(self, lag=1):
-        self.leader, self.follower, self.lag = Replica("leader"), Replica("follower"), lag
-        self.history, self.version = [], 0
-    def write(self, value):
-        self.version += 1
-        self.history.append((self.version, value))
-        self.leader.apply(self.version, value)
-        if len(self.history) > self.lag:                  # the follower is `lag` writes behind
-            self.follower.apply(*self.history[-1 - self.lag])
-        return self.version
-    def sync(self):
-        self.follower.apply(*self.history[-1])
-
-def run(policy):
-    store = Store(lag=1)
-    last_written = 0       # the version this session wrote
-    last_seen = 0          # the highest version this session has read
-    out = []
-    def read():
-        nonlocal last_seen
-        replica = store.follower
-        if policy == "sticky-leader":
-            replica = store.leader                         # always read the leader
-        elif policy == "version-token" and replica.version < max(last_written, last_seen):
-            replica = store.leader                         # follower is behind what this session knows
-        last_seen = max(last_seen, replica.version)
-        return replica.name, replica.version, replica.value
-    last_written = store.write("avatar=1")
-    out.append(("after own write", read()))
-    last_written = store.write("avatar=2")
-    out.append(("after 2nd write", read()))
-    store.sync()
-    out.append(("after sync", read()))
-    return out
-
-for policy in ("any-replica", "version-token", "sticky-leader"):
-    print(policy)
-    for step, (name, version, value) in run(policy):
-        print(f"  {step:16} read from {name:8} -> v{version} {value}")
-
-# monotonic reads: two reads in a row going to different replicas
-store = Store(lag=1)
-store.write("a"); store.write("b")
-first = store.leader.value                                  # a request routed to the leader sees "b"
-second = store.follower.value                               # the next one routed to the follower sees "a"
-print("monotonic reads violated:", first, "then", second)
+```mermaid
+flowchart TD
+    R[a session's read] --> K{is the follower no older<br/>than the session token?}
+    K -->|yes| F[read from the follower]
+    K -->|no| L[read from the leader]
+    F & L --> T[token = max of the token and the version read]
 ```
 
-```text
-any-replica
-  after own write  read from follower -> v0 empty
-  after 2nd write  read from follower -> v1 avatar=1
-  after sync       read from follower -> v2 avatar=2
-version-token
-  after own write  read from leader   -> v1 avatar=1
-  after 2nd write  read from leader   -> v2 avatar=2
-  after sync       read from follower -> v2 avatar=2
-sticky-leader
-  after own write  read from leader   -> v1 avatar=1
-  after 2nd write  read from leader   -> v2 avatar=2
-  after sync       read from leader   -> v2 avatar=2
-monotonic reads violated: b then a
-```
+| Step | from any copy (follower) | by version token | always the leader |
+|---|---|---|---|
+| after writing `avatar=1` | v0, empty | leader: v1 | leader: v1 |
+| after writing `avatar=2` | v1, `avatar=1` | leader: v2 | leader: v2 |
+| after synchronisation | v2 | follower: v2 | leader: v2 |
+
+The second scenario is two reads in a row after writing `a` and `b`: the first went to the leader and returned `b`, the second to the lagging follower and returned `a`.
+
 
 ### Walkthrough
 
-- `any-replica`: right after the write a read from the follower returns `v0 empty` — the user does not see their own avatar. After the second write they see the first (`v1`) and not the second. Only after synchronization does `v2` appear. The system lost no data but violated the "read-your-writes" guarantee.
-- `version-token`: the session remembers the version it wrote and if the follower lags it reads from the leader: both writes are visible at once and after synchronization the reading returns to the follower. The load on the leader grows only in short windows after a write. This is a session guarantee: it concerns one user and does without expensive linearizability for everybody.
-- `sticky-leader` gives the same result at the price that all reads go to the leader: the followers do not relieve it. The choice between policies is a choice between simplicity and load on the leader.
-- The last line is a violation of monotonic reads: the first read went to the leader and returned `b`, the next to the follower and returned `a`: the user sees time going backward. It is treated by binding a session to one copy or by the same version token. The formal models in the section below (linearizability, sequential consistency, causal) define which histories are admissible; session guarantees are a practical minimum on top of a weak model.
+- From any copy: right after writing the user does not see their own avatar. After the second write they see the first, not the second. Only after synchronisation does `v2` appear. The system lost no data but broke the "read your writes" guarantee.
+- By version token: the session remembers the version it wrote and, if the follower is behind, reads from the leader: both writes are visible at once, and after synchronisation reads return to the follower. The leader's load grows only in short windows after a write. This is a session guarantee: it concerns one user and does without expensive linearizability for everyone.
+- Always the leader: the same result at the price of all reads going to the leader: followers do not offload it. Choosing between the policies is choosing between simplicity and leader load.
+- The two reads `b`, then `a`, violate monotonic reads: the user sees time go backwards. It is cured by tying the session to one copy or by the same version token. The formal models in the sections above (linearizability, sequential consistency, causal) define which histories are allowed; session guarantees are a practical minimum on top of a weak model.
+
 
 ## When to use what
 
@@ -298,18 +181,19 @@ Comparison: a strong model is like a transaction with a lock, a weak one is like
 
 ## Try it yourself
 
-1. Set `lag=0`. What does a read from the follower return right after a write?
-2. Make three writes with `lag=2`. Which version does the follower see?
-3. Does `sticky-leader` violate monotonic reads?
+1. The follower's lag is zero. What does a read from the follower return right after a write?
+2. Three writes are made with a lag of two. Which version does the follower see?
+3. Does the "always the leader" policy violate monotonic reads?
 
 <details>
 <summary>Answers</summary>
 
-1. Version 1: zero lag means synchronous replication and all session guarantees hold by themselves but writing becomes slower.
-2. Version 1 (`a`): the follower lags by two writes so the staleness window grows with the lag.
-3. No: the single copy answers consistently and versions do not decrease; the price is the whole load on the leader and unavailability of reads on its failure.
+1. Version 1: zero lag means synchronous replication, and all session guarantees hold by themselves, but writes become slower.
+2. Version 1 (`a`): the follower is two writes behind, so the staleness window grows with the lag.
+3. No: the single copy answers sequentially and versions never decrease; the price is all the load on the leader and no reads if it fails.
 
 </details>
+
 
 ## Summary
 

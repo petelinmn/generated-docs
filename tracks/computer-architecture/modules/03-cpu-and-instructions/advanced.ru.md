@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, computer-architecture, cpu, instruction-set, risc-v, x86-64, arm64]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Процессор и система команд: продвинутая теория
@@ -58,65 +58,43 @@ print(decode(0x407302B3)["funct7"])           # 0x20 turns add into sub
 
 Стековая машина берёт операнды из стека — так устроены байт-коды Python, JVM и .NET IL.
 
-```python
-def stack_machine(code):
-    stack = []
-    for op in code:
-        if isinstance(op, int):
-            stack.append(op)
-        else:
-            b, a = stack.pop(), stack.pop()
-            stack.append(a + b if op == "add" else a * b)
-    return stack[0]
+Вычисление `(2 + 3) × 4`:
 
-print(stack_machine([2, 3, "add", 4, "mul"]))
-```
-
-```text
-20
-```
+| Команда | Стек после неё |
+|---|---|
+| push 2 | 2 |
+| push 3 | 2, 3 |
+| add | 5 |
+| push 4 | 5, 4 |
+| mul | 20 |
 
 ## Уравнение производительности
 
-```python
-def cpu_time(instructions, cpi, ghz):
-    return instructions * cpi / (ghz * 1e9)
+`время = число инструкций × CPI / частота`:
 
-print(cpu_time(3e9, 1.0, 3.0))
-print(cpu_time(3e9, 0.5, 3.0))
-print(cpu_time(6e9, 0.4, 3.0))        # more instructions can still be faster
-```
+| Инструкций | CPI | Частота | Время |
+|---|---|---|---|
+| 3·10⁹ | 1,0 | 3 ГГц | 1,0 с |
+| 3·10⁹ | 0,5 | 3 ГГц | 0,5 с |
+| 6·10⁹ | 0,4 | 3 ГГц | 0,8 с: инструкций больше, а всё равно быстрее, чем в первой строке |
 
-```text
-1.0
-0.5
-0.8
-```
-
-```python
-mix = {"alu": (0.5, 1), "load": (0.3, 4), "branch": (0.2, 2)}     # share, cycles
-cpi = sum(share * cycles for share, cycles in mix.values())
-print(round(cpi, 2))
-```
-
-```text
-2.1
-```
+| Тип инструкции | Доля | Тактов | Вклад в CPI |
+|---|---|---|---|
+| АЛУ | 0,5 | 1 | 0,5 |
+| загрузка | 0,3 | 4 | 1,2 |
+| переход | 0,2 | 2 | 0,4 |
+| **итого** | 1,0 | | **2,1** |
 
 ## Закон Амдала
 
 Ускорение части программы ограничено долей остального.
 
-```python
-def speedup(fraction, factor):
-    return 1 / ((1 - fraction) + fraction / factor)
+`ускорение = 1 / ((1 − p) + p / k)`. Если ускоряется 80% программы:
 
-print(round(speedup(0.8, 4), 2), round(speedup(0.8, 1_000_000), 2))
-```
-
-```text
-2.5 5.0
-```
+| Во сколько раз ускорена эта часть | Ускорение всей программы |
+|---|---|
+| 4 | 2,5 |
+| 1 000 000 | 5,0 (предел `1 / 0,2`) |
 
 ## Лучшие практики
 

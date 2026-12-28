@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, virtual-memory, page-replacement, thrashing, copy-on-write, mmap]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Виртуальная память: экспертная теория
@@ -94,16 +94,12 @@ print(hits(hot + hot, 4), hits(hot + scan + hot, 4))
 
 ### Первое касание стоит промаха
 
-```python
-def first_touch_faults(size_pages, stride):
-    return len({i for i in range(0, size_pages, stride)})
+| Обход массива из 1000 страниц | Промахов при первом проходе |
+|---|---|
+| каждая страница | 1000 |
+| каждая десятая | 100 |
 
-print(first_touch_faults(1000, 1), first_touch_faults(1000, 10))
-```
-
-```text
-1000 100
-```
+Промах случается при первом касании страницы, а не при выделении памяти.
 
 В задержко-чувствительных программах память прогревают заранее.
 

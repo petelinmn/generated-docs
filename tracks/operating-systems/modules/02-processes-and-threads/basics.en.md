@@ -9,7 +9,7 @@ part: 1
 tags: [computer-science, operating-systems, process, thread, context-switch, coroutine]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Processes and threads: basics
@@ -90,25 +90,19 @@ print(child.stdout.strip(), value)
 
 ## States
 
-```python
-TRANSITIONS = {
-    ("new", "admit"): "ready", ("ready", "dispatch"): "running", ("running", "preempt"): "ready",
-    ("running", "wait"): "blocked", ("blocked", "wakeup"): "ready", ("running", "exit"): "terminated",
-}
-
-def run(events):
-    state, path = "new", ["new"]
-    for e in events:
-        state = TRANSITIONS[state, e]
-        path.append(state)
-    return " -> ".join(path)
-
-print(run(["admit", "dispatch", "wait", "wakeup", "dispatch", "exit"]))
+```mermaid
+stateDiagram-v2
+    [*] --> new
+    new --> ready: admit
+    ready --> running: dispatch
+    running --> ready: preempt
+    running --> blocked: wait
+    blocked --> ready: wakeup
+    running --> terminated: exit
+    terminated --> [*]
 ```
 
-```text
-new -> ready -> running -> blocked -> ready -> running -> terminated
-```
+The typical path of a process that waited for I/O once: `new → ready → running → blocked → ready → running → terminated`. There is no direct way from `blocked` to `running`: after waking up a process queues among the ready ones again.
 
 ## Beginner mistakes
 

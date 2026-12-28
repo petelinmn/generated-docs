@@ -7,9 +7,9 @@ doc: advanced
 slug: 08-consensus-and-raft
 part: 2
 tags: [consensus, raft, leader-election, log-replication, flp-impossibility, quorum, term, replicated-state-machine, split-vote]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Consensus and Raft: advanced
@@ -20,76 +20,54 @@ updated: 2026-12-15
 
 ## No majority — no commit
 
-A leader may accept a command into its log but can **commit** it only with a majority. Let us check: first two followers fail (3 of 5 remain — a majority), then the others too:
+A leader can accept a command into its log but can **commit** it only with a majority. A cluster of five nodes, followers fail in turn:
 
-```python
-# (Cluster, Node from above)
-c = Cluster(5, seed=1)
-c.run(60)
-lead = c.leader().id
-down = [i for i in c.ids if i != lead][:2]                      # two followers go down: 3 of 5 remain (a majority)
-for i in down: c.nodes[i].up = False
-c.submit("A"); c.run(15)
-print("two followers down:   commit index on the leader =", c.nodes[lead].commit)
-for i in c.ids:
-    if i not in (lead,):
-        if i not in down: c.nodes[i].up = False                  # now kill the others: only the leader remains
-c.submit("B"); c.run(15)
-print("only the leader left: commit index on the leader =", c.nodes[lead].commit, "(entry B is in its log:", len(c.nodes[lead].log) == 2, ")")
-for i in c.ids: c.nodes[i].up = True                             # everybody comes back
-c.run(60)
-print("after recovery: leader", c.leader().id, "| commit indexes:", {n.id: n.commit for n in c.nodes.values()}, "| log lengths:", {n.id: len(n.log) for n in c.nodes.values()})
+| Step | Live nodes | Command | Leader's log length | Leader's `commit` |
+|---|---|---|---|---|
+| two followers are down | 3 of 5 | `A` | 1 | 1 |
+| two more are down | only the leader | `B` | 2 | 1 |
+| everyone is back | 5 of 5 | — | 2 on all | 2 on all |
+
+```mermaid
+flowchart LR
+    B["B in the leader's log"] --> M{is it on 3 of 5?}
+    M -->|no| W[wait: not committed]
+    M -->|yes, after the nodes return| C[commit = 2]
 ```
 
-```text
-two followers down:   commit index on the leader = 1
-only the leader left: commit index on the leader = 1 (entry B is in its log: True )
-after recovery: leader 2 | commit indexes: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2} | log lengths: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2}
-```
+When only the leader remained, entry `B` went into its log but was not committed: **one node is not a majority**. After the nodes returned the leader replicated `B` and the logs matched. Only committed entries may be acknowledged to a client.
 
-With three live nodes the entry `A` was committed (`commit = 1`). When only the leader remained, the entry `B` landed in its log (log length 2), but `commit` stayed 1: **one node is not a majority**. After the nodes returned, the leader replicated `B`, and everyone has `commit = 2`, the logs match. Only committed entries may be acknowledged to a client.
 
 ## A partition: a leader in the minority
 
-The most instructive scenario: the old leader ended up in the minority and accepts writes without knowing the majority chose a new one.
+The most instructive scenario: the old leader ended up in the minority and accepts writes, not knowing that the majority has chosen a new one.
 
-```python
-# (Cluster, Node from above)
-c = Cluster(5, seed=1)
-c.run(60)
-old = c.leader().id
-others = [i for i in c.ids if i != old]
-minority, majority = [old, others[0]], others[1:]               # the old leader is cut off together with one follower
-c.partition(minority, majority)
-c.submit("lost-write")                                          # the old leader accepts it but cannot reach a majority
-c.run(80)
-print("old leader", old, "commit =", c.nodes[old].commit, "| its log:", [e[1] for e in c.nodes[old].log])
-new = max((n for n in c.nodes.values() if n.id in majority and n.role == "leader"), key=lambda n: n.term)
-print("majority side elected node", new.id, "in term", new.term)
-c.submit("kept-write")                                          # goes to the highest-term leader
-c.run(30)
-c.heal(); c.run(60)
-print("after healing: leader node", c.leader().id, "term", c.leader().term, "| old leader role:", c.nodes[old].role)
-for n in c.nodes.values():
-    print(f"  node {n.id} commit={n.commit} log={[e[1] for e in n.log]}")
+```mermaid
+sequenceDiagram
+    participant O as Old leader 2, term 1
+    participant F as Follower in the minority
+    participant N as Node 1
+    participant M as Two other nodes
+    Note over O,M: partition: O and F are cut off from the rest
+    O->>F: lost-write (2 of 5: cannot commit)
+    Note over N,M: timeout: N is elected leader, term 2
+    N->>M: kept-write (3 of 5: committed)
+    Note over O,M: the network healed
+    N->>O: AppendEntries, term 2
+    Note over O: larger term: become a follower, replace lost-write
 ```
 
-```text
-old leader 2 commit = 0 | its log: ['lost-write']
-majority side elected node 1 in term 2
-after healing: leader node 1 term 2 | old leader role: follower
-  node 0 commit=1 log=['kept-write']
-  node 1 commit=1 log=['kept-write']
-  node 2 commit=1 log=['kept-write']
-  node 3 commit=1 log=['kept-write']
-  node 4 commit=1 log=['kept-write']
-```
+| Node | During the partition | After healing |
+|---|---|---|
+| the old leader and the follower with it | `lost-write`, `commit = 0` | `kept-write`, `commit = 1` |
+| the majority | `kept-write`, `commit = 1` | `kept-write`, `commit = 1` |
 
-- The old leader (node 2) accepted `lost-write` but could not commit it (`commit = 0`): a majority is unreachable.
-- The majority chose a new leader (node 1) in the **higher term** 2 and committed `kept-write`.
-- After the network was restored the old leader saw the larger term, **became a follower**, and its **uncommitted entry `lost-write` was overwritten**: all five nodes have the log `['kept-write']`.
+- The old leader accepted `lost-write` but could not commit it: it cannot reach a majority.
+- The majority chose a new leader in a **higher term** 2 and committed `kept-write`.
+- After the network healed the old leader saw a larger term, **turned into a follower**, and its **uncommitted entry `lost-write` was overwritten**.
 
-This is acceptable because `lost-write` was **never acknowledged to a client** (it was not committed). This is Raft's main guarantee: **committed entries do not vanish**, uncommitted ones may be discarded.
+This is acceptable because `lost-write` **was not acknowledged to the client** (not committed). This is Raft's main guarantee: **committed entries are not lost**, uncommitted ones may be discarded.
+
 
 ## Why it is safe
 
@@ -103,13 +81,14 @@ Raft maintains invariants (⚠️ wording after the paper by Ongaro and Ousterho
 | Leader Completeness | the leader of term T contains all entries committed in terms before T |
 | State Machine Safety | different commands are never applied at the same index |
 
-A key detail of voting in the implementation: a candidate gets a vote **only if its log is at least as up to date** (the term of the last entry is compared, then the length): `(lt, li) >= (my_lt, my_li)`. So a node with a lagging log cannot become a leader, and committed entries are not lost.
+A key detail of voting: a candidate gets a vote **only if its log is at least as up to date** (the term of the last entry is compared, then the length). So a node with a lagging log cannot become a leader, and committed entries are not lost.
 
 ## What the model does not show
 
-- **Persisting** `term`, `voted_for` and the log to disk before replying (in the model nodes are not restarted with memory loss) — otherwise a node could vote twice per term.
-- **The commit rule**: a leader commits only entries **of its own term** (the code does this: `log[n-1][0] == self.term`); entries of earlier terms are committed indirectly. ⚠️ From the paper (figure 8), not demonstrated.
-- **Membership changes**, log **snapshots**, compaction, client idempotency, reads without losing linearizability.
+- **Persisting** `term`, `voted_for` and the log to disk before answering (in the traces above nodes do not restart with memory loss) — otherwise a node could vote twice in a term.
+- **The commit rule**: a leader commits only entries of **its own term**; entries of earlier terms are committed indirectly. ⚠️ From the paper (figure 8).
+- **Cluster membership changes**, log **snapshots**, compaction, client idempotency, reads that stay linearizable.
+
 
 ## Checklist
 

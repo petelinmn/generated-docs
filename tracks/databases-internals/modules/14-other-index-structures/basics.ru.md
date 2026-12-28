@@ -7,9 +7,9 @@ doc: basics
 slug: 14-other-index-structures
 part: 3
 tags: [hash-index, gin, gist, brin, bitmap-index, inverted-index, full-text-search, r-tree, trigram, exclusion-constraint, bloom-filter]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Другие индексные структуры: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 **Пререквизиты:** [B-деревья](../02-btree/basics.ru.md) · **Время:** ~2 ч
 
-B-дерево хорошо отвечает на «равно», «больше» и «между» по упорядоченному ключу. Но есть вопросы, на которые оно отвечает плохо: «содержит ли массив это значение?», «какие документы содержат слово?», «какие точки лежат в прямоугольнике?», «какие строки лежат рядом в файле?». Для них придуманы другие индексные структуры. В этом модуле — идея каждой из них, маленькая модель на Python 3.14 и проверка в PostgreSQL 17.5. Вывод скопирован из запусков.
+B-дерево хорошо отвечает на «равно», «больше» и «между» по упорядоченному ключу. Но есть вопросы, на которые оно отвечает плохо: «содержит ли массив это значение?», «какие документы содержат слово?», «какие точки лежат в прямоугольнике?», «какие строки лежат рядом в файле?». Для них придуманы другие индексные структуры. В этом модуле — идея каждой из них, разобранный пример и проверка в PostgreSQL 17.5.
 
 ## Хеш-индекс
 
@@ -94,91 +94,54 @@ SELECT version, ntuples, ffactor, bsize, maxbucket FROM hash_metapage_info(get_r
 
 ## Битовые карты (bitmap)
 
-Для столбцов с **малым числом значений** (статус, регион) можно хранить для каждого значения битовую маску: бит `i` равен 1, если в строке `i` это значение. Условия `AND`/`OR` по нескольким столбцам превращаются в побитовые операции над масками:
+Для столбцов с **малым числом значений** (статус, регион) можно хранить для каждого значения битовую маску: бит `i` равен 1, если в строке `i` это значение. Условия `AND`/`OR` по нескольким столбцам превращаются в побитовые операции над масками. Восемь строк:
 
-```python
-import random
-random.seed(1)
-N = 100_000
-status = [random.choice(["new", "paid", "shipped", "returned"]) for _ in range(N)]
-region = [random.choice(["eu", "us", "asia"]) for _ in range(N)]
+| Строка | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| `status` | paid | new | paid | returned | paid | new | shipped | paid |
+| `region` | eu | eu | us | eu | eu | asia | eu | us |
+| маска `status = paid` | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 1 |
+| маска `region = eu` | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| `AND` | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
-def build_bitmaps(column):
-    """One bitmap (a Python int used as a bit set) per distinct value: bit i is 1 if row i has the value."""
-    bitmaps = {}
-    for i, v in enumerate(column):
-        bitmaps[v] = bitmaps.get(v, 0) | (1 << i)
-    return bitmaps
+`status = 'paid' AND region = 'eu'` решается одним побитовым `AND` двух масок: подходят строки 0 и 4. `status IN ('new', 'returned')` — побитовое `OR` масок `new` и `returned`. Маска значения занимает около N/8 байт: для 100 000 строк — около 12 500 байт, и процессор обрабатывает по 64 строки за одну операцию.
 
-b_status, b_region = build_bitmaps(status), build_bitmaps(region)
+```mermaid
+flowchart LR
+    A["маска status=paid"] --> AND["AND"]
+    B["маска region=eu"] --> AND
+    AND --> R["номера строк: 0, 4"]
+    R --> H["прочитать эти строки таблицы"]
 ```
 
-```python
-# (build_bitmaps, b_status, b_region, status, region, N from above)
-hits = b_status["paid"] & b_region["eu"]               # WHERE status = 'paid' AND region = 'eu': one AND of two bitmaps
-print("rows matched via bitmap AND:", hits.bit_count())
-print("rows matched via full scan :", sum(1 for s, r in zip(status, region) if s == "paid" and r == "eu"))
-either = b_status["new"] | b_status["returned"]        # OR is a bitwise OR
-print("status IN (new, returned)  :", either.bit_count())
-print("bitmap size of one value   :", b_status["paid"].bit_length() // 8, "bytes  (N/8 =", N // 8, ")")
-```
+Такие **bitmap-индексы** используются в аналитических СУБД (Oracle, а также как сжатые bitmap в колоночных системах, см. [модуль 10](../10-columnar-storage/basics.ru.md)). PostgreSQL не хранит bitmap-индексов, но строит битовые карты **во время выполнения** (`Bitmap Index Scan` → `Bitmap Heap Scan`), чтобы объединять несколько индексов и читать страницы таблицы по порядку.
 
-```text
-rows matched via bitmap AND: 8467
-rows matched via full scan : 8467
-status IN (new, returned)  : 50222
-bitmap size of one value   : 12499 bytes  (N/8 = 12500 )
-```
-
-`status = 'paid' AND region = 'eu'` решается одним побитовым `AND` двух масок и даёт тот же результат (8467 строк), что и полный перебор. Маска значения занимает около N/8 байт. Такие **bitmap-индексы** используются в аналитических СУБД (Oracle, а также как сжатые bitmap в колоночных системах, см. [модуль 10](../10-columnar-storage/basics.ru.md)). PostgreSQL не хранит bitmap-индексов, но строит битовые карты **во время выполнения** (`Bitmap Index Scan` → `Bitmap Heap Scan`), чтобы объединять несколько индексов и читать страницы таблицы по порядку.
 
 ## Инвертированный индекс и GIN
 
 Для полнотекстового поиска и массивов нужен **инвертированный индекс** (inverted index): для каждого **термина** хранится отсортированный список документов (posting list).
 
-```python
-import re
-docs = {
-    1: "the quick brown fox jumps over the lazy dog",
-    2: "a quick brown dog outpaces a quick fox",
-    3: "the lazy cat sleeps all day",
-    4: "foxes are quick and dogs are lazy",
-}
-def tokens(text):
-    return re.findall(r"[a-z]+", text.lower())
+| Документ | Текст |
+|---|---|
+| 1 | the quick brown fox jumps over the lazy dog |
+| 2 | a quick brown dog outpaces a quick fox |
+| 3 | the lazy cat sleeps all day |
+| 4 | foxes are quick and dogs are lazy |
 
-index = {}                                              # term -> sorted list of document ids (a posting list)
-for doc_id, text in docs.items():
-    for term in set(tokens(text)):
-        index.setdefault(term, []).append(doc_id)
+| Термин | Список документов |
+|---|---|
+| `quick` | 1, 2, 4 |
+| `lazy` | 1, 3, 4 |
+| `fox` | 1, 2 |
 
-def search_all(*terms):
-    """AND query: intersect the posting lists, starting from the shortest one."""
-    lists = sorted((index.get(t, []) for t in terms), key=len)
-    result = set(lists[0])
-    for lst in lists[1:]:
-        result &= set(lst)
-    return sorted(result)
+```mermaid
+flowchart LR
+    Q["quick: 1, 2, 4"] --> I["пересечение"]
+    L["lazy: 1, 3, 4"] --> I
+    I --> R["документы 1 и 4"]
 ```
 
-```python
-# (docs, index, search_all from above)
-print("posting list of 'quick':", index["quick"])
-print("posting list of 'lazy' :", index["lazy"])
-print("quick AND lazy         :", search_all("quick", "lazy"))
-print("quick AND fox          :", search_all("quick", "fox"))
-print("number of distinct terms:", len(index))
-```
-
-```text
-posting list of 'quick': [1, 2, 4]
-posting list of 'lazy' : [1, 3, 4]
-quick AND lazy         : [1, 4]
-quick AND fox          : [1, 2]
-number of distinct terms: 18
-```
-
-Запрос «`quick` и `lazy`» — пересечение двух коротких списков: документы 1 и 4. Перебирать все документы не нужно. В PostgreSQL эту идею реализует **GIN** (Generalized Inverted Index): индекс по составным значениям — массивам, `jsonb`, `tsvector` — где «термин» — элемент значения.
+Запрос «`quick` и `lazy`» — пересечение двух коротких списков: документы 1 и 4; начинать выгоднее с самого короткого. Перебирать все документы не нужно. Слова `fox` и `foxes` здесь разные термины: приведением к основе занимается полнотекстовый поиск. В PostgreSQL эту идею реализует **GIN** (Generalized Inverted Index): индекс по составным значениям — массивам, `jsonb`, `tsvector` — где «термин» — элемент значения.
 
 ```sql
 CREATE TABLE posts (id serial PRIMARY KEY, tags text[], body text);

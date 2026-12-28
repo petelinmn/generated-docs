@@ -6,9 +6,9 @@ kind: track
 doc: glossary
 slug: distributed-systems
 tags: [distributed-systems, glossary]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Словарь: распределённые системы

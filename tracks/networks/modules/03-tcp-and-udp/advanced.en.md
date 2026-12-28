@@ -9,7 +9,7 @@ part: 1
 tags: [networking, tcp, udp, socket, handshake, flow-control, retransmission, ports]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # TCP and UDP: advanced
@@ -51,15 +51,10 @@ Packet 1 is lost: the window advanced only up to it, and packets 1 and 2 were se
 
 In one RTT the sender can transmit no more than the window: `speed ≤ window / RTT`. With a 65535-byte window and a 50 ms RTT the ceiling is about 10.5 Mbit/s, with a megabyte window about 167.8 Mbit/s:
 
-```python
-for w in (65535, 1 << 20):
-    print(w, round(w * 8 / 0.05 / 1e6, 1))
-```
-
-```text
-65535 10.5
-1048576 167.8
-```
+| Window, bytes | Rate ceiling at RTT 50 ms |
+|---|---|
+| 65,535 | 10.5 Mbit/s |
+| 1,048,576 | 167.8 Mbit/s |
 
 The window field in the header is 16 bits, so for fast long links the **window scale** option is used: it multiplies the value by a power of two. The window must be at least the bandwidth-delay product (see [Layers and models](../01-layers-and-model/advanced.en.md)).
 

@@ -7,9 +7,9 @@ doc: advanced
 slug: 14-other-index-structures
 part: 3
 tags: [hash-index, gin, gist, brin, bitmap-index, inverted-index, full-text-search, r-tree, trigram, exclusion-constraint, bloom-filter]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Другие индексные структуры: продвинутая теория
@@ -95,48 +95,25 @@ SELECT count(*) FROM words WHERE w LIKE '%7alph%';
 
 ## GiST: дерево для «обобщённых» запросов
 
-**GiST** (Generalized Search Tree) — каркас сбалансированного дерева, в котором тип данных сам определяет, как объединять значения в «ограничивающую область» узла и как проверять пересечение. Так индексируются диапазоны, геометрия, ближайшие соседи. Классический пример — **R-дерево** (R-tree): узлы хранят ограничивающие прямоугольники дочерних узлов, а запрос заходит только в те поддеревья, чей прямоугольник пересекает запрос. Упрощённая модель — равномерная сетка:
+**GiST** (Generalized Search Tree) — каркас сбалансированного дерева, в котором тип данных сам определяет, как объединять значения в «ограничивающую область» узла и как проверять пересечение. Так индексируются диапазоны, геометрия, ближайшие соседи. Классический пример — **R-дерево** (R-tree): узлы хранят ограничивающие прямоугольники дочерних узлов, а запрос заходит только в те поддеревья, чей прямоугольник пересекает запрос.
 
-```python
-import random
-random.seed(2)
-points = [(random.uniform(0, 1000), random.uniform(0, 1000)) for _ in range(100_000)]
-
-class Grid:
-    """A uniform grid: a very simple spatial index. A query visits only the cells that overlap the rectangle."""
-    def __init__(self, points, cell=50):
-        self.cell, self.cells = cell, {}
-        for p in points:
-            self.cells.setdefault((int(p[0] // cell), int(p[1] // cell)), []).append(p)
-
-    def query(self, x1, y1, x2, y2):
-        c, found, visited = self.cell, [], 0
-        for cx in range(int(x1 // c), int(x2 // c) + 1):
-            for cy in range(int(y1 // c), int(y2 // c) + 1):
-                for p in self.cells.get((cx, cy), []):
-                    visited += 1
-                    if x1 <= p[0] <= x2 and y1 <= p[1] <= y2:
-                        found.append(p)
-        return found, visited
+```mermaid
+flowchart TD
+    Root["корень: прямоугольник всей области"] --> A["поддерево A: левый нижний прямоугольник"]
+    Root --> B["поддерево B: правый верхний прямоугольник"]
+    Q["запрос: квадрат (100,100)-(150,150)"] -.->|пересекает только A| A
+    A --> P["проверить точки листьев A"]
+    B -.->|не пересекает: пропустить| X["не читается"]
 ```
 
-```python
-# (points, Grid from above)
-grid = Grid(points)
-found, visited = grid.query(100, 100, 150, 150)
-scan = [p for p in points if 100 <= p[0] <= 150 and 100 <= p[1] <= 150]
-print("grid : points returned =", len(found), " points examined =", visited)
-print("scan : points returned =", len(scan), " points examined =", len(points))
-print("same answer:", sorted(found) == sorted(scan))
-```
+Тот же принцип на простейшем пространственном индексе — равномерной сетке с ячейкой 50 на 50 для 100 000 точек на квадрате 1000 на 1000:
 
-```text
-grid : points returned = 272  points examined = 981
-scan : points returned = 272  points examined = 100000
-same answer: True
-```
+| Способ | Просмотрено точек | Найдено |
+|---|---|---|
+| полный перебор | 100 000 | 272 |
+| сетка: 4 ячейки, пересекающие квадрат | 981 | 272 |
 
-Запрос по области 50×50 просмотрел 981 из 100 000 точек и вернул те же 272, что и полный перебор. R-дерево делает то же с адаптивными, вложенными прямоугольниками, поэтому не страдает от неравномерных данных. В PostgreSQL:
+Запрос по области 50×50 просмотрел меньше 1% точек и вернул то же, что и полный перебор. R-дерево делает то же с адаптивными, вложенными прямоугольниками, поэтому не страдает от неравномерных данных. В PostgreSQL:
 
 ```sql
 CREATE TABLE places (id int, p point);

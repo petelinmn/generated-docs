@@ -9,7 +9,7 @@ part: 1
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Управление перегрузкой: основы
@@ -57,24 +57,12 @@ flowchart LR
 
 Чтобы канал был заполнен, в нём должно «лететь» ровно столько данных, сколько вмещает путь: **BDP = пропускная способность × RTT**. Если окно меньше BDP, отправитель простаивает в ожидании подтверждений, и скорость определяется окном, а не каналом:
 
-```python
-def bdp_bytes(bits_per_second, rtt_seconds):
-    """Bandwidth-delay product: how many bytes must be in flight to fill the path."""
-    return bits_per_second / 8 * rtt_seconds
+`BDP = 100 Мбит/с / 8 × 0,050 с = 625 000` байт. Скорость не превышает `окно / RTT`:
 
-link, rtt = 100e6, 0.050                      # 100 Mbit/s, 50 ms round trip
-print(f"BDP: {bdp_bytes(link, rtt):.0f} bytes")
-
-# throughput is capped by window / RTT, whatever the link speed is
-for window in (65535, 625000):
-    print(f"window {window:>6} B -> {window * 8 / rtt / 1e6:6.1f} Mbit/s")
-```
-
-```text
-BDP: 625000 bytes
-window  65535 B ->   10.5 Mbit/s
-window 625000 B ->  100.0 Mbit/s
-```
+| Окно, байт | Скорость |
+|---|---|
+| 65 535 | 10,5 Мбит/с |
+| 625 000 | 100 Мбит/с |
 
 Для канала 100 Мбит/с с RTT 50 мс нужно 625 000 байт в полёте. Классическое окно 65 535 байт (максимум без масштабирования окна, RFC 7323) даёт всего 10,5 Мбит/с — на любом канале.
 
@@ -82,27 +70,11 @@ window 625000 B ->  100.0 Mbit/s
 
 Пока у отправителя нет сведений о сети, он начинает с небольшого окна (в современных системах начальное окно — 10 сегментов, RFC 6928) и **удваивает** его каждый RTT: каждое подтверждение увеличивает `cwnd` на сегмент. Название «медленный» историческое: по сравнению с отправкой всего окна сразу это осторожно, но рост экспоненциальный. Сколько круговых задержек нужно, чтобы передать данные разного размера при начальных окнах 10 и 3 сегмента (сегмент — 1460 байт):
 
-```python
-MSS = 1460                                    # typical payload of one segment in bytes
-
-def rounds_to_send(total_bytes, initial_window):
-    """Slow start: cwnd (in segments) doubles every round trip; no loss, no limits."""
-    cwnd, sent, rounds = initial_window, 0, 0
-    while sent < total_bytes:
-        sent += cwnd * MSS
-        cwnd *= 2
-        rounds += 1
-    return rounds
-
-for size in (10_000, 100_000, 1_000_000):
-    print(size, rounds_to_send(size, 10), rounds_to_send(size, 3))    # IW10 (RFC 6928) vs IW3
-```
-
-```text
-10000 1 2
-100000 3 5
-1000000 7 8
-```
+| Размер передачи | RTT при начальном окне 10 | RTT при начальном окне 3 |
+|---|---|---|
+| 10 000 байт | 1 | 2 |
+| 100 000 байт | 3 | 5 |
+| 1 000 000 байт | 7 | 8 |
 
 Файл в 100 КБ уходит за 3 RTT при начальном окне 10 и за 5 — при 3. Отсюда важный вывод: короткие передачи (веб-страницы, API-ответы) почти целиком проходят в медленном старте, и их время определяется числом RTT, а не пропускной способностью.
 

@@ -8,18 +8,18 @@ slug: 04-failure-detection
 part: 1
 tags: [failure-detector, heartbeat, phi-accrual, gossip, swim, membership, completeness, accuracy, suspicion]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: failure detection
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. A real failure
 
-Add a real failure at time t to the model and measure the detection delay for a fixed threshold and φ.
+A real failure at time t is added to the model. What is the detection delay for a fixed threshold and φ?
 
 <details><summary>Hint</summary>
 
@@ -35,7 +35,7 @@ The delay = the threshold at the last heartbeat; φ gives a smaller one in a cal
 
 ## 2. Gossip pull
 
-Implement pull gossip (an uninformed node asks a random one) and compare the number of rounds with push.
+Compare pull gossip (an uninformed node asks a random one) with push by the number of rounds.
 
 <details><summary>Hint</summary>
 
@@ -61,13 +61,13 @@ Theory: `0.19 · 0.344ᵏ`.
 
 <details><summary>Solution</summary>
 
-`0.19·0.344⁵ ≈ 0.0009`; k = 5 gives 0.09% (verified), k = 4 about 0.27%.
+`0.19·0.344⁵ ≈ 0.0009`; k = 5 gives 0.09%, k = 4 about 0.27%.
 
 </details>
 
 ## 4. Two-step removal
 
-Add a "suspect" state with a timeout and refutation (an incarnation). How did the share of false removals change?
+Introduce a "suspect" state with a timeout and refutation (an incarnation). How did the share of false removals change?
 
 <details><summary>Hint</summary>
 

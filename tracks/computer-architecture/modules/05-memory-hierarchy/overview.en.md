@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [computer-science, computer-architecture, cache, memory-hierarchy, locality, false-sharing]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Memory hierarchy and caches
@@ -32,39 +32,15 @@ Memory forms a ladder: registers, L1–L3 caches, main memory, storage. The lowe
 
 ## Minimal example
 
-```python
-from collections import OrderedDict
+A 1024-byte cache with 64-byte lines, sequential 4-byte reads:
 
-class Cache:
-    def __init__(self, size=1024, line=64, ways=2):
-        self.line, self.ways = line, ways
-        self.sets = [OrderedDict() for _ in range(size // line // ways)]
-        self.hits = self.misses = 0
-
-    def access(self, address):
-        tag = address // self.line                    # which memory line
-        s = self.sets[tag % len(self.sets)]           # which set it may live in
-        if tag in s:
-            self.hits += 1
-            s.move_to_end(tag)
-        else:
-            self.misses += 1
-            if len(s) == self.ways:
-                s.popitem(last=False)                  # evict least recently used
-            s[tag] = True
-
-    def hit_rate(self):
-        return round(self.hits / (self.hits + self.misses), 3)
-
-c = Cache()
-for i in range(1024):
-    c.access(i * 4)             # sequential 4-byte reads
-print(c.hit_rate(), c.misses)
-```
-
-```text
-0.938 64
-```
+| Accesses | Addresses | Line | Result |
+|---|---|---|---|
+| 1 | 0 | 0 | miss: the whole 64-byte line is loaded |
+| 2–16 | 4–60 | 0 | 15 hits |
+| 17 | 64 | 1 | miss |
+| 18–32 | 68–124 | 1 | 15 hits |
+| 1024 in total | 0–4092 | 64 lines | 64 misses, hit rate 93.8% |
 
 ## When to use and when not
 

@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, operating-systems, virtualization, hypervisor, containers, namespaces, cgroups]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Виртуализация и контейнеры: продвинутая теория
@@ -22,32 +22,20 @@ updated: 2026-12-08
 
 Intel VT-x и AMD-V добавляют режим для гостя с перехватом, а EPT/NPT — второй уровень таблиц страниц.
 
-```python
-guest_table = {0: 5, 1: 9}                # guest virtual page -> guest physical page
-host_table = {5: 40, 9: 12}               # guest physical page -> host physical page
-
-def translate(page):
-    return host_table[guest_table[page]]  # hardware walks both tables
-
-print(translate(0), translate(1))
+```mermaid
+flowchart LR
+    V["виртуальная страница гостя 0"] -->|"таблица гостя"| P["«физическая» страница гостя 5"]
+    P -->|"таблица хоста (EPT/NPT)"| H["физическая страница хоста 40"]
 ```
 
-```text
-40 12
-```
+Оба уровня обходит аппаратура: гостевая страница 0 оказывается в странице хоста 40, а страница 1 — через гостевую 9 в странице 12.
 
 При промахе TLB обход двух четырёхуровневых таблиц требует заметно больше обращений к памяти:
 
-```python
-def walk_references(guest_levels, host_levels):
-    return (guest_levels + 1) * (host_levels + 1) - 1
-
-print(walk_references(4, 0), walk_references(4, 4))
-```
-
-```text
-4 24
-```
+| Уровней таблиц у гостя | У хоста | Обращений к памяти на один промах TLB |
+|---|---|---|
+| 4 | — (без виртуализации) | 4 |
+| 4 | 4 | (4 + 1) × (4 + 1) − 1 = 24 |
 
 ## Паравиртуализация
 
@@ -57,39 +45,25 @@ print(walk_references(4, 0), walk_references(4, 4))
 
 Образ — стопка слоёв только для чтения плюс тонкий слой записи.
 
-```python
-from collections import ChainMap
-
-base = {"/bin/sh": "shell", "/etc/os": "debian"}
-app = {"/app/main.py": "print()"}
-writable = {}
-fs = ChainMap(writable, app, base)           # lower layers are read-only
-
-fs["/etc/os"] = "patched"                    # copy-on-write into the top layer
-print(fs["/etc/os"], base["/etc/os"], list(writable))
+```mermaid
+flowchart TB
+    W["слой записи: /etc/os = patched"] --> A["слой приложения (только чтение): /app/main.py"]
+    A --> B["базовый слой (только чтение): /bin/sh, /etc/os = debian"]
 ```
 
-```text
-patched debian ['/etc/os']
-```
+Чтение берёт файл из самого верхнего слоя, где он есть. Изменение `/etc/os` копирует файл в слой записи (copy-on-write); в базовом слое остаётся прежнее содержимое.
 
 ## Квоты CPU
 
 Квота исчерпана — процесс ждёт следующего периода.
 
-```python
-def wall_time(cpu_ms, quota_ms, period_ms=100):
-    full, rest = divmod(cpu_ms, quota_ms)
-    if rest == 0:
-        full, rest = full - 1, quota_ms
-    return full * period_ms + rest
+Период 100 мс:
 
-print(wall_time(50, 100), wall_time(150, 100), wall_time(150, 50))
-```
-
-```text
-50 150 250
-```
+| Нужно времени CPU | Квота за период | Реальное время выполнения |
+|---|---|---|
+| 50 мс | 100 мс | 50 мс |
+| 150 мс | 100 мс | 150 мс |
+| 150 мс | 50 мс | 250 мс: два полных периода и ещё 50 мс |
 
 ## Лучшие практики
 

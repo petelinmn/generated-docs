@@ -7,9 +7,9 @@ doc: advanced
 slug: 07-mvcc
 part: 2
 tags: [mvcc, row-versions, snapshot, vacuum, dead-tuples, hot-update, bloat, xid-wraparound, visibility]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # MVCC: продвинутая теория
@@ -20,28 +20,14 @@ updated: 2026-12-15
 
 ## Цена версий: мёртвые кортежи
 
-Старые версии, которые никто больше не увидит, называются **мёртвыми** (dead tuples). Они занимают место, пока их не уберёт `VACUUM`. В модели:
+Старые версии, которые никто больше не увидит, называются **мёртвыми** (dead tuples). Они занимают место, пока их не уберёт `VACUUM`. Долгий читатель открыт, а строку `x` обновляют пять раз:
 
-```python
-# (class Store from above)
-db = Store()
-t0 = db.begin(); db.write(t0, "x", 0); db.commit(t0)
-old = db.begin()                          # a long-running reader
-for i in range(1, 6):
-    t = db.begin(); db.write(t, "x", i); db.commit(t)
-print("versions:", len(db.versions["x"]), " removed by vacuum with the old reader open:", db.vacuum())
-print("old reader still reads:", db.read(old, "x"))
-db.commit(old)
-print("removed after the reader finished:", db.vacuum(), " versions left:", len(db.versions["x"]))
-```
+| Момент | Версий в цепочке | Удалено очисткой | Что читает старый читатель |
+|---|---|---|---|
+| после пяти обновлений, читатель открыт | 6 | 0 | 0 |
+| читатель завершился | 6 → 1 | 5 | — |
 
-```text
-versions: 6  removed by vacuum with the old reader open: 0
-old reader still reads: 0
-removed after the reader finished: 5  versions left: 1
-```
-
-Пока жив старый читатель, `vacuum` не удалил ни одной из шести версий: читатель ещё может их увидеть. Когда он завершился, остались пять лишних версий, и они удалены. В PostgreSQL то же самое с реальной таблицей в 20 000 строк (расширение `pgstattuple` считает мёртвые кортежи):
+Пока жив старый читатель, очистка не может удалить ни одной из шести версий: читатель ещё может их увидеть. Когда он завершился, пять лишних версий удаляются. В PostgreSQL то же самое с реальной таблицей в 20 000 строк (расширение `pgstattuple` считает мёртвые кортежи):
 
 ```sql
 CREATE TABLE bl (id int PRIMARY KEY, pad text);
@@ -202,32 +188,33 @@ SHOW vacuum_freeze_table_age;
 
 ## MVCC в SQLite: режим WAL
 
-По умолчанию SQLite использует откатный журнал и блокирует читателей на время записи. В режиме **WAL** писатель дописывает изменения в журнал, а читатели читают базу на момент своего начала:
+По умолчанию SQLite использует откатный журнал и блокирует читателей на время записи. В режиме **WAL** писатель дописывает изменения в журнал, а читатели читают базу на момент своего начала. Два соединения:
 
-```python
-import sqlite3, os, tempfile
-p = os.path.join(tempfile.mkdtemp(), "w.db")
-w = sqlite3.connect(p, isolation_level=None)
-print("journal_mode:", w.execute("PRAGMA journal_mode=WAL").fetchone()[0])
-w.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, v INT)")
-w.execute("INSERT INTO t VALUES (1, 0)")
-r = sqlite3.connect(p, isolation_level=None)
-r.execute("BEGIN")
-print("reader first read:", r.execute("SELECT v FROM t").fetchone()[0])
-w.execute("UPDATE t SET v = 1")                  # the writer is not blocked by the open reader
-print("reader second read:", r.execute("SELECT v FROM t").fetchone()[0], "(still its snapshot)")
-r.execute("COMMIT")
-print("reader after commit:", r.execute("SELECT v FROM t").fetchone()[0])
+```sql
+-- writer
+PRAGMA journal_mode=WAL;
+CREATE TABLE t (id INTEGER PRIMARY KEY, v INT);
+INSERT INTO t VALUES (1, 0);
+-- reader
+BEGIN;
+SELECT v FROM t;
+-- writer, while the reader is still open
+UPDATE t SET v = 1;
+-- reader
+SELECT v FROM t;
+COMMIT;
+SELECT v FROM t;
 ```
 
 ```text
-journal_mode: wal
-reader first read: 0
-reader second read: 0 (still its snapshot)
-reader after commit: 1
+writer: journal_mode -> wal
+reader: SELECT       -> 0
+reader: SELECT       -> 0   (still its snapshot)
+reader: SELECT       -> 1   (after COMMIT)
 ```
 
 Открытый читатель увидел `0` и после записи другого соединения: он работает со своим снимком; новое значение `1` он увидел только в новой транзакции. Писатель не был заблокирован читателем. Это тоже многоверсионность, но другой реализации: версии хранятся в журнале, а не в таблице.
+
 
 ## Чек-лист эксплуатации
 

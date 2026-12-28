@@ -9,7 +9,7 @@ part: 3
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Congestion control: advanced theory
@@ -26,30 +26,15 @@ The classic scheme from the [basics](basics.en.md): slow start, then AIMD. On th
 
 CUBIC (RFC 9438) is the Linux default algorithm. After a loss the window is reduced to 0.7 of the previous value `W_max` and then grows as a cubic function of the time since the last loss: fast at first, slowing near `W_max` (the network was congested there), then cautiously "probing" above. Growth depends on time, not on the number of RTTs, so it is fairer across different RTTs than Reno's:
 
-```python
-C, BETA = 0.4, 0.7                            # constants from RFC 9438
+The window function: `W(t) = 0.4 × (t − K)³ + W_max`, where `K = ∛(W_max × 0.3 / 0.4)` is the time to get back to `W_max` (the RFC 9438 constants). With `W_max = 100`:
 
-
-def cubic_window(t, w_max):
-    """Window (in segments) t seconds after the last loss; w_max was the window at that loss."""
-    k = ((w_max * (1 - BETA)) / C) ** (1 / 3)         # time needed to climb back to w_max
-    return C * (t - k) ** 3 + w_max
-
-
-w_max = 100
-print(f"after loss: {w_max * BETA:.0f}")
-for t in (0, 2, 4, 6, 8):
-    print(f"t={t}s  window={cubic_window(t, w_max):6.1f}")
-```
-
-```text
-after loss: 70
-t=0s  window=  70.0
-t=2s  window=  95.6
-t=4s  window= 100.0
-t=6s  window= 102.3
-t=8s  window= 121.7
-```
+| Time after the loss | Window, segments |
+|---|---|
+| 0 s | 70.0 |
+| 2 s | 95.6 |
+| 4 s | 100.0 |
+| 6 s | 102.3 |
+| 8 s | 121.7 |
 
 After a loss the window is 70, after 4 seconds it is back to 100 (an almost flat section near the previous maximum), then it grows again, faster and faster.
 
@@ -57,27 +42,13 @@ After a loss the window is 70, after 4 seconds it is back to 100 (an almost flat
 
 AIMD has an important property: on a shared link flows converge to equal shares. Additive growth does not change the difference between windows, and each halving cuts it in half:
 
-```python
-def aimd_two_flows(capacity, w1, w2, rounds):
-    for _ in range(rounds):
-        if w1 + w2 > capacity:                # the link is overloaded: both flows see a loss
-            w1, w2 = w1 / 2, w2 / 2
-        else:
-            w1, w2 = w1 + 1, w2 + 1           # both add one segment per RTT
-    return round(w1, 1), round(w2, 1)
+Two flows share a link of 100 segments: while the sum of the windows is at most 100 both grow by 1 per RTT, on overload both halve their window.
 
-
-# flow 1 starts with 80 segments, flow 2 with 2: the gap halves at each loss
-print(aimd_two_flows(100, 80, 2, 0))
-print(aimd_two_flows(100, 80, 2, 100))
-print(aimd_two_flows(100, 80, 2, 400))
-```
-
-```text
-(80, 2)
-(38.5, 33.6)
-(50.0, 50.0)
-```
+| Rounds | Window of flow 1 | Window of flow 2 |
+|---|---|---|
+| 0 | 80 | 2 |
+| 100 | 38.5 | 33.6 |
+| 400 | 50.0 | 50.0 |
 
 Starting from 80 and 2 segments, after 400 rounds the flows even out at 50 and 50. But fairness applies to flows with the same RTT: flows with a smaller RTT grow faster and take more. Besides, an application can open several connections and get a larger share.
 
@@ -85,22 +56,11 @@ Starting from 80 and 2 segments, after 400 rounds the flows even out at 50 and 5
 
 Routers have buffers to smooth bursts, but a buffer that is too large at the bottleneck breaks loss-based congestion control: losses appear only when the buffer is full, and until then each packet waits in the queue. The added delay equals the buffer size divided by the link rate:
 
-```python
-def queue_delay_ms(buffer_bytes, link_bits_per_second):
-    """A full buffer adds buffer / rate of waiting time to every packet."""
-    return buffer_bytes * 8 / link_bits_per_second * 1000
-
-
-link = 10e6                                   # a 10 Mbit/s uplink
-for buffer in (15_000, 125_000, 1_000_000):
-    print(f"buffer {buffer:>8} B -> {queue_delay_ms(buffer, link):6.0f} ms")
-```
-
-```text
-buffer    15000 B ->     12 ms
-buffer   125000 B ->    100 ms
-buffer  1000000 B ->    800 ms
-```
+| Buffer on a 10 Mbit/s link | Added delay with a full buffer |
+|---|---|
+| 15,000 bytes | 12 ms |
+| 125,000 bytes | 100 ms |
+| 1,000,000 bytes | 800 ms |
 
 A 1 MB buffer on a 10 Mbit/s link gives 800 ms of waiting: downloading a large file makes calls and games unresponsive. This is **bufferbloat**. The cures: smart queues (AQM) such as CoDel and FQ-CoDel (RFC 8289, 8290), and ECN.
 
@@ -112,26 +72,14 @@ A 1 MB buffer on a 10 Mbit/s link gives 800 ms of waiting: downloading a large f
 
 BBR (Bottleneck Bandwidth and Round-trip propagation time) does not wait for losses. It estimates two parameters of the path: the maximum delivery rate (`BtlBw`) and the minimum RTT (`RTprop`), and controls the sending rate (pacing) so as to keep about a BDP in flight without filling the queue:
 
-```python
-# (delivered bytes, interval in seconds, RTT in seconds) measured over recent ACKs
-samples = [
-    (30_000, 0.010, 0.052),
-    (62_000, 0.010, 0.051),       # the fastest delivery rate seen: the bottleneck bandwidth
-    (45_000, 0.010, 0.088),       # the queue is filling: RTT grows, rate does not
-    (61_000, 0.010, 0.120),
-]
+| Delivered in 10 ms | RTT | What it shows |
+|---|---|---|
+| 30,000 bytes | 52 ms | the link is not yet full |
+| 62,000 bytes | 51 ms | the highest delivery rate |
+| 45,000 bytes | 88 ms | the queue grows: RTT is up, the rate is not |
+| 61,000 bytes | 120 ms | the queue grows further |
 
-btl_bw = max(d / dt for d, dt, _ in samples)         # bytes per second
-rt_prop = min(rtt for _, _, rtt in samples)           # propagation delay without queueing
-bdp = btl_bw * rt_prop
-print(f"BtlBw {btl_bw * 8 / 1e6:.0f} Mbit/s, RTprop {rt_prop * 1000:.0f} ms")
-print(f"BDP {bdp:.0f} bytes; BBR keeps about 2*BDP = {2 * bdp:.0f} bytes in flight at most")
-```
-
-```text
-BtlBw 50 Mbit/s, RTprop 51 ms
-BDP 316200 bytes; BBR keeps about 2*BDP = 632400 bytes in flight at most
-```
+`BtlBw` is the maximum rate, about 50 Mbit/s; `RTprop` is the minimum RTT, 51 ms; `BDP` ≈ 316,200 bytes. BBR keeps at most about `2 × BDP` ≈ 632,400 bytes in flight.
 
 The maximum delivery rate gives the bottleneck bandwidth, the minimum RTT gives the delay without a queue; their product is the BDP. RTT growing at a constant rate means the queue is growing, not the link. BBR works well on paths with random losses and a large RTT, but its coexistence with CUBIC at one bottleneck is contested (versions v2 and v3 address this).
 
@@ -139,25 +87,13 @@ The maximum delivery rate gives the bottleneck bandwidth, the minimum RTT gives 
 
 For Reno-like algorithms the steady-state rate is approximately `1.22 × MSS / (RTT × √p)`, where `p` is the fraction of lost packets. The rate does not depend on link bandwidth, only on RTT and losses:
 
-```python
-from math import sqrt
+| Loss share | RTT 20 ms | RTT 100 ms |
+|---|---|---|
+| 1% | 7.1 Mbit/s | 1.4 Mbit/s |
+| 0.1% | 22.5 Mbit/s | 4.5 Mbit/s |
+| 0.01% | 71.2 Mbit/s | 14.2 Mbit/s |
 
-
-def mathis_mbps(mss, rtt, loss):
-    """Mathis model: steady-state throughput of Reno-like TCP, about 1.22 * MSS / (RTT * sqrt(p))."""
-    return 1.22 * mss * 8 / (rtt * sqrt(loss)) / 1e6
-
-
-for loss in (0.01, 0.001, 0.0001):
-    print(f"loss {loss:>7.2%}  RTT 20 ms: {mathis_mbps(1460, 0.020, loss):7.1f} Mbit/s"
-          f"   RTT 100 ms: {mathis_mbps(1460, 0.100, loss):6.1f} Mbit/s")
-```
-
-```text
-loss   1.00%  RTT 20 ms:     7.1 Mbit/s   RTT 100 ms:    1.4 Mbit/s
-loss   0.10%  RTT 20 ms:    22.5 Mbit/s   RTT 100 ms:    4.5 Mbit/s
-loss   0.01%  RTT 20 ms:    71.2 Mbit/s   RTT 100 ms:   14.2 Mbit/s
-```
+Calculated for an MSS of 1460 bytes.
 
 Even 0.01% loss at a 100 ms RTT limits a flow to about 14 Mbit/s. So losses and RTT matter more than "link width" for the speed of a single TCP flow.
 

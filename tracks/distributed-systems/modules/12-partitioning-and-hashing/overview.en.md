@@ -8,9 +8,9 @@ slug: 12-partitioning-and-hashing
 part: 3
 levels: [1, 2, 3, 4]
 tags: [partitioning, sharding, consistent-hashing, rendezvous-hashing, virtual-nodes, rebalancing, hot-key, range-partitioning]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Partitioning and hashing
@@ -19,7 +19,7 @@ updated: 2026-12-16
 
 ## In a nutshell
 
-Partitioning splits data across nodes to scale volume and writes. How a key is assigned decides how much data moves when the cluster changes: in the model `hash mod N` moved 80.3% of keys going from 4 to 5 nodes, consistent hashing 22.0%, rendezvous 20.6%. Virtual nodes even out the load (max/avg 1.02 with 1000), but none of these schemes cures a hot key.
+Partitioning splits data across nodes to scale volume and writes. How a key is assigned decides how much data moves when the cluster changes: going from 4 to 5 nodes `hash mod N` moves 80.3% of keys, consistent hashing 22.0%, rendezvous 20.6%. Virtual nodes even out the load (max/avg 1.02 with 1000), but none of these schemes cures a hot key.
 
 ## Key ideas
 
@@ -32,13 +32,13 @@ Partitioning splits data across nodes to scale volume and writes. How a key is a
 
 ## Minimal example
 
-```python
-print(f"{moved(mod_owner, four, five):.1%}", f"{moved(hrw_owner, four, five):.1%}")
-```
+Going from 4 to 5 nodes, 10,000 keys:
 
-```text
-80.3% 20.6%
-```
+| Scheme | Keys moved |
+|---|---|
+| `hash mod N` | 80.3% |
+| rendezvous | 20.6% |
+
 
 ## When to use and when not to
 

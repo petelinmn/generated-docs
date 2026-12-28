@@ -7,9 +7,9 @@ doc: expert
 slug: 04-failure-detection
 part: 1
 tags: [failure-detector, heartbeat, phi-accrual, gossip, swim, membership, completeness, accuracy, suspicion]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Failure detection: expert
@@ -22,17 +22,17 @@ updated: 2026-12-15
 
 **Detector classes (Chandra, Toueg).** Completeness: *strong* — every crashed node is eventually suspected by every correct one; *weak* — by at least one. Accuracy: *strong* — no correct node is ever suspected; *weak* — at least one correct node is never suspected; *eventual* — from some moment on. The class "◇S" (strong completeness + eventual weak accuracy) is the minimal one sufficient for consensus with a majority of correct nodes; leader election in Raft and Paxos corresponds to it ([module 08](../08-consensus-and-raft/expert.en.md)). ⚠️ From literature.
 
-**The normal φ model.** The assumption: intervals are normal. Verified: with rare delays (1% by +150 ms) it underestimates the tail, and in the calm network φ = 8 gave 193 false alarms of 20,000; real implementations use an exponential or empirical distribution and a minimum standard deviation (⚠️ from literature).
+**The normal φ model.** The assumption: intervals are normal. In the model: with rare delays (1% by +150 ms) it underestimates the tail, and in the calm network φ = 8 gave 193 false alarms of 20,000; real implementations use an exponential or empirical distribution and a minimum standard deviation (⚠️ from literature).
 
-**Gossip.** The dissemination time is O(log n) rounds (verified: 6 → 28.6 rounds as nodes grow from 10 to 100,000); variants are push, pull, push-pull; push-pull finishes faster. ⚠️ From literature (Demers et al., 1987).
+**Gossip.** The dissemination time is O(log n) rounds (6 → 28.6 rounds as nodes grow from 10 to 100,000); variants are push, pull, push-pull; push-pull finishes faster. ⚠️ From literature (Demers et al., 1987).
 
-**SWIM.** A periodic probe of a random node, an indirect probe via k helpers (verified: 0.78% at k = 3 and 10% loss against 19%), a suspect state with a timeout and a node **incarnation**: a suspected node increases the number and broadcasts "I am alive". Membership updates are **piggybacked** on probe messages. ⚠️ From literature.
+**SWIM.** A periodic probe of a random node, an indirect probe via k helpers (0.78% at k = 3 and 10% loss against 19%), a suspect state with a timeout and a node **incarnation**: a suspected node increases the number and broadcasts "I am alive". Membership updates are **piggybacked** on probe messages. ⚠️ From literature.
 
 **A false removal and its cost.** Removing a healthy node causes rebalancing, loss of quorum or a "split brain" if the decision is not agreed by all; so the detector is used together with consensus or a lease ([module 08](../08-consensus-and-raft/overview.en.md)). ⚠️ From literature.
 
 **Pauses and "zombies".** After a garbage collector pause a node may return believing it is the leader while others have already chosen a new one; the protection is fencing tokens. ⚠️ From literature (Kleppmann).
 
-> ⚠️ Verify: the Chandra–Toueg classes, the properties of φ accrual in real implementations, the SWIM protocol with incarnations and fencing tokens are described from literature; the fixed-threshold and φ models, gossip and indirect probing were verified by running.
+> ⚠️ Verify: the Chandra–Toueg classes, the properties of φ accrual in real implementations, the SWIM protocol with incarnations and fencing tokens are described from literature; the fixed threshold, φ, gossip and indirect probing are worked through on models in the basics and advanced parts.
 
 ## Reference
 
@@ -43,7 +43,7 @@ updated: 2026-12-15
 | strong accuracy | correct nodes are never suspected |
 | eventual accuracy | from some moment correct nodes are not suspected |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | noisy network: false alarms, fixed 250 ms / φ = 8 | 103 / 5 |
 | noisy network: detection time, fixed 500 ms / φ = 8 | 500 / 357 ms |
@@ -59,15 +59,15 @@ A slow node is indistinguishable from a crashed one; a detector gives a suspicio
 
 ### Gotcha 2. A fixed 250 ms is noisy in any network
 
-103 false alarms in both environments (verified).
+103 false alarms in both environments.
 
 ### Gotcha 3. An adaptive threshold depends on the model
 
-Rare delays violated the normal model: 193 alarms in the calm network (verified).
+Rare delays violated the normal model: 193 alarms in the calm network.
 
 ### Gotcha 4. Direct probing loses a live node
 
-19% false suspicions at 10% loss (verified).
+19% false suspicions at 10% loss.
 
 ### Gotcha 5. Gossip is probabilistic
 
@@ -104,7 +104,7 @@ In an asynchronous network a slow node is indistinguishable from a crashed one; 
 
 </details>
 
-**3. (Trick) (Trick) Does a suspicion mean a node crashed?**
+**3. (Trick) Does a suspicion mean a node crashed?**
 
 <details><summary>Answer</summary>
 
@@ -120,7 +120,7 @@ The number φ = −log₁₀ P(the interval is still normal) from the history of
 
 </details>
 
-**5. (Trick) (Trick) Why did φ = 8 give 193 false alarms in the calm network?**
+**5. (Trick) Why did φ = 8 give 193 false alarms in the calm network?**
 
 <details><summary>Answer</summary>
 
@@ -144,7 +144,7 @@ A request to k helpers to probe the target if a direct ping got no answer.
 
 </details>
 
-**8. (Trick) (Trick) What does increasing k in SWIM give, and is there a limit?**
+**8. (Trick) What does increasing k in SWIM give, and is there a limit?**
 
 <details><summary>Answer</summary>
 
@@ -202,5 +202,4 @@ a suspicion ≠ knowledge; leadership — a lease and a fencing token
 - Hayashibara et al. The φ Accrual Failure Detector, SRDS 2004
 - Das, Gupta, Motivala. SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol, DSN 2002
 - Demers et al. Epidemic Algorithms for Replicated Database Maintenance, PODC 1987
-- Python: statistics.NormalDist
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 8 (O'Reilly)

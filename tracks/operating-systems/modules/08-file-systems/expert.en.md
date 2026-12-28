@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, file-system, inode, journaling, fsync]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # File systems: expert
@@ -22,17 +22,7 @@ updated: 2026-12-08
 
 **Data placement.** The classic scheme uses direct and indirect block pointers; ext4 and XFS use extents — contiguous ranges.
 
-```python
-def max_file_size(direct=12, block=4096, pointer=4):
-    per_block = block // pointer
-    return (direct + per_block + per_block**2 + per_block**3) * block
-
-print(round(max_file_size() / 2**40, 2), "TiB")
-```
-
-```text
-4.0 TiB
-```
+The classic inode scheme: 12 direct pointers and one indirect, double and triple indirect pointer. With a 4096-byte block and a 4-byte pointer a block holds 1024 pointers, and the maximum file size is `(12 + 1024 + 1024² + 1024³) × 4096` bytes, about 4 TiB.
 
 ```python
 def extents(blocks):

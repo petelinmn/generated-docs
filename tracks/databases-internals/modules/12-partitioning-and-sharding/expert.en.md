@@ -7,9 +7,9 @@ doc: expert
 slug: 12-partitioning-and-sharding
 part: 3
 tags: [partitioning, sharding, partition-pruning, consistent-hashing, hash-partitioning, range-partitioning, shard-key, scatter-gather, postgres-fdw, hotspot]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Partitioning and sharding: expert
@@ -20,7 +20,7 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**How PostgreSQL chooses a partition.** For range and list partitions the key is looked up by binary search over the bounds, for hash partitions a hash is computed and the remainder is taken. Pruning is done at planning time (for constants, verified in `EXPLAIN`) and at run time (for parameters and subqueries — "runtime pruning"). The parameter `enable_partition_pruning` is on by default (verified).
+**How PostgreSQL chooses a partition.** For range and list partitions the key is looked up by binary search over the bounds, for hash partitions a hash is computed and the remainder is taken. Pruning is done at planning time (for constants, verified in `EXPLAIN`) and at run time (for parameters and subqueries — "runtime pruning"). The parameter `enable_partition_pruning` is on by default.
 
 **Partition-wise operations.** The parameters `enable_partitionwise_join` and `enable_partitionwise_aggregate` (off by default): then joins and aggregation of two tables partitioned by the same key run pairwise by partition. ⚠️ From documentation.
 
@@ -28,7 +28,7 @@ updated: 2026-12-15
 
 **Partition count.** Thousands of partitions increase planning time and memory use; the practical limit is hundreds. ⚠️ From documentation and experience.
 
-**Consistent hashing.** Nodes and keys are mapped to a ring; a key belongs to the nearest node clockwise. Virtual nodes reduce load variance (verified: 4.40 → 1.05) and allow giving more powerful nodes more points. An alternative is **rendezvous hashing** (highest random weight): a key belongs to the node with the highest `hash(key, node)`; no ring is needed. ⚠️ From literature.
+**Consistent hashing.** Nodes and keys are mapped to a ring; a key belongs to the nearest node clockwise. Virtual nodes reduce load variance (4.40 → 1.05) and allow giving more powerful nodes more points. An alternative is **rendezvous hashing** (highest random weight): a key belongs to the node with the highest `hash(key, node)`; no ring is needed. ⚠️ From literature.
 
 **Placement in real systems.** Cassandra and Dynamo use a ring with virtual nodes; Redis Cluster divides keys into 16,384 slots and assigns slots to nodes; MongoDB and CockroachDB divide the space into ranges and move ranges between nodes; Citus and Vitess implement sharding on top of PostgreSQL and MySQL with a coordinator. ⚠️ From documentation.
 
@@ -36,7 +36,7 @@ updated: 2026-12-15
 
 **Secondary indexes in sharding.** A local index: writes are fast, a lookup by it is scatter–gather (verified by the scheme above); a global index: lookups are fast but a write touches several shards and needs a distributed transaction.
 
-> ⚠️ Verify: partition-wise joins and aggregates, rendezvous hashing, the internals of Redis Cluster, MongoDB, CockroachDB, Citus, Vitess and partition count limits are described from documentation and literature (Karger et al., 1997; DeCandia et al., 2007); partitions, pruning, the key constraint, `ATTACH`/`DETACH`, hash partitions, consistent hashing, virtual nodes, `postgres_fdw` and scatter–gather were verified by running.
+> ⚠️ Verify: partition-wise joins and aggregates, rendezvous hashing, the internals of Redis Cluster, MongoDB, CockroachDB, Citus, Vitess and partition count limits are described from documentation and literature (Karger et al., 1997; DeCandia et al., 2007); partitions, pruning, the key constraint, `ATTACH`/`DETACH`, hash partitions and `postgres_fdw` were verified by running; shares of moved keys and ring load come from calculation.
 
 ## Reference
 
@@ -47,7 +47,7 @@ updated: 2026-12-15
 | A ring with virtual nodes | adding a node moves ~1/N (19.4%) | ring metadata; order lost |
 | Directory | flexible placement | the directory is a bottleneck |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | virtual nodes 1 / 10 / 100 / 1000 | skew 4.40 / 1.79 / 1.36 / 1.05 |
 | `enable_partition_pruning` | on |
@@ -65,19 +65,19 @@ updated: 2026-12-15
 
 ### Gotcha 1. A primary key without the partition key
 
-`PRIMARY KEY (id)` on a table partitioned by `ts` is forbidden: uniqueness is checked within a partition (verified).
+`PRIMARY KEY (id)` on a table partitioned by `ts` is forbidden: uniqueness is checked within a partition.
 
 ### Gotcha 2. A condition not on the key reads all partitions
 
-`WHERE payload = 'x'` gave an `Append` over all four (verified).
+`WHERE payload = 'x'` gave an `Append` over all four.
 
 ### Gotcha 3. A row outside the ranges without `DEFAULT`
 
-It would raise an error; with a default partition a 2030 row went to `events_default` (verified), and it grows unattended.
+It would raise an error; with a default partition a 2030 row went to `events_default`, and it grows unattended.
 
 ### Gotcha 4. `mod N` when the node count changes
 
-79.7% of keys change shard at 4→5 (verified); use a ring or slots.
+79.7% of keys change shard at 4→5; use a ring or slots.
 
 ### Gotcha 5. A range by time is a hotspot
 
@@ -85,7 +85,7 @@ All new writes go to the last shard (10,000 of 10,000, verified).
 
 ### Gotcha 6. A query without the shard key is costly
 
-`WHERE name = …` gave an `Append` over both shards (verified); with hundreds of shards — hundreds of queries.
+`WHERE name = …` gave an `Append` over both shards; with hundreds of shards — hundreds of queries.
 
 ## Code review checklist
 
@@ -115,11 +115,11 @@ The planner does not read partitions that do not match the partition key conditi
 
 </details>
 
-**3. (Trick) (Trick) Why can't you create `PRIMARY KEY (id)` on a table partitioned by `ts`?**
+**3. (Trick) Why can't you create `PRIMARY KEY (id)` on a table partitioned by `ts`?**
 
 <details><summary>Answer</summary>
 
-Uniqueness is checked within a partition; the key must include the partition column (verified).
+Uniqueness is checked within a partition; the key must include the partition column.
 
 </details>
 
@@ -139,7 +139,7 @@ A hotspot: all new writes go to the last shard (10,000 of 10,000).
 
 </details>
 
-**6. (Trick) (Trick) How many keys move under `hash mod N` when the nodes go from 4 to 5?**
+**6. (Trick) How many keys move under `hash mod N` when the nodes go from 4 to 5?**
 
 <details><summary>Answer</summary>
 

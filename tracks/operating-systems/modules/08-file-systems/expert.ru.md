@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, file-system, inode, journaling, fsync]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Файловые системы: экспертная теория
@@ -22,17 +22,7 @@ updated: 2026-12-08
 
 **Расположение данных.** Классическая схема — прямые и косвенные указатели на блоки; ext4 и XFS используют экстенты — непрерывные диапазоны.
 
-```python
-def max_file_size(direct=12, block=4096, pointer=4):
-    per_block = block // pointer
-    return (direct + per_block + per_block**2 + per_block**3) * block
-
-print(round(max_file_size() / 2**40, 2), "TiB")
-```
-
-```text
-4.0 TiB
-```
+Классическая схема inode: 12 прямых указателей, по одному косвенному, двойному и тройному. При блоке 4096 байт и указателе 4 байта в блок помещается 1024 указателя, и предел размера файла равен `(12 + 1024 + 1024² + 1024³) × 4096` байт — около 4 ТиБ.
 
 ```python
 def extents(blocks):

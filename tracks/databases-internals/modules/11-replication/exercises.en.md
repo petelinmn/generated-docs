@@ -8,22 +8,22 @@ slug: 11-replication
 part: 3
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: replication
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Analysis and database tasks; answers are under spoilers.
 
-## 1. Monotonicity in the model
+## 1. Monotonic reads
 
-Add a `read_sticky(client, t, key)` method to `Cluster` that pins a client to one replica. Show that time no longer goes backwards for the client.
+How should a client's reads be routed to replicas so that time does not go backwards for it? Explain why the method works.
 
 <details><summary>Hint</summary>
 
-Choose the replica by `hash(client) % len(delays)`.
+Choose the replica by a hash of the client identifier.
 
 </details>
 
@@ -33,9 +33,9 @@ One client always reads from one replica: its value only gets newer with time, s
 
 </details>
 
-## 2. Quorum in the model
+## 2. Quorum
 
-For a `Cluster` with three replicas and `sync=2` find how many acknowledged writes are lost on a leader failure and what the write latency is.
+There are three replicas and the primary acknowledges a write after two of them received it. Find how many acknowledged writes are lost on a leader failure and what the write latency is.
 
 <details><summary>Hint</summary>
 

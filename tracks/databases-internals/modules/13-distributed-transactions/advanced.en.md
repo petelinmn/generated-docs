@@ -7,9 +7,9 @@ doc: advanced
 slug: 13-distributed-transactions
 part: 3
 tags: [distributed-transactions, two-phase-commit, saga, prepared-transactions, outbox-pattern, truetime, commit-wait, calvin, idempotency, atomic-commit]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed transactions: advanced
@@ -20,170 +20,115 @@ updated: 2026-12-15
 
 ## An alternative: the saga
 
-2PC is expensive: it blocks, requires all participants to support preparation, and holds locks for long. A **saga** goes without a common atomic commit: a long operation is split into **local transactions**, and each has a **compensating action** that undoes its meaning. If a step fails, the completed steps are compensated in reverse order:
+2PC is expensive: it blocks, requires all participants to support preparation and holds locks for long. A **saga** does without a common atomic commit: a long operation is split into **local transactions**, and each has a **compensating action** that undoes its meaning. If a step fails, the completed steps are compensated in reverse order. An order: 5 units in stock, shipping the parcel fails.
 
-```python
-def saga(steps, fail_at=None):
-    """Each step is (name, action, compensation). On a failure, completed steps are undone in reverse order."""
-    done, log = [], []
-    for i, (name, action, compensate) in enumerate(steps):
-        if i == fail_at:
-            log.append(f"{name}: FAILED")
-            for done_name, comp in reversed(done):
-                comp(); log.append(f"compensate {done_name}")
-            return "rolled back", log
-        action(); log.append(f"{name}: ok"); done.append((name, compensate))
-    return "completed", log
+```mermaid
+flowchart LR
+    A["reserve stock"] --> B["charge card"] --> C["ship parcel"]
+    C -->|failure| B2["refund"] --> A2["release stock"]
 ```
 
-```python
-# (saga from above)
-state = {"stock": 5, "paid": 0, "shipped": 0}
-steps = [
-    ("reserve stock", lambda: state.update(stock=state["stock"] - 1), lambda: state.update(stock=state["stock"] + 1)),
-    ("charge card",   lambda: state.update(paid=state["paid"] + 1),   lambda: state.update(paid=state["paid"] - 1)),
-    ("ship parcel",   lambda: state.update(shipped=1),                lambda: state.update(shipped=0)),
-]
-print(saga(steps, fail_at=None), state)
-state.update(stock=5, paid=0, shipped=0)
-result, log = saga(steps, fail_at=2)                   # shipping fails
-print(result); print(*log, sep="\n"); print("state after compensation:", state)
-```
+| Step | Action | Stock | Charges | Shipped |
+|---|---|---|---|---|
+| 0 | start | 5 | 0 | 0 |
+| 1 | reserve stock | 4 | 0 | 0 |
+| 2 | charge card | 4 | 1 | 0 |
+| 3 | ship parcel: **failure** | 4 | 1 | 0 |
+| 4 | compensate the charge | 4 | 0 | 0 |
+| 5 | compensate the reservation | 5 | 0 | 0 |
 
-```text
-('completed', ['reserve stock: ok', 'charge card: ok', 'ship parcel: ok']) {'stock': 4, 'paid': 1, 'shipped': 1}
-rolled back
-reserve stock: ok
-charge card: ok
-ship parcel: FAILED
-compensate charge card
-compensate reserve stock
-state after compensation: {'stock': 5, 'paid': 0, 'shipped': 0}
-```
+In the successful case all three steps run (stock 4, 1 charge, 1 shipped). When shipping fails, the compensations run in reverse order and the state returns to the initial one. But between the steps **the intermediate state is visible** to others (money already charged, stock reserved), so a saga is not isolated: isolation has to be provided by yourself (for example with application-level locks or "in progress" statuses). The compensation must be possible and idempotent.
 
-In the successful case all three steps ran. When shipping failed (`ship parcel: FAILED`), the compensations of the charge (`compensate charge card`) and the reservation (`compensate reserve stock`) ran and the state returned to the initial one. But between the steps **the intermediate state is visible** to others (money charged, goods reserved), so a saga is not isolated: isolation must be provided by hand (for example application-level locks or "in progress" statuses). A compensation must be possible and idempotent.
 
 ## Consistent event delivery: the outbox pattern
 
-Often you need to change the database and send a message to another system (a queue, [Kafka](../../../kafka/overview.en.md)). "Save and send" as two actions is unreliable: a failure between them loses or duplicates the event. **Outbox**: the event is written **in the same local transaction** as the data, and a separate process delivers it to the consumer and marks it as sent. Delivery is "at least once" and the consumer makes processing **idempotent** (by key):
+Often you need to change the database and send a message to another system (a queue, [Kafka](../../../kafka/overview.en.md)). "Save and send" as two actions is unreliable: a failure between them loses or duplicates the event. **Outbox**: the event is written **in the same local transaction** as the data, and a separate process delivers it to the consumer and marks it as sent. Delivery happens "at least once", and the consumer makes processing **idempotent** (by key):
 
-```python
-import sqlite3
-db = sqlite3.connect(":memory:")
-db.executescript("""
+```sql
 CREATE TABLE orders (id INTEGER PRIMARY KEY, item TEXT);
-CREATE TABLE outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT UNIQUE, payload TEXT, sent INTEGER DEFAULT 0);
-""")
-with db:                                                   # ONE local transaction: the order and the event commit together
-    db.execute("INSERT INTO orders VALUES (1, 'book')")
-    db.execute("INSERT INTO outbox (key, payload) VALUES ('order-1-created', 'order 1 created')")
-
-received, calls = [], 0                                    # the consumer (another system)
-def deliver(key, payload):
-    global calls
-    calls += 1
-    if key not in {k for k, _ in received}:                # idempotent consumer: duplicates are ignored
-        received.append((key, payload))
-
-def relay(crash_after_send=False):
-    for oid, key, payload in db.execute("SELECT id, key, payload FROM outbox WHERE sent = 0").fetchall():
-        deliver(key, payload)
-        if crash_after_send:
-            return                                         # crash before marking as sent -> the event will be sent again
-        with db:
-            db.execute("UPDATE outbox SET sent = 1 WHERE id = ?", (oid,))
-
-relay(crash_after_send=True)                               # first attempt: delivered, but not marked
-relay()                                                    # retry: delivered again (at-least-once)
-print("outbox rows:", db.execute("SELECT key, sent FROM outbox").fetchall())
-print("deliver() calls:", calls, " events the consumer kept:", len(received))
+CREATE TABLE outbox (id INTEGER PRIMARY KEY, key TEXT UNIQUE, payload TEXT, sent INTEGER DEFAULT 0);
+-- ONE local transaction: the order and the event commit together
+BEGIN;
+INSERT INTO orders VALUES (1, 'book');
+INSERT INTO outbox (key, payload) VALUES ('order-1-created', 'order 1 created');
+COMMIT;
+-- the relay process: read unsent events, deliver, mark
+SELECT id, key, payload FROM outbox WHERE sent = 0;
+UPDATE outbox SET sent = 1 WHERE id = 1;
 ```
 
-```text
-outbox rows: [('order-1-created', 1)]
-deliver() calls: 2  events the consumer kept: 1
+```mermaid
+sequenceDiagram
+    participant DB as Database (outbox)
+    participant R as Relay
+    participant C as Consumer
+    R->>DB: read unsent
+    DB-->>R: order-1-created
+    R->>C: deliver
+    Note over C: a new key: process
+    Note over R: crash before marking sent
+    R->>DB: read unsent
+    DB-->>R: order-1-created (still sent = 0)
+    R->>C: deliver again
+    Note over C: the key was seen: skip
+    R->>DB: sent = 1
 ```
 
-The first delivery attempt "crashed" after sending but before marking; the second sent the same event again (`deliver() calls: 2`), but the consumer kept it once by key. "Exactly once" in practice is "at least once" plus idempotency.
+The event is delivered twice and processed once. "Exactly once" in practice means "at least once" plus idempotency.
+
 
 ## Time and order: Spanner
 
-If transactions on different servers must be ordered by time, the problem of clocks arises: they drift apart. Google Spanner uses **TrueTime** — a time API that returns not one value but an **interval** `[earliest, latest]` with a guarantee that the true time is inside. The commit timestamp is chosen as `latest`, and then the server **waits** (commit wait) until this timestamp is surely in the past:
+If transactions on different servers have to be ordered by time, the clock problem arises: clocks diverge. Google Spanner uses **TrueTime**, a time API that returns not one value but an **interval** `[earliest, latest]` guaranteed to contain the real time. The commit timestamp is chosen as `latest`, and then the server **waits** (commit wait) until that timestamp is surely in the past, that is until `earliest` exceeds it.
 
-```python
-EPS = 7                                   # clock uncertainty, ms
+The worst case with an uncertainty ε = 7 ms: the clock of node A runs ahead by ε, that of node B behind by ε. T1 commits on A at real time 1000, T2 starts on B 1 ms after T1 was acknowledged.
 
-class Node:
-    def __init__(self, skew):
-        self.skew = skew                  # the node's clock error, |skew| <= EPS
-    def now(self, real):
-        c = real + self.skew
-        return (c - EPS, c + EPS)         # TrueTime-style interval [earliest, latest]
+| | Without waiting | With waiting |
+|---|---|---|
+| timestamp of T1 (`latest` on A) | 1014 | 1014 |
+| T1 acknowledged (real time) | 1000 | 1015 |
+| T2 started | 1001 | 1016 |
+| timestamp of T2 (`latest` on B) | 1001 | 1016 |
+| timestamp order matches the real one | no: 1001 < 1014 | yes |
 
-def commit(node, real, wait):
-    """Pick the commit timestamp s = latest; with commit wait, hold the acknowledgement until s is surely in the past."""
-    s = node.now(real)[1]
-    if wait:
-        while node.now(real)[0] <= s:     # TT.after(s) is false
-            real += 1
-    return s, real                        # (timestamp, real time of the acknowledgement)
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as Node A (+ε)
+    participant B as Node B (−ε)
+    C->>A: commit T1 (time 1000)
+    Note over A: s1 = 1014, wait until earliest > 1014
+    A-->>C: T1 done (time 1015)
+    C->>B: commit T2 (time 1016)
+    Note over B: s2 = 1016 > s1
 ```
 
-```python
-# (EPS, Node, commit from above)
-a, b = Node(skew=+EPS), Node(skew=-EPS)             # the worst case: A runs fast, B runs slow
-for wait in (False, True):
-    s1, ack = commit(a, real=1000, wait=wait)         # T1 commits on A
-    s2, _ = commit(b, real=ack + 1, wait=wait)        # T2 starts on B after T1 was acknowledged
-    print(f"commit wait={wait!s:5}: ts1={s1}, ts2={s2}, T1 acknowledged at {ack}, T2 ordered after T1: {s2 > s1}")
-```
+Without waiting, T2, which started **after** T1 was acknowledged, got a smaller timestamp than T1: the order is broken. With waiting T1 is acknowledged later (after ≈ 2ε) and T2's timestamp is guaranteed to be larger. The price is a commit latency of about 2ε; the gain is **external consistency**: the order of timestamps matches the order in real time. Accurate clocks (GPS and atomic clocks) reduce ε, so the delay is small.
 
-```text
-commit wait=False: ts1=1014, ts2=1001, T1 acknowledged at 1000, T2 ordered after T1: False
-commit wait=True : ts1=1014, ts2=1016, T1 acknowledged at 1015, T2 ordered after T1: True
-```
-
-The worst case: node A's clock runs ahead by ε, node B's lags by ε. Without waiting, transaction T2, started **after** T1 was acknowledged, got the timestamp 1001 — **less** than T1's (1014): the order is broken. With waiting, T1 is acknowledged later (at 1015, i.e. after ≈ 2ε), and T2's timestamp (1016) is guaranteed greater. The price is a commit latency of about 2ε; the gain is **external consistency**: the timestamp order matches the real-time order. The accuracy of the clocks (GPS and atomic clocks) reduces ε, so the delay is small.
 
 ## Deterministic transactions: Calvin
 
-Another idea: do not agree on the result but on the **order**. A **sequencer** orders transactions into a log once; each replica applies the log identically, and the transactions are **deterministic** (the result depends only on the state and the transaction itself), so all copies reach one result without 2PC:
+Another idea: agree not on the outcome but on the **order**. A **sequencer** orders transactions into a log once; every replica applies the log the same way, and the transactions are **deterministic** (the outcome depends only on the state and the transaction itself), so all copies reach the same result without 2PC. A transfer runs if the account has enough money; initial balances `a = 100`, `b = 50`, `c = 0`:
 
-```python
-def apply(state, txn):
-    """Deterministic transaction: the outcome depends only on the state and the transaction itself."""
-    src, dst, amount = txn
-    if state[src] >= amount:
-        state[src] -= amount; state[dst] += amount
-        return "commit"
-    return "abort"
+| Step in the log | Transaction | Outcome | `a` | `b` | `c` |
+|---|---|---|---|---|---|
+| 1 | `a → b`, 70 | commit | 30 | 120 | 0 |
+| 2 | `a → c`, 50 | abort: `a` has only 30 | 30 | 120 | 0 |
+| 3 | `b → c`, 100 | commit | 30 | 20 | 100 |
 
-def run_replica(ordered_log):
-    state = {"a": 100, "b": 50, "c": 0}
-    outcomes = [apply(state, t) for t in ordered_log]
-    return state, outcomes
+```mermaid
+flowchart LR
+    T["transactions"] --> S["sequencer: log 1, 2, 3"]
+    S --> R0["replica 0"]
+    S --> R1["replica 1"]
+    S --> R2["replica 2"]
+    R0 --> Q["a=30, b=20, c=100"]
+    R1 --> Q
+    R2 --> Q
 ```
 
-```python
-# (apply and run_replica from above)
-log = [("a", "b", 70), ("a", "c", 50), ("b", "c", 100)]          # the order is fixed once, by the sequencer
-results = [run_replica(log) for _ in range(3)]                    # three replicas apply the same log
-for i, (state, outcomes) in enumerate(results):
-    print(f"replica {i}: {state}  {outcomes}")
-print("all replicas identical:", all(r == results[0] for r in results))
-swapped = run_replica([log[1], log[0], log[2]])
-print("another order gives:    ", swapped)
-```
+Three replicas apply one log and get the same state; the commit/abort decisions coincide too. Swapping the first two transactions gives another result: `a → c` passes while `a → b` and `b → c` abort (`a = 50`, `b = 50`, `c = 50`). So the order is exactly what has to be agreed on. The price: a transaction must be known in full in advance (no interactive dialogues).
 
-```text
-replica 0: {'a': 30, 'b': 20, 'c': 100}  ['commit', 'abort', 'commit']
-replica 1: {'a': 30, 'b': 20, 'c': 100}  ['commit', 'abort', 'commit']
-replica 2: {'a': 30, 'b': 20, 'c': 100}  ['commit', 'abort', 'commit']
-all replicas identical: True
-another order gives:     ({'a': 50, 'b': 50, 'c': 50}, ['commit', 'abort', 'abort'])
-```
-
-Three replicas applied one log and got the same state; the "commit/abort" decisions (the transfer `a→c` of 50 was aborted because `a` had 30 left) also matched. Another order gives another result (`{'a': 50, 'b': 50, 'c': 50}`): so the order is exactly what needs to be agreed upon. The price: a transaction must be known entirely in advance (no interactive dialogs).
 
 ## Comparison of approaches
 

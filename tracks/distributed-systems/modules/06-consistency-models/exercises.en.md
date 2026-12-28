@@ -8,14 +8,14 @@ slug: 06-consistency-models
 part: 2
 tags: [consistency-models, linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads, session-guarantees, jepsen]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: consistency models
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. A new history
 
@@ -35,7 +35,7 @@ Impossible: a linearizable order already preserves process order (one process's 
 
 ## 2. Read-your-writes
 
-Implement a client that remembers the version of its last write and reads only from replicas whose version is not less.
+Design a client that remembers the version of its last write and reads only from replicas whose version is not less.
 
 <details><summary>Hint</summary>
 
@@ -45,7 +45,7 @@ A replica's version grows monotonically.
 
 <details><summary>Solution</summary>
 
-`read(): find a replica with version >= my_version; otherwise wait or read from the leader`. This gives RYW without full linearizability.
+On a read look for a replica whose version is not less than your own; if there is none, wait or read from the leader. This gives RYW without full linearizability.
 
 </details>
 

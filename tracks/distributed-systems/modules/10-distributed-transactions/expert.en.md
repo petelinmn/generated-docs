@@ -7,9 +7,9 @@ doc: expert
 slug: 10-distributed-transactions
 part: 2
 tags: [distributed-transactions, two-phase-commit, three-phase-commit, saga, outbox, idempotency, blocking, compensation, atomic-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed transactions: expert
@@ -20,35 +20,35 @@ updated: 2026-12-15
 
 ## Under the hood
 
-**Impossibility of non-blocking commit.** In an asynchronous network with failures one cannot guarantee both safety and termination of atomic commit (a corollary of FLP, ⚠️ from literature). 2PC picks safety and blocks (verified on the model), 3PC picks termination and loses safety under a partition (verified).
+**Impossibility of non-blocking commit.** In an asynchronous network with failures one cannot guarantee both safety and termination of atomic commit (a corollary of FLP, ⚠️ from literature). 2PC picks safety and blocks, 3PC picks termination and loses safety under a partition.
 
 **Paxos Commit.** The commit decision of each participant is recorded through consensus (Paxos/Raft) on 2F+1 acceptors: a coordinator failure does not block, because the decision is kept replicated (Gray and Lamport). ⚠️ From the paper.
 
-**Persisting state.** A participant must persist the fact `prepared` and the accumulated changes to disk before the "yes" vote; the coordinator — the decision before broadcasting. Otherwise after a restart the promise is lost. The model keeps everything in memory (⚠️ a simplification).
+**Persisting state.** A participant must persist the fact `prepared` and the accumulated changes to disk before the "yes" vote; the coordinator — the decision before broadcasting. Otherwise after a restart the promise is lost. This is part of the protocol, not an optimisation.
 
 **Sagas and anomalies.** Without isolation, lost updates, dirty reads of intermediate steps and non-repeatable reads are possible; protection — semantic locks, commutative updates, versions. ⚠️ From literature.
 
 **TCC (Try-Confirm/Cancel).** The "Try" step reserves a resource, "Confirm" commits, "Cancel" releases: the intermediate state is explicit (a reservation), not already applied. ⚠️ From literature.
 
-**Outbox and order.** Event order is preserved within a key/partition; global order is not guaranteed. Duplicates are inevitable on a crash between publishing and marking (verified: 19). ⚠️ From literature on "exactly-once" in brokers: it is a combination of "at least once" and deduplication.
+**Outbox and order.** Event order is preserved within a key/partition; global order is not guaranteed. Duplicates are inevitable on a crash between publishing and marking (19). ⚠️ From literature on "exactly-once" in brokers: it is a combination of "at least once" and deduplication.
 
 **Inbox.** The symmetric pattern on the consumer side: a table of processed identifiers in the same transaction as the effect. ⚠️ From literature.
 
 **Timeouts and hung transactions.** Prepared transactions need a resolution mechanism ("in-doubt"): manual, by timeout, or by polling the coordinator; see ["Database internals"](../../../databases-internals/modules/13-distributed-transactions/expert.en.md).
 
-> ⚠️ Verify: Paxos Commit, TCC, saga anomalies and "exactly-once" are described from literature; 2PC (commit, abort, blocking), 3PC under a partition, a saga with compensations and outbox with deduplication were verified by running.
+> ⚠️ Verify: Paxos Commit, TCC, saga anomalies and "exactly-once" are described from literature; 2PC (commit, abort, blocking), 3PC under a partition, a saga with compensations and outbox with deduplication are worked through on models.
 
 ## Reference
 
 | Approach | Atomicity | Locks | Isolation | Coordinator failure |
 |---|---|---|---|---|
-| 2PC | yes | yes, until the decision | yes | participants block (verified) |
-| 3PC | without partitions | no | yes | under a partition agreement is lost (verified) |
+| 2PC | yes | yes, until the decision | yes | participants block |
+| 3PC | without partitions | no | yes | under a partition agreement is lost |
 | Paxos Commit | yes | yes | yes | does not block ⚠️ |
 | Saga | no: eventual consistency | no | no | continue/compensate from the log |
 | Outbox | the write and the event are atomic | no | local | the event is not lost, duplicates possible |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | all "yes" | commit everywhere |
 | one "no" | abort everywhere |
@@ -61,27 +61,27 @@ updated: 2026-12-15
 
 ### Gotcha 1. A participant in `prepared` cannot decide alone
 
-If all peers are also `prepared`, the answer is `BLOCKED` (verified).
+If all peers are also `prepared`, the answer is `BLOCKED`.
 
 ### Gotcha 2. If someone has not voted, abort is possible
 
-P2 did not vote → P0 decides `abort` (verified).
+P2 did not vote → P0 decides `abort`.
 
 ### Gotcha 3. 3PC breaks on a partition
 
-`{P0}` commit versus `{P1,P2}` abort (verified).
+`{P0}` commit versus `{P1,P2}` abort.
 
 ### Gotcha 4. A compensation is not a rollback
 
-Money is returned by a new operation; the intermediate state is visible (verified in the log).
+Money is returned by a new operation; the intermediate state is visible (visible in the step log).
 
 ### Gotcha 5. Outbox gives duplicates
 
-19 repeats on the bus over 20 relay runs (verified).
+19 repeats on the bus over 20 relay runs.
 
 ### Gotcha 6. "Exactly once" is deduplication
 
-200 processed, 0 lost — thanks to an idempotent consumer (verified).
+200 processed, 0 lost — thanks to an idempotent consumer.
 
 ## Code review checklist
 
@@ -114,11 +114,11 @@ Phase 1: voting; phase 2: the coordinator's decision (commit only if all say yes
 
 <details><summary>Answer</summary>
 
-After "yes" a participant cannot decide alone; if the coordinator crashed, participants in `prepared` wait (verified).
+After "yes" a participant cannot decide alone; if the coordinator crashed, participants in `prepared` wait.
 
 </details>
 
-**4. (Trick) (Trick) Can a participant abort after voting "yes"?**
+**4. (Trick) Can a participant abort after voting "yes"?**
 
 <details><summary>Answer</summary>
 
@@ -134,11 +134,11 @@ A pre-commit phase for deciding independently when the coordinator crashes.
 
 </details>
 
-**6. (Trick) (Trick) Why isn't 3PC used?**
+**6. (Trick) Why isn't 3PC used?**
 
 <details><summary>Answer</summary>
 
-Under a network partition groups reach different decisions (verified).
+Under a network partition groups reach different decisions.
 
 </details>
 
@@ -166,7 +166,7 @@ So the DB write and the event are atomic without a shared transaction with the b
 
 </details>
 
-**10. (Trick) (Trick) Does outbox give "exactly once"?**
+**10. (Trick) Does outbox give "exactly once"?**
 
 <details><summary>Answer</summary>
 

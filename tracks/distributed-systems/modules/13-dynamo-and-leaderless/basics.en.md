@@ -7,9 +7,9 @@ doc: basics
 slug: 13-dynamo-and-leaderless
 part: 3
 tags: [leaderless, dynamo, quorum, sloppy-quorum, hinted-handoff, read-repair, anti-entropy, merkle-tree, tombstone]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Leaderless systems: basics
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Prerequisites:** [Replication basics](../05-replication-basics/basics.en.md), [Partitioning and hashing](../12-partitioning-and-hashing/basics.en.md) · **Time:** ~3 h
 
-**Leaderless replication** chooses no primary replica: a write goes to `N` nodes and succeeds after `W` acknowledgements, a read asks `R`. There is no leader failover — no downtime when one fails — but conflicts and divergence are yours to heal. "Dynamo style" comes from the Amazon paper; the DynamoDB service is built differently. The output is copied from a run on Python 3.14. The code blocks run in order in one file: each one uses the definitions of the previous ones.
+**Leaderless replication** chooses no primary replica: a write goes to `N` nodes and succeeds after `W` acknowledgements, a read asks `R`. There is no leader failover — no downtime when one fails — but conflicts and divergence are yours to heal. "Dynamo style" comes from the Amazon paper; the DynamoDB service is built differently.
 
 ## What this module is about
 
@@ -35,108 +35,74 @@ By the end of the module the reader can:
 
 ## Sloppy quorum and hints
 
-A key has a list of home nodes (preference list), here `A`, `B`, `C`. A **strict quorum** accepts a write only on them. A **sloppy quorum** writes to a stand-in instead of an unreachable node and leaves it a **hint**: whom the write is for.
+A key has a list of its "own" nodes (the preference list), here `A`, `B`, `C`. A **strict quorum** accepts a write only on them. A **sloppy quorum** writes to a spare in place of an unreachable node and leaves it a **hint**: whom this write is for.
 
-```python
-import hashlib
+Nodes `B` and `C` are unreachable, `N = 3`, `W = 2`:
 
-class Node:
-    def __init__(self, name):
-        self.name, self.up, self.data, self.hints = name, True, {}, []
-    def store(self, key, ver, value):
-        if ver > self.data.get(key, (0, None))[0]:
-            self.data[key] = (ver, value)
-
-nodes = {n: Node(n) for n in "ABCDE"}
-HOME = ["A", "B", "C"]                      # preference list of the key, N = 3
-
-def write(key, ver, value, w=2, sloppy=False):
-    acks, spare = 0, [n for n in "DE" if nodes[n].up]
-    for name in HOME:
-        if nodes[name].up:
-            nodes[name].store(key, ver, value); acks += 1
-        elif sloppy and spare:
-            s = nodes[spare.pop(0)]
-            s.hints.append((name, key, ver, value)); acks += 1     # keeps the write for the absent owner
-    return acks >= w
-
-def read(key, names, r=2):
-    seen = [nodes[n].data.get(key, (0, None)) for n in names if nodes[n].up][:r]
-    return max(seen, key=lambda x: x[0]) if len(seen) == r else "unavailable"
-
-nodes["B"].up = nodes["C"].up = False
-print("strict quorum write:", write("k", 1, "v1"))
-print("sloppy quorum write:", write("k", 2, "v2", sloppy=True))
-print("hints:", {n: [h[0] for h in nodes[n].hints] for n in "DE"})
-nodes["B"].up = nodes["C"].up = True
-nodes["A"].up = False
-print("read from the home nodes before handoff:", read("k", ["B", "C"]))
+```mermaid
+sequenceDiagram
+    participant Cl as Client
+    participant A
+    participant B as B (down)
+    participant C as C (down)
+    participant D as D (spare)
+    participant E as E (spare)
+    Cl->>A: strict quorum: v1
+    Note over Cl,A: one ACK out of two — failure
+    Cl->>A: sloppy quorum: v2
+    Cl->>D: v2, hint "for B"
+    Cl->>E: v2, hint "for C"
+    Note over Cl,E: enough ACKs — success
 ```
 
-```text
-strict quorum write: False
-sloppy quorum write: True
-hints: {'D': ['B'], 'E': ['C']}
-read from the home nodes before handoff: (0, None)
-```
+| Step | A | B | C | D | E | Answer to the client |
+|---|---|---|---|---|---|---|
+| strict write of v1 | v1 | — | — | — | — | error |
+| sloppy write of v2 | v2 | — | — | hint for B | hint for C | success |
+| `B`, `C` are back, `A` failed; a read with `R=2` from `B` and `C` | ⛔ | empty | empty | hint for B | hint for C | no value |
 
-The write is accepted, yet a read from the home nodes sees nothing: the `W=2` acknowledgements came from nodes outside the list. The condition `W + R > N` guarantees nothing here.
+The write was accepted but a read from the home nodes sees nothing: the `W=2` acknowledgements came partly from nodes outside the list. The condition `W + R > N` guarantees nothing here.
+
 
 ## Hinted handoff
 
-When the owners come back, the stand-ins give them the writes.
+When the owners return, the spare nodes hand the writes over to them.
 
-```python
-def handoff():
-    moved = 0
-    for n in nodes.values():
-        keep = []
-        for owner, key, ver, value in n.hints:
-            if nodes[owner].up:
-                nodes[owner].store(key, ver, value); moved += 1
-            else:
-                keep.append((owner, key, ver, value))
-        n.hints = keep
-    return moved
-
-print("hints delivered:", handoff())
-print("read from the home nodes after handoff:", read("k", ["B", "C"]))
-nodes["A"].up = True
+```mermaid
+sequenceDiagram
+    participant D
+    participant E
+    participant B
+    participant C
+    D->>B: v2 from the hint
+    E->>C: v2 from the hint
+    B-->>D: accepted, the hint can be dropped
+    C-->>E: accepted, the hint can be dropped
+    Note over B,C: a read with R=2 now sees v2
 ```
 
-```text
-hints delivered: 2
-read from the home nodes after handoff: (2, 'v2')
-```
+Hints are an optimization, not a guarantee: if a spare node loses its disk before the handoff, the write may remain on a minority of copies or be lost.
 
-Hints are an optimization, not a guarantee: if a stand-in loses its disk before the handoff, the write may remain in a minority of copies or be lost.
 
 ## Read repair
 
-Reading from several replicas, the coordinator notices the stale ones and writes the new version to them.
+Reading from several replicas, the coordinator notices the laggards and writes the new version to them.
 
-```python
-def read_repair(key, names):
-    replies = {n: nodes[n].data.get(key, (0, None)) for n in names}
-    newest = max(replies.values(), key=lambda x: x[0])
-    stale = [n for n, v in replies.items() if v[0] < newest[0]]
-    for n in stale:
-        nodes[n].store(key, *newest)
-    return newest, stale
-
-nodes["C"].up = False
-write("k", 3, "v3")
-nodes["C"].up = True
-print(read_repair("k", ["B", "C"]))
-print(read_repair("k", ["B", "C"]))
+```mermaid
+sequenceDiagram
+    participant Co as Coordinator
+    participant B
+    participant C as C (missed v3)
+    Co->>B: read
+    Co->>C: read
+    B-->>Co: v3
+    C-->>Co: v2
+    Co->>C: read repair: v3
+    Note over B,C: a second read finds no divergence
 ```
 
-```text
-((3, 'v3'), ['C'])
-((3, 'v3'), [])
-```
+The read itself found the lagging replica and repaired it. Keys that nobody reads are not restored this way — they need a background reconciliation.
 
-The first read found the stale replica `C` and fixed it, the second saw no divergence.
 
 ## What to remember
 
@@ -156,102 +122,53 @@ flowchart LR
     C1[client 1] -->|write| R0[replica 0]
     C2[client 2] -->|write| R1[replica 1]
     R0 <-->|anti-entropy: compare bucket hashes| R1
-    R0 --> S[siblings: book | pen]
+    R0 --> S["siblings: book | pen"]
     S -->|application merges| M["[book, pen] with dominating clock"]
 ```
 
 ## A scenario: concurrent cart edits and background reconciliation
 
-`Replica` stores for a key a list of "clock — value" versions: a new version displaces the ones it "covers", ignores an old write and keeps both for concurrent ones (siblings). `digest` is a simplified replacement for a Merkle tree: one hash per bucket of keys. `anti_entropy` compares the hashes of two replicas and exchanges only those keys whose buckets differ. The script `dynamo.py` uses only the standard library (Python 3.13):
+A replica keeps for a key a list of "vector clock — value" versions: a new version replaces those it dominates, an outdated write is ignored, and concurrent ones are both kept (siblings).
 
-```python
-import hashlib
+| The stored clock compared with the clock of the write | What the replica does |
+|---|---|
+| stored is earlier or equal | replaces the version |
+| stored is later | ignores the write |
+| incomparable (concurrent) | keeps both versions |
 
-def compare(x, y):
-    le, ge = all(a <= b for a, b in zip(x, y)), all(a >= b for a, b in zip(x, y))
-    return "equal" if le and ge else "before" if le else "after" if ge else "concurrent"
+The background reconciliation (anti-entropy) does not resend everything: keys are divided into buckets, the replicas compare one hash per bucket (a simplified Merkle tree) and exchange only the keys of the buckets that differ.
 
-class Replica:
-    """Stores siblings per key: a list of (vector clock, value). Newer versions replace the ones they dominate."""
-    def __init__(self, idx):
-        self.idx, self.data = idx, {}
-    def put(self, key, clock, value):
-        kept = []
-        for c, v in self.data.get(key, []):
-            rel = compare(c, clock)
-            if rel in ("before", "equal"):
-                continue                               # dominated by the new version
-            if rel == "after":
-                return                                 # the stored version is newer: ignore the write
-            kept.append((c, v))                        # concurrent: keep both as siblings
-        kept.append((clock, value))
-        self.data[key] = kept
-    def get(self, key):
-        return self.data.get(key, [])
+Two clients change the cart `cart:7` concurrently through different replicas:
 
-def digest(replica, buckets=4):
-    """A flat stand-in for a Merkle tree: one hash per bucket of keys."""
-    out = []
-    for b in range(buckets):
-        items = sorted((k, str(v)) for k, v in replica.data.items() if int(hashlib.md5(k.encode()).hexdigest(), 16) % buckets == b)
-        out.append(hashlib.md5(str(items).encode()).hexdigest()[:6])
-    return out
-
-def anti_entropy(a, b, buckets=4):
-    da, db = digest(a, buckets), digest(b, buckets)
-    differ = [i for i in range(buckets) if da[i] != db[i]]
-    for k in set(a.data) | set(b.data):
-        if int(hashlib.md5(k.encode()).hexdigest(), 16) % buckets in differ:
-            for c, v in list(a.get(k)):
-                b.put(k, c, v)
-            for c, v in list(b.get(k)):
-                a.put(k, c, v)
-    return differ
-
-r0, r1, r2 = Replica(0), Replica(1), Replica(2)
-print("1. two clients write the same cart concurrently through different replicas")
-r0.put("cart:7", (1, 0, 0), ["book"])
-r1.put("cart:7", (0, 1, 0), ["pen"])
-print("  r0 holds:", r0.get("cart:7"))
-print("  r1 holds:", r1.get("cart:7"))
-
-print("2. anti-entropy exchange")
-differ = anti_entropy(r0, r1)
-print("  buckets that differed:", differ)
-print("  r0 holds:", r0.get("cart:7"))
-print("  r1 holds:", r1.get("cart:7"))
-
-print("3. the application merges the siblings and writes the result with a dominating clock")
-sibs = r0.get("cart:7")
-merged_clock = tuple(max(c[i] for c, _ in sibs) for i in range(3))
-merged_clock = (merged_clock[0] + 1, merged_clock[1], merged_clock[2])
-merged_value = sorted({x for _, v in sibs for x in v})
-r0.put("cart:7", merged_clock, merged_value)
-print("  r0 holds:", r0.get("cart:7"))
-anti_entropy(r0, r1)
-print("  r1 after exchange:", r1.get("cart:7"))
-print("  digests equal:", digest(r0) == digest(r1))
+```mermaid
+sequenceDiagram
+    participant C1 as Client 1
+    participant R0 as Replica 0
+    participant R1 as Replica 1
+    participant C2 as Client 2
+    C1->>R0: [book], clock (1,0,0)
+    C2->>R1: [pen], clock (0,1,0)
+    R0->>R1: sync: bucket hashes
+    R1-->>R0: one bucket differs
+    R0->>R1: exchange the versions of this bucket
+    Note over R0,R1: both have two versions — siblings
+    C1->>R0: merge [book, pen], clock (2,1,0)
+    R0->>R1: sync
+    Note over R0,R1: one version, hashes equal
 ```
 
-```text
-1. two clients write the same cart concurrently through different replicas
-  r0 holds: [((1, 0, 0), ['book'])]
-  r1 holds: [((0, 1, 0), ['pen'])]
-2. anti-entropy exchange
-  buckets that differed: [3]
-  r0 holds: [((0, 1, 0), ['pen']), ((1, 0, 0), ['book'])]
-  r1 holds: [((0, 1, 0), ['pen']), ((1, 0, 0), ['book'])]
-3. the application merges the siblings and writes the result with a dominating clock
-  r0 holds: [((2, 1, 0), ['book', 'pen'])]
-  r1 after exchange: [((2, 1, 0), ['book', 'pen'])]
-  digests equal: True
-```
+| Step | Replica 0 | Replica 1 |
+|---|---|---|
+| 1. concurrent writes | `[book]` (1,0,0) | `[pen]` (0,1,0) |
+| 2. after the sync | `[book]` (1,0,0) and `[pen]` (0,1,0) | the same |
+| 3. after the merge and a sync | `[book, pen]` (2,1,0) | the same |
+
 
 ### Walkthrough
 
-- Block 1: two clients wrote the cart through different replicas without seeing each other. Each replica knows only its own version: `(1,0,0)` with a book and `(0,1,0)` with a pen. Without a leader nobody chose a winner and the system stayed available for writes.
-- Block 2: the reconciliation found that one bucket of hashes differs (`[3]`) and exchanged keys only from it. After the exchange both replicas hold two incomparable versions. A read returns both and the client sees that there is a conflict. Comparing all the content would be expensive; a hash tree saves transfer when there are few divergences.
-- Block 3: the application merges the versions (the union of items `[book, pen]`) and writes the result with the clock `(2,1,0)` which is larger than both and therefore displaces them. After the exchange the second replica also has one version and the hashes are equal. The merge is the application's responsibility (or a CRDT, [module 11](../11-crdt/basics.en.md)): the store only keeps the conflict and does not resolve it.
+- Step 1: two clients wrote the cart through different replicas without seeing each other. Each replica knows only its own version: `(1,0,0)` with a book and `(0,1,0)` with a pen. Without a leader nobody chose a winner and the system stayed available for writes.
+- Step 2: the reconciliation found that one bucket of hashes differs and exchanged keys only from it. After the exchange both replicas hold two incomparable versions. A read returns both and the client sees that there is a conflict. Comparing all the content would be expensive; a hash tree saves transfer when there are few divergences.
+- Step 3: the application merges the versions (the union of items `[book, pen]`) and writes the result with the clock `(2,1,0)` which is larger than both and therefore displaces them. After the exchange the second replica also has one version and the hashes are equal. The merge is the application's responsibility (or a CRDT, [module 11](../11-crdt/basics.en.md)): the store only keeps the conflict and does not resolve it.
 - The last price of leaderlessness: weak guarantees. A sloppy quorum (the section below) does not guarantee that a read sees the last write even with `W + R > N` and a deleted value can return if the "tombstone" was cleaned before reconciliation reached a lagging copy.
 
 ## When to use what
@@ -270,14 +187,14 @@ Comparison: the model is close to a distributed version control system: branches
 
 1. Write the versions `(1,0,0)` then `(2,0,0)` to one replica. How many versions remain?
 2. Then write the stale version `(0,0,0)`. What happens?
-3. Do the `digest` of an empty replica and of a replica with one key match?
+3. Do the bucket hashes of an empty replica and of a replica with one key match?
 
 <details>
 <summary>Answers</summary>
 
 1. One: `(2,0,0)` covers `(1,0,0)` and the old version is displaced.
 2. Nothing: the write is ignored because the stored version is newer. Old updates arriving late do not roll data back.
-3. No (`False`): the hash of the bucket with a key differs and reconciliation will transfer this key.
+3. No: the hash of the bucket with a key differs and reconciliation will transfer this key.
 
 </details>
 

@@ -9,7 +9,7 @@ part: 3
 tags: [networking, troubleshooting, icmp, ping, traceroute, tcpdump, firewall, vpn, syn-flood, mtu, rate-limiting]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Troubleshooting and network security: expert theory
@@ -129,59 +129,23 @@ print(hex(checksum(data)))
 
 ### 1. `ping` and the port are independent
 
-```python
-# What the firewall of each host lets through
-HOSTS = {
-    "web-1": {"icmp": True, "tcp": {443}},
-    "web-2": {"icmp": False, "tcp": {443}},       # ICMP filtered, the service works
-    "web-3": {"icmp": True, "tcp": set()},        # answers ping, the port is blocked
-}
-
-for name, rules in HOSTS.items():
-    ping = "ok" if rules["icmp"] else "no reply"
-    connect = "ok" if 443 in rules["tcp"] else "timeout"
-    print(f"{name}: ping {ping:8} | tcp/443 {connect}")
-```
-
-```text
-web-1: ping ok       | tcp/443 ok
-web-2: ping no reply | tcp/443 ok
-web-3: ping ok       | tcp/443 timeout
-```
+| Host | `ping` | TCP 443 |
+|---|---|---|
+| `web-1` | answers | open |
+| `web-2` (ICMP filtered) | no reply | open |
+| `web-3` (the port is blocked) | answers | timeout |
 
 `web-2` does not answer ping but the service works; `web-3` answers ping but the port is closed. Check the protocol you need.
 
 ### 2. The MTU "black hole"
 
-```python
-PATH_MTU = 1400
+The path MTU is 1400 bytes, packets are sent with the DF bit:
 
-
-def send(size, icmp_allowed, df=True):
-    """Returns what the sender learns about a packet of `size` bytes with the Don't Fragment bit set."""
-    if size <= PATH_MTU:
-        return "delivered"
-    if df and icmp_allowed:
-        return f"ICMP 'fragmentation needed', next-hop MTU {PATH_MTU}"
-    return "silently lost"                          # a black hole: the sender never learns why
-
-
-for icmp_allowed in (True, False):
-    print("ICMP allowed:" if icmp_allowed else "ICMP blocked:")
-    for size in (1500, 1400, 100):
-        print(f"  {size:5} bytes -> {send(size, icmp_allowed)}")
-```
-
-```text
-ICMP allowed:
-   1500 bytes -> ICMP 'fragmentation needed', next-hop MTU 1400
-   1400 bytes -> delivered
-    100 bytes -> delivered
-ICMP blocked:
-   1500 bytes -> silently lost
-   1400 bytes -> delivered
-    100 bytes -> delivered
-```
+| Packet size | ICMP passes | ICMP blocked |
+|---|---|---|
+| 1500 | ICMP "fragmentation needed" arrives, MTU 1400 | silently lost |
+| 1400 | delivered | delivered |
+| 100 | delivered | delivered |
 
 Small packets (handshake, requests) pass while large ones (responses, downloads) vanish: the connection is established but "hangs" on data transfer. A sign: `ping` works but HTTPS or a file download does not. The way out: let ICMP "fragmentation needed" through, adjust MSS (the TCP segment size limit) at the tunnel border.
 

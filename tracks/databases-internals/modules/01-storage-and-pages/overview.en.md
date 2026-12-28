@@ -8,9 +8,9 @@ slug: 01-storage-and-pages
 part: 1
 levels: [1, 2, 3, 4]
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Storage and pages
@@ -33,15 +33,12 @@ A database reads and writes data in fixed-size pages (8 KB in PostgreSQL). A tab
 
 ## Minimal example
 
-```python
-page_size = 8192
-row = 100 + 4          # data plus a 4-byte slot
-print((page_size - 8) // row)
-```
+How many 100-byte rows fit on an 8 KB page with an 8-byte header and a 4-byte slot:
 
 ```text
-78
+(8192 - 8) // (100 + 4) = 78
 ```
+
 
 ## When to use and when not to
 

@@ -8,14 +8,14 @@ slug: 09-paxos-and-relatives
 part: 2
 tags: [paxos, multi-paxos, viewstamped-replication, zab, consensus, proposer, acceptor, ballot, flexible-paxos, livelock]
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exercises: paxos and relatives
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-Solutions with code are under spoilers; run them yourself.
+Design and analysis tasks; answers are under spoilers.
 
 ## 1. Phase 2 without phase 1
 
@@ -35,7 +35,7 @@ Two sides can write different values under non-intersecting majorities; safety i
 
 ## 2. Three nodes, one failure
 
-Check on the model that 3 acceptors survive one failure and two do not.
+Show that 3 acceptors survive one failure and two do not.
 
 <details><summary>Hint</summary>
 
@@ -51,7 +51,7 @@ With 2 live of 3 a decision is made; with 1 — not.
 
 ## 3. A random pause
 
-Add a random pause before a retry (`random.randint(0, k)` steps) and measure the number of steps on the "evil" schedule.
+Proposers now wait a random number of steps from 0 to k before a retry. What changes on the "evil" schedule?
 
 <details><summary>Hint</summary>
 
@@ -67,7 +67,7 @@ A decision is made in a few steps: the symmetry is broken like random timeouts i
 
 ## 4. Multiple instances
 
-Run one Paxos instance per index 1…5 and assemble a log; how does this differ from Raft?
+Let each index 1…5 have its own Paxos instance, and the results form a log. How does this differ from Raft?
 
 <details><summary>Hint</summary>
 

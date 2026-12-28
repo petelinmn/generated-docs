@@ -7,9 +7,9 @@ doc: basics
 slug: 02-time-and-ordering
 part: 1
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Время и порядок событий: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Пререквизиты:** [Основы распределённых систем](../01-fundamentals/basics.ru.md) · **Время:** ~2 ч
 
-На одной машине «раньше» и «позже» определяет один счётчик времени. В распределённой системе у каждой машины свои часы, и они расходятся. Как тогда узнать, что случилось раньше? Модуль показывает, почему физическим часам нельзя доверять для порядка событий, и вводит логические часы на Python 3.14. Вывод скопирован из запусков.
+На одной машине «раньше» и «позже» определяет один счётчик времени. В распределённой системе у каждой машины свои часы, и они расходятся. Как тогда узнать, что случилось раньше? Модуль показывает, почему физическим часам нельзя доверять для порядка событий, и вводит логические часы.
 
 ## О чём этот модуль
 
@@ -35,37 +35,25 @@ updated: 2026-12-24
 
 ## Физические часы и их смещение
 
-Часы разных машин отличаются (смещение, skew) и «убегают» (дрейф, drift); синхронизация по протоколу [NTP](https://www.rfc-editor.org/rfc/rfc5905) даёт точность порядка миллисекунд, но не нуль и может «отодвинуть» время назад. Если по меткам времени выбирать «последнюю запись» (last-write-wins, LWW), получим потерю данных:
+Часы разных машин отличаются (смещение, skew) и «убегают» (дрейф, drift); синхронизация по протоколу [NTP](https://www.rfc-editor.org/rfc/rfc5905) даёт точность порядка миллисекунд, но не нуль и может «отодвинуть» время назад. Если по меткам времени выбирать «последнюю запись» (last-write-wins, LWW), получим потерю данных. Пусть часы узла A спешат на 50 мс:
 
-```python
-class Node:
-    """A node whose clock is off by `skew` milliseconds from true time."""
-    def __init__(self, name, skew):
-        self.name, self.skew = name, skew
-    def now(self, true_time):
-        return true_time + self.skew
-
-store = {}                                           # key -> (timestamp, value): last-write-wins by timestamp
-def lww_write(key, value, ts):
-    if key not in store or ts > store[key][0]:
-        store[key] = (ts, value)
+```mermaid
+sequenceDiagram
+    participant A as Узел A, часы +50 мс
+    participant S as Хранилище (LWW)
+    participant B as Узел B, часы точные
+    A->>S: истинный момент 1000, метка 1050
+    B->>S: истинный момент 1020, метка 1020
+    Note over S: 1020 меньше 1050: запись B отброшена
 ```
 
-```python
-# (Node, store, lww_write from above)
-a, b = Node("A", skew=+50), Node("B", skew=0)        # A's clock runs 50 ms ahead
-lww_write("x", "from A (true time 1000)", a.now(1000))
-lww_write("x", "from B (true time 1020, later)", b.now(1020))
-print("stored:", store["x"])
-print("the later write in real time was lost:", store["x"][1].startswith("from A"))
-```
+| Запись | Истинное время | Метка часов узла | Судьба |
+|---|---|---|---|
+| от A | 1000 | 1050 | сохранена |
+| от B (позже) | 1020 | 1020 | потеряна |
 
-```text
-stored: (1050, 'from A (true time 1000)')
-the later write in real time was lost: True
-```
+Узел B записал значение **позже**, но метка A больше, и хранилище оставило **более раннюю** запись: поздняя запись потеряна. Физические часы не дают надёжного порядка событий на разных машинах.
 
-Узел A с часами на 50 мс вперёд записал значение в истинный момент 1000, узел B — **позже**, в момент 1020. Но метка A (1050) больше метки B (1020), и хранилище оставило **более раннюю** запись: поздняя запись потеряна. Физические часы не дают надёжного порядка событий на разных машинах.
 
 ## Отношение «произошло до»
 
@@ -81,101 +69,65 @@ the later write in real time was lost: True
 
 Каждый процесс хранит счётчик: увеличивает его на каждом событии, отправляет с сообщением, а при получении берёт `max(свой, пришедший) + 1`.
 
-```python
-class Lamport:
-    """Lamport logical clock: tick on every local event; on receive take max(local, message) + 1."""
-    def __init__(self): self.t = 0
-    def local(self):
-        self.t += 1
-        return self.t
-    def send(self):
-        return self.local()                          # the message carries the timestamp of the send event
-    def receive(self, msg_t):
-        self.t = max(self.t, msg_t) + 1
-        return self.t
+```mermaid
+sequenceDiagram
+    participant P
+    participant Q
+    participant R
+    Note over P: a, метка 1
+    P->>Q: сообщение, метка 2
+    Note over Q: b = max(0, 2) + 1 = 3
+    Note over R: c1…c4, метки 1, 2, 3, 4
 ```
 
-```python
-# (Lamport from above)
-p, q, r = Lamport(), Lamport(), Lamport()
-a1 = p.local()                       # event a on P
-m  = p.send()                        # P sends a message to Q
-b1 = q.receive(m)                    # Q receives it: a -> b
-c1 = r.local(); c2 = r.local(); c3 = r.local(); c4 = r.local()      # R does four unrelated local events
-print("a (P) =", a1, " send =", m, " receive on Q =", b1)
-print("R's events:", c1, c2, c3, c4)
-print("a happened before b, and L(a) < L(b):", a1 < b1)
-print("c4 (R) has a larger stamp than b (Q), but they are concurrent:", c4 > b1)
-```
-
-```text
-a (P) = 1  send = 2  receive on Q = 3
-R's events: 1 2 3 4
-a happened before b, and L(a) < L(b): True
-c4 (R) has a larger stamp than b (Q), but they are concurrent: True
-```
+| Пара событий | Причинная связь | Метки |
+|---|---|---|
+| `a` (P) и `b` (Q) | `a → b` | 1 < 3 |
+| `c4` (R) и `b` (Q) | конкурентны | 4 > 3 |
 
 Событие `a` на P получило 1, отправка — 2, получение на Q — 3: `a → b` и `L(a) < L(b)`. Но обратное неверно: у события `c4` на R метка 4 больше, чем у `b` (3), хотя они **конкурентны**. Правило: из `a → b` следует `L(a) < L(b)`, но из `L(a) < L(b)` **не** следует `a → b`.
 
-Чтобы получить **полный порядок**, ничьи разрешают номером процесса:
-
-```python
-events = [(3, "P"), (3, "Q"), (1, "R"), (2, "P"), (2, "Q")]   # (Lamport stamp, process id)
-print(sorted(events))
-```
-
-```text
-[(1, 'R'), (2, 'P'), (2, 'Q'), (3, 'P'), (3, 'Q')]
-```
+Чтобы получить **полный порядок**, ничьи разрешают номером процесса: события с метками (3, P), (3, Q), (1, R), (2, P), (2, Q) упорядочиваются так: (1, R), (2, P), (2, Q), (3, P), (3, Q).
 
 Такой порядок согласован с причинностью, но произвольно упорядочивает конкурентные события (подробнее — в [модуле 08](../08-consensus-and-raft/overview.ru.md)).
 
+
 ## Векторные часы
 
-Чтобы **распознавать** конкурентность, каждый процесс хранит вектор счётчиков — по одному на процесс:
+Чтобы **распознавать** конкурентность, каждый процесс хранит вектор счётчиков — по одному на процесс. Правила:
 
-```python
-class VClock:
-    """Vector clock: one counter per process. v1 happened-before v2 iff v1 <= v2 componentwise and v1 != v2."""
-    def __init__(self, pid, n):
-        self.pid, self.v = pid, [0] * n
-    def local(self):
-        self.v[self.pid] += 1
-        return tuple(self.v)
-    def receive(self, other):
-        self.v = [max(a, b) for a, b in zip(self.v, other)]
-        return self.local()
+1. локальное событие увеличивает свой элемент вектора;
+2. сообщение несёт вектор отправителя;
+3. получатель берёт поэлементный максимум своего и пришедшего векторов и увеличивает свой элемент.
 
-def compare(x, y):
-    le, ge = all(a <= b for a, b in zip(x, y)), all(a >= b for a, b in zip(x, y))
-    return "equal" if le and ge else "before" if le else "after" if ge else "concurrent"
+```mermaid
+sequenceDiagram
+    participant P
+    participant Q
+    participant R
+    Note over P: a = (1,0,0)
+    P->>Q: сообщение (2,0,0)
+    Note over Q: b = (2,1,0)
+    Note over R: c = (0,0,1)
 ```
 
-```python
-# (VClock, compare from above)
-P, Q, R = VClock(0, 3), VClock(1, 3), VClock(2, 3)
-a = P.local()                        # (1,0,0)
-send = P.local()                     # (2,0,0)  P sends to Q
-b = Q.receive(send)                  # (2,1,0)
-c = R.local()                        # (0,0,1)  unrelated event on R
-print("a    =", a)
-print("b    =", b)
-print("c    =", c)
-print("a vs b:", compare(a, b))
-print("b vs c:", compare(b, c))
-print("c vs a:", compare(c, a))
-```
+Сравнение двух векторов:
 
-```text
-a    = (1, 0, 0)
-b    = (2, 1, 0)
-c    = (0, 0, 1)
-a vs b: before
-b vs c: concurrent
-c vs a: concurrent
-```
+| Условие по всем элементам | Вердикт |
+|---|---|
+| равны | одно и то же событие |
+| `x ≤ y` и есть различие | `x` произошло **до** `y` |
+| `x ≥ y` и есть различие | `x` произошло **после** `y` |
+| где-то больше `x`, где-то `y` | **конкурентны** |
+
+| Пара | Векторы | Вердикт |
+|---|---|---|
+| `a`, `b` | (1,0,0) и (2,1,0) | `a` до `b` |
+| `b`, `c` | (2,1,0) и (0,0,1) | конкурентны |
+| `c`, `a` | (0,0,1) и (1,0,0) | конкурентны |
 
 `a = (1,0,0)` и `b = (2,1,0)`: `a ≤ b` покомпонентно, поэтому `a` **до** `b`. А `b = (2,1,0)` и `c = (0,0,1)` несравнимы — события **конкурентны**. Вектор позволяет обнаружить конфликт (две конкурентные записи одного ключа), а не молча выбрать одну.
+
 
 ## Что запомнить
 
@@ -199,73 +151,37 @@ flowchart TD
 
 ## Сценарий: корзина на двух устройствах
 
-`Replica` хранит набор товаров и вектор часов: по одному счётчику на реплику, который растёт при каждой локальной правке. `compare` сравнивает два вектора. `sync_lww` выбирает корзину по штампу времени, `sync_vector` — по векторам: новую берёт целиком, одновременные правки объединяет. Часы ноутбука отстают на две секунды, поэтому его более поздняя правка получает меньший штамп. Скрипт `cart.py` использует только стандартную библиотеку (Python 3.13):
+У каждой реплики корзины есть набор товаров и вектор часов: по одному счётчику на реплику, который растёт при каждой локальной правке. Телефон и ноутбук правят корзину без связи; часы ноутбука отстают на две секунды, поэтому его более поздняя правка получает меньший штамп.
 
-```python
-def compare(x, y):
-    le, ge = all(a <= b for a, b in zip(x, y)), all(a >= b for a, b in zip(x, y))
-    return "equal" if le and ge else "before" if le else "after" if ge else "concurrent"
-
-class Replica:
-    """A cart replica: items plus a vector clock (one counter per replica)."""
-    def __init__(self, idx, n=2):
-        self.idx, self.items, self.clock = idx, set(), [0] * n
-    def add(self, item):
-        self.items.add(item)
-        self.clock[self.idx] += 1
-    def state(self):
-        return set(self.items), tuple(self.clock)
-
-def sync_lww(a_ts, b_ts, a, b):
-    """Last-write-wins by wall-clock time: the whole cart of the newer timestamp replaces the other."""
-    return a if a_ts > b_ts else b
-
-def sync_vector(a, b):
-    """Compare vector clocks: take the newer cart, or merge when the edits are concurrent."""
-    (ia, ca), (ib, cb) = a.state(), b.state()
-    verdict = compare(ca, cb)
-    if verdict in ("equal", "after"):
-        return ia, verdict
-    if verdict == "before":
-        return ib, verdict
-    return ia | ib, verdict                      # concurrent: keep both edits
-
-phone, laptop = Replica(0), Replica(1)
-phone.add("book")                                # an edit on the phone ...
-laptop.add("pen")                                # ... and an edit on the laptop, while offline
-print("phone :", phone.state())
-print("laptop:", laptop.state())
-
-# the laptop's clock is 2 seconds behind, so its later edit has the smaller timestamp
-winner = sync_lww(a_ts=1002.0, b_ts=1000.5, a=phone.state()[0], b=laptop.state()[0])
-print("LWW keeps:", sorted(winner), "-> the pen is lost")
-
-merged, verdict = sync_vector(phone, laptop)
-print("vector clocks say:", verdict, "-> merged cart:", sorted(merged))
-
-# after the merge both replicas continue from the merged state
-joined = [max(a, b) for a, b in zip(phone.clock, laptop.clock)]
-for r in (phone, laptop):                        # separate copies: replicas must not share state
-    r.items, r.clock = set(merged), list(joined)
-laptop.add("ink")
-print("later edit:", sync_vector(phone, laptop)[1], "->", sorted(sync_vector(phone, laptop)[0]))
+```mermaid
+sequenceDiagram
+    participant T as Телефон
+    participant L as Ноутбук
+    Note over T: +book, вектор (1,0), штамп 1002.0
+    Note over L: +pen, вектор (0,1), штамп 1000.5
+    T->>L: синхронизация
+    Note over T,L: по векторам: конкурентны, объединить<br/>обе: book + pen, вектор (1,1)
+    Note over L: +ink, вектор (1,2)
+    L->>T: синхронизация
+    Note over T: (1,1) до (1,2): взять целиком book, pen, ink
 ```
 
-```text
-phone : ({'book'}, (1, 0))
-laptop: ({'pen'}, (0, 1))
-LWW keeps: ['book'] -> the pen is lost
-vector clocks say: concurrent -> merged cart: ['book', 'pen']
-later edit: before -> ['book', 'ink', 'pen']
-```
+Два способа выбрать корзину при первой синхронизации:
+
+| Способ | Что сравнивает | Итоговая корзина |
+|---|---|---|
+| по штампу (LWW) | 1002.0 > 1000.5 | book: ручка потеряна |
+| по векторам | (1,0) и (0,1) несравнимы | book, pen |
+
 
 ### Разбор
 
 - Перед синхронизацией у телефона состояние `({book}, (1, 0))`, у ноутбука `({pen}, (0, 1))`. Каждая реплика увеличила только свой счётчик: они не видели правок друг друга.
-- `LWW keeps: ['book']`: ноутбук правил позже по настоящему времени, но его часы отстают, штамп 1000.5 меньше 1002.0, и корзина целиком заменена телефонной. Ручка потеряна без ошибки и без следа. Это не редкий случай: смещения часов в миллисекунды и секунды обычны, и любая политика «побеждает больший штамп» теряет данные.
-- Векторы `(1, 0)` и `(0, 1)` несравнимы: ни один не меньше другого покомпонентно, и `compare` возвращает `concurrent`. Это не «ничья по времени», а установленный факт: правки не знали друг о друге. Сервер знает, что есть конфликт, и объединяет наборы: `[book, pen]`.
-- После слияния обе реплики получают копии объединённого состояния и объединённого вектора (копии, а не общие объекты: иначе правка одной «исправила» бы другую, и конфликт не определялся бы). Правка `ink` на ноутбуке дала `before` для телефона: теперь телефон просто отстаёт, и берётся состояние ноутбука целиком.
+- LWW: ноутбук правил позже по настоящему времени, но его часы отстают, штамп 1000.5 меньше 1002.0, и корзина целиком заменена телефонной. Ручка потеряна без ошибки и без следа. Это не редкий случай: смещения часов в миллисекунды и секунды обычны, и любая политика «побеждает больший штамп» теряет данные.
+- Векторы `(1, 0)` и `(0, 1)` несравнимы: ни один не меньше другого покомпонентно. Это не «ничья по времени», а установленный факт: правки не знали друг о друге. Система знает, что есть конфликт, и объединяет наборы: book и pen.
+- После слияния обе реплики получают копии объединённого состояния и объединённого вектора. Правка `ink` на ноутбуке ставит телефон в положение «до»: телефон просто отстаёт, и берётся состояние ноутбука целиком.
 - Часы Лампорта дают меньше: из `a → b` следует `L(a) < L(b)`, но обратное неверно, поэтому по ним нельзя отличить одновременные события от упорядоченных. Векторные часы это умеют, но стоят одного счётчика на участника. Выбор между ними — компромисс между размером метки и точностью.
+
 
 ## Когда что использовать
 
@@ -281,18 +197,19 @@ later edit: before -> ['book', 'ink', 'pen']
 
 ## Попробуйте сами
 
-1. Вызовите `sync_vector` для двух свежих реплик без правок. Что вернётся?
-2. Добавьте товар только на первую реплику и сравните `sync_vector(a, b)` и `sync_vector(b, a)`.
+1. Две свежие реплики без правок синхронизируются. Что покажет сравнение их векторов?
+2. Добавьте товар только на первую реплику и сравните векторы в порядке «первая, вторая» и «вторая, первая».
 3. Удалите «book» на телефоне (уберите из набора и увеличьте счётчик), а на ноутбуке добавьте «pen», и синхронизируйте. Что будет в корзине?
 
 <details>
 <summary>Ответы</summary>
 
-1. `(set(), 'equal')`: векторы равны, различий нет.
-2. `after` и `before`: результат зависит от порядка аргументов, и в обоих случаях берётся правка с большим вектором.
-3. `{book, pen}` с вердиктом `concurrent`: объединение возвращает удалённый товар. Для удалений нужны метки удаления или CRDT ([модуль 11](../11-crdt/basics.ru.md)).
+1. Векторы равны `(0,0)`: различий нет, корзина пуста.
+2. «После» и «до»: вердикт зависит от порядка сравнения, и в обоих случаях берётся правка с большим вектором.
+3. `{book, pen}`, потому что правки конкурентны: объединение возвращает удалённый товар (при условии, что на ноутбуке «book» уже был). Для удалений нужны метки удаления или CRDT ([модуль 11](../11-crdt/basics.ru.md)).
 
 </details>
+
 
 ## Итоги
 

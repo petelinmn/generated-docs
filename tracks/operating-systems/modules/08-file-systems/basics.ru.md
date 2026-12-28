@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, operating-systems, file-system, inode, journaling, fsync]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Файловые системы: базовая теория
@@ -52,24 +52,13 @@ flowchart LR
 
 Модель: каталог — таблица «имя → номер inode», а путь разбирается по компонентам.
 
-```python
-inodes = {1: {"type": "dir", "entries": {"home": 2}},
-          2: {"type": "dir", "entries": {"notes.txt": 3}},
-          3: {"type": "file", "data": b"hello", "links": 1}}
-
-def resolve(path, root=1):
-    inode = root
-    for name in path.strip("/").split("/"):
-        inode = inodes[inode]["entries"][name]        # a directory maps names to inode numbers
-    return inode
-
-number = resolve("/home/notes.txt")
-print(number, inodes[number]["data"])
+```mermaid
+flowchart LR
+    I1["inode 1: каталог /<br/>home → 2"] -->|home| I2["inode 2: каталог<br/>notes.txt → 3"]
+    I2 -->|notes.txt| I3["inode 3: файл<br/>ссылок: 1, данные: hello"]
 ```
 
-```text
-3 b'hello'
-```
+Путь `/home/notes.txt` разбирается по компонентам: в корне ищется `home` (inode 2), в нём — `notes.txt` (inode 3). Имя хранится в каталоге, а не в самом inode.
 
 ## Работа из кода
 

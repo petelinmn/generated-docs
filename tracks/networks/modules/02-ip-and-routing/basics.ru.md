@@ -9,7 +9,7 @@ part: 1
 tags: [networking, ipv4, ipv6, cidr, subnet, routing, nat, arp, icmp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # IP, подсети и маршрутизация: базовая теория
@@ -150,26 +150,21 @@ for d in ("10.1.2.9", "10.1.9.9", "10.9.9.9", "8.8.8.8"):
 - **ICMP** (Internet Control Message Protocol) сообщает об ошибках («узел недоступен», «время истекло») и обслуживает `ping` (эхо-запрос и эхо-ответ).
 - **TTL** (time to live) — счётчик в IP-заголовке. Каждый маршрутизатор уменьшает его на 1; при нуле пакет отбрасывается, и отправителю уходит ICMP «время истекло». На этом работает `traceroute`: он шлёт пакеты с TTL 1, 2, 3… и по ответам узнаёт путь.
 
-```python
-route = ["r1", "r2", "r3", "dest"]
-
-def send(ttl):
-    for hop in route:
-        ttl -= 1
-        if hop == "dest":
-            return "reply from dest"
-        if ttl == 0:
-            return f"time exceeded from {hop}"
-
-for ttl in (1, 2, 3, 4):
-    print(ttl, send(ttl))
-```
-
-```text
-1 time exceeded from r1
-2 time exceeded from r2
-3 time exceeded from r3
-4 reply from dest
+```mermaid
+sequenceDiagram
+    participant S as Отправитель
+    participant R1 as r1
+    participant R2 as r2
+    participant R3 as r3
+    participant D as Получатель
+    S->>R1: TTL=1
+    R1-->>S: ICMP «время истекло» от r1
+    S->>R2: TTL=2 (через r1)
+    R2-->>S: ICMP «время истекло» от r2
+    S->>R3: TTL=3 (через r1, r2)
+    R3-->>S: ICMP «время истекло» от r3
+    S->>D: TTL=4 (через r1, r2, r3)
+    D-->>S: ответ получателя
 ```
 
 ## Ошибки новичка

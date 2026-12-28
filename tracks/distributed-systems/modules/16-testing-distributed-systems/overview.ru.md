@@ -8,9 +8,9 @@ slug: 16-testing-distributed-systems
 part: 3
 levels: [1, 2, 3, 4]
 tags: [testing, linearizability, jepsen, deterministic-simulation, fault-injection, model-checking, tla-plus, idempotency]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Тестирование распределённых систем
@@ -32,13 +32,14 @@ updated: 2026-12-16
 
 ## Минимальный пример
 
-```python
-print(linearizable([(0, 2, "w", 1), (3, 4, "r", 1), (5, 6, "r", None)]))
-```
+| Операция | Интервал | Результат |
+|---|---|---|
+| запись 1 | 0–2 | ok |
+| чтение | 3–4 | 1 |
+| чтение | 5–6 | пусто |
 
-```text
-False
-```
+История не линеаризуема: старое значение прочитано после того, как новое уже было видно.
+
 
 ## Когда применять, а когда нет
 

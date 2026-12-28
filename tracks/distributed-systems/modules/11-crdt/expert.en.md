@@ -7,9 +7,9 @@ doc: expert
 slug: 11-crdt
 part: 2
 tags: [crdt, conflict-resolution, last-write-wins, or-set, g-counter, operational-transformation, eventual-consistency, replication]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # CRDT and conflict resolution: expert theory
@@ -28,7 +28,7 @@ updated: 2026-12-16
 
 **Metadata growth.** The size of a G-Counter is proportional to the number of replicas that ever wrote to it. If a replica id is created anew on every client restart, the vector grows without bound.
 
-> ⚠️ Verify: ORSWOT, delta-state, OT and sequence CRDTs are described from literature; G-Counter, PN-Counter, LWW, OR-Set and the merge laws were verified by running.
+> ⚠️ Verify: ORSWOT, delta-state, OT and sequence CRDTs are described from literature; G-Counter, PN-Counter, LWW, OR-Set and the merge laws are worked through in the examples above.
 
 ## Reference
 
@@ -50,7 +50,7 @@ An addition merge passes commutativity and associativity but fails 1000 of 1000 
 
 ### Gotcha 2. LWW loses the later write
 
-Disagreeing clocks are enough: timestamp 105 beat timestamp 101 although the second write was made later (verified).
+Disagreeing clocks are enough: timestamp 105 beat timestamp 101 although the second write was made later.
 
 ### Gotcha 3. An empty set takes space
 
@@ -95,7 +95,7 @@ Commutativity, associativity, idempotency.
 
 <details><summary>Answer</summary>
 
-The shared history is counted twice and a redelivery changes the result (verified: 10 different states).
+The shared history is counted twice and a redelivery changes the result (10 different states in the model).
 
 </details>
 

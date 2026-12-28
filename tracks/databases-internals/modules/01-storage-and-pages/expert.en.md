@@ -7,9 +7,9 @@ doc: expert
 slug: 01-storage-and-pages
 part: 1
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Storage and pages: expert
@@ -36,7 +36,7 @@ updated: 2026-12-15
 
 | DBMS | Page size | Note |
 |---|---|---|
-| PostgreSQL | 8 KB | changes only at server build (verified: `block_size = 8192`) |
+| PostgreSQL | 8 KB | changes only at server build (`block_size = 8192`) |
 | SQL Server | 8 KB | 8 pages form a 64 KB extent |
 | MySQL (InnoDB) | 16 KB | the `innodb_page_size` parameter |
 | SQLite | 4 KB | `PRAGMA page_size`, verified: 4096 |
@@ -60,19 +60,19 @@ Slots are freed but the file does not shrink (verified with `pageinspect`): a pl
 
 ### Gotcha 2. `ctid` is not an identifier
 
-After `UPDATE` a row has a new `ctid` (verified): do not store it as a reference.
+After `UPDATE` a row has a new `ctid`: do not store it as a reference.
 
 ### Gotcha 3. `relpages` goes stale
 
-Right after an insert `relpages` does not reflect the real size until `ANALYZE` runs (verified): the real size is `pg_relation_size`.
+Right after an insert `relpages` does not reflect the real size until `ANALYZE` runs: the real size is `pg_relation_size`.
 
 ### Gotcha 4. A scan evicts hot pages in LRU
 
-A 300-page scan evicted all 100 hot pages from a 200-frame pool (verified on the model).
+A 300-page scan evicted all 100 hot pages from a 200-frame pool.
 
 ### Gotcha 5. `fillfactor = 50` doubles the table
 
-345 pages against 173 for the same data (verified).
+345 pages against 173 for the same data.
 
 ### Gotcha 6. Data in memory twice
 
@@ -105,11 +105,11 @@ A header and a slot array at the start, rows written from the end, free space be
 
 </details>
 
-**3. (Trick) (Trick) Does `DELETE` free disk space?**
+**3. (Trick) Does `DELETE` free disk space?**
 
 <details><summary>Answer</summary>
 
-No: the slot stays (with `t_xmax`), `VACUUM` returns space for reuse inside the table, and the file does not shrink (verified).
+No: the slot stays (with `t_xmax`), `VACUUM` returns space for reuse inside the table, and the file does not shrink.
 
 </details>
 
@@ -117,7 +117,7 @@ No: the slot stays (with `t_xmax`), `VACUUM` returns space for reuse inside the 
 
 <details><summary>Answer</summary>
 
-The address of a row version (page, slot); `UPDATE` creates a new version with a new `ctid` (verified).
+The address of a row version (page, slot); `UPDATE` creates a new version with a new `ctid`.
 
 </details>
 
@@ -129,11 +129,11 @@ Keeps a limited number of pages in memory; a hit avoids a disk read, and on a mi
 
 </details>
 
-**6. (Trick) (Trick) Why does LRU handle a full scan badly?**
+**6. (Trick) Why does LRU handle a full scan badly?**
 
 <details><summary>Answer</summary>
 
-Scan pages are the "freshest", they evict hot ones though they will not be needed again (on the model: 100 re-read pages).
+Scan pages are the "freshest", they evict hot ones though they will not be needed again (in the worked example: 100 re-read pages).
 
 </details>
 
@@ -161,7 +161,7 @@ A mechanism for storing long values: compression and moving them to a separate t
 
 </details>
 
-**10. (Trick) (Trick) Why can't PostgreSQL's page size be changed by a setting?**
+**10. (Trick) Why can't PostgreSQL's page size be changed by a setting?**
 
 <details><summary>Answer</summary>
 

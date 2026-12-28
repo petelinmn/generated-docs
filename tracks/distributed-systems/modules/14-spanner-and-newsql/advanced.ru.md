@@ -7,9 +7,9 @@ doc: advanced
 slug: 14-spanner-and-newsql
 part: 3
 tags: [spanner, newsql, truetime, commit-wait, external-consistency, distributed-sql, snapshot-isolation, two-phase-commit]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Spanner и NewSQL: продвинутая теория
@@ -20,100 +20,66 @@ updated: 2026-12-16
 
 ## Чтение снимка
 
-Все изменения транзакции получают **одну** метку, а старые версии сохраняются ([MVCC](../../../databases-internals/modules/07-mvcc/basics.ru.md)). Чтение «на момент `t`» видит согласованное состояние без блокировок.
+Все изменения транзакции получают **одну** метку, а старые версии сохраняются ([MVCC](../../../databases-internals/modules/07-mvcc/basics.ru.md)). Чтение «на момент `t`» видит согласованное состояние без блокировок. Перевод 30 с меткой 20:
 
-```python
-class Versioned:
-    def __init__(self):
-        self.versions = {}                   # key -> [(commit_ts, value)], ascending
-    def write(self, ts, **changes):
-        for k, v in changes.items():
-            self.versions.setdefault(k, []).append((ts, v))
-    def read(self, key, ts):
-        return [v for t, v in self.versions[key] if t <= ts][-1]
+| Версии | alice | bob |
+|---|---|---|
+| метка 10 | 100 | 0 |
+| метка 20 | 70 | 30 |
 
-db = Versioned()
-db.write(10, alice=100, bob=0)
-db.write(20, alice=70, bob=30)               # a transfer: both rows get ONE commit timestamp
-for ts in (15, 20, 25):
-    a, b = db.read("alice", ts), db.read("bob", ts)
-    print(f"snapshot at {ts}: alice={a} bob={b} total={a + b}")
-```
-
-```text
-snapshot at 15: alice=100 bob=0 total=100
-snapshot at 20: alice=70 bob=30 total=100
-snapshot at 25: alice=70 bob=30 total=100
-```
+| Снимок на метке | alice | bob | сумма |
+|---|---|---|---|
+| 15 | 100 | 0 | 100 |
+| 20 | 70 | 30 | 100 |
+| 25 | 70 | 30 | 100 |
 
 Сумма сохраняется при любой метке: перевод виден целиком или не виден вовсе. Такие чтения можно выполнять на ближайшей реплике, если она уже догнала метку `t` (в Spanner это называют safe time ⚠️).
 
+
 ## Цена фиксации в географии
 
-Задержка определяется расстоянием до большинства реплик.
+Задержка определяется расстоянием до большинства реплик: лидер группы ждёт самых быстрых ведомых, которых вместе с ним набирается большинство. Условные RTT: eu–us 90 мс, eu–asia 160, us–asia 110, eu–eu2 10.
 
-```python
-def quorum_rtt(leader, replicas, rtt):
-    """Time until a Paxos group leader has a majority (itself plus the fastest followers)."""
-    others = sorted(rtt[frozenset((leader, r))] for r in replicas if r != leader)
-    return others[len(replicas) // 2 - 1]
-
-rtt = {frozenset(p): ms for p, ms in {("eu", "us"): 90, ("eu", "asia"): 160, ("us", "asia"): 110,
-                                      ("eu", "eu2"): 10, ("eu2", "us"): 95, ("eu2", "asia"): 165}.items()}
-for name, group in (("3 regions", ["eu", "us", "asia"]), ("2 close + 1 far", ["eu", "eu2", "us"])):
-    q = quorum_rtt("eu", group, rtt)
-    print(f"{name:16} one-group commit ~{q} ms, two-group 2PC (prepare + commit record) ~{2 * q} ms")
+```mermaid
+flowchart LR
+    subgraph far["3 региона"]
+        L1["eu (лидер)"] -->|90| U1[us]
+        L1 -.->|160| A1[asia]
+    end
+    subgraph near["2 близких + 1 дальний"]
+        L2["eu (лидер)"] -->|10| E2[eu2]
+        L2 -.->|90| U2[us]
+    end
 ```
 
-```text
-3 regions        one-group commit ~90 ms, two-group 2PC (prepare + commit record) ~180 ms
-2 close + 1 far  one-group commit ~10 ms, two-group 2PC (prepare + commit record) ~20 ms
-```
+| Размещение реплик | Фиксация в одной группе | 2PC по двум группам (prepare + запись решения) |
+|---|---|---|
+| eu, us, asia | ~90 мс | ~180 мс |
+| eu, eu2, us | ~10 мс | ~20 мс |
 
-Две близкие реплики и одна дальняя дают быструю фиксацию, но потеря региона с двумя репликами лишает группу большинства. 2PC добавляет ещё раунд репликации. Числа в модели — условные RTT; реальные системы совмещают и распараллеливают раунды (например, parallel commits в CockroachDB ⚠️). Подход к выбору — [PACELC](../07-cap-and-pacelc/basics.ru.md).
+Две близкие реплики и одна дальняя дают быструю фиксацию, но потеря региона с двумя репликами лишает группу большинства. 2PC добавляет ещё раунд репликации. Реальные системы совмещают и распараллеливают раунды (например, parallel commits в CockroachDB ⚠️). Подход к выбору — [PACELC](../07-cap-and-pacelc/basics.ru.md).
+
 
 ## Повтор транзакций
 
 При сериализуемой изоляции система вправе отменить транзакцию из-за конфликта. Приложение должно повторить **всю** транзакцию, включая чтения.
 
-```python
-class Conflict(Exception):
-    pass
-
-class Store:
-    def __init__(self):
-        self.value, self.version = 0, 0
-    def read(self):
-        return self.value, self.version
-    def commit(self, new, seen_version):
-        if seen_version != self.version:
-            raise Conflict
-        self.value, self.version = new, self.version + 1
-
-def transfer(store, interfere, attempts=3):
-    for attempt in range(1, attempts + 1):
-        value, version = store.read()        # the whole read-modify-write is inside the loop
-        interfere(attempt)
-        try:
-            store.commit(value + 10, version)
-            return attempt
-        except Conflict:
-            continue
-    raise Conflict
-
-s = Store()
-def other(attempt):
-    if attempt == 1:
-        s.commit(s.value + 1, s.version)     # a concurrent transaction wins the first round
-
-print("committed on attempt", transfer(s, other), "value:", s.value)
+```mermaid
+sequenceDiagram
+    participant A as Транзакция A (+10)
+    participant S as Хранилище
+    participant B as Транзакция B (+1)
+    A->>S: чтение: значение 0, версия 0
+    B->>S: фиксация: значение 1, версия 1
+    A->>S: фиксация «10», читал версию 0
+    S-->>A: конфликт
+    A->>S: повтор — чтение: значение 1, версия 1
+    A->>S: фиксация «11», читал версию 1
+    S-->>A: успех со второй попытки
 ```
 
-```text
-committed on attempt 2 value: 11
-```
+Конкурент изменил значение в первой попытке; вторая прочитала заново и не потеряла его изменение. Повторить только запись «10» значило бы затереть изменение `B`. Внешние эффекты (письма, платежи) внутри такого цикла повторятся — их выносят через [outbox](../10-distributed-transactions/basics.ru.md).
 
-Конкурент изменил значение в первой попытке; вторая прочитала заново и не потеряла его изменение. Внешние эффекты (письма, платежи) внутри такого цикла повторятся — их выносят через [outbox](../10-distributed-transactions/basics.ru.md).
 
 ## Без атомных часов
 

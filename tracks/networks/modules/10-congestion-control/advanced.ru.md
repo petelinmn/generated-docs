@@ -9,7 +9,7 @@ part: 3
 tags: [networking, congestion-control, tcp, slow-start, aimd, cubic, bbr, bufferbloat, bdp]
 versions: "Python 3.12+"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Управление перегрузкой: продвинутая теория
@@ -26,30 +26,15 @@ updated: 2026-12-09
 
 CUBIC (RFC 9438) — алгоритм по умолчанию в Linux. После потери окно уменьшается до 0,7 от прежнего значения `W_max`, а затем растёт по кубической функции времени от последней потери: быстро вначале, замедляясь около `W_max` (там сеть уже перегружалась), затем осторожно «прощупывая» выше. Рост зависит от времени, а не от числа RTT, поэтому для разных RTT он справедливее, чем у Reno:
 
-```python
-C, BETA = 0.4, 0.7                            # constants from RFC 9438
+Функция окна: `W(t) = 0,4 × (t − K)³ + W_max`, где `K = ∛(W_max × 0,3 / 0,4)` — время возврата к `W_max` (константы RFC 9438). При `W_max = 100`:
 
-
-def cubic_window(t, w_max):
-    """Window (in segments) t seconds after the last loss; w_max was the window at that loss."""
-    k = ((w_max * (1 - BETA)) / C) ** (1 / 3)         # time needed to climb back to w_max
-    return C * (t - k) ** 3 + w_max
-
-
-w_max = 100
-print(f"after loss: {w_max * BETA:.0f}")
-for t in (0, 2, 4, 6, 8):
-    print(f"t={t}s  window={cubic_window(t, w_max):6.1f}")
-```
-
-```text
-after loss: 70
-t=0s  window=  70.0
-t=2s  window=  95.6
-t=4s  window= 100.0
-t=6s  window= 102.3
-t=8s  window= 121.7
-```
+| Время после потери | Окно, сегментов |
+|---|---|
+| 0 с | 70,0 |
+| 2 с | 95,6 |
+| 4 с | 100,0 |
+| 6 с | 102,3 |
+| 8 с | 121,7 |
 
 После потери окно 70, через 4 секунды оно возвращается к 100 (почти плоский участок около прежнего максимума), затем снова растёт, всё быстрее.
 
@@ -57,27 +42,13 @@ t=8s  window= 121.7
 
 AIMD обладает важным свойством: при общем канале потоки сходятся к равным долям. Аддитивный рост не меняет разность окон, а каждое уменьшение вдвое делит её пополам:
 
-```python
-def aimd_two_flows(capacity, w1, w2, rounds):
-    for _ in range(rounds):
-        if w1 + w2 > capacity:                # the link is overloaded: both flows see a loss
-            w1, w2 = w1 / 2, w2 / 2
-        else:
-            w1, w2 = w1 + 1, w2 + 1           # both add one segment per RTT
-    return round(w1, 1), round(w2, 1)
+Два потока делят канал на 100 сегментов: пока сумма окон не больше 100, оба растут на 1 за RTT, при перегрузке оба делят окно пополам.
 
-
-# flow 1 starts with 80 segments, flow 2 with 2: the gap halves at each loss
-print(aimd_two_flows(100, 80, 2, 0))
-print(aimd_two_flows(100, 80, 2, 100))
-print(aimd_two_flows(100, 80, 2, 400))
-```
-
-```text
-(80, 2)
-(38.5, 33.6)
-(50.0, 50.0)
-```
+| Раундов | Окно потока 1 | Окно потока 2 |
+|---|---|---|
+| 0 | 80 | 2 |
+| 100 | 38,5 | 33,6 |
+| 400 | 50,0 | 50,0 |
 
 Начав с 80 и 2 сегментов, потоки через 400 раундов выравниваются до 50 и 50. Но справедливость относится к потокам с одинаковым RTT: потоки с меньшим RTT растут быстрее и забирают больше. Кроме того, приложение может открыть несколько соединений и получить большую долю.
 
@@ -85,22 +56,11 @@ print(aimd_two_flows(100, 80, 2, 400))
 
 Роутеры ставят буферы, чтобы сгладить всплески, но слишком большой буфер у «узкого места» ломает управление перегрузкой на основе потерь: потери появляются, только когда буфер полон, и до этого момента каждый пакет ждёт в очереди. Добавочная задержка равна размеру буфера, делённому на скорость канала:
 
-```python
-def queue_delay_ms(buffer_bytes, link_bits_per_second):
-    """A full buffer adds buffer / rate of waiting time to every packet."""
-    return buffer_bytes * 8 / link_bits_per_second * 1000
-
-
-link = 10e6                                   # a 10 Mbit/s uplink
-for buffer in (15_000, 125_000, 1_000_000):
-    print(f"buffer {buffer:>8} B -> {queue_delay_ms(buffer, link):6.0f} ms")
-```
-
-```text
-buffer    15000 B ->     12 ms
-buffer   125000 B ->    100 ms
-buffer  1000000 B ->    800 ms
-```
+| Буфер на канале 10 Мбит/с | Добавочная задержка при полном буфере |
+|---|---|
+| 15 000 байт | 12 мс |
+| 125 000 байт | 100 мс |
+| 1 000 000 байт | 800 мс |
 
 Буфер в 1 МБ на канале 10 Мбит/с даёт 800 мс ожидания: загрузка большого файла делает неотзывчивыми звонки и игры. Это и есть **bufferbloat**. Лекарства: умные очереди (AQM), например CoDel и FQ-CoDel (RFC 8289, 8290), и ECN.
 
@@ -112,26 +72,14 @@ buffer  1000000 B ->    800 ms
 
 BBR (Bottleneck Bandwidth and Round-trip propagation time) не ждёт потерь. Он оценивает два параметра пути: максимальную скорость доставки (`BtlBw`) и минимальный RTT (`RTprop`), и управляет скоростью отправки (pacing) так, чтобы держать в полёте около BDP, не заполняя очередь:
 
-```python
-# (delivered bytes, interval in seconds, RTT in seconds) measured over recent ACKs
-samples = [
-    (30_000, 0.010, 0.052),
-    (62_000, 0.010, 0.051),       # the fastest delivery rate seen: the bottleneck bandwidth
-    (45_000, 0.010, 0.088),       # the queue is filling: RTT grows, rate does not
-    (61_000, 0.010, 0.120),
-]
+| Доставлено за 10 мс | RTT | Что видно |
+|---|---|---|
+| 30 000 байт | 52 мс | канал ещё не заполнен |
+| 62 000 байт | 51 мс | наибольшая скорость доставки |
+| 45 000 байт | 88 мс | очередь растёт: RTT увеличился, скорость нет |
+| 61 000 байт | 120 мс | очередь растёт дальше |
 
-btl_bw = max(d / dt for d, dt, _ in samples)         # bytes per second
-rt_prop = min(rtt for _, _, rtt in samples)           # propagation delay without queueing
-bdp = btl_bw * rt_prop
-print(f"BtlBw {btl_bw * 8 / 1e6:.0f} Mbit/s, RTprop {rt_prop * 1000:.0f} ms")
-print(f"BDP {bdp:.0f} bytes; BBR keeps about 2*BDP = {2 * bdp:.0f} bytes in flight at most")
-```
-
-```text
-BtlBw 50 Mbit/s, RTprop 51 ms
-BDP 316200 bytes; BBR keeps about 2*BDP = 632400 bytes in flight at most
-```
+`BtlBw` — максимум скорости, около 50 Мбит/с; `RTprop` — минимум RTT, 51 мс; `BDP` ≈ 316 200 байт. BBR держит в полёте не больше примерно `2 × BDP` ≈ 632 400 байт.
 
 Максимум скорости доставки даёт пропускную способность узкого места, минимум RTT — задержку без очереди; их произведение — BDP. Рост RTT при неизменной скорости означает, что растёт очередь, а не канал. BBR хорошо работает на путях со случайными потерями и большим RTT, но его сосуществование с CUBIC на одном узком месте неоднозначно (версии v2 и v3 это исправляют).
 
@@ -139,25 +87,13 @@ BDP 316200 bytes; BBR keeps about 2*BDP = 632400 bytes in flight at most
 
 Для Reno-подобных алгоритмов установившаяся скорость приближённо равна `1,22 × MSS / (RTT × √p)`, где `p` — доля потерянных пакетов. Скорость не зависит от пропускной способности канала, а только от RTT и потерь:
 
-```python
-from math import sqrt
+| Доля потерь | RTT 20 мс | RTT 100 мс |
+|---|---|---|
+| 1% | 7,1 Мбит/с | 1,4 Мбит/с |
+| 0,1% | 22,5 Мбит/с | 4,5 Мбит/с |
+| 0,01% | 71,2 Мбит/с | 14,2 Мбит/с |
 
-
-def mathis_mbps(mss, rtt, loss):
-    """Mathis model: steady-state throughput of Reno-like TCP, about 1.22 * MSS / (RTT * sqrt(p))."""
-    return 1.22 * mss * 8 / (rtt * sqrt(loss)) / 1e6
-
-
-for loss in (0.01, 0.001, 0.0001):
-    print(f"loss {loss:>7.2%}  RTT 20 ms: {mathis_mbps(1460, 0.020, loss):7.1f} Mbit/s"
-          f"   RTT 100 ms: {mathis_mbps(1460, 0.100, loss):6.1f} Mbit/s")
-```
-
-```text
-loss   1.00%  RTT 20 ms:     7.1 Mbit/s   RTT 100 ms:    1.4 Mbit/s
-loss   0.10%  RTT 20 ms:    22.5 Mbit/s   RTT 100 ms:    4.5 Mbit/s
-loss   0.01%  RTT 20 ms:    71.2 Mbit/s   RTT 100 ms:   14.2 Mbit/s
-```
+Расчёт для MSS 1460 байт.
 
 Даже 0,01% потерь при RTT 100 мс ограничивают поток значением около 14 Мбит/с. Поэтому потери и RTT важнее «ширины канала» для скорости одного TCP-потока.
 

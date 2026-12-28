@@ -8,14 +8,14 @@ slug: 13-dynamo-and-leaderless
 part: 3
 tags: [leaderless, dynamo, quorum, sloppy-quorum, hinted-handoff, read-repair, anti-entropy, merkle-tree, tombstone]
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Упражнения: системы без лидера
 
 🌐 **Русский** · [English](exercises.en.md)
 
-Решения в виде кода — под спойлерами; запускайте их сами.
+Задачи на проектирование и разбор; ответы — под спойлерами.
 
 ## 1. Пересечение кворумов
 
@@ -35,11 +35,11 @@ updated: 2026-12-16
 
 ## 2. Подсказка с потерей
 
-Что произойдёт, если узел `D` потеряет данные до `handoff`? Проверьте на модели.
+В сценарии с подсказками узел `D` теряет данные до передачи. Что произойдёт?
 
 <details><summary>Подсказка</summary>
 
-Очистите `nodes["D"].hints` перед передачей.
+Проследите, у кого ещё есть эта запись.
 
 </details>
 

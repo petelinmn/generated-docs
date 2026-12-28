@@ -8,9 +8,9 @@ slug: 11-replication
 part: 3
 levels: [1, 2, 3, 4]
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Репликация
@@ -55,7 +55,7 @@ SELECT application_name, state, sync_state FROM pg_stat_replication;
 
 | Уровень | Что внутри |
 |---|---|
-| [1. Базовая](basics.ru.md) | модель ведущего и реплик с лагом, физическая репликация PostgreSQL, лаг, синхронная и асинхронная, повышение реплики |
+| [1. Базовая](basics.ru.md) | отставание реплик по шагам, физическая репликация PostgreSQL, лаг, синхронная и асинхронная, повышение реплики |
 | [2. Продвинутая](advanced.ru.md) | потеря данных при отказе, логическая репликация и декодирование, слоты, аномалии чтения |
 | [3. Экспертная](expert.ru.md) | устройство передачи журнала, конфликты восстановления, каскадная репликация, сравнение СУБД, код-ревью, вопросы с собеседований |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |

@@ -7,9 +7,9 @@ doc: expert
 slug: 14-other-index-structures
 part: 3
 tags: [hash-index, gin, gist, brin, bitmap-index, inverted-index, full-text-search, r-tree, trigram, exclusion-constraint, bloom-filter]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Other index structures: expert
@@ -28,13 +28,13 @@ updated: 2026-12-15
 
 **SP-GiST.** Trees with non-overlapping space partitioning (quadtrees, k-d trees, prefix trees). ⚠️ From documentation, not run.
 
-**BRIN.** For each range of pages (`pages_per_range`, 32 in the experiment) a summary is stored: the minimum and maximum; the index over 500,000 rows is 24 kB. A query reads all pages of ranges whose summary intersects the condition (`Heap Blocks: lossy=32`). Effectiveness is determined by the correlation of values with the physical order (verified: on a shuffled table the index is not used).
+**BRIN.** For each range of pages (`pages_per_range`, 32 in the experiment) a summary is stored: the minimum and maximum; the index over 500,000 rows is 24 kB. A query reads all pages of ranges whose summary intersects the condition (`Heap Blocks: lossy=32`). Effectiveness is determined by the correlation of values with the physical order (on a shuffled table the index is not used).
 
 **The Bloom filter.** A bit array and several hash functions; "maybe present"/"definitely absent"; false positives are possible, false negatives are not. The `bloom` extension stores such a signature for each row: the size is 3152 kB, the plan has `Recheck Cond`.
 
 **Full-text search.** Dictionaries convert words to lexemes; the configuration (`english`) defines stop words and stemming. `to_tsvector` and `to_tsquery` must be called with the same configuration, otherwise the expression index is not used.
 
-> ⚠️ Verify: the internals of the hash index, GIN (posting list compression), GiST (the insertion and split algorithm), SP-GiST, and the effect of the GIN pending list on search are described from documentation and literature; the bitmap, grid and inverted index models and the index behavior in PostgreSQL 17.5 given in the text were verified by running.
+> ⚠️ Verify: the internals of the hash index, GIN (posting list compression), GiST (the insertion and split algorithm), SP-GiST, and the effect of the GIN pending list on search are described from documentation and literature; the index behavior in PostgreSQL 17.5 given in the text were verified by running.
 
 ## Reference
 
@@ -48,7 +48,7 @@ updated: 2026-12-15
 | brin | `=` `<` `>` on correlated | huge ordered tables | inexact |
 | bloom (extension) | `=` over any columns | many columns | false positives |
 
-| Indicator | Value (verified) |
+| Indicator | Value |
 |---|---|
 | hash and B-tree size on 200,000 keys | 6600 kB and 6168 kB |
 | bitmap AND | 8467 rows, as with a full scan |
@@ -61,27 +61,27 @@ updated: 2026-12-15
 
 ### Gotcha 1. A hash index does not help a range
 
-`k > 'key-9999'` went to a sequential scan (verified).
+`k > 'key-9999'` went to a sequential scan.
 
 ### Gotcha 2. A hash index is not smaller than a B-tree
 
-6600 kB against 6168 kB on 200,000 text keys (verified).
+6600 kB against 6168 kB on 200,000 text keys.
 
 ### Gotcha 3. GIN on `@>` rechecks
 
-`Recheck Cond` above `Bitmap Index Scan` in the plan (verified).
+`Recheck Cond` above `Bitmap Index Scan` in the plan.
 
 ### Gotcha 4. BRIN is useless on shuffled data
 
-For the shuffled copy a parallel sequential scan was chosen (verified).
+For the shuffled copy a parallel sequential scan was chosen.
 
 ### Gotcha 5. A GiST index can be larger than the table
 
-7224 kB against 5096 kB for 100,000 points (verified).
+7224 kB against 5096 kB for 100,000 points.
 
 ### Gotcha 6. `UNIQUE` does not forbid overlaps
 
-For intervals you need an `EXCLUDE USING gist` constraint (verified).
+For intervals you need an `EXCLUDE USING gist` constraint.
 
 ## Code review checklist
 
@@ -110,7 +110,7 @@ A mapping "term → list of documents"; a query over several terms is an interse
 
 </details>
 
-**3. (Trick) (Trick) Does PostgreSQL have bitmap indexes?**
+**3. (Trick) Does PostgreSQL have bitmap indexes?**
 
 <details><summary>Answer</summary>
 
@@ -150,11 +150,11 @@ The bounding rectangles of child nodes; a query enters only the intersecting one
 
 </details>
 
-**8. (Trick) (Trick) Why can a GiST index be larger than the table?**
+**8. (Trick) Why can a GiST index be larger than the table?**
 
 <details><summary>Answer</summary>
 
-It stores bounding regions for each row plus internal nodes: 7224 kB against 5096 kB (verified).
+It stores bounding regions for each row plus internal nodes: 7224 kB against 5096 kB.
 
 </details>
 
@@ -174,7 +174,7 @@ When values correlate with the physical order (logs by time): the index is ~450 
 
 </details>
 
-**11. (Trick) (Trick) What does `Heap Blocks: lossy=32` mean?**
+**11. (Trick) What does `Heap Blocks: lossy=32` mean?**
 
 <details><summary>Answer</summary>
 

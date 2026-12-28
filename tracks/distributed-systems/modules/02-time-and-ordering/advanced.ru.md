@@ -7,9 +7,9 @@ doc: advanced
 slug: 02-time-and-ordering
 part: 1
 tags: [logical-clocks, lamport-clock, vector-clock, hybrid-logical-clock, happens-before, clock-skew, last-write-wins, causality, ntp]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Время и порядок событий: продвинутая теория
@@ -22,58 +22,27 @@ updated: 2026-12-15
 
 Часы Лэмпорта и векторные часы не связаны со временем «на стене»: по ним нельзя спросить «что было час назад». Физические часы связаны, но ненадёжны. **Гибридные логические часы** (hybrid logical clock, HLC) хранят пару `(wall, counter)`: `wall` — максимум из физического времени и виденных меток, `counter` разбивает ничьи. Метка остаётся близкой к физическому времени и **никогда не идёт назад**.
 
-```python
-class HLC:
-    """Hybrid logical clock: (wall, counter). Stays close to physical time but never goes backwards."""
-    def __init__(self, physical):
-        self.physical, self.wall, self.counter = physical, 0, 0     # physical() returns milliseconds
-    def now(self):                                                   # a local or send event
-        pt = self.physical()
-        if pt > self.wall:
-            self.wall, self.counter = pt, 0
-        else:
-            self.counter += 1
-        return (self.wall, self.counter)
-    def receive(self, remote):
-        pt, (rw, rc) = self.physical(), remote
-        new_wall = max(self.wall, rw, pt)
-        if new_wall == self.wall == rw:
-            self.counter = max(self.counter, rc) + 1
-        elif new_wall == self.wall:
-            self.counter += 1
-        elif new_wall == rw:
-            self.counter = rc + 1
-        else:
-            self.counter = 0
-        self.wall = new_wall
-        return (self.wall, self.counter)
-```
+Правила обновления (`pt` — физические часы узла, `(rw, rc)` — метка из сообщения):
 
-```python
-# (HLC from above)
-clock = {"t": 1000}
-h = HLC(lambda: clock["t"])
-print("t=1000:", h.now(), h.now())                 # two events in the same millisecond: counter breaks the tie
-clock["t"] = 1005
-print("t=1005:", h.now())
-clock["t"] = 990                                   # the physical clock is stepped BACK (NTP correction)
-print("t= 990:", h.now(), " <- still increasing")
-other = HLC(lambda: 2000)                          # another node whose clock is far ahead
-msg = other.now()
-print("received from the fast node:", h.receive(msg))
-clock["t"] = 1010
-print("t=1010:", h.now(), " <- stays ahead of the message")
-```
+| Событие | Новый `wall` | Новый `counter` |
+|---|---|---|
+| локальное или отправка, `pt > wall` | `pt` | 0 |
+| локальное или отправка, иначе | прежний | прежний + 1 |
+| получение: `wall`, `rw`, `pt` — берётся максимум | этот максимум | если равен и прежнему `wall`, и `rw`: max(counter, rc) + 1; только прежнему: counter + 1; только `rw`: rc + 1; иначе 0 |
 
-```text
-t=1000: (1000, 0) (1000, 1)
-t=1005: (1005, 0)
-t= 990: (1005, 1)  <- still increasing
-received from the fast node: (2000, 1)
-t=1010: (2000, 2)  <- stays ahead of the message
-```
+Трасса одного узла:
 
-Две записи в одну миллисекунду различаются счётчиком: `(1000, 0)` и `(1000, 1)`. Когда физические часы шагнули **назад** (990), метка не уменьшилась: `(1005, 1)`. При получении сообщения от узла с часами, ушедшими вперёд (2000), HLC подтянулся к ним — `(2000, 1)` — и следующая локальная метка `(2000, 2)` осталась больше, хотя физическое время 1010 меньше. Так работают CockroachDB и другие системы (⚠️ по литературе).
+| Шаг | `pt` | Метка | Почему |
+|---|---|---|---|
+| событие | 1000 | (1000, 0) | физическое время ушло вперёд |
+| событие в ту же миллисекунду | 1000 | (1000, 1) | ничью разбивает счётчик |
+| событие | 1005 | (1005, 0) | новое время |
+| часы отведены назад (коррекция NTP) | 990 | (1005, 1) | метка не уменьшается |
+| получено (2000, 0) от спешащего узла | 990 | (2000, 1) | `wall` подтянулся к сообщению |
+| событие | 1010 | (2000, 2) | метка остаётся впереди сообщения |
+
+Две записи в одну миллисекунду различаются счётчиком. Когда физические часы шагнули **назад**, метка не уменьшилась. При получении сообщения от узла с часами, ушедшими вперёд, HLC подтянулся к ним, и следующая локальная метка осталась больше, хотя физическое время 1010 меньше. Гибридные часы использует, например, CockroachDB (⚠️ по литературе).
+
 
 ## Сравнение часов
 

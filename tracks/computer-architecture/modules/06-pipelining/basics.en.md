@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, pipeline, branch-prediction, out-of-order, speculation]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Pipelining and branch prediction: basics
@@ -37,10 +37,6 @@ flowchart LR
   IF["IF<br/>fetch"] --> ID["ID<br/>decode"] --> EX["EX<br/>execute"] --> MEM["MEM<br/>memory"] --> WB["WB<br/>write back"]
 ```
 
-## Preparation
-
-Python 3.12 or newer is needed; the example runs with `python app.py` and needs no libraries. The penalty and the number of stages are parameters of the model; real processors differ.
-
 ## Why it matters
 
 Waiting for an instruction to finish leaves most circuitry idle. A pipeline keeps all of it busy.
@@ -49,69 +45,39 @@ Waiting for an instruction to finish leaves most circuitry idle. A pipeline keep
 
 The classic scheme: fetch (IF), decode (ID), execute (EX), memory access (MEM), write back (WB).
 
-```python
-STAGES = ["IF", "ID", "EX", "MEM", "WB"]
+One pipeline step is a cycle. Three instructions pass through the five stages, shifted by one cycle each:
 
-def diagram(names):
-    for i, name in enumerate(names):
-        print(f"{name:<4}", "    " * i + "".join(f"{s:<4}" for s in STAGES).rstrip())
+| Instruction | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| `i1` | IF | ID | EX | MEM | WB | | |
+| `i2` | | IF | ID | EX | MEM | WB | |
+| `i3` | | | IF | ID | EX | MEM | WB |
 
-diagram(["i1", "i2", "i3"])
-print("cycles:", len(STAGES) + 3 - 1, "instead of", len(STAGES) * 3)
-```
-
-```text
-i1   IF  ID  EX  MEM WB
-i2       IF  ID  EX  MEM WB
-i3           IF  ID  EX  MEM WB
-cycles: 7 instead of 15
-```
+7 cycles in total instead of 15 when executed one at a time.
 
 ## Data hazards
 
 If an instruction needs a result that is not ready, the pipeline waits. Forwarding passes it straight from the ALU without waiting for the register write.
 
-```python
-def stalls(program, forwarding):
-    ready, cycle, total = {}, 0, 0                # register -> first cycle its value can be used
-    for op, dest, *sources in program:
-        start = max([cycle] + [ready.get(s, 0) for s in sources])
-        total += start - cycle
-        delay = (2 if op == "load" else 1) if forwarding else 3
-        ready[dest] = start + delay
-        cycle = start + 1
-    return total
+The program: `load r1`, then `add r2 = r1 + r1`, then `add r3 = r2 + r1`. Stalls in cycles:
 
-program = [("load", "r1"), ("add", "r2", "r1", "r1"), ("add", "r3", "r2", "r1")]
-print(stalls(program, forwarding=False), stalls(program, forwarding=True))
-```
-
-```text
-4 1
-```
+| Dependency | Without forwarding | With forwarding |
+|---|---|---|
+| `load r1` → `add r2` | 2 | 1 |
+| `add r2` → `add r3` | 2 | 0 |
+| total | 4 | 1 |
 
 ## Reordering instructions
 
 The compiler can place independent work between a load and its use.
 
-```python
-def stalls(program):
-    ready, cycle, total = {}, 0, 0
-    for op, dest, *sources in program:
-        start = max([cycle] + [ready.get(s, 0) for s in sources])
-        total += start - cycle
-        ready[dest] = start + (2 if op == "load" else 1)
-        cycle = start + 1
-    return total
-
-naive = [("load", "r1"), ("add", "r3", "r1", "r1"), ("load", "r2"), ("add", "r4", "r2", "r2")]
-scheduled = [naive[0], naive[2], naive[1], naive[3]]
-print(stalls(naive), stalls(scheduled))
-```
-
-```text
-2 0
-```
+| Position | Original order | After reordering |
+|---|---|---|
+| 1 | `load r1` | `load r1` |
+| 2 | `add r3 = r1 + r1` | `load r2` |
+| 3 | `load r2` | `add r3 = r1 + r1` |
+| 4 | `add r4 = r2 + r2` | `add r4 = r2 + r2` |
+| stall cycles (with forwarding) | 2 | 0 |
 
 ## Beginner mistakes
 
@@ -121,61 +87,18 @@ print(stalls(naive), stalls(scheduled))
 
 ## A scenario: the cost of a pipeline and of branch mispredictions
 
-The model counts cycles of a five-stage pipeline: filling takes 4 cycles, then one instruction completes per cycle. A conditional branch forces the processor to guess where the program goes; a wrong guess costs 3 cycles of pipeline flush. Two predictors are compared: “the branch is never taken” and a 2-bit saturating counter. Two outcome streams are tested: a loop (99 times “taken”, then exit, repeated 10 times) and a data-dependent branch with no pattern (1000 outcomes of a fixed pseudo-random sequence).
+The cycles of a five-stage pipeline are counted: filling takes 4 cycles, then one instruction completes per cycle. A conditional branch forces the processor to guess where the program goes; a wrong guess costs 3 cycles of pipeline flush. Two predictors are compared: “the branch is never taken” and a 2-bit saturating counter. Two outcome streams are tested: a loop (99 times “taken”, then exit, repeated 10 times) and a data-dependent branch with no pattern (1000 outcomes of a fixed pseudo-random sequence).
 
-`app.py`:
+Each iteration has 4 instructions, 4000 in total. In the table "noisy" is the branch with no pattern.
 
-```python
-STAGES = 5
+| Branch | Predictor | Mispredictions out of 1000 | Cycles | CPI |
+|---|---|---|---|---|
+| loop | always "not taken" | 990 | 6974 | 1.744 |
+| loop | 2-bit counter | 12 | 4040 | 1.010 |
+| noisy | always "not taken" | 494 | 5486 | 1.371 |
+| noisy | 2-bit counter | 503 | 5513 | 1.378 |
 
-def cycles(n, stall_cycles=0, flush_cycles=0):
-    """Ideal pipeline: fill takes STAGES-1 cycles, then one instruction per cycle."""
-    return STAGES - 1 + n + stall_cycles + flush_cycles
-
-class TwoBit:
-    """2-bit saturating counter: 0,1 predict not taken; 2,3 predict taken."""
-    def __init__(self):
-        self.state = 0
-    def predict(self):
-        return self.state >= 2
-    def update(self, taken):
-        self.state = min(3, self.state + 1) if taken else max(0, self.state - 1)
-
-def mispredicts(outcomes, predictor=None):
-    wrong = 0
-    for taken in outcomes:
-        guess = predictor.predict() if predictor else False
-        wrong += guess != taken
-        if predictor:
-            predictor.update(taken)
-    return wrong
-
-# Loop branch: taken 99 times, then falls out; the loop runs 10 times
-loop = ([True] * 99 + [False]) * 10
-# Data-dependent branch with no pattern (fixed pseudo-random sequence)
-x, noisy = 12345, []
-for _ in range(1000):
-    x = (x * 1103515245 + 12345) % 2**31
-    noisy.append(bool(x >> 16 & 1))
-
-PENALTY = 3  # cycles lost per misprediction
-for name, outcomes in (("loop", loop), ("noisy", noisy)):
-    for label, p in (("always not taken", None), ("2-bit counter", TwoBit())):
-        w = mispredicts(outcomes, p)
-        n = len(outcomes) * 4          # 4 instructions per iteration
-        c = cycles(n, flush_cycles=w * PENALTY)
-        print(f"{name:5} {label:16} wrong={w:4} cycles={c} CPI={c / n:.3f}")
-
-print("no pipeline, 1000 instructions:", 5 * 1000, "cycles; pipeline:", cycles(1000))
-```
-
-```text
-loop  always not taken wrong= 990 cycles=6974 CPI=1.744
-loop  2-bit counter    wrong=  12 cycles=4040 CPI=1.010
-noisy always not taken wrong= 494 cycles=5486 CPI=1.371
-noisy 2-bit counter    wrong= 503 cycles=5513 CPI=1.378
-no pipeline, 1000 instructions: 5000 cycles; pipeline: 1004
-```
+CPI is cycles per instruction. For comparison: 1000 instructions take 5000 cycles without a pipeline and 1004 with a pipeline that never stalls.
 
 ### Walkthrough
 
@@ -197,9 +120,9 @@ Comparison with analogues: The pipeline idea appears outside the processor too: 
 
 ## Try it yourself
 
-1. Set `PENALTY = 15`. How does the CPI of the loop with the “never” predictor change?
-2. Replace the loop with `[True] * 9 + [False]` repeated 100 times. How many mistakes will the 2-bit counter make?
-3. Raise the number of stages `STAGES` to 20 with the same instructions. What happens to the fill time and why does a deep pipeline like predictable branches?
+1. Let the penalty be 15 cycles. How does the CPI of the loop with the “never” predictor change?
+2. Let the loop branch be taken 9 times and not the tenth, with the loop run 100 times. How many mistakes will the 2-bit counter make?
+3. Raise the number of stages to 20 with the same instructions. What happens to the fill time and why does a deep pipeline like predictable branches?
 
 <details>
 <summary>Answers</summary>

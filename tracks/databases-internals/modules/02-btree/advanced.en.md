@@ -7,9 +7,9 @@ doc: advanced
 slug: 02-btree
 part: 1
 tags: [btree, b-plus-tree, index, page-split, leaf-density, deduplication, amcheck, fan-out, uuid-keys]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # B-trees: advanced
@@ -20,33 +20,22 @@ updated: 2026-12-15
 
 ## Insertion order defines the fill
 
-Splitting in half gives different leaf fill depending on key order. Compare on the model: 50,000 keys with `order = 100`, first ascending, then random:
+Splitting in half gives different leaf fill depending on the order of the keys. 50,000 keys in a tree with `order = 100`, inserted in ascending and in random order:
 
-```python
-# (class BPlusTree from above)
-import random
-def fill(keys, order=100):
-    t = BPlusTree(order)
-    for k in keys:
-        t.insert(k, None)
-    leaves = list(t.leaves())
-    used = sum(len(n.keys) for n in leaves) / (len(leaves) * order)
-    return t, len(leaves), used
-
-n = 50_000
-t1, l1, u1 = fill(range(n))
-keys = list(range(n)); random.seed(7); random.shuffle(keys)
-t2, l2, u2 = fill(keys)
-print(f"sequential inserts: {l1} leaves, {u1:.0%} full, height {t1.height()}")
-print(f"random inserts:     {l2} leaves, {u2:.0%} full, height {t2.height()}")
+```mermaid
+flowchart LR
+    A["ascending keys"] --> B["always the rightmost leaf splits"]
+    B --> C["the left half is never filled again: 50%"]
+    D["random keys"] --> E["different leaves split"]
+    E --> F["both halves get filled: about 70%"]
 ```
 
-```text
-sequential inserts: 999 leaves, 50% full, height 3
-random inserts:     704 leaves, 71% full, height 3
-```
+| Insertion order | Leaves | Fill | Height |
+|---|---|---|---|
+| ascending | 999 | 50% | 3 |
+| random | 704 | 71% | 3 |
 
-With ascending keys each new key lands in the rightmost leaf, and after a split the left half stays half empty forever: 50% fill. With random keys leaves fill unevenly, about 71% on average (theory gives ln 2 ≈ 69%). An ascending key is twice as "expensive" in size if split strictly in half.
+With ascending keys every new key lands in the rightmost leaf and after a split the left half stays half empty forever: 50% fill. With random keys the leaves fill unevenly, about 71% on average (theory gives ln 2 ≈ 69%). An ascending key turns out twice as "expensive" in size if the split is strictly in half.
 
 PostgreSQL knows this: when inserting into the **rightmost leaf** it splits unevenly and leaves the left page filled according to `fillfactor` (90 for indexes by default). Indexes with a sequential key and with a random key, created **before** the data was inserted:
 

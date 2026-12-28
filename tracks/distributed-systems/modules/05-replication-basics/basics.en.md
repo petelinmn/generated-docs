@@ -7,9 +7,9 @@ doc: basics
 slug: 05-replication-basics
 part: 1
 tags: [replication, primary-backup, chain-replication, quorum, split-brain, fencing-token, state-machine-replication, read-quorum, write-quorum]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Replication basics: basics
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Prerequisites:** [Distributed systems fundamentals](../01-fundamentals/basics.en.md), [Failure detection](../04-failure-detection/basics.en.md) · **Time:** ~2 h
 
-**Replication** is keeping copies of data on several nodes. Why: to survive a node failure (**availability**), to read from the nearest or a less loaded copy (**read speed and scale**). The price: the copies must be **kept in sync**, which is the hard part. The module covers three basic schemes — primary-backup, chain replication and quorums — and the danger of "split brain". Output is copied from Python 3.14 simulations. Real experiments with PostgreSQL replication are in [module 11 of "Database internals"](../../../databases-internals/modules/11-replication/basics.en.md).
+**Replication** is keeping copies of data on several nodes. Why: to survive a node failure (**availability**), to read from the nearest or a less loaded copy (**read speed and scale**). The price: the copies must be **kept in sync**, which is the hard part. The module covers three basic schemes — primary-backup, chain replication and quorums — and the danger of "split brain". The analysis uses models and traces. Real experiments with PostgreSQL replication are in [module 11 of "Database internals"](../../../databases-internals/modules/11-replication/basics.en.md).
 
 ## What this module is about
 
@@ -47,110 +47,45 @@ On real PostgreSQL 17.5 asynchronous replication lost 2 of 10 acknowledged write
 
 ## Quorums
 
-Instead of a leader one can write to **some** of the replicas and read from **some**. Let there be `N` replicas; a write is acknowledged when `W` replicas accepted it; a read asks `R` replicas and takes the **newest** version. If `W + R > N`, any write set and read set **intersect**, and the reader will see the last acknowledged write.
+Instead of a leader one can write to **part** of the replicas and read from **part**. Let there be `N` replicas; a write is acknowledged when `W` replicas accepted it; a read asks `R` replicas and takes the **newest** version. If `W + R > N`, any write set and read set **intersect**, and the reader sees the last acknowledged write.
 
-```python
-import random
-from itertools import combinations
-
-class Replica:
-    def __init__(self): self.version, self.value, self.up = 0, None, True
-
-class QuorumStore:
-    """N replicas. A write goes to W of the live replicas, a read asks R of the live replicas and takes the newest version."""
-    def __init__(self, n, w, r, seed=0):
-        self.replicas, self.n, self.w, self.r, self.rng, self.version = [Replica() for _ in range(n)], n, w, r, random.Random(seed), 0
-
-    def live(self): return [x for x in self.replicas if x.up]
-
-    def write(self, value):
-        targets = self.rng.sample(self.live(), self.w) if len(self.live()) >= self.w else None
-        if targets is None: return False                           # not enough live replicas: the write is refused
-        self.version += 1
-        for t in targets: t.version, t.value = self.version, value
-        return True
-
-    def read(self):
-        if len(self.live()) < self.r: return None
-        asked = self.rng.sample(self.live(), self.r)
-        return max(asked, key=lambda x: x.version)                 # newest version among the answers
-
-def stale_read_rate(n, w, r, trials=20_000, seed=1):
-    s, stale = QuorumStore(n, w, r, seed), 0
-    for i in range(trials):
-        s.write(i)
-        got = s.read()
-        stale += got.value != i
-    return stale / trials
+```mermaid
+flowchart LR
+    subgraph "N = 3, W = 2, R = 2"
+      A[(replica 1: v2)]
+      B[(replica 2: v2)]
+      C[(replica 3: v1)]
+    end
+    W[write v2] --> A & B
+    R[read] --> B & C
+    R --> M["takes the maximum: v2"]
 ```
 
-```python
-# (QuorumStore, stale_read_rate from above)
-for n, w, r in ((3, 1, 1), (3, 2, 1), (3, 1, 2), (3, 2, 2), (5, 3, 3), (5, 2, 2)):
-    print(f"N={n} W={w} R={r}   W+R>N: {str(w + r > n):5}   share of stale reads: {stale_read_rate(n, w, r):.3f}")
-```
+If the replicas for writing and reading are chosen at random, a read is stale when all `R` asked replicas fall among the `N − W` not updated: the share of such reads is `C(N−W, R) / C(N, R)`.
 
-```text
-N=3 W=1 R=1   W+R>N: False   share of stale reads: 0.669
-N=3 W=2 R=1   W+R>N: False   share of stale reads: 0.335
-N=3 W=1 R=2   W+R>N: False   share of stale reads: 0.334
-N=3 W=2 R=2   W+R>N: True    share of stale reads: 0.000
-N=5 W=3 R=3   W+R>N: True    share of stale reads: 0.000
-N=5 W=2 R=2   W+R>N: False   share of stale reads: 0.292
-```
+| N | W | R | `W + R > N` | Share of stale reads right after a write |
+|---|---|---|---|---|
+| 3 | 1 | 1 | no | 67% |
+| 3 | 2 | 1 | no | 33% |
+| 3 | 1 | 2 | no | 33% |
+| 3 | 2 | 2 | yes | 0 |
+| 5 | 3 | 3 | yes | 0 |
+| 5 | 2 | 2 | no | 30% |
 
-The share of stale reads (we read right after each write):
+The condition `W + R > N` is not a probabilistic estimate but a guarantee of intersection: `N` replicas are not enough for two sets of sizes `W` and `R` to be disjoint. The price is visible in a cluster of five replicas:
 
-- `N=3, W=1, R=1`: 67% stale;
-- `W=2, R=1` and `W=1, R=2` (`W+R = N`): 33% each;
-- `W=2, R=2` (`W+R = 4 > 3`): **0**;
-- `N=5, W=3, R=3`: 0; `N=5, W=2, R=2` (`W+R = N−1`): 29%.
+| W | R | Intersection guaranteed | Writes survive failures of | Reads survive failures of |
+|---|---|---|---|---|
+| 1 | 5 | yes | 4 | 0 |
+| 2 | 4 | yes | 3 | 1 |
+| 3 | 3 | yes | 2 | 2 |
+| 4 | 2 | yes | 1 | 3 |
+| 5 | 1 | yes | 0 | 4 |
+| 2 | 2 | no | 3 | 3 |
+| 3 | 2 | no | 2 | 3 |
 
-The condition `W + R > N` is not a probabilistic estimate but a guarantee of intersection. Let us check by brute force over all subsets:
+The larger `W`, the fewer failures a **write** survives (`N − W`); the larger `R`, the fewer a **read** survives. The popular configuration is `W = R = ⌊N/2⌋ + 1` (a majority), which survives `⌊(N−1)/2⌋` failures for both writes and reads. With `N=5, W=R=3` any two replicas may be unavailable and a read still returns the last write; when three are unavailable a write is **rejected**: fewer than `W` are alive.
 
-```python
-# (combinations from above)
-def always_overlap(n, w, r):
-    return all(set(a) & set(b) for a in combinations(range(n), w) for b in combinations(range(n), r))
-print(" N  W  R | overlap guaranteed | writes survive failures of | reads survive failures of")
-for w, r in ((1, 5), (2, 4), (3, 3), (4, 2), (5, 1), (2, 2), (3, 2)):
-    print(f" 5  {w}  {r} | {str(always_overlap(5, w, r)):18} | {5 - w:>26} | {5 - r:>25}")
-```
-
-```text
- N  W  R | overlap guaranteed | writes survive failures of | reads survive failures of
- 5  1  5 | True               |                          4 |                         0
- 5  2  4 | True               |                          3 |                         1
- 5  3  3 | True               |                          2 |                         2
- 5  4  2 | True               |                          1 |                         3
- 5  5  1 | True               |                          0 |                         4
- 5  2  2 | False              |                          3 |                         3
- 5  3  2 | False              |                          2 |                         3
-```
-
-At `N=5` all pairs with `W + R = 6` guarantee an intersection; `W=2, R=2` and `W=3, R=2` do not. The price is visible too: the larger `W`, the fewer failures a **write** survives (`N − W`), the larger `R` — the fewer a **read** survives. A popular configuration is `W = R = ⌊N/2⌋ + 1` (a majority); it survives `⌊(N−1)/2⌋` failures for both writes and reads:
-
-```python
-# (QuorumStore from above)
-s = QuorumStore(5, 3, 3, seed=2)
-for i in range(1000):
-    s.write(i)
-    s.replicas[i % 5].up = False                                   # two replicas are down at any moment...
-    s.replicas[(i + 1) % 5].up = False
-    got = s.read()
-    assert got is not None and got.value == i, i
-    for x in s.replicas: x.up = True
-print("1000 writes and reads with 2 of 5 replicas down each time: always the latest value")
-s.replicas[0].up = s.replicas[1].up = s.replicas[2].up = False     # three down: only 2 live < W = 3
-print("write with 3 of 5 down accepted:", s.write("x"))
-```
-
-```text
-1000 writes and reads with 2 of 5 replicas down each time: always the latest value
-write with 3 of 5 down accepted: False
-```
-
-With `N=5, W=R=3` and two unavailable replicas each time (different ones) a read returned the last write 1000 times of 1000. When three replicas are unavailable, a write is **rejected** (`False`): fewer live replicas than `W`.
 
 ## Key points
 
@@ -174,75 +109,42 @@ flowchart LR
 
 ## A scenario: a leader failure under three acknowledgement modes
 
-`Cluster` contains the leader `P` and two followers; a write is added to the leader's log and delivery to followers is queued. The mode determines how many deliveries the client waits for before the answer "ok": `sync` — two, `semi` — one, `async` — none. Background replication is slower than writing: one delivery manages to happen per write. Then the leader "dies", the follower with the longest log becomes the new leader and it is counted which acknowledged writes disappeared. The script `pb.py` uses only the standard library (Python 3.13):
+There is a primary `P` and two backups `B1`, `B2`; a write is appended to the primary's log and its delivery to the backups is queued. The mode decides how many deliveries the client waits for before "ok": `sync` two, `semi` one, `async` none. Background replication is slower than the writes: one queued delivery happens per write. A client makes five writes, then the primary dies and the backup with the longest log becomes the new primary.
 
-```python
-class Node:
-    def __init__(self, name):
-        self.name, self.log = name, []
-
-class Cluster:
-    """A primary and two backups. mode: 'sync' (all backups), 'semi' (one backup), 'async' (none)."""
-    def __init__(self, mode):
-        self.mode = mode
-        self.primary, self.backups = Node("P"), [Node("B1"), Node("B2")]
-        self.pending = []                            # (backup, value) deliveries still in flight
-        self.acked = []                              # writes the client was told are done
-
-    def write(self, value, background=True):
-        self.primary.log.append(value)
-        mine = [(b, value) for b in self.backups]
-        self.pending += mine
-        need = {"sync": 2, "semi": 1, "async": 0}[self.mode]
-        for item in mine[:need]:                     # the client waits only for this many deliveries
-            self.pending.remove(item)
-            item[0].log.append(value)
-        self.acked.append(value)                     # now the client gets "ok"
-        if background:
-            self.background()
-
-    def background(self):
-        """Replication in the background is slower than the writes: one delivery per write."""
-        if self.pending:
-            b, v = self.pending.pop(0)
-            b.log.append(v)
-
-    def crash_primary(self):
-        """The primary dies; the backup with the longest log becomes the new primary."""
-        self.pending.clear()                         # in-flight messages from the dead primary are lost
-        return max(self.backups, key=lambda b: len(b.log))
-
-for mode in ("async", "semi", "sync"):
-    c = Cluster(mode)
-    for i in range(1, 6):
-        c.write(f"order-{i}")
-    new_primary = c.crash_primary()
-    lost = [w for w in c.acked if w not in new_primary.log]
-    print(f"{mode:5}: acknowledged {len(c.acked)}, new primary {new_primary.name} has {len(new_primary.log)}, lost {lost}")
-
-# reads from a lagging backup: read-your-writes
-c = Cluster("async")
-c.write("cart: book", background=False)
-stale = c.backups[0].log[-1:] or ["(nothing yet)"]
-print("read from backup right after the write:", stale)
-c.background()
-print("read from backup after replication:", c.backups[0].log[-1:])
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Primary P
+    participant B1 as Backup B1
+    C->>P: order-4
+    P-->>C: ok (async: without waiting for a copy)
+    C->>P: order-5
+    P-->>C: ok
+    Note over P: P crashed, deliveries of order-4 and order-5 are gone
+    Note over B1: the new primary: order-1…order-3
 ```
 
-```text
-async: acknowledged 5, new primary B1 has 3, lost ['order-4', 'order-5']
-semi : acknowledged 5, new primary B1 has 5, lost []
-sync : acknowledged 5, new primary B1 has 5, lost []
-read from backup right after the write: ['(nothing yet)']
-read from backup after replication: ['cart: book']
-```
+| Mode | Acknowledged to the client | Present on the new primary | Lost |
+|---|---|---|---|
+| async | 5 | 3 | order-4, order-5 |
+| semi | 5 | 5 | nothing |
+| sync | 5 | 5 | nothing |
+
+The same delivery queue explains reads from a backup: until a delivery happens the backup does not know about the write.
+
+| Moment | What a read from a backup returns |
+|---|---|
+| right after writing "cart: book" (async) | nothing |
+| after the background delivery | cart: book |
+
 
 ### Walkthrough
 
-- `async`: the client was told "accepted" five times but the new leader knows only three writes: `order-4` and `order-5` are lost although they were acknowledged. This is the price of speed: the answer was given before the write was copied even once. For an order log such a loss is unacceptable, for a news feed — acceptable.
-- `semi`: waiting for one follower is enough and there are no losses with a single failure: some follower has all the acknowledged writes and it will be chosen as the new leader (provided that the fullest log is chosen). `sync` loses nothing but a write waits for the slowest follower and the unavailability of one of them stops writing entirely. So in practice a semi-synchronous mode is often taken.
-- The last lines are a read from a follower. Right after the write the follower is still empty (`(nothing yet)`) and after replication it sees the write. A user who has just put an item into the cart and immediately reloaded the page may "lose" it if the read went to a lagging copy. This is a violation of "read-your-writes"; it is treated by reading from the leader for recent writes or by binding the client to a version mark.
-- Quorums (the section below) do without a leader: with `N` replicas a write goes to `W` and a read to `R` and with `W + R > N` any two sets intersect so a read sees the last write. The larger `W`, the fewer failures a write survives (`N − W`), the larger `R` — the fewer a read survives.
+- `async`: the client was told "accepted" five times, but the new primary knows only three writes: `order-4` and `order-5` are lost although they were acknowledged. This is the price of speed: the answer is given before the write has been copied even once. For an order log such a loss is unacceptable, for a news feed it is acceptable.
+- `semi`: waiting for one backup is enough for no loss under one failure: some backup has all acknowledged writes, and it will be chosen as the new primary (provided the fullest log is chosen). `sync` loses nothing, but a write waits for the slowest backup, and one unavailable backup stops writes altogether. So in practice the semi-synchronous mode is often taken.
+- Reading from a backup: right after a write the backup is still empty, after replication it sees the write. A user who has just put an item in the cart and reloaded the page may "lose" it if the read went to a lagging copy. This violates "read your writes"; it is cured by reading from the primary for recent writes or by tying the client to a version mark.
+- Quorums (the section above) do without a leader: with `N` replicas a write goes to `W`, a read asks `R`, and with `W + R > N` any two sets intersect, so a read sees the last write. The larger `W`, the fewer failures a write survives (`N − W`); the larger `R`, the fewer a read survives.
+
 
 ## When to use what
 
@@ -258,18 +160,19 @@ Comparison: in relational databases these modes are enabled by a setting (for ex
 
 ## Try it yourself
 
-1. Make three writes in `async` mode without background delivery (`background=False`) and call `crash_primary()`. What does the new leader get?
-2. Make eight writes in `async` mode with background delivery. How many writes are lost?
-3. How many deliveries does the client wait for in the modes `sync`, `semi`, `async`?
+1. Three writes in `async` mode without a single background delivery, then the primary crashes. What does the new primary get?
+2. Eight writes in `async` mode with background delivery. How many writes are lost?
+3. How many deliveries does the client wait for in `sync`, `semi` and `async` modes?
 
 <details>
 <summary>Answers</summary>
 
-1. An empty log `[]`: no write was copied. Speed without replication is a single copy.
-2. Four: the follower received four writes out of eight. The lag grows while background replication is slower than writing.
-3. Two, one and zero: exactly the number of awaited deliveries determines both reliability and write latency.
+1. An empty log: not a single write was copied. Speed without replication means one copy.
+2. Four: the backup received four of the eight writes. The lag grows while background replication is slower than the writes.
+3. Two, one and none: the number of awaited deliveries determines both the reliability and the latency of a write.
 
 </details>
+
 
 ## Summary
 
@@ -291,4 +194,3 @@ Comparison: in relational databases these modes are enabled by a setting (for ex
 - Schneider. Implementing Fault-Tolerant Services Using the State Machine Approach, ACM Computing Surveys 1990
 - DeCandia et al. Dynamo: Amazon's Highly Available Key-value Store, SOSP 2007
 - Martin Kleppmann. Designing Data-Intensive Applications, chapters 5 and 8 (O'Reilly)
-- Python: itertools.combinations

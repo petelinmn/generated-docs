@@ -7,9 +7,9 @@ doc: basics
 slug: 02-btree
 part: 1
 tags: [btree, b-plus-tree, index, page-split, leaf-density, deduplication, amcheck, fan-out, uuid-keys]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # B-trees: basics
@@ -20,169 +20,76 @@ updated: 2026-12-15
 
 **Prerequisites:** [storage and pages](../01-storage-and-pages/basics.en.md), [SQL: indexes](../../../sql/modules/10-indexes/basics.en.md) · **Time:** ~2 h
 
-A B-tree is the data structure under almost all indexes of relational databases. The module explains why the tree is wide and shallow, and how search, range traversal and insertion with page splits work. The structure is implemented in Python 3.14, and real index pages are shown on PostgreSQL 17.5 (`pageinspect`, `pgstattuple`, `amcheck`). Output is copied from a run.
+A B-tree is the data structure under almost all indexes of relational databases. The module explains why the tree is wide and shallow, and how search, range traversal and insertion with page splits work. The structure is explained with diagrams, and real index pages are shown on PostgreSQL 17.5 (`pageinspect`, `pgstattuple`, `amcheck`).
 
 ## Why a tree
 
-A sorted array searches in O(log n), but an insert in the middle shifts all the data. A binary tree inserts quickly, but for a million keys it has about 20 levels, and each level is a separate disk read. A disk reads in pages ([module 01](../01-storage-and-pages/basics.en.md)), so as many keys as possible must be packed into one page.
+A sorted array searches in O(log n), but inserting in the middle shifts all the data. A binary tree inserts quickly, but for a million keys it has about 20 levels, and every level is a separate disk read. The disk is read in pages ([module 01](../01-storage-and-pages/basics.en.md)), so one page should hold as many keys as possible.
 
-A **B-tree** makes a node equal to a page: it holds hundreds of keys and hundreds of links to children. The tree is wide and shallow: a billion keys sit in 4–5 levels.
+A **B-tree** makes a node the size of a page: it holds hundreds of keys and hundreds of links to child nodes. The tree comes out wide and low: a billion keys lie in 4–5 levels.
 
-```python
-import math
-# height of a B-tree with a given fan-out: levels = ceil(log_fanout(rows))
-for rows in (1_000, 1_000_000, 1_000_000_000):
-    for fan in (100, 400):
-        print(f"rows={rows:>13,}  fan-out={fan:>3}  levels={math.ceil(math.log(rows, fan))}")
-```
+The height is `ceil(log_fanout(rows))`, where fan-out is the number of children of a node:
 
-```text
-rows=        1,000  fan-out=100  levels=2
-rows=        1,000  fan-out=400  levels=2
-rows=    1,000,000  fan-out=100  levels=3
-rows=    1,000,000  fan-out=400  levels=3
-rows=1,000,000,000  fan-out=100  levels=5
-rows=1,000,000,000  fan-out=400  levels=4
-```
+| Rows | Levels at fan-out 100 | Levels at fan-out 400 |
+|---|---|---|
+| 1,000 | 2 | 2 |
+| 1,000,000 | 3 | 3 |
+| 1,000,000,000 | 5 | 4 |
 
-The height is `ceil(log_fanout(rows))`, where fan-out is the number of a node's children. A 1000-fold data growth adds one or two levels.
+A 1000-fold growth of data adds one or two levels.
+
 
 ## The B+-tree
 
-Databases use a variant — the **B+-tree**:
+Databases use a variant, the **B+-tree**:
 
-- **inner nodes** store only separator keys and links to children: they choose the direction of the search;
-- **leaves** store keys and values (in an index — addresses of table rows);
-- leaves are **linked into a list** (`next`): a range is read by moving along the leaves, without going back up to the root.
+- **inner nodes** hold only separator keys and links to children: they choose the direction of the search;
+- **leaves** hold keys and values (in an index, the addresses of table rows);
+- leaves are **linked in a list** (`next`): a range is read by moving along the leaves, without going back up to the root.
 
-An implementation in Python (`order` is the maximum number of keys in a node):
-
-```python
-class Node:
-    def __init__(self, leaf):
-        self.leaf = leaf
-        self.keys = []          # separator keys (inner) or real keys (leaf)
-        self.kids = []          # children (inner) or values (leaf)
-        self.next = None        # right sibling of a leaf: range scans follow it
-
-class BPlusTree:
-    def __init__(self, order=4):
-        self.order = order      # max keys per node
-        self.root = Node(leaf=True)
-        self.splits = 0
-
-    def _find_leaf(self, key):
-        node, path = self.root, []
-        while not node.leaf:
-            i = sum(1 for k in node.keys if key >= k)   # child to descend into
-            path.append((node, i))
-            node = node.kids[i]
-        return node, path
-
-    def search(self, key):
-        leaf, _ = self._find_leaf(key)
-        return leaf.kids[leaf.keys.index(key)] if key in leaf.keys else None
-
-    def range(self, lo, hi):
-        leaf, _ = self._find_leaf(lo)
-        while leaf:
-            for k, v in zip(leaf.keys, leaf.kids):
-                if k > hi:
-                    return
-                if k >= lo:
-                    yield k, v
-            leaf = leaf.next                            # walk along the leaf level
-
-    def insert(self, key, value):
-        leaf, path = self._find_leaf(key)
-        i = sum(1 for k in leaf.keys if k < key)
-        leaf.keys.insert(i, key)
-        leaf.kids.insert(i, value)
-        node = leaf
-        while len(node.keys) > self.order:              # overflow: split in half
-            self.splits += 1
-            mid = len(node.keys) // 2
-            right = Node(node.leaf)
-            if node.leaf:
-                right.keys, right.kids = node.keys[mid:], node.kids[mid:]
-                node.keys, node.kids = node.keys[:mid], node.kids[:mid]
-                right.next, node.next = node.next, right
-                sep = right.keys[0]                     # copied up: the key stays in the leaf
-            else:
-                sep = node.keys[mid]                    # moved up
-                right.keys, right.kids = node.keys[mid + 1:], node.kids[mid + 1:]
-                node.keys, node.kids = node.keys[:mid], node.kids[:mid + 1]
-            if not path:                                # the root split: the tree grows by one level
-                root = Node(leaf=False)
-                root.keys, root.kids = [sep], [node, right]
-                self.root = root
-                return
-            parent, pos = path.pop()
-            parent.keys.insert(pos, sep)
-            parent.kids.insert(pos + 1, right)
-            node = parent
-
-    def height(self):
-        h, node = 1, self.root
-        while not node.leaf:
-            node, h = node.kids[0], h + 1
-        return h
-
-    def leaves(self):
-        node = self.root
-        while not node.leaf:
-            node = node.kids[0]
-        while node:
-            yield node
-            node = node.next
-
-    def dump(self):
-        level = [self.root]
-        while level:
-            print("  ".join("[" + " ".join(map(str, n.keys)) + "]" for n in level))
-            level = [c for n in level if not n.leaf for c in n.kids]
+```mermaid
+flowchart TD
+    R["root: 5 · 10 · 17 · 25"] --> L1["1 3"]
+    R --> L2["5 6 7"]
+    R --> L3["10 12"]
+    R --> L4["17 20"]
+    R --> L5["25 30 40"]
+    L1 -.->|next| L2
+    L2 -.->|next| L3
+    L3 -.->|next| L4
+    L4 -.->|next| L5
 ```
+
+In this picture a node holds at most four keys (order `order = 4`). A key below 5 lies in the first leaf, from 5 to 9 in the second and so on: a separator equals the smallest key of the right subtree.
+
 
 ## Search and range
 
-Search descends from the root to a leaf, choosing a child by separators: in each node it compares the key with one node, not with the whole data set. A range finds the first leaf and walks the `next` chain:
+A search goes down from the root to a leaf, choosing the child by the separators: at every node the key is compared with one node, not with the whole data set. A range finds the first leaf and follows the `next` chain.
 
-```python
-# (class BPlusTree from above)
-t = BPlusTree(order=4)
-for k in range(1, 41):
-    t.insert(k, k * 10)
-print("search 17:", t.search(17), " search 99:", t.search(99))
-print("range 14..22:", [k for k, _ in t.range(14, 22)])
-```
+| Query to the tree of the picture above | Path | Result |
+|---|---|---|
+| find 12 | root → leaf `10 12` (10 ≤ 12 < 17) | found |
+| find 99 | root → leaf `25 30 40` | no such key |
+| range 6–20 | root → leaf `5 6 7`, then along `next`: `10 12`, `17 20` | 6, 7, 10, 12, 17, 20 |
 
-```text
-search 17: 170  search 99: None
-range 14..22: [14, 15, 16, 17, 18, 19, 20, 21, 22]
-```
 
 ## Insertion and splitting
 
-A new key is inserted into the right leaf. If the leaf overflows, it is **split in half** and the middle key goes up to the parent. If the parent overflows too, the split goes up; when the root splits, the tree **grows by one level**. The tree always grows from the root, so all leaves stay at the same depth.
+A new key is inserted into the proper leaf. If the leaf overflows, it **splits in half** and the middle key goes up to the parent. If the parent overflows too, the splitting goes up; when the root splits, the tree **grows by one level**. The tree always grows from the root, so all leaves stay at the same depth.
 
-Insert twelve keys into a tree with `order = 4`:
+Let us insert twelve keys into a tree with `order = 4`: 10, 20, 5, 6, 12, 30, 7, 17, 3, 25, 40, 1.
 
-```python
-# (class BPlusTree from above)
-t = BPlusTree(order=4)
-for k in [10, 20, 5, 6, 12, 30, 7, 17, 3, 25, 40, 1]:
-    t.insert(k, f"row{k}")
-t.dump()
-print("height:", t.height(), "splits:", t.splits)
-```
+| Insertion | What overflowed | Root separators | Leaves after the split |
+|---|---|---|---|
+| 10, 20, 5, 6 | — | no root | `5 6 10 20` |
+| 12 | the only leaf | `10` | `5 6` · `10 12 20` |
+| 17 (after 30 and 7) | the right leaf | `10 17` | `5 6 7` · `10 12` · `17 20 30` |
+| 40 (after 3 and 25) | the right leaf | `10 17 25` | `3 5 6 7` · `10 12` · `17 20` · `25 30 40` |
+| 1 | the left leaf | `5 10 17 25` | `1 3` · `5 6 7` · `10 12` · `17 20` · `25 30 40` |
 
-```text
-[5 10 17 25]
-[1 3]  [5 6 7]  [10 12]  [17 20]  [25 30 40]
-height: 2 splits: 4
-```
+Four splits turned one leaf into five leaves and the root became an inner node; the height is 2. From left to right the keys are still sorted, so a walk over the leaves gives a sorted result.
 
-The first line is the root with separators `5 10 17 25`, the second is the leaves. Four splits turned one leaf into five leaves, and the root became an inner node. Left to right the keys are still sorted, so a walk over the leaves gives a sorted result.
 
 ## An index in PostgreSQL
 

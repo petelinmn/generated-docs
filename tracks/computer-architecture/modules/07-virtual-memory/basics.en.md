@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, virtual-memory, page-table, tlb, interrupts, dma]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Virtual memory and I/O: basics
@@ -51,27 +51,12 @@ Without virtual memory programs would interfere and have to know where they are 
 
 The page number is replaced with a physical frame number, the offset stays.
 
-```python
-PAGE = 4096
-page_table = {0: 7, 1: 3, 5: 9}                     # virtual page -> physical frame
+Pages are 4096 bytes, the page table maps virtual pages 0, 1 and 5 to frames 7, 3 and 9:
 
-def translate(address):
-    page, offset = divmod(address, PAGE)
-    if page not in page_table:
-        raise LookupError(f"page fault on page {page}")
-    return page_table[page] * PAGE + offset
-
-print(hex(translate(0x1234)))
-try:
-    translate(0x2000)
-except LookupError as e:
-    print(e)
-```
-
-```text
-0x3234
-page fault on page 2
-```
+| Virtual address | Page | Offset | Frame | Result |
+|---|---|---|---|---|
+| `0x1234` | 1 | `0x234` | 3 | physical address `0x3234` |
+| `0x2000` | 2 | `0x000` | no entry | page fault |
 
 ## Page fault
 

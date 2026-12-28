@@ -8,9 +8,9 @@ slug: 03-lsm
 part: 1
 levels: [1, 2, 3, 4]
 tags: [lsm-tree, memtable, sstable, compaction, bloom-filter, tombstone, write-amplification, read-amplification, rocksdb]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # LSM-деревья
@@ -33,15 +33,13 @@ LSM-дерево накапливает записи в memtable и сбрасы
 
 ## Минимальный пример
 
-```python
-mem = {"b": 2, "a": 1}                  # memtable
-sstable = sorted(mem.items())            # flush: an immutable sorted run
-print(sstable)
-```
+Flush превращает содержимое memtable в отсортированный неизменяемый файл:
 
 ```text
-[('a', 1), ('b', 2)]
+memtable:  b=2, a=1            (порядок записи)
+SSTable:   a=1, b=2            (отсортировано по ключу)
 ```
+
 
 ## Когда применять, а когда нет
 

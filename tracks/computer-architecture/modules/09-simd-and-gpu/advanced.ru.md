@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, simd, vectorization, gpu, data-parallelism]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # SIMD и GPU: продвинутая теория
@@ -22,84 +22,47 @@ updated: 2026-12-08
 
 Все дорожки выполняют оба действия, а маска выбирает результат.
 
-```python
-values = [3, -1, 4, -5]
-mask = [v < 0 for v in values]                        # all lanes evaluate the condition
-negated = [-v for v in values]                        # all lanes compute the branch
-result = [n if m else v for v, n, m in zip(values, negated, mask)]    # blend
-print(mask, result)
-```
+Замена знака у отрицательных чисел:
 
-```text
-[False, True, False, True] [3, 1, 4, 5]
-```
+| Шаг | Дорожка 0 | Дорожка 1 | Дорожка 2 | Дорожка 3 |
+|---|---|---|---|---|
+| значения | 3 | −1 | 4 | −5 |
+| маска «меньше нуля» | нет | да | нет | да |
+| значения с обратным знаком | −3 | 1 | −4 | 5 |
+| выбор по маске | 3 | 1 | 4 | 5 |
 
 ## Модель GPU
 
 Программа-ядро (kernel) запускается для каждого элемента; потоки объединены в группы, которым нужна общая инструкция.
 
-```python
-def launch(kernel, size, group):
-    for start in range(0, size, group):              # groups are independent
-        for local in range(group):
-            if start + local < size:
-                kernel(start + local)                 # every thread runs the same code
-
-data = [1, 2, 3, 4, 5]
-out = [0] * len(data)
-
-def square(i):
-    out[i] = data[i] ** 2
-
-launch(square, len(data), group=4)
-print(out)
+```mermaid
+flowchart TD
+    k["ядро: out[i] = data[i] * data[i]"] --> g1["группа 1: потоки i = 0, 1, 2, 3"]
+    k --> g2["группа 2: поток i = 4, остальные места пусты"]
 ```
 
-```text
-[1, 4, 9, 16, 25]
-```
+Из `data` = 1, 2, 3, 4, 5 получается 1, 4, 9, 16, 25. Группы независимы друг от друга.
 
 ## Расхождение потоков
 
 Если внутри группы потоки идут по разным ветвям, ветви выполняются по очереди.
 
-```python
-def utilization(flags):
-    useful = work = 0
-    for taken in (True, False):                       # both paths run one after another
-        active = [f == taken for f in flags]
-        if any(active):
-            useful += sum(active)
-            work += len(flags)
-    return useful / work
-
-print(utilization([True] * 32), utilization([True, False] * 16))
-```
-
-```text
-1.0 0.5
-```
+| Группа из 32 потоков | Проходов | Доля полезной работы |
+|---|---|---|
+| все по одной ветви | 1 | 100% |
+| потоки чередуются между двумя ветвями | 2 | 50% |
 
 ## Когда выносить на GPU
 
-Числа в модели условны, но вывод общий: на малых объёмах запуск и перенос дороже вычислений.
+Вывод общий: на малых объёмах запуск и перенос дороже вычислений.
 
-```python
-def seconds(n, cpu_ns=1.0, gpu_ns=0.01, transfer_ns_per_item=0.5, launch_us=10):
-    cpu = n * cpu_ns * 1e-9
-    gpu = launch_us * 1e-6 + n * (gpu_ns + transfer_ns_per_item) * 1e-9
-    return cpu, gpu
+Условные цены: 1 нс на элемент на CPU, 0,01 нс на GPU, 0,5 нс на перенос элемента и 10 мкс на запуск.
 
-for n in (1_000, 100_000, 10_000_000):
-    cpu, gpu = seconds(n)
-    print(n, "gpu" if gpu < cpu else "cpu")
-```
-
-```text
-1000 cpu
-100000 gpu
-10000000 gpu
-```
+| Элементов | CPU | GPU | Выгоднее |
+|---|---|---|---|
+| 1000 | 1 мкс | около 10,5 мкс | CPU |
+| 100 000 | 100 мкс | около 61 мкс | GPU |
+| 10 000 000 | 10 мс | около 5,1 мс | GPU |
 
 ## Лучшие практики
 

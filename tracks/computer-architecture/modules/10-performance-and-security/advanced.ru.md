@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, profiling, benchmarking, spectre, side-channel]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Измерение производительности и аппаратные уязвимости: продвинутая теория
@@ -35,38 +35,22 @@ print(mean(latencies), median(latencies), quantiles(latencies, n=100)[98])
 
 ## Где ускорять
 
-```python
-profile = {"parse": 0.15, "query": 0.70, "render": 0.15}
+Время программы: разбор 15%, запрос 70%, отрисовка 15%. Общее ускорение по закону Амдала — 1 / (1 − p + p / k), где p — доля части, k — во сколько раз она ускорена:
 
-def overall(part, factor):
-    return round(1 / (1 - profile[part] + profile[part] / factor), 2)
-
-print(overall("parse", 10), overall("query", 2))
-```
-
-```text
-1.16 1.54
-```
+| Что ускоряют | Расчёт | Программа быстрее |
+|---|---|---|
+| разбор в 10 раз | 1 / (0,85 + 0,015) | в 1,16 раза |
+| запрос в 2 раза | 1 / (0,30 + 0,35) | в 1,54 раза |
 
 ## Аппаратные счётчики
 
 На Linux `perf stat` показывает такты, инструкции, промахи кеша и переходов. Пример расчёта показателей:
 
-```python
-cycles, instructions = 8_000_000, 4_000_000
-branches, branch_misses = 800_000, 80_000
-references, cache_misses = 1_000_000, 200_000
-
-print("IPC", instructions / cycles)
-print("branch miss %", 100 * branch_misses / branches)
-print("cache miss %", 100 * cache_misses / references)
-```
-
-```text
-IPC 0.5
-branch miss % 10.0
-cache miss % 20.0
-```
+| Счётчики | Показатель | Значение |
+|---|---|---|
+| 4 000 000 инструкций за 8 000 000 тактов | IPC, инструкций на такт | 0,5 |
+| 80 000 ошибок на 800 000 переходов | доля неверно предсказанных переходов | 10% |
+| 200 000 промахов на 1 000 000 обращений к кешу | доля промахов | 20% |
 
 ## Постоянное время
 

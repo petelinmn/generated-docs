@@ -9,7 +9,7 @@ part: 2
 tags: [computer-science, computer-architecture, cache, memory-hierarchy, locality, false-sharing]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Memory hierarchy and caches: basics
@@ -38,10 +38,6 @@ flowchart LR
   R["registers<br/>fractions of ns"] --> L1["L1<br/>~1 ns"] --> L2["L2<br/>a few ns"] --> L3["L3<br/>tens of ns"] --> M["main memory<br/>~100 ns"] --> S["SSD<br/>tens–hundreds of µs"]
 ```
 
-## Preparation
-
-Python 3.12 or newer is needed; the example runs with `python app.py` and needs no libraries. The numbers in the scenario belong to the model, not to a particular processor.
-
 ## Why it matters
 
 A processor can execute hundreds of instructions in the time of one main memory access.
@@ -61,85 +57,36 @@ These are rough guides, not figures for a specific machine.
 
 Reading 4 bytes at a time sequentially, a miss happens once per line: the other 15 reads hit.
 
-```python
-from collections import OrderedDict
+A 1024-byte cache with 64-byte lines, sequential 4-byte reads:
 
-class Cache:
-    def __init__(self, size=1024, line=64, ways=2):
-        self.line, self.ways = line, ways
-        self.sets = [OrderedDict() for _ in range(size // line // ways)]
-        self.hits = self.misses = 0
-
-    def access(self, address):
-        tag = address // self.line                    # which memory line
-        s = self.sets[tag % len(self.sets)]           # which set it may live in
-        if tag in s:
-            self.hits += 1
-            s.move_to_end(tag)
-        else:
-            self.misses += 1
-            if len(s) == self.ways:
-                s.popitem(last=False)                  # evict least recently used
-            s[tag] = True
-
-    def hit_rate(self):
-        return round(self.hits / (self.hits + self.misses), 3)
-
-c = Cache()
-for i in range(1024):
-    c.access(i * 4)             # sequential 4-byte reads
-print(c.hit_rate(), c.misses)
-```
-
-```text
-0.938 64
-```
+| Accesses | Addresses | Line | Result |
+|---|---|---|---|
+| 1 | 0 | 0 | miss: the whole 64-byte line is loaded |
+| 2–16 | 4–60 | 0 | 15 hits |
+| 17 | 64 | 1 | miss |
+| 18–32 | 68–124 | 1 | 15 hits |
+| 1024 in total | 0–4092 | 64 lines | 64 misses, hit rate 93.8% |
 
 ## Traversal order
 
 The matrix is stored row by row. Column traversal jumps a whole row each time and wastes the neighbours.
 
-```python
-from collections import OrderedDict
+A 128 × 128 matrix of 4-byte numbers, a 4096-byte cache (64 lines of 64 bytes), 16,384 accesses in total:
 
-def misses(addresses, size=4096, line=64):
-    cache, count = OrderedDict(), 0                 # fully associative LRU
-    for a in addresses:
-        tag = a // line
-        if tag in cache:
-            cache.move_to_end(tag)
-        else:
-            count += 1
-            cache[tag] = True
-            if len(cache) > size // line:
-                cache.popitem(last=False)
-    return count
-
-N = 128                                              # N x N matrix of 4-byte ints, stored row by row
-rows = [(r * N + c) * 4 for r in range(N) for c in range(N)]
-cols = [(r * N + c) * 4 for c in range(N) for r in range(N)]
-print(misses(rows), misses(cols))
-```
-
-```text
-1024 16384
-```
+| Traversal | Stride between neighbouring accesses | Misses | Why |
+|---|---|---|---|
+| by rows | 4 bytes | 1024 | one miss per 16 elements |
+| by columns | 512 bytes, a whole row | 16,384 | every access hits a new line; it is evicted before it is needed again: a column spans 128 lines, the cache holds 64 |
 
 ## Average access time
 
-```python
-def amat(hit_ns, miss_rate, miss_penalty_ns):
-    return hit_ns + miss_rate * miss_penalty_ns
+Average memory access time (AMAT) = hit time + miss rate × miss penalty. With a 1 ns hit and a 100 ns penalty:
 
-for rate in (0.01, 0.05, 0.20):
-    print(rate, round(amat(1, rate, 100), 1))
-```
-
-```text
-0.01 2.0
-0.05 6.0
-0.2 21.0
-```
+| Miss rate | Calculation | AMAT |
+|---|---|---|
+| 1% | 1 + 0.01 × 100 | 2 ns |
+| 5% | 1 + 0.05 × 100 | 6 ns |
+| 20% | 1 + 0.20 × 100 | 21 ns |
 
 ## Beginner mistakes
 
@@ -149,66 +96,16 @@ for rate in (0.01, 0.05, 0.20):
 
 ## A scenario: an associative cache and a matrix traversal
 
-A 4 KiB cache model: 64-byte line, 4 ways per set, least-recently-used eviction (LRU). A 128 × 128 matrix of 4-byte numbers is traversed by rows and by columns; separately a conflict of eight addresses that fall into one set is tested; at the end the average access time is computed with a hit time of 1 ns and a miss penalty of 100 ns.
+A 4 KiB cache: 64-byte line, 4 ways per set, least-recently-used eviction (LRU). A 128 × 128 matrix of 4-byte numbers is traversed by rows and by columns; separately a conflict of eight addresses that fall into one set is tested; at the end the average access time is computed with a hit time of 1 ns and a miss penalty of 100 ns.
 
-`app.py`:
+| Workload | Hits | Misses | AMAT with a 1 ns hit and a 100 ns penalty |
+|---|---|---|---|
+| traversal by rows | 15,360 | 1024 | 7.2 ns |
+| traversal by columns | 0 | 16,384 | 101 ns |
+| 8 addresses of one set in a cycle, 100 times, 4-way cache | 0 | 800 | — |
+| the same, 8-way cache of 8192 bytes | 792 | 8 | — |
 
-```python
-from collections import OrderedDict
-
-class Cache:
-    """Set-associative cache with LRU eviction."""
-    def __init__(self, size=4096, line=64, ways=4):
-        self.line, self.ways = line, ways
-        self.sets = [OrderedDict() for _ in range(size // line // ways)]
-        self.hits = self.misses = 0
-
-    def access(self, address):
-        tag = address // self.line
-        s = self.sets[tag % len(self.sets)]
-        if tag in s:
-            self.hits += 1
-            s.move_to_end(tag)
-        else:
-            self.misses += 1
-            if len(s) == self.ways:
-                s.popitem(last=False)
-            s[tag] = True
-
-def run(addresses, **cfg):
-    c = Cache(**cfg)
-    for a in addresses:
-        c.access(a)
-    return c.hits, c.misses
-
-N = 128  # N x N matrix of 4-byte ints, row-major
-rows = [(r * N + c) * 4 for r in range(N) for c in range(N)]
-cols = [(r * N + c) * 4 for c in range(N) for r in range(N)]
-print("rows   ", run(rows))
-print("columns", run(cols))
-
-# 8 addresses that map to the same set (stride = number of sets * line)
-sets = 4096 // 64 // 4
-same_set = [i * sets * 64 for i in range(8)] * 100
-print("4-way, 8 conflicting lines:", run(same_set))
-print("8-way, 8 conflicting lines:", run(same_set, size=8192, ways=8))
-
-def amat(hit_ns, miss_rate, penalty_ns):
-    return hit_ns + miss_rate * penalty_ns
-
-for name, seq in (("rows", rows), ("columns", cols)):
-    h, m = run(seq)
-    print(name, "AMAT, ns:", round(amat(1, m / (h + m), 100), 1))
-```
-
-```text
-rows    (15360, 1024)
-columns (0, 16384)
-4-way, 8 conflicting lines: (0, 800)
-8-way, 8 conflicting lines: (792, 8)
-rows AMAT, ns: 7.2
-columns AMAT, ns: 101.0
-```
+The conflicting addresses are 16 × 64 = 1024 bytes apart, so they all fall into one set.
 
 ### Walkthrough
 
@@ -231,7 +128,7 @@ Comparison with analogues: The cache effect is visible in any language: an array
 
 ## Try it yourself
 
-1. Change the cache size in the scenario to `size=16384`. What changes in the column traversal of the matrix?
+1. Grow the cache of the scenario to 16 KiB. What changes in the column traversal of the matrix?
 2. Reduce `N` to 16. Do both traversals now work the same?
 3. Set the miss penalty to 200 ns instead of 100. How does the AMAT of the row traversal change?
 

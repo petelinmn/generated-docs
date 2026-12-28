@@ -8,9 +8,9 @@ slug: 08-consensus-and-raft
 part: 2
 levels: [1, 2, 3, 4]
 tags: [consensus, raft, leader-election, log-replication, flp-impossibility, quorum, term, replicated-state-machine, split-vote]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Consensus and Raft
@@ -19,7 +19,7 @@ updated: 2026-12-15
 
 ## In a nutshell
 
-Consensus is several nodes agreeing on one value despite failures. FLP: in an asynchronous network termination is not guaranteed, so Raft is always safe and gets liveness from random timeouts. Raft: a term, one vote per term, a leader by majority, an entry committed on a majority; the Python implementation shows leader election, replication, and the loss of an uncommitted entry on a partition.
+Consensus is several nodes agreeing on one value despite failures. FLP: in an asynchronous network termination is not guaranteed, so Raft is always safe and gets liveness from random timeouts. Raft: a term, one vote per term, a leader by majority, an entry committed on a majority; traces on five nodes show leader election, replication, and the loss of an uncommitted entry on a partition.
 
 ## Key ideas
 
@@ -33,16 +33,19 @@ Consensus is several nodes agreeing on one value despite failures. FLP: in an as
 
 ## Minimal example
 
-```python
-c = Cluster(5, seed=1)
-c.run(60)
-l = c.leader()
-print(l.id, l.term)
+Leader election in a cluster of five nodes:
+
+```mermaid
+sequenceDiagram
+    participant N2 as Node 2
+    participant O as The other four
+    Note over N2: the timeout expired first: term 1
+    N2->>O: RequestVote
+    O-->>N2: votes
+    Note over N2: a majority: the leader
+    N2->>O: AppendEntries (heartbeats)
 ```
 
-```text
-2 1
-```
 
 ## When to use and when not to
 

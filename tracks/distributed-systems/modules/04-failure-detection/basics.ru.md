@@ -7,9 +7,9 @@ doc: basics
 slug: 04-failure-detection
 part: 1
 tags: [failure-detector, heartbeat, phi-accrual, gossip, swim, membership, completeness, accuracy, suspicion]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Обнаружение сбоев: базовая теория
@@ -20,7 +20,7 @@ updated: 2026-12-24
 
 **Пререквизиты:** [Основы распределённых систем](../01-fundamentals/basics.ru.md), [Коммуникация](../03-communication/basics.ru.md) · **Время:** ~2 ч
 
-Чтобы заменить упавший узел, переизбрать лидера или перераспределить данные, система должна **заметить** отказ. Но [в сети без гарантий](../01-fundamentals/basics.ru.md) упавший узел неотличим от медленного. **Детектор сбоев** (failure detector) — компонент, который даёт **подозрения**: «возможно, узел N недоступен». Модуль показывает, как они работают и ошибаются, на симуляциях Python 3.14 (генератор случайных чисел с фиксированным зерном, поэтому числа воспроизводимы). Вывод скопирован из запусков.
+Чтобы заменить упавший узел, переизбрать лидера или перераспределить данные, система должна **заметить** отказ. Но [в сети без гарантий](../01-fundamentals/basics.ru.md) упавший узел неотличим от медленного. **Детектор сбоев** (failure detector) — компонент, который даёт **подозрения**: «возможно, узел N недоступен». Модуль показывает, как они работают и ошибаются.
 
 ## О чём этот модуль
 
@@ -50,63 +50,29 @@ updated: 2026-12-24
 
 **Накопительный детектор** (φ accrual) не выдаёт «жив/мёртв», а вычисляет число φ — насколько **маловероятно**, что молчание ещё нормально, судя по истории интервалов между сердцебиениями: `φ = −log₁₀ P(интервал ещё нормален)`. Приложение само выбирает порог (φ = 8 означает вероятность ошибки 10⁻⁸ в модели). В модели с нормальным распределением порог по φ — это адаптивный таймаут `μ + σ·z`: он растёт в шумной сети и сжимается в спокойной.
 
-```python
-import random
-from statistics import NormalDist, mean, stdev
-
-def heartbeat_gaps(n, jitter_ms, seed):
-    """Intervals between heartbeat arrivals: 100 ms period, normal jitter, 1% of beats delayed by an extra 150 ms."""
-    rng = random.Random(seed)
-    return [max(1.0, 100 + rng.gauss(0, jitter_ms) + (150 if rng.random() < 0.01 else 0)) for _ in range(n)]
-
-def fixed_threshold(_history, timeout_ms):
-    return timeout_ms
-
-def phi_threshold(history, phi):
-    """Phi accrual: suspect when P(a gap this long is still normal) < 10**-phi. For a normal model that is a quantile."""
-    mu, sigma = mean(history), max(stdev(history), 1.0)
-    return NormalDist(mu, sigma).inv_cdf(1 - 10 ** -phi)
-
-def evaluate(gaps, threshold_fn, param, window=100):
-    """False alarms while the node is alive; and how long after the last heartbeat a real crash would be noticed."""
-    false_alarms, history = 0, list(gaps[:window])
-    for gap in gaps[window:]:
-        if gap > threshold_fn(history, param):
-            false_alarms += 1                                          # the node was alive, the detector gave up on it
-        history = (history + [gap])[-window:]
-    return false_alarms, threshold_fn(history, param)                  # the second number: time to detect a crash now
+```mermaid
+flowchart LR
+    H[история интервалов<br/>между сердцебиениями] --> S[среднее μ и разброс σ]
+    S --> T["порог ожидания μ + σ·z(φ)"]
+    T --> D{молчание дольше порога?}
+    D -->|да| X[подозрение]
+    D -->|нет| H
 ```
 
-```python
-# (heartbeat_gaps, fixed_threshold, phi_threshold, evaluate from above)
-for name, jitter in (("calm network   (jitter 5 ms) ", 5), ("noisy network  (jitter 40 ms)", 40)):
-    gaps = heartbeat_gaps(20_000, jitter, seed=11)
-    print(name)
-    for label, fn, param in (("fixed 250 ms ", fixed_threshold, 250), ("fixed 500 ms ", fixed_threshold, 500),
-                             ("phi = 4      ", phi_threshold, 4), ("phi = 8      ", phi_threshold, 8)):
-        fa, detect = evaluate(gaps, fn, param)
-        print(f"   {label}: false alarms {fa:>4} of {len(gaps)}   crash noticed after about {detect:6.0f} ms")
-```
+Модель: сердцебиение каждые 100 мс, нормальное дрожание, а 1% сердцебиений задержан ещё на 150 мс. Всего 20 000 сердцебиений живого узла, так что любое подозрение — ложная тревога.
 
-```text
-calm network   (jitter 5 ms)
-   fixed 250 ms : false alarms  102 of 20000   crash noticed after about    250 ms
-   fixed 500 ms : false alarms    0 of 20000   crash noticed after about    500 ms
-   phi = 4      : false alarms  211 of 20000   crash noticed after about    160 ms
-   phi = 8      : false alarms  193 of 20000   crash noticed after about    190 ms
-noisy network  (jitter 40 ms)
-   fixed 250 ms : false alarms  103 of 20000   crash noticed after about    250 ms
-   fixed 500 ms : false alarms    0 of 20000   crash noticed after about    500 ms
-   phi = 4      : false alarms   91 of 20000   crash noticed after about    272 ms
-   phi = 8      : false alarms    5 of 20000   crash noticed after about    357 ms
-```
+| Детектор | Спокойная сеть (дрожание 5 мс): ложные тревоги / отказ замечен через | Шумная сеть (дрожание 40 мс): ложные тревоги / отказ замечен через |
+|---|---|---|
+| фиксированные 250 мс | 102 / 250 мс | 103 / 250 мс |
+| фиксированные 500 мс | 0 / 500 мс | 0 / 500 мс |
+| φ = 4 | 211 / около 160 мс | 91 / около 270 мс |
+| φ = 8 | 193 / около 190 мс | 5 / около 360 мс |
 
-Модель: сердцебиение каждые 100 мс, нормальное дрожание, а 1% сердцебиений задержан ещё на 150 мс.
-
-- **Шумная сеть** (дрожание 40 мс): φ = 8 даёт всего 5 ложных тревог из 20 000 и замечает отказ примерно за 357 мс, тогда как фиксированные 250 мс дают 103 ложные тревоги, а безопасные 500 мс — замечают отказ только через 500 мс.
-- **Спокойная сеть** (дрожание 5 мс): порог φ = 8 снижается до ~190 мс и отказ замечается быстрее, чем при 250 или 500 мс. Но у детектора здесь **193 ложные тревоги**: 1% задержек по 150 мс — это не нормальное распределение, и модель недооценивает «хвост» (см. [expert](expert.ru.md)).
+- **Шумная сеть**: φ = 8 даёт всего 5 ложных тревог из 20 000 и замечает отказ примерно за 360 мс, тогда как фиксированные 250 мс дают 103 ложные тревоги, а безопасные 500 мс замечают отказ только через 500 мс.
+- **Спокойная сеть**: порог φ = 8 снижается до ~190 мс и отказ замечается быстрее, чем при 250 или 500 мс. Но у детектора здесь **193 ложные тревоги**: 1% задержек по 150 мс — это не нормальное распределение, и модель недооценивает «хвост» (см. [expert](expert.ru.md)).
 
 Урок: адаптивный порог лучше подстраивается под сеть, но его допущения о распределении могут не выполняться.
+
 
 ## Что запомнить
 
@@ -137,76 +103,39 @@ sequenceDiagram
 
 ## Сценарий: медленный лидер и токен ограждения
 
-Лидер `A` шлёт пульс (heartbeat) каждые 100 мс. В момент 1000 мс он замирает (сборка мусора, перегрузка диска или настоящий отказ). Монитор подозревает `A`, если пульса нет дольше тайм-аута, и назначает лидером `B` с новым токеном (номер «эпохи» лидерства). `Storage` принимает записи и при включённом ограждении отвергает запись с токеном меньше уже виденного. Четыре прогона: настоящий отказ, медленный узел без ограждения, с ограждением и с более длинным тайм-аутом. Скрипт `detect.py` использует только стандартную библиотеку (Python 3.13):
+Лидер `A` шлёт пульс (heartbeat) каждые 100 мс. Последний пульс перед паузой — в момент 1000 мс, после чего он замирает (сборка мусора, перегрузка диска или настоящий отказ). Монитор проверяет раз в 100 мс и подозревает `A`, если пульса нет дольше тайм-аута; тогда он назначает лидером `B` с новым токеном (номер «эпохи» лидерства). Хранилище при включённом ограждении отвергает запись с токеном меньше уже виденного.
 
-```python
-class Storage:
-    """A storage that can reject writes with an outdated fencing token."""
-    def __init__(self, fencing):
-        self.fencing, self.max_token, self.log = fencing, 0, []
-    def write(self, who, token, value):
-        if self.fencing and token < self.max_token:
-            self.log.append(f"  REJECTED {who} (token {token} < {self.max_token})")
-            return False
-        self.max_token = max(self.max_token, token)
-        self.log.append(f"  accepted {who} (token {token}): {value}")
-        return True
-
-def simulate(pause_ms, timeout_ms, fencing):
-    """Leader A sends a heartbeat every 100 ms; at t=1000 it freezes for pause_ms (a GC pause or a crash).
-    A monitor suspects A when no heartbeat arrives for timeout_ms and promotes B with a new token."""
-    storage = Storage(fencing)
-    token_a, token_b = 1, None
-    storage.write("A", token_a, "write #1")
-    last_beat, b_promoted_at = 1000, None
-    for t in range(1000, 4000, 100):
-        a_alive = not (1000 < t < 1000 + pause_ms)           # A is frozen in (1000, 1000 + pause)
-        if a_alive:
-            last_beat = t
-        if b_promoted_at is None and t - last_beat > timeout_ms:
-            token_b, b_promoted_at = 2, t                    # the monitor suspects A and promotes B
-            storage.write("B", token_b, "write #2")
-    if pause_ms < 3000 and b_promoted_at:                    # A wakes up and does not know it was replaced
-        storage.write("A", token_a, "write #3 (stale leader)")
-    return b_promoted_at, storage.log
-
-for title, pause, timeout, fencing in [
-    ("real crash, timeout 300 ms (A never returns)", 99999, 300, False),
-    ("slow node (pause 800 ms), timeout 300 ms, no fencing", 800, 300, False),
-    ("slow node (pause 800 ms), timeout 300 ms, with fencing", 800, 300, True),
-    ("slow node (pause 800 ms), timeout 1000 ms, no fencing", 800, 1000, False),
-]:
-    promoted, log = simulate(pause, timeout, fencing)
-    print(f"{title}\n  B promoted at t={promoted}")
-    print("\n".join(log))
+```mermaid
+sequenceDiagram
+    participant A as A, токен 1
+    participant B as B, токен 2
+    participant S as Хранилище
+    A->>S: запись 1 (токен 1): принята
+    Note over A: пауза 800 мс
+    Note over B: тайм-аут 300 мс истёк: B назначен
+    B->>S: запись 2 (токен 2): принята
+    Note over A: проснулся
+    A->>S: запись 3 (токен 1)
+    S-->>A: без ограждения принята, с ограждением отвергнута
 ```
 
-```text
-real crash, timeout 300 ms (A never returns)
-  B promoted at t=1400
-  accepted A (token 1): write #1
-  accepted B (token 2): write #2
-slow node (pause 800 ms), timeout 300 ms, no fencing
-  B promoted at t=1400
-  accepted A (token 1): write #1
-  accepted B (token 2): write #2
-  accepted A (token 1): write #3 (stale leader)
-slow node (pause 800 ms), timeout 300 ms, with fencing
-  B promoted at t=1400
-  accepted A (token 1): write #1
-  accepted B (token 2): write #2
-  REJECTED A (token 1 < 2)
-slow node (pause 800 ms), timeout 1000 ms, no fencing
-  B promoted at t=None
-  accepted A (token 1): write #1
-```
+Четыре прогона:
+
+| Прогон | Что происходит с A | Тайм-аут | Ограждение | B назначен | Запись 3 от старого лидера |
+|---|---|---|---|---|---|
+| 1 | настоящий отказ | 300 мс | нет | на 1400 мс | не происходит |
+| 2 | пауза 800 мс | 300 мс | нет | на 1400 мс | **принята** |
+| 3 | пауза 800 мс | 300 мс | да | на 1400 мс | отвергнута: 1 < 2 |
+| 4 | пауза 800 мс | 1000 мс | нет | не назначен | не нужна: A остался лидером |
+
 
 ### Разбор
 
 - Прогон 1 — настоящий отказ: `B` назначен на 1400 мс (замирание с 1000 мс плюс тайм-аут 300 мс, с шагом проверки 100 мс), записи `A` и `B` идут по порядку. Именно этой скорости хочет достичь короткий тайм-аут: чем он короче, тем быстрее заменяют упавший узел.
-- Прогон 2 — тот же тайм-аут, но `A` лишь на 800 мс замирает. Монитор ошибся: `B` назначен на 1400 мс, а в конце проснувшийся `A` без проверок записывает `write #3 (stale leader)`. Два узла считали себя лидерами, и устаревший затёр новые данные: это расщепление мозга (split-brain). Монитор не виноват: он не мог отличить паузу от отказа.
-- Прогон 3 — те же условия, но хранилище проверяет токен: запись `A` с токеном 1 отвергнута, потому что уже виден токен 2 (`REJECTED A (token 1 < 2)`). Ошибка подозрения осталась, но вред от неё снят: правильность обеспечивает проверка на стороне ресурса, а не точность детектора. Токен должен выдавать надёжный координатор ([консенсус](../08-consensus-and-raft/basics.ru.md)), иначе два монитора выдадут один номер.
-- Прогон 4 — тайм-аут 1000 мс: замена не произошла (`B promoted at t=None`), `A` вернулся и продолжил. Ложной тревоги нет, но и при настоящем отказе замена пришла бы лишь через секунду с лишним (см. «Попробуйте сами»). Длинный тайм-аут покупает точность ценой скорости.
+- Прогон 2 — тот же тайм-аут, но `A` лишь на 800 мс замирает. Монитор ошибся: `B` назначен, а проснувшийся `A` без проверок записывает поверх. Два узла считали себя лидерами, и устаревший затёр новые данные: это расщепление мозга (split-brain). Монитор не виноват: он не мог отличить паузу от отказа.
+- Прогон 3 — те же условия, но хранилище проверяет токен: запись `A` с токеном 1 отвергнута, потому что уже виден токен 2. Ошибка подозрения осталась, но вред от неё снят: правильность обеспечивает проверка на стороне ресурса, а не точность детектора. Токен должен выдавать надёжный координатор ([консенсус](../08-consensus-and-raft/basics.ru.md)), иначе два монитора выдадут один номер.
+- Прогон 4 — тайм-аут 1000 мс: замена не произошла, `A` вернулся и продолжил. Ложной тревоги нет, но и при настоящем отказе замена пришла бы лишь через секунду с лишним (см. «Попробуйте сами»). Длинный тайм-аут покупает точность ценой скорости.
+
 
 ## Когда что использовать
 
@@ -222,18 +151,19 @@ slow node (pause 800 ms), timeout 1000 ms, no fencing
 
 ## Попробуйте сами
 
-1. Запустите `simulate(800, 600, False)`. Когда назначится `B` и случится ли запись устаревшего лидера?
-2. Запустите `simulate(99999, 1000, False)`. Сколько длится простой при настоящем отказе?
-3. Включите ограждение для настоящего отказа: `simulate(99999, 300, True)`. Что изменится?
+1. Пауза 800 мс, тайм-аут 600 мс, ограждения нет. Когда назначится `B` и случится ли запись устаревшего лидера?
+2. Настоящий отказ, тайм-аут 1000 мс. Сколько длится простой?
+3. Ограждение включено при настоящем отказе с тайм-аутом 300 мс. Что изменится?
 
 <details>
 <summary>Ответы</summary>
 
-1. `B` назначится на 1700 мс; `A` проснётся на 1800 и запишет устаревшее значение — даже при вдвое большем тайм-ауте пауза в 800 мс приводит к расщеплению. Тайм-аут не отменяет необходимость токена.
+1. `B` назначится на 1700 мс; `A` проснётся на 1800 мс и запишет устаревшее значение — даже при вдвое большем тайм-ауте пауза в 800 мс приводит к расщеплению. Тайм-аут не отменяет необходимость токена.
 2. Замена на 2100 мс, то есть 1100 мс простоя после замирания на 1000 мс: безопасность куплена ценой доступности.
-3. Ничего: журнал тот же, потому что `A` не возвращается. Ограждение ничего не стоит в обычном режиме и спасает только при ложном подозрении.
+3. Ничего: журнал записей тот же, потому что `A` не возвращается. Ограждение ничего не стоит в обычном режиме и спасает только при ложном подозрении.
 
 </details>
+
 
 ## Итоги
 
@@ -254,5 +184,4 @@ slow node (pause 800 ms), timeout 1000 ms, no fencing
 - Hayashibara et al. The φ Accrual Failure Detector, SRDS 2004
 - Das, Gupta, Motivala. SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol, DSN 2002
 - Demers et al. Epidemic Algorithms for Replicated Database Maintenance, PODC 1987
-- Python: statistics.NormalDist
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 8 (O'Reilly)

@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: databases-internals
 tags: [databases-internals, storage-engine, btree, lsm-tree, mvcc, wal]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 default_level: 4
 status: draft
 updated: 2026-12-28
@@ -26,9 +26,9 @@ updated: 2026-12-28
 
 | Что | Инструмент |
 |---|---|
-| Язык примеров | Python 3.14: небольшие модели структур данных |
+| Примеры | схемы, трассы по шагам и расчёты; SQL и SQLite там, где важно поведение настоящей СУБД. Исполняемый код — только в проекте модуля 15 (Python) |
 | Наблюдение за реальной СУБД | PostgreSQL в контейнере (`pageinspect`, `EXPLAIN`) |
-| Код модуля | уровни 1–4 без `code/`; примеры внутри документов |
+| Папка `code/` | на уровнях 1–4 не используется; всё внутри документов |
 
 ## Дорожная карта
 

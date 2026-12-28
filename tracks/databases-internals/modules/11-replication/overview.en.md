@@ -8,9 +8,9 @@ slug: 11-replication
 part: 3
 levels: [1, 2, 3, 4]
 tags: [replication, streaming-replication, logical-replication, replication-lag, failover, synchronous-replication, replication-slot, read-your-writes, wal-shipping, logical-decoding]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Replication
@@ -55,7 +55,7 @@ SELECT application_name, state, sync_state FROM pg_stat_replication;
 
 | Level | What is inside |
 |---|---|
-| [1. Basics](basics.en.md) | a model of a leader and replicas with lag, PostgreSQL physical replication, lag, synchronous and asynchronous, promotion |
+| [1. Basics](basics.en.md) | replica lag step by step, PostgreSQL physical replication, lag, synchronous and asynchronous, promotion |
 | [2. Advanced](advanced.en.md) | data loss on failure, logical replication and decoding, slots, read anomalies |
 | [3. Expert](expert.en.md) | log shipping internals, recovery conflicts, cascading replication, DBMS comparison, code review, interview questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |

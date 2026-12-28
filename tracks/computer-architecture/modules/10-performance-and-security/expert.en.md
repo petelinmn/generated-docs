@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, profiling, benchmarking, spectre, side-channel]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Performance measurement and hardware vulnerabilities: expert
@@ -22,32 +22,21 @@ updated: 2026-12-08
 
 **Flush+Reload.** An attacker evicts shared lines, lets the victim run and times which line reads fast — that one was touched.
 
-**Spectre v1.** The predictor is trained to treat a bounds check as true; then a foreign byte is read speculatively and encoded into the cache. Below is a simplified Python model, not a real attack.
+**Spectre v1.** The predictor is trained to treat a bounds check as true; then a foreign byte is read speculatively and encoded into the cache. Below is a simplified outline of the attack.
 
-```python
-import random
-
-SECRET = b"K3Y"
-public = bytes(16)
-memory = public + SECRET
-cache = set()
-
-def victim(index, speculate):
-    if index < len(public):                    # the bounds check
-        return
-    if speculate:                              # the CPU guessed "in bounds" and ran ahead
-        cache.add(memory[index])               # touches a line chosen by the secret byte
-
-def attacker(index):
-    cache.clear()                              # flush
-    victim(index, speculate=True)
-    return next(v for v in range(256) if v in cache)      # reload: which line is fast?
-
-print(bytes(attacker(len(public) + i) for i in range(len(SECRET))))
-```
-
-```text
-b'K3Y'
+```mermaid
+sequenceDiagram
+    participant A as Attacker
+    participant P as CPU
+    participant C as Cache
+    A->>P: calls with a valid index train the predictor
+    A->>C: evict the lines of the probe array
+    A->>P: a call with an out-of-bounds index
+    P->>P: speculatively reads a foreign byte
+    P->>C: loads the line whose number equals the byte value
+    Note over P: the bounds check discards the result, the line stays in the cache
+    A->>C: time the access to every line
+    C-->>A: the fast line gives away the byte value
 ```
 
 **Meltdown** exploited the fact that on vulnerable processors the permission check took effect after the speculative read, allowing kernel memory to be read. The defence is separating kernel and user page tables (KPTI).
@@ -89,21 +78,12 @@ The constant expression was computed ahead: the benchmark measures something els
 
 ### Coordinated omission
 
-```python
-def measured(stall_at, stall_ms, interval=10, n=100):
-    closed_loop = [stall_ms if i == stall_at else 1 for i in range(n)]     # waits, then sends the next
-    open_loop = closed_loop[:]
-    for k in range(1, stall_ms // interval):
-        if stall_at + k < n:
-            open_loop[stall_at + k] = stall_ms - k * interval              # requests that should have been sent
-    return sum(x > 100 for x in closed_loop), sum(x > 100 for x in open_loop)
+The server answers in 1 ms, requests are due every 10 ms, 100 in total; at the 50th the server stalls for 400 ms.
 
-print(measured(50, 400))
-```
-
-```text
-(1, 30)
-```
+| How the load generator works | Requests slower than 100 ms |
+|---|---|
+| waits for the response before the next request | 1 |
+| sends on schedule and measures latency from the planned moment | 30 |
 
 A load generator that waits for a response before sending the next one sends nothing during a stall and flatters latency.
 

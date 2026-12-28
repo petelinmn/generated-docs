@@ -8,9 +8,9 @@ slug: 01-storage-and-pages
 part: 1
 levels: [1, 2, 3, 4]
 tags: [storage-engine, page, slotted-page, heap-file, buffer-pool, tuple, fillfactor, toast, clock-sweep]
-versions: "PostgreSQL 17.5, Python 3.14, SQLite 3.50.4"
+versions: "PostgreSQL 17.5, SQLite 3.50.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Хранение и страницы
@@ -33,15 +33,12 @@ updated: 2026-12-15
 
 ## Минимальный пример
 
-```python
-page_size = 8192
-row = 100 + 4          # data plus a 4-byte slot
-print((page_size - 8) // row)
-```
+Сколько строк по 100 байт помещается на странице 8 КБ с заголовком 8 байт и слотом 4 байта:
 
 ```text
-78
+(8192 - 8) // (100 + 4) = 78
 ```
+
 
 ## Когда применять, а когда нет
 

@@ -8,9 +8,9 @@ slug: 13-dynamo-and-leaderless
 part: 3
 levels: [1, 2, 3, 4]
 tags: [leaderless, dynamo, quorum, sloppy-quorum, hinted-handoff, read-repair, anti-entropy, merkle-tree, tombstone]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Системы без лидера
@@ -32,14 +32,13 @@ updated: 2026-12-16
 
 ## Минимальный пример
 
-```python
-nodes["B"].up = nodes["C"].up = False
-print(write("k", 1, "v1"), write("k", 2, "v2", sloppy=True))
-```
+`N = 3`, `W = 2`, домашние узлы `B` и `C` недоступны:
 
-```text
-False True
-```
+| Режим | Запись |
+|---|---|
+| строгий кворум | отклонена: доступен только `A` |
+| sloppy quorum | принята: вместо `B` и `C` отвечают запасные узлы с подсказками |
+
 
 ## Когда применять, а когда нет
 

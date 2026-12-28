@@ -9,7 +9,7 @@ part: 3
 tags: [computer-science, computer-architecture, multicore, cache-coherence, memory-model, atomics]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Multicore and memory models: expert
@@ -56,41 +56,22 @@ True
 
 ### The ABA problem
 
-```python
-stack = ["B", "A"]                     # top is "A"
-old_top, old_next = stack[-1], stack[-2]
-
-# another thread: pops A, pops B, pushes A back
-stack.pop(); stack.pop(); stack.append("A")
-
-if stack[-1] == old_top:              # CAS on the top value succeeds
-    stack[-1] = old_next              # and installs a node that was already removed
-print(stack)
-```
-
-```text
-['B']
-```
+| Step | Who | Stack, top on the right |
+|---|---|---|
+| thread 1 remembers the top `A` and the next node `B` | thread 1 | `B A` |
+| pops `A`, pops `B`, pushes `A` back | thread 2 | `A` |
+| CAS sees `A` on top and replaces it with `B` | thread 1 | `B`, although that node has been removed |
 
 CAS sees the same value and misses the changes in between. Version counters or garbage collection help.
 
 ### A spinlock bounces the line
 
-```python
-def bus_traffic(waiters, spins, test_first):
-    writes = 0
-    for _ in range(spins):
-        for _ in range(waiters):
-            if not test_first:
-                writes += 1            # every attempt is a write: invalidates other copies
-    return writes
+Three waiting threads, 100 checks of a held lock each:
 
-print(bus_traffic(3, 100, False), bus_traffic(3, 100, True))
-```
-
-```text
-300 0
-```
+| Way of waiting | Writes to the lock's line |
+|---|---|
+| every attempt is an atomic acquire | 300, each invalidating the copies in other cores |
+| read first, acquire only a free lock | 0 while the lock is held |
 
 Read first and attempt acquisition only when the lock looks free (test-and-test-and-set).
 

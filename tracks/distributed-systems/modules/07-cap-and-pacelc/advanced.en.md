@@ -7,9 +7,9 @@ doc: advanced
 slug: 07-cap-and-pacelc
 part: 2
 tags: [cap-theorem, pacelc, partition-tolerance, availability, linearizability, latency-consistency-tradeoff, network-partition]
-versions: "Python 3.14"
+versions: "Concepts as of 2026-12"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # CAP and PACELC: advanced
@@ -27,7 +27,7 @@ updated: 2026-12-15
 | "A means low latency" | A in the theorem: every request to a live node gets a response (even a very slow one) |
 | "A system is either CP or AP" | the choice can be **per operation**: reads one way, writes another; it depends on settings |
 | "AP means data is lost" | not always: with convergent data types ([CRDTs](../11-crdt/overview.en.md)) there is no loss |
-| "CP means the system is unavailable" | the **minority** is unavailable during a partition; the majority works (verified: 50 of 50) |
+| "CP means the system is unavailable" | the **minority** is unavailable during a partition; the majority works (50 of 50) |
 
 ## An analysis: what exactly is lost in AP
 
@@ -42,7 +42,7 @@ In the AP example the write `x1` was acknowledged to the client, but after resto
 | PC/EL | consistency | latency | rare |
 | PC/EC | consistency | consistency | Spanner-like systems |
 
-The classification of specific products depends on settings and version; ⚠️ it is given from literature and was not verified by running.
+The classification of specific products depends on settings and version; ⚠️ it is given from literature and documentation.
 
 ## The price of consistency without a partition
 
@@ -67,4 +67,3 @@ The latency model from the example shows it is not only about a partition: ackno
 - Abadi. Consistency Tradeoffs in Modern Distributed Database System Design, IEEE Computer 2012
 - Kleppmann. Please stop calling databases CP or AP (martin.kleppmann.com, 2015)
 - Martin Kleppmann. Designing Data-Intensive Applications, chapter 9 (O'Reilly)
-- Python: sorted

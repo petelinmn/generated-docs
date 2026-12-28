@@ -7,9 +7,9 @@ doc: basics
 slug: 09-joins-and-optimizer
 part: 2
 tags: [joins, hash-join, merge-join, nested-loop, query-optimizer, cardinality-estimation, statistics, join-order, dynamic-programming, extended-statistics]
-versions: "PostgreSQL 17.5, Python 3.14"
+versions: "PostgreSQL 17.5"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Joins and the optimizer: basics
@@ -20,75 +20,52 @@ updated: 2026-12-15
 
 **Prerequisites:** [Query execution](../05-query-execution/basics.en.md), [SQL: joins](../../../sql/modules/03-joins/basics.en.md) · **Time:** ~2 h
 
-A join is the most expensive operator in a typical query, and the order and method of joins make the difference between milliseconds and minutes. The module implements three classic join algorithms in Python 3.14, shows how the optimizer chooses between them in PostgreSQL 17.5 and explains where bad plans come from. Output is copied from a run.
+A join is the most expensive operator in a typical query, and the order and method of joins make the difference between milliseconds and minutes. The module walks through three classic join algorithms, shows how the optimizer chooses between them in PostgreSQL 17.5 and explains where bad plans come from.
 
 ## Three algorithms
 
-- **Nested loop**: for each row of the left side scan the right side.
-- **Hash join**: build a hash table on one side (build), scan the other (probe).
+- **Nested loop**: for every row of the left side scan the right side.
+- **Hash join**: build a hash table on one side (build), then scan the other (probe).
 - **Merge join**: sort both sides by the key and merge them like two sorted sequences.
 
-```python
-import time
+The same data: orders `(id, customer_id)` = `(1, 20)`, `(2, 10)`, `(3, 20)` and customers with keys 10, 20, 30.
 
-def nested_loop(R, S, rk, sk):
-    out, cmp = [], 0
-    for r in R:
-        for s in S:
-            cmp += 1
-            if r[rk] == s[sk]:
-                out.append(r + s)
-    return out, cmp
+| Algorithm | What happens step by step | Result |
+|---|---|---|
+| Nested loop | order 1 is compared with customers 10, 20, 30; then orders 2 and 3 the same way — 9 comparisons | 3 pairs |
+| Hash join | build: customers 10, 20, 30 go into a hash table; probe: one lookup by key for every order | 3 pairs |
+| Merge join | both sides are sorted (orders by key: 10, 20, 20; customers: 10, 20, 30); two pointers only move forward | 3 pairs |
 
-def hash_join(R, S, rk, sk):
-    table, cmp = {}, 0
-    for s in S:                                   # build on the smaller side
-        table.setdefault(s[sk], []).append(s); cmp += 1
-    out = []
-    for r in R:                                   # probe
-        cmp += 1
-        out += [r + s for s in table.get(r[rk], [])]
-    return out, cmp
-
-def merge_join(R, S, rk, sk):
-    R, S = sorted(R, key=lambda t: t[rk]), sorted(S, key=lambda t: t[sk])   # sort cost is not counted below
-    out, i, j, cmp = [], 0, 0, 0
-    while i < len(R) and j < len(S):
-        cmp += 1
-        if R[i][rk] < S[j][sk]: i += 1
-        elif R[i][rk] > S[j][sk]: j += 1
-        else:
-            j2 = j
-            while j2 < len(S) and S[j2][sk] == R[i][rk]:
-                out.append(R[i] + S[j2]); j2 += 1
-            i += 1
-    return out, cmp
+```mermaid
+flowchart LR
+    subgraph HJ["Hash join"]
+        S["smaller side: customers"] -->|build| T["hash table by key"]
+        R["larger side: orders"] -->|probe| T
+        T --> O["pairs"]
+    end
+    subgraph MJ["Merge join"]
+        A["orders by key"] --> M["two pointers"]
+        B["customers by key"] --> M
+        M --> P["pairs"]
+    end
 ```
 
-Let us compare the number of comparisons on 2000 and 500 rows:
+For 2000 orders and 500 customers the amount of work differs like this:
 
-```python
-# (functions from above)
-R = [(i, i % 500) for i in range(2000)]          # (id, key)
-S = [(k, f"s{k}") for k in range(500)]           # (key, name)
-for name, fn in (("nested loop", nested_loop), ("hash join  ", hash_join), ("merge join ", merge_join)):
-    out, cmp = fn(R, S, 1, 0)
-    print(f"{name}: {len(out)} rows, {cmp:>9,} comparisons")
-```
+| Algorithm | Rows in the result | Comparisons and lookups |
+|---|---|---|
+| Nested loop | 2000 | 1,000,000 (2000 × 500) |
+| Hash join | 2000 | 2,500 (500 build + 2000 probe) |
+| Merge join | 2000 | 2,499 |
 
-```text
-nested loop: 2000 rows, 1,000,000 comparisons
-hash join  : 2000 rows,     2,500 comparisons
-merge join : 2000 rows,     2,499 comparisons
-```
-
-Nested loop made 1,000,000 comparisons (2000 × 500), hash join and merge about 2500: linear work. The cost of sorting for merge is not counted: if the inputs are not sorted, `n log n` is added.
+The nested loop makes 1,000,000 comparisons, the hash join and the merge about 2,500: linear work. The cost of sorting for the merge is not counted: if the inputs are not sorted, `n log n` is added.
 
 | Algorithm | Work | Needs | Good when |
 |---|---|---|---|
-| Nested loop | `N × M` (with an index: `N × log M`) | nothing (with an index — fast lookups) | one side is small or the other has an index |
-| Hash join | `N + M` | memory for the hash table; equality only | large unsorted inputs, key equality |
-| Merge | `N + M` after sorting | sorted inputs (an index or a `Sort`) | inputs are already sorted, order is needed, range inequality |
+| Nested loop | `N × M` (with an index: `N × log M`) | nothing (with an index, a fast lookup) | one side is small or the other has an index |
+| Hash join | `N + M` | memory for the hash table; equality only | large unsorted inputs, equality of keys |
+| Merge join | `N + M` after sorting | sorted inputs (an index or `Sort`) | inputs are already sorted, order is needed, range inequalities |
+
 
 ## Choosing an algorithm in PostgreSQL
 
