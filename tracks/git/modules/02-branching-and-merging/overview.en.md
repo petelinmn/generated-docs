@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5]
 tags: [git, branching, merge, merge-conflict, fast-forward]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Branching and merging
@@ -65,6 +65,7 @@ Deleted branch feature (was 907322b).
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | create a branch, switch, merge |
 | [2. Advanced](advanced.en.md) | merge commit, conflicts, squash, detached HEAD |
 | [3. Expert](expert.en.md) | three-way merge, reference, gotchas, interview questions |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, internals, objects, blob, tree, commit, refs, packfile, sha-256, plumbing]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Внутреннее устройство
@@ -65,6 +65,7 @@ ce013625030ba8dba906f756967f9e9ca394464a  -
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | blob, tree, commit, ссылки, `HEAD` |
 | [2. Продвинутая теория](advanced.ru.md) | коммит вручную, теги, `packed-refs`, pack-файлы, индекс |
 | [3. Экспертная теория](expert.ru.md) | справочник plumbing, формат объектов, SHA-256, подвохи, вопросы с собеседований |

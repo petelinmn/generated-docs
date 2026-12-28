@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, workflow, trunk-based, release-branch, cherry-pick, squash-merge, pull-request]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Workflows
@@ -69,6 +69,7 @@ Fix crash
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | feature branches, pull requests, merge methods |
 | [2. Advanced](advanced.en.md) | release branches, `cherry-pick`, tags, patches |
 | [3. Expert](expert.en.md) | comparing processes, reference, gotchas, interview questions |

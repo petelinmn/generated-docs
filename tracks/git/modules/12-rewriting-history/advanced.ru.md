@@ -9,7 +9,7 @@ part: 3
 tags: [git, filter-branch, filter-repo, force-with-lease, history-rewriting, secrets, range-diff]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Переписывание истории: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-15
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 ## Удалить секрет полностью
 

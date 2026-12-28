@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, hooks, pre-commit, gitattributes, line-endings, crlf, filters]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Hooks and attributes
@@ -68,6 +68,7 @@ exit 0
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | the `pre-commit` and `commit-msg` hooks, `core.hooksPath`, `text=auto` |
 | [2. Advanced](advanced.en.md) | `pre-push`, shared hooks, `eol`, `export-ignore`, `check-attr` |
 | [3. Expert](expert.en.md) | the list of hooks and attributes, filters and drivers, gotchas, interview questions |

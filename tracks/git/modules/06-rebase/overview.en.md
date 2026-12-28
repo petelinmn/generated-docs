@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, rebase, interactive-rebase, autosquash, history-rewriting]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Rebase
@@ -66,6 +66,7 @@ $ git log --oneline --graph --all
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | rebase onto a branch, conflicts, aborting |
 | [2. Advanced](advanced.en.md) | `rebase -i`, autosquash, `--onto`, `--exec`, `--update-refs` |
 | [3. Expert](expert.en.md) | how it works, reference, gotchas, interview questions |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, filter-branch, filter-repo, force-with-lease, history-rewriting, secrets, range-diff]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Rewriting history
@@ -71,6 +71,7 @@ b44a0d7 add app
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | what rewriting means, filter-branch, fixing an author |
 | [2. Advanced](advanced.en.md) | removing a secret completely, `force-with-lease`, `range-diff`, filter-repo |
 | [3. Expert](expert.en.md) | reference, gotchas, interview questions |

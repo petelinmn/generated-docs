@@ -9,7 +9,7 @@ part: 1
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Git basics: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-14
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Code:** [`examples/04-amend-and-reflog.sh`](code/examples/04-amend-and-reflog.sh), [`examples/05-ignore-tracked.sh`](code/examples/05-ignore-tracked.sh). The scripts create everything in a temporary folder and clean up after themselves, so paths may differ from the ones in the text; the behavior and output are the same.
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, reflog, recovery, bisect, fsck, regression, gc]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Recovery and bisect
@@ -64,6 +64,7 @@ ac31c85 Base
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | reflog, bringing back a branch and a commit, manual bisect |
 | [2. Advanced](advanced.en.md) | `bisect run`, terms, `fsck`, undoing a rebase |
 | [3. Expert](expert.en.md) | retention periods, garbage collection, reference, gotchas, interview questions |

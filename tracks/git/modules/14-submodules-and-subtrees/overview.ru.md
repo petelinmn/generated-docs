@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, submodule, subtree, gitlink, dependencies, monorepo]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Подмодули и subtree
@@ -57,6 +57,7 @@ $ git add vendor/lib && git commit -qm "bump lib"  # the super-project now recor
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | добавить, клонировать, обновить подмодуль |
 | [2. Продвинутая теория](advanced.ru.md) | работа внутри подмодуля, отсоединённый HEAD, `foreach`, subtree |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

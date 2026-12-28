@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, stash, worktree, context-switching]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Stash и рабочие деревья
@@ -67,6 +67,7 @@ $ git status -s                     # b.txt is no longer staged
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | `stash`, `pop`, `list`, `worktree add` |
 | [2. Продвинутая теория](advanced.ru.md) | `--index`, `-u`, `-a`, выборочный stash, конфликты, `branch`, управление деревьями |
 | [3. Экспертная теория](expert.ru.md) | устройство stash, справочник, подвохи, вопросы с собеседований |

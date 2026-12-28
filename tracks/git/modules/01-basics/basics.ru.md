@@ -9,7 +9,7 @@ part: 1
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Основы Git: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5. Запускаемые примеры](code/examples/)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Код:** [`examples/01-first-repo.sh`](code/examples/01-first-repo.sh), [`examples/02-three-areas.sh`](code/examples/02-three-areas.sh). Скрипты создают всё во временной папке и убирают за собой, поэтому пути в них могут отличаться от путей в тексте; поведение и вывод те же.
 

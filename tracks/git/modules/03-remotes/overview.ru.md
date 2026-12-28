@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5]
 tags: [git, remote, push, pull, fetch, tracking-branch]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Удалённые репозитории
@@ -64,6 +64,7 @@ $ git branch -vv
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | clone, push, fetch, pull |
 | [2. Продвинутая теория](advanced.ru.md) | upstream, удаление веток, force, теги |
 | [3. Экспертная теория](expert.ru.md) | refspec, справочник, подвохи, вопросы с собеседований |

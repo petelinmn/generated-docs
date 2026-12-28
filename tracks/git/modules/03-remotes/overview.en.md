@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5]
 tags: [git, remote, push, pull, fetch, tracking-branch]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Remote repositories
@@ -64,6 +64,7 @@ $ git branch -vv
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | clone, push, fetch, pull |
 | [2. Advanced](advanced.en.md) | upstream, deleting branches, force, tags |
 | [3. Expert](expert.en.md) | refspec, reference, gotchas, interview questions |

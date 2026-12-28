@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, log, diff, blame, pickaxe, history, revision]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Exploring history
@@ -76,6 +76,7 @@ $ git log --stat -1
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | `log`, `show`, `diff`, ranges |
 | [2. Advanced](advanced.en.md) | content search, `blame`, file history, `grep` |
 | [3. Expert](expert.en.md) | format and revision reference, gotchas, interview questions |

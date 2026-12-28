@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, signing, ssh-signature, gpg, verify-commit, allowed-signers, supply-chain, security]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Signing and security
@@ -64,6 +64,7 @@ Good "git" signature for ann@example.com with ED25519 key SHA256:Ktut/ulAsgKG3um
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | why signatures, SSH signing setup, verification |
 | [2. Advanced](advanced.en.md) | signed tags, `--verify-signatures`, auto-signing, trust, safe work |
 | [3. Expert](expert.en.md) | reference, signature format, gotchas, interview questions |

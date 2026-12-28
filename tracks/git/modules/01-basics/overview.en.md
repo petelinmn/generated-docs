@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5]
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Git basics
@@ -66,6 +66,7 @@ $ git commit -m "Add readme"
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | init, add, commit, status, diff, log |
 | [2. Advanced](advanced.en.md) | objects, fixing a commit, `.gitignore`, renames |
 | [3. Expert](expert.en.md) | reference, internals, gotchas, interview questions |

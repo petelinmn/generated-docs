@@ -9,7 +9,7 @@ part: 1
 tags: [git, branching, merge, merge-conflict, fast-forward]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Branching and merging: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5. Runnable examples](code/examples/)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Code:** [`examples/01-fast-forward.sh`](code/examples/01-fast-forward.sh), [`examples/02-merge-commit.sh`](code/examples/02-merge-commit.sh). The scripts create everything in a temporary folder and clean up after themselves, so paths may differ from the ones in the text; the behavior and output are the same.
 

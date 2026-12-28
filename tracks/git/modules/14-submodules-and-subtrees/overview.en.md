@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, submodule, subtree, gitlink, dependencies, monorepo]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Submodules and subtrees
@@ -57,6 +57,7 @@ $ git add vendor/lib && git commit -qm "bump lib"  # the super-project now recor
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | add, clone, update a submodule |
 | [2. Advanced](advanced.en.md) | working inside a submodule, detached HEAD, `foreach`, subtree |
 | [3. Expert](expert.en.md) | reference, internals, gotchas, interview questions |

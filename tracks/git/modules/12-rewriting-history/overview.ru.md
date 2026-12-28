@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, filter-branch, filter-repo, force-with-lease, history-rewriting, secrets, range-diff]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Переписывание истории
@@ -71,6 +71,7 @@ b44a0d7 add app
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | что значит переписать, filter-branch, исправление автора |
 | [2. Продвинутая теория](advanced.ru.md) | удаление секрета до конца, `force-with-lease`, `range-diff`, filter-repo |
 | [3. Экспертная теория](expert.ru.md) | справочник, подвохи, вопросы с собеседований |

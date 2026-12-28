@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, workflow, trunk-based, release-branch, cherry-pick, squash-merge, pull-request]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Процессы работы
@@ -69,6 +69,7 @@ Fix crash
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | feature-ветки, pull request, способы слияния |
 | [2. Продвинутая теория](advanced.ru.md) | релизные ветки, `cherry-pick`, теги, патчи |
 | [3. Экспертная теория](expert.ru.md) | сравнение процессов, справочник, подвохи, вопросы с собеседований |

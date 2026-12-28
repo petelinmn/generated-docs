@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, restore, reset, revert, clean, undo, reflog]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Отмена изменений
@@ -68,6 +68,7 @@ $ git status -s
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | `restore`, режимы `reset`, `revert`, `clean` |
 | [2. Продвинутая теория](advanced.ru.md) | reflog как страховка, отмена слияния, диапазоны, конфликты |
 | [3. Экспертная теория](expert.ru.md) | справочник, ORIG_HEAD, потерянные blob, подвохи, вопросы с собеседований |

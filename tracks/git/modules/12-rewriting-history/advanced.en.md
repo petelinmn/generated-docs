@@ -9,7 +9,7 @@ part: 3
 tags: [git, filter-branch, filter-repo, force-with-lease, history-rewriting, secrets, range-diff]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Rewriting history: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-15
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 ## Remove a secret completely
 

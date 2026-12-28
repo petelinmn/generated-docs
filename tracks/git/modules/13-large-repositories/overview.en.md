@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, partial-clone, shallow-clone, sparse-checkout, monorepo, commit-graph, maintenance, lfs]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Large repositories
@@ -64,6 +64,7 @@ $ git cat-file --batch-all-objects --batch-check='%(objecttype)' | sort | uniq -
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | shallow and partial clones, sparse-checkout |
 | [2. Advanced](advanced.en.md) | size comparison, maintenance, the commit graph, large files, monorepos |
 | [3. Expert](expert.en.md) | reference, gotchas, interview questions |

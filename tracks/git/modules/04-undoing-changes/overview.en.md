@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, restore, reset, revert, clean, undo, reflog]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Undoing changes
@@ -68,6 +68,7 @@ $ git status -s
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | `restore`, the `reset` modes, `revert`, `clean` |
 | [2. Advanced](advanced.en.md) | the reflog as a safety net, undoing a merge, ranges, conflicts |
 | [3. Expert](expert.en.md) | reference, ORIG_HEAD, lost blobs, gotchas, interview questions |

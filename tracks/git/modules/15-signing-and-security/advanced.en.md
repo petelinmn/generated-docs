@@ -9,7 +9,7 @@ part: 3
 tags: [git, signing, ssh-signature, gpg, verify-commit, allowed-signers, supply-chain, security]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Signing and security: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-15
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 ## Signed tags
 

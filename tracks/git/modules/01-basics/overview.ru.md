@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4, 5]
 tags: [git, version-control, commit, staging-area, gitignore]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Основы Git
@@ -66,6 +66,7 @@ $ git commit -m "Add readme"
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | init, add, commit, status, diff, log |
 | [2. Продвинутая теория](advanced.ru.md) | объекты, исправление коммита, `.gitignore`, переименования |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

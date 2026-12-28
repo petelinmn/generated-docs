@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, rebase, interactive-rebase, autosquash, history-rewriting]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Rebase
@@ -66,6 +66,7 @@ $ git log --oneline --graph --all
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | rebase поверх ветки, конфликты, отмена |
 | [2. Продвинутая теория](advanced.ru.md) | `rebase -i`, autosquash, `--onto`, `--exec`, `--update-refs` |
 | [3. Экспертная теория](expert.ru.md) | как это работает, справочник, подвохи, вопросы с собеседований |

@@ -9,7 +9,7 @@ part: 2
 tags: [git, hooks, pre-commit, gitattributes, line-endings, crlf, filters]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Хуки и атрибуты: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-15
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 ## pre-push
 

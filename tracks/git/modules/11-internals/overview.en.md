@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, internals, objects, blob, tree, commit, refs, packfile, sha-256, plumbing]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Internals
@@ -65,6 +65,7 @@ ce013625030ba8dba906f756967f9e9ca394464a  -
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | blob, tree, commit, references, `HEAD` |
 | [2. Advanced](advanced.en.md) | a commit by hand, tags, `packed-refs`, packfiles, the index |
 | [3. Expert](expert.en.md) | plumbing reference, object format, SHA-256, gotchas, interview questions |

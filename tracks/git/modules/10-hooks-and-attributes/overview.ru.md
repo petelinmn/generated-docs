@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, hooks, pre-commit, gitattributes, line-endings, crlf, filters]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Хуки и атрибуты
@@ -68,6 +68,7 @@ exit 0
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | хуки `pre-commit` и `commit-msg`, `core.hooksPath`, `text=auto` |
 | [2. Продвинутая теория](advanced.ru.md) | `pre-push`, общие хуки, `eol`, `export-ignore`, `check-attr` |
 | [3. Экспертная теория](expert.ru.md) | список хуков и атрибутов, фильтры и драйверы, подвохи, вопросы с собеседований |

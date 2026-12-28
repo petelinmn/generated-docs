@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git, stash, worktree, context-switching]
 versions: "Git 2.53"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Stash and worktrees
@@ -67,6 +67,7 @@ $ git status -s                     # b.txt is no longer staged
 
 | Level | Contents |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | `stash`, `pop`, `list`, `worktree add` |
 | [2. Advanced](advanced.en.md) | `--index`, `-u`, `-a`, selective stash, conflicts, `branch`, managing worktrees |
 | [3. Expert](expert.en.md) | how stash is built, reference, gotchas, interview questions |
