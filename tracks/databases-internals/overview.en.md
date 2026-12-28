@@ -9,7 +9,7 @@ tags: [databases-internals, storage-engine, btree, lsm-tree, mvcc, wal]
 versions: "PostgreSQL 17.5, Python 3.14"
 default_level: 4
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Database internals
@@ -32,7 +32,7 @@ The track explains how databases work inside: how data lies on disk, how indexes
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

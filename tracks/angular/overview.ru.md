@@ -9,7 +9,7 @@ tags: [angular, typescript, components, signals, spa]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 default_level: 4
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Angular
@@ -62,7 +62,7 @@ export function html(fixture: ComponentFixture<unknown>): string {
 
 ## Дорожная карта
 
-Прогресс изучения ведётся в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

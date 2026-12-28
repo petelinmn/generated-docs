@@ -9,7 +9,7 @@ const { theme } = useData()
 const link = computed(() => {
   const site = theme.value.otherSite as { lang: 'ru' | 'en'; base: string } | undefined
   if (!site) return null
-  // pages outside the tracks (progress, labs) lead to the other home page
+  // pages outside the tracks (labs) lead to the other home page
   const path = route.path.slice(withBase('/').length)
   const page = path.startsWith('tracks/') ? path : ''
   return { href: `${site.base}${page}`, text: site.lang === 'ru' ? 'Русский' : 'English', lang: site.lang }

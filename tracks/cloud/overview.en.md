@@ -9,7 +9,7 @@ tags: [cloud, azure, aws, gcp, infrastructure]
 versions: "Microsoft Azure; Azure CLI 2.90.0; Azurite 3.38.0; .NET 11"
 default_level: 4
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Cloud
@@ -41,7 +41,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

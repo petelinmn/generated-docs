@@ -36,7 +36,7 @@ Read the modules in order: part one explains why and how to cut a system and how
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default module detail level is **4** (theory and self-check, no `code/`), see [detail levels](../../README.en.md#detail-levels).
+The default module detail level is **4** (theory and self-check, no `code/`), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

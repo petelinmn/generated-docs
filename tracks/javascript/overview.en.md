@@ -9,7 +9,7 @@ tags: [javascript, ecmascript, nodejs]
 versions: "ECMAScript 2025+, Node.js 24 LTS"
 default_level: 4
 status: draft
-updated: 2026-11-23
+updated: 2026-12-28
 ---
 
 # JavaScript
@@ -36,7 +36,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

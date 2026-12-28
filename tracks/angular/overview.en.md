@@ -9,7 +9,7 @@ tags: [angular, typescript, components, signals, spa]
 versions: "Angular 22.3; TypeScript 6.0; RxJS 7.8"
 default_level: 4
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Angular
@@ -62,7 +62,7 @@ To repeat an example in an Angular CLI project, put `harness.ts` next to it and 
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

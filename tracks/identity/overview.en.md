@@ -9,7 +9,7 @@ tags: [identity, authentication, authorization, oauth2, openid-connect, jwt]
 versions: "OAuth 2.0 (RFC 6749), OpenID Connect Core 1.0, RFC 9700"
 default_level: 4
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Identity: authentication and authorization
@@ -32,7 +32,7 @@ Identity answers two questions: who is this (authentication) and what may they d
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

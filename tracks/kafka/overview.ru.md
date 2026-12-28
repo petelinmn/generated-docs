@@ -9,7 +9,7 @@ tags: [kafka, event-streaming, log, partition, consumer-group, message-broker]
 versions: "Apache Kafka 4.3; Python confluent-kafka 2.16"
 default_level: 4
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Apache Kafka
@@ -50,7 +50,7 @@ Apache Kafka — распределённая платформа потоков�
 
 ## Дорожная карта
 
-Прогресс изучения отмечается в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

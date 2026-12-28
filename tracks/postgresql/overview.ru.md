@@ -9,7 +9,7 @@ tags: [postgresql, sql, relational-database, transactions, indexes, ddl]
 versions: "PostgreSQL 17+"
 default_level: 4
 status: verified
-updated: 2026-11-30
+updated: 2026-12-28
 ---
 
 # PostgreSQL
@@ -48,7 +48,7 @@ docker exec -it learn-postgres psql -U postgres -d learn
 
 ## Дорожная карта
 
-Прогресс изучения ведётся в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию: **4** (теория и самопроверка).
+Уровень детализации модулей по умолчанию: **4** (теория и самопроверка).
 
 ### Часть 1. Основы
 

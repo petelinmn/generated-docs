@@ -117,7 +117,6 @@
 generated-docs/
 ├── README.md               выбор языка
 ├── README.ru.md / .en.md   ты здесь
-├── PROGRESS.md             прогресс изучения (чекбоксы)
 ├── PLAN.md                 порядок изучения, этапы, бэклог
 ├── CLAUDE.md               правила генерации (Claude читает автоматически)
 ├── _templates/             шаблоны документов
@@ -129,8 +128,7 @@ generated-docs/
     ├── modules/NN-slug/          темы по порядку изучения
     ├── libraries/<name>/         библиотеки (в kubernetes, docker и linux — tools/)
     ├── recipes/<feature>/        «как реализовать фичу X»
-    ├── projects/<name>/          ТЗ итоговых проектов + твоё решение в src/
-    └── review.md                 ошибки из /quiz-me для повторения
+    └── projects/<name>/          ТЗ итоговых проектов + твоё решение в src/
 ```
 
 ## Как работать
@@ -141,7 +139,6 @@ generated-docs/
 4. Проходишь `quiz` или `/quiz-me python/14-asyncio` — интерактивный квиз в чате. Решаешь `exercises`.
 5. Нужно глубже — `/learn python 14 level 4`: добавятся экспертная теория и самопроверка.
 6. `/verify tracks/python/modules/14-asyncio` — независимая проверка → `verified`.
-7. Отмечаешь `[x]` в [PROGRESS.md](PROGRESS.md).
 
 ## Команды
 
@@ -159,4 +156,4 @@ generated-docs/
 
 ## Служебные файлы
 
-Эти файлы ведутся только на русском: [PLAN.md](PLAN.md) (план и порядок изучения), [PROGRESS.md](PROGRESS.md) (прогресс), [CLAUDE.md](CLAUDE.md) (правила генерации).
+Эти файлы ведутся только на русском: [PLAN.md](PLAN.md) (план и порядок изучения), [CLAUDE.md](CLAUDE.md) (правила генерации).

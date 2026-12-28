@@ -9,7 +9,7 @@ tags: [distributed-systems, consensus, raft, consistency, replication]
 versions: ""
 default_level: 4
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Distributed systems
@@ -32,7 +32,7 @@ A distributed system is a set of machines that communicate over a network and ac
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

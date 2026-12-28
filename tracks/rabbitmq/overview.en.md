@@ -9,7 +9,7 @@ tags: [rabbitmq, amqp, message-broker, messaging, queues]
 versions: "RabbitMQ 4.4; AMQP 0-9-1; Python pika"
 default_level: 4
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # RabbitMQ
@@ -51,7 +51,7 @@ The track is written as a textbook: read the modules of [part 1](#part-1-fundame
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

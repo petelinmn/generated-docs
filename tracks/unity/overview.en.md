@@ -9,7 +9,7 @@ tags: [unity, game-development, csharp]
 versions: "Unity 6.7 LTS"
 default_level: 4
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Unity
@@ -31,7 +31,7 @@ Unity is an engine and editor for building games and interactive 2D and 3D appli
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** (theory and self-check, no code) by default, see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** (theory and self-check, no code) by default, see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

@@ -9,7 +9,7 @@ tags: [ci-cd, ci, continuous-delivery, github-actions, pipeline, deployment]
 versions: "GitHub Actions, GitLab CI/CD, actionlint, act"
 default_level: 4
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # CI/CD
@@ -39,7 +39,7 @@ CI/CD — практика, при которой каждое изменени�
 
 ## Дорожная карта
 
-Прогресс изучения — в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

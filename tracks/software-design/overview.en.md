@@ -9,7 +9,7 @@ tags: [software-design, design-patterns, solid, gof, architecture, refactoring]
 versions: "C# 15 (.NET 11); Python 3.12+"
 default_level: 4
 status: verified
-updated: 2026-12-02
+updated: 2026-12-28
 ---
 
 # Software design: principles and patterns
@@ -37,7 +37,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** (theory and self-check) by default, see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** (theory and self-check) by default, see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

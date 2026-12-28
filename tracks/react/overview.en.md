@@ -9,7 +9,7 @@ tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
 status: verified
-updated: 2026-11-30
+updated: 2026-12-28
 ---
 
 # React
@@ -38,7 +38,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** (theory and self-check) by default.
+Modules are generated at detail level **4** (theory and self-check) by default.
 
 ### Part 1. Fundamentals
 

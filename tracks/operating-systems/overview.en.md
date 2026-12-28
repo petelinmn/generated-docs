@@ -9,7 +9,7 @@ tags: [computer-science, operating-systems, processes, virtual-memory]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # Operating systems
@@ -36,7 +36,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default module detail level: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Default module detail level: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

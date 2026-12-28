@@ -9,7 +9,7 @@ tags: [docker, containers, images, dockerfile, compose]
 versions: "Docker Engine 29.6, Docker Compose 5.3, Docker Desktop (Windows, WSL2)"
 default_level: 4
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Docker
@@ -39,7 +39,7 @@ Docker — платформа для сборки и запуска прилож
 
 ## Дорожная карта
 
-Прогресс изучения — в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

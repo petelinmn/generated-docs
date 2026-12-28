@@ -9,7 +9,7 @@ tags: [kubernetes, containers]
 versions: "Kubernetes 1.37, kind 0.34, kubectl 1.36, Docker Engine 29.6"
 default_level: 4
 status: draft
-updated: 2026-12-10
+updated: 2026-12-28
 ---
 
 # Kubernetes
@@ -58,7 +58,7 @@ LEARN_SLOW=1 bats tests                  # including slow tests (a second kind c
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail level for modules: **4** (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
+Default detail level for modules: **4** (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

@@ -34,8 +34,8 @@ updated: YYYY-MM-DD
 
 ## Roadmap <!-- ru: Дорожная карта -->
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level N by default (see `default_level`).
-<!-- ru: Прогресс изучения — в PROGRESS.md. Модули генерируются с уровнем детализации N по умолчанию. -->
+Modules are generated at detail level N by default (see `default_level`).
+<!-- ru: Модули генерируются с уровнем детализации N по умолчанию. -->
 
 ### Part 1. Fundamentals <!-- ru: Часть 1. Основы -->
 

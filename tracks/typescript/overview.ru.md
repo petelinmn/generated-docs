@@ -9,7 +9,7 @@ tags: [typescript, type-system, nodejs]
 versions: "TypeScript 7.0, Node.js 24 LTS"
 default_level: 4
 status: draft
-updated: 2026-11-23
+updated: 2026-12-28
 ---
 
 # TypeScript
@@ -38,7 +38,7 @@ TypeScript — надмножество [JavaScript](../javascript/overview.ru.m
 
 ## Дорожная карта
 
-Прогресс изучения — в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

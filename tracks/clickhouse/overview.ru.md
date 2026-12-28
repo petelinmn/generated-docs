@@ -9,7 +9,7 @@ tags: [clickhouse, olap, columnar-storage, mergetree, sql, analytics]
 versions: "ClickHouse 26.8 LTS"
 default_level: 4
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # ClickHouse
@@ -53,7 +53,7 @@ docker exec -it clickhouse clickhouse-client --database learn
 
 ## Дорожная карта
 
-Прогресс изучения отмечается в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

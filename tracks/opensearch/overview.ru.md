@@ -9,7 +9,7 @@ tags: [opensearch, search-engine, full-text-search, inverted-index, lucene, aggr
 versions: "OpenSearch 3.10; Python opensearch-py 3.2"
 default_level: 4
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # OpenSearch
@@ -52,7 +52,7 @@ docker run -d --name opensearch -p 9200:9200 \
 
 ## Дорожная карта
 
-Прогресс изучения отмечается в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

@@ -117,7 +117,6 @@ Every topic always has an `overview` — a short version and a map of the levels
 generated-docs/
 ├── README.md               language choice
 ├── README.ru.md / .en.md   you are here
-├── PROGRESS.md             learning progress (checkboxes)
 ├── PLAN.md                 learning order, stages, backlog
 ├── CLAUDE.md               generation rules (Claude reads them automatically)
 ├── _templates/             document templates
@@ -129,8 +128,7 @@ generated-docs/
     ├── modules/NN-slug/          topics in learning order
     ├── libraries/<name>/         libraries (tools/ in kubernetes, docker and linux)
     ├── recipes/<feature>/        "how to implement feature X"
-    ├── projects/<name>/          final project specs + your solution in src/
-    └── review.md                 mistakes from /quiz-me, for review
+    └── projects/<name>/          final project specs + your solution in src/
 ```
 
 ## How to work
@@ -141,7 +139,6 @@ generated-docs/
 4. Take the `quiz` or run `/quiz-me python/14-asyncio` for an interactive quiz in the chat. Solve the `exercises`.
 5. Need more depth — `/learn python 14 level 4`: expert theory and self-check are added.
 6. `/verify tracks/python/modules/14-asyncio` — independent verification → `verified`.
-7. Tick `[x]` in [PROGRESS.md](PROGRESS.md).
 
 ## Commands
 
@@ -159,4 +156,4 @@ Servers, scripts and system requirements are in [the lab](labs/README.en.md).
 
 ## Service files
 
-These files are kept in Russian only: [PLAN.md](PLAN.md) (plan and learning order), [PROGRESS.md](PROGRESS.md) (progress), [CLAUDE.md](CLAUDE.md) (generation rules).
+These files are kept in Russian only: [PLAN.md](PLAN.md) (plan and learning order), [CLAUDE.md](CLAUDE.md) (generation rules).

@@ -43,7 +43,7 @@ async function buildIndexes(site: SiteConfig, only?: string) {
     // A single-language site has no language folders: its pages are the home page and the tracks.
     const lang = only ? (/^(index\.md$|tracks\/)/.test(target) ? only : '') : target.split('/')[0]
     const index = indexes.get(lang)
-    if (!index) continue // progress, labs and the language chooser
+    if (!index) continue // labs and the language chooser
     const file = path.join(site.srcDir, page)
     const html = md.render(fs.readFileSync(file, 'utf-8'), { path: file, relativePath: page, cleanUrls: site.cleanUrls })
     let url = path.posix.join(site.site.base, target).replace(/(^|\/)index\.md$/, '$1')

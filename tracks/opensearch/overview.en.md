@@ -9,7 +9,7 @@ tags: [opensearch, search-engine, full-text-search, inverted-index, lucene, aggr
 versions: "OpenSearch 3.10; Python opensearch-py 3.2"
 default_level: 4
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # OpenSearch
@@ -52,7 +52,7 @@ docker run -d --name opensearch -p 9200:9200 \
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

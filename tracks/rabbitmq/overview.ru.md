@@ -9,7 +9,7 @@ tags: [rabbitmq, amqp, message-broker, messaging, queues]
 versions: "RabbitMQ 4.4; AMQP 0-9-1; Python pika"
 default_level: 4
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # RabbitMQ
@@ -51,7 +51,7 @@ RabbitMQ — брокер сообщений (message broker) с открыты�
 
 ## Дорожная карта
 
-Прогресс изучения ведётся в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию: **4** (теория и самопроверка), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

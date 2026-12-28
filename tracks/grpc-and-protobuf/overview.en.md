@@ -9,7 +9,7 @@ tags: [grpc, protobuf, rpc, http2, api]
 versions: "gRPC, Protocol Buffers, .NET 11"
 default_level: 4
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # gRPC and Protocol Buffers
@@ -32,7 +32,7 @@ gRPC is a remote procedure call (RPC) framework on top of HTTP/2, and Protocol B
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

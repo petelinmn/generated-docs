@@ -9,7 +9,7 @@ tags: [oracle, transaction, index, optimizer, partitioning, backup, data-guard]
 versions: "Oracle AI Database 26ai Free 23.26"
 default_level: 4
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Oracle Database
@@ -33,7 +33,7 @@ Oracle Database — коммерческая реляционная СУБД, р
 
 ## Дорожная карта
 
-Прогресс изучения — в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

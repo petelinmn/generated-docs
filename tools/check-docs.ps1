@@ -6,7 +6,7 @@
   - every *.ru.md has a *.en.md pair and vice versa;
   - a ru/en pair has the same structure (heading counts per level, code blocks, <details> blocks);
   - documents inside tracks/ have front matter whose `lang` matches the file suffix;
-  - relative links point to existing files. Roadmaps (track overviews, root READMEs, PROGRESS.md)
+  - relative links point to existing files. Roadmaps (track overviews, root READMEs)
     may link to materials that are not created yet; such links are reported as "planned";
   - every <details> is closed, and headings and prose have no tags (like `List<T>`) outside backticks;
   - the `levels` list in a material's overview matches the level files and code/ folders on disk;
@@ -118,7 +118,7 @@ foreach ($f in $files) {
     }
 
     $isRoadmap = ($rel -match '^tracks[\\/][^\\/]+[\\/]overview\.(ru|en)\.md$') -or
-                 ($rel -match '^(README(\.(ru|en))?|PROGRESS)\.md$')
+                 ($rel -match '^README(\.(ru|en))?\.md$')
 
     # Both of these break the site build while GitHub renders the file without complaint.
     $htmlTags = @('details','summary','code','br','kbd','sub','sup','span','div','p','a','img','b','i','em','strong','table','thead','tbody','tr','td','th','ul','ol','li','pre','hr')

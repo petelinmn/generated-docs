@@ -9,7 +9,7 @@ tags: [security, application-security, owasp, threat-modeling]
 versions: "OWASP Top 10:2025, ASVS 5.0, .NET 11, Python 3.14"
 default_level: 4
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Application security
@@ -37,7 +37,7 @@ Unfamiliar terms are explained in the [glossary](glossary.en.md): on the site th
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

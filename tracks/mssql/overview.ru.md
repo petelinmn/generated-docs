@@ -9,7 +9,7 @@ tags: [mssql, sql-server, t-sql, relational-database, transactions, indexes]
 versions: "SQL Server 2022 (16.x)"
 default_level: 4
 status: draft
-updated: 2026-12-01
+updated: 2026-12-28
 ---
 
 # Microsoft SQL Server
@@ -43,7 +43,7 @@ docker exec -it learn-mssql /opt/mssql-tools18/bin/sqlcmd -C -I -S localhost -U 
 
 ## Дорожная карта
 
-Прогресс изучения — в [PROGRESS.md](../../PROGRESS.md). Уровень детализации по умолчанию — **4** (теория и самопроверка).
+Уровень детализации по умолчанию — **4** (теория и самопроверка).
 
 ### Часть 1. Основы
 

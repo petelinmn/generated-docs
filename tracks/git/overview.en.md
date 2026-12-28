@@ -9,7 +9,7 @@ tags: [git, version-control]
 versions: "Git 2.53"
 default_level: 4
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Git
@@ -33,7 +33,7 @@ Unfamiliar terms are explained in the [glossary](glossary.en.md): the site highl
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** (theory and self-check, no code) by default, see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** (theory and self-check, no code) by default, see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

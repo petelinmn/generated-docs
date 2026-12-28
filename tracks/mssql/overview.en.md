@@ -9,7 +9,7 @@ tags: [mssql, sql-server, t-sql, relational-database, transactions, indexes]
 versions: "SQL Server 2022 (16.x)"
 default_level: 4
 status: draft
-updated: 2026-12-01
+updated: 2026-12-28
 ---
 
 # Microsoft SQL Server
@@ -43,7 +43,7 @@ docker exec -it learn-mssql /opt/mssql-tools18/bin/sqlcmd -C -I -S localhost -U 
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). The default detail level is **4** (theory and self-check).
+The default detail level is **4** (theory and self-check).
 
 ### Part 1. Fundamentals
 

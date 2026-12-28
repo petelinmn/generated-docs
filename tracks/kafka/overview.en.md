@@ -9,7 +9,7 @@ tags: [kafka, event-streaming, log, partition, consumer-group, message-broker]
 versions: "Apache Kafka 4.3; Python confluent-kafka 2.16"
 default_level: 4
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Apache Kafka
@@ -50,7 +50,7 @@ The track is written as a textbook: read the modules of [part 1](#part-1-fundame
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

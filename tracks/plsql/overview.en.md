@@ -9,7 +9,7 @@ tags: [plsql, oracle, cursor, exception, package, trigger, bulk-collect]
 versions: "Oracle AI Database 26ai Free 23.26"
 default_level: 4
 status: draft
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # PL/SQL
@@ -33,7 +33,7 @@ PL/SQL is the procedural language of Oracle: variables, control structures, exce
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

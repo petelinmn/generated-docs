@@ -9,7 +9,7 @@ tags: [clickhouse, olap, columnar-storage, mergetree, sql, analytics]
 versions: "ClickHouse 26.8 LTS"
 default_level: 4
 status: draft
-updated: 2026-12-08
+updated: 2026-12-28
 ---
 
 # ClickHouse
@@ -53,7 +53,7 @@ docker exec -it clickhouse clickhouse-client --database learn
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

@@ -9,7 +9,7 @@ tags: [blazor, razor-components, aspnet-core, webassembly, csharp]
 versions: ".NET 11"
 default_level: 6
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Blazor
@@ -35,7 +35,7 @@ Blazor — часть ASP.NET Core для веб-интерфейсов на C#.
 
 ## Дорожная карта
 
-Прогресс изучения — в [PROGRESS.md](../../PROGRESS.md). Модули по умолчанию генерируются до уровня 6: теория, квиз, упражнения, код и тесты.
+Модули по умолчанию генерируются до уровня 6: теория, квиз, упражнения, код и тесты.
 
 ### Часть 1. Основы
 

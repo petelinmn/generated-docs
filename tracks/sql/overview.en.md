@@ -9,7 +9,7 @@ tags: [sql, relational, query, joins, window-functions]
 versions: "SQL:2023, PostgreSQL 17"
 default_level: 4
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # SQL
@@ -32,7 +32,7 @@ SQL is a declarative query language for relational databases: you describe what 
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

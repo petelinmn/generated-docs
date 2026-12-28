@@ -9,7 +9,7 @@ tags: [python]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-11-20
+updated: 2026-12-28
 ---
 
 # Python
@@ -36,7 +36,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail level for modules: **4** (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
+Default detail level for modules: **4** (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

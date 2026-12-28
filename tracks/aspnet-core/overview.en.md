@@ -9,7 +9,7 @@ tags: [aspnet-core, web, dotnet, http]
 versions: ".NET 11"
 default_level: 4
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # ASP.NET Core
@@ -37,7 +37,7 @@ Examples in the text are whole applications in one file: the first line `#:sdk M
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

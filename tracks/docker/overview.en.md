@@ -9,7 +9,7 @@ tags: [docker, containers, images, dockerfile, compose]
 versions: "Docker Engine 29.6, Docker Compose 5.3, Docker Desktop (Windows, WSL2)"
 default_level: 4
 status: draft
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Docker
@@ -39,7 +39,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check, no code), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

@@ -9,7 +9,7 @@ tags: [observability, monitoring, metrics, logging, tracing]
 versions: "Prometheus 3, Grafana 13, OpenTelemetry"
 default_level: 4
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Observability
@@ -33,7 +33,7 @@ Observability (наблюдаемость) — способность понят
 
 ## Дорожная карта
 
-Прогресс изучения — в [PROGRESS.md](../../PROGRESS.md). Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
+Уровень детализации модулей по умолчанию — **4** (теория и самопроверка, без кода), см. [уровни детализации](../../README.ru.md#уровни-детализации).
 
 ### Часть 1. Основы
 

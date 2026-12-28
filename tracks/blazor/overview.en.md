@@ -9,7 +9,7 @@ tags: [blazor, razor-components, aspnet-core, webassembly, csharp]
 versions: ".NET 11"
 default_level: 6
 status: draft
-updated: 2026-12-14
+updated: 2026-12-28
 ---
 
 # Blazor
@@ -35,7 +35,7 @@ The terms of the track are collected in the [glossary](glossary.en.md).
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at level 6 by default: theory, quiz, exercises, code and tests.
+Modules are generated at level 6 by default: theory, quiz, exercises, code and tests.
 
 ### Part 1. Fundamentals
 

@@ -9,7 +9,7 @@ tags: [testing, unit-testing, tdd, mocking, integration-testing]
 versions: "xUnit v3, pytest, .NET 11, Python 3.14"
 default_level: 4
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Testing
@@ -32,7 +32,7 @@ Tests check that a program does what is expected and protect against breakage wh
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **4** by default (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

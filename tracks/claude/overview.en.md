@@ -9,7 +9,7 @@ tags: [claude, anthropic, messages-api, claude-code, tool-use]
 versions: "Claude 5.5 family; Claude Code, 2026-11"
 default_level: 4
 status: draft
-updated: 2026-11-23
+updated: 2026-12-28
 ---
 
 # Claude
@@ -40,7 +40,7 @@ Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
+Default detail level for modules: **4** (theory and self-check), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 

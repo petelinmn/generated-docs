@@ -26,7 +26,6 @@ const otherSite = other && { lang: other, base: siteBases[other], url: origin + 
 // `tracks/x/name.md` (rewritten page path, under ru/ or en/ when both languages are built) ->
 // `tracks/x/name.ru.md` (file in the repo)
 function originalSource(rel: string): string | null {
-  if (rel === 'progress.md') return 'PROGRESS.md'
   const at = splitLang(rel)
   if (at?.page === 'index.md') return `README.${at.lang}.md`
   const doc = at?.page.match(/^(tracks\/.*)\.md$/)
@@ -45,12 +44,11 @@ function siteUrl(href: string, dir: string): string | null {
   if (!m || !m[1] || /^[a-z][a-z0-9+.-]*:/i.test(m[1]) || m[1].startsWith('/')) return null
   const resolved = path.posix.normalize(path.posix.join(dir, m[1])).replace(/\/$/, '')
   const hash = m[2] ?? ''
-  if (resolved === 'PROGRESS.md') return `/progress${hash}`
   if (resolved === 'README.md') return `/${hash}`
   const lang = resolved.match(/^README\.(ru|en)\.md$/)
   if (lang) return pageUrl(lang[1] as Lang, hash)
   const doc = resolved.match(/^(tracks\/.*)\.(ru|en)\.md$/)
-  if (doc && !/\/(notes|review)\.(ru|en)\.md$/.test(resolved)) return pageUrl(doc[2] as Lang, `${doc[1]}${hash}`)
+  if (doc && !/\/notes\.(ru|en)\.md$/.test(resolved)) return pageUrl(doc[2] as Lang, `${doc[1]}${hash}`)
   const full = path.join(repoRoot, resolved)
   if (fs.existsSync(full)) {
     return `${repoUrl}/${fs.statSync(full).isDirectory() ? 'tree' : 'blob'}/main/${resolved}`
@@ -61,7 +59,7 @@ function siteUrl(href: string, dir: string): string | null {
 // A page of this site, or of the other one when its language is not built here.
 const pageUrl = (lang: Lang, page: string) => (lang === other ? otherSite!.url + page : `${langPrefix(lang)}/${page}`)
 
-// A link to a markdown file that does not exist yet (a planned material in a roadmap, README or PROGRESS).
+// A link to a markdown file that does not exist yet (a planned material in a roadmap or README).
 // Such links are rendered red on the site (see theme/custom.css).
 function isPlanned(href: string, dir: string): boolean {
   const m = href.match(/^([^#?]*)/)
@@ -121,7 +119,6 @@ function localeThemeConfig(lang: Lang) {
           return { text: parentTrack[t] ? `<span class="nav-child">${label}</span>` : label, link: `${langPrefix(lang)}/tracks/${t}/overview` }
         }),
       })) },
-      { text: lang === 'ru' ? 'Прогресс' : 'Progress', link: '/progress' },
     ],
     sidebar,
     trackParents: parents,
@@ -141,14 +138,12 @@ function localeThemeConfig(lang: Lang) {
 const rewrites: Record<string, string> = only
   ? {
       [`README.${only}.md`]: 'index.md',
-      'PROGRESS.md': 'progress.md',
       [`tracks/:path*/:name.${only}.md`]: 'tracks/:path*/:name.md',
     }
   : {
       'README.ru.md': 'ru/index.md',
       'README.en.md': 'en/index.md',
       'README.md': 'index.md',
-      'PROGRESS.md': 'progress.md',
       'tracks/:path*/:name.ru.md': 'ru/tracks/:path*/:name.md',
       'tracks/:path*/:name.en.md': 'en/tracks/:path*/:name.md',
     }
@@ -189,7 +184,6 @@ export default withMermaid(
       'CLAUDE.md',
       'PLAN.md',
       '**/notes.md',
-      '**/review.md',
       'tracks/**/code/**',
       'tracks/**/projects/*/src/**',
       // the root README only chooses a language, a single-language site starts with its own one

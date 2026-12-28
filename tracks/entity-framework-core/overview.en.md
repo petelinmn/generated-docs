@@ -9,7 +9,7 @@ tags: [entity-framework-core, orm, dotnet, linq]
 versions: "EF Core, .NET 11"
 default_level: 6
 status: draft
-updated: 2026-12-15
+updated: 2026-12-28
 ---
 
 # Entity Framework Core
@@ -36,7 +36,7 @@ Unfamiliar terms are explained in the [glossary](glossary.en.md): on the site th
 
 ## Roadmap
 
-Learning progress is tracked in [PROGRESS.md](../../PROGRESS.md). Modules are generated at detail level **6** by default (theory, self-check, runnable examples and tests), see [detail levels](../../README.en.md#detail-levels).
+Modules are generated at detail level **6** by default (theory, self-check, runnable examples and tests), see [detail levels](../../README.en.md#detail-levels).
 
 ### Part 1. Fundamentals
 
