@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, producer, partitioning, acks, idempotence, batching, compression]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Производители
@@ -56,6 +56,7 @@ p.flush()
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | выбор партиции, обратный вызов, `acks`, ошибки |
 | [2. Продвинутая теория](advanced.ru.md) | идемпотентность, `linger.ms`, сжатие, таймауты |
 | [3. Экспертная теория](expert.ru.md) | справочник параметров и ошибок, подвохи, вопросы с собеседований |

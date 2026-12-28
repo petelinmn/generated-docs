@@ -9,7 +9,7 @@ part: 3
 tags: [kafka,performance,batching,compression,throughput,latency,tuning]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-28
 ---
 
 # Производительность: продвинутый уровень
@@ -17,6 +17,8 @@ updated: 2026-12-02
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md) (та же заготовка). Код запускался на Apache Kafka 4.3.1 с `confluent-kafka` 2.16.2.
 

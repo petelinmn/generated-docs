@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, log-segment, kraft, page-cache, log-compaction]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Внутреннее устройство: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-23
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [01 · Основы Kafka](../01-kafka-basics/basics.ru.md), [04 · Темы и хранение](../04-topics-and-retention/basics.ru.md), [10 · Производительность](../10-performance/basics.ru.md) · **Время:** ~1,5 ч
 

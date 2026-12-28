@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, replication, isr, leader, min-insync-replicas, availability, fault-tolerance]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Replication and availability: basic level
@@ -17,6 +17,8 @@ updated: 2026-12-23
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [02 · Producers](../02-producers/basics.en.md), [06 · Schemas and serialization](../06-schemas-and-serialization/basics.en.md) · **Time:** ~2 h
 

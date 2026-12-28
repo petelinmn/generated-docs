@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka-connect, connector, source-connector, sink-connector, smt, rest-api]
 versions: "Apache Kafka 4.3.1 (Kafka Connect, режим distributed)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Kafka Connect
@@ -56,6 +56,7 @@ rest("POST", "/connectors", {"name": "file-src", "config": {
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | что такое Connect, REST API, источник, приёмник |
 | [2. Продвинутая теория](advanced.ru.md) | жизненный цикл, SMT, проверка конфигурации, конвертеры |
 | [3. Экспертная теория](expert.ru.md) | справочник REST и конфигураций, подвохи, вопросы с собеседований |

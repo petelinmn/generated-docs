@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, topic, partition, offset, consumer-group, kraft, log]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Kafka basics
@@ -56,6 +56,7 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | the log, topic, partitions, writing, reading, offsets, keys |
 | [2. Advanced theory](advanced.en.md) | the broker and KRaft, configuration, internal topics, group positions |
 | [3. Expert theory](expert.en.md) | reference of the model and API, gotchas, interview questions |

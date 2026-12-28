@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka-connect, connector, source-connector, sink-connector, smt, rest-api]
 versions: "Apache Kafka 4.3.1 (Kafka Connect, distributed mode)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Kafka Connect
@@ -56,6 +56,7 @@ Everything was run against a real Kafka Connect 4.3.1 worker in Docker (see the 
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | what Connect is, the REST API, a source, a sink |
 | [2. Advanced theory](advanced.en.md) | the lifecycle, SMTs, configuration validation, converters |
 | [3. Expert theory](expert.en.md) | reference of REST and configurations, gotchas, interview questions |

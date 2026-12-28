@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1 (Kafka Streams 4.3.1); Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Stream processing: basic theory
@@ -17,6 +17,8 @@ updated: 2026-12-23
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basic** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [03 · Consumers and groups](../03-consumers-and-groups/basics.en.md), [04 · Topics and retention](../04-topics-and-retention/basics.en.md), [05 · Delivery semantics](../05-delivery-semantics/basics.en.md) · **Time:** ~2 h
 

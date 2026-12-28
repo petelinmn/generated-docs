@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, replication, isr, min-insync-replicas, leader-election, kraft]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Репликация и доступность
@@ -54,6 +54,7 @@ kafka-topics.sh --bootstrap-server kafka1:19092 --create --topic rep --partition
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | репликация, ISR, отказ лидера, `acks` и `min.insync.replicas`, восстановление |
 | [2. Продвинутая теория](advanced.ru.md) | кворум контроллеров, выбор лидера, предпочтительный лидер, наблюдение |
 | [3. Экспертная теория](expert.ru.md) | справочник полей и настроек, таблица опытов, подвохи, вопросы с собеседований |

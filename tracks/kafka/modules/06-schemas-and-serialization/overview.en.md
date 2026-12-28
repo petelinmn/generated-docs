@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, schema-registry, avro, serialization, compatibility, schema-evolution]
 versions: "Apache Kafka 4.3.1; Confluent Schema Registry 8.4.1; Python confluent-kafka 2.16.2, fastavro 1.13.1"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Schemas and serialization
@@ -57,6 +57,7 @@ Everything was run against a real Apache Kafka 4.3.1 and Schema Registry 8.4.1 i
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | why schemas, JSON and Avro, the record format, a round trip |
 | [2. Advanced theory](advanced.en.md) | compatibility, readers of different schemas, modes, automatic registration |
 | [3. Expert theory](expert.en.md) | reference of the registry client, responses, gotchas, interview questions |

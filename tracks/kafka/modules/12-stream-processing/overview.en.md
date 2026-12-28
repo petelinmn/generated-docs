@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Stream processing
@@ -56,6 +56,7 @@ builder.<String, String>stream("streams-plaintext-input")
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | consume-process-produce, state and a ready Kafka Streams application |
 | [2. Advanced theory](advanced.en.md) | windows, late events, joins, internal topics and scaling |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

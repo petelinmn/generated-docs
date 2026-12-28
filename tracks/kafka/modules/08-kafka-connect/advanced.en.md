@@ -9,7 +9,7 @@ part: 2
 tags: [kafka-connect, smt, single-message-transform, connector-lifecycle, config-validation, offsets]
 versions: "Apache Kafka 4.3.1 (Kafka Connect, distributed mode)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Kafka Connect: advanced level
@@ -17,6 +17,8 @@ updated: 2026-11-24
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md) (the same Connect 4.3.1 worker in distributed mode).
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, schema-registry, avro, serialization, compatibility, schema-evolution]
 versions: "Apache Kafka 4.3.1; Confluent Schema Registry 8.4.1; Python confluent-kafka 2.16.2, fastavro 1.13.1"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Схемы и сериализация
@@ -57,6 +57,7 @@ producer.produce("orders", value=payload)
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | зачем схемы, JSON и Avro, формат записи, круговой путь |
 | [2. Продвинутая теория](advanced.ru.md) | совместимость, читатели разных схем, режимы, автоматическая регистрация |
 | [3. Экспертная теория](expert.ru.md) | справочник клиента реестра, ответы, подвохи, вопросы с собеседований |

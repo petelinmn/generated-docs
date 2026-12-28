@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, retention, log-compaction, tombstone, segment, topic-config]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Темы, хранение и компактация
@@ -54,6 +54,7 @@ fresh("ret", retention_ms=4000, segment_ms=1500)   # topic with a 4 s retention
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | срок хранения, ручное удаление, настройки, поиск по времени |
 | [2. Продвинутая теория](advanced.ru.md) | компактация, tombstone, добавление партиций |
 | [3. Экспертная теория](expert.ru.md) | справочник настроек и инструментов, подвохи, вопросы с собеседований |

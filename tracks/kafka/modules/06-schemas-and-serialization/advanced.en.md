@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, schema-registry, schema-evolution, compatibility, backward-compatibility, avro]
 versions: "Apache Kafka 4.3.1; Confluent Schema Registry 8.4.1; Python confluent-kafka 2.16.2, fastavro 1.13.1"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Schemas and serialization: advanced level
@@ -17,6 +17,8 @@ updated: 2026-11-24
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md) (the same rig). The schema `V1` is `Order(id, customer, amount)`; `V2_OK` adds a field `currency` with the default `"USD"`; `V2_BAD` adds `currency` **without** a default.
 

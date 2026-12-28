@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,monitoring,consumer-lag,jmx,metrics,operations]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Kafka monitoring and operations
@@ -57,6 +57,7 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker (see the [basic t
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | lag, group state, offsets |
 | [2. Advanced theory](advanced.en.md) | JMX, broker metrics, client statistics, the quorum |
 | [3. Expert theory](expert.en.md) | reference of metrics and tools, alerts, interview questions |

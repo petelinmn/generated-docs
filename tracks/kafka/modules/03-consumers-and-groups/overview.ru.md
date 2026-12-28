@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, consumer, consumer-group, rebalance, offset-commit, at-least-once]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Потребители и группы
@@ -58,6 +58,7 @@ if m and not m.error():
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | группа, деление партиций, фиксация, повтор, чтение с позиции |
 | [2. Продвинутая теория](advanced.ru.md) | ребалансировка, стратегии, новый протокол, `max.poll.interval.ms`, фиксация |
 | [3. Экспертная теория](expert.ru.md) | справочник параметров и API, подвохи, вопросы с собеседований |

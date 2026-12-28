@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, kubernetes, strimzi, operator, statefulset]
 versions: "Apache Kafka 4.3.1; Strimzi 1.3.1"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Kafka в Kubernetes
@@ -60,6 +60,7 @@ spec:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | особенности Kafka в кластере и ресурсы Strimzi |
 | [2. Продвинутая теория](advanced.ru.md) | listeners, хранилище, зоны, безопасные перезапуски и обновления |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, exactly-once, consume-process-produce, send-offsets-to-transaction, zombie-fencing, transactional-id]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Семантика доставки: продвинутый уровень
@@ -17,6 +17,8 @@ updated: 2026-11-24
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [overview](overview.ru.md) · [1. Основы](basics.ru.md) · **2. Продвинутый** · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md). Код запускался на Apache Kafka 4.3.1 (один брокер) с `confluent-kafka` 2.16.2.
 

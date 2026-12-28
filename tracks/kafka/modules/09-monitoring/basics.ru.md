@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, monitoring, consumer-lag, jmx, metrics, operations]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Мониторинг: основы
@@ -17,6 +17,8 @@ updated: 2026-12-23
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [03 · Потребители и группы](../03-consumers-and-groups/basics.ru.md), [07 · Репликация и доступность](../07-replication-and-availability/basics.ru.md) · **Время:** ~1,5 ч
 

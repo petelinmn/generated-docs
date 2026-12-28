@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, performance, batching, linger, throughput, latency]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Производительность: основы
@@ -17,6 +17,8 @@ updated: 2026-12-23
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [02 · Производители](../02-producers/basics.ru.md), [09 · Мониторинг](../09-monitoring/basics.ru.md) · **Время:** ~1,5 ч
 

@@ -9,7 +9,7 @@ part: 3
 tags: [kafka, kubernetes, strimzi, operator, statefulset]
 versions: "Apache Kafka 4.3.1; Strimzi 1.4.0; Kubernetes 1.34 (kind)"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Kafka on Kubernetes: basic theory
@@ -17,6 +17,8 @@ updated: 2026-12-23
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basic** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [07 · Replication and availability](../07-replication-and-availability/basics.en.md), [11 · Security](../11-security/basics.en.md); the basics of [Kubernetes](../../../kubernetes/overview.en.md) (pod, volume, namespace) · **Time:** ~2 h
 

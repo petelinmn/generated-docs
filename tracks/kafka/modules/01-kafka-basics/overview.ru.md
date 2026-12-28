@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, topic, partition, offset, consumer-group, kraft, log]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Основы Kafka
@@ -56,6 +56,7 @@ p.flush()
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | журнал, тема, партиции, запись, чтение, смещения, ключи |
 | [2. Продвинутая теория](advanced.ru.md) | брокер и KRaft, конфигурация, внутренние темы, позиции групп |
 | [3. Экспертная теория](expert.ru.md) | справочник модели и API, подвохи, вопросы с собеседований |

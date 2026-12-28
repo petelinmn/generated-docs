@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, retention, log-compaction, tombstone, segment, topic-config]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Topics, retention and compaction
@@ -54,6 +54,7 @@ Everything was run against a real Apache Kafka 4.3.1 in Docker with accelerated 
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | retention, manual deletion, settings, searching by time |
 | [2. Advanced theory](advanced.en.md) | compaction, tombstones, adding partitions |
 | [3. Expert theory](expert.en.md) | reference of settings and tools, gotchas, interview questions |

@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, kraft, controller-quorum, leader-election, unclean-leader-election, under-replicated-partitions]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Replication and availability: advanced level
@@ -17,6 +17,8 @@ updated: 2026-11-24
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md) (the same three-broker cluster). The code was run on Apache Kafka 4.3.1.
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,performance,batching,compression,throughput,latency,tuning]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Производительность Kafka
@@ -57,6 +57,7 @@ producer = Producer({"bootstrap.servers": BOOTSTRAP, "compression.type": "zstd",
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | пакеты, `linger.ms`, как честно измерять |
 | [2. Продвинутая теория](advanced.ru.md) | сжатие, партиции, выборка потребителя, утилиты замера |
 | [3. Экспертная теория](expert.ru.md) | справочник настроек и значений по умолчанию, ОС и JVM, подвохи, вопросы с собеседований |

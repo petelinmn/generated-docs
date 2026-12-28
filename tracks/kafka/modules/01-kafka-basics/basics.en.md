@@ -9,7 +9,7 @@ part: 1
 tags: [kafka, topic, partition, offset, producer, consumer, consumer-group, log, kraft]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Kafka basics: basic level
@@ -17,6 +17,8 @@ updated: 2026-12-22
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [the Python track](../../../python/overview.en.md) (basic syntax is enough) · **Time:** ~2 h
 

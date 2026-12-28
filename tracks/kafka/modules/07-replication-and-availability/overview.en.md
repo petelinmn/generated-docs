@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, replication, isr, min-insync-replicas, leader-election, kraft]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Replication and availability
@@ -54,6 +54,7 @@ Everything was run against a real three-broker Apache Kafka 4.3.1 cluster in Doc
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | replication, the ISR, a leader failure, `acks` and `min.insync.replicas`, recovery |
 | [2. Advanced theory](advanced.en.md) | the controller quorum, leader election, the preferred leader, watching state |
 | [3. Expert theory](expert.en.md) | reference of fields and settings, the experiment table, gotchas, interview questions |

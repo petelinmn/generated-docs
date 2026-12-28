@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, stream-processing, kafka-streams, windowing, state-store]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Потоковая обработка
@@ -56,6 +56,7 @@ builder.<String, String>stream("streams-plaintext-input")
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | чтение-обработка-запись, состояние и готовое приложение Kafka Streams |
 | [2. Продвинутая теория](advanced.ru.md) | окна, опоздавшие события, соединения, внутренние темы и масштабирование |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

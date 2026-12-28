@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka,monitoring,consumer-lag,jmx,metrics,operations]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Мониторинг и эксплуатация Kafka
@@ -57,6 +57,7 @@ print(kafka("kafka-consumer-groups.sh", "--describe", "--group", "mon-group"))
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | lag, состояние группы, смещения |
 | [2. Продвинутая теория](advanced.ru.md) | JMX, метрики брокера, статистика клиента, кворум |
 | [3. Экспертная теория](expert.ru.md) | справочник метрик и утилит, тревоги, вопросы с собеседований |

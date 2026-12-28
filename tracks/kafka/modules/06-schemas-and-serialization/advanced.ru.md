@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, schema-registry, schema-evolution, compatibility, backward-compatibility, avro]
 versions: "Apache Kafka 4.3.1; Confluent Schema Registry 8.4.1; Python confluent-kafka 2.16.2, fastavro 1.13.1"
 status: draft
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Схемы и сериализация: продвинутый уровень
@@ -17,6 +17,8 @@ updated: 2026-11-24
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [overview](overview.ru.md) · [1. Основы](basics.ru.md) · **2. Продвинутый** · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md) (тот же стенд). Схема `V1` — `Order(id, customer, amount)`; `V2_OK` добавляет поле `currency` со значением по умолчанию `"USD"`; `V2_BAD` добавляет `currency` **без** значения по умолчанию.
 

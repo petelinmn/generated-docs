@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kafka, log-segment, kraft, page-cache, log-compaction]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Internals
@@ -51,6 +51,7 @@ $ ls /tmp/kafka-logs/events-0
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | a partition on disk: segments, batches and offsets |
 | [2. Advanced theory](advanced.en.md) | indexes, segment deletion and compaction, internal topics, KRaft |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

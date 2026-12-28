@@ -9,7 +9,7 @@ part: 2
 tags: [kafka, delivery-semantics, at-least-once, exactly-once, transactions, idempotence]
 versions: "Apache Kafka 4.3.1; Python confluent-kafka 2.16.2 (librdkafka 2.16.0)"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Семантика доставки: базовый уровень
@@ -17,6 +17,8 @@ updated: 2026-12-23
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [overview](overview.ru.md) · **1. Основы** · [2. Продвинутый](advanced.ru.md) · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [02 · Производители](../02-producers/basics.ru.md), [03 · Потребители и группы](../03-consumers-and-groups/basics.ru.md) · **Время:** ~2 ч
 
