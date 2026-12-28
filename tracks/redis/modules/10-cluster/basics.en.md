@@ -9,7 +9,7 @@ part: 2
 tags: [redis, cluster, sharding, hash-slots, hash-tags, moved, crossslot]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Redis Cluster: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [09 · Replication and Sentinel](../09-replication-and-sentinel/overview.en.md) · **Time:** ~2 h
 

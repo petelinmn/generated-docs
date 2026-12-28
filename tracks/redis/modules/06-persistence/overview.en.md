@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, persistence, rdb, aof, snapshot, durability, fsync]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Persistence
@@ -55,6 +55,7 @@ Background saving started
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | RDB, AOF, saving, restarting, choosing |
 | [2. Advanced](advanced.en.md) | fsync policies, rewrite, files, fork cost, backups, Docker |
 | [3. Expert](expert.en.md) | configuration and `INFO` reference, startup order, repair tools, gotchas, interview questions |

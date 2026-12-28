@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, pubsub, streams, consumer-groups, message-queue, keyspace-notifications, xadd, xreadgroup]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Pub/Sub and streams
@@ -62,6 +62,7 @@ OK
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | `PUBLISH`/`SUBSCRIBE`/`PSUBSCRIBE`, `XADD`/`XRANGE`/`XREAD`, groups, `XACK`, `XPENDING` |
 | [2. Advanced](advanced.en.md) | a worker loop in redis-py, recovery after a failure, trimming, keyspace notifications, sharded Pub/Sub |
 | [3. Expert](expert.en.md) | command reference, `XACKDEL`/`XDELEX`/`XNACK`, `IDMP` idempotency, internals, gotchas, interview questions |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, internals, resp, event-loop, expiry, eviction, encodings, io-threads]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Redis internals
@@ -50,6 +50,7 @@ hi
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | the path of a command, RESP, the event loop, string encodings, expiry |
 | [2. Advanced](advanced.en.md) | RESP2 and RESP3, protocol errors, I/O threads, client buffers, approximate LRU, `COMMAND` |
 | [3. Expert](expert.en.md) | parameter and `INFO` reference, internals, gotchas, interview questions |

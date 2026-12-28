@@ -9,7 +9,7 @@ part: 1
 tags: [redis, sorted-set, leaderboard, delayed-queue, sliding-window, zadd-options]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Sorted sets: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-09
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [basic theory](basics.en.md) · **Time:** ~1.5 h
 

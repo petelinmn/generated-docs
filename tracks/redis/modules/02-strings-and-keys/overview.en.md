@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, string, counter, scan, key-design, conditional-write]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Strings and keys
@@ -53,6 +53,7 @@ OK
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | string commands, counters, conditional writes, finding keys |
 | [2. Advanced](advanced.en.md) | how `SCAN` behaves, counter and idempotency patterns, key design |
 | [3. Expert](expert.en.md) | command reference with versions, limits, gotchas, interview questions |

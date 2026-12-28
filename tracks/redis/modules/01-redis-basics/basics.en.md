@@ -9,7 +9,7 @@ part: 1
 tags: [redis, redis-cli, key-value, expiration, data-types]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Redis basics: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** a terminal, Docker · **Time:** ~1 h
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, transactions, multi-exec, watch, lua, scripting, functions, atomicity]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Транзакции и скрипты
@@ -60,6 +60,7 @@ QUEUED
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовый](basics.ru.md) | `MULTI`/`EXEC`/`DISCARD`, ошибки, `WATCH`, первый `EVAL` |
 | [2. Продвинутый](advanced.ru.md) | повторы оптимистичной блокировки, шаблоны скриптов, преобразование типов, `EVALSHA`, функции, `BUSY` |
 | [3. Экспертный](expert.ru.md) | справочник команд и флагов, репликация скриптов, подвохи, вопросы с собеседований |

@@ -9,7 +9,7 @@ part: 3
 tags: [redis, json, search, secondary-index, full-text-search]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # JSON, search and vectors: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [03 · Hashes, lists, sets](../03-hashes-lists-and-sets/overview.en.md) · **Time:** ~2 h
 

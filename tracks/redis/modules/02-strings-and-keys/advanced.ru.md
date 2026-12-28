@@ -9,7 +9,7 @@ part: 1
 tags: [redis, scan, counter, idempotency, compare-and-set, key-design]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Строки и ключи: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-09
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [базовая теория](basics.ru.md) · **Время:** ~1 ч
 

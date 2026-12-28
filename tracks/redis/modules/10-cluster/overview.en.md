@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, cluster, sharding, hash-slots, hash-tags, moved, ask, failover, resharding]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Redis Cluster
@@ -61,6 +61,7 @@ OK
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | slots, creating a cluster, `CLUSTER INFO`/`NODES`, `MOVED`, `-c`, `CROSSSLOT`, hash tags, fault tolerance |
 | [2. Advanced](advanced.en.md) | the redis-py client, reads from replicas, adding a node and rebalancing, `ASK`, atomic slot migration, shard loss |
 | [3. Expert](expert.en.md) | command and parameter reference, gossip and election internals, gotchas, interview questions |

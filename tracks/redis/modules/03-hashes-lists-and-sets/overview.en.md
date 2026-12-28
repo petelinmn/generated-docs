@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, hash, list, set, queue, data-structures]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Hashes, lists and sets
@@ -56,6 +56,7 @@ Three collection types cover most everyday needs. A **hash** is a map of fields 
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | hashes, lists, sets and their everyday commands |
 | [2. Advanced](advanced.en.md) | field expiration, reliable queues, set algebra patterns, choosing a type |
 | [3. Expert](expert.en.md) | command reference, encodings and limits, gotchas, interview questions |

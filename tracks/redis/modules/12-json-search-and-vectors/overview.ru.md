@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, json, redisjson, search, full-text-search, secondary-index, vector-search, vector-set, time-series]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # JSON, поиск и векторы
@@ -59,6 +59,7 @@ print(r.json().numincrby("user:1", "$.age", 1))
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовый](basics.ru.md) | JSON-документы и пути, первый индекс и запросы `FT.SEARCH` |
 | [2. Продвинутый](advanced.ru.md) | индексы на JSON, теги и числа, агрегации, векторный поиск, vector sets, time series |
 | [3. Экспертный](expert.ru.md) | справочник, устройство, подвохи, вопросы с собеседований |

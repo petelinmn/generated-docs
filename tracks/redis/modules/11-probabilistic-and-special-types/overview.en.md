@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, hyperloglog, bitmap, bitfield, geospatial, bloom-filter, cuckoo-filter, count-min-sketch, top-k, t-digest, probabilistic]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Probabilistic and special types
@@ -65,6 +65,7 @@ An exact answer is often more expensive than you need: to know how many unique v
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | HyperLogLog, bitmaps, geo index, Bloom filter |
 | [2. Advanced](advanced.en.md) | HyperLogLog error, bitmap analytics, `BITFIELD`, `GEOSEARCH`, cuckoo filter, Count-Min Sketch, Top-K, t-digest, redis-py |
 | [3. Expert](expert.en.md) | command reference, structure internals, gotchas, interview questions |

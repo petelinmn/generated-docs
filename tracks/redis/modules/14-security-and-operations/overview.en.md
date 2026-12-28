@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, security, acl, tls, authentication, configuration, monitoring, operations, hotkeys]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Security and operations
@@ -59,6 +59,7 @@ OK
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | open access by default, ACL users, permission checks, `ACL LOG` |
 | [2. Advanced](advanced.en.md) | categories and selectors, `aclfile`, TLS and client certificates, configuration, monitoring, `HOTKEYS` |
 | [3. Expert](expert.en.md) | rule reference, internals, gotchas, interview questions |

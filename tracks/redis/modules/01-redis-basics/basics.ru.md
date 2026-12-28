@@ -9,7 +9,7 @@ part: 1
 tags: [redis, redis-cli, key-value, expiration, data-types]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Основы Redis: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** терминал, Docker · **Время:** ~1 ч
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, sorted-set, zset, leaderboard, ranking, delayed-queue]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Sorted sets
@@ -58,6 +58,7 @@ A sorted set (`ZSET`) is a set of unique members where every member has a floati
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | adding, reading by rank, scores, ranks, removing |
 | [2. Advanced](advanced.en.md) | range modes, leaderboards, delayed queue, rate limit, combining sets |
 | [3. Expert](expert.en.md) | command reference, encodings, precision, gotchas, interview questions |

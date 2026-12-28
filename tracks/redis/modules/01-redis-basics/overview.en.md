@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, redis-cli, key-value, expiration, data-types]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Redis basics
@@ -55,6 +55,7 @@ OK
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | starting a server, `redis-cli`, `SET`/`GET`, types, expiration, databases |
 | [2. Advanced](advanced.en.md) | the single-thread model, atomicity, `INFO` and `CONFIG`, key naming, mistakes |
 | [3. Expert](expert.en.md) | command reference, defaults, encodings, internals, gotchas, interview questions |

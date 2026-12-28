@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, transactions, multi-exec, watch, lua, scripting, functions, atomicity]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Transactions and scripting
@@ -60,6 +60,7 @@ QUEUED
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | `MULTI`/`EXEC`/`DISCARD`, errors, `WATCH`, first `EVAL` |
 | [2. Advanced](advanced.en.md) | optimistic-locking retries, script patterns, type conversion, `EVALSHA`, functions, `BUSY` |
 | [3. Expert](expert.en.md) | command and flag reference, replication of scripts, gotchas, interview questions |

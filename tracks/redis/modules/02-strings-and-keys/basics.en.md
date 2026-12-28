@@ -9,7 +9,7 @@ part: 1
 tags: [redis, string, counter, scan, conditional-write, mset]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Strings and keys: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [01 · Redis basics](../01-redis-basics/overview.en.md) · **Time:** ~1 h
 

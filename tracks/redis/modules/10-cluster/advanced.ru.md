@@ -9,7 +9,7 @@ part: 2
 tags: [redis, cluster, redis-py, resharding, ask, atomic-slot-migration, failover, readonly]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Redis Cluster: продвинутый уровень
@@ -17,6 +17,8 @@ updated: 2026-12-09
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовый](basics.ru.md) · **2. Продвинутый** · [3. Экспертный](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [базовая теория](basics.ru.md) · **Время:** ~3 ч
 

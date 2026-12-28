@@ -9,7 +9,7 @@ part: 2
 tags: [redis, hyperloglog, bitmap, geospatial, bloom-filter, probabilistic]
 versions: "Redis 8.12.2"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Вероятностные и специальные типы: основы
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовый** · [2. Продвинутый](advanced.ru.md) · [3. Экспертный](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 **Пререквизиты:** [02 · Строки и ключи](../02-strings-and-keys/overview.ru.md), [04 · Сортированные множества](../04-sorted-sets/overview.ru.md) · **Время:** ~2 ч
 

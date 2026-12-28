@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, replication, sentinel, failover, high-availability, psync, wait, replica]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Репликация и Sentinel
@@ -59,6 +59,7 @@ OK
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовый](basics.ru.md) | `REPLICAOF`, `ROLE`, `INFO replication`, только чтение, асинхронность, полная и частичная синхронизация, зачем Sentinel |
 | [2. Продвинутый](advanced.ru.md) | порядок синхронизации, буфер и дисковая или бездисковая передача, `WAIT`, `min-replicas`, цепочки, продвижение, настройка Sentinel, клиент redis-py |
 | [3. Экспертный](expert.ru.md) | справочник команд и параметров, устройство PSYNC и Sentinel, подвохи, вопросы с собеседований |

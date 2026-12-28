@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, performance, memory, pipelining, eviction, maxmemory, slowlog, latency, big-keys, encodings]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Performance and memory
@@ -65,6 +65,7 @@ print(f"{t1*1000:.0f} ms vs {t2*1000:.0f} ms")
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | pipelining, `KEYS` versus `SCAN`, `SLOWLOG`, `INFO memory`, `maxmemory` |
 | [2. Advanced](advanced.en.md) | encodings and thresholds, memory savings, eviction policies, big keys, `UNLINK`, the latency monitor |
 | [3. Expert](expert.en.md) | parameter reference, internals, gotchas, interview questions |

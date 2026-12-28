@@ -9,7 +9,7 @@ part: 3
 tags: [redis, security, acl, aclfile, tls, mtls, configuration, monitoring, hotkeys]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Security and operations: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-09
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 **Prerequisites:** [basic theory](basics.en.md) · **Time:** ~4 h
 

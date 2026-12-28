@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [redis, caching, cache-aside, ttl, eviction, maxmemory, cache-stampede, client-side-caching]
 versions: "Redis 8.12.2; redis-py 8.2.0"
 status: draft
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Caching
@@ -53,6 +53,7 @@ OK
 
 | Level | What's inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basics](basics.en.md) | cache-aside, TTL, invalidation, measuring hits |
 | [2. Advanced](advanced.en.md) | stampede, jitter, negative caching, eviction policies, client-side caching |
 | [3. Expert](expert.en.md) | policy and tracking reference, LFU internals, gotchas, interview questions |
