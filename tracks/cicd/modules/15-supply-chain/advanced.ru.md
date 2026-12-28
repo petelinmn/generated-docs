@@ -9,7 +9,7 @@ part: 3
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Цепочка поставок: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md). Workflow этого уровня проверены actionlint 1.7.12; создание и проверка attestations и подписи cosign требуют настоящего GitHub, Sigstore и реестра — поведение описано по документации GitHub и Sigstore.
 

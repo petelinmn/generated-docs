@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,ci-performance,caching,monorepo,test-sharding,flaky-tests]
 versions: "GitHub Actions, actions/cache@v6, act 0.2, Python 3.13"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Performance and monorepos: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md). The monorepo workflow was run in act 0.2 (the `catthehacker/ubuntu:act-latest` image) in a local git repository; the shard workflow was checked with actionlint 1.7.12; the scripts — Python 3.13.
 

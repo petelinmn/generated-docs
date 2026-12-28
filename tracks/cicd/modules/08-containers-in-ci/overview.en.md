@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,docker,github-actions,buildx,ghcr,service-containers,container-registry]
 versions: "GitHub Actions, docker/build-push-action@v7, setup-buildx-action@v4, login-action@v4, metadata-action@v6, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Containers in CI
@@ -79,6 +79,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | building an image, tags, publishing to GHCR, service containers for tests |
 | [2. Advanced theory](advanced.en.md) | the `type=gha` build cache, Git and path context, a job container, multiple platforms |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

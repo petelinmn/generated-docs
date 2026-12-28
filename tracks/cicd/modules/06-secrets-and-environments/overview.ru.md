@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,secrets,environments,github-token,permissions,deployment]
 versions: "GitHub Actions, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Секреты и окружения
@@ -76,6 +76,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | секреты, переменные `vars`, окружения, права `GITHUB_TOKEN` |
 | [2. Продвинутая теория](advanced.ru.md) | маскирование и его пределы, секреты в условиях, `permissions`, защита окружений, форки |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

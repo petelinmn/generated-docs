@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cd,deployment-strategies,blue-green,canary,rolling-update,feature-flags,database-migrations,rollback]
 versions: "GitHub Actions, nginx 1.27, Kubernetes Deployment, Argo Rollouts 1.10, act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Deployment strategies
@@ -68,6 +68,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | recreate, rolling, blue-green, canary, rollback — run on nginx |
 | [2. Advanced theory](advanced.en.md) | automated canary analysis, feature flags, expand/contract DB migrations, promotion across environments, Argo Rollouts |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

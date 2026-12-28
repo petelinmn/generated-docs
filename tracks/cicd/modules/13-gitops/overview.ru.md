@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cd,gitops,argocd,flux,kustomize,promotion,config-repository]
 versions: "GitHub Actions, kustomize 5.8 (kubectl 1.36), Argo CD 3.6, Flux 2.10, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # GitOps в конвейере
@@ -61,6 +61,7 @@ CI после сборки меняет `newTag` и коммитит — Argo CD
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | pull против push, репозиторий конфигурации, окружения как overlays, CI обновляет тег |
 | [2. Продвинутая теория](advanced.ru.md) | продвижение через PR, гонки пайплайнов, токены для чужого репозитория, Flux image automation и Argo CD Image Updater |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

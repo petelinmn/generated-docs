@@ -9,7 +9,7 @@ part: 2
 tags: [github-actions,reusable-workflows,composite-actions,javascript-actions,docker-actions,workflow]
 versions: "GitHub Actions (workflow_call, node24 actions), act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Reuse: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [05 · Workflow syntax](../05-workflow-syntax/basics.en.md) and [06 · Secrets and environments](../06-secrets-and-environments/basics.en.md). The workflows were checked with actionlint 1.7.12 and run locally with act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). The output shows act log lines (`[Workflow/job] | …`): on GitHub the log looks different, but the same steps run. Long paths are shortened to `…`.
 

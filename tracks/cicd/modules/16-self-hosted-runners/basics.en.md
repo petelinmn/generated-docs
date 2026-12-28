@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,self-hosted-runner,ephemeral-runner,arc,kubernetes,autoscaling]
 versions: "GitHub Actions, actions/runner, ARC gha-runner-scale-set 0.15, actionlint 1.7"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Self-hosted runners: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [03 · GitHub Actions basics](../03-github-actions-basics/basics.en.md#jobs-steps-and-runners). Registering a runner needs a repository on GitHub — it is described from the GitHub documentation. Runner selection by labels is modeled with a Python 3.13 script, state between jobs is shown in `python:3.12-slim` containers (Docker 29.6).
 

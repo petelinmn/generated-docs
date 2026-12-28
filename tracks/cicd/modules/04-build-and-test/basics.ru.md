@@ -9,7 +9,7 @@ part: 1
 tags: [ci,github-actions,matrix,caching,artifacts,test-reports,pytest]
 versions: "GitHub Actions (setup-python@v7, cache@v6, upload-artifact@v7, download-artifact@v8), Python 3.12–3.14, pytest 9.2, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Сборка и тесты в CI: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [03 · Основы GitHub Actions](../03-github-actions-basics/basics.ru.md). Workflow проверены actionlint 1.7.12 и запущены локально через act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). В выводе — строки лога act (`[Workflow/job] | …`): на GitHub лог оформлен иначе, но шаги выполняются те же. Длинные пути сокращены до `…`.
 

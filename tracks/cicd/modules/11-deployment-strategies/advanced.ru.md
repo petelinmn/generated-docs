@@ -9,7 +9,7 @@ part: 2
 tags: [cd,deployment-strategies,blue-green,canary,rolling-update,feature-flags,database-migrations,rollback]
 versions: "GitHub Actions, nginx 1.27, Kubernetes Deployment, Argo Rollouts 1.10, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Стратегии развёртывания: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md). Workflow проверены actionlint 1.7.12 и запущены локально через act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). В выводе — строки лога act (`[Workflow/job] | …`): на GitHub лог оформлен иначе, но шаги выполняются те же. Длинные пути сокращены до `…`. Шаги «deploy» в workflow — `echo`-заглушки: реальная команда зависит от платформы (kubectl, Argo Rollouts, API облака).
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,reusable-workflows,composite-actions,javascript-actions,docker-actions,workflow]
 versions: "GitHub Actions (workflow_call, node24 actions), act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Переиспользование: reusable workflows и свои actions
@@ -74,6 +74,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | reusable workflow, composite action, как вызывать и передавать данные |
 | [2. Продвинутая теория](advanced.ru.md) | outputs и матрица, секреты, права, JavaScript и Docker actions, версии |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,releases,semver,conventional-commits,changelog,release-please,trusted-publishing]
 versions: "GitHub Actions, SemVer 2.0.0, Conventional Commits 1.0.0, release-please-action@v5, gh CLI, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Releases and versioning: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md). The workflows of this level were checked with actionlint 1.7.12; release-please, publishing to PyPI and `gh release create` were not run in act — they need the real GitHub and a registry, the behavior is described from the documentation.
 

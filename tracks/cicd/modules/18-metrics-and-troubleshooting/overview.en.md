@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,github-actions,dora-metrics,ci-observability,troubleshooting,logging,flaky-tests]
 versions: "GitHub Actions, GitHub CLI, act 0.2, Python 3.13, DORA (5 metrics)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Metrics and troubleshooting
@@ -55,6 +55,7 @@ The latest failed runs and the logs of only the failed steps. Details are in the
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | DORA metrics, pipeline health, reading logs, annotations and summaries |
 | [2. Advanced theory](advanced.en.md) | metrics from the API and gh, triaging failed runs, debug logs, reruns |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

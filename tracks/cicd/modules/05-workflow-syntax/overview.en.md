@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,expressions,contexts,concurrency,path-filters,workflow]
 versions: "GitHub Actions, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Workflow syntax
@@ -71,6 +71,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | expressions, contexts, environment variables, functions, event filters |
 | [2. Advanced theory](advanced.en.md) | needs results, a dynamic matrix, inputs, concurrency, path filters and required checks |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

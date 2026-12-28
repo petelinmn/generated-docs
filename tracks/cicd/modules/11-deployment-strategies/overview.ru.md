@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cd,deployment-strategies,blue-green,canary,rolling-update,feature-flags,database-migrations,rollback]
 versions: "GitHub Actions, nginx 1.27, Kubernetes Deployment, Argo Rollouts 1.10, act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Стратегии развёртывания
@@ -68,6 +68,7 @@ echo "proxy -> $target"
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | recreate, rolling, blue-green, canary, откат — с запуском на nginx |
 | [2. Продвинутая теория](advanced.ru.md) | автоматический анализ канарейки, feature flags, миграции БД expand/contract, продвижение по окружениям, Argo Rollouts |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

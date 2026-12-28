@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [git,branching-strategy,pull-request,trunk-based-development,git-tags,semver,conventional-commits,branch-protection]
 versions: "Git 2.53, GitHub (rulesets, branch protection)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Git для CI/CD
@@ -55,6 +55,7 @@ $ git push -u origin feature/login     # then open a pull request
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | ветки, слияние, конфликты, pull request, теги |
 | [2. Продвинутая теория](advanced.ru.md) | стратегии ветвления, способы слияния, защита веток, Conventional Commits, force push |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

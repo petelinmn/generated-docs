@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,github-actions,matrix,caching,artifacts,test-reports,pytest]
 versions: "GitHub Actions (setup-python@v7, cache@v6, upload-artifact@v7, download-artifact@v8), Python 3.12–3.14, pytest 9.2, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Сборка и тесты в CI
@@ -89,6 +89,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | типовой CI-job, проект и тесты, матрица версий, кэш pip, артефакты |
 | [2. Продвинутая теория](advanced.ru.md) | include/exclude, fail-fast, actions/cache и restore-keys, артефакты между jobs, отчёты тестов |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

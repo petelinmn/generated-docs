@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,ci-performance,caching,monorepo,test-sharding,flaky-tests]
 versions: "GitHub Actions, actions/cache@v6, act 0.2, Python 3.13"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Скорость и монорепозитории: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [04 · Сборка и тесты](../04-build-and-test/basics.ru.md) и [05 · Синтаксис workflow](../05-workflow-syntax/basics.ru.md). Скрипты запускались на Python 3.13.
 

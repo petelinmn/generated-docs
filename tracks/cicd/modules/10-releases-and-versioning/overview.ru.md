@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,cd,releases,semver,conventional-commits,changelog,release-please,trusted-publishing]
 versions: "GitHub Actions, SemVer 2.0.0, Conventional Commits 1.0.0, release-please-action@v5, gh CLI, act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Релизы и версии
@@ -93,6 +93,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | semver, теги, workflow релиза по тегу, Conventional Commits, changelog |
 | [2. Продвинутая теория](advanced.ru.md) | release-please и semantic-release, публикация в PyPI через OIDC, ручной релиз, release notes, неизменяемые релизы |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

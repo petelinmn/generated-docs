@@ -9,7 +9,7 @@ part: 3
 tags: [cd,gitops,argocd,flux,kustomize,promotion,config-repository]
 versions: "GitHub Actions, kustomize 5.8 (kubectl 1.36), Argo CD 3.6, Flux 2.10, actionlint 1.7.12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # GitOps в конвейере: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [08 · Контейнеры в CI](../08-containers-in-ci/basics.ru.md) и [Kubernetes: Kustomize](../../../kubernetes/modules/14-kustomize/basics.ru.md). Манифесты рендерились `kubectl kustomize` (kubectl 1.36.1, kustomize 5.8.1) без кластера; git-операции выполнялись в локальных репозиториях. Агент GitOps в этом модуле не запускался — его работа показана в [Kubernetes: GitOps](../../../kubernetes/modules/20-gitops/basics.ru.md).
 

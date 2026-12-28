@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Supply chain
@@ -55,6 +55,7 @@ With `id-token: write` and `attestations: write` permissions this creates signed
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | what a supply chain is, checksums, SBOM, provenance, SLSA levels |
 | [2. Advanced theory](advanced.en.md) | GitHub artifact attestations, keyless cosign signing, SBOM in CI, verification before deployment |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

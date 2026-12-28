@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,gitlab-ci,pipelines,rules,ci-components,review-apps]
 versions: "GitLab CI/CD 19.x, GitLab Runner, python:3.12-slim, docker:29"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # GitLab CI/CD: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md). All snippets were checked with GitLab's JSON schema (`validate.py` from the basic theory; for the component template the part after `---` is checked), they were not run in GitLab.
 

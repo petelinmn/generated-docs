@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,quality-gates,linting,code-coverage,sast,codeql,dependabot,dependency-scanning]
 versions: "GitHub Actions, ruff 0.17.6, pytest-cov 7.1, codeql-action@v4, dependency-review-action@v5, act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Quality gates
@@ -80,6 +80,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | линтер, форматтер, порог покрытия, обязательные проверки |
 | [2. Продвинутая теория](advanced.ru.md) | SAST с CodeQL, проверка зависимостей в PR, Dependabot и Renovate |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

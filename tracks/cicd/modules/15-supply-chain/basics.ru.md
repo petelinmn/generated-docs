@@ -9,7 +9,7 @@ part: 3
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Цепочка поставок: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [10 · Релизы и версии](../10-releases-and-versioning/basics.ru.md) и [14 · Безопасность конвейера](../14-pipeline-security/basics.ru.md). Контрольные суммы считались на wheel пакета `learn-calc` из модуля 10; SBOM и provenance создавал BuildKit 0.31 (Docker 29.6), их разбор — скриптом на Python.
 

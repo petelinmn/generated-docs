@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,cd,gitlab-ci,pipelines,rules,ci-components,review-apps]
 versions: "GitLab CI/CD 19.x, GitLab Runner, python:3.12-slim, docker:29"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # GitLab CI/CD
@@ -59,6 +59,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | `.gitlab-ci.yml`, stages, jobs, rules, variables, cache and artifacts, comparison with GitHub Actions |
 | [2. Advanced theory](advanced.en.md) | a DAG with `needs`, `parallel:matrix`, review apps and environments, parent-child pipelines, CI/CD components, OIDC |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

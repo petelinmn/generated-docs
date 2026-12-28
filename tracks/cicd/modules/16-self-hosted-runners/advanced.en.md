@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,self-hosted-runner,ephemeral-runner,arc,kubernetes,autoscaling]
 versions: "GitHub Actions, actions/runner, ARC gha-runner-scale-set 0.15, actionlint 1.7"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Self-hosted runners: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md). The workflow was checked with actionlint 1.7.12, the values file by parsing the YAML; installing ARC needs a cluster and a GitHub App — the commands and fields come from the GitHub documentation and the `values.yaml` of the `gha-runner-scale-set` 0.15.1 chart.
 

@@ -9,7 +9,7 @@ part: 2
 tags: [ci,quality-gates,linting,code-coverage,sast,codeql,dependabot,dependency-scanning]
 versions: "GitHub Actions, ruff 0.17.6, pytest-cov 7.1, codeql-action@v4, dependency-review-action@v5, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Quality gates: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [основы](basics.ru.md). Workflow ниже проверены actionlint 1.7.12; CodeQL, dependency review и Dependabot работают только на GitHub и в act не запускались — их проверяют в своём тестовом репозитории.
 

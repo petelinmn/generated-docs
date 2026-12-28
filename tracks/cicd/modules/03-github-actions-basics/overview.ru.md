@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,workflow,runner,ci,yaml,github-token]
 versions: "GitHub Actions (actions/checkout@v7, setup-python@v7), act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Основы GitHub Actions
@@ -66,6 +66,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | workflow, события, jobs и steps, раннеры, actions, логи |
 | [2. Продвинутая теория](advanced.ru.md) | граф jobs, outputs, файлы окружения, команды workflow, условия, оболочка |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

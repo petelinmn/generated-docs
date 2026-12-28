@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,quality-gates,linting,code-coverage,sast,codeql,dependabot,dependency-scanning]
 versions: "GitHub Actions, ruff 0.17.6, pytest-cov 7.1, codeql-action@v4, dependency-review-action@v5, act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Quality gates
@@ -80,6 +80,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | a linter, a formatter, a coverage threshold, required checks |
 | [2. Advanced theory](advanced.en.md) | SAST with CodeQL, dependency review in PRs, Dependabot and Renovate |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

@@ -9,7 +9,7 @@ part: 2
 tags: [ci,docker,github-actions,buildx,ghcr,service-containers,container-registry]
 versions: "GitHub Actions, docker/build-push-action@v7, setup-buildx-action@v4, login-action@v4, metadata-action@v6, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Containers in CI: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [04 · Build and test in CI](../04-build-and-test/basics.en.md) and [Docker: Dockerfile](../../../docker/modules/03-dockerfile/overview.en.md). The workflows were checked with actionlint 1.7.12 and run locally with act 0.2.99 (`act -P ubuntu-latest=catthehacker/ubuntu:act-latest`). The output shows act log lines (`[Workflow/job] | …`): on GitHub the log looks different, but the same steps run. Long paths are shortened to `…`. In act the image is built in your machine's Docker, so the example uses the `docker` driver and a tag with the `learn/` prefix; the image was removed after the check.
 

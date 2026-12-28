@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,dora-metrics,ci-observability,troubleshooting,logging,flaky-tests]
 versions: "GitHub Actions, GitHub CLI, act 0.2, Python 3.13, DORA (5 metrics)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Metrics and troubleshooting: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md). The pipeline metrics were computed on a sample file in the `gh run list --json` output format; the log classifier — on sample logs; the `gh` commands and REST API are described from the GitHub CLI and REST API documentation.
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,workflow,runner,ci,yaml,github-token]
 versions: "GitHub Actions (actions/checkout@v7, setup-python@v7), act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # GitHub Actions basics
@@ -66,6 +66,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | workflows, events, jobs and steps, runners, actions, logs |
 | [2. Advanced theory](advanced.en.md) | the job graph, outputs, environment files, workflow commands, conditions, the shell |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

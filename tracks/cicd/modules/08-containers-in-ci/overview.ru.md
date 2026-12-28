@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,docker,github-actions,buildx,ghcr,service-containers,container-registry]
 versions: "GitHub Actions, docker/build-push-action@v7, setup-buildx-action@v4, login-action@v4, metadata-action@v6, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Контейнеры в CI
@@ -79,6 +79,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | сборка образа, теги, публикация в GHCR, service containers для тестов |
 | [2. Продвинутая теория](advanced.ru.md) | кэш сборки `type=gha`, контекст Git и путь, job-контейнер, несколько платформ |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

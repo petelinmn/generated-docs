@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,dora-metrics,ci-observability,troubleshooting,logging,flaky-tests]
 versions: "GitHub Actions, GitHub CLI, act 0.2, Python 3.13, DORA (5 metrics)"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Метрики и диагностика: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md). Метрики конвейера считались по учебному файлу в формате вывода `gh run list --json`; классификатор логов — на учебных логах; команды `gh` и REST API описаны по документации GitHub CLI и REST API.
 

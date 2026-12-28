@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,ci-performance,caching,monorepo,test-sharding,flaky-tests]
 versions: "GitHub Actions, actions/cache@v6, act 0.2, Python 3.13"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Performance and monorepos: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [04 · Build and test](../04-build-and-test/basics.en.md) and [05 · Workflow syntax](../05-workflow-syntax/basics.en.md). The scripts were run on Python 3.13.
 

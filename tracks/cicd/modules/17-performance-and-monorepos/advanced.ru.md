@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,ci-performance,caching,monorepo,test-sharding,flaky-tests]
 versions: "GitHub Actions, actions/cache@v6, act 0.2, Python 3.13"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Скорость и монорепозитории: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md). Workflow монорепозитория запускался в act 0.2 (образ `catthehacker/ubuntu:act-latest`) в локальном git-репозитории; workflow с шардами проверен actionlint 1.7.12; скрипты — Python 3.13.
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,cd,gitlab-ci,pipelines,rules,ci-components,review-apps]
 versions: "GitLab CI/CD 19.x, GitLab Runner, python:3.12-slim, docker:29"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # GitLab CI/CD
@@ -59,6 +59,7 @@ test:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | `.gitlab-ci.yml`, stages, jobs, rules, переменные, кэш и артефакты, сравнение с GitHub Actions |
 | [2. Продвинутая теория](advanced.ru.md) | DAG через `needs`, `parallel:matrix`, review apps и окружения, parent-child пайплайны, CI/CD components, OIDC |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

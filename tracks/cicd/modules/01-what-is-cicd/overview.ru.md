@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci-cd,ci,continuous-delivery,continuous-deployment,pipeline,artifact,trunk-based-development]
 versions: "GitHub Actions (actions/checkout@v7, setup-python@v7), act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Что такое CI/CD
@@ -66,6 +66,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | CI, delivery и deployment, конвейер локально и в GitHub Actions |
 | [2. Продвинутая теория](advanced.ru.md) | принципы конвейера, «собрать один раз», trunk-based development, окружения |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

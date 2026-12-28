@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,dora-metrics,ci-observability,troubleshooting,logging,flaky-tests]
 versions: "GitHub Actions, GitHub CLI, act 0.2, Python 3.13, DORA (5 metrics)"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Метрики и диагностика: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [01 · Что такое CI/CD](../01-what-is-cicd/expert.ru.md#метрики-dora) и [03 · Основы GitHub Actions](../03-github-actions-basics/basics.ru.md). Метрики считались скриптами на Python 3.13 по учебным данным; workflow с аннотациями запускался в act 0.2.
 

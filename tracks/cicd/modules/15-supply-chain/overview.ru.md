@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Цепочка поставок
@@ -55,6 +55,7 @@ updated: 2026-12-07
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | что такое цепочка поставок, контрольные суммы, SBOM, provenance, уровни SLSA |
 | [2. Продвинутая теория](advanced.ru.md) | artifact attestations GitHub, подпись cosign без ключей, SBOM в CI, проверка перед выкладкой |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,cd,releases,semver,conventional-commits,changelog,release-please,trusted-publishing]
 versions: "GitHub Actions, SemVer 2.0.0, Conventional Commits 1.0.0, release-please-action@v5, gh CLI, act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Releases and versioning
@@ -93,6 +93,7 @@ Details are in the [basic theory](basics.en.md).
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | semver, tags, a tag-triggered release workflow, Conventional Commits, a changelog |
 | [2. Advanced theory](advanced.en.md) | release-please and semantic-release, publishing to PyPI via OIDC, manual releases, release notes, immutable releases |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

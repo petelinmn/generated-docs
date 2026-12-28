@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,gitlab-ci,pipelines,rules,ci-components,review-apps]
 versions: "GitLab CI/CD 19.x, GitLab Runner, python:3.12-slim, docker:29"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # GitLab CI/CD: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md). Все фрагменты проверены JSON-схемой GitLab (`validate.py` из базовой теории; у шаблона компонента проверяется часть после `---`), в GitLab не запускались.
 

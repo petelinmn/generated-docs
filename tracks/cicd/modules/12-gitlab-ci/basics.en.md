@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,gitlab-ci,pipelines,rules,ci-components,review-apps]
 versions: "GitLab CI/CD 19.x, GitLab Runner, python:3.12-slim, docker:29"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # GitLab CI/CD: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [03 · GitHub Actions basics](../03-github-actions-basics/basics.en.md) and [04 · Build and test in CI](../04-build-and-test/basics.en.md). GitLab itself was not run in this module: the gitlab-ci-local runner is not available in the generation environment. So every `.gitlab-ci.yml` was checked against GitLab's official JSON schema (`ci.json` from the gitlab-org/gitlab repository, the same file GitLab's editor uses), and the job scripts were run in the same images with `docker run`. The semantics (which jobs `rules` put into a pipeline) are described from the GitLab 19.x documentation. The example is the `shop` project from module 04.
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,github-actions,ci-performance,caching,monorepo,test-sharding,flaky-tests]
 versions: "GitHub Actions, actions/cache@v6, act 0.2, Python 3.13"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Performance and monorepos
@@ -61,6 +61,7 @@ The aggregate job passes if the tests succeeded or were not needed. Details are 
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | where time goes, the critical path, caching, building only what changed |
 | [2. Advanced theory](advanced.en.md) | a monorepo and affected packages, an aggregate check, test splitting, flaky tests |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

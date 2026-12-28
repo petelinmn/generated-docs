@@ -9,7 +9,7 @@ part: 3
 tags: [ci,supply-chain,slsa,sbom,provenance,attestation,sigstore,cosign]
 versions: "GitHub Actions, actions/attest@v4, cosign 3.1, Syft (anchore/sbom-action@v0), Docker BuildKit 0.31, SLSA 1.x"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Supply chain: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [10 · Releases and versioning](../10-releases-and-versioning/basics.en.md) and [14 · Pipeline security](../14-pipeline-security/basics.en.md). The checksums were computed on the wheel of the `learn-calc` package from module 10; BuildKit 0.31 (Docker 29.6) created the SBOM and provenance, a Python script parses them.
 

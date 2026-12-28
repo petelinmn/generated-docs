@@ -9,7 +9,7 @@ part: 3
 tags: [ci,security,github-actions,script-injection,oidc,pull-request-target,sha-pinning,least-privilege]
 versions: "GitHub Actions, actions/checkout v7.0.1, aws-actions/configure-aws-credentials@v6, actionlint 1.7.12, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Pipeline security: advanced
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 [Русский](advanced.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on the [basic theory](basics.en.md). The workflows of this level were checked with actionlint 1.7.12; OIDC and `pull_request_target` cannot be reproduced in act (no real GitHub and cloud) — the behavior is per the GitHub documentation. Matching `sub` against a trust policy was checked with a script.
 

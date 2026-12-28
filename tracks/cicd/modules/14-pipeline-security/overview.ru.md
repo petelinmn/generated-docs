@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,security,github-actions,script-injection,oidc,pull-request-target,sha-pinning,least-privilege]
 versions: "GitHub Actions, actions/checkout v7.0.1, aws-actions/configure-aws-credentials@v6, actionlint 1.7.12, act 0.2.99"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Безопасность конвейера
@@ -64,6 +64,7 @@ Job `vulnerable` выполнит команды из заголовка PR, `sa
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | инъекции в `run`, минимальные права, закрепление по SHA, секреты и форки |
 | [2. Продвинутая теория](advanced.ru.md) | OIDC вместо ключей, доверительные политики, `pull_request_target` и `workflow_run`, persist-credentials, политики организации |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

@@ -9,7 +9,7 @@ part: 3
 tags: [ci,security,github-actions,script-injection,oidc,pull-request-target,sha-pinning,least-privilege]
 versions: "GitHub Actions, actions/checkout v7.0.1, aws-actions/configure-aws-credentials@v6, actionlint 1.7.12, act 0.2.99"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-28
 ---
 
 # Безопасность конвейера: продвинутая теория
@@ -17,6 +17,8 @@ updated: 2026-12-04
 🌐 **Русский** · [English](advanced.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [базовую теорию](basics.ru.md). Workflow этого уровня проверены actionlint 1.7.12; OIDC и `pull_request_target` в act не воспроизводятся (нет настоящего GitHub и облака) — поведение по документации GitHub. Сопоставление `sub` с доверительной политикой проверено скриптом.
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cd,gitops,argocd,flux,kustomize,promotion,config-repository]
 versions: "GitHub Actions, kustomize 5.8 (kubectl 1.36), Argo CD 3.6, Flux 2.10, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # GitOps in the pipeline
@@ -61,6 +61,7 @@ After the build CI changes `newTag` and commits — Argo CD or Flux rolls it out
 
 | Level | What is inside |
 |---|---|
+| [Practicum](practice.en.md) | all commands of the module in order with comments: from an empty terminal to cleaning up |
 | [1. Basic theory](basics.en.md) | pull versus push, a config repository, environments as overlays, CI updates the tag |
 | [2. Advanced theory](advanced.en.md) | promotion through PRs, pipeline races, tokens for another repository, Flux image automation and Argo CD Image Updater |
 | [3. Expert theory](expert.en.md) | reference, internals, gotchas, interview questions |

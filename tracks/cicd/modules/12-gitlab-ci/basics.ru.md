@@ -9,7 +9,7 @@ part: 2
 tags: [ci,cd,gitlab-ci,pipelines,rules,ci-components,review-apps]
 versions: "GitLab CI/CD 19.x, GitLab Runner, python:3.12-slim, docker:29"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # GitLab CI/CD: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [03 · Основы GitHub Actions](../03-github-actions-basics/basics.ru.md) и [04 · Сборка и тесты в CI](../04-build-and-test/basics.ru.md). GitLab в этом модуле не запускался: локальный раннер gitlab-ci-local недоступен в среде генерации. Поэтому каждый `.gitlab-ci.yml` проверен по официальной JSON-схеме GitLab (`ci.json` из репозитория gitlab-org/gitlab, тот же файл использует редактор GitLab), а скрипты jobs запущены в тех же образах через `docker run`. Семантика (какие jobs попадут в пайплайн по `rules`) описана по документации GitLab 19.x. Пример — проект `shop` из модуля 04.
 

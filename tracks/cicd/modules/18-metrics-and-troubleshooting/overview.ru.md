@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ci,github-actions,dora-metrics,ci-observability,troubleshooting,logging,flaky-tests]
 versions: "GitHub Actions, GitHub CLI, act 0.2, Python 3.13, DORA (5 metrics)"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Метрики и диагностика
@@ -55,6 +55,7 @@ gh run view <run-id> --log-failed
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | метрики DORA, здоровье конвейера, чтение логов, аннотации и сводки |
 | [2. Продвинутая теория](advanced.ru.md) | метрики из API и gh, разбор упавших запусков, debug-логи, перезапуски |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

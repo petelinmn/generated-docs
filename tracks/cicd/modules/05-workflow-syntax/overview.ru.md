@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [github-actions,expressions,contexts,concurrency,path-filters,workflow]
 versions: "GitHub Actions, act 0.2.99, actionlint 1.7.12"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-28
 ---
 
 # Синтаксис workflow
@@ -71,6 +71,7 @@ jobs:
 
 | Уровень | Что внутри |
 |---|---|
+| [Практикум](practice.ru.md) | все команды модуля подряд с комментариями: от пустого терминала до очистки |
 | [1. Базовая теория](basics.ru.md) | выражения, контексты, переменные окружения, функции, фильтры событий |
 | [2. Продвинутая теория](advanced.ru.md) | результаты needs, динамическая матрица, inputs, concurrency, фильтры путей и обязательные проверки |
 | [3. Экспертная теория](expert.ru.md) | справочник, внутреннее устройство, подвохи, вопросы с собеседований |

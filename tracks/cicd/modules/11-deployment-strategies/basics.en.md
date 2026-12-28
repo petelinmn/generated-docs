@@ -9,7 +9,7 @@ part: 2
 tags: [cd,deployment-strategies,blue-green,canary,rolling-update,feature-flags,database-migrations,rollback]
 versions: "GitHub Actions, nginx 1.27, Kubernetes Deployment, Argo Rollouts 1.10, act 0.2.99"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Deployment strategies: basics
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 [Русский](basics.ru.md) · **English**
 
 **Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+
+**Practicum:** the module's commands step by step, from an empty terminal to cleaning up, are in the [practicum](practice.en.md).
 
 Builds on [06 · Secrets and environments](../06-secrets-and-environments/basics.en.md). The examples ran on Docker 29 with the `nginx:1.27-alpine` and `python:3.12-alpine` images; containers are named `learn-*`, the proxy listens on free port 18111. The output is from real runs.
 

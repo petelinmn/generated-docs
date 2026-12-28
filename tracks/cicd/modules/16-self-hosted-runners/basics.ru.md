@@ -9,7 +9,7 @@ part: 3
 tags: [ci,github-actions,self-hosted-runner,ephemeral-runner,arc,kubernetes,autoscaling]
 versions: "GitHub Actions, actions/runner, ARC gha-runner-scale-set 0.15, actionlint 1.7"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Self-hosted раннеры: базовая теория
@@ -17,6 +17,8 @@ updated: 2026-12-24
 🌐 **Русский** · [English](basics.en.md)
 
 **Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+
+**Практикум:** команды модуля по шагам, от пустого терминала до очистки, — в [практикуме](practice.ru.md).
 
 Опирается на [03 · Основы GitHub Actions](../03-github-actions-basics/basics.ru.md#jobs-steps-и-раннеры). Регистрация раннера требует репозитория на GitHub — она описана по документации GitHub. Выбор раннера по меткам смоделирован скриптом на Python 3.13, состояние между заданиями показано в контейнерах `python:3.12-slim` (Docker 29.6).
 
