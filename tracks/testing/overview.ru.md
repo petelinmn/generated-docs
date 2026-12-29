@@ -62,6 +62,7 @@ updated: 2026-12-28
 ## Связанные треки
 
 - [C#](../csharp/overview.ru.md) — xUnit и модульные тесты в C#-модулях
+- [WPF: тестирование](../wpf/modules/18-testing/overview.ru.md) — view model, элементы в STA, UI Automation
 - [Python](../python/overview.ru.md) — pytest в Python-модулях
 - [Проектирование ПО](../software-design/overview.ru.md) — тестируемый дизайн, внедрение зависимостей
 - [CI/CD](../cicd/overview.ru.md) — тесты в конвейере

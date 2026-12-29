@@ -130,6 +130,7 @@ C# — статически типизированный объектно-ори
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [WPF](../wpf/overview.ru.md) — настольные приложения Windows
 
 ## Источники
 

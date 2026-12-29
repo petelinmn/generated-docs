@@ -57,6 +57,7 @@
 | `csharp`, `system-design` | .NET 11 SDK | готовые проекты: `dotnet test` в папке `code/` материала |
 | `cloud` | .NET 11 SDK; Azure CLI и Azurite для части примеров | вручную по тексту |
 | `react`, `angular` | Node.js 24 и проект Vite или Angular CLI | вручную по тексту |
+| `wpf` | Windows и .NET 10 SDK | вручную по тексту |
 | `docker` | Docker | команды из текста |
 | `kubernetes` | Docker, `kubectl`, `kind`, `helm` | команды и манифесты из текста |
 | `linux` | Linux: WSL, виртуальная машина или контейнер | команды из текста |

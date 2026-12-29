@@ -79,4 +79,5 @@ on change:   7 writes
 - [Next module: data and architecture](../07-data-and-architecture/overview.en.md)
 - [Performance](../13-performance/overview.en.md)
 - [React](../../../react/overview.en.md)
+- [WPF: XAML](../../../wpf/modules/02-xaml/overview.en.md), [layout](../../../wpf/modules/03-layout/overview.en.md)
 - [Track glossary](../../glossary.en.md)

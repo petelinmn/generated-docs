@@ -89,6 +89,7 @@ Blazor — часть ASP.NET Core для веб-интерфейсов на C#.
 ## Связанные треки
 
 - [C#](../csharp/overview.ru.md) — язык, ASP.NET Core, EF Core и тестирование
+- [WPF](../wpf/overview.ru.md) — настольный интерфейс на C# и XAML
 - [React](../react/overview.ru.md), [Angular](../angular/overview.ru.md) — те же идеи компонентов на TypeScript
 - [Тестирование](../testing/overview.ru.md)
 

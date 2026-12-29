@@ -57,6 +57,7 @@ Start such a stand with `python labs/lab.py up opensearch 07`.
 | `csharp`, `system-design` | .NET 11 SDK | ready projects: `dotnet test` in the material's `code/` folder |
 | `cloud` | .NET 11 SDK; Azure CLI and Azurite for some examples | by hand, following the text |
 | `react`, `angular` | Node.js 24 and a Vite or Angular CLI project | by hand, following the text |
+| `wpf` | Windows and the .NET 10 SDK | by hand, following the text |
 | `docker` | Docker | the commands from the text |
 | `kubernetes` | Docker, `kubectl`, `kind`, `helm` | the commands and manifests from the text |
 | `linux` | Linux: WSL, a virtual machine or a container | the commands from the text |

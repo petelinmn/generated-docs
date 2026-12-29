@@ -62,6 +62,7 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 ## Related tracks
 
 - [C#](../csharp/overview.en.md) — xUnit and unit tests in the C# modules
+- [WPF: testing](../wpf/modules/18-testing/overview.en.md) — view models, elements in STA, UI Automation
 - [Python](../python/overview.en.md) — pytest in the Python modules
 - [Software design](../software-design/overview.en.md) — testable design, dependency injection
 - [CI/CD](../cicd/overview.en.md) — tests in the pipeline

@@ -89,6 +89,7 @@ Modules are generated at level 6 by default: theory, quiz, exercises, code and t
 ## Related tracks
 
 - [C#](../csharp/overview.en.md) — the language, ASP.NET Core, EF Core and testing
+- [WPF](../wpf/overview.en.md) — a desktop interface in C# and XAML
 - [React](../react/overview.en.md), [Angular](../angular/overview.en.md) — the same component ideas in TypeScript
 - [Testing](../testing/overview.en.md)
 

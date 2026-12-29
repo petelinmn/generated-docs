@@ -82,6 +82,7 @@ Modules are generated at detail level **4** (theory and self-check) by default, 
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [WPF](../wpf/overview.en.md) — MVVM and commands in desktop applications
 
 ## Sources
 

@@ -79,4 +79,5 @@ on change:   7 writes
 - [Следующий модуль: данные и архитектура](../07-data-and-architecture/overview.ru.md)
 - [Производительность](../13-performance/overview.ru.md)
 - [React](../../../react/overview.ru.md)
+- [WPF: XAML](../../../wpf/modules/02-xaml/overview.ru.md), [компоновка](../../../wpf/modules/03-layout/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)

@@ -130,6 +130,7 @@ Default detail level for modules: **6** (all levels), see [detail levels](../../
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [WPF](../wpf/overview.en.md) — Windows desktop applications
 
 ## Sources
 

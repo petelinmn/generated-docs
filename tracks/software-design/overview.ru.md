@@ -82,6 +82,7 @@ updated: 2026-12-28
 - [MongoDB](../mongodb/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [WPF](../wpf/overview.ru.md) — MVVM и команды в настольных приложениях
 
 ## Источники
 
