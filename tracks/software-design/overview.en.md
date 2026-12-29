@@ -9,7 +9,7 @@ tags: [software-design, design-patterns, solid, gof, architecture, refactoring]
 versions: "C# 15 (.NET 11); Python 3.12+"
 default_level: 4
 status: verified
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Software design: principles and patterns
@@ -83,6 +83,7 @@ Modules are generated at detail level **4** (theory and self-check) by default, 
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Unity](../unity/overview.en.md)
 - [WPF](../wpf/overview.en.md) — MVVM and commands in desktop applications
+- [Windows Forms](../winforms/overview.en.md) — events and MVP in desktop applications
 
 ## Sources
 

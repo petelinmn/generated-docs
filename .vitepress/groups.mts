@@ -3,7 +3,7 @@ import type { Lang } from './sidebar.mts'
 // Track groups for the navigation menu. Keep in sync with the tables in README.ru.md / README.en.md.
 export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = [
   { title: { ru: 'Computer Science', en: 'Computer Science' }, tracks: ['algorithms', 'computer-architecture', 'operating-systems', 'networks', 'theory-of-computation', 'compilers'] },
-  { title: { ru: 'Языки', en: 'Languages' }, tracks: ['csharp', 'aspnet-core', 'entity-framework-core', 'blazor', 'unity', 'wpf', 'javascript', 'typescript', 'react', 'rxjs', 'angular', 'python', 'golang', 'rust'] },
+  { title: { ru: 'Языки', en: 'Languages' }, tracks: ['csharp', 'aspnet-core', 'entity-framework-core', 'blazor', 'unity', 'wpf', 'winforms', 'javascript', 'typescript', 'react', 'rxjs', 'angular', 'python', 'golang', 'rust'] },
   { title: { ru: 'Реляционные базы данных', en: 'Relational databases' }, tracks: ['sql', 'postgresql', 'mssql', 'oracle', 'plsql', 'databases-internals'] },
   { title: { ru: 'NoSQL и аналитика', en: 'NoSQL and analytics' }, tracks: ['mongodb', 'redis', 'opensearch', 'clickhouse'] },
   { title: { ru: 'Сообщения и API', en: 'Messaging and APIs' }, tracks: ['kafka', 'rabbitmq', 'grpc-and-protobuf'] },
@@ -15,7 +15,7 @@ export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = 
 
 // A child track is shown inside its parent track: keep it right after the parent in its group.
 export const parentTrack: Record<string, string> = {
-  'aspnet-core': 'csharp', 'entity-framework-core': 'csharp', blazor: 'csharp', unity: 'csharp', wpf: 'csharp',
+  'aspnet-core': 'csharp', 'entity-framework-core': 'csharp', blazor: 'csharp', unity: 'csharp', wpf: 'csharp', winforms: 'csharp',
   typescript: 'javascript', react: 'javascript', rxjs: 'javascript', angular: 'javascript',
   plsql: 'oracle',
   claude: 'llm',

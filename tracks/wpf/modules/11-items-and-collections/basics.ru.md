@@ -153,6 +153,7 @@ group Kazan: 2
 
 ## Связанные материалы
 
+- [Windows Forms: списки и ввод](../../../winforms/modules/04-lists-and-input/basics.ru.md)
 - [05 · Привязка данных](../05-data-binding/advanced.ru.md)
 
 ## Источники

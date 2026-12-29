@@ -153,6 +153,7 @@ No: the filter is not re-evaluated on property changes. Call `view.Refresh()` or
 
 ## Related materials
 
+- [Windows Forms: lists and input](../../../winforms/modules/04-lists-and-input/basics.en.md)
 - [05 · Data binding](../05-data-binding/advanced.en.md)
 
 ## Sources

@@ -1,0 +1,240 @@
+---
+title: "Exercises: Forms and dialogs"
+lang: en
+track: winforms
+kind: module
+doc: exercises
+slug: 05-forms-and-dialogs
+part: 1
+tags: [winforms, modal-dialog, dialogresult, owner, taskdialog]
+versions: ".NET 10"
+status: draft
+updated: 2026-12-29
+---
+
+# Exercises: Forms and dialogs
+
+🌐 [Русский](exercises.ru.md) · **English**
+
+> Solve it yourself before opening the hints. Solutions are under spoilers. The base is the `OrderDesk` project from the [first module](../01-first-app/basics.en.md#preparation).
+
+## 1. 🟢 An order dialog
+
+**Task:** a dialog with a name box, OK and Cancel; the main form prints the result.
+
+**Expected result:**
+
+```text
+before ShowDialog
+after ShowDialog: OK, customer=Anna, disposed=False
+before ShowDialog
+after ShowDialog: Cancel, customer=Boris, disposed=False
+```
+
+<details><summary>Hint</summary>
+
+`DialogResult`, `AcceptButton`, `using`.
+
+</details>
+
+<details><summary>Solution</summary>
+
+```csharp
+namespace OrderDesk;
+
+public sealed class OrderDialog : Form
+{
+    private readonly TextBox _customer = new() { Location = new Point(12, 12), Width = 200 };
+
+    public OrderDialog()
+    {
+        Text = "New order";
+        ClientSize = new Size(224, 80);
+        FormBorderStyle = FormBorderStyle.FixedDialog;
+        MaximizeBox = MinimizeBox = false;
+        StartPosition = FormStartPosition.CenterParent;
+
+        var ok = new Button { Text = "OK", Location = new Point(56, 45), DialogResult = DialogResult.OK };
+        var cancel = new Button { Text = "Cancel", Location = new Point(137, 45), DialogResult = DialogResult.Cancel };
+        Controls.AddRange(_customer, ok, cancel);
+        AcceptButton = ok;
+        CancelButton = cancel;
+    }
+
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public string Customer
+    {
+        get => _customer.Text;
+        set => _customer.Text = value;
+    }
+
+    // Stands in for the user: fills the box and presses a button once the dialog is open.
+    public void Simulate(string customer, bool accept) => Shown += (_, _) => BeginInvoke(() =>
+    {
+        Customer = customer;
+        ((Button)(accept ? AcceptButton! : CancelButton!)).PerformClick();
+    });
+}
+
+public class MainForm : Form
+{
+    public MainForm()
+    {
+        Text = "Order desk";
+
+        Shown += (_, _) =>
+        {
+            Ask("Anna", accept: true);
+            Ask("Boris", accept: false);
+        };
+    }
+
+    private void Ask(string typed, bool accept)
+    {
+        using var dialog = new OrderDialog();
+        dialog.Simulate(typed, accept);
+        Console.WriteLine("before ShowDialog");
+        var result = dialog.ShowDialog(this);
+        Console.WriteLine($"after ShowDialog: {result}, customer={dialog.Customer}, disposed={dialog.IsDisposed}");
+    }
+}
+```
+
+</details>
+
+## 2. 🟡 A single search window
+
+**Task:** a repeated call returns the same window, results arrive as an event.
+
+**Expected result:**
+
+```text
+same window: True, owned: 1
+main got: Anna
+new after close: True
+  search closing: FormOwnerClosing
+main closed, search disposed: False
+```
+
+<details><summary>Hint</summary>
+
+`IsDisposed`, `Show(this)`.
+
+</details>
+
+<details><summary>Solution</summary>
+
+```csharp
+namespace OrderDesk;
+
+public sealed class SearchForm : Form
+{
+    public event EventHandler<string>? Found;
+
+    public void Search(string text) => Found?.Invoke(this, text);
+}
+
+public class MainForm : Form
+{
+    private SearchForm? _search;
+
+    public MainForm()
+    {
+        Text = "Order desk";
+
+        Shown += (_, _) =>
+        {
+            var first = ShowSearch();
+            var second = ShowSearch();
+            Console.WriteLine($"same window: {first == second}, owned: {OwnedForms.Length}");
+            first.Search("Anna");
+
+            first.Close();
+            var third = ShowSearch();
+            Console.WriteLine($"new after close: {third != first}");
+
+            third.FormClosing += (_, e) => Console.WriteLine($"  search closing: {e.CloseReason}");
+            Close();
+        };
+
+        FormClosed += (_, _) => Console.WriteLine($"main closed, search disposed: {_search?.IsDisposed ?? true}");
+    }
+
+    private SearchForm ShowSearch()
+    {
+        if (_search is null || _search.IsDisposed)
+        {
+            _search = new SearchForm { Text = "Search" };
+            _search.Found += (_, text) => Console.WriteLine($"main got: {text}");
+            _search.Show(this);
+        }
+        _search.Activate();
+        return _search;
+    }
+}
+```
+
+</details>
+
+## 3. 🔴 Confirm deletion
+
+**Task:** ask for confirmation with a "Delete" button, cancel by default.
+
+**Expected result:**
+
+```text
+chosen: Delete, same object: True
+filter index: 1, multiselect: False, check exists: True
+overwrite prompt: True, add extension: True
+```
+
+<details><summary>Hint</summary>
+
+`TaskDialogPage`, `DefaultButton`.
+
+</details>
+
+<details><summary>Solution</summary>
+
+```csharp
+namespace OrderDesk;
+
+public class MainForm : Form
+{
+    public MainForm()
+    {
+        Text = "Order desk";
+
+        Shown += (_, _) =>
+        {
+            var delete = new TaskDialogButton("Delete");
+            var keep = TaskDialogButton.Cancel;
+            var page = new TaskDialogPage
+            {
+                Caption = "Order desk",
+                Heading = "Delete order 42?",
+                Text = "The order cannot be restored.",
+                Icon = TaskDialogIcon.Warning,
+                Buttons = { delete, keep },
+                DefaultButton = keep
+            };
+            // Stands in for the user.
+            page.Created += (_, _) => BeginInvoke(delete.PerformClick);
+
+            var chosen = TaskDialog.ShowDialog(this, page);
+            Console.WriteLine($"chosen: {chosen.Text}, same object: {chosen == delete}");
+
+            using var open = new OpenFileDialog
+            {
+                Title = "Import orders",
+                Filter = "Orders (*.json)|*.json|All files (*.*)|*.*"
+            };
+            Console.WriteLine($"filter index: {open.FilterIndex}, multiselect: {open.Multiselect}, check exists: {open.CheckFileExists}");
+            using var save = new SaveFileDialog { DefaultExt = "json" };
+            Console.WriteLine($"overwrite prompt: {save.OverwritePrompt}, add extension: {save.AddExtension}");
+        };
+    }
+}
+```
+
+</details>

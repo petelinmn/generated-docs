@@ -232,6 +232,7 @@ Name cleared: True
 
 ## Связанные материалы
 
+- [Windows Forms: архитектура приложения](../../../winforms/modules/14-application-architecture/basics.ru.md)
 - [Архитектурные паттерны](../../../software-design/modules/10-architectural-patterns/basics.ru.md)
 - [Паттерн Command](../../../software-design/modules/05-behavioral-patterns-1/basics.ru.md)
 

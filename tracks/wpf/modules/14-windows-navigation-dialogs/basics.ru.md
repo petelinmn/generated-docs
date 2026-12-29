@@ -191,6 +191,7 @@ if (answer == MessageBoxResult.Yes) { /* delete */ }
 
 ## Связанные материалы
 
+- [Windows Forms: окна и диалоги](../../../winforms/modules/05-forms-and-dialogs/basics.ru.md)
 - [06 · MVVM и команды](../06-mvvm-and-commands/basics.ru.md)
 
 ## Источники

@@ -287,6 +287,7 @@ ObservableCollection<T>: 2 in model, rows shown: 2
 
 ## Связанные материалы
 
+- [Windows Forms: привязка данных](../../../winforms/modules/06-data-binding/basics.ru.md)
 - [События в C#](../../../csharp/modules/09-delegates-events-lambdas/basics.ru.md)
 - [Коллекции в C#](../../../csharp/modules/06a-collections-catalog/basics.ru.md)
 

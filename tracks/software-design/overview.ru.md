@@ -9,7 +9,7 @@ tags: [software-design, design-patterns, solid, gof, architecture, refactoring]
 versions: "C# 15 (.NET 11); Python 3.12+"
 default_level: 4
 status: verified
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Проектирование ПО: принципы и паттерны
@@ -83,6 +83,7 @@ updated: 2026-12-28
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
 - [WPF](../wpf/overview.ru.md) — MVVM и команды в настольных приложениях
+- [Windows Forms](../winforms/overview.ru.md) — события и MVP в настольных приложениях
 
 ## Источники
 

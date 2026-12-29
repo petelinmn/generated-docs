@@ -155,6 +155,7 @@ completed: X=0
 
 ## Связанные материалы
 
+- [Windows Forms: рисование GDI+](../../../winforms/modules/12-drawing/basics.ru.md)
 - [07 · Свойства зависимости: приоритеты](../07-dependency-properties/advanced.ru.md)
 
 ## Источники

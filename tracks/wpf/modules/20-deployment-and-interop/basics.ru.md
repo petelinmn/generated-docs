@@ -106,6 +106,7 @@ Self-contained не получает обновлений безопасност
 
 ## Связанные материалы
 
+- [Windows Forms: миграция и интероп](../../../winforms/modules/18-migration-and-interop/basics.ru.md)
 - [CI/CD](../../../cicd/overview.ru.md)
 
 ## Источники

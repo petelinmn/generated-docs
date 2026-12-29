@@ -74,6 +74,7 @@ Modules are generated at detail level **4** by default (theory and self-check, n
 
 - [C# / .NET](../csharp/overview.en.md) — the language and platform
 - [Blazor](../blazor/overview.en.md) — C# interface in the browser
+- [Windows Forms](../winforms/overview.en.md) — the other .NET desktop library: forms and events
 - [Software design](../software-design/overview.en.md) — patterns, including MVVM and Command
 - [Glossary](glossary.en.md) — short explanations of the track's concepts
 

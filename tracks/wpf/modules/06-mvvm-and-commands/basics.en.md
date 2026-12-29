@@ -232,6 +232,7 @@ Binding works with properties only.
 
 ## Related materials
 
+- [Windows Forms: application architecture](../../../winforms/modules/14-application-architecture/basics.en.md)
 - [Architectural patterns](../../../software-design/modules/10-architectural-patterns/basics.en.md)
 - [The Command pattern](../../../software-design/modules/05-behavioral-patterns-1/basics.en.md)
 

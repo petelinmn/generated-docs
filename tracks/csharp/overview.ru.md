@@ -9,7 +9,7 @@ tags: [csharp, dotnet]
 versions: ".NET 11"
 default_level: 6
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # C#
@@ -131,6 +131,7 @@ C# — статически типизированный объектно-ори
 - [Наблюдаемость](../observability/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
 - [WPF](../wpf/overview.ru.md) — настольные приложения Windows
+- [Windows Forms](../winforms/overview.ru.md) — формы и элементы управления, создаваемые из кода и дизайнером
 
 ## Источники
 

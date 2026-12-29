@@ -9,7 +9,7 @@ tags: [csharp, dotnet]
 versions: ".NET 11"
 default_level: 6
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # C#
@@ -131,6 +131,7 @@ Default detail level for modules: **6** (all levels), see [detail levels](../../
 - [Observability](../observability/overview.en.md)
 - [Unity](../unity/overview.en.md)
 - [WPF](../wpf/overview.en.md) — Windows desktop applications
+- [Windows Forms](../winforms/overview.en.md) — forms and controls built in code and in the designer
 
 ## Sources
 

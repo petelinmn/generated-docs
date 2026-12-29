@@ -106,6 +106,7 @@ Assemblies are loaded from memory, there is no file on disk. Use `AppContext.Bas
 
 ## Related materials
 
+- [Windows Forms: migration and interop](../../../winforms/modules/18-migration-and-interop/basics.en.md)
 - [CI/CD](../../../cicd/overview.en.md)
 
 ## Sources

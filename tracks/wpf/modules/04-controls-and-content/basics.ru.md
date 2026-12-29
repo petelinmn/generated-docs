@@ -264,6 +264,7 @@ Comment from code: leave at the door
 
 ## Связанные материалы
 
+- [Windows Forms: элементы и события](../../../winforms/modules/02-controls-and-events/basics.ru.md)
 - [Blazor: формы](../../../blazor/overview.ru.md)
 - [UI в Unity](../../../unity/modules/06-ui/basics.ru.md)
 

@@ -421,6 +421,7 @@ The window appears empty and does not respond for five seconds: the UI thread is
 
 ## Related materials
 
+- [Windows Forms: first app](../../../winforms/modules/01-first-app/basics.en.md)
 - [async/await in C#](../../../csharp/modules/10-async-await/basics.en.md)
 - [02 · XAML](../02-xaml/basics.en.md)
 

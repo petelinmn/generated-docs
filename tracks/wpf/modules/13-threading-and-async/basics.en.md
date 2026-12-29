@@ -209,6 +209,7 @@ An exception from `async void` goes to `DispatcherUnhandledException` and crashe
 
 ## Related materials
 
+- [Windows Forms: threading and async](../../../winforms/modules/10-threading-and-async/basics.en.md)
 - [C#: async/await](../../../csharp/modules/10-async-await/overview.en.md)
 
 ## Sources

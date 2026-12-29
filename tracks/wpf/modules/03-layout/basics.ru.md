@@ -342,6 +342,7 @@ InGrid: height=200, item containers created=10
 
 ## Связанные материалы
 
+- [Windows Forms: компоновка](../../../winforms/modules/03-layout/basics.ru.md)
 - [02 · XAML](../02-xaml/basics.ru.md)
 - [UI в Unity](../../../unity/modules/06-ui/basics.ru.md)
 

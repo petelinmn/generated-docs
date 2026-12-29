@@ -329,6 +329,7 @@ Plain bindings update immediately, so it passes; but relying on that is fragile:
 
 ## Related materials
 
+- [Windows Forms: testing](../../../winforms/modules/15-testing/basics.en.md)
 - [C#](../../../csharp/overview.en.md)
 
 ## Sources

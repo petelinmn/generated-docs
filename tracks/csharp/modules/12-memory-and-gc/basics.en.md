@@ -9,7 +9,7 @@ part: 2
 tags: [gc, garbage-collection, managed-heap, generations, large-object-heap, idisposable, using]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Memory and GC: basics
@@ -156,6 +156,7 @@ What implements `IDisposable` in the standard library: `FileStream`, `StreamRead
 
 ## Related materials
 
+- [Windows Forms: performance and resources](../../../winforms/modules/16-performance-and-resources/basics.en.md)
 - Next: [advanced](advanced.en.md) — the Dispose pattern, finalizers, `SafeHandle`, leaks through events, weak references, GC flavors
 - Value and reference types, boxing: [02 · Types and variables](../02-types-and-variables/expert.en.md)
 - Disposing a database context: [15 · EF Core](../15-ef-core/advanced.en.md#dbcontext-lifetime)

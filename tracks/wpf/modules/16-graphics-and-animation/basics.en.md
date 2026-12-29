@@ -155,6 +155,7 @@ An animated value beats a local one until the animation is removed.
 
 ## Related materials
 
+- [Windows Forms: GDI+ drawing](../../../winforms/modules/12-drawing/basics.en.md)
 - [07 · Dependency properties: precedence](../07-dependency-properties/advanced.en.md)
 
 ## Sources

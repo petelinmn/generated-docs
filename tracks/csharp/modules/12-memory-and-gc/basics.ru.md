@@ -9,7 +9,7 @@ part: 2
 tags: [gc, garbage-collection, managed-heap, generations, large-object-heap, idisposable, using]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Память и GC: базовая теория
@@ -156,6 +156,7 @@ public static List<string> Declarations()
 
 ## Связанные материалы
 
+- [Windows Forms: производительность и ресурсы](../../../winforms/modules/16-performance-and-resources/basics.ru.md)
 - Дальше: [продвинутая теория](advanced.ru.md) — шаблон Dispose, финализаторы, `SafeHandle`, утечки через события, слабые ссылки, режимы GC
 - Значимые и ссылочные типы, упаковка: [02 · Типы и переменные](../02-types-and-variables/expert.ru.md)
 - `Dispose` контекста базы данных: [15 · EF Core](../15-ef-core/advanced.ru.md#жизненный-цикл-dbcontext)

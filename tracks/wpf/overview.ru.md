@@ -74,6 +74,7 @@ WPF (Windows Presentation Foundation) — библиотека .NET для на�
 
 - [C# / .NET](../csharp/overview.ru.md) — язык и платформа
 - [Blazor](../blazor/overview.ru.md) — интерфейс на C# в браузере
+- [Windows Forms](../winforms/overview.ru.md) — другая настольная библиотека .NET: формы и события
 - [Проектирование ПО](../software-design/overview.ru.md) — паттерны, в том числе MVVM и Command
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 

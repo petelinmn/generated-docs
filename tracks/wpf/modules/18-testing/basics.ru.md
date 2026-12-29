@@ -329,6 +329,7 @@ Collection: ["BindingExpression path error: 'Totl' property not "···]
 
 ## Связанные материалы
 
+- [Windows Forms: тестирование](../../../winforms/modules/15-testing/basics.ru.md)
 - [C#](../../../csharp/overview.ru.md)
 
 ## Источники

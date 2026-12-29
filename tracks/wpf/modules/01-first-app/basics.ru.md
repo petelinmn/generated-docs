@@ -421,6 +421,7 @@ After await: thread 2, text = 3 orders
 
 ## Связанные материалы
 
+- [Windows Forms: первое приложение](../../../winforms/modules/01-first-app/basics.ru.md)
 - [async/await в C#](../../../csharp/modules/10-async-await/basics.ru.md)
 - [02 · XAML](../02-xaml/basics.ru.md)
 

@@ -174,6 +174,7 @@ A plain one cannot be a binding target or animated, and it announces no changes.
 
 ## Related materials
 
+- [Windows Forms: custom controls](../../../winforms/modules/11-custom-controls/basics.en.md)
 - [07 · Dependency properties](../07-dependency-properties/advanced.en.md)
 
 ## Sources

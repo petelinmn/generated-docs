@@ -264,6 +264,7 @@ They stop excluding each other: without `GroupName` the group is formed by butto
 
 ## Related materials
 
+- [Windows Forms: controls and events](../../../winforms/modules/02-controls-and-events/basics.en.md)
 - [Blazor: forms](../../../blazor/overview.en.md)
 - [UI in Unity](../../../unity/modules/06-ui/basics.en.md)
 

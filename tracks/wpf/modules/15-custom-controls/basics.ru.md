@@ -175,6 +175,7 @@ automation: UserControlAutomationPeer, Custom
 
 ## Связанные материалы
 
+- [Windows Forms: свои элементы управления](../../../winforms/modules/11-custom-controls/basics.ru.md)
 - [07 · Свойства зависимости](../07-dependency-properties/advanced.ru.md)
 
 ## Источники

@@ -209,6 +209,7 @@ canceled, bar below 100: True
 
 ## Связанные материалы
 
+- [Windows Forms: потоки и асинхронность](../../../winforms/modules/10-threading-and-async/basics.ru.md)
 - [C#: async/await](../../../csharp/modules/10-async-await/overview.ru.md)
 
 ## Источники

@@ -191,6 +191,7 @@ A closed window cannot be reopened: create a new instance.
 
 ## Related materials
 
+- [Windows Forms: forms and dialogs](../../../winforms/modules/05-forms-and-dialogs/basics.en.md)
 - [06 · MVVM and commands](../06-mvvm-and-commands/basics.en.md)
 
 ## Sources

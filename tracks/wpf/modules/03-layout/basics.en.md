@@ -342,6 +342,7 @@ The menu takes the full height 200, and the toolbar and status bar become 300 wi
 
 ## Related materials
 
+- [Windows Forms: layout](../../../winforms/modules/03-layout/basics.en.md)
 - [02 · XAML](../02-xaml/basics.en.md)
 - [UI in Unity](../../../unity/modules/06-ui/basics.en.md)
 

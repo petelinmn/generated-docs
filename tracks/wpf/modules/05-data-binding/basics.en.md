@@ -287,6 +287,7 @@ Only if the property reports the replacement through `PropertyChanged`. A collec
 
 ## Related materials
 
+- [Windows Forms: data binding](../../../winforms/modules/06-data-binding/basics.en.md)
 - [Events in C#](../../../csharp/modules/09-delegates-events-lambdas/basics.en.md)
 - [Collections in C#](../../../csharp/modules/06a-collections-catalog/basics.en.md)
 
