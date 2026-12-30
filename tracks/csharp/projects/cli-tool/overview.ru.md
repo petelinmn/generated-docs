@@ -7,8 +7,8 @@ doc: overview
 slug: cli-tool
 part: 2
 tags: [console, cli, spectre-console, configuration, testing]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Проект: CLI-утилита
@@ -17,7 +17,7 @@ updated: 2026-11-22
 
 > Строим консольную утилиту `notes` для заметок: команды, конфигурация, хранение в файле, красивый вывод и тесты. Закрепляет основы языка, LINQ, работу с файлами и тестирование.
 
-**Закрепляет модули:** [03 · Управление потоком и методы](../../modules/03-control-flow-and-methods/overview.ru.md), [06 · Коллекции и обобщения](../../modules/06-collections-and-generics/overview.ru.md), [07 · LINQ](../../modules/07-linq/overview.ru.md), [08 · Исключения](../../modules/08-exceptions/overview.ru.md), [13 · DI, конфигурация, логирование](../../modules/13-di-config-logging/overview.ru.md), [16 · Юнит-тестирование](../../modules/16-testing-unit/overview.ru.md)
+**Закрепляет модули:** [03 · Управляющие конструкции и методы](../../modules/03-control-flow-and-methods/overview.ru.md), [06 · Коллекции и обобщения](../../modules/06-collections-and-generics/overview.ru.md), [07 · LINQ](../../modules/07-linq/overview.ru.md), [08 · Исключения](../../modules/08-exceptions/overview.ru.md), [13 · DI, конфигурация, логирование](../../modules/13-di-config-logging/overview.ru.md), [16 · Unit-тесты](../../modules/16-testing-unit/overview.ru.md)
 **Помогут библиотеки:** [Spectre.Console](../../libraries/spectre-console/overview.ru.md), [Serilog](../../libraries/serilog/overview.ru.md), [FluentValidation](../../libraries/fluentvalidation/overview.ru.md)
 **Время:** ~6–8 ч
 

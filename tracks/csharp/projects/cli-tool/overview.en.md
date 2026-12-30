@@ -7,8 +7,8 @@ doc: overview
 slug: cli-tool
 part: 2
 tags: [console, cli, spectre-console, configuration, testing]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Project: CLI tool
@@ -17,7 +17,7 @@ updated: 2026-11-22
 
 > We build a console utility `notes` for notes: commands, configuration, file storage, nice output and tests. It consolidates the language basics, LINQ, file handling and testing.
 
-**Uses modules:** [03 · Control flow and methods](../../modules/03-control-flow-and-methods/overview.en.md), [06 · Collections and generics](../../modules/06-collections-and-generics/overview.en.md), [07 · LINQ](../../modules/07-linq/overview.en.md), [08 · Exceptions](../../modules/08-exceptions/overview.en.md), [13 · DI, configuration, logging](../../modules/13-di-config-logging/overview.en.md), [16 · Unit testing](../../modules/16-testing-unit/overview.en.md)
+**Uses modules:** [03 · Control flow and methods](../../modules/03-control-flow-and-methods/overview.en.md), [06 · Collections and generics](../../modules/06-collections-and-generics/overview.en.md), [07 · LINQ](../../modules/07-linq/overview.en.md), [08 · Exceptions](../../modules/08-exceptions/overview.en.md), [13 · DI, configuration, logging](../../modules/13-di-config-logging/overview.en.md), [16 · Unit tests](../../modules/16-testing-unit/overview.en.md)
 **Libraries that help:** [Spectre.Console](../../libraries/spectre-console/overview.en.md), [Serilog](../../libraries/serilog/overview.en.md), [FluentValidation](../../libraries/fluentvalidation/overview.en.md)
 **Time:** ~6–8 h
 

@@ -7,8 +7,8 @@ doc: overview
 slug: todo-api
 part: 2
 tags: [minimal-api, ef-core, integration-testing, docker, rest]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Project: TODO API
@@ -17,7 +17,7 @@ updated: 2026-11-22
 
 > We build a REST API for a task list on Minimal API and EF Core: CRUD, validation, pagination, authentication, tests and a Docker image. It consolidates the web part of the course from routing to integration tests.
 
-**Uses modules:** [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.en.md), [15 · EF Core](../../modules/15-ef-core/overview.en.md), [13 · DI, configuration, logging](../../modules/13-di-config-logging/overview.en.md), [16 · Unit testing](../../modules/16-testing-unit/overview.en.md), [17 · Integration testing](../../modules/17-testing-integration/overview.en.md)
+**Uses modules:** [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.en.md), [15 · EF Core](../../modules/15-ef-core/overview.en.md), [13 · DI, configuration, logging](../../modules/13-di-config-logging/overview.en.md), [16 · Unit tests](../../modules/16-testing-unit/overview.en.md), [17 · Integration tests](../../modules/17-testing-integration/overview.en.md)
 **Recipes and libraries that help:** [JWT authentication](../../recipes/jwt-auth/overview.en.md), [Pagination and filtering](../../recipes/pagination-filtering/overview.en.md), [Rate limiting](../../recipes/rate-limiting/overview.en.md), [FluentValidation](../../libraries/fluentvalidation/overview.en.md), [Serilog](../../libraries/serilog/overview.en.md)
 **Time:** ~8–12 h
 
@@ -86,7 +86,7 @@ Group routes through `MapGroup("/todos")`. The `DbContext` is injected as a hand
 
 <details><summary>Stuck on stage 7</summary>
 
-`WebApplicationFactory<Program>` requires `Program` to be accessible to the test project; in tests replace the `DbContext` registration with a separate DB. See [17 · Integration testing](../../modules/17-testing-integration/overview.en.md).
+`WebApplicationFactory<Program>` requires `Program` to be accessible to the test project: since .NET 10 a source generator does that, on .NET 8–9 you add `public partial class Program { }`; in tests replace the `DbContext` registration with a separate DB. See [17 · Integration tests](../../modules/17-testing-integration/overview.en.md).
 
 </details>
 

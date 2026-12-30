@@ -7,8 +7,8 @@ doc: overview
 slug: todo-api
 part: 2
 tags: [minimal-api, ef-core, integration-testing, docker, rest]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Проект: TODO API
@@ -17,7 +17,7 @@ updated: 2026-11-22
 
 > Строим REST API для списка задач на Minimal API и EF Core: CRUD, валидация, пагинация, аутентификация, тесты и Docker-образ. Закрепляет веб-часть курса от маршрутизации до интеграционных тестов.
 
-**Закрепляет модули:** [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.ru.md), [15 · EF Core](../../modules/15-ef-core/overview.ru.md), [13 · DI, конфигурация, логирование](../../modules/13-di-config-logging/overview.ru.md), [16 · Юнит-тестирование](../../modules/16-testing-unit/overview.ru.md), [17 · Интеграционное тестирование](../../modules/17-testing-integration/overview.ru.md)
+**Закрепляет модули:** [14 · ASP.NET Core: Minimal API](../../modules/14-aspnet-core-minimal-api/overview.ru.md), [15 · EF Core](../../modules/15-ef-core/overview.ru.md), [13 · DI, конфигурация, логирование](../../modules/13-di-config-logging/overview.ru.md), [16 · Unit-тесты](../../modules/16-testing-unit/overview.ru.md), [17 · Интеграционные тесты](../../modules/17-testing-integration/overview.ru.md)
 **Помогут рецепты и библиотеки:** [JWT-аутентификация](../../recipes/jwt-auth/overview.ru.md), [Пагинация и фильтрация](../../recipes/pagination-filtering/overview.ru.md), [Rate limiting](../../recipes/rate-limiting/overview.ru.md), [FluentValidation](../../libraries/fluentvalidation/overview.ru.md), [Serilog](../../libraries/serilog/overview.ru.md)
 **Время:** ~8–12 ч
 
@@ -86,7 +86,7 @@ flowchart LR
 
 <details><summary>Застрял на этапе 7</summary>
 
-`WebApplicationFactory<Program>` требует, чтобы `Program` был доступен тестовому проекту; в тестах подмените регистрацию `DbContext` на отдельную БД. См. [17 · Интеграционное тестирование](../../modules/17-testing-integration/overview.ru.md).
+`WebApplicationFactory<Program>` требует, чтобы `Program` был доступен тестовому проекту: с .NET 10 это делает генератор исходного кода, для .NET 8–9 добавляют `public partial class Program { }`; в тестах подмените регистрацию `DbContext` на отдельную БД. См. [17 · Интеграционные тесты](../../modules/17-testing-integration/overview.ru.md).
 
 </details>
 

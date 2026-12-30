@@ -7,8 +7,8 @@ doc: overview
 slug: worker-service
 part: 2
 tags: [worker-service, background-service, channel, retry, metrics, observability]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Project: Worker service
@@ -17,7 +17,7 @@ updated: 2026-11-22
 
 > We build a service for background processing of a job queue: intake over HTTP, processing by workers with retries, graceful shutdown and metrics. It consolidates asynchrony, hosting, resilience and observability.
 
-**Uses modules:** [10 · async/await](../../modules/10-async-await/overview.en.md), [13 · DI, configuration, logging](../../modules/13-di-config-logging/overview.en.md), [18 · Concurrency](../../modules/18-concurrency/overview.en.md), [22 · Observability](../../modules/22-observability/overview.en.md), [16 · Unit testing](../../modules/16-testing-unit/overview.en.md)
+**Uses modules:** [10 · Async/await](../../modules/10-async-await/overview.en.md), [13 · DI, configuration, logging](../../modules/13-di-config-logging/overview.en.md), [18 · Multithreading and synchronization](../../modules/18-concurrency/overview.en.md), [22 · Observability](../../modules/22-observability/overview.en.md), [16 · Unit tests](../../modules/16-testing-unit/overview.en.md)
 **Recipes and libraries that help:** [Background jobs](../../recipes/background-jobs/overview.en.md), [Resilient HttpClient](../../recipes/http-client-resilience/overview.en.md), [Polly](../../libraries/polly/overview.en.md), [Serilog](../../libraries/serilog/overview.en.md)
 **Time:** ~8–10 h
 
@@ -86,7 +86,7 @@ A Polly pipeline (`ResiliencePipeline`) is created once and reused; configure re
 
 <details><summary>Stuck on stage 6</summary>
 
-Pass a `CancellationToken` to all waits; on cancellation complete the channel writer and drain the rest. The shutdown timeout is `HostOptions.ShutdownTimeout` ([the "Background jobs" recipe](../../recipes/background-jobs/advanced.en.md#graceful-shutdown)).
+Cancelling `stoppingToken` stops accepting and waiting for new jobs but must not cut off the current one: give it a separate token that is cancelled when the allotted time runs out. Complete the channel writer, then drain or persist the rest of the queue. The shutdown timeout is `HostOptions.ShutdownTimeout` ([the "Background jobs" recipe](../../recipes/background-jobs/advanced.en.md#graceful-shutdown)).
 
 </details>
 

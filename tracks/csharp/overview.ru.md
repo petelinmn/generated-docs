@@ -8,8 +8,8 @@ slug: csharp
 tags: [csharp, dotnet]
 versions: ".NET 11"
 default_level: 6
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # C#
@@ -137,6 +137,6 @@ C# — статически типизированный объектно-ори
 
 ## Источники
 
-- [Документация C#](https://learn.microsoft.com/dotnet/csharp/)
-- [Документация .NET](https://learn.microsoft.com/dotnet/)
-- [ASP.NET Core](https://learn.microsoft.com/aspnet/core/)
+- [Документация C#](https://learn.microsoft.com/dotnet/csharp/tour-of-csharp/overview)
+- [Документация .NET](https://learn.microsoft.com/dotnet/core/introduction)
+- [ASP.NET Core](https://learn.microsoft.com/aspnet/core/overview)

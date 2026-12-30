@@ -7,8 +7,8 @@ doc: overview
 slug: worker-service
 part: 2
 tags: [worker-service, background-service, channel, retry, metrics, observability]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Проект: Worker-сервис
@@ -17,7 +17,7 @@ updated: 2026-11-22
 
 > Строим сервис фоновой обработки очереди заданий: приём через HTTP, обработка воркерами с ретраями, корректная остановка и метрики. Закрепляет асинхронность, хостинг, устойчивость и наблюдаемость.
 
-**Закрепляет модули:** [10 · async/await](../../modules/10-async-await/overview.ru.md), [13 · DI, конфигурация, логирование](../../modules/13-di-config-logging/overview.ru.md), [18 · Конкурентность](../../modules/18-concurrency/overview.ru.md), [22 · Наблюдаемость](../../modules/22-observability/overview.ru.md), [16 · Юнит-тестирование](../../modules/16-testing-unit/overview.ru.md)
+**Закрепляет модули:** [10 · Async/await](../../modules/10-async-await/overview.ru.md), [13 · DI, конфигурация, логирование](../../modules/13-di-config-logging/overview.ru.md), [18 · Многопоточность и синхронизация](../../modules/18-concurrency/overview.ru.md), [22 · Наблюдаемость](../../modules/22-observability/overview.ru.md), [16 · Unit-тесты](../../modules/16-testing-unit/overview.ru.md)
 **Помогут рецепты и библиотеки:** [Фоновые задачи](../../recipes/background-jobs/overview.ru.md), [Устойчивый HttpClient](../../recipes/http-client-resilience/overview.ru.md), [Polly](../../libraries/polly/overview.ru.md), [Serilog](../../libraries/serilog/overview.ru.md)
 **Время:** ~8–10 ч
 
@@ -86,7 +86,7 @@ flowchart LR
 
 <details><summary>Застрял на этапе 6</summary>
 
-Передавайте `CancellationToken` во все ожидания; при отмене закройте писатель канала и дочитайте остаток. Таймаут остановки — `HostOptions.ShutdownTimeout` ([рецепт «Фоновые задачи»](../../recipes/background-jobs/advanced.ru.md#graceful-shutdown)).
+Отмена `stoppingToken` прекращает приём и ожидание новых заданий, но не должна обрывать текущее: для него заведите отдельный токен, который отменяется по истечении отведённого времени. Писатель канала закройте, остаток очереди дочитайте или сохраните. Таймаут остановки — `HostOptions.ShutdownTimeout` ([рецепт «Фоновые задачи»](../../recipes/background-jobs/advanced.ru.md#graceful-shutdown)).
 
 </details>
 

@@ -7,8 +7,8 @@ doc: glossary
 slug: csharp
 tags: [csharp, glossary]
 versions: ".NET 11"
-status: draft
-updated: 2026-12-20
+status: verified
+updated: 2026-12-30
 ---
 
 # Glossary: C# / .NET
@@ -39,7 +39,7 @@ Compiling IL to machine code at run time, before a method is first called. [More
 
 <!-- match: tiered compilation -->
 
-The JIT first compiles a method quickly without optimizations and later recompiles frequently called methods with them. [More](modules/19-performance/basics.en.md)
+The JIT first compiles a method quickly without optimizations and later recompiles frequently called methods with them. [More](modules/19-performance/expert.en.md)
 
 ## Native AOT
 
@@ -51,7 +51,7 @@ Compiling to native code ahead of time: fast startup and a single file, but no J
 
 <!-- match: trimming -->
 
-Removing unused code at publish time. Code reached only through reflection may be removed by mistake. [More](modules/20-reflection-and-source-generators/basics.en.md)
+Removing unused code at publish time. Code reached only through reflection may be removed by mistake. [More](modules/20-reflection-and-source-generators/advanced.en.md)
 
 ## Assembly
 
@@ -237,7 +237,7 @@ Requirements on a type parameter: a base class, an interface, `class`, `struct`,
 
 <!-- match: covariance, contravariance, variance -->
 
-Being able to assign `IEnumerable<string>` to `IEnumerable<object>` (covariance), or the reverse direction for inputs (contravariance). [More](modules/06-collections-and-generics/basics.en.md)
+Being able to assign `IEnumerable<string>` to `IEnumerable<object>` (covariance), or the reverse direction for inputs (contravariance). [More](modules/06-collections-and-generics/advanced.en.md)
 
 ## IEnumerable
 
@@ -273,7 +273,7 @@ A query runs not when declared but when its result is enumerated, and again on e
 
 <!-- match: expression tree, expression trees -->
 
-A lambda's code represented as data: it can be inspected and, for example, translated to SQL. [More](modules/07-linq/basics.en.md)
+A lambda's code represented as data: it can be inspected and, for example, translated to SQL. [More](modules/07-linq/advanced.en.md)
 
 ## IQueryable
 
@@ -291,7 +291,7 @@ An object describing an error that interrupts execution and travels up the stack
 
 <!-- match: exception filter, exception filters -->
 
-The `catch … when (…)` condition: the block runs only if it holds, and the stack is not unwound to evaluate it. [More](modules/08-exceptions/basics.en.md)
+The `catch … when (…)` condition: the block runs only if it holds, and the stack is not unwound to evaluate it. [More](modules/08-exceptions/advanced.en.md)
 
 ## Delegate
 
@@ -363,19 +363,19 @@ With `false`, the continuation after `await` need not return to the original syn
 
 <!-- match: SynchronizationContext, synchronization context -->
 
-Decides where a continuation runs, for example on the UI thread. ASP.NET Core has none. [More](modules/10-async-await/basics.en.md)
+Decides where a continuation runs, for example on the UI thread. ASP.NET Core has none. [More](modules/10-async-await/advanced.en.md)
 
 ## Deadlock
 
 <!-- match: deadlock, deadlocks -->
 
-Participants wait for each other and none of them can proceed. [More](modules/18-concurrency/basics.en.md)
+Participants wait for each other and none of them can proceed. [More](modules/18-concurrency/advanced.en.md)
 
 ## Async streams
 
 <!-- match: IAsyncEnumerable, `await foreach`, async streams -->
 
-A sequence whose elements arrive asynchronously and are read with `await foreach`. [More](modules/10-async-await/basics.en.md)
+A sequence whose elements arrive asynchronously and are read with `await foreach`. [More](modules/10-async-await/advanced.en.md)
 
 ## Thread pool
 
@@ -405,7 +405,7 @@ Methods and properties declared outside a type but called as if they belonged to
 
 <!-- match: union types, union type, `=union` -->
 
-A C# 15 type whose value is one of the listed types; the compiler checks that all cases are handled. [More](modules/11-modern-csharp/basics.en.md)
+A C# 15 type whose value is one of the listed types; the compiler checks that all cases are handled. [More](modules/11-modern-csharp/advanced.en.md)
 
 ## Closed hierarchies
 
@@ -435,7 +435,7 @@ The Large Object Heap for objects of 85,000 bytes and more; it is not compacted 
 
 <!-- match: Server GC, Workstation GC -->
 
-Collector modes: Server uses several heaps and threads for throughput, Workstation saves resources. [More](modules/12-memory-and-gc/basics.en.md)
+Collector modes: Server uses several heaps and threads for throughput, Workstation saves resources. [More](modules/12-memory-and-gc/advanced.en.md)
 
 ## IDisposable
 
@@ -459,13 +459,13 @@ A wrapper around an unmanaged handle that releases it reliably. [More](modules/1
 
 <!-- match: memory leak, memory leaks -->
 
-In .NET, objects no longer needed but still reachable (a cache, an event subscription). [More](modules/12-memory-and-gc/basics.en.md)
+In .NET, objects no longer needed but still reachable (a cache, an event subscription). [More](modules/12-memory-and-gc/advanced.en.md)
 
 ## Pinning
 
 <!-- match: pinning, pinned -->
 
-Fixing an object in place so that the GC does not move it while unmanaged code uses its address. [More](modules/12-memory-and-gc/basics.en.md)
+Fixing an object in place so that the GC does not move it while unmanaged code uses its address. [More](modules/12-memory-and-gc/expert.en.md)
 
 ## Allocation
 
@@ -567,11 +567,11 @@ An object receives its dependencies from outside (usually through the constructo
 
 <!-- match: captive dependency -->
 
-A DI mistake: a long-lived service holds a short-lived dependency and extends its life. [More](modules/13-di-config-logging/basics.en.md)
+A DI mistake: a long-lived service holds a short-lived dependency and extends its life. [More](modules/13-di-config-logging/advanced.en.md)
 
 ## Options pattern
 
-<!-- match: options pattern, IOptions, IOptionsSnapshot, IOptionsMonitor -->
+<!-- match: options pattern, IOptions -->
 
 Binding settings to typed classes and receiving them through DI. [More](modules/13-di-config-logging/basics.en.md)
 
@@ -669,7 +669,7 @@ A fast test of one unit of behaviour without external systems. [More](modules/16
 
 <!-- match: mock, mocks, mocking -->
 
-A stand-in object instead of a real dependency; you set its answers and verify the calls. [More](modules/16-testing-unit/basics.en.md)
+A stand-in object instead of a real dependency; you set its answers and verify the calls. [More](modules/16-testing-unit/advanced.en.md)
 
 ## Fixture
 
@@ -735,7 +735,7 @@ A lock allowing many readers at once but only one writer. [More](modules/18a-syn
 
 <!-- match: `Channel`, System.Threading.Channels, Channels -->
 
-A thread-safe producer/consumer queue with asynchronous reading and writing. [More](modules/18-concurrency/basics.en.md)
+A thread-safe producer/consumer queue with asynchronous reading and writing. [More](modules/18-concurrency/advanced.en.md)
 
 ## volatile and the memory model
 
@@ -747,7 +747,7 @@ The rules for the order in which threads see each other's writes. `volatile` lim
 
 <!-- match: SIMD -->
 
-One processor instruction handles several values at once. [More](modules/19-performance/basics.en.md)
+One processor instruction handles several values at once. [More](modules/19-performance/advanced.en.md)
 
 ## Benchmark
 
@@ -784,7 +784,7 @@ Separating changes (commands) from reads (queries) into different models. [More]
 
 <!-- match: vertical slice, vertical slices -->
 
-Code is grouped by whole use cases rather than technical layers. [More](modules/21-architecture/basics.en.md)
+Code is grouped by whole use cases rather than technical layers. [More](modules/21-architecture/advanced.en.md)
 
 ## OpenTelemetry
 
@@ -1170,4 +1170,4 @@ Calling a function of a native library from managed code. [More](modules/20a-int
 
 <!-- match: marshalling -->
 
-Converting data at the boundary of managed and native code. [More](modules/20a-interop-and-unsafe/basics.en.md)
+Converting data at the boundary of managed and native code. [More](modules/20a-interop-and-unsafe/expert.en.md)
