@@ -81,7 +81,7 @@ flowchart LR
 - [x] [Data engineering](tracks/data-engineering/overview.ru.md) — 11 модулей (basics 500–900 слов при ориентире 1500–3000: перечитать и дописать)
 - [x] [Terraform / IaC](tracks/terraform/overview.ru.md) — 11 модулей (basics короче ориентира 1500–3000 слов: перечитать и дописать)
 - [x] [GraphQL](tracks/graphql/overview.ru.md) — 10 модулей (basics 400–720 слов при ориентире 1500–3000: перечитать и дописать)
-- [ ] [PowerShell](tracks/powershell/overview.ru.md) — 9 модулей
+- [x] [PowerShell](tracks/powershell/overview.ru.md) — 9 модулей; basics короче 1200 слов — при желании дописать
 
 Доделки в существующих треках:
 

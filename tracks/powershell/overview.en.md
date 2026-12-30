@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: powershell
 tags: [powershell, shell, scripting, automation]
-versions: "not fixed yet"
+versions: "PowerShell 7.7; Pester 6.3; PSScriptAnalyzer 1.25"
 default_level: 4
 status: draft
 updated: 2026-12-30
@@ -20,7 +20,9 @@ updated: 2026-12-30
 
 PowerShell is a shell and scripting language where objects, not text, travel down the pipeline. It runs on Windows, Linux and macOS. The track teaches writing scripts that can be trusted with administration.
 
-> A stub for now: there is only the roadmap, no modules yet. Tool versions are fixed when the first modules are created.
+## How to read the track
+
+The modules are read in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as desired. The running example is the Tea Shop online store. PowerShell 7 (`pwsh`) is needed before starting, and module 07 also needs the `Pester` and `PSScriptAnalyzer` modules. The examples were checked with PowerShell 7.7 on Windows; remoting, script signing and execution policy changes were not run and are marked `⚠️ Check`. Unfamiliar concepts are explained in the [track glossary](glossary.en.md).
 
 ## Environment
 
