@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq,erlang,khepri,quorum-queue,message-store,memory]
 versions: "RabbitMQ 4.4.1; Erlang/OTP 29; AMQP 0-9-1; Python pika 1.5.0"
 status: draft
-updated: 2026-12-01
+updated: 2026-12-30
 ---
 
 # RabbitMQ internals
@@ -36,6 +36,7 @@ updated: 2026-12-01
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn rabbitmq 13-internals level 5` |
 | 6. Tests | not created yet — `/learn rabbitmq 13-internals level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

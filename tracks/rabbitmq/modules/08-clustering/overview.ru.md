@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, cluster, high-availability, quorum, maintenance-mode, node-failure]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-30
 ---
 
 # Кластеризация и высокая доступность
@@ -60,6 +60,7 @@ docker exec rmq2 rabbitmqctl join_cluster rabbit@rmq1
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn rabbitmq 08-clustering level 5` |
 | 6. Тесты | пока не созданы — `/learn rabbitmq 08-clustering level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

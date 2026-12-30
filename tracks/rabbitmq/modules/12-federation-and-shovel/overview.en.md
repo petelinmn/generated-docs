@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, shovel, federation, upstream, multi-datacenter]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-02
+updated: 2026-12-30
 ---
 
 # Federation and Shovel
@@ -62,6 +62,7 @@ Everything was run on two independent RabbitMQ 4.4.1 brokers in Docker (see the 
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn rabbitmq 12-federation-and-shovel level 5` |
 | 6. Tests | not created yet — `/learn rabbitmq 12-federation-and-shovel level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

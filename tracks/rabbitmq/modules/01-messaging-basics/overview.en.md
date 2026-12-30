@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, amqp, message-broker, queue, exchange, binding, channel, acknowledgement]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-30
 ---
 
 # Messaging and the AMQP model
@@ -70,6 +70,7 @@ All code was run against a real RabbitMQ 4.4.1 broker in Docker (see "How the co
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn rabbitmq 01-messaging-basics level 5` |
 | 6. Tests | not created yet — `/learn rabbitmq 01-messaging-basics level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

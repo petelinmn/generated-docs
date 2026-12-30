@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rabbitmq, amqp, message-broker, queue, exchange, binding, channel, acknowledgement]
 versions: "RabbitMQ 4.4.1; AMQP 0-9-1; Python pika 1.5.0"
 status: verified
-updated: 2026-12-01
+updated: 2026-12-30
 ---
 
 # Обмен сообщениями и модель AMQP
@@ -70,6 +70,7 @@ conn.close()
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn rabbitmq 01-messaging-basics level 5` |
 | 6. Тесты | пока не созданы — `/learn rabbitmq 01-messaging-basics level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

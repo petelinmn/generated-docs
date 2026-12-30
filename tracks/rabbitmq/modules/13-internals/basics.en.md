@@ -207,7 +207,7 @@ persistent = pika.BasicProperties(delivery_mode=pika.DeliveryMode.Persistent)
 
 def sizes():
     """Disk usage in KB of the classic message stores, the quorum and the stream directories."""
-    out = run("sh", "-c", f"cd {DATA} && du -sk msg_stores quorum stream")
+    out = run("sh", "-c", f"cd {DATA} && mkdir -p stream && du -sk msg_stores quorum stream")
     return {line.split()[1]: int(line.split()[0]) for line in out.splitlines()}
 
 
