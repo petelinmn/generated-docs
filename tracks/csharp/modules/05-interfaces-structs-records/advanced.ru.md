@@ -105,6 +105,13 @@ class Eq : IEquatable<Eq>
 ### Подвох: изменяемый ключ
 
 ```csharp
+class Key(int id)
+{
+    public int Id = id;
+    public override bool Equals(object? o) => o is Key k && k.Id == Id;
+    public override int GetHashCode() => Id;
+}
+
 var k = new Key(1);
 var set = new HashSet<Key> { k };
 k.Id = 2;                       // the hash code changed while the key is inside
@@ -123,6 +130,7 @@ Console.WriteLine(set.Count);         // 1 — the element is still there, but u
 Изменяемые структуры — источник трудных ошибок, потому что присваивание копирует значение.
 
 ```csharp
+// Pt is the mutable struct from the basics
 var list = new List<Pt> { new(1, 2) };
 // list[0].X = 5;           // error CS1612: the indexer returns a copy
 var copy = list[0];

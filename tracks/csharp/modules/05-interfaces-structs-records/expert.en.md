@@ -31,7 +31,7 @@ For `record Person(string Name, int Age)` the compiler adds to the class (verifi
 | a protected copy constructor | for `with` |
 | `<Clone>$()` | a method with a name that is "impossible" in C#: creates a copy, after which the `with` initializer is applied |
 | `Equals(Person)` and `Equals(object)` | value equality; the record implements `IEquatable<Person>` |
-| `GetHashCode()` | combines the hashes of the properties |
+| `GetHashCode()` | combines the hashes of the instance fields and `EqualityContract` |
 | `==` and `!=` | operators based on `Equals` |
 | `ToString()` and `PrintMembers` | `Person { Name = Ann, Age = 30 }` |
 | `Deconstruct(out string, out int)` | for positional deconstruction |
@@ -154,6 +154,36 @@ After `k.Id = 2` the element stayed in the set (`Count == 1`), but `Contains(k)`
 ### NaN
 
 `double.NaN == double.NaN` → `False`, while `double.NaN.Equals(double.NaN)` → `True`: the operator follows IEEE 754, and `Equals` must be reflexive (so that `NaN` can be found in a dictionary). Records and structs with a `double` field do **not** repeat this discrepancy: the generated `==` of `record class` and `record struct` and `ValueType.Equals` compare fields through `Equals`, so two values with `NaN` are equal (`True` in all three cases, verified). A tuple, on the other hand, compares elements with `==`: `(double.NaN, 1) == (double.NaN, 1)` is `False`, while `Equals` is `True`.
+
+### Record equality is computed over fields, not properties
+
+```csharp
+var a = new Hidden(1); var b = new Hidden(2);
+Console.WriteLine(a == b);              // False: the private field takes part
+
+var c = new Computed(); var d = new Computed();
+Console.WriteLine(c == d);              // True, although c.Next != d.Next
+
+record Hidden { private readonly int secret; public Hidden(int s) => secret = s; }
+record Computed { static int n; public int Next => ++n; }
+```
+
+The generated `Equals` compares instance fields, private ones included. A computed property has no field and takes no part in equality.
+
+### `new` in a derived class does not change the interface implementation
+
+```csharp
+IRun x = new Derived();
+IRun y = new Again();
+Console.WriteLine($"{x.Run()} {y.Run()}");   // base again
+
+interface IRun { string Run(); }
+class Base : IRun { public string Run() => "base"; }
+class Derived : Base { public new string Run() => "derived"; }
+class Again : Base, IRun { public new string Run() => "again"; }
+```
+
+A call through the interface reaches the method of the class that declared the implementation. `Derived` only hid `Run` with a new method, while `Again` listed `IRun` again and so re-mapped it (interface re-implementation). For a derived class to replace the implementation in the ordinary way, the base method is made `virtual`.
 
 ### A default method is not visible on the class
 
@@ -405,7 +435,7 @@ For `string` the `==` operator is overloaded and compares content. `ReferenceEqu
 ## Sources
 
 - [Records: what the compiler generates](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record#nondestructive-mutation)
-- [Records specification](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-9.0/records)
+- [Records specification](https://github.com/dotnet/csharplang/blob/main/proposals/csharp-9.0/records.md)
 - [Structure types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct)
 - [Interfaces](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/interface)
 - [Generic math](https://learn.microsoft.com/dotnet/standard/generics/math)
@@ -413,6 +443,7 @@ For `string` the `==` operator is overloaded and compares content. `ReferenceEqu
 - [Object.GetHashCode: remarks](https://learn.microsoft.com/dotnet/api/system.object.gethashcode)
 - [Guidelines for choosing between class and struct](https://learn.microsoft.com/dotnet/standard/design-guidelines/choosing-between-class-and-struct)
 - [Primary constructors](https://learn.microsoft.com/dotnet/csharp/whats-new/tutorials/primary-constructors)
+- [Interface re-implementation](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/interfaces)
 - [required modifier](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required)
 - [Inline arrays](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct#inline-arrays)
 - [ref struct types](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/ref-struct)

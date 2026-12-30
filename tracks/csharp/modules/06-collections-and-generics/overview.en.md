@@ -77,7 +77,7 @@ Console.WriteLine(Max(3, 7));            // 7
 - Zero-copy views of memory: [12a · Span and Memory](../12a-span-and-memory/overview.en.md)
 - The same in other tracks: [Python](../../../python/overview.en.md) — `list`, `dict`, `set`, `heapq`
 - Python analogue: [Type hints](../../../python/modules/09-type-hints/overview.en.md)
-[TypeScript: generics](../../../typescript/modules/06-generics/overview.en.md)
+- [TypeScript: generics](../../../typescript/modules/06-generics/overview.en.md)
 - [Go slices, maps and strings](../../../golang/modules/02-slices-maps-strings/overview.en.md)
 - [Go generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)
 - [Rust collections and strings](../../../rust/modules/04-collections-and-strings/overview.en.md)

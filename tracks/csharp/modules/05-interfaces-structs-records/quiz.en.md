@@ -8,7 +8,7 @@ slug: 05-interfaces-structs-records
 part: 1
 tags: [interface, struct, record, equality, gethashcode, with-expression]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Quiz: Interfaces, structs, records

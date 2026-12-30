@@ -78,4 +78,4 @@ console.log(add(1), add(1, 2, 3, 4), [1, 2, 3].map(double));
 - Analogues in other tracks: [Python: functions](../../../python/overview.en.md), [C#: methods and delegates](../../../csharp/overview.en.md)
 - Typing functions: [TypeScript](../../../typescript/overview.en.md)
 - [Components and JSX in React](../../../react/modules/01-components-and-jsx/overview.en.md)
-[TypeScript: functions](../../../typescript/modules/04-functions/overview.en.md)
+- [TypeScript: functions](../../../typescript/modules/04-functions/overview.en.md)

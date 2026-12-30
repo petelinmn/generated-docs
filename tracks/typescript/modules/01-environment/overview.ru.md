@@ -80,5 +80,5 @@ Hello, 42
 - Пререквизит: [01 · Окружение JavaScript](../../../javascript/modules/01-environment/overview.ru.md)
 - Дальше: [02 · Базовые типы](../02-basic-types/overview.ru.md)
 - Аналоги: [Python: окружение](../../../python/modules/01-environment/overview.ru.md)
-[02 · Базовые типы](../02-basic-types/overview.ru.md)
+- [02 · Базовые типы](../02-basic-types/overview.ru.md)
 - [08 · Модули и конфигурация](../08-modules-and-tsconfig/overview.ru.md)

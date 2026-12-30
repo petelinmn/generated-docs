@@ -9,7 +9,7 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [interface, abstract-class, struct, record, value-semantics, value-equality, with-expression, deconstruction, equals]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 
@@ -72,7 +72,7 @@ Console.WriteLine(a with { Age = 31 });   // Person { Name = Ann, Age = 31 }
 - The same in other tracks: [Python](../../../python/overview.en.md) — `Protocol`, `dataclass`
 - Recipes and libraries: [FluentValidation](../../libraries/fluentvalidation/overview.en.md), [NSubstitute](../../libraries/nsubstitute/overview.en.md), [Refit](../../libraries/refit/overview.en.md)
 - [System.Text.Json](../12c-system-text-json/overview.en.md)
-[TypeScript: objects and interfaces](../../../typescript/modules/03-objects-and-interfaces/overview.en.md)
+- [TypeScript: objects and interfaces](../../../typescript/modules/03-objects-and-interfaces/overview.en.md)
 - [Go functions, structs and methods](../../../golang/modules/03-functions-structs-methods/overview.en.md)
 - [Go interfaces](../../../golang/modules/04-interfaces/overview.en.md)
 - [Rust traits and generics](../../../rust/modules/08-traits-and-generics/overview.en.md)

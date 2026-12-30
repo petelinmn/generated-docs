@@ -78,4 +78,4 @@ hi c [ 'name' ] x { a: 1, b: 2 }
 - Analogues in other tracks: [Python: OOP and dataclasses](../../../python/overview.en.md), [C#: classes and records](../../../csharp/overview.en.md)
 - Typing objects: [TypeScript](../../../typescript/overview.en.md)
 - [React: props and composition](../../../react/modules/02-props-and-composition/overview.en.md)
-[TypeScript: objects and interfaces](../../../typescript/modules/03-objects-and-interfaces/overview.en.md)
+- [TypeScript: objects and interfaces](../../../typescript/modules/03-objects-and-interfaces/overview.en.md)

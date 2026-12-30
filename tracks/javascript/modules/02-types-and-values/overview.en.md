@@ -75,4 +75,4 @@ number string object undefined
 - Next: [03 · Variables and scopes](../03-scopes-and-hoisting/overview.en.md)
 - Analogues in other tracks: [Python: types and data structures](../../../python/modules/02-types-and-data-structures/overview.en.md), [C#: types and variables](../../../csharp/overview.en.md)
 - Static types on top of JavaScript: [TypeScript](../../../typescript/overview.en.md)
-[TypeScript: basic types](../../../typescript/modules/02-basic-types/overview.en.md)
+- [TypeScript: basic types](../../../typescript/modules/02-basic-types/overview.en.md)

@@ -31,7 +31,7 @@ updated: 2026-12-30
 | защищённый конструктор копирования | для `with` |
 | `<Clone>$()` | метод с «невозможным» в C# именем: создаёт копию, после неё применяется инициализатор `with` |
 | `Equals(Person)` и `Equals(object)` | равенство по значению; запись реализует `IEquatable<Person>` |
-| `GetHashCode()` | комбинирует хеши свойств |
+| `GetHashCode()` | комбинирует хеши полей экземпляра и `EqualityContract` |
 | `==` и `!=` | операторы на основе `Equals` |
 | `ToString()` и `PrintMembers` | `Person { Name = Ann, Age = 30 }` |
 | `Deconstruct(out string, out int)` | для позиционной деконструкции |
@@ -154,6 +154,36 @@ updated: 2026-12-30
 ### NaN
 
 `double.NaN == double.NaN` → `False`, а `double.NaN.Equals(double.NaN)` → `True`: оператор следует IEEE 754, а `Equals` обязан быть рефлексивным (чтобы `NaN` можно было найти в словаре). Записи и структуры с полем `double` это расхождение **не** повторяют: сгенерированный `==` у `record class` и `record struct`, а также `ValueType.Equals` сравнивают поля через `Equals`, поэтому два значения с `NaN` равны (`True` во всех трёх случаях, проверено). А кортеж сравнивает элементы через `==`: `(double.NaN, 1) == (double.NaN, 1)` — `False`, тогда как `Equals` — `True`.
+
+### Равенство записи считается по полям, а не по свойствам
+
+```csharp
+var a = new Hidden(1); var b = new Hidden(2);
+Console.WriteLine(a == b);              // False: the private field takes part
+
+var c = new Computed(); var d = new Computed();
+Console.WriteLine(c == d);              // True, although c.Next != d.Next
+
+record Hidden { private readonly int secret; public Hidden(int s) => secret = s; }
+record Computed { static int n; public int Next => ++n; }
+```
+
+Сгенерированный `Equals` сравнивает поля экземпляра, включая закрытые. Вычисляемое свойство поля не имеет и в равенстве не участвует.
+
+### `new` в наследнике не меняет реализацию интерфейса
+
+```csharp
+IRun x = new Derived();
+IRun y = new Again();
+Console.WriteLine($"{x.Run()} {y.Run()}");   // base again
+
+interface IRun { string Run(); }
+class Base : IRun { public string Run() => "base"; }
+class Derived : Base { public new string Run() => "derived"; }
+class Again : Base, IRun { public new string Run() => "again"; }
+```
+
+Через интерфейс вызывается метод того класса, который объявил реализацию. `Derived` только скрыл `Run` новым методом, а `Again` перечислил `IRun` заново и тем самым переопределил соответствие (interface re-implementation). Чтобы наследник подменял реализацию обычным образом, метод базового класса делают `virtual`.
 
 ### Метод по умолчанию не виден у класса
 
@@ -405,7 +435,7 @@ Console.WriteLine($"{t.Start} {t.Param()}");   // 1 2
 ## Источники
 
 - [Записи: что генерирует компилятор](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record#nondestructive-mutation)
-- [Спецификация записей](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-9.0/records)
+- [Спецификация записей](https://github.com/dotnet/csharplang/blob/main/proposals/csharp-9.0/records.md)
 - [Типы структур](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct)
 - [Интерфейсы](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/interface)
 - [Обобщённая математика](https://learn.microsoft.com/dotnet/standard/generics/math)
@@ -413,6 +443,7 @@ Console.WriteLine($"{t.Start} {t.Param()}");   // 1 2
 - [Object.GetHashCode: примечания](https://learn.microsoft.com/dotnet/api/system.object.gethashcode)
 - [Руководство по выбору между классом и структурой](https://learn.microsoft.com/dotnet/standard/design-guidelines/choosing-between-class-and-struct)
 - [Первичные конструкторы](https://learn.microsoft.com/dotnet/csharp/whats-new/tutorials/primary-constructors)
+- [Спецификация: повторная реализация интерфейса](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/interfaces)
 - [Модификатор required](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required)
 - [Встроенные массивы](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct#inline-arrays)
 - [Типы ref struct](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/ref-struct)

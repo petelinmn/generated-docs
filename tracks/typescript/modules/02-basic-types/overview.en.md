@@ -83,4 +83,4 @@ string number bigint boolean symbol undefined 42
 - [03 · Objects and interfaces](../03-objects-and-interfaces/overview.en.md)
 - [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
 - Analogue: [Python: type hints](../../../python/modules/09-type-hints/overview.en.md)
-[05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)
+- [05 · Unions and narrowing](../05-unions-and-narrowing/overview.en.md)

@@ -61,8 +61,8 @@ static double TotalArea(IEnumerable<IShape> shapes) => shapes.Sum(s => s.Area())
 
 | | Interface | Abstract class |
 |---|---|---|
-| State (fields) | no | yes |
-| Constructors | no | yes |
+| State (instance fields) | no | yes |
+| Instance constructors | no | yes |
 | How many can be implemented or inherited | any number | one |
 | What for | a contract, a capability ("can do") | a common base, "is a" |
 
@@ -125,7 +125,7 @@ Console.WriteLine(a);                   // Person { Name = Ann, Age = 30 }
 
 What a record gives you:
 
-- **value equality**: `==` and `Equals` compare all properties, and `GetHashCode` is consistent with them;
+- **value equality**: `==` and `Equals` compare all fields (for a positional record these are the values of all properties), and `GetHashCode` is consistent with them;
 - **`ToString()`** in the form `Person { Name = Ann, Age = 30 }`;
 - **immutability** by default: the properties of a positional record are `init`;
 - the **`with` expression** — a copy with a change:

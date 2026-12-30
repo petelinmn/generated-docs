@@ -83,4 +83,4 @@ string number bigint boolean symbol undefined 42
 - [03 · Объекты и интерфейсы](../03-objects-and-interfaces/overview.ru.md)
 - [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
 - Аналог: [Python: аннотации типов](../../../python/modules/09-type-hints/overview.ru.md)
-[05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)
+- [05 · Объединения и сужение типов](../05-unions-and-narrowing/overview.ru.md)

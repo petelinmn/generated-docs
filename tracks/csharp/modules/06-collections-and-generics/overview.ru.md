@@ -77,7 +77,7 @@ Console.WriteLine(Max(3, 7));            // 7
 - Представления на память без копирования: [12a · Span и Memory](../12a-span-and-memory/overview.ru.md)
 - То же в других треках: [Python](../../../python/overview.ru.md) — `list`, `dict`, `set`, `heapq`
 - Аналог в Python: [Аннотации типов](../../../python/modules/09-type-hints/overview.ru.md)
-[TypeScript: дженерики](../../../typescript/modules/06-generics/overview.ru.md)
+- [TypeScript: дженерики](../../../typescript/modules/06-generics/overview.ru.md)
 - [Срезы, словари, строки в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)
 - [Дженерики и итераторы Go](../../../golang/modules/08-generics-and-iterators/overview.ru.md)
 - [Коллекции и строки в Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md)
