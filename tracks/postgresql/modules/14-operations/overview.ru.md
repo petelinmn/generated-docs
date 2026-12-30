@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [operations,configuration,monitoring,vacuum,extensions]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # Эксплуатация и наблюдаемость
@@ -50,6 +50,7 @@ SELECT pid, state, left(query, 60) FROM pg_stat_activity WHERE state <> 'idle';
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не созданы — `/learn postgresql 14-operations level 5` |
 | 6. Тесты | ещё не созданы — `/learn postgresql 14-operations level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

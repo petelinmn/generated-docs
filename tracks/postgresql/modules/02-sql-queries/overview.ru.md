@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [sql, select, where, group-by, having, order-by, limit, aggregates]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # SQL-запросы
@@ -65,6 +65,7 @@ ORDER BY total DESC;
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn postgresql 02-sql-queries level 5` |
 | 6. Тесты | ещё не создан — `/learn postgresql 02-sql-queries level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

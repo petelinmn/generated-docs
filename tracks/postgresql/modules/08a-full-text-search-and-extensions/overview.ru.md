@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [postgresql, full-text-search, pg-trgm, extensions, gin-index]
 versions: "PostgreSQL 17"
 status: draft
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Полнотекстовый поиск и расширения
@@ -50,6 +50,7 @@ SELECT to_tsvector('english', 'two red teapots') @@ to_tsquery('english', 'teapo
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn postgresql 08a-full-text-search-and-extensions level 5` |
 | 6. Тесты | ещё не создан — `/learn postgresql 08a-full-text-search-and-extensions level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

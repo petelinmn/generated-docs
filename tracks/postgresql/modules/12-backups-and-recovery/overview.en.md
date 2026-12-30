@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [backup,pg-dump,pg-basebackup,point-in-time-recovery,wal]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # Backups and recovery
@@ -53,6 +53,7 @@ pg_restore -U postgres -d restored /tmp/shop.dump
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn postgresql 12-backups-and-recovery level 5` |
 | 6. Tests | not created yet — `/learn postgresql 12-backups-and-recovery level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

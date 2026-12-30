@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [jsonb, json, jsonpath, gin, operators]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # JSON and operators
@@ -74,6 +74,7 @@ SELECT id FROM docs WHERE body -> 'tags' ? 'read';        -- 2
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn postgresql 08-json-and-operators level 5` |
 | 6. Tests | not created yet — `/learn postgresql 08-json-and-operators level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

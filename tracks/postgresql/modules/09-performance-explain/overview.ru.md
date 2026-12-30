@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [explain, query-plan, statistics, vacuum, performance]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # Производительность и EXPLAIN
@@ -84,6 +84,7 @@ Execution Time: 0.095 ms
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn postgresql 09-performance-explain level 5` |
 | 6. Тесты | ещё не создан — `/learn postgresql 09-performance-explain level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [postgresql, mvcc, vacuum, autovacuum, bloat]
 versions: "PostgreSQL 17"
 status: draft
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # MVCC и VACUUM
@@ -54,6 +54,7 @@ WHERE relname = 'stock';
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn postgresql 06a-mvcc-and-vacuum level 5` |
 | 6. Тесты | ещё не создан — `/learn postgresql 06a-mvcc-and-vacuum level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

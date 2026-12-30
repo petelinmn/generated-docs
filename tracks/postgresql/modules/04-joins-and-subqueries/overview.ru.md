@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [join, subquery, cte, lateral, set-operations]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # Соединения и подзапросы
@@ -65,6 +65,7 @@ SELECT c.name, o.amount FROM customers c LEFT JOIN orders o ON o.customer_id = c
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn postgresql 04-joins-and-subqueries level 5` |
 | 6. Тесты | ещё не создан — `/learn postgresql 04-joins-and-subqueries level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

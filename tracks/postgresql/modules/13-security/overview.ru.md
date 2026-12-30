@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [security,roles,privileges,row-level-security,tls,sql-injection]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # Безопасность
@@ -54,6 +54,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO reader;
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не созданы — `/learn postgresql 13-security level 5` |
 | 6. Тесты | ещё не созданы — `/learn postgresql 13-security level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

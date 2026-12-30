@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [view, materialized-view, plpgsql, stored-procedure, trigger]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # Views and functions
@@ -73,6 +73,7 @@ SELECT price_with_tax(10), price_with_tax(10, rate => 0.1);   -- 12.00 | 11.00
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn postgresql 07-views-functions level 5` |
 | 6. Tests | not created yet — `/learn postgresql 07-views-functions level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

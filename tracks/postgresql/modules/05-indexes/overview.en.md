@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [index, b-tree, gin, brin, query-plan]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-12-07
+updated: 2026-12-30
 ---
 
 # Indexes
@@ -79,6 +79,7 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn postgresql 05-indexes level 5` |
 | 6. Tests | not created yet — `/learn postgresql 05-indexes level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [ddl, data-types, primary-key, foreign-key, constraints, normalization]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-11-30
+updated: 2026-12-30
 ---
 
 # Schema design and DDL
@@ -61,6 +61,7 @@ CREATE TABLE orders (
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn postgresql 03-data-modeling-ddl level 5` |
 | 6. Tests | not created yet — `/learn postgresql 03-data-modeling-ddl level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

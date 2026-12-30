@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [transaction, isolation-level, mvcc, locks, deadlock]
 versions: "PostgreSQL 17+"
 status: verified
-updated: 2026-12-07
+updated: 2026-12-30
 ---
 
 # Транзакции
@@ -67,6 +67,7 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn postgresql 06-transactions level 5` |
 | 6. Тесты | ещё не создан — `/learn postgresql 06-transactions level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 
