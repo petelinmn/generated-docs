@@ -9,14 +9,14 @@ part: 2
 tags: [integration-testing, web-application-factory, test-server, host-factory, test-pyramid, flaky-tests, interview-questions]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Integration tests: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [basic](basics.en.md) and [advanced](advanced.en.md) theory. **Time:** ~1 h.
 

@@ -8,14 +8,14 @@ slug: 16-testing-unit
 part: 2
 tags: [unit-testing, xunit, theory, assertions, nsubstitute, async-tests]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: Unit-тесты
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. В упражнениях код под тестом дан, **тесты пишешь ты**. Все решения проверены запуском: проект с `xunit.v3` 4.0.3 и `NSubstitute` 5.3.0, `dotnet test` — 40 тестов, 39 пройдено, 1 пропущен (демонстрационный). Запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. В упражнениях код под тестом дан, **тесты пишешь ты**. Все решения проверены запуском: проект с `xunit.v3` 4.0.3 и `NSubstitute` 5.3.0, `dotnet test` — 40 тестов, 39 пройдено, 1 пропущен (демонстрационный). Запускаемые версии — в [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Високосный год
 

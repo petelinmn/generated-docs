@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 13-di-config-logging
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # DI, конфигурация, логирование
@@ -65,8 +65,8 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 | [2. Продвинутая теория](advanced.ru.md) | несколько реализаций, ключевые сервисы, декораторы, захваченная зависимость и `IServiceScopeFactory`, Options и проверка, области и `LoggerMessage`, `BackgroundService` |
 | [3. Экспертная теория](expert.ru.md) | устройство контейнера, выбор конструктора, освобождение и утечки Transient, Options и конфигурация изнутри, конвейер логирования, 14 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 13-di-config-logging level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 13-di-config-logging level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 

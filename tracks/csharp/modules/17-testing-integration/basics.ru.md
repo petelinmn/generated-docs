@@ -9,14 +9,14 @@ part: 2
 tags: [integration-testing, web-application-factory, test-server, xunit, http-client]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Интеграционные тесты: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [16 · Unit-тесты](../16-testing-unit/overview.ru.md), [14 · ASP.NET Core: Minimal API](../14-aspnet-core-minimal-api/overview.ru.md). **Время:** ~1 ч.
 
@@ -35,6 +35,8 @@ public partial class Program { }
 ```
 
 (В .NET 8–9 без него `Program` остаётся внутренним, и `WebApplicationFactory<Program>` его не видит; в .NET 10+ явное объявление избыточно, и анализатор предлагает его удалить.) Тестовый проект — обычный проект xUnit v3 ([16 · Unit-тесты](../16-testing-unit/overview.ru.md)) с ссылкой на проект API и пакетом `Microsoft.AspNetCore.Mvc.Testing`.
+
+Код: [Program.cs](code/Examples/Program.cs).
 
 ## Первый тест
 

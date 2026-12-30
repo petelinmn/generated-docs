@@ -9,14 +9,14 @@ part: 2
 tags: [dependency-injection, captive-dependency, keyed-services, options-pattern, options-validation, logger-message, background-service]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # DI, configuration, logging: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [basics](basics.en.md). **Time:** ~1.5 h.
 

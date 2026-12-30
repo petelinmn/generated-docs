@@ -9,14 +9,14 @@ part: 2
 tags: [aspnet-core, minimal-api, routing, middleware, model-binding, http-results]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # ASP.NET Core: Minimal API: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [13 · DI, configuration, logging](../13-di-config-logging/overview.en.md), [09 · Delegates, events, lambdas](../09-delegates-events-lambdas/overview.en.md), [10 · Async/await](../10-async-await/overview.en.md). **Time:** ~1 h.
 
@@ -40,6 +40,8 @@ app.Run();                                          // starts Kestrel and blocks
 
 `MapGet`, `MapPost`, `MapPut`, `MapDelete` bind an HTTP method and a path to a handler — a **delegate** (a lambda or a method). The returned value becomes the response: a string — `text/plain`, an object — JSON. Verified on a running application: `GET /` → `200 text/plain hello`, `GET /hello/Ann` → `hello Ann`, `GET /json` with `new { Name = "Ann", Age = 30 }` → `application/json {"name":"Ann","age":30}` (property names in camelCase). An unsupported method gives `405`: `PUT /` returned `405`.
 
+Code: [Ex01_Hello.cs](code/Examples/Ex01_Hello.cs).
+
 ## Routing
 
 Route parameters are written in curly braces; constraints go after a colon:
@@ -49,6 +51,8 @@ app.MapGet("/items/{id:int}", (int id) => $"item {id}");
 ```
 
 Verified: `/items/5` → `item 5`, while `/items/abc` → `404` — the `:int` constraint rejects the value and the route is not found. Other constraints: `guid`, `bool`, `min(1)`, `alpha`, `regex(...)`.
+
+Code: [Ex01_Hello.cs](code/Examples/Ex01_Hello.cs).
 
 ## Parameter binding
 
@@ -68,6 +72,8 @@ app.MapGet("/search", (string? q, int page = 1) => $"q={q ?? "-"} page={page}");
 
 Verified: `/search` → `q=- page=1`; `/search?q=x&page=3` → `q=x page=3`; `/search?page=abc` → `400` (the value cannot be converted to `int`). A required parameter without a value gives `400`; make an optional one `string?` or give it a default value.
 
+Code: [Ex02_Search.cs](code/Examples/Ex02_Search.cs).
+
 ## The request body and JSON
 
 A complex type from the body is read from JSON automatically. Records are convenient for data:
@@ -84,6 +90,8 @@ app.MapPost("/todos", (CreateTodo dto, ITodoStore store) =>
 ```
 
 Verified: `POST /todos` with `{"title":"write docs"}` → `201 {"id":1,"title":"write docs"}`; a `POST` without a body → `400`. The `ITodoStore` service is taken from the container — register it before `Build()`: `builder.Services.AddSingleton<ITodoStore, TodoStore>();`.
+
+Code: [Ex03_Todos.cs](code/Examples/Ex03_Todos.cs).
 
 ## Response results
 
@@ -129,6 +137,8 @@ app.Use(async (ctx, next) =>
 ```
 
 Verified: the log `mw1 before / | mw1 after 200 | mw1 before /hello/Ann | mw1 after 200`. **Registration order matters**: middleware runs in the order it was added. If you do not call `next()`, the request goes no further (short-circuiting).
+
+Code: [Ex04_Middleware.cs](code/Examples/Ex04_Middleware.cs).
 
 ## Beginner mistakes
 

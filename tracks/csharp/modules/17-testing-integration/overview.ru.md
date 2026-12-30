@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 17-testing-integration
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [integration-testing, web-application-factory, test-server, test-isolation, sqlite, testcontainers]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Интеграционные тесты
@@ -62,8 +62,8 @@ public class SmokeTests(WebApplicationFactory<Program> factory) : IClassFixture<
 | [2. Продвинутая теория](advanced.ru.md) | изоляция данных, конфигурация теста, выбор базы (InMemory, SQLite, Testcontainers), что проверять, практики |
 | [3. Экспертная теория](expert.ru.md) | устройство фабрики и `TestServer`, ленивый хост, окружение, порядок настройки, подвохи, 12 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 17-testing-integration level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 17-testing-integration level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` (тестируемое приложение), решения упражнений — тесты в `code/Tests/` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 

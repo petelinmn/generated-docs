@@ -8,14 +8,14 @@ slug: 16-testing-unit
 part: 2
 tags: [unit-testing, xunit, theory, assertions, nsubstitute, async-tests]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exercises: Unit tests
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. In these exercises the code under test is given, and **you write the tests**. All solutions were verified by running them: a project with `xunit.v3` 4.0.3 and `NSubstitute` 5.3.0, `dotnet test` — 40 tests, 39 passed, 1 skipped (a demonstration one). There are no runnable versions in `code/` yet (level 5 does not exist).
+> Solve it yourself before opening the hints. In these exercises the code under test is given, and **you write the tests**. All solutions were verified by running them: a project with `xunit.v3` 4.0.3 and `NSubstitute` 5.3.0, `dotnet test` — 40 tests, 39 passed, 1 skipped (a demonstration one). Runnable versions are in [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), tests in [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 A leap year
 

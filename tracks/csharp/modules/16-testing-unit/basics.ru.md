@@ -9,14 +9,14 @@ part: 2
 tags: [unit-testing, xunit, arrange-act-assert, theory, assertions, test-isolation]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Unit-тесты: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md), [08 · Исключения](../08-exceptions/overview.ru.md), [10 · Async/await](../10-async-await/overview.ru.md). **Время:** ~1 ч.
 
@@ -72,6 +72,8 @@ public class CalculatorTests
 
 Имя теста описывает что проверяется: удобная схема `Метод_Сценарий_Ожидание` (`Add_TwoNumbers_ReturnsSum`). Один тест — одна идея: если он падает, сразу ясно, что сломалось.
 
+Код: [Ex01_Calculator.cs](code/Examples/Ex01_Calculator.cs).
+
 ## Проверки (Assert)
 
 Класс `Assert` сравнивает фактический результат с ожидаемым; первым аргументом идёт **ожидаемое**:
@@ -106,6 +108,8 @@ public void Divide_ByZero_Throws()
 }
 ```
 
+Код: [Ex01_Calculator.cs](code/Examples/Ex01_Calculator.cs).
+
 ## Параметризованные тесты: Theory
 
 Если один и тот же тест нужно прогнать на разных данных, используют `[Theory]` с источником данных — `[InlineData]`:
@@ -135,6 +139,8 @@ public class LifecycleTests
 ```
 
 Проверено: оба теста прошли. Подготовку делают в конструкторе, очистку — в `Dispose` (если класс реализует `IDisposable`). Тесты не должны зависеть друг от друга и от порядка запуска.
+
+Код: [Ex02_Counter.cs](code/Examples/Ex02_Counter.cs).
 
 ## Асинхронные тесты
 

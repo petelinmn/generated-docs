@@ -9,14 +9,14 @@ part: 2
 tags: [unit-testing, xunit, arrange-act-assert, theory, assertions, test-isolation]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Unit tests: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [04 · OOP: classes and objects](../04-oop-basics/overview.en.md), [08 · Exceptions](../08-exceptions/overview.en.md), [10 · Async/await](../10-async-await/overview.en.md). **Time:** ~1 h.
 
@@ -72,6 +72,8 @@ public class CalculatorTests
 
 The test name describes what is checked: a convenient scheme is `Method_Scenario_Expectation` (`Add_TwoNumbers_ReturnsSum`). One test — one idea: if it fails, it is clear at once what broke.
 
+Code: [Ex01_Calculator.cs](code/Examples/Ex01_Calculator.cs).
+
 ## Assertions (Assert)
 
 The `Assert` class compares the actual result with the expected one; the **expected** value goes first:
@@ -106,6 +108,8 @@ public void Divide_ByZero_Throws()
 }
 ```
 
+Code: [Ex01_Calculator.cs](code/Examples/Ex01_Calculator.cs).
+
 ## Parameterized tests: Theory
 
 If the same test must run on different data, use `[Theory]` with a data source — `[InlineData]`:
@@ -135,6 +139,8 @@ public class LifecycleTests
 ```
 
 Verified: both tests passed. Preparation goes in the constructor, cleanup in `Dispose` (if the class implements `IDisposable`). Tests must not depend on each other or on run order.
+
+Code: [Ex02_Counter.cs](code/Examples/Ex02_Counter.cs).
 
 ## Asynchronous tests
 

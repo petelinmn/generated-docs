@@ -8,14 +8,14 @@ slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-isolation, configuration, problem-details]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exercises: Integration tests
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. The API under test (a project on `Microsoft.NET.Sdk.Web` with EF Core SQLite, the endpoints `GET /todos`, `GET /todos/{id}`, `POST /todos`, an `IClock` service) and the `ApiFactory` factory with in-memory SQLite and a fixed time are given in the [basics](basics.en.md#replacing-dependencies). All solutions were verified by running them: 7 tests, all passed. There are no runnable versions in `code/` yet (level 5 does not exist).
+> Solve it yourself before opening the hints. The API under test (a project on `Microsoft.NET.Sdk.Web` with EF Core SQLite, the endpoints `GET /todos`, `GET /todos/{id}`, `POST /todos`, an `IClock` service) and the `ApiFactory` factory with in-memory SQLite and a fixed time are given in the [basics](basics.en.md#replacing-dependencies). All solutions were verified by running them: 7 tests, all passed. Runnable versions: the application is in [code/Examples/Program.cs](code/Examples/Program.cs), the solution tests in [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 A smoke test
 

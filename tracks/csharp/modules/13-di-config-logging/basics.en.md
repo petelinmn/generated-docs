@@ -9,14 +9,14 @@ part: 2
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # DI, configuration, logging: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [04 · OOP: classes and objects](../04-oop-basics/overview.en.md), [05 · Interfaces, structs, records](../05-interfaces-structs-records/overview.en.md). **Time:** ~1 h.
 
@@ -54,6 +54,8 @@ Console.WriteLine(provider.GetRequiredService<GreetingService>().Greet("Ann")); 
 
 If a service is not registered, `GetRequiredService` throws `InvalidOperationException` ("No service for type 'IGreeter' has been registered.") while `GetService` returns `null` (verified).
 
+Code: [Ex01_Injection.cs](code/Examples/Ex01_Injection.cs).
+
 ## Service lifetimes
 
 At registration you choose how long a created instance lives:
@@ -74,6 +76,8 @@ Verified with two scopes and two requests per service in each:
 A `Singleton` is shared across scopes too, a `Scoped` instance is the same inside a scope and different between scopes, a `Transient` is new every time. A scope is created with `provider.CreateScope()`; services that implement `IDisposable` are disposed when the scope ends (verified: `Disp disposed` is printed on leaving `using`).
 
 A rule for choosing: a stateless service — `Singleton`; request state or a `DbContext` ([15 · EF Core](../15-ef-core/overview.en.md)) — `Scoped`; a light mutable one — `Transient`.
+
+Code: [Ex02_Lifetimes.cs](code/Examples/Ex02_Lifetimes.cs).
 
 ## Configuration
 
@@ -98,6 +102,8 @@ Console.WriteLine(new ConfigurationBuilder().AddCommandLine(["--Mail:Host=cli"])
 
 A missing key gives `null`, not an exception. Secrets (passwords, keys) are not stored in `appsettings.json` — only in environment variables or the secret manager.
 
+Code: [Ex03_Configuration.cs](code/Examples/Ex03_Configuration.cs).
+
 ## Binding to types: the Options pattern
 
 Instead of reading keys by strings, bind the settings to a class and receive it through DI:
@@ -119,6 +125,8 @@ class Mailer(IOptions<MailOptions> options)
 
 `IOptions<T>.Value` is the ready settings object. More about validation and reloading in the [advanced theory](advanced.en.md#options-validation-and-reloading).
 
+Code: [Ex04_Options.cs](code/Examples/Ex04_Options.cs).
+
 ## Logging
 
 `ILogger<T>` is injected into a class through the constructor; the category is taken from `T`. Each message has a **level**: `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`. A message is written as a **template** with named placeholders — the values are substituted separately and stored as structured data:
@@ -137,6 +145,8 @@ The result with a destination that prints text: `Information: User 42 bought 3 i
 
 Do not build the string by hand (`$"User {id}"`): the structure is lost and the text is formatted needlessly.
 
+Code: [Ex05_Logging.cs](code/Examples/Ex05_Logging.cs).
+
 ## The Generic Host
 
 `Host.CreateApplicationBuilder()` assembles everything: configuration, DI and logging:
@@ -150,6 +160,8 @@ await host.RunAsync();                                     // runs until Ctrl+C 
 ```
 
 (`using Microsoft.Extensions.Hosting;`, package `Microsoft.Extensions.Hosting`.) `builder.Configuration`, `builder.Services` and `builder.Logging` are the three configurable parts. A background service is a `BackgroundService` subclass with an `ExecuteAsync` method; when the host stops it is given a canceled token (verified: the events `start, stopping, stopped`).
+
+Code: [Ex06_Host.cs](code/Examples/Ex06_Host.cs).
 
 ## Beginner mistakes
 

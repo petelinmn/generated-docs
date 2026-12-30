@@ -8,14 +8,14 @@ slug: 13-di-config-logging
 part: 2
 tags: [dependency-injection, service-lifetime, options-validation, decorator, service-scope-factory]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: DI, конфигурация, логирование
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Решения — под спойлерами. Код проверен запуском (пакеты `Microsoft.Extensions.Hosting` и `Microsoft.Extensions.Options.DataAnnotations` 11.0.0); запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Решения — под спойлерами. Код проверен запуском (пакеты `Microsoft.Extensions.Hosting` и `Microsoft.Extensions.Options.DataAnnotations` 11.0.0). Запускаемые версии — в [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Подмена зависимости
 

@@ -9,14 +9,14 @@ part: 2
 tags: [aspnet-core, minimal-api, typed-results, endpoint-filters, validation, problem-details, openapi, exception-handling]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0; Microsoft.AspNetCore.OpenApi 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # ASP.NET Core: Minimal API: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [basics](basics.en.md). **Time:** ~1.5 h.
 

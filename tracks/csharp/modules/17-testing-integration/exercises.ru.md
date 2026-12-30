@@ -8,14 +8,14 @@ slug: 17-testing-integration
 part: 2
 tags: [integration-testing, web-application-factory, test-isolation, configuration, problem-details]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: Интеграционные тесты
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Тестируемый API (проект на `Microsoft.NET.Sdk.Web` с EF Core SQLite, конечные точки `GET /todos`, `GET /todos/{id}`, `POST /todos`, сервис `IClock`) и фабрика `ApiFactory` с SQLite in-memory и фиксированным временем даны в [базовой теории](basics.ru.md#подмена-зависимостей). Все решения проверены запуском: 7 тестов, все пройдены. Запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Тестируемый API (проект на `Microsoft.NET.Sdk.Web` с EF Core SQLite, конечные точки `GET /todos`, `GET /todos/{id}`, `POST /todos`, сервис `IClock`) и фабрика `ApiFactory` с SQLite in-memory и фиксированным временем даны в [базовой теории](basics.ru.md#подмена-зависимостей). Все решения проверены запуском: 7 тестов, все пройдены. Запускаемые версии: приложение — в [code/Examples/Program.cs](code/Examples/Program.cs), решения-тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Smoke-тест
 

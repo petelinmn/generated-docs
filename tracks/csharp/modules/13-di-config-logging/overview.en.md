@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 13-di-config-logging
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # DI, configuration, logging
@@ -65,8 +65,8 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 | [2. Advanced](advanced.en.md) | several implementations, keyed services, decorators, the captive dependency and `IServiceScopeFactory`, Options and validation, scopes and `LoggerMessage`, `BackgroundService` |
 | [3. Expert](expert.en.md) | container internals, constructor selection, disposal and Transient leaks, Options and configuration internals, the logging pipeline, 14 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 13-di-config-logging level 5` |
-| 6. Tests | not generated yet — `/learn csharp 13-di-config-logging level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

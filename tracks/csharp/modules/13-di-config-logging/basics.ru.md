@@ -9,14 +9,14 @@ part: 2
 tags: [dependency-injection, service-lifetime, configuration, options-pattern, logging, generic-host]
 versions: ".NET 11, C# 15; Microsoft.Extensions.* 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # DI, конфигурация, логирование: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md), [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/overview.ru.md). **Время:** ~1 ч.
 
@@ -54,6 +54,8 @@ Console.WriteLine(provider.GetRequiredService<GreetingService>().Greet("Ann")); 
 
 Если сервис не зарегистрирован, `GetRequiredService` бросает `InvalidOperationException` («No service for type 'IGreeter' has been registered.»), а `GetService` возвращает `null` (проверено).
 
+Код: [Ex01_Injection.cs](code/Examples/Ex01_Injection.cs).
+
 ## Время жизни сервисов
 
 При регистрации выбирают, как долго живёт созданный экземпляр:
@@ -74,6 +76,8 @@ Console.WriteLine(provider.GetRequiredService<GreetingService>().Greet("Ann")); 
 `Singleton` общий и между областями, `Scoped` одинаков внутри области и разный между областями, `Transient` каждый раз новый. Область создаёт `provider.CreateScope()`; сервисы, реализующие `IDisposable`, освобождаются при завершении области (проверено: `Disp disposed` печатается при выходе из `using`).
 
 Правило выбора: сервис без состояния — `Singleton`; состояние запроса или `DbContext` ([15 · EF Core](../15-ef-core/overview.ru.md)) — `Scoped`; лёгкий и изменяемый — `Transient`.
+
+Код: [Ex02_Lifetimes.cs](code/Examples/Ex02_Lifetimes.cs).
 
 ## Конфигурация
 
@@ -98,6 +102,8 @@ Console.WriteLine(new ConfigurationBuilder().AddCommandLine(["--Mail:Host=cli"])
 
 Отсутствующий ключ даёт `null`, а не исключение. Секреты (пароли, ключи) в `appsettings.json` не хранят — только в переменных окружения или менеджере секретов.
 
+Код: [Ex03_Configuration.cs](code/Examples/Ex03_Configuration.cs).
+
 ## Привязка к типам: шаблон Options
 
 Вместо чтения ключей по строкам настройки привязывают к классу и получают его через DI:
@@ -119,6 +125,8 @@ class Mailer(IOptions<MailOptions> options)
 
 `IOptions<T>.Value` — готовый объект настроек. Подробнее о проверке и перезагрузке — в [продвинутой теории](advanced.ru.md#options-проверка-и-перезагрузка).
 
+Код: [Ex04_Options.cs](code/Examples/Ex04_Options.cs).
+
 ## Логирование
 
 `ILogger<T>` внедряется в класс через конструктор; категория берётся из `T`. У каждого сообщения есть **уровень**: `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`. Сообщение пишут **шаблоном** с именованными местами — значения подставляются отдельно и сохраняются как структурные данные:
@@ -137,6 +145,8 @@ class OrderService(ILogger<OrderService> log)
 
 Не склеивайте строку вручную (`$"User {id}"`): теряется структура и лишний раз форматируется текст.
 
+Код: [Ex05_Logging.cs](code/Examples/Ex05_Logging.cs).
+
 ## Универсальный хост
 
 `Host.CreateApplicationBuilder()` собирает всё вместе: конфигурацию, DI и логирование:
@@ -150,6 +160,8 @@ await host.RunAsync();                                     // runs until Ctrl+C 
 ```
 
 (`using Microsoft.Extensions.Hosting;`, пакет `Microsoft.Extensions.Hosting`.) `builder.Configuration`, `builder.Services` и `builder.Logging` — три настраиваемые части. Фоновый сервис — наследник `BackgroundService` с методом `ExecuteAsync`; при остановке хоста ему передаётся отменённый токен (проверено: события `start, stopping, stopped`).
+
+Код: [Ex06_Host.cs](code/Examples/Ex06_Host.cs).
 
 ## Ошибки новичка
 

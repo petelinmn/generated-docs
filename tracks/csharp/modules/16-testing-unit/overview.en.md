@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 16-testing-unit
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [unit-testing, xunit, arrange-act-assert, theory, fixtures, mocking, code-coverage]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; NSubstitute 5.3.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Unit tests
@@ -63,8 +63,8 @@ public class CalculatorTests
 | [2. Advanced](advanced.en.md) | `MemberData`/`TheoryData`, fixtures, doubles and NSubstitute, `TimeProvider`, `TestContext`, filters and traits, coverage, parallelism |
 | [3. Expert](expert.en.md) | xUnit v3 and MTP internals, lifecycle, assertion semantics, gotchas, reference, 13 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 16-testing-unit level 5` |
-| 6. Tests | not generated yet — `/learn csharp 16-testing-unit level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

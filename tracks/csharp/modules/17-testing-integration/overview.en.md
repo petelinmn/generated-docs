@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 17-testing-integration
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [integration-testing, web-application-factory, test-server, test-isolation, sqlite, testcontainers]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Integration tests
@@ -62,8 +62,8 @@ public class SmokeTests(WebApplicationFactory<Program> factory) : IClassFixture<
 | [2. Advanced](advanced.en.md) | data isolation, test configuration, choosing a database (InMemory, SQLite, Testcontainers), what to check, practices |
 | [3. Expert](expert.en.md) | factory and `TestServer` internals, the lazy host, the environment, configuration order, gotchas, 12 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 17-testing-integration level 5` |
-| 6. Tests | not generated yet — `/learn csharp 17-testing-integration level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` (the application under test); the exercise solutions are tests in `code/Tests/` |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

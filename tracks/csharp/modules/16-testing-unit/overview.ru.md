@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 16-testing-unit
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [unit-testing, xunit, arrange-act-assert, theory, fixtures, mocking, code-coverage]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; NSubstitute 5.3.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Unit-тесты
@@ -63,8 +63,8 @@ public class CalculatorTests
 | [2. Продвинутая теория](advanced.ru.md) | `MemberData`/`TheoryData`, фикстуры, дублёры и NSubstitute, `TimeProvider`, `TestContext`, фильтры и трейты, покрытие, параллельность |
 | [3. Экспертная теория](expert.ru.md) | устройство xUnit v3 и MTP, жизненный цикл, семантика проверок, подвохи, справочник, 13 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 16-testing-unit level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 16-testing-unit level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 

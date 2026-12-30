@@ -8,14 +8,14 @@ slug: 13-di-config-logging
 part: 2
 tags: [dependency-injection, service-lifetime, options-validation, decorator, service-scope-factory]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exercises: DI, configuration, logging
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. Solutions are under spoilers. The code was verified by running it (packages `Microsoft.Extensions.Hosting` and `Microsoft.Extensions.Options.DataAnnotations` 11.0.0); there are no runnable versions in `code/` yet (level 5 does not exist).
+> Solve it yourself before opening the hints. Solutions are under spoilers. The code was verified by running it (packages `Microsoft.Extensions.Hosting` and `Microsoft.Extensions.Options.DataAnnotations` 11.0.0). Runnable versions are in [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), tests in [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Substituting a dependency
 

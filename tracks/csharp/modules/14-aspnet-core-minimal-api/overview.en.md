@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 14-aspnet-core-minimal-api
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [aspnet-core, minimal-api, routing, middleware, typed-results, problem-details, openapi]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0; Microsoft.AspNetCore.OpenApi 11.0.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # ASP.NET Core: Minimal API
@@ -60,8 +60,8 @@ app.Run();
 | [2. Advanced](advanced.en.md) | `TypedResults` and `Results<…>`, `[AsParameters]`, filters, validation and ProblemDetails, `IExceptionHandler`, OpenAPI, application structure |
 | [3. Expert](expert.en.md) | the host and pipeline, `RequestDelegate` generation, binding rules and response codes, middleware order, AOT, gotchas, 13 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 14-aspnet-core-minimal-api level 5` |
-| 6. Tests | not generated yet — `/learn csharp 14-aspnet-core-minimal-api level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

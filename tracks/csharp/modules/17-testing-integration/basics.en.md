@@ -9,14 +9,14 @@ part: 2
 tags: [integration-testing, web-application-factory, test-server, xunit, http-client]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; Microsoft.AspNetCore.Mvc.Testing 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Integration tests: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [16 · Unit tests](../16-testing-unit/overview.en.md), [14 · ASP.NET Core: Minimal API](../14-aspnet-core-minimal-api/overview.en.md). **Time:** ~1 h.
 
@@ -35,6 +35,8 @@ public partial class Program { }
 ```
 
 (On .NET 8–9 without it `Program` stays internal and `WebApplicationFactory<Program>` cannot see it; on .NET 10+ the explicit declaration is redundant, and an analyzer suggests removing it.) The test project is an ordinary xUnit v3 project ([16 · Unit tests](../16-testing-unit/overview.en.md)) with a reference to the API project and the package `Microsoft.AspNetCore.Mvc.Testing`.
+
+Code: [Program.cs](code/Examples/Program.cs).
 
 ## The first test
 
