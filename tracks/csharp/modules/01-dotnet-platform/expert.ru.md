@@ -8,8 +8,8 @@ slug: 01-dotnet-platform
 part: 1
 tags: [dotnet, dotnet-cli, sdk, runtime, clr, jit, native-aot, msbuild, nuget, file-based-apps]
 versions: ".NET 11 (SDK 11.0.100, runtime 11.0.0), C# 15"
-status: draft
-updated: 2026-12-25
+status: verified
+updated: 2026-12-30
 ---
 
 # Платформа .NET и dotnet CLI: экспертная теория

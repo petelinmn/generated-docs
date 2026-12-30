@@ -8,8 +8,8 @@ slug: 09a-date-and-time
 part: 1
 tags: [date-time,time-zone,datetimeoffset,time-provider,formatting]
 versions: ".NET 11, C# 15 (код проверен запуском на .NET 10 SDK, C# 14)"
-status: draft
-updated: 2026-12-23
+status: verified
+updated: 2026-12-30
 ---
 
 # Дата и время: базовая теория
@@ -193,6 +193,7 @@ public static class Iso
 using System.Globalization;
 using Examples;
 
+var moscow = new DateTimeOffset(2026, 3, 1, 12, 0, 0, TimeSpan.FromHours(3));
 Console.WriteLine(Iso.Write(moscow));
 Console.WriteLine(Iso.TryRead("2026-03-01T12:00:00.0000000+03:00", out var parsed) + " " + parsed.ToString("O", CultureInfo.InvariantCulture));
 Console.WriteLine(Iso.TryRead("01.03.2026 12:00", out _));

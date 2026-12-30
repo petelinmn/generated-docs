@@ -8,8 +8,8 @@ slug: 18a-synchronization-primitives
 part: 3
 tags: [semaphore,mutex,reader-writer-lock,async-lock,synchronization,rate-limiting,concurrency]
 versions: ".NET 11, C# 15; System.Threading.RateLimiting 11.0.0 (code verified by running on .NET 10 SDK, C# 14)"
-status: draft
-updated: 2026-12-23
+status: verified
+updated: 2026-12-30
 ---
 
 # Synchronization primitives: basics

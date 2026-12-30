@@ -8,8 +8,8 @@ slug: 12c-system-text-json
 part: 2
 tags: [json,serialization,system-text-json,source-generators]
 versions: ".NET 11, C# 15 (код проверен запуском на .NET 10 SDK, C# 14)"
-status: draft
-updated: 2026-12-23
+status: verified
+updated: 2026-12-30
 ---
 
 # System.Text.Json: базовая теория
