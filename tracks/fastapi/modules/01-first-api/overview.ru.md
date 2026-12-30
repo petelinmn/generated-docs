@@ -61,7 +61,7 @@ print(client.get("/hello/Ann?excited=true").json())
 |---|---|
 | JSON API, микросервис | FastAPI |
 | Сайт с админкой и формами | [Django](../../../django/overview.ru.md) |
-| Связь сервисов по бинарному контракту | [gRPC](../../../grpc/overview.ru.md) |
+| Связь сервисов по бинарному контракту | [gRPC](../../../grpc-and-protobuf/overview.ru.md) |
 
 ## Уровни материала
 

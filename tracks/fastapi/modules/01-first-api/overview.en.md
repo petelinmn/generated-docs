@@ -61,7 +61,7 @@ print(client.get("/hello/Ann?excited=true").json())
 |---|---|
 | A JSON API, a microservice | FastAPI |
 | A site with an admin and forms | [Django](../../../django/overview.en.md) |
-| Service-to-service calls over a binary contract | [gRPC](../../../grpc/overview.en.md) |
+| Service-to-service calls over a binary contract | [gRPC](../../../grpc-and-protobuf/overview.en.md) |
 
 ## Material levels
 
