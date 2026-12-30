@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: machine-learning
 tags: [machine-learning, statistics, neural-networks, model-evaluation]
-versions: "not fixed yet"
+versions: "Python 3.13; scikit-learn 1.10"
 default_level: 4
 status: draft
 updated: 2026-12-30
@@ -20,7 +20,11 @@ updated: 2026-12-30
 
 Machine learning fits a rule from examples instead of writing it by hand. The track explains what that work consists of: data, features, training, honest quality evaluation and operation. It is the foundation for the [LLM](../llm/overview.en.md) track, where models are used ready-made.
 
-> A stub for now: there is only the roadmap, no modules yet. Tool versions are fixed when the first modules are created.
+Examples are checked on Python 3.13, NumPy 2.6, pandas 3.1 and scikit-learn 1.10.
+
+## How to read the track
+
+Modules are read in order. The running example is the buyers of the Tea Shop; there is no real data, so the examples generate it with a fixed seed. `pip install numpy pandas scikit-learn` is enough to run them. Unfamiliar concepts are explained in the [glossary](glossary.en.md).
 
 ## Environment
 
