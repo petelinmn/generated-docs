@@ -56,7 +56,7 @@ MSE соответствует нормальному шуму, MAE — лапл
 Плохо:
 
 ```python
-model = LogisticRegression(C=1e9).fit(df, y)
+model = LogisticRegression(alpha=1e-9).fit(df, y)
 important = df.columns[model.coef_[0].argmax()]
 ```
 
@@ -110,11 +110,11 @@ L1 обнуляет веса, L2 уменьшает.
 
 </details>
 
-**5. Что делает `C`?**
+**5. Что такое `C` в старом коде?**
 
 <details><summary>Ответ</summary>
 
-Обратная сила регуляризации.
+Обратная сила регуляризации, `1/alpha`; с 1.10 устарел.
 
 </details>
 
@@ -168,7 +168,7 @@ MAE устойчивее к выбросам.
 
 ## Шпаргалка
 
-- Масштаб → Ridge/LogisticRegression → подбор `alpha`/`C` → чтение весов.
+- Масштаб → Ridge/LogisticRegression → подбор `alpha` → чтение весов.
 
 ## Связанные материалы
 

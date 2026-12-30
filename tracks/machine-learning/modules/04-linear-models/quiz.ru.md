@@ -72,7 +72,7 @@ L1 (lasso).
 
 </details>
 
-## 7. 🟡 `C` уменьшили. Что с весами?
+## 7. 🟡 `alpha` увеличили. Что с весами?
 
 <details><summary>Ответ</summary>
 

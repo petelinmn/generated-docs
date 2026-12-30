@@ -31,7 +31,9 @@ make_pipeline(PolynomialFeatures(degree=2, include_bias=False), StandardScaler()
 | Модель | Параметр | Сильнее штраф |
 |---|---|---|
 | `Ridge`, `Lasso`, `ElasticNet` | `alpha` | больше |
-| `LogisticRegression` | `C` | меньше |
+| `LogisticRegression` | `alpha` (раньше `C`) | больше |
+
+С scikit-learn 1.10 параметр `C` у `LogisticRegression` объявлен устаревшим и будет удалён в 1.14: вместо него задают `alpha = 1/C`.
 
 Значение подбирают кросс-валидацией (`RidgeCV`, `LogisticRegressionCV`).
 

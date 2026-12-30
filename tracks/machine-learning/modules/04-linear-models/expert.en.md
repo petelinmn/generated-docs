@@ -56,7 +56,7 @@ Simplicity and explainability against flexibility. On tabular data with threshol
 Bad:
 
 ```python
-model = LogisticRegression(C=1e9).fit(df, y)
+model = LogisticRegression(alpha=1e-9).fit(df, y)
 important = df.columns[model.coef_[0].argmax()]
 ```
 
@@ -110,11 +110,11 @@ The share of spread explained.
 
 </details>
 
-**5. What does `C` do?**
+**5. What is `C` in old code?**
 
 <details><summary>Answer</summary>
 
-Inverse regularization strength.
+The inverse regularization strength, `1/alpha`; deprecated since 1.10.
 
 </details>
 
@@ -168,7 +168,7 @@ Add transformed features.
 
 ## Cheat sheet
 
-- Scale → Ridge/LogisticRegression → tune `alpha`/`C` → read weights.
+- Scale → Ridge/LogisticRegression → tune `alpha` → read weights.
 
 ## Related materials
 

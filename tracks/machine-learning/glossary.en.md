@@ -130,3 +130,69 @@ An average of many trees trained on random samples. [More](modules/06-trees-and-
 <!-- match: gradient boosting, boosting -->
 
 Trees that take turns correcting the errors of previous ones. [More](modules/06-trees-and-ensembles/basics.en.md)
+
+## Clustering
+
+<!-- match: clustering -->
+
+Splitting objects into groups of similar ones without given answers. [More](modules/07-unsupervised-learning/basics.en.md)
+
+## PCA
+
+<!-- match: =PCA -->
+
+Replacing many correlated columns with a few principal directions. [More](modules/07-unsupervised-learning/basics.en.md)
+
+## Pipeline
+
+<!-- match: pipeline, pipelines -->
+
+Preparation and model combined into one object. [More](modules/08-feature-engineering-and-pipelines/basics.en.md)
+
+## Hyperparameter
+
+<!-- match: hyperparameter, hyperparameters -->
+
+A setting given before training. [More](modules/08-feature-engineering-and-pipelines/basics.en.md)
+
+## Backpropagation
+
+<!-- match: backpropagation -->
+
+Computing the gradients of all weights from output to input. [More](modules/09-neural-networks/basics.en.md)
+
+## Activation function
+
+<!-- match: activation function -->
+
+A non-linearity after the weighted sum in a neuron. [More](modules/09-neural-networks/basics.en.md)
+
+## Convolution
+
+<!-- match: convolution, convolutions -->
+
+A small filter sliding over the input. [More](modules/10-convolutions-and-sequences/basics.en.md)
+
+## Attention
+
+<!-- match: attention -->
+
+An element's new vector is a similarity-weighted sum of the others. [More](modules/10-convolutions-and-sequences/basics.en.md)
+
+## Cold start
+
+<!-- match: cold start -->
+
+There is no history for a new user or item. [More](modules/11-recommendations-and-time-series/basics.en.md)
+
+## Time series
+
+<!-- match: time series -->
+
+Values ordered by time. [More](modules/11-recommendations-and-time-series/basics.en.md)
+
+## Data drift
+
+<!-- match: data drift -->
+
+A change of the input distribution compared with training. [More](modules/12-ml-in-production/basics.en.md)

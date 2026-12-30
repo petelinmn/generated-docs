@@ -72,7 +72,7 @@ There is noise in the data.
 
 </details>
 
-## 7. 🟡 `C` was decreased. What happens to weights?
+## 7. 🟡 `alpha` was increased. What happens to weights?
 
 <details><summary>Answer</summary>
 
