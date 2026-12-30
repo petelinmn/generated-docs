@@ -108,3 +108,4 @@ GET /nothing -> 404 404 page not found
 - [Базы данных в Go](../13-databases/overview.ru.md)
 - [Логи и конфигурация в Go](../14-logging-and-configuration/overview.ru.md)
 - [Веб-сервисы на Rust](../../../rust/modules/15-web-services/overview.ru.md)
+- [01 · net/http изнутри (Go web)](../../../go-web/modules/01-net-http/overview.ru.md)
