@@ -29,6 +29,13 @@ updated: 2026-12-30
 Разницу видно по порядку вызовов. Источник и два стриминговых оператора обрабатывают элементы по одному (проверено по журналу):
 
 ```csharp
+// Helpers for the examples on this page; the log is cleared before each one
+var log = new List<string>();
+IEnumerable<int> Src(string prefix, int n)
+{
+    for (int i = 1; i <= n; i++) { log.Add($"{prefix}{i}"); yield return i; }
+}
+
 var s = Src("a", 3)
     .Where(x => { log.Add($"w{x}"); return true; })
     .Select(x => { log.Add($"s{x}"); return x; });
@@ -66,6 +73,7 @@ _ = src3.Sum();
 Запрос захватывает **переменную**, а не её значение на момент создания запроса:
 
 ```csharp
+var nums = new[] { 1, 2, 3, 4, 5 };
 int limit = 2;
 var q2 = nums.Where(x => x > limit);
 limit = 4;
@@ -114,6 +122,9 @@ foreach (var i in new[] { 0, 1, 2 }) fs2.Add(() => i);  // 0,1,2
 ## Группировка и соединения
 
 ```csharp
+var people = new[] { (Name: "Ann", Dept: "IT"), (Name: "Bob", Dept: "HR"), (Name: "Cid", Dept: "IT") };
+var depts = new[] { (Code: "IT", Title: "Tech"), (Code: "QA", Title: "Testing") };
+
 var lk = people.ToLookup(p => p.Dept);
 Console.WriteLine(lk["QA"].Count());    // 0 — a missing key gives an empty sequence, not an exception
 
@@ -196,6 +207,8 @@ foreach (var _ in lazyBad) { }                   // ArgumentNullException here
 Лямбда превращается в **дерево выражений**, если параметр имеет тип `Expression<…>`:
 
 ```csharp
+using System.Linq.Expressions;
+
 Expression<Func<int, bool>> ex = x => x > 2;
 Func<int, bool> fn = x => x > 2;
 Console.WriteLine(ex);                         // x => (x > 2)

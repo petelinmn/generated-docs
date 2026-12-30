@@ -379,6 +379,6 @@ Iterate `GetInvocationList()` and call each one in its own `try/catch`; then one
 - [Events](https://learn.microsoft.com/dotnet/csharp/programming-guide/events/)
 - [Lambda expressions](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions)
 - [Specification: anonymous functions and closures](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1222-anonymous-function-expressions)
-- [Function pointers](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-9.0/function-pointers)
+- [Function pointers](https://github.com/dotnet/csharplang/blob/main/proposals/csharp-9.0/function-pointers.md)
 - [MulticastDelegate](https://learn.microsoft.com/dotnet/api/system.multicastdelegate)
 - [Delegate](https://learn.microsoft.com/dotnet/api/system.delegate)

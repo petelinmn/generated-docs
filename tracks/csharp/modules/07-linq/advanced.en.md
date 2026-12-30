@@ -29,6 +29,13 @@ updated: 2026-12-30
 The difference shows in the order of calls. A source and two streaming operators process elements one by one (verified by the log):
 
 ```csharp
+// Helpers for the examples on this page; the log is cleared before each one
+var log = new List<string>();
+IEnumerable<int> Src(string prefix, int n)
+{
+    for (int i = 1; i <= n; i++) { log.Add($"{prefix}{i}"); yield return i; }
+}
+
 var s = Src("a", 3)
     .Where(x => { log.Add($"w{x}"); return true; })
     .Select(x => { log.Add($"s{x}"); return x; });
@@ -66,6 +73,7 @@ If you need the result several times, materialize it: `var list = query.ToList()
 A query captures the **variable**, not its value at the moment the query was created:
 
 ```csharp
+var nums = new[] { 1, 2, 3, 4, 5 };
 int limit = 2;
 var q2 = nums.Where(x => x > limit);
 limit = 4;
@@ -114,6 +122,9 @@ For an iterator that is not a collection, `Count()` has to walk the entire seque
 ## Grouping and joins
 
 ```csharp
+var people = new[] { (Name: "Ann", Dept: "IT"), (Name: "Bob", Dept: "HR"), (Name: "Cid", Dept: "IT") };
+var depts = new[] { (Code: "IT", Title: "Tech"), (Code: "QA", Title: "Testing") };
+
 var lk = people.ToLookup(p => p.Dept);
 Console.WriteLine(lk["QA"].Count());    // 0 — a missing key gives an empty sequence, not an exception
 
@@ -196,6 +207,8 @@ To check immediately, split the method: the outer one (with the check) returns t
 A lambda becomes an **expression tree** if the parameter has the type `Expression<…>`:
 
 ```csharp
+using System.Linq.Expressions;
+
 Expression<Func<int, bool>> ex = x => x > 2;
 Func<int, bool> fn = x => x > 2;
 Console.WriteLine(ex);                         // x => (x > 2)

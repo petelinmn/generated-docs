@@ -8,7 +8,7 @@ slug: 07-linq
 part: 1
 tags: [linq, deferred-execution, closures, iterator, iqueryable, yield]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Quiz: LINQ

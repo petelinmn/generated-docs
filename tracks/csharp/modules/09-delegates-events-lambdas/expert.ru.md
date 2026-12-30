@@ -379,6 +379,6 @@ foreach (var f in fs) Console.Write(f() + " ");
 - [События](https://learn.microsoft.com/dotnet/csharp/programming-guide/events/)
 - [Лямбда-выражения](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions)
 - [Спецификация: анонимные функции и замыкания](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1222-anonymous-function-expressions)
-- [Указатели на функции](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-9.0/function-pointers)
+- [Указатели на функции](https://github.com/dotnet/csharplang/blob/main/proposals/csharp-9.0/function-pointers.md)
 - [MulticastDelegate](https://learn.microsoft.com/dotnet/api/system.multicastdelegate)
 - [Delegate](https://learn.microsoft.com/dotnet/api/system.delegate)
