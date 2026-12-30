@@ -118,3 +118,159 @@ updated: 2026-12-30
 <!-- match: `FormData` -->
 
 Объект с парами имя–значение, которые отправила бы форма. [Подробнее](modules/07-forms/basics.ru.md)
+
+## Доступность
+
+<!-- match: доступность, доступности, доступностью, accessibility, a11y -->
+
+Свойство сайта, при котором им могут пользоваться люди с любыми возможностями: с клавиатуры, со скринридером, с увеличением. [Подробнее](modules/08-accessibility/basics.ru.md)
+
+## Дерево доступности
+
+<!-- match: дерево доступности, дереве доступности, accessibility tree -->
+
+Представление страницы для вспомогательных технологий: роли, имена и состояния элементов. [Подробнее](modules/08-accessibility/basics.ru.md)
+
+## ARIA
+
+<!-- match: =ARIA -->
+
+Атрибуты, уточняющие роль и состояние элемента для вспомогательных технологий; поведение они не добавляют. [Подробнее](modules/08-accessibility/basics.ru.md)
+
+## Скринридер
+
+<!-- match: скринридер, скринридера, скринридером, программа чтения с экрана, screen reader -->
+
+Программа, озвучивающая содержимое экрана. [Подробнее](modules/08-accessibility/basics.ru.md)
+
+## Раскладка (layout)
+
+<!-- match: раскладка, раскладку, раскладки, reflow -->
+
+Этап, на котором браузер вычисляет размеры и положение элементов. [Подробнее](modules/09-browser-rendering/basics.ru.md)
+
+## Композитор
+
+<!-- match: композитор, композитора, композитором, compositor -->
+
+Часть браузера, собирающая кадр из слоёв; может работать отдельно от главного потока. [Подробнее](modules/09-browser-rendering/basics.ru.md)
+
+## Долгая задача
+
+<!-- match: долгая задача, долгой задачи, долгие задачи, долгих задач, long task -->
+
+Задача главного потока дольше 50 мс: всё это время страница не отвечает. [Подробнее](modules/09-browser-rendering/basics.ru.md)
+
+## Блокирующий ресурс
+
+<!-- match: блокирующий ресурс, блокирующие ресурсы, render-blocking -->
+
+Файл, без которого браузер не начинает рисовать или разбирать страницу дальше. [Подробнее](modules/10-resource-loading/basics.ru.md)
+
+## Preload
+
+<!-- match: `preload`, `preconnect` -->
+
+Подсказки браузеру заранее получить ресурс или открыть соединение. [Подробнее](modules/10-resource-loading/basics.ru.md)
+
+## Адаптивные изображения
+
+<!-- match: `srcset`, `sizes` -->
+
+Набор вариантов картинки, из которых браузер выбирает подходящий по ширине и плотности экрана. [Подробнее](modules/11-images-fonts-media/basics.ru.md)
+
+## Ленивая загрузка
+
+<!-- match: ленивая загрузка, ленивой загрузки, ленивую загрузку, lazy loading -->
+
+Отложенная загрузка того, что пока не видно. [Подробнее](modules/11-images-fonts-media/basics.ru.md)
+
+## Переход (CSS transition)
+
+<!-- match: `transition` -->
+
+Плавное изменение свойства от старого значения к новому. [Подробнее](modules/12-animations/basics.ru.md)
+
+## Дизайн-токен
+
+<!-- match: дизайн-токен, дизайн-токены, дизайн-токенов, design token -->
+
+Именованное значение дизайна: цвет, отступ, шрифт. [Подробнее](modules/13-css-architecture/basics.ru.md)
+
+## BEM
+
+<!-- match: =BEM -->
+
+Соглашение об именах классов: блок, элемент, модификатор. [Подробнее](modules/13-css-architecture/basics.ru.md)
+
+## LCP
+
+<!-- match: =LCP -->
+
+Время отрисовки самого крупного элемента в окне. [Подробнее](modules/14-web-vitals/basics.ru.md)
+
+## INP
+
+<!-- match: =INP -->
+
+Задержка от действия пользователя до следующего кадра. [Подробнее](modules/14-web-vitals/basics.ru.md)
+
+## CLS
+
+<!-- match: =CLS -->
+
+Мера неожиданных сдвигов содержимого. [Подробнее](modules/14-web-vitals/basics.ru.md)
+
+## Утечка памяти
+
+<!-- match: утечка памяти, утечки памяти, утечку памяти -->
+
+Ненужные объекты остаются достижимыми, и сборщик мусора их не освобождает. [Подробнее](modules/15-performance-diagnostics/basics.ru.md)
+
+## Service worker
+
+<!-- match: service worker, service workers, Service worker -->
+
+Сценарий между страницей и сетью: перехватывает запросы и позволяет работать офлайн. [Подробнее](modules/16-caching-and-service-workers/basics.ru.md)
+
+## Ревалидация
+
+<!-- match: ревалидация, ревалидацию, ревалидации -->
+
+Проверка у сервера, не изменился ли сохранённый ответ; при неизменности приходит 304. [Подробнее](modules/16-caching-and-service-workers/basics.ru.md)
+
+## Источник (origin)
+
+<!-- match: =origin, same-origin -->
+
+Схема, хост и порт; граница изоляции в браузере. [Подробнее](modules/17-browser-security/basics.ru.md)
+
+## CORS
+
+<!-- match: =CORS -->
+
+Правила, по которым сервер разрешает странице другого источника читать ответ. [Подробнее](modules/17-browser-security/basics.ru.md)
+
+## XSS
+
+<!-- match: =XSS -->
+
+Внедрение чужого сценария на страницу. [Подробнее](modules/17-browser-security/basics.ru.md)
+
+## CSP
+
+<!-- match: =CSP, Content-Security-Policy -->
+
+Политика в заголовке, ограничивающая, что может загружаться и выполняться на странице. [Подробнее](modules/17-browser-security/basics.ru.md)
+
+## Shadow DOM
+
+<!-- match: shadow DOM, Shadow DOM, shadow root -->
+
+Изолированное поддерево элемента со своими стилями. [Подробнее](modules/18-web-components/basics.ru.md)
+
+## Custom element
+
+<!-- match: custom element, custom elements -->
+
+Собственный HTML-тег, за которым стоит класс JavaScript. [Подробнее](modules/18-web-components/basics.ru.md)

@@ -76,7 +76,7 @@ flowchart LR
 
 Треки-заготовки: есть overview с дорожной картой, модулей и словаря нет. Продолжить — `/learn <трек>` (по 3 модуля за запуск).
 
-- [ ] [Веб-платформа](tracks/web-platform/overview.ru.md) — 18 модулей
+- [x] [Веб-платформа](tracks/web-platform/overview.ru.md) — 18 модулей
 - [ ] [Основы машинного обучения](tracks/machine-learning/overview.ru.md) — 12 модулей
 - [ ] [Data engineering](tracks/data-engineering/overview.ru.md) — 11 модулей
 - [ ] [Terraform / IaC](tracks/terraform/overview.ru.md) — 11 модулей
