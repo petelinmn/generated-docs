@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [unit-testing, xunit, arrange-act-assert, theory, fixtures, mocking, code-coverage]
 versions: ".NET 11, C# 15; xunit.v3 4.0.3; NSubstitute 5.3.0"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 

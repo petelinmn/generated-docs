@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4, 5, 6]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 

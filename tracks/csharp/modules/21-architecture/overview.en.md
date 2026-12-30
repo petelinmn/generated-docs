@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4, 5, 6]
 tags: [architecture, clean-architecture, ddd, cqrs, vertical-slices, hexagonal-architecture, architecture-tests]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 

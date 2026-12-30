@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4, 5, 6]
 tags: [observability, logging, metrics, tracing, opentelemetry, health-checks, sampling]
 versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 

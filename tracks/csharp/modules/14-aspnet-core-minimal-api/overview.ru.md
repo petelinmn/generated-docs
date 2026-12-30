@@ -9,7 +9,7 @@ part: 2
 levels: [1, 2, 3, 4, 5, 6]
 tags: [aspnet-core, minimal-api, routing, middleware, typed-results, problem-details, openapi]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0; Microsoft.AspNetCore.OpenApi 11.0.0"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 

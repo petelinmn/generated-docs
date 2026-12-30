@@ -9,7 +9,7 @@ part: 3
 levels: [1, 2, 3, 4, 5, 6]
 tags: [performance, allocations, benchmarkdotnet, array-pool, native-aot, gc-pressure, simd]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 
