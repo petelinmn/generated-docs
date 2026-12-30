@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: graphql
 tags: [graphql, api, schema, resolvers]
-versions: "not fixed yet"
+versions: "graphql-js 17, Node.js 24"
 default_level: 4
 status: draft
 updated: 2026-12-30
@@ -20,7 +20,9 @@ updated: 2026-12-30
 
 GraphQL is a query language for APIs and a way to describe them with a typed schema: the client lists the fields it needs. The track covers designing a schema, implementing a server and avoiding an avalanche of database queries.
 
-> A stub for now: there is only the roadmap, no modules yet. Tool versions are fixed when the first modules are created.
+## How to read the track
+
+Read the modules in order: in each `basics` first, then `advanced`, `expert`, the quiz and exercises as wished. The through example is the Tea Shop online store. Before starting you need Node.js and the `graphql` package (`npm install graphql@17`); module 05 also needs `dataloader`. Unfamiliar terms are explained in the [track glossary](glossary.en.md).
 
 ## Environment
 
