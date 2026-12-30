@@ -26,6 +26,8 @@ FastAPI is a framework for HTTP APIs in [Python](../python/overview.en.md). The 
 
 Read the modules in order: `basics` first in each, then `advanced`, `expert`, the quiz and exercises if wanted. The running example is the API of the "Tea Shop" online store: products and orders.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

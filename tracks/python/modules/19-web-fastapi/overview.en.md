@@ -88,3 +88,4 @@ Analogue in JavaScript: [Fastify](../../../javascript/libraries/fastify/overview
 - [Go HTTP services](../../../golang/modules/12-http-services/overview.en.md)
 - [Rust web services](../../../rust/modules/15-web-services/overview.en.md)
 - [01 · Project and apps (Django)](../../../django/modules/01-project-and-apps/overview.en.md)
+- [01 · The first API (FastAPI)](../../../fastapi/modules/01-first-api/overview.en.md)

@@ -83,3 +83,4 @@ id=42 name='Ann' birthday=datetime.date(2000, 5, 17) tags=[]
 - Аналоги: [C#: FluentValidation](../../../csharp/libraries/fluentvalidation/overview.ru.md)
 - [Рецепт: управление конфигурацией](../../recipes/config-management/overview.ru.md) — pydantic-settings на практике
 Аналог в JavaScript: [Zod](../../../javascript/libraries/zod/overview.ru.md)
+- [03 · Модели и ответы (FastAPI)](../../../fastapi/modules/03-pydantic-models/overview.ru.md)
