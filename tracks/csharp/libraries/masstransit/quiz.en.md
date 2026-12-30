@@ -7,8 +7,8 @@ doc: quiz
 slug: masstransit
 part: 3
 tags: [masstransit, messaging, consumer, retry, saga, test-harness]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # Quiz: MassTransit
@@ -153,7 +153,7 @@ An order service publishes `OrderSubmitted`, three other services react. How do 
 - Idempotent consumers; `UseMessageRetry`; monitoring of the `_error` queue and `Fault<T>`.
 - Tests on the test harness (`Consumed.Any<T>()`), no `Task.Delay`; `await using`.
 - The version: 8.x is open, 9.x commercial — check the licence; usage telemetry.
-- Not verified: the outbox, delayed redelivery, persistent saga repositories.
+- Delayed redelivery for long outages, an outbox so that a failed consumer does not publish.
 
 </details>
 

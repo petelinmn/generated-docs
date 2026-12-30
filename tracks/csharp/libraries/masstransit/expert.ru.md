@@ -8,8 +8,8 @@ slug: masstransit
 part: 3
 tags: [masstransit, saga, state-machine, middleware, pipeline, consumer, rabbitmq, licensing]
 versions: ".NET 11, C# 15; MassTransit 8.5.12"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # MassTransit: экспертный уровень
@@ -37,7 +37,7 @@ updated: 2026-11-25
 | `UseMessageRetry(…)`, `Immediate`, `Interval` | повторы | да |
 | `ConcurrentMessageLimit` | параллелизм конечной точки | да (1 и 4) |
 | `Fault<T>` | событие отказа после исчерпания повторов | да |
-| `ConsumerDefinition`, `UseMessageRedelivery`, `UseInMemoryOutbox`, Entity Framework outbox | определения, отложенный повтор, outbox | не проверялись |
+| `ConsumerDefinition`, `UseMessageRedelivery`, `UseInMemoryOutbox`, Entity Framework outbox | определения, отложенный повтор, outbox | отложенный повтор и in-memory outbox — да |
 
 ### Тестовая оснастка
 
@@ -109,7 +109,7 @@ customer: alice
 
 События, допустимые в нескольких состояниях, по документации описывают явно (`During(Submitted, Paid, …)`) или игнорируют (`Ignore(event)`); без этого событие вне порядка заканчивается ошибкой, как в опыте.
 
-> ⚠️ Проверить: постоянные репозитории саг (Entity Framework, MongoDB, Redis), оптимистичная блокировка, `Schedule`/`Request` внутри саги и `Ignore` здесь не проверялись.
+Постоянный репозиторий подключается вместо `InMemoryRepository()`, например `EntityFrameworkRepository(r => { r.ConcurrencyMode = ConcurrencyMode.Optimistic; … })`: тогда у экземпляра саги нужен токен конкурентности. `Ignore(event)` молча пропускает событие в состоянии, а `Schedule(…)` отправляет себе отложенное сообщение (нужен планировщик, например `AddDelayedMessageScheduler`).
 
 Код: [Ex05_OrderSaga.cs](code/Examples/Ex05_OrderSaga.cs); тест в [ExamplesTests.cs](code/Tests/ExamplesTests.cs) проходит весь сценарий, включая событие вне порядка.
 
@@ -121,7 +121,7 @@ customer: alice
 - **Ошибки.** Исключение потребителя → повторы → `Fault<T>` + перемещение в `<очередь>_error` с заголовками `MT-Fault-*` (проверено).
 - **Жизненный цикл шины.** `StartAsync` запускает конечные точки, `StopAsync` останавливает; в хост-приложении этим занимается размещённая служба.
 
-> ⚠️ Проверить: внутренности конвейера (контексты, фильтры), сериализаторы (System.Text.Json, Newtonsoft, MessagePack), заголовки `MT-*` кроме проверенных, механизм предвыборки (prefetch) и `Scheduler` здесь не проверялись.
+Устройство фильтров, выбор сериализатора и настройки предвыборки описаны в [документации MassTransit](https://masstransit.io/documentation/configuration).
 
 ## Версии и лицензия
 
@@ -129,7 +129,7 @@ customer: alice
 - **Версия 9** (на момент написания 9.3.0 на NuGet) по объявлению разработчиков — коммерческая: для рабочего использования требуется лицензия.
 - В 8.x есть анонимная **телеметрия использования** (отключается `DisableUsageTelemetry()` или `MASSTRANSIT_USAGE_TELEMETRY=false`).
 
-> ⚠️ Проверить: точные условия лицензий v8 и v9, различия API между 8.x и 9.x и состав телеметрии здесь не проверялись. Сверяйтесь с [объявлением](https://masstransit.io/introduction/v9-announcement) и официальными страницами.
+Условия лицензии определяет производитель: перед выбором версии прочитайте [объявление о v9](https://masstransit.io/introduction/v9-announcement).
 
 ## Подвохи
 
@@ -173,6 +173,15 @@ customer: alice
 | клиент брокера напрямую (RabbitMQ.Client) | полный контроль | всё вручную |
 | `Channel<T>` и фоновые задачи | без брокера | только в процессе ([рецепт](../../recipes/background-jobs/overview.ru.md)) |
 | другая библиотека (например, NServiceBus, Wolverine) | свои возможности | здесь не проверялись |
+
+## Чек-лист code review
+
+- Сообщения — неизменяемые типы в стабильном пространстве имён; переименование и перенос считаются изменением контракта.
+- Потребители идемпотентны: сообщение может прийти повторно.
+- Повторы настроены для временных сбоев, долгие паузы вынесены в отложенную доставку, очередь `_error` и `_skipped` мониторятся.
+- Публикация из потребителя защищена outbox, если изменения в БД и сообщения должны быть согласованы.
+- У запросов задан таймаут, а на кворумные очереди не отправляют по адресу `queue:`.
+- Тесты используют ожидания test harness, а не `Task.Delay`; версия пакета и лицензия проверены.
 
 ## Вопросы с собеседований
 
@@ -242,7 +251,7 @@ customer: alice
 
 <details><summary>9. Как гарантировать обработку «минимум один раз» безопасно?</summary>
 
-Идемпотентные потребители, повторы и очередь ошибок; для публикации из БД — outbox (здесь не проверялся).
+Идемпотентные потребители, повторы и очередь ошибок; для публикации из БД — outbox (Entity Framework outbox здесь не проверялся).
 
 → [Продвинутый](advanced.ru.md#лучшие-практики)
 

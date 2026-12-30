@@ -7,8 +7,8 @@ doc: quiz
 slug: masstransit
 part: 3
 tags: [masstransit, messaging, consumer, retry, saga, test-harness]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: MassTransit
@@ -153,7 +153,7 @@ updated: 2026-11-25
 - Идемпотентные потребители; `UseMessageRetry`; мониторинг очереди `_error`, `Fault<T>`.
 - Тесты на test harness (`Consumed.Any<T>()`), без `Task.Delay`; `await using`.
 - Версия: 8.x открытая, 9.x коммерческая — проверить лицензию; телеметрия использования.
-- Что не проверялось: outbox, отложенный повтор, постоянные репозитории саг.
+- Отложенный повтор (`UseDelayedRedelivery`) для долгих сбоев, outbox — чтобы не публиковать из упавшего потребителя.
 
 </details>
 

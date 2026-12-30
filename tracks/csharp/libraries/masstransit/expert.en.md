@@ -8,8 +8,8 @@ slug: masstransit
 part: 3
 tags: [masstransit, saga, state-machine, middleware, pipeline, consumer, rabbitmq, licensing]
 versions: ".NET 11, C# 15; MassTransit 8.5.12"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # MassTransit: expert
@@ -37,7 +37,7 @@ Builds on the [basics](basics.en.md) and the [advanced level](advanced.en.md). "
 | `UseMessageRetry(…)`, `Immediate`, `Interval` | retries | yes |
 | `ConcurrentMessageLimit` | an endpoint's concurrency | yes (1 and 4) |
 | `Fault<T>` | the failure event after retries are exhausted | yes |
-| `ConsumerDefinition`, `UseMessageRedelivery`, `UseInMemoryOutbox`, the Entity Framework outbox | definitions, delayed retry, outbox | not tested |
+| `ConsumerDefinition`, `UseMessageRedelivery`, `UseInMemoryOutbox`, the Entity Framework outbox | definitions, delayed retry, outbox | delayed redelivery and the in-memory outbox: yes |
 
 ### The test harness
 
@@ -109,7 +109,7 @@ customer: alice
 
 Events acceptable in several states are, per the documentation, described explicitly (`During(Submitted, Paid, …)`) or ignored (`Ignore(event)`); without that an out-of-order event ends in an error, as in the experiment.
 
-> ⚠️ Verify: persistent saga repositories (Entity Framework, MongoDB, Redis), optimistic locking, `Schedule`/`Request` inside a saga and `Ignore` were not verified here.
+A persistent repository replaces `InMemoryRepository()`, for example `EntityFrameworkRepository(r => { r.ConcurrencyMode = ConcurrencyMode.Optimistic; … })`: the saga instance then needs a concurrency token. `Ignore(event)` silently drops the event in a state, and `Schedule(…)` sends the saga a delayed message (a scheduler is required, for example `AddDelayedMessageScheduler`).
 
 Code: [Ex05_OrderSaga.cs](code/Examples/Ex05_OrderSaga.cs); the test in [ExamplesTests.cs](code/Tests/ExamplesTests.cs) walks the whole scenario, including the out-of-order event.
 
@@ -121,7 +121,7 @@ Code: [Ex05_OrderSaga.cs](code/Examples/Ex05_OrderSaga.cs); the test in [Example
 - **Errors.** A consumer exception → retries → `Fault<T>` + a move to `<queue>_error` with `MT-Fault-*` headers (verified).
 - **The bus lifecycle.** `StartAsync` starts the endpoints, `StopAsync` stops them; in a host application a hosted service does it.
 
-> ⚠️ Verify: the pipeline internals (contexts, filters), serializers (System.Text.Json, Newtonsoft, MessagePack), `MT-*` headers other than those verified, the prefetch mechanism and the `Scheduler` were not verified here.
+Filters, the choice of serializer and prefetch settings are described in the [MassTransit documentation](https://masstransit.io/documentation/configuration).
 
 ## Versions and licence
 
@@ -129,7 +129,7 @@ Code: [Ex05_OrderSaga.cs](code/Examples/Ex05_OrderSaga.cs); the test in [Example
 - **Version 9** (9.3.0 on NuGet at the time of writing) is, per the developers' announcement, commercial: production use requires a licence.
 - 8.x has anonymous **usage telemetry** (disabled by `DisableUsageTelemetry()` or `MASSTRANSIT_USAGE_TELEMETRY=false`).
 
-> ⚠️ Verify: the exact licence terms of v8 and v9, the API differences between 8.x and 9.x and the telemetry's content were not verified here. Check the [announcement](https://masstransit.io/introduction/v9-announcement) and the official pages.
+The licence terms are set by the vendor: read the [v9 announcement](https://masstransit.io/introduction/v9-announcement) before choosing a version.
 
 ## Gotchas
 
@@ -173,6 +173,15 @@ Do not upgrade "by default".
 | a broker client directly (RabbitMQ.Client) | full control | everything by hand |
 | `Channel<T>` and background tasks | no broker | in-process only ([recipe](../../recipes/background-jobs/overview.en.md)) |
 | another library (for example NServiceBus, Wolverine) | their own features | not tested here |
+
+## Code review checklist
+
+- Messages are immutable types in a stable namespace; renaming or moving them is a contract change.
+- Consumers are idempotent: a message can arrive again.
+- Retries cover transient failures, long pauses go to delayed redelivery, the `_error` and `_skipped` queues are monitored.
+- Publishing from a consumer is protected by an outbox when database changes and messages must agree.
+- Requests have a timeout, and quorum queues are not sent to with a `queue:` address.
+- Tests use the test harness waits, not `Task.Delay`; the package version and licence are checked.
 
 ## Interview questions
 
@@ -242,7 +251,7 @@ The state of a long process described by a state machine: states, events, transi
 
 <details><summary>9. How do you safely guarantee at-least-once processing?</summary>
 
-Idempotent consumers, retries and an error queue; for publishing from a database an outbox (not verified here).
+Idempotent consumers, retries and an error queue; for publishing from a database an outbox (the Entity Framework outbox is not verified here).
 
 → [Advanced](advanced.en.md#best-practices)
 

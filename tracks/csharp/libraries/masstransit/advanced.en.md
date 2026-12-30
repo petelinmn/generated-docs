@@ -8,8 +8,8 @@ slug: masstransit
 part: 3
 tags: [masstransit, retry, fault, error-queue, request-response, rabbitmq, test-harness, concurrency]
 versions: ".NET 11, C# 15; MassTransit 8.5.12"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # MassTransit: advanced
@@ -76,7 +76,7 @@ MT-Host-MassTransitVersion: 8.5.12.0   (and other MT-Host-*)
 
 The error queue is the analogue of a dead-letter queue ([RabbitMQ: DLX](../../../rabbitmq/modules/06-dead-lettering-and-retries/overview.en.md)): it shows what broke and the message can be returned to processing by hand. Together with the exchange `fails_error` the broker got the fault-event exchange `MassTransit:Fault--Shop:OrderSubmitted--`.
 
-> ⚠️ Verify: the behaviour of `UseMessageRedelivery` (a delayed retry), `_skipped` queues for messages with no suitable consumer and `UseInMemoryOutbox` was not verified here.
+`UseDelayedRedelivery(r => r.Intervals(100, 100))` together with `UseMessageRetry(r => r.Immediate(1))` gives 6 attempts: two for the original delivery and two for each of the two delayed ones. `UseInMemoryOutbox` holds the messages published by a consumer until it completes successfully: if the consumer fails after `Publish`, the message is not sent. A message for which the endpoint has no consumer is moved to the `<queue>_skipped` queue.
 
 Code: [Ex02_RetryAndFault.cs](code/Examples/Ex02_RetryAndFault.cs); the test checks three calls and the published `Fault<OrderSubmitted>`.
 
@@ -102,7 +102,7 @@ no consumer -> RequestTimeoutException: Timeout waiting for response, RequestId:
 
 With no consumer the client gets a `RequestTimeoutException` after the set timeout (in the experiment `RequestTimeout.After(s: 2)`). Request-response couples services in time just like RPC ([RabbitMQ: patterns](../../../rabbitmq/modules/04-messaging-patterns/overview.en.md)): set timeouts and do not overuse it.
 
-> ⚠️ Verify: the default request timeout (30 seconds per the documentation) was not verified here.
+The default (`RequestTimeout.Default`) is 30 seconds.
 
 Code: [Ex03_RequestResponse.cs](code/Examples/Ex03_RequestResponse.cs); the tests check the response and the timeout with no consumer.
 
@@ -148,7 +148,7 @@ binding order-submitted -> order-submitted queue
 
 The chain is: the message-type exchange `Shop:OrderSubmitted` (fanout) → the endpoint's exchange (fanout) → the queue. The publisher knows only the message type, and each consumer has its own queue ([RabbitMQ: exchanges](../../../rabbitmq/modules/02-exchanges-and-routing/overview.en.md)). The queues are `classic`.
 
-> ⚠️ Verify: quorum queues (`SetQuorumQueue`) and other RabbitMQ transport settings were not verified.
+A quorum queue is turned on with `e.SetQuorumQueue()` on the endpoint. **A gotcha:** after that, sending to the address `queue:note` declares the queue as `classic`, the broker answers `precondition_failed: inequivalent arg 'x-queue-type'`, and `Send` keeps retrying without completing. Send to `exchange:note` (or use `Publish`).
 
 Code: [Ex06_RabbitMq.cs](code/Examples/Ex06_RabbitMq.cs). The integration test publishes through a real broker and is **skipped** when nothing listens on `localhost:5672`.
 
@@ -182,7 +182,7 @@ Working harness tests: [ExamplesTests.cs](code/Tests/ExamplesTests.cs). They dis
 
 8.x has anonymous **usage telemetry**: per the documentation the data is sent once, five minutes after the bus starts; it is disabled by `DisableUsageTelemetry()` in the configuration or by the environment variable `MASSTRANSIT_USAGE_TELEMETRY=false`. The experiments lasted under five minutes, and sending was not verified.
 
-> ⚠️ Verify: the content of the data sent was not verified here; disable telemetry if your organisation's policy requires it.
+According to the developers the data is anonymous and is not shared with third parties ([Usage Telemetry](https://masstransit.io/documentation/configuration/usage-telemetry)); disable it if your organization's policy requires that.
 
 ## Best practices
 

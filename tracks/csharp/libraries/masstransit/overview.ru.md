@@ -9,8 +9,8 @@ part: 3
 levels: [1, 2, 3, 4, 5, 6]
 tags: [masstransit, messaging, message-bus, consumer, saga, rabbitmq, test-harness, retry]
 versions: ".NET 11, C# 15; MassTransit 8.5.12"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # MassTransit

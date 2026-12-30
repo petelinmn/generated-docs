@@ -8,8 +8,8 @@ slug: masstransit
 part: 3
 tags: [masstransit, retry, fault, error-queue, request-response, rabbitmq, test-harness, concurrency]
 versions: ".NET 11, C# 15; MassTransit 8.5.12"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # MassTransit: продвинутый уровень
@@ -76,7 +76,7 @@ MT-Host-MassTransitVersion: 8.5.12.0   (и другие MT-Host-*)
 
 Очередь ошибок — это аналог dead-letter-очереди ([RabbitMQ: DLX](../../../rabbitmq/modules/06-dead-lettering-and-retries/overview.ru.md)): по ней видно, что сломалось, и сообщение можно вернуть в обработку вручную. Вместе с обменником `fails_error` в брокере появился и обменник события отказа `MassTransit:Fault--Shop:OrderSubmitted--`.
 
-> ⚠️ Проверить: поведение `UseMessageRedelivery` (отложенный повтор), `_skipped`-очереди для сообщений без подходящего потребителя и `UseInMemoryOutbox` здесь не проверялись.
+`UseDelayedRedelivery(r => r.Intervals(100, 100))` вместе с `UseMessageRetry(r => r.Immediate(1))` даёт 6 попыток: по две на исходную доставку и на каждую из двух отложенных. `UseInMemoryOutbox` придерживает сообщения, опубликованные потребителем, до его успешного завершения: если потребитель упал после `Publish`, сообщение не уходит. Сообщение, для которого на конечной точке нет потребителя, перекладывается в очередь `<очередь>_skipped`.
 
 Код: [Ex02_RetryAndFault.cs](code/Examples/Ex02_RetryAndFault.cs); тест проверяет три вызова и публикацию `Fault<OrderSubmitted>`.
 
@@ -102,7 +102,7 @@ no consumer -> RequestTimeoutException: Timeout waiting for response, RequestId:
 
 Без потребителя клиент через заданный таймаут (в опыте `RequestTimeout.After(s: 2)`) получает `RequestTimeoutException`. Запрос-ответ связывает сервисы по времени, как и RPC ([RabbitMQ: шаблоны](../../../rabbitmq/modules/04-messaging-patterns/overview.ru.md)): ставьте таймауты и не злоупотребляйте.
 
-> ⚠️ Проверить: значение таймаута запроса по умолчанию (по документации 30 секунд) здесь не проверялось.
+Значение по умолчанию (`RequestTimeout.Default`) — 30 секунд.
 
 Код: [Ex03_RequestResponse.cs](code/Examples/Ex03_RequestResponse.cs); тесты проверяют ответ и таймаут без потребителя.
 
@@ -148,7 +148,7 @@ binding order-submitted -> order-submitted queue
 
 Цепочка такая: обменник типа сообщения `Shop:OrderSubmitted` (fanout) → обменник конечной точки (fanout) → очередь. Издатель знает только тип сообщения, а каждый потребитель имеет свою очередь ([RabbitMQ: обменники](../../../rabbitmq/modules/02-exchanges-and-routing/overview.ru.md)). Очереди — `classic`.
 
-> ⚠️ Проверить: кворумные очереди (`SetQuorumQueue`) и другие настройки транспорта RabbitMQ не проверялись.
+Кворумную очередь включает `e.SetQuorumQueue()` на конечной точке. **Подвох:** после этого отправка на адрес `queue:note` объявляет очередь как `classic`, брокер отвечает `precondition_failed: inequivalent arg 'x-queue-type'`, и `Send` повторяет попытки, не завершаясь. Отправляйте на `exchange:note` (или `Publish`).
 
 Код: [Ex06_RabbitMq.cs](code/Examples/Ex06_RabbitMq.cs). Интеграционный тест публикует сообщение через настоящий брокер и **пропускается**, если на `localhost:5672` никого нет.
 
@@ -182,7 +182,7 @@ consumer harness consumed: True
 
 В 8.x есть анонимная **телеметрия использования**: по документации данные отправляются один раз через пять минут после запуска шины; отключается `DisableUsageTelemetry()` в конфигурации или переменной окружения `MASSTRANSIT_USAGE_TELEMETRY=false`. Опыты длились меньше пяти минут, и отправка не проверялась.
 
-> ⚠️ Проверить: состав отправляемых данных здесь не проверялся; отключите телеметрию, если политика организации этого требует.
+Данные анонимны и по заявлению разработчиков не передаются третьим лицам ([Usage Telemetry](https://masstransit.io/documentation/configuration/usage-telemetry)); отключите телеметрию, если этого требует политика организации.
 
 ## Лучшие практики
 

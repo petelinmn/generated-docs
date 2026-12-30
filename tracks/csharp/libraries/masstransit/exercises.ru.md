@@ -7,8 +7,8 @@ doc: exercises
 slug: masstransit
 part: 3
 tags: [masstransit, consumer, retry, request-response, test-harness]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: MassTransit

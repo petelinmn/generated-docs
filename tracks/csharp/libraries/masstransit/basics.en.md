@@ -8,8 +8,8 @@ slug: masstransit
 part: 3
 tags: [masstransit, messaging, message-bus, consumer, publish-subscribe, in-memory-transport, dependency-injection]
 versions: ".NET 11, C# 15; MassTransit 8.5.12"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2026-12-30
 ---
 
 # MassTransit: basics
