@@ -9,14 +9,14 @@ part: 1
 tags: [exception-filters, rethrow, exception-dispatch-info, aggregate-exception, finally, try-pattern, custom-exceptions, exception-cost, global-handlers]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exceptions: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 ## Exception filters: when
 

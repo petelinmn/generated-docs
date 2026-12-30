@@ -9,14 +9,14 @@ part: 1
 tags: [delegates, lambdas, events, func-action, multicast, closures, event-handler, callbacks]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Делегаты, события, лямбды: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/overview.ru.md), [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md).
 
@@ -60,6 +60,8 @@ Console.WriteLine(add.Invoke(1, 1));    // 2 — the same as add(1, 1)
 | `Comparison<T>` | сравнение двух значений | `Comparison<string> cmp = (a, b) => a.Length - b.Length;` |
 | `EventHandler`, `EventHandler<TEventArgs>` | стандартные обработчики событий | см. ниже |
 
+Код: [Ex01_Delegates.cs](code/Examples/Ex01_Delegates.cs).
+
 ## Лямбда-выражения
 
 Лямбда — анонимная функция: `параметры => тело`. Тело бывает выражением или блоком:
@@ -100,6 +102,8 @@ var evens = Filter([1, 2, 3, 4], x => x % 2 == 0);    // 2, 4
 ```
 
 Так устроены `List<T>.Sort(Comparison<T>)`, `RemoveAll(Predicate<T>)` и все операторы [LINQ](../07-linq/basics.ru.md) (`Where(x => …)`, `Select(x => …)`).
+
+Код: [Ex01_Delegates.cs](code/Examples/Ex01_Delegates.cs).
 
 ## Многоадресные делегаты
 
@@ -159,6 +163,8 @@ pub.Set(5);                                        // changed: 5
 
 `EventHandler<TEventArgs>` имеет сигнатуру `void (object? sender, TEventArgs e)`. Для события без данных — `EventHandler`.
 
+Код: [Ex02_Events.cs](code/Examples/Ex02_Events.cs).
+
 ## Замыкания
 
 Лямбда может использовать **локальные переменные** окружающего метода. Это называется замыканием (closure): лямбда запоминает не значение, а **саму переменную**:
@@ -172,6 +178,8 @@ Console.WriteLine(counter);     // 2 — the lambda changed the outer variable
 ```
 
 Поэтому лямбды, созданные в цикле `for`, видят итоговое значение переменной цикла, а запросы LINQ читают переменные в момент выполнения — подробности в [07 · LINQ](../07-linq/advanced.ru.md#замыкания-переменная-читается-при-выполнении) и в [продвинутой теории](advanced.ru.md#замыкания-и-их-стоимость).
+
+Код: [Ex03_Closures.cs](code/Examples/Ex03_Closures.cs).
 
 ## Ошибки новичка
 

@@ -9,14 +9,14 @@ part: 1
 tags: [delegates, lambdas, events, func-action, multicast, closures, event-handler, callbacks]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Delegates, events, lambdas: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md), [04 · OOP: classes and objects](../04-oop-basics/overview.en.md).
 
@@ -60,6 +60,8 @@ You rarely need your own delegates: the library already has generic ones.
 | `Comparison<T>` | compares two values | `Comparison<string> cmp = (a, b) => a.Length - b.Length;` |
 | `EventHandler`, `EventHandler<TEventArgs>` | standard event handlers | see below |
 
+Code: [Ex01_Delegates.cs](code/Examples/Ex01_Delegates.cs).
+
 ## Lambda expressions
 
 A lambda is an anonymous function: `parameters => body`. The body is an expression or a block:
@@ -100,6 +102,8 @@ var evens = Filter([1, 2, 3, 4], x => x % 2 == 0);    // 2, 4
 ```
 
 This is how `List<T>.Sort(Comparison<T>)`, `RemoveAll(Predicate<T>)` and all the [LINQ](../07-linq/basics.en.md) operators (`Where(x => …)`, `Select(x => …)`) work.
+
+Code: [Ex01_Delegates.cs](code/Examples/Ex01_Delegates.cs).
 
 ## Multicast delegates
 
@@ -159,6 +163,8 @@ pub.Set(5);                                        // changed: 5
 
 `EventHandler<TEventArgs>` has the signature `void (object? sender, TEventArgs e)`. For an event without data use `EventHandler`.
 
+Code: [Ex02_Events.cs](code/Examples/Ex02_Events.cs).
+
 ## Closures
 
 A lambda can use **local variables** of the surrounding method. This is called a closure: the lambda remembers not the value but **the variable itself**:
@@ -172,6 +178,8 @@ Console.WriteLine(counter);     // 2 — the lambda changed the outer variable
 ```
 
 That is why lambdas created in a `for` loop see the final value of the loop variable, and LINQ queries read variables at execution time — details in [07 · LINQ](../07-linq/advanced.en.md#closures-the-variable-is-read-at-execution-time) and in [advanced](advanced.en.md#closures-and-their-cost).
+
+Code: [Ex03_Closures.cs](code/Examples/Ex03_Closures.cs).
 
 ## Beginner mistakes
 

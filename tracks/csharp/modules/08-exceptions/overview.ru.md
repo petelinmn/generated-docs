@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 08-exceptions
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [exceptions, try-catch-finally, throw, custom-exceptions, exception-hierarchy, argument-validation, exception-filters, rethrow, inner-exception]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Исключения
@@ -67,8 +67,8 @@ finally
 | [2. Продвинутая теория](advanced.ru.md) | фильтры `when`, `throw` и `throw ex`, обёртывание и `InnerException`, подвохи `finally`, `AggregateException`, проектирование исключений, производительность, шаблон Try |
 | [3. Экспертная теория](expert.ru.md) | области обработки в IL, двухпроходная обработка, содержимое исключения, неперехватываемые сбои, справочник, подвохи, 17 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 08-exceptions level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 08-exceptions level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 

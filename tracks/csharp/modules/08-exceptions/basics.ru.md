@@ -9,14 +9,14 @@ part: 1
 tags: [exceptions, try-catch-finally, throw, custom-exceptions, exception-hierarchy, argument-validation, using, inner-exception]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Исключения: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/overview.ru.md), [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md).
 
@@ -62,6 +62,8 @@ catch (ArgumentException)     { Console.WriteLine("general"); }
 ```
 
 Если поставить общий `catch` выше конкретного, компилятор выдаст ошибку (CS0160): конкретный блок недостижим.
+
+Код: [Ex01_TryCatchFinally.cs](code/Examples/Ex01_TryCatchFinally.cs).
 
 ## Иерархия исключений
 
@@ -135,6 +137,8 @@ public void Process(string name, int count)
 string name = input ?? throw new ArgumentNullException(nameof(input));
 ```
 
+Код: [Ex02_Guards.cs](code/Examples/Ex02_Guards.cs).
+
 ## using и исключения
 
 `using` освобождает ресурс даже при исключении (он превращается в `try/finally`, см. [12 · Память и GC](../12-memory-and-gc/basics.ru.md#idisposable-и-using)). Проверено: при двух `using var` и исключении в теле порядок был `body, dispose b, dispose a, catch` — ресурсы освобождены до того, как обработчик `catch` получил управление.
@@ -155,6 +159,8 @@ catch (OrderException e) { Console.WriteLine($"{e.OrderId} {e.Message}"); }   //
 
 Название заканчивается на `Exception`. Свои исключения нужны, когда вызывающему коду есть смысл поймать **именно этот случай** и действовать по-другому; иначе берут стандартное.
 
+Код: [Ex02_Guards.cs](code/Examples/Ex02_Guards.cs).
+
 ## Обёртывание причины
 
 Если вы превращаете одну ошибку в другую, сохраняйте исходную в `InnerException`:
@@ -164,6 +170,8 @@ try { Thrower(); }
 catch (Exception e) { throw new ApplicationException("wrapped", e); }
 // message: wrapped, inner: boom (InvalidOperationException)
 ```
+
+Код: [Ex03_Wrapping.cs](code/Examples/Ex03_Wrapping.cs).
 
 ## Когда бросать исключение
 

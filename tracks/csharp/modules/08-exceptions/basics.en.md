@@ -9,14 +9,14 @@ part: 1
 tags: [exceptions, try-catch-finally, throw, custom-exceptions, exception-hierarchy, argument-validation, using, inner-exception]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exceptions: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md), [04 · OOP: classes and objects](../04-oop-basics/overview.en.md).
 
@@ -62,6 +62,8 @@ catch (ArgumentException)     { Console.WriteLine("general"); }
 ```
 
 If you put a general `catch` above a specific one, the compiler reports an error (CS0160): the specific block is unreachable.
+
+Code: [Ex01_TryCatchFinally.cs](code/Examples/Ex01_TryCatchFinally.cs).
 
 ## The exception hierarchy
 
@@ -135,6 +137,8 @@ A **`throw` expression** can be used inside an expression:
 string name = input ?? throw new ArgumentNullException(nameof(input));
 ```
 
+Code: [Ex02_Guards.cs](code/Examples/Ex02_Guards.cs).
+
 ## using and exceptions
 
 `using` releases a resource even on an exception (it turns into `try/finally`, see [12 · Memory and GC](../12-memory-and-gc/basics.en.md#idisposable-and-using)). Verified: with two `using var` and an exception in the body the order was `body, dispose b, dispose a, catch` — the resources were released before the `catch` handler got control.
@@ -155,6 +159,8 @@ catch (OrderException e) { Console.WriteLine($"{e.OrderId} {e.Message}"); }   //
 
 The name ends with `Exception`. Custom exceptions are needed when it makes sense for the calling code to catch **exactly this case** and act differently; otherwise use a standard one.
 
+Code: [Ex02_Guards.cs](code/Examples/Ex02_Guards.cs).
+
 ## Wrapping the cause
 
 If you turn one error into another, keep the original in `InnerException`:
@@ -164,6 +170,8 @@ try { Thrower(); }
 catch (Exception e) { throw new ApplicationException("wrapped", e); }
 // message: wrapped, inner: boom (InvalidOperationException)
 ```
+
+Code: [Ex03_Wrapping.cs](code/Examples/Ex03_Wrapping.cs).
 
 ## When to throw an exception
 

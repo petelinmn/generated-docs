@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 09-delegates-events-lambdas
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [delegates, lambdas, events, func-action, multicast, closures, event-handler, callbacks]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Делегаты, события, лямбды
@@ -63,8 +63,8 @@ c.Click();                                         // clicked
 | [2. Продвинутая теория](advanced.ru.md) | многоадресные делегаты, естественный тип и `static`-лямбды, замыкания и выделения памяти, события в деталях, потокобезопасность, вариантность |
 | [3. Экспертная теория](expert.ru.md) | устройство делегата, скрытые классы и кеш лямбд, события как поле и методы, указатели на функции, справочник, подвохи, 16 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 09-delegates-events-lambdas level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 09-delegates-events-lambdas level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 
