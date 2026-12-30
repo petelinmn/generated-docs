@@ -283,4 +283,4 @@ Null-условное присваивание (C# 14): если `h` равно 
 - [Что нового в C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14)
 - [Ключевое слово `field`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/field)
 - [Образцы: спецификация](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
-- [Ошибка CS9040](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/required-member-errors)
+- [Ошибка CS9040](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required)

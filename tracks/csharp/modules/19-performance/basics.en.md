@@ -107,7 +107,7 @@ Code: [Ex01_Alloc.cs](code/Examples/Ex01_Alloc.cs).
 
 ## Sources
 
-- [.NET performance guidance](https://learn.microsoft.com/dotnet/core/performance/)
+- [.NET performance guidance](https://learn.microsoft.com/dotnet/csharp/advanced-topics/performance/)
 - [`GC.GetAllocatedBytesForCurrentThread`](https://learn.microsoft.com/dotnet/api/system.gc.getallocatedbytesforcurrentthread)
 - [Garbage collection](https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals)
 - [BenchmarkDotNet](https://benchmarkdotnet.org/)

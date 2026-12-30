@@ -107,7 +107,7 @@ static long Alloc(Action a)
 
 ## Источники
 
-- [Рекомендации по производительности .NET](https://learn.microsoft.com/dotnet/core/performance/)
+- [Рекомендации по производительности .NET](https://learn.microsoft.com/dotnet/csharp/advanced-topics/performance/)
 - [`GC.GetAllocatedBytesForCurrentThread`](https://learn.microsoft.com/dotnet/api/system.gc.getallocatedbytesforcurrentthread)
 - [Сборка мусора](https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals)
 - [BenchmarkDotNet](https://benchmarkdotnet.org/)

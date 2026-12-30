@@ -283,4 +283,4 @@ The compiler still warns (`CS8524`): an enum value can be any number of the unde
 - [What's new in C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14)
 - [The `field` keyword](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/field)
 - [Patterns: specification](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
-- [Error CS9040](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/required-member-errors)
+- [Error CS9040](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required)
