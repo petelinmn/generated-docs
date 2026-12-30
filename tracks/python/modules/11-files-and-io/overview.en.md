@@ -85,3 +85,4 @@ True 8081
 - Analogues: [C#: files and streams](../../../csharp/modules/12b-files-and-streams/overview.en.md), [JavaScript: files, streams and processes in Node.js](../../../javascript/modules/16-nodejs-files-streams-processes/overview.en.md)
 - [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)
 - [Rust I/O and serde](../../../rust/modules/14-io-and-serde/overview.en.md)
+- [03 · Loading and saving (pandas)](../../../pandas/modules/03-loading-data/overview.en.md)

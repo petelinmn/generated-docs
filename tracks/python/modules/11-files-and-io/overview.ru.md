@@ -85,3 +85,4 @@ True 8081
 - Аналоги: [C#: файлы и потоки](../../../csharp/modules/12b-files-and-streams/overview.ru.md), [JavaScript: файлы, потоки и процессы в Node.js](../../../javascript/modules/16-nodejs-files-streams-processes/overview.ru.md)
 - [Ввод-вывод и кодирование в Go](../../../golang/modules/11-io-and-encoding/overview.ru.md)
 - [Ввод-вывод и serde в Rust](../../../rust/modules/14-io-and-serde/overview.ru.md)
+- [03 · Загрузка и сохранение (pandas)](../../../pandas/modules/03-loading-data/overview.ru.md)
