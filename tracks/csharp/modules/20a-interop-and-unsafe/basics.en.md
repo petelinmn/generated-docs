@@ -9,7 +9,7 @@ part: 3
 tags: [interop, pinvoke, unsafe, pointers, native-memory]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Interop and unsafe: basics
@@ -55,9 +55,9 @@ private static nint Resolve(string name, Assembly assembly, DllImportSearchPath?
 }
 ```
 
-The examples were verified on Windows.
+The examples were verified on Windows and Linux (Ubuntu 24.04).
 
-> ⚠️ Check: the Linux and macOS branches were not run.
+> ⚠️ Check: the macOS branch was not run.
 
 ## Declaring and calling
 

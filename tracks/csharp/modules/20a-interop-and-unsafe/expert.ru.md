@@ -8,8 +8,8 @@ slug: 20a-interop-and-unsafe
 part: 3
 tags: [interop, pinvoke, unsafe, pointers, native-memory]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Interop и unsafe: экспертная теория
@@ -49,6 +49,33 @@ var list = new List<int> { 1, 2 };
 CollectionsMarshal.AsSpan(list)[0] = 100;   // list[0] == 100
 ```
 
+### Соответствие типов C и C#
+
+| C | C# | Замечание |
+|---|---|---|
+| `int` | `int` | 32 бита |
+| `long` | `CLong` | `long` в C занимает 4 байта в Windows и 8 в 64-битном Linux; `CLong` повторяет это |
+| `size_t` | `nuint` | размер указателя |
+| `char*` (UTF-8) | `string` | `StringMarshalling = StringMarshalling.Utf8` |
+| `wchar_t*` (Windows) | `string` | `StringMarshalling.Utf16` |
+| `BOOL` (Win32) | `bool` | `[MarshalAs(UnmanagedType.Bool)]` |
+| `T*` (буфер) | `Span<T>`, `ReadOnlySpan<T>`, `T[]` | длину передают отдельным параметром |
+| указатель на функцию | `delegate* unmanaged<...>` | метод помечают `[UnmanagedCallersOnly]` |
+| непрозрачный дескриптор | `SafeHandle` | возвращается прямо из объявления |
+
+`LibraryImport` не угадывает маршалинг: без `StringMarshalling` у строки или `MarshalAs` у `bool` сборка падает с ошибкой `SYSLIB1051`.
+
+### Работа с библиотекой вручную
+
+| Средство | Назначение |
+|---|---|
+| `NativeLibrary.Load`, `TryLoad`, `GetExport` | загрузить библиотеку и получить адрес функции |
+| `Marshal.GetDelegateForFunctionPointer<T>` | вызвать функцию по адресу через делегат |
+| `Marshal.StringToCoTaskMemUTF8`, `FreeCoTaskMem` | строка UTF-8 в неуправляемой памяти |
+| `SetLastError = true` + `Marshal.GetLastPInvokeError()` | код ошибки последнего вызова |
+| `fixed byte Data[16]` | буфер фиксированного размера внутри `unsafe`-структуры (`sizeof` = 16) |
+| `"abc"u8` | литерал UTF-8; за последним байтом лежит нулевой |
+
 ## Подвохи
 
 - Неверная сигнатура портит память, а падение происходит позже и в другом месте.
@@ -66,24 +93,37 @@ CollectionsMarshal.AsSpan(list)[0] = 100;   // list[0] == 100
 Плохо:
 
 ```csharp
-[DllImport("native")] static extern IntPtr open_session(string name);
-[DllImport("native")] static extern void close_session(IntPtr s);
+[DllImport("c")] static extern IntPtr fopen(string path, string mode);
+[DllImport("c")] static extern int fclose(IntPtr stream);
 
-var s = open_session(userName);
-DoWork(s);            // throws -> the session leaks
-close_session(s);
+var f = fopen(path, "r");
+DoWork(f);            // throws -> the handle leaks
+fclose(f);
 ```
 
-Замечания: кодировка строки не задана, результат не проверяется на ноль, дескриптор течёт при исключении.
+Замечания: кодировка строки не задана, результат не проверяется, дескриптор течёт при исключении.
 
-Лучше: собственный `SafeHandle`, возвращаемый прямо из объявления, и `using`:
+Лучше: Собственный `SafeHandle`, возвращаемый прямо из объявления, и `using` (имя `"c"` разрешается так же, как в [базовой теории](basics.ru.md)):
 
 ```csharp
-[LibraryImport("native", StringMarshalling = StringMarshalling.Utf8)]
-private static partial SessionHandle open_session(string name);
-```
+sealed class FileStreamHandle : SafeHandleZeroOrMinusOneIsInvalid
+{
+    public FileStreamHandle() : base(ownsHandle: true) { }
+    protected override bool ReleaseHandle() => Native.fclose(handle) == 0;
+}
 
-> ⚠️ Проверить: фрагменты с библиотекой `native` условные и не запускались.
+static partial class Native
+{
+    [LibraryImport("c", StringMarshalling = StringMarshalling.Utf8, SetLastError = true)]
+    public static partial FileStreamHandle fopen(string path, string mode);
+
+    [LibraryImport("c")]
+    public static partial int fclose(nint stream);
+}
+
+using var file = Native.fopen(path, "r");
+if (file.IsInvalid) throw new IOException($"fopen failed: {Marshal.GetLastPInvokeError()}");
+```
 
 ## Чек-лист code review
 

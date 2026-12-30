@@ -8,8 +8,8 @@ slug: 09b-globalization-and-localization
 part: 1
 tags: [globalization, localization, culture, resources, string-comparison]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: Глобализация и локализация
@@ -27,7 +27,7 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-**B.**
+**B.** Файл читает программа, поэтому нужна инвариантная культура. A и D берут культуру машины, и на другой машине число прочитается иначе; C добавляет знак валюты и округляет до формата культуры.
 → [Базовая теория](basics.ru.md)
 
 </details>
@@ -36,7 +36,8 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-`CurrentUICulture`.
+`CurrentUICulture`: по ней `ResourceManager` выбирает файл ресурсов. `CurrentCulture` отвечает только за форматы.
+→ [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -44,7 +45,8 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-`12345`.
+`12345`: в `de-DE` точка разделяет группы разрядов. Исключения нет, поэтому ошибка остаётся незамеченной.
+→ [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -52,7 +54,8 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-Нейтральный.
+Нейтральный: поиск идёт `de-DE` → `de` → нейтральные ресурсы; файл `ru` в эту цепочку не входит.
+→ [Базовая теория](basics.ru.md)
 
 </details>
 
@@ -60,7 +63,7 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-`İD`.
+`İD`: в турецком языке заглавная от `i` — это `İ` с точкой. Поэтому ключи не переводят в верхний регистр по культуре пользователя.
 → [Продвинутая теория](advanced.ru.md)
 
 </details>
@@ -74,7 +77,8 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-**A, D.**
+**A, D.** B неверно: в .NET нет встроенных правил множественного числа. C неверно: в шведском `ö` идёт после `z`, в немецком — рядом с `o`.
+→ [Продвинутая теория](advanced.ru.md)
 
 </details>
 
@@ -82,7 +86,8 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-Зависимость от культуры; нужен `string.Equals(cmd, "quit", StringComparison.OrdinalIgnoreCase)`.
+`ToLower()` зависит от культуры: в `tr-TR` заглавная `I` превращается в `ı`, и `"QUIT"` не совпадёт. Нужен `string.Equals(cmd, "quit", StringComparison.OrdinalIgnoreCase)`; он ещё и не создаёт новую строку.
+→ [Продвинутая теория](advanced.ru.md)
 
 </details>
 
@@ -91,8 +96,10 @@ updated: 2026-12-29
 <details><summary>Ключевые пункты ответа</summary>
 
 - ICU не используется;
-- конкретные культуры не создаются;
-- образ меньше.
+- конкретные культуры не создаются: `GetCultureInfo("en-US")` бросает `CultureNotFoundException`;
+- образ контейнера меньше.
+
+→ [Продвинутая теория](advanced.ru.md)
 
 </details>
 
@@ -100,7 +107,7 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-`True`, `x = 125`.
+`True`, `x = 125`: по умолчанию разрешены разделители групп, а в инвариантной культуре это запятая. Чтобы такой ввод отклонялся, передают `NumberStyles.AllowDecimalPoint`.
 → [Экспертная теория](expert.ru.md)
 
 </details>
@@ -109,6 +116,7 @@ updated: 2026-12-29
 
 <details><summary>Ответ</summary>
 
-Да, вместе с контекстом выполнения.
+Да: культура хранится в контексте выполнения, который передаётся в задачу.
+→ [Экспертная теория](expert.ru.md)
 
 </details>

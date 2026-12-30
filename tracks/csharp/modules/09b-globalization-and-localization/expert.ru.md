@@ -8,8 +8,8 @@ slug: 09b-globalization-and-localization
 part: 1
 tags: [globalization, localization, culture, resources, string-comparison]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Глобализация и локализация: экспертная теория
@@ -49,6 +49,63 @@ new RegionInfo("de-DE"): DE EUR € True
 ToTitleCase("red teapot USB"): Red Teapot USB
 ```
 
+### Режимы сравнения строк
+
+| `StringComparison` | Когда |
+|---|---|
+| `Ordinal`, `OrdinalIgnoreCase` | ключи, идентификаторы, пути, протоколы: сравнение кодовых единиц |
+| `CurrentCulture`, `CurrentCultureIgnoreCase` | тексты, которые видит пользователь, по правилам его культуры |
+| `InvariantCulture`, `InvariantCultureIgnoreCase` | лингвистическое сравнение, не зависящее от пользователя; нужно редко |
+
+### Стандартные форматы
+
+Для машинного обмена дат подходят `o` и `s`: они не зависят от культуры.
+
+| Формат даты | `9 March 2026 14:05:07 UTC`, `InvariantCulture` |
+|---|---|
+| `d` | `03/09/2026` |
+| `D` | `Monday, 09 March 2026` |
+| `g` | `03/09/2026 14:05` |
+| `s` | `2026-03-09T14:05:07` |
+| `o` | `2026-03-09T14:05:07.0000000Z` |
+| `u` | `2026-03-09 14:05:07Z` |
+| `R` | `Mon, 09 Mar 2026 14:05:07 GMT` |
+
+| Формат числа | `0.5m`, `de-DE` |
+|---|---|
+| `N2` | `0,50` |
+| `C2` | `0,50 €` |
+| `P1` | `50,0 %` |
+| `F2` | `0,50` |
+| `G` | `0,5` |
+
+Разбор с точным форматом — `DateTime.ParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None)`; набор допустимых знаков числа задаёт `NumberStyles`.
+
+### Объекты культур
+
+| Член | Что даёт |
+|---|---|
+| `CultureInfo.GetCultureInfo(name)` | кешированный объект только для чтения (`IsReadOnly == True`); изменить формат можно после `Clone()` |
+| `new CultureInfo(name)` | новый изменяемый объект (`IsReadOnly == False`) |
+| `Parent` | родительская культура: `ru-RU` → `ru` → инвариантная с пустым `Name` |
+| `EnglishName`, `NativeName` | `Russian (Russia)`, `русский (Россия)` |
+
+Свой формат подключается через `IFormatProvider` и `ICustomFormatter`:
+
+```csharp
+using System.Globalization;
+
+Console.WriteLine(string.Format(new Mask(), "{0:mask}", "4111111111111111"));   // ****1111
+
+class Mask : IFormatProvider, ICustomFormatter
+{
+    public object? GetFormat(Type? type) => type == typeof(ICustomFormatter) ? this : null;
+
+    public string Format(string? format, object? arg, IFormatProvider? provider) =>
+        format == "mask" && arg is string s ? "****" + s[^4..] : arg?.ToString() ?? "";
+}
+```
+
 ## Подвохи
 
 - `$"{1.5}"` зависит от текущей культуры, интерполяция не инвариантна.
@@ -56,6 +113,8 @@ ToTitleCase("red teapot USB"): Red Teapot USB
 - `string.Equals("straße", "strasse", StringComparison.InvariantCulture)` — `False` под ICU.
 - `ToTitleCase` не трогает слова целиком из заглавных.
 - `RegionInfo` и язык — разные вещи: `ru` не говорит, в какой стране пользователь.
+- В пользовательском формате даты `/` и `:` — не символы, а разделители культуры: `date.ToString("dd/MM/yyyy", de)` даёт `09.03.2026`. Буквальный знак берут в кавычки: `"dd'/'MM"` даёт `09/03`.
+- Лингвистическое сравнение игнорирует часть символов: `"abc".StartsWith("\0", StringComparison.InvariantCulture)` — `True`, хотя `"abc".IndexOf("\0", StringComparison.Ordinal)` возвращает `-1`.
 
 ## Компромиссы и альтернативы
 

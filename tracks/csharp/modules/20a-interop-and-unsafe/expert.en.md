@@ -8,8 +8,8 @@ slug: 20a-interop-and-unsafe
 part: 3
 tags: [interop, pinvoke, unsafe, pointers, native-memory]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Interop and unsafe: expert
@@ -49,6 +49,33 @@ var list = new List<int> { 1, 2 };
 CollectionsMarshal.AsSpan(list)[0] = 100;   // list[0] == 100
 ```
 
+### C to C# type mapping
+
+| C | C# | Note |
+|---|---|---|
+| `int` | `int` | 32 bits |
+| `long` | `CLong` | C `long` is 4 bytes on Windows and 8 on 64-bit Linux; `CLong` follows that |
+| `size_t` | `nuint` | pointer size |
+| `char*` (UTF-8) | `string` | `StringMarshalling = StringMarshalling.Utf8` |
+| `wchar_t*` (Windows) | `string` | `StringMarshalling.Utf16` |
+| `BOOL` (Win32) | `bool` | `[MarshalAs(UnmanagedType.Bool)]` |
+| `T*` (buffer) | `Span<T>`, `ReadOnlySpan<T>`, `T[]` | pass the length as a separate parameter |
+| function pointer | `delegate* unmanaged<...>` | mark the method `[UnmanagedCallersOnly]` |
+| opaque handle | `SafeHandle` | returned straight from the declaration |
+
+`LibraryImport` does not guess marshalling: without `StringMarshalling` on a string or `MarshalAs` on a `bool` the build fails with `SYSLIB1051`.
+
+### Working with a library by hand
+
+| Tool | Purpose |
+|---|---|
+| `NativeLibrary.Load`, `TryLoad`, `GetExport` | load a library and get a function address |
+| `Marshal.GetDelegateForFunctionPointer<T>` | call a function by address through a delegate |
+| `Marshal.StringToCoTaskMemUTF8`, `FreeCoTaskMem` | a UTF-8 string in unmanaged memory |
+| `SetLastError = true` + `Marshal.GetLastPInvokeError()` | the error code of the last call |
+| `fixed byte Data[16]` | a fixed-size buffer inside an `unsafe` struct (`sizeof` = 16) |
+| `"abc"u8` | a UTF-8 literal; a zero byte follows the last one |
+
 ## Gotchas
 
 - A wrong signature corrupts memory and the crash happens later and elsewhere.
@@ -66,24 +93,37 @@ CollectionsMarshal.AsSpan(list)[0] = 100;   // list[0] == 100
 Bad:
 
 ```csharp
-[DllImport("native")] static extern IntPtr open_session(string name);
-[DllImport("native")] static extern void close_session(IntPtr s);
+[DllImport("c")] static extern IntPtr fopen(string path, string mode);
+[DllImport("c")] static extern int fclose(IntPtr stream);
 
-var s = open_session(userName);
-DoWork(s);            // throws -> the session leaks
-close_session(s);
+var f = fopen(path, "r");
+DoWork(f);            // throws -> the handle leaks
+fclose(f);
 ```
 
-Comments: the string encoding is not set, the result is not checked for zero, the handle leaks on an exception.
+Comments: the string encoding is not set, the result is not checked, the handle leaks on an exception.
 
-Better: your own `SafeHandle` returned straight from the declaration, and `using`:
+Better: Your own `SafeHandle` returned straight from the declaration, and `using` (the name `"c"` is resolved as in [basics](basics.en.md)):
 
 ```csharp
-[LibraryImport("native", StringMarshalling = StringMarshalling.Utf8)]
-private static partial SessionHandle open_session(string name);
-```
+sealed class FileStreamHandle : SafeHandleZeroOrMinusOneIsInvalid
+{
+    public FileStreamHandle() : base(ownsHandle: true) { }
+    protected override bool ReleaseHandle() => Native.fclose(handle) == 0;
+}
 
-> ⚠️ Check: the fragments with the `native` library are illustrative and were not run.
+static partial class Native
+{
+    [LibraryImport("c", StringMarshalling = StringMarshalling.Utf8, SetLastError = true)]
+    public static partial FileStreamHandle fopen(string path, string mode);
+
+    [LibraryImport("c")]
+    public static partial int fclose(nint stream);
+}
+
+using var file = Native.fopen(path, "r");
+if (file.IsInvalid) throw new IOException($"fopen failed: {Marshal.GetLastPInvokeError()}");
+```
 
 ## Code review checklist
 

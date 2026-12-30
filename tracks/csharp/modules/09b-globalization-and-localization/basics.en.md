@@ -8,8 +8,8 @@ slug: 09b-globalization-and-localization
 part: 1
 tags: [globalization, localization, culture, resources, string-comparison]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Globalization and localization: basics

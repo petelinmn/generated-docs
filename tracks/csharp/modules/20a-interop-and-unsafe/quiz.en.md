@@ -8,8 +8,8 @@ slug: 20a-interop-and-unsafe
 part: 3
 tags: [interop, pinvoke, unsafe, pointers, native-memory]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Quiz: Interop and unsafe
@@ -22,7 +22,7 @@ updated: 2026-12-29
 
 <details><summary>Answer</summary>
 
-Calls a function from a native library.
+It calls a function from a native library: from a declaration with the signature .NET loads the library, converts the arguments and passes control.
 → [Basics](basics.en.md)
 
 </details>
@@ -36,7 +36,8 @@ Calls a function from a native library.
 
 <details><summary>Answer</summary>
 
-**C.**
+**C.** `size_t` is as wide as a pointer, and so is `nuint`. `int` and `uint` are always 32 bits and `long` is always 64, so on some platforms they do not match.
+→ [Basics](basics.en.md)
 
 </details>
 
@@ -44,7 +45,8 @@ Calls a function from a native library.
 
 <details><summary>Answer</summary>
 
-6.
+6: the string is passed as UTF-8, each Cyrillic letter takes two bytes, and `strlen` counts bytes.
+→ [Basics](basics.en.md)
 
 </details>
 
@@ -52,7 +54,8 @@ Calls a function from a native library.
 
 <details><summary>Answer</summary>
 
-`EntryPointNotFoundException` at call time.
+`EntryPointNotFoundException` on the first call: the build does not check that the function exists.
+→ [Basics](basics.en.md)
 
 </details>
 
@@ -60,7 +63,7 @@ Calls a function from a native library.
 
 <details><summary>Answer</summary>
 
-So that the array address does not change during garbage collection.
+So that the array address does not change during garbage collection while the code holds a pointer.
 → [Advanced](advanced.en.md)
 
 </details>
@@ -74,7 +77,8 @@ So that the array address does not change during garbage collection.
 
 <details><summary>Answer</summary>
 
-**A, C.**
+**A, C.** B is wrong: `Span` is safe and checks bounds. D is wrong: `stackalloc` allocates on the stack.
+→ [Advanced](advanced.en.md)
 
 </details>
 
@@ -82,7 +86,8 @@ So that the array address does not change during garbage collection.
 
 <details><summary>Answer</summary>
 
-After `fixed` the array may move: the pointer is invalid.
+The pointer escaped `fixed`: the array is no longer pinned and may move, so `saved` points at memory that is not its own.
+→ [Advanced](advanced.en.md)
 
 </details>
 
@@ -90,8 +95,10 @@ After `fixed` the array may move: the pointer is invalid.
 
 <details><summary>Key points of a good answer</summary>
 
-- let exceptions out;
-- rely on the delegate being alive without a reference.
+- let exceptions out: they terminate the process;
+- rely on a delegate staying alive without a reference: the garbage collector may collect it while native code holds the pointer.
+
+→ [Advanced](advanced.en.md)
 
 </details>
 
@@ -99,7 +106,7 @@ After `fixed` the array may move: the pointer is invalid.
 
 <details><summary>Answer</summary>
 
-4 and 8.
+4 and 8: in managed memory a `bool` takes 1 byte and a `char` 2 plus alignment; by default marshalling turns a `bool` into a 4-byte `BOOL`.
 → [Expert](expert.en.md)
 
 </details>
@@ -108,6 +115,7 @@ After `fixed` the array may move: the pointer is invalid.
 
 <details><summary>Answer</summary>
 
-The marshalling code is created at build time, not at run time.
+The marshalling code is created at build time, while `DllImport` builds a stub at run time, which Native AOT cannot do for complex signatures.
+→ [Expert](expert.en.md)
 
 </details>

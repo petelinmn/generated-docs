@@ -9,7 +9,7 @@ part: 3
 tags: [interop, pinvoke, unsafe, pointers, native-memory]
 versions: ".NET 11, C# 15"
 status: draft
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Interop и unsafe: базовая теория
@@ -55,9 +55,9 @@ private static nint Resolve(string name, Assembly assembly, DllImportSearchPath?
 }
 ```
 
-Примеры проверены на Windows.
+Примеры проверены на Windows и Linux (Ubuntu 24.04).
 
-> ⚠️ Проверить: ветки для Linux и macOS не запускались.
+> ⚠️ Проверить: ветка для macOS не запускалась.
 
 ## Объявление и вызов
 

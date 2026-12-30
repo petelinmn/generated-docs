@@ -8,8 +8,8 @@ slug: 09b-globalization-and-localization
 part: 1
 tags: [globalization, localization, culture, resources, string-comparison]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Quiz: Globalization and localization
@@ -27,7 +27,7 @@ updated: 2026-12-29
 
 <details><summary>Answer</summary>
 
-**B.**
+**B.** A program reads the file, so the invariant culture is needed. A and D take the machine culture, and another machine reads the number differently; C adds a currency sign and applies the culture format.
 → [Basics](basics.en.md)
 
 </details>
@@ -36,7 +36,8 @@ updated: 2026-12-29
 
 <details><summary>Answer</summary>
 
-`CurrentUICulture`.
+`CurrentUICulture`: `ResourceManager` picks the resource file by it. `CurrentCulture` governs formats only.
+→ [Basics](basics.en.md)
 
 </details>
 
@@ -44,7 +45,8 @@ updated: 2026-12-29
 
 <details><summary>Answer</summary>
 
-`12345`.
+`12345`: in `de-DE` a dot separates digit groups. There is no exception, so the error goes unnoticed.
+→ [Basics](basics.en.md)
 
 </details>
 
@@ -52,7 +54,8 @@ updated: 2026-12-29
 
 <details><summary>Answer</summary>
 
-The neutral one.
+The neutral one: lookup goes `de-DE` → `de` → neutral resources; the `ru` file is not on that chain.
+→ [Basics](basics.en.md)
 
 </details>
 
@@ -60,7 +63,7 @@ The neutral one.
 
 <details><summary>Answer</summary>
 
-`İD`.
+`İD`: in Turkish the capital of `i` is the dotted `İ`. That is why keys are not upper-cased with the user culture.
 → [Advanced](advanced.en.md)
 
 </details>
@@ -74,7 +77,8 @@ The neutral one.
 
 <details><summary>Answer</summary>
 
-**A, D.**
+**A, D.** B is wrong: .NET has no built-in plural rules. C is wrong: in Swedish `ö` follows `z`, in German it sits next to `o`.
+→ [Advanced](advanced.en.md)
 
 </details>
 
@@ -82,7 +86,8 @@ The neutral one.
 
 <details><summary>Answer</summary>
 
-It depends on the culture; use `string.Equals(cmd, "quit", StringComparison.OrdinalIgnoreCase)`.
+`ToLower()` depends on the culture: in `tr-TR` a capital `I` becomes `ı`, and `"QUIT"` does not match. Use `string.Equals(cmd, "quit", StringComparison.OrdinalIgnoreCase)`; it also creates no new string.
+→ [Advanced](advanced.en.md)
 
 </details>
 
@@ -91,8 +96,10 @@ It depends on the culture; use `string.Equals(cmd, "quit", StringComparison.Ordi
 <details><summary>Key points of a good answer</summary>
 
 - ICU is not used;
-- specific cultures are not created;
-- the image is smaller.
+- specific cultures are not created: `GetCultureInfo("en-US")` throws `CultureNotFoundException`;
+- the container image is smaller.
+
+→ [Advanced](advanced.en.md)
 
 </details>
 
@@ -100,7 +107,7 @@ It depends on the culture; use `string.Equals(cmd, "quit", StringComparison.Ordi
 
 <details><summary>Answer</summary>
 
-`True`, `x = 125`.
+`True`, `x = 125`: group separators are allowed by default, and in the invariant culture that is a comma. Pass `NumberStyles.AllowDecimalPoint` to reject such input.
 → [Expert](expert.en.md)
 
 </details>
@@ -109,6 +116,7 @@ It depends on the culture; use `string.Equals(cmd, "quit", StringComparison.Ordi
 
 <details><summary>Answer</summary>
 
-Yes, with the execution context.
+Yes: the culture is kept in the execution context, which is passed to the task.
+→ [Expert](expert.en.md)
 
 </details>

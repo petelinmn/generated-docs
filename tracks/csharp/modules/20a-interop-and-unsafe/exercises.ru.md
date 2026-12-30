@@ -8,8 +8,8 @@ slug: 20a-interop-and-unsafe
 part: 3
 tags: [interop, pinvoke, unsafe, pointers, native-memory]
 versions: ".NET 11, C# 15"
-status: draft
-updated: 2026-12-29
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Interop и unsafe
