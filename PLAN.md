@@ -83,7 +83,7 @@ flowchart LR
 - [x] [GraphQL](tracks/graphql/overview.ru.md) — 10 модулей (basics 400–720 слов при ориентире 1500–3000: перечитать и дописать)
 - [x] [PowerShell](tracks/powershell/overview.ru.md) — 9 модулей; basics короче 1200 слов — при желании дописать
 
-Дочерние треки-заготовки (2026-12-30): только overview с дорожной картой.
+Дочерние треки (2026-12-30): готовы overview, словарь и модули 01–03 каждого (черновики), остальное по дорожной карте.
 
 - [ ] [Django](tracks/django/overview.ru.md) — 13 модулей
 - [ ] [FastAPI](tracks/fastapi/overview.ru.md) — 13 модулей
