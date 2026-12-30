@@ -93,3 +93,4 @@ Bob
 - Related tracks: [PostgreSQL](../../../postgresql/overview.en.md), [MS SQL Server](../../../mssql/overview.en.md)
 - Analogues: [C#: EF Core](../../../csharp/modules/15-ef-core/overview.en.md)
 - [Go databases](../../../golang/modules/13-databases/overview.en.md)
+- [03 · Models and migrations (Django)](../../../django/modules/03-models-and-migrations/overview.en.md)

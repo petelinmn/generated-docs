@@ -26,6 +26,8 @@ Django is a batteries-included web framework for [Python](../python/overview.en.
 
 Read the modules in order: `basics` first in each, then `advanced`, `expert`, the quiz and exercises if wanted. The running example is the "Tea Shop" online store: catalogue, cart, orders.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

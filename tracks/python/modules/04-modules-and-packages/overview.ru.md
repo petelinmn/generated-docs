@@ -84,3 +84,4 @@ hello-python-world
 - Аналоги: [JavaScript: модули](../../../javascript/modules/09-modules/overview.ru.md), [C#: платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md) — сборки и пространства имён
 - [Пакеты и модули Go](../../../golang/modules/06-packages-and-modules/overview.ru.md)
 - [Модули и крейты в Rust](../../../rust/modules/06-modules-and-crates/overview.ru.md)
+- [01 · Проект и приложения (Django)](../../../django/modules/01-project-and-apps/overview.ru.md)
