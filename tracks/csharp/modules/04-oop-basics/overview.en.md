@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 04-oop-basics
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [class, object, constructor, property, encapsulation, access-modifiers, static, inheritance, polymorphism, virtual-override]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-04
+status: draft
+updated: 2026-12-30
 ---
 
 # OOP: classes and objects
@@ -65,8 +65,8 @@ public class Dog : Animal
 | [2. Advanced](advanced.en.md) | initialization order, `virtual`/`override`/`new`, overloading in hierarchies, `field`, indexers, `const`/`readonly`, extension methods, `partial`, composition |
 | [3. Expert](expert.en.md) | an object in memory, `callvirt`, property metadata and `init`/`required`, a reference of modifiers, gotchas, 18 interview questions |
 | [4. Self-check](quiz.en.md) | 10 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 04-oop-basics level 5` |
-| 6. Tests | not generated yet — `/learn csharp 04-oop-basics level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

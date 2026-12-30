@@ -9,14 +9,14 @@ part: 1
 tags: [initialization-order, virtual-override, method-hiding, abstract-class, sealed, static-constructor, extension-methods, partial-class, indexer, composition]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-27
+updated: 2026-12-30
 ---
 
 # OOP: classes and objects: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 ## Object initialization order
 

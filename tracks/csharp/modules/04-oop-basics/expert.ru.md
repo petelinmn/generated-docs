@@ -9,14 +9,14 @@ part: 1
 tags: [object-layout, virtual-dispatch, callvirt, backing-field, init-accessor, required-members, primary-constructor, access-modifiers, object-methods, interview-questions]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-27
+updated: 2026-12-30
 ---
 
 # ООП: классы и объекты: экспертная теория
 
 🌐 **Русский** · [English](expert.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · [2. Продвинутая](advanced.ru.md) · **3. Экспертная** · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 ## Под капотом
 

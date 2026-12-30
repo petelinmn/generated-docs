@@ -9,14 +9,14 @@ part: 1
 tags: [class, object, constructor, property, encapsulation, access-modifiers, static, inheritance, polymorphism, virtual-override]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-27
+updated: 2026-12-30
 ---
 
 # ООП: классы и объекты: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [02 · Типы и переменные](../02-types-and-variables/overview.ru.md), [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/overview.ru.md).
 
@@ -62,6 +62,8 @@ public class Account
 
 Члены класса: **поля** (данные), **методы** (действия), **свойства** (доступ к данным), **конструкторы** (инициализация), **события** и **индексаторы**. Поле хранит данные, метод выполняет код, свойство выглядит как поле, но на деле является парой методов `get`/`set`.
 
+Код: [Ex01_Account.cs](code/Examples/Ex01_Account.cs).
+
 ## Модификаторы доступа
 
 Модификатор определяет, кто видит член или тип:
@@ -95,6 +97,8 @@ public class Product
 - **`private set`**: менять значение можно только из класса.
 - **`init`**: значение задаётся при создании (в конструкторе или инициализаторе объекта) и дальше не меняется.
 - **Свойство с телом-выражением** (`=> …`): вычисляется при каждом обращении.
+
+Код: [Ex02_PropertiesAndConstructors.cs](code/Examples/Ex02_PropertiesAndConstructors.cs).
 
 ## Конструкторы
 
@@ -141,6 +145,8 @@ public class Person
 }
 ```
 
+Код: [Ex02_PropertiesAndConstructors.cs](code/Examples/Ex02_PropertiesAndConstructors.cs).
+
 ## Статические члены и this
 
 Член с `static` принадлежит типу, а не экземпляру: он общий для всех объектов и вызывается через имя типа (`Math.Max`). **Статический класс** (`static class`) нельзя создать и наследовать — в нём только статические члены; в метаданных он `abstract` и `sealed` одновременно (проверено).
@@ -165,6 +171,8 @@ public class Dog : Animal
 ```
 
 Все классы неявно наследуют от `System.Object`. Это даёт `ToString()`, `Equals()`, `GetHashCode()` и `GetType()`. Реализация `ToString()` по умолчанию возвращает имя типа (`Plain`), а `Equals` по умолчанию сравнивает ссылки: два разных объекта с одинаковым содержимым не равны (проверено).
+
+Код: [Ex03_Polymorphism.cs](code/Examples/Ex03_Polymorphism.cs).
 
 ## Полиморфизм
 
@@ -192,6 +200,8 @@ public class Circle : Shape
 
 Результат `new Circle().Describe()` — `I am circle`. Модификатор `sealed` запрещает дальнейшее наследование от класса или переопределение метода.
 
+Код: [Ex03_Polymorphism.cs](code/Examples/Ex03_Polymorphism.cs).
+
 ## Проверка и приведение типов
 
 ```csharp
@@ -202,6 +212,8 @@ int c = (int)o;                             // InvalidCastException
 ```
 
 `is` проверяет тип, `as` возвращает `null` вместо исключения, прямое приведение `(T)x` бросает `InvalidCastException`. Подробнее — в [02 · Типы и переменные](../02-types-and-variables/basics.ru.md).
+
+Код: [Ex03_Polymorphism.cs](code/Examples/Ex03_Polymorphism.cs).
 
 ## Ошибки новичка
 

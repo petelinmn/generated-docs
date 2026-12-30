@@ -9,14 +9,14 @@ part: 1
 tags: [interface, abstract-class, struct, record, value-semantics, value-equality, with-expression, deconstruction, equals]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Интерфейсы, структуры, записи: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md), [02 · Типы и переменные](../02-types-and-variables/overview.ru.md).
 
@@ -68,6 +68,8 @@ static double TotalArea(IEnumerable<IShape> shapes) => shapes.Sum(s => s.Area())
 
 Правило: начинай с интерфейса; абстрактный класс нужен, когда хочется передать наследникам готовое состояние и реализацию.
 
+Код: [Ex01_Interfaces.cs](code/Examples/Ex01_Interfaces.cs).
+
 ## Структуры
 
 Структура — значимый тип. Переменная хранит **сами данные**, а не ссылку, поэтому присваивание копирует значение:
@@ -103,6 +105,8 @@ Console.WriteLine($"{p1.X} {p2.X}");   // 1 99
 - ✅ тип, который создаётся в больших количествах;
 - ❌ большие объекты, объекты с идентичностью, типы, которые нужно наследовать;
 - ❌ изменяемые структуры — источник ошибок.
+
+Код: [Ex02_StructCopy.cs](code/Examples/Ex02_StructCopy.cs).
 
 ## Записи
 
@@ -140,6 +144,8 @@ public readonly record struct Point(int X, int Y);
 ```
 
 Запись можно объявить и без позиционных параметров, с обычными свойствами: `public record Order { public required int Id { get; init; } }`.
+
+Код: [Ex03_Records.cs](code/Examples/Ex03_Records.cs).
 
 ## Равенство: ссылки и значения
 

@@ -8,14 +8,14 @@ slug: 05-interfaces-structs-records
 part: 1
 tags: [interface, record, readonly-struct, equality, static-abstract, explicit-implementation]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: Интерфейсы, структуры, записи
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Решения — под спойлерами. Код проверен запуском; запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Решения — под спойлерами. Запускаемые версии — в [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Скидки через интерфейс
 

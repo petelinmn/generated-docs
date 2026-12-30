@@ -9,14 +9,14 @@ part: 1
 tags: [class, object, constructor, property, encapsulation, access-modifiers, static, inheritance, polymorphism, virtual-override]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-11-27
+updated: 2026-12-30
 ---
 
 # OOP: classes and objects: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [02 · Types and variables](../02-types-and-variables/overview.en.md), [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md).
 
@@ -62,6 +62,8 @@ public class Account
 
 Class members: **fields** (data), **methods** (actions), **properties** (access to data), **constructors** (initialization), **events** and **indexers**. A field stores data, a method runs code, and a property looks like a field but is really a pair of `get`/`set` methods.
 
+Code: [Ex01_Account.cs](code/Examples/Ex01_Account.cs).
+
 ## Access modifiers
 
 A modifier determines who sees a member or a type:
@@ -95,6 +97,8 @@ public class Product
 - **`private set`**: the value can be changed only from the class.
 - **`init`**: the value is set at creation (in a constructor or an object initializer) and does not change afterwards.
 - **An expression-bodied property** (`=> …`): computed on every access.
+
+Code: [Ex02_PropertiesAndConstructors.cs](code/Examples/Ex02_PropertiesAndConstructors.cs).
 
 ## Constructors
 
@@ -141,6 +145,8 @@ public class Person
 }
 ```
 
+Code: [Ex02_PropertiesAndConstructors.cs](code/Examples/Ex02_PropertiesAndConstructors.cs).
+
 ## Static members and this
 
 A member with `static` belongs to the type, not an instance: it is shared by all objects and is called through the type name (`Math.Max`). A **static class** (`static class`) cannot be instantiated or inherited — it holds only static members; in metadata it is both `abstract` and `sealed` (verified).
@@ -165,6 +171,8 @@ public class Dog : Animal
 ```
 
 All classes implicitly inherit from `System.Object`. That provides `ToString()`, `Equals()`, `GetHashCode()` and `GetType()`. The default `ToString()` returns the type name (`Plain`), and the default `Equals` compares references: two different objects with the same content are not equal (verified).
+
+Code: [Ex03_Polymorphism.cs](code/Examples/Ex03_Polymorphism.cs).
 
 ## Polymorphism
 
@@ -192,6 +200,8 @@ public class Circle : Shape
 
 The result of `new Circle().Describe()` is `I am circle`. The `sealed` modifier forbids further inheritance from a class or overriding of a method.
 
+Code: [Ex03_Polymorphism.cs](code/Examples/Ex03_Polymorphism.cs).
+
 ## Type checks and casts
 
 ```csharp
@@ -202,6 +212,8 @@ int c = (int)o;                             // InvalidCastException
 ```
 
 `is` checks the type, `as` returns `null` instead of throwing, and a direct cast `(T)x` throws `InvalidCastException`. More in [02 · Types and variables](../02-types-and-variables/basics.en.md).
+
+Code: [Ex03_Polymorphism.cs](code/Examples/Ex03_Polymorphism.cs).
 
 ## Beginner mistakes
 

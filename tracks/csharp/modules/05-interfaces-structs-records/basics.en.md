@@ -9,14 +9,14 @@ part: 1
 tags: [interface, abstract-class, struct, record, value-semantics, value-equality, with-expression, deconstruction, equals]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Interfaces, structs, records: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [04 · OOP: classes and objects](../04-oop-basics/overview.en.md), [02 · Types and variables](../02-types-and-variables/overview.en.md).
 
@@ -68,6 +68,8 @@ static double TotalArea(IEnumerable<IShape> shapes) => shapes.Sum(s => s.Area())
 
 The rule: start with an interface; you need an abstract class when you want to hand ready-made state and implementation to derived classes.
 
+Code: [Ex01_Interfaces.cs](code/Examples/Ex01_Interfaces.cs).
+
 ## Structs
 
 A struct is a value type. The variable holds **the data itself**, not a reference, so assignment copies the value:
@@ -103,6 +105,8 @@ A **`readonly struct`** guarantees the struct is immutable: all fields are read-
 - ✅ a type created in large quantities;
 - ❌ large objects, objects with identity, types that need inheritance;
 - ❌ mutable structs — a source of bugs.
+
+Code: [Ex02_StructCopy.cs](code/Examples/Ex02_StructCopy.cs).
 
 ## Records
 
@@ -140,6 +144,8 @@ public readonly record struct Point(int X, int Y);
 ```
 
 A record can also be declared without positional parameters, with ordinary properties: `public record Order { public required int Id { get; init; } }`.
+
+Code: [Ex03_Records.cs](code/Examples/Ex03_Records.cs).
 
 ## Equality: references and values
 
