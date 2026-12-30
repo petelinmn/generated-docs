@@ -79,6 +79,7 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 
 ## Related materials
 
+- [Cluster administration](../21a-cluster-administration/overview.en.md)
 - Prerequisites: [04 · Pod](../04-pods/overview.en.md), [06 · Service and networking](../06-services/overview.en.md), [11 · Probes and resources](../11-probes-and-resources/overview.en.md)
 - Logs, events, metrics: [16 · Observability](../16-observability/overview.en.md)
 - Pod placement and `Pending`: [18 · Pod scheduling](../18-scheduling/overview.en.md)

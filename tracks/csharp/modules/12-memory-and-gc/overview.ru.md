@@ -73,6 +73,7 @@ public static List<string> Declarations()
 
 ## Связанные материалы
 
+- [Interop и unsafe](../20a-interop-and-unsafe/overview.ru.md)
 - Пререквизиты: [02 · Типы и переменные](../02-types-and-variables/overview.ru.md) — значимые и ссылочные типы, упаковка
 - Runtime и его настройки: [01 · Платформа .NET и dotnet CLI](../01-dotnet-platform/overview.ru.md)
 - `Dispose` на практике: [15 · EF Core](../15-ef-core/overview.ru.md) — время жизни `DbContext`

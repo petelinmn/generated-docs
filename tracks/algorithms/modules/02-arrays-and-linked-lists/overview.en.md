@@ -70,6 +70,7 @@ while node:
 
 ## Related materials
 
+- [Two pointers and sliding window](../04a-two-pointers/overview.en.md)
 - Prerequisites: [01 · Complexity analysis](../01-complexity-analysis/overview.en.md)
 - Next: [03 · Stacks, queues and hash tables](../03-stacks-queues-hash-tables/overview.en.md)
 - The same idea in other tracks: [C# collections](../../../csharp/modules/06-collections-and-generics/overview.en.md), [Rust collections](../../../rust/modules/04-collections-and-strings/overview.en.md), [Go slices](../../../golang/modules/02-slices-maps-strings/overview.en.md)

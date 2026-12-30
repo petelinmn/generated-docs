@@ -9,7 +9,7 @@ tags: [postgresql, sql, relational-database, transactions, indexes, ddl]
 versions: "PostgreSQL 17+"
 default_level: 4
 status: verified
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # PostgreSQL
@@ -61,8 +61,10 @@ The default detail level is **4** (theory and self-check).
 
 - [05 · Indexes](modules/05-indexes/overview.en.md) — B-tree, Hash, GIN, GiST, BRIN, partial indexes
 - [06 · Transactions](modules/06-transactions/overview.en.md) — ACID, isolation levels, locks, and MVCC
+- [06a · MVCC and VACUUM](modules/06a-mvcc-and-vacuum/overview.en.md) — row versions, dead rows, autovacuum, HOT, freezing
 - [07 · Views and functions](modules/07-views-functions/overview.en.md) — views, functions, triggers, procedural languages
 - [08 · JSON and operators](modules/08-json-and-operators/overview.en.md) — `jsonb`, JSON indexes, operator classes
+- [08a · Full-text search and extensions](modules/08a-full-text-search-and-extensions/overview.en.md) — `tsvector`, ranking, `pg_trgm`, `unaccent`, `citext`
 - [09 · Performance and EXPLAIN](modules/09-performance-explain/overview.en.md) — query plans, statistics, VACUUM and ANALYZE
 
 ### Part 3. Expert topics

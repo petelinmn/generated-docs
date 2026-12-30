@@ -73,6 +73,7 @@ list
 
 ## Связанные материалы
 
+- [Даты, время и часовые пояса](../11b-dates-and-time/overview.ru.md)
 - Пререквизиты: [01 · Окружение и инструменты](../01-environment/overview.ru.md).
 - Дальше: [03 · Управление потоком и функции](../03-control-flow-and-functions/overview.ru.md).
 - Аналог в JavaScript: [02 · Типы и значения](../../../javascript/modules/02-types-and-values/overview.ru.md).

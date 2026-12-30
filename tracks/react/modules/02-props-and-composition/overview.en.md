@@ -63,6 +63,7 @@ function Avatar({ name, size = 40 }: { name: string; size?: number }) {
 
 ## Related materials
 
+- [Styling components](../10a-styling/overview.en.md)
 - Prerequisites: [01 · Components and JSX](../01-components-and-jsx/overview.en.md)
 - Typing props: [TypeScript track](../../../typescript/overview.en.md)
 - Destructuring and rest: [objects in JavaScript](../../../javascript/modules/05-objects-and-prototypes/overview.en.md)

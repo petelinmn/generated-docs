@@ -79,6 +79,7 @@ $ kubectl -n learn-21 describe pod nocfg | tail -2
 
 ## Связанные материалы
 
+- [Администрирование кластера](../21a-cluster-administration/overview.ru.md)
 - Пререквизиты: [04 · Pod](../04-pods/overview.ru.md), [06 · Service и сеть](../06-services/overview.ru.md), [11 · Probes и ресурсы](../11-probes-and-resources/overview.ru.md)
 - Логи, события, метрики: [16 · Наблюдаемость](../16-observability/overview.ru.md)
 - Размещение подов и `Pending`: [18 · Планирование подов](../18-scheduling/overview.ru.md)

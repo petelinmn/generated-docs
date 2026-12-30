@@ -87,6 +87,7 @@ No node has the label `disk=nvme`, and the control-plane has a taint.
 
 ## Related materials
 
+- [Cluster administration](../21a-cluster-administration/overview.en.md)
 - Prerequisites: [04 · Pod](../04-pods/overview.en.md), [05 · Deployment](../05-deployments/overview.en.md), [11 · Probes and resources](../11-probes-and-resources/overview.en.md) (requests affect placement)
 - Previous modules: [16 · Observability](../16-observability/overview.en.md), [17 · Security](../17-security/overview.en.md)
 - DaemonSet and tolerations: [12 · Other workloads](../12-workloads/overview.en.md)

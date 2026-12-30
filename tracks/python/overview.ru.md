@@ -9,7 +9,7 @@ tags: [python]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Python
@@ -54,6 +54,8 @@ Python — интерпретируемый язык общего назначе
 - [09 · Аннотации типов](modules/09-type-hints/overview.ru.md) — typing, generics, Protocol, TypedDict, mypy и pyright
 - [10 · Декораторы и замыкания](modules/10-decorators-and-closures/overview.ru.md) — замыкания, декораторы с параметрами, `functools.wraps`
 - [11 · Файлы и ввод-вывод](modules/11-files-and-io/overview.ru.md) — pathlib, кодировки, json/csv/tomllib, сериализация
+- [11a · Регулярные выражения](modules/11a-regex/overview.ru.md) — модуль `re`, группы, флаги, катастрофический перебор
+- [11b · Даты и время](modules/11b-dates-and-time/overview.ru.md) — `datetime`, `zoneinfo`, переходы на летнее время
 - [12 · Тестирование: pytest](modules/12-testing-pytest/overview.ru.md) — тесты, фикстуры, parametrize, unittest.mock, coverage
 - [13 · Тестирование: продвинутое](modules/13-testing-advanced/overview.ru.md) — property-based (Hypothesis), тесты async-кода, интеграционные тесты
 - [14 · Asyncio](modules/14-asyncio/overview.ru.md) — event loop, корутины, TaskGroup, таймауты, асинхронные итераторы

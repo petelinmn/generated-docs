@@ -9,7 +9,7 @@ tags: [computer-science, algorithms, data-structures, complexity]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Алгоритмы и структуры данных
@@ -44,6 +44,8 @@ updated: 2026-12-28
 - [02 · Массивы и связные списки](modules/02-arrays-and-linked-lists/overview.ru.md) — динамический массив, односвязный и двусвязный список, локальность памяти, два указателя
 - [03 · Стеки, очереди и хеш-таблицы](modules/03-stacks-queues-hash-tables/overview.ru.md) — LIFO и FIFO, дек, монотонный стек, хеш-функции, коллизии, расширение таблицы
 - [04 · Рекурсия и бинарный поиск](modules/04-recursion-and-binary-search/overview.ru.md) — стек вызовов, разделяй и властвуй, основная теорема, поиск по ответу
+- [04a · Два указателя и скользящее окно](modules/04a-two-pointers/overview.ru.md) — встречные указатели, окна, префиксные суммы, монотонная очередь
+- [04b · Битовые операции](modules/04b-bit-manipulation/overview.ru.md) — флаги, XOR, перебор подмножеств, ДП по маскам
 - [05 · Сортировки](modules/05-sorting/overview.ru.md) — вставками, слиянием, быстрая, пирамидальная, подсчётом, поразрядная, устойчивость, Timsort
 
 ### Часть 2. Продвинутые темы

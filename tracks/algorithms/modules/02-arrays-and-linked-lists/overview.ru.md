@@ -70,6 +70,7 @@ while node:
 
 ## Связанные материалы
 
+- [Два указателя и скользящее окно](../04a-two-pointers/overview.ru.md)
 - Пререквизиты: [01 · Анализ сложности](../01-complexity-analysis/overview.ru.md)
 - Дальше: [03 · Стеки, очереди и хеш-таблицы](../03-stacks-queues-hash-tables/overview.ru.md)
 - То же в других треках: [коллекции C#](../../../csharp/modules/06-collections-and-generics/overview.ru.md), [коллекции Rust](../../../rust/modules/04-collections-and-strings/overview.ru.md), [срезы в Go](../../../golang/modules/02-slices-maps-strings/overview.ru.md)

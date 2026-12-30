@@ -9,7 +9,7 @@ tags: [kubernetes, containers]
 versions: "Kubernetes 1.37, kind 0.34, kubectl 1.36, Docker Engine 29.6"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Kubernetes
@@ -89,6 +89,7 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 - [19 · CRDs and operators](modules/19-crd-and-operators/overview.en.md) — extending the API, controllers, the operator pattern
 - [20 · GitOps](modules/20-gitops/overview.en.md) — Argo CD or Flux, deploying from Git
 - [21 · Troubleshooting](modules/21-troubleshooting/overview.en.md) — CrashLoopBackOff, Pending, events, network debugging
+- [21a · Cluster administration](modules/21a-cluster-administration/overview.en.md) — `kubeadm`, upgrades, certificates, etcd backup and restore
 
 ## Code review
 

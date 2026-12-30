@@ -70,6 +70,7 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 
 ## Related materials
 
+- [MVCC and VACUUM](../06a-mvcc-and-vacuum/overview.en.md)
 - Prerequisites: [02 · SQL queries](../02-sql-queries/overview.en.md), [05 · Indexes](../05-indexes/overview.en.md)
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - The design view: [consistency and CAP](../../../system-design/modules/07-consistency-and-cap/overview.en.md), [distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)

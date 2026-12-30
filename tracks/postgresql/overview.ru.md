@@ -9,7 +9,7 @@ tags: [postgresql, sql, relational-database, transactions, indexes, ddl]
 versions: "PostgreSQL 17+"
 default_level: 4
 status: verified
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # PostgreSQL
@@ -61,8 +61,10 @@ docker exec -it learn-postgres psql -U postgres -d learn
 
 - [05 · Индексы](modules/05-indexes/overview.ru.md) — B-tree, Hash, GIN, GiST, BRIN, частичные индексы
 - [06 · Транзакции](modules/06-transactions/overview.ru.md) — ACID, уровни изоляции, блокировки и MVCC
+- [06a · MVCC и VACUUM](modules/06a-mvcc-and-vacuum/overview.ru.md) — версии строк, мёртвые строки, autovacuum, HOT, заморозка
 - [07 · Представления и функции](modules/07-views-functions/overview.ru.md) — представления, функции, триггеры, процедурный язык
 - [08 · Функции и JSON](modules/08-json-and-operators/overview.ru.md) — `jsonb`, индексы по JSON, операторные классы
+- [08a · Полнотекстовый поиск и расширения](modules/08a-full-text-search-and-extensions/overview.ru.md) — `tsvector`, ранжирование, `pg_trgm`, `unaccent`, `citext`
 - [09 · Производительность и EXPLAIN](modules/09-performance-explain/overview.ru.md) — план запросов, статистика, VACUUM и ANALYZE
 
 ### Часть 3. Темы для опытных

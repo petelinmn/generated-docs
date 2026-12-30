@@ -1153,3 +1153,21 @@ International Components for Unicode — библиотека, через кот
 <!-- match: шаблон Try, шаблон TryXxx, Try-шаблон -->
 
 Метод вида `bool TryXxx(…, out T result)`: ожидаемый сбой возвращается значением, а не исключением. [Подробнее](modules/08a-exceptions-catalog/advanced.ru.md#шаблон-try)
+
+## Инвариантная культура
+
+<!-- match: инвариантная культура, инвариантной культуры, инвариантную культуру, `InvariantCulture` -->
+
+Культура, не зависящая от настроек машины; для данных, которые читают программы. [Подробнее](modules/09b-globalization-and-localization/basics.ru.md)
+
+## P/Invoke
+
+<!-- match: P/Invoke -->
+
+Вызов функции из нативной библиотеки из управляемого кода. [Подробнее](modules/20a-interop-and-unsafe/basics.ru.md)
+
+## Маршалинг
+
+<!-- match: маршалинг, маршалинга, маршалингу, маршалингом -->
+
+Преобразование данных на границе управляемого и нативного кода. [Подробнее](modules/20a-interop-and-unsafe/basics.ru.md)

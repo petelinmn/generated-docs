@@ -61,6 +61,7 @@ export function useToggle(initial = false) {
 
 ## Related materials
 
+- [Application architecture](../16-architecture/overview.en.md)
 - Prerequisites: [06 · Effects](../06-effects/overview.en.md), [07 · Refs and the DOM](../07-refs-and-dom/overview.en.md), [08 · Context and reducers](../08-context-and-reducers/overview.en.md)
 - Closures that hooks rely on: [closures in JavaScript](../../../javascript/modules/10-closures-and-functional/overview.en.md)
 - Generic types for hooks: [TypeScript track](../../../typescript/overview.en.md)

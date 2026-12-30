@@ -358,3 +358,21 @@ A message is written to a table in the same transaction as the data and sent by 
 <!-- match: keyset, keyset pagination -->
 
 The next page is taken "after the last key" instead of skipping `OFFSET` rows. [More](recipes/pagination/basics.en.md)
+
+## HOT update
+
+<!-- match: =HOT -->
+
+A new row version on the same page without new index entries. [More](modules/06a-mvcc-and-vacuum/basics.en.md)
+
+## tsvector
+
+<!-- match: tsvector, tsquery -->
+
+The document and query types of PostgreSQL full-text search. [More](modules/08a-full-text-search-and-extensions/basics.en.md)
+
+## Trigram
+
+<!-- match: trigram, trigrams, pg_trgm -->
+
+Three consecutive characters; string similarity is measured by shared trigrams. [More](modules/08a-full-text-search-and-extensions/basics.en.md)

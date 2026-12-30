@@ -76,6 +76,7 @@ For a model of 7 billion parameters the weights take 14 GB at 16 bits and 3.5 GB
 
 ## Related materials
 
+- [Inference and model serving](../14a-inference-serving/overview.en.md)
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [03 · Working with the API](../03-llm-apis/overview.en.md), [10 · Evals](../10-evals/overview.en.md)
 - In the Claude track: [The Claude family and model selection](../../../claude/modules/01-models/overview.en.md)
 - [Ollama](../../libraries/ollama/overview.en.md)

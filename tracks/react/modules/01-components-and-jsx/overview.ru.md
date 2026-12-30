@@ -65,6 +65,7 @@ console.log(renderToStaticMarkup(<Greeting />));
 
 ## Связанные материалы
 
+- [Безопасность](../15-security/overview.ru.md)
 - Пререквизиты: [функции в JavaScript](../../../javascript/modules/04-functions/overview.ru.md), [модули](../../../javascript/modules/09-modules/overview.ru.md), [массивы](../../../javascript/modules/07-arrays-and-collections/overview.ru.md)
 - Типы для кода на React: [трек TypeScript](../../../typescript/overview.ru.md)
 - DOM, которым управляет React: [DOM и события в браузере](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)

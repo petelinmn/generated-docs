@@ -82,6 +82,7 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 
 ## Связанные материалы
 
+- [Полнотекстовый поиск и расширения](../08a-full-text-search-and-extensions/overview.ru.md)
 - Пререквизиты: [02 · SQL-запросы](../02-sql-queries/overview.ru.md), [04 · Соединения и подзапросы](../04-joins-and-subqueries/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте PostgreSQL](../../overview.ru.md)
 - Почему индексы влияют на проект: [хранение данных](../../../system-design/modules/04-data-storage/overview.ru.md)

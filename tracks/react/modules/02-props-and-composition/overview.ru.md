@@ -63,6 +63,7 @@ function Avatar({ name, size = 40 }: { name: string; size?: number }) {
 
 ## Связанные материалы
 
+- [Стилизация компонентов](../10a-styling/overview.ru.md)
 - Пререквизиты: [01 · Компоненты и JSX](../01-components-and-jsx/overview.ru.md)
 - Типизация props: [трек TypeScript](../../../typescript/overview.ru.md)
 - Деструктуризация и rest: [объекты в JavaScript](../../../javascript/modules/05-objects-and-prototypes/overview.ru.md)

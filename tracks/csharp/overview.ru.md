@@ -54,6 +54,7 @@ C# — статически типизированный объектно-ори
 - [08a · Справочник исключений и обработки ошибок .NET](modules/08a-exceptions-catalog/overview.ru.md) — иерархия и типичные причины, методы `ThrowIf…`, фильтры и `finally`, повторный бросок и `ExceptionDispatchInfo`, `async` и `AggregateException`, `FirstChanceException`, особые случаи, цена броска
 - [09 · Делегаты, события, лямбды](modules/09-delegates-events-lambdas/overview.ru.md) — `Func`/`Action`, замыкания, события
 - [09a · Дата и время](modules/09a-date-and-time/overview.ru.md) — `DateTimeOffset`, `DateOnly`/`TimeOnly`, часовые пояса, форматы, `TimeProvider`
+- [09b · Глобализация и локализация](modules/09b-globalization-and-localization/overview.ru.md) — культуры, форматирование и разбор, `.resx`, сравнение и сортировка строк
 
 ### Часть 2. Продвинутые темы
 
@@ -78,6 +79,7 @@ C# — статически типизированный объектно-ори
 - [18b · Справочник механизмов синхронизации .NET](modules/18b-synchronization-catalog/overview.ru.md) — все механизмы: блокировки, атомарные операции, семафоры, события, барьеры, данные потока, `Lazy`, асинхронная координация; устройство и стоимость
 - [19 · Производительность](modules/19-performance/overview.ru.md) — BenchmarkDotNet, аллокации, `ArrayPool<T>`, профилирование, Native AOT
 - [20 · Рефлексия и генераторы кода](modules/20-reflection-and-source-generators/overview.ru.md) — Reflection, атрибуты, Expression trees, Roslyn source generators
+- [20a · Interop и unsafe](modules/20a-interop-and-unsafe/overview.ru.md) — P/Invoke, `LibraryImport`, указатели, `fixed`, `SafeHandle`, нативная память
 - [21 · Архитектура приложений](modules/21-architecture/overview.ru.md) — слои, Clean Architecture, vertical slices, CQRS, основы DDD
 - [22 · Наблюдаемость](modules/22-observability/overview.ru.md) — структурные логи, метрики, трассировка, OpenTelemetry, health checks
 

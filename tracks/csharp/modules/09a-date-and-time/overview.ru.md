@@ -55,6 +55,7 @@ TimeSpan left = now.AddDays(30) - now;
 
 ## Связанные материалы
 
+- [Глобализация и локализация](../09b-globalization-and-localization/overview.ru.md)
 - Пререквизиты: [типы и переменные](../02-types-and-variables/overview.ru.md)
 - Рядом: [тестирование](../16-testing-unit/overview.ru.md), [фоновые задачи](../../recipes/background-jobs/overview.ru.md)
 - Строки и текст: [02a · Строки и текст в .NET](../02a-strings-and-text/overview.ru.md) — сравнение, культуры, Unicode, кодировки, форматирование, регулярные выражения

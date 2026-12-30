@@ -341,3 +341,21 @@ A layer that processes every request before and after the handler. [More](module
 <!-- match: JWT -->
 
 A signed token with data about a user; the signature prevents tampering but does not hide the contents. [More](recipes/fastapi-auth/basics.en.md)
+
+## Regular expression
+
+<!-- match: regular expression, regular expressions, regex -->
+
+A text template for searching, extracting and replacing. [More](modules/11a-regex/basics.en.md)
+
+## ReDoS
+
+<!-- match: =ReDoS -->
+
+A program hanging because of exponential backtracking in a regular expression. [More](modules/11a-regex/basics.en.md)
+
+## Naive and aware time
+
+<!-- match: naive datetime, naive time, aware -->
+
+A naive value does not know its time zone, an aware one does. [More](modules/11b-dates-and-time/basics.en.md)

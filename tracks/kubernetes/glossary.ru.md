@@ -562,3 +562,15 @@ CustomResourceDefinition добавляет в API свой тип объект�
 <!-- match: ImagePullBackOff, ErrImagePull -->
 
 Ноде не удаётся скачать образ (неверное имя, нет доступа), и kubelet повторяет попытки с паузами. [Подробнее](modules/21-troubleshooting/basics.ru.md)
+
+## kubeadm
+
+<!-- match: kubeadm -->
+
+Инструмент установки и обновления кластера Kubernetes на подготовленных машинах. [Подробнее](modules/21a-cluster-administration/basics.ru.md)
+
+## Статический под
+
+<!-- match: статический под, статические поды, статических подов, статического пода, статическими подами -->
+
+Под, который kubelet запускает из файла на ноде без участия API server. [Подробнее](modules/21a-cluster-administration/basics.ru.md)

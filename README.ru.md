@@ -22,6 +22,7 @@
 | Трек | О чём |
 |---|---|
 | [C#](tracks/csharp/overview.ru.md) | язык, async, ASP.NET Core, EF Core, тестирование, производительность<br>↳ [ASP.NET Core](tracks/aspnet-core/overview.ru.md): хостинг, middleware, маршрутизация, Minimal API и MVC, аутентификация, кэширование, Kestrel, развёртывание<br>↳ [Entity Framework Core](tracks/entity-framework-core/overview.ru.md): DbContext, моделирование, LINQ-запросы, связи, миграции, отслеживание изменений, конкурентность, производительность, тесты<br>↳ [Blazor](tracks/blazor/overview.ru.md): компоненты Razor, режимы отрисовки, формы, DI, JS interop, аутентификация, bUnit, производительность<br>↳ [Unity](tracks/unity/overview.ru.md): редактор, компоненты и скрипты на C#, физика, интерфейс, рендеринг, производительность, DOTS, сборка<br>↳ [WPF](tracks/wpf/overview.ru.md): XAML, компоновка, привязка данных, MVVM, стили и шаблоны, производительность, тесты<br>↳ [Windows Forms](tracks/winforms/overview.ru.md): формы и элементы, события, компоновка, привязка данных, DataGridView, GDI+, DPI, тесты |
+| [Веб-платформа](tracks/web-platform/overview.ru.md) | HTML, семантика, CSS и каскад, раскладка, доступность, рендеринг, загрузка, Core Web Vitals |
 | [JavaScript](tracks/javascript/overview.ru.md) | язык, прототипы, асинхронность, модули, Node.js, браузер<br>↳ [TypeScript](tracks/typescript/overview.ru.md): система типов, дженерики, условные типы, конфигурация, vitest<br>↳ [React](tracks/react/overview.ru.md): компоненты, JSX, состояние, хуки, производительность, тестирование<br>↳ [RxJS](tracks/rxjs/overview.ru.md): потоки и подписки, операторы, комбинирование, Subject, ошибки, тестирование<br>↳ [Angular](tracks/angular/overview.ru.md): компоненты, сигналы, DI, маршрутизация, формы, HTTP, SSR, производительность |
 | [Python](tracks/python/overview.ru.md) | язык, типизация, asyncio, pytest, FastAPI, работа с данными |
 | [Go](tracks/golang/overview.ru.md) | типы и интерфейсы, ошибки, горутины и каналы, HTTP-сервисы, память и профилирование |
@@ -45,6 +46,7 @@
 | [Redis](tracks/redis/overview.ru.md) | структуры данных, кеширование, персистентность, транзакции и скрипты, потоки, репликация и кластер, вероятностные типы, JSON и поиск, безопасность, внутреннее устройство |
 | [OpenSearch](tracks/opensearch/overview.ru.md) | индексы и отображения, анализ текста, поисковые запросы, агрегации, шарды, векторный поиск |
 | [ClickHouse](tracks/clickhouse/overview.ru.md) | колоночная аналитика, типы, MergeTree и первичный ключ, материализованные представления, репликация |
+| [Data engineering](tracks/data-engineering/overview.ru.md) | конвейеры данных, ETL и ELT, хранилища, форматы, оркестрация, потоки, качество |
 
 ### Сообщения и API
 
@@ -53,15 +55,18 @@
 | [Kafka](tracks/kafka/overview.ru.md) | журнал, темы и партиции, группы потребителей, семантика доставки, репликация, Kafka Connect |
 | [RabbitMQ](tracks/rabbitmq/overview.ru.md) | модель AMQP, обменники и очереди, надёжность, кворумные очереди, кластер, безопасность |
 | [gRPC и Protocol Buffers](tracks/grpc-and-protobuf/overview.ru.md) | Protocol Buffers, унарные вызовы и стриминг, ошибки и дедлайны, эволюция схемы, перехватчики, безопасность, балансировка, производительность |
+| [GraphQL](tracks/graphql/overview.ru.md) | схема и типы, запросы и мутации, резолверы, N+1, авторизация, эволюция API |
 
 ### Инфраструктура и DevOps
 
 | Трек | О чём |
 |---|---|
 | [Linux](tracks/linux/overview.ru.md) | shell, права, процессы, bash-скрипты, systemd, сеть, диагностика |
+| [PowerShell](tracks/powershell/overview.ru.md) | конвейер объектов, скрипты и модули, ошибки, удалённое управление, тесты |
 | [Git](tracks/git/overview.ru.md) | коммиты, ветки и слияния, удалённые репозитории, rebase, восстановление, внутреннее устройство |
 | [Docker](tracks/docker/overview.ru.md) | контейнеры, образы, Dockerfile, тома, сети, Compose, безопасность |
 | [Kubernetes](tracks/kubernetes/overview.ru.md) | контейнеры, workload-ы, сеть, Helm, безопасность, GitOps |
+| [Terraform и инфраструктура как код](tracks/terraform/overview.ru.md) | HCL, ресурсы и провайдеры, state, модули, окружения, CI, тесты |
 | [CI/CD](tracks/cicd/overview.ru.md) | конвейеры, GitHub Actions, тесты и артефакты, секреты, релизы, стратегии развёртывания, GitOps, безопасность цепочки поставок |
 | [Облака](tracks/cloud/overview.ru.md) | Azure (с соответствиями AWS и GCP): идентичность, вычисления, хранилище, сети, базы, сообщения, IaC, надёжность и стоимость |
 | [Observability](tracks/observability/overview.ru.md) | метрики, логи и трассы: Prometheus, Grafana, Loki, OpenTelemetry, алертинг, SLO |
@@ -89,6 +94,7 @@
 
 | Трек | О чём |
 |---|---|
+| [Основы машинного обучения](tracks/machine-learning/overview.ru.md) | модели на данных, признаки, обучение и оценка, классические алгоритмы, нейросети |
 | [LLM](tracks/llm/overview.ru.md) | как работают LLM, API, tool use, RAG, агенты, MCP, evals<br>↳ [Claude](tracks/claude/overview.ru.md): Claude API, Claude Code, tool use, MCP, агенты и production |
 
 Новую технологию можно добавить в любой момент: `/learn <технология>` создаст трек по тем же правилам.

@@ -9,7 +9,7 @@ tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
 status: verified
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # React
@@ -55,6 +55,8 @@ React — библиотека JavaScript для построения польз
 - [08 · Context и редьюсеры](modules/08-context-and-reducers/overview.ru.md) — `useReducer`, `createContext`
 - [09 · Пользовательские хуки](modules/09-custom-hooks/overview.ru.md) — правила хуков, повторное использование логики
 - [10 · Тестирование](modules/10-testing/overview.ru.md) — Vitest и Testing Library
+- [10a · Стилизация](modules/10a-styling/overview.ru.md) — `className`, CSS Modules, темы
+- [10b · Доступность](modules/10b-accessibility/overview.ru.md) — семантика, подписи, фокус, тесты по ролям
 
 ### Часть 3. Темы для опытных
 
@@ -62,6 +64,8 @@ React — библиотека JavaScript для построения польз
 - [12 · Конкурентные возможности](modules/12-concurrent-features/overview.ru.md) — transitions, отложенные значения, Suspense
 - [13 · Actions](modules/13-actions/overview.ru.md) — асинхронные transitions, actions форм, оптимистичные обновления
 - [14 · Серверный рендеринг](modules/14-server-rendering/overview.ru.md) — SSR, гидратация, Server Components
+- [15 · Безопасность](modules/15-security/overview.ru.md) — XSS, очистка HTML, ссылки, Server Functions
+- [16 · Архитектура приложения](modules/16-architecture/overview.ru.md) — структура по функциям, виды состояния, границы
 
 ## Код-ревью
 

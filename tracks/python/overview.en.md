@@ -9,7 +9,7 @@ tags: [python]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Python
@@ -54,6 +54,8 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 - [09 · Type hints](modules/09-type-hints/overview.en.md) — typing, generics, Protocol, TypedDict, mypy and pyright
 - [10 · Decorators and closures](modules/10-decorators-and-closures/overview.en.md) — closures, parameterized decorators, `functools.wraps`
 - [11 · Files and I/O](modules/11-files-and-io/overview.en.md) — pathlib, encodings, json/csv/tomllib, serialization
+- [11a · Regular expressions](modules/11a-regex/overview.en.md) — the `re` module, groups, flags, catastrophic backtracking
+- [11b · Dates and time](modules/11b-dates-and-time/overview.en.md) — `datetime`, `zoneinfo`, daylight saving changes
 - [12 · Testing: pytest](modules/12-testing-pytest/overview.en.md) — tests, fixtures, parametrize, unittest.mock, coverage
 - [13 · Testing: advanced](modules/13-testing-advanced/overview.en.md) — property-based testing (Hypothesis), testing async code, integration tests
 - [14 · Asyncio](modules/14-asyncio/overview.en.md) — event loop, coroutines, TaskGroup, timeouts, async iterators

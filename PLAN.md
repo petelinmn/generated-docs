@@ -72,6 +72,24 @@ flowchart LR
 - [ ] Экспорт квизов в Anki для интервального повторения
 - [ ] `check-docs` и markdownlint в pre-commit
 
+## Незаконченное (на 2026-12-30)
+
+Треки-заготовки: есть overview с дорожной картой, модулей и словаря нет. Продолжить — `/learn <трек>` (по 3 модуля за запуск).
+
+- [ ] [Веб-платформа](tracks/web-platform/overview.ru.md) — 18 модулей
+- [ ] [Основы машинного обучения](tracks/machine-learning/overview.ru.md) — 12 модулей
+- [ ] [Data engineering](tracks/data-engineering/overview.ru.md) — 11 модулей
+- [ ] [Terraform / IaC](tracks/terraform/overview.ru.md) — 11 модулей
+- [ ] [GraphQL](tracks/graphql/overview.ru.md) — 10 модулей
+- [ ] [PowerShell](tracks/powershell/overview.ru.md) — 9 модулей
+
+Доделки в существующих треках:
+
+- [ ] Практикумы: RabbitMQ (14), PostgreSQL (16), Observability (15), Cloud (17)
+- [ ] `code/` в модулях C#: не хватает в 17 из 37
+- [ ] `/verify`: проверено 132 overview материалов из 1055
+- [ ] Модули от 2026-12-29 (react, llm, python, algorithms, postgresql, csharp, kubernetes): `basics` краткие — при необходимости `rewrite basics`
+
 ## Бэклог идей
 
 > Темы и улучшения, которые пришли в голову, но ещё не попали в дорожные карты.

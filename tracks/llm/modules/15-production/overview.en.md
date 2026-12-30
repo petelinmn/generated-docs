@@ -89,6 +89,7 @@ The third request was blocked before spending: 0.4 + 0.4 is already 0.8, adding 
 
 ## Related materials
 
+- [Inference and model serving](../14a-inference-serving/overview.en.md)
 - Before: [03 · Working with the API](../03-llm-apis/overview.en.md), [05 · Tool use](../05-tool-use/overview.en.md), [10 · Evals](../10-evals/overview.en.md), [12 · Context engineering](../12-context-engineering/overview.en.md)
 - In the Claude track: [Deployment and production](../../../claude/modules/17-production/overview.en.md)
 - Security: [16 · LLM security](../16-security/overview.en.md)

@@ -77,6 +77,7 @@ SELECT id FROM docs WHERE body -> 'tags' ? 'read';        -- 2
 
 ## Related materials
 
+- [Full-text search and extensions](../08a-full-text-search-and-extensions/overview.en.md)
 - Prerequisites: [04 · Joins and subqueries](../04-joins-and-subqueries/overview.en.md), [05 · Indexes](../05-indexes/overview.en.md)
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - Documents or relations: [data storage](../../../system-design/modules/04-data-storage/overview.en.md)

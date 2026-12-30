@@ -73,6 +73,7 @@ The result is `["body end", "dispose b", "dispose a", "after block"]` — the re
 
 ## Related materials
 
+- [Interop and unsafe](../20a-interop-and-unsafe/overview.en.md)
 - Prerequisites: [02 · Types and variables](../02-types-and-variables/overview.en.md) — value and reference types, boxing
 - The runtime and its settings: [01 · The .NET platform and dotnet CLI](../01-dotnet-platform/overview.en.md)
 - `Dispose` in practice: [15 · EF Core](../15-ef-core/overview.en.md) — the `DbContext` lifetime

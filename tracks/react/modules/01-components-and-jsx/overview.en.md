@@ -65,6 +65,7 @@ console.log(renderToStaticMarkup(<Greeting />));
 
 ## Related materials
 
+- [Security](../15-security/overview.en.md)
 - Prerequisites: [functions in JavaScript](../../../javascript/modules/04-functions/overview.en.md), [modules](../../../javascript/modules/09-modules/overview.en.md), [arrays](../../../javascript/modules/07-arrays-and-collections/overview.en.md)
 - Types for React code: [TypeScript track](../../../typescript/overview.en.md)
 - The DOM that React manages: [browser DOM and events](../../../javascript/modules/17-browser-dom-and-events/overview.en.md)

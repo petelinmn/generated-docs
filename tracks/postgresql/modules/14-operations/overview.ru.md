@@ -53,6 +53,7 @@ SELECT pid, state, left(query, 60) FROM pg_stat_activity WHERE state <> 'idle';
 
 ## Связанные материалы
 
+- [MVCC и VACUUM](../06a-mvcc-and-vacuum/overview.ru.md)
 - Пререквизиты: [06 · Транзакции](../06-transactions/overview.ru.md), [09 · Производительность](../09-performance-explain/overview.ru.md)
 - Дальше: библиотеки и рецепты из [дорожной карты PostgreSQL](../../overview.ru.md)
 - То же в других треках: [наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)

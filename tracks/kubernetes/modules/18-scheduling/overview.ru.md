@@ -87,6 +87,7 @@ $ kubectl -n learn-18 describe pod sel-bad
 
 ## Связанные материалы
 
+- [Администрирование кластера](../21a-cluster-administration/overview.ru.md)
 - Пререквизиты: [04 · Pod](../04-pods/overview.ru.md), [05 · Deployment](../05-deployments/overview.ru.md), [11 · Probes и ресурсы](../11-probes-and-resources/overview.ru.md) (requests влияют на размещение)
 - Предыдущие модули: [16 · Наблюдаемость](../16-observability/overview.ru.md), [17 · Безопасность](../17-security/overview.ru.md)
 - DaemonSet и tolerations: [12 · Другие workloads](../12-workloads/overview.ru.md)

@@ -87,6 +87,7 @@ These requests are only data; no network is called. Details are in the [basic th
 
 ## Related materials
 
+- [Multimodality](../06a-multimodality/overview.en.md)
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md), [02 · Prompt engineering](../02-prompt-engineering/overview.en.md)
 - In the Claude track: [Messages API](../../../claude/modules/02-messages-api/overview.en.md)
 - In Python: [Control flow and functions](../../../python/modules/03-control-flow-and-functions/overview.en.md)

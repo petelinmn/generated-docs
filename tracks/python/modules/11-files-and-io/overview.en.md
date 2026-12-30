@@ -79,6 +79,7 @@ True 8081
 
 ## Related materials
 
+- [Regular expressions](../11a-regex/overview.en.md)
 - Before: [10 · Decorators and closures](../10-decorators-and-closures/overview.en.md)
 - Next: [12 · Testing with pytest](../12-testing-pytest/overview.en.md)
 - Analogues: [C#: files and streams](../../../csharp/modules/12b-files-and-streams/overview.en.md), [JavaScript: files, streams and processes in Node.js](../../../javascript/modules/16-nodejs-files-streams-processes/overview.en.md)

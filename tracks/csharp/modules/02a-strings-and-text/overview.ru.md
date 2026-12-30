@@ -65,6 +65,7 @@ Console.WriteLine(sb.ToString());                                    // a;b;c;
 
 ## Связанные материалы
 
+- [Глобализация и локализация](../09b-globalization-and-localization/overview.ru.md)
 - Пререквизиты: [02 · Типы и переменные](../02-types-and-variables/overview.ru.md)
 - Дальше: [12a · Span и Memory](../12a-span-and-memory/overview.ru.md), [19 · Производительность](../19-performance/overview.ru.md)
 - Рядом: [06a · Справочник коллекций .NET](../06a-collections-catalog/overview.ru.md), [09a · Дата и время](../09a-date-and-time/overview.ru.md), [12b · Файлы и потоки](../12b-files-and-streams/overview.ru.md), [12c · System.Text.Json](../12c-system-text-json/overview.ru.md)

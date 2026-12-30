@@ -201,6 +201,12 @@ code/
 | cloud | как csharp: `Code.slnx`, `Examples/`, `Solutions/`, `Tests/`, `global.json`; пакеты `Azure.*`, эмулятор Azurite; уровни 1–4 без `code/` | xUnit v3; тесты с эмулятором пропускаются, если он не запущен | `dotnet test` |
 | golang | модуль `go.mod` в `code/`, `examples/exNN_name/main.go`, `solutions/`; тесты `*_test.go` рядом с проверяемым пакетом; уровни 1–4 без `code/` | стандартный `testing` | `go test ./...` |
 | rust | пакет Cargo в `code/`: `examples/exNN_name.rs`, решения в `src/` (библиотека), `tests/*.rs`; уровни 1–4 без `code/` | встроенные `#[test]` | `cargo test` |
+| web-platform | уровни 1–4 без `code/`: примеры в md (HTML, CSS, консольные сниппеты) проверены в Microsoft Edge через `playwright-core`; с уровня 5 — `package.json`, `examples/NN-name/` (`index.html` и файлы страницы), `solutions/`, `tests/*.spec.ts` | Playwright Test | `npx playwright test` |
+| machine-learning | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
+| data-engineering | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/`; серверы в Docker | pytest; интеграционные тесты помечены `integration` | `uv run pytest` |
+| terraform | `examples/NN-name/` (`*.tf`), `solutions/`, `tests/*.tftest.hcl`; уровни 1–4 без `code/`; облачные ресурсы не создаются | `terraform validate` и `terraform test` | `terraform test` |
+| graphql | как javascript или csharp по языку примера; уровни 1–4 без `code/` | `node:test` / xUnit v3 | `npm test` / `dotnet test` |
+| powershell | `examples/NN-name.ps1`, `solutions/`, `tests/*.Tests.ps1`; уровни 1–4 без `code/` | Pester | `Invoke-Pester` |
 | software-design | без `code/` (`default_level` 4): примеры в md на C# и Python проверяются запуском во временных проектах (.NET 11, Python 3.12+); `code/` появляется только при уровнях 5–6 | xUnit v3 (C#) и pytest (Python) для уровня 6 | `dotnet test` / `uv run pytest` |
 | algorithms | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
 | computer-architecture, operating-systems, networks, theory-of-computation, compilers | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/`; в теории нет игрушечных симуляций — вместо них схемы и таблицы; алгоритмы, поведение настоящих систем, квизы и упражнения остаются с кодом | pytest | `uv run pytest` |

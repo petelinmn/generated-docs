@@ -9,7 +9,7 @@ tags: [computer-science, algorithms, data-structures, complexity]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Algorithms and data structures
@@ -44,6 +44,8 @@ Default module detail level: **4** (theory and self-check), see [detail levels](
 - [02 · Arrays and linked lists](modules/02-arrays-and-linked-lists/overview.en.md) — dynamic array, singly and doubly linked lists, memory locality, two pointers
 - [03 · Stacks, queues and hash tables](modules/03-stacks-queues-hash-tables/overview.en.md) — LIFO and FIFO, deque, monotonic stack, hash functions, collisions, resizing
 - [04 · Recursion and binary search](modules/04-recursion-and-binary-search/overview.en.md) — call stack, divide and conquer, master theorem, binary search on the answer
+- [04a · Two pointers and sliding window](modules/04a-two-pointers/overview.en.md) — converging pointers, windows, prefix sums, monotonic deque
+- [04b · Bit manipulation](modules/04b-bit-manipulation/overview.en.md) — flags, XOR, enumerating subsets, DP over masks
 - [05 · Sorting](modules/05-sorting/overview.en.md) — insertion, merge, quick, heap, counting, radix, stability, Timsort
 
 ### Part 2. Advanced topics

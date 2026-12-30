@@ -61,6 +61,7 @@ function Upper() {
 
 ## Связанные материалы
 
+- [Доступность](../10b-accessibility/overview.ru.md)
 - Пререквизиты: [03 · Состояние и события](../03-state-and-events/overview.ru.md), [04 · Списки, ключи и идентичность](../04-lists-and-keys/overview.ru.md)
 - Формы в DOM: [DOM и события в браузере](../../../javascript/modules/17-browser-dom-and-events/overview.ru.md)
 - Проверка на сервере: [проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)

@@ -9,7 +9,7 @@ tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
 status: verified
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # React
@@ -55,6 +55,8 @@ Modules are generated at detail level **4** (theory and self-check) by default.
 - [08 · Context and reducers](modules/08-context-and-reducers/overview.en.md) — `useReducer`, `createContext`
 - [09 · Custom hooks](modules/09-custom-hooks/overview.en.md) — rules of hooks, reuse of logic
 - [10 · Testing](modules/10-testing/overview.en.md) — Vitest and Testing Library
+- [10a · Styling](modules/10a-styling/overview.en.md) — `className`, CSS Modules, themes
+- [10b · Accessibility](modules/10b-accessibility/overview.en.md) — semantics, labels, focus, tests by role
 
 ### Part 3. Expert topics
 
@@ -62,6 +64,8 @@ Modules are generated at detail level **4** (theory and self-check) by default.
 - [12 · Concurrent features](modules/12-concurrent-features/overview.en.md) — transitions, deferred values, Suspense
 - [13 · Actions](modules/13-actions/overview.en.md) — async transitions, form actions, optimistic updates
 - [14 · Server rendering](modules/14-server-rendering/overview.en.md) — SSR, hydration, Server Components
+- [15 · Security](modules/15-security/overview.en.md) — XSS, HTML sanitizing, links, Server Functions
+- [16 · Application architecture](modules/16-architecture/overview.en.md) — structure by feature, kinds of state, boundaries
 
 ## Code review
 

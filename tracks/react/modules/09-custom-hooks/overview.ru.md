@@ -61,6 +61,7 @@ export function useToggle(initial = false) {
 
 ## Связанные материалы
 
+- [Архитектура приложения](../16-architecture/overview.ru.md)
 - Пререквизиты: [06 · Эффекты](../06-effects/overview.ru.md), [07 · Refs и DOM](../07-refs-and-dom/overview.ru.md), [08 · Context и редьюсеры](../08-context-and-reducers/overview.ru.md)
 - Замыкания, на которых держатся хуки: [замыкания в JavaScript](../../../javascript/modules/10-closures-and-functional/overview.ru.md)
 - Обобщённые типы для хуков: [трек TypeScript](../../../typescript/overview.ru.md)

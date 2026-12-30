@@ -166,3 +166,27 @@ A set of tools for tests that interact with the UI the way a user does. [More](m
 <!-- match: portal, portals, `createportal` -->
 
 Rendering a child into a different DOM node, such as `body`. [More](modules/07-refs-and-dom/basics.en.md)
+
+## CSS Modules
+
+<!-- match: css modules, css module -->
+
+CSS files whose class names are local to the module importing them. [More](modules/10a-styling/basics.en.md)
+
+## Accessibility tree
+
+<!-- match: accessibility tree -->
+
+The roles, names and states of elements that assistive technologies read. [More](modules/10b-accessibility/basics.en.md)
+
+## XSS
+
+<!-- match: =XSS -->
+
+Running somebody else’s script on a site’s page. [More](modules/15-security/basics.en.md)
+
+## Error boundary
+
+<!-- match: error boundary, error boundaries -->
+
+A component that catches render errors of its descendants and shows a fallback. [More](modules/16-architecture/basics.en.md)

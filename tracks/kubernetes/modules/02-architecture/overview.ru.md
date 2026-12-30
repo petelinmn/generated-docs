@@ -75,6 +75,7 @@ SuccessfulCreate    replicaset-controller   Created pod: web-689b9bdbdd-24sgv
 
 ## Связанные материалы
 
+- [Администрирование кластера](../21a-cluster-administration/overview.ru.md)
 - Пререквизиты: [01 · Контейнеры и Docker](../01-containers/overview.ru.md) — рантайм containerd и образы
 - Дальше: [03 · Локальный кластер и kubectl](../03-local-cluster-and-kubectl/overview.ru.md)
 - Фундамент: [трек Linux](../../../linux/overview.ru.md) — процессы, сеть, cgroups

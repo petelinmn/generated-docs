@@ -70,6 +70,7 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 
 ## Связанные материалы
 
+- [MVCC и VACUUM](../06a-mvcc-and-vacuum/overview.ru.md)
 - Пререквизиты: [02 · SQL-запросы](../02-sql-queries/overview.ru.md), [05 · Индексы](../05-indexes/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте PostgreSQL](../../overview.ru.md)
 - Взгляд проектировщика: [согласованность и CAP](../../../system-design/modules/07-consistency-and-cap/overview.ru.md), [распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md)

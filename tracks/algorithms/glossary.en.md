@@ -244,3 +244,15 @@ The largest volume that can be sent through a network with edge capacity limits.
 <!-- match: bipartite matching -->
 
 A set of edges with no shared vertices; maximum matching in a bipartite graph reduces to a flow. [More](modules/16-flows-and-matching/basics.en.md)
+
+## Sliding window
+
+<!-- match: sliding window -->
+
+A segment whose bounds only move forward while its state is updated on the way. [More](modules/04a-two-pointers/basics.en.md)
+
+## Bit mask
+
+<!-- match: bit mask, bitmask -->
+
+A number whose bits encode a set of attributes or a subset. [More](modules/04b-bit-manipulation/basics.en.md)

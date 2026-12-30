@@ -562,3 +562,15 @@ A GitOps tool: it watches a repository and synchronizes the cluster with it. [Mo
 <!-- match: ImagePullBackOff, ErrImagePull -->
 
 The node cannot pull the image (wrong name, no access), and the kubelet retries with growing pauses. [More](modules/21-troubleshooting/basics.en.md)
+
+## kubeadm
+
+<!-- match: kubeadm -->
+
+A tool for installing and upgrading a Kubernetes cluster on prepared machines. [More](modules/21a-cluster-administration/basics.en.md)
+
+## Static pod
+
+<!-- match: static pod, static pods -->
+
+A pod kubelet starts from a file on the node without the API server. [More](modules/21a-cluster-administration/basics.en.md)

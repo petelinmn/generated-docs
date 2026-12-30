@@ -215,3 +215,21 @@ Everything in an agent except the model: instructions, tools, sandbox, loop, per
 <!-- in: modules/12a-harness-engineering -->
 
 Parts of a harness: guides act before the agent's step, sensors check the result after it. [More](modules/12a-harness-engineering/basics.en.md)
+
+## Multimodality
+
+<!-- match: multimodality, multimodal model, multimodal -->
+
+A model's ability to take more than text: images, documents, sound. [More](modules/06a-multimodality/basics.en.md)
+
+## Continuous batching
+
+<!-- match: continuous batching -->
+
+Re-forming the batch of requests at every generation step. [More](modules/14a-inference-serving/basics.en.md)
+
+## TTFT
+
+<!-- match: =TTFT -->
+
+Time to the first token of a response. [More](modules/14a-inference-serving/basics.en.md)

@@ -9,7 +9,7 @@ tags: [llm, ai]
 versions: ""
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # LLM
@@ -47,6 +47,7 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 - [04 · Structured output](modules/04-structured-output/overview.en.md) — JSON, schemas, validation with Pydantic
 - [05 · Tool use](modules/05-tool-use/overview.en.md) — tool definitions, the call loop, error handling
 - [06 · Embeddings and vector search](modules/06-embeddings/overview.en.md) — vectors, cosine similarity, vector databases
+- [06a · Multimodality](modules/06a-multimodality/overview.en.md) — images, PDF, sound, price and limits
 
 ### Part 2. Advanced topics
 
@@ -63,6 +64,7 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 
 - [13 · The transformer from the inside](modules/13-transformer-internals/overview.en.md) — attention, positional encoding, a mini-GPT from scratch
 - [14 · Fine-tuning](modules/14-fine-tuning/overview.en.md) — when you need it, LoRA and QLoRA, data preparation
+- [14a · Inference and serving](modules/14a-inference-serving/overview.en.md) — batching, KV cache, vLLM, latency metrics
 - [15 · LLMs in production](modules/15-production/overview.en.md) — cost, latency, retries, observability, guardrails
 - [16 · Security](modules/16-security/overview.en.md) — prompt injection, data leaks, safe tool use
 

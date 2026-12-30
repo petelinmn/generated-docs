@@ -53,6 +53,7 @@ SELECT pid, state, left(query, 60) FROM pg_stat_activity WHERE state <> 'idle';
 
 ## Related materials
 
+- [MVCC and VACUUM](../06a-mvcc-and-vacuum/overview.en.md)
 - Prerequisites: [06 · Transactions](../06-transactions/overview.en.md), [09 · Performance](../09-performance-explain/overview.en.md)
 - Next: libraries and recipes of the [PostgreSQL roadmap](../../overview.en.md)
 - The same idea in other tracks: [observability and SLOs](../../../system-design/modules/14-observability-and-slo/overview.en.md)

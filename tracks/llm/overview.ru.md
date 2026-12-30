@@ -9,7 +9,7 @@ tags: [llm, ai]
 versions: ""
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # LLM
@@ -47,6 +47,7 @@ updated: 2026-12-28
 - [04 · Структурированный вывод](modules/04-structured-output/overview.ru.md) — JSON, схемы, валидация через Pydantic
 - [05 · Tool use](modules/05-tool-use/overview.ru.md) — описание инструментов, цикл вызовов, обработка ошибок
 - [06 · Эмбеддинги и векторный поиск](modules/06-embeddings/overview.ru.md) — векторы, косинусная близость, векторные БД
+- [06a · Мультимодальность](modules/06a-multimodality/overview.ru.md) — изображения, PDF, звук, цена и ограничения
 
 ### Часть 2. Продвинутые темы
 
@@ -63,6 +64,7 @@ updated: 2026-12-28
 
 - [13 · Трансформер изнутри](modules/13-transformer-internals/overview.ru.md) — attention, позиционное кодирование, мини-GPT своими руками
 - [14 · Дообучение](modules/14-fine-tuning/overview.ru.md) — когда оно нужно, LoRA и QLoRA, подготовка данных
+- [14a · Инференс и сервинг](modules/14a-inference-serving/overview.ru.md) — батчинг, KV-кэш, vLLM, метрики задержки
 - [15 · LLM в production](modules/15-production/overview.ru.md) — стоимость, латентность, ретраи, наблюдаемость, guardrails
 - [16 · Безопасность](modules/16-security/overview.ru.md) — prompt injection, утечки данных, безопасный tool use
 

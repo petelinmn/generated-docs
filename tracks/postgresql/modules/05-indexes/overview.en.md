@@ -82,6 +82,7 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 
 ## Related materials
 
+- [Full-text search and extensions](../08a-full-text-search-and-extensions/overview.en.md)
 - Prerequisites: [02 · SQL queries](../02-sql-queries/overview.en.md), [04 · Joins and subqueries](../04-joins-and-subqueries/overview.en.md)
 - Next: the following module of the [PostgreSQL roadmap](../../overview.en.md)
 - Why indexes shape a design: [data storage](../../../system-design/modules/04-data-storage/overview.en.md)

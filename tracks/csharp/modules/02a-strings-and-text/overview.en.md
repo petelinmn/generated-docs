@@ -65,6 +65,7 @@ Console.WriteLine(sb.ToString());                                    // a;b;c;
 
 ## Related materials
 
+- [Globalization and localization](../09b-globalization-and-localization/overview.en.md)
 - Prerequisites: [02 · Types and variables](../02-types-and-variables/overview.en.md)
 - Next: [12a · Span and Memory](../12a-span-and-memory/overview.en.md), [19 · Performance](../19-performance/overview.en.md)
 - Nearby: [06a · .NET collections catalog](../06a-collections-catalog/overview.en.md), [09a · Date and time](../09a-date-and-time/overview.en.md), [12b · Files and streams](../12b-files-and-streams/overview.en.md), [12c · System.Text.Json](../12c-system-text-json/overview.en.md)

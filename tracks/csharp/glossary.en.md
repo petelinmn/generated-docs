@@ -1153,3 +1153,21 @@ The exception thrown on every access to a type whose static constructor failed; 
 <!-- match: Try pattern, TryXxx pattern -->
 
 A method of the form `bool TryXxx(…, out T result)`: an expected failure is returned as a value, not as an exception. [More](modules/08a-exceptions-catalog/advanced.en.md#the-try-pattern)
+
+## Invariant culture
+
+<!-- match: invariant culture, `InvariantCulture` -->
+
+A culture independent of machine settings; for data read by programs. [More](modules/09b-globalization-and-localization/basics.en.md)
+
+## P/Invoke
+
+<!-- match: P/Invoke -->
+
+Calling a function of a native library from managed code. [More](modules/20a-interop-and-unsafe/basics.en.md)
+
+## Marshalling
+
+<!-- match: marshalling -->
+
+Converting data at the boundary of managed and native code. [More](modules/20a-interop-and-unsafe/basics.en.md)

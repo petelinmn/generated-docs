@@ -77,6 +77,7 @@ SELECT id FROM docs WHERE body -> 'tags' ? 'read';        -- 2
 
 ## Связанные материалы
 
+- [Полнотекстовый поиск и расширения](../08a-full-text-search-and-extensions/overview.ru.md)
 - Пререквизиты: [04 · Соединения и подзапросы](../04-joins-and-subqueries/overview.ru.md), [05 · Индексы](../05-indexes/overview.ru.md)
 - Дальше: следующий модуль по [дорожной карте PostgreSQL](../../overview.ru.md)
 - Документы или отношения: [хранение данных](../../../system-design/modules/04-data-storage/overview.ru.md)

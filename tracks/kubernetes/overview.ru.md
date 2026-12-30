@@ -9,7 +9,7 @@ tags: [kubernetes, containers]
 versions: "Kubernetes 1.37, kind 0.34, kubectl 1.36, Docker Engine 29.6"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Kubernetes
@@ -89,6 +89,7 @@ LEARN_SLOW=1 bats tests                  # вместе с долгими тес
 - [19 · CRD и операторы](modules/19-crd-and-operators/overview.ru.md) — расширение API, контроллеры, паттерн оператора
 - [20 · GitOps](modules/20-gitops/overview.ru.md) — Argo CD или Flux, деплой из Git
 - [21 · Диагностика](modules/21-troubleshooting/overview.ru.md) — CrashLoopBackOff, Pending, события, отладка сети
+- [21a · Администрирование кластера](modules/21a-cluster-administration/overview.ru.md) — `kubeadm`, обновление версий, сертификаты, копии и восстановление etcd
 
 ## Код-ревью
 

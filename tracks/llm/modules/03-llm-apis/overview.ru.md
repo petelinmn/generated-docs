@@ -87,6 +87,7 @@ same messages count: 1 2
 
 ## Связанные материалы
 
+- [Мультимодальность](../06a-multimodality/overview.ru.md)
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [02 · Промпт-инжиниринг](../02-prompt-engineering/overview.ru.md)
 - В треке Claude: [Messages API](../../../claude/modules/02-messages-api/overview.ru.md)
 - В Python: [Управление потоком и функции](../../../python/modules/03-control-flow-and-functions/overview.ru.md)

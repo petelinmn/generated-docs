@@ -54,6 +54,7 @@ Default detail level for modules: **6** (all levels), see [detail levels](../../
 - [08a · Exceptions and error handling reference for .NET](modules/08a-exceptions-catalog/overview.en.md) — the hierarchy and typical causes, `ThrowIf…` methods, filters and `finally`, rethrowing and `ExceptionDispatchInfo`, `async` and `AggregateException`, `FirstChanceException`, special cases, the cost of a throw
 - [09 · Delegates, events, lambdas](modules/09-delegates-events-lambdas/overview.en.md) — `Func`/`Action`, closures, events
 - [09a · Date and time](modules/09a-date-and-time/overview.en.md) — `DateTimeOffset`, `DateOnly`/`TimeOnly`, time zones, formats, `TimeProvider`
+- [09b · Globalization and localization](modules/09b-globalization-and-localization/overview.en.md) — cultures, formatting and parsing, `.resx`, comparing and sorting strings
 
 ### Part 2. Advanced topics
 
@@ -78,6 +79,7 @@ Default detail level for modules: **6** (all levels), see [detail levels](../../
 - [18b · .NET synchronization catalog](modules/18b-synchronization-catalog/overview.en.md) — every mechanism: locks, atomic operations, semaphores, events, barriers, thread data, `Lazy`, async coordination; internals and cost
 - [19 · Performance](modules/19-performance/overview.en.md) — BenchmarkDotNet, allocations, `ArrayPool<T>`, profiling, Native AOT
 - [20 · Reflection and source generators](modules/20-reflection-and-source-generators/overview.en.md) — Reflection, attributes, expression trees, Roslyn source generators
+- [20a · Interop and unsafe](modules/20a-interop-and-unsafe/overview.en.md) — P/Invoke, `LibraryImport`, pointers, `fixed`, `SafeHandle`, native memory
 - [21 · Application architecture](modules/21-architecture/overview.en.md) — layers, Clean Architecture, vertical slices, CQRS, DDD basics
 - [22 · Observability](modules/22-observability/overview.en.md) — structured logs, metrics, tracing, OpenTelemetry, health checks
 

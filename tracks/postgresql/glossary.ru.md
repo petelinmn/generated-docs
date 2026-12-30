@@ -358,3 +358,21 @@ RPO — сколько данных допустимо потерять, RTO —
 <!-- match: keyset, keyset-пагинация, keyset-пагинации -->
 
 Следующая страница берётся «после последнего ключа», а не пропуском `OFFSET` строк. [Подробнее](recipes/pagination/basics.ru.md)
+
+## HOT-обновление
+
+<!-- match: =HOT -->
+
+Новая версия строки на той же странице без новых записей в индексах. [Подробнее](modules/06a-mvcc-and-vacuum/basics.ru.md)
+
+## tsvector
+
+<!-- match: tsvector, tsquery -->
+
+Документ и запрос полнотекстового поиска PostgreSQL. [Подробнее](modules/08a-full-text-search-and-extensions/basics.ru.md)
+
+## Триграмма
+
+<!-- match: триграмма, триграммы, триграмм, триграммам, pg_trgm -->
+
+Три подряд идущих символа; по общим триграммам измеряют похожесть строк. [Подробнее](modules/08a-full-text-search-and-extensions/basics.ru.md)

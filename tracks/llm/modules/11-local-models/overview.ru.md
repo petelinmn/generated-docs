@@ -76,6 +76,7 @@ for bits in (16, 8, 4):
 
 ## Связанные материалы
 
+- [Инференс и сервинг моделей](../14a-inference-serving/overview.ru.md)
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md), [03 · Работа с API](../03-llm-apis/overview.ru.md), [10 · Evals](../10-evals/overview.ru.md)
 - В треке Claude: [Семейство Claude и выбор модели](../../../claude/modules/01-models/overview.ru.md)
 - [Ollama](../../libraries/ollama/overview.ru.md)
