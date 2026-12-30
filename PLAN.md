@@ -78,7 +78,7 @@ flowchart LR
 
 - [x] [Веб-платформа](tracks/web-platform/overview.ru.md) — 18 модулей
 - [x] [Основы машинного обучения](tracks/machine-learning/overview.ru.md) — 12 модулей (basics 500–900 слов при ориентире 1500–3000: перечитать и дописать)
-- [ ] [Data engineering](tracks/data-engineering/overview.ru.md) — 11 модулей
+- [x] [Data engineering](tracks/data-engineering/overview.ru.md) — 11 модулей (basics 500–900 слов при ориентире 1500–3000: перечитать и дописать)
 - [ ] [Terraform / IaC](tracks/terraform/overview.ru.md) — 11 модулей
 - [ ] [GraphQL](tracks/graphql/overview.ru.md) — 10 модулей
 - [ ] [PowerShell](tracks/powershell/overview.ru.md) — 9 модулей

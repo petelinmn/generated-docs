@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: data-engineering
 tags: [data-engineering, etl, data-warehouse, stream-processing]
-versions: "not fixed yet"
+versions: "Python 3.13; DuckDB 2.0"
 default_level: 4
 status: draft
 updated: 2026-12-30
@@ -20,7 +20,9 @@ updated: 2026-12-30
 
 Data engineering delivers data from sources to where reports and models are built on it: on time, without losses or duplicates. The track connects databases, queues and analytical stores into pipelines and shows how to check and repair them.
 
-> A stub for now: there is only the roadmap, no modules yet. Tool versions are fixed when the first modules are created.
+## How to read the track
+
+Read the modules in order: in each `basics` first, then `advanced`, `expert`, the quiz and exercises as wished. The through example is the data of the Tea Shop online store: orders, payments and advertising costs. The examples run locally in Python with DuckDB, without servers. Unfamiliar terms are explained in the [track glossary](glossary.en.md).
 
 ## Environment
 
