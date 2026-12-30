@@ -71,3 +71,4 @@ print(conn.execute("SELECT name FROM users WHERE name = ?", ("x' OR '1'='1",)).f
 - [Внутреннее устройство баз данных](../../../databases-internals/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
 - [PL/SQL: курсоры](../../../plsql/modules/03-cursors/overview.ru.md)
+- [01 · database/sql (Go databases)](../../../go-databases/modules/01-database-sql/overview.ru.md)

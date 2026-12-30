@@ -1,0 +1,134 @@
+---
+title: "02 · pgx"
+lang: en
+track: go-databases
+kind: module
+doc: overview
+slug: 02-pgx
+part: 1
+levels: [1, 2, 3, 4]
+tags: [golang, pgx, postgresql, jsonb, batch]
+versions: "Go 1.27, pgx 5.14, PostgreSQL 17"
+status: draft
+updated: 2026-12-30
+---
+
+# 02 · pgx
+
+🌐 [Русский](overview.ru.md) · **English**
+
+> pgx is a driver and toolkit for PostgreSQL. Its native interface gives what `database/sql` lacks: collecting rows into structs, PostgreSQL types, batches, `COPY` and notifications.
+
+## In short
+
+The module covers connecting, queries, `CollectRows`, arrays and `jsonb`, named arguments, errors, batching and the statement cache gotcha.
+
+## Key ideas
+
+- `pgx.CollectRows` reads, scans and closes rows in one call.
+- Slices and `map` correspond to arrays and `jsonb`.
+- A `Query` error also shows up when collecting rows.
+- A batch sends several commands in one round trip.
+- pgx caches prepared statements.
+
+## Minimal example
+
+```go
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+)
+
+const dsn = "postgres://postgres:postgres@127.0.0.1:55432/postgres"
+
+type Product struct {
+	ID        int
+	Name      string
+	Tags      []string
+	Attrs     map[string]any
+	CreatedAt time.Time `db:"created_at"`
+}
+
+func main() {
+	ctx := context.Background()
+	conn, err := pgx.Connect(ctx, dsn)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer conn.Close(ctx)
+
+	_, err = conn.Exec(ctx, `DROP TABLE IF EXISTS goods;
+		CREATE TABLE goods (
+			id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+			name text NOT NULL UNIQUE,
+			tags text[] NOT NULL DEFAULT '{}',
+			attrs jsonb NOT NULL DEFAULT '{}',
+			created_at timestamptz NOT NULL DEFAULT '2026-12-30 09:00+00')`)
+	if err != nil {
+		log.Fatal(err)
+	}
+	_, err = conn.Exec(ctx, "INSERT INTO goods (name, tags, attrs) VALUES ($1, $2, $3), ($4, $5, $6)",
+		"Sencha", []string{"green", "japan"}, map[string]any{"grams": 100},
+		"Assam", []string{"black"}, map[string]any{"grams": 250})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	rows, _ := conn.Query(ctx, "SELECT id, name, tags, attrs, created_at FROM goods ORDER BY id")
+	products, err := pgx.CollectRows(rows, pgx.RowToStructByName[Product])
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, p := range products {
+		fmt.Println(p.ID, p.Name, p.Tags, p.Attrs, p.CreatedAt.UTC().Format(time.DateTime))
+	}
+
+	rows, _ = conn.Query(ctx, "SELECT name FROM goods WHERE $1 = ANY(tags)", "black")
+	names, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	fmt.Println(names, err)
+
+	rows, _ = conn.Query(ctx, "SELECT name FROM goods WHERE id = $1", 99)
+	_, err = pgx.CollectExactlyOneRow(rows, pgx.RowTo[string])
+	fmt.Println(errors.Is(err, pgx.ErrNoRows), err)
+}
+```
+
+```text
+1 Sencha [green japan] map[grams:100] 2026-12-30 09:00:00
+2 Assam [black] map[grams:250] 2026-12-30 09:00:00
+[Assam] <nil>
+true no rows in result set
+```
+
+## When to use it and when not
+
+| Task | Tool |
+|---|---|
+| A service on PostgreSQL | pgx |
+| Several DBMSs or a library expecting `*sql.DB` | [database/sql](../01-database-sql/overview.en.md) |
+| Typed code from SQL | sqlc on top of pgx ([module 05](../../overview.en.md)) |
+
+## Material levels
+
+| Level | Contents |
+|---|---|
+| [1. Basics](basics.en.md) | native interface, `CollectRows`, PostgreSQL types |
+| [2. Advanced](advanced.en.md) | named arguments, batch, `COPY`, `LISTEN/NOTIFY`, errors |
+| [3. Expert](expert.en.md) | execution modes, statement cache, gotchas, questions |
+| [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| 5. Runnable examples | not created yet — `/learn go-databases 02-pgx level 5` |
+| 6. Tests | not created yet — `/learn go-databases 02-pgx level 6` |
+
+## Related materials
+
+- [database/sql](../01-database-sql/overview.en.md)
+- [PostgreSQL](../../../postgresql/overview.en.md)
+- [Databases in Go](../../../golang/modules/13-databases/overview.en.md)
+- [Generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)

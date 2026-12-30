@@ -104,3 +104,4 @@ context deadline exceeded true
 - [Go scheduler and memory model](../16-scheduler-and-memory-model/overview.en.md)
 - [Rust async and Tokio](../../../rust/modules/13-async-and-tokio/overview.en.md)
 - [C# synchronization catalog](../../../csharp/modules/18b-synchronization-catalog/overview.en.md)
+- [03 · Pool and context (Go databases)](../../../go-databases/modules/03-pool-and-context/overview.en.md)

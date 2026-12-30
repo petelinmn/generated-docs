@@ -114,3 +114,4 @@ $ go run .
 - [EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - [Базы данных в Python](../../../python/modules/20-databases/overview.ru.md)
 - [Шаблоны доступа к данным](../../../software-design/modules/09-data-access-patterns/overview.ru.md)
+- [01 · database/sql (Go databases)](../../../go-databases/modules/01-database-sql/overview.ru.md)

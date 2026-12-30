@@ -71,3 +71,4 @@ print(conn.execute("SELECT name FROM users WHERE name = ?", ("x' OR '1'='1",)).f
 - [Database internals](../../../databases-internals/overview.en.md)
 - [Track glossary](../../glossary.en.md)
 - [PL/SQL: cursors](../../../plsql/modules/03-cursors/overview.en.md)
+- [01 · database/sql (Go databases)](../../../go-databases/modules/01-database-sql/overview.en.md)
