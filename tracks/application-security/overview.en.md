@@ -9,7 +9,7 @@ tags: [security, application-security, owasp, threat-modeling]
 versions: "OWASP Top 10:2025, ASVS 5.0, .NET 11, Python 3.14"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Application security
@@ -71,6 +71,7 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [LLM](../llm/modules/16-security/overview.en.md) — prompt injection and agents
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
+- [Web platform](../web-platform/overview.en.md) — how a browser parses a page and runs scripts
 
 ## Sources
 

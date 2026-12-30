@@ -9,7 +9,7 @@ tags: [computer-science, networking, tcp, http]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Computer networks
@@ -67,6 +67,7 @@ Default module detail level: **4** (theory and self-check), see [detail levels](
 - [TLS in practice](../cryptography/modules/09-tls/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [Web platform](../web-platform/overview.en.md) — what the browser does with the files received over HTTP
 
 ## Sources
 

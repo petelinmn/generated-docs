@@ -9,7 +9,7 @@ tags: [javascript, ecmascript, nodejs]
 versions: "ECMAScript 2025+, Node.js 24 LTS"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # JavaScript
@@ -98,6 +98,7 @@ Modules are generated at detail level **4** by default (theory and self-check, n
 - [Python](../python/overview.en.md) — another dynamic language: handy for comparing the execution model and asynchrony
 - [C# / .NET](../csharp/overview.en.md) — `async`/`await` came to JavaScript from C#, compare the implementations
 - [Kubernetes](../kubernetes/overview.en.md) — deploying Node.js services
+- [Web platform](../web-platform/overview.en.md) — the language works on top of markup, styles and browser APIs
 
 ## Sources
 

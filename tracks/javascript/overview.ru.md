@@ -9,7 +9,7 @@ tags: [javascript, ecmascript, nodejs]
 versions: "ECMAScript 2025+, Node.js 24 LTS"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # JavaScript
@@ -98,6 +98,7 @@ JavaScript — язык с динамической слабой типизац�
 - [Python](../python/overview.ru.md) — другой динамический язык: удобно сравнивать модель выполнения и асинхронность
 - [C# / .NET](../csharp/overview.ru.md) — `async`/`await` пришёл в JavaScript из C#, сравните реализации
 - [Kubernetes](../kubernetes/overview.ru.md) — деплой Node.js-сервисов
+- [Веб-платформа](../web-platform/overview.ru.md) — язык работает поверх разметки, стилей и API браузера
 
 ## Источники
 

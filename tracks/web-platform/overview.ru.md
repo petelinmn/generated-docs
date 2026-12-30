@@ -9,7 +9,7 @@ tags: [web-platform, html, css, browser, accessibility, web-vitals]
 versions: "HTML Living Standard; Microsoft Edge 159 (Chromium)"
 default_level: 4
 status: draft
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Веб-платформа
@@ -36,6 +36,8 @@ updated: 2026-12-29
 Модули идут по порядку: каждый `basics` опирается на предыдущие. Сквозной пример — **«Лавка чая»**, маленький интернет-магазин: страница товара, каталог, корзина и оформление заказа.
 
 Перед началом программировать уметь не обязательно. Для коротких проверок в консоли DevTools пригодятся основы [JavaScript](../javascript/modules/02-types-and-values/overview.ru.md): переменные, функции, вызов методов. Выводы в модулях получены в Microsoft Edge 159; в других браузерах формат вывода и стили по умолчанию могут немного отличаться.
+
+Понятия трека собраны в [словаре](glossary.ru.md).
 
 ## Дорожная карта
 

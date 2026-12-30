@@ -9,7 +9,7 @@ tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
 status: verified
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # React
@@ -96,6 +96,7 @@ Modules are generated at detail level **4** (theory and self-check) by default.
 - [Blazor](../blazor/overview.en.md) — components in C# instead of TypeScript
 - [Testing](../testing/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [Web platform](../web-platform/overview.en.md) — the HTML, CSS and browser that React runs on
 
 ## Sources
 

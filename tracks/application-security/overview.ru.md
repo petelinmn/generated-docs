@@ -9,7 +9,7 @@ tags: [security, application-security, owasp, threat-modeling]
 versions: "OWASP Top 10:2025, ASVS 5.0, .NET 11, Python 3.14"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Безопасность приложений
@@ -71,6 +71,7 @@ updated: 2026-12-28
 - [LLM](../llm/modules/16-security/overview.ru.md) — prompt injection и агенты
 - [MongoDB](../mongodb/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
+- [Веб-платформа](../web-platform/overview.ru.md) — как браузер разбирает страницу и выполняет скрипты
 
 ## Источники
 

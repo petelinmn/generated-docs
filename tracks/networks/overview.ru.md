@@ -9,7 +9,7 @@ tags: [computer-science, networking, tcp, http]
 versions: "Python 3.12+"
 default_level: 4
 status: draft
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Компьютерные сети
@@ -67,6 +67,7 @@ updated: 2026-12-28
 - [TLS на практике](../cryptography/modules/09-tls/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [Веб-платформа](../web-platform/overview.ru.md) — что браузер делает с полученными по HTTP файлами
 
 ## Источники
 

@@ -9,7 +9,7 @@ tags: [web-platform, html, css, browser, accessibility, web-vitals]
 versions: "HTML Living Standard; Microsoft Edge 159 (Chromium)"
 default_level: 4
 status: draft
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Web Platform
@@ -36,6 +36,8 @@ The web platform is what a browser can do on its own, without frameworks: HTML m
 The modules go in order: each `basics` builds on the previous ones. The running example is **Tea Shop**, a small online store: a product page, a catalog, a cart and checkout.
 
 Programming experience is not required to start. Basic [JavaScript](../javascript/modules/02-types-and-values/overview.en.md) helps with the short checks in the DevTools console: variables, functions, method calls. The outputs in the modules come from Microsoft Edge 159; other browsers may differ slightly in output format and default styles.
+
+The track concepts are collected in the [glossary](glossary.en.md).
 
 ## Roadmap
 

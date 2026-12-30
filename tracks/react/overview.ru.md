@@ -9,7 +9,7 @@ tags: [react, jsx, components, hooks, frontend]
 versions: "React 19.3"
 default_level: 4
 status: verified
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # React
@@ -96,6 +96,7 @@ React — библиотека JavaScript для построения польз
 - [Blazor](../blazor/overview.ru.md) — компоненты на C# вместо TypeScript
 - [Тестирование](../testing/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [Веб-платформа](../web-platform/overview.ru.md) — HTML, CSS и браузер, поверх которых работает React
 
 ## Источники
 
