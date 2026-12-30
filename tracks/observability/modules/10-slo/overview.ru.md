@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, sli, slo, error-budget, burn-rate]
 versions: "Prometheus 3.17, Alertmanager 0.35, OpenTelemetry Python 1.46, Collector 0.167"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # SLI, SLO и бюджет ошибок
@@ -71,6 +71,7 @@ error ratio 1.44%: burn rate 14.4, budget gone in   2.1 days
 | [2. Продвинутая](advanced.ru.md) | два окна и тест правил |
 | [3. Экспертная](expert.ru.md) | несколько порогов, политика, задержка |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

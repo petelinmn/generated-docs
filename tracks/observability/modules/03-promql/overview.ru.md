@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, promql, prometheus, rate, aggregation, histogram-quantile, vector-matching, query]
 versions: "Prometheus 3.17"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-30
 ---
 
 # PromQL
@@ -64,6 +64,7 @@ topk(1, sum by (service) (rate(http_requests_total[10s])))
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не созданы — `/learn observability 03-promql level 5` |
 | 6. Тесты | пока не созданы — `/learn observability 03-promql level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

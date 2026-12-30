@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, grafana, dashboard, data-source, provisioning, variables, panels]
 versions: "Grafana 13.4"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-30
 ---
 
 # Grafana
@@ -66,6 +66,7 @@ datasources:
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не созданы — `/learn observability 04-grafana level 5` |
 | 6. Тесты | пока не созданы — `/learn observability 04-grafana level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

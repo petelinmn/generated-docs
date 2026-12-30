@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, instrumentation, dotnet, python, metrics, activity]
 versions: "Prometheus 3.17, Alertmanager 0.35, OpenTelemetry Python 1.46, Collector 0.167, prometheus_client 0.27, .NET 11"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Инструментирование приложений
@@ -97,6 +97,7 @@ span checkout status=Ok tags=order.items=3
 | [2. Продвинутая](advanced.ru.md) | что измерять, имена |
 | [3. Экспертная](expert.ru.md) | стоимость, экспорт, тесты |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, logging, loki, logql, structured-logs, labels, log-aggregation]
 versions: "Loki 3.7"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-30
 ---
 
 # Logging
@@ -63,6 +63,7 @@ A log is a record of an event. In a distributed system logs must be **gathered i
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn observability 05-logging level 5` |
 | 6. Tests | not generated yet — `/learn observability 05-logging level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

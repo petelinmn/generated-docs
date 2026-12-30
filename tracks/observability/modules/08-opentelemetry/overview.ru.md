@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [opentelemetry, otlp, metrics, resource, semantic-conventions]
 versions: "Prometheus 3.17, Alertmanager 0.35, OpenTelemetry Python 1.46, Collector 0.167"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # OpenTelemetry
@@ -85,6 +85,7 @@ http.server.request.duration count 4 bounds [0.1, 0.5, 1.0] buckets [1, 2, 0, 1]
 | [2. Продвинутая](advanced.ru.md) | корреляция, настройка |
 | [3. Экспертная](expert.ru.md) | OTLP, темпоральность, соглашения |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

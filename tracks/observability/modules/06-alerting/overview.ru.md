@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, alerting, alertmanager, prometheus, promtool]
 versions: "Prometheus 3.17, Alertmanager 0.35, OpenTelemetry Python 1.46, Collector 0.167"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Алертинг
@@ -57,6 +57,7 @@ Processing test file: tests.yml
 | [2. Продвинутая](advanced.ru.md) | провал теста, маршруты |
 | [3. Экспертная](expert.ru.md) | путь алерта, отсутствие данных, HA |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

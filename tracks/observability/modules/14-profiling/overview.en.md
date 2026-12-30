@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, profiling, cpu, memory, flame-graph]
 versions: "Python 3.15, .NET 11"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Continuous profiling
@@ -84,6 +84,7 @@ find_duplicates_fast: 100 duplicates, normalize called 1,000 times
 | [2. Advanced](advanced.en.md) | memory and tools |
 | [3. Expert](expert.en.md) | sampling, flame graphs, off-CPU |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, tracing, spans, context-propagation, sampling]
 versions: "Prometheus 3.17, Alertmanager 0.35, OpenTelemetry Python 1.46, Collector 0.167"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Распределённая трассировка
@@ -102,6 +102,7 @@ POST /orders [SERVER] UNSET trace=cd613e30d8f16adf91b7584a2265b1f5
 | [2. Продвинутая](advanced.ru.md) | сэмплирование, атрибуты |
 | [3. Экспертная](expert.ru.md) | границы контекста, хранилища, связь сигналов |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

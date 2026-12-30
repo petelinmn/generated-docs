@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, kubernetes, service-discovery, relabeling, prometheus-operator]
 versions: "Prometheus 3.17, Alertmanager 0.35, OpenTelemetry Python 1.46, Collector 0.167"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Мониторинг Kubernetes
@@ -56,6 +56,7 @@ dropped: web-5c4b-p9
 | [2. Продвинутая](advanced.ru.md) | источники, Operator, алерты |
 | [3. Экспертная](expert.ru.md) | роли discovery, действия, лимиты |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

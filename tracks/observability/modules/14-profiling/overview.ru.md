@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, profiling, cpu, memory, flame-graph]
 versions: "Python 3.15, .NET 11"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Непрерывное профилирование
@@ -84,6 +84,7 @@ find_duplicates_fast: 100 duplicates, normalize called 1,000 times
 | [2. Продвинутая](advanced.ru.md) | память и инструменты |
 | [3. Экспертная](expert.ru.md) | сэмплирование, flame graph, off-CPU |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

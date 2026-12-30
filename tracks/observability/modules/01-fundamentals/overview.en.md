@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, monitoring, metrics, logs, traces, red-method, use-method, golden-signals, cardinality]
 versions: "Prometheus 3.17"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-30
 ---
 
 # Observability fundamentals
@@ -66,6 +66,7 @@ This is the Prometheus text format: a metric name, labels in braces and a value.
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn observability 01-fundamentals level 5` |
 | 6. Tests | not generated yet — `/learn observability 01-fundamentals level 6` |
+| [Practicum](practice.en.md) | all commands of the module in order: from an empty terminal to cleanup |
 
 ## Related materials
 

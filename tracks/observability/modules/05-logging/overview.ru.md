@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, logging, loki, logql, structured-logs, labels, log-aggregation]
 versions: "Loki 3.7"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-30
 ---
 
 # Логи
@@ -63,6 +63,7 @@ updated: 2026-12-15
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не созданы — `/learn observability 05-logging level 5` |
 | 6. Тесты | пока не созданы — `/learn observability 05-logging level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

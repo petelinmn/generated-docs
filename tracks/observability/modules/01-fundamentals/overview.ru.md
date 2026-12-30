@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, monitoring, metrics, logs, traces, red-method, use-method, golden-signals, cardinality]
 versions: "Prometheus 3.17"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-30
 ---
 
 # Основы наблюдаемости
@@ -66,6 +66,7 @@ app_queue_length 4
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не созданы — `/learn observability 01-fundamentals level 5` |
 | 6. Тесты | пока не созданы — `/learn observability 01-fundamentals level 6` |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [observability, incidents, postmortem, on-call, runbook]
 versions: "Python 3.15"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Расследование инцидентов
@@ -69,6 +69,7 @@ first minute with 3+ errors: 14:17
 | [2. Продвинутая](advanced.ru.md) | порядок, роли, что изменилось |
 | [3. Экспертная](expert.ru.md) | метод, ловушки, постмортем |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды модуля подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 
