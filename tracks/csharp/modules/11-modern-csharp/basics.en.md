@@ -9,14 +9,14 @@ part: 2
 tags: [pattern-matching, switch-expression, primary-constructor, collection-expressions, required-members, init-only, raw-string-literals]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Modern C#: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md), [04 · OOP: classes and objects](../04-oop-basics/overview.en.md), [05 · Interfaces, structs, records](../05-interfaces-structs-records/overview.en.md). **Time:** ~1 h.
 
@@ -47,6 +47,8 @@ The main kinds of patterns:
 | property | `p is { X: 0, Y: 0 }` | property values |
 | positional | `p is (0, 0)` | deconstruction (for `record`s and tuples) |
 | `var`, `_` | `p is (var x, _)` | capture a value / ignore it |
+
+Code: [Ex01_Patterns.cs](code/Examples/Ex01_Patterns.cs).
 
 ## The switch expression
 
@@ -81,6 +83,8 @@ Console.WriteLine(string.Join(" ", Enumerable.Range(1, 15).Select(Fizz)));
 
 If no arm matches, a `SwitchExpressionException` is thrown (the compiler warns with `CS8509` if the arms do not cover all values). Verified: `x switch { 0 => 0, 2 => 1 }` throws `SwitchExpressionException` for `5`.
 
+Code: [Ex01_Patterns.cs](code/Examples/Ex01_Patterns.cs).
+
 ## Primary constructors
 
 The parameters of a class or struct can be declared right in the type declaration (C# 12). They are available throughout the type body:
@@ -100,6 +104,8 @@ Console.WriteLine(acc);   // Ann: 150
 
 A primary-constructor parameter is **neither a field nor a property**: if a method uses it, the compiler creates a hidden field. For a `record`, the parameters become properties immediately ([05 · Interfaces, structs, records](../05-interfaces-structs-records/overview.en.md)).
 
+Code: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
+
 ## Collection expressions
 
 Square brackets create a collection of the needed type; `..` (a "spread") inserts the elements of another collection (C# 12):
@@ -113,6 +119,8 @@ int[] empty = [];
 ```
 
 The type of the created collection is determined by the context (what the expression is assigned to). An empty `[]` for an array is `Array.Empty<int>()` (verified: the references are equal).
+
+Code: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
 
 ## required and init
 
@@ -130,6 +138,8 @@ class Person
 ```
 
 Verified: `p.Name = "x"` after creation is error `CS8852`, and `new Person()` without `Name` is error `CS9035`. This gives immutable objects without bulky constructors.
+
+Code: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
 
 ## Raw strings and lambda parameters
 
@@ -149,6 +159,8 @@ Lambda parameters can have default values (C# 12):
 var greet = (string s = "dflt") => s;
 Console.WriteLine(greet() + " " + greet("x"));   // dflt x
 ```
+
+Code: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
 
 ## Beginner mistakes
 

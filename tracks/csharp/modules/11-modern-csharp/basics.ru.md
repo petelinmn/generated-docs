@@ -9,14 +9,14 @@ part: 2
 tags: [pattern-matching, switch-expression, primary-constructor, collection-expressions, required-members, init-only, raw-string-literals]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Современный C#: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/overview.ru.md), [04 · ООП: классы и объекты](../04-oop-basics/overview.ru.md), [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/overview.ru.md). **Время:** ~1 ч.
 
@@ -47,6 +47,8 @@ if (s is null) Console.WriteLine("null");                          // constant p
 | свойств | `p is { X: 0, Y: 0 }` | значения свойств |
 | позиционный | `p is (0, 0)` | деконструкцию (для `record` и кортежей) |
 | `var`, `_` | `p is (var x, _)` | захватить значение / игнорировать |
+
+Код: [Ex01_Patterns.cs](code/Examples/Ex01_Patterns.cs).
 
 ## Выражение switch
 
@@ -81,6 +83,8 @@ Console.WriteLine(string.Join(" ", Enumerable.Range(1, 15).Select(Fizz)));
 
 Если ни одна ветвь не подошла, бросается `SwitchExpressionException` (компилятор предупреждает `CS8509`, если ветви не покрывают все значения). Проверено: `x switch { 0 => 0, 2 => 1 }` для `5` бросает `SwitchExpressionException`.
 
+Код: [Ex01_Patterns.cs](code/Examples/Ex01_Patterns.cs).
+
 ## Первичные конструкторы
 
 Параметры класса или структуры можно указать прямо в объявлении типа (C# 12). Они доступны во всём теле типа:
@@ -100,6 +104,8 @@ Console.WriteLine(acc);   // Ann: 150
 
 Параметр первичного конструктора — **не поле и не свойство**: если его использует метод, компилятор создаёт скрытое поле. Для `record` параметры сразу становятся свойствами ([05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/overview.ru.md)).
 
+Код: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
+
 ## Выражения коллекций
 
 Квадратные скобки создают коллекцию нужного типа; `..` («spread») вставляет элементы другой коллекции (C# 12):
@@ -113,6 +119,8 @@ int[] empty = [];
 ```
 
 Тип создаваемой коллекции определяется контекстом (тем, чему присваивается выражение). Пустая `[]` для массива — это `Array.Empty<int>()` (проверено: ссылки равны).
+
+Код: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
 
 ## required и init
 
@@ -130,6 +138,8 @@ class Person
 ```
 
 Проверено: `p.Name = "x"` после создания — ошибка `CS8852`, а `new Person()` без `Name` — ошибка `CS9035`. Это даёт неизменяемые объекты без громоздких конструкторов.
+
+Код: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
 
 ## Сырые строки и параметры лямбд
 
@@ -149,6 +159,8 @@ Console.WriteLine(json);   // {"name": "Bob", "ok": true}
 var greet = (string s = "dflt") => s;
 Console.WriteLine(greet() + " " + greet("x"));   // dflt x
 ```
+
+Код: [Ex02_Types.cs](code/Examples/Ex02_Types.cs).
 
 ## Ошибки новичка
 

@@ -9,14 +9,14 @@ part: 2
 tags: [span, memory, readonly-span, stackalloc, ref-struct, slicing, zero-allocation]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Span and Memory: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [02 · Types and variables](../02-types-and-variables/overview.en.md), [06 · Collections and generics](../06-collections-and-generics/overview.en.md), [12 · Memory and GC](../12-memory-and-gc/overview.en.md). **Time:** ~1 h.
 
@@ -60,6 +60,8 @@ Console.WriteLine(sum);   // 67
 
 Verified: `Substring` on a 10,000-character string allocates ≥ 10,000 bytes, while `AsSpan` allocates 0 bytes (`GC.GetAllocatedBytesForCurrentThread` before and after).
 
+Code: [Ex01_Span.cs](code/Examples/Ex01_Span.cs).
+
 ## Useful methods
 
 The methods work the same for arrays, lists (via `CollectionsMarshal`) and stack memory:
@@ -89,6 +91,8 @@ Span<int> sp = stackalloc int[] { 1, 2, 3 };
 ```
 
 The stack is limited (on the order of a megabyte per thread, depending on the OS and settings), so `stackalloc` is suitable only for small buffers (hundreds of bytes), and the size must be bounded, for example: `Span<char> buf = n <= 256 ? stackalloc char[n] : new char[n];`.
+
+Code: [Ex01_Span.cs](code/Examples/Ex01_Span.cs).
 
 ## Span restrictions
 
@@ -123,6 +127,8 @@ Console.WriteLine(string.Join("", arr));                  // 00111100
 ```
 
 Rule: in parameters of synchronous methods use `Span<T>`/`ReadOnlySpan<T>`, in `async` methods and fields use `Memory<T>`/`ReadOnlyMemory<T>`.
+
+Code: [Ex02_Memory.cs](code/Examples/Ex02_Memory.cs).
 
 ## Beginner mistakes
 

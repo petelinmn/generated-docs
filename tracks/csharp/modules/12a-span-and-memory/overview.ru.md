@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 12a-span-and-memory
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [span, memory, stackalloc, ref-struct, array-pool, pipelines, zero-allocation]
 versions: ".NET 11, C# 15; System.IO.Pipelines 11.0.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Span и Memory
@@ -66,8 +66,8 @@ Console.WriteLine(sum);   // 67
 | [2. Продвинутая теория](advanced.ru.md) | выбор типа, `Split`/`EnumerateLines`/`SearchValues`/UTF-8, `ArrayPool`, `CollectionsMarshal`, `MemoryMarshal`, `System.IO.Pipelines` |
 | [3. Экспертная теория](expert.ru.md) | устройство и внутренние указатели, правила `ref struct`, `scoped` и `allows ref struct`, равенство, подвохи, 14 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 12 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 12a-span-and-memory level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 12a-span-and-memory level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 

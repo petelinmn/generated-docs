@@ -9,14 +9,14 @@ part: 2
 tags: [span, memory, readonly-span, stackalloc, ref-struct, slicing, zero-allocation]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Span и Memory: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [02 · Типы и переменные](../02-types-and-variables/overview.ru.md), [06 · Коллекции и обобщения](../06-collections-and-generics/overview.ru.md), [12 · Память и GC](../12-memory-and-gc/overview.ru.md). **Время:** ~1 ч.
 
@@ -60,6 +60,8 @@ Console.WriteLine(sum);   // 67
 
 Проверено: `Substring` на строке в 10 000 символов выделяет ≥ 10 000 байт, а `AsSpan` — 0 байт (`GC.GetAllocatedBytesForCurrentThread` до и после).
 
+Код: [Ex01_Span.cs](code/Examples/Ex01_Span.cs).
+
 ## Полезные методы
 
 Методы работают одинаково для массивов, списков (через `CollectionsMarshal`) и стековой памяти:
@@ -89,6 +91,8 @@ Span<int> sp = stackalloc int[] { 1, 2, 3 };
 ```
 
 Размер стека ограничен (порядка мегабайта на поток, зависит от ОС и настроек), поэтому `stackalloc` подходит только для небольших буферов (сотни байт), а размер нужно ограничивать, например: `Span<char> buf = n <= 256 ? stackalloc char[n] : new char[n];`.
+
+Код: [Ex01_Span.cs](code/Examples/Ex01_Span.cs).
 
 ## Ограничения Span
 
@@ -123,6 +127,8 @@ Console.WriteLine(string.Join("", arr));                  // 00111100
 ```
 
 Правило: в параметрах синхронных методов — `Span<T>`/`ReadOnlySpan<T>`, в `async` и полях — `Memory<T>`/`ReadOnlyMemory<T>`.
+
+Код: [Ex02_Memory.cs](code/Examples/Ex02_Memory.cs).
 
 ## Ошибки новичка
 

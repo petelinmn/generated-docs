@@ -85,7 +85,7 @@ flowchart LR
 
 Доделки в существующих треках:
 
-- [ ] Практикумы (модулей без практикума): RabbitMQ — только 14-kubernetes (нужен кластер), Observability (15), Cloud (17)
+- [ ] Практикумы (модулей без практикума): RabbitMQ — только 14-kubernetes (нужен кластер), Observability (15). Cloud — практикумы не нужны
 - [ ] `code/` в модулях C#: не хватает в 11 из 37 (10, 11, 12a, 13, 14, 16, 17, 19, 20, 21, 22)
 - [ ] `/verify`: проверено 132 overview материалов из 1055
 - [ ] Модули от 2026-12-29 (react, llm, python, algorithms, postgresql, csharp, kubernetes): `basics` краткие — при необходимости `rewrite basics`

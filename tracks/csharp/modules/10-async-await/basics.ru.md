@@ -9,14 +9,14 @@ part: 2
 tags: [async-await, task, cancellation-token, task-whenall, asynchronous-programming]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Async/await: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [08 · Исключения](../08-exceptions/overview.ru.md), [09 · Делегаты, события, лямбды](../09-delegates-events-lambdas/overview.ru.md). **Время:** ~1 ч.
 
@@ -46,6 +46,8 @@ Console.WriteLine(await GetNumberAsync());   // 42
 - `await` можно использовать только внутри `async`-метода; точка входа тоже может быть `async Task Main`;
 - по соглашению имена асинхронных методов заканчиваются на `Async`;
 - `return 42` в `async Task<int>` становится результатом задачи — оборачивать вручную не надо.
+
+Код: [Ex01_AwaitFlow.cs](code/Examples/Ex01_AwaitFlow.cs).
 
 ## Что происходит на await
 
@@ -91,6 +93,8 @@ created A, not awaited yet
 A finished
 ```
 
+Код: [Ex01_AwaitFlow.cs](code/Examples/Ex01_AwaitFlow.cs).
+
 ## Последовательно и параллельно
 
 Два `await` подряд выполняются друг за другом. Чтобы операции шли одновременно, сначала запустите обе, затем дождитесь вместе через `Task.WhenAll`:
@@ -114,6 +118,8 @@ var winner = await Task.WhenAny(slow, fast);
 Console.WriteLine(winner == fast);   // True
 ```
 
+Код: [Ex02_Composition.cs](code/Examples/Ex02_Composition.cs).
+
 ## Исключения
 
 Исключение внутри `async`-метода сохраняется в задаче и **пробрасывается при `await`**, как обычное:
@@ -127,6 +133,8 @@ catch (Exception e) { Console.WriteLine($"caught {e.GetType().Name}: {e.Message}
 ```
 
 Если не сделать `await`, исключение останется внутри задачи и никто его не заметит — не вызывайте асинхронный метод «в пустоту». Подробнее о `Wait()`/`Result` и `AggregateException` — в [продвинутой теории](advanced.ru.md#исключения-и-aggregateexception).
+
+Код: [Ex03_ErrorsAndCancellation.cs](code/Examples/Ex03_ErrorsAndCancellation.cs).
 
 ## Отмена: CancellationToken
 
@@ -152,6 +160,8 @@ catch (OperationCanceledException e)
 
 Проверено: брошено `TaskCanceledException` — наследник `OperationCanceledException`, поэтому ловите базовый тип. Задача, прерванная отменой, получает статус `Canceled`, а не `Faulted`. Правило: любой метод, который может работать долго, принимает `CancellationToken ct` последним параметром и передаёт его дальше.
 
+Код: [Ex03_ErrorsAndCancellation.cs](code/Examples/Ex03_ErrorsAndCancellation.cs).
+
 ## Task.Run: вычисления в фоне
 
 `Task.Run` запускает делегат на потоке пула — так тяжёлые вычисления выносят из потока, который нельзя занимать (например, UI):
@@ -162,6 +172,8 @@ Console.WriteLine(await Task.Run(() => Thread.CurrentThread.IsThreadPoolThread))
 ```
 
 `Task.Run` не делает ввод-вывод асинхронным и нужен только для CPU-работы. Для I/O используйте настоящие асинхронные API (`HttpClient.GetStringAsync`, `File.ReadAllTextAsync`).
+
+Код: [Ex03_ErrorsAndCancellation.cs](code/Examples/Ex03_ErrorsAndCancellation.cs).
 
 ## Ошибки новичка
 

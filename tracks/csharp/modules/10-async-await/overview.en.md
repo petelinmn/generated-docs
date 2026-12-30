@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 10-async-await
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [async-await, task, valuetask, cancellation-token, configureawait, deadlock, async-streams]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Async/await
@@ -59,8 +59,8 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 | [2. Advanced](advanced.en.md) | `ConfigureAwait` and the synchronization context, deadlock, exceptions and `AggregateException`, timeouts, `WhenEach`, `ValueTask`, async streams, `TaskCompletionSource`, `PeriodicTimer` |
 | [3. Expert](expert.en.md) | the state machine and the awaitable pattern, task states, `Run` vs `StartNew`, `ExecutionContext`/`AsyncLocal`, synchronous continuations, pool starvation, reference, gotchas, 17 interview questions |
 | [4. Self-check](quiz.en.md) | 12 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 10-async-await level 5` |
-| 6. Tests | not generated yet — `/learn csharp 10-async-await level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

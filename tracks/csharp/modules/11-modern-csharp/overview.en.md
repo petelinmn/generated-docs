@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 11-modern-csharp
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [pattern-matching, switch-expression, primary-constructor, collection-expressions, required-members, extension-members, union-types]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Modern C#
@@ -62,8 +62,8 @@ Console.WriteLine(Describe(data));   // 1..3
 | [2. Advanced](advanced.en.md) | nested and list patterns, primary-constructor subtleties, collection expression types, `field`, `?.=`, extension members, loop labels, `with(...)` |
 | [3. Expert](expert.en.md) | union types, how patterns compile, a C# 8–15 version reference, gotchas, 16 interview questions |
 | [4. Self-check](quiz.en.md) | 12 questions and [6 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 11-modern-csharp level 5` |
-| 6. Tests | not generated yet — `/learn csharp 11-modern-csharp level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

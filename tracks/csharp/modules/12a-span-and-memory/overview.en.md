@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 12a-span-and-memory
 part: 2
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [span, memory, stackalloc, ref-struct, array-pool, pipelines, zero-allocation]
 versions: ".NET 11, C# 15; System.IO.Pipelines 11.0.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Span and Memory
@@ -66,8 +66,8 @@ Console.WriteLine(sum);   // 67
 | [2. Advanced](advanced.en.md) | choosing a type, `Split`/`EnumerateLines`/`SearchValues`/UTF-8, `ArrayPool`, `CollectionsMarshal`, `MemoryMarshal`, `System.IO.Pipelines` |
 | [3. Expert](expert.en.md) | internals and interior pointers, `ref struct` rules, `scoped` and `allows ref struct`, equality, gotchas, 14 interview questions |
 | [4. Self-check](quiz.en.md) | 12 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 12a-span-and-memory level 5` |
-| 6. Tests | not generated yet — `/learn csharp 12a-span-and-memory level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

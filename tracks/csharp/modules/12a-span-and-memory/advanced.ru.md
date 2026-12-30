@@ -9,14 +9,14 @@ part: 2
 tags: [span, memory, array-pool, collections-marshal, memory-marshal, pipelines, search-values, utf8]
 versions: ".NET 11, C# 15; System.IO.Pipelines 11.0.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Span и Memory: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [базовая теория](basics.ru.md). **Время:** ~1,5 ч.
 

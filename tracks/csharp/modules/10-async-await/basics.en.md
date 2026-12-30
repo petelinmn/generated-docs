@@ -9,14 +9,14 @@ part: 2
 tags: [async-await, task, cancellation-token, task-whenall, asynchronous-programming]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Async/await: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [08 · Exceptions](../08-exceptions/overview.en.md), [09 · Delegates, events, lambdas](../09-delegates-events-lambdas/overview.en.md). **Time:** ~1 h.
 
@@ -46,6 +46,8 @@ Rules:
 - `await` is allowed only inside an `async` method; the entry point can also be `async Task Main`;
 - by convention, names of asynchronous methods end with `Async`;
 - `return 42` in an `async Task<int>` becomes the task result — no manual wrapping needed.
+
+Code: [Ex01_AwaitFlow.cs](code/Examples/Ex01_AwaitFlow.cs).
 
 ## What happens at await
 
@@ -91,6 +93,8 @@ created A, not awaited yet
 A finished
 ```
 
+Code: [Ex01_AwaitFlow.cs](code/Examples/Ex01_AwaitFlow.cs).
+
 ## Sequential and parallel
 
 Two `await`s in a row run one after another. To run operations at the same time, start both first and then wait for them together with `Task.WhenAll`:
@@ -114,6 +118,8 @@ var winner = await Task.WhenAny(slow, fast);
 Console.WriteLine(winner == fast);   // True
 ```
 
+Code: [Ex02_Composition.cs](code/Examples/Ex02_Composition.cs).
+
 ## Exceptions
 
 An exception inside an `async` method is stored in the task and **rethrown at `await`**, like a regular one:
@@ -127,6 +133,8 @@ catch (Exception e) { Console.WriteLine($"caught {e.GetType().Name}: {e.Message}
 ```
 
 Without `await`, the exception stays inside the task and nobody notices it — do not call an async method "into the void". More about `Wait()`/`Result` and `AggregateException` in the [advanced theory](advanced.en.md#exceptions-and-aggregateexception).
+
+Code: [Ex03_ErrorsAndCancellation.cs](code/Examples/Ex03_ErrorsAndCancellation.cs).
 
 ## Cancellation: CancellationToken
 
@@ -152,6 +160,8 @@ catch (OperationCanceledException e)
 
 Verified: a `TaskCanceledException` was thrown — it derives from `OperationCanceledException`, so catch the base type. A task interrupted by cancellation gets the status `Canceled`, not `Faulted`. Rule: every method that may run for a long time takes a `CancellationToken ct` as its last parameter and passes it on.
 
+Code: [Ex03_ErrorsAndCancellation.cs](code/Examples/Ex03_ErrorsAndCancellation.cs).
+
 ## Task.Run: computation in the background
 
 `Task.Run` runs a delegate on a thread-pool thread — this moves heavy computation off a thread that must not be occupied (for example, the UI thread):
@@ -162,6 +172,8 @@ Console.WriteLine(await Task.Run(() => Thread.CurrentThread.IsThreadPoolThread))
 ```
 
 `Task.Run` does not make I/O asynchronous and is meant only for CPU work. For I/O use truly asynchronous APIs (`HttpClient.GetStringAsync`, `File.ReadAllTextAsync`).
+
+Code: [Ex03_ErrorsAndCancellation.cs](code/Examples/Ex03_ErrorsAndCancellation.cs).
 
 ## Beginner mistakes
 
