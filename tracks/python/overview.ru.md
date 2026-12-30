@@ -101,6 +101,10 @@ Python — интерпретируемый язык общего назначе
 
 ## Связанные треки
 
+- [Django](../django/overview.ru.md) — дочерний трек
+- [FastAPI](../fastapi/overview.ru.md) — дочерний трек
+- [SQLAlchemy](../sqlalchemy/overview.ru.md) — дочерний трек
+- [pandas и анализ данных](../pandas/overview.ru.md) — дочерний трек
 - [C# / .NET](../csharp/overview.ru.md) — второй язык: удобно сравнивать подходы
 - [LLM](../llm/overview.ru.md) — основной язык LLM-трека, нужны модули 01–08
 - [Kubernetes](../kubernetes/overview.ru.md) — деплой Python-приложений

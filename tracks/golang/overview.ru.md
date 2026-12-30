@@ -75,6 +75,9 @@ Go (golang) — статически типизированный компили
 
 ## Связанные треки
 
+- [Go: веб-сервисы](../go-web/overview.ru.md) — дочерний трек
+- [Go: базы данных](../go-databases/overview.ru.md) — дочерний трек
+- [Операторы Kubernetes на Go](../kubernetes-operators/overview.ru.md) — дочерний трек
 - [C#](../csharp/overview.ru.md) и [Python](../python/overview.ru.md) — другой подход к ошибкам, типам и конкурентности
 - [Docker](../docker/overview.ru.md) и [Kubernetes](../kubernetes/overview.ru.md) — оба написаны на Go; контейнеризация Go-сервисов
 - [System Design](../system-design/overview.ru.md) — сервисы, которые на Go часто пишут

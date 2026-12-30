@@ -71,6 +71,7 @@ Modules are generated at detail level **6** by default (theory, self-check, runn
 
 ## Related tracks
 
+- [SQLAlchemy](../sqlalchemy/overview.en.md) — the same in Python
 - [C#](../csharp/overview.en.md) — the language and LINQ
 - [ASP.NET Core](../aspnet-core/overview.en.md) — the web layer, injecting `DbContext`
 - [PostgreSQL](../postgresql/overview.en.md) — the server, indexes, query plans

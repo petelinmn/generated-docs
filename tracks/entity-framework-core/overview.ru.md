@@ -71,6 +71,7 @@ Entity Framework Core (EF Core) — ORM для .NET: он отображает �
 
 ## Связанные треки
 
+- [SQLAlchemy](../sqlalchemy/overview.ru.md) — то же в Python
 - [C#](../csharp/overview.ru.md) — язык и LINQ
 - [ASP.NET Core](../aspnet-core/overview.ru.md) — веб-слой, внедрение `DbContext`
 - [PostgreSQL](../postgresql/overview.ru.md) — сервер, индексы, планы запросов

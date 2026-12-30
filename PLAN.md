@@ -83,6 +83,16 @@ flowchart LR
 - [x] [GraphQL](tracks/graphql/overview.ru.md) — 10 модулей (basics 400–720 слов при ориентире 1500–3000: перечитать и дописать)
 - [x] [PowerShell](tracks/powershell/overview.ru.md) — 9 модулей; basics короче 1200 слов — при желании дописать
 
+Дочерние треки-заготовки (2026-12-30): только overview с дорожной картой.
+
+- [ ] [Django](tracks/django/overview.ru.md) — 13 модулей
+- [ ] [FastAPI](tracks/fastapi/overview.ru.md) — 13 модулей
+- [ ] [SQLAlchemy](tracks/sqlalchemy/overview.ru.md) — 13 модулей
+- [ ] [pandas и анализ данных](tracks/pandas/overview.ru.md) — 12 модулей
+- [ ] [Go: веб-сервисы](tracks/go-web/overview.ru.md) — 12 модулей
+- [ ] [Go: базы данных](tracks/go-databases/overview.ru.md) — 11 модулей
+- [ ] [Операторы Kubernetes на Go](tracks/kubernetes-operators/overview.ru.md) — 12 модулей
+
 Доделки в существующих треках:
 
 - [ ] Практикумы: не хватает только RabbitMQ 14-kubernetes (нужен кластер). Cloud — практикумы не нужны

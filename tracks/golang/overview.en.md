@@ -75,6 +75,9 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 
 ## Related tracks
 
+- [Go: web services](../go-web/overview.en.md) — child track
+- [Go: databases](../go-databases/overview.en.md) — child track
+- [Kubernetes operators in Go](../kubernetes-operators/overview.en.md) — child track
 - [C#](../csharp/overview.en.md) and [Python](../python/overview.en.md) — a different approach to errors, types and concurrency
 - [Docker](../docker/overview.en.md) and [Kubernetes](../kubernetes/overview.en.md) — both written in Go; containerizing Go services
 - [System Design](../system-design/overview.en.md) — the services Go is often used to write

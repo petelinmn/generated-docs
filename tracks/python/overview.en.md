@@ -101,6 +101,10 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 
 ## Related tracks
 
+- [Django](../django/overview.en.md) — child track
+- [FastAPI](../fastapi/overview.en.md) — child track
+- [SQLAlchemy](../sqlalchemy/overview.en.md) — child track
+- [pandas and data analysis](../pandas/overview.en.md) — child track
 - [C# / .NET](../csharp/overview.en.md) — a second language: handy for comparing approaches
 - [LLM](../llm/overview.en.md) — the main language of the LLM track, modules 01–08 are required
 - [Kubernetes](../kubernetes/overview.en.md) — deploying Python applications
