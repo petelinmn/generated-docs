@@ -8,7 +8,7 @@ slug: 04-oop-basics
 part: 1
 tags: [class, constructor, property, inheritance, polymorphism, virtual-override, access-modifiers]
 status: verified
-updated: 2026-11-27
+updated: 2026-12-30
 ---
 
 # Quiz: OOP: classes and objects

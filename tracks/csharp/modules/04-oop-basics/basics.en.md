@@ -155,7 +155,7 @@ A member with `static` belongs to the type, not an instance: it is shared by all
 
 ## Inheritance
 
-A class inherits from one base class (C# has no multiple inheritance of classes). The derived class gets all its members except constructors:
+A class inherits from one base class (C# has no multiple inheritance of classes). The derived class gets all its members except constructors and the finalizer (it gets `private` members too, but cannot see them):
 
 ```csharp
 public class Animal

@@ -75,7 +75,7 @@ class Dog : Animal
 }
 ```
 
-Hiding with `new` is almost always a design smell: the same name behaves differently depending on the variable's type. Without `new` the compiler issues warning CS0108.
+Hiding with `new` is almost always a design smell: the same name behaves differently depending on the variable's type. A member with the same name written without `new` still hides the base one, and the compiler warns: CS0108 when the base member is not virtual, CS0114 when it is `virtual`, `abstract` or `override` (verified).
 
 ### Overloading and derived-class methods
 
@@ -165,7 +165,7 @@ public static class GreeterExt
 // new Greeter().Hello() → "instance"
 ```
 
-The result shows the rule: an **instance method always wins** over an extension method with the same signature. An extension cannot be used to "override" an existing method. The new extension blocks (`extension`) are covered in 11 · Modern C#.
+The result shows the rule: an **instance method always wins** over an extension method with the same signature. An extension cannot be used to "override" an existing method. The new extension blocks (`extension`) are covered in [11 · Modern C#](../11-modern-csharp/overview.en.md).
 
 A **`partial class`** lets you split a class definition across several files, and the compiler merges them. It is used for generated code (forms and code generators, for example): the generated part in one file, yours in another.
 
@@ -200,7 +200,7 @@ A rule of thumb: inheritance is for "is a" and for cases where polymorphism is n
 ## Common mistakes
 
 - ❌ A virtual call in a constructor → ✅ move the logic into an `Init` method called after creation.
-- ❌ `new` instead of `override` by mistake → ✅ do not ignore warning CS0108.
+- ❌ `new` instead of `override` by mistake → ✅ do not ignore warnings CS0114 and CS0108.
 - ❌ Mixing overloads in the base and derived class → ✅ rename the methods.
 - ❌ `public const` for values that may change → ✅ `static readonly`.
 - ❌ Deep inheritance hierarchies → ✅ composition and interfaces.

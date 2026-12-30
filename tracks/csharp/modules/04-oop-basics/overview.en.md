@@ -9,7 +9,7 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [class, object, constructor, property, encapsulation, access-modifiers, static, inheritance, polymorphism, virtual-override]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 
@@ -19,7 +19,7 @@ updated: 2026-12-30
 
 ## In a nutshell
 
-A class describes a type: data (fields, properties) and behavior (methods). An object is an instance of a class on the managed heap, created with `new`. The object-oriented approach rests on encapsulation (state hidden behind properties and methods), inheritance (a class extends another) and polymorphism (behavior is determined by the object's actual type). In C# 15 classes have primary constructors, `required`, `init` and the `field` keyword.
+A class describes a type: data (fields, properties) and behavior (methods). An object is an instance of a class on the managed heap, created with `new`. The object-oriented approach rests on encapsulation (state hidden behind properties and methods), inheritance (a class extends another) and polymorphism (behavior is determined by the object's actual type). Modern C# added `init` (C# 9), `required` (C# 11), primary constructors (C# 12) and the `field` keyword (C# 14) to classes.
 
 ## Key ideas
 
@@ -77,5 +77,5 @@ public class Dog : Animal
 - Recipes and libraries: [Mapperly](../../libraries/mapperly/overview.en.md)
 - [Software design: SOLID](../../../software-design/modules/01-solid/overview.en.md) — principles and patterns in C# and Python
 - Python: [05 · OOP](../../../python/modules/05-oop/overview.en.md) — classes, dataclasses, MRO
-[TypeScript: classes](../../../typescript/modules/07-classes/overview.en.md)
+- [TypeScript: classes](../../../typescript/modules/07-classes/overview.en.md)
 - Components as classes: [Blazor: components and Razor](../../../blazor/modules/02-components-and-razor/overview.en.md)

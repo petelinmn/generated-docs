@@ -9,7 +9,7 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [class, object, constructor, property, encapsulation, access-modifiers, static, inheritance, polymorphism, virtual-override]
 versions: ".NET 11, C# 15"
-status: draft
+status: verified
 updated: 2026-12-30
 ---
 
@@ -19,7 +19,7 @@ updated: 2026-12-30
 
 ## Коротко
 
-Класс описывает тип: данные (поля, свойства) и поведение (методы). Объект — экземпляр класса в управляемой куче, созданный через `new`. Объектно-ориентированный подход строится на инкапсуляции (состояние скрыто за свойствами и методами), наследовании (класс расширяет другой) и полиморфизме (поведение определяется фактическим типом объекта). В C# 15 классы получили первичные конструкторы, `required`, `init` и ключевое слово `field`.
+Класс описывает тип: данные (поля, свойства) и поведение (методы). Объект — экземпляр класса в управляемой куче, созданный через `new`. Объектно-ориентированный подход строится на инкапсуляции (состояние скрыто за свойствами и методами), наследовании (класс расширяет другой) и полиморфизме (поведение определяется фактическим типом объекта). Современный C# добавил к классам `init` (C# 9), `required` (C# 11), первичные конструкторы (C# 12) и ключевое слово `field` (C# 14).
 
 ## Ключевые идеи
 
@@ -77,5 +77,5 @@ public class Dog : Animal
 - Рецепты и библиотеки: [Mapperly](../../libraries/mapperly/overview.ru.md)
 - [Проектирование ПО: SOLID](../../../software-design/modules/01-solid/overview.ru.md) — принципы и паттерны на C# и Python
 - Python: [05 · ООП](../../../python/modules/05-oop/overview.ru.md) — классы, dataclasses, MRO
-[TypeScript: классы](../../../typescript/modules/07-classes/overview.ru.md)
+- [TypeScript: классы](../../../typescript/modules/07-classes/overview.ru.md)
 - Компоненты как классы: [Blazor: компоненты и Razor](../../../blazor/modules/02-components-and-razor/overview.ru.md)

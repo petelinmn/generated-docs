@@ -156,6 +156,7 @@ class Loud : Quiet { public override string Say() => base.Say().ToUpper() + "!";
 | `Deconstruct` | `out` parameters enable `var (x, y) = obj` |
 | `implicit` / `explicit operator` | user-defined conversions; make it `explicit` if information can be lost |
 | `SetsRequiredMembers` | the constructor promises to set all `required` members; the compiler does not check that promise |
+| Operator overloading | `public static`; `==`/`!=`, `<`/`>`, `<=`/`>=`, `true`/`false` are declared in pairs (a missing one is error CS0216) |
 | Private constructor | creation only through factory methods |
 | Primary constructor and other constructors | every other explicit constructor must chain with `this(...)` |
 
@@ -212,6 +213,16 @@ The value of a `const` is substituted into the calling assembly's code at compil
 ### required does not protect against reflection
 
 `required` is checked by the compiler. When an object is created with `Activator.CreateInstance`, the requirement is not enforced (verified: `Name` stayed `null`), and an `init` property can be changed by reflection (verified: 30 → 31).
+
+## Code review checklist
+
+- The object is valid right after the constructor: arguments are validated, mandatory values come as parameters or `required`.
+- Mutable state is closed: no public fields or setters that bypass the rules; mutable collections are not handed out directly.
+- The constructor calls no `virtual` or `abstract` members.
+- Inheritance expresses "is a"; a class not designed for inheritance is `sealed`.
+- No member hiding and no CS0108/CS0114 warnings.
+- `Equals` and `GetHashCode` are overridden together (and operators, if any); fields used in the hash do not change while the object is in a `HashSet` or used as a key.
+- Access modifiers are the narrowest that work.
 
 ## Trade-offs and alternatives
 
