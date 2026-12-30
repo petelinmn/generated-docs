@@ -44,6 +44,8 @@ Verified: such a filter wrote a message and did not catch the exception. A side 
 Inside a `catch` you can rethrow an exception in two ways, and they **differ**:
 
 ```csharp
+static void Thrower() => throw new InvalidOperationException("boom");
+
 try { Thrower(); } catch { throw; }              // keeps the original stack
 try { Thrower(); } catch (Exception ex) { throw ex; }   // resets the stack to this line
 ```
@@ -51,6 +53,8 @@ try { Thrower(); } catch (Exception ex) { throw ex; }   // resets the stack to t
 Verified: the stack after `throw;` contains the `Thrower` frame (`Thrower > lambda > Where`), while after `throw ex;` only the lambda — that is, **the place of the real error is lost**. Use `throw;`. If you need to throw the exception on another thread or later, store it in an `ExceptionDispatchInfo`:
 
 ```csharp
+using System.Runtime.ExceptionServices;
+
 ExceptionDispatchInfo? edi = null;
 try { Thrower(); } catch (Exception e) { edi = ExceptionDispatchInfo.Capture(e); }
 edi!.Throw();      // the original stack frames are preserved (Thrower is in the trace)

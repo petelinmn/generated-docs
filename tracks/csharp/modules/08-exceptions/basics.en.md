@@ -101,6 +101,8 @@ The types of all these exceptions were verified by running (for example, `list[0
 ## Exception properties
 
 ```csharp
+static void Thrower() => throw new InvalidOperationException("boom");
+
 try { Thrower(); }
 catch (Exception e)
 {

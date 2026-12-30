@@ -44,6 +44,8 @@ catch (Exception e) when (LogAndReturnFalse(e)) { }   // logs, never catches
 Внутри `catch` повторно бросить исключение можно двумя способами, и они **различаются**:
 
 ```csharp
+static void Thrower() => throw new InvalidOperationException("boom");
+
 try { Thrower(); } catch { throw; }              // keeps the original stack
 try { Thrower(); } catch (Exception ex) { throw ex; }   // resets the stack to this line
 ```
@@ -51,6 +53,8 @@ try { Thrower(); } catch (Exception ex) { throw ex; }   // resets the stack to t
 Проверено: стек после `throw;` содержит кадр `Thrower` (`Thrower > лямбда > Where`), а после `throw ex;` — только лямбду, то есть **место настоящей ошибки потеряно**. Используйте `throw;`. Если нужно бросить исключение в другом потоке или позже, сохраните его в `ExceptionDispatchInfo`:
 
 ```csharp
+using System.Runtime.ExceptionServices;
+
 ExceptionDispatchInfo? edi = null;
 try { Thrower(); } catch (Exception e) { edi = ExceptionDispatchInfo.Capture(e); }
 edi!.Throw();      // the original stack frames are preserved (Thrower is in the trace)

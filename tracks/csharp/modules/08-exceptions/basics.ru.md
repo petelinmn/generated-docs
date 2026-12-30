@@ -101,6 +101,8 @@ catch (ArgumentException)     { Console.WriteLine("general"); }
 ## Свойства исключения
 
 ```csharp
+static void Thrower() => throw new InvalidOperationException("boom");
+
 try { Thrower(); }
 catch (Exception e)
 {

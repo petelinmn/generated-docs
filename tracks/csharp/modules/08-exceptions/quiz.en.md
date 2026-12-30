@@ -8,7 +8,7 @@ slug: 08-exceptions
 part: 1
 tags: [exceptions, try-catch-finally, exception-filters, rethrow, aggregate-exception]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Quiz: Exceptions
