@@ -26,7 +26,7 @@ updated: 2026-12-30
 
 ### `Dictionary<TKey, TValue>`
 
-Поля `Dictionary` (проверено): `_buckets`, `_entries`, `_fastModMultiplier`, `_count`, `_freeList`, `_freeCount`, `_version`, `_comparer`. Это **хеш-таблица с цепочками на массивах**:
+Поля `Dictionary` (проверено): `_buckets`, `_entries`, `_fastModMultiplier`, `_count`, `_freeList`, `_freeCount`, `_version`, `_comparer`, а также `_keys` и `_values` (кэш представлений `Keys` и `Values`). Это **хеш-таблица с цепочками на массивах**:
 
 1. Хеш ключа (`comparer.GetHashCode(key)`) сводится к номеру корзины в `_buckets`.
 2. В корзине хранится индекс первой записи в массиве `_entries`; каждая запись содержит ключ, значение, хеш и индекс **следующей записи** в той же корзине. Так обрабатываются коллизии: по цепочке сравниваются хеш и ключ (`Equals`).
@@ -119,7 +119,7 @@ updated: 2026-12-30
 
 ### Изменение во время обхода — не всегда ошибка
 
-`List.Add`, `List.Remove`, `Dictionary.Add` во время `foreach` бросают `InvalidOperationException`. А `Dictionary.Remove` и присваивание **существующему** ключу — нет (на .NET 11). Не стоит строить на этом код: для `List` и `HashSet` правила другие.
+`List.Add`, `List.Remove`, `Dictionary.Add` во время `foreach` бросают `InvalidOperationException`. А `Dictionary.Remove` и присваивание **существующему** ключу — нет (на .NET 11). Не стоит строить на этом код: у `List` удаление во время обхода запрещено, а у `Dictionary` и `HashSet` — нет.
 
 ### Порядок перечисления Dictionary
 
@@ -422,7 +422,7 @@ NullReferenceException
 - [Обобщения в .NET](https://learn.microsoft.com/dotnet/standard/generics/)
 - [Обобщения во время выполнения](https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/generics-in-the-run-time)
 - [Ковариантность и контравариантность в обобщениях](https://learn.microsoft.com/dotnet/standard/generics/covariance-and-contravariance)
-- [Выражения коллекций: спецификация](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-12.0/collection-expressions)
+- [Выражения коллекций: спецификация](https://github.com/dotnet/csharplang/blob/main/proposals/csharp-12.0/collection-expressions.md)
 - [Frozen-коллекции](https://learn.microsoft.com/dotnet/api/system.collections.frozen)
 - [CollectionsMarshal](https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.collectionsmarshal)
 - [`List<T>.Sort`: примечания](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.sort)

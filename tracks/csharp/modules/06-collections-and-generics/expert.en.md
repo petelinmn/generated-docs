@@ -26,7 +26,7 @@ Inside, `List<T>` has three private fields (verified through reflection): the ar
 
 ### `Dictionary<TKey, TValue>`
 
-The `Dictionary` fields (verified): `_buckets`, `_entries`, `_fastModMultiplier`, `_count`, `_freeList`, `_freeCount`, `_version`, `_comparer`. It is a **hash table with chaining on arrays**:
+The `Dictionary` fields (verified): `_buckets`, `_entries`, `_fastModMultiplier`, `_count`, `_freeList`, `_freeCount`, `_version`, `_comparer`, plus `_keys` and `_values` (cached `Keys` and `Values` views). It is a **hash table with chaining on arrays**:
 
 1. The key's hash (`comparer.GetHashCode(key)`) is reduced to a bucket number in `_buckets`.
 2. The bucket stores the index of the first entry in the `_entries` array; each entry holds the key, the value, the hash and the index of the **next entry** in the same bucket. This is how collisions are handled: along the chain the hash and the key (`Equals`) are compared.
@@ -119,7 +119,7 @@ A list of 20 elements had capacity 32, not 20: doubling leaves headroom. After `
 
 ### Modification during iteration is not always an error
 
-`List.Add`, `List.Remove`, `Dictionary.Add` during `foreach` throw `InvalidOperationException`. But `Dictionary.Remove` and assignment to an **existing** key do not (on .NET 11). Do not build code on this: the rules for `List` and `HashSet` differ.
+`List.Add`, `List.Remove`, `Dictionary.Add` during `foreach` throw `InvalidOperationException`. But `Dictionary.Remove` and assignment to an **existing** key do not (on .NET 11). Do not build code on this: removal during iteration is forbidden for `List` but not for `Dictionary` and `HashSet`.
 
 ### Dictionary enumeration order
 
@@ -422,7 +422,7 @@ The compiler chooses the method by the target type: an array, `List<T>`, `Span<T
 - [Generics in .NET](https://learn.microsoft.com/dotnet/standard/generics/)
 - [Generics in the run time](https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/generics-in-the-run-time)
 - [Covariance and contravariance in generics](https://learn.microsoft.com/dotnet/standard/generics/covariance-and-contravariance)
-- [Collection expressions: specification](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-12.0/collection-expressions)
+- [Collection expressions: specification](https://github.com/dotnet/csharplang/blob/main/proposals/csharp-12.0/collection-expressions.md)
 - [Frozen collections](https://learn.microsoft.com/dotnet/api/system.collections.frozen)
 - [CollectionsMarshal](https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.collectionsmarshal)
 - [`List<T>.Sort`: remarks](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.sort)

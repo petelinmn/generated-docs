@@ -40,6 +40,8 @@ l.TrimExcess();                  // Capacity becomes 3
 | `List<T>.Remove` | `InvalidOperationException` |
 | `Dictionary.Add` / `d[новый ключ] = …` | `InvalidOperationException` |
 | `Dictionary.Remove` | работает (проверено на .NET 11) |
+| `HashSet<T>.Add` | `InvalidOperationException` |
+| `HashSet<T>.Remove` | работает (проверено на .NET 11) |
 | `Dictionary[существующий ключ] = …` | работает |
 
 Правильные способы изменить коллекцию в цикле:
@@ -85,6 +87,7 @@ Console.WriteLine(ci.ContainsKey("KEY"));           // True
 var words = new[] { "bb", "a", "ccc" };
 Array.Sort(words, (x, y) => x.Length.CompareTo(y.Length));    // a,bb,ccc
 
+var people = new[] { (Name: "Bob", Age: 30), (Name: "Ann", Age: 25) };
 var sorted = people.OrderBy(p => p.Age).ThenBy(p => p.Name).ToList();   // LINQ, stable
 ```
 
@@ -192,6 +195,6 @@ Action<string> asx = ao;                             // Action<in T>: contravari
 - [Когда использовать обобщённые коллекции](https://learn.microsoft.com/dotnet/standard/collections/when-to-use-generic-collections)
 - [Ограничения параметров типа](https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters)
 - [Ковариантность и контравариантность](https://learn.microsoft.com/dotnet/standard/generics/covariance-and-contravariance)
-- [Неизменяемые коллекции](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/immutable-collections)
+- [Неизменяемые коллекции](https://learn.microsoft.com/dotnet/api/system.collections.immutable)
 - [Frozen-коллекции](https://learn.microsoft.com/dotnet/api/system.collections.frozen)
 - [Array.Sort: примечания](https://learn.microsoft.com/dotnet/api/system.array.sort)

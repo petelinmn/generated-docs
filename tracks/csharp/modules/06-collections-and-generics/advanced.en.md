@@ -40,6 +40,8 @@ An enumerator remembers the collection's "version". If the collection has change
 | `List<T>.Remove` | `InvalidOperationException` |
 | `Dictionary.Add` / `d[new key] = …` | `InvalidOperationException` |
 | `Dictionary.Remove` | works (verified on .NET 11) |
+| `HashSet<T>.Add` | `InvalidOperationException` |
+| `HashSet<T>.Remove` | works (verified on .NET 11) |
 | `Dictionary[existing key] = …` | works |
 
 The right ways to change a collection in a loop:
@@ -85,6 +87,7 @@ Sorting uses `IComparable<T>` (the natural order) or a supplied `IComparer<T>`/d
 var words = new[] { "bb", "a", "ccc" };
 Array.Sort(words, (x, y) => x.Length.CompareTo(y.Length));    // a,bb,ccc
 
+var people = new[] { (Name: "Bob", Age: 30), (Name: "Ann", Age: 25) };
 var sorted = people.OrderBy(p => p.Age).ThenBy(p => p.Name).ToList();   // LINQ, stable
 ```
 
@@ -192,6 +195,6 @@ For a public API `IReadOnlyList<T>` is usually enough. Immutability is needed wh
 - [When to use generic collections](https://learn.microsoft.com/dotnet/standard/collections/when-to-use-generic-collections)
 - [Constraints on type parameters](https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters)
 - [Covariance and contravariance](https://learn.microsoft.com/dotnet/standard/generics/covariance-and-contravariance)
-- [Immutable collections](https://learn.microsoft.com/dotnet/standard/collections/thread-safe/immutable-collections)
+- [Immutable collections](https://learn.microsoft.com/dotnet/api/system.collections.immutable)
 - [Frozen collections](https://learn.microsoft.com/dotnet/api/system.collections.frozen)
 - [Array.Sort: remarks](https://learn.microsoft.com/dotnet/api/system.array.sort)
