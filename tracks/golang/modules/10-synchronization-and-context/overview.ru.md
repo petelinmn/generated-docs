@@ -105,3 +105,4 @@ context deadline exceeded true
 - [Async и Tokio в Rust](../../../rust/modules/13-async-and-tokio/overview.ru.md)
 - [Справочник механизмов синхронизации C#](../../../csharp/modules/18b-synchronization-catalog/overview.ru.md)
 - [03 · Пул и context (Go databases)](../../../go-databases/modules/03-pool-and-context/overview.ru.md)
+- [02 · client-go (Kubernetes operators)](../../../kubernetes-operators/modules/02-client-go/overview.ru.md)
