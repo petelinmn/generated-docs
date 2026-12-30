@@ -9,14 +9,14 @@ part: 1
 tags: [collections, generics, list, dictionary, hashset, queue, stack, array, ienumerable, collection-expressions, type-parameters]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Коллекции и обобщения: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [02 · Типы и переменные](../02-types-and-variables/overview.ru.md), [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/overview.ru.md).
 
@@ -39,6 +39,8 @@ Console.WriteLine(numbers.Length);  // 3
 - Массив — **ссылочный тип**: `int[] b = a;` не копирует элементы (`b[0] = 9` меняет и `a[0]`); копию делает `Clone()` (поверхностная) или `[..a]`.
 - Бывают многомерные (`int[2, 3]`, у них `Length` — общее число элементов: 6) и «зубчатые» (`int[][]`, массив массивов, внутренние массивы изначально `null`).
 
+Код: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
+
 ## `List<T>`
 
 `List<T>` — динамический массив: можно добавлять и удалять элементы.
@@ -54,6 +56,8 @@ Console.WriteLine(names.Contains("Ann"));   // True
 ```
 
 Основное: `Add`, `AddRange`, `Insert`, `Remove`, `RemoveAt`, `RemoveAll(predicate)`, `Contains`, `IndexOf`, `Sort`, `Reverse`, индексатор `list[i]`, `Count`. Доступ по индексу быстрый, поиск по значению (`Contains`, `IndexOf`) — линейный.
+
+Код: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
 
 ## `Dictionary<TKey, TValue>`
 
@@ -79,6 +83,8 @@ foreach (var (name, value) in ages)
 - обращение `ages["zzz"]` к отсутствующему ключу бросает `KeyNotFoundException`; безопаснее `TryGetValue`, `ContainsKey` или `GetValueOrDefault`;
 - ключ не может быть `null` (`ArgumentNullException`);
 - порядок перечисления не стоит считать гарантированным (подробнее — в [продвинутой теории](advanced.ru.md#dictionary-подробнее)).
+
+Код: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
 
 ## `HashSet<T>`, `Queue<T>`, `Stack<T>`
 
@@ -125,6 +131,8 @@ Dictionary<string, int> d = new() { ["a"] = 1 };
 
 Тип результата определяется целевым типом слева: массив, `List<T>`, `Span<T>`, интерфейс (`IEnumerable<T>`, `IReadOnlyList<T>`, `ICollection<T>`).
 
+Код: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
+
 ## Обобщения (generics)
 
 Обобщённый тип или метод описывается **параметром типа** `T`, конкретный тип подставляется при использовании. Без обобщений пришлось бы писать отдельный класс для каждого типа или хранить `object` с приведениями и упаковкой.
@@ -151,6 +159,8 @@ Console.WriteLine(Max("a", "b"));       // b — T is inferred as string
 Тип `T` обычно выводится из аргументов. **Ограничение** `where T : IComparable<T>` говорит компилятору, что у `T` есть метод `CompareTo`; без ограничения вызвать его нельзя. Основные ограничения: `class`, `struct`, `new()`, конкретный базовый класс или интерфейс, `notnull` и `unmanaged` — полный список в [продвинутой теории](advanced.ru.md#ограничения-параметров-типа).
 
 `default(T)` — значение по умолчанию параметра типа: `0` для `int`, `null` для `string`, нулевая дата для `DateTime`.
+
+Код: [Ex02_Generics.cs](code/Examples/Ex02_Generics.cs).
 
 ## Какую коллекцию выбрать
 

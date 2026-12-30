@@ -9,14 +9,14 @@ part: 1
 tags: [linq, query-syntax, method-syntax, deferred-execution, where, select, orderby, groupby, lambda, ienumerable]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # LINQ: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [06 · Коллекции и обобщения](../06-collections-and-generics/overview.ru.md), [03 · Управляющие конструкции и методы](../03-control-flow-and-methods/overview.ru.md).
 
@@ -80,6 +80,8 @@ Console.WriteLine(isEven(4));    // True
 
 Проверено: `First()` и `Single()` на пустой последовательности бросают «Sequence contains no elements», а `Single()` на двух элементах — «Sequence contains more than one element». С .NET 6 у `FirstOrDefault` есть перегрузка с собственным значением по умолчанию: `empty.FirstOrDefault(-1)` вернуло `-1`.
 
+Код: [Ex01_Operators.cs](code/Examples/Ex01_Operators.cs).
+
 ## Отложенное выполнение
 
 Главное свойство LINQ: **запрос — это описание, оно не выполняется, пока результат не потребуется**.
@@ -102,6 +104,8 @@ Console.WriteLine(q.Count());                 // 4 — the query is evaluated ag
 
 Подробнее о том, какие операторы отложенные и какие немедленные, — в [продвинутой теории](advanced.ru.md#отложенное-и-немедленное-выполнение).
 
+Код: [Ex02_DeferredExecution.cs](code/Examples/Ex02_DeferredExecution.cs).
+
 ## Синтаксис запросов
 
 Кроме методов, есть похожий на SQL **синтаксис запросов** (query syntax). Оба варианта равноценны: компилятор переводит синтаксис запросов в вызовы методов.
@@ -116,6 +120,8 @@ var result =
 
 Основные ключевые слова: `from`, `where`, `select`, `orderby`, `group … by`, `join … on … equals`, `let`, `into`. Часть операторов (`Take`, `Skip`, `Distinct`, `Count`, …) в запросном синтаксисе не имеет ключевого слова и вызывается как метод: `(from p in people select p.Age).Max()`. Обычно используют синтаксис методов; запросный удобен для соединений и нескольких `from`.
 
+Код: [Ex01_Operators.cs](code/Examples/Ex01_Operators.cs).
+
 ## Группировка
 
 ```csharp
@@ -127,6 +133,8 @@ foreach (var g in byDept)
 ```
 
 `GroupBy` возвращает последовательность групп: у каждой есть `Key` и элементы. Порядок групп — по первому появлению ключа (`IT`, затем `HR`).
+
+Код: [Ex01_Operators.cs](code/Examples/Ex01_Operators.cs).
 
 ## Материализация в коллекции
 

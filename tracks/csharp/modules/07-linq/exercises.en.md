@@ -8,14 +8,14 @@ slug: 07-linq
 part: 1
 tags: [linq, groupby, groupjoin, deferred-execution, iterator, yield]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exercises: LINQ
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. Solutions are under spoilers. The code was verified by running it; there are no runnable versions in `code/` yet (level 5 does not exist).
+> Solve it yourself before opening the hints. Solutions are under spoilers. Runnable versions are in [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), tests in [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 The longest words
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 06-collections-and-generics
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [collections, generics, list, dictionary, hashset, queue, stack, array, ienumerable, collection-expressions, type-parameters]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Коллекции и обобщения
@@ -63,8 +63,8 @@ Console.WriteLine(Max(3, 7));            // 7
 | [2. Продвинутая теория](advanced.ru.md) | ёмкость, изменение при обходе, словарь подробнее, сортировка, ограничения параметров типа, вариантность, неизменяемые и frozen-коллекции |
 | [3. Экспертная теория](expert.ru.md) | устройство `List` и `Dictionary`, обобщения в runtime, выражения коллекций, справочники сложности и вариантности, подвохи, 17 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 06-collections-and-generics level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 06-collections-and-generics level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 

@@ -9,14 +9,14 @@ part: 1
 tags: [collections, generics, list, dictionary, hashset, queue, stack, array, ienumerable, collection-expressions, type-parameters]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Collections and generics: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [02 · Types and variables](../02-types-and-variables/overview.en.md), [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md).
 
@@ -39,6 +39,8 @@ Console.WriteLine(numbers.Length);  // 3
 - An array is a **reference type**: `int[] b = a;` does not copy the elements (`b[0] = 9` changes `a[0]` too); a copy is made by `Clone()` (shallow) or `[..a]`.
 - There are multidimensional arrays (`int[2, 3]`, whose `Length` is the total number of elements: 6) and "jagged" ones (`int[][]`, an array of arrays, whose inner arrays are initially `null`).
 
+Code: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
+
 ## `List<T>`
 
 `List<T>` is a dynamic array: elements can be added and removed.
@@ -54,6 +56,8 @@ Console.WriteLine(names.Contains("Ann"));   // True
 ```
 
 The essentials: `Add`, `AddRange`, `Insert`, `Remove`, `RemoveAt`, `RemoveAll(predicate)`, `Contains`, `IndexOf`, `Sort`, `Reverse`, the indexer `list[i]`, `Count`. Access by index is fast, search by value (`Contains`, `IndexOf`) is linear.
+
+Code: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
 
 ## `Dictionary<TKey, TValue>`
 
@@ -79,6 +83,8 @@ The rules:
 - accessing a missing key with `ages["zzz"]` throws `KeyNotFoundException`; `TryGetValue`, `ContainsKey` or `GetValueOrDefault` are safer;
 - a key cannot be `null` (`ArgumentNullException`);
 - do not consider the enumeration order guaranteed (more in [advanced](advanced.en.md#dictionary-in-detail)).
+
+Code: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
 
 ## `HashSet<T>`, `Queue<T>`, `Stack<T>`
 
@@ -125,6 +131,8 @@ Dictionary<string, int> d = new() { ["a"] = 1 };
 
 The result type is determined by the target type on the left: an array, `List<T>`, `Span<T>`, an interface (`IEnumerable<T>`, `IReadOnlyList<T>`, `ICollection<T>`).
 
+Code: [Ex01_Collections.cs](code/Examples/Ex01_Collections.cs).
+
 ## Generics
 
 A generic type or method is described with a **type parameter** `T`, and a concrete type is substituted on use. Without generics you would have to write a separate class for each type or store `object` with casts and boxing.
@@ -151,6 +159,8 @@ Console.WriteLine(Max("a", "b"));       // b — T is inferred as string
 `T` is usually inferred from the arguments. The **constraint** `where T : IComparable<T>` tells the compiler that `T` has a `CompareTo` method; without it you cannot call it. The main constraints: `class`, `struct`, `new()`, a specific base class or interface, `notnull` and `unmanaged` — the full list is in [advanced](advanced.en.md#constraints-on-type-parameters).
 
 `default(T)` is the default value of a type parameter: `0` for `int`, `null` for `string`, the zero date for `DateTime`.
+
+Code: [Ex02_Generics.cs](code/Examples/Ex02_Generics.cs).
 
 ## Which collection to choose
 

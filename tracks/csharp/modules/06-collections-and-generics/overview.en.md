@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 06-collections-and-generics
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [collections, generics, list, dictionary, hashset, queue, stack, array, ienumerable, collection-expressions, type-parameters]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Collections and generics
@@ -63,8 +63,8 @@ Console.WriteLine(Max(3, 7));            // 7
 | [2. Advanced](advanced.en.md) | capacity, modification during iteration, the dictionary in detail, sorting, type parameter constraints, variance, immutable and frozen collections |
 | [3. Expert](expert.en.md) | the internals of `List` and `Dictionary`, generics at run time, collection expressions, complexity and variance references, gotchas, 17 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 06-collections-and-generics level 5` |
-| 6. Tests | not generated yet — `/learn csharp 06-collections-and-generics level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

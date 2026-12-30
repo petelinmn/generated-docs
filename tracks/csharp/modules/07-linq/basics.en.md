@@ -9,14 +9,14 @@ part: 1
 tags: [linq, query-syntax, method-syntax, deferred-execution, where, select, orderby, groupby, lambda, ienumerable]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # LINQ: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [06 · Collections and generics](../06-collections-and-generics/overview.en.md), [03 · Control flow and methods](../03-control-flow-and-methods/overview.en.md).
 
@@ -80,6 +80,8 @@ Operators are **chained**: the result of one is the input of the next.
 
 Verified: `First()` and `Single()` on an empty sequence throw "Sequence contains no elements", while `Single()` on two elements throws "Sequence contains more than one element". Since .NET 6 `FirstOrDefault` has an overload with your own default value: `empty.FirstOrDefault(-1)` returned `-1`.
 
+Code: [Ex01_Operators.cs](code/Examples/Ex01_Operators.cs).
+
 ## Deferred execution
 
 The main property of LINQ: **a query is a description, and it does not run until the result is needed**.
@@ -102,6 +104,8 @@ Console.WriteLine(q.Count());                 // 4 — the query is evaluated ag
 
 More on which operators are deferred and which immediate in [advanced](advanced.en.md#deferred-and-immediate-execution).
 
+Code: [Ex02_DeferredExecution.cs](code/Examples/Ex02_DeferredExecution.cs).
+
 ## Query syntax
 
 Besides methods, there is an SQL-like **query syntax**. Both forms are equivalent: the compiler translates query syntax into method calls.
@@ -116,6 +120,8 @@ var result =
 
 The main keywords: `from`, `where`, `select`, `orderby`, `group … by`, `join … on … equals`, `let`, `into`. Some operators (`Take`, `Skip`, `Distinct`, `Count`, …) have no keyword in query syntax and are called as methods: `(from p in people select p.Age).Max()`. Method syntax is usually used; query syntax is convenient for joins and multiple `from`s.
 
+Code: [Ex01_Operators.cs](code/Examples/Ex01_Operators.cs).
+
 ## Grouping
 
 ```csharp
@@ -127,6 +133,8 @@ foreach (var g in byDept)
 ```
 
 `GroupBy` returns a sequence of groups: each has a `Key` and elements. The order of groups follows the first appearance of the key (`IT`, then `HR`).
+
+Code: [Ex01_Operators.cs](code/Examples/Ex01_Operators.cs).
 
 ## Materializing into collections
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 07-linq
 part: 1
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [linq, query-syntax, method-syntax, deferred-execution, iterators, yield, expression-trees, iqueryable, group-join, closures]
 versions: ".NET 11, C# 15"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # LINQ
@@ -62,8 +62,8 @@ record P(string Name, string Dept, int Age);
 | [2. Advanced](advanced.en.md) | streaming and buffering, multiple enumeration, closures, empty sequences, joins, new operators, iterators, `IQueryable` |
 | [3. Expert](expert.en.md) | translation of query syntax, the iterator state machine, `Enumerable` optimizations, expression trees, asynchronous LINQ, reference, gotchas, 17 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 07-linq level 5` |
-| 6. Tests | not generated yet — `/learn csharp 07-linq level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 
