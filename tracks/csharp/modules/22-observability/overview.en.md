@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 22-observability
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [observability, logging, metrics, tracing, opentelemetry, health-checks, sampling]
 versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Observability
@@ -62,8 +62,8 @@ using (var span = source.StartActivity("PlaceOrder"))     // null when nobody li
 | [2. Advanced](advanced.en.md) | the OpenTelemetry SDK, W3C context propagation, tags and statuses, sampling, metric practices, correlation, probes |
 | [3. Expert](expert.en.md) | the source—listener model, `Tags` and `TagObjects`, cardinality, head/tail sampling, SLI/SLO, OTLP to a collector, diagnostic tools, `AddException`, links, `InstrumentAdvice`, `IMeterFactory`, gotchas, code review checklist, 16 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 22-observability level 5` |
-| 6. Tests | not generated yet — `/learn csharp 22-observability level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

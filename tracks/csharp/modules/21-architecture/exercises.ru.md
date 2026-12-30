@@ -8,14 +8,14 @@ slug: 21-architecture
 part: 3
 tags: [architecture, value-object, aggregate, ports-and-adapters, architecture-tests, cqrs]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: Архитектура приложений
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Упражнения опираются на учебное решение из [базовой](basics.ru.md) и [продвинутой](advanced.ru.md) теории: проекты `Domain`, `Application`, `Infrastructure`, `App`, `Tests` (xUnit v3). Все решения проверены запуском: 12 тестов пройдено. Запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Упражнения опираются на учебное решение из [базовой](basics.ru.md) и [продвинутой](advanced.ru.md) теории: проекты `Domain`, `Application`, `Infrastructure`, `App`, `Tests` (xUnit v3). Все решения проверены запуском: 12 тестов пройдено. Запускаемые версии: код слоёв — в [code/Examples/](code/Examples/), решения-тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Объект-значение Money
 

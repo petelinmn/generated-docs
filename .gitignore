@@ -92,3 +92,6 @@ labs/.env
 
 # scratch folders of the run instructions
 tmp-run/
+
+# BenchmarkDotNet reports
+BenchmarkDotNet.Artifacts/

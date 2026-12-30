@@ -9,14 +9,14 @@ part: 3
 tags: [architecture, layered-architecture, dependency-rule, domain-model, composition-root, separation-of-concerns]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Архитектура приложений: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [05 · Интерфейсы, структуры, записи](../05-interfaces-structs-records/overview.ru.md), [13 · DI, конфигурация, логирование](../13-di-config-logging/overview.ru.md), [14 · ASP.NET Core: Minimal API](../14-aspnet-core-minimal-api/overview.ru.md). **Время:** ~1 ч.
 
@@ -93,6 +93,8 @@ public readonly record struct Money(decimal Amount, string Currency)
 
 `new Money(5, "EUR") == new Money(5, "EUR")` — `True` (проверено): сравнивается значение, а не ссылка. **Сущность (entity)** — тип с идентичностью (`OrderId`): два заказа с одинаковым содержимым — разные заказы.
 
+Код: [Domain/Order.cs](code/Examples/Domain/Order.cs), [Domain/Money.cs](code/Examples/Domain/Money.cs).
+
 ## Приложение и точка сборки
 
 Слой приложения содержит сценарии: «разместить заказ» создаёт `Order`, наполняет его, сохраняет через интерфейс репозитория и публикует события. Он не знает, где хранятся данные. Конкретные классы связывает **корень композиции** (composition root) — единственное место (обычно `Program.cs`), где регистрируются зависимости:
@@ -109,6 +111,8 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 ```
 
 Проверено запуском: вывод `2 lines, total 28.60 EUR`, событие `OrderPlaced` опубликовано, а заказ без строк отклонён сообщением `Order is empty.`. Подробный код слоёв — в [продвинутой теории](advanced.ru.md).
+
+Код: [App/Program.cs](code/Examples/App/Program.cs).
 
 ## Ошибки новичка
 

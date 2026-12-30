@@ -9,14 +9,14 @@ part: 3
 tags: [clean-architecture, hexagonal-architecture, cqrs, mediator, vertical-slices, ddd, architecture-tests, domain-events]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Архитектура приложений: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [базовая теория](basics.ru.md). **Время:** ~1,5 ч.
 

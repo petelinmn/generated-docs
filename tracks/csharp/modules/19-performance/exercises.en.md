@@ -8,14 +8,14 @@ slug: 19-performance
 part: 3
 tags: [performance, allocations, span, array-pool, linq, boxing, gc]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exercises: Performance
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. All exercises measure allocations with the `Alloc` helper from the [basics](basics.en.md#allocations-and-gc-pressure); run in **Release** (`dotnet run -c Release`). The numbers were verified on .NET 11. There are no runnable versions in `code/` yet (level 5 does not exist).
+> Solve it yourself before opening the hints. All exercises measure allocations with the `Alloc` helper from the [basics](basics.en.md#allocations-and-gc-pressure); run in **Release** (`dotnet run -c Release`). The numbers were verified on .NET 11. Runnable versions are in [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), tests in [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Measure and compare string joining
 

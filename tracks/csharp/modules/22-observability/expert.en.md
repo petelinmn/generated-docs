@@ -9,14 +9,14 @@ part: 3
 tags: [observability, activity-listener, meter-listener, sampling, cardinality, slo, tail-sampling, interview-questions]
 versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Observability: expert
 
 🌐 [Русский](expert.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · [2. Advanced](advanced.en.md) · **3. Expert** · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [basic](basics.en.md) and [advanced](advanced.en.md) theory. **Time:** ~1 h.
 

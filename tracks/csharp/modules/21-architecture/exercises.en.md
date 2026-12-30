@@ -8,14 +8,14 @@ slug: 21-architecture
 part: 3
 tags: [architecture, value-object, aggregate, ports-and-adapters, architecture-tests, cqrs]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exercises: Application architecture
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. The exercises build on the teaching solution from the [basics](basics.en.md) and [advanced](advanced.en.md) theory: projects `Domain`, `Application`, `Infrastructure`, `App`, `Tests` (xUnit v3). All solutions were verified by running them: 12 tests passed. There are no runnable versions in `code/` yet (level 5 does not exist).
+> Solve it yourself before opening the hints. The exercises build on the teaching solution from the [basics](basics.en.md) and [advanced](advanced.en.md) theory: projects `Domain`, `Application`, `Infrastructure`, `App`, `Tests` (xUnit v3). All solutions were verified by running them: 12 tests passed. Runnable versions: the layer code is in [code/Examples/](code/Examples/), the solution tests in [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 The Money value object
 

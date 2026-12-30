@@ -8,14 +8,14 @@ slug: 22-observability
 part: 3
 tags: [observability, metrics, tracing, health-checks, opentelemetry, trace-context]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Exercises: Observability
 
 🌐 [Русский](exercises.ru.md) · **English**
 
-> Solve it yourself before opening the hints. The solutions were verified by running (a project on the `Microsoft.NET.Sdk.Web` SDK with the packages `OpenTelemetry`, `OpenTelemetry.Exporter.InMemory`, `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Instrumentation.AspNetCore`, `OpenTelemetry.Instrumentation.Http` 1.21.0). There are no runnable versions in `code/` yet (level 5 does not exist).
+> Solve it yourself before opening the hints. The solutions were verified by running (a project on the `Microsoft.NET.Sdk.Web` SDK with the packages `OpenTelemetry`, `OpenTelemetry.Exporter.InMemory`, `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Instrumentation.AspNetCore`, `OpenTelemetry.Instrumentation.Http` 1.21.0). Runnable versions are in [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), tests in [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 A counter with tags
 

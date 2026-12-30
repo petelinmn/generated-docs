@@ -9,14 +9,14 @@ part: 3
 tags: [reflection, attributes, expression-trees, source-generators, metadata, activator]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Reflection and source generators: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [04 · OOP: classes and objects](../04-oop-basics/overview.en.md), [06 · Collections and generics](../06-collections-and-generics/overview.en.md), [09 · Delegates, events, lambdas](../09-delegates-events-lambdas/overview.en.md). **Time:** ~1 h.
 
@@ -45,6 +45,8 @@ foreach (var p in t.GetProperties())
 
 Verified: `GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)` returned `get_Name`, `set_Name`, `get_Age`, `Greet` — a property compiles into a pair of methods. The constructor parameters are `name`, `age` (`GetConstructors()[0].GetParameters()`).
 
+Code: [Ex01_Reflection.cs](code/Examples/Ex01_Reflection.cs).
+
 ## Creating objects and calling members
 
 ```csharp
@@ -55,6 +57,8 @@ Console.WriteLine(t.GetMethod("Greet")!.Invoke(obj, ["Hi"]));       // Hi, Bob
 ```
 
 If the called method throws an exception, reflection wraps it in a `TargetInvocationException`; the real exception is in `InnerException` (verified: `TargetInvocationException -> inner InvalidOperationException`).
+
+Code: [Ex01_Reflection.cs](code/Examples/Ex01_Reflection.cs).
 
 ## Private members
 
@@ -67,6 +71,8 @@ secret.SetValue(obj, 99);                    // changes private state
 ```
 
 Verified: the private field was read (`7`), changed (`99`), and a private method was called (`hidden`).
+
+Code: [Ex01_Reflection.cs](code/Examples/Ex01_Reflection.cs).
 
 ## Attributes
 
@@ -91,6 +97,8 @@ foreach (var p in typeof(Person).GetProperties())
 
 Attributes are read by validators, serializers, ORMs, DI frameworks: the code decides what to do from the metadata. An attribute by itself executes nothing.
 
+Code: [Ex02_Attributes.cs](code/Examples/Ex02_Attributes.cs).
+
 ## Generic types and type discovery
 
 ```csharp
@@ -108,6 +116,8 @@ var plugins = Assembly.GetExecutingAssembly().GetTypes()
 
 Verified: `PluginA`, `PluginB` were found; the abstract `PluginBase` was filtered out.
 
+Code: [Ex03_Generics.cs](code/Examples/Ex03_Generics.cs).
+
 ## Expression trees
 
 A lambda assigned to the type `Expression<Func<…>>` turns not into code but into a **data structure** — a tree that can be examined and compiled:
@@ -120,6 +130,8 @@ Console.WriteLine(expr.Compile()(5));             // 11
 ```
 
 A tree lets you, for example, extract a property name: `Expression<Func<Person, string>> sel = p => p.Name;` → `((MemberExpression)sel.Body).Member.Name` returns `Name` (verified). This is how LINQ providers (EF Core) translate lambdas into SQL ([07 · LINQ](../07-linq/overview.en.md)).
+
+Code: [Ex04_Expressions.cs](code/Examples/Ex04_Expressions.cs).
 
 ## Source generators — in brief
 

@@ -8,14 +8,14 @@ slug: 22-observability
 part: 3
 tags: [observability, metrics, tracing, health-checks, opentelemetry, trace-context]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: Наблюдаемость
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Решения проверены запуском (проект на SDK `Microsoft.NET.Sdk.Web` с пакетами `OpenTelemetry`, `OpenTelemetry.Exporter.InMemory`, `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Instrumentation.AspNetCore`, `OpenTelemetry.Instrumentation.Http` 1.21.0). Запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Решения проверены запуском (проект на SDK `Microsoft.NET.Sdk.Web` с пакетами `OpenTelemetry`, `OpenTelemetry.Exporter.InMemory`, `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Instrumentation.AspNetCore`, `OpenTelemetry.Instrumentation.Http` 1.21.0). Запускаемые версии — в [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Счётчик с тегами
 

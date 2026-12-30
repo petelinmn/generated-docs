@@ -9,14 +9,14 @@ part: 3
 tags: [observability, logging, metrics, tracing, opentelemetry, health-checks]
 versions: ".NET 11, C# 15; OpenTelemetry 1.22.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Observability: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [13 · DI, configuration, logging](../13-di-config-logging/overview.en.md), [14 · ASP.NET Core: Minimal API](../14-aspnet-core-minimal-api/overview.en.md). **Time:** ~1 h.
 
@@ -44,6 +44,8 @@ using (var act = source.StartActivity("Work"))
 }
 ```
 
+Code: [Ex01_Logs.cs](code/Examples/Ex01_Logs.cs).
+
 ## Metrics
 
 A metric is a numeric series over time. In .NET they are created through `System.Diagnostics.Metrics`:
@@ -69,6 +71,8 @@ Instrument kinds:
 
 A measurement is accompanied by **tags** (`region=eu`) — a metric is sliced by them; tags with a large number of values (a user id) are avoided, otherwise the number of series explodes. Measurements are collected by a **listener** (`MeterListener` or an OpenTelemetry exporter). Verified through `MeterListener`: received `shop.orders=1 [region:eu]`, `shop.orders=2 [region:us]`, a histogram `12,5` (in the current culture) and `shop.queue.length=3`.
 
+Code: [Ex02_Metrics.cs](code/Examples/Ex02_Metrics.cs).
+
 ## Tracing
 
 A trace describes the path of one request through the system. The unit is a **span**: an operation with a start and an end, a name, tags and a parent. In .NET a span is an `Activity`, and the source is an `ActivitySource`:
@@ -93,6 +97,8 @@ using (var parent = source.StartActivity("PlaceOrder", ActivityKind.Server))
 
 Verified: `SaveToDb` and `Notify` have the parent `PlaceOrder`, all spans are in one trace, `Notify` has the status `Error`, and `PlaceOrder` has the kind `Server`. If nobody is subscribed to the source, `StartActivity` returns `null` — hence `?.` everywhere (verified). Nesting is built automatically through `Activity.Current`. A trace is a tree of spans with a shared `TraceId` (32 hex characters); each span has its own `SpanId` (16).
 
+Code: [Ex03_Tracing.cs](code/Examples/Ex03_Tracing.cs).
+
 ## Health checks
 
 An orchestrator (Kubernetes, a load balancer) asks the application whether it is alive and ready to accept traffic:
@@ -107,6 +113,8 @@ app.MapHealthChecks("/health/ready", new() { Predicate = r => r.Tags.Contains("r
 ```
 
 Verified: while the database is "alive", all three addresses answer `200 Healthy`; when `dbUp = false`, `/health/ready` and `/health` give `503 Unhealthy` while `/health/live` stays `200`. **Liveness** ("the process is alive") must not depend on external systems, otherwise the orchestrator will restart the application because of someone else's failure; **readiness** ("ready to accept requests") checks dependencies.
+
+Code: [Ex04_Health.cs](code/Examples/Ex04_Health.cs).
 
 ## Beginner mistakes
 

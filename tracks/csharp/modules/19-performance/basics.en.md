@@ -9,14 +9,14 @@ part: 3
 tags: [performance, allocations, gc-pressure, boxing, stringbuilder, benchmarking]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Performance: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [12 · Memory and GC](../12-memory-and-gc/overview.en.md), [12a · Span and Memory](../12a-span-and-memory/overview.en.md), [07 · LINQ](../07-linq/overview.en.md). **Time:** ~1 h.
 
@@ -71,6 +71,8 @@ Verified on .NET 11 (Release), allocations per call:
 | a `params ReadOnlySpan<int>` call with 3 numbers | 0 |
 
 The numbers are for 64-bit .NET 11; they illustrate orders of magnitude, not a guarantee.
+
+Code: [Ex01_Alloc.cs](code/Examples/Ex01_Alloc.cs).
 
 ## Simple techniques
 

@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 19-performance
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [performance, allocations, benchmarkdotnet, array-pool, native-aot, gc-pressure, simd]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Performance
@@ -64,8 +64,8 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 | [2. Advanced](advanced.en.md) | BenchmarkDotNet, pools and stack memory, LINQ versus a loop, structs, async, profiling |
 | [3. Expert](expert.en.md) | the JIT and tiers, Native AOT, SIMD, GC modes, micro-benchmark pitfalls, gotchas, 12 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 19-performance level 5` |
-| 6. Tests | not generated yet — `/learn csharp 19-performance level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

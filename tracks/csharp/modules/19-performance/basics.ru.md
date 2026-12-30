@@ -9,14 +9,14 @@ part: 3
 tags: [performance, allocations, gc-pressure, boxing, stringbuilder, benchmarking]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Производительность: базовая теория
 
 🌐 **Русский** · [English](basics.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · **1. Базовая** · [2. Продвинутая](advanced.ru.md) · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [12 · Память и GC](../12-memory-and-gc/overview.ru.md), [12a · Span и Memory](../12a-span-and-memory/overview.ru.md), [07 · LINQ](../07-linq/overview.ru.md). **Время:** ~1 ч.
 
@@ -71,6 +71,8 @@ static long Alloc(Action a)
 | вызов `params ReadOnlySpan<int>` с 3 числами | 0 |
 
 Числа — для 64-разрядного .NET 11; они иллюстрируют порядок величин, а не гарантию.
+
+Код: [Ex01_Alloc.cs](code/Examples/Ex01_Alloc.cs).
 
 ## Простые приёмы
 

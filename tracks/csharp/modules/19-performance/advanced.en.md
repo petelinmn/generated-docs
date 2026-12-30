@@ -9,14 +9,14 @@ part: 3
 tags: [performance, benchmarkdotnet, array-pool, stackalloc, struct, profiling, memory-diagnoser]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Performance: advanced
 
 🌐 [Русский](advanced.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [basics](basics.en.md). **Time:** ~1.5 h.
 

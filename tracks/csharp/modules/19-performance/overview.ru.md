@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 19-performance
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [performance, allocations, benchmarkdotnet, array-pool, native-aot, gc-pressure, simd]
 versions: ".NET 11, C# 15; BenchmarkDotNet 0.16.0-preview.2"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Производительность
@@ -64,8 +64,8 @@ Console.WriteLine(Alloc(() => { _ = string.Concat(parts); }));                  
 | [2. Продвинутая теория](advanced.ru.md) | BenchmarkDotNet, пулы и стековая память, LINQ против цикла, структуры, async, профилирование |
 | [3. Экспертная теория](expert.ru.md) | JIT и ступени, Native AOT, SIMD, режимы GC, ловушки микробенчмарков, подвохи, 12 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 19-performance level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 19-performance level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 

@@ -9,14 +9,14 @@ part: 3
 tags: [architecture, layered-architecture, dependency-rule, domain-model, composition-root, separation-of-concerns]
 versions: ".NET 11, C# 15"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Application architecture: basics
 
 🌐 [Русский](basics.ru.md) · **English**
 
-**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
+**Levels:** [overview](overview.en.md) · **1. Basics** · [2. Advanced](advanced.en.md) · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md) · [5–6. Code and tests](code/)
 
 **Prerequisites:** [05 · Interfaces, structs, records](../05-interfaces-structs-records/overview.en.md), [13 · DI, configuration, logging](../13-di-config-logging/overview.en.md), [14 · ASP.NET Core: Minimal API](../14-aspnet-core-minimal-api/overview.en.md). **Time:** ~1 h.
 
@@ -93,6 +93,8 @@ public readonly record struct Money(decimal Amount, string Currency)
 
 `new Money(5, "EUR") == new Money(5, "EUR")` is `True` (verified): the value is compared, not the reference. An **entity** is a type with identity (`OrderId`): two orders with identical contents are different orders.
 
+Code: [Domain/Order.cs](code/Examples/Domain/Order.cs), [Domain/Money.cs](code/Examples/Domain/Money.cs).
+
 ## The application and the composition root
 
 The application layer holds the use cases: "place an order" creates an `Order`, fills it, saves it through a repository interface and publishes events. It does not know where data is stored. The concrete classes are tied together by the **composition root** — the single place (usually `Program.cs`) where dependencies are registered:
@@ -109,6 +111,8 @@ Console.WriteLine($"{summary!.Lines} lines, total {summary.Total.ToString(System
 ```
 
 Verified by running: the output is `2 lines, total 28.60 EUR`, the `OrderPlaced` event was published, and an order without lines was rejected with the message `Order is empty.`. The detailed layer code is in the [advanced theory](advanced.en.md).
+
+Code: [App/Program.cs](code/Examples/App/Program.cs).
 
 ## Beginner mistakes
 

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Examples/Domain/Domain.csproj" />
+  <Project Path="Examples/Application/Application.csproj" />
+  <Project Path="Examples/Infrastructure/Infrastructure.csproj" />
+  <Project Path="Examples/App/App.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>

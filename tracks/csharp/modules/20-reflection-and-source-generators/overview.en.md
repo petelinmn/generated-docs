@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 20-reflection-and-source-generators
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Reflection and source generators
@@ -66,8 +66,8 @@ foreach (var p in typeof(Person).GetProperties())
 | [2. Advanced](advanced.en.md) | cost and caching, compiling expressions, plugins, `IIncrementalGenerator` (a working example), ready generators, debugging |
 | [3. Expert](expert.en.md) | metadata, lookup rules, how `Invoke` executes, trimming and AOT annotations, assembly loading, generator internals, `MethodInvoker` and `UnsafeAccessor`, interceptors, code review checklist, 17 interview questions |
 | [4. Self-check](quiz.en.md) | 11 questions and [5 exercises](exercises.en.md) with solutions |
-| 5. Runnable examples | not generated yet — `/learn csharp 20-reflection-and-source-generators level 5` |
-| 6. Tests | not generated yet — `/learn csharp 20-reflection-and-source-generators level 6` |
+| [5. Runnable examples](code/) | `code/Examples/` and `code/Solutions/`, the `Code.slnx` solution |
+| [6. Tests](code/) | `code/Tests/`, run `dotnet test` in `code/` |
 
 ## Related materials
 

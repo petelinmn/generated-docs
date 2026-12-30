@@ -8,14 +8,14 @@ slug: 19-performance
 part: 3
 tags: [performance, allocations, span, array-pool, linq, boxing, gc]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: Производительность
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Все упражнения измеряют выделения помощником `Alloc` из [базовой теории](basics.ru.md#выделения-памяти-и-давление-на-gc); запускай в **Release** (`dotnet run -c Release`). Числа проверены на .NET 11. Запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Все упражнения измеряют выделения помощником `Alloc` из [базовой теории](basics.ru.md#выделения-памяти-и-давление-на-gc); запускай в **Release** (`dotnet run -c Release`). Числа проверены на .NET 11. Запускаемые версии — в [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Измерь и сравни склейку строк
 

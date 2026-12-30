@@ -9,14 +9,14 @@ part: 3
 tags: [reflection, expression-trees, source-generators, incremental-generator, delegate-caching, system-text-json, generated-regex]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Рефлексия и генераторы кода: продвинутая теория
 
 🌐 **Русский** · [English](advanced.en.md)
 
-**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md)
+**Уровни:** [обзор](overview.ru.md) · [1. Базовая](basics.ru.md) · **2. Продвинутая** · [3. Экспертная](expert.ru.md) · [4. Квиз](quiz.ru.md) · [5–6. Код и тесты](code/)
 
 **Пререквизиты:** [базовая теория](basics.ru.md). **Время:** ~1,5 ч.
 

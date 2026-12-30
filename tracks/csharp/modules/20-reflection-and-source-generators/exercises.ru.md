@@ -8,14 +8,14 @@ slug: 20-reflection-and-source-generators
 part: 3
 tags: [reflection, attributes, expression-trees, plugins, source-generators]
 status: verified
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Упражнения: Рефлексия и генераторы кода
 
 🌐 **Русский** · [English](exercises.en.md)
 
-> Решай сам, прежде чем открывать подсказки. Решения проверены запуском (Release). Для упражнения 5 нужны два проекта: генератор (`netstandard2.0`, пакет `Microsoft.CodeAnalysis.CSharp` 4.14.0) и приложение. Запускаемых версий в `code/` пока нет (уровень 5 не создан).
+> Решай сам, прежде чем открывать подсказки. Решения проверены запуском (Release). Для упражнения 5 нужны два проекта: генератор (`netstandard2.0`, пакет `Microsoft.CodeAnalysis.CSharp` 4.14.0) и приложение. Запускаемые версии — в [code/Solutions/Solutions.cs](code/Solutions/Solutions.cs), генератор — в [code/Generator/ToStringGenerator.cs](code/Generator/ToStringGenerator.cs), тесты — в [code/Tests/SolutionsTests.cs](code/Tests/SolutionsTests.cs).
 
 ## 1. 🟢 Свойства типа
 

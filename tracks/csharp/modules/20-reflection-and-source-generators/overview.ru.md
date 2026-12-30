@@ -6,11 +6,11 @@ kind: module
 doc: overview
 slug: 20-reflection-and-source-generators
 part: 3
-levels: [1, 2, 3, 4]
+levels: [1, 2, 3, 4, 5, 6]
 tags: [reflection, attributes, expression-trees, source-generators, trimming, native-aot]
 versions: ".NET 11, C# 15; Microsoft.CodeAnalysis.CSharp 4.14.0"
-status: verified
-updated: 2026-12-22
+status: draft
+updated: 2026-12-30
 ---
 
 # Рефлексия и генераторы кода
@@ -66,8 +66,8 @@ foreach (var p in typeof(Person).GetProperties())
 | [2. Продвинутая теория](advanced.ru.md) | стоимость и кэширование, компиляция выражений, плагины, `IIncrementalGenerator` (рабочий пример), готовые генераторы, отладка |
 | [3. Экспертная теория](expert.ru.md) | метаданные, правила поиска, исполнение `Invoke`, обрезка и AOT-аннотации, загрузка сборок, устройство генератора, `MethodInvoker` и `UnsafeAccessor`, перехватчики, чек-лист code review, 17 вопросов с собеседований |
 | [4. Самопроверка](quiz.ru.md) | 11 вопросов и [5 упражнений](exercises.ru.md) с решениями |
-| 5. Запускаемые примеры | ещё не создан — `/learn csharp 20-reflection-and-source-generators level 5` |
-| 6. Тесты | ещё не создан — `/learn csharp 20-reflection-and-source-generators level 6` |
+| [5. Запускаемые примеры](code/) | `code/Examples/` и `code/Solutions/` — решение `Code.slnx` |
+| [6. Тесты](code/) | `code/Tests/` — `dotnet test` в папке `code/` |
 
 ## Связанные материалы
 
