@@ -78,6 +78,7 @@ Entity Framework Core (EF Core) — ORM для .NET: он отображает �
 - [Microsoft SQL Server](../mssql/overview.ru.md) — сервер и T-SQL
 - [SQL](../sql/overview.ru.md) — язык запросов, на который переводится LINQ
 - [Тестирование](../testing/overview.ru.md) — общие подходы к тестам
+- [03 · Отображение ORM (SQLAlchemy)](../sqlalchemy/modules/03-orm-mapping/overview.ru.md)
 
 ## Источники
 

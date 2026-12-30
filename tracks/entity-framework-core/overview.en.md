@@ -78,6 +78,7 @@ Modules are generated at detail level **6** by default (theory, self-check, runn
 - [Microsoft SQL Server](../mssql/overview.en.md) — the server and T-SQL
 - [SQL](../sql/overview.en.md) — the query language LINQ is translated to
 - [Testing](../testing/overview.en.md) — general testing approaches
+- [03 · ORM mapping (SQLAlchemy)](../sqlalchemy/modules/03-orm-mapping/overview.en.md)
 
 ## Sources
 

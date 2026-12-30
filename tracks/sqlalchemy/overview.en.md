@@ -26,6 +26,8 @@ SQLAlchemy is a [Python](../python/overview.en.md) library for relational databa
 
 Read the modules in order: `basics` first in each, then `advanced`, `expert`, the quiz and exercises if wanted. The running example is the database of the "Tea Shop" online store: products, customers, orders.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

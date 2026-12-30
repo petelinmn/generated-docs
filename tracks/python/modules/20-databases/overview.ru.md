@@ -94,3 +94,4 @@ Bob
 - Аналоги: [C#: EF Core](../../../csharp/modules/15-ef-core/overview.ru.md)
 - [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)
 - [03 · Модели и миграции (Django)](../../../django/modules/03-models-and-migrations/overview.ru.md)
+- [01 · Engine и соединения (SQLAlchemy)](../../../sqlalchemy/modules/01-engine-and-connections/overview.ru.md)
