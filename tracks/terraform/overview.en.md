@@ -6,7 +6,7 @@ kind: track
 doc: overview
 slug: terraform
 tags: [terraform, infrastructure-as-code, hcl, state]
-versions: "not fixed yet"
+versions: "Terraform 1.17"
 default_level: 4
 status: draft
 updated: 2026-12-30
@@ -20,7 +20,9 @@ updated: 2026-12-30
 
 Infrastructure as code describes servers, networks and services in files: changes are reviewed and repeated identically. Terraform compares the description with the saved state and builds a plan of actions. The open fork OpenTofu is covered where behaviour differs.
 
-> A stub for now: there is only the roadmap, no modules yet. Tool versions are fixed when the first modules are created.
+## How to read the track
+
+Read the modules in order: in each `basics` first, then `advanced`, `expert`, the quiz and exercises as wished. The through example is the infrastructure of the Tea Shop online store. The experiments need no cloud: the Terraform CLI, the built-in `terraform_data` resource and the `local` and `random` providers are enough. Unfamiliar terms are explained in the [track glossary](glossary.en.md).
 
 ## Environment
 
