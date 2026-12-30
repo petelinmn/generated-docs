@@ -8,8 +8,8 @@ slug: grpc-service
 part: 2
 tags: [grpc, grpc-web, load-balancing, http2, protobuf, interview-questions]
 versions: ".NET 11, C# 15; Grpc.AspNetCore 2.85.0, Grpc.Net.Client 2.85.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # gRPC service: scale and edges
@@ -28,7 +28,21 @@ updated: 2026-11-22
 - **API versioning.** Packages and services with a version in the name (`package demo.v1`), backward compatibility of the contract.
 - **Monitoring.** Metrics per method and status, tracing through metadata ([22](../../modules/22-observability/overview.en.md)).
 
-> ⚠️ Verify: client-side balancing, message size limit settings and gRPC-Web were not run in this material.
+Client-side balancing is turned on with a `static:///…` (or `dns:///…`) address, `StaticResolverFactory` and `RoundRobinConfig`: calls go to the servers in turn. A message above the receive limit (4 MB by default, `MaxReceiveMessageSize`) is rejected with `ResourceExhausted`. gRPC-Web is enabled with `app.UseGrpcWeb()` and `EnableGrpcWeb()`, and the client gets a `GrpcWebHandler`; calls then work over HTTP/1.1 too.
+
+## Reference
+
+| Task | Means |
+|---|---|
+| Call types | unary, server, client and bidirectional streaming |
+| Errors | `RpcException`, `StatusCode`, `Trailers` |
+| Deadline and cancellation | `deadline`, `context.CancellationToken` |
+| Metadata | `Metadata`, `context.RequestHeaders` |
+| Cross-cutting logic | `Interceptor` |
+| Authentication | `[Authorize]`, `CallCredentials` |
+| Limits | `MaxReceiveMessageSize` (4 MB), `MaxSendMessageSize` |
+| Balancing | `StaticResolverFactory`, `dns:///`, `RoundRobinConfig` |
+| Browser | `UseGrpcWeb`, `GrpcWebHandler` |
 
 ## Edges and gotchas
 
@@ -59,6 +73,15 @@ updated: 2026-11-22
 | GraphQL | flexible client queries | server complexity |
 | SignalR | two-way real-time for browsers | a .NET-centric protocol |
 | A message broker | asynchrony, reliability | not a synchronous RPC |
+
+## Code review checklist
+
+- Numbers of removed fields are reserved, and types and numbers of existing ones are unchanged.
+- Every call has a deadline, and the server passes the cancellation token on.
+- Errors are returned with a meaningful `StatusCode`, internal details do not reach the client.
+- The channel is created once and reused.
+- Client streams are finished with `CompleteAsync`, large data is sent as a stream.
+- Balancing of long-lived HTTP/2 connections is accounted for.
 
 ## Interview questions
 

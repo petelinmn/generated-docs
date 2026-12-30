@@ -8,8 +8,8 @@ slug: signalr-realtime
 part: 2
 tags: [signalr, hub-exception, streaming, reconnect, authorization, transports]
 versions: ".NET 11, C# 15; ASP.NET Core SignalR 11.0, Microsoft.AspNetCore.SignalR.Client 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Real-time with SignalR: production
@@ -79,13 +79,29 @@ conn.Closed += e => { /* give up or restart manually */ return Task.CompletedTas
 
 Verified: after the server was stopped a client with `WithAutomaticReconnect` raised the `Reconnecting` event, the state was `Reconnecting`.
 
-> ⚠️ Verify: the final move to `Closed` after attempts run out and reconnecting to a returned server were not checked; also remember that after reconnecting the `ConnectionId` is new and server groups must be restored (for example in `OnConnectedAsync`).
+When the server comes back, the client connects again and `Reconnected` fires with a new `ConnectionId`; the old groups are lost, so they are restored (for example in `OnConnectedAsync`). When the attempts run out, `Closed` fires and the state becomes `Disconnected`.
 
 ## Authorization
 
 `[Authorize]` on a hub or a method requires an authenticated user; for browser WebSockets the token is usually passed in the query string (`access_token`), because WebSocket headers are not available from JS. For token details see [JWT authentication](../jwt-auth/overview.en.md).
 
-> ⚠️ Verify: the JWT configuration for SignalR (reading `access_token` from the query in `OnMessageReceived`) was not run in this material.
+```csharp
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
+{
+    o.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var token = context.Request.Query["access_token"];
+            if (token.Count > 0 && context.HttpContext.Request.Path.StartsWithSegments("/chat"))
+                context.Token = token;
+            return Task.CompletedTask;
+        }
+    };
+});
+```
+
+The .NET client passes the token with `o.AccessTokenProvider`; without a token the connection gets `401`.
 
 ## Best practices
 

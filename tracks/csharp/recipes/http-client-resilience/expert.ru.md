@@ -8,8 +8,8 @@ slug: http-client-resilience
 part: 2
 tags: [httpclient, retry-storm, hedging, bulkhead, dns, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Http.Resilience 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Устойчивый HttpClient: масштаб и грани
@@ -27,7 +27,18 @@ updated: 2026-11-22
 - **Bulkhead.** Изолируйте пулы: отдельный клиент и лимит параллелизма на каждую зависимость, чтобы одна медленная не съела все потоки/соединения.
 - **Hedging.** Для задержечувствительных идемпотентных вызовов — второй запрос на другой экземпляр, если первый долго не отвечает (`AddStandardHedgingHandler`).
 
-> ⚠️ Проверить: `AddStandardHedgingHandler` и его настройки в этом материале не запускались — сверьтесь с документацией перед использованием.
+`AddStandardHedgingHandler` по умолчанию делает один запасной запрос через 2 с (`MaxHedgedAttempts = 1`, `Delay = 2 s`). С `Delay = 100 мс` медленный первый ответ заменяется ответом второго запроса. Задержка настраивается через `.Configure(o => o.Hedging.Delay = …)`.
+
+## Справочник
+
+| Настройка | Значение по умолчанию |
+|---|---|
+| `AddStandardResilienceHandler` | ограничитель, общий таймаут 30 с, повтор, circuit breaker, таймаут попытки 10 с |
+| `Retry` | 3 повтора, 2 с, экспоненциально, с jitter |
+| `CircuitBreaker` | 0.1, минимум 100 вызовов, окно 30 с (не меньше двух таймаутов попытки), пауза 5 с |
+| `DisableForUnsafeHttpMethods` | выключено |
+| `AddStandardHedgingHandler` | 1 запасной запрос, 2 с |
+| `AddResilienceHandler` | своя цепочка стратегий |
 
 ## Грани и подвохи
 
@@ -58,6 +69,15 @@ updated: 2026-11-22
 | Ручной Polly (`ResiliencePipeline`) | не только HTTP | нет интеграции с фабрикой «из коробки» |
 | Service mesh (Istio, Linkerd) | ретраи/CB на инфраструктуре | не видит бизнес-семантику |
 | Очередь вместо синхронного вызова | сбой не виден пользователю | асинхронность, [фоновые задачи](../background-jobs/overview.ru.md) |
+
+## Чек-лист code review
+
+- Клиент создаётся фабрикой, а не `new HttpClient()`.
+- Повторы `POST` и `PATCH` отключены или защищены ключом идемпотентности.
+- Общий таймаут укладывается в бюджет вызывающего, `HttpClient.Timeout` не обрезает конвейер.
+- `BrokenCircuitException` и `TimeoutRejectedException` обрабатываются.
+- На один вызов нет нескольких слоёв повторов.
+- Повторы и размыкания видны в логах и метриках.
 
 ## Вопросы с собеседований
 

@@ -7,8 +7,8 @@ doc: exercises
 slug: signalr-realtime
 part: 2
 tags: [signalr, hub, groups, streaming, ihubcontext]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Real-time через SignalR

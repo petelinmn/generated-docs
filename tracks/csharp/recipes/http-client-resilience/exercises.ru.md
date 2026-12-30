@@ -7,8 +7,8 @@ doc: exercises
 slug: http-client-resilience
 part: 2
 tags: [httpclient, retry, circuit-breaker, timeout, resilience]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Устойчивый HttpClient
@@ -71,9 +71,9 @@ services.AddHttpClient("c", c => c.BaseAddress = new Uri(baseUrl))
 });
 ```
 
-Проверено: `TimeoutRejectedException after 2 server calls, 633ms`. `SamplingDuration` увеличен, потому что валидатор требует, чтобы окно не было короче суммы таймаутов попыток.
+Проверено: `TimeoutRejectedException after 2 server calls, 633ms`. `SamplingDuration` увеличен, потому что валидатор требует, чтобы окно было не короче удвоенного таймаута попытки.
 
-> ⚠️ Проверить: точное правило валидации `SamplingDuration` — значение 1000 с взято из рабочего запуска, правило не проверялось по документации.
+Правило проверяется при создании клиента: `SamplingDuration` должен быть не меньше удвоенного таймаута попытки («needs to be at least double of an attempt timeout»).
 
 </details>
 

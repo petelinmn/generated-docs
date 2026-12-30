@@ -8,8 +8,8 @@ slug: file-upload
 part: 2
 tags: [file-upload, multipart-reader, antiforgery, content-sniffing, path-traversal, security]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Загрузка файлов: production
@@ -44,7 +44,7 @@ app.MapPost("/sniff", async (IFormFile file) =>
 
 Проверено: `x.exe` → `extension not allowed`; `x.png` с произвольными байтами → `content is not PNG`; настоящая PNG-сигнатура → `ok`. Это защита первого уровня: для критичных случаев (изображения, документы) используйте библиотеки разбора и антивирусное сканирование.
 
-> ⚠️ Проверить: полный набор сигнатур форматов и рекомендации по сканированию вредоносного содержимого в этом материале не запускались.
+Сигнатуры других форматов и проверки вредоносного содержимого — в [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
 
 ## Antiforgery
 
@@ -79,7 +79,7 @@ while (await reader.ReadNextSectionAsync() is { } section)
 
 Для облака файлы кладут в объектное хранилище (Azure Blob, S3): сервер выдаёт клиенту короткоживущую подписанную ссылку, и файл идёт мимо вашего API.
 
-> ⚠️ Проверить: API облачных SDK (Azure Blob/S3) и подписанные ссылки в этом материале не запускались.
+Как выдаются такие ссылки: [SAS в Azure Storage](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview), [presigned URL в Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html).
 
 ## Ошибки клиента и ответы
 

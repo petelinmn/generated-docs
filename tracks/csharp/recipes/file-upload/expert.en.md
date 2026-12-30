@@ -8,8 +8,8 @@ slug: file-upload
 part: 2
 tags: [file-upload, resumable-upload, presigned-url, object-storage, range-requests, interview-questions]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # File upload: scale and edges
@@ -29,7 +29,19 @@ updated: 2026-11-22
 - **Deduplication and hashes.** A content hash (SHA-256) as the key — identical files are stored once.
 - **Cleanup.** Unfinished uploads and "orphaned" files are removed by a background job.
 
-> ⚠️ Verify: tus, S3 multipart upload and signed links were not run in this material; check the documentation of your chosen storage.
+Protocol descriptions: [tus](https://tus.io/protocols/resumable-upload), [S3 multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html).
+
+## Reference
+
+| Task | Means |
+|---|---|
+| A file from a form | `IFormFile`, `IFormFileCollection` |
+| Streaming form reading | `MultipartReader` |
+| The body as a stream | `HttpRequest.Body` |
+| Body limit | `Kestrel.Limits.MaxRequestBodySize`, `[RequestSizeLimit]` |
+| Form limits | `FormOptions.MultipartBodyLengthLimit` |
+| Return a file | `Results.File`, `enableRangeProcessing` |
+| CSRF | `AddAntiforgery`, `UseAntiforgery`, `DisableAntiforgery` |
 
 ## Edges and gotchas
 
@@ -60,6 +72,15 @@ updated: 2026-11-22
 | `MultipartReader` | stream + metadata | more code |
 | Direct upload to object storage | scale, no load on the API | signed links, callbacks |
 | Resumable upload (tus) | reliable for big files | more complex client and server |
+
+## Code review checklist
+
+- The server generates the file name on disk; the client's path is not used.
+- Size, extension and content are checked; the type list is an allow-list.
+- Files are stored outside the web root and served as `attachment` after a permission check.
+- Large files are not read into memory, and a cancelled request removes the partial file.
+- `DisableAntiforgery` is used only where authentication is not cookie based.
+- There are quotas and cleanup of orphaned files.
 
 ## Interview questions
 

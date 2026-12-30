@@ -8,8 +8,8 @@ slug: pagination-filtering
 part: 2
 tags: [pagination, keyset-pagination, dynamic-filtering, sorting, search, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.EntityFrameworkCore.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Pagination and filtering: scale and edges
@@ -29,7 +29,20 @@ updated: 2026-11-22
 - **Dynamic filters.** An allow-list of fields and operators; do not accept field names/expressions from the client directly.
 - **Big exports.** For export — streaming reads (`AsAsyncEnumerable`) or a keyset walk in batches, not one page of a million rows.
 
-> ⚠️ Verify: full-text search performance and specific engine settings were not measured in this material.
+Full-text search capabilities depend on the DBMS: see [PostgreSQL](../../../postgresql/overview.en.md) and [OpenSearch](../../../opensearch/overview.en.md).
+
+## Reference
+
+| Technique | EF Core means |
+|---|---|
+| Offset | `OrderBy` + `Skip` + `Take` |
+| Keyset | `Where(key > last)` + `OrderBy` + `Take` |
+| Composite key | `ThenBy` and the condition `a > x || (a == x && id > y)` |
+| Is there a next page | `Take(size + 1)` |
+| Total count | `CountAsync`, only when needed |
+| Read only | `AsNoTracking`, a `Select` projection |
+| Stream for export | `AsAsyncEnumerable` |
+| Index for the filter and sort | `HasIndex(p => new { p.Category, p.Id })` |
 
 ## Edges and gotchas
 
@@ -60,6 +73,15 @@ updated: 2026-11-22
 | Search-after in a search engine | scale, relevance | infrastructure |
 | GraphQL connections (Relay) | standardized cursors | a separate stack |
 | Load everything and paginate on the client | the simplest | only for small sets |
+
+## Code review checklist
+
+- The sort ends with a unique key.
+- The page size has an upper bound, the cursor is validated and yields `400`, not `500`.
+- Filters and sorts are chosen from a predefined list.
+- Every allowed combination has an index, and the query plan is checked.
+- `COUNT` is not run where a next-page flag is enough.
+- The owner or tenant filter is applied before pagination and does not depend on client parameters.
 
 ## Interview questions
 

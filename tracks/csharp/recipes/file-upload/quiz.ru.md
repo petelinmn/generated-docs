@@ -7,8 +7,8 @@ doc: quiz
 slug: file-upload
 part: 2
 tags: [file-upload, iformfile, multipart, path-traversal, range-requests]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: Загрузка файлов

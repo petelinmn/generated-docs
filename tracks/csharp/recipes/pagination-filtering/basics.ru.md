@@ -8,8 +8,8 @@ slug: pagination-filtering
 part: 2
 tags: [pagination, filtering, ef-core, offset-pagination, keyset-pagination, linq]
 versions: ".NET 11, C# 15; Microsoft.EntityFrameworkCore.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Пагинация и фильтрация: минимальное решение

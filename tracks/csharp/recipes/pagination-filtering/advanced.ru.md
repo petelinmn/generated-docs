@@ -8,8 +8,8 @@ slug: pagination-filtering
 part: 2
 tags: [pagination, keyset-pagination, cursor, ef-core, api-design, performance]
 versions: ".NET 11, C# 15; Microsoft.EntityFrameworkCore.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Пагинация и фильтрация: production
@@ -81,7 +81,7 @@ Keyset быстр только при индексе, соответствующ
 modelBuilder.Entity<Product>().HasIndex(p => new { p.Category, p.Id });
 ```
 
-> ⚠️ Проверить: влияние конкретных индексов на планы запросов в этом материале не измерялось — проверяйте `EXPLAIN` вашей СУБД.
+В SQLite это видно по `EXPLAIN QUERY PLAN`: без индекса запрос с составным ключом даёт `SCAN Products` и `USE TEMP B-TREE FOR ORDER BY`, с индексом `(Price, Id)` — `SEARCH Products USING INDEX`. В своей СУБД проверяйте план на данных, близких к рабочим.
 
 ## Offset или keyset
 

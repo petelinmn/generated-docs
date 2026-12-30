@@ -8,8 +8,8 @@ slug: grpc-service
 part: 2
 tags: [grpc, deadline, rpc-exception, metadata, status-codes]
 versions: ".NET 11, C# 15; Grpc.AspNetCore 2.85.0, Grpc.Net.Client 2.85.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # gRPC service: production
@@ -67,7 +67,21 @@ await client.SayHelloAsync(req, headers: md);
 
 Verified: the server saw `x-trace = abc`. An authentication token is passed in the `authorization` metadata (see [JWT authentication](../jwt-auth/overview.en.md)).
 
-> ⚠️ Verify: the JWT authentication setup for gRPC (`[Authorize]` on the service, `CallCredentials` on the client) was not run in this material.
+The server is configured like an ordinary API: `AddJwtBearer`, `UseAuthentication`, `UseAuthorization` and `[Authorize]` on the method; without a token the call gets `Unauthenticated`. The client adds the token with `CallCredentials`:
+
+```csharp
+var credentials = CallCredentials.FromInterceptor((context, metadata) =>
+{
+    metadata.Add("Authorization", "Bearer " + token);
+    return Task.CompletedTask;
+});
+var channel = GrpcChannel.ForAddress(address, new GrpcChannelOptions
+{
+    Credentials = ChannelCredentials.Create(ChannelCredentials.SecureSsl, credentials)
+});
+```
+
+Credentials are not sent over HTTP without TLS: a local check uses `ChannelCredentials.Insecure` and `UnsafeUseInsecureChannelCallCredentials = true`.
 
 ## Streams
 
@@ -81,7 +95,17 @@ Interceptors (`Interceptor`) are middleware for gRPC: logging, metrics, authenti
 builder.Services.AddGrpc(o => o.Interceptors.Add<LoggingInterceptor>());
 ```
 
-> ⚠️ Verify: the interceptor API (`Interceptor`, the `UnaryServerHandler` methods and others) was not run in this material — check the documentation.
+```csharp
+class LoggingInterceptor(ILogger<LoggingInterceptor> logger) : Interceptor
+{
+    public override async Task<TResponse> UnaryServerHandler<TRequest, TResponse>(
+        TRequest request, ServerCallContext context, UnaryServerMethod<TRequest, TResponse> continuation)
+    {
+        logger.LogInformation("gRPC {Method}", context.Method);   // e.g. /demo.Greeter/SayHello
+        return await continuation(request, context);
+    }
+}
+```
 
 ## Contract evolution
 

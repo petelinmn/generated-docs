@@ -8,8 +8,8 @@ slug: grpc-service
 part: 2
 tags: [grpc, deadline, rpc-exception, metadata, status-codes]
 versions: ".NET 11, C# 15; Grpc.AspNetCore 2.85.0, Grpc.Net.Client 2.85.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # gRPC-сервис: production
@@ -67,7 +67,21 @@ await client.SayHelloAsync(req, headers: md);
 
 Проверено: сервер увидел `x-trace = abc`. Токен аутентификации передают в метаданных `authorization` (см. [JWT-аутентификация](../jwt-auth/overview.ru.md)).
 
-> ⚠️ Проверить: настройку JWT-аутентификации для gRPC (`[Authorize]` на сервисе, `CallCredentials` на клиенте) в этом материале не запускали.
+Сервер настраивается как обычный API: `AddJwtBearer`, `UseAuthentication`, `UseAuthorization` и `[Authorize]` на методе; без токена вызов получает `Unauthenticated`. Клиент добавляет токен через `CallCredentials`:
+
+```csharp
+var credentials = CallCredentials.FromInterceptor((context, metadata) =>
+{
+    metadata.Add("Authorization", "Bearer " + token);
+    return Task.CompletedTask;
+});
+var channel = GrpcChannel.ForAddress(address, new GrpcChannelOptions
+{
+    Credentials = ChannelCredentials.Create(ChannelCredentials.SecureSsl, credentials)
+});
+```
+
+По HTTP без TLS учётные данные не отправляются: для локальной проверки берут `ChannelCredentials.Insecure` и `UnsafeUseInsecureChannelCallCredentials = true`.
 
 ## Стримы
 
@@ -81,7 +95,17 @@ await client.SayHelloAsync(req, headers: md);
 builder.Services.AddGrpc(o => o.Interceptors.Add<LoggingInterceptor>());
 ```
 
-> ⚠️ Проверить: API перехватчиков (`Interceptor`, методы `UnaryServerHandler` и др.) в этом материале не запускалось — сверьтесь с документацией.
+```csharp
+class LoggingInterceptor(ILogger<LoggingInterceptor> logger) : Interceptor
+{
+    public override async Task<TResponse> UnaryServerHandler<TRequest, TResponse>(
+        TRequest request, ServerCallContext context, UnaryServerMethod<TRequest, TResponse> continuation)
+    {
+        logger.LogInformation("gRPC {Method}", context.Method);   // e.g. /demo.Greeter/SayHello
+        return await continuation(request, context);
+    }
+}
+```
 
 ## Эволюция контракта
 

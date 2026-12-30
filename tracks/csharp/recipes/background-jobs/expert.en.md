@@ -8,8 +8,8 @@ slug: background-jobs
 part: 2
 tags: [background-service, hangfire, quartz, outbox, durable-queue, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Background jobs: scale and edges
@@ -32,7 +32,20 @@ An in-process queue **does not survive a restart**: on a crash or deploy all unp
 | long and resource-hungry jobs | a separate worker process (Worker Service, container, Kubernetes Job/CronJob) |
 | only "fire and forget", loss is acceptable | `Channel<T>` + `BackgroundService` |
 
-> ⚠️ Verify: the capabilities of Hangfire/Quartz.NET (storages, API) were not run in this material — choose by their documentation.
+The capabilities and storages of these libraries are described in the [Hangfire](https://docs.hangfire.io/en/latest/) and [Quartz.NET](https://www.quartz-scheduler.net/documentation/) documentation.
+
+## Reference
+
+| Type or setting | Purpose |
+|---|---|
+| `IHostedService` | `StartAsync` and `StopAsync` |
+| `IHostedLifecycleService` | stages before and after start and stop |
+| `BackgroundService` | a long loop in `ExecuteAsync` |
+| `PeriodicTimer` | periodic runs without overlap |
+| `Channel.CreateBounded` | a queue with `FullMode`: `Wait`, `DropWrite`, `DropOldest`, `DropNewest` |
+| `HostOptions.ShutdownTimeout` | how long the host waits for shutdown |
+| `HostOptions.BackgroundServiceExceptionBehavior` | `StopHost` (default) or `Ignore` |
+| `IServiceScopeFactory` | scoped dependencies inside a service |
 
 ## Edges and gotchas
 
@@ -63,6 +76,15 @@ An in-process queue **does not survive a restart**: on a crash or deploy all unp
 | A message broker | scale, retries, service decoupling | infrastructure |
 | Hangfire/Quartz | schedule, retries, dashboard | a dependency and storage |
 | Kubernetes CronJob | isolation, separate scaling | operational complexity |
+
+## Code review checklist
+
+- The stopping token is passed to every await, and `OperationCanceledException` is not treated as an error.
+- A failure of one unit of work is caught and logged, and the loop goes on.
+- Scoped dependencies come from a new scope for each job.
+- The queue is bounded, and the overflow mode is chosen deliberately.
+- Losing jobs on restart is acceptable, otherwise a durable queue is needed.
+- A periodic job on several instances does not run twice with harmful effects.
 
 ## Interview questions
 

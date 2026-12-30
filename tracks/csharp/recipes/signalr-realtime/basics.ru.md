@@ -8,8 +8,8 @@ slug: signalr-realtime
 part: 2
 tags: [signalr, real-time, websockets, hub, notifications]
 versions: ".NET 11, C# 15; ASP.NET Core SignalR 11.0, Microsoft.AspNetCore.SignalR.Client 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Real-time через SignalR: минимальное решение
@@ -52,7 +52,14 @@ await conn.InvokeAsync("Send", "ann", "hello all");
 
 Для браузера используют JavaScript-клиент `@microsoft/signalr`; API аналогичен (`on`, `invoke`, `start`).
 
-> ⚠️ Проверить: JavaScript-клиент в этом материале не запускался; сверьтесь с документацией клиента.
+```js
+import * as signalR from "@microsoft/signalr";
+
+const connection = new signalR.HubConnectionBuilder().withUrl("/chat").withAutomaticReconnect().build();
+connection.on("Message", (user, message) => console.log(`${user}: ${message}`));
+await connection.start();
+await connection.invoke("Send", "ann", "hello all");
+```
 
 Проверено запуском (три .NET-клиента `ann`, `bob`, `cid` и сервер в одном процессе):
 

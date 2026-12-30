@@ -7,8 +7,8 @@ doc: exercises
 slug: rate-limiting
 part: 2
 tags: [rate-limiting, fixed-window, token-bucket, partitioned-limiter, concurrency-limiter]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Exercises: Rate limiting

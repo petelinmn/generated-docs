@@ -8,8 +8,8 @@ slug: background-jobs
 part: 2
 tags: [background-service, hangfire, quartz, outbox, durable-queue, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Фоновые задачи: масштаб и грани
@@ -32,7 +32,20 @@ updated: 2026-11-22
 | долгие и ресурсоёмкие задания | отдельный процесс-воркер (Worker Service, контейнер, Kubernetes Job/CronJob) |
 | только «выстрелил и забыл», потеря допустима | `Channel<T>` + `BackgroundService` |
 
-> ⚠️ Проверить: возможности Hangfire/Quartz.NET (хранилища, API) в этом материале не запускались — выбирайте по их документации.
+Возможности и хранилища этих библиотек описаны в документации [Hangfire](https://docs.hangfire.io/en/latest/) и [Quartz.NET](https://www.quartz-scheduler.net/documentation/).
+
+## Справочник
+
+| Тип или настройка | Назначение |
+|---|---|
+| `IHostedService` | `StartAsync` и `StopAsync` |
+| `IHostedLifecycleService` | этапы до и после запуска и остановки |
+| `BackgroundService` | длительный цикл в `ExecuteAsync` |
+| `PeriodicTimer` | периодический запуск без наложения |
+| `Channel.CreateBounded` | очередь с `FullMode`: `Wait`, `DropWrite`, `DropOldest`, `DropNewest` |
+| `HostOptions.ShutdownTimeout` | сколько хост ждёт остановки |
+| `HostOptions.BackgroundServiceExceptionBehavior` | `StopHost` (по умолчанию) или `Ignore` |
+| `IServiceScopeFactory` | scoped-зависимости внутри службы |
 
 ## Грани и подвохи
 
@@ -63,6 +76,15 @@ updated: 2026-11-22
 | Брокер сообщений | масштаб, повторы, разделение сервисов | инфраструктура |
 | Hangfire/Quartz | расписание, ретраи, дашборд | зависимость и хранилище |
 | Kubernetes CronJob | изоляция, масштабирование отдельно | операционная сложность |
+
+## Чек-лист code review
+
+- Токен остановки передан во все ожидания, `OperationCanceledException` не считается ошибкой.
+- Ошибка одной единицы работы перехватывается и логируется, цикл продолжается.
+- Scoped-зависимости берутся из новой области на каждую задачу.
+- Очередь ограничена, режим переполнения выбран осознанно.
+- Потеря задач при перезапуске допустима, иначе нужна устойчивая очередь.
+- Периодическая задача на нескольких экземплярах не выполняется дважды с вредными последствиями.
 
 ## Вопросы с собеседований
 

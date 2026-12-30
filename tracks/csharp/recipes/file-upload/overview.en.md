@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [file-upload, iformfile, multipart, streaming, range-requests, path-traversal]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-30
+status: verified
+updated: 2026-12-30
 ---
 
 # File upload

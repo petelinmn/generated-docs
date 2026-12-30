@@ -8,8 +8,8 @@ slug: background-jobs
 part: 2
 tags: [background-service, hosted-service, periodic-timer, channel, aspnet-core]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Фоновые задачи: минимальное решение

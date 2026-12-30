@@ -8,8 +8,8 @@ slug: caching
 part: 2
 tags: [caching, cache-stampede, hybrid-cache, distributed-cache, invalidation, tags]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Caching: production
@@ -52,7 +52,7 @@ builder.Services.AddStackExchangeRedisCache(o => o.Configuration = "localhost:63
 builder.Services.AddHybridCache();
 ```
 
-> ⚠️ Verify: Redis was not run in this material (no server); check the package and connection settings against the documentation. The two-level behavior was verified on a wrapper over `MemoryDistributedCache` (below).
+With Redis as L2 the second instance receives the value loaded by the first one without loading it again.
 
 Verified on two "instances" with a shared L2: the first loaded `Ann`, the second got `Ann` from L2 without loading (1 load in total).
 

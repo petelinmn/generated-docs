@@ -8,8 +8,8 @@ slug: signalr-realtime
 part: 2
 tags: [signalr, backplane, redis, scale-out, sticky-sessions, interview-questions]
 versions: ".NET 11, C# 15; ASP.NET Core SignalR 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Real-time with SignalR: scale and edges
@@ -28,7 +28,21 @@ updated: 2026-11-22
 - **A managed service.** Azure SignalR Service moves holding connections out of your application.
 - **A source of events.** Broadcasting from business events (a bus, a DB trigger, a background job) is a separate responsibility ([Background jobs](../background-jobs/overview.en.md)).
 
-> ⚠️ Verify: a Redis backplane, Azure SignalR Service, sticky sessions and `SkipNegotiation` were not run in this material; check the "SignalR scale-out" and "Host and scale" documentation.
+A Redis backplane is added with `AddSignalR().AddStackExchangeRedis(connectionString)`: `Clients.All` on one server reaches the clients of another. With `SkipNegotiation = true` (WebSockets only) the client's `ConnectionId` is `null`. On sticky sessions and Azure SignalR Service: [SignalR scale-out](https://learn.microsoft.com/en-us/aspnet/core/signalr/scale).
+
+## Reference
+
+| Task | Means |
+|---|---|
+| Recipients | `Clients.All`, `Caller`, `Others`, `Client`, `Group`, `User` |
+| Groups | `Groups.AddToGroupAsync`, `RemoveFromGroupAsync` |
+| Lifecycle | `OnConnectedAsync`, `OnDisconnectedAsync` |
+| Outside a hub | `IHubContext<THub>` |
+| Streams | `IAsyncEnumerable<T>`, `ChannelReader<T>` |
+| Transports | WebSockets, Server-Sent Events, Long Polling |
+| Reconnecting | `WithAutomaticReconnect`, `Reconnecting`, `Reconnected`, `Closed` |
+| Token | `AccessTokenProvider`, `access_token` in `OnMessageReceived` |
+| Several servers | `AddStackExchangeRedis` |
 
 ## Edges and gotchas
 
@@ -38,9 +52,7 @@ updated: 2026-11-22
 
 **3. Exceptions are hidden.** Verified: an ordinary exception gives a generic message, `HubException` gets through as text ([production](advanced.en.md#hub-errors)).
 
-**4. After reconnecting — a new connection.** According to the documentation, on automatic reconnect the `ConnectionId` is new, and group membership is tied to the connection and disappears with it; only the firing of `Reconnecting` after a server stop was verified.
-
-> ⚠️ Verify: the `ConnectionId` change and the loss of groups after `Reconnected` were not reproduced in this material.
+**4. After reconnecting — a new connection.** On automatic reconnect the `ConnectionId` is new, and group membership is tied to the connection and disappears with it: after the server returns, messages to the former group no longer reach the client.
 
 **5. Messages are not guaranteed to be delivered.** It is not a queue: an offline client misses the message. You need history (a DB) and "catching up" after reconnecting.
 
@@ -62,6 +74,15 @@ updated: 2026-11-22
 | Long polling / short polling | works everywhere | load and latency |
 | Push notifications (FCM/APNs) | reach a closed app | an external service |
 | A broker (MQTT etc.) | devices/IoT | separate infrastructure |
+
+## Code review checklist
+
+- The user comes from `Context.User`, not from client parameters; joining a group checks permissions.
+- No state is kept in hub fields.
+- The client restores subscriptions after `Reconnected` and catches up on missed data from storage.
+- `HubException` is thrown for the client, `EnableDetailedErrors` is off.
+- With several instances a backplane and, if needed, sticky sessions are configured.
+- The query-string token is short-lived and does not reach the logs.
 
 ## Interview questions
 
@@ -109,7 +130,7 @@ No. An offline client loses messages; you need history and catching up after rec
 
 <details><summary>8. How does automatic reconnecting work?</summary>
 
-`WithAutomaticReconnect()`: the events `Reconnecting`/`Reconnected`/`Closed`; the `ConnectionId` after reconnecting is new (per the documentation; the firing of `Reconnecting` is verified).
+`WithAutomaticReconnect()`: the events `Reconnecting`/`Reconnected`/`Closed`; the `ConnectionId` after reconnecting is new.
 
 </details>
 

@@ -8,8 +8,8 @@ slug: rate-limiting
 part: 2
 tags: [rate-limiting, distributed-rate-limiting, redis, api-gateway, token-bucket, interview-questions]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Rate limiting: scale and edges
@@ -29,6 +29,18 @@ The built-in limiters keep counters **in process memory**. With N instances behi
 - **Dividing the limit** among instances (limit/N): approximate and simple.
 
 The built-in middleware gives only local protection for an instance — enough as a "fuse" against overload, but not as an exact client quota.
+
+## Reference
+
+| Setting | Meaning |
+|---|---|
+| `RejectionStatusCode` | **503** by default, so `429` is set explicitly |
+| `AddFixedWindowLimiter`, `AddSlidingWindowLimiter`, `AddTokenBucketLimiter`, `AddConcurrencyLimiter` | named policies |
+| `AddPolicy` + `RateLimitPartition` | a separate limit per key |
+| `GlobalLimiter` | a limit on all requests; `CreateChained` combines several, the strictest one triggers |
+| `RequireRateLimiting`, `DisableRateLimiting` | attach and detach on an endpoint (the global limit is disabled too) |
+| `QueueLimit`, `QueueProcessingOrder` | a queue instead of an immediate rejection |
+| `OnRejected` | the `Retry-After` header, logging |
 
 ## Edges and gotchas
 
@@ -58,6 +70,15 @@ The built-in middleware gives only local protection for an instance — enough a
 | Caching | fewer backend requests without rejections |
 | Backpressure (queues, `Channel<T>`) | smoothing inside the system |
 | Bulkhead (pool isolation) | one part's failure does not sink the rest |
+
+## Code review checklist
+
+- A rejection answers `429` with `Retry-After`, not the default `503`.
+- The partition key comes from trusted data (the user, a verified IP), not from a header the client sets itself.
+- Behind a proxy `UseForwardedHeaders` is configured with a list of trusted proxies.
+- The number of distinct keys is bounded: random values do not inflate memory.
+- Health checks are excluded, and sign-in has a stricter limit.
+- The number of instances is accounted for: a local limit is not presented as an exact quota.
 
 ## Interview questions
 

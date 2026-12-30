@@ -135,7 +135,7 @@ updated: 2026-12-30
 
 <details><summary>Answer</summary>
 
-**B.** Per the Testcontainers documentation (not reproduced in this environment).
+**B.** Ryuk removes the containers, networks and volumes of the session when the test process can no longer do it itself.
 → [Expert](expert.en.md#internals)
 
 </details>

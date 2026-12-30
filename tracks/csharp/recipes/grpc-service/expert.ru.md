@@ -8,8 +8,8 @@ slug: grpc-service
 part: 2
 tags: [grpc, grpc-web, load-balancing, http2, protobuf, interview-questions]
 versions: ".NET 11, C# 15; Grpc.AspNetCore 2.85.0, Grpc.Net.Client 2.85.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # gRPC-сервис: масштаб и грани
@@ -28,7 +28,21 @@ updated: 2026-11-22
 - **Версионирование API.** Пакеты и сервисы с версией в имени (`package demo.v1`), обратная совместимость контракта.
 - **Мониторинг.** Метрики по методам и статусам, трассировка через метаданные ([22](../../modules/22-observability/overview.ru.md)).
 
-> ⚠️ Проверить: клиентская балансировка, настройки лимитов размера сообщений и gRPC-Web в этом материале не запускались.
+Клиентская балансировка включается адресом `static:///…` (или `dns:///…`), `StaticResolverFactory` и `RoundRobinConfig`: вызовы по очереди идут на разные серверы. Сообщение больше лимита приёма (по умолчанию 4 МБ, `MaxReceiveMessageSize`) отклоняется со статусом `ResourceExhausted`. gRPC-Web включают `app.UseGrpcWeb()` и `EnableGrpcWeb()`, а клиенту дают `GrpcWebHandler`; тогда вызовы проходят и по HTTP/1.1.
+
+## Справочник
+
+| Задача | Средство |
+|---|---|
+| Виды вызовов | унарный, серверный, клиентский и двусторонний поток |
+| Ошибки | `RpcException`, `StatusCode`, `Trailers` |
+| Срок и отмена | `deadline`, `context.CancellationToken` |
+| Метаданные | `Metadata`, `context.RequestHeaders` |
+| Сквозная логика | `Interceptor` |
+| Аутентификация | `[Authorize]`, `CallCredentials` |
+| Лимиты | `MaxReceiveMessageSize` (4 МБ), `MaxSendMessageSize` |
+| Балансировка | `StaticResolverFactory`, `dns:///`, `RoundRobinConfig` |
+| Браузер | `UseGrpcWeb`, `GrpcWebHandler` |
 
 ## Грани и подвохи
 
@@ -59,6 +73,15 @@ updated: 2026-11-22
 | GraphQL | гибкие выборки клиента | сложность сервера |
 | SignalR | двусторонний real-time для браузера | .NET-центричный протокол |
 | Брокер сообщений | асинхронность, надёжность | не синхронный RPC |
+
+## Чек-лист code review
+
+- Номера удалённых полей зарезервированы, типы и номера существующих не менялись.
+- У каждого вызова есть deadline, а сервер передаёт токен отмены дальше.
+- Ошибки возвращаются осмысленным `StatusCode`, внутренние детали не уходят клиенту.
+- Канал создаётся один раз и переиспользуется.
+- Клиентские потоки завершаются `CompleteAsync`, большие данные передаются потоком.
+- Учтена балансировка долгоживущих соединений HTTP/2.
 
 ## Вопросы с собеседований
 

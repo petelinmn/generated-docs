@@ -7,8 +7,8 @@ doc: quiz
 slug: background-jobs
 part: 2
 tags: [background-service, hosted-service, channel, graceful-shutdown]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Quiz: Background jobs

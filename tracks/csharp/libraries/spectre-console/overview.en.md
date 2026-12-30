@@ -19,7 +19,7 @@ updated: 2026-12-30
 
 ## In a nutshell
 
-Spectre.Console is a library for beautiful console applications: markup (colors and styles), tables, trees, panels, charts, progress, interactive prompts and command parsing (`Spectre.Console.Cli`). Everything is built from `IRenderable` and adapts to the terminal's capabilities. For tests there is `TestConsole`. How progress looks in a live terminal and `--help` were not run in this material.
+Spectre.Console is a library for beautiful console applications: markup (colors and styles), tables, trees, panels, charts, progress, interactive prompts and command parsing (`Spectre.Console.Cli`). Everything is built from `IRenderable` and adapts to the terminal's capabilities. For tests there is `TestConsole`.
 
 ## Key ideas
 

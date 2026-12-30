@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [caching, memory-cache, hybrid-cache, output-cache, cache-stampede, redis]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
-status: draft
-updated: 2026-11-26
+status: verified
+updated: 2026-12-30
 ---
 
 # Caching
@@ -19,7 +19,7 @@ updated: 2026-11-26
 
 ## In a nutshell
 
-A recipe: do not compute the same thing twice. `IMemoryCache` is a simple local cache; `HybridCache` is L1 in memory plus an optional shared L2 (`IDistributedCache`, for example Redis), stampede protection and tags; output caching caches ready HTTP responses. The main risks are stale data, a stampede and inconsistency between instances. Redis was not run in this material.
+A recipe: do not compute the same thing twice. `IMemoryCache` is a simple local cache; `HybridCache` is L1 in memory plus an optional shared L2 (`IDistributedCache`, for example Redis), stampede protection and tags; output caching caches ready HTTP responses. The main risks are stale data, a stampede and inconsistency between instances.
 
 ## Key ideas
 

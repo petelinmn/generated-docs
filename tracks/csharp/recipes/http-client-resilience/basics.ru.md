@@ -8,8 +8,8 @@ slug: http-client-resilience
 part: 2
 tags: [httpclient, ihttpclientfactory, retry, resilience, polly, timeout]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Http.Resilience 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Устойчивый HttpClient: минимальное решение

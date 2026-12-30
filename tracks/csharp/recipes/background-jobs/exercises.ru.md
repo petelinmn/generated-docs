@@ -7,8 +7,8 @@ doc: exercises
 slug: background-jobs
 part: 2
 tags: [background-service, channel, periodic-timer, graceful-shutdown, host-options]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Фоновые задачи

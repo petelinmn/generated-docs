@@ -7,8 +7,8 @@ doc: exercises
 slug: file-upload
 part: 2
 tags: [file-upload, iformfile, streaming, multipart-reader, range-requests]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Загрузка файлов

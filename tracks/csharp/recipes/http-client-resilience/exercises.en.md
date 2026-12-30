@@ -7,8 +7,8 @@ doc: exercises
 slug: http-client-resilience
 part: 2
 tags: [httpclient, retry, circuit-breaker, timeout, resilience]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Exercises: Resilient HttpClient
@@ -71,9 +71,9 @@ Verified: `standard flaky: 200 after 3 server calls`.
 });
 ```
 
-Verified: `TimeoutRejectedException after 2 server calls, 633ms`. `SamplingDuration` was raised because the validator requires the window not to be shorter than the attempt timeouts.
+Verified: `TimeoutRejectedException after 2 server calls, 633ms`. `SamplingDuration` was raised because the validator requires the window to be at least double the attempt timeout.
 
-> ⚠️ Verify: the exact `SamplingDuration` validation rule — the 1000 s value comes from a working run, the rule was not checked against the documentation.
+The rule is checked when the client is created: `SamplingDuration` must be at least double the attempt timeout ("needs to be at least double of an attempt timeout").
 
 </details>
 

@@ -8,8 +8,8 @@ slug: file-upload
 part: 2
 tags: [file-upload, multipart-reader, antiforgery, content-sniffing, path-traversal, security]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # File upload: production
@@ -44,7 +44,7 @@ app.MapPost("/sniff", async (IFormFile file) =>
 
 Verified: `x.exe` → `extension not allowed`; `x.png` with arbitrary bytes → `content is not PNG`; a real PNG signature → `ok`. This is first-level protection: for critical cases (images, documents) use parsing libraries and antivirus scanning.
 
-> ⚠️ Verify: the full set of format signatures and recommendations on scanning for malicious content were not run in this material.
+Signatures of other formats and malware checks are covered by the [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
 
 ## Antiforgery
 
@@ -79,7 +79,7 @@ Verified: a form with two files (`a.bin` — 1000 bytes, `b.bin` — 50 bytes) w
 
 In the cloud files go to object storage (Azure Blob, S3): the server hands the client a short-lived signed link, and the file bypasses your API.
 
-> ⚠️ Verify: cloud SDK APIs (Azure Blob/S3) and signed links were not run in this material.
+How such links are issued: [SAS in Azure Storage](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview), [presigned URLs in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html).
 
 ## Client errors and responses
 

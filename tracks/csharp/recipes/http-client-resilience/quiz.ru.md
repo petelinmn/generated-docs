@@ -7,8 +7,8 @@ doc: quiz
 slug: http-client-resilience
 part: 2
 tags: [httpclient, retry, circuit-breaker, timeout, ihttpclientfactory]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: Устойчивый HttpClient

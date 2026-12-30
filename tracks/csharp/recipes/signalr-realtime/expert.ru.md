@@ -8,8 +8,8 @@ slug: signalr-realtime
 part: 2
 tags: [signalr, backplane, redis, scale-out, sticky-sessions, interview-questions]
 versions: ".NET 11, C# 15; ASP.NET Core SignalR 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Real-time через SignalR: масштаб и грани
@@ -28,7 +28,21 @@ updated: 2026-11-22
 - **Управляемый сервис.** Azure SignalR Service выносит удержание соединений из вашего приложения.
 - **Источник событий.** Рассылка из бизнес-событий (шина, БД-триггер, фоновая задача) — отдельная ответственность ([Фоновые задачи](../background-jobs/overview.ru.md)).
 
-> ⚠️ Проверить: backplane на Redis, Azure SignalR Service, sticky sessions и `SkipNegotiation` в этом материале не запускались; сверьтесь с документацией «SignalR scale-out» и «Host and scale».
+Redis-backplane подключается строкой `AddSignalR().AddStackExchangeRedis(connectionString)`: `Clients.All` на одном сервере доходит до клиентов другого. При `SkipNegotiation = true` (только WebSockets) `ConnectionId` на клиенте равен `null`. Про sticky sessions и Azure SignalR Service: [масштабирование SignalR](https://learn.microsoft.com/en-us/aspnet/core/signalr/scale).
+
+## Справочник
+
+| Задача | Средство |
+|---|---|
+| Кому отправить | `Clients.All`, `Caller`, `Others`, `Client`, `Group`, `User` |
+| Группы | `Groups.AddToGroupAsync`, `RemoveFromGroupAsync` |
+| Жизненный цикл | `OnConnectedAsync`, `OnDisconnectedAsync` |
+| Вне хаба | `IHubContext<THub>` |
+| Потоки | `IAsyncEnumerable<T>`, `ChannelReader<T>` |
+| Транспорты | WebSockets, Server-Sent Events, Long Polling |
+| Переподключение | `WithAutomaticReconnect`, `Reconnecting`, `Reconnected`, `Closed` |
+| Токен | `AccessTokenProvider`, `access_token` в `OnMessageReceived` |
+| Несколько серверов | `AddStackExchangeRedis` |
 
 ## Грани и подвохи
 
@@ -38,9 +52,7 @@ updated: 2026-11-22
 
 **3. Исключения скрыты.** Проверено: обычное исключение даёт общее сообщение, `HubException` — доходит текстом ([production](advanced.ru.md#ошибки-хаба)).
 
-**4. После переподключения — новое соединение.** По документации, при автоматическом переподключении `ConnectionId` новый, а членство в группах привязано к соединению и пропадает; проверено только срабатывание `Reconnecting` после остановки сервера.
-
-> ⚠️ Проверить: смену `ConnectionId` и потерю групп после `Reconnected` в этом материале не воспроизводили.
+**4. После переподключения — новое соединение.** При автоматическом переподключении `ConnectionId` новый, а членство в группах привязано к соединению и пропадает: после возвращения сервера сообщения в прежнюю группу клиенту не приходят.
 
 **5. Сообщения не гарантированно доставлены.** Это не очередь: клиент в оффлайне сообщение пропустит. Нужна история (БД) и «догрузка» после переподключения.
 
@@ -62,6 +74,15 @@ updated: 2026-11-22
 | Long polling / короткий опрос | работает везде | нагрузка и задержка |
 | Push-уведомления (FCM/APNs) | доходят при закрытом приложении | внешний сервис |
 | Брокер (MQTT и др.) | устройства/IoT | отдельная инфраструктура |
+
+## Чек-лист code review
+
+- Пользователь берётся из `Context.User`, а не из параметров клиента; вход в группу проверяет права.
+- Состояние не хранится в полях хаба.
+- Клиент восстанавливает подписки после `Reconnected` и догоняет пропущенное из хранилища.
+- Для клиента бросается `HubException`, `EnableDetailedErrors` выключен.
+- При нескольких экземплярах настроены backplane и, если нужно, sticky sessions.
+- Токен в строке запроса короткоживущий и не попадает в логи.
 
 ## Вопросы с собеседований
 
@@ -109,7 +130,7 @@ Backplane (Redis) или Azure SignalR Service, sticky sessions там, где �
 
 <details><summary>8. Как работает автоматическое переподключение?</summary>
 
-`WithAutomaticReconnect()`: события `Reconnecting`/`Reconnected`/`Closed`; `ConnectionId` после переподключения новый (по документации; срабатывание `Reconnecting` проверено).
+`WithAutomaticReconnect()`: события `Reconnecting`/`Reconnected`/`Closed`; `ConnectionId` после переподключения новый.
 
 </details>
 

@@ -8,8 +8,8 @@ slug: file-upload
 part: 2
 tags: [file-upload, iformfile, multipart, streaming, download, range-requests]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Загрузка файлов: минимальное решение

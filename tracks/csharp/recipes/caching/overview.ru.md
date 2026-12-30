@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [caching, memory-cache, hybrid-cache, output-cache, cache-stampede, redis]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
-status: draft
-updated: 2026-11-26
+status: verified
+updated: 2026-12-30
 ---
 
 # Кэширование
@@ -19,7 +19,7 @@ updated: 2026-11-26
 
 ## Коротко
 
-Рецепт: не вычислять одно и то же повторно. `IMemoryCache` — простой локальный кэш; `HybridCache` — L1 в памяти плюс необязательный общий L2 (`IDistributedCache`, например Redis), защита от давки и теги; output caching — кэш готовых HTTP-ответов. Главные риски — устаревшие данные, давка и несогласованность между экземплярами. Redis в этом материале не запускался.
+Рецепт: не вычислять одно и то же повторно. `IMemoryCache` — простой локальный кэш; `HybridCache` — L1 в памяти плюс необязательный общий L2 (`IDistributedCache`, например Redis), защита от давки и теги; output caching — кэш готовых HTTP-ответов. Главные риски — устаревшие данные, давка и несогласованность между экземплярами.
 
 ## Ключевые идеи
 

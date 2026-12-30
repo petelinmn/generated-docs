@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [signalr, real-time, websockets, hub, notifications, backplane]
 versions: ".NET 11, C# 15; ASP.NET Core SignalR 11.0, Microsoft.AspNetCore.SignalR.Client 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Real-time через SignalR
@@ -19,7 +19,7 @@ updated: 2026-11-22
 
 ## Коротко
 
-Рецепт: отправлять данные клиентам без их запроса — уведомления, чат, живые обновления. SignalR держит постоянное соединение (WebSockets с откатом на SSE и Long Polling), хаб принимает вызовы клиентов и вызывает методы клиентов, группы выбирают аудиторию, `IHubContext` позволяет слать из любого места. Для нескольких серверов нужен backplane. JavaScript-клиент, Redis и Azure SignalR Service в этом материале не запускались.
+Рецепт: отправлять данные клиентам без их запроса — уведомления, чат, живые обновления. SignalR держит постоянное соединение (WebSockets с откатом на SSE и Long Polling), хаб принимает вызовы клиентов и вызывает методы клиентов, группы выбирают аудиторию, `IHubContext` позволяет слать из любого места. Для нескольких серверов нужен backplane. Azure SignalR Service в этом материале не запускался.
 
 ## Ключевые идеи
 

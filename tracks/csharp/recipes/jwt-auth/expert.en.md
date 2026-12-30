@@ -8,8 +8,8 @@ slug: jwt-auth
 part: 2
 tags: [jwt, openid-connect, jwks, token-revocation, security, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.AspNetCore.Authentication.JwtBearer 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # JWT authentication: scale and edges
@@ -26,6 +26,21 @@ updated: 2026-11-22
 - **OpenID Connect and OAuth 2.0.** User sign-in is through OpenID Connect (an id token), access to an API through OAuth 2.0 (an access token); writing your own issuing is rare. In ASP.NET Core: `AddJwtBearer(o => o.Authority = "https://idp…")` — the keys and issuer are fetched from metadata.
 - **Between services** the original token is passed on or exchanged for a token with the needed audience (token exchange); service calls without a user use client credentials.
 - **Key caching:** the library caches JWKS and refreshes it when a key changes; if the center is unavailable, already obtained keys keep working.
+
+## Reference
+
+| `JwtBearerOptions` setting | Purpose |
+|---|---|
+| `Authority` | the sign-in server address: keys and `issuer` come from `.well-known/openid-configuration` and are cached |
+| `Audience` / `ValidAudience` | who the token is for |
+| `TokenValidationParameters.IssuerSigningKey(s)` | verification keys, several for rotation |
+| `ValidAlgorithms` | allowed signing algorithms |
+| `ClockSkew` | time tolerance, 5 minutes by default |
+| `RequireHttpsMetadata` | `true` by default; disabled only locally |
+| `MapInboundClaims` | renaming of short claims to long URIs |
+| `Events` | `OnAuthenticationFailed`, `OnTokenValidated`, `OnChallenge` |
+
+With the default settings an unsigned token (`alg: none`) and an HS256 token signed with the RSA public key get `401`.
 
 ## Edges and gotchas
 
@@ -54,6 +69,15 @@ updated: 2026-11-22
 | Reference tokens + introspection | immediate revocation | a call to the center for each check |
 | API keys | simple for services | no user, manual rotation |
 | mTLS | strong mutual service authentication | a complex certificate infrastructure |
+
+## Code review checklist
+
+- The signature, `iss`, `aud` and lifetime are checked; no check is turned off.
+- The signing key comes from a secret store, and there is a rotation plan.
+- An access token lives for minutes; a refresh token is stored as a hash and rotated.
+- Claims hold no secrets or unnecessary personal data.
+- Every protected endpoint requires authorization (or a fallback policy is set), and access to other users' objects is checked per resource.
+- Sign-in is rate limited, passwords are stored only as hashes.
 
 ## Interview questions
 

@@ -8,8 +8,8 @@ slug: background-jobs
 part: 2
 tags: [background-service, graceful-shutdown, service-scope, host-options, channel]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Background jobs: production
@@ -89,7 +89,7 @@ The pool is bounded by `MaxDegreeOfParallelism`; together with a bounded channel
 
 Verified on .NET 11: the host's `StartAsync` completed in ~6 ms although the synchronous part of `ExecuteAsync` took 700 ms (`Thread.Sleep`) — it ran after `StartAsync` had returned.
 
-> ⚠️ Verify: documentation for earlier versions says the synchronous part of `ExecuteAsync` blocks the start of the other services. The .NET 11 behavior is verified, other versions are not; still begin a worker with its first `await`.
+This changed in .NET 10: before, the synchronous part of `ExecuteAsync` up to the first `await` blocked the start of the other services, now the whole method runs in the background ([breaking change](https://learn.microsoft.com/en-us/dotnet/core/compatibility/extensions/10.0/backgroundservice-executeasync-task)).
 
 ## Best practices
 

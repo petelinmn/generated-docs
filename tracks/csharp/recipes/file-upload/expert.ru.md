@@ -8,8 +8,8 @@ slug: file-upload
 part: 2
 tags: [file-upload, resumable-upload, presigned-url, object-storage, range-requests, interview-questions]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Загрузка файлов: масштаб и грани
@@ -29,7 +29,19 @@ updated: 2026-11-22
 - **Дедупликация и хэши.** Хэш содержимого (SHA-256) как ключ — одинаковые файлы хранятся один раз.
 - **Очистка.** Незавершённые загрузки и «осиротевшие» файлы удаляют фоновой задачей.
 
-> ⚠️ Проверить: tus, S3 multipart upload и подписанные ссылки в этом материале не запускались; сверьтесь с документацией выбранного хранилища.
+Описания протоколов: [tus](https://tus.io/protocols/resumable-upload), [multipart upload в S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html).
+
+## Справочник
+
+| Задача | Средство |
+|---|---|
+| Файл из формы | `IFormFile`, `IFormFileCollection` |
+| Потоковое чтение формы | `MultipartReader` |
+| Тело как поток | `HttpRequest.Body` |
+| Лимит тела | `Kestrel.Limits.MaxRequestBodySize`, `[RequestSizeLimit]` |
+| Лимиты формы | `FormOptions.MultipartBodyLengthLimit` |
+| Отдать файл | `Results.File`, `enableRangeProcessing` |
+| CSRF | `AddAntiforgery`, `UseAntiforgery`, `DisableAntiforgery` |
 
 ## Грани и подвохи
 
@@ -60,6 +72,15 @@ updated: 2026-11-22
 | `MultipartReader` | поток + метаданные | больше кода |
 | Прямая загрузка в объектное хранилище | масштаб, нет нагрузки на API | подписанные ссылки, колбэки |
 | Возобновляемая загрузка (tus) | надёжно для больших файлов | сложнее клиент и сервер |
+
+## Чек-лист code review
+
+- Имя файла на диске генерирует сервер; путь клиента не используется.
+- Проверяются размер, расширение и содержимое; список типов разрешающий.
+- Файлы лежат вне веб-корня, отдаются с `attachment` и после проверки прав.
+- Большие файлы не читаются целиком в память, отмена запроса удаляет недописанный файл.
+- `DisableAntiforgery` есть только там, где аутентификация не по cookie.
+- Есть квоты и очистка осиротевших файлов.
 
 ## Вопросы с собеседований
 

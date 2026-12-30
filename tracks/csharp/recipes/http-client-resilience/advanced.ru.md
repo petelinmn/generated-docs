@@ -8,8 +8,8 @@ slug: http-client-resilience
 part: 2
 tags: [httpclient, typed-client, circuit-breaker, polly, idempotency, resilience]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Http.Resilience 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Устойчивый HttpClient: production
@@ -77,7 +77,7 @@ services.AddHttpClient("custom", c => c.BaseAddress = new Uri(baseUrl))
 - передавайте ключ идемпотентности (`Idempotency-Key`), который сервер дедуплицирует;
 - или отключите ретраи для таких запросов (`DisableForUnsafeHttpMethods()` у `HttpRetryStrategyOptions`, либо отдельный клиент без ретраев).
 
-> ⚠️ Проверить: имя и поведение `DisableForUnsafeHttpMethods()` — сверьте с документацией вашей версии пакета.
+`o.Retry.DisableForUnsafeHttpMethods()` отключает повторы для `POST`, `PUT`, `PATCH` и `DELETE`: при `503` каждый из них вызывается один раз, а `GET` — четыре. Метод отключает и идемпотентные `PUT` и `DELETE`; если их нужно повторять, задайте своё условие в `ShouldHandle`.
 
 ## Тестирование
 

@@ -8,8 +8,8 @@ slug: caching
 part: 2
 tags: [caching, cache-aside, cache-invalidation, redis, ttl, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Caching: scale and edges
@@ -28,6 +28,15 @@ updated: 2026-11-22
 - **Volume.** An in-memory cache competes with the application for RAM; set limits and count entry sizes.
 - **Write strategies.** Cache-aside (read: cache → source), write-through (write to both), write-behind (asynchronously) — the choice depends on the acceptable inconsistency.
 
+## Reference
+
+| Tool | Main settings |
+|---|---|
+| `IMemoryCache` | `AbsoluteExpirationRelativeToNow`, `SlidingExpiration`, `Size` + `SizeLimit` |
+| `HybridCache` | `GetOrCreateAsync`, `SetAsync`, `RemoveAsync`, `RemoveByTagAsync`, `Expiration`, `LocalCacheExpiration` |
+| Output cache | `AddPolicy`, `Expire`, `Tag`, `SetVaryByQuery`, `VaryByValue`, `EvictByTagAsync` |
+| L2 | any `IDistributedCache` implementation, for example `AddStackExchangeRedisCache` |
+
 ## Edges and gotchas
 
 **1. `GetOrCreateAsync` in `IMemoryCache` does not protect from a stampede.** Verified: 10 simultaneous → 10 loads.
@@ -42,7 +51,7 @@ updated: 2026-11-22
 
 **6. Output cache and users.** Responses are cached by path/query; responses with authorization are not cached by default — do not lift this restriction without analysis.
 
-> ⚠️ Verify: the exact rules by which output cache skips requests with `Authorization`/cookies were not run in this material — check the documentation before enabling it for personal data.
+The default policy does not cache requests with an `Authorization` header or from authenticated users, responses with `Set-Cookie`, or methods other than `GET`/`HEAD`. **A request with a cookie but without authentication is cached:** if the content depends on the cookie (a guest cart, an own session), add it to the key (`VaryByValue`) or do not cache that endpoint.
 
 **7. L2 serialization.** Objects in L2 are serialized: the type must be supported by the `HybridCache` serializer (built in for `string` and `byte[]`; for others — JSON by default or your own serializer).
 
@@ -60,6 +69,15 @@ updated: 2026-11-22
 | Output cache | caches the whole response | not for every endpoint |
 | A CDN/proxy | outside the app, scales | invalidation through headers |
 | In-code memoization | trivial | process lifetime, memory leaks |
+
+## Code review checklist
+
+- Every entry has a lifetime, and there is an explicit reset when data changes.
+- The key includes all inputs and the user or tenant when the response depends on them.
+- An expensive load is protected from a stampede (`HybridCache`).
+- With several instances L1 staleness is bounded by `LocalCacheExpiration`, and the business accepts it.
+- Output cache does not serve one response to visitors who differ by a cookie or header.
+- Hits and misses are measured; the cache does not hide a slow query without an index.
 
 ## Interview questions
 

@@ -8,8 +8,8 @@ slug: rate-limiting
 part: 2
 tags: [rate-limiting, throttling, aspnet-core, fixed-window, http-429]
 versions: ".NET 11, C# 15; ASP.NET Core 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Rate limiting: минимальное решение

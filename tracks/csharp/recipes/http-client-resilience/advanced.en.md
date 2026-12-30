@@ -8,8 +8,8 @@ slug: http-client-resilience
 part: 2
 tags: [httpclient, typed-client, circuit-breaker, polly, idempotency, resilience]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Http.Resilience 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Resilient HttpClient: production
@@ -77,7 +77,7 @@ A retry is safe only for idempotent operations: `GET`, `PUT`, `DELETE`. The stan
 - pass an idempotency key (`Idempotency-Key`) that the server de-duplicates;
 - or disable retries for such requests (`DisableForUnsafeHttpMethods()` on `HttpRetryStrategyOptions`, or a separate client without retries).
 
-> ⚠️ Verify: the name and behavior of `DisableForUnsafeHttpMethods()` — check against the documentation for your package version.
+`o.Retry.DisableForUnsafeHttpMethods()` turns retries off for `POST`, `PUT`, `PATCH` and `DELETE`: on `503` each of them is called once and `GET` four times. The method also disables the idempotent `PUT` and `DELETE`; if they must be retried, set your own condition in `ShouldHandle`.
 
 ## Testing
 

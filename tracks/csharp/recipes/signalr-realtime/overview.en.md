@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [signalr, real-time, websockets, hub, notifications, backplane]
 versions: ".NET 11, C# 15; ASP.NET Core SignalR 11.0, Microsoft.AspNetCore.SignalR.Client 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Real-time with SignalR
@@ -19,7 +19,7 @@ updated: 2026-11-22
 
 ## In a nutshell
 
-A recipe: send data to clients without their request — notifications, chat, live updates. SignalR keeps a persistent connection (WebSockets with a fallback to SSE and Long Polling), a hub accepts client calls and calls client methods, groups choose the audience, and `IHubContext` lets you send from anywhere. Several servers need a backplane. The JavaScript client, Redis and Azure SignalR Service were not run in this material.
+A recipe: send data to clients without their request — notifications, chat, live updates. SignalR keeps a persistent connection (WebSockets with a fallback to SSE and Long Polling), a hub accepts client calls and calls client methods, groups choose the audience, and `IHubContext` lets you send from anywhere. Several servers need a backplane. Azure SignalR Service was not run in this material.
 
 ## Key ideas
 

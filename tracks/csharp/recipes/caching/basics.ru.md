@@ -8,8 +8,8 @@ slug: caching
 part: 2
 tags: [caching, memory-cache, hybrid-cache, output-cache, expiration]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Кэширование: минимальное решение

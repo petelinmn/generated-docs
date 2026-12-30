@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [jwt, authentication, authorization, bearer-token, refresh-token, aspnet-core]
 versions: ".NET 11, C# 15; Microsoft.AspNetCore.Authentication.JwtBearer 11.0.0"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-30
 ---
 
 # JWT authentication

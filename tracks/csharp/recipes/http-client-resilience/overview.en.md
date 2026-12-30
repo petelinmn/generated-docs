@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [httpclient, ihttpclientfactory, retry, circuit-breaker, polly, resilience, timeout]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Http.Resilience 11.0.1"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-30
 ---
 
 # Resilient HttpClient

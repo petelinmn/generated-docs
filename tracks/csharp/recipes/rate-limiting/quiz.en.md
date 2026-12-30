@@ -7,8 +7,8 @@ doc: quiz
 slug: rate-limiting
 part: 2
 tags: [rate-limiting, throttling, http-429, token-bucket]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Quiz: Rate limiting

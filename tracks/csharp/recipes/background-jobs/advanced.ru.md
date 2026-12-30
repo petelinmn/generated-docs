@@ -8,8 +8,8 @@ slug: background-jobs
 part: 2
 tags: [background-service, graceful-shutdown, service-scope, host-options, channel]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Фоновые задачи: production
@@ -89,7 +89,7 @@ await Parallel.ForEachAsync(ch.Reader.ReadAllAsync(ct),
 
 Проверено на .NET 11: `StartAsync` хоста завершился за ~6 мс, хотя в `ExecuteAsync` синхронная часть занимала 700 мс (`Thread.Sleep`) — она выполнилась уже после возврата `StartAsync`.
 
-> ⚠️ Проверить: в документации по более ранним версиям сказано, что синхронная часть `ExecuteAsync` блокирует запуск остальных сервисов. Поведение .NET 11 проверено, для других версий — нет; всё равно начинайте воркер с первого `await`.
+Это изменение .NET 10: раньше синхронная часть `ExecuteAsync` до первого `await` блокировала запуск остальных служб, теперь весь метод выполняется в фоне ([Breaking change](https://learn.microsoft.com/en-us/dotnet/core/compatibility/extensions/10.0/backgroundservice-executeasync-task)).
 
 ## Best practices
 

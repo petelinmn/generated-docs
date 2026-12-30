@@ -8,8 +8,8 @@ slug: http-client-resilience
 part: 2
 tags: [httpclient, retry-storm, hedging, bulkhead, dns, interview-questions]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Http.Resilience 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Resilient HttpClient: scale and edges
@@ -27,7 +27,18 @@ updated: 2026-11-22
 - **Bulkhead.** Isolate pools: a separate client and concurrency limit per dependency, so one slow one does not eat all threads/connections.
 - **Hedging.** For latency-sensitive idempotent calls — a second request to another instance if the first is slow to answer (`AddStandardHedgingHandler`).
 
-> ⚠️ Verify: `AddStandardHedgingHandler` and its settings were not run in this material — check the documentation before using it.
+By default `AddStandardHedgingHandler` sends one extra request after 2 s (`MaxHedgedAttempts = 1`, `Delay = 2 s`). With `Delay = 100 ms` a slow first response is replaced by the second request's response. The delay is set with `.Configure(o => o.Hedging.Delay = …)`.
+
+## Reference
+
+| Setting | Default |
+|---|---|
+| `AddStandardResilienceHandler` | limiter, total timeout 30 s, retry, circuit breaker, attempt timeout 10 s |
+| `Retry` | 3 retries, 2 s, exponential, with jitter |
+| `CircuitBreaker` | 0.1, at least 100 calls, a 30 s window (no less than two attempt timeouts), a 5 s break |
+| `DisableForUnsafeHttpMethods` | off |
+| `AddStandardHedgingHandler` | 1 extra request, 2 s |
+| `AddResilienceHandler` | your own strategy chain |
 
 ## Edges and gotchas
 
@@ -58,6 +69,15 @@ updated: 2026-11-22
 | Manual Polly (`ResiliencePipeline`) | not only HTTP | no out-of-the-box factory integration |
 | A service mesh (Istio, Linkerd) | retries/CB in the infrastructure | does not see business semantics |
 | A queue instead of a synchronous call | a failure is invisible to the user | asynchrony, [background jobs](../background-jobs/overview.en.md) |
+
+## Code review checklist
+
+- The client is created by the factory, not with `new HttpClient()`.
+- Retries of `POST` and `PATCH` are off or protected by an idempotency key.
+- The total timeout fits the caller's budget, and `HttpClient.Timeout` does not cut the pipeline off.
+- `BrokenCircuitException` and `TimeoutRejectedException` are handled.
+- There are no several retry layers for one call.
+- Retries and circuit openings are visible in logs and metrics.
 
 ## Interview questions
 

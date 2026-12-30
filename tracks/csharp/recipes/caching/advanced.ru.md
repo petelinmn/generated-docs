@@ -8,8 +8,8 @@ slug: caching
 part: 2
 tags: [caching, cache-stampede, hybrid-cache, distributed-cache, invalidation, tags]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Caching.Hybrid 11.0.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Кэширование: production
@@ -52,7 +52,7 @@ builder.Services.AddStackExchangeRedisCache(o => o.Configuration = "localhost:63
 builder.Services.AddHybridCache();
 ```
 
-> ⚠️ Проверить: Redis в этом материале не запускался (нет сервера); пакет и параметры подключения сверьте с документацией. Двухуровневое поведение проверено на обёртке над `MemoryDistributedCache` (ниже).
+С Redis в качестве L2 второй экземпляр получает значение, загруженное первым, без повторной загрузки.
 
 Проверено на двух «экземплярах» с общим L2: первый загрузил `Ann`, второй получил `Ann` из L2 без загрузки (всего 1 загрузка).
 

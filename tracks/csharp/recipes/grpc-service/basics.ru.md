@@ -8,8 +8,8 @@ slug: grpc-service
 part: 2
 tags: [grpc, protobuf, rpc, http2, streaming]
 versions: ".NET 11, C# 15; Grpc.AspNetCore 2.85.0, Grpc.Net.Client 2.85.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # gRPC-сервис: минимальное решение

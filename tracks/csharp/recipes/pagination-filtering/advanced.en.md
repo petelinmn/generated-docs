@@ -8,8 +8,8 @@ slug: pagination-filtering
 part: 2
 tags: [pagination, keyset-pagination, cursor, ef-core, api-design, performance]
 versions: ".NET 11, C# 15; Microsoft.EntityFrameworkCore.Sqlite 11.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Pagination and filtering: production
@@ -81,7 +81,7 @@ Keyset is fast only with an index matching `WHERE` and `ORDER BY`. Sorting by `(
 modelBuilder.Entity<Product>().HasIndex(p => new { p.Category, p.Id });
 ```
 
-> ⚠️ Verify: the effect of specific indexes on query plans was not measured in this material — check your DBMS's `EXPLAIN`.
+SQLite shows this with `EXPLAIN QUERY PLAN`: without an index the query with a composite key gives `SCAN Products` and `USE TEMP B-TREE FOR ORDER BY`, with an index on `(Price, Id)` it gives `SEARCH Products USING INDEX`. In your DBMS check the plan on data close to production.
 
 ## Offset or keyset
 

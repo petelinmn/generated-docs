@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [background-service, hosted-service, channel, periodic-timer, graceful-shutdown, outbox]
 versions: ".NET 11, C# 15; Microsoft.Extensions.Hosting 11.0"
-status: draft
-updated: 2026-12-07
+status: verified
+updated: 2026-12-30
 ---
 
 # Фоновые задачи
