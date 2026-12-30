@@ -8,8 +8,8 @@ slug: polly
 part: 2
 tags: [polly, resilience-pipeline, dependency-injection, hedging, rate-limiter, outcome]
 versions: ".NET 11, C# 15; Polly 8.9.1, Polly.Extensions, Polly.RateLimiting"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Polly: advanced
@@ -88,7 +88,7 @@ Verified: `outcome.Exception` holds `InvalidOperationException` without throwing
 
 Log events in `OnRetry`, `OnOpened`, `OnClosed`, `OnHalfOpened`; Polly also publishes telemetry (metrics through `System.Diagnostics.Metrics`) when `AddTelemetry` is wired up.
 
-> ⚠️ Verify: wiring up Polly telemetry (`ConfigureTelemetry`/metrics) was not run in this material.
+For a pipeline registered with `AddResiliencePipeline` telemetry is on from the start: with logging in DI a retry is written to the `Polly` log category (`Resilience event occurred. EventName: 'OnRetry', Source: 'orders/(null)/Retry'`), and metrics go to the `Meter` named `Polly`: `resilience.polly.strategy.events`, `resilience.polly.strategy.attempt.duration`, `resilience.polly.pipeline.duration`.
 
 ## Best practices
 

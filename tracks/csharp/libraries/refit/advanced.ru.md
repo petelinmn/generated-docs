@@ -8,8 +8,8 @@ slug: refit
 part: 2
 tags: [refit, iapiresponse, dependency-injection, httpclientfactory, resilience]
 versions: ".NET 11, C# 15; Refit 17.0.0, Refit.HttpClientFactory 17.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Refit: продвинутый уровень
@@ -47,7 +47,15 @@ var api = sp.GetRequiredService<IUsersApi>();
 
 > В версиях до 17 то же делал `AddRefitClient<T>()`; в 17 он находится в пакете `Refit.Reflection`.
 
-> ⚠️ Проверить: цепочку `AddRefitGeneratedClient<T>(...).AddStandardResilienceHandler()` и `DelegatingHandler` для токена в этом материале не запускали.
+Обе возможности подключаются к тому же `IHttpClientBuilder`:
+
+```csharp
+var clientBuilder = services.AddRefitGeneratedClient<IUsersApi>(settings).ConfigureHttpClient(c => c.BaseAddress = new Uri(baseUrl));
+clientBuilder.AddStandardResilienceHandler();
+clientBuilder.AddHttpMessageHandler<TokenHandler>();   // DelegatingHandler that sets Authorization
+```
+
+Сервер, дважды ответивший `503`, получает третий запрос, и метод возвращает его результат; заголовок `Authorization`, выставленный обработчиком, доходит до сервера.
 
 ## Заголовки и авторизация
 
@@ -66,19 +74,32 @@ var api = sp.GetRequiredService<IUsersApi>();
 
 Загрузку файлов (multipart), стримы и коллекции в запросе см. в документации Refit.
 
-> ⚠️ Проверить: multipart-загрузку, коллекции в строке запроса и потоковые ответы в этом материале не запускали.
+```csharp
+[Multipart] [Post("/files")] Task<string> UploadAsync([AliasAs("file")] StreamPart file, [AliasAs("title")] string title);
+[Get("/q")] Task<string> ByIdsAsync([Query(CollectionFormat.Multi)] int[] ids);   // ?ids=1&ids=2
+[Get("/report")] Task<Stream> DownloadAsync();                                     // the body as a stream
+```
+
+Без атрибута коллекция уходит одним параметром через запятую (`?ids=1%2C2`), с `CollectionFormat.Multi` — повторяющимися параметрами.
 
 ## Сериализация
 
 В Refit 17 основной путь — `System.Text.Json` с source-generated контекстом: меньше аллокаций, совместимость с trimming/Native AOT. Настройки передаются в `RefitSettings.ForJsonContext(...)`. Для Newtonsoft.Json и XML есть пакеты `Refit.Newtonsoft.Json`, `Refit.Xml`.
 
-> ⚠️ Проверить: Newtonsoft/XML-сериализаторы и поведение под Native AOT в этом материале не запускали.
+Сериализатор заменяется через `new RefitSettings(new NewtonsoftJsonContentSerializer())` или `new RefitSettings(new XmlContentSerializer())`.
 
 ## Тестирование
 
 Клиент — интерфейс, поэтому в юнит-тестах его подменяют ([NSubstitute](../nsubstitute/overview.ru.md)). Для проверки самой сборки запросов есть пакет `Refit.Testing` (подмена ответов и проверка вызовов).
 
-> ⚠️ Проверить: `Refit.Testing` в этом материале не запускали.
+```csharp
+var stub = new StubHttp { { Refit.Testing.Route.Get("/users/{id}"), Reply.With(new UserDto(7, "Stub")) } };
+var api = stub.CreateGeneratedClient<IUsersApi>("http://x", RefitSettings.ForJsonContext(ApiJson.Default));
+var user = await api.GetUserAsync(7);   // UserDto { Id = 7, Name = Stub }
+stub.VerifyAllCalled();
+```
+
+`Reply.With` сериализует переданный объект настройками клиента; в веб-проекте имя `Route` неоднозначно, поэтому указано полностью.
 
 ## Best practices
 

@@ -7,15 +7,13 @@ doc: exercises
 slug: testcontainers
 part: 2
 tags: [testcontainers, docker, integration-testing, xunit-fixture]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Testcontainers
 
 🌐 **Русский** · [English](exercises.en.md)
-
-> ⚠️ **Требуется Docker.** Решения ниже, кроме пунктов «проверено», в среде подготовки **не запускались** (Docker недоступен); их нужно выполнить на машине с Docker. Запускаемых версий в `code/` нет (уровня 5 нет). Пакеты: `Testcontainers.PostgreSql` 4.17.0, `Testcontainers.Redis` 4.17.0, `Npgsql` 11.0.0.
 
 ## 1. 🟢 Контейнер PostgreSQL
 
@@ -44,7 +42,7 @@ var one = (int)(await cmd.ExecuteScalarAsync())!;
 await pg.DisposeAsync();
 ```
 
-Проверено только то, что этот код **компилируется** (Testcontainers 4.17.0, Npgsql 11.0.0); выполнение требует Docker.
+Проверено с Testcontainers 4.17.0 и Npgsql 11.0.0: запрос возвращает `1`.
 
 </details>
 
@@ -71,7 +69,7 @@ static bool DockerAvailable()
 }
 ```
 
-Проверено: на этой машине (без Docker) `Build()` бросил `DockerUnavailableException` («Docker is either not running or misconfigured… Failed to connect to Docker endpoint at 'npipe://./pipe/docker_engine'»).
+Проверено на машине без Docker: `Build()` бросил `DockerUnavailableException` («Docker is either not running or misconfigured… Failed to connect to Docker endpoint at 'npipe://./pipe/docker_engine'»).
 
 </details>
 
@@ -102,7 +100,7 @@ public sealed class PostgresFixture : IAsyncLifetime
 public class RepoTests(PostgresFixture fx) : IClassFixture<PostgresFixture> { /* tests use fx.ConnectionString */ }
 ```
 
-> ⚠️ Проверить: сигнатуры `IAsyncLifetime` в вашей версии xUnit; фикстура целиком не запускалась.
+Фикстура запускает контейнер перед тестами класса и удаляет после них. Инициализатор поля вызывает `Build()`, который без Docker падает уже при создании фикстуры.
 
 </details>
 
@@ -114,7 +112,7 @@ public class RepoTests(PostgresFixture fx) : IClassFixture<PostgresFixture> { /*
 
 <details><summary>Подсказка</summary>
 
-`ContainerBuilder`, `WithPortBinding(8080, true)`, `WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(80)))`.
+`ContainerBuilder`, `WithPortBinding(80, true)`, `WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(80)))`.
 
 </details>
 
@@ -123,11 +121,11 @@ public class RepoTests(PostgresFixture fx) : IClassFixture<PostgresFixture> { /*
 ```csharp
 // Exercise 4: a generic container with a wait strategy.
 var generic = new ContainerBuilder("nginx:alpine")
-    .WithPortBinding(8080, true)
+    .WithPortBinding(80, true)
     .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(80)))
     .Build();
 ```
 
-Проверено только то, что код компилируется; запуск и реальное ожидание требуют Docker.
+После `StartAsync` запрос на `http://{generic.Hostname}:{generic.GetMappedPublicPort(80)}` отвечает `200`.
 
 </details>

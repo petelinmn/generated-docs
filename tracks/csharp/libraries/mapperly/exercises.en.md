@@ -7,8 +7,8 @@ doc: exercises
 slug: mapperly
 part: 2
 tags: [mapperly, object-mapping, enum-mapping, queryable-projection]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Exercises: Mapperly

@@ -8,8 +8,8 @@ slug: nsubstitute
 part: 2
 tags: [nsubstitute, callbacks, events, recursive-mocks, partial-substitutes]
 versions: ".NET 11, C# 15; NSubstitute 6.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # NSubstitute: продвинутый уровень
@@ -56,7 +56,7 @@ pub.Changed += Raise.Event();            // raises the event
 
 Проверено: обработчик вызван (`got = 1`). Для событий с аргументами — `Raise.EventWith(...)`/`Raise.Event<EventHandler<T>>(...)`.
 
-> ⚠️ Проверить: `Raise.EventWith` и события с типизированными аргументами в этом материале не запускали.
+Для события `EventHandler<TextArgs>` аргументы передаются через `p.Named += Raise.EventWith(new TextArgs("a"))` (отправителем станет сама подмена), а для события-делегата `Action<int>` — через `p.Moved += Raise.Event<Action<int>>(5)`.
 
 ## Классы и виртуальные члены
 
@@ -95,6 +95,6 @@ pub.Changed += Raise.Event();            // raises the event
 ## Источники
 
 - [NSubstitute: Callbacks, void calls and When..Do](https://nsubstitute.github.io/help/callbacks/)
-- [NSubstitute: Auto-values and recursive mocks](https://nsubstitute.github.io/help/auto-values/)
+- [NSubstitute: Auto-values and recursive mocks](https://nsubstitute.github.io/help/auto-and-recursive-mocks/)
 - [NSubstitute: Partial subs](https://nsubstitute.github.io/help/partial-subs/)
-- [NSubstitute: Raising events](https://nsubstitute.github.io/help/raise-event/)
+- [NSubstitute: Raising events](https://nsubstitute.github.io/help/raising-events/)

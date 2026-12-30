@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [serilog, logging, structured-logging, sinks, enrichers]
 versions: ".NET 11, C# 15; Serilog 4.4.0"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-30
 ---
 
 # Serilog

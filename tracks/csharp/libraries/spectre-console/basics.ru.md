@@ -8,8 +8,8 @@ slug: spectre-console
 part: 2
 tags: [spectre-console, console, cli, tables, markup]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2, Spectre.Console.Testing 0.57.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Spectre.Console: основы
@@ -95,5 +95,5 @@ var pick = AnsiConsole.Prompt(new SelectionPrompt<string>().Title("Pick").AddCho
 ## Источники
 
 - [Spectre.Console: документация](https://spectreconsole.net/)
-- [Spectre.Console: Markup](https://spectreconsole.net/console/how-to/markup)
+- [Spectre.Console: Markup](https://spectreconsole.net/console/widgets/markup/)
 - [Spectre.Console на GitHub](https://github.com/spectreconsole/spectre.console)

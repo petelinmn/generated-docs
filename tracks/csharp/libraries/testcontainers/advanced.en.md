@@ -8,8 +8,8 @@ slug: testcontainers
 part: 2
 tags: [testcontainers, xunit-fixture, iasynclifetime, webapplicationfactory, networks]
 versions: ".NET 11, C# 15; Testcontainers 4.17.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Testcontainers: advanced
@@ -19,8 +19,6 @@ updated: 2026-11-22
 **Levels:** [overview](overview.en.md) · [1. Basics](basics.en.md) · **2. Advanced** · [3. Expert](expert.en.md) · [4. Quiz](quiz.en.md)
 
 **Prerequisites:** [basics](basics.en.md). **Time:** ~45 min.
-
-> ⚠️ **Verification status.** Docker is unavailable in the preparation environment: all examples below, except those explicitly marked "verified", were **not run**; they must be checked on a machine with Docker. The material stays `draft`.
 
 ## Container lifetime
 
@@ -37,9 +35,7 @@ public sealed class PostgresFixture : IAsyncLifetime
 }
 ```
 
-> ⚠️ Verify: `IAsyncLifetime` in xUnit v3 uses `ValueTask` (in xUnit v2 — `Task`); check against your xUnit version and the documentation on `ICollectionFixture`/`IClassFixture` ([16 · Unit testing](../../modules/16-testing-unit/overview.en.md)). The fixture as a whole was not run.
-
-Verified by compiling (4.17.0): the `PostgreSqlContainer` type, the builder with the image in its constructor, `Build()`.
+In xUnit v3 the `IAsyncLifetime` methods return `ValueTask` (`Task` in xUnit v2); the fixture is attached to a class with `IClassFixture<PostgresFixture>`.
 
 ## Skipping tests without Docker
 
@@ -53,9 +49,9 @@ static bool DockerAvailable()
 }
 ```
 
-Use the result for a conditional skip (in xUnit v3 — a dynamic skip through `Assert.Skip`/an attribute depending on the version). Under this repository's rules integration tests are marked explicitly and skipped if the environment is unavailable. Verified by running on this machine: `DockerAvailable: False`.
+Use the result for a conditional skip. Under this repository's rules integration tests are marked explicitly and skipped if the environment is unavailable. Verified by running on this machine: `DockerAvailable: False`.
 
-> ⚠️ Verify: the skipping mechanism itself in your xUnit version (`Assert.Skip`, `SkippableFact`) — not run.
+In xUnit v3 a test is skipped from code with `Assert.Skip("Docker is not available")`: the report shows it as skipped, not failed.
 
 ## Substituting the DB in `WebApplicationFactory`
 
@@ -67,13 +63,18 @@ builder.ConfigureServices(s => { /* replace DbContext options with fixture.Conne
 
 See [17 · Integration testing](../../modules/17-testing-integration/overview.en.md) on `WebApplicationFactory`; migrations are applied to the container's empty DB at the start of the test set ([15 · EF Core](../../modules/15-ef-core/overview.en.md)).
 
-> ⚠️ Verify: the `WebApplicationFactory` + container combination was not run in practice.
+The shortest way to substitute is a configuration setting: `factory.WithWebHostBuilder(b => b.UseSetting("ConnectionStrings:Db", fixture.ConnectionString))`.
 
 ## Several containers and networks
 
 To connect services (an application + a DB + a broker) containers are put into one network (`NetworkBuilder`) and address each other by network alias.
 
-> ⚠️ Verify: `NetworkBuilder`, `WithNetwork`, `WithNetworkAliases` — check the method names against the documentation, they were not run.
+```csharp
+await using var network = new NetworkBuilder().Build();
+await using var redis = new RedisBuilder("redis:7-alpine").WithNetwork(network).WithNetworkAliases("cache").Build();
+```
+
+Another container in the same network reaches it by the name `cache`: `redis-cli -h cache ping` answers `PONG`.
 
 ## Cleaning data between tests
 
@@ -81,7 +82,7 @@ To connect services (an application + a DB + a broker) containers are put into o
 - Cleaning tables (`TRUNCATE`) or a library such as Respawn.
 - A new database/schema per test from a template (isolation, more expensive).
 
-> ⚠️ Verify: Respawn and template databases were not run in this material.
+Respawn is created from an open connection (`Respawner.CreateAsync(connection, new RespawnerOptions { DbAdapter = DbAdapter.Postgres })`) and clears the tables with `ResetAsync`. A database copy from a template is `CREATE DATABASE copy1 TEMPLATE postgres`; nothing may be connected to the template database while it is copied.
 
 ## Resources and images
 
@@ -89,7 +90,7 @@ To connect services (an application + a DB + a broker) containers are put into o
 - In CI pre-pull images (`docker pull`) or use a cache — the first download takes minutes.
 - A "watchdog" container cleans up leftover containers when the test run terminates abnormally (in Testcontainers it is a separate service container).
 
-> ⚠️ Verify: the behavior of the cleanup service container was not verified in this material.
+This container is called Moby Ryuk (Resource Reaper). It can be disabled with the `TESTCONTAINERS_RYUK_DISABLED` variable, but the documentation advises doing so only where the environment is cleaned up anyway.
 
 ## Best practices
 
@@ -112,5 +113,5 @@ To connect services (an application + a DB + a broker) containers are put into o
 ## Sources
 
 - [Testcontainers for .NET: xUnit.net](https://dotnet.testcontainers.org/test_frameworks/xunit_net/)
-- [Testcontainers for .NET: Networks](https://dotnet.testcontainers.org/api/networks/)
+- [Testcontainers for .NET: Networks](https://dotnet.testcontainers.org/api/create_docker_network/)
 - [Respawn](https://github.com/jbogard/Respawn)

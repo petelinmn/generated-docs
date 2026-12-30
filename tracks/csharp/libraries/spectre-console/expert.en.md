@@ -8,8 +8,8 @@ slug: spectre-console
 part: 2
 tags: [spectre-console, renderable, ansi, terminal-capabilities, interview-questions]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Spectre.Console: expert
@@ -26,7 +26,20 @@ The core of the library is the `IRenderable` interface: an object can measure it
 
 That is why the same code gives colored output in a terminal and plain text on redirection. Verified: with `Colors(ColorSystem.NoColors)` and `Ansi = false` in `TestConsole` the output is plain text without control sequences; the `TableBorder.Ascii` frame uses only ASCII, while `Tree` and `Rule` in the same output use Unicode characters (`└──`, `─`) because Unicode is on in the profile.
 
-> ⚠️ Verify: the details of measuring/segmentation, caching and internal types (`Segment`, `Measurement`) were not investigated in this material.
+The `IRenderable` interface and the `Segment` and `Measurement` types are public, so a custom widget can be written by implementing `Measure` and `Render`.
+
+## Reference
+
+| Task | Means |
+|---|---|
+| Text style | `Markup`, `MarkupLine`, `Markup.Escape` |
+| Structures | `Table`, `Tree`, `Panel`, `Rule`, `Grid`, `Columns`, `Layout` |
+| Charts | `BarChart`, `BreakdownChart` |
+| Work in progress | `Progress`, `Status`, `Live` |
+| Questions to the user | `TextPrompt<T>`, `SelectionPrompt<T>`, `MultiSelectionPrompt<T>`, `Confirm` |
+| Commands | `CommandApp`, `AddCommand`, `AddBranch`, `[CommandArgument]`, `[CommandOption]`, `Validate` |
+| Dependencies in commands | `ITypeRegistrar`, `ITypeResolver` |
+| Tests | `TestConsole`, `Input.PushTextWithEnter`, `Input.PushKey` |
 
 ## Edges and gotchas
 
@@ -46,7 +59,7 @@ That is why the same code gives colored output in a terminal and plain text on r
 
 **8. Package versions.** The `Spectre.Console` and `Spectre.Console.Cli` packages are versioned together; mixing different versions gives incompatibilities.
 
-> ⚠️ Verify: the package-version compatibility advice comes from practice and was not verified in this material.
+Upgrade both packages together and use the same versions: they share the numbering (0.57.2 and 0.58.0 are published for both `Spectre.Console` and `Spectre.Console.Cli`).
 
 **9. Exit codes.** `CommandApp.Run` returns a code; for scripts it matters to return non-zero on error (verified: validation errors become a `CommandRuntimeException` with `PropagateExceptions`).
 
@@ -59,6 +72,15 @@ That is why the same code gives colored output in a terminal and plain text on r
 | System.CommandLine | official argument parsing | no rich output |
 | Terminal.Gui | a full TUI | more complex, a different approach |
 | Cocona, CliFx | other CLI frameworks | fewer output features |
+
+## Code review checklist
+
+- Everything that comes from the user or from files goes through `Markup.Escape`.
+- Code accepts `IAnsiConsole` instead of using the static `AnsiConsole`.
+- Interactive questions exist only where interactivity is checked, and each has a command-line argument.
+- Live components are not mixed with parallel output.
+- A command returns a non-zero code on failure, and diagnostics do not go into a stream that scripts read.
+- Output is checked by a test with a `TestConsole` of a set width.
 
 ## Interview questions
 
@@ -138,5 +160,5 @@ In libraries (output is the application's job), for simple utilities without for
 ## Sources
 
 - [Spectre.Console docs](https://spectreconsole.net/)
-- [Spectre.Console: Widgets](https://spectreconsole.net/console/reference/widgets)
+- [Spectre.Console: Table widget](https://spectreconsole.net/console/widgets/table/)
 - [Spectre.Console on GitHub](https://github.com/spectreconsole/spectre.console)

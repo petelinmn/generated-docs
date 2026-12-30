@@ -7,8 +7,8 @@ doc: quiz
 slug: spectre-console
 part: 2
 tags: [spectre-console, console, markup, prompts]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: Spectre.Console

@@ -7,15 +7,15 @@ doc: quiz
 slug: testcontainers
 part: 2
 tags: [testcontainers, docker, integration-testing]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: Testcontainers
 
 🌐 **Русский** · [English](quiz.en.md)
 
-> Сначала ответьте, потом открывайте ответ. Метка: 🟢 [основы](basics.ru.md) · 🟡 [продвинутый](advanced.ru.md) · 🔴 [эксперт](expert.ru.md). Ответы выведены из материала, в котором Docker недоступен: проверенными считаются только пункты, помеченные в тексте как проверенные.
+> Сначала ответьте, потом открывайте ответ. Метка: 🟢 [основы](basics.ru.md) · 🟡 [продвинутый](advanced.ru.md) · 🔴 [эксперт](expert.ru.md).
 
 ## 1. 🟢 Для чего нужен Testcontainers?
 

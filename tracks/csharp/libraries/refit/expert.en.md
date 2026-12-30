@@ -8,8 +8,8 @@ slug: refit
 part: 2
 tags: [refit, source-generator, native-aot, json-serialization, interview-questions]
 versions: ".NET 11, C# 15; Refit 17.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Refit: expert
@@ -26,7 +26,19 @@ In Refit 17 the interface implementation is **generated at compile time** (a Ros
 
 The old path (`RestService.For<T>` and building requests through reflection) moved to the `Refit.Reflection` package — for those who need compatibility with the old behavior.
 
-> ⚠️ Verify: the details of the generator, analyzers and the `Refit.Reflection` package are taken from the package README and were not reproduced by running (except that `RestService.For` is absent in `Refit` alone — verified CS0117).
+## Reference
+
+| Feature | Syntax | Note |
+|---|---|---|
+| Methods | `[Get]`, `[Post]`, `[Put]`, `[Delete]`, `[Patch]`, `[Head]` | a path with `{id}` |
+| Query parameters | a parameter not in the path, `[AliasAs]`, `[Query(CollectionFormat.…)]` | a collection is comma-separated by default |
+| Body | `[Body]`, `[Body(BodySerializationMethod.UrlEncoded)]` | JSON or a form |
+| File upload | `[Multipart]` + `StreamPart` | also `ByteArrayPart`, `FileInfoPart` |
+| Download | `Task<Stream>` | the body is not read into a string |
+| Headers | `[Headers("…")]`, `[Header("…")]` | static and from a parameter |
+| A response without exceptions | `Task<IApiResponse<T>>` | the status and `Error` |
+| Serializers | `RefitSettings.ForJsonContext`, `NewtonsoftJsonContentSerializer`, `XmlContentSerializer` | separate packages |
+| Tests | `Refit.Testing`: `StubHttp`, `Route`, `Reply` | without a server |
 
 ## Edges and gotchas
 
@@ -59,6 +71,15 @@ The old path (`RestService.For<T>` and building requests through reflection) mov
 | A hand-written typed client | full control | a lot of code per method |
 | A client generated from OpenAPI (NSwag, Kiota) | the contract comes from a spec | generation, big models |
 | gRPC | a strict contract, streams | a different protocol ([gRPC](../../recipes/grpc-service/overview.en.md)) |
+
+## Code review checklist
+
+- The JSON context contains all request and response types and uses `JsonSerializerDefaults.Web` when the server answers in camelCase.
+- The client is registered with `AddRefitGeneratedClient`, not created with a new `HttpClient` per call.
+- `IApiResponse<T>` is used for expected 4xx, other `ApiException`s are handled at the boundary.
+- Retries are not applied to non-idempotent `POST`s without an idempotency key.
+- The token is set by a `DelegatingHandler`; it is not passed as a parameter through the application and does not reach the logs.
+- There is a test of the request path, parameters and body, not only a substituted interface.
 
 ## Interview questions
 

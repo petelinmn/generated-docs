@@ -8,8 +8,8 @@ slug: fluentvalidation
 part: 2
 tags: [fluentvalidation, cascade, rulesets, async-validation, dependency-injection, localization]
 versions: ".NET 11, C# 15; FluentValidation 12.2.0, FluentValidation.DependencyInjectionExtensions 12.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # FluentValidation: продвинутый уровень
@@ -87,8 +87,6 @@ var v = sp.GetRequiredService<IValidator<User>>();
 
 Пакет `FluentValidation.DependencyInjectionExtensions` регистрирует все валидаторы сборки (по умолчанию — со временем жизни `Scoped`). **Подвох:** проверено — `internal`-валидатор по умолчанию **не регистрируется** (`GetRequiredService` падает с `No service for type IValidator<User>`); сделайте класс `public` или передайте `includeInternalTypes: true`.
 
-> ⚠️ Проверить: время жизни по умолчанию (`Scoped`) в этом материале не проверялось запуском; сверьтесь с документацией.
-
 ## Интеграция с Minimal API
 
 Автоматической валидации (как в MVC) в Minimal API нет: валидатор вызывают вручную или через endpoint filter.
@@ -98,9 +96,7 @@ var res = await validator.ValidateAsync(user);
 if (!res.IsValid) return Results.ValidationProblem(res.ToDictionary());
 ```
 
-Проверено: `ToDictionary()` даёт словарь «свойство → сообщения» (`Name=… ; Age=…`), который принимает `Results.ValidationProblem`.
-
-> ⚠️ Проверить: сам вызов `Results.ValidationProblem` и ответ `400` с `ProblemDetails` в этом материале не запускались.
+Проверено: `ToDictionary()` даёт словарь «свойство → сообщения» (`Name=… ; Age=…`), который принимает `Results.ValidationProblem`. Ответ эндпоинта на неверный ввод — `400` с типом `application/problem+json`, ошибки лежат в поле `errors`.
 
 ## Best practices
 

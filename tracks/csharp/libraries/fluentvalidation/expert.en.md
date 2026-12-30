@@ -8,8 +8,8 @@ slug: fluentvalidation
 part: 2
 tags: [fluentvalidation, data-annotations, validation-design, rule-builder, interview-questions]
 versions: ".NET 11, C# 15; FluentValidation 12.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # FluentValidation: expert
@@ -22,9 +22,27 @@ updated: 2026-11-22
 
 ## Internals
 
-`RuleFor(x => x.Prop)` builds an `IRuleBuilder` and adds a `PropertyRule` to the validator: the property access expression is compiled, the name is taken from the expression. Each call such as `NotEmpty()` adds a component (`IPropertyValidator`) to the rule — as a result an error has a code like `NotEmptyValidator` (verified). The validator runs the rules in declaration order and collects `ValidationFailure`s into a `ValidationResult`. Validators are thread-safe objects, created once and reused (in DI they are not singletons by default, but rules must not hold request state).
+`RuleFor(x => x.Prop)` builds an `IRuleBuilder` and adds a `PropertyRule` to the validator: the rule receives the property access expression and takes the name from it. Each call such as `NotEmpty()` adds a component (`IPropertyValidator`) to the rule — as a result an error has a code like `NotEmptyValidator` (verified). The validator runs the rules in declaration order and collects `ValidationFailure`s into a `ValidationResult`. Validators are thread-safe objects, created once and reused (`AddValidatorsFromAssemblyContaining` registers them as `Scoped`, both `IValidator<T>` and the class itself; either way rules must not hold request state).
 
-> ⚠️ Verify: the details of expression compilation, caching, registration lifetime values and internal types were not investigated in this material — see the FluentValidation sources.
+## Reference
+
+| Feature | Syntax | Note |
+|---|---|---|
+| A custom validator with several failures | `Custom((value, context) => context.AddFailure("Name", "…"))` | the property name and text are set by hand |
+| Own placeholders in a message | `context.MessageFormatter.AppendArgument("Who", …)` inside `Must` | `{Who}` in the text |
+| The property name in the error | `OverridePropertyName("years")` | changes `PropertyName`; `WithName` changes only the text |
+| Dependent rules | `.DependentRules(() => …)` | run only if the parent rule passed |
+| Reusing rules | `Include(new OtherValidator())` | the rules of another validator of the same type |
+| A check before the rules | override `PreValidate` | return `false` and the rules do not run; the way to handle `null` instead of a model |
+| Class-level cascade | `ClassLevelCascadeMode = CascadeMode.Stop` | after the first failed `RuleFor` the rest do not run |
+| Rule-level cascade | `RuleLevelCascadeMode` or `.Cascade(…)` | both levels default to `Continue` |
+| Global settings | `ValidatorOptions.Global` | culture, cascade, `Severity` (`Error` by default) |
+| All error text | `result.ToString("; ")` | messages joined with a separator |
+
+Two behaviours that are easy to miss:
+
+- `Validate(null)` without `PreValidate` throws `InvalidOperationException`.
+- `EmailAddress()` only checks that `@` is neither the first nor the last character: `a@b` and `a b@c` pass, `@` and an empty string do not.
 
 ## Edges and gotchas
 
@@ -57,6 +75,15 @@ updated: 2026-11-22
 | `IValidatableObject` | logic in the model | harder to test and reuse |
 | Hand-written checks in code | simple for small things | grow and duplicate |
 | Domain-level validation (invariants) | the model is always correct | a different place of responsibility |
+
+## Code review checklist
+
+- With async rules, `ValidateAsync` is called everywhere.
+- The result is checked: `IsValid` is not ignored, and for `Severity.Warning` it is decided whether it blocks the request.
+- Uniqueness and referential integrity are protected by database constraints, not only by a validator.
+- Validators are registered in DI and are not `internal` without `includeInternalTypes`.
+- Rules have no side effects and do not change the model; expensive checks follow cheap ones with `CascadeMode.Stop`.
+- Tests and clients rely on `ErrorCode` and `PropertyName`, not on message text.
 
 ## Interview questions
 

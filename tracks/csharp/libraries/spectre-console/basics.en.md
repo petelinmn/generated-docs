@@ -8,8 +8,8 @@ slug: spectre-console
 part: 2
 tags: [spectre-console, console, cli, tables, markup]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2, Spectre.Console.Testing 0.57.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Spectre.Console: basics
@@ -95,5 +95,5 @@ Verified on a test console with scripted input: the text `Ann` and the number `4
 ## Sources
 
 - [Spectre.Console: documentation](https://spectreconsole.net/)
-- [Spectre.Console: Markup](https://spectreconsole.net/console/how-to/markup)
+- [Spectre.Console: Markup](https://spectreconsole.net/console/widgets/markup/)
 - [Spectre.Console on GitHub](https://github.com/spectreconsole/spectre.console)

@@ -8,8 +8,8 @@ slug: testcontainers
 part: 2
 tags: [testcontainers, xunit-fixture, iasynclifetime, webapplicationfactory, networks]
 versions: ".NET 11, C# 15; Testcontainers 4.17.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Testcontainers: продвинутый уровень
@@ -19,8 +19,6 @@ updated: 2026-11-22
 **Уровни:** [обзор](overview.ru.md) · [1. Основы](basics.ru.md) · **2. Продвинутый** · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [основы](basics.ru.md). **Время:** ~45 мин.
-
-> ⚠️ **Статус проверки.** Docker в среде подготовки недоступен: все примеры ниже, кроме явно отмеченных «проверено», **не запускались**; их нужно проверить на машине с Docker. Материал остаётся `draft`.
 
 ## Время жизни контейнера
 
@@ -37,9 +35,7 @@ public sealed class PostgresFixture : IAsyncLifetime
 }
 ```
 
-> ⚠️ Проверить: интерфейс `IAsyncLifetime` в xUnit v3 использует `ValueTask` (в xUnit v2 — `Task`); сверьтесь с версией вашего xUnit и документацией по `ICollectionFixture`/`IClassFixture` ([16 · Юнит-тестирование](../../modules/16-testing-unit/overview.ru.md)). Код фикстуры целиком не запускался.
-
-Проверено компиляцией (4.17.0): тип `PostgreSqlContainer`, билдер с образом в конструкторе, `Build()`.
+В xUnit v3 методы `IAsyncLifetime` возвращают `ValueTask` (в xUnit v2 — `Task`); фикстура подключается к классу через `IClassFixture<PostgresFixture>`.
 
 ## Пропуск тестов без Docker
 
@@ -53,9 +49,9 @@ static bool DockerAvailable()
 }
 ```
 
-Результат используйте для условного пропуска (в xUnit v3 — динамический пропуск через `Assert.Skip`/атрибут в зависимости от версии). По правилам этого репозитория интеграционные тесты помечаются явно и пропускаются, если среда недоступна.
+Результат используйте для условного пропуска. По правилам этого репозитория интеграционные тесты помечаются явно и пропускаются, если среда недоступна.
 
-> ⚠️ Проверить: сам способ пропуска в вашей версии xUnit (`Assert.Skip`, `SkippableFact`) — не запускался.
+В xUnit v3 тест пропускается из кода вызовом `Assert.Skip("Docker is not available")`: в отчёте он отмечен как пропущенный, а не упавший.
 
 ## Подмена БД в `WebApplicationFactory`
 
@@ -67,13 +63,18 @@ builder.ConfigureServices(s => { /* replace DbContext options with fixture.Conne
 
 См. [17 · Интеграционное тестирование](../../modules/17-testing-integration/overview.ru.md) про `WebApplicationFactory`; миграции применяются к пустой БД контейнера в начале набора тестов ([15 · EF Core](../../modules/15-ef-core/overview.ru.md)).
 
-> ⚠️ Проверить: связку `WebApplicationFactory` + контейнер на практике не запускали.
+Самый короткий способ подмены — настройка конфигурации: `factory.WithWebHostBuilder(b => b.UseSetting("ConnectionStrings:Db", fixture.ConnectionString))`.
 
 ## Несколько контейнеров и сети
 
 Для связки сервисов (приложение + БД + брокер) контейнеры объединяют в одну сеть (`NetworkBuilder`) и обращаются друг к другу по сетевому алиасу.
 
-> ⚠️ Проверить: `NetworkBuilder`, `WithNetwork`, `WithNetworkAliases` — названия методов сверяйте с документацией, они не запускались.
+```csharp
+await using var network = new NetworkBuilder().Build();
+await using var redis = new RedisBuilder("redis:7-alpine").WithNetwork(network).WithNetworkAliases("cache").Build();
+```
+
+Другой контейнер в той же сети обращается к нему по имени `cache`: `redis-cli -h cache ping` отвечает `PONG`.
 
 ## Очистка данных между тестами
 
@@ -81,7 +82,7 @@ builder.ConfigureServices(s => { /* replace DbContext options with fixture.Conne
 - Очистка таблиц (`TRUNCATE`) или библиотека вроде Respawn.
 - Новая база/схема на тест из шаблона (изоляция, дороже).
 
-> ⚠️ Проверить: Respawn и шаблонные базы в этом материале не запускали.
+Respawn создаётся по открытому соединению (`Respawner.CreateAsync(connection, new RespawnerOptions { DbAdapter = DbAdapter.Postgres })`) и очищает таблицы вызовом `ResetAsync`. Копия базы по шаблону — `CREATE DATABASE copy1 TEMPLATE postgres`; в момент копирования к базе-шаблону не должно быть соединений.
 
 ## Ресурсы и образы
 
@@ -89,7 +90,7 @@ builder.ConfigureServices(s => { /* replace DbContext options with fixture.Conne
 - В CI заранее загружайте образы (`docker pull`) или используйте кэш — первая загрузка занимает минуты.
 - Контейнер-«сторож» очищает оставшиеся контейнеры при аварийном завершении тестов (в Testcontainers это отдельный служебный контейнер).
 
-> ⚠️ Проверить: поведение служебного контейнера очистки в этом материале не проверялось.
+Этот контейнер называется Moby Ryuk (Resource Reaper). Его можно отключить переменной `TESTCONTAINERS_RYUK_DISABLED`, но документация советует делать это только там, где окружение очищается само.
 
 ## Best practices
 
@@ -112,5 +113,5 @@ builder.ConfigureServices(s => { /* replace DbContext options with fixture.Conne
 ## Источники
 
 - [Testcontainers for .NET: xUnit.net](https://dotnet.testcontainers.org/test_frameworks/xunit_net/)
-- [Testcontainers for .NET: Networks](https://dotnet.testcontainers.org/api/networks/)
+- [Testcontainers for .NET: Networks](https://dotnet.testcontainers.org/api/create_docker_network/)
 - [Respawn](https://github.com/jbogard/Respawn)

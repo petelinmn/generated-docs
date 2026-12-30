@@ -8,8 +8,8 @@ slug: nsubstitute
 part: 2
 tags: [nsubstitute, callbacks, events, recursive-mocks, partial-substitutes]
 versions: ".NET 11, C# 15; NSubstitute 6.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # NSubstitute: advanced
@@ -56,7 +56,7 @@ pub.Changed += Raise.Event();            // raises the event
 
 Verified: the handler was called (`got = 1`). For events with arguments — `Raise.EventWith(...)`/`Raise.Event<EventHandler<T>>(...)`.
 
-> ⚠️ Verify: `Raise.EventWith` and events with typed arguments were not run in this material.
+For an `EventHandler<TextArgs>` event pass the arguments with `p.Named += Raise.EventWith(new TextArgs("a"))` (the substitute itself becomes the sender), and for an `Action<int>` delegate event use `p.Moved += Raise.Event<Action<int>>(5)`.
 
 ## Classes and virtual members
 
@@ -95,6 +95,6 @@ A **class** substitute intercepts only `virtual`/`abstract` members. Verified on
 ## Sources
 
 - [NSubstitute: Callbacks, void calls and When..Do](https://nsubstitute.github.io/help/callbacks/)
-- [NSubstitute: Auto-values and recursive mocks](https://nsubstitute.github.io/help/auto-values/)
+- [NSubstitute: Auto-values and recursive mocks](https://nsubstitute.github.io/help/auto-and-recursive-mocks/)
 - [NSubstitute: Partial subs](https://nsubstitute.github.io/help/partial-subs/)
-- [NSubstitute: Raising events](https://nsubstitute.github.io/help/raise-event/)
+- [NSubstitute: Raising events](https://nsubstitute.github.io/help/raising-events/)

@@ -8,8 +8,8 @@ slug: serilog
 part: 2
 tags: [serilog, logging, structured-logging, sinks, message-templates]
 versions: ".NET 11, C# 15; Serilog 4.4.0, Serilog.Sinks.Console 6.1.1, Serilog.Sinks.File 7.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Serilog: basics

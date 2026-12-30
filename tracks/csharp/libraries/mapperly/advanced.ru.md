@@ -8,8 +8,8 @@ slug: mapperly
 part: 2
 tags: [mapperly, enum-mapping, queryable-projection, nullable, ef-core]
 versions: ".NET 11, C# 15; Riok.Mapperly 4.3.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Mapperly: продвинутый уровень
@@ -36,7 +36,7 @@ public partial StatusText StatusToText(Status s);
 public partial StatusText StatusToText(Status s);
 ```
 
-> ⚠️ Проверить: атрибут `[MapEnum(EnumMappingStrategy.ByName)]` и опции (`ByValueCheckDefined`, `IgnoreCase`) в этом материале не запускались — сверьтесь с документацией.
+С `ByName` генератор строит `switch` по именам и бросает `ArgumentOutOfRangeException` для неизвестного значения. `ByValueCheckDefined` копирует число, но проверяет, что оно объявлено в целевом enum: для `(Status)7` — то же исключение. Сравнение имён по умолчанию учитывает регистр (`IgnoreCase = false`).
 
 ## Проекции для `IQueryable`
 
@@ -52,7 +52,13 @@ q => q.Select(x => new OrderDto { Id = x.Id, CustomerName = x.Customer.Name, Sta
 
 Проверено: проекция работает (`Customer.Name` → `CustomerName`), а настройки вложенного пути взяты из существующего метода `ToDto`. **Подвох:** навешивание `[MapProperty]`/`[MapperIgnore…]` прямо на метод-проекцию даёт предупреждение `RMG065` («Cannot configure an object mapping on a queryable projection mapping, apply the configurations to an object mapping method instead») — настраивайте объектный метод, а проекция его использует.
 
-> ⚠️ Проверить: трансляцию проекции в SQL через EF Core в этом материале не запускали (проверена только работа над `IQueryable` в памяти).
+С EF Core и SQLite такая проекция переводится в один запрос, который читает только нужные колонки:
+
+```sql
+SELECT "o"."Id", "c"."Name" AS "CustomerName", "o"."Status", "o"."Total"
+FROM "Orders" AS "o"
+INNER JOIN "Customer" AS "c" ON "o"."CustomerId" = "c"."Id"
+```
 
 ## Обратный маппинг и `null`
 
@@ -67,13 +73,23 @@ public partial OrderDto? ToDtoOrNull(Order? o);           // nullable source -> 
 
 Метод в маппере с подходящей сигнатурой (из `A` в `B`) Mapperly использует автоматически для всех свойств этих типов. Так подключают нестандартные правила (форматы, значения-объекты).
 
-> ⚠️ Проверить: пример собственного преобразования (`[UserMapping]`, `[MapProperty(Use = …)]`) в этом материале не запускали.
+```csharp
+[MapProperty(nameof(Price.Code), nameof(PriceDto.Code), Use = nameof(Up))]
+public partial PriceDto Map(Price p);
+
+[UserMapping(Default = false)]                        // only where Use names it
+private string Up(string s) => s.ToUpperInvariant();
+
+private string Money(decimal d) => $"${d}";           // picked up for every decimal -> string
+```
+
+Для `Price { Amount = 5, Code = "a" }` получается `Amount = "$5"`, `Code = "A"`.
 
 ## Конфигурация маппера
 
 `[Mapper]` принимает настройки: стратегия enum, `PropertyNameMappingStrategy` (регистр имён), `UseDeepCloning`, `RequiredMappingStrategy`. Уровень «серьёзности» диагностик можно повысить до ошибок в `.editorconfig` — например, превратить `RMG020` в ошибку сборки.
 
-> ⚠️ Проверить: перечисленные опции атрибута `[Mapper]` и настройку серьёзности через `.editorconfig` в этом материале не запускали.
+Строка `dotnet_diagnostic.RMG020.severity = error` в `.editorconfig` делает сборку с неотображённым членом неуспешной.
 
 ## Внедрение зависимостей
 

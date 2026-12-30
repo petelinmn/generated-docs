@@ -8,8 +8,8 @@ slug: polly
 part: 2
 tags: [polly, resilience, chaos-engineering, circuit-breaker, idempotency, interview-questions]
 versions: ".NET 11, C# 15; Polly 8.9.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Polly: expert
@@ -29,7 +29,18 @@ A `ResiliencePipeline` is a chain of "strategies" (middleware): each receives th
 - a call has a `ResilienceContext` (a cancellation token, properties) from the `ResilienceContextPool`;
 - strategies are tuned for low allocations (`ValueTask`, `struct` arguments).
 
-> ⚠️ Verify: implementation details (internal types, pools, allocation benchmarks) were not investigated in this material; check the Polly sources and documentation.
+## Reference
+
+| Strategy | Method | Defaults |
+|---|---|---|
+| Retry | `AddRetry` | 3 retries, a 2 s delay, `Constant`, no jitter |
+| Circuit breaker | `AddCircuitBreaker` | failure ratio 0.1, at least 100 calls per 30 s, a 5 s break |
+| Timeout | `AddTimeout` | 30 s |
+| Fallback | `AddFallback` | the action is mandatory |
+| Hedging | `AddHedging` | extra calls after `Delay` |
+| Limiter | `AddRateLimiter`, `AddConcurrencyLimiter` | the `Polly.RateLimiting` package |
+
+By default `ShouldHandle` treats every exception except `OperationCanceledException` as a failure: `new RetryStrategyOptions()` retries `ArgumentException` and `NullReferenceException` too. So production code lists the handled exceptions explicitly.
 
 ## Edges and gotchas
 
@@ -53,7 +64,7 @@ A `ResiliencePipeline` is a chain of "strategies" (middleware): each receives th
 
 **10. Exceptions in `OnRetry`.** Event handlers must not throw — they affect pipeline execution.
 
-> ⚠️ Verify: the behavior of exceptions inside strategy event handlers was not checked in this material.
+An exception from `OnRetry` stops the retries and reaches the caller instead of the original error, right after the first attempt.
 
 ## Trade-offs and alternatives
 
@@ -64,6 +75,15 @@ A `ResiliencePipeline` is a chain of "strategies" (middleware): each receives th
 | A hand-written retry loop | no dependency | easy to get wrong, no breaker |
 | A service mesh | outside the application | does not know business semantics |
 | A queue + scheduled retry | reliable, asynchronous | a different architecture |
+
+## Code review checklist
+
+- `ShouldHandle` lists transient failures; the defaults that retry any error are not used.
+- A retried operation is idempotent or protected by an idempotency key.
+- The pipeline is created once (DI or a static field), not per call.
+- The token given by the pipeline is passed to every await inside the operation.
+- There is a total timeout and an attempt timeout; retry counts in different layers do not multiply.
+- Event handlers do not throw; triggers are visible in logs and metrics.
 
 ## Interview questions
 

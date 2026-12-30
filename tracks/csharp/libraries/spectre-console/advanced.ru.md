@@ -8,8 +8,8 @@ slug: spectre-console
 part: 2
 tags: [spectre-console, progress, testconsole, spectre-console-cli, commands]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2, Spectre.Console.Cli 0.57.2, Spectre.Console.Testing 0.57.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Spectre.Console: продвинутый уровень
@@ -54,7 +54,7 @@ console.Progress().Start(ctx =>
 
 Проверено на тестовой консоли: задача на 10 единиц с шагом 5 завершилась за 2 итерации. Аналогично `Status()` (спиннер), `Live()` (обновляемый рендер). Это «живые» компоненты: пока один активен, другой вывод в ту же консоль конфликтует — не смешивайте.
 
-> ⚠️ Проверить: внешний вид прогресса и спиннера в реальном терминале, а также `Live`/`Status`, в этом материале не запускали.
+`Status().Start("loading", ctx => ctx.Status("still"))` и `Live(table).Start(ctx => { table.AddRow("1"); ctx.Refresh(); })` работают и в `TestConsole`: без ANSI каждое обновление просто дописывается в вывод.
 
 ## `Spectre.Console.Cli`: команды и аргументы
 
@@ -89,7 +89,7 @@ class GreetCommand : Command<GreetSettings>
 
 > **Подвох:** в проверке команда выводила через статический `AnsiConsole`, и `console.Output` (тестовая консоль) остался пустым, хотя `ConfigureConsole(console)` был задан. Внедряйте `IAnsiConsole` в команду, чтобы вывод шёл туда, куда настроено.
 
-> ⚠️ Проверить: генерацию справки (`--help`), ветки команд и внедрение зависимостей (`ITypeRegistrar`) в этом материале не запускали.
+**Справка, ветки и зависимости.** `--help` строится из описаний команд и атрибутов `[Description]`, заголовки разделов выводятся на языке текущей культуры. Ветка `c.AddBranch("db", db => db.AddCommand<SeedCommand>("seed"))` даёт команду `db seed`. Чтобы команда получала сервисы через конструктор, в `new CommandApp(registrar)` передают свою реализацию `ITypeRegistrar` и `ITypeResolver` поверх `ServiceCollection`.
 
 ## Best practices
 
@@ -111,6 +111,6 @@ class GreetCommand : Command<GreetSettings>
 
 ## Источники
 
-- [Spectre.Console: Progress](https://spectreconsole.net/console/how-to/progress)
-- [Spectre.Console: Testing](https://spectreconsole.net/console/how-to/testing)
+- [Spectre.Console: Progress](https://spectreconsole.net/console/live/progress/)
+- [Spectre.Console: Testing](https://spectreconsole.net/console/how-to/testing-console-output/)
 - [Spectre.Console.Cli](https://spectreconsole.net/cli)

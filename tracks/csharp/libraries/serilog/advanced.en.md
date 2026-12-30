@@ -8,8 +8,8 @@ slug: serilog
 part: 2
 tags: [serilog, enrichers, log-context, minimum-level-override, compact-json, ilogger]
 versions: ".NET 11, C# 15; Serilog 4.4.0, Serilog.Extensions.Logging 11.0.0, Serilog.Formatting.Compact 3.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Serilog: advanced
@@ -68,13 +68,30 @@ using (logger.BeginScope("scope-{Id}", 42))
 
 Verified: the message reached Serilog with the properties `OrderId=7`, `User="ann"`, `SourceContext="MyApp.Service"` and the scope's properties (`Id=42`, `Scope=["scope-42"]`). `ILogger<T>` in application code stays standard, and Serilog provides the output. In ASP.NET Core the `Serilog.AspNetCore` package is usually used (`builder.Host.UseSerilog(...)`).
 
-> ⚠️ Verify: `Serilog.AspNetCore` (`UseSerilog`, `UseSerilogRequestLogging`) was not run in this material.
+```csharp
+builder.Host.UseSerilog((context, config) => config
+    .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+    .WriteTo.Console(outputTemplate: "[{Level:u3}] {Message:lj}{NewLine}"));
+var app = builder.Build();
+app.UseSerilogRequestLogging();
+```
+
+`UseSerilogRequestLogging` replaces several framework messages about a request with one: `[INF] HTTP GET /hello responded 200 in 21.7996 ms`.
 
 ## Configuration from a file
 
 `Serilog.Settings.Configuration` reads settings (`MinimumLevel`, `WriteTo`) from `appsettings.json`: levels can be changed without a rebuild.
 
-> ⚠️ Verify: the format of the `Serilog` section in `appsettings.json` and configuration reloading were not run in this material.
+```json
+{
+  "Serilog": {
+    "MinimumLevel": { "Default": "Warning", "Override": { "Noisy": "Error" } },
+    "WriteTo": [ { "Name": "Console" } ]
+  }
+}
+```
+
+The configuration is applied with `new LoggerConfiguration().ReadFrom.Configuration(configuration)`. If the file is added with `reloadOnChange: true`, a change of the minimum level takes effect without a restart.
 
 ## Best practices
 

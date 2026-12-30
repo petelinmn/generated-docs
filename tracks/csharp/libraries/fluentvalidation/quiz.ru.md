@@ -7,8 +7,8 @@ doc: quiz
 slug: fluentvalidation
 part: 2
 tags: [fluentvalidation, validation, rules]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: FluentValidation

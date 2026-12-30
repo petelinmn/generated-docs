@@ -7,8 +7,8 @@ doc: exercises
 slug: nsubstitute
 part: 2
 tags: [nsubstitute, mocking, callbacks, partial-substitutes]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: NSubstitute
@@ -71,9 +71,9 @@ seq.Add(0, 0).Returns(1, 2, 3);
 
 ## 3. 🟡 Async и ошибки
 
-**Задача:** `IRepo.GetAsync(int)`: для `2` вернуть `"two"`, для `99` — `KeyNotFoundException` при `await`; ненастроенный вызов — `null`.
+**Задача:** `IRepo.GetAsync(int)`: для `2` вернуть `"two"`, для `99` — `KeyNotFoundException` при `await`; проверить, что вернёт ненастроенный вызов.
 
-**Ожидаемый результат:** `two`; `KeyNotFoundException`; `null`.
+**Ожидаемый результат:** `two`; `KeyNotFoundException`; пустая строка (не `null`).
 
 <details><summary>Подсказка</summary>
 
@@ -87,10 +87,10 @@ seq.Add(0, 0).Returns(1, 2, 3);
 // Exercise 3: Task<T> results and async failures.
 repo.GetAsync(2).Returns("two");
 repo.GetAsync(99).ThrowsAsync(new KeyNotFoundException());
-var v = await repo.GetAsync(3);        // null
+var v = await repo.GetAsync(3);        // ""
 ```
 
-Проверено: `async: onetwo unconfigured=` (пусто — `null`), `ThrowsAsync: KeyNotFoundException`.
+Проверено: `async: onetwo unconfigured=` (после знака равенства пустая строка), `ThrowsAsync: KeyNotFoundException`.
 
 </details>
 

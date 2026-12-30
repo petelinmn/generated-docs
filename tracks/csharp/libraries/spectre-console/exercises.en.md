@@ -7,8 +7,8 @@ doc: exercises
 slug: spectre-console
 part: 2
 tags: [spectre-console, tables, prompts, spectre-console-cli, testconsole]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Exercises: Spectre.Console

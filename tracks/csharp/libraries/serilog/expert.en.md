@@ -8,8 +8,8 @@ slug: serilog
 part: 2
 tags: [serilog, custom-sink, destructuring, performance, async-sink, interview-questions]
 versions: ".NET 11, C# 15; Serilog 4.4.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Serilog: expert
@@ -33,7 +33,20 @@ class DelegateSink(Action<LogEvent> a) : ILogEventSink { public void Emit(LogEve
 
 Every sink gets the event synchronously on the calling thread; slow sinks (network, DB) are wrapped in an asynchronous wrapper (`Serilog.Sinks.Async`) with a bounded queue.
 
-> ⚠️ Verify: `Serilog.Sinks.Async`, the `Seq`/`Elasticsearch` sinks and their delivery reliability were not run in this material.
+`Serilog.Sinks.Async` has a bounded queue (`bufferSize`), and by default events are dropped when it is full: with `bufferSize: 2` and a slow sink, 3 of 10 quick writes are delivered. `blockWhenFull: true` trades the loss for waiting.
+
+## Reference
+
+| Task | Setting |
+|---|---|
+| Minimum level | `MinimumLevel.Information()`, `MinimumLevel.Override(source, level)` |
+| Common properties | `Enrich.WithProperty`, `Enrich.FromLogContext` |
+| Sinks | `WriteTo.Console / File / Sink / Async` |
+| From a settings file | `ReadFrom.Configuration(configuration)` |
+| Limit structures | `Destructure.ToMaximumDepth / ToMaximumStringLength / ToMaximumCollectionCount / ByTransforming` |
+| ASP.NET Core | `builder.Host.UseSerilog`, `app.UseSerilogRequestLogging` |
+| Format | `outputTemplate`, `CompactJsonFormatter` |
+| Shutdown | `Log.CloseAndFlush()` |
 
 ## Edges and gotchas
 
@@ -49,7 +62,7 @@ Every sink gets the event synchronously on the calling thread; slow sinks (netwo
 
 **6. Destructuring complex graphs.** `{@obj}` walks the object; limit circular references and huge collections (`Destructure.ToMaximumDepth`, `ToMaximumCollectionCount`, `Destructure.ByTransforming` policies).
 
-> ⚠️ Verify: the names and behavior of the destructuring-limiting methods were not run in this material.
+`ToMaximumDepth` replaces everything deeper than the level with `null`, `ToMaximumStringLength(5)` cuts a string to `"abcd…"`, `ToMaximumCollectionCount(2)` keeps the first two elements, and `ByTransforming<T>` substitutes a chosen projection for the object, which is how passwords are removed.
 
 **7. Losing the tail.** Without `Log.CloseAndFlush()` buffered sinks (file, network) may not write the last messages.
 
@@ -66,6 +79,15 @@ Every sink gets the event synchronously on the calling thread; slow sinks (netwo
 | NLog | mature, flexible configuration | a different model |
 | OpenTelemetry Logs | one standard for logs/metrics/traces | still evolving |
 | A third-party agent (stdout → collector) | the app just writes to stdout | needs infrastructure |
+
+## Code review checklist
+
+- Messages are templates with named properties, without interpolation or concatenation.
+- Passwords, tokens and personal data do not reach properties; objects logged with `@` are checked for extra fields.
+- An exception is passed as the first argument rather than put into the text.
+- Property names are consistent across the project.
+- `Log.CloseAndFlush()` is called on exit, and possible event loss in an async sink is accounted for.
+- `Debug` is off in production, expensive arguments are computed only after `Log.IsEnabled`.
 
 ## Interview questions
 

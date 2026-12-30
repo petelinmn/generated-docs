@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [mapperly, object-mapping, source-generator, dto]
 versions: ".NET 11, C# 15; Riok.Mapperly 4.3.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Mapperly

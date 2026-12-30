@@ -7,8 +7,8 @@ doc: exercises
 slug: nsubstitute
 part: 2
 tags: [nsubstitute, mocking, callbacks, partial-substitutes]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Exercises: NSubstitute
@@ -71,9 +71,9 @@ Verified: `returns from args: 42`, `sequence: 1233`.
 
 ## 3. 🟡 Async and errors
 
-**Task:** `IRepo.GetAsync(int)`: for `2` return `"two"`, for `99` — `KeyNotFoundException` on `await`; an unconfigured call — `null`.
+**Task:** `IRepo.GetAsync(int)`: for `2` return `"two"`, for `99` — `KeyNotFoundException` on `await`; check what an unconfigured call returns.
 
-**Expected result:** `two`; `KeyNotFoundException`; `null`.
+**Expected result:** `two`; `KeyNotFoundException`; an empty string (not `null`).
 
 <details><summary>Hint</summary>
 
@@ -87,10 +87,10 @@ Verified: `returns from args: 42`, `sequence: 1233`.
 // Exercise 3: Task<T> results and async failures.
 repo.GetAsync(2).Returns("two");
 repo.GetAsync(99).ThrowsAsync(new KeyNotFoundException());
-var v = await repo.GetAsync(3);        // null
+var v = await repo.GetAsync(3);        // ""
 ```
 
-Verified: `async: onetwo unconfigured=` (empty — `null`), `ThrowsAsync: KeyNotFoundException`.
+Verified: `async: onetwo unconfigured=` (an empty string after the equals sign), `ThrowsAsync: KeyNotFoundException`.
 
 </details>
 

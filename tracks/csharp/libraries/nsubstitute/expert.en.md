@@ -8,8 +8,8 @@ slug: nsubstitute
 part: 2
 tags: [nsubstitute, castle-dynamicproxy, test-doubles, mocking-pitfalls, interview-questions]
 versions: ".NET 11, C# 15; NSubstitute 6.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # NSubstitute: expert
@@ -26,7 +26,29 @@ updated: 2026-11-22
 
 `.Returns(x)` is an extension method over the **result** of a call, so it does not know which call it configures: the library takes the substitute's "last call" in the current thread (`ThreadLocalContext`). Hence the limitations verified by running: configuring a non-virtual member gives `CouldNotSetReturnDueToNoLastCallException` ("Could not find a call to return from"), and a call on **another** substitute inside `Returns(...)` can disturb the "last call".
 
-> ⚠️ Verify: the details of internal types (`CallRouter`, `ThreadLocalContext`) come from the exception text and the NSubstitute documentation; the sources were not studied.
+## Reference
+
+| Task | Syntax | Note |
+|---|---|---|
+| A result for any arguments | `sub.Get(1).ReturnsForAnyArgs("x")` | the arguments in the call do not matter |
+| Forget calls | `sub.ClearReceivedCalls()` | `Returns` settings stay |
+| Forget everything | `sub.ClearSubstitute()` (`NSubstitute.ClearExtensions`) | both calls and settings |
+| The list of calls | `sub.ReceivedCalls()` | for own checks |
+| Call order | `Received.InOrder(() => …)` | otherwise `CallSequenceNotFoundException` |
+| An event with arguments | `sub.E += Raise.EventWith(args)` | the substitute is the sender |
+| A custom delegate event | `sub.E += Raise.Event<Action<int>>(5)` | arguments are passed as they are |
+
+What an unconfigured member returns:
+
+| Result type | Auto value |
+|---|---|
+| numbers, `bool` | `0`, `false` |
+| `string`, `string?` | an empty string |
+| array | an empty array |
+| interface, including `IEnumerable<T>` | a recursive substitute (it enumerates as empty) |
+| class whose members are all virtual | a recursive substitute |
+| class with non-virtual members, such as `List<int>` | `null` |
+| `Task<T>` | a completed task with the auto value for `T` |
 
 ## Edges and gotchas
 
@@ -42,13 +64,13 @@ updated: 2026-11-22
 
 **6. Sequences.** Verified: `Returns(1, 2, 3)` — after three values the last repeats (`1, 2, 3, 3`).
 
-**7. Auto values and `null`.** Verified: an unconfigured `Task<string?>` method returned `null` inside a completed task; for non-nullable reference types be careful with `null`.
+**7. Auto values are not always `null`.** An unconfigured `Task<string?>` method returns a completed task with an empty string, not `null`; a test of the "not found" branch must set `Returns((string?)null)` explicitly. A concrete class without virtual members, such as `List<int>`, does come back as `null`.
 
 **8. Parallel tests.** Substitutes are thread-safe but the "last call" is per thread; do not configure a substitute from several threads at once.
 
 **9. Over-specified tests.** Substituting every call and verifying the order (`Received.InOrder`) couples the test to the implementation — fragility.
 
-> ⚠️ Verify: `Received.InOrder` was not run in this material.
+`Received.InOrder(() => { log.Log("a"); log.Log("b"); })` passes only if the calls happened in that order, otherwise it throws `CallSequenceNotFoundException`.
 
 ## Trade-offs and alternatives
 
@@ -59,6 +81,15 @@ updated: 2026-11-22
 | FakeItEasy | a similar fluent syntax | a smaller community |
 | Hand-written stubs (fake classes) | full control, no magic | more code |
 | Real dependencies (in-memory, [Testcontainers](../testcontainers/overview.en.md)) | test real integration | slower, more complex |
+
+## Code review checklist
+
+- Own boundaries (a repository, a mail sender) are substituted, not third-party classes or value objects.
+- `Received` checks only an effect that matters; the test does not repeat the implementation call by call.
+- The "nothing found" branch is configured explicitly: an unconfigured string is `""`, not `null`.
+- Async failures are set up through the task (`ThrowsAsync`), not the synchronous `Throws`, when the failure must happen on `await`.
+- There is no configuration of non-virtual class members and no use of another substitute inside `Returns(...)`.
+- The `NSubstitute.Analyzers.CSharp` analyzer is referenced and its warnings are not suppressed.
 
 ## Interview questions
 
@@ -94,7 +125,7 @@ The proxy intercepts only `virtual`/`abstract` members; otherwise the real code 
 
 <details><summary>6. What does an unconfigured method return?</summary>
 
-A default value: `0`, `null`, for interfaces — a recursive substitute, for `Task` — a completed task (verified).
+An auto value: `0`, an empty string, an empty array, a recursive substitute for interfaces, a completed task for `Task`; `null` only where there is nothing to substitute.
 
 </details>
 

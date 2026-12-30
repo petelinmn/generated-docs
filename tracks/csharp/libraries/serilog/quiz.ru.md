@@ -7,8 +7,8 @@ doc: quiz
 slug: serilog
 part: 2
 tags: [serilog, structured-logging, sinks, enrichers]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Квиз: Serilog

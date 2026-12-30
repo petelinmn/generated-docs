@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [spectre-console, console, cli, tables, markup, prompts]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-30
 ---
 
 # Spectre.Console

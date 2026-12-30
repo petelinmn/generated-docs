@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [refit, http-client, rest, source-generator, json-context]
 versions: ".NET 11, C# 15; Refit 17.0.0"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-30
 ---
 
 # Refit

@@ -8,8 +8,8 @@ slug: serilog
 part: 2
 tags: [serilog, custom-sink, destructuring, performance, async-sink, interview-questions]
 versions: ".NET 11, C# 15; Serilog 4.4.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Serilog: экспертный уровень
@@ -33,7 +33,20 @@ class DelegateSink(Action<LogEvent> a) : ILogEventSink { public void Emit(LogEve
 
 Каждый sink получает событие синхронно в вызывающем потоке; медленные sinks (сеть, БД) оборачивают в асинхронную обёртку (`Serilog.Sinks.Async`) с ограниченной очередью.
 
-> ⚠️ Проверить: `Serilog.Sinks.Async`, `Seq`/`Elasticsearch` sinks и их надёжность доставки в этом материале не запускались.
+У `Serilog.Sinks.Async` очередь ограничена (`bufferSize`), и при переполнении события по умолчанию отбрасываются: с `bufferSize: 2` и медленным приёмником из 10 быстрых записей доходят 3. `blockWhenFull: true` меняет потерю на ожидание.
+
+## Справочник
+
+| Задача | Настройка |
+|---|---|
+| Минимальный уровень | `MinimumLevel.Information()`, `MinimumLevel.Override(source, level)` |
+| Общие свойства | `Enrich.WithProperty`, `Enrich.FromLogContext` |
+| Приёмники | `WriteTo.Console / File / Sink / Async` |
+| Из файла настроек | `ReadFrom.Configuration(configuration)` |
+| Ограничить структуры | `Destructure.ToMaximumDepth / ToMaximumStringLength / ToMaximumCollectionCount / ByTransforming` |
+| ASP.NET Core | `builder.Host.UseSerilog`, `app.UseSerilogRequestLogging` |
+| Формат | `outputTemplate`, `CompactJsonFormatter` |
+| Завершение | `Log.CloseAndFlush()` |
 
 ## Грани и подвохи
 
@@ -49,7 +62,7 @@ class DelegateSink(Action<LogEvent> a) : ILogEventSink { public void Emit(LogEve
 
 **6. Деструктуризация сложных графов.** `{@obj}` обходит объект; циклические ссылки и огромные коллекции ограничивайте (`Destructure.ToMaximumDepth`, `ToMaximumCollectionCount`, политики `Destructure.ByTransforming`).
 
-> ⚠️ Проверить: имена и поведение методов ограничения деструктуризации в этом материале не запускались.
+`ToMaximumDepth` заменяет всё глубже заданного уровня на `null`, `ToMaximumStringLength(5)` обрезает строку до `"abcd…"`, `ToMaximumCollectionCount(2)` оставляет первые два элемента, `ByTransforming<T>` подставляет вместо объекта выбранную проекцию — так убирают пароли.
 
 **7. Потеря хвоста.** Без `Log.CloseAndFlush()` буферизованные sinks (файл, сеть) могут не дописать последние сообщения.
 
@@ -66,6 +79,15 @@ class DelegateSink(Action<LogEvent> a) : ILogEventSink { public void Emit(LogEve
 | NLog | зрелый, гибкая конфигурация | другая модель |
 | OpenTelemetry Logs | единый стандарт для логов/метрик/трейсов | развивается |
 | Сторонний агент (stdout → collector) | приложение просто пишет в stdout | нужна инфраструктура |
+
+## Чек-лист code review
+
+- Сообщения — это шаблоны с именованными свойствами, без интерполяции и конкатенации.
+- Пароли, токены и персональные данные не попадают в свойства; объекты с `@` проверены на лишние поля.
+- Исключение передаётся первым аргументом, а не вставляется в текст.
+- Имена свойств единообразны во всём проекте.
+- При завершении вызывается `Log.CloseAndFlush()`, а потеря событий асинхронного приёмника учтена.
+- Уровень `Debug` не включён в продакшене, дорогие аргументы вычисляются только после `Log.IsEnabled`.
 
 ## Вопросы с собеседований
 

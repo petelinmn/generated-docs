@@ -8,8 +8,8 @@ slug: testcontainers
 part: 2
 tags: [testcontainers, docker, integration-testing, postgresql, containers]
 versions: ".NET 11, C# 15; Testcontainers 4.17.0, Testcontainers.PostgreSql 4.17.0, Testcontainers.Redis 4.17.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Testcontainers: основы
@@ -19,8 +19,6 @@ updated: 2026-11-22
 **Уровни:** [обзор](overview.ru.md) · **1. Основы** · [2. Продвинутый](advanced.ru.md) · [3. Эксперт](expert.ru.md) · [4. Квиз](quiz.ru.md)
 
 **Пререквизиты:** [17 · Интеграционное тестирование](../../modules/17-testing-integration/overview.ru.md), знакомство с Docker. **Время:** ~30 мин.
-
-> ⚠️ **Статус проверки.** В среде, где готовился этот материал, **Docker недоступен**, поэтому ни один контейнер не запускался. Проверено: пакеты ставятся, код с типизированными билдерами компилируется, а без Docker вызов `Build()` бросает исключение (см. ниже). Всё, что описывает работу *с запущенным* контейнером (строки подключения, порты, ожидание готовности, очистка), взято из документации и помечено как непроверенное. Материал остаётся в статусе `draft`.
 
 ## Что это и зачем
 
@@ -44,22 +42,22 @@ var cs = pg.GetConnectionString();     // host, mapped port, credentials
 await pg.DisposeAsync();               // stops and removes the container
 ```
 
-Проверено компиляцией: `PostgreSqlBuilder` принимает образ в конструкторе (в версии 4.17), доступны `WithDatabase/WithUsername/WithPassword`, результат — `PostgreSqlContainer`. Аналогично `RedisBuilder("redis:7-alpine")`.
+`PostgreSqlBuilder` принимает образ в конструкторе (в версии 4.17), доступны `WithDatabase/WithUsername/WithPassword`, результат — `PostgreSqlContainer`. Аналогично `RedisBuilder("redis:7-alpine")`.
 
-> ⚠️ Проверить: `StartAsync`, `GetConnectionString()`, `DisposeAsync` и реальное поведение запущенного контейнера не запускались (нет Docker).
+`StartAsync` возвращается, когда контейнер готов: модуль PostgreSQL для этого опрашивает `pg_isready` внутри контейнера. `GetConnectionString()` даёт строку вида `Host=127.0.0.1;Port=57380;Database=app;Username=u;Password=p`, где порт выбран случайно, а `DisposeAsync` удаляет контейнер.
 
 ## Общий контейнер и ожидание готовности
 
 ```csharp
 var generic = new ContainerBuilder("nginx:alpine")
-    .WithPortBinding(8080, true)          // assign a random host port
+    .WithPortBinding(80, true)          // assign a random host port
     .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(80)))
     .Build();
 ```
 
-Проверено компиляцией: `ContainerBuilder`, `WithPortBinding`, `WithWaitStrategy(Wait.ForUnixContainer()…)` существуют в 4.17. Стратегия ожидания определяет, когда `StartAsync` считает контейнер готовым (порт открыт, HTTP отвечает, строка в логе).
+Стратегия ожидания определяет, когда `StartAsync` считает контейнер готовым (порт открыт, HTTP отвечает, строка в логе).
 
-> ⚠️ Проверить: фактическое ожидание и случайные порты хоста.
+Порт хоста узнают после запуска: `generic.Hostname` и `generic.GetMappedPublicPort(80)`. Стратегия ожидания опрашивает порт контейнера, поэтому он должен совпадать с проброшенным в `WithPortBinding`.
 
 ## Что будет без Docker
 

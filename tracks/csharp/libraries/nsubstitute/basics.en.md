@@ -8,8 +8,8 @@ slug: nsubstitute
 part: 2
 tags: [nsubstitute, mocking, unit-testing, test-doubles]
 versions: ".NET 11, C# 15; NSubstitute 6.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # NSubstitute: basics
@@ -49,7 +49,7 @@ Verified by running:
 | `calc.Add(7, 7)` — not configured | `0` |
 | `calc.Mode` | `"sci"` |
 
-Unconfigured members return **default values** (0, `null`, …) rather than throwing.
+Unconfigured members do not throw: they return "auto values" — `0` for numbers, an empty string for `string`, an empty array for arrays ([details](expert.en.md#reference)).
 
 ## Verifying calls
 
@@ -81,7 +81,7 @@ repo.GetAsync(2).Returns("two");                     // wraps into Task<string?>
 repo.GetAsync(99).ThrowsAsync(new KeyNotFoundException());
 ```
 
-Verified: the sequence — four calls gave `1, 2, 3, 3` (the last value repeats); `Throws` threw `InvalidOperationException`; for `Task<T>` returning the value is enough (`two`), an unconfigured `GetAsync(3)` returned `null`; `ThrowsAsync` — the exception on `await`.
+Verified: the sequence — four calls gave `1, 2, 3, 3` (the last value repeats); `Throws` threw `InvalidOperationException`; for `Task<T>` returning the value is enough (`two`), an unconfigured `GetAsync(3)` returned an empty string; `ThrowsAsync` — the exception on `await`.
 
 ## Beginner mistakes
 

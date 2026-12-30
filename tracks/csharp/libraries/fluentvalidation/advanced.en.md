@@ -8,8 +8,8 @@ slug: fluentvalidation
 part: 2
 tags: [fluentvalidation, cascade, rulesets, async-validation, dependency-injection, localization]
 versions: ".NET 11, C# 15; FluentValidation 12.2.0, FluentValidation.DependencyInjectionExtensions 12.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # FluentValidation: advanced
@@ -87,8 +87,6 @@ var v = sp.GetRequiredService<IValidator<User>>();
 
 The `FluentValidation.DependencyInjectionExtensions` package registers all validators of an assembly (by default with the `Scoped` lifetime). **A gotcha:** verified — an `internal` validator is **not registered** by default (`GetRequiredService` fails with `No service for type IValidator<User>`); make the class `public` or pass `includeInternalTypes: true`.
 
-> ⚠️ Verify: the default lifetime (`Scoped`) was not verified by running in this material; check the documentation.
-
 ## Integration with Minimal API
 
 There is no automatic validation (as in MVC) in Minimal API: call the validator by hand or through an endpoint filter.
@@ -98,9 +96,7 @@ var res = await validator.ValidateAsync(user);
 if (!res.IsValid) return Results.ValidationProblem(res.ToDictionary());
 ```
 
-Verified: `ToDictionary()` gives a "property → messages" dictionary (`Name=… ; Age=…`) that `Results.ValidationProblem` accepts.
-
-> ⚠️ Verify: the `Results.ValidationProblem` call itself and the `400` response with `ProblemDetails` were not run in this material.
+Verified: `ToDictionary()` gives a "property → messages" dictionary (`Name=… ; Age=…`) that `Results.ValidationProblem` accepts. For invalid input the endpoint answers `400` with the `application/problem+json` content type, the errors are in the `errors` field.
 
 ## Best practices
 

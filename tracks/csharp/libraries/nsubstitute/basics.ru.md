@@ -8,8 +8,8 @@ slug: nsubstitute
 part: 2
 tags: [nsubstitute, mocking, unit-testing, test-doubles]
 versions: ".NET 11, C# 15; NSubstitute 6.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # NSubstitute: основы
@@ -49,7 +49,7 @@ calc.Mode.Returns("sci");
 | `calc.Add(7, 7)` — не настроено | `0` |
 | `calc.Mode` | `"sci"` |
 
-Ненастроенные члены возвращают **значения по умолчанию** (0, `null`, пустая строка для `string`-свойств зависит от типа), а не бросают исключение.
+Ненастроенные члены не бросают исключение, а возвращают «автозначения»: `0` для чисел, пустую строку для `string`, пустой массив для массива ([подробнее](expert.ru.md#справочник)).
 
 ## Проверка вызовов
 
@@ -81,7 +81,7 @@ repo.GetAsync(2).Returns("two");                     // wraps into Task<string?>
 repo.GetAsync(99).ThrowsAsync(new KeyNotFoundException());
 ```
 
-Проверено: последовательность — четыре вызова дали `1, 2, 3, 3` (последнее значение повторяется); `Throws` бросило `InvalidOperationException`; для `Task<T>` достаточно вернуть значение (`two`), ненастроенный `GetAsync(3)` вернул `null`; `ThrowsAsync` — исключение при `await`.
+Проверено: последовательность — четыре вызова дали `1, 2, 3, 3` (последнее значение повторяется); `Throws` бросило `InvalidOperationException`; для `Task<T>` достаточно вернуть значение (`two`), ненастроенный `GetAsync(3)` вернул пустую строку; `ThrowsAsync` — исключение при `await`.
 
 ## Частые ошибки новичка
 

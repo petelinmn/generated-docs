@@ -7,8 +7,8 @@ doc: exercises
 slug: refit
 part: 2
 tags: [refit, http-client, json-context, iapiresponse, dependency-injection]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Refit

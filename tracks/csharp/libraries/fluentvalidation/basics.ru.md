@@ -8,8 +8,8 @@ slug: fluentvalidation
 part: 2
 tags: [fluentvalidation, validation, validators, rules, aspnet-core]
 versions: ".NET 11, C# 15; FluentValidation 12.2.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # FluentValidation: основы

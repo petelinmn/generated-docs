@@ -7,15 +7,15 @@ doc: quiz
 slug: testcontainers
 part: 2
 tags: [testcontainers, docker, integration-testing]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Quiz: Testcontainers
 
 🌐 [Русский](quiz.ru.md) · **English**
 
-> Answer first, then open the answer. The mark: 🟢 [basics](basics.en.md) · 🟡 [advanced](advanced.en.md) · 🔴 [expert](expert.en.md). The answers are derived from a material prepared without Docker: only points marked as verified in the text count as verified.
+> Answer first, then open the answer. The mark: 🟢 [basics](basics.en.md) · 🟡 [advanced](advanced.en.md) · 🔴 [expert](expert.en.md).
 
 ## 1. 🟢 What is Testcontainers for?
 

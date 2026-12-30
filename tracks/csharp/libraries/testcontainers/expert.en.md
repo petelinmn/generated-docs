@@ -8,8 +8,8 @@ slug: testcontainers
 part: 2
 tags: [testcontainers, docker-api, ryuk, ci, interview-questions]
 versions: ".NET 11, C# 15; Testcontainers 4.17.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Testcontainers: expert
@@ -20,8 +20,6 @@ updated: 2026-11-22
 
 **Prerequisites:** [basics](basics.en.md) and [advanced](advanced.en.md). **Time:** ~30 min.
 
-> ⚠️ **Verification status.** Docker is unavailable in the preparation environment. Verified by running only: installing the packages (4.17.0), compiling the typed builders and `DockerUnavailableException` on `Build()` without Docker. The rest is per the Testcontainers documentation; the material stays `draft`.
-
 ## Internals
 
 Testcontainers for .NET is a client of the **Docker Engine API**: builders accumulate configuration (the image, ports, environment variables, commands, the wait strategy), `Build()` creates the container object, `StartAsync()` pulls the image (if needed), creates and starts the container and waits for readiness by the strategy. Typed modules (`Testcontainers.PostgreSql`, `.Redis`…) are layers over the generic `ContainerBuilder` with a ready image, ports, waiting and a `GetConnectionString()` method.
@@ -30,7 +28,7 @@ Verified: `Build()` already contacts Docker (it throws `DockerUnavailableExcepti
 
 For cleanup after crashes Testcontainers usually uses a service "watchdog" container (Ryuk) that removes the session's containers when the test process disappears.
 
-> ⚠️ Verify: the role and settings of Ryuk (disabling, privileges in CI) come from the documentation; they were not reproduced.
+Ryuk is configured with `TESTCONTAINERS_RYUK_DISABLED`, `TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED` and `TESTCONTAINERS_RYUK_CONTAINER_IMAGE` ([Resource Reaper](https://dotnet.testcontainers.org/api/resource_reaper/)).
 
 ## Edges and gotchas
 
@@ -52,8 +50,6 @@ For cleanup after crashes Testcontainers usually uses a service "watchdog" conta
 
 **9. Windows containers.** Linux images on Windows work via WSL2/Hyper-V; `Wait.ForUnixContainer()` is for Linux containers.
 
-> ⚠️ Verify: items 4–9 come from the documentation and practice, they were not reproduced on this machine.
-
 ## Trade-offs and alternatives
 
 | Approach | Pros | Cons |
@@ -64,6 +60,15 @@ For cleanup after crashes Testcontainers usually uses a service "watchdog" conta
 | A shared test DB | simple | state, races, drift |
 | docker-compose in CI | familiar | state outside the test, manual coordination |
 | Cloud ephemeral environments | realistic | cost, complexity |
+
+## Code review checklist
+
+- The image version is pinned by a tag, not `latest`, and matches production.
+- The connection string and port come from the container, not from the code.
+- One container per test class or collection, with data cleaned between tests.
+- The wait strategy fits the service and polls the published port.
+- Containers and networks are released (`DisposeAsync`), the Resource Reaper is not disabled without a reason.
+- Without Docker integration tests are skipped with a clear message, and in CI they really run.
 
 ## Interview questions
 

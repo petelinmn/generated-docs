@@ -7,8 +7,8 @@ doc: exercises
 slug: serilog
 part: 2
 tags: [serilog, enrichers, log-context, sinks, minimum-level-override]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Упражнения: Serilog

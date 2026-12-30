@@ -8,8 +8,8 @@ slug: polly
 part: 2
 tags: [polly, resilience-pipeline, dependency-injection, hedging, rate-limiter, outcome]
 versions: ".NET 11, C# 15; Polly 8.9.1, Polly.Extensions, Polly.RateLimiting"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Polly: продвинутый уровень
@@ -88,7 +88,7 @@ var outcome = await p.ExecuteOutcomeAsync<int, string>(async (ctx, s) => { … }
 
 В `OnRetry`, `OnOpened`, `OnClosed`, `OnHalfOpened` логируйте события; Polly также публикует телеметрию (метрики через `System.Diagnostics.Metrics`) при подключении `AddTelemetry`.
 
-> ⚠️ Проверить: подключение телеметрии Polly (`ConfigureTelemetry`/метрики) в этом материале не запускалось.
+Для конвейера, зарегистрированного через `AddResiliencePipeline`, телеметрия включена сразу: если в DI есть логирование, повтор пишется в лог категории `Polly` (`Resilience event occurred. EventName: 'OnRetry', Source: 'orders/(null)/Retry'`), а метрики идут в `Meter` с именем `Polly`: `resilience.polly.strategy.events`, `resilience.polly.strategy.attempt.duration`, `resilience.polly.pipeline.duration`.
 
 ## Best practices
 

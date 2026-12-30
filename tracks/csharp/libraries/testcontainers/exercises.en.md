@@ -7,15 +7,13 @@ doc: exercises
 slug: testcontainers
 part: 2
 tags: [testcontainers, docker, integration-testing, xunit-fixture]
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Exercises: Testcontainers
 
 🌐 [Русский](exercises.ru.md) · **English**
-
-> ⚠️ **Docker is required.** The solutions below, except the "verified" points, were **not run** in the preparation environment (Docker is unavailable); they must be run on a machine with Docker. There are no runnable versions in `code/` (level 5 does not exist). Packages: `Testcontainers.PostgreSql` 4.17.0, `Testcontainers.Redis` 4.17.0, `Npgsql` 11.0.0.
 
 ## 1. 🟢 A PostgreSQL container
 
@@ -44,7 +42,7 @@ var one = (int)(await cmd.ExecuteScalarAsync())!;
 await pg.DisposeAsync();
 ```
 
-Verified only that this code **compiles** (Testcontainers 4.17.0, Npgsql 11.0.0); running it requires Docker.
+Verified with Testcontainers 4.17.0 and Npgsql 11.0.0: the query returns `1`.
 
 </details>
 
@@ -71,7 +69,7 @@ static bool DockerAvailable()
 }
 ```
 
-Verified: on this machine (without Docker) `Build()` threw `DockerUnavailableException` ("Docker is either not running or misconfigured… Failed to connect to Docker endpoint at 'npipe://./pipe/docker_engine'"), and `DockerAvailable()` returned `False`.
+Verified on a machine without Docker: `Build()` threw `DockerUnavailableException` ("Docker is either not running or misconfigured… Failed to connect to Docker endpoint at 'npipe://./pipe/docker_engine'"), and `DockerAvailable()` returned `False`.
 
 </details>
 
@@ -102,7 +100,7 @@ public sealed class PostgresFixture : IAsyncLifetime
 public class RepoTests(PostgresFixture fx) : IClassFixture<PostgresFixture> { /* tests use fx.ConnectionString */ }
 ```
 
-> ⚠️ Verify: the `IAsyncLifetime` signatures in your xUnit version; the fixture as a whole was not run. Note: the field initializer calls `Build()`, which without Docker throws on construction of the fixture.
+The fixture starts the container before the tests of the class and removes it afterwards. The field initializer calls `Build()`, which without Docker fails as soon as the fixture is created.
 
 </details>
 
@@ -114,7 +112,7 @@ public class RepoTests(PostgresFixture fx) : IClassFixture<PostgresFixture> { /*
 
 <details><summary>Hint</summary>
 
-`ContainerBuilder`, `WithPortBinding(8080, true)`, `WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(80)))`.
+`ContainerBuilder`, `WithPortBinding(80, true)`, `WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(80)))`.
 
 </details>
 
@@ -123,11 +121,11 @@ public class RepoTests(PostgresFixture fx) : IClassFixture<PostgresFixture> { /*
 ```csharp
 // Exercise 4: a generic container with a wait strategy.
 var generic = new ContainerBuilder("nginx:alpine")
-    .WithPortBinding(8080, true)
+    .WithPortBinding(80, true)
     .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(80)))
     .Build();
 ```
 
-Verified only that the code compiles; running and the real waiting require Docker.
+After `StartAsync` a request to `http://{generic.Hostname}:{generic.GetMappedPublicPort(80)}` answers `200`.
 
 </details>

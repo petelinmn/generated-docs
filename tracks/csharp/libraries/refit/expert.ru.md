@@ -8,8 +8,8 @@ slug: refit
 part: 2
 tags: [refit, source-generator, native-aot, json-serialization, interview-questions]
 versions: ".NET 11, C# 15; Refit 17.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Refit: экспертный уровень
@@ -26,7 +26,19 @@ updated: 2026-11-22
 
 Старый путь (`RestService.For<T>` и построение запросов через рефлексию) вынесен в пакет `Refit.Reflection` — для тех, кому нужна совместимость со старым поведением.
 
-> ⚠️ Проверить: детали работы генератора, анализаторов и пакета `Refit.Reflection` взяты из README пакета и не воспроизводились запуском (кроме отсутствия `RestService.For` в одном `Refit` — проверено CS0117).
+## Справочник
+
+| Возможность | Синтаксис | Замечание |
+|---|---|---|
+| Методы | `[Get]`, `[Post]`, `[Put]`, `[Delete]`, `[Patch]`, `[Head]` | путь с `{id}` |
+| Параметры запроса | параметр не из пути, `[AliasAs]`, `[Query(CollectionFormat.…)]` | коллекция по умолчанию — через запятую |
+| Тело | `[Body]`, `[Body(BodySerializationMethod.UrlEncoded)]` | JSON или форма |
+| Загрузка файла | `[Multipart]` + `StreamPart` | также `ByteArrayPart`, `FileInfoPart` |
+| Скачивание | `Task<Stream>` | тело не читается в строку |
+| Заголовки | `[Headers("…")]`, `[Header("…")]` | статические и из параметра |
+| Ответ без исключений | `Task<IApiResponse<T>>` | статус и `Error` |
+| Сериализаторы | `RefitSettings.ForJsonContext`, `NewtonsoftJsonContentSerializer`, `XmlContentSerializer` | отдельные пакеты |
+| Тесты | `Refit.Testing`: `StubHttp`, `Route`, `Reply` | без сервера |
 
 ## Грани и подвохи
 
@@ -59,6 +71,15 @@ updated: 2026-11-22
 | Типизированный клиент вручную | полный контроль | много кода на каждый метод |
 | Сгенерированный клиент из OpenAPI (NSwag, Kiota) | контракт из спецификации | генерация, большие модели |
 | gRPC | строгий контракт, стримы | другой протокол ([gRPC](../../recipes/grpc-service/overview.ru.md)) |
+
+## Чек-лист code review
+
+- JSON-контекст содержит все типы запросов и ответов и использует `JsonSerializerDefaults.Web`, если сервер отвечает в camelCase.
+- Клиент регистрируется через `AddRefitGeneratedClient`, а не создаётся с новым `HttpClient` на каждый вызов.
+- Для ожидаемых 4xx используется `IApiResponse<T>`, остальные `ApiException` обрабатываются на границе.
+- Повторы не применяются к неидемпотентным `POST` без ключа идемпотентности.
+- Токен ставит `DelegatingHandler`, он не передаётся параметром через всё приложение и не попадает в логи.
+- Есть тест, проверяющий путь, параметры и тело запроса, а не только подмену интерфейса.
 
 ## Вопросы с собеседований
 

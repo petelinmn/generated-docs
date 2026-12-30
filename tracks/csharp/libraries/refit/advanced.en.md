@@ -8,8 +8,8 @@ slug: refit
 part: 2
 tags: [refit, iapiresponse, dependency-injection, httpclientfactory, resilience]
 versions: ".NET 11, C# 15; Refit 17.0.0, Refit.HttpClientFactory 17.0.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Refit: advanced
@@ -47,7 +47,15 @@ Verified: the client from DI works (`UserDto { Id = 9, Name = User9 }`). `AddRef
 
 > In versions before 17 `AddRefitClient<T>()` did the same; in 17 it lives in the `Refit.Reflection` package.
 
-> ⚠️ Verify: the chain `AddRefitGeneratedClient<T>(...).AddStandardResilienceHandler()` and a `DelegatingHandler` for a token were not run in this material.
+Both plug into the same `IHttpClientBuilder`:
+
+```csharp
+var clientBuilder = services.AddRefitGeneratedClient<IUsersApi>(settings).ConfigureHttpClient(c => c.BaseAddress = new Uri(baseUrl));
+clientBuilder.AddStandardResilienceHandler();
+clientBuilder.AddHttpMessageHandler<TokenHandler>();   // DelegatingHandler that sets Authorization
+```
+
+A server that answers `503` twice receives a third request, and the method returns its result; the `Authorization` header set by the handler reaches the server.
 
 ## Headers and authorization
 
@@ -66,19 +74,32 @@ Verified: the client from DI works (`UserDto { Id = 9, Name = User9 }`). `AddRef
 
 For file upload (multipart), streams and collections in a query see the Refit documentation.
 
-> ⚠️ Verify: multipart upload, collections in the query string and streamed responses were not run in this material.
+```csharp
+[Multipart] [Post("/files")] Task<string> UploadAsync([AliasAs("file")] StreamPart file, [AliasAs("title")] string title);
+[Get("/q")] Task<string> ByIdsAsync([Query(CollectionFormat.Multi)] int[] ids);   // ?ids=1&ids=2
+[Get("/report")] Task<Stream> DownloadAsync();                                     // the body as a stream
+```
+
+Without the attribute a collection is sent as one comma-separated parameter (`?ids=1%2C2`), with `CollectionFormat.Multi` as repeated parameters.
 
 ## Serialization
 
 In Refit 17 the main path is `System.Text.Json` with a source-generated context: fewer allocations, compatibility with trimming/Native AOT. Settings are passed to `RefitSettings.ForJsonContext(...)`. For Newtonsoft.Json and XML there are the packages `Refit.Newtonsoft.Json`, `Refit.Xml`.
 
-> ⚠️ Verify: the Newtonsoft/XML serializers and behavior under Native AOT were not run in this material.
+The serializer is replaced with `new RefitSettings(new NewtonsoftJsonContentSerializer())` or `new RefitSettings(new XmlContentSerializer())`.
 
 ## Testing
 
 A client is an interface, so unit tests substitute it ([NSubstitute](../nsubstitute/overview.en.md)). To test the request construction itself there is the `Refit.Testing` package (replacing responses and verifying calls).
 
-> ⚠️ Verify: `Refit.Testing` was not run in this material.
+```csharp
+var stub = new StubHttp { { Refit.Testing.Route.Get("/users/{id}"), Reply.With(new UserDto(7, "Stub")) } };
+var api = stub.CreateGeneratedClient<IUsersApi>("http://x", RefitSettings.ForJsonContext(ApiJson.Default));
+var user = await api.GetUserAsync(7);   // UserDto { Id = 7, Name = Stub }
+stub.VerifyAllCalled();
+```
+
+`Reply.With` serializes the object with the client settings; in a web project the name `Route` is ambiguous, so it is written in full.
 
 ## Best practices
 

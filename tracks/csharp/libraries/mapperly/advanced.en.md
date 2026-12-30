@@ -8,8 +8,8 @@ slug: mapperly
 part: 2
 tags: [mapperly, enum-mapping, queryable-projection, nullable, ef-core]
 versions: ".NET 11, C# 15; Riok.Mapperly 4.3.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Mapperly: advanced
@@ -36,7 +36,7 @@ Verified: it was generated as the cast `(StatusText)s`. If the order/numbers of 
 public partial StatusText StatusToText(Status s);
 ```
 
-> ⚠️ Verify: the attribute `[MapEnum(EnumMappingStrategy.ByName)]` and the options (`ByValueCheckDefined`, `IgnoreCase`) were not run in this material — check the documentation.
+With `ByName` the generator builds a `switch` over the names and throws `ArgumentOutOfRangeException` for an unknown value. `ByValueCheckDefined` copies the number but checks that the target enum declares it: `(Status)7` gives the same exception. Name matching is case-sensitive by default (`IgnoreCase = false`).
 
 ## Projections for `IQueryable`
 
@@ -52,7 +52,13 @@ q => q.Select(x => new OrderDto { Id = x.Id, CustomerName = x.Customer.Name, Sta
 
 Verified: the projection works (`Customer.Name` → `CustomerName`), and the nested-path settings were taken from the existing method `ToDto`. **A gotcha:** hanging `[MapProperty]`/`[MapperIgnore…]` directly on the projection method gives the warning `RMG065` ("Cannot configure an object mapping on a queryable projection mapping, apply the configurations to an object mapping method instead") — configure the object method, and the projection uses it.
 
-> ⚠️ Verify: translating the projection to SQL through EF Core was not run in this material (only working over an in-memory `IQueryable` was verified).
+With EF Core and SQLite such a projection is translated into one query that reads only the needed columns:
+
+```sql
+SELECT "o"."Id", "c"."Name" AS "CustomerName", "o"."Status", "o"."Total"
+FROM "Orders" AS "o"
+INNER JOIN "Customer" AS "c" ON "o"."CustomerId" = "c"."Id"
+```
 
 ## Reverse mapping and `null`
 
@@ -67,13 +73,23 @@ Verified: a `null` source returns `null`. The reverse direction is a separate me
 
 A method in the mapper with a suitable signature (from `A` to `B`) is used by Mapperly automatically for all properties of those types. This is how non-standard rules (formats, value objects) are plugged in.
 
-> ⚠️ Verify: an example of a custom conversion (`[UserMapping]`, `[MapProperty(Use = …)]`) was not run in this material.
+```csharp
+[MapProperty(nameof(Price.Code), nameof(PriceDto.Code), Use = nameof(Up))]
+public partial PriceDto Map(Price p);
+
+[UserMapping(Default = false)]                        // only where Use names it
+private string Up(string s) => s.ToUpperInvariant();
+
+private string Money(decimal d) => $"${d}";           // picked up for every decimal -> string
+```
+
+For `Price { Amount = 5, Code = "a" }` the result is `Amount = "$5"`, `Code = "A"`.
 
 ## Mapper configuration
 
 `[Mapper]` accepts settings: the enum strategy, `PropertyNameMappingStrategy` (name case), `UseDeepCloning`, `RequiredMappingStrategy`. The "severity" of diagnostics can be raised to errors in `.editorconfig` — for example turn `RMG020` into a build error.
 
-> ⚠️ Verify: the listed `[Mapper]` attribute options and setting severity through `.editorconfig` were not run in this material.
+The line `dotnet_diagnostic.RMG020.severity = error` in `.editorconfig` makes a build with an unmapped member fail.
 
 ## Dependency injection
 

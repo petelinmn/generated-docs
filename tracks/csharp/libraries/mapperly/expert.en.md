@@ -8,8 +8,8 @@ slug: mapperly
 part: 2
 tags: [mapperly, automapper, source-generator, diagnostics, interview-questions]
 versions: ".NET 11, C# 15; Riok.Mapperly 4.3.1"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Mapperly: expert
@@ -32,6 +32,21 @@ Consequences:
 
 To see the code: `<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>` and exclude the output folder from compilation (`<Compile Remove="gen/**" />`) — otherwise CS0757 (verified).
 
+## Reference
+
+| Feature | Syntax | Behaviour |
+|---|---|---|
+| A differently named property or a path | `[MapProperty("Customer.Name", "CustomerName")]` | on the object method |
+| Skip a member | `[MapperIgnoreSource]`, `[MapperIgnoreTarget]` | removes the unmapped-member warning |
+| Enum strategy | `[MapEnum(EnumMappingStrategy.ByValue / ByName / ByValueCheckDefined)]` | by value by default |
+| An own conversion method | any `A → B` method in the mapper | applied to all properties of those types |
+| A method only on request | `[UserMapping(Default = false)]` and `Use = nameof(…)` | not picked up automatically |
+| Update an object | `partial void Update(Source s, Target t)` | unmapped target properties are untouched |
+| Projection | `partial IQueryable<TDto> Project(IQueryable<T> q)` | settings come from the object method |
+| Deep copy | `[Mapper(UseDeepCloning = true)]` | without it a collection of the same type (`List<string>` → `List<string>`) is passed by reference |
+| Cycles | `[Mapper(UseReferenceHandling = true)]` | one source object gives one target object |
+| Diagnostics | `dotnet_diagnostic.RMG020.severity = error` | in `.editorconfig` |
+
 ## Edges and gotchas
 
 **1. enum by value.** Verified: `(StatusText)s`; mismatched numbers — a silent error.
@@ -48,7 +63,7 @@ To see the code: `<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>`
 
 **7. Depth and cycles.** Circular references between objects need a separate strategy (otherwise infinite recursion at runtime).
 
-> ⚠️ Verify: behavior with circular references and `UseReferenceHandling` was not run in this material.
+`[Mapper(UseReferenceHandling = true)]` preserves references: a node that points to itself becomes a DTO that points to itself.
 
 **8. Projection and EF Core.** Calls to your own methods inside an expression are not translated to SQL; for `IQueryable` Mapperly generates an inline expression, but user methods with logic cannot be used in it.
 
@@ -63,6 +78,15 @@ To see the code: `<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>`
 | Hand-written methods/`ToDto` | maximum control | a lot of boilerplate |
 | A projection via LINQ `Select` | simple SQL | duplication across queries |
 | Mapster | code generation, fast | a different API |
+
+## Code review checklist
+
+- Enums are mapped with an explicit strategy; the numbers of two enums are not assumed to match without a check.
+- `RMG` diagnostics are not suppressed without a reason; `RMG020` and its target counterpart are preferably errors.
+- A new model field does not slip into a DTO or leak outside unnoticed: extra members are ignored explicitly.
+- Mutable collections are not shared between source and DTO when that matters (`UseDeepCloning`).
+- Reading from the database uses a projection rather than loading the entity and converting it in memory.
+- The mapper has no business logic, queries or service calls.
 
 ## Interview questions
 

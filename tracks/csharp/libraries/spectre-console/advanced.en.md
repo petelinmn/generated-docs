@@ -8,8 +8,8 @@ slug: spectre-console
 part: 2
 tags: [spectre-console, progress, testconsole, spectre-console-cli, commands]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2, Spectre.Console.Cli 0.57.2, Spectre.Console.Testing 0.57.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Spectre.Console: advanced
@@ -54,7 +54,7 @@ console.Progress().Start(ctx =>
 
 Verified on a test console: a task of 10 units with a step of 5 finished in 2 iterations. `Status()` (a spinner) and `Live()` (a re-rendered display) are similar. These are "live" components: while one is active, other output to the same console conflicts — do not mix them.
 
-> ⚠️ Verify: how progress and the spinner look in a real terminal, and `Live`/`Status`, were not run in this material.
+`Status().Start("loading", ctx => ctx.Status("still"))` and `Live(table).Start(ctx => { table.AddRow("1"); ctx.Refresh(); })` work in `TestConsole` too: without ANSI every refresh is simply appended to the output.
 
 ## `Spectre.Console.Cli`: commands and arguments
 
@@ -89,7 +89,7 @@ The settings are an ordinary class with `[CommandArgument]`/`[CommandOption]` at
 
 > **A gotcha:** in the check the command printed through the static `AnsiConsole`, and `console.Output` (the test console) stayed empty although `ConfigureConsole(console)` was set. Inject `IAnsiConsole` into the command so the output goes where it is configured.
 
-> ⚠️ Verify: generating help (`--help`), command branches and dependency injection (`ITypeRegistrar`) were not run in this material.
+**Help, branches and dependencies.** `--help` is built from the command descriptions and `[Description]` attributes, and its section headings are printed in the language of the current culture. A branch `c.AddBranch("db", db => db.AddCommand<SeedCommand>("seed"))` gives the command `db seed`. For a command to receive services through its constructor, pass your own `ITypeRegistrar` and `ITypeResolver` over `ServiceCollection` to `new CommandApp(registrar)`.
 
 ## Best practices
 
@@ -111,6 +111,6 @@ The settings are an ordinary class with `[CommandArgument]`/`[CommandOption]` at
 
 ## Sources
 
-- [Spectre.Console: Progress](https://spectreconsole.net/console/how-to/progress)
-- [Spectre.Console: Testing](https://spectreconsole.net/console/how-to/testing)
+- [Spectre.Console: Progress](https://spectreconsole.net/console/live/progress/)
+- [Spectre.Console: Testing](https://spectreconsole.net/console/how-to/testing-console-output/)
 - [Spectre.Console.Cli](https://spectreconsole.net/cli)

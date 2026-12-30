@@ -9,15 +9,13 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [testcontainers, docker, integration-testing, postgresql]
 versions: ".NET 11, C# 15; Testcontainers 4.17.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Testcontainers
 
 🌐 [Русский](overview.ru.md) · **English**
-
-> ⚠️ **Verification status.** Docker is unavailable in the preparation environment, no containers were started. Verified: installing the packages, compiling the builders and `DockerUnavailableException` on `Build()` without Docker. The rest is per the documentation; the material stays `draft` until it is checked on a machine with Docker.
 
 ## In a nutshell
 

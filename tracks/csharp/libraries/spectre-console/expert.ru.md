@@ -8,8 +8,8 @@ slug: spectre-console
 part: 2
 tags: [spectre-console, renderable, ansi, terminal-capabilities, interview-questions]
 versions: ".NET 11, C# 15; Spectre.Console 0.57.2"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Spectre.Console: экспертный уровень
@@ -26,7 +26,20 @@ updated: 2026-11-22
 
 Поэтому один и тот же код даёт цветной вывод в терминале и чистый текст при перенаправлении. Проверено: при `Colors(ColorSystem.NoColors)` и `Ansi = false` в `TestConsole` вывод — чистый текст без управляющих последовательностей; рамка `TableBorder.Ascii` использует только ASCII, а `Tree` и `Rule` в том же выводе — символы Unicode (`└──`, `─`), потому что Unicode в профиле включён.
 
-> ⚠️ Проверить: детали измерения/сегментации, кэширование и внутренние типы (`Segment`, `Measurement`) в этом материале не исследовались.
+Интерфейс `IRenderable` и типы `Segment` и `Measurement` открыты, поэтому свой виджет можно написать, реализовав `Measure` и `Render`.
+
+## Справочник
+
+| Задача | Средство |
+|---|---|
+| Стиль текста | `Markup`, `MarkupLine`, `Markup.Escape` |
+| Структуры | `Table`, `Tree`, `Panel`, `Rule`, `Grid`, `Columns`, `Layout` |
+| Графики | `BarChart`, `BreakdownChart` |
+| Ход работы | `Progress`, `Status`, `Live` |
+| Вопросы пользователю | `TextPrompt<T>`, `SelectionPrompt<T>`, `MultiSelectionPrompt<T>`, `Confirm` |
+| Команды | `CommandApp`, `AddCommand`, `AddBranch`, `[CommandArgument]`, `[CommandOption]`, `Validate` |
+| Зависимости в командах | `ITypeRegistrar`, `ITypeResolver` |
+| Тесты | `TestConsole`, `Input.PushTextWithEnter`, `Input.PushKey` |
 
 ## Грани и подвохи
 
@@ -46,7 +59,7 @@ updated: 2026-11-22
 
 **8. Версии пакетов.** Пакеты `Spectre.Console` и `Spectre.Console.Cli` версионируются вместе; смешивание разных версий даёт несовместимости.
 
-> ⚠️ Проверить: рекомендации по совместимости версий пакетов взяты из практики, в этом материале не проверялись.
+Обновляйте оба пакета вместе и берите одинаковые версии: у них общая нумерация (0.57.2 и 0.58.0 выпущены и для `Spectre.Console`, и для `Spectre.Console.Cli`).
 
 **9. Коды возврата.** `CommandApp.Run` возвращает код; для скриптов важно возвращать ненулевой при ошибке (проверено: исключения валидации превращаются в `CommandRuntimeException` при `PropagateExceptions`).
 
@@ -59,6 +72,15 @@ updated: 2026-11-22
 | System.CommandLine | официальный разбор аргументов | нет богатого вывода |
 | Terminal.Gui | полноценный TUI | сложнее, другой подход |
 | Cocona, CliFx | другие CLI-фреймворки | меньше возможностей для вывода |
+
+## Чек-лист code review
+
+- Всё, что пришло от пользователя или из файлов, проходит через `Markup.Escape`.
+- Код принимает `IAnsiConsole`, а не обращается к статическому `AnsiConsole`.
+- Интерактивные вопросы есть только там, где проверена интерактивность, и у каждого есть аргумент командной строки.
+- Живые компоненты не смешиваются с параллельным выводом.
+- Команда возвращает ненулевой код при ошибке, а диагностика не попадает в поток, который читают скрипты.
+- Вывод проверяется тестом с `TestConsole` заданной ширины.
 
 ## Вопросы с собеседований
 
@@ -138,5 +160,5 @@ updated: 2026-11-22
 ## Источники
 
 - [Spectre.Console docs](https://spectreconsole.net/)
-- [Spectre.Console: Widgets](https://spectreconsole.net/console/reference/widgets)
+- [Spectre.Console: Table widget](https://spectreconsole.net/console/widgets/table/)
 - [Spectre.Console на GitHub](https://github.com/spectreconsole/spectre.console)

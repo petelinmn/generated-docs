@@ -9,8 +9,8 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [polly, resilience, retry, circuit-breaker, timeout, fallback, hedging]
 versions: ".NET 11, C# 15; Polly 8.9.1"
-status: draft
-updated: 2026-12-04
+status: verified
+updated: 2026-12-30
 ---
 
 # Polly

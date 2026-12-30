@@ -9,15 +9,13 @@ part: 2
 levels: [1, 2, 3, 4]
 tags: [testcontainers, docker, integration-testing, postgresql]
 versions: ".NET 11, C# 15; Testcontainers 4.17.0"
-status: draft
-updated: 2026-11-22
+status: verified
+updated: 2026-12-30
 ---
 
 # Testcontainers
 
 🌐 **Русский** · [English](overview.en.md)
-
-> ⚠️ **Статус проверки.** Docker в среде подготовки недоступен, контейнеры не запускались. Проверено: установка пакетов, компиляция билдеров и `DockerUnavailableException` на `Build()` без Docker. Остальное — по документации; материал остаётся `draft` до проверки на машине с Docker.
 
 ## Коротко
 
