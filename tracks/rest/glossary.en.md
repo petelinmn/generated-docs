@@ -136,3 +136,21 @@ A standard machine-readable format for describing an HTTP API. [More](modules/11
 <!-- match: breaking change, breaking changes -->
 
 A change after which a previously correct client stops working. [More](modules/12-versioning-and-evolution/basics.en.md)
+
+## Webhook
+
+<!-- match: webhook, webhooks -->
+
+A request the server itself sends to a client's address when an event happens. [More](modules/13-events-and-webhooks/basics.en.md)
+
+## Server-Sent Events
+
+<!-- match: SSE, Server-Sent Events -->
+
+A stream of events from the server in an HTTP response that does not end. [More](modules/13-events-and-webhooks/basics.en.md)
+
+## HMAC
+
+<!-- match: HMAC -->
+
+A hash computed with a shared secret: it confirms the sender and the message integrity. [More](modules/13-events-and-webhooks/basics.en.md)

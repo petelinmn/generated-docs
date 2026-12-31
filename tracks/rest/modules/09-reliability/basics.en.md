@@ -250,7 +250,7 @@ Retry-After: 1
 |---|---|---|
 | Idempotency key | payments, orders, emails | `PUT` to an address chosen by the client |
 | `429` + `Retry-After` | protection from bursts and greedy clients | a queue that rejects on overflow |
-| `202` + polling | minutes and hours | a [webhook](../../overview.en.md) on completion |
+| `202` + polling | minutes and hours | a [webhook](../13-events-and-webhooks/basics.en.md) on completion |
 | An ordinary synchronous response | fractions of a second | — |
 
 ## Try it yourself

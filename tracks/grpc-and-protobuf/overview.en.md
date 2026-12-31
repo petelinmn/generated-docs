@@ -72,6 +72,7 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [Observability](../observability/overview.en.md)
 - [REST API](../rest/overview.en.md)
 - [Go: microservices](../go-microservices/overview.en.md)
+- Comparing styles: [REST API · Design review and alternatives](../rest/modules/14-design-review/overview.en.md)
 
 ## Sources
 

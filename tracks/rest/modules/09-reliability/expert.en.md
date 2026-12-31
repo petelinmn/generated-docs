@@ -75,7 +75,7 @@ The limit measures pauses with `time.monotonic()`: changing the system clock nei
 
 ## Trade-offs and alternatives
 
-"Exactly once" over a network is not guaranteed; one gets at-least-once delivery and a single effect through deduplication. A key requires storage and rules for cleaning it. `PUT /payments/{uuid}` solves the same without a separate header when the client may choose the identifier. Polling is simple and wasteful; [webhooks](../../overview.en.md) are faster but need an address on the client side.
+"Exactly once" over a network is not guaranteed; one gets at-least-once delivery and a single effect through deduplication. A key requires storage and rules for cleaning it. `PUT /payments/{uuid}` solves the same without a separate header when the client may choose the identifier. Polling is simple and wasteful; [webhooks](../13-events-and-webhooks/basics.en.md) are faster but need an address on the client side.
 
 ## Interview questions
 

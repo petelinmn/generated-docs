@@ -84,3 +84,4 @@ True
 - В других треках: [Python](../../../python/overview.ru.md) (`asyncio`), [Linux](../../../linux/overview.ru.md)
 - [11 · WebSocket и потоки (FastAPI)](../../../fastapi/modules/11-websockets-and-streaming/overview.ru.md)
 - [10 · WebSocket и потоковые ответы (Go web)](../../../go-web/modules/10-realtime/overview.ru.md)
+- В дизайне API: [REST API · События и вебхуки](../../../rest/modules/13-events-and-webhooks/overview.ru.md)

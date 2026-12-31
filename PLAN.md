@@ -95,10 +95,10 @@ flowchart LR
 - [x] [Rust: веб-сервисы](tracks/rust-web/overview.ru.md) — 12 модулей
 - [x] [Rust: базы данных](tracks/rust-databases/overview.ru.md) — 11 модулей
 - [x] [Операторы Kubernetes на Go](tracks/kubernetes-operators/overview.ru.md) — 12 модулей
+- [x] [REST API](tracks/rest/overview.ru.md) — 14 модулей и словарь (черновики; basics 550–850 слов при ориентире 1500–3000)
 
 Заготовки (2026-12-31): overview с дорожной картой, модулей и словаря нет.
 
-- [ ] [REST API](tracks/rest/overview.ru.md) — 14 модулей; готовы 01–12 и словарь (черновики)
 - [ ] [AI на .NET](tracks/dotnet-ai/overview.ru.md) — 12 модулей
 - [ ] [Roslyn](tracks/roslyn/overview.ru.md) — 12 модулей
 - [ ] [Внутреннее устройство .NET](tracks/dotnet-internals/overview.ru.md) — 12 модулей

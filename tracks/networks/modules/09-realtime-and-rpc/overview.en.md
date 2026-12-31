@@ -84,3 +84,4 @@ True
 - In other tracks: [Python](../../../python/overview.en.md) (`asyncio`), [Linux](../../../linux/overview.en.md)
 - [11 · WebSocket and streams (FastAPI)](../../../fastapi/modules/11-websockets-and-streaming/overview.en.md)
 - [10 · WebSocket and streaming responses (Go web)](../../../go-web/modules/10-realtime/overview.en.md)
+- In API design: [REST API · Events and webhooks](../../../rest/modules/13-events-and-webhooks/overview.en.md)

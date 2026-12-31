@@ -220,7 +220,7 @@ No, an addition is compatible — provided clients ignore the unknown.
 - `Deprecation` and `Sunset` announce the dates.
 - A version is the last resort; "expand and contract" is often enough.
 
-**Next:** clients ask the API every five seconds whether an order has shipped. How the server reports by itself is in module [13 · Events and webhooks](../../overview.en.md).
+**Next:** clients ask the API every five seconds whether an order has shipped. How the server reports by itself is in module [13 · Events and webhooks](../13-events-and-webhooks/basics.en.md).
 
 ## Related materials
 

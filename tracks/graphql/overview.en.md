@@ -62,6 +62,7 @@ The default detail level of modules is **4** (theory and self-check, no `code/`)
 - [ASP.NET Core](../aspnet-core/overview.en.md) — a server on .NET
 - [JavaScript](../javascript/overview.en.md) — clients and servers
 - [REST API](../rest/overview.en.md)
+- Comparing styles: [REST API · Design review and alternatives](../rest/modules/14-design-review/overview.en.md)
 
 ## Sources
 

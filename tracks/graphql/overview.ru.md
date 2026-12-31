@@ -62,6 +62,7 @@ GraphQL — язык запросов к API и способ описать ег
 - [ASP.NET Core](../aspnet-core/overview.ru.md) — сервер на .NET
 - [JavaScript](../javascript/overview.ru.md) — клиенты и сервер
 - [REST API](../rest/overview.ru.md)
+- Сравнение стилей: [REST API · Ревью дизайна и альтернативы](../rest/modules/14-design-review/overview.ru.md)
 
 ## Источники
 
