@@ -106,3 +106,129 @@ Visitor data kept on the server, linked to a key in a cookie. [More](modules/06-
 <!-- match: IDOR -->
 
 Access to another's object by changing an identifier, due to a missing permission check. [More](modules/06-auth-and-permissions/basics.en.md)
+
+## Serializer
+
+<!-- match: serializer, serializers -->
+
+A DRF class: turns objects into JSON and validates input. [More](modules/07-rest-framework/basics.en.md)
+
+## Viewset
+
+<!-- match: viewset, viewsets, `ModelViewSet` -->
+
+A DRF class joining the operations on one resource. [More](modules/07-rest-framework/basics.en.md)
+
+## DRF router
+
+<!-- match: `DefaultRouter` -->
+
+Builds operation addresses from registered viewsets. [More](modules/07-rest-framework/basics.en.md)
+
+## Test client
+
+<!-- match: `Client`, `self.client`, test client -->
+
+Sends requests to a Django application without a server and a network. [More](modules/08-testing/basics.en.md)
+
+## Data factory
+
+<!-- match: factory, factories, `DjangoModelFactory` -->
+
+Creates an object for a test with sensible defaults. [More](modules/08-testing/advanced.en.md)
+
+## setUpTestData
+
+<!-- match: `setUpTestData` -->
+
+Preparing data once per test class. [More](modules/08-testing/basics.en.md)
+
+## Django middleware
+
+<!-- match: `MIDDLEWARE`, `get_response` -->
+
+A wrapper around handling every request: it changes the request, the response, or answers by itself. [More](modules/09-middleware-signals-cache/basics.en.md)
+
+## Signal
+
+<!-- match: `post_save`, `pre_save`, `post_delete` -->
+
+A notification about a model event. It does not come for `update` and `bulk_create`. [More](modules/09-middleware-signals-cache/advanced.en.md)
+
+## on_commit
+
+<!-- match: `on_commit` -->
+
+Runs a function after a transaction is committed. [More](modules/09-middleware-signals-cache/advanced.en.md)
+
+## CSRF token
+
+<!-- match: CSRF token, `csrf_token`, `csrfmiddlewaretoken` -->
+
+A form secret: proves that a request was sent from a page of your site. [More](modules/10-security/basics.en.md)
+
+## XSS
+
+<!-- match: =XSS -->
+
+Someone else's script on your page acting on behalf of a visitor. [More](modules/10-security/basics.en.md)
+
+## CSP
+
+<!-- match: =CSP, `SECURE_CSP` -->
+
+A header with the list of sources from which a browser may take scripts and other resources. [More](modules/10-security/advanced.en.md)
+
+## Fetch mode
+
+<!-- match: `fetch_mode`, `FETCH_PEERS`, `FETCH_RAISE` -->
+
+What to do on access to an unfetched field: query for one object, for the whole selection, or forbid it (Django 6.1). [More](modules/11-orm-performance/basics.en.md)
+
+## Partial index
+
+<!-- match: partial index -->
+
+An index over only the rows that satisfy a condition. [More](modules/11-orm-performance/advanced.en.md)
+
+## Lost update
+
+<!-- match: lost change, lost changes, lost update -->
+
+Two operations read one value, and the second write erased the first. [More](modules/11-orm-performance/advanced.en.md)
+
+## Background task
+
+<!-- match: background task, background tasks, `enqueue` -->
+
+Work that a separate process does after the user has been answered. [More](modules/12-async-and-tasks/basics.en.md)
+
+## ASGI
+
+<!-- match: =ASGI -->
+
+A protocol between a server and a Python application with support for asynchrony and long connections. [More](modules/12-async-and-tasks/advanced.en.md)
+
+## Idempotency
+
+<!-- match: idempotency, idempotent -->
+
+Repeating an operation does not change the outcome. [More](modules/12-async-and-tasks/advanced.en.md)
+
+## WSGI
+
+<!-- match: =WSGI -->
+
+An agreement on how a server calls a synchronous Python application. [More](modules/13-deployment/basics.en.md)
+
+## Gunicorn
+
+<!-- match: =Gunicorn, `gunicorn` -->
+
+An application server: distributes requests between worker processes with Django. [More](modules/13-deployment/basics.en.md)
+
+## collectstatic
+
+<!-- match: `collectstatic` -->
+
+A command collecting the static files of all applications into one folder for a release. [More](modules/13-deployment/basics.en.md)

@@ -130,3 +130,4 @@ async def on main thread: True
 - [Ошибки и middleware](../05-errors-and-middleware/overview.ru.md)
 - [asyncio в Python](../../../python/modules/14-asyncio/overview.ru.md)
 - [async/await в C#](../../../csharp/modules/10-async-await/overview.ru.md)
+- [12 · Асинхронность и фоновые задачи (Django)](../../../django/modules/12-async-and-tasks/overview.ru.md)

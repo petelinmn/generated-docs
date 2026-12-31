@@ -69,3 +69,4 @@ Compare the whole origin, not its beginning.
 - Next step: [05 · Access control](../05-access-control/overview.en.md)
 - ASP.NET Core: [Authentication](../../../aspnet-core/modules/09-authentication/overview.en.md)
 - [Identity · Sessions and cookies](../../../identity/modules/03-sessions-and-cookies/overview.en.md)
+- [10 · Security (Django)](../../../django/modules/10-security/overview.en.md)

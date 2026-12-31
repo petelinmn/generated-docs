@@ -144,3 +144,4 @@ second time: 0
 - [SQLAlchemy](../../../sqlalchemy/overview.en.md)
 - [Entity Framework Core](../../../entity-framework-core/overview.en.md)
 - [06 · Loading strategies (SQLAlchemy)](../../../sqlalchemy/modules/06-loading-strategies/overview.en.md)
+- [11 · ORM performance (Django)](../11-orm-performance/overview.en.md)

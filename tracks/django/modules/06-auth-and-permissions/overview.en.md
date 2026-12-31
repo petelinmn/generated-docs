@@ -185,3 +185,5 @@ after logout: 302
 - [Identity and access](../../../identity/overview.en.md)
 - [Application security](../../../application-security/overview.en.md)
 - [Cryptography](../../../cryptography/overview.en.md)
+- [07 · Django REST framework (Django)](../07-rest-framework/overview.en.md)
+- [10 · Security (Django)](../10-security/overview.en.md)

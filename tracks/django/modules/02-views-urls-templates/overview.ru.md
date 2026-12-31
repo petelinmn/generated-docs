@@ -125,3 +125,4 @@ for url in ["/catalog/1/", "/catalog/9/", "/catalog/abc/"]:
 - [01 · Проект и приложения](../01-project-and-apps/overview.ru.md)
 - [Декораторы Python](../../../python/modules/10-decorators-and-closures/overview.ru.md)
 - [Трек FastAPI](../../../fastapi/overview.ru.md)
+- [09 · Middleware, сигналы, кэш (Django)](../09-middleware-signals-cache/overview.ru.md)

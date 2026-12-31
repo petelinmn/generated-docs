@@ -95,3 +95,4 @@ The asynchronous Redis client: [redis-py](../../../redis/libraries/redis-py/over
 - [06 · Asynchrony (FastAPI)](../../../fastapi/modules/06-async-and-concurrency/overview.en.md)
 - [01 · Futures and the executor (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.en.md)
 - [06 · Streams (Rust async)](../../../rust-async/modules/06-streams/overview.en.md)
+- [12 · Asynchrony and background tasks (Django)](../../../django/modules/12-async-and-tasks/overview.en.md)

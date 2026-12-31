@@ -185,3 +185,5 @@ after logout: 302
 - [Идентификация и доступ](../../../identity/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
 - [Криптография](../../../cryptography/overview.ru.md)
+- [07 · Django REST framework (Django)](../07-rest-framework/overview.ru.md)
+- [10 · Безопасность (Django)](../10-security/overview.ru.md)

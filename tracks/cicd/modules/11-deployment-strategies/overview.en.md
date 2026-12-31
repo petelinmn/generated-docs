@@ -88,3 +88,4 @@ Details are in the [basic theory](basics.en.md).
 - [Cloud: Azure fundamentals](../../../cloud/modules/01-cloud-fundamentals/overview.en.md)
 - [Cloud: compute](../../../cloud/modules/03-compute/overview.en.md)
 - [Cloud: multicloud and migration](../../../cloud/modules/17-multicloud-and-migration/overview.en.md)
+- [13 · Deployment (Django)](../../../django/modules/13-deployment/overview.en.md)

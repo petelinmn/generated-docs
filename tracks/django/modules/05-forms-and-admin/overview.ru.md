@@ -108,3 +108,4 @@ False True
 - [Модели и миграции](../03-models-and-migrations/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
 - [Модели Pydantic](../../../fastapi/modules/03-pydantic-models/overview.ru.md)
+- [08 · Тестирование (Django)](../08-testing/overview.ru.md)

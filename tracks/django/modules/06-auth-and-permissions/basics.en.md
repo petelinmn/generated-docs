@@ -296,7 +296,7 @@ A logged-in user without the permission gets a redirect to login (302) instead o
 - A session links the requests of one user.
 - Login, permission and object ownership are checked separately.
 
-**Next:** the application is complete in features; the next step is serving data to programs, not only to people. That is [module 07 in the roadmap](../../overview.en.md).
+**Next:** the application is complete in features; the next step is serving data to programs, not only to people. That is [module 07](../07-rest-framework/overview.en.md).
 
 ## Related materials
 

@@ -108,3 +108,4 @@ False True
 - [Models and migrations](../03-models-and-migrations/overview.en.md)
 - [Application security](../../../application-security/overview.en.md)
 - [Pydantic models](../../../fastapi/modules/03-pydantic-models/overview.en.md)
+- [08 · Testing (Django)](../08-testing/overview.en.md)

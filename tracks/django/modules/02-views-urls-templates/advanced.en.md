@@ -142,7 +142,7 @@ A filter takes at most one argument; when more are needed, write a tag.
 
 - `{% extends %}` not being the first tag of a template — a syntax error.
 - Database queries from a template in a loop (`{{ p.category.name }}`) — the N+1 problem, covered in module 11.
-- A forgotten `{% csrf_token %}` in a POST form — a 403 response ([module 10 in the roadmap](../../overview.en.md)).
+- A forgotten `{% csrf_token %}` in a POST form — a 403 response ([module 10](../10-security/overview.en.md)).
 
 ## Related materials
 

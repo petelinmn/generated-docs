@@ -144,3 +144,4 @@ mixed     queries=2 orders=5 lines=10 last=c5
 - [QuerySets and N+1 in Django](../../../django/modules/04-querysets/overview.en.md)
 - [Loading related data in EF Core](../../../entity-framework-core/modules/07-loading-related-data/overview.en.md)
 - [06 · GORM (Go databases)](../../../go-databases/modules/06-gorm/overview.en.md)
+- [11 · ORM performance (Django)](../../../django/modules/11-orm-performance/overview.en.md)

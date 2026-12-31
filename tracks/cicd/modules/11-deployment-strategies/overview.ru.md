@@ -88,3 +88,4 @@ echo "proxy -> $target"
 - [Облака: основы Azure](../../../cloud/modules/01-cloud-fundamentals/overview.ru.md)
 - [Облака: вычисления](../../../cloud/modules/03-compute/overview.ru.md)
 - [Облака: мультиоблако и миграция](../../../cloud/modules/17-multicloud-and-migration/overview.ru.md)
+- [13 · Развёртывание (Django)](../../../django/modules/13-deployment/overview.ru.md)
