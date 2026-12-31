@@ -66,3 +66,4 @@ modelBuilder.Entity<Client>(b =>
 - [Modeling basics](../02-modeling-basics/overview.en.md)
 - [Interceptors and auditing](../16-interceptors-and-auditing/overview.en.md): soft delete and tenants through interceptors
 - [Track glossary](../../glossary.en.md)
+- [11 · Inheritance and custom types (SQLAlchemy)](../../../sqlalchemy/modules/11-inheritance-and-custom-types/overview.en.md)

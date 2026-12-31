@@ -66,3 +66,4 @@ modelBuilder.Entity<Client>(b =>
 - [Основы моделирования](../02-modeling-basics/overview.ru.md)
 - [Перехватчики и аудит](../16-interceptors-and-auditing/overview.ru.md): мягкое удаление и арендаторы через перехватчики
 - [Словарь трека](../../glossary.ru.md)
+- [11 · Наследование и свои типы (SQLAlchemy)](../../../sqlalchemy/modules/11-inheritance-and-custom-types/overview.ru.md)

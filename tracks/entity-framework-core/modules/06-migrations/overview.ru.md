@@ -69,3 +69,4 @@ context.Database.Migrate();   // applies everything that is pending
 - [SQL](../../../sql/overview.ru.md) — DDL, который генерируют миграции
 - [Миграции в production](../18-migrations-in-production/overview.ru.md): expand/contract, бандлы, скрипты
 - [Словарь трека](../../glossary.ru.md)
+- [08 · Миграции Alembic (SQLAlchemy)](../../../sqlalchemy/modules/08-alembic/overview.ru.md)

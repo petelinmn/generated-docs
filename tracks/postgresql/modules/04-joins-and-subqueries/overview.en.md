@@ -79,3 +79,4 @@ SELECT c.name, o.amount FROM customers c LEFT JOIN orders o ON o.customer_id = c
 - [SQLAlchemy](../../libraries/sqlalchemy/overview.en.md)
 - [MSSQL: joins and subqueries](../../../mssql/modules/04-joins-and-subqueries/overview.en.md)
 - Joins and dictionaries in ClickHouse: [Joins and dictionaries](../../../clickhouse/modules/07-joins-and-dictionaries/overview.en.md)
+- [07 · Advanced queries (SQLAlchemy)](../../../sqlalchemy/modules/07-advanced-queries/overview.en.md)

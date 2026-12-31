@@ -118,3 +118,153 @@ updated: 2026-12-30
 <!-- match: жадная загрузка, жадной загрузки, жадную загрузку -->
 
 Чтение связанных объектов вместе с основными. [Подробнее](modules/06-loading-strategies/basics.ru.md)
+
+## CTE
+
+<!-- match: CTE, `cte` -->
+
+Именованный подзапрос в начале запроса (`WITH`); может быть рекурсивным. [Подробнее](modules/07-advanced-queries/basics.ru.md)
+
+## Оконная функция
+
+<!-- match: оконная функция, оконной функции, оконные функции, оконную функцию, `over` -->
+
+Вычисление по соседним строкам, которое не сжимает строки результата. [Подробнее](modules/07-advanced-queries/basics.ru.md)
+
+## Upsert
+
+<!-- match: upsert, `on_conflict_do_update` -->
+
+Вставка, которая при конфликте ключа изменяет существующую строку одной атомарной командой. [Подробнее](modules/07-advanced-queries/basics.ru.md)
+
+## Скалярный подзапрос
+
+<!-- match: скалярный подзапрос, `scalar_subquery` -->
+
+Подзапрос, который возвращает одно значение и используется как число или строка. [Подробнее](modules/07-advanced-queries/basics.ru.md)
+
+## Alembic
+
+<!-- match: Alembic, `alembic` -->
+
+Инструмент миграций для SQLAlchemy: история схемы как цепочка файлов Python. [Подробнее](modules/08-alembic/basics.ru.md)
+
+## Ревизия
+
+<!-- match: ревизия, ревизии, ревизию, ревизий -->
+
+Один шаг истории схемы: файл с функциями `upgrade` и `downgrade` и номером предыдущего шага. [Подробнее](modules/08-alembic/basics.ru.md)
+
+## Автогенерация миграций
+
+<!-- match: автогенерация, автогенерации, автогенерацию, `--autogenerate` -->
+
+Черновик миграции из сравнения моделей с базой; требует проверки человеком. [Подробнее](modules/08-alembic/basics.ru.md)
+
+## Вершина истории
+
+<!-- match: `head`, `heads` -->
+
+Последняя ревизия цепочки; две вершины означают расходящиеся ветки. [Подробнее](modules/08-alembic/expert.ru.md)
+
+## AsyncSession
+
+<!-- match: `AsyncSession`, `async_sessionmaker` -->
+
+Сессия SQLAlchemy для `asyncio`: каждое обращение к базе требует `await`. [Подробнее](modules/09-asyncio/basics.ru.md)
+
+## MissingGreenlet
+
+<!-- match: `MissingGreenlet`, `greenlet_spawn has not been called` -->
+
+Ошибка: скрытый запрос (обычно ленивая загрузка) там, где нельзя подождать базу. [Подробнее](modules/09-asyncio/basics.ru.md)
+
+## awaitable_attrs
+
+<!-- match: `awaitable_attrs`, `AsyncAttrs` -->
+
+Явная загрузка связи одного объекта: `await order.awaitable_attrs.lines`. [Подробнее](modules/09-asyncio/basics.ru.md)
+
+## Транзакция на тест
+
+<!-- match: транзакция на тест, внешняя транзакция, внешнюю транзакцию, внешней транзакции -->
+
+Тест работает внутри транзакции, которую в конце откатывают: данные не остаются. [Подробнее](modules/10-testing/basics.ru.md)
+
+## join_transaction_mode
+
+<!-- match: `join_transaction_mode`, `create_savepoint` -->
+
+Как сессия ведёт себя в чужой транзакции; `create_savepoint` не даёт `commit` закрыть внешнюю. [Подробнее](modules/10-testing/basics.ru.md)
+
+## Наследование в одной таблице
+
+<!-- match: одна таблица, одной таблице -->
+
+Все классы иерархии лежат в одной таблице; лишние для вида столбцы равны `NULL`. [Подробнее](modules/11-inheritance-and-custom-types/basics.ru.md)
+
+## Дискриминатор
+
+<!-- match: дискриминатор, дискриминатора, `polymorphic_on` -->
+
+Столбец, по значению которого ORM выбирает класс строки. [Подробнее](modules/11-inheritance-and-custom-types/basics.ru.md)
+
+## TypeDecorator
+
+<!-- match: `TypeDecorator` -->
+
+Свой тип столбца: переводит значение на пути в базу и обратно. [Подробнее](modules/11-inheritance-and-custom-types/basics.ru.md)
+
+## Hybrid
+
+<!-- match: `hybrid_property`, hybrid -->
+
+Свойство, которое для объекта считается в Python, а в запросе превращается в SQL. [Подробнее](modules/11-inheritance-and-custom-types/basics.ru.md)
+
+## Потерянное обновление
+
+<!-- match: потерянное обновление, потерянного обновления -->
+
+Двое прочитали одно значение, и запись второго стёрла запись первого. [Подробнее](modules/12-concurrency/basics.ru.md)
+
+## Пессимистичная блокировка
+
+<!-- match: пессимистичная блокировка, пессимистичной блокировки, `with_for_update` -->
+
+Строка блокируется при чтении, остальные ждут конца транзакции. [Подробнее](modules/12-concurrency/basics.ru.md)
+
+## Оптимистичная блокировка
+
+<!-- match: оптимистичная блокировка, оптимистичной блокировке, `version_id_col` -->
+
+Конфликт обнаруживается при записи по номеру версии строки. [Подробнее](modules/12-concurrency/basics.ru.md)
+
+## Рекомендательная блокировка
+
+<!-- match: рекомендательная блокировка, рекомендательной блокировки -->
+
+Блокировка числа, а не строки: договорённость между копиями программы. [Подробнее](modules/12-concurrency/expert.ru.md)
+
+## Write skew
+
+<!-- match: write skew, аномалия записи -->
+
+Две транзакции читают общее, меняют разные строки и вместе нарушают правило. [Подробнее](modules/12-concurrency/expert.ru.md)
+
+## max_overflow
+
+<!-- match: `max_overflow`, `pool_size` -->
+
+`pool_size` — постоянные соединения пула, `max_overflow` — временные сверх них. [Подробнее](modules/13-performance-and-pooling/basics.ru.md)
+
+## pool_pre_ping
+
+<!-- match: `pool_pre_ping` -->
+
+Проверка соединения перед выдачей из пула: мёртвое заменяется новым. [Подробнее](modules/13-performance-and-pooling/advanced.ru.md)
+
+## Кэш компиляции
+
+<!-- match: кэш компиляции, кэша компиляции -->
+
+Память о тексте SQL для запросов одинаковой структуры; значения передаются отдельно. [Подробнее](modules/13-performance-and-pooling/advanced.ru.md)

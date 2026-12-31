@@ -82,3 +82,4 @@ async fn main() -> anyhow::Result<()> {
 
 - [Transactions](../03-transactions/overview.en.md)
 - [Compile-time checked queries](../02-checked-queries/overview.en.md)
+- [08 · Alembic migrations (SQLAlchemy)](../../../sqlalchemy/modules/08-alembic/overview.en.md)

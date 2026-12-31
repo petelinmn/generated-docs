@@ -100,3 +100,4 @@ class OrderPageTests(TestCase):
 - [Формы и админка](../05-forms-and-admin/overview.ru.md)
 - [Интеграционные тесты ASP.NET Core](../../../aspnet-core/modules/15-integration-testing/overview.ru.md)
 - [09 · Тестирование (FastAPI)](../../../fastapi/modules/09-testing/overview.ru.md)
+- [10 · Тестирование (SQLAlchemy)](../../../sqlalchemy/modules/10-testing/overview.ru.md)

@@ -48,7 +48,7 @@ An extra layer that only retells `session.get` gives no benefit.
 
 ## Migrations
 
-`create_all` creates missing tables but does not change existing ones. [Alembic](../../../sqlalchemy/overview.en.md) serves that. Migrations are run once at a release and not in `lifespan`: with several processes they would run at the same time.
+`create_all` creates missing tables but does not change existing ones. [Alembic](../../../sqlalchemy/modules/08-alembic/overview.en.md) serves that. Migrations are run once at a release and not in `lifespan`: with several processes they would run at the same time.
 
 ## Gotchas
 

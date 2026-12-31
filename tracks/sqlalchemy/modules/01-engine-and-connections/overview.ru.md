@@ -80,3 +80,4 @@ with engine.connect() as conn:
 - [Entity Framework Core](../../../entity-framework-core/overview.ru.md)
 - [Модели Django](../../../django/modules/03-models-and-migrations/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
+- [13 · Производительность и пул (SQLAlchemy)](../13-performance-and-pooling/overview.ru.md)

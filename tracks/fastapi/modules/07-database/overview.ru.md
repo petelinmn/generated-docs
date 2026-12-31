@@ -99,3 +99,5 @@ Db = Annotated[Session, Depends(get_session)]
 - [Асинхронность и конкурентность](../06-async-and-concurrency/overview.ru.md)
 - [Сессия SQLAlchemy](../../../sqlalchemy/modules/04-session/overview.ru.md)
 - [Стратегии загрузки](../../../sqlalchemy/modules/06-loading-strategies/overview.ru.md)
+- [08 · Миграции Alembic (SQLAlchemy)](../../../sqlalchemy/modules/08-alembic/overview.ru.md)
+- [09 · Асинхронный доступ (SQLAlchemy)](../../../sqlalchemy/modules/09-asyncio/overview.ru.md)

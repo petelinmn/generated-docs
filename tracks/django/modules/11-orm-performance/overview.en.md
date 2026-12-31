@@ -86,3 +86,4 @@ except FieldFetchBlocked as error:
 - [Testing](../08-testing/overview.en.md)
 - [SQLAlchemy loading strategies](../../../sqlalchemy/modules/06-loading-strategies/overview.en.md)
 - [Transactions and isolation](../../../sql/modules/12-transactions-and-isolation/overview.en.md)
+- [13 · Performance and pooling (SQLAlchemy)](../../../sqlalchemy/modules/13-performance-and-pooling/overview.en.md)

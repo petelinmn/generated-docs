@@ -82,3 +82,4 @@ async fn main() -> anyhow::Result<()> {
 
 - [Транзакции](../03-transactions/overview.ru.md)
 - [Проверка запросов при компиляции](../02-checked-queries/overview.ru.md)
+- [08 · Миграции Alembic (SQLAlchemy)](../../../sqlalchemy/modules/08-alembic/overview.ru.md)

@@ -96,3 +96,4 @@ elapsed ≈ 0.3s
 - [01 · Future и исполнитель (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.ru.md)
 - [06 · Потоки значений (Rust async)](../../../rust-async/modules/06-streams/overview.ru.md)
 - [12 · Асинхронность и фоновые задачи (Django)](../../../django/modules/12-async-and-tasks/overview.ru.md)
+- [09 · Асинхронный доступ (SQLAlchemy)](../../../sqlalchemy/modules/09-asyncio/overview.ru.md)

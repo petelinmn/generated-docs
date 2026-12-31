@@ -102,3 +102,4 @@ async fn main() -> sqlx::Result<()> {
 - [EXPLAIN and performance](../../../postgresql/modules/09-performance-explain/overview.en.md)
 - [PostgreSQL indexes](../../../postgresql/modules/05-indexes/overview.en.md)
 - [Loading strategies (SQLAlchemy)](../../../sqlalchemy/modules/06-loading-strategies/overview.en.md)
+- [13 · Performance and pooling (SQLAlchemy)](../../../sqlalchemy/modules/13-performance-and-pooling/overview.en.md)

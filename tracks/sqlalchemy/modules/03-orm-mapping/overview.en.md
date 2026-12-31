@@ -137,3 +137,5 @@ True 500.00 None
 - [Django models](../../../django/modules/03-models-and-migrations/overview.en.md)
 - [Entity Framework Core](../../../entity-framework-core/overview.en.md)
 - [Databases in Python](../../../python/modules/20-databases/overview.en.md)
+- [08 · Alembic migrations (SQLAlchemy)](../08-alembic/overview.en.md)
+- [11 · Inheritance and custom types (SQLAlchemy)](../11-inheritance-and-custom-types/overview.en.md)

@@ -146,3 +146,4 @@ mixed     queries=2 orders=5 lines=10 last=c5
 - [06 · GORM (Go databases)](../../../go-databases/modules/06-gorm/overview.ru.md)
 - [11 · Производительность ORM (Django)](../../../django/modules/11-orm-performance/overview.ru.md)
 - [07 · База данных (FastAPI)](../../../fastapi/modules/07-database/overview.ru.md)
+- [09 · Асинхронный доступ (SQLAlchemy)](../09-asyncio/overview.ru.md)

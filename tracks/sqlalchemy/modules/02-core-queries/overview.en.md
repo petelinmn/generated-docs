@@ -133,3 +133,4 @@ deleted: 1
 - [SQL track](../../../sql/overview.en.md)
 - [pandas](../../../pandas/overview.en.md)
 - [05 · Diesel (Rust databases)](../../../rust-databases/modules/05-diesel/overview.en.md)
+- [07 · Advanced queries (SQLAlchemy)](../07-advanced-queries/overview.en.md)

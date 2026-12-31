@@ -262,7 +262,7 @@ lazy: DetachedInstanceError
 - The strategy is set in the query.
 - `raiseload` helps tests catch extra queries.
 
-**Next:** reports need subqueries, window functions and upsert: [module 07 in the roadmap](../../overview.en.md).
+**Next:** reports need subqueries, window functions and upsert: [module 07](../07-advanced-queries/overview.en.md).
 
 ## Related materials
 

@@ -116,7 +116,7 @@ launch 2: [(1, "create products", true), (2, "add price", true)]
 | отдельным шагом поставки | права разделены, ошибка видна до выкладки | ещё один шаг |
 | вручную | полный контроль | забывают, порядок теряется |
 
-Небольшому сервису хватает первого способа. Аналоги: [Alembic](../../../sqlalchemy/overview.ru.md) в Python, [goose и golang-migrate](../../../go-databases/overview.ru.md) в Go.
+Небольшому сервису хватает первого способа. Аналоги: [Alembic](../../../sqlalchemy/modules/08-alembic/overview.ru.md) в Python, [goose и golang-migrate](../../../go-databases/overview.ru.md) в Go.
 
 ## Попробуйте сами
 

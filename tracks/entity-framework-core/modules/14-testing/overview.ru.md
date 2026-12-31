@@ -65,3 +65,4 @@ context.Database.EnsureCreated();
 - Предыдущий модуль: [Производительность](../13-performance/overview.ru.md)
 - [Тестирование](../../../testing/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [10 · Тестирование (SQLAlchemy)](../../../sqlalchemy/modules/10-testing/overview.ru.md)

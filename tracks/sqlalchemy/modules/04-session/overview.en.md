@@ -135,3 +135,5 @@ closed: detached
 - [Change tracking in EF Core](../../../entity-framework-core/modules/08-change-tracking/overview.en.md)
 - [06 · SeaORM (Rust databases)](../../../rust-databases/modules/06-sea-orm/overview.en.md)
 - [07 · The database (FastAPI)](../../../fastapi/modules/07-database/overview.en.md)
+- [10 · Testing (SQLAlchemy)](../10-testing/overview.en.md)
+- [12 · Concurrency (SQLAlchemy)](../12-concurrency/overview.en.md)

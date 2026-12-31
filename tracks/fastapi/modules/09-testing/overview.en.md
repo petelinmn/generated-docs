@@ -105,3 +105,4 @@ def test_login_is_required(client):
 - [The database](../07-database/overview.en.md)
 - [Advanced testing in Python](../../../python/modules/13-testing-advanced/overview.en.md)
 - [Testing in Django](../../../django/modules/08-testing/overview.en.md)
+- [10 · Testing (SQLAlchemy)](../../../sqlalchemy/modules/10-testing/overview.en.md)

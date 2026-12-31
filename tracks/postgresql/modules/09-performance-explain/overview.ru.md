@@ -99,3 +99,4 @@ Execution Time: 0.095 ms
 - Производительность запросов в ClickHouse: [Производительность запросов](../../../clickhouse/modules/10-query-performance/overview.ru.md)
 - [Oracle: диагностика производительности](../../../oracle/modules/10-performance-diagnostics/overview.ru.md)
 - [09 · Производительность (Rust databases)](../../../rust-databases/modules/09-performance/overview.ru.md)
+- [13 · Производительность и пул (SQLAlchemy)](../../../sqlalchemy/modules/13-performance-and-pooling/overview.ru.md)

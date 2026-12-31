@@ -118,3 +118,153 @@ Reading related objects only on first access. [More](modules/06-loading-strategi
 <!-- match: eager loading -->
 
 Reading related objects together with the main ones. [More](modules/06-loading-strategies/basics.en.md)
+
+## CTE
+
+<!-- match: CTE, `cte` -->
+
+A named subquery at the start of a query (`WITH`); may be recursive. [More](modules/07-advanced-queries/basics.en.md)
+
+## Window function
+
+<!-- match: window function, window functions, `over` -->
+
+A calculation over neighbouring rows that does not squeeze the rows of the result. [More](modules/07-advanced-queries/basics.en.md)
+
+## Upsert
+
+<!-- match: upsert, `on_conflict_do_update` -->
+
+An insert that changes the existing row on a key conflict with one atomic statement. [More](modules/07-advanced-queries/basics.en.md)
+
+## Scalar subquery
+
+<!-- match: scalar subquery, `scalar_subquery` -->
+
+A subquery that returns one value and is used like a number or a string. [More](modules/07-advanced-queries/basics.en.md)
+
+## Alembic
+
+<!-- match: Alembic, `alembic` -->
+
+A migration tool for SQLAlchemy: the history of a schema as a chain of Python files. [More](modules/08-alembic/basics.en.md)
+
+## Revision
+
+<!-- match: revision, revisions -->
+
+One step of the schema history: a file with the functions `upgrade` and `downgrade` and the number of the previous step. [More](modules/08-alembic/basics.en.md)
+
+## Autogenerate
+
+<!-- match: autogeneration, `--autogenerate` -->
+
+A migration draft from comparing models with a database; needs a human check. [More](modules/08-alembic/basics.en.md)
+
+## Head revision
+
+<!-- match: `head`, `heads` -->
+
+The last revision of a chain; two heads mean diverging branches. [More](modules/08-alembic/expert.en.md)
+
+## AsyncSession
+
+<!-- match: `AsyncSession`, `async_sessionmaker` -->
+
+A SQLAlchemy session for `asyncio`: every trip to the database needs an `await`. [More](modules/09-asyncio/basics.en.md)
+
+## MissingGreenlet
+
+<!-- match: `MissingGreenlet`, `greenlet_spawn has not been called` -->
+
+An error: a hidden query (usually lazy loading) where it is impossible to wait for the database. [More](modules/09-asyncio/basics.en.md)
+
+## awaitable_attrs
+
+<!-- match: `awaitable_attrs`, `AsyncAttrs` -->
+
+Explicit loading of one object's relationship: `await order.awaitable_attrs.lines`. [More](modules/09-asyncio/basics.en.md)
+
+## Transaction per test
+
+<!-- match: transaction per test, outer transaction -->
+
+A test works inside a transaction that is rolled back at the end: no data remains. [More](modules/10-testing/basics.en.md)
+
+## join_transaction_mode
+
+<!-- match: `join_transaction_mode`, `create_savepoint` -->
+
+How a session behaves in someone else's transaction; `create_savepoint` does not let `commit` close the outer one. [More](modules/10-testing/basics.en.md)
+
+## Single table inheritance
+
+<!-- match: single table -->
+
+All classes of a hierarchy are in one table; columns extra for a kind are `NULL`. [More](modules/11-inheritance-and-custom-types/basics.en.md)
+
+## Discriminator
+
+<!-- match: discriminator, `polymorphic_on` -->
+
+A column by whose value the ORM chooses the class of a row. [More](modules/11-inheritance-and-custom-types/basics.en.md)
+
+## TypeDecorator
+
+<!-- match: `TypeDecorator` -->
+
+A custom column type: converts a value on the way to the database and back. [More](modules/11-inheritance-and-custom-types/basics.en.md)
+
+## Hybrid property
+
+<!-- match: `hybrid_property`, hybrid -->
+
+A property that is computed in Python for an object and turns into SQL in a query. [More](modules/11-inheritance-and-custom-types/basics.en.md)
+
+## Lost update
+
+<!-- match: lost update -->
+
+Two read one value, and the second one's write erased the first one's. [More](modules/12-concurrency/basics.en.md)
+
+## Pessimistic lock
+
+<!-- match: pessimistic lock, `with_for_update` -->
+
+A row is locked on reading, others wait for the end of the transaction. [More](modules/12-concurrency/basics.en.md)
+
+## Optimistic lock
+
+<!-- match: optimistic lock, optimistic locking, `version_id_col` -->
+
+A conflict is found on writing by the version number of a row. [More](modules/12-concurrency/basics.en.md)
+
+## Advisory lock
+
+<!-- match: advisory lock -->
+
+A lock on a number and not a row: an agreement between copies of a program. [More](modules/12-concurrency/expert.en.md)
+
+## Write skew
+
+<!-- match: write skew -->
+
+Two transactions read something common, change different rows and together break a rule. [More](modules/12-concurrency/expert.en.md)
+
+## max_overflow
+
+<!-- match: `max_overflow`, `pool_size` -->
+
+`pool_size` is the permanent connections of a pool, `max_overflow` the temporary ones above them. [More](modules/13-performance-and-pooling/basics.en.md)
+
+## pool_pre_ping
+
+<!-- match: `pool_pre_ping` -->
+
+A check of a connection before giving it out: a dead one is replaced with a new one. [More](modules/13-performance-and-pooling/advanced.en.md)
+
+## Compilation cache
+
+<!-- match: compilation cache -->
+
+A memory of the SQL text for queries of the same structure; values are passed separately. [More](modules/13-performance-and-pooling/advanced.en.md)

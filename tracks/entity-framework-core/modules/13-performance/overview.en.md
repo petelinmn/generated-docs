@@ -65,3 +65,4 @@ string sql = context.Products
 - Previous module: [Raw SQL](../12-raw-sql/overview.en.md)
 - [SQL](../../../sql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [13 · Performance and pooling (SQLAlchemy)](../../../sqlalchemy/modules/13-performance-and-pooling/overview.en.md)

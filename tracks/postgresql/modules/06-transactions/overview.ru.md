@@ -89,3 +89,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - Изменение данных в ClickHouse: [Изменение данных и движки семейства MergeTree](../../../clickhouse/modules/08-updates-deletes-and-engines/overview.ru.md)
 - [Oracle: транзакции и undo](../../../oracle/modules/03-transactions-and-undo/overview.ru.md)
 - [11 · Надёжность (Rust databases)](../../../rust-databases/modules/11-reliability/overview.ru.md)
+- [12 · Конкурентность (SQLAlchemy)](../../../sqlalchemy/modules/12-concurrency/overview.ru.md)

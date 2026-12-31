@@ -65,3 +65,4 @@ string sql = context.Products
 - Предыдущий модуль: [Сырой SQL](../12-raw-sql/overview.ru.md)
 - [SQL](../../../sql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [13 · Производительность и пул (SQLAlchemy)](../../../sqlalchemy/modules/13-performance-and-pooling/overview.ru.md)

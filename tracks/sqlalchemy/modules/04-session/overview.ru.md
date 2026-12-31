@@ -135,3 +135,5 @@ closed: detached
 - [Отслеживание изменений в EF Core](../../../entity-framework-core/modules/08-change-tracking/overview.ru.md)
 - [06 · SeaORM (Rust databases)](../../../rust-databases/modules/06-sea-orm/overview.ru.md)
 - [07 · База данных (FastAPI)](../../../fastapi/modules/07-database/overview.ru.md)
+- [10 · Тестирование (SQLAlchemy)](../10-testing/overview.ru.md)
+- [12 · Конкурентность (SQLAlchemy)](../12-concurrency/overview.ru.md)
