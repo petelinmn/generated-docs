@@ -24,7 +24,60 @@ updated: 2026-12-30
 
 Правила на языке CEL (`x-kubernetes-validations`) проверяют то, что схема выразить не может.
 
-{{crd2.yaml:code}}
+```yaml
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: brews.shop.example.com
+spec:
+  group: shop.example.com
+  scope: Namespaced
+  names:
+    kind: Brew
+    plural: brews
+    singular: brew
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+        scale:
+          specReplicasPath: .spec.replicas
+          statusReplicasPath: .status.replicas
+      additionalPrinterColumns:
+        - name: Tea
+          type: string
+          jsonPath: .spec.tea
+        - name: Replicas
+          type: integer
+          jsonPath: .spec.replicas
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [tea, replicas, maxReplicas]
+              x-kubernetes-validations:
+                - rule: "self.replicas <= self.maxReplicas"
+                  message: "replicas must not exceed maxReplicas"
+              properties:
+                tea:
+                  type: string
+                  x-kubernetes-validations:
+                    - rule: "self == oldSelf"
+                      message: "tea is immutable"
+                replicas:
+                  type: integer
+                maxReplicas:
+                  type: integer
+            status:
+              type: object
+              properties:
+                replicas:
+                  type: integer
+```
 
 ```bash
 kubectl delete crd brews.shop.example.com --ignore-not-found > /dev/null
@@ -53,7 +106,40 @@ morning   sencha   3
 
 ## Версии
 
-{{crdv.yaml:code}}
+```yaml
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: notes.shop.example.com
+spec:
+  group: shop.example.com
+  scope: Namespaced
+  names:
+    kind: Note
+    plural: notes
+    singular: note
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: false
+      deprecated: true
+      deprecationWarning: "shop.example.com/v1alpha1 Note is deprecated; use v1"
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            text: {type: string}
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            text: {type: string}
+  conversion:
+    strategy: None
+```
 
 ```bash
 kubectl delete crd notes.shop.example.com --ignore-not-found > /dev/null

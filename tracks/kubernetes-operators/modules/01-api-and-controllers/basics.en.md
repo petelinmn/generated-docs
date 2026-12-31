@@ -61,7 +61,27 @@ go run sigs.k8s.io/controller-runtime/tools/setup-envtest@release-0.25 use -p pa
 
 The command downloads the binaries and prints the path to them. The outputs of the track were obtained on such a server, version 1.38. The same commands work in a kind cluster, but there controllers change the objects at once.
 
-{{dep.yaml:code}}
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+  labels:
+    app: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+```
 
 ```bash
 kubectl delete deployment shop --ignore-not-found > /dev/null

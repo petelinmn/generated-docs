@@ -121,7 +121,7 @@ Walkthrough:
 ## Try it yourself
 
 <details>
-<summary>Write <code>style={{ lineHeight: '24' }}</code> as a string. What changes?</summary>
+<summary>Write `style={{ lineHeight: '24' }}` as a string. What changes?</summary>
 
 A string is passed as is: you get `line-height:24`, that is 24 times the font size rather than 24 pixels.
 

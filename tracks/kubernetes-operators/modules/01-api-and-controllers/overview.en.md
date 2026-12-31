@@ -33,7 +33,27 @@ The module covers the structure of API objects, the split between `spec` and `st
 
 ## Minimal example
 
-{{dep.yaml:code}}
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+  labels:
+    app: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+```
 
 ```bash
 kubectl delete deployment shop --ignore-not-found > /dev/null

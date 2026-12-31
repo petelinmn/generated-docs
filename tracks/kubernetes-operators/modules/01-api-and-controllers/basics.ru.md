@@ -61,7 +61,27 @@ go run sigs.k8s.io/controller-runtime/tools/setup-envtest@release-0.25 use -p pa
 
 Команда скачивает бинарные файлы и печатает путь к ним. Выводы трека получены на таком сервере версии 1.38. Те же команды работают в кластере kind, но там контроллеры сразу изменят объекты.
 
-{{dep.yaml:code}}
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+  labels:
+    app: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.29
+```
 
 ```bash
 kubectl delete deployment shop --ignore-not-found > /dev/null

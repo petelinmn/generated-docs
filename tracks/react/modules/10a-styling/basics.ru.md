@@ -121,7 +121,7 @@ renderToStaticMarkup(
 ## Попробуйте сами
 
 <details>
-<summary>Напишите <code>style={{ lineHeight: '24' }}</code> строкой. Что изменится?</summary>
+<summary>Напишите `style={{ lineHeight: '24' }}` строкой. Что изменится?</summary>
 
 Строка передаётся как есть: получится `line-height:24`, то есть в 24 раза больше размера шрифта, а не 24 пикселя.
 

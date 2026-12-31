@@ -33,9 +33,60 @@ The module covers the CRD description, the structural schema, defaults, subresou
 
 ## Minimal example
 
-{{crd.yaml:code}}
+```yaml
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: teashops.shop.example.com
+spec:
+  group: shop.example.com
+  scope: Namespaced
+  names:
+    kind: TeaShop
+    plural: teashops
+    singular: teashop
+    shortNames: [ts]
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [image]
+              properties:
+                image:
+                  type: string
+                replicas:
+                  type: integer
+                  minimum: 0
+                  maximum: 10
+                  default: 2
+                tier:
+                  type: string
+                  enum: [free, paid]
+                  default: free
+            status:
+              type: object
+              properties:
+                ready:
+                  type: integer
+```
 
-{{shop.yaml:code}}
+```yaml
+apiVersion: shop.example.com/v1
+kind: TeaShop
+metadata:
+  name: main
+spec:
+  image: tea-shop:1.0
+```
 
 ```bash
 kubectl delete crd teashops.shop.example.com --ignore-not-found > /dev/null
