@@ -76,3 +76,4 @@ configmaps "stuck" not found
 - [Шаблоны согласования](../05-reconcile-patterns/overview.ru.md)
 - [Первый оператор](../04-first-operator/overview.ru.md)
 - [Kubernetes](../../../kubernetes/overview.ru.md)
+- [08 · Права и безопасность (Kubernetes operators)](../08-rbac-and-security/overview.ru.md)

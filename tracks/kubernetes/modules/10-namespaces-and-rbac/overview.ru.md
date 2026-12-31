@@ -88,3 +88,4 @@ no
 - [Облака: управление и стандарты](../../../cloud/modules/16-governance/overview.ru.md)
 - [Идентификация · Аутентификация API и сервисов](../../../identity/modules/10-service-authentication/overview.ru.md)
 - [Безопасность инфраструктуры: безопасность Kubernetes](../../../infrastructure-security/modules/06-kubernetes-security/overview.ru.md)
+- [08 · Права и безопасность (Kubernetes operators)](../../../kubernetes-operators/modules/08-rbac-and-security/overview.ru.md)

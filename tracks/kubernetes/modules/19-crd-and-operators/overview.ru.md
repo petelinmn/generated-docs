@@ -109,3 +109,4 @@ $ kubectl -n learn-19 get widget w1 -o jsonpath='{.spec}'
 - [cert-manager](../../tools/cert-manager/overview.ru.md)
 - [01 · API и цикл согласования (Kubernetes operators)](../../../kubernetes-operators/modules/01-api-and-controllers/overview.ru.md)
 - [04 · Первый оператор (Kubernetes operators)](../../../kubernetes-operators/modules/04-first-operator/overview.ru.md)
+- [10 · Вебхуки и версии API (Kubernetes operators)](../../../kubernetes-operators/modules/10-webhooks/overview.ru.md)

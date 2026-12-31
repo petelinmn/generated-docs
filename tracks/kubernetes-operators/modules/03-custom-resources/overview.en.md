@@ -128,3 +128,4 @@ teashop.shop.example.com/main created
 - [client-go](../02-client-go/overview.en.md)
 - [CRDs and operators](../../../kubernetes/modules/19-crd-and-operators/overview.en.md)
 - [Namespaces and RBAC](../../../kubernetes/modules/10-namespaces-and-rbac/overview.en.md)
+- [10 · Webhooks and API versions (Kubernetes operators)](../10-webhooks/overview.en.md)

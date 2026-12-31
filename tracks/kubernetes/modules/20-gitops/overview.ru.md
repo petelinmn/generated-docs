@@ -101,3 +101,4 @@ guestbook   Synced        Healthy
 - Конвейеры и доставка: [трек CI/CD](../../../cicd/overview.ru.md)
 - Основы доставки: [CI/CD: что такое CI/CD](../../../cicd/modules/01-what-is-cicd/overview.ru.md)
 - GitOps со стороны конвейера: [CI/CD: GitOps в конвейере](../../../cicd/modules/13-gitops/overview.ru.md)
+- [12 · Поставка и обновление (Kubernetes operators)](../../../kubernetes-operators/modules/12-delivery/overview.ru.md)

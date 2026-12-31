@@ -124,3 +124,105 @@ updated: 2026-12-30
 <!-- match: сборщик мусора, сборщика мусора, сборщиком мусора -->
 
 Контроллер Kubernetes, удаляющий объекты без владельца. [Подробнее](modules/06-ownership-and-finalizers/basics.ru.md)
+
+## Условие
+
+<!-- match: условие `Ready`, условия (conditions), `Conditions` -->
+
+Запись в статусе объекта: тип, статус, причина и сообщение. [Подробнее](modules/07-status-and-events/basics.ru.md)
+
+## Событие Kubernetes
+
+<!-- match: события Kubernetes, событие Kubernetes, `Eventf` -->
+
+Кратко хранимый объект с записью о происшествии. [Подробнее](modules/07-status-and-events/basics.ru.md)
+
+## Наблюдаемое поколение
+
+<!-- match: `observedGeneration` -->
+
+Версия `spec`, к которой относится статус. [Подробнее](modules/07-status-and-events/basics.ru.md)
+
+## Служебная учётная запись
+
+<!-- match: `ServiceAccount`, `serviceAccountName` -->
+
+Учётная запись, от имени которой Pod обращается к API. [Подробнее](modules/08-rbac-and-security/basics.ru.md)
+
+## RBAC
+
+<!-- match: RBAC -->
+
+Выдача прав через роли и их привязки к учётным записям. [Подробнее](modules/08-rbac-and-security/basics.ru.md)
+
+## Имперсонация
+
+<!-- match: `Impersonate`, `--as` -->
+
+Запрос к API от имени другой учётной записи для проверки прав. [Подробнее](modules/08-rbac-and-security/basics.ru.md)
+
+## Подставной клиент
+
+<!-- match: подставной клиент, подставного клиента, подставным клиентом, подставному клиенту -->
+
+Клиент Kubernetes для тестов, который хранит объекты в памяти. [Подробнее](modules/09-testing/basics.ru.md)
+
+## Перехватчик клиента
+
+<!-- match: `interceptor.Funcs`, перехватчик клиента -->
+
+Обёртка подставного клиента, подменяющая ответы на запросы. [Подробнее](modules/09-testing/basics.ru.md)
+
+## Вебхук допуска
+
+<!-- match: вебхук, вебхука, вебхуки, вебхуков, вебхуку, вебхуком -->
+
+Адрес, который API-сервер спрашивает перед сохранением объекта. [Подробнее](modules/10-webhooks/basics.ru.md)
+
+## Политика допуска
+
+<!-- match: `ValidatingAdmissionPolicy` -->
+
+Правило на CEL, которое API-сервер выполняет сам. [Подробнее](modules/10-webhooks/basics.ru.md)
+
+## Вебхук преобразования
+
+<!-- match: вебхук преобразования, вебхука преобразования -->
+
+Переводит объект между версиями API. [Подробнее](modules/10-webhooks/basics.ru.md)
+
+## Хранимая версия
+
+<!-- match: хранимая версия, хранимой версии, хранимую версию, `storedVersions` -->
+
+Версия API, в которой объект лежит в etcd. [Подробнее](modules/10-webhooks/basics.ru.md)
+
+## Кэш менеджера
+
+<!-- match: кэш менеджера, кэша менеджера -->
+
+Копия объектов кластера в памяти оператора, обновляемая наблюдением. [Подробнее](modules/11-performance-and-ha/basics.ru.md)
+
+## Индекс кэша
+
+<!-- match: `MatchingFields`, `IndexField` -->
+
+Таблица «значение поля → объекты» в кэше. [Подробнее](modules/11-performance-and-ha/basics.ru.md)
+
+## Выбор лидера
+
+<!-- match: выбор лидера, выбора лидера, `Lease` -->
+
+Способ оставить активным один экземпляр из нескольких. [Подробнее](modules/11-performance-and-ha/basics.ru.md)
+
+## Kustomize
+
+<!-- match: Kustomize, `kustomize` -->
+
+Собирает манифесты из частей и накладывает изменения без шаблонов. [Подробнее](modules/12-delivery/basics.ru.md)
+
+## Чарт Helm
+
+<!-- match: чарт Helm, чарт, чарта, чарте, чартом -->
+
+Пакет шаблонов манифестов с настройками. [Подробнее](modules/12-delivery/basics.ru.md)

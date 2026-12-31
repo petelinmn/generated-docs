@@ -76,3 +76,4 @@ configmaps "stuck" not found
 - [Reconcile patterns](../05-reconcile-patterns/overview.en.md)
 - [The first operator](../04-first-operator/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)
+- [08 · RBAC and security (Kubernetes operators)](../08-rbac-and-security/overview.en.md)

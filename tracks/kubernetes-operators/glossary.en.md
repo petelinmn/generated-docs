@@ -124,3 +124,105 @@ A record in object metadata of whom it belongs to. [More](modules/06-ownership-a
 <!-- match: garbage collector -->
 
 A Kubernetes controller removing objects whose owner is gone. [More](modules/06-ownership-and-finalizers/basics.en.md)
+
+## Condition
+
+<!-- match: conditions, `Conditions` -->
+
+A status entry of an object: type, status, reason and message. [More](modules/07-status-and-events/basics.en.md)
+
+## Kubernetes event
+
+<!-- match: Kubernetes events, Kubernetes event, `Eventf` -->
+
+A short-lived object recording an occurrence. [More](modules/07-status-and-events/basics.en.md)
+
+## Observed generation
+
+<!-- match: `observedGeneration` -->
+
+The version of `spec` a status refers to. [More](modules/07-status-and-events/basics.en.md)
+
+## Service account
+
+<!-- match: service account, `ServiceAccount`, `serviceAccountName` -->
+
+The account a Pod uses to call the API. [More](modules/08-rbac-and-security/basics.en.md)
+
+## RBAC
+
+<!-- match: RBAC -->
+
+Granting permissions through roles bound to accounts. [More](modules/08-rbac-and-security/basics.en.md)
+
+## Impersonation
+
+<!-- match: `Impersonate`, `--as` -->
+
+An API request on another account's behalf, used to check permissions. [More](modules/08-rbac-and-security/basics.en.md)
+
+## Fake client
+
+<!-- match: fake client -->
+
+A Kubernetes client for tests that keeps objects in memory. [More](modules/09-testing/basics.en.md)
+
+## Client interceptor
+
+<!-- match: `interceptor.Funcs`, client interceptor -->
+
+A wrapper of the fake client that replaces answers to requests. [More](modules/09-testing/basics.en.md)
+
+## Admission webhook
+
+<!-- match: admission webhook, admission webhooks, webhook, webhooks -->
+
+An address the API server asks before saving an object. [More](modules/10-webhooks/basics.en.md)
+
+## Validating admission policy
+
+<!-- match: `ValidatingAdmissionPolicy` -->
+
+A CEL rule run by the API server itself. [More](modules/10-webhooks/basics.en.md)
+
+## Conversion webhook
+
+<!-- match: conversion webhook -->
+
+Translates an object between API versions. [More](modules/10-webhooks/basics.en.md)
+
+## Storage version
+
+<!-- match: stored version, storage version, `storedVersions` -->
+
+The API version an object is kept in etcd in. [More](modules/10-webhooks/basics.en.md)
+
+## Manager cache
+
+<!-- match: manager's cache -->
+
+A copy of cluster objects in the operator's memory, updated by a watch. [More](modules/11-performance-and-ha/basics.en.md)
+
+## Cache index
+
+<!-- match: `MatchingFields`, `IndexField` -->
+
+A table "field value → objects" in the cache. [More](modules/11-performance-and-ha/basics.en.md)
+
+## Leader election
+
+<!-- match: leader election, `Lease` -->
+
+A way to keep one instance of several active. [More](modules/11-performance-and-ha/basics.en.md)
+
+## Kustomize
+
+<!-- match: Kustomize, `kustomize` -->
+
+Builds manifests from parts and applies changes without templates. [More](modules/12-delivery/basics.en.md)
+
+## Helm chart
+
+<!-- match: Helm chart, chart -->
+
+A package of manifest templates with settings. [More](modules/12-delivery/basics.en.md)

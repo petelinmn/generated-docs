@@ -119,3 +119,4 @@ true
 - [Synchronisation and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [Goroutines and channels](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
 - [CRDs and operators](../../../kubernetes/modules/19-crd-and-operators/overview.en.md)
+- [11 · Performance and high availability (Kubernetes operators)](../11-performance-and-ha/overview.en.md)

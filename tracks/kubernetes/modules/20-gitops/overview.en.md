@@ -101,3 +101,4 @@ The example uses the public examples repository of the Argo CD project.
 - Pipelines and delivery: [CI/CD track](../../../cicd/overview.en.md)
 - Delivery basics: [CI/CD: what is CI/CD](../../../cicd/modules/01-what-is-cicd/overview.en.md)
 - GitOps from the pipeline side: [CI/CD: GitOps in the pipeline](../../../cicd/modules/13-gitops/overview.en.md)
+- [12 · Delivery and upgrades (Kubernetes operators)](../../../kubernetes-operators/modules/12-delivery/overview.en.md)

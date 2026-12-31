@@ -85,3 +85,4 @@ deployment.apps/prod-web created
 - Rollout on a configuration change: [07 · ConfigMap and Secret](../07-config-and-secrets/advanced.en.md#a-configmap-change-does-not-restart-pods)
 - GitOps and Argo CD: [20 · GitOps](../20-gitops/overview.en.md)
 - Environment overlays in GitOps: [CI/CD: GitOps in the pipeline](../../../cicd/modules/13-gitops/overview.en.md)
+- [12 · Delivery and upgrades (Kubernetes operators)](../../../kubernetes-operators/modules/12-delivery/overview.en.md)

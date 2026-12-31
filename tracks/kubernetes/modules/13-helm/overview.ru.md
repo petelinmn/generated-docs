@@ -88,3 +88,4 @@ Rollback was a success! Happy Helming!
 - GitOps и Argo CD: [20 · GitOps](../20-gitops/overview.ru.md)
 - CI/CD: [16 · Self-hosted раннеры](../../../cicd/modules/16-self-hosted-runners/overview.ru.md) — Actions Runner Controller ставится Helm-чартами
 - [Облака: инфраструктура как код](../../../cloud/modules/10-infrastructure-as-code/overview.ru.md)
+- [12 · Поставка и обновление (Kubernetes operators)](../../../kubernetes-operators/modules/12-delivery/overview.ru.md)

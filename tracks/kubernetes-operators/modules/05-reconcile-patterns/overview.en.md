@@ -86,3 +86,5 @@ spec change: true
 - [The first operator](../04-first-operator/overview.en.md)
 - [Ownership and finalizers](../06-ownership-and-finalizers/overview.en.md)
 - [client-go](../02-client-go/overview.en.md)
+- [07 · Status and events (Kubernetes operators)](../07-status-and-events/overview.en.md)
+- [11 · Performance and high availability (Kubernetes operators)](../11-performance-and-ha/overview.en.md)

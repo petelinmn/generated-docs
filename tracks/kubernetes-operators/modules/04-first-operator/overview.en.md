@@ -63,3 +63,6 @@ kubebuilder create api --group shop --version v1 --kind TeaShop --resource --con
 - [Reconcile patterns](../05-reconcile-patterns/overview.en.md)
 - [Kubernetes](../../../kubernetes/overview.en.md)
 - [Go](../../../golang/overview.en.md)
+- [07 · Status and events (Kubernetes operators)](../07-status-and-events/overview.en.md)
+- [09 · Testing operators (Kubernetes operators)](../09-testing/overview.en.md)
+- [12 · Delivery and upgrades (Kubernetes operators)](../12-delivery/overview.en.md)

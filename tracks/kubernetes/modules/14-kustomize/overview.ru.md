@@ -85,3 +85,4 @@ deployment.apps/prod-web created
 - Выкатка при смене конфигурации: [07 · ConfigMap и Secret](../07-config-and-secrets/advanced.ru.md)
 - GitOps и Argo CD: [20 · GitOps](../20-gitops/overview.ru.md)
 - Overlays окружений в GitOps: [CI/CD: GitOps в конвейере](../../../cicd/modules/13-gitops/overview.ru.md)
+- [12 · Поставка и обновление (Kubernetes operators)](../../../kubernetes-operators/modules/12-delivery/overview.ru.md)

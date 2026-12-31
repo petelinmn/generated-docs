@@ -93,3 +93,4 @@ ok      learn    0.453s
 - [Go design and idioms](../19-design-and-idioms/overview.en.md)
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
 - Application security: [Secure development](../../../application-security/modules/14-secure-sdlc/overview.en.md)
+- [09 · Testing operators (Kubernetes operators)](../../../kubernetes-operators/modules/09-testing/overview.en.md)

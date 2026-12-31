@@ -73,3 +73,4 @@ spec:
 - [19 · CRDs and operators](../../modules/19-crd-and-operators/overview.en.md)
 - [09 · Ingress and Gateway API](../../modules/09-ingress-and-gateway-api/overview.en.md)
 - [kubeconform](../kubeconform/overview.en.md)
+- [10 · Webhooks and API versions (Kubernetes operators)](../../../kubernetes-operators/modules/10-webhooks/overview.en.md)

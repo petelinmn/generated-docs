@@ -93,3 +93,4 @@ ok      learn    0.453s
 - [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)
 - [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)
 - Безопасность приложений: [Безопасная разработка](../../../application-security/modules/14-secure-sdlc/overview.ru.md)
+- [09 · Тестирование операторов (Kubernetes operators)](../../../kubernetes-operators/modules/09-testing/overview.ru.md)

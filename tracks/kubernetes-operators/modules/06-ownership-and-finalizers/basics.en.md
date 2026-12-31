@@ -279,7 +279,7 @@ If the operator crashes between the steps and the object is deleted, nobody will
 - Cleanup is idempotent.
 - A hanging deletion means a finalizer that was not removed.
 
-**Next:** how to tell the user what is happening with their object: [module 07 in the roadmap](../../overview.en.md).
+**Next:** how to tell the user what is happening with their object: [module 07](../07-status-and-events/overview.en.md).
 
 ## Related materials
 

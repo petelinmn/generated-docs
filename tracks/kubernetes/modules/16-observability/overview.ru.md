@@ -88,3 +88,4 @@ LAST SEEN           TYPE      REASON    OBJECT      MESSAGE
 - [System design: наблюдаемость и SLO](../../../system-design/modules/14-observability-and-slo/overview.ru.md)
 - [stern](../../tools/stern/overview.ru.md) — логи нескольких подов
 - [Облака: наблюдаемость](../../../cloud/modules/12-observability/overview.ru.md)
+- [07 · Статус и события (Kubernetes operators)](../../../kubernetes-operators/modules/07-status-and-events/overview.ru.md)

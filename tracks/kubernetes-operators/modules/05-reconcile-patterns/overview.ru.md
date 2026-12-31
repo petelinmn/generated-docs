@@ -86,3 +86,5 @@ spec change: true
 - [Первый оператор](../04-first-operator/overview.ru.md)
 - [Владение и финализаторы](../06-ownership-and-finalizers/overview.ru.md)
 - [client-go](../02-client-go/overview.ru.md)
+- [07 · Статус и события (Kubernetes operators)](../07-status-and-events/overview.ru.md)
+- [11 · Производительность и отказоустойчивость (Kubernetes operators)](../11-performance-and-ha/overview.ru.md)

@@ -119,3 +119,4 @@ true
 - [Синхронизация и context](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
 - [Горутины и каналы](../../../golang/modules/09-goroutines-and-channels/overview.ru.md)
 - [CRD и операторы](../../../kubernetes/modules/19-crd-and-operators/overview.ru.md)
+- [11 · Производительность и отказоустойчивость (Kubernetes operators)](../11-performance-and-ha/overview.ru.md)
