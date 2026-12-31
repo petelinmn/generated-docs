@@ -135,7 +135,7 @@ catalog/
 
 `list.html`:
 
-```django
+```html
 <h1>{{ title }}</h1>
 <ul>{% for product in products %}
   {% include "catalog/_item.html" %}{% endfor %}
@@ -144,7 +144,7 @@ catalog/
 
 The repeated fragment is moved to `_item.html` and pulled in with the `include` tag; it sees the loop variables.
 
-```django
+```html
 <li>{{ product.name|upper }}: {{ product.price }}</li>
 ```
 

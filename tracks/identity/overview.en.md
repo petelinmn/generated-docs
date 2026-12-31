@@ -68,6 +68,7 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [Infrastructure security](../infrastructure-security/overview.en.md) — secrets, mTLS, cluster access
 - [Glossary](glossary.en.md) — short explanations of concepts used in the track
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
+- [06 · Authentication and permissions (Django)](../django/modules/06-auth-and-permissions/overview.en.md)
 
 ## Sources
 

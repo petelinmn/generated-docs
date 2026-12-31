@@ -72,6 +72,7 @@ updated: 2026-12-30
 - [MongoDB](../mongodb/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Веб-платформа](../web-platform/overview.ru.md) — как браузер разбирает страницу и выполняет скрипты
+- [06 · Аутентификация и права (Django)](../django/modules/06-auth-and-permissions/overview.ru.md)
 
 ## Источники
 

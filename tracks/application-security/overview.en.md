@@ -72,6 +72,7 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Web platform](../web-platform/overview.en.md) — how a browser parses a page and runs scripts
+- [06 · Authentication and permissions (Django)](../django/modules/06-auth-and-permissions/overview.en.md)
 
 ## Sources
 

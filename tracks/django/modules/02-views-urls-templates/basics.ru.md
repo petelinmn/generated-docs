@@ -135,7 +135,7 @@ catalog/
 
 `list.html`:
 
-```django
+```html
 <h1>{{ title }}</h1>
 <ul>{% for product in products %}
   {% include "catalog/_item.html" %}{% endfor %}
@@ -144,7 +144,7 @@ catalog/
 
 Повторяющийся фрагмент вынесен в `_item.html` и подключается тегом `include`; он видит переменные цикла.
 
-```django
+```html
 <li>{{ product.name|upper }}: {{ product.price }}</li>
 ```
 

@@ -68,6 +68,7 @@ updated: 2026-12-28
 - [Безопасность инфраструктуры](../infrastructure-security/overview.ru.md) — секреты, mTLS, доступ к кластеру
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
+- [06 · Аутентификация и права (Django)](../django/modules/06-auth-and-permissions/overview.ru.md)
 
 ## Источники
 

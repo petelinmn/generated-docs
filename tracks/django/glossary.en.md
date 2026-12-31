@@ -70,3 +70,39 @@ A file of schema or data change operations applied in dependency order. [More](m
 <!-- match: `on_delete` -->
 
 The rule for referencing rows when an object is deleted. [More](modules/03-models-and-migrations/advanced.en.md)
+
+## QuerySet
+
+<!-- match: `QuerySet`, QuerySet -->
+
+A lazy description of a query against a Django model. [More](modules/04-querysets/basics.en.md)
+
+## N+1
+
+<!-- match: N+1 -->
+
+The problem of one query for a list and one more per element. [More](modules/04-querysets/advanced.en.md)
+
+## ModelForm
+
+<!-- match: `ModelForm`, ModelForm -->
+
+A Django form whose fields are built from a model. [More](modules/05-forms-and-admin/basics.en.md)
+
+## Django admin
+
+<!-- match: admin site, the admin -->
+
+Ready pages for managing model objects. [More](modules/05-forms-and-admin/basics.en.md)
+
+## Django session
+
+<!-- match: session, sessions -->
+
+Visitor data kept on the server, linked to a key in a cookie. [More](modules/06-auth-and-permissions/basics.en.md)
+
+## IDOR
+
+<!-- match: IDOR -->
+
+Access to another's object by changing an identifier, due to a missing permission check. [More](modules/06-auth-and-permissions/basics.en.md)

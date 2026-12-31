@@ -70,3 +70,39 @@ HTML с переменными и тегами, который рендерит�
 <!-- match: `on_delete` -->
 
 Правило, что делать со ссылающимися строками при удалении объекта. [Подробнее](modules/03-models-and-migrations/advanced.ru.md)
+
+## QuerySet
+
+<!-- match: `QuerySet`, QuerySet -->
+
+Ленивое описание запроса к модели Django. [Подробнее](modules/04-querysets/basics.ru.md)
+
+## N+1
+
+<!-- match: N+1 -->
+
+Проблема: запрос за списком и ещё по запросу на каждый элемент. [Подробнее](modules/04-querysets/advanced.ru.md)
+
+## ModelForm
+
+<!-- match: `ModelForm`, ModelForm -->
+
+Форма Django, поля которой построены по модели. [Подробнее](modules/05-forms-and-admin/basics.ru.md)
+
+## Админка
+
+<!-- match: админка, админки, админке, админку -->
+
+Готовые страницы управления объектами моделей. [Подробнее](modules/05-forms-and-admin/basics.ru.md)
+
+## Сессия Django
+
+<!-- match: сессия, сессии, сессию, сессией -->
+
+Данные о посетителе на сервере, связанные с ключом в cookie. [Подробнее](modules/06-auth-and-permissions/basics.ru.md)
+
+## IDOR
+
+<!-- match: IDOR -->
+
+Доступ к чужому объекту подменой идентификатора из-за отсутствия проверки прав. [Подробнее](modules/06-auth-and-permissions/basics.ru.md)
