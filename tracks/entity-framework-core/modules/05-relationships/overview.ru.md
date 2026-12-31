@@ -64,3 +64,4 @@ context.SaveChanges();   // book.AuthorId == author.Id for both books
 - [C# · EF Core](../../../csharp/modules/15-ef-core/overview.ru.md) — краткая версия темы
 - [SQL](../../../sql/overview.ru.md) — внешние ключи на уровне базы
 - [Словарь трека](../../glossary.ru.md)
+- [05 · Связи (SQLAlchemy)](../../../sqlalchemy/modules/05-relationships/overview.ru.md)

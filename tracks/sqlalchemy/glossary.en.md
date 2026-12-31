@@ -70,3 +70,51 @@ The object that tracks changes of objects and writes them in one transaction. [M
 <!-- match: `relationship`, `back_populates` -->
 
 The declaration of a link between model objects. [More](modules/03-orm-mapping/basics.en.md)
+
+## Unit of work
+
+<!-- match: unit of work -->
+
+Accumulating object changes and writing them to the database consistently. [More](modules/04-session/basics.en.md)
+
+## Identity map
+
+<!-- match: identity map -->
+
+A session dictionary "primary key → object": one row, one object. [More](modules/04-session/basics.en.md)
+
+## Flush
+
+<!-- match: `flush` -->
+
+Sending accumulated changes to the database without committing. [More](modules/04-session/basics.en.md)
+
+## Foreign key (ORM)
+
+<!-- match: foreign key, foreign keys -->
+
+A column holding the primary key value of another table. [More](modules/05-relationships/basics.en.md)
+
+## Cascade (ORM)
+
+<!-- match: cascade, cascades -->
+
+A rule of what happens to related objects when the parent is acted on. [More](modules/05-relationships/basics.en.md)
+
+## N+1 queries
+
+<!-- match: N+1 -->
+
+One query for a list and one more for each item. [More](modules/06-loading-strategies/basics.en.md)
+
+## Lazy loading
+
+<!-- match: lazy loading -->
+
+Reading related objects only on first access. [More](modules/06-loading-strategies/basics.en.md)
+
+## Eager loading
+
+<!-- match: eager loading -->
+
+Reading related objects together with the main ones. [More](modules/06-loading-strategies/basics.en.md)

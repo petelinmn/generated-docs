@@ -143,3 +143,4 @@ second time: 0
 - [Транзакции и изоляция](../../../sql/modules/12-transactions-and-isolation/overview.ru.md)
 - [SQLAlchemy](../../../sqlalchemy/overview.ru.md)
 - [Entity Framework Core](../../../entity-framework-core/overview.ru.md)
+- [06 · Стратегии загрузки (SQLAlchemy)](../../../sqlalchemy/modules/06-loading-strategies/overview.ru.md)

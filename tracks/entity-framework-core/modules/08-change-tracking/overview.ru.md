@@ -64,3 +64,4 @@ var price = context.Entry(robot).Property(p => p.Price);
 - Дальше: [09 · Конкурентный доступ](../09-concurrency/overview.ru.md)
 - Предыдущий модуль: [Загрузка связанных данных](../07-loading-related-data/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [04 · Сессия (SQLAlchemy)](../../../sqlalchemy/modules/04-session/overview.ru.md)

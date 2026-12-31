@@ -63,3 +63,4 @@ var ada = context.Customers
 - Предыдущий модуль: [Миграции](../06-migrations/overview.ru.md)
 - [SQL — соединения JOIN](../../../sql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [06 · Стратегии загрузки (SQLAlchemy)](../../../sqlalchemy/modules/06-loading-strategies/overview.ru.md)

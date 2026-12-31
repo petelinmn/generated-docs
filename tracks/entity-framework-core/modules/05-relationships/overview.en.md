@@ -64,3 +64,4 @@ context.SaveChanges();   // book.AuthorId == author.Id for both books
 - [C# · EF Core](../../../csharp/modules/15-ef-core/overview.en.md) — the short version of the topic
 - [SQL](../../../sql/overview.en.md) — foreign keys at the database level
 - [Track glossary](../../glossary.en.md)
+- [05 · Relationships (SQLAlchemy)](../../../sqlalchemy/modules/05-relationships/overview.en.md)
