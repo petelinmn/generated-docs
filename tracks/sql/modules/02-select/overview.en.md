@@ -67,3 +67,4 @@ SELECT name, price FROM products WHERE price < 20 ORDER BY price;
 - [Next module: joins](../03-joins/overview.en.md)
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [04 · Selecting and filtering (pandas)](../../../pandas/modules/04-selecting-and-filtering/overview.en.md)

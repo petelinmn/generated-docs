@@ -55,3 +55,4 @@ SELECT id FROM orders GROUP BY id HAVING count(*) > 1;
 - Раньше: [06 · dbt](../06-transformations-with-dbt/overview.ru.md)
 - Дальше: [11 · Управление данными и стоимость](../11-governance-and-cost/overview.ru.md)
 - [Observability](../../../observability/overview.ru.md)
+- [05 · Очистка данных (pandas)](../../../pandas/modules/05-cleaning/overview.ru.md)

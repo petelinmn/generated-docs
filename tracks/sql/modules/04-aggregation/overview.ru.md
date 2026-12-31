@@ -69,3 +69,4 @@ SELECT region, count(*) AS n FROM sales GROUP BY region ORDER BY region;
 - [Оконные функции](../08-window-functions/overview.ru.md)
 - [ClickHouse: агрегации](../../../clickhouse/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [06 · Группировки (pandas)](../../../pandas/modules/06-groupby/overview.ru.md)

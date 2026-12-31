@@ -67,3 +67,4 @@ SELECT name, price FROM products WHERE price < 20 ORDER BY price;
 - [Следующий модуль: соединения](../03-joins/overview.ru.md)
 - [PostgreSQL](../../../postgresql/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [04 · Выбор и фильтрация (pandas)](../../../pandas/modules/04-selecting-and-filtering/overview.ru.md)

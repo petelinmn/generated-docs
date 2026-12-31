@@ -70,3 +70,27 @@ Deciding a column type from its contents while reading. [More](modules/03-loadin
 <!-- match: Parquet -->
 
 A columnar binary file format that keeps types and compresses data. [More](modules/03-loading-data/advanced.en.md)
+
+## Boolean mask
+
+<!-- match: mask, masks -->
+
+A set of `True`/`False` values that picks rows. [More](modules/04-selecting-and-filtering/basics.en.md)
+
+## Missing value (pandas)
+
+<!-- match: missing value, missing values -->
+
+An absent value: `NaN`, `NaT` or `pd.NA`. [More](modules/05-cleaning/basics.en.md)
+
+## Aggregate
+
+<!-- match: aggregate, aggregates -->
+
+A function turning many values of a group into one. [More](modules/06-groupby/basics.en.md)
+
+## Pivot table
+
+<!-- match: pivot table, pivot tables -->
+
+A grouping by two keys laid out over rows and columns. [More](modules/06-groupby/basics.en.md)
