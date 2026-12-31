@@ -70,3 +70,57 @@ An object adding a new resource type to the Kubernetes API. [More](modules/03-cu
 <!-- match: CEL -->
 
 An expression language used to define object checks on the API server. [More](modules/03-custom-resources/advanced.en.md)
+
+## Marker
+
+<!-- match: ~marker, ~markers -->
+
+A `+kubebuilder:...` comment from which the generator builds the CRD and permissions. [More](modules/04-first-operator/basics.en.md)
+
+## Controller manager
+
+<!-- match: manager -->
+
+The controller-runtime object with the shared cache, client and controllers. [More](modules/04-first-operator/advanced.en.md)
+
+## Kubebuilder
+
+<!-- match: Kubebuilder -->
+
+A tool creating the skeleton of an operator project in Go. [More](modules/04-first-operator/basics.en.md)
+
+## Idempotency
+
+<!-- match: idempotency, idempotent -->
+
+The property that repeating gives the same result. [More](modules/05-reconcile-patterns/basics.en.md)
+
+## Optimistic concurrency
+
+<!-- match: optimistic concurrency -->
+
+A write is accepted only if the object has not changed since it was read. [More](modules/05-reconcile-patterns/basics.en.md)
+
+## Server-side apply
+
+<!-- match: server-side apply, SSA -->
+
+A way of writing where the server keeps field owners. [More](modules/05-reconcile-patterns/advanced.en.md)
+
+## Predicate
+
+<!-- match: predicate, predicates -->
+
+A filter of events before queuing. [More](modules/05-reconcile-patterns/advanced.en.md)
+
+## Owner reference
+
+<!-- match: owner reference, owner references, `ownerReferences` -->
+
+A record in object metadata of whom it belongs to. [More](modules/06-ownership-and-finalizers/basics.en.md)
+
+## Cluster garbage collector
+
+<!-- match: garbage collector -->
+
+A Kubernetes controller removing objects whose owner is gone. [More](modules/06-ownership-and-finalizers/basics.en.md)

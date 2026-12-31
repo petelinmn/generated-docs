@@ -233,7 +233,7 @@ The field descriptions from the schema: the server publishes it in OpenAPI.
 - Unknown fields are pruned.
 - `status` is separate.
 
-**Next:** writing a controller for your own type by hand takes long. Kubebuilder creates a project, the CRD from Go types and a skeleton — [module 04 in the roadmap](../../overview.en.md).
+**Next:** writing a controller for your own type by hand takes long. Kubebuilder creates a project, the CRD from Go types and a skeleton — [module 04](../04-first-operator/overview.en.md).
 
 ## Related materials
 

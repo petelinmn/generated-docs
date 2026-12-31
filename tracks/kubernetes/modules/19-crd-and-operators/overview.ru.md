@@ -108,3 +108,4 @@ $ kubectl -n learn-19 get widget w1 -o jsonpath='{.spec}'
 - Аналоги в других треках: [C# фоновые задачи](../../../csharp/recipes/background-jobs/overview.ru.md) — цикл «наблюдать и сверять» в обычном приложении
 - [cert-manager](../../tools/cert-manager/overview.ru.md)
 - [01 · API и цикл согласования (Kubernetes operators)](../../../kubernetes-operators/modules/01-api-and-controllers/overview.ru.md)
+- [04 · Первый оператор (Kubernetes operators)](../../../kubernetes-operators/modules/04-first-operator/overview.ru.md)

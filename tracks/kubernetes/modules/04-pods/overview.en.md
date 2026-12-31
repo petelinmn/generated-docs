@@ -92,3 +92,4 @@ web    1/1     Running   0          20s
 - Pod and network security: [17 · Security](../17-security/overview.en.md)
 - Pod placement on nodes: [18 · Pod scheduling](../18-scheduling/overview.en.md)
 - Troubleshooting: [21 · Troubleshooting](../21-troubleshooting/overview.en.md)
+- [06 · Ownership and finalizers (Kubernetes operators)](../../../kubernetes-operators/modules/06-ownership-and-finalizers/overview.en.md)
