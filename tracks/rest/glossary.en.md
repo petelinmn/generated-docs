@@ -82,3 +82,27 @@ Choosing a representation of a resource by the `Accept-*` headers. [More](module
 <!-- match: Problem Details, `application/problem+json` -->
 
 The standard error body format of an HTTP API (RFC 9457). [More](modules/06-errors/basics.en.md)
+
+## Cursor pagination
+
+<!-- match: cursor pagination, keyset pagination -->
+
+Returning a collection in parts, where the next part starts after the key of the last item. [More](modules/07-collections/basics.en.md)
+
+## Lost update
+
+<!-- match: lost update, lost updates -->
+
+A write based on an old version erases someone else's changes. [More](modules/08-caching-and-concurrency/basics.en.md)
+
+## Idempotency key
+
+<!-- match: idempotency key, idempotency keys -->
+
+A client-made value by which the server recognises a retry of the same request. [More](modules/09-reliability/basics.en.md)
+
+## Rate limiting
+
+<!-- match: rate limiting, rate limit, rate limits -->
+
+Rejecting with `429` when a client sends requests more often than allowed. [More](modules/09-reliability/basics.en.md)

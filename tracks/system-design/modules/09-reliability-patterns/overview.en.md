@@ -75,3 +75,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Cloud: reliability and disaster recovery](../../../cloud/modules/13-reliability-and-disaster-recovery/overview.en.md)
 - [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [10 · Reliability (Rust web)](../../../rust-web/modules/10-reliability/overview.en.md)
+- Reliability at the API level: [REST API · Reliability](../../../rest/modules/09-reliability/overview.en.md)

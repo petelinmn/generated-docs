@@ -72,3 +72,4 @@ return price;
 - [Рецепт: подсказки в поиске](../../recipes/search-autocomplete/overview.ru.md)
 - [Облака: хранилище](../../../cloud/modules/04-storage/overview.ru.md)
 - Структуры под кеш: [хеш-таблицы и LRU](../../../algorithms/modules/03-stacks-queues-hash-tables/overview.ru.md)
+- HTTP-кэш в API: [REST API · Кэширование и конкурентность](../../../rest/modules/08-caching-and-concurrency/overview.ru.md)

@@ -98,3 +98,4 @@ EXPLAIN (COSTS OFF) SELECT * FROM events WHERE user_id = 42 ORDER BY created_at 
 - [pgvector](../../../llm/libraries/pgvector/overview.ru.md) — индексы для векторного поиска
 - Как устроено B-дерево: [деревья поиска](../../../algorithms/modules/06-trees/overview.ru.md)
 - Разреженный индекс в колоночной СУБД: [MergeTree и первичный ключ](../../../clickhouse/modules/03-mergetree-and-primary-key/overview.ru.md)
+- Пагинация в API: [REST API · Коллекции](../../../rest/modules/07-collections/overview.ru.md)

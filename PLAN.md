@@ -98,7 +98,7 @@ flowchart LR
 
 Заготовки (2026-12-31): overview с дорожной картой, модулей и словаря нет.
 
-- [ ] [REST API](tracks/rest/overview.ru.md) — 14 модулей; готовы 01–06 и словарь (черновики)
+- [ ] [REST API](tracks/rest/overview.ru.md) — 14 модулей; готовы 01–09 и словарь (черновики)
 - [ ] [AI на .NET](tracks/dotnet-ai/overview.ru.md) — 12 модулей
 - [ ] [Roslyn](tracks/roslyn/overview.ru.md) — 12 модулей
 - [ ] [Внутреннее устройство .NET](tracks/dotnet-internals/overview.ru.md) — 12 модулей

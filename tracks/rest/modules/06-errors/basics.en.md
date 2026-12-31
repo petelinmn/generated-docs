@@ -254,7 +254,7 @@ No: the exception is raised before `stock` is changed.
 - `500` reveals no internals and carries an identifier.
 - Responses built not by your code have to be watched too.
 
-**Next:** errors are covered, and the list of orders is growing. Pagination, filters and sorting are in the module about collections in the [roadmap](../../overview.en.md).
+**Next:** errors are covered, and the list of orders is growing. Pagination, filters and sorting are in module [07 · Collections](../07-collections/basics.en.md).
 
 ## Related materials
 
