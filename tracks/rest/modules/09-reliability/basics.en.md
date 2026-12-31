@@ -290,7 +290,7 @@ The first request passes, the second gets `429` again: one allowed request came 
 - The same key with another body is an error.
 - `429` limits the rate, `202` separates accepting work from doing it.
 
-**Next:** the server trusts the `X-Client` header and gives all payments to anyone. Authentication and access to other people's objects are in module [10 · Security](../../overview.en.md).
+**Next:** the server trusts the `X-Client` header and gives all payments to anyone. Authentication and access to other people's objects are in module [10 · Security](../10-security/basics.en.md).
 
 ## Related materials
 

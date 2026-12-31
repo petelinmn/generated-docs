@@ -58,3 +58,4 @@ app.MapOpenApi(); // /openapi/v1.json
 - Contract-based clients: [Refit](../../../csharp/libraries/refit/overview.en.md)
 - Next step: [12 · Caching](../12-caching/overview.en.md)
 - [07 · OpenAPI (Rust web)](../../../rust-web/modules/07-openapi/overview.en.md)
+- Platform-independent: [REST API · OpenAPI and the contract](../../../rest/modules/11-openapi-and-contracts/overview.en.md)

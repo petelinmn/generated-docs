@@ -66,3 +66,4 @@ updated: 2026-12-28
 - [Событийная архитектура](../08-event-driven/overview.ru.md)
 - [Развёртывание](../12-deployment/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- Версии HTTP API: [REST API · Версионирование и эволюция](../../../rest/modules/12-versioning-and-evolution/overview.ru.md)

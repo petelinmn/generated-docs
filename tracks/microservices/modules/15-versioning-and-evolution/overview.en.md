@@ -66,3 +66,4 @@ The same provider responses seen by a strict and a tolerant reader.
 - [Event-driven architecture](../08-event-driven/overview.en.md)
 - [Deployment](../12-deployment/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- HTTP API versions: [REST API · Versioning and evolution](../../../rest/modules/12-versioning-and-evolution/overview.en.md)

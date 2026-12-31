@@ -106,3 +106,33 @@ A client-made value by which the server recognises a retry of the same request. 
 <!-- match: rate limiting, rate limit, rate limits -->
 
 Rejecting with `429` when a client sends requests more often than allowed. [More](modules/09-reliability/basics.en.md)
+
+## BOLA
+
+<!-- match: BOLA, IDOR -->
+
+Access to someone else's object by substituting an identifier when the server does not check the owner. [More](modules/10-security/basics.en.md)
+
+## CORS
+
+<!-- match: CORS -->
+
+A browser rule: responses of another origin are available to a page only with the server's permission. [More](modules/10-security/basics.en.md)
+
+## Bearer token
+
+<!-- match: bearer token, bearer tokens -->
+
+A string that grants access to anyone who presents it. [More](modules/10-security/basics.en.md)
+
+## OpenAPI
+
+<!-- match: OpenAPI -->
+
+A standard machine-readable format for describing an HTTP API. [More](modules/11-openapi-and-contracts/basics.en.md)
+
+## Breaking change
+
+<!-- match: breaking change, breaking changes -->
+
+A change after which a previously correct client stops working. [More](modules/12-versioning-and-evolution/basics.en.md)
