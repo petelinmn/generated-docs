@@ -103,3 +103,4 @@ handler
 - [Synchronisation and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [Logging and configuration](../../../golang/modules/14-logging-and-configuration/overview.en.md)
 - [Application security](../../../application-security/overview.en.md)
+- [05 · Errors and middleware (FastAPI)](../../../fastapi/modules/05-errors-and-middleware/overview.en.md)

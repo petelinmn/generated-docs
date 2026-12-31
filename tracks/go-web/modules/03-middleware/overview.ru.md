@@ -103,3 +103,4 @@ handler
 - [Синхронизация и context](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
 - [Журналирование и конфигурация](../../../golang/modules/14-logging-and-configuration/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
+- [05 · Ошибки и middleware (FastAPI)](../../../fastapi/modules/05-errors-and-middleware/overview.ru.md)

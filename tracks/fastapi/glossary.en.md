@@ -64,3 +64,33 @@ The model FastAPI validates and filters a response with. [More](modules/03-pydan
 <!-- match: `HTTPException` -->
 
 An exception that becomes an HTTP response with the given status. [More](modules/03-pydantic-models/basics.en.md)
+
+## Dependency (FastAPI)
+
+<!-- match: `Depends`, dependency, dependencies -->
+
+A function whose result FastAPI computes and passes to a handler. [More](modules/04-dependencies/basics.en.md)
+
+## CORS
+
+<!-- match: CORS -->
+
+A mechanism by which a server lets a browser give a response to scripts of another origin. [More](modules/05-errors-and-middleware/basics.en.md)
+
+## Middleware (FastAPI)
+
+<!-- match: middleware -->
+
+A layer around the application that runs for every request. [More](modules/05-errors-and-middleware/basics.en.md)
+
+## Event loop
+
+<!-- match: event loop -->
+
+A worker that advances asynchronous tasks in turn on one thread. [More](modules/06-async-and-concurrency/basics.en.md)
+
+## Thread pool
+
+<!-- match: thread pool -->
+
+A set of ready threads that run blocking code. [More](modules/06-async-and-concurrency/basics.en.md)

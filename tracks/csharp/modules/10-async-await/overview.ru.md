@@ -80,3 +80,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Async в обработчиках интерфейса: [Blazor: привязка данных и события](../../../blazor/modules/03-data-binding-and-events/overview.ru.md)
 - Поток интерфейса настольного приложения: [WPF: первое приложение](../../../wpf/modules/01-first-app/overview.ru.md)
 - Справочник: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md) — все инструменты, таймеры, `TimeProvider`, устройство и стоимость
+- [06 · Асинхронность (FastAPI)](../../../fastapi/modules/06-async-and-concurrency/overview.ru.md)

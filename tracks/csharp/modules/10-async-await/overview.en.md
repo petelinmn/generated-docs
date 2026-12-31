@@ -80,3 +80,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Async in UI handlers: [Blazor: data binding and events](../../../blazor/modules/03-data-binding-and-events/overview.en.md)
 - The UI thread of a desktop application: [WPF: first application](../../../wpf/modules/01-first-app/overview.en.md)
 - Reference: [10a · .NET async catalog](../10a-async-catalog/overview.en.md) — every tool, timers, `TimeProvider`, internals and cost
+- [06 · Asynchrony (FastAPI)](../../../fastapi/modules/06-async-and-concurrency/overview.en.md)
